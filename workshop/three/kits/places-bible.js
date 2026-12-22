@@ -11,6 +11,10 @@
 //   SETS["galilee"]       a green hillside over the Sea of Galilee, with a fishing boat pulled up on the shore, a net, baskets of fish and bread.
 //                         Marks: jesus (on the rise), c1…c10 (the crowd, in rows), shore-1…shore-4, boat. Shots: wide,
 //                         jesus, crowd, shore, boat, pair (the two at walk-1 and walk-2). Marks also: walk-1, walk-2.
+//   SETS["eden"]          the garden of Eden: trees, flowers, a river, the fruit tree in the middle. Marks: adam, eve,
+//                         walk-a, walk-b. Shots: wide, pair, tree.
+//   SETS["wilderness"]    desert under a mountain, tents, stones. Option `night` (stars). Marks: one, two, three,
+//                         tent, mount. Option `mount`: peak (default, his pick), range, crags. Option `rock`: sand (default), snow, green, blue, gray. Shots: wide, close, sky, mount, foot. Part `mount.fire` (fire and cloud on the top). A little dust blows across.
 //   SETS["roman-street"]  a street in a Roman city: paving, houses with tile roofs, a columned porch with steps, a
 //                         fountain, a market stall, an arch at the end. Option `night`. Marks: speaker (on the steps),
 //                         c1…c8 (listeners), walk-a, walk-b, stall, fountain, arch. Shots: wide, steps, crowd, arch.
@@ -100,6 +104,7 @@
   const fineCache = new Map();
   const fine = {
     kinds: Object.keys(MODELS),
+    model(kind) { const v = new Vox(); MODELS[kind](v); return v; },       // its voxels, for a lesson's own .vox file
     put(THREE, parent, kind, x, y, z, { size = 0.02, ry = 0, rz = 0 } = {}) {
       if (!fineCache.has(kind)) { const v = new Vox(); MODELS[kind](v); let a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (const c of v.m.values()) for (let i = 0; i < 3; i++) { a[i] = Math.min(a[i], c[i]); b[i] = Math.max(b[i], c[i]); } fineCache.set(kind, [v, a, b]); }
       const [v, a, b] = fineCache.get(kind), m = v.mesh(THREE, size), g = new THREE.Group();
@@ -200,7 +205,15 @@
     box(18, 2.2, 0.6, dawn ? "#d8c49a" : "#6e6258", 6, 1.1, -12, { cast: false, recv: false }); for (let i = 0; i < 16; i++) box(0.5, 0.4, 0.62, dawn ? "#cbb588" : "#62564e", -2.4 + i * 1.1, 2.4, -12, { cast: false, recv: false });
     // the hill: a stepped mound of rock on the left, the crosses on top
     const hx = -2.6, hz = -3.2;
-    for (let k = 0; k < 5; k++) box(5.6 - k * 1.0, 0.36, 4.4 - k * 0.8, ROCK[k % 4], hx + k * 0.08, 0.18 + k * 0.36, hz - k * 0.1);
+    // its top is as wide as the three crosses: it was 1.6 wide, and the two side ones stood on air (his note, Dec 22)
+    for (let k = 0; k < 5; k++) box([5.8, 5.4, 5.0, 4.6, 4.2][k], 0.36, 4.4 - k * 0.8, ROCK[k % 4], hx + k * 0.075, 0.18 + k * 0.36, hz - k * 0.1);
+    for (let k = 0; k < 4; k++) for (let i = 0; i < 9; i++) {              // broken stones along each ledge, so it reads as rock, not stairs
+      const s = 0.12 + hash(i, k + 50) * 0.2, x = hx + k * 0.075 + (hash(i, k + 60) - 0.5) * ([5.8, 5.4, 5.0, 4.6][k] - 0.4);
+      box(s * 1.5, s, s, ROCK[(i + k + 1) % 4], x, 0.36 * (k + 1) + s / 2, hz - k * 0.1 + (4.4 - k * 0.8) / 2 - 0.16);
+    }
+    if (crosses) for (const dx of [-1.25, 0.3, 1.85]) for (let i = 0; i < 6; i++) {      // stones wedged round the foot of each cross
+      const a = i / 6 * Math.PI * 2 + dx, s = 0.1 + hash(i, dx * 10 + 90) * 0.08; box(s * 1.3, s, s, ROCK[i % 4], hx + dx + Math.cos(a) * 0.17, 1.8 + s / 2, hz - 0.36 + Math.sin(a) * 0.16);
+    }
     for (let i = 0; i < 14; i++) box(0.3 + hash(i, 1) * 0.4, 0.2 + hash(i, 2) * 0.3, 0.3 + hash(i, 3) * 0.3, ROCK[i % 4], hx - 3 + hash(i, 4) * 6, 0.12, hz + 2.3 + hash(i, 5) * 0.6);
     const top = 1.8;
     if (crosses) for (const [dx, h, dz] of [[-1.25, 2.2, -0.1], [0.3, 2.7, 0], [1.85, 2.2, -0.1]]) {
@@ -223,7 +236,7 @@
     const fill = new THREE.PointLight(dawn ? "#ffe8c8" : "#c8c0e8", 0.5, 12, 1.2); fill.position.set(0.5, 2.6, 3.2); scene.add(fill);
     sun(THREE, scene, dawn ? "#fff0d0" : "#c8b8e0", dawn ? 0.5 : 0.36, [1.0, 9, 3], [0, 0, -1.5], 9);
     let open = 0;
-    const place = () => { const p = smooth(open); stone.position.set(tx + p * 1.35, 0.8, tz + 0.72); stone.rotation.z = -p * 1.9; glowM.material.opacity = p * 0.9; tl.intensity = p * 1.4; };
+    const place = () => { const p = smooth(open); stone.position.set(tx + p * 1.35, 0.86, tz + 0.74); stone.rotation.y = -p * 1.9; glowM.material.opacity = p * 0.9; tl.intensity = p * 1.4; };   // it rolls about its own axle (rotation.z tipped it into the rock: his note), on top of the groove
     place();
     return {
       marks: {
@@ -234,7 +247,7 @@
         "tomb-front": { pos: [tx - 1.1, 0, tz + 2.3], face: 2.7 }, "tomb-side": { pos: [tx - 2.4, 0, tz + 2.0], face: 2.4 },
         angel: { pos: [tx + 1.75, 0, tz + 1.35], face: -0.5 }, risen: { pos: [0.0, 0, 1.1], face: 0.3 }, garden: { pos: [2.6, 0, 1.2], face: Math.PI - 0.4 },
       },
-      solids: [[hx, hz, 5.6, 4.4, 1.8], [tx, tz - 0.6, 4.4, 2.0, 2.4], [5.6, -0.6, 0.4, 0.4, 2]],
+      solids: [[hx, hz, 5.8, 4.4, 1.8], [tx, tz - 0.6, 4.4, 2.0, 2.4], [5.6, -0.6, 0.4, 0.4, 2]],
       solidNames: ["the hill", "the rock of the tomb", "an olive tree"],
       shots: {
         wide: { pos: [0.6, 2.2, 7.2], look: [0, 1.5, -2.8] },
@@ -252,13 +265,14 @@
     const box = boxer(THREE, scene), G = ["#7aa858", "#6e9c4e", "#84b060", "#74a254"];
     box(40, 0.1, 16, G[0], 0, -0.05, 2, { cast: false });
     // the lake behind, and hills across it
-    const water = box(60, 0.06, 26, "#4a86c0", 0, -0.1, -19, { cast: false, emissive: new THREE.Color("#0c2038") });
-    const glints = Array.from({ length: 30 }, (_, i) => box(0.5 + hash(i, 1) * 0.6, 0.012, 0.06, "#dff0ff", (hash(i, 2) - 0.5) * 34, -0.06, -8 - hash(i, 3) * 18, { cast: false, recv: false }));
-    for (let i = 0; i < 9; i++) box(7, 1.6 + hash(i, 5) * 2.2, 2, i % 2 ? "#8aa07a" : "#7a906a", -28 + i * 7, 0.6, -33 - hash(i, 6) * 2, { cast: false, recv: false });
+    // (`lake: false`: a set that wraps this one brings its own water and far shore: life-of-jesus.js galilee-day)
+    const own = opts.lake === false, water = own ? null : box(60, 0.06, 26, "#4a86c0", 0, -0.1, -19, { cast: false, emissive: new THREE.Color("#0c2038") });
+    const glints = Array.from({ length: own ? 0 : 30 }, (_, i) => box(0.5 + hash(i, 1) * 0.6, 0.012, 0.06, "#dff0ff", (hash(i, 2) - 0.5) * 34, -0.06, -8 - hash(i, 3) * 18, { cast: false, recv: false }));
+    if (!own) for (let i = 0; i < 9; i++) box(7, 1.6 + hash(i, 5) * 2.2, 2, i % 2 ? "#8aa07a" : "#7a906a", -28 + i * 7, 0.6, -33 - hash(i, 6) * 2, { cast: false, recv: false });
     box(40, 0.1, 1.6, "#d8c89a", 0, -0.045, -5.6, { cast: false });                          // the beach
     // the hillside rises to the left in grassy terraces; a rock on the rise to sit or stand by
     for (let k = 0; k < 4; k++) box(7.5 - k * 1.5, 0.22, 5.4 - k * 0.9, G[(k + 1) % 4], -4.4 - k * 0.5, 0.11 + k * 0.22, -1.6 - k * 0.2);
-    box(0.7, 0.4, 0.5, "#a8a08e", -3.2, 0.88 + 0.2, -2.7); box(0.4, 0.26, 0.4, "#989080", -2.7, 0.88 + 0.13, -2.9);
+    box(0.7, 0.4, 0.5, "#a8a08e", -3.75, 0.66 + 0.2, -2.8); box(0.4, 0.26, 0.4, "#989080", -3.4, 0.66 + 0.13, -3.15);   // on the third terrace (top 0.66): at 0.88 they and Jesus floated (his note, Dec 21)
     olive(box, -6.4, -3.2, 1.2); olive(box, 5.6, -2.6, 1.0); olive(box, 7.2, 1.2, 1.1);
     for (let i = 0; i < 60; i++) { const x = (hash(i, 11) - 0.5) * 16, z = -3.6 + hash(i, 12) * 7; if (x < -1.2 && z < 1.2) continue; box(0.06, 0.1 + hash(i, 13) * 0.08, 0.06, "#5a8a40", x, 0.06, z, { cast: false }); if (i % 3 === 0) box(0.07, 0.07, 0.07, ["#e8574a", "#f0d060", "#ffffff", "#b07ad0"][i % 4], x, 0.17, z, { cast: false }); }
     for (let i = 0; i < 8; i++) box(0.3 + hash(i, 15) * 0.3, 0.16 + hash(i, 16) * 0.14, 0.3, "#a8a08e", (hash(i, 17) - 0.5) * 16, 0.08, -4.4 + hash(i, 18) * 0.6);
@@ -270,14 +284,14 @@
     for (const [x, z, r] of [[bx - 1.3, bz + 1.45, 0.4], [bx - 1.75, bz + 1.8, 2.2], [bx + 0.1, bz + 1.85, 1.1]]) fine.put(THREE, scene, "fish", x, 0.02, z, { size: 0.014, ry: r });
     scene.add(new THREE.HemisphereLight("#eaf4ff", "#8aa860", 0.86));
     sun(THREE, scene, "#fff4d8", 0.6, [2, 10, 4], [0, 0, -1], 10);
-    const rise = 0.88;
+    const rise = 0.66;                                                    // the top of the terrace under the mark (x -3.6): the fourth, 0.88, ends at x -4.4
     return {
       marks: {
         jesus: { pos: [-3.6, rise, -1.9], face: 0.9 },                       // on the rise, turned to the crowd
         ...Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`c${i + 1}`, { pos: [0.2 + (i % 5) * 1.25 + (i >= 5 ? 0.5 : 0), 0, i < 5 ? -1.4 : 0.1], face: -1.95 }])),
         ...Object.fromEntries([0, 1, 2, 3].map((i) => [`shore-${i + 1}`, { pos: [-1.6 + i * 1.35, 0, -4.6], face: 0.3 - i * 0.2 }])),
         boat: { pos: [bx + 2.2, 0, bz + 1.5], face: -2.3 },
-        "walk-1": { pos: [0.35, 0, -2.7], face: 0.3 }, "walk-2": { pos: [1.7, 0, -2.7], face: -0.3 },   // clear of the terrace edge at x -0.65 (he clipped into it)
+        "walk-1": { pos: [0.35, 0, -2.7], face: 0.3 }, "walk-2": { pos: [1.7, 0, -2.7], face: -0.3 }, "walk-3": { pos: [2.6, 0, -2.2], face: -0.7 }, "walk-4": { pos: [3.5, 0, -3.0], face: -0.8 },   // a small group round the first walker   // clear of the terrace edge at x -0.65 (he clipped into it)
           // two travelers on the grass above the shore
       },
       solids: [[bx, bz, 3.2, 1.4, 0.6], [-3.2, -2.7, 0.7, 0.5, 1.3], [bx + 0.4, bz + 1.3, 0.4, 0.4, 0.25], [bx + 1.0, bz + 1.7, 0.4, 0.4, 0.25], [bx - 3.0, bz + 1.5, 0.4, 0.4, 0.25], [5.6, -2.6, 0.4, 0.4, 2]],
@@ -287,10 +301,11 @@
         jesus: { pos: [-1.4, 1.9, 0.9], look: [-3.6, 1.5, -1.9] },
         crowd: { pos: [-4.6, 2.8, 1.6], look: [2.4, 0.4, -1.0] },           // over his shoulder, down at the people
         shore: { pos: [0.2, 2.0, -0.4], look: [0.6, 0.6, -5.6] },
-        pair: { pos: [1.0, 1.35, 0.9], look: [1.0, 0.6, -2.7] },                // on the two travelers at walk-1 and walk-2, the sea behind
+        pair: { pos: [1.0, 1.35, 0.9], look: [1.0, 0.6, -2.7] },
+        group: { pos: [1.9, 1.5, 1.9], look: [1.9, 0.6, -2.7] },               // the walker and three more round him                // on the two travelers at walk-1 and walk-2, the sea behind
         boat: { pos: [1.2, 1.9, -1.2], look: [3.2, 0.7, -5.2] },
       },
-      tick(t, idle) { glints.forEach((g, i) => { g.visible = Math.sin(idle * 1.4 + i * 2.1) > 0; g.position.x += Math.sin(idle * 0.5 + i) * 0.001; }); water.material.emissiveIntensity = 0.9 + Math.sin(idle * 0.8) * 0.1; },
+      tick(t, idle) { glints.forEach((g, i) => { g.visible = Math.sin(idle * 1.4 + i * 2.1) > 0; g.position.x += Math.sin(idle * 0.5 + i) * 0.001; }); if (water) water.material.emissiveIntensity = 0.9 + Math.sin(idle * 0.8) * 0.1; },
     };
   };
 
@@ -349,6 +364,122 @@
         arch: { pos: [0.9, 1.9, -4.6], look: [0, 2.4, -10] },
       },
       tick(t, idle) { jet.scale.y = 1 + Math.sin(idle * 6) * 0.25; torches.forEach(([f, l], i) => { const k = 1 + Math.sin(idle * 11 + i * 2) * 0.15; f.scale.y = k; l.intensity = k; }); },
+    };
+  };
+  // ───────── Eden: the garden God planted (Genesis 2) ─────────
+  // A green garden full of trees and flowers, a river through it, and the great fruit tree in the middle.
+  // Marks: adam, eve (by the tree), walk-a, walk-b. Shots: wide, pair, tree.
+  SETS.eden = function (THREE, scene) {
+    scene.background = new THREE.Color("#bfe6ff"); scene.fog = new THREE.Fog("#d8f0ff", 20, 48);
+    const box = boxer(THREE, scene), G = ["#6fb850", "#64ac48", "#7ac45a", "#5ea444"];
+    box(40, 0.1, 30, G[0], 0, -0.05, -4, { cast: false });
+    for (let i = 0; i < 30; i++) box(1.6 + hash(i, 1) * 2.4, 0.02, 1.2 + hash(i, 2) * 1.8, G[1 + (i % 3)], (hash(i, 3) - 0.5) * 22, 0.004 + i * 0.002, -9 + hash(i, 4) * 12, { cast: false });
+    // far hills, and the river winding across behind the tree
+    for (let i = 0; i < 9; i++) box(7, 1.8 + hash(i, 5) * 2.6, 2, i % 2 ? "#7fb86a" : "#6aa85a", -28 + i * 7, 0.8, -17 - hash(i, 6) * 2, { cast: false, recv: false });
+    for (let i = 0; i < 12; i++) box(2.6, 0.04, 1.1, "#4aa0e0", -13.5 + i * 2.4, 0.034 + (i % 2) * 0.003, -5.6 + Math.sin(i * 0.9) * 0.7, { cast: false, emissive: new THREE.Color("#0c2a48") });
+    // a leafy tree: a trunk and round clumps of leaves, with fruit when asked
+    const tree = (x, z, sc = 1, fruit = null, leaf = ["#3f9a3e", "#4aa848", "#358a36"]) => {
+      box(0.26 * sc, 1.2 * sc, 0.26 * sc, "#7a5632", x, 0.6 * sc, z);
+      const clumps = [[0, 1.75, 0, 1.3], [-0.55, 1.5, 0.1, 0.9], [0.55, 1.55, -0.1, 0.95], [0.05, 2.25, 0, 0.85], [0, 1.5, 0.5, 0.8], [0.1, 1.55, -0.5, 0.8]];
+      clumps.forEach(([dx, dy, dz, k], i) => box(k * sc, k * 0.62 * sc, k * sc, leaf[i % 3], x + dx * sc, dy * sc, z + dz * sc));
+      if (fruit) for (let i = 0; i < 12; i++) { const a = i * 2.4, r = (0.5 + hash(i, 31) * 0.35) * sc; box(0.1 * sc, 0.1 * sc, 0.1 * sc, fruit, x + Math.cos(a) * r, (1.3 + hash(i, 32) * 0.9) * sc, z + Math.sin(a) * r * 0.9 + 0.12, { cast: false, emissive: new THREE.Color(fruit), emissiveIntensity: 0.25 }); }
+    };
+    tree(0, -2.6, 1.7, "#e03a2e");                                                                // the tree in the middle of the garden
+    const spots = [[-4.2, -3.6, 1.2, "#f0b632"], [4.4, -3.2, 1.25, "#e8743a"], [-6.6, -1.2, 1.1, null], [6.8, -0.6, 1.15, "#f0b632"], [-2.9, -6.4, 1.3, null], [3.0, -6.8, 1.2, "#e03a2e"], [-8.2, -5.2, 1.4, null], [8.6, -5.6, 1.3, null], [-5.2, 1.6, 1.0, "#e8743a"], [5.6, 1.9, 1.0, null]];
+    for (const [x, z, sc, f] of spots) tree(x, z, sc, f);
+    for (const [x, z, sc] of [[-1.9, -4.6, 1.0], [2.1, -4.9, 1.1], [-7.6, 0.8, 0.9]]) olive(box, x, z, sc);
+    // bushes and flowers everywhere (never bare)
+    for (let i = 0; i < 16; i++) { const x = (hash(i, 41) - 0.5) * 17, z = -5 + hash(i, 42) * 7; if (Math.abs(x) < 2.2 && z > -3.4 && z < 1.6) continue; box(0.5 + hash(i, 43) * 0.4, 0.3 + hash(i, 44) * 0.2, 0.5, ["#3f9a3e", "#4aa848"][i % 2], x, 0.18, z); }
+    const FL = ["#f25a7a", "#ffd23f", "#ffffff", "#b06ae0", "#ff8a3a"];
+    for (let i = 0; i < 90; i++) { const x = (hash(i, 51) - 0.5) * 18, z = -5 + hash(i, 52) * 8.5; if (Math.abs(x) < 1.7 && z > -1.6 && z < 0.2) continue; box(0.05, 0.14 + hash(i, 53) * 0.1, 0.05, "#3f8a3a", x, 0.08, z, { cast: false }); box(0.11, 0.09, 0.11, FL[i % 5], x, 0.2 + hash(i, 53) * 0.1, z, { cast: false }); }
+    scene.add(new THREE.HemisphereLight("#f4fbff", "#8ac870", 0.9));
+    sun(THREE, scene, "#fff6dc", 0.62, [2, 10, 5], [0, 0, -1.5], 10);
+    return {
+      marks: {
+        adam: { pos: [-0.75, 0, -0.75], face: 0.25 }, eve: { pos: [0.75, 0, -0.75], face: -0.25 },
+        "walk-a": { pos: [-2.6, 0, 0.4], face: 0.7 }, "walk-b": { pos: [2.6, 0, 0.4], face: -0.7 },
+      },
+      solids: [[0, -2.6, 0.5, 0.5, 2.2]], solidNames: ["the tree"],
+      shots: {
+        wide: { pos: [0.3, 2.0, 5.6], look: [0, 1.2, -2.0] },
+        pair: { pos: [0.0, 1.3, 2.6], look: [0, 0.75, -0.9] },
+        tree: { pos: [0.6, 1.6, 2.4], look: [0, 2.6, -2.6] },
+      },
+    };
+  };
+
+  // ───────── the wilderness: desert sand under a mountain (Abraham under the stars; Moses at Sinai) ─────────
+  // Sand and stones, thorn bushes, goat-hair tents, the mountain behind. Option `night`: a dark sky full of stars and
+  // a little fire by the tent. Marks: one, two, three (in front), kid-l, kid-r, tent, mount (up on the mountain's first step).
+  // Shots: wide, close, sky (looks up at the stars), mount. Part `mount.fire`: fire and cloud on the mountain top.
+  SETS.wilderness = function (THREE, scene, opts = {}) {
+    const night = !!opts.night;
+    scene.background = new THREE.Color(night ? "#131c40" : "#cfe6f4"); scene.fog = new THREE.Fog(night ? "#131c40" : "#e6ecd8", 18, 46);
+    const box = boxer(THREE, scene), S = night ? ["#8a8072", "#7c7266", "#968c7c"] : ["#e0c088", "#d6b47a", "#e8ca94"];
+    box(44, 0.1, 34, S[0], 0, -0.05, -5, { cast: false });
+    for (let i = 0; i < 26; i++) box(2 + hash(i, 1) * 3, 0.03, 1.4 + hash(i, 2) * 2, S[1 + (i % 2)], (hash(i, 3) - 0.5) * 26, 0.004 + i * 0.002, -11 + hash(i, 4) * 14, { cast: false });
+    // the mountain: stepped rock rising at the back
+    // the mountain's rock (option `rock`): the same shapes serve other lands (his note, Dec 21): snow (Switzerland,
+    // Greenland), green (South America), blue (the Appalachians), gray (the Himalayas). Each is three rock tones and the
+    // color the heights fade to.
+    const ROCKS = { sand: ["#b08a62", "#a47e58", "#bc966c", "#e8cfa4"], snow: ["#8a909c", "#7c8290", "#9aa0ac", "#ffffff"], green: ["#4f8a48", "#457c40", "#5a9a52", "#8ac070"], blue: ["#5a78a8", "#506c9a", "#6686b6", "#a8c0e0"], gray: ["#7a7a80", "#6e6e74", "#88888e", "#f2f2f6"] };
+    const RK = ROCKS[opts.rock] || ROCKS.sand, R = night ? ["#4a4450", "#544e5a", "#3e3a46"] : RK.slice(0, 3);
+    const mk = 2;                                                                      // at night only its foot shows: the sky is the point
+    // the mountain's shape (option `mount`): peak (one rough summit), crags (granite towers),
+    // range (three summits, the far ones paler). All are columns of blocks on a grid, heights in whole steps.
+    const style = opts.mount || "steps", mix = (a, b, k) => "#" + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString();
+    const columns = (cx, cz, wide, deep, tall, cell, seed, rough, pale = 0, sharp = 1.5) => {
+      const nx = Math.round(wide / cell), nz = Math.round(deep / cell), step = cell * 0.6;
+      for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+        const u = (i + 0.5) / nx * 2 - 1, v = (j + 0.5) / nz * 2 - 1, d = Math.sqrt(u * u + v * v * 0.8);
+        let h = tall * Math.pow(Math.max(0, 1 - d), sharp) + (hash(i * 31 + seed, j * 17 + seed) - 0.5) * rough * tall * (1 - d * 0.6);
+        h = Math.round(h / step) * step; if (h < step) continue;
+        const k = h / tall, col = mix(mix(R[(i + j) % 3], night ? "#6a6470" : RK[3], Math.min(1, Math.max(0, k - 0.55) * (opts.rock === "snow" || opts.rock === "gray" ? 4 : 1.2))), night ? "#131c40" : "#cfe6f4", pale);
+        box(cell, h, cell, col, cx + (i + 0.5 - nx / 2) * cell, h / 2, cz + (j + 0.5 - nz / 2) * cell, { cast: pale === 0, recv: pale === 0 });
+      }
+    };
+    // his picks (mountain workshop, Dec 21): one peak is the mountain; a range is good too. A mountain is far wider
+    // than the people at its foot, so it stands well back and is big.
+    let top = [0, 2, -12], foot = -9;
+    if (night) for (let k = 0; k < mk; k++) box(13 - k * 1.8, 0.9, 6 - k * 0.7, R[k % 3], -1.5 + k * 0.25, 0.45 + k * 0.9, -12 - k * 0.25);
+    else if (style === "crags") { columns(-0.5, -13.5, 14, 7, 4.2, 0.75, 5, 0.3, 0, 1.1); for (const [x, z, w, t, sd] of [[-0.2, -13.6, 3.2, 7.6, 11], [-3.2, -13.0, 2.6, 5.6, 12], [2.6, -13.2, 2.8, 6.2, 13], [-5.6, -13.8, 2.2, 4.2, 14], [5.2, -14.0, 2.2, 4.6, 15]]) columns(x, z, w, w * 0.9, t, 0.55, sd, 0.16, 0, 0.55); top = [-0.2, 7.6, -13.6]; foot = -9.6; }
+    else if (style === "range") { columns(-21, -31, 34, 12, 17, 1.3, 21, 0.2, 0.45); columns(20, -30, 32, 12, 15, 1.3, 22, 0.2, 0.38); columns(-0.5, -22, 30, 13, 13, 1.2, 23, 0.2); top = [-0.5, 13, -22]; foot = -14.6; }
+    else { columns(-0.5, -22, 34, 14, 15, 1.2, 3, 0.2); top = [-0.5, 15, -22]; foot = -14.2; }
+    for (let i = 0; i < 8; i++) box(6, 1.2 + hash(i, 5) * 1.6, 2, R[(i + 1) % 3], -26 + i * 7.4, 0.6, -19, { cast: false, recv: false });
+    const flame = box(2.4, 1.6, 2.0, "#ffb347", top[0], top[1] + 0.5, top[2], { cast: false, recv: false, emissive: new THREE.Color("#ff8a1e"), emissiveIntensity: 1, transparent: true, opacity: 0 });
+    const cloud = [[-2.4, 1.6, 5.0], [1.0, 2.4, 6.0], [3.6, 1.4, 4.4]].map(([x, y, w]) => box(w, 1.2, 3.0, "#e8e4ee", top[0] + x, top[1] + y, top[2] - 0.2, { cast: false, recv: false, transparent: true, opacity: 0 }));
+    const fireL = new THREE.PointLight("#ffb060", 0, 46, 1.2); fireL.position.set(top[0], top[1] * 0.8, top[2] + 9); scene.add(fireL);
+    // stones, thorn bushes, two goat-hair tents with a little fire between them
+    for (let i = 0; i < 22; i++) { const x = (hash(i, 11) - 0.5) * 20, z = -8 + hash(i, 12) * 9; if (Math.abs(x) < 3.5 && z > -2.6) continue; box(0.3 + hash(i, 13) * 0.5, 0.16 + hash(i, 14) * 0.22, 0.3 + hash(i, 15) * 0.3, night ? "#5a5660" : "#b8a488", x, 0.1, z); }
+    for (let i = 0; i < 14; i++) { const x = (hash(i, 21) - 0.5) * 19, z = -7 + hash(i, 22) * 8; if (Math.abs(x) < 3.5 && z > -2.6) continue; box(0.4, 0.26, 0.4, night ? "#3a4a34" : "#7a8a4a", x, 0.13, z); box(0.2, 0.2, 0.2, night ? "#44563c" : "#8a9a58", x + 0.1, 0.34, z); }
+    const tent = (x, z, ry) => { const g = new THREE.Group(), b = boxer(THREE, g), C = night ? ["#4a3a30", "#54443a"] : ["#7a5a40", "#8a6a4c"]; for (let k = 0; k < 5; k++) b(2.2 - k * 0.42, 0.26, 1.7, C[k % 2], 0, 0.13 + k * 0.26, 0); b(0.5, 0.7, 0.04, "#2a1e18", 0, 0.35, 0.86, { cast: false }); for (const sx of [-1.25, 1.25]) b(0.05, 0.5, 0.05, "#5a4030", sx, 0.25, 0.7); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g); };
+    tent(-4.2, -3.4, 0.45); tent(4.4, -3.9, -0.4);
+    const embers = box(0.34, 0.1, 0.34, "#5a4030", 3.0, 0.05, -1.9), blaze = box(0.2, 0.3, 0.2, "#ffb347", 3.0, 0.24, -1.9, { cast: false, emissive: new THREE.Color("#ff8a1e"), emissiveIntensity: 1 });
+    const campL = new THREE.PointLight("#ffb060", night ? 0.9 : 0.25, 7, 1.6); campL.position.set(3.0, 0.7, -1.7); scene.add(campL);
+    if (night) { stars(THREE, scene, 150); stars(THREE, scene, 80, -26); scene.add(new THREE.HemisphereLight("#b8c4f0", "#5a5a68", 0.95)); sun(THREE, scene, "#d8e0ff", 0.5, [-3, 10, 4], [0, 0, -2], 10); }
+    else { scene.add(new THREE.HemisphereLight("#fff4dc", "#c8a878", 0.86)); sun(THREE, scene, "#fff0cc", 0.64, [3, 10, 5], [0, 0, -2], 10); }
+    // a little wind: thin puffs of dust drifting low across the sand, and the thorn bushes' tops left alone (his note: just a bit)
+    const dust = Array.from({ length: 12 }, (_, i) => { const m = box(0.5 + hash(i, 61) * 0.7, 0.05 + hash(i, 62) * 0.06, 0.16 + hash(i, 63) * 0.2, night ? "#a8a094" : "#f0dcb0", 0, 0, 0, { cast: false, recv: false, transparent: true, opacity: 0 }); m.material.depthWrite = false; return { m, z: -7 + hash(i, 64) * 9, y: 0.12 + hash(i, 65) * 0.5, sp: 0.7 + hash(i, 66) * 0.9, ph: hash(i, 67) * 26 }; });
+    let fireOn = 0;
+    return {
+      marks: {
+        one: { pos: [0, 0, -0.9], face: 0 }, two: { pos: [-1.35, 0, -0.5], face: 0.4 }, three: { pos: [1.35, 0, -0.5], face: -0.4 },
+        tent: { pos: [-3.0, 0, -2.0], face: 0.7 }, "kid-l": { pos: [-2.2, 0, 0.1], face: 0.7 }, "kid-r": { pos: [2.2, 0, 0.1], face: -0.7 }, mount: { pos: [-1.5, 0, foot + 1.2], face: 0 },                       // a person at the mountain's foot (shows its size)
+      },
+      shots: {
+        wide: { pos: [0.3, 1.9, 5.4], look: [0, 1.6, -3.0] },
+        close: { pos: [0.1, 1.3, 2.4], look: [0, 0.8, -0.8] },
+        sky: { pos: [0.5, 0.6, 2.7], look: [0, 2.1, -4] },
+        mount: { pos: [0.6, 1.7, 4.6], look: [0, top[1] * 0.55, top[2]] },
+        foot: { pos: [1.6, 0.9, foot + 7.5], look: [-1.0, 2.6, foot] },   // close to the person at the foot, the whole mountain over him
+      },
+      parts: { "mount.fire": { fade: 2.2, set(k) { fireOn = k; } } },
+      tick(t, idle) {
+        for (const d of dust) { const u = ((idle * d.sp + d.ph) % 26) / 26; d.m.position.set(-13 + u * 26, d.y + Math.sin(idle * 1.3 + d.ph) * 0.06, d.z); d.m.material.opacity = Math.sin(u * Math.PI) * (night ? 0.2 : 0.34); }
+        flame.material.opacity = fireOn * (0.85 + Math.sin(idle * 7) * 0.12); flame.scale.y = 1 + Math.sin(idle * 9) * 0.15;
+        cloud.forEach((c, i) => { c.material.opacity = fireOn * 0.85; c.position.x += Math.sin(idle * 0.3 + i) * 0.0008; });
+        fireL.intensity = fireOn * 1.2; blaze.scale.y = 1 + Math.sin(idle * 10) * 0.25;
+      },
     };
   };
 })(typeof window !== "undefined" ? window : globalThis);

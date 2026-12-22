@@ -66,6 +66,13 @@
   shows one small line a few times, then it's gone (✕ closes it). Used on Today's Lesson (lesson builder on "change"; "Moved up a grade").
   Watch & Sing's quiz has its own (`apps/watch/public/js/quiz-tip.js`, 🎬 on quizzes 2 to 4). For grown-ups opens with one rotating
   "Did you know?" card: add a feature as one line in `FACTS` (`hub/public/js/did-you-know.js`).
+- **Game controllers** (Dec 21, 2026, his wish: picking games "similar to Steam Big Picture"): one module, `kit/gamepad.js` (hub and
+  Articulate carry copies via kit-sync). Menus move by a big highlight (A opens, B back, LB/RB jump sections, the first press only shows it).
+  Mark a page with `data-gp-tile`, `data-gp-section`, `data-gp-autofocus`, `<body data-gp-hints>` (attributes listed at the top of the
+  file; the Games home is the example). Games keep their own controls with `registerGamepadHandler`. Tests: `hub/test/gamepad-menu.test.js`.
+- **Kid face looks** (Dec 2026, his ask: siblings wanted the same animal): each of the 12 faces in "Who's playing?" has 4 more
+  looks (another coat plus a crown, halo, bow, glasses…), saved as ids like `lion-2` (FACE_LOOKS in `kit/kids.js`; show a face
+  with `faceHtml`/`setFace`, never as raw text). Pictures: `node tools/kid-faces.mjs` → `hub/public/faces/` (Twemoji, recolored).
 - **Newer emoji on old browsers** (Dec 2026): emoji from 2019 on (🪁 🪙 🫏, joined ones like 🧑‍🌾) show as empty boxes on old browsers, so
   `kit/emoji-fallback.js` (loaded by kids.js) swaps them for Twemoji pictures in `hub/public/emoji/` there; elsewhere it does nothing.
   `npm test` fails if a page uses one with no picture: `node tools/emoji-check.mjs --add` downloads it (then bump the hub sw.js VERSION).
@@ -75,6 +82,9 @@
   in the repo (`apps/watch/public/data/library.json`, phonics.js PATTERNS) are only fallbacks and nightly backups: changing
   them doesn't change what people see once he has saved in the Studio. To change content, change it in the Studio (or ask
   him to), or update R2 and say so. Backup commits ("Studio backup: …") land on main: pull before working.
+  Hymns he sings for Bell Tower's Songbook are recorded on the Studio's Hymns page (angelio.org/studio/hymns/) and live only
+  in R2 (`content/hymns/`, not in the nightly backup yet); a hymn with no recording keeps the coded choir and bells
+  (`docs/wip/sing-shelf.md`).
 
 - **Characters and props (owner's rule, Dec 17, 2026; changed Dec 18, his words: "whatever we make can go straight to the
   diorama, I don't need to approve everything any more. My main thing for approving is the videos, I do those 1 by 1"):**
@@ -82,6 +92,24 @@
   put it on his Drawings checklist (`hub/public/js/art-content.js`) with a downloadable .vox (so he can see and redraw it;
   his upload with that slug wins), add it to the Voxel Diorama (same slug) and make its sticker (`tools/vox-stickers.mjs`).
   Character variations follow `docs/character-rules.md` (his heads, faces and hair kept). Videos still need his approval, one by one.
+- **Reuse first, list everything new (his rule, said more than once; again Dec 21, 2026):**
+  1. Before making ANY character, animal, prop, room or place for a lesson or game, search `docs/characters-and-props.md`
+     AND the code that isn't on that list yet: the 3D kits' sets (`workshop/three/kits/*.js`), the games' scenery (the Bell
+     Tower town, Procession roadsides, the diorama) and the open branches. Use or vary his first. If what's there isn't
+     good enough, ask him; he may have his own to upload.
+  2. Anything new must be up to the detail of the old ones: voxels like his (`Vox`, small blocks, shaded colors), not a
+     few plain boxes.
+  3. The moment a new character, prop or place exists, in the same commit: put it on his Drawings checklist
+     (`hub/public/js/art-content.js`) with a downloadable .vox (3D lesson props: a `.vox()` builder and an entry in
+     `tools/lesson3d-props.mjs`), let his upload with that slug win, and run `node tools/asset-list.mjs`. No exceptions.
+- **Houses and buildings (his rules, Dec 21, 2026):** use the town houses (`hub/public/studio/lesson3d/town-house-*.vox`,
+  made by `tools/town-houses.mjs`; `town-house-twin-chimney` is the one he finished himself and is the pattern). In a 3D
+  lesson: `{ kit: model, model: town-house-cottage, mark: … }` (kit `town`; `colors:` recolors, `lit: true` for night).
+  Need another house? Add a spec to that tool, don't draw one from boxes. Any building must follow his: walls two voxels
+  thick and speckled, windows cut into the wall with real glass set one voxel back (no drawn frames, glass on every
+  side, always glass whatever the colors), doors set in (the knob one voxel out from the door) and at least 8 voxels wide and 9 tall (his people's widest head
+  is 8, his people are 8 tall; someone in a tall hat bends down; that is a single door with one knob, and a double door must fit two heads side by side, so at least 16 wide), hollow with a floor, and a little furniture inside.
+  Colors are free: his are stand-ins. He rarely uploads replacements now, so what a chat makes must be finished.
 - **Search before you make one:** every character and prop and where it's used is in `docs/characters-and-props.md`
   (also the Studio's 🔎 Characters & props page, angelio.org/studio/assets/, and a Lesson Studio tab). Reuse what's there
   instead of making a second copy. After adding or changing one, run `node tools/asset-list.mjs` (`npm test` fails until you do).

@@ -116,11 +116,18 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
   function makeChar(cells, targetHeight) {
     const v = new Vox();
     let minY = Infinity, maxY = -Infinity;
-    for (const [x, y, z, c] of cells) { v.set(x, y, z, c); if (y < minY) minY = y; if (y > maxY) maxY = y; }
+    const isHalo = (c) => String(c[3]).toLowerCase() === LessonCore.HALO, halo = LessonCore.hasHalo(cells) ? cells.filter(isHalo) : [];
+    for (const [x, y, z, c] of cells) { if (!halo.length || !isHalo([x, y, z, c])) v.set(x, y, z, c); if (y < minY) minY = y; if (y > maxY) maxY = y; }
     const V = targetHeight / Math.max(1, maxY - minY + 1);
+    const g = new THREE.Group();
+    if (halo.length) {                                                  // a halo is light here too, the same as in the lesson
+      const h = LessonCore.haloLight(THREE, halo, V), hg = glow(LessonCore.HALO, V * 15); h.position.y = -minY * V;
+      hg.material.uniforms.push.value = 0; hg.material.uniforms.amt.value = 0.8; hg.position.set(...[0, 1, 2].map((k) => halo.reduce((a, c) => a + c[k], 0) / halo.length * V)); hg.position.y -= minY * V;
+      hg.renderOrder = 1; g.add(h, hg);
+    }
     const mesh = v.mesh(THREE, V, { shadow: false });
     mesh.position.y = -minY * V;
-    const g = new THREE.Group(); g.add(mesh);
+    g.add(mesh);
     return g;
   }
 
@@ -209,6 +216,8 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
     const target = center.clone().addScaledVector(right, (minR + maxR) / 2).addScaledVector(up, (minU + maxU) / 2);
     cam.position.copy(target).addScaledVector(dir, dz);
     cam.lookAt(target);
+    // thumb.lower: the figures this many pixels lower in the 1280 x 720 picture (his note on Three Kings Day, Dec 21, 2026)
+    if (+T.lower) { canvas.style.top = 18 + +T.lower + "px"; document.getElementById("halo").style.top = 256 + +T.lower + "px"; }
     scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(cam.quaternion); });
     renderer.render(scene, cam);
   }

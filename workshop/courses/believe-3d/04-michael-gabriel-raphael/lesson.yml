@@ -20,7 +20,7 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#16306a", "#3a62b8", "#8fb8ee"]
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
   title: "Michael, Gabriel & Raphael"
   lead: "The Archangels"
   cam: [0.0, 0.2, 1.0]
@@ -90,20 +90,10 @@ sections:
     cues:
       - { at: 0, camera: wide }
 
-  - id: count
-    say: How many angels does the Bible call by name? Three, ten, or one hundred?
-    ask:
-      choose:
-        - { text: Three, say: Three }
-        - { text: Ten, say: ten }
-        - { text: One hundred, say: one hundred }
-      answer: 1
-      recap: { say: "How many angels does the Bible call by name? Three, ten, or one hundred?", q: "How many angels does the Bible call by name?" }
-    cues: []
-
   # 2. Michael defends
   - id: lead-2
-    say: Three! First, meet Michael. The same catechism says
+    say: >-
+      First, meet Michael. The same catechism says
     cues:
       - { at: 0, dad: point }
 
@@ -148,9 +138,9 @@ sections:
 
   - id: explain-3
     say: >-
-      Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Gabriel announced that
-      John would be born. Then God sent Gabriel to Mary, to tell her that she would be the Mother of Jesus. And Mary
-      said yes! Gabriel brought the best news the world has ever heard.
+      Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Then God sent
+      Gabriel to Mary, to tell her that she would be the Mother of Jesus. And Mary said yes! It was the best
+      news ever.
     cues:
       - { at: Then God sent, mary: { head: right } }
       - { at: And Mary said yes, camera: yes, mary: pray }
@@ -168,7 +158,9 @@ sections:
 
   # 4. Raphael heals
   - id: lead-4
-    say: Bringing God's messages! And now, meet Raphael. His name means, God has healed. The Catholic Encyclopedia tells his story from the Bible. It says
+    say: >-
+      Bringing God's messages! And now, meet Raphael. His name means, God has healed. The Catholic Encyclopedia
+      says
     cues:
       - { at: 0, go: home, camera: wide, dad: point }
 
@@ -203,25 +195,11 @@ sections:
 
   # 5. The Church remembers them
   - id: lead-5
-    say: Raphael! The Church loves these three archangels, and she remembers them when she prays. The Catechism says
+    say: >-
+      Raphael! The Church gives the archangels a feast day. In Roman Catholic churches, it is September twenty-
+      ninth. In Eastern Catholic churches, it is November eighth.
     cues:
       - { at: 0, go: home, camera: wide, dad: stand }
-
-  - id: quote-5
-    say: "She celebrates the memory of certain angels more particularly ... Michael ... Gabriel ... Raphael ... and the guardian angels."
-    quote: { cite: Catechism 335, highlight: celebrates the memory }
-    cues:
-      - { at: 0, card: quote }
-      - { at: end, card: none }
-
-  - id: explain-5
-    say: >-
-      The archangels even have their own feast days. In Roman Catholic churches, Saint Michael's feast is September
-      twenty-ninth, and Gabriel and Raphael are remembered with him. In Eastern Catholic churches, the feast is
-      November eighth. On those days we thank God for Michael, who defends us, Gabriel, who brings good news, and
-      Raphael, who heals.
-    cues:
-      - { at: 0, camera: host }
 
   - id: teach
     say: >-
@@ -274,7 +252,7 @@ sources:
 
 claims:
   - says: The Bible names three angels, Michael, Gabriel and Raphael; we call them archangels.
-    in: [lead-1, quote-1, explain-1, count]
+    in: [lead-1, quote-1, explain-1]
     quotes:
       - { from: cop, cite: Christ – Our Pascha 117, text: "Holy Scripture refers" }
       - { from: cop, cite: Christ – Our Pascha 117, text: "to some of them by name: Michael" }
@@ -296,7 +274,7 @@ claims:
       - { from: ce-raphael, cite: "Catholic Encyclopedia, St. Raphael", text: "the travelling companion of the younger Tobias" }
       - { from: ce-raphael, cite: "Catholic Encyclopedia, St. Raphael", text: "the angel Raphael, one of the seven, who stand before the Lord" }
   - says: The Church remembers the archangels in her liturgy and on feast days (September 29 in the West, November 8 in the East).
-    in: [lead-5, quote-5, explain-5, taught, goodbye]
+    in: [lead-5, taught, goodbye]
     quotes:
       - { from: ccc, cite: CCC 335, text: "she celebrates the memory of certain angels more particularly (St. Michael, St. Gabriel, St. Raphael, and the guardian angels)" }
       - { from: ce-michael, cite: "Catholic Encyclopedia, St. Michael", text: "His feast (29 September)" }
@@ -305,3 +283,4 @@ claims:
       Since 1969 the Roman calendar keeps Michael, Gabriel and Raphael together on September 29 (the Catholic Encyclopedia,
       from 1911, gives that day for Michael alone). Eastern churches keep the feast of Michael and all the bodiless powers on
       November 8 (November 21 on the old calendar).
+watch_id: who-is-saint-michael-the-archangel

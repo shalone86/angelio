@@ -28,6 +28,50 @@ export function isKidKey(key) {
 }
 
 export const FACES = ["🦁", "🐯", "🐻", "🐼", "🐨", "🐸", "🐵", "🦊", "🐰", "🐶", "🐱", "🦄"];
+// Each face has 4 more looks (Dec 21, 2026, his ask: brothers and sisters wanted the same animal, and "changing the color
+// behind the icon isn't enough"): the same animal in another coat, wearing something. A look is saved as its id ("lion-2");
+// its picture is /faces/<id>.svg on angelio.org (made by tools/kid-faces.mjs). The plain emoji is still the first look.
+const look = (id, name) => ({ id, name });
+export const FACE_LOOKS = {
+  "🦁": { animal: "lion", looks: [look("lion-1", "White lion with a crown"), look("lion-2", "Golden lion in sunglasses"), look("lion-3", "Purple-mane lion in a party hat"), look("lion-4", "Black-mane lion with a flower")] },
+  "🐯": { animal: "tiger", looks: [look("tiger-1", "White tiger with a crown"), look("tiger-2", "Orange tiger in glasses"), look("tiger-3", "Blue tiger in a party hat"), look("tiger-4", "Pink tiger with a bow")] },
+  "🐻": { animal: "bear", looks: [look("bear-1", "Polar bear in a bow tie"), look("bear-2", "Honey bear with a crown"), look("bear-3", "Brown bear in glasses"), look("bear-4", "Pink bear with a flower")] },
+  "🐼": { animal: "panda", looks: [look("panda-1", "Brown panda in a party hat"), look("panda-2", "Blue panda with a halo"), look("panda-3", "Pink panda with a bow"), look("panda-4", "Purple panda with a crown")] },
+  "🐨": { animal: "koala", looks: [look("koala-1", "Brown koala with a crown"), look("koala-2", "White koala with a bow"), look("koala-3", "Purple koala in glasses"), look("koala-4", "Mint koala in a party hat")] },
+  "🐸": { animal: "frog", looks: [look("frog-1", "Blue frog with a crown"), look("frog-2", "Red frog in a bow tie"), look("frog-3", "Yellow frog with a flower"), look("frog-4", "Purple frog with a halo")] },
+  "🐵": { animal: "monkey", looks: [look("monkey-1", "Golden monkey with a crown"), look("monkey-2", "Gray monkey in sunglasses"), look("monkey-3", "Dark monkey with a bow"), look("monkey-4", "Orange monkey in a party hat")] },
+  "🦊": { animal: "fox", looks: [look("fox-1", "White fox with a crown"), look("fox-2", "Gray fox in glasses"), look("fox-3", "Red fox with a flower"), look("fox-4", "Sandy fox in a bow tie")] },
+  "🐰": { animal: "rabbit", looks: [look("rabbit-1", "Brown bunny with a crown"), look("rabbit-2", "White bunny with a bow"), look("rabbit-3", "Gray bunny in glasses"), look("rabbit-4", "Golden bunny with a flower")] },
+  "🐶": { animal: "dog", looks: [look("dog-1", "White puppy in a bow tie"), look("dog-2", "Golden puppy with a crown"), look("dog-3", "Gray puppy in a party hat"), look("dog-4", "Silver puppy in sunglasses")] },
+  "🐱": { animal: "cat", looks: [look("cat-1", "Gray cat with a bow"), look("cat-2", "Black cat with a crown"), look("cat-3", "White cat in glasses"), look("cat-4", "Orange cat in a party hat")] },
+  "🦄": { animal: "unicorn", looks: [look("unicorn-1", "Pink unicorn with a flower"), look("unicorn-2", "White unicorn with a halo"), look("unicorn-3", "Purple unicorn with a bow"), look("unicorn-4", "Black unicorn with a crown")] },
+};
+const LOOK_OF = new Map(Object.entries(FACE_LOOKS).flatMap(([emoji, { looks }]) => looks.map((l) => [l.id, { ...l, emoji }])));
+/** Every face a kid can have: the 12 emoji and their looks. */
+export const ALL_FACES = [...FACES, ...LOOK_OF.keys()];
+export const isFace = (f) => ALL_FACES.includes(f);
+/** The emoji a face is a look of ("lion-2" → "🦁"; an emoji is itself). */
+export const faceEmoji = (f) => LOOK_OF.get(f)?.emoji ?? (FACES.includes(f) ? f : FACES[0]);
+/** A face's name for screen readers ("Golden lion in sunglasses"), or "" for a plain emoji. */
+export const faceName = (f) => LOOK_OF.get(f)?.name ?? "";
+/** A face as HTML: the emoji as text, or a look's picture (its emoji shows if the picture can't load). */
+export function faceHtml(f) {
+  const l = LOOK_OF.get(f);
+  if (!l) return FACES.includes(f) ? f : FACES[0];
+  return `<img class="face-look" src="/faces/${l.id}.svg" alt="${l.emoji}" title="${l.name}" draggable="false" style="width:1.2em;height:1.2em;vertical-align:-.2em">`;
+}
+/** Show a face inside an element (the emoji as text, or a look's picture; the emoji again if the picture can't load). */
+export function setFace(el, f) {
+  const l = LOOK_OF.get(f);
+  el.textContent = l ? "" : FACES.includes(f) ? f : FACES[0];
+  if (!l) return el;
+  const img = el.ownerDocument.createElement("img");
+  img.className = "face-look"; img.src = `/faces/${l.id}.svg`; img.alt = l.emoji; img.title = l.name; img.draggable = false;
+  img.style.cssText = "width:1.2em;height:1.2em;vertical-align:-.2em";
+  img.addEventListener("error", () => { el.textContent = l.emoji; }, { once: true });
+  el.append(img);
+  return el;
+}
 export const COLORS = ["#ffd166", "#ff9f80", "#8fd3a8", "#9ad0ff", "#c5b3ff", "#ffb3d1", "#f4a261", "#7fd1c8"];
 export const GRADES = ["PreK", "K", "1", "2", "3", "4", "5"];
 /** How a grade is said aloud. */
@@ -74,7 +118,7 @@ const forgetSync = (store, id) => { for (const k of syncKeysOf(id)) { try { stor
 export function addKid(store, { name = "", face, grade = "", mathGrade = "" } = {}) {
   const st = kidsState(store);
   const list = st?.list ?? [];
-  const kid = { id: newId(), name: cleanName(name), face: FACES.includes(face) ? face : FACES[list.length % FACES.length], color: COLORS[list.length % COLORS.length], grade: GRADES.includes(grade) ? grade : "", mathGrade: GRADES.includes(mathGrade) ? mathGrade : "" };
+  const kid = { id: newId(), name: cleanName(name), face: isFace(face) ? face : FACES[list.length % FACES.length], color: COLORS[list.length % COLORS.length], grade: GRADES.includes(grade) ? grade : "", mathGrade: GRADES.includes(mathGrade) ? mathGrade : "" };
   if (!st) { writeState(store, { active: kid.id, list: [kid] }); return kid; } // first kid: the saves already in the normal keys are theirs
   store.setItem(stashKey(kid.id), JSON.stringify({ v: 1, data: {} })); // a fresh kid starts with nothing
   writeState(store, { active: st.active, list: [...list, kid] });
@@ -88,7 +132,7 @@ export function updateKid(store, id, patch = {}) {
   const list = st.list.map((k) => (k.id !== id ? k : {
     ...k,
     ...("name" in patch ? { name: cleanName(patch.name) } : {}),
-    ...(FACES.includes(patch.face) ? { face: patch.face } : {}),
+    ...(isFace(patch.face) ? { face: patch.face } : {}),
     ...(COLORS.includes(patch.color) ? { color: patch.color } : {}),
     ...("grade" in patch ? { grade: GRADES.includes(patch.grade) ? patch.grade : "" } : {}),
     ...("mathGrade" in patch ? { mathGrade: GRADES.includes(patch.mathGrade) ? patch.mathGrade : "" } : {}),
@@ -190,7 +234,7 @@ export function importKid(store, payload) {
     if (!st && !wasEmptyDevice) { addKid(store, {}); st = kidsState(store); } // 1. the saves here become kid 1
     const list = st?.list ?? [];
     const kid = {
-      id: newId(), name: cleanName(p.name), face: FACES.includes(p.face) ? p.face : FACES[list.length % FACES.length],
+      id: newId(), name: cleanName(p.name), face: isFace(p.face) ? p.face : FACES[list.length % FACES.length],
       color: COLORS.includes(p.color) ? p.color : COLORS[list.length % COLORS.length], grade: GRADES.includes(p.grade) ? p.grade : "",
       mathGrade: GRADES.includes(p.mathGrade) ? p.mathGrade : "",
     };
@@ -241,13 +285,13 @@ export function mountFaceButton(doc = typeof document !== "undefined" ? document
   if (!doc.getElementById("kid-face-css")) {
     const css = doc.createElement("style");
     css.id = "kid-face-css";
-    css.textContent = ".kid-face{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--kc,#ffd166);border:3px solid #fff;box-shadow:0 2px 0 rgb(0 0 0/.2);font-size:26px;line-height:1;text-decoration:none;margin:0 2px}.kid-face.right{margin:0 8px 0 auto}.kid-face.right+.nav{margin-left:0}.kid-face:active{transform:translateY(2px);box-shadow:none}.kid-face.float{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:50}";
+    css.textContent = ".kid-face{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--kc,#ffd166);border:3px solid #fff;box-shadow:0 2px 0 rgb(0 0 0/.2);font-size:26px;line-height:1;text-decoration:none;margin:0 2px}.kid-face .face-look{width:30px!important;height:30px!important;vertical-align:middle!important}.kid-face.right{margin:0 8px 0 auto}.kid-face.right+.nav{margin-left:0}.kid-face:active{transform:translateY(2px);box-shadow:none}.kid-face.float{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:50}";
     doc.head.appendChild(css);
   }
   const a = doc.createElement("a");
   a.className = "kid-face";
   a.style.setProperty("--kc", kid.color);
-  a.textContent = kid.face;
+  setFace(a, kid.face);
   const label = kid.name ? `Who's playing? Now playing: ${kid.name}` : "Who's playing?";
   a.setAttribute("aria-label", label); a.title = label;
   const win = doc.defaultView ?? globalThis;

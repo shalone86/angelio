@@ -165,13 +165,14 @@ async function addKidButton() {
   const after = document.querySelector(".sk-open");
   if (!after) return;
   let kid = null;
-  try { kid = (await import("/js/kids.js")).activeKid(); } catch { /* no kids module or storage: show 🙂 */ }
+  let kidsMod = null;
+  try { kidsMod = await import("/js/kids.js"); kid = kidsMod.activeKid(); } catch { /* no kids module or storage: show 🙂 */ }
   if (document.querySelector(".kid-btn")) return;
   const a = document.createElement("a");
   a.className = "kid-btn";
   a.setAttribute("aria-label", "Who's playing? Switch or add a kid");
   a.title = kid?.name ? `Who's playing? Now: ${kid.name}` : "Who's playing?";
-  a.textContent = kid?.face || "🙂";
+  if (kid?.face && kidsMod) kidsMod.setFace(a, kid.face); else a.textContent = "🙂";
   if (kid?.color) a.style.setProperty("--kc", kid.color);
   const setHref = () => { a.href = `/kids/?back=${encodeURIComponent(location.pathname + location.search + location.hash)}`; };
   setHref();

@@ -1,0 +1,369 @@
+# The ninth "What We Believe" lesson, a 3D click-along (Dec 21, 2026). Home base is the classroom; it cuts away to the garden
+# tomb at dawn, the apostles' room (Mary Magdalene brings the news in the morning; Jesus comes that night and eats fish), the
+# Eastern icon of the Resurrection as a real place, and his Byzantine church on a Sunday and on Easter night.
+# No intro or outro. Computer voice. All characters are his; Mary Magdalene is new (tools/char-variation.py).
+title: Jesus Is Risen!
+slug: jesus-is-risen
+status: reviewed
+course: believe-3d
+number: 9
+excerpt: >-
+  On the third day the tomb was empty! Jesus really rose from the dead, and one day he will raise us up, too. For kids.
+watch_id: jesus-is-risen
+replaces: [what-is-the-resurrection-of-christ]
+kits: [believe, places-bible, places-world, town, risen]
+kicker: What We Believe · Lesson 9
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+  respell: { Pascha: Paska }   # the plain spelling came out as "Passa", "Pah-skuh" as "Pasku" (his note); this one ends in a clear "ah"
+music:
+  song: praise-bright
+  volume: 0.08
+thumb:
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
+  title: "Jesus Is Risen!"
+  cam: [0.0, 0.12, 1.0]
+  zoom: 1.35
+  hero:
+    - { figure: jesus-risen-orans, size: 1.55, pos: [0, 0, 0.1], look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: mary-magdalene-idle, size: 0.95, pos: [-1.36, 0, -0.1], face: 0.35, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: angel-halo-pray, size: 1.05, pos: [1.36, 0, -0.1], face: -0.35, look: { hair: "#7a4a24", eyes: "#2a1a10", skin: "#d8a070" } }
+stage:
+  set: classroom
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    # the class is a mix of children (his note, Dec 21)
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f9a48", shoes: "#5a3a1e" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+    s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", dress: "#e8574a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Jesus Is Risen!" }
+    globe: { kit: globe, mark: table }
+  away:
+    garden:
+      set: easter-garden
+      cast:
+        mary-m: { body: woman, figure: mary-magdalene-idle, mark: w1, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+        w-a: { body: woman, figure: woman-veil-idle, mark: w2, recolor: { "#f4efe6": "#6a7a9a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#4a5a7a", belt: "#2a2020", shoes: "#3a2a20" } }
+        w-b: { body: woman, figure: woman-veil-idle, mark: w3, recolor: { "#f4efe6": "#e0c890" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a6a4a", belt: "#4a3020", shoes: "#3a2a20" } }
+        angel: { body: woman, figure: angel-halo-pray, mark: angel-tomb, look: { hair: "#7a4a24", eyes: "#2a1a10", skin: "#d8a070" } }
+        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: gardener, hidden: true, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    news:
+      set: apostles-room
+      night: false
+      cast:
+        mary-n: { body: woman, figure: mary-magdalene-idle, mark: mary-door, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+        peter-n: { body: man, figure: peter-fisherman-idle, mark: p3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-n: { body: man, figure: john-fisherman-idle, mark: p4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        andrew-n: { body: man, figure: andrew-fisherman-idle, mark: p2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james-n: { body: man-beard, figure: james-fisherman-idle, mark: p5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        philip-n: { body: man-beard, figure: joseph-idle, mark: p1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart-n: { body: man-beard, figure: joseph-idle, mark: p6, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+    room:
+      set: apostles-room
+      cast:
+        jesus-u: { body: man-beard, figure: jesus-risen-idle, mark: risen, hidden: true, pose: pray, poses: { kneel: jesus-risen-orans }, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter: { body: man, figure: peter-fisherman-idle, mark: p3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john: { body: man, figure: john-fisherman-idle, mark: p4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        andrew: { body: man, figure: andrew-fisherman-idle, mark: p10, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james: { body: man-beard, figure: james-fisherman-idle, mark: p5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        philip: { body: man-beard, figure: joseph-idle, mark: p1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart: { body: man-beard, figure: joseph-idle, mark: p6, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew: { body: man-beard, figure: joseph-idle, mark: p2, recolor: { "#b8863b": "#8a6a2a", "#3f6b4a": "#6a3a2a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        jude: { body: man-beard, figure: joseph-idle, mark: p7, recolor: { "#b8863b": "#4a6a3a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+        james-2: { body: man-beard, figure: joseph-idle, mark: p8, recolor: { "#b8863b": "#a85a3a", "#3f6b4a": "#e0d0b0" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a" } }
+        simon: { body: man-beard, figure: joseph-idle, mark: p9, recolor: { "#b8863b": "#3f5a8a", "#3f6b4a": "#c8b48a" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#a8703e" } }
+    icon:
+      set: resurrection-icon
+      cast:
+        jesus-i: { body: man-beard, figure: jesus-risen-orans, mark: risen, glow: "#fff2c0", glowAmount: 0.05, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        adam: { body: man, figure: adam-idle, mark: adam, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
+        eve: { body: woman, figure: eve-idle, mark: eve, poses: { sheet: woman-poses }, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c68c5a", dress: "#b98b5a", belt: "#7a5532", shoes: "#c68c5a" } }
+        david: { body: man-beard, figure: king-david-idle, mark: l1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        solomon: { body: man-beard, figure: solomon-idle, mark: l2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        baptist: { body: man-beard, figure: john-baptist-idle, mark: l3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#b07a4a" } }
+        moses: { body: grandfather, figure: moses-idle, mark: r1, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        isaiah: { body: man-beard, figure: isaiah-idle, mark: r2, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#c68c5a" } }
+        abraham: { body: grandfather, figure: abraham-idle, mark: r3, look: { eyes: "#2a1a10", skin: "#b88a5a" } }
+    sunday:
+      set: easter-church-day
+      cast:
+        priest-d: { body: man-beard, figure: east-priest-idle, mark: priest-turn, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        dad-d: { body: man-beard, figure: man-beard-idle, mark: g1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        mom-d: { body: woman, figure: woman-idle, mark: g2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#d8803a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        boy-d: { body: child, figure: child-idle, mark: g3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+        gma-d: { body: grandmother, figure: grandmother-idle, mark: g6, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        mom2-d: { body: woman, figure: woman-idle, mark: g5, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#a83a4a", belt: "#2a2020", shoes: "#2a2020" } }
+        girl-d: { body: child-girl, figure: child-girl-idle, mark: g7, bow: "#ffffff", look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#6ab0d8", shoes: "#3a2a20" } }
+      props:
+        church-d: { kit: open-church, model: church-byzantine, mark: church }
+        house-1d: { kit: model, model: town-house-cottage, mark: house-l, colors: { wall: "#e8d8b8", roof: "#a8503a", door: "#3f6b4a" } }
+        house-2d: { kit: model, model: town-house-corner, mark: house-r, colors: { wall: "#c8d4dc", roof: "#5a5a72", door: "#8a3a3a" } }
+    pascha:
+      set: easter-church-night
+      cast:
+        priest-p: { body: man-beard, figure: east-priest-idle, mark: priest, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        server-1: { body: child, bob: true, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        server-2: { body: child, bob: true, figure: server-candle-idle, mark: server-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        n1: { body: woman, figure: woman-idle, mark: g1, pose: hold-one, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a2f3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        n2: { body: man-beard, figure: man-beard-idle, mark: g2, pose: hold-one, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#2a2020", shoes: "#2a2020" } }
+        n3: { body: child-girl, figure: child-girl-idle, mark: g3, pose: hold-one, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#2a2020" } }
+        n4: { body: woman, figure: woman-idle, mark: g4, pose: hold-one, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#d8803a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n5: { body: man, figure: man-idle, mark: g5, pose: hold-one, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n6: { body: woman, figure: woman-idle, mark: g6, pose: hold-one, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#a83a4a", belt: "#2a2020", shoes: "#2a2020" } }
+        n7: { body: child, figure: child-idle, mark: g7, pose: hold-one, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+        n8: { body: man-beard, figure: man-beard-idle, mark: g8, pose: hold-one, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+      props:
+        church-n: { kit: open-church, model: church-byzantine, mark: church, lit: true, warm: true }
+        house-1n: { kit: model, model: town-house-cottage, mark: house-l, lit: true, warm: true, colors: { wall: "#e8d8b8", roof: "#a8503a", door: "#3f6b4a" } }
+        house-2n: { kit: model, model: town-house-corner, mark: house-r, lit: true, warm: true, colors: { wall: "#c8d4dc", roof: "#5a5a72", door: "#8a3a3a" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The tomb is empty, and the women bring the news
+  - id: lead-1
+    say: Have you ever been so sad, and then so happy you wanted to shout? Jesus died on a Friday, and his friends laid him in a tomb. Then came Sunday morning. The Catechism says
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave, kid: hands-back }
+      - { at: Jesus died, dad: { pose: pockets, head: left } }
+      - { at: Then came, dad: { pose: think, head: ahead } }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-1
+    say: Why do you seek the living among the dead? He is not here, but has risen.
+    quote: { cite: Catechism 640, highlight: has risen }
+    cues:
+      - { at: 0, go: garden, camera: women, card: quote, light: tomb.stone, dad: stand, mary-m: hands-back, w-a: hold-one, w-b: hold-one, holds: { jar1: w-a, jar2: w-b } }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled
+      away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her
+      name. Mary! And she knew. It was Jesus! So Mary hurried to tell the apostles, I have seen the Lord!
+    cues:
+      - { at: Some women, w-b: { head: left } }
+      - { at: But the big, mary-m: think, w-b: { head: ahead } }
+      - { at: The tomb was, camera: inside }
+      - { at: One of the, camera: meet, hide: [w-a, w-b, angel], holds: { jar1: none, jar2: none }, mary-m: { walk: mary-weep, pose: stand, head: down, eyes: sad } }
+      - { at: Then a man, show: jesus-g, mary-m: { head: ahead } }
+      - { at: And she knew, mary-m: { walk: mary-turn, eyes: normal, pose: stand } }
+      - { at: It was Jesus, mary-m: { pose: pray-standing, head: ahead } }
+      - { at: So Mary hurried, go: news, camera: news, mary-n: { walk: mary-in }, peter-n: { pose: stand, eyes: sad }, john-n: { pose: arms-crossed, head: right }, andrew-n: { pose: think }, james-n: { head: down }, philip-n: { pose: hands-back }, bart-n: { head: right } }
+      - { at: I have seen, mary-n: wave, peter-n: { eyes: normal, pose: think }, john-n: { pose: stand, head: ahead }, james-n: { head: ahead } }
+
+  - id: messengers
+    say: Who told the apostles first? A king, some soldiers, or the women?
+    ask:
+      choose:
+        - { text: A king, say: A king }
+        - { text: Some soldiers, say: some soldiers }
+        - { text: The women, say: the women }
+      answer: 3
+      recap: { say: "Who told the apostles first? A king, some soldiers, or the women?", q: "Who told the apostles first?", cues: [{ at: 0, dad: pockets }, { at: or the women, kid: hands-back }] }
+    cues: []
+
+  # 2. It really happened
+  - id: lead-3
+    say: The women! But was it only a dream? No! The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: hands-back, kid: arms-crossed }
+      - { at: But was it, dad: { pose: think, head: left } }
+      - { at: The Catechism, dad: { pose: point, head: ahead }, kid: stand }
+
+  - id: quote-3
+    say: The mystery of Christ's resurrection is a real event
+    quote: { cite: Catechism 639, highlight: a real event }
+    cues:
+      - { at: 0, go: room, camera: wide, card: quote, peter: { pose: think }, john: { pose: arms-crossed, head: right }, andrew: { pose: hands-back }, james: { head: left }, philip: { pose: hands-back }, matthew: { pose: arms-crossed }, simon: { head: left } }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Real means it truly happened. That night, the apostles were behind locked doors. And Jesus came and stood
+      with them! They thought he was a ghost. So he asked for something to eat. They gave him a piece of fish, and he ate it! A
+      ghost can't do that.
+    cues:
+      - { at: And Jesus came, show: jesus-u, peter: { pose: stand, head: left }, john: { pose: stand, head: right }, andrew: { head: right }, philip: { head: left }, matthew: { head: left }, bart: { head: right }, james: { head: right } }
+      - { at: They thought, camera: wide, peter: { eyes: sad }, john: { eyes: sad }, andrew: { eyes: sad } }
+      - { at: So he asked, camera: risen, peter: { eyes: normal }, john: { eyes: normal, pose: hands-back }, andrew: { eyes: normal } }
+      - { at: They gave, jesus-u: { pose: hold-out }, andrew: { pose: hold-out }, holds: { fish: andrew } }
+      - { at: and he ate, jesus-u: { head: down }, holds: { fish: jesus-u } }
+      - { at: A ghost, jesus-u: { head: ahead }, andrew: { pose: stand } }
+
+  - id: noghost
+    say: How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?
+    ask:
+      choose:
+        - { text: He hid, say: He hid }
+        - { text: He ate some fish, say: he ate some fish }
+        - { text: He fell asleep, say: he fell asleep }
+      answer: 2
+      recap: { say: "How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?", q: "How did Jesus show he was not a ghost?", cues: [{ at: 0, dad: stand }, { at: he ate some, s2: think }] }
+    cues: []
+
+  # 3. We will rise, too
+  - id: lead-4
+    say: He ate some fish! And Jesus rose for you and me, too! The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: pockets }
+      - { at: And Jesus, dad: { pose: hands-back, head: left } }
+      - { at: The Catechism, dad: { pose: point, head: ahead }, kid: hands-back }
+
+  - id: quote-4
+    say: by his Resurrection, he opens for us the way to a new life.
+    quote: { cite: Catechism 654, highlight: a new life }
+    cues:
+      - { at: 0, go: icon, camera: wide, card: quote, light: icon.light, adam: hold-out, eve: hold-wide, solomon: { head: right }, baptist: { pose: hands-back }, isaiah: { head: left } }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      This is how Eastern icons show it. Jesus breaks down the doors of death! He takes Adam and Eve by the
+      hand, and pulls them up out of their graves. One day he will raise us up, too, body and soul. So when someone we love dies,
+      we are sad, but we have hope. We can be together again.
+    cues:
+      - { at: He takes, camera: hands }
+      - { at: One day, camera: wide, baptist: { head: left } }
+      - { at: So when, go: home, camera: wide, dad: { pose: hands-back, head: left }, kid: { pose: stand, head: down } }
+      - { at: but we have, dad: { pose: point, head: ahead }, kid: { pose: hands-back, head: ahead } }
+
+  - id: raiseus
+    say: What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?
+    ask:
+      choose:
+        - { text: Raise us up, say: Raise us up }
+        - { text: Forget about us, say: forget about us }
+        - { text: Turn us into angels, say: turn us into angels }
+      answer: 1
+      recap: { say: "What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?", q: "What will Jesus do for us one day?", cues: [{ at: 0, dad: hands-back }, { at: forget about, s1: arms-crossed }] }
+    cues: []
+
+  # 4. We celebrate it every Sunday
+  - id: lead-5
+    say: Raise us up! So when do we celebrate? An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: pockets, kid: stand }
+      - { at: So when do, dad: think, kid: think }
+      - { at: An Eastern, dad: point }
+
+  - id: quote-5
+    say: On Sunday ... the Church celebrates the Resurrection of Christ
+    quote: { cite: Christ – Our Pascha 233, highlight: On Sunday }
+    cues:
+      - { at: 0, go: sunday, camera: wide, card: quote, light: church-d.doors, priest-d: wave, dad-d: hands-back, mom-d: { head: left }, mom2-d: { pose: hands-back }, girl-d: wave }
+      - { at: end, card: none }
+
+  - id: explain-5
+    say: >-
+      That is why we go to church on Sunday. And once a year comes the biggest feast of all, Easter! Many Eastern Christians call
+      it Pascha. In the dark of night, they walk around the church with candles. The priest knocks on the doors with his cross,
+      and the doors open wide! And they tell each other, Christ is risen! Indeed, he is risen!
+    cues:
+      - { at: we go to church, camera: doors, boy-d: { walk: in-1 }, girl-d: { walk: in-2, pose: stand }, priest-d: stand, mom-d: hands-back }
+      - { at: In the dark, go: pascha, camera: wide, holds: { candle1: n1, candle2: n2, candle3: n3, candle4: n4, candle5: n5, candle6: n6, candle7: n7, candle8: n8, cross: priest-p }, priest-p: hold-one }
+      - { at: The priest knocks, camera: doors }
+      - { at: and the doors, light: church-n.doors }
+      - { at: And they tell, camera: faces, priest-p: { walk: priest-turn, pose: hold-one }, n2: { head: ahead }, n4: { head: left }, n5: { head: ahead }, n8: { head: right } }
+
+  - id: celebrate
+    say: When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?
+    ask:
+      choose:
+        - { text: Only one time, say: Only one time }
+        - { text: When it snows, say: when it snows }
+        - { text: Every Sunday, say: every Sunday }
+      answer: 3
+      recap: { say: "When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?", q: "When do we celebrate that Jesus is risen?", cues: [{ at: 0, dad: pockets }, { at: or every, kid: hands-back }] }
+    cues: []
+
+  - id: teach
+    say: >-
+      Every Sunday! Now you're the teacher! Which sentence goes on the board? Jesus was only asleep. Jesus rose from the dead. Or,
+      Jesus' friends had a dream?
+    ask:
+      choose:
+        - { text: Jesus was only asleep., say: Jesus was only asleep }
+        - { text: Jesus rose from the dead., say: Jesus rose from the dead }
+        - { text: "Jesus' friends had a dream.", say: "Jesus' friends had a dream" }
+      answer: 2
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave }
+      recap:
+        say: True or false? Jesus is alive right now.
+        q: "True or false? Jesus is alive right now."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, dad: think }, { at: alive right, s2: hands-back }]
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: Now you're, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, dad: hands-back }
+      - { at: Or, s2: think }
+
+  - id: taught
+    say: Your class learned it! Jesus is alive!
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s2: wave }
+      - { at: Jesus is, dad: pockets, s1: pockets }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid }, dad: stand }
+
+  - id: goodbye
+    say: Great remembering! And when somebody tells you, Christ is risen, you can answer, indeed, he is risen! See you next time.
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: stand, s1: stand }
+      - { at: And when, dad: hands-back, s2: stand }
+      - { at: See you, dad: wave, s1: wave }
+      - { at: next time, kid: wave }
+
+sources:
+  - { id: ccc, label: "Catechism of the Catholic Church (the Resurrection)", url: "https://www.vatican.va/archive/ENG0015/__P1S.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: On the third day the women found the tomb empty, and heard that Jesus is risen.
+    in: [lead-1, quote-1, explain-1, teach]
+    quotes:
+      - { from: ccc, cite: CCC 640, text: "He is not here, but has risen." }
+      - { from: ccc, cite: CCC 640, text: "the empty tomb was still an essential sign for all" }
+      - { from: cop, cite: Christ – Our Pascha 233, text: "Angels announced to the myrrh-bearing women" }
+    note: "Luke 24:1-8 (spices, the stone rolled away); one angel as in Matthew 28:2-7."
+  - says: The women were the first messengers; Mary Magdalene met the risen Jesus.
+    in: [explain-1, messengers]
+    quotes:
+      - { from: ccc, cite: CCC 641, text: "the women were the first messengers of Christ's Resurrection for the apostles themselves." }
+    note: "Mary at the tomb, the gardener, her name, \"I have seen the Lord\": John 20:11-18."
+  - says: The Resurrection really happened; Jesus is not a ghost, and he ate with his disciples.
+    in: [lead-3, quote-3, explain-3, noghost]
+    quotes:
+      - { from: ccc, cite: CCC 639, text: "The mystery of Christ's resurrection is a real event" }
+      - { from: ccc, cite: CCC 645, text: "By means of touch and the sharing of a meal, the risen Jesus establishes direct contact with his disciples." }
+      - { from: ccc, cite: CCC 645, text: "he is not a ghost" }
+    note: "Luke 24:36-43 (a piece of fish) and John 20:19 (locked doors)."
+  - says: By rising, Jesus opens the way to new life, and he will raise us, too.
+    in: [lead-4, quote-4, explain-4, raiseus]
+    quotes:
+      - { from: ccc, cite: CCC 654, text: "by his Resurrection, he opens for us the way to a new life." }
+      - { from: ccc, cite: CCC 655, text: "the risen Christ himself is the principle and source of our future resurrection" }
+      - { from: cop, cite: Christ – Our Pascha 234, text: "The Resurrection of Christ is the guarantee of our own resurrection" }
+    note: "The icon is the Eastern icon of the Resurrection (the Descent into Hades): Christ on the broken doors, raising Adam and Eve."
+  - says: The Church celebrates the Resurrection every Sunday, and at Easter (Pascha) with a procession by candlelight.
+    in: [lead-5, quote-5, explain-5, celebrate, goodbye]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 233, text: "the Church celebrates the Resurrection of Christ as the first day of the" }
+      - { from: cop, cite: Christ – Our Pascha 235, text: "leave the church with lit candles and process three times around the" }
+      - { from: cop, cite: Christ – Our Pascha 235, text: "knocking with his hand-cross" }

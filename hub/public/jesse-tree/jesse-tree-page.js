@@ -8,6 +8,8 @@
 import { jesseDay, cleanSave, statusLine, SAVE_KEY, ORNAMENTS } from "/js/jesse-tree.js";
 import { jesseVoice } from "/js/jesse-voice.js";
 import { TRY, KIND_ICON } from "/js/jesse-try.js";
+import { initGamepad } from "/js/gamepad.js";
+initGamepad(); // a game controller moves around this page too (kit/gamepad.js: A opens, B goes back)
 
 const $ = (id) => document.getElementById(id);
 const preview = new URLSearchParams(location.search).get("jesse");

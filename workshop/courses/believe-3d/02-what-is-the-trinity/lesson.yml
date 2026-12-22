@@ -18,7 +18,7 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#2a1868", "#5632a8", "#8b52cf"]
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
   cam: [0.34, 0.24, 1.0]
   hero:
     - { kit: trinity, place: [father, son, spirit] }

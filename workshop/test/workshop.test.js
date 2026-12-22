@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { watchQuiz, watchLesson } from "../scripts/watch-lesson.mjs";
+import { inLessonOrder, keepClassic, watchQuiz, watchLesson } from "../scripts/watch-lesson.mjs";
 import { validateLibrary } from "../../hub/public/js/watch-content.js";
 
 test("the .vox reader is the same as Angelio's (scripts/vox.mjs is a copy of hub/public/js/vox.js)", () => {
@@ -38,6 +38,12 @@ test("a whole lesson goes into the Watch & Sing library and passes its rules", (
 });
 
 import {withLook, LOOK_MARK} from '../video/voxel-draw.js';
+test("a numbered course keeps its lessons in number order in Watch & Sing", () => {
+  assert.deepEqual(inLessonOrder(["one", "ten", "nine"], { one: 1, nine: 9, ten: 10 }), ["one", "nine", "ten"]);
+  // a lesson without a number stays in its place; a number without a lesson on the shelf adds nothing
+  assert.deepEqual(inLessonOrder(["three", "old video", "one"], { one: 1, two: 2, three: 3 }), ["one", "old video", "three"]);
+});
+
 test('a voxel picture\'s look swaps only his marker colors', () => {
   const art = {kind: 'voxel', fps: 4, size: [1, 1, 1], palette: [null, '#255359', '#FAD689', '#0b346e', '#ff77a8', '#24936e'], frames: []};
   const out = withLook(art, {hair: '#1b1410', skin: '#B97F55', chasuble: '#6b3fa0'});
@@ -48,4 +54,12 @@ test('a voxel picture\'s look swaps only his marker colors', () => {
   assert.equal(withLook({...art, palette: [null, '#ffcc66']}, {chasuble: '#2e5fa8'}).palette[1], '#2e5fa8'); // a Byzantine phelonion
   assert.deepEqual(withLook({...art, palette: [null, '#cccc99', '#0066ff', '#ffcc99', '#ffcccc']}, {skin: '#5a3622', eyes: '#3f7a4a', shirt: '#c8262f'}).palette,
     [null, '#5a3622', '#3f7a4a', '#c8262f', '#ffcccc']); // his Nov 22 palette; shoes not picked
+});
+
+test("a 3D lesson that takes an old video's id leaves the video in Classic Videos", () => {
+  const lib = { lessons: [{ id: "a", video: "a.mp4" }, { id: "b", lesson3d: "b.json" }], courses: [{ id: "angels", items: ["a", "b"] }, { id: "believe", items: ["a"] }] };
+  assert.equal(keepClassic(lib, "a", "believe"), true);
+  assert.deepEqual(lib.lessons.map((l) => l.id), ["a-classic", "a", "b"]);
+  assert.deepEqual(lib.courses.map((c) => c.items), [["a-classic", "b"], ["a"]]);
+  assert.equal(keepClassic(lib, "a", "believe"), false); assert.equal(keepClassic(lib, "b", "believe"), false); assert.equal(keepClassic(lib, "new", "believe"), false);
 });

@@ -1,0 +1,62 @@
+// Does anything go through anything? (his notes, Dec 21, 2026: arms through a tomb, a staff and a candle through a face)
+// For every visible person at every cue, on several moments of the idle, voxel by voxel:
+//   held     a held thing (`holds:`) inside anyone's head or body
+//   staff    something in a figure's own hand (staff, harp) inside his own head as it turns
+//   scenery  a figure's voxels inside a box of the scene (a tomb's wall, a table)
+// Run with a Studio open: node tools/lesson-clip-check.cjs believe-3d/09-jesus-is-risen [port]   (PLAYWRIGHT=path if needed)
+const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
+(async () => {
+  const b = await chromium.launch({ channel: "chrome", args: ["--use-angle=metal"] }), p = await b.newPage();
+  p.on("pageerror", (e) => console.log("ERR", e.message));
+  await p.goto(`http://localhost:${process.argv[3] || 5278}/three?id=${process.argv[2]}`);
+  await p.waitForFunction(() => window.LessonPlayer?.timeline?.cues?.length, null, { timeout: 30000 }); await p.waitForTimeout(1500);
+  console.log(await p.evaluate(() => {
+    const P = LessonPlayer; P.pause();
+    const st = LessonCore.buildStage(THREE, P.lesson, { images: P.images, makeCanvas: P.newCanvas });
+    const times = [...new Set(P.timeline.cues.flatMap((c) => [...(JSON.stringify(c).includes("holds") ? [0, 0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.9].map((d) => c.t + d) : []), c.t + 0.25, c.t + 0.5, c.t + 1.3, c.t + 2.6]).map((t) => +t.toFixed(1)))].sort((a, b) => a - b);
+    const bad = {}, M = new THREE.Matrix4(), v = new THREE.Vector3(), q = new THREE.Vector3();
+    const shown = (o, root) => { for (let x = o; x; x = x.parent) { if (!x.visible) return false; if (x === root) return true; } return false; };
+    // the voxels of a thing: middle, inverse matrix (to test a point in it), half size
+    const voxels = (g, root, keep = () => true) => {
+      const out = [];
+      g.traverse((o) => {
+        if (!o.isInstancedMesh || !shown(o, root) || !keep(o)) return;
+        o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox, h = (bb.max.x - bb.min.x) / 2; if (h <= 0) return;
+        for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); const m = new THREE.Matrix4().multiplyMatrices(o.matrixWorld, M); v.set(0, 0, 0).applyMatrix4(m); out.push({ x: v.x, y: v.y, z: v.z, inv: m.invert(), h }); }
+      });
+      return out;
+    };
+    const inside = (a, b, k) => { if (Math.abs(a.y - b.y) > 0.3 || Math.abs(a.x - b.x) > 0.3 || Math.abs(a.z - b.z) > 0.3) return false; q.set(a.x, a.y, a.z).applyMatrix4(b.inv); const d = Math.max(Math.abs(q.x), Math.abs(q.y), Math.abs(q.z)); if (d < b.h * k) deep = Math.max(deep, 1 - d / b.h / 2); return d < b.h * k; };
+    let deep = 0; const boxesOf = new Map();
+    const boxes = (scene) => {
+      if (boxesOf.has(scene)) return boxesOf.get(scene);
+      const people = new Set(Object.values(st.cast).map((a) => a.group)), out = [];
+      scene.traverse((o) => { if (!o.isMesh || o.isInstancedMesh || o.geometry.type !== "BoxGeometry" || o.material.transparent) return; for (let x = o; x; x = x.parent) if (people.has(x) || x.userData.box) return; const g = o.geometry.parameters; out.push({ o, inv: o.matrixWorld.clone().invert(), s: [g.width / 2, g.height / 2, g.depth / 2], ground: o.getWorldPosition(v).y + g.height / 2 < 0.12 }); });
+      boxesOf.set(scene, out); return out;
+    };
+    let n = 0;
+    const note = (k, t, c) => { const s = P.timeline.sections.find((x) => t >= x.t0 && t < x.t1); const e = (bad[k] ??= { c: 0, at: new Set() }); e.c = Math.max(e.c, c); e.at.add((s?.id ?? "?") + "@" + Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0")); };
+    for (const t of times) for (const idle of [t, t + 4.7]) {
+      st.update(t, idle); st.scene.updateMatrixWorld(true);
+      const who = Object.entries(st.cast).filter(([, a]) => shown(a.group, st.scene)).map(([k, a]) => {
+        const all = voxels(a.group, st.scene), heads = new Set(); a.group.traverse((o) => { const pv = o.userData.headPivot; if (pv) pv.traverse((x) => heads.add(x)); });
+        const head = voxels(a.group, st.scene, (o) => heads.has(o)), body = voxels(a.group, st.scene, (o) => !heads.has(o));
+        return { k, all, head, body, neck: head.length ? Math.min(...head.map((c) => c.y)) : 9 };
+      }); n += who.length;
+      const things = []; st.scene.traverse((o) => { if (o.userData.box && o.position.y > -1) things.push(o); });
+      for (const h of things) {
+        const hv = voxels(h, st.scene);
+        for (const w of who) { const c = hv.filter((a) => w.all.some((b) => inside(a, b, 0.96))).length; if (c > 0) note(`held thing in ${w.k}`, t, c); }
+      }
+      for (const w of who) {
+        // his own staff: voxels that aren't his head but stand at the height of his face, beside it
+        deep = 0; const up = w.body.filter((c) => c.y > w.neck + 0.2), c = up.filter((a) => w.head.some((b) => inside(a, b, 1.85))).length;
+        if (c > 0) note(`staff or raised hand of ${w.k} in his head (${Math.round(deep * 100)}% of a voxel deep)`, t, c);
+        let k = 0, hit = ""; for (const a of w.all) for (const b of boxes(st.scene)) { if (b.ground || !b.o.visible) continue; q.set(a.x, a.y, a.z).applyMatrix4(b.inv); if (Math.abs(q.x) < b.s[0] + 0.06 && Math.abs(q.y) < b.s[1] + 0.06 && Math.abs(q.z) < b.s[2] + 0.06) { k++; const p = b.o.getWorldPosition(v); hit = [p.x, p.y, p.z].map((n) => n.toFixed(1)) + " size " + b.s.map((n) => (n * 2).toFixed(2)); break; } }
+        if (k) note(`${w.k} in the scenery (${hit})`, t, k);
+      }
+    }
+    return `${n} people looked at\n` + (Object.entries(bad).map(([k, e]) => `  ${k}: ${e.c} voxels, ${[...e.at].slice(0, 6).join(" ")}`).join("\n") || "  nothing goes through anything");
+  }));
+  await b.close(); process.exit(0);
+})();

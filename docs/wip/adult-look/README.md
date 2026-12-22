@@ -256,6 +256,18 @@ outside request blocked: it runs). It has Play along and Just watch, so it can s
 that same file; how many and in what order is his list to make. Publishing to Ghost needs his Ghost key, which
 lives on his Mac.
 
+## 14. With main's engine (Dec 22: main brought into this branch for the pull request)
+
+![Confession and Marriage before, and with main's engine](after-main.jpg)
+
+Main had moved on while these lessons were made (soft shadows, breathing, moving hair, painted statues in the church).
+**What changed in the two approved lessons:** shadow edges are soft, a shadow is a little less black, and the church's
+two statues are his new painted ones. Staging, cards and words are the same (ten moments of each, side by side).
+**Doesn't yet:** the tall people don't breathe, lean or move their hair (main's kids' people do): a smooth lesson's
+person is one skin, not blocks that can each move. The videos already on the site were filmed before this; a video
+made again would get the soft shadows.
+**Checked:** the kids' lessons come out of the merged engine the same as from main, frame for frame (see the pull request).
+
 ## Earlier: the gallery with a real painting
 
 ![The four looks](compare.jpg)

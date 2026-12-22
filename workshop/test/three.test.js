@@ -59,6 +59,11 @@ test("3D cast: a poses file with frames 13 to 15 walks on four frames and can pr
   assert.deepEqual([...his.walk], [2, 3]);
   assert.equal(his["pray-stand"], undefined);                         // the engine shows him standing
   assert.ok("pray-stand" in C.POSES);
+  // His own pointing frame (12) is what he points with, tall frames or not. (A slip once joined "else, make a pointing
+  // pose from his reach" to the line for frame 15: every one of his people then pointed with a made pose, not his own.)
+  const pointing = C.sheetFrames(Array.from({ length: 13 }, (_, i) => one(i)), "#0066ff");
+  assert.equal(pointing.ids.point[0], 12);
+  assert.match(fs.readFileSync(path.join(THREE, "core.js"), "utf8"), /if \(has\(12\)\) ids\.point = \[12\];\n\s*else if \(has\(7\)\) \{/, "the made pointing pose is only for a body without frame 12");
 });
 
 test("3D cast: a doubled head (the grown-up host) turns whole, chin and beard too; his own head splits as before", () => {
@@ -103,7 +108,7 @@ test("3D smooth look: a model is one skin (only the faces that show, corners sha
   assert.ok(core.blocks(T, cells, 0.1, new T.MeshLambertMaterial()).isInstancedMesh, "no smooth asked: cubes");
   for (const smooth of [true, "soft", "round"]) {
     const mat = new T.MeshLambertMaterial(), skin = core.blocks(T, cells, 0.1, mat, smooth), g = skin.geometry;
-    assert.ok(!skin.isInstancedMesh && skin.userData.skin && mat.vertexColors, `${smooth}: one plain mesh with its colors on the corners`);
+    assert.ok(!skin.isInstancedMesh && skin.userData.oneSkin && mat.vertexColors, `${smooth}: one plain mesh with its colors on the corners`);
     // 4 blocks have 24 faces; the L hides 2 pairs (4 faces): 20 show, two triangles each
     assert.equal(g.index.array.length, 20 * 6, `${smooth}: only the faces that show`);
     assert.equal(g.attributes.position.array.length, 20 * 4 * 3);
@@ -397,14 +402,18 @@ test("the Script tab's edits change a 3D lesson's line and choices, and never a 
 });
 
 test("3D video frames: the cards are drawn over the 3D picture, never on a wiped canvas (both ways of making the video)", () => {
-  // drawOverlay() clears its canvas for the screen (the overlay has a canvas of its own there); a video frame has the
-  // 3D picture on the same canvas already, so both exports say over: true (Dec 21, 2026: videos came out black with cards)
+  // drawOverlay() clears its canvas for the screen (the overlay has a canvas of its own there). A video frame has the 3D
+  // picture on its canvas already (Dec 21, 2026: videos came out black with cards), so both exports draw the words on a
+  // canvas of their own and lay that over the picture; a script that draws straight on the frame says over: true.
   const player = fs.readFileSync(path.join(THREE, "player.js"), "utf8"), exp = fs.readFileSync(path.join(THREE, "export.js"), "utf8");
   assert.match(player, /if \(!o\.over\) c\.clearRect\(0, 0, W, H\);/);
   for (const [name, src] of [["player.js", player], ["export.js", exp]]) {
-    const calls = [...src.matchAll(/\.drawImage\(xc, 0, 0\);\s*(?:P\.)?drawOverlay\(([^;]*)\);/g)];
+    const calls = [...src.matchAll(/(\w+)\.drawImage\(xc, 0, 0\);\s*(?:P\.)?drawOverlay\((\w+), ([^;]*)\);\s*(\w+)\.drawImage\((\w+), 0, 0\);/g)];
     assert.ok(calls.length === 1, `${name}: one video frame loop`);
-    assert.match(calls[0][1], /over: true/, `${name}: the video frame keeps its 3D picture`);
+    const [, frame, words, , onto, from] = calls[0];
+    assert.notEqual(words, frame, `${name}: the words are not drawn on the frame itself (that wipes the picture)`);
+    assert.equal(onto, frame, `${name}: the words are laid over the frame`);
+    assert.match(src, new RegExp(`${from} = (?:P\\.)?newCanvas\\(W, H\\), ${words} = ${from}\\.getContext\\("2d"\\)`), `${name}: the words have a canvas of their own`);
   }
 });
 
@@ -427,4 +436,14 @@ test("the lesson animals in core.js match the games' (run node tools/lesson-anim
   const { withBlock } = await import("../../tools/lesson-animals.mjs");
   const src = fs.readFileSync(path.join(THREE, "core.js"), "utf8");
   assert.equal(withBlock(src), src);
+});
+
+test("halo: add gives a saint a halo also when his figure has a little gold trim (Mary's veil), and only one", { skip: !hasYaml }, async () => {
+  const { playerLesson, figureCells } = await import("../scripts/three.mjs");
+  const gold = (f) => f.filter((v) => String(v[3]).toLowerCase() === "#ffd75e").length;
+  if (!figureCells("mary-idle", { eyes: "#2a1a10" })) return;   // his library isn't on this computer
+  const cells = (figure) => playerLesson({ title: "t", slug: "t", stage: { set: "void", cast: { m: { body: "woman", figure, halo: "add", look: { eyes: "#2a1a10" } } } }, sections: [] }, {}, { recording: () => null }).lesson.stage.cast.m.cells;
+  for (const f of cells("mary-idle")) assert.ok(gold(f) >= 30, "Mary has a halo");
+  const risen = figureCells("jesus-risen-idle", { eyes: "#2a1a10" });
+  cells("jesus-risen-idle").forEach((f, i) => assert.equal(gold(f), gold(risen[i]), "his own halo stays as it is"));
 });

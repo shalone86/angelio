@@ -29,6 +29,25 @@ export function watchQuiz(q, where) {
   throw new Error(`Quiz in "${where}": unknown kind "${q.type}" (use choice, truefalse or blank)`);
 }
 
+/** A Watch & Sing course's lessons in lesson-number order (`numbers`: {lesson id: number}). Only the numbered ones trade
+ *  places among themselves; any other lesson in the course stays where it is. */
+export function inLessonOrder(items, numbers) {
+  const sorted = items.filter((id) => id in numbers).sort((a, b) => numbers[a] - numbers[b]);
+  return items.map((id) => (id in numbers ? sorted.shift() : id));
+}
+
+/**
+ * A 3D lesson is about to take an old video's id: the video stays in Watch & Sing's Classic Videos as `<id>-classic`,
+ * and the courses it was in (not the new lesson's own) keep showing the video. Changes `lib`; nothing to do → false.
+ */
+export function keepClassic(lib, id, ownCourse) {
+  const old = lib.lessons.find((l) => l.id === id), keep = `${id}-classic`;
+  if (!old?.video || old.lesson3d || lib.lessons.some((l) => l.id === keep)) return false;
+  lib.lessons.splice(lib.lessons.indexOf(old), 0, {...old, id: keep});
+  for (const c of lib.courses) if (c.id !== ownCourse) c.items = c.items.map((i) => (i === id ? keep : i));
+  return true;
+}
+
 /** {lesson, course, segments, points} from loadLesson → a Watch & Sing lesson (id, title, quiz, transcript, sources). */
 export function watchLesson(info, {video, poster, lesson3d} = {}) {
   if (info.three || isThree(info.lesson)) return watchThree(info, {video, poster, lesson3d}); // a 3D lesson (three/README.md)

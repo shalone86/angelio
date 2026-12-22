@@ -14,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { readVox } from "../hub/public/js/vox.js";
+import { FACE_LOOKS } from "../kit/kids.js";
 
 const ROOT = path.join(import.meta.dirname, "..");
 export const OUT_JSON = "hub/public/studio/assets/assets.json";
@@ -255,6 +256,15 @@ export async function collect() {
   for (const m of scenes.matchAll(/\{\s*id:\s*"([a-z0-9-]+)",\s*name:\s*"([^"]+)"/g)) {
     const it = add(`playset-${m[1]}`, { name: `${m[2]} (playset)`, kind: "place", made: "code", source: "sticker" });
     it.uses.add("Sticker World");
+  }
+
+  // 5b. The kid faces' looks in "Who's playing?" (tools/kid-faces.mjs; Twemoji animals in a new coat, wearing something)
+  for (const { animal, looks } of Object.values(FACE_LOOKS)) {
+    for (const l of looks) {
+      const it = add(`face-${l.id}`, { name: `Kid face: ${l.name}`, kind: "animal", made: "svg", source: "faces", thumb: { svg: `/faces/${l.id}.svg` } });
+      it.uses.add("Who's playing? (kid faces)");
+      it.lists.add(`Kid faces: ${animal}`);
+    }
   }
 
   // 6. Where things are used: lessons

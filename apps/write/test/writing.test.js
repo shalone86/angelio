@@ -11,8 +11,8 @@ import {
 } from "../public/js/writing.js";
 import { PASSAGE_LABELS, directionPhrases } from "../public/js/writing-check.js";
 
-test("levels: 39 unique levels across Grades 1–5, each with >= 8 complete items", () => {
-  assert.equal(LEVELS.length, 39);
+test("levels: 51 unique levels across Grades 1–5, each with >= 8 complete items", () => {
+  assert.equal(LEVELS.length, 51);
   assert.deepEqual(GRADES.map((g) => g.n), [1, 2, 3, 4, 5]);
   assert.equal(new Set(LEVELS.map((l) => l.id)).size, LEVELS.length);
   for (const l of LEVELS) {
@@ -35,7 +35,7 @@ test("hundreds of generated rounds: exact item count, reachable answers, never p
       assert.equal(qs.length, expectedLen, l.id);
       assert.equal(new Set(qs.map((q) => q.say + "|" + (q.answer ?? q.sample ?? ""))).size, expectedLen, `${l.id}: unique round items`);
       for (const q of qs) {
-        assert.ok(["choose", "build", "order", "tap-sentence", "type-word", "type-sentence", "write-free"].includes(q.type), `${l.id}: unknown type ${q.type}`);
+        assert.ok(["choose", "build", "order", "tap-sentence", "proof", "type-word", "type-sentence", "write-free"].includes(q.type), `${l.id}: unknown type ${q.type}`);
         if (q.type === "choose") {
           assert.ok(q.choices.length >= 2 && q.choices.length <= 3, `${l.id}: choice count`);
           assert.equal(new Set(q.choices).size, q.choices.length, `${l.id}: duplicate choices ${q.choices}`);

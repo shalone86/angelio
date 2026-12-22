@@ -6,8 +6,8 @@
 #   id        its lesson id in Watch & Sing (a redo keeps the old video's id, so links and stars keep working)
 #   title     what it's called
 #   course    the workshop course it's made in (courses/<course>/)
-#   replaces  the old Watch & Sing video(s) it takes the place of; the first is the one whose place it takes, the rest are
-#             folded into it and hidden when it's sent
+#   replaces  the old Watch & Sing video(s) on the same subject. None are hidden or deleted: they stay in Classic Videos
+#             (his decision, Dec 22, 2026)
 #   old       the old script(s) to start from (plan/old-scripts/<id>.txt), when it isn't the same as `replaces`
 #   lesson    the lesson folder once it exists (<course>/<folder>)
 #   status    todo → script (drafted by Claude, quotes checked) → approved (he approved the script and quiz) →
@@ -21,7 +21,7 @@
 courses:
   believe: {title: "What We Believe", pillar: 1}
   celebrate: {title: "How We Celebrate", pillar: 2}
-  live: {title: "How We Live", pillar: 3}
+  live: {title: "How We Live", pillar: 3}   # host: a monk, voice qwen:live (his picks, Dec 21, 2026)
   pray: {title: "How We Pray", pillar: 4}
   history: {title: "The Church Through the Ages", pillar: history}
   # Side series (owner, Dec 16, 2026): beyond the main "whole Catechism" set (about 30 core videos, which stays the
@@ -72,15 +72,17 @@ videos:
         - {slug: dragon-serpent, label: Dragon, note: "Defeated by Saint Michael (shared with What Are Angels?)"}
         - {slug: white-lily, label: White lily, note: "Messenger symbol for Saint Gabriel at the Annunciation"}
         - {slug: fish, label: Fish, note: "Sign of Saint Raphael and Tobias's journey and healing"}
-  - {id: the-story-of-salvation, title: "The Story of Salvation, from Adam to Jesus", course: believe, status: todo,
+  - {id: the-story-of-salvation, title: "The Story of Salvation, from Adam to Jesus", course: believe, status: done,
      note: "goes with the salvation history timeline"}
-  - {id: why-did-god-become-man, title: "Why Did God Become Man?", course: believe, status: todo, note: "the Incarnation"}
-  - {id: the-life-of-jesus, title: "Jesus' Life and Miracles", course: believe, status: todo}
-  - {id: why-did-jesus-die-on-the-cross, title: "Why Did Jesus Die on the Cross?", course: believe, status: todo}
+  - {id: why-did-god-become-man, title: "Why Did God Become Man?", course: believe, status: done, lesson: believe-3d/06-why-did-god-become-man, note: "the Incarnation"}
+  - {id: the-life-of-jesus, title: "Jesus' Life and Miracles", course: believe, status: done, lesson: believe-3d/07-the-life-of-jesus, note: "approved and sent to Watch & Sing Dec 21, 2026"}
+  - {id: why-did-jesus-die-on-the-cross, title: "Why Did Jesus Die on the Cross?", course: believe, status: done, lesson: believe-3d/08-why-did-jesus-die-on-the-cross, note: "approved and sent to Watch & Sing Dec 21, 2026"}
   - id: what-is-the-resurrection-of-christ
     title: "Jesus Is Risen!"
     course: believe
-    status: todo
+    status: done
+    note: "approved and sent to Watch & Sing Dec 21, 2026 (under 5 minutes: four points)"
+    lesson: believe-3d/09-jesus-is-risen
     replaces: [what-is-the-resurrection-of-christ]
     voxels:
       characters:
@@ -92,14 +94,15 @@ videos:
       props:
         - {slug: empty-tomb, label: Empty stone tomb, note: "Rock tomb with the round stone rolled aside (shared with Easter/Pascha)"}
         - {slug: gospel-book, label: Four Gospels, note: "Golden Gospel book for Matthew, Mark, Luke, and John (shared across lessons)"}
-  - {id: what-is-the-ascension, title: "What Is the Ascension?", course: believe, status: todo}
-  - {id: who-is-the-holy-spirit, title: "Who Is the Holy Spirit?", course: believe, status: todo, note: "and Pentecost"}
+  - {id: what-is-the-ascension, title: "What Is the Ascension?", course: believe, status: done, lesson: believe-3d/10-what-is-the-ascension, note: "approved Dec 21, 2026"}
+  - {id: who-is-the-holy-spirit, title: "Who Is the Holy Spirit?", course: believe, status: done, lesson: believe-3d/11-who-is-the-holy-spirit, note: "and Pentecost; approved Dec 22, 2026"}
   - id: what-is-the-church
     title: "What Is the Church?"
     course: believe
-    status: todo
-    replaces: [what-is-the-byzantine-catholic-church-byzantine-ca]
-    note: "one Church, East and West, with the Pope"
+    status: done
+    lesson: believe-3d/12-what-is-the-church
+    old: [what-is-the-byzantine-catholic-church-byzantine-ca]
+    note: "one Church, East and West, with the Pope; approved Dec 22, 2026. The old Byzantine Catholic Church video stays up (Classic Videos)"
     voxels:
       characters:
         - {slug: pope-idle, label: The Pope, note: "Leader in Rome uniting East and West (shared across lessons)"}
@@ -114,8 +117,10 @@ videos:
   - id: why-are-there-bad-people-in-the-church
     title: "Why Are There Sinners in the Church?"
     course: believe
-    status: todo
-    replaces: [why-are-there-bad-people-in-the-church]
+    status: done
+    lesson: believe-3d/13-why-are-there-sinners-in-the-church
+    old: [why-are-there-bad-people-in-the-church]
+    note: "approved Dec 22, 2026. The old video stays up (Classic Videos)"
     voxels:
       characters:
         - {slug: jesus-idle, label: Jesus, note: "Gives power to the sacraments and calls sinners to become saints (shared across lessons)"}
@@ -126,8 +131,8 @@ videos:
       props:
         - {slug: silver-coins, label: Bag of silver coins, note: "Judas betraying Jesus"}
         - {slug: halo-crown, label: Golden halo, note: "Becoming a saint takes time and God's grace"}
-  - {id: who-is-mary, title: "Who Is Mary?", course: believe, status: todo, note: "Mother of God, Theotokos"}
-  - {id: what-is-heaven, title: "What Is Heaven?", course: believe, status: todo, note: "and the communion of saints"}
+  - {id: who-is-mary, title: "Who Is the Virgin Mary?", course: believe, status: done, lesson: believe-3d/14-who-is-mary, note: "Mother of God, Theotokos; approved Dec 22, 2026"}
+  - {id: what-is-heaven, title: "What Is Heaven?", course: believe, status: done, lesson: believe-3d/15-what-is-heaven, note: "and the communion of saints; approved Dec 22, 2026"}
   - id: what-is-infallibility
     title: "What Is Infallibility?"
     course: believe
@@ -260,9 +265,10 @@ videos:
   - id: what-is-the-golden-rule-moral-lesson
     title: "The Two Great Commandments"
     course: live
-    status: todo
-    replaces: [what-is-the-golden-rule-moral-lesson]
-    note: "love God, love your neighbor; the Golden Rule"
+    status: done
+    lesson: live-3d/01-the-two-great-commandments
+    old: [what-is-the-golden-rule-moral-lesson]
+    note: "love God, love your neighbor; the Golden Rule; approved and sent Dec 22, 2026. The old Golden Rule video stays up (Classic Videos)"
     voxels:
       characters:
         - {slug: jesus-idle, label: Jesus, note: "Teaching the Two Great Commandments and the Golden Rule (shared across lessons)"}
@@ -272,14 +278,15 @@ videos:
         - {slug: golden-heart, label: Golden heart, note: "Loving God and loving your neighbor"}
         - {slug: toy-blocks, label: Shared toys, note: "Example from the script: sharing your toys"}
         - {slug: gold-bar, label: Shiny gold bar, note: "More valuable than real gold"}
-  - {id: the-ten-commandments-loving-god, title: "The Ten Commandments: Loving God", course: live, status: todo, note: "1–3"}
-  - {id: the-ten-commandments-loving-others, title: "The Ten Commandments: Loving Others", course: live, status: todo, note: "4–10"}
-  - id: when-and-why-should-we-stay-home-from-mass
+  - {id: the-ten-commandments-loving-god, title: "The Ten Commandments: Loving God", course: live, status: done, lesson: live-3d/02-the-ten-commandments-loving-god, note: "1–3. Made as a 3D click-along Dec 21, 2026; approved and sent Dec 22, 2026"}
+  - {id: the-ten-commandments-loving-others, title: "The Ten Commandments: Loving Others", course: live, status: done, lesson: live-3d/03-the-ten-commandments-loving-others, note: "4–10. Made as a 3D click-along; approved and sent Dec 22, 2026"}
+  - id: why-we-go-to-mass-on-sunday
     title: "Why We Go to Mass on Sunday"
     course: live
-    status: todo
-    replaces: [when-and-why-should-we-stay-home-from-mass]
-    note: "the Lord's Day, and when staying home is right (sick)"
+    status: done
+    lesson: live-3d/04-why-we-go-to-mass-on-sunday
+    old: [when-and-why-should-we-stay-home-from-mass]
+    note: "the Lord's Day, and when staying home is right (sick); approved and sent Dec 22, 2026"
     voxels:
       characters:
         - {slug: priest-mass-idle, label: Priest celebrating Mass, note: "Sunday Eucharist at church"}
@@ -291,7 +298,7 @@ videos:
         - {slug: church-steeple, label: Parish church, note: "Going to Mass in person every Sunday (shared with What Is the Church?)"}
         - {slug: eucharist-host, label: Chalice & Host, note: "The Bread of Life we receive in person"}
         - {slug: home-bed, label: Cozy bed, note: "Resting at home when sick"}
-  - {id: what-are-the-beatitudes, title: "What Are the Beatitudes?", course: live, status: todo}
+  - {id: what-are-the-beatitudes, title: "What Are the Beatitudes?", course: live, status: done, lesson: live-3d/05-what-are-the-beatitudes, note: "Made as a 3D click-along; approved and sent Dec 22, 2026"}
   - {id: what-are-the-works-of-mercy, title: "What Are the Works of Mercy?", course: live, status: todo}
   - {id: what-are-virtues, title: "What Are Virtues?", course: live, status: todo}
   - id: what-is-penance
@@ -463,8 +470,9 @@ videos:
   # ── Side series: feasts and fasts, East and West (owner, Dec 16, 2026) ──
   - {id: what-is-midnight-mass, title: "What Is Midnight Mass at Christmas?", course: feasts, status: done, note: "Latin: the Mass during the Night (Christmas). Made as a 3D click-along Dec 19, 2026 (celebrate-3d/08-midnight-mass); he approved it the same day."}
   - {id: what-is-the-christmas-vigil, title: "What Is the Christmas Vigil?", course: feasts, status: done, note: "Made as a 3D click-along Dec 19, 2026 (celebrate-3d/09-christmas-vigil), approved and sent the same day. His pick, Dec 19, 2026: the Byzantine night of Christmas gets its own lesson (Royal Hours, Vespers with the Liturgy of St. Basil, Great Compline with 'God is with us'). Sources he named: mci.archpitt.org and the Ruthenian eparchies' sites; archpitt.org/?p=7357."}
-  - {id: who-is-saint-nicholas, title: "Who Is Saint Nicholas?", course: feasts, status: done, note: "Made as a 3D click-along Dec 19, 2026 (celebrate-3d/10-saint-nicholas), approved and sent Dec 19. His pick, Dec 19, 2026: for the Christmas section. Dec 6; the bishop of Myra, and where Santa Claus comes from."}
+  - {id: who-is-saint-nicholas, title: "Who Is Saint Nicholas?", course: feasts, status: done, note: "Made as a 3D click-along Dec 19, 2026 (celebrate-3d/10-saint-nicholas), approved and sent Dec 19. His pick, Dec 19, 2026: for the Christmas section. Dec 6; the bishop of Myra, and where Santa Claus comes from. Dec 21: the shoes left out for him added (his note); voice for its two changed lines made on his Mac and sent again Dec 21."}
   - {id: the-days-after-christmas, title: "The Days After Christmas", course: feasts, status: done, note: "Made as a 3D click-along Dec 19, 2026 (celebrate-3d/11-the-days-after-christmas), approved and sent Dec 19. His pick, Dec 19, 2026: one video with all the feast days following Christmas (Saint Stephen, Holy Innocents, Holy Family, Mary Mother of God / Saint Basil and the Circumcision on Jan 1), East and West. For the Christmas section."}
+  - {id: how-we-celebrate-three-kings-day, title: "How We Celebrate Three Kings Day", course: feasts, status: done, note: "Made as a 3D click-along Dec 21, 2026 (celebrate-3d/12-three-kings-day), computer voice made; approved and sent to Watch & Sing Dec 21, 2026. His picks, Dec 21: its own short video for the Christmas section; all four customs (the shoes with hay and water for the camels, the kings' parade with sweets, the king cake with the baby Jesus inside, the star singers), Latin customs only (Theophany has its own lesson). Host: the woman teacher, voice qwen:presenter-woman. Its own kit: three/kits/three-kings.js. Dec 21 rework after his review: the street is his own houses (art/vox/town-house-*, from his Procession set), the chalk goes over his house's door, the shoes are the Saint Nicholas shoes with Garden Givers' hay bale and presents, the star is the Bethlehem star on a pole; the king cake and sweets are voxels on his Drawings checklist; the right answers are read in different places."}
   - {id: what-is-the-easter-vigil, title: "What Is the Easter Vigil?", course: feasts, status: todo, note: "Latin: the Easter Vigil in the night (fire, Paschal candle, Exsultet, readings, baptisms). East: the Paschal procession and Matins at midnight."}
   - {id: what-is-ash-wednesday, title: "What Is Ash Wednesday?", course: feasts, status: todo, note: "Specific to the Latin Church: say so. The Byzantine Lent starts on Clean Monday (its own video)."}
   - {id: what-is-clean-monday-and-great-lent, title: "Clean Monday and Great Lent", course: feasts, status: todo, note: "Byzantine: Forgiveness Vespers, Clean Monday, the Great Fast; on Lenten weekdays the services have prostrations and bows (the Prayer of St. Ephrem). Uses the byzantine-church set."}

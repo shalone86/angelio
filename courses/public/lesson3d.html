@@ -70,6 +70,11 @@ body.missal button:focus-visible,body.missal input:focus-visible{outline:2px sol
 body.missal .seg button:focus-visible{outline-offset:-5px}
 body.missal #bigplay:focus-visible{outline-offset:10px}
 body.missal #waitbar button:focus-visible{outline-color:#b3231d;outline-offset:1px}
+#full{width:44px;padding:0;display:inline-grid;place-items:center}#full svg{width:22px;height:22px}
+/* full screen (the ⛶ button): the picture as big as the screen lets it be, the bar under it */
+body.full{height:100vh;height:100dvh;padding:8px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+body.full #stage{flex:none;width:min(100%,calc((100vh - var(--barh,64px) - 16px) * 16 / 9));width:min(100%,calc((100dvh - var(--barh,64px) - 16px) * 16 / 9));margin-inline:auto}
+body.full .bar{flex:none;width:100%}
 body.poster{padding:0;overflow:hidden}body.poster #stage{border-radius:0;box-shadow:none}body.poster .bar,body.poster #chips,body.poster #bigplay,body.poster #waitbar{display:none!important}
 body.export .not-export,body.export .preview-only,body.preview .export-only,body.app .preview-only,body.app .export-only,[hidden]{display:none!important}
 </style>
@@ -87,6 +92,7 @@ body.export .not-export,body.export .preview-only,body.preview .export-only,body
     <button type="button" data-mode="play" aria-pressed="true" title="Answer the questions as you go">Play along</button>
     <button type="button" data-mode="watch" aria-pressed="false" title="The questions answer themselves; a short quiz waits at the end">Just watch</button>
   </div>
+  <button id="full" class="btn ghost not-export" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
 <div class="bar preview-only">
   <button id="cc" class="tog" type="button" aria-pressed="true">Captions</button>
@@ -114,12 +120,39 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
   try { parent.postMessage({three: "size", h: document.body.getBoundingClientRect().height}, location.origin); } catch (x) {}
 }).observe(document.body);
 </script>
+<script>
+// Full screen: the browser's own where it has it (computers, Android, iPad); on an iPhone, which has none for a page,
+// the frame's page (Watch & Sing) stretches this frame over the whole screen instead ("full" message).
+(() => {
+  const b = document.getElementById("full"), d = document, el = d.documentElement, bar = d.querySelector(".bar");
+  const real = () => d.fullscreenElement || d.webkitFullscreenElement;
+  const can = d.fullscreenEnabled || d.webkitFullscreenEnabled;
+  let fake = false;
+  const show = () => {
+    const on = !!real() || fake;
+    d.body.classList.toggle("full", on);
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", on ? "Leave full screen" : "Full screen"); b.title = b.getAttribute("aria-label");
+    d.body.style.setProperty("--barh", bar.getBoundingClientRect().height + 10 + "px");
+  };
+  const setFake = (on) => { fake = on; try { parent.postMessage({three: "full", on}, location.origin); } catch (x) {} show(); };
+  b.onclick = () => {
+    if (real()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else if (fake) setFake(false);
+    else if (can) Promise.resolve((el.requestFullscreen || el.webkitRequestFullscreen).call(el)).catch(() => setFake(true));
+    else setFake(true);
+  };
+  d.addEventListener("fullscreenchange", show); d.addEventListener("webkitfullscreenchange", show);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && fake) setFake(false); });
+  addEventListener("resize", () => { if (d.body.classList.contains("full")) show(); });
+})();
+</script>
 <script type="application/json" id="lesson-data">{}</script>
 <script>
 // Made by tools/lesson3d-sync.mjs from workshop/three/page.html: don't edit here. Loads the lesson file (?src=), then
 // three.js, the engine, the lesson's kits and the player, all from this app (so a saved trip plays it offline).
 (async () => {
-  const KITS = ["advent","after-christmas","believe","christmas-date","christmas","east","epiphany","gallery","jesse-tree","latin","midnight-mass","missal","nicholas","philips-fast","places-bible","places-world","places","theophany"];
+  const KITS = ["advent","after-christmas","ascension","believe","christmas-date","christmas","east","epiphany","gallery","heaven-home","how-we-live","jesse-tree","latin","life-of-jesus","mary","mercy","midnight-mass","missal","nicholas","pentecost","philips-fast","places-bible","places-world","places","risen","the-church","the-cross","theophany","three-kings","town"];
   const src = new URLSearchParams(location.search).get("src") || "";
   const fail = (m) => { const d = document.getElementById("err"); d.hidden = false; d.textContent = m; try { parent.postMessage({ three: "error", message: m }, location.origin); } catch (e) {} };
   if (!/^media\/[\w./-]+\.json$/.test(src) || src.includes("..")) return fail("This lesson can't be found.");

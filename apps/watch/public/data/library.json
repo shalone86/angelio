@@ -1,6 +1,6 @@
 {
  "source": "Angelio Studio",
- "built": "2026-12-21",
+ "built": "2026-12-22",
  "courses": [
   {
    "id": "intro-to-byzantine-rite",
@@ -136,7 +136,13 @@
     "who-is-god",
     "what-is-the-trinity",
     "what-are-angels",
-    "who-is-saint-michael-the-archangel"
+    "who-is-saint-michael-the-archangel",
+    "the-story-of-salvation",
+    "why-did-god-become-man",
+    "the-life-of-jesus",
+    "why-did-jesus-die-on-the-cross",
+    "jesus-is-risen",
+    "what-is-the-ascension"
    ]
   },
   {
@@ -154,7 +160,8 @@
     "what-is-midnight-mass-3d",
     "what-is-the-christmas-vigil-3d",
     "who-is-saint-nicholas-3d",
-    "the-days-after-christmas-3d"
+    "the-days-after-christmas-3d",
+    "how-we-celebrate-three-kings-day-3d"
    ]
   }
  ],
@@ -2036,24 +2043,13 @@
    "id": "who-is-saint-michael-the-archangel",
    "title": "Michael, Gabriel and Raphael",
    "about": null,
-   "poster": "media/studio/2026/12/poster-27f5a9.jpg",
+   "poster": "media/studio/2026/12/poster-96dccf.jpg",
    "tags": [
     "angels",
     "catholic-kids-video-lessons"
    ],
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "quiz": [
-    {
-     "type": "choice",
-     "q": "How many angels does the Bible call by name? Three, ten, or one hundred?",
-     "choices": [
-      "Three",
-      "Ten",
-      "One hundred"
-     ],
-     "answer": 0,
-     "why": "The Bible names three angels, Michael, Gabriel and Raphael; we call them archangels."
-    },
     {
      "type": "choice",
      "q": "What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?",
@@ -2102,29 +2098,26 @@
     "God made more angels than we can count. But the Bible tells us the names of just a few. An Eastern Catholic catechism says",
     "“Holy Scripture refers to some of them by name ... Michael ... Raphael ... Gabriel.” (Christ – Our Pascha 117)",
     "Michael, Gabriel, and Raphael. We call them archangels. That means they are leaders among the angels, and God gives them very big jobs. Let's meet them, one at a time!",
-    "How many angels does the Bible call by name? Three, ten, or one hundred?",
-    "Three! First, meet Michael. The same catechism says",
+    "First, meet Michael. The same catechism says",
     "“The Archangel Michael who led the battle against the fallen spirits, is called ... the chief commander of God’s army.” (Christ – Our Pascha 143)",
     "Long ago, some angels turned against God. Michael stood up and said, Who is like God? That is what his name means. He led the good angels, and they won. That is why pictures show Michael with a sword. When something bad frightens us, we can ask Saint Michael to defend us.",
     "What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?",
     "Who is like God! Next, meet Gabriel. Gabriel is God's messenger. The Catechism says",
     "“The angel Gabriel announced the birth of the Precursor and that of Jesus himself.” (Catechism 332)",
-    "Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Gabriel announced that John would be born. Then God sent Gabriel to Mary, to tell her that she would be the Mother of Jesus. And Mary said yes! Gabriel brought the best news the world has ever heard.",
+    "Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Then God sent Gabriel to Mary, to tell her that she would be the Mother of Jesus. And Mary said yes! It was the best news ever.",
     "What is Gabriel's special job? Bringing God's messages, guarding a castle, or counting the stars?",
-    "Bringing God's messages! And now, meet Raphael. His name means, God has healed. The Catholic Encyclopedia tells his story from the Bible. It says",
+    "Bringing God's messages! And now, meet Raphael. His name means, God has healed. The Catholic Encyclopedia says",
     "“He was sent by the Lord to heal him of his blindness.” (Catholic Encyclopedia, St. Raphael)",
     "A young man named Tobias had to go on a long trip. A friendly traveler walked with him and kept him safe the whole way. Tobias thought he was just a man. When they came home, the traveler helped to heal Tobias's father, who was blind. Then he told them his secret. I am the angel Raphael! Raphael reminds us that God takes care of us when we travel, and when we are sick.",
     "Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
-    "Raphael! The Church loves these three archangels, and she remembers them when she prays. The Catechism says",
-    "“She celebrates the memory of certain angels more particularly ... Michael ... Gabriel ... Raphael ... and the guardian angels.” (Catechism 335)",
-    "The archangels even have their own feast days. In Roman Catholic churches, Saint Michael's feast is September twenty-ninth, and Gabriel and Raphael are remembered with him. In Eastern Catholic churches, the feast is November eighth. On those days we thank God for Michael, who defends us, Gabriel, who brings good news, and Raphael, who heals.",
+    "Raphael! The Church gives the archangels a feast day. In Roman Catholic churches, it is September twenty- ninth. In Eastern Catholic churches, it is November eighth.",
     "Now you're the teacher! Your class wants to know about the archangels. Which sentence goes on the board? Michael defends, Gabriel brings news, Raphael heals. The archangels are three kings. Or, the archangels are people who died?",
     "Your class learned it! Michael defends, Gabriel brings news, and Raphael heals. You're a great teacher.",
     "Let's remember! Four quick questions.",
     "Great remembering! Saint Michael, Saint Gabriel, and Saint Raphael, pray for us!"
    ],
    "quizDraft": true,
-   "lesson3d": "media/studio/2026/12/click-along-bbe1c2.json",
+   "lesson3d": "media/studio/2026/12/click-along-4596d1.json",
    "sources": [
     {
      "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
@@ -2148,12 +2141,12 @@
    "id": "what-are-angels",
    "title": "What Are Angels?",
    "about": null,
-   "poster": "media/studio/2026/12/poster-339dee.jpg",
+   "poster": "media/studio/2026/12/poster-654f58.jpg",
    "tags": [
     "angels",
     "catholic-kids-video-lessons"
    ],
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "quiz": [
     {
      "type": "choice",
@@ -2200,31 +2193,31 @@
     }
    ],
    "transcript": [
-    "God made everything we can see. And he made things we cannot see, too. He made the angels! What is an angel? The Catechism tells us.",
+    "God made everything we can see. And he made something we cannot see, too. The angels! What is an angel? The Catechism tells us.",
     "“With their whole beings the angels are servants and messengers of God.” (Catechism 329)",
     "Angels are spirits. They have no bodies like we do, so most of the time we cannot see them. But they are real. They are very smart and very strong, and they never die. Everything an angel does, it does for God.",
     "So what are angels? God's servants and messengers, little gods, or people with wings?",
     "God's servants and messengers! The word angel even means messenger. An Eastern Catholic catechism says",
     "“Angels manifest the presence of God in the world, announcing to human beings the will of God.” (Christ – Our Pascha 117)",
-    "One day God sent the angel Gabriel to a town called Nazareth, to a young woman named Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And Mary said yes! It was the most important message ever.",
+    "One day God sent the angel Gabriel to a town called Nazareth, to a young woman named Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And Mary said yes!",
     "Which angel brought God's message to Mary? Gabriel, Michael, or Raphael?",
-    "Gabriel! But the angels' favorite thing to do is to praise God. There are more angels than we can count, and they never stop singing. The Catechism says",
+    "Gabriel! But the angels' favorite thing to do is to praise God. The Catechism says",
     "“In her liturgy, the Church joins with the angels to adore the thrice-holy God.” (Catechism 335)",
-    "In heaven the angels stand around God and sing, Holy, holy, holy! The angels closest to him are called seraphim and cherubim. And here is something wonderful. When we go to church, we sing Holy, holy, holy too. We are singing together with the angels!",
+    "In heaven the angels stand around God and sing, Holy, holy, holy! The angels closest to him are called seraphim and cherubim. When we go to church, we sing Holy, holy, holy too. We are singing together with the angels!",
     "What do the angels sing to God? Holy, holy, holy. Happy birthday. Or row, row, row your boat?",
     "Holy, holy, holy! Now, God made every angel good. But long ago, some angels chose to turn away from God. The Catechism says",
     "“The devil and the other demons were indeed created naturally good by God, but they became evil by their own doing.” (Catechism 391)",
-    "Those angels were proud. They wanted to be as great as God. But the good angels stayed with God, and their leader was the archangel Michael. His name means, Who is like God? No one is like God! We do not need to be afraid, because God is stronger than every bad angel, and Michael and the good angels are on our side.",
+    "Those angels were proud. They wanted to be as great as God. But the good angels stayed with God, and their leader was the archangel Michael. We do not need to be afraid, because God is stronger than every bad angel, and the good angels are on our side.",
     "And here is the best part. God gave one of his angels to you! The Catechism says",
     "“Beside each believer stands an angel as protector and shepherd leading him to life.” (Catechism 336)",
     "This is your guardian angel. Your angel stays beside you all day and all night, watches over you, and prays for you. You can talk to your guardian angel any time. Angel of God, my guardian dear, be at my side today!",
     "Now you're the teacher! Your class wants to know about angels. Which sentence goes on the board? Angels are spirits who serve God. Angels are people who died. Or angels are little gods?",
     "Your class learned it! Angels are spirits who serve God. You're a great teacher.",
     "Let's remember! Four quick questions.",
-    "Great remembering! Angels serve God, bring his messages, sing his praise, and watch over you. Say hello to your guardian angel today!"
+    "Great remembering! Angels serve God, and they watch over you. Say hello to your guardian angel today!"
    ],
    "quizDraft": true,
-   "lesson3d": "media/studio/2026/12/click-along-2b606e.json",
+   "lesson3d": "media/studio/2026/12/click-along-5d5f40.json",
    "sources": [
     {
      "label": "Catechism of the Catholic Church",
@@ -4161,8 +4154,8 @@
   {
    "id": "who-is-god",
    "title": "Who Is God?",
-   "lesson3d": "media/studio/2026/12/click-along-3ffc01.json",
-   "poster": "media/studio/2026/12/poster-fbcee6.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-9eaf1c.json",
+   "poster": "media/studio/2026/12/poster-1e2273.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4238,13 +4231,13 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-19"
+   "date": "2026-12-22"
   },
   {
    "id": "what-is-the-trinity",
    "title": "What Is the Trinity?",
-   "lesson3d": "media/studio/2026/12/click-along-f946d2.json",
-   "poster": "media/studio/2026/12/poster-37e021.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-3e13d4.json",
+   "poster": "media/studio/2026/12/poster-3f1235.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4325,13 +4318,13 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P16.HTM"
     }
    ],
-   "date": "2026-12-19"
+   "date": "2026-12-22"
   },
   {
    "id": "what-is-christmas-3d",
    "title": "What Is Christmas?",
-   "lesson3d": "media/studio/2026/12/click-along-4c4e1b.json",
-   "poster": "media/studio/2026/12/poster-2be686.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-e1f718.json",
+   "poster": "media/studio/2026/12/poster-9e14f1.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4418,12 +4411,12 @@
      "url": "https://archpitt.org/?p=7357"
     }
    ],
-   "date": "2026-12-19"
+   "date": "2026-12-22"
   },
   {
    "id": "what-is-advent-3d",
    "title": "What Is Advent?",
-   "lesson3d": "media/studio/2026/12/click-along-d86b3d.json",
+   "lesson3d": "media/studio/2026/12/click-along-688ba7.json",
    "poster": "media/studio/2026/12/poster-11fb39.jpg",
    "quiz": [
     {
@@ -4519,8 +4512,8 @@
   {
    "id": "what-is-philips-fast-3d",
    "title": "What Is Philip's Fast?",
-   "lesson3d": "media/studio/2026/12/click-along-4dd311.json",
-   "poster": "media/studio/2026/12/poster-68ba60.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-069a23.json",
+   "poster": "media/studio/2026/12/poster-362442.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4620,7 +4613,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P75.HTM"
     }
    ],
-   "date": "2026-12-19"
+   "date": "2026-12-22"
   },
   {
    "id": "what-is-epiphany-3d",
@@ -4730,8 +4723,8 @@
   {
    "id": "what-is-a-jesse-tree-3d",
    "title": "What Is a Jesse Tree?",
-   "lesson3d": "media/studio/2026/12/click-along-ac5121.json",
-   "poster": "media/studio/2026/12/poster-a036ab.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-b7ead0.json",
+   "poster": "media/studio/2026/12/poster-6a697b.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4839,13 +4832,13 @@
      "url": "https://www.usccb.org/prayers/o-antiphons-advent"
     }
    ],
-   "date": "2026-12-19"
+   "date": "2026-12-22"
   },
   {
    "id": "is-christmas-really-jesus-birthday-3d",
    "title": "Is Christmas Really Jesus' Birthday?",
-   "lesson3d": "media/studio/2026/12/click-along-adb99f.json",
-   "poster": "media/studio/2026/12/poster-5dc139.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-c17203.json",
+   "poster": "media/studio/2026/12/poster-60149c.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4924,13 +4917,13 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-19"
+   "date": "2026-12-22"
   },
   {
    "id": "what-is-theophany-3d",
    "title": "What Is Theophany?",
-   "lesson3d": "media/studio/2026/12/click-along-4a27b0.json",
-   "poster": "media/studio/2026/12/poster-e93812.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-b1cc6a.json",
+   "poster": "media/studio/2026/12/poster-67efec.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5028,13 +5021,13 @@
      "url": "https://stmichaelsbyzantine.com/our-traditions/theophany/"
     }
    ],
-   "date": "2026-12-19"
+   "date": "2026-12-22"
   },
   {
    "id": "what-is-midnight-mass-3d",
    "title": "What Is Midnight Mass?",
-   "lesson3d": "media/studio/2026/12/click-along-31b62c.json",
-   "poster": "media/studio/2026/12/poster-879f47.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-b0711e.json",
+   "poster": "media/studio/2026/12/poster-1a9048.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5117,13 +5110,13 @@
      "url": "https://archpitt.org/?p=7357"
     }
    ],
-   "date": "2026-12-19"
+   "date": "2026-12-22"
   },
   {
    "id": "what-is-the-christmas-vigil-3d",
    "title": "What Is the Christmas Vigil?",
-   "lesson3d": "media/studio/2026/12/click-along-a6c3bc.json",
-   "poster": "media/studio/2026/12/poster-d5a15b.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-25fa40.json",
+   "poster": "media/studio/2026/12/poster-357eea.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5199,13 +5192,13 @@
      "url": "https://bible.usccb.org/bible/luke/2"
     }
    ],
-   "date": "2026-12-19"
+   "date": "2026-12-22"
   },
   {
    "id": "who-is-saint-nicholas-3d",
    "title": "Who Is Saint Nicholas?",
-   "lesson3d": "media/studio/2026/12/click-along-41191f.json",
-   "poster": "media/studio/2026/12/poster-2ebc38.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-0fb231.json",
+   "poster": "media/studio/2026/12/poster-29dbc9.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5259,7 +5252,8 @@
     "Yes! Here is his most famous story. A poor father had three daughters, and no money at all. One night, Nicholas came to their window in secret. He tossed in a bag of gold! And he did it three times.",
     "Now you try! Tap the window three times to toss in the gold.",
     "The family was saved! And nobody saw who did it. Jesus taught us to give that way. When you give, give in secret. Your Father in heaven sees it.",
-    "The feast of Saint Nicholas is December sixth. In some countries, children find little gifts that day. And the name Santa Claus comes from Saint Nicholas! True or false? The name Santa Claus comes from Saint Nicholas.",
+    "The feast of Saint Nicholas is December sixth. The night before, children in many countries leave their shoes out. In the morning, they find little treats inside, like coins, oranges, and sweets!",
+    "And the name Santa Claus comes from Saint Nicholas! True or false? The name Santa Claus comes from Saint Nicholas.",
     "True! So every gift at Christmas can remind us of a holy bishop who loved Jesus and loved the poor.",
     "Now you're the teacher! Your class wants to know who Saint Nicholas is. Which sentence goes on the board? A bishop who gave to the poor in secret, a king with a golden crown, or a sailor who found a treasure?",
     "Your class learned it! You're a great teacher.",
@@ -5284,7 +5278,7 @@
      "url": "https://bible.usccb.org/bible/matthew/6"
     }
    ],
-   "date": "2026-12-20",
+   "date": "2026-12-22",
    "seasons": [
     "advent",
     "christmas"
@@ -5293,8 +5287,8 @@
   {
    "id": "the-days-after-christmas-3d",
    "title": "The Days After Christmas",
-   "lesson3d": "media/studio/2026/12/click-along-2b0898.json",
-   "poster": "media/studio/2026/12/poster-0a9535.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-676d8a.json",
+   "poster": "media/studio/2026/12/poster-9fe771.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5410,10 +5404,677 @@
      "url": "https://mci.archpitt.org/menaion/01-01.html"
     }
    ],
-   "date": "2026-12-20",
+   "date": "2026-12-22",
    "seasons": [
     "christmas"
    ]
+  },
+  {
+   "id": "the-story-of-salvation",
+   "title": "The Story of Salvation, from Adam to Jesus",
+   "lesson3d": "media/studio/2026/12/click-along-736cf3.json",
+   "poster": "media/studio/2026/12/poster-7498df.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What did God promise Adam and Eve? Someone would come to save us, a bigger garden, or nothing at all?",
+     "choices": [
+      "Someone would come to save us",
+      "A bigger garden",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "why": "Right after the first sin, God promised to save us; he did not abandon Adam and Eve."
+    },
+    {
+     "type": "choice",
+     "q": "Who led God's people out of Egypt? Moses, Adam, or David?",
+     "choices": [
+      "Moses",
+      "Adam",
+      "David"
+     ],
+     "answer": 0,
+     "why": "God freed Israel from slavery in Egypt through Moses and gave them his law at Mount Sinai; they looked for the promised Savior."
+    },
+    {
+     "type": "choice",
+     "q": "Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?",
+     "choices": [
+      "Bethlehem",
+      "Egypt",
+      "Rome"
+     ],
+     "answer": 0,
+     "why": "God promised David a kingdom that lasts forever, and the prophets told of the Savior to come (Emmanuel, born of a virgin)."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? God stopped loving Adam and Eve after they sinned.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Right after the first sin, God promised to save us; he did not abandon Adam and Eve."
+    }
+   ],
+   "transcript": [
+    "The Bible tells one big story. In the beginning, Adam and Eve turned away from God. An Eastern Catholic catechism says",
+    "“Immediately after their fall, God announces to Adam and Eve his promise of salvation.” (Christ – Our Pascha 160)",
+    "God gave Adam and Eve a beautiful garden. But they did not listen to God. That was the first sin, and it hurt the whole world. Did God stop loving them? No! Right away, God promised that one day someone would come to save us. Salvation means being saved.",
+    "What did God promise Adam and Eve? Someone would come to save us, a bigger garden, or nothing at all?",
+    "Someone would come to save us! Many years later, God chose a man named Abraham. The Catechism says",
+    "“In you all the nations of the earth shall be blessed.” (Catechism 59)",
+    "Abraham and his wife Sarah were old, and they had no children. One night, God told Abraham to look up and count the stars. Your family will be that big, God said. Abraham believed God. And from his family, a blessing would come for the whole world.",
+    "Abraham's family grew into a people called Israel. But they became slaves in the land of Egypt. The Catechism says",
+    "“God formed Israel as his people by freeing them from slavery in Egypt.” (Catechism 62)",
+    "God sent Moses to lead his people out of Egypt. They walked through the desert to a mountain called Sinai. There, God gave them the Ten Commandments, so they would know how to love God and each other.",
+    "Who led God's people out of Egypt? Moses, Adam, or David?",
+    "Moses! Later, God chose a shepherd boy named David to be the king. And God sent prophets to speak for him. The Catechism says",
+    "“Through the prophets, God forms his people in the hope of salvation.” (Catechism 64)",
+    "God made a promise to King David. One day, a king from your family will rule forever. Then the prophets, like Isaiah, told the people more. The Savior will be born in Bethlehem. A virgin will be his mother. He will be called Emmanuel, which means God is with us.",
+    "Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?",
+    "Bethlehem! And at last, Mary had a baby, and the angel gave him a name. The Catechism says",
+    "“Jesus means in Hebrew: God saves.” (Catechism 430)",
+    "Jesus is the Savior God promised to Adam and Eve. He is the blessing for all nations that God promised to Abraham. He is the king from David's family who rules forever. Jesus died on the cross and rose again to save us from sin and death. God kept every promise!",
+    "Now you're the teacher! Your class wants to know how the big story ends. Which sentence goes on the board? God promised a Savior, and Jesus is the Savior. God forgot his promise. Or, the story has no ending?",
+    "Your class learned it! God promised a Savior, and Jesus is the Savior. You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! From Adam to Jesus, God always keeps his promises. See you next time!"
+   ],
+   "sources": [
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the fall)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1C.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (God reveals his plan)",
+     "url": "https://www.vatican.va/archive/ENG0015/__PG.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (Jesus)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1E.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "how-we-celebrate-three-kings-day-3d",
+   "title": "How We Celebrate Three Kings Day",
+   "lesson3d": "media/studio/2026/12/click-along-567199.json",
+   "poster": "media/studio/2026/12/poster-bc5326.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What do children leave out for the kings' camels? Toys, ice cream, or hay?",
+     "choices": [
+      "Ice cream",
+      "Hay",
+      "Toys"
+     ],
+     "answer": 1,
+     "why": "On the night of January 5, children leave their shoes out, with hay and water for the kings' camels, and find gifts from the kings in the morning."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? In the parade, the kings throw snowballs at the children.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "In Spain, the three kings come to town in a parade on the evening of January 5 and toss sweets to the children."
+    },
+    {
+     "type": "choice",
+     "q": "What is hidden inside a king cake? A gold coin, a key, or a tiny baby Jesus?",
+     "choices": [
+      "A gold coin",
+      "A key",
+      "A tiny baby Jesus"
+     ],
+     "answer": 2,
+     "why": "Families share a king cake, with a little figure of baby Jesus baked inside; whoever finds it is king or queen of the day."
+    },
+    {
+     "type": "choice",
+     "q": "What do the star singers carry from house to house? A drum, a star, or a lantern?",
+     "choices": [
+      "A lantern",
+      "A drum",
+      "A star"
+     ],
+     "answer": 2,
+     "why": "Star singers, children dressed as the three kings, go from door to door with a star, sing, chalk the blessing over the door, and collect for children in need."
+    },
+    {
+     "type": "choice",
+     "q": "What do we remember on Three Kings Day? A party for camels, the first day of summer, or the wise men who came to worship Jesus?",
+     "choices": [
+      "It is a party for camels.",
+      "On Three Kings Day, we remember the wise men who came to worship Jesus.",
+      "It is the first day of summer."
+     ],
+     "answer": 1,
+     "why": "These customs remember the wise men, and the Pope asks that they keep their Christian meaning."
+    }
+   ],
+   "transcript": [
+    "Three Kings Day is coming! On January sixth, the Church celebrates the Epiphany, when the wise men came to worship baby Jesus. The Catechism tells us what it means.",
+    "“The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world.” (Catechism 528)",
+    "Manifestation means showing. God showed the whole world who Jesus is! Families all over the world keep this day with happy customs. Let's look at four of them.",
+    "First, the night before. On January fifth, children in Spain, Mexico, and many other places leave their shoes out. Next to them, they put hay for the kings' camels. The camels came a long, long way!",
+    "So, what do children leave out for the camels? Ice cream, hay, or toys?",
+    "Hay! And in the morning, the hay is gone, and the shoes have little gifts, from the three kings! The kings brought gifts to Jesus, so on this day, children get gifts too.",
+    "In Spain, on the evening of January fifth, the three kings come to town in a big parade! The children cheer and wave. And the kings throw sweets to them!",
+    "True or false? In the parade, the kings throw snowballs at the children.",
+    "False! They throw sweets. On Three Kings Day, families share a king cake. It's a round, sweet bread, shaped like a crown, with fruit on top like jewels. And hidden inside, there's a tiny baby Jesus!",
+    "Now you try! Tap the cake to cut a slice.",
+    "You found the baby Jesus! Whoever finds him is the king or queen of the day, and gets to wear the paper crown.",
+    "In Germany, Austria, and many other countries, children dress up as the three kings. They carry a star from house to house, and they sing. They are called star singers!",
+    "At each house, they write a blessing over the door in chalk. And they collect money, to help children in need all over the world.",
+    "What do the star singers carry from house to house? A lantern, a drum, or a star?",
+    "A star, like the star that led the wise men to Jesus! Every one of these customs helps us remember the wise men, who came from far away to worship him.",
+    "Now you're the teacher! Your class wants to know about Three Kings Day. Which sentence goes on the board? It is a party for camels, we remember the wise men who came to worship Jesus, or it is the first day of summer?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Happy Three Kings Day! Like the wise men, let's bring Jesus our love."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1L.HTM"
+    },
+    {
+     "label": "Universal Norms on the Liturgical Year and the Calendar",
+     "url": "https://www.catholicculture.org/culture/library/view.cfm?id=10842"
+    },
+    {
+     "label": "Sadlier: Reyes Magos in Spain, Faith, Tradition, and the Joy of Epiphany",
+     "url": "https://www.sadlier.com/religion/blog/reyes-magos-in-spain-faith-tradition-and-the-joy-of-epiphany"
+    },
+    {
+     "label": "America Magazine (Jesuit): Happy Kings' Day",
+     "url": "https://www.americamagazine.org/all-things/2010/01/06/happy-kings-day/"
+    },
+    {
+     "label": "Pope Francis, Angelus, January 6, 2020",
+     "url": "https://www.vatican.va/content/francesco/en/angelus/2020/documents/papa-francesco_angelus_20200106.html"
+    },
+    {
+     "label": "Catholic Culture: King Cake",
+     "url": "https://www.catholicculture.org/culture/liturgicalyear/recipes/view.cfm?id=1664"
+    },
+    {
+     "label": "EWTN News: Star Singers continue the tradition of bringing Christ's blessings for the New Year",
+     "url": "https://www.ewtnnews.com/world/europe/tens-of-thousands-of-star-singers-continue-the-tradition-of-bringing-christ-s-blessings-for-the-new-year"
+    }
+   ],
+   "date": "2026-12-22",
+   "seasons": [
+    "christmas"
+   ]
+  },
+  {
+   "id": "why-did-god-become-man",
+   "title": "Why Did God Become Man?",
+   "lesson3d": "media/studio/2026/12/click-along-f11602.json",
+   "poster": "media/studio/2026/12/poster-d54b26.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Who is Jesus? Only a man, true God and true man, or an angel?",
+     "choices": [
+      "Only a man",
+      "True God and true man",
+      "An angel"
+     ],
+     "answer": 1,
+     "why": "The Son of God became truly man while remaining truly God; this is the Incarnation."
+    },
+    {
+     "type": "choice",
+     "q": "What do we see when we look at Jesus? How much God loves us, how far away God is, or nothing at all?",
+     "choices": [
+      "How much God loves us",
+      "How far away God is",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "why": "He became man so that we might know God's love."
+    },
+    {
+     "type": "choice",
+     "q": "What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
+     "choices": [
+      "Only love our friends",
+      "Love one another",
+      "Love nobody"
+     ],
+     "answer": 1,
+     "why": "He became man to be our model of holiness; \"Love one another as I have loved you.\""
+    },
+    {
+     "type": "choice",
+     "q": "True or false? When God the Son became man, he stopped being God.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "The Son of God became truly man while remaining truly God; this is the Incarnation."
+    }
+   ],
+   "transcript": [
+    "Here is the most amazing thing that ever happened. God the Son, who made the whole world, became a tiny baby. An Eastern Catholic catechism says",
+    "“The invisible one is seen ... the Son of God becomes the Son of Man.” (Christ – Our Pascha 179)",
+    "Nobody can see God. But on the first Christmas, people could see him, and hold him, and hear him coo! Jesus is truly God, and he became truly man, with a real body and a real family. He did not stop being God. We call this the Incarnation. But why did God do it? There are four big reasons.",
+    "Who is Jesus? Only a man, true God and true man, or an angel?",
+    "True God and true man! Reason number one. The Catechism says",
+    "“The Word became flesh for us in order to save us by reconciling us with God.” (Catechism 457)",
+    "The Word is a name for God the Son. Became flesh means he became man. Sin had pulled people far away from God, and we could not fix it by ourselves. So Jesus died on the cross and rose again. Reconciling means making friends again. Jesus made us friends with God again.",
+    "Reason number two. The Catechism says",
+    "“The Word became flesh so that thus we might know God's love.” (Catechism 458)",
+    "How do you know someone loves you? They come close to you. God came to live with us. Jesus hugged children and blessed them. When we look at Jesus, we see how much God loves us.",
+    "What do we see when we look at Jesus? How much God loves us, how far away God is, or nothing at all?",
+    "How much God loves us! Reason number three. The Catechism says",
+    "“The Word became flesh to be our model of holiness.” (Catechism 459)",
+    "A model is someone you copy. Jesus shows us how to live. He prayed to his Father. He was kind to everyone, even people nobody else liked. He forgave people who hurt him. And he told us, love one another as I have loved you.",
+    "What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
+    "Love one another! And reason number four is the biggest surprise of all. The Catechism says",
+    "“The Word became flesh to make us partakers of the divine nature.” (Catechism 460)",
+    "Partakers means people who share. God the Son shared our life, so that we could share his life! He became a child of Mary, so that we could become children of God. That starts at our baptism, and it grows every time we pray and receive Holy Communion. God wants us to live with him forever.",
+    "Now you're the teacher! Your class asks, why did God become man? Which sentence goes on the board? God became man because he was bored. God never became man. Or, God became man to save us and make us his children?",
+    "Your class learned it! God became man to save us and make us his children. You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! Jesus is God with us. Thank you, Jesus, for coming to us! See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (why the Word became flesh)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1J.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "the-life-of-jesus",
+   "title": "Jesus' Life and Miracles",
+   "lesson3d": "media/studio/2026/12/click-along-fe65c8.json",
+   "poster": "media/studio/2026/12/poster-4da8c1.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "How many apostles did Jesus choose? Three, seven, or twelve?",
+     "choices": [
+      "Three",
+      "Seven",
+      "Twelve"
+     ],
+     "answer": 2,
+     "why": "Jesus chose twelve apostles; apostle means someone who is sent."
+    },
+    {
+     "type": "choice",
+     "q": "What did the shepherd do when he lost a sheep? He looked until he found it, he stayed home, or he bought a new one?",
+     "choices": [
+      "He looked until he found it",
+      "He stayed home",
+      "He bought a new one"
+     ],
+     "answer": 0,
+     "why": "Jesus taught in parables; God looks for us like the shepherd who looked until he found his lost sheep."
+    },
+    {
+     "type": "choice",
+     "q": "What happened when Jesus said, be still? The boat sank, the sea became calm, or the storm got louder?",
+     "choices": [
+      "The boat sank",
+      "The sea became calm",
+      "The storm got louder"
+     ],
+     "answer": 1,
+     "why": "The miracles are signs that the Father sent Jesus and that he is the Son of God; they are not magic."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Jesus stopped helping people a long time ago.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "The miracles are signs that the Father sent Jesus and that he is the Son of God; they are not magic."
+    }
+   ],
+   "transcript": [
+    "God the Son became man. First, he was a child, just like you. The Catechism says",
+    "“Jesus was \"obedient\" to his parents.” (Catechism 531)",
+    "Jesus grew up in a little town called Nazareth, with Mary and Joseph. Obedient means he listened to them and did what they asked. He prayed with his family, and he learned to work with his hands. So when you help at home, you are being like Jesus!",
+    "When Jesus grew up, John baptized him in the Jordan River, and he began to teach. An Eastern Catholic catechism says",
+    "“Christ called twelve apostles (meaning those who are sent).” (Christ – Our Pascha 294)",
+    "Peter and his brother Andrew were fishermen. One day Jesus came walking by the lake. He told them, follow me, and you will fish for people! He meant they would help people know God and love him. They left their nets right away and went with him.",
+    "How many apostles did Jesus choose? Three, seven, or twelve?",
+    "Twelve! Jesus loved to teach with stories. The Eastern catechism says",
+    "“Christ teaches about the kingdom of God in parables.” (Christ – Our Pascha 210)",
+    "A parable is a story that teaches us about God. A shepherd had a hundred sheep, and one of them got lost. He looked, and looked, until he found it. And he was so happy! God is like that shepherd. When we wander away from him, he comes looking for us.",
+    "What did the shepherd do when he lost a sheep? He looked until he found it, he stayed home, or he bought a new one?",
+    "He looked until he found it! And Jesus did wonderful things that only God can do. We call them miracles, or signs. The Catechism says",
+    "“The signs worked by Jesus attest that the Father has sent him.” (Catechism 548)",
+    "Attest means show that it's true. One day, thousands of hungry people came to Jesus. A boy had five loaves of bread and two fish. Jesus gave thanks and shared them, and everyone ate until they were full. Another time, Jesus was asleep in a boat when a big storm came. His friends were afraid, and they woke him up. Jesus told the wind and the sea, be still! And everything was calm. A miracle is a sign that Jesus is the Son of God.",
+    "What happened when Jesus said, be still? The boat sank, the sea became calm, or the storm got louder?",
+    "The sea became calm! And Jesus still takes care of us today, in the sacraments. In Confession, he forgives our sins. In Holy Communion, he feeds us with himself. And when someone is very sick, a priest prays and anoints them with holy oil.",
+    "Now you're the teacher! Your class asks, what do the miracles of Jesus show us? Which sentence goes on the board? The miracles show that Jesus is God's Son. The miracles were only magic tricks. Or, Jesus never did any miracles?",
+    "Your class learned it! The miracles show that Jesus is God's Son. You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! Jesus still says to each of us, follow me. Thank you, Jesus! See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (the mysteries of Christ's life)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1L.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (Christ the physician)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P4K.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "why-did-jesus-die-on-the-cross",
+   "title": "Why Did Jesus Die on the Cross?",
+   "lesson3d": "media/studio/2026/12/click-along-c0a98d.json",
+   "poster": "media/studio/2026/12/poster-e9f589.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What did Jesus pray on the cross? Father, punish them, nothing at all, or Father, forgive them?",
+     "choices": [
+      "Father, punish them",
+      "Nothing at all",
+      "Father, forgive them"
+     ],
+     "answer": 2,
+     "why": "Christ died for our sins; he took them on himself though he never sinned."
+    },
+    {
+     "type": "choice",
+     "q": "Who did Jesus die for? Everyone, only his friends, or only the good people?",
+     "choices": [
+      "Everyone",
+      "Only his friends",
+      "Only the good people"
+     ],
+     "answer": 0,
+     "why": "He died for every human being, and loved each one."
+    },
+    {
+     "type": "choice",
+     "q": "What does the cross show us? That Jesus lost, that Jesus won, or that Jesus went away?",
+     "choices": [
+      "That Jesus lost",
+      "That Jesus won",
+      "That Jesus went away"
+     ],
+     "answer": 1,
+     "why": "The Cross is the sign of Christ's victory; Eastern Christians bow before it and kiss it."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Jesus died and rose again for you, too.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "He died for every human being, and loved each one."
+    }
+   ],
+   "transcript": [
+    "Have you ever seen a cross in a church, or at home? It reminds us of the greatest gift anyone ever gave. Why did Jesus die on the cross? The Catechism says",
+    "“Jesus freely offered himself for our salvation.” (Catechism 621)",
+    "Freely means nobody forced him. He chose it. On the night before he died, Jesus ate supper with his apostles. He knew what was going to happen, but he did not run away. He took bread, blessed it, and gave it to them. He said, this is my body, which is given for you.",
+    "Jesus did this because he loves us. But what did we need saving from? The Catechism says",
+    "“Christ died for our sins.” (Catechism 619)",
+    "Sin is when we choose to do something wrong. It pulls us away from God, and we could not fix that by ourselves. So Jesus, who never did anything wrong, took our sins on himself. He was nailed to a cross. Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not angry. He prayed, Father, forgive them! Then he gave his life for us. We remember that day on Good Friday.",
+    "What did Jesus pray on the cross? Father, punish them, nothing at all, or Father, forgive them?",
+    "Father, forgive them! Did Jesus die only for the people who were there that day? No! The Catechism says",
+    "“He knew and loved us all when he offered his life.” (Catechism 616)",
+    "All means every person who ever lived. And that means you! Two robbers were on crosses beside Jesus. One of them was sorry. He said, Jesus, remember me. And Jesus told him, today you will be with me in paradise! Paradise means heaven. When we do something wrong, we can always tell Jesus we are sorry.",
+    "Who did Jesus die for? Everyone, only his friends, or only the good people?",
+    "Everyone! So is the cross a sad sign, or a happy sign? An Eastern Catholic catechism says",
+    "“The Cross is the sign of Christ's victory over sin and death.” (Christ – Our Pascha 641)",
+    "Victory means he won! When Jesus died, his friends were very sad, and they laid him in a tomb. But on the third day, he rose from the dead! That is why we put crosses in our churches and our homes. In Eastern churches, people bow all the way down in front of the cross, and kiss it.",
+    "What does the cross show us? That Jesus lost, that Jesus won, or that Jesus went away?",
+    "That Jesus won! And his gift is still here for us. At every Mass and every Divine Liturgy, the priest says the words Jesus said at supper, and Jesus gives himself to us in Holy Communion.",
+    "Now you're the teacher! Your class asks, why did Jesus die on the cross? Which sentence goes on the board? Jesus died because he was not strong. Jesus died only for good people. Or, Jesus died to save us because he loves us?",
+    "Your class learned it! Jesus died to save us because he loves us. You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! When you see a cross, remember how much Jesus loves you. Thank you, Jesus! See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (Christ's redemptive death)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1O.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the sacrifice made present at Mass)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P41.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "what-is-the-ascension",
+   "title": "What Is the Ascension?",
+   "lesson3d": "media/studio/2026/12/click-along-8afeb6.json",
+   "poster": "media/studio/2026/12/poster-545a90.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "How long did Jesus stay with his friends after he rose? One hour, forty days, or a hundred years?",
+     "choices": [
+      "One hour",
+      "Forty days",
+      "A hundred years"
+     ],
+     "answer": 1,
+     "why": "For forty days the risen Jesus appeared to his disciples, ate with them, taught them and sent them out."
+    },
+    {
+     "type": "choice",
+     "q": "What was Jesus doing when he went up to heaven? Hiding from his friends, sleeping, or blessing his friends?",
+     "choices": [
+      "Hiding from his friends",
+      "Sleeping",
+      "Blessing his friends"
+     ],
+     "answer": 2,
+     "why": "He blessed them and was taken up, body and soul, into heaven; a cloud hid him."
+    },
+    {
+     "type": "choice",
+     "q": "What did the angels promise? Jesus will come again, it will rain tomorrow, or the angels will stay for supper?",
+     "choices": [
+      "Jesus will come again",
+      "It will rain tomorrow",
+      "The angels will stay for supper"
+     ],
+     "answer": 0,
+     "why": "The angels promised he will come again; the apostles went home with joy and prayed with Mary, waiting for the Holy Spirit."
+    },
+    {
+     "type": "choice",
+     "q": "What is Jesus doing for us in heaven? Nothing at all, getting a place ready for us, or forgetting about us?",
+     "choices": [
+      "Nothing at all",
+      "Getting a place ready for us",
+      "Forgetting about us"
+     ],
+     "answer": 1,
+     "why": "He went ahead of us to prepare a place, and he prays for us."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Jesus went to heaven because he does not love us any more.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "He blessed them and was taken up, body and soul, into heaven; a cloud hid him."
+    }
+   ],
+   "transcript": [
+    "Have you ever had to say goodbye to someone you love? After Jesus rose from the dead, he stayed with his friends for a while. An Eastern Catholic catechism says",
+    "“During the forty days after his Resurrection, Christ appeared to his disciples” (Christ – Our Pascha 236)",
+    "Disciples are friends who learn from Jesus. He came to see them again and again. He ate with them, and he gave them a big job. Go and tell everyone the good news, and baptize them! That is our job, too.",
+    "How long did Jesus stay with his friends after he rose? One hour, forty days, or a hundred years?",
+    "Forty days! Then Jesus walked with his friends to a hill near Jerusalem, the Mount of Olives. The Catechism says",
+    "“the Lord Jesus, after he had spoken to them, was taken up into heaven” (Catechism 659)",
+    "Jesus lifted up his hands and blessed his friends. And while he was blessing them, he went up! Up, up, up, until a cloud covered him, and they could not see him. We call this the Ascension. Ascension means that Jesus went up into heaven. He is still a real man, and he is God.",
+    "What was Jesus doing when he went up to heaven? Hiding from his friends, sleeping, or blessing his friends?",
+    "Blessing his friends! They kept looking up at the sky. And all at once, two angels were standing there! The angels said",
+    "“This Jesus ... will come in the same way as you saw him go into heaven” (Christ – Our Pascha 238)",
+    "Jesus will come back! Nobody knows the day, but everyone will see him. So his friends went home full of joy. They prayed together with Mary, his mother, and waited for the Holy Spirit.",
+    "What did the angels promise? Jesus will come again, it will rain tomorrow, or the angels will stay for supper?",
+    "Jesus will come again! But why did he go up to heaven? He went first, to show us the way. The Catechism says",
+    "“we ... may live in the hope of one day being with him for ever.” (Catechism 666)",
+    "Jesus is getting a place ready for us in heaven. He is praying for you, too, and he knows your name. And he is not far away! He promised, I am with you always. He is with us when we pray. And at Mass and the Divine Liturgy, he gives himself to us in Holy Communion.",
+    "What is Jesus doing for us in heaven? Nothing at all, getting a place ready for us, or forgetting about us?",
+    "Now you're the teacher! What is the Ascension? Which sentence goes on the board? Jesus went up into heaven. Jesus took a long trip in a boat. Or, Jesus was born in Bethlehem?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! The next time you look up at the clouds, remember that Jesus is in heaven, and he is with you, too. See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (He ascended into heaven)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1T.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the Ascension, in brief)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1U.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "jesus-is-risen",
+   "title": "Jesus Is Risen!",
+   "lesson3d": "media/studio/2026/12/click-along-370105.json",
+   "poster": "media/studio/2026/12/poster-080f3e.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Who told the apostles first? A king, some soldiers, or the women?",
+     "choices": [
+      "A king",
+      "Some soldiers",
+      "The women"
+     ],
+     "answer": 2,
+     "why": "The women were the first messengers; Mary Magdalene met the risen Jesus."
+    },
+    {
+     "type": "choice",
+     "q": "How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?",
+     "choices": [
+      "He hid",
+      "He ate some fish",
+      "He fell asleep"
+     ],
+     "answer": 1,
+     "why": "The Resurrection really happened; Jesus is not a ghost, and he ate with his disciples."
+    },
+    {
+     "type": "choice",
+     "q": "What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?",
+     "choices": [
+      "Raise us up",
+      "Forget about us",
+      "Turn us into angels"
+     ],
+     "answer": 0,
+     "why": "By rising, Jesus opens the way to new life, and he will raise us, too."
+    },
+    {
+     "type": "choice",
+     "q": "When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?",
+     "choices": [
+      "Only one time",
+      "When it snows",
+      "Every Sunday"
+     ],
+     "answer": 2,
+     "why": "The Church celebrates the Resurrection every Sunday, and at Easter (Pascha) with a procession by candlelight."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Jesus is alive right now.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "On the third day the women found the tomb empty, and heard that Jesus is risen."
+    }
+   ],
+   "transcript": [
+    "Have you ever been so sad, and then so happy you wanted to shout? Jesus died on a Friday, and his friends laid him in a tomb. Then came Sunday morning. The Catechism says",
+    "“Why do you seek the living among the dead? He is not here, but has risen.” (Catechism 640)",
+    "He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her name. Mary! And she knew. It was Jesus! So Mary hurried to tell the apostles, I have seen the Lord!",
+    "Who told the apostles first? A king, some soldiers, or the women?",
+    "The women! But was it only a dream? No! The Catechism says",
+    "“The mystery of Christ's resurrection is a real event” (Catechism 639)",
+    "Real means it truly happened. That night, the apostles were behind locked doors. And Jesus came and stood with them! They thought he was a ghost. So he asked for something to eat. They gave him a piece of fish, and he ate it! A ghost can't do that.",
+    "How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?",
+    "He ate some fish! And Jesus rose for you and me, too! The Catechism says",
+    "“by his Resurrection, he opens for us the way to a new life.” (Catechism 654)",
+    "This is how Eastern icons show it. Jesus breaks down the doors of death! He takes Adam and Eve by the hand, and pulls them up out of their graves. One day he will raise us up, too, body and soul. So when someone we love dies, we are sad, but we have hope. We can be together again.",
+    "What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?",
+    "Raise us up! So when do we celebrate? An Eastern Catholic catechism says",
+    "“On Sunday ... the Church celebrates the Resurrection of Christ” (Christ – Our Pascha 233)",
+    "That is why we go to church on Sunday. And once a year comes the biggest feast of all, Easter! Many Eastern Christians call it Pascha. In the dark of night, they walk around the church with candles. The priest knocks on the doors with his cross, and the doors open wide! And they tell each other, Christ is risen! Indeed, he is risen!",
+    "When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?",
+    "Every Sunday! Now you're the teacher! Which sentence goes on the board? Jesus was only asleep. Jesus rose from the dead. Or, Jesus' friends had a dream?",
+    "Your class learned it! Jesus is alive!",
+    "Let's remember! Five quick questions.",
+    "Great remembering! And when somebody tells you, Christ is risen, you can answer, indeed, he is risen! See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (the Resurrection)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1S.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    }
+   ],
+   "date": "2026-12-22"
   }
  ],
  "songs": [

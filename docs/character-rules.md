@@ -133,7 +133,10 @@ frames are matched by the head drop, not by position.
 | `angel-idle` | his woman in white with a gold sash and two wings behind the shoulders (shifted 1 right) |
 | `joseph-asleep` | his Joseph turned 90 degrees, lying on his back (`lying()`). **His rule for every sleeper (picked Dec 20, 2026): only the front.** Everything behind the chest is deleted, so the body lies flat; the front is exactly his standing front; nothing is moved forward and nothing is added |
 | `mary-asleep` | his Mary lying down the same way (`lying(mary_idle)`), for the camp on the road to Egypt (his note, Dec 19, 2026) |
+| `jesus-bless` | Jesus with his right hand raised in blessing (forearm forward, hand up), bobbing with the idle (his ask, Dec 21, 2026) |
+| `jesus-teach` | Jesus teaching: right hand up beside him, left hand held out (his ask, Dec 21, 2026) |
 | `jesus-risen-idle` | his Jesus all in white, for Easter (his note, Dec 20, 2026) |
+| `jesus-risen-orans` | the risen Jesus with his arms straight out (his arms-out prayer pose), bobbing with the idle (his ask, Dec 21, 2026) |
 | `jesus-crucified`, `thief-crucified`, `thief-beard-crucified` | on the cross: his man in his own "arms straight out" prayer pose, the body skin color with one strip of cloth; Jesus has red hands and feet and his halo (`crucified()`; his note, Dec 20) |
 | `man-kneel-forward`, `-up-front`, `-raised`, `-out` (also `man-beard-`, `woman-`, `child-`) | kneeling with the arms of his standing prayer poses: his kneel frame, its joined hands taken off, his man-pray arms put on; a child's arm is one voxel shorter (`kneel_pray()`; his picks, Dec 20). Hands together is his own kneel frame. The girl has `child-girl-kneel-forward`, `-up-front` and `-out`, not raised: her side hair covers it (his note) |
 | `monk-black-writing` (also brown, white, orthodox) | a monk sitting with his hands forward, for a desk: his sit pose with the arms of his hold-close pose (`monk_writing()`; his note, Dec 20) |
@@ -163,6 +166,10 @@ frames are matched by the head drop, not by position.
 | `noah-idle` | his old man, long gray beard, brown robe |
 | `abraham-idle` | his old man, gray beard, brown robe, cream mantle, desert head cloth (`headcloth()`) |
 | `isaac-idle` | his boy in a linen tunic, the bundle of wood held across his hands |
+| `jesus-asleep` | his Jesus lying down the same way (`lying(jesus_idle)`), asleep in the boat in the storm |
+| `old-man-lying` | his old man lying down the same way (`lying(old_man_idle)`), sick in bed for the anointing. A person in bed is always a `lying()` figure like this one, not `lie: true` on a standing one |
+| `jesus-boy-idle` | his boy in a plain red robe with a gold belt and the halo: Jesus growing up at Nazareth |
+| `peter-`, `andrew-`, `james-`, `john-fisherman-idle` | the four as fishermen, the day Jesus called them: the robes of their saint cards, nothing in their hands (no keys, cross, staff or scroll yet) |
 | `jacob-asleep` | his bearded man in a blue-gray tunic and brown mantle, lying down (`lying()`) |
 | `joseph-coat-idle` | his man in a long coat of many colors, striped on the slant |
 
@@ -192,6 +199,7 @@ A staff stands one voxel out from the hand, so it doesn't run into the ear from 
 | Variation | What it is |
 |---|---|
 | `king-david-idle` | his bearded man, purple royal robe, gold belt, crown (red jewel), wooden harp at his side |
+| `king-david-staff-idle` | King David holding a staff with a gold top in his hand (his one-hand hold); the staff goes up and down with him (his ask, Dec 21, 2026) |
 | `priest-mass-orans` | his priest in the chasuble in his "arms straight out" prayer pose, the arms one voxel lower (his note, Dec 19) |
 | `solomon-idle` | his man, crimson royal robe, crown (blue jewel), his "arms straight out" prayer pose; the scene tips his head up |
 | `elijah-idle` | his old man, shaggy brown hair cloak, leather belt, barefoot |

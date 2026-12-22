@@ -571,173 +571,6 @@
    ],
    "dur": 6.925
   },
-  "supper": {
-   "text": "Yes! God is with us. All day, the family fasts. In the evening they share the Holy Supper, with no meat at all. Then, just before midnight, they all go to church.",
-   "key": "qwen:storyteller|0.9|Yes! God is with us. All day, the family fasts. In the evening they share the Holy Supper, with no meat at all. Then, just before midnight, they all go to church.",
-   "words": [
-    [
-     0.337,
-     0.759,
-     "Yes!"
-    ],
-    [
-     1.768,
-     2.054,
-     "God"
-    ],
-    [
-     2.072,
-     2.279,
-     "is"
-    ],
-    [
-     2.292,
-     2.578,
-     "with"
-    ],
-    [
-     2.596,
-     2.803,
-     "us."
-    ],
-    [
-     3.275,
-     3.61,
-     "All"
-    ],
-    [
-     3.631,
-     4.094,
-     "day,"
-    ],
-    [
-     4.234,
-     4.388,
-     "the"
-    ],
-    [
-     4.398,
-     4.789,
-     "family"
-    ],
-    [
-     4.814,
-     5.145,
-     "fasts."
-    ],
-    [
-     6.258,
-     6.416,
-     "In"
-    ],
-    [
-     6.426,
-     6.584,
-     "the"
-    ],
-    [
-     6.594,
-     6.935,
-     "evening"
-    ],
-    [
-     6.957,
-     7.176,
-     "they"
-    ],
-    [
-     7.19,
-     7.409,
-     "share"
-    ],
-    [
-     7.423,
-     7.581,
-     "the"
-    ],
-    [
-     7.591,
-     7.932,
-     "Holy"
-    ],
-    [
-     7.954,
-     8.233,
-     "Supper,"
-    ],
-    [
-     8.677,
-     8.863,
-     "with"
-    ],
-    [
-     8.875,
-     9.061,
-     "no"
-    ],
-    [
-     9.073,
-     9.259,
-     "meat"
-    ],
-    [
-     9.271,
-     9.405,
-     "at"
-    ],
-    [
-     9.414,
-     9.548,
-     "all."
-    ],
-    [
-     10.739,
-     11.187,
-     "Then,"
-    ],
-    [
-     11.521,
-     11.846,
-     "just"
-    ],
-    [
-     11.867,
-     12.193,
-     "before"
-    ],
-    [
-     12.213,
-     12.655,
-     "midnight,"
-    ],
-    [
-     13.086,
-     13.294,
-     "they"
-    ],
-    [
-     13.307,
-     13.457,
-     "all"
-    ],
-    [
-     13.467,
-     13.674,
-     "go"
-    ],
-    [
-     13.687,
-     13.837,
-     "to"
-    ],
-    [
-     13.847,
-     14.17,
-     "church."
-    ]
-   ],
-   "dur": 14.301
-  },
   "no-meat": {
    "text": "True or false? The Holy Supper on Christmas Eve has no meat.",
    "key": "qwen:storyteller|0.9|True or false? The Holy Supper on Christmas Eve has no meat.",
@@ -871,158 +704,6 @@
     ]
    ],
    "dur": 4.885
-  },
-  "midnight": {
-   "text": "True! Now the church is full, and everyone waits. Exactly at midnight, all the bells ring! Jesus is born! A prayer called Great Compline begins. First come quiet psalms.",
-   "key": "qwen:storyteller|0.9|True! Now the church is full, and everyone waits. Exactly at midnight, all the bells ring! Jesus is born! A prayer called Great Compline begins. First come quiet psalms.",
-   "words": [
-    [
-     0.304,
-     0.663,
-     "True!"
-    ],
-    [
-     1.741,
-     1.994,
-     "Now"
-    ],
-    [
-     2.011,
-     2.194,
-     "the"
-    ],
-    [
-     2.206,
-     2.6,
-     "church"
-    ],
-    [
-     2.625,
-     2.809,
-     "is"
-    ],
-    [
-     2.82,
-     3.074,
-     "full,"
-    ],
-    [
-     3.431,
-     3.639,
-     "and"
-    ],
-    [
-     3.652,
-     4.091,
-     "everyone"
-    ],
-    [
-     4.119,
-     4.442,
-     "waits."
-    ],
-    [
-     5.227,
-     5.808,
-     "Exactly"
-    ],
-    [
-     5.845,
-     6.02,
-     "at"
-    ],
-    [
-     6.031,
-     6.544,
-     "midnight,"
-    ],
-    [
-     7.037,
-     7.204,
-     "all"
-    ],
-    [
-     7.215,
-     7.382,
-     "the"
-    ],
-    [
-     7.393,
-     7.688,
-     "bells"
-    ],
-    [
-     7.707,
-     7.939,
-     "ring!"
-    ],
-    [
-     8.728,
-     9.144,
-     "Jesus"
-    ],
-    [
-     9.171,
-     9.335,
-     "is"
-    ],
-    [
-     9.345,
-     9.635,
-     "born!"
-    ],
-    [
-     10.823,
-     10.988,
-     "A"
-    ],
-    [
-     10.999,
-     11.291,
-     "prayer"
-    ],
-    [
-     11.31,
-     11.602,
-     "called"
-    ],
-    [
-     11.621,
-     11.977,
-     "Great"
-    ],
-    [
-     12.0,
-     12.547,
-     "Compline"
-    ],
-    [
-     12.581,
-     13.001,
-     "begins."
-    ],
-    [
-     14.564,
-     14.905,
-     "First"
-    ],
-    [
-     14.926,
-     15.193,
-     "come"
-    ],
-    [
-     15.21,
-     15.699,
-     "quiet"
-    ],
-    [
-     15.73,
-     16.071,
-     "psalms."
-    ]
-   ],
-   "dur": 16.2
   },
   "light": {
    "text": "Now you try! Tap the icon of Jesus' birth to light the candles.",
@@ -1188,132 +869,132 @@
    "key": "qwen:storyteller|0.9|Then, suddenly, everyone sings with joy. God is with us! And the night ends with the angels' own song. Glory to God in the highest!",
    "words": [
     [
-     0.728,
-     1.537,
+     0.564,
+     0.84,
      "Then,"
     ],
     [
-     1.683,
-     2.735,
+     0.857,
+     1.441,
      "suddenly,"
     ],
     [
-     2.927,
-     3.031,
+     1.478,
+     2.061,
      "everyone"
     ],
     [
-     3.038,
-     3.101,
+     2.098,
+     2.451,
      "sings"
     ],
     [
-     3.105,
-     3.154,
+     2.474,
+     2.75,
      "with"
     ],
     [
-     3.157,
-     3.22,
+     2.767,
+     3.12,
      "joy."
     ],
     [
-     4.194,
-     4.466,
+     4.213,
+     4.484,
      "God"
     ],
     [
-     4.483,
-     4.679,
+     4.501,
+     4.697,
      "is"
     ],
     [
-     4.691,
-     4.963,
+     4.71,
+     4.981,
      "with"
     ],
     [
-     4.98,
-     5.176,
+     4.998,
+     5.194,
      "us!"
     ],
     [
-     5.754,
-     5.984,
+     5.79,
+     6.021,
      "And"
     ],
     [
-     5.999,
-     6.165,
+     6.035,
+     6.202,
      "the"
     ],
     [
-     6.176,
-     6.47,
+     6.212,
+     6.506,
      "night"
     ],
     [
-     6.489,
-     6.783,
+     6.525,
+     6.819,
      "ends"
     ],
     [
-     6.802,
-     7.032,
+     6.838,
+     7.068,
      "with"
     ],
     [
-     7.046,
-     7.213,
+     7.083,
+     7.249,
      "the"
     ],
     [
-     7.223,
-     7.773,
+     7.26,
+     7.81,
      "angels'"
     ],
     [
-     7.808,
-     8.039,
+     7.845,
+     8.075,
      "own"
     ],
     [
-     8.053,
-     8.283,
+     8.09,
+     8.32,
      "song."
     ],
     [
-     8.962,
-     9.297,
+     9.011,
+     9.345,
      "Glory"
     ],
     [
-     9.318,
-     9.473,
+     9.367,
+     9.522,
      "to"
     ],
     [
-     9.483,
-     9.698,
+     9.532,
+     9.747,
      "God"
     ],
     [
-     9.712,
-     9.867,
+     9.761,
+     9.916,
      "in"
     ],
     [
-     9.877,
-     10.032,
+     9.926,
+     10.081,
      "the"
     ],
     [
-     10.042,
-     10.436,
+     10.091,
+     10.485,
      "highest!"
     ]
    ],
-   "dur": 10.637
+   "dur": 10.71
   },
   "west": {
    "text": "Roman Catholics keep this night too. They go to Midnight Mass.",
@@ -1911,6 +1592,325 @@
     ]
    ],
    "dur": 9.145
+  },
+  "supper": {
+   "text": "Yes! God is with us. All day, the family fasts. In the evening they share the Holy Supper, with no meat at all. Then, just before midnight, they all go to church.",
+   "key": "qwen:storyteller|0.9|Yes! God is with us. All day, the family fasts. In the evening they share the Holy Supper, with no meat at all. Then, just before midnight, they all go to church.",
+   "words": [
+    [
+     0.337,
+     0.759,
+     "Yes!"
+    ],
+    [
+     1.787,
+     2.073,
+     "God"
+    ],
+    [
+     2.091,
+     2.297,
+     "is"
+    ],
+    [
+     2.311,
+     2.597,
+     "with"
+    ],
+    [
+     2.615,
+     2.821,
+     "us."
+    ],
+    [
+     3.306,
+     3.64,
+     "All"
+    ],
+    [
+     3.662,
+     4.125,
+     "day,"
+    ],
+    [
+     4.257,
+     4.413,
+     "the"
+    ],
+    [
+     4.423,
+     4.817,
+     "family"
+    ],
+    [
+     4.842,
+     5.176,
+     "fasts."
+    ],
+    [
+     6.302,
+     6.46,
+     "In"
+    ],
+    [
+     6.47,
+     6.628,
+     "the"
+    ],
+    [
+     6.638,
+     6.979,
+     "evening"
+    ],
+    [
+     7.001,
+     7.22,
+     "they"
+    ],
+    [
+     7.234,
+     7.453,
+     "share"
+    ],
+    [
+     7.467,
+     7.625,
+     "the"
+    ],
+    [
+     7.635,
+     7.976,
+     "Holy"
+    ],
+    [
+     7.998,
+     8.278,
+     "Supper,"
+    ],
+    [
+     8.721,
+     8.907,
+     "with"
+    ],
+    [
+     8.919,
+     9.105,
+     "no"
+    ],
+    [
+     9.117,
+     9.303,
+     "meat"
+    ],
+    [
+     9.315,
+     9.449,
+     "at"
+    ],
+    [
+     9.458,
+     9.592,
+     "all."
+    ],
+    [
+     10.823,
+     11.27,
+     "Then,"
+    ],
+    [
+     11.604,
+     11.93,
+     "just"
+    ],
+    [
+     11.951,
+     12.276,
+     "before"
+    ],
+    [
+     12.297,
+     12.738,
+     "midnight,"
+    ],
+    [
+     13.17,
+     13.377,
+     "they"
+    ],
+    [
+     13.39,
+     13.54,
+     "all"
+    ],
+    [
+     13.55,
+     13.757,
+     "go"
+    ],
+    [
+     13.771,
+     13.921,
+     "to"
+    ],
+    [
+     13.93,
+     14.253,
+     "church."
+    ]
+   ],
+   "dur": 14.408
+  },
+  "midnight": {
+   "text": "True! Now the church is full, and everyone waits. Exactly at midnight, all the bells ring! Jesus is born! A prayer called Great Compline begins. First come quiet psalms.",
+   "key": "qwen:storyteller|0.9|True! Now the church is full, and everyone waits. Exactly at midnight, all the bells ring! Jesus is born! A prayer called Great Compline begins. First come quiet psalms.",
+   "words": [
+    [
+     0.304,
+     0.663,
+     "True!"
+    ],
+    [
+     1.753,
+     2.007,
+     "Now"
+    ],
+    [
+     2.023,
+     2.207,
+     "the"
+    ],
+    [
+     2.218,
+     2.613,
+     "church"
+    ],
+    [
+     2.638,
+     2.821,
+     "is"
+    ],
+    [
+     2.833,
+     3.087,
+     "full,"
+    ],
+    [
+     3.444,
+     3.652,
+     "and"
+    ],
+    [
+     3.665,
+     4.104,
+     "everyone"
+    ],
+    [
+     4.132,
+     4.455,
+     "waits."
+    ],
+    [
+     5.26,
+     5.841,
+     "Exactly"
+    ],
+    [
+     5.878,
+     6.053,
+     "at"
+    ],
+    [
+     6.064,
+     6.577,
+     "midnight,"
+    ],
+    [
+     7.07,
+     7.237,
+     "all"
+    ],
+    [
+     7.248,
+     7.415,
+     "the"
+    ],
+    [
+     7.426,
+     7.721,
+     "bells"
+    ],
+    [
+     7.74,
+     7.972,
+     "ring!"
+    ],
+    [
+     9.023,
+     9.568,
+     "Jesus"
+    ],
+    [
+     9.602,
+     9.817,
+     "is"
+    ],
+    [
+     9.831,
+     10.21,
+     "born!"
+    ],
+    [
+     11.435,
+     11.601,
+     "A"
+    ],
+    [
+     11.611,
+     11.904,
+     "prayer"
+    ],
+    [
+     11.922,
+     12.215,
+     "called"
+    ],
+    [
+     12.234,
+     12.59,
+     "Great"
+    ],
+    [
+     12.612,
+     13.159,
+     "Compline"
+    ],
+    [
+     13.194,
+     13.614,
+     "begins."
+    ],
+    [
+     15.201,
+     15.542,
+     "First"
+    ],
+    [
+     15.564,
+     15.83,
+     "come"
+    ],
+    [
+     15.847,
+     16.336,
+     "quiet"
+    ],
+    [
+     16.368,
+     16.708,
+     "psalms."
+    ]
+   ],
+   "dur": 16.861
   }
  }
 }

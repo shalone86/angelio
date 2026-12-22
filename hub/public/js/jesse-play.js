@@ -56,25 +56,61 @@ export function clearSpot(cells, s, x, z, turn, taken) {
   taken.push([b[0], b[1], b[2] - 4, b[3] + 4]);
   return at;
 }
-// What things are made of: gold shines like metal; a halo is see-through and gives off light; an angel is half
-// see-through and glows a little.
+// What things are made of: gold shines like metal; a halo is see-through light; an angel is a little see-through and
+// glows. The same look as the lessons (workshop/three/core.js `haloLight`, `angelDepth`).
 const GOLDS = new Set(["#e8b84a", "#e0b84a"]), HALO = "#ffd75e";
+const isHalo = (c) => String(c[3]).toLowerCase() === HALO;
+/** A real halo is 37 blocks of this gold behind a head; Mary's 3 are her trim. */
+export const hasHalo = (cells) => cells.filter(isHalo).length >= 30;
 export const isAngel = (role) => /angel|seraph|gabriel|michael|raphael/.test(role);
-/** Cells sorted by what they're made of: { plain, gold, halo }. */
-export function materialsOf(cells) {
+/** Cells sorted by what they're made of: { plain, gold, halo }. halo: does this model wear one? */
+export function materialsOf(cells, halo = hasHalo(cells)) {
   const parts = { plain: [], gold: [], halo: [] };
-  for (const c of cells) { const h = String(c[3]).toLowerCase(); parts[h === HALO ? "halo" : GOLDS.has(h) ? "gold" : "plain"].push(c); }
+  for (const c of cells) parts[halo && isHalo(c) ? "halo" : GOLDS.has(String(c[3]).toLowerCase()) ? "gold" : "plain"].push(c);
   return parts;
 }
-/** A model with its materials: gold metal, glowing halos, and (for an angel) a soft see-through glow. */
-export function finishOf(cells, angel = false) {
-  const THREE = T(), g = new THREE.Group(), { plain, gold, halo } = materialsOf(cells);
-  const ghost = angel ? { transparent: true, opacity: 0.85, emissive: new THREE.Color("#fff1c8"), emissiveIntensity: 0.4 } : {};
-  if (plain.length) g.add(meshOf(plain, true, new THREE.MeshLambertMaterial(ghost)));
-  if (gold.length) g.add(meshOf(gold, true, new THREE.MeshPhongMaterial({ specular: new THREE.Color("#fff0b0"), shininess: 90,
-    emissive: new THREE.Color("#3a2600"), ...(angel ? { transparent: true, opacity: 0.9 } : {}) })));
+/** Only the outside faces of some blocks, so nothing see-through shows walls between them. */
+export function skinOf(cells) {
+  const THREE = T(), key = (x, y, z) => `${x},${y},${z}`, has = new Set(cells.map(([x, y, z]) => key(x, y, z))), pos = [], nor = [], index = [];
+  for (const [x, y, z] of cells) for (const n of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
+    if (has.has(key(x + n[0], y + n[1], z + n[2]))) continue;
+    const u = [n[1], n[2], n[0]].map(Math.abs), w = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]], v = pos.length / 3;
+    for (const [p, q] of [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]) { pos.push(...[x, y, z].map((o, i) => o + n[i] / 2 + u[i] * p + w[i] * q)); nor.push(...n); }
+    index.push(v, v + 1, v + 2, v, v + 2, v + 3);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); geo.setIndex(index);
+  return geo;
+}
+/** A halo is light, not blocks: see-through, brightest by the head and fainter toward the edge. Its depth goes first, so
+ *  only its front shows. */
+function haloLight(cells) {
+  const THREE = T(), g = new THREE.Group(), geo = skinOf(cells), xs = cells.map((c) => c[0]), ys = cells.map((c) => c[1]);
+  const mid = (a) => (Math.min(...a) + Math.max(...a)) / 2, r = (Math.max(...xs) - Math.min(...xs) + 1) / 2;
+  const depth = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 }));
+  const light = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+    uniforms: { mid: { value: new THREE.Vector2(mid(xs), mid(ys)) }, r: { value: r } }, transparent: true, depthWrite: false, premultipliedAlpha: true,
+    vertexShader: "varying vec3 vP; varying vec3 vN; void main(){ vP = position; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+    fragmentShader: "uniform vec2 mid; uniform float r; varying vec3 vP; varying vec3 vN; void main(){ float d = clamp(length(vP.xy - mid) / (r * 1.15), 0.0, 1.0); float k = mix(0.78, 0.3, smoothstep(0.35, 1.0, d)) * (abs(vN.z) > 0.5 ? 1.0 : 0.8); vec3 c = mix(vec3(1.0, 0.95, 0.68), vec3(1.0, 0.82, 0.36), d); gl_FragColor = vec4(c * k, k * 0.72); }",
+  }));
+  depth.renderOrder = 1.9; light.renderOrder = 2; g.add(depth, light);
+  return g;
+}
+/** A model with its materials: gold metal, a glowing halo, and (for an angel) a soft see-through glow. */
+export function finishOf(cells, angel = false, wears = hasHalo(cells)) {
+  const THREE = T(), g = new THREE.Group(), { plain, gold, halo } = materialsOf(cells, wears);
+  const add = (part, mat) => {
+    const m = meshOf(part, true, mat); g.add(m);
+    if (!angel) return;
+    // drawn first and writing only depth: the scene shows through the angel, never the angel's own insides
+    const d = new THREE.InstancedMesh(m.geometry, new THREE.MeshBasicMaterial({ colorWrite: false }), m.count);
+    d.instanceMatrix = m.instanceMatrix; d.renderOrder = 1; g.add(d);
+  };
+  if (plain.length) add(plain, new THREE.MeshLambertMaterial(angel ? { transparent: true, opacity: 0.85, emissive: new THREE.Color("#fff1c8"), emissiveIntensity: 0.4 } : {}));
+  if (gold.length) add(gold, new THREE.MeshPhongMaterial({ specular: new THREE.Color("#fff0b0"), shininess: 90,
+    emissive: new THREE.Color("#3a2600"), ...(angel ? { transparent: true, opacity: 0.9 } : {}) }));
   if (halo.length) {
-    g.add(meshOf(halo, false, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending })));
+    g.add(haloLight(halo));
     const n = halo.length, mid = [0, 1, 2].map((k) => halo.reduce((a, c) => a + c[k], 0) / n);
     const lamp = new THREE.PointLight("#ffe28a", 0.9, 30); lamp.position.set(...mid); g.add(lamp);
   }
@@ -85,7 +121,7 @@ export function finishOf(cells, angel = false) {
  *  "right" turn it (their own left/right). See docs/3d-tricks.md. */
 export function castModel(cells, angel = false, { look = null } = {}) {
   const THREE = T(), g = new THREE.Group(), s = personScale(cells), bot = Math.min(...cells.map((c) => c[1])) - 0.5;
-  const dressedCells = dressed(cells), inner = new THREE.Group();
+  const dressedCells = dressed(cells), wears = hasHalo(cells), inner = new THREE.Group();
   const TURN = { up: [-0.5, 0], down: [0.4, 0], left: [0, 0.6], right: [0, -0.6] }[look];
   if (TURN) {
     // The head is found from his eye marks (his crown is 2 above them, 4 at double size), not the top voxel: a staff or a tall
@@ -109,9 +145,9 @@ export function castModel(cells, angel = false, { look = null } = {}) {
     const head = dressedCells.filter(isHead), body = dressedCells.filter((c) => !isHead(c));
     const zs = head.map((c) => c[2]), mid = (Math.min(...zs) + Math.max(...zs)) / 2;
     const pivot = new THREE.Group(); pivot.position.set(0, neck, mid);
-    const h = finishOf(head.map(([x, y, z, c]) => [x, y - neck, z - mid, c]), angel); pivot.add(h); pivot.rotation.set(TURN[0], TURN[1], 0);
-    inner.add(finishOf(body, angel), pivot);
-  } else inner.add(finishOf(dressedCells, angel));
+    const h = finishOf(head.map(([x, y, z, c]) => [x, y - neck, z - mid, c]), angel, wears); pivot.add(h); pivot.rotation.set(TURN[0], TURN[1], 0);
+    inner.add(finishOf(body, angel, wears), pivot);
+  } else inner.add(finishOf(dressedCells, angel, wears));
   inner.scale.setScalar(s); inner.position.y = -bot * s; g.add(inner);
   return g;
 }

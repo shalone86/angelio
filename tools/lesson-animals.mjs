@@ -38,6 +38,8 @@ function bird(v) {
 }
 const plain = (v) => ({ boxes: v.boxes.map(([w, h, d, x, y, z, col, glow]) => [r(w), r(h), r(d), r(x), r(y), r(z), col, glow ? 1 : 0, null]), parts: {} });
 
+/** The lamb's ears end in the same plane as its wool, and flickered up close: a hair wider here. */
+const earsOut = (v) => ({ ...v, boxes: v.boxes.map((b) => (Math.abs(b[3]) === 1.45 && b[0] === 1 ? [1.1, ...b.slice(1)] : b)) });
 /** id → { name, move, unit (metres a box unit), boxes, parts }. unit keeps them their true size beside his 1.2 m people. */
 export function lessonAnimals() {
   const A = animalVariantById, G = critterVariantById;
@@ -45,6 +47,9 @@ export function lessonAnimals() {
   return {
     "cat-a": of(A("cat-a"), walker(A("cat-a"), { hip: 1.4, tailFrom: -2 }), "walk", 0.085),
     "cat-b": of(A("cat-b"), walker(A("cat-b"), { hip: 1.4, tailFrom: -2 }), "walk", 0.085),
+    // his sheep from the Diorama and Monastery Porter (his note on the lost sheep, Dec 21: use the good one, let it walk)
+    "sheep-a": of(A("sheep-a"), walker(earsOut(A("sheep-a")), { hip: 1.75, tailFrom: -2.2 }), "walk", 0.115),
+    "sheep-b": of(A("sheep-b"), walker(A("sheep-b"), { hip: 1.7, tailFrom: -2.2 }), "walk", 0.115),
     "rabbit-a": of(A("rabbit-a"), plain(A("rabbit-a")), "hop", 0.07),
     "rabbit-c": of(A("rabbit-c"), plain(A("rabbit-c")), "hop", 0.07),
     "bird-b": of(G("bird-b"), bird(G("bird-b")), "fly", 0.085),

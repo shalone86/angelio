@@ -33,6 +33,10 @@
 .click-along { width: min(100%, calc(70vh * 16 / 9 + 24px)); margin-inline: auto; border-radius: 18px; overflow: hidden; background: #1b1229; box-shadow: var(--shadow); }
 .click-along iframe { display: block; width: 100%; aspect-ratio: 16 / 10.4; border: 0; }
 .click-along iframe[style*="height"] { aspect-ratio: auto; }
+/* full screen on an iPhone (the lesson asks, "full"): the frame covers the whole screen */
+.click-along.full { position: fixed; inset: 0; z-index: 1000; width: auto; margin: 0; border-radius: 0; box-shadow: none; }
+.click-along.full iframe { width: 100%; height: 100% !important; aspect-ratio: auto; }
+html.click-along-full, html.click-along-full body { overflow: hidden; }
 .video-wrap video { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
 @supports (height: 1dvh) { .video-wrap { width: min(100%, calc(70dvh * 16 / 9)); } }
 .big-play { position: absolute; inset: 0; margin: auto; width: 110px; height: 110px; border-radius: 50%; border: 0; font-size: 3rem;
@@ -322,6 +326,12 @@
 .thumb.course-scene-thumb { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: linear-gradient(var(--sky1, #2568ad), var(--sky2, #1d4f86)); }
 .thumb.course-scene-thumb canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; }
 .thumb.course-scene-thumb canvas[data-ready] { opacity: 1; }
+/* A classic course: the look of his first videos' own pictures (teal, yellow, purple and peach bubbles, the red play button; his pick, Dec 22, 2026) */
+.thumb.classic-thumb { position: relative; background:
+  radial-gradient(ellipse 26% 40% at 20% 26%, #fbe58c 98%, transparent), radial-gradient(ellipse 22% 34% at 31% 60%, #fbe58c 98%, transparent),
+  radial-gradient(circle at 103% -8%, #a78bf5 0 21%, transparent 21.5%), radial-gradient(circle at 90% 104%, #ffb59c 0 15%, transparent 15.5%), #6cecdd; }
+.thumb.classic-thumb::before { content: ""; position: absolute; left: 8%; bottom: 10%; width: 30px; height: 30px; border-radius: 50%; background: #f0243f; z-index: 1; }
+.thumb.classic-thumb::after { content: ""; position: absolute; left: calc(8% + 11px); bottom: calc(10% + 8px); border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: #fff; z-index: 1; }
 .course-hero.has-scene { padding-top: 56px; justify-content: center; gap: 0; }
 .course-hero.has-scene .course-emoji { font-size: 2.4rem; }
 @media (min-width: 640px) { /* wide: the words on the left, the scene on the right */
@@ -376,6 +386,8 @@
 html.s3d-lock, html.s3d-lock body { overflow: hidden; }
 .s3d-badge { position: absolute; top: 8px; left: 8px; z-index: 2; pointer-events: none; font: 800 .78rem var(--font-body); padding: 3px 10px; border-radius: 999px; background: #ffe066; color: #4a3200; box-shadow: 0 2px 0 rgb(0 0 0 / .2); }
 .card-badge { position: absolute; top: 6px; left: 6px; z-index: 1; font: 800 .72rem var(--font-body); padding: 2px 8px; border-radius: 999px; background: #ffe066; color: #4a3200; box-shadow: 0 2px 0 rgb(0 0 0 / .18); }
+.card-badge.classic { background: #e9e3f5; color: #3d2f63; }
+.classic-more { margin: 22px 0 10px; text-align: center; }
 .s3d-switch { display: flex; justify-content: center; }
 .s3d-switch .btn { min-height: 48px; }
 @media (prefers-reduced-motion: reduce) { .s3d-big, .s3d-wipe.go, .s3d-line.pop { animation: none; } .s3d-line .w, .s3d-line .w.now { transition: none; transform: none; } }

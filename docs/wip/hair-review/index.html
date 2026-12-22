@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hair test: 4 ways</title>
+<meta name="claude:search" content="A try-out page for livelier hair on blocky voxel characters. A live 3D stage at the top shows a woman, a girl, a man and a boy standing, looking around, walking and hopping, with switches for four hair effects: swing, bounce, breeze and shine. Below, four cards say what each effect does and doesn't do and let you pick yes, no or yes with changes, and a button copies the answers as text. Also called an animation test or design review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: the live stage stays pinned at the top; the cards scroll under it. One column, phone first. (Same look as the Candle Rack review.) */
+:root {
+  --bg: #fbf6ea; --card: #fffdf7; --ink: #2b2416; --muted: #6f6450; --line: #e4d9c0;
+  --leaf: #2e7d46; --leaf-soft: #dff0dc; --honey: #b9790f; --honey-soft: #fbeccb; --no: #a8432f; --no-soft: #f8dfd8;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif; --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #171a17; --card: #20251f; --ink: #f1ecdd; --muted: #a9a48f; --line: #363c33;
+  --leaf: #7fd08f; --leaf-soft: #23382a; --honey: #f0bb55; --honey-soft: #3a3020; --no: #f0957f; --no-soft: #40261f; color-scheme: dark; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.45 var(--body); }
+main { max-width: 720px; margin: 0 auto; padding: 0 16px 80px; display: grid; gap: 14px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.7rem; padding-top: 18px; }
+h3 { font-size: 1.08rem; }
+p { margin: 0; }
+.lede { color: var(--muted); }
+.stage { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.view { position: relative; width: 100%; height: 38vh; min-height: 220px; border-radius: 14px; overflow: hidden; background: #bfe3f2; border: 1px solid var(--line); touch-action: pan-y; cursor: grab; }
+.view canvas { width: 100%; height: 100%; display: block; }
+.view .tag { position: absolute; left: 8px; top: 8px; background: rgba(20, 20, 20, .72); color: #fff; font: 800 .8rem var(--display); padding: 3px 10px; border-radius: 99px; pointer-events: none; }
+.view .wait { position: absolute; inset: 0; display: grid; place-items: center; color: #234; font: 800 1rem var(--display); pointer-events: none; }
+.bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--card); }
+.seg button, .tool { font: 800 .78rem var(--display); color: var(--ink); background: transparent; border: 0; padding: 5px 9px; cursor: pointer; min-height: 34px; }
+.seg button[aria-pressed="true"] { background: var(--leaf); color: var(--bg); }
+.tool { border: 1.5px solid var(--line); border-radius: 99px; background: var(--card); }
+.tool[aria-pressed="true"] { background: var(--honey-soft); border-color: var(--honey); }
+.sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
+.sw[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--honey); }
+.amt { display: inline-flex; align-items: center; gap: 6px; font: 800 .78rem var(--display); color: var(--muted); }
+.amt input { width: 110px; accent-color: var(--leaf); }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; }
+.card.on { border-color: var(--leaf); box-shadow: 0 0 0 2px var(--leaf-soft); }
+.card header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card header h3 { flex: 1; min-width: 9em; }
+.show { font: 800 .84rem var(--display); border: 1.5px solid var(--leaf); color: var(--leaf); background: transparent; border-radius: 99px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+dl { margin: 0; display: grid; gap: 4px; }
+dl div { display: grid; grid-template-columns: 5.2em 1fr; gap: 8px; }
+dt { font: 800 .8rem var(--display); color: var(--muted); padding-top: 2px; }
+dd { margin: 0; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick label { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 11px; cursor: pointer; font-weight: 700; min-height: 40px; }
+.pick label:has(input:checked) { border-color: var(--leaf); background: var(--leaf-soft); }
+.pick label.no:has(input:checked) { border-color: var(--no); background: var(--no-soft); }
+textarea { width: 100%; min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; font: 400 1rem var(--body); color: var(--ink); background: var(--bg); resize: vertical; }
+.done { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 8px 0 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.copy { font: 800 .95rem var(--display); background: var(--leaf); color: var(--bg); border: 0; border-radius: 99px; padding: 9px 18px; cursor: pointer; }
+.count { color: var(--muted); font-weight: 700; }
+#out { display: none; width: 100%; min-height: 140px; font: 400 .85rem ui-monospace, Menlo, monospace; }
+#out.open { display: block; }
+@media (max-width: 420px) { dl div { grid-template-columns: 1fr; gap: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hair test: 4 ways</h1>
+  <p class="lede">Your own man, woman, boy and girl. Nothing is redrawn: standing still, every hair block sits where you put it. Turn the ways on and off (they mix), drag the picture to look round the back.</p>
+  <section class="stage" aria-label="Live stage">
+    <div class="view" id="view"><canvas id="cv"></canvas><span class="tag" id="tag"></span><span class="wait" id="wait">Getting everyone ready…</span></div>
+    <div class="bar" id="ways">
+      <button type="button" class="tool" data-way="off" aria-pressed="false">Off</button>
+      <button type="button" class="tool" data-way="swing" aria-pressed="true">1 Swing</button>
+      <button type="button" class="tool" data-way="bounce" aria-pressed="false">2 Bounce</button>
+      <button type="button" class="tool" data-way="breeze" aria-pressed="false">3 Breeze</button>
+      <button type="button" class="tool" data-way="shine" aria-pressed="false">4 Shine</button>
+      <label class="amt">How much <input type="range" id="amount" min="0.4" max="2" step="0.1" value="1"></label>
+    </div>
+    <div class="bar">
+      <span class="seg" role="group" aria-label="What they do" id="acts">
+        <button type="button" data-act="auto" aria-pressed="true">All</button><button type="button" data-act="stand" aria-pressed="false">Stand</button><button type="button" data-act="look" aria-pressed="false">Look</button><button type="button" data-act="walk" aria-pressed="false">Walk</button><button type="button" data-act="hop" aria-pressed="false">Hop</button>
+      </span>
+      <span class="seg" role="group" aria-label="Who to watch" id="who">
+        <button type="button" data-who="-1" aria-pressed="true">Everyone</button><button type="button" data-who="0" aria-pressed="false">👩</button><button type="button" data-who="1" aria-pressed="false">👧</button><button type="button" data-who="2" aria-pressed="false">👨</button><button type="button" data-who="3" aria-pressed="false">👦</button>
+      </span>
+      <button type="button" class="tool" id="back" aria-pressed="false">From the back</button>
+      <span class="bar" id="colors" role="group" aria-label="Hair color"></span>
+    </div>
+  </section>
+
+  <article class="card" data-way="swing">
+    <header><h3>1 Swing</h3><button type="button" class="show">Show only this</button></header>
+    <dl><div><dt>Does</dt><dd>Long hair trails behind: the tail and shoulder locks swing when she walks, stops, turns her head or hops, then settle.</dd></div>
+    <div><dt>Doesn't</dt><dd>Nothing for short hair (Dad, the boy). Still when she stands still. Never swings into her back.</dd></div></dl>
+    <div class="pick"><label><input type="radio" id="r-swing-yes" name="swing" value="Yes"> Yes</label><label class="no"><input type="radio" id="r-swing-no" name="swing" value="No"> No</label><label><input type="radio" id="r-swing-chg" name="swing" value="Yes, with changes"> Yes, with changes</label></div>
+    <textarea id="n-swing" placeholder="Notes" aria-label="Notes on Swing"></textarea>
+  </article>
+  <article class="card" data-way="bounce">
+    <header><h3>2 Bounce</h3><button type="button" class="show">Show only this</button></header>
+    <dl><div><dt>Does</dt><dd>Hair is springy: the top lifts and the long parts flare out when the head drops (each step, each idle bob, landing a hop), then it settles. Works on short hair too.</dd></div>
+    <div><dt>Doesn't</dt><dd>No side-to-side swing. Small on a quiet idle; biggest on a hop.</dd></div></dl>
+    <div class="pick"><label><input type="radio" id="r-bounce-yes" name="bounce" value="Yes"> Yes</label><label class="no"><input type="radio" id="r-bounce-no" name="bounce" value="No"> No</label><label><input type="radio" id="r-bounce-chg" name="bounce" value="Yes, with changes"> Yes, with changes</label></div>
+    <textarea id="n-bounce" placeholder="Notes" aria-label="Notes on Bounce"></textarea>
+  </article>
+  <article class="card" data-way="breeze">
+    <header><h3>3 Breeze</h3><button type="button" class="show">Show only this</button></header>
+    <dl><div><dt>Does</dt><dd>A light wind in gusts: long hair drifts to one side and flutters, short hair ruffles on top. Alive even when nobody moves.</dd></div>
+    <div><dt>Doesn't</dt><dd>Doesn't follow what the person does. Wrong indoors (a church has no wind), so it would be a switch per scene.</dd></div></dl>
+    <div class="pick"><label><input type="radio" id="r-breeze-yes" name="breeze" value="Yes"> Yes</label><label class="no"><input type="radio" id="r-breeze-no" name="breeze" value="No"> No</label><label><input type="radio" id="r-breeze-chg" name="breeze" value="Yes, with changes"> Yes, with changes</label></div>
+    <textarea id="n-breeze" placeholder="Notes" aria-label="Notes on Breeze"></textarea>
+  </article>
+  <article class="card" data-way="shine">
+    <header><h3>4 Shine</h3><button type="button" class="show">Show only this</button></header>
+    <dl><div><dt>Does</dt><dd>No block moves. Each strand gets its own shade, and a soft band of light sits on the hair, sliding as the head turns and bobs.</dd></div>
+    <div><dt>Doesn't</dt><dd>Changes your flat hair color a little (the only way that does). Faint on black hair.</dd></div></dl>
+    <div class="pick"><label><input type="radio" id="r-shine-yes" name="shine" value="Yes"> Yes</label><label class="no"><input type="radio" id="r-shine-no" name="shine" value="No"> No</label><label><input type="radio" id="r-shine-chg" name="shine" value="Yes, with changes"> Yes, with changes</label></div>
+    <textarea id="n-shine" placeholder="Notes" aria-label="Notes on Shine"></textarea>
+  </article>
+  <article class="card">
+    <h3>Anything else?</h3>
+    <textarea id="n-other" placeholder="A favorite mix, how much, where to use it first…" aria-label="Other notes"></textarea>
+  </article>
+  <div class="done">
+    <button type="button" class="copy" id="copy">Copy my answers</button><span class="count" id="count"></span>
+    <textarea id="out" readonly aria-label="Your answers"></textarea>
+  </div>
+</main>
+<script src="three-r128.min.js"></script>
+<script type="module">
+import { HAIR, hairCells, hairState, stepHair, drawHair } from "./hair.js";
+import { turnToward } from "./steer.js";
+
+const WAYS = ["swing", "bounce", "breeze", "shine"], NAMES = { swing: "1 Swing", bounce: "2 Bounce", breeze: "3 Breeze", shine: "4 Shine" };
+const on = { swing: true, bounce: false, breeze: false, shine: false };
+let act = "auto", who = -1, amount = 1, fromBack = false, hairColor = "#6b3f1f";
+const COLORS = [["#6b3f1f", "Brown"], ["#d9a441", "Blond"], ["#a8431c", "Red"], ["#1d1a1a", "Black"]];
+
+// his marker colors become ordinary clothes and skin (the same idea as Candle Rack's looks.js); hair is painted live
+const LOOKS = [
+  { "#ff9966": "#b8508a", "#ffcc99": "#b8508a" }, { "#ff9966": "#e9a13b", "#ffcc99": "#f3ead2" },
+  { "#ffcc99": "#4f7fd0" }, { "#ffcc99": "#3f9a63" },
+];
+const COMMON = { "#0066ff": "#2a3a6a", "#cccc99": "#e8b98a", "#3399cc": "#e8b98a", "#ff9999": "#6b4423", "#ffcccc": "#3a2a22", "#ff9966": "#b8508a" };
+const V = 0.15, SIZE = [1, 0.8, 1, 0.8], SLUGS = ["woman", "child-girl", "man", "child"];
+
+const cv = document.getElementById("cv"), view = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#bfe3f2");
+const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c7a0, 0.78));
+const sun = new THREE.DirectionalLight(0xfff4de, 0.62); sun.position.set(2.5, 4, 3); scene.add(sun);
+const LIGHT_AZ = Math.atan2(2.5, 3);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshLambertMaterial({ color: "#a9d18e" })); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+
+const tmp = { m4: new THREE.Matrix4(), pos: new THREE.Vector3(), scl: new THREE.Vector3(), q: new THREE.Quaternion(), col: new THREE.Color(), base: new THREE.Color(), white: new THREE.Color("#fff6e0") };
+const box = new THREE.BoxGeometry(V, V, V);
+function blocks(cells, at) {                                             // cells [[x, y, z, color]], drawn around `at` (voxels)
+  const m = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ color: 0xffffff }), cells.length);
+  cells.forEach(([x, y, z, c], j) => { tmp.m4.makeTranslation((x - at[0]) * V, (y - at[1]) * V, (z - at[2]) * V); m.setMatrixAt(j, tmp.m4); m.setColorAt(j, tmp.col.set(c)); });
+  return m;
+}
+/** One frame of one person: the body, and on a pivot at the neck the head and (apart, so it can move) all the hair. */
+function buildFrame(vox, look) {
+  // MagicaVoxel: z up, low y the face. Here: y up, +z the face, x centered on the head.
+  const raw = vox.map(([x, y, z, c]) => [x, z, -y, c.toLowerCase()]), eyes = raw.filter((c) => c[3] === "#0066ff");
+  const cx = eyes.reduce((a, c) => a + c[0], 0) / eyes.length, back = Math.min(...raw.map((c) => c[2])), front = Math.max(...raw.map((c) => c[2]));
+  const cells = raw.map(([x, y, z, c]) => [x - cx, y + 0.5, z - (back + front) / 2, c]);
+  const neck = Math.max(...eyes.map((c) => c[1])) + 0.5 + 2 - 3.5;   // his heads: 2 rows above the eyes, 4 rows high (as splitHead in core.js)
+  const paint = (c) => [c[0], c[1], c[2], look[c[3]] ?? COMMON[c[3]] ?? c[3]];
+  const hair = cells.filter((c) => c[3] === HAIR), solid = cells.filter((c) => c[3] !== HAIR && c[1] > neck), body = cells.filter((c) => c[3] !== HAIR && c[1] <= neck);
+  const zs = solid.map((c) => c[2]), mid = (Math.min(...zs) + Math.max(...zs)) / 2;
+  const g = new THREE.Group(), pivot = new THREE.Group(); pivot.position.set(0, neck * V, mid * V);
+  g.add(blocks(body.map(paint), [0, 0, 0])); pivot.add(blocks(solid.map(paint), [0, neck, mid])); g.add(pivot);
+  const hm = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ color: 0xffffff }), hair.length); hm.frustumCulled = false; pivot.add(hm);
+  hm.setColorAt(0, tmp.col.set("#000"));
+  return { g, pivot, hm, cells: hairCells(hair, solid, mid), neck, mid };
+}
+
+const figs = [];
+function makeFig(i, idle, walk) {
+  const group = new THREE.Group(), inner = new THREE.Group(); inner.scale.setScalar(SIZE[i]); group.add(inner);
+  const mk = (frames) => frames.map((f) => { const fr = buildFrame(f, LOOKS[i]); fr.g.visible = false; inner.add(fr.g); return fr; });
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.42 * SIZE[i], 24), new THREE.MeshBasicMaterial({ color: "#3d5a2a", transparent: true, opacity: 0.28 })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.004; scene.add(shadow);
+  const x0 = (i - 1.5) * 1.15;
+  const f = { i, group, inner, shadow, idle: mk(idle), walk: mk(walk), x0, x: x0, rot: 0, y: 0, yaw: 0, tip: 0, dir: 1, wait: 0.4 + i * 0.25, st: hairState(), phase: i * 1.7, cur: null };
+  scene.add(group); figs.push(f);
+}
+
+// ── what they do ──
+const LOOK = [[0, 0.75], [0, 0], [0, -0.75], [0, 0], [-0.35, 0], [0.3, 0], [0, 0]];   // [tip, turn], one every 0.8 s
+function drive(f, t, dt) {
+  const mode = act === "auto" ? ["stand", "look", "walk", "hop"][Math.floor(t / 4.5) % 4] : act;
+  let moving = false, wantRot = 0, tip = 0, yaw = 0, y = 0;
+  if (mode === "walk") {
+    if (f.wait > 0) f.wait -= dt;
+    else {
+      const goal = f.x0 + f.dir * 0.42, step = 0.55 * dt;
+      if (Math.abs(goal - f.x) <= step) { f.x = goal; f.dir = -f.dir; f.wait = 0.7; }
+      else { f.x += Math.sign(goal - f.x) * step; moving = true; wantRot = Math.sign(goal - f.x) * Math.PI / 2; }
+    }
+  } else if (Math.abs(f.x - f.x0) > 0.01) { const step = 0.55 * dt, d = f.x0 - f.x; f.x += Math.abs(d) <= step ? d : Math.sign(d) * step; moving = true; wantRot = Math.sign(d) * Math.PI / 2; }
+  if (mode === "look") { const k = LOOK[Math.floor((t + f.i * 0.3) / 0.8) % LOOK.length]; tip = k[0]; yaw = k[1]; }
+  if (mode === "hop") { const u = ((t + f.i * 0.22) % 1.3) / 0.46; if (u < 1) y = 4 * 0.34 * u * (1 - u); }
+  f.rot = turnToward(f.rot, wantRot, dt);
+  const ease = 1 - Math.exp(-9 * dt); f.yaw += (yaw - f.yaw) * ease; f.tip += (tip - f.tip) * ease; f.y = y;
+  const set = moving ? f.walk : f.idle, fr = set[Math.floor(t / (moving ? 0.25 : 0.6) + f.i * 0.37) % set.length];
+  if (fr !== f.cur) { if (f.cur) f.cur.g.visible = false; fr.g.visible = true; f.cur = fr; }
+  f.group.position.set(f.x, f.y, 0); f.group.rotation.y = f.rot; fr.pivot.rotation.set(f.tip, f.yaw, 0, "YXZ");
+  f.shadow.position.x = f.x; f.shadow.scale.setScalar(1 - f.y * 0.5);
+  return mode;
+}
+const anchor = new THREE.Vector3(), hq = new THREE.Quaternion(), wind = new THREE.Vector3();
+function hairOf(f, t, dt) {
+  const fr = f.cur, Vw = V * SIZE[f.i];
+  fr.pivot.updateWorldMatrix(true, false);
+  anchor.set(0, 1.5 * V, -2 * V).applyMatrix4(fr.pivot.matrixWorld); fr.pivot.getWorldQuaternion(hq);
+  stepHair(THREE, f.st, dt, anchor, hq, Vw);
+  wind.set(1, 0, 0.25).normalize().applyQuaternion(hq.clone().invert());
+  drawHair(THREE, { mesh: fr.hm, cells: fr.cells, st: f.st, V, neck: fr.neck, mid: fr.mid, t, phase: f.phase, on, amount, color: hairColor, wind: [wind.x, wind.z], lightAz: LIGHT_AZ - f.rot - f.yaw }, tmp);
+}
+
+// ── the camera: drag to go round ──
+let az = 0.45, azWant = 0.45, drag = null;
+view.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, az: azWant }; view.setPointerCapture(e.pointerId); });
+view.addEventListener("pointermove", (e) => { if (drag) azWant = drag.az - (e.clientX - drag.x) * 0.012; });
+for (const ev of ["pointerup", "pointercancel"]) view.addEventListener(ev, () => { drag = null; });
+const target = new THREE.Vector3(0, 0.6, 0), want = new THREE.Vector3();
+function aim(dt) {
+  const w = view.clientWidth, h = view.clientHeight;
+  if (cv.width !== Math.round(w * renderer.getPixelRatio()) || cv.height !== Math.round(h * renderer.getPixelRatio())) { renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  const f = figs[who], half = Math.tan(cam.fov * Math.PI / 360);
+  const wide = f ? 1.5 : 5.6, tall = f ? 1.75 : 2.1, dist = Math.max(wide / (2 * half * cam.aspect), tall / (2 * half));
+  want.set(f ? f.x : 0, f ? 0.62 * SIZE[f.i] + f.y * 0.5 : 0.62, 0);
+  const k = 1 - Math.exp(-6 * dt); target.lerp(want, k); az += (azWant - az) * k;
+  cam.position.set(target.x + Math.sin(az) * dist, target.y + 0.5, Math.cos(az) * dist); cam.lookAt(target);
+}
+
+let last = performance.now(), T = 0;
+function tick(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
+  let mode = "";
+  for (const f of figs) { mode = drive(f, T, dt); hairOf(f, T, dt); }
+  document.getElementById("tag").textContent = (WAYS.filter((w) => on[w]).map((w) => NAMES[w]).join(" + ") || "Off") + (act === "auto" ? " · " + mode : "");
+  aim(dt); renderer.render(scene, cam); requestAnimationFrame(tick);
+}
+window.hairTest = { figs, on, set(o) { Object.assign(on, o.on || {}); if (o.act) act = o.act; if (o.who != null) who = o.who; if (o.az != null) az = azWant = o.az; if (o.color) hairColor = o.color; if (o.amount) amount = o.amount; paintUI(); } };
+
+// ── the switches ──
+const $$ = (s) => [...document.querySelectorAll(s)];
+function paintUI() {
+  const any = WAYS.some((w) => on[w]);
+  for (const b of $$("#ways [data-way]")) b.setAttribute("aria-pressed", b.dataset.way === "off" ? !any : !!on[b.dataset.way]);
+  for (const c of $$(".card[data-way]")) c.classList.toggle("on", !!on[c.dataset.way]);
+  for (const b of $$("#acts button")) b.setAttribute("aria-pressed", b.dataset.act === act);
+  for (const b of $$("#who button")) b.setAttribute("aria-pressed", +b.dataset.who === who);
+  for (const b of $$("#colors button")) b.setAttribute("aria-pressed", b.dataset.c === hairColor);
+  document.getElementById("back").setAttribute("aria-pressed", fromBack);
+}
+for (const b of $$("#ways [data-way]")) b.addEventListener("click", () => { const w = b.dataset.way; if (w === "off") WAYS.forEach((k) => { on[k] = false; }); else on[w] = !on[w]; paintUI(); });
+for (const c of $$(".card[data-way]")) c.querySelector(".show").addEventListener("click", () => { WAYS.forEach((k) => { on[k] = k === c.dataset.way; }); paintUI(); });
+for (const b of $$("#acts button")) b.addEventListener("click", () => { act = b.dataset.act; paintUI(); });
+for (const b of $$("#who button")) b.addEventListener("click", () => { who = +b.dataset.who; paintUI(); });
+document.getElementById("back").addEventListener("click", () => { fromBack = !fromBack; azWant = fromBack ? Math.PI - 0.5 : 0.45; paintUI(); });
+document.getElementById("amount").addEventListener("input", (e) => { amount = +e.target.value; });
+for (const [c, name] of COLORS) { const b = document.createElement("button"); b.type = "button"; b.className = "sw"; b.dataset.c = c; b.style.background = c; b.title = name; b.setAttribute("aria-label", name + " hair"); b.addEventListener("click", () => { hairColor = c; paintUI(); }); document.getElementById("colors").append(b); }
+
+// ── his answers ──
+function answers() {
+  const val = (id) => document.getElementById(id).value.trim(), lines = ["Hair test answers"];
+  for (const w of WAYS) { const p = document.querySelector(`input[name="${w}"]:checked`); lines.push(`${NAMES[w]}: ${p ? p.value : "(no answer)"}${val("n-" + w) ? " — " + val("n-" + w) : ""}`); }
+  lines.push(`How much: ${amount}`); if (val("n-other")) lines.push(`Other: ${val("n-other")}`);
+  return lines.join("\n");
+}
+const count = () => { document.getElementById("count").textContent = `${WAYS.filter((w) => document.querySelector(`input[name="${w}"]:checked`)).length} of 4 answered`; };
+document.addEventListener("change", count); count();
+document.getElementById("copy").addEventListener("click", async () => {
+  const text = answers(), out = document.getElementById("out"), btn = document.getElementById("copy");
+  out.value = text; out.classList.add("open");
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied. Paste it to Claude"; } catch { out.select(); btn.textContent = "Select the text below and copy it"; }
+});
+
+const models = Object.fromEntries((await (await fetch("models.json")).json()).map((m) => [m.slug, m.frames]));
+SLUGS.forEach((s, i) => makeFig(i, models[`${s}-idle`], models[`${s}-walk`]));
+document.getElementById("wait").remove(); paintUI(); requestAnimationFrame(tick);
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

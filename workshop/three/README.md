@@ -76,7 +76,7 @@ in `three/models/` (or point `KOKORO_MODELS` at them). Advent, Christmas, Epipha
 
 - `core.js`, `player.js`, `page.html`: the 3D lesson engine and its page (from the samples). `export.js`: makes the video.
 - `kits/<name>.js`: each lesson's own rooms and props. A lesson names its kits: `kits: [christmas]`.
-- `voice.py`: the computer voice. `../studio/three.mjs`: the studio's side. `../scripts/three*.mjs`: shared helpers.
+- `voice.py`: the computer voice. `clip_check.py`: finds sentences that stop too early (`qwen_say.py` uses it to retake them). `../studio/three.mjs`: the studio's side. `../scripts/three*.mjs`: shared helpers.
 - A lesson.yml is the samples' format (`stage:`, `sections:` with `say`, `cues`, `ask`), plus `status`, `course`,
   `number` and `watch_id`. `watch_id: what-is-advent-3d` gives it its own place in Watch & Sing; `replaces:
   what-is-advent` would put it over the old video instead.

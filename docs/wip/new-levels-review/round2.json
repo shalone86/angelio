@@ -1,0 +1,285 @@
+{
+ "key": "new-levels-review:v2",
+ "h1": "New levels, round 2: Grammar!, Writing, word meanings, Spelling",
+ "lede": "31 new levels and 250 spelling sentences: the rest of the gap list. Tap ▶ Play it to try the real level right here. Mark each one or leave a note, then copy your answers at the bottom. A second reader answered all 358 word-meaning and writing questions blind and matched every answer; the 11 it found slightly unclear were fixed.",
+ "notes": {
+  "write": "No typing of a whole story or poem: the app can't check that fairly, so these are choose and put-in-order levels.",
+  "spell": "One sample level; the sentences are in every 1st to 3rd grade lesson. Nine 4th and 5th grade sentences were also made clearer.",
+  "grammar": "Short forms are spelled out to the voice (\"D R\"), so Dr. can't be read as Drive. Not heard by ear yet."
+ },
+ "next": [
+  [
+   "live",
+   "Put these live",
+   [
+    [
+     "yes",
+     "Yes"
+    ],
+    [
+     "wait",
+     "Wait",
+     1
+    ]
+   ]
+  ]
+ ],
+ "levels": [
+  {
+   "app": "grammar",
+   "appName": "Grammar!",
+   "id": "g2-commands-meet",
+   "title": "Meet Commands",
+   "grade": "2nd grade",
+   "does": "Telling sentence or command? Both end in a period."
+  },
+  {
+   "app": "grammar",
+   "appName": "Grammar!",
+   "id": "g2-sentence-kinds",
+   "title": "Four Kinds of Sentences",
+   "grade": "2nd grade",
+   "does": "Telling, asking, exclaiming or command."
+  },
+  {
+   "app": "grammar",
+   "appName": "Grammar!",
+   "id": "g2-abbrev-meet",
+   "title": "Meet Short Forms",
+   "grade": "2nd grade",
+   "does": "What word does Mr., Mrs., Dr., Mon., Dec., Ave. or Rd. stand for? No St. (street or saint)."
+  },
+  {
+   "app": "grammar",
+   "appName": "Grammar!",
+   "id": "g3-linking-meet",
+   "title": "Meet Linking Verbs",
+   "grade": "3rd grade",
+   "does": "Tap the linking verb: only am, is, are, was, were. Never \"is running\"."
+  },
+  {
+   "app": "grammar",
+   "appName": "Grammar!",
+   "id": "g3-linking-pick",
+   "title": "Action or Linking?",
+   "grade": "3rd grade",
+   "does": "Adds seem and become. No look or feel (they can be either)."
+  },
+  {
+   "app": "grammar",
+   "appName": "Grammar!",
+   "id": "g3-abbrev-write",
+   "title": "Short Forms: Write It Right",
+   "grade": "3rd grade",
+   "does": "Pick the one written right: \"Dr.\", not \"dr.\" or \"Dr\"."
+  },
+  {
+   "app": "write",
+   "appName": "Writing",
+   "id": "g3-poem-rhyme",
+   "title": "Meet Rhyming Words",
+   "grade": "3rd grade",
+   "does": "Which word rhymes? Exact rhymes only."
+  },
+  {
+   "app": "write",
+   "appName": "Writing",
+   "id": "g4-story-order",
+   "title": "My Story in Order",
+   "grade": "4th grade",
+   "does": "Put a four-part personal story in order; time words force the order."
+  },
+  {
+   "app": "write",
+   "appName": "Writing",
+   "id": "g4-story-open",
+   "title": "Beginnings and Endings",
+   "grade": "4th grade",
+   "does": "Pick the beginning or ending; wrong choices belong to another story."
+  },
+  {
+   "app": "write",
+   "appName": "Writing",
+   "id": "g4-opinion-reasons",
+   "title": "Opinion and Reasons",
+   "grade": "4th grade",
+   "does": "Is this sentence a reason for the opinion? The \"no\" ones are off-topic or argue the other side."
+  },
+  {
+   "app": "write",
+   "appName": "Writing",
+   "id": "g4-opinion-link",
+   "title": "Linking Words: Because, Also, So",
+   "grade": "4th grade",
+   "does": "Pick the linking word that fits."
+  },
+  {
+   "app": "write",
+   "appName": "Writing",
+   "id": "g4-opinion-order",
+   "title": "Build a Persuading Paragraph",
+   "grade": "4th grade",
+   "does": "Order: opinion, first reason, second reason, closing."
+  },
+  {
+   "app": "write",
+   "appName": "Writing",
+   "id": "g4-poem-beats",
+   "title": "Clap the Beats",
+   "grade": "4th grade",
+   "does": "How many beats in a word or line. No words whose count changes by speaker (fire, family)."
+  },
+  {
+   "app": "write",
+   "appName": "Writing",
+   "id": "g4-poem-aabb",
+   "title": "A Rhyme Pattern: AABB",
+   "grade": "4th grade",
+   "does": "Pick the last line so lines 3 and 4 rhyme."
+  },
+  {
+   "app": "write",
+   "appName": "Writing",
+   "id": "g4-report-parts",
+   "title": "Parts of a Book Report",
+   "grade": "4th grade",
+   "does": "Which part is this sentence: title, who, where, what happened, what I thought."
+  },
+  {
+   "app": "write",
+   "appName": "Writing",
+   "id": "g4-report-story",
+   "title": "Fill In the Book Report",
+   "grade": "4th grade",
+   "does": "Read a short story, answer who, where, what happened."
+  },
+  {
+   "app": "write",
+   "appName": "Writing",
+   "id": "g4-proof-a",
+   "title": "Proofread with Marks",
+   "grade": "4th grade",
+   "does": "Grammar!'s marks: capital, small letter, period, take out."
+  },
+  {
+   "app": "write",
+   "appName": "Writing",
+   "id": "g4-proof-b",
+   "title": "Proofread: More Marks",
+   "grade": "4th grade",
+   "does": "Comma, add a word, new paragraph, spelling."
+  },
+  {
+   "app": "read",
+   "appName": "Read Aloud: what does it mean?",
+   "id": "g1-opposites",
+   "title": "Opposites",
+   "grade": "1st grade",
+   "does": "hot and cold, big and little."
+  },
+  {
+   "app": "read",
+   "appName": "Read Aloud: what does it mean?",
+   "id": "g1-same-meaning",
+   "title": "Same Meaning",
+   "grade": "1st grade",
+   "does": "Which word means the same."
+  },
+  {
+   "app": "read",
+   "appName": "Read Aloud: what does it mean?",
+   "id": "g2-synonyms",
+   "title": "Synonyms",
+   "grade": "2nd grade",
+   "does": "Same meaning, harder words."
+  },
+  {
+   "app": "read",
+   "appName": "Read Aloud: what does it mean?",
+   "id": "g2-antonyms",
+   "title": "Antonyms",
+   "grade": "2nd grade",
+   "does": "Opposites, harder words."
+  },
+  {
+   "app": "read",
+   "appName": "Read Aloud: what does it mean?",
+   "id": "g2-context-clues",
+   "title": "Word Clues",
+   "grade": "2nd grade",
+   "does": "A sentence that says what the hard word means."
+  },
+  {
+   "app": "read",
+   "appName": "Read Aloud: what does it mean?",
+   "id": "g3-prefix-meaning",
+   "title": "What Prefixes Mean",
+   "grade": "3rd grade",
+   "does": "un-, re-, pre-, mis-: unhappy means not happy."
+  },
+  {
+   "app": "read",
+   "appName": "Read Aloud: what does it mean?",
+   "id": "g3-context-clues",
+   "title": "Word Clues",
+   "grade": "3rd grade",
+   "does": "Harder words, the sentence still states the meaning."
+  },
+  {
+   "app": "read",
+   "appName": "Read Aloud: what does it mean?",
+   "id": "g3-multiple-meaning",
+   "title": "Words With Two Meanings",
+   "grade": "3rd grade",
+   "does": "bat, bark, ring, duck: the sentence fixes which meaning."
+  },
+  {
+   "app": "read",
+   "appName": "Read Aloud: what does it mean?",
+   "id": "g4-suffix-meaning",
+   "title": "What Word Ends Mean",
+   "grade": "4th grade",
+   "does": "-ful, -less, -er and -or."
+  },
+  {
+   "app": "read",
+   "appName": "Read Aloud: what does it mean?",
+   "id": "g4-context-clues",
+   "title": "Harder Word Clues",
+   "grade": "4th grade",
+   "does": "Word clues with 4th grade words."
+  },
+  {
+   "app": "read",
+   "appName": "Read Aloud: what does it mean?",
+   "id": "g5-root-meaning",
+   "title": "What Roots Mean",
+   "grade": "5th grade",
+   "does": "tele, micro, photo, port, spect... The root's meaning shows on screen."
+  },
+  {
+   "app": "read",
+   "appName": "Read Aloud: what does it mean?",
+   "id": "g5-suffix-meaning",
+   "title": "What -able, -ible and -ous Mean",
+   "grade": "5th grade",
+   "does": "washable, visible, dangerous."
+  },
+  {
+   "app": "read",
+   "appName": "Read Aloud: what does it mean?",
+   "id": "g5-context-clues",
+   "title": "Clues in Long Sentences",
+   "grade": "5th grade",
+   "does": "Word clues in longer sentences."
+  },
+  {
+   "app": "spell",
+   "appName": "Spelling",
+   "id": "g1-short-ai",
+   "title": "Short a and i (1st grade sample)",
+   "grade": "1st to 3rd grade",
+   "does": "Every 1st to 3rd grade word now has a sentence (250): hear the word, then its sentence, and see it with a blank. Play any lesson to see it."
+  }
+ ]
+}

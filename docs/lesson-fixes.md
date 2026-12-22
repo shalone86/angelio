@@ -66,7 +66,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Calvary shows Jesus and the two thieves on the crosses (`jesus-crucified`, `thief-crucified`, `thief-beard-crucified` at the `cross-…` marks). (Dec 20)
 - Small props (food, fish, baskets, a boat) are designed big, with many small blocks, and shrunk down: use `LessonCore.fine.put` (places-bible.js), never a few plain boxes. (Dec 20)
 - Someone at a desk sits on the stool with his hands forward (a `…-writing` figure). Table and desk legs are evenly spaced. (Dec 20)
-- A lying figure is only his front: everything behind the chest is deleted so it lies flat; nothing is moved forward or added (`lying()`; his pick, Dec 20).
+- A lying figure is only his front: everything behind the chest is deleted so it lies flat; nothing is moved forward or added (`lying()`; his pick, Dec 20) Use a `lying()` figure (`joseph-asleep`, `old-man-lying`...) with no `lie: true`; `lie: true` on a standing figure squashes the back into the chest instead (his reminder, Dec 21). Check that the whole head rests on the bed or the deck.
 - Every eye has the white shine and blinks (the engine does it): no eyebrows, no smiling-eye arch, no moving pupil (his picks, Dec 20).
 - Kneeling with other arms (forward, up in front, raised, out): use a `<body>-kneel-<pose>` figure, never a standing prayer pose on the floor. A child's arms are a sleeve and a hand (Dec 20).
 - The sign of the cross is a cue (`cross`, or `cross-east` in a Byzantine church), never a wave or a reach standing in for it (Dec 20).
@@ -84,6 +84,94 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Raphael with Tobias is disguised as a man for the trip (a plain traveler); the angel appears only when he says who he is (`hide` the man, `show` the angel on the same mark) (Dec 20).
 - A mark stands clear of every step in the ground (a terrace edge clipped a man's legs): look at the feet in a picture (Dec 20).
 - The computer voice trips on "St.": in a spoken quote leave the abbreviation out with "..." (Dec 20).
+- A camera never sits between two people standing close (the manger shot cut through Mary's and Joseph's heads): use the shot from in front (Dec 20).
+- A night scene keeps the sky open and the ground light enough to see faces; a tall mountain hides the stars (Dec 20).
+- Two people who share a scene but not a moment (David and Isaiah) stand well apart, never on marks made for an embrace or anointing (Dec 20).
+- Ground patches each get their own height (`0.004 + i * 0.002`); patches on shared heights flickered in the Abraham scene (Dec 21).
+- A draft page carries the notes panel (`tools/lesson-notes-panel.html`, put before `</body>`; the artifact declares `db`): he types notes there and they are read from the `notes` collection; he does not use artifact comments (Dec 21).
+- Questions are spaced evenly: one after every point, so no long stretch of video without one, most of all in long lessons (he called the Story of Salvation's pacing the best; old lessons stay as they are) (Dec 21).
+- The class and the presenters are a mix: Black, Asian, Hispanic and white children and grown-ups, not all white (Dec 21).
+- A person shorter than what they look at looks up at it: the kid at the board gets `head: up` (Dec 21).
+- The risen Jesus gives off light: `glow` with `glowAmount: 0.12` so his face stays clear (Dec 21).
+- A king is shown in a throne room (`throne-hall`), not in a field (Dec 21).
+- Outdoor desert scenes get a little wind and dust (the `wilderness` set has it) (Dec 21).
+- The "Let's remember" list must fit a phone with five questions (the player now widens the card and shrinks the words) (Dec 21).
+- People of Israel vary: skin from olive to peach, hair brown and black; never one family all the same color. Hair is never the eye color (that removes the eye shine) (Dec 21).
+- A mountain is far wider than the people near it and stands well back; show a person at its foot to check the size. His pick is the one rough peak (`wilderness`, the default); flat step pyramids are dropped (Dec 21).
+- A wheel or round stone that rolls spins about its own axle (`rotation.y` on a cylinder laid on its side); `rotation.z` tipped the tomb stone into the rock (Dec 21).
+- Eyelids take shadows like the rest of the face (`receiveShadow` on the lid) (Dec 21).
+- The risen Jesus stands with his arms straight out (`jesus-risen-orans`) (Dec 21). Jesus after Easter or coming again (Advent's second coming) is always this one, giving light (`glow: "#fff2c0", glowAmount: 0.12`), never the everyday `jesus-idle` (his note on What Is Advent?, Dec 21).
+- A thing someone holds goes up and down with the idle and sits outside the hand, never across the face; check from the camera the scene uses (King David's staff) (Dec 21).
+- Mountains are reused in other colors with the `rock` option: snow, green, blue, gray (Dec 21).
+- A held thing keeps its length on every idle frame: move the whole thing with the hand, never clamp one end to the ground (David's staff stretched) (Dec 21).
+- **Fidgets stay small (Dec 21, 2026):** glances only sparingly, "to not distract"; breathing, leaning and hair at the lowest strength (0.4). No hand on hip, no hands together in front, no random pose changes: a standing pose is set by a cue.
+- **Standing poses, mixed (his wish, Dec 21, 2026):** in new videos, give people who are just standing a pose cue when it fits (`pockets`, `hands-back`, `arms-crossed`, `think`), picked differently for each: "I don't want every idling background character doing exactly the same thing." Not everyone, not all the same one, never the speaker's hands mid-gesture; plain standing stays in the mix. Pockets: trousers only.
+- The baby Jesus coos; we do not say he cried (Dec 21).
+- Jesus blessing someone uses `jesus-bless`; Jesus teaching a crowd uses `jesus-teach` (one-arm poses: `arms()` in `tools/char-variation.py`) (Dec 21).
+- The manna boy (`manna-boy-idle`) holds manna that does not move with him: for a plain biblical boy use `samuel-idle` (Dec 21).
+- The "Let's remember" card is never widened (it covered the question and answers); on a small screen only the words and gaps shrink (Dec 21).
+- Quiz answers: the right answer's place changes from question to question (first, second, third), in the words and on the buttons; never always first.
+- A set mark on raised ground takes the real top of the ground under it; rocks too (Jesus and a rock floated on the Galilee hillside).
+- A held thing is made for each idle frame from that frame's hands; hair that sinks over a hand is tucked.
+- Made standing poses (pockets, hands-back, arms-crossed, think) bob with everyone else, children and bearded men too (Dec 21). Not on the manna figures: the jar and basket are in the way.
+- A raised hand goes beside the head, never in front of the cheek: same color, so it looks like part of the face.
+- Saint Nicholas: the shoes belong in his lesson. Children leave their shoes out on the eve of December 6 and find treats (prop `nicholas-shoes`, camera `window-floor`) (his note, Dec 21). For a feast, check the family customs kids know, not only the story.
+- A hand or held thing that jumps when the head turns: compare both idle frames with the head turned left and right; the arm must be the same voxels in the sleeve color on both (Jesus blessing) (Dec 21).
+- The teacher does not just stand there: while he talks he shifts pose on the phrase it belongs to (think at a question, point at the quote, pockets or hands-back between), every few seconds at most, not the same in each section. The class children get different poses at different moments, and recap questions have cues too (`recap: { cues: [...] }`) (his note, Dec 21).
+- After the board question the child walks back to her place (`kid: { walk: kid }`), so she does not hide the teacher in the recap and goodbye (Dec 21).
+- The Qwen voice sometimes stops before a sentence's last word is finished ("He prayed to his Fath-"). New lines are checked and retaken by themselves; run `python3 three/clip_check.py <lesson folder>` on lessons made before Dec 21. Louder than -15 dB at the stop is most suspect. Speech recognition does not catch it. It also catches a last syllable that is only a crumb ("birthd-", his note, Dec 21), and new takes must fade out, not stop dead. When none of ten takes does, the gentlest is kept and its last moment faded.
+- Dates are said as dates: "December twenty-fifth", not "twenty-five" (his note, Dec 21). `three/voice.py` does it for "Month N" in the Qwen voice; the words on screen stay "December 25".
+- Shadows are soft in every lesson: the engine sets it (`softShadows`, `softLight` in core.js). A kit only says `castShadow = true` and the shadow camera's size; its own mapSize, bias and radius are ignored. One shadow-casting light per set (his note, Dec 21).
+- A halo is light, never a solid block: see-through, brightest by the head, with a glow around it, and no block walls inside (his notes, Dec 21). Lessons and thumbnails both draw it with `haloLight` in core.js, for any figure with his gold halo; check the thumbnail too. Anything else see-through made of blocks uses `skinOf` (outside faces only) and a depth pass.
+- Hair moves as one piece: it bends, and never comes apart into blocks, also at the neck when the head turns (his note, Dec 21).
+- Pose cues are a must, above all with a large crowd: check every scene for people all standing (or sitting) the same way (his reminder, Dec 21). In a storm or another fright use `eyes: sad`, not a relaxed pose.
+- Every pose bobs, also sitting, kneeling, blessing, a child's and a big-bearded man's: the engine makes the second frame itself (`bobOf` in core.js). It needs the eyes, so hair is never the eye color (Dec 21).
+- Jesus never cries, not on the cross either; everyone else there may (`eyes: sad`). Mary and John at the cross have their hands in prayer: `pray` with `poses: { kneel: mary-pray }` for her, `pray-standing` for a man without a beard (his notes, Dec 21).
+- When the words say someone takes or gives a thing, show it in his hands: `hold-out` with `holds: { bread: jesus }` (his note on "He took bread", Dec 21).
+- A figure whose idle only moves a flame or a page (`server-candle-idle`) gets `bob: true` on its cast entry (Dec 21).
+- `sit`, `sit-long` and `sit-cross` need a `<body>-poses` sheet: his robed figures (`joseph-idle`, the fishermen) have none and stay standing, so use them behind a table and `man-idle` / `man-beard-idle` where the legs show (the Last Supper, Dec 21).
+- A head cloth with a cord (shepherd) is one piece: it turns and bobs with his head and never swings by itself (Dec 21).
+- Sheep are his sheep from the Diorama and Monastery Porter (`LessonCore.animal(THREE, "sheep-a" | "sheep-b")`, kit `sheep-flock`), and they walk; the old blocky `flock` is out (Dec 21).
+- A lake is one smooth surface with waves, ripples and foam, never loose blocks; its far shore is green hills with trees and houses, never a row of gray boxes (`lake`, `farShore` in kits/life-of-jesus.js) (Dec 21).
+- The computer voice sometimes stops inside a sentence's last word ("told"): qwen_say.py now tries again; listen to sentence ends (Dec 21).
+- An old man's white or gray beard turns and bobs with his face, also when it isn't his hair color (Peter's stayed on his shirt): the engine finds it (`oldBeard` in core.js) (Dec 21).
+- A thing for the hand is measured voxel by voxel (`heldThing` in kits/risen.js): `Box3.setFromObject` sees only one voxel of an instanced model, so the fish sat beside its dish (Dec 21).
+- An empty tomb is a room you can see into, with the folded cloths on the bench, not a white panel in the doorway (`easter-garden`) (Dec 21).
+- Lit windows at night: `lit: true, warm: true` on a house or church; without `warm` they burn out to white beside candles (Dec 21).
+- Nothing goes through anything: run `node tools/lesson-clip-check.cjs <lesson id>` (a Studio open) before showing him a draft. It looks voxel by voxel at every cue for a staff, candle or other held thing in a face or body, and for arms and feet in a tomb, table or flower (his notes on the Resurrection, Dec 21).
+- A staff, reed or harp stands one voxel of AIR away from the head, the hand reaching out to it (`staff_for(…, clear=1)`): right beside the head it cuts into the face as soon as the head turns (Dec 21).
+- A thing held beside a face gets a `grip` [out, up, forward] and a thing passed along gets an `arc` [up, forward] (kits/risen.js), so a turning head or an arm doesn't meet it (Dec 21).
+- Someone in an open tomb stands on a floor high enough that their arms reach over its edge (Dec 21).
+- Every candle glows: a soft light round the flame (`candleGlow` in kits/risen.js), also on a candle that is part of a figure (Dec 21).
+- Respell Pascha as `Paska` for the computer voice: "Pah-skuh" comes out as "Pasku" (Dec 21).
+- Every What We Believe thumbnail has the same sky, `bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]` (blue to gold), so the course looks like one set, and none of them says "What We Believe": the small `lead` line is only for part of the title ("Why Did God" / "Become Man?") or left out (his choice, Dec 21).
+- A lesson is 5 minutes or less by the player's clock, review questions and all; aim for about 4:30. Lessons 3 to 8 of What We Believe had crept to 5 and 6 1/2 minutes: four points, short explanations, five review questions at most (Dec 21).
+- A turned beard let the shirt show through its far corner: the head comes forward just enough (`beardRoom` in core.js) (Dec 21).
+- Bearded men can stand with hands joined too (`pray-standing`). When something holy happens, everyone watching prays; in heaven everyone has a halo (`halo: add` when his file has none) and hands joined (Dec 21).
+- An angel's or person's hair is never exactly the eye color: the eye sparkles go missing (Dec 21).
+- Seated people sunk behind cushions read as "inside the floor": let them stand unless the scene is the meal itself (Dec 21).
+- To shorten a finished lesson: drop one repeated question (its review goes too, about 20 seconds), then trim lines; keep every scene, move its cues to words that stay, and make "N quick questions" match the count (Dec 21).
+- Everyone who walks has walking frames: check that `<figure>-walk.vox` exists (a priest slid along like a statue), and make one from his figure when it doesn't (`zechariah-walk`) (his note, Dec 22).
+- Someone hurt looks hurt: `eyes: sad` works on a lying figure too (a tear runs down), and `paint: [[x, y, z, "#color"], …]` on a cast entry colors a few voxels dark red. Never right beside an eye: it reads as a red eye (his notes, Dec 22).
+- A hand is always joined to a sleeve, on both frames of a pose: look at a pose from the front and the side, with long hair too (the girl pointing at the board, the monk thinking) (his notes, Dec 22).
+- Food is the Convent Kitchen's: `food: kitchen` on a `family` stage sets the table with his dishes, plates and cups, and `camera: feast` looks down over them (his note, Dec 22).
+- Gardens and buildings have small detail: cut stone, roof tiles, real flower beds, his library's pieces (`cloister` in kits/how-we-live.js; `SET_MODELS` in scripts/three.mjs hands library models to a set). `fineLayer` draws only outside faces, so small voxels stay light on a phone (his note, Dec 22).
+- A word can fade to a mumble at the end and still pass the clip check ("each other"): the same words always give the same take, so change the words (Dec 22).
+- An animal people ride is big enough for a grown-up to sit on: stand it next to an adult and seat one on it before showing him (`riding-donkey`) (his note, Dec 22).
+- Every building is as detailed as his monastery garden, also one seen for a few seconds: bricks or cut stone, glass one block back with a room behind it, doors as wide as a big head (double doors: two heads) with the knob one block out (`schoolyard`, `temple-court` in kits/how-we-live.js) (his notes, Dec 22).
+- Flicker is two colors in one plane: run `node tools/lesson-flicker-check.cjs <lesson id>` (a Studio open) before showing him a draft. It was ivy level with a column's foot (his note, Dec 22).
+- Grass and stones never stick up where people stand (Dec 22).
+- Dinner scenes: `food: kitchen` picks a colorful meal by chance, the same one each time for a lesson (`pickSupper` in hub/public/js/dinner-voxels.js); `food: <word>` picks another, `food: [slug, …]` names the dishes. New dishes go in that file, not in the kitchen game (his note, Dec 22).
+- Things held in front (keys, a lantern) must stay clear of the ground through the whole bob and hand-over, not just in one picture: measure the lowest point across the scene (Dec 22).
+- A saint's halo has to be SEEN, not only be there: `halo: add` missed Mary (her veil's gold trim counted as a halo; fixed in three.mjs), a pale wall hid it, and someone turned far to the side hides it behind their own head. In heaven: a blue or dark thing behind, face within about 0.3 of the camera, nobody glowing right behind (Dec 22).
+- Good Friday (Dec 22): the two side crosses stood on air. Everything stands on something: look under every cross, post and foot from each camera (`SETS.calvary`'s top is now as wide as the crosses).
+- Heaven (Dec 22): don't say heaven is "forever". What Jesus promises is the resurrection: then a new heaven and a new earth, together, and we live with God there forever, body and soul (CCC 1042-1044).
+- He loves the painted Theotokos icon and statue of Mary. The Latin church has the painted Mary and Sacred Heart statues in niches at the back (`PROPS["mary-statue"]`, `PROPS["jesus-statue"]`).
+- New places are detailed and beautiful, every one: see `making-a-lesson.md`.
+- Anything bigger than a loaf is carried with his own drawn hold poses, not `hold-out` (the truck and the soup went through the body): `hold-close` for a bowl resting on both hands, `hold-wide` for a big thing between the hands (a toy truck), `hold-one` for a staff or candle. No bowed head while holding. The thing lies in front of the person before they pick it up, or is already in their hands when the scene opens (his notes, Dec 22).
+- At Mass, the chalice and the paten with the host are on the altar in front of the priest: `gifts: true` on `latin-church`, `mass-today` or `one-faith-latin` (they leave the side table), shot `gifts` for a close look (his note, Dec 22).
+- Voice endings: words like "another" and "together" that go silent in 40 ms sound cut off. `three/clip_check.py` now measures the fade; under 60 ms gets another take (his notes, Dec 22).
+- A thing that spins or rolls turns with how far it has moved, never with the lesson's clock times a fade: that unwinds minutes of turning in half a second (the ball, his note, Dec 22). Set a scene's things at rest one section before it opens.
 - Found staging the first grown-up lesson (Confession, Dec 21; ours, from looking at every scene, not his notes yet):
   - A card never covers a face: frame for the card (`docs/3d-tricks.md`, "Faces clear of the cards"), at video size
     **and** at phone width. Stills narrower than 1280 draw the cards bigger than the video does: judge at 1280 and 420.

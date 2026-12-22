@@ -79,6 +79,36 @@ export function cleanLayout(layout) {
   }
   return out;
 }
+// Hymns sung by a real voice (the Studio's Hymns page, /studio/hymns/): one WAV per hymn and language, and a list of
+// them that everyone may read (/api/hymns/sung). Bell Tower's Songbook plays them (apps/belltower/public/js/sung.js).
+export const HYMNS_SUNG = "content/hymns/sung.json";
+export const hymnAudioKey = (id, lang) => `content/hymns/audio/${id}-${lang}.wav`;
+export const hymnId = (s) => (/^[a-z0-9][a-z0-9-]{0,59}$/.test(String(s ?? "")) ? String(s) : "");
+export const hymnLang = (s) => (/^[a-z]{2,3}$/.test(String(s ?? "")) ? String(s) : "");
+export const MAX_HYMN_BYTES = 30 * 1024 * 1024;
+/** The lead: seconds of the recording before the first note. */
+const cleanLead = (v) => (Number.isFinite(Number(v)) ? Math.round(Math.max(0, Math.min(30, Number(v))) * 1000) / 1000 : 0);
+/** The list of recordings with only what belongs in it: { [hymn id]: { [lang]: { lead, saved, bytes } } }. */
+export function cleanSung(doc) {
+  const out = {};
+  for (const [id, langs] of Object.entries(doc && typeof doc === "object" && !Array.isArray(doc) ? doc : {})) {
+    if (!hymnId(id) || !langs || typeof langs !== "object") continue;
+    for (const [lang, v] of Object.entries(langs)) {
+      if (!hymnLang(lang) || !v || typeof v !== "object" || typeof v.saved !== "string") continue;
+      (out[id] ??= {})[lang] = { lead: cleanLead(v.lead), saved: v.saved.slice(0, 40), bytes: Math.max(0, Math.round(Number(v.bytes) || 0)) };
+    }
+  }
+  return out;
+}
+const isWav = (b) => b.length > 44 && String.fromCharCode(...b.subarray(0, 4)) === "RIFF" && String.fromCharCode(...b.subarray(8, 12)) === "WAVE";
+async function readSung(env) {
+  const obj = await env.WATCH_MEDIA.get(HYMNS_SUNG);
+  let doc = {};
+  if (obj) { try { doc = await obj.json(); } catch { /* an unreadable list reads as empty */ } }
+  return cleanSung(doc);
+}
+const writeSung = (env, sung) => env.WATCH_MEDIA.put(HYMNS_SUNG, JSON.stringify(sung), { httpMetadata: { contentType: "application/json" } });
+
 export const voxKey = (slug) => `content/art/vox/${slug}.vox`;
 async function readArt(env) {
   const obj = await env.WATCH_MEDIA.get(ART_LIVE);
@@ -205,6 +235,40 @@ async function studioRoutes(request, url, env) {
     if (old) await env.WATCH_MEDIA.put(`content/diorama/history/${stamp()}.json`, await old.text(), { httpMetadata: { contentType: "application/json" } });
     await env.WATCH_MEDIA.put(DIORAMA_SCENES, JSON.stringify({ scenes, saved: new Date().toISOString() }), { httpMetadata: { contentType: "application/json" } });
     return json({ ok: true, scenes });
+  }
+
+  // ── Hymns sung by a real voice (the Studio's Hymns page); a replaced or removed recording is kept in history ──
+  if (route === "GET /hymns") return json({ sung: await readSung(env) });
+  if (route === "POST /hymns/audio") {
+    const id = hymnId(q("id")), lang = hymnLang(q("lang"));
+    if (!id || !lang) return json({ error: "Which hymn and language is it?" }, 400);
+    const bytes = new Uint8Array(await request.arrayBuffer());
+    if (bytes.length > MAX_HYMN_BYTES) return json({ error: "That recording is too big (30 MB at most)." }, 400);
+    if (!isWav(bytes)) return json({ error: "That wasn't a WAV recording, so nothing was saved." }, 400);
+    const old = await env.WATCH_MEDIA.get(hymnAudioKey(id, lang));
+    if (old) await env.WATCH_MEDIA.put(`content/hymns/history/${id}-${lang}-${stamp()}.wav`, await old.arrayBuffer(), { httpMetadata: { contentType: "audio/wav" } });
+    await env.WATCH_MEDIA.put(hymnAudioKey(id, lang), bytes, { httpMetadata: { contentType: "audio/wav" } });
+    const sung = await readSung(env);
+    (sung[id] ??= {})[lang] = { lead: cleanLead(q("lead")), saved: new Date().toISOString(), bytes: bytes.length };
+    await writeSung(env, sung);
+    return json({ ok: true, sung });
+  }
+  if (route === "POST /hymns/lead" || route === "POST /hymns/remove") {
+    let body;
+    try { body = JSON.parse(await request.text()); } catch { return json({ error: "That wasn't readable." }, 400); }
+    const id = hymnId(body?.id), lang = hymnLang(body?.lang);
+    const sung = await readSung(env);
+    if (!id || !lang || !sung[id]?.[lang]) return json({ error: "That hymn has no recording." }, 404);
+    if (route === "POST /hymns/lead") sung[id][lang].lead = cleanLead(body.lead);
+    else {
+      const old = await env.WATCH_MEDIA.get(hymnAudioKey(id, lang));
+      if (old) await env.WATCH_MEDIA.put(`content/hymns/history/${id}-${lang}-${stamp()}.wav`, await old.arrayBuffer(), { httpMetadata: { contentType: "audio/wav" } });
+      await env.WATCH_MEDIA.delete?.(hymnAudioKey(id, lang));
+      delete sung[id][lang];
+      if (!Object.keys(sung[id]).length) delete sung[id];
+    }
+    await writeSung(env, sung);
+    return json({ ok: true, sung });
   }
 
   // ── drawings ──

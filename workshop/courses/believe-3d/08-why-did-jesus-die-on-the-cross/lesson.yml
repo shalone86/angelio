@@ -1,0 +1,346 @@
+# The eighth "What We Believe" lesson, a 3D click-along (Dec 21, 2026). Home base is the classroom; it cuts away to the
+# Last Supper, Calvary on Good Friday (then close on the good thief), the empty tomb and an Eastern church bowing to the
+# Cross, and Mass today. The Resurrection has its own lesson next, so it is short here. Gentle for little ones: sorrow is in
+# the eyes, no soldiers or nails shown. No intro or outro. Computer voice. All characters are his.
+title: Why Did Jesus Die on the Cross?
+slug: why-did-jesus-die-on-the-cross
+status: reviewed
+course: believe-3d
+number: 8
+excerpt: >-
+  Nobody forced Jesus. He gave his life on the cross to save us from our sins, because he loves every one of us. And he won! For kids.
+watch_id: why-did-jesus-die-on-the-cross
+kits: [believe, places-bible, places-world, east, latin, the-cross]
+kicker: What We Believe · Lesson 8
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+music:
+  song: amazing-grace-lofi
+  volume: 0.08
+thumb:
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
+  lead: "Why Did Jesus"
+  title: "Die on the Cross?"
+  cam: [0.0, 0.16, 1.0]
+  zoom: 1.2
+  hero:
+    - { kit: flower-cross, table: false, scale: 2.1, pos: [0, 0, -0.35] }
+    - { figure: mary-idle, size: 1.1, pos: [-1.05, 0, 0.1], face: 0.35, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: john-fisherman-idle, size: 1.1, pos: [1.05, 0, 0.1], face: -0.35, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+stage:
+  set: classroom
+  touch: [[m1, "a pew"], [m2, "a pew"], [m3, "a pew"], [m4, "a pew"], [m5, "a pew"], [m6, "a pew"], [m7, "a pew"], [m8, "a pew"], [priest, "the altar"], [priest, "the tabernacle"], [priest, "the sanctuary lamp"]]   # standing at their places
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    # the class is a mix of children (his note, Dec 21)
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8574a", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#4f9a48", shoes: "#3a2a20" } }
+    s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#f0b632", shoes: "#5a3a1e" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "He Loves Us" }
+    globe: { kit: globe, mark: table }
+  away:
+    supper:
+      set: last-supper
+      cast:
+        jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter: { body: man, figure: peter-fisherman-idle, mark: a3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew: { body: man, figure: andrew-fisherman-idle, mark: a2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james: { body: man-beard, figure: james-fisherman-idle, mark: a5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john: { body: man, figure: john-fisherman-idle, mark: a4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        philip: { body: man-beard, figure: joseph-idle, mark: a1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart: { body: man-beard, figure: joseph-idle, mark: a6, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew: { body: man-beard, figure: man-beard-idle, mark: a7, pose: sit, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        thomas: { body: man, figure: man-idle, mark: a8, pose: sit-long, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james-2: { body: man-beard, figure: man-beard-idle, mark: a9, pose: sit-cross, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        jude: { body: man, figure: man-idle, mark: a10, pose: sit, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        simon: { body: man-beard, figure: man-beard-idle, mark: a11, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        judas: { body: man-beard, figure: man-beard-idle, mark: a12, pose: sit-cross, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    friday:
+      set: good-friday
+      cast: 
+        jesus-x: { body: man-beard, figure: jesus-crucified, mark: cross-jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        thief-l: { body: man, figure: thief-crucified, mark: cross-left, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        thief-r: { body: man-beard, figure: thief-beard-crucified, mark: cross-right, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        mary-x:  { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        john-x:  { body: man, figure: john-fisherman-idle, mark: john, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        w1: { body: woman, figure: woman-veil-idle, mark: woman-1, recolor: { "#f4efe6": "#a8584a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        w2: { body: woman, figure: woman-veil-idle, mark: woman-2, recolor: { "#f4efe6": "#6a7a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#5a6a7a", belt: "#2a2020", shoes: "#2a2020" } }
+    easter:
+      set: calvary
+      time: dawn
+      cast:
+        jesus-r: { body: man-beard, figure: jesus-risen-orans, mark: risen, hidden: true, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    east:
+      set: cross-church
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-idle, mark: priest-cross, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        bow-e: { body: man-beard, figure: man-beard-idle, mark: row1-c, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        gma-e: { body: grandmother, figure: grandmother-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        gpa-e: { body: grandfather, figure: grandfather-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        mom-e: { body: woman, figure: woman-idle, mark: row1-d, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        girl-e: { body: child-girl, figure: child-girl-idle, mark: row2-c, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#2a2020" } }
+        boy-e: { body: child, figure: child-idle, mark: row2-d, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e8574a", shoes: "#3a2a20" } }
+        man-e: { body: man, figure: man-idle, mark: row2-a, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a4a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        woman-e: { body: woman, figure: woman-idle, mark: row2-b, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#a83a4a", belt: "#2a2020", shoes: "#2a2020" } }
+      props:
+        cross: { kit: flower-cross, mark: tetrapod }
+    mass:
+      set: mass-today
+      cast:
+        priest: { body: man, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        server-a: { body: child, bob: true, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        server-b: { body: child, bob: true, figure: server-candle-idle, mark: server-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        m1: { body: woman, figure: woman-idle, mark: pew1-a, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", dress: "#7a2f3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        m2: { body: child-girl, figure: child-girl-idle, mark: pew1-c, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a48", shoes: "#3a2a20" } }
+        m3: { body: child, figure: child-idle, mark: pew1-d, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#f0b632", shoes: "#3a2a20" } }
+        m4: { body: man-beard, figure: man-beard-idle, mark: pew1-f, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#2a2020", shoes: "#2a2020" } }
+        m5: { body: grandmother, figure: grandmother-idle, mark: pew2-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        m6: { body: man, figure: man-idle, mark: pew2-c, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m7: { body: woman, figure: nun-idle, mark: pew2-d, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        m8: { body: woman, figure: woman-idle, mark: pew2-f, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. He gave himself freely
+  - id: lead-1
+    say: Have you ever seen a cross in a church, or at home? It reminds us of the greatest gift anyone ever gave. Why did Jesus die on the cross? The Catechism says
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave, kid: hands-back }
+      - { at: It reminds, dad: hands-back }
+      - { at: Why did, dad: think }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-1
+    say: Jesus freely offered himself for our salvation.
+    quote: { cite: Catechism 621, highlight: freely }
+    cues:
+      - { at: 0, go: supper, camera: wide, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Freely means nobody forced him. He chose it. On the night before he died, Jesus ate supper with his
+      apostles. He knew what was going to happen, but he did not run away. He took bread, blessed it, and gave
+      it to them. He said, this is my body, which is given for you.
+    cues:
+      - { at: On the night, andrew: { head: left }, philip: { head: left }, bart: { head: right }, james-2: { head: left }, simon: { head: right } }
+      - { at: He took bread, camera: bread, jesus: { pose: hold-out, head: down }, holds: { bread: jesus }, peter: { head: left }, john: { head: right } }
+      - { at: He said, jesus: { head: ahead } }
+
+  # 2. For our sins
+  - id: lead-2
+    say: >-
+      Jesus did this because he loves us. But what did we need saving from? The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: { pose: pockets, head: left }, kid: stand }
+      - { at: But what, dad: { pose: think, head: ahead }, kid: think }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-2
+    say: Christ died for our sins.
+    quote: { cite: Catechism 619, highlight: for our sins }
+    cues:
+      - { at: 0, go: friday, camera: wide, card: quote, jesus-x: { head: down }, mary-x: { eyes: sad, head: up-left }, john-x: { eyes: sad, head: up-right }, w1: { pose: kneel, eyes: sad }, w2: { eyes: sad, head: down } }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Sin is when we choose to do something wrong. It pulls us away from God, and we could not fix that by
+      ourselves. So Jesus, who never did anything wrong, took our sins on himself. He was nailed to a cross.
+      Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not angry. He prayed,
+      Father, forgive them! Then he gave his life for us. We remember that day on Good Friday.
+    cues:
+      - { at: "Mary, his mother", camera: foot }
+      - { at: And Jesus was, camera: cross }
+      - { at: We remember, camera: wide }
+
+  - id: prayed
+    say: What did Jesus pray on the cross? Father, punish them, nothing at all, or Father, forgive them?
+    ask:
+      choose:
+        - { text: "Father, punish them", say: "Father, punish them" }
+        - { text: Nothing at all, say: nothing at all }
+        - { text: "Father, forgive them", say: "Father, forgive them" }
+      answer: 3
+      recap: { say: "What did Jesus pray on the cross? Father, punish them, nothing at all, or Father, forgive them?", q: "What did Jesus pray on the cross?", cues: [{ at: 0, dad: pockets }, { at: forgive them, kid: hands-back }] }
+    cues: []
+
+  # 3. For every one of us
+  - id: lead-3
+    say: Father, forgive them! Did Jesus die only for the people who were there that day? No! The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: hands-back, kid: arms-crossed }
+      - { at: Did Jesus, dad: { head: left } }
+      - { at: The Catechism, dad: { pose: point, head: ahead }, kid: stand }
+
+  - id: quote-3
+    say: He knew and loved us all when he offered his life.
+    quote: { cite: Catechism 616, highlight: loved us all }
+    cues:
+      - { at: 0, go: friday, camera: thief, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      All means every person who ever lived. And that means you! Two robbers were on crosses beside Jesus. One
+      of them was sorry. He said, Jesus, remember me. And Jesus told him, today you will be with me in paradise!
+      Paradise means heaven. When we do something wrong, we can always tell Jesus we are sorry.
+    cues:
+      - { at: One of them, thief-r: { head: right, eyes: sad } }
+      - { at: And Jesus told, jesus-x: { head: left } }
+      - { at: Paradise means, thief-r: { eyes: normal } }
+
+  - id: whofor
+    say: Who did Jesus die for? Everyone, only his friends, or only the good people?
+    ask:
+      choose:
+        - { text: Everyone, say: Everyone }
+        - { text: Only his friends, say: only his friends }
+        - { text: Only the good people, say: only the good people }
+      answer: 1
+      recap: { say: "Who did Jesus die for? Everyone, only his friends, or only the good people?", q: "Who did Jesus die for?", cues: [{ at: 0, dad: stand }, { at: only his, s2: think }] }
+    cues: []
+
+  # 4. The cross is the sign that he won
+  - id: lead-4
+    say: Everyone! So is the cross a sad sign, or a happy sign? An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: pockets }
+      - { at: So is the, dad: think }
+      - { at: An Eastern, dad: point }
+
+  - id: quote-4
+    say: The Cross is the sign of Christ's victory over sin and death.
+    quote: { cite: Christ – Our Pascha 641, highlight: victory }
+    cues:
+      - { at: 0, go: easter, camera: garden, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Victory means he won! When Jesus died, his friends were very sad, and they laid him in a tomb. But on the
+      third day, he rose from the dead! That is why we put crosses in our churches and our homes. In Eastern
+      churches, people bow all the way down in front of the cross, and kiss it.
+    cues:
+      - { at: But on the third, light: tomb.stone, show: jesus-r }
+      - { at: That is why, go: east, camera: venerate, light: church.candles }
+      - { at: our churches, bow-e: { walk: before-cross } }
+      - { at: all the way, bow-e: { pose: kneel, head: down } }
+
+  - id: signof
+    say: What does the cross show us? That Jesus lost, that Jesus won, or that Jesus went away?
+    ask:
+      choose:
+        - { text: That Jesus lost, say: That Jesus lost }
+        - { text: That Jesus won, say: that Jesus won }
+        - { text: That Jesus went away, say: that Jesus went away }
+      answer: 2
+      recap: { say: "What does the cross show us? That Jesus lost, that Jesus won, or that Jesus went away?", q: "What does the cross show us?", cues: [{ at: 0, dad: hands-back }, { at: Jesus won, kid: pockets }] }
+    cues: []
+
+  # 5. His gift is here at every Mass
+  - id: lead-5
+    say: >-
+      That Jesus won! And his gift is still here for us. At every Mass and every Divine Liturgy, the priest says
+      the words Jesus said at supper, and Jesus gives himself to us in Holy Communion.
+    cues:
+      - { at: 0, go: home, camera: wide, dad: pockets, kid: hands-back }
+      - { at: And his gift, dad: { pose: stand, head: left } }
+      - { at: At every Mass, go: mass, camera: people }
+      - { at: the priest says, camera: sanctuary }
+
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class asks, why did Jesus die on the cross? Which sentence goes on the board?
+      Jesus died because he was not strong. Jesus died only for good people. Or, Jesus died to save us because he loves us?
+    ask:
+      choose:
+        - { text: Jesus died because he was not strong., say: Jesus died because he was not strong }
+        - { text: Jesus died only for good people., say: Jesus died only for good people }
+        - { text: Jesus died to save us because he loves us., say: Jesus died to save us because he loves us }
+      answer: 3
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave }
+      recap:
+        say: True or false? Jesus died and rose again for you, too.
+        q: "True or false? Jesus died and rose again for you, too."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, dad: think }, { at: for you, s2: hands-back }]
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: Your class, kid: { walk: board-side } }
+      - { at: why did Jesus, dad: think }
+      - { at: Which sentence, camera: board, kid: { head: up }, dad: hands-back }
+      - { at: only for good, s2: think }
+
+  - id: taught
+    say: Your class learned it! Jesus died to save us because he loves us. You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s2: wave }
+      - { at: Jesus died, dad: pockets, s1: arms-crossed }
+      - { at: "You're a great", dad: point, s2: stand }
+
+  - id: remember
+    say: >-
+      Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid }, dad: stand }
+
+  - id: goodbye
+    say: >-
+      Great remembering! When you see a cross, remember how much Jesus loves you. Thank you, Jesus! See you next
+      time.
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: stand, s1: stand }
+      - { at: When you see, dad: point }
+      - { at: "Thank you, Jesus", dad: hands-back, s2: stand }
+      - { at: See you, dad: wave, s1: wave }
+      - { at: next time, kid: wave }
+
+sources:
+  - { id: ccc, label: "Catechism of the Catholic Church (Christ's redemptive death)", url: "https://www.vatican.va/archive/ENG0015/__P1O.HTM" }
+  - { id: mass, label: "Catechism of the Catholic Church (the sacrifice made present at Mass)", url: "https://www.vatican.va/archive/ENG0015/__P41.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Jesus gave his life freely, and showed it at the Last Supper.
+    in: [lead-1, quote-1, explain-1]
+    quotes:
+      - { from: ccc, cite: CCC 621, text: "Jesus freely offered himself for our salvation." }
+      - { from: ccc, cite: CCC 609, text: "Jesus freely accepted his Passion and death" }
+      - { from: ccc, cite: CCC 610, text: "This is my body which is given for you." }
+  - says: Christ died for our sins; he took them on himself though he never sinned.
+    in: [lead-2, quote-2, explain-2, prayed]
+    quotes:
+      - { from: ccc, cite: CCC 619, text: "Christ died for our sins in accordance with the scriptures" }
+      - { from: ccc, cite: CCC 603, text: "Jesus did not experience reprobation as if he himself had sinned." }
+    note: "\"Father, forgive them\" is Luke 23:34; Mary and the beloved disciple at the cross is John 19:25-27. The lesson never blames a people (CCC 597-598)."
+  - says: He died for every human being, and loved each one.
+    in: [lead-3, quote-3, explain-3, whofor, teach]
+    quotes:
+      - { from: ccc, cite: CCC 616, text: "He knew and loved us all when he offered his life." }
+      - { from: ccc, cite: CCC 605, text: "Christ died for all men without exception" }
+    note: The good thief is Luke 23:39-43.
+  - says: The Cross is the sign of Christ's victory; Eastern Christians bow before it and kiss it.
+    in: [lead-4, quote-4, explain-4, signof]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 641, text: "The Cross is the sign of Christ’s victory over sin and death" }
+      - { from: cop, cite: Christ – Our Pascha 641, text: "we venerate the Cross by prostrating ourselves before it and kissing it." }
+      - { from: cop, cite: Christ – Our Pascha, text: "your Cross, O Master, we bow in veneration; and we glorify your holy" }
+  - says: The one sacrifice of the Cross is made present at every Mass.
+    in: [lead-5]
+    quotes:
+      - { from: mass, cite: CCC 1364, text: "the sacrifice Christ offered once for all on the cross remains ever present." }
+      - { from: mass, cite: CCC 1367, text: "The sacrifice of Christ and the sacrifice of the Eucharist are one single sacrifice" }

@@ -360,3 +360,37 @@ test("Change y to i: the card says what vowels and consonants are (shown and spo
   assert.match(l.say, /vowels are a, e, i, o, and u\. Every other letter is a consonant/);
   assert.ok(l.teach.indexOf("consonant</b>") < l.teach.indexOf("Consonant + "), "defined before the rule uses it");
 });
+
+test("1st to 3rd grade: every word has a good sentence (4 to 9 words, the word once, nothing else from its lesson)", () => {
+  const LOW = LEVELS.filter((x) => x.words && x.grade <= 5);
+  const seen = new Map();
+  let n = 0;
+  for (const l of LOW) {
+    const words = l.words.map((w) => (l.kind === "rule" ? w[0] : wordOf(w[0])));
+    for (const w of l.words) {
+      const word = l.kind === "rule" ? w[0] : wordOf(w[0]);
+      const sentence = l.kind === "rule" ? w[5] : w[2];
+      n++;
+      assert.ok(sentence, `${l.id}: ${word} needs a sentence`);
+      assert.ok(splitSentence(sentence, word), `${l.id}: "${sentence}" uses ${word}`);
+      assert.equal(sentence.match(new RegExp(`\\b${word}\\b`, "gi")).length, 1, `${l.id}: "${sentence}" has ${word} once`);
+      const len = sentence.split(/\s+/).length;
+      assert.ok(len >= 4 && len <= 9, `${l.id}: "${sentence}" is ${len} words`);
+      assert.match(sentence, /^[A-Z]/, sentence);
+      assert.match(sentence, /[.!?]$/, sentence);
+      assert.ok(!/['’]/.test(sentence), `${sentence}: no contractions at this age`);
+      // shown with the word blanked, no other word from the same lesson may fit the gap
+      for (const other of words) if (other !== word) assert.ok(!splitSentence(sentence, other), `${l.id}: "${sentence}" also has ${other}`);
+      if (seen.has(sentence)) assert.equal(seen.get(sentence), word, `duplicate sentence: ${sentence}`);
+      seen.set(sentence, word);
+    }
+  }
+  assert.ok(n >= 250, `all ${n} words checked`);
+});
+
+test("1st to 3rd grade questions: the sentence is read aloud and shown, like 4th and 5th", () => {
+  for (const l of LEVELS.filter((x) => x.words && x.grade <= 5)) for (const q of makeLevel(l, 7)) {
+    assert.ok(q.sentence, `${l.id}: ${q.type} ${q.word} has its sentence`);
+    assert.ok(q.say.includes(q.sentence), `${l.id}: "${q.say}" reads the sentence`);
+  }
+});

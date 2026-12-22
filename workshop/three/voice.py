@@ -41,6 +41,17 @@ def lines_of(lesson):
     return out
 
 
+ORDINAL = ("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth "
+           "sixteenth seventeenth eighteenth nineteenth twentieth").split()
+ORDINAL += [f"twenty-{x}" for x in ORDINAL[:9]] + ["thirtieth", "thirty-first"]
+DATE = r"\b(January|February|March|April|May|June|July|August|September|October|November|December) ([1-9]|[12]\d|3[01])\b"
+
+
+def dates(text):
+    """"December 25" is said "December twenty-fifth" (his note, Dec 21; Qwen says "twenty-five"). The lesson's words stay."""
+    return {m[0]: f"{m[1]} {ORDINAL[int(m[2]) - 1]}" for m in re.finditer(DATE, text)}
+
+
 def sentences(text):
     return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
 
@@ -137,7 +148,7 @@ def main():
 
     def used(text):
         if aura or qwen:
-            return {w: r for w, r in respell.items() if re.search(rf"\b{re.escape(w)}\b", text, re.I)}
+            return {**(dates(text) if qwen else {}), **{w: r for w, r in respell.items() if re.search(rf"\b{re.escape(w)}\b", text, re.I)}}
         return {w: ipa for w, ipa in say_as.items() if re.search(rf"\b{re.escape(w)}\b", text, re.I)}
 
     def key(text, rate):
@@ -185,8 +196,10 @@ def main():
         if qwen:                                                  # Qwen has no speed: slow it after, pitch kept (atempo)
             sr, raw, width = made[respelled(sent)]
             if abs(sp - 1) > 0.01:
+                long = (round(len(raw) // width / sp) + int(sr * 0.06)) * width   # atempo comes out a little late: feed it silence, and keep 60 ms of it, or the last sound loses its end (his notes, Dec 22)
+                raw += bytes(int(sr * 0.2) * width)
                 raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", f"s{8 * width}le", "-ar", str(sr), "-ac", "1", "-i", "-",
-                                      "-af", f"atempo={sp}", "-f", f"s{8 * width}le", "-"], input=raw, capture_output=True, check=True).stdout
+                                      "-af", f"atempo={sp}", "-f", f"s{8 * width}le", "-"], input=raw, capture_output=True, check=True).stdout[:long]
             x = np.frombuffer(raw, np.int16 if width == 2 else np.int32).astype(np.float32) / (32768 if width == 2 else 2 ** 31)
             if sr != RATE:
                 x = np.interp(np.arange(0, len(x), sr / RATE), np.arange(len(x)), x).astype(np.float32)

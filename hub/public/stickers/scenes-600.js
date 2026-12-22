@@ -430,4 +430,6 @@ export const GROW_PROPS = [
   { need: 563, items: ["vox:usher-flower-pots", "vox:usher-poinsettias", "vox:usher-rough-cross"] },
   { need: 565, items: ["vox:usher-lent-branches", "vox:usher-risen-cross", "vox:usher-tetrapod"] },
   { need: 567, items: ["vox:usher-rose-bushes"] },
+  // Jesus, three ways (the Voxel Diorama's), baked from the voxels (tools/vox-stickers.mjs)
+  { need: 569, items: ["vox:jesus", "vox:jesus-risen", "vox:jesus-crucified"] },
 ];

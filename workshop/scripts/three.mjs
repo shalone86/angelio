@@ -8,12 +8,17 @@ import {clean, threeLines} from './three-lines.mjs';
 import {key, lcs} from './voice.mjs';
 import {readVox, toScene} from './vox.mjs';
 import {withLook} from '../video/voxel-draw.js';
+import {FOOD_CATALOG, buildFood} from '../../hub/public/js/food-voxels.js';
+import {pickSupper} from '../../hub/public/js/dinner-voxels.js';
+import {gardenVox} from '../../hub/public/games/diorama/garden-props.js';
+import {usherVox} from '../../hub/public/games/diorama/usher-props.js';
+import {belltowerVox} from '../../hub/public/games/diorama/belltower-props.js';
 
 const r3 = (x) => Math.round(x * 1000) / 1000;
 
 // His characters for 3D lessons (a cast member's `figure: <slug>`): his own uploads (voxels/, `npm run voxels`), then
 // the variations made from them (Angelio's hub/public/studio/variations/), each with the lesson's `look` on his markers.
-const VOX_DIRS = [path.join(import.meta.dirname, '..', 'voxels'), path.join(import.meta.dirname, '..', '..', 'hub', 'public', 'studio', 'variations')];
+const VOX_DIRS = [path.join(import.meta.dirname, '..', 'voxels'), path.join(import.meta.dirname, '..', '..', 'hub', 'public', 'studio', 'variations'), path.join(import.meta.dirname, '..', '..', 'art', 'vox')];   // art/vox: his library (houses, churches…)
 /** His character's idle frames for the 3D player, in a look, or null if there is no such model here. */
 // His files that paint a part in a plain color instead of its marker (his boy's poses: a white shirt, black shoes),
 // read as the markers so each lesson's look still dresses them.
@@ -26,6 +31,40 @@ const TALL_LOOK = { skin: '#e2b085', hair: '#2e1c10', eyes: '#2a1a10' };
 const TALL_GREY = { ...TALL_LOOK, hair: '#77777c' };
 export const TALL = { 'tall-host': TALL_LOOK, 'tall-groom': TALL_LOOK, 'tall-priest-east': TALL_LOOK, 'tall-priest': TALL_GREY, 'tall-priest-mass': TALL_GREY, 'tall-woman': { ...TALL_LOOK, skin: '#f0c69a', hair: '#4a2a16' } };
 const shade = (hex, k) => '#' + [1, 3, 5].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(String(hex).slice(i, i + 2), 16) * k))).toString(16).padStart(2, '0')).join('');
+
+// The library's things that are drawn in code and have no file: the Convent Kitchen's dishes and food (dish-…, food-…),
+// and the diorama's garden, church and bell tower things (garden-…, usher-…, belltower-…).
+const CODE_MODELS = [['garden-', gardenVox], ['usher-', usherVox], ['belltower-', belltowerVox]];
+function codeModel(slug) {
+  const food = FOOD_CATALOG.find((f) => f.slug === slug), hit = CODE_MODELS.find(([p]) => slug.startsWith(p));
+  const m = food ? buildFood(food.id) : hit ? hit[1](slug.slice(hit[0].length)) : null;
+  if (!m) return null;
+  const nums = new Map(), out = [];
+  for (const [x, y, z, c] of m.voxels) { if (!nums.has(c)) nums.set(c, nums.size + 1); out.push(x, y, z, nums.get(c)); }
+  return { size: m.size, pal: Object.fromEntries([...nums].map(([c, i]) => [i, c])), glass: [], data: Buffer.from(out).toString('base64') };
+}
+// Library models a set places itself (it reads them from `opts.models`).
+const SET_MODELS = {
+  'cloister-class': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
+};
+
+/** A voxel model for the `model` prop, packed small: its size, the colors it uses, which are glass, and the voxels
+ * (x, y, z, color number, as MagicaVoxel has them) in base64. */
+export function modelVox(slug, dirs = [path.join(import.meta.dirname, '..', '..', 'hub', 'public', 'studio', 'lesson3d'), ...VOX_DIRS]) {
+  if (!/^[\w-]+$/.test(slug ?? '')) return null;
+  const file = dirs.map((d) => path.join(d, `${slug}.vox`)).find((f) => fs.existsSync(f));
+  if (!file) return codeModel(slug);
+  const u8 = fs.readFileSync(file), raw = readVox(u8), f = raw.frames[0];
+  const used = [...new Set(f.voxels.map((v) => v[3]))].sort((a, b) => a - b);
+  // MATL chunks: the color numbers whose material is glass
+  const glass = [], dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), str = (o) => { const n = dv.getUint32(o, true); return [u8.subarray(o + 4, o + 4 + n).toString('latin1'), o + 4 + n]; };
+  for (let o = 20; o + 12 <= u8.length;) {
+    const id = u8.subarray(o, o + 4).toString('latin1'), n = dv.getUint32(o + 4, true);
+    if (id === 'MATL') { let q = o + 12; const mid = dv.getInt32(q, true), cnt = dv.getUint32(q + 4, true); q += 8; for (let k = 0; k < cnt; k++) { let key, val; [key, q] = str(q); [val, q] = str(q); if (key === '_type' && val === '_glass' && used.includes(mid)) glass.push(mid); } }
+    o += 12 + n;
+  }
+  return { size: f.size, pal: Object.fromEntries(used.map((i) => [i, raw.palette[i]])), glass, data: Buffer.from(f.voxels.flat()).toString('base64') };
+}
 
 export function figureCells(slug, look, dirs = VOX_DIRS) {
   if (!/^[\w-]+$/.test(slug ?? '')) return null;
@@ -198,6 +237,23 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
       poseCells.sheet = sc;
     }
     if (Object.keys(poseCells).length) c.poseCells = poseCells;
+    // `halo: add`: a saint whose file has no halo gets his own halo, block for block from his risen Jesus, behind the head
+    // on every frame (his note on heaven, Dec 21)
+    if (c.halo === 'add') {
+      const HALO = '#ffd75e', EYE = '#2a1a10', from = (deps.figure ?? figureCells)('jesus-risen-idle', {eyes: EYE})?.[0] ?? [];
+      const at = (f, e) => { const x = f.filter((v) => String(v[3]).toLowerCase() === e); return x.length ? [Math.min(...x.map((v) => v[0])), Math.max(...x.map((v) => v[1])), Math.max(...x.map((v) => v[2]))] : null; };
+      const base = at(from, EYE), ring = from.filter((v) => String(v[3]).toLowerCase() === HALO);
+      for (const cl of [c.cells, ...Object.values(poseCells)]) for (const f of !cl ? [] : Array.isArray(cl[0]?.[0]) ? cl : [cl]) {
+        const e = base && at(f, String(c.look?.eyes ?? '').toLowerCase());
+        const gold = f.filter((v) => String(v[3]).toLowerCase() === HALO);
+        if (!e || gold.length >= 30) continue;   // he has a halo already
+        for (const v of gold) v[3] = '#ffd65e';   // a few gold blocks are trim (Mary's veil): one shade off, so they stay cloth and don't turn to light
+        const has = new Set(f.map((v) => v.slice(0, 3).join())), add = ring.map((v) => [v[0] + e[0] - base[0], v[1] + e[1] - base[1], v[2] + e[2] - base[2], HALO]);
+        f.push(...add.filter((v) => !has.has(v.slice(0, 3).join())));
+      }
+    }
+    // `paint: [[x, y, z, "#b3202a"], …]`: single voxels of him in another color (the hurt man's wounds), where he has them
+    for (const [x, y, z, color] of c.paint ?? []) for (const f of Array.isArray(c.cells?.[0]?.[0]) ? c.cells : [c.cells ?? []]) for (const v of f) if (v[0] === x && v[1] === y && v[2] === z) v[3] = color;
     // variety in a family (his note, Dec 19), the same in every pose: `streaks: 3` (any number: which voxels) shades some
     // of the hair a little lighter or darker, so it isn't one block of color; `bow: "#e8574a"` puts a bow in a girl's hair
     if (c.streaks || c.bow) for (const cl of [c.cells, ...Object.values(poseCells)]) for (const f of !cl ? [] : Array.isArray(cl[0]?.[0]) ? cl : [cl]) {
@@ -215,11 +271,23 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     }
   }
   // a code-made prop he has drawn himself (his Drawings checklist, "3D lessons: props"; tools/lesson3d-props.mjs): his voxels
-  const OWN_PROPS = { tetrapod: 'lesson-tetrapod' };
+  const OWN_PROPS = { tetrapod: 'lesson-tetrapod', 'king-cake': 'lesson-king-cake', 'kings-sweets': 'lesson-kings-sweets' };
   for (const p of [...Object.values(L.stage?.props ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.props ?? {}))]) {
     const slug = OWN_PROPS[p?.kit];
     const cells = slug ? (deps.figure ?? figureCells)(slug, null) : null;
     if (cells?.length) p.cells = Array.isArray(cells[0]?.[0]) ? cells[0] : cells;
+  }
+  // a voxel model as scenery: a prop `{ kit: model, model: <slug> }` (kits/town.js draws it at his people's scale).
+  // The town houses (tools/town-houses.mjs) and anything in his library; glass stays glass.
+  for (const p of [...Object.values(L.stage?.props ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.props ?? {}))]) {
+    if (!p?.model || !['model', 'open-church'].includes(p.kit)) continue;
+    const m = (deps.model ?? modelVox)(p.model);
+    if (m) p.vox = m; else notes.push(`I can't find the model "${p.model}".`);
+  }
+  // the library models a set places itself: the garden's shrine and roses; `food: kitchen`: a supper picked by chance from the kitchen's and dinner-voxels.js's dishes (the same one each time for a lesson); `food: <word>` picks another, `food: [slug, …]` names six
+  for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
+    const want = sp ? SET_MODELS[sp.set] ?? (sp.food ? (sp.supper = Array.isArray(sp.food) ? sp.food : pickSupper(sp.food === 'kitchen' ? lesson.title : sp.food)) : null) : null;
+    if (want) sp.models = Object.fromEntries(want.map((s) => [s, (deps.model ?? modelVox)(s)]).filter(([, m]) => m));
   }
   // the Latin church's statues by its doors: his Mary and Jesus (kits/latin.js; the looks his Advent lesson gives them)
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {

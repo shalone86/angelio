@@ -666,29 +666,38 @@
     if (recapOn && RECAPS.length) {
       const k = smooth((t - TL.recapAt) / 0.5) * (1 - smooth((t - TL.duration + 1.0) / 0.8));
       const last = RECAPS[RECAPS.length - 1], learned = t >= last.t1;
-      // The list always fits the picture (his note, Dec 22, 2026: on a small screen it ran off the bottom of the video).
-      // Its words get smaller and everything round them with them (z); the finished list takes the picture's whole
-      // width before its words get small. Below it stays room for the captions: two lines, or one on a small screen.
+      // Two ways to fit, each one he has seen and passed. The kids lessons: the words get smaller, and under 14 px the
+      // gaps and the heading too; the card is never widened (that covered the question and its answers on the right,
+      // his note, Dec 21). The missal lessons (his note, Dec 22, 2026: on a small screen the list ran off the bottom of
+      // the video): everything gets smaller together (z), and the finished list takes the picture's whole width before
+      // its words get small; below it stays room for the captions: two lines, or one on a small screen.
       let fs = 22, z = 1, pw, lines, total;
+      const small = () => !MISSAL && fs < 14, gap = () => (small() ? 7 : 16 * z), head = () => (small() ? 56 : 76 * z);
       const measure = (wide) => {
-        z = fs / 22; pw = learned ? (wide ? W - 56 * z : Math.min(W * 0.5, 600)) : Math.min(W * 0.44, 500);
+        z = MISSAL ? fs / 22 : 1; pw = learned ? (wide ? W - 56 * z : Math.min(W * 0.5, 600)) : Math.min(W * 0.44, 500);
         lines = RECAPS.map((r) => {
           c.font = `800 ${fs}px ${FONT_T}`; const q = wrapText(c, r.q, pw - 124 * z);
           c.font = `900 ${fs}px ${FONT_T}`; const ans = wrapText(c, r.choices.find((x) => x.right).text, pw - 124 * z);
-          return { r, q, ans, h: (q.length + ans.length) * fs * 1.25 + 16 * z };
+          return { r, q, ans, h: (q.length + ans.length) * fs * 1.25 + gap() };
         });
-        total = 76 * z + lines.reduce((s, l) => s + l.h, 0) + 18 * z;
+        total = head() + lines.reduce((s, l) => s + l.h, 0) + 18 * z;
         return 28 * z + total <= H - (H < 600 ? 84 : 122);
       };
-      const fits = (wide, least) => { for (fs = 22; fs > least; fs--) if (measure(wide)) return true; return measure(wide); };
-      if (!fits(false, learned ? 18 : 10) && learned) fits(true, 10);
+      if (MISSAL) {
+        const fits = (wide, least) => { for (fs = 22; fs > least; fs--) if (measure(wide)) return true; return measure(wide); };
+        if (!fits(false, learned ? 18 : 10) && learned) fits(true, 10);
+      } else {
+        measure();
+        while (total > H - 150 && fs > 14) { fs -= 1; measure(); }
+        while (total > H - 44 && fs > 9) { fs -= 1; measure(); }
+      }
       const px = learned ? (W - pw) / 2 : 28 * z, py = 28 * z;
       c.globalAlpha = k;
       c.fillStyle = "rgba(10,5,20,0.3)"; rr(c, px + 3, py + 6, pw, total, 20 * z); c.fill();
       c.fillStyle = CREAM; rr(c, px, py, pw, total, 20 * z); c.fill();
       if (MISSAL) rule(c, px, py, pw, total, 8 * z); else { c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22 * z, 6 * z, total - 44 * z); }
-      c.fillStyle = VIOLET; c.font = `800 ${Math.round(34 * z)}px ${FONT_D}`; c.fillText(learned ? "What we learned" : "Let's remember", px + 30 * z, py + 50 * z);
-      let y = py + 76 * z;
+      c.fillStyle = VIOLET; c.font = `800 ${small() ? 24 : Math.round(34 * z)}px ${FONT_D}`; c.fillText(learned ? "What we learned" : "Let's remember", px + 30 * z, py + (small() ? 38 : 50 * z));
+      let y = py + head();
       lines.forEach((l, i) => {
         const r = l.r, s = r.steps[0], shown = t >= s.autoAt, now = st.section.id === r.section, ahead = t < r.t0;
         c.globalAlpha = k * (ahead ? 0.45 : 1);
@@ -1131,13 +1140,15 @@
       const xs = LessonCore.buildStage(THREE, LESSON, { images: IMAGES, makeCanvas: newCanvas });
       xs.camera.aspect = W / H; xs.camera.updateProjectionMatrix();
       const comp = newCanvas(W, H), cc2 = comp.getContext("2d");
+      const ov = newCanvas(W, H), ov2 = ov.getContext("2d");               // drawOverlay clears its canvas first, so the words get their own
       for (let i = 0; i < N; i++) {
         if (cancel) throw new Error("cancelled");
         if (fail) throw fail;
         const ft = i / FPS, st = xs.update(ft, ft);
         xr.render(xs.scene, xs.camera);
         cc2.drawImage(xc, 0, 0);
-        drawOverlay(cc2, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, live: false, now: ft, over: true });
+        drawOverlay(ov2, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, live: false, now: ft });
+        cc2.drawImage(ov, 0, 0);
         const vf = new VideoFrame(comp, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
         venc.encode(vf, { keyFrame: i % (FPS * 2) === 0 }); vf.close();
         while (venc.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 4));

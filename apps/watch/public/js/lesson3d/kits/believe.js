@@ -85,7 +85,7 @@
     { const flagC = ["#e8574a", "#f0b632", "#4f9a48", "#3a78c2", "#8a5ac2"]; box(4.1, 0.012, 0.012, "#8a5a32", 1.1, 2.66, -2.48, { cast: false });
       for (let k = 0; k < 17; k++) { const f = box(0.16, 0.16, 0.01, flagC[k % 5], -0.9 + k * 0.25, 2.58 - Math.sin((k / 16) * Math.PI) * 0.05, -2.487 + (k % 2) * 0.004, { cast: false }); f.rotation.z = Math.PI / 4; } }
     // the children's drawings, pinned to the left wall: a sun, a house, a heart, a cross on a hill
-    const doodle = (z, y, paper, draw) => { box(0.012, 0.34, 0.42, paper, -3.132, y, z, { cast: false }); for (const [dy, dz, c, h = 0.05, w = 0.05] of draw) box(0.008, h, w, c, -3.124, y + dy, z + dz, { cast: false }); };
+    const doodle = (z, y, paper, draw) => { box(0.012, 0.34, 0.42, paper, -3.132, y, z, { cast: false }); draw.forEach(([dy, dz, c, h = 0.05, w = 0.05], i) => box(0.008, h, w, c, -3.124 + i * 0.003, y + dy, z + dz, { cast: false })); };   // each piece a hair further out: two in one plane flickered (his note, Dec 21)
     doodle(-1.75, 1.72, "#fff8e0", [[0.04, 0, "#f0b632", 0.13, 0.13], [0.04, 0, "#f6cf5a", 0.07, 0.19], [-0.12, 0, "#4f9a48", 0.05, 0.36]]);
     doodle(-1.2, 1.5, "#e6f2ff", [[-0.05, 0, "#e8574a", 0.14, 0.2], [0.05, 0, "#8a5a32", 0.07, 0.26], [-0.08, 0.02, "#6e4526", 0.08, 0.05], [-0.13, 0, "#4f9a48", 0.03, 0.38]]);
     doodle(-1.7, 1.25, "#ffeef2", [[0.02, -0.05, "#e8574a", 0.11, 0.1], [0.02, 0.05, "#e8574a", 0.11, 0.1], [-0.05, 0, "#e8574a", 0.1, 0.12]]);
@@ -164,9 +164,10 @@
   };
 
   // ───────── a big red heart: God's love. `glow` makes it shine ─────────
-  PROPS.heart = function (THREE, { glow }) {
-    const V = 0.02, group = new THREE.Group(), h = new Vox();
-    for (let x = -9; x <= 9; x++) for (let y = -9; y <= 8; y++) {
+  PROPS.heart = function (THREE, { glow, spec }) {     // `whole: true` draws the two round tops in full, with the dip between them
+    const V = 0.02, group = new THREE.Group(), h = new Vox(), whole = !!spec?.whole;
+    for (let x = whole ? -10 : -9; x <= (whole ? 10 : 9); x++) for (let y = whole ? -10 : -9; y <= (whole ? 10 : 8); y++) {
+      if (whole && y >= 6 && Math.abs(x) <= y - 6) continue;
       const X = x / 8, Y = (y + 1) / 8;
       if ((X * X + Y * Y - 1) ** 3 - X * X * Y ** 3 <= 0) for (let z = -2; z <= 2; z++) h.set(x, y + 10, z, tint("#e0453a", 0.06));
     }
@@ -675,6 +676,25 @@
   };
 
   // ───────── away scene: a family at supper. Part family.love (little hearts float up from the table) ─────────
+  // The supper in the Convent Kitchen's own dishes, down the middle of the long table, with a plate and a cup at each seat.
+  function kitchenSupper(THREE, scene, opts, L) {
+    const Y = 0.511, put = (slug, x, z, ry, wide) => { const vox = opts.models[slug]; if (!vox) return; const { group } = root.LessonCore.PROPS.model(THREE, { spec: { vox, size: Math.min(0.0172, wide / vox.size[0], 0.36 / vox.size[1]) } }); group.position.set(x, Y, z); group.rotation.y = ry; scene.add(group); };
+    [[-0.75, -0.72, 0.3, 0.36], [-0.34, -0.7, 0.12, 0.42], [0.08, -0.72, -0.1, 0.38], [0.5, -0.7, 0.1, 0.4], [0.84, -0.53, -0.3, 0.27], [0.2, -0.44, 0.15, 0.27]].forEach((at, i) => opts.supper[i] && put(opts.supper[i], ...at));   // side, main, side, fruit or main, bread, dessert
+    // a plate at each seat, each with its own food: red, yellow, brown and only a little green
+    const FOODS = [["#c8321f", "#f2cf6e", "#7a4526"], ["#c87a2e", "#f6cf58", "#ee7a24"], ["#fbeebe", "#8a2e74", "#a85a30"], ["#f6c832", "#d8302a", "#fbe39a"], ["#4f9a48", "#c87a2e", "#fbeebe"]];
+    let seat = [...opts.supper.join("")].reduce((n, c) => n + c.charCodeAt(0), 0);
+    const plate = (x, z) => {
+      const v = new Vox(), [f1, f2, f3] = FOODS[seat++ % 5], rim = ["#2f5fae", "#b8433a", "#2f8a7a"][seat % 3];
+      for (let a = -5; a <= 5; a++) for (let b = -5; b <= 5; b++) { const r = Math.hypot(a, b); if (r > 5.3) continue; v.set(a, 0, b, r > 4.3 ? rim : "#fbf8f0"); if (r > 4.3) v.set(a, 1, b, rim); }
+      for (const [a, b, y, c] of [[-2, -1, 1, f1], [-1, -1, 1, f1], [-2, 0, 1, f1], [-1, 0, 1, f1], [-1, -1, 2, f1], [1, -2, 1, f2], [2, -1, 1, f2], [1, -1, 1, f2], [2, -2, 1, f2], [1, -1, 2, f2], [0, 2, 1, f3], [1, 2, 1, f3], [-1, 2, 1, f3], [0, 1, 1, f3], [0, 2, 2, f3]]) v.set(a, y, b, c);
+      const m = v.mesh(THREE, 0.0145, { shadow: false }); m.position.set(x, Y, z); scene.add(m);
+    };
+    const cup = (x, z) => { const v = new Vox(); for (let y = 0; y < 6; y++) for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const r = Math.hypot(a, b); if (r < 2.5 && (r > 1.5 || y < 4)) v.set(a, y, b, y === 3 && r <= 1.5 ? "#8a2a4a" : y === 4 ? "#c8dcea" : "#e6f0f6"); } const m = v.mesh(THREE, 0.0125, { shadow: false }); m.position.set(x, Y, z); scene.add(m); };
+    for (const x of [-1.0, -0.45, 0.45, 0.95]) plate(x, -1.02);
+    plate(-1.02, -0.6); plate(1.04, -0.74); plate(-0.76, -0.42);
+    for (const [x, z] of [[-0.78, -1.03], [-0.22, -1.04], [0.22, -1.04], [0.72, -1.03], [-0.55, -0.4], [1.06, -0.56]]) cup(x, z);
+  }
+
   SETS.family = function (THREE, scene, opts = {}) {
     const L = +opts.table || 1.6;                          // the table's length: 1.6, or 2.4 for a big family (stage `table: 2.4`)
     scene.background = new THREE.Color("#3a2a3a");
@@ -699,7 +719,9 @@
     // the table (one of his voxels lower than before, his note), a cloth, a braided voxel loaf, soup bowls, cups, and a hanging lamp
     box(L, 0.06, 0.9, "#8a5a32", 0, 0.47, -0.7); for (const [x, z] of [[-L / 2 + 0.08, -1.08], [L / 2 - 0.08, -1.08], [-L / 2 + 0.08, -0.32], [L / 2 - 0.08, -0.32]]) box(0.06, 0.45, 0.06, "#6e4526", x, 0.225, z);
     box(L - 0.6, 0.01, 0.92, "#f4efe2", 0, 0.505, -0.7, { cast: false });
-    if (L > 2) for (const sx of [-1, 1]) { box(0.2, 0.05, 0.2, "#9a6a3f", sx * 0.78, 0.535, -0.62); box(0.14, 0.02, 0.14, sx < 0 ? "#c88636" : "#d86b3a", sx * 0.78, 0.556, -0.62, { cast: false }); box(0.07, 0.1, 0.07, "#f2eadc", sx * 0.62, 0.56, -0.9); }   // more bowls and cups
+    const feast = opts.supper && opts.models && root.LessonCore.PROPS.model;      // `food: kitchen`: the dishes of the Convent Kitchen
+    if (feast) kitchenSupper(THREE, scene, opts, L);
+    else if (L > 2) for (const sx of [-1, 1]) { box(0.2, 0.05, 0.2, "#9a6a3f", sx * 0.78, 0.535, -0.62); box(0.14, 0.02, 0.14, sx < 0 ? "#c88636" : "#d86b3a", sx * 0.78, 0.556, -0.62, { cast: false }); box(0.07, 0.1, 0.07, "#f2eadc", sx * 0.62, 0.56, -0.9); }   // more bowls and cups
     const supper = new Vox();
     // round braided loaf in the middle
     supper.box(-3, 0, -3, 2, 1, 2, "#c98a3e"); supper.box(-2, 2, -2, 1, 2, 1, "#d99a4c"); supper.set(-1, 3, 0, "#e2b268"); supper.set(0, 3, -1, "#e2b268");
@@ -710,7 +732,7 @@
       for (const sz of [bz - 2, bz + 2]) supper.box(bx - 2, 1, sz, bx + 2, 1, sz, "#9a6a3f");
       supper.box(bx - 1, 1, bz - 1, bx + 1, 1, bz + 1, soup);
     }
-    const supperM = supper.mesh(THREE, 0.032); supperM.position.set(0.02, 0.51, -0.7); scene.add(supperM);
+    const supperM = supper.mesh(THREE, 0.032); supperM.position.set(0.02, 0.51, -0.7); if (!feast) scene.add(supperM);
     // a full Catholic home (his notes, Dec 18 and 19: like a YouTuber's set): a bookcase with his Mary and a candle on
     // top, a blessed palm behind the cross and a red lamp under it, the Sacred Heart over a shelf, holy water by the
     // door, photos, a clock, a rug, a little tree; and stools for a family of any size (furnish.supper)
@@ -728,7 +750,7 @@
     furnish.clock(THREE, scene, -1.55, 1.88, -2.135);
     furnish.holyWater(THREE, scene, -2.685, 1.3, 0.2, { face: Math.PI / 2 });
     furnish.plant(THREE, scene, 2.3, -1.85, { kind: "tall" });
-    for (const x of [0.38, 0.54]) box(0.07, 0.1, 0.07, "#f2eadc", x, 0.56, -0.52);
+    if (!feast) for (const x of [0.38, 0.54]) box(0.07, 0.1, 0.07, "#f2eadc", x, 0.56, -0.52);
     box(0.02, 0.9, 0.02, "#333", 0, 2.55, -0.7); const shade = box(0.4, 0.18, 0.4, "#ffe0a0", 0, 2.05, -0.7, { emissive: new THREE.Color("#c08a30") });
     const lamp = new THREE.PointLight("#ffc87a", 1.3, 6, 1.4); lamp.position.set(0, 1.9, -0.7); scene.add(lamp);
     scene.add(new THREE.HemisphereLight("#ffe8c8", "#3a2a2a", 0.55));
@@ -749,6 +771,7 @@
       solidNames: ["the table", "the bookcase", "the plant", ...sup.solidNames],
       shots: {
         wide: L > 2 ? { pos: [0.15, 1.95, 3.7], look: [0, 0.75, -0.8] } : { pos: [0.2, 1.6, 2.8], look: [0, 0.8, -0.8] },   // further back for the long table
+        ...(feast ? { feast: { pos: [0.5, 1.8, 1.45], look: [0.08, 0.5, -0.8] } } : {}),            // down over the dishes
         close: L > 2 ? { pos: [0.7, 1.8, 3.0], look: [0, 0.8, -0.8] } : { pos: [0.9, 1.5, 1.9], look: [0, 0.8, -0.9] },
       },
       parts: { "family.love": { fade: 1.5, set(v) { love = v; } } },

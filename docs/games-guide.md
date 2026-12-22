@@ -86,7 +86,7 @@ Shared saves live in browser `localStorage` (`angelio:stickers`) and load into *
 | **Grammar!** | `/grammar/` | Sentences & parts of speech | **Family Codes** | `/admin/` |
 | **Letter Lane** | `/letters/` | Phonics (PreK–K) | **Sounds / Voices** | `/admin/sounds.html`, `/admin/voices.html` |
 | **Read Aloud** | `/read/` | Reading practice (1–3) | **Lead Sheets** | `/admin/leadsheet` |
-| **Watch & Sing** | `/watch/` | Video lessons, songs, quizzes | | |
+| **Watch & Sing** | `/watch/` | Video lessons, songs, quizzes | **Hymn Recordings** | `/studio/hymns/` |
 | **Articulate** | `/articulate/` | Speech practice (outside `kit/`) | | |
 
 **MagicaVoxel markers (`looks.js`):** Paint Hair `#255359`, Eyes `#0066ff`/`#0b346e`, Skin `#cccc99`/`#fad689`, Shirt `#ffcc99`, Dress `#ff9966`, Belt `#ff9999`, Shoes `#ffcccc`, Roman Chasuble `#ff77a8`, Byzantine Phelonion `#ffcc66`. Use these hexes **only** for recolorable parts; unuploaded `.vox` slugs show box stand-ins, and missing `-idle` files hold walkers at frame `0`.

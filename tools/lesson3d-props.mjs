@@ -2,6 +2,7 @@
 // each prop whose kit has a `.vox()` builder (PROPS.tetrapod.vox in workshop/three/kits/east.js) is written to
 // hub/public/studio/lesson3d/<checklist slug>.vox. His upload with that slug (voxels/<slug>.vox) is used instead.
 // Run: node tools/lesson3d-props.mjs
+import { DINNER_CATALOG, buildDinner } from "../hub/public/js/dinner-voxels.js";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -17,17 +18,54 @@ export const LESSON3D_PROPS = {
   "latin-priest-chair": { slug: "lesson-latin-priest-chair", file: "latin.js" },
   "latin-ambo": { slug: "lesson-latin-ambo", file: "latin.js" },
   "latin-credence": { slug: "lesson-latin-credence", file: "latin.js" },
+  "chalice-paten": { slug: "lesson-chalice-paten", file: "latin.js" },
   "latin-window-chalice": { slug: "lesson-latin-window-chalice", file: "latin.js" },
   "latin-window-dove": { slug: "lesson-latin-window-dove", file: "latin.js" },
   "latin-window-cross": { slug: "lesson-latin-window-cross", file: "latin.js" },
   "latin-window-side-dove": { slug: "lesson-latin-window-side-dove", file: "latin.js" },
   "latin-window-side-chalice": { slug: "lesson-latin-window-side-chalice", file: "latin.js" },
+  "king-cake": { slug: "lesson-king-cake", file: "three-kings.js" },
+  "kings-sweets": { slug: "lesson-kings-sweets", file: "three-kings.js" },
+  "loaves-fish": { slug: "lesson-loaves-fish", file: "life-of-jesus.js", needs: ["christmas.js", "places-bible.js"] },
+  "lake-boat": { slug: "lesson-lake-boat", file: "life-of-jesus.js" },
+  "flower-cross": { slug: "lesson-flower-cross", file: "the-cross.js", needs: ["places-bible.js", "east.js", "latin.js"] },
+  "hand-candle": { slug: "lesson-hand-candle", file: "risen.js", needs: ["places-bible.js", "places-world.js", "town.js"] },
+  "hand-cross": { slug: "lesson-hand-cross", file: "risen.js", needs: ["places-bible.js", "places-world.js", "town.js"] },
+  "broken-doors": { slug: "lesson-broken-doors", file: "risen.js", needs: ["places-bible.js", "places-world.js", "town.js"] },
+  "ascension-cloud": { slug: "lesson-ascension-cloud", file: "ascension.js" },
+  "charcoal-fire": { slug: "lesson-charcoal-fire", file: "mercy.js" },
+  "confession-screen": { slug: "lesson-confession-screen", file: "mercy.js" },
+  "fruit-dish": { slug: "lesson-fruit-dish", file: "mercy.js" },
+  "christ-icon": { slug: "lesson-christ-icon", file: "mercy.js" },
+  "stone-tables": { slug: "lesson-stone-tables", file: "how-we-live.js" },
+  "garden-well": { slug: "lesson-garden-well", file: "how-we-live.js" },
+  "riding-donkey": { slug: "lesson-riding-donkey", file: "how-we-live.js" },
+  "toy-truck": { slug: "lesson-toy-truck", file: "how-we-live.js" },
+  "soup-bowl": { slug: "lesson-soup-bowl", file: "how-we-live.js" },
+  "water-jar": { slug: "lesson-water-jar", file: "how-we-live.js" },
+  "temple-lamp": { slug: "lesson-temple-lamp", file: "how-we-live.js" },
+  "olive-tree": { slug: "lesson-olive-tree", file: "how-we-live.js" },
+  "fruit-tree": { slug: "lesson-fruit-tree", file: "how-we-live.js" },
+  "cypress": { slug: "lesson-cypress", file: "how-we-live.js" },
+  "lavender": { slug: "lesson-lavender", file: "how-we-live.js" },
+  "latin-parish": { slug: "lesson-latin-parish", file: "the-church.js", needs: ["places-bible.js", "places-world.js", "town.js", "risen.js"] },
+  "peters-keys": { slug: "lesson-peters-keys", file: "the-church.js", needs: ["places-bible.js", "places-world.js", "town.js", "risen.js"] },
+  "rome-basilica": { slug: "lesson-rome-basilica", file: "the-church.js", needs: ["places-bible.js", "places-world.js", "town.js", "risen.js"] },
+  "pentecost-flame": { slug: "lesson-pentecost-flame", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
+  "white-dove": { slug: "lesson-white-dove", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
+  "swaddled-baby": { slug: "lesson-swaddled-baby", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
+  "theotokos-icon": { slug: "lesson-theotokos-icon", file: "mary.js" },
+  "mary-statue": { slug: "lesson-mary-statue", file: "latin.js" },
+  "jesus-statue": { slug: "lesson-jesus-statue", file: "latin.js" },
+  "tree-of-life": { slug: "lesson-tree-of-life", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
+  "heaven-gate": { slug: "lesson-heaven-gate", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
+  "heaven-city": { slug: "lesson-heaven-city", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
 };
 
 const ctx = { console };
 ctx.globalThis = ctx;
 vm.createContext(ctx);
-for (const f of ["core.js", ...new Set(Object.values(LESSON3D_PROPS).map((p) => `kits/${p.file}`))])
+for (const f of ["core.js", ...new Set(Object.values(LESSON3D_PROPS).flatMap((p) => [...(p.needs || []), p.file].map((f) => `kits/${f}`)))])
   vm.runInContext(fs.readFileSync(path.join(root, "workshop", "three", f), "utf8"), ctx, { filename: f });
 
 const out = path.join(root, "hub", "public", "studio", "lesson3d");
@@ -42,4 +80,9 @@ for (const [kit, { slug }] of Object.entries(LESSON3D_PROPS)) {
   const size = [0, 1, 2].map((k) => Math.max(...vox.map((c) => c[k])) + 1);
   fs.writeFileSync(path.join(out, `${slug}.vox`), writeVox(size, vox));
   console.log(`${slug}.vox  ${size.join(" × ")}, ${vox.length} voxels`);
+}
+// the dinner dishes (hub/public/js/dinner-voxels.js), already in MagicaVoxel's axes
+for (const { id, slug } of DINNER_CATALOG) {
+  const m = buildDinner(id); fs.writeFileSync(path.join(out, `${slug}.vox`), writeVox(m.size, m.voxels));
+  console.log(`${slug}.vox  ${m.size.join(" × ")}, ${m.voxels.length} voxels`);
 }

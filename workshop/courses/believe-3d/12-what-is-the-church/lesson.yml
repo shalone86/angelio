@@ -1,0 +1,408 @@
+# The twelfth "What We Believe" lesson, a 3D click-along (Dec 21, 2026). Home base is the classroom; it cuts away to a green with
+# a Byzantine and a Latin church side by side, the cliff where Jesus gives Peter the keys, Saint Peter's Square (the Pope with
+# bishops of East and West), Mass in the Latin church, the Divine Liturgy in the Byzantine church, a family at prayer, a shared
+# table on the green, and heaven. No living pope is named. No intro or outro. Computer voice. All characters are his.
+title: What Is the Church?
+slug: what-is-the-church
+status: reviewed
+course: believe-3d
+number: 12
+excerpt: >-
+  The Church is more than a building. It is God's family, East and West, with Jesus as its head and the Pope in Rome to serve it. For kids.
+watch_id: what-is-the-church
+kits: [believe, places-bible, places-world, east, latin, the-cross, town, risen, the-church]
+kicker: What We Believe · Lesson 12
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
+  lead: "What Is"
+  title: "The Church?"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.35
+  hero:
+    - { kit: two-churches, scale: 0.42, gap: 4.7, pos: [0, 0, -1.4] }
+    - { figure: pope-idle, size: 1.25, pos: [0, 0, 0.4], look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e8c0a0" } }
+    - { figure: child-girl-idle, size: 0.95, pos: [-0.98, 0, 0.6], face: 0.2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" } }
+    - { figure: child-idle, size: 0.95, pos: [0.98, 0, 0.6], face: -0.2, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+stage:
+  set: classroom
+  touch: [[m1, "a pew"], [m2, "a pew"], [m3, "a pew"], [m4, "a pew"], [m5, "a pew"], [m6, "a pew"], [m7, "a pew"], [m8, "a pew"], [priest-l, "the altar"], [priest-l, "the tabernacle"], [priest-l, "the sanctuary lamp"]]   # standing at their places in the pews
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8574a", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#5a9ad0", shoes: "#3a2a20" } }
+    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#5a3a1e" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "One Church" }
+    globe: { kit: globe, mark: table }
+  away:
+    green:
+      set: church-green
+      cast:
+        g1: { body: man-beard, figure: man-beard-idle, mark: a1, pose: hands-back, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#3f6fb0", belt: "#3a2820", shoes: "#2e2420" } }
+        g2: { body: woman, figure: woman-idle, mark: a2, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#c0485a", belt: "#3a2820", shoes: "#2e2420" } }
+        g3: { body: woman, figure: nun-idle, mark: a3, hidden: true, look: { skin: "#f0c69a", eyes: "#2a1a10" } }
+        g4: { body: woman, figure: woman-idle, mark: a4, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a7a6a", belt: "#3a2820", shoes: "#2e2420" } }
+        g5: { body: man, figure: man-idle, mark: a5, pose: arms-crossed, hidden: true, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#6a4a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        g6: { body: woman, figure: woman-idle, mark: a6, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#e0902e", belt: "#3a2820", shoes: "#2e2420" } }
+        g7: { body: woman, figure: old-woman-idle, mark: b1, hidden: true, look: { skin: "#e8c0a0", dress: "#5a6a9a", belt: "#3a2a4a", shoes: "#3a2a20", eyes: "#2a1a10" } }
+        g8: { body: man, figure: man-idle, mark: b2, pose: hands-back, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f9a48", belt: "#3a2820", shoes: "#2e2420" } }
+        g9: { body: woman, figure: woman-idle, mark: b3, pose: hands-back, hidden: true, look: { hair: "#d8b060", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a78c2", belt: "#3a2820", shoes: "#2e2420" } }
+        g10: { body: man, figure: old-man-idle, mark: b4, hidden: true, look: { skin: "#b07a4a", shirt: "#a8703a", belt: "#4a2c1a", shoes: "#3a2a20", eyes: "#2a1a10" } }
+        g11: { body: man-beard, figure: man-beard-idle, mark: b5, pose: think, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#b8433a", belt: "#3a2820", shoes: "#2e2420" } }
+        g12: { body: child-girl, figure: child-girl-idle, mark: c1, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" } }
+        g13: { body: child, figure: child-idle, mark: c2, pose: hands-back, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+        g14: { body: child-girl, figure: child-girl-idle, mark: c3, hidden: true, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a9ad0", shoes: "#3a2a20" } }
+        g15: { body: child, figure: child-idle, mark: c4, pose: think, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        pr-w: { body: man, figure: priest-mass-idle, mark: latin-priest, hidden: true, recolor: { "#ffff33": "#d4a436", "#ffff00": "#d4a436" }, look: { hair: "#5a5a5a", skin: "#e2b085", chasuble: "#f4f1e8", eyes: "#2a1a10" } }
+        pr-e: { body: man-beard, figure: east-priest-phelonion-idle, mark: east-priest, hidden: true, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, look: { hair: "#4a3020", skin: "#c89060", chasuble: "#f4f1e8", eyes: "#2a1a10" } }
+      props:
+        east-1: { kit: open-church, model: church-byzantine, mark: east }
+        latin-1: { kit: latin-parish, mark: latin }
+    keys-hill:
+      set: keys-hill
+      cast:
+        jesus-k: { body: man-beard, figure: jesus-idle, mark: jesus, halo: add, look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" } }
+        peter-k: { body: man, figure: peter-fisherman-idle, mark: peter, look: { hair: "#5a3a1e", skin: "#c89060", eyes: "#2a1a10" } }
+        andrew-k: { body: man, figure: andrew-fisherman-idle, mark: p2, pose: hands-back, look: { hair: "#5a3a1e", skin: "#c68c5a", eyes: "#2a1a10" } }
+        james-k: { body: man-beard, figure: james-fisherman-idle, mark: p5, look: { hair: "#1a1210", skin: "#b07a4a", eyes: "#2a1a10" } }
+        john-k: { body: man, figure: john-fisherman-idle, mark: p3, look: { hair: "#5a3018", skin: "#d8a878", eyes: "#2a1a10" } }
+        philip-k: { body: man-beard, figure: joseph-idle, mark: p1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", skin: "#b08a5a", eyes: "#2a1a10" } }
+        bart-k: { body: man-beard, figure: joseph-idle, mark: p6, pose: hands-back, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", skin: "#d8b080", eyes: "#2a1a10" } }
+        matthew-k: { body: man-beard, figure: joseph-idle, mark: p4, recolor: { "#b8863b": "#8a6a2a", "#3f6b4a": "#6a3a2a" }, look: { hair: "#33200f", skin: "#c89060", eyes: "#2a1a10" } }
+        thomas-k: { body: man, figure: man-idle, mark: p7, pose: arms-crossed, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james2-k: { body: man-beard, figure: joseph-idle, mark: p8, recolor: { "#b8863b": "#a85a3a", "#3f6b4a": "#e0d0b0" }, look: { hair: "#4a3020", skin: "#c68c5a", eyes: "#2a1a10" } }
+        jude-k: { body: man-beard, figure: joseph-idle, mark: p9, recolor: { "#b8863b": "#4a6a3a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", skin: "#c89060", eyes: "#2a1a10" } }
+        simon-k: { body: man-beard, figure: joseph-idle, mark: p10, pose: hands-back, recolor: { "#b8863b": "#3f5a8a", "#3f6b4a": "#c8b48a" }, look: { hair: "#5a3a1e", skin: "#a8703e", eyes: "#2a1a10" } }
+        judas-k: { body: man, figure: man-idle, mark: p11, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#7a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    rome:
+      set: rome-square
+      cast:
+        pope: { body: man, figure: pope-idle, mark: pope, look: { hair: "#d8d8d8", skin: "#e8c0a0", eyes: "#2a1a10" } }
+        bw1: { body: man, figure: bishop-idle, mark: w1, pose: hands-back, look: { hair: "#4a4038", skin: "#6f4329", eyes: "#2a1a10" } }
+        bw2: { body: man, figure: cardinal-idle, mark: w2, look: { hair: "#141014", skin: "#e8c090", eyes: "#2a1a10" } }
+        bw3: { body: man, figure: bishop-choir-idle, mark: w3, pose: pray-standing, look: { hair: "#8a8a8a", skin: "#e2b085", eyes: "#2a1a10" } }
+        be1: { body: man-beard, figure: east-bishop-idle, mark: e1, look: { hair: "#4a3020", skin: "#e2b085", eyes: "#2a1a10" } }
+        be2: { body: man-beard, figure: east-bishop-idle, mark: e2, pose: hands-back, look: { hair: "#8a8a8a", skin: "#b07a4a", eyes: "#2a1a10" } }
+        be3: { body: man-beard, figure: east-bishop-idle, mark: e3, pose: pray-standing, look: { hair: "#33200f", skin: "#d8a878", eyes: "#2a1a10" } }
+    mass:
+      set: one-faith-latin
+      season: green
+      cast:
+        priest-l: { body: man, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#5a5a5a", skin: "#e2b085", chasuble: "#4f9a48", eyes: "#2a1a10" } }
+        srv-l1: { body: child, figure: server-candle-idle, mark: server-l, bob: true, look: { hair: "#3a2414", skin: "#f0c69a", eyes: "#2a1a10" } }
+        srv-l2: { body: child, figure: server-candle-idle, mark: server-r, bob: true, look: { hair: "#1a1410", skin: "#8a5a3a", eyes: "#2a1a10" } }
+        m1: { body: woman, figure: woman-idle, mark: pew1-a, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#7a2f3a", belt: "#3a2820", shoes: "#2e2420" } }
+        m2: { body: child-girl, figure: child-girl-idle, mark: pew1-c, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#3a78c2", shoes: "#3a2a20" } }
+        m3: { body: child, figure: child-idle, mark: pew1-d, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#f0b632", shoes: "#3a2a20" } }
+        m4: { body: man-beard, figure: man-beard-idle, mark: pew1-f, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#3f6fb0", belt: "#3a2820", shoes: "#2e2420" } }
+        m5: { body: grandmother, figure: grandmother-idle, mark: pew2-a, look: { skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20", eyes: "#2a1a10" } }
+        m6: { body: man, figure: man-idle, mark: pew2-c, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#2f6a5a", belt: "#3a2820", shoes: "#2e2420" } }
+        m7: { body: woman, figure: nun-idle, mark: pew2-d, look: { skin: "#e8c0a0", eyes: "#2a1a10" } }
+        m8: { body: woman, figure: woman-idle, mark: pew2-f, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c0606a", belt: "#3a2820", shoes: "#2e2420" } }
+    liturgy:
+      set: one-faith-east
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-cense, mark: priest-cense, recolor: { "#3399cc": "#4f9a48", "#ffff33": "#d4a436", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", skin: "#c89060", chasuble: "#4f9a48", eyes: "#2a1a10" } }
+        srv-e1: { body: child, figure: server-candle-idle, mark: server-l, bob: true, look: { hair: "#1a1210", skin: "#8a5a3a", eyes: "#2a1a10" } }
+        srv-e2: { body: child, figure: server-candle-idle, mark: server-r, bob: true, look: { hair: "#8a4a24", skin: "#f0c69a", eyes: "#2a1a10" } }
+        n1: { body: man, figure: man-idle, mark: row1-a, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#6a4a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        n2: { body: child-girl, figure: child-girl-idle, mark: row1-b, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8574a", shoes: "#3a2a20" } }
+        n3: { body: woman, figure: woman-idle, mark: row1-c, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#2f5fae", belt: "#3a2820", shoes: "#2e2420" } }
+        n4: { body: man-beard, figure: man-beard-idle, mark: row1-d, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#3a6a5a", belt: "#3a2820", shoes: "#2e2420" } }
+        n5: { body: woman, figure: woman-idle, mark: row2-a, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a7a6a", belt: "#3a2820", shoes: "#2e2420" } }
+        n6: { body: grandfather, figure: grandfather-idle, mark: row2-b, look: { skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20", eyes: "#2a1a10" } }
+        n7: { body: child, figure: child-idle, mark: row2-c, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#f0b632", shoes: "#3a2a20" } }
+        n8: { body: woman, figure: woman-idle, mark: row2-d, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#a83a4a", belt: "#3a2820", shoes: "#2e2420" } }
+    family:
+      set: family
+      cast:
+        dad-m: { body: man-beard, figure: man-beard-idle, mark: dad, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#4f9a48", belt: "#3a2820", shoes: "#2e2420" } }
+        mom-m: { body: woman, figure: woman-idle, mark: mom, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#d8803a", belt: "#3a2820", shoes: "#2e2420" } }
+        boy-m: { body: child, figure: child-idle, mark: kid, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+        sis-m: { body: child-girl, figure: child-girl-idle, mark: sis, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e88aa8", shoes: "#3a2a20" } }
+    share:
+      set: church-green
+      table: true
+      cast:
+        h1: { body: woman, figure: nun-idle, mark: s1, look: { skin: "#b07a4a", eyes: "#2a1a10" } }
+        h2: { body: man-beard, figure: man-beard-idle, mark: s2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c0485a", belt: "#3a2820", shoes: "#2e2420" } }
+        h3: { body: woman, figure: woman-idle, mark: s3, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e0a030", belt: "#3a2820", shoes: "#2e2420" } }
+        h4: { body: man, figure: priest-idle, mark: s4, pose: hands-back, look: { hair: "#1a1210", skin: "#6f4329", eyes: "#2a1a10" } }
+        giver: { body: child, figure: child-idle, mark: give, pose: hold-out, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#3a78c2", shoes: "#3a2a20" } }
+        old: { body: man, figure: old-man-idle, mark: old, look: { skin: "#e2b085", shirt: "#7a6a5a", belt: "#4a2c1a", shoes: "#3a2a20", eyes: "#2a1a10" } }
+        t1: { body: child-girl, figure: child-girl-idle, mark: tell-1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
+        t2: { body: child, figure: child-idle, mark: tell-2, pose: hands-back, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        t3: { body: child-girl, figure: child-girl-idle, mark: tell-3, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#9a6ac0", shoes: "#3a2a20" } }
+        w1: { body: woman, figure: old-woman-idle, mark: help-1, look: { skin: "#8a5a3a", dress: "#4a6a9a", belt: "#3a2a4a", shoes: "#3a2a20", eyes: "#2a1a10" } }
+        w2: { body: child-girl, figure: child-girl-idle, mark: help-2, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e8574a", shoes: "#3a2a20" } }
+        w3: { body: man, figure: man-idle, mark: help-3, pose: arms-crossed, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        w4: { body: woman, figure: woman-idle, mark: help-4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#8a3a6a", belt: "#3a2820", shoes: "#2e2420" } }
+      props:
+        east-2: { kit: open-church, model: church-byzantine, mark: east }
+        latin-2: { kit: latin-parish, mark: latin }
+    heaven:
+      set: heaven
+      cast:
+        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: center, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" } }
+        mary-g: { body: woman, figure: mary-idle, mark: saint-l2, pose: pray, halo: add, poses: { kneel: mary-pray }, look: { hair: "#3a2414", skin: "#d8a878", eyes: "#2a1a10" } }
+        nicholas-g: { body: man-beard, figure: saint-nicholas-idle, mark: saint-l4, pose: pray-standing, halo: add, look: { hair: "#d8d8d8", skin: "#c89060", eyes: "#2a1a10" } }
+        bakhita-g: { body: woman, figure: saint-bakhita-idle, mark: saint-l3, pose: pray-standing, halo: add, look: { hair: "#141014", skin: "#6f4329", eyes: "#2a1a10" } }
+        carlo-g: { body: man, figure: saint-carlo-idle, mark: saint-r2, pose: pray-standing, halo: add, look: { hair: "#2a1c14", skin: "#e2b085", eyes: "#2a1a10" } }
+        olga-g: { body: woman, figure: saint-olga-idle, mark: saint-r3, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
+        kateri-g: { body: woman, figure: saint-kateri-idle, mark: saint-r4, pose: pray-standing, halo: add, look: { hair: "#1a171c", skin: "#c08050", eyes: "#2a1a10" } }
+        ang-l: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", skin: "#f0c69a", eyes: "#2a1a10" } }
+        ang-r: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", skin: "#8a5a3a", eyes: "#2a1a10" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The Church is people
+  - id: lead-1
+    say: >-
+      What is the Church? Is it only a big building? The Church is much more than that! The Catechism says
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave, kid: hands-back }
+      - { at: Is it only, go: green, camera: wide, dad: stand }
+      - { at: Church is much, camera: people, show: [g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, g15, pr-w, pr-e] }
+
+  - id: quote-1
+    say: The Church is the People that God gathers in the whole world.
+    quote: { cite: Catechism 752, highlight: the People that God gathers }
+    cues:
+      - { at: 0, camera: sky, card: quote, g12: wave, g6: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      People! The Church is God's family. We become part of it when we are baptized. Children and grandparents, priests and sisters, from every country, follow Jesus together. We are the Church!
+    cues:
+      - { at: 0, camera: people }
+      - { at: Children and, g7: hands-back, g12: stand, g10: { head: left } }
+      - { at: priests and, pr-e: { head: left }, g3: { head: left }, g2: hands-back }
+      - { at: We are, camera: wide, g14: wave, g11: stand, g2: stand }
+
+  - id: join
+    say: "How do we become part of the Church? By winning a race, by being baptized, or by buying a ticket?"
+    ask:
+      choose:
+        - { text: "By winning a race", say: "By winning a race" }
+        - { text: "By being baptized", say: "by being baptized" }
+        - { text: "By buying a ticket", say: "by buying a ticket" }
+      answer: 2
+      recap: { say: "How do we become part of the Church? By winning a race, by being baptized, or by buying a ticket?", q: "How do we become part of the Church?", cues: [{ at: 0, dad: think, kid: think }, { at: by being, s1: hands-back }] }
+    cues: []
+
+  # 2. Jesus, Peter and the Pope
+  - id: lead-2
+    say: >-
+      By being baptized! And who started the Church? Jesus did! He chose twelve apostles, and he gave one of them, Peter, something special. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: pockets, kid: hands-back }
+      - { at: Jesus did, go: keys-hill, camera: wide }
+      - { at: he gave one, james-k: { head: right }, john-k: { head: left }, thomas-k: { head: left } }
+
+  - id: quote-2
+    say: He gave him the keys of his Church
+    quote: { cite: Catechism 881, highlight: the keys }
+    cues:
+      - { at: 0, camera: gift, card: quote, jesus-k: hold-out, holds: { keys: jesus-k } }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      They are the keys of the kingdom of heaven. Jesus chose Peter to lead the Church. Today, the Pope in Rome follows Peter, and the bishops, East and West, follow the apostles. The Pope is not God, and Jesus is always the head of the Church. The Pope serves God's family.
+    cues:
+      - { at: 0, camera: keys }
+      - { at: Jesus chose, peter-k: hold-out, holds: { keys: peter-k } }
+      - { at: to lead, jesus-k: stand }
+      - { at: Today, go: rome, camera: wide }
+      - { at: and the bishops, be1: hands-back, bw2: { head: left } }
+      - { at: The Pope is not, camera: pope }
+      - { at: The Pope serves, camera: wide, pope: wave, be1: stand }
+
+  - id: gift
+    say: "What did Jesus give to Peter? A new boat, a gold crown, or the keys of the kingdom of heaven?"
+    ask:
+      choose:
+        - { text: "A new boat", say: "A new boat" }
+        - { text: "A gold crown", say: "a gold crown" }
+        - { text: "The keys of the kingdom of heaven", say: "the keys of the kingdom of heaven" }
+      answer: 3
+      recap: { say: "What did Jesus give to Peter? A new boat, a gold crown, or the keys of the kingdom of heaven?", q: "What did Jesus give to Peter?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: the keys, s2: think }] }
+    cues: []
+
+  # 3. One Church, East and West
+  - id: lead-3
+    say: >-
+      The keys! Now, Catholics pray in different ways. Some are Roman Catholics, and some are Eastern Catholics, like Byzantine Catholics. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: { pose: stand, head: ahead }, kid: { pose: pockets, head: ahead } }
+      - { at: "Now, Catholics", dad: point }
+      - { at: Some are, go: green, camera: wide, g12: stand, g14: stand, g11: hands-back }
+
+  - id: quote-3
+    say: The Church of Christ is one, for God is one
+    quote: { cite: Christ – Our Pascha 284, highlight: is one }
+    cues:
+      - { at: 0, camera: sky, card: quote, pr-w: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Roman Catholics pray at Mass. Look at the shining windows! Byzantine Catholics pray at the Divine Liturgy. Look at the golden icons! The songs and the vestments are different. But we have the same faith, the same sacraments, and the same Pope!
+    cues:
+      - { at: 0, go: mass, camera: people }
+      - { at: Byzantine Catholics, go: liturgy, camera: liturgy, light: church.candles }
+      - { at: The songs, go: green, camera: people, pr-w: stand, g9: { head: right }, g8: { head: left } }
+      - { at: But we have, camera: wide, g12: wave, g15: wave, g4: hands-back }
+
+  - id: share-q
+    say: "What do Catholics in the East and the West share? The same faith, the same shoes, or the same birthday?"
+    ask:
+      choose:
+        - { text: "The same faith", say: "The same faith" }
+        - { text: "The same shoes", say: "the same shoes" }
+        - { text: "The same birthday", say: "the same birthday" }
+      answer: 1
+      recap: { say: "What do Catholics in the East and the West share? The same faith, the same shoes, or the same birthday?", q: "What do Catholics in the East and the West share?", cues: [{ at: 0, dad: stand, kid: hands-back }, { at: the same shoes, s1: think }] }
+    cues: []
+
+  # 4. We are the Church
+  - id: lead-4
+    say: >-
+      The same faith! Is the work of the Church only for priests? The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: pockets }
+      - { at: Is the work, dad: think }
+      - { at: only for, dad: hands-back, kid: think }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-4
+    say: All members of the Church share in this mission
+    quote: { cite: Catechism 863, highlight: All members }
+    cues:
+      - { at: 0, go: share, camera: share, card: quote, holds: { loaf: giver } }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      A mission is a big job, and you can help! We are the Church at home, when we pray, and at school, when we are kind. When we share our food, help someone, or tell a friend about Jesus, we are the Church! The saints in heaven are in this family, too, and they pray for us.
+    cues:
+      - { at: 0, camera: table }
+      - { at: We are the Church at home, go: family, camera: wide, dad-m: { head: down }, boy-m: { head: down }, sis-m: { head: down } }
+      - { at: and at school, go: home, camera: wide, show: [s1, s2], dad: hands-back, kid: { pose: wave, head: ahead }, s1: wave, s2: hands-back }
+      - { at: When we share, go: share, camera: table, old: hold-out, holds: { loaf: old } }
+      - { at: or tell a friend, giver: hands-back, t1: point }
+      - { at: The saints, go: heaven, camera: wide, light: heaven.glory }
+
+  - id: help-q
+    say: "What can you do in God's family? Keep Jesus a secret, help others, or do nothing at all?"
+    ask:
+      choose:
+        - { text: "Keep Jesus a secret", say: "Keep Jesus a secret" }
+        - { text: "Help others", say: "help others" }
+        - { text: "Do nothing at all", say: "do nothing at all" }
+      answer: 2
+      recap: { say: "What can you do in God's family? Keep Jesus a secret, help others, or do nothing at all?", q: "What can you do in God's family?", cues: [{ at: 0, dad: hands-back, kid: think }, { at: help others, s2: arms-crossed }] }
+    cues: []
+
+  - id: teach
+    say: >-
+      Now you're the teacher! What is the Church? Which sentence goes on the board?
+      The Church is a big ship. The Church is only for grown-ups. Or, the Church is God's family.
+    ask:
+      choose:
+        - { text: The Church is a big ship., say: The Church is a big ship }
+        - { text: The Church is only for grown-ups., say: The Church is only for grown-ups }
+        - { text: The Church is God's family., say: the Church is God's family }
+      answer: 3
+      write: board
+      hold: 4
+      recap:
+        say: True or false? The Church is only a building.
+        q: "True or false? The Church is only a building."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: only a, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What is the, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, dad: hands-back }
+      - { at: only for, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, dad: pockets, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", dad: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, dad: stand }
+
+  - id: goodbye
+    say: >-
+      Great remembering! When you go to church, look at all the people. They are your family in Jesus. See you next time.
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: stand, s1: stand }
+      - { at: When you go, dad: point, kid: hands-back }
+      - { at: See you, dad: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: plan, label: "Catechism of the Catholic Church (the Church in God's plan)", url: "https://www.vatican.va/archive/ENG0015/__P27.HTM" }
+  - { id: people, label: "Catechism of the Catholic Church (People of God, Body of Christ)", url: "https://www.vatican.va/archive/ENG0015/__P28.HTM" }
+  - { id: one, label: "Catechism of the Catholic Church (one, holy, catholic, and apostolic)", url: "https://www.vatican.va/archive/ENG0015/__P29.HTM" }
+  - { id: pope, label: "Catechism of the Catholic Church (the Pope and the bishops)", url: "https://www.vatican.va/archive/ENG0015/__P2A.HTM" }
+  - { id: saints, label: "Catechism of the Catholic Church (the communion of saints)", url: "https://www.vatican.va/archive/ENG0015/__P2B.HTM" }
+  - { id: rites, label: "Catechism of the Catholic Church (many liturgies, one mystery)", url: "https://www.vatican.va/archive/ENG0015/__P3C.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: The Church is the people God gathers, his family; we enter it by faith and Baptism.
+    in: [lead-1, quote-1, explain-1, join, teach]
+    quotes:
+      - { from: plan, cite: CCC 752, text: "is the People that God gathers in the whole world." }
+      - { from: people, cite: CCC 804, text: "One enters into the People of God by faith and Baptism." }
+      - { from: cop, cite: Christ – Our Pascha 280, text: "Christ fashioned from humankind a family of God" }
+  - says: Jesus started the Church and is its head; he chose the Twelve with Peter first, and gave Peter the keys.
+    in: [lead-2, quote-2, explain-2, gift]
+    quotes:
+      - { from: people, cite: CCC 807, text: "The Church is this Body of which Christ is the head" }
+      - { from: plan, cite: CCC 765, text: "the choice of the Twelve with Peter as their head" }
+      - { from: pope, cite: CCC 881, text: "He gave him the keys of his Church and instituted him shepherd of the whole flock." }
+    note: The keys of the kingdom of heaven are Matthew 16:19, where Jesus promises them near Caesarea Philippi. The scene shows the promise as a gift in Peter's hands.
+  - says: The Pope, the bishop of Rome, follows Peter, and the bishops follow the apostles. He serves the Church's unity; Christ stays its head.
+    in: [explain-2, lead-3]
+    quotes:
+      - { from: pope, cite: CCC 882, text: "The Pope, Bishop of Rome and Peter's successor" }
+      - { from: pope, cite: CCC 938, text: "The Bishops, established by the Holy Spirit, succeed the apostles." }
+      - { from: cop, cite: Christ – Our Pascha 291, text: "its presider is the Pope of Rome, the successor of the apostle Peter" }
+    note: Said for children, "Jesus is always the head of the Church" means the Pope leads in Christ's name, not in place of him. The Catechism also calls him Vicar of Christ, one who serves in Christ's name (CCC 882); it does not make him head in place of Christ.
+  - says: East and West pray in different ways, with equal dignity, and share one faith, the sacraments and the Pope.
+    in: [lead-3, quote-3, explain-3, share-q]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 284, text: "The Church of Christ is one, for God is one" }
+      - { from: rites, cite: CCC 1203, text: "holds all lawfully recognized rites to be of equal right and dignity" }
+      - { from: one, cite: CCC 815, text: "profession of one faith received from the Apostles" }
+      - { from: cop, cite: Christ – Our Pascha 304, text: "visible sign of communion among Churches is the universal Pontiff" }
+  - says: Every member shares the Church's mission, and the saints in heaven are part of the one Church and pray for us.
+    in: [lead-4, quote-4, explain-4, help-q]
+    quotes:
+      - { from: one, cite: CCC 863, text: "All members of the Church share in this mission, though in various ways." }
+      - { from: cop, cite: Christ – Our Pascha 656, text: "It is part of the great family of God, the Universal Church" }
+      - { from: saints, cite: CCC 962, text: "and the blessed in heaven, all together forming one Church" }

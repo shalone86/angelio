@@ -7,6 +7,7 @@ export function backTarget({ course, album, from = "" } = {}) {
   if (course) return { href: `#/course/${course.id}`, label: `← ${course.title}` };
   const all = from.match(/^#\/all\/(courses|lessons|albums|songs)$/);
   if (all) return { href: from, label: `← All ${LISTS[all[1]]}` };
+  if (from === "#/classic") return { href: from, label: "← Classic Videos" };
   if (/^#\/person\/[\w-]+$/.test(from)) return { href: from, label: "← Back" };
   if (album && !/^#\/?$/.test(from)) return { href: "#/all/albums", label: "← All albums" };
   return { href: "#/", label: "← Back" };
