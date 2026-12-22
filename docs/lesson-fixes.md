@@ -71,7 +71,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Kneeling with other arms (forward, up in front, raised, out): use a `<body>-kneel-<pose>` figure, never a standing prayer pose on the floor. A child's arms are a sleeve and a hand (Dec 20).
 - The sign of the cross is a cue (`cross`, or `cross-east` in a Byzantine church), never a wave or a reach standing in for it (Dec 20).
 - People on the ground sit (`sit` on a floor mark, `sit-long`, `sit-cross`); mix the three in a crowd so they are not all alike (Dec 20).
-- Sorrow is shown with `eyes: sad` (and a bowed head or kneeling), never with hands to the face or a hug: those poses were dropped as too blocky (his notes, Dec 20).
+- Sorrow is shown with `eyes: sad` (and a bowed head or kneeling), never with hands to the face or a hug: those poses were dropped as too blocky (his notes, Dec 20). For a real hug (the lost son and his father), both stand close face to face in `hold-out`, heads turned a little to us so both faces show: marks `father-hug` and `son-hug` (his idea, Dec 22).
 - Angels always look the same: a little see-through, softly glowing, a glowing halo, hands joined in prayer (`angel-halo-pray`). The engine does the look for any angel figure; never cast a plain angel or one in his default colors (his notes, Dec 20).
 - A zoom needs a reason: change the shot only when something changes or needs to be looked at. Otherwise the camera stays (his note, Dec 20).
 - A zoom on a window shows something out there (an angel on the `window-out` mark), never a plain window (Dec 20).
@@ -172,3 +172,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - At Mass, the chalice and the paten with the host are on the altar in front of the priest: `gifts: true` on `latin-church`, `mass-today` or `one-faith-latin` (they leave the side table), shot `gifts` for a close look (his note, Dec 22).
 - Voice endings: words like "another" and "together" that go silent in 40 ms sound cut off. `three/clip_check.py` now measures the fade; under 60 ms gets another take (his notes, Dec 22).
 - A thing that spins or rolls turns with how far it has moved, never with the lesson's clock times a fade: that unwinds minutes of turning in half a second (the ball, his note, Dec 22). Set a scene's things at rest one section before it opens.
+- Someone walking on a hill goes up and down with it: a set with raised ground gives `ground: (x, z) => height`, or his legs sink in (the lost son, Dec 22).
+- An animal in a room is never still: a cat lies down, swishes its tail, looks about and stretches (`restingCat` in kits/doing-good.js) (Dec 22).
+- A thing the teacher talks about stands in front of him, clear of the captions, and low enough that his face shows even when it grows (the sunflower: `short: true`) (Dec 22).

@@ -5,14 +5,14 @@
 //                          Shots: wide, give. Held: soup, coat.
 //   SETS["living-room"]    a family's living room by day: a sofa, a lamp, a window on the garden, a small table with a vase.
 //                          Marks: sofa-l, sofa-r (sitting), by-vase, mom, near-mom, door-in. Shots: wide, vase, sofa, talk.
-//                          Part vase.fall: the vase falls and breaks. `vase: broken`: it lies broken; part vase.clean: the pieces are gone. `cat: true`: a cat sits on
-//                          the rug. Held: bouquet.
+//                          Part vase.fall: the vase falls and breaks. `vase: broken`: it lies broken; part vase.clean: the pieces are gone. `cat: true`: a cat lies
+//                          on the rug, swishes its tail and stretches. Held: bouquet.
 //   SETS["fathers-house"]  the house of the father in the story of the lost son (Luke 15:11-32): stone, a stair to the flat roof, a
 //                          grapevine over the door, olive trees, and a road over the hills. Marks: father, father-meet, far,
-//                          son-meet. Shots: wide, road, meet.
+//                          son-meet, father-hug, son-hug (both in `hold-out`: a hug). Shots: wide, road, meet.
 //   SETS["sick-visit"]     the bedroom of `sick-day`. More marks: visit, visit-2. Shot: visit. Held: flowers.
 //   PROPS["flower-bouquet"], PROPS["warm-coat"] (folded), PROPS["flower-vase"], PROPS["soup-pot"]: each with a .vox.
-//   PROPS["growing-plant"] a sunflower in a clay pot. Parts: sprout, tall, bloom.   `full: true`: in bloom from the start.
+//   PROPS["growing-plant"] a sunflower in a clay pot. Parts: sprout, tall, bloom.   `full: true`: in bloom from the start. `short: true`: a low one, to stand in front of someone.
 (function (root) {
   "use strict";
   const { SETS, PROPS, Vox, furnish, animal } = root.LessonCore;
@@ -64,7 +64,7 @@
   };
   const loafVox = () => { const v = new Vox(); for (let x = -7; x <= 7; x++) for (let z = -3; z <= 3; z++) for (let y = 0; y <= 4; y++) if ((x / 7.6) ** 2 + (z / 3.7) ** 2 + (y / 5.2) ** 2 <= 1) v.set(x, y, z, y >= 3 && (x + 21) % 4 === 0 ? "#f0d49a" : mix("#c8843e", 0.07)(x, y, z)); return v; };
   // the plant, in four ages: 0 the pot with earth, 1 a sprout, 2 a tall stem with leaves, 3 the sunflower
-  const plantVox = (age) => {
+  const plantVox = (age, low = 0) => {                                          // low: rows taken off the stem
     const v = new Vox();
     if (age === 0) {
       for (let y = 0; y <= 13; y++) { const r = y > 10 ? 9 : 5.5 + y * 0.24; for (let x = -9; x <= 9; x++) for (let z = -9; z <= 9; z++) { const d = Math.hypot(x, z); if (d <= r + 0.2 && (d > r - 1.5 || y === 0)) v.set(x, y, z, y === 11 ? "#a5542e" : y === 5 && (x + z) & 1 ? "#f0d8b0" : mix("#c2683c", 0.06)(x, y, z)); else if (d < r && (y === 11 || y === 10)) v.set(x, y, z, pick(["#5a4030", "#4e3626", "#684a36"], x, y, z)); } }
@@ -72,20 +72,20 @@
     }
     const leaf = (x0, y0, s, n, w = 2) => { for (let k = 0; k < n; k++) for (let a = -w; a <= w; a++) if (Math.abs(a) <= Math.min(k, n - 1 - k, w)) v.set(x0 + s * (k + 1), y0 + Math.round(Math.sin(k / n * 2.6) * 2.4), a, a === 0 ? "#6aa858" : pick(LEAF, k, y0, a)); };
     if (age === 1) { for (let y = 11; y <= 17; y++) v.set(0, y, 0, "#6cb04e"); leaf(0, 17, 1, 5, 1); leaf(0, 17, -1, 5, 1); return v; }
-    const top = age === 2 ? 38 : 46;
+    const top = (age === 2 ? 38 : 46) - low;
     for (let y = 11; y <= top; y++) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) v.set(a, y, b, pick(["#5a9a48", "#4f8c40", "#66a654"], a, y >> 1, b));
-    leaf(1, 18, 1, 10, 3); leaf(0, 22, -1, 10, 3); leaf(1, 28, 1, 8, 2); if (age > 2) leaf(0, 33, -1, 8, 2);
-    if (age === 2) { for (let x = -3; x <= 4; x++) for (let y = 38; y <= 45; y++) for (let z = -3; z <= 4; z++) if (Math.hypot(x - 0.5, (y - 41) * 0.8, z - 0.5) <= 3.4) v.set(x, y, z, y > 42 && hash(x, y, z) > 0.4 ? "#f0c03a" : pick(LEAF, x, y, z)); return v; }
+    if (low) { leaf(1, 14, 1, 9, 2); leaf(0, 16, -1, 9, 2); } else { leaf(1, 18, 1, 10, 3); leaf(0, 22, -1, 10, 3); leaf(1, 28, 1, 8, 2); if (age > 2) leaf(0, 33, -1, 8, 2); }
+    if (age === 2) { for (let x = -3; x <= 4; x++) for (let y = 38; y <= 45; y++) for (let z = -3; z <= 4; z++) if (Math.hypot(x - 0.5, (y - 41) * 0.8, z - 0.5) <= 3.4) v.set(x, y - low, z, y > 42 && hash(x, y, z) > 0.4 ? "#f0c03a" : pick(LEAF, x, y, z)); return v; }
     for (let x = -13; x <= 14; x++) for (let y = 34; y <= 61; y++) {           // the flower's face looks at us
       const dx = x - 0.5, dy = y - 47.5, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx), petal = 9.2 + 3.6 * Math.abs(Math.cos(a * 6));
-      if (d <= 6.2) { for (let z = 2; z <= (d < 4.6 ? 5 : 4); z++) v.set(x, y, z, d > 5 ? "#7a4a22" : (x + y) & 1 ? "#5a3418" : "#6b4020"); }
-      else if (d <= petal) { v.set(x, y, 3, d > petal - 1.6 ? "#f8d24a" : pick(["#f0b428", "#f4bc34", "#eaa820"], Math.floor(a * 4), Math.round(d), 1)); if (d < 8.4) v.set(x, y, 2, "#d8981c"); }
+      if (d <= 6.2) { for (let z = 2; z <= (d < 4.6 ? 5 : 4); z++) v.set(x, y - low, z, d > 5 ? "#7a4a22" : (x + y) & 1 ? "#5a3418" : "#6b4020"); }
+      else if (d <= petal) { v.set(x, y - low, 3, d > petal - 1.6 ? "#f8d24a" : pick(["#f0b428", "#f4bc34", "#eaa820"], Math.floor(a * 4), Math.round(d), 1)); if (d < 8.4) v.set(x, y - low, 2, "#d8981c"); }
     }
     return v;
   };
   Object.assign(PROPS, { "flower-bouquet": asProp(bouquetVox, 0.0145), "warm-coat": asProp(coatVox, 0.0165), "flower-vase": asProp(vaseVox, 0.016), "soup-pot": asProp(potVox, 0.018) });
   PROPS["growing-plant"] = function (THREE, { spec } = {}) {
-    const group = new THREE.Group(), S = spec?.size ?? 0.021, ages = [0, 1, 2, 3].map((a) => { const m = plantVox(a).mesh(THREE, S), g = new THREE.Group(); g.position.y = a ? 11 * S : 0; m.position.y = -g.position.y; g.add(m); group.add(g); return g; });
+    const group = new THREE.Group(), S = spec?.size ?? 0.021, ages = [0, 1, 2, 3].map((a) => { const m = plantVox(a, spec?.short ? 19 : 0).mesh(THREE, S), g = new THREE.Group(); g.position.y = a ? 11 * S : 0; m.position.y = -g.position.y; g.add(m); group.add(g); return g; });
     const K = { sprout: 0, tall: 0, bloom: 0 }, full = !!spec?.full;
     const show = () => { const k = [1, K.sprout * (1 - K.tall), K.tall * (1 - K.bloom), K.bloom]; ages.forEach((g, i) => { if (!i) return; const on = full ? (i === 3 ? 1 : 0) : k[i]; g.visible = on > 0.01; g.scale.setScalar(0.35 + 0.65 * on); }); };
     show();
@@ -151,6 +151,24 @@
       } };
   };
 
+  // ───────── a cat at rest: it lies on the rug, breathes, looks about and swishes its tail, and now and then gets up on its
+  // back legs for a long stretch (his note, Dec 22). It is his cat (`animal`), its head put on a pivot. Returns { group, tick } ─────────
+  const REST = 11, STRETCH = 3.4;                                          // seconds from stretch to stretch, and how long one takes
+  function restingCat(THREE, id = "cat-a") {
+    const cat = animal(THREE, id), { body, parts: P } = cat, U = body.scale.x, head = new THREE.Group(); head.position.set(0, 3, 1.2);
+    for (const m of body.children.filter((c) => c.isMesh && c.position.z > 1.4 && c.position.y > 2.6)) { m.position.sub(head.position); head.add(m); }
+    body.add(head); P.tail.rotation.order = "YXZ"; head.rotation.order = "YXZ";
+    const wave = (t, a, b) => smooth((t - a) / 0.7) * (1 - smooth((t - b) / 0.7));
+    return { group: cat.group, tick(idle) {
+      const c = idle % REST, k = wave(c, REST - STRETCH, REST - 0.8), look = wave(c, 1.2, 3.4) - wave(c, 4.4, 6.4), pitch = 0.34 * k;
+      body.rotation.x = pitch; body.position.y = (-1.1 + 1.02 * k + Math.sin(idle * 2.1) * 0.035 * (1 - k)) * U;
+      for (const i of [1, 3]) P["leg" + i].rotation.x = -Math.PI / 2 - pitch + 0.06;            // the front paws lie out before it
+      for (const i of [0, 2]) { P["leg" + i].rotation.x = -(Math.PI / 2 - 0.06) * (1 - k) - pitch * k; P["leg" + i].position.x = (i ? 1 : -1) * (0.86 - 0.18 * k); }
+      head.rotation.set(-0.5 * k + Math.sin(idle * 1.05) * 0.03, look * 0.5, 0);
+      P.tail.rotation.set(-1.92 + 1.5 * k, Math.sin(idle * 1.9) * 0.55 + Math.sin(idle * 0.7) * 0.2, 0);
+    } };
+  }
+
   // ───────── a living room by day ─────────
   SETS["living-room"] = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#a8d4f4");
@@ -181,7 +199,7 @@
     // the vase: on its table, then falling, then in pieces on the floor
     const vase = new THREE.Group(), vm = vaseVox().mesh(THREE, 0.016); vm.position.y = -0.1; vase.add(vm); scene.add(vase); const bits = shardsVox().mesh(THREE, 0.018); const BX = vx - 0.14, BZ = vz + 0.86; bits.position.set(BX, 0.026, BZ); bits.rotation.y = 0.3; scene.add(bits);
     let fall = opts.vase === "broken" ? 1 : 0, clean = 0;
-    let cat = null; if (opts.cat) { cat = animal(THREE, "cat-a", {}); cat.group.position.set(-0.72, 0.02, -0.72); cat.group.rotation.y = 0.6; scene.add(cat.group); }
+    let cat = null; if (opts.cat) { cat = restingCat(THREE); cat.group.position.set(-0.72, 0.02, -0.72); cat.group.rotation.y = 0.6; scene.add(cat.group); }
     const held = { bouquet: heldVox(THREE, scene, bouquetVox(), 0.0145) }; held.bouquet.userData.grip = [0.02, -0.12, 0.075]; held.bouquet.userData.arc = [0.12, 0.1];
     const SEAT = 0.35;
     return { held,
@@ -193,7 +211,7 @@
         putBack(held);
         const e = fall, x = vx + (BX - vx) * e, z = vz + (BZ - vz) * e; vase.visible = e < 0.97; vase.position.set(x, 0.1 + VY + 0.026 - (VY - 0.06) * e * e, z); vase.rotation.set(0.9 * e, 0, 1.5 * e);
         bits.visible = e >= 0.97 && clean < 0.98; bits.scale.setScalar(Math.max(0.02, 1 - clean));
-        if (cat) { cat.body.position.y = Math.floor(idle / 0.6) % 2 ? 0.012 : 0; if (cat.parts.tail) cat.parts.tail.rotation.y = Math.sin(idle * 1.6) * 0.35; }
+        if (cat) cat.tick(idle);
       } };
   };
 
@@ -240,11 +258,12 @@
     const sky = fineLayer(0.4); for (const [x, y, z, s] of [[-8, 13, -34, 1.2], [9, 14.5, -35, 1.3], [22, 12, -30, 1.1]]) for (const [a, b, r] of [[0, 0, 1.3], [1.5, -0.1, 1], [-1.5, -0.15, 0.9], [0.5, 0.5, 0.9]]) sky.ball(x + a * s, y + b * s, z, r * s * 1.2, r * s * 0.55, r * s * 0.7, "#ffffff");
     const land = far.mesh(THREE, { cast: false }); land.position.y = -0.06; scene.add(aside(A.mesh(THREE)), B.mesh(THREE), land, sky.mesh(THREE, { cast: false, recv: false, mat: { fog: false, emissive: new THREE.Color("#8a94a0") } }));
     scene.add(new THREE.HemisphereLight("#f6f8ff", "#b8a878", 0.72)); sun(THREE, scene, "#fff0cc", 0.62, [4, 9, 6], [-0.6, 0, -1.6], 9);
-    const fz = -7.6, at = (x, z) => high(x, z) * V;
+    const fz = -7.6, top = (x, z) => { let m = 0; for (const a of [-0.3, 0, 0.3]) for (const b of [-0.3, -0.15, 0, 0.15, 0.3]) m = Math.max(m, high(x + a, z + b)); return m * V; },
+      at = (x, z) => [-0.15, -0.075, 0, 0.075, 0.15].reduce((n, d) => n + top(x, z + d), 0) / 5;       // where feet stand: on the step, eased
     return {
-      marks: { father: { pos: [DX + 0.15, 0, F + 0.7], face: 0.9 }, "father-meet": { pos: [-0.52, 0, -1.1], face: 0.72 }, far: { pos: [road(fz), at(road(fz), fz), fz], face: -0.4 }, near: mk(road(-4.4), -4.4, 0.6, -1.1), "son-meet": { pos: [0.52, 0, -1.1], face: -0.72 }, servant: mk(-3.75, F + 0.75, 0.4, -1.1) },
+      marks: { father: { pos: [DX + 0.15, 0, F + 0.7], face: 0.9 }, "father-meet": { pos: [-0.52, 0, -1.1], face: 0.72 }, far: { pos: [road(fz), at(road(fz), fz), fz], face: -0.4 }, near: mk(road(-4.4), -4.4, 0.6, -1.1), "son-meet": { pos: [0.52, 0, -1.1], face: -0.72 }, "father-hug": { pos: [-0.375, 0, -1.1], face: 1.35 }, "son-hug": { pos: [0.375, 0, -1.1], face: -1.35 }, servant: mk(-3.75, F + 0.75, 0.4, -1.1) },
       shots: { wide: { pos: [0.1, 1.9, 4.9], look: [-0.9, 1.3, -2.4] }, road: { pos: [-0.5, 1.7, 1.2], look: [0.95, 0.8, -4.6] }, meet: { pos: [0.1, 1.35, 2.5], look: [0.05, 0.78, -1.15] } },
-      solids: [[(X0 + X1) / 2, F - D / 2, X1 - X0, D, H]], solidNames: ["the father's house"],
+      solids: [[(X0 + X1) / 2, F - D / 2, X1 - X0, D, H]], solidNames: ["the father's house"], ground: at,
       tick() {} };
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -298,7 +298,7 @@
         host: { pos: [H[0], 0, H[1]], face: -0.05 }, "host-aside": { pos: [0.1, 0, 0.75], face: 0.1 },
         "board-side": { pos: [-0.5, 0, 1.6], face: -1.8 },
         kid: { pos: [1.45, 0, 1.9], face: -1.1 },
-        "class-a": { pos: [1.55, 0, 3.45], face: -2.2 }, "class-b": { pos: [0.6, 0, 3.8], face: -2.6 }, plant: { pos: [0.92, 0, 0.58], face: 0 },
+        "class-a": { pos: [1.55, 0, 3.45], face: -2.2 }, "class-b": { pos: [0.6, 0, 3.8], face: -2.6 }, plant: { pos: [0.92, 0, 0.58], face: 0 }, "plant-front": { pos: [0.16, 0, 1.9], face: 0 }, "round-pot-a": { pos: [0.8, 0, 2.76], face: -1.6 }, "round-pot-b": { pos: [-0.5, 0, 2.62], face: 3.14 },
       },
       shots: {
         wide: { pos: [1.05, 1.95, 6.4], look: [-0.15, 1.05, 1.0] },

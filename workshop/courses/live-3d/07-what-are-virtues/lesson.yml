@@ -36,7 +36,7 @@ stage:
     s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3a9a9a", shoes: "#3a2a20" } }
     s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a8ad0", shoes: "#3a2a20" } }
   props:
-    plant: { kit: growing-plant, mark: plant, size: 0.0185 }
+    plant: { kit: growing-plant, mark: plant-front, size: 0.0148, short: true }
     board: { kit: chalkboard, mark: board, title: "Virtues" }
   away:
     ball:
@@ -256,7 +256,9 @@ sections:
       then: { kid: reach, s1: wave }
     cues:
       - { at: 0, go: home, camera: class, show: [s1, s2], monk: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
-      - { at: What is a virtue, kid: { walk: board-side } }
+      - { at: What is a virtue, kid: { walk: round-pot-a, speed: 1.4 } }
+      - { at: 5.85, kid: { walk: round-pot-b, speed: 1.4 } }
+      - { at: Which sentence, kid: { walk: board-side } }
       - { at: Which sentence, camera: board, kid: { head: up }, monk: hands-back }
       - { at: virtues are, s1: think }
 
@@ -270,7 +272,9 @@ sections:
     say: Let's remember! Five quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, monk: stand }
+      - { at: 0, camera: wide, kid: { walk: round-pot-b, speed: 1.4 }, monk: stand }
+      - { at: 0.75, kid: { walk: round-pot-a, speed: 1.4 } }
+      - { at: 1.7, kid: { walk: kid, pose: hands-back } }
 
   - id: goodbye
     say: Great remembering! Today, pick one virtue and practice it. See you next time.

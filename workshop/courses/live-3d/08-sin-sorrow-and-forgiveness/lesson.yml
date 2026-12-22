@@ -137,9 +137,8 @@ sections:
       - { at: A son took, son: { walk: far, speed: 1.25 }, father: { pose: stand, head: left } }
       - { at: So he went, camera: road, son: { walk: near, speed: 1.5 } }
       - { at: His father, father: { pose: stand, head: left } }
-      - { at: and ran, camera: wide, father: { walk: father-meet, speed: 2.0 }, son: { walk: son-meet, speed: 1.6 } }
-      - { at: My son was, camera: meet, father: reach, son: hands-back }
-      - { at: God is like, father: stand, son: stand }
+      - { at: and ran, camera: wide, father: { walk: father-hug, speed: 2.0 }, son: { walk: son-hug, speed: 1.6 } }
+      - { at: My son was, camera: meet, father: { pose: hold-out, head: right }, son: { pose: hold-out, head: left } }
 
   - id: father
     say: "What did the father do when his son came home? he locked the door, he ran to meet him, or he hid in the house?"
