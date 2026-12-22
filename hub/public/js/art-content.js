@@ -856,6 +856,13 @@ export const CHECKLISTS = [
       { slug: "lesson-kings-sweets", label: "Sweets from the kings' parade", size: [21, 8], download: "lesson3d:lesson-kings-sweets", note: "How We Celebrate Three Kings Day: six wrapped sweets; the kings throw them to the children in the parade." },
       { slug: "lesson-straw-hat", label: "Straw hat", size: [27, 9], download: "lesson3d:lesson-straw-hat", note: "Ways to Pray: the farmer's hat, resting on the pew while he prays before the tabernacle." },
       { slug: "lesson-prayer-candles", label: "Candles in sand", size: [23, 17], download: "lesson3d:lesson-prayer-candles", note: "Ways to Pray: thin candles in a brass tray of sand, in front of the icons at home. They are in the lesson's picture too." },
+      { slug: "lesson-adobe-house", label: "Adobe house", size: [72, 43], download: "lesson3d:lesson-adobe-house", note: "The Our Father: a sun-dried clay house with a blue door and climbing pink flowers, one of four homes on the hill where people from all over the world pray together." },
+      { slug: "lesson-thatched-cottage", label: "Thatched cottage", size: [81, 64], download: "lesson3d:lesson-thatched-cottage", note: "The Our Father: a white cottage with a straw roof and sunflowers, one of four homes on the hill." },
+      { slug: "lesson-round-hut", label: "Round house", size: [72, 68], download: "lesson3d:lesson-round-hut", note: "The Our Father: a round clay house with a cone roof of straw and clay jars by the door, one of four homes on the hill." },
+      { slug: "lesson-tiled-hanok", label: "Hanok", size: [99, 64], download: "lesson3d:lesson-tiled-hanok", note: "The Our Father: a Korean house with a curved roof of gray tiles and paper windows, one of four homes on the hill." },
+      { slug: "lesson-braided-loaf", label: "Braided loaf", size: [71, 12], download: "lesson3d:lesson-braided-loaf", note: "The Our Father: the big loaf of daily bread, in one of the lesson's two pictures." },
+      { slug: "lesson-bread-table", label: "Table with bread", size: [95, 39], download: "lesson3d:lesson-bread-table", note: "The Our Father: the loaf on a small table with a red stitched cloth, in one of the lesson's two pictures." },
+      { slug: "lesson-flower-knoll", label: "Little hill with flowers", size: [65, 14], download: "lesson3d:lesson-flower-knoll", note: "The Our Father: the round green hill Jesus stands on, in one of the lesson's two pictures." },
     ],
   },
   {
