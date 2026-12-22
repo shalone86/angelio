@@ -480,13 +480,13 @@
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
       scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
-      cast[name] = { ...fig, spec: c, home: c.mark, marks: set.marks, solids: set.solids };
+      cast[name] = { ...fig, spec: c, home: c.mark, marks: set.marks, solids: set.solids, ground: set.ground };
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
       const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
-      cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids };
+      cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground };
     }
 
     // the parts a cue can turn on: "wreath.candle1", "window.dawn"
@@ -536,6 +536,7 @@
             walk = { phase: (t - c.t) * 6.5 };
             if (way.length === 1) { face = heading; pos = [lerp(from[0], to.pos[0], k), 0, lerp(from[2], to.pos[2], k)]; }
             else { const w = walkAlong(from, way, k); face = w.heading; pos = w.pos; }
+            if (a.ground) pos = [pos[0], a.ground(pos[0], pos[2]), pos[2]];   // up and down a hill, never into it (his note, Dec 22)
           }
           else { pos = to.pos.slice(); face = to.face ?? heading; }
         }

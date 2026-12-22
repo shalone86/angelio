@@ -1,0 +1,318 @@
+# "How We Live" lesson 7, a 3D click-along (Dec 2026). A sunflower beside Brother grows from point to point,
+# as a virtue does. It cuts away to the schoolyard, a family supper, a baptism and a family at prayer.
+# Home base is a monastery garden and the host is a monk (his picks, Dec 21, 2026). No intro or outro. Computer voice.
+title: "What Are Virtues?"
+slug: what-are-virtues
+status: reviewed
+course: live-3d
+number: 7
+excerpt: >-
+  A virtue is a good habit. Prudence, justice, fortitude and temperance, the gifts of faith, hope and love, and how they grow. For kids.
+watch_id: what-are-virtues
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, christmas, after-christmas, life-of-jesus, ascension, pentecost, risen, the-church, how-we-live, mercy, mary, heaven-home, doing-good]
+kicker: How We Live · Lesson 7
+voice:
+  speaker: "qwen:live"
+  speed: 0.9
+music:
+  song: all-creatures-blues
+  volume: 0.08
+thumb:
+  bg: ["#14503a", "#3f9a5e", "#ffe2a0"]
+  lead: "Good Habits"
+  title: "What Are Virtues?"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.3
+  hero:
+    - { kit: growing-plant, full: true, scale: 1.3, pos: [0.05, 0, 0.1] }
+    - { figure: child-girl-idle, size: 1.25, pos: [-0.98, 0, 0.15], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e8574a", shoes: "#3a2a20" } }
+    - { figure: child-idle, size: 1.25, pos: [1.05, 0, 0.15], face: -0.35, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3a78c2", shoes: "#3a2a20" } }
+stage:
+  set: cloister-class
+  cast:
+    monk: { body: man, figure: monk-brown-idle, mark: host, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    # the class is a mix of children (his note, Dec 21)
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e8574a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3a9a9a", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a8ad0", shoes: "#3a2a20" } }
+  props:
+    plant: { kit: growing-plant, mark: plant-front, size: 0.0148, short: true }
+    board: { kit: chalkboard, mark: board, title: "Virtues" }
+  away:
+    ball:
+      set: schoolyard
+      talk: true
+      cast:
+        pam: { body: child-girl, figure: child-girl-idle, mark: talk-l, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
+        sam: { body: child, figure: child-idle, mark: talk-r, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    fair:
+      set: schoolyard
+      truck: true
+      cast:
+        ben: { body: child, figure: child-idle, mark: talk-l, pose: hold-wide, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+        zoe: { body: child-girl, figure: child-girl-idle, mark: talk-r, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#5a8ad0", shoes: "#3a2a20" } }
+        pal: { body: child-girl, figure: child-girl-idle, mark: far-r, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" } }
+    brave:
+      set: schoolyard
+      cast:
+        new: { body: child-girl, figure: child-girl-idle, mark: alone, recolor: { "#3399cc": skin }, look: { hair: "#d8a850", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#b06ac0", shoes: "#3a2a20" } }
+        max: { body: child, figure: child-idle, mark: join, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8574a", shoes: "#3a2a20" } }
+    dinner:
+      set: family
+      food: [supper-pizza, supper-roast-chicken, supper-corn, supper-fruit-bowl, supper-braided-bread, supper-strawberry-cake]
+      table: 2.4
+      cast:
+        dad-h: { body: man-beard, figure: man-beard-idle, mark: dad-seat, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a4a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        mom-h: { body: woman, figure: woman-idle, mark: mom-seat, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#2f7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        k1: { body: child, figure: child-idle, mark: back-1, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#c89060", shirt: "#f0b632", shoes: "#3a2a20" } }
+        k2: { body: child-girl, figure: child-girl-idle, mark: back-4, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#e88aa8", shoes: "#3a2a20" } }
+        gpa-h: { body: man, figure: old-man-idle, mark: end-l, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#b8b8b8", eyes: "#2a1a10", skin: "#a8703e", shirt: "#4f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        k3: { body: child-girl, figure: child-girl-idle, mark: end-r, pose: sit, size: 0.88, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a48", shoes: "#3a2a20" } }
+        k4: { body: child, figure: child-idle, mark: front-1, pose: sit, size: 0.88, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#a8703e", shirt: "#3a78c2", shoes: "#3a2a20" } }
+    font:
+      set: chrismation-church
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-oil, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        god-e: { body: woman, figure: woman-veil-idle, pose: hold-out, mark: holder, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878", dress: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        mom-e: { body: woman, figure: woman-idle, mark: kin-r, pose: pray-standing, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-e: { body: man, figure: man-idle, mark: kin-l, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#4a7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gma-e: { body: grandmother, figure: grandmother-idle, mark: kin-2l, look: { eyes: "#2a1a10", skin: "#e0b890", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+    praying:
+      set: family-remembers
+      cast:
+        ma: { body: woman, figure: woman-idle, mark: back-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#c0702a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        pa: { body: man-beard, figure: man-beard-idle, mark: back-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        bo: { body: child-girl, figure: child-girl-idle, mark: front-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e8574a", shoes: "#3a2a20" } }
+        sis: { body: child, figure: child-idle, mark: front-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#4f9a48", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. What a virtue is
+  - id: lead-1
+    say: Hello, friends! I planted a seed in this pot. Every day, I give it water, and every day, it grows a little. Good habits grow like that, too! A good habit is called a virtue. Here is how the Catechism explains it.
+    cues:
+      - { at: 0, camera: host, card: none, monk: wave, kid: hands-back }
+      - { at: I planted, camera: wide, monk: point, kid: { head: left } }
+      - { at: it grows, light: plant.sprout, monk: hands-back }
+      - { at: A good habit, camera: host, monk: stand, kid: stand }
+
+  - id: quote-1
+    say: A virtue is an habitual and firm disposition to do the good.
+    quote: { cite: Catechism 1803, highlight: "do the good" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      That means you do good things again and again, until it becomes a strong habit. It is like learning to catch a ball. At first,
+      it is hard. But you practice every day, and it gets easier!
+    cues:
+      - { at: 0, camera: wide, monk: hands-back, kid: hands-back }
+      - { at: It is like, go: ball, camera: talk }
+      - { at: But you, pam: { head: ahead } }
+
+  - id: what
+    say: "What is a virtue? a kind of flower, a good habit, or a magic trick?"
+    ask:
+      choose:
+        - { text: "A kind of flower", say: "a kind of flower" }
+        - { text: "A good habit", say: "a good habit" }
+        - { text: "A magic trick", say: "a magic trick" }
+      answer: 2
+      recap: { say: "What is a virtue? a kind of flower, a good habit, or a magic trick?", q: "What is a virtue?", cues: [{ at: 0, monk: think, kid: think }, { at: a good, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, monk: stand, kid: think }]
+  # 2. The four cardinal virtues
+  - id: lead-2
+    say: Yes, a virtue is a good habit! Four virtues are very important, because all the others are built around them. They have big names!
+    cues:
+      - { at: 0, go: home, camera: wide, monk: stand, kid: stand }
+      - { at: Four virtues, camera: host, monk: point }
+
+  - id: quote-2
+    say: prudence, justice, fortitude, and temperance
+    quote: { cite: Catechism 1805, highlight: "prudence" }
+    cues:
+      - { at: 0, card: quote, monk: stand }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Prudence means you stop and think about what is right. Justice means you are fair. Ben had a turn with the truck, and now it is
+      Zoe's turn. Fortitude means you are brave, and you do what is right, even when it is hard. And temperance means you
+      know when to stop. One piece of cake is enough!
+    cues:
+      - { at: 0, camera: wide, monk: think, kid: think }
+      - { at: Justice means, go: fair, camera: talk, holds: { truck: ben }, monk: stand, kid: stand }
+      - { at: and now, zoe: { pose: hold-wide }, holds: { truck: zoe } }
+      - { at: Fortitude means, go: brave, camera: alone, new: { eyes: sad }, max: { walk: friend, speed: 1.1 } }
+      - { at: even when, max: hands-back, new: { eyes: normal } }
+      - { at: And temperance, go: dinner, camera: wide }
+      - { at: One piece, camera: feast }
+
+  - id: fair
+    say: "What does justice mean? being the fastest, getting the most, or being fair?"
+    ask:
+      choose:
+        - { text: "Being the fastest", say: "being the fastest" }
+        - { text: "Getting the most", say: "getting the most" }
+        - { text: "Being fair", say: "being fair" }
+      answer: 3
+      recap: { say: "What does justice mean? being the fastest, getting the most, or being fair?", q: "What does justice mean?", cues: [{ at: 0, monk: stand, kid: hands-back }, { at: being fair, s2: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, monk: hands-back, kid: stand }]
+  # 3. Faith, hope and love
+  - id: lead-3
+    say: Being fair! And look, my plant is getting taller. Now, there are three more virtues, and they are the greatest of all. Saint Paul wrote
+    cues:
+      - { at: 0, go: home, camera: wide, monk: hands-back, kid: stand }
+      - { at: And look, light: plant.tall, monk: point }
+      - { at: Now, camera: host, monk: stand }
+
+  - id: quote-3
+    say: So faith, hope, charity abide, these three. But the greatest of these is charity.
+    quote: { cite: Catechism 1826, highlight: "faith, hope, charity" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Charity is another word for love. God puts these three in our souls when we are baptized. They are his gifts! With faith, we believe
+      in God. With hope, we trust him to bring us to heaven. And with love, we love God most of all, and we love other people, too.
+    cues:
+      - { at: God puts, go: font, camera: oil, holds: { baby: god-e }, god-e: hold-out }
+      - { at: baptized, light: gift.light, priest-e: bless }
+      - { at: With faith, go: home, camera: wide, monk: point, kid: hands-back }
+      - { at: With hope, monk: hands-back, kid: { head: up } }
+      - { at: And with love, camera: host, monk: stand, kid: hands-back }
+
+  - id: gift
+    say: "Who gives us faith, hope, and love? God, a store, or a computer?"
+    ask:
+      choose:
+        - { text: "God", say: "God" }
+        - { text: "A store", say: "a store" }
+        - { text: "A computer", say: "a computer" }
+      answer: 1
+      recap: { say: "Who gives us faith, hope, and love? God, a store, or a computer?", q: "Who gives us faith, hope, and love?", cues: [{ at: 0, monk: think, kid: think }, { at: a store, s1: arms-crossed }] }
+    cues: [{ at: 0, go: home, camera: wide, monk: point, kid: hands-back }]
+  # 4. How they grow
+  - id: lead-4
+    say: God does! So how can our virtues grow? We need God's help. His help is called grace. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, monk: hands-back, kid: stand }
+      - { at: We need, camera: host, monk: point }
+      - { at: The Catechism, monk: stand }
+
+  - id: quote-4
+    say: Everyone should always ask for this grace of light and strength
+    quote: { cite: Catechism 1811, highlight: "always ask" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      So every day, we pray, and we ask God to help us. We go to church. And then we practice, again and again. And now, look at
+      my plant! It has a beautiful flower. With God's help, you will grow, too!
+    cues:
+      - { at: 0, go: praying, camera: praying }
+      - { at: We go to, go: home, camera: wide, monk: hands-back, kid: hands-back }
+      - { at: And now, monk: point, kid: { head: left } }
+      - { at: my plant, light: plant.bloom }
+      - { at: "With God's help", monk: stand, kid: wave }
+
+  - id: grow
+    say: "How do virtues grow? with God's help and practice, all in one day, or by eating cake?"
+    ask:
+      choose:
+        - { text: "With God's help and practice", say: "with God's help and practice" }
+        - { text: "All in one day", say: "all in one day" }
+        - { text: "By eating cake", say: "by eating cake" }
+      answer: 1
+      recap: { say: "How do virtues grow? with God's help and practice, all in one day, or by eating cake?", q: "How do virtues grow?", cues: [{ at: 0, monk: stand, kid: hands-back }, { at: by eating, s2: think }] }
+    cues: [{ at: 0, go: home, camera: wide, monk: think, kid: hands-back }]
+  - id: teach
+    say: >-
+      With God's help and practice! Now you're the teacher. What is a virtue? Which sentence goes on the board? Only grown-ups have virtues. A virtue is a good habit. Or, virtues are magic?
+    ask:
+      choose:
+        - { text: "Only grown-ups have virtues.", say: "Only grown-ups have virtues" }
+        - { text: "A virtue is a good habit.", say: "A virtue is a good habit" }
+        - { text: "Virtues are magic.", say: "Virtues are magic" }
+      answer: 2
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? Fortitude means being brave."
+        q: "True or false? Fortitude means being brave."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, monk: think, kid: hands-back }, { at: being brave, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], monk: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What is a virtue, kid: { walk: round-pot-a, speed: 1.4 } }
+      - { at: 5.85, kid: { walk: round-pot-b, speed: 1.4 } }
+      - { at: Which sentence, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, monk: hands-back }
+      - { at: virtues are, s1: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, monk: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", monk: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: round-pot-b, speed: 1.4 }, monk: stand }
+      - { at: 0.75, kid: { walk: round-pot-a, speed: 1.4 } }
+      - { at: 1.7, kid: { walk: kid, pose: hands-back } }
+
+  - id: goodbye
+    say: Great remembering! Today, pick one virtue and practice it. See you next time.
+    cues:
+      - { at: 0, camera: end, monk: stand, kid: stand, s1: stand }
+      - { at: Today, pick, monk: point, kid: hands-back }
+      - { at: See you, monk: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: virtue, label: "Catechism of the Catholic Church (the virtues)", url: "https://www.vatican.va/archive/ENG0015/__P64.HTM" }
+  - { id: cardinal, label: "Catechism of the Catholic Church (the human virtues)", url: "https://www.vatican.va/archive/ENG0015/__P65.HTM" }
+  - { id: theological, label: "Catechism of the Catholic Church (faith, hope and charity)", url: "https://www.vatican.va/archive/ENG0015/__P66.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: A virtue is a good habit, made strong by doing good again and again.
+    in: [lead-1, quote-1, explain-1, what, teach]
+    quotes:
+      - { from: virtue, cite: CCC 1803, text: "A virtue is an habitual and firm disposition to do the good." }
+      - { from: cardinal, cite: CCC 1810, text: "Human virtues acquired by education, by deliberate acts and by a perseverance ever-renewed in repeated efforts are purified and elevated by divine grace." }
+  - says: The four cardinal virtues, prudence, justice, fortitude and temperance, and what each means.
+    in: [lead-2, quote-2, explain-2, fair, teach]
+    quotes:
+      - { from: cardinal, cite: CCC 1805, text: "Four virtues play a pivotal role and accordingly are called \"cardinal\"; all the others are grouped around them. They are: prudence, justice, fortitude, and temperance." }
+      - { from: cardinal, cite: CCC 1806, text: "Prudence is the virtue that disposes practical reason to discern our true good in every circumstance" }
+      - { from: cardinal, cite: CCC 1808, text: "Fortitude is the moral virtue that ensures firmness in difficulties and constancy in the pursuit of the good." }
+      - { from: cardinal, cite: CCC 1809, text: "provides balance in the use of created goods" }
+  - says: Faith, hope and love are God's gifts, put in our souls; love is the greatest.
+    in: [lead-3, quote-3, explain-3, gift]
+    quotes:
+      - { from: theological, cite: CCC 1826, text: "So faith, hope, charity abide, these three. But the greatest of these is charity." }
+      - { from: theological, cite: CCC 1813, text: "infused by God into the souls of the faithful" }
+    note: Given at Baptism with sanctifying grace (CCC 1266).
+  - says: Virtues grow with God's grace, prayer, the sacraments and practice.
+    in: [lead-4, quote-4, explain-4, grow]
+    quotes:
+      - { from: cardinal, cite: CCC 1811, text: "Everyone should always ask for this grace of light and strength, frequent the sacraments, cooperate with the Holy Spirit" }
+      - { from: cop, cite: Christ – Our Pascha 832, text: "develop and are perfected in cooperation with God’s grace" }
