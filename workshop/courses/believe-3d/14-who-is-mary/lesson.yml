@@ -1,0 +1,341 @@
+# The fourteenth "What We Believe" lesson, a 3D click-along (Dec 22, 2026). Home base is the classroom; it cuts away to Mary's
+# home in Nazareth (the angel Gabriel), the cave at Bethlehem, an Eastern shrine with an icon of the Theotokos beside a Roman
+# Catholic shrine with a statue of Mary (one picture, side by side), Calvary, the upper room at Pentecost, and heaven. We honor
+# Mary; we worship only God. God the Father is not drawn. No intro or outro. Computer voice. All characters are his.
+title: Who Is Mary?
+slug: who-is-mary
+status: draft
+course: believe-3d
+number: 14
+excerpt: >-
+  Mary said yes to God, and she became the mother of Jesus. She is the Mother of God, she is our mother, too, and she prays for us in heaven. For kids.
+watch_id: who-is-mary
+kits: [believe, christmas, after-christmas, places-bible, places-world, east, latin, places, the-cross, ascension, pentecost, how-we-live, mary]
+kicker: What We Believe · Lesson 14
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+  respell: { Theotokos: "Thay-oh-toh-kohs" }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
+  lead: "Who Is"
+  title: "Mary?"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: mary-idle, size: 1.55, pos: [0, 0, 0], face: 0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { kit: swaddled-baby, v: 0.027, pos: [-0.1, 0.42, 0.42] }
+    - { kit: lavender, scale: 0.8, pos: [-1.6, 0, -0.1] }
+    - { kit: lavender, scale: 0.8, pos: [0.75, 0, -0.1] }
+stage:
+  set: classroom-quote
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, look: { hair: "#b8502a", eyes: "#2a1a10", skin: "#f4d0b0", dress: "#3f8a7a", shoes: "#3a2a20" } }
+    s1:  { body: child, figure: child-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8a030", shoes: "#3a2a20" } }
+    s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#5a3418", eyes: "#2a1a10", skin: "#e8c090", dress: "#9a5ab0", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Mary" }
+    globe: { kit: globe, mark: table }
+  away:
+    nazareth:
+      set: mary-home
+      cast:
+        gabriel: { body: woman, figure: gabriel-orans, mark: angel, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        mary-n:  { body: woman, figure: mary-idle, mark: mary, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    bethlehem:
+      set: mary-bethlehem
+      cast:
+        mary-b:   { body: woman, figure: mary-idle, mark: mother, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        joseph-b: { body: man-beard, figure: joseph-idle, mark: father, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+      props:
+        manger: { kit: manger, mark: manger, baby: false }
+        ox:     { kit: ox, mark: ox }
+        donkey: { kit: donkey, mark: donkey }
+        star:   { kit: bethlehem-star, mark: star }
+    honor:
+      set: mary-east-west
+      cast:
+        e1: { body: woman, figure: woman-veil-idle, mark: east-1, pose: pray-standing, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e2: { body: child, figure: child-idle, mark: east-2, pose: pray-standing, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ab0", shoes: "#3a2a20" } }
+        e3: { body: man-beard, figure: man-beard-idle, mark: east-3, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        r1: { body: man, figure: man-idle, mark: west-1, pose: pray-standing, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#6a4a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        r2: { body: child-girl, figure: child-girl-idle, mark: west-2, pose: pray-standing, look: { hair: "#4a2a18", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
+        r3: { body: woman, figure: woman-idle, mark: west-3, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a8a", belt: "#3a2820", shoes: "#2e2420" } }
+    friday:
+      set: mary-cross
+      cast:
+        jesus-x: { body: man-beard, figure: jesus-crucified, mark: cross-jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        thief-l: { body: man, figure: thief-crucified, mark: cross-left, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        thief-r: { body: man-beard, figure: thief-beard-crucified, mark: cross-right, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        mary-x:  { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        john-x:  { body: man, figure: john-fisherman-idle, mark: john, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        w1: { body: woman, figure: woman-veil-idle, mark: woman-1, recolor: { "#f4efe6": "#a8584a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        w2: { body: woman, figure: woman-veil-idle, mark: woman-2, recolor: { "#f4efe6": "#6a7a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#5a6a7a", belt: "#2a2020", shoes: "#2a2020" } }
+    room:                       # the friends look just as they did in "Who Is the Holy Spirit?"
+      set: mary-room
+      cast:
+        mary: { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        peter: { body: man, figure: peter-fisherman-idle, mark: s9, pose: pray-standing, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew: { body: man, figure: andrew-fisherman-idle, mark: s3, pose: hands-back, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james: { body: man-beard, figure: james-fisherman-idle, mark: s4, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john: { body: man, figure: john-fisherman-idle, mark: s10, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        philip: { body: man-beard, figure: joseph-idle, mark: s2, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart: { body: man-beard, figure: joseph-idle, mark: s5, pose: pray-standing, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew: { body: man-beard, figure: man-beard-idle, mark: s8, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        thomas: { body: man, figure: man-idle, mark: s11, pose: hands-back, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james-2: { body: man-beard, figure: man-beard-idle, mark: s1, pose: think, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        jude: { body: man, figure: man-idle, mark: s6, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        simon: { body: man-beard, figure: man-beard-idle, mark: s12, pose: arms-crossed, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        matthias: { body: man, figure: man-idle, mark: s7, pose: pray-standing, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#b88050", shirt: "#c8a060", belt: "#4a3020", shoes: "#5a4030" } }
+    heaven:
+      set: mary-heaven
+      cast:
+        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-g: { body: woman, figure: mary-idle, mark: mary, pose: pray-standing, halo: add, recolor: { "#ffd75e": "#ffd65e" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        nicholas-g: { body: man-beard, figure: saint-nicholas-idle, mark: saint-l2, pose: pray-standing, halo: add, look: { hair: "#d8d8d8", skin: "#c89060", eyes: "#2a1a10" } }
+        bakhita-g: { body: woman, figure: saint-bakhita-idle, mark: saint-l3, pose: pray-standing, halo: add, look: { hair: "#141014", skin: "#6f4329", eyes: "#2a1a10" } }
+        carlo-g: { body: man, figure: saint-carlo-idle, mark: saint-r2, pose: pray-standing, halo: add, look: { hair: "#2a1c14", skin: "#e2b085", eyes: "#2a1a10" } }
+        olga-g: { body: woman, figure: saint-olga-idle, mark: saint-r3, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
+        ang-l: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", skin: "#f0c69a", eyes: "#2a1a10" } }
+        ang-r: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", skin: "#8a5a3a", eyes: "#2a1a10" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Mary said yes
+  - id: lead-1
+    say: Who is Mary? She is the mother of Jesus! Long ago, she lived in a little town called Nazareth. One day, God sent the angel Gabriel to Mary. The Catechism says
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave, kid: hands-back }
+      - { at: She is the, dad: stand }
+      - { at: Long ago, go: nazareth, camera: wide, hide: gabriel }
+      - { at: God sent, show: gabriel, mary-n: { head: right } }
+
+  - id: quote-1
+    say: God chose the Virgin Mary to be the mother of his Son.
+    quote: { cite: Catechism 508, highlight: the mother of his Son }
+    cues:
+      - { at: 0, camera: sky, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Gabriel told her, You will have a baby boy, and you will name him Jesus. He is the Son of God! Mary loved God,
+      and she trusted him. She said yes to God! And by the power of the Holy Spirit, baby Jesus began to grow inside her.
+    cues:
+      - { at: 0, camera: yes, mary-n: { head: right } }
+      - { at: She said yes, mary-n: { pose: pray, head: ahead } }
+
+  - id: yes-q
+    say: "What did Mary say to God? No, yes, or maybe later?"
+    ask:
+      choose:
+        - { text: "No", say: "No" }
+        - { text: "Yes", say: "yes" }
+        - { text: "Maybe later", say: "maybe later" }
+      answer: 2
+      recap: { say: "What did Mary say to God? No, yes, or maybe later?", q: "What did Mary say to God?", cues: [{ at: 0, dad: think, kid: think }, { at: maybe later, s1: hands-back }] }
+    cues: [{ at: 0, camera: ask }]
+
+  # 2. The Mother of God
+  - id: lead-2
+    say: She said yes to God! Then Jesus was born in Bethlehem. And who is Jesus? He is God! So the Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: { pose: stand, head: ahead }, kid: { pose: arms-crossed, head: ahead } }
+      - { at: Then Jesus, go: bethlehem, camera: cave, mary-b: hold-out, holds: { baby: mary-b } }
+
+  - id: quote-2
+    say: Mary is truly Mother of God
+    quote: { cite: Catechism 509, highlight: Mother of God }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      God was always there! Mary did not make him. But God the Son became a real baby, and Mary is his real mother. So we call her
+      the Mother of God. Eastern Catholics also call her Theotokos. That is Greek for, the one who gave birth to God.
+    cues:
+      - { at: 0, camera: mother }
+      - { at: Eastern Catholics, go: honor, camera: icon }
+
+  - id: why
+    say: "Why do we call Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?"
+    ask:
+      choose:
+        - { text: "Because Jesus is God", say: "Because Jesus is God" }
+        - { text: "Because she made the stars", say: "because she made the stars" }
+        - { text: "Because she lived in a castle", say: "because she lived in a castle" }
+      answer: 1
+      recap: { say: "Why do we call Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?", q: "Why do we call Mary the Mother of God?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: she made, s2: think }] }
+    cues: [{ at: 0, camera: ask-icon }]
+
+  # 3. Our mother
+  - id: lead-3
+    say: Because Jesus is God! And Mary is our mother, too! The Catechism says
+    cues:
+      - { at: 0, go: home, camera: host, dad: stand, kid: pockets }
+      - { at: And Mary is, dad: point, kid: hands-back }
+
+  - id: quote-3
+    say: Mary is Mother of God and our mother
+    quote: { cite: Catechism 2677, highlight: our mother }
+    cues:
+      - { at: 0, camera: quote, card: quote, dad: hands-back, kid: think }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      When Jesus was on the cross, Mary stood close to him. She was very sad, but she did not leave him. Jesus gave her to his friend John,
+      to be his mother. And he gave her to all of us, too! After Jesus went up to heaven, Mary prayed with his friends, and the
+      Holy Spirit came.
+    cues:
+      - { at: 0, go: friday, camera: wide, jesus-x: { head: down }, mary-x: { eyes: sad, head: up-left }, john-x: { eyes: sad, head: up-right }, w1: { pose: kneel, eyes: sad }, w2: { eyes: sad, head: down } }
+      - { at: Jesus gave, camera: foot, mary-x: { head: left }, john-x: { head: right } }
+      - { at: After Jesus, go: room, camera: wide, light: spirit.light }
+      - { at: with his friends, light: spirit.fire }
+
+  - id: ours
+    say: "Who is Mary for us? Only a statue, a stranger, or our mother?"
+    ask:
+      choose:
+        - { text: "Only a statue", say: "Only a statue" }
+        - { text: "A stranger", say: "a stranger" }
+        - { text: "Our mother", say: "our mother" }
+      answer: 3
+      recap: { say: "Who is Mary for us? Only a statue, a stranger, or our mother?", q: "Who is Mary for us?", cues: [{ at: 0, dad: stand, kid: hands-back }, { at: a stranger, s1: think }] }
+    cues: [{ at: 0, camera: ask }]
+
+  # 4. Mary in heaven
+  - id: lead-4
+    say: Our mother! And at the end of her life on earth, God took Mary to heaven. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: home, camera: host, dad: hands-back, kid: stand }
+      - { at: And at the end, dad: stand, kid: hands-back }
+      - { at: An Eastern, dad: point }
+
+  - id: quote-4
+    say: In the Dormition, the Mother of God was bodily taken up to heaven.
+    quote: { cite: Christ – Our Pascha 576, highlight: taken up to heaven }
+    cues:
+      - { at: 0, go: heaven, camera: sky, card: quote, light: heaven.glory }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means
+      falling asleep. Roman Catholics call it the Assumption. Now Mary is with Jesus, and she prays for us. We worship only God. But we love Mary, and we
+      honor her with icons and with statues. And we ask her, Mary, please pray for us!
+    cues:
+      - { at: 0, camera: together }
+      - { at: We worship, go: home, camera: host, dad: point, kid: hands-back }
+      - { at: But we love, go: honor, camera: icon }
+      - { at: and with statues, camera: statue }
+      - { at: And we ask, camera: wide }
+
+  - id: ask-q
+    say: "What do we ask Mary to do? Pray for us, clean our room, or make it snow?"
+    ask:
+      choose:
+        - { text: "Pray for us", say: "Pray for us" }
+        - { text: "Clean our room", say: "clean our room" }
+        - { text: "Make it snow", say: "make it snow" }
+      answer: 1
+      recap: { say: "What do we ask Mary to do? Pray for us, clean our room, or make it snow?", q: "What do we ask Mary to do?", cues: [{ at: 0, dad: hands-back, kid: think }, { at: clean our, s2: arms-crossed }] }
+    cues: [{ at: 0, camera: ask }]
+
+  - id: teach
+    say: >-
+      Now you're the teacher! Who is Mary? Which sentence goes on the board?
+      Mary is one of the angels. Mary is the Mother of God, and our mother. Or, Mary lived on the moon?
+    ask:
+      choose:
+        - { text: Mary is one of the angels., say: Mary is one of the angels }
+        - { text: "Mary is the Mother of God, and our mother.", say: "Mary is the Mother of God, and our mother" }
+        - { text: Mary lived on the moon., say: Mary lived on the moon }
+      answer: 2
+      write: board
+      hold: 4
+      recap:
+        say: True or false? We worship only God.
+        q: "True or false? We worship only God."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: only God, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: Who is Mary, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, dad: hands-back }
+      - { at: one of the angels, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, dad: pockets, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", dad: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, dad: stand }
+
+  - id: goodbye
+    say: Great remembering! You can talk to Mary every day. Holy Mary, Mother of God, pray for us! See you next time.
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: stand, s1: stand }
+      - { at: You can talk, dad: point }
+      - { at: "Holy Mary", dad: pray-standing, kid: pray-standing, s1: pray-standing, s2: pray-standing }
+      - { at: See you, dad: wave, s1: wave, kid: wave, s2: stand }
+
+sources:
+  - { id: ccc, label: "Catechism of the Catholic Church (born of the Virgin Mary)", url: "https://www.vatican.va/archive/ENG0015/__P1K.HTM" }
+  - { id: mother, label: "Catechism of the Catholic Church (Mary, Mother of Christ, Mother of the Church)", url: "https://www.vatican.va/archive/ENG0015/__P2C.HTM" }
+  - { id: pray, label: "Catechism of the Catholic Church (the Hail Mary)", url: "https://www.vatican.va/archive/ENG0015/__P9F.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: God chose Mary; the angel Gabriel told her she would have a son, Jesus, the Son of God, by the power of the Holy Spirit; she said yes.
+    in: [lead-1, quote-1, explain-1, yes-q]
+    quotes:
+      - { from: ccc, cite: CCC 508, text: "God chose the Virgin Mary to be the mother of his Son." }
+      - { from: ccc, cite: CCC 494, text: "giving her consent to God's word, Mary becomes the mother of Jesus." }
+      - { from: cop, cite: Christ – Our Pascha 184, text: "he announced to her that she would become the mother of the Son of God" }
+    note: Luke 1:26-38, told in our own words.
+  - says: Mary is the Mother of God because Jesus, her son, is God. The Greek title is Theotokos.
+    in: [lead-2, quote-2, explain-2, why, teach]
+    quotes:
+      - { from: ccc, cite: CCC 509, text: 'Mary is truly "Mother of God" since she is the mother of the eternal Son of God made man, who is God himself.' }
+      - { from: ccc, cite: CCC 495, text: 'Mary is truly "Mother of God" (Theotokos).' }
+      - { from: cop, cite: Christ – Our Pascha 187, text: "it was the eternal Son of God who was born in the flesh from the Virgin Mary and became human." }
+    note: Christ – Our Pascha 187 gives Theotokos as "the God-Bearing One"; "the one who gave birth to God" says the same for a child.
+  - says: Mary stood by the cross, where Jesus gave her to John as his mother and to us; she prayed with the apostles for the Holy Spirit.
+    in: [lead-3, quote-3, explain-3, ours]
+    quotes:
+      - { from: pray, cite: CCC 2677, text: "Because she gives us Jesus, her son, Mary is Mother of God and our mother" }
+      - { from: mother, cite: CCC 964, text: "to be given, by the same Christ Jesus dying on the cross, as a mother to his disciple" }
+      - { from: mother, cite: CCC 965, text: "aided the beginnings of the Church by her prayers." }
+    note: John 19:25-27 and Acts 1:14, told in our own words.
+  - says: At the end of her life she was taken up, body and soul, into heaven. The feast is the Dormition in the East and the Assumption in the West.
+    in: [lead-4, quote-4, explain-4]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 576, text: "In the Dormition, the Mother of God was bodily taken up to heaven." }
+      - { from: mother, cite: CCC 974, text: "when the course of her earthly life was completed, was taken up body and soul into the glory of heaven" }
+      - { from: cop, cite: Christ – Our Pascha 313, text: "it is appropriately called the Dormition (Falling-Asleep)." }
+  - says: We worship only God. We love and honor Mary, with icons and statues, and we ask her to pray for us.
+    in: [explain-4, ask-q, teach, goodbye]
+    quotes:
+      - { from: mother, cite: CCC 971, text: "differs essentially from the adoration which is given to the incarnate Word and equally to the Father and the Holy Spirit" }
+      - { from: pray, cite: CCC 2677, text: "she prays for us as she prayed for herself" }
+      - { from: cop, cite: Christ – Our Pascha 311, text: "the Church venerates her in the feasts of the liturgical year and in icons." }

@@ -47,6 +47,7 @@ export const LESSON3D_PROPS = {
   "pentecost-flame": { slug: "lesson-pentecost-flame", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
   "white-dove": { slug: "lesson-white-dove", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
   "swaddled-baby": { slug: "lesson-swaddled-baby", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
+  "theotokos-icon": { slug: "lesson-theotokos-icon", file: "mary.js" },
 };
 
 const ctx = { console };

@@ -831,6 +831,7 @@ export const CHECKLISTS = [
       { slug: "lesson-pentecost-flame", label: "Flame of Pentecost", size: [9, 17], download: "lesson3d:lesson-pentecost-flame", note: "Who Is the Holy Spirit?: the flame like fire that rests over each of the friends at Pentecost. Each one flickers a little differently." },
       { slug: "lesson-white-dove", label: "White dove, wings open", size: [24, 37], download: "lesson3d:lesson-white-dove", note: "Who Is the Holy Spirit?: the all-white dove that comes down over Jesus at the Jordan. The lesson moves its wings and gives it a soft glow." },
       { slug: "lesson-swaddled-baby", label: "Baby in white swaddling", size: [35, 14], download: "lesson3d:lesson-swaddled-baby", note: "Who Is the Holy Spirit?: the baby in the arms of the godmother, at Chrismation." },
+      { slug: "lesson-theotokos-icon", label: "Icon of the Theotokos", size: [54, 70], download: "lesson3d:lesson-theotokos-icon", note: "Who Is Mary?: the icon of the Mother of God with the Child Jesus, in the Eastern shrine. Your colors for Mary: the red veil with gold stars and the blue dress. The red letters are Greek for Mother of God." },
       { slug: "lesson-kings-sweets", label: "Sweets from the kings' parade", size: [21, 8], download: "lesson3d:lesson-kings-sweets", note: "How We Celebrate Three Kings Day: six wrapped sweets; the kings throw them to the children in the parade." },
     ],
   },
