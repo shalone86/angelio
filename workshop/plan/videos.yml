@@ -276,14 +276,14 @@ videos:
         - {slug: toy-blocks, label: Shared toys, note: "Example from the script: sharing your toys"}
         - {slug: gold-bar, label: Shiny gold bar, note: "More valuable than real gold"}
   - {id: the-ten-commandments-loving-god, title: "The Ten Commandments: Loving God", course: live, status: done, lesson: live-3d/02-the-ten-commandments-loving-god, note: "1–3. Made as a 3D click-along Dec 21, 2026; approved and sent Dec 22, 2026"}
-  - {id: the-ten-commandments-loving-others, title: "The Ten Commandments: Loving Others", course: live, status: script, lesson: live-3d/03-the-ten-commandments-loving-others, note: "4–10. Made as a 3D click-along Dec 22, 2026"}
+  - {id: the-ten-commandments-loving-others, title: "The Ten Commandments: Loving Others", course: live, status: done, lesson: live-3d/03-the-ten-commandments-loving-others, note: "4–10. Made as a 3D click-along; approved and sent Dec 22, 2026"}
   - id: why-we-go-to-mass-on-sunday
     title: "Why We Go to Mass on Sunday"
     course: live
-    status: script
+    status: done
     lesson: live-3d/04-why-we-go-to-mass-on-sunday
     old: [when-and-why-should-we-stay-home-from-mass]
-    note: "the Lord's Day, and when staying home is right (sick)"
+    note: "the Lord's Day, and when staying home is right (sick); approved and sent Dec 22, 2026"
     voxels:
       characters:
         - {slug: priest-mass-idle, label: Priest celebrating Mass, note: "Sunday Eucharist at church"}
@@ -295,7 +295,7 @@ videos:
         - {slug: church-steeple, label: Parish church, note: "Going to Mass in person every Sunday (shared with What Is the Church?)"}
         - {slug: eucharist-host, label: Chalice & Host, note: "The Bread of Life we receive in person"}
         - {slug: home-bed, label: Cozy bed, note: "Resting at home when sick"}
-  - {id: what-are-the-beatitudes, title: "What Are the Beatitudes?", course: live, status: script, lesson: live-3d/05-what-are-the-beatitudes, note: "Made as a 3D click-along Dec 22, 2026"}
+  - {id: what-are-the-beatitudes, title: "What Are the Beatitudes?", course: live, status: done, lesson: live-3d/05-what-are-the-beatitudes, note: "Made as a 3D click-along; approved and sent Dec 22, 2026"}
   - {id: what-are-the-works-of-mercy, title: "What Are the Works of Mercy?", course: live, status: todo}
   - {id: what-are-virtues, title: "What Are Virtues?", course: live, status: todo}
   - id: what-is-penance
