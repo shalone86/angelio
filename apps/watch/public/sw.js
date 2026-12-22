@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v152";
+const VERSION = "v153";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "watch";
@@ -19,7 +19,8 @@ const ASSETS = [
   "js/song3d/data.js", "js/song3d/player.js", "js/song3d/stage.js", "js/song3d/vox-mesh.js", "vendor/three-r128.min.js",
   // 3D click-along lessons (lesson3d.html; the engine is the workshop's, copied by tools/lesson3d-sync.mjs)
   "lesson3d.html", "js/lesson3d/core.js", "js/lesson3d/boba-synth.js", "js/lesson3d/vcsl-pack.js", "js/lesson3d/music.js", "js/lesson3d/player.js",
-  "js/lesson3d/kits/advent.js", "js/lesson3d/kits/missal.js", "js/lesson3d/kits/gallery.js", "js/lesson3d/kits/life-of-jesus.js", "js/lesson3d/kits/the-cross.js", "js/lesson3d/kits/risen.js", "js/lesson3d/kits/ascension.js", "js/lesson3d/kits/pentecost.js", "js/lesson3d/kits/the-church.js", "js/lesson3d/kits/believe.js", "js/lesson3d/kits/christmas.js", "js/lesson3d/kits/christmas-date.js", "js/lesson3d/kits/east.js", "js/lesson3d/kits/epiphany.js", "js/lesson3d/kits/jesse-tree.js", "js/lesson3d/kits/latin.js", "js/lesson3d/kits/how-we-live.js", "js/lesson3d/kits/mercy.js", "js/lesson3d/kits/mary.js", "js/lesson3d/kits/heaven-home.js",
+  "js/lesson3d/kits/advent.js", "js/lesson3d/kits/missal.js", "js/lesson3d/kits/gallery.js", "js/lesson3d/kits/life-of-jesus.js", "js/lesson3d/kits/the-cross.js", "js/lesson3d/kits/risen.js", "js/lesson3d/kits/ascension.js", "js/lesson3d/kits/pentecost.js", "js/lesson3d/kits/the-church.js", "js/lesson3d/kits/believe.js", "js/lesson3d/kits/christmas.js", "js/lesson3d/kits/christmas-date.js", "js/lesson3d/kits/east.js", "js/lesson3d/kits/epiphany.js", "js/lesson3d/kits/jesse-tree.js", "js/lesson3d/kits/latin.js", "js/lesson3d/kits/how-we-live.js",
+ "js/lesson3d/kits/doing-good.js", "js/lesson3d/kits/mercy.js", "js/lesson3d/kits/mary.js", "js/lesson3d/kits/heaven-home.js",
   "js/lesson3d/kits/midnight-mass.js", "js/lesson3d/kits/nicholas.js", "js/lesson3d/kits/three-kings.js", "js/lesson3d/kits/town.js", "js/lesson3d/kits/places.js", "js/lesson3d/kits/places-bible.js", "js/lesson3d/kits/places-world.js", "js/lesson3d/kits/after-christmas.js", "js/lesson3d/kits/philips-fast.js", "js/lesson3d/kits/theophany.js",
   "js/kit/sw-offline.js",
 ];

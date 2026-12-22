@@ -46,6 +46,7 @@ function codeModel(slug) {
 // Library models a set places itself (it reads them from `opts.models`).
 const SET_MODELS = {
   'cloister-class': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
+  'mercy-street': ['town-house-cottage', 'town-house-twin-chimney', 'town-house-narrow-box', 'town-house-stacked-annex', 'town-house-corner'],
 };
 
 /** A voxel model for the `model` prop, packed small: its size, the colors it uses, which are glass, and the voxels
@@ -221,7 +222,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     for (const k of ['walk', 'kneel', 'bless']) {
       const slug = c.poses?.[k] ?? `${base}-${k}`;
       const pc = slug && slug !== c.figure ? (deps.figure ?? figureCells)(slug, c.look) : null;
-      if (pc) poseCells[k] = pc;
+      if (pc) { recolor(pc); poseCells[k] = pc; }   // the same robe while walking as while standing
     }
     // his poses file for the body (<body>-poses: 12 frames, three/README.md), else the walk and kneel models above
     const SHEET = { 'east-priest-phelonion': 'east-priest' };

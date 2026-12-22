@@ -298,7 +298,7 @@
         host: { pos: [H[0], 0, H[1]], face: -0.05 }, "host-aside": { pos: [0.1, 0, 0.75], face: 0.1 },
         "board-side": { pos: [-0.5, 0, 1.6], face: -1.8 },
         kid: { pos: [1.45, 0, 1.9], face: -1.1 },
-        "class-a": { pos: [1.55, 0, 3.45], face: -2.2 }, "class-b": { pos: [0.6, 0, 3.8], face: -2.6 },
+        "class-a": { pos: [1.55, 0, 3.45], face: -2.2 }, "class-b": { pos: [0.6, 0, 3.8], face: -2.6 }, plant: { pos: [0.92, 0, 0.58], face: 0 }, "plant-front": { pos: [0.16, 0, 1.9], face: 0 }, "round-pot-a": { pos: [0.8, 0, 2.76], face: -1.6 }, "round-pot-b": { pos: [-0.5, 0, 2.62], face: 3.14 },
       },
       shots: {
         wide: { pos: [1.05, 1.95, 6.4], look: [-0.15, 1.05, 1.0] },
@@ -619,7 +619,7 @@
     let rest = 0, play = 0;
     const C1 = [-1.7, -1.0], C = [0.35, -1.0], mk = (x, z, tx, tz) => ({ pos: [x, 0, z], face: toward(x, z, tx, tz) });
     return {
-      marks: { "play-1": mk(...C1, ...C), "play-2": mk(-0.7, -2.1, -0.4, -0.6), "play-3": mk(0.4, -1.15, ...C1), alone: { pos: [2.55, 0, -0.75], face: -0.35 }, beside: mk(1.75, -0.6, 2.55, -0.75), join: mk(1.3, -1.7, -0.5, -0.3),
+      marks: { "play-1": mk(...C1, ...C), "play-2": mk(-0.7, -2.1, -0.4, -0.6), "play-3": mk(0.4, -1.15, ...C1), alone: { pos: [2.55, 0, -0.75], face: -0.35 }, beside: mk(1.75, -0.6, 2.55, -0.75), join: mk(1.3, -1.7, -0.5, -0.3), friend: { pos: [1.72, 0, -0.62], face: 0.55 },
         "talk-l": mk(-1.0, -0.95, 0.2, -0.3), "talk-r": mk(0.45, -0.95, -0.75, -0.3), "talk-mid": mk(-0.28, -1.75, -0.28, 1), "talk-in": mk(2.0, -1.45, -0.28, -1.45), "come-in": mk(1.7, -1.95, -0.28, -1.75), "far-l": mk(-2.0, -1.9, 0, -0.9), "far-r": mk(1.5, -2.15, 0.1, -0.7) },
       held,
       shots: { wide: { pos: [0.5, 1.9, 4.6], look: [0.4, 1.2, -1.6] }, alone: { pos: [1.9, 1.35, 2.2], look: [2.0, 0.7, -0.8] }, together: { pos: [0.2, 1.6, 3.0], look: [-0.1, 0.75, -1.1] }, talk: { pos: [-0.2, 1.35, 1.95], look: [-0.26, 0.62, -1.0] } },
@@ -686,4 +686,6 @@
       shots: { ...base.shots, wide: { pos: [0.3, 1.9, 5.0], look: [0, 1.75, -3.0] }, mount: { pos: [0.6, 1.7, 5.4], look: [0, 9.3, -22] }, tables: { pos: [0.45, 1.25, 1.55], look: [0.3, 0.82, -1.0] } },
     };
   };
+  // the drawing tools of this kit, for the next one (doing-good.js)
+  root.LessonCore.voxels = { fineLayer, aside, mix, pick, ashlar, heldVox, putBack, boxer, sun, asProp, hash, toward, treeVox, cypressVox, oliveVox, jarVox, soupVox, wellVox, LEAF, BLOOM };
 })(typeof window !== "undefined" ? window : globalThis);
