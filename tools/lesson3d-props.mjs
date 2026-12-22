@@ -69,6 +69,8 @@ export const LESSON3D_PROPS = {
   "tree-of-life": { slug: "lesson-tree-of-life", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
   "heaven-gate": { slug: "lesson-heaven-gate", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
   "heaven-city": { slug: "lesson-heaven-city", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
+  "straw-hat": { slug: "lesson-straw-hat", file: "ways-to-pray.js", needs: ["how-we-live.js"] },
+  "prayer-candles": { slug: "lesson-prayer-candles", file: "ways-to-pray.js", needs: ["how-we-live.js"] },
 };
 
 const ctx = { console };

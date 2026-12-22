@@ -854,6 +854,8 @@ export const CHECKLISTS = [
       { slug: "lesson-heaven-gate", label: "Gates of heaven", size: [64, 57], download: "lesson3d:lesson-heaven-gate", note: "What Is Heaven?: pearl towers, golden doors standing open, a green stone wall and twelve kinds of jewels along the bottom. In the lesson the doors swing open; it is in one of its pictures too. The lesson's own model is bigger, 96 wide and 86 tall." },
       { slug: "lesson-heaven-city", label: "The city of God", size: [63, 57], download: "lesson3d:lesson-heaven-city", note: "What Is Heaven?: one side of the golden city behind the garden, towers and domes in many colors. The lesson mirrors it for the other side." },
       { slug: "lesson-kings-sweets", label: "Sweets from the kings' parade", size: [21, 8], download: "lesson3d:lesson-kings-sweets", note: "How We Celebrate Three Kings Day: six wrapped sweets; the kings throw them to the children in the parade." },
+      { slug: "lesson-straw-hat", label: "Straw hat", size: [27, 9], download: "lesson3d:lesson-straw-hat", note: "Ways to Pray: the farmer's hat, resting on the pew while he prays before the tabernacle." },
+      { slug: "lesson-prayer-candles", label: "Candles in sand", size: [23, 17], download: "lesson3d:lesson-prayer-candles", note: "Ways to Pray: thin candles in a brass tray of sand, in front of the icons at home. They are in the lesson's picture too." },
     ],
   },
   {
