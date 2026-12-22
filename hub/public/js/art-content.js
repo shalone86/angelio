@@ -975,6 +975,7 @@ export const CHECKLISTS = [
       { slug: "angel-idle", label: "Angel", size: [16, 24], download: "variation:angel-idle" },
       { slug: "angel-halo-idle", label: "Angel with halo", size: [16, 24], download: "variation:angel-halo-idle" },
       { slug: "mary-pray", label: "Mary, hands in prayer", size: [16, 24], download: "variation:mary-pray" },
+      { slug: "saint-nicholas-pray", label: "Saint Nicholas, hands in prayer", size: [16, 24], download: "variation:saint-nicholas-pray", note: "What Is Heaven?: your Saint Nicholas without the gift bags, his hands joined." },
       { slug: "st-michael-idle", label: "Saint Michael", size: [16, 24], download: "variation:st-michael-idle" },
       { slug: "st-raphael-idle", label: "Saint Raphael", size: [16, 24], download: "variation:st-raphael-idle" },
       { slug: "gabriel-orans", label: "Gabriel, arms in the orans pose", size: [16, 24], download: "variation:gabriel-orans" },

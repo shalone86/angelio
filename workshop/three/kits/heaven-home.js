@@ -11,6 +11,7 @@
 //   SETS["heaven-gates"]    before the gates of heaven: a jasper wall on foundations set with twelve kinds of jewels, pearl towers, two golden
 //                           doors. Part `gates.open` swings them open, and the garden and the light are behind them.
 //                           Marks: jesus, l1..l3, r1..r3. Shots: wide, quote.
+//   SETS["schoolyard-friends"] the schoolyard, everyone's face seen in the shot `together`.
 //   SETS["family-remembers"] the bedroom of `bedtime-prayer` with the family seen from the front. Marks: back-1, back-2, front-1, front-2.
 //                           Shot: praying.
 //   SETS["coming-in-glory"] the sky of the second coming (advent.js) in a deeper blue, so the light around Jesus is seen.
@@ -141,12 +142,12 @@
   };
   // one leaf of the doors, hinged at x 0 and running to x = s * GW: gold with raised panels, a cross, studs and a ring
   const doorLayer = (s) => {
-    const B = layer(0.05), n = Math.round(GW / 0.05) - 1, C = GH - GW, G = ["#c08a26", "#b57f20", "#ca962e"], HI = ["#f2cb58", "#e8bc48"];
+    const B = layer(0.05), n = Math.round(GW / 0.05) - 1, C = GH - GW, G = ["#7a4a1c", "#704318", "#845222"], HI = ["#f2cb58", "#e8bc48"];
     for (let u = 0; u < n; u++) for (let y = 0; y < GH / 0.05; y++) {
       const X = GW - (u + 0.5) * 0.05, Y = (y + 0.5) * 0.05; if (Y > C && Math.hypot(X, Y - C) > GW - 0.04) continue;
       const edge = u < 2 || u >= n - 2 || y < 2 || (Y > C && Math.hypot(X, Y - C) > GW - 0.14) || [17, 33].includes(y), mx = u - (n >> 1), cross = y > 34 && y < 50 && ((Math.abs(mx) <= 1) || (Math.abs(mx) <= 5 && y >= 43 && y <= 45)), panel = !edge && u > 3 && u < n - 4 && ((y > 4 && y < 15) || (y > 19 && y < 31));
       const x = s < 0 ? -1 - u : u;                                      // drawn from the hinge outward, along +x or -x
-      for (let z = 0; z < 2; z++) B.set(x, y, z, edge ? pick(HI, u >> 1, y >> 1) : panel ? pick(["#d8a236", "#cf982e"], u >> 2, y >> 2) : pick(G, u >> 2, y >> 2));
+      for (let z = 0; z < 2; z++) B.set(x, y, z, edge ? pick(HI, u >> 1, y >> 1) : panel ? pick(["#4e2c12", "#48280f", "#563216"], u >> 2, y >> 2) : pick(G, u >> 2, y >> 2));
       if (edge || cross) { B.set(x, y, 2, cross ? "#fff0b8" : pick(HI, u, y)); B.set(x, y, -1, pick(HI, u, y)); } if (panel && (u + y) % 5 === 0) B.set(x, y, 2, "#f2cb58");
     }
     for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [1, 1], [-1, 1]]) B.set(s < 0 ? -1 - (n - 4 + a) : n - 4 + a, 24 + b, 3, "#fff0b8");
@@ -173,6 +174,18 @@
           float b = (r - 0.56) / 0.13, bow = step(0.0, b) * step(b, 1.0) * smoothstep(-0.1, 0.25, p.y) * smoothstep(0.0,0.15,b) * smoothstep(1.0,0.85,b) * 0.42;
           vec3 rb = mix(vec3(1.0), hue(0.78 * (1.0 - b)), 0.72); float o = a1 + bow * (1.0 - a1); gl_FragColor = vec4((c * a1 + rb * bow * (1.0 - a1)) / max(o, 0.001), o); }` });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat); m.position.set(x, y, z); m.renderOrder = -4; into.add(m); return mat.uniforms;
+  };
+
+  const DARK = ["#1f4a2c", "#1a4226", "#255434", "#163a20"], ROSES = ["#e87a94", "#f4e6d8", "#d84a5a", "#f0b0c0"];
+  /** A thick rose bush, dark and leafy, with a round top: what stands behind Jesus, so the light round his head is seen. */
+  const roseBush = (THREE, w, h, d, y0 = 0) => {
+    const L = layer(0.05);
+    for (let i = -Math.ceil(w / 0.05) - 2; i <= w / 0.05 + 2; i++) for (let y = Math.round(y0 / 0.05); y < h / 0.05 + 2; y++) for (let k = -Math.ceil(d / 0.05) - 1; k <= d / 0.05 + 1; k++) {
+      const x = (i + 0.5) * 0.05 / w, Y = (y + 0.5) * 0.05, z = (k + 0.5) * 0.05 / d, top = h - w * 0.75, q = Y > top ? Math.hypot(x, (Y - top) / (h - top), z) : Math.hypot(x, z * 0.8), rough = hash(i >> 1, y >> 1, k >> 1);
+      if (q > 0.93 + rough * 0.14) continue; const edge = Math.abs(x) > 0.62 || Y > h - 0.22;
+      L.set(i, y, k, q > 0.84 && hash(i >> 1, (y >> 1) + 5, 3) > (edge ? 0.86 : 0.965) ? pick(ROSES, i >> 1, y >> 1, 2) : pick(DARK, i >> 1, y >> 1, k >> 1));
+    }
+    return L.mesh(THREE);
   };
 
   /** The garden. `mid`: what runs down its middle ("river", "path" or "hill"); `dz` moves it all away from us; `keep(x, z)`: nothing grows there. */
@@ -246,11 +259,12 @@
     const BZ = -1.7, D = 0.26, br = layer(0.05), S = ["#ead9ae", "#e0cc9c", "#f2e4c0", "#d8c290"];
     for (let i = -32; i < 32; i++) for (let y = -2; y < 6; y++) for (let k = -11; k < 11; k++) { const x = (i + 0.5) * 0.05, Y = (y + 0.5) * 0.05, h = Math.abs(x) < 0.75 ? D : D - (Math.abs(x) - 0.75) * 0.3; if (Y > h || Math.hypot(x / 0.8, (Y + 0.1) / 0.24) < 1) continue; const edge = k === -11 || k === 10; br.set(i, y, k, (i + ((y >> 1) % 2) * 4) % 8 === 0 || (y + 2) % 3 === 0 ? "#c4ae7c" : pick(edge ? S : S, (i + ((y >> 1) % 2) * 4) >> 3, y >> 1, k >> 2)); }
     const bm = br.mesh(THREE); bm.position.set(0.002, 0.003, BZ + 0.002); scene.add(bm);
+    const bower = roseBush(THREE, 0.86, 1.72, 0.22, 0.1); bower.position.set(0, 0, BZ - 0.72); scene.add(bower);   // roses behind him, on the far side of the bridge
     // a border of small flowers along the front of each step
     const F = layer(0.04); for (const [x0, x1, , z1, y] of steps) for (let x = x0 + 0.06; x < x1 - 0.06; x += 0.12) { const i = Math.round(x * 25); const b = y === B1 ? 0 : B1; F.box(x, b, z1 + 0.02, x + 0.08, b + 0.12 + hash(i, 1) * 0.1, z1 + 0.09, LEAF[((i % 4) + 4) % 4]); F.box(x, b + 0.13 + hash(i, 1) * 0.1, z1 + 0.02, x + 0.09, b + 0.2 + hash(i, 1) * 0.1, z1 + 0.1, BLOOM[Math.floor(hash(i, 2, Math.round(y * 10)) * 7)]); }
     const fm = F.mesh(THREE); fm.position.set(0.004, 0.003, 0.005); scene.add(fm);
     const at = (x, y, z) => ({ pos: [x, y, z], face: Math.max(-0.42, Math.min(0.42, toward(x, z, 0, 3))) });
-    const marks = { jesus: { pos: [0, D, BZ], face: 0 }, "angel-l": { pos: [-1.42, 0, -3.5], face: 0.12 }, "angel-r": { pos: [1.42, 0, -3.5], face: -0.12 } };
+    const marks = { jesus: { pos: [0, D, BZ], face: 0 }, "angel-l": { pos: [-1.5, 0, -3.5], face: 0.12 }, "angel-r": { pos: [1.5, 0, -3.5], face: -0.12 } };
     for (const [s, n] of [[-1, "l"], [1, "r"]]) { [[1.75, 0.15], [2.85, -0.1], [3.95, -0.35]].forEach(([x, z], i) => (marks[`a-${n}${i + 1}`] = at(s * x, 0, z))); [[2.35, -2.1], [3.5, -2.2]].forEach(([x, z], i) => (marks[`b-${n}${i + 1}`] = at(s * x, B1, z))); [[2.75, -3.4], [4.1, -3.4]].forEach(([x, z], i) => (marks[`c-${n}${i + 1}`] = at(s * x, B2, z))); }
     return { marks, shots: {
       wide: { pos: [0.25, 2.6, 7.6], look: [0, 1.5, -2.6] }, quote: { pos: [0.25, 2.3, 9.2], look: [0, 2.75, -2.6] }, ask: { pos: [0.25, 2.4, 9.2], look: [0, 1.95, -2.6] },
@@ -287,6 +301,7 @@
       fragmentShader: "varying vec2 u; uniform float a; void main(){ float e = smoothstep(0.0, 0.35, 0.5 - abs(u.x - 0.5)); gl_FragColor = vec4(1.0, 0.92, 0.66, a * e * pow(u.y, 1.4)); }" });
     const pool = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.6), beam); pool.rotation.x = -Math.PI / 2; pool.position.set(0, 0.012, Z + 2.0); scene.add(pool);
     const lamp = new THREE.PointLight("#ffe6a8", 0, 7, 1.3); lamp.position.set(0, 2.1, Z + 1.9); scene.add(lamp);
+    const bed = roseBush(THREE, 0.95, 1.22, 0.7); bed.position.set(0, 0, -6.0); scene.add(bed);   // a round rose bush where the path divides, seen through the open gate
     let open = 0; const at = (x, z) => ({ pos: [x, 0, z], face: toward(x, z, 0, 0.9) * 0.62 });
     return {
       marks: { jesus: { pos: [0, 0, -1.35], face: 0 }, l1: at(-1.75, -0.55), l2: at(-2.95, -0.75), l3: at(-3.95, -1.35), r1: at(1.75, -0.55), r2: at(2.95, -0.75), r3: at(3.95, -1.35) },
@@ -303,6 +318,9 @@
     return { ...base, marks: { ...base.marks, "back-1": { pos: [0.18, 0, -0.62], face: 0.08 }, "back-2": { pos: [2.18, 0, -0.62], face: -0.2 }, "front-1": { pos: [0.6, 0, 0.3], face: 0.05 }, "front-2": { pos: [1.36, 0, 0.32], face: -0.12 } },
       shots: { ...base.shots, praying: { pos: [0.55, 2.3, 4.6], look: [0.75, 0.75, -0.6] } } };
   };
+
+  // ───────── friends playing at school: the schoolyard of how-we-live.js, the third child turned so we see the face ─────────
+  SETS["schoolyard-friends"] = function (THREE, scene, opts) { const base = SETS.schoolyard(THREE, scene, opts); return { ...base, marks: { ...base.marks, "play-3": { pos: [0.42, 0, -1.0], face: -0.45 }, join: { pos: [1.38, 0, -1.5], face: -0.4 } } }; };
 
   // ───────── he will come again: the sky of Advent's second coming, bluer ─────────
   SETS["coming-in-glory"] = function (THREE, scene) {
