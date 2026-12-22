@@ -203,6 +203,10 @@ the `gallery` kit, and the three tall people as real files (`tools/tall-cast.mjs
   The bride and groom are the tall host and woman recolored (no veil, no suit of their own). The walk out is seen
   from behind, small.
 
+**The draft click-along** is an artifact on his claude.ai account, "Marriage, draft (grown-up 3D lesson)" (slug
+`44006b95-8998-419e-941f-eb005ca2d757`, private to him): beeps for the voice, the words at the bottom; the first Play
+takes some seconds to get its sound ready. Update the same slug when the voice is in.
+
 New for it: a true/false statement on a paper slip (missal look), `over:` and `size:` on the wedding crowns, and
 three rows in `docs/3d-tricks.md` (looking at each other under one light, a quotation shot, the crowns).
 
