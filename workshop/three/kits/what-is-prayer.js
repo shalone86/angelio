@@ -111,9 +111,9 @@
     P.ball(-1.75, 0.17, 0.35, 0.17, 0.17, 0.17, (x, y, z) => ["#e8574a", "#fbf3e2", "#4f86c8", "#fbf3e2"][mod(Math.floor((Math.atan2(z * 0.02 - 0.35, x * 0.02 + 1.75) / Math.PI) * 4 + 8), 4)]);
     scene.add(P.mesh(THREE));
     return {
-      marks: { mother: { pos: [-0.5, 0, -1.0], face: 0.3 }, father: { pos: [0.52, 0, -1.04], face: -0.4 } },
+      marks: { mother: { pos: [-0.95, 0, -0.62], face: 0.75 }, father: { pos: [0.4, 0, -1.08], face: -0.3 } },
       solids: [[C[0], C[1], 1.14, 0.6, 0.6], [-2.35, -2.12, 1.0, 0.3, 1.9], [2.15, -2.1, 1.2, 0.36, 0.8]], solidNames: ["the cradle", "the bookcase", "the dresser"],
-      shots: { wide: { pos: [0.35, 2.05, 3.5], look: [0.0, 0.8, -0.75] }, cradle: { pos: [-0.2, 1.85, 2.0], look: [0.0, 0.7, -0.6] } },
+      shots: { wide: { pos: [0.35, 2.15, 3.5], look: [0.0, 0.8, -0.75] }, cradle: { pos: [0.1, 2.05, 2.2], look: [-0.15, 0.7, -0.6] } },
       tick(t, idle) { cradle.tick(t, idle); },
     };
   };
