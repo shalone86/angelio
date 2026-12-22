@@ -325,3 +325,28 @@ lesson at that second, its title large in the lower left or right (the studio's 
 **Doesn't:** change the kids' 3D lessons (their thumbnails are the hero pictures, `thumb:`), or go anywhere by itself:
 the courses site will take them from `thumbs/`.
 
+## 13. Quote motion graphics: six try-outs (he picks)
+
+His wish (Dec 22): "staring at these 3d characters too long is boring, so I want to make a full screen motion graphic
+for catechism quotes where each word is animating in nicely and maybe there's some other motion lines… Since this is
+all code, it should be easy to add it in to older videos later."
+
+![The six styles, each near its end](quote-motion.jpg)
+
+| | Style | Its motion |
+|---|---|---|
+| 1 | Missal page | red rule draws itself round the page, ribbon comes down, drop cap, words inked in |
+| 2 | Candlelight | beams from a high window turn slowly, dust in the light, words glow in |
+| 3 | Bold | big words drop in on red, streaks shoot past, a ring jumps with each word |
+| 4 | Stained glass | lead lines draw out from the middle, panes light up as words are said |
+| 5 | Ink | a pen draws a cross, its rays and long flowing lines; words are written in |
+| 6 | Line by line | close in on the line being said, gold arcs turning; at the end it draws back |
+
+**Does:** fills the whole picture; every word comes in when the voice says it (the voice's own word timings); the
+marked words get their color and a line that follows the voice; the source at the end. Plain canvas drawing: no
+video files, nothing to download.
+**Doesn't yet:** live in the lesson player. Try-outs only: `tryout/quote-motion.js` (one `draw(c, t, Q, W, H)` a
+style), `node tryout/quote-motion-page.cjs` makes the one-file page with the real voice.
+**Next step:** he picks; the style moves into `workshop/three/player.js` as an option for quote cards (a lesson
+line, so older videos get it by adding that line), with a test and a row in `docs/3d-tricks.md`.
+
