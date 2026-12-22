@@ -1,0 +1,376 @@
+# "How We Pray" lesson 6, a 3D click-along (Dec 22, 2026). Home base is the convent garden; the host is Sister, an Eastern Catholic
+# nun. It cuts away to the shepherds' hill on the night Jesus was born (the angels), a chapel with three candles that burn close
+# together (a little picture of the Holy Trinity), the making of the stars and the earth, a hill where a family prays under the
+# stars until the sun comes up, and an Eastern and a Roman church side by side with angels over them, where the whole prayer is
+# prayed in the Western and then the Eastern words. God the Father is never drawn.
+title: "The Glory Be"
+slug: the-glory-be
+status: draft
+course: pray-3d
+number: 6
+excerpt: >-
+  A very short prayer that gives glory to God, the Father, the Son, and the Holy Spirit. What the words mean, and how we pray it, East and West. For kids.
+watch_id: the-glory-be
+kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, life-of-jesus, how-we-live, mercy, mary, how-we-pray, ways-to-pray, glory-be]
+kicker: How We Pray · Lesson 6
+voice:
+  speaker: "qwen:pray"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#3d2470", "#8a4fb0", "#ffe2a0"]
+  title: "The Glory Be"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.3
+  hero:
+    - { kit: glory-bethlehem, scale: 0.66, pos: [0, -0.02, -0.5] }
+    - { figure: angel-halo-pray, size: 1.3, pos: [0, 1.0, 0.1], face: 0, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: angel-halo-pray, size: 1.25, pos: [-1.55, 0.4, 0.2], face: 0.3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#8a5a3a" } }
+    - { figure: angel-halo-pray, size: 1.25, pos: [1.55, 0.4, 0.2], face: -0.3, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#e8c090" } }
+stage:
+  set: sisters-garden
+  cast:
+    sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#e0b858", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3f78c2", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#9a5ac0", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", shirt: "#e8903a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "The Glory Be" }
+  away:
+    field:
+      set: glory-field
+      cast:
+        ang-1: { body: woman, figure: angel-halo-pray, mark: sky-1, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        ang-2: { body: woman, figure: angel-halo-pray, mark: sky-2, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        ang-3: { body: woman, figure: angel-halo-pray, mark: sky-3, hidden: true, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#e8c090" } }
+        ang-4: { body: woman, figure: angel-halo-pray, mark: sky-4, hidden: true, look: { hair: "#7a4a24", eyes: "#2a1a10", skin: "#d8a070" } }
+        ang-5: { body: woman, figure: angel-halo-pray, mark: sky-5, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        ang-6: { body: woman, figure: angel-halo-pray, mark: sky-6, hidden: true, look: { hair: "#a8582a", eyes: "#2a1a10", skin: "#f6d2b0" } }
+        ang-7: { body: woman, figure: angel-halo-pray, mark: sky-7, hidden: true, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c68c5a" } }
+        shep-1: { body: man, figure: shepherd-idle, mark: shep-1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#9a6a42", shoes: "#5a3b26" } }
+        shep-2: { body: man, figure: jesse-idle, mark: shep-2, look: { eyes: "#2a1a10", skin: "#d8a878" } }
+        shep-3: { body: child, figure: samuel-idle, mark: shep-3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e" } }
+      props:
+        flock: { kit: sheep-flock, mark: flock }
+        fire: { kit: campfire, mark: fire }
+    candles:
+      set: glory-candles
+      cast:
+        girl-c: { body: child-girl, figure: child-girl-idle, mark: left, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e8b83a", shoes: "#3a2a20" } }
+        boy-c: { body: child, figure: child-idle, mark: right, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f9a6a", shoes: "#3a2a20" } }
+    making: { set: creation }
+    hill:
+      set: glory-hill
+      cast:
+        boy-h: { body: child, figure: child-orans, mark: kid-1, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e8574a", shoes: "#3a2a20" } }
+        girl-h: { body: child-girl, figure: child-girl-orans, mark: kid-2, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#f0c83a", shoes: "#3a2a20" } }
+        mom-h: { body: woman, figure: woman-idle, mark: mom, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#3f8a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-h: { body: man-beard, figure: man-beard-idle, mark: dad, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#5a5aa8", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    churches:
+      set: glory-together
+      cast:
+        sister-t: { body: woman, figure: east-nun-idle, mark: e-1, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+        girl-t: { body: child-girl, figure: child-girl-idle, mark: e-2, recolor: { "#3399cc": skin }, look: { hair: "#a8582a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a9ad0", shoes: "#3a2a20" } }
+        man-t: { body: man-beard, figure: man-beard-idle, mark: e-3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#3a6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        boy-t: { body: child, figure: child-idle, mark: e-4, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f0b632", shoes: "#3a2a20" } }
+        kid-t: { body: child, figure: child-idle, mark: w-2, recolor: { "#3399cc": skin }, look: { hair: "#e0b858", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3f78c2", shoes: "#3a2a20" } }
+        gma-t: { body: grandmother, figure: grandmother-idle, mark: w-1, look: { eyes: "#2a1a10", skin: "#e8c090", dress: "#4a5a8a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        girl-w: { body: child-girl, figure: child-girl-idle, mark: w-3, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#d8609a", shoes: "#3a2a20" } }
+        man-w: { body: man, figure: man-idle, mark: w-4, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a3a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        up-1: { body: woman, figure: angel-halo-pray, mark: up-1, hidden: true, size: 0.9, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        up-2: { body: woman, figure: angel-halo-pray, mark: up-2, hidden: true, size: 0.9, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        up-3: { body: woman, figure: angel-halo-pray, mark: up-3, hidden: true, size: 0.9, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#e8c090" } }
+        up-4: { body: woman, figure: angel-halo-pray, mark: up-4, hidden: true, size: 0.9, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c68c5a" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  # 1. We praise God
+  - id: lead-1
+    say: Welcome back! Today we learn a very short prayer, the Glory Be. When we pray it, we praise God! The Catechism says
+    cues:
+      - { at: 0, camera: wide, card: none, show: [sister, kid, board], sister: wave, kid: hands-back }
+      - { at: Today we, sister: stand }
+      - { at: When we pray, sister: pray-standing, kid: stand }
+      - { at: The Catechism, camera: talk, sister: point }
+
+  - id: quote-1
+    say: Praise is the form of prayer which recognizes most immediately that God is God.
+    quote: { cite: Catechism 2639, highlight: God is God }
+    cues:
+      - { at: 0, card: quote, sister: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Praise means telling God how great and good he is, just because he is God!
+      On the night Jesus was born, angels filled the sky. Glory to God, they said!
+    cues:
+      - { at: 0, camera: talk, sister: stand }
+      - { at: On the night, go: field, camera: wide }
+      - { at: angels filled, camera: sky, light: field.glory, show: [ang-1, ang-2, ang-3, ang-4, ang-5, ang-6, ang-7], shep-1: { head: up }, shep-2: { head: up }, shep-3: { head: up } }
+
+  - id: praise
+    say: "How do we praise God? ask for a pony, tell him how great he is, or play a game?"
+    ask:
+      choose:
+        - { text: "Ask for a pony", say: "ask for a pony" }
+        - { text: "Tell him how great he is", say: "tell him how great he is" }
+        - { text: "Play a game", say: "play a game" }
+      answer: 2
+      recap: { say: "How do we praise God? ask for a pony, tell him how great he is, or play a game?", q: "How do we praise God?", cues: [{ at: 0, sister: think, kid: think }, { at: tell him, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
+
+  # 2. The Father, the Son, and the Holy Spirit
+  - id: lead-2
+    say: That's right! God is one God, in three Persons. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
+      - { at: God is one, camera: talk, sister: stand }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-2
+    say: the Godhead of the Father, Son and Holy Spirit is one, their glory equal
+    quote: { cite: Catechism 266, highlight: their glory equal }
+    cues:
+      - { at: 0, card: quote, sister: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      The three Persons are equal, and there is only one God!
+      Look at these three candles! They are a little picture of the Holy Trinity.
+      But God is greater than any picture!
+    cues:
+      - { at: 0, camera: talk, sister: stand }
+      - { at: Look, go: candles, camera: wide }
+      - { at: They are, light: candles.glow }
+
+  - id: who
+    say: "Who do we give glory to? a king, the moon, or the Father, the Son, and the Holy Spirit?"
+    ask:
+      choose:
+        - { text: "A king", say: "a king" }
+        - { text: "The moon", say: "the moon" }
+        - { text: "The Father, the Son, and the Holy Spirit", say: "the Father, the Son, and the Holy Spirit" }
+      answer: 3
+      recap: { say: "Who do we give glory to? a king, the moon, or the Father, the Son, and the Holy Spirit?", q: "Who do we give glory to?", cues: [{ at: 0, sister: hands-back, kid: stand }, { at: the Father, sister: cross-east, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: think, kid: hands-back }
+
+  # 3. In the beginning, now, and always
+  - id: lead-3
+    say: The Holy Trinity! How long has God been God? In the Catechism, a psalm says to God
+    cues:
+      - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
+      - { at: How long, sister: think, kid: think }
+      - { at: In the Catechism, go: hill, camera: card }
+
+  - id: quote-3
+    say: you are the same, and your years have no end.
+    quote: { cite: Catechism 212, highlight: no end }
+    cues:
+      - { at: 0, camera: card, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      God has no beginning. Before there were any stars, there was God! He made the whole wide world.
+      Today, he is God, and he loves us. And he will always be God! World without end means always.
+    cues:
+      - { at: 0, light: creation.light }
+      - { at: there was God, light: [creation.bang, creation.earth, creation.life] }
+      - { at: He made, go: making, camera: earth }
+      - { at: "Today, he", go: hill, camera: wide }
+      - { at: And he will, light: hill.dawn }
+      - { at: World without, camera: far }
+
+  - id: long
+    say: "How long will God be God? always and forever, until bedtime, or until Tuesday?"
+    ask:
+      choose:
+        - { text: "Always and forever", say: "always and forever" }
+        - { text: "Until bedtime", say: "until bedtime" }
+        - { text: "Until Tuesday", say: "until Tuesday" }
+      answer: 1
+      recap: { say: "How long will God be God? always and forever, until bedtime, or until Tuesday?", q: "How long will God be God?", cues: [{ at: 0, sister: think, kid: hands-back }, { at: until bedtime, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: stand }
+
+  # 4. We pray it, East and West, with the angels
+  - id: lead-4
+    say: Forever! We pray the Glory Be with psalms, with the Rosary, and in church. When the Church sings, an Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: hands-back }
+      - { at: We pray, sister: pray-standing, kid: stand }
+      - { at: and in church, go: churches, camera: card }
+
+  - id: quote-4
+    say: the Church is united with the angelic choirs in glorifying the Most Holy Trinity.
+    quote: { cite: Christ – Our Pascha 621, highlight: united with the angelic choirs }
+    cues:
+      - { at: 0, camera: card, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      We praise God with the angels! In Eastern churches, we pray it again and again. We make the Sign of the Cross, and we bow.
+      Many Roman Catholics bow their heads, too.
+    cues:
+      - { at: 0, camera: wide, light: together.glory, show: [up-1, up-2, up-3, up-4] }
+      - { at: In Eastern, camera: east }
+      - { at: We make, sister-t: cross-east, girl-t: cross-east, man-t: cross-east, boy-t: cross-east }
+      - { at: and we bow, sister-t: { head: down }, girl-t: { head: down }, man-t: { head: down }, boy-t: { head: down } }
+      - { at: Many Roman, camera: west, kid-t: { pose: pray-standing, head: down }, gma-t: { head: down }, girl-w: { head: down }, man-w: { head: down } }
+      - { at: end, sister-t: { head: ahead }, girl-t: { head: ahead }, man-t: { head: ahead }, boy-t: { head: ahead }, kid-t: { head: ahead }, gma-t: { head: ahead }, girl-w: { head: ahead }, man-w: { head: ahead } }
+
+  - id: ready
+    say: Now, let us pray it together. First, as Roman Catholics pray it.
+    pad: 0.4
+    cues:
+      - { at: 0, camera: wide }
+      - { at: "First", camera: west }
+
+  - id: west-1
+    say: Glory be to the Father,
+    pad: 1.1
+    cues:
+      - { at: 0, camera: west, kid-t: { head: down }, gma-t: { head: down }, girl-w: { head: down }, man-w: { head: down } }
+  - id: west-2
+    say: and to the Son,
+    pad: 1.1
+  - id: west-3
+    say: and to the Holy Spirit.
+    pad: 1.1
+  - id: west-4
+    say: As it was in the beginning,
+    pad: 1.1
+    cues:
+      - { at: 0, kid-t: { head: ahead }, gma-t: { head: ahead }, girl-w: { head: ahead }, man-w: { head: ahead } }
+  - id: west-5
+    say: is now, and ever shall be,
+    pad: 1.1
+  - id: west-6
+    say: world without end. Amen.
+    pad: 1.1
+
+  - id: ready-east
+    say: And now, as Eastern Catholics pray it.
+    pad: 0.5
+    cues:
+      - { at: 0, camera: east }
+
+  - id: east-1
+    say: Glory be to the Father,
+    pad: 1.1
+    cues:
+      - { at: 0, camera: east, sister-t: cross-east, girl-t: cross-east, man-t: cross-east, boy-t: cross-east }
+  - id: east-2
+    say: and to the Son,
+    pad: 1.1
+  - id: east-3
+    say: and to the Holy Spirit,
+    pad: 1.1
+    cues:
+      - { at: 0, sister-t: { pose: pray-standing, head: down }, girl-t: { pose: pray-standing, head: down }, man-t: { pose: pray-standing, head: down }, boy-t: { pose: pray-standing, head: down } }
+  - id: east-4
+    say: now and for ever and ever. Amen.
+    pad: 1.8
+    cues:
+      - { at: 0, camera: wide, sister-t: { head: ahead }, girl-t: { head: ahead }, man-t: { head: ahead }, boy-t: { head: ahead } }
+
+  - id: when
+    say: "When can we pray the Glory Be? only on birthdays, any time at all, or only in the rain?"
+    ask:
+      choose:
+        - { text: "Only on birthdays", say: "only on birthdays" }
+        - { text: "Any time at all", say: "any time at all" }
+        - { text: "Only in the rain", say: "only in the rain" }
+      answer: 2
+      recap: { say: "When can we pray the Glory Be? only on birthdays, any time at all, or only in the rain?", q: "When can we pray the Glory Be?", cues: [{ at: 0, sister: stand, kid: think }, { at: any time, s2: stand, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: stand, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. Which sentence goes on the board? God is always God. God is getting old. Or, God was born last year?
+    ask:
+      choose:
+        - { text: "God is always God.", say: "God is always God" }
+        - { text: "God is getting old.", say: "God is getting old" }
+        - { text: "God was born last year.", say: "God was born last year" }
+      answer: 1
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? Only grown-ups can pray the Glory Be."
+        q: "True or false? Only grown-ups can pray the Glory Be."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, sister: hands-back, kid: hands-back }, { at: can pray, s1: stand, s2: think }]
+      then: { kid: reach, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], sister: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: stand, s2: hands-back }
+      - { at: Now you're, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, sister: hands-back }
+      - { at: God is getting, s1: think }
+
+  - id: taught
+    say: Your class learned it! Great teaching!
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, sister: stand, s1: wave, s2: arms-crossed }
+      - { at: Great teaching, sister: point, s1: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, sister: stand }
+
+  - id: goodbye
+    say: Great remembering! Tonight, pray the Glory Be with your family, and with the angels. See you next time!
+    cues:
+      - { at: 0, camera: end, sister: stand, kid: stand, s1: hands-back, s2: stand }
+      - { at: Tonight, sister: pray-standing, kid: pray-standing }
+      - { at: See you, sister: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: praise, label: "Catechism of the Catholic Church (prayer of praise)", url: "https://www.vatican.va/archive/ENG0015/__P9A.HTM" }
+  - { id: trinity, label: "Catechism of the Catholic Church (the Holy Trinity)", url: "https://www.vatican.va/archive/ENG0015/__P17.HTM" }
+  - { id: always, label: "Catechism of the Catholic Church (God alone is)", url: "https://www.vatican.va/archive/ENG0015/__P16.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: To praise God is to give him glory because he is God, not for what he gives us; the angels praised God on the night Jesus was born.
+    in: [lead-1, quote-1, explain-1, praise]
+    quotes:
+      - { from: praise, cite: CCC 2639, text: "Praise is the form of prayer which recognizes most immediately that God is God." }
+      - { from: praise, cite: CCC 2639, text: "gives him glory, quite beyond what he does, but simply because" }
+    note: The angels are Luke 2:13-14, told in our own words. Luke writes that the angels were praising God and saying it; we say "said".
+  - says: We give glory to the Father, the Son and the Holy Spirit, one God in three Persons, equal in glory.
+    in: [lead-2, quote-2, explain-2, who]
+    quotes:
+      - { from: trinity, cite: CCC 266, text: "the Godhead of the Father, Son and Holy Spirit is one, their glory equal, their majesty coeternal" }
+      - { from: trinity, cite: CCC 253, text: "We do not confess three Gods, but one God in three persons" }
+    note: The three candles are called "a little picture" on purpose, and "God is greater than any picture"; the flames are not said to be parts of God.
+  - says: God has no beginning and no end; he was before all he made, he is now, and he always will be.
+    in: [lead-3, quote-3, explain-3, long]
+    quotes:
+      - { from: always, cite: CCC 212, text: "but you are the same, and your years have no end." }
+      - { from: always, cite: CCC 212, text: "from everlasting to everlasting" }
+    note: The psalm in CCC 212 is Psalm 102:26-27.
+  - says: In its singing the Church praises the Holy Trinity with the angels. Eastern Catholics cross themselves and bow at these words; many Roman Catholics bow their heads.
+    in: [lead-4, quote-4, explain-4, ready, west-1, west-2, west-3, west-4, west-5, west-6, ready-east, east-1, east-2, east-3, east-4, when]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 621, text: "the Church is united with the angelic choirs in glorifying the Most Holy Trinity." }
+      - { from: cop, cite: "Christ – Our Pascha, prayers", text: "Glory be to the Father and to the Son and to the Holy Spirit, now and for ever and ever. Amen." }
+    note: The Eastern words are as Christ – Our Pascha prints them ("Doxology", in its prayers). The bows are custom, not a rule.

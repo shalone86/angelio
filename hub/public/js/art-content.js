@@ -874,6 +874,9 @@ export const CHECKLISTS = [
       { slug: "lesson-braided-loaf", label: "Braided loaf", size: [71, 12], download: "lesson3d:lesson-braided-loaf", note: "The Our Father: the big loaf of daily bread, in one of the lesson's two pictures." },
       { slug: "lesson-bread-table", label: "Table with bread", size: [95, 39], download: "lesson3d:lesson-bread-table", note: "The Our Father: the loaf on a small table with a red stitched cloth, in one of the lesson's two pictures." },
       { slug: "lesson-flower-knoll", label: "Little hill with flowers", size: [65, 14], download: "lesson3d:lesson-flower-knoll", note: "The Our Father: the round green hill Jesus stands on, in one of the lesson's two pictures." },
+      { slug: "lesson-three-candles", label: "Three candles on one stand", size: [31, 49], download: "lesson3d:lesson-three-candles", note: "The Glory Be: three candles, all the same, that burn close together, a little picture of the Holy Trinity. They are in one of the lesson's pictures too." },
+      { slug: "lesson-three-rings-window", label: "Window with three joined rings", size: [63, 63], download: "lesson3d:lesson-three-rings-window", note: "The Glory Be: the round stained-glass window over the three candles. Three golden rings joined together are an old sign of the Holy Trinity." },
+      { slug: "lesson-glory-bethlehem", label: "Little town of Bethlehem", size: [64, 27], download: "lesson3d:lesson-glory-bethlehem", note: "The Glory Be: the town on its hill under the angels, in the lesson's picture and behind the shepherds. The file itself is 82 wide and 35 tall." },
     ],
   },
   {
@@ -1068,6 +1071,8 @@ export const CHECKLISTS = [
       { slug: "child-girl-kneel-forward", label: "Girl kneeling, hands forward", size: [16, 24], download: "variation:child-girl-kneel-forward" },
       { slug: "child-girl-kneel-up-front", label: "Girl kneeling, hands up in front", size: [16, 24], download: "variation:child-girl-kneel-up-front" },
       { slug: "child-girl-kneel-out", label: "Girl kneeling, arms straight out", size: [16, 24], download: "variation:child-girl-kneel-out" },
+      { slug: "child-orans", label: "Child standing, arms straight out", size: [16, 24], download: "variation:child-orans", note: "The Glory Be: a boy praying under the stars. Your standing child, only the arms moved, a sleeve and one hand." },
+      { slug: "child-girl-orans", label: "Girl standing, arms straight out", size: [16, 24], download: "variation:child-girl-orans", note: "The Glory Be: a girl praying under the stars. Your standing girl, only the arms moved, a sleeve and one hand." },
       { slug: "mary-walk", label: "Mary walking", size: [16, 24], download: "variation:mary-walk" },
       { slug: "mary-kneel", label: "Mary praying", size: [16, 24], download: "variation:mary-kneel" },
       { slug: "joseph-walk", label: "Joseph walking", size: [16, 24], download: "variation:joseph-walk" },
