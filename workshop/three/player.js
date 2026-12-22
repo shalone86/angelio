@@ -406,9 +406,18 @@
         const r0 = placed[0], x0 = Math.min(...placed.map((r) => r.x)), x1 = Math.max(...placed.map((r) => r.x + r.w));
         const top = Math.min(...placed.map((r) => r.y)), qw = a.recapOf ? r0.w : x1 - x0, qx = a.recapOf ? r0.x : x0, qy = a.recapOf ? r0.y : top;
         c.globalAlpha = smooth((t - a.t0) / 0.4) * out; c.fillStyle = "#fff4e0"; c.font = `800 ${qfs}px ${FONT_D}`;
-        c.save(); c.shadowColor = "rgba(0,0,0,0.75)"; c.shadowBlur = 8;
-        wrapText(c, a.q, qw).forEach((l, i, arr) => c.fillText(l, qx, qy - 18 - (arr.length - 1 - i) * qlh));
-        c.restore();
+        if (MISSAL && tf && !a.recapOf) {                               // the missal look: the statement on its own slip of paper, so it reads over a bright room
+          const pw = Math.min(W - 64, Math.max(x1 - x0, 600)), lines = wrapText(c, a.q, pw - 48), ph = lines.length * qlh + 30, px = (x0 + x1 - pw) / 2, py = top - 18 - ph;
+          c.save(); c.shadowColor = "rgba(0,0,0,0.45)"; c.shadowBlur = 14; c.shadowOffsetY = 4; c.fillStyle = CREAM; rr(c, px, py, pw, ph, 3); c.fill(); c.restore();
+          rule(c, px, py, pw, ph, 5);
+          c.fillStyle = INK; c.textAlign = "center";
+          lines.forEach((l, i) => c.fillText(l, px + pw / 2, py + 15 + qfs * 0.82 + i * qlh));
+          c.textAlign = "left";
+        } else {
+          c.save(); c.shadowColor = "rgba(0,0,0,0.75)"; c.shadowBlur = 8;
+          wrapText(c, a.q, qw).forEach((l, i, arr) => c.fillText(l, qx, qy - 18 - (arr.length - 1 - i) * qlh));
+          c.restore();
+        }
         c.globalAlpha = 1;
       }
       a.choices.forEach((ch, i) => {

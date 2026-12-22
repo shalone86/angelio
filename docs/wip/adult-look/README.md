@@ -1,8 +1,9 @@
 # The grown-up look for the Catechism series (try-out)
 
 **Status (Dec 22, 2026):** the first grown-up lesson, **Confession** (section 9), is **approved by him** (script and
-questions Dec 21; the interactive page and the video Dec 22: "Approved"), `status: reviewed`. It is not on
-catholiccourses.org yet. The three tall people are real character files on his Drawings checklist, the
+questions Dec 21; the interactive page and the video Dec 22: "Approved"), `status: reviewed`. The second,
+**Marriage** (section 10), is written and staged and **waits for his approval of the script** (no voice yet). Neither
+is on catholiccourses.org yet: how they get there is his choice (section 11). The three tall people are real character files on his Drawings checklist, the
 Caravaggio light and the gallery are in the engine, and the missal cards are in the real player (section 8). His
 kids lessons are unchanged, and `npm test` checks that.
 **His choices (Dec 21, 2026):** tall style **2, double detail** (his head doubled, a finer body), and **Caravaggio
@@ -17,10 +18,10 @@ and build the script for you to approve").
 His answers on the draft (Dec 21): the music stays (**Amazing Grace, quiet**); the tall people are for the **grown-up
 site only** (not in the kids' Voxel Diorama, no stickers); the voice is made **on his Mac** (his local voices, not
 Cloudflare: "to save on cloudflare tokens, and the voices sound better").
-**Next step (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson (quotes and script first, for
-his approval); B, the interactive player's buttons in the missal look (not the kids' yellow): **done**, section 8; C, how the video and
-the interactive lesson get onto catholiccourses.org. Earlier list:
-the marriage lesson (the wedding set is ready, section 6), and getting finished videos onto the courses site.
+**Next step (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script and staging done,
+his approval asked** (section 10); after his yes, the voice on his Mac (`qwen:storyteller`, as for Confession), the
+speech check, the video. B, the player's buttons in the missal look: **done**, section 8. C, onto
+catholiccourses.org: **looked into, his choice asked** (section 11); build what he picks.
 **Where it lives (his choice, Dec 21):** the lessons are made here, in `workshop/`, because the engine, his church,
 the confessional and the wedding set are here and are shared with the kids lessons; a second copy in the courses repo
 would drift. `shalone86/catholic-courses` is The Catholic Sketchbook site (reader and books, no video engine): it
@@ -165,7 +166,7 @@ The clip: `confession.mp4` (the first minute of the video, with its voice and mu
 **The interactive lesson** (the click-along: Play along or Just watch) is an artifact on his claude.ai account,
 "Confession (grown-up 3D lesson)" (slug `fde1b4d9-4531-4421-87d8-74cd304cdcc2`, private to him): he asked to be
 sent it that way. `node tryout/artifact-page.cjs` makes its page again (voice as MP3, title, search line); publish
-it to the same slug so his link stays.
+it to the same slug so his link stays (updated Dec 22 with the grown-up buttons).
 
 - **Does:** six exact quotations (Catechism 1446, 1441, 1491, 1467, 1468; Christ – Our Pascha 456, East beside
   West), five questions, the list at the end. The host goes to confession himself, so the three acts are seen:
@@ -182,6 +183,50 @@ it to the same slug so his link stays.
 
 New in the engine for it (`docs/3d-tricks.md`): `caravaggio:` beside any room, a lesson's own `marks:` and `shots:`,
 the `gallery` kit, and the three tall people as real files (`tools/tall-cast.mjs`).
+
+## 10. The second lesson: Marriage
+
+`workshop/courses/grown-ups-3d/02-marriage/` (`status: draft`: **not approved yet**). The script for him to read:
+**`marriage-script.md`** (821 words, about 7 and a half minutes; Confession is 717 and 6:40).
+
+![Stills from the draft: the aisle, before the priest, the consent, the blessing, the Crowning, a quotation, true or false, the gallery, Murillo's Cana](marriage.jpg)
+
+- **Does:** six exact quotations (Catechism 1601, 1626, 1640, 1652, 1642; Christ – Our Pascha 480, the Crowning
+  beside the Latin rite), five questions (one true/false, on nullity), the list at the end. A bride and groom come
+  up the aisle, give their consent looking at each other, kneel for the blessing and walk out; the host and the
+  woman of the Confession lesson are the witnesses. Two cut-aways: an Eastern Catholic church (the crowns rise onto
+  their heads) and a gallery with Murillo's Marriage Feast at Cana (from his own Free Catholic Gallery). Every
+  quotation and question was looked at at video size and on the real page at phone width: no face is under a card.
+  Nobody walks into anything (the engine's check). The quotation check passes.
+- **Doesn't:** no voice yet (beeps stand in until he approves the words), so every time is an estimate. No intro
+  or outro. **Left out on purpose, his to decide:** the divorced and civilly remarried (Catechism 1650 to 1651).
+  The bride and groom are the tall host and woman recolored (no veil, no suit of their own). The walk out is seen
+  from behind, small.
+
+New for it: a true/false statement on a paper slip (missal look), `over:` and `size:` on the wedding crowns, and
+three rows in `docs/3d-tricks.md` (looking at each other under one light, a quotation shot, the crowns).
+
+## 11. Onto catholiccourses.org (C): what is there, and three ways
+
+**What is there today (looked at Dec 22):** catholiccourses.org is his **Ghost** site ("Free Catholic Courses"):
+courses at `/topic/…`, lessons at `/lesson/…`, each lesson a post with its video (an MP4 kept on the site itself)
+and a "my learning" page. It sits behind Cloudflare. The `shalone86/catholic-courses` repo is a different site, The
+Catholic Sketchbook (catholicsketchbook.com): nothing there serves catholiccourses.org.
+
+**Ready now:** `node tryout/site-page.cjs <course>/<lesson> <out.html>` makes a lesson's click-along as **one file
+that asks nothing of any other server** (three.js and the letters inside; Confession: 9.1 MB; played with every
+outside request blocked: it runs). It has Play along and Just watch, so it can stand in for the MP4.
+
+| way | what he gets | what it needs |
+|---|---|---|
+| **1. A lesson post with the click-along in a frame** | Each grown-up lesson is a normal lesson on the site as it is, the interactive lesson on top, the words and sources under it. | The one file served from catholiccourses.org itself by a small Cloudflare Worker on one path (say `/3d/…`), and one HTML card in the post. |
+| **2. A lesson post with the MP4 only** | Exactly like his other lessons there. No questions to tap. | Uploading the MP4 (53 MB) as he does now. |
+| **3. Revamp first** | The whole site rebuilt off Ghost (like Angelio), lessons and kids videos in one new design. | A big job of its own; nothing goes up until it is done. |
+
+**Doesn't (yet):** nothing is built on the site, and nothing was changed in either repo for it. The kids videos
+("exactly off Angelio") are MP4s in Watch & Sing's library: under way 1 or 2 each becomes a lesson post that plays
+that same file; how many and in what order is his list to make. Publishing to Ghost needs his Ghost key, which
+lives on his Mac.
 
 ## Earlier: the gallery with a real painting
 
@@ -231,6 +276,13 @@ five mock-ups: `tryout/cards-mock.html`, made into `cards.jpg` by `node tryout/c
 fonts from npm, `@fontsource/…`; three stills of the clip named aisle, confess and wed).
 
 The .vox files: `node docs/wip/adult-look/tryout/tall-vox.mjs` (run from anywhere; needs nothing running).
+
+Staging a real lesson (sections 9 and 10; the studio running): `node tryout/lesson-times.cjs <id> [times.json]`
+(when each section starts), `node tryout/lesson-stills.cjs <id> <folder> <s,s,…>` (single video frames in seconds;
+add `phone` for the real page at phone width), `python3 tryout/lesson-sheets.py …` (labelled sheets),
+`node tryout/card-check.cjs` (heads under a card), `node tryout/collide.cjs <id>` (walks into things),
+`node tryout/lesson-video.cjs <id> <work> <out.mp4> [fps]` (the whole video), `node tryout/script-page.cjs`
+(the script pages), `node tryout/artifact-page.cjs` and `node tryout/site-page.cjs` (the one-file click-along).
 
 Don't commit steps 1 and 2 (or what `cast-install.sh` copies): `workshop/test/three.test.js` plays every lesson in
 `courses/`, and `tools/lesson3d-sync.mjs` would send the try-out kits to Watch & Sing.

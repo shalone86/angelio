@@ -233,7 +233,9 @@
   };
 
   // The two wedding crowns. At mark `crowns` (the tray). Tap `crowns`; part `lift` carries them over the couple's heads.
-  PROPS["east-crowns"] = function (THREE, { glow }) {
+  // For the tall people (their heads are higher and smaller): `over: 1.21, size: 0.78` on the prop's line.
+  PROPS["east-crowns"] = function (THREE, { glow, spec = {} }) {
+    const over = spec.over ?? 1.27, big = spec.size ?? 1.37;               // how high they end, and how big (1 = as made)
     const group = new THREE.Group();
     const gold = new THREE.MeshPhongMaterial({ color: GOLD, emissive: "#5a3e06", shininess: 80 }), red = new THREE.MeshLambertMaterial({ color: "#a8202c" });
     const crown = (i) => {
@@ -252,9 +254,9 @@
     let lift = 0;
     const place = (idle) => crowns.forEach((c, i) => {
       const p = smooth(lift), [rx, ry, rz] = c.rest;
-      const tx = COUPLE[i][0] - CROWN_TABLE[0], ty = 1.27 - 0.77, tz = COUPLE[i][1] - CROWN_TABLE[2];
+      const tx = COUPLE[i][0] - CROWN_TABLE[0], ty = over - 0.77, tz = COUPLE[i][1] - CROWN_TABLE[2];
       c.g.position.set(rx + (tx - rx) * p, ry + (ty - ry) * p + Math.sin(p * Math.PI) * 0.35 + (p > 0.99 ? Math.sin((idle || 0) * 1.6 + i) * 0.012 : 0), rz + (tz - rz) * p);
-      c.g.scale.setScalar(0.62 + 0.75 * p);                                 // full size over their heads (his people's heads are big)
+      c.g.scale.setScalar(0.62 + (big - 0.62) * p);                         // full size over their heads (his people's heads are big)
       c.sh.material.uniforms.amt.value = 0.15 + p * 0.5;
     });
     place(0);

@@ -1,25 +1,54 @@
-// node docs/wip/adult-look/tryout/script-page.cjs: the Confession lesson's words as a page he can read on his phone
-// (docs/wip/adult-look/confession-script.md): each line, each quotation with its link, each question with its answer.
-// Run it again after the lesson's words change. (Needs the workshop's packages: cd workshop && npm install.)
+// node docs/wip/adult-look/tryout/script-page.cjs [confession|marriage]: a grown-up lesson's words as a page he can read
+// on his phone (docs/wip/adult-look/<name>-script.md): each line, each quotation with its link, each question with its
+// answer. No name: every lesson. Run it again after a lesson's words change. (Needs the workshop's packages:
+// cd workshop && npm install.)
 const path = require("path"), fs = require("fs"), ROOT = path.join(__dirname, "../../../..");
 const yaml = require(path.join(ROOT, "workshop/node_modules/yaml"));
-const ID = "grown-ups-3d/01-confession";
-// what is on screen, by section (kept here: the lesson file says it in cues)
-const SEEN = {
-  title: "The host walks up the aisle of a dark church.",
-  "lead-1": "Cut to the confessional: the priest inside, a woman lighting a candle.",
-  "explain-1": "The host comes and stands in line.",
-  "lead-2": "Close on the priest.",
-  "lead-east": "Cut to an Eastern Catholic church: confession before the icon of Christ, the priest standing beside.",
-  "lead-3": "Back in the Latin church. The host goes to the kneeler.",
-  "quote-3": "He kneels. The light over the door goes on.",
-  "explain-3": "The priest raises his hand at the words of absolution.",
-  "lead-4": "From the front: the woman is next in line, praying.",
-  "lead-5": "The host gets up, goes to a pew and prays his penance.",
-  "explain-5": "Cut to a gallery: Rembrandt's Return of the Prodigal Son, then close on the father's hands.",
-  often: "The woman kneels for her turn.",
-  goodbye: "The list of what we learned.",
+// per lesson: its folder, the status line, and what is on screen by section (kept here: the lesson file says it in cues)
+const LESSONS = {
+  confession: {
+    id: "grown-ups-3d/01-confession", title: "Confession", length: "about 6 minutes 40",
+    status: `**Status (Dec 21, 2026):** he approved this script and its five questions ("Good, go on to the voice"). The voice is
+his storyteller (made on his Mac, every line checked with Whisper). He approved the lesson Dec 22 ("Approved").`,
+    seen: {
+      title: "The host walks up the aisle of a dark church.",
+      "lead-1": "Cut to the confessional: the priest inside, a woman lighting a candle.",
+      "explain-1": "The host comes and stands in line.",
+      "lead-2": "Close on the priest.",
+      "lead-east": "Cut to an Eastern Catholic church: confession before the icon of Christ, the priest standing beside.",
+      "lead-3": "Back in the Latin church. The host goes to the kneeler.",
+      "quote-3": "He kneels. The light over the door goes on.",
+      "explain-3": "The priest raises his hand at the words of absolution.",
+      "lead-4": "From the front: the woman is next in line, praying.",
+      "lead-5": "The host gets up, goes to a pew and prays his penance.",
+      "explain-5": "Cut to a gallery: Rembrandt's Return of the Prodigal Son, then close on the father's hands.",
+      often: "The woman kneels for her turn.",
+      goodbye: "The list of what we learned.",
+    },
+  },
+  marriage: {
+    id: "grown-ups-3d/02-marriage", title: "Marriage", length: "about 7 and a half minutes",
+    status: `**Status (Dec 22, 2026): waiting for him.** He picked the topic ("I want to do A B and C"); this script and its five
+questions are a first draft for him to approve or change. After that: the voice (on his Mac), then the video.
+**Left out on purpose, his to decide:** the divorced and civilly remarried (Catechism 1650 to 1651).`,
+    seen: {
+      title: "A bride and groom come up the aisle arm in arm.",
+      "lead-1": "They stop before the priest. Two witnesses stand by: the host and the woman of the Confession lesson.",
+      "lead-2": "The rings on their cushion.",
+      "explain-2": "Past the priest's shoulder: they look at each other. He raises his hand at the blessing.",
+      "lead-east": "Cut to an Eastern Catholic church: another couple before the tetrapod, then the two crowns on their table.",
+      "quote-east": "The crowns rise and settle on their heads.",
+      "lead-3": "Back in the Latin church.",
+      "quote-3": "They kneel. The priest blesses them.",
+      "lead-4": "They stand.",
+      "explain-5": "Cut to a gallery: Murillo's Marriage Feast at Cana, then in to Christ, the bride and the groom at the table. Then the church again: the couple walk out down the aisle, arm in arm.",
+      remember: "The five questions again, one by one.",
+      goodbye: "The list of what we learned.",
+    },
+  },
 };
+for (const name of process.argv[2] ? [process.argv[2]] : Object.keys(LESSONS)) {
+const { id: ID, title, status, length, seen: SEEN } = LESSONS[name];
 const L = yaml.parse(fs.readFileSync(path.join(ROOT, "workshop/courses", ID, "lesson.yml"), "utf8"));
 const src = Object.fromEntries(L.sources.map((s) => [s.id, s]));
 const link = (cite) => { for (const c of L.claims) for (const q of c.quotes) if (q.cite.replace("CCC", "Catechism") === cite || q.cite === cite) return src[q.from].url; return ""; };
@@ -31,14 +60,14 @@ for (const s of L.sections) {
   else if (s.ask) { n++; out.push(`**Question ${n}.** ${say}\n` + (s.ask.choose || []).map((x, i) => `- ${i + 1 === s.ask.answer ? "**" + (x.text ?? x) + "** ✓" : (x.text ?? x)}`).join("\n")); }
   else if (say) out.push(say);
 }
-const head = `# Confession: the script
+const head = `# ${title}: the script
 
-**Status (Dec 21, 2026):** he approved this script and its five questions ("Good, go on to the voice"). The voice is
-his storyteller (made on his Mac, every line checked with Whisper). He approved the lesson Dec 22 ("Approved"). The quotations are exact and checked against their sources (\`npm run check\`). ${words} words, about 6 minutes 40. No intro or outro (his to write if he
+${status} The quotations are exact and checked against their sources (\`npm run check\`). ${words} words, ${length}. No intro or outro (his to write if he
 wants them). The lesson: \`workshop/courses/${ID}/lesson.yml\`. This page: \`node docs/wip/adult-look/tryout/script-page.cjs\`.
 
 Lines in *italics* are what is on screen.
 
 `;
-fs.writeFileSync(path.join(ROOT, "docs/wip/adult-look/confession-script.md"), head + out.join("\n\n") + "\n");
-console.log(words, "words,", n, "questions");
+fs.writeFileSync(path.join(ROOT, `docs/wip/adult-look/${name}-script.md`), head + out.join("\n\n") + "\n");
+console.log(name + ":", words, "words,", n, "questions");
+}

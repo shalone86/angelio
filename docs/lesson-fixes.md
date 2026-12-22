@@ -99,3 +99,11 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   - A video frame keeps its 3D picture: the cards are drawn over it (`over: true`), never on a wiped canvas (the
     studio's "Make the video" made black frames with cards only; `npm test` checks both video makers now).
 - Grown-up lessons (the tall people, Caravaggio light): `stage.smooth: true`, so no block is outlined ("the voxels are all shaded and look like individual voxels"). Turning in one frame is fine (Dec 21).
+- Found staging the second grown-up lesson (Marriage, Dec 22; ours, from looking at every scene, not his notes yet):
+  - One lamp: a face turned away from it is black with white eyes. Lamp near where they face; heads turn, bodies barely.
+  - Long hair covers a white dress from behind: film a bride from the front or the side.
+  - Cut between shots; a long `ease` across a room flies the camera through pews and people.
+  - One shot for quotations with every head on the left half (a phone's card is the right half of the picture).
+  - A wide painting needs its own `w` and `h` on the `painting` prop, or it is squeezed into the tall frame.
+  - Props made for his kids' heads (the wedding crowns) need their height and size set for the tall people.
+  - A true/false statement in white letters is lost over a bright room: in the missal look it is on a paper slip now.

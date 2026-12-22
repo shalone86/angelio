@@ -32,6 +32,7 @@ unchanged.
 question, recap and words bar a missal's look: parchment, red rubrics, a big red first letter on the quotation, book
 letters (Spectral, packed into `kits/missal.js` by `tools/missal-kit.mjs`; its licence: `fonts/Spectral-OFL.txt`).
 The page's controls follow (Play, the timeline, Play along / Just watch: `body.missal` in `page.html`).
+A true/false statement sits on its own slip of paper there (white letters were lost over a bright room).
 Lessons without it keep the kids cards and the kids controls.
 
 **Grown-up light and a lesson's own staging** (Dec 2026): beside any room's `set:` (the stage or an away place),
