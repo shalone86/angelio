@@ -9,7 +9,7 @@ number: 5
 excerpt: >-
   Where the words of the Hail Mary come from, what they mean, and how we ask Mary to pray for us. Then we pray it together, slowly. For kids.
 watch_id: the-hail-mary
-kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, life-of-jesus, how-we-live, mercy, mary, how-we-pray, what-is-prayer, hail-mary]
+kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, life-of-jesus, how-we-live, mercy, mary, heaven-home, how-we-pray, what-is-prayer, hail-mary]
 kicker: How We Pray · Lesson 5
 voice:
   speaker: "qwen:pray"
@@ -34,7 +34,7 @@ stage:
   set: sisters-garden
   cast:
     sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
-    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e6bf92", shirt: "#3f7fd0", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#5a3820", eyes: "#2a1a10", skin: "#e6bf92", shirt: "#3f7fd0", shoes: "#3a2a20" } }
     s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", shirt: "#f08a3c", shoes: "#3a2a20" } }
     s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#4a2a18", eyes: "#2a1a10", skin: "#cf9a68", dress: "#c8508a", shoes: "#3a2a20" } }
   props:
@@ -185,8 +185,8 @@ sections:
       But we adore only God. Mary prays to God for us every day, even on the last day of our life.
     cues:
       - { at: 0, go: corner, camera: ask, girl-c: { head: [0.16, 0.2] }, mom-c: { head: [-0.14, -0.15] } }
-      - { at: In the same, go: heaven, camera: all, light: heaven.glory }
-      - { at: Mary prays, camera: mary, hide: [perpetua-g, bakhita-g] }
+      - { at: In the same, go: heaven, camera: all, light: garden.glory }
+      - { at: Mary prays, camera: mary, hide: [perpetua-g, bakhita-g, chrysostom-g, john-paul-g] }
 
   - id: pray-q
     say: "What does our mother Mary do for us? She prays for us, she bakes cookies, or she forgets us?"
@@ -253,7 +253,7 @@ sections:
   - id: pray-4
     say: Holy Mary, Mother of God,
     pad: 1.9
-    cues: [{ at: 0, go: heaven, camera: mary }]
+    cues: [{ at: 0, go: heaven, camera: mary, hide: [perpetua-g, bakhita-g, chrysostom-g, john-paul-g] }]
   - id: pray-5
     say: pray for us sinners.
     pad: 1.7
@@ -261,7 +261,7 @@ sections:
   - id: pray-6
     say: now and at the hour of our death.
     pad: 2.0
-    cues: [{ at: 0, go: heaven, camera: all, show: [perpetua-g, bakhita-g] }]
+    cues: [{ at: 0, go: heaven, camera: all, show: [perpetua-g, bakhita-g, chrysostom-g, john-paul-g] }]
   - id: pray-7
     say: Amen.
     pad: 1.4

@@ -7,7 +7,7 @@
 //                            Mary comes from), mary, elizabeth, mary-hug, elizabeth-hug (close, side by side), porch (Zechariah). Shots: wide, card, near.
 //   SETS["hail-corner"]      a home's prayer corner (what-is-prayer.js) with a child beside the mother. Marks: mom, child. Shot: ask.
 //   SETS["hail-shrines"]     the two shrines of mary.js, the people turned toward us. Shots: people, icon, statue.
-//   SETS["hail-heaven"]      heaven (mary.js). Shots: mary (Mary near, praying), all.
+//   SETS["hail-heaven"]      heaven, the garden of the saints (heaven-home.js). Shots: mary (Mary near, praying), all.
 //   PROPS["thumb-halo"]      his halo for a figure in the lesson's picture.
 //   PROPS["lily-pot"], PROPS["almond-tree"], PROPS["baby-linens"]: each with a .vox for his Drawings checklist.
 (function (root) {
@@ -80,12 +80,11 @@
     return { ...base, marks: { ...base.marks, mom: at(-0.5, -0.05, 0.55), child: at(0.58, 0.1, -0.6) }, shots: { ...base.shots, ask: { pos: [0.1, 1.3, 4.0], look: [-0.05, 0.85, -0.4] } } };
   };
 
-  // ───────── heaven, closer to Mary ─────────
+  // ───────── heaven, closer to Mary: the garden of the saints with its rose hedge (heaven-home.js) ─────────
   SETS["hail-heaven"] = function (THREE, scene, opts) {
-    const base = SETS["mary-heaven"](THREE, scene, opts), soft = new THREE.PointLight("#fff4e0", 0.4, 7, 1.2); soft.position.set(0, 1.9, 1.4); scene.add(soft);
-    // the clouds of the floor, each its own hair higher: where two overlap they shared one plane
-    scene.children.filter((o) => o.isGroup && o.position.y < 0.6).forEach((o, i) => { o.position.y += (i % 12) * 0.004; o.position.z += (i % 11) * 0.0043; o.position.x += (i % 5) * 0.003; });
-    return { ...base, marks: { ...base.marks, "saint-l2": at(-2.4, -1.5, 0.4, 0.3), "saint-r2": at(2.4, -1.5, -0.4, 0.3), "saint-l3": at(-3.6, -2.1, 0.45, 0.6), "saint-r3": at(3.6, -2.1, -0.45, 0.6) }, shots: { ...base.shots, mary: { pos: [0.4, 1.15, 1.7], look: [0.2, 0.85, -2.2] }, all: { pos: [0.1, 1.55, 5.7], look: [0, 1.12, -2.4] } } };
+    const base = SETS["heaven-saints"](THREE, scene, opts), up = (x, y, z) => ({ pos: [x, y, z], face: -x * 0.09 });
+    return { ...base, marks: { ...base.marks, "saint-l2": up(-2.05, 0.55, -1.1), "saint-r2": up(2.15, 0.55, -1.1), "saint-l3": up(-1.42, 1.2, -2.5), "saint-r3": up(1.6, 1.2, -2.5) },
+      shots: { ...base.shots, mary: { pos: [0.35, 1.75, 2.3], look: [0.08, 1.3, -1.1] }, all: { pos: [0.1, 2.2, 5.2], look: [0.02, 1.4, -1.5] } } };
   };
 
   // ───────── the two shrines (mary.js), with the people before them turned so that we see their faces ─────────
