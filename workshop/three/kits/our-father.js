@@ -8,6 +8,7 @@
 //                            Part world.evening: the sun goes down behind the hill, everything turns gold, the windows light up.
 //   SETS["altar-close"]      the altar at Mass (the-church.js `one-faith-latin`). Extra shot: altar (the priest and the gifts).
 //   SETS["our-father-churches"]  ways-to-pray.js `east-west-prayer` with its shots a little further back.
+//   SETS["bread-supper"]     the family supper (believe.js) with a great braided loaf in the middle of the table.
 //   PROPS["adobe-house"], PROPS["thatched-cottage"], PROPS["round-hut"], PROPS["tiled-hanok"]: the four homes. PROPS["flower-knoll"], PROPS["braided-loaf"],
 //                            PROPS["bread-table"] (the loaf on its table): for the lesson's picture. Each has a .vox.
 (function (root) {
@@ -160,6 +161,11 @@
   PROPS["bread-table"] = simple(() => { const v = tableVox(); for (const [x, y, z, c] of loafVox().m.values()) v.set(x, y + 27, z, c); return v; }, 0.022);
 
   // the altar at Mass, with the whole priest and the gifts before him (one-faith-latin, `gifts: true`)
+  // the family's supper (believe.js) with one great braided loaf in the middle: our daily bread
+  SETS["bread-supper"] = function (THREE, scene, opts) {
+    const base = SETS.family(THREE, scene, opts), loaf = loafVox().mesh(THREE, 0.0076); loaf.position.set(-0.08, 0.517, -0.44); scene.add(loaf); return base;
+  };
+
   SETS["altar-close"] = function (THREE, scene, opts) {
     const base = SETS["one-faith-latin"](THREE, scene, opts);
     return { ...base, shots: { ...base.shots, altar: { pos: [-2.35, 1.8, -1.45], look: [-0.1, 1.12, -3.15] } } };
