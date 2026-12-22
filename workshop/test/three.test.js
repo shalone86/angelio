@@ -293,6 +293,7 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
       for (const k of ["skin", "hair", "eyes"]) assert.ok(colors.has(c.look?.[k]), `${where}: ${who}'s ${k} (${c.look?.[k]}) isn't on the model`);
     }
     if (/grown-ups-3d/.test(where)) assert.equal(info.lesson.music, undefined, `${where}: no music in a grown-up lesson (his note, Dec 22, 2026)`);
+    if (/grown-ups-3d/.test(where)) assert.equal(info.lesson.quotes, "motion", `${where}: a grown-up lesson's quotations take the whole picture (his pick, Dec 22, 2026)`);
     const C = loadCore(kitNames(info.lesson));
     const tl = C.compile(lesson); // throws on a cue word that isn't in the line, a wrong pose, a question with no right answer
     const set = C.SETS[lesson.stage.set] && C.room(fakeThree(), fakeThree(), lesson.stage);   // the room is built from its spec (table, cast seats, the lesson's own marks and shots)

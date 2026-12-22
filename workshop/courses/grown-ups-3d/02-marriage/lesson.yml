@@ -19,6 +19,7 @@ excerpt: >-
 kits: [latin, east, places, gallery, missal]
 kicker: The Seven Sacraments
 cards: missal                  # the grown-up card look (three/README.md)
+quotes: motion                   # each quotation takes the whole picture (his pick, Dec 22, 2026: Candlelight for short ones, Missal page for long ones; "Yes, both")
 poster: { at: 30, side: right }   # the thumbnail: the lesson at this second (the two before the altar), the title large on the right
 voice:                         # the series' host voice: his calm storyteller man, made on his Mac (Qwen)
   speaker: "qwen:storyteller"

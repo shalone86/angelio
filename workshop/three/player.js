@@ -199,7 +199,8 @@
         c.fillStyle = hi ? "#f3c665" : "#f6ecd6"; c.fillText(wd.text, -wd.w / 2, words.size * 0.3); c.restore();
       }
       const marked = words.filter((w) => Q.hl.has(w.i)), last = marked[marked.length - 1];
-      const sk = last ? clamp((t - Q.words[last.i][1]) / 0.5) : 0;                         // a little star once the marked words are said
+      const open = last && !words.some((w) => w.line === last.line && w.i > last.i);       // (only where the line ends there: between two words it reads as an asterisk)
+      const sk = open ? clamp((t - Q.words[last.i][1]) / 0.5) : 0;                         // a little star once the marked words are said
       if (sk > 0) {
         const x = last.x + last.w + 16, y = last.y - words.size * 0.62, r = 19 * backOut(sk) * (0.6 + 0.4 * Math.sin(s * 5));
         c.fillStyle = "#ffe2a0"; c.beginPath(); for (let j = 0; j < 8; j++) { const an = j * Math.PI / 4, q = j % 2 ? r * 0.28 : r; c.lineTo(x + Math.cos(an) * q, y + Math.sin(an) * q); } c.fill();

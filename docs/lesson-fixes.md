@@ -123,3 +123,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
     for confession), and gets a shot where his vestments show, lit, when the words are about him.
   - "When tux man is walking, his pocket square switches sides": two walk frames are mirror pictures of the other two;
     what is on one side only (a pocket square) is put back on its side. Look at all four walk frames of a new outfit.
+  - "Staring at these 3d characters too long is boring… a full screen motion graphic for catechism quotes where each
+    word is animating in nicely" (Dec 22): every grown-up lesson has `quotes: motion` (his pick: Candlelight for a
+    short quotation, Missal page for a long one). Look at each quotation at its end: the words fit, the source shows.

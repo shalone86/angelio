@@ -32,7 +32,9 @@ the groom's pocket square stays on its side when he walks.
 **Quotations over the whole picture (his wish, Dec 22):** six try-outs, he picked two (Missal page, Candlelight;
 short quotes one, long the other), and they are in the player: `quotes: motion` (section 13). Both finished videos
 (Confession remade with no music and the varied people; Marriage) were sent to him Dec 22.
-**Next step:** his answer on turning the quotations on in Confession and Marriage (their videos would be made again).
+He said the sample is good and to turn it on in both finished lessons ("Yes, both"): done, their videos are being
+made again.
+**Next step:** send him the two new videos; then the courses site revamp (section 11, its four open questions).
 **Before that (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script approved,
 voice made** (section 10); now his approval of the lesson (the click-along artifact, and the MP4). B, the player's buttons in the missal look: **done**, section 8. C, onto
 catholiccourses.org: **his choice: revamp the site first** (section 11); next there is a short plan for the revamp
@@ -354,9 +356,9 @@ word, so a lesson gets about 1.4 s longer for each quotation.
 
 ![In the Marriage lesson: the scene before; the short quotation with its source; the long one as it is read, then with its source](quote-motion-lesson.jpg)
 
-**Doesn't:** change Confession or Marriage yet: both are approved as they are, so the line is not in them. Turning
-it on means making their videos again (each about 8 s longer) and his look at them.
+**His answers (Dec 22):** the sample is "Good as it is"; turn it on in the two finished lessons: "Yes, both". So
+Confession and Marriage have the line, and their videos are made again (each about 8 s longer).
 **The other four** stay in `tryout/quote-motion.js` (one `draw(c, t, Q, W, H)` a style);
 `node tryout/quote-motion-page.cjs` makes the one-file page with the real voice.
-**Next step:** his answer on turning it on in the two finished lessons.
+**Next step:** the two new videos to him, and the two interactive pages updated; then the courses site (section 11).
 
