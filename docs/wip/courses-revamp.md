@@ -9,7 +9,8 @@ His look at the old lessons: **"Good, go on."** The old files are copied into th
 and The Seven Sacraments has its own thumbnail (his wish).
 The Studio page is made (`/studio/`, `docs/wip/courses-studio.md`).
 The nightly backup of his Studio saves is made too (it starts once this branch is on main).
-**Next step:** his try of the Studio with his key; this branch onto main; then the domain switch (his go-ahead).
+**The pull request to main is open** (his go-ahead, Dec 22): [#68](https://github.com/shalone86/angelio/pull/68); he merges it.
+**Next step:** his try of the Studio with his key; his merge of #68; then the domain switch (his go-ahead).
 
 **Kids (his words, Dec 22):** "I don't think I'll keep kids videos on here anyway, I'll just link to Angelio for that."
 So no kids videos are brought over: `/kids/` is one line and a link to angelio.org, and every page's foot has

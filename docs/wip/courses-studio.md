@@ -4,7 +4,7 @@
 https://courses-site.ariyandhamma.workers.dev/studio/ . Coded by a Sonnet subagent from this plan, reviewed and
 corrected here. Tried in a browser against stand-in storage only: **nobody has signed in on the real site yet**
 (only he has the key; "Haven't tried yet", Dec 22). The nightly backup of his saves is made (his pick), see below.
-**Next step:** his try with his key; this branch onto main, so the nightly backup starts.
+**Next step:** his try with his key; his merge of pull request [#68](https://github.com/shalone86/angelio/pull/68), so the nightly backup starts.
 
 ![The Studio on a phone: the courses, a course, a lesson, a quiz question](courses-site/studio.jpg)
 

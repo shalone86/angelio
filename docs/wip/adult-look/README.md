@@ -269,7 +269,8 @@ two statues are his new painted ones. Staging, cards and words are the same (ten
 **Doesn't yet:** the tall people don't breathe, lean or move their hair (main's kids' people do): a smooth lesson's
 person is one skin, not blocks that can each move. The videos already on the site were filmed before this; a video
 made again would get the soft shadows.
-**Checked:** the kids' lessons come out of the merged engine the same as from main, frame for frame (see the pull request).
+**Checked:** all 32 kids' 3D lessons come out of the merged engine the same as from main, frame for frame (12 moments
+each, cards and quiz lists included); How We Live 6 to 8 again after main was brought in a second time. Pull request #68.
 
 ## Earlier: the gallery with a real painting
 
