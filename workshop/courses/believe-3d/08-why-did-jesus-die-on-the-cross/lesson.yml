@@ -44,7 +44,7 @@ stage:
     supper:
       set: last-supper
       cast:
-        jesus: { body: man-beard, figure: jesus-bless, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         peter: { body: man, figure: peter-fisherman-idle, mark: a3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         andrew: { body: man, figure: andrew-fisherman-idle, mark: a2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
         james: { body: man-beard, figure: james-fisherman-idle, mark: a5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
@@ -63,8 +63,8 @@ stage:
         jesus-x: { body: man-beard, figure: jesus-crucified, mark: cross-jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         thief-l: { body: man, figure: thief-crucified, mark: cross-left, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
         thief-r: { body: man-beard, figure: thief-beard-crucified, mark: cross-right, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
-        mary-x:  { body: woman, figure: mary-idle, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
-        john-x:  { body: man, figure: john-fisherman-idle, mark: john, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        mary-x:  { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        john-x:  { body: man, figure: john-fisherman-idle, mark: john, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
         w1: { body: woman, figure: woman-veil-idle, mark: woman-1, recolor: { "#f4efe6": "#a8584a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
         w2: { body: woman, figure: woman-veil-idle, mark: woman-2, recolor: { "#f4efe6": "#6a7a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#5a6a7a", belt: "#2a2020", shoes: "#2a2020" } }
     easter:
@@ -130,7 +130,8 @@ sections:
       this is my body, which is given for you. Jesus was giving us his whole life, because he loves us so much.
     cues:
       - { at: On the night, andrew: { head: left }, philip: { head: left }, bart: { head: right }, james-2: { head: left }, simon: { head: right } }
-      - { at: He took bread, camera: bread, peter: { head: left }, john: { head: right } }
+      - { at: He took bread, camera: bread, jesus: { pose: hold-out, head: down }, holds: { bread: jesus }, peter: { head: left }, john: { head: right } }
+      - { at: He said, jesus: { head: ahead } }
 
   - id: chose
     say: Why did Jesus go to the cross? It was an accident, he chose to because he loves us, or he could not get away?
@@ -155,7 +156,7 @@ sections:
     say: Christ died for our sins.
     quote: { cite: Catechism 619, highlight: for our sins }
     cues:
-      - { at: 0, go: friday, camera: wide, card: quote, jesus-x: { eyes: sad, head: down }, mary-x: { eyes: sad, head: up-left }, john-x: { pose: hands-back, eyes: sad, head: up-right }, w1: { pose: kneel, eyes: sad }, w2: { eyes: sad, head: down } }
+      - { at: 0, go: friday, camera: wide, card: quote, jesus-x: { head: down }, mary-x: { eyes: sad, head: up-left }, john-x: { eyes: sad, head: up-right }, w1: { pose: kneel, eyes: sad }, w2: { eyes: sad, head: down } }
       - { at: end, card: none }
 
   - id: explain-2

@@ -21,7 +21,12 @@
       const c = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.09 + i * 0.001, 0.8), new THREE.MeshLambertMaterial({ color: COL[i % 4] }));
       c.position.set(x, 0.045, z); c.receiveShadow = true; scene.add(c);
     });
-    return { ...base, marks, shots: { ...base.shots, wide: { pos: [0.2, 2.75, 7.4], look: [0, 0.55, -0.7] }, bread: { pos: [0.15, 1.85, 2.5], look: [0, 0.66, -1.2] } } };
+    // the loaf Jesus takes (`holds: { bread: jesus }`): it lies before him on the table till then
+    const bread = new THREE.Group(); root.LessonCore.fine.put(THREE, bread, "bread", 0, 0, 0, { size: 0.025 }); scene.add(bread);
+    bread.children[0].position.y -= new THREE.Box3().setFromObject(bread).getCenter(new THREE.Vector3()).y;      // held things are placed by their middle
+    const rest = bread.userData.rest = [0.34, 0.437, -0.48];
+    return { ...base, marks, held: { bread }, tick(t, idle) { base.tick?.(t, idle); bread.position.set(...rest); bread.quaternion.identity(); },
+      shots: { ...base.shots, wide: { pos: [0.2, 2.75, 7.4], look: [0, 0.55, -0.7] }, bread: { pos: [0.15, 1.85, 2.5], look: [0, 0.66, -1.2] } } };
   };
 
   SETS["good-friday"] = function (THREE, scene, opts) {

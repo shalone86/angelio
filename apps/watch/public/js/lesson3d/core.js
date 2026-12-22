@@ -648,6 +648,7 @@
         if (!obj?.parent || !h.who || !cast[h.who]?.hand) continue;
         const on = onHand(obj, cast[h.who], tmpA), k = smooth((t - h.at) / 0.8);
         if (h.from && cast[h.from]?.hand && k < 1) on.lerp(onHand(obj, cast[h.from], tmpB), 1 - k).y += Math.sin(k * Math.PI) * 0.12;
+        if (!h.from && obj.userData.rest && k < 1) on.lerp(tmpB.set(...obj.userData.rest), 1 - k);   // picked up from where it lies
         obj.position.copy(obj.parent.worldToLocal(on));
       }
       return st;
@@ -895,6 +896,10 @@
     "arms-crossed": { 3: { R: [[-2, 0, 0, "s"], [-2, -1, 0, "s"], [-1, -1, 1, "h"]], L: [[2, 0, 0, "s"], [2, -1, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "s"]] },
       2: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "h"]], L: [[2, 0, 0, "s"], [1, 0, 1, "s"], [0, 0, 1, "s"]] } },
     think: { 3: { R: [[-2, 0, 0, "s"], [-1, -1, 1, "s"], [-1, 0, 1, "h"]], L: [[2, 0, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "h"]] }, 2: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "h"]] } },
+    // standing with his hands together, as his `mary-pray` has them (`pray` alone is the kneeling one); no beard in the way
+    "pray-standing": { 3: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "s"], [0, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, 0, 1, "s"]] }, 2: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "s"], [0, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, 0, 1, "s"]] } },
+    // both hands out in front, holding something up between them (`holds: { bread: jesus }`)
+    "hold-out": { 3: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 0, 2, "h"]] }, 2: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 0, 2, "h"]] } },
   };
   // A beard covers the place under the chin (the pose was refused, so a bearded man just stood): his hand is on the beard.
   const BEARD_THINK = { R: [[-2, 0, 0, "s"], [-1, -1, 1, "s"], [-1, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "h"]] };
@@ -1164,7 +1169,11 @@
       let f1 = null; if (f && idleCells?.length) for (const use of [beard, MADE[id][3], id === "think" ? BEARD_THINK : null]) if ((f1 = madeFrame(idleCells, id, opts.eyes, standCells, use))) break;
       if (beard && !f1) f = null;                                       // something in front of him on the idle frame (a jar): he keeps standing and bobbing
       if (f && !f1) f1 = bobOf(f, opts.eyes, grownUp(standCells, opts.eyes));   // still nothing: made from the pose itself
-      if (f) { const m = build(f, 1); made[id] = [m, f1 ? build(f1, 1) : m]; }
+      if (f) {
+        const m = build(f, 1); made[id] = [m, f1 ? build(f1, 1) : m];
+        // the thing he holds is between his two hands, and dips with them
+        if (id === "hold-out") [f, f1].forEach((g, i) => { const E = (g || []).filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()); if (E.length) made[id][i].userData.hand = [E.reduce((a, c) => a + c[0], 0) / E.length * V, (Math.max(...E.map((c) => c[1])) - 3) * V, (Math.max(...E.map((c) => c[2])) + 0.5) * V]; });
+      }
     }
     const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat()])];
     let cur = meshes[0], rise = 0, headLean = 0;
@@ -1179,7 +1188,7 @@
     function pose(poseName, k, walk, idle, prev, since = 0) {
       // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
       // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
-      if (!walk && made[poseName]) { show(made[poseName][Math.floor(idle / 0.6) % 2]); body.position.y = 0; return; }
+      if (!walk && made[poseName]) { show(made[poseName][Math.floor(idle / 0.6) % 2]); if (cur.userData.hand) handSpot.position.set(...cur.userData.hand); body.position.y = 0; return; }
       if (extra.sheet) {
         // the sign of the cross plays once (0.7 s a touch) from its cue, then he stands
         const step = Math.floor(since / 0.7), sign = !walk && /^cross/.test(poseName) && S_cross(poseName) && step < 4;
