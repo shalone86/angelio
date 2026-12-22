@@ -1,0 +1,10 @@
+{
+  // The new catholiccourses.org (docs/wip/courses-revamp.md). No address is set here, so a deploy only reaches its
+  // test address (courses-site.<account>.workers.dev): the real site stays on Ghost until he says to switch.
+  // The name is NOT "catholic-courses": that Worker is his other site (The Catholic Sketchbook).
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "courses-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true }
+}

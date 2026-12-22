@@ -1,0 +1,8 @@
+{
+  "name": "Catholic Courses",
+  "title": "Free Catholic Courses",
+  "lead": "Discover the wealth of the Catholic Faith with our collection of FREE online courses",
+  "courses": [
+    { "slug": "the-seven-sacraments", "title": "The Seven Sacraments" }
+  ]
+}

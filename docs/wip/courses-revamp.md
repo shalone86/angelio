@@ -1,10 +1,30 @@
 # catholiccourses.org: the revamp (a plan and look mock-ups; nothing is live)
 
 **Status (Dec 22, 2026):** his choice for getting the grown-up 3D lessons onto the site: **"Revamp the site first."**
-This page is what the site holds today and the simplest shape a new one could take. Step 1 of "Order of work" is
-made: the home page and a lesson page as a mock-up in three looks (below). Nothing on the real site is changed.
-**Next step:** his pick of a look and his answers to the open questions at the bottom; then step 2 (Confession as
-one real lesson on a test address).
+Steps 1 and 2 of "Order of work" are made: the look, and Confession and Marriage as real pages in `courses/`
+(its own README says what it does and doesn't). It runs on this computer only: nothing on the real site is changed.
+**Next step:** put it on its test address (his go-ahead: it is the first time any of this is on the internet), his
+look at it there, then step 3: the old site's lessons.
+
+## His choices (Dec 22, 2026)
+
+| asked | his answer |
+|---|---|
+| Which look? | **"Missal for light mode, candle for dark mode"** |
+| Leave Ghost, or keep it with a new look? | **"Leave Ghost (Recommended)"**: plain pages on Cloudflare |
+| What comes over? | **"Everything (Recommended)"**: all 114 lessons, so old links keep working |
+| Members and newsletter? | **"No, drop both"** |
+
+Where the code lives was not asked: it is `courses/` in this repo (the lesson engine, the kits and the workshop are
+here), its own Worker, `courses-site`. Say if it should be its own repo.
+
+## The site so far (step 2)
+
+![The front page in light and dark, a lesson page, and a lesson playing in its page](courses-site/site.jpg)
+
+A lesson's click-along plays in its page from the first tap: about 0.2 MB for the lesson, then its voice (2 MB, in
+30 small files). Tested: every quotation on the page word for word with its link, nothing loaded from another site,
+the score kept only in the browser.
 
 ## The look: three mock-ups (step 1)
 
@@ -52,18 +72,19 @@ Like Angelio's hub: **plain pages on a Cloudflare Worker, no Ghost.**
 
 ## Order of work (each step shown to him before the next)
 
-1. **Look:** one home page and one lesson page in the grown-up look (missal paper, red rubrics), as mock-ups.
-2. **One real lesson:** Confession on a test address, click-along on top, words below.
+1. ~~**Look:** one home page and one lesson page, as mock-ups.~~ Done: three looks, he chose two (light and dark).
+2. **Real lessons:** ~~Confession and Marriage as real pages~~ (made, `courses/`); on a test address: waits for his go-ahead.
 3. **Bring the old lessons over:** a Ghost export (he presses Export in Ghost's settings), a script turns the posts
-   into pages and moves the MP4s to R2. Checked by count: 114 in, 114 out.
-4. **Switch the domain** to the new site; Ghost stays up at another address until he is sure.
-5. **Then** Marriage and the next grown-up lessons, and the kids videos.
+   into pages and moves the MP4s to R2. Checked by count: 114 in, 114 out. Old addresses keep working.
+4. **A Studio page** for the site's words and lessons (the Studio comes first: he edits without code).
+5. **Switch the domain** to the new site; Ghost stays up at another address until he is sure.
+6. **Then** the next grown-up lessons, the kids videos, About, Files and Donate.
 
-## Open questions (his to answer)
+## Still open
 
-1. **Leave Ghost, or a new look on Ghost?** Leaving is the suggestion above. Staying keeps sign-in, the newsletter
-   and Ghost's editor, and is much less work.
-2. **What comes over?** All 114 lessons, only the courses he still stands behind, or only new lessons.
-3. **Members and the newsletter:** if people have signed up, leaving Ghost ends that unless it is rebuilt.
-4. **Where the code lives:** a new repo, or a folder here. (`shalone86/catholic-courses` is The Catholic
-   Sketchbook now, a different site.)
+- **The test address:** putting the site on `courses-site.<account>.workers.dev` is the first time it is on the
+  internet: his go-ahead first.
+- **Where the code lives:** `courses/` here unless he wants its own repo. (`shalone86/catholic-courses` is The
+  Catholic Sketchbook, a different site, and its Worker has that name.)
+- **The click-along files** (4 to 6 MB each before packing) are made, not kept in git. When the Studio page exists
+  they belong in R2, like Watch & Sing's.

@@ -1,0 +1,11 @@
+{
+  "name": "courses-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lessons": "node lessons.mjs",
+    "preview": "node preview.mjs"
+  },
+  "license": "MIT"
+}
