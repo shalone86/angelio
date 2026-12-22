@@ -1,0 +1,12 @@
+slug: pray-3d
+title: How We Pray (3D)
+# The 3D click-along lessons for "How We Pray" (three/README.md). The host is an Eastern nun with the qwen:pray voice, a gentle
+# sister (his picks, Dec 2026); home base is an Eastern convent's garden (kits: [how-we-pray], set sisters-garden).
+style: kids
+# Its course in Watch & Sing (Approve and send to Angelio puts each lesson there).
+watch: pray
+# On that shelf the lessons follow their numbers, whichever was sent first.
+watchOrder: number
+# Its name and emoji there (shown on the course's shelf card)
+watchTitle: How We Pray
+emoji: "🙏"
