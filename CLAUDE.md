@@ -57,7 +57,8 @@
   Worker (`courses-site`, never "catholic-courses": that is his other site), light = missal, dark = candlelight, no sign-in, no newsletter, nothing from
   other sites. `node courses/lessons.mjs` turns each approved grown-up lesson into a page. The old site's lessons are in
   `courses/public/data/old/`, its files in the R2 bucket `courses-media` (`/content/…`). Its own Studio is at `/studio/` (same key as
-  Angelio's): once he saves a document there, that copy (R2 `studio/…`) is the master and the repo's is only the fallback (`docs/wip/courses-studio.md`). Deploy by hand only. Notes: `courses/README.md`, `docs/wip/courses-revamp.md`.
+  Angelio's): once he saves a document there, that copy (R2 `studio/…`) is the master and the repo's is only the fallback (`docs/wip/courses-studio.md`);
+  a nightly GitHub job copies his saves into `backup/courses-studio/` ("Studio backup: courses site …" commits on main). Deploy by hand only. Notes: `courses/README.md`, `docs/wip/courses-revamp.md`.
 - **Read Together** (Dec 2026, angelio.org/read-together/, parents section): fluency practice, parent + child. Words and levels: `hub/public/js/fluency-words.js`
   (hearts, rules, overrides; chunk sounds come from `apps/letters/public/js/phonics.js`), rules: `fluency-content.js` (every passage word must be decodable at its
   level or a heart word; `npm test` checks), state `readtogether:v1`. Master content: Studio → Read Together (`content/reading/fluency.json`); `hub/public/data/fluency.json` is the fallback.

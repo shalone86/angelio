@@ -17,7 +17,8 @@ candlelight. What you have finished is kept in your own browser.
 
 **Studio (`/studio/`):** edit the front page words, courses, lessons, blog posts, plain pages, pictures, video and
 quizzes; hide things; bring back older versions. Same key as the Angelio Studio. It doesn't edit the new 3D lessons
-(only their course's title and picture), delete for good, or copy saves into the repo. Plan: `docs/wip/courses-studio.md`.
+(only their course's title and picture) or delete for good. His saves are copied into `backup/courses-studio/` every night
+(`studio-backup.mjs`, a GitHub job, once this is on main). Plan: `docs/wip/courses-studio.md`.
 
 **Doesn't:** no sign-in, no newsletter, no counting of visitors, no other site's scripts or fonts.
 The old words are in `public/data/old/` (made once by `old-site/`); the old files (`/content/…`) are in the R2 bucket

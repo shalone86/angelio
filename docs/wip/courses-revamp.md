@@ -8,7 +8,8 @@ https://courses-site.ariyandhamma.workers.dev. catholiccourses.org itself is unt
 His look at the old lessons: **"Good, go on."** The old files are copied into the site's own storage (his go-ahead),
 and The Seven Sacraments has its own thumbnail (his wish).
 The Studio page is made (`/studio/`, `docs/wip/courses-studio.md`).
-**Next step:** his try of the Studio with his key, then the domain switch (his go-ahead).
+The nightly backup of his Studio saves is made too (it starts once this branch is on main).
+**Next step:** his try of the Studio with his key; this branch onto main; then the domain switch (his go-ahead).
 
 ## His choices (Dec 22, 2026)
 
