@@ -2,11 +2,12 @@
 //   SETS["sisters-garden"]  home base: the terrace before an Eastern convent's garden, where Sister teaches: a white chapel with a
 //                           blue dome of gold stars, the icon of the Theotokos over its door, a wall of bells, the sisters' house,
 //                           lemon trees in pots, lavender and roses. Marks as in the classroom: host, host-aside, board, board-side,
-//                           kid, class-a, class-b. Shots: wide, host, class, board, end, title (the whole chapel).
+//                           kid, class-a, class-b. Shots: wide, host, class, board, end, title (the whole chapel), talk (room for a quote card), answers (room
+//                           for the answers of a question).
 (function (root) {
   "use strict";
   const { SETS, PROPS } = root.LessonCore;
-  const { fineLayer, aside, unpack, mix, pick, ashlar, treeVox, cypressVox, lavenderVox, sun, WARM, ROOF, LEAF, BLOOM } = root.LessonCore.fineTools;
+  const { fineLayer, aside, unpack, mix, pick, ashlar, treeVox, cypressVox, lavenderVox, sun, WARM, ROOF, LEAF, BLOOM } = root.LessonCore.fineTools || {};   // (a test opens each kit by itself)
   const hash = (i, j, k = 0) => (((Math.imul(i + 11, 73856093) ^ Math.imul(j + 7, 19349663) ^ Math.imul(k + 3, 83492791)) >>> 0) % 1000) / 1000;
   const WHITE = ["#f6f1e6", "#f1ebde", "#faf6ee", "#ece5d6"], GOLD = ["#e2b444", "#d8a838", "#ecc258"], BLUE = ["#2f5fae", "#2a56a2", "#3568b8"], TEAL = ["#3f8a86", "#397f7c", "#479590"];
 
@@ -116,8 +117,9 @@
   SETS["sisters-garden"] = function (THREE, scene, opts = {}) {
     const base = convent(THREE, scene, opts);
     return { ...base,
-      marks: { board: { pos: [-1.55, 0, 0.95], face: 0.35 }, host: { pos: [-0.2, 0, 1.35], face: -0.05 }, "host-aside": { pos: [0.1, 0, 0.75], face: 0.1 }, "board-side": { pos: [-0.5, 0, 1.6], face: -1.8 },
+      marks: { board: { pos: [-1.55, 0, 0.95], face: 0.35 }, host: { pos: [-0.2, 0, 1.35], face: -0.05 }, "host-aside": { pos: [0.72, 0, 0.85], face: -0.15 }, "board-side": { pos: [-0.5, 0, 1.6], face: -1.8 },
         kid: { pos: [1.45, 0, 1.9], face: -1.1 }, "class-a": { pos: [1.55, 0, 3.45], face: -2.2 }, "class-b": { pos: [0.6, 0, 3.8], face: -2.6 } },
-      shots: { wide: { pos: [1.05, 1.95, 6.4], look: [-0.15, 1.05, 1.0] }, host: { pos: [-1.0, 1.3, 3.95], look: [-0.12, 0.86, 1.35] }, board: { pos: [-2.2, 1.55, 4.0], look: [-1.1, 0.95, 1.1] }, class: { pos: [2.4, 1.65, 5.1], look: [-0.7, 0.8, 1.5] }, end: { pos: [1.0, 2.5, 8.6], look: [0.25, 2.0, 0.6] }, title: { pos: [1.6, 2.0, 7.4], look: [0.55, 2.75, -1.5] } } };
+      shots: { wide: { pos: [1.05, 1.95, 6.4], look: [-0.15, 1.05, 1.0] }, host: { pos: [-1.0, 1.3, 3.95], look: [-0.12, 0.86, 1.35] }, board: { pos: [-2.2, 1.55, 4.0], look: [-1.1, 0.95, 1.1] }, class: { pos: [2.4, 1.65, 5.1], look: [-0.7, 0.8, 1.5] }, end: { pos: [1.0, 2.5, 8.6], look: [0.25, 2.0, 0.6] }, title: { pos: [1.6, 2.0, 7.4], look: [0.55, 2.75, -1.5] },
+        talk: { pos: [-0.75, 1.4, 4.6], look: [0.6, 1.02, 1.35] }, answers: { pos: [-1.3, 1.7, 6.6], look: [-0.85, 1.05, 1.2] } } };
   };
 })(typeof window !== "undefined" ? window : globalThis);
