@@ -659,9 +659,9 @@
       for (const [thing, h] of Object.entries(st.holds)) {
         const obj = props[thing]?.group ?? (here ? here.set.held?.[thing] : null) ?? set.held?.[thing];
         if (!obj?.parent || !h.who || !cast[h.who]?.hand) continue;
-        const on = onHand(obj, cast[h.who], tmpA), k = smooth((t - h.at) / 0.8);
-        if (h.from && cast[h.from]?.hand && k < 1) { const [up, fwd] = obj.userData.arc || [0.12, 0], s = Math.sin(k * Math.PI); on.lerp(onHand(obj, cast[h.from], tmpB), 1 - k); on.y += s * up; on.z += s * fwd; }   // `arc`: how it swings from hand to hand, up and toward us
-        if (!h.from && obj.userData.rest && k < 1) { on.lerp(tmpB.set(...obj.userData.rest), 1 - k); if (obj.userData.arc) { const s = Math.sin(k * Math.PI); on.y += s * obj.userData.arc[0]; on.z += s * obj.userData.arc[1]; } }   // picked up from where it lies
+        const lay = obj.quaternion.clone(), on = onHand(obj, cast[h.who], tmpA), k = smooth((t - h.at) / 0.8), way = obj.quaternion.clone();
+        if (h.from && cast[h.from]?.hand && k < 1) { const [up, fwd] = obj.userData.arc || [0.12, 0], s = Math.sin(k * Math.PI); on.lerp(onHand(obj, cast[h.from], tmpB), 1 - k); on.y += s * up; on.z += s * fwd; obj.quaternion.slerp(way, k); }   // `arc`: how it swings from hand to hand, up and toward us
+        if (!h.from && obj.userData.rest && k < 1) { on.lerp(tmpB.set(...obj.userData.rest), 1 - k); if (obj.userData.arc) { const s = Math.sin(k * Math.PI); on.y += s * obj.userData.arc[0]; on.z += s * obj.userData.arc[1]; } if (obj.userData.turn != null) obj.quaternion.copy(lay).slerp(way, k); }   // picked up from where it lies
         obj.position.copy(obj.parent.worldToLocal(on));
       }
       return st;

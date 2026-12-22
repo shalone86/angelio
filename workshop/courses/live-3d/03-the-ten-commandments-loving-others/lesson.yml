@@ -1,0 +1,309 @@
+# "How We Live" lesson 3, a 3D click-along (Dec 2026). Commandments 4 to 10. It cuts away to Nazareth, a wedding,
+# the schoolyard (a lost toy truck) and a family supper. Lesson 2 has commandments 1 to 3.
+# Home base is a monastery garden and the host is a monk (his picks, Dec 21, 2026). No intro or outro. Computer voice.
+title: "The Ten Commandments: Loving Others"
+slug: the-ten-commandments-loving-others
+status: reviewed
+course: live-3d
+number: 3
+excerpt: >-
+  Commandments four to ten teach us to love other people: honor our parents, be kind, keep our promises, tell the truth, and be thankful. For kids.
+watch_id: the-ten-commandments-loving-others
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, christmas, after-christmas, life-of-jesus, how-we-live]
+kicker: How We Live · Lesson 3
+voice:
+  speaker: "qwen:live"
+  speed: 0.9
+music:
+  song: joyful-bossa
+  volume: 0.08
+thumb:
+  bg: ["#14503a", "#3f9a5e", "#ffe2a0"]
+  lead: "The Ten Commandments"
+  title: "Loving Others"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: man-beard-idle, size: 1.3, pos: [-1.35, 0, 0], face: 0.15, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    - { figure: woman-idle, size: 1.3, pos: [1.35, 0, 0], face: -0.15, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    - { figure: child-girl-idle, size: 1.0, pos: [-0.42, 0, 0.3], face: 0.1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
+    - { figure: child-idle, size: 1.0, pos: [0.48, 0, 0.3], face: -0.1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    - { kit: heart, whole: true, scale: 1.5, pos: [0, 1.55, -0.2] }
+stage:
+  set: cloister-class
+  cast:
+    monk: { body: man, figure: monk-brown-idle, mark: host, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    # the class is a mix of children (his note, Dec 21)
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a9a9a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f0b632", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8574a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Loving Others" }
+  away:
+    nazareth:
+      set: nazareth-boy
+      cast:
+        joseph: { body: man-beard, figure: joseph-idle, mark: joseph, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        mary: { body: woman, figure: mary-idle, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        jesus-boy: { body: child, figure: jesus-boy-idle, mark: boy, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    wedding:
+      set: latin-wedding
+      cast:
+        bride: { body: woman, figure: woman-veil-idle, mark: bride, recolor: { "#f4efe6": "#ffffff" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#ffffff", belt: "#e8d8a8", shoes: "#f4efe6" } }
+        groom: { body: man-beard, figure: man-beard-idle, mark: groom, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#2a2f4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        wp: { body: man, figure: priest-mass-idle, mark: wed-priest, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        g1: { body: woman, figure: woman-idle, mark: pew1-b, recolor: { "#3399cc": skin }, look: { hair: "#d8a850", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#5a8ad0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g2: { body: child, figure: child-idle, mark: pew1-c, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#f0b632", shoes: "#3a2a20" } }
+        g3: { body: child-girl, figure: child-girl-idle, mark: pew1-d, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e88aa8", shoes: "#3a2a20" } }
+        g4: { body: man-beard, figure: man-beard-idle, mark: pew1-e, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", shirt: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g5: { body: grandmother, figure: grandmother-idle, mark: pew2-b, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#8a5a3a", dress: "#7a5aa0", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        g6: { body: man, figure: man-idle, mark: pew2-c, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#8a4a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g7: { body: woman, figure: woman-idle, mark: pew2-d, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a7a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    yard:
+      set: schoolyard
+      truck: true
+      cast:
+        ben: { body: child, figure: child-idle, mark: talk-in, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3a78c2", shoes: "#3a2a20" } }
+        ann: { body: child-girl, figure: child-girl-idle, mark: far-l, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e88aa8", shoes: "#3a2a20" } }
+        pal: { body: child, figure: child-idle, mark: far-r, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+    dinner:
+      set: family
+      food: loving others
+      table: 2.4
+      cast:
+        dad-h: { body: man-beard, figure: man-beard-idle, mark: dad-seat, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        mom-h: { body: woman, figure: woman-idle, mark: mom-seat, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#c0702a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        k1: { body: child-girl, figure: child-girl-idle, mark: back-1, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e88aa8", shoes: "#3a2a20" } }
+        k2: { body: child, figure: child-idle, mark: back-4, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#3a78c2", shoes: "#3a2a20" } }
+        gma-h: { body: woman, figure: old-woman-idle, mark: end-l, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#c8c8c8", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#5a4a8a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        k4: { body: child, figure: child-idle, mark: end-r, pose: sit, size: 0.88, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f0b632", shoes: "#3a2a20" } }
+        k3: { body: child-girl, figure: child-girl-idle, mark: front-1, pose: sit, size: 0.88, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#4f9a48", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The fourth commandment
+  - id: lead-1
+    say: Welcome back to our garden! Last time, we learned three commandments about loving God. Today, we learn the other seven. They teach us to love other people. Number four says
+    cues:
+      - { at: 0, camera: host, card: none, monk: wave, kid: hands-back }
+      - { at: Last time, monk: stand }
+      - { at: Today, monk: point, kid: stand }
+      - { at: Number four, camera: wide, monk: hands-back }
+
+  - id: quote-1
+    say: Honour your father and your mother.
+    quote: { cite: "Christ – Our Pascha 735", highlight: "Honour" }
+    cues:
+      - { at: 0, camera: host, card: quote, monk: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      To honor your parents means to love them, listen to them, and thank them. When Jesus was a boy, he obeyed Mary and
+      Joseph. You can do that, too! Listen, help at home, and say thank you.
+    cues:
+      - { at: When Jesus, go: nazareth, camera: family, joseph: { head: left }, mary: hands-back }
+      - { at: You can do, go: home, camera: wide, monk: point, kid: hands-back }
+      - { at: and say thank, monk: hands-back }
+
+  - id: honor
+    say: "How can we honor our parents? hide from them, listen and help, or yell at them?"
+    ask:
+      choose:
+        - { text: "Hide from them", say: "hide from them" }
+        - { text: "Listen and help", say: "listen and help" }
+        - { text: "Yell at them", say: "yell at them" }
+      answer: 2
+      recap: { say: "How can we honor our parents? hide from them, listen and help, or yell at them?", q: "How can we honor our parents?", cues: [{ at: 0, monk: think, kid: think }, { at: listen and, s1: hands-back }] }
+    cues: []
+  # 2. The fifth, and the sixth and ninth
+  - id: lead-2
+    say: Listen and help! Number five says, you shall not kill. That is because every person's life is a gift. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, monk: stand, kid: stand }
+      - { at: Number five, camera: host, monk: arms-crossed }
+      - { at: That is because, monk: stand }
+
+  - id: quote-2
+    say: Life and physical health are precious gifts entrusted to us by God.
+    quote: { cite: Catechism 2288, highlight: "precious gifts" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      So we never hurt anyone. We don't hit, and we don't say mean things. We are kind, and we take care of each other.
+      Numbers six and nine are about marriage. A husband and wife promise to love each other, and they keep that promise.
+    cues:
+      - { at: 0, camera: wide, monk: hands-back, kid: { head: left } }
+      - { at: We are kind, monk: point, kid: hands-back }
+      - { at: Numbers six, go: wedding, camera: wedding, monk: stand }
+      - { at: and they keep, camera: vows, bride: { head: right }, groom: { head: left } }
+
+  - id: kind
+    say: "What does number five teach us? be kind and never hurt anyone, run as fast as you can, or say mean things?"
+    ask:
+      choose:
+        - { text: "Be kind and never hurt anyone", say: "be kind and never hurt anyone" }
+        - { text: "Run as fast as you can", say: "run as fast as you can" }
+        - { text: "Say mean things", say: "say mean things" }
+      answer: 1
+      recap: { say: "What does number five teach us? be kind and never hurt anyone, run as fast as you can, or say mean things?", q: "What does number five teach us?", cues: [{ at: 0, monk: stand, kid: hands-back }, { at: say mean, s2: arms-crossed }] }
+    cues: []
+  # 3. The seventh and eighth
+  - id: lead-3
+    say: Be kind! Now, number seven says, you shall not steal. And number eight is about telling the truth.
+    cues:
+      - { at: 0, go: home, camera: wide, monk: hands-back, kid: stand }
+      - { at: And number eight, camera: host, monk: point }
+
+  - id: quote-3
+    say: You shall not bear false witness against your neighbour
+    quote: { cite: "Christ – Our Pascha 944", highlight: "false witness" }
+    cues:
+      - { at: 0, card: quote, monk: stand }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      That means, don't tell lies about people. Look! Ben sees a toy truck in the grass. It is not his. Should he keep it? No! He
+      gives it back, and he tells the truth. He says, I found your truck!
+    cues:
+      - { at: 0, camera: host, monk: arms-crossed }
+      - { at: Look, go: yard, camera: wide, monk: stand, ben: { walk: talk-r, speed: 1.3 } }
+      - { at: It is not, camera: talk, ben: { pose: hold-wide }, holds: { truck: ben } }
+      - { at: Should he, ben: { head: ahead }, ann: { walk: talk-l, speed: 1.3 } }
+      - { at: He gives, ann: { pose: hold-wide }, holds: { truck: ann } }
+      - { at: and he tells, ben: hands-back }
+
+  - id: give-back
+    say: "You find a toy that is not yours. What should you do? keep it, hide it, or give it back?"
+    ask:
+      choose:
+        - { text: "Keep it", say: "keep it" }
+        - { text: "Hide it", say: "hide it" }
+        - { text: "Give it back", say: "give it back" }
+      answer: 3
+      recap: { say: "You find a toy that is not yours. What should you do? keep it, hide it, or give it back?", q: "You find a toy that is not yours. What should you do?", cues: [{ at: 0, monk: hands-back, kid: think }, { at: give it, s2: hands-back }] }
+    cues: []
+  # 4. The tenth
+  - id: lead-4
+    say: Give it back! And here is the last one, number ten.
+    cues:
+      - { at: 0, go: home, camera: wide, monk: stand, kid: stand }
+      - { at: And here, camera: host, monk: point }
+
+  - id: quote-4
+    say: You shall not covet anything that is your neighbour’s.
+    quote: { cite: "Christ – Our Pascha 735", highlight: "not covet" }
+    cues:
+      - { at: 0, card: quote, monk: stand }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      To covet means to want what someone else has so much that it makes you sad or mad. Maybe your friend gets a new bike. Be happy for
+      your friend! Then thank God for what he gave you. Your family, your home, and your food!
+    cues:
+      - { at: 0, monk: think }
+      - { at: Maybe your, camera: wide, monk: hands-back, kid: think }
+      - { at: Be happy, monk: point, kid: stand }
+      - { at: Then thank, go: dinner, camera: wide, monk: stand }
+      - { at: and your food, camera: feast }
+
+  - id: bike
+    say: "Your friend gets a new bike. What can you do? be happy for your friend, get mad, or take the bike?"
+    ask:
+      choose:
+        - { text: "Be happy for your friend", say: "be happy for your friend" }
+        - { text: "Get mad", say: "get mad" }
+        - { text: "Take the bike", say: "take the bike" }
+      answer: 1
+      recap: { say: "Your friend gets a new bike. What can you do? be happy for your friend, get mad, or take the bike?", q: "Your friend gets a new bike. What can you do?", cues: [{ at: 0, monk: stand, kid: hands-back }, { at: get mad, s1: arms-crossed }] }
+    cues: []
+  - id: teach
+    say: >-
+      Be happy for your friend! Now you're the teacher. What do these seven commandments teach us? Which sentence goes on the board? Take what you want. Love other people. Or, always be first?
+    ask:
+      choose:
+        - { text: "Take what you want.", say: "Take what you want" }
+        - { text: "Love other people.", say: "Love other people" }
+        - { text: "Always be first.", say: "Always be first" }
+      answer: 2
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? It is okay to tell a lie."
+        q: "True or false? It is okay to tell a lie."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, monk: think, kid: hands-back }, { at: to tell, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], monk: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What do these, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, monk: hands-back }
+      - { at: always be, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, monk: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", monk: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, monk: stand }
+
+  - id: goodbye
+    say: Great remembering! Today, do one kind thing for someone in your family. See you next time.
+    cues:
+      - { at: 0, camera: end, monk: stand, kid: stand, s1: stand }
+      - { at: Today, do, monk: point, kid: hands-back }
+      - { at: See you, monk: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: ten, label: "Catechism of the Catholic Church (the Ten Commandments)", url: "https://www.vatican.va/archive/ENG0015/__P78.HTM" }
+  - { id: fourth, label: "Catechism of the Catholic Church (the duties of children)", url: "https://www.vatican.va/archive/ENG0015/__P7U.HTM" }
+  - { id: fifth, label: "Catechism of the Catholic Church (respect for health)", url: "https://www.vatican.va/archive/ENG0015/__P80.HTM" }
+  - { id: sixth, label: "Catechism of the Catholic Church (the love of husband and wife)", url: "https://www.vatican.va/archive/ENG0015/__P86.HTM" }
+  - { id: truth, label: "Catechism of the Catholic Church (living in the truth)", url: "https://www.vatican.va/archive/ENG0015/__P8I.HTM" }
+  - { id: tenth, label: "Catechism of the Catholic Church (the tenth commandment)", url: "https://www.vatican.va/archive/ENG0015/__P8U.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: The fourth commandment, to honor our parents; Jesus obeyed Mary and Joseph.
+    in: [lead-1, quote-1, explain-1, honor]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 735, text: "Honour your father and your mother." }
+      - { from: fourth, cite: CCC 2217, text: "the child should obey his parents in all that they ask of him when it is for his good or that of the family." }
+      - { from: ten, cite: CCC 2067, text: "the first three concern love of God, and the other seven love of neighbor." }
+    note: Jesus was obedient to Mary and Joseph at Nazareth (Luke 2:51).
+  - says: The fifth commandment, not to kill; life is God's gift, so we never hurt anyone.
+    in: [lead-2, quote-2, explain-2, kind]
+    quotes:
+      - { from: fifth, cite: CCC 2288, text: "Life and physical health are precious gifts entrusted to us by God." }
+  - says: The sixth and ninth commandments, about marriage; husband and wife keep their promise.
+    in: [explain-2]
+    quotes:
+      - { from: sixth, cite: CCC 2365, text: "Fidelity expresses constancy in keeping one's given word." }
+  - says: The seventh commandment, not to steal; the eighth, to tell the truth.
+    in: [lead-3, quote-3, explain-3, give-back, teach]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 944, text: "You shall not bear false witness against your neighbour" }
+      - { from: cop, cite: Christ – Our Pascha 735, text: "You shall not steal." }
+  - says: The tenth commandment, not to covet; be glad for others and thank God.
+    in: [lead-4, quote-4, explain-4, bike]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 735, text: "You shall not covet anything that is your neighbour’s." }
+      - { from: tenth, cite: CCC 2538, text: "The tenth commandment requires that envy be banished from the human heart." }

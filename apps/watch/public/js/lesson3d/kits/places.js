@@ -98,7 +98,7 @@
   SETS["latin-wedding"] = function (THREE, scene, opts = {}) {
     const base = SETS["latin-church"](THREE, scene, { season: "white", ...opts });
     const box = boxer(THREE, scene);
-    box(0.78, 0.012, 5.4, WHITE, 0, 0.006, 1.6, { cast: false });                     // a white runner down the aisle
+    box(0.78, 0.012, 5.4, "#cfc8b8", 0, 0.006, 1.6, { cast: false });                     // a white runner down the aisle
     for (const sx of [-1, 1]) {                                                       // a kneeler for each, before the steps
       const x = sx * 0.66, z = -1.2;
       box(0.7, 0.1, 0.26, WOOD3, x, 0.05, z + 0.12); box(0.66, 0.035, 0.22, WHITE, x, 0.117, z + 0.12, { cast: false });
@@ -121,7 +121,7 @@
         "wed-priest": { pos: [0, LP, -2.12], face: 0 },                    // at the top of the steps, facing them
         "witness-l": { pos: [-1.95, 0, -0.75], face: 2.6 }, "witness-r": { pos: [1.95, 0, -0.75], face: -2.6 },
       },
-      shots: { ...base.shots, wedding: { pos: [0.3, 2.9, 3.4], look: [0, 0.8, -1.6] }, couple: { pos: [0.0, 3.1, -2.7], look: [0, 0.6, -0.6] }, rings: { pos: [0.9, 1.2, -0.3], look: [1.45, 0.8, -1.2] } },
+      shots: { ...base.shots, wedding: { pos: [0.3, 2.9, 3.4], look: [0, 0.8, -1.6] }, couple: { pos: [0.0, 3.1, -2.7], look: [0, 0.6, -0.6] }, vows: { pos: [0.0, 2.3, -2.25], look: [0, 0.62, -0.5] }, rings: { pos: [0.9, 1.2, -0.3], look: [1.45, 0.8, -1.2] } },
       solids: [...base.solids, [-0.66, -1.2, 0.7, 0.3, 0.65], [0.66, -1.2, 0.7, 0.3, 0.65], [1.45, -1.2, 0.4, 0.34, 0.8], [-2.9, -1.2, 0.3, 0.3, 1.0], [2.9, -1.2, 0.3, 0.3, 1.0]],
       solidNames: [...base.solidNames, "a kneeler", "a kneeler", "the rings' table", "the flowers", "the flowers"],
     };

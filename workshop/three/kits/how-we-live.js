@@ -7,9 +7,13 @@
 //   SETS["jericho-road"]    the lonely road from Jerusalem down to Jericho, among bare rocks (Luke 10:30). Marks: hurt (a lying
 //                           figure), in, in-2, in-3, past, past-2 (the ones who walk by), helper, donkey. Shots: wide, help.
 //   SETS.schoolyard         the schoolyard of SETS.day by itself. Marks: play-1…play-3, alone, beside (next to `alone`), join.
-//                           Shots: wide, alone, together. Part yard.ball: the ball is out of the game (0 bouncing, 1 waiting).
+//                           Shots: wide, alone, together. Part yard.ball: the ball lies on the grass; part yard.play after it: the ball is back in the game.
 //   SETS["bedtime-prayer"]  the family bedroom (places-world.js) from across the bed. Marks: kneel-1, kneel-2, stand-1, stand-2.
 //                           Shot: praying.
+//   SETS["sick-day"]        the family bedroom by day. Marks: by-bed, at-foot. Shot: care. Held: soup.
+//   SETS["beatitude-hill"]  the lake of life-of-jesus.js `galilee-day` with a fine hillside. Marks and shots as there.
+//   schoolyard options      `truck: true` (held: truck, in the grass; `truck: broken`: a wheel is off), `talk: true` (the ball between talk-l and talk-r).
+//                           More marks: talk-l, talk-r, talk-mid, talk-in, come-in, far-l, far-r. Shot: talk.
 //   SETS.sinai              the wilderness (places-bible.js) with the two stone tables on a rock. Marks: moses, i1…i6 (Israel).
 //                           Shots: wide, tables. Part mount.fire as before.
 //   PROPS["stone-tables"]   the two tables of the Law: I to III, and IV to X (the Catholic numbering, East and West). Has a .vox.
@@ -326,6 +330,79 @@
     const v = new Vox(), C = { "#7ab854": "#a8b884", "#5f9f48": "#8fa372", "#4a8a3e": "#788e60", "#3a7236": "#647a52" };
     for (const [x, y, z, c] of treeVox(seed, "#3a3444").m.values()) v.set(x, y, z, C[c] || c); return v;
   };
+  // a wooden toy truck: a red cab with a window, a yellow bed with blocks in it, black wheels
+  const truckVox = (broken = false) => {
+    const v = new Vox(), red = mix("#d8433a", 0.06), yel = mix("#f0b632", 0.06);
+    v.box(-5, 3, -9, 5, 4, 9, mix("#8a5a32", 0.08));                                                    // the frame
+    v.box(-5, 5, 2, 5, 8, 9, red); v.box(-4, 9, 2, 4, 12, 7, red); v.box(-4, 13, 2, 4, 13, 7, "#b8352e");
+    v.box(-3, 9, 8, 3, 11, 8, "#bfe3ff"); for (const x of [-5, 5]) v.box(x, 9, 3, x, 11, 6, "#bfe3ff");
+    for (const x of [-4, 4]) v.box(x - (x > 0 ? 1 : 0), 6, 10, x + (x > 0 ? 0 : 1), 7, 10, "#fff2b0");    // the lights
+    v.box(-2, 5, 10, 2, 6, 10, "#e8e4da");
+    v.box(-5, 5, -9, 5, 5, 0, yel); for (const x of [-5, 5]) v.box(x, 6, -9, x, 8, 0, yel); for (const z of [-9, 0]) v.box(-5, 6, z, 5, 8, z, yel);
+    [[-4, -7, "#4f9a48"], [0, -7, "#3a78c2"], [-3, -4, "#e88aa8"], [1, -4, "#7a5aa0"]].forEach(([x, z, c]) => v.box(x, 6, z, x + 2, 9, z + 2, c));
+    for (const x of [-1, 1]) for (const z of [-5, 5]) if (!(broken && x > 0 && z > 0)) for (let y = 0; y <= 6; y++) for (let w = -3; w <= 3; w++) if (Math.hypot(y - 3, w) <= 3.3) for (const o of [6, 7]) v.set(x * o, y, z + w, Math.hypot(y - 3, w) < 1.2 ? "#e8e4da" : "#2a2a30");
+    if (broken) v.box(6, 3, 5, 6, 3, 5, "#8a8a92");                                                     // the bare axle
+    return v;
+  };
+  const wheelVox = () => { const v = new Vox(); for (let x = -3; x <= 3; x++) for (let z = -3; z <= 3; z++) if (Math.hypot(x, z) <= 3.3) for (const y of [0, 1]) v.set(x, y, z, Math.hypot(x, z) < 1.2 ? "#e8e4da" : "#2a2a30"); return v; };
+  // a bowl of chicken soup with noodles, carrots and a spoon
+  const soupVox = () => {
+    const v = new Vox();
+    for (let y = 0; y <= 8; y++) { const R = [5, 5, 7, 8, 9, 10, 10, 11, 11][y]; for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) { const d = Math.hypot(x, z); if (d > R + 0.3) continue; if (y < 2 || d > R - 1.5) v.set(x, y, z, y === 7 ? "#3a78c2" : y === 8 ? "#ffffff" : "#eef2f6"); else if (y === 6) { const h = hash(x, 3, z); v.set(x, y, z, h > 0.9 ? "#e8782e" : h > 0.82 ? "#5a9a48" : h > 0.62 ? "#fff0c0" : "#f0c860"); } } }
+    for (let i = 0; i < 9; i++) v.set(6 + i, 7 + Math.floor(i * 0.7), -3, "#c8ccd4");
+    return v;
+  };
+  PROPS["toy-truck"] = asProp(truckVox, 0.02); PROPS["soup-bowl"] = asProp(soupVox, 0.017);
+  /** Something a set offers to a hand (`holds:`), placed by its middle; it waits at `rest`, or out of sight under the ground. */
+  const heldVox = (THREE, scene, v, size, rest) => {
+    const g = new THREE.Group(), m = v.mesh(THREE, size), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; g.add(m); scene.add(g); m.updateMatrixWorld(true);
+    const B = new THREE.Box3(), M = new THREE.Matrix4(), one = new THREE.Box3();
+    m.traverse((o) => { if (!o.isInstancedMesh) return; o.geometry.computeBoundingBox(); for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); B.union(one.copy(o.geometry.boundingBox).applyMatrix4(M).applyMatrix4(o.matrixWorld)); } });
+    if (B.isEmpty()) B.setFromObject(m);
+    m.position.sub(B.getCenter(new THREE.Vector3())); g.userData.box = B.getSize(new THREE.Vector3());
+    if (rest) { rest = [rest[0], rest[1] + g.userData.box.y / 2, rest[2]]; g.userData.rest = rest; } g.userData.home = rest || [0, -9, 0]; g.position.set(...g.userData.home); return g;
+  };
+  const putBack = (held) => Object.values(held).forEach((g) => { g.position.set(...g.userData.home); g.rotation.set(0, g.userData.turn || 0, 0); });
+
+  // ───────── the hill of the Beatitudes: the lake of life-of-jesus.js `galilee-day`, with a real hillside: grass in small
+  // steps, a stone path, wildflowers, rocks and olive trees ─────────
+  SETS["beatitude-hill"] = function (THREE, scene, opts = {}) {
+    const before = new Set(scene.children), base = SETS["galilee-day"](THREE, scene, opts), J = [-3.6, -1.9], trees = [[-6.4, -3.2], [5.6, -2.6], [7.2, 1.2]];
+    for (const o of scene.children) {                                                                    // the plain ground, terraces, tufts and trees make room
+      if (before.has(o) || !o.isMesh) continue; const g = o.geometry.parameters || {}, at = (x, z, q) => Math.hypot(o.position.x - x, o.position.z - z) < q;
+      if (g.height === 0.22 || (g.width === 40 && g.depth === 16) || (g.width <= 0.071 && g.height < 0.2) || (o.position.y > 0.05 && trees.some(([x, z]) => at(x, z, 1.7)) && o.position.z > -4.6) || (o.position.y > 0.6 && at(-3.6, -3, 0.6))) o.visible = false;
+    }
+    const V = 0.1, G = fineLayer(V), F = fineLayer(0.05), soft = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+    const raw = (x, z) => 1.75 * soft(1.06 - Math.hypot((x + 5.4) / 5.2, (z + 2.6) / 4.6)) + 0.06 * Math.sin(x * 2.1) * Math.cos(z * 1.7) * soft((-x - 1.4) / 2), top = Math.round(raw(...J) / V) * V;
+    const high = (x, z) => { const h = raw(x, z), k = soft((Math.hypot(x - J[0], z - J[1]) - 0.7) / 0.6); return Math.max(0, Math.round((top * (1 - k) + h * k) / V)); };
+    const path = (x, z) => { const t = (x + 3.0) / 3.4; return t > 0 && t < 1.5 && Math.abs(z - (-1.75 + t * 1.15 + Math.sin(t * 5) * 0.16)) < 0.3; };
+    const GR = ["#7cb058", "#74a850", "#84b860", "#6c9e4a"], HI = ["#8cbc62", "#84b45a", "#94c46a", "#7cac54"], ST = ["#d8ccb0", "#ccc0a2", "#e0d6bc"];
+    for (let i = -130; i < 130; i++) for (let k = -50; k < 80; k++) {
+      const x = (i + 0.5) * V, z = (k + 0.5) * V, h = high(x, z), c = path(x, z) && hash(i >> 1, k >> 1, 7) > 0.2 ? ST[Math.floor(hash(i >> 1, k >> 1, 3) * 3)] : (h > 6 ? HI : GR)[Math.floor(hash(i >> 2, k >> 2, h) * 4)];
+      for (let y = Math.max(-1, h - 4); y < h; y++) G.set(i, y, k, c); if (!h) G.set(i, -1, k, c);
+    }
+    // wildflowers in drifts, rocks on the slope; never where someone stands or walks
+    const clear = (x, z) => x > -0.6 && x < 6.4 && z > -3.1 && z < 0.9, near = (x, z, q) => Math.hypot(x - J[0], z - J[1]) < q;
+    [[-2.3, 0.7, "#e8574a"], [-4.6, 0.6, "#f0d060"], [-5.6, -0.6, "#fbf6ee"], [-1.6, -3.4, "#b07ad0"], [-2.6, -3.3, "#f0a0b8"], [0.6, 2.2, "#e8574a"], [-1.0, 1.9, "#fbf6ee"], [3.2, 1.9, "#f0d060"], [5.4, 2.4, "#b07ad0"], [-3.4, 2.0, "#f08a3c"], [2.0, 2.9, "#f0a0b8"], [-6.6, 1.2, "#e8574a"]].forEach(([fx, fz, c], n) => {
+      for (let i = 0; i < 16; i++) { const a = hash(i, n, 1) * 6.28, q = Math.sqrt(hash(i, n, 2)) * 0.85, x = fx + Math.cos(a) * q, z = fz + Math.sin(a) * q * 0.7; if (clear(x, z) || near(x, z, 0.85) || path(x, z)) continue; const y = high(x, z) * V, t = 0.1 + hash(i, n, 3) * 0.12; F.box(x, y, z, x + 0.05, y + t, z + 0.05, "#5a8a40"); F.box(x - 0.05, y + t, z - 0.05, x + 0.1, y + t + 0.05, z + 0.1, c); F.box(x, y + t + 0.05, z, x + 0.05, y + t + 0.1, z + 0.05, "#f8d84a"); }
+    });
+    for (const [x, z, q] of [[-4.75, -2.75, 0.34], [-4.3, -3.15, 0.22], [-5.5, -1.3, 0.26], [-1.6, 1.25, 0.2], [6.3, 0.2, 0.24]]) F.ball(x, high(x, z) * V + q * 0.35, z, q, q * 0.72, q * 0.85, (a, b, c) => ["#b4ac9a", "#a8a08e", "#c0b8a6"][Math.floor(hash(a >> 1, b >> 1, c >> 1) * 3)], 0.12);
+    const ground = G.mesh(THREE, { cast: false }), bloom = aside(F.mesh(THREE)); ground.position.y = -0.004; scene.add(ground, bloom);
+    trees.forEach(([x, z], i) => { const t = oliveVox(3 + i * 4).mesh(THREE, 0.075); t.position.set(x, high(x, z) * V - 0.02, z); t.rotation.y = i * 1.3; scene.add(t); });
+    return { ...base, marks: { ...base.marks, jesus: { pos: [J[0], top, J[1]], face: 0.9 } },
+      solids: [[3.4, -5.4, 3.2, 1.4, 0.6], [5.6, -2.6, 0.4, 0.4, 2]], solidNames: ["the boat", "an olive tree"],
+      shots: { ...base.shots, wide: { pos: [0.9, 2.5, 6.0], look: [-0.7, 1.05, -2.4] }, jesus: { pos: [-1.5, top + 1.05, 0.9], look: [-3.55, top + 0.72, -1.9] } } };
+  };
+
+  // ───────── a sick day at home: the family bedroom (places-world.js) by day, and a bowl of soup ─────────
+  SETS["sick-day"] = function (THREE, scene, opts = {}) {
+    const base = SETS["family-bedroom"](THREE, scene, opts), held = { soup: heldVox(THREE, scene, soupVox(), 0.017) }; held.soup.userData.grip = [0, 0, 0];   // for his hold-close: the bowl on both hands
+    held.soup.userData.arc = [0.1, 0.2];
+    return { ...base, held, marks: { ...base.marks, "by-bed": { pos: [0.34, 0, -1.2], face: -1.35 }, "at-foot": { pos: [0.45, 0, 0.55], face: -2.2 } },
+      shots: { ...base.shots, care: { pos: [-1.15, 2.05, 1.75], look: [-0.45, 0.72, -1.3] } },
+      tick(t, idle, since) { base.tick?.(t, idle, since); putBack(held); } };
+  };
+
   PROPS["water-jar"] = asProp(jarVox, 0.045); PROPS["temple-lamp"] = asProp(lampVox, 0.05); PROPS["olive-tree"] = asProp(() => oliveVox(3), 0.075);
 
   // ───────── the Temple court in Jerusalem ─────────
@@ -458,7 +535,7 @@
   // ───────── the schoolyard ─────────
   // the letters over the school's door, 3 wide and 5 tall
   const LETTERS = { S: "111100111001111", C: "111100100100111", H: "101101111101101", O: "111101101101111", L: "100100100100111" };
-  SETS.schoolyard = function (THREE, scene) {
+  SETS.schoolyard = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#a6d4f4"); scene.fog = new THREE.Fog("#d6e8f2", 24, 60);
     const A = fineLayer(0.1), B = fineLayer(0.05), P = fineLayer(0.04), far = fineLayer(0.4), glass = fineLayer(0.05), F = -4.2, X0 = -5.0, X1 = 5.6, MX = 0.3, H = 3.3;   // F: the school's front
     const BR = ["#b8503c", "#ae4834", "#c25a44", "#a8442f", "#bb5540"], TRIM = "#f2ead8", brick = (x, y, z) => { const row = Math.floor(y / 3), u = x + z + (row % 2 ? 3 : 0), i = ((u % 6) + 6) % 6; return ((y % 3) + 3) % 3 === 0 || i === 0 ? "#cd9680" : pick(BR, Math.floor(u / 6), row, 3); };
@@ -536,18 +613,25 @@
     scene.add(new THREE.HemisphereLight("#f4f9ff", "#a8b088", 0.74)); sun(THREE, scene, "#fff3d6", 0.6, [3, 9, 6], [0, 0, -1.2], 9); const inside = new THREE.PointLight("#ffe9b8", 0.5, 7, 1.2); inside.position.set(MX, 2.2, F - 1.0); scene.add(inside);
     const v = new Vox(); for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) for (let z = -5; z <= 5; z++) { const d = Math.hypot(x, y, z); if (d <= 5.2 && d > 3.6) v.set(x, y, z, Math.abs(y) <= 0 ? "#ffffff" : (Math.atan2(z, x) + Math.PI) % 2.1 < 1.05 ? "#e8574a" : "#3a78c2"); }
     const ball = v.mesh(THREE, 0.026); scene.add(ball);
-    let still = 0;
+    const held = opts.truck ? { truck: heldVox(THREE, scene, truckVox(opts.truck === "broken"), 0.02, [-0.24, 0.004, -0.56]) } : {};
+    if (opts.truck === "broken") { const w = wheelVox().mesh(THREE, 0.02); w.position.set(-0.3, 0.012, -0.98); w.rotation.y = 0.4; scene.add(w); }   // its wheel in the grass
+    if (held.truck) { held.truck.userData.turn = -1.07; held.truck.userData.arc = [0.12, 0]; held.truck.userData.grip = [0, -0.1, 0]; }   // for his hold-wide: between the two hands   // `truck: true`: a toy truck in the grass
+    let rest = 0, play = 0;
     const C1 = [-1.7, -1.0], C = [0.35, -1.0], mk = (x, z, tx, tz) => ({ pos: [x, 0, z], face: toward(x, z, tx, tz) });
     return {
-      marks: { "play-1": mk(...C1, ...C), "play-2": mk(-0.7, -2.1, -0.4, -0.6), "play-3": mk(0.4, -1.15, ...C1), alone: { pos: [2.55, 0, -0.75], face: -0.35 }, beside: mk(1.75, -0.6, 2.55, -0.75), join: mk(1.3, -1.7, -0.5, -0.3) },
-      shots: { wide: { pos: [0.5, 1.9, 4.6], look: [0.4, 1.2, -1.6] }, alone: { pos: [1.9, 1.35, 2.2], look: [2.0, 0.7, -0.8] }, together: { pos: [0.2, 1.6, 3.0], look: [-0.1, 0.75, -1.1] } },
+      marks: { "play-1": mk(...C1, ...C), "play-2": mk(-0.7, -2.1, -0.4, -0.6), "play-3": mk(0.4, -1.15, ...C1), alone: { pos: [2.55, 0, -0.75], face: -0.35 }, beside: mk(1.75, -0.6, 2.55, -0.75), join: mk(1.3, -1.7, -0.5, -0.3),
+        "talk-l": mk(-1.0, -0.95, 0.2, -0.3), "talk-r": mk(0.45, -0.95, -0.75, -0.3), "talk-mid": mk(-0.28, -1.75, -0.28, 1), "talk-in": mk(2.0, -1.45, -0.28, -1.45), "come-in": mk(1.7, -1.95, -0.28, -1.75), "far-l": mk(-2.0, -1.9, 0, -0.9), "far-r": mk(1.5, -2.15, 0.1, -0.7) },
+      held,
+      shots: { wide: { pos: [0.5, 1.9, 4.6], look: [0.4, 1.2, -1.6] }, alone: { pos: [1.9, 1.35, 2.2], look: [2.0, 0.7, -0.8] }, together: { pos: [0.2, 1.6, 3.0], look: [-0.1, 0.75, -1.1] }, talk: { pos: [-0.2, 1.35, 1.95], look: [-0.26, 0.62, -1.0] } },
       solids: [[3.0, -2.2, 1.3, 0.5, 0.9], [-6.2, -2.6, 2.5, 1.6, 2.3], [6.7, -2.2, 0.9, 2.0, 1.6], [-3.25, F + 0.3, 3.3, 0.65, 0.6], [3.85, F + 0.3, 3.3, 0.65, 0.6]], solidNames: ["the bench", "the swings", "the slide", "a flower bed", "a flower bed"],
-      parts: { "yard.ball": { fade: 0.6, set(k) { still = k; } } },
+      parts: { "yard.ball": { fade: 0.6, set(k) { rest = k; } }, "yard.play": { fade: 0.8, set(k) { play = k; } } },
       tick(t, idle) {
+        putBack(held);
+        if (opts.truck) { ball.visible = false; return void swings.forEach((g, i) => { g.rotation.x = Math.sin(idle * 0.9 + i * 1.3) * 0.07; }); }
         swings.forEach((g, i) => { g.rotation.x = Math.sin(idle * 0.9 + i * 1.3) * 0.07; });
         // thrown back and forth between the first and third child, with one bounce; or lying on the grass
-        const u = (idle * 0.42) % 2, k = u < 1 ? u : 2 - u, x = -1.35 + k * 1.4, y = 0.13 + Math.abs(Math.cos(k * Math.PI)) * 0.42;
-        ball.position.set(x * (1 - still) - 0.55 * still, y * (1 - still) + 0.135 * still, -0.75 * (1 - still) - 0.55 * still); ball.rotation.z = -idle * 2.2 * (1 - still);
+        const u = (idle * 0.42) % 2, k = u < 1 ? u : 2 - u, still = rest * (1 - play), x = opts.talk ? -0.62 + k * 0.68 : -1.35 + k * 1.4, y = 0.13 + Math.abs(Math.cos(k * Math.PI)) * 0.42;
+        ball.position.set(x * (1 - still) - (opts.talk ? 0.28 : 0.55) * still, y * (1 - still) + 0.135 * still, (opts.talk ? -0.45 : -0.75) * (1 - still) - 0.55 * still); ball.rotation.z = -ball.position.x / 0.135;   // it rolls as far as it goes (turned by the clock, it unwound wildly when it came to rest: his note, Dec 22)
       },
     };
   };
@@ -585,7 +669,7 @@
     const soft = new THREE.PointLight("#ffd8a0", 1.1, 7, 1.3); soft.position.set(-1.4, 1.9, 0.6); scene.add(soft);     // the lamp on their faces
     return {
       ...base,
-      marks: { ...base.marks, "kneel-1": { pos: [0.22, 0, -0.95], face: W }, "kneel-2": { pos: [0.22, 0, -0.1], face: W }, "stand-1": { pos: [1.02, 0, -1.02], face: W + 0.05 }, "stand-2": { pos: [1.02, 0, 0.32], face: W - 0.2 } },
+      marks: { ...base.marks, "kneel-1": { pos: [0.22, 0, -0.95], face: W }, "kneel-2": { pos: [0.22, 0, -0.1], face: W }, "stand-1": { pos: [1.02, 0, -1.02], face: W + 0.05 }, "stand-by": { pos: [1.2, 0, -1.2], face: W + 0.1 }, "stand-2": { pos: [1.02, 0, 0.32], face: W - 0.2 } },
       shots: { ...base.shots, praying: { pos: [-2.5, 1.75, 1.35], look: [0.35, 0.6, -0.65] } },
     };
   };

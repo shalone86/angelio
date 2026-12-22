@@ -11,7 +11,7 @@
 (function (root) {
   "use strict";
   const { SETS, PROPS, Vox } = root.LessonCore;
-  const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+  const hash = (x, y, z = 0) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
   const boxer = (THREE, scene) => (w, h, d, color, x, y, z, o = {}) => {
     const { cast, ...mo } = o;
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
@@ -74,17 +74,30 @@
     v.box(-4, 24, -1, -1, 24, 2, "#fbf6ea"); v.box(0, 24, -1, 3, 24, 2, "#fbf6ea"); v.box(-1, 24, -1, 0, 24, 2, "#b0222c");   // the open book, a red ribbon
     return v;
   }
+  // the chalice, and the paten with the white host, side by side on a folded linen (the corporal), in fine blocks
+  function giftsVox() {
+    const v = new Vox(), LIGHT = "#f0c860";
+    for (let x = -17; x <= 17; x++) for (let z = -9; z <= 9; z++) v.set(x, 0, z, (Math.abs(x) === 17 || Math.abs(z) === 9) ? "#e2dccb" : x === -6 || x === 6 || z === -3 || z === 3 ? "#f1ecdf" : "#fbf8f0");   // its folds
+    // the chalice: a round foot, a stem with a knot, a deep cup with the wine inside
+    const R = [5, 5, 4, 2, 1.4, 1.4, 2.4, 2.9, 2.4, 1.4, 1.4, 2.6, 3.8, 4.5, 4.9, 5, 5, 5, 5, 5];
+    R.forEach((r, y) => { for (let x = -6; x <= 6; x++) for (let z = -6; z <= 6; z++) { const d = Math.hypot(x, z); if (d > r + 0.3) continue; const wall = d > r - 0.9; if (y > 13 && !wall) { if (y === 17) v.set(x + 9, y + 1, z, "#6a1428"); continue; }
+      v.set(x + 9, y + 1, z, y === 0 || y === 7 ? GOLD2 : y === 19 || x + z < -r * 0.7 ? LIGHT : GOLD); } });
+    v.box(9, 14, 5, 9, 18, 5, GOLD2); v.box(8, 17, 5, 10, 17, 5, GOLD2);                                      // a small cross on the cup
+    // the paten: a shallow gold plate; the host lies on it, a cross pressed in it
+    for (let x = -7; x <= 7; x++) for (let z = -7; z <= 7; z++) { const d = Math.hypot(x, z); if (d <= 7.3) { v.set(x - 8, 1, z, GOLD2); if (d > 5.6) v.set(x - 8, 2, z, LIGHT); else v.set(x - 8, 2, z, GOLD); } }
+    for (let x = -5; x <= 5; x++) for (let z = -5; z <= 5; z++) if (Math.hypot(x, z) <= 5.2) v.set(x - 8, 3, z, (x === 0 && Math.abs(z) <= 3) || (z === -1 && Math.abs(x) <= 2) ? "#d8c9a4" : "#fffdf6");
+    return v;
+  }
   // the credence table, by the altar: a small table with a white cloth; on it two cruets (water, wine), the chalice with
   // its paten on top, a folded purificator (cells at half size: see the set)
-  function credenceVox() {
+  function credenceVox(gifts = false) {                    // `gifts`: the chalice and paten are on the altar, not here
     const v = new Vox();
     for (const x of [-9, 8]) for (const z of [-5, 4]) v.box(x, 0, z, x, 15, z, WOOD);
     v.box(-10, 16, -6, 9, 17, 5, WOOD); v.box(-10, 18, -6, 9, 18, 5, "#ffffff"); v.box(-10, 13, 5, 9, 17, 5, "#ffffff");
     // the cruets: clear glass with a stopper; water (pale blue) and wine (red)
     for (const [x, c] of [[-7, "#cfe6f2"], [-4, "#8a1c34"]]) { v.box(x, 19, -1, x + 1, 23, 0, c); v.box(x, 24, -1, x + 1, 24, 0, "#e8eef0"); v.box(x, 25, -1, x + 1, 25, 0, GOLD2); }
     // the chalice: foot, stem with a knot, cup; the paten (a gold plate) on it
-    v.box(2, 19, -2, 5, 19, 1, GOLD); v.box(3, 20, -1, 4, 22, 0, GOLD); v.box(2, 22, -1, 5, 22, 0, GOLD2); v.box(2, 23, -2, 5, 26, 1, GOLD);
-    v.box(1, 27, -3, 6, 27, 2, "#e8c25a");
+    if (!gifts) { v.box(2, 19, -2, 5, 19, 1, GOLD); v.box(3, 20, -1, 4, 22, 0, GOLD); v.box(2, 22, -1, 5, 22, 0, GOLD2); v.box(2, 23, -2, 5, 26, 1, GOLD); v.box(1, 27, -3, 6, 27, 2, "#e8c25a"); }
     v.box(-2, 19, 1, 0, 19, 3, "#ffffff");                                            // a folded purificator
     return v;
   }
@@ -146,6 +159,96 @@
       new THREE.MeshBasicMaterial({ map: beamTex, color, transparent: true, opacity: 0.06, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
     m.userData.noHit = true; return m;
   }
+
+  const pick = (list, ...k) => list[Math.floor(hash(...k) * list.length)];
+  // ───────── the statue of Mary: painted plaster, in as many blocks as the icon. A white dress with a blue sash, a blue mantle
+  // over her head with a gold hem, her hands joined, on a low round base. His proportions: a big head, plain eyes, no mouth. ─────────
+  const maryStatueVox = () => {
+    const solid = new Map(), K = (x, y, z) => x + "," + y + "," + z, set = (x, y, z, c) => solid.set(K(x, y, z), [x, y, z, c]);
+    const WHITE = ["#f6f1e6", "#f1ebde", "#faf6ee"], FOLD = "#d9d0bf", BLUE = ["#4f7dbb", "#4a77b4", "#5583c1"], DEEP = "#3a6199", GOLD = "#e0b040", SKIN = "#e4b78e", SHADE = "#c8966c", HAIR = "#6b4528", EYE = "#2a1a10";
+    const lerp = (a, b, k) => a + (b - a) * Math.max(0, Math.min(1, k));
+    for (let y = 0; y < 5; y++) { const r = y < 3 ? 15.5 : 14.3; for (let x = -16; x <= 16; x++) for (let z = -13; z <= 13; z++) if ((x / r) ** 2 + (z / (r * 0.8)) ** 2 <= 1) set(x, y, z, y === 3 ? GOLD : pick(["#e6dcc8", "#ddd2bc"], x >> 1, y, z >> 1)); }   // the base
+    // the dress and the mantle, wide at the hem and narrow at the shoulders
+    for (let y = 5; y <= 38; y++) {
+      const k = (y - 5) / 33, rx = lerp(13.6, 10.6, k * 1.1), rz = lerp(9.8, 7.4, k * 1.2);
+      for (let x = -17; x <= 17; x++) for (let z = -14; z <= 14; z++) {
+        const ax = Math.abs(x), open = lerp(8.6, 4.6, k), inDress = (x / (rx - 1.6)) ** 2 + (z / (rz - 1.2)) ** 2 <= 1, inCloak = (x / rx) ** 2 + (z / rz) ** 2 <= 1;
+        if (inCloak && (z < 0 || ax > open)) { const edge = z > 0 && ax <= open + 1, hem = y < 6; set(x, y, z, edge || hem ? GOLD : (x * 3 + z * 2 + 200) % 11 === 0 ? DEEP : pick(BLUE, x >> 1, y >> 2, z >> 1)); }
+        else if (inDress) set(x, y, z, y === 5 ? GOLD : (ax === 3 || ax === 6) && y < 24 ? FOLD : pick(WHITE, x >> 1, y >> 1, z >> 1));
+      }
+    }
+    // the head under the mantle: a rounded block, open at the front for her face
+    const HY = 48;
+    for (let x = -13; x <= 13; x++) for (let y = 36; y <= 62; y++) for (let z = -11; z <= 9; z++) {
+      const q = (Math.abs(x) / 12.6) ** 3 + (Math.abs(y - HY - 0.5) / 13) ** 3 + (Math.abs(z + 1) / 10) ** 3; if (q > 1) continue;
+      const f = Math.max(Math.abs(x) / 8.6, y > HY ? (y - HY) / 8.6 : (HY - y) / 8.2), g = (Math.min(1, Math.abs(x) / 8.6)) ** 4 + (Math.min(1, Math.abs(y - HY) / 8.6)) ** 4;
+      if (z > 4 && f <= 1 && g <= 1.15) continue;
+      if (z > 2 && y < HY - 7 && Math.abs(x) < 7) continue;                                                                      // open under her chin
+      const edge = z === Math.max(...[9, 8, 7, 6, 5].filter((q2) => (Math.abs(x) / 12.6) ** 3 + (Math.abs(y - HY - 0.5) / 13) ** 3 + (Math.abs(q2 + 1) / 10) ** 3 <= 1)) && y > HY - 9 && (Math.abs(x) / 9.7) ** 4 + (Math.abs(y - HY) / 9.7) ** 4 <= 1.15;
+      set(x, y, z, edge ? GOLD : (x * 2 + z * 3 + 300) % 13 === 0 && y < HY + 6 ? DEEP : pick(BLUE, x >> 1, y >> 2, z >> 1));
+    }
+    for (let x = -8; x <= 8; x++) for (let y = HY - 8; y <= HY + 8; y++) { if ((Math.abs(x) / 8.7) ** 4 + (Math.abs(y - HY) / 8.7) ** 4 > 1.15) continue;
+      const parting = y > HY + 7 - Math.abs(x) * 0.0 || (Math.abs(x) >= 4 && y > HY + 5) || (Math.abs(x) >= 7 && y > HY + 1); for (let z = 2; z <= (parting ? 6 : 5); z++) set(x, y, z, parting ? HAIR : y < HY - 6 ? SHADE : SKIN); }
+    for (const e of [-1, 1]) for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) set((e < 0 ? -5 : 3) + i, HY - 2 + j, 5, i === 1 + (e > 0 ? 1 : 1) && j === 3 ? "#ffffff" : EYE);
+    for (const e of [-1, 1]) for (let i = 0; i < 2; i++) set(e < 0 ? -6 + i : 5 + i, HY - 4, 5, "#e8b196");                                       // a little warmth on her cheeks
+    // the sleeves from both sides, and her two hands joined and pointing up
+    for (const e of [-1, 1]) for (let i = 0; i < 8; i++) for (let j = -2; j <= 2; j++) for (let l = -2; l <= 2; l++) { if (Math.abs(j) + Math.abs(l) > 3) continue; set(e * (11 - i), 22 + (i >> 1) + j, 6 + (i >> 1) + l, i > 6 ? GOLD : pick(WHITE, i, j, l)); }
+    for (let y = 25; y <= 34; y++) { const w = y > 32 ? 1 : y > 30 ? 2 : 3; for (let x = -w; x <= w; x++) for (let z = 8; z <= 12 - (y > 31 ? 1 : 0); z++) set(x, y, z, x === 0 && z >= 11 ? SHADE : SKIN); }
+    // a blue sash, tied, with its two ends hanging down the dress
+    for (let y = 9; y <= 21; y++) for (const x of [-2, -1, 1, 2]) { let z = 13; while (z > 0 && !solid.has(K(x, y, z))) z--; set(x, y, z + 1, y < 11 ? GOLD : BLUE[y % 3]); }
+    const v = new Vox();                                                    // only the blocks that can be seen
+    for (const [x, y, z, c] of solid.values()) if ([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].some(([a, b, d]) => !solid.has(K(x + a, y + b, z + d)))) v.set(x, y, z, c);
+    return v;
+  };
+  // ───────── its pair, the Sacred Heart of Jesus: a white robe, a red mantle with a gold hem over his shoulders, his brown hair
+  // and beard, one hand raised to bless, the other at his heart. Same base, size and proportions as Mary's. ─────────
+  const jesusStatueVox = () => {
+    const solid = new Map(), K = (x, y, z) => x + "," + y + "," + z, set = (x, y, z, c) => solid.set(K(x, y, z), [x, y, z, c]);
+    const WHITE = ["#f6f1e6", "#f1ebde", "#faf6ee"], FOLD = "#d9d0bf", RED = ["#a8323a", "#a02e36", "#b03840"], DEEP = "#7e222a", GOLD = "#e0b040", SKIN = "#dca97c", SHADE = "#c08a5c", HAIR = ["#5a3820", "#54341d", "#613d24"], EYE = "#2a1a10";
+    const lerp = (a, b, k) => a + (b - a) * Math.max(0, Math.min(1, k)), hair = (x, y, z) => pick(HAIR, x >> 1, y >> 2, z >> 1);
+    for (let y = 0; y < 5; y++) { const r = y < 3 ? 15.5 : 14.3; for (let x = -16; x <= 16; x++) for (let z = -13; z <= 13; z++) if ((x / r) ** 2 + (z / (r * 0.8)) ** 2 <= 1) set(x, y, z, y === 3 ? GOLD : pick(["#e6dcc8", "#ddd2bc"], x >> 1, y, z >> 1)); }   // the base
+    for (let y = 5; y <= 38; y++) {                                         // the robe, and the mantle open in front
+      const k = (y - 5) / 33, rx = lerp(12.8, 11.4, k), rz = lerp(9.4, 7.4, k * 1.2);
+      for (let x = -17; x <= 17; x++) for (let z = -14; z <= 14; z++) {
+        const ax = Math.abs(x), open = lerp(7.4, 5.4, k), inRobe = (x / (rx - 1.6)) ** 2 + (z / (rz - 1.2)) ** 2 <= 1, inCloak = (x / rx) ** 2 + (z / rz) ** 2 <= 1;
+        if (inCloak && (z < 0 || ax > open)) set(x, y, z, (z > 0 && ax <= open + 1) || y < 6 ? GOLD : (x * 3 + z * 2 + 200) % 11 === 0 ? DEEP : pick(RED, x >> 1, y >> 2, z >> 1));
+        else if (inRobe) set(x, y, z, y === 5 ? GOLD : (ax === 2 || ax === 5) && y < 22 ? FOLD : pick(WHITE, x >> 1, y >> 1, z >> 1));
+      }
+    }
+    for (const x of [-1, 0]) for (const e of [-3, 3]) for (let z = 7; z <= 9; z++) set(x + e, 5, z, SKIN);                   // his feet under the hem
+    // his head: long hair to the shoulders, open at the front for the face
+    const HY = 48, face = (x, y) => (Math.abs(x) / 8.7) ** 4 + (Math.abs(y - HY) / 8.7) ** 4 <= 1.15;
+    for (let x = -12; x <= 12; x++) for (let y = 34; y <= 60; y++) for (let z = -10; z <= 7; z++) {
+      const low = y < HY, q = (Math.abs(x) / 11.4) ** 3 + (low ? 0 : (Math.abs(y - HY) / 12) ** 3) + (Math.abs(z + 1) / 8.6) ** 3; if (q > 1) continue;
+      if (z > 2 && (face(x, y) || (y < HY && Math.abs(x) < 8))) continue;
+      if (y < 38 && z > 4) continue;
+      set(x, y, z, hair(x, y, z));
+    }
+    for (let x = -8; x <= 8; x++) for (let y = HY - 9; y <= HY + 8; y++) {
+      const ax = Math.abs(x), chin = y < HY - 7 ? ax <= 4 : face(x, y); if (!chin) continue;
+      const parting = y > HY + 7 || (ax >= 3 && y > HY + 5) || (ax >= 6 && y > HY + 2) || ax >= 8, beard = y <= HY - 5 || (ax >= 7 && y < HY - 1) || (y === HY - 4 && ax >= 1 && ax <= 4);
+      for (let z = 2; z <= (parting || beard ? 6 : 5); z++) set(x, y, z, parting || beard ? hair(x, y, z) : SKIN);
+    }
+    for (const x of [-1, 0, 1]) set(x, HY - 5, 6, SHADE);                                                                   // his lips in the beard
+    for (const e of [-1, 1]) for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) set((e < 0 ? -5 : 3) + i, HY - 1 + j, 5, i === 2 && j === 3 ? "#ffffff" : EYE);
+    // the arms: his right (our left) raised to bless, his left bent, its hand beside the heart
+    const arm = (from, to, r, c) => { const n = 14; for (let i = 0; i <= n; i++) { const [ax, ay, az] = from.map((f, j) => f + (to[j] - f) * i / n); for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) for (let z = -4; z <= 4; z++) if (x * x + y * y + z * z <= r * r) set(Math.round(ax) + x, Math.round(ay) + y, Math.round(az) + z, c(i, x, y, z)); } };
+    const sleeve = (i, x, y, z) => i > 12 ? GOLD : pick(RED, x >> 1, (y + i) >> 1, z >> 1);
+    arm([-11, 33, 2], [-14, 25, 7], 3.1, (i, x, y, z) => sleeve(0, x, y, z)); arm([-14, 25, 7], [-14, 32, 10], 2.7, sleeve);
+    for (let y = 35; y <= 43; y++) for (let x = -16; x <= -12; x++) for (let z = 10; z <= 11; z++) { if (y > 39 && !(x === -14 || x === -13)) continue; if (y === 39 && x === -16) continue; set(x, y, z, y > 39 && z === 10 ? SHADE : SKIN); }   // two fingers up
+    arm([11, 33, 2], [13, 24, 6], 3.1, (i, x, y, z) => sleeve(0, x, y, z)); arm([13, 24, 6], [8, 27, 10], 2.7, sleeve);
+    for (let x = 3; x <= 7; x++) for (let y = 26; y <= 29; y++) for (let z = 10; z <= 11; z++) if (!(x === 3 && y > 27)) set(x, y, z, SKIN);
+    // the heart, red in gold rays, with a small flame and cross on top
+    const HEART = [".##.##.", "#######", "#######", ".#####.", "..###..", "...#..."], hx = -4, hy = 34;
+    for (let a = 0; a < 16; a++) for (let r = 4; r <= (a % 2 ? 5 : 6); r++) set(Math.round(Math.cos(a * Math.PI / 8) * r) - 1, Math.round(Math.sin(a * Math.PI / 8) * r) + 31, 8, GOLD);
+    HEART.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === "#") for (let z = 7; z <= 9; z++) set(hx + i, hy - j, z, j === 1 && i === 1 ? "#f08a80" : "#d02a30"); }));
+    for (const [x, y, c] of [[-1, 35, "#f0a030"], [-1, 36, "#ffd75e"]]) set(x, y, 9, c);
+    const v = new Vox();
+    for (const [x, y, z, c] of solid.values()) if ([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].some(([a, b, d]) => !solid.has(K(x + a, y + b, z + d)))) v.set(x, y, z, c);
+    // a gold halo behind his head: a ring with the three arms of the cross
+    for (let x = -18; x <= 18; x++) for (let y = -18; y <= 18; y++) { const d = Math.hypot(x, y); if (d > 17.6 || (d < 15.4 && !(d > 9 && (Math.abs(x) <= 1 ? y > 0 : Math.abs(y) <= 1)))) continue; if (y < -11) continue; v.set(x, HY + y, -8, GOLD); }
+    return v;
+  };
 
   SETS["latin-church"] = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#1e1828");
@@ -257,42 +360,37 @@
     // the ambo, to the right, at the front of the platform
     add(amboVox(season), 1.95, P, -2.35, -0.15);
     // the credence table by the altar (its cups and cruets in finer voxels)
-    add(credenceVox(), 1.35, P, -3.1, -0.3, 0.032);
+    add(credenceVox(!!opts.gifts), 1.35, P, -3.1, -0.3, 0.032);
+    // `gifts: true`: the chalice and the paten with the host on the altar, in front of the priest (his note, Dec 22)
+    if (opts.gifts) add(giftsVox(), 0, P + 0.65, -2.6, 0, 0.015);
     // pews in the nave, an aisle down the middle
     for (const z of [0.2, 1.3, 2.4]) for (const sx of [-1, 1]) { box(1.9, 0.08, 0.45, "#8a5a32", sx * 1.35, 0.45, z); box(1.9, 0.5, 0.07, "#7a4e2c", sx * 1.35, 0.72, z + 0.22); for (const e of [-1, 1]) box(0.07, 0.45, 0.45, "#6a4024", sx * 1.35 + e * 0.92, 0.22, z); }
-    // ── by the doors: Mary (left as you face the altar) and Jesus (right), statues on stone pedestals, each with the
-    // Diorama's candle rack in front. The figures are his (opts.statues: { mary, jesus }, his idle .vox cells from
-    // three.mjs); without them the pedestals stand empty.
-    const racks = [];
-    const statue = (cells, x, z, halo = false, stars = false) => {
-      box(0.55, 0.55, 0.45, MARBLE2, x, 0.275, z); box(0.65, 0.06, 0.55, MARBLE, x, 0.58, z);
-      if (!cells) return;
-      const f = Array.isArray(cells[0]?.[0]) ? cells[0] : cells, tall = Math.max(...f.map((c) => c[1])) + 0.5;
-      const S = 0.15 * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1), m4 = new THREE.Matrix4(), col = new THREE.Color();
-      const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(S, S, S), new THREE.MeshPhongMaterial({ color: 0xffffff, shininess: 28, specular: new THREE.Color("#4a4640") }), f.length);
-      // marble in three tones, read from his marker colors (his note): the skin its own light tone that nothing else uses,
-      // never varied; the clothes a middle tone; the eyes and hair the darkest. A few blocks of the hair and clothes a
-      // shade lighter or darker. Jesus' halo (his #ffd75e) stays gold.
-      const SKIN = ["#cccc99", "#fad689", "#00ff00"], DARK = ["#0066ff", "#0b346e", "#255359"];
-      f.forEach(([cx, cy, cz, c], j) => {
-        m4.makeTranslation(cx * S, cy * S, cz * S); mesh.setMatrixAt(j, m4);
-        const k = String(c).toLowerCase(), h = hash(Math.round(cx * 2), Math.round(cy * 2), Math.round(cz * 2));
-        const tone = (base) => col.set(base).offsetHSL(0, 0, h > 0.85 ? 0.025 : h < 0.15 ? -0.03 : 0);
-        mesh.setColorAt(j, halo && k === "#ffd75e" ? col.set("#e0b040") : SKIN.includes(k) ? col.set("#f1ebe0") : DARK.includes(k) ? tone("#a59d90") : tone("#d0c8bb"));
-      });
-      mesh.castShadow = true; mesh.receiveShadow = true; mesh.position.set(x, 0.61 + S / 2, z); mesh.rotation.y = Math.PI; scene.add(mesh);
+    // ── by the doors: Mary (left as you face the altar) and Jesus (right), painted statues on stone pedestals, each with the
+    // Diorama's candle rack in front (his note, Dec 22: "make a Jesus statue and put it in the back … along with this Mary one").
+    const racks = [], NZ = dz - 0.22, SV = 0.021, SY = 0.84;                        // SY: the top of the pedestal, above the candles
+    const niche = (x, z, inside) => {                               // a pointed niche on the wall behind: cut stone round a painted field with small gold crosses
+      const v = new Vox(), W = 15, SP = 34, STONE = [MARBLE, MARBLE2, "#e4dbc9", "#cfc4b0"], arch = (a, y, w) => a <= w && (y <= SP || Math.hypot(a + w * 0.7, y - SP) <= w * 1.7);
+      for (let a = -W - 4; a <= W + 4; a++) for (let y = 0; y <= SP + 32; y++) {
+        const b = Math.abs(a); if (arch(b, y, W)) { const gold = (a + 60) % 6 === 0 && y % 6 === 3; v.set(a, y, 0, gold ? "#c89a3c" : pick(inside, a, y)); if (!arch(b + 1, y, W) || !arch(b, y + 1, W)) v.set(a, y, 1, GOLD); }
+        else if (arch(b, y, W + 4)) for (let d = 0; d < 3; d++) v.set(a, y, d, (y + (b >> 2)) % 7 === 0 ? "#b8ad98" : pick(STONE, a >> 2, Math.floor(y / 7)));
+      }
+      const m = v.mesh(THREE, 0.036); m.position.set(x, 0.62, z); m.rotation.y = Math.PI; scene.add(m);
+    };
+    const statue = (vox, x, z, stars = false) => {
+      box(0.75, SY - 0.06, 0.6, MARBLE2, x, (SY - 0.06) / 2, z); box(0.85, 0.06, 0.7, MARBLE, x, SY - 0.03, z); box(0.5, 0.4, 0.02, MARBLE, x, 0.45, z - 0.305); box(0.85, 0.08, 0.7, MARBLE, x, 0.04, z);
+      const mesh = vox.mesh(THREE, SV, { material: new THREE.MeshPhongMaterial({ color: 0xffffff, shininess: 22, specular: new THREE.Color("#2c2a28"), emissive: new THREE.Color("#2a2622") }) });
+      mesh.position.set(x, SY, z); mesh.rotation.y = Math.PI; scene.add(mesh);
       if (stars) {                                                   // Mary: a crown of twelve gold stars behind her head (Rev 12:1)
-        const top = Math.max(...f.map((c) => c[1])), head = 0.61 + S / 2 + (top - 1.6) * S, r = 0.6, starMat = new THREE.MeshPhongMaterial({ color: "#f0c040", emissive: "#6a4a08", shininess: 60 });
-        const g5 = new THREE.BoxGeometry(0.03, 0.03, 0.03);
+        const head = SY + 48 * SV, r = 0.46, starMat = new THREE.MeshPhongMaterial({ color: "#f0c040", emissive: "#6a4a08", shininess: 60 }), g5 = new THREE.BoxGeometry(0.026, 0.026, 0.026);
         for (let i = 0; i < 12; i++) {
           const a = (i / 12) * Math.PI * 2 + Math.PI / 12, sx = x + Math.cos(a) * r, sy = head + Math.sin(a) * r;
           for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {     // a little plus-shaped star
-            const m = new THREE.Mesh(g5, starMat); m.position.set(sx + dx * 0.03, sy + dy * 0.03, z + 0.12); m.castShadow = false; scene.add(m);
+            const m = new THREE.Mesh(g5, starMat); m.position.set(sx + dx * 0.026, sy + dy * 0.026, z + 0.17); m.castShadow = false; scene.add(m);
           }
         }
       }
-      const spot = new THREE.SpotLight("#fff4e4", 0.9, 4, 0.5, 0.6, 1.5);              // a soft light from in front, so the marble shows
-      spot.position.set(x * 0.35, 3.3, z - 1.1); spot.target.position.set(x, 1.3, z); scene.add(spot, spot.target);
+      const spot = new THREE.SpotLight("#fff4e4", 0.72, 5, 0.42, 0.7, 1.1);              // a soft light from in front, so the colors show
+      spot.position.set(x * 0.7, 2.9, z - 2.0); spot.target.position.set(x, SY + 0.75, z); scene.add(spot, spot.target);
     };
     const rack = (x, z) => {                                         // the Diorama's candle rack (its sizes × 0.17)
       const g = new THREE.Group(), rb = boxer(THREE, g), k = 0.17;
@@ -309,9 +407,8 @@
       const light = new THREE.PointLight("#ffd074", 0.4, 2.2, 2); light.position.set(0, 6 * k, 0.8 * k); g.add(light);
       g.position.set(x, 0, z); g.rotation.y = Math.PI; scene.add(g); racks.push({ fl, light });
     };
-    const st = opts.statues ?? {};
-    statue(st.mary, -2.6, 4.6, false, true); rack(-2.6, 3.9);
-    statue(st.jesus, 2.6, 4.6, true); rack(2.6, 3.9);
+    niche(-2.6, NZ, ["#6a2438", "#722a3e", "#642033"]); statue(maryStatueVox(), -2.6, 4.6, true); rack(-2.6, 3.9);
+    niche(2.6, NZ, ["#27477e", "#2c4e88", "#234074"]); statue(jesusStatueVox(), 2.6, 4.6); rack(2.6, 3.9);
     // (opts.night: the church after dark, lit low: Midnight Mass; the set hands back `room` so a lesson can bring the lights up)
     const hemi = new THREE.HemisphereLight(opts.night ? "#b9c4ff" : "#fff2dc", opts.night ? "#2a2434" : "#5a4a40", opts.night ? 0.5 : 0.7); scene.add(hemi);
     const key = new THREE.DirectionalLight(opts.night ? "#aab4e8" : "#fff1d6", opts.night ? 0.22 : 0.45); key.position.set(1, 5, 4); key.castShadow = true; scene.add(key);
@@ -334,8 +431,8 @@
       shots: {
         wide: { pos: [0.4, 2.1, 4.6], look: [0, 1.1, -2.4] },
         entrance: { pos: [0.3, 2.2, -1.6], look: [0, 1.9, 5.0] },
-        mary: { pos: [-2.1, 1.45, 1.7], look: [-2.6, 1.25, 4.6] },
-        jesus: { pos: [2.1, 1.45, 1.7], look: [2.6, 1.25, 4.6] },
+        mary: { pos: [-2.15, 1.7, 0.95], look: [-2.6, 1.42, 4.6] },
+        jesus: { pos: [2.15, 1.7, 0.95], look: [2.6, 1.42, 4.6] },
         outside: { pos: [6.5, 3.2, 13], look: [0, 2.6, 2.5] },
         sanctuary: { pos: [0, 1.5, 1.4], look: [0, 1.0, -3.0] },
         priest: { pos: [0.4, 1.3, 0.4], look: [1.05, 0.9, -2.3] },
@@ -348,7 +445,7 @@
       solids: [[0, -2.75, 1.7, 0.75, 0.95], [0, -3.85, 0.5, 0.45, 1.5], [-2.35, -3.35, 0.65, 0.65, 1.3], [-1.65, -3.45, 0.55, 0.55, 1.0],
         [1.95, -2.35, 0.6, 0.45, 1.25], [1.35, -3.1, 0.65, 0.4, 0.9], [0.55, -3.85, 0.3, 0.3, 1.3],
         ...[0.2, 1.3, 2.4].flatMap((z) => [-1, 1].map((sx) => [sx * 1.35, z + 0.05, 1.9, 0.5, 0.95])),
-        [-2.6, 4.6, 0.65, 0.55, 1.9], [2.6, 4.6, 0.65, 0.55, 1.9], [-2.6, 3.9, 1.2, 0.75, 1.0], [2.6, 3.9, 1.2, 0.75, 1.0]],
+        [-2.6, 4.6, 0.85, 0.7, 2.2], [2.6, 4.6, 0.85, 0.7, 2.2], [-2.6, 3.9, 1.2, 0.75, 1.0], [2.6, 3.9, 1.2, 0.75, 1.0]],
       solidNames: ["the altar", "the tabernacle", "the bishop's chair", "the priest's chair", "the ambo", "the credence table", "the sanctuary lamp", "a pew", "a pew", "a pew", "a pew", "a pew", "a pew", "Mary's statue", "Jesus' statue", "a candle rack", "a candle rack"],
       tick(t, idle) {
         flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 11 + i) * 0.15; });
@@ -369,10 +466,14 @@
   PROPS["latin-altar"] = piece(altarVox);
   PROPS["latin-tabernacle"] = piece(tabernacleVox);
   PROPS["latin-sanctuary-lamp"] = piece(lampVox);
+  for (const [k, f] of [["mary-statue", maryStatueVox], ["jesus-statue", jesusStatueVox]]) {
+    PROPS[k] = function (THREE, { spec } = {}) { const group = new THREE.Group(); group.add(f().mesh(THREE, spec?.v ?? 0.022)); return { group }; }; PROPS[k].vox = f;
+  }
   PROPS["latin-bishop-chair"] = piece(() => chairVox(true));
   PROPS["latin-priest-chair"] = piece(() => chairVox(false));
   PROPS["latin-ambo"] = piece(amboVox);
-  PROPS["latin-credence"] = piece(credenceVox, 0.032);
+  PROPS["latin-credence"] = piece(() => credenceVox(), 0.032);
+  PROPS["chalice-paten"] = piece(giftsVox, 0.015);
   PROPS["latin-window-chalice"] = piece(() => windowVox("chalice", 24, 36), GV);
   PROPS["latin-window-dove"] = piece(() => windowVox("dove", 24, 36), GV);
   PROPS["latin-window-cross"] = piece(() => windowVox("cross"), GV);

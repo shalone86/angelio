@@ -114,8 +114,10 @@ videos:
   - id: why-are-there-bad-people-in-the-church
     title: "Why Are There Sinners in the Church?"
     course: believe
-    status: todo
-    replaces: [why-are-there-bad-people-in-the-church]
+    status: done
+    lesson: believe-3d/13-why-are-there-sinners-in-the-church
+    old: [why-are-there-bad-people-in-the-church]
+    note: "approved Dec 22, 2026. The old video stays up (Classic Videos)"
     voxels:
       characters:
         - {slug: jesus-idle, label: Jesus, note: "Gives power to the sacraments and calls sinners to become saints (shared across lessons)"}
@@ -126,8 +128,8 @@ videos:
       props:
         - {slug: silver-coins, label: Bag of silver coins, note: "Judas betraying Jesus"}
         - {slug: halo-crown, label: Golden halo, note: "Becoming a saint takes time and God's grace"}
-  - {id: who-is-mary, title: "Who Is the Virgin Mary?", course: believe, status: todo, note: "Mother of God, Theotokos"}
-  - {id: what-is-heaven, title: "What Is Heaven?", course: believe, status: todo, note: "and the communion of saints"}
+  - {id: who-is-mary, title: "Who Is the Virgin Mary?", course: believe, status: done, lesson: believe-3d/14-who-is-mary, note: "Mother of God, Theotokos; approved Dec 22, 2026"}
+  - {id: what-is-heaven, title: "What Is Heaven?", course: believe, status: done, lesson: believe-3d/15-what-is-heaven, note: "and the communion of saints; approved Dec 22, 2026"}
   - id: what-is-infallibility
     title: "What Is Infallibility?"
     course: believe
@@ -274,12 +276,13 @@ videos:
         - {slug: toy-blocks, label: Shared toys, note: "Example from the script: sharing your toys"}
         - {slug: gold-bar, label: Shiny gold bar, note: "More valuable than real gold"}
   - {id: the-ten-commandments-loving-god, title: "The Ten Commandments: Loving God", course: live, status: done, lesson: live-3d/02-the-ten-commandments-loving-god, note: "1–3. Made as a 3D click-along Dec 21, 2026; approved and sent Dec 22, 2026"}
-  - {id: the-ten-commandments-loving-others, title: "The Ten Commandments: Loving Others", course: live, status: todo, note: "4–10"}
-  - id: when-and-why-should-we-stay-home-from-mass
+  - {id: the-ten-commandments-loving-others, title: "The Ten Commandments: Loving Others", course: live, status: script, lesson: live-3d/03-the-ten-commandments-loving-others, note: "4–10. Made as a 3D click-along Dec 22, 2026"}
+  - id: why-we-go-to-mass-on-sunday
     title: "Why We Go to Mass on Sunday"
     course: live
-    status: todo
-    replaces: [when-and-why-should-we-stay-home-from-mass]
+    status: script
+    lesson: live-3d/04-why-we-go-to-mass-on-sunday
+    old: [when-and-why-should-we-stay-home-from-mass]
     note: "the Lord's Day, and when staying home is right (sick)"
     voxels:
       characters:
@@ -292,7 +295,7 @@ videos:
         - {slug: church-steeple, label: Parish church, note: "Going to Mass in person every Sunday (shared with What Is the Church?)"}
         - {slug: eucharist-host, label: Chalice & Host, note: "The Bread of Life we receive in person"}
         - {slug: home-bed, label: Cozy bed, note: "Resting at home when sick"}
-  - {id: what-are-the-beatitudes, title: "What Are the Beatitudes?", course: live, status: todo}
+  - {id: what-are-the-beatitudes, title: "What Are the Beatitudes?", course: live, status: script, lesson: live-3d/05-what-are-the-beatitudes, note: "Made as a 3D click-along Dec 22, 2026"}
   - {id: what-are-the-works-of-mercy, title: "What Are the Works of Mercy?", course: live, status: todo}
   - {id: what-are-virtues, title: "What Are Virtues?", course: live, status: todo}
   - id: what-is-penance

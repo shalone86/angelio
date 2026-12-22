@@ -76,7 +76,7 @@
     // the missal, tilted toward the priest, as in midnight-mass.js
     mv.box(-5, 0, -3, 4, 0, 3, "#8a1c24"); mv.box(-4, 1, -3, -1, 1, 2, "#fbf6ea"); mv.box(0, 1, -3, 3, 1, 2, "#fbf6ea");
     mv.box(-1, 1, -3, 0, 1, 3, "#b0222c"); mv.box(1, 1, 3, 1, 1, 3, "#d4a436");
-    const mm = mv.mesh(THREE, 0.04, { mat: { emissive: new THREE.Color("#141008") } }); mm.rotation.x = -0.2; mm.position.set(0, P + 0.67, -2.98); scene.add(mm);
+    const mm = mv.mesh(THREE, 0.04, { mat: { emissive: new THREE.Color("#141008") } }); mm.rotation.x = -0.2; mm.position.set(opts?.gifts ? 0.28 : 0, P + 0.67, -2.98); scene.add(mm);   // `gifts`: the book makes room for the chalice and paten
     return {
       ...base,
       marks: { ...base.marks, "server-l": { pos: [-0.95, P, -3.85], face: 0.3 }, "server-r": { pos: [1.2, P, -3.8], face: -0.3 } },

@@ -1,0 +1,292 @@
+# "How We Live" lesson 5, a 3D click-along (Dec 2026). It cuts away to a hill in Galilee, a family bedroom (comfort),
+# and the schoolyard twice (a scratched toy truck, and two boys who want one ball).
+# Home base is a monastery garden and the host is a monk (his picks, Dec 21, 2026). No intro or outro. Computer voice.
+title: "What Are the Beatitudes?"
+slug: what-are-the-beatitudes
+status: reviewed
+course: live-3d
+number: 5
+excerpt: >-
+  Jesus went up a hill and told everyone who is truly happy. Four of his Beatitudes: the poor in spirit, those who mourn, the merciful, and the peacemakers. For kids.
+watch_id: what-are-the-beatitudes
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, life-of-jesus, how-we-live]
+kicker: How We Live · Lesson 5
+voice:
+  speaker: "qwen:live"
+  speed: 0.9
+music:
+  song: all-creatures-blues
+  volume: 0.08
+thumb:
+  bg: ["#14503a", "#3f9a5e", "#ffe2a0"]
+  lead: "What Are the"
+  title: "Beatitudes?"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: jesus-bless, size: 1.45, pos: [0, 0, 0], look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: samuel-idle, size: 1.0, pos: [-1.25, 0, 0.3], face: 0.25, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: manna-girl-idle, size: 1.0, pos: [1.25, 0, 0.3], face: -0.25, look: { hair: "#141014", eyes: "#2a1a10", skin: "#d8b080" } }
+stage:
+  set: cloister-class
+  cast:
+    monk: { body: man, figure: monk-brown-idle, mark: host, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    # the class is a mix of children (his note, Dec 21)
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#e88aa8", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a8ad0", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "The Beatitudes" }
+  away:
+    hill:
+      set: beatitude-hill
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-teach, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        c1: { body: woman, figure: woman-veil-idle, mark: c1, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#7a3a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        c2: { body: man-beard, figure: joseph-idle, mark: c2, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        c3: { body: child, figure: samuel-idle, mark: c3, recolor: { "#3399cc": skin }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        c4: { body: woman, figure: woman-veil-idle, mark: c4, pose: hands-back, recolor: { "#f4efe6": "#6a7a9a" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080", dress: "#5a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        c5: { body: man-beard, figure: joseph-idle, mark: c5, pose: arms-crossed, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        c6: { body: child-girl, figure: manna-girl-idle, mark: c6, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#d8a878" } }
+        c7: { body: man-beard, figure: joseph-idle, mark: c7, pose: hands-back, recolor: { "#b8863b": "#8a5a2a", "#3f6b4a": "#e8e0cc" }, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#c89060" } }
+        c8: { body: woman, figure: woman-veil-idle, mark: c8, recolor: { "#f4efe6": "#e0c890" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        c9: { body: man, figure: peter-fisherman-idle, mark: c9, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        c10: { body: man, figure: john-fisherman-idle, mark: c10, pose: think, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+    room:
+      set: bedtime-prayer
+      cast:
+        dau: { body: child-girl, figure: child-girl-idle, mark: kneel-1, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a8ad0", shoes: "#3a2a20" } }
+        mom-b: { body: woman, figure: woman-idle, mark: stand-by, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#c0702a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-b: { body: man-beard, figure: man-beard-idle, mark: stand-2, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    yard:
+      set: schoolyard
+      truck: broken
+      cast:
+        sam: { body: child, figure: child-idle, mark: talk-r, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        mia: { body: child-girl, figure: child-girl-idle, mark: talk-l, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e88aa8", shoes: "#3a2a20" } }
+    peace:
+      set: schoolyard
+      talk: true
+      cast:
+        leo: { body: child, figure: child-idle, mark: talk-l, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8574a", shoes: "#3a2a20" } }
+        max: { body: child, figure: child-idle, mark: talk-r, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3a78c2", shoes: "#3a2a20" } }
+        zoe: { body: child-girl, figure: child-girl-idle, mark: come-in, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#f0b632", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The poor in spirit
+  - id: lead-1
+    say: Welcome back to our garden! What makes you happy? One day, Jesus went up a hill, and a big crowd came to listen. He told them who is truly happy. He said
+    cues:
+      - { at: 0, camera: host, card: none, monk: wave, kid: hands-back }
+      - { at: What makes, monk: think, kid: think }
+      - { at: One day, go: hill, camera: wide, monk: stand }
+      - { at: He told, camera: jesus }
+
+  - id: quote-1
+    say: Blessed are the poor in spirit, for theirs is the kingdom of heaven.
+    quote: { cite: Catechism 1716, highlight: "poor in spirit" }
+    cues:
+      - { at: 0, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Blessed means truly happy, because God is with you. And poor in spirit means you know that you need God. Jesus taught eight
+      of these. We call them the Beatitudes. Let's learn four today!
+    cues:
+      - { at: 0, go: home, camera: host, monk: hands-back, kid: stand }
+      - { at: Jesus taught, camera: wide, monk: point }
+      - { at: "Let's learn", kid: hands-back }
+
+  - id: blessed
+    say: "What does blessed mean? very rich, very tall, or truly happy with God?"
+    ask:
+      choose:
+        - { text: "Very rich", say: "very rich" }
+        - { text: "Very tall", say: "very tall" }
+        - { text: "Truly happy with God", say: "truly happy with God" }
+      answer: 3
+      recap: { say: "What does blessed mean? very rich, very tall, or truly happy with God?", q: "What does blessed mean?", cues: [{ at: 0, monk: think, kid: think }, { at: truly happy, s1: hands-back }] }
+    cues: []
+  # 2. Those who mourn
+  - id: lead-2
+    say: Truly happy! But sometimes, we are sad. Jesus has a promise for sad people, too. He said
+    cues:
+      - { at: 0, go: home, camera: wide, monk: stand, kid: stand }
+      - { at: Jesus has, go: hill, camera: jesus }
+
+  - id: quote-2
+    say: Blessed are those who mourn, for they shall be comforted.
+    quote: { cite: Catechism 1716, highlight: "comforted" }
+    cues:
+      - { at: 0, camera: wide, card: quote, c5: stand }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      To mourn means to be very sad, like when someone we love dies. It's okay to cry. God will comfort you. And we can comfort
+      each other, with kind words and a prayer.
+    cues:
+      - { at: 0, go: room, camera: praying, dau: { eyes: sad, head: down } }
+      - { at: God will, mom-b: { head: down }, dad-b: { head: left } }
+      - { at: with kind, dau: { pose: pray-standing, eyes: normal, head: ahead }, mom-b: { pose: pray-standing }, dad-b: { pose: pray-standing } }
+
+  - id: sad
+    say: "What does God do when we are sad? he comforts us, he laughs at us, or he forgets us?"
+    ask:
+      choose:
+        - { text: "He comforts us", say: "he comforts us" }
+        - { text: "He laughs at us", say: "he laughs at us" }
+        - { text: "He forgets us", say: "he forgets us" }
+      answer: 1
+      recap: { say: "What does God do when we are sad? he comforts us, he laughs at us, or he forgets us?", q: "What does God do when we are sad?", cues: [{ at: 0, monk: hands-back, kid: hands-back }, { at: he forgets, s2: think }] }
+    cues: []
+  # 3. The merciful
+  - id: lead-3
+    say: He comforts us! Here is another one. This one is about being kind, even when it is hard.
+    cues:
+      - { at: 0, go: home, camera: wide, monk: point, kid: stand }
+      - { at: This one, camera: host, monk: stand }
+
+  - id: quote-3
+    say: Blessed are the merciful, for they shall obtain mercy.
+    quote: { cite: Catechism 1716, highlight: "merciful" }
+    cues:
+      - { at: 0, card: quote, holds: { truck: sam }, sam: { pose: hold-wide, eyes: sad } }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Being merciful means we help, and we forgive. Look! Sam broke Mia's toy truck. He feels bad. He brings it to her, and
+      he says, I'm sorry. And Mia says, I forgive you. That is mercy! And if someone hurts you, always tell a grown-up you trust.
+    cues:
+      - { at: 0, monk: hands-back }
+      - { at: Look, go: yard, camera: talk, monk: stand, mia: arms-crossed }
+      - { at: He brings, mia: { pose: hold-wide }, holds: { truck: mia } }
+      - { at: And Mia says, sam: { pose: stand, eyes: normal } }
+      - { at: And if someone, go: home, camera: wide, monk: hands-back, kid: stand }
+
+  - id: mercy
+    say: "What does mercy look like? yelling at someone, forgiving someone, or running away?"
+    ask:
+      choose:
+        - { text: "Yelling at someone", say: "yelling at someone" }
+        - { text: "Forgiving someone", say: "forgiving someone" }
+        - { text: "Running away", say: "running away" }
+      answer: 2
+      recap: { say: "What does mercy look like? yelling at someone, forgiving someone, or running away?", q: "What does mercy look like?", cues: [{ at: 0, monk: stand, kid: think }, { at: forgiving, s1: hands-back }] }
+    cues: []
+  # 4. The peacemakers
+  - id: lead-4
+    say: Forgiving someone! And here is number four for today.
+    cues:
+      - { at: 0, go: home, camera: wide, monk: hands-back, kid: stand }
+      - { at: And here, camera: host, monk: point }
+
+  - id: quote-4
+    say: Blessed are the peacemakers, for they shall be called sons of God.
+    quote: { cite: Catechism 1716, highlight: "peacemakers" }
+    cues:
+      - { at: 0, card: quote, monk: stand, light: yard.ball }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Oh no! Leo and Max both want the ball, and they are getting mad. But look, here comes a peacemaker! Zoe says, let's take turns.
+      Now everyone can play. When you make peace, you act like a child of God.
+    cues:
+      - { at: 0, go: peace, camera: talk, leo: arms-crossed, max: arms-crossed }
+      - { at: But look, camera: wide, zoe: { walk: talk-mid, speed: 1.4 } }
+      - { at: Zoe says, camera: talk, leo: { pose: stand, head: left }, max: { pose: stand, head: right } }
+      - { at: Now everyone, leo: { head: ahead }, max: { head: ahead }, zoe: hands-back, light: yard.play }
+      - { at: When you make, go: home, camera: wide, monk: point, kid: hands-back }
+
+  - id: peacemaker
+    say: "What does a peacemaker do? starts a fight, takes the ball away, or helps people get along?"
+    ask:
+      choose:
+        - { text: "Starts a fight", say: "starts a fight" }
+        - { text: "Takes the ball away", say: "takes the ball away" }
+        - { text: "Helps people get along", say: "helps people get along" }
+      answer: 3
+      recap: { say: "What does a peacemaker do? starts a fight, takes the ball away, or helps people get along?", q: "What does a peacemaker do?", cues: [{ at: 0, monk: stand, kid: hands-back }, { at: helps people, s2: hands-back }] }
+    cues: []
+  - id: teach
+    say: >-
+      Helps people get along! Now you're the teacher. Who makes us truly happy? Which sentence goes on the board? God makes us truly happy. Winning is everything. Or, more toys, please?
+    ask:
+      choose:
+        - { text: "God makes us truly happy.", say: "God makes us truly happy" }
+        - { text: "Winning is everything.", say: "Winning is everything" }
+        - { text: "More toys, please.", say: "More toys, please" }
+      answer: 1
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? You have to be rich to be happy."
+        q: "True or false? You have to be rich to be happy."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, monk: think, kid: hands-back }, { at: to be happy, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], monk: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: Who makes, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, monk: hands-back }
+      - { at: Winning is, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, monk: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", monk: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, monk: stand }
+
+  - id: goodbye
+    say: Great remembering! Today, be a peacemaker at your house. See you next time.
+    cues:
+      - { at: 0, camera: end, monk: stand, kid: stand, s1: stand }
+      - { at: Today, be, monk: point, kid: hands-back }
+      - { at: See you, monk: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: beat, label: "Catechism of the Catholic Church (the Beatitudes)", url: "https://www.vatican.va/archive/ENG0015/__P5I.HTM" }
+  - { id: desire, label: "Catechism of the Catholic Church (the desire for happiness)", url: "https://www.vatican.va/archive/ENG0015/__P5J.HTM" }
+  - { id: mercy, label: "Catechism of the Catholic Church (the works of mercy)", url: "https://www.vatican.va/archive/ENG0015/__P8F.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Jesus taught the Beatitudes; blessed means truly happy with God.
+    in: [lead-1, quote-1, explain-1, blessed, teach]
+    quotes:
+      - { from: beat, cite: CCC 1716, text: "Blessed are the poor in spirit, for theirs is the kingdom of heaven." }
+      - { from: desire, cite: CCC 1718, text: "The Beatitudes respond to the natural desire for happiness." }
+      - { from: desire, cite: CCC 1718, text: "God alone satisfies." }
+      - { from: cop, cite: Christ – Our Pascha 204, text: "especially the Beatitudes announced by Christ" }
+    note: The Sermon on the Mount, Matthew 5:3-12. Eight Beatitudes is the usual count (the last two verses, on persecution, go together).
+  - says: God comforts people who mourn.
+    in: [lead-2, quote-2, explain-2, sad]
+    quotes:
+      - { from: beat, cite: CCC 1716, text: "Blessed are those who mourn, for they shall be comforted." }
+  - says: To be merciful is to help and to forgive.
+    in: [lead-3, quote-3, explain-3, mercy]
+    quotes:
+      - { from: beat, cite: CCC 1716, text: "Blessed are the merciful, for they shall obtain mercy." }
+      - { from: mercy, cite: CCC 2447, text: "as are forgiving and bearing wrongs patiently." }
+  - says: Peacemakers are called God's children.
+    in: [lead-4, quote-4, explain-4, peacemaker]
+    quotes:
+      - { from: beat, cite: CCC 1716, text: "Blessed are the peacemakers, for they shall be called sons of God." }

@@ -20,7 +20,6 @@
 //   PROPS["confession-screen"] the kneeler with its wooden screen. Has a .vox.
 //   PROPS["charcoal-fire"]   glowing coals in a ring of stones (`fish: true`: fish on a grill). Has a .vox.
 //   PROPS["supper-table"]    a short table with bread, fruit and a cup, for the picture. PROPS["fruit-dish"]: its dish, with a .vox.
-//   PROPS["toy-truck"]       a red toy truck. Has a .vox.
 (function (root) {
   "use strict";
   const { SETS, PROPS, Vox } = root.LessonCore;
@@ -33,23 +32,6 @@
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
     m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, rz || 0); m.castShadow = cast ?? true; m.receiveShadow = recv ?? true; into.add(m); return m;
   };
-
-  // ───────── a red toy truck, 26 blocks long ─────────
-  const truckVox = () => {
-    const v = new Vox(), RED = ["#d8382e", "#cf3229", "#e0443a"], red = (x, y, z) => RED[Math.floor(hash(x, y, z) * 3)];
-    for (let x = -13; x <= 12; x++) for (let z = -5; z <= 5; z++) v.set(x, 3, z, "#3a3f48");                          // the frame
-    for (let x = 4; x <= 12; x++) for (let y = 4; y <= 12; y++) for (let z = -5; z <= 5; z++) {                       // the cab, its nose lower
-      if (x > 9 && y > 8) continue; const shell = x === 4 || x === 12 || x === 9 || y === 4 || y === 12 || y === 8 || Math.abs(z) === 5; if (!shell) continue;
-      const glass = y >= 9 && y <= 11 && ((x === 9 && Math.abs(z) <= 4) || (Math.abs(z) === 5 && x >= 6 && x <= 8)); v.set(x, y, z, glass ? "#a8dcf4" : red(x, y, z));
-    }
-    for (const z of [-4, -3, 3, 4]) v.set(13, 6, z, "#ffe9a0"); for (let z = -4; z <= 4; z++) v.set(13, 4, z, "#c8ccd4");   // lamps and bumper
-    for (let z = -2; z <= 2; z++) v.set(13, 6, z, z & 1 ? "#c8ccd4" : "#8a8e98");
-    for (let x = -13; x <= 2; x++) for (let y = 4; y <= 9; y++) for (let z = -5; z <= 5; z++) if (y === 4 || x === -13 || x === 2 || Math.abs(z) === 5) v.set(x, y, z, y === 9 ? "#f6c848" : y === 7 && Math.abs(z) === 5 && x > -12 && x < 1 ? "#ffffff" : "#f0b62e");   // a yellow bed
-    for (const wx of [-8, 7]) for (const s of [-1, 1]) for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) { const d = Math.hypot(x, y); if (d <= 3.3) for (const z of [5, 6]) v.set(wx + x, 3 + y, s * z, d < 1.2 ? "#f4f0e4" : d < 2 ? "#8a8e98" : "#23262c"); }
-    return v;
-  };
-  PROPS["toy-truck"] = function (THREE) { const group = new THREE.Group(); group.add(truckVox().mesh(THREE, 0.018)); return { group }; };
-  PROPS["toy-truck"].vox = truckVox;
 
   // ───────── a charcoal fire ─────────
   const COAL = ["#2a2422", "#38302c", "#1e1a1a"], HOT = ["#ff7a22", "#ff9a34", "#e8501a", "#ffc258"];
@@ -178,15 +160,12 @@
 
   // ───────── the toy ─────────
   SETS["toy-yard"] = function (THREE, scene, opts) {
-    const base = SETS.schoolyard(THREE, scene, opts); scene.children[scene.children.length - 1].visible = false;   // its ball (the last thing the yard adds): they play with the truck
-    const truck = new THREE.Group(), m = truckVox().mesh(THREE, 0.018); m.position.y = -6 * 0.018; truck.add(m);
-    truck.userData.box = new THREE.Vector3(0.48, 0.24, 0.24); truck.userData.arc = [0.12, 0.3]; truck.userData.grip = [0, -0.1, 0.1];   // between the two hands of his hold-wide (hold-out put it through them)
-    truck.position.set(0, -9, 0); scene.add(truck);
+    const base = SETS.schoolyard(THREE, scene, { ...opts, truck: true }), truck = base.held.truck;   // the truck of how-we-live.js, in place of the yard's ball
+    truck.userData.home = [0, -9, 0]; delete truck.userData.rest;                                        // somebody holds it from the first moment: it never lies in the grass here
     const A = [-0.62, -0.35], B = [0.5, -0.35];
-    return { ...base, held: { ...(base.held || {}), truck },
+    return { ...base,
       marks: { ...base.marks, taker: at(...A, B[0], B[1] + 1.1), owner: at(...B, A[0], A[1] + 1.1), friend: { pos: [-1.75, 0, -1.25], face: 0.6 }, tell: at(-0.55, -0.3, 0.5, 0.35), grown: at(0.55, -0.45, -0.55, 0.45) },
-      shots: { ...base.shots, wide: { pos: [0.4, 1.75, 4.3], look: [0.3, 0.95, -0.9] }, toy: { pos: [-0.25, 1.5, 3.4], look: [-0.3, 0.55, -0.5] }, tell: { pos: [0.0, 1.5, 3.2], look: [0.0, 0.62, -0.4] }, ask: { pos: [-0.5, 1.5, 3.7], look: [-1.05, 0.66, -0.4] } },
-      tick(t, idle, since) { base.tick?.(t, idle, since); truck.position.set(0, -9, 0); truck.quaternion.identity(); } };
+      shots: { ...base.shots, wide: { pos: [0.4, 1.75, 4.3], look: [0.3, 0.95, -0.9] }, toy: { pos: [-0.25, 1.5, 3.4], look: [-0.3, 0.55, -0.5] }, tell: { pos: [0.0, 1.5, 3.2], look: [0.0, 0.62, -0.4] }, ask: { pos: [-0.5, 1.5, 3.7], look: [-1.05, 0.66, -0.4] } }, };
   };
 
   // ───────── heaven ─────────
