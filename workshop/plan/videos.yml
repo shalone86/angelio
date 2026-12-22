@@ -73,7 +73,7 @@ videos:
      note: "goes with the salvation history timeline"}
   - {id: why-did-god-become-man, title: "Why Did God Become Man?", course: believe, status: script, note: "the Incarnation"}
   - {id: the-life-of-jesus, title: "Jesus' Life and Miracles", course: believe, status: done, lesson: believe-3d/07-the-life-of-jesus, note: "approved and sent to Watch & Sing Dec 21, 2026"}
-  - {id: why-did-jesus-die-on-the-cross, title: "Why Did Jesus Die on the Cross?", course: believe, status: todo}
+  - {id: why-did-jesus-die-on-the-cross, title: "Why Did Jesus Die on the Cross?", course: believe, status: script, lesson: believe-3d/08-why-did-jesus-die-on-the-cross}
   - id: what-is-the-resurrection-of-christ
     title: "Jesus Is Risen!"
     course: believe
