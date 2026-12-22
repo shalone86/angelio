@@ -1,8 +1,8 @@
 # Marriage: the script
 
-**Status (Dec 22, 2026):** he approved this script and its five questions ("Good, go on to the voice"). Next: the
-voice (his storyteller, on his Mac), then the video for his approval.
-**Left out, his choice ("Leave it out"):** the divorced and civilly remarried (Catechism 1650 to 1651). The quotations are exact and checked against their sources (`npm run check`). 821 words, about 7 and a half minutes. No intro or outro (his to write if he
+**Status (Dec 22, 2026):** he approved this script and its five questions ("Good, go on to the voice"). The voice
+is his storyteller (made on his Mac, every line checked with Whisper). The video waits for his approval.
+**Left out, his choice ("Leave it out"):** the divorced and civilly remarried (Catechism 1650 to 1651). The quotations are exact and checked against their sources (`npm run check`). 821 words, 7 minutes 19 with the voice. No intro or outro (his to write if he
 wants them). The lesson: `workshop/courses/grown-ups-3d/02-marriage/lesson.yml`. This page: `node docs/wip/adult-look/tryout/script-page.cjs`.
 
 Lines in *italics* are what is on screen.

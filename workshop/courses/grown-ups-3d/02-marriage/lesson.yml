@@ -239,8 +239,8 @@ sections:
       couples share in this love. When living together becomes practically impossible, the Church permits a couple
       to live apart. They remain husband and wife before God.
     cues:
-      - { at: 0, camera: close, priest: bless }
-      - { at: Its answer, camera: vows }
+      - { at: 0, camera: close }
+      - { at: Its answer, camera: vows, priest: bless }      # his hand goes up in the wider shot (in the close one it filled the edge of the picture)
       - { at: When living, camera: wide, priest: stand }
 
   - id: nullity

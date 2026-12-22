@@ -3,7 +3,7 @@
 **Status (Dec 22, 2026):** the first grown-up lesson, **Confession** (section 9), is **approved by him** (script and
 questions Dec 21; the interactive page and the video Dec 22: "Approved"), `status: reviewed`. The second,
 **Marriage** (section 10), is written and staged, and **he approved its script and questions** (Dec 22: "Good, go on
-to the voice"); it has no voice yet. Neither is on catholiccourses.org: his choice (Dec 22) is to **revamp that
+to the voice"); its voice is made and **the lesson waits for his approval**. Neither is on catholiccourses.org: his choice (Dec 22) is to **revamp that
 site first** (section 11). The three tall people are real character files on his Drawings checklist, the
 Caravaggio light and the gallery are in the engine, and the missal cards are in the real player (section 8). His
 kids lessons are unchanged, and `npm test` checks that.
@@ -19,9 +19,8 @@ and build the script for you to approve").
 His answers on the draft (Dec 21): the music stays (**Amazing Grace, quiet**); the tall people are for the **grown-up
 site only** (not in the kids' Voxel Diorama, no stickers); the voice is made **on his Mac** (his local voices, not
 Cloudflare: "to save on cloudflare tokens, and the voices sound better").
-**Next step (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script approved**
-(section 10); now the voice on his Mac (`qwen:storyteller`, as for Confession: a scratch copy, the speech check),
-then the video for his approval. B, the player's buttons in the missal look: **done**, section 8. C, onto
+**Next step (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script approved,
+voice made** (section 10); now his approval of the lesson (the click-along artifact, and the MP4). B, the player's buttons in the missal look: **done**, section 8. C, onto
 catholiccourses.org: **his choice: revamp the site first** (section 11); next there is a short plan for the revamp
 for him to steer (what the Ghost site holds today, what the new one keeps), before anything is built.
 **Where it lives (his choice, Dec 21):** the lessons are made here, in `workshop/`, because the engine, his church,
@@ -189,7 +188,7 @@ the `gallery` kit, and the three tall people as real files (`tools/tall-cast.mjs
 ## 10. The second lesson: Marriage
 
 `workshop/courses/grown-ups-3d/02-marriage/` (`status: draft` until he approves the video). The script, approved
-by him Dec 22: **`marriage-script.md`** (821 words, about 7 and a half minutes; Confession is 717 and 6:40).
+by him Dec 22: **`marriage-script.md`** (821 words, 7:19 with the voice; Confession is 717 and 6:40).
 
 ![Stills from the draft: the aisle, before the priest, the consent, the blessing, the Crowning, a quotation, true or false, the gallery, Murillo's Cana](marriage.jpg)
 
@@ -200,14 +199,17 @@ by him Dec 22: **`marriage-script.md`** (821 words, about 7 and a half minutes; 
   their heads) and a gallery with Murillo's Marriage Feast at Cana (from his own Free Catholic Gallery). Every
   quotation and question was looked at at video size and on the real page at phone width: no face is under a card.
   Nobody walks into anything (the engine's check). The quotation check passes.
-- **Doesn't:** no voice yet (beeps stand in until he approves the words), so every time is an estimate. No intro
-  or outro. **Left out, his choice (Dec 22, "Leave it out"):** the divorced and civilly remarried (Catechism 1650 to
+- **The voice:** `qwen:storyteller` at 0.9, made on his Mac in a scratch copy (commit `681b2ce`), 31 lines, 382
+  seconds. Whisper heard 27 word for word; the other four: a pause it wrote as blank audio, families' heard as
+  family's (twice, the same sound), and **Murillo heard as "Morello"** (his to listen to: `explain-5`). Every scene
+  was looked at again with the real timing. The music is Amazing Grace at 8%, as in Confession.
+- **Doesn't:** no intro or outro. **Left out, his choice (Dec 22, "Leave it out"):** the divorced and civilly remarried (Catechism 1650 to
   1651). The bride and groom are the tall host and woman recolored (no veil, no suit of their own). The walk out is seen
   from behind, small.
 
 **The draft click-along** is an artifact on his claude.ai account, "Marriage, draft (grown-up 3D lesson)" (slug
-`44006b95-8998-419e-941f-eb005ca2d757`, private to him): beeps for the voice, the words at the bottom; the first Play
-takes some seconds to get its sound ready. Update the same slug when the voice is in.
+`44006b95-8998-419e-941f-eb005ca2d757`, private to him), with the voice since Dec 22 (the first version had beeps).
+Publish to the same slug so his link stays.
 
 New for it: a true/false statement on a paper slip (missal look), `over:` and `size:` on the wedding crowns, and
 three rows in `docs/3d-tricks.md` (looking at each other under one light, a quotation shot, the crowns).
