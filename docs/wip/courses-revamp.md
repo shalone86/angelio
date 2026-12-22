@@ -11,6 +11,12 @@ The Studio page is made (`/studio/`, `docs/wip/courses-studio.md`).
 The nightly backup of his Studio saves is made too (it starts once this branch is on main).
 **Next step:** his try of the Studio with his key; this branch onto main; then the domain switch (his go-ahead).
 
+**Kids (his words, Dec 22):** "I don't think I'll keep kids videos on here anyway, I'll just link to Angelio for that."
+So no kids videos are brought over: `/kids/` is one line and a link to angelio.org, and every page's foot has
+"For kids: Angelio". The old kids courses (Jesse Tree…) stay as they are.
+
+![The Kids page, light and dark](courses-site/kids.jpg)
+
 ## His choices (Dec 22, 2026)
 
 | asked | his answer |
@@ -135,7 +141,7 @@ Like Angelio's hub: **plain pages on a Cloudflare Worker, no Ghost.**
 3c. ~~**Course thumbnails.**~~ Done Dec 22 for The Seven Sacraments (`docs/wip/adult-look/README.md` section 12).
 4. ~~**A Studio page.**~~ Made Dec 22 (v1): `docs/wip/courses-studio.md`. His try with his key is next.
 5. **Switch the domain** to the new site; Ghost stays up at another address until he is sure.
-6. **Then** the next grown-up lessons, the kids videos, About, Files and Donate.
+6. **Then** the next grown-up lessons (his pick, Dec 22: "work on videos now and try to get the site all filled in"), About, Files and Donate. ~~The kids videos~~: a link to Angelio instead.
 
 ## Still open
 

@@ -31,7 +31,7 @@ export function page(site, { title, about, path, body, lesson = "" }) {
     <button class="theme" type="button" id="theme" hidden></button>
   </header>
 ${body}
-  <footer class="foot"><a href="/about/">About</a><a href="/files/">Files</a><a href="/donate/">Donate</a><a href="/copyright/">Copyright</a></footer>
+  <footer class="foot"><a href="https://angelio.org/">For kids: Angelio</a><a href="/about/">About</a><a href="/files/">Files</a><a href="/donate/">Donate</a><a href="/copyright/">Copyright</a></footer>
 </div>
 <script src="/js/site.js" defer></script>
 </body>

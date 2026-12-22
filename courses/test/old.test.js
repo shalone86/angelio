@@ -152,3 +152,10 @@ test("a finished quiz is kept in this browser only, in the shape the other pages
   assert.match(js, /"courses:v1"/); assert.match(js, /\{ at: .*right: right, total: items\.length \}/);
   assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|sendBeacon|document\.cookie/);
 });
+
+test("the kids page is a link to Angelio (the kids videos are not kept here), and every page's foot has it", async () => {
+  const kids = await (await get("/kids/")).text();
+  assert.match(kids, /<a href="https:\/\/angelio\.org\/">Go to Angelio<\/a>/);
+  assert.doesNotMatch(kids, /Start Learning/);
+  for (const page of ["/", "/courses/", "/about/"]) assert.match(await (await get(page)).text(), /<footer class="foot"><a href="https:\/\/angelio\.org\/">For kids: Angelio<\/a>/, page);
+});

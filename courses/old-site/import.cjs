@@ -11,12 +11,14 @@ if (!from) { console.error("usage: node courses/old-site/import.cjs <folder of d
 
 const PLAIN = ["about", "donate", "files", "copyright", "kids", "data"];          // (/offline is not kept: this site has no offline mode)
 // Two old pages were another service shown in a frame (a donation form, a visitor-numbers chart). The new site loads
-// neither, so they are plain pages that say what is so.
+// neither, so they are plain pages that say what is so. The kids page (his words, Dec 22, 2026: "I don't think I'll
+// keep kids videos on here anyway, I'll just link to Angelio for that") is a link to Angelio.
 const INSTEAD = {
+  kids: [{ t: "p", html: "The songs, videos, games and quizzes for children are on Angelio, and they are free." }, { t: "p", html: '<a href="https://angelio.org/">Go to Angelio</a>' }],
   donate: [{ t: "p", html: '<a href="https://donorbox.org/help-keep-sdcason-com-free-2">Donate through Donorbox</a>' }],
   data: [{ t: "p", html: "This site does not count visitors, so there are no numbers to show here." }],
 };
-// The kids page's two buttons led to addresses the old site did not have.
+// The kids page's two buttons led to addresses the old site did not have (kept: other pages may still link there).
 const MOVED = { "/topic/catholic-kids-songs/": "/courses/", "/topic/catholic-courses-for-kids/": "/courses/" };
 
 /** Runs inside the page. Everything it needs is inside it. */
@@ -243,7 +245,7 @@ const write = (file, data) => { fs.mkdirSync(path.dirname(file), { recursive: tr
     }
     const post = { slug, ...r.post };
     if (!kind) {
-      if (INSTEAD[slug]) { post.blocks = INSTEAD[slug]; post.title ||= slug === "donate" ? "Donate" : "Analytics"; post.image = ""; }
+      if (INSTEAD[slug]) { post.blocks = INSTEAD[slug]; post.title ||= slug === "donate" ? "Donate" : "Analytics"; post.image = ""; if (slug === "kids") post.about = ""; }   // (its old first line said the songs were here)
       pages.push({ slug, title: post.title });
       write(path.join(OUT, "page", `${slug}.json`), post);
       continue;
