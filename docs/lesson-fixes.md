@@ -151,3 +151,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - An angel's or person's hair is never exactly the eye color: the eye sparkles go missing (Dec 21).
 - Seated people sunk behind cushions read as "inside the floor": let them stand unless the scene is the meal itself (Dec 21).
 - To shorten a finished lesson: drop one repeated question (its review goes too, about 20 seconds), then trim lines; keep every scene, move its cues to words that stay, and make "N quick questions" match the count (Dec 21).
+- Things held in front (keys, a lantern) must stay clear of the ground through the whole bob and hand-over, not just in one picture: measure the lowest point across the scene (Dec 22).

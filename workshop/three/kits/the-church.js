@@ -220,8 +220,8 @@
     for (let i = 0; i < 60; i++) { const x = (hash(i, 11) - 0.5) * 13, z = -4.8 + hash(i, 12) * 8; if ((x / 4.1) ** 2 + ((z + 1.5) / 2.9) ** 2 < 1 || (x > 1.9 && x < 6.2 && Math.abs(z - (-5.9 + (x - 2.7) / 2.6 * 5.4)) < 1.6)) continue; const y = Math.max(0, lift(Math.round(x / G), Math.round(z / G))) * G; box(0.05, 0.12, 0.05, "#4f8a45", x, y + 0.06, z, { cast: false }); box(0.1, 0.07, 0.1, ["#ffffff", "#f6d860", "#e8574a", "#c09ae0"][i % 4], x, y + 0.14, z, { cast: false }); }
     sunlight(THREE, scene, { at: [2.4, 10, 4.6], span: 8, ground: "#7a8a58" });
     const drift = clouds(THREE, scene, [[7, 9.6, 1.2], [13, 7.6, 1.0], [-14, 9.4, 1.2]], -30);
-    const held = { keys: heldThing(THREE, scene, (g) => g.add(keysVox().mesh(THREE, 0.0135, keyMat(THREE)))) };
-    held.keys.userData.grip = [0, -held.keys.userData.box.y + 0.18, 0.05]; held.keys.userData.arc = [0.1, 0.85];   // they hang from his hands
+    const held = { keys: heldThing(THREE, scene, (g) => g.add(keysVox().mesh(THREE, 0.0108, keyMat(THREE)))) };
+    held.keys.userData.grip = [0, -held.keys.userData.box.y + 0.24, 0.05]; held.keys.userData.arc = [0.24, 0.6];   // they hang from his hands, well clear of the grass
     // a thick dark bush right behind Jesus, so the light around his head is seen against it
     const bush = new Vox(), BC = ["#264a2c", "#224327", "#2b5231", "#2f5a34"], CL = [[0, 6, 0, 7.4], [-5, 4, 1, 5.2], [5, 4, 1, 5], [-3, 10, -1, 4.2], [3, 10, -1, 3.8], [-7, 2, 2, 3], [7, 2, 2, 3]];
     for (let x = -11; x <= 11; x++) for (let y = 0; y <= 15; y++) for (let z = -5; z <= 6; z++) { const n = (hash(x, y, z + 9) - 0.5) * 0.35, d = Math.min(...CL.map(([a, b, c, q]) => Math.hypot(x - a, y - b, (z - c) * 1.7) / q)) + n; if (d < 1 && d > 0.55) bush.set(x, y, z, hash(x, y, z + 40) < 0.02 && (Math.abs(x) > 7 || y < 3) ? "#e8d9e8" : y > 11 || Math.abs(x) > 7 ? BC[2 + (hash(x, y, z) < 0.5 ? 1 : 0)] : BC[Math.floor(hash(x, y, z) * 3)]); }
