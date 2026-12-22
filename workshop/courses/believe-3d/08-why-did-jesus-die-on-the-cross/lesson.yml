@@ -125,28 +125,18 @@ sections:
 
   - id: explain-1
     say: >-
-      Freely means nobody forced him. He chose it. On the night before he died, Jesus ate supper with his apostles. He knew
-      what was going to happen the next day, but he did not run away. He took bread, blessed it, and gave it to them. He said,
-      this is my body, which is given for you. Jesus was giving us his whole life, because he loves us so much.
+      Freely means nobody forced him. He chose it. On the night before he died, Jesus ate supper with his
+      apostles. He knew what was going to happen, but he did not run away. He took bread, blessed it, and gave
+      it to them. He said, this is my body, which is given for you.
     cues:
       - { at: On the night, andrew: { head: left }, philip: { head: left }, bart: { head: right }, james-2: { head: left }, simon: { head: right } }
       - { at: He took bread, camera: bread, jesus: { pose: hold-out, head: down }, holds: { bread: jesus }, peter: { head: left }, john: { head: right } }
       - { at: He said, jesus: { head: ahead } }
 
-  - id: chose
-    say: Why did Jesus go to the cross? It was an accident, he chose to because he loves us, or he could not get away?
-    ask:
-      choose:
-        - { text: It was an accident, say: It was an accident }
-        - { text: He chose to because he loves us, say: he chose to because he loves us }
-        - { text: He could not get away, say: he could not get away }
-      answer: 2
-      recap: { say: "Why did Jesus go to the cross? It was an accident, he chose to because he loves us, or he could not get away?", q: "Why did Jesus go to the cross?", cues: [{ at: 0, dad: think }, { at: because he, s1: hands-back }] }
-    cues: []
-
   # 2. For our sins
   - id: lead-2
-    say: He chose to, because he loves us! But what did we need saving from? The Catechism says
+    say: >-
+      Jesus did this because he loves us. But what did we need saving from? The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: { pose: pockets, head: left }, kid: stand }
       - { at: But what, dad: { pose: think, head: ahead }, kid: think }
@@ -161,10 +151,10 @@ sections:
 
   - id: explain-2
     say: >-
-      Sin is when we choose to do something wrong. It hurts us, it hurts other people, and it pulls us away from God. We
-      could not fix that by ourselves. So Jesus, who never did anything wrong, took our sins on himself. He was nailed to a
-      cross on a hill outside Jerusalem. Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not
-      angry. He prayed, Father, forgive them! Then he gave his life for us. We remember that day every year. It is called Good Friday.
+      Sin is when we choose to do something wrong. It pulls us away from God, and we could not fix that by
+      ourselves. So Jesus, who never did anything wrong, took our sins on himself. He was nailed to a cross.
+      Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not angry. He prayed,
+      Father, forgive them! Then he gave his life for us. We remember that day on Good Friday.
     cues:
       - { at: "Mary, his mother", camera: foot }
       - { at: And Jesus was, camera: cross }
@@ -198,9 +188,9 @@ sections:
 
   - id: explain-3
     say: >-
-      All means every person who ever lived. And that means you! Two robbers were on crosses beside Jesus. One of them was sorry
-      for the wrong things he had done. He said, Jesus, remember me. And Jesus told him, today you will be with me in paradise!
-      Paradise means heaven. So when we do something wrong, we can always tell Jesus we are sorry. He wants to forgive us.
+      All means every person who ever lived. And that means you! Two robbers were on crosses beside Jesus. One
+      of them was sorry. He said, Jesus, remember me. And Jesus told him, today you will be with me in paradise!
+      Paradise means heaven. When we do something wrong, we can always tell Jesus we are sorry.
     cues:
       - { at: One of them, thief-r: { head: right, eyes: sad } }
       - { at: And Jesus told, jesus-x: { head: left } }
@@ -234,15 +224,14 @@ sections:
 
   - id: explain-4
     say: >-
-      Victory means he won! When Jesus died, his friends were very sad, and they laid him in a tomb. But on the third day, he rose
-      from the dead! He is stronger than sin, and stronger than death. That is why we put crosses in our churches and our homes.
-      In Eastern churches, people bow all the way down in front of the cross, and kiss it. They sing, to your cross, O Master, we bow in
-      veneration, and we glorify your holy resurrection.
+      Victory means he won! When Jesus died, his friends were very sad, and they laid him in a tomb. But on the
+      third day, he rose from the dead! That is why we put crosses in our churches and our homes. In Eastern
+      churches, people bow all the way down in front of the cross, and kiss it.
     cues:
       - { at: But on the third, light: tomb.stone, show: jesus-r }
       - { at: That is why, go: east, camera: venerate, light: church.candles }
-      - { at: people bow, bow-e: { walk: before-cross } }
-      - { at: They sing, bow-e: { pose: kneel, head: down } }
+      - { at: our churches, bow-e: { walk: before-cross } }
+      - { at: all the way, bow-e: { pose: kneel, head: down } }
 
   - id: signof
     say: What does the cross show us? That Jesus lost, that Jesus won, or that Jesus went away?
@@ -257,29 +246,14 @@ sections:
 
   # 5. His gift is here at every Mass
   - id: lead-5
-    say: That Jesus won! And his gift is not only for long ago. The Catechism says
+    say: >-
+      That Jesus won! And his gift is still here for us. At every Mass and every Divine Liturgy, the priest says
+      the words Jesus said at supper, and Jesus gives himself to us in Holy Communion.
     cues:
       - { at: 0, go: home, camera: wide, dad: pockets, kid: hands-back }
       - { at: And his gift, dad: { pose: stand, head: left } }
-      - { at: The Catechism, dad: { pose: point, head: ahead } }
-
-  - id: quote-5
-    say: the sacrifice Christ offered once for all on the cross remains ever present.
-    quote: { cite: Catechism 1364, highlight: remains ever present }
-    cues:
-      - { at: 0, go: mass, camera: people, card: quote }
-      - { at: end, card: none }
-
-  - id: explain-5
-    say: >-
-      A sacrifice is a gift offered to God. Once for all means Jesus died one time, and he will never die again. But at every
-      Mass and every Divine Liturgy, that same gift is here for us. The priest says the words Jesus said at supper, and Jesus gives
-      himself to us in Holy Communion. What can we give him? We can say thank you. And we can love other people, even when it is hard.
-    cues:
-      - { at: The priest says, camera: sanctuary }
-      - { at: What can we, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: left } }
-      - { at: We can say, dad: { pose: hands-back, head: left }, kid: { head: down } }
-      - { at: And we can love, dad: { pose: point, head: ahead }, kid: { pose: stand, head: ahead } }
+      - { at: At every Mass, go: mass, camera: people }
+      - { at: the priest says, camera: sanctuary }
 
   - id: teach
     say: >-
@@ -315,13 +289,16 @@ sections:
       - { at: "You're a great", dad: point, s2: stand }
 
   - id: remember
-    say: Let's remember! Five quick questions.
+    say: >-
+      Let's remember! Four quick questions.
     recap: all
     cues:
       - { at: 0, camera: wide, kid: { walk: kid }, dad: stand }
 
   - id: goodbye
-    say: Great remembering! When you see a cross, remember how much Jesus loves you. Thank you, Jesus, for giving your life for us! See you next time.
+    say: >-
+      Great remembering! When you see a cross, remember how much Jesus loves you. Thank you, Jesus! See you next
+      time.
     cues:
       - { at: 0, camera: end, dad: stand, kid: stand, s1: stand }
       - { at: When you see, dad: point }
@@ -339,7 +316,7 @@ sources:
 
 claims:
   - says: Jesus gave his life freely, and showed it at the Last Supper.
-    in: [lead-1, quote-1, explain-1, chose]
+    in: [lead-1, quote-1, explain-1]
     quotes:
       - { from: ccc, cite: CCC 621, text: "Jesus freely offered himself for our salvation." }
       - { from: ccc, cite: CCC 609, text: "Jesus freely accepted his Passion and death" }
@@ -363,7 +340,7 @@ claims:
       - { from: cop, cite: Christ – Our Pascha 641, text: "we venerate the Cross by prostrating ourselves before it and kissing it." }
       - { from: cop, cite: Christ – Our Pascha, text: "your Cross, O Master, we bow in veneration; and we glorify your holy" }
   - says: The one sacrifice of the Cross is made present at every Mass.
-    in: [lead-5, quote-5, explain-5]
+    in: [lead-5]
     quotes:
       - { from: mass, cite: CCC 1364, text: "the sacrifice Christ offered once for all on the cross remains ever present." }
       - { from: mass, cite: CCC 1367, text: "The sacrifice of Christ and the sacrifice of the Eucharist are one single sacrifice" }

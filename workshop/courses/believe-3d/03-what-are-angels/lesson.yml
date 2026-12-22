@@ -71,7 +71,9 @@ sections:
 
   # 1. What angels are
   - id: lead-1
-    say: God made everything we can see. And he made things we cannot see, too. He made the angels! What is an angel? The Catechism tells us.
+    say: >-
+      God made everything we can see. And he made something we cannot see, too. The angels! What is an angel?
+      The Catechism tells us.
     cues:
       - { at: 0, camera: host, card: none, dad: wave }
       - { at: The Catechism, dad: point }
@@ -118,8 +120,8 @@ sections:
 
   - id: explain-2
     say: >-
-      One day God sent the angel Gabriel to a town called Nazareth, to a young woman named Mary. Gabriel told her that
-      she would be the Mother of Jesus, the Son of God. And Mary said yes! It was the most important message ever.
+      One day God sent the angel Gabriel to a town called Nazareth, to a young woman named Mary. Gabriel told
+      her that she would be the Mother of Jesus, the Son of God. And Mary said yes!
     cues:
       - { at: Gabriel told her, mary: { head: right } }
       - { at: And Mary said yes, camera: yes, mary: pray }
@@ -138,7 +140,8 @@ sections:
 
   # 3. Angels praise God
   - id: lead-3
-    say: Gabriel! But the angels' favorite thing to do is to praise God. There are more angels than we can count, and they never stop singing. The Catechism says
+    say: >-
+      Gabriel! But the angels' favorite thing to do is to praise God. The Catechism says
     cues:
       - { at: 0, dad: point }
 
@@ -151,9 +154,9 @@ sections:
 
   - id: explain-3
     say: >-
-      In heaven the angels stand around God and sing, Holy, holy, holy! The angels closest to him are called seraphim
-      and cherubim. And here is something wonderful. When we go to church, we sing Holy, holy, holy too. We are singing
-      together with the angels!
+      In heaven the angels stand around God and sing, Holy, holy, holy! The angels closest to him are called
+      seraphim and cherubim. When we go to church, we sing Holy, holy, holy too. We are singing together with
+      the angels!
     cues:
       - { at: 0, camera: saints }
       - { at: The angels closest, camera: wide }
@@ -184,9 +187,9 @@ sections:
 
   - id: explain-4
     say: >-
-      Those angels were proud. They wanted to be as great as God. But the good angels stayed with God, and their leader
-      was the archangel Michael. His name means, Who is like God? No one is like God! We do not need to be afraid,
-      because God is stronger than every bad angel, and Michael and the good angels are on our side.
+      Those angels were proud. They wanted to be as great as God. But the good angels stayed with God, and their
+      leader was the archangel Michael. We do not need to be afraid, because God is stronger than every bad
+      angel, and the good angels are on our side.
     cues:
       - { at: But the good angels, go: heaven, camera: saints, light: heaven.glory }
 
@@ -245,7 +248,8 @@ sections:
       - { at: 0, camera: wide, kid: stand }
 
   - id: goodbye
-    say: Great remembering! Angels serve God, bring his messages, sing his praise, and watch over you. Say hello to your guardian angel today!
+    say: >-
+      Great remembering! Angels serve God, and they watch over you. Say hello to your guardian angel today!
     cues:
       - { at: 0, camera: end, dad: wave }
 

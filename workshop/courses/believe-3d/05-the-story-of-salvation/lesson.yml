@@ -95,7 +95,9 @@ sections:
 
   # 1. Adam and Eve, and the first promise
   - id: lead-1
-    say: The Bible tells one big story, and it starts with a promise. In the beginning, Adam and Eve turned away from God. An Eastern Catholic catechism says
+    say: >-
+      The Bible tells one big story. In the beginning, Adam and Eve turned away from God. An Eastern Catholic
+      catechism says
     cues:
       - { at: 0, camera: host, card: none, dad: wave }
       - { at: An Eastern, dad: point }
@@ -110,8 +112,8 @@ sections:
   - id: explain-1
     say: >-
       God gave Adam and Eve a beautiful garden. But they did not listen to God. That was the first sin, and it
-      hurt the whole world. Did God stop loving them? No! Right away, God promised that one day someone would come
-      to save us. Salvation means being saved. The rest of the story is God keeping that promise.
+      hurt the whole world. Did God stop loving them? No! Right away, God promised that one day someone would
+      come to save us. Salvation means being saved.
     cues:
       - { at: 0, camera: pair }
       - { at: Did God stop, adam: { head: left }, eve: { head: right } }
@@ -129,7 +131,8 @@ sections:
 
   # 2. Abraham: a blessing for all nations
   - id: lead-2
-    say: Someone would come to save us! Many years later, God chose a man named Abraham. The Catechism tells us what God said to him
+    say: >-
+      Someone would come to save us! Many years later, God chose a man named Abraham. The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: point }
 
@@ -143,26 +146,17 @@ sections:
   - id: explain-2
     say: >-
       Abraham and his wife Sarah were old, and they had no children. One night, God told Abraham to look up and
-      count the stars. Your family will be that big, God said. Abraham believed God. And God promised that from
-      Abraham's family, a blessing would come for every person in the whole world.
+      count the stars. Your family will be that big, God said. Abraham believed God. And from his family, a
+      blessing would come for the whole world.
     cues:
       - { at: One night, camera: sky, abraham: { head: up-left } }
       - { at: Abraham believed, camera: close, abraham: { head: ahead } }
 
-  - id: stars
-    say: What did God tell Abraham to count? The stars, his sheep, or his coins?
-    ask:
-      choose:
-        - { text: The stars, say: The stars }
-        - { text: His sheep, say: his sheep }
-        - { text: His coins, say: his coins }
-      answer: 1
-      recap: { say: "What did God tell Abraham to count? The stars, his sheep, or his coins?", q: "What did God tell Abraham to count?" }
-    cues: []
-
   # 3. Moses: God frees his people and gives the Law
   - id: lead-3
-    say: The stars! Abraham's family grew and grew into a people called Israel. But they became slaves in the land of Egypt. The Catechism says
+    say: >-
+      Abraham's family grew into a people called Israel. But they became slaves in the land of Egypt. The
+      Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: point }
 
@@ -176,12 +170,10 @@ sections:
   - id: explain-3
     say: >-
       God sent Moses to lead his people out of Egypt. They walked through the desert to a mountain called Sinai.
-      There, God gave them the Ten Commandments, so they would know how to love God and each other. God said, I
-      will be your God, and you will be my people. And the people kept waiting for the Savior God had promised.
+      There, God gave them the Ten Commandments, so they would know how to love God and each other.
     cues:
       - { at: They walked, camera: mount }
       - { at: "There, God gave", light: mount.fire }
-      - { at: And the people, camera: wide }
 
   - id: moses
     say: Who led God's people out of Egypt? Moses, Adam, or David?
@@ -196,7 +188,9 @@ sections:
 
   # 4. David and the prophets
   - id: lead-4
-    say: Moses! Later, God chose a shepherd boy from Bethlehem to be the king. His name was David. And God sent prophets to speak for him. The Catechism says
+    say: >-
+      Moses! Later, God chose a shepherd boy named David to be the king. And God sent prophets to speak for him.
+      The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: point }
 
@@ -210,8 +204,8 @@ sections:
   - id: explain-4
     say: >-
       God made a promise to King David. One day, a king from your family will rule forever. Then the prophets,
-      like Isaiah, told the people more. The Savior will be born in Bethlehem. A virgin will be his mother. He will
-      be called Emmanuel, which means God is with us. So the people hoped, and prayed, and waited.
+      like Isaiah, told the people more. The Savior will be born in Bethlehem. A virgin will be his mother. He
+      will be called Emmanuel, which means God is with us.
     cues:
       - { at: 0, camera: court }                    # straight on: from the side his staff crossed his face
       - { at: Then the prophets, show: isaiah }
@@ -229,7 +223,8 @@ sections:
 
   # 5. Jesus, the promised Savior
   - id: lead-5
-    say: Bethlehem! And at last, the waiting was over. Mary had a baby in Bethlehem, and the angel gave him a name. The Catechism says
+    say: >-
+      Bethlehem! And at last, Mary had a baby, and the angel gave him a name. The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: stand }
 
@@ -278,7 +273,8 @@ sections:
       - { at: 0, camera: class, kid: { head: ahead } }
 
   - id: remember
-    say: Let's remember! Five quick questions.
+    say: >-
+      Let's remember! Four quick questions.
     recap: all
     cues:
       - { at: 0, camera: wide, kid: stand }
@@ -305,7 +301,7 @@ claims:
       - { from: cop, cite: Christ – Our Pascha 160, text: "promise of salvation" }
       - { from: ccc-fall, cite: CCC 410, text: "After his fall, man was not abandoned by God." }
   - says: God chose Abraham and promised that all nations would be blessed through him; Abraham believed.
-    in: [lead-2, quote-2, explain-2, stars]
+    in: [lead-2, quote-2, explain-2]
     quotes:
       - { from: ccc-rev, cite: CCC 59, text: "In you all the nations of the earth shall be blessed." }
     note: >-

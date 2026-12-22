@@ -155,27 +155,16 @@ sections:
   - id: explain-2
     say: >-
       The Word is a name for God the Son. Became flesh means he became man. Sin had pulled people far away from
-      God, and we could not fix it by ourselves. So Jesus came to bring us back. He died on the cross and rose
-      again. Reconciling is a big word for making friends again. Jesus made us friends with God again.
-    cues: []
-
-  - id: save
-    say: What does reconciling mean? Running away, building a house, or making friends again?
-    ask:
-      choose:
-        - { text: Running away, say: Running away }
-        - { text: Building a house, say: building a house }
-        - { text: Making friends again, say: making friends again }
-      answer: 3
-      recap: { say: "What does reconciling mean? Running away, building a house, or making friends again?", q: "What does reconciling mean?", cues: [{ at: 0, dad: pockets }, { at: making friends, kid: hands-back }] }
+      God, and we could not fix it by ourselves. So Jesus died on the cross and rose again. Reconciling means
+      making friends again. Jesus made us friends with God again.
     cues: []
 
   # 3. To show us God's love
   - id: lead-3
-    say: Making friends again! Reason number two. The Catechism says
+    say: >-
+      Reason number two. The Catechism says
     cues:
-      - { at: 0, go: home, camera: wide, dad: hands-back, kid: think }
-      - { at: Reason number, dad: { head: left } }
+      - { at: 0, go: home, camera: wide, dad: { pose: hands-back, head: left }, kid: think }
       - { at: The Catechism, dad: { pose: point, head: ahead } }
 
   - id: quote-3
@@ -187,9 +176,8 @@ sections:
 
   - id: explain-3
     say: >-
-      How do you know someone loves you? They come close to you. God did not stay far away. He came to live with
-      us. Jesus hugged children and blessed them. He healed sick people, and he fed hungry people. When we look at
-      Jesus, we see how much God loves us.
+      How do you know someone loves you? They come close to you. God came to live with us. Jesus hugged children
+      and blessed them. When we look at Jesus, we see how much God loves us.
     cues:
       - { at: 0, jesus: { head: left }, boy: { head: right }, girl: { head: right }, mother: { head: right } }
       - { at: Jesus hugged, boy: wave }
@@ -224,7 +212,7 @@ sections:
     say: >-
       A model is someone you copy. Jesus shows us how to live. He prayed to his Father. He was kind to everyone,
       even people nobody else liked. He forgave people who hurt him. And he told us, love one another as I have
-      loved you. When we want to know what is good, we look at Jesus and do what he did.
+      loved you.
     cues:
       # people who only stand get a standing pose, each a different one (his note); those holding things stay as they are
       - { at: 0, camera: crowd, c5: hands-back, c8: arms-crossed, c10: think, c7: hands-back, c6: arms-crossed }
@@ -300,7 +288,8 @@ sections:
       - { at: "You're a great", dad: point, s2: stand }
 
   - id: remember
-    say: Let's remember! Five quick questions.
+    say: >-
+      Let's remember! Four quick questions.
     recap: all
     cues:
       - { at: 0, camera: wide, kid: { walk: kid }, dad: stand }   # back to her place: at the board she hid him, and his wave at the end
@@ -331,7 +320,7 @@ claims:
       - { from: ccc, cite: CCC 464, text: "He became truly man while remaining truly God. Jesus Christ is true God and true man." }
       - { from: ccc, cite: CCC 461, text: "The Church calls \"Incarnation\" the fact that the Son of God assumed a human nature" }
   - says: He became man to save us by reconciling us with God.
-    in: [lead-2, quote-2, explain-2, save]
+    in: [lead-2, quote-2, explain-2]
     quotes:
       - { from: ccc, cite: CCC 457, text: "The Word became flesh for us in order to save us by reconciling us with God" }
   - says: He became man so that we might know God's love.

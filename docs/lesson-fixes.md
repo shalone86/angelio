@@ -140,3 +140,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Bearded men can stand with hands joined too (`pray-standing`). When something holy happens, everyone watching prays; in heaven everyone has a halo (`halo: add` when his file has none) and hands joined (Dec 21).
 - An angel's or person's hair is never exactly the eye color: the eye sparkles go missing (Dec 21).
 - Seated people sunk behind cushions read as "inside the floor": let them stand unless the scene is the meal itself (Dec 21).
+- To shorten a finished lesson: drop one repeated question (its review goes too, about 20 seconds), then trim lines; keep every scene, move its cues to words that stay, and make "N quick questions" match the count (Dec 21).

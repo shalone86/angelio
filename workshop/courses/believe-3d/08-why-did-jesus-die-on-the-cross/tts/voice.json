@@ -211,8 +211,8 @@
    "dur": 3.311
   },
   "explain-1": {
-   "text": "Freely means nobody forced him. He chose it. On the night before he died, Jesus ate supper with his apostles. He knew what was going to happen the next day, but he did not run away. He took bread, blessed it, and gave it to them. He said, this is my body, which is given for you. Jesus was giving us his whole life, because he loves us so much.",
-   "key": "qwen:storyteller|0.9|Freely means nobody forced him. He chose it. On the night before he died, Jesus ate supper with his apostles. He knew what was going to happen the next day, but he did not run away. He took bread, blessed it, and gave it to them. He said, this is my body, which is given for you. Jesus was giving us his whole life, because he loves us so much.",
+   "text": "Freely means nobody forced him. He chose it. On the night before he died, Jesus ate supper with his apostles. He knew what was going to happen, but he did not run away. He took bread, blessed it, and gave it to them. He said, this is my body, which is given for you.",
+   "key": "qwen:storyteller|0.9|Freely means nobody forced him. He chose it. On the night before he died, Jesus ate supper with his apostles. He knew what was going to happen, but he did not run away. He took bread, blessed it, and gave it to them. He said, this is my body, which is given for you.",
    "words": [
     [
      0.839,
@@ -315,603 +315,269 @@
      "apostles."
     ],
     [
-     10.18,
-     10.312,
+     9.877,
+     10.0,
      "He"
     ],
     [
-     10.32,
-     10.452,
+     10.008,
+     10.131,
      "knew"
     ],
     [
-     10.46,
-     10.643,
+     10.139,
+     10.309,
      "what"
     ],
     [
-     10.655,
-     10.837,
+     10.32,
+     10.49,
      "was"
     ],
     [
-     10.849,
-     11.133,
+     10.501,
+     10.766,
      "going"
     ],
     [
-     11.151,
-     11.283,
+     10.783,
+     10.906,
      "to"
     ],
     [
-     11.292,
-     11.576,
-     "happen"
+     10.914,
+     11.179,
+     "happen,"
     ],
     [
-     11.594,
-     11.726,
-     "the"
-    ],
-    [
-     11.734,
-     12.018,
-     "next"
-    ],
-    [
-     12.037,
-     12.219,
-     "day,"
-    ],
-    [
-     12.843,
-     13.011,
+     11.35,
+     11.542,
      "but"
     ],
     [
-     13.022,
-     13.143,
+     11.555,
+     11.694,
      "he"
     ],
     [
-     13.151,
-     13.318,
+     11.703,
+     11.895,
      "did"
     ],
     [
-     13.329,
-     13.497,
+     11.908,
+     12.101,
      "not"
     ],
     [
-     13.508,
-     13.675,
+     12.113,
+     12.306,
      "run"
     ],
     [
-     13.686,
-     13.901,
+     12.318,
+     12.564,
      "away."
     ],
     [
-     14.668,
-     14.832,
+     13.601,
+     13.765,
      "He"
     ],
     [
-     14.842,
-     15.068,
+     13.775,
+     14.002,
      "took"
     ],
     [
-     15.083,
-     15.372,
+     14.016,
+     14.306,
      "bread,"
     ],
     [
-     15.891,
-     16.247,
+     14.824,
+     15.181,
      "blessed"
     ],
     [
-     16.27,
-     16.436,
+     15.204,
+     15.369,
      "it,"
     ],
     [
-     16.9,
-     17.05,
+     15.833,
+     15.984,
      "and"
     ],
     [
-     17.06,
-     17.252,
+     15.993,
+     16.185,
      "gave"
     ],
     [
-     17.264,
-     17.373,
+     16.198,
+     16.306,
      "it"
     ],
     [
-     17.38,
-     17.488,
+     16.313,
+     16.422,
      "to"
     ],
     [
-     17.495,
-     17.646,
+     16.429,
+     16.579,
      "them."
     ],
     [
-     18.629,
-     18.79,
+     17.563,
+     17.723,
      "He"
     ],
     [
-     18.8,
-     19.022,
+     17.733,
+     17.955,
      "said,"
     ],
     [
-     19.456,
-     19.706,
+     18.39,
+     18.64,
      "this"
     ],
     [
-     19.722,
-     19.903,
+     18.656,
+     18.837,
      "is"
     ],
     [
-     19.915,
-     20.165,
+     18.848,
+     19.098,
      "my"
     ],
     [
-     20.181,
-     20.501,
+     19.114,
+     19.434,
      "body,"
     ],
     [
-     20.768,
-     20.997,
+     19.701,
+     19.931,
      "which"
     ],
     [
-     21.012,
-     21.142,
+     19.945,
+     20.075,
      "is"
     ],
     [
-     21.15,
-     21.43,
+     20.083,
+     20.363,
      "given"
     ],
     [
-     21.447,
-     21.627,
+     20.381,
+     20.56,
      "for"
     ],
     [
-     21.639,
-     21.768,
+     20.572,
+     20.702,
      "you."
-    ],
-    [
-     22.828,
-     23.212,
-     "Jesus"
-    ],
-    [
-     23.236,
-     23.446,
-     "was"
-    ],
-    [
-     23.459,
-     23.785,
-     "giving"
-    ],
-    [
-     23.806,
-     23.957,
-     "us"
-    ],
-    [
-     23.967,
-     24.176,
-     "his"
-    ],
-    [
-     24.19,
-     24.457,
-     "whole"
-    ],
-    [
-     24.474,
-     24.742,
-     "life,"
-    ],
-    [
-     25.292,
-     25.621,
-     "because"
-    ],
-    [
-     25.642,
-     25.794,
-     "he"
-    ],
-    [
-     25.804,
-     26.075,
-     "loves"
-    ],
-    [
-     26.092,
-     26.245,
-     "us"
-    ],
-    [
-     26.254,
-     26.466,
-     "so"
-    ],
-    [
-     26.479,
-     26.75,
-     "much."
     ]
    ],
-   "dur": 26.781
-  },
-  "chose": {
-   "text": "Why did Jesus go to the cross? It was an accident, he chose to because he loves us, or he could not get away?",
-   "key": "qwen:storyteller|0.9|Why did Jesus go to the cross? It was an accident, he chose to because he loves us, or he could not get away?",
-   "words": [
-    [
-     0.886,
-     1.096,
-     "Why"
-    ],
-    [
-     1.109,
-     1.318,
-     "did"
-    ],
-    [
-     1.331,
-     1.715,
-     "Jesus"
-    ],
-    [
-     1.739,
-     1.949,
-     "go"
-    ],
-    [
-     1.962,
-     2.113,
-     "to"
-    ],
-    [
-     2.123,
-     2.274,
-     "the"
-    ],
-    [
-     2.283,
-     2.551,
-     "cross?"
-    ],
-    [
-     3.511,
-     3.658,
-     "It"
-    ],
-    [
-     3.668,
-     3.871,
-     "was"
-    ],
-    [
-     3.884,
-     4.031,
-     "an"
-    ],
-    [
-     4.041,
-     4.527,
-     "accident,"
-    ],
-    [
-     5.166,
-     5.329,
-     "he"
-    ],
-    [
-     5.34,
-     5.693,
-     "chose"
-    ],
-    [
-     5.715,
-     5.879,
-     "to"
-    ],
-    [
-     5.889,
-     6.242,
-     "because"
-    ],
-    [
-     6.265,
-     6.429,
-     "he"
-    ],
-    [
-     6.439,
-     6.729,
-     "loves"
-    ],
-    [
-     6.747,
-     6.911,
-     "us,"
-    ],
-    [
-     7.066,
-     7.199,
-     "or"
-    ],
-    [
-     7.208,
-     7.341,
-     "he"
-    ],
-    [
-     7.349,
-     7.533,
-     "could"
-    ],
-    [
-     7.545,
-     7.729,
-     "not"
-    ],
-    [
-     7.741,
-     7.925,
-     "get"
-    ],
-    [
-     7.936,
-     8.171,
-     "away?"
-    ]
-   ],
-   "dur": 8.292
-  },
-  "chose-recap": {
-   "text": "Why did Jesus go to the cross? It was an accident, he chose to because he loves us, or he could not get away?",
-   "key": "qwen:storyteller|0.9|Why did Jesus go to the cross? It was an accident, he chose to because he loves us, or he could not get away?",
-   "words": [
-    [
-     0.886,
-     1.096,
-     "Why"
-    ],
-    [
-     1.109,
-     1.318,
-     "did"
-    ],
-    [
-     1.331,
-     1.715,
-     "Jesus"
-    ],
-    [
-     1.739,
-     1.949,
-     "go"
-    ],
-    [
-     1.962,
-     2.113,
-     "to"
-    ],
-    [
-     2.123,
-     2.274,
-     "the"
-    ],
-    [
-     2.283,
-     2.551,
-     "cross?"
-    ],
-    [
-     3.511,
-     3.658,
-     "It"
-    ],
-    [
-     3.668,
-     3.871,
-     "was"
-    ],
-    [
-     3.884,
-     4.031,
-     "an"
-    ],
-    [
-     4.041,
-     4.527,
-     "accident,"
-    ],
-    [
-     5.166,
-     5.329,
-     "he"
-    ],
-    [
-     5.34,
-     5.693,
-     "chose"
-    ],
-    [
-     5.715,
-     5.879,
-     "to"
-    ],
-    [
-     5.889,
-     6.242,
-     "because"
-    ],
-    [
-     6.265,
-     6.429,
-     "he"
-    ],
-    [
-     6.439,
-     6.729,
-     "loves"
-    ],
-    [
-     6.747,
-     6.911,
-     "us,"
-    ],
-    [
-     7.066,
-     7.199,
-     "or"
-    ],
-    [
-     7.208,
-     7.341,
-     "he"
-    ],
-    [
-     7.349,
-     7.533,
-     "could"
-    ],
-    [
-     7.545,
-     7.729,
-     "not"
-    ],
-    [
-     7.741,
-     7.925,
-     "get"
-    ],
-    [
-     7.936,
-     8.171,
-     "away?"
-    ]
-   ],
-   "dur": 8.292
+   "dur": 20.861
   },
   "lead-2": {
-   "text": "He chose to, because he loves us! But what did we need saving from? The Catechism says",
-   "key": "qwen:storyteller|0.9|He chose to, because he loves us! But what did we need saving from? The Catechism says",
+   "text": "Jesus did this because he loves us. But what did we need saving from? The Catechism says",
+   "key": "qwen:storyteller|0.9|Jesus did this because he loves us. But what did we need saving from? The Catechism says",
    "words": [
     [
-     0.559,
-     0.749,
-     "He"
+     0.852,
+     1.328,
+     "Jesus"
     ],
     [
-     0.762,
-     1.171,
-     "chose"
+     1.358,
+     1.617,
+     "did"
     ],
     [
-     1.197,
-     1.387,
-     "to,"
+     1.634,
+     1.893,
+     "this"
     ],
     [
-     1.827,
-     2.225,
+     1.91,
+     2.313,
      "because"
     ],
     [
-     2.25,
-     2.435,
+     2.338,
+     2.526,
      "he"
     ],
     [
-     2.447,
-     2.774,
+     2.538,
+     2.869,
      "loves"
     ],
     [
-     2.794,
-     2.979,
-     "us!"
+     2.89,
+     3.077,
+     "us."
     ],
     [
-     3.904,
-     4.097,
+     3.992,
+     4.186,
      "But"
     ],
     [
-     4.11,
-     4.303,
+     4.199,
+     4.392,
      "what"
     ],
     [
-     4.316,
-     4.509,
+     4.405,
+     4.598,
      "did"
     ],
     [
-     4.522,
-     4.662,
+     4.611,
+     4.751,
      "we"
     ],
     [
-     4.671,
-     4.864,
+     4.76,
+     4.953,
      "need"
     ],
     [
-     4.877,
-     5.232,
+     4.966,
+     5.321,
      "saving"
     ],
     [
-     5.255,
-     5.502,
+     5.343,
+     5.591,
      "from?"
     ],
     [
-     6.68,
-     6.843,
+     6.769,
+     6.932,
      "The"
     ],
     [
-     6.853,
-     7.516,
+     6.942,
+     7.605,
      "Catechism"
     ],
     [
-     7.559,
-     7.784,
+     7.648,
+     7.873,
      "says"
     ]
    ],
-   "dur": 8.168
+   "dur": 8.257
   },
   "quote-2": {
    "text": "Christ died for our sins.",
@@ -946,8 +612,8 @@
    "dur": 2.52
   },
   "explain-2": {
-   "text": "Sin is when we choose to do something wrong. It hurts us, it hurts other people, and it pulls us away from God. We could not fix that by ourselves. So Jesus, who never did anything wrong, took our sins on himself. He was nailed to a cross on a hill outside Jerusalem. Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not angry. He prayed, Father, forgive them! Then he gave his life for us. We remember that day every year. It is called Good Friday.",
-   "key": "qwen:storyteller|0.9|Sin is when we choose to do something wrong. It hurts us, it hurts other people, and it pulls us away from God. We could not fix that by ourselves. So Jesus, who never did anything wrong, took our sins on himself. He was nailed to a cross on a hill outside Jerusalem. Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not angry. He prayed, Father, forgive them! Then he gave his life for us. We remember that day every year. It is called Good Friday.",
+   "text": "Sin is when we choose to do something wrong. It pulls us away from God, and we could not fix that by ourselves. So Jesus, who never did anything wrong, took our sins on himself. He was nailed to a cross. Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not angry. He prayed, Father, forgive them! Then he gave his life for us. We remember that day on Good Friday.",
+   "key": "qwen:storyteller|0.9|Sin is when we choose to do something wrong. It pulls us away from God, and we could not fix that by ourselves. So Jesus, who never did anything wrong, took our sins on himself. He was nailed to a cross. Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not angry. He prayed, Father, forgive them! Then he gave his life for us. We remember that day on Good Friday.",
    "words": [
     [
      0.196,
@@ -995,432 +661,352 @@
      "wrong."
     ],
     [
-     3.128,
-     3.338,
+     3.553,
+     3.73,
      "It"
     ],
     [
-     3.352,
-     3.723,
-     "hurts"
-    ],
-    [
-     3.747,
-     3.957,
-     "us,"
-    ],
-    [
-     4.446,
-     4.603,
-     "it"
-    ],
-    [
-     4.613,
-     4.891,
-     "hurts"
-    ],
-    [
-     4.909,
-     5.127,
-     "other"
-    ],
-    [
-     5.14,
-     5.479,
-     "people,"
-    ],
-    [
-     5.853,
-     6.051,
-     "and"
-    ],
-    [
-     6.064,
-     6.207,
-     "it"
-    ],
-    [
-     6.216,
-     6.47,
+     3.742,
+     4.055,
      "pulls"
     ],
     [
-     6.486,
-     6.629,
+     4.075,
+     4.253,
      "us"
     ],
     [
-     6.638,
-     6.891,
+     4.264,
+     4.578,
      "away"
     ],
     [
-     6.908,
-     7.161,
+     4.598,
+     4.912,
      "from"
     ],
     [
-     7.177,
-     7.375,
-     "God."
+     4.932,
+     5.177,
+     "God,"
     ],
     [
-     8.412,
-     8.572,
-     "We"
-    ],
-    [
-     8.583,
-     8.804,
-     "could"
-    ],
-    [
-     8.818,
-     9.04,
-     "not"
-    ],
-    [
-     9.054,
-     9.337,
-     "fix"
-    ],
-    [
-     9.355,
-     9.577,
-     "that"
-    ],
-    [
-     9.591,
-     9.812,
-     "by"
-    ],
-    [
-     9.827,
-     10.356,
-     "ourselves."
-    ],
-    [
-     10.835,
-     11.105,
-     "So"
-    ],
-    [
-     11.122,
-     11.617,
-     "Jesus,"
-    ],
-    [
-     11.648,
-     11.843,
-     "who"
-    ],
-    [
-     11.856,
-     12.201,
-     "never"
-    ],
-    [
-     12.223,
-     12.493,
-     "did"
-    ],
-    [
-     12.51,
-     13.005,
-     "anything"
-    ],
-    [
-     13.036,
-     13.306,
-     "wrong,"
-    ],
-    [
-     13.323,
-     13.593,
-     "took"
-    ],
-    [
-     13.61,
-     13.88,
-     "our"
-    ],
-    [
-     13.897,
-     14.242,
-     "sins"
-    ],
-    [
-     14.264,
-     14.459,
-     "on"
-    ],
-    [
-     14.472,
-     15.041,
-     "himself."
-    ],
-    [
-     16.383,
-     16.529,
-     "He"
-    ],
-    [
-     16.538,
-     16.74,
-     "was"
-    ],
-    [
-     16.753,
-     17.066,
-     "nailed"
-    ],
-    [
-     17.086,
-     17.232,
-     "to"
-    ],
-    [
-     17.241,
-     17.386,
-     "a"
-    ],
-    [
-     17.396,
-     17.653,
-     "cross"
-    ],
-    [
-     17.67,
-     17.815,
-     "on"
-    ],
-    [
-     17.825,
-     17.97,
-     "a"
-    ],
-    [
-     17.98,
-     18.181,
-     "hill"
-    ],
-    [
-     18.194,
-     18.619,
-     "outside"
-    ],
-    [
-     18.647,
-     19.24,
-     "Jerusalem."
-    ],
-    [
-     20.619,
-     20.936,
-     "Mary,"
-    ],
-    [
-     20.956,
-     21.204,
-     "his"
-    ],
-    [
-     21.22,
-     21.537,
-     "mother,"
-    ],
-    [
-     21.557,
-     21.942,
-     "stayed"
-    ],
-    [
-     21.967,
-     22.352,
-     "close"
-    ],
-    [
-     22.377,
-     22.556,
-     "to"
-    ],
-    [
-     22.567,
-     22.815,
-     "him,"
-    ],
-    [
-     22.831,
-     23.079,
+     5.672,
+     5.898,
      "and"
     ],
     [
-     23.094,
-     23.342,
-     "so"
+     5.912,
+     6.075,
+     "we"
     ],
     [
-     23.358,
-     23.606,
-     "did"
+     6.085,
+     6.31,
+     "could"
     ],
     [
-     23.622,
-     23.869,
-     "his"
-    ],
-    [
-     23.885,
-     24.271,
-     "friend"
-    ],
-    [
-     24.295,
-     24.612,
-     "John."
-    ],
-    [
-     25.451,
-     25.665,
-     "And"
-    ],
-    [
-     25.678,
-     26.07,
-     "Jesus"
-    ],
-    [
-     26.095,
-     26.309,
-     "was"
-    ],
-    [
-     26.323,
-     26.536,
+     6.325,
+     6.55,
      "not"
     ],
     [
-     26.55,
-     26.882,
-     "angry."
+     6.564,
+     6.852,
+     "fix"
     ],
     [
-     27.958,
-     28.228,
-     "He"
-    ],
-    [
-     28.245,
-     28.826,
-     "prayed,"
-    ],
-    [
-     28.863,
-     29.341,
-     "Father,"
-    ],
-    [
-     29.371,
-     29.952,
-     "forgive"
-    ],
-    [
-     29.99,
-     30.363,
-     "them!"
-    ],
-    [
-     31.539,
-     31.736,
-     "Then"
-    ],
-    [
-     31.749,
-     31.892,
-     "he"
-    ],
-    [
-     31.901,
-     32.154,
-     "gave"
-    ],
-    [
-     32.17,
-     32.368,
-     "his"
-    ],
-    [
-     32.381,
-     32.634,
-     "life"
-    ],
-    [
-     32.65,
-     32.848,
-     "for"
-    ],
-    [
-     32.86,
-     33.003,
-     "us."
-    ],
-    [
-     34.08,
-     34.238,
-     "We"
-    ],
-    [
-     34.248,
-     34.711,
-     "remember"
-    ],
-    [
-     34.74,
-     34.959,
+     6.87,
+     7.096,
      "that"
     ],
     [
-     34.973,
-     35.192,
+     7.11,
+     7.335,
+     "by"
+    ],
+    [
+     7.35,
+     7.888,
+     "ourselves."
+    ],
+    [
+     8.382,
+     8.652,
+     "So"
+    ],
+    [
+     8.669,
+     9.164,
+     "Jesus,"
+    ],
+    [
+     9.195,
+     9.39,
+     "who"
+    ],
+    [
+     9.402,
+     9.747,
+     "never"
+    ],
+    [
+     9.769,
+     10.039,
+     "did"
+    ],
+    [
+     10.056,
+     10.551,
+     "anything"
+    ],
+    [
+     10.583,
+     10.853,
+     "wrong,"
+    ],
+    [
+     10.87,
+     11.14,
+     "took"
+    ],
+    [
+     11.157,
+     11.427,
+     "our"
+    ],
+    [
+     11.444,
+     11.789,
+     "sins"
+    ],
+    [
+     11.811,
+     12.006,
+     "on"
+    ],
+    [
+     12.018,
+     12.588,
+     "himself."
+    ],
+    [
+     14.144,
+     14.32,
+     "He"
+    ],
+    [
+     14.331,
+     14.575,
+     "was"
+    ],
+    [
+     14.591,
+     14.971,
+     "nailed"
+    ],
+    [
+     14.995,
+     15.171,
+     "to"
+    ],
+    [
+     15.182,
+     15.359,
+     "a"
+    ],
+    [
+     15.37,
+     15.682,
+     "cross."
+    ],
+    [
+     16.922,
+     17.238,
+     "Mary,"
+    ],
+    [
+     17.259,
+     17.506,
+     "his"
+    ],
+    [
+     17.522,
+     17.839,
+     "mother,"
+    ],
+    [
+     17.859,
+     18.244,
+     "stayed"
+    ],
+    [
+     18.269,
+     18.654,
+     "close"
+    ],
+    [
+     18.679,
+     18.858,
+     "to"
+    ],
+    [
+     18.869,
+     19.117,
+     "him,"
+    ],
+    [
+     19.133,
+     19.381,
+     "and"
+    ],
+    [
+     19.397,
+     19.644,
+     "so"
+    ],
+    [
+     19.66,
+     19.908,
+     "did"
+    ],
+    [
+     19.924,
+     20.172,
+     "his"
+    ],
+    [
+     20.188,
+     20.573,
+     "friend"
+    ],
+    [
+     20.598,
+     20.914,
+     "John."
+    ],
+    [
+     21.753,
+     21.967,
+     "And"
+    ],
+    [
+     21.981,
+     22.372,
+     "Jesus"
+    ],
+    [
+     22.398,
+     22.611,
+     "was"
+    ],
+    [
+     22.625,
+     22.839,
+     "not"
+    ],
+    [
+     22.852,
+     23.185,
+     "angry."
+    ],
+    [
+     24.26,
+     24.53,
+     "He"
+    ],
+    [
+     24.547,
+     25.128,
+     "prayed,"
+    ],
+    [
+     25.166,
+     25.643,
+     "Father,"
+    ],
+    [
+     25.673,
+     26.255,
+     "forgive"
+    ],
+    [
+     26.292,
+     26.665,
+     "them!"
+    ],
+    [
+     27.841,
+     28.039,
+     "Then"
+    ],
+    [
+     28.051,
+     28.194,
+     "he"
+    ],
+    [
+     28.203,
+     28.456,
+     "gave"
+    ],
+    [
+     28.472,
+     28.67,
+     "his"
+    ],
+    [
+     28.683,
+     28.936,
+     "life"
+    ],
+    [
+     28.952,
+     29.15,
+     "for"
+    ],
+    [
+     29.162,
+     29.305,
+     "us."
+    ],
+    [
+     29.9,
+     30.038,
+     "We"
+    ],
+    [
+     30.047,
+     30.45,
+     "remember"
+    ],
+    [
+     30.476,
+     30.667,
+     "that"
+    ],
+    [
+     30.679,
+     30.87,
      "day"
     ],
     [
-     35.206,
-     35.486,
-     "every"
+     30.882,
+     31.02,
+     "on"
     ],
     [
-     35.504,
-     35.723,
-     "year."
-    ],
-    [
-     36.739,
-     36.914,
-     "It"
-    ],
-    [
-     36.925,
-     37.099,
-     "is"
-    ],
-    [
-     37.11,
-     37.419,
-     "called"
-    ],
-    [
-     37.439,
-     37.68,
+     31.029,
+     31.22,
      "Good"
     ],
     [
-     37.696,
-     38.205,
+     31.232,
+     31.635,
      "Friday."
     ]
    ],
-   "dur": 38.461
+   "dur": 31.866
   },
   "prayed": {
    "text": "What did Jesus pray on the cross? Father, punish them, nothing at all, or Father, forgive them?",
@@ -1770,358 +1356,6 @@
    ],
    "dur": 3.607
   },
-  "explain-3": {
-   "text": "All means every person who ever lived. And that means you! Two robbers were on crosses beside Jesus. One of them was sorry for the wrong things he had done. He said, Jesus, remember me. And Jesus told him, today you will be with me in paradise! Paradise means heaven. So when we do something wrong, we can always tell Jesus we are sorry. He wants to forgive us.",
-   "key": "qwen:storyteller|0.9|All means every person who ever lived. And that means you! Two robbers were on crosses beside Jesus. One of them was sorry for the wrong things he had done. He said, Jesus, remember me. And Jesus told him, today you will be with me in paradise! Paradise means heaven. So when we do something wrong, we can always tell Jesus we are sorry. He wants to forgive us.",
-   "words": [
-    [
-     0.273,
-     0.444,
-     "All"
-    ],
-    [
-     0.455,
-     0.759,
-     "means"
-    ],
-    [
-     0.778,
-     1.082,
-     "every"
-    ],
-    [
-     1.102,
-     1.471,
-     "person"
-    ],
-    [
-     1.495,
-     1.667,
-     "who"
-    ],
-    [
-     1.677,
-     1.915,
-     "ever"
-    ],
-    [
-     1.93,
-     2.234,
-     "lived."
-    ],
-    [
-     3.21,
-     3.444,
-     "And"
-    ],
-    [
-     3.459,
-     3.693,
-     "that"
-    ],
-    [
-     3.708,
-     4.007,
-     "means"
-    ],
-    [
-     4.026,
-     4.195,
-     "you!"
-    ],
-    [
-     5.482,
-     5.673,
-     "Two"
-    ],
-    [
-     5.686,
-     6.097,
-     "robbers"
-    ],
-    [
-     6.124,
-     6.315,
-     "were"
-    ],
-    [
-     6.327,
-     6.518,
-     "on"
-    ],
-    [
-     6.53,
-     7.016,
-     "crosses"
-    ],
-    [
-     7.046,
-     7.532,
-     "beside"
-    ],
-    [
-     7.563,
-     8.048,
-     "Jesus."
-    ],
-    [
-     9.083,
-     9.291,
-     "One"
-    ],
-    [
-     9.304,
-     9.455,
-     "of"
-    ],
-    [
-     9.465,
-     9.673,
-     "them"
-    ],
-    [
-     9.686,
-     9.895,
-     "was"
-    ],
-    [
-     9.908,
-     10.175,
-     "sorry"
-    ],
-    [
-     10.192,
-     10.4,
-     "for"
-    ],
-    [
-     10.413,
-     10.564,
-     "the"
-    ],
-    [
-     10.574,
-     10.782,
-     "wrong"
-    ],
-    [
-     10.795,
-     11.062,
-     "things"
-    ],
-    [
-     11.079,
-     11.229,
-     "he"
-    ],
-    [
-     11.239,
-     11.448,
-     "had"
-    ],
-    [
-     11.461,
-     11.669,
-     "done."
-    ],
-    [
-     12.694,
-     12.852,
-     "He"
-    ],
-    [
-     12.862,
-     13.08,
-     "said,"
-    ],
-    [
-     13.385,
-     14.024,
-     "Jesus,"
-    ],
-    [
-     14.364,
-     14.82,
-     "remember"
-    ],
-    [
-     14.849,
-     15.004,
-     "me."
-    ],
-    [
-     15.957,
-     16.146,
-     "And"
-    ],
-    [
-     16.158,
-     16.504,
-     "Jesus"
-    ],
-    [
-     16.526,
-     16.819,
-     "told"
-    ],
-    [
-     16.838,
-     17.026,
-     "him,"
-    ],
-    [
-     17.604,
-     17.951,
-     "today"
-    ],
-    [
-     17.973,
-     18.134,
-     "you"
-    ],
-    [
-     18.144,
-     18.367,
-     "will"
-    ],
-    [
-     18.381,
-     18.542,
-     "be"
-    ],
-    [
-     18.553,
-     18.776,
-     "with"
-    ],
-    [
-     18.79,
-     18.951,
-     "me"
-    ],
-    [
-     18.961,
-     19.122,
-     "in"
-    ],
-    [
-     19.132,
-     19.664,
-     "paradise!"
-    ],
-    [
-     20.708,
-     21.286,
-     "Paradise"
-    ],
-    [
-     21.323,
-     21.632,
-     "means"
-    ],
-    [
-     21.652,
-     22.028,
-     "heaven."
-    ],
-    [
-     23.225,
-     23.456,
-     "So"
-    ],
-    [
-     23.471,
-     23.703,
-     "when"
-    ],
-    [
-     23.717,
-     23.885,
-     "we"
-    ],
-    [
-     23.895,
-     24.063,
-     "do"
-    ],
-    [
-     24.073,
-     24.498,
-     "something"
-    ],
-    [
-     24.525,
-     24.756,
-     "wrong,"
-    ],
-    [
-     24.771,
-     24.938,
-     "we"
-    ],
-    [
-     24.949,
-     25.18,
-     "can"
-    ],
-    [
-     25.195,
-     25.62,
-     "always"
-    ],
-    [
-     25.647,
-     25.878,
-     "tell"
-    ],
-    [
-     25.893,
-     26.318,
-     "Jesus"
-    ],
-    [
-     26.345,
-     26.512,
-     "we"
-    ],
-    [
-     26.523,
-     26.69,
-     "are"
-    ],
-    [
-     26.7,
-     26.996,
-     "sorry."
-    ],
-    [
-     28.123,
-     28.298,
-     "He"
-    ],
-    [
-     28.309,
-     28.687,
-     "wants"
-    ],
-    [
-     28.711,
-     28.886,
-     "to"
-    ],
-    [
-     28.898,
-     29.275,
-     "forgive"
-    ],
-    [
-     29.3,
-     29.475,
-     "us."
-    ]
-   ],
-   "dur": 29.732
-  },
   "whofor": {
    "text": "Who did Jesus die for? Everyone, only his friends, or only the good people?",
    "key": "qwen:storyteller|0.9|Who did Jesus die for? Everyone, only his friends, or only the good people?",
@@ -2435,433 +1669,6 @@
    ],
    "dur": 4.989
   },
-  "explain-4": {
-   "text": "Victory means he won! When Jesus died, his friends were very sad, and they laid him in a tomb. But on the third day, he rose from the dead! He is stronger than sin, and stronger than death. That is why we put crosses in our churches and our homes. In Eastern churches, people bow all the way down in front of the cross, and kiss it. They sing, to your cross, O Master, we bow in veneration, and we glorify your holy resurrection.",
-   "key": "qwen:storyteller|0.9|Victory means he won! When Jesus died, his friends were very sad, and they laid him in a tomb. But on the third day, he rose from the dead! He is stronger than sin, and stronger than death. That is why we put crosses in our churches and our homes. In Eastern churches, people bow all the way down in front of the cross, and kiss it. They sing, to your cross, O Master, we bow in veneration, and we glorify your holy resurrection.",
-   "words": [
-    [
-     0.701,
-     1.205,
-     "Victory"
-    ],
-    [
-     1.237,
-     1.542,
-     "means"
-    ],
-    [
-     1.562,
-     1.734,
-     "he"
-    ],
-    [
-     1.745,
-     1.984,
-     "won!"
-    ],
-    [
-     3.329,
-     3.562,
-     "When"
-    ],
-    [
-     3.577,
-     4.005,
-     "Jesus"
-    ],
-    [
-     4.033,
-     4.331,
-     "died,"
-    ],
-    [
-     4.35,
-     4.584,
-     "his"
-    ],
-    [
-     4.598,
-     5.027,
-     "friends"
-    ],
-    [
-     5.054,
-     5.223,
-     "were"
-    ],
-    [
-     5.233,
-     5.532,
-     "very"
-    ],
-    [
-     5.551,
-     5.784,
-     "sad,"
-    ],
-    [
-     5.799,
-     6.033,
-     "and"
-    ],
-    [
-     6.047,
-     6.281,
-     "they"
-    ],
-    [
-     6.296,
-     6.594,
-     "laid"
-    ],
-    [
-     6.613,
-     6.847,
-     "him"
-    ],
-    [
-     6.862,
-     7.03,
-     "in"
-    ],
-    [
-     7.041,
-     7.21,
-     "a"
-    ],
-    [
-     7.22,
-     7.454,
-     "tomb."
-    ],
-    [
-     8.195,
-     8.443,
-     "But"
-    ],
-    [
-     8.459,
-     8.639,
-     "on"
-    ],
-    [
-     8.651,
-     8.83,
-     "the"
-    ],
-    [
-     8.842,
-     9.091,
-     "third"
-    ],
-    [
-     9.106,
-     9.355,
-     "day,"
-    ],
-    [
-     9.893,
-     10.038,
-     "he"
-    ],
-    [
-     10.047,
-     10.303,
-     "rose"
-    ],
-    [
-     10.319,
-     10.574,
-     "from"
-    ],
-    [
-     10.591,
-     10.735,
-     "the"
-    ],
-    [
-     10.744,
-     10.944,
-     "dead!"
-    ],
-    [
-     12.478,
-     12.648,
-     "He"
-    ],
-    [
-     12.659,
-     12.83,
-     "is"
-    ],
-    [
-     12.841,
-     13.339,
-     "stronger"
-    ],
-    [
-     13.371,
-     13.607,
-     "than"
-    ],
-    [
-     13.622,
-     13.858,
-     "sin,"
-    ],
-    [
-     14.394,
-     14.582,
-     "and"
-    ],
-    [
-     14.594,
-     14.99,
-     "stronger"
-    ],
-    [
-     15.016,
-     15.203,
-     "than"
-    ],
-    [
-     15.215,
-     15.403,
-     "death."
-    ],
-    [
-     16.114,
-     16.323,
-     "That"
-    ],
-    [
-     16.336,
-     16.487,
-     "is"
-    ],
-    [
-     16.497,
-     16.705,
-     "why"
-    ],
-    [
-     16.719,
-     16.869,
-     "we"
-    ],
-    [
-     16.879,
-     17.088,
-     "put"
-    ],
-    [
-     17.101,
-     17.484,
-     "crosses"
-    ],
-    [
-     17.508,
-     17.659,
-     "in"
-    ],
-    [
-     17.668,
-     17.877,
-     "our"
-    ],
-    [
-     17.89,
-     18.331,
-     "churches"
-    ],
-    [
-     18.359,
-     18.568,
-     "and"
-    ],
-    [
-     18.581,
-     18.79,
-     "our"
-    ],
-    [
-     18.803,
-     19.127,
-     "homes."
-    ],
-    [
-     20.275,
-     20.427,
-     "In"
-    ],
-    [
-     20.436,
-     20.762,
-     "Eastern"
-    ],
-    [
-     20.782,
-     21.224,
-     "churches,"
-    ],
-    [
-     21.252,
-     21.578,
-     "people"
-    ],
-    [
-     21.599,
-     21.808,
-     "bow"
-    ],
-    [
-     21.821,
-     21.972,
-     "all"
-    ],
-    [
-     21.982,
-     22.133,
-     "the"
-    ],
-    [
-     22.143,
-     22.352,
-     "way"
-    ],
-    [
-     22.365,
-     22.633,
-     "down"
-    ],
-    [
-     22.65,
-     22.801,
-     "in"
-    ],
-    [
-     22.81,
-     23.136,
-     "front"
-    ],
-    [
-     23.157,
-     23.308,
-     "of"
-    ],
-    [
-     23.317,
-     23.469,
-     "the"
-    ],
-    [
-     23.478,
-     23.746,
-     "cross,"
-    ],
-    [
-     23.763,
-     23.972,
-     "and"
-    ],
-    [
-     23.985,
-     24.194,
-     "kiss"
-    ],
-    [
-     24.208,
-     24.359,
-     "it."
-    ],
-    [
-     24.97,
-     25.264,
-     "They"
-    ],
-    [
-     25.282,
-     25.576,
-     "sing,"
-    ],
-    [
-     25.594,
-     25.806,
-     "to"
-    ],
-    [
-     25.82,
-     26.113,
-     "your"
-    ],
-    [
-     26.132,
-     26.506,
-     "cross,"
-    ],
-    [
-     26.53,
-     26.742,
-     "O"
-    ],
-    [
-     26.755,
-     27.212,
-     "Master,"
-    ],
-    [
-     27.241,
-     27.452,
-     "we"
-    ],
-    [
-     27.466,
-     27.759,
-     "bow"
-    ],
-    [
-     27.778,
-     27.99,
-     "in"
-    ],
-    [
-     28.003,
-     28.867,
-     "veneration,"
-    ],
-    [
-     28.922,
-     29.215,
-     "and"
-    ],
-    [
-     29.234,
-     29.445,
-     "we"
-    ],
-    [
-     29.459,
-     30.159,
-     "glorify"
-    ],
-    [
-     30.204,
-     30.497,
-     "your"
-    ],
-    [
-     30.516,
-     30.972,
-     "holy"
-    ],
-    [
-     31.001,
-     31.865,
-     "resurrection."
-    ]
-   ],
-   "dur": 32.114
-  },
   "signof": {
    "text": "What does the cross show us? That Jesus lost, that Jesus won, or that Jesus went away?",
    "key": "qwen:storyteller|0.9|What does the cross show us? That Jesus lost, that Jesus won, or that Jesus went away?",
@@ -3047,8 +1854,8 @@
    "dur": 6.87
   },
   "lead-5": {
-   "text": "That Jesus won! And his gift is not only for long ago. The Catechism says",
-   "key": "qwen:storyteller|0.9|That Jesus won! And his gift is not only for long ago. The Catechism says",
+   "text": "That Jesus won! And his gift is still here for us. At every Mass and every Divine Liturgy, the priest says the words Jesus said at supper, and Jesus gives himself to us in Holy Communion.",
+   "key": "qwen:storyteller|0.9|That Jesus won! And his gift is still here for us. At every Mass and every Divine Liturgy, the priest says the words Jesus said at supper, and Jesus gives himself to us in Holy Communion.",
    "words": [
     [
      0.613,
@@ -3066,526 +1873,172 @@
      "won!"
     ],
     [
-     2.654,
-     2.83,
+     2.714,
+     2.91,
      "And"
     ],
     [
-     2.842,
-     3.018,
+     2.922,
+     3.118,
      "his"
     ],
     [
-     3.03,
-     3.255,
+     3.13,
+     3.38,
      "gift"
     ],
     [
-     3.27,
-     3.397,
+     3.396,
+     3.537,
      "is"
     ],
     [
-     3.406,
-     3.582,
-     "not"
+     3.546,
+     3.796,
+     "still"
     ],
     [
-     3.594,
-     3.868,
-     "only"
-    ],
-    [
-     3.886,
-     4.063,
-     "for"
-    ],
-    [
-     4.074,
-     4.25,
-     "long"
-    ],
-    [
-     4.262,
-     4.488,
-     "ago."
-    ],
-    [
-     5.613,
-     5.776,
-     "The"
-    ],
-    [
-     5.786,
-     6.45,
-     "Catechism"
-    ],
-    [
-     6.492,
-     6.717,
-     "says"
-    ]
-   ],
-   "dur": 7.101
-  },
-  "quote-5": {
-   "text": "the sacrifice Christ offered once for all on the cross remains ever present.",
-   "key": "qwen:storyteller|0.81|the sacrifice Christ offered once for all on the cross remains ever present.",
-   "words": [
-    [
-     0.669,
-     0.86,
-     "the"
-    ],
-    [
-     0.872,
-     1.578,
-     "sacrifice"
-    ],
-    [
-     1.623,
-     2.108,
-     "Christ"
-    ],
-    [
-     2.139,
-     2.477,
-     "offered"
-    ],
-    [
-     2.499,
-     2.837,
-     "once"
-    ],
-    [
-     2.859,
-     3.123,
-     "for"
-    ],
-    [
-     3.14,
-     3.331,
-     "all"
-    ],
-    [
-     3.344,
-     3.535,
-     "on"
-    ],
-    [
-     3.547,
-     3.738,
-     "the"
-    ],
-    [
-     3.75,
-     4.089,
-     "cross"
-    ],
-    [
-     4.11,
-     4.669,
-     "remains"
-    ],
-    [
-     4.704,
-     4.969,
-     "ever"
-    ],
-    [
-     4.986,
-     5.545,
-     "present."
-    ]
-   ],
-   "dur": 5.878
-  },
-  "explain-5": {
-   "text": "A sacrifice is a gift offered to God. Once for all means Jesus died one time, and he will never die again. But at every Mass and every Divine Liturgy, that same gift is here for us. The priest says the words Jesus said at supper, and Jesus gives himself to us in Holy Communion. What can we give him? We can say thank you. And we can love other people, even when it is hard.",
-   "key": "qwen:storyteller|0.9|A sacrifice is a gift offered to God. Once for all means Jesus died one time, and he will never die again. But at every Mass and every Divine Liturgy, that same gift is here for us. The priest says the words Jesus said at supper, and Jesus gives himself to us in Holy Communion. What can we give him? We can say thank you. And we can love other people, even when it is hard.",
-   "words": [
-    [
-     0.951,
-     1.133,
-     "A"
-    ],
-    [
-     1.144,
-     1.816,
-     "sacrifice"
-    ],
-    [
-     1.859,
-     2.041,
-     "is"
-    ],
-    [
-     2.053,
-     2.235,
-     "a"
-    ],
-    [
-     2.247,
-     2.569,
-     "gift"
-    ],
-    [
-     2.589,
-     2.911,
-     "offered"
-    ],
-    [
-     2.932,
-     3.114,
-     "to"
-    ],
-    [
-     3.126,
-     3.378,
-     "God."
-    ],
-    [
-     4.249,
-     4.589,
-     "Once"
-    ],
-    [
-     4.611,
-     4.876,
-     "for"
-    ],
-    [
-     4.893,
-     5.085,
-     "all"
-    ],
-    [
-     5.098,
-     5.437,
-     "means"
-    ],
-    [
-     5.459,
-     5.947,
-     "Jesus"
-    ],
-    [
-     5.978,
-     6.317,
-     "died"
-    ],
-    [
-     6.339,
-     6.605,
-     "one"
-    ],
-    [
-     6.622,
-     6.962,
-     "time,"
-    ],
-    [
-     7.462,
-     7.658,
-     "and"
-    ],
-    [
-     7.67,
-     7.811,
-     "he"
-    ],
-    [
-     7.82,
-     8.016,
-     "will"
-    ],
-    [
-     8.028,
-     8.278,
-     "never"
-    ],
-    [
-     8.294,
-     8.489,
-     "die"
-    ],
-    [
-     8.502,
-     8.751,
-     "again."
-    ],
-    [
-     10.024,
-     10.262,
-     "But"
-    ],
-    [
-     10.277,
-     10.449,
-     "at"
-    ],
-    [
-     10.46,
-     10.763,
-     "every"
-    ],
-    [
-     10.782,
-     11.02,
-     "Mass"
-    ],
-    [
-     11.035,
-     11.273,
-     "and"
-    ],
-    [
-     11.288,
-     11.591,
-     "every"
-    ],
-    [
-     11.611,
-     12.046,
-     "Divine"
-    ],
-    [
-     12.074,
-     12.575,
-     "Liturgy,"
-    ],
-    [
-     13.123,
-     13.367,
-     "that"
-    ],
-    [
-     13.383,
-     13.695,
-     "same"
-    ],
-    [
-     13.715,
-     14.027,
-     "gift"
-    ],
-    [
-     14.047,
-     14.223,
-     "is"
-    ],
-    [
-     14.234,
-     14.478,
+     3.812,
+     4.008,
      "here"
     ],
     [
-     14.494,
-     14.738,
+     4.02,
+     4.216,
      "for"
     ],
     [
-     14.754,
-     14.93,
+     4.228,
+     4.37,
      "us."
     ],
     [
-     16.022,
-     16.187,
-     "The"
+     4.895,
+     5.1,
+     "At"
     ],
     [
-     16.198,
-     16.553,
-     "priest"
+     5.113,
+     5.475,
+     "every"
     ],
     [
-     16.576,
-     16.805,
-     "says"
+     5.498,
+     5.781,
+     "Mass"
     ],
     [
-     16.819,
-     16.984,
-     "the"
-    ],
-    [
-     16.995,
-     17.287,
-     "words"
-    ],
-    [
-     17.306,
-     17.725,
-     "Jesus"
-    ],
-    [
-     17.752,
-     17.98,
-     "said"
-    ],
-    [
-     17.995,
-     18.16,
-     "at"
-    ],
-    [
-     18.171,
-     18.463,
-     "supper,"
-    ],
-    [
-     18.957,
-     19.14,
+     5.799,
+     6.083,
      "and"
     ],
     [
-     19.151,
-     19.485,
+     6.101,
+     6.463,
+     "every"
+    ],
+    [
+     6.486,
+     7.005,
+     "Divine"
+    ],
+    [
+     7.038,
+     7.636,
+     "Liturgy,"
+    ],
+    [
+     7.976,
+     8.144,
+     "the"
+    ],
+    [
+     8.154,
+     8.515,
+     "priest"
+    ],
+    [
+     8.538,
+     8.769,
+     "says"
+    ],
+    [
+     8.784,
+     8.952,
+     "the"
+    ],
+    [
+     8.962,
+     9.258,
+     "words"
+    ],
+    [
+     9.277,
+     9.702,
      "Jesus"
     ],
     [
-     19.506,
-     19.739,
+     9.729,
+     9.961,
+     "said"
+    ],
+    [
+     9.976,
+     10.143,
+     "at"
+    ],
+    [
+     10.154,
+     10.45,
+     "supper,"
+    ],
+    [
+     10.975,
+     11.163,
+     "and"
+    ],
+    [
+     11.175,
+     11.519,
+     "Jesus"
+    ],
+    [
+     11.541,
+     11.782,
      "gives"
     ],
     [
-     19.754,
-     20.138,
+     11.797,
+     12.193,
      "himself"
     ],
     [
-     20.163,
-     20.294,
+     12.219,
+     12.354,
      "to"
     ],
     [
-     20.303,
-     20.434,
+     12.363,
+     12.499,
      "us"
     ],
     [
-     20.443,
-     20.574,
+     12.508,
+     12.643,
      "in"
     ],
     [
-     20.583,
-     20.866,
+     12.652,
+     12.944,
      "Holy"
     ],
     [
-     20.884,
-     21.37,
+     12.963,
+     13.464,
      "Communion."
-    ],
-    [
-     22.445,
-     22.631,
-     "What"
-    ],
-    [
-     22.643,
-     22.83,
-     "can"
-    ],
-    [
-     22.842,
-     22.977,
-     "we"
-    ],
-    [
-     22.986,
-     23.172,
-     "give"
-    ],
-    [
-     23.184,
-     23.371,
-     "him?"
-    ],
-    [
-     24.387,
-     24.525,
-     "We"
-    ],
-    [
-     24.534,
-     24.726,
-     "can"
-    ],
-    [
-     24.738,
-     24.93,
-     "say"
-    ],
-    [
-     24.942,
-     25.187,
-     "thank"
-    ],
-    [
-     25.203,
-     25.341,
-     "you."
-    ],
-    [
-     26.32,
-     26.547,
-     "And"
-    ],
-    [
-     26.561,
-     26.725,
-     "we"
-    ],
-    [
-     26.735,
-     26.962,
-     "can"
-    ],
-    [
-     26.976,
-     27.202,
-     "love"
-    ],
-    [
-     27.217,
-     27.443,
-     "other"
-    ],
-    [
-     27.458,
-     27.81,
-     "people,"
-    ],
-    [
-     28.311,
-     28.573,
-     "even"
-    ],
-    [
-     28.59,
-     28.795,
-     "when"
-    ],
-    [
-     28.808,
-     28.957,
-     "it"
-    ],
-    [
-     28.966,
-     29.114,
-     "is"
-    ],
-    [
-     29.124,
-     29.386,
-     "hard."
     ]
    ],
-   "dur": 29.626
+   "dur": 13.768
   },
   "teach": {
    "text": "Now you're the teacher! Your class asks, why did Jesus die on the cross? Which sentence goes on the board? Jesus died because he was not strong. Jesus died only for good people. Or, Jesus died to save us because he loves us?",
@@ -3964,8 +2417,8 @@
    "dur": 7.368
   },
   "remember": {
-   "text": "Let's remember! Five quick questions.",
-   "key": "qwen:storyteller|0.9|Let's remember! Five quick questions.",
+   "text": "Let's remember! Four quick questions.",
+   "key": "qwen:storyteller|0.9|Let's remember! Four quick questions.",
    "words": [
     [
      0.74,
@@ -3978,26 +2431,610 @@
      "remember!"
     ],
     [
-     2.806,
-     3.061,
-     "Five"
+     2.418,
+     2.592,
+     "Four"
     ],
     [
-     3.077,
-     3.332,
+     2.603,
+     2.825,
      "quick"
     ],
     [
-     3.348,
-     3.88,
+     2.839,
+     3.303,
      "questions."
     ]
    ],
-   "dur": 4.026
+   "dur": 3.937
+  },
+  "explain-3": {
+   "text": "All means every person who ever lived. And that means you! Two robbers were on crosses beside Jesus. One of them was sorry. He said, Jesus, remember me. And Jesus told him, today you will be with me in paradise! Paradise means heaven. When we do something wrong, we can always tell Jesus we are sorry.",
+   "key": "qwen:storyteller|0.9|All means every person who ever lived. And that means you! Two robbers were on crosses beside Jesus. One of them was sorry. He said, Jesus, remember me. And Jesus told him, today you will be with me in paradise! Paradise means heaven. When we do something wrong, we can always tell Jesus we are sorry.",
+   "words": [
+    [
+     0.273,
+     0.444,
+     "All"
+    ],
+    [
+     0.455,
+     0.759,
+     "means"
+    ],
+    [
+     0.778,
+     1.082,
+     "every"
+    ],
+    [
+     1.102,
+     1.471,
+     "person"
+    ],
+    [
+     1.495,
+     1.667,
+     "who"
+    ],
+    [
+     1.677,
+     1.915,
+     "ever"
+    ],
+    [
+     1.93,
+     2.234,
+     "lived."
+    ],
+    [
+     3.21,
+     3.444,
+     "And"
+    ],
+    [
+     3.459,
+     3.693,
+     "that"
+    ],
+    [
+     3.708,
+     4.007,
+     "means"
+    ],
+    [
+     4.026,
+     4.195,
+     "you!"
+    ],
+    [
+     5.482,
+     5.673,
+     "Two"
+    ],
+    [
+     5.686,
+     6.097,
+     "robbers"
+    ],
+    [
+     6.124,
+     6.315,
+     "were"
+    ],
+    [
+     6.327,
+     6.518,
+     "on"
+    ],
+    [
+     6.53,
+     7.016,
+     "crosses"
+    ],
+    [
+     7.046,
+     7.532,
+     "beside"
+    ],
+    [
+     7.563,
+     8.048,
+     "Jesus."
+    ],
+    [
+     8.909,
+     9.121,
+     "One"
+    ],
+    [
+     9.135,
+     9.289,
+     "of"
+    ],
+    [
+     9.298,
+     9.511,
+     "them"
+    ],
+    [
+     9.525,
+     9.737,
+     "was"
+    ],
+    [
+     9.751,
+     10.022,
+     "sorry."
+    ],
+    [
+     11.094,
+     11.252,
+     "He"
+    ],
+    [
+     11.262,
+     11.48,
+     "said,"
+    ],
+    [
+     11.785,
+     12.424,
+     "Jesus,"
+    ],
+    [
+     12.764,
+     13.22,
+     "remember"
+    ],
+    [
+     13.249,
+     13.404,
+     "me."
+    ],
+    [
+     14.357,
+     14.546,
+     "And"
+    ],
+    [
+     14.558,
+     14.904,
+     "Jesus"
+    ],
+    [
+     14.926,
+     15.219,
+     "told"
+    ],
+    [
+     15.238,
+     15.426,
+     "him,"
+    ],
+    [
+     16.005,
+     16.351,
+     "today"
+    ],
+    [
+     16.373,
+     16.534,
+     "you"
+    ],
+    [
+     16.544,
+     16.767,
+     "will"
+    ],
+    [
+     16.781,
+     16.942,
+     "be"
+    ],
+    [
+     16.953,
+     17.176,
+     "with"
+    ],
+    [
+     17.19,
+     17.351,
+     "me"
+    ],
+    [
+     17.361,
+     17.522,
+     "in"
+    ],
+    [
+     17.532,
+     18.064,
+     "paradise!"
+    ],
+    [
+     19.108,
+     19.686,
+     "Paradise"
+    ],
+    [
+     19.723,
+     20.032,
+     "means"
+    ],
+    [
+     20.052,
+     20.428,
+     "heaven."
+    ],
+    [
+     21.272,
+     21.492,
+     "When"
+    ],
+    [
+     21.506,
+     21.665,
+     "we"
+    ],
+    [
+     21.675,
+     21.834,
+     "do"
+    ],
+    [
+     21.844,
+     22.248,
+     "something"
+    ],
+    [
+     22.274,
+     22.494,
+     "wrong,"
+    ],
+    [
+     22.782,
+     22.922,
+     "we"
+    ],
+    [
+     22.931,
+     23.124,
+     "can"
+    ],
+    [
+     23.136,
+     23.49,
+     "always"
+    ],
+    [
+     23.513,
+     23.706,
+     "tell"
+    ],
+    [
+     23.719,
+     24.073,
+     "Jesus"
+    ],
+    [
+     24.095,
+     24.235,
+     "we"
+    ],
+    [
+     24.244,
+     24.384,
+     "are"
+    ],
+    [
+     24.392,
+     24.639,
+     "sorry."
+    ]
+   ],
+   "dur": 24.79
+  },
+  "explain-4": {
+   "text": "Victory means he won! When Jesus died, his friends were very sad, and they laid him in a tomb. But on the third day, he rose from the dead! That is why we put crosses in our churches and our homes. In Eastern churches, people bow all the way down in front of the cross, and kiss it.",
+   "key": "qwen:storyteller|0.9|Victory means he won! When Jesus died, his friends were very sad, and they laid him in a tomb. But on the third day, he rose from the dead! That is why we put crosses in our churches and our homes. In Eastern churches, people bow all the way down in front of the cross, and kiss it.",
+   "words": [
+    [
+     0.701,
+     1.205,
+     "Victory"
+    ],
+    [
+     1.237,
+     1.542,
+     "means"
+    ],
+    [
+     1.562,
+     1.734,
+     "he"
+    ],
+    [
+     1.745,
+     1.984,
+     "won!"
+    ],
+    [
+     3.329,
+     3.562,
+     "When"
+    ],
+    [
+     3.577,
+     4.005,
+     "Jesus"
+    ],
+    [
+     4.033,
+     4.331,
+     "died,"
+    ],
+    [
+     4.35,
+     4.584,
+     "his"
+    ],
+    [
+     4.598,
+     5.027,
+     "friends"
+    ],
+    [
+     5.054,
+     5.223,
+     "were"
+    ],
+    [
+     5.233,
+     5.532,
+     "very"
+    ],
+    [
+     5.551,
+     5.784,
+     "sad,"
+    ],
+    [
+     5.799,
+     6.033,
+     "and"
+    ],
+    [
+     6.047,
+     6.281,
+     "they"
+    ],
+    [
+     6.296,
+     6.594,
+     "laid"
+    ],
+    [
+     6.613,
+     6.847,
+     "him"
+    ],
+    [
+     6.862,
+     7.03,
+     "in"
+    ],
+    [
+     7.041,
+     7.21,
+     "a"
+    ],
+    [
+     7.22,
+     7.454,
+     "tomb."
+    ],
+    [
+     8.195,
+     8.443,
+     "But"
+    ],
+    [
+     8.459,
+     8.639,
+     "on"
+    ],
+    [
+     8.651,
+     8.83,
+     "the"
+    ],
+    [
+     8.842,
+     9.091,
+     "third"
+    ],
+    [
+     9.106,
+     9.355,
+     "day,"
+    ],
+    [
+     9.893,
+     10.038,
+     "he"
+    ],
+    [
+     10.047,
+     10.303,
+     "rose"
+    ],
+    [
+     10.319,
+     10.574,
+     "from"
+    ],
+    [
+     10.591,
+     10.735,
+     "the"
+    ],
+    [
+     10.744,
+     10.944,
+     "dead!"
+    ],
+    [
+     11.706,
+     11.914,
+     "That"
+    ],
+    [
+     11.927,
+     12.078,
+     "is"
+    ],
+    [
+     12.088,
+     12.296,
+     "why"
+    ],
+    [
+     12.31,
+     12.46,
+     "we"
+    ],
+    [
+     12.47,
+     12.679,
+     "put"
+    ],
+    [
+     12.692,
+     13.075,
+     "crosses"
+    ],
+    [
+     13.099,
+     13.25,
+     "in"
+    ],
+    [
+     13.259,
+     13.468,
+     "our"
+    ],
+    [
+     13.481,
+     13.922,
+     "churches"
+    ],
+    [
+     13.95,
+     14.159,
+     "and"
+    ],
+    [
+     14.172,
+     14.381,
+     "our"
+    ],
+    [
+     14.394,
+     14.719,
+     "homes."
+    ],
+    [
+     15.867,
+     16.018,
+     "In"
+    ],
+    [
+     16.027,
+     16.353,
+     "Eastern"
+    ],
+    [
+     16.374,
+     16.815,
+     "churches,"
+    ],
+    [
+     16.843,
+     17.169,
+     "people"
+    ],
+    [
+     17.19,
+     17.399,
+     "bow"
+    ],
+    [
+     17.412,
+     17.563,
+     "all"
+    ],
+    [
+     17.573,
+     17.724,
+     "the"
+    ],
+    [
+     17.734,
+     17.943,
+     "way"
+    ],
+    [
+     17.956,
+     18.224,
+     "down"
+    ],
+    [
+     18.241,
+     18.392,
+     "in"
+    ],
+    [
+     18.402,
+     18.727,
+     "front"
+    ],
+    [
+     18.748,
+     18.899,
+     "of"
+    ],
+    [
+     18.909,
+     19.06,
+     "the"
+    ],
+    [
+     19.069,
+     19.337,
+     "cross,"
+    ],
+    [
+     19.354,
+     19.563,
+     "and"
+    ],
+    [
+     19.576,
+     19.786,
+     "kiss"
+    ],
+    [
+     19.799,
+     19.95,
+     "it."
+    ]
+   ],
+   "dur": 20.097
   },
   "goodbye": {
-   "text": "Great remembering! When you see a cross, remember how much Jesus loves you. Thank you, Jesus, for giving your life for us! See you next time.",
-   "key": "qwen:storyteller|0.9|Great remembering! When you see a cross, remember how much Jesus loves you. Thank you, Jesus, for giving your life for us! See you next time.",
+   "text": "Great remembering! When you see a cross, remember how much Jesus loves you. Thank you, Jesus! See you next time.",
+   "key": "qwen:storyteller|0.9|Great remembering! When you see a cross, remember how much Jesus loves you. Thank you, Jesus! See you next time.",
    "words": [
     [
      0.478,
@@ -4065,72 +3102,42 @@
      "you."
     ],
     [
-     6.517,
-     6.784,
+     6.367,
+     6.651,
      "Thank"
     ],
     [
-     6.801,
-     6.953,
+     6.669,
+     6.829,
      "you,"
     ],
     [
-     6.962,
-     7.346,
-     "Jesus,"
+     6.839,
+     7.246,
+     "Jesus!"
     ],
     [
-     7.37,
-     7.58,
-     "for"
-    ],
-    [
-     7.593,
-     7.919,
-     "giving"
-    ],
-    [
-     7.939,
-     8.149,
-     "your"
-    ],
-    [
-     8.162,
-     8.429,
-     "life"
-    ],
-    [
-     8.447,
-     8.656,
-     "for"
-    ],
-    [
-     8.669,
-     8.82,
-     "us!"
-    ],
-    [
-     10.226,
-     10.361,
+     8.271,
+     8.405,
      "See"
     ],
     [
-     10.37,
-     10.504,
+     8.414,
+     8.549,
      "you"
     ],
     [
-     10.513,
-     10.803,
+     8.557,
+     8.847,
      "next"
     ],
     [
-     10.822,
-     11.06,
+     8.866,
+     9.104,
      "time."
     ]
    ],
-   "dur": 11.243
+   "dur": 9.288
   }
  }
 }
