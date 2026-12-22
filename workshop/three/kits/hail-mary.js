@@ -83,7 +83,7 @@
   // ───────── heaven, closer to Mary: the garden of the saints with its rose hedge (heaven-home.js) ─────────
   SETS["hail-heaven"] = function (THREE, scene, opts) {
     const base = SETS["heaven-saints"](THREE, scene, opts), up = (x, y, z) => ({ pos: [x, y, z], face: -x * 0.09 });
-    return { ...base, marks: { ...base.marks, "saint-l2": up(-2.05, 0.55, -1.1), "saint-r2": up(2.15, 0.55, -1.1), "saint-l3": up(-1.42, 1.2, -2.5), "saint-r3": up(1.6, 1.2, -2.5) },
+    return { ...base, marks: { ...base.marks, "saint-l2": up(-2.05, 0.55, -1.1), "saint-r2": up(2.15, 0.55, -1.1), "saint-l3": up(-3.95, 1.2, -2.5), "saint-r3": up(4.05, 1.2, -2.5) },
       shots: { ...base.shots, mary: { pos: [0.35, 1.75, 2.3], look: [0.08, 1.3, -1.1] }, all: { pos: [0.1, 2.2, 5.2], look: [0.02, 1.4, -1.5] } } };
   };
 
