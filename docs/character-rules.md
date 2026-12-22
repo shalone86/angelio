@@ -233,7 +233,9 @@ already want (never used until he uploads one there):
 
 For catholiccourses.org (his picks, Dec 21, 2026: "double detail", and "AI can make anything as long as it looks
 good"). `tall-host`, `tall-priest`, `tall-woman`, `tall-groom` (the host in a dinner jacket: "he should be wearing
-a tux", Dec 22): 43 blocks high, **his head with every block doubled** (his eye
+a tux", Dec 22), `tall-priest-mass` (alb and chasuble) and `tall-priest-east` (Byzantine: sticharion, epitrachelion,
+gold phelonion; "the eastern priest should be wearing the ruthenian/byzantine style vestments. The western priest
+should be wearing vestments as well", Dec 22; after his own small `priest-mass-orans` and `east-priest-phelonion`): 43 blocks high, **his head with every block doubled** (his eye
 shine kept), a finer code-made body, every pose code-made. Each is two files, `-idle` and `-poses` (16 frames, his
 frame order plus a four-frame walk, pray standing, bless), made by `node tools/tall-cast.mjs` and on his checklist
 (group "Grown-up lessons: the tall people"; his upload with that slug wins). **Every lesson's people have their own

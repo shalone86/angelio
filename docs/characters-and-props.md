@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (680)
+## Characters (684)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -565,7 +565,11 @@ lesson wants it and uses a stand-in until it's made.
 - `tall-groom-poses`: The bridegroom: his poses (voxel variation; Grown-up lessons (catholiccourses.org))
 - `tall-host-idle`: The host (standing) (voxel variation; Grown-up lessons (catholiccourses.org), Lesson: Confession (grown-ups-3d), Lesson: Marriage (grown-ups-3d))
 - `tall-host-poses`: The host: his poses (voxel variation; Grown-up lessons (catholiccourses.org))
-- `tall-priest-idle`: The priest in cassock and stole (standing) (voxel variation; Grown-up lessons (catholiccourses.org), Lesson: Confession (grown-ups-3d), Lesson: Marriage (grown-ups-3d))
+- `tall-priest-east-idle`: The Eastern priest in Byzantine vestments: sticharion, epitrachelion, phelonion (standing) (voxel variation; Grown-up lessons (catholiccourses.org), Lesson: Marriage (grown-ups-3d))
+- `tall-priest-east-poses`: The Eastern priest: his poses (voxel variation; Grown-up lessons (catholiccourses.org))
+- `tall-priest-idle`: The priest in cassock and stole (standing) (voxel variation; Grown-up lessons (catholiccourses.org), Lesson: Confession (grown-ups-3d))
+- `tall-priest-mass-idle`: The priest vested for Mass: alb and chasuble (standing) (voxel variation; Grown-up lessons (catholiccourses.org), Lesson: Marriage (grown-ups-3d))
+- `tall-priest-mass-poses`: The vested priest: his poses (voxel variation; Grown-up lessons (catholiccourses.org))
 - `tall-priest-poses`: The priest: his poses (voxel variation; Grown-up lessons (catholiccourses.org))
 - `tall-woman-idle`: The woman (standing) (voxel variation; Grown-up lessons (catholiccourses.org), Lesson: Confession (grown-ups-3d), Lesson: Marriage (grown-ups-3d))
 - `tall-woman-poses`: The woman: her poses (voxel variation; Grown-up lessons (catholiccourses.org))

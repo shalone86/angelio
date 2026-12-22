@@ -987,6 +987,10 @@ export const CHECKLISTS = [
       { slug: "tall-woman-poses", label: "The woman: her poses", size: [18, 43], download: "variation:tall-woman-poses" },
       { slug: "tall-groom-idle", label: "The bridegroom in a dinner jacket (standing)", size: [18, 43], download: "variation:tall-groom-idle" },
       { slug: "tall-groom-poses", label: "The bridegroom: his poses", size: [18, 43], download: "variation:tall-groom-poses" },
+      { slug: "tall-priest-mass-idle", label: "The priest vested for Mass: alb and chasuble (standing)", size: [18, 43], download: "variation:tall-priest-mass-idle" },
+      { slug: "tall-priest-mass-poses", label: "The vested priest: his poses", size: [18, 43], download: "variation:tall-priest-mass-poses" },
+      { slug: "tall-priest-east-idle", label: "The Eastern priest in Byzantine vestments: sticharion, epitrachelion, phelonion (standing)", size: [18, 43], download: "variation:tall-priest-east-idle" },
+      { slug: "tall-priest-east-poses", label: "The Eastern priest: his poses", size: [18, 43], download: "variation:tall-priest-east-poses" },
     ],
   },
   {

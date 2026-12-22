@@ -56,8 +56,7 @@ stage:
   touch: [[groom, bride]]      # they walk arm in arm
   cast:
     # each person's own skin and hair (his note, Dec 22, 2026: "various skin tones of all nationalities and hair colors")
-    priest: { body: man, figure: tall-priest-idle, size: 0.9302, mark: wed-priest, look: { skin: "#5e3a20", hair: "#6c6c72", eyes: "#120b07" },
-              recolor: { "#5b2a86": "#e9dfc8" } }                                          # a white stole for a wedding
+    priest: { body: man, figure: tall-priest-mass-idle, size: 0.9302, mark: wed-priest, look: { skin: "#5e3a20", hair: "#6c6c72", eyes: "#120b07" } }   # vested: alb and chasuble (his note, Dec 22)
     groom: { body: man, figure: tall-groom-idle, size: 0.9302, mark: g0, look: { skin: "#80502c", hair: "#14100e", eyes: "#120b07" } }   # in a dinner jacket (his note, Dec 22)
     bride: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: b0, look: { skin: "#b9824f", hair: "#1a120e" },
              recolor: { "#8a3a48": "#f3eee4", "#803643": "#e7e1d5", "#71303b": "#d6cfc2", "#662b36": "#cbc4b6", "#612932": "#bfb8aa" } }   # in white
@@ -72,9 +71,11 @@ stage:
         faces: { pos: [-1.9, 1.5, -1.6], look: [0, 1.0, -0.5] }         # closer on the two crowned faces
         words: { pos: [-2.3, 1.65, -1.9], look: [-0.3, 0.95, 0.1] }     # for the quotation: the two on the left half, clear of the card
         side: { pos: [-2.9, 2.5, -2.4], look: [0.4, 0.8, -1.0] }        # everyone, from beside the icon screen: the priest, the tetrapod, the two, the crowns
+        priest: { pos: [-2.2, 1.5, -1.0], look: [0.15, 1.02, -2.2] }    # the priest in his vestments before the royal doors, from beside the couple
+      marks:
+        wed-priest: { pos: [0, 0, -2.25], face: -0.45 }                 # turned a little to the lamp: his vestments catch the light
       cast:
-        priest-e: { body: man, figure: tall-priest-idle, size: 0.9302, mark: wed-priest, look: { skin: "#c99263", hair: "#4a4a50" },
-                    recolor: { "#5b2a86": "#b8923a" } }                                   # a gold stole (epitrachelion)
+        priest-e: { body: man, figure: tall-priest-east-idle, size: 0.9302, mark: wed-priest, look: { skin: "#c99263", hair: "#2b2b30" } }   # Byzantine vestments: sticharion, epitrachelion, phelonion (his note, Dec 22)
         groom-e: { body: man, figure: tall-groom-idle, size: 0.9302, mark: groom, look: { skin: "#f0c69a", hair: "#8a4a22" } }
         bride-e: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: bride, look: { skin: "#d9a877", hair: "#1c1410" },
                    recolor: { "#8a3a48": "#f3eee4", "#803643": "#e7e1d5", "#71303b": "#d6cfc2", "#662b36": "#cbc4b6", "#612932": "#bfb8aa" } }
@@ -186,7 +187,8 @@ sections:
       catechism describes it.
     cues:
       - { at: 0, go: east, camera: side }
-      - { at: There, camera: crowns-close }
+      - { at: There, camera: priest }                      # the minister: the priest, vested
+      - { at: and then crowns, camera: crowns-close }
 
   - id: quote-east
     say: 'The priest completes the rite by crowning the groom and bride, blessing them thrice, and proclaiming: "Lord our God, crown them with glory and honour."'
@@ -203,6 +205,8 @@ sections:
       together, let no one separate."
     cues:
       - { at: 0, camera: faces, ease: 7 }
+      - { at: And the priest, camera: priest, priest-e: bless }
+      - { at: end, priest-e: stand }
 
   - id: crowning
     say: What do the Eastern Churches call this sacrament? The Crowning, the Sealing, or the Binding?

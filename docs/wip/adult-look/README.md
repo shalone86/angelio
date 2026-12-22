@@ -25,6 +25,9 @@ jacket (`tall-groom`); **"various skin tones of all nationalities and hair color
 `look: { skin, hair }`, the host stays as he is); **no music** in grown-up lessons (this replaces "Amazing Grace,
 quiet"); the quiz list fits the picture on a phone. The painter's name sounded fine. Confession changed the same
 way after his approval (no music, its people varied): say so when he next looks.
+**His next notes the same day, done:** the priests are vested (`tall-priest-mass`: alb and chasuble;
+`tall-priest-east`: sticharion, epitrachelion, gold phelonion, with a shot of his own in the Eastern church), and
+the groom's pocket square stays on its side when he walks.
 **Next step (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script approved,
 voice made** (section 10); now his approval of the lesson (the click-along artifact, and the MP4). B, the player's buttons in the missal look: **done**, section 8. C, onto
 catholiccourses.org: **his choice: revamp the site first** (section 11); next there is a short plan for the revamp

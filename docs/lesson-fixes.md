@@ -118,3 +118,8 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   - "The quiz graphic is longer than the video height": the "Let's remember" list now shrinks to fit any picture, and
     the finished list takes the whole width. Photograph a lesson's quiz at phone size too (`lesson-stills.cjs … phone`).
   - White or light grey hair on the priest reads as a hat from behind: a darker grey.
+  - "The eastern priest should be wearing the ruthenian/byzantine style vestments. The western priest should be wearing
+    vestments as well": `tall-priest-east` and `tall-priest-mass`. A priest at a liturgy is vested (cassock and stole is
+    for confession), and gets a shot where his vestments show, lit, when the words are about him.
+  - "When tux man is walking, his pocket square switches sides": two walk frames are mirror pictures of the other two;
+    what is on one side only (a pocket square) is put back on its side. Look at all four walk frames of a new outfit.

@@ -23,7 +23,8 @@ const AS_MARKERS = { 'child-poses': { '#dddddd': '#ffcc99', '#111111': '#ffcccc'
 // drawn), and the engine is always told the eyes and hair the model ends up with: it finds the head and the beard by
 // them (his note, Dec 22, 2026: a look that named another hair color left the groom's beard behind on his shirt).
 const TALL_LOOK = { skin: '#e2b085', hair: '#2e1c10', eyes: '#2a1a10' };
-export const TALL = { 'tall-host': TALL_LOOK, 'tall-groom': TALL_LOOK, 'tall-priest': { ...TALL_LOOK, hair: '#77777c' }, 'tall-woman': { ...TALL_LOOK, skin: '#f0c69a', hair: '#4a2a16' } };
+const TALL_GREY = { ...TALL_LOOK, hair: '#77777c' };
+export const TALL = { 'tall-host': TALL_LOOK, 'tall-groom': TALL_LOOK, 'tall-priest-east': TALL_LOOK, 'tall-priest': TALL_GREY, 'tall-priest-mass': TALL_GREY, 'tall-woman': { ...TALL_LOOK, skin: '#f0c69a', hair: '#4a2a16' } };
 const shade = (hex, k) => '#' + [1, 3, 5].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(String(hex).slice(i, i + 2), 16) * k))).toString(16).padStart(2, '0')).join('');
 
 export function figureCells(slug, look, dirs = VOX_DIRS) {

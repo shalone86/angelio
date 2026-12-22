@@ -38,8 +38,9 @@ Lessons without it keep the kids cards and the kids controls.
 **Grown-up light and a lesson's own staging** (Dec 2026): beside any room's `set:` (the stage or an away place),
 `caravaggio: { from, at, power, angle, keep, bounce }` turns the room's lights down and adds one warm spotlight with
 soft shadows; `marks:` and `shots:` there add the lesson's own places and camera shots to the set's (the lesson's win).
-The tall people are cast like anyone: `figure: tall-host-idle` (`tall-priest-`, `tall-woman-`, `tall-groom-`: a dinner
-jacket), `size: 0.9302`. They are drawn in real colors, all alike: give each person their own with
+The tall people are cast like anyone: `figure: tall-host-idle` (`tall-priest-`: cassock and stole, for confession;
+`tall-priest-mass-`: alb and chasuble; `tall-priest-east-`: Byzantine vestments; `tall-woman-`; `tall-groom-`: a dinner
+jacket), `size: 0.9302`. A priest at a liturgy is vested. They are drawn in real colors, all alike: give each person their own with
 `look: { skin: "#80502c", hair: "#14100e", eyes: "#120b07" }` (what you leave out stays as drawn; skins we use, fair to
 deep: `#f0c69a` `#e2b085` `#d9a877` `#c99263` `#b9824f` `#a8703f` `#80502c` `#5e3a20`; hair: `#14100e` black, `#2e1c10`,
 `#4a2a16`, `#8a4a22` auburn, `#b98b45` blond, `#6c6c72` grey). A mix in every lesson, and no music. A big painting:

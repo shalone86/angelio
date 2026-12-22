@@ -65,8 +65,15 @@
     woman: { head: "woman", hair: "#4a2a16", skin: "#f0c69a", outfit: "dress", main: "#8a3a48", shoe: "#3a2018" },
     // a bridegroom, or any man dressed up (his note on the Marriage lesson, Dec 22, 2026: "he should be wearing a tux")
     groom: { head: "man-beard", hair: C.hair, skin: C.skin, outfit: "tux", main: "#1b1b23", legs: "#15151b", shoe: "#0c0c10" },
+    // the priests vested (his note on the Marriage lesson, Dec 22, 2026: "the eastern priest should be wearing the
+    // ruthenian/byzantine style vestments. The western priest should be wearing vestments as well"), after his own
+    // small priests (priest-mass-orans: a chasuble with a gold column; east-priest-phelonion: a gold phelonion).
+    // Latin: an alb and a chasuble, ivory with gold orphreys (`recolor:` the chasuble for the day's color).
+    "priest-mass": { head: "man", hair: "#77777c", skin: C.skin, outfit: "chasuble", main: "#f1ede4", vest: "#e6d5a0", trim: "#b98a2e", shoe: "#101014" },
+    // Byzantine: a white sticharion, the epitrachelion down the front, gold cuffs, and a gold phelonion: short in front, long behind.
+    "priest-east": { head: "man-beard", hair: C.hair, skin: C.skin, outfit: "phelonion", main: "#f1ede4", vest: "#d2a53c", trim: "#8f2a2a", stole: "#e3c66a", shoe: "#101014" },
   };
-  const GOLD = "#c79a3e";
+  const GOLD = "#c79a3e", SQUARE = "#f2eee5";          // SQUARE: the pocket square, its own white so it can be found
 
   // ───────── The host's poses (style 2: his pick, Dec 21, 2026) ─────────
   // The double-detail body as a little rig, measured in blocks (43 = 1.2 high). The pelvis and all above it can go down
@@ -127,11 +134,21 @@
     tux: { sx: 7, sleeveK: 1.22, shoe: [4, -2, 3], sole: true, cuff: "#f1ede4" },       // cuff: a white shirt cuff at the wrist
     cassock: { sx: 7, sleeveK: 1.25, shoe: [4, -2, 3], skirt: 99 },
     dress: { sx: 6, sleeveK: 0.93, sleeve: 5.5, shoe: [2, -1, 2], skirt: 9.5, thin: true },
+    // a vestment over a long robe. vest: the row its front and its back hang down to, and how far down the sides it
+    // covers the body; cape: how far down the arm it lies (to the elbow)
+    chasuble: { sx: 7, sleeveK: 0.92, shoe: [4, -2, 3], skirt: 99, cape: 7.5, vest: { front: 9, back: 7, side: 26 } },
+    phelonion: { sx: 7, sleeveK: 0.92, shoe: [4, -2, 3], skirt: 99, cape: 7.5, cuff: "#d2a53c", vest: { front: 23, back: 6, side: 25 } },
   };
   const LEG2 = { x: [1, 2, 2], y: [2, 1, 2], z: [2, 2, 1] }, FOOT2 = { x: [1, 2, 2], y: [2, 1, 2], z: [2, 2, 1] };
   function hostPose(who, name) {
     const P = HOST_POSES[name]; if (!P) throw new Error("no pose " + name);
-    if (P.mirror) { const b = hostPose(who, P.mirror); b.body = b.body.map(([x, y, z, c]) => [-1 - x, y, z, c]); b.cells = [...b.body, ...b.head.cells]; return b; }
+    if (P.mirror) {
+      const b = hostPose(who, P.mirror); b.body = b.body.map(([x, y, z, c]) => [-1 - x, y, z, c]);
+      // what is on one side only stays on its side (his note, Dec 22, 2026: "when tux man is walking, his pocket square switches sides")
+      const sq = b.body.filter((v) => v[3] === SQUARE);
+      if (sq.length) { const at = new Map(b.body.map((v) => [v[0] + "," + v[1] + "," + v[2], v])); for (const v of sq) { const o = at.get(-1 - v[0] + "," + v[1] + "," + v[2]); v[3] = o ? o[3] : who.main; if (o) o[3] = SQUARE; } }
+      b.cells = [...b.body, ...b.head.cells]; return b;
+    }
     const O = OUTFITS[who.outfit], M = model(), up = P.up || 0, m = who.main, sleeve = mul(m, O.sleeveK), shine = [], HY = 35 + up;
     const sole = O.sole ? mul(who.shoe, 0.6) : who.shoe, robe = O.skirt != null, dress = who.outfit === "dress";
     const outOf = (L) => (dress ? 0 : L?.out || 0), hips = Math.max(outOf(P.legs?.r), outOf(P.legs?.l));
@@ -151,9 +168,9 @@
         for (const x of [-hw - 1, hw]) M.set(x, y + up, 1, SATIN);
       }
       M.box(-2, 1, 33 + up, 33 + up, 1, 1, BOW);
-      for (const x of [3, 4]) M.set(x, 30 + up, 1, SHIRT);
+      for (const x of [3, 4]) M.set(x, 30 + up, 1, SQUARE);
       for (const x of [-1, 0]) M.set(x, 26 + up, 1, SATIN);                                        // the button
-    } else if (who.outfit === "cassock") {
+    } else if (who.outfit === "cassock" || O.vest) {
       M.box(-6, 5, 27 + up, 34 + up, -2, 1, m); M.box(-5, 4, 21 + up, 26 + up, -2, 1, m); M.box(-5 - hips, 4 + hips, 17 + up, 20 + up, -2, 1, m);
       for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, 34 + up, z);
     } else {
@@ -210,12 +227,46 @@
         M.box(x, x, 34 + up, 34 + up, -2, 1, who.stole);
       }
     }
+    if (O.vest) {
+      // A vestment over the robe: over the shoulders and down the sides, a panel in front and one behind, each a block
+      // proud of the cloth wherever the pose puts it (so it swings with a stride). Kneeling or sitting it ends at the hips.
+      const V = who.vest, TR = who.trim, top = 34 + up, low = up < -2 || P.lap, fz = new Map(), bz = new Map();
+      for (const [x, y, z] of M.cells()) if (x >= -6 && x <= 5) { if (!(fz.get(y) >= z)) fz.set(y, z); if (!(bz.get(y) <= z)) bz.set(y, z); }
+      const front = (x, y) => { for (let z = 14; z >= -14; z--) if (M.get(x, y, z)?.[3] === m) return z; return null; };
+      if (who.outfit === "phelonion" && !low) {
+        // the epitrachelion: one wide band down the middle of the front, little crosses on it, a fringe at the foot
+        for (let y = O.vest.front + up; y >= 4; y--) for (let x = -2; x <= 1; x++) {
+          const z = front(x, y); if (z == null) continue;
+          const r = y % 6, mid = x === -1 || x === 0;
+          M.set(x, y, z, y <= 5 ? TR : (r === 3 || (mid && (r === 2 || r === 4))) ? TR : who.stole);
+        }
+      }
+      M.box(-6, 5, O.vest.side + up, top, -2, 1, V);
+      for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, top, z);
+      const panel = (s, bottom, deco) => {
+        const y0 = Math.max(low ? 19 + up : bottom + up, 0);
+        for (let y = top; y >= y0; y--) {
+          const k = y - y0, hw = Math.min(6, 4 + k, 5 + top - y);                                   // rounded at the foot, and at the shoulders
+          const z = s > 0 ? Math.max(2, (fz.get(y) ?? 1) + 1) : Math.min(-3, (bz.get(y) ?? -2) - 1);
+          for (let x = -hw; x <= hw - 1; x++) M.set(x, y, z, deco(Math.abs(x + 0.5), y - up, k, hw) ? TR : V);
+        }
+      };
+      if (who.outfit === "chasuble") {
+        // the orphrey: a gold column with a Y to the shoulders, front and back; a gold hem
+        const orphrey = (a, yr, k) => a < 1 || k === 0 || (yr >= 29 && yr <= 33 && (a - 0.5 === yr - 28 || a - 0.5 === yr - 29));
+        panel(1, O.vest.front, orphrey); panel(-1, O.vest.back, orphrey);
+      } else {
+        // the phelonion: short in front (a trimmed edge), long behind with a cross on the back and a trimmed hem
+        panel(1, O.vest.front, (a, yr, k, hw) => k === 0 || (k === 1 && a > hw - 1));
+        panel(-1, O.vest.back, (a, yr, k) => k <= 1 || (a < 1 && yr >= 21 && yr <= 31) || (a < 3 && yr >= 27 && yr <= 28));
+      }
+    }
     for (const s of [-1, 1]) side(s, (T) => {                                                       // an arm
       const A = P.arms?.[s < 0 ? "r" : "l"] || {}, S = [O.sx, 33.5 + up, -0.5], rel = ([dx, dy, dz]) => [S[0] + dx, S[1] + dy, S[2] + dz];
       const pts = [rel(A.from || [0, 0, 0]), ...(A.pts || [[0, -7, 0], [0, -14, 0]]).map(rel)];
       let len = 0; for (let i = 0; i + 1 < pts.length; i++) len += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1], pts[i + 1][2] - pts[i][2]);
       const cut = O.sleeve ?? len - (A.hand === "none" ? 0 : 2.5);                                    // where the sleeve ends
-      limb(T, pts, ARM, (d) => (d > cut ? who.skin : d > cut - 1 && (O.sleeve || A.cuff !== false) ? O.cuff || mul(sleeve, 0.8) : sleeve));
+      limb(T, pts, ARM, (d) => (d > cut ? who.skin : O.cape != null && d <= O.cape ? who.vest : d > cut - 1 && (O.sleeve || A.cuff !== false) ? O.cuff || mul(sleeve, 0.8) : sleeve));
       if (!A.from) for (let z = -2; z <= 0; z++) T.del(O.sx, 33 + up, z);                           // the rounded shoulder
       if (A.hand === "open") { const b = pts[pts.length - 1]; T.box(Math.round(b[0] - 1), Math.round(b[0]), Math.round(b[1]), Math.round(b[1]) + 1, Math.round(b[2] - 1), Math.round(b[2]), who.skin); }   // fingers: the hand two blocks taller
       if (A.hand === "point") {                                                                     // the first finger, straight on from the top of the fist
