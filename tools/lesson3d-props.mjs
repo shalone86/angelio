@@ -35,6 +35,8 @@ export const LESSON3D_PROPS = {
   "stone-tables": { slug: "lesson-stone-tables", file: "how-we-live.js" },
   "garden-well": { slug: "lesson-garden-well", file: "how-we-live.js" },
   "riding-donkey": { slug: "lesson-riding-donkey", file: "how-we-live.js" },
+  "toy-truck": { slug: "lesson-toy-truck", file: "how-we-live.js" },
+  "soup-bowl": { slug: "lesson-soup-bowl", file: "how-we-live.js" },
   "water-jar": { slug: "lesson-water-jar", file: "how-we-live.js" },
   "temple-lamp": { slug: "lesson-temple-lamp", file: "how-we-live.js" },
   "olive-tree": { slug: "lesson-olive-tree", file: "how-we-live.js" },

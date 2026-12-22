@@ -1,0 +1,287 @@
+# "How We Live" lesson 4, a 3D click-along (Dec 2026). It cuts away to Easter morning, a Latin and a Byzantine church,
+# and a sick day at home. The old video "When and Why Should We Stay Home from Mass?" stays up in Classic Videos.
+# Home base is a monastery garden and the host is a monk (his picks, Dec 21, 2026). No intro or outro. Computer voice.
+title: "Why We Go to Mass on Sunday"
+slug: why-we-go-to-mass-on-sunday
+status: draft
+course: live-3d
+number: 4
+excerpt: >-
+  Jesus rose from the dead on a Sunday, so every Sunday is his day. Why we go to Mass or the Divine Liturgy together, and what to do when you are sick. For kids.
+watch_id: why-we-go-to-mass-on-sunday
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, advent, life-of-jesus, risen, pentecost, the-church, how-we-live]
+kicker: How We Live · Lesson 4
+voice:
+  speaker: "qwen:live"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#14503a", "#3f9a5e", "#ffe2a0"]
+  lead: "Why We Go to"
+  title: "Mass on Sunday"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: priest-mass-orans, size: 1.4, pos: [0, 0, 0], look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#3f7a48" } }
+    - { figure: child-idle, size: 1.0, pos: [-1.25, 0, 0.3], face: 0.2, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
+    - { figure: child-girl-idle, size: 1.0, pos: [1.25, 0, 0.3], face: -0.2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#e88aa8", shoes: "#3a2a20" } }
+stage:
+  set: cloister-class
+  cast:
+    monk: { body: man, figure: monk-brown-idle, mark: host, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    # the class is a mix of children (his note, Dec 21)
+    kid: { body: child, figure: child-idle, mark: kid, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#d8a850", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#5a8ad0", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#4f9a48", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Sunday" }
+  away:
+    garden:
+      set: easter-garden
+      cast:
+        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: gardener, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-m: { body: woman, figure: mary-magdalene-idle, mark: mary-turn, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+    mass:
+      set: one-faith-latin
+      season: green
+      cast:
+        pr: { body: man-beard, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#3f7a48" } }
+        m1: { body: man-beard, figure: man-beard-idle, mark: pew1-b, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m2: { body: child, figure: child-idle, mark: pew1-c, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
+        m3: { body: child-girl, figure: child-girl-idle, mark: pew1-d, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#f0b632", shoes: "#3a2a20" } }
+        m4: { body: woman, figure: woman-idle, mark: pew1-e, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m5: { body: woman, figure: woman-idle, mark: pew2-b, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m6: { body: child-girl, figure: child-girl-idle, mark: pew2-c, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a48", shoes: "#3a2a20" } }
+        m7: { body: grandfather, figure: grandfather-idle, mark: pew2-d, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m8: { body: man-beard, figure: man-beard-idle, mark: pew2-e, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    east:
+      set: one-faith-east
+      cast:
+        pe: { body: man-beard, figure: east-priest-cense, mark: priest-cense, bob: true, recolor: { "#3399cc": "#f4f1e8", "#ffff33": "#d4a436", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        e1: { body: woman, figure: woman-idle, mark: row1-a, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e2: { body: child, figure: child-idle, mark: row1-b, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+        e3: { body: man-beard, figure: man-beard-idle, mark: row1-c, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#8a5a2a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e4: { body: child-girl, figure: child-girl-idle, mark: row1-d, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e88aa8", shoes: "#3a2a20" } }
+        e5: { body: grandmother, figure: grandmother-idle, mark: row2-a, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        e6: { body: man-beard, figure: man-beard-idle, mark: row2-b, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e7: { body: woman, figure: woman-idle, mark: row2-c, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#c0702a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e8: { body: child, figure: child-idle, mark: row2-d, recolor: { "#3399cc": skin }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", shirt: "#5a8ad0", shoes: "#3a2a20" } }
+    sick:
+      set: sick-day
+      cast:
+        ill: { body: child, figure: child-asleep, mark: bed, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#7fb0e0", shoes: "#7fb0e0" } }
+        mom-s: { body: woman, figure: woman-idle, mark: by-bed, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Jesus rose on a Sunday
+  - id: lead-1
+    say: Welcome back to our garden! Do you have a favorite day? The Church does. It's Sunday! Do you know why? Early one Sunday morning, something wonderful happened. The Catechism says
+    cues:
+      - { at: 0, camera: host, card: none, monk: wave, kid: hands-back }
+      - { at: Do you have, monk: think }
+      - { at: "It's Sunday", camera: wide, monk: point, kid: stand }
+      - { at: Early one, go: garden, camera: meet, monk: stand, mary-m: hands-back }
+
+  - id: quote-1
+    say: Jesus rose from the dead
+    quote: { cite: Catechism 2174, highlight: "rose from the dead" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      On Good Friday, Jesus died on the cross. But on Sunday, he was alive again! So every Sunday is like a little Easter.
+      That is why we call it the Lord's Day.
+    cues:
+      - { at: 0, mary-m: { pose: pray-standing } }
+      - { at: So every, go: home, camera: wide, monk: point, kid: hands-back }
+      - { at: That is why, monk: hands-back, kid: stand }
+
+  - id: why-sunday
+    say: "What happened on a Sunday? Noah built a boat, Jesus rose from the dead, or it rained candy?"
+    ask:
+      choose:
+        - { text: "Noah built a boat", say: "Noah built a boat" }
+        - { text: "Jesus rose from the dead", say: "Jesus rose from the dead" }
+        - { text: "It rained candy", say: "it rained candy" }
+      answer: 2
+      recap: { say: "What happened on a Sunday? Noah built a boat, Jesus rose from the dead, or it rained candy?", q: "What happened on a Sunday?", cues: [{ at: 0, monk: think, kid: think }, { at: Jesus rose, s1: hands-back }] }
+    cues: []
+  # 2. The Eucharist
+  - id: lead-2
+    say: He rose! So on Sunday, we go to church. Some churches call it the Mass. Eastern Catholic churches call it the Divine Liturgy. The Catechism tells us
+    cues:
+      - { at: 0, go: home, camera: wide, monk: stand, kid: stand }
+      - { at: Some churches, go: mass, camera: people }
+      - { at: Eastern Catholic, go: east, camera: liturgy }
+
+  - id: quote-2
+    say: The Sunday celebration of the Lord's Day and his Eucharist is at the heart of the Church's life.
+    quote: { cite: Catechism 2177, highlight: "at the heart" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      The Eucharist is a gift from Jesus. The bread and wine become his Body and Blood! It still looks like bread, but it is really him.
+      So when we go to church on Sunday, we go to be with Jesus.
+    cues:
+      - { at: 0, go: mass, camera: sanctuary }
+      - { at: So when we, camera: people, m5: stand, m1: { head: right }, m8: hands-back }
+
+  - id: eucharist
+    say: "Who is with us in the Eucharist? Moses, Noah, or Jesus?"
+    ask:
+      choose:
+        - { text: "Moses", say: "Moses" }
+        - { text: "Noah", say: "Noah" }
+        - { text: "Jesus", say: "Jesus" }
+      answer: 3
+      recap: { say: "Who is with us in the Eucharist? Moses, Noah, or Jesus?", q: "Who is with us in the Eucharist?", cues: [{ at: 0, monk: hands-back, kid: hands-back }, { at: Jesus, s2: hands-back }] }
+    cues: []
+  # 3. Together
+  - id: lead-3
+    say: Jesus! And we don't go alone. We go together, like one big family. Long ago, a letter in the Bible told Christians
+    cues:
+      - { at: 0, go: home, camera: wide, monk: point, kid: stand }
+      - { at: Long ago, camera: host, monk: stand }
+
+  - id: quote-3
+    say: not to neglect to meet together, as is the habit of some, but to encourage one another.
+    quote: { cite: Catechism 2178, highlight: "encourage one another" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      That means, don't stop coming, and help each other be strong. In church, we pray together. We sing together. We listen to
+      God's word. And when you pray, you help the person next to you, too!
+    cues:
+      - { at: 0, camera: wide, monk: hands-back, kid: { head: left } }
+      - { at: In church, go: east, camera: liturgy, monk: stand, e2: { head: right }, e6: hands-back, e3: stand }
+
+  - id: together
+    say: "What do we do together in church? pray and sing, play video games, or sleep all day?"
+    ask:
+      choose:
+        - { text: "Pray and sing", say: "pray and sing" }
+        - { text: "Play video games", say: "play video games" }
+        - { text: "Sleep all day", say: "sleep all day" }
+      answer: 1
+      recap: { say: "What do we do together in church? pray and sing, play video games, or sleep all day?", q: "What do we do together in church?", cues: [{ at: 0, monk: stand, kid: hands-back }, { at: sleep all, s1: think }] }
+    cues: []
+  # 4. When you are sick
+  - id: lead-4
+    say: Pray and sing! Going to Mass is so important that Catholics go every Sunday, and we don't skip it. But what if you are sick? The Catechism says we go
+    cues:
+      - { at: 0, go: home, camera: wide, monk: stand, kid: stand }
+      - { at: But what if, camera: host, monk: think, kid: think }
+
+  - id: quote-4
+    say: unless excused for a serious reason
+    quote: { cite: Catechism 2181, highlight: "a serious reason" }
+    cues:
+      - { at: 0, card: quote, monk: stand }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      A serious reason is a big one, like being very sick. Then you stay home and rest, so you get well, and nobody else gets
+      sick. Mom or Dad can stay home to take care of you. And you can still pray in bed. Jesus loves you, and he is with you!
+    cues:
+      - { at: 0, monk: hands-back, kid: stand }
+      - { at: Then you stay, go: sick, camera: wide, monk: stand, mom-s: { pose: hold-out }, holds: { soup: mom-s } }
+      - { at: Mom or Dad, camera: care, mom-s: { head: down } }
+
+  - id: stay-home
+    say: "When is it okay to stay home from Mass? when we want to play, when we are very sick, or when it is a sunny day?"
+    ask:
+      choose:
+        - { text: "When we want to play", say: "when we want to play" }
+        - { text: "When we are very sick", say: "when we are very sick" }
+        - { text: "When it is a sunny day", say: "when it is a sunny day" }
+      answer: 2
+      recap: { say: "When is it okay to stay home from Mass? when we want to play, when we are very sick, or when it is a sunny day?", q: "When is it okay to stay home from Mass?", cues: [{ at: 0, monk: think, kid: hands-back }, { at: when we are, s2: think }] }
+    cues: []
+  - id: teach
+    say: >-
+      When we are very sick! Now you're the teacher. What is special about Sunday? Which sentence goes on the board? Sunday is for chores. Sunday is just a day. Or, Sunday is the Lord's Day?
+    ask:
+      choose:
+        - { text: "Sunday is for chores.", say: "Sunday is for chores" }
+        - { text: "Sunday is just a day.", say: "Sunday is just a day" }
+        - { text: "Sunday is the Lord's Day.", say: "Sunday is the Lord's Day" }
+      answer: 3
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? Every Sunday is like a little Easter."
+        q: "True or false? Every Sunday is like a little Easter."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, monk: think, kid: hands-back }, { at: little Easter, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], monk: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What is special, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, monk: hands-back }
+      - { at: Sunday is just, s1: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, monk: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", monk: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, monk: stand }
+
+  - id: goodbye
+    say: Great remembering! This Sunday, tell Jesus one thing you love about him. See you next time.
+    cues:
+      - { at: 0, camera: end, monk: stand, kid: stand, s1: stand }
+      - { at: This Sunday, tell, monk: point, kid: hands-back }
+      - { at: See you, monk: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: sunday, label: "Catechism of the Catholic Church (the Lord's Day)", url: "https://www.vatican.va/archive/ENG0015/__P7O.HTM" }
+  - { id: eucharist, label: "Catechism of the Catholic Church (the presence of Christ in the Eucharist)", url: "https://www.vatican.va/archive/ENG0015/__P41.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Jesus rose on a Sunday, so every Sunday remembers Easter.
+    in: [lead-1, quote-1, explain-1, why-sunday, teach]
+    quotes:
+      - { from: sunday, cite: CCC 2174, text: "Jesus rose from the dead" }
+      - { from: cop, cite: Christ – Our Pascha 559, text: "Every Sunday is a commemoration of Pascha" }
+  - says: On Sunday we go to Mass or the Divine Liturgy, where the bread and wine become the Body and Blood of Jesus.
+    in: [lead-2, quote-2, explain-2, eucharist]
+    quotes:
+      - { from: sunday, cite: CCC 2177, text: "The Sunday celebration of the Lord's Day and his Eucharist is at the heart of the Church's life." }
+      - { from: eucharist, cite: CCC 1375, text: "It is by the conversion of the bread and wine into Christ's body and blood that Christ becomes present in this sacrament." }
+  - says: We go together and help each other.
+    in: [lead-3, quote-3, explain-3, together]
+    quotes:
+      - { from: sunday, cite: CCC 2178, text: "not to neglect to meet together, as is the habit of some, but to encourage one another." }
+    note: The letter is the Letter to the Hebrews (10:25).
+  - says: Catholics go every Sunday, unless there is a serious reason, such as being sick or caring for someone.
+    in: [lead-4, quote-4, explain-4, stay-home]
+    quotes:
+      - { from: sunday, cite: CCC 2181, text: "unless excused for a serious reason (for example, illness, the care of infants)" }
+      - { from: sunday, cite: CCC 2180, text: "the faithful are bound to participate in the Mass." }

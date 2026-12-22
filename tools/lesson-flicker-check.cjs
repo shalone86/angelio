@@ -13,7 +13,8 @@ const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
       const seen = new Set(); const walk = (sc) => { if (!sc || seen.has(sc)) return; seen.add(sc); sc.traverse((o) => o.isMesh && add(o)); };
       walk(st.scene); for (const a of Object.values(st.cast)) { let q = a.group; while (q.parent) q = q.parent; walk(q); }
       let n = 0;
-      for (const [, meshes] of tops) {
+      for (const [root, meshes] of tops) {
+        const first = out.length;
         const planes = new Map(), M = new THREE.Matrix4(), I = new THREE.Matrix4(), v = [0, 1, 2, 3].map(() => new THREE.Vector3()), C = new THREE.Color();
         const face = (pts, col, mi) => { const E = [0, 1, 2].map((k) => pts[1].getComponent(k) - pts[0].getComponent(k)); if (E.filter((x) => Math.abs(x) > 1e-3).length > 1) return;   /* a turned thing: not in line with anything */ for (let ax = 0; ax < 3; ax++) { const e = pts.map((q) => q.getComponent(ax)); if (Math.max(...e) - Math.min(...e) > 1e-4) continue; const [u, w] = [0, 1, 2].filter((k) => k !== ax), U = pts.map((q) => q.getComponent(u)), W = pts.map((q) => q.getComponent(w)), nrm = new THREE.Vector3().subVectors(pts[1], pts[0]).cross(new THREE.Vector3().subVectors(pts[2], pts[0])).getComponent(ax) > 0;
           if (ax === 1 && !nrm) return;                                                           // undersides are never seen
@@ -28,6 +29,7 @@ const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
         for (const L of planes.values()) { L.sort((a, b2) => a[0] - b2[0]); for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length && L[j][0] < L[i][1] - 0.004; j++) { const a = L[i], c = L[j]; if (a[4] === c[4] || a[5] === c[5]) continue; const du = Math.min(a[1], c[1]) - Math.max(a[0], c[0]), dw = Math.min(a[3], c[3]) - Math.max(a[2], c[2]); if (du < 0.004 || dw < 0.004) continue;
           const at = [Math.max(a[0], c[0]), Math.max(a[2], c[2])]; at.splice(a[6], 0, a[7]); const k = [a[5], c[5], "xyz"[a[6]], a[7].toFixed(2), ...at.map((x) => Math.round(x))].join(); const e = bad.get(k) || bad.set(k, { area: 0, at }).get(k); e.area += du * dw; } }
         for (const [k, e] of [...bad].sort((a, b2) => b2[1].area - a[1].area).slice(0, 25)) out.push(`  ${(e.area * 1e4).toFixed(0)} cm² at ${e.at.map((x) => x.toFixed(2)).join(", ")}  (pieces ${k.split(",").slice(0, 2).join(" and ")}, facing ${k.split(",")[2]})`);
+        if (out.length > first) out.splice(first, 0, `  in the scene with ${Object.entries(st.cast).filter(([, a]) => { let q = a.group; while (q.parent) q = q.parent; return q === root; }).map(([k]) => k).join(", ") || "nobody"}:`);
       }
       return `${n} faces looked at\n` + (out.join("\n") || "  nothing flickers");
     }));
