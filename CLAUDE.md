@@ -55,7 +55,8 @@
   What it does and doesn't, his choices, the next step: `docs/wip/adult-look/README.md`.
 - **The grown-up site** (Dec 22, 2026, `courses/`, the new catholiccourses.org; his Ghost site is live until he says switch): plain pages from a
   Worker (`courses-site`, never "catholic-courses": that is his other site), light = missal, dark = candlelight, no sign-in, no newsletter, nothing from
-  other sites. `node courses/lessons.mjs` turns each approved grown-up lesson into a page. Deploy by hand only. Notes: `courses/README.md`, `docs/wip/courses-revamp.md`.
+  other sites. `node courses/lessons.mjs` turns each approved grown-up lesson into a page. The old site's lessons are in
+  `courses/public/data/old/`, its files in the R2 bucket `courses-media` (`/content/…`). Deploy by hand only. Notes: `courses/README.md`, `docs/wip/courses-revamp.md`.
 - **Read Together** (Dec 2026, angelio.org/read-together/, parents section): fluency practice, parent + child. Words and levels: `hub/public/js/fluency-words.js`
   (hearts, rules, overrides; chunk sounds come from `apps/letters/public/js/phonics.js`), rules: `fluency-content.js` (every passage word must be decodable at its
   level or a heart word; `npm test` checks), state `readtogether:v1`. Master content: Studio → Read Together (`content/reading/fluency.json`); `hub/public/data/fluency.json` is the fallback.

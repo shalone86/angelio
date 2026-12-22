@@ -5,8 +5,9 @@ Steps 1 to 3 of "Order of work" are made, in `courses/` (its README says what it
 new lessons as real pages, and **the whole old site brought over** (114 lessons, 53 long reads, 24 courses, 112
 quizzes, the plain pages) at its old addresses in the new look. It is on a **test address** (his go-ahead):
 https://courses-site.ariyandhamma.workers.dev. catholiccourses.org itself is untouched, still Ghost.
-**Next step:** his look at the old lessons in the new look; then the old files' move (3.5 GB, his go-ahead), a
-Studio page, and the domain switch.
+His look at the old lessons: **"Good, go on."** The old files are copied into the site's own storage (his go-ahead),
+and The Seven Sacraments has its own thumbnail (his wish).
+**Next step:** a Studio page (his pick: "A Studio page"), then the domain switch (his go-ahead).
 
 ## His choices (Dec 22, 2026)
 
@@ -69,8 +70,8 @@ old addresses answer on the new site (5 are sent on: `/home-v2/`, `/home-v3/`, `
   page says where it comes from.
 - **Quizzes** check themselves, one question at a time, with the old "why" under each; choices come in mixed order
   (as written, the first choice was the right one in 272 of 361).
-- **Still on other servers:** the old pictures, sound and video (`/content/…` is sent on to the old server); ten
-  sound files and two pictures that live only on sdcason.com are links for now.
+- **Still on another server:** ten sound files and two pictures that live only on sdcason.com are links for now.
+  (The old site's own pictures, sound and video are in this site's storage since step 3b.)
 - **Old blog posts** still speak of members and an "Aquinas Chatbot": his wording, not changed.
 - **Already broken on the old site, left so:** links to `/lesson/downloads/` and `/lesson/what-is-maundy-holy-thursday/`.
 - 4 lessons and 1 long read are in no course's list; their addresses work.
@@ -125,9 +126,11 @@ Like Angelio's hub: **plain pages on a Cloudflare Worker, no Ghost.**
 2. ~~**Real lessons:** Confession and Marriage as real pages, on a test address.~~ Done Dec 22: played there in a
    phone-sized browser, from one tap, nothing loaded from another site.
 3. ~~**Bring the old lessons over.**~~ Done Dec 22 (first pass, for his look): 114 in, 114 out; every old address answers.
-3b. **Move the old files** (107 video and sound files, 3.5 GB; 170 pictures; the ten sound files on sdcason.com) to
-   R2, and serve `/content/…` from there. His go-ahead first. Must be done before the domain moves: until then
-   `/content/…` is sent on to the old server, which would be this site itself after the switch.
+3b. ~~**Move the old files.**~~ Done Dec 22 (his go-ahead: "Yes, copy them"): 322 files, 4.00 GB, in the R2 bucket
+   `courses-media`; the Worker serves `/content/…` from it with seeking; every file checked on the test address
+   (right size), a video played and scrubbed. Ghost keeps its copies. Not moved: the ten sound files and two
+   pictures on sdcason.com (links for now).
+3c. ~~**Course thumbnails.**~~ Done Dec 22 for The Seven Sacraments (`docs/wip/adult-look/README.md` section 12).
 4. **A Studio page** for the site's words and lessons (the Studio comes first: he edits without code).
 5. **Switch the domain** to the new site; Ghost stays up at another address until he is sure.
 6. **Then** the next grown-up lessons, the kids videos, About, Files and Donate.

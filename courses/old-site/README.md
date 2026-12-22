@@ -2,6 +2,8 @@
 
 1. `node courses/old-site/fetch.mjs <folder>` downloads the old site's 216 public pages (not kept in git).
 2. `node courses/old-site/import.cjs <folder>` reads them (as text only: their scripts never run).
+3. `node courses/old-site/move-files.mjs` copies every `/content/…` file the pages use into the R2 bucket
+   `courses-media` (done Dec 22: 322 files, 4.00 GB; `moved.txt` lists them; `--check` only counts). Nothing is deleted.
 
 | | |
 |---|---|

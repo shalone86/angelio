@@ -324,6 +324,12 @@ lesson at that second, its title large in the lower left or right (the studio's 
 
 ![The two thumbnails: Confession and Marriage](thumbs/both.jpg)
 
+**A course's thumbnail** (his wish, Dec 22: "we also need course thumbnails"): one of its lessons at a chosen second,
+the course's name large, the rubric "COURSE". Kept as `thumbs/course-<course>.jpg`; the site's `site.json` names it.
+`node tryout/poster.cjs grown-ups-3d/02-marriage thumbs/course-the-seven-sacraments.jpg "poster=1&title=The%20Seven%20Sacraments&kicker=COURSE&at=110"`
+
+![The course thumbnail on the courses page, light and dark, and by itself](../courses-site/course-thumb.jpg)
+
 **Does:** a real moment of the lesson, the series rubric and the title, readable small.
 **Doesn't:** change the kids' 3D lessons (their thumbnails are the hero pictures, `thumb:`), or go anywhere by itself:
 the courses site will take them from `thumbs/`.

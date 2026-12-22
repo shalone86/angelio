@@ -43,6 +43,11 @@ test("a new course's page: its lessons, at /topic/ like the old courses", async 
     assert.ok(html.includes(`<h1>${shown(c.title)}</h1>`), `${c.slug}: its title`);
     for (const l of mine) assert.ok(html.includes(`href="/lesson/${l.slug}/"`), `${c.slug}: lists ${l.slug}`);
     assert.ok((await (await get("/")).text()).includes(`href="/topic/${c.slug}/"`), `${c.slug}: the front page leads to it`);
+    // its own thumbnail where courses are listed (his wish, Dec 22, 2026), not a lesson's
+    const list = await (await get("/courses/")).text(), at = list.indexOf(`href="/topic/${c.slug}/"`), shot = /<img src="([^"]+)"/.exec(list.slice(at))[1];
+    assert.ok(fs.existsSync(path.join(PUB, shot)), `${c.slug}: its picture ${shot} is there`);
+    if (c.image) assert.equal(shot, c.image);
+    assert.ok(!mine.some((l) => shot === `/thumbs/${l.slug}.jpg`) || !c.image, `${c.slug}: the list shows the course's own thumbnail`);
   }
 });
 

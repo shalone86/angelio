@@ -51,6 +51,9 @@ for (const dir of dirs) {
     fs.rmSync(path.join(PUB, "media", slug), { recursive: true, force: true }); fs.mkdirSync(path.join(PUB, "media", slug), { recursive: true });
     for (const [rel, f] of files) fs.copyFileSync(f, path.join(PUB, "media", rel));
     fs.copyFileSync(path.join(ROOT, "docs", "wip", "adult-look", "thumbs", `${slug}.jpg`), path.join(PUB, "thumbs", `${slug}.jpg`));
+    // its course's own thumbnail, when one was made (thumbs/course-<course>.jpg; site.json names it as the course's "image")
+    const ct = `course-${slugOf(L.kicker)}.jpg`, from = path.join(ROOT, "docs", "wip", "adult-look", "thumbs", ct);
+    if (fs.existsSync(from)) fs.copyFileSync(from, path.join(PUB, "thumbs", ct));
   }
   console.log(`${slug}: ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}, ${quotes.length} quotations, ${questions.length} questions, ${files.size} voice and picture files`);
 }

@@ -110,7 +110,7 @@ ${blocks(post.blocks, post.title)}
 /** Every course: the new ones first, then the old site's in its own order. */
 export function allCourses(site, lessons, old) {
   const fresh = site.courses.map((c) => ({ ...c, mine: lessons.filter((l) => l.courseSlug === c.slug) })).filter((c) => c.mine.length)
-    .map((c) => ({ slug: c.slug, title: c.title, image: `/thumbs/${c.mine[0].slug}.jpg`, n: c.mine.length }));
+    .map((c) => ({ slug: c.slug, title: c.title, image: c.image || `/thumbs/${c.mine[0].slug}.jpg`, n: c.mine.length }));   // its own thumbnail, else its first lesson's
   const before = old.order.map((s) => old.topics.find((t) => t.slug === s)).filter((t) => t?.items.length).map((t) => ({ slug: t.slug, title: t.title, image: t.image, n: t.items.length }));
   return [...fresh, ...before];
 }
