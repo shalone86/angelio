@@ -1,0 +1,376 @@
+# The tenth "What We Believe" lesson, a 3D click-along (Dec 21, 2026). Home base is the classroom; it cuts away to the upper
+# room (the forty days), the Mount of Olives (Jesus blesses his friends and goes up; a cloud hides him; the two angels),
+# heaven, and an Eastern church on the feast. God the Father is not drawn. No intro or outro. Computer voice. All characters are his.
+title: What Is the Ascension?
+slug: what-is-the-ascension
+status: draft
+course: believe-3d
+number: 10
+excerpt: >-
+  Forty days after Easter, Jesus blessed his friends and went up into heaven. He is getting a place ready for us, and he is still with us! For kids.
+watch_id: what-is-the-ascension
+kits: [believe, places-bible, places-world, east, latin, the-cross, ascension]
+kicker: What We Believe · Lesson 10
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#2a5aa8", "#5aa4e4", "#ffe2a0"]
+  lead: "What Is"
+  title: "The Ascension?"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.2
+  hero:
+    - { kit: ascension-cloud, scale: 0.8, pos: [0, 0.42, -0.1] }
+    - { figure: jesus-risen-orans, size: 1.15, pos: [0, 0.62, 0], face: 0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: mary-idle, size: 1, pos: [-1.25, 0, 0.1], face: 0.45, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: peter-fisherman-idle, size: 1, pos: [1.25, 0, 0.1], face: -0.45, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+stage:
+  set: classroom
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
+    s1:  { body: child, figure: child-idle, mark: class-a, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3a8a5a", shoes: "#3a2a20" } }
+    s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a6ac0", shoes: "#5a3a1e" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Going Up!" }
+    globe: { kit: globe, mark: table }
+  away:
+    room:
+      set: last-supper
+      night: false
+      cast:
+        jesus: { body: man-beard, mark: jesus, figure: jesus-risen-orans, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter: { body: man, figure: peter-fisherman-idle, mark: a3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew: { body: man, figure: andrew-fisherman-idle, mark: a2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james: { body: man-beard, figure: james-fisherman-idle, mark: a5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john: { body: man, figure: john-fisherman-idle, mark: a4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        philip: { body: man-beard, figure: joseph-idle, mark: a1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart: { body: man-beard, figure: joseph-idle, mark: a6, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew: { body: man-beard, figure: man-beard-idle, mark: a7, pose: sit, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        thomas: { body: man, figure: man-idle, mark: a8, pose: sit-long, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james-2: { body: man-beard, figure: man-beard-idle, mark: a9, pose: sit-cross, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        jude: { body: man, figure: man-idle, mark: a10, pose: sit, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        simon: { body: man-beard, figure: man-beard-idle, mark: a11, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+    olives:
+      set: mount-of-olives
+      cast:
+        jesus-h: { body: man-beard, mark: jesus, figure: jesus-risen-orans, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-h: { body: woman, figure: mary-idle, mark: r3, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        peter-h: { body: man, figure: peter-fisherman-idle, mark: l1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-h: { body: man, figure: john-fisherman-idle, mark: r1, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        andrew-h: { body: man, figure: andrew-fisherman-idle, mark: l2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james-h: { body: man-beard, figure: james-fisherman-idle, mark: r2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        philip-h: { body: man-beard, figure: joseph-idle, mark: l3, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart-h: { body: man-beard, figure: joseph-idle, mark: r6, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew-h: { body: man-beard, figure: man-beard-idle, mark: l4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        thomas-h: { body: man, figure: man-idle, mark: r4, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james-2-h: { body: man-beard, figure: man-beard-idle, mark: l5, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        jude-h: { body: man, figure: man-idle, mark: r5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        simon-h: { body: man-beard, figure: man-beard-idle, mark: l6, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        angel-1: { body: woman, figure: angel-halo-pray, mark: angel-1, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-2: { body: woman, figure: angel-halo-pray, mark: angel-2, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
+    heaven:
+      set: heaven
+      cast:
+        jesus-g: { body: man-beard, mark: center, figure: jesus-risen-orans, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        adam: { body: man, figure: adam-idle, mark: saint-l2, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
+        eve: { body: woman, figure: eve-idle, mark: saint-l3, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c68c5a" } }
+        abraham: { body: man-beard, figure: abraham-idle, mark: saint-l4, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+        david: { body: man-beard, figure: king-david-staff-idle, mark: saint-r2, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
+        joseph: { body: man-beard, figure: joseph-idle, mark: saint-r3, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        isaiah: { body: man-beard, figure: isaiah-idle, mark: saint-r4, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060" } }
+        seraph-l: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        seraph-r: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#8a5a3a" } }
+    east:
+      set: byzantine-church
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-cense, mark: priest-cense, recolor: { "#3399cc": "#f4f1e8", "#ffff33": "#d4a436", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        gma-e: { body: grandmother, figure: grandmother-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        gpa-e: { body: grandfather, figure: grandfather-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        man-e: { body: man-beard, figure: man-beard-idle, mark: row1-c, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        mom-e: { body: woman, figure: woman-idle, mark: row1-d, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        girl-e: { body: child-girl, figure: child-girl-idle, mark: row2-d, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#2a2020" } }
+        boy-e: { body: child, figure: child-idle, mark: row2-c, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+        woman-e: { body: woman, figure: woman-idle, mark: row2-a, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#a83a4a", belt: "#2a2020", shoes: "#2a2020" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The forty days
+  - id: lead-1
+    say: Have you ever had to say goodbye to someone you love? Jesus had risen from the dead, and his friends were so happy to see him! But he did not go to heaven right away. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave, kid: hands-back }
+      - { at: Jesus had risen, dad: hands-back }
+      - { at: But he did, dad: think }
+      - { at: An Eastern, dad: point }
+
+  - id: quote-1
+    say: During the forty days after his Resurrection, Christ appeared to his disciples
+    quote: { cite: Christ – Our Pascha 236, highlight: forty days }
+    cues:
+      - { at: 0, go: room, camera: wide, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Disciples are friends who learn from Jesus. For forty days, he came to see them again and again. He ate with them. He
+      taught them about the kingdom of God. And he gave them a very big job. Go and tell everyone in the whole world the good
+      news, and baptize them! That is our job, too. We can tell people about Jesus.
+    cues:
+      - { at: For forty, andrew: { head: left }, philip: { head: left }, bart: { head: right }, james-2: { head: left }, simon: { head: right } }
+      - { at: He ate, camera: table, peter: { head: left }, john: { head: right } }
+      - { at: And he gave, camera: wide }
+      - { at: That is our, go: home, camera: wide, dad: { pose: pockets, head: left }, kid: { head: right } }
+
+  - id: howlong
+    say: "How long did Jesus stay with his friends after he rose? One hour, forty days, or a hundred years?"
+    ask:
+      choose:
+        - { text: "One hour", say: "One hour" }
+        - { text: "Forty days", say: "forty days" }
+        - { text: "A hundred years", say: "a hundred years" }
+      answer: 2
+      recap: { say: "How long did Jesus stay with his friends after he rose? One hour, forty days, or a hundred years?", q: "How long did Jesus stay with his friends after he rose?", cues: [{ at: 0, dad: think }, { at: forty days, s1: hands-back }] }
+    cues: []
+
+  # 2. He goes up
+  - id: lead-2
+    say: Forty days! Then one day, Jesus walked with his friends to a hill near Jerusalem, called the Mount of Olives. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: { pose: stand, head: ahead }, kid: { pose: arms-crossed, head: ahead } }
+      - { at: Then one day, go: olives, camera: wide }
+
+  - id: quote-2
+    say: the Lord Jesus, after he had spoken to them, was taken up into heaven
+    quote: { cite: Catechism 659, highlight: taken up into heaven }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Jesus lifted up his hands and blessed his friends. And while he was blessing them, he went up! Up, up, up, higher than the
+      trees, until a cloud hid him, and they could not see him any more. We call this the Ascension. Ascension means going
+      up. Jesus did not leave his body behind. He is still a real man, and he is God, and he is in heaven with his Father.
+    cues:
+      - { at: 0, camera: bless, mary-h: pray, matthew-h: { pose: kneel }, thomas-h: { pose: hands-back } }
+      - { at: he went up, camera: up, light: ascend.rise, peter-h: { head: up }, john-h: { head: up }, andrew-h: { head: up }, james-h: { head: up }, philip-h: { head: up }, bart-h: { head: up }, matthew-h: { head: up }, thomas-h: { head: up }, james-2-h: { head: up }, jude-h: { head: up }, simon-h: { head: up }, mary-h: { head: up } }
+      - { at: until a cloud, light: ascend.cloud }
+      - { at: any more, hide: jesus-h, light: ascend.glory }
+      - { at: We call this, camera: wide }
+
+  - id: doing
+    say: "What was Jesus doing when he went up to heaven? Hiding from his friends, sleeping, or blessing his friends?"
+    ask:
+      choose:
+        - { text: "Hiding from his friends", say: "Hiding from his friends" }
+        - { text: "Sleeping", say: "sleeping" }
+        - { text: "Blessing his friends", say: "blessing his friends" }
+      answer: 3
+      recap: { say: "What was Jesus doing when he went up to heaven? Hiding from his friends, sleeping, or blessing his friends?", q: "What was Jesus doing when he went up to heaven?", cues: [{ at: 0, dad: pockets }, { at: blessing, kid: hands-back }] }
+    cues: []
+
+  # 3. The promise
+  - id: lead-3
+    say: Blessing his friends! They kept looking and looking up at the sky. And all at once, two angels were standing there! An Eastern Catholic catechism tells us what they said
+    cues:
+      - { at: 0, go: olives, camera: wide }
+      - { at: two angels, camera: angels, show: [angel-1, angel-2], peter-h: { head: ahead }, john-h: { head: ahead }, andrew-h: { head: ahead }, james-h: { head: ahead }, philip-h: { head: ahead }, bart-h: { head: ahead }, mary-h: { head: ahead }, thomas-h: { head: ahead } }
+      - { at: An Eastern, matthew-h: { head: ahead }, james-2-h: { head: ahead }, jude-h: { head: ahead }, simon-h: { head: ahead } }
+
+  - id: quote-3
+    say: This Jesus ... will come in the same way as you saw him go into heaven
+    quote: { cite: Christ – Our Pascha 238, highlight: will come }
+    cues:
+      - { at: 0, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      That is a promise. Jesus will come back! Nobody knows the day, but he will come again in glory, and everyone will see him.
+      So were his friends sad? No! They went back to Jerusalem full of joy. And they stayed together and prayed, with Mary, his
+      mother. They were waiting for a gift that Jesus promised to send them. He promised to send the Holy Spirit!
+    cues:
+      - { at: They went back, thomas-h: { pose: stand }, simon-h: { pose: hands-back } }
+      - { at: And they stayed, camera: angels, john-h: pray-standing, matthew-h: { pose: kneel, head: down }, mary-h: { pose: pray, head: down } }
+
+  - id: promise
+    say: "What did the angels promise? Jesus will come again, it will rain tomorrow, or the angels will stay for supper?"
+    ask:
+      choose:
+        - { text: "Jesus will come again", say: "Jesus will come again" }
+        - { text: "It will rain tomorrow", say: "it will rain tomorrow" }
+        - { text: "The angels will stay for supper", say: "the angels will stay for supper" }
+      answer: 1
+      recap: { say: "What did the angels promise? Jesus will come again, it will rain tomorrow, or the angels will stay for supper?", q: "What did the angels promise?", cues: [{ at: 0, dad: stand }, { at: come again, s2: think }] }
+    cues: []
+
+  # 4. A place for us
+  - id: lead-4
+    say: Jesus will come again! But why did he go up to heaven? He did it for you and me. He went first, to show us the way. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: pockets }
+      - { at: But why, dad: think, kid: think }
+      - { at: He did it, dad: hands-back }
+      - { at: The Catechism, dad: point, kid: stand }
+
+  - id: quote-4
+    say: we ... may live in the hope of one day being with him for ever.
+    quote: { cite: Catechism 666, highlight: being with him for ever }
+    cues:
+      - { at: 0, go: heaven, camera: wide, card: quote, light: heaven.glory }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Jesus told his friends, I go to prepare a place for you. Think about that! When someone you love is coming to your house,
+      you get a place ready for them. That is what Jesus is doing for us. And right now, in heaven, he is praying for you. He
+      knows your name. When we love God and stay close to Jesus, we can hope to live with him in heaven, and be happy for ever.
+    cues:
+      - { at: Think about, camera: saints }
+      - { at: When we love, camera: wide }
+
+  - id: why
+    say: "What is Jesus doing for us in heaven? Nothing at all, getting a place ready for us, or forgetting about us?"
+    ask:
+      choose:
+        - { text: "Nothing at all", say: "Nothing at all" }
+        - { text: "Getting a place ready for us", say: "getting a place ready for us" }
+        - { text: "Forgetting about us", say: "forgetting about us" }
+      answer: 2
+      recap: { say: "What is Jesus doing for us in heaven? Nothing at all, getting a place ready for us, or forgetting about us?", q: "What is Jesus doing for us in heaven?", cues: [{ at: 0, dad: hands-back }, { at: getting a place, kid: pockets }] }
+    cues: []
+
+  # 5. Still with us
+  - id: lead-5
+    say: Getting a place ready for us! So is Jesus far away now? No! Before he went up, he made one more promise. Here it is
+    cues:
+      - { at: 0, go: home, camera: wide, dad: pockets, kid: hands-back }
+      - { at: So is Jesus, dad: { pose: think, head: left } }
+      - { at: Before he, dad: { pose: point, head: ahead } }
+
+  - id: quote-5
+    say: I am with you always, to the end of the age
+    quote: { cite: "Christ – Our Pascha 236", highlight: with you always }
+    cues:
+      - { at: 0, go: east, camera: liturgy, card: quote, light: church.candles }
+      - { at: end, card: none }
+
+  - id: explain-5
+    say: >-
+      We cannot see him now, but he is here. He is with us when we pray. He is with us in his Church. And at Mass and the Divine
+      Liturgy, he gives himself to us in Holy Communion. The Ascension is a feast, too! We celebrate it forty days after
+      Easter. In Eastern churches, people sing to Jesus that he went up in glory, and that he is never far from us.
+    cues:
+      - { at: And at Mass, camera: tetrapod }
+      - { at: In Eastern, camera: liturgy }
+      - { at: he is never, man-e: cross-east, mom-e: cross-east }
+
+  - id: where
+    say: "Where is Jesus now? Only far away, nobody knows, or in heaven, and with us, too?"
+    ask:
+      choose:
+        - { text: "Only far away", say: "Only far away" }
+        - { text: "Nobody knows", say: "nobody knows" }
+        - { text: "In heaven, and with us, too", say: "in heaven, and with us, too" }
+      answer: 3
+      recap: { say: "Where is Jesus now? Only far away, nobody knows, or in heaven, and with us, too?", q: "Where is Jesus now?", cues: [{ at: 0, dad: pockets }, { at: in heaven, s1: arms-crossed }] }
+    cues: []
+
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class asks, what is the Ascension? Which sentence goes on the board?
+      Jesus went up into heaven. Jesus went on a long trip in a boat. Or, Jesus was born in Bethlehem?
+    ask:
+      choose:
+        - { text: Jesus went up into heaven., say: Jesus went up into heaven }
+        - { text: Jesus went on a long trip in a boat., say: Jesus went on a long trip in a boat }
+        - { text: Jesus was born in Bethlehem., say: Jesus was born in Bethlehem }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave }
+      recap:
+        say: True or false? Jesus went to heaven because he does not love us any more.
+        q: "True or false? Jesus went to heaven because he does not love us any more."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, dad: think }, { at: does not, s2: hands-back }]
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: Your class, kid: { walk: board-side } }
+      - { at: what is the, dad: think }
+      - { at: Which sentence, camera: board, kid: { head: up }, dad: hands-back }
+      - { at: a long trip, s2: think }
+
+  - id: taught
+    say: Your class learned it! Jesus went up into heaven. You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s2: wave }
+      - { at: Jesus went, dad: pockets, s1: arms-crossed }
+      - { at: "You're a great", dad: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Six quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid }, dad: stand }
+
+  - id: goodbye
+    say: Great remembering! The next time you look up at the clouds, remember that Jesus is in heaven, and he is with you, too. Thank you, Jesus, for getting a place ready for us! See you next time.
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: stand, s1: stand }
+      - { at: The next time, dad: point }
+      - { at: "Thank you, Jesus", dad: hands-back, s2: stand }
+      - { at: See you, dad: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: ccc, label: "Catechism of the Catholic Church (He ascended into heaven)", url: "https://www.vatican.va/archive/ENG0015/__P1T.HTM" }
+  - { id: brief, label: "Catechism of the Catholic Church (the Ascension, in brief)", url: "https://www.vatican.va/archive/ENG0015/__P1U.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: For forty days the risen Jesus appeared to his disciples, ate with them, taught them and sent them out.
+    in: [lead-1, quote-1, explain-1, howlong]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 236, text: "During the forty days after his Resurrection, Christ appeared to his disciples" }
+      - { from: ccc, cite: CCC 659, text: "during the forty days when he eats and drinks familiarly with his disciples and teaches them about the kingdom" }
+      - { from: cop, cite: Christ – Our Pascha 236, text: "the blessing and commission to preach the Gospel to all creation" }
+  - says: He blessed them and was taken up, body and soul, into heaven; a cloud hid him.
+    in: [lead-2, quote-2, explain-2, doing, teach]
+    quotes:
+      - { from: ccc, cite: CCC 659, text: "the Lord Jesus, after he had spoken to them, was taken up into heaven" }
+      - { from: cop, cite: Christ – Our Pascha 236, text: "blessing them, he withdrew from them and was carried up into heaven." }
+      - { from: brief, cite: CCC 665, text: "Christ's Ascension marks the definitive entrance of Jesus' humanity into God's heavenly domain" }
+    note: The Mount of Olives and the cloud are Acts 1:9-12; Luke 24:50 says "as far as Bethany", on the same hill.
+  - says: The angels promised he will come again; the apostles went home with joy and prayed with Mary, waiting for the Holy Spirit.
+    in: [lead-3, quote-3, explain-3, promise]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 238, text: "will come in the same way as you saw him go into heaven" }
+      - { from: cop, cite: Christ – Our Pascha 236, text: "returned to Jerusalem with great joy" }
+      - { from: cop, cite: Christ – Our Pascha 237, text: "the Ascension is the condition for the descent of the Holy Spirit" }
+    note: Praying together with Mary is Acts 1:14. Scripture does not say she was on the hill; the icon of the feast shows her there.
+  - says: He went ahead of us to prepare a place, and he prays for us.
+    in: [lead-4, quote-4, explain-4, why]
+    quotes:
+      - { from: brief, cite: CCC 666, text: "may live in the hope of one day being with him for ever." }
+      - { from: brief, cite: CCC 667, text: "intercedes constantly for us" }
+      - { from: cop, cite: Christ – Our Pascha 237, text: "to prepare a place for you?" }
+  - says: He is still with us; the feast is on the fortieth day after Easter.
+    in: [lead-5, quote-5, explain-5, where]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 236, text: "am with you always, to the end of the age" }
+      - { from: cop, cite: Christ – Our Pascha 404, text: "in no way distant, but remaining inseparable" }
+      - { from: cop, cite: Christ – Our Pascha 573, text: "On the fortieth day after Pascha, the Church sings the praises of Christ’s Ascension." }
+    note: In many Latin dioceses the feast is moved to the Sunday after.

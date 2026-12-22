@@ -27,6 +27,7 @@ export const LESSON3D_PROPS = {
   "loaves-fish": { slug: "lesson-loaves-fish", file: "life-of-jesus.js", needs: ["christmas.js", "places-bible.js"] },
   "lake-boat": { slug: "lesson-lake-boat", file: "life-of-jesus.js" },
   "flower-cross": { slug: "lesson-flower-cross", file: "the-cross.js", needs: ["places-bible.js", "east.js", "latin.js"] },
+  "ascension-cloud": { slug: "lesson-ascension-cloud", file: "ascension.js" },
 };
 
 const ctx = { console };

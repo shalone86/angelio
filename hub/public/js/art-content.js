@@ -798,6 +798,7 @@ export const CHECKLISTS = [
       { slug: "lesson-loaves-fish", label: "Five loaves and two fish", size: [60, 42], download: "lesson3d:lesson-loaves-fish", note: "Jesus' Life and Miracles: the boy's food on a white cloth, five round loaves and two fish (your Convent Kitchen fish). The twelve baskets are the Galilee bread basket." },
       { slug: "lesson-lake-boat", label: "Fishing boat", size: [64, 48], download: "lesson3d:lesson-lake-boat", note: "Jesus' Life and Miracles: the Galilee fishing boat, bigger, out on the lake in the storm." },
       { slug: "lesson-flower-cross", label: "Cross with flowers", size: [27, 41], download: "lesson3d:lesson-flower-cross", note: "Why Did Jesus Die on the Cross?: the three-bar cross on a tray of flowers, set on the little table in an Eastern church for people to bow to and kiss." },
+      { slug: "lesson-ascension-cloud", label: "Bright cloud", size: [30, 14], download: "lesson3d:lesson-ascension-cloud", note: "What Is the Ascension?: the round white cloud that hides Jesus as he goes up into heaven. Several of them gather in the lesson; one is in its picture." },
       { slug: "lesson-kings-sweets", label: "Sweets from the kings' parade", size: [21, 8], download: "lesson3d:lesson-kings-sweets", note: "How We Celebrate Three Kings Day: six wrapped sweets; the kings throw them to the children in the parade." },
     ],
   },
