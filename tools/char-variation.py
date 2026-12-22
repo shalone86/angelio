@@ -2673,22 +2673,13 @@ MAKERS.update({f"saint-{k}-idle": (lambda k=k: bell_saint(k)) for k in ("gregory
 
 
 def east_nun(pose="idle"):
-    """The Eastern nun (host of How We Pray, his pick, Dec 22, 2026): his woman in a black habit and the Eastern veil that covers
-    the ears, the neck and the top of the chest (an apostolnik), under his klobuk (the tall monastic hat). His face and head are
-    untouched. Skin and eyes stay his markers. pose: idle, walk, or poses (all 12 of his woman's poses)."""
-    VEIL, HABIT, CORD = "#2b2b38", "#17171d", "#4a3524"
+    """The Eastern nun (host of How We Pray, his pick, Dec 22, 2026): his all-black nun, her ears showing, with his klobuk (the
+    tall flat-topped monastic hat) added and nothing else changed. Skin and eyes stay his markers. pose: idle, walk, or poses (all
+    12 of his woman's poses)."""
+    VEIL, HABIT = "#111111", "#1c1c22"
     h, k, p, fs = read(f"woman-{pose}")
-    out = []
-    for f in fs:
-        fy = min(y for x, y, z, c in f if c == "#0066ff"); ez = min(z for x, y, z, c in f if c == "#0066ff")
-        v = {(x, y, z): (VEIL if c == HAIR else HABIT if c in (DRESS, SHOES) else CORD if c == BELT else c) for x, y, z, c in f if c != INSIDE}
-        eyes = [x for (x, y, z), c in v.items() if c == "#0066ff"]
-        for x in (min(eyes) - 1, max(eyes) + 1):                       # the ears are under the veil
-            if v.get((x, fy, ez)) == "#cccc99": v[(x, fy, ez)] = VEIL
-        for x in range(min(eyes), max(eyes) + 1):                       # and it covers the neck, below the chin
-            v.setdefault((x, fy, ez - 2), VEIL)
-        out.append([(*q, c) for q, c in v.items()])
-    return h, k, p, put_hat(out, "klobuk")
+    color = {HAIR: VEIL, DRESS: HABIT, SHOES: HABIT, BELT: VEIL}
+    return h, k, p, put_hat([[(x, y, z, color.get(c, c)) for x, y, z, c in f if c != INSIDE] for f in fs], "klobuk")
 
 
 for _p in ("idle", "walk", "poses"):
