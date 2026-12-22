@@ -1,0 +1,366 @@
+# The fifteenth and last "What We Believe" lesson, a 3D click-along (Dec 22, 2026). Home base is the classroom; it cuts away to a
+# garden with the river and trees of life (Revelation 21 and 22), the family of the saints on a hill there, the Byzantine church,
+# the gates of heaven, a schoolyard, a family praying for someone who died, and the sky at the second coming. God is not drawn:
+# he is light. Nobody is said to turn into an angel, and no one's own dead are promised to be in heaven already: we pray and hope.
+# No intro or outro. Computer voice. All characters are his.
+title: What Is Heaven?
+slug: what-is-heaven
+status: draft
+course: believe-3d
+number: 15
+excerpt: >-
+  Heaven is being with God forever, full of love and joy. Jesus opened it for us, the saints there pray for us, and one day he will make everything new. For kids.
+watch_id: what-is-heaven
+kits: [believe, places-bible, places-world, christmas, east, town, advent, how-we-live, heaven-home]
+kicker: What We Believe · Lesson 15
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
+  lead: "What Is"
+  title: "Heaven?"
+  cam: [0.0, 0.08, 1.0]
+  zoom: 1.25
+  hero:
+    - { kit: heaven-gate, scale: 0.8, pos: [0, 0, -0.9] }
+    - { figure: jesus-risen-orans, size: 1.3, pos: [0, 0, 0.3], face: 0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+stage:
+  set: classroom
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" } }
+    s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a88", shoes: "#5a3a1e" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Heaven" }
+    globe: { kit: globe, mark: table }
+  away:
+    garden:
+      set: heaven-garden
+      cast:
+        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        p1: { body: child-girl, figure: child-girl-idle, mark: a-l1, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f4c23a", shoes: "#6a4a30" } }
+        p2: { body: man-beard, figure: man-beard-idle, mark: a-l2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#3f7fc0", belt: "#e8d8b0", shoes: "#6a4a30" } }
+        p3: { body: woman, figure: woman-idle, mark: a-l3, pose: pray-standing, halo: add, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#d85a78", belt: "#e8d8b0", shoes: "#6a4a30" } }
+        p4: { body: child, figure: child-idle, mark: a-r1, pose: pray-standing, halo: add, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4aa05a", shoes: "#6a4a30" } }
+        p5: { body: woman, figure: woman-idle, mark: a-r2, pose: pray-standing, halo: add, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a5ac0", belt: "#e8d8b0", shoes: "#6a4a30" } }
+        p6: { body: man, figure: man-idle, mark: a-r3, pose: pray-standing, halo: add, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#d8803a", belt: "#e8d8b0", shoes: "#6a4a30" } }
+        p7: { body: woman, figure: old-woman-idle, mark: b-l1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#4a8ab0", belt: "#e8d8b0", shoes: "#6a4a30" } }
+        p8: { body: man, figure: man-idle, mark: b-l2, pose: pray-standing, halo: add, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#c84a44", belt: "#e8d8b0", shoes: "#6a4a30" } }
+        p9: { body: man, figure: old-man-idle, mark: b-r1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#b07a4a", shirt: "#5a9a5a", belt: "#e8d8b0", shoes: "#6a4a30" } }
+        p10: { body: woman, figure: woman-idle, mark: b-r2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8a83a", belt: "#e8d8b0", shoes: "#6a4a30" } }
+        mary-c: { body: woman, figure: mary-idle, mark: c-l1, poses: { kneel: mary-pray }, pose: pray, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        francis-c: { body: man, figure: saint-francis-idle, mark: c-l2, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        joseph-c: { body: man-beard, figure: joseph-idle, mark: c-r1, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        perpetua-c: { body: woman, figure: saint-perpetua-idle, mark: c-r2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        ang-gl: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        ang-gr: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#8a5a3a" } }
+    saints:
+      set: heaven-saints
+      cast:
+        jesus-s: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-s: { body: woman, figure: mary-idle, mark: mary, poses: { kneel: mary-pray }, pose: pray, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        nicholas-s: { body: man-beard, figure: saint-nicholas-pray, mark: f3, halo: add, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+        kateri-s: { body: woman, figure: saint-kateri-idle, mark: f1, pose: pray-standing, halo: add, look: { hair: "#1a171c", eyes: "#2a1a10", skin: "#c08050" } }
+        bakhita-s: { body: woman, figure: saint-bakhita-idle, mark: f2, pose: pray-standing, halo: add, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329" } }
+        lucy-s: { body: woman, figure: saint-lucy-idle, mark: f4, pose: pray-standing, halo: add, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0" } }
+        carlo-s: { body: man, figure: saint-carlo-idle, mark: f5, pose: pray-standing, halo: add, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#e2b085" } }
+        macrina-s: { body: woman, figure: saint-macrina-idle, mark: f6, pose: pray-standing, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
+        chrysostom-s: { body: man-beard, figure: saint-chrysostom-idle, mark: m1, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+        therese-s: { body: woman, figure: saint-therese-idle, mark: m2, pose: pray-standing, halo: add, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        francis-s: { body: man, figure: saint-francis-idle, mark: m3, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        olga-s: { body: woman, figure: saint-olga-idle, mark: m4, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        vladimir-s: { body: man-beard, figure: saint-vladimir-idle, mark: k1, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        perpetua-s: { body: woman, figure: saint-perpetua-idle, mark: k2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        patrick-s: { body: man-beard, figure: saint-patrick-idle, mark: k3, pose: pray-standing, halo: add, look: { hair: "#b0b0b0", eyes: "#2a1a10", skin: "#f0c69a" } }
+        augustine-s: { body: man-beard, figure: saint-augustine-idle, mark: k4, pose: pray-standing, halo: add, look: { hair: "#2a1a14", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        paraskevi-s: { body: woman, figure: saint-paraskevi-idle, mark: k5, pose: pray-standing, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew-s: { body: man-beard, figure: saint-andrew-idle, mark: k6, pose: pray-standing, halo: add, look: { hair: "#8a5a3a", eyes: "#2a1a10", skin: "#b07a4a" } }
+        teresa-calcutta-s: { body: woman, figure: saint-teresa-calcutta-idle, mark: k7, pose: pray-standing, halo: add, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#b07a4a" } }
+    east:
+      set: byzantine-church
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest-cense, pose: pray-standing, recolor: { "#3399cc": "#f4f1e8", "#ffff33": "#d4a436" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        gma-e: { body: grandmother, figure: grandmother-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        man-e: { body: man-beard, figure: man-beard-idle, mark: row1-c, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        girl-e: { body: child-girl, figure: child-girl-idle, mark: row1-b, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#2a2020" } }
+        mom-e: { body: woman, figure: woman-idle, mark: row1-d, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    gates:
+      set: heaven-gates
+      cast:
+        jesus-d: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        adam-d: { body: man-beard, figure: adam-idle, mark: l1, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        eve-d: { body: woman, figure: eve-idle, mark: r1, pose: pray-standing, halo: add, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#d8a878" } }
+        abraham-d: { body: man-beard, figure: abraham-idle, mark: l2, pose: pray-standing, halo: add, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#b07a4a" } }
+        isaiah-d: { body: man-beard, figure: isaiah-idle, mark: r2, pose: pray-standing, halo: add, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#a8703e" } }
+        joseph-d: { body: man-beard, figure: joseph-idle, mark: r3, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        baptist-d: { body: man-beard, figure: john-baptist-idle, mark: l3, pose: pray-standing, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#b07a4a" } }
+    yard:
+      set: schoolyard-friends
+      cast:
+        y1: { body: child, figure: child-idle, mark: play-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f8ad0", shoes: "#3a2a20" } }
+        y2: { body: child-girl, figure: child-girl-idle, mark: play-2, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e88aa8", shoes: "#3a2a20" } }
+        y3: { body: child-girl, figure: child-girl-idle, mark: play-3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" } }
+        y4: { body: child, figure: child-idle, mark: join, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    bedroom:
+      set: family-remembers
+      night: true
+      cast:
+        ma: { body: woman, figure: woman-idle, mark: back-1, pose: pray-standing, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a7a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        gran: { body: woman, figure: old-woman-idle, mark: back-2, pose: pray-standing, look: { skin: "#e2b888", dress: "#7a5a9a", belt: "#3a2a4a", shoes: "#3a2a20", eyes: "#2a1a10" } }
+        bo: { body: child, figure: child-idle, mark: front-1, pose: pray-standing, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+        sis: { body: child-girl, figure: child-girl-idle, mark: front-2, pose: pray-standing, look: { hair: "#2a1a14", eyes: "#2a1a10", skin: "#e2b888", dress: "#e8a83a", shoes: "#3a2a20" } }
+    sky:
+      set: coming-in-glory
+      cast:
+        jesus-y: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        ang-y1: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        ang-y2: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        ang-y3: { body: woman, figure: angel-halo-pray, mark: angel-l2, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#c68c5a" } }
+        ang-y4: { body: woman, figure: angel-halo-pray, mark: angel-r2, look: { hair: "#c89a50", eyes: "#2a1a10", skin: "#e8c0a0" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. With God for ever
+  - id: lead-1
+    say: What do you think heaven is like? Is it only clouds and harps? Oh, it is much better than that! The Catechism says
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave, kid: hands-back }
+      - { at: Is it only, dad: think }
+      - { at: much better, dad: hands-back }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-1
+    say: To live in heaven is to be with Christ.
+    quote: { cite: Catechism 1025, highlight: to be with Christ }
+    cues:
+      - { at: 0, go: garden, camera: quote, card: quote, light: garden.glory }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Heaven is being with God forever, with the Father, the Son, and the Holy Spirit. It is full of love and joy! Nobody is sick there, and nobody is lonely. It is better
+      than anyone can imagine!
+    cues:
+      - { at: 0, camera: wide }
+
+  - id: what-is
+    say: "What is heaven? A very big toy store, being with God forever, or a long nap on a cloud?"
+    ask:
+      choose:
+        - { text: "A very big toy store", say: "A very big toy store" }
+        - { text: "Being with God forever", say: "being with God forever" }
+        - { text: "A long nap on a cloud", say: "a long nap on a cloud" }
+      answer: 2
+      recap: { say: "What is heaven? A very big toy store, being with God forever, or a long nap on a cloud?", q: "What is heaven?", cues: [{ at: 0, dad: think, kid: think }, { at: being with, s1: hands-back }] }
+    cues:
+      - { at: 0, camera: ask }
+
+  # 2. One family with the saints
+  - id: lead-2
+    say: Being with God forever! And who is in heaven with Jesus? All the saints, the angels, and Mary! Are they far away? No! The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: { pose: stand, head: ahead }, kid: { pose: pockets, head: ahead } }
+      - { at: And who is, dad: think, kid: think }
+      - { at: All the saints, go: saints, camera: wide, light: garden.glory }
+
+  - id: quote-2
+    say: all of us … form one family in Christ
+    quote: { cite: Catechism 959, highlight: one family }
+    cues:
+      - { at: 0, camera: quote, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And you can ask
+      them to pray for you. Saint Nicholas, pray for us! Saint Lucy, pray for us!
+    cues:
+      - { at: 0, camera: wide }
+      - { at: When we pray, go: east, camera: liturgy, light: church.candles }
+      - { at: And you can, go: saints, camera: pair, hide: [kateri-s, bakhita-s, carlo-s, macrina-s, chrysostom-s, therese-s, francis-s, olga-s, vladimir-s, perpetua-s, patrick-s, augustine-s, paraskevi-s, andrew-s, teresa-calcutta-s] }
+
+  - id: saints-q
+    say: "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?"
+    ask:
+      choose:
+        - { text: "They pray for us", say: "They pray for us" }
+        - { text: "They clean our rooms", say: "they clean our rooms" }
+        - { text: "They forget about us", say: "they forget about us" }
+      answer: 1
+      recap: { say: "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?", q: "What do the saints in heaven do for us?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: they clean, s2: think }] }
+    cues:
+      - { at: 0, camera: ask, show: [kateri-s, bakhita-s, carlo-s, macrina-s, chrysostom-s, therese-s, francis-s, olga-s, vladimir-s, perpetua-s, patrick-s, augustine-s, paraskevi-s, andrew-s, teresa-calcutta-s] }
+
+  # 3. Jesus opened heaven
+  - id: lead-3
+    say: They pray for us! Now, can we buy a ticket to heaven? No! Heaven is a gift from God. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: hands-back }
+      - { at: "Now, can we", dad: think, kid: think }
+      - { at: Heaven is a gift, go: gates, camera: wide }
+
+  - id: quote-3
+    say: By his death and Resurrection, Jesus Christ has opened heaven to us.
+    quote: { cite: Catechism 1026, highlight: opened }
+    cues:
+      - { at: 0, camera: quote, card: quote }
+      - { at: Jesus Christ, light: gates.open }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Jesus opened heaven for us, and he is getting a place ready! We say yes to his gift when we follow him, and love God and one another. When someone we love dies,
+      we feel sad. So we pray for them. God loves them even more than we do, and we hope to be together with him in heaven.
+    cues:
+      - { at: 0, camera: wide }
+      - { at: We say yes, go: yard, camera: together }
+      - { at: When someone, go: bedroom, camera: praying, ma: { eyes: sad, head: down }, gran: { eyes: sad } }
+      - { at: So we pray, bo: { head: down }, sis: { head: down } }
+      - { at: God loves them, ma: { eyes: normal, head: ahead }, gran: { eyes: normal } }
+
+  - id: opened
+    say: "Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?"
+    ask:
+      choose:
+        - { text: "A king with a big key", say: "A king with a big key" }
+        - { text: "A clever explorer", say: "a clever explorer" }
+        - { text: "Jesus", say: "Jesus" }
+      answer: 3
+      recap: { say: "Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?", q: "Who opened heaven for us?", cues: [{ at: 0, dad: stand, kid: hands-back }, { at: a clever, s1: think }] }
+    cues:
+      - { at: 0, go: gates, camera: quote }
+
+  # 4. Everything new
+  - id: lead-4
+    say: Jesus did! And there is more good news. One day, Jesus will come again! An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: pockets }
+      - { at: And there is, dad: point, kid: hands-back }
+      - { at: "One day", go: sky, camera: wide, light: sky.open }
+
+  - id: quote-4
+    say: In his glorious second coming, Christ will transfigure the whole world
+    quote: { cite: Christ – Our Pascha 252, highlight: the whole world }
+    cues:
+      - { at: 0, camera: quote, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      That means he will make the whole world new, and shining with his glory! God will raise up the people who have died. All who love him will live with him
+      forever, body and soul. There will be no more tears, and no more pain. Everything will be new!
+    cues:
+      - { at: 0, camera: wide }
+      - { at: and shining, go: garden, camera: wide, light: garden.glory }
+
+  - id: new-q
+    say: "What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?"
+    ask:
+      choose:
+        - { text: "Take a long trip", say: "Take a long trip" }
+        - { text: "Make everything new", say: "make everything new" }
+        - { text: "Play hide and seek", say: "play hide and seek" }
+      answer: 2
+      recap: { say: "What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?", q: "What will Jesus do when he comes again?", cues: [{ at: 0, dad: hands-back, kid: think }, { at: make everything, s2: arms-crossed }] }
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: teach
+    say: >-
+      Now you're the teacher! What is heaven? Which sentence goes on the board?
+      Heaven is being with God forever. Heaven is only a big cloud. Or, heaven is a prize for winning a race?
+    ask:
+      choose:
+        - { text: Heaven is being with God forever., say: Heaven is being with God forever }
+        - { text: Heaven is only a big cloud., say: Heaven is only a big cloud }
+        - { text: Heaven is a prize for winning a race., say: heaven is a prize for winning a race }
+      answer: 1
+      write: board
+      hold: 4
+      recap:
+        say: True or false? We can pray for people who have died.
+        q: "True or false? We can pray for people who have died."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: people who, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What is heaven, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, dad: hands-back }
+      - { at: only a big, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, dad: pockets, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", dad: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, dad: stand }
+
+  - id: goodbye
+    say: Great remembering! You have finished What We Believe. When you pray tonight, remember that your big family in heaven is praying with you. See you next time.
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: stand, s1: stand }
+      - { at: When you pray, dad: point, kid: hands-back }
+      - { at: See you, dad: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: heaven, label: "Catechism of the Catholic Church (Heaven)", url: "https://www.vatican.va/archive/ENG0015/__P2M.HTM" }
+  - { id: saints, label: "Catechism of the Catholic Church (the communion of saints)", url: "https://www.vatican.va/archive/ENG0015/__P2B.HTM" }
+  - { id: new, label: "Catechism of the Catholic Church (the new heaven and the new earth)", url: "https://www.vatican.va/archive/ENG0015/__P2Q.HTM" }
+  - { id: brief, label: "Catechism of the Catholic Church (life everlasting, in brief)", url: "https://www.vatican.va/archive/ENG0015/__P2R.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Heaven is living forever with God, the Holy Trinity, in love and joy; it is more than we can imagine.
+    in: [lead-1, quote-1, explain-1, what-is, teach]
+    quotes:
+      - { from: heaven, cite: CCC 1025, text: "To live in heaven is \"to be with Christ.\"" }
+      - { from: heaven, cite: CCC 1024, text: "This perfect life with the Most Holy Trinity" }
+      - { from: heaven, cite: CCC 1027, text: "is beyond all understanding and description" }
+      - { from: new, cite: CCC 1044, text: "neither shall there be mourning nor crying nor pain any more" }
+    note: Clouds and harps are pictures people use. The garden, the river and the trees of life are Revelation 21 and 22, also a picture.
+  - says: The saints in heaven and we are one family, the communion of saints. They pray for us, and we can ask them to.
+    in: [lead-2, quote-2, explain-2, saints-q, goodbye]
+    quotes:
+      - { from: saints, cite: CCC 959, text: "all of us who are sons of God and form one family in Christ" }
+      - { from: saints, cite: CCC 956, text: "They do not cease to intercede with the Father for us" }
+      - { from: cop, cite: Christ – Our Pascha 613, text: "are united in a single liturgical prayer. The saints and the faithful in the" }
+      - { from: brief, cite: CCC 1053, text: "the multitude of those gathered around Jesus and Mary in Paradise forms the Church of heaven" }
+  - says: Heaven is God's gift. Jesus opened it by his death and Resurrection; we say yes by following him in love.
+    in: [lead-3, quote-3, explain-3, opened]
+    quotes:
+      - { from: heaven, cite: CCC 1026, text: "By his death and Resurrection, Jesus Christ has \"opened\" heaven to us." }
+      - { from: heaven, cite: CCC 1026, text: "those who have believed in him and remained faithful to his will" }
+      - { from: brief, cite: CCC 1058, text: "no one can save himself" }
+    note: Jesus getting a place ready is John 14:2-3. At the gates stand people of the Old Testament, Saint Joseph and John the Baptist, for whom he opened heaven too.
+  - says: We pray for people who have died and entrust them to God.
+    in: [explain-3, teach]
+    quotes:
+      - { from: brief, cite: CCC 1055, text: "the Church commends the dead to God's mercy and offers her prayers" }
+      - { from: cop, cite: Christ – Our Pascha 250, text: "For this reason the Church prays for the departed" }
+    note: The lesson does not say that a particular person is already in heaven, or that people become angels.
+  - says: Jesus will come again; God will raise the dead, and those who love him will live with him, body and soul, in a world made new.
+    in: [lead-4, quote-4, explain-4, new-q]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 252, text: "In his glorious second coming, Christ will transfigure the whole world" }
+      - { from: new, cite: CCC 1042, text: "the righteous will reign for ever with Christ, glorified in body and soul" }
+      - { from: new, cite: CCC 1043, text: "new heavens and a new earth." }
+      - { from: brief, cite: CCC 1052, text: "these souls will be reunited with their bodies" }
