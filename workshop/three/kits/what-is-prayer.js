@@ -151,14 +151,6 @@
     };
   };
 
-  // Sister's garden (how-we-pray.js) as it is, with two more shots: Sister on the left and room for a quote card on the right, and both of
-  // them on the right with room for the answers on the left, so no card lies over a face on a phone.
-  const garden = SETS["sisters-garden"];
-  if (garden) SETS["sisters-garden"] = function (THREE, scene, opts) {
-    const base = garden(THREE, scene, opts);
-    return { ...base, shots: { ...base.shots, talk: { pos: [-0.75, 1.4, 4.6], look: [0.6, 1.02, 1.35] }, answers: { pos: [-1.3, 1.7, 6.6], look: [-0.85, 1.05, 1.2] } } };
-  };
-
   // the court of the Temple (how-we-live.js) for Jesus' story in Luke 18: one man near the steps, the other far off
   SETS["temple-two-men"] = function (THREE, scene, opts) {
     const base = SETS["temple-court"](THREE, scene, opts);

@@ -143,9 +143,11 @@
     for (let x = 0; x <= 21; x++) { const h = x < 9 ? 5 : x < 16 ? 4 : 3, d = h - 1; for (let y = -h; y <= h; y++) for (let z = -d; z <= d; z++) { const cut = (Math.abs(y) === h) + (Math.abs(z) === d) + (x === 21); if (cut < 2) v.set(x, y, z, (x * 2 + y + 40) % 14 < 3 && x > 1 ? "#e9ddbd" : "#fdfbf5"); } }   // the bundle, its bands wound round
     for (let x = -13; x <= 0; x++) for (let y = -5; y <= 8; y++) for (let z = -5; z <= 4; z++) { const cut = (x === -13 || x === 0) + (y === -5 || y === 8) + (z === -5); if (cut < 2) v.set(x, y, z, cl(x, y, z)); }     // the cloth round the head
     for (let x = -11; x <= -2; x++) for (let y = -3; y <= 6; y++) { v.set(x, y, 4, "#f2c9a4"); v.set(x, y, 5, "#f2c9a4"); }                            // the face
-    for (const [x, y] of [[-8, 6], [-7, 6], [-6, 6], [-5, 6], [-7, 5], [-6, 5]]) v.set(x, y, 5, "#8a5a34");                                     // a little hair
-    for (const ex of [-10, -4]) { for (const x of [0, 1]) for (const y of [0, 1, 2]) v.set(ex + x, y, 5, "#2a1a10"); v.set(ex + 1, 2, 5, "#ffffff"); }    // two eyes with their shine
-    for (const x of [-11, -2]) v.set(x, -1, 5, "#efb096");                                                                                       // rosy cheeks
+    // he lies down, so his face does too: the top of his head is at the far end (-x) and his chin points to his body (his note, Dec 22)
+    const lie = (a, up, c) => v.set(-5 - up, a + 8, 5, c);                                                                                       // a: across the face, up: toward the top of his head
+    for (const [a, up] of [[-8, 6], [-7, 6], [-6, 6], [-5, 6], [-7, 5], [-6, 5]]) lie(a, up, "#8a5a34");                                        // a little hair
+    for (const ex of [-10, -4]) { for (const a of [0, 1]) for (const up of [0, 1, 2]) lie(ex + a, up, "#2a1a10"); lie(ex + 1, 2, "#ffffff"); }     // two eyes with their shine
+    for (const a of [-11, -2]) lie(a, -1, "#efb096");                                                                                            // rosy cheeks
     return v;
   };
   PROPS["swaddled-baby"] = function (THREE, { spec } = {}) { const group = new THREE.Group(); group.add(babyVox().mesh(THREE, spec?.v ?? 0.0235)); return { group }; };
