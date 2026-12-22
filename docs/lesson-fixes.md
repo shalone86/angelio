@@ -162,3 +162,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Flicker is two colors in one plane: run `node tools/lesson-flicker-check.cjs <lesson id>` (a Studio open) before showing him a draft. It was ivy level with a column's foot (his note, Dec 22).
 - Grass and stones never stick up where people stand (Dec 22).
 - Dinner scenes: `food: kitchen` picks a colorful meal by chance, the same one each time for a lesson (`pickSupper` in hub/public/js/dinner-voxels.js); `food: <word>` picks another, `food: [slug, …]` names the dishes. New dishes go in that file, not in the kitchen game (his note, Dec 22).
+- Things held in front (keys, a lantern) must stay clear of the ground through the whole bob and hand-over, not just in one picture: measure the lowest point across the scene (Dec 22).

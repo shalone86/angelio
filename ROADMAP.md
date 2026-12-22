@@ -157,7 +157,7 @@ comics and seasons are a welcome "bonus shelf", not required.
 **Videos: the stopping point** (owner, Nov 18). Most of the 63 videos will be redone (years old, some talking head, clip or
 generated art, some robot voice): Pico Parish pixel style throughout, his face in each one (the kids love it), East and West
 together, up to date. The old scripts are a head start. The video set is finished when every pillar lesson (~45) and every
-church history stop (~25) has its new video and quiz: about 70 in all. Old videos stay up until their new one replaces them;
+church history stop (~25) has its new video and quiz: about 70 in all. Old videos all stay, in Watch & Sing's Classic Videos (owner, Dec 22, 2026);
 saints, popes and seasonal extras beyond that are a bonus shelf. Music stays open-ended beyond the 32-song Catechism Music Series below.
 - **Lesson Studio Procedural VFX (`workshop/video/`):** Reserve MagicaVoxel VFX marker hexes (e.g., flame tip, smoke/incense emitter) and render deterministic per-frame flickering radial candle glow, curling rising smoke puffs, and halo shimmer directly in `workshop/video/voxel-draw.js` and `Voxel.tsx` (zero external 3D software required).
 - **Side series (owner, Dec 16, 2026):** the main "whole Catechism" set (about 30 core videos) stays the heart of it, but

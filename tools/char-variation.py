@@ -2398,6 +2398,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "magi-young-idle": lambda: with_hat(lambda: monk_free("man-idle"), "crown-green"),
           "mary-holding-baby-idle": lambda: holding_baby(mary_idle, "#2a4f8f"),
           "elizabeth-holding-baby-idle": lambda: holding_baby(elizabeth_idle, "#6e3f63"),
+          "bishop-mass-bless": lambda: with_hat(lambda: (lambda m: (*m[:3], arms(m[3], "offer")))(recolor_top("priest-mass-idle", lambda *a: a[3])), "mitre-west"),   # the bishop at Mass, his right hand held out to anoint (Confirmation)
           "child-asleep": lambda: lying(lambda: read("child-idle")), "child-girl-asleep": lambda: lying(lambda: read("child-girl-idle")),   # his sleeper rule, for a bedroom
           "joseph-asleep": lambda: lying(joseph_idle), "mary-asleep": lambda: lying(mary_idle),
           "jesus-risen-idle": jesus_risen_idle, "jesus-risen-orans": jesus_risen_orans, "king-david-staff-idle": king_david_staff, "jesus-crucified": lambda: crucified("man-beard-idle", blood=True, halo=True),
@@ -2424,6 +2425,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "moses-idle": moses_idle, "manna-idle": manna_idle, "joshua-idle": joshua_idle, "priest-trumpet-idle": priest_trumpet_idle,
           "mary-magdalene-idle": mary_magdalene, "mary-magdalene-poses": lambda: mary_magdalene("poses"), "ruth-idle": ruth_idle, "naomi-idle": naomi_idle, "samuel-idle": samuel_idle, "jesus-boy-idle": jesus_boy_idle, "jesus-asleep": lambda: lying(jesus_idle), "old-man-lying": lambda: lying(old_man_idle),
           **{f"{n}-fisherman-idle": (lambda n=n: fisherman(n)) for n in ("peter", "andrew", "james", "john")}, "jesse-idle": jesse_idle,
+          "peter-fisherman-teach": lambda: (lambda m: (*m[:3], arms(m[3], "teach", "offer")))(fisherman("peter")),   # Peter telling the crowd about Jesus at Pentecost
           "david-young-idle": david_young_idle,
           "manna-father-idle": manna_father_idle, "manna-boy-idle": manna_boy_idle, "manna-girl-idle": manna_girl_idle, "eli-idle": eli_idle,
           "king-david-idle": king_david_idle, "solomon-idle": solomon_idle, **{f"pray-{k}": (lambda k=k: solomon_idle(k)) for k in [*PRAYER_POSES, *HIS_PRAYER]}, "elijah-idle": elijah_idle, "widow-idle": widow_idle,

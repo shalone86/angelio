@@ -25,6 +25,7 @@ import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
 import { search, resultLine } from "./search.js";
 import { HYMN_CARDS } from "./hymn-cards.js";
+import { CLASSIC, isClassic, isClassicCourse, seasonMix, split } from "./classic.js";
 
 const app = document.getElementById("app");
 let LIB = { courses: [], albums: [], lessons: [], songs: [] };
@@ -69,6 +70,7 @@ const route = createRouter([
   [/^course\/([\w-]+)\/([\w-]+)\/quiz$/, (c, l) => viewQuiz(l, c)],
   [/^person\/([\w-]+)$/, viewPerson],
   [/^all\/(courses|lessons|albums|songs|hymns)$/, viewAll],
+  [/^classic$/, viewClassic],
   [/^album\/([\w-]+)$/, (a) => viewSongs(albumById(a)?.items[0], a)],
   [/^album\/([\w-]+)\/([\w-]+)$/, (a, s) => viewSongs(s, a)],
   [/^song\/([\w-]+)$/, (s) => viewSongs(s)],
@@ -127,18 +129,22 @@ const leadSheets = () => (sheetIds ??= fetch("/api/leadsheets").then((r) => (r.o
 
 // ───────── home ─────────
 
-const card = (href, item, extra = "") => `
+const card = (href, item, extra = "", badge = "") => `
   <a class="video-card" href="${href}">
-    <span class="thumb"><img src="${esc(item.poster ?? "")}" alt="" loading="lazy">${threeSong(item) ? '<span class="card-badge">✨ New</span>' : ""}${watched(item.id) ? '<span class="seen">✓</span>' : ""}</span>
+    <span class="thumb"><img src="${esc(item.poster ?? "")}" alt="" loading="lazy">${threeSong(item) ? '<span class="card-badge">✨ New</span>' : badge}${watched(item.id) ? '<span class="seen">✓</span>' : ""}</span>
     <span class="video-title">${esc(item.title)}</span>${extra}
   </a>`;
-const groupCard = (href, g, list, noun) => {
+// A lesson's card, with its quiz stars; `mark` puts a small "Classic" on an old one (where old and new are side by side).
+const lessonCard = (l, mark = false) => card(`#/lesson/${l.id}`, l, l.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(l.id).stars)}</span>` : "", mark && isClassic(l) ? CLASSIC_BADGE : "");
+const CLASSIC_BADGE = '<span class="card-badge classic">Classic</span>';
+const courseCard = (c, mark = false) => groupCard(`#/course/${c.id}`, c, LIB.lessons, "lessons", mark && isClassicCourse(c, LIB.lessons) ? CLASSIC_BADGE : "", isClassicCourse(c, LIB.lessons));
+const groupCard = (href, g, list, noun, badge = "", old = false) => {
   const first = list.find((x) => x.id === g.items[0]);
   const done = g.items.filter(watched).length;
   const sid = noun === "lessons" ? sceneIdForCourse(g) : null, scene = sid && SCENES[sid];
   const thumb = scene
-    ? `<span class="thumb course-scene-thumb" style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"><canvas class="course-thumb-canvas" data-scene="${esc(sid)}" aria-hidden="true"></canvas></span>`
-    : `<span class="thumb"><img src="${esc(first?.poster ?? "")}" alt="" loading="lazy"></span>`;
+    ? `<span class="thumb course-scene-thumb${old ? " classic-thumb" : ""}" style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"><canvas class="course-thumb-canvas" data-scene="${esc(sid)}" aria-hidden="true"></canvas>${badge}</span>`
+    : `<span class="thumb"><img src="${esc(first?.poster ?? "")}" alt="" loading="lazy">${badge}</span>`;
   return `
     <a class="video-card group-card" href="${href}">
       ${thumb}
@@ -179,7 +185,7 @@ const shelf = (emoji, title, blurb, cards, all) => `
   <section class="shelf">
     <div class="shelf-head">
       <h2 class="shelf-title"><span aria-hidden="true">${emoji}</span> ${title}</h2>
-      ${all ? `<a class="btn small see-all" href="#/all/${all}">See all ▸</a>` : ""}
+      ${all ? `<a class="btn small see-all" href="#/${all === "classic" ? all : `all/${all}`}">See all ▸</a>` : ""}
     </div>
     <p class="muted shelf-blurb">${blurb}</p>
     <div class="shelf-row">${cards}</div>
@@ -204,8 +210,8 @@ function jesseCard() {
 // Every list, as cards: home shelves and the "See all" pages use the same ones.
 const newest = (list) => [...list].reverse();
 const LISTS = {
-  courses: { emoji: "🎓", title: "Courses", blurb: "Lessons in order, one after another.", cards: () => [...jesseCard(), ...LIB.courses.map((c) => groupCard(`#/course/${c.id}`, c, LIB.lessons, "lessons"))] },
-  lessons: { emoji: "📚", title: "Lessons", blurb: "Watch, and try the quiz.", cards: () => newest(LIB.lessons).map((l) => card(`#/lesson/${l.id}`, l, l.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(l.id).stars)}</span>` : "")) },
+  courses: { emoji: "🎓", title: "Courses", blurb: "Lessons in order, one after another.", cards: () => [...jesseCard(), ...split(LIB).courses.map((c) => courseCard(c))] },
+  lessons: { emoji: "📚", title: "Lessons", blurb: "Watch, and try the quiz.", cards: () => newest(split(LIB).lessons).map((l) => lessonCard(l)) },
   albums: { emoji: "💿", title: "Albums", blurb: "Songs that play one after another.", cards: () => LIB.albums.map((a) => groupCard(`#/album/${a.id}`, a, LIB.songs, "songs")) },
   songs: { emoji: "🎵", title: "Songs", blurb: "Sing and dance!", cards: () => newest(LIB.songs).map((s) => card(`#/song/${s.id}`, s)) },
   hymns: { emoji: "🎶", title: "Hymns", blurb: "Tap one and sing along. The words light up.", cards: () => hymnsInOrder(seasonOn(seasonToday())?.id).map(hymnCard) },
@@ -244,14 +250,15 @@ function comingShelf() {
 function seasonShelf() {
   const se = seasonOn(seasonToday());
   if (se.id === "ordinary") return "";
-  const courses = LIB.courses.filter((c) => matchesSeason(c, se.id)), albums = LIB.albums.filter((a) => matchesSeason(a, se.id));
-  const lessons = storyOrder(newest(LIB.lessons).filter((l) => matchesSeason(l, se.id)), se.id);   // Christmas: in story order, the old videos last
+  const inSeason = LIB.lessons.filter((l) => matchesSeason(l, se.id)), anyNew = inSeason.some((l) => !isClassic(l));
+  const courses = LIB.courses.filter((c) => matchesSeason(c, se.id) && !(anyNew && isClassicCourse(c, LIB.lessons))), albums = LIB.albums.filter((a) => matchesSeason(a, se.id));
+  const lessons = seasonMix(storyOrder(newest(inSeason), se.id));   // Christmas: in story order; the classics only while a season has few new ones
   const songs = newest(LIB.songs).filter((x) => matchesSeason(x, se.id));
   const cards = [
     ...(se.id === "advent" ? jesseCard() : []),
-    ...courses.map((c) => groupCard(`#/course/${c.id}`, c, LIB.lessons, "lessons")),
+    ...courses.map((c) => courseCard(c, true)),
     ...albums.map((a) => groupCard(`#/album/${a.id}`, a, LIB.songs, "songs")),
-    ...lessons.map((l) => card(`#/lesson/${l.id}`, l, l.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(l.id).stars)}</span>` : "")),
+    ...lessons.map((l) => lessonCard(l, true)),
     ...songs.map((x) => card(`#/song/${x.id}`, x)),
   ].slice(0, 12);
   if (!cards.length) return "";
@@ -282,9 +289,9 @@ function wireSearch() {
   const input = app.querySelector(".watch-search input"), out = app.querySelector(".watch-search-results");
   const clear = app.querySelector(".watch-search-clear");
   let stopThumbs = () => {}, sayTimer = 0, lastSaid = "";
-  const cardFor = ({ kind, item }) => kind === "course" ? groupCard(`#/course/${item.id}`, item, LIB.lessons, "lessons")
+  const cardFor = ({ kind, item }) => kind === "course" ? courseCard(item, true)
     : kind === "album" ? groupCard(`#/album/${item.id}`, item, LIB.songs, "songs")
-    : kind === "lesson" ? card(`#/lesson/${item.id}`, item, item.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(item.id).stars)}</span>` : "")
+    : kind === "lesson" ? lessonCard(item, true)
     : card(`#/song/${item.id}`, item);
   const show = (q, { quiet = false } = {}) => {
     stopThumbs(); clearTimeout(sayTimer);
@@ -314,7 +321,8 @@ const HOME_SCROLL = "watch:homeScroll";
 function viewHome() {
   // in a church season (Advent, Christmas, Lent…), the lesson and song of the day come from that season's own, when it has some (his ask, Dec 17)
   const se = seasonOn(seasonToday()), inSeason = (list) => { const fit = se ? list.filter((x) => matchesSeason(x, se.id)) : []; return fit.length ? fit : list; };
-  const lesson = ofTheDay(inSeason(LIB.lessons), 0), song = ofTheDay(inSeason(LIB.songs), 3), hymn = ofTheDay(hymnsOfSeason(se?.id), 5);
+  const mine = inSeason(LIB.lessons), fresh = mine.filter((l) => !isClassic(l));   // a new lesson when the season has one, else a classic
+  const lesson = ofTheDay(fresh.length ? fresh : mine, 0), song = ofTheDay(inSeason(LIB.songs), 3), hymn = ofTheDay(hymnsOfSeason(se?.id), 5);
   const today = (href, label, item, extra = "") => `<a class="today-card" href="${href}">
         <span class="today-label">${label}</span>
         <span class="thumb"><img src="${esc(item.poster ?? "")}" alt=""></span>
@@ -336,6 +344,7 @@ function viewHome() {
     ${seasonShelf()}
     ${comingShelf()}
     ${Object.entries(LISTS).map(([k, L]) => shelf(L.emoji, L.title, L.blurb, L.cards().slice(0, 12).join(""), k)).join("")}
+    ${classicShelf()}
     ${stickerBook()}
     ${STICKER_WORLD && !S.stickers().length ? `<p class="center"><a class="btn world-link" href="${STICKER_WORLD}">🌍 Play in Sticker World</a></p>` : ""}`;
   app.querySelector("[data-say]")?.addEventListener("click", (e) => speak(e.currentTarget.dataset.say, { force: true }));
@@ -369,6 +378,27 @@ function viewAll(kind) {
   return mountCourseThumbs(app);
 }
 
+// ───────── Classic Videos: the first video lessons, by topic, then the ones in no course ─────────
+
+function classicShelf() {
+  const { courses, loose } = split(LIB).classic, cards = [...courses.map((c) => courseCard(c)), ...newest(loose).map((l) => lessonCard(l))];
+  return cards.length ? shelf(CLASSIC.emoji, CLASSIC.title, CLASSIC.blurb, cards.slice(0, 12).join(""), "classic") : "";
+}
+function viewClassic() {
+  const { courses, loose, lessons } = split(LIB).classic;
+  if (!lessons.length) { location.hash = "#/"; return; }
+  app.innerHTML = `
+    <section class="watch watch-library">
+      <div class="watch-top"><a class="btn library-back" href="#/"><span aria-hidden="true">←</span> Back</a>
+        <h1 class="watch-title collection-heading">${CLASSIC.title}<span class="muted small course-of">${lessons.length} videos</span></h1></div>
+      <p class="muted center">${CLASSIC.blurb}</p>
+      ${courses.length ? `<div class="video-grid">${courses.map((c) => courseCard(c)).join("")}</div>` : ""}
+      ${loose.length ? `<h2 class="shelf-title classic-more">More classic videos</h2><div class="video-grid">${newest(loose).map((l) => lessonCard(l)).join("")}</div>` : ""}
+    </section>`;
+  speak(`${CLASSIC.title}. ${CLASSIC.blurb}`);
+  return mountCourseThumbs(app);
+}
+
 // ───────── a course ─────────
 
 function viewCourse(id) {
@@ -384,7 +414,7 @@ function viewCourse(id) {
   const seen = items.filter((l) => watched(l.id)).length;
   app.innerHTML = `
     <section class="watch course-page">
-      <a class="back-pill" href="#/">← All courses</a>
+      <a class="back-pill" href="${isClassicCourse(c, LIB.lessons) ? "#/classic" : "#/"}">← ${isClassicCourse(c, LIB.lessons) ? CLASSIC.title : "All courses"}</a>
       <div class="course-hero${scene ? " has-scene" : ""}"${heroStyle}>
         <div class="course-text">
           <span class="course-emoji" aria-hidden="true">${c.emoji}</span>

@@ -6,8 +6,8 @@
 #   id        its lesson id in Watch & Sing (a redo keeps the old video's id, so links and stars keep working)
 #   title     what it's called
 #   course    the workshop course it's made in (courses/<course>/)
-#   replaces  the old Watch & Sing video(s) it takes the place of; the first is the one whose place it takes, the rest are
-#             folded into it and hidden when it's sent
+#   replaces  the old Watch & Sing video(s) on the same subject. None are hidden or deleted: they stay in Classic Videos
+#             (his decision, Dec 22, 2026)
 #   old       the old script(s) to start from (plan/old-scripts/<id>.txt), when it isn't the same as `replaces`
 #   lesson    the lesson folder once it exists (<course>/<folder>)
 #   status    todo → script (drafted by Claude, quotes checked) → approved (he approved the script and quiz) →
@@ -92,13 +92,14 @@ videos:
         - {slug: empty-tomb, label: Empty stone tomb, note: "Rock tomb with the round stone rolled aside (shared with Easter/Pascha)"}
         - {slug: gospel-book, label: Four Gospels, note: "Golden Gospel book for Matthew, Mark, Luke, and John (shared across lessons)"}
   - {id: what-is-the-ascension, title: "What Is the Ascension?", course: believe, status: done, lesson: believe-3d/10-what-is-the-ascension, note: "approved Dec 21, 2026"}
-  - {id: who-is-the-holy-spirit, title: "Who Is the Holy Spirit?", course: believe, status: todo, note: "and Pentecost"}
+  - {id: who-is-the-holy-spirit, title: "Who Is the Holy Spirit?", course: believe, status: done, lesson: believe-3d/11-who-is-the-holy-spirit, note: "and Pentecost; approved Dec 22, 2026"}
   - id: what-is-the-church
     title: "What Is the Church?"
     course: believe
-    status: todo
-    replaces: [what-is-the-byzantine-catholic-church-byzantine-ca]
-    note: "one Church, East and West, with the Pope"
+    status: done
+    lesson: believe-3d/12-what-is-the-church
+    old: [what-is-the-byzantine-catholic-church-byzantine-ca]
+    note: "one Church, East and West, with the Pope; approved Dec 22, 2026. The old Byzantine Catholic Church video stays up (Classic Videos)"
     voxels:
       characters:
         - {slug: pope-idle, label: The Pope, note: "Leader in Rome uniting East and West (shared across lessons)"}
