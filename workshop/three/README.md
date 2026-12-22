@@ -43,7 +43,11 @@ The tall people are cast like anyone: `figure: tall-host-idle` (`tall-priest-`: 
 jacket), `size: 0.9302`. A priest at a liturgy is vested. They are drawn in real colors, all alike: give each person their own with
 `look: { skin: "#80502c", hair: "#14100e", eyes: "#120b07" }` (what you leave out stays as drawn; skins we use, fair to
 deep: `#f0c69a` `#e2b085` `#d9a877` `#c99263` `#b9824f` `#a8703f` `#80502c` `#5e3a20`; hair: `#14100e` black, `#2e1c10`,
-`#4a2a16`, `#8a4a22` auburn, `#b98b45` blond, `#6c6c72` grey). A mix in every lesson, and no music. The thumbnail:
+`#4a2a16`, `#8a4a22` auburn, `#b98b45` blond, `#6c6c72` grey). A mix in every lesson, and no music. **Quotations over the whole picture:**
+`quotes: motion` (his pick, Dec 22, 2026): each quotation fills the picture and every word comes in as the voice says
+it; 20 words or fewer is `candle` (dark church, beams, dust, glowing words), longer is `page` (a missal's page: red rule,
+ribbon, big first letter); `quote: { …, motion: page | candle | off }` chooses by hand; the quotation stays 1.9 s after
+its last word (its source comes in then), so the lesson gets about 1.4 s longer for each. Works in any 3D lesson. The thumbnail:
 `poster: { at: 30, side: right }` (the lesson at that second, its title large in the lower left or right; the studio's
 `/three?id=…&poster=1`; without it the poster is the title card). A big painting:
 the `gallery` kit. First lesson: `courses/grown-ups-3d/01-confession`. Lessons without these are unchanged.

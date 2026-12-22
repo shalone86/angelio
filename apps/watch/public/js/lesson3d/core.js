@@ -201,7 +201,9 @@
       const kind = !A ? null : A.tap ? "tap" : A.build ? "build" : A.write ? "teach" : "choose";
       const n = kind === "build" ? A.build.length : kind === "tap" && Array.isArray(A.tap) ? A.tap.length : 1;   // tap: [a, b, b]: several taps, one after another
       const auto = A ? A.auto ?? 1.5 : 0, gap = A ? A.gap ?? 1.2 : 0;
-      const dur = A ? spoken + auto + (n - 1) * gap + (A.hold ?? 3) : Math.max(spoken + (s.pad ?? 0.5), s.hold ?? 0);
+      // (a quotation that takes the whole picture, `quotes: motion`, stays a moment after its last word: its source comes in then)
+      const rest = lesson.quotes === "motion" && s.quote && s.quote.motion !== "off" ? 1.9 : 0.5;
+      const dur = A ? spoken + auto + (n - 1) * gap + (A.hold ?? 3) : Math.max(spoken + (s.pad ?? rest), s.hold ?? 0);
       const sec = { id: s.id, t0: t, t1: t + dur, words, spoken, audio: s.audio, say: s.say, quote: s.quote, src: s, recapOf: s.recapOf };
       if (s.recap === "all") recapAt = t;
       if (A) {

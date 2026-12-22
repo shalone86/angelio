@@ -29,9 +29,10 @@ way after his approval (no music, its people varied): say so when he next looks.
 **His next notes the same day, done:** the priests are vested (`tall-priest-mass`: alb and chasuble;
 `tall-priest-east`: sticharion, epitrachelion, gold phelonion, with a shot of his own in the Eastern church), and
 the groom's pocket square stays on its side when he walks.
-**Next step (his wish, Dec 22):** a **full-screen motion graphic for the Catechism quotes** ("staring at these 3d
-characters too long is boring… each word is animating in nicely and maybe there's some other motion lines"), to
-workshop first and then add to the older videos too: section 13.
+**Quotations over the whole picture (his wish, Dec 22):** six try-outs, he picked two (Missal page, Candlelight;
+short quotes one, long the other), and they are in the player: `quotes: motion` (section 13). Both finished videos
+(Confession remade with no music and the varied people; Marriage) were sent to him Dec 22.
+**Next step:** his answer on turning the quotations on in Confession and Marriage (their videos would be made again).
 **Before that (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script approved,
 voice made** (section 10); now his approval of the lesson (the click-along artifact, and the MP4). B, the player's buttons in the missal look: **done**, section 8. C, onto
 catholiccourses.org: **his choice: revamp the site first** (section 11); next there is a short plan for the revamp
@@ -325,7 +326,7 @@ lesson at that second, its title large in the lower left or right (the studio's 
 **Doesn't:** change the kids' 3D lessons (their thumbnails are the hero pictures, `thumb:`), or go anywhere by itself:
 the courses site will take them from `thumbs/`.
 
-## 13. Quote motion graphics: six try-outs (he picks)
+## 13. Quote motion graphics: six try-outs, his two in the player
 
 His wish (Dec 22): "staring at these 3d characters too long is boring, so I want to make a full screen motion graphic
 for catechism quotes where each word is animating in nicely and maybe there's some other motion lines… Since this is
@@ -345,8 +346,17 @@ all code, it should be easy to add it in to older videos later."
 **Does:** fills the whole picture; every word comes in when the voice says it (the voice's own word timings); the
 marked words get their color and a line that follows the voice; the source at the end. Plain canvas drawing: no
 video files, nothing to download.
-**Doesn't yet:** live in the lesson player. Try-outs only: `tryout/quote-motion.js` (one `draw(c, t, Q, W, H)` a
-style), `node tryout/quote-motion-page.cjs` makes the one-file page with the real voice.
-**Next step:** he picks; the style moves into `workshop/three/player.js` as an option for quote cards (a lesson
-line, so older videos get it by adding that line), with a test and a row in `docs/3d-tricks.md`.
+**His pick (Dec 22):** 1 (Missal page) and 2 (Candlelight); "Short quotes use one, long quotes the other".
+**Built:** `quotes: motion` in a lesson's file (one line, so older videos get it by adding that line). 20 words or
+fewer: Candlelight; longer: Missal page (my choice of which is which: few words can be big and glow; many words read
+best as a page). `quote: { motion: page | candle | off }` chooses by hand. The quotation stays 1.9 s after its last
+word, so a lesson gets about 1.4 s longer for each quotation.
+
+![In the Marriage lesson: the scene before; the short quotation with its source; the long one as it is read, then with its source](quote-motion-lesson.jpg)
+
+**Doesn't:** change Confession or Marriage yet: both are approved as they are, so the line is not in them. Turning
+it on means making their videos again (each about 8 s longer) and his look at them.
+**The other four** stay in `tryout/quote-motion.js` (one `draw(c, t, Q, W, H)` a style);
+`node tryout/quote-motion-page.cjs` makes the one-file page with the real voice.
+**Next step:** his answer on turning it on in the two finished lessons.
 

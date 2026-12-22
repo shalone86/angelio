@@ -191,6 +191,26 @@ test("3D rooms: `caravaggio:` turns the room's lights down and adds one warm sha
   assert.deepEqual(Object.keys(set.shots), ["wide", "close"]);
 });
 
+test("3D quotation over the whole picture (`quotes: motion`): it rests after its last word; candle for a short one, page for a long one", () => {
+  // his wish and his pick, Dec 22, 2026: "a full screen motion graphic for catechism quotes where each word is animating in nicely"
+  const C = loadCore();
+  const mk = (extra, q = {}) => ({ stage: { set: "church", cast: {} }, ...extra, sections: [
+    { id: "q", say: "One two three.", words: [[0.5, 0.8, "One"], [0.9, 1.2, "two"], [1.3, 1.9, "three."]], dur: 2.2, quote: { cite: "Catechism 1", ...q } },
+    { id: "n", say: "Next.", words: [[0.2, 0.6, "Next."]], dur: 1 }] });
+  const len = (l) => { const s = C.compile(l).sections[0]; return +(s.t1 - s.t0).toFixed(2); };
+  assert.equal(len(mk({})), 2.8, "a card over the scene: half a second after the words, as before");
+  assert.equal(len(mk({ quotes: "motion" })), 4.2, "over the whole picture: it stays while its source comes in");
+  assert.equal(len(mk({ quotes: "motion" }, { motion: "off" })), 2.8, "`motion: off` on one quotation: the card, and the card's timing");
+  const own = mk({ quotes: "motion" }); own.sections[0].pad = 0.8;
+  assert.equal(len(own), 3.1, "a section's own `pad:` still wins");
+  const player = fs.readFileSync(path.join(ROOT, "three", "player.js"), "utf8");
+  assert.match(player, /const MOTION = LESSON\.quotes === "motion";/);
+  assert.match(player, /s\.quote\.motion === "page" \|\| s\.quote\.motion === "candle" \? s\.quote\.motion : s\.words\.length <= 20 \? "candle" : "page"/);
+  assert.match(player, /if \(motion\) motionQuote\(c, o, t, qs, qc, kq, motion, W, H\);\n\s+else if \(kq > 0 && qs && MISSAL\)/, "without it, the cards as before");
+  assert.match(player, /if \(o\.cc && kq < 0\.3 /, "no captions under a quotation: it is the text");
+  for (const look of ["candle", "page"]) assert.match(player, new RegExp(`\\n    ${look}\\(c, t, Q, W, H`), `the "${look}" look`);
+});
+
 test("3D thumbnail: `poster: { at }` shows the lesson at that second with only its title, large; without it, the title card as before", () => {
   const player = fs.readFileSync(path.join(ROOT, "three", "player.js"), "utf8");
   assert.match(player, /const POSTER = document\.body\.classList\.contains\("poster"\) && LESSON\.poster \? LESSON\.poster : null;/);

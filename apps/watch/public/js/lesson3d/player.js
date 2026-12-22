@@ -113,6 +113,155 @@
     if (c && c.off != null && c.was && c.was.kind === kind) return 1 - smooth((t - c.off) / 0.5);
     return 0;
   }
+  // ───────── a quotation that takes the whole picture (`quotes: motion`) ─────────
+  // His wish, Dec 22, 2026: "staring at these 3d characters too long is boring, so I want to make a full screen motion
+  // graphic for catechism quotes where each word is animating in nicely". With `quotes: motion` in lesson.yml a
+  // quotation fills the picture instead of sitting on a card over the scene, and each word comes in when the voice
+  // says it. Two looks, his pick from six try-outs: a short quotation (20 words or fewer) is "candle" (a dark church,
+  // slow beams of light, dust in the air, words that glow in); a long one is "page" (a missal's page: a red rule that
+  // draws itself, a ribbon, a big first letter). `quote: { motion: page | candle | off }` chooses by hand.
+  // Both are drawn 1280 wide from the clock alone, so the screen and the MP4 get the same picture.
+  const MOTION = LESSON.quotes === "motion";
+  const motionOf = (s) => (!MOTION || !s || !s.quote || !s.words.length || s.quote.motion === "off" ? null
+    : s.quote.motion === "page" || s.quote.motion === "candle" ? s.quote.motion : s.words.length <= 20 ? "candle" : "page");
+  const out3 = (x) => 1 - Math.pow(1 - clamp(x), 3), backOut = (x) => { x = clamp(x); return 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2); };
+  const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };   // steady: the same on every frame
+  // (typewriter quotation marks and apostrophes inside a quotation are set as a book sets them; the words don't change)
+  const curly = (w) => w.replace(/^\.\.\.$/, "…").replace(/^"/, "“").replace(/^'/, "‘").replace(/"(?=[.,;:!?]*$)/, "”").replace(/'(?=[.,;:!?]*$)/, "’").replace(/'/g, "’");
+  const wordIn = (Q, i, t) => (t - Q.words[i][0] + 0.12) / 0.45;      // how far in a word is: it starts a moment before it is said
+  /** A quotation's words set in lines no wider than maxW, at the biggest of `sizes` that keeps to maxLines.
+   *  o.indent(line, size): room kept free at a line's start (the big first letter); o.left: lines start together. */
+  function setQuote(c, texts, weight, sizes, maxW, maxLines, cx, cy, o = {}) {
+    let size, lines;
+    for (size of sizes) {
+      c.font = `${weight} ${size}px ${FONT_T}`;
+      const sp = c.measureText(" ").width, ind = (l) => (o.indent ? o.indent(l, size) : 0); let w = ind(0);
+      lines = [[]];
+      texts.forEach((text, i) => {
+        const ww = c.measureText(text).width;
+        if (w + ww > maxW && lines[lines.length - 1].length) { lines.push([]); w = ind(lines.length - 1); }
+        lines[lines.length - 1].push({ i, text, w: ww, x: w }); w += ww + sp;
+      });
+      if (lines.length <= maxLines) break;
+    }
+    const lh = size * 1.32, h = lines.length * lh, end = (l) => l[l.length - 1].x + l[l.length - 1].w, blockW = Math.max(...lines.map(end)), out = [];
+    lines.forEach((l, li) => { const x0 = o.left ? cx - blockW / 2 : cx - end(l) / 2; for (const wd of l) out.push({ ...wd, x: x0 + wd.x, y: cy - h / 2 + lh * li + size * 0.86, line: li }); });
+    return Object.assign(out, { size, lh, top: cy - h / 2, bottom: cy + h / 2, x0: cx - blockW / 2, x1: cx + blockW / 2, font: `${weight} ${size}px ${FONT_T}` });
+  }
+  /** A line that draws itself: k of the way along its points. */
+  function drawnLine(c, pts, k) {
+    if (k <= 0) return; let total = 0; const seg = [];
+    for (let i = 0; i + 1 < pts.length; i++) { const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(d); total += d; }
+    let left = total * clamp(k); c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 0; i < seg.length && left > 0; i++) { const f = Math.min(1, left / seg[i]); c.lineTo(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f); left -= seg[i]; }
+    c.stroke();
+  }
+  /** The line under a quotation's marked words: it follows the voice (one piece for each line of words). */
+  function markLine(c, t, Q, words, color, lw) {
+    const hw = words.filter((w) => Q.hl.has(w.i)); if (!hw.length) return;
+    const a = Q.words[hw[0].i][0], b = Q.words[hw[hw.length - 1].i][1], k = clamp((t - a) / Math.max(0.2, b - a)); if (k <= 0) return;
+    let done = hw.reduce((n, w) => n + w.w, 0) * k;
+    c.strokeStyle = color; c.lineWidth = lw; c.lineCap = "round";
+    for (const line of new Set(hw.map((w) => w.line))) {
+      const l = hw.filter((w) => w.line === line), x0 = l[0].x, x1 = l[l.length - 1].x + l[l.length - 1].w, part = l.reduce((n, w) => n + w.w, 0), f = clamp(done / part); done -= part;
+      if (f > 0) { c.beginPath(); c.moveTo(x0, l[0].y + words.size * 0.22); c.lineTo(x0 + (x1 - x0) * f, l[0].y + words.size * 0.22); c.stroke(); }
+    }
+    c.lineCap = "butt";
+  }
+  const QUOTE_LOOKS = {
+    /** Candlelight (short quotations). px: canvas pixels to one unit here (a glow's blur is counted in pixels). */
+    candle(c, t, Q, W, H, px) {
+      const s = t - Q.at;
+      c.fillStyle = "#0c0705"; c.fillRect(0, 0, W, H);
+      const br = 1 + 0.025 * Math.sin(s * 1.7) + 0.015 * Math.sin(s * 4.3);                 // the flame breathes
+      let g = c.createRadialGradient(W * 0.5, H * 0.44, 0, W * 0.5, H * 0.44, H * 0.95 * br);
+      g.addColorStop(0, "rgba(150,78,26,0.62)"); g.addColorStop(0.5, "rgba(84,40,14,0.36)"); g.addColorStop(1, "rgba(12,7,5,0)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.save(); c.globalCompositeOperation = "lighter"; const ox = W * 0.1, oy = -H * 0.3, kb = smooth(s / 1.2);
+      for (let i = 0; i < 7; i++) {                                                       // beams from a high window, turning slowly
+        const a = 0.5 + i * 0.105 + Math.sin(s * 0.16 + i * 1.9) * 0.03, half = 0.016 + rnd(i) * 0.02, L = W * 1.7;
+        g = c.createLinearGradient(ox, oy, ox + Math.cos(a) * L, oy + Math.sin(a) * L);
+        g.addColorStop(0, `rgba(255,206,130,${0.17 * kb})`); g.addColorStop(0.75, "rgba(255,196,120,0.03)"); g.addColorStop(1, "rgba(255,196,120,0)");
+        c.fillStyle = g; c.beginPath(); c.moveTo(ox, oy); c.lineTo(ox + Math.cos(a - half) * L, oy + Math.sin(a - half) * L); c.lineTo(ox + Math.cos(a + half) * L, oy + Math.sin(a + half) * L); c.closePath(); c.fill();
+      }
+      for (let i = 0; i < 54; i++) {                                                      // dust in the light
+        const x = (rnd(i) * W + s * (5 + rnd(i + 9) * 11)) % W, y = H - ((rnd(i + 3) * H + s * (7 + rnd(i + 5) * 13)) % H);
+        c.fillStyle = `rgba(255,214,150,${(0.1 + 0.34 * Math.abs(Math.sin(s * (0.5 + rnd(i + 11)) + i))) * kb})`;
+        c.beginPath(); c.arc(x, y, 0.9 + rnd(i + 7) * 1.9, 0, 7); c.fill();
+      }
+      c.restore();
+      const words = setQuote(c, Q.words.map((w) => w[2]), 800, [70, 62, 56, 50, 44, 40], W - 260, 5, W / 2, H * 0.45);
+      c.font = words.font;
+      for (const wd of words) {
+        const p = wordIn(Q, wd.i, t); if (p <= 0) continue;
+        const e = out3(p), hi = Q.hl.has(wd.i), sc = 1 + (1 - e) * 0.14;
+        c.save(); c.translate(wd.x + wd.w / 2, wd.y - words.size * 0.3 + (1 - e) * 12); c.scale(sc, sc);
+        c.globalAlpha = e; c.shadowColor = hi ? "rgba(255,196,90,0.95)" : "rgba(255,206,140,0.8)"; c.shadowBlur = (6 + 34 * (1 - clamp(p / 2.4))) * px;
+        c.fillStyle = hi ? "#f3c665" : "#f6ecd6"; c.fillText(wd.text, -wd.w / 2, words.size * 0.3); c.restore();
+      }
+      const marked = words.filter((w) => Q.hl.has(w.i)), last = marked[marked.length - 1];
+      const sk = last ? clamp((t - Q.words[last.i][1]) / 0.5) : 0;                         // a little star once the marked words are said
+      if (sk > 0) {
+        const x = last.x + last.w + 16, y = last.y - words.size * 0.62, r = 19 * backOut(sk) * (0.6 + 0.4 * Math.sin(s * 5));
+        c.fillStyle = "#ffe2a0"; c.beginPath(); for (let j = 0; j < 8; j++) { const an = j * Math.PI / 4, q = j % 2 ? r * 0.28 : r; c.lineTo(x + Math.cos(an) * q, y + Math.sin(an) * q); } c.fill();
+      }
+      const ek = smooth((t - Q.t1 - 0.1) / 0.8);                                           // the source, once the last word is said
+      if (ek > 0) {
+        const y = words.bottom + 44; c.strokeStyle = "rgba(217,164,65,0.9)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(W / 2 - 190 * ek, y); c.lineTo(W / 2 + 190 * ek, y); c.stroke();
+        c.globalAlpha = ek; c.fillStyle = "#e9b45a"; c.font = `900 24px ${FONT_T}`; spaced(c, Q.cite, W / 2 - spaced(c, Q.cite, 0, 0, 3.8, false) / 2, y + 42, 3.8); c.globalAlpha = 1;
+      }
+    },
+    /** The missal's page (long quotations). */
+    page(c, t, Q, W, H) {
+      const s = t - Q.at;
+      c.fillStyle = "#f3e8cf"; c.fillRect(0, 0, W, H);
+      let g = c.createRadialGradient(W / 2, H * 0.45, H * 0.2, W / 2, H / 2, H * 0.95);
+      g.addColorStop(0, "rgba(255,251,238,0.55)"); g.addColorStop(1, "rgba(134,92,38,0.32)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      const bx = ((s * 46) % (W + 700)) - 350; g = c.createLinearGradient(bx - 220, 0, bx + 220, 0);          // a soft light drifting across the page
+      g.addColorStop(0, "rgba(255,255,245,0)"); g.addColorStop(0.5, "rgba(255,255,245,0.16)"); g.addColorStop(1, "rgba(255,255,245,0)");
+      c.save(); c.transform(1, 0, -0.35, 1, 0, 0); c.fillStyle = g; c.fillRect(bx - 220, 0, 440 + H * 0.4, H); c.restore();
+      const k = smooth(s / 1.2), frame = (m, lw) => { c.strokeStyle = RED; c.lineWidth = lw; drawnLine(c, [[m, m], [W - m, m], [W - m, H - m], [m, H - m], [m, m]], k); };
+      frame(30, 3); frame(42, 1);                                                          // the double rule draws itself round the page
+      const rb = out3((s - 0.2) / 0.9) * 190; c.fillStyle = "#8f1d18";                      // a ribbon comes down
+      c.beginPath(); c.moveTo(W - 132, 0); c.lineTo(W - 100, 0); c.lineTo(W - 100, rb); c.lineTo(W - 116, rb - 14); c.lineTo(W - 132, rb); c.closePath(); c.fill();
+      // the words beside a first letter two lines tall (the first word goes on without it)
+      const texts = Q.words.map((w) => w[2]), cap = /^[A-Za-z]/.test(texts[0]) ? texts[0][0].toUpperCase() : "", CAP = 2.9;
+      if (cap) texts[0] = texts[0].slice(1);
+      const capFont = (size) => `800 ${size * CAP}px ${FONT_D}`;
+      const words = setQuote(c, texts, 700, [68, 62, 56, 52, 46, 42, 38], W - 300, 5, W / 2, H * 0.47, { left: true, indent: (l, size) => { if (!cap || l > 1) return 0; c.save(); c.font = capFont(size); const w = c.measureText(cap).width + size * 0.16; c.restore(); return w; } });
+      if (cap) { const ck = out3((s - 0.15) / 0.7); c.globalAlpha = ck; c.fillStyle = RED; c.font = capFont(words.size); c.fillText(cap, words.x0 - 3, words.top + words.lh + words.size * 0.86 + (1 - ck) * 10); c.globalAlpha = 1; }
+      c.font = words.font;
+      for (const wd of words) {
+        const p = wordIn(Q, wd.i, t); if (p <= 0) continue;
+        const e = out3(p); c.globalAlpha = e; c.fillStyle = Q.hl.has(wd.i) ? RED : "#1b1410"; c.fillText(wd.text, wd.x, wd.y + (1 - e) * 12);
+      }
+      c.globalAlpha = 1; markLine(c, t, Q, words, RED, 3);
+      const ek = out3((t - Q.t1 - 0.15) / 0.7);                                            // the source: a small cross, red capitals, a gold rule growing to them
+      if (ek > 0) {
+        c.globalAlpha = ek; c.font = `900 24px ${FONT_T}`; const y = words.bottom + 58, w = spaced(c, Q.cite, 0, 0, 3.8, false), x = words.x1 - w;
+        c.fillStyle = RED; spaced(c, Q.cite, x, y, 3.8); c.fillRect(x - 24 - 1.25, y - 19, 2.5, 20); c.fillRect(x - 24 - 7, y - 13.5, 14, 2.5);
+        c.strokeStyle = "#d9a441"; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 48, y - 9); c.lineTo(x - 48 - 240 * ek, y - 9); c.stroke(); c.globalAlpha = 1;
+      }
+    },
+  };
+  let motionCv = null;
+  /** The quotation over the whole picture; while it fades in or out it is drawn aside, then laid over the scene. */
+  function motionQuote(c, o, t, qs, qc, kq, look, W, H) {
+    const Q = qs.motionQ || (qs.motionQ = { words: qs.words.map((w) => [w[0], w[1], curly(w[2])]), hl: qs.hl || new Set(), cite: qs.quote.cite, t1: qs.words[qs.words.length - 1][1] });
+    Q.at = qc && qc.at != null ? qc.at : qs.t0;
+    const px = o.scale * W / 1280;
+    let g = c;
+    if (kq < 1) {
+      const w = Math.round(W * o.scale), h = Math.round(H * o.scale);
+      if (!motionCv) motionCv = document.createElement("canvas");
+      if (motionCv.width !== w || motionCv.height !== h) { motionCv.width = w; motionCv.height = h; }
+      g = motionCv.getContext("2d");
+    }
+    g.save(); g.setTransform(px, 0, 0, px, 0, 0); g.globalAlpha = 1; g.textAlign = "left"; g.textBaseline = "alphabetic";
+    QUOTE_LOOKS[look](g, t, Q, 1280, 720, px);
+    g.restore();
+    if (g !== c) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = kq; c.drawImage(motionCv, 0, 0); c.restore(); }
+  }
+
   function sparkles(c, x, y, since, seed = "s", spread = 1) {
     for (let i = 0; i < 12; i++) {
       const r1 = hashStr(seed + i), r2 = hashStr(seed + "t" + i), k = clamp((since - r2 * 0.4) / 1.3);
@@ -332,12 +481,12 @@
     // quote card: the words light up as they are read
     const kq = cardK(st, t, "quote");
     const qc = st.card && (st.card.kind ? st.card : st.card.was), qs = (qc && TL.sections.find((s) => s.quote && s.id === qc.from)) || TL.sections.find((s) => s.quote);
-    if (kq > 0 && qs && MISSAL) {
+    const motion = kq > 0 ? motionOf(qs) : null;
+    if (motion) motionQuote(c, o, t, qs, qc, kq, motion, W, H);
+    else if (kq > 0 && qs && MISSAL) {
       // The missal look: no quotation marks (the source under it says whose words they are); the first letter big and red,
       // two lines tall, the words beside it; the highlighted words red. Words still come up as they are read.
       c.globalAlpha = kq;
-      // (typewriter quotation marks and apostrophes inside the quotation are set as a book sets them; the words don't change)
-      const curly = (w) => w.replace(/^\.\.\.$/, "…").replace(/^"/, "“").replace(/^'/, "‘").replace(/"(?=[.,;:!?]*$)/, "”").replace(/'(?=[.,;:!?]*$)/, "’").replace(/'/g, "’");
       const words = qs.words.map((w) => curly(w[2])), cap = /^[A-Za-z]/.test(words[0]) ? words[0][0].toUpperCase() : "";
       if (cap) words[0] = words[0].slice(1);
       const pw = Math.min(Math.max(W * 0.42, 370), 500), px = W - pw - 28, py = 26 + (1 - kq) * 10, pad = 30;
