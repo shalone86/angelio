@@ -18,7 +18,7 @@ His answers on the draft (Dec 21): the music stays (**Amazing Grace, quiet**); t
 site only** (not in the kids' Voxel Diorama, no stickers); the voice is made **on his Mac** (his local voices, not
 Cloudflare: "to save on cloudflare tokens, and the voices sound better").
 **Next step (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson (quotes and script first, for
-his approval); B, the interactive player's buttons in the missal look (not the kids' yellow); C, how the video and
+his approval); B, the interactive player's buttons in the missal look (not the kids' yellow): **done**, section 8; C, how the video and
 the interactive lesson get onto catholiccourses.org. Earlier list:
 the marriage lesson (the wedding set is ready, section 6), and getting finished videos onto the courses site.
 **Where it lives (his choice, Dec 21):** the lessons are made here, in `workshop/`, because the engine, his church,
@@ -135,9 +135,18 @@ The clip: `cards-missal.mp4` (31 seconds, no sound: the words come up as they wo
   words coming up as they are read, the source in red italics), questions and their answers, true or false, the
   "Let's remember" list, picture cards. Book letters (Spectral, a free font, packed into the lesson's own files, so
   nothing loads from another site and it works offline and in the video).
-- **Doesn't:** change the page around the video (buttons stay as they are). The tap rings and sparkles are still
-  the kids ones. No Studio switch yet: it is one line in the lesson file. The words in the pictures are
-  placeholders, except the quotation (exact, Catechism 1424).
+- **Doesn't:** The tap rings and sparkles are still the kids ones. No Studio switch yet: it is one line in the
+  lesson file. The words in the pictures are placeholders, except the quotation (exact, Catechism 1424).
+
+**The buttons around it** (Dec 22, his "B"): a missal lesson's page follows the cards: Play, the timeline, Play
+along / Just watch, the waiting label (`body.missal` in `workshop/three/page.html`; the player adds the class).
+
+![The grown-up controls, on a computer and on a phone](player-look.jpg)
+
+- **Does:** paper buttons with a red rule, red question marks on the timeline, book letters, a dark warm page.
+  Kids lessons are untouched (their bar is the same to the pixel).
+- **Doesn't:** make the answers bigger on an upright phone (they are drawn in the picture, small there, as in the
+  kids lessons). Checked in Chrome only: the slider may look a little different in Safari and Firefox.
 
 The five mock-ups he chose from (A, his cards in grown-up colors; B, museum label; C, dark and gold; D, missal page;
 E, no boxes):

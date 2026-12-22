@@ -18,6 +18,7 @@
   // red rubrics, a big red first letter on a quotation, square corners, a book's letters (kits/missal.js brings them;
   // Georgia when that kit isn't loaded). Any other lesson: the kids look, exactly as it was.
   const MISSAL = LESSON.cards === "missal", SERIF = "Georgia, 'Times New Roman', serif", RED = "#b3231d";
+  if (MISSAL) document.body.classList.add("missal");             // the page's controls too (page.html, body.missal)
   const FONT_D = MISSAL ? `'Missal Display', ${SERIF}` : "'Baloo 2', 'Trebuchet MS', sans-serif", FONT_T = MISSAL ? `Missal, ${SERIF}` : "Nunito, 'Segoe UI', sans-serif";
   const INK = MISSAL ? "#1b1410" : "#2a1a3a", CREAM = MISSAL ? "#f3e8cf" : "rgba(255,246,228,0.96)", GOLD = MISSAL ? "#d9a441" : "#f2b84b", VIOLET = MISSAL ? RED : "#6a2fa3";
   const newCanvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };

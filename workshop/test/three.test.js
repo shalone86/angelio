@@ -148,6 +148,13 @@ test("3D missal look (`cards: missal`): the missal kit brings a face for every l
   assert.ok(src.includes('LESSON.cards === "missal"'), "the look is asked for with `cards: missal`");
 });
 
+test("3D missal look: the page's controls follow too, only for `cards: missal` lessons", () => {
+  const page = fs.readFileSync(path.join(THREE, "page.html"), "utf8"), player = fs.readFileSync(path.join(THREE, "player.js"), "utf8");
+  assert.match(page, /body\.missal \.btn\{/);
+  assert.match(player, /const MISSAL = LESSON\.cards === "missal"/);
+  assert.deepEqual(player.match(/.*classList\.add\("missal"\)/g)?.map((l) => l.trim()), ['if (MISSAL) document.body.classList.add("missal")']);
+});
+
 test("3D rooms: `caravaggio:` turns the room's lights down and adds one warm shadow-casting spot; a lesson's own marks and shots join the set's", () => {
   const C = loadCore();
   class Color { constructor(c) { this.c = c; } }
