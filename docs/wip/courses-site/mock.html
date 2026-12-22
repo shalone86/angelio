@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catholic Courses site looks</title>
+<meta name="claude:search" content="Mock-ups for the new catholiccourses.org: the home page and a lesson page in three looks (Missal, Candlelight, Plain) to choose from. Nothing here is live.">
+<style>
+{{FONTS}}
+/* The plan: one page of markup, three looks set by tokens on body[data-look]. Phone first: one column,
+   the lessons' pictures as wide as the screen and first on the page, the first tap plays. */
+:root { color-scheme: light; }
+body[data-look="missal"] {
+  --page: #f1e6cc; --card: #f7efdc; --ink: #1b1410; --soft: #5e5142; --accent: #b3231d; --on-accent: #fbf3e0; --line: #c9b68f; --gold: #b98a2e;
+  --display: "Spectral", Georgia, serif; --body: "Spectral", Georgia, serif; --radius: 3px; --shadow: 0 2px 0 rgba(60, 30, 10, .12);
+}
+body[data-look="candle"] {
+  --page: #0e0805; --card: #1a110a; --ink: #f3e8cf; --soft: #b7a482; --accent: #e0aa4a; --on-accent: #1a0f06; --line: #3b2a17; --gold: #e0aa4a;
+  --display: "Spectral", Georgia, serif; --body: "Spectral", Georgia, serif; --radius: 4px; --shadow: 0 0 34px rgba(224, 150, 60, .16);
+}
+body[data-look="plain"] {
+  --page: #ffffff; --card: #f5f3ef; --ink: #1c1a18; --soft: #66605a; --accent: #b3231d; --on-accent: #ffffff; --line: #e4dfd6; --gold: #b3231d;
+  --display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --radius: 14px; --shadow: 0 6px 22px rgba(30, 20, 10, .10);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--page); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.5; padding-bottom: 132px; -webkit-text-size-adjust: 100%; }
+body[data-look="candle"] { color-scheme: dark; background: radial-gradient(900px 520px at 50% -80px, #3a1f0c 0%, #1a0e06 46%, #0e0805 78%) no-repeat, #0e0805; }
+body[data-look="missal"] { background: radial-gradient(1100px 700px at 50% 0, #f8f0dc 0%, #f1e6cc 60%, #e9dcbd 100%) no-repeat, #f1e6cc; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.site { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+
+/* the top line */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 16px 0 14px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: 22px; text-decoration: none; letter-spacing: .01em; background: none; border: 0; padding: 0; cursor: pointer; }
+.cross { position: relative; width: 16px; height: 22px; flex: none; }
+.cross::before, .cross::after { content: ""; position: absolute; background: var(--accent); }
+.cross::before { left: 6.5px; top: 0; width: 3px; height: 22px; }
+.cross::after { left: 0; top: 6px; width: 16px; height: 3px; }
+.top nav { display: flex; gap: 20px; font-size: 16px; }
+.top nav a { text-decoration: none; color: var(--soft); padding: 6px 0; }
+body[data-look="missal"] .top nav a, body[data-look="candle"] .top nav a { text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 600; }
+
+/* a rubric: the small line above a title */
+.rubric { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; color: var(--accent); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; }
+body[data-look="plain"] .rubric { letter-spacing: .08em; font-weight: 700; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 6vw, 46px); }
+h2 { font-size: 24px; }
+h3 { font-size: 20px; }
+body[data-look="plain"] h1, body[data-look="plain"] h2, body[data-look="plain"] h3 { font-weight: 750; letter-spacing: -.01em; }
+.lead { padding: 30px 0 8px; max-width: 34em; }
+.lead p { margin: 10px 0 0; color: var(--soft); font-size: 19px; }
+section { padding: 26px 0 6px; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+.head a { font-size: 16px; color: var(--accent); white-space: nowrap; }
+
+/* a lesson's picture, with its play mark */
+.shot { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: var(--shadow); border: 0; padding: 0; cursor: pointer; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+body[data-look="missal"] .shot { outline: 1px solid var(--accent); outline-offset: 4px; margin: 5px; width: calc(100% - 10px); }
+body[data-look="candle"] .shot { border: 1px solid #5a3d1c; }
+.play { position: absolute; right: 16px; top: 16px; width: 58px; height: 58px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; box-shadow: 0 4px 16px rgba(0, 0, 0, .4); }
+.play::after { content: ""; margin-left: 5px; border-left: 20px solid var(--on-accent); border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+.play.big { width: 74px; height: 74px; right: auto; top: 34%; left: 50%; transform: translate(-50%, -50%); }
+.play.big::after { border-left-width: 25px; border-top-width: 15px; border-bottom-width: 15px; margin-left: 7px; }
+.meta { margin: 10px 0 0; color: var(--soft); font-size: 16px; font-variant-numeric: tabular-nums; }
+.meta b { color: var(--ink); font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+.card { text-decoration: none; display: block; }
+.card h3 { margin-top: 12px; }
+
+/* plain lists: topics, the kids' line, my learning */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rows li { border-bottom: 1px solid var(--line); }
+.rows a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 2px; text-decoration: none; font-size: 19px; min-height: 56px; }
+.rows a::after { content: "›"; color: var(--accent); font-size: 24px; line-height: 1; }
+.band { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-top: 8px; }
+.band p { margin: 0; flex: 1 1 15em; }
+.band .small { color: var(--soft); font-size: 15px; display: block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: var(--radius); border: 1.5px solid var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 18px; text-decoration: none; cursor: pointer; }
+.btn.quiet { background: transparent; color: var(--accent); }
+body[data-look="plain"] .btn { border-radius: 999px; }
+
+/* the lesson page */
+.crumbs { padding: 18px 0 0; font-size: 15px; color: var(--soft); }
+.crumbs a { color: var(--accent); }
+.title { padding: 12px 0 16px; }
+.modes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.modes .btn { flex: 1 1 150px; }
+.note { color: var(--soft); font-size: 16px; margin: 10px 0 0; }
+.quotes { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.quotes li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+body[data-look="missal"] .quotes li { border-color: var(--accent); box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px rgba(179, 35, 29, .45); padding: 20px 22px; }
+.quotes blockquote { margin: 0; font-size: 19px; max-width: 36em; }
+body[data-look="missal"] .quotes blockquote::first-letter { color: var(--accent); font-weight: 600; font-size: 1.5em; line-height: 1; }
+.quotes cite { display: block; margin-top: 8px; font-style: normal; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); }
+.asks { margin: 0; padding-left: 1.3em; max-width: 36em; }
+.asks li { padding: 5px 0; }
+.asks li::marker { color: var(--accent); font-weight: 600; }
+.foot { margin-top: 34px; padding: 18px 0 8px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--soft); font-size: 16px; }
+.foot a { text-decoration: none; }
+body[data-page="home"] #lesson, body[data-page="lesson"] #home { display: none; }
+
+/* the mock-up's own switches (not part of the site) */
+.mock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: #17130f; color: #efe6d2; font: 600 14px/1.2 system-ui, sans-serif; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); display: grid; gap: 8px; box-shadow: 0 -6px 24px rgba(0, 0, 0, .35); }
+.mock div { display: flex; gap: 8px; align-items: center; max-width: 1040px; margin: 0 auto; width: 100%; }
+.mock span { flex: 0 0 46px; color: #a99a7c; font-weight: 500; }
+.mock button { flex: 1 1 0; min-height: 44px; border-radius: 8px; border: 1.5px solid #4b3f2e; background: #241d15; color: #efe6d2; font: inherit; cursor: pointer; padding: 0 6px; }
+.mock button[aria-pressed="true"] { background: #efe6d2; color: #17130f; border-color: #efe6d2; }
+@media (max-width: 420px) { .top nav { gap: 16px; } .brand { font-size: 20px; } }
+</style>
+</head>
+<body data-look="missal" data-page="home">
+<div class="site">
+  <header class="top">
+    <button class="brand" data-page="home"><span class="cross" aria-hidden="true"></span>Catholic Courses</button>
+    <nav aria-label="Site"><a href="#">Courses</a><a href="#">Topics</a><a href="#">For kids</a></nav>
+  </header>
+
+  <main id="home">
+    <div class="lead">
+      <h1>Free Catholic courses</h1>
+      <p>Short lessons in the Church's own words, with a few questions to check yourself.</p>
+    </div>
+
+    <section aria-labelledby="h-sac">
+      <div class="head"><h2 id="h-sac">The Seven Sacraments</h2><a href="#">See the course</a></div>
+      <div class="cards">
+        <a class="card" href="#" data-page="lesson"><span class="shot"><img src="{{THUMB_CONFESSION}}" alt="Confession: a priest in the confessional"><span class="play" aria-hidden="true"></span></span><p class="meta"><b>Confession</b> · 7 min · 5 questions</p></a>
+        <a class="card" href="#" data-page="lesson"><span class="shot"><img src="{{THUMB_MARRIAGE}}" alt="Marriage: a bride and groom before the altar"><span class="play" aria-hidden="true"></span></span><p class="meta"><b>Marriage</b> · 7 min · 5 questions</p></a>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-more">
+      <div class="head"><h2 id="h-more">More to learn</h2><a href="#">All 30 topics</a></div>
+      <ul class="rows">
+        <li><a href="#">What Is the Pope?</a></li>
+        <li><a href="#">Byzantine Catholic Basics</a></li>
+        <li><a href="#">Jesse Tree</a></li>
+        <li><a href="#">The Father Kluge classes</a></li>
+      </ul>
+    </section>
+
+    <section aria-label="For kids and my learning">
+      <div class="band"><p><b>For kids</b><span class="small">Videos and songs for children, with a quiz after each.</span></p><a class="btn quiet" href="#">Kids page</a></div>
+      <div class="band"><p><b>My learning</b><span class="small">1 lesson finished · best quiz 5 of 5 · saved in this browser only</span></p><a class="btn quiet" href="#">See it</a></div>
+    </section>
+  </main>
+
+  <main id="lesson">
+    <p class="crumbs"><a href="#" data-page="home">Courses</a> › The Seven Sacraments</p>
+    <div class="title">
+      <p class="rubric"><span class="cross" aria-hidden="true" style="transform: scale(.6); margin: 0 -3px"></span>The Seven Sacraments</p>
+      <h1>Marriage</h1>
+      <p class="meta">7 min · 5 questions · East and West</p>
+    </div>
+    <button class="shot" aria-label="Play the lesson"><img src="{{THUMB_MARRIAGE}}" alt="Marriage: a bride and groom before the altar"><span class="play big" aria-hidden="true"></span></button>
+    <div class="modes"><button class="btn">Play along</button><button class="btn quiet">Just watch</button></div>
+    <p class="note">Play along stops at each question and waits for your answer. Just watch answers them itself.</p>
+
+    <section aria-labelledby="h-words">
+      <div class="head"><h2 id="h-words">The words, and where they come from</h2></div>
+      <ul class="quotes">
+{{QUOTES}}
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-asks">
+      <div class="head"><h2 id="h-asks">The five questions</h2></div>
+      <ol class="asks">
+{{QUESTIONS}}
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-next">
+      <div class="head"><h2 id="h-next">Next in this course</h2></div>
+      <div class="cards">
+        <a class="card" href="#"><span class="shot"><img src="{{THUMB_CONFESSION}}" alt="Confession: a priest in the confessional"><span class="play" aria-hidden="true"></span></span><p class="meta"><b>Confession</b> · 7 min · 5 questions</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><a href="#">About</a><a href="#">Files</a><a href="#">Donate</a></footer>
+</div>
+
+<div class="mock" role="group" aria-label="Mock-up switches (not part of the site)">
+  <div><span>Look</span><button data-look="missal" aria-pressed="true">A · Missal</button><button data-look="candle" aria-pressed="false">B · Candlelight</button><button data-look="plain" aria-pressed="false">C · Plain</button></div>
+  <div><span>Page</span><button data-page="home" aria-pressed="true">Home</button><button data-page="lesson" aria-pressed="false">A lesson</button></div>
+</div>
+<script>
+(function () {
+  const b = document.body, q = new URLSearchParams(location.search);
+  function set(kind, value) {
+    b.dataset[kind] = value;
+    for (const x of document.querySelectorAll(".mock button[data-" + kind + "]")) x.setAttribute("aria-pressed", String(x.dataset[kind] === value));
+    if (kind === "page") window.scrollTo(0, 0);
+  }
+  document.addEventListener("click", function (e) {
+    const t = e.target.closest("[data-look], [data-page]");
+    if (t && t !== b) { e.preventDefault(); if (t.dataset.look) set("look", t.dataset.look); if (t.dataset.page) set("page", t.dataset.page); return; }
+    if (e.target.closest('a[href="#"]')) e.preventDefault();          // a mock-up: the other links go nowhere
+  });
+  if (q.get("look")) set("look", q.get("look"));
+  if (q.get("page")) set("page", q.get("page"));
+  if (q.get("bare")) document.querySelector(".mock").style.display = "none";
+})();
+</script>
+</body>
+</html>

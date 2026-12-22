@@ -1,8 +1,28 @@
-# catholiccourses.org: the revamp (a plan; nothing is built)
+# catholiccourses.org: the revamp (a plan and look mock-ups; nothing is live)
 
 **Status (Dec 22, 2026):** his choice for getting the grown-up 3D lessons onto the site: **"Revamp the site first."**
-This page is what the site holds today and the simplest shape a new one could take. Nothing is built or changed.
-**Next step:** his answers to the four open questions at the bottom; then step 1 of "Order of work".
+This page is what the site holds today and the simplest shape a new one could take. Step 1 of "Order of work" is
+made: the home page and a lesson page as a mock-up in three looks (below). Nothing on the real site is changed.
+**Next step:** his pick of a look and his answers to the open questions at the bottom; then step 2 (Confession as
+one real lesson on a test address).
+
+## The look: three mock-ups (step 1)
+
+![Home page and a lesson page at phone width, in each look: Missal, Candlelight, Plain](courses-site/looks.jpg)
+
+| look | what it is |
+|---|---|
+| **A · Missal** | the paper, red rubrics and red rules of the lessons' cards |
+| **B · Candlelight** | dark and warm with gold, like the lessons' scenes |
+| **C · Plain** | white, one red, everyday letters |
+
+**Does:** the lessons' pictures come first (a tap plays), then topics, the kids page, "My learning", in one column on
+a phone. The lesson page: the picture, Play along / Just watch, every quotation with its source, the five questions,
+the next lesson. The words are real (the Marriage lesson's own; four topics from the site today).
+**Doesn't:** play anything or go anywhere: it is a picture of the pages. The few lines of site wording ("Free Catholic
+courses", "Short lessons in the Church's own words…") are stand-ins for his.
+**Made by:** `courses-site/mock.html` (one page of markup, a look is a set of colors and letters) and
+`node docs/wip/courses-site/build.cjs` (puts in the letters, the two thumbnails, the lesson's quotations and questions).
 
 ## What is there today (the public site, counted Dec 22)
 
