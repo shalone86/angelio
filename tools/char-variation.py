@@ -2398,7 +2398,6 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "magi-young-idle": lambda: with_hat(lambda: monk_free("man-idle"), "crown-green"),
           "mary-holding-baby-idle": lambda: holding_baby(mary_idle, "#2a4f8f"),
           "elizabeth-holding-baby-idle": lambda: holding_baby(elizabeth_idle, "#6e3f63"),
-          "woman-holding-baby-idle": lambda: holding_baby(woman_veil, DRESS),   # a mother or godmother with a baby at church (Who Is the Holy Spirit?)
           "bishop-mass-bless": lambda: with_hat(lambda: (lambda m: (*m[:3], arms(m[3], "offer")))(recolor_top("priest-mass-idle", lambda *a: a[3])), "mitre-west"),   # the bishop at Mass, his right hand held out to anoint (Confirmation)
           "child-asleep": lambda: lying(lambda: read("child-idle")), "child-girl-asleep": lambda: lying(lambda: read("child-girl-idle")),   # his sleeper rule, for a bedroom
           "joseph-asleep": lambda: lying(joseph_idle), "mary-asleep": lambda: lying(mary_idle),

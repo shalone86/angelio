@@ -32,6 +32,8 @@ export const LESSON3D_PROPS = {
   "broken-doors": { slug: "lesson-broken-doors", file: "risen.js", needs: ["places-bible.js", "places-world.js", "town.js"] },
   "ascension-cloud": { slug: "lesson-ascension-cloud", file: "ascension.js" },
   "pentecost-flame": { slug: "lesson-pentecost-flame", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
+  "white-dove": { slug: "lesson-white-dove", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
+  "swaddled-baby": { slug: "lesson-swaddled-baby", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
 };
 
 const ctx = { console };

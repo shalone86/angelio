@@ -32,7 +32,7 @@ thumb:
     - { kit: pentecost-flame, seed: 1, scale: 1.35, pos: [-1.15, 1.34, -0.1] }
     - { kit: pentecost-flame, seed: 2, scale: 1.35, pos: [1.15, 1.34, -0.1] }
 stage:
-  set: classroom
+  set: classroom-quote
   cast:
     dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#d8483a", shoes: "#3a2a20" } }
@@ -43,7 +43,7 @@ stage:
     globe: { kit: globe, mark: table }
   away:
     jordan:
-      set: jordan
+      set: jordan-white-dove
       cast:
         jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         baptist: { body: man-beard, figure: john-baptist-idle, mark: john, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
@@ -87,7 +87,7 @@ stage:
       set: chrismation-church
       cast:
         priest-e: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-oil, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
-        god-e: { body: woman, figure: woman-holding-baby-idle, mark: holder, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878", dress: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        god-e: { body: woman, figure: woman-veil-idle, pose: hold-out, mark: holder, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878", dress: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
         mom-e: { body: woman, figure: woman-idle, mark: kin-r, pose: pray-standing, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         dad-e: { body: man, figure: man-idle, mark: kin-l, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#4a7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         gma-e: { body: grandmother, figure: grandmother-idle, mark: kin-2l, look: { eyes: "#2a1a10", skin: "#e0b890", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
@@ -119,7 +119,7 @@ sections:
     say: the Holy Spirit is one of the persons of the Holy Trinity
     quote: { cite: Catechism 685, highlight: one of the persons }
     cues:
-      - { at: 0, camera: wide, card: quote, dad: hands-back, kid: stand }
+      - { at: 0, camera: quote, card: quote, dad: hands-back, kid: stand }
       - { at: end, card: none }
 
   - id: explain-1
@@ -168,8 +168,6 @@ sections:
       - { at: Then they saw, light: spirit.light, mary: { head: ahead }, peter: { head: ahead }, andrew: { pose: pray-standing, head: ahead }, james-2: { pose: pray-standing, head: ahead }, thomas: { pose: pray-standing, head: ahead }, simon: { pose: pray-standing, head: ahead }, philip: { pose: pray-standing, head: ahead }, bart: { head: ahead }, jude: { head: ahead }, matthew: { head: ahead } }
       - { at: flames of, light: spirit.fire }
       - { at: One came, unlight: spirit.wind }
-      - { at: It was a sign, camera: mary }
-      - { at: The Holy Spirit had, camera: wide }
 
   - id: flames
     say: "What did they see over each one? Flames like fire, snowflakes, or butterflies?"
@@ -184,7 +182,7 @@ sections:
 
   # 3. He made them brave
   - id: lead-3
-    say: Flames like fire! Now look at Peter. Once he was afraid to say that he knew Jesus. But now he stood up in front of a big crowd! An Eastern Catholic catechism says
+    say: Flames like fire! Now look at Peter. Once he was afraid to say he knew Jesus. But now he stood before a big crowd! An Eastern Catholic catechism says
     cues:
       - { at: 0, go: room, camera: wide }
       - { at: Now look, go: home, camera: host, dad: stand, kid: pockets }
@@ -194,7 +192,7 @@ sections:
     say: The apostles are inspired by the Holy Spirit to preach Christ boldly
     quote: { cite: Christ – Our Pascha 263, highlight: boldly }
     cues:
-      - { at: 0, camera: quote, card: quote }
+      - { at: 0, camera: friends, card: quote }
       - { at: end, card: none }
 
   - id: explain-3
@@ -202,7 +200,7 @@ sections:
       Boldly means bravely! Peter told them, Jesus died, and God raised him up! The people came from many lands, but
       everyone heard it in his own language. That day, about three thousand people were baptized!
     cues:
-      - { at: 0, camera: peter, peter-q: bless }
+      - { at: 0, peter-q: bless }
       - { at: The people came, camera: wide, c1: { head: left }, c9: { head: right }, c10: { head: right } }
       - { at: everyone heard, c1: { head: right }, c2: { head: left }, c8: { pose: pray-standing, head: right }, c12: { head: left }, c5: stand }
       - { at: That day, c2: { pose: pray-standing, head: left }, c5: pray-standing, c10: pray-standing, c1: { head: left } }
@@ -230,20 +228,21 @@ sections:
     say: every baptized person receives the coming of the Holy Spirit, as did the apostles at Pentecost
     quote: { cite: Christ – Our Pascha 424, highlight: every baptized person }
     cues:
-      - { at: 0, camera: wide, card: quote, dad: stand, kid: think }
+      - { at: 0, camera: quote, card: quote, dad: stand, kid: think }
       - { at: end, card: none }
 
   - id: explain-4
     say: >-
-      He comes in Baptism, and then with holy oil. In Eastern churches, even babies receive it, right after Baptism. It is called
-      Chrismation. In Roman Catholic churches, it is usually for older children. They call it Confirmation. It is the same
-      gift! Now the Holy Spirit lives in us, and he helps us to pray, to love, and to be brave.
+      He comes to us in Baptism. Then we are sealed with holy oil, and he makes us strong! In Eastern churches, even babies
+      are sealed, right after Baptism. That is called Chrismation! In Roman Catholic churches, it is usually for older
+      children. That is called Confirmation. It is the same gift! The Holy Spirit lives in us, and he helps us to pray, to
+      love, and to be brave.
     cues:
-      - { at: 0, go: east, camera: oil }
+      - { at: 0, go: east, camera: oil, holds: { baby: god-e }, god-e: hold-out }
       - { at: even babies, priest-e: bless, light: gift.light }
       - { at: In Roman, go: west, camera: seal }
-      - { at: They call, bishop-w: bless, light: gift.light-west }
-      - { at: Now the Holy, go: home, camera: wide, dad: point, kid: hands-back }
+      - { at: That is called Confirmation, bishop-w: bless, light: gift.light-west }
+      - { at: The Holy Spirit lives, go: home, camera: wide, dad: point, kid: hands-back }
       - { at: to pray, dad: pray-standing, kid: pray-standing }
 
   - id: help

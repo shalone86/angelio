@@ -9,11 +9,13 @@
 //   SETS["jerusalem-square"]   a paved square in Jerusalem before the house with the upper room: its door and steps, stone
 //                              houses with flat roofs, an awning, jars, the city wall and the Temple behind. Marks: peter (at the
 //                              top of the steps), a1…a4 (apostles by him), l1…l6, r1…r6 (the crowd, a way left open to
-//                              Peter). Shots: wide, peter, quote.
+//                              Peter). Shots: wide, friends.
 //   SETS["chrismation-church"] the Byzantine church set up for Baptism (places.js `east-baptism`). Extra marks: priest-oil,
-//                              holder (with the baby, before the font), kin-l, kin-r, kin-2l, kin-2r. Shot: oil. Part `gift.light`.
+//                              holder (before the font; the set offers `held: baby`), kin-l, kin-r, kin-2l, kin-2r. Shot: oil. Part `gift.light`.
 //   SETS["confirmation-church"] the Latin church set up for Confirmation (places.js). Marks: bishop, candidate, sponsor turned so we
 //                              see their faces, next-1 (the first pews are cleared away). Shot: seal. Part `gift.light-west`.
+//   SETS["classroom-quote"]    the classroom with the shot `quote` (the teacher clear of the card).
+//   SETS["jordan-white-dove"]  the river Jordan (believe.js) with the white dove. PROPS["white-dove"], PROPS["swaddled-baby"]: have a .vox.
 //   PROPS["pentecost-flame"]   one flame of Pentecost with its soft light (`seed`: its own shape). Has a .vox.
 (function (root) {
   "use strict";
@@ -86,6 +88,68 @@
     const f = flame(THREE, spec?.seed ?? 0); return { group: f.group, tick(t, idle) { f.set(idle); } };
   };
   PROPS["pentecost-flame"].vox = () => flameVox(0);
+
+  // ───────── the white dove: all white, wings open and moving, a soft glow round it ─────────
+  // built facing +x, the wings in two joints so they bend as they beat
+  const DOVE = (() => {
+    const W = ["#f4f4f0", "#eeeeea", "#e8e9e8"], body = new Vox(), arms = [new Vox(), new Vox()], tips = [new Vox(), new Vox()];
+    const w = (x, y, z) => W[Math.floor(hash(x, y, z) * 3)];
+    const ball = (cx, cy, rx, ry, rz) => { for (let x = Math.floor(cx - rx); x <= cx + rx; x++) for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let z = -Math.ceil(rz); z <= rz; z++) if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 + (z / rz) ** 2 <= 1.02) body.set(x, y, z, y < cy - ry * 0.55 ? "#ccd2d9" : w(x, y, z)); };
+    ball(0, 0, 7, 3, 3); ball(4, 1.5, 3.5, 3, 2.6); ball(7, 4, 2.6, 2.6, 2.5);
+    body.set(10, 3, 0, "#e8bfa0"); body.set(9, 3, 0, "#e8bfa0");                  // a small pale beak
+    for (const z of [-2, 2]) body.set(8, 5, z, "#3a3a44");                         // small dark eyes
+    for (let x = -13; x <= -6; x++) { const k = Math.round((-6 - x) * 0.55) + 1; for (let z = -k; z <= k; z++) if (x > -13 || z % 2 === 0) body.set(x, 0, z, z % 2 ? "#c6ccd5" : w(x, 0, z)); }   // the tail, a fan
+    for (const [i, sd] of [[0, 1], [1, -1]]) for (let s = 0; s < 16; s++) {
+      const lead = Math.round(4 + Math.sin(s / 15 * Math.PI * 0.75) * 2.5 - (s > 11 ? (s - 11) * 0.9 : 0)), trail = Math.round(-5 + s * 0.12 - (s % 3 === 1 ? 1 : 0) + (s > 12 ? (s - 12) * 1.2 : 0));
+      for (let x = trail; x <= lead; x++) (s < 8 ? arms : tips)[i].set(x, 0, sd * (s < 8 ? s : s - 8), x <= trail + 2 ? (s % 3 === 0 ? "#bcc3cd" : "#d5dae0") : w(x, s, 1));
+    }
+    return { body, arms, tips };
+  })();
+  const whiteDove = (THREE, V = 0.025) => {
+    const group = new THREE.Group(), bird = new THREE.Group(), mat = { emissive: new THREE.Color("#262624") }, wings = []; group.add(bird);
+    bird.add(DOVE.body.mesh(THREE, V, { mat }));
+    [1, -1].forEach((sd, i) => {
+      const a = new THREE.Group(), t = new THREE.Group(); a.add(DOVE.arms[i].mesh(THREE, V, { mat })); t.add(DOVE.tips[i].mesh(THREE, V, { mat }));
+      a.position.set(V, 2 * V, sd * 2.6 * V); t.position.z = sd * 8 * V; a.add(t); bird.add(a); wings.push({ a, t, sd });
+    });
+    const halo = softGlow(THREE, 1.5, "#fff3c8", 0.3); group.add(halo);
+    const beat = (idle, fast = false) => { const q = idle * (fast ? 11 : 6.5), f = 0.3 + Math.sin(q) * 0.36, g = 0.05 + Math.sin(q - 0.9) * 0.34; for (const { a, t, sd } of wings) { a.rotation.x = -sd * f; t.rotation.x = -sd * g; } };
+    beat(0.56);
+    return { group, bird, halo, beat };
+  };
+  PROPS["white-dove"] = function (THREE, { spec } = {}) {                    // it comes toward us, a little turned; `turn`, `dip`
+    const d = whiteDove(THREE); d.bird.rotation.set(0, -Math.PI / 2 + (spec?.turn ?? 0.45), -(spec?.dip ?? 0.3), "YXZ"); return { group: d.group, tick(t, idle) { d.beat(idle); } };
+  };
+  PROPS["white-dove"].vox = () => { const v = new Vox(); const put = (c, dz) => c.m.forEach(([x, y, z, col]) => v.set(x + (dz ? 1 : 0), y + (dz ? 2 : 0), z + dz, col)); put(DOVE.body, 0); [3, -3].forEach((d, i) => { put(DOVE.arms[i], d); put(DOVE.tips[i], d + Math.sign(d) * 8); }); return v; };
+
+  // the classroom (believe.js) with one more shot, `quote`: the teacher stands lower, clear of the quote card on a phone
+  SETS["classroom-quote"] = function (THREE, scene, opts) { const base = SETS.classroom(THREE, scene, opts); return { ...base, shots: { ...base.shots, quote: { pos: [0.3, 1.9, 3.8], look: [0.5, 1.0, -1.2] } } }; };
+
+  // the river Jordan (believe.js) with the white dove in place of the gray one
+  SETS["jordan-white-dove"] = function (THREE, scene, opts) {
+    const base = SETS.jordan(THREE, scene, opts), old = scene.children.find((o) => o.isGroup && o.children.some((c) => c.isPointLight)); old.children.forEach((c) => { if (!c.isPointLight) c.visible = false; });
+    const d = whiteDove(THREE, 0.031); d.bird.rotation.order = "YXZ"; scene.add(d.group); let come = 0; const lamp = old.children.find((c) => c.isPointLight), set = base.parts["jordan.dove"].set;
+    return { ...base, parts: { ...base.parts, "jordan.dove": { ...base.parts["jordan.dove"], set(v) { come = v; set(v); } } },
+      tick(t, idle, since) {
+        base.tick(t, idle, since); d.group.visible = come > 0; lamp.intensity *= 0.25; d.group.position.copy(old.position); d.group.position.y += 0.1 + Math.sin(idle * 1.7) * 0.025;
+        d.bird.rotation.set(0, -Math.PI / 2 + 0.22, -0.2 - 0.3 * (1 - come)); d.beat(idle, come < 1);
+      } };
+  };
+
+  // ───────── a baby in white swaddling, for the arms of a godmother (`holds`) ─────────
+  // lying across her arms, the head (to the left as we see it) a little raised, the face toward us
+  const babyVox = () => {
+    const v = new Vox(), cl = (x, y, z) => ["#ffffff", "#f8f5ec", "#f3efe4"][Math.floor(hash(x, y, z) * 3)];
+    for (let x = 0; x <= 21; x++) { const h = x < 9 ? 5 : x < 16 ? 4 : 3, d = h - 1; for (let y = -h; y <= h; y++) for (let z = -d; z <= d; z++) { const cut = (Math.abs(y) === h) + (Math.abs(z) === d) + (x === 21); if (cut < 2) v.set(x, y, z, (x * 2 + y + 40) % 14 < 3 && x > 1 ? "#e9ddbd" : "#fdfbf5"); } }   // the bundle, its bands wound round
+    for (let x = -13; x <= 0; x++) for (let y = -5; y <= 8; y++) for (let z = -5; z <= 4; z++) { const cut = (x === -13 || x === 0) + (y === -5 || y === 8) + (z === -5); if (cut < 2) v.set(x, y, z, cl(x, y, z)); }     // the cloth round the head
+    for (let x = -11; x <= -2; x++) for (let y = -3; y <= 6; y++) { v.set(x, y, 4, "#f2c9a4"); v.set(x, y, 5, "#f2c9a4"); }                            // the face
+    for (const [x, y] of [[-8, 6], [-7, 6], [-6, 6], [-5, 6], [-7, 5], [-6, 5]]) v.set(x, y, 5, "#8a5a34");                                     // a little hair
+    for (const ex of [-10, -4]) { for (const x of [0, 1]) for (const y of [0, 1, 2]) v.set(ex + x, y, 5, "#2a1a10"); v.set(ex + 1, 2, 5, "#ffffff"); }    // two eyes with their shine
+    for (const x of [-11, -2]) v.set(x, -1, 5, "#efb096");                                                                                       // rosy cheeks
+    return v;
+  };
+  PROPS["swaddled-baby"] = function (THREE, { spec } = {}) { const group = new THREE.Group(); group.add(babyVox().mesh(THREE, spec?.v ?? 0.0235)); return { group }; };
+  PROPS["swaddled-baby"].vox = babyVox;
 
   /** Rays of soft light spreading from a point (they stand still and breathe; no turning wheel). from/to: in turns, 0 = up. */
   const rayFan = (THREE, n, len, wide, from, to, color = [1, 0.93, 0.72]) => {
@@ -254,7 +318,7 @@
     scene.add(new THREE.HemisphereLight("#eef4ff", "#b8a47c", 0.72));
     const key = new THREE.DirectionalLight("#fff0d2", 0.52); key.position.set(1.8, 11, 4.6); key.target.position.set(0, 0, -1); scene.add(key.target); key.castShadow = true;
     Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 0.5, far: 24 }); scene.add(key);
-    const face = (x, z) => -Math.sign(x) * (0.62 + hash(Math.round(x * 9), Math.round(z * 9)) * 0.22), side = [[1.42, -1.42], [2.62, -1.5], [3.8, -1.6], [1.76, 0.02], [2.84, -0.1], [2.05, 1.0]];
+    const face = (x, z) => -Math.sign(x) * (0.62 + hash(Math.round(x * 9), Math.round(z * 9)) * 0.22), side = [[2.56, -1.6], [3.75, -1.6], [1.36, 0.15], [2.42, -0.2], [2.55, 1.2], [1.62, 1.35]];
     return {
       marks: {
         peter: { pos: [0, TOP, HZ + 1.02], face: 0 },
@@ -263,9 +327,8 @@
       },
       solids: [[-2.95, -2.75, 0.4, 0.4, 0.6], [3.0, -2.8, 0.4, 0.4, 0.6]], solidNames: ["a flower pot", "a flower pot"],
       shots: {
-        wide: { pos: [0.25, 3.0, 6.3], look: [0, 0.98, -1.6] },
-        quote: { pos: [0.04, 1.8, -0.35], look: [0, 1.635, -2.9] },            // Peter and two friends under the quote card
-        peter: { pos: [0.04, 1.75, -0.5], look: [0, 1.06, -2.9] },
+        wide: { pos: [0.2, 4.1, 6.5], look: [0, 0.75, -1.3] },
+        friends: { pos: [0.1, 1.85, 1.75], look: [0, 1.8, -2.9] },             // Peter and his four friends whole, under the quote card
       },
       tick(t, idle) { beasts(idle); },
     };
@@ -283,23 +346,25 @@
   };
   SETS["chrismation-church"] = function (THREE, scene, opts) {
     const base = SETS["east-baptism"](THREE, scene, opts), fill = new THREE.PointLight("#fff0dc", 0.42, 7, 1.1), glowOn = shaft(THREE, scene, [0.42, 0.7, 0.95]); let k = 0;
+    const baby = new THREE.Group(), m = babyVox().mesh(THREE, 0.025, { mat: { emissive: new THREE.Color("#2c2a26") } }); m.rotation.z = -0.2; m.position.set(-0.15, 0.17, 0.29); baby.add(m); scene.add(baby); baby.position.set(0, -9, 0);
+    baby.userData.box = new THREE.Vector3(0.8, 0.3, 0.26); baby.userData.grip = [0, -0.06, 0.02];
     fill.position.set(0, 2.3, 3.6); scene.add(fill);                          // their faces, and the baby's
-    return { ...base,
-      marks: { ...base.marks, "priest-oil": { pos: [-0.52, 0, 0.92], face: 0.62 }, holder: { pos: [0.5, 0, 0.95], face: -0.3 }, "kin-l": { pos: [-1.6, 0, 0.75], face: 0.45 }, "kin-r": { pos: [1.6, 0, 0.8], face: -0.45 }, "kin-2l": { pos: [-2.4, 0, 0.7], face: 0.6 }, "kin-2r": { pos: [2.4, 0, 1.0], face: -0.6 } },
-      shots: { ...base.shots, oil: { pos: [0.02, 2.5, 5.62], look: [0, 0.62, 0.4] } },
+    return { ...base, held: { ...base.held, baby },
+      marks: { ...base.marks, "priest-oil": { pos: [-0.67, 0, 1.2], face: 1.15 }, holder: { pos: [0.42, 0, 0.95], face: -0.1 }, "kin-l": { pos: [-1.75, 0, 0.45], face: 0.45 }, "kin-r": { pos: [1.55, 0, 0.6], face: -0.45 }, "kin-2l": { pos: [-2.6, 0, 0.0], face: 0.6 }, "kin-2r": { pos: [2.35, 0, 0.75], face: -0.6 } },
+      shots: { ...base.shots, oil: { pos: [0.02, 2.2, 5.4], look: [0, 0.7, 0.5] } },
       parts: { ...base.parts, "gift.light": { fade: 1.8, set(v) { k = smooth(v); } } },
       tick(t, idle, since) { base.tick?.(t, idle, since); glowOn(k, idle); },
     };
   };
   SETS["confirmation-church"] = function (THREE, scene, opts) {
-    const base = SETS["latin-confirmation"](THREE, scene, opts), glowOn = shaft(THREE, scene, [0.45, 0.7, -0.62]); let k = 0;
-    // room before the steps for the bishop and the families: the first two rows of pews are cleared away
-    const row = (x, z) => Math.abs(x) > 0.38 && Math.abs(x) < 2.35 && z > 0.1 && z < 1.6;
+    const base = SETS["latin-confirmation"](THREE, scene, opts), glowOn = shaft(THREE, scene, [0.5, 0.7, 0.0]); let k = 0;
+    // room before the steps for the bishop and the families: the pews are cleared away
+    const row = (x, z) => Math.abs(x) > 0.38 && Math.abs(x) < 2.35 && z > 0.1 && z < 2.8;
     for (const o of [...scene.children]) if (o.isMesh && o.geometry.type === "BoxGeometry" && row(o.position.x, o.position.z) && o.position.y > 0.2 && o.position.y < 0.8) scene.remove(o);
     const keep = base.solids.map((q, i) => !(base.solidNames[i] === "a pew" && row(q[0], q[1])));
     return { ...base,
-      marks: { ...base.marks, bishop: { pos: [-0.42, 0, -0.82], face: 0.6 }, candidate: { pos: [0.52, 0, -0.56], face: -0.5 }, sponsor: { pos: [1.4, 0, -0.32], face: -0.45 }, "next-1": { pos: [-1.36, 0, -0.62], face: 0.5 } },
-      shots: { ...base.shots, seal: { pos: [0.14, 1.85, 2.95], look: [0.05, 0.66, -0.8] } },
+      marks: { ...base.marks, bishop: { pos: [-0.5, 0, -0.1], face: 1.15 }, candidate: { pos: [0.66, 0, 0.0], face: -0.8 }, sponsor: { pos: [1.62, 0, -0.38], face: -0.45 }, "next-1": { pos: [-1.6, 0, -0.35], face: 0.5 } },
+      shots: { ...base.shots, seal: { pos: [0.0, 2.1, 4.3], look: [0, 0.72, -0.4] } },
       solids: base.solids.filter((_, i) => keep[i]), solidNames: base.solidNames.filter((_, i) => keep[i]),
       parts: { ...base.parts, "gift.light-west": { fade: 1.8, set(v) { k = smooth(v); } } },
       tick(t, idle, since) { base.tick?.(t, idle, since); glowOn(k, idle); },
