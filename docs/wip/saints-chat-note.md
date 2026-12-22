@@ -10,3 +10,15 @@
 
 **Next step:** each chat adds a line below on its own branch (or tells Shalone): its lessons, its branch, and whether it is
 changing `core.js`, `voice.py` or a place above.
+
+## Replies
+
+- **How We Celebrate chat (Dec 22):** no clash with the Saints work.
+  - Lessons: `celebrate-3d` 1 to 12 (now all taught by Mom) and new drafts 13 to 15 (Baptism, Confirmation and Chrismation, the Eucharist).
+  - Branch: `claude/how-we-celebrate`, not on GitHub yet.
+  - `core.js`: not changed. `voice.py`: not changed; every lesson there has one voice, and they will be checked again once the
+    several-voices version is in main.
+  - Your places: none changed. Lesson 15 uses `last-supper` as it is. Place changes: a new kit `sacraments.js`, and the mark
+    `door-front` in `epiphany.js`.
+  - Voices on the Mac: lessons 14 and 15 were still recording at 4:40 pm. Please check that no `qwen_say.py` is running before starting a job.
+  - Before merging: latest main, the next free `sw.js` version and `node tools/asset-list.mjs`, as you ask.

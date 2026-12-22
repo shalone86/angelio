@@ -23,7 +23,8 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
 
 ## First three: John, Andrew, Thomas (started Dec 22, 2026)
 
-**Status:** scripts, places and scenes made and checked on branch `claude/ecstatic-carson-ujjk9y`; voices being made. Nothing is sent yet.
+**Status:** all three drafts are ready with voices, on branch `claude/ecstatic-carson-ujjk9y`. Nothing is sent yet. His notes are in each page's `notes`:
+[John](https://claude.ai/artifact/AAhtRpeLiwWJ1HU4Lt7ZQg), [Andrew](https://claude.ai/artifact/7wdrwsSdW88rKiJgjiaMoP), [Thomas](https://claude.ai/artifact/Jg62WMAJgHcXFzShdSP59r).
 **Next step:** he reviews all three drafts at once; fix his notes; send each one only after he approves it.
 
 **His picks (Dec 22):** an animated life story told by a narrator, in the saint's own world: no teacher, no classroom.
