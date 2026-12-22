@@ -13,7 +13,6 @@ kicker: Friends of Jesus · Saint 1
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Ephesus: Effuhsus }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
     john: { speaker: "qwen:saint-john-old", speed: 0.95 }

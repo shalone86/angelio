@@ -14,8 +14,8 @@ A speaker qwen:<name> (his picks, Dec 18: qwen:storyteller at speed 0.9 for a ma
 Qwen3-TTS on his Mac, copied from the clip three/voices/<name>.wav: free and local. three/qwen_say.py makes it, with the
 Python of the Qwen setup in ~/catechism-voices (or $QWEN_TTS_DIR); respell works for it as for Aura.
 More than one person can talk (his wish, Dec 22: the Saints lessons): `voice: { cast: { thomas: { speaker: "qwen:saint-thomas" } } }`
-names the voices, and a section's `voices: { "Unless I see": thomas }` gives the sentence that starts with those words to
-Thomas. Every other sentence is the narrator's. Only for qwen voices.
+names the voices, and a section's `voices: { "Unless I see": thomas }` gives those words, to the end of the
+sentence, to Thomas. Everything else is the narrator's. Only for qwen voices.
 Ported from the Advent sample's make_data.py."""
 import io, json, os, re, subprocess, sys, tempfile, urllib.parse, urllib.request, wave
 
@@ -44,22 +44,29 @@ def lines_of(lesson):
     return out
 
 
-def casting(lesson, name, text):
-    """[(speaker, speed)] for each sentence of a line: the narrator, or whoever `voices:` gives that sentence to."""
+def parts_of(lesson, name, text):
+    """[(words, speaker, speed)] for a line, in order: its sentences, cut where somebody starts to talk ("Jesus said, |
+    Come, and you will see."). The narrator says what `voices:` gives to nobody; whoever talks, talks to the sentence's end."""
     v = lesson.get("voice") or {}
     host, cast = (v.get("speaker", "am_michael"), float(v.get("speed", 1.0))), v.get("cast") or {}
-    said = next((s.get("voices") or {} for s in lesson["sections"] if str(s["id"]) == name), {})
-    sents = sentences(text)
-    for start, who in said.items():
+    said = {clean(k): who for k, who in next((s.get("voices") or {} for s in lesson["sections"] if str(s["id"]) == name), {}).items()}
+    out, left = [], set(said)
+    for who in said.values():
         if who not in cast:
             sys.exit(f"{name}: no voice called {who} in voice.cast")
-        if not any(x.startswith(clean(start)) for x in sents):
-            sys.exit(f'{name}: no sentence starts with "{start}"')
-    out = []
-    for x in sents:
-        who = next((w for start, w in said.items() if x.startswith(clean(start))), None)
-        c = cast.get(who) if who else None
-        out.append((c["speaker"], float(c.get("speed", 1.0))) if c else host)
+    for x in sentences(text):
+        hit = next(((m.start(), k) for k in said for m in [re.search(rf"(?<!\w){re.escape(k)}", x)] if m), None)
+        if hit is None:
+            out.append((x, *host))
+            continue
+        at, k = hit
+        left.discard(k)
+        if x[:at].strip():
+            out.append((x[:at].strip(), *host))
+        c = cast[said[k]]
+        out.append((x[at:], c["speaker"], float(c.get("speed", 1.0))))
+    if left:
+        sys.exit(f"{name}: these words aren't in the line: {sorted(left)}")
     return out
 
 
@@ -169,8 +176,8 @@ def main():
         return {w: ipa for w, ipa in say_as.items() if re.search(rf"\b{re.escape(w)}\b", text, re.I)}
 
     def key(text, rate, name=None):
-        others = [c for c in casting(lesson, name, text) if c != (speaker, speed)] if name else []
-        return f"{speaker}|{speed * rate}|{text}" + (f"|{json.dumps(used(text), sort_keys=True)}" if used(text) else "") + (f"|{json.dumps(casting(lesson, name, text))}" if others else "")
+        who = parts_of(lesson, name, text) if name else []
+        return f"{speaker}|{speed * rate}|{text}" + (f"|{json.dumps(used(text), sort_keys=True)}" if used(text) else "") + (f"|{json.dumps(who)}" if any(w[1:] != (speaker, speed) for w in who) else "")
 
     lines = lines_of(lesson)
     mine = lambda name: any(os.path.exists(os.path.join(here, "audio", f"{name}.{ext}")) for ext in ("wav", "m4a", "webm", "mp4"))
@@ -196,7 +203,7 @@ def main():
             sys.exit(f"The Qwen voice isn't set up on this Mac: {py} is missing.")
         by = {}                                                   # who says what: one run for each voice
         for n, t, _ in todo:
-            for x, (who, _) in zip(sentences(t), casting(lesson, n, t)):
+            for x, who, _ in parts_of(lesson, n, t):
                 by.setdefault(who, set()).add(respelled(x))
         for who, want in sorted(by.items()):
             want = sorted(want)
@@ -253,7 +260,7 @@ def main():
     for i, (name, text, rate) in enumerate(todo, 1):
         print(f"STEP {i}/{len(todo)} Computer voice: {name}", flush=True)
         parts, words, t = [np.zeros(int(RATE * LEAD), np.float32)], [], LEAD
-        for sent, (who, sp) in zip(sentences(text), casting(lesson, name, text)):
+        for sent, who, sp in parts_of(lesson, name, text):
             x, sr = speak(sent, sp * rate, who)
             for a, b, w in time_words(sent.split(), x, sr, weight):
                 words.append([round(t + a, 3), round(t + b, 3), w])

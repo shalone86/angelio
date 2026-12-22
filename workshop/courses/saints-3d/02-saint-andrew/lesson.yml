@@ -13,7 +13,6 @@ kicker: Friends of Jesus · Saint 2
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Patras: Pahtrahs, Messiah: Muhsighuh }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
     andrew: { speaker: "qwen:saint-andrew", speed: 0.95 }
@@ -113,14 +112,14 @@ sections:
       - { at: So Andrew, jesus: stand }
 
   - id: come-q
-    say: "What did Jesus say to Andrew? Go away, come, and you will see, or be quiet?"
+    say: "What did Jesus say to Andrew? Go home, come and see, or be quiet?"
     ask:
       choose:
-        - { text: "Go away", say: "Go away" }
-        - { text: "Come, and you will see", say: "come, and you will see" }
+        - { text: "Go home", say: "Go home" }
+        - { text: "Come and see", say: "come and see" }
         - { text: "Be quiet", say: "be quiet" }
       answer: 2
-      recap: { say: "What did Jesus say to Andrew? Go away, come, and you will see, or be quiet?", q: "What did Jesus say to Andrew?" }
+      recap: { say: "What did Jesus say to Andrew? Go home, come and see, or be quiet?", q: "What did Jesus say to Andrew?" }
     cues: []
 
   # 2. He brings his brother
@@ -184,7 +183,7 @@ sections:
   # 4. Greece, and his cross
   - id: explain-4
     say: >-
-      Five loaves and two fish! After Jesus rose from the dead, Andrew went to tell far away people about him. An old tradition says he went to Patras, a city in Greece. There, he gave his life for Jesus on a cross. People say his cross was shaped like an X.
+      Five loaves and two fish! After Jesus rose from the dead, Andrew went far away to tell people about him. An old tradition says he went to Patras, a city in Greece. There, he gave his life for Jesus on a cross. People say his cross was shaped like an X.
     cues:
       - { at: 0, go: greece, camera: wide, hide: [xcross], andrew-g: hold-wide, g1: arms-crossed, g2: hands-back, g4: think, g5: { head: left } }
       - { at: There. he gave, go: after, camera: cross }

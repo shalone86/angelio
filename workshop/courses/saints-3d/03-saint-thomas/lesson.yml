@@ -16,7 +16,7 @@ voice:
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
     thomas: { speaker: "qwen:saint-thomas", speed: 0.95 }
-    peter: { speaker: "qwen:saint-andrew", speed: 0.95 }
+    peter: { speaker: "qwen:saint-peter", speed: 0.95 }
 music:
   song: holy-god
   volume: 0.08
