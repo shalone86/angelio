@@ -237,7 +237,11 @@ test("story-scene people step clear of props and of each other", async () => {
 
 test("story-scene materials: gold shines as metal, halos glow, angels are known by role", async () => {
   const { materialsOf, isAngel } = await import("../public/js/jesse-play.js");
-  const m = materialsOf([[0, 0, 0, "#E8B84A"], [1, 0, 0, "#ffd75e"], [2, 0, 0, "#123456"]]);
-  assert.deepEqual([m.gold.length, m.halo.length, m.plain.length], [1, 1, 1]);
+  const ring = Array.from({ length: 37 }, (_, i) => [i, 9, 0, "#FFD75E"]);
+  const m = materialsOf([[0, 0, 0, "#E8B84A"], ...ring, [2, 0, 0, "#123456"]]);
+  assert.deepEqual([m.gold.length, m.halo.length, m.plain.length], [1, 37, 1]);
+  // Mary's three gold blocks are her trim, not a halo
+  const trim = materialsOf([...ring.slice(0, 3), [2, 0, 0, "#123456"]]);
+  assert.deepEqual([trim.halo.length, trim.plain.length], [0, 4]);
   assert.ok(isAngel("angel") && isAngel("seraph") && isAngel("gabriel") && !isAngel("mary"));
 });
