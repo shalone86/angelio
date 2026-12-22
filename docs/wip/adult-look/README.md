@@ -2,8 +2,9 @@
 
 **Status (Dec 22, 2026):** the first grown-up lesson, **Confession** (section 9), is **approved by him** (script and
 questions Dec 21; the interactive page and the video Dec 22: "Approved"), `status: reviewed`. The second,
-**Marriage** (section 10), is written and staged and **waits for his approval of the script** (no voice yet). Neither
-is on catholiccourses.org yet: how they get there is his choice (section 11). The three tall people are real character files on his Drawings checklist, the
+**Marriage** (section 10), is written and staged, and **he approved its script and questions** (Dec 22: "Good, go on
+to the voice"); it has no voice yet. Neither is on catholiccourses.org: his choice (Dec 22) is to **revamp that
+site first** (section 11). The three tall people are real character files on his Drawings checklist, the
 Caravaggio light and the gallery are in the engine, and the missal cards are in the real player (section 8). His
 kids lessons are unchanged, and `npm test` checks that.
 **His choices (Dec 21, 2026):** tall style **2, double detail** (his head doubled, a finer body), and **Caravaggio
@@ -18,10 +19,11 @@ and build the script for you to approve").
 His answers on the draft (Dec 21): the music stays (**Amazing Grace, quiet**); the tall people are for the **grown-up
 site only** (not in the kids' Voxel Diorama, no stickers); the voice is made **on his Mac** (his local voices, not
 Cloudflare: "to save on cloudflare tokens, and the voices sound better").
-**Next step (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script and staging done,
-his approval asked** (section 10); after his yes, the voice on his Mac (`qwen:storyteller`, as for Confession), the
-speech check, the video. B, the player's buttons in the missal look: **done**, section 8. C, onto
-catholiccourses.org: **looked into, his choice asked** (section 11); build what he picks.
+**Next step (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script approved**
+(section 10); now the voice on his Mac (`qwen:storyteller`, as for Confession: a scratch copy, the speech check),
+then the video for his approval. B, the player's buttons in the missal look: **done**, section 8. C, onto
+catholiccourses.org: **his choice: revamp the site first** (section 11); next there is a short plan for the revamp
+for him to steer (what the Ghost site holds today, what the new one keeps), before anything is built.
 **Where it lives (his choice, Dec 21):** the lessons are made here, in `workshop/`, because the engine, his church,
 the confessional and the wedding set are here and are shared with the kids lessons; a second copy in the courses repo
 would drift. `shalone86/catholic-courses` is The Catholic Sketchbook site (reader and books, no video engine): it
@@ -186,8 +188,8 @@ the `gallery` kit, and the three tall people as real files (`tools/tall-cast.mjs
 
 ## 10. The second lesson: Marriage
 
-`workshop/courses/grown-ups-3d/02-marriage/` (`status: draft`: **not approved yet**). The script for him to read:
-**`marriage-script.md`** (821 words, about 7 and a half minutes; Confession is 717 and 6:40).
+`workshop/courses/grown-ups-3d/02-marriage/` (`status: draft` until he approves the video). The script, approved
+by him Dec 22: **`marriage-script.md`** (821 words, about 7 and a half minutes; Confession is 717 and 6:40).
 
 ![Stills from the draft: the aisle, before the priest, the consent, the blessing, the Crowning, a quotation, true or false, the gallery, Murillo's Cana](marriage.jpg)
 
@@ -199,8 +201,8 @@ the `gallery` kit, and the three tall people as real files (`tools/tall-cast.mjs
   quotation and question was looked at at video size and on the real page at phone width: no face is under a card.
   Nobody walks into anything (the engine's check). The quotation check passes.
 - **Doesn't:** no voice yet (beeps stand in until he approves the words), so every time is an estimate. No intro
-  or outro. **Left out on purpose, his to decide:** the divorced and civilly remarried (Catechism 1650 to 1651).
-  The bride and groom are the tall host and woman recolored (no veil, no suit of their own). The walk out is seen
+  or outro. **Left out, his choice (Dec 22, "Leave it out"):** the divorced and civilly remarried (Catechism 1650 to
+  1651). The bride and groom are the tall host and woman recolored (no veil, no suit of their own). The walk out is seen
   from behind, small.
 
 **The draft click-along** is an artifact on his claude.ai account, "Marriage, draft (grown-up 3D lesson)" (slug
@@ -211,6 +213,9 @@ New for it: a true/false statement on a paper slip (missal look), `over:` and `s
 three rows in `docs/3d-tricks.md` (looking at each other under one light, a quotation shot, the crowns).
 
 ## 11. Onto catholiccourses.org (C): what is there, and three ways
+
+**His choice (Dec 22): way 3, "Revamp the site first".** So nothing goes onto the Ghost site as it is; the lessons
+wait for the new site. `tryout/site-page.cjs` stays the way a lesson becomes one file for it.
 
 **What is there today (looked at Dec 22):** catholiccourses.org is his **Ghost** site ("Free Catholic Courses"):
 courses at `/topic/…`, lessons at `/lesson/…`, each lesson a post with its video (an MP4 kept on the site itself)

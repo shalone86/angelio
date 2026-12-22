@@ -474,7 +474,7 @@ videos:
 
   # ── For grown-ups (catholiccourses.org; not sent to Watch & Sing: its course.yml says watch: false) ──
   - {id: grown-ups-confession, title: "Confession (for grown-ups)", course: grown-ups, status: recorded, lesson: grown-ups-3d/01-confession, note: "The first grown-up 3D lesson, Dec 21, 2026: tall people, Caravaggio light, missal cards. Six quotations (CCC 1446, 1441, 1491, 1467, 1468; Christ – Our Pascha 456), five questions. He approved the script and quiz Dec 21 (\"Good, go on to the voice\"); the voice is his storyteller (qwen:storyteller, made on his Mac Dec 21, all 30 lines checked with Whisper); the video (6:40) and the interactive page: he approved them Dec 22 (\"Approved\"). Not on catholiccourses.org yet: done when it is."}
-  - {id: grown-ups-marriage, title: "Marriage (for grown-ups)", course: grown-ups, status: script, lesson: grown-ups-3d/02-marriage, note: "The second grown-up 3D lesson (he picked it Dec 22, 2026). Script and five questions written and staged, waiting for his approval (docs/wip/adult-look/marriage-script.md); then the voice on his Mac, then the video."}
+  - {id: grown-ups-marriage, title: "Marriage (for grown-ups)", course: grown-ups, status: approved-script, lesson: grown-ups-3d/02-marriage, note: "The second grown-up 3D lesson (he picked it Dec 22, 2026). He approved the script and five questions Dec 22 (docs/wip/adult-look/marriage-script.md); next the voice on his Mac, then the video for his approval."}
 
 # The bonus shelf: old videos that stay up as they are (saints, popes, comics). Not part of the stopping point; redo any
 # of them only if he wants to.

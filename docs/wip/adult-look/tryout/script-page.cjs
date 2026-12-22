@@ -28,9 +28,9 @@ his storyteller (made on his Mac, every line checked with Whisper). He approved 
   },
   marriage: {
     id: "grown-ups-3d/02-marriage", title: "Marriage", length: "about 7 and a half minutes",
-    status: `**Status (Dec 22, 2026): waiting for him.** He picked the topic ("I want to do A B and C"); this script and its five
-questions are a first draft for him to approve or change. After that: the voice (on his Mac), then the video.
-**Left out on purpose, his to decide:** the divorced and civilly remarried (Catechism 1650 to 1651).`,
+    status: `**Status (Dec 22, 2026):** he approved this script and its five questions ("Good, go on to the voice"). Next: the
+voice (his storyteller, on his Mac), then the video for his approval.
+**Left out, his choice ("Leave it out"):** the divorced and civilly remarried (Catechism 1650 to 1651).`,
     seen: {
       title: "A bride and groom come up the aisle arm in arm.",
       "lead-1": "They stop before the priest. Two witnesses stand by: the host and the woman of the Confession lesson.",
