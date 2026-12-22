@@ -34,8 +34,9 @@
     },
     three: {
       pinky: [[-10.5, 25, 0, 3.8], [-11.5, 31, 6, 3.6], [-10.5, 24, 11, 3.4], [-9.5, 17, 8, 3.1]], ring: [[-3.6, 27, 0, 4.1], [-4.2, 34, 6.5, 3.9], [-3.2, 26, 12, 3.6], [-2.6, 18, 9, 3.3]],
-      middle: [[3.4, 28, 0, 4.4], [2.8, 41, 3, 4.1], [5.4, 50, 9, 3.9], [9.3, 56, 14.5, 3.6]], index: [[10.4, 26, 0, 4.3], [15.8, 38, 2, 4.0], [17.8, 48.5, 8, 3.8], [15.0, 55.6, 14.5, 3.5]],
-      thumb: [[9, 9, 2, 5.6], [18.5, 18, 7, 5.0], [19.5, 30, 14, 4.6], [14.8, 41.5, 19, 4.3], [12.2, 51.5, 19, 3.9]],
+// the first two fingers curl forward and down to a short thumb (his note, Dec 22: never a long thumb reaching up)
+      middle: [[3.4, 28, 0, 4.4], [2.8, 42, 3, 4.2], [4.6, 49, 10.5, 3.9], [8.4, 42.5, 19.5, 3.5]], index: [[10.4, 26, 0, 4.3], [13.4, 39.5, 2.5, 4.1], [15.4, 46, 10, 3.8], [14.6, 40.5, 19, 3.4]],
+      thumb: [[9, 9, 2, 5.6], [18, 16, 7, 5.0], [17.8, 25.5, 14, 4.5], [12.2, 35, 20.5, 3.9]],
     },
   };
   const cap = (px, py, pz, a, b) => { const bx = b[0] - a[0], by = b[1] - a[1], bz = b[2] - a[2], x = px - a[0], y = py - a[1], z = pz - a[2], t = Math.max(0, Math.min(1, (x * bx + y * by + z * bz) / (bx * bx + by * by + bz * bz))); return Math.hypot(x - bx * t, y - by * t, z - bz * t) - (a[3] + (b[3] - a[3]) * t); };
@@ -92,7 +93,7 @@
     const V = 0.0235, three = PROPS["hand-three-fingers"](THREE, { spec: { v: V } }).group, open = PROPS["hand-open"](THREE, { spec: { v: V } }).group;
     three.position.set(-X - 0.12, 0.92, 0); three.rotation.y = 0.22; open.position.set(X - 0.05, 0.98, 0); open.rotation.y = 0.12; scene.add(three, open);
     // soft lights: gold on the three joined fingertips, pale blue on the two bent fingers
-    const spots = [["three", 8.8, 57.5, 19], ["three", 15.8, 57, 19], ["three", 11.9, 51, 25], ["two", -3.8, 32, 17], ["two", -10.8, 29, 16]].map(([part, x, y, z]) => { const g = softGlow(THREE, part === "three" ? 0.5 : 0.55, part === "three" ? "#ffd060" : "#bfe0ff"); g.position.set(x * V, y * V, z * V); three.add(g); return { g, part }; });
+    const spots = [["three", 8.2, 43.5, 23.5], ["three", 15, 41.5, 23], ["three", 12, 35, 25], ["two", -3.8, 32, 17], ["two", -10.8, 29, 16]].map(([part, x, y, z]) => { const g = softGlow(THREE, part === "three" ? 0.5 : 0.55, part === "three" ? "#ffd060" : "#bfe0ff"); g.position.set(x * V, y * V, z * V); three.add(g); return { g, part }; });
     const lit = { three: 0, two: 0 };
     scene.add(new THREE.HemisphereLight("#fff6e8", "#8a7462", 0.62));
     const key = new THREE.DirectionalLight("#fff0d8", 0.5); key.position.set(-2.4, 5, 5); key.target.position.set(0, 1.4, 0); key.castShadow = true; Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 16 }); scene.add(key, key.target);
