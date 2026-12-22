@@ -1,0 +1,319 @@
+# "How We Live" lesson 2, a 3D click-along (Dec 2026). Commandments 1 to 3. It cuts away to Sinai, a family's prayer corner,
+# a Latin church, a Byzantine church, and a Sunday dinner. Lesson 3 has commandments 4 to 10.
+# Home base is a monastery garden and the host is a monk (his picks, Dec 21, 2026). No intro or outro. Computer voice.
+title: "The Ten Commandments: Loving God"
+slug: the-ten-commandments-loving-god
+status: draft
+course: live-3d
+number: 2
+excerpt: >-
+  God gave Moses ten commandments on two tables of stone. The first three teach us to love God: put him first, honor his name, and keep Sunday holy. For kids.
+watch_id: the-ten-commandments-loving-god
+kits: [believe, places-bible, places-world, latin, the-cross, east, how-we-live]
+kicker: How We Live · Lesson 2
+voice:
+  speaker: "qwen:live"
+  speed: 0.9
+music:
+  song: joyful-bossa
+  volume: 0.08
+thumb:
+  bg: ["#14503a", "#3f9a5e", "#ffe2a0"]
+  lead: "The Ten Commandments"
+  title: "Loving God"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.25
+  hero:
+    - { kit: stone-tables, scale: 1.35, pos: [0.35, 0, 0] }
+    - { figure: moses-idle, size: 1.35, pos: [-0.95, 0, 0.15], face: 0.2, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+stage:
+  set: cloister-class
+  cast:
+    monk: { body: man, figure: monk-brown-idle, mark: host, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    # the class is a mix of children (his note, Dec 21)
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8574a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#4f9a48", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3a78c2", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Loving God" }
+  away:
+    sinai:
+      set: sinai
+      cast:
+        moses: { body: man-beard, figure: moses-idle, mark: moses, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+        i1: { body: man-beard, figure: joseph-idle, mark: i1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        i2: { body: woman, figure: woman-veil-idle, mark: i2, pose: hands-back, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a3a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        i3: { body: child, figure: samuel-idle, mark: i3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
+        i4: { body: woman, figure: woman-veil-idle, mark: i4, recolor: { "#f4efe6": "#6a7a9a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#5a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        i5: { body: man-beard, figure: joseph-idle, mark: i5, pose: arms-crossed, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        i6: { body: child-girl, figure: manna-girl-idle, mark: i6, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060" } }
+    corner:
+      set: bedtime-prayer
+      night: true
+      cast:
+        pa: { body: man-beard, figure: man-beard-idle, mark: stand-2, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#4f7a9a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ma: { body: woman, figure: woman-idle, mark: stand-1, pose: pray-standing, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        son: { body: child, figure: child-idle, mark: kneel-1, pose: pray, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f0b632", shoes: "#3a2a20" } }
+        dau: { body: child-girl, figure: child-girl-idle, mark: kneel-2, pose: pray, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a8ad0", shoes: "#3a2a20" } }
+    mass:
+      set: mass-today
+      season: green
+      cast:
+        pr: { body: man-beard, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#3f7a48" } }
+        m1: { body: man-beard, figure: man-beard-idle, mark: pew1-b, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m2: { body: child-girl, figure: child-girl-idle, mark: pew1-c, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e88aa8", shoes: "#3a2a20" } }
+        m3: { body: child, figure: child-idle, mark: pew1-d, look: { hair: "#d8a850", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        m4: { body: woman, figure: woman-idle, mark: pew1-e, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m5: { body: woman, figure: woman-idle, mark: pew2-b, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#d08a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m6: { body: child, figure: child-idle, mark: pew2-c, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8574a", shoes: "#3a2a20" } }
+        m7: { body: man, figure: man-idle, mark: pew2-d, look: { hair: "#b06a3a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#6a7a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m8: { body: woman, figure: old-woman-idle, mark: pew2-e, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+    east:
+      set: byzantine-church
+      cast:
+        pe: { body: man-beard, figure: east-priest-cense, mark: priest-cense, bob: true, recolor: { "#3399cc": "#f4f1e8", "#ffff33": "#d4a436", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        e1: { body: grandfather, figure: grandfather-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e2: { body: woman, figure: woman-idle, mark: row1-b, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e3: { body: man-beard, figure: man-beard-idle, mark: row1-c, look: { hair: "#8a5a2e", eyes: "#2a1a10", skin: "#e2b085", shirt: "#7a3a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e4: { body: child-girl, figure: child-girl-idle, mark: row1-d, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#f0b632", shoes: "#3a2a20" } }
+        e5: { body: child, figure: child-idle, mark: row2-a, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        e6: { body: man-beard, figure: man-beard-idle, mark: row2-c, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3a6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e7: { body: woman, figure: woman-idle, mark: row2-d, look: { hair: "#c89048", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a85a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    dinner:
+      set: family
+      table: 2.4
+      cast:
+        dad-h: { body: man-beard, figure: man-beard-idle, mark: dad-seat, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        mom-h: { body: woman, figure: woman-idle, mark: mom-seat, pose: sit, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        k1: { body: child-girl, figure: child-girl-idle, mark: back-1, pose: sit, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
+        k2: { body: child, figure: child-idle, mark: back-4, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        gpa-h: { body: man, figure: old-man-idle, mark: end-l, pose: sit, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        teen: { body: woman, figure: woman-idle, mark: end-r, pose: sit, size: 0.88, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a5ac2", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        k3: { body: child, figure: child-idle, mark: front-1, pose: sit, size: 0.88, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#e8574a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Sinai
+  - id: lead-1
+    say: Welcome back to our garden! Long ago, God set his people free from Egypt. Moses led them to a mountain called Sinai. And there, God gave them ten commandments. The Bible says
+    cues:
+      - { at: 0, camera: host, card: none, monk: wave, kid: hands-back }
+      - { at: Long ago, monk: hands-back }
+      - { at: Moses led, go: sinai, camera: wide, monk: stand }
+      - { at: And there, camera: mount, light: mount.fire }
+
+  - id: quote-1
+    say: he wrote them upon two tables of stone
+    quote: { cite: Catechism 2058, highlight: two tables of stone }
+    cues:
+      - { at: 0, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Count them! The first three commandments teach us to love God. The other seven teach us to love each other. Good rules
+      are a gift. They keep us safe and happy, because God loves us.
+    cues:
+      - { at: 0, camera: tables }
+      - { at: The other seven, i1: { head: left }, i4: hands-back }
+      - { at: Good rules, go: home, camera: wide, monk: point, kid: stand }
+      - { at: because God, monk: hands-back }
+
+  - id: how-many
+    say: "How many commandments did God give Moses? two, a hundred, or ten?"
+    ask:
+      choose:
+        - { text: "Two", say: "two" }
+        - { text: "A hundred", say: "a hundred" }
+        - { text: "Ten", say: "ten" }
+      answer: 3
+      recap: { say: "How many commandments did God give Moses? two, a hundred, or ten?", q: "How many commandments did God give Moses?", cues: [{ at: 0, monk: think, kid: think }, { at: ten, s1: hands-back }] }
+    cues: []
+
+  # 2. The first commandment
+  - id: lead-2
+    say: Ten! Today we learn the first three. Here is number one. This is how an Eastern Catholic catechism says it.
+    cues:
+      - { at: 0, go: home, camera: wide, monk: stand, kid: hands-back }
+      - { at: Here is, camera: host, monk: point }
+
+  - id: quote-2
+    say: You shall have no other gods before me
+    quote: { cite: Christ – Our Pascha 837, highlight: no other gods }
+    cues:
+      - { at: 0, card: quote, monk: stand }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      There is only one God! So God comes first. Not money, not games, and not toys. We put God first when we pray to him
+      every day, when we trust him, and when we love him most of all.
+    cues:
+      - { at: Not money, camera: wide, monk: arms-crossed, kid: { head: left } }
+      - { at: We put God, go: corner, camera: praying, monk: stand, ma: { head: down } }
+
+  - id: first
+    say: "Who should come first in our hearts? God, a movie star, or our toys?"
+    ask:
+      choose:
+        - { text: "God", say: "God" }
+        - { text: "A movie star", say: "a movie star" }
+        - { text: "Our toys", say: "our toys" }
+      answer: 1
+      recap: { say: "Who should come first in our hearts? God, a movie star, or our toys?", q: "Who should come first in our hearts?", cues: [{ at: 0, monk: stand, kid: hands-back }, { at: our toys, s2: think }] }
+    cues: []
+
+  # 3. The second commandment
+  - id: lead-3
+    say: God comes first! Here is the second commandment. You shall not take the name of the Lord your God in vain. In vain means without love or respect. The Catechism tells us why.
+    cues:
+      - { at: 0, go: home, camera: wide, monk: hands-back, kid: stand }
+      - { at: In vain means, camera: host, monk: think }
+      - { at: The Catechism, monk: stand }
+
+  - id: quote-3
+    say: the name of the Lord is holy.
+    quote: { cite: Catechism 2161, highlight: holy }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Your name is special, and you like it when people say it kindly. God's name is the most special name of all! So we never
+      say it as a joke, or when we are mad. We say it with love, when we pray. In the name of the Father, and of the Son,
+      and of the Holy Spirit. Amen.
+    cues:
+      - { at: 0, camera: wide, monk: point, kid: hands-back }
+      - { at: So we never, monk: { pose: arms-crossed } }
+      - { at: We say it with, go: mass, camera: people, monk: stand }
+      - { at: In the name, go: home, camera: wide, monk: cross, kid: cross }
+
+  - id: name
+    say: "When is a good time to say God's name? when we are mad, when we pray, or when we tell a joke?"
+    ask:
+      choose:
+        - { text: "When we are mad", say: "when we are mad" }
+        - { text: "When we pray", say: "when we pray" }
+        - { text: "When we tell a joke", say: "when we tell a joke" }
+      answer: 2
+      recap: { say: "When is a good time to say God's name? when we are mad, when we pray, or when we tell a joke?", q: "When is a good time to say God's name?", cues: [{ at: 0, monk: hands-back, kid: think }, { at: when we pray, s1: think }] }
+    cues: []
+
+  # 4. The third commandment
+  - id: lead-4
+    say: When we pray! And here is number three. Remember the Sabbath day, to keep it holy. For us, that day is Sunday, because Jesus rose from the dead on a Sunday!
+    cues:
+      - { at: 0, go: home, camera: wide, monk: stand, kid: stand }
+      - { at: And here is, camera: host, monk: point }
+      - { at: For us, monk: hands-back }
+
+  - id: quote-4
+    say: On Sunday the Church of Christ celebrates the Lord’s Day
+    quote: { cite: Christ – Our Pascha 839, highlight: the Lord’s Day }
+    cues:
+      - { at: 0, go: east, camera: liturgy, card: quote, light: church.candles }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      On Sunday, we go to Mass or the Divine Liturgy with our family. Then we rest from our work. We eat together, we play,
+      and we visit people who are sick or lonely. It is God's own day, and he gives it to us!
+    cues:
+      - { at: Then we rest, go: dinner, camera: wide }
+      - { at: we play, k1: { head: right }, k3: { head: left } }
+      - { at: "It is God's", dad-h: { head: left }, mom-h: { head: right } }
+
+  - id: sunday
+    say: "What do we do on Sunday? go to church and rest, work all day long, or forget about God?"
+    ask:
+      choose:
+        - { text: "Go to church and rest", say: "go to church and rest" }
+        - { text: "Work all day long", say: "work all day long" }
+        - { text: "Forget about God", say: "forget about God" }
+      answer: 1
+      recap: { say: "What do we do on Sunday? go to church and rest, work all day long, or forget about God?", q: "What do we do on Sunday?", cues: [{ at: 0, monk: think, kid: hands-back }, { at: work all day, s2: arms-crossed }] }
+    cues: []
+
+  - id: teach
+    say: >-
+      Church and rest! Now you're the teacher. What do the first three commandments teach us? Which sentence goes on the board?
+      Do whatever you want. Be the fastest. Or, love God first?
+    ask:
+      choose:
+        - { text: Do whatever you want., say: Do whatever you want }
+        - { text: Be the fastest., say: Be the fastest }
+        - { text: Love God first., say: love God first }
+      answer: 3
+      write: board
+      hold: 4
+      recap:
+        say: True or false? The first three commandments teach us to love God.
+        q: "True or false? The first three commandments teach us to love God."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, monk: stand, kid: hands-back }, { at: teach us, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], monk: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: stand, s2: hands-back }
+      - { at: What do the, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, monk: hands-back }
+      - { at: Be the fastest, s1: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, monk: stand, s1: wave, s2: arms-crossed }
+      - { at: "You're a great", monk: point, s1: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, monk: stand }
+
+  - id: goodbye
+    say: Great remembering! Next time, we will learn the other seven, about loving each other. See you next time.
+    cues:
+      - { at: 0, camera: end, monk: stand, kid: stand, s1: stand }
+      - { at: Next time, we, monk: point, kid: hands-back }
+      - { at: See you, monk: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: ten, label: "Catechism of the Catholic Church (the Ten Commandments)", url: "https://www.vatican.va/archive/ENG0015/__P78.HTM" }
+  - { id: first, label: "Catechism of the Catholic Church (the first commandment, in brief)", url: "https://www.vatican.va/archive/ENG0015/__P7G.HTM" }
+  - { id: second, label: "Catechism of the Catholic Church (the second commandment, in brief)", url: "https://www.vatican.va/archive/ENG0015/__P7L.HTM" }
+  - { id: third, label: "Catechism of the Catholic Church (the third commandment)", url: "https://www.vatican.va/archive/ENG0015/__P7O.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: God gave Moses ten commandments on two tables of stone at Mount Sinai; three about loving God, seven about loving our neighbor.
+    in: [lead-1, quote-1, explain-1, how-many]
+    quotes:
+      - { from: ten, cite: CCC 2058, text: "he wrote them upon two tables of stone" }
+      - { from: ten, cite: CCC 2067, text: "the first three concern love of God, and the other seven love of neighbor." }
+    note: The numbers on the tables (I to III, IV to X) follow the Catholic numbering, which the Ukrainian Catholic catechism uses too.
+  - says: The first commandment, to have no other gods; God comes first.
+    in: [lead-2, quote-2, explain-2, first]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 837, text: "shall have no other gods before me" }
+      - { from: first, cite: CCC 2134, text: "The first commandment summons man to believe in God, to hope in him, and to love him above all else." }
+  - says: The second commandment, to say God's name with love and respect.
+    in: [lead-3, quote-3, explain-3, name]
+    quotes:
+      - { from: second, cite: CCC 2161, text: "the name of the Lord is holy." }
+      - { from: second, cite: CCC 2162, text: "The second commandment forbids every improper use of God's name." }
+      - { from: cop, cite: "Christ – Our Pascha, Catechetical Truths", text: "You shall not take the name of the Lord your God in vain." }
+  - says: The third commandment, to keep Sunday holy with church, rest and works of mercy.
+    in: [lead-4, quote-4, explain-4, sunday]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 839, text: "On Sunday the Church of Christ celebrates the Lord’s Day" }
+      - { from: cop, cite: Christ – Our Pascha 839, text: "refraining from hard work, and performing acts of mercy" }
+      - { from: third, cite: CCC 2174, text: "Jesus rose from the dead" }

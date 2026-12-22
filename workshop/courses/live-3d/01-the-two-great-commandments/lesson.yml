@@ -1,0 +1,301 @@
+# "How We Live" lesson 1, a 3D click-along (Dec 2026). It cuts away to the Temple court (Jesus is asked), the road to
+# Jericho (the Good Samaritan) and a schoolyard (the Golden Rule).
+# Home base is a monastery garden and the host is a monk (his picks, Dec 21, 2026). No intro or outro. Computer voice.
+title: "The Two Great Commandments"
+slug: the-two-great-commandments
+status: draft
+course: live-3d
+number: 1
+excerpt: >-
+  Someone asked Jesus which commandment is the greatest. His answer: love God, and love your neighbor. With the Good Samaritan and the Golden Rule. For kids.
+watch_id: the-two-great-commandments
+kits: [believe, places-bible, places-world, christmas, how-we-live]
+kicker: How We Live · Lesson 1
+voice:
+  speaker: "qwen:live"
+  speed: 0.9
+music:
+  song: all-creatures-blues
+  volume: 0.08
+thumb:
+  bg: ["#14503a", "#3f9a5e", "#ffe2a0"]
+  lead: "The Two Great"
+  title: "Commandments"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.25
+  hero:
+    - { figure: jesus-teach, size: 1.45, pos: [0, 0, 0.1], look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { kit: heart, scale: 2.4, pos: [-1.35, 0.2, 0] }
+    - { figure: child-girl-idle, size: 1.0, pos: [1.0, 0, 0.1], face: -0.3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
+    - { figure: child-idle, size: 1.0, pos: [1.6, 0, 0], face: -0.4, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+stage:
+  set: cloister-class
+  cast:
+    monk: { body: man, figure: monk-brown-idle, mark: host, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    # the class is a mix of children (his note, Dec 21)
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3a8a5a", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a6ac0", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Love!" }
+  away:
+    court:
+      set: temple-court
+      cast:
+        jesus: { body: man-beard, figure: jesus-idle, mark: jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        scribe: { body: man-beard, figure: joseph-idle, mark: scribe, recolor: { "#b8863b": "#2f3f6a", "#3f6b4a": "#e8e0cc" }, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#c89060" } }
+        t1: { body: man, figure: peter-fisherman-idle, mark: t1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        t2: { body: man, figure: john-fisherman-idle, mark: t2, pose: hands-back, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        t3: { body: woman, figure: woman-veil-idle, mark: t3, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#7a3a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        t4: { body: child, figure: samuel-idle, mark: t4, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        t5: { body: man-beard, figure: joseph-idle, mark: t5, pose: arms-crossed, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        t6: { body: woman, figure: woman-veil-idle, mark: t6, recolor: { "#f4efe6": "#6a7a9a" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080", dress: "#5a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        t7: { body: man-beard, figure: man-beard-idle, mark: t7, pose: think, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        t8: { body: man-beard, figure: joseph-idle, mark: t8, pose: hands-back, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+    road:
+      set: jericho-road
+      cast:
+        hurt: { body: man-beard, figure: joseph-asleep, mark: hurt, recolor: { "#b8863b": "#5a7aa0", "#3f6b4a": "#3f5a80" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+        priest: { body: man-beard, figure: zechariah-idle, mark: in, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#c89060" } }
+        levite: { body: man-beard, figure: joseph-idle, mark: in-2, hidden: true, recolor: { "#b8863b": "#f0ead8", "#3f6b4a": "#4a6a9a" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+        sam: { body: man-beard, figure: joseph-idle, mark: in-3, hidden: true, recolor: { "#b8863b": "#c0502e", "#3f6b4a": "#e0b050" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8703e" } }
+      props:
+        donkey: { kit: donkey, mark: donkey, hidden: true }
+    yard:
+      set: schoolyard
+      cast:
+        p1: { body: child, figure: child-idle, mark: play-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+        p2: { body: child-girl, figure: child-girl-idle, mark: play-2, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#5a8ad0", shoes: "#3a2a20" } }
+        p3: { body: child, figure: child-idle, mark: play-3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        new: { body: child-girl, figure: child-girl-idle, mark: alone, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#b06ac0", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Love God
+  - id: lead-1
+    say: Welcome to our garden! Do you have rules at your house? God gives us rules, too. We call them commandments. One day, a man asked Jesus which one is the greatest. Jesus said
+    cues:
+      - { at: 0, camera: host, card: none, monk: wave, kid: hands-back }
+      - { at: Do you have, monk: think }
+      - { at: God gives, monk: point }
+      - { at: One day, go: court, camera: ask, monk: stand, scribe: hands-back, jesus: { head: left } }
+
+  - id: quote-1
+    say: You shall love the Lord your God with all your heart, and with all your soul, and with all your mind.
+    quote: { cite: Catechism 2083, highlight: with all your heart }
+    cues:
+      - { at: 0, camera: wide, card: quote, scribe: { pose: stand, head: ahead } }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Love God first, more than anything else! He made you, and he loved you before you were born. We love him when we
+      pray, when we thank him, and when we do what he asks.
+    cues:
+      - { at: 0, camera: jesus, t2: { head: right }, t6: hands-back }
+      - { at: We love him, go: home, camera: wide, monk: { pose: pray-standing }, kid: pray-standing }
+      - { at: when we do, monk: hands-back, kid: stand }
+
+  - id: how-much
+    say: "How much should we love God? just a little bit, only on Sundays, or with all our heart?"
+    ask:
+      choose:
+        - { text: "Just a little bit", say: "just a little bit" }
+        - { text: "Only on Sundays", say: "only on Sundays" }
+        - { text: "With all our heart", say: "with all our heart" }
+      answer: 3
+      recap: { say: "How much should we love God? just a little bit, only on Sundays, or with all our heart?", q: "How much should we love God?", cues: [{ at: 0, monk: think, kid: think }, { at: all our heart, s1: hands-back }] }
+    cues: []
+
+  # 2. Love your neighbor
+  - id: lead-2
+    say: Yes, with all our heart! That is the first great commandment. But Jesus did not stop there. He gave us a second one, and it is like the first.
+    cues:
+      - { at: 0, go: court, camera: jesus }
+      - { at: He gave us, camera: wide, scribe: think, t5: { head: right } }
+
+  - id: quote-2
+    say: you shall love your neighbour as yourself.
+    quote: { cite: "Christ – Our Pascha, The Two Great Commandments", highlight: love your neighbour }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      When you are hungry, you want some food. When you are sad, you want a hug. So when someone else is hungry or sad,
+      help them, too! Loving God and loving people go together.
+    cues:
+      - { at: 0, go: home, camera: host, monk: stand, kid: { pose: stand, head: ahead } }
+      - { at: When you are sad, monk: { head: left } }
+      - { at: So when, camera: wide, monk: point, kid: hands-back }
+      - { at: Loving God, monk: hands-back }
+
+  - id: second
+    say: "What is the second great commandment? love your neighbor, win every game, or eat all your supper?"
+    ask:
+      choose:
+        - { text: "Love your neighbor", say: "love your neighbor" }
+        - { text: "Win every game", say: "win every game" }
+        - { text: "Eat all your supper", say: "eat all your supper" }
+      answer: 1
+      recap: { say: "What is the second great commandment? love your neighbor, win every game, or eat all your supper?", q: "What is the second great commandment?", cues: [{ at: 0, monk: hands-back, kid: hands-back }, { at: win every, s2: think }] }
+    cues: []
+
+  # 3. Who is my neighbor? The Good Samaritan
+  - id: lead-3
+    say: Love your neighbor! But who is my neighbor? Is it only my friends? Is it only the people next door? Here is what the Catechism tells us.
+    cues:
+      - { at: 0, go: home, camera: wide, monk: stand, kid: stand }
+      - { at: But who, monk: think, kid: think }
+
+  - id: quote-3
+    say: The Lord asks us to love as he does, even our enemies
+    quote: { cite: Catechism 1825, highlight: love as he does }
+    cues:
+      - { at: 0, camera: host, card: quote, monk: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Jesus told a story. Robbers jumped on a man, hurt him, and left him by the road. A priest came, and he walked right past! Another man
+      came, and he walked past, too. Then a Samaritan came. His people and the hurt man's people were not friends. But he
+      stopped! He took care of him, and brought him to an inn on his own donkey.
+    cues:
+      - { at: 0, go: road, camera: wide }
+      - { at: A priest came, priest: { walk: past, speed: 1.75 } }
+      - { at: Another man, hide: priest, show: levite, levite: { walk: past-2, speed: 1.75 } }
+      - { at: Then a Samaritan, hide: levite, show: [sam, donkey] }
+      - { at: a Samaritan came, sam: { walk: helper, speed: 1.3 } }
+      - { at: But he, camera: help, sam: { head: down } }
+      - { at: He took care, sam: { pose: kneel, head: down } }
+
+  - id: who-helped
+    say: "Who was a good neighbor to the hurt man? the priest, the Samaritan, or the robbers?"
+    ask:
+      choose:
+        - { text: "The priest", say: "the priest" }
+        - { text: "The Samaritan", say: "the Samaritan" }
+        - { text: "The robbers", say: "the robbers" }
+      answer: 2
+      recap: { say: "Who was a good neighbor to the hurt man? the priest, the Samaritan, or the robbers?", q: "Who was a good neighbor to the hurt man?", cues: [{ at: 0, monk: stand, kid: think }, { at: the Samaritan, s1: think }] }
+    cues: []
+
+  # 4. The Golden Rule
+  - id: lead-4
+    say: The Samaritan! So my neighbor is anyone who needs my help. Jesus gave us an easy way to remember. People call it the Golden Rule.
+    cues:
+      - { at: 0, go: home, camera: wide, monk: point, kid: stand }
+      - { at: Jesus gave us, camera: host, monk: hands-back }
+
+  - id: quote-4
+    say: Whatever you wish that men would do to you, do so to them
+    quote: { cite: Catechism 1970, highlight: do so to them }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      That means, treat other people the way you want them to treat you. Look! These friends are playing ball. But a new girl
+      is standing all alone. How would you feel?
+    cues:
+      - { at: Look, go: yard, camera: wide, new: { eyes: sad, head: down } }
+      - { at: But a new, camera: alone }
+
+  - id: new-girl
+    say: "What does the Golden Rule tell the children to do? walk away from her, laugh at her, or ask her to play?"
+    ask:
+      choose:
+        - { text: "Walk away from her", say: "walk away from her" }
+        - { text: "Laugh at her", say: "laugh at her" }
+        - { text: "Ask her to play", say: "ask her to play" }
+      answer: 3
+      recap: { say: "What does the Golden Rule tell the children to do? walk away from her, laugh at her, or ask her to play?", q: "What does the Golden Rule tell the children to do?", cues: [{ at: 0, monk: think, kid: hands-back }, { at: ask her, s2: hands-back }] }
+    cues: []
+
+  - id: together
+    say: Ask her to play! Now everyone is happy. That is what love looks like.
+    cues:
+      - { at: 0, go: yard, camera: wide, p3: { walk: beside, speed: 1.0 }, light: yard.ball }
+      - { at: Now everyone, camera: together, p3: { walk: play-3 }, new: { walk: join, eyes: normal }, light: { yard.ball: 0 } }
+
+  - id: teach
+    say: >-
+      Now you're the teacher! What did Jesus teach us? Which sentence goes on the board?
+      Always be first in line. Love God and love your neighbor. Or, only help your friends?
+    ask:
+      choose:
+        - { text: Always be first in line., say: Always be first in line }
+        - { text: Love God and love your neighbor., say: Love God and love your neighbor }
+        - { text: Only help your friends., say: only help your friends }
+      answer: 2
+      write: board
+      hold: 4
+      recap:
+        say: True or false? We only have to be kind to people we like.
+        q: "True or false? We only have to be kind to people we like."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, monk: think, kid: hands-back }, { at: people we like, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], monk: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did Jesus, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, monk: hands-back }
+      - { at: only help, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, monk: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", monk: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, monk: stand }
+
+  - id: goodbye
+    say: Great remembering! Today, find one person who needs help, and be a good neighbor. See you next time.
+    cues:
+      - { at: 0, camera: end, monk: stand, kid: stand, s1: stand }
+      - { at: Today, monk: point, kid: hands-back }
+      - { at: See you, monk: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: love, label: "Catechism of the Catholic Church (you shall love the Lord your God)", url: "https://www.vatican.va/archive/ENG0015/__P7A.HTM" }
+  - { id: charity, label: "Catechism of the Catholic Church (the theological virtues: charity)", url: "https://www.vatican.va/archive/ENG0015/__P66.HTM" }
+  - { id: newlaw, label: "Catechism of the Catholic Church (the New Law, the Golden Rule)", url: "https://www.vatican.va/archive/ENG0015/__P6W.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Asked which commandment is the greatest, Jesus said to love God with all our heart, soul and mind.
+    in: [lead-1, quote-1, explain-1, how-much]
+    quotes:
+      - { from: love, cite: CCC 2083, text: "You shall love the Lord your God with all your heart, and with all your soul, and with all your mind." }
+      - { from: love, cite: CCC 2083, text: "God has loved us first." }
+    note: The question was asked in the Temple in Jerusalem (Matthew 21:23 and 22:34-40).
+  - says: The second is like it, to love our neighbor as ourselves.
+    in: [lead-2, quote-2, explain-2, second]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha, Catechetical Truths", text: "you shall love your neighbour as yourself." }
+      - { from: charity, cite: CCC 1822, text: "we love God above all things for his own sake, and our neighbor as ourselves for the love of God" }
+  - says: My neighbor is anyone who needs me, even someone who is not my friend.
+    in: [lead-3, quote-3, explain-3, who-helped, lead-4]
+    quotes:
+      - { from: charity, cite: CCC 1825, text: "The Lord asks us to love as he does, even our enemies" }
+      - { from: cop, cite: Christ – Our Pascha 207, text: "we begin to perceive others in a new way" }
+    note: The Good Samaritan is Luke 10:25-37. The "priest" is a priest of the Temple, dressed as one; the "other man" is the Levite.
+  - says: The Golden Rule, do to others what you want them to do to you.
+    in: [lead-4, quote-4, explain-4, new-girl, together, teach]
+    quotes:
+      - { from: newlaw, cite: CCC 1970, text: "Whatever you wish that men would do to you, do so to them" }

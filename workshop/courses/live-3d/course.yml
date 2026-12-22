@@ -1,0 +1,12 @@
+slug: live-3d
+title: How We Live (3D)
+# The 3D click-along lessons for "How We Live" (three/README.md). The host is a monk with the qwen:live voice (his picks,
+# Dec 21, 2026); home base is a monastery garden (kits: [how-we-live]).
+style: kids
+# Its course in Watch & Sing (Approve and send to Angelio puts each lesson there).
+watch: live
+# On that shelf the lessons follow their numbers, whichever was sent first.
+watchOrder: number
+# Its name and emoji there (shown on the course's shelf card)
+watchTitle: How We Live
+emoji: "🌱"

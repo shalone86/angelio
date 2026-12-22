@@ -259,7 +259,8 @@ videos:
   - id: what-is-the-golden-rule-moral-lesson
     title: "The Two Great Commandments"
     course: live
-    status: todo
+    status: script
+    lesson: live-3d/01-the-two-great-commandments
     replaces: [what-is-the-golden-rule-moral-lesson]
     note: "love God, love your neighbor; the Golden Rule"
     voxels:
@@ -271,7 +272,7 @@ videos:
         - {slug: golden-heart, label: Golden heart, note: "Loving God and loving your neighbor"}
         - {slug: toy-blocks, label: Shared toys, note: "Example from the script: sharing your toys"}
         - {slug: gold-bar, label: Shiny gold bar, note: "More valuable than real gold"}
-  - {id: the-ten-commandments-loving-god, title: "The Ten Commandments: Loving God", course: live, status: todo, note: "1–3"}
+  - {id: the-ten-commandments-loving-god, title: "The Ten Commandments: Loving God", course: live, status: script, lesson: live-3d/02-the-ten-commandments-loving-god, note: "1–3. Drafted as a 3D click-along Dec 21, 2026; not reviewed yet"}
   - {id: the-ten-commandments-loving-others, title: "The Ten Commandments: Loving Others", course: live, status: todo, note: "4–10"}
   - id: when-and-why-should-we-stay-home-from-mass
     title: "Why We Go to Mass on Sunday"
