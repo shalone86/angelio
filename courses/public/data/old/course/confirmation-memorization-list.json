@@ -1,0 +1,352 @@
+{
+ "slug": "confirmation-memorization-list",
+ "title": "Lesson 01, Confirmation Memorization List",
+ "topic": "catholic-confirmation-class-2023-with-father-kluge",
+ "date": "2023-03-01",
+ "image": "/content/images/2026/11/64513e8cc0e8b60001ba4410-1.png",
+ "about": "",
+ "blocks": [
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Here are lists that should be memorized, as they are written, to prepare for your confirmation",
+   "id": "here-are-lists-that-should-be-memorized-as-they-are-written-to-prepare-for-your-confirmation"
+  },
+  {
+   "t": "callout",
+   "html": "All prayers (except the Fatima prayer) are approved and directly copied from the USCCB. Source: https://www.usccb.org/prayers. Fatima prayer source: https://www.fatimashrineboston.org/fatima-prayers/"
+  },
+  {
+   "t": "toggle",
+   "title": "Seven Sacraments",
+   "blocks": [
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Baptism",
+      "Confirmation",
+      "Holy Eucharist",
+      "Penance",
+      "Extreme Unction",
+      "Holy Orders",
+      "Matrimony"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Ten Commandments",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "1. I am the Lord thy God, thou shalt not have strange gods before Me."
+    },
+    {
+     "t": "p",
+     "html": "2. Thou shalt not take the name of the Lord thy God in vain."
+    },
+    {
+     "t": "p",
+     "html": "3. Remember thou keep Holy the Lord's day."
+    },
+    {
+     "t": "p",
+     "html": "4. Honor thy father and thy mother."
+    },
+    {
+     "t": "p",
+     "html": "5. Thou shalt not kill."
+    },
+    {
+     "t": "p",
+     "html": "6. Thou shalt not commit adultery."
+    },
+    {
+     "t": "p",
+     "html": "7. Thou shalt not steal."
+    },
+    {
+     "t": "p",
+     "html": "8. Thou shalt not bear false witness against thy neighbor."
+    },
+    {
+     "t": "p",
+     "html": "9. Thou shalt not covet thy neighbor's wife."
+    },
+    {
+     "t": "p",
+     "html": "10. Thou shalt not covet thy neighbor's goods."
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Six Precepts of the Church",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "1. To assist at Mass on all Sundays and holy days of obligation."
+    },
+    {
+     "t": "p",
+     "html": "2. To fast and abstain on the days appointed."
+    },
+    {
+     "t": "p",
+     "html": "3. To confess our sins at least once a year."
+    },
+    {
+     "t": "p",
+     "html": "4. To receive Holy Communion during Easter time."
+    },
+    {
+     "t": "p",
+     "html": "5. To contribute to the support of the Church."
+    },
+    {
+     "t": "p",
+     "html": "6. To observe the laws of the Church concerning marriage."
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Seven Gifts of the Holy Ghost",
+   "blocks": [
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Wisdom",
+      "Understanding",
+      "Counsel",
+      "Fortitude",
+      "Knowledge",
+      "Piety",
+      "Fear of the Lord"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Seven Capital Sins",
+   "blocks": [
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Pride",
+      "Covetousness",
+      "Lust",
+      "Anger",
+      "Gluttony",
+      "Envy",
+      "Sloth"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Four Cardinal Virtues",
+   "blocks": [
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Prudence",
+      "Justice",
+      "Fortitude",
+      "Temperance"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Three Theological Virtues",
+   "blocks": [
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Faith",
+      "Hope",
+      "Charity"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Basic Prayers",
+   "id": "basic-prayers"
+  },
+  {
+   "t": "toggle",
+   "title": "Apostle's Creed",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "I believe in God,<br>the Father almighty,<br>Creator of heaven and earth,<br>and in Jesus Christ, his only Son, our Lord,<br>who was conceived by the Holy Spirit,<br>born of the Virgin Mary,<br>suffered under Pontius Pilate,<br>was crucified, died and was buried;<br>he descended into hell;<br>on the third day he rose again from the dead;<br>he ascended into heaven,<br>and is seated at the right hand of God the Father almighty;<br>from there he will come to judge the living and the dead.<br><br>I believe in the Holy Spirit,<br>the holy catholic Church,<br>the communion of saints,<br>the forgiveness of sins,<br>the resurrection of the body,<br>and life everlasting.<br>Amen."
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Our Father",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "Our Father, who art in heaven,<br>hallowed be thy name;<br>thy kingdom come;<br>thy will be done on earth as it is in heaven.<br>Give us this day our daily bread;<br>and forgive us our trespasses<br>as we forgive those who trespass<br>against us;<br>and lead us not into temptation,<br>but deliver us from evil.<br>Amen"
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Hail Mary",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "Hail Mary, full of grace, the Lord is with you;<br>blessed are you among women,<br>and blessed is the fruit of your womb, Jesus.<br>Holy Mary, Mother of God,<br>pray for us sinners<br>now and at the hour of our death.<br>Amen."
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "The Glory Be (The Doxology)",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "Glory be to the Father, the Son, and the Holy Spirit;<br>as it was in the beginning, is now, and ever shall be,<br>world without end.<br>Amen."
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Fatima Prayer",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "O my Jesus, forgive us our sins, save us from the fires of hell. Lead all souls to heaven especially those most in need of Thy mercy."
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "The Hail Holy Queen (The Salve Regina)",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "Hail, holy Queen, mother of mercy,<br>our life, our sweetness, and our hope.<br>To you we cry, poor banished children of Eve;<br>to you we send up our sighs,<br>mourning and weeping in this valley of tears.<br>Turn, then, most gracious advocate,<br>your eyes of mercy toward us;<br>and after this, our exile,<br>show unto us the blessed fruit of your womb, Jesus.<br>O clement, O loving, O sweet Virgin Mary."
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Closing Rosary Prayers",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "V. Pray for us, O holy Mother of God.<br>R. That we may be made worthy of the promises of Christ.<br><i><em>Let us pray: O God, whose Only Begotten Son, by his life, Death, and Resurrection, has purchased for us the rewards of eternal life, grant, we beseech thee, that while meditating on these mysteries of the most holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise, through the same Christ our Lord. Amen.</em></i>"
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Mysteries of the Rosary",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "<b><strong>Joyful</strong></b>"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Annunciation",
+      "Visitation",
+      "Nativity",
+      "Presentation in the Temple",
+      "Finding in the Temple"
+     ]
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>Sorrowful</strong></b>"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Agony in the Garden",
+      "Scourging at the Pillar",
+      "Crowning of Thorns",
+      "Carrying of the Cross",
+      "Crucifixion"
+     ]
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>Glorious</strong></b>"
+    },
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Resurrection",
+      "Ascension",
+      "Descent of the Holy Spirit",
+      "Assumption of the Blessed Virgin Mary",
+      "Coronation of the Blessed Virgin Mary as Queen of Heaven and Earth"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Act of Contrition",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "O my God, I am heartily sorry for having offended Thee, and I detest all my sins because of thy just punishments, but most of all because they offend Thee, my God, who art all good and deserving of all my love. I firmly resolve with the help of Thy grace to sin no more and to avoid the near occasion of sin. Amen."
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Act of Faith",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "O my God, I firmly believe that you are one God in three divine Persons, Father, Son, and Holy Spirit. I believe that your divine Son became man and died for our sins and that he will come to judge the living and the dead. I believe these and all the truths which the Holy Catholic Church teaches because you have revealed them who are eternal truth and wisdom, who can neither deceive nor be deceived. In this faith I intend to live and die. Amen"
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Act of Hope",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "O Lord God, I hope by your grace for the pardon of all my sins and after life here to gain eternal happiness because you have promised it who are infinitely powerful, faithful, kind, and merciful. In this hope I intend to live and die. Amen."
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Act of Love",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "O Lord God, I love you above all things and I love my neighbor for your sake because you are the highest, infinite and perfect good, worthy of all my love. In this love I intend to live and die. Amen."
+    }
+   ]
+  }
+ ],
+ "quiz": null
+}

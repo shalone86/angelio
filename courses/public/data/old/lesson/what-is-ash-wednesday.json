@@ -1,0 +1,113 @@
+{
+ "slug": "what-is-ash-wednesday",
+ "title": "What is Ash Wednesday?",
+ "topic": "what-is-lent",
+ "date": "2023-03-20",
+ "image": "",
+ "about": "A free Catholic video lesson on Ash Wednesday.",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/03/Ash-Wednesday-video-adults.mp4",
+   "poster": "/content/images/2023/03/media-thumbnail-ember3551.jpg"
+  },
+  {
+   "t": "toggle",
+   "title": "Chapter",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "The Wednesday after Quinquagesima Sunday, which is the first day of the Lenten fast."
+    },
+    {
+     "t": "p",
+     "html": "The name dies cinerum (day of ashes) which it bears in the Roman Missal is found in the earliest existing copies of the Gregorian Sacramentary and probably dates from at least the eighth century. On this day all the faithful according to ancient custom are exhorted to approach the altar before the beginning of Mass, and there the priest, dipping his thumb into ashes previously blessed, marks the forehead — or in case of clerics upon the place of the tonsure — of each the sign of the cross, saying the words: &quot;Remember man that thou art dust and unto dust thou shalt return.&quot; The ashes used in this ceremony are made by burning the remains of the palms blessed on the Palm Sunday of the previous year. In the blessing of the ashes four prayers are used, all of them ancient. The ashes are sprinkled with holy water and fumigated with incense. The celebrant himself, be he bishop or cardinal, receives, either standing or seated, the ashes from some other priest, usually the highest in dignity of those present. In earlier ages a penitential procession often followed the rite of the distribution of the ashes, but this is not now prescribed."
+    },
+    {
+     "t": "p",
+     "html": "There can be no doubt that the custom of distributing the ashes to all the faithful arose from a devotional imitation of the practice observed in the case of public penitents. But this devotional usage, the reception of a sacramental which is full of the symbolism of penance (cf. the cor contritum quasi cinis of the &quot;Dies Irae&quot;) is of earlier date than was formerly supposed. It is mentioned as of general observance for both clerics and faithful in the Synod of Beneventum, 1091 (Mansi, XX, 739), but nearly a hundred years earlier than this the Anglo-Saxon homilist Ælfric assumes that it applies to all classes of men. &quot;We read&quot;, he says,"
+    },
+    {
+     "t": "p",
+     "html": "in the books both in the Old Law and in the New that the men who repented of their sins bestrewed themselves with ashes and clothed their bodies with sackcloth. Now let us do this little at the beginning of our Lent that we strew ashes upon our heads to signify that we ought to repent of our sins during the Lenten fast."
+    },
+    {
+     "t": "p",
+     "html": "And then he enforces this recommendation by the terrible example of a man who refused to go to church for the ashes on Ash Wednesday and who a few days after was accidentally killed in a boar hunt (Ælfric, Lives of Saints, ed. Skeat, I, 262-266). It is possible that the notion of penance which was suggested by the rite of Ash Wednesday was was reinforced by the figurative exclusion from the sacred mysteries symbolized by the hanging of the Lenten veil before the sanctuary. But on this and the practice of beginning the fast on Ash Wednesday see LENT."
+    },
+    {
+     "t": "p",
+     "html": "Sources"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>APA citation.</strong></b> Thurston, H. (1907). Ash Wednesday. In The Catholic Encyclopedia. New York: Robert Appleton Company. Retrieved March 22, 2023 from New Advent: <br>http://www.newadvent.org/cathen/01775b.htm"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>MLA citation.</strong></b> Thurston, Herbert. &quot;Ash Wednesday.&quot; The Catholic Encyclopedia. Vol. 1. New York: Robert Appleton Company, 1907. 22 Mar. 2023 <br>&lt;http://www.newadvent.org/cathen/01775b.htm&gt;."
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>Transcription.</strong></b> This article was transcribed for New Advent by Joseph P. Thomas."
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>Ecclesiastical approbation.</strong></b> <i><em>Nihil Obstat.</em></i> March 1, 1907. Remy Lafort, S.T.D., Censor. <i><em>Imprimatur.</em></i> +John Cardinal Farley, Archbishop of New York."
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What is Ash Wednesday?",
+    "options": [
+     "The first day of Lent",
+     "The last day of Lent",
+     "A day to celebrate Easter",
+     "A day to celebrate Christmas"
+    ],
+    "answer": 0,
+    "why": "Ash Wednesday is the first day of Lent, which is a 40-day period of fasting, prayer, and reflection in preparation for Easter."
+   },
+   {
+    "type": "choice",
+    "question": "What do people do on Ash Wednesday?",
+    "options": [
+     "Go to Eucharistic adoration",
+     "Go to church and receive ashes",
+     "Pray the Seven Sorrows rosary",
+     "Celebrate Mardi Gras"
+    ],
+    "answer": 1,
+    "why": "On Ash Wednesday, people go to church and receive ashes on their forehead in the shape of a cross. The ashes are made from burning the palms that were blessed on Palm Sunday the year before."
+   },
+   {
+    "type": "choice",
+    "question": "What do the ashes represent?",
+    "options": [
+     "Jesus and the Apostles",
+     "Sorrow and repentance",
+     "Love and kindness",
+     "Baptismal promises"
+    ],
+    "answer": 1,
+    "why": "The ashes represent sorrow and repentance for our sins. When the priest puts the ashes on our forehead, he says, \"Remember man that thou art dust and unto dust thou shalt return.\" This reminds us that we are all mortal and that we need to be sorry for our sins."
+   },
+   {
+    "type": "choice",
+    "question": "Why do people receive ashes on Ash Wednesday?",
+    "options": [
+     "To renew their confirmation",
+     "Because it is required by Canon law",
+     "To remind them to be sorry for their sins",
+     "To get a blessing from the priest"
+    ],
+    "answer": 2,
+    "why": "People receive ashes on Ash Wednesday to remind them to be sorry for their sins and to prepare themselves for Lent. The ashes are a symbol of penance and humility, and they remind us that we need to turn away from our sins and turn towards God."
+   }
+  ]
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "slug": "first-monday-of-advent-adam-and-eve",
+ "title": "102 First Monday of Advent: Adam and Eve",
+ "topic": "jesse-tree_week-1",
+ "date": "2023-11-20",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-First-Monday-New.mp4",
+   "poster": "/content/media/2023/11/Jesse-Tree-First-Monday-New_thumb.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Genesis 2:21-23 (NIV)",
+   "html": "&quot;So the Lord God caused a deep sleep to fall upon the man, and he slept; then He took one of his ribs and closed up the flesh at that place. The Lord God fashioned into a woman the rib which He had taken from the man, and brought her to the man. The man said, 'This is now bone of my bones, and flesh of my flesh; she shall be called Woman, because she was taken out of Man'&quot;"
+  },
+  {
+   "t": "p",
+   "html": "On the first Monday of Advent, we remember Adam and Eve and the First Sin."
+  },
+  {
+   "t": "p",
+   "html": "The ornament for today should be something that represents Adam and Eve, maybe an apple."
+  },
+  {
+   "t": "p",
+   "html": "The story of Adam and Eve is found in the book of Genesis in the Bible, specifically in Genesis 2–3. According to the story, God created Adam, the first man, and placed him in the Garden of Eden. God then created Eve, the first woman, as a companion for Adam. They were given the freedom to enjoy all the fruits of the garden except for one tree—the tree of the knowledge of good and evil."
+  },
+  {
+   "t": "p",
+   "html": "However, tempted by the serpent, Eve ate from the forbidden tree and convinced Adam to do the same. As a result, they disobeyed God's command and experienced the consequences of their actions. They were banished from the Garden of Eden and faced hardships, including pain, toil, and separation from God's perfect presence."
+  },
+  {
+   "t": "p",
+   "html": "From this story, we can learn several lessons. Firstly, it teaches us about the significance of obedience to God's commands. Adam and Eve's disobedience led to severe consequences. It reminds us of the importance of making choices aligned with God's will."
+  },
+  {
+   "t": "p",
+   "html": "Secondly, the story highlights the reality of temptation. The serpent tempted Adam and Eve to doubt God's instructions and seek knowledge outside of His plan. It serves as a reminder for us to be vigilant against temptations and to rely on God's guidance."
+  },
+  {
+   "t": "p",
+   "html": "Additionally, the story emphasizes the consequences of sin. Adam and Eve's disobedience introduced sin into the world, resulting in brokenness and separation from God. It reminds us of the need for redemption and restoration through Jesus Christ."
+  },
+  {
+   "t": "p",
+   "html": "Lastly, the story of Adam and Eve reveals God's mercy and grace. Even though they faced consequences for their disobedience, God provided them with garments and promised a future redemption through the offspring of the woman (Jesus Christ)."
+  },
+  {
+   "t": "p",
+   "html": "Overall, the story of Adam and Eve teaches us about obedience, temptation, the consequences of sin, and God's mercy. It reminds us of our need for a Savior and points us towards the hope found in Jesus Christ."
+  },
+  {
+   "t": "p",
+   "html": "For further reading, check out Genesis 2:4–24 and Genesis 3."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "Which tree were Adam and Eve forbidden to eat from?",
+    "options": [
+     "The tree of the knowledge of good and evil",
+     "The tree of life",
+     "The olive tree in the garden"
+    ],
+    "answer": 0,
+    "why": "\"They were given the freedom to enjoy all the fruits of the garden except for one tree—the tree of the knowledge of good and evil.\""
+   },
+   {
+    "type": "choice",
+    "question": "Who tempted Eve?",
+    "options": [
+     "The serpent",
+     "An angel",
+     "Cain"
+    ],
+    "answer": 0,
+    "why": "\"Tempted by the serpent, Eve ate from the forbidden tree.\""
+   },
+   {
+    "type": "choice",
+    "question": "What happened to Adam and Eve after they disobeyed God?",
+    "options": [
+     "They were banished from the Garden of Eden",
+     "They were turned to stone",
+     "They were sent to build an ark"
+    ],
+    "answer": 0,
+    "why": "\"They were banished from the Garden of Eden and faced hardships.\""
+   },
+   {
+    "type": "blank",
+    "question": "\"This is now bone of my bones, and flesh of my ____.\"",
+    "accept": [
+     "flesh"
+    ],
+    "why": "Genesis 2:23, Adam's words when God brought Eve to him."
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "slug": "second-saturday-of-advent-king-david",
+ "title": "207 Second Saturday of Advent: King David",
+ "topic": "jesse-tree_week-2",
+ "date": "2023-11-21",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Second-Saturday-King-David.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Second-Saturday-King-David.jpg"
+  },
+  {
+   "t": "product",
+   "title": "1 Chronicles 14:17(NIV)",
+   "html": "And the fame of David went out into all lands, and the Lord brought the fear of him upon all nations."
+  },
+  {
+   "t": "p",
+   "html": "On the second Saturday of Advent, we remember King David.<br>The ornament for today should represent David when he was king of Israel (a shepherd with a staff)."
+  },
+  {
+   "t": "p",
+   "html": "The story of King David is found in the books of 1 Samuel and 2 Samuel in the Old Testament. David was the second king of Israel and is known for his military conquests, leadership, and faithfulness to God."
+  },
+  {
+   "t": "p",
+   "html": "David's story as king begins after the death of King Saul. He was anointed as king of Judah and later became the king of all of Israel. David's reign was marked by military conquests, including the defeat of the Philistines and the establishment of Jerusalem as the capital of Israel."
+  },
+  {
+   "t": "p",
+   "html": "Despite his many successes, David also faced significant challenges and failures. He struggled with family conflicts, including the rebellion of his son Absalom."
+  },
+  {
+   "t": "p",
+   "html": "Throughout his life, David demonstrated qualities of courage, faithfulness, and repentance. He trusted in God's strength to overcome obstacles and sought forgiveness when he fell short. He wrote many of the Psalms, which express his deep faith in God and his reliance on His guidance and protection."
+  },
+  {
+   "t": "p",
+   "html": "Overall, the story of King David teaches us about the power of repentance and forgiveness, the importance of trusting in God's strength and guidance, the significance of courage and leadership, and the value of faithfulness to God. It encourages us to seek forgiveness when we fall short, trust in God's strength and guidance, lead with courage, and remain faithful to God in all circumstances."
+  },
+  {
+   "t": "p",
+   "html": "For further reading, check out David the King in 2 Samuel 5–6.<br>David, Bathsheba, and Nathan in 2 Samuel 11–12<br>and David’s Later Years in 2 Samuel 19–24."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "Whose death came before David's reign as king?",
+    "options": [
+     "King Saul",
+     "King Solomon",
+     "Samuel"
+    ],
+    "answer": 0,
+    "why": "\"David's story as king begins after the death of King Saul.\""
+   },
+   {
+    "type": "choice",
+    "question": "Which city did David make the capital of Israel?",
+    "options": [
+     "Jerusalem",
+     "Bethlehem",
+     "Hebron"
+    ],
+    "answer": 0,
+    "why": "His reign included \"the establishment of Jerusalem as the capital of Israel.\""
+   },
+   {
+    "type": "choice",
+    "question": "Which of David's sons rebelled against him?",
+    "options": [
+     "Absalom",
+     "Solomon",
+     "Jonathan"
+    ],
+    "answer": 0,
+    "why": "\"He struggled with family conflicts, including the rebellion of his son Absalom.\" (Jonathan was Saul's son, David's friend.)"
+   },
+   {
+    "type": "blank",
+    "question": "David wrote many of the ____, which express his deep faith in God.",
+    "accept": [
+     "Psalms",
+     "psalms"
+    ],
+    "why": "\"He wrote many of the Psalms.\""
+   }
+  ]
+ }
+}

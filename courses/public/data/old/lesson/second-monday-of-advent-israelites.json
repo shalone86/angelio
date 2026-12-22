@@ -1,0 +1,97 @@
+{
+ "slug": "second-monday-of-advent-israelites",
+ "title": "202 Second Monday of Advent: Israelites",
+ "topic": "jesse-tree_week-2",
+ "date": "2023-11-21",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Second-Monday-Israelites.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Second-Monday.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Exodus 3:7–8 (NIV)",
+   "html": "The Lord said, 'I have indeed seen the misery of my people in Egypt. I have heard them crying out because of their slave drivers, and I am concerned about their suffering. So I have come down to rescue them from the hand of the Egyptians and to bring them up out of that land into a good and spacious land, a land flowing with milk and honey."
+  },
+  {
+   "t": "p",
+   "html": "On the second Monday of Advent, we remember the Israelites.<br>The ornament for today could be the symbol of Shaddai or a lamb."
+  },
+  {
+   "t": "p",
+   "html": "The story of the Israelites is a significant part of the Old Testament narrative. After being led out of slavery in Egypt by Moses, the Israelites journeyed through the wilderness towards the Promised Land."
+  },
+  {
+   "t": "p",
+   "html": "During their journey, the Israelites faced numerous challenges and difficulties. They often complained and rebelled against God and Moses, even though God continued to provide for them and guide them through His presence and miraculous signs."
+  },
+  {
+   "t": "p",
+   "html": "Despite their disobedience, God remained faithful to His promises and continued to lead them towards the Promised Land. However, due to their lack of faith and obedience, the Israelites were forced to wander in the wilderness for forty years before they could enter the Promised Land."
+  },
+  {
+   "t": "p",
+   "html": "From this story, we can learn several important lessons. Firstly, it teaches us about the consequences of disobedience and rebellion against God. The Israelites' lack of faith and obedience led to their prolonged journey in the wilderness and delayed entry into the Promised Land. It reminds us that our choices have consequences and that disobedience can hinder our progress towards God's purposes."
+  },
+  {
+   "t": "p",
+   "html": "Furthermore, the story showcases the importance of leadership in guiding God's people towards His purposes. Moses and Joshua served as faithful leaders who followed God's guidance and led the Israelites towards the Promised Land. It reminds us that we can make a difference in the lives of others when we follow God's guidance and serve as faithful leaders."
+  },
+  {
+   "t": "p",
+   "html": "Overall, the story of the Israelites teaches us about the consequences of disobedience, the importance of faith and obedience, the significance of perseverance and endurance, and the impact of leadership. It encourages us to trust in God's guidance, follow His commands, and persevere through challenges with His strength."
+  },
+  {
+   "t": "p",
+   "html": "For further reading, check out Passover in Exodus 11–13.<br>Journey to the Sea in Exodus 14:1—15:21 and<br>Testing in the Desert in Exodus 15:22—17:16."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "Who led the Israelites out of slavery in Egypt?",
+    "options": [
+     "Moses",
+     "Joshua",
+     "Abraham"
+    ],
+    "answer": 0,
+    "why": "\"After being led out of slavery in Egypt by Moses, the Israelites journeyed through the wilderness.\""
+   },
+   {
+    "type": "choice",
+    "question": "How long did the Israelites wander in the wilderness?",
+    "options": [
+     "Forty years",
+     "Seven years",
+     "Forty days"
+    ],
+    "answer": 0,
+    "why": "\"The Israelites were forced to wander in the wilderness for forty years before they could enter the Promised Land.\""
+   },
+   {
+    "type": "choice",
+    "question": "Why did the Israelites' journey take so long?",
+    "options": [
+     "Their lack of faith and obedience",
+     "They lost their map",
+     "Pharaoh's army blocked the way"
+    ],
+    "answer": 0,
+    "why": "\"Due to their lack of faith and obedience, the Israelites were forced to wander in the wilderness for forty years.\""
+   },
+   {
+    "type": "blank",
+    "question": "God promised a good land \"flowing with milk and ____\" (Exodus 3:8).",
+    "accept": [
+     "honey"
+    ],
+    "why": "Exodus 3:8."
+   }
+  ]
+ }
+}

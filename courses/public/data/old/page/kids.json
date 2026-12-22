@@ -1,0 +1,53 @@
+{
+ "slug": "kids",
+ "title": "Kids",
+ "topic": "",
+ "date": "",
+ "image": "",
+ "about": "Free educational songs, videos, and quizzes for Catholic kids!",
+ "blocks": [
+  {
+   "t": "img",
+   "src": "/content/images/2023/05/Shalone_an_drawing_a_mixed-race_catholic_kid_with_halo_praying__52bc9cc1-e9dc-4f02-86c6-419bdf56bde9.png",
+   "alt": ""
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Catholic Kids Songs",
+   "id": "catholic-kids-songs"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Enriching the faith of young Catholic children (toddler-kindergarten) has never been more delightful with the help of these nursery rhyme songs.",
+   "id": "enriching-the-faith-of-young-catholic-children-toddler-kindergarten-has-never-been-more-delightful-with-the-help-of-these-nursery-rhyme-songs"
+  },
+  {
+   "t": "p",
+   "html": "<a href=\"/courses/\">Start Learning</a>"
+  },
+  {
+   "t": "img",
+   "src": "/content/images/2023/05/Shalone_an_drawing_a_mixed_race_catholic_kid_with_halo_praying__4dd32ae6-5fe1-4f1b-9939-881c10b4db3d.png",
+   "alt": ""
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Catholic Kids Courses",
+   "id": "catholic-kids-courses"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Unlock the full potential of your young Catholic learners in Elementary (grades 1-6) with a comprehensive collection of videos and quizzes designed to expand their knowledge and strengthen their faith.",
+   "id": "unlock-the-full-potential-of-your-young-catholic-learners-in-elementary-grades-1-6-with-a-comprehensive-collection-of-videos-and-quizzes-designed-to-expand-their-knowledge-and-strengthen-their-faith"
+  },
+  {
+   "t": "p",
+   "html": "<a href=\"/courses/\">Start Learning</a>"
+  }
+ ],
+ "quiz": null
+}

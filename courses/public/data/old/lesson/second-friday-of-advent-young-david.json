@@ -1,0 +1,96 @@
+{
+ "slug": "second-friday-of-advent-young-david",
+ "title": "206 Second Friday of Advent: Young David",
+ "topic": "jesse-tree_week-2",
+ "date": "2023-11-21",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Second-Friday-Young-David.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Second-Friday-Young-David.jpg"
+  },
+  {
+   "t": "product",
+   "title": "1 Samuel 16:12(NIV)",
+   "html": "Arise, anoint him; for this is the one!&quot;"
+  },
+  {
+   "t": "p",
+   "html": "On the second Friday of Advent, we remember David.<br>The ornament for today should represent David, a Shepherd to the People (a harp).<br>The story of David before he became king is found in the books of 1 Samuel and 2 Samuel in the Old Testament. David was a young shepherd boy who was anointed by Samuel to be the future king of Israel."
+  },
+  {
+   "t": "p",
+   "html": "David's story begins with his humble beginnings as a shepherd in Bethlehem. He was the youngest son of Jesse, and his family did not consider him a likely candidate for kingship. However, God saw something special in David and chose him to be the future king of Israel."
+  },
+  {
+   "t": "p",
+   "html": "David's first significant encounter with King Saul came when he was called to play the harp for him. Saul was tormented by an evil spirit, and David's music brought him peace. David's bravery was also demonstrated when he defeated the Philistine giant, Goliath, with a single stone from his sling."
+  },
+  {
+   "t": "p",
+   "html": "As David's reputation grew, Saul became jealous and began to see him as a threat to his kingship. Saul pursued David relentlessly, forcing him to flee and hide in the wilderness. Despite the challenges he faced, David remained faithful to God and trusted in His protection."
+  },
+  {
+   "t": "p",
+   "html": "Throughout his trials and tribulations, David demonstrated qualities of courage, faithfulness, and humility. He relied on God's strength to overcome obstacles and trusted in His provision for his needs. Eventually, David was anointed as king of Judah and later became the king of all of Israel."
+  },
+  {
+   "t": "p",
+   "html": "Overall, the story of David before he became king teaches us about the importance of humility, faithfulness, reliance on God's strength and provision, courage, and good leadership. It encourages us to cultivate these qualities in our own lives and seek to serve others with humility and compassion."
+  },
+  {
+   "t": "p",
+   "html": "For further reading, check out The Young David in 1 Samuel 16–17.<br>David and Jonathan in 1 Samuel 18<br>Saul and David in 1 Samuel 24:28"
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "Who anointed young David as the future king?",
+    "options": [
+     "Samuel",
+     "Elijah",
+     "Nathan"
+    ],
+    "answer": 0,
+    "why": "\"David was a young shepherd boy who was anointed by Samuel to be the future king of Israel.\""
+   },
+   {
+    "type": "choice",
+    "question": "Who was David's father?",
+    "options": [
+     "Jesse",
+     "Saul",
+     "Abraham"
+    ],
+    "answer": 0,
+    "why": "\"He was the youngest son of Jesse\" (the Jesse of the Jesse Tree)."
+   },
+   {
+    "type": "choice",
+    "question": "How did David first come to serve King Saul?",
+    "options": [
+     "He played the harp to bring Saul peace",
+     "He was a soldier in Saul's army",
+     "He was Saul's cupbearer"
+    ],
+    "answer": 0,
+    "why": "\"David's first significant encounter with King Saul came when he was called to play the harp for him.\""
+   },
+   {
+    "type": "choice",
+    "question": "How did David defeat Goliath?",
+    "options": [
+     "With a single stone from his sling",
+     "With Saul's sword",
+     "With an army of shepherds"
+    ],
+    "answer": 0,
+    "why": "\"He defeated the Philistine giant, Goliath, with a single stone from his sling.\""
+   }
+  ]
+ }
+}

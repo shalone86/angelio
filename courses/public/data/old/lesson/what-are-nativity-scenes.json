@@ -1,0 +1,139 @@
+{
+ "slug": "what-are-nativity-scenes",
+ "title": "What are Nativity Scenes?",
+ "topic": "what-is-advent",
+ "date": "2023-12-09",
+ "image": "",
+ "about": "Learn about nativity scenes, where they come from, and what they represent.",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/12/What-is-a-Nativity-Scene.mp4",
+   "poster": "/content/images/2023/12/What-is-a-Nativity-Scene.jpg"
+  },
+  {
+   "t": "hr"
+  },
+  {
+   "t": "toggle",
+   "title": "Full Chapter",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "A nativity scene, which is sometimes called a crèche or manger scene, is a depiction of the birth of Jesus Christ as described in the Bible. It typically includes figures of Mary, Joseph, the baby Jesus, the shepherds, the Three Wise Men, and various animals. The custom of the nativity scene or displaying figures depicting the birth of Jesus Christ owes its origin to St. Francis of Assisi, who made the Christmas crèche or manger for Christmas Eve of 1223."
+    },
+    {
+     "t": "p",
+     "html": "According to St. Bonaventure (d. 1274) in his The Life of St. Francis of Assisi recorded the story:<br>“It happened in the third year before his death, that in order to excite the inhabitants of Grecio to commemorate the nativity of the Infant Jesus with great devotion, [St. Francis] determined to keep it with all possible solemnity; and lest he should be accused of lightness or novelty, he asked and obtained the permission of the sovereign Pontiff. Then he prepared a manger, and brought hay, and an ox and an ass to the place appointed. The brethren were summoned, the people ran together, the forest resounded with their voices, and that venerable night was made glorious by many and brilliant lights and sonorous psalms of praise. The man of God [St. Francis] stood before the manger, full of devotion and piety, bathed in tears and radiant with joy; the Holy Gospel was chanted by Francis, the Levite of Christ. Then he preached to the people around the nativity of the poor King; and being unable to utter His Name for the tenderness of His love, He called Him the Babe of Bethlehem."
+    },
+    {
+     "t": "p",
+     "html": "A certain valiant and veracious soldier, Master John of Grecio, who, for the love of Christ, had left the warfare of this world, and become a dear friend of this holy man, affirmed that he beheld an Infant marvelously beautiful, sleeping in the manger, Whom the blessed Father Francis embraced with both his arms, as if he would awake Him from sleep. This vision of the devout soldier is credible, not only by reason of the sanctity of him that saw it, but by reason of the miracles which afterwards confirmed its truth."
+    },
+    {
+     "t": "p",
+     "html": "For the example of Francis, if it be considered by the world, is doubtless sufficient to excite all hearts which are negligent in the faith of Christ; and the hay of that manger, being preserved by the people, miraculously cured all diseases of cattle, and many other pestilences; God thus in all things glorifying his servant, and witnessing to the great efficacy of his holy prayers by manifest prodigies and miracles.”"
+    },
+    {
+     "t": "p",
+     "html": "So what is a nativity scene? A nativity scene, which is sometimes called a crèche or manger scene, is a depiction of the birth of Jesus Christ as described in the Bible. It typically includes figures of Mary, Joseph, the baby Jesus, the shepherds, the Three Wise Men, and various animals. It can be life-sized or tiny wooden figures. They are displayed inside and outside of Christian homes and churches during the Advent and Christmas seasons. They have their origin in St. Francis of Assisi, who made the Christmas crèche or manger for Christmas Eve of 1223."
+    }
+   ]
+  },
+  {
+   "t": "toggle",
+   "title": "Nativity Scene Blessing",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "When the manger is set up in the home, it is appropriate that it be blessed by a parent or another family member."
+    },
+    {
+     "t": "p",
+     "html": "All make the sign of the cross as the leader says:"
+    },
+    {
+     "t": "p",
+     "html": "Our help is in the name of the Lord.<br>R/. Who made heaven and earth."
+    },
+    {
+     "t": "p",
+     "html": "One of those present or the leader reads a text of sacred Scripture, for example, Luke 2:1 (lines 1-8) or Isaiah 7:10 (lines 10-15, the birth of Emmanuel)."
+    },
+    {
+     "t": "p",
+     "html": "Reader: The Gospel of the Lord."
+    },
+    {
+     "t": "p",
+     "html": "R/. Praise to you, Lord Jesus Christ."
+    },
+    {
+     "t": "p",
+     "html": "The leader prays with hands joined:"
+    },
+    {
+     "t": "p",
+     "html": "God of every nation and people,<br>from the very beginning of creation<br>you have made manifest your love:<br>when our need for a Savior was great<br>you sent your Son to be born of the Virgin Mary.<br>To our lives he brings joy and peace,<br>justice, mercy, and love."
+    },
+    {
+     "t": "p",
+     "html": "Lord,<br>bless all who look upon this manger;<br>may it remind us of the humble birth of Jesus,<br>and raise our thoughts to him,<br>who is God-with-us and Savior of all,<br>and who lives and reigns forever and ever.<br>R/. Amen."
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "html": "source: <a href=\"https://www.usccb.org/resources/history-nativity-scene\">History of the Nativity Scene. USCCB.</a>"
+  },
+  {
+   "t": "p",
+   "html": "‌"
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "Which saint started the custom of the nativity scene?",
+    "options": [
+     "Saint Francis of Assisi",
+     "Saint Nicholas",
+     "Saint Boniface"
+    ],
+    "answer": 0,
+    "why": "The custom \"owes its origin to St. Francis of Assisi, who made the Christmas crèche or manger for Christmas Eve of 1223.\""
+   },
+   {
+    "type": "blank",
+    "question": "Saint Francis made the first Christmas crèche for Christmas Eve of the year ____.",
+    "accept": [
+     "1223"
+    ],
+    "why": "The lesson: \"for Christmas Eve of 1223.\""
+   },
+   {
+    "type": "choice",
+    "question": "What is another name for a nativity scene?",
+    "options": [
+     "A crèche",
+     "An icon screen",
+     "An Advent wreath"
+    ],
+    "answer": 0,
+    "why": "\"A nativity scene, which is sometimes called a crèche or manger scene...\""
+   },
+   {
+    "type": "choice",
+    "question": "Which saint wrote down the story of the first crèche at Grecio?",
+    "options": [
+     "Saint Bonaventure",
+     "Saint Thomas Aquinas",
+     "Saint Clare"
+    ],
+    "answer": 0,
+    "why": "The lesson quotes Saint Bonaventure's Life of St. Francis of Assisi."
+   }
+  ]
+ }
+}

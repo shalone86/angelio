@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import worker, { forget, SITE_POLICY, PLAYER_POLICY } from "../worker/index.js";
+import worker, { forget, sitePolicy, PLAYER_POLICY } from "../worker/index.js";
 import { curly, minutes } from "../worker/pages.js";
 import { assets } from "../preview.mjs";
 import { lesson3dFiles } from "../../tools/lesson3d-sync.mjs";
@@ -13,7 +13,7 @@ import { lesson3dFiles } from "../../tools/lesson3d-sync.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, "..", ".."), PUB = path.join(HERE, "..", "public");
 const { lessons } = JSON.parse(fs.readFileSync(path.join(PUB, "data", "lessons.json"), "utf8"));
 const site = JSON.parse(fs.readFileSync(path.join(PUB, "data", "site.json"), "utf8"));
-const get = (p, init) => worker.fetch(new Request(`https://catholiccourses.org${p}`, init), { ASSETS: assets });
+const get = (p, init) => worker.fetch(new Request(`https://catholiccourses.org${p}`, init), { ASSETS: assets, OLD_SITE: "https://catholiccourses.org" });
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const shown = (t) => esc(curly(t));
 
@@ -34,15 +34,15 @@ test("the front page: every lesson, under its course, one tap from playing", asy
   assert.doesNotMatch(html, /sign in|newsletter|subscribe/i, "no sign-in, no newsletter (his choice)");
 });
 
-test("a course page: its lessons, at the old site's kind of address", async () => {
+test("a new course's page: its lessons, at /topic/ like the old courses", async () => {
   for (const c of site.courses) {
     const mine = lessons.filter((l) => l.courseSlug === c.slug);
-    const r = await get(`/course/${c.slug}/`), html = await r.text();
+    const r = await get(`/topic/${c.slug}/`), html = await r.text();
     assert.equal(r.status, mine.length ? 200 : 404, c.slug);
     if (!mine.length) continue;
     assert.ok(html.includes(`<h1>${shown(c.title)}</h1>`), `${c.slug}: its title`);
     for (const l of mine) assert.ok(html.includes(`href="/lesson/${l.slug}/"`), `${c.slug}: lists ${l.slug}`);
-    assert.ok((await (await get("/")).text()).includes(`href="/course/${c.slug}/"`), `${c.slug}: the front page leads to it`);
+    assert.ok((await (await get("/")).text()).includes(`href="/topic/${c.slug}/"`), `${c.slug}: the front page leads to it`);
   }
 });
 
@@ -50,7 +50,7 @@ test("a lesson page: the player, every quotation with its source, the questions,
   for (const l of lessons) {
     const r = await get(`/lesson/${l.slug}/`), html = await r.text();
     assert.equal(r.status, 200, l.slug);
-    assert.ok(html.includes(`href="/course/${l.courseSlug}/"`), `${l.slug}: leads back to its course`);
+    assert.ok(html.includes(`href="/topic/${l.courseSlug}/"`), `${l.slug}: leads back to its course`);
     assert.ok(html.includes(`<h1>${shown(l.title)}</h1>`) && html.includes(`data-lesson="${l.slug}"`), `${l.slug}: its title`);
     assert.ok(html.includes(`href="/lesson3d.html?src=media/${l.slug}.json"`), `${l.slug}: the picture leads to its click-along (also with scripts off)`);
     assert.ok(html.includes(`${minutes(l.seconds)} · ${l.questions.length} questions`), `${l.slug}: its length`);
@@ -67,25 +67,24 @@ test("a lesson page: the player, every quotation with its source, the questions,
 });
 
 test("a page asks no other site for anything, has no script or style written inside it, and says so in its policy", async () => {
-  for (const p of ["/", ...lessons.map((l) => `/lesson/${l.slug}/`), ...site.courses.map((c) => `/course/${c.slug}/`), "/lesson/no-such-lesson/", "/no-such-page/"]) {
+  for (const p of ["/", ...lessons.map((l) => `/lesson/${l.slug}/`), ...site.courses.map((c) => `/topic/${c.slug}/`), "/lesson/no-such-lesson/", "/no-such-page/"]) {
     const r = await get(p), html = await r.text();
-    assert.equal(r.headers.get("content-security-policy"), SITE_POLICY, p);
-    assert.match(SITE_POLICY, /default-src 'self'/); assert.doesNotMatch(SITE_POLICY, /unsafe|https?:/);
+    assert.equal(r.headers.get("content-security-policy"), sitePolicy(), p);
     for (const u of loads(html)) {
       assert.match(u, /^\/(?!\/)/, `${p} loads ${u}: only this site's own files`);
-      assert.ok(fs.existsSync(path.join(PUB, u.split("?")[0])), `${p} loads ${u}, which is not in public/`);
+      assert.ok(u.startsWith("/content/") || fs.existsSync(path.join(PUB, u.split("?")[0])), `${p} loads ${u}, which is not in public/`);
     }
     assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>|<style\b|\sstyle="|\son[a-z]+="/, `${p}: nothing written inside the page`);
     assert.doesNotMatch(html, /\bAI\b|artificial intelligence|made by hand|hand-drawn/i, `${p}: no notes about how it was made`);
   }
-  for (const f of ["css/site.css", "js/site.js", "js/theme.js"]) assert.doesNotMatch(fs.readFileSync(path.join(PUB, f), "utf8"), /https?:\/\/|googletagmanager|gtag\(|analytics/i, `${f} names no other site`);
+  for (const f of ["css/site.css", "js/site.js", "js/quiz.js", "js/theme.js"]) assert.doesNotMatch(fs.readFileSync(path.join(PUB, f), "utf8"), /https?:\/\/|googletagmanager|gtag\(|analytics/i, `${f} names no other site`);
 });
 
 test("addresses: a lesson without its slash is sent on, a page that isn't there says so, only reading is allowed", async () => {
   const l = lessons[0];
   const r = await get(`/lesson/${l.slug}`);
   assert.equal(r.status, 301); assert.equal(new URL(r.headers.get("location")).pathname, `/lesson/${l.slug}/`);
-  for (const p of ["/no-such-page/", "/lesson/no-such-lesson/", "/lesson/no-such-lesson", "/course/no-such-course/", `/${l.slug}/`]) assert.equal((await get(p)).status, 404, p);
+  for (const p of ["/no-such-page/", "/lesson/no-such-lesson/", "/lesson/no-such-lesson", "/course/no-such-course/", "/topic/no-such-course/", "/blog/constructor/", "/course/the-seven-sacraments/", `/${l.slug}/`]) assert.equal((await get(p)).status, 404, p);
   assert.equal((await get("/css/no-such-file.css")).status, 404);
   assert.equal((await get("/", { method: "POST" })).status, 405);
   const css = await get("/css/site.css");

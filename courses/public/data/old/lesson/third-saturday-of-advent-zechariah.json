@@ -1,0 +1,113 @@
+{
+ "slug": "third-saturday-of-advent-zechariah",
+ "title": "307 Third Saturday of Advent: Zechariah",
+ "topic": "jesse-tree_week-3",
+ "date": "2023-11-22",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Third-Saturday-Zechariah-1.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Third-Saturday-Zechariah.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Luke 1:13",
+   "html": "“But the angel said to him: 'Do not be afraid, Zechariah; your prayer has been heard. Your wife Elizabeth will bear you a son, and you are to call him John.”"
+  },
+  {
+   "t": "p",
+   "html": "On the third Saturday of Advent, we remember Zechariah. The ornament for today could be a censer or a Jewish priest. Zechariah and Elizabeth were a righteous and devout couple who lived in Judea during the time of King Herod. Despite their piety, they were unable to have children, which brought them great sorrow."
+  },
+  {
+   "t": "p",
+   "html": "One day, while Zechariah was serving as a priest in the temple, he was chosen by lot to enter the sanctuary of the Lord, the holy place inside the temple where the altar of incense stood, to burn incense (Luke 1:9) before the Lord. This was a rare and significant honor."
+  },
+  {
+   "t": "p",
+   "html": "Inside the sanctuary, the angel Gabriel appeared to Zechariah, standing at the right side of the altar of incense. Zechariah was filled with fear at the sight."
+  },
+  {
+   "t": "p",
+   "html": "Gabriel assured Zechariah that his prayers had been heard, and he and Elizabeth would have a son named John. This child would be filled with the Holy Spirit from birth and would prepare the way for the Lord, turning many hearts to God."
+  },
+  {
+   "t": "p",
+   "html": "Zechariah expressed doubt, asking how he could be sure of this since he and Elizabeth were both old. As a consequence of his disbelief, Gabriel struck Zechariah mute, and he would remain unable to speak until the child's birth."
+  },
+  {
+   "t": "p",
+   "html": "When Zechariah came out of the temple, the people waiting outside realized something extraordinary had happened because he couldn't speak to them. He used gestures to convey his experience."
+  },
+  {
+   "t": "p",
+   "html": "Elizabeth did become pregnant, just as Gabriel had foretold, and she praised God for His mercy in taking away her disgrace among the people."
+  },
+  {
+   "t": "p",
+   "html": "When John was born, Zechariah's speech was restored, and he praised God in a prophetic song known as the &quot;Benedictus,&quot; acknowledging the fulfillment of God's promise and the role his son would play in preparing the way for the Messiah."
+  },
+  {
+   "t": "p",
+   "html": "From the story of Zechariah, we can learn the importance of trusting in God's promises, approaching divine revelations with humility, recognizing that God uses ordinary people for extraordinary purposes, and preparing our hearts for the coming of Christ."
+  },
+  {
+   "t": "p",
+   "html": "The story of Zechariah can be found in the New Testament of the Bible, specifically in the Gospel of Luke, chapter 1. Here are the Bible verses that tell the story:"
+  },
+  {
+   "t": "p",
+   "html": "Luke 1:5-25 - The introduction of Zechariah and Elizabeth and the announcement of John the Baptist's birth.<br>Luke 1:26-38 - The angel Gabriel's visit to Mary and the announcement of the birth of Jesus.<br>Luke 1:39-45 - Mary's visit to Elizabeth and their mutual recognition of the miraculous pregnancies.<br>Luke 1:57-80 - The birth of John the Baptist, Zechariah's prophecy (Benedictus), and the restoration of Zechariah's speech."
+  },
+  {
+   "t": "p",
+   "html": "These passages provide a detailed account of Zechariah and Elizabeth's story, including the angelic visitations, the birth of John the Baptist, and the events surrounding it."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What was Zechariah doing when the angel appeared to him?",
+    "options": [
+     "Burning incense in the Temple",
+     "Fishing on the Sea of Galilee",
+     "Traveling to Bethlehem"
+    ],
+    "answer": 0,
+    "why": "Chosen by lot, he went into the Temple to burn incense before the Lord, and Gabriel appeared by the altar of incense."
+   },
+   {
+    "type": "choice",
+    "question": "What happened to Zechariah because he doubted the angel?",
+    "options": [
+     "He was unable to speak until John was born",
+     "He became blind",
+     "He had to leave the Temple forever"
+    ],
+    "answer": 0,
+    "why": "\"Gabriel struck Zechariah mute, and he would remain unable to speak until the child's birth.\""
+   },
+   {
+    "type": "blank",
+    "question": "The angel said: \"Your wife Elizabeth will bear you a son, and you are to call him ____.\"",
+    "accept": [
+     "John"
+    ],
+    "why": "Luke 1:13."
+   },
+   {
+    "type": "choice",
+    "question": "What is Zechariah's song of praise at John's birth called?",
+    "options": [
+     "The Benedictus",
+     "The Magnificat",
+     "The Nunc Dimittis"
+    ],
+    "answer": 0,
+    "why": "\"He praised God in a prophetic song known as the Benedictus.\" (The Magnificat is Mary's song.)"
+   }
+  ]
+ }
+}

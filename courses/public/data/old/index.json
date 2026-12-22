@@ -1,0 +1,2789 @@
+{
+ "topics": [
+  {
+   "slug": "_byzantine-catholic-courses",
+   "title": "Byzantine Catholic Courses",
+   "about": "",
+   "image": "/content/images/2026/11/66ad5c979a64010001fade25-1.png",
+   "updated": "",
+   "categories": [],
+   "items": []
+  },
+  {
+   "slug": "_catholic-art-history",
+   "title": "Catholic Art History",
+   "about": "",
+   "image": "/content/images/2026/11/6412faa48fb592003d589747-1.png",
+   "updated": "",
+   "categories": [],
+   "items": []
+  },
+  {
+   "slug": "_catholic-faith",
+   "title": "Catholic Faith & Practices",
+   "about": "",
+   "image": "/content/images/2026/11/641243a64f2834003d4e2d83-1.png",
+   "updated": "",
+   "categories": [],
+   "items": []
+  },
+  {
+   "slug": "_catholic-kids-courses",
+   "title": "Catholic Kids Courses",
+   "about": "Welcome to Catholic Kids Courses, your one-stop destination for Catholic education for children. Our website offers a wide range of courses and programs designed to help children learn about the Catholic faith in a fun and engaging way.",
+   "image": "/content/images/2026/11/6489d9dbbf44de0001945aa1-1.png",
+   "updated": "",
+   "categories": [],
+   "items": []
+  },
+  {
+   "slug": "_catholic-saints",
+   "title": "Catholic Saints",
+   "about": "",
+   "image": "/content/images/2026/11/641326068fb592003d5898cf-1.png",
+   "updated": "",
+   "categories": [],
+   "items": []
+  },
+  {
+   "slug": "_courses",
+   "title": "All Courses",
+   "about": "Check out any of the free courses we have available. All courses feature audio or video with text chapters and quizzes. Enjoy learning more about the Catholic Faith! \n\nGod bless +",
+   "image": "/content/images/2026/11/66ff2b67b0498700018321db-1.png",
+   "updated": "",
+   "categories": [],
+   "items": []
+  },
+  {
+   "slug": "all-about-popes",
+   "title": "All About Popes",
+   "about": "",
+   "image": "/content/images/2026/11/6aeba8dc4784cc0001dfe73c-1.png",
+   "updated": "",
+   "categories": [],
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "what-is-infallibility-for-kids",
+     "title": "What Is Infallibility?"
+    }
+   ]
+  },
+  {
+   "slug": "an-explanation-of-the-our-father-prayer",
+   "title": "An Explanation of the Our Father Prayer",
+   "about": "Explore the rich history and significance of the Our Father prayer in the Catholic faith, and discover how it can deepen your understanding and practice of Catholic prayer through our free online course. Join us on a journey of spiritual discovery and growth!",
+   "image": "/content/images/2026/11/66ff1de1b0498700018320fd-1.png",
+   "updated": "2023-03-17",
+   "categories": [
+    "_catholic-faith",
+    "_courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "our-father-catholic-faith-practices-course",
+     "title": "Introduction to Course"
+    },
+    {
+     "kind": "course",
+     "slug": "the-lords-prayer",
+     "title": "The Lord's Prayer"
+    },
+    {
+     "kind": "course",
+     "slug": "applying-course-concepts",
+     "title": "Applying Course Concepts"
+    },
+    {
+     "kind": "course",
+     "slug": "sources-2",
+     "title": "Sources"
+    }
+   ]
+  },
+  {
+   "slug": "augustine-class-with-father-kluge",
+   "title": "Augustine Class with Father Kluge",
+   "about": "In this thought-provoking class led by the esteemed priest Father Kluge, students will delve into the timeless masterpiece of spiritual autobiography, \"The Confessions of Augustine.\"",
+   "image": "/content/images/2026/11/66ff313ab049870001832231-1.png",
+   "updated": "2023-07-10",
+   "categories": [
+    "_catholic-saints",
+    "_courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "augustine",
+     "title": "Class Introduction"
+    },
+    {
+     "kind": "lesson",
+     "slug": "january-14th-class",
+     "title": "Augustine's Confessions Class, Book 01, January 14th Class"
+    },
+    {
+     "kind": "lesson",
+     "slug": "january-28th-class",
+     "title": "Augustine's Confessions Class, Book 02, January 28th Class"
+    },
+    {
+     "kind": "course",
+     "slug": "february-11th-class",
+     "title": "Augustine's Confessions Class, Book 03, February 11th Class"
+    },
+    {
+     "kind": "lesson",
+     "slug": "february-25th-class",
+     "title": "Augustine's Confessions Class, Book 04, February 25th Class"
+    },
+    {
+     "kind": "lesson",
+     "slug": "march-11th-class",
+     "title": "Augustine's Confessions Class, Book 05, March 11th Class"
+    },
+    {
+     "kind": "lesson",
+     "slug": "book-8-march-18th-2023",
+     "title": "Augustine's Confessions Class, Book 06, March 18th, 2023"
+    },
+    {
+     "kind": "lesson",
+     "slug": "book-7-april-15th-2023",
+     "title": "Augustine's Confessions Class, Book 07, April 15th, 2023"
+    },
+    {
+     "kind": "lesson",
+     "slug": "book-8-april-29th-2023",
+     "title": "Augustine's Confessions Class, Book 08, April 29th, 2023"
+    },
+    {
+     "kind": "lesson",
+     "slug": "confessions-book-9",
+     "title": "Augustine's Confessions Class, Book 09, May 13th, 2023"
+    },
+    {
+     "kind": "lesson",
+     "slug": "augustines-confessions-book-10-may-27-2023",
+     "title": "Augustine's Confessions Class, Book 10, May 27, 2023"
+    },
+    {
+     "kind": "lesson",
+     "slug": "augustines-confession-book-11-june-10-2023",
+     "title": "Augustine's Confessions Class, Book 11, June 10, 2023"
+    },
+    {
+     "kind": "lesson",
+     "slug": "augustines-confession-book-12-june-24-2023",
+     "title": "Augustine's Confessions Class, Book 12, June 24, 2023"
+    },
+    {
+     "kind": "lesson",
+     "slug": "augustines-confession-book-13-july-8-2023",
+     "title": "Augustine's Confessions Class, Book 13, July 8, 2023"
+    }
+   ]
+  },
+  {
+   "slug": "byzantine-catholic-basics",
+   "title": "The Byzantine Rite",
+   "about": "What the Byzantine Rite is, where its name comes from, and why its churches and Divine Liturgy look the way they do, from Scripture, the Catechism, the Catholic Encyclopedia, and the Byzantine Catholic catechism.",
+   "image": "/content/images/2026/11/66ad5fb09a64010001fade79-1.png",
+   "updated": "2026-10-29",
+   "categories": [
+    "_courses",
+    "_byzantine-catholic-courses",
+    "_catholic-faith"
+   ],
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "what-is-the-byzantine-rite",
+     "title": "What Is the Byzantine Rite?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-does-byzantine-mean",
+     "title": "What Does “Byzantine” Mean?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "inside-a-byzantine-church",
+     "title": "Inside a Byzantine Church"
+    },
+    {
+     "kind": "lesson",
+     "slug": "why-is-the-divine-liturgy-so-different",
+     "title": "Why Is the Divine Liturgy So Different?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "baptism-chrismation-and-communion-together",
+     "title": "Baptism, Chrismation and Communion Together"
+    },
+    {
+     "kind": "lesson",
+     "slug": "the-sign-of-the-cross-right-to-left",
+     "title": "The Sign of the Cross, Right to Left"
+    },
+    {
+     "kind": "lesson",
+     "slug": "the-church-year-and-the-great-feasts",
+     "title": "The Church Year and the Great Feasts"
+    }
+   ]
+  },
+  {
+   "slug": "byzantine-catholic-fasting",
+   "title": "Byzantine Catholic Fasting",
+   "about": "This course covers the basics of Byzantine Rite fasting. The liturgical books of the Byzantine Rite say very little about fasting; in fact, they are more likely to say when food is to be eaten rather than when it is not. But the self-discipline that comes from fasting, and the watchfulness that comes from keeping vigil, are important Christian virtues, and so both fasting and vigils are an important aspect of Byzantine liturgy.",
+   "image": "/content/images/2026/11/67409985dcc1340001cb47e8-1.png",
+   "updated": "2025-03-31",
+   "categories": [
+    "_courses",
+    "_byzantine-catholic-courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "an-explanation-of-byzantine-catholic-penitential-fasting-and-abstinence",
+     "title": "An Explanation of Byzantine Catholic Penitential Fasting and Abstinence"
+    },
+    {
+     "kind": "course",
+     "slug": "what-is-the-byzantine-catholic-eucharist-fast",
+     "title": "What is the Byzantine Catholic Eucharist Fast?"
+    },
+    {
+     "kind": "course",
+     "slug": "other-byzantine-catholic-fasting-seasons-and-days",
+     "title": "Other Byzantine Catholic Fasting Seasons and Days"
+    },
+    {
+     "kind": "course",
+     "slug": "an-overview-of-the-byzantine-catholic-great-fast",
+     "title": "An Overview of the Byzantine Catholic Great Fast"
+    },
+    {
+     "kind": "course",
+     "slug": "the-byzantine-catholic-apostles-fast-2",
+     "title": "The Byzantine Catholic Apostles’ Fast"
+    },
+    {
+     "kind": "course",
+     "slug": "the-byzantine-catholic-dormition-fast",
+     "title": "The Byzantine Catholic Dormition Fast"
+    },
+    {
+     "kind": "course",
+     "slug": "the-byzantine-catholic-nativity-fast-philip-fast-or-philippian-fast",
+     "title": "The Byzantine Catholic Nativity Fast (Philip Fast or Philippian Fast)"
+    }
+   ]
+  },
+  {
+   "slug": "catholic-confirmation-class-2023-with-father-kluge",
+   "title": "Catholic Confirmation Class 2023 with Father Kluge",
+   "about": "This course explores the teachings and traditions of the Catholic Church, and deepens your understanding of the sacrament of Confirmation. It covers the role of the Holy Spirit in your spiritual journey and the importance of prayer, service, and community in strengthening your faith.",
+   "image": "/content/images/2026/11/66ff32acb049870001832266-1.png",
+   "updated": "2023-05-01",
+   "categories": [
+    "_catholic-kids-courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "confirmation-memorization-list",
+     "title": "Lesson 01, Confirmation Memorization List"
+    },
+    {
+     "kind": "course",
+     "slug": "confirmation",
+     "title": "Class Introduction"
+    },
+    {
+     "kind": "lesson",
+     "slug": "october-1-2022",
+     "title": "Lesson 02, October 1, 2022"
+    },
+    {
+     "kind": "lesson",
+     "slug": "october-15-2022",
+     "title": "Lesson 03, October 15, 2022"
+    },
+    {
+     "kind": "lesson",
+     "slug": "october-22-2022",
+     "title": "Lesson 04, October 22, 2022"
+    },
+    {
+     "kind": "lesson",
+     "slug": "november-5-2022",
+     "title": "Lesson 05, November 5, 2022"
+    },
+    {
+     "kind": "lesson",
+     "slug": "november-19th",
+     "title": "Lesson 06, November 19th, 2022"
+    },
+    {
+     "kind": "lesson",
+     "slug": "december-3rd-2022",
+     "title": "Lesson 07, December 3rd, 2022"
+    },
+    {
+     "kind": "lesson",
+     "slug": "december-17th-2022",
+     "title": "Lesson 08, December 17th, 2022"
+    },
+    {
+     "kind": "lesson",
+     "slug": "january-7th-2023",
+     "title": "Lesson 09, January 7th, 2023"
+    },
+    {
+     "kind": "lesson",
+     "slug": "january-21st-2023",
+     "title": "Lesson 10, January 21st, 2023"
+    },
+    {
+     "kind": "lesson",
+     "slug": "january-28th-2023",
+     "title": "Lesson 11, January 28th, 2023"
+    },
+    {
+     "kind": "lesson",
+     "slug": "february-25th-2023",
+     "title": "Lesson 12, February 25th, 2023"
+    },
+    {
+     "kind": "lesson",
+     "slug": "march-4th-2023",
+     "title": "Lesson 13, March 4th, 2023"
+    },
+    {
+     "kind": "lesson",
+     "slug": "march-18th-2023",
+     "title": "Lesson 14, March 18th, 2023"
+    }
+   ]
+  },
+  {
+   "slug": "ecclesiastical-art-history",
+   "title": "Ecclesiastical Art History",
+   "about": "This Catholic Art History Course explores the art produced by the Catholic Church throughout history, covering different periods of Catholic art and its symbolism and iconography.",
+   "image": "/content/images/2026/11/66ff19fab0498700018320a8-1.png",
+   "updated": "2023-03-16",
+   "categories": [
+    "_catholic-art-history",
+    "_courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "ecclesiastical-art-history",
+     "title": "Course Introduction"
+    },
+    {
+     "kind": "course",
+     "slug": "origin-of-christian-art",
+     "title": "Origin of Christian Art"
+    },
+    {
+     "kind": "course",
+     "slug": "chapter-two-mosaics-and-other-early-christian-arts",
+     "title": "Mosaics and other early Christian arts"
+    },
+    {
+     "kind": "course",
+     "slug": "chapter-three-ecclesiastical-art-in-the-middle-ages",
+     "title": "Ecclesiastical art in the Middle Ages"
+    },
+    {
+     "kind": "course",
+     "slug": "chapter-four-period-of-the-renaissance",
+     "title": "Period of the Renaissance"
+    },
+    {
+     "kind": "course",
+     "slug": "chapter-five-post-renaissance-period",
+     "title": "Post-Renaissance Period"
+    },
+    {
+     "kind": "course",
+     "slug": "sources",
+     "title": "Sources"
+    }
+   ]
+  },
+  {
+   "slug": "fasting-and-abstinence",
+   "title": "Fasting and Abstinence",
+   "about": "This free online course provides an in-depth exploration of the historical and current practices of fasting in the Catholic Church.",
+   "image": "/content/images/2026/11/66ff35a6b0498700018322ac-1.png",
+   "updated": "2023-04-07",
+   "categories": [
+    "_catholic-faith",
+    "_courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "fasting-and-abstinence-catholic-faith-practices-course",
+     "title": "Course Introduction"
+    },
+    {
+     "kind": "lesson",
+     "slug": "the-history-of-the-catholic-churchs-rules-on-fasting-and-meat-consumption",
+     "title": "The History of the Catholic Church's Rules on Fasting and Meat Consumption"
+    },
+    {
+     "kind": "lesson",
+     "slug": "the-history-of-fasting-abstinence-from-biblical-times-to-1900",
+     "title": "The History of Fasting & Abstinence from Biblical Times to 1900"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-is-the-black-fast",
+     "title": "What is the Black Fast?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-is-mortification-in-christianity",
+     "title": "What is Mortification in Christianity?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "current-fasting-practices-in-the-united-states",
+     "title": "Current Fasting Practices in the United States"
+    }
+   ]
+  },
+  {
+   "slug": "ivory-in-art-history",
+   "title": "Ivory in Art History",
+   "about": "Explore the use of ivory in Christian art and worship from the first century to the sixteenth century and gain a deeper understanding of the history and significance of ivory in Christian art through this free online course.",
+   "image": "/content/images/2026/11/66ff2252b049870001832125-1.png",
+   "updated": "2023-03-17",
+   "categories": [
+    "_catholic-art-history",
+    "_courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "ivory-catholic-art-history-course",
+     "title": "Course Introduction"
+    },
+    {
+     "kind": "course",
+     "slug": "ivory-in-art-and-religion",
+     "title": "The Use of Ivory in Art and Religion"
+    },
+    {
+     "kind": "course",
+     "slug": "sources-3",
+     "title": "Sources"
+    }
+   ]
+  },
+  {
+   "slug": "jesse-tree",
+   "title": "Jesse Tree",
+   "about": "The Jesse tree connects Advent with God's faithfulness in the Old Testament through ornaments that tell the story of God over the 4,000 years leading up to Jesus' birth.",
+   "image": "/content/images/2026/11/66ff3894b0498700018322c6-1.png",
+   "updated": "2023-11-17",
+   "categories": [],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "jesse-tree-adventure",
+     "title": "Jesse Tree Home Page"
+    },
+    {
+     "kind": "course",
+     "slug": "jesse-tree",
+     "title": "Jesse Tree Downloads"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-is-a-jesse-tree",
+     "title": "Jesse Tree Introduction"
+    },
+    {
+     "kind": "lesson",
+     "slug": "jesse-tree-1st-sunday-of-advent-god-creates-the-world",
+     "title": "101 First Sunday of Advent: God Creates the World"
+    },
+    {
+     "kind": "lesson",
+     "slug": "first-monday-of-advent-adam-and-eve",
+     "title": "102 First Monday of Advent: Adam and Eve"
+    },
+    {
+     "kind": "lesson",
+     "slug": "first-tuesday-of-advent-noah",
+     "title": "103 First Tuesday of Advent: Noah"
+    },
+    {
+     "kind": "lesson",
+     "slug": "first-wednesday-of-advent-abraham",
+     "title": "104 First Wednesday of Advent: Abraham"
+    },
+    {
+     "kind": "lesson",
+     "slug": "first-thursday-of-advent-isaac",
+     "title": "105 First Thursday of Advent: Isaac"
+    },
+    {
+     "kind": "lesson",
+     "slug": "first-friday-of-advent-jacob",
+     "title": "106 First Friday of Advent: Jacob"
+    },
+    {
+     "kind": "lesson",
+     "slug": "first-saturday-of-advent-joseph",
+     "title": "107 First Saturday of Advent: Joseph"
+    },
+    {
+     "kind": "course",
+     "slug": "jesse-tree-adventure",
+     "title": "Jesse Tree Home Page"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-sunday-of-advent-moses",
+     "title": "201 Second Sunday of Advent: Moses"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-monday-of-advent-israelites",
+     "title": "202 Second Monday of Advent: Israelites"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-tuesday-of-advent",
+     "title": "203 Second Tuesday of Advent: Joshua"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-wednesday-of-advent",
+     "title": "204 Second Wednesday of Advent: Ruth"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-thursday-of-advent-samuel",
+     "title": "205 Second Thursday of Advent: Samuel"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-friday-of-advent-young-david",
+     "title": "206 Second Friday of Advent: Young David"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-saturday-of-advent-king-david",
+     "title": "207 Second Saturday of Advent: King David"
+    },
+    {
+     "kind": "course",
+     "slug": "jesse-tree-adventure",
+     "title": "Jesse Tree Home Page"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-sunday-of-advent-solomon",
+     "title": "301 Third Sunday of Advent: Solomon and Gaudete Sunday"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-monday-of-advent-elijah",
+     "title": "302 Third Monday of Advent: Elijah"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-tuesday-of-advent-isaiah",
+     "title": "303 Third Tuesday of Advent: Isaiah"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-wednesday-of-advent-esther",
+     "title": "304 Third Wednesday of Advent: Esther"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-thursday-of-advent-nehemiah",
+     "title": "305 Third Thursday of Advent: Nehemiah"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-friday-of-advent-prophecy-of-the-messiah",
+     "title": "306 Third Friday of Advent: Prophecy of the Messiah"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-saturday-of-advent-zechariah",
+     "title": "307 Third Saturday of Advent: Zechariah"
+    },
+    {
+     "kind": "course",
+     "slug": "jesse-tree-adventure",
+     "title": "Jesse Tree Home Page"
+    },
+    {
+     "kind": "lesson",
+     "slug": "fourth-sunday-of-advent-gabriel",
+     "title": "401 Fourth Sunday of Advent: Gabriel"
+    },
+    {
+     "kind": "lesson",
+     "slug": "fourth-monday-of-advent-virgin-mary",
+     "title": "402 Fourth Monday of Advent: Virgin Mary"
+    },
+    {
+     "kind": "lesson",
+     "slug": "fourth-tuesday-of-advent-elizabeth",
+     "title": "403 Fourth Tuesday of Advent: Elizabeth"
+    },
+    {
+     "kind": "lesson",
+     "slug": "fourth-wednesday-of-advent-john-the-baptist",
+     "title": "404 Fourth Wednesday of Advent: John the Baptist"
+    },
+    {
+     "kind": "lesson",
+     "slug": "fourth-thursday-of-advent-joseph",
+     "title": "405 Fourth Thursday of Advent: Joseph"
+    },
+    {
+     "kind": "lesson",
+     "slug": "fourth-friday-of-advent-the-magi",
+     "title": "406 Fourth Friday of Advent: The Magi"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-is-the-nativity-of-our-lord-jesus-christ",
+     "title": "407 What is the Nativity of Our Lord Jesus Christ?"
+    }
+   ]
+  },
+  {
+   "slug": "jesse-tree_week-1",
+   "title": "Jesse Tree Week 1",
+   "about": "",
+   "image": "/content/images/2026/11/66ff38ccb0498700018322c8-1.png",
+   "updated": "",
+   "categories": [],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "jesse-tree-adventure",
+     "title": "Jesse Tree Home Page"
+    },
+    {
+     "kind": "course",
+     "slug": "jesse-tree",
+     "title": "Jesse Tree Downloads"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-is-a-jesse-tree",
+     "title": "Jesse Tree Introduction"
+    },
+    {
+     "kind": "lesson",
+     "slug": "jesse-tree-1st-sunday-of-advent-god-creates-the-world",
+     "title": "101 First Sunday of Advent: God Creates the World"
+    },
+    {
+     "kind": "lesson",
+     "slug": "first-monday-of-advent-adam-and-eve",
+     "title": "102 First Monday of Advent: Adam and Eve"
+    },
+    {
+     "kind": "lesson",
+     "slug": "first-tuesday-of-advent-noah",
+     "title": "103 First Tuesday of Advent: Noah"
+    },
+    {
+     "kind": "lesson",
+     "slug": "first-wednesday-of-advent-abraham",
+     "title": "104 First Wednesday of Advent: Abraham"
+    },
+    {
+     "kind": "lesson",
+     "slug": "first-thursday-of-advent-isaac",
+     "title": "105 First Thursday of Advent: Isaac"
+    },
+    {
+     "kind": "lesson",
+     "slug": "first-friday-of-advent-jacob",
+     "title": "106 First Friday of Advent: Jacob"
+    },
+    {
+     "kind": "lesson",
+     "slug": "first-saturday-of-advent-joseph",
+     "title": "107 First Saturday of Advent: Joseph"
+    }
+   ]
+  },
+  {
+   "slug": "jesse-tree_week-2",
+   "title": "Jesse Tree Week 2",
+   "about": "",
+   "image": "/content/images/2026/11/66ff38dbb0498700018322ca-1.png",
+   "updated": "",
+   "categories": [],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "jesse-tree-adventure",
+     "title": "Jesse Tree Home Page"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-sunday-of-advent-moses",
+     "title": "201 Second Sunday of Advent: Moses"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-monday-of-advent-israelites",
+     "title": "202 Second Monday of Advent: Israelites"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-tuesday-of-advent",
+     "title": "203 Second Tuesday of Advent: Joshua"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-wednesday-of-advent",
+     "title": "204 Second Wednesday of Advent: Ruth"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-thursday-of-advent-samuel",
+     "title": "205 Second Thursday of Advent: Samuel"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-friday-of-advent-young-david",
+     "title": "206 Second Friday of Advent: Young David"
+    },
+    {
+     "kind": "lesson",
+     "slug": "second-saturday-of-advent-king-david",
+     "title": "207 Second Saturday of Advent: King David"
+    }
+   ]
+  },
+  {
+   "slug": "jesse-tree_week-3",
+   "title": "Jesse Tree Week 3",
+   "about": "",
+   "image": "/content/images/2026/11/66ff38f2b0498700018322cc-1.png",
+   "updated": "",
+   "categories": [],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "jesse-tree-adventure",
+     "title": "Jesse Tree Home Page"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-sunday-of-advent-solomon",
+     "title": "301 Third Sunday of Advent: Solomon and Gaudete Sunday"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-monday-of-advent-elijah",
+     "title": "302 Third Monday of Advent: Elijah"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-tuesday-of-advent-isaiah",
+     "title": "303 Third Tuesday of Advent: Isaiah"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-wednesday-of-advent-esther",
+     "title": "304 Third Wednesday of Advent: Esther"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-thursday-of-advent-nehemiah",
+     "title": "305 Third Thursday of Advent: Nehemiah"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-friday-of-advent-prophecy-of-the-messiah",
+     "title": "306 Third Friday of Advent: Prophecy of the Messiah"
+    },
+    {
+     "kind": "lesson",
+     "slug": "third-saturday-of-advent-zechariah",
+     "title": "307 Third Saturday of Advent: Zechariah"
+    }
+   ]
+  },
+  {
+   "slug": "jesse-tree_week-4",
+   "title": "Jesse Tree Week 4",
+   "about": "",
+   "image": "/content/images/2026/11/66ff38feb0498700018322ce-1.png",
+   "updated": "",
+   "categories": [],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "jesse-tree-adventure",
+     "title": "Jesse Tree Home Page"
+    },
+    {
+     "kind": "lesson",
+     "slug": "fourth-sunday-of-advent-gabriel",
+     "title": "401 Fourth Sunday of Advent: Gabriel"
+    },
+    {
+     "kind": "lesson",
+     "slug": "fourth-monday-of-advent-virgin-mary",
+     "title": "402 Fourth Monday of Advent: Virgin Mary"
+    },
+    {
+     "kind": "lesson",
+     "slug": "fourth-tuesday-of-advent-elizabeth",
+     "title": "403 Fourth Tuesday of Advent: Elizabeth"
+    },
+    {
+     "kind": "lesson",
+     "slug": "fourth-wednesday-of-advent-john-the-baptist",
+     "title": "404 Fourth Wednesday of Advent: John the Baptist"
+    },
+    {
+     "kind": "lesson",
+     "slug": "fourth-thursday-of-advent-joseph",
+     "title": "405 Fourth Thursday of Advent: Joseph"
+    },
+    {
+     "kind": "lesson",
+     "slug": "fourth-friday-of-advent-the-magi",
+     "title": "406 Fourth Friday of Advent: The Magi"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-is-the-nativity-of-our-lord-jesus-christ",
+     "title": "407 What is the Nativity of Our Lord Jesus Christ?"
+    }
+   ]
+  },
+  {
+   "slug": "saint-dymphna",
+   "title": "Saint Dymphna",
+   "about": "Welcome to our online course on Saint Dymphna, the patron saint of mental health and emotional well-being! In this course, you'll learn about the life and legacy of this beloved saint, and discover how her story can inspire and guide us in our own struggles with mental health and emotional challenges.",
+   "image": "/content/images/2026/11/66ff2416b04987000183213c-1.png",
+   "updated": "2023-03-17",
+   "categories": [
+    "_catholic-saints",
+    "_courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "saint-dymphna-catholic-saints-course",
+     "title": "Introduction"
+    },
+    {
+     "kind": "course",
+     "slug": "saint-dymphna",
+     "title": "Saint Dymphna"
+    },
+    {
+     "kind": "course",
+     "slug": "applying-course-concepts-3",
+     "title": "Applying Course Concepts"
+    },
+    {
+     "kind": "course",
+     "slug": "sources-4",
+     "title": "Sources"
+    }
+   ]
+  },
+  {
+   "slug": "unveiling-easter",
+   "title": "Unveiling Easter",
+   "about": "Embark on a fascinating journey through time as you explore the rich history and sacred liturgical practices of Easter in Christianity.",
+   "image": "/content/images/2026/11/66ff341cb049870001832284-1.png",
+   "updated": "2023-04-12",
+   "categories": [
+    "_courses",
+    "_catholic-faith"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "the-history-and-practice-of-easter-in-christianity",
+     "title": "Course Introduction"
+    },
+    {
+     "kind": "lesson",
+     "slug": "holy-saturday-an-exploration-of-its-history-and-meaning",
+     "title": "Holy Saturday: An Exploration of Its History and Meaning"
+    },
+    {
+     "kind": "lesson",
+     "slug": "the-glorious-resurrection-a-catholic-study-on-the-risen-christ",
+     "title": "The Glorious Resurrection: A Catholic Study on the Risen Christ"
+    },
+    {
+     "kind": "lesson",
+     "slug": "the-history-of-the-easter-liturgy",
+     "title": "The History of the Easter Liturgy"
+    },
+    {
+     "kind": "lesson",
+     "slug": "the-history-of-pascal-tide",
+     "title": "The History of Pascal Tide"
+    },
+    {
+     "kind": "lesson",
+     "slug": "easter-controversy-how-the-date-of-easter-was-determined",
+     "title": "Easter Controversy: How the Date of Easter was Determined"
+    }
+   ]
+  },
+  {
+   "slug": "what-are-angels",
+   "title": "What are Angels?",
+   "about": "Discover the fascinating world of angels with our free Catholic course.",
+   "image": "/content/images/2026/11/66ff2806b049870001832170-1.png",
+   "updated": "2023-06-27",
+   "categories": [
+    "_catholic-faith",
+    "_courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "divine-messengers-an-introduction-to-angels-free-catholic-course",
+     "title": "Introduction"
+    },
+    {
+     "kind": "lesson",
+     "slug": "angels-101",
+     "title": "Angel Basics"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-are-evil-angels",
+     "title": "What are Evil Angels?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "the-hierarchy-and-number-of-angels",
+     "title": "The Hierarchy and Number of Angels"
+    },
+    {
+     "kind": "lesson",
+     "slug": "cherubim",
+     "title": "Cherubim"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-are-seraphim",
+     "title": "What are Seraphim?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "who-is-the-archangel-gabriel",
+     "title": "Who is the Archangel Gabriel?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "who-is-archangel-raphael",
+     "title": "Who is Archangel Raphael?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "who-is-saint-michael-the-archangel",
+     "title": "Who is Saint Michael the Archangel?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-do-angels-look-like",
+     "title": "Representation of Angels in Christian Art"
+    }
+   ]
+  },
+  {
+   "slug": "what-are-holy-days-of-obligation",
+   "title": "What Are Holy Days of Obligation",
+   "about": "A course which covers the ten holy days recommended by the Code of Canon Law.",
+   "image": "/content/images/2026/11/66ff4458b0498700018323b2-1.png",
+   "updated": "2024-10-29",
+   "categories": [
+    "_catholic-faith",
+    "_courses"
+   ],
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "what-are-the-basics-of-holy-days-of-obligation",
+     "title": "What are the Basics of Holy Days of Obligation?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "all-saints-day-101-2",
+     "title": "What is the Feast of All Saints' Day? Part 1"
+    },
+    {
+     "kind": "lesson",
+     "slug": "the-history-of-all-saints-day-in-western-christianity",
+     "title": "What is the Feast of All Saints' Day Part 2: Western Christianity"
+    },
+    {
+     "kind": "lesson",
+     "slug": "the-history-of-all-saints-day-in-eastern-christianity",
+     "title": "What is the Feast of All Saints' Day Part 3: Eastern Christianity"
+    },
+    {
+     "kind": "lesson",
+     "slug": "all-saints-day-part-3-eastern-christianity-copy",
+     "title": "What is the Feast of the Immaculate Conception?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-is-the-feast-of-the-nativity-christmas",
+     "title": "What is the Feast of the Nativity (Christmas)?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-is-the-feast-of-the-solemnity-of-the-blessed-virgin-mary-mother-of-god",
+     "title": "What is the Feast of the Solemnity of the Blessed Virgin Mary (Mother of God)?"
+    }
+   ]
+  },
+  {
+   "slug": "what-are-litanies",
+   "title": "What are Litanies?",
+   "about": "Welcome to our online course on Catholic litanies! In this course, you'll learn about the history, significance, and practice of litanies in the Catholic faith. Litanies are a powerful form of prayer that have been used for centuries to express devotion to God and the saints, and to seek their intercession in times of need.",
+   "image": "/content/images/2026/11/66ff1b93b0498700018320d7-1.png",
+   "updated": "2023-03-17",
+   "categories": [
+    "_catholic-faith",
+    "_courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "what-are-litanies",
+     "title": "Introduction to Course"
+    },
+    {
+     "kind": "course",
+     "slug": "litanies-2",
+     "title": "The History and Significance of Catholic Litanies"
+    },
+    {
+     "kind": "course",
+     "slug": "applying-course-concepts-2",
+     "title": "Applying Course Concepts"
+    },
+    {
+     "kind": "course",
+     "slug": "litanies-sources",
+     "title": "Sources"
+    }
+   ]
+  },
+  {
+   "slug": "what-is-advent",
+   "title": "What is Advent?",
+   "about": "The course is designed to help participants explore the significance of Catholic Advent through insightful videos and quizzes.",
+   "image": "/content/images/2026/11/66ff2657b049870001832154-1.png",
+   "updated": "2023-12-09",
+   "categories": [
+    "_catholic-faith",
+    "_courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "advent-basics",
+     "title": "Introduction"
+    },
+    {
+     "kind": "lesson",
+     "slug": "advent-basics-2",
+     "title": "Basics of Advent"
+    },
+    {
+     "kind": "lesson",
+     "slug": "advent-wreaths",
+     "title": "Advent Wreaths"
+    },
+    {
+     "kind": "lesson",
+     "slug": "gaudete-sunday",
+     "title": "Gaudete Sunday"
+    },
+    {
+     "kind": "lesson",
+     "slug": "jesse-tree-introduction-copy",
+     "title": "What is a Jesse Tree?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-is-the-history-of-the-christmas-tree",
+     "title": "What is the History of the Christmas Tree?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-are-nativity-scenes",
+     "title": "What are Nativity Scenes?"
+    }
+   ]
+  },
+  {
+   "slug": "what-is-lent",
+   "title": "What is Lent? - Free Catholic Faith & Practices Course",
+   "about": "Lent is a significant period of reflection and spiritual growth for Christians around the world. In this free online course, you will explore the history, significance, and traditions of Lent. You will learn about the spiritual practices associated with this season, including fasting, prayer, and almsgiving. Through a series of interactive modules, you will deepen your understanding of Lent and its role in the Christian faith.",
+   "image": "/content/images/2026/11/641855528fb592003d589da1-1.png",
+   "updated": "2024-03-10",
+   "categories": [
+    "_catholic-faith",
+    "_courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "lent",
+     "title": "Lent - History and Overview"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-is-ash-wednesday",
+     "title": "What is Ash Wednesday?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "penance-and-abstinence",
+     "title": "What are Penance and Abstinence?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-is-laetare-sunday-2",
+     "title": "What is Laetare Sunday?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-is-passiontide",
+     "title": "What is Passiontide?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "why-do-we-veil-statues",
+     "title": "Why Do We Veil Statues?"
+    },
+    {
+     "kind": "course",
+     "slug": "what-is-palm-sunday",
+     "title": "What is Palm Sunday?"
+    },
+    {
+     "kind": "course",
+     "slug": "what-is-holy-week-2",
+     "title": "What is Holy Week?"
+    },
+    {
+     "kind": "course",
+     "slug": "what-is-maundy-holy-thursday",
+     "title": "What is Maundy (Holy) Thursday?"
+    },
+    {
+     "kind": "course",
+     "slug": "what-is-good-friday",
+     "title": "What is Good Friday?"
+    },
+    {
+     "kind": "course",
+     "slug": "what-is-lent-free-catholic-faith-practices-course",
+     "title": "What is Lent? - Free Catholic Faith & Practices Course"
+    }
+   ]
+  },
+  {
+   "slug": "what-is-prayer",
+   "title": "What is Prayer?",
+   "about": "Enjoy our free course on the basics of prayer! It includes videos and quizzes on the various aspects of prayer.",
+   "image": "/content/images/2026/11/66ff3c82b04987000183236a-1.png",
+   "updated": "2024-06-01",
+   "categories": [
+    "_catholic-faith",
+    "_courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "what-is-prayer",
+     "title": "Course Introduction"
+    },
+    {
+     "kind": "lesson",
+     "slug": "prayer-introduction",
+     "title": "Prayer Introduction"
+    },
+    {
+     "kind": "lesson",
+     "slug": "what-difference-does-prayer-make",
+     "title": "What Difference Does Prayer Make?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "103-why-pay-attention-during-prayer",
+     "title": "Why Pay Attention During Prayer?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "104-the-conditions-of-prayer",
+     "title": "The Conditions of Prayer"
+    },
+    {
+     "kind": "lesson",
+     "slug": "105-posture-during-prayer",
+     "title": "Posture During Prayer"
+    },
+    {
+     "kind": "lesson",
+     "slug": "106-the-need-for-prayer",
+     "title": "The Need for Prayer"
+    },
+    {
+     "kind": "lesson",
+     "slug": "107-what-is-vocal-prayer",
+     "title": "What is Vocal Prayer?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "108-what-is-mental-prayer-or-catholic-meditation",
+     "title": "What is Mental Prayer or Catholic Meditation?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "109-what-are-public-and-private-prayer",
+     "title": "What are Public and Private Prayer?"
+    },
+    {
+     "kind": "course",
+     "slug": "the-lords-prayer-copy",
+     "title": "The Lord's Prayer"
+    }
+   ]
+  },
+  {
+   "slug": "what-is-the-great-fast",
+   "title": "What is the Great Fast?",
+   "about": "This course explains the Great Fast, or Holy Lent, which is a forty-day period of preparation before Pascha involving corporal and spiritual fasting, increased prayer and repentance, and reflection on the Old Testament to renew one's baptismal commitment and deepen union with God",
+   "image": "/content/images/2026/11/67ea9894c412e0000138fb94-1.png",
+   "updated": "2025-03-31",
+   "categories": [
+    "_courses",
+    "_byzantine-catholic-courses"
+   ],
+   "items": [
+    {
+     "kind": "course",
+     "slug": "an-overview-of-the-byzantine-catholic-great-fast-2",
+     "title": "An Overview of the Byzantine Catholic Great Fast"
+    },
+    {
+     "kind": "course",
+     "slug": "preparation-for-the-great-fast",
+     "title": "Preparation for the Great Fast"
+    },
+    {
+     "kind": "course",
+     "slug": "weeks-of-the-great-fast-2",
+     "title": "Weeks of the Great Fast"
+    },
+    {
+     "kind": "course",
+     "slug": "services-of-the-great-fast-2",
+     "title": "Services of the Great Fast"
+    },
+    {
+     "kind": "course",
+     "slug": "keeping-the-great-fast",
+     "title": "Keeping the Great Fast"
+    }
+   ]
+  },
+  {
+   "slug": "what-is-the-pope",
+   "title": "What Is the Pope?",
+   "about": "Who the Pope is, where his office comes from, and what it is for, in short lessons grounded in Scripture, the Catechism, and the Catholic Encyclopedia.",
+   "image": "/content/images/2026/11/6ad15bda762fd80001419ea4-1.png",
+   "updated": "2026-10-28",
+   "categories": [
+    "_courses"
+   ],
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "what-is-the-pope",
+     "title": "What Is the Pope?"
+    },
+    {
+     "kind": "lesson",
+     "slug": "how-a-pope-is-chosen",
+     "title": "How a Pope Is Chosen"
+    }
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "slug": "_byzantine-catholic-courses",
+   "title": "Byzantine Catholic Courses",
+   "list": [
+    {
+     "kind": "topic",
+     "slug": "byzantine-catholic-basics"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-is-the-great-fast"
+    },
+    {
+     "kind": "topic",
+     "slug": "byzantine-catholic-fasting"
+    }
+   ]
+  },
+  {
+   "slug": "_catholic-art-history",
+   "title": "Catholic Art History",
+   "list": [
+    {
+     "kind": "topic",
+     "slug": "ivory-in-art-history"
+    },
+    {
+     "kind": "topic",
+     "slug": "ecclesiastical-art-history"
+    }
+   ]
+  },
+  {
+   "slug": "_catholic-faith",
+   "title": "Catholic Faith & Practices",
+   "list": [
+    {
+     "kind": "topic",
+     "slug": "byzantine-catholic-basics"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-are-holy-days-of-obligation"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-is-lent"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-is-advent"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-is-prayer"
+    },
+    {
+     "kind": "blog",
+     "slug": "current-fasting-practices-for-catholics-in-the-united-states"
+    },
+    {
+     "kind": "topic",
+     "slug": "fasting-and-abstinence"
+    },
+    {
+     "kind": "topic",
+     "slug": "an-explanation-of-the-our-father-prayer"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-are-angels"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-are-litanies"
+    },
+    {
+     "kind": "topic",
+     "slug": "unveiling-easter"
+    }
+   ]
+  },
+  {
+   "slug": "_catholic-kids-courses",
+   "title": "Catholic Kids Courses",
+   "list": [
+    {
+     "kind": "topic",
+     "slug": "catholic-confirmation-class-2023-with-father-kluge"
+    }
+   ]
+  },
+  {
+   "slug": "_catholic-saints",
+   "title": "Catholic Saints",
+   "list": [
+    {
+     "kind": "topic",
+     "slug": "saint-dymphna"
+    },
+    {
+     "kind": "topic",
+     "slug": "augustine-class-with-father-kluge"
+    }
+   ]
+  },
+  {
+   "slug": "_courses",
+   "title": "All Courses",
+   "list": [
+    {
+     "kind": "topic",
+     "slug": "what-is-the-pope"
+    },
+    {
+     "kind": "topic",
+     "slug": "byzantine-catholic-basics"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-is-the-great-fast"
+    },
+    {
+     "kind": "topic",
+     "slug": "byzantine-catholic-fasting"
+    },
+    {
+     "kind": "blog",
+     "slug": "the-testimony-of-bishop-mounir-khairallah"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-are-holy-days-of-obligation"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-is-lent"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-is-advent"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-is-prayer"
+    },
+    {
+     "kind": "topic",
+     "slug": "fasting-and-abstinence"
+    },
+    {
+     "kind": "topic",
+     "slug": "saint-dymphna"
+    },
+    {
+     "kind": "topic",
+     "slug": "ivory-in-art-history"
+    },
+    {
+     "kind": "topic",
+     "slug": "an-explanation-of-the-our-father-prayer"
+    },
+    {
+     "kind": "topic",
+     "slug": "augustine-class-with-father-kluge"
+    },
+    {
+     "kind": "topic",
+     "slug": "ecclesiastical-art-history"
+    },
+    {
+     "kind": "topic",
+     "slug": "unveiling-easter"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-are-angels"
+    },
+    {
+     "kind": "topic",
+     "slug": "what-are-litanies"
+    }
+   ]
+  }
+ ],
+ "posts": {
+  "lesson": {
+   "103-why-pay-attention-during-prayer": {
+    "title": "Why Pay Attention During Prayer?",
+    "topic": "what-is-prayer",
+    "date": "2024-03-26",
+    "quiz": 4,
+    "video": true
+   },
+   "104-the-conditions-of-prayer": {
+    "title": "The Conditions of Prayer",
+    "topic": "what-is-prayer",
+    "date": "2024-04-16",
+    "quiz": 5,
+    "video": true
+   },
+   "105-posture-during-prayer": {
+    "title": "Posture During Prayer",
+    "topic": "what-is-prayer",
+    "date": "2024-05-01",
+    "quiz": 4,
+    "video": true
+   },
+   "106-the-need-for-prayer": {
+    "title": "The Need for Prayer",
+    "topic": "what-is-prayer",
+    "date": "2024-05-09",
+    "quiz": 3,
+    "video": true
+   },
+   "107-what-is-vocal-prayer": {
+    "title": "What is Vocal Prayer?",
+    "topic": "what-is-prayer",
+    "date": "2024-05-17",
+    "quiz": 3,
+    "video": true
+   },
+   "108-what-is-mental-prayer-or-catholic-meditation": {
+    "title": "What is Mental Prayer or Catholic Meditation?",
+    "topic": "what-is-prayer",
+    "date": "2024-05-24",
+    "quiz": 4,
+    "video": true
+   },
+   "109-what-are-public-and-private-prayer": {
+    "title": "What are Public and Private Prayer?",
+    "topic": "what-is-prayer",
+    "date": "2024-05-31",
+    "quiz": 5,
+    "video": true
+   },
+   "advent-basics-2": {
+    "title": "Basics of Advent",
+    "topic": "what-is-advent",
+    "date": "2023-11-13",
+    "quiz": 4,
+    "video": true
+   },
+   "advent-wreaths": {
+    "title": "Advent Wreaths",
+    "topic": "what-is-advent",
+    "date": "2023-11-14",
+    "quiz": 4,
+    "video": true
+   },
+   "all-saints-day-101-2": {
+    "title": "What is the Feast of All Saints' Day? Part 1",
+    "topic": "what-are-holy-days-of-obligation",
+    "date": "2024-10-05",
+    "quiz": 4,
+    "video": true
+   },
+   "all-saints-day-part-3-eastern-christianity-copy": {
+    "title": "What is the Feast of the Immaculate Conception?",
+    "topic": "what-are-holy-days-of-obligation",
+    "date": "2024-10-08",
+    "quiz": 4,
+    "video": true
+   },
+   "angels-101": {
+    "title": "Angel Basics",
+    "topic": "what-are-angels",
+    "date": "2023-05-19",
+    "quiz": 3,
+    "video": true
+   },
+   "april-22-2023": {
+    "title": "Lesson 17, April 22, 2023",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-04-25",
+    "quiz": 0,
+    "video": true
+   },
+   "april-29th-2023": {
+    "title": "Lesson 18, April 29th 2023",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-05-01",
+    "quiz": 0,
+    "video": true
+   },
+   "augustines-confession-book-11-june-10-2023": {
+    "title": "Augustine's Confessions Class, Book 11, June 10, 2023",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2023-06-11",
+    "quiz": 0,
+    "video": true
+   },
+   "augustines-confession-book-12-june-24-2023": {
+    "title": "Augustine's Confessions Class, Book 12, June 24, 2023",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2023-06-27",
+    "quiz": 0,
+    "video": true
+   },
+   "augustines-confession-book-13-july-8-2023": {
+    "title": "Augustine's Confessions Class, Book 13, July 8, 2023",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2023-07-10",
+    "quiz": 0,
+    "video": true
+   },
+   "augustines-confessions-book-10-may-27-2023": {
+    "title": "Augustine's Confessions Class, Book 10, May 27, 2023",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2023-05-28",
+    "quiz": 0,
+    "video": true
+   },
+   "baptism-chrismation-and-communion-together": {
+    "title": "Baptism, Chrismation and Communion Together",
+    "topic": "byzantine-catholic-basics",
+    "date": "2026-10-22",
+    "quiz": 5,
+    "video": true
+   },
+   "book-7-april-15th-2023": {
+    "title": "Augustine's Confessions Class, Book 07, April 15th, 2023",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2023-04-25",
+    "quiz": 0,
+    "video": true
+   },
+   "book-8-april-29th-2023": {
+    "title": "Augustine's Confessions Class, Book 08, April 29th, 2023",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2023-05-01",
+    "quiz": 0,
+    "video": true
+   },
+   "book-8-march-18th-2023": {
+    "title": "Augustine's Confessions Class, Book 06, March 18th, 2023",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "cherubim": {
+    "title": "Cherubim",
+    "topic": "what-are-angels",
+    "date": "2023-06-20",
+    "quiz": 4,
+    "video": true
+   },
+   "confessions-book-9": {
+    "title": "Augustine's Confessions Class, Book 09, May 13th, 2023",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2023-05-19",
+    "quiz": 0,
+    "video": true
+   },
+   "confirmation-class-april-15th-2023": {
+    "title": "Lesson 16, April 15th, 2023",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-04-24",
+    "quiz": 0,
+    "video": true
+   },
+   "current-fasting-practices-in-the-united-states": {
+    "title": "Current Fasting Practices in the United States",
+    "topic": "fasting-and-abstinence",
+    "date": "2023-04-07",
+    "quiz": 4,
+    "video": true
+   },
+   "december-17th-2022": {
+    "title": "Lesson 08, December 17th, 2022",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "december-3rd-2022": {
+    "title": "Lesson 07, December 3rd, 2022",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "easter-controversy-how-the-date-of-easter-was-determined": {
+    "title": "Easter Controversy: How the Date of Easter was Determined",
+    "topic": "unveiling-easter",
+    "date": "2023-04-12",
+    "quiz": 4,
+    "video": true
+   },
+   "february-25th-2023": {
+    "title": "Lesson 12, February 25th, 2023",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "february-25th-class": {
+    "title": "Augustine's Confessions Class, Book 04, February 25th Class",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2023-03-16",
+    "quiz": 0,
+    "video": true
+   },
+   "first-friday-of-advent-jacob": {
+    "title": "106 First Friday of Advent: Jacob",
+    "topic": "jesse-tree_week-1",
+    "date": "2023-11-20",
+    "quiz": 4,
+    "video": true
+   },
+   "first-monday-of-advent-adam-and-eve": {
+    "title": "102 First Monday of Advent: Adam and Eve",
+    "topic": "jesse-tree_week-1",
+    "date": "2023-11-20",
+    "quiz": 4,
+    "video": true
+   },
+   "first-saturday-of-advent-joseph": {
+    "title": "107 First Saturday of Advent: Joseph",
+    "topic": "jesse-tree_week-1",
+    "date": "2023-11-20",
+    "quiz": 4,
+    "video": true
+   },
+   "first-thursday-of-advent-isaac": {
+    "title": "105 First Thursday of Advent: Isaac",
+    "topic": "jesse-tree_week-1",
+    "date": "2023-11-20",
+    "quiz": 4,
+    "video": true
+   },
+   "first-tuesday-of-advent-noah": {
+    "title": "103 First Tuesday of Advent: Noah",
+    "topic": "jesse-tree_week-1",
+    "date": "2023-11-20",
+    "quiz": 4,
+    "video": true
+   },
+   "first-wednesday-of-advent-abraham": {
+    "title": "104 First Wednesday of Advent: Abraham",
+    "topic": "jesse-tree_week-1",
+    "date": "2023-11-20",
+    "quiz": 4,
+    "video": true
+   },
+   "fourth-friday-of-advent-the-magi": {
+    "title": "406 Fourth Friday of Advent: The Magi",
+    "topic": "jesse-tree_week-4",
+    "date": "2023-11-22",
+    "quiz": 4,
+    "video": true
+   },
+   "fourth-monday-of-advent-virgin-mary": {
+    "title": "402 Fourth Monday of Advent: Virgin Mary",
+    "topic": "jesse-tree_week-4",
+    "date": "2023-11-22",
+    "quiz": 4,
+    "video": true
+   },
+   "fourth-sunday-of-advent-gabriel": {
+    "title": "401 Fourth Sunday of Advent: Gabriel",
+    "topic": "jesse-tree_week-4",
+    "date": "2023-11-22",
+    "quiz": 4,
+    "video": true
+   },
+   "fourth-thursday-of-advent-joseph": {
+    "title": "405 Fourth Thursday of Advent: Joseph",
+    "topic": "jesse-tree_week-4",
+    "date": "2023-11-22",
+    "quiz": 4,
+    "video": true
+   },
+   "fourth-tuesday-of-advent-elizabeth": {
+    "title": "403 Fourth Tuesday of Advent: Elizabeth",
+    "topic": "jesse-tree_week-4",
+    "date": "2023-11-22",
+    "quiz": 4,
+    "video": true
+   },
+   "fourth-wednesday-of-advent-john-the-baptist": {
+    "title": "404 Fourth Wednesday of Advent: John the Baptist",
+    "topic": "jesse-tree_week-4",
+    "date": "2023-11-22",
+    "quiz": 4,
+    "video": true
+   },
+   "gaudete-sunday": {
+    "title": "Gaudete Sunday",
+    "topic": "what-is-advent",
+    "date": "2023-11-15",
+    "quiz": 5,
+    "video": true
+   },
+   "holy-saturday-an-exploration-of-its-history-and-meaning": {
+    "title": "Holy Saturday: An Exploration of Its History and Meaning",
+    "topic": "unveiling-easter",
+    "date": "2023-04-12",
+    "quiz": 5,
+    "video": true
+   },
+   "how-a-pope-is-chosen": {
+    "title": "How a Pope Is Chosen",
+    "topic": "what-is-the-pope",
+    "date": "2026-10-28",
+    "quiz": 5,
+    "video": true
+   },
+   "inside-a-byzantine-church": {
+    "title": "Inside a Byzantine Church",
+    "topic": "byzantine-catholic-basics",
+    "date": "2026-10-22",
+    "quiz": 5,
+    "video": true
+   },
+   "january-14th-class": {
+    "title": "Augustine's Confessions Class, Book 01, January 14th Class",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2023-03-16",
+    "quiz": 0,
+    "video": true
+   },
+   "january-21st-2023": {
+    "title": "Lesson 10, January 21st, 2023",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "january-28th-2023": {
+    "title": "Lesson 11, January 28th, 2023",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "january-28th-class": {
+    "title": "Augustine's Confessions Class, Book 02, January 28th Class",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2023-03-16",
+    "quiz": 0,
+    "video": true
+   },
+   "january-7th-2023": {
+    "title": "Lesson 09, January 7th, 2023",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "jesse-tree-1st-sunday-of-advent-god-creates-the-world": {
+    "title": "101 First Sunday of Advent: God Creates the World",
+    "topic": "jesse-tree_week-1",
+    "date": "2023-11-20",
+    "quiz": 4,
+    "video": true
+   },
+   "jesse-tree-introduction-copy": {
+    "title": "What is a Jesse Tree?",
+    "topic": "what-is-advent",
+    "date": "2023-11-21",
+    "quiz": 4,
+    "video": true
+   },
+   "march-11th-class": {
+    "title": "Augustine's Confessions Class, Book 05, March 11th Class",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2023-03-16",
+    "quiz": 0,
+    "video": true
+   },
+   "march-18th-2023": {
+    "title": "Lesson 14, March 18th, 2023",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "march-25th-2023": {
+    "title": "Lesson 15, March 25th 2023",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-28",
+    "quiz": 0,
+    "video": true
+   },
+   "march-4th-2023": {
+    "title": "Lesson 13, March 4th, 2023",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "november-19th": {
+    "title": "Lesson 06, November 19th, 2022",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "november-5-2022": {
+    "title": "Lesson 05, November 5, 2022",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "october-1-2022": {
+    "title": "Lesson 02, October 1, 2022",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "october-15-2022": {
+    "title": "Lesson 03, October 15, 2022",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "october-22-2022": {
+    "title": "Lesson 04, October 22, 2022",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": true
+   },
+   "penance-and-abstinence": {
+    "title": "What are Penance and Abstinence?",
+    "topic": "what-is-lent",
+    "date": "2023-03-20",
+    "quiz": 5,
+    "video": true
+   },
+   "prayer-introduction": {
+    "title": "Prayer Introduction",
+    "topic": "what-is-prayer",
+    "date": "2023-11-02",
+    "quiz": 4,
+    "video": true
+   },
+   "second-friday-of-advent-young-david": {
+    "title": "206 Second Friday of Advent: Young David",
+    "topic": "jesse-tree_week-2",
+    "date": "2023-11-21",
+    "quiz": 4,
+    "video": true
+   },
+   "second-monday-of-advent-israelites": {
+    "title": "202 Second Monday of Advent: Israelites",
+    "topic": "jesse-tree_week-2",
+    "date": "2023-11-21",
+    "quiz": 4,
+    "video": true
+   },
+   "second-saturday-of-advent-king-david": {
+    "title": "207 Second Saturday of Advent: King David",
+    "topic": "jesse-tree_week-2",
+    "date": "2023-11-21",
+    "quiz": 4,
+    "video": true
+   },
+   "second-sunday-of-advent-moses": {
+    "title": "201 Second Sunday of Advent: Moses",
+    "topic": "jesse-tree_week-2",
+    "date": "2023-11-21",
+    "quiz": 4,
+    "video": true
+   },
+   "second-thursday-of-advent-samuel": {
+    "title": "205 Second Thursday of Advent: Samuel",
+    "topic": "jesse-tree_week-2",
+    "date": "2023-11-21",
+    "quiz": 4,
+    "video": true
+   },
+   "second-tuesday-of-advent": {
+    "title": "203 Second Tuesday of Advent: Joshua",
+    "topic": "jesse-tree_week-2",
+    "date": "2023-11-21",
+    "quiz": 4,
+    "video": true
+   },
+   "second-wednesday-of-advent": {
+    "title": "204 Second Wednesday of Advent: Ruth",
+    "topic": "jesse-tree_week-2",
+    "date": "2023-11-21",
+    "quiz": 4,
+    "video": true
+   },
+   "the-church-year-and-the-great-feasts": {
+    "title": "The Church Year and the Great Feasts",
+    "topic": "byzantine-catholic-basics",
+    "date": "2026-10-29",
+    "quiz": 5,
+    "video": true
+   },
+   "the-glorious-resurrection-a-catholic-study-on-the-risen-christ": {
+    "title": "The Glorious Resurrection: A Catholic Study on the Risen Christ",
+    "topic": "unveiling-easter",
+    "date": "2023-04-12",
+    "quiz": 5,
+    "video": true
+   },
+   "the-hierarchy-and-number-of-angels": {
+    "title": "The Hierarchy and Number of Angels",
+    "topic": "what-are-angels",
+    "date": "2023-06-19",
+    "quiz": 4,
+    "video": true
+   },
+   "the-history-of-all-saints-day-in-eastern-christianity": {
+    "title": "What is the Feast of All Saints' Day Part 3: Eastern Christianity",
+    "topic": "what-are-holy-days-of-obligation",
+    "date": "2024-10-07",
+    "quiz": 4,
+    "video": true
+   },
+   "the-history-of-all-saints-day-in-western-christianity": {
+    "title": "What is the Feast of All Saints' Day Part 2: Western Christianity",
+    "topic": "what-are-holy-days-of-obligation",
+    "date": "2024-10-07",
+    "quiz": 4,
+    "video": true
+   },
+   "the-history-of-fasting-abstinence-from-biblical-times-to-1900": {
+    "title": "The History of Fasting & Abstinence from Biblical Times to 1900",
+    "topic": "fasting-and-abstinence",
+    "date": "2023-04-07",
+    "quiz": 4,
+    "video": true
+   },
+   "the-history-of-pascal-tide": {
+    "title": "The History of Pascal Tide",
+    "topic": "unveiling-easter",
+    "date": "2023-04-12",
+    "quiz": 3,
+    "video": true
+   },
+   "the-history-of-the-catholic-churchs-rules-on-fasting-and-meat-consumption": {
+    "title": "The History of the Catholic Church's Rules on Fasting and Meat Consumption",
+    "topic": "fasting-and-abstinence",
+    "date": "2023-04-07",
+    "quiz": 4,
+    "video": true
+   },
+   "the-history-of-the-easter-liturgy": {
+    "title": "The History of the Easter Liturgy",
+    "topic": "unveiling-easter",
+    "date": "2023-04-12",
+    "quiz": 5,
+    "video": true
+   },
+   "the-sign-of-the-cross-right-to-left": {
+    "title": "The Sign of the Cross, Right to Left",
+    "topic": "byzantine-catholic-basics",
+    "date": "2026-10-26",
+    "quiz": 5,
+    "video": true
+   },
+   "third-friday-of-advent-prophecy-of-the-messiah": {
+    "title": "306 Third Friday of Advent: Prophecy of the Messiah",
+    "topic": "jesse-tree_week-3",
+    "date": "2023-11-22",
+    "quiz": 4,
+    "video": true
+   },
+   "third-monday-of-advent-elijah": {
+    "title": "302 Third Monday of Advent: Elijah",
+    "topic": "jesse-tree_week-3",
+    "date": "2023-11-22",
+    "quiz": 4,
+    "video": true
+   },
+   "third-saturday-of-advent-zechariah": {
+    "title": "307 Third Saturday of Advent: Zechariah",
+    "topic": "jesse-tree_week-3",
+    "date": "2023-11-22",
+    "quiz": 4,
+    "video": true
+   },
+   "third-sunday-of-advent-solomon": {
+    "title": "301 Third Sunday of Advent: Solomon and Gaudete Sunday",
+    "topic": "jesse-tree_week-3",
+    "date": "2023-11-22",
+    "quiz": 4,
+    "video": true
+   },
+   "third-thursday-of-advent-nehemiah": {
+    "title": "305 Third Thursday of Advent: Nehemiah",
+    "topic": "jesse-tree_week-3",
+    "date": "2023-11-22",
+    "quiz": 4,
+    "video": true
+   },
+   "third-tuesday-of-advent-isaiah": {
+    "title": "303 Third Tuesday of Advent: Isaiah",
+    "topic": "jesse-tree_week-3",
+    "date": "2023-11-22",
+    "quiz": 4,
+    "video": true
+   },
+   "third-wednesday-of-advent-esther": {
+    "title": "304 Third Wednesday of Advent: Esther",
+    "topic": "jesse-tree_week-3",
+    "date": "2023-11-22",
+    "quiz": 4,
+    "video": true
+   },
+   "what-are-evil-angels": {
+    "title": "What are Evil Angels?",
+    "topic": "what-are-angels",
+    "date": "2023-06-18",
+    "quiz": 4,
+    "video": true
+   },
+   "what-are-nativity-scenes": {
+    "title": "What are Nativity Scenes?",
+    "topic": "what-is-advent",
+    "date": "2023-12-09",
+    "quiz": 4,
+    "video": true
+   },
+   "what-are-seraphim": {
+    "title": "What are Seraphim?",
+    "topic": "what-are-angels",
+    "date": "2023-06-22",
+    "quiz": 4,
+    "video": true
+   },
+   "what-are-the-basics-of-holy-days-of-obligation": {
+    "title": "What are the Basics of Holy Days of Obligation?",
+    "topic": "what-are-holy-days-of-obligation",
+    "date": "2024-10-04",
+    "quiz": 4,
+    "video": true
+   },
+   "what-difference-does-prayer-make": {
+    "title": "What Difference Does Prayer Make?",
+    "topic": "what-is-prayer",
+    "date": "2024-03-14",
+    "quiz": 4,
+    "video": true
+   },
+   "what-do-angels-look-like": {
+    "title": "Representation of Angels in Christian Art",
+    "topic": "what-are-angels",
+    "date": "2023-06-27",
+    "quiz": 4,
+    "video": true
+   },
+   "what-does-byzantine-mean": {
+    "title": "What Does “Byzantine” Mean?",
+    "topic": "byzantine-catholic-basics",
+    "date": "2026-10-17",
+    "quiz": 5,
+    "video": true
+   },
+   "what-is-a-jesse-tree": {
+    "title": "Jesse Tree Introduction",
+    "topic": "jesse-tree_week-1",
+    "date": "2023-11-18",
+    "quiz": 0,
+    "video": true
+   },
+   "what-is-ash-wednesday": {
+    "title": "What is Ash Wednesday?",
+    "topic": "what-is-lent",
+    "date": "2023-03-20",
+    "quiz": 4,
+    "video": true
+   },
+   "what-is-infallibility-for-kids": {
+    "title": "What Is Infallibility?",
+    "topic": "all-about-popes",
+    "date": "2026-11-04",
+    "quiz": 4,
+    "video": true
+   },
+   "what-is-laetare-sunday-2": {
+    "title": "What is Laetare Sunday?",
+    "topic": "what-is-lent",
+    "date": "2023-03-20",
+    "quiz": 3,
+    "video": true
+   },
+   "what-is-mortification-in-christianity": {
+    "title": "What is Mortification in Christianity?",
+    "topic": "fasting-and-abstinence",
+    "date": "2023-04-07",
+    "quiz": 4,
+    "video": true
+   },
+   "what-is-passiontide": {
+    "title": "What is Passiontide?",
+    "topic": "what-is-lent",
+    "date": "2023-03-21",
+    "quiz": 3,
+    "video": true
+   },
+   "what-is-the-black-fast": {
+    "title": "What is the Black Fast?",
+    "topic": "fasting-and-abstinence",
+    "date": "2023-04-07",
+    "quiz": 4,
+    "video": true
+   },
+   "what-is-the-byzantine-rite": {
+    "title": "What Is the Byzantine Rite?",
+    "topic": "byzantine-catholic-basics",
+    "date": "2026-10-17",
+    "quiz": 5,
+    "video": true
+   },
+   "what-is-the-feast-of-the-nativity-christmas": {
+    "title": "What is the Feast of the Nativity (Christmas)?",
+    "topic": "what-are-holy-days-of-obligation",
+    "date": "2024-10-08",
+    "quiz": 4,
+    "video": true
+   },
+   "what-is-the-feast-of-the-solemnity-of-the-blessed-virgin-mary-mother-of-god": {
+    "title": "What is the Feast of the Solemnity of the Blessed Virgin Mary (Mother of God)?",
+    "topic": "what-are-holy-days-of-obligation",
+    "date": "2024-10-29",
+    "quiz": 5,
+    "video": true
+   },
+   "what-is-the-history-of-the-christmas-tree": {
+    "title": "What is the History of the Christmas Tree?",
+    "topic": "what-is-advent",
+    "date": "2023-12-09",
+    "quiz": 4,
+    "video": true
+   },
+   "what-is-the-nativity-of-our-lord-jesus-christ": {
+    "title": "407 What is the Nativity of Our Lord Jesus Christ?",
+    "topic": "jesse-tree_week-4",
+    "date": "2023-11-23",
+    "quiz": 4,
+    "video": true
+   },
+   "what-is-the-pope": {
+    "title": "What Is the Pope?",
+    "topic": "what-is-the-pope",
+    "date": "2026-10-22",
+    "quiz": 5,
+    "video": true
+   },
+   "who-is-archangel-raphael": {
+    "title": "Who is Archangel Raphael?",
+    "topic": "what-are-angels",
+    "date": "2023-06-23",
+    "quiz": 4,
+    "video": true
+   },
+   "who-is-saint-michael-the-archangel": {
+    "title": "Who is Saint Michael the Archangel?",
+    "topic": "what-are-angels",
+    "date": "2023-06-23",
+    "quiz": 4,
+    "video": true
+   },
+   "who-is-the-archangel-gabriel": {
+    "title": "Who is the Archangel Gabriel?",
+    "topic": "what-are-angels",
+    "date": "2023-06-23",
+    "quiz": 4,
+    "video": true
+   },
+   "why-do-we-veil-statues": {
+    "title": "Why Do We Veil Statues?",
+    "topic": "what-is-lent",
+    "date": "2023-03-21",
+    "quiz": 4,
+    "video": true
+   },
+   "why-is-the-divine-liturgy-so-different": {
+    "title": "Why Is the Divine Liturgy So Different?",
+    "topic": "byzantine-catholic-basics",
+    "date": "2026-10-22",
+    "quiz": 5,
+    "video": true
+   }
+  },
+  "course": {
+   "2025-yearly-review": {
+    "title": "2025 Yearly Review",
+    "topic": "",
+    "date": "2026-01-01",
+    "quiz": 0,
+    "video": false
+   },
+   "advent-basics": {
+    "title": "Introduction",
+    "topic": "what-is-advent",
+    "date": "2023-11-13",
+    "quiz": 0,
+    "video": false
+   },
+   "an-explanation-of-byzantine-catholic-penitential-fasting-and-abstinence": {
+    "title": "An Explanation of Byzantine Catholic Penitential Fasting and Abstinence",
+    "topic": "byzantine-catholic-fasting",
+    "date": "2025-03-30",
+    "quiz": 5,
+    "video": false
+   },
+   "an-overview-of-the-byzantine-catholic-great-fast-2": {
+    "title": "An Overview of the Byzantine Catholic Great Fast",
+    "topic": "what-is-the-great-fast",
+    "date": "2025-03-31",
+    "quiz": 5,
+    "video": false
+   },
+   "an-overview-of-the-byzantine-catholic-great-fast": {
+    "title": "An Overview of the Byzantine Catholic Great Fast",
+    "topic": "byzantine-catholic-fasting",
+    "date": "2025-03-31",
+    "quiz": 5,
+    "video": false
+   },
+   "applying-course-concepts-2": {
+    "title": "Applying Course Concepts",
+    "topic": "what-are-litanies",
+    "date": "2023-03-17",
+    "quiz": 0,
+    "video": false
+   },
+   "applying-course-concepts-3": {
+    "title": "Applying Course Concepts",
+    "topic": "saint-dymphna",
+    "date": "2023-03-17",
+    "quiz": 0,
+    "video": false
+   },
+   "applying-course-concepts": {
+    "title": "Applying Course Concepts",
+    "topic": "an-explanation-of-the-our-father-prayer",
+    "date": "2023-03-17",
+    "quiz": 0,
+    "video": false
+   },
+   "augustine": {
+    "title": "Class Introduction",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2022-12-01",
+    "quiz": 0,
+    "video": false
+   },
+   "chapter-five-post-renaissance-period": {
+    "title": "Post-Renaissance Period",
+    "topic": "ecclesiastical-art-history",
+    "date": "2023-03-16",
+    "quiz": 3,
+    "video": false
+   },
+   "chapter-four-period-of-the-renaissance": {
+    "title": "Period of the Renaissance",
+    "topic": "ecclesiastical-art-history",
+    "date": "2023-03-16",
+    "quiz": 3,
+    "video": false
+   },
+   "chapter-three-ecclesiastical-art-in-the-middle-ages": {
+    "title": "Ecclesiastical art in the Middle Ages",
+    "topic": "ecclesiastical-art-history",
+    "date": "2023-03-16",
+    "quiz": 3,
+    "video": false
+   },
+   "chapter-two-mosaics-and-other-early-christian-arts": {
+    "title": "Mosaics and other early Christian arts",
+    "topic": "ecclesiastical-art-history",
+    "date": "2023-03-16",
+    "quiz": 3,
+    "video": false
+   },
+   "confirmation-memorization-list": {
+    "title": "Lesson 01, Confirmation Memorization List",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-01",
+    "quiz": 0,
+    "video": false
+   },
+   "confirmation": {
+    "title": "Class Introduction",
+    "topic": "catholic-confirmation-class-2023-with-father-kluge",
+    "date": "2023-03-20",
+    "quiz": 0,
+    "video": false
+   },
+   "divine-messengers-an-introduction-to-angels-free-catholic-course": {
+    "title": "Introduction",
+    "topic": "what-are-angels",
+    "date": "2023-02-01",
+    "quiz": 0,
+    "video": false
+   },
+   "ecclesiastical-art-history": {
+    "title": "Course Introduction",
+    "topic": "ecclesiastical-art-history",
+    "date": "2022-10-02",
+    "quiz": 0,
+    "video": false
+   },
+   "fasting-and-abstinence-catholic-faith-practices-course": {
+    "title": "Course Introduction",
+    "topic": "fasting-and-abstinence",
+    "date": "2023-04-07",
+    "quiz": 0,
+    "video": false
+   },
+   "february-11th-class": {
+    "title": "Augustine's Confessions Class, Book 03, February 11th Class",
+    "topic": "augustine-class-with-father-kluge",
+    "date": "2023-03-16",
+    "quiz": 0,
+    "video": false
+   },
+   "ivory-catholic-art-history-course": {
+    "title": "Course Introduction",
+    "topic": "ivory-in-art-history",
+    "date": "2023-03-17",
+    "quiz": 0,
+    "video": false
+   },
+   "ivory-in-art-and-religion": {
+    "title": "The Use of Ivory in Art and Religion",
+    "topic": "ivory-in-art-history",
+    "date": "2023-03-17",
+    "quiz": 4,
+    "video": false
+   },
+   "jesse-tree-adventure": {
+    "title": "Jesse Tree Home Page",
+    "topic": "jesse-tree",
+    "date": "2023-11-17",
+    "quiz": 0,
+    "video": false
+   },
+   "jesse-tree": {
+    "title": "Jesse Tree Downloads",
+    "topic": "jesse-tree_week-1",
+    "date": "2023-11-17",
+    "quiz": 0,
+    "video": false
+   },
+   "keeping-the-great-fast": {
+    "title": "Keeping the Great Fast",
+    "topic": "what-is-the-great-fast",
+    "date": "2025-03-31",
+    "quiz": 5,
+    "video": false
+   },
+   "lent": {
+    "title": "Lent - History and Overview",
+    "topic": "what-is-lent",
+    "date": "2023-03-20",
+    "quiz": 4,
+    "video": false
+   },
+   "litanies-2": {
+    "title": "The History and Significance of Catholic Litanies",
+    "topic": "what-are-litanies",
+    "date": "2023-03-17",
+    "quiz": 4,
+    "video": false
+   },
+   "litanies-sources": {
+    "title": "Sources",
+    "topic": "what-are-litanies",
+    "date": "2023-03-17",
+    "quiz": 0,
+    "video": false
+   },
+   "origin-of-christian-art": {
+    "title": "Origin of Christian Art",
+    "topic": "ecclesiastical-art-history",
+    "date": "2023-03-16",
+    "quiz": 3,
+    "video": false
+   },
+   "other-byzantine-catholic-fasting-seasons-and-days": {
+    "title": "Other Byzantine Catholic Fasting Seasons and Days",
+    "topic": "byzantine-catholic-fasting",
+    "date": "2025-03-31",
+    "quiz": 5,
+    "video": false
+   },
+   "our-father-catholic-faith-practices-course": {
+    "title": "Introduction to Course",
+    "topic": "an-explanation-of-the-our-father-prayer",
+    "date": "2023-03-17",
+    "quiz": 0,
+    "video": false
+   },
+   "preparation-for-the-great-fast": {
+    "title": "Preparation for the Great Fast",
+    "topic": "what-is-the-great-fast",
+    "date": "2025-03-31",
+    "quiz": 5,
+    "video": false
+   },
+   "saint-dymphna-catholic-saints-course": {
+    "title": "Introduction",
+    "topic": "saint-dymphna",
+    "date": "2023-03-17",
+    "quiz": 0,
+    "video": false
+   },
+   "saint-dymphna": {
+    "title": "Saint Dymphna",
+    "topic": "saint-dymphna",
+    "date": "2023-03-17",
+    "quiz": 4,
+    "video": false
+   },
+   "services-of-the-great-fast-2": {
+    "title": "Services of the Great Fast",
+    "topic": "what-is-the-great-fast",
+    "date": "2025-03-31",
+    "quiz": 5,
+    "video": false
+   },
+   "sources-2": {
+    "title": "Sources",
+    "topic": "an-explanation-of-the-our-father-prayer",
+    "date": "2023-03-17",
+    "quiz": 0,
+    "video": false
+   },
+   "sources-3": {
+    "title": "Sources",
+    "topic": "ivory-in-art-history",
+    "date": "2023-03-17",
+    "quiz": 0,
+    "video": false
+   },
+   "sources-4": {
+    "title": "Sources",
+    "topic": "saint-dymphna",
+    "date": "2023-03-17",
+    "quiz": 0,
+    "video": false
+   },
+   "sources": {
+    "title": "Sources",
+    "topic": "ecclesiastical-art-history",
+    "date": "2023-03-16",
+    "quiz": 0,
+    "video": false
+   },
+   "the-byzantine-catholic-apostles-fast-2": {
+    "title": "The Byzantine Catholic Apostles’ Fast",
+    "topic": "byzantine-catholic-fasting",
+    "date": "2025-03-31",
+    "quiz": 5,
+    "video": false
+   },
+   "the-byzantine-catholic-dormition-fast": {
+    "title": "The Byzantine Catholic Dormition Fast",
+    "topic": "byzantine-catholic-fasting",
+    "date": "2025-03-31",
+    "quiz": 5,
+    "video": false
+   },
+   "the-byzantine-catholic-nativity-fast-philip-fast-or-philippian-fast": {
+    "title": "The Byzantine Catholic Nativity Fast (Philip Fast or Philippian Fast)",
+    "topic": "byzantine-catholic-fasting",
+    "date": "2025-03-31",
+    "quiz": 5,
+    "video": false
+   },
+   "the-history-and-practice-of-easter-in-christianity": {
+    "title": "Course Introduction",
+    "topic": "unveiling-easter",
+    "date": "2022-08-01",
+    "quiz": 0,
+    "video": false
+   },
+   "the-lords-prayer-copy": {
+    "title": "The Lord's Prayer",
+    "topic": "what-is-prayer",
+    "date": "2024-06-01",
+    "quiz": 3,
+    "video": false
+   },
+   "the-lords-prayer": {
+    "title": "The Lord's Prayer",
+    "topic": "an-explanation-of-the-our-father-prayer",
+    "date": "2023-03-17",
+    "quiz": 4,
+    "video": false
+   },
+   "weeks-of-the-great-fast-2": {
+    "title": "Weeks of the Great Fast",
+    "topic": "what-is-the-great-fast",
+    "date": "2025-03-31",
+    "quiz": 5,
+    "video": false
+   },
+   "what-are-litanies": {
+    "title": "Introduction to Course",
+    "topic": "what-are-litanies",
+    "date": "2022-10-01",
+    "quiz": 0,
+    "video": false
+   },
+   "what-is-good-friday": {
+    "title": "What is Good Friday?",
+    "topic": "what-is-lent",
+    "date": "2023-03-23",
+    "quiz": 3,
+    "video": false
+   },
+   "what-is-holy-week-2": {
+    "title": "What is Holy Week?",
+    "topic": "what-is-lent",
+    "date": "2023-03-22",
+    "quiz": 5,
+    "video": false
+   },
+   "what-is-lent-free-catholic-faith-practices-course": {
+    "title": "What is Lent? - Free Catholic Faith & Practices Course",
+    "topic": "what-is-lent",
+    "date": "2024-03-10",
+    "quiz": 0,
+    "video": false
+   },
+   "what-is-maundy-holy-thursday": {
+    "title": "What is Maundy (Holy) Thursday?",
+    "topic": "what-is-lent",
+    "date": "2023-03-22",
+    "quiz": 3,
+    "video": false
+   },
+   "what-is-palm-sunday": {
+    "title": "What is Palm Sunday?",
+    "topic": "what-is-lent",
+    "date": "2023-03-21",
+    "quiz": 5,
+    "video": false
+   },
+   "what-is-prayer": {
+    "title": "Course Introduction",
+    "topic": "what-is-prayer",
+    "date": "2023-10-01",
+    "quiz": 0,
+    "video": false
+   },
+   "what-is-the-byzantine-catholic-eucharist-fast": {
+    "title": "What is the Byzantine Catholic Eucharist Fast?",
+    "topic": "byzantine-catholic-fasting",
+    "date": "2025-03-31",
+    "quiz": 4,
+    "video": false
+   }
+  },
+  "blog": {
+   "confirmation-memorization-list-2": {
+    "title": "Confirmation Memorization List",
+    "topic": "",
+    "date": "2023-11-02",
+    "quiz": 0,
+    "video": false
+   },
+   "current-fasting-practices-for-catholics-in-the-united-states": {
+    "title": "Current Fasting Practices for Catholics in the United States",
+    "topic": "_catholic-faith",
+    "date": "2023-04-07",
+    "quiz": 4,
+    "video": true
+   },
+   "the-testimony-of-bishop-mounir-khairallah": {
+    "title": "The Testimony of Bishop Mounir Khairallah",
+    "topic": "",
+    "date": "2024-10-08",
+    "quiz": 0,
+    "video": true
+   },
+   "year-in-review": {
+    "title": "Year in Review",
+    "topic": "",
+    "date": "2025-01-04",
+    "quiz": 0,
+    "video": false
+   }
+  }
+ },
+ "pages": [
+  {
+   "slug": "about",
+   "title": "About this site"
+  },
+  {
+   "slug": "copyright",
+   "title": "Copyright"
+  },
+  {
+   "slug": "data",
+   "title": "Analytics"
+  },
+  {
+   "slug": "donate",
+   "title": "Donate"
+  },
+  {
+   "slug": "files",
+   "title": "Files"
+  },
+  {
+   "slug": "kids",
+   "title": "Kids"
+  }
+ ],
+ "order": [
+  "what-is-the-pope",
+  "byzantine-catholic-basics",
+  "what-is-the-great-fast",
+  "byzantine-catholic-fasting",
+  "what-are-holy-days-of-obligation",
+  "what-is-lent",
+  "jesse-tree",
+  "what-is-advent",
+  "what-is-prayer",
+  "fasting-and-abstinence",
+  "catholic-confirmation-class-2023-with-father-kluge",
+  "saint-dymphna",
+  "ivory-in-art-history",
+  "an-explanation-of-the-our-father-prayer",
+  "what-are-angels",
+  "augustine-class-with-father-kluge",
+  "ecclesiastical-art-history",
+  "what-are-litanies",
+  "unveiling-easter",
+  "all-about-popes",
+  "jesse-tree_week-1",
+  "jesse-tree_week-2",
+  "jesse-tree_week-3",
+  "jesse-tree_week-4"
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "slug": "what-are-seraphim",
+ "title": "What are Seraphim?",
+ "topic": "what-are-angels",
+ "date": "2023-06-22",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/06/What-are-Seraphim_1.mp4",
+   "poster": "/content/images/2023/06/media-thumbnail-ember2692.jpg"
+  },
+  {
+   "t": "p",
+   "html": "The name, a Hebrew masculine plural form, designates a special class of heavenly attendants of Yahweh's court."
+  },
+  {
+   "t": "p",
+   "html": "In Holy Writ these angelic beings are distinctly mentioned only in Isaias's description of his call to the prophetical office (Isaiah 6:2 sqq.). In a vision of deep spiritual import, granted him in the Temple, Isaias beheld the invisible realities symbolized by the outward forms of Yahweh's dwelling place, of its altar, its ministers, etc. While he stood gazing before the priest's court, there arose before him an august vision of Yahweh sitting on the throne of His glory. On each side of the throne stood mysterious guardians, each supplied with six wings: two to bear them up, two veiling their faces, and two covering their feet, now naked, as became priestly service in the presence of the Almighty. His highest servants, they were there to minister to Him and proclaim His glory, each calling to the other: &quot;Holy, holy, holy, Yahweh of hosts; all the earth is full of His glory.&quot; These were seraphim, one of which flew towards Isaias bearing a live coal which he had taken from the altar, and with which he touched and purified the Prophet's lips, that henceforth these might be consecrated to the utterances of inspiration."
+  },
+  {
+   "t": "p",
+   "html": "Such, in substance, is Isaias's symbolical vision from which may be inferred all that Sacred Scripture discloses concerning the seraphim. Although described under a human form, with faces, hands, and feet (Isaiah 6:2, 6), they are undoubtedly existing spiritual beings corresponding to their name, and not mere symbolic representations as is often asserted by advanced Protestant scholars. Their number is considerable, as they appear around the heavenly throne in a double choir and the volume of their chorus is such that the sound shakes the foundations of the palace."
+  },
+  {
+   "t": "p",
+   "html": "They are distinct from the cherubim who carry or veil God, and show the presence of His glory in the earthly sanctuary, whilst the seraphim stand before God as ministering servants in the heavenly court. Their name too, seraphim, distinguishes them from the cherubim, although it is confessedly difficult to obtain from the single Scriptural passage wherein these beings are mentioned a clear conception of its precise meaning."
+  },
+  {
+   "t": "p",
+   "html": "The name is oftentimes derived from the Hebrew verb saraph (&quot;to consume with fire&quot;), and this etymology is very probable because of its accordance with Isaiah 6:6, where one of the seraphim is represented as carrying celestial fire from the altar to purify the Prophet's lips. Many scholars prefer to derive it from the Hebrew noun saraph, &quot;a fiery and flying serpent&quot;, spoken of in Numbers 21:6; Isaiah 14:29, and the brazen image of which stood in the Temple in Isaias's time (2 Kings 18:4); but it is plain that no trace of such serpentine form appears in Isaias's description of the seraphim. Still less probable are the views propounded of late by certain critics and connecting the Biblical seraphim with the Babylonian Sharrapu, a name for Nergal, the fire-god, or with the Egyptian griffins (séréf) which are placed at Beni-Hassan as guardians of graves."
+  },
+  {
+   "t": "p",
+   "html": "The seraphim are mentioned at least twice in the Book of Enoch (lxi, 10; lxxi, 7), together with and distinctly from the cherubim. In Christian theology, the seraphim occupy with the cherubim the highest rank in the celestial hierarchy, while in the liturgy (Te Deum; Preface of the Mass) they are represented as repeating the Trisagion exactly as in Isaiah 6."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Sources",
+   "id": "sources"
+  },
+  {
+   "t": "p",
+   "html": "Commentaries on Isaias: KNABENBAUER (Paris, 1887); DELITSCH (tr. Edinburgh, 1890); DURM (Gottingen, 1892); SKINNER (Cambridge, 1896); MARTI (Tübingen, 1900); CONDAMIN (Paris, 1905). Theology of the Old Testament: OEHLER (tr. New York, 1883); DILLMANN-KITTEL (Leipzig, 1895); SCHULTZ (tr. Edinburgh, 1898)."
+  },
+  {
+   "t": "p",
+   "html": "APA citation. Gigot, F. (1912). Seraphim. In The Catholic Encyclopedia. New York: Robert Appleton Company. Retrieved June 22, 2023 from <a href=\"http://www.newadvent.org/cathen/13725b.htm\">New Advent</a>"
+  },
+  {
+   "t": "p",
+   "html": "MLA citation. Gigot, Francis. &quot;<a href=\"http://www.newadvent.org/cathen/13725b.htm\">Seraphim</a>.&quot; The Catholic Encyclopedia. Vol. 13. New York: Robert Appleton Company, 1912. 22 Jun. 2023"
+  },
+  {
+   "t": "p",
+   "html": "Transcription. This article was transcribed for New Advent by Michael T. Barrett. Dedicated to all the angels of God."
+  },
+  {
+   "t": "p",
+   "html": "Ecclesiastical approbation. Nihil Obstat. February 1, 1912. Remy Lafort, D.D., Censor. Imprimatur. +John Cardinal Farley, Archbishop of New York."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What are seraphim?",
+    "options": [
+     "Heavenly attendants of God's court",
+     "Carved figures in the Temple",
+     "Humans who worship in the Temple"
+    ],
+    "answer": 0,
+    "why": "The name \"designates a special class of heavenly attendants of Yahweh's court.\""
+   },
+   {
+    "type": "choice",
+    "question": "How many wings do seraphim have?",
+    "options": [
+     "Four",
+     "Six",
+     "Eight"
+    ],
+    "answer": 1,
+    "why": "Seraphim have six wings: two to cover their faces, two to lift them, and two to conceal their feet. Isaiah 6:2-6 describes this feature as part of Isaias's vision in the Temple, revealing the seraphim's significant role in the heavenly court."
+   },
+   {
+    "type": "choice",
+    "question": "What is the Trisagion?",
+    "options": [
+     "A yearly feast celebrating Yahweh's glory",
+     "A prayer in which seraphim repeat the words \"holy, holy, holy\"",
+     "A sacred object used in rituals to honor Yahweh"
+    ],
+    "answer": 1,
+    "why": "The Trisagion is a prayer in which seraphim repeat the words \"holy, holy, holy.\" It is found in liturgical texts like the Te Deum and Preface of the Mass. This continuous proclamation of Yahweh's holiness symbolizes the seraphim's unending devotion to the Lord."
+   },
+   {
+    "type": "choice",
+    "question": "How are the seraphim different from the cherubim?",
+    "options": [
+     "Seraphim minister before God in the heavenly court; cherubim carry or veil God in the earthly sanctuary",
+     "Only seraphim have wings",
+     "Cherubim appear only in Isaiah's vision"
+    ],
+    "answer": 0,
+    "why": "\"They are distinct from the cherubim who carry or veil God... whilst the seraphim stand before God as ministering servants in the heavenly court.\""
+   }
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "slug": "why-do-we-veil-statues",
+ "title": "Why Do We Veil Statues?",
+ "topic": "what-is-lent",
+ "date": "2023-03-21",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "embed",
+   "host": "sprout",
+   "src": "https://videos.sproutvideo.com/embed/d390d4b11f13e8c45a/1cd3050e05c4ce35?playerTheme=dark&playerColor=2f3437"
+  },
+  {
+   "t": "toggle",
+   "title": "Chapter",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "<b><strong>The Mystery of Veiling Statues During Lent</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "In churches, as Lent nears its end, a special tradition unfolds—statues and images are covered, veiled in secrecy. Why do we do this? Let's uncover the meaning behind this custom of veiling statues during Lent."
+    },
+    {
+     "t": "p",
+     "html": "In the United States, on the fifth Sunday of Lent, crosses, and images are hidden from view until Good Friday and the Easter Vigil. This tradition, mentioned in the Roman Missal, holds deep significance for those who observe it."
+    },
+    {
+     "t": "p",
+     "html": "The Catholic Church encourages us to see this veiling period as a time to prepare for the joy of Easter Sunday. Though it may seem strange at first, covering these symbols helps us eagerly anticipate the upcoming celebration. By hiding what we usually see, we're invited to reflect more deeply and appreciate their beauty."
+    },
+    {
+     "t": "p",
+     "html": "In the quiet church, the veils serve as reminders that we're entering a special time. These weeks before Easter call us to get ready for the Sacred Triduum—Holy Thursday, Good Friday, and Holy Saturday. The veils gently prompt us to prepare for the important days ahead."
+    },
+    {
+     "t": "p",
+     "html": "As we journey through this time of veiling, we feel a growing excitement, like waiting to open a surprise gift on Easter Sunday. Each day brings us closer to uncovering the hidden statues and images. Our curiosity builds as we eagerly await their unveiling."
+    },
+    {
+     "t": "p",
+     "html": "At the core of this practice is a simple truth: things hidden will be revealed. Just as the statues are unveiled before the Easter Vigil, we're reminded of our journey on earth. We live in a world where things aren't always clear, but through Christ's saving grace, the unclear becomes clear, revealing the beauty around us."
+    },
+    {
+     "t": "p",
+     "html": "This custom isn't just for churches—it can be embraced at home too. By covering important religious pictures with a veil, families can pass down this beautiful tradition to their children, making this time of year more special for all."
+    },
+    {
+     "t": "p",
+     "html": "And that's the essence of veiling statues during Lent—a journey of anticipation and revelation. If you have questions or want to delve deeper into this topic, reach out to your parish priest or a trusted spiritual advisor. Until next time, may you be forever blessed."
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Sources",
+   "id": "sources"
+  },
+  {
+   "t": "p",
+   "html": "<a href=\"https://www.odwphiladelphia.org/wp-content/uploads/2014/02/The-Veiling-of-Images-and-Crosses.pdf\">https://www.odwphiladelphia.org/wp-content/uploads/2014/02/The-Veiling-of-Images-and-Crosses.pdf</a>"
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "In the United States, from when may crosses and images be veiled?",
+    "options": [
+     "The fifth Sunday of Lent",
+     "Ash Wednesday",
+     "Palm Sunday"
+    ],
+    "answer": 0,
+    "why": "\"In the United States, on the fifth Sunday of Lent, crosses, and images are hidden from view until Good Friday and the Easter Vigil.\""
+   },
+   {
+    "type": "choice",
+    "question": "Which liturgical book mentions the custom of veiling?",
+    "options": [
+     "The Roman Missal",
+     "The Catechism",
+     "The Code of Canon Law"
+    ],
+    "answer": 0,
+    "why": "\"This tradition, mentioned in the Roman Missal, holds deep significance.\""
+   },
+   {
+    "type": "choice",
+    "question": "What does unveiling the statues before the Easter Vigil remind us?",
+    "options": [
+     "Through Christ, what is hidden and unclear is revealed",
+     "Lent is over and penance no longer matters",
+     "The statues needed cleaning"
+    ],
+    "answer": 0,
+    "why": "\"Things hidden will be revealed... through Christ's saving grace, the unclear becomes clear, revealing the beauty around us.\""
+   },
+   {
+    "type": "truefalse",
+    "question": "Families can also veil religious images at home during this time.",
+    "answer": true,
+    "why": "True. \"This custom isn't just for churches—it can be embraced at home too.\""
+   }
+  ]
+ }
+}

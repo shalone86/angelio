@@ -1,0 +1,126 @@
+{
+ "slug": "preparation-for-the-great-fast",
+ "title": "Preparation for the Great Fast",
+ "topic": "what-is-the-great-fast",
+ "date": "2025-03-31",
+ "image": "/content/images/2026/11/67409c19dcc1340001cb4831-1.png",
+ "about": "The preparation for the Great Fast is a four-week period marked by specific Sundays focusing on themes like desire for God, humility, repentance, judgment, and forgiveness, with a gradual introduction of fasting practices leading up to Lent.",
+ "blocks": [
+  {
+   "t": "toggle",
+   "title": "Chapter: Preparation for the Great Fast",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "Preparation for the Great Fast"
+    },
+    {
+     "t": "p",
+     "html": "The Church seldom starts us on a path without providing some preliminary orientation and preparation; and the Great Fast is no exception. The four weeks leading up to the Fast (five Sundays, and the weekdays in between) remind us of our need for a &quot;Lenten springime&quot;, and of the spiritual pitfalls that can divert us from our goal of communion with God."
+    },
+    {
+     "t": "p",
+     "html": "The pre-Fast preparations begin with the fifth Sunday before the start of the Fast, the <b><strong>Sunday of Zacchaeus</strong></b>. On this Sunday, we hear of the tax-collector Zacchaeus, his ardent desire to see Jesus, and how this desire was fulfilled beyond his expectations."
+    },
+    {
+     "t": "p",
+     "html": "The next Sunday is the <b><strong>Sunday of the Publican and the Pharisee</strong></b>. The Sunday Gospel reminds us of the dangers of hypocrisy and the need for true humility in order to come close to God. Penitential hymns (stichera) are added at Sunday Matins, and we sing these every Sunday from now till the end of the Fast."
+    },
+    {
+     "t": "p",
+     "html": "During the following week, there is no fasting or abstinence, even on the ordinary meatless days of Wednesday and Friday. (This is one of four such periods in the course of the year; the others are days from December 25 to January 5, and the weeks following the feasts of Pascha and Pentecost.)"
+    },
+    {
+     "t": "p",
+     "html": "The following Sunday is the <b><strong>Sunday of the Prodigal Son</strong></b>, on which we are shown a story of repentence and acceptance. The Prodigal Son is an image of each of us, as we &quot;remember ourselves&quot; and resolve to break with our sins, return from exile, and start a new life. On this Sunday and the two Sundays that follow, we sing Psalm 137 (&quot;<a href=\"https://mci.archpitt.org/liturgy/By_the_waters_of_Babylon.html\">By the waters of Babylon</a>&quot;) at Matins. This song of the Israelite captivity expresses our situation as exiles in a foreign land. Unlike the Israelites - but like the prodigal son - we can choose to return home."
+    },
+    {
+     "t": "p",
+     "html": "With the next Sunday, the <b><strong>Sunday of the Last Judgment</strong></b>, we are only eight days from the start of the Great Fast. At the Divine Liturgy, we hear the Gospel account of the second coming of the Lord in glory, and of the final judgment. To prepare us for the rigors of the Fast, the Church's traditional fasting rules call on the faithful to fast from flesh-meats for the final week before the Fast. That is why the Sunday of the Last Judgment is also called the <b><strong>Sunday of Meat-fare</strong></b> (that is, the Sunday of meat-eating)."
+    },
+    {
+     "t": "p",
+     "html": "During the final week before the Fast, called <b><strong>Cheesefare Week</strong></b>, the traditional fasting rules continue to allow the eating of eggs and dairy products."
+    },
+    {
+     "t": "p",
+     "html": "Finally, on <b><strong>Cheesefare Sunday, </strong></b>we have come to the very brink of the fast. At the Divine Liturgy, our Lord's words in the Gospel speak of forgiveness: &quot;If you forgive men their trespasses, then your heavenly Father will forgive you.&quot; For this reason, the day is also called<b><strong> Forgiveness Sunday</strong></b>. The service of Vespers on this day is especially solemn, and also followed by a ceremony of mutual forgiveness between priest and people."
+    },
+    {
+     "t": "p",
+     "html": "Source: <a href=\"https://mci.archpitt.org/liturgy/Great_Fast.html\">https://mci.archpitt.org/liturgy/Great_Fast.html</a>"
+    },
+    {
+     "t": "p",
+     "html": "Recommended Reading"
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "items": [
+      "The Great Forty Days Fast (Great Lent) - A Traditional Custom of the Byzantine Rite. Byzantine Leaflet Series, No. 13. (Pittsburgh: Byzantine Seminary Press, 1979).",
+      "Father Alexander Schmemann. Great Lent. (Crestwood, NY: St. Vladimir's Seminary Press, 1969.)",
+      "Father Basil Shereghy. The Liturgical Year of the Byzantine-Slavonic Rite. (Pittsburgh, PA: Byzantine Seminary Press, 1968.)",
+      "A Monk of the Eastern Church (Father Lev Gilet). The Year of Grace of the Lord. (Crestwood, NY: St. Vladimir's Seminary Press, 2001.)"
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "Which Sunday begins the preparation for the Great Fast?",
+    "options": [
+     "The Sunday of Zacchaeus",
+     "The Sunday of the Prodigal Son",
+     "Cheesefare Sunday"
+    ],
+    "answer": 0,
+    "why": "The pre-Fast preparations begin with the fifth Sunday before the Fast, the Sunday of Zacchaeus."
+   },
+   {
+    "type": "choice",
+    "question": "What does the Sunday of the Publican and the Pharisee warn us about?",
+    "options": [
+     "Hypocrisy, and our need for true humility",
+     "Eating meat during the Fast",
+     "Missing the Sunday services"
+    ],
+    "answer": 0,
+    "why": "Its Gospel reminds us of the dangers of hypocrisy and the need for true humility to come close to God."
+   },
+   {
+    "type": "blank",
+    "question": "From the Sunday of the Prodigal Son, Psalm ____ (\"By the waters of Babylon\") is sung at Matins.",
+    "accept": [
+     "137"
+    ],
+    "why": "Psalm 137, the song of the Israelites in exile, expresses our situation as exiles who can choose to return home."
+   },
+   {
+    "type": "choice",
+    "question": "Why is the Sunday of the Last Judgment also called Meat-fare Sunday?",
+    "options": [
+     "The faithful stop eating meat for the final week before the Fast",
+     "It is the last day to eat cheese",
+     "Meat is blessed at the Divine Liturgy"
+    ],
+    "answer": 0,
+    "why": "The traditional rules call for fasting from flesh-meats the week before the Fast, so this is the last Sunday of eating meat."
+   },
+   {
+    "type": "choice",
+    "question": "Why is Cheesefare Sunday also called Forgiveness Sunday?",
+    "options": [
+     "Its Gospel speaks of forgiving others",
+     "It is the day of the Last Judgment",
+     "The Fast is forgiven that year"
+    ],
+    "answer": 0,
+    "why": "The Gospel says, \"If you forgive men their trespasses, then your heavenly Father will forgive you,\" and Vespers ends with mutual forgiveness."
+   }
+  ]
+ }
+}

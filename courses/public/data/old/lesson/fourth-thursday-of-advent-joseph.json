@@ -1,0 +1,103 @@
+{
+ "slug": "fourth-thursday-of-advent-joseph",
+ "title": "405 Fourth Thursday of Advent: Joseph",
+ "topic": "jesse-tree_week-4",
+ "date": "2023-11-22",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Fourth-Thursday-Joseph.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Fourth-Thursday-Joseph.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Matthew 1:20",
+   "html": "“But after he had considered this, an angel of the Lord appeared to him in a dream and said, 'Joseph son of David, do not be afraid to take Mary home as your wife, because what is conceived in her is from the Holy Spirit.’”"
+  },
+  {
+   "t": "p",
+   "html": "If Christmas has come, skip to our final video on the Nativity. If Christmas hasn't come, On this fourth Thursday of Advent, we can remember Saint Joseph<br>the ornament for today should represent saint joseph (carpenter's tools)."
+  },
+  {
+   "t": "p",
+   "html": "The story of Saint Joseph is a significant narrative in Christian tradition. Joseph was the earthly father of Jesus Christ and the husband of Mary, the mother of Jesus."
+  },
+  {
+   "t": "p",
+   "html": "Joseph was a righteous and faithful man who lived in the town of Nazareth. He was a carpenter by trade and known for his integrity and devotion to God. According to the Gospel accounts, Joseph was engaged to Mary when he discovered that she was pregnant. Initially troubled and unsure about the situation, Joseph planned to quietly end their engagement to protect Mary's reputation."
+  },
+  {
+   "t": "p",
+   "html": "However, an angel appeared to Joseph in a dream and reassured him that Mary's pregnancy was the result of the Holy Spirit, and that she would give birth to the Son of God. The angel instructed Joseph to take Mary as his wife and to name the child Jesus, which means &quot;Savior.&quot;"
+  },
+  {
+   "t": "p",
+   "html": "Joseph faithfully obeyed the angel's message and took Mary as his wife. He played a vital role in protecting and caring for Mary and Jesus throughout their lives. Joseph traveled with Mary to Bethlehem for the census, where Jesus was born in a manger. He also protected the family by fleeing to Egypt when King Herod sought to kill the infant Jesus."
+  },
+  {
+   "t": "p",
+   "html": "Joseph is often depicted as a loving and devoted father figure, providing for and guiding Jesus as He grew up. Though not much is known about Joseph's later life, it is believed that he died before Jesus began His public ministry."
+  },
+  {
+   "t": "p",
+   "html": "The story of Saint Joseph teaches us several important lessons. Firstly, Joseph's obedience and trust in God's plan highlight the importance of faith and surrendering to God's will, even when faced with uncertainty or difficult circumstances."
+  },
+  {
+   "t": "p",
+   "html": "Secondly, Joseph's role as a nurturing father figure exemplifies the significance of strong and loving family relationships. He cared for and protected Mary and Jesus, demonstrating the importance of sacrificial love within families."
+  },
+  {
+   "t": "p",
+   "html": "Lastly, Joseph's humility and righteousness serve as an inspiration for us to lead lives of integrity and righteousness in our own relationships with God and others."
+  },
+  {
+   "t": "p",
+   "html": "While the story of Saint Joseph is not extensively detailed in the Bible, his presence and influence in Jesus' life are significant. The accounts of Joseph can be found primarily in the Gospels of Matthew (chapters 1-2) and Luke (chapter 2)."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What ornament can represent Saint Joseph?",
+    "options": [
+     "Carpenter's tools",
+     "A shell",
+     "A crown"
+    ],
+    "answer": 0,
+    "why": "The lesson: the ornament \"should represent saint joseph (carpenter's tools).\""
+   },
+   {
+    "type": "choice",
+    "question": "How did the angel speak to Joseph?",
+    "options": [
+     "In a dream",
+     "In the Temple",
+     "On the road to Bethlehem"
+    ],
+    "answer": 0,
+    "why": "Matthew 1:20: \"an angel of the Lord appeared to him in a dream.\""
+   },
+   {
+    "type": "choice",
+    "question": "Where did Joseph take the family to escape King Herod?",
+    "options": [
+     "Egypt",
+     "Nazareth",
+     "Babylon"
+    ],
+    "answer": 0,
+    "why": "He \"protected the family by fleeing to Egypt when King Herod sought to kill the infant Jesus.\""
+   },
+   {
+    "type": "truefalse",
+    "question": "Joseph first planned to end his engagement to Mary quietly, to protect her reputation.",
+    "answer": true,
+    "why": "True. He planned \"to quietly end their engagement to protect Mary's reputation\" before the angel came."
+   }
+  ]
+ }
+}

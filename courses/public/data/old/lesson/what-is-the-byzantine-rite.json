@@ -1,0 +1,159 @@
+{
+ "slug": "what-is-the-byzantine-rite",
+ "title": "What Is the Byzantine Rite?",
+ "topic": "byzantine-catholic-basics",
+ "date": "2026-10-17",
+ "image": "",
+ "about": "Born in Antioch, shaped in Constantinople, and shared by about fourteen Eastern Catholic Churches in full communion with Rome: what the Byzantine Rite is.",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2026/10/lesson-4.mp4",
+   "poster": "/content/images/2026/10/poster-4.jpg"
+  },
+  {
+   "t": "p",
+   "html": "What is the Byzantine Catholic Rite? Why do they take communion with a spoon and why does their liturgy look so different? Well, the Byzantine Catholic Rite is a family of Eastern Churches that share the Byzantine tradition. They include Ruthenians, Melkites, Ukrainian Catholics and many more. But before we get ahead of ourselves, let’s get a basic introduction to the Byzantine Catholic Rite with this lesson. I’m your host Shalone Cason and let’s begin in the name of the Father and of the Son and of the Holy Spirit."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "It began in Antioch",
+   "id": "it-began-in-antioch"
+  },
+  {
+   "t": "quote",
+   "html": "it was in Antioch that the disciples were first called Christians.<br><br>— Acts 11:26"
+  },
+  {
+   "t": "p",
+   "html": "Antioch was one of the great cities of the Roman Empire, and its people spoke Greek. Saint Paul made it the starting point of his missionary journeys, and Saint Peter himself lived there for a time. From churches like Antioch, Jerusalem and Alexandria grew the Eastern traditions of Christianity, with their own languages, prayers and customs. The Byzantine tradition is one of them, and its roots run back to these first Greek-speaking believers."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Its worship grew from Antioch’s",
+   "id": "its-worship-grew-from-antioch%E2%80%99s"
+  },
+  {
+   "t": "quote",
+   "html": "It is derived from that of Antioch.<br><br>— Catholic Encyclopedia, “The Rite of Constantinople”"
+  },
+  {
+   "t": "p",
+   "html": "A rite is a Church’s whole way of worship: its prayers, its music, the way it celebrates the sacraments. The Byzantine Rite took its shape in Constantinople, but it follows the pattern of the ancient liturgy of Antioch. Its two main liturgies carry the names of two great bishops of the fourth century, Saint Basil the Great and Saint John Chrysostom. Byzantine Catholics still pray these same liturgies today."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "One faith, more than one tradition",
+   "id": "one-faith-more-than-one-tradition"
+  },
+  {
+   "t": "quote",
+   "html": "Churches of the same geographical and cultural area came to celebrate the mystery of Christ through particular expressions characterized by the culture<br><br>— Catechism 1202"
+  },
+  {
+   "t": "p",
+   "html": "A Byzantine Catholic and a Roman Catholic share the same faith, the same seven sacraments, and the same Eucharist. What differs is how they pray. Byzantine churches are filled with icons, the liturgy is sung from beginning to end, and its prayers come from the Greek Fathers of the Church. The Catechism counts the Byzantine Rite among the rites in use in the Church today, alongside the Latin, Alexandrian, Syriac, Armenian, Maronite and Chaldean rites."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "A family of self-governing Churches",
+   "id": "a-family-of-self-governing-churches"
+  },
+  {
+   "t": "quote",
+   "html": "It is in these, and formed out of them, that the one and unique Catholic Church exists.<br><br>— Christ – Our Pascha 285"
+  },
+  {
+   "t": "p",
+   "html": "“These” are the self-governing Churches. The Catholic Church is not only the Roman Church. It is a communion of Churches, Eastern and Western, each with its own bishops, laws and tradition. The Latin Church is the largest. Among the Eastern Catholic Churches, several share the Byzantine tradition, such as the Ruthenian, Ukrainian and Melkite Churches. A Byzantine Catholic belongs to one of these, and so belongs fully to the one Catholic Church."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "In communion with Rome",
+   "id": "in-communion-with-rome"
+  },
+  {
+   "t": "quote",
+   "html": "The first among self-governing Churches is the Church of Rome, because its presider is the Pope of Rome, the successor of the apostle Peter.<br><br>— Christ – Our Pascha 291"
+  },
+  {
+   "t": "p",
+   "html": "So what is the Byzantine Rite? It is the prayers, icons and customs that grew in Antioch and took their shape in Constantinople. About fourteen Eastern Catholic Churches share it, each in full communion with the Pope, just like the Latin Church. In America, “Byzantine Catholic Church” usually refers to the Ruthenian Church specifically. Because all of these churches are one Catholic Church, a Byzantine Catholic can receive Communion at a Roman Catholic Mass, and a Roman Catholic can receive at a Byzantine Divine Liturgy."
+  },
+  {
+   "t": "p",
+   "html": "And that is your intro to the Byzantine Catholic Rite in a nutshell. It started in Antioch and grew into a family of self-governing Churches in communion with Rome. Even though their worship is somewhat different than Roman Catholics, we share the same faith and follow the Pope. Thanks for learning with us and until next time, I’ve been your host, Shalone Cason, please stay holy my friends."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Sources",
+   "id": "sources"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "<a href=\"https://bible.usccb.org/bible/acts/11\">Acts 11:19–26 (NABRE)</a>",
+    "<a href=\"https://www.newadvent.org/cathen/04312d.htm\">Catholic Encyclopedia (1908): The Rite of Constantinople</a>",
+    "<a href=\"https://www.vatican.va/archive/ENG0015/__P3C.HTM\">Catechism of the Catholic Church, 1200–1206</a>",
+    "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church, 285, 291"
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Written and narrated by Shalone Cason, who chose the topic, selected the points, and reviewed every line. Every quotation is checked word for word against its source."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "blank",
+    "question": "\"It was in ____ that the disciples were first called Christians.\"",
+    "why": "Acts 11:26. Antioch was a great Greek-speaking city, and its church became a center of Eastern Christianity.",
+    "accept": [
+     "Antioch"
+    ]
+   },
+   {
+    "type": "truefalse",
+    "question": "The Byzantine Rite follows the pattern of the ancient liturgy of Antioch.",
+    "why": "True. The Catholic Encyclopedia says the Rite of Constantinople \"is derived from that of Antioch.\"",
+    "answer": true
+   },
+   {
+    "type": "choice",
+    "question": "What do Byzantine Catholics and Roman Catholics share?",
+    "why": "They share one faith and the same sacraments. Different cultures \"came to celebrate the mystery of Christ through particular expressions\" (CCC 1202).",
+    "options": [
+     "The same languages and customs",
+     "The same faith and sacraments, with different ways of worship",
+     "Nothing; they are separate religions"
+    ],
+    "answer": 1
+   },
+   {
+    "type": "truefalse",
+    "question": "The Catholic Church is made up only of the Roman, or Latin, Church.",
+    "why": "False. The one Catholic Church exists in self-governing Churches, Eastern and Western, and \"is formed out of them\" (Christ – Our Pascha 285).",
+    "answer": false
+   },
+   {
+    "type": "choice",
+    "question": "What makes a Church of the Byzantine Rite Catholic?",
+    "why": "Its worship is Eastern, but it is in communion with the Church of Rome, whose presider is \"the successor of the apostle Peter\" (Christ – Our Pascha 291).",
+    "options": [
+     "It uses Latin in its liturgy",
+     "It is in full communion with the Pope, the successor of Peter",
+     "It was founded in Rome"
+    ],
+    "answer": 1
+   }
+  ]
+ }
+}

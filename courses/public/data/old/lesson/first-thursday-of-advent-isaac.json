@@ -1,0 +1,104 @@
+{
+ "slug": "first-thursday-of-advent-isaac",
+ "title": "105 First Thursday of Advent: Isaac",
+ "topic": "jesse-tree_week-1",
+ "date": "2023-11-20",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-First-Thursday-Isaac.mp4",
+   "poster": "/content/media/2023/11/Jesse-Tree-First-Thursday-Isaac_thumb.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Genesis 22:13(NIV)",
+   "html": "Abraham looked up and there in a thicket he saw a ram caught by its horns. He went over and took the ram and sacrificed it as a burnt offering instead of his son"
+  },
+  {
+   "t": "p",
+   "html": "On the first Thursday of Advent, we remember Abraham and the offering of Isaac.<br>The ornament for today should represent the sacrifice of Isaac (usually a ram)"
+  },
+  {
+   "t": "p",
+   "html": "The story of Abraham and Isaac is found in the book of Genesis, specifically in Genesis 22. According to the story, God tested Abraham's faith by commanding him to sacrifice his beloved son, Isaac, as a burnt offering on Mount Moriah."
+  },
+  {
+   "t": "p",
+   "html": "Abraham, in obedience to God, prepared to carry out the sacrifice. However, just as Abraham was about to sacrifice Isaac, an angel of the Lord intervened and provided a ram caught in a thicket as a substitute sacrifice. God commended Abraham for his faith and provided a blessing, reaffirming His covenant with him."
+  },
+  {
+   "t": "p",
+   "html": "From this story, we can learn several important lessons. Firstly, it teaches us about the nature of faith and obedience. Abraham's willingness to obey God, even in the face of sacrificing his own son, demonstrates his deep trust in God's wisdom and sovereignty. It reminds us of the importance of surrendering our will to God and trusting His plans, even when they are difficult or beyond our understanding."
+  },
+  {
+   "t": "p",
+   "html": "Secondly, the story highlights the concept of substitutionary sacrifice. The ram caught in the thicket served as a substitute for Isaac, sparing his life. This foreshadows the ultimate sacrifice of Jesus Christ, who would later give His life as a substitute for humanity's sins. It reminds us of God's provision and the redemptive work of Jesus on the cross."
+  },
+  {
+   "t": "p",
+   "html": "Additionally, the story emphasizes the faithfulness and trustworthiness of God. Abraham's trust in God's promises and character was rewarded through the provision of a substitute sacrifice. It reminds us that God is faithful to His promises and will provide for us in His perfect timing."
+  },
+  {
+   "t": "p",
+   "html": "Furthermore, the story reminds us of the value of obedience and surrendering our desires to God. Abraham's willingness to obey God, even in a challenging situation, demonstrates his deep reverence for God's authority. It encourages us to submit our lives to God and trust His guidance."
+  },
+  {
+   "t": "p",
+   "html": "Overall, the story of Abraham and Isaac teaches us about faith, obedience, substitutionary sacrifice, God's faithfulness, and the importance of surrendering our will to God. It encourages us to trust in God's plans, rely on His provision, and live a life of obedience and surrender."
+  },
+  {
+   "t": "p",
+   "html": "For further reading, check out Abraham and Isaac in Genesis 22."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "On which mountain did God tell Abraham to offer Isaac?",
+    "options": [
+     "Mount Moriah",
+     "Mount Sinai",
+     "Mount Carmel"
+    ],
+    "answer": 0,
+    "why": "God commanded Abraham to offer Isaac \"as a burnt offering on Mount Moriah.\""
+   },
+   {
+    "type": "choice",
+    "question": "What did God provide in place of Isaac?",
+    "options": [
+     "A ram caught in a thicket",
+     "A lamb from the flock",
+     "A dove"
+    ],
+    "answer": 0,
+    "why": "Genesis 22:13: \"there in a thicket he saw a ram caught by its horns.\""
+   },
+   {
+    "type": "choice",
+    "question": "Whose sacrifice does the ram foreshadow?",
+    "options": [
+     "Jesus Christ's",
+     "Noah's",
+     "Moses'"
+    ],
+    "answer": 0,
+    "why": "\"This foreshadows the ultimate sacrifice of Jesus Christ, who would later give His life as a substitute for humanity's sins.\""
+   },
+   {
+    "type": "choice",
+    "question": "What ornament represents the sacrifice of Isaac?",
+    "options": [
+     "A ram",
+     "An ark",
+     "A ladder"
+    ],
+    "answer": 0,
+    "why": "\"The ornament for today should represent the sacrifice of Isaac (usually a ram).\""
+   }
+  ]
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "slug": "105-posture-during-prayer",
+ "title": "Posture During Prayer",
+ "topic": "what-is-prayer",
+ "date": "2024-05-01",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2024/05/Posture-During-Prayer.mp4",
+   "poster": "/content/media/2024/05/Posture-During-Prayer_thumb.jpg"
+  },
+  {
+   "t": "toggle",
+   "title": "Lesson",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "In this chapter, we delve into the profound importance of different body positions during prayer within the Catholic religion. These postures serve as a physical manifestation of our deep emotions and reverence towards God. Just as we utilize body language to convey our feelings in everyday interactions, our posture during prayer becomes a poignant display of respect and devotion to the Divine."
+    },
+    {
+     "t": "p",
+     "html": "Throughout history, diverse cultures and religions have adopted specific body positions while engaging in prayer rituals. For instance, the ancient Romans would stand with uplifted arms during prayer, a gesture symbolizing both respect and a plea for divine assistance."
+    },
+    {
+     "t": "p",
+     "html": "Early Christianity introduced a unique prayer posture known as the Orante position. This stance involved standing with outstretched hands, mirroring the crucifixion pose of Jesus. The Orante posture symbolized openness and complete surrender to God's will. Notably, the Christian writer Tertullian emphasized the significance of this prayer form, viewing it as a means to emulate Jesus' prayers."
+    },
+    {
+     "t": "p",
+     "html": "When communicating with God, it is essential to demonstrate respect and reverence through our physical actions. Whether it be bowing our heads, clasping our hands, kneeling, or adopting other prayer positions, these gestures aid in centering our focus on God and expressing our adoration for Him. Such postures are fitting not only for public worship settings like Mass but also for personal prayers conducted privately, such as morning or night devotions."
+    },
+    {
+     "t": "p",
+     "html": "As Catholic believers, it is crucial to understand that our postures during prayer transcend mere physical movements; they are expressions of our faith and love for God. By employing reverent postures in our prayers, we can forge a deeper connection with the Divine and advance on our spiritual journey. Let us approach prayer with authenticity and veneration, utilizing our bodies as instruments to exalt and glorify the Lord."
+    },
+    {
+     "t": "p",
+     "html": "For further inquiries regarding proper postures in prayer, individuals are encouraged to seek guidance from their parish priest or a trusted spiritual advisor. This chapter serves as a testament to the significance of body positions in prayer within the Catholic faith, guiding individuals toward a more profound communion with God."
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Source",
+   "id": "source"
+  },
+  {
+   "t": "bookmark",
+   "url": "https://www.catholic.com/encyclopedia/prayer",
+   "title": "Prayer: Asking Proper Gifts or Graces from God | Catholic Answers",
+   "about": "Prayer is the act of asking proper gifts or graces from God. This may include praise and thanksgiving, but petition is the principal act of prayer.",
+   "by": "Catholic Answers"
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "blank",
+    "question": "Early Christians prayed with arms raised in the ____ posture.",
+    "accept": [
+     "Orante",
+     "orans"
+    ],
+    "why": "The lesson: \"Early Christianity introduced a unique prayer posture known as the Orante position.\""
+   },
+   {
+    "type": "truefalse",
+    "question": "The ancient Romans knelt to pray.",
+    "answer": false,
+    "why": "False. The lesson: \"the ancient Romans would stand with uplifted arms during prayer.\""
+   },
+   {
+    "type": "choice",
+    "question": "What did the Orante posture symbolize?",
+    "options": [
+     "Openness and complete surrender to God's will",
+     "Sorrow for sin",
+     "Readiness to leave the church"
+    ],
+    "answer": 0,
+    "why": "The lesson: \"The Orante posture symbolized openness and complete surrender to God's will.\""
+   },
+   {
+    "type": "choice",
+    "question": "Which gestures does the lesson give as ways to show reverence in prayer?",
+    "options": [
+     "Bowing our heads, clasping our hands and kneeling",
+     "Clapping and dancing",
+     "Sitting with arms crossed"
+    ],
+    "answer": 0,
+    "why": "The lesson: \"Whether it be bowing our heads, clasping our hands, kneeling, or adopting other prayer positions...\""
+   }
+  ]
+ }
+}

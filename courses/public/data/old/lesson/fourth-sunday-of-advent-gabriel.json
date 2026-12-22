@@ -1,0 +1,99 @@
+{
+ "slug": "fourth-sunday-of-advent-gabriel",
+ "title": "401 Fourth Sunday of Advent: Gabriel",
+ "topic": "jesse-tree_week-4",
+ "date": "2023-11-22",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Fourth-Sunday-Gabriel.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Fourth-Sunday-Gabriel.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Luke 1:30-31",
+   "html": "“But the angel said to her, 'Do not be afraid, Mary; you have found favor with God. You will conceive and give birth to a son, and you are to call him Jesus.”"
+  },
+  {
+   "t": "p",
+   "html": "This is the last week of Advent! It is also the earliest date for Christmas. Today, or very soon, your Jesse tree adventure will end. If Christmas has come, skip to our final video on the Nativity. If Christmas hasn't come yet, on this fourth Sunday of Advent, we can remember Saint Gabriel. The ornament for today should be an angel."
+  },
+  {
+   "t": "p",
+   "html": "In the Gospel of Luke, there is a significant event known as the Annunciation. In the town of Nazareth in Galilee, the angel Gabriel was sent by God to a young woman named Mary. Mary was engaged to Joseph, from the house of David, and she was a virgin."
+  },
+  {
+   "t": "p",
+   "html": "When Gabriel appeared to Mary, he greeted her with the words, &quot;Greetings, favored one! The Lord is with you.&quot; Mary was troubled by this greeting and wondered about its meaning."
+  },
+  {
+   "t": "p",
+   "html": "The angel reassured Mary, saying, &quot;Do not be afraid, Mary, for you have found favor with God. You will conceive in your womb and bear a son, and you shall call his name Jesus. He will be great and will be called the Son of the Most High. The Lord God will give him the throne of his father David, and he will reign over the house of Jacob forever, and his kingdom will have no end.&quot;"
+  },
+  {
+   "t": "p",
+   "html": "Mary, filled with humility and faith, asked how this could happen as she was a virgin. Gabriel explained that the Holy Spirit would come upon her, and the power of the Most High would overshadow her. The child she would bear would be called the Son of God."
+  },
+  {
+   "t": "p",
+   "html": "Gabriel also shared the news that Mary's relative Elizabeth, who was thought to be barren, was in her sixth month of pregnancy, illustrating God's miraculous power."
+  },
+  {
+   "t": "p",
+   "html": "Mary responded with great faith and obedience, saying, &quot;Behold, I am the servant of the Lord; let it be to me according to your word.&quot; She accepted God's plan for her life with complete trust and humility."
+  },
+  {
+   "t": "p",
+   "html": "From this story, we can learn the importance of faith, obedience, and humility in responding to God's calling and how God's miraculous power can work in unexpected ways to fulfill His divine purposes."
+  },
+  {
+   "t": "p",
+   "html": "For further reading, the Bible verses from Luke 1:26-38 tell the story of Gabriel appearing to Mary."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What ornament represents Saint Gabriel?",
+    "options": [
+     "An angel",
+     "A shell",
+     "A crown"
+    ],
+    "answer": 0,
+    "why": "The lesson: \"The ornament for today should be an angel.\""
+   },
+   {
+    "type": "choice",
+    "question": "In which town did Gabriel appear to Mary?",
+    "options": [
+     "Nazareth",
+     "Bethlehem",
+     "Jerusalem"
+    ],
+    "answer": 0,
+    "why": "\"In the town of Nazareth in Galilee, the angel Gabriel was sent by God to a young woman named Mary.\""
+   },
+   {
+    "type": "choice",
+    "question": "What news did Gabriel share about Mary's relative Elizabeth?",
+    "options": [
+     "She was in her sixth month of pregnancy",
+     "She had moved to Egypt",
+     "She had become a prophetess in the Temple"
+    ],
+    "answer": 0,
+    "why": "Elizabeth, thought to be barren, \"was in her sixth month of pregnancy, illustrating God's miraculous power.\""
+   },
+   {
+    "type": "truefalse",
+    "question": "Gabriel said Mary's son would reign over the house of Jacob forever.",
+    "answer": true,
+    "why": "True. \"He will reign over the house of Jacob forever, and his kingdom will have no end.\""
+   }
+  ]
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "slug": "weeks-of-the-great-fast-2",
+ "title": "Weeks of the Great Fast",
+ "topic": "what-is-the-great-fast",
+ "date": "2025-03-31",
+ "image": "/content/images/2026/11/67409c4adcc1340001cb483e-1.png",
+ "about": "The Great Fast is a period beginning on the Monday after Cheesefare or Forgiveness Sunday, with Sundays commemorating events like the restoration of icons and honoring saints, Saturdays remembering the faithful departed and the Mother of God, and notable weekdays.",
+ "blocks": [
+  {
+   "t": "img",
+   "src": "/content/images/2024/11/Screenshot-2024-11-22-at-10.00.07-AM.png",
+   "alt": "",
+   "caption": "Calendar of the weeks Great Fast from <a href=\"https://mci.archpitt.org/liturgy/Great_Fast.html\">https://mci.archpitt.org/liturgy/Great_Fast.html</a>",
+   "width": 2000,
+   "height": 588
+  },
+  {
+   "t": "toggle",
+   "title": "Chapter: Weeks of the Great Fast",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "The Weeks of the Great Fast"
+    },
+    {
+     "t": "p",
+     "html": "The Great Fast begins on the Monday after Cheesefare or Forgiveness Sunday. For this reason, the &quot;weeks of the Fast&quot; are counted somewhat differently from other times of the year. The first Sunday of the Fast comes at the <i><em>end</em></i> of the first week of the Fast, and the same with the remaining weeks:"
+    },
+    {
+     "t": "p",
+     "html": "Each Sunday of the Great Fast has a particular commemoration:"
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "items": [
+      "First Sunday - the restoration of icons to the Church in the 9th century",
+      "Second Sunday - Saint Gregory Palamas, a noted 14th century theologian",
+      "Third Sunday - the veneration of the Holy Cross as we reach the midpoint of the Fast",
+      "Fourth Sunday - Saint John Climacus, a 7th century abbot of Mount Sinai, whose book &quot;The Ladder&quot; is a masterpiece of monastic spiritual writing",
+      "Fifth Sunday - Saint Mary of Egypt, a great penitent saint of the 4th century (read her Life <a href=\"https://mci.archpitt.org/readings/Life_of_Mary_of_Egypt.pdf\">here</a>)"
+     ]
+    },
+    {
+     "t": "p",
+     "html": "The Saturdays of the Great Fast also have commemorations associated with them:"
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "items": [
+      "First Saturday - the miracle of Saint Theodore, in which the faithful were saved from being forced to eat meat which had been sacrificed to idols",
+      "Second, Third and Fourth Saturdays - commemorations of the faithful departed",
+      "Fifth Saturday - commemorating the protection of faithful by the Mother of God, with the singing of the Akathist Hymn"
+     ]
+    },
+    {
+     "t": "p",
+     "html": "Finally, certain weekdays are of note:"
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "items": [
+      "The first day of the Fast, called <b><strong>Clean</strong></b> or <b><strong>Pure Monday</strong></b>, is a day of exceptionally strict fasting.",
+      "On Thursday in the Fifth Week, we sing the <b><strong>Great Canon </strong></b>of Saint Andrew of Crete - the Church's great hymn of repentance."
+     ]
+    },
+    {
+     "t": "p",
+     "html": "Source: <a href=\"https://mci.archpitt.org/liturgy/Great_Fast.html\">https://mci.archpitt.org/liturgy/Great_Fast.html</a>"
+    },
+    {
+     "t": "p",
+     "html": "Recommended Reading"
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "items": [
+      "The Great Forty Days Fast (Great Lent) - A Traditional Custom of the Byzantine Rite. Byzantine Leaflet Series, No. 13. (Pittsburgh: Byzantine Seminary Press, 1979).",
+      "Father Alexander Schmemann. Great Lent. (Crestwood, NY: St. Vladimir's Seminary Press, 1969.)",
+      "Father Basil Shereghy. The Liturgical Year of the Byzantine-Slavonic Rite. (Pittsburgh, PA: Byzantine Seminary Press, 1968.)",
+      "A Monk of the Eastern Church (Father Lev Gilet). The Year of Grace of the Lord. (Crestwood, NY: St. Vladimir's Seminary Press, 2001.)"
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "When does the Great Fast begin?",
+    "options": [
+     "The Monday after Cheesefare (Forgiveness) Sunday",
+     "Ash Wednesday",
+     "The first Sunday of the Fast"
+    ],
+    "answer": 0,
+    "why": "The lesson: \"The Great Fast begins on the Monday after Cheesefare or Forgiveness Sunday.\""
+   },
+   {
+    "type": "choice",
+    "question": "What does the First Sunday of the Great Fast commemorate?",
+    "options": [
+     "The restoration of icons to the Church",
+     "The veneration of the Holy Cross",
+     "Saint Mary of Egypt"
+    ],
+    "answer": 0,
+    "why": "The First Sunday celebrates the restoration of icons in the 9th century; the Cross is venerated on the Third Sunday."
+   },
+   {
+    "type": "choice",
+    "question": "Whose book \"The Ladder\" is remembered on the Fourth Sunday?",
+    "options": [
+     "Saint John Climacus",
+     "Saint Gregory Palamas",
+     "Saint Andrew of Crete"
+    ],
+    "answer": 0,
+    "why": "Saint John Climacus wrote \"The Ladder,\" a masterpiece of monastic spiritual writing."
+   },
+   {
+    "type": "truefalse",
+    "question": "Clean (Pure) Monday, the first day of the Fast, is a day of exceptionally strict fasting.",
+    "answer": true,
+    "why": "True. The lesson calls it \"a day of exceptionally strict fasting.\""
+   },
+   {
+    "type": "choice",
+    "question": "What is sung on the Fifth Saturday of the Great Fast?",
+    "options": [
+     "The Akathist Hymn to the Mother of God",
+     "The Great Canon of Saint Andrew of Crete",
+     "The Prayer of Saint Ephrem"
+    ],
+    "answer": 0,
+    "why": "The Fifth Saturday honors the Mother of God's protection with the Akathist Hymn; the Great Canon is sung on Thursday of the Fifth Week."
+   }
+  ]
+ }
+}

@@ -21,18 +21,40 @@
     if (dark && dark.addEventListener) dark.addEventListener("change", label);
   }
 
-  // what I have finished: a mark on each lesson done, and one line on the front page
+  // a video from another service: nothing of theirs is loaded until the tap
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-embed]"), function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var f = document.createElement("iframe"), src = a.getAttribute("href");
+      f.src = src + (/youtube-nocookie/.test(src) ? "?autoplay=1" : "");
+      f.title = a.getAttribute("data-title");
+      f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+      f.allowFullscreen = true;
+      a.parentNode.replaceChild(f, a);
+      f.focus();
+    });
+  });
+
+  // what I have finished: a mark on each lesson done, one line on the front page, and the list on My learning
   var mine = read().done || {};
+  var post = document.querySelector("[data-mark]");
+  if (post && mine[post.getAttribute("data-mark")]) post.hidden = false;
   var cards = document.querySelectorAll("[data-slug]");
   for (var i = 0; i < cards.length; i++) {
     var d = mine[cards[i].getAttribute("data-slug")], m = cards[i].querySelector(".done");
     if (d && m) m.hidden = false;
+    var score = d && cards[i].querySelector(".score-of");
+    if (score) {
+      cards[i].hidden = false; document.getElementById("nothing").hidden = true;
+      score.textContent = d.total ? d.right + " of " + d.total + " right" : "done";
+    }
   }
   var line = document.getElementById("mine"), n = Object.keys(mine).length;
   if (line && n) {
     var best = null;
     for (var k in mine) if (mine[k].total && (!best || mine[k].right / mine[k].total > best.right / best.total)) best = mine[k];
-    line.textContent = (n === 1 ? "1 lesson finished" : n + " lessons finished") + (best ? " · best " + best.right + " of " + best.total : "") + " · saved in this browser only";
+    line.textContent = (n === 1 ? "1 lesson finished" : n + " lessons finished") + (best ? " · best " + best.right + " of " + best.total : "") + (document.getElementById("learned") ? "" : " · saved in this browser only");
     line.hidden = false;
   }
 

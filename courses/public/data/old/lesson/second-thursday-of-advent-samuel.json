@@ -1,0 +1,93 @@
+{
+ "slug": "second-thursday-of-advent-samuel",
+ "title": "205 Second Thursday of Advent: Samuel",
+ "topic": "jesse-tree_week-2",
+ "date": "2023-11-21",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Second-Thursday-Samuel.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Second-Thursday-Isaac.jpg"
+  },
+  {
+   "t": "product",
+   "title": "1 Samuel 3:10 (NIV)",
+   "html": "The Lord came and stood there, calling as at the other times, 'Samuel! Samuel!' Then Samuel said, 'Speak, for your servant is listening"
+  },
+  {
+   "t": "p",
+   "html": "On the second Thursday of Advent, we remember Samuel.<br>The ornament for today should represent Samuel and the beginning of the kingdom (a lamp or a crown).<br>The story of Samuel is found in the books of 1 Samuel and 2 Samuel in the Old Testament. Samuel was a significant figure in Israel's history, serving as a prophet, priest, and judge."
+  },
+  {
+   "t": "p",
+   "html": "Samuel's story begins with his mother, Hannah, who was barren and prayed fervently to God for a child. In answer to her prayers, she gave birth to Samuel and dedicated him to the service of God. Samuel grew up under the guidance of the priest Eli in the tabernacle."
+  },
+  {
+   "t": "p",
+   "html": "As Samuel matured, he began to hear God's voice and received messages and prophecies from Him. He became known as a trustworthy prophet, delivering God's words to the people of Israel. Samuel played a crucial role in anointing Saul as the first king of Israel, as well as later anointing David as the future king."
+  },
+  {
+   "t": "p",
+   "html": "Throughout his life, Samuel demonstrated faithfulness to God and obedience to His commands. He served as a faithful leader and judge, guiding the people of Israel in matters of worship and governance. Samuel's leadership marked a transition from the period of the judges to the establishment of the monarchy in Israel."
+  },
+  {
+   "t": "p",
+   "html": "From the story of Samuel, we can learn several important lessons. Firstly, it teaches us about the power of prayer and faith. Hannah's persistent prayers for a child were answered by God, demonstrating His faithfulness and willingness to hear and respond to our prayers. It reminds us to have faith in God's timing and trust in His plans for our lives."
+  },
+  {
+   "t": "p",
+   "html": "Overall, the story of Samuel teaches us about the power of prayer, faith, listening to God's voice, obedience to His commands, and the qualities of good leadership. It encourages us to cultivate a deep relationship with God, seek His guidance, and live a life of faithfulness and obedience."
+  },
+  {
+   "t": "p",
+   "html": "for further reading, check out God Calling to Samuel in 1 Samuel 3 and<br>Samuel and Saul in 1 Samuel 10–12"
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "Who was Samuel's mother, who prayed for a child?",
+    "options": [
+     "Hannah",
+     "Ruth",
+     "Sarah"
+    ],
+    "answer": 0,
+    "why": "\"Samuel's story begins with his mother, Hannah, who was barren and prayed fervently to God for a child.\""
+   },
+   {
+    "type": "blank",
+    "question": "Samuel answered God: \"Speak, for your ____ is listening.\"",
+    "accept": [
+     "servant"
+    ],
+    "why": "1 Samuel 3:10."
+   },
+   {
+    "type": "choice",
+    "question": "Under which priest did Samuel grow up?",
+    "options": [
+     "Eli",
+     "Aaron",
+     "Zechariah"
+    ],
+    "answer": 0,
+    "why": "\"Samuel grew up under the guidance of the priest Eli in the tabernacle.\""
+   },
+   {
+    "type": "choice",
+    "question": "Whom did Samuel anoint as Israel's first king?",
+    "options": [
+     "Saul",
+     "David",
+     "Solomon"
+    ],
+    "answer": 0,
+    "why": "\"Samuel played a crucial role in anointing Saul as the first king of Israel, as well as later anointing David.\""
+   }
+  ]
+ }
+}

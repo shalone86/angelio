@@ -6,6 +6,9 @@
   "name": "courses-site",
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
+  // where the old site's pictures, sound and video still are: /content/… is sent on to it. Before this site takes
+  // the domain, that server needs another address (or the files moved here), or /content/ would point at itself.
+  "vars": { "OLD_SITE": "https://catholiccourses.org" },
   // html_handling none: a file is served at its own address (Cloudflare would otherwise send /lesson3d.html on to
   // /lesson3d, past the player's content policy); the pages themselves come from the Worker, not from files.
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" }

@@ -1,0 +1,38 @@
+{
+ "slug": "year-in-review",
+ "title": "Year in Review",
+ "topic": "",
+ "date": "2025-01-04",
+ "image": "/content/images/2026/11/677913bb3f786a0001f2bdad-1.png",
+ "about": "What did we achieve in 2024?",
+ "blocks": [
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Over <strong>6,200</strong> views. <strong>136%</strong> more than last year.",
+    "Our top page was the Aquinas Chatbot with <strong>825</strong> views.",
+    "We had views all over the world! The <strong>US was top with</strong> <strong>3,700</strong> <strong>visits</strong> and the <strong>Philippines was second with</strong> <strong>504</strong> <strong>visits</strong>. We even had visitors from Iraq and Iran.",
+    "We have <strong>35 free members</strong>, and <strong>3 paid members</strong>.",
+    "We collect a total of <strong>$14 a month</strong>."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Thank you so much for being a member and contributing in any way you can! Many people are learning more about the Catholic faith because of you."
+  },
+  {
+   "t": "p",
+   "html": "So please consider upgrading your membership or giving a one-time donation. It would truly help us continue to improve even more!"
+  },
+  {
+   "t": "p",
+   "html": "And may God bless you and your family!"
+  },
+  {
+   "t": "p",
+   "html": "<em>Sincerely,<br><strong>Shalone Cason</strong></em>"
+  }
+ ],
+ "quiz": null
+}

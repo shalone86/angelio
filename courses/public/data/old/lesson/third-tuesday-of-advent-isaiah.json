@@ -1,0 +1,89 @@
+{
+ "slug": "third-tuesday-of-advent-isaiah",
+ "title": "303 Third Tuesday of Advent: Isaiah",
+ "topic": "jesse-tree_week-3",
+ "date": "2023-11-22",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Third-Tuesday-Isaiah.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Third-Tuesday-Isaiah.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Isaiah 6:8",
+   "html": "“Then I heard the voice of the Lord saying, 'Whom shall I send? And who will go for us?' And I said, 'Here am I. Send me!’”"
+  },
+  {
+   "t": "p",
+   "html": "On the third Tuesday of Advent, we remember Isaiah.<br>The ornament for today should represent Isaiah and the Call to Holiness (fire tongs with hot coals).<br>The story of Isaiah and the burning coals is found in the book of Isaiah in the Old Testament. It is a vision that Isaiah had of God's holiness and his own unworthiness."
+  },
+  {
+   "t": "p",
+   "html": "In the vision, Isaiah saw the Lord sitting on a throne, high and lifted up, with angels surrounding Him. Isaiah was overwhelmed by the sight and cried out, &quot;Woe is me! For I am lost; for I am a man of unclean lips, and I dwell in the midst of a people of unclean lips; for my eyes have seen the King, the Lord of hosts!&quot;"
+  },
+  {
+   "t": "p",
+   "html": "One of the angels then took a burning coal from the altar with tongs and touched Isaiah's lips with it, saying, &quot;Behold, this has touched your lips; your guilt is taken away, and your sin atoned for.&quot;"
+  },
+  {
+   "t": "p",
+   "html": "The burning coal symbolized God's purifying power and forgiveness. It cleansed Isaiah of his sin and made him worthy to serve as a prophet for God."
+  },
+  {
+   "t": "p",
+   "html": "Overall, the story of Isaiah and the burning coals teaches us about the holiness of God, our own unworthiness, the significance of repentance and forgiveness, the power of God's purifying love, and the importance of answering God's call to serve Him. It encourages us to seek forgiveness when we fall short, recognize our need for God's cleansing power, and be willing to serve Him with humility and obedience."
+  },
+  {
+   "t": "p",
+   "html": "For further reading, check out: Isaiah’s Vision in Isaiah 6, Isaiah’s Message in Isaiah 1-2, and A Savior Will Come in Isaiah 9; 11."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What ornament represents Isaiah and the call to holiness?",
+    "options": [
+     "Fire tongs with hot coals",
+     "A raven",
+     "A crown"
+    ],
+    "answer": 0,
+    "why": "The ornament should represent Isaiah \"(fire tongs with hot coals).\""
+   },
+   {
+    "type": "choice",
+    "question": "What did the angel touch to Isaiah's lips?",
+    "options": [
+     "A burning coal from the altar",
+     "Holy water",
+     "Olive oil"
+    ],
+    "answer": 0,
+    "why": "\"One of the angels then took a burning coal from the altar with tongs and touched Isaiah's lips with it.\""
+   },
+   {
+    "type": "blank",
+    "question": "Isaiah answered God's call: \"Here am I. ____ me!\"",
+    "accept": [
+     "Send"
+    ],
+    "why": "Isaiah 6:8."
+   },
+   {
+    "type": "choice",
+    "question": "What did the burning coal symbolize?",
+    "options": [
+     "God's purifying power and forgiveness",
+     "God's anger against Israel",
+     "The fire of the Exodus"
+    ],
+    "answer": 0,
+    "why": "\"The burning coal symbolized God's purifying power and forgiveness.\""
+   }
+  ]
+ }
+}

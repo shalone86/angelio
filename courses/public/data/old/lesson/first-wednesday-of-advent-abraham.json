@@ -1,0 +1,99 @@
+{
+ "slug": "first-wednesday-of-advent-abraham",
+ "title": "104 First Wednesday of Advent: Abraham",
+ "topic": "jesse-tree_week-1",
+ "date": "2023-11-20",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-First-Wednesday.mp4",
+   "poster": "/content/media/2023/11/Jesse-Tree-First-Wednesday_thumb.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Genesis 17:1-8(NIV)",
+   "html": "&quot;I will confirm my covenant between me and you and will greatly increase your numbers. I will establish my covenant as an everlasting covenant between me and you and your descendants after you for the generations to come, to be your God and the God of your descendants after you. The whole land of Canaan, where you are now an alien, I will give as an everlasting possession to you and your descendants after you; and I will be their God&quot;"
+  },
+  {
+   "t": "p",
+   "html": "On the first Wednesday of Advent, we remember Abraham and the Covenant<br>The ornament for today should represent the promised land (a sky with stars)."
+  },
+  {
+   "t": "p",
+   "html": "The story of Abraham and the covenant is found in the book of Genesis, specifically in Genesis 12–22. According to the story, God called Abraham (originally named Abram) out of his homeland and promised to make him into a great nation. God also promised to bless Abraham and his descendants and to give them a land to call their own."
+  },
+  {
+   "t": "p",
+   "html": "Abraham believed God's promises and followed His instructions, even when they seemed impossible. God tested Abraham's faith by asking him to sacrifice his son Isaac, but ultimately provided a substitute sacrifice and reaffirmed His covenant with Abraham."
+  },
+  {
+   "t": "p",
+   "html": "From this story, we can learn several lessons. Firstly, it teaches us about the importance of faith. Abraham's faith in God's promises was credited to him as righteousness. It reminds us to trust in God's word and promises, even when they seem impossible or unlikely."
+  },
+  {
+   "t": "p",
+   "html": "Secondly, the story highlights the faithfulness of God. Despite Abraham's mistakes and shortcomings, God remained committed to His promises and provided for him. It serves as a reminder that God's love and grace are not dependent on our performance or merit."
+  },
+  {
+   "t": "p",
+   "html": "Additionally, the story emphasizes the significance of obedience. Abraham's faith was demonstrated through his obedience to God's instructions. It reminds us that faith and obedience go hand in hand and that our actions should reflect our belief in God's word."
+  },
+  {
+   "t": "p",
+   "html": "Furthermore, the story of Abraham and the covenant points forward to Jesus Christ as the ultimate fulfillment of God's promises. Through Jesus, all nations are blessed, and we have access to the inheritance promised to Abraham."
+  },
+  {
+   "t": "p",
+   "html": "Overall, the story of Abraham and the covenant teaches us about faith, God's faithfulness, obedience, and the hope found in Jesus Christ. It encourages us to trust in God's promises and live a life of faith and obedience."
+  },
+  {
+   "t": "p",
+   "html": "For further reading, check out The Call of Abraham in Genesis 12 and<br>God’s Covenant with Abraham in Genesis 15."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What was Abraham's name before God changed it?",
+    "options": [
+     "Abram",
+     "Isaac",
+     "Lot"
+    ],
+    "answer": 0,
+    "why": "\"God called Abraham (originally named Abram) out of his homeland.\""
+   },
+   {
+    "type": "choice",
+    "question": "Which land did God promise to Abraham's descendants?",
+    "options": [
+     "Canaan",
+     "Egypt",
+     "Babylon"
+    ],
+    "answer": 0,
+    "why": "Genesis 17:8: \"The whole land of Canaan... I will give as an everlasting possession to you and your descendants.\""
+   },
+   {
+    "type": "choice",
+    "question": "What ornament represents God's promise to Abraham?",
+    "options": [
+     "A sky full of stars",
+     "A ram",
+     "An apple"
+    ],
+    "answer": 0,
+    "why": "\"The ornament for today should represent the promised land (a sky with stars).\""
+   },
+   {
+    "type": "truefalse",
+    "question": "Abraham's faith in God's promises was credited to him as righteousness.",
+    "answer": true,
+    "why": "True. \"Abraham's faith in God's promises was credited to him as righteousness.\""
+   }
+  ]
+ }
+}

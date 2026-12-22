@@ -1,0 +1,32 @@
+{
+ "slug": "applying-course-concepts-2",
+ "title": "Applying Course Concepts",
+ "topic": "what-are-litanies",
+ "date": "2023-03-17",
+ "image": "/content/images/2026/11/6414e3848fb592003d589ac6-1.png",
+ "about": "",
+ "blocks": [
+  {
+   "t": "audio",
+   "src": "/content/media/2023/03/litanies-in-practice-1.mp3",
+   "title": "Litanies in practice",
+   "seconds": 47
+  },
+  {
+   "t": "p",
+   "html": "Here are a few ways you can use this information practically in daily life:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Incorporate the litany form of prayer in your personal devotions to implore God's aid or to appease His just wrath. You can use Psalm 135 as a model and add your own petitions to the litany.",
+    "Attend liturgical services where the litany is used and actively participate in the responsive petition with the congregation.",
+    "Learn more about the history and origins of the litany and its different variations across various Christian traditions.",
+    "If you are a musician, consider incorporating the litany form in your compositions or arrangements.",
+    "Use the repetition of &quot;Kyrie Eleison&quot; or other petitions in your private prayers as a form of meditation or contemplative practice."
+   ]
+  }
+ ],
+ "quiz": null
+}

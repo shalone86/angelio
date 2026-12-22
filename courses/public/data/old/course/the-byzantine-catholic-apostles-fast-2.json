@@ -1,0 +1,110 @@
+{
+ "slug": "the-byzantine-catholic-apostles-fast-2",
+ "title": "The Byzantine Catholic Apostles’ Fast",
+ "topic": "byzantine-catholic-fasting",
+ "date": "2025-03-31",
+ "image": "/content/images/2026/11/67476f3e3f11010001265c86-1.png",
+ "about": "The Apostles' Fast is a significant period in the Byzantine liturgical calendar, serving as a transition from the joy of Pascha to a time of reflection and simpler living.",
+ "blocks": [
+  {
+   "t": "toggle",
+   "title": "Chapter: The Apostles' Fast",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "The pascal season of feasting is followed with a period of simpler eating called the fast of the holy apostles. It lasts from the Monday after All Saints until June 28. During the fast, strict abstinence (no meat, fish, animal products, wine or oil) is prescribed for Mondays, Wednesdays, and Fridays. Lesser abstinence, which allows for wine and oil, is prescribed for Tuesdays and Thursdays."
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>June </strong></b>is the tenth month of the <a href=\"https://mci.archpitt.org/liturgy/Liturgical_year.html\">liturgical year</a> in the Byzantine Rite. The liturgical year begins in September, and follows the services of Christmas and Theophany, which leads into the new year. Then comes the Great Fast and the Paschal season, which ends on the Sunday after Pentecost, the Sunday of All Saints."
+    },
+    {
+     "t": "p",
+     "html": "The Sunday of All Saints (which can fall between May 17 and June 20) marks the transition back to &quot;ordinary time&quot;, or the <b><strong>time after Pentecost</strong></b>."
+    },
+    {
+     "t": "p",
+     "html": "The feasting of the Paschal season is followed with a period of <a href=\"https://mci.archpitt.org/liturgy/Fasting.html\">simpler eating</a>, known as the &quot;fast of the holy apostles&quot;, or the <b><strong>Apostles' Fast </strong></b>or the <b><strong>Fast of Saints Peter and Paul. </strong></b>This penitential season lasts from the Monday after All Saints until June 28, the eve of the feast of Saints Peter and Paul. During this fast, the Typikon, the guidebook for the liturgy, prescribes strict abstinence (no meat, fish, animal products, wine or oil) on Mondays, Wednesdays, and Fridays, and lesser abstinence (which allows wine and oil) on Tuesdays and Thursdays."
+    },
+    {
+     "t": "p",
+     "html": "Certain days during the fast are Days of Alleluia: when penitential hymns are sung in place of the usual ones, and the Divine Liturgy is <b><strong>not</strong></b> celebrated (unless it is a Saturday or Sunday). These days are:"
+    },
+    {
+     "t": "p",
+     "html": "May 19, 22, 27, 28, 29, 30, 31 and<br>June 1, 3, 5, 6, 7, 10, 15, 16, 20, 22"
+    },
+    {
+     "t": "p",
+     "html": "The Apostles' Fast is a penitential season in the Byzantine Catholic Metropolitan Church in the United States, but strict or lesser abstinence is voluntary. Still, all Byzantine Catholics should spend at least some of this time in fast, simple living and eating, and regular devotion to prayer and works of charity."
+    },
+    {
+     "t": "p",
+     "html": "So, what is the Apostles' Fast? It is a penitential season which follows the feasting of the pascal season. It lasts from the Monday after All Saints until June 28. During the fast it is optional for the faithful to practice strict abstinence on Mondays, Wednesdays, and Fridays and lesser abstinence on Tuesdays and Thursdays. Voluntarily practicing full or partial abstinence can bring us closer to God during this time, so trying it could be beneficial for you. Talk to a deacon or priest at your parish if you have further questions or concerns."
+    },
+    {
+     "t": "p",
+     "html": "And that was the Apostles' Fast in a nutshell. Until next time, may God grant you many blessed years."
+    },
+    {
+     "t": "p",
+     "html": "source: <a href=\"https://mci.archpitt.org/liturgy/June.html\">https://mci.archpitt.org/liturgy/June.html</a>"
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "When does the Apostles' Fast end?",
+    "options": [
+     "June 28, the eve of the feast of Saints Peter and Paul",
+     "On the Sunday of All Saints",
+     "On August 14"
+    ],
+    "answer": 0,
+    "why": "It lasts from the Monday after All Saints until June 28, the eve of Saints Peter and Paul."
+   },
+   {
+    "type": "choice",
+    "question": "What does strict abstinence mean during the Apostles' Fast?",
+    "options": [
+     "No meat, fish, animal products, wine or oil",
+     "No meat, but fish and dairy are allowed",
+     "No food at all until evening"
+    ],
+    "answer": 0,
+    "why": "The Typikon prescribes strict abstinence (no meat, fish, animal products, wine or oil) on Mondays, Wednesdays and Fridays."
+   },
+   {
+    "type": "choice",
+    "question": "What does lesser abstinence allow on Tuesdays and Thursdays?",
+    "options": [
+     "Wine and oil",
+     "Meat and fish",
+     "Dairy and eggs"
+    ],
+    "answer": 0,
+    "why": "Lesser abstinence \"allows wine and oil.\""
+   },
+   {
+    "type": "choice",
+    "question": "Which Sunday comes right before the Apostles' Fast begins?",
+    "options": [
+     "The Sunday of All Saints",
+     "Pentecost Sunday",
+     "Thomas Sunday"
+    ],
+    "answer": 0,
+    "why": "The fast begins on the Monday after the Sunday of All Saints, the Sunday after Pentecost."
+   },
+   {
+    "type": "truefalse",
+    "question": "For Byzantine Catholics in the United States, the abstinence of the Apostles' Fast is voluntary.",
+    "answer": true,
+    "why": "True. The lesson: \"strict or lesser abstinence is voluntary,\" though all should spend some of this time in fasting, prayer and charity."
+   }
+  ]
+ }
+}

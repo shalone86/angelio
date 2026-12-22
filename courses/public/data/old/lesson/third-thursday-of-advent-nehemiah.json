@@ -1,0 +1,95 @@
+{
+ "slug": "third-thursday-of-advent-nehemiah",
+ "title": "305 Third Thursday of Advent: Nehemiah",
+ "topic": "jesse-tree_week-3",
+ "date": "2023-11-22",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Third-Thursday-Nehemiah.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Third-Thursday-Nehemiah.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Nehemiah 2:20",
+   "html": "“I answered them by saying, 'The God of heaven will give us success. We his servants will start rebuilding, but as for you, you have no share in Jerusalem or any claim or historic right to it.’”"
+  },
+  {
+   "t": "p",
+   "html": "On the third Thursday of Advent, we remember Nehemiah.<br>The ornament for today should represent Nehemiah; Reform and Renewal (a wall, church, or tower).<br>The story of Nehemiah is found in the book of Nehemiah in the Old Testament. It is a story of leadership, perseverance, and the restoration of Jerusalem."
+  },
+  {
+   "t": "p",
+   "html": "Nehemiah was a Jewish cupbearer to King Artaxerxes of Persia. One day, Nehemiah received news that the walls of Jerusalem were in ruins and the people were in great distress. This news deeply troubled Nehemiah, and he sought God's guidance and favor to help rebuild the city."
+  },
+  {
+   "t": "p",
+   "html": "With the king's permission, Nehemiah traveled to Jerusalem and assessed the situation firsthand. He rallied the people together and organized them into work teams to rebuild the walls. Despite facing opposition from neighboring enemies who opposed the restoration, Nehemiah and the people persevered with determination."
+  },
+  {
+   "t": "p",
+   "html": "Nehemiah demonstrated strong leadership skills by addressing conflicts, inspiring unity, and leading by example. He motivated the people to work diligently, even in the face of adversity. Under Nehemiah's guidance, the walls of Jerusalem were successfully rebuilt in just 52 days."
+  },
+  {
+   "t": "p",
+   "html": "In addition to rebuilding the physical walls, Nehemiah also focused on restoring the spiritual and moral integrity of the people. He led reforms to address social injustices, encouraged the study of God's law, and called the people to repentance and obedience."
+  },
+  {
+   "t": "p",
+   "html": "Overall, the story of Nehemiah serves as an inspiration for leadership, perseverance, seeking God's guidance, fostering unity, addressing social injustices, and living with integrity. It encourages us to be agents of positive change in our own spheres of influence."
+  },
+  {
+   "t": "p",
+   "html": "For further reading, check out the book of Nehemiah."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What was Nehemiah's job for King Artaxerxes of Persia?",
+    "options": [
+     "Cupbearer",
+     "Royal scribe",
+     "Army general"
+    ],
+    "answer": 0,
+    "why": "\"Nehemiah was a Jewish cupbearer to King Artaxerxes of Persia.\""
+   },
+   {
+    "type": "choice",
+    "question": "What did Nehemiah lead the people to rebuild?",
+    "options": [
+     "The walls of Jerusalem",
+     "Noah's ark",
+     "The tower of Babel"
+    ],
+    "answer": 0,
+    "why": "He heard \"that the walls of Jerusalem were in ruins\" and organized work teams to rebuild them."
+   },
+   {
+    "type": "blank",
+    "question": "Under Nehemiah, the walls of Jerusalem were rebuilt in just ____ days.",
+    "accept": [
+     "52",
+     "fifty-two",
+     "fifty two"
+    ],
+    "why": "The lesson: \"the walls of Jerusalem were successfully rebuilt in just 52 days.\""
+   },
+   {
+    "type": "choice",
+    "question": "What ornament can represent Nehemiah?",
+    "options": [
+     "A wall, church or tower",
+     "A lily",
+     "A raven"
+    ],
+    "answer": 0,
+    "why": "The ornament should represent \"Nehemiah; Reform and Renewal (a wall, church, or tower).\""
+   }
+  ]
+ }
+}

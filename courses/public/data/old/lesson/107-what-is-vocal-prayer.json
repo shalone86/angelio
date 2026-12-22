@@ -1,0 +1,88 @@
+{
+ "slug": "107-what-is-vocal-prayer",
+ "title": "What is Vocal Prayer?",
+ "topic": "what-is-prayer",
+ "date": "2024-05-17",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2024/05/Vocal-Prayer.mp4",
+   "poster": "/content/media/2024/05/Vocal-Prayer_thumb.jpg"
+  },
+  {
+   "t": "toggle",
+   "title": "Chapter: The Power of Vocal Prayer",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "Prayer is a special way to talk to God, and there are different ways to do it. One way is through vocal prayer, where we speak out loud or think the words while praying. This type of prayer helps us to focus and makes our prayers stronger. Today, we'll learn about the benefits of vocal prayer, see some examples, and get tips on how to make it a part of our daily routine."
+    },
+    {
+     "t": "p",
+     "html": "When we pray out loud or in our minds, it's called vocal prayer. It can be done alone (private prayer) or with others (public prayer). Vocal prayer helps us concentrate on our prayers and makes them more powerful. Examples of vocal prayers include the prayers of the Israelites in captivity, the Lord's Prayer, and the prayer of Christ after raising Lazarus. Singing hymns or songs during prayer is also a good idea. Praying together in groups has always been common in the Church."
+    },
+    {
+     "t": "p",
+     "html": "Prayer involves both our body and soul, and using both to worship God pleases Him. When we pray with our whole being, it strengthens our connection with God. That's why vocal prayer is important and should be a part of our daily routine, done multiple times a day."
+    },
+    {
+     "t": "p",
+     "html": "The Bible mentions vocal prayer in many places. For instance, there's a prayer in Deuteronomy about giving thanks for the harvest's first fruits. The Our Father prayer in the Gospels and prayers from the book of Psalms during Mass are also examples. In the early Church, prayers like Litanies, Collects, and Eucharistic prayers were common. People often used well-known prayers like the Our Father, Hail Mary, and Apostles' Creed instead of making up their own."
+    },
+    {
+     "t": "p",
+     "html": "In summary, vocal prayer is a powerful way to communicate with God by speaking out loud or thinking the words while praying. It helps us focus and strengthens our prayers. Remember to pray daily, multiple times a day, and use familiar prayers like the Our Father, Hail Mary, and Apostles' Creed. May God bless and guide you in your prayer life."
+    },
+    {
+     "t": "p",
+     "html": "If you have more questions, feel free to ask your parish priest or a trusted spiritual advisor. Thank you for learning with us, and may God bless you always."
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Source",
+   "id": "source"
+  },
+  {
+   "t": "bookmark",
+   "url": "https://www.catholic.com/encyclopedia/prayer",
+   "title": "Prayer: Asking Proper Gifts or Graces from God | Catholic Answers",
+   "about": "Prayer is the act of asking proper gifts or graces from God. This may include praise and thanksgiving, but petition is the principal act of prayer.",
+   "by": "Catholic Answers"
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "truefalse",
+    "question": "Vocal prayer means speaking the words out loud or thinking them while praying.",
+    "answer": true,
+    "why": "True. The lesson: \"vocal prayer, where we speak out loud or think the words while praying.\""
+   },
+   {
+    "type": "blank",
+    "question": "Vocal prayer helps us to ____ on our prayers and makes them stronger.",
+    "accept": [
+     "focus",
+     "concentrate"
+    ],
+    "why": "The lesson: \"This type of prayer helps us to focus and makes our prayers stronger.\""
+   },
+   {
+    "type": "choice",
+    "question": "What does the lesson suggest adding to prayer?",
+    "options": [
+     "Singing hymns or songs",
+     "Reading poems",
+     "Telling stories"
+    ],
+    "answer": 0,
+    "why": "The lesson: \"Singing hymns or songs during prayer is also a good idea.\""
+   }
+  ]
+ }
+}

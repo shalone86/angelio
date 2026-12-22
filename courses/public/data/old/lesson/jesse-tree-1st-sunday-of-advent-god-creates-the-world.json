@@ -1,0 +1,88 @@
+{
+ "slug": "jesse-tree-1st-sunday-of-advent-god-creates-the-world",
+ "title": "101 First Sunday of Advent: God Creates the World",
+ "topic": "jesse-tree_week-1",
+ "date": "2023-11-20",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/jesse-tree-first-sunday-new.mp4",
+   "poster": "/content/media/2023/11/jesse-tree-first-sunday-new_thumb.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Genesis 1:1 (NIV)",
+   "html": "&quot;In the beginning God created the heavens and the earth.&quot;"
+  },
+  {
+   "t": "p",
+   "html": "On the first Sunday in Advent, we remember God's creation of the world. The ornament for today is a globe or a world."
+  },
+  {
+   "t": "p",
+   "html": "The story of God's creation of the earth is described in the book of Genesis, specifically in Genesis 1 and 2. According to the biblical account, God created the earth and everything in it in six days. He spoke the universe into existence, forming light, the sky, land, seas, vegetation, celestial bodies, animals, and finally, humanity."
+  },
+  {
+   "t": "p",
+   "html": "From this story, we can learn several important lessons. Firstly, it teaches us about the power and sovereignty of God. He is the ultimate creator and sustainer of all things. Secondly, it highlights the order and purpose of God's creation. Each aspect of creation was carefully designed and serves a specific role."
+  },
+  {
+   "t": "p",
+   "html": "The story also emphasizes the value and dignity of human beings. We are created in God's image and given the responsibility to care for and steward the earth. It reminds us of our connection to the natural world and our role as caretakers."
+  },
+  {
+   "t": "p",
+   "html": "Furthermore, the story of creation teaches us about the goodness of God's creation. Everything that God made was declared good, reflecting His perfect nature. It reminds us to appreciate and cherish the beauty and diversity of the world around us."
+  },
+  {
+   "t": "p",
+   "html": "Overall, the story of God's creation invites us to marvel at His power, recognize our place in His creation, and embrace our responsibility to care for it. It also encourages us to acknowledge and appreciate the goodness and beauty of the world as a reflection of God's character."
+  },
+  {
+   "t": "p",
+   "html": "For further reading, check out Genesis chapters 1 and 2."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "blank",
+    "question": "\"In the beginning God created the heavens and the ____.\"",
+    "accept": [
+     "earth"
+    ],
+    "why": "Genesis 1:1."
+   },
+   {
+    "type": "choice",
+    "question": "In how many days does Genesis say God created the world?",
+    "options": [
+     "Six",
+     "Seven",
+     "Forty"
+    ],
+    "answer": 0,
+    "why": "\"God created the earth and everything in it in six days.\" (He rested on the seventh.)"
+   },
+   {
+    "type": "choice",
+    "question": "What ornament represents creation?",
+    "options": [
+     "A globe or a world",
+     "An apple",
+     "An ark"
+    ],
+    "answer": 0,
+    "why": "\"The ornament for today is a globe or a world.\""
+   },
+   {
+    "type": "truefalse",
+    "question": "Human beings are created in God's image and given the responsibility to care for the earth.",
+    "answer": true,
+    "why": "True. \"We are created in God's image and given the responsibility to care for and steward the earth.\""
+   }
+  ]
+ }
+}

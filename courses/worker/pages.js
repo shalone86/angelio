@@ -1,16 +1,16 @@
 // The site's pages, made from its content (public/data/site.json + lessons.json). Plain functions that give HTML, so
-// they are tested without a server. Addresses are the old Ghost site's (/lesson/<name>/, /course/<name>/), so links
-// to it keep working when the domain moves here. No page has a script or style written inside it, and none asks another site for
+// they are tested without a server. Addresses are the old Ghost site's (/lesson/<name>/, /topic/<course>/), so links
+// to it keep working when the domain moves here. The old site's own content is written out by old.js. No page has a script or style written inside it, and none asks another site for
 // anything (worker/index.js sends a content policy that holds them to it).
-const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+export const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 /** Printed quotation marks and apostrophes, for text shown on a page. */
 export const curly = (t) => String(t ?? "").replace(/"([^"]*)"/g, "“$1”").replace(/'/g, "’");
 const text = (t) => esc(curly(t));
 export const minutes = (s) => `${Math.max(1, Math.round(s / 60))} min`;
-const asks = (n) => (n === 1 ? "1 question" : `${n} questions`);
-const cross = `<span class="cross" aria-hidden="true"></span>`;
+export const asks = (n) => (n === 1 ? "1 question" : `${n} questions`);
+export const cross = `<span class="cross" aria-hidden="true"></span>`;
 
-function page(site, { title, about, path, body, lesson = "" }) {
+export function page(site, { title, about, path, body, lesson = "" }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -27,9 +27,11 @@ function page(site, { title, about, path, body, lesson = "" }) {
 <div class="site">
   <header class="top">
     <a class="brand" href="/">${cross}${esc(site.name)}</a>
+    <nav><a href="/courses/">Courses</a><a href="/my-learning/">My learning</a></nav>
     <button class="theme" type="button" id="theme" hidden></button>
   </header>
 ${body}
+  <footer class="foot"><a href="/about/">About</a><a href="/files/">Files</a><a href="/donate/">Donate</a><a href="/copyright/">Copyright</a></footer>
 </div>
 <script src="/js/site.js" defer></script>
 </body>
@@ -42,7 +44,7 @@ function card(l, tag = "h3") {
   return `<a class="card" href="/lesson/${esc(l.slug)}/" data-slug="${esc(l.slug)}"><span class="shot"><img src="/thumbs/${esc(l.slug)}.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></span><${tag} class="name">${text(l.title)}</${tag}><p class="meta">${minutes(l.seconds)} · ${asks(l.questions.length)}<span class="done" hidden> · done</span></p></a>`;
 }
 
-export function home(site, lessons) {
+export function home(site, lessons, every = "") {
   const courses = site.courses.map((c) => ({ ...c, lessons: lessons.filter((l) => l.courseSlug === c.slug) })).filter((c) => c.lessons.length);
   const body = `  <main>
     <div class="lead">
@@ -51,11 +53,15 @@ export function home(site, lessons) {
     </div>
     <p class="mine" id="mine" hidden></p>
 ${courses.map((c) => `    <section aria-labelledby="c-${esc(c.slug)}">
-      <h2 id="c-${esc(c.slug)}"><a href="/course/${esc(c.slug)}/">${text(c.title)}</a></h2>
+      <h2 id="c-${esc(c.slug)}"><a href="/topic/${esc(c.slug)}/">${text(c.title)}</a></h2>
       <div class="cards">
         ${c.lessons.map((l) => card(l)).join("\n        ")}
       </div>
-    </section>`).join("\n")}
+    </section>`).join("\n")}${every && `
+    <section aria-labelledby="h-all">
+      <h2 id="h-all"><a href="/courses/">All courses</a></h2>
+      ${every}
+    </section>`}
   </main>`;
   return page(site, { title: site.title, about: site.lead, path: "/", body });
 }
@@ -63,7 +69,7 @@ ${courses.map((c) => `    <section aria-labelledby="c-${esc(c.slug)}">
 export function coursePage(site, lessons, c) {
   const mine = lessons.filter((l) => l.courseSlug === c.slug), n = mine.length;
   const body = `  <main>
-    <p class="crumbs"><a href="/">Courses</a></p>
+    <p class="crumbs"><a href="/courses/">Courses</a></p>
     <div class="title">
       <p class="rubric">${cross}Course</p>
       <h1>${text(c.title)}</h1>
@@ -73,13 +79,13 @@ export function coursePage(site, lessons, c) {
       ${mine.map((l) => card(l, "h2")).join("\n      ")}
     </div>
   </main>`;
-  return page(site, { title: `${curly(c.title)} · ${site.name}`, about: `${curly(c.title)}: ${mine.map((l) => curly(l.title)).join(", ")}.`, path: `/course/${c.slug}/`, body });
+  return page(site, { title: `${curly(c.title)} · ${site.name}`, about: `${curly(c.title)}: ${mine.map((l) => curly(l.title)).join(", ")}.`, path: `/topic/${c.slug}/`, body });
 }
 
 export function lessonPage(site, lessons, l) {
   const mates = lessons.filter((x) => x.courseSlug === l.courseSlug), next = mates[(mates.indexOf(l) + 1) % mates.length];
   const body = `  <main>
-    <p class="crumbs"><a href="/">Courses</a> › <a href="/course/${esc(l.courseSlug)}/">${text(l.course)}</a></p>
+    <p class="crumbs"><a href="/courses/">Courses</a> › <a href="/topic/${esc(l.courseSlug)}/">${text(l.course)}</a></p>
     <div class="title">
       <p class="rubric">${cross}${text(l.course)}</p>
       <h1>${text(l.title)}</h1>

@@ -1,0 +1,36 @@
+{
+ "slug": "applying-course-concepts",
+ "title": "Applying Course Concepts",
+ "topic": "an-explanation-of-the-our-father-prayer",
+ "date": "2023-03-17",
+ "image": "/content/images/2026/11/6414e0728fb592003d589a92-1.png",
+ "about": "",
+ "blocks": [
+  {
+   "t": "audio",
+   "src": "/content/media/2023/03/our-father-review-1.mp3",
+   "title": "Our father review",
+   "seconds": 115
+  },
+  {
+   "t": "p",
+   "html": "Based on this course, there are several ways one can explore different ways to pray the Our Father, from traditional recitation to more contemplative practices. Here are some suggestions:"
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Traditional recitation: As mentioned in the text, the Our Father is a prominent prayer in the liturgy of the Church, and it is recited by the congregation during Mass. One can practice traditional recitation by simply reciting the prayer aloud or silently, either alone or with others.",
+    "Meditative recitation: The Our Father can also be prayed in a more meditative way, by focusing on each phrase and reflecting on its meaning. For example, one can take each line of the prayer and spend some time contemplating its significance before moving on to the next.",
+    "Lectio Divina: This is a contemplative practice that involves reading a sacred text (such as the Our Father) slowly and reflectively, with an open heart and mind. The reader then meditates on the text, allowing it to speak to them in a personal way, before responding with prayer or action.",
+    "Centering Prayer: This is a contemplative practice that involves sitting quietly in prayer and focusing on a word or phrase (such as &quot;Our Father&quot;) as a way of centering oneself in God's presence. The prayer can be repeated silently or aloud, as a way of quieting the mind and opening oneself to God's love.",
+    "Rosary: As mentioned in the text, the Pater Noster was used to count repetitions of the Our Father in reciting the rosary. The rosary is a traditional Catholic devotion that involves meditating on the mysteries of Christ's life while praying the Hail Mary and other prayers, including the Our Father."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Overall, there are many ways to pray the Our Father, from traditional recitation to more contemplative practices. It is up to each individual to explore these different approaches and find what works best for them in their own spiritual journey."
+  }
+ ],
+ "quiz": null
+}

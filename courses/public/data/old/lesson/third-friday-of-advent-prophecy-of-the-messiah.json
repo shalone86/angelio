@@ -1,0 +1,84 @@
+{
+ "slug": "third-friday-of-advent-prophecy-of-the-messiah",
+ "title": "306 Third Friday of Advent: Prophecy of the Messiah",
+ "topic": "jesse-tree_week-3",
+ "date": "2023-11-22",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Third-Friday-Prophecy-of-the-Messiah.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Third-Friday-Prophecy-of-the-Messiah.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Isaiah 9:6-7",
+   "html": "“For to us a child is born, to us a son is given, and the government will be on his shoulders. And he will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace. Of the greatness of his government and peace there will be no end.”"
+  },
+  {
+   "t": "p",
+   "html": "On the third Friday of Advent, we remember Isaiah's prophecy of the Savior's coming. The ornament for today should represent Isaiah's prophecy, such as a sun or the dawn. Isaiah 9:2-7 is a well-known passage in the book of Isaiah that prophesies the coming of the Messiah and the establishment of His kingdom. It is a message of hope and salvation for the people of Israel."
+  },
+  {
+   "t": "p",
+   "html": "The passage begins with the words, &quot;The people who walked in darkness have seen a great light; those who dwelt in a land of deep darkness, on them has light shone.&quot; This signifies the hope and deliverance that will come to those who are living in spiritual darkness and despair. Isaiah goes on to describe the joyous occasion of the Messiah's arrival, comparing it to the joy of harvest or the spoils of war. The people's burdens will be lifted, and their oppressors will be defeated. The Messiah will bring freedom, peace, and justice to the land."
+  },
+  {
+   "t": "p",
+   "html": "The prophecy continues by describing the child who will be born, saying, &quot;For to us a child is born, to us a son is given; and the government shall be upon his shoulder, and his name shall be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.&quot; This child is none other than the promised Messiah, who will be invested with authority and bring divine wisdom, power, and peace to the world."
+  },
+  {
+   "t": "p",
+   "html": "Isaiah further explains that the Messiah's kingdom will know no end. He will establish and uphold it with justice and righteousness forever. The zeal of the Lord Almighty will accomplish this."
+  },
+  {
+   "t": "p",
+   "html": "The passage in Isaiah 9:2-7 is a message of hope and anticipation for the people of Israel. It proclaims the coming of the Messiah, who will bring light into their darkness, freedom from oppression, and establish an eternal kingdom characterized by justice and peace. The birth of Jesus Christ is the fulfillment of Isaiah's words, as Jesus is the long-awaited Messiah who brought salvation to humanity through His life, death, and resurrection."
+  },
+  {
+   "t": "p",
+   "html": "Overall, Isaiah 9:2-7 is a powerful reminder of God's faithfulness and His plan to bring hope, salvation, and eternal peace through the promised Messiah. Check out Isaiah 9:2-7 for further reading."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What ornament can represent Isaiah's prophecy of the Messiah?",
+    "options": [
+     "A sun or the dawn",
+     "A shell",
+     "A harp"
+    ],
+    "answer": 0,
+    "why": "The lesson: \"The ornament for today should represent Isaiah's prophecy, such as a sun or the dawn.\""
+   },
+   {
+    "type": "blank",
+    "question": "\"The people who walked in darkness have seen a great ____.\"",
+    "accept": [
+     "light"
+    ],
+    "why": "Isaiah 9:2, the opening of the prophecy."
+   },
+   {
+    "type": "choice",
+    "question": "Which of these is one of the Messiah's names in Isaiah 9:6?",
+    "options": [
+     "Prince of Peace",
+     "Son of Thunder",
+     "Good Shepherd"
+    ],
+    "answer": 0,
+    "why": "\"He will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.\""
+   },
+   {
+    "type": "truefalse",
+    "question": "Isaiah says the Messiah's kingdom will have no end.",
+    "answer": true,
+    "why": "True. \"Of the greatness of his government and peace there will be no end.\""
+   }
+  ]
+ }
+}

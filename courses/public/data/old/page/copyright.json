@@ -1,0 +1,26 @@
+{
+ "slug": "copyright",
+ "title": "Copyright",
+ "topic": "",
+ "date": "",
+ "image": "/content/images/2023/05/creative-commons-cason-2.png",
+ "about": "",
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Hello! We just wanted to let you know that all the content shared on our website is licensed under the Creative Commons Attribution 4.0 International license. This means that you can use our content for any purpose and in any format, even for commercial use, as long as you give us credit. Please include an attribution like &quot;video by courses.sdcason.com&quot; or &quot;audio by courses.sdcason.com&quot; whenever you use our material."
+  },
+  {
+   "t": "p",
+   "html": "<em>Thank you and God bless +</em><br><strong>S.D. Cason </strong>"
+  },
+  {
+   "t": "hr"
+  },
+  {
+   "t": "quote",
+   "html": "Read more about creative commons licenses <a href=\"https://creativecommons.org/about/cclicenses/\">here</a>"
+  }
+ ],
+ "quiz": null
+}

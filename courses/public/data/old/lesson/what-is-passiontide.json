@@ -1,0 +1,109 @@
+{
+ "slug": "what-is-passiontide",
+ "title": "What is Passiontide?",
+ "topic": "what-is-lent",
+ "date": "2023-03-21",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "callout",
+   "html": "This lesson is for educational purposes and uses historical information from the Catholic Encyclopedia from 1909, so some information may seem outdated. To learn about current liturgical practices in your diocese, check your local bishop's website."
+  },
+  {
+   "t": "video",
+   "src": "/content/media/2023/03/What-is-Passiontide-video-course.mp4",
+   "poster": "/content/images/2023/03/media-thumbnail-ember1383.jpg"
+  },
+  {
+   "t": "toggle",
+   "title": "Chapter",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "During the two weeks between Passion Sunday and Easter, there are certain practices and rituals that are observed by the Catholic Church. The first week is called &quot;Hebdomas Passionis&quot; by the Latins and &quot;Week of the palms&quot; by the Greeks (starting from the Sunday following). During this time, monks who had chosen a life of solitude in the desert would return to their monasteries."
+    },
+    {
+     "t": "p",
+     "html": "The rubrical prescriptions of the Roman Missal, Breviary, and &quot;Caeremoniale Episcoporum&quot; for this time include covering crosses, statues, and pictures of Jesus and the saints on the altar and throughout the church with a violet veil, except for the crosses and pictures of the Way of the Cross. The crosses remain covered until after the solemn denudation of the principal crucifix on Good Friday. The statues and pictures remain covered until the Gloria in Excelsis of Holy Saturday, regardless of any feast that may occur."
+    },
+    {
+     "t": "p",
+     "html": "During this time, Psalm Judica is not said in the Masses de tempore, and the Gloria Patri is omitted at the Asperges, the Introit, and the Lavabo. Only two orations are recited, and the Preface is of the Holy Cross. In the Dominical and ferial offices of the Breviary, the doxology is omitted in the Invitatorium and in the responses, whether long or short."
+    },
+    {
+     "t": "p",
+     "html": "The reason for covering the crosses is because Christ during this time no longer walked openly among the people but hid himself. The images of the saints are also covered because it would seem improper for them to appear when Jesus himself is hidden."
+    },
+    {
+     "t": "p",
+     "html": "In some places, crosses were covered on Ash Wednesday or on the first Sunday of Lent. In England, it was customary on the first Monday of Lent to cover up all crucifixes, images of every kind, reliquaries, and even the cup with the Blessed Sacrament. The cloths used were of white linen or silk and marked with a red cross."
+    },
+    {
+     "t": "p",
+     "html": "&quot;<a href=\"https://www.flickr.com/photos/23596866@N04/16337950253\">Passion Sunday</a>&quot; by <a href=\"https://www.flickr.com/photos/23596866@N04\">redroofmontreal</a> is licensed under <a href=\"https://creativecommons.org/licenses/by-nc-sa/2.0/?ref=openverse\">CC BY-NC-SA 2.0</a>."
+    },
+    {
+     "t": "p",
+     "html": "On Friday of Holy Week, the Church honors the Seven Dolours of Our Lady. On Saturday, the Greeks commemorate the resuscitation of Lazarus."
+    },
+    {
+     "t": "p",
+     "html": "And that is Passiontide in a nutshell. Thank you for learning with us! And until next time, may god bless you forever."
+    },
+    {
+     "t": "p",
+     "html": "Sources"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>APA citation.</strong></b> Mershman, F. (1911). Passiontide. In The Catholic Encyclopedia. New York: Robert Appleton Company. Retrieved March 21, 2023 from New Advent: <br>http://www.newadvent.org/cathen/11535b.htm"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>MLA citation.</strong></b> Mershman, Francis. &quot;Passiontide.&quot; The Catholic Encyclopedia. Vol. 11. New York: Robert Appleton Company, 1911. 21 Mar. 2023 <br>&lt;http://www.newadvent.org/cathen/11535b.htm&gt;."
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>Transcription.</strong></b> This article was transcribed for New Advent by Herman F. Holbrook. <i><em>Per crucem et passionem tuam, libera nos, Domine.</em></i>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>Ecclesiastical approbation.</strong></b> <i><em>Nihil Obstat.</em></i> February 1, 1911. Remy Lafort, S.T.D., Censor. <i><em>Imprimatur.</em></i> +John Cardinal Farley, Archbishop of New York."
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "When does traditional Passiontide take place in the liturgical calendar?",
+    "options": [
+     "During the final two weeks of Lent, from Passion Sunday to Holy Saturday",
+     "During the first two weeks after Epiphany",
+     "Between Ascension Thursday and Pentecost"
+    ],
+    "answer": 0,
+    "why": "Passiontide encompasses the last two weeks of Lent beginning on Passion Sunday (the Fifth Sunday of Lent), focusing closely on Christ's sufferings."
+   },
+   {
+    "type": "choice",
+    "question": "What liturgical change traditionally marks the beginning of Passiontide in churches?",
+    "options": [
+     "Crosses, statues, and pictures are veiled in purple cloth and the Gloria Patri is omitted in certain parts of the Mass",
+     "White vestments are worn every day",
+     "The Alleluia is sung three times before the Gospel"
+    ],
+    "answer": 0,
+    "why": "Before Vespers of Passion Sunday, crosses and statues are covered with purple veils, and the Gloria Patri is omitted at the Introit and Lavabo to express sorrow."
+   },
+   {
+    "type": "truefalse",
+    "question": "The first week of Passiontide is called Passion Week, and the second is Holy Week.",
+    "answer": true,
+    "why": "True. Passiontide consists of Passion Week followed by Holy Week (the Great Week)."
+   }
+  ]
+ }
+}
