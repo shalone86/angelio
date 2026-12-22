@@ -1,0 +1,360 @@
+# "How We Pray" lesson 3, a 3D click-along (Dec 22, 2026). Home base is the convent garden; the host is Sister, an Eastern Catholic
+# nun. It cuts away to the Jordan (the Father's voice, the Son, the Holy Spirit as a dove), the hill of the cross on Easter
+# morning, two hands seen close, the green before an Eastern and a Roman Catholic church (the sign one touch at a time, both
+# ways, then all together), and the day of a Christian: morning, supper, both churches, bedtime.
+# The held touches are cues on the *-cross-poses sheets: kneel = forehead, peek = chest, bless = LEFT shoulder, sit = RIGHT
+# shoulder (the person's own left and right). Eastern: kneel, peek, sit, bless. Roman: kneel, peek, bless, sit.
+title: "The Sign of the Cross"
+slug: how-we-make-the-sign-of-the-cross
+status: draft
+course: pray-3d
+number: 3
+excerpt: >-
+  A prayer we make with our words and our hand. What it says, what it shows, and how Eastern and Roman Catholics make it, step by step. For kids.
+watch_id: how-we-make-the-sign-of-the-cross
+kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, risen, the-church, life-of-jesus, how-we-live, mary, how-we-pray, sign-of-the-cross]
+kicker: How We Pray · Lesson 3
+voice:
+  speaker: "qwen:pray"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#3d2470", "#8a4fb0", "#ffe2a0"]
+  lead: "The Sign of"
+  title: "The Cross"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.2
+  hero:
+    - { kit: hand-three-fingers, v: 0.0165, pos: [-0.5, 0.5, 0] }
+    - { kit: hand-open, v: 0.0165, pos: [0.42, 0.5, 0] }
+    - { figure: east-nun-cross-shoulder, size: 1.12, pos: [-1.6, 0, 0.1], face: 0.12, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+    - { figure: man-cross-shoulder, size: 1.0, pos: [1.6, 0, 0.1], face: -0.12, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+stage:
+  set: sisters-garden
+  cast:
+    sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#d8443a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a6a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "The Sign of the Cross" }
+  away:
+    river:
+      set: jordan-white-dove
+      cast:
+        jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        baptist: { body: man-beard, figure: john-baptist-idle, mark: john, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+    easter:
+      set: cross-easter
+      cast:
+        jesus-r: { body: man-beard, figure: jesus-risen-orans, mark: risen, hidden: true, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-r: { body: woman, figure: mary-magdalene-idle, mark: near-l, pose: pray-standing, hidden: true, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+        w-r: { body: woman, figure: woman-veil-idle, mark: near-r, pose: pray-standing, hidden: true, recolor: { "#f4efe6": "#6a7a9a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#4a5a7a", belt: "#2a2020", shoes: "#3a2a20" } }
+    hands:
+      set: cross-hands
+      cast: {}
+    green:
+      set: cross-green
+      cast:
+        sister-g: { body: woman, figure: east-nun-idle, mark: sister, poses: { sheet: east-nun-cross-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+        girl-g: { body: child-girl, figure: child-girl-idle, mark: girl, poses: { sheet: child-girl-cross-poses }, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        dad-g: { body: man, figure: man-idle, mark: dad, poses: { sheet: man-cross-poses }, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        boy-g: { body: child, figure: child-idle, mark: boy, poses: { sheet: child-cross-poses }, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#d8443a", shoes: "#3a2a20" } }
+      props:
+        east-1: { kit: open-church, model: church-byzantine, mark: east }
+        latin-1: { kit: latin-parish, mark: latin }
+    morning:
+      set: family-bedroom
+      cast:
+        boy-w: { body: child, figure: child-idle, mark: bedside, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#5a8ad0", shoes: "#3a2a20" } }
+    supper:
+      set: family
+      food: kitchen
+      cast:
+        dad-s: { body: man-beard, figure: man-beard-idle, mark: dad, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#3f6fb0", belt: "#3a2820", shoes: "#2e2420" } }
+        mom-s: { body: woman, figure: woman-idle, mark: mom, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#d8803a", belt: "#3a2820", shoes: "#2e2420" } }
+        boy-s: { body: child, figure: child-idle, mark: kid, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        sis-s: { body: child-girl, figure: child-girl-idle, mark: sis, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e88aa8", shoes: "#3a2a20" } }
+    water:
+      set: holy-water-door
+      cast:
+        mom-w: { body: woman, figure: woman-idle, mark: in-l, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#7a2f5a", belt: "#3a2820", shoes: "#2e2420" } }
+        gpa-w: { body: man, figure: old-man-idle, mark: in-r, look: { skin: "#d8a878", shirt: "#5a6a8a", belt: "#4a2c1a", shoes: "#3a2a20", eyes: "#2a1a10" } }
+        girl-w: { body: child-girl, figure: child-girl-idle, mark: in-kid, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4aa0a0", shoes: "#3a2a20" } }
+    church:
+      set: cross-church-faces
+      cast:
+        man-e: { body: man-beard, figure: man-beard-idle, mark: face-0, recolor: { "#3399cc": skin }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#7a4a8a", belt: "#2a2020", shoes: "#2a2020" } }
+        gma-e: { body: grandmother, figure: grandmother-idle, mark: face-1, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        mom-e: { body: woman, figure: woman-idle, mark: face-2, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        man-e2: { body: man, figure: man-idle, mark: face-3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        girl-e: { body: child-girl, figure: child-girl-idle, mark: face-4, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e8574a", shoes: "#2a2020" } }
+    night:
+      set: bedtime-prayer
+      night: true
+      cast:
+        dau-n: { body: child-girl, figure: child-girl-idle, mark: kneel-2, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#8a6ac0", shoes: "#3a2a20" } }
+        mom-n: { body: woman, figure: woman-idle, mark: stand-by, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3f7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  # 1. What it says
+  - id: lead-1
+    say: Welcome back to our garden! Today we learn a short prayer. We pray it with words, and with our hand. It is the Sign of the Cross! An Eastern Catholic catechism says
+    cues:
+      - { at: 0, camera: wide, card: none, show: [sister, kid, board], sister: wave, kid: hands-back }
+      - { at: Today we, sister: stand }
+      - { at: and with our, sister: cross-east, kid: stand }
+      - { at: An Eastern, camera: talk, sister: point }
+
+  - id: quote-1
+    say: By the sign of the holy Cross, the Christian professes faith in the Most Holy Trinity
+    quote: { cite: Christ – Our Pascha 626, highlight: Most Holy Trinity }
+    cues:
+      - { at: 0, card: quote, sister: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      That means we say what we believe. We name the Father, and the Son, and the Holy Spirit. Three Persons, one God.
+      We call God the Holy Trinity!
+    cues:
+      - { at: 0, go: river, camera: wide, sister: stand }
+      - { at: the Father, camera: sky, light: jordan.open }
+      - { at: and the Son, camera: close }
+      - { at: and the Holy, camera: wide, light: jordan.dove }
+
+  - id: names
+    say: "Who do we name in the Sign of the Cross? our pets, our teachers, or the Father, the Son, and the Holy Spirit?"
+    ask:
+      choose:
+        - { text: "Our pets", say: "our pets" }
+        - { text: "Our teachers", say: "our teachers" }
+        - { text: "The Father, the Son, and the Holy Spirit", say: "the Father, the Son, and the Holy Spirit" }
+      answer: 3
+      recap: { say: "Who do we name in the Sign of the Cross? our pets, our teachers, or the Father, the Son, and the Holy Spirit?", q: "Who do we name in the Sign of the Cross?", cues: [{ at: 0, sister: think, kid: think }, { at: our teachers, s1: hands-back }, { at: the Father, sister: cross-east, kid: cross }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: think, kid: think }
+
+  # 2. What it shows
+  - id: lead-2
+    say: That's right! And our hand makes a cross. Why a cross? The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
+      - { at: And our, camera: talk, sister: cross-east }
+      - { at: Why a, sister: think }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-2
+    say: Hail, O Cross, our only hope.
+    quote: { cite: Catechism 617, highlight: our only hope }
+    cues:
+      - { at: 0, go: easter, camera: cross, card: quote, sister: stand }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      On the cross, Jesus gave his life for us. And on the third day, he rose again! So when we make the cross,
+      we remember how much Jesus loves us.
+    cues:
+      - { at: And on the, camera: risen, show: [jesus-r, mary-r, w-r], light: tomb.stone }
+
+  - id: shows
+    say: "What does the cross help us remember? how much Jesus loves us, what day it is, or how tall we are?"
+    ask:
+      choose:
+        - { text: "How much Jesus loves us", say: "how much Jesus loves us" }
+        - { text: "What day it is", say: "what day it is" }
+        - { text: "How tall we are", say: "how tall we are" }
+      answer: 1
+      recap: { say: "What does the cross help us remember? how much Jesus loves us, what day it is, or how tall we are?", q: "What does the cross help us remember?", cues: [{ at: 0, sister: hands-back, kid: hands-back }, { at: what day, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: hands-back }
+
+  # 3. How we make it, East and West
+  - id: lead-3
+    say: He loves us so much! Now let's learn to make it. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
+      - { at: "Now let's", camera: talk, sister: point }
+
+  - id: quote-3
+    say: We make the sign of the Cross with our right hand, devoutly and without haste
+    quote: { cite: Christ – Our Pascha 626, highlight: with our right hand }
+    cues:
+      - { at: 0, card: quote, sister: hands-back }
+      - { at: end, card: none }
+
+  - id: roman
+    say: >-
+      So we go slowly. Luke and his dad are Roman Catholic. They use an open hand.
+      First, touch your forehead. Next, your chest. Now, your left shoulder. And then, your right shoulder.
+    cues:
+      - { at: Luke and, go: green, camera: roman }
+      - { at: They use, go: hands, camera: open }
+      - { at: First, go: green, camera: roman, dad-g: kneel, boy-g: kneel, light: roman.1 }
+      - { at: Next, dad-g: peek, boy-g: peek, light: roman.2 }
+      - { at: Now, dad-g: bless, boy-g: bless, light: roman.3 }
+      - { at: And then, dad-g: sit, boy-g: sit, light: roman.4 }
+
+  - id: east
+    say: >-
+      I am an Eastern Catholic. We join three fingers, for the Holy Trinity. And we bend the other two, for Jesus is true God and true man.
+      First, touch your forehead. Next, your chest. Now, your right shoulder. And then, your left shoulder.
+    cues:
+      - { at: 0, camera: east, dad-g: stand, boy-g: stand }
+      - { at: We join, go: hands, camera: three, light: hands.three }
+      - { at: And we bend, light: hands.two, unlight: hands.three }
+      - { at: First, go: green, camera: east, sister-g: kneel, girl-g: kneel, light: east.1 }
+      - { at: Next, sister-g: peek, girl-g: peek, light: east.2 }
+      - { at: Now, sister-g: sit, girl-g: sit, light: east.3 }
+      - { at: And then, sister-g: bless, girl-g: bless, light: east.4 }
+
+  - id: together
+    say: >-
+      Both ways are right, and both are beautiful. Now you try! Pray it with us, just as your family does.
+      In the name of the Father. And of the Son! And of the Holy Spirit. Amen.
+    pad: 1.2
+    cues:
+      - { at: 0, camera: both, sister-g: stand, girl-g: stand, unlight: [roman.1, roman.2, roman.3, roman.4, east.1, east.2, east.3, east.4] }
+      - { at: In the, sister-g: kneel, girl-g: kneel, dad-g: kneel, boy-g: kneel, light: [roman.1, east.1] }
+      - { at: And of the Son, sister-g: peek, girl-g: peek, dad-g: peek, boy-g: peek, light: [roman.2, east.2] }
+      - { at: And of the Holy, sister-g: sit, girl-g: sit, dad-g: bless, boy-g: bless, light: [roman.3, east.3] }
+      - { at: Spirit, sister-g: bless, girl-g: bless, dad-g: sit, boy-g: sit, light: [roman.4, east.4] }
+      - { at: Amen, sister-g: pray-standing, girl-g: pray-standing, dad-g: pray-standing, boy-g: pray-standing }
+
+  - id: fingers
+    say: "What do the three fingers stand for? three wishes, the Holy Trinity, or three yummy cookies?"
+    ask:
+      choose:
+        - { text: "Three wishes", say: "three wishes" }
+        - { text: "The Holy Trinity", say: "the Holy Trinity" }
+        - { text: "Three yummy cookies", say: "three yummy cookies" }
+      answer: 2
+      recap: { say: "What do the three fingers stand for? three wishes, the Holy Trinity, or three yummy cookies?", q: "What do the three fingers stand for?", cues: [{ at: 0, sister: stand, kid: think }, { at: the Holy, sister: cross-east, s1: stand, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
+
+  # 4. When we make it
+  - id: lead-4
+    say: The Holy Trinity! So when do we make the Sign of the Cross? The Catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: hands-back }
+      - { at: So when, sister: think }
+
+  - id: quote-4
+    say: The Christian begins his day, his prayers, and his activities with the Sign of the Cross
+    quote: { cite: Catechism 2157, highlight: begins his day }
+    cues:
+      - { at: 0, go: morning, camera: bedside, card: quote, sister: stand }
+      - { at: his activities, boy-w: cross }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      We make it in the morning, and before we eat. Long ago, Saint Cyril told people to make it over their bread and their cups!
+      We make it in church, too. Many Roman Catholics touch holy water first. And we make it at night, before we sleep.
+    cues:
+      - { at: and before, go: supper, camera: wide }
+      - { at: Long ago, dad-s: cross, mom-s: cross, boy-s: cross, sis-s: cross }
+      - { at: their cups, dad-s: pray-standing, mom-s: pray-standing, boy-s: pray-standing, sis-s: pray-standing }
+      - { at: We make it in church, go: church, camera: faces, man-e: cross-east, gma-e: cross-east, mom-e: cross-east, man-e2: cross-east, girl-e: cross-east }
+      - { at: Many Roman, go: water, camera: water, mom-w: reach, gpa-w: reach }
+      - { at: touch holy, mom-w: cross, gpa-w: cross, girl-w: cross }
+      - { at: And we make, go: night, camera: praying }
+      - { at: at night, dau-n: cross-east, mom-n: cross-east }
+
+  - id: when
+    say: "When can we make the Sign of the Cross? only at Christmas, never, or many times each day?"
+    ask:
+      choose:
+        - { text: "Only at Christmas", say: "only at Christmas" }
+        - { text: "Never", say: "never" }
+        - { text: "Many times each day", say: "many times each day" }
+      answer: 3
+      recap: { say: "When can we make the Sign of the Cross? only at Christmas, never, or many times each day?", q: "When can we make the Sign of the Cross?", cues: [{ at: 0, sister: think, kid: hands-back }, { at: many times, sister: stand, s2: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: stand }
+
+  - id: teach
+    say: >-
+      Many times each day! Now you're the teacher. What is the Sign of the Cross? Which sentence goes on the board? It is a silly game. It is a prayer to God. Or, it is a way to say hello?
+    ask:
+      choose:
+        - { text: "It is a silly game.", say: "It is a silly game" }
+        - { text: "It is a prayer to God.", say: "It is a prayer to God" }
+        - { text: "It is a way to say hello.", say: "it is a way to say hello" }
+      answer: 2
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? Eastern and Roman Catholics both make the Sign of the Cross."
+        q: "True or false? Eastern and Roman Catholics both make the Sign of the Cross."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, sister: hands-back, kid: think }, { at: both make, s1: hands-back, kid: stand }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], sister: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What is, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, sister: hands-back }
+      - { at: It is a prayer, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, sister: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", sister: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, sister: stand }
+
+  - id: goodbye
+    say: Great remembering! Tonight, make the Sign of the Cross slowly, and with love. See you next time.
+    cues:
+      - { at: 0, camera: end, sister: stand, kid: stand, s1: stand, s2: hands-back }
+      - { at: Tonight, sister: cross-east, kid: cross, s1: cross-east }
+      - { at: See you, sister: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: name, label: "Catechism of the Catholic Church (the Christian name)", url: "https://www.vatican.va/archive/ENG0015/__P7K.HTM" }
+  - { id: paschal, label: "Catechism of the Catholic Church (Christ offered himself for our sins)", url: "https://www.vatican.va/archive/ENG0015/__P1O.HTM" }
+  - { id: cyril, label: "Saint Cyril of Jerusalem, Catechetical Lectures 13", url: "https://www.newadvent.org/fathers/310113.htm" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: In the Sign of the Cross we name the Father, the Son and the Holy Spirit, one God.
+    in: [lead-1, quote-1, explain-1, names]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 626, text: "By the sign of the holy Cross, the Christian professes faith in the Most Holy Trinity" }
+      - { from: name, cite: CCC 2157, text: "in the name of the Father and of the Son and of the Holy Spirit. Amen." }
+  - says: The cross shows how much Jesus loves us; he gave his life for us and rose again.
+    in: [lead-2, quote-2, explain-2, shows]
+    quotes:
+      - { from: paschal, cite: CCC 617, text: "Hail, O Cross, our only hope." }
+      - { from: cop, cite: Christ – Our Pascha 626, text: "we profess the Paschal Mystery of Christ—his dying and rising" }
+  - says: How it is made. Eastern (Byzantine) Catholics join three fingers and bend two, and go from the right shoulder to the left.
+    in: [lead-3, quote-3, east, together, fingers]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 626, text: "We make the sign of the Cross with our right hand, devoutly and without haste" }
+      - { from: cop, cite: Christ – Our Pascha 626, text: "Joining the first three fingers of our hand is a sign of our profession of faith in the Holy Trinity" }
+      - { from: cop, cite: Christ – Our Pascha 626, text: "from the forehead to the breast and from the right shoulder to the left" }
+    note: "This is the Byzantine way, Sister's own. Other Eastern Catholic Churches have their own customs. The Roman way (open hand, left shoulder first) is the common Latin custom."
+  - says: We make it at the start of the day, at meals, in church and at bedtime.
+    in: [lead-4, quote-4, explain-4, when]
+    quotes:
+      - { from: name, cite: CCC 2157, text: "The Christian begins his day, his prayers, and his activities with the Sign of the Cross" }
+      - { from: cyril, cite: "Saint Cyril of Jerusalem, Lecture 13, 36", text: "over the bread we eat, and the cups we drink" }
+      - { from: cyril, cite: "Saint Cyril of Jerusalem, Lecture 13, 36", text: "before our sleep, when we lie down and when we rise up" }
