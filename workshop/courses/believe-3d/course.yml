@@ -4,6 +4,8 @@ title: What We Believe (3D)
 style: kids
 # Its course in Watch & Sing (Approve and send to Angelio puts each lesson there).
 watch: believe
+# On that shelf the lessons follow their numbers, whichever was sent first (his note, Dec 21, 2026).
+watchOrder: number
 # Its name and emoji there (shown on the course's shelf card)
 watchTitle: What We Believe
 emoji: "✝️"

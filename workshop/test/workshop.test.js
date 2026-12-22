@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { watchQuiz, watchLesson } from "../scripts/watch-lesson.mjs";
+import { inLessonOrder, watchQuiz, watchLesson } from "../scripts/watch-lesson.mjs";
 import { validateLibrary } from "../../hub/public/js/watch-content.js";
 
 test("the .vox reader is the same as Angelio's (scripts/vox.mjs is a copy of hub/public/js/vox.js)", () => {
@@ -38,6 +38,12 @@ test("a whole lesson goes into the Watch & Sing library and passes its rules", (
 });
 
 import {withLook, LOOK_MARK} from '../video/voxel-draw.js';
+test("a numbered course keeps its lessons in number order in Watch & Sing", () => {
+  assert.deepEqual(inLessonOrder(["one", "ten", "nine"], { one: 1, nine: 9, ten: 10 }), ["one", "nine", "ten"]);
+  // a lesson without a number stays in its place; a number without a lesson on the shelf adds nothing
+  assert.deepEqual(inLessonOrder(["three", "old video", "one"], { one: 1, two: 2, three: 3 }), ["one", "old video", "three"]);
+});
+
 test('a voxel picture\'s look swaps only his marker colors', () => {
   const art = {kind: 'voxel', fps: 4, size: [1, 1, 1], palette: [null, '#255359', '#FAD689', '#0b346e', '#ff77a8', '#24936e'], frames: []};
   const out = withLook(art, {hair: '#1b1410', skin: '#B97F55', chasuble: '#6b3fa0'});

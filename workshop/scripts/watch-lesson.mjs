@@ -29,6 +29,13 @@ export function watchQuiz(q, where) {
   throw new Error(`Quiz in "${where}": unknown kind "${q.type}" (use choice, truefalse or blank)`);
 }
 
+/** A Watch & Sing course's lessons in lesson-number order (`numbers`: {lesson id: number}). Only the numbered ones trade
+ *  places among themselves; any other lesson in the course stays where it is. */
+export function inLessonOrder(items, numbers) {
+  const sorted = items.filter((id) => id in numbers).sort((a, b) => numbers[a] - numbers[b]);
+  return items.map((id) => (id in numbers ? sorted.shift() : id));
+}
+
 /** {lesson, course, segments, points} from loadLesson → a Watch & Sing lesson (id, title, quiz, transcript, sources). */
 export function watchLesson(info, {video, poster, lesson3d} = {}) {
   if (info.three || isThree(info.lesson)) return watchThree(info, {video, poster, lesson3d}); // a 3D lesson (three/README.md)

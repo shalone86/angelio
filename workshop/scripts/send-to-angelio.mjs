@@ -11,7 +11,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {ROOT, lessonDir, loadLesson, outDir} from './lib.mjs';
 import {renderKidsThumb} from './kids-thumb.mjs';
-import {watchLesson} from './watch-lesson.mjs';
+import {inLessonOrder, watchLesson} from './watch-lesson.mjs';
 
 const SITE = (process.env.ANGELIO_URL || 'https://angelio.org').replace(/\/$/, '');
 const KEY = process.env.ANGELIO_ADMIN_KEY;
@@ -93,6 +93,16 @@ const courseId = info.course.watch || info.course.slug;
 let course = lib.courses.find((c) => c.id === courseId);
 if (!course) { course = {id: courseId, title: info.course.watchTitle || info.course.series || info.course.title, emoji: info.course.emoji || '📘', items: []}; lib.courses.push(course); }
 if (!course.items.includes(made.id)) course.items.push(made.id);
+// `watchOrder: number` in course.yml: the shelf follows the lesson numbers, whichever lesson was sent first
+if (info.course.watchOrder === 'number') {
+  const all = path.dirname(dir), numbers = {};
+  for (const d of fs.readdirSync(all)) {
+    const f = path.join(all, d, 'lesson.yml'); if (!fs.existsSync(f)) continue;
+    const t = fs.readFileSync(f, 'utf8'), id = t.match(/^watch_id: *([\w-]+)/m)?.[1], n = t.match(/^number: *(\d+)/m)?.[1];
+    if (id && n) numbers[id] = Number(n);
+  }
+  course.items = inLessonOrder(course.items, numbers);
+}
 const note = `Workshop: ${made.title}`.slice(0, 60);
 await studio(`/watch?base=${encodeURIComponent(cur.version)}&note=${encodeURIComponent(note)}`, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(lib)});
 // remember where it went, so sending again updates the same lesson
