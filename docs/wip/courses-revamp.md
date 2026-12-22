@@ -2,9 +2,9 @@
 
 **Status (Dec 22, 2026):** his choice for getting the grown-up 3D lessons onto the site: **"Revamp the site first."**
 Steps 1 and 2 of "Order of work" are made: the look, and Confession and Marriage as real pages in `courses/`
-(its own README says what it does and doesn't). It runs on this computer only: nothing on the real site is changed.
-**Next step:** put it on its test address (his go-ahead: it is the first time any of this is on the internet), his
-look at it there, then step 3: the old site's lessons.
+(its own README says what it does and doesn't), on a **test address** since Dec 22 (his go-ahead):
+https://courses-site.ariyandhamma.workers.dev. Nothing on the real site is changed.
+**Next step:** step 3, the old site's lessons, read from its public pages (his choice); his notes on the test address.
 
 ## His choices (Dec 22, 2026)
 
@@ -14,6 +14,8 @@ look at it there, then step 3: the old site's lessons.
 | Leave Ghost, or keep it with a new look? | **"Leave Ghost (Recommended)"**: plain pages on Cloudflare |
 | What comes over? | **"Everything (Recommended)"**: all 114 lessons, so old links keep working |
 | Members and newsletter? | **"No, drop both"** |
+| Put it on a test address? | **"Yes, put it up (Recommended)"** |
+| The old lessons: read the public site, or a Ghost export? | **"Read the public site (Recommended)"** (drafts don't come over) |
 
 Where the code lives was not asked: it is `courses/` in this repo (the lesson engine, the kits and the workshop are
 here), its own Worker, `courses-site`. Say if it should be its own repo.
@@ -77,17 +79,17 @@ Like Angelio's hub: **plain pages on a Cloudflare Worker, no Ghost.**
 ## Order of work (each step shown to him before the next)
 
 1. ~~**Look:** one home page and one lesson page, as mock-ups.~~ Done: three looks, he chose two (light and dark).
-2. **Real lessons:** ~~Confession and Marriage as real pages~~ (made, `courses/`); on a test address: waits for his go-ahead.
-3. **Bring the old lessons over:** a Ghost export (he presses Export in Ghost's settings), a script turns the posts
-   into pages and moves the MP4s to R2. Checked by count: 114 in, 114 out. Old addresses keep working.
+2. ~~**Real lessons:** Confession and Marriage as real pages, on a test address.~~ Done Dec 22: played there in a
+   phone-sized browser, from one tap, nothing loaded from another site.
+3. **Bring the old lessons over:** a script reads the old site's public pages (114 lessons, 53 courses, 30 topics,
+   4 blog posts, and About, Files, Donate, Kids…) and makes them pages here. Checked by count: 114 in, 114 out.
+   Old addresses keep working.
 4. **A Studio page** for the site's words and lessons (the Studio comes first: he edits without code).
 5. **Switch the domain** to the new site; Ghost stays up at another address until he is sure.
 6. **Then** the next grown-up lessons, the kids videos, About, Files and Donate.
 
 ## Still open
 
-- **The test address:** putting the site on `courses-site.<account>.workers.dev` is the first time it is on the
-  internet: his go-ahead first.
 - **Where the code lives:** `courses/` here unless he wants its own repo. (`shalone86/catholic-courses` is The
   Catholic Sketchbook, a different site, and its Worker has that name.)
 - **The click-along files** (4 to 6 MB each before packing) are made, not kept in git. When the Studio page exists

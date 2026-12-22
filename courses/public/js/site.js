@@ -39,7 +39,14 @@
   // the lesson: the first tap puts the player in the page and starts it
   var slug = document.body.getAttribute("data-lesson"), box = document.getElementById("player"), shot = box && box.querySelector("a.shot");
   if (!slug || !shot) return;
-  var result = document.getElementById("result"), frame = null, started = false;
+  var result = document.getElementById("result"), frame = null, started = false, shown = false;
+  // The picture stays, with a turning ring, until the player has loaded: no empty dark box in between.
+  function show() {
+    if (shown || !frame) return;
+    shown = true;
+    if (shot.parentNode) shot.parentNode.removeChild(shot);
+    frame.classList.remove("wait"); box.classList.add("on");
+  }
   function showResult(d) {
     if (!result || !d) return;
     result.textContent = d.total ? "Finished: " + d.right + " of " + d.total + " right the first time." : "Finished.";
@@ -54,8 +61,11 @@
     frame.title = shot.getAttribute("aria-label").replace(/^Play the lesson: /, "");
     frame.allow = "autoplay; fullscreen";
     frame.style.height = Math.round(box.clientWidth * 9 / 16 + 150) + "px";
-    box.textContent = ""; box.appendChild(frame); box.classList.add("on");
-  });
+    frame.className = "wait";
+    shot.classList.add("wait"); shot.setAttribute("aria-busy", "true"); shot.removeAttribute("href");
+    box.appendChild(frame);
+    setTimeout(show, 20000);                                           // whatever happens, the player is not kept hidden
+  }, { once: true });
   window.addEventListener("message", function (e) {
     if (!frame || e.origin !== location.origin || e.source !== frame.contentWindow || !e.data || typeof e.data.three !== "string") return;
     var d = e.data;
@@ -63,7 +73,7 @@
       frame.style.height = Math.min(2000, Math.max(200, Math.ceil(d.h))) + "px";
       if (!started) {                                                  // the tap that opened it also starts it, where the browser lets it
         var big = null; try { big = frame.contentDocument.getElementById("bigplay"); } catch (x) {}
-        if (big && frame.contentWindow.LessonPlayer) { started = true; big.click(); }
+        if (big && frame.contentWindow.LessonPlayer) { started = true; big.click(); show(); }
       }
     }
     if (d.three === "end") {
@@ -72,6 +82,6 @@
       if (!old || !old.total || right >= old.right) all.done[slug] = { at: new Date().toISOString().slice(0, 10), right: right, total: total };
       save(all); showResult(all.done[slug]);
     }
-    if (d.three === "error" && result) { result.textContent = String(d.message || "This lesson couldn't load."); result.hidden = false; }
+    if (d.three === "error") { show(); if (result) { result.textContent = String(d.message || "This lesson couldn't load."); result.hidden = false; } }
   });
 })();

@@ -80,6 +80,12 @@ section { padding: 28px 0 4px; }
 .crumbs { margin: 0; padding: 18px 0 0; font-size: 15px; color: var(--soft); }
 .crumbs a { color: var(--accent); }
 .title { padding: 12px 0 16px; }
+.player { position: relative; }
+.player iframe.wait { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
+.shot.wait { cursor: progress; }
+.shot.wait .play::after { width: 30px; height: 30px; margin: 0; border: 3px solid var(--on-accent); border-top-color: transparent; border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) { .shot.wait .play::after { animation: turn .8s linear infinite; } }
+@keyframes turn { to { transform: rotate(360deg); } }
 .player.on { background: #120d0a; border-radius: 3px; outline: 1px solid var(--ring); outline-offset: var(--ring-gap); margin: calc(var(--ring-gap) + 1px); overflow: hidden; }
 .player iframe { display: block; width: 100%; border: 0; }
 .result { margin: 14px 0 0; font-weight: 600; color: var(--accent); }

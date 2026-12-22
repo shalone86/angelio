@@ -1,13 +1,14 @@
 # The grown-up site (catholiccourses.org, new)
 
-**Status (Dec 22, 2026):** the first two lessons (Confession, Marriage) as real pages, on this computer only.
-Nothing is live: the real site is still his Ghost site. **Next step:** his look at it on a test address, then the
-old site's 114 lessons come over. The plan and his choices: `docs/wip/courses-revamp.md`.
+**Status (Dec 22, 2026):** the first two lessons (Confession, Marriage) as real pages, on a **test address**:
+https://courses-site.ariyandhamma.workers.dev (his go-ahead Dec 22: "Yes, put it up"). catholiccourses.org itself is
+still his Ghost site, untouched. **Next step:** the old site's 114 lessons, 53 courses and 30 topics come over, read
+from its public pages (his choice). The plan and his choices: `docs/wip/courses-revamp.md`.
 
 ![The front page in light and dark, a lesson page, and a lesson playing in its page](../docs/wip/courses-site/site.jpg)
 
 **Does:** a front page, a page for each course and a page for each lesson: the picture plays the click-along in
-the page on the first tap, then every quotation with a link to its source, the questions, the next lesson.
+the page on the first tap (the picture stays, with a turning ring, until the player is ready), then every quotation with a link to its source, the questions, the next lesson.
 Addresses are the old site's (`/lesson/<name>/`, `/course/<name>/`), so links to it keep working after the switch.
 Light is the missal page, dark is candlelight (the device's setting, or the button). What you have finished is kept in
 your own browser.

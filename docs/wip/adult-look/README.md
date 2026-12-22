@@ -34,7 +34,7 @@ short quotes one, long the other), and they are in the player: `quotes: motion` 
 (Confession remade with no music and the varied people; Marriage) were sent to him Dec 22.
 He said the sample is good and to turn it on in both finished lessons ("Yes, both"): done, their videos are being
 made again.
-**Next step:** send him the two new videos; then the courses site revamp (section 11, its four open questions).
+**Next step:** the courses site (`docs/wip/courses-revamp.md`). Both videos with the full-screen quotations were made and sent to him Dec 22 (Marriage 7:28, Confession 6:48), and both lessons play on the new site's test address.
 **Before that (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script approved,
 voice made** (section 10); now his approval of the lesson (the click-along artifact, and the MP4). B, the player's buttons in the missal look: **done**, section 8. C, onto
 catholiccourses.org: **his choice: revamp the site first** (section 11); next there is a short plan for the revamp
@@ -360,5 +360,5 @@ word, so a lesson gets about 1.4 s longer for each quotation.
 Confession and Marriage have the line, and their videos are made again (each about 8 s longer).
 **The other four** stay in `tryout/quote-motion.js` (one `draw(c, t, Q, W, H)` a style);
 `node tryout/quote-motion-page.cjs` makes the one-file page with the real voice.
-**Next step:** the two new videos to him, and the two interactive pages updated; then the courses site (section 11).
+**Done Dec 22:** the two new videos sent to him (Marriage 7:28, 85 MB; Confession 6:48, 50 MB; frames of every kind of quotation looked at, sound at -18 dB), and the two interactive pages updated. **Next:** the courses site (`docs/wip/courses-revamp.md`).
 
