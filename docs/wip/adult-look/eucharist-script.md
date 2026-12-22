@@ -1,6 +1,6 @@
 # The Eucharist: the script
 
-**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+**Status (Dec 22, 2026):** he passed the script and its five questions ("All good, make the voices"). Not staged yet.
 What is on screen (in italics) is the plan, from what exists already: his Latin church, the priest vested for Mass,
 an Eastern church with its vested priest, a painting of the Last Supper. The quotations are exact and checked against their sources (`npm run check`). 811 words, about 7 minutes. No intro or outro (his to write if he
 wants them). The lesson: `workshop/courses/grown-ups-3d/05-the-eucharist/lesson.yml`. This page: `node docs/wip/adult-look/tryout/script-page.cjs`.

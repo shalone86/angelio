@@ -47,8 +47,9 @@ is his storyteller (made on his Mac, every line checked with Whisper). He approv
     },
   },
   baptism: {
-    id: "grown-ups-3d/03-baptism", title: "Baptism", length: "about 8 and a half minutes (Marriage, with 821 words, is 7:19)",
-    status: `**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+    id: "grown-ups-3d/03-baptism", title: "Baptism", length: "about 7 and a half minutes",
+    status: `**Status (Dec 22, 2026):** he passed the script and its five questions ("All good, make the voices") and asked for it
+shorter ("Shorten to about 7"): the closing piece on those never baptized and a few lines on the rites are out. Not staged yet.
 What is on screen (in italics) is the plan, from what exists already: the baptism scene of the kids lessons (his Latin
 church in white, the font, the Easter candle, pouring water), the tall priest, the woman and the host.`,
     seen: {
@@ -58,17 +59,18 @@ church in white, the font, the Easter candle, pouring water), the tall priest, t
       "lead-2": "She bows her head over the font.",
       "explain-2": "The priest pours water over her head three times. Then: the chrism, a white garment, a candle lit from the Easter candle.",
       "lead-east": "Cut to an Eastern Catholic church: a couple with their baby before the priest.",
-      "lead-3": "Back at the font. She stands in white, holding her candle.",
+      "lead-3": "Cut to a gallery: a painting of the Baptism of Christ.",
+      "lead-4": "Back at the font. She stands in white, holding her candle.",
       "explain-5": "A couple bring their baby to the font; the godparents stand beside them.",
       "lead-6": "The priest at the font.",
-      "lead-7": "Cut to a gallery: a painting of the Baptism of Christ.",
+      "lead-7": "The church door stands open.",
       remember: "The five questions again, one by one.",
       goodbye: "The list of what we learned.",
     },
   },
   confirmation: {
     id: "grown-ups-3d/04-confirmation", title: "Confirmation", length: "about 7 minutes",
-    status: `**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+    status: `**Status (Dec 22, 2026):** he passed the script and its five questions ("All good, make the voices"). Not staged yet.
 What is on screen (in italics) is the plan: his Latin church and the tall people, an Eastern church, a painting of
 Pentecost. It would need two new things: a bishop in the tall style and the vessel of chrism.`,
     seen: {
@@ -87,7 +89,7 @@ Pentecost. It would need two new things: a bishop in the tall style and the vess
   },
   eucharist: {
     id: "grown-ups-3d/05-the-eucharist", title: "The Eucharist", length: "about 7 minutes",
-    status: `**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+    status: `**Status (Dec 22, 2026):** he passed the script and its five questions ("All good, make the voices"). Not staged yet.
 What is on screen (in italics) is the plan, from what exists already: his Latin church, the priest vested for Mass,
 an Eastern church with its vested priest, a painting of the Last Supper.`,
     seen: {
@@ -107,7 +109,7 @@ an Eastern church with its vested priest, a painting of the Last Supper.`,
   },
   anointing: {
     id: "grown-ups-3d/06-anointing-of-the-sick", title: "Anointing of the Sick", length: "about 7 minutes",
-    status: `**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+    status: `**Status (Dec 22, 2026):** he passed the script and its five questions ("All good, make the voices"). Not staged yet.
 What is on screen (in italics) is the plan: a bedroom, the priest in his stole, the family at the bedside. It would
 need two new things: a sick person in the tall style, lying in bed, and the vessel of the oil of the sick.`,
     seen: {
@@ -126,7 +128,7 @@ need two new things: a sick person in the tall style, lying in bed, and the vess
   },
   orders: {
     id: "grown-ups-3d/07-holy-orders", title: "Holy Orders", length: "about 7 minutes",
-    status: `**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+    status: `**Status (Dec 22, 2026):** he passed the script and its five questions ("All good, make the voices"). Not staged yet.
 What is on screen (in italics) is the plan: his Latin church, an Eastern church, a painting of the apostles. It
 would need new things: a bishop in the tall style (Confirmation needs him too) and a deacon's vestments.`,
     seen: {

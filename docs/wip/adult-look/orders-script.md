@@ -1,6 +1,6 @@
 # Holy Orders: the script
 
-**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+**Status (Dec 22, 2026):** he passed the script and its five questions ("All good, make the voices"). Not staged yet.
 What is on screen (in italics) is the plan: his Latin church, an Eastern church, a painting of the apostles. It
 would need new things: a bishop in the tall style (Confirmation needs him too) and a deacon's vestments. The quotations are exact and checked against their sources (`npm run check`). 784 words, about 7 minutes. No intro or outro (his to write if he
 wants them). The lesson: `workshop/courses/grown-ups-3d/07-holy-orders/lesson.yml`. This page: `node docs/wip/adult-look/tryout/script-page.cjs`.

@@ -1,6 +1,6 @@
 # Confirmation: the script
 
-**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+**Status (Dec 22, 2026):** he passed the script and its five questions ("All good, make the voices"). Not staged yet.
 What is on screen (in italics) is the plan: his Latin church and the tall people, an Eastern church, a painting of
 Pentecost. It would need two new things: a bishop in the tall style and the vessel of chrism. The quotations are exact and checked against their sources (`npm run check`). 777 words, about 7 minutes. No intro or outro (his to write if he
 wants them). The lesson: `workshop/courses/grown-ups-3d/04-confirmation/lesson.yml`. This page: `node docs/wip/adult-look/tryout/script-page.cjs`.

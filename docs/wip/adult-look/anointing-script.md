@@ -1,6 +1,6 @@
 # Anointing of the Sick: the script
 
-**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+**Status (Dec 22, 2026):** he passed the script and its five questions ("All good, make the voices"). Not staged yet.
 What is on screen (in italics) is the plan: a bedroom, the priest in his stole, the family at the bedside. It would
 need two new things: a sick person in the tall style, lying in bed, and the vessel of the oil of the sick. The quotations are exact and checked against their sources (`npm run check`). 805 words, about 7 minutes. No intro or outro (his to write if he
 wants them). The lesson: `workshop/courses/grown-ups-3d/06-anointing-of-the-sick/lesson.yml`. This page: `node docs/wip/adult-look/tryout/script-page.cjs`.
