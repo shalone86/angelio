@@ -1140,7 +1140,7 @@ function nextSentence() {
   const pool = sentencePool();
   if (!pool.length) return (document.getElementById("sen").innerHTML = `<p class="muted">No sentences here yet.</p>`);
   if (!ss.queue?.length) ss.queue = [...shuffle(pool.filter((x) => !store.sentenceWon(x.text))), ...shuffle(pool.filter((x) => store.sentenceWon(x.text)))];
-  ss.count = (ss.history.at(-1)?.n ?? ss.count) + 1; // card number, recorded or not; ◀ then Next doesn't count twice
+  ss.count = (ss.history[ss.history.length - 1]?.n ?? ss.count) + 1; // card number, recorded or not; ◀ then Next doesn't count twice
   const item = { ...ss.queue.shift(), n: ss.count };
   ss.history.push(item);
   if (ss.history.length > 50) ss.history.shift();
