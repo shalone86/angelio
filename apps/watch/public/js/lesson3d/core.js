@@ -99,6 +99,19 @@
   // (his reach with only the reaching arm: the feet and the other arm stay as in stand; his pick, Dec 16); and each arm
   // gesture done over his idle too (what the arm changes from frame 0, put on frame 1), so a figure holding or pointing still bobs.
   const GESTURES = ["wave", "reach", "hold-wide", "hold-close", "hold-one", "hold-left", "point"];
+  /** Any pose's second frame, made the way his idle is: one row of the body goes in and everything above it drops a voxel,
+   *  arms, hands and held things too. His rule (Dec 21): whoever holds a pose still bobs; frozen people look wrong. Null when
+   *  there are no eyes to measure from. `grown`: three rows from shoulder to hand (a child has two). */
+  function bobOf(f, eyes, grown) {
+    const e = String(eyes || "").toLowerCase(), E = e ? f.filter((c) => String(c[3]).toLowerCase() === e) : [];
+    if (!E.length || E.length > 4) return null;
+    const row = Math.max(...E.map((c) => c[1])) - (grown ? 3 : 2), zb = Math.max(...E.map((c) => c[2])) - 1, key = (x, y, z) => `${x},${y},${z}`, M = new Map();
+    for (const c of f) if (c[1] !== row) { const y = c[1] > row ? c[1] - 1 : c[1]; M.set(key(c[0], y, c[2]), [c[0], y, ...c.slice(2)]); }
+    for (const c of f) if (c[1] === row && c[2] !== zb && !M.has(key(c[0], row - 1, c[2]))) M.set(key(c[0], row - 1, c[2]), [c[0], row - 1, ...c.slice(2)]);   // an arm in front or behind, a lock of hair
+    return [...M.values()];
+  }
+  /** Is this a grown-up's body? From his stand frame: eyes to the floor. */
+  const grownUp = (f, eyes) => { const e = String(eyes || "").toLowerCase(), E = f.filter((c) => String(c[3]).toLowerCase() === e); return !E.length || Math.max(...E.map((c) => c[1])) - Math.min(...f.map((c) => c[1])) >= 5; };
   function sheetFrames(list, eyes) {
     const L = list.slice(), ids = { ...SHEET }, key = (c) => `${c[0]},${c[1]},${c[2]}`;
     const map = (f) => new Map(f.map((c) => [key(c), c]));
@@ -154,6 +167,12 @@
       const v = ids[name];
       if (v?.length !== 1 || !has(v[0])) continue;
       ids[name] = [v[0], L.push(apply(L[1], diff(L[0], L[v[0]]))) - 1];
+    }
+    const grown = grownUp(L[0], eyes);
+    for (const [name, v] of Object.entries(ids)) {
+      if (v.length !== 1 || !has(v[0])) continue;
+      const f = bobOf(L[v[0]], eyes, grown);
+      if (f) ids[name] = [v[0], L.push(f) - 1];
     }
     return { L, ids };
   }
@@ -797,6 +816,12 @@
     const l = new THREE.PointLight(color, 0.9, 1.6, 2); l.position.y = 0.25; fig.group.add(l);
   }
 
+  /** The color of a head cloth held by a cord (a shepherd's): cloth on top, a row of cord under it. Null for anything else. */
+  function cordCloth(cells, big = 1) {
+    const low = (c) => String(c[3]).toLowerCase().slice(0, 7), top = Math.max(...cells.map((c) => c[1])), row = (k) => cells.filter((c) => c[1] === top - k * big).map(low);
+    const a = row(0), b = row(1), cloth = a[0], cord = b[0];
+    return a.length > 3 && a.every((c) => c === cloth) && b.filter((c) => c === cord).length > 6 && cord !== cloth && !b.includes(cloth) && row(2).includes(cloth) ? cloth : null;
+  }
   /** The head of one frame: { head, body, neck, mid } (cells; the neck's height and the head's middle front to back), or
    *  null when his eyes can't be told apart (no eye color given, or it is used for much more than two eyes). */
   function splitHead(cells, eyes, big = 1, hair = null) {
@@ -806,8 +831,20 @@
     if (!eyeCells.length || eyeCells.length > 4 * big * big) return null;
     const top = Math.max(...eyeCells.map((c) => c[1])) + 2 * big, neck = top - 3.5 * big, key = (c) => `${c[0]},${c[1]},${c[2]}`;
     // a beard hangs a row below the chin: it goes with the head (his note on Jesse), so it never stays behind on the shirt
-    const h = String(hair || "").toLowerCase(), isBeard = (c) => h && c[1] > neck - big && c[1] <= neck && String(c[3]).toLowerCase().slice(0, 7) === h;
-    const above = new Map(cells.filter((c) => c[1] > neck || isBeard(c)).map((c) => [key(c), c])), inHead = new Set(), todo = eyeCells.map(key).filter((k) => above.has(k));
+    const h = String(hair || "").toLowerCase(), isBeard = (c) => oldBeard?.has(c) || (h && c[1] > neck - big && c[1] <= neck && String(c[3]).toLowerCase().slice(0, 7) === h);
+    // An old man's white or gray beard is painted its own color, so the hair color misses it (Peter's stayed on his shirt
+    // while his face turned; his note, Dec 21): blocks of one gray right under the chin, a color the body hardly has anywhere else.
+    const exs = eyeCells.map((c) => c[0]), mx = (Math.min(...exs) + Math.max(...exs)) / 2, face = Math.max(...eyeCells.map((c) => c[2]));
+    const low7 = (c) => String(c[3]).toLowerCase().slice(0, 7), underChin = (c) => c[1] > neck - big && c[1] <= neck && Math.abs(c[0] - mx) < 1.6 * big;
+    const isGray = (g) => /^#[0-9a-f]{6}$/.test(g) && ((v) => Math.max(...v) - Math.min(...v) < 34 && Math.min(...v) > 90 && Math.min(...v) < 228)([1, 3, 5].map((k) => parseInt(g.slice(k, k + 2), 16)));
+    const chin = cells.filter((c) => underChin(c) && c[2] > face - 0.1 && isGray(low7(c))), g = chin.length && low7(chin[0]);
+    const inBeard = (c) => underChin(c) && c[2] > face - 1.1 * big && low7(c) === g;   // (Saint Nicholas has a block of it behind)
+    // two are enough (a thinking hand covers the third), and a little trim of the same white on a robe is allowed
+    const oldBeard = chin.length >= 2 * big && chin.every((c) => low7(c) === g) && cells.filter((c) => c[1] <= neck && !inBeard(c) && low7(c) === g).length < 3 * big * big ? new Set(cells.filter(inBeard)) : null;
+    // a corded head cloth is one piece: what falls on the shoulders and back goes with the head, never on its own
+    // (the shepherd's hem wiggled loose from the rest; his note, Dec 21)
+    const cloth = cordCloth(cells, big), isHem = (c) => cloth && c[1] <= neck && c[1] > neck - 3 * big && String(c[3]).toLowerCase().slice(0, 7) === cloth;
+    const above = new Map(cells.filter((c) => c[1] > neck || isBeard(c) || isHem(c)).map((c) => [key(c), c])), inHead = new Set(), todo = eyeCells.map(key).filter((k) => above.has(k));
     while (todo.length) {
       const k = todo.pop(); if (inHead.has(k)) continue; inHead.add(k);
       const [x, y, z] = k.split(",").map(Number);
@@ -830,10 +867,10 @@
     while (held.length) { const c = held.pop(); if (inHead.delete(key(c))) held.push(...around(c).filter((n) => inHead.has(key(n)) && !own.has(low(n)))); }
     const head = cells.filter((c) => inHead.has(key(c))), body = cells.filter((c) => !inHead.has(key(c)));
     if (!head.length || !body.length) return null;
-    const zs = head.map((c) => c[2]), mid = (Math.min(...zs) + Math.max(...zs)) / 2, beard = head.filter(isBeard);
+    const zs = head.filter((c) => c[1] > neck).map((c) => c[2]), mid = (Math.min(...zs) + Math.max(...zs)) / 2, beard = head.filter(isBeard);
     // a bearded head lifts a little as it bows (`lift`: how far its beard sticks out in front of the neck), so the beard
     // slides over the shirt instead of into it (his note, Dec 19)
-    return { head, body, neck, mid, lift: beard.length ? Math.max(...beard.map((c) => c[2])) + 0.5 - mid : 0 };
+    return { head, body, neck, mid, cloth, lift: beard.length ? Math.max(...beard.map((c) => c[2])) + 0.5 - mid : 0 };
   }
 
   // ANGELS ALWAYS LOOK THE SAME (his note, Dec 20, 2026; the Jesse Tree's look, hub/public/js/jesse-play.js `finishOf`):
@@ -912,6 +949,7 @@
       if (!beardOnly) hc = none ? "" : cover;
       else if (!none && split.head.some((c) => low(c) === cover && c[1] < eyeY)) hc = cover;
     }
+    if (split.cloth) return [];                                        // the cord holds it: it only bobs with him
     const headHair = hc ? split.head.filter((c) => low(c) === hc) : [], solid = split.head.filter((c) => low(c) !== hc);
     if (!headHair.length || !solid.length) return [];
     const SIDES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], S = new Set(solid.map((c) => key(c[0], c[1], c[2])));
@@ -1111,6 +1149,7 @@
     for (const [k, list] of Object.entries(poses || {})) {
       const fr = (Array.isArray(list?.[0]?.[0]) ? list : [list]).filter((f) => f?.length);
       if (k === "sheet") { const { L, ids } = sheetFrames(list, opts.eyes); extra.sheet = L.map((f) => (f?.length ? build(f, 1) : null)); sheetIds = ids; continue; }   // frame numbers matter here
+      if (fr.length === 1 && k !== "walk" && !lie) { const f = bobOf(fr[0], opts.eyes, grownUp(frames[0], opts.eyes)); if (f) fr.push(f); }
       if (fr.length) extra[k] = fr.map((f) => build(f, 1));
     }
     // his made standing poses (MADE), from his stand frame, and from his idle frame too where its arms allow, so a
@@ -1122,6 +1161,7 @@
       // his idle frame drops a beard onto the arms: then they go one row lower, as on the stand frame
       let f1 = null; if (f && idleCells?.length) for (const use of [beard, MADE[id][3], id === "think" ? BEARD_THINK : null]) if ((f1 = madeFrame(idleCells, id, opts.eyes, standCells, use))) break;
       if (beard && !f1) f = null;                                       // something in front of him on the idle frame (a jar): he keeps standing and bobbing
+      if (f && !f1) f1 = bobOf(f, opts.eyes, grownUp(standCells, opts.eyes));   // still nothing: made from the pose itself
       if (f) { const m = build(f, 1); made[id] = [m, f1 ? build(f1, 1) : m]; }
     }
     const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat()])];
@@ -1610,6 +1650,24 @@
     },
   };
 
+  /** One of the games' animals (ANIMALS), standing at its group's origin and facing +z: { group, body, parts, walk(phase, k) }.
+   *  walk: its four legs swing cross-wise, k 0 (standing) to 1 (walking). For a prop that is an animal. */
+  const stepLegs = (P, a) => { for (let i = 0; i < 4; i++) if (P["leg" + i]) P["leg" + i].rotation.x = i === 0 || i === 3 ? a : -a; };   // like a real walk
+  function animal(THREE, id, { size = 1, mats = {} } = {}) {
+    const a = ANIMALS[id], group = new THREE.Group(), body = new THREE.Group(), parts = {}, unitBox = new THREE.BoxGeometry(1, 1, 1);
+    const mat = (col, glow) => mats[col + glow] ??= new THREE.MeshLambertMaterial(glow ? { color: col, emissive: col, emissiveIntensity: 0.6 } : { color: col });
+    group.add(body); body.scale.setScalar(a.unit * size);
+    for (const [w, h, d, x, y, z, col, glow, part] of a.boxes) {
+      const m = new THREE.Mesh(unitBox, mat(col, glow)); m.scale.set(w, h, d); m.castShadow = a.move !== "fly";
+      const piv = part && a.parts[part];
+      if (piv) {
+        if (!parts[part]) { parts[part] = new THREE.Group(); parts[part].position.set(...piv); body.add(parts[part]); }
+        m.position.set(x - piv[0], y + h / 2 - piv[1], z - piv[2]); parts[part].add(m);
+      } else { m.position.set(x, y + h / 2, z); body.add(m); }
+    }
+    return { group, body, parts, walk(phase, k = 1) { const w = Math.sin(phase); stepLegs(parts, w * 0.5 * k); body.position.y = Math.abs(w) * 0.012 * k; } };
+  }
+
   // ───────── 4d. critters: one or two animals that come by now and then outside (his note, Dec 18) ─────────
   // They are the games' sculpted animals (his rule, Dec 19: use what's on the checklist, never rough new ones; they are
   // drawn bigger than 8x8 and shrunk down), copied in below by tools/lesson-animals.mjs with their moving parts named.
@@ -1617,6 +1675,8 @@
   const ANIMALS = {
     "cat-a": {"name":"Ginger Tabby","move":"walk","unit":0.085,"boxes":[[0.55,0.98,0.55,-0.68,0.42,-1.45,"#e08a38",0,"leg0"],[0.61,0.42,0.61,-0.68,0,-1.45,"#f7f1e6",0,"leg0"],[0.55,0.98,0.55,-0.68,0.42,1.3,"#e08a38",0,"leg1"],[0.61,0.42,0.61,-0.68,0,1.3,"#f7f1e6",0,"leg1"],[0.55,0.98,0.55,0.68,0.42,-1.45,"#e08a38",0,"leg2"],[0.61,0.42,0.61,0.68,0,-1.45,"#f7f1e6",0,"leg2"],[0.55,0.98,0.55,0.68,0.42,1.3,"#e08a38",0,"leg3"],[0.61,0.42,0.61,0.68,0,1.3,"#f7f1e6",0,"leg3"],[2,1.9,3.9,0,1.4,0,"#e08a38",0,null],[2.1,1.9,2,0,2.65,1.7,"#e08a38",0,null],[1.3,0.95,0.7,0,2.6,2.7,"#f7f1e6",0,null],[0.45,0.35,0.25,0,3.2,3.05,"#e87e92",0,null],[0.6,0.95,0.55,-0.72,4.4,1.5,"#e08a38",0,null],[0.3,0.5,0.2,-0.72,4.45,1.72,"#f0a0b0",0,null],[0.6,0.95,0.55,0.72,4.4,1.5,"#e08a38",0,null],[0.3,0.5,0.2,0.72,4.45,1.72,"#f0a0b0",0,null],[0.55,2.4,0.55,0,2.4,-2.15,"#e08a38",0,"tail"],[0.58,0.75,0.65,0,4.4,-2.45,"#f7f1e6",0,"tail"],[0.44,0.46,0.25,-0.56,3.65,2.7,"#fff08a",1,null],[0.44,0.46,0.25,0.56,3.65,2.7,"#fff08a",1,null]],"parts":{"leg0":[-0.68,1.4,-1.45],"leg1":[-0.68,1.4,1.3],"leg2":[0.68,1.4,-1.45],"leg3":[0.68,1.4,1.3],"tail":[0,2.4,-2.15]}},
     "cat-b": {"name":"Tuxedo Cat","move":"walk","unit":0.085,"boxes":[[0.55,0.95,0.55,-0.68,0.45,-1.45,"#32353d",0,"leg0"],[0.61,0.45,0.61,-0.68,0,-1.45,"#f4f2ec",0,"leg0"],[0.55,0.95,0.55,-0.68,0.45,1.3,"#32353d",0,"leg1"],[0.61,0.45,0.61,-0.68,0,1.3,"#f4f2ec",0,"leg1"],[0.55,0.95,0.55,0.68,0.45,-1.45,"#32353d",0,"leg2"],[0.61,0.45,0.61,0.68,0,-1.45,"#f4f2ec",0,"leg2"],[0.55,0.95,0.55,0.68,0.45,1.3,"#32353d",0,"leg3"],[0.61,0.45,0.61,0.68,0,1.3,"#f4f2ec",0,"leg3"],[2.05,1.95,3.9,0,1.4,0,"#32353d",0,null],[1.6,1.5,1.1,0,1.55,1.5,"#f8f6f0",0,null],[2.15,1.95,2.05,0,2.7,1.7,"#32353d",0,null],[1.35,0.95,0.55,0,2.7,2.7,"#f8f6f0",0,null],[0.45,0.32,0.22,0,3.28,2.98,"#eb889c",0,null],[0.6,0.95,0.55,-0.72,4.45,1.5,"#32353d",0,null],[0.6,0.95,0.55,0.72,4.45,1.5,"#32353d",0,null],[0.55,2.3,0.55,0,2.5,-2.1,"#32353d",0,"tail"],[0.6,0.7,0.6,0,4.5,-2.4,"#f8f6f0",0,"tail"],[0.42,0.48,0.25,-0.56,3.7,2.72,"#9ff06b",1,null],[0.42,0.48,0.25,0.56,3.7,2.72,"#9ff06b",1,null]],"parts":{"leg0":[-0.68,1.4,-1.45],"leg1":[-0.68,1.4,1.3],"leg2":[0.68,1.4,-1.45],"leg3":[0.68,1.4,1.3],"tail":[0,2.5,-2.1]}},
+    "sheep-a": {"name":"Woolly Lamb","move":"walk","unit":0.115,"boxes":[[0.65,1.25,0.65,-1.15,0.45,-1.5,"#363840",0,"leg0"],[0.71,0.45,0.71,-1.15,0,-1.5,"#1e1f24",0,"leg0"],[0.65,1.25,0.65,-1.15,0.45,1.4,"#363840",0,"leg1"],[0.71,0.45,0.71,-1.15,0,1.4,"#1e1f24",0,"leg1"],[0.65,1.25,0.65,1.15,0.45,-1.5,"#363840",0,"leg2"],[0.71,0.45,0.71,1.15,0,-1.5,"#1e1f24",0,"leg2"],[0.65,1.25,0.65,1.15,0.45,1.4,"#363840",0,"leg3"],[0.71,0.45,0.71,1.15,0,1.4,"#1e1f24",0,"leg3"],[3.6,2.9,4.6,0,1.7,0,"#f5f1e6",0,null],[3.9,2.2,3.8,0,2,0,"#fffaf0",0,null],[2.2,1.2,2.2,0,4.3,1.6,"#fffaf0",0,null],[2.1,2,1.9,0,2.9,2.2,"#363840",0,null],[1.4,1.1,0.9,0,2.9,3.1,"#4c4e59",0,null],[1.1,0.65,0.55,-1.45,3.8,2,"#363840",0,null],[1.1,0.65,0.55,1.45,3.8,2,"#363840",0,null],[1.2,1.2,0.9,0,3.2,-2.5,"#fffaf0",0,"tail"],[0.64,0.58,0.18,-0.62,3.81,3.11,"#fffaf2",0,null],[0.36,0.44,0.25,-0.62,3.85,3.16,"#14151a",0,null],[0.64,0.58,0.18,0.62,3.81,3.11,"#fffaf2",0,null],[0.36,0.44,0.25,0.62,3.85,3.16,"#14151a",0,null]],"parts":{"leg0":[-1.15,1.75,-1.5],"leg1":[-1.15,1.75,1.4],"leg2":[1.15,1.75,-1.5],"leg3":[1.15,1.75,1.4],"tail":[0,3.2,-2.5]}},
+    "sheep-b": {"name":"Fluffy Ewe","move":"walk","unit":0.115,"boxes":[[0.7,1.25,0.7,-1.2,0.4,-1.55,"#3a3634",0,"leg0"],[0.76,0.4,0.76,-1.2,0,-1.55,"#242120",0,"leg0"],[0.7,1.25,0.7,-1.2,0.4,1.45,"#3a3634",0,"leg1"],[0.76,0.4,0.76,-1.2,0,1.45,"#242120",0,"leg1"],[0.7,1.25,0.7,1.2,0.4,-1.55,"#3a3634",0,"leg2"],[0.76,0.4,0.76,1.2,0,-1.55,"#242120",0,"leg2"],[0.7,1.25,0.7,1.2,0.4,1.45,"#3a3634",0,"leg3"],[0.76,0.4,0.76,1.2,0,1.45,"#242120",0,"leg3"],[3.8,3,4.6,0,1.65,0,"#fbf6eb",0,null],[4.3,2.1,3.5,0,2.1,-0.1,"#f2eadb",0,null],[3,0.7,3.4,0,4.5,-0.2,"#fffdf8",0,null],[2.3,2.2,2,0,3,2.25,"#3a3634",0,null],[1.8,0.9,1.4,0,4.9,2,"#fffdf8",0,null],[0.55,1.1,0.65,-1.25,3.2,2,"#3a3634",0,null],[0.55,1.1,0.65,1.25,3.2,2,"#3a3634",0,null],[1.3,1.3,1,0,3,-2.6,"#fbf6eb",0,"tail"],[0.64,0.58,0.18,-0.68,3.91,3.2,"#fffaf2",0,null],[0.36,0.44,0.25,-0.68,3.95,3.25,"#19191c",0,null],[0.64,0.58,0.18,0.68,3.91,3.2,"#fffaf2",0,null],[0.36,0.44,0.25,0.68,3.95,3.25,"#19191c",0,null]],"parts":{"leg0":[-1.2,1.7,-1.55],"leg1":[-1.2,1.7,1.45],"leg2":[1.2,1.7,-1.55],"leg3":[1.2,1.7,1.45],"tail":[0,3,-2.6]}},
     "rabbit-a": {"name":"Cottontail Bunny","move":"hop","unit":0.07,"boxes":[[0.65,0.45,1.55,-0.85,0,-0.45,"#c4bbb0",0,null],[0.55,1.1,0.55,-0.65,0,1.1,"#c4bbb0",0,null],[0.55,2.2,0.5,-0.62,4,0.85,"#dcd5c8",0,null],[0.28,1.55,0.18,-0.62,4.15,1.05,"#f2b0bf",0,null],[0.65,0.45,1.55,0.85,0,-0.45,"#c4bbb0",0,null],[0.55,1.1,0.55,0.65,0,1.1,"#c4bbb0",0,null],[0.55,2.2,0.5,0.62,4,0.85,"#dcd5c8",0,null],[0.28,1.55,0.18,0.62,4.15,1.05,"#f2b0bf",0,null],[2.5,2.25,3.4,0,0.45,-0.1,"#dcd5c8",0,null],[2.2,1.95,2,0,2.15,1.15,"#dcd5c8",0,null],[0.6,0.42,0.25,0,2.75,2.18,"#f08ea6",0,null],[0.95,0.95,0.95,0,0.9,-1.9,"#ffffff",0,null],[0.66,0.58,0.18,-0.72,3.21,2.1,"#fffaf2",0,null],[0.38,0.44,0.25,-0.72,3.25,2.15,"#231e1f",0,null],[0.66,0.58,0.18,0.72,3.21,2.1,"#fffaf2",0,null],[0.38,0.44,0.25,0.72,3.25,2.15,"#231e1f",0,null]],"parts":{}},
     "rabbit-c": {"name":"Dutch Bunny","move":"hop","unit":0.07,"boxes":[[0.65,0.45,1.5,-0.85,0,-0.5,"#34353c",0,null],[0.55,1.3,0.55,-0.65,0,1.1,"#f7f5f0",0,null],[0.52,2.2,0.48,-0.6,4.15,0.9,"#34353c",0,null],[0.65,0.45,1.5,0.85,0,-0.5,"#34353c",0,null],[0.55,1.3,0.55,0.65,0,1.1,"#f7f5f0",0,null],[0.52,2.2,0.48,0.6,4.15,0.9,"#34353c",0,null],[2.5,2.3,3.4,0,0.6,-0.1,"#34353c",0,null],[2.58,2.35,1.45,0,0.6,0.9,"#f7f5f0",0,null],[2.2,1.95,2,0,2.3,1.2,"#34353c",0,null],[0.7,1.4,0.3,0,2.75,2.2,"#f7f5f0",0,null],[0.55,0.38,0.25,0,2.85,2.3,"#f08ea6",0,null],[0.95,0.95,0.95,0,1.05,-1.9,"#ffffff",0,null],[0.66,0.58,0.18,-0.72,3.31,2.13,"#fffaf2",0,null],[0.38,0.44,0.25,-0.72,3.35,2.18,"#1e1f24",0,null],[0.66,0.58,0.18,0.72,3.31,2.13,"#fffaf2",0,null],[0.38,0.44,0.25,0.72,3.35,2.18,"#1e1f24",0,null]],"parts":{}},
     "bird-b": {"name":"Orchard Blue Jay","move":"fly","unit":0.085,"boxes":[[0.24,0.75,0.24,-0.4,0.1,0,"#363a45",0,"legs"],[0.55,0.18,0.65,-0.4,0,0.15,"#363a45",0,"legs"],[0.24,0.75,0.24,0.4,0.1,0,"#363a45",0,"legs"],[0.55,0.18,0.65,0.4,0,0.15,"#363a45",0,"legs"],[1.55,1.25,2.1,0,0.85,0,"#f2efe8",0,null],[1.6,0.65,2.1,0,1.55,-0.05,"#3678c4",0,null],[0.32,0.85,1.75,-0.9,1.2,-0.1,"#2a60a6",0,"wingL"],[0.32,0.85,1.75,0.9,1.2,-0.1,"#2a60a6",0,"wingR"],[1.18,1,1.15,0,1.9,0.9,"#3678c4",0,null],[1.24,0.3,1.2,0,1.95,0.85,"#23262e",0,null],[0.6,0.55,0.65,0,2.85,0.7,"#478ee0",0,null],[0.45,0.35,0.8,0,2.2,1.7,"#2a2d36",0,null],[0.85,0.45,1.35,0,1.55,-1.5,"#3678c4",0,null],[0.2,0.24,0.22,-0.52,2.5,1.1,"#16171c",0,null],[0.2,0.24,0.22,0.52,2.5,1.1,"#16171c",0,null]],"parts":{"wingL":[-0.74,2.05,-0.1],"wingR":[0.74,2.05,-0.1],"legs":[0,0.9,0]}},
@@ -1627,20 +1687,10 @@
   // sight; keep their lanes clear of the people's marks. is: an id above (cat-a, cat-b, rabbit-a, rabbit-c, bird-b, bird-c).
   // Walkers swing their legs and tail, rabbits hop, birds open their wings and flap. Returns tick(idle) for the set's tick.
   function critters(THREE, scene, list) {
-    const unitBox = new THREE.BoxGeometry(1, 1, 1), mats = {};
-    const mat = (col, glow) => mats[col + glow] ??= new THREE.MeshLambertMaterial(glow ? { color: col, emissive: col, emissiveIntensity: 0.6 } : { color: col });
+    const mats = {};
     const made = list.map((c) => {
       const a = ANIMALS[c.is]; if (!a) return null;
-      const g = new THREE.Group(), body = new THREE.Group(), parts = {}; g.visible = false; g.add(body); scene.add(g);
-      body.scale.setScalar(a.unit * (c.size ?? 1));
-      for (const [w, h, d, x, y, z, col, glow, part] of a.boxes) {
-        const m = new THREE.Mesh(unitBox, mat(col, glow)); m.scale.set(w, h, d); m.castShadow = a.move !== "fly";
-        const piv = part && a.parts[part];
-        if (piv) {
-          if (!parts[part]) { parts[part] = new THREE.Group(); parts[part].position.set(...piv); body.add(parts[part]); }
-          m.position.set(x - piv[0], y + h / 2 - piv[1], z - piv[2]); parts[part].add(m);
-        } else { m.position.set(x, y + h / 2, z); body.add(m); }
-      }
+      const { group: g, body, parts } = animal(THREE, c.is, { size: c.size, mats }); g.visible = false; scene.add(g);
       if (a.move === "fly" && parts.legs) parts.legs.visible = false;                      // tucked up in flight
       const [x0, , z0] = c.from, [x1, , z1] = c.to, dist = Math.hypot(x1 - x0, z1 - z0);
       g.rotation.y = Math.atan2(x1 - x0, z1 - z0);
@@ -1664,8 +1714,7 @@
           const hops = Math.max(1, Math.round(c.dist / 0.45)), h = Math.min(1, ((u * hops) % 1) * 1.5);   // a hop, then a little sit
           y += Math.sin(h * Math.PI) * 0.16; c.body.rotation.x = -Math.cos(h * Math.PI) * (h < 1 ? 0.25 : 0);
         } else {
-          const w = Math.sin(idle * 9);
-          for (let i = 0; i < 4; i++) if (P["leg" + i]) P["leg" + i].rotation.x = (i === 0 || i === 3 ? w : -w) * 0.5;   // legs cross-wise, like a real walk
+          const w = Math.sin(idle * 9); stepLegs(P, w * 0.5);
           if (P.tail) P.tail.rotation.x = -0.15 + Math.sin(idle * 2.3) * 0.2;
           c.body.position.y = Math.abs(w) * 0.008;
         }
@@ -1992,5 +2041,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, walkWay, walkAlong, voxFigure, haloLight, hasHalo, HALO };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, voxFigure, haloLight, hasHalo, HALO };
 })(typeof window !== "undefined" ? window : globalThis);

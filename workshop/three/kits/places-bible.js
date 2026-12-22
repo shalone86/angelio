@@ -104,6 +104,7 @@
   const fineCache = new Map();
   const fine = {
     kinds: Object.keys(MODELS),
+    model(kind) { const v = new Vox(); MODELS[kind](v); return v; },       // its voxels, for a lesson's own .vox file
     put(THREE, parent, kind, x, y, z, { size = 0.02, ry = 0, rz = 0 } = {}) {
       if (!fineCache.has(kind)) { const v = new Vox(); MODELS[kind](v); let a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (const c of v.m.values()) for (let i = 0; i < 3; i++) { a[i] = Math.min(a[i], c[i]); b[i] = Math.max(b[i], c[i]); } fineCache.set(kind, [v, a, b]); }
       const [v, a, b] = fineCache.get(kind), m = v.mesh(THREE, size), g = new THREE.Group();
@@ -256,9 +257,10 @@
     const box = boxer(THREE, scene), G = ["#7aa858", "#6e9c4e", "#84b060", "#74a254"];
     box(40, 0.1, 16, G[0], 0, -0.05, 2, { cast: false });
     // the lake behind, and hills across it
-    const water = box(60, 0.06, 26, "#4a86c0", 0, -0.1, -19, { cast: false, emissive: new THREE.Color("#0c2038") });
-    const glints = Array.from({ length: 30 }, (_, i) => box(0.5 + hash(i, 1) * 0.6, 0.012, 0.06, "#dff0ff", (hash(i, 2) - 0.5) * 34, -0.06, -8 - hash(i, 3) * 18, { cast: false, recv: false }));
-    for (let i = 0; i < 9; i++) box(7, 1.6 + hash(i, 5) * 2.2, 2, i % 2 ? "#8aa07a" : "#7a906a", -28 + i * 7, 0.6, -33 - hash(i, 6) * 2, { cast: false, recv: false });
+    // (`lake: false`: a set that wraps this one brings its own water and far shore: life-of-jesus.js galilee-day)
+    const own = opts.lake === false, water = own ? null : box(60, 0.06, 26, "#4a86c0", 0, -0.1, -19, { cast: false, emissive: new THREE.Color("#0c2038") });
+    const glints = Array.from({ length: own ? 0 : 30 }, (_, i) => box(0.5 + hash(i, 1) * 0.6, 0.012, 0.06, "#dff0ff", (hash(i, 2) - 0.5) * 34, -0.06, -8 - hash(i, 3) * 18, { cast: false, recv: false }));
+    if (!own) for (let i = 0; i < 9; i++) box(7, 1.6 + hash(i, 5) * 2.2, 2, i % 2 ? "#8aa07a" : "#7a906a", -28 + i * 7, 0.6, -33 - hash(i, 6) * 2, { cast: false, recv: false });
     box(40, 0.1, 1.6, "#d8c89a", 0, -0.045, -5.6, { cast: false });                          // the beach
     // the hillside rises to the left in grassy terraces; a rock on the rise to sit or stand by
     for (let k = 0; k < 4; k++) box(7.5 - k * 1.5, 0.22, 5.4 - k * 0.9, G[(k + 1) % 4], -4.4 - k * 0.5, 0.11 + k * 0.22, -1.6 - k * 0.2);
@@ -295,7 +297,7 @@
         group: { pos: [1.9, 1.5, 1.9], look: [1.9, 0.6, -2.7] },               // the walker and three more round him                // on the two travelers at walk-1 and walk-2, the sea behind
         boat: { pos: [1.2, 1.9, -1.2], look: [3.2, 0.7, -5.2] },
       },
-      tick(t, idle) { glints.forEach((g, i) => { g.visible = Math.sin(idle * 1.4 + i * 2.1) > 0; g.position.x += Math.sin(idle * 0.5 + i) * 0.001; }); water.material.emissiveIntensity = 0.9 + Math.sin(idle * 0.8) * 0.1; },
+      tick(t, idle) { glints.forEach((g, i) => { g.visible = Math.sin(idle * 1.4 + i * 2.1) > 0; g.position.x += Math.sin(idle * 0.5 + i) * 0.001; }); if (water) water.material.emissiveIntensity = 0.9 + Math.sin(idle * 0.8) * 0.1; },
     };
   };
 

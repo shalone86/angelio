@@ -1,0 +1,360 @@
+# The seventh "What We Believe" lesson, a 3D click-along (Dec 21, 2026). Home base is the classroom; it cuts away to the
+# home at Nazareth, the lake where Jesus called the fishermen, the hills (Jesus telling a parable, then the shepherd and his
+# lost sheep), the crowd he fed, the boat in the storm, and a bedroom today (the anointing of the sick).
+# The cross and the resurrection have their own lessons next. No intro or outro. Computer voice. All characters are his.
+title: Jesus' Life and Miracles
+slug: the-life-of-jesus
+status: reviewed
+course: believe-3d
+number: 7
+excerpt: >-
+  Jesus grew up in Nazareth, called his friends to follow him, told stories about God, and did miracles. And he still helps us today! For kids.
+watch_id: the-life-of-jesus
+kits: [believe, after-christmas, jesse-tree, places-bible, places-world, life-of-jesus]
+kicker: What We Believe · Lesson 7
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+music:
+  song: joyful-bossa
+  volume: 0.08
+thumb:
+  bg: ["#1c3f6e", "#4a90c8", "#ffe2a0"]
+  title: "Jesus' Life and Miracles"
+  lead: "What We Believe"
+  cam: [0.0, 0.16, 1.0]
+  zoom: 1.3
+  hero:
+    - { kit: lake-boat, mast: false, scale: 0.72, pos: [0, 0, 0] }
+    - { figure: jesus-teach, size: 1.3, pos: [0.0, 0.42, 0.1], face: 0.0, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: peter-fisherman-idle, size: 1.1, pos: [-0.95, 0.42, 0], face: 0.25, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: john-fisherman-idle, size: 1.1, pos: [0.95, 0.42, 0], face: -0.25, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+stage:
+  set: classroom
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    # the class is a mix of children (his note, Dec 21)
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f0b632", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#4f9a48", shoes: "#3a2a20" } }
+    s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a5ac2", shoes: "#5a3a1e" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Jesus With Us" }
+    globe: { kit: globe, mark: table }
+  away:
+    nazareth:
+      set: nazareth-boy
+      cast:
+        joseph: { body: man-beard, figure: joseph-idle, mark: joseph, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        mary:   { body: woman, figure: mary-idle, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        jesus-boy: { body: child, figure: jesus-boy-idle, mark: boy, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    call:
+      set: galilee-day
+      cast:
+        jesus-c: { body: man-beard, figure: jesus-idle, mark: caller, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter:   { body: man, figure: peter-fisherman-idle, mark: fisher-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew:  { body: man, figure: andrew-fisherman-idle, mark: fisher-2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james:   { body: man-beard, figure: james-fisherman-idle, mark: fisher-3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john:    { body: man, figure: john-fisherman-idle, mark: fisher-4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+    tell:
+      set: parable-hills
+      cast:
+        jesus-p: { body: man-beard, figure: jesus-teach, mark: teller, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        e1: { body: woman, figure: woman-veil-idle, mark: ear-1, pose: sit, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#2a2020", shoes: "#2a2020" } }
+        e2: { body: child, figure: samuel-idle, mark: ear-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
+        e3: { body: child-girl, figure: manna-girl-idle, mark: ear-3, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060" } }
+        e4: { body: man-beard, figure: manna-father-idle, mark: ear-4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        e5: { body: woman, figure: naomi-idle, mark: ear-5, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#d8a878" } }
+    lost:
+      set: parable-hills
+      lost: true
+      cast:
+        shepherd: { body: man-beard, figure: shepherd-idle, mark: shepherd, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+      props:
+        flock: { kit: sheep-flock, mark: flock }
+        sheep: { kit: lost-sheep, mark: lost }
+    feed:
+      set: galilee-day
+      cast:
+        jesus-f: { body: man-beard, figure: jesus-bless, mark: giver, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew-f: { body: man, figure: andrew-fisherman-idle, mark: helper, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        boy-f: { body: child, figure: samuel-idle, mark: boy, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
+        f1: { body: woman, figure: woman-veil-idle, mark: sit-1, pose: sit, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        f2: { body: man-beard, figure: man-beard-idle, mark: sit-2, pose: sit-cross, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a", shirt: "#8a6a3a", belt: "#5a3b26", shoes: "#5a3b26" } }
+        f3: { body: child-girl, figure: child-girl-idle, mark: sit-3, pose: sit-long, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060", dress: "#a86a3a", shoes: "#5a3b26" } }
+        f4: { body: man-beard, figure: man-beard-idle, mark: sit-4, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#5a7a8a", belt: "#3a2a20", shoes: "#5a3b26" } }
+        f5: { body: woman, figure: woman-veil-idle, mark: sit-5, pose: sit-long, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#2a2020", shoes: "#2a2020" } }
+        f6: { body: man-beard, figure: man-beard-idle, mark: sit-6, pose: sit-cross, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080", shirt: "#7a8a4a", belt: "#5a3b26", shoes: "#5a3b26" } }
+        f7: { body: woman, figure: woman-veil-idle, mark: sit-7, pose: sit, recolor: { "#f4efe6": "#4a6a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#b89a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        f8: { body: man-beard, figure: man-beard-idle, mark: sit-8, pose: sit-long, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#9a5a4a", belt: "#3a2a20", shoes: "#5a3b26" } }
+      props:
+        food: { kit: loaves-fish, mark: food }
+    storm:
+      set: storm-boat
+      cast:
+        jesus-z: { body: man-beard, figure: jesus-asleep, mark: asleep, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        jesus-s: { body: man-beard, figure: jesus-teach, mark: back, halo: true, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-s:  { body: man, figure: peter-fisherman-idle, mark: m4, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew-s: { body: man, figure: andrew-fisherman-idle, mark: m1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james-s:  { body: man-beard, figure: james-fisherman-idle, mark: m2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john-s:   { body: man, figure: john-fisherman-idle, mark: m3, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+    anoint:
+      set: family-bedroom
+      sick: true
+      cast:
+        priest: { body: man, figure: priest-idle, mark: priest, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        gpa: { body: man, figure: old-man-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
+        mom: { body: woman, figure: woman-idle, mark: bedside-2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        son: { body: child, figure: child-idle, mark: bedside, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e8574a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. He grew up in Nazareth
+  - id: lead-1
+    say: God the Son became man. So what did he do here on earth? First, he was a child, just like you. The Catechism says
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-1
+    say: Jesus was "obedient" to his parents.
+    quote: { cite: Catechism 531, highlight: obedient }
+    cues:
+      - { at: 0, go: nazareth, camera: wide, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Jesus grew up in a little town called Nazareth, with Mary and Joseph. Obedient means he listened to them and did
+      what they asked. He prayed with his family, and he learned to work with his hands. When he grew up, people called
+      him the carpenter. For about thirty years, he lived a quiet life. So when you help at home, you are being like Jesus!
+    cues:
+      - { at: 0, camera: family, joseph: { head: left }, mary: { head: right } }
+      - { at: and he learned, camera: work }
+
+  - id: where
+    say: Where did Jesus grow up? In Jerusalem, in Nazareth, or in Egypt?
+    ask:
+      choose:
+        - { text: In Jerusalem, say: In Jerusalem }
+        - { text: In Nazareth, say: in Nazareth }
+        - { text: In Egypt, say: in Egypt }
+      answer: 2
+      recap: { say: "Where did Jesus grow up? In Jerusalem, in Nazareth, or in Egypt?", q: "Where did Jesus grow up?" }
+    cues: []
+
+  # 2. He called the apostles
+  - id: lead-2
+    say: >-
+      In Nazareth! Then, when Jesus was about thirty, John baptized him in the Jordan River, and he began to teach.
+      He called some friends to help him. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: hands-back }
+      - { at: An Eastern, dad: point }
+
+  - id: quote-2
+    say: Christ called twelve apostles (meaning those who are sent).
+    quote: { cite: Christ – Our Pascha 294, highlight: those who are sent }
+    cues:
+      # people who only stand each get a different standing pose (his rule, above all in a crowd); those holding things stay as they are
+      - { at: 0, go: call, camera: call, card: quote, andrew: arms-crossed, james: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Peter and his brother Andrew were fishermen. One day Jesus came walking by the lake. He told them, follow me, and
+      you will fish for people! He meant they would bring people to God. They left their nets right away and went with him.
+      So did two more brothers, James and John. Later, Jesus chose twelve of his followers to be his apostles, and he
+      sent them out to tell everyone the good news.
+    cues:
+      - { at: He told them, camera: called, peter: think }
+      - { at: They left, camera: call, peter: stand, andrew: hands-back, james: stand, john: arms-crossed }
+
+  - id: twelve
+    say: How many apostles did Jesus choose? Three, seven, or twelve?
+    ask:
+      choose:
+        - { text: Three, say: Three }
+        - { text: Seven, say: seven }
+        - { text: Twelve, say: twelve }
+      answer: 3
+      recap: { say: "How many apostles did Jesus choose? Three, seven, or twelve?", q: "How many apostles did Jesus choose?" }
+    cues: []
+
+  # 3. He taught with parables
+  - id: lead-3
+    say: Twelve! Everywhere he went, Jesus told stories about things people knew, like seeds, and bread, and sheep. The Eastern catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand }
+      - { at: The Eastern, dad: point }
+
+  - id: quote-3
+    say: Christ teaches about the kingdom of God in parables.
+    quote: { cite: Christ – Our Pascha 210, highlight: in parables }
+    cues:
+      - { at: 0, go: tell, camera: telling, card: quote, e1: { pose: sit }, e2: hands-back, e5: think }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      A parable is a story that teaches us about God. Here is one that Jesus told the people. A shepherd had a hundred sheep, and one of
+      them got lost. Did he say, oh well, I have plenty more? No! He looked, and looked, until he found it. And he was so
+      happy! God is like that shepherd. When we wander away from him, he comes looking for us. And he is full of joy
+      when we come back.
+    cues:
+      - { at: A shepherd had, go: lost, camera: looking, shepherd: { head: left } }
+      - { at: He looked, shepherd: { walk: search } }
+      - { at: And he was so, camera: found, light: sheep.found }
+
+  - id: sheep-q
+    say: What did the shepherd do when one sheep was lost? He looked until he found it, he stayed home, or he bought a new one?
+    ask:
+      choose:
+        - { text: He looked until he found it, say: He looked until he found it }
+        - { text: He stayed home, say: he stayed home }
+        - { text: He bought a new one, say: he bought a new one }
+      answer: 1
+      recap: { say: "What did the shepherd do when one sheep was lost? He looked until he found it, he stayed home, or he bought a new one?", q: "What did the shepherd do when one sheep was lost?" }
+    cues: []
+
+  # 4. He did miracles
+  - id: lead-4
+    say: He looked until he found it! And Jesus did wonderful things that only God can do. We call them miracles, or signs. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-4
+    say: The signs worked by Jesus attest that the Father has sent him.
+    quote: { cite: Catechism 548, highlight: the Father has sent him }
+    cues:
+      - { at: 0, go: feed, camera: feed, card: quote, andrew-f: hands-back, boy-f: { head: left } }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Attest means show that it's true. One day, thousands of hungry people came to Jesus. A boy had five loaves of bread
+      and two fish. Jesus gave thanks and shared them, and everyone ate until they were full. Twelve baskets were left
+      over! Another time, Jesus was asleep in a boat when a big storm came. His friends were afraid, and they woke him up.
+      Jesus told the wind and the sea, be still! And everything was calm. A miracle is not a magic trick. It is a sign
+      that Jesus is the Son of God.
+    cues:
+      - { at: A boy had, camera: food, andrew-f: think }
+      - { at: Twelve baskets, camera: feed, light: food.baskets, andrew-f: arms-crossed, f3: sit, f5: sit-cross, f7: sit-long, f8: sit }
+      - { at: Another time, go: storm, camera: wide }
+      - { at: His friends, peter-s: { head: left, eyes: sad }, john-s: { head: left, eyes: sad }, andrew-s: { eyes: sad }, james-s: { eyes: sad } }
+      - { at: Jesus told, hide: jesus-z, show: jesus-s }
+      - { at: And everything, light: sea.calm, peter-s: { pose: think, eyes: normal }, john-s: { eyes: normal }, andrew-s: { pose: hands-back, eyes: normal }, james-s: { pose: arms-crossed, eyes: normal } }
+
+  - id: storm-q
+    say: What happened when Jesus told the storm to be still? The boat sank, the sea became calm, or the storm got louder?
+    ask:
+      choose:
+        - { text: The boat sank, say: The boat sank }
+        - { text: The sea became calm, say: the sea became calm }
+        - { text: The storm got louder, say: the storm got louder }
+      answer: 2
+      recap: { say: "What happened when Jesus told the storm to be still? The boat sank, the sea became calm, or the storm got louder?", q: "What happened when Jesus told the storm to be still?" }
+    cues: []
+
+  # 5. He still helps us, in the sacraments
+  - id: lead-5
+    say: The sea became calm! Jesus healed many sick people too. Does he still help us today? Yes! The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-5
+    say: in the sacraments Christ continues to "touch" us in order to heal us.
+    quote: { cite: Catechism 1504, highlight: in order to heal us }
+    cues:
+      - { at: 0, go: anoint, camera: wide, card: quote, mom: hold-close, son: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-5
+    say: >-
+      We can't see Jesus the way Peter did, but he is still with us. He comes to us in the sacraments. In Confession, he
+      forgives our sins. In Holy Communion, he feeds us with himself. And when someone is very sick, a priest comes to pray
+      and anoint them with holy oil. Jesus gives them strength and peace, and sometimes he heals their body too. Jesus
+      never stops taking care of us.
+    cues:
+      - { at: And when someone, camera: bedside, priest: bless }
+
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class asks, what do the miracles of Jesus show us? Which sentence goes on the board?
+      The miracles show that Jesus is God's Son. The miracles were only magic tricks. Or, Jesus never did any miracles?
+    ask:
+      choose:
+        - { text: "The miracles show that Jesus is God's Son.", say: "The miracles show that Jesus is God's Son" }
+        - { text: The miracles were only magic tricks., say: The miracles were only magic tricks }
+        - { text: Jesus never did any miracles., say: Jesus never did any miracles }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap:
+        say: True or false? Jesus stopped helping people a long time ago.
+        q: "True or false? Jesus stopped helping people a long time ago."
+        choose: ["True", "False"]
+        answer: 2
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside }, kid: { head: ahead } }
+      - { at: Your class, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up } }
+
+  - id: taught
+    say: Your class learned it! The miracles show that Jesus is God's Son. You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead } }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! Jesus still says to each of us, follow me. Thank you, Jesus, for taking care of us! See you next time.
+    cues:
+      - { at: 0, camera: end, dad: wave }
+
+sources:
+  - { id: life, label: "Catechism of the Catholic Church (the mysteries of Christ's life)", url: "https://www.vatican.va/archive/ENG0015/__P1L.HTM" }
+  - { id: healing, label: "Catechism of the Catholic Church (Christ the physician)", url: "https://www.vatican.va/archive/ENG0015/__P4K.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Jesus grew up in Nazareth, obeyed Mary and Joseph, and worked with his hands.
+    in: [lead-1, quote-1, explain-1, where]
+    quotes:
+      - { from: life, cite: CCC 531, text: "Jesus was \"obedient\" to his parents" }
+      - { from: life, cite: CCC 531, text: "a life of manual labour" }
+    note: Luke 2:51-52; "the carpenter" is Mark 6:3; "about thirty years of age" when he began is Luke 3:23.
+  - says: Jesus chose twelve apostles; apostle means someone who is sent.
+    in: [lead-2, quote-2, explain-2, twelve, goodbye]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 294, text: "Christ called twelve apostles (meaning those who are sent)." }
+    note: The four fishermen are Mark 1:16-20; the choosing of the Twelve is Mark 3:13-19.
+  - says: Jesus taught in parables; God looks for us like the shepherd who looked until he found his lost sheep.
+    in: [lead-3, quote-3, explain-3, sheep-q]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 210, text: "Christ teaches about the kingdom of God in parables." }
+    note: The lost sheep is Luke 15:3-7.
+  - says: The miracles are signs that the Father sent Jesus and that he is the Son of God; they are not magic.
+    in: [lead-4, quote-4, explain-4, storm-q, teach, taught]
+    quotes:
+      - { from: life, cite: CCC 548, text: "The signs worked by Jesus attest that the Father has sent him." }
+      - { from: life, cite: CCC 548, text: "they bear witness that he is the Son of God" }
+      - { from: cop, cite: Christ – Our Pascha 211, text: "As a man he slept on the ship, and as God he rebuked the wind and the sea" }
+    note: The five loaves and two fish are John 6:1-15 (the boy is in John) and Mark 6:34-44; the storm is Mark 4:35-41.
+  - says: Jesus still touches and heals us in the sacraments.
+    in: [lead-5, quote-5, explain-5]
+    quotes:
+      - { from: healing, cite: CCC 1504, text: "in the sacraments Christ continues to \"touch\" us in order to heal us." }

@@ -66,7 +66,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Calvary shows Jesus and the two thieves on the crosses (`jesus-crucified`, `thief-crucified`, `thief-beard-crucified` at the `cross-…` marks). (Dec 20)
 - Small props (food, fish, baskets, a boat) are designed big, with many small blocks, and shrunk down: use `LessonCore.fine.put` (places-bible.js), never a few plain boxes. (Dec 20)
 - Someone at a desk sits on the stool with his hands forward (a `…-writing` figure). Table and desk legs are evenly spaced. (Dec 20)
-- A lying figure is only his front: everything behind the chest is deleted so it lies flat; nothing is moved forward or added (`lying()`; his pick, Dec 20).
+- A lying figure is only his front: everything behind the chest is deleted so it lies flat; nothing is moved forward or added (`lying()`; his pick, Dec 20) Use a `lying()` figure (`joseph-asleep`, `old-man-lying`...) with no `lie: true`; `lie: true` on a standing figure squashes the back into the chest instead (his reminder, Dec 21). Check that the whole head rests on the bed or the deck.
 - Every eye has the white shine and blinks (the engine does it): no eyebrows, no smiling-eye arch, no moving pupil (his picks, Dec 20).
 - Kneeling with other arms (forward, up in front, raised, out): use a `<body>-kneel-<pose>` figure, never a standing prayer pose on the floor. A child's arms are a sleeve and a hand (Dec 20).
 - The sign of the cross is a cue (`cross`, or `cross-east` in a Byzantine church), never a wave or a reach standing in for it (Dec 20).
@@ -124,3 +124,10 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Shadows are soft in every lesson: the engine sets it (`softShadows`, `softLight` in core.js). A kit only says `castShadow = true` and the shadow camera's size; its own mapSize, bias and radius are ignored. One shadow-casting light per set (his note, Dec 21).
 - A halo is light, never a solid block: see-through, brightest by the head, with a glow around it, and no block walls inside (his notes, Dec 21). Lessons and thumbnails both draw it with `haloLight` in core.js, for any figure with his gold halo; check the thumbnail too. Anything else see-through made of blocks uses `skinOf` (outside faces only) and a depth pass.
 - Hair moves as one piece: it bends, and never comes apart into blocks, also at the neck when the head turns (his note, Dec 21).
+- Pose cues are a must, above all with a large crowd: check every scene for people all standing (or sitting) the same way (his reminder, Dec 21). In a storm or another fright use `eyes: sad`, not a relaxed pose.
+- Every pose bobs, also sitting, kneeling, blessing, a child's and a big-bearded man's: the engine makes the second frame itself (`bobOf` in core.js). It needs the eyes, so hair is never the eye color (Dec 21).
+- A head cloth with a cord (shepherd) is one piece: it turns and bobs with his head and never swings by itself (Dec 21).
+- Sheep are his sheep from the Diorama and Monastery Porter (`LessonCore.animal(THREE, "sheep-a" | "sheep-b")`, kit `sheep-flock`), and they walk; the old blocky `flock` is out (Dec 21).
+- A lake is one smooth surface with waves, ripples and foam, never loose blocks; its far shore is green hills with trees and houses, never a row of gray boxes (`lake`, `farShore` in kits/life-of-jesus.js) (Dec 21).
+- The computer voice sometimes stops inside a sentence's last word ("told"): qwen_say.py now tries again; listen to sentence ends (Dec 21).
+- An old man's white or gray beard turns and bobs with his face, also when it isn't his hair color (Peter's stayed on his shirt): the engine finds it (`oldBeard` in core.js) (Dec 21).

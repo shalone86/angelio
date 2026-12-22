@@ -51,14 +51,15 @@
         xr.setPixelRatio(1); xr.setSize(W, H, false); xr.shadowMap.enabled = true; xr.shadowMap.type = THREE.PCFSoftShadowMap;
         const xs = LessonCore.buildStage(THREE, P.lesson, { images: P.images, makeCanvas: P.newCanvas });
         xs.camera.aspect = W / H; xs.camera.updateProjectionMatrix();
-        const comp = P.newCanvas(W, H), c2 = comp.getContext("2d");
+        const comp = P.newCanvas(W, H), c2 = comp.getContext("2d"), over = P.newCanvas(W, H), co = over.getContext("2d");   // drawOverlay clears its canvas first, so the words get their own (drawn over the picture)
         let blobs = [];
         for (let i = 0; i < N; i++) {
           if (stop) throw new Error("stopped");
           const ft = i / FPS, st = xs.update(ft, ft);
           xr.render(xs.scene, xs.camera);
           c2.drawImage(xc, 0, 0);
-          P.drawOverlay(c2, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, live: false, now: ft, video: true });
+          P.drawOverlay(co, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, live: false, now: ft, video: true });
+          c2.drawImage(over, 0, 0);
           blobs.push(await jpeg(comp));
           if (blobs.length === 30 || i === N - 1) {
             await send("frames", batch(blobs)); blobs = [];

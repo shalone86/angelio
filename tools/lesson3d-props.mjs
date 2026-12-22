@@ -24,12 +24,14 @@ export const LESSON3D_PROPS = {
   "latin-window-side-chalice": { slug: "lesson-latin-window-side-chalice", file: "latin.js" },
   "king-cake": { slug: "lesson-king-cake", file: "three-kings.js" },
   "kings-sweets": { slug: "lesson-kings-sweets", file: "three-kings.js" },
+  "loaves-fish": { slug: "lesson-loaves-fish", file: "life-of-jesus.js", needs: ["christmas.js", "places-bible.js"] },
+  "lake-boat": { slug: "lesson-lake-boat", file: "life-of-jesus.js" },
 };
 
 const ctx = { console };
 ctx.globalThis = ctx;
 vm.createContext(ctx);
-for (const f of ["core.js", ...new Set(Object.values(LESSON3D_PROPS).map((p) => `kits/${p.file}`))])
+for (const f of ["core.js", ...new Set(Object.values(LESSON3D_PROPS).flatMap((p) => [...(p.needs || []), p.file].map((f) => `kits/${f}`)))])
   vm.runInContext(fs.readFileSync(path.join(root, "workshop", "three", f), "utf8"), ctx, { filename: f });
 
 const out = path.join(root, "hub", "public", "studio", "lesson3d");
