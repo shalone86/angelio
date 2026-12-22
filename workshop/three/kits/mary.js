@@ -2,17 +2,17 @@
 // Places and props only: the people are his.
 //   SETS["mary-east-west"]  one hall with two shrines side by side, the same size: on the left an Eastern one (the icon of the
 //                           Theotokos in a carved golden frame, an embroidered cloth over it, an oil lamp, thin candles), on the
-//                           right a Roman Catholic one (his statue of Mary in a stone niche with twelve stars, stained glass,
+//                           right a Roman Catholic one (a statue of Mary in a stone niche with twelve stars, stained glass,
 //                           votive candles). Marks: east-1…east-3, west-1…west-3. Shots: wide, icon, statue.
-//                           Needs opts.statues.mary (three.mjs gives it to every set).
 //   SETS["mary-home"]       the house at Nazareth (after-christmas.js) with clay water jars inside, and an olive tree, a well and
 //                           lavender outside its door. Extra shot: sky (room for a card above the people).
 //   SETS["mary-heaven"]     heaven (places-world.js) with Mary beside Jesus. Marks: jesus, mary. Extra shots: sky, together.
 //   SETS["mary-bethlehem"]  the cave at Bethlehem (christmas.js) with the swaddled baby (pentecost.js) for Mary's arms. Marks:
-//                           mother, father. Held: baby. Extra shot: mother.
+//                           mother (holding him: her pose must be `arms-crossed`), father. Extra shot: mother.
 //   SETS["mary-cross"]      Good Friday (the-cross.js), its shots `wide` and `foot` a little lower and further back.
 //   SETS["mary-room"]       the upper room (pentecost.js) with the extra shot ask.
 //                           (`ask` and `ask-icon` in these sets: room on the screen for the answers of a question.)
+//   PROPS["mary-statue"]    the statue of Mary by itself (`v`: the size of a block). Has a .vox.
 //   PROPS["theotokos-icon"] the icon by itself (`v`: the size of a block). Has a .vox.
 (function (root) {
   "use strict";
@@ -79,6 +79,48 @@
   PROPS["theotokos-icon"] = function (THREE, { spec } = {}) { const group = new THREE.Group(); group.add(iconMesh(THREE, spec?.v ?? 0.024)); return { group }; };
   PROPS["theotokos-icon"].vox = iconVox;
 
+  // ───────── the statue of Mary: painted plaster, in as many blocks as the icon. A white dress with a blue sash, a blue mantle
+  // over her head with a gold hem, her hands joined, on a low round base. His proportions: a big head, plain eyes, no mouth. ─────────
+  const statueVox = () => {
+    const solid = new Map(), K = (x, y, z) => x + "," + y + "," + z, set = (x, y, z, c) => solid.set(K(x, y, z), [x, y, z, c]);
+    const WHITE = ["#f6f1e6", "#f1ebde", "#faf6ee"], FOLD = "#d9d0bf", BLUE = ["#4f7dbb", "#4a77b4", "#5583c1"], DEEP = "#3a6199", GOLD = "#e0b040", SKIN = "#e4b78e", SHADE = "#c8966c", HAIR = "#6b4528", EYE = "#2a1a10";
+    const lerp = (a, b, k) => a + (b - a) * Math.max(0, Math.min(1, k));
+    for (let y = 0; y < 5; y++) { const r = y < 3 ? 15.5 : 14.3; for (let x = -16; x <= 16; x++) for (let z = -13; z <= 13; z++) if ((x / r) ** 2 + (z / (r * 0.8)) ** 2 <= 1) set(x, y, z, y === 3 ? GOLD : pick(["#e6dcc8", "#ddd2bc"], x >> 1, y, z >> 1)); }   // the base
+    // the dress and the mantle, wide at the hem and narrow at the shoulders
+    for (let y = 5; y <= 38; y++) {
+      const k = (y - 5) / 33, rx = lerp(13.6, 10.6, k * 1.1), rz = lerp(9.8, 7.4, k * 1.2);
+      for (let x = -17; x <= 17; x++) for (let z = -14; z <= 14; z++) {
+        const ax = Math.abs(x), open = lerp(8.6, 4.6, k), inDress = (x / (rx - 1.6)) ** 2 + (z / (rz - 1.2)) ** 2 <= 1, inCloak = (x / rx) ** 2 + (z / rz) ** 2 <= 1;
+        if (inCloak && (z < 0 || ax > open)) { const edge = z > 0 && ax <= open + 1, hem = y < 6; set(x, y, z, edge || hem ? GOLD : (x * 3 + z * 2 + 200) % 11 === 0 ? DEEP : pick(BLUE, x >> 1, y >> 2, z >> 1)); }
+        else if (inDress) set(x, y, z, y === 5 ? GOLD : (ax === 3 || ax === 6) && y < 24 ? FOLD : pick(WHITE, x >> 1, y >> 1, z >> 1));
+      }
+    }
+    // the head under the mantle: a rounded block, open at the front for her face
+    const HY = 48;
+    for (let x = -13; x <= 13; x++) for (let y = 36; y <= 62; y++) for (let z = -11; z <= 9; z++) {
+      const q = (Math.abs(x) / 12.6) ** 3 + (Math.abs(y - HY - 0.5) / 13) ** 3 + (Math.abs(z + 1) / 10) ** 3; if (q > 1) continue;
+      const f = Math.max(Math.abs(x) / 8.6, y > HY ? (y - HY) / 8.6 : (HY - y) / 8.2), g = (Math.min(1, Math.abs(x) / 8.6)) ** 4 + (Math.min(1, Math.abs(y - HY) / 8.6)) ** 4;
+      if (z > 4 && f <= 1 && g <= 1.15) continue;
+      if (z > 2 && y < HY - 7 && Math.abs(x) < 7) continue;                                                                      // open under her chin
+      const edge = z === Math.max(...[9, 8, 7, 6, 5].filter((q2) => (Math.abs(x) / 12.6) ** 3 + (Math.abs(y - HY - 0.5) / 13) ** 3 + (Math.abs(q2 + 1) / 10) ** 3 <= 1)) && y > HY - 9 && (Math.abs(x) / 9.7) ** 4 + (Math.abs(y - HY) / 9.7) ** 4 <= 1.15;
+      set(x, y, z, edge ? GOLD : (x * 2 + z * 3 + 300) % 13 === 0 && y < HY + 6 ? DEEP : pick(BLUE, x >> 1, y >> 2, z >> 1));
+    }
+    for (let x = -8; x <= 8; x++) for (let y = HY - 8; y <= HY + 8; y++) { if ((Math.abs(x) / 8.7) ** 4 + (Math.abs(y - HY) / 8.7) ** 4 > 1.15) continue;
+      const parting = y > HY + 7 - Math.abs(x) * 0.0 || (Math.abs(x) >= 4 && y > HY + 5) || (Math.abs(x) >= 7 && y > HY + 1); for (let z = 2; z <= (parting ? 6 : 5); z++) set(x, y, z, parting ? HAIR : y < HY - 6 ? SHADE : SKIN); }
+    for (const e of [-1, 1]) for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) set((e < 0 ? -5 : 3) + i, HY - 2 + j, 5, i === 1 + (e > 0 ? 1 : 1) && j === 3 ? "#ffffff" : EYE);
+    for (const e of [-1, 1]) for (let i = 0; i < 2; i++) set(e < 0 ? -6 + i : 5 + i, HY - 4, 5, "#e8b196");                                       // a little warmth on her cheeks
+    // the sleeves from both sides, and her two hands joined and pointing up
+    for (const e of [-1, 1]) for (let i = 0; i < 8; i++) for (let j = -2; j <= 2; j++) for (let l = -2; l <= 2; l++) { if (Math.abs(j) + Math.abs(l) > 3) continue; set(e * (11 - i), 22 + (i >> 1) + j, 6 + (i >> 1) + l, i > 6 ? GOLD : pick(WHITE, i, j, l)); }
+    for (let y = 25; y <= 34; y++) { const w = y > 32 ? 1 : y > 30 ? 2 : 3; for (let x = -w; x <= w; x++) for (let z = 8; z <= 12 - (y > 31 ? 1 : 0); z++) set(x, y, z, x === 0 && z >= 11 ? SHADE : SKIN); }
+    // a blue sash, tied, with its two ends hanging down the dress
+    for (let y = 9; y <= 21; y++) for (const x of [-2, -1, 1, 2]) { let z = 13; while (z > 0 && !solid.has(K(x, y, z))) z--; set(x, y, z + 1, y < 11 ? GOLD : BLUE[y % 3]); }
+    const v = new Vox();                                                    // only the blocks that can be seen
+    for (const [x, y, z, c] of solid.values()) if ([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].some(([a, b, d]) => !solid.has(K(x + a, y + b, z + d)))) v.set(x, y, z, c);
+    return v;
+  };
+  PROPS["mary-statue"] = function (THREE, { spec } = {}) { const group = new THREE.Group(); group.add(statueVox().mesh(THREE, spec?.v ?? 0.022)); return { group }; };
+  PROPS["mary-statue"].vox = statueVox;
+
   // a jug of flowers: lilies and roses, the same on both sides
   const flowersVox = (seed) => {
     const v = new Vox(), P = [["#ffffff", "#f4eee0"], ["#e88aa8", "#f0a8bc"], ["#6a9ae0", "#8ab4ee"]];
@@ -108,7 +150,7 @@
       if (x < 0) {
         wall.set(x, y, 0, paint(x, y));
       } else {
-        if (pointed(x, y, RX / V, 12, 15, 39)) { wall.set(x, y, -5, y % 7 === 3 && x % 7 === 3 ? "#e8c860" : pick(["#3a66a8", "#3c6aae", "#3862a2"], x >> 1, y >> 1)); continue; }
+        if (pointed(x, y, RX / V, 12, 15, 39)) { wall.set(x, y, -5, y % 7 === 3 && x % 7 === 3 ? "#e8c860" : pick(["#8c3b46", "#863742", "#923f4a"], x >> 1, y >> 1)); continue; }
         const rim = pointed(x, y, RX / V, 14, 15, 39);
         wall.set(x, y, rim ? 1 : 0, rim ? ((x + y) % 5 === 0 ? "#b8a988" : "#efe6d2") : stone(x, y)); if (rim) for (let z = -4; z <= 0; z++) wall.set(x, y, z, "#ddd2ba");
       }
@@ -145,18 +187,13 @@
     const stand = (cx) => { box(0.34, 0.04, 0.34, "#a8802a", cx, 0.02, WZ + 1.2); box(0.06, 0.5, 0.06, "#c9a640", cx, 0.29, WZ + 1.2); };
     stand(EX); box(0.62, 0.05, 0.34, "#c9a640", EX, 0.555, WZ + 1.2); for (let i = 0; i < 10; i++) { const x = EX - 0.24 + (i % 5) * 0.12, z = WZ + 1.12 + (i > 4 ? 0.16 : 0), h = 0.15 + hash(i, 3) * 0.07; box(0.022, h, 0.022, "#f2dfa8", x, 0.58 + h / 2, z, { cast: false }); flame(x, 0.58 + h, z, 0.7); }
 
-    // ── West: his statue of Mary in the niche, twelve gold stars, stained glass on both sides ──
+    // ── West: the statue of Mary in the niche, twelve gold stars, stained glass on both sides ──
     box(2.0, 0.1, 0.62, "#e8e0d0", RX, 0.86, WZ + 0.42); box(1.84, 0.78, 0.5, "#cbbfa6", RX, 0.42, WZ + 0.38); for (const x of [-0.6, 0, 0.6]) { box(0.42, 0.5, 0.02, "#ddd3bd", RX + x, 0.43, WZ + 0.642, { cast: false }); box(0.05, 0.3, 0.02, "#d8a840", RX + x, 0.43, WZ + 0.655, { cast: false }); box(0.2, 0.05, 0.022, "#d8a840", RX + x, 0.48, WZ + 0.656, { cast: false }); }
-    const st = opts.statues?.mary, cells = st ? (Array.isArray(st[0]?.[0]) ? st[0] : st) : null, SZ = WZ + 0.3, SY = 1.2;
-    box(0.72, 0.28, 0.5, "#4a6a9a", RX, 1.05, SZ + 0.02); box(0.8, 0.05, 0.56, "#d8a840", RX, 0.945, SZ + 0.03);
-    if (cells) {                                                            // marble, as in the Latin church (latin.js), a little deeper so her face and veil read apart
-      const S = 0.15, m4 = new THREE.Matrix4(), col = new THREE.Color(), mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(S, S, S), new THREE.MeshPhongMaterial({ color: 0xffffff, shininess: 28, specular: new THREE.Color("#4a4640") }), cells.length);
-      const lo = Math.min(...cells.map((c) => c[1])), LIGHT = ["#cccc99", "#fad689", "#00ff00"], DARK = ["#0066ff", "#0b346e", "#255359"];
-      cells.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * S, (y - lo + 0.5) * S, z * S); mesh.setMatrixAt(j, m4); const k = String(c).toLowerCase(), h = hash(Math.round(x * 2), Math.round(y * 2), Math.round(z * 2)); col.set(k === "#ffd75e" ? "#c8962e" : LIGHT.includes(k) ? "#e6dccb" : k === "#0066ff" ? "#6a6156" : DARK.includes(k) ? "#8f8a88" : k === "#7b2333" ? "#a89f92" : "#b4b2b4"); if (!LIGHT.includes(k)) col.offsetHSL(0, 0, h > 0.85 ? 0.025 : h < 0.15 ? -0.03 : 0); mesh.setColorAt(j, col); });
-      mesh.castShadow = true; mesh.receiveShadow = true; mesh.position.set(RX, SY, SZ); scene.add(mesh);
-    }
+    const SZ = WZ + 0.3, SY = 1.19, SV = 0.0225;
+    box(0.86, 0.24, 0.62, "#e2d8c4", RX, 1.07, SZ + 0.03); box(0.94, 0.05, 0.7, "#d8a840", RX, 0.936, SZ + 0.035);
+    const sm = statueVox().mesh(THREE, SV, { material: new THREE.MeshPhongMaterial({ color: 0xffffff, shininess: 22, specular: new THREE.Color("#2c2a28") }) }); sm.position.set(RX - SV / 2, SY, SZ + 0.02); scene.add(sm);
     const starM = new THREE.MeshPhongMaterial({ color: "#f0c040", emissive: "#7a560a", shininess: 60 }), sg = new THREE.BoxGeometry(0.034, 0.034, 0.034);
-    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2 + Math.PI / 12; for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) { const m = new THREE.Mesh(sg, starM); m.position.set(RX + Math.cos(a) * 0.62 + dx * 0.034, SY + 0.86 + Math.sin(a) * 0.62 + dy * 0.034, WZ - 0.2); scene.add(m); } }
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2 + Math.PI / 12; for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) { const m = new THREE.Mesh(sg, starM); m.position.set(RX + Math.cos(a) * 0.56 + dx * 0.034, SY + 1.1 + Math.sin(a) * 0.56 + dy * 0.034, WZ - 0.2); scene.add(m); } }
     for (const [s, k] of [[-1, "chalice"], [1, "dove"]]) {
       const w = PROPS[`latin-window-side-${k}`].vox().mesh(THREE, 0.062, { mat: { emissive: new THREE.Color("#5a5a66") }, shadow: false }); w.position.set(RX + s * 1.62, 1.12, WZ + 0.05); scene.add(w);
     }
@@ -212,12 +249,17 @@
 
   // ───────── the cave at Bethlehem (christmas.js): Mary holds her Child ─────────
   SETS["mary-bethlehem"] = function (THREE, scene, opts) {
-    const base = SETS["bethlehem-cave"](THREE, scene, opts), baby = new THREE.Group(), m = PROPS["swaddled-baby"].vox().mesh(THREE, 0.025, { mat: { emissive: new THREE.Color("#4a4438") } });
-    m.rotation.z = -0.2; m.position.set(-0.15, 0.1, 0.4); baby.add(m); scene.add(baby); baby.position.set(0, -9, 0);
+    const base = SETS["bethlehem-cave"](THREE, scene, opts), AT = [-0.72, -0.1], TURN = 0.22, B = 0.15;
+    // her Child, her two sleeves and her two hands under him, in one piece against her body (her pose is `arms-crossed`, so her
+    // own arms come round behind him). It dips with her: every figure bobs one block on the same 0.6 s step (core.js, pose()).
+    const arms = new THREE.Group(), put = boxer(THREE, arms), m = PROPS["swaddled-baby"].vox().mesh(THREE, 0.0185, { mat: { emissive: new THREE.Color("#3a352c") } });
+    m.rotation.z = -0.12; m.position.set(-0.075, 0.45, 0.335); arms.add(m);
+    for (const s of [-1, 1]) { put(0.13, 0.14, 0.2, "#ffd75e", s * 0.275, 0.335, 0.255); put(0.15, 0.1, 0.14, "#d8a878", s * 0.165, 0.292, 0.375); put(0.15, 0.06, 0.05, "#d8a878", s * 0.165, 0.345, 0.465); }
+    arms.position.set(AT[0], 0, AT[1]); arms.rotation.y = TURN; scene.add(arms);
     const soft = new THREE.PointLight("#ffdcae", 0.55, 5, 1.2); soft.position.set(0.1, 1.5, 2.0); scene.add(soft);   // so their faces are easy to see
-    return { ...base, held: { ...(base.held || {}), baby }, marks: { ...base.marks, mother: { pos: [-0.72, 0, -0.1], face: 0.22 }, father: { pos: [0.68, 0, -0.25], face: -0.5 } },
+    return { ...base, marks: { ...base.marks, mother: { pos: [AT[0], 0, AT[1]], face: TURN }, father: { pos: [0.68, 0, -0.25], face: -0.5 } },
       shots: { ...base.shots, cave: { pos: [0.1, 1.5, 5.6], look: [0, 1.15, -0.9] }, mother: { pos: [0.05, 1.3, 3.6], look: [0, 0.56, -0.4] } },
-      tick(t, idle, since) { base.tick?.(t, idle, since); baby.position.set(0, -9, 0); baby.quaternion.identity(); } };
+      tick(t, idle, since) { base.tick?.(t, idle, since); arms.position.y = -B * (Math.floor(idle / 0.6) % 2); } };
   };
 
   // ───────── Good Friday (the-cross.js), seen so that everyone stands above the words ─────────

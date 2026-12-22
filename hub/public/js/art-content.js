@@ -832,6 +832,7 @@ export const CHECKLISTS = [
       { slug: "lesson-white-dove", label: "White dove, wings open", size: [24, 37], download: "lesson3d:lesson-white-dove", note: "Who Is the Holy Spirit?: the all-white dove that comes down over Jesus at the Jordan. The lesson moves its wings and gives it a soft glow." },
       { slug: "lesson-swaddled-baby", label: "Baby in white swaddling", size: [35, 14], download: "lesson3d:lesson-swaddled-baby", note: "Who Is the Holy Spirit?: the baby in the arms of the godmother, at Chrismation." },
       { slug: "lesson-theotokos-icon", label: "Icon of the Theotokos", size: [54, 64], download: "lesson3d:lesson-theotokos-icon", note: "Who Is Mary?: the icon of the Mother of God with the Child Jesus, in the Eastern shrine. Your colors for Mary: the red veil with gold stars and the blue dress. The red letters are Greek for Mother of God. The file itself is 54 wide and 70 tall." },
+      { slug: "lesson-mary-statue", label: "Statue of Mary", size: [31, 62], download: "lesson3d:lesson-mary-statue", note: "Who Is Mary?: the painted statue in the Roman shrine, beside the icon. A white dress, a blue mantle with a gold edge, her hands joined. Your own small marble statue stays in the Latin church." },
       { slug: "lesson-kings-sweets", label: "Sweets from the kings' parade", size: [21, 8], download: "lesson3d:lesson-kings-sweets", note: "How We Celebrate Three Kings Day: six wrapped sweets; the kings throw them to the children in the parade." },
     ],
   },

@@ -149,7 +149,7 @@ sections:
     say: She said yes to God! Then Jesus was born in Bethlehem. And who is Jesus? He is God! So the Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: { pose: stand, head: ahead }, kid: { pose: arms-crossed, head: ahead } }
-      - { at: Then Jesus, go: bethlehem, camera: cave, mary-b: hold-out, holds: { baby: mary-b } }
+      - { at: Then Jesus, go: bethlehem, camera: cave, mary-b: arms-crossed }
 
   - id: quote-2
     say: Mary is truly Mother of God
