@@ -77,7 +77,8 @@ videos:
   - id: what-is-the-resurrection-of-christ
     title: "Jesus Is Risen!"
     course: believe
-    status: script
+    status: done
+    note: "approved and sent to Watch & Sing Dec 21, 2026 (under 5 minutes: four points)"
     lesson: believe-3d/09-jesus-is-risen
     replaces: [what-is-the-resurrection-of-christ]
     voxels:
