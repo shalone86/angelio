@@ -296,13 +296,14 @@ videos:
         - {slug: eucharist-host, label: Chalice & Host, note: "The Bread of Life we receive in person"}
         - {slug: home-bed, label: Cozy bed, note: "Resting at home when sick"}
   - {id: what-are-the-beatitudes, title: "What Are the Beatitudes?", course: live, status: done, lesson: live-3d/05-what-are-the-beatitudes, note: "Made as a 3D click-along; approved and sent Dec 22, 2026"}
-  - {id: what-are-the-works-of-mercy, title: "What Are the Works of Mercy?", course: live, status: todo}
-  - {id: what-are-virtues, title: "What Are Virtues?", course: live, status: todo}
-  - id: what-is-penance
+  - {id: what-are-the-works-of-mercy, title: "What Are the Works of Mercy?", course: live, status: script, lesson: live-3d/06-what-are-the-works-of-mercy}
+  - {id: what-are-virtues, title: "What Are Virtues?", course: live, status: script, lesson: live-3d/07-what-are-virtues}
+  - id: sin-sorrow-and-forgiveness
     title: "Sin, Sorrow and Forgiveness"
     course: live
-    status: todo
-    replaces: [what-is-penance, what-are-some-ideas-for-penance]
+    status: script
+    lesson: live-3d/08-sin-sorrow-and-forgiveness
+    old: [what-is-penance, what-are-some-ideas-for-penance]
     voxels:
       characters:
         - {slug: priest-idle, label: Priest in Confession, note: "Forgiving sins and giving a penance"}

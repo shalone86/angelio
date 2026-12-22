@@ -1,0 +1,298 @@
+# "How We Live" lesson 8, a 3D click-along (Dec 2026). The two old videos "What Is Penance?" and "What Are
+# Some Ideas for Penance?" stay up in Classic Videos. It cuts away to a living room (a broken vase), the house of the lost
+# son's father (Luke 15), and Confession, East and West.
+# Home base is a monastery garden and the host is a monk (his picks, Dec 21, 2026). No intro or outro. Computer voice.
+title: "Sin, Sorrow and Forgiveness"
+slug: sin-sorrow-and-forgiveness
+status: draft
+course: live-3d
+number: 8
+excerpt: >-
+  What sin is, why being sorry matters, how Jesus forgives us in Confession, and how we make things right. With the story of the lost son. For kids.
+watch_id: sin-sorrow-and-forgiveness
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, christmas, after-christmas, life-of-jesus, ascension, pentecost, risen, the-church, how-we-live, mercy, mary, heaven-home, doing-good]
+kicker: How We Live · Lesson 8
+voice:
+  speaker: "qwen:live"
+  speed: 0.9
+music:
+  song: amazing-grace-lofi
+  volume: 0.08
+thumb:
+  bg: ["#14503a", "#3f9a5e", "#ffe2a0"]
+  lead: "Sin, Sorrow and"
+  title: "Forgiveness"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: joseph-idle, size: 1.55, pos: [-0.66, 0, 0], face: 0.45, recolor: { "#b8863b": "#8a3a3a", "#3f6b4a": "#5a3a24" }, look: { hair: "#c8c8c8", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: joseph-idle, size: 1.4, pos: [0.7, 0, 0.1], face: -0.45, recolor: { "#b8863b": "#7a6a4e", "#3f6b4a": "#5a4030" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+    - { kit: heart, whole: true, scale: 1.4, pos: [0.02, 1.62, -0.2] }
+stage:
+  set: cloister-class
+  cast:
+    monk: { body: man, figure: monk-brown-idle, mark: host, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    # the class is a mix of children (his note, Dec 21)
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#b06ac0", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#3a78c2", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8574a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Forgiveness" }
+  away:
+    room:
+      set: living-room
+      cat: true
+      cast:
+        leo: { body: child, figure: child-idle, mark: by-vase, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        mom-l: { body: woman, figure: woman-idle, mark: mom-in, recolor: { "#3399cc": skin }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    house:
+      set: fathers-house
+      cast:
+        father: { body: man-beard, figure: joseph-idle, mark: father, recolor: { "#b8863b": "#8a3a3a", "#3f6b4a": "#5a3a24" }, look: { hair: "#c8c8c8", eyes: "#2a1a10", skin: "#c89060" } }
+        son: { body: man-beard, figure: joseph-idle, mark: son-meet, recolor: { "#b8863b": "#7a6a4e", "#3f6b4a": "#5a4030" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+    east:
+      set: stole-confession
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-idle, mark: confessor, poses: { sheet: none }, paint: [[0.5, 1.5, 0.5, "#6a3a9a"], [0.5, 2.5, 0.5, "#6a3a9a"], [0.5, 3.5, 0.5, "#6a3a9a"]], look: { hair: "#4a3020", skin: "#c89060", eyes: "#2a1a10" } }
+        pen-e: { body: child-girl, figure: child-girl-idle, mark: penitent, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#e8a83a", shoes: "#3a2a20" } }
+    west:
+      set: kneeling-confession
+      cast:
+        priest-w: { body: man, figure: priest-idle, mark: confessor, pose: sit, look: { hair: "#5a5a5a", skin: "#e2b085", eyes: "#2a1a10" } }
+        pen-w: { body: man, figure: man-idle, mark: penitent, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    sorry:
+      set: living-room
+      cat: true
+      vase: broken
+      cast:
+        leo-2: { body: child, figure: child-idle, mark: leo, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        mom-2: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": skin }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. What sin is
+  - id: lead-1
+    say: Welcome, friends! Today's lesson has a sad part, and a very happy part. First, the sad part. Sometimes we choose to do wrong. That is called sin. The Catechism says
+    cues:
+      - { at: 0, camera: host, card: none, monk: wave, kid: hands-back }
+      - { at: First, camera: wide, monk: stand, kid: stand }
+      - { at: That is called, monk: hands-back }
+
+  - id: quote-1
+    say: it is failure in genuine love for God and neighbor
+    quote: { cite: Catechism 1849, highlight: "genuine love" }
+    cues:
+      - { at: 0, camera: host, card: quote, monk: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Look at Leo. Oops! Mom's vase falls and breaks. That was an accident, and an accident is not a sin. But then Mom asks, what happened? And Leo says, the cat did it!
+      That is a lie. Leo knows it is wrong, and he chooses to do it. That is a sin.
+    cues:
+      - { at: 0, go: room, camera: vase, leo: { head: ahead } }
+      - { at: Oops, light: vase.fall }
+      - { at: That was, leo: { head: down } }
+      - { at: But then, camera: wide, leo: { head: ahead }, mom-l: { walk: mom, speed: 1.3 } }
+      - { at: And Leo, camera: talk, leo: point, mom-l: stand }
+      - { at: That is a lie, leo: { pose: hands-back, head: down, eyes: sad } }
+      - { at: That is a sin, mom-l: arms-crossed }
+
+  - id: sin
+    say: "Which one is a sin? telling a lie on purpose, dropping a cup by accident, or getting a math problem wrong?"
+    ask:
+      choose:
+        - { text: "Telling a lie on purpose", say: "telling a lie on purpose" }
+        - { text: "Dropping a cup by accident", say: "dropping a cup by accident" }
+        - { text: "Getting a math problem wrong", say: "getting a math problem wrong" }
+      answer: 1
+      recap: { say: "Which one is a sin? telling a lie on purpose, dropping a cup by accident, or getting a math problem wrong?", q: "Which one is a sin?", cues: [{ at: 0, monk: think, kid: think }, { at: dropping a, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, monk: stand, kid: think }]
+  # 2. Being sorry
+  - id: lead-2
+    say: Telling a lie on purpose! Now Leo feels sad inside. That sorrow can help him, because it tells him to turn back to God. When we do, here is what we find out.
+    cues:
+      - { at: 0, go: home, camera: wide, monk: stand, kid: stand }
+      - { at: That sorrow, camera: host, monk: point }
+      - { at: When we do, monk: hands-back }
+
+  - id: quote-2
+    say: we come to know God as a loving and merciful Father
+    quote: { cite: "Christ – Our Pascha 780", highlight: "merciful Father" }
+    cues:
+      - { at: 0, card: quote, monk: stand }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Jesus told a story about this. A son took his father's money, went far away, and wasted it all. Then he was hungry, and sorry. So he went back
+      home. His father saw him far down the road, and ran to meet him! My son was lost, he said, and now he is found! God is like that
+      father. When we are sorry, he is so happy to have us back.
+    cues:
+      - { at: Jesus told, go: house, camera: wide, father: hands-back }
+      - { at: A son took, son: { walk: far, speed: 1.25 }, father: { pose: stand, head: left } }
+      - { at: So he went, camera: road, son: { walk: near, speed: 1.5 } }
+      - { at: His father, father: { pose: stand, head: left } }
+      - { at: and ran, camera: wide, father: { walk: father-meet, speed: 2.0 }, son: { walk: son-meet, speed: 1.6 } }
+      - { at: My son was, camera: meet, father: reach, son: hands-back }
+      - { at: God is like, father: stand, son: stand }
+
+  - id: father
+    say: "What did the father do when his son came home? he locked the door, he ran to meet him, or he hid in the house?"
+    ask:
+      choose:
+        - { text: "He locked the door", say: "he locked the door" }
+        - { text: "He ran to meet him", say: "he ran to meet him" }
+        - { text: "He hid in the house", say: "he hid in the house" }
+      answer: 2
+      recap: { say: "What did the father do when his son came home? he locked the door, he ran to meet him, or he hid in the house?", q: "What did the father do when his son came home?", cues: [{ at: 0, monk: stand, kid: hands-back }, { at: he hid, s2: think }] }
+    cues: [{ at: 0, go: home, camera: wide, monk: hands-back, kid: stand }]
+  # 3. Confession
+  - id: lead-3
+    say: He ran to meet him! Jesus gave us a special way to come back, too. After he rose from the dead, he told his apostles
+    cues:
+      - { at: 0, go: home, camera: wide, monk: hands-back, kid: stand }
+      - { at: After he, camera: host, monk: point }
+
+  - id: quote-3
+    say: If you forgive the sins of any, they are forgiven
+    quote: { cite: Catechism 976, highlight: "they are forgiven" }
+    cues:
+      - { at: 0, card: quote, monk: stand }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      When we are sorry, we tell our sins to the priest in Confession, and Jesus forgives us. Byzantine Catholics stand before the icon of Christ, with
+      the priest beside them. Roman Catholics often kneel by a screen. And the priest never, ever tells our sins to anyone!
+    cues:
+      - { at: 0, camera: wide, monk: hands-back, kid: hands-back }
+      - { at: Byzantine Catholics, go: east, camera: confession, light: stole.on }
+      - { at: Roman Catholics, go: west, camera: confession }
+      - { at: And the priest, go: home, camera: host, monk: arms-crossed, kid: stand }
+
+  - id: confession
+    say: "What happens in Confession? we take a test, we get a prize, or Jesus forgives us?"
+    ask:
+      choose:
+        - { text: "We take a test", say: "we take a test" }
+        - { text: "We get a prize", say: "we get a prize" }
+        - { text: "Jesus forgives us", say: "Jesus forgives us" }
+      answer: 3
+      recap: { say: "What happens in Confession? we take a test, we get a prize, or Jesus forgives us?", q: "What happens in Confession?", cues: [{ at: 0, monk: hands-back, kid: think }, { at: Jesus forgives, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, monk: point, kid: hands-back }]
+  # 4. Making it right
+  - id: lead-4
+    say: Jesus forgives us! Then the priest gives us a penance. That is a prayer to say, or a good thing to do. And we try to fix what we did wrong.
+    cues:
+      - { at: 0, go: home, camera: wide, monk: stand, kid: stand }
+      - { at: Then the, camera: host, monk: point }
+      - { at: And we try, monk: hands-back }
+
+  - id: quote-4
+    say: One must do what is possible in order to repair the harm
+    quote: { cite: Catechism 1459, highlight: "repair the harm" }
+    cues:
+      - { at: 0, card: quote, monk: stand }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      So Leo tells Mom the truth. I broke it, and I lied. I'm sorry! He helps her clean it up, and he gives her some flowers. And
+      Mom says, I forgive you, Leo. I love you! That is the happy part. God loves to forgive us.
+    cues:
+      - { at: 0, go: sorry, camera: talk, holds: { bouquet: leo-2 } }
+      - { at: He helps, light: vase.clean }
+      - { at: and he gives, leo-2: { walk: leo-near, speed: 0.9 } }
+      - { at: some flowers, leo-2: { pose: hold-one }, mom-2: { pose: hold-one }, holds: { bouquet: mom-2 } }
+      - { at: And, leo-2: hands-back }
+      - { at: That is the, go: home, camera: wide, monk: point, kid: wave }
+
+  - id: fix
+    say: "You broke something and lied about it. What should you do? blame your brother, tell the truth and help fix it, or hide the pieces?"
+    ask:
+      choose:
+        - { text: "Blame your brother", say: "blame your brother" }
+        - { text: "Tell the truth and help fix it", say: "tell the truth and help fix it" }
+        - { text: "Hide the pieces", say: "hide the pieces" }
+      answer: 2
+      recap: { say: "You broke something and lied about it. What should you do? blame your brother, tell the truth and help fix it, or hide the pieces?", q: "You broke something and lied about it. What should you do?", cues: [{ at: 0, monk: stand, kid: hands-back }, { at: tell the truth, s2: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, monk: think, kid: hands-back }]
+  - id: teach
+    say: >-
+      Tell the truth and help fix it! Now you're the teacher. What is the most important thing to remember? Which sentence goes on the board? We should hide our sins. God never forgives us. Or, God loves to forgive us?
+    ask:
+      choose:
+        - { text: "We should hide our sins.", say: "We should hide our sins" }
+        - { text: "God never forgives us.", say: "God never forgives us" }
+        - { text: "God loves to forgive us.", say: "God loves to forgive us" }
+      answer: 3
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? An accident is a sin."
+        q: "True or false? An accident is a sin."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, monk: think, kid: hands-back }, { at: is a sin, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], monk: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What is the most, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, monk: hands-back }
+      - { at: God never, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, monk: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", monk: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, monk: stand }
+
+  - id: goodbye
+    say: Great remembering! Tonight, think about your day. Say thank you to God, and tell him what you are sorry for. See you next time.
+    cues:
+      - { at: 0, camera: end, monk: stand, kid: stand, s1: stand }
+      - { at: Tonight, think, monk: point, kid: hands-back }
+      - { at: See you, monk: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: sin, label: "Catechism of the Catholic Church (the definition of sin)", url: "https://www.vatican.va/archive/ENG0015/__P6A.HTM" }
+  - { id: penance, label: "Catechism of the Catholic Church (the acts of the penitent)", url: "https://www.vatican.va/archive/ENG0015/__P4D.HTM" }
+  - { id: keys, label: "Catechism of the Catholic Church (the forgiveness of sins)", url: "https://www.vatican.va/archive/ENG0015/__P2D.HTM" }
+  - { id: seal, label: "Catechism of the Catholic Church (the priest never tells)", url: "https://www.vatican.va/archive/ENG0015/__P4E.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Sin is choosing to do what we know is wrong; it is a failure to love God and people. An accident is not a sin.
+    in: [lead-1, quote-1, explain-1, sin, teach]
+    quotes:
+      - { from: sin, cite: CCC 1849, text: "it is failure in genuine love for God and neighbor" }
+    note: A sin needs knowledge and a free choice (CCC 1857-1860).
+  - says: Being sorry turns us back to God, who is like the father of the lost son.
+    in: [lead-2, quote-2, explain-2, father]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 780, text: "In repentance, we come to know God as a loving and merciful Father." }
+      - { from: penance, cite: CCC 1451, text: "sorrow of the soul and detestation for the sin committed, together with the resolution not to sin again." }
+    note: The lost son is in Luke 15:11-32.
+  - says: Jesus gave his apostles the power to forgive sins; in Confession he forgives us through the priest, who never tells.
+    in: [lead-3, quote-3, explain-3, confession]
+    quotes:
+      - { from: keys, cite: CCC 976, text: "If you forgive the sins of any, they are forgiven" }
+      - { from: cop, cite: Christ – Our Pascha 456, text: "the priest is obliged to maintain the strictest secrecy" }
+  - says: The priest gives a penance, and we repair the harm we did.
+    in: [lead-4, quote-4, explain-4, fix]
+    quotes:
+      - { from: penance, cite: CCC 1459, text: "One must do what is possible in order to repair the harm" }

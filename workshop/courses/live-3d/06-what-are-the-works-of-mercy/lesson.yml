@@ -1,0 +1,305 @@
+# "How We Live" lesson 6, a 3D click-along (Dec 2026). It cuts away to a snowy street (soup and a warm coat),
+# a visit to a sick grandfather, a living room, a family at prayer and the Mount of Olives.
+# Home base is a monastery garden and the host is a monk (his picks, Dec 21, 2026). No intro or outro. Computer voice.
+title: "What Are the Works of Mercy?"
+slug: what-are-the-works-of-mercy
+status: draft
+course: live-3d
+number: 6
+excerpt: >-
+  Mercy is love that helps. The works of mercy for the body and the soul, and why helping someone in need is helping Jesus. For kids.
+watch_id: what-are-the-works-of-mercy
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, christmas, after-christmas, life-of-jesus, ascension, pentecost, risen, the-church, how-we-live, mercy, mary, heaven-home, doing-good]
+kicker: How We Live · Lesson 6
+voice:
+  speaker: "qwen:live"
+  speed: 0.9
+music:
+  song: praise-bright
+  volume: 0.08
+thumb:
+  bg: ["#14503a", "#3f9a5e", "#ffe2a0"]
+  lead: "What Are the"
+  title: "Works of Mercy?"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: child-girl-idle, size: 1.25, pos: [-0.62, 0, 0.1], face: 0.42, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e8574a", shoes: "#3a2a20" } }
+    - { figure: old-man-idle, size: 1.5, pos: [0.72, 0, 0], face: -0.42, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    - { kit: soup-bowl, scale: 1.5, pos: [0.0, 0.3, 0.75] }
+    - { kit: heart, whole: true, scale: 1.25, pos: [0.02, 1.5, -0.2] }
+stage:
+  set: cloister-class
+  cast:
+    monk: { body: man, figure: monk-brown-idle, mark: host, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    # the class is a mix of children (his note, Dec 21)
+    kid: { body: child, figure: child-idle, mark: kid, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#3a78c2", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f9a48", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Works of Mercy" }
+  away:
+    street:
+      set: mercy-street
+      cast:
+        man: { body: man, figure: old-man-idle, mark: man, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a7a5e", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        man-w: { body: man, figure: old-man-idle, mark: man, hidden: true, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ana: { body: child-girl, figure: child-girl-idle, mark: helper, pose: hold-close, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e8574a", shoes: "#3a2a20" } }
+        mum: { body: woman, figure: woman-idle, mark: coat-start, pose: hold-close, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#3a7a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        cook: { body: woman, figure: woman-idle, mark: server, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#c0702a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    sick:
+      set: sick-visit
+      cast:
+        gpa: { body: man, figure: old-man-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#e2b085", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
+        mia: { body: child-girl, figure: child-girl-idle, mark: visit, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
+        dad-v: { body: man-beard, figure: man-beard-idle, mark: visit-2, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    sofa:
+      set: living-room
+      cast:
+        gran: { body: woman, figure: old-woman-idle, mark: sofa-l, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#c8c8c8", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#5a4a8a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        nia: { body: child-girl, figure: child-girl-idle, mark: sofa-r, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e8574a", shoes: "#3a2a20" } }
+    praying:
+      set: family-remembers
+      night: true
+      cast:
+        ma: { body: woman, figure: woman-idle, mark: back-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        pa: { body: man-beard, figure: man-beard-idle, mark: back-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e2b888", shirt: "#7a4a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        bo: { body: child, figure: child-idle, mark: front-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+        sis: { body: child-girl, figure: child-girl-idle, mark: front-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#2a1a14", eyes: "#2a1a10", skin: "#e2b888", dress: "#e8a83a", shoes: "#3a2a20" } }
+    olives:
+      set: mount-of-olives
+      cast:
+        lord: { body: man-beard, figure: jesus-idle, mark: jesus, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-h: { body: man, figure: peter-fisherman-idle, mark: l1, pose: pray-standing, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-h: { body: man, figure: john-fisherman-idle, mark: r1, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        andrew-h: { body: man, figure: andrew-fisherman-idle, mark: l2, pose: think, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james-h: { body: man-beard, figure: james-fisherman-idle, mark: r2, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        philip-h: { body: man-beard, figure: joseph-idle, mark: l3, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart-h: { body: man-beard, figure: joseph-idle, mark: r6, pose: hands-back, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew-h: { body: man-beard, figure: man-beard-idle, mark: l4, pose: hands-back, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        thomas-h: { body: man, figure: man-idle, mark: r4, pose: think, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james-2-h: { body: man-beard, figure: man-beard-idle, mark: l5, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        jude-h: { body: man, figure: man-idle, mark: r5, pose: arms-crossed, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        simon-h: { body: man-beard, figure: man-beard-idle, mark: l6, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. What mercy is
+  - id: lead-1
+    say: Welcome back to our garden! Here is a beautiful word. Mercy! Mercy is love that helps. When someone is hurting, mercy does something about it. The Catechism says
+    cues:
+      - { at: 0, camera: host, card: none, monk: wave, kid: hands-back }
+      - { at: Here is a, monk: stand }
+      - { at: Mercy is, camera: wide, monk: point, kid: stand }
+      - { at: The Catechism, monk: hands-back }
+
+  - id: quote-1
+    say: The works of mercy are charitable actions by which we come to the aid of our neighbor
+    quote: { cite: Catechism 2447, highlight: "works of mercy" }
+    cues:
+      - { at: 0, camera: host, card: quote, monk: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Charitable means loving. So the works of mercy are loving things we do to help people. The Church has a list of
+      fourteen! Seven of them help the body, and seven help the soul.
+    cues:
+      - { at: 0, camera: wide, monk: hands-back, kid: { head: left } }
+      - { at: The Church, monk: point, kid: hands-back }
+
+  - id: what
+    say: "What are the works of mercy? loving things we do to help people, jobs we do for money, or games we play at school?"
+    ask:
+      choose:
+        - { text: "Loving things we do to help people", say: "loving things we do to help people" }
+        - { text: "Jobs we do for money", say: "jobs we do for money" }
+        - { text: "Games we play at school", say: "games we play at school" }
+      answer: 1
+      recap: { say: "What are the works of mercy? loving things we do to help people, jobs we do for money, or games we play at school?", q: "What are the works of mercy?", cues: [{ at: 0, monk: think, kid: think }, { at: jobs we, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, monk: stand, kid: think }]
+  # 2. For the body
+  - id: lead-2
+    say: Loving things we do to help people! First, the seven that help the body. Here is how the list begins.
+    cues:
+      - { at: 0, go: home, camera: wide, monk: stand, kid: stand }
+      - { at: First, camera: host, monk: point }
+
+  - id: quote-2
+    say: to feed the hungry, to give drink to the thirsty
+    quote: { cite: "Christ – Our Pascha 937", highlight: "feed the hungry" }
+    cues:
+      - { at: 0, card: quote, monk: stand }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Look! This man is cold, so Mom gives him a warm coat. He is hungry, too, so Ana gives him hot soup. That is mercy! We also visit people
+      who are sick, like Grandpa. We help people who have no home. We visit people in prison. And when someone dies, we go to
+      the funeral and pray.
+    cues:
+      - { at: Look, go: street, camera: wide, monk: stand, holds: { soup: ana, coat: mum } }
+      - { at: This man, mum: { walk: coat-giver, speed: 1.1 } }
+      - { at: warm coat, camera: give, holds: { coat: none }, hide: man, show: man-w, mum: { pose: stand } }
+      - { at: He is hungry, mum: { walk: mum-back, speed: 1.4 } }
+      - { at: so Ana, ana: { walk: giver, speed: 1.3 } }
+      - { at: hot soup, man-w: { pose: hold-close }, holds: { soup: man-w } }
+      - { at: That is, ana: hands-back, mum: stand }
+      - { at: We also, go: sick, camera: visit, holds: { flowers: mia } }
+      - { at: We help, go: home, camera: wide, monk: hands-back, kid: stand }
+      - { at: And when, monk: pray-standing, kid: pray-standing }
+
+  - id: hungry
+    say: "Someone is hungry. What is a work of mercy? walk away, give them food, or tell them a riddle?"
+    ask:
+      choose:
+        - { text: "Walk away", say: "walk away" }
+        - { text: "Give them food", say: "give them food" }
+        - { text: "Tell them a riddle", say: "tell them a riddle" }
+      answer: 2
+      recap: { say: "Someone is hungry. What is a work of mercy? walk away, give them food, or tell them a riddle?", q: "Someone is hungry. What is a work of mercy?", cues: [{ at: 0, monk: stand, kid: hands-back }, { at: tell them, s2: think }] }
+    cues: [{ at: 0, go: home, camera: wide, monk: hands-back, kid: stand }]
+  # 3. For the soul
+  - id: lead-3
+    say: Give them food! Now, the seven that help the soul. Here are two of them.
+    cues:
+      - { at: 0, go: home, camera: wide, monk: hands-back, kid: stand }
+      - { at: Here are, camera: host, monk: point }
+
+  - id: quote-3
+    say: to comfort the sorrowful, to sincerely forgive injuries
+    quote: { cite: "Christ – Our Pascha 937", highlight: "comfort the sorrowful" }
+    cues:
+      - { at: 0, card: quote, monk: stand }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Sorrowful means very sad. Look, Grandma is sad today. So Nia sits with her, and listens. Now Grandma feels better!
+      We also forgive people who hurt us, and we help them learn about God. And we pray for everyone, even people who have died.
+    cues:
+      - { at: 0, camera: host, monk: arms-crossed }
+      - { at: Look, go: sofa, camera: wide, monk: stand, nia: { head: right }, gran: { eyes: sad } }
+      - { at: So Nia, camera: sofa }
+      - { at: Now Grandma, gran: { eyes: normal, head: left } }
+      - { at: We also, go: home, camera: wide, monk: hands-back, kid: hands-back }
+      - { at: And we pray, go: praying, camera: praying }
+
+  - id: sad
+    say: "Your friend is sad. How can you help? laugh at them, run away, or sit with them and listen?"
+    ask:
+      choose:
+        - { text: "Laugh at them", say: "laugh at them" }
+        - { text: "Run away", say: "run away" }
+        - { text: "Sit with them and listen", say: "sit with them and listen" }
+      answer: 3
+      recap: { say: "Your friend is sad. How can you help? laugh at them, run away, or sit with them and listen?", q: "Your friend is sad. How can you help?", cues: [{ at: 0, monk: hands-back, kid: think }, { at: sit with, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, monk: point, kid: hands-back }]
+  # 4. We help Jesus
+  - id: lead-4
+    say: Sit with them and listen! And here is the best part. Jesus told his friends about the last day, when he will come as King. He will thank everyone who helped people in need. He will say
+    cues:
+      - { at: 0, go: home, camera: wide, monk: stand, kid: stand }
+      - { at: Jesus told, go: olives, camera: wide, lord: stand }
+      - { at: He will thank, lord: hands-back }
+
+  - id: quote-4
+    say: as you did it to one of the least of these my brethren, you did it to me.
+    quote: { cite: Catechism 678, highlight: "you did it to me" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      So when we help someone, we are helping Jesus! You can start today. Share your snack. Make a card for someone who is
+      sick. Or say a prayer for someone who is sad.
+    cues:
+      - { at: 0, go: home, camera: host, monk: point }
+      - { at: You can start, camera: wide, monk: stand, kid: hands-back }
+      - { at: Or say, monk: pray-standing, kid: pray-standing }
+
+  - id: jesus
+    say: "When we help someone in need, who are we also helping? nobody, Jesus, or only ourselves?"
+    ask:
+      choose:
+        - { text: "Nobody", say: "nobody" }
+        - { text: "Jesus", say: "Jesus" }
+        - { text: "Only ourselves", say: "only ourselves" }
+      answer: 2
+      recap: { say: "When we help someone in need, who are we also helping? nobody, Jesus, or only ourselves?", q: "When we help someone in need, who are we also helping?", cues: [{ at: 0, monk: stand, kid: hands-back }, { at: someone in, s1: think }] }
+    cues: [{ at: 0, go: home, camera: wide, monk: think, kid: hands-back }]
+  - id: teach
+    say: >-
+      Jesus! Now you're the teacher. What is mercy? Which sentence goes on the board? Mercy is love that helps. Mercy is only for grown-ups. Or, mercy means looking away?
+    ask:
+      choose:
+        - { text: "Mercy is love that helps.", say: "Mercy is love that helps" }
+        - { text: "Mercy is only for grown-ups.", say: "Mercy is only for grown-ups" }
+        - { text: "Mercy means looking away.", say: "Mercy means looking away" }
+      answer: 1
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? Praying for someone is a work of mercy."
+        q: "True or false? Praying for someone is a work of mercy."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, monk: think, kid: hands-back }, { at: is a work, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], monk: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What is mercy, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, monk: hands-back }
+      - { at: mercy means, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, monk: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", monk: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, monk: stand }
+
+  - id: goodbye
+    say: Great remembering! Today, do one work of mercy for someone near you. See you next time.
+    cues:
+      - { at: 0, camera: end, monk: stand, kid: stand, s1: stand }
+      - { at: Today, do, monk: point, kid: hands-back }
+      - { at: See you, monk: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: mercy, label: "Catechism of the Catholic Church (the works of mercy)", url: "https://www.vatican.va/archive/ENG0015/__P8F.HTM" }
+  - { id: last-day, label: "Catechism of the Catholic Church (the last day)", url: "https://www.vatican.va/archive/ENG0015/__P1W.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: The works of mercy are loving acts that help people in body and soul.
+    in: [lead-1, quote-1, explain-1, what, teach]
+    quotes:
+      - { from: mercy, cite: CCC 2447, text: "The works of mercy are charitable actions by which we come to the aid of our neighbor in his spiritual and bodily necessities." }
+      - { from: cop, cite: Christ – Our Pascha 937, text: "seven spiritual works of mercy and seven corporal works of mercy" }
+  - says: The seven works of mercy for the body.
+    in: [lead-2, quote-2, explain-2, hungry]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 937, text: "to feed the hungry, to give drink to the thirsty, to clothe the naked, to shelter the homeless, to minister to the sick, to visit the imprisoned, and to bury the dead" }
+  - says: The seven works of mercy for the soul; praying for the living and the dead is one of them.
+    in: [lead-3, quote-3, explain-3, sad, teach]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 937, text: "to comfort the sorrowful, to sincerely forgive injuries, to bear wrongs patiently, and to pray for the living and the dead" }
+  - says: Helping someone in need is helping Jesus; he will say so on the last day.
+    in: [lead-4, quote-4, explain-4, jesus]
+    quotes:
+      - { from: last-day, cite: CCC 678, text: "as you did it to one of the least of these my brethren, you did it to me." }
+    note: Jesus said this on the Mount of Olives, to his disciples (Matthew 24:3, 25:31-46).
