@@ -191,7 +191,7 @@ def main():
         if qwen:                                                  # Qwen has no speed: slow it after, pitch kept (atempo)
             sr, raw, width = made[respelled(sent)]
             if abs(sp - 1) > 0.01:
-                long = round(len(raw) // width / sp) * width      # atempo swallows the last 15 ms or so: feed it silence, then cut that off
+                long = (round(len(raw) // width / sp) + int(sr * 0.06)) * width   # atempo comes out a little late: feed it silence, and keep 60 ms of it, or the last sound loses its end (his notes, Dec 22)
                 raw += bytes(int(sr * 0.2) * width)
                 raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", f"s{8 * width}le", "-ar", str(sr), "-ac", "1", "-i", "-",
                                       "-af", f"atempo={sp}", "-f", f"s{8 * width}le", "-"], input=raw, capture_output=True, check=True).stdout[:long]

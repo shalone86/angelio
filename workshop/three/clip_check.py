@@ -42,6 +42,17 @@ def stub(x, sr, text):
     return bool(quiet) and int((db[quiet[-1] + 1: last + 1] > -30).sum()) < 7
 
 
+def fade(x, sr, text):
+    """How long (ms) the last sound takes to die away, from 16 to 40 dB under the loud parts. "Together" and "another" that went
+    from full voice to nothing in 40 ms sounded cut off (his notes, Dec 22); a finished one takes 60 or more. None after a t, k, s…"""
+    word, n = re.sub(r"[^a-z]", "", (text.split() or [""])[-1].lower()), sr // 100
+    if len(x) < 20 * n or not word or re.search(SHORT, word):
+        return None
+    db = 20 * np.log10(np.sqrt((x[: len(x) // n * n].reshape(-1, n) ** 2).mean(1)) + 1e-6)
+    db -= np.sort(db)[-max(1, len(db) // 5):].mean()
+    return int(np.nonzero(db > -40)[0][-1] - np.nonzero(db > -16)[0][-1]) * 10
+
+
 def ending(x, sr, text=""):
     """How loud the voice still is (its last 50 ms, in dB under the sentence's loud parts) when it stops all at once,
     18 dB or more in 20 ms; -99 when it dies away as a finished word does. Only 70-1200 Hz counts: a final s or f may
@@ -51,6 +62,9 @@ def ending(x, sr, text=""):
         return -99.0
     if stub(x, sr, text):
         return 0.0
+    f = fade(x, sr, text)
+    if f is not None and f < 60:
+        return -10.0 - f / 10
     pad = np.zeros(sr // 5)
     spec = np.fft.rfft(np.concatenate([x, pad]))
     f = np.fft.rfftfreq(len(x) + len(pad), 1 / sr)

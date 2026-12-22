@@ -2,7 +2,7 @@
 # home in Nazareth (the angel Gabriel), the cave at Bethlehem, an Eastern shrine with an icon of the Theotokos beside a Roman
 # Catholic shrine with a statue of Mary (one picture, side by side), Calvary, the upper room at Pentecost, and heaven. We honor
 # Mary; we worship only God. God the Father is not drawn. No intro or outro. Computer voice. All characters are his.
-title: Who Is Mary?
+title: Who Is the Virgin Mary?
 slug: who-is-mary
 status: draft
 course: believe-3d
@@ -21,8 +21,8 @@ music:
   volume: 0.08
 thumb:
   bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
-  lead: "Who Is"
-  title: "Mary?"
+  lead: "Who Is the"
+  title: "Virgin Mary?"
   cam: [0.0, 0.06, 1.0]
   zoom: 1.2
   hero:
@@ -111,7 +111,7 @@ sections:
 
   # 1. Mary said yes
   - id: lead-1
-    say: Who is Mary? She is the mother of Jesus! Long ago, she lived in a little town called Nazareth. One day, God sent the angel Gabriel to Mary. The Catechism says
+    say: Who is the Virgin Mary? She is the mother of Jesus! Long ago, she lived in a little town called Nazareth. One day, God sent the angel Gabriel to Mary. The Catechism says
     cues:
       - { at: 0, camera: host, card: none, dad: wave, kid: hands-back }
       - { at: She is the, dad: stand }

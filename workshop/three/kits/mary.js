@@ -79,47 +79,7 @@
   PROPS["theotokos-icon"] = function (THREE, { spec } = {}) { const group = new THREE.Group(); group.add(iconMesh(THREE, spec?.v ?? 0.024)); return { group }; };
   PROPS["theotokos-icon"].vox = iconVox;
 
-  // ───────── the statue of Mary: painted plaster, in as many blocks as the icon. A white dress with a blue sash, a blue mantle
-  // over her head with a gold hem, her hands joined, on a low round base. His proportions: a big head, plain eyes, no mouth. ─────────
-  const statueVox = () => {
-    const solid = new Map(), K = (x, y, z) => x + "," + y + "," + z, set = (x, y, z, c) => solid.set(K(x, y, z), [x, y, z, c]);
-    const WHITE = ["#f6f1e6", "#f1ebde", "#faf6ee"], FOLD = "#d9d0bf", BLUE = ["#4f7dbb", "#4a77b4", "#5583c1"], DEEP = "#3a6199", GOLD = "#e0b040", SKIN = "#e4b78e", SHADE = "#c8966c", HAIR = "#6b4528", EYE = "#2a1a10";
-    const lerp = (a, b, k) => a + (b - a) * Math.max(0, Math.min(1, k));
-    for (let y = 0; y < 5; y++) { const r = y < 3 ? 15.5 : 14.3; for (let x = -16; x <= 16; x++) for (let z = -13; z <= 13; z++) if ((x / r) ** 2 + (z / (r * 0.8)) ** 2 <= 1) set(x, y, z, y === 3 ? GOLD : pick(["#e6dcc8", "#ddd2bc"], x >> 1, y, z >> 1)); }   // the base
-    // the dress and the mantle, wide at the hem and narrow at the shoulders
-    for (let y = 5; y <= 38; y++) {
-      const k = (y - 5) / 33, rx = lerp(13.6, 10.6, k * 1.1), rz = lerp(9.8, 7.4, k * 1.2);
-      for (let x = -17; x <= 17; x++) for (let z = -14; z <= 14; z++) {
-        const ax = Math.abs(x), open = lerp(8.6, 4.6, k), inDress = (x / (rx - 1.6)) ** 2 + (z / (rz - 1.2)) ** 2 <= 1, inCloak = (x / rx) ** 2 + (z / rz) ** 2 <= 1;
-        if (inCloak && (z < 0 || ax > open)) { const edge = z > 0 && ax <= open + 1, hem = y < 6; set(x, y, z, edge || hem ? GOLD : (x * 3 + z * 2 + 200) % 11 === 0 ? DEEP : pick(BLUE, x >> 1, y >> 2, z >> 1)); }
-        else if (inDress) set(x, y, z, y === 5 ? GOLD : (ax === 3 || ax === 6) && y < 24 ? FOLD : pick(WHITE, x >> 1, y >> 1, z >> 1));
-      }
-    }
-    // the head under the mantle: a rounded block, open at the front for her face
-    const HY = 48;
-    for (let x = -13; x <= 13; x++) for (let y = 36; y <= 62; y++) for (let z = -11; z <= 9; z++) {
-      const q = (Math.abs(x) / 12.6) ** 3 + (Math.abs(y - HY - 0.5) / 13) ** 3 + (Math.abs(z + 1) / 10) ** 3; if (q > 1) continue;
-      const f = Math.max(Math.abs(x) / 8.6, y > HY ? (y - HY) / 8.6 : (HY - y) / 8.2), g = (Math.min(1, Math.abs(x) / 8.6)) ** 4 + (Math.min(1, Math.abs(y - HY) / 8.6)) ** 4;
-      if (z > 4 && f <= 1 && g <= 1.15) continue;
-      if (z > 2 && y < HY - 7 && Math.abs(x) < 7) continue;                                                                      // open under her chin
-      const edge = z === Math.max(...[9, 8, 7, 6, 5].filter((q2) => (Math.abs(x) / 12.6) ** 3 + (Math.abs(y - HY - 0.5) / 13) ** 3 + (Math.abs(q2 + 1) / 10) ** 3 <= 1)) && y > HY - 9 && (Math.abs(x) / 9.7) ** 4 + (Math.abs(y - HY) / 9.7) ** 4 <= 1.15;
-      set(x, y, z, edge ? GOLD : (x * 2 + z * 3 + 300) % 13 === 0 && y < HY + 6 ? DEEP : pick(BLUE, x >> 1, y >> 2, z >> 1));
-    }
-    for (let x = -8; x <= 8; x++) for (let y = HY - 8; y <= HY + 8; y++) { if ((Math.abs(x) / 8.7) ** 4 + (Math.abs(y - HY) / 8.7) ** 4 > 1.15) continue;
-      const parting = y > HY + 7 - Math.abs(x) * 0.0 || (Math.abs(x) >= 4 && y > HY + 5) || (Math.abs(x) >= 7 && y > HY + 1); for (let z = 2; z <= (parting ? 6 : 5); z++) set(x, y, z, parting ? HAIR : y < HY - 6 ? SHADE : SKIN); }
-    for (const e of [-1, 1]) for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) set((e < 0 ? -5 : 3) + i, HY - 2 + j, 5, i === 1 + (e > 0 ? 1 : 1) && j === 3 ? "#ffffff" : EYE);
-    for (const e of [-1, 1]) for (let i = 0; i < 2; i++) set(e < 0 ? -6 + i : 5 + i, HY - 4, 5, "#e8b196");                                       // a little warmth on her cheeks
-    // the sleeves from both sides, and her two hands joined and pointing up
-    for (const e of [-1, 1]) for (let i = 0; i < 8; i++) for (let j = -2; j <= 2; j++) for (let l = -2; l <= 2; l++) { if (Math.abs(j) + Math.abs(l) > 3) continue; set(e * (11 - i), 22 + (i >> 1) + j, 6 + (i >> 1) + l, i > 6 ? GOLD : pick(WHITE, i, j, l)); }
-    for (let y = 25; y <= 34; y++) { const w = y > 32 ? 1 : y > 30 ? 2 : 3; for (let x = -w; x <= w; x++) for (let z = 8; z <= 12 - (y > 31 ? 1 : 0); z++) set(x, y, z, x === 0 && z >= 11 ? SHADE : SKIN); }
-    // a blue sash, tied, with its two ends hanging down the dress
-    for (let y = 9; y <= 21; y++) for (const x of [-2, -1, 1, 2]) { let z = 13; while (z > 0 && !solid.has(K(x, y, z))) z--; set(x, y, z + 1, y < 11 ? GOLD : BLUE[y % 3]); }
-    const v = new Vox();                                                    // only the blocks that can be seen
-    for (const [x, y, z, c] of solid.values()) if ([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].some(([a, b, d]) => !solid.has(K(x + a, y + b, z + d)))) v.set(x, y, z, c);
-    return v;
-  };
-  PROPS["mary-statue"] = function (THREE, { spec } = {}) { const group = new THREE.Group(); group.add(statueVox().mesh(THREE, spec?.v ?? 0.022)); return { group }; };
-  PROPS["mary-statue"].vox = statueVox;
+  const statueVox = () => PROPS["mary-statue"].vox();                              // the painted statue of Mary: latin.js, whose church has one too
 
   // a jug of flowers: lilies and roses, the same on both sides
   const flowersVox = (seed) => {

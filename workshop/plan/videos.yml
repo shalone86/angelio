@@ -126,7 +126,7 @@ videos:
       props:
         - {slug: silver-coins, label: Bag of silver coins, note: "Judas betraying Jesus"}
         - {slug: halo-crown, label: Golden halo, note: "Becoming a saint takes time and God's grace"}
-  - {id: who-is-mary, title: "Who Is Mary?", course: believe, status: todo, note: "Mother of God, Theotokos"}
+  - {id: who-is-mary, title: "Who Is the Virgin Mary?", course: believe, status: todo, note: "Mother of God, Theotokos"}
   - {id: what-is-heaven, title: "What Is Heaven?", course: believe, status: todo, note: "and the communion of saints"}
   - id: what-is-infallibility
     title: "What Is Infallibility?"

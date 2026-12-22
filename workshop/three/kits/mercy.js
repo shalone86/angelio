@@ -180,7 +180,8 @@
   SETS["toy-yard"] = function (THREE, scene, opts) {
     const base = SETS.schoolyard(THREE, scene, opts); scene.children[scene.children.length - 1].visible = false;   // its ball (the last thing the yard adds): they play with the truck
     const truck = new THREE.Group(), m = truckVox().mesh(THREE, 0.018); m.position.y = -6 * 0.018; truck.add(m);
-    truck.userData.box = new THREE.Vector3(0.48, 0.24, 0.24); truck.userData.arc = [0.12, 0.3]; truck.userData.grip = [0, 0, 0.24]; truck.position.set(0, -9, 0); scene.add(truck);
+    truck.userData.box = new THREE.Vector3(0.48, 0.24, 0.24); truck.userData.arc = [0.12, 0.3]; truck.userData.grip = [0, -0.1, 0.1];   // between the two hands of his hold-wide (hold-out put it through them)
+    truck.position.set(0, -9, 0); scene.add(truck);
     const A = [-0.62, -0.35], B = [0.5, -0.35];
     return { ...base, held: { ...(base.held || {}), truck },
       marks: { ...base.marks, taker: at(...A, B[0], B[1] + 1.1), owner: at(...B, A[0], A[1] + 1.1), friend: { pos: [-1.75, 0, -1.25], face: 0.6 }, tell: at(-0.55, -0.3, 0.5, 0.35), grown: at(0.55, -0.45, -0.55, 0.45) },

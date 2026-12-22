@@ -205,7 +205,15 @@
     box(18, 2.2, 0.6, dawn ? "#d8c49a" : "#6e6258", 6, 1.1, -12, { cast: false, recv: false }); for (let i = 0; i < 16; i++) box(0.5, 0.4, 0.62, dawn ? "#cbb588" : "#62564e", -2.4 + i * 1.1, 2.4, -12, { cast: false, recv: false });
     // the hill: a stepped mound of rock on the left, the crosses on top
     const hx = -2.6, hz = -3.2;
-    for (let k = 0; k < 5; k++) box(5.6 - k * 1.0, 0.36, 4.4 - k * 0.8, ROCK[k % 4], hx + k * 0.08, 0.18 + k * 0.36, hz - k * 0.1);
+    // its top is as wide as the three crosses: it was 1.6 wide, and the two side ones stood on air (his note, Dec 22)
+    for (let k = 0; k < 5; k++) box([5.8, 5.4, 5.0, 4.6, 4.2][k], 0.36, 4.4 - k * 0.8, ROCK[k % 4], hx + k * 0.075, 0.18 + k * 0.36, hz - k * 0.1);
+    for (let k = 0; k < 4; k++) for (let i = 0; i < 9; i++) {              // broken stones along each ledge, so it reads as rock, not stairs
+      const s = 0.12 + hash(i, k + 50) * 0.2, x = hx + k * 0.075 + (hash(i, k + 60) - 0.5) * ([5.8, 5.4, 5.0, 4.6][k] - 0.4);
+      box(s * 1.5, s, s, ROCK[(i + k + 1) % 4], x, 0.36 * (k + 1) + s / 2, hz - k * 0.1 + (4.4 - k * 0.8) / 2 - 0.16);
+    }
+    if (crosses) for (const dx of [-1.25, 0.3, 1.85]) for (let i = 0; i < 6; i++) {      // stones wedged round the foot of each cross
+      const a = i / 6 * Math.PI * 2 + dx, s = 0.1 + hash(i, dx * 10 + 90) * 0.08; box(s * 1.3, s, s, ROCK[i % 4], hx + dx + Math.cos(a) * 0.17, 1.8 + s / 2, hz - 0.36 + Math.sin(a) * 0.16);
+    }
     for (let i = 0; i < 14; i++) box(0.3 + hash(i, 1) * 0.4, 0.2 + hash(i, 2) * 0.3, 0.3 + hash(i, 3) * 0.3, ROCK[i % 4], hx - 3 + hash(i, 4) * 6, 0.12, hz + 2.3 + hash(i, 5) * 0.6);
     const top = 1.8;
     if (crosses) for (const [dx, h, dz] of [[-1.25, 2.2, -0.1], [0.3, 2.7, 0], [1.85, 2.2, -0.1]]) {
@@ -239,7 +247,7 @@
         "tomb-front": { pos: [tx - 1.1, 0, tz + 2.3], face: 2.7 }, "tomb-side": { pos: [tx - 2.4, 0, tz + 2.0], face: 2.4 },
         angel: { pos: [tx + 1.75, 0, tz + 1.35], face: -0.5 }, risen: { pos: [0.0, 0, 1.1], face: 0.3 }, garden: { pos: [2.6, 0, 1.2], face: Math.PI - 0.4 },
       },
-      solids: [[hx, hz, 5.6, 4.4, 1.8], [tx, tz - 0.6, 4.4, 2.0, 2.4], [5.6, -0.6, 0.4, 0.4, 2]],
+      solids: [[hx, hz, 5.8, 4.4, 1.8], [tx, tz - 0.6, 4.4, 2.0, 2.4], [5.6, -0.6, 0.4, 0.4, 2]],
       solidNames: ["the hill", "the rock of the tomb", "an olive tree"],
       shots: {
         wide: { pos: [0.6, 2.2, 7.2], look: [0, 1.5, -2.8] },

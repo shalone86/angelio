@@ -176,400 +176,432 @@
    "dur": 3.311
   },
   "explain-1": {
-   "text": "Heaven is being with God forever, with the Father, the Son, and the Holy Spirit. It is full of love and joy! Nobody is sick there, and nobody is lonely. It is better than anyone can imagine!",
-   "key": "qwen:storyteller|0.9|Heaven is being with God forever, with the Father, the Son, and the Holy Spirit. It is full of love and joy! Nobody is sick there, and nobody is lonely. It is better than anyone can imagine!",
+   "text": "Heaven is being with God, the Father, the Son, and the Holy Spirit. It is full of love and joy! Nobody is sick there, and nobody is lonely. It is better than anyone can imagine!",
+   "key": "qwen:storyteller|0.9|Heaven is being with God, the Father, the Son, and the Holy Spirit. It is full of love and joy! Nobody is sick there, and nobody is lonely. It is better than anyone can imagine!",
    "words": [
     [
-     0.786,
-     1.058,
+     1.078,
+     1.448,
      "Heaven"
     ],
     [
-     1.076,
-     1.202,
+     1.472,
+     1.643,
      "is"
     ],
     [
-     1.21,
-     1.434,
+     1.654,
+     1.959,
      "being"
     ],
     [
-     1.448,
-     1.623,
+     1.978,
+     2.216,
      "with"
     ],
     [
-     1.635,
-     1.81,
-     "God"
+     2.231,
+     2.469,
+     "God,"
     ],
     [
-     1.821,
-     2.142,
-     "forever,"
-    ],
-    [
-     2.269,
-     2.441,
-     "with"
-    ],
-    [
-     2.452,
-     2.576,
+     3.032,
+     3.237,
      "the"
     ],
     [
-     2.584,
-     2.803,
+     3.25,
+     3.612,
      "Father,"
     ],
     [
-     3.34,
-     3.426,
+     4.043,
+     4.267,
      "the"
     ],
     [
-     3.432,
-     3.552,
+     4.281,
+     4.591,
      "Son,"
     ],
     [
-     3.665,
-     4.049,
+     4.956,
+     5.116,
      "and"
     ],
     [
-     4.074,
-     4.351,
+     5.126,
+     5.242,
      "the"
     ],
     [
-     4.369,
-     4.967,
+     5.249,
+     5.498,
      "Holy"
     ],
     [
-     5.005,
-     5.71,
+     5.514,
+     5.807,
      "Spirit."
     ],
     [
-     6.677,
-     6.861,
+     6.826,
+     7.01,
      "It"
     ],
     [
-     6.873,
-     7.056,
+     7.022,
+     7.205,
      "is"
     ],
     [
-     7.068,
-     7.322,
+     7.217,
+     7.471,
      "full"
     ],
     [
-     7.338,
-     7.522,
+     7.487,
+     7.671,
      "of"
     ],
     [
-     7.534,
-     7.788,
+     7.683,
+     7.937,
      "love"
     ],
     [
-     7.804,
-     8.058,
+     7.953,
+     8.207,
      "and"
     ],
     [
-     8.075,
-     8.399,
+     8.224,
+     8.548,
      "joy!"
     ],
     [
-     9.506,
-     10.026,
+     9.715,
+     10.235,
      "Nobody"
     ],
     [
-     10.059,
-     10.237,
+     10.268,
+     10.446,
      "is"
     ],
     [
-     10.249,
-     10.495,
+     10.458,
+     10.704,
      "sick"
     ],
     [
-     10.511,
-     10.757,
+     10.72,
+     10.966,
      "there,"
     ],
     [
-     11.197,
-     11.409,
+     11.406,
+     11.623,
      "and"
     ],
     [
-     11.423,
-     11.871,
+     11.637,
+     12.095,
      "nobody"
     ],
     [
-     11.9,
-     12.053,
+     12.124,
+     12.281,
      "is"
     ],
     [
-     12.063,
-     12.452,
+     12.291,
+     12.688,
      "lonely."
     ],
     [
-     13.529,
-     13.676,
+     13.798,
+     13.945,
      "It"
     ],
     [
-     13.686,
-     13.833,
+     13.954,
+     14.101,
      "is"
     ],
     [
-     13.842,
-     14.102,
+     14.111,
+     14.371,
      "better"
     ],
     [
-     14.119,
-     14.322,
+     14.388,
+     14.591,
      "than"
     ],
     [
-     14.335,
-     14.709,
+     14.604,
+     14.978,
      "anyone"
     ],
     [
-     14.732,
-     14.936,
+     15.001,
+     15.205,
      "can"
     ],
     [
-     14.949,
-     15.379,
+     15.218,
+     15.648,
      "imagine!"
     ]
    ],
-   "dur": 15.599
+   "dur": 15.928
   },
   "what-is": {
-   "text": "What is heaven? A very big toy store, being with God forever, or a long nap on a cloud?",
-   "key": "qwen:storyteller|0.9|What is heaven? A very big toy store, being with God forever, or a long nap on a cloud?",
+   "text": "What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
+   "key": "qwen:storyteller|0.9|What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
    "words": [
     [
      0.817,
-     0.998,
+     0.999,
      "What"
     ],
     [
-     1.009,
-     1.14,
+     1.01,
+     1.141,
      "is"
     ],
     [
-     1.148,
-     1.429,
+     1.15,
+     1.432,
      "heaven?"
     ],
     [
-     2.445,
-     2.632,
+     2.713,
+     2.894,
      "A"
     ],
     [
-     2.644,
-     2.975,
+     2.906,
+     3.227,
      "very"
     ],
     [
-     2.997,
-     3.256,
+     3.247,
+     3.499,
      "big"
     ],
     [
-     3.272,
-     3.531,
+     3.515,
+     3.766,
      "toy"
     ],
     [
-     3.548,
-     3.879,
+     3.782,
+     4.103,
      "store,"
     ],
     [
-     4.399,
-     4.713,
+     4.231,
+     4.524,
      "being"
     ],
     [
-     4.733,
-     4.98,
+     4.543,
+     4.772,
      "with"
     ],
     [
-     4.995,
-     5.242,
-     "God"
+     4.787,
+     5.016,
+     "God,"
     ],
     [
-     5.258,
-     5.709,
-     "forever,"
-    ],
-    [
-     6.212,
-     6.386,
+     5.578,
+     5.74,
      "or"
     ],
     [
-     6.397,
-     6.571,
+     5.75,
+     5.911,
      "a"
     ],
     [
-     6.583,
-     6.824,
+     5.922,
+     6.145,
      "long"
     ],
     [
-     6.839,
-     7.08,
+     6.16,
+     6.383,
      "nap"
     ],
     [
-     7.096,
-     7.27,
+     6.397,
+     6.559,
      "on"
     ],
     [
-     7.281,
-     7.455,
+     6.569,
+     6.731,
      "a"
     ],
     [
-     7.467,
-     7.842,
+     6.741,
+     7.089,
      "cloud?"
     ]
    ],
-   "dur": 8.203
+   "dur": 7.346
   },
   "what-is-recap": {
-   "text": "What is heaven? A very big toy store, being with God forever, or a long nap on a cloud?",
-   "key": "qwen:storyteller|0.9|What is heaven? A very big toy store, being with God forever, or a long nap on a cloud?",
+   "text": "What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
+   "key": "qwen:storyteller|0.9|What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
    "words": [
     [
      0.817,
-     0.998,
+     0.999,
      "What"
     ],
     [
-     1.009,
-     1.14,
+     1.01,
+     1.141,
      "is"
     ],
     [
-     1.148,
-     1.429,
+     1.15,
+     1.432,
      "heaven?"
     ],
     [
-     2.445,
-     2.632,
+     2.713,
+     2.894,
      "A"
     ],
     [
-     2.644,
-     2.975,
+     2.906,
+     3.227,
      "very"
     ],
     [
-     2.997,
-     3.256,
+     3.247,
+     3.499,
      "big"
     ],
     [
-     3.272,
-     3.531,
+     3.515,
+     3.766,
      "toy"
     ],
     [
-     3.548,
-     3.879,
+     3.782,
+     4.103,
      "store,"
     ],
     [
-     4.399,
-     4.713,
+     4.231,
+     4.524,
      "being"
     ],
     [
-     4.733,
-     4.98,
+     4.543,
+     4.772,
      "with"
     ],
     [
-     4.995,
-     5.242,
-     "God"
+     4.787,
+     5.016,
+     "God,"
     ],
     [
-     5.258,
-     5.709,
-     "forever,"
-    ],
-    [
-     6.212,
-     6.386,
+     5.578,
+     5.74,
      "or"
     ],
     [
-     6.397,
-     6.571,
+     5.75,
+     5.911,
      "a"
     ],
     [
-     6.583,
-     6.824,
+     5.922,
+     6.145,
      "long"
     ],
     [
-     6.839,
-     7.08,
+     6.16,
+     6.383,
      "nap"
     ],
     [
-     7.096,
-     7.27,
+     6.397,
+     6.559,
      "on"
     ],
     [
-     7.281,
-     7.455,
+     6.569,
+     6.731,
      "a"
     ],
     [
-     7.467,
-     7.842,
+     6.741,
+     7.089,
      "cloud?"
     ]
    ],
-   "dur": 8.203
+   "dur": 7.346
+  },
+  "quote-2": {
+   "text": "all of us \u2026 form one family in Christ",
+   "key": "qwen:storyteller|0.81|all of us \u2026 form one family in Christ",
+   "words": [
+    [
+     0.272,
+     0.463,
+     "all"
+    ],
+    [
+     0.475,
+     0.666,
+     "of"
+    ],
+    [
+     0.679,
+     0.87,
+     "us"
+    ],
+    [
+     0.882,
+     1.0,
+     "\u2026"
+    ],
+    [
+     1.007,
+     1.345,
+     "form"
+    ],
+    [
+     1.367,
+     1.631,
+     "one"
+    ],
+    [
+     1.648,
+     2.133,
+     "family"
+    ],
+    [
+     2.164,
+     2.355,
+     "in"
+    ],
+    [
+     2.368,
+     2.853,
+     "Christ"
+    ]
+   ],
+   "dur": 2.915
   },
   "explain-2": {
    "text": "The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And you can ask them to pray for you. Saint Nicholas, pray for us! Saint Lucy, pray for us!",
@@ -1077,97 +1109,97 @@
      "us!"
     ],
     [
-     2.475,
-     2.743,
+     2.889,
+     3.097,
      "Now,"
     ],
     [
-     3.051,
-     3.248,
+     3.11,
+     3.318,
      "can"
     ],
     [
-     3.26,
-     3.403,
+     3.331,
+     3.482,
      "we"
     ],
     [
-     3.412,
-     3.609,
+     3.491,
+     3.699,
      "buy"
     ],
     [
-     3.621,
-     3.763,
+     3.712,
+     3.862,
      "a"
     ],
     [
-     3.772,
-     4.079,
+     3.872,
+     4.195,
      "ticket"
     ],
     [
-     4.098,
-     4.241,
+     4.216,
+     4.366,
      "to"
     ],
     [
-     4.25,
-     4.556,
+     4.375,
+     4.698,
      "heaven?"
     ],
     [
-     5.24,
-     5.626,
+     5.448,
+     5.835,
      "No!"
     ],
     [
-     6.182,
-     6.486,
+     6.451,
+     6.761,
      "Heaven"
     ],
     [
-     6.505,
-     6.646,
+     6.781,
+     6.925,
      "is"
     ],
     [
-     6.655,
-     6.796,
+     6.934,
+     7.078,
      "a"
     ],
     [
-     6.805,
-     7.054,
+     7.087,
+     7.341,
      "gift"
     ],
     [
-     7.07,
-     7.319,
+     7.358,
+     7.612,
      "from"
     ],
     [
-     7.335,
-     7.53,
+     7.628,
+     7.828,
      "God."
     ],
     [
-     8.742,
-     8.905,
+     9.071,
+     9.234,
      "The"
     ],
     [
-     8.915,
-     9.579,
+     9.244,
+     9.907,
      "Catechism"
     ],
     [
-     9.621,
-     9.846,
+     9.95,
+     10.175,
      "says"
     ]
    ],
-   "dur": 10.23
+   "dur": 10.619
   },
   "quote-3": {
    "text": "By his death and Resurrection, Jesus Christ has opened heaven to us.",
@@ -1877,8 +1909,8 @@
    "dur": 5.582
   },
   "explain-4": {
-   "text": "That means he will make the whole world new, and shining with his glory! God will raise up the people who have died. All who love him will live with him forever, body and soul. There will be no more tears, and no more pain. Everything will be new!",
-   "key": "qwen:storyteller|0.9|That means he will make the whole world new, and shining with his glory! God will raise up the people who have died. All who love him will live with him forever, body and soul. There will be no more tears, and no more pain. Everything will be new!",
+   "text": "That means he will make the whole world new, and shining with his glory! God will raise up the people who have died. Then there will be a new heaven and a new earth, together! All who love God will live there with him forever, body and soul. There will be no more tears, and no more pain.",
+   "key": "qwen:storyteller|0.9|That means he will make the whole world new, and shining with his glory! God will raise up the people who have died. Then there will be a new heaven and a new earth, together! All who love God will live there with him forever, body and soul. There will be no more tears, and no more pain.",
    "words": [
     [
      0.749,
@@ -1951,182 +1983,227 @@
      "glory!"
     ],
     [
-     6.084,
-     6.286,
+     6.144,
+     6.346,
      "God"
     ],
     [
-     6.299,
-     6.501,
+     6.359,
+     6.561,
      "will"
     ],
     [
-     6.514,
-     6.772,
+     6.574,
+     6.832,
      "raise"
     ],
     [
-     6.788,
-     6.934,
+     6.848,
+     6.994,
      "up"
     ],
     [
-     6.944,
-     7.089,
+     7.004,
+     7.149,
      "the"
     ],
     [
-     7.099,
-     7.413,
+     7.159,
+     7.473,
      "people"
     ],
     [
-     7.433,
-     7.579,
+     7.493,
+     7.639,
      "who"
     ],
     [
-     7.588,
-     7.79,
+     7.648,
+     7.85,
      "have"
     ],
     [
-     7.803,
-     8.061,
+     7.863,
+     8.121,
      "died."
     ],
     [
-     9.238,
-     9.405,
+     8.824,
+     9.034,
+     "Then"
+    ],
+    [
+     9.047,
+     9.257,
+     "there"
+    ],
+    [
+     9.271,
+     9.481,
+     "will"
+    ],
+    [
+     9.494,
+     9.646,
+     "be"
+    ],
+    [
+     9.656,
+     9.807,
+     "a"
+    ],
+    [
+     9.817,
+     9.969,
+     "new"
+    ],
+    [
+     9.978,
+     10.305,
+     "heaven"
+    ],
+    [
+     10.326,
+     10.536,
+     "and"
+    ],
+    [
+     10.55,
+     10.701,
+     "a"
+    ],
+    [
+     10.711,
+     10.863,
+     "new"
+    ],
+    [
+     10.872,
+     11.024,
+     "earth,"
+    ],
+    [
+     11.606,
+     12.0,
+     "together!"
+    ],
+    [
+     13.083,
+     13.257,
      "All"
     ],
     [
-     9.415,
-     9.582,
+     13.268,
+     13.443,
      "who"
     ],
     [
-     9.592,
-     9.823,
+     13.454,
+     13.696,
      "love"
     ],
     [
-     9.838,
-     10.068,
-     "him"
+     13.711,
+     13.953,
+     "God"
     ],
     [
-     10.083,
-     10.314,
+     13.968,
+     14.21,
      "will"
     ],
     [
-     10.329,
-     10.623,
+     14.226,
+     14.534,
      "live"
     ],
     [
-     10.642,
-     10.873,
+     14.554,
+     14.796,
+     "there"
+    ],
+    [
+     14.811,
+     15.053,
      "with"
     ],
     [
-     10.888,
-     11.118,
+     15.068,
+     15.31,
      "him"
     ],
     [
-     11.133,
-     11.556,
+     15.326,
+     15.769,
      "forever,"
     ],
     [
-     11.882,
-     12.163,
+     16.374,
+     16.637,
      "body"
     ],
     [
-     12.18,
-     12.4,
+     16.654,
+     16.86,
      "and"
     ],
     [
-     12.414,
-     12.694,
+     16.873,
+     17.137,
      "soul."
     ],
     [
-     13.767,
-     13.992,
+     18.238,
+     18.464,
      "There"
     ],
     [
-     14.007,
-     14.232,
+     18.478,
+     18.704,
      "will"
     ],
     [
-     14.247,
-     14.41,
+     18.718,
+     18.881,
      "be"
     ],
     [
-     14.42,
-     14.646,
+     18.891,
+     19.117,
      "no"
     ],
     [
-     14.66,
-     14.886,
+     19.131,
+     19.357,
      "more"
     ],
     [
-     14.9,
-     15.188,
+     19.371,
+     19.659,
      "tears,"
     ],
     [
-     15.388,
-     15.604,
+     19.859,
+     20.075,
      "and"
     ],
     [
-     15.618,
-     15.834,
+     20.089,
+     20.305,
      "no"
     ],
     [
-     15.847,
-     16.063,
+     20.319,
+     20.535,
      "more"
     ],
     [
-     16.077,
-     16.353,
+     20.548,
+     20.824,
      "pain."
-    ],
-    [
-     17.246,
-     17.742,
-     "Everything"
-    ],
-    [
-     17.774,
-     18.008,
-     "will"
-    ],
-    [
-     18.023,
-     18.193,
-     "be"
-    ],
-    [
-     18.204,
-     18.374,
-     "new!"
     ]
    ],
-   "dur": 18.497
+   "dur": 21.019
   },
   "new-q": {
    "text": "What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?",
@@ -2343,181 +2420,176 @@
    "dur": 8.292
   },
   "teach": {
-   "text": "Now you're the teacher! What is heaven? Which sentence goes on the board? Heaven is being with God forever. Heaven is only a big cloud. Or, heaven is a prize for winning a race?",
-   "key": "qwen:storyteller|0.9|Now you're the teacher! What is heaven? Which sentence goes on the board? Heaven is being with God forever. Heaven is only a big cloud. Or, heaven is a prize for winning a race?",
+   "text": "Now you're the teacher! What is heaven? Which sentence goes on the board? Heaven means being with God. Heaven is only a big cloud. Or, heaven is a prize for winning a race?",
+   "key": "qwen:storyteller|0.9|Now you're the teacher! What is heaven? Which sentence goes on the board? Heaven means being with God. Heaven is only a big cloud. Or, heaven is a prize for winning a race?",
    "words": [
     [
      0.614,
-     0.857,
+     0.86,
      "Now"
     ],
     [
-     0.873,
-     1.116,
+     0.876,
+     1.122,
      "you're"
     ],
     [
-     1.132,
-     1.307,
+     1.138,
+     1.316,
      "the"
     ],
     [
-     1.319,
-     1.697,
+     1.328,
+     1.711,
      "teacher!"
     ],
     [
-     2.826,
-     3.007,
+     2.886,
+     3.067,
      "What"
     ],
     [
-     3.018,
-     3.149,
+     3.079,
+     3.21,
      "is"
     ],
     [
-     3.157,
-     3.438,
+     3.218,
+     3.501,
      "heaven?"
     ],
     [
-     4.743,
-     4.993,
+     4.863,
+     5.113,
      "Which"
     ],
     [
-     5.009,
-     5.423,
+     5.129,
+     5.543,
      "sentence"
     ],
     [
-     5.449,
-     5.699,
+     5.569,
+     5.819,
      "goes"
     ],
     [
-     5.715,
-     5.857,
+     5.835,
+     5.977,
      "on"
     ],
     [
-     5.866,
-     6.007,
+     5.986,
+     6.127,
      "the"
     ],
     [
-     6.016,
-     6.267,
+     6.136,
+     6.387,
      "board?"
     ],
     [
-     7.155,
-     7.52,
+     7.076,
+     7.416,
      "Heaven"
     ],
     [
-     7.543,
-     7.712,
-     "is"
+     7.437,
+     7.716,
+     "means"
     ],
     [
-     7.723,
-     8.023,
+     7.734,
+     8.012,
      "being"
     ],
     [
-     8.042,
-     8.277,
+     8.03,
+     8.248,
      "with"
     ],
     [
-     8.292,
-     8.526,
-     "God"
+     8.262,
+     8.48,
+     "God."
     ],
     [
-     8.541,
-     8.971,
-     "forever."
-    ],
-    [
-     10.006,
-     10.302,
+     9.446,
+     9.742,
      "Heaven"
     ],
     [
-     10.32,
-     10.458,
+     9.76,
+     9.898,
      "is"
     ],
     [
-     10.466,
-     10.762,
+     9.906,
+     10.202,
      "only"
     ],
     [
-     10.78,
-     10.918,
+     10.22,
+     10.358,
      "a"
     ],
     [
-     10.926,
-     11.116,
+     10.366,
+     10.556,
      "big"
     ],
     [
-     11.128,
-     11.424,
+     10.568,
+     10.864,
      "cloud."
     ],
     [
-     12.241,
-     13.607,
+     11.741,
+     13.107,
      "Or,"
     ],
     [
-     13.801,
-     13.968,
+     13.301,
+     13.468,
      "heaven"
     ],
     [
-     13.979,
-     14.056,
+     13.479,
+     13.556,
      "is"
     ],
     [
-     14.061,
-     14.138,
+     13.561,
+     13.638,
      "a"
     ],
     [
-     14.143,
-     14.31,
+     13.643,
+     13.81,
      "prize"
     ],
     [
-     14.32,
-     14.427,
+     13.82,
+     13.927,
      "for"
     ],
     [
-     14.434,
-     14.601,
+     13.934,
+     14.101,
      "winning"
     ],
     [
-     14.611,
-     14.688,
+     14.112,
+     14.189,
      "a"
     ],
     [
-     14.693,
-     14.83,
+     14.194,
+     14.331,
      "race?"
     ]
    ],
-   "dur": 14.906
+   "dur": 14.466
   },
   "teach-recap": {
    "text": "True or false? We can pray for people who have died.",
@@ -2803,193 +2875,136 @@
    "dur": 11.154
   },
   "lead-2": {
-   "text": "Being with God forever! And who is in heaven with Jesus? All the saints, the angels, and Mary! Are they far away? No! The Catechism says",
-   "key": "qwen:storyteller|0.9|Being with God forever! And who is in heaven with Jesus? All the saints, the angels, and Mary! Are they far away? No! The Catechism says",
+   "text": "Being with God! And who is in heaven with Jesus? All the saints, the angels, and Mary! They are still our family! The Catechism says",
+   "key": "qwen:storyteller|0.9|Being with God! And who is in heaven with Jesus? All the saints, the angels, and Mary! They are still our family! The Catechism says",
    "words": [
     [
-     0.675,
-     0.962,
+     0.787,
+     1.104,
      "Being"
     ],
     [
-     0.981,
-     1.206,
+     1.125,
+     1.373,
      "with"
     ],
     [
-     1.22,
-     1.445,
-     "God"
+     1.389,
+     1.638,
+     "God!"
     ],
     [
-     1.46,
-     1.872,
-     "forever!"
-    ],
-    [
-     2.971,
-     3.159,
+     2.764,
+     2.952,
      "And"
     ],
     [
-     3.171,
-     3.307,
+     2.964,
+     3.1,
      "who"
     ],
     [
-     3.316,
-     3.451,
+     3.109,
+     3.245,
      "is"
     ],
     [
-     3.46,
-     3.596,
+     3.253,
+     3.389,
      "in"
     ],
     [
-     3.604,
-     3.897,
+     3.398,
+     3.69,
      "heaven"
     ],
     [
-     3.916,
-     4.104,
+     3.709,
+     3.897,
      "with"
     ],
     [
-     4.116,
-     4.46,
+     3.909,
+     4.254,
      "Jesus?"
     ],
     [
-     5.475,
-     5.658,
+     5.328,
+     5.511,
      "All"
     ],
     [
-     5.67,
-     5.853,
+     5.523,
+     5.706,
      "the"
     ],
     [
-     5.865,
-     6.33,
+     5.718,
+     6.183,
      "saints,"
     ],
     [
-     6.719,
-     6.878,
+     6.572,
+     6.731,
      "the"
     ],
     [
-     6.888,
-     7.414,
+     6.741,
+     7.267,
      "angels,"
     ],
     [
-     7.823,
-     8.041,
+     7.676,
+     7.894,
      "and"
     ],
     [
-     8.055,
-     8.334,
+     7.908,
+     8.188,
      "Mary!"
     ],
     [
-     9.587,
-     9.784,
-     "Are"
+     9.555,
+     9.755,
+     "They"
     ],
     [
-     9.797,
-     10.07,
-     "they"
+     9.767,
+     9.911,
+     "are"
     ],
     [
-     10.087,
-     10.36,
-     "far"
+     9.92,
+     10.175,
+     "still"
     ],
     [
-     10.378,
-     10.726,
-     "away?"
+     10.191,
+     10.391,
+     "our"
     ],
     [
-     11.302,
-     11.688,
-     "No!"
+     10.403,
+     10.769,
+     "family!"
     ],
     [
-     12.795,
-     12.958,
+     12.093,
+     12.256,
      "The"
     ],
     [
-     12.969,
-     13.632,
+     12.266,
+     12.93,
      "Catechism"
     ],
     [
-     13.674,
-     13.899,
+     12.972,
+     13.197,
      "says"
     ]
    ],
-   "dur": 14.283
-  },
-  "quote-2": {
-   "text": "all of us \u2026 form one family in Christ",
-   "key": "qwen:storyteller|0.81|all of us \u2026 form one family in Christ",
-   "words": [
-    [
-     0.272,
-     0.463,
-     "all"
-    ],
-    [
-     0.475,
-     0.666,
-     "of"
-    ],
-    [
-     0.679,
-     0.87,
-     "us"
-    ],
-    [
-     0.882,
-     1.0,
-     "\u2026"
-    ],
-    [
-     1.007,
-     1.345,
-     "form"
-    ],
-    [
-     1.367,
-     1.631,
-     "one"
-    ],
-    [
-     1.648,
-     2.133,
-     "family"
-    ],
-    [
-     2.164,
-     2.355,
-     "in"
-    ],
-    [
-     2.368,
-     2.853,
-     "Christ"
-    ]
-   ],
-   "dur": 2.915
+   "dur": 13.641
   }
  }
 }

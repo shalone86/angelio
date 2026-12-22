@@ -164,3 +164,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Dinner scenes: `food: kitchen` picks a colorful meal by chance, the same one each time for a lesson (`pickSupper` in hub/public/js/dinner-voxels.js); `food: <word>` picks another, `food: [slug, …]` names the dishes. New dishes go in that file, not in the kitchen game (his note, Dec 22).
 - Things held in front (keys, a lantern) must stay clear of the ground through the whole bob and hand-over, not just in one picture: measure the lowest point across the scene (Dec 22).
 - A saint's halo has to be SEEN, not only be there: `halo: add` missed Mary (her veil's gold trim counted as a halo; fixed in three.mjs), a pale wall hid it, and someone turned far to the side hides it behind their own head. In heaven: a blue or dark thing behind, face within about 0.3 of the camera, nobody glowing right behind (Dec 22).
+- Good Friday (Dec 22): the two side crosses stood on air. Everything stands on something: look under every cross, post and foot from each camera (`SETS.calvary`'s top is now as wide as the crosses).
+- Heaven (Dec 22): don't say heaven is "forever". What Jesus promises is the resurrection: then a new heaven and a new earth, together, and we live with God there forever, body and soul (CCC 1042-1044).
+- He loves the painted Theotokos icon and statue of Mary. The Latin church has the painted Mary and Sacred Heart statues in niches at the back (`PROPS["mary-statue"]`, `PROPS["jesus-statue"]`).
+- New places are detailed and beautiful, every one: see `making-a-lesson.md`.

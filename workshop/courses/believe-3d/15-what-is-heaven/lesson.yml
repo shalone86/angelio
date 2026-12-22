@@ -9,7 +9,7 @@ status: draft
 course: believe-3d
 number: 15
 excerpt: >-
-  Heaven is being with God forever, full of love and joy. Jesus opened it for us, the saints there pray for us, and one day he will make everything new. For kids.
+  Heaven is being with God, full of love and joy. Jesus opened it for us, the saints there pray for us, and one day there will be a new heaven and a new earth. For kids.
 watch_id: what-is-heaven
 kits: [believe, places-bible, places-world, christmas, east, town, advent, how-we-live, heaven-home]
 kicker: What We Believe · Lesson 15
@@ -147,26 +147,26 @@ sections:
 
   - id: explain-1
     say: >-
-      Heaven is being with God forever, with the Father, the Son, and the Holy Spirit. It is full of love and joy! Nobody is sick there, and nobody is lonely. It is better
+      Heaven is being with God, the Father, the Son, and the Holy Spirit. It is full of love and joy! Nobody is sick there, and nobody is lonely. It is better
       than anyone can imagine!
     cues:
       - { at: 0, camera: wide }
 
   - id: what-is
-    say: "What is heaven? A very big toy store, being with God forever, or a long nap on a cloud?"
+    say: "What is heaven? A very big toy store, being with God, or a long nap on a cloud?"
     ask:
       choose:
         - { text: "A very big toy store", say: "A very big toy store" }
-        - { text: "Being with God forever", say: "being with God forever" }
+        - { text: "Being with God", say: "being with God" }
         - { text: "A long nap on a cloud", say: "a long nap on a cloud" }
       answer: 2
-      recap: { say: "What is heaven? A very big toy store, being with God forever, or a long nap on a cloud?", q: "What is heaven?", cues: [{ at: 0, dad: think, kid: think }, { at: being with, s1: hands-back }] }
+      recap: { say: "What is heaven? A very big toy store, being with God, or a long nap on a cloud?", q: "What is heaven?", cues: [{ at: 0, dad: think, kid: think }, { at: being with, s1: hands-back }] }
     cues:
       - { at: 0, camera: ask }
 
   # 2. One family with the saints
   - id: lead-2
-    say: Being with God forever! And who is in heaven with Jesus? All the saints, the angels, and Mary! Are they far away? No! The Catechism says
+    say: Being with God! And who is in heaven with Jesus? All the saints, the angels, and Mary! They are still our family! The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: { pose: stand, head: ahead }, kid: { pose: pockets, head: ahead } }
       - { at: And who is, dad: think, kid: think }
@@ -256,8 +256,8 @@ sections:
 
   - id: explain-4
     say: >-
-      That means he will make the whole world new, and shining with his glory! God will raise up the people who have died. All who love him will live with him
-      forever, body and soul. There will be no more tears, and no more pain. Everything will be new!
+      That means he will make the whole world new, and shining with his glory! God will raise up the people who have died. Then there will be a new heaven and a new earth,
+      together! All who love God will live there with him forever, body and soul. There will be no more tears, and no more pain.
     cues:
       - { at: 0, camera: wide }
       - { at: and shining, go: garden, camera: wide, light: garden.glory }
@@ -277,10 +277,10 @@ sections:
   - id: teach
     say: >-
       Now you're the teacher! What is heaven? Which sentence goes on the board?
-      Heaven is being with God forever. Heaven is only a big cloud. Or, heaven is a prize for winning a race?
+      Heaven means being with God. Heaven is only a big cloud. Or, heaven is a prize for winning a race?
     ask:
       choose:
-        - { text: Heaven is being with God forever., say: Heaven is being with God forever }
+        - { text: Heaven means being with God., say: Heaven means being with God }
         - { text: Heaven is only a big cloud., say: Heaven is only a big cloud }
         - { text: Heaven is a prize for winning a race., say: heaven is a prize for winning a race }
       answer: 1
@@ -329,7 +329,7 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
-  - says: Heaven is living forever with God, the Holy Trinity, in love and joy; it is more than we can imagine.
+  - says: Heaven is being with God, the Holy Trinity, in love and joy; it is more than we can imagine.
     in: [lead-1, quote-1, explain-1, what-is, teach]
     quotes:
       - { from: heaven, cite: CCC 1025, text: "To live in heaven is \"to be with Christ.\"" }
@@ -357,10 +357,12 @@ claims:
       - { from: brief, cite: CCC 1055, text: "the Church commends the dead to God's mercy and offers her prayers" }
       - { from: cop, cite: Christ – Our Pascha 250, text: "For this reason the Church prays for the departed" }
     note: The lesson does not say that a particular person is already in heaven, or that people become angels.
-  - says: Jesus will come again; God will raise the dead, and those who love him will live with him, body and soul, in a world made new.
+  - says: Jesus will come again; God will raise the dead, and those who love him will live with him forever, body and soul, in the new heaven and the new earth, where heaven and earth are brought together.
     in: [lead-4, quote-4, explain-4, new-q]
     quotes:
       - { from: cop, cite: Christ – Our Pascha 252, text: "In his glorious second coming, Christ will transfigure the whole world" }
       - { from: new, cite: CCC 1042, text: "the righteous will reign for ever with Christ, glorified in body and soul" }
       - { from: new, cite: CCC 1043, text: "new heavens and a new earth." }
+      - { from: new, cite: CCC 1043, text: "things in heaven and things on earth" }
+      - { from: new, cite: CCC 1044, text: "God will have his dwelling among men" }
       - { from: brief, cite: CCC 1052, text: "these souls will be reunited with their bodies" }
