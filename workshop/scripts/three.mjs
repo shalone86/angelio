@@ -259,7 +259,8 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
   }
   // a code-made prop he has drawn himself (his Drawings checklist, "3D lessons: props"; tools/lesson3d-props.mjs): his voxels
   const OWN_PROPS = { tetrapod: 'lesson-tetrapod', 'king-cake': 'lesson-king-cake', 'kings-sweets': 'lesson-kings-sweets',
-    'john-scroll': 'lesson-john-scroll', 'andrew-cross': 'lesson-andrew-cross', 'thomas-church': 'lesson-thomas-church' };
+    'john-scroll': 'lesson-john-scroll', 'andrew-cross': 'lesson-andrew-cross', 'thomas-church': 'lesson-thomas-church',
+    'pilgrim-stone': 'lesson-pilgrim-stone', 'red-egg': 'lesson-red-egg', 'bread-basket': 'lesson-bread-basket' };
   for (const p of [...Object.values(L.stage?.props ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.props ?? {}))]) {
     const slug = OWN_PROPS[p?.kit];
     const cells = slug ? (deps.figure ?? figureCells)(slug, null) : null;

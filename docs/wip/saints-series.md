@@ -1,8 +1,8 @@
 # Saints series (plan)
 
-**Status:** plan only (Dec 22, 2026). He chose the five groups, and to keep the 15 saint lessons in Church history: this
-series uses *different* saints. The saints below are a draft for him to change. Not in `workshop/plan/videos.yml` yet.
-**Next step:** he picks the saints; then add them to `videos.yml` and draft the first group.
+**Status:** first group ("Friends of Jesus") drafted, Dec 22, 2026. He chose the five groups, and to keep the 15 saint lessons in Church history: this
+series uses *different* saints. The saints below are a draft for him to change.
+**Next step:** his notes on John, Andrew and Thomas; voices for the next three (below).
 
 West, then East, back and forth. \* = no figure of their own found yet: search again, then make one.
 
@@ -23,7 +23,8 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
 
 ## First three: John, Andrew, Thomas (started Dec 22, 2026)
 
-**Status:** all three drafts are ready with voices, on branch `claude/ecstatic-carson-ujjk9y`. Nothing is sent yet. His notes are in each page's `notes`:
+**Status:** all three drafts were given to him with voices. John has 2 notes, both fixed (everyone sits at the supper; "the Virgin Mary"), and
+one line each in Andrew and Thomas was reworded (the voice cut off the end). Those lines need new voices from the Mac, then new pages. Nothing is sent yet. His notes are in each page's `notes`:
 [John](https://claude.ai/artifact/AAhtRpeLiwWJ1HU4Lt7ZQg), [Andrew](https://claude.ai/artifact/7wdrwsSdW88rKiJgjiaMoP), [Thomas](https://claude.ai/artifact/Jg62WMAJgHcXFzShdSP59r).
 **Next step:** he reviews all three drafts at once; fix his notes; send each one only after he approves it.
 
@@ -44,3 +45,17 @@ Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for 
 - **Sources he likes for saints (Dec 22):** Catholic Encyclopedia (newadvent.org), usccb.org, Franciscan Media, Vatican News "Saints"
   (vaticannews.va/en/saints).
 - **Other chats:** the note for them is `docs/wip/saints-chat-note.md`. Kids Catechism 1 and 2 are on his Mac; a cloud chat can't message them, so he passes notes along.
+
+## Next three: James, Martha, Mary Magdalene (drafted Dec 22, 2026)
+
+**Status:** scripts, scenes, questions and sources are done and checked in pictures; quotes match. No voices yet (beeps). He hasn't seen them.
+**Next step:** voices on his Mac (new ones: James, Martha, Mary Magdalene, King Herod, the emperor), then a review page for each.
+
+| Saint | Scenes | Tap | Length |
+|---|---|---|---|
+| James | the nets (`galilee-day`) · Jesus shines on the mountain (`tabor`) · Jerusalem and King Herod (`herod-hall`) · the pilgrims' road (`santiago`) | the shell | 4:08 |
+| Martha | the visit (`bethany-home`) · the road (`bethany-road`) · Lazarus (`bethany-tomb`) · the supper (`bethany-supper`) | the bread | 4:10 |
+| Mary Magdalene | the lake · the cross (`mary-cross`) · the garden (`easter-garden`) · the apostles · the red egg (`egg-hall`) | the egg | 4:05 |
+
+- **Said to be old stories, not Scripture:** James in Spain, the red egg.
+- **Feasts:** James July 25 (West), April 30 (Byzantine) · Martha July 29, June 4 · Mary Magdalene July 22 in both.

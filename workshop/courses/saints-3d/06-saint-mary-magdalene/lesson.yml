@@ -1,0 +1,285 @@
+# Mary Magdalene. The road with Jesus, the cross, the garden, the apostles, and the old Eastern story of the red egg.
+# An animated life story (his pick, Dec 22, 2026): a narrator tells it and the people speak their own lines; no teacher, no classroom.
+title: Saint Mary Magdalene, Who Told the Apostles
+slug: saint-mary-magdalene
+status: draft
+course: saints-3d
+number: 6
+excerpt: >-
+  Mary Magdalene stayed by the cross, met Jesus in the garden, and ran to tell the apostles that he is risen. For kids.
+watch_id: saint-mary-magdalene
+kits: [believe, christmas, after-christmas, jesse-tree, places-bible, places-world, east, town, latin, places, the-cross, risen, ascension, pentecost, the-church, life-of-jesus, how-we-live, mercy, mary, heaven-home, doing-good, saints]
+kicker: Friends of Jesus · Saint 6
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+    magdalene: { speaker: "qwen:mary-magdalene", speed: 0.95 }
+    emperor: { speaker: "qwen:emperor", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#2a2468", "#7a5ac0", "#ffd9a0"]
+  lead: "Saint"
+  title: "Mary Magdalene"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: mary-magdalene-idle, size: 1.5, pos: [0, 0, 0.1], face: 0, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { kit: red-egg, scale: 2.6, pos: [-1.25, 0.1, 0.3] }
+stage:
+  set: galilee-day
+  cast:
+    jesus: { body: man-beard, figure: jesus-idle, mark: caller, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    mary-m: { body: woman, figure: mary-magdalene-idle, mark: fisher-1, poses: { sheet: mary-magdalene-poses }, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+    john: { body: man, figure: john-fisherman-idle, mark: fisher-3, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+    peter: { body: man, figure: peter-fisherman-idle, mark: fisher-4, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+  away:
+    friday:
+      set: mary-cross
+      cast:
+        jesus-x: { body: man-beard, figure: jesus-crucified, mark: cross-jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        thief-l: { body: man, figure: thief-crucified, mark: cross-left, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        thief-r: { body: man-beard, figure: thief-beard-crucified, mark: cross-right, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        virgin: { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        john-x: { body: man, figure: john-fisherman-idle, mark: john, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        mary-x: { body: woman, figure: mary-magdalene-idle, mark: woman-2, poses: { sheet: mary-magdalene-poses }, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+        w-x: { body: woman, figure: woman-veil-idle, mark: woman-1, recolor: { "#f4efe6": "#a8584a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    garden:
+      set: easter-garden
+      cast:
+        mary-g: { body: woman, figure: mary-magdalene-idle, mark: w3, poses: { sheet: mary-magdalene-poses }, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+        jesus-g: { body: man-beard, figure: jesus-risen-idle, mark: gardener, hidden: true, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    news:
+      set: apostles-room
+      night: false
+      cast:
+        mary-n: { body: woman, figure: mary-magdalene-idle, mark: mary-in, poses: { sheet: mary-magdalene-poses }, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+        peter-n: { body: man, figure: peter-fisherman-idle, mark: p3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-n: { body: man, figure: john-fisherman-idle, mark: p4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        andrew-n: { body: man, figure: andrew-fisherman-idle, mark: p5, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james-n: { body: man-beard, figure: james-fisherman-idle, mark: p8, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        philip-n: { body: man-beard, figure: joseph-idle, mark: p2, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        matthew-n: { body: man-beard, figure: joseph-idle, mark: p10, recolor: { "#b8863b": "#8a6a2a", "#3f6b4a": "#6a3a2a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        bart-n: { body: man-beard, figure: joseph-idle, mark: p1, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        jude-n: { body: man-beard, figure: joseph-idle, mark: p6, recolor: { "#b8863b": "#4a6a3a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+    rome:
+      set: egg-hall
+      cast:
+        mary-e: { body: woman, figure: mary-magdalene-idle, mark: mary, poses: { sheet: mary-magdalene-poses }, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+        emperor: { body: man-beard, figure: persian-king-idle, mark: emperor, recolor: { "#2a4a9a": "#6b3f8a", "#1f3a7a": "#54306e" }, look: { hair: "#4a3a2a", eyes: "#2a1a10", skin: "#d8b080" } }
+        g-1: { body: man-beard, figure: man-beard-idle, mark: guard-l, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#8a2a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        g-2: { body: man-beard, figure: man-beard-idle, mark: guard-r, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#8a2a2a", belt: "#4a3020", shoes: "#5a4030" } }
+    egg:
+      set: egg-hall
+      still: true
+      cast:
+        mary-r: { body: woman, figure: mary-magdalene-idle, mark: mary, poses: { sheet: mary-magdalene-poses }, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+        emperor-r: { body: man-beard, figure: persian-king-idle, mark: emperor, recolor: { "#2a4a9a": "#6b3f8a", "#1f3a7a": "#54306e" }, look: { hair: "#4a3a2a", eyes: "#2a1a10", skin: "#d8b080" } }
+        g-3: { body: man-beard, figure: man-beard-idle, mark: guard-l, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#8a2a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        g-4: { body: man-beard, figure: man-beard-idle, mark: guard-r, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#8a2a2a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        gift: { kit: red-egg, mark: egg }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. She followed him
+  - id: lead-1
+    say: >-
+      This is Mary Magdalene. She came from a town called Magdala, by the lake. She had suffered for a long, long time, until Jesus set her free! After that, she followed Jesus from town to town, and she helped him and his friends.
+    cues:
+      - { at: 0, camera: call, card: none, jesus: hands-back }
+      - { at: until Jesus, jesus: hold-wide, mary-m: { pose: pray-standing } }
+      - { at: After that, mary-m: hands-back, john: wave, peter: hands-back }
+
+  - id: free-q
+    say: "Who set Mary Magdalene free? A doctor, Jesus, or a king?"
+    ask:
+      choose:
+        - { text: "A doctor", say: "A doctor" }
+        - { text: "Jesus", say: "Jesus" }
+        - { text: "A king", say: "a king" }
+      answer: 2
+      recap: { say: "Who set Mary Magdalene free? A doctor, Jesus, or a king?", q: "Who set Mary Magdalene free?" }
+    cues: []
+
+  # 2. The garden
+  - id: lead-2
+    say: >-
+      Jesus! When Jesus was on the cross, Mary Magdalene stayed near him, with the Virgin Mary and John. Then came Sunday morning, while it was still dark. She went to the tomb, and the stone was rolled away! She stood outside and cried. Someone came up behind her. Woman, why are you weeping? She thought it was the gardener. Then he said her name.
+    voices: { "Woman, why": jesus }
+    cues:
+      - { at: 0, go: friday, camera: wide, john-x: { eyes: sad }, virgin: { eyes: sad }, mary-x: { eyes: sad, pose: pray-standing }, w-x: { head: down, eyes: sad } }
+      - { at: with the, camera: foot }
+      - { at: Then came, go: garden, camera: women, light: tomb.stone }
+      - { at: She went, mary-g: { walk: mary-weep } }
+      - { at: She stood, camera: meet, mary-g: { head: down, eyes: sad } }
+      - { at: Someone came, show: jesus-g }
+      - { at: She thought, mary-g: { head: left } }
+
+  - id: quote-1
+    say: >-
+      Mary!
+    voices: { "Mary": jesus }
+    quote: { cite: "John 20:16", highlight: "Mary!" }
+    cues:
+      - { at: 0, card: quote, mary-g: { walk: mary-turn, head: ahead, eyes: normal } }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Now she knew. It was Jesus! He was alive! Mary Magdalene was the first to see him, there in the garden.
+    cues:
+      - { at: 0, mary-g: { pose: hold-wide }, jesus-g: hold-wide }
+
+  - id: gardener-q
+    say: "Who did she think Jesus was, at first? The gardener, a soldier, or a shepherd?"
+    ask:
+      choose:
+        - { text: "The gardener", say: "The gardener" }
+        - { text: "A soldier", say: "a soldier" }
+        - { text: "A shepherd", say: "a shepherd" }
+      answer: 1
+      recap: { say: "Who did she think Jesus was, at first? The gardener, a soldier, or a shepherd?", q: "Who did she think Jesus was, at first?" }
+    cues: []
+
+  # 3. She told the apostles
+  - id: lead-3
+    say: >-
+      The gardener! Then Jesus gave her a job. Go and tell my brothers! So she went to the apostles, and she told them,
+    voices: { "Go and tell": jesus }
+    cues:
+      - { at: 0, camera: meet, jesus-g: stand, mary-g: stand }
+      - { at: Go and, jesus-g: { pose: point } }
+      - { at: So she, go: news, camera: news }
+
+  - id: quote-2
+    say: >-
+      I have seen the Lord.
+    voices: { "I have seen": magdalene }
+    quote: { cite: "John 20:18", highlight: "seen the Lord" }
+    cues:
+      - { at: 0, card: quote, mary-n: hold-wide }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      The word apostle means someone who is sent. Jesus sent her to tell the apostles! That's why the Church calls her the Apostle to the Apostles.
+    cues:
+      - { at: 0, mary-n: stand, peter-n: { head: right } }
+      - { at: That's why, peter-n: hold-wide, john-n: { pose: pray-standing } }
+
+  - id: news-q
+    say: "What did she tell the apostles? I have lost my jar, i have seen the Lord, or supper is ready?"
+    ask:
+      choose:
+        - { text: "I have lost my jar", say: "I have lost my jar" }
+        - { text: "I have seen the Lord", say: "i have seen the Lord" }
+        - { text: "Supper is ready", say: "supper is ready" }
+      answer: 2
+      recap: { say: "What did she tell the apostles? I have lost my jar, i have seen the Lord, or supper is ready?", q: "What did she tell the apostles?" }
+    cues: []
+
+  # 4. The red egg
+  - id: lead-4
+    say: >-
+      I have seen the Lord! In the East, people tell an old story about her. They say she went all the way to Rome, to see the emperor. She held out an egg, and she told him, Christ is risen! The emperor laughed. That egg will turn red first! And guess what? The egg turned red!
+    voices: { "Christ is risen": magdalene, "That egg": emperor }
+    cues:
+      - { at: 0, go: rome, camera: wide, emperor: arms-crossed, mary-e: { pose: hold-one }, holds: { egg: mary-e } }
+      - { at: She held, camera: talk, mary-e: { pose: hold-one } }
+      - { at: The emperor laughed, emperor: { pose: stand, head: up } }
+      - { at: That egg, emperor: { pose: point, head: ahead } }
+      - { at: The egg, light: egg.red, emperor: hold-wide }
+
+  - id: egg-q
+    say: >-
+      Tap the red egg!
+    ask:
+      tap: gift.egg
+      q: Tap the red egg!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "In the old story, what color did the egg turn? Blue, green, or red?"
+        choose: [{ text: Blue, say: Blue }, { text: Green, say: green }, { text: Red, say: red }]
+        answer: 3
+    cues:
+      - { at: 0, go: egg, camera: egg, holds: { egg: none } }
+
+  - id: explain-3
+    say: >-
+      The story of the egg is not in the Bible. But many families still color their Easter eggs red, to say that Christ is risen.
+    cues:
+      - { at: 0, camera: talk, mary-r: hands-back }
+
+  - id: sent-q
+    say: "Why is she called the Apostle to the Apostles? She caught the most fish, she was very tall, or Jesus sent her to tell them?"
+    ask:
+      choose:
+        - { text: "She caught the most fish", say: "She caught the most fish" }
+        - { text: "She was very tall", say: "she was very tall" }
+        - { text: "Jesus sent her to tell them", say: "Jesus sent her to tell them" }
+      answer: 3
+      recap: { say: "Why is she called the Apostle to the Apostles? She caught the most fish, she was very tall, or Jesus sent her to tell them?", q: "Why is she called the Apostle to the Apostles?" }
+    cues: []
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! East and West both celebrate Saint Mary Magdalene on July 22. Who can you tell that Jesus is risen? Saint Mary Magdalene, pray for us!
+    cues:
+      - { at: 0, camera: talk, mary-r: stand }
+      - { at: Who can, mary-r: hold-wide }
+      - { at: Saint Mary, mary-r: wave }
+
+sources:
+  - { id: lk8, label: "The Bible (NABRE): Luke 8", url: "https://bible.usccb.org/bible/luke/8" }
+  - { id: jn20, label: "The Bible (NABRE): John 20", url: "https://bible.usccb.org/bible/john/20" }
+  - { id: jn19, label: "The Bible (NABRE): John 19", url: "https://bible.usccb.org/bible/john/19" }
+  - { id: franciscan, label: "Franciscan Media: Saint Mary Magdalene", url: "https://www.franciscanmedia.org/saint-of-the-day/saint-mary-magdalene/" }
+  - { id: vnews, label: "Vatican News: Saint of the Day, July 22", url: "https://www.vaticannews.va/en/saints/07/22.html" }
+  - { id: mci, label: "Metropolitan Cantor Institute: Menaion, July 22", url: "https://mci.archpitt.org/menaion/07-22.html" }
+  - { id: egg, label: "Archdiocese of New York: The Lady with the Red Egg", url: "https://www.archny.org/posts/the-lady-with-the-red-egg" }
+
+claims:
+  - says: Jesus freed Mary Magdalene, and she followed and helped him.
+    in: [lead-1, free-q]
+    quotes:
+      - { from: lk8, cite: "Luke 8:2", text: "Mary, called Magdalene, from whom seven demons had gone out" }
+    note: "Luke 8:1-3. She is not the sinful woman of Luke 7 (Franciscan Media)."
+  - says: She stood by the cross and met the risen Jesus in the garden.
+    in: [lead-2, quote-1, explain-1, gardener-q]
+    quotes:
+      - { from: jn20, cite: "John 20:15", text: "Woman, why are you weeping?" }
+      - { from: jn20, cite: "John 20:15", text: "She thought it was the gardener" }
+      - { from: jn20, cite: "John 20:16", text: "Jesus said to her, “Mary!”" }
+    note: "The cross: John 19:25."
+  - says: She told the apostles; the Church calls her the Apostle to the Apostles.
+    in: [lead-3, quote-2, explain-2, news-q, sent-q]
+    quotes:
+      - { from: jn20, cite: "John 20:18", text: "I have seen the Lord" }
+      - { from: franciscan, cite: "Franciscan Media", text: "Apostle to the Apostles" }
+    note: "Go and tell my brothers is shortened from John 20:17."
+  - says: An old Eastern story tells of the emperor and the red egg.
+    in: [lead-4, egg-q, explain-3]
+    quotes:
+      - { from: egg, cite: "Archdiocese of New York", text: "she brought the gift of an egg" }
+    note: "A legend, and the lesson says so."
+  - says: Her feast, East and West.
+    in: [goodbye]
+    quotes:
+      - { from: vnews, cite: "Vatican News", text: "is celebrated on July 22nd" }
+    note: "Metropolitan Cantor Institute, Menaion, July 22."

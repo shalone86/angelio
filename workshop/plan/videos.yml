@@ -481,6 +481,9 @@ videos:
   - {id: saint-john-the-apostle, title: "Saint John, Jesus' Friend", course: saints, status: script, note: "3D click-along, saints-3d/01-saint-john; draft for his review Dec 22, 2026."}
   - {id: saint-andrew-the-apostle, title: "Saint Andrew, the First-Called", course: saints, status: script, note: "3D click-along, saints-3d/02-saint-andrew; draft for his review Dec 22, 2026."}
   - {id: saint-thomas-the-apostle, title: "Saint Thomas, Who Believed", course: saints, status: script, note: "3D click-along, saints-3d/03-saint-thomas; draft for his review Dec 22, 2026."}
+  - {id: saint-james-the-apostle, title: "Saint James, the Pilgrims' Friend", course: saints, status: script, note: "3D click-along, saints-3d/04-saint-james; first draft Dec 22, 2026, not shown to him yet, no voices yet."}
+  - {id: saint-martha-of-bethany, title: "Saint Martha, Who Welcomed Jesus", course: saints, status: script, note: "3D click-along, saints-3d/05-saint-martha; first draft Dec 22, 2026, not shown to him yet, no voices yet."}
+  - {id: saint-mary-magdalene, title: "Saint Mary Magdalene, Who Told the Apostles", course: saints, status: script, note: "3D click-along, saints-3d/06-saint-mary-magdalene; first draft Dec 22, 2026, not shown to him yet, no voices yet."}
 
 # The bonus shelf: old videos that stay up as they are (saints, popes, comics). Not part of the stopping point; redo any
 # of them only if he wants to.

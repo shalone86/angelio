@@ -162,11 +162,11 @@ sections:
   # 3. The boy with the loaves
   - id: explain-3
     say: >-
-      His brother! Another time, a huge crowd was hungry. Andrew noticed a boy with a little food. He told Jesus, There is a boy here who has five barley loaves and two fish. It wasn't much! But Jesus gave thanks, and he fed them all. Andrew kept bringing people to Jesus.
+      His brother! Another time, a huge crowd was hungry. Then Andrew saw a boy who had some food with him. He told Jesus, There is a boy here who has five barley loaves and two fish. It wasn't much! But Jesus gave thanks, and he fed them all. Andrew kept bringing people to Jesus.
     voices: { "There is a boy": andrew }
     cues:
       - { at: 0, go: feed, camera: feed, andrew-f: think, boy-f: { head: left } }
-      - { at: Andrew noticed, camera: food, andrew-f: point }
+      - { at: Then Andrew, camera: food, andrew-f: point }
       - { at: But Jesus, camera: feed, light: food.baskets, andrew-f: hold-wide, f3: sit, f5: sit-cross }
 
   - id: boy-q

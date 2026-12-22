@@ -127,8 +127,8 @@ sections:
   # 2. He was not there
   - id: lead-2
     say: >-
-      He wanted to go with Jesus! Then Jesus died, and on the third day, he rose! That night, he came to his friends in a locked room. But Thomas wasn't there. Later, they told him, We have seen the Lord! But Thomas said, I won't believe it until I see him and touch him!
-    voices: { "We have seen": peter, "I won't believe": thomas }
+      He wanted to go with Jesus! Then Jesus died, and on the third day, he rose! That night, he came to his friends in a locked room. But Thomas wasn't there. Later, they told him, We have seen the Lord! But Thomas said, I have to see him and touch him! Then I will believe it.
+    voices: { "We have seen": peter, "I have to see": thomas, "Then I will": thomas }
     cues:
       - { at: 0, go: first, camera: wide, peter-a: think, john-a: { pose: arms-crossed, head: right }, andrew-a: hands-back, philip-a: hands-back, matthew-a: arms-crossed }
       - { at: That night, show: jesus-a, peter-a: stand, john-a: { pose: stand, head: right } }
