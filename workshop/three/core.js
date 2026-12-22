@@ -1044,6 +1044,24 @@
     depth.renderOrder = 1.9; light.renderOrder = 2; depth.userData.ignoreBounds = light.userData.ignoreBounds = true;
     g.add(depth, light); return g;
   }
+  /** The white shine in each eye of a still figure (the thumbnails): [{ x, y, z, w, h }] in his voxels, the middle of each
+   *  shine. The highest pair of eyes is his own; a baby in someone's arms, lying on his side, has one block over the other. */
+  function eyeShines(cells, eyes) {
+    const e = String(eyes || "#2a1a10").toLowerCase(), has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`)), out = [], blobs = [];
+    const open = new Map(cells.filter((c) => String(c[3]).toLowerCase() === e && !has.has(`${c[0]},${c[1]},${c[2] + 1}`)).map((c) => [`${c[0]},${c[1]},${c[2]}`, c]));
+    while (open.size) {
+      const todo = [open.values().next().value], b = [];
+      while (todo.length) { const c = todo.pop(), k = `${c[0]},${c[1]},${c[2]}`; if (!open.delete(k)) continue; b.push(c); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = open.get(`${c[0] + dx},${c[1] + dy},${c[2]}`); if (n) todo.push(n); } }
+      const xs = b.map((c) => c[0]), ys = b.map((c) => c[1]), x0 = Math.min(...xs) - 0.5, y0 = Math.min(...ys) - 0.5, w = Math.max(...xs) + 0.5 - x0, h = Math.max(...ys) + 0.5 - y0;
+      if (w <= 2 && h <= 2 && b.length === w * h) blobs.push({ x0, y0, w, h, z: b[0][2] + 0.5 });
+    }
+    const pairs = (ok) => blobs.flatMap((a, i) => blobs.slice(i + 1).filter((b) => a.z === b.z && a.w === b.w && a.h === b.h && ok(a, b)).map((b) => [a, b]));
+    const own = pairs((a, b) => a.y0 === b.y0 && Math.abs(a.x0 - b.x0) > a.w && Math.abs(a.x0 - b.x0) <= 3 * a.w).sort((p, q) => q[0].y0 - p[0].y0)[0];
+    for (const b of own || []) out.push({ x: b.x0 + 0.72 * b.w, y: b.y0 + 0.74 * b.h, z: b.z, w: 0.3 * b.w, h: 0.3 * b.h });
+    const baby = own && pairs((a, b) => a.x0 === b.x0 && Math.abs(a.y0 - b.y0) === 2 * a.h && Math.max(a.y0, b.y0) < own[0].y0 - own[0].h)[0];
+    for (const b of baby || []) out.push({ x: b.x0 + 0.74 * b.w, y: b.y0 + 0.28 * b.h, z: b.z, w: 0.3 * b.w, h: 0.3 * b.h });
+    return out;
+  }
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
     let frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     // `bob: true` on a cast entry: his idle moves (a flame) but the head never dips, so each frame is followed by its bob
@@ -2116,5 +2134,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, voxFigure, haloLight, hasHalo, HALO };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, voxFigure, eyeShines, haloLight, hasHalo, HALO };
 })(typeof window !== "undefined" ? window : globalThis);

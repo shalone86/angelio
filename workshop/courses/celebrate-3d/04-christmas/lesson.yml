@@ -17,7 +17,7 @@ voice:                        # Cloudflare's Aura-2 voice, as on the website (hi
   respell: { myrrh: murr }   # the plain spelling came out as "mirth"
 music: { song: adeste, volume: 0.08 }   # O Come, All Ye Faithful (three/music.js), under the voice; volume: his knob (he picked 8%, Dec 16)
 thumb:
-  bg: ["#0e4038", "#1c7864", "#299e7e"]
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
   cam: [0.10, 0.28, 1.0]
   hero:
     - { figure: mary-idle, size: 1.05, pos: [-0.52, 0, -0.1], face: 0.34, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }

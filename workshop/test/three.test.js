@@ -227,3 +227,14 @@ test("halo: add gives a saint a halo also when his figure has a little gold trim
   const risen = figureCells("jesus-risen-idle", { eyes: "#2a1a10" });
   cells("jesus-risen-idle").forEach((f, i) => assert.equal(gold(f), gold(risen[i]), "his own halo stays as it is"));
 });
+
+test("every thumbnail of a 3D series has the same background (his rule, Dec 22)", () => {
+  for (const c of fs.readdirSync(path.join(ROOT, "courses")).filter((d) => d.endsWith("-3d"))) {
+    const dir = path.join(ROOT, "courses", c), seen = new Map();
+    for (const l of fs.readdirSync(dir)) {
+      const f = path.join(dir, l, "lesson.yml"); if (!fs.existsSync(f)) continue;
+      const bg = /^  bg: (\[[^\]]*\])/m.exec(fs.readFileSync(f, "utf8"))?.[1]; if (bg) seen.set(bg, l);
+    }
+    assert.ok(seen.size <= 1, `${c}: ${[...seen].map(([bg, l]) => `${l} ${bg}`).join("; ")}`);
+  }
+});

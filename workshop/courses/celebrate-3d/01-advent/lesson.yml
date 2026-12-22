@@ -13,7 +13,7 @@ kicker: How We Celebrate · Advent
 voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
 music: { song: veni-emmanuel, volume: 0.08 }   # O Come, O Come, Emmanuel (three/music.js), under the voice at his 8%
 thumb:
-  bg: ["#331d6b", "#5c33a8", "#8e48b8"]
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
   cam: [0.16, 0.50, 1.0]
   hero:
     - { kit: advent-wreath, place: [candle1, candle2, candle3, candle4], light: [candle1, candle2, candle3] }

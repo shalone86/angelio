@@ -181,6 +181,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **People who leave walk all the way out of the picture**: put the mark well past its edge, and give them time to get there.
 - **No sheer drop at the edge of a place**: look at each set from every camera, also from the side. Ground, hills and sky go all the way round.
 - **Sheep are `flock` or `sheep-flock`** (the walking ones), clear of trees and people. A set lists its trees in `solids`.
+- **One thumbnail background for each series** (his rule, Dec 22; a test checks it): What We Believe blue, How We Live green, How We Pray purple, How We Celebrate red to gold `["#6b1420", "#b8323a", "#ffe2a0"]`. People in thumbnails have eye shine too (`eyeShines` in core.js).
 - **People sit on top of a cushion**, never sunk into it or the floor: use `eucharist-supper` (sacraments.js), not `last-supper` as it is (Dec 22).
 - **Baptism, how it is said**: the water flows over the skin three times, once for each Person of the Trinity, by immersion or by pouring. Pouring is common in the West and immersion in the East; never "often" (Dec 22).
 - **The cup at the Last Supper, how it is said**: Jesus gave them the wine and said, this is my blood; not "he gave them his blood" (Dec 22).

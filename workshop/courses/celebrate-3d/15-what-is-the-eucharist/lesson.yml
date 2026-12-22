@@ -14,7 +14,7 @@ kicker: How We Celebrate · Sacraments
 voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
 music: { song: amazing-grace-lofi, volume: 0.08 }
 thumb:
-  bg: ["#5a1420", "#a8262f", "#d4a436"]
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
   lead: "What Is the"
   title: "Eucharist?"
   cam: [0.0, 0.1, 1.0]

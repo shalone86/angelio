@@ -304,7 +304,7 @@ claims:
     note: >-
       These quotes are about the feast's history. The Eastern name, Theophany, isn't quoted here: the Theophany lesson covers the Eastern feast itself, with the Eastern Churches' own catechism.
 thumb:
-  bg: ["#25134d", "#512687", "#9a5d1c"]
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
   cam: [0.3, 0.22, 1.0]
   hero:
     - { kit: bethlehem-star, pos: [0.05, 1.54, -0.08], scale: 1.05, place: [star], light: [shine] }
