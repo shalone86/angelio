@@ -184,7 +184,7 @@ sections:
       God has no beginning. Before there were any stars, there was God! He made the whole wide world.
       Today, he is God, and he loves us. And he will always be God! World without end means always.
     cues:
-      - { at: 0, light: creation.light }
+      - { at: 0, camera: far, light: creation.light }
       - { at: there was God, light: [creation.bang, creation.earth, creation.life] }
       - { at: He made, go: making, camera: earth }
       - { at: "Today, he", go: hill, camera: wide }
@@ -235,7 +235,7 @@ sections:
     pad: 0.4
     cues:
       - { at: 0, camera: wide }
-      - { at: "First", camera: west }
+      - { at: "First", camera: west, hide: [up-1, up-2, up-3, up-4] }
 
   - id: west-1
     say: Glory be to the Father,
@@ -283,7 +283,7 @@ sections:
     say: now and for ever and ever. Amen.
     pad: 1.8
     cues:
-      - { at: 0, camera: wide, sister-t: { head: ahead }, girl-t: { head: ahead }, man-t: { head: ahead }, boy-t: { head: ahead } }
+      - { at: 0, camera: wide, show: [up-1, up-2, up-3, up-4], sister-t: { head: ahead }, girl-t: { head: ahead }, man-t: { head: ahead }, boy-t: { head: ahead } }
 
   - id: when
     say: "When can we pray the Glory Be? only on birthdays, any time at all, or only in the rain?"

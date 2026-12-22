@@ -95,7 +95,7 @@
     const N = 90, sm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.045, 0.045, 0.045), new THREE.MeshBasicMaterial({ color: "#ffe9a8", transparent: true, depthWrite: false }), N), m4 = new THREE.Matrix4(); sm.frustumCulled = false; sm.userData.ignoreBounds = true; scene.add(sm);
     const hemi = new THREE.HemisphereLight("#a8b4f0", "#54506e", 0.74); scene.add(hemi); const key = overhead(THREE, scene, "#dfe6ff", 0.5, [-2.6, 9, 4.6], [0, 0, -0.4], 6), cNight = new THREE.Color("#dfe6ff"), cGlory = new THREE.Color("#ffe4a8");
     const shine = new THREE.PointLight("#ffe4b8", 0, 11, 1.0); shine.position.set(0, 3.4, 0.6); scene.add(shine);
-    const marks = { "shep-1": at(-1.75, 0.1, 0.95), "shep-2": at(0.35, 0.25, -0.75), "shep-3": at(-0.55, -0.55, 0.2), fire: at(-0.75, 0.75, 0), flock: at(2.35, -0.55, 0.4) };
+    const marks = { "shep-1": at(-1.75, 0.1, 0.95), "shep-2": at(0.35, 0.25, 0.12), "shep-3": at(-0.55, -0.55, 0.2), fire: at(-0.75, 0.75, 0), flock: at(2.35, -0.55, 0.4) };
     const sit = [[0, 3.55], [-1.25, 3.05], [1.25, 3.05], [-2.4, 3.6], [2.4, 3.6], [-3.55, 2.95], [3.55, 2.95]].map(([x, y], i) => { const m = (marks[`sky-${i + 1}`] = at(x, -3.3 - Math.abs(x) * 0.12, -x * 0.12, y - 0.6)); return { m, y: y - 0.6 }; });
     let g = 0;
     return { marks, solids: [[tX, tZ, 0.5, 0.5, 2]], solidNames: ["the olive tree"],
@@ -206,7 +206,7 @@
 
   // ───────── both churches, and the angels over them ─────────
   SETS["glory-together"] = function (THREE, scene, opts) {
-    const base = SETS["east-west-prayer"](THREE, scene, opts), A = [[-3.16, 3.4], [-1.66, 3.4], [1.52, 3.4], [2.98, 3.4]], marks = { ...base.marks }, up = A.map(([x, y], i) => { const m = (marks[`up-${i + 1}`] = at(x, -1.75, 0, y - 0.55)); return { m, y: y - 0.55 }; });
+    const base = SETS["east-west-prayer"](THREE, scene, opts), A = [[-3.5, 3.4], [-1.32, 3.4], [1.2, 3.4], [3.35, 3.4]], marks = { ...base.marks }, up = A.map(([x, y], i) => { const m = (marks[`up-${i + 1}`] = at(x, -1.75, 0, y - 0.55)); return { m, y: y - 0.55 }; });
     // a ceiling over both, so the walls do not end in the dark: blue with gold stars, and dark beams
     const L = fineLayer(0.1); for (let x = -52; x < 52; x++) for (let z = -34; z < 47; z++) { if (x < 0) L.set(x, 47, z, mod(x, 6) === 3 && mod(z + (Math.floor(x / 6) & 1) * 3, 6) === 3 ? "#f0c860" : pick(["#2b4580", "#273f76", "#2f4a88"], x >> 1, z >> 1)); else { L.set(x, 47, z, pick(["#8a6240", "#80593a", "#946a46"], x >> 3, z >> 2)); } if (mod(z, 14) < 2) for (let y = 45; y < 47; y++) L.set(x, y, z, x < 0 ? GOLD[(x + z) & 1] : pick(["#5e3e24", "#664428"], x >> 2, y)); }
     scene.add(aside(L.mesh(THREE, { cast: false, mat: { emissive: new THREE.Color("#141016") } }), 1.3));
