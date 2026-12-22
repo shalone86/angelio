@@ -15,15 +15,17 @@ SHORT = r"([tdkpbgcxszf]|[tdkpbgcszv]e|[tcs]h)$"      # last words whose final s
 
 
 def chopped(x, sr, text):
-    """The voice is still going (over -30 dB) and 20 ms later there is nothing at all. Only for new takes (qwen_say.py):
-    a finished lesson's sentence may do it a little and still sound whole."""
+    """The voice is still going and 20 ms later there is nothing. Only for new takes (qwen_say.py):
+    a finished lesson's sentence may do it a little and still sound whole. Gives how loud it still was, or None."""
     word, n = re.sub(r"[^a-z]", "", (text.split() or [""])[-1].lower()), sr // 100
     if len(x) < 20 * n or not word or re.search(SHORT, word):
-        return False
+        return None
     db = 20 * np.log10(np.sqrt((x[: len(x) // n * n].reshape(-1, n) ** 2).mean(1)) + 1e-6)
     db = np.concatenate([db - np.sort(db)[-max(1, len(db) // 5):].mean(), [-99, -99]])
-    last = np.nonzero(db > -30)[0][-1]
-    return bool(db[last + 2] < -70)
+    last, loud = np.nonzero(db > -30)[0][-1], np.nonzero(db > -25)[0][-1]
+    if db[last + 2] < -70 or db[loud + 2] < -52:                  # nothing at all, or nearly nothing right after a strong sound
+        return float(db[max(0, last - 1): last + 1].max())
+    return None
 
 
 def stub(x, sr, text):

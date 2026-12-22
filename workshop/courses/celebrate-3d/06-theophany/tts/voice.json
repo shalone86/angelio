@@ -763,118 +763,6 @@
    ],
    "dur": 5.401
   },
-  "build": {
-   "text": "Three! The Father, the Son, and the Holy Spirit. Now let's build a Theophany icon. Put each one in his place.",
-   "key": "qwen:storyteller|0.9|Three! The Father, the Son, and the Holy Spirit. Now let's build a Theophany icon. Put each one in his place.",
-   "words": [
-    [
-     0.808,
-     1.151,
-     "Three!"
-    ],
-    [
-     2.144,
-     2.365,
-     "The"
-    ],
-    [
-     2.379,
-     2.77,
-     "Father,"
-    ],
-    [
-     3.007,
-     3.23,
-     "the"
-    ],
-    [
-     3.245,
-     3.554,
-     "Son,"
-    ],
-    [
-     3.989,
-     4.163,
-     "and"
-    ],
-    [
-     4.174,
-     4.3,
-     "the"
-    ],
-    [
-     4.308,
-     4.578,
-     "Holy"
-    ],
-    [
-     4.595,
-     4.914,
-     "Spirit."
-    ],
-    [
-     6.178,
-     6.446,
-     "Now"
-    ],
-    [
-     6.463,
-     6.805,
-     "let's"
-    ],
-    [
-     6.827,
-     7.168,
-     "build"
-    ],
-    [
-     7.19,
-     7.383,
-     "a"
-    ],
-    [
-     7.396,
-     7.96,
-     "Theophany"
-    ],
-    [
-     7.996,
-     8.413,
-     "icon."
-    ],
-    [
-     9.416,
-     9.637,
-     "Put"
-    ],
-    [
-     9.651,
-     9.873,
-     "each"
-    ],
-    [
-     9.887,
-     10.109,
-     "one"
-    ],
-    [
-     10.123,
-     10.283,
-     "in"
-    ],
-    [
-     10.293,
-     10.514,
-     "his"
-    ],
-    [
-     10.528,
-     10.873,
-     "place."
-    ]
-   ],
-   "dur": 10.922
-  },
   "build-recap": {
    "text": "Who came down like a dove? The Father, the Son, or the Holy Spirit?",
    "key": "qwen:storyteller|0.9|Who came down like a dove? The Father, the Son, or the Holy Spirit?",
@@ -1492,112 +1380,112 @@
      "blessed!"
     ],
     [
-     3.064,
-     3.506,
+     2.63,
+     3.065,
      "Families"
     ],
     [
-     3.535,
-     3.802,
+     3.092,
+     3.355,
      "take"
     ],
     [
-     3.819,
-     3.97,
+     3.372,
+     3.521,
      "the"
     ],
     [
-     3.98,
-     4.305,
+     3.53,
+     3.85,
      "holy"
     ],
     [
-     4.326,
-     4.594,
+     3.871,
+     4.134,
      "water"
     ],
     [
-     4.611,
-     4.878,
+     4.15,
+     4.413,
      "home."
     ],
     [
-     5.766,
-     6.009,
+     5.443,
+     5.686,
      "And"
     ],
     [
-     6.025,
-     6.335,
+     5.702,
+     6.012,
      "after"
     ],
     [
-     6.355,
-     6.868,
+     6.032,
+     6.545,
      "Theophany,"
     ],
     [
-     6.901,
-     7.076,
+     6.578,
+     6.754,
      "the"
     ],
     [
-     7.088,
-     7.466,
+     6.765,
+     7.143,
      "priest"
     ],
     [
-     7.49,
-     7.801,
+     7.167,
+     7.478,
      "comes"
     ],
     [
-     7.82,
-     7.996,
+     7.498,
+     7.673,
      "to"
     ],
     [
-     8.007,
-     8.318,
+     7.684,
+     7.995,
      "bless"
     ],
     [
-     8.338,
-     8.581,
+     8.015,
+     8.258,
      "each"
     ],
     [
-     8.596,
-     8.907,
+     8.273,
+     8.584,
      "home,"
     ],
     [
-     8.927,
-     9.575,
+     8.604,
+     9.252,
      "sprinkling"
     ],
     [
-     9.616,
-     9.792,
+     9.293,
+     9.469,
      "it"
     ],
     [
-     9.803,
-     10.046,
+     9.48,
+     9.723,
      "with"
     ],
     [
-     10.062,
-     10.44,
+     9.739,
+     10.117,
      "holy"
     ],
     [
-     10.464,
-     10.774,
+     10.141,
+     10.452,
      "water."
     ]
    ],
-   "dur": 11.311
+   "dur": 11.012
   },
   "teach": {
    "text": "Now you're the teacher! Your class wants to know what Theophany is. Which sentence goes on the board? Jesus is baptized and God shows us the Trinity, Jesus is born in a stable, or Jesus rises from the dead?",
@@ -2123,6 +2011,118 @@
     ]
    ],
    "dur": 11.356
+  },
+  "build": {
+   "text": "Three! The Father, the Son, and the Holy Spirit. Now let's build a Theophany icon. Put each one in his place.",
+   "key": "qwen:storyteller|0.9|Three! The Father, the Son, and the Holy Spirit. Now let's build a Theophany icon. Put each one in his place.",
+   "words": [
+    [
+     0.808,
+     1.151,
+     "Three!"
+    ],
+    [
+     2.161,
+     2.382,
+     "The"
+    ],
+    [
+     2.396,
+     2.787,
+     "Father,"
+    ],
+    [
+     3.024,
+     3.247,
+     "the"
+    ],
+    [
+     3.262,
+     3.571,
+     "Son,"
+    ],
+    [
+     4.006,
+     4.18,
+     "and"
+    ],
+    [
+     4.191,
+     4.317,
+     "the"
+    ],
+    [
+     4.325,
+     4.595,
+     "Holy"
+    ],
+    [
+     4.612,
+     4.931,
+     "Spirit."
+    ],
+    [
+     6.199,
+     6.466,
+     "Now"
+    ],
+    [
+     6.483,
+     6.825,
+     "let's"
+    ],
+    [
+     6.847,
+     7.189,
+     "build"
+    ],
+    [
+     7.211,
+     7.404,
+     "a"
+    ],
+    [
+     7.416,
+     7.981,
+     "Theophany"
+    ],
+    [
+     8.017,
+     8.433,
+     "icon."
+    ],
+    [
+     9.447,
+     9.668,
+     "Put"
+    ],
+    [
+     9.683,
+     9.904,
+     "each"
+    ],
+    [
+     9.918,
+     10.14,
+     "one"
+    ],
+    [
+     10.154,
+     10.314,
+     "in"
+    ],
+    [
+     10.324,
+     10.545,
+     "his"
+    ],
+    [
+     10.56,
+     10.904,
+     "place."
+    ]
+   ],
+   "dur": 10.977
   }
  }
 }

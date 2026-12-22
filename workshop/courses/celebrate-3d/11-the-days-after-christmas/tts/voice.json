@@ -798,157 +798,157 @@
      "Yes!"
     ],
     [
-     1.841,
-     2.166,
+     1.86,
+     2.185,
      "Next"
     ],
     [
-     2.187,
-     2.455,
+     2.206,
+     2.473,
      "comes"
     ],
     [
-     2.472,
-     2.623,
+     2.49,
+     2.642,
      "a"
     ],
     [
-     2.633,
-     2.842,
+     2.651,
+     2.861,
      "sad"
     ],
     [
-     2.855,
-     3.181,
+     2.874,
+     3.2,
      "story"
     ],
     [
-     3.202,
-     3.411,
+     3.22,
+     3.43,
      "with"
     ],
     [
-     3.424,
-     3.575,
+     3.443,
+     3.594,
      "a"
     ],
     [
-     3.585,
-     3.911,
+     3.604,
+     3.929,
      "brave"
     ],
     [
-     3.931,
-     4.257,
+     3.95,
+     4.276,
      "ending."
     ],
     [
-     5.375,
-     5.555,
+     5.418,
+     5.597,
      "A"
     ],
     [
-     5.566,
-     5.953,
+     5.609,
+     5.995,
      "wicked"
     ],
     [
-     5.978,
-     6.226,
+     6.02,
+     6.269,
      "king"
     ],
     [
-     6.242,
-     6.629,
+     6.285,
+     6.671,
      "named"
     ],
     [
-     6.653,
-     7.04,
+     6.696,
+     7.083,
      "Herod"
     ],
     [
-     7.065,
-     7.52,
+     7.107,
+     7.563,
      "wanted"
     ],
     [
-     7.55,
-     7.729,
+     7.592,
+     7.772,
      "to"
     ],
     [
-     7.741,
-     7.989,
+     7.783,
+     8.032,
      "hurt"
     ],
     [
-     8.005,
-     8.392,
+     8.048,
+     8.434,
      "baby"
     ],
     [
-     8.416,
-     8.872,
+     8.459,
+     8.915,
      "Jesus."
     ],
     [
-     10.184,
-     10.457,
+     9.412,
+     9.635,
      "So"
     ],
     [
-     10.474,
-     10.747,
+     9.649,
+     9.873,
      "one"
     ],
     [
-     10.764,
-     11.113,
+     9.887,
+     10.172,
      "night,"
     ],
     [
-     11.544,
-     11.715,
+     10.497,
+     10.636,
      "an"
     ],
     [
-     11.726,
-     12.226,
+     10.645,
+     11.054,
      "angel"
     ],
     [
-     12.258,
-     12.561,
+     11.08,
+     11.327,
      "came"
     ],
     [
-     12.58,
-     12.751,
+     11.343,
+     11.483,
      "to"
     ],
     [
-     12.762,
-     13.262,
+     11.492,
+     11.901,
      "Joseph"
     ],
     [
-     13.294,
-     13.465,
+     11.927,
+     12.067,
      "in"
     ],
     [
-     13.476,
-     13.647,
+     12.075,
+     12.215,
      "a"
     ],
     [
-     13.658,
-     13.961,
+     12.224,
+     12.472,
      "dream."
     ]
    ],
-   "dur": 14.01
+   "dur": 12.666
   },
   "flee": {
    "text": "Rise, take the child and his mother, flee to Egypt.",
@@ -1156,263 +1156,6 @@
    ],
    "dur": 7.364
   },
-  "innocents": {
-   "text": "Joseph got up that very night, and the Holy Family escaped to Egypt. But Herod hurt the little children of Bethlehem. We call them the Holy Innocents. Now they live with God in heaven. The Church remembers them on December twenty-eighth in the West, and December twenty-ninth in the East.",
-   "key": "qwen:storyteller|0.9|Joseph got up that very night, and the Holy Family escaped to Egypt. But Herod hurt the little children of Bethlehem. We call them the Holy Innocents. Now they live with God in heaven. The Church remembers them on December twenty-eighth in the West, and December twenty-ninth in the East.",
-   "words": [
-    [
-     0.735,
-     1.206,
-     "Joseph"
-    ],
-    [
-     1.236,
-     1.46,
-     "got"
-    ],
-    [
-     1.474,
-     1.635,
-     "up"
-    ],
-    [
-     1.645,
-     1.868,
-     "that"
-    ],
-    [
-     1.883,
-     2.168,
-     "very"
-    ],
-    [
-     2.186,
-     2.471,
-     "night,"
-    ],
-    [
-     2.992,
-     3.173,
-     "and"
-    ],
-    [
-     3.184,
-     3.315,
-     "the"
-    ],
-    [
-     3.323,
-     3.605,
-     "Holy"
-    ],
-    [
-     3.623,
-     3.954,
-     "Family"
-    ],
-    [
-     3.976,
-     4.358,
-     "escaped"
-    ],
-    [
-     4.382,
-     4.513,
-     "to"
-    ],
-    [
-     4.521,
-     4.853,
-     "Egypt."
-    ],
-    [
-     6.043,
-     6.249,
-     "But"
-    ],
-    [
-     6.262,
-     6.582,
-     "Herod"
-    ],
-    [
-     6.602,
-     6.808,
-     "hurt"
-    ],
-    [
-     6.821,
-     6.969,
-     "the"
-    ],
-    [
-     6.979,
-     7.299,
-     "little"
-    ],
-    [
-     7.319,
-     7.81,
-     "children"
-    ],
-    [
-     7.841,
-     7.99,
-     "of"
-    ],
-    [
-     7.999,
-     8.49,
-     "Bethlehem."
-    ],
-    [
-     9.613,
-     9.773,
-     "We"
-    ],
-    [
-     9.783,
-     10.004,
-     "call"
-    ],
-    [
-     10.018,
-     10.24,
-     "them"
-    ],
-    [
-     10.254,
-     10.414,
-     "the"
-    ],
-    [
-     10.424,
-     10.769,
-     "Holy"
-    ],
-    [
-     10.791,
-     11.32,
-     "Innocents."
-    ],
-    [
-     12.722,
-     12.933,
-     "Now"
-    ],
-    [
-     12.947,
-     13.158,
-     "they"
-    ],
-    [
-     13.172,
-     13.442,
-     "live"
-    ],
-    [
-     13.459,
-     13.671,
-     "with"
-    ],
-    [
-     13.685,
-     13.896,
-     "God"
-    ],
-    [
-     13.91,
-     14.063,
-     "in"
-    ],
-    [
-     14.072,
-     14.401,
-     "heaven."
-    ],
-    [
-     15.106,
-     15.244,
-     "The"
-    ],
-    [
-     15.253,
-     15.552,
-     "Church"
-    ],
-    [
-     15.571,
-     16.029,
-     "remembers"
-    ],
-    [
-     16.059,
-     16.251,
-     "them"
-    ],
-    [
-     16.263,
-     16.401,
-     "on"
-    ],
-    [
-     16.41,
-     16.815,
-     "December"
-    ],
-    [
-     16.841,
-     17.407,
-     "twenty-eighth"
-    ],
-    [
-     17.443,
-     17.581,
-     "in"
-    ],
-    [
-     17.59,
-     17.729,
-     "the"
-    ],
-    [
-     17.738,
-     17.983,
-     "West,"
-    ],
-    [
-     18.464,
-     18.658,
-     "and"
-    ],
-    [
-     18.67,
-     19.08,
-     "December"
-    ],
-    [
-     19.106,
-     19.731,
-     "twenty-ninth"
-    ],
-    [
-     19.771,
-     19.911,
-     "in"
-    ],
-    [
-     19.92,
-     20.06,
-     "the"
-    ],
-    [
-     20.069,
-     20.263,
-     "East."
-    ]
-   ],
-   "dur": 20.361
-  },
   "family": {
    "text": "Later, the Holy Family came home to Nazareth. On the Sunday after Christmas, Latin Catholics celebrate the Holy Family: Jesus, Mary, and Joseph.",
    "key": "qwen:storyteller|0.9|Later, the Holy Family came home to Nazareth. On the Sunday after Christmas, Latin Catholics celebrate the Holy Family: Jesus, Mary, and Joseph.",
@@ -1534,83 +1277,6 @@
     ]
    ],
    "dur": 11.916
-  },
-  "obey": {
-   "text": "He went down with them and came to Nazareth, and was obedient to them.",
-   "key": "qwen:storyteller|0.81|He went down with them and came to Nazareth, and was obedient to them.",
-   "words": [
-    [
-     0.685,
-     0.828,
-     "He"
-    ],
-    [
-     0.837,
-     1.09,
-     "went"
-    ],
-    [
-     1.107,
-     1.36,
-     "down"
-    ],
-    [
-     1.376,
-     1.574,
-     "with"
-    ],
-    [
-     1.587,
-     1.785,
-     "them"
-    ],
-    [
-     1.798,
-     1.996,
-     "and"
-    ],
-    [
-     2.009,
-     2.262,
-     "came"
-    ],
-    [
-     2.278,
-     2.421,
-     "to"
-    ],
-    [
-     2.43,
-     2.849,
-     "Nazareth,"
-    ],
-    [
-     3.464,
-     3.629,
-     "and"
-    ],
-    [
-     3.64,
-     3.805,
-     "was"
-    ],
-    [
-     3.816,
-     4.256,
-     "obedient"
-    ],
-    [
-     4.284,
-     4.403,
-     "to"
-    ],
-    [
-     4.411,
-     4.576,
-     "them."
-    ]
-   ],
-   "dur": 4.676
   },
   "obeyed": {
    "text": "Jesus is God, and he still obeyed his mother and Saint Joseph! True or false? Jesus obeyed Mary and Joseph.",
@@ -2604,6 +2270,340 @@
     ]
    ],
    "dur": 8.136
+  },
+  "innocents": {
+   "text": "Joseph got up that very night, and the Holy Family escaped to Egypt. But Herod hurt the little children of Bethlehem. We call them the Holy Innocents. Now they live with God in heaven. The Church remembers them on December twenty-eighth in the West, and December twenty-ninth in the East.",
+   "key": "qwen:storyteller|0.9|Joseph got up that very night, and the Holy Family escaped to Egypt. But Herod hurt the little children of Bethlehem. We call them the Holy Innocents. Now they live with God in heaven. The Church remembers them on December twenty-eighth in the West, and December twenty-ninth in the East.",
+   "words": [
+    [
+     0.735,
+     1.206,
+     "Joseph"
+    ],
+    [
+     1.236,
+     1.459,
+     "got"
+    ],
+    [
+     1.474,
+     1.635,
+     "up"
+    ],
+    [
+     1.645,
+     1.868,
+     "that"
+    ],
+    [
+     1.883,
+     2.168,
+     "very"
+    ],
+    [
+     2.186,
+     2.471,
+     "night,"
+    ],
+    [
+     2.992,
+     3.173,
+     "and"
+    ],
+    [
+     3.184,
+     3.315,
+     "the"
+    ],
+    [
+     3.323,
+     3.605,
+     "Holy"
+    ],
+    [
+     3.623,
+     3.954,
+     "Family"
+    ],
+    [
+     3.976,
+     4.358,
+     "escaped"
+    ],
+    [
+     4.382,
+     4.513,
+     "to"
+    ],
+    [
+     4.521,
+     4.853,
+     "Egypt."
+    ],
+    [
+     6.061,
+     6.267,
+     "But"
+    ],
+    [
+     6.28,
+     6.6,
+     "Herod"
+    ],
+    [
+     6.62,
+     6.826,
+     "hurt"
+    ],
+    [
+     6.839,
+     6.987,
+     "the"
+    ],
+    [
+     6.997,
+     7.317,
+     "little"
+    ],
+    [
+     7.337,
+     7.828,
+     "children"
+    ],
+    [
+     7.859,
+     8.008,
+     "of"
+    ],
+    [
+     8.017,
+     8.508,
+     "Bethlehem."
+    ],
+    [
+     9.642,
+     9.802,
+     "We"
+    ],
+    [
+     9.812,
+     10.034,
+     "call"
+    ],
+    [
+     10.048,
+     10.269,
+     "them"
+    ],
+    [
+     10.284,
+     10.444,
+     "the"
+    ],
+    [
+     10.454,
+     10.798,
+     "Holy"
+    ],
+    [
+     10.82,
+     11.349,
+     "Innocents."
+    ],
+    [
+     12.776,
+     12.988,
+     "Now"
+    ],
+    [
+     13.001,
+     13.213,
+     "they"
+    ],
+    [
+     13.227,
+     13.497,
+     "live"
+    ],
+    [
+     13.514,
+     13.726,
+     "with"
+    ],
+    [
+     13.739,
+     13.951,
+     "God"
+    ],
+    [
+     13.964,
+     14.117,
+     "in"
+    ],
+    [
+     14.127,
+     14.456,
+     "heaven."
+    ],
+    [
+     15.171,
+     15.31,
+     "The"
+    ],
+    [
+     15.319,
+     15.617,
+     "Church"
+    ],
+    [
+     15.636,
+     16.095,
+     "remembers"
+    ],
+    [
+     16.124,
+     16.316,
+     "them"
+    ],
+    [
+     16.328,
+     16.467,
+     "on"
+    ],
+    [
+     16.476,
+     16.881,
+     "December"
+    ],
+    [
+     16.907,
+     17.472,
+     "twenty-eighth"
+    ],
+    [
+     17.508,
+     17.647,
+     "in"
+    ],
+    [
+     17.656,
+     17.794,
+     "the"
+    ],
+    [
+     17.803,
+     18.049,
+     "West,"
+    ],
+    [
+     18.529,
+     18.724,
+     "and"
+    ],
+    [
+     18.736,
+     19.146,
+     "December"
+    ],
+    [
+     19.172,
+     19.797,
+     "twenty-ninth"
+    ],
+    [
+     19.837,
+     19.977,
+     "in"
+    ],
+    [
+     19.986,
+     20.126,
+     "the"
+    ],
+    [
+     20.135,
+     20.329,
+     "East."
+    ]
+   ],
+   "dur": 20.452
+  },
+  "obey": {
+   "text": "He went down with them and came to Nazareth, and was obedient to them.",
+   "key": "qwen:storyteller|0.81|He went down with them and came to Nazareth, and was obedient to them.",
+   "words": [
+    [
+     0.782,
+     0.936,
+     "He"
+    ],
+    [
+     0.946,
+     1.219,
+     "went"
+    ],
+    [
+     1.236,
+     1.509,
+     "down"
+    ],
+    [
+     1.526,
+     1.739,
+     "with"
+    ],
+    [
+     1.753,
+     1.966,
+     "them"
+    ],
+    [
+     1.98,
+     2.193,
+     "and"
+    ],
+    [
+     2.207,
+     2.479,
+     "came"
+    ],
+    [
+     2.497,
+     2.651,
+     "to"
+    ],
+    [
+     2.661,
+     3.111,
+     "Nazareth,"
+    ],
+    [
+     3.69,
+     3.861,
+     "and"
+    ],
+    [
+     3.872,
+     4.043,
+     "was"
+    ],
+    [
+     4.054,
+     4.51,
+     "obedient"
+    ],
+    [
+     4.539,
+     4.662,
+     "to"
+    ],
+    [
+     4.67,
+     4.841,
+     "them."
+    ]
+   ],
+   "dur": 4.989
   }
  }
 }

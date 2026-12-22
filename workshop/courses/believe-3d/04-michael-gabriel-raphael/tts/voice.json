@@ -2307,140 +2307,6 @@
    ],
    "dur": 29.215
   },
-  "who": {
-   "text": "Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
-   "key": "qwen:storyteller|0.9|Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
-   "words": [
-    [
-     0.68,
-     0.843,
-     "Who"
-    ],
-    [
-     0.854,
-     1.142,
-     "walked"
-    ],
-    [
-     1.161,
-     1.386,
-     "with"
-    ],
-    [
-     1.401,
-     1.877,
-     "Tobias"
-    ],
-    [
-     1.907,
-     2.133,
-     "and"
-    ],
-    [
-     2.147,
-     2.436,
-     "kept"
-    ],
-    [
-     2.454,
-     2.68,
-     "him"
-    ],
-    [
-     2.694,
-     2.982,
-     "safe?"
-    ],
-    [
-     4.164,
-     4.831,
-     "Raphael,"
-    ],
-    [
-     5.348,
-     5.793,
-     "Michael,"
-    ],
-    [
-     6.16,
-     6.318,
-     "or"
-    ],
-    [
-     6.328,
-     6.789,
-     "Gabriel?"
-    ]
-   ],
-   "dur": 6.92
-  },
-  "who-recap": {
-   "text": "Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
-   "key": "qwen:storyteller|0.9|Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
-   "words": [
-    [
-     0.68,
-     0.843,
-     "Who"
-    ],
-    [
-     0.854,
-     1.142,
-     "walked"
-    ],
-    [
-     1.161,
-     1.386,
-     "with"
-    ],
-    [
-     1.401,
-     1.877,
-     "Tobias"
-    ],
-    [
-     1.907,
-     2.133,
-     "and"
-    ],
-    [
-     2.147,
-     2.436,
-     "kept"
-    ],
-    [
-     2.454,
-     2.68,
-     "him"
-    ],
-    [
-     2.694,
-     2.982,
-     "safe?"
-    ],
-    [
-     4.164,
-     4.831,
-     "Raphael,"
-    ],
-    [
-     5.348,
-     5.793,
-     "Michael,"
-    ],
-    [
-     6.16,
-     6.318,
-     "or"
-    ],
-    [
-     6.328,
-     6.789,
-     "Gabriel?"
-    ]
-   ],
-   "dur": 6.92
-  },
   "lead-5": {
    "text": "Raphael! The Church loves these three archangels, and she remembers them when she prays. The Catechism says",
    "key": "qwen:storyteller|0.9|Raphael! The Church loves these three archangels, and she remembers them when she prays. The Catechism says",
@@ -2532,6 +2398,113 @@
     ]
    ],
    "dur": 9.171
+  },
+  "quote-5": {
+   "text": "She celebrates the memory of certain angels more particularly ... Michael ... Gabriel ... Raphael ... and the guardian angels.",
+   "key": "qwen:storyteller|0.81|She celebrates the memory of certain angels more particularly ... Michael ... Gabriel ... Raphael ... and the guardian angels.",
+   "words": [
+    [
+     0.784,
+     0.939,
+     "She"
+    ],
+    [
+     0.949,
+     1.582,
+     "celebrates"
+    ],
+    [
+     1.622,
+     1.777,
+     "the"
+    ],
+    [
+     1.787,
+     2.181,
+     "memory"
+    ],
+    [
+     2.206,
+     2.362,
+     "of"
+    ],
+    [
+     2.371,
+     2.646,
+     "certain"
+    ],
+    [
+     2.664,
+     3.177,
+     "angels"
+    ],
+    [
+     3.21,
+     3.424,
+     "more"
+    ],
+    [
+     3.438,
+     4.13,
+     "particularly"
+    ],
+    [
+     4.175,
+     4.27,
+     "..."
+    ],
+    [
+     4.946,
+     5.295,
+     "Michael"
+    ],
+    [
+     5.318,
+     5.403,
+     "..."
+    ],
+    [
+     6.202,
+     6.599,
+     "Gabriel"
+    ],
+    [
+     6.625,
+     6.708,
+     "..."
+    ],
+    [
+     7.44,
+     8.114,
+     "Raphael"
+    ],
+    [
+     8.157,
+     8.299,
+     "..."
+    ],
+    [
+     9.318,
+     9.52,
+     "and"
+    ],
+    [
+     9.532,
+     9.678,
+     "the"
+    ],
+    [
+     9.688,
+     10.114,
+     "guardian"
+    ],
+    [
+     10.141,
+     10.623,
+     "angels."
+    ]
+   ],
+   "dur": 10.72
   },
   "explain-5": {
    "text": "The archangels even have their own feast days. In Roman Catholic churches, Saint Michael's feast is September twenty-ninth, and Gabriel and Raphael are remembered with him. In Eastern Catholic churches, the feast is November eighth. On those days we thank God for Michael, who defends us, Gabriel, who brings good news, and Raphael, who heals.",
@@ -3270,112 +3243,139 @@
    ],
    "dur": 7.642
   },
-  "quote-5": {
-   "text": "She celebrates the memory of certain angels more particularly ... Michael ... Gabriel ... Raphael ... and the guardian angels.",
-   "key": "qwen:storyteller|0.81|She celebrates the memory of certain angels more particularly ... Michael ... Gabriel ... Raphael ... and the guardian angels.",
+  "who": {
+   "text": "Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
+   "key": "qwen:storyteller|0.9|Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
    "words": [
     [
-     0.784,
-     0.939,
-     "She"
+     0.68,
+     0.843,
+     "Who"
     ],
     [
-     0.949,
-     1.582,
-     "celebrates"
+     0.854,
+     1.142,
+     "walked"
     ],
     [
-     1.622,
-     1.777,
-     "the"
+     1.161,
+     1.386,
+     "with"
     ],
     [
-     1.787,
-     2.181,
-     "memory"
+     1.401,
+     1.877,
+     "Tobias"
     ],
     [
-     2.206,
-     2.362,
-     "of"
-    ],
-    [
-     2.371,
-     2.646,
-     "certain"
-    ],
-    [
-     2.664,
-     3.177,
-     "angels"
-    ],
-    [
-     3.21,
-     3.424,
-     "more"
-    ],
-    [
-     3.438,
-     4.13,
-     "particularly"
-    ],
-    [
-     4.175,
-     4.27,
-     "..."
-    ],
-    [
-     4.946,
-     5.295,
-     "Michael"
-    ],
-    [
-     5.318,
-     5.403,
-     "..."
-    ],
-    [
-     6.202,
-     6.599,
-     "Gabriel"
-    ],
-    [
-     6.625,
-     6.708,
-     "..."
-    ],
-    [
-     7.44,
-     8.114,
-     "Raphael"
-    ],
-    [
-     8.157,
-     8.299,
-     "..."
-    ],
-    [
-     9.318,
-     9.52,
+     1.907,
+     2.133,
      "and"
     ],
     [
-     9.532,
-     9.678,
-     "the"
+     2.147,
+     2.436,
+     "kept"
     ],
     [
-     9.688,
-     10.114,
-     "guardian"
+     2.454,
+     2.68,
+     "him"
     ],
     [
-     10.141,
-     10.623,
-     "angels."
+     2.694,
+     2.982,
+     "safe?"
+    ],
+    [
+     4.126,
+     4.857,
+     "Raphael,"
+    ],
+    [
+     5.278,
+     5.766,
+     "Michael,"
+    ],
+    [
+     6.348,
+     6.502,
+     "or"
+    ],
+    [
+     6.512,
+     6.964,
+     "Gabriel?"
     ]
    ],
-   "dur": 10.72
+   "dur": 7.226
+  },
+  "who-recap": {
+   "text": "Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
+   "key": "qwen:storyteller|0.9|Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
+   "words": [
+    [
+     0.68,
+     0.843,
+     "Who"
+    ],
+    [
+     0.854,
+     1.142,
+     "walked"
+    ],
+    [
+     1.161,
+     1.386,
+     "with"
+    ],
+    [
+     1.401,
+     1.877,
+     "Tobias"
+    ],
+    [
+     1.907,
+     2.133,
+     "and"
+    ],
+    [
+     2.147,
+     2.436,
+     "kept"
+    ],
+    [
+     2.454,
+     2.68,
+     "him"
+    ],
+    [
+     2.694,
+     2.982,
+     "safe?"
+    ],
+    [
+     4.126,
+     4.857,
+     "Raphael,"
+    ],
+    [
+     5.278,
+     5.766,
+     "Michael,"
+    ],
+    [
+     6.348,
+     6.502,
+     "or"
+    ],
+    [
+     6.512,
+     6.964,
+     "Gabriel?"
+    ]
+   ],
+   "dur": 7.226
   }
  }
 }

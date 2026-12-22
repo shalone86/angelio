@@ -611,6 +611,118 @@
    ],
    "dur": 3.819
   },
+  "lead-2": {
+   "text": "When did God show us the Trinity? At the river Jordan, when Jesus was baptized. An Eastern Catholic catechism tells us.",
+   "key": "qwen:storyteller|0.9|When did God show us the Trinity? At the river Jordan, when Jesus was baptized. An Eastern Catholic catechism tells us.",
+   "words": [
+    [
+     0.935,
+     1.168,
+     "When"
+    ],
+    [
+     1.183,
+     1.416,
+     "did"
+    ],
+    [
+     1.43,
+     1.663,
+     "God"
+    ],
+    [
+     1.678,
+     1.911,
+     "show"
+    ],
+    [
+     1.926,
+     2.094,
+     "us"
+    ],
+    [
+     2.104,
+     2.273,
+     "the"
+    ],
+    [
+     2.283,
+     2.775,
+     "Trinity?"
+    ],
+    [
+     3.48,
+     3.629,
+     "At"
+    ],
+    [
+     3.638,
+     3.787,
+     "the"
+    ],
+    [
+     3.797,
+     4.06,
+     "river"
+    ],
+    [
+     4.077,
+     4.513,
+     "Jordan,"
+    ],
+    [
+     4.78,
+     4.961,
+     "when"
+    ],
+    [
+     4.972,
+     5.303,
+     "Jesus"
+    ],
+    [
+     5.324,
+     5.505,
+     "was"
+    ],
+    [
+     5.516,
+     5.948,
+     "baptized."
+    ],
+    [
+     6.741,
+     6.905,
+     "An"
+    ],
+    [
+     6.916,
+     7.269,
+     "Eastern"
+    ],
+    [
+     7.291,
+     7.707,
+     "Catholic"
+    ],
+    [
+     7.734,
+     8.402,
+     "catechism"
+    ],
+    [
+     8.445,
+     8.735,
+     "tells"
+    ],
+    [
+     8.753,
+     8.917,
+     "us."
+    ]
+   ],
+   "dur": 8.99
+  },
   "quote-2": {
    "text": "Worship of the Trinity was revealed; the voice of the Father bore witness to You, naming you the beloved Son, and the Spirit in the form of a dove confirmed the word\u2019s certainty.",
    "key": "qwen:storyteller|0.81|Worship of the Trinity was revealed; the voice of the Father bore witness to You, naming you the beloved Son, and the Spirit in the form of a dove confirmed the word\u2019s certainty.",
@@ -783,189 +895,104 @@
    ],
    "dur": 13.57
   },
-  "explain-2": {
-   "text": "Jesus, the Son, stood in the water. The Father's voice spoke from heaven and called Jesus his beloved Son. And the Holy Spirit came down like a dove. All three Persons were there at once!",
-   "key": "qwen:storyteller|0.9|Jesus, the Son, stood in the water. The Father's voice spoke from heaven and called Jesus his beloved Son. And the Holy Spirit came down like a dove. All three Persons were there at once!",
+  "dove": {
+   "text": "At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
+   "key": "qwen:storyteller|0.9|At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
    "words": [
     [
-     0.745,
-     1.18,
-     "Jesus,"
+     0.323,
+     0.52,
+     "At"
     ],
     [
-     1.207,
-     1.378,
+     0.533,
+     1.034,
+     "Jesus'"
+    ],
+    [
+     1.066,
+     1.719,
+     "baptism,"
+    ],
+    [
+     2.149,
+     2.295,
      "the"
     ],
     [
-     1.389,
-     1.626,
-     "Son,"
-    ],
-    [
-     1.641,
-     1.944,
-     "stood"
-    ],
-    [
-     1.963,
-     2.134,
-     "in"
-    ],
-    [
-     2.145,
-     2.316,
-     "the"
-    ],
-    [
-     2.327,
-     2.63,
-     "water."
-    ],
-    [
-     4.28,
-     4.467,
-     "The"
-    ],
-    [
-     4.478,
-     4.881,
-     "Father's"
-    ],
-    [
-     4.907,
-     5.237,
-     "voice"
-    ],
-    [
-     5.258,
-     5.661,
-     "spoke"
-    ],
-    [
-     5.686,
-     6.017,
-     "from"
-    ],
-    [
-     6.038,
-     6.44,
-     "heaven"
-    ],
-    [
-     6.466,
-     6.725,
-     "and"
-    ],
-    [
-     6.741,
-     7.072,
-     "called"
-    ],
-    [
-     7.093,
-     7.567,
-     "Jesus"
-    ],
-    [
-     7.597,
-     7.856,
-     "his"
-    ],
-    [
-     7.873,
-     8.347,
-     "beloved"
-    ],
-    [
-     8.377,
-     8.636,
-     "Son."
-    ],
-    [
-     9.629,
-     9.827,
-     "And"
-    ],
-    [
-     9.839,
-     9.982,
-     "the"
-    ],
-    [
-     9.991,
-     10.299,
+     2.305,
+     2.621,
      "Holy"
     ],
     [
-     10.319,
-     10.682,
+     2.641,
+     3.013,
      "Spirit"
     ],
     [
-     10.705,
-     10.958,
+     3.037,
+     3.297,
      "came"
     ],
     [
-     10.974,
-     11.227,
+     3.313,
+     3.573,
      "down"
     ],
     [
-     11.243,
-     11.496,
+     3.589,
+     3.849,
      "like"
     ],
     [
-     11.512,
-     11.655,
+     3.866,
+     4.012,
      "a"
     ],
     [
-     11.664,
-     11.862,
-     "dove."
+     4.022,
+     4.225,
+     "what?"
     ],
     [
-     13.078,
-     13.269,
-     "All"
+     5.707,
+     5.937,
+     "A"
     ],
     [
-     13.281,
-     13.546,
-     "three"
+     5.952,
+     6.27,
+     "dove,"
     ],
     [
-     13.563,
-     14.048,
-     "Persons"
+     6.932,
+     7.143,
+     "a"
     ],
     [
-     14.079,
-     14.271,
-     "were"
+     7.157,
+     7.612,
+     "lion,"
     ],
     [
-     14.283,
-     14.548,
-     "there"
+     8.123,
+     8.293,
+     "or"
     ],
     [
-     14.565,
-     14.756,
-     "at"
+     8.304,
+     8.473,
+     "an"
     ],
     [
-     14.768,
-     15.106,
-     "once!"
+     8.484,
+     8.784,
+     "eagle?"
     ]
    ],
-   "dur": 15.246
+   "dur": 8.882
   },
-  "dove": {
+  "dove-recap": {
    "text": "At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
    "key": "qwen:storyteller|0.9|At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
    "words": [
@@ -1513,57 +1540,57 @@
    "key": "qwen:storyteller|0.9|Jesus is the Son. Tap the Son on our picture!",
    "words": [
     [
-     0.562,
-     1.161,
+     0.686,
+     1.201,
      "Jesus"
     ],
     [
-     1.2,
-     1.436,
+     1.234,
+     1.437,
      "is"
     ],
     [
-     1.451,
-     1.687,
+     1.45,
+     1.653,
      "the"
     ],
     [
-     1.702,
-     2.029,
+     1.666,
+     1.947,
      "Son."
     ],
     [
-     3.008,
-     3.253,
+     3.358,
+     3.57,
      "Tap"
     ],
     [
-     3.269,
-     3.446,
+     3.584,
+     3.738,
      "the"
     ],
     [
-     3.458,
-     3.703,
+     3.747,
+     3.96,
      "Son"
     ],
     [
-     3.719,
-     3.896,
+     3.974,
+     4.127,
      "on"
     ],
     [
-     3.908,
-     4.153,
+     4.137,
+     4.35,
      "our"
     ],
     [
-     4.169,
-     4.619,
+     4.363,
+     4.753,
      "picture!"
     ]
    ],
-   "dur": 4.784
+   "dur": 4.914
   },
   "tap-son-recap": {
    "text": "Who is Jesus? The Father, the Son, or the Holy Spirit?",
@@ -2083,162 +2110,162 @@
      "teacher!"
     ],
     [
-     2.621,
-     2.789,
+     2.825,
+     3.009,
      "Your"
     ],
     [
-     2.799,
-     3.014,
+     3.021,
+     3.256,
      "class"
     ],
     [
-     3.027,
-     3.288,
+     3.271,
+     3.557,
      "wants"
     ],
     [
-     3.305,
-     3.426,
+     3.575,
+     3.708,
      "to"
     ],
     [
-     3.434,
-     3.601,
+     3.716,
+     3.9,
      "know"
     ],
     [
-     3.612,
-     3.873,
+     3.912,
+     4.198,
      "about"
     ],
     [
-     3.89,
-     4.011,
+     4.216,
+     4.349,
      "the"
     ],
     [
-     4.018,
-     4.372,
+     4.357,
+     4.746,
      "Trinity."
     ],
     [
-     5.515,
-     5.765,
+     6.165,
+     6.415,
      "Which"
     ],
     [
-     5.781,
-     6.195,
+     6.431,
+     6.845,
      "sentence"
     ],
     [
-     6.221,
-     6.471,
+     6.871,
+     7.122,
      "goes"
     ],
     [
-     6.487,
-     6.629,
+     7.138,
+     7.279,
      "on"
     ],
     [
-     6.638,
-     6.779,
+     7.288,
+     7.43,
      "the"
     ],
     [
-     6.788,
-     7.039,
+     7.439,
+     7.689,
      "board?"
     ],
     [
-     8.066,
-     8.35,
+     8.64,
+     8.954,
      "God"
     ],
     [
-     8.369,
-     8.574,
+     8.974,
+     9.201,
      "is"
     ],
     [
-     8.587,
-     8.871,
+     9.215,
+     9.529,
      "one"
     ],
     [
-     8.89,
-     9.174,
+     9.549,
+     9.863,
      "God"
     ],
     [
-     9.192,
-     9.397,
+     9.883,
+     10.11,
      "in"
     ],
     [
-     9.41,
-     9.695,
+     10.125,
+     10.439,
      "three"
     ],
     [
-     9.713,
-     10.234,
+     10.459,
+     11.035,
      "Persons,"
     ],
     [
-     10.673,
-     10.983,
+     11.574,
+     11.849,
      "there"
     ],
     [
-     11.003,
-     11.227,
+     11.866,
+     12.064,
      "are"
     ],
     [
-     11.242,
-     11.552,
+     12.077,
+     12.352,
      "three"
     ],
     [
-     11.572,
-     11.968,
+     12.369,
+     12.72,
      "Gods,"
     ],
     [
-     12.235,
-     12.397,
+     13.072,
+     13.227,
      "or"
     ],
     [
-     12.407,
-     12.632,
+     13.237,
+     13.452,
      "God"
     ],
     [
-     12.646,
-     12.808,
+     13.465,
+     13.62,
      "is"
     ],
     [
-     12.818,
-     13.167,
+     13.63,
+     13.964,
      "only"
     ],
     [
-     13.19,
-     13.352,
+     13.986,
+     14.141,
      "the"
     ],
     [
-     13.362,
-     13.649,
+     14.151,
+     14.425,
      "Father?"
     ]
    ],
-   "dur": 13.856
+   "dur": 14.71
   },
   "teach-recap": {
    "text": "True or false? There are three Gods.",
@@ -2498,214 +2525,187 @@
    ],
    "dur": 10.522
   },
-  "lead-2": {
-   "text": "When did God show us the Trinity? At the river Jordan, when Jesus was baptized. An Eastern Catholic catechism tells us.",
-   "key": "qwen:storyteller|0.9|When did God show us the Trinity? At the river Jordan, when Jesus was baptized. An Eastern Catholic catechism tells us.",
+  "explain-2": {
+   "text": "Jesus, the Son, stood in the water. The Father's voice spoke from heaven and called Jesus his beloved Son. And the Holy Spirit came down like a dove. All three Persons were there at once!",
+   "key": "qwen:storyteller|0.9|Jesus, the Son, stood in the water. The Father's voice spoke from heaven and called Jesus his beloved Son. And the Holy Spirit came down like a dove. All three Persons were there at once!",
    "words": [
     [
-     0.935,
-     1.168,
-     "When"
+     0.745,
+     1.18,
+     "Jesus,"
     ],
     [
-     1.183,
-     1.416,
-     "did"
-    ],
-    [
-     1.43,
-     1.663,
-     "God"
-    ],
-    [
-     1.678,
-     1.911,
-     "show"
-    ],
-    [
-     1.926,
-     2.094,
-     "us"
-    ],
-    [
-     2.104,
-     2.273,
+     1.207,
+     1.378,
      "the"
     ],
     [
-     2.283,
-     2.775,
-     "Trinity?"
+     1.389,
+     1.626,
+     "Son,"
     ],
     [
-     3.48,
-     3.629,
-     "At"
+     1.641,
+     1.944,
+     "stood"
     ],
     [
-     3.638,
-     3.787,
+     1.963,
+     2.134,
+     "in"
+    ],
+    [
+     2.145,
+     2.316,
      "the"
     ],
     [
-     3.797,
-     4.06,
-     "river"
+     2.327,
+     2.63,
+     "water."
     ],
     [
-     4.077,
-     4.513,
-     "Jordan,"
+     3.518,
+     3.704,
+     "The"
     ],
     [
-     4.78,
-     4.961,
-     "when"
+     3.716,
+     4.118,
+     "Father's"
     ],
     [
-     4.972,
-     5.303,
+     4.144,
+     4.474,
+     "voice"
+    ],
+    [
+     4.495,
+     4.898,
+     "spoke"
+    ],
+    [
+     4.923,
+     5.254,
+     "from"
+    ],
+    [
+     5.275,
+     5.677,
+     "heaven"
+    ],
+    [
+     5.703,
+     5.961,
+     "and"
+    ],
+    [
+     5.978,
+     6.308,
+     "called"
+    ],
+    [
+     6.329,
+     6.803,
      "Jesus"
     ],
     [
-     5.324,
-     5.505,
-     "was"
+     6.833,
+     7.092,
+     "his"
     ],
     [
-     5.516,
-     5.948,
-     "baptized."
+     7.108,
+     7.582,
+     "beloved"
     ],
     [
-     6.741,
-     6.905,
-     "An"
+     7.613,
+     7.871,
+     "Son."
     ],
     [
-     6.916,
-     7.269,
-     "Eastern"
+     8.959,
+     9.157,
+     "And"
     ],
     [
-     7.291,
-     7.707,
-     "Catholic"
-    ],
-    [
-     7.734,
-     8.402,
-     "catechism"
-    ],
-    [
-     8.445,
-     8.735,
-     "tells"
-    ],
-    [
-     8.753,
-     8.917,
-     "us."
-    ]
-   ],
-   "dur": 8.99
-  },
-  "dove-recap": {
-   "text": "At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
-   "key": "qwen:storyteller|0.9|At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
-   "words": [
-    [
-     0.323,
-     0.52,
-     "At"
-    ],
-    [
-     0.533,
-     1.034,
-     "Jesus'"
-    ],
-    [
-     1.066,
-     1.719,
-     "baptism,"
-    ],
-    [
-     2.149,
-     2.295,
+     9.169,
+     9.312,
      "the"
     ],
     [
-     2.305,
-     2.621,
+     9.321,
+     9.629,
      "Holy"
     ],
     [
-     2.641,
-     3.013,
+     9.649,
+     10.012,
      "Spirit"
     ],
     [
-     3.037,
-     3.297,
+     10.035,
+     10.288,
      "came"
     ],
     [
-     3.313,
-     3.573,
+     10.304,
+     10.557,
      "down"
     ],
     [
-     3.589,
-     3.849,
+     10.573,
+     10.826,
      "like"
     ],
     [
-     3.866,
-     4.012,
+     10.842,
+     10.985,
      "a"
     ],
     [
-     4.022,
-     4.225,
-     "what?"
+     10.994,
+     11.192,
+     "dove."
     ],
     [
-     5.707,
-     5.937,
-     "A"
+     12.428,
+     12.62,
+     "All"
     ],
     [
-     5.952,
-     6.27,
-     "dove,"
+     12.632,
+     12.897,
+     "three"
     ],
     [
-     6.932,
-     7.143,
-     "a"
+     12.914,
+     13.399,
+     "Persons"
     ],
     [
-     7.157,
-     7.612,
-     "lion,"
+     13.43,
+     13.621,
+     "were"
     ],
     [
-     8.123,
-     8.293,
-     "or"
+     13.633,
+     13.898,
+     "there"
     ],
     [
-     8.304,
-     8.473,
-     "an"
+     13.915,
+     14.106,
+     "at"
     ],
     [
-     8.484,
-     8.784,
-     "eagle?"
+     14.118,
+     14.457,
+     "once!"
     ]
    ],
-   "dur": 8.882
+   "dur": 14.621
   }
  }
 }
