@@ -89,7 +89,7 @@ videos:
       props:
         - {slug: empty-tomb, label: Empty stone tomb, note: "Rock tomb with the round stone rolled aside (shared with Easter/Pascha)"}
         - {slug: gospel-book, label: Four Gospels, note: "Golden Gospel book for Matthew, Mark, Luke, and John (shared across lessons)"}
-  - {id: what-is-the-ascension, title: "What Is the Ascension?", course: believe, status: script, lesson: believe-3d/10-what-is-the-ascension, note: "draft Dec 21, 2026, waiting for his review"}
+  - {id: what-is-the-ascension, title: "What Is the Ascension?", course: believe, status: done, lesson: believe-3d/10-what-is-the-ascension, note: "approved Dec 21, 2026"}
   - {id: who-is-the-holy-spirit, title: "Who Is the Holy Spirit?", course: believe, status: todo, note: "and Pentecost"}
   - id: what-is-the-church
     title: "What Is the Church?"
