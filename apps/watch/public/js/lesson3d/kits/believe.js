@@ -164,9 +164,10 @@
   };
 
   // ───────── a big red heart: God's love. `glow` makes it shine ─────────
-  PROPS.heart = function (THREE, { glow }) {
-    const V = 0.02, group = new THREE.Group(), h = new Vox();
-    for (let x = -9; x <= 9; x++) for (let y = -9; y <= 8; y++) {
+  PROPS.heart = function (THREE, { glow, spec }) {     // `whole: true` draws the two round tops in full, with the dip between them
+    const V = 0.02, group = new THREE.Group(), h = new Vox(), whole = !!spec?.whole;
+    for (let x = whole ? -10 : -9; x <= (whole ? 10 : 9); x++) for (let y = whole ? -10 : -9; y <= (whole ? 10 : 8); y++) {
+      if (whole && y >= 6 && Math.abs(x) <= y - 6) continue;
       const X = x / 8, Y = (y + 1) / 8;
       if ((X * X + Y * Y - 1) ** 3 - X * X * Y ** 3 <= 0) for (let z = -2; z <= 2; z++) h.set(x, y + 10, z, tint("#e0453a", 0.06));
     }

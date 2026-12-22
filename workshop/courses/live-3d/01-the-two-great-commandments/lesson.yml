@@ -25,9 +25,9 @@ thumb:
   zoom: 1.25
   hero:
     - { figure: jesus-teach, size: 1.45, pos: [0, 0, 0.1], look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-    - { kit: heart, scale: 2.4, pos: [-1.35, 0.2, 0] }
-    - { figure: child-girl-idle, size: 1.0, pos: [1.0, 0, 0.1], face: -0.3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
-    - { figure: child-idle, size: 1.0, pos: [1.6, 0, 0], face: -0.4, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+    - { kit: heart, whole: true, scale: 2.3, pos: [-1.4, 0.2, 0] }
+    - { figure: child-girl-idle, size: 1.0, pos: [0.98, 0, 0.1], face: -0.2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
+    - { figure: child-idle, size: 1.0, pos: [1.86, 0, 0.1], face: -0.3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
 stage:
   set: cloister-class
   cast:
