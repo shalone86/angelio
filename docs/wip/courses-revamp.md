@@ -32,6 +32,25 @@ A lesson's click-along plays in its page from the first tap: about 0.2 MB for th
 30 small files). Tested: every quotation on the page word for word with its link, nothing loaded from another site,
 the score kept only in the browser.
 
+## The old site, read from its public pages (Dec 22)
+
+| what | how many | address |
+|---|---|---|
+| courses (Ghost calls them topics) | 24, in 6 groups | `/topic/<name>/` |
+| lessons | 114 | `/lesson/<name>/` |
+| long reads inside a course (often with sound) | 53 | `/course/<name>/` |
+| blog posts | 4 | `/blog/<name>/` |
+| quizzes | 111 (460 questions: 357 choice, 57 true or false, 46 fill in) | inside the posts |
+| pages | About, Donate, Files, Copyright, Kids, My learning, Offline, Data | |
+
+**Videos:** 65 lessons play an MP4 kept on Ghost, 32 a YouTube video, 2 Bunny, 1 SproutVideo, 14 have none.
+**Files on Ghost:** 107 videos and sound files, **3.5 GB** (53 are over 25 MB), and 170 pictures (86 MB).
+They stay where they are for now: the new site sends `/content/…` on to the old server. Before Ghost is switched
+off they move to R2 (his go-ahead first: it puts 3.6 GB in his Cloudflare storage; this session's key can see it).
+
+So the new course "The Seven Sacraments" lives at `/topic/the-seven-sacraments/`, like the old courses.
+The import: `courses/old-site/` (being made; coded by a Sonnet subagent from these facts, reviewed here).
+
 ## The look: three mock-ups (step 1)
 
 ![Home page and a lesson page at phone width, in each look: Missal, Candlelight, Plain](courses-site/looks.jpg)
