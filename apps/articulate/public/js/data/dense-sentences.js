@@ -655,7 +655,7 @@ export const DENSE_SENTENCES = {
   "g-aw": [
     "I {saw} the dog’s {paw}.",
     "{Draw} with a {straw}.",
-    "Mow the {lawn} at {dawn}.",
+    "We mow the {lawn} at {dawn}.",
     "The {lawyer} {yawned}.",
     "{Crawl} on the {lawn}.",
   ],
