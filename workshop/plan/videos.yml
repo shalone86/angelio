@@ -77,7 +77,8 @@ videos:
   - id: what-is-the-resurrection-of-christ
     title: "Jesus Is Risen!"
     course: believe
-    status: todo
+    status: script
+    lesson: believe-3d/09-jesus-is-risen
     replaces: [what-is-the-resurrection-of-christ]
     voxels:
       characters:

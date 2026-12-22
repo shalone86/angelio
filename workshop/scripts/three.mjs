@@ -228,7 +228,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
   // a voxel model as scenery: a prop `{ kit: model, model: <slug> }` (kits/town.js draws it at his people's scale).
   // The town houses (tools/town-houses.mjs) and anything in his library; glass stays glass.
   for (const p of [...Object.values(L.stage?.props ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.props ?? {}))]) {
-    if (p?.kit !== 'model' || !p.model) continue;
+    if (!p?.model || !['model', 'open-church'].includes(p.kit)) continue;
     const m = (deps.model ?? modelVox)(p.model);
     if (m) p.vox = m; else notes.push(`I can't find the model "${p.model}".`);
   }

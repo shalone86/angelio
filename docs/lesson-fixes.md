@@ -135,3 +135,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A lake is one smooth surface with waves, ripples and foam, never loose blocks; its far shore is green hills with trees and houses, never a row of gray boxes (`lake`, `farShore` in kits/life-of-jesus.js) (Dec 21).
 - The computer voice sometimes stops inside a sentence's last word ("told"): qwen_say.py now tries again; listen to sentence ends (Dec 21).
 - An old man's white or gray beard turns and bobs with his face, also when it isn't his hair color (Peter's stayed on his shirt): the engine finds it (`oldBeard` in core.js) (Dec 21).
+- A thing for the hand is measured voxel by voxel (`heldThing` in kits/risen.js): `Box3.setFromObject` sees only one voxel of an instanced model, so the fish sat beside its dish (Dec 21).
+- An empty tomb is a room you can see into, with the folded cloths on the bench, not a white panel in the doorway (`easter-garden`) (Dec 21).
+- Lit windows at night: `lit: true, warm: true` on a house or church; without `warm` they burn out to white beside candles (Dec 21).

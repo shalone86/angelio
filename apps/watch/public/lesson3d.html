@@ -129,7 +129,7 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
 // Made by tools/lesson3d-sync.mjs from workshop/three/page.html: don't edit here. Loads the lesson file (?src=), then
 // three.js, the engine, the lesson's kits and the player, all from this app (so a saved trip plays it offline).
 (async () => {
-  const KITS = ["advent","after-christmas","believe","christmas-date","christmas","east","epiphany","jesse-tree","latin","life-of-jesus","midnight-mass","nicholas","philips-fast","places-bible","places-world","places","the-cross","theophany","three-kings","town"];
+  const KITS = ["advent","after-christmas","believe","christmas-date","christmas","east","epiphany","jesse-tree","latin","life-of-jesus","midnight-mass","nicholas","philips-fast","places-bible","places-world","places","risen","the-cross","theophany","three-kings","town"];
   const src = new URLSearchParams(location.search).get("src") || "";
   const fail = (m) => { const d = document.getElementById("err"); d.hidden = false; d.textContent = m; try { parent.postMessage({ three: "error", message: m }, location.origin); } catch (e) {} };
   if (!/^media\/[\w./-]+\.json$/.test(src) || src.includes("..")) return fail("This lesson can't be found.");

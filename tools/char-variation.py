@@ -2236,6 +2236,24 @@ def david_young_idle():
 BLOOD, LOIN = "#a3121c", "#e8e0d0"
 
 
+def mary_magdalene(pose="idle"):
+    """Mary Magdalene, the first witness: his woman in a moss green dress, a rose red veil and an open cloak of the same
+    cloth over her back and sleeves with a gold edge, her red-brown hair showing beside her face (Dec 21, 2026)."""
+    CLOAK, EDGE, GREEN = "#b5443c", "#d9a441", "#557a4c"
+    h, k, p, fs = read(f"woman-{pose}")
+    out = []
+    for f in veiled(fs, CLOAK) if pose == "idle" else [veiled([g], CLOAK)[0] if g else g for g in fs]:
+        dress = [(x, y, z) for x, y, z, c in f if c == DRESS]
+        if not dress:
+            out.append(f); continue
+        back, lo, hi, low = max(y for x, y, z in dress), min(x for x, y, z in dress), max(x for x, y, z in dress), min(z for x, y, z in dress)
+        def dye(x, y, z, c):
+            if c == DRESS: return EDGE if z == low and y == back else CLOAK if y == back or x in (lo, hi) else GREEN
+            return LEATHER if c == SHOES else EDGE if c == BELT else c
+        out.append([(x, y, z, dye(x, y, z, c)) for x, y, z, c in f if c != INSIDE])
+    return h, k, p, out
+
+
 def jesus_risen_idle():
     """The risen Jesus: his Jesus, all in white (his note, Dec 20, 2026)."""
     h, k, p, f = clergy([WHITE] * 4, "#e6dfcc", beard=True)
@@ -2401,7 +2419,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "isaac-idle": isaac_idle,
           "jacob-asleep": lambda: lying(jacob_idle), "joseph-coat-idle": joseph_coat_idle,
           "moses-idle": moses_idle, "manna-idle": manna_idle, "joshua-idle": joshua_idle, "priest-trumpet-idle": priest_trumpet_idle,
-          "ruth-idle": ruth_idle, "naomi-idle": naomi_idle, "samuel-idle": samuel_idle, "jesus-boy-idle": jesus_boy_idle, "jesus-asleep": lambda: lying(jesus_idle), "old-man-lying": lambda: lying(old_man_idle),
+          "mary-magdalene-idle": mary_magdalene, "mary-magdalene-poses": lambda: mary_magdalene("poses"), "ruth-idle": ruth_idle, "naomi-idle": naomi_idle, "samuel-idle": samuel_idle, "jesus-boy-idle": jesus_boy_idle, "jesus-asleep": lambda: lying(jesus_idle), "old-man-lying": lambda: lying(old_man_idle),
           **{f"{n}-fisherman-idle": (lambda n=n: fisherman(n)) for n in ("peter", "andrew", "james", "john")}, "jesse-idle": jesse_idle,
           "david-young-idle": david_young_idle,
           "manna-father-idle": manna_father_idle, "manna-boy-idle": manna_boy_idle, "manna-girl-idle": manna_girl_idle, "eli-idle": eli_idle,

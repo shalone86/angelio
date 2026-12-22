@@ -3,7 +3,7 @@
 //                 into `spec.vox`), drawn at his people's scale (0.15 m a voxel: his people are 8 voxels tall),
 //                 standing on its mark, its front toward +z.
 //                 Options: `colors: { wall, roof, trim, door, wall2 }` recolors a town house (any combination; his
-//                 colors are stand-ins), `lit: true` makes the windows glow (night), `size:` another voxel size.
+//                 colors are stand-ins), `lit: true` makes the windows glow (night; `warm: true`: golden, where white is too bright), `size:` another voxel size.
 //                 Part `glow` (a cue `light: <prop>.glow`) turns the windows' light on.
 // The houses: tools/town-houses.mjs (his finished one is town-house-twin-chimney; the rules are written there).
 // Glass is always glass: the colors a model's file marks as glass are drawn see-through.
@@ -21,6 +21,7 @@
     for (const ch of s) { const v = B64.indexOf(ch); if (v < 0) continue; acc = (acc << 6) | v; bits += 6; if (bits >= 8) { bits -= 8; out.push((acc >> bits) & 255); } }
     return out;
   }
+  root.LessonCore.modelBytes = bytes;                                    // for kits that take a model apart (risen.js: doors that open)
   PROPS.model = function (THREE, { spec }) {
     const group = new THREE.Group(), m = spec?.vox;
     if (!m?.data) return { group };
@@ -47,7 +48,7 @@
       const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); geo.setIndex(idx);
       pane.side = THREE.DoubleSide; group.add(new THREE.Mesh(geo, pane));
     }
-    const glow = (k) => { if (pane) { pane.emissiveIntensity = 1.1 * k; pane.opacity = 0.5 + 0.4 * k; pane.color.set(k > 0.5 ? 0xffe9b8 : 0xbfe3ff); } };
+    const glow = (k) => { if (pane && spec.warm) { pane.emissive.set("#d8862e"); pane.emissiveIntensity = 0.62 * k; pane.opacity = 0.5 + 0.45 * k; pane.color.set(k > 0.5 ? 0xa8713a : 0xbfe3ff); } else if (pane) { pane.emissiveIntensity = 1.1 * k; pane.opacity = 0.5 + 0.4 * k; pane.color.set(k > 0.5 ? 0xffe9b8 : 0xbfe3ff); } };
     glow(spec.lit ? 1 : 0);
     return { group, parts: { glow: { fade: 0.8, set(k) { glow(Math.max(spec.lit ? 1 : 0, k)); } } } };
   };
