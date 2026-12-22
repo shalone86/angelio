@@ -4,6 +4,8 @@
 //                              groups that leave him in the open), angel-1, angel-2. Shots: wide, bless, up, angels.
 //                              Parts: `ascend.rise` (whoever stands at `jesus` goes slowly up: the mark itself rises),
 //                              `ascend.cloud` (clouds gather in front of him), `ascend.glory` (light breaks from the cloud).
+//   SETS["forty-days"]         the upper room by day with no table, everyone standing round Jesus (places-bible.js; all its marks:
+//                              Jesus at `mary`, his friends at s1…s12), seen from a little further back. Shots: wide, group.
 //   PROPS["ascension-cloud"]   the bright cloud by itself (the thumbnail). Has a .vox.
 (function (root) {
   "use strict";
@@ -72,6 +74,13 @@
     return v;
   };
 
+  SETS["forty-days"] = function (THREE, scene, opts) {
+    const base = SETS["upper-room"](THREE, scene, { ...opts, table: false, night: false });
+    const marks = { ...base.marks };                                     // two rows a little closer together, so nobody is cut off at the sides
+    for (let i = 1; i <= 12; i++) { const m = marks[`s${i}`]; marks[`s${i}`] = { ...m, pos: [m.pos[0] * 0.8, 0, m.pos[2]] }; }
+    return { ...base, marks, shots: { ...base.shots, wide: { pos: [0.3, 2.0, 6.6], look: [0, 0.95, -0.9] }, group: { pos: [0.2, 1.55, 4.3], look: [0, 0.8, -0.7] } } };
+  };
+
   SETS["mount-of-olives"] = function (THREE, scene) {
     scene.background = new THREE.Color("#9fd0f2"); scene.fog = new THREE.Fog("#d4e8f4", 16, 52);
     const beasts = critters ? critters(THREE, scene, [{ is: "bird-c", from: [6, 2.6, -6], to: [-6, 3.2, -5], first: 5, every: 21 }]) : () => {};
@@ -120,14 +129,14 @@
 
     // everyone is turned to him, but enough toward us that we see their faces
     const face = (x, z) => Math.atan2(JX - x, 0.1 - z);
-    const spots = [[1.45, -2.65], [2.5, -2.35], [2.0, -1.2], [3.5, -2.75], [3.15, -1.0], [2.3, -3.7]];
+    const spots = [[1.85, -2.75], [2.85, -2.45], [2.1, -1.15], [3.75, -2.95], [3.25, -1.0], [2.6, -3.8]];
     const jesus = [JX, RISE, JZ];
     let rise = 0, cloud = 0, glory = 0;
     return {
       marks: {
         jesus: { pos: jesus, face: 0 },
         ...Object.fromEntries(spots.flatMap(([x, z], i) => [[`l${i + 1}`, { pos: [-x, 0, z], face: face(-x, z) }], [`r${i + 1}`, { pos: [x + 0.08, 0, z - 0.12], face: face(x, z) }]])),
-        "angel-1": { pos: [-0.62, RISE, JZ + 0.05], face: 0.2 }, "angel-2": { pos: [0.62, RISE, JZ + 0.05], face: -0.2 },
+        "angel-1": { pos: [-0.62, RISE, JZ + 0.3], face: 0.2 }, "angel-2": { pos: [0.62, RISE, JZ + 0.3], face: -0.2 },
       },
       solids: trees.slice(0, 4).map(([x, z]) => [x, z, 0.6, 0.6, 2]), solidNames: ["an olive tree", "an olive tree", "an olive tree", "an olive tree"],
       shots: {
@@ -137,7 +146,7 @@
         angels: { pos: [0.2, 1.55, 3.4], look: [0, 0.95, -2.1] },
       },
       parts: {
-        "ascend.rise": { fade: 8, set(k) { rise = k; jesus[1] = RISE + smooth(k) * TOP; } },   // the engine reads the mark every frame, so he goes up with it
+        "ascend.rise": { fade: 6, set(k) { rise = k; jesus[1] = RISE + smooth(k) * TOP; } },   // the engine reads the mark every frame, so he goes up with it
         "ascend.cloud": { fade: 2.4, set(k) { cloud = k; } },
         "ascend.glory": { fade: 2.5, set(k) { glory = k; } },
       },
