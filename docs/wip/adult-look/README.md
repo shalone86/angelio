@@ -216,6 +216,7 @@ three rows in `docs/3d-tricks.md` (looking at each other under one light, a quot
 
 **His choice (Dec 22): way 3, "Revamp the site first".** So nothing goes onto the Ghost site as it is; the lessons
 wait for the new site. `tryout/site-page.cjs` stays the way a lesson becomes one file for it.
+The plan for the revamp (what the site holds today, the simplest new shape, the open questions): **`docs/wip/courses-revamp.md`**.
 
 **What is there today (looked at Dec 22):** catholiccourses.org is his **Ghost** site ("Free Catholic Courses"):
 courses at `/topic/…`, lessons at `/lesson/…`, each lesson a post with its video (an MP4 kept on the site itself)
