@@ -16,7 +16,7 @@ import numpy as np
 from mlx_audio.audio_io import write as audio_write
 from mlx_audio.tts import load
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # voice.py runs this with -I, which leaves it out
-from clip_check import CUT, ending
+from clip_check import CUT, chopped, ending
 
 SEED, TRIES = 11, 10
 
@@ -33,7 +33,7 @@ for n, text in enumerate(json.load(sys.stdin)):
         res = list(m.generate(text=text.replace(" – ", ", ").replace("–", ","), ref_audio=ref, ref_text=ref_text))
         a = np.concatenate([np.array(r.audio).reshape(-1) for r in res]).astype(np.float32)
         sr = res[0].sample_rate
-        e = ending(a, sr)
+        e = max(ending(a, sr, text), -10.0 if chopped(a, sr, text) else -99.0)   # a new take must fade out
         if best is None or e < best[0]:
             best = (e, a)
         if e <= CUT:

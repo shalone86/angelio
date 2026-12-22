@@ -11,13 +11,44 @@ import numpy as np
 CUT = -24        # dB under the sentence's loud parts: a voice this loud that stops all at once was cut off (over -15: plainly; under: only its fade)
 
 
-def ending(x, sr):
+SHORT = r"([tdkpbgcxszf]|[tdkpbgcszv]e|[tcs]h)$"      # last words whose final sound may stop fast
+
+
+def chopped(x, sr, text):
+    """The voice is still going (over -30 dB) and 20 ms later there is nothing at all. Only for new takes (qwen_say.py):
+    a finished lesson's sentence may do it a little and still sound whole."""
+    word, n = re.sub(r"[^a-z]", "", (text.split() or [""])[-1].lower()), sr // 100
+    if len(x) < 20 * n or not word or re.search(SHORT, word):
+        return False
+    db = 20 * np.log10(np.sqrt((x[: len(x) // n * n].reshape(-1, n) ** 2).mean(1)) + 1e-6)
+    db = np.concatenate([db - np.sort(db)[-max(1, len(db) // 5):].mean(), [-99, -99]])
+    last = np.nonzero(db > -30)[0][-1]
+    return bool(db[last + 2] < -70)
+
+
+def stub(x, sr, text):
+    """The last syllable is only a crumb: "birthday" that says its d and stops (his note, Dec 21). After the d's tiny silence
+    comes less than 70 ms of real voice (over -30 dB), though the word ends in a vowel, n, m, l or r. (A final t, k or s may be that short.)"""
+    word = re.sub(r"[^a-z]", "", (text.split() or [""])[-1].lower())
+    n = sr // 100
+    if len(x) < 20 * n or not word or re.search(SHORT, word):
+        return False
+    db = 20 * np.log10(np.sqrt((x[: len(x) // n * n].reshape(-1, n) ** 2).mean(1)) + 1e-6)
+    db -= np.sort(db)[-max(1, len(db) // 5):].mean()
+    last = np.nonzero(db > -45)[0][-1]
+    quiet = [i for i in range(max(0, last - 20), last) if db[i] < -40 and (db[i + 1: last + 1] > -30).any()]
+    return bool(quiet) and int((db[quiet[-1] + 1: last + 1] > -30).sum()) < 7
+
+
+def ending(x, sr, text=""):
     """How loud the voice still is (its last 50 ms, in dB under the sentence's loud parts) when it stops all at once,
     18 dB or more in 20 ms; -99 when it dies away as a finished word does. Only 70-1200 Hz counts: a final s or f may
     stop fast, a vowel or an m may not. It can suspect a lively, finished word too: that only costs another take."""
     n = sr // 100
     if len(x) < 10 * n:
         return -99.0
+    if stub(x, sr, text):
+        return 0.0
     pad = np.zeros(sr // 5)
     spec = np.fft.rfft(np.concatenate([x, pad]))
     f = np.fft.rfftfreq(len(x) + len(pad), 1 / sr)
@@ -59,7 +90,7 @@ def main():
                 if j < len(words):
                     tail = int((words[j - 1][0] - words[i][0]) * sr)         # the last word on, up to the next sentence
                     piece = piece[: tail + first_silence(piece[tail:], sr)]
-                e = ending(piece, sr)
+                e = ending(piece, sr, sent)
                 total += 1
                 if e > CUT:
                     bad += 1
