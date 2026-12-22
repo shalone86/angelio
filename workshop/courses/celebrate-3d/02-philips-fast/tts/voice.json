@@ -1,98 +1,6 @@
 {
  "speaker": "qwen:presenter-woman",
  "lines": {
-  "lead": {
-   "text": "Christmas is coming! In the East, Byzantine Catholics get ready with a fast. Their catechism says why.",
-   "key": "qwen:presenter-woman|1.0|Christmas is coming! In the East, Byzantine Catholics get ready with a fast. Their catechism says why.",
-   "words": [
-    [
-     0.391,
-     0.796,
-     "Christmas"
-    ],
-    [
-     0.822,
-     0.96,
-     "is"
-    ],
-    [
-     0.969,
-     1.267,
-     "coming!"
-    ],
-    [
-     2.06,
-     2.232,
-     "In"
-    ],
-    [
-     2.243,
-     2.416,
-     "the"
-    ],
-    [
-     2.427,
-     2.665,
-     "East,"
-    ],
-    [
-     3.174,
-     3.648,
-     "Byzantine"
-    ],
-    [
-     3.678,
-     4.098,
-     "Catholics"
-    ],
-    [
-     4.124,
-     4.323,
-     "get"
-    ],
-    [
-     4.336,
-     4.589,
-     "ready"
-    ],
-    [
-     4.605,
-     4.804,
-     "with"
-    ],
-    [
-     4.817,
-     4.96,
-     "a"
-    ],
-    [
-     4.969,
-     5.223,
-     "fast."
-    ],
-    [
-     6.075,
-     6.304,
-     "Their"
-    ],
-    [
-     6.318,
-     6.991,
-     "catechism"
-    ],
-    [
-     7.034,
-     7.263,
-     "says"
-    ],
-    [
-     7.277,
-     7.506,
-     "why."
-    ]
-   ],
-   "dur": 7.67
-  },
   "quote": {
    "text": "During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ.",
    "key": "qwen:presenter-woman|0.9|During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ.",
@@ -661,83 +569,6 @@
    ],
    "dur": 14.23
   },
-  "build": {
-   "text": "Let's build our wreath! Put on one candle for each week of the fast.",
-   "key": "qwen:presenter-woman|1.0|Let's build our wreath! Put on one candle for each week of the fast.",
-   "words": [
-    [
-     0.372,
-     0.623,
-     "Let's"
-    ],
-    [
-     0.639,
-     0.889,
-     "build"
-    ],
-    [
-     0.905,
-     1.101,
-     "our"
-    ],
-    [
-     1.114,
-     1.31,
-     "wreath!"
-    ],
-    [
-     1.896,
-     2.1,
-     "Put"
-    ],
-    [
-     2.113,
-     2.259,
-     "on"
-    ],
-    [
-     2.269,
-     2.472,
-     "one"
-    ],
-    [
-     2.485,
-     2.857,
-     "candle"
-    ],
-    [
-     2.881,
-     3.084,
-     "for"
-    ],
-    [
-     3.097,
-     3.301,
-     "each"
-    ],
-    [
-     3.314,
-     3.517,
-     "week"
-    ],
-    [
-     3.53,
-     3.677,
-     "of"
-    ],
-    [
-     3.686,
-     3.833,
-     "the"
-    ],
-    [
-     3.842,
-     4.102,
-     "fast."
-    ]
-   ],
-   "dur": 4.23
-  },
   "build-recap": {
    "text": "About how many weeks does Philip's Fast last? Four, six, or ten?",
    "key": "qwen:presenter-woman|1.0|About how many weeks does Philip's Fast last? Four, six, or ten?",
@@ -1011,198 +842,6 @@
    ],
    "dur": 6.63
   },
-  "what": {
-   "text": "What do we do in a fast? We pray more. Our family eats simpler food. And we give to people in need. The Catechism names all three: fasting, prayer, and almsgiving. Almsgiving means giving to the poor.",
-   "key": "qwen:presenter-woman|1.0|What do we do in a fast? We pray more. Our family eats simpler food. And we give to people in need. The Catechism names all three: fasting, prayer, and almsgiving. Almsgiving means giving to the poor.",
-   "words": [
-    [
-     0.559,
-     0.759,
-     "What"
-    ],
-    [
-     0.771,
-     0.915,
-     "do"
-    ],
-    [
-     0.925,
-     1.069,
-     "we"
-    ],
-    [
-     1.078,
-     1.222,
-     "do"
-    ],
-    [
-     1.231,
-     1.375,
-     "in"
-    ],
-    [
-     1.384,
-     1.528,
-     "a"
-    ],
-    [
-     1.537,
-     1.792,
-     "fast?"
-    ],
-    [
-     2.538,
-     2.714,
-     "We"
-    ],
-    [
-     2.725,
-     3.037,
-     "pray"
-    ],
-    [
-     3.057,
-     3.3,
-     "more."
-    ],
-    [
-     4.187,
-     4.395,
-     "Our"
-    ],
-    [
-     4.408,
-     4.79,
-     "family"
-    ],
-    [
-     4.814,
-     5.022,
-     "eats"
-    ],
-    [
-     5.036,
-     5.417,
-     "simpler"
-    ],
-    [
-     5.442,
-     5.65,
-     "food."
-    ],
-    [
-     6.357,
-     6.567,
-     "And"
-    ],
-    [
-     6.581,
-     6.733,
-     "we"
-    ],
-    [
-     6.743,
-     6.953,
-     "give"
-    ],
-    [
-     6.967,
-     7.119,
-     "to"
-    ],
-    [
-     7.129,
-     7.456,
-     "people"
-    ],
-    [
-     7.477,
-     7.629,
-     "in"
-    ],
-    [
-     7.639,
-     7.85,
-     "need."
-    ],
-    [
-     8.677,
-     8.875,
-     "The"
-    ],
-    [
-     8.887,
-     9.693,
-     "Catechism"
-    ],
-    [
-     9.744,
-     10.169,
-     "names"
-    ],
-    [
-     10.197,
-     10.394,
-     "all"
-    ],
-    [
-     10.407,
-     10.68,
-     "three:"
-    ],
-    [
-     10.698,
-     11.199,
-     "fasting,"
-    ],
-    [
-     11.231,
-     11.581,
-     "prayer,"
-    ],
-    [
-     11.603,
-     11.876,
-     "and"
-    ],
-    [
-     11.894,
-     12.547,
-     "almsgiving."
-    ],
-    [
-     13.403,
-     13.964,
-     "Almsgiving"
-    ],
-    [
-     13.999,
-     14.299,
-     "means"
-    ],
-    [
-     14.318,
-     14.683,
-     "giving"
-    ],
-    [
-     14.707,
-     14.876,
-     "to"
-    ],
-    [
-     14.887,
-     15.056,
-     "the"
-    ],
-    [
-     15.067,
-     15.302,
-     "poor."
-    ]
-   ],
-   "dur": 15.35
-  },
   "teach": {
    "text": "Now you're the teacher! Your class wants to know what we do in Philip's Fast. Which sentence goes on the board? We pray, fast and give. We eat lots of sweets. Or, we wait for Saint Philip to visit.",
    "key": "qwen:presenter-woman|1.0|Now you're the teacher! Your class wants to know what we do in Philip's Fast. Which sentence goes on the board? We pray, fast and give. We eat lots of sweets. Or, we wait for Saint Philip to visit.",
@@ -1405,6 +1044,138 @@
    ],
    "dur": 15.75
   },
+  "teach-recap": {
+   "text": "What do we do in Philip's Fast? We pray, fast and give. We eat lots of sweets. Or, we wait for Saint Philip to visit.",
+   "key": "qwen:presenter-woman|1.0|What do we do in Philip's Fast? We pray, fast and give. We eat lots of sweets. Or, we wait for Saint Philip to visit.",
+   "words": [
+    [
+     0.468,
+     0.649,
+     "What"
+    ],
+    [
+     0.661,
+     0.791,
+     "do"
+    ],
+    [
+     0.8,
+     0.931,
+     "we"
+    ],
+    [
+     0.939,
+     1.07,
+     "do"
+    ],
+    [
+     1.078,
+     1.209,
+     "in"
+    ],
+    [
+     1.217,
+     1.549,
+     "Philip's"
+    ],
+    [
+     1.57,
+     1.801,
+     "Fast?"
+    ],
+    [
+     2.63,
+     2.841,
+     "We"
+    ],
+    [
+     2.855,
+     3.23,
+     "pray,"
+    ],
+    [
+     3.512,
+     3.873,
+     "fast"
+    ],
+    [
+     3.896,
+     4.178,
+     "and"
+    ],
+    [
+     4.196,
+     4.478,
+     "give."
+    ],
+    [
+     5.323,
+     5.48,
+     "We"
+    ],
+    [
+     5.49,
+     5.647,
+     "eat"
+    ],
+    [
+     5.657,
+     5.935,
+     "lots"
+    ],
+    [
+     5.953,
+     6.11,
+     "of"
+    ],
+    [
+     6.12,
+     6.458,
+     "sweets."
+    ],
+    [
+     7.807,
+     8.085,
+     "Or,"
+    ],
+    [
+     8.478,
+     8.598,
+     "we"
+    ],
+    [
+     8.606,
+     8.819,
+     "wait"
+    ],
+    [
+     8.833,
+     9.0,
+     "for"
+    ],
+    [
+     9.01,
+     9.27,
+     "Saint"
+    ],
+    [
+     9.286,
+     9.546,
+     "Philip"
+    ],
+    [
+     9.562,
+     9.683,
+     "to"
+    ],
+    [
+     9.69,
+     9.95,
+     "visit."
+    ]
+   ],
+   "dur": 10.23
+  },
   "taught": {
    "text": "Your class learned it! You're a great teacher.",
    "key": "qwen:presenter-woman|1.0|Your class learned it! You're a great teacher.",
@@ -1571,6 +1342,98 @@
    ],
    "dur": 7.19
   },
+  "lead": {
+   "text": "Christmas is coming! In the East, Byzantine Catholics get ready with a fast. Their catechism says why.",
+   "key": "qwen:presenter-woman|1.0|Christmas is coming! In the East, Byzantine Catholics get ready with a fast. Their catechism says why.",
+   "words": [
+    [
+     0.624,
+     1.05,
+     "Christmas"
+    ],
+    [
+     1.077,
+     1.223,
+     "is"
+    ],
+    [
+     1.232,
+     1.546,
+     "coming!"
+    ],
+    [
+     2.46,
+     2.632,
+     "In"
+    ],
+    [
+     2.643,
+     2.816,
+     "the"
+    ],
+    [
+     2.827,
+     3.065,
+     "East,"
+    ],
+    [
+     3.574,
+     4.048,
+     "Byzantine"
+    ],
+    [
+     4.078,
+     4.498,
+     "Catholics"
+    ],
+    [
+     4.524,
+     4.723,
+     "get"
+    ],
+    [
+     4.736,
+     4.989,
+     "ready"
+    ],
+    [
+     5.005,
+     5.204,
+     "with"
+    ],
+    [
+     5.217,
+     5.36,
+     "a"
+    ],
+    [
+     5.369,
+     5.623,
+     "fast."
+    ],
+    [
+     6.475,
+     6.704,
+     "Their"
+    ],
+    [
+     6.718,
+     7.391,
+     "catechism"
+    ],
+    [
+     7.434,
+     7.663,
+     "says"
+    ],
+    [
+     7.677,
+     7.906,
+     "why."
+    ]
+   ],
+   "dur": 8.07
+  },
   "why-name-recap": {
    "text": "Why is it called Philip's Fast? Saint Philip made the first wreath. It starts right after Saint Philip's feast. Or, Saint Philip was born at Christmas?",
    "key": "qwen:presenter-woman|1.0|Why is it called Philip's Fast? Saint Philip made the first wreath. It starts right after Saint Philip's feast. Or, Saint Philip was born at Christmas?",
@@ -1671,174 +1534,311 @@
      "feast."
     ],
     [
-     8.246,
-     8.846,
+     7.897,
+     8.894,
      "Or,"
     ],
     [
-     8.985,
-     9.224,
+     9.053,
+     9.211,
      "Saint"
     ],
     [
-     9.24,
-     9.479,
+     9.221,
+     9.379,
      "Philip"
     ],
     [
-     9.494,
-     9.648,
+     9.39,
+     9.491,
      "was"
     ],
     [
-     9.658,
-     9.854,
+     9.498,
+     9.628,
      "born"
     ],
     [
-     9.867,
-     9.978,
+     9.636,
+     9.71,
      "at"
     ],
     [
-     9.985,
-     10.309,
+     9.714,
+     9.929,
      "Christmas?"
     ]
    ],
-   "dur": 10.87
+   "dur": 9.99
   },
-  "teach-recap": {
-   "text": "What do we do in Philip's Fast? We pray, fast and give. We eat lots of sweets. Or, we wait for Saint Philip to visit.",
-   "key": "qwen:presenter-woman|1.0|What do we do in Philip's Fast? We pray, fast and give. We eat lots of sweets. Or, we wait for Saint Philip to visit.",
+  "build": {
+   "text": "Let's build our wreath! Put on one candle for each week of the fast.",
+   "key": "qwen:presenter-woman|1.0|Let's build our wreath! Put on one candle for each week of the fast.",
    "words": [
     [
-     0.468,
-     0.649,
-     "What"
+     0.209,
+     0.459,
+     "Let's"
     ],
     [
-     0.661,
-     0.791,
-     "do"
+     0.475,
+     0.725,
+     "build"
     ],
     [
-     0.8,
-     0.931,
-     "we"
+     0.741,
+     0.937,
+     "our"
     ],
     [
-     0.939,
-     1.07,
-     "do"
+     0.949,
+     1.145,
+     "wreath!"
     ],
     [
-     1.078,
-     1.209,
-     "in"
+     1.816,
+     2.02,
+     "Put"
     ],
     [
-     1.217,
-     1.549,
-     "Philip's"
+     2.033,
+     2.179,
+     "on"
     ],
     [
-     1.57,
-     1.801,
-     "Fast?"
+     2.189,
+     2.392,
+     "one"
     ],
     [
-     2.63,
-     2.841,
-     "We"
+     2.405,
+     2.777,
+     "candle"
     ],
     [
-     2.855,
-     3.23,
-     "pray,"
-    ],
-    [
-     3.512,
-     3.873,
-     "fast"
-    ],
-    [
-     3.896,
-     4.178,
-     "and"
-    ],
-    [
-     4.196,
-     4.478,
-     "give."
-    ],
-    [
-     5.323,
-     5.48,
-     "We"
-    ],
-    [
-     5.49,
-     5.647,
-     "eat"
-    ],
-    [
-     5.657,
-     5.935,
-     "lots"
-    ],
-    [
-     5.953,
-     6.11,
-     "of"
-    ],
-    [
-     6.12,
-     6.458,
-     "sweets."
-    ],
-    [
-     7.807,
-     8.085,
-     "Or,"
-    ],
-    [
-     8.478,
-     8.598,
-     "we"
-    ],
-    [
-     8.606,
-     8.819,
-     "wait"
-    ],
-    [
-     8.833,
-     9.0,
+     2.801,
+     3.004,
      "for"
     ],
     [
-     9.01,
-     9.27,
-     "Saint"
+     3.017,
+     3.221,
+     "each"
     ],
     [
-     9.286,
-     9.546,
-     "Philip"
+     3.234,
+     3.437,
+     "week"
     ],
     [
-     9.562,
-     9.683,
+     3.45,
+     3.597,
+     "of"
+    ],
+    [
+     3.606,
+     3.753,
+     "the"
+    ],
+    [
+     3.762,
+     4.022,
+     "fast."
+    ]
+   ],
+   "dur": 4.15
+  },
+  "what": {
+   "text": "What do we do in a fast? We pray more. Our family eats simpler food. And we give to people in need. The Catechism names all three: fasting, prayer, and almsgiving. Almsgiving means giving to the poor.",
+   "key": "qwen:presenter-woman|1.0|What do we do in a fast? We pray more. Our family eats simpler food. And we give to people in need. The Catechism names all three: fasting, prayer, and almsgiving. Almsgiving means giving to the poor.",
+   "words": [
+    [
+     0.184,
+     0.358,
+     "What"
+    ],
+    [
+     0.369,
+     0.495,
+     "do"
+    ],
+    [
+     0.503,
+     0.629,
+     "we"
+    ],
+    [
+     0.637,
+     0.763,
+     "do"
+    ],
+    [
+     0.771,
+     0.897,
+     "in"
+    ],
+    [
+     0.905,
+     1.03,
+     "a"
+    ],
+    [
+     1.039,
+     1.261,
+     "fast?"
+    ],
+    [
+     2.138,
+     2.314,
+     "We"
+    ],
+    [
+     2.325,
+     2.637,
+     "pray"
+    ],
+    [
+     2.657,
+     2.9,
+     "more."
+    ],
+    [
+     3.597,
+     3.81,
+     "Our"
+    ],
+    [
+     3.824,
+     4.216,
+     "family"
+    ],
+    [
+     4.241,
+     4.455,
+     "eats"
+    ],
+    [
+     4.469,
+     4.861,
+     "simpler"
+    ],
+    [
+     4.886,
+     5.1,
+     "food."
+    ],
+    [
+     5.967,
+     6.15,
+     "And"
+    ],
+    [
+     6.162,
+     6.294,
+     "we"
+    ],
+    [
+     6.303,
+     6.486,
+     "give"
+    ],
+    [
+     6.498,
+     6.63,
      "to"
     ],
     [
-     9.69,
-     9.95,
-     "visit."
+     6.639,
+     6.923,
+     "people"
+    ],
+    [
+     6.942,
+     7.074,
+     "in"
+    ],
+    [
+     7.082,
+     7.266,
+     "need."
+    ],
+    [
+     7.802,
+     7.967,
+     "The"
+    ],
+    [
+     7.978,
+     8.652,
+     "Catechism"
+    ],
+    [
+     8.695,
+     9.052,
+     "names"
+    ],
+    [
+     9.075,
+     9.24,
+     "all"
+    ],
+    [
+     9.251,
+     9.48,
+     "three:"
+    ],
+    [
+     10.025,
+     10.571,
+     "fasting,"
+    ],
+    [
+     10.758,
+     11.163,
+     "prayer,"
+    ],
+    [
+     11.376,
+     11.629,
+     "and"
+    ],
+    [
+     11.645,
+     12.252,
+     "almsgiving."
+    ],
+    [
+     13.32,
+     13.9,
+     "Almsgiving"
+    ],
+    [
+     13.937,
+     14.247,
+     "means"
+    ],
+    [
+     14.267,
+     14.644,
+     "giving"
+    ],
+    [
+     14.668,
+     14.844,
+     "to"
+    ],
+    [
+     14.855,
+     15.03,
+     "the"
+    ],
+    [
+     15.041,
+     15.284,
+     "poor."
     ]
    ],
-   "dur": 10.23
+   "dur": 15.51
   }
  }
 }

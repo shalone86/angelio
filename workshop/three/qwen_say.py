@@ -33,13 +33,18 @@ for n, text in enumerate(json.load(sys.stdin)):
         res = list(m.generate(text=text.replace(" – ", ", ").replace("–", ","), ref_audio=ref, ref_text=ref_text))
         a = np.concatenate([np.array(r.audio).reshape(-1) for r in res]).astype(np.float32)
         sr = res[0].sample_rate
-        e = max(ending(a, sr, text), -10.0 if chopped(a, sr, text) else -99.0)   # a new take must fade out
+        stop = chopped(a, sr, text)                     # a new take must fade out; of ten that don't, the gentlest is kept
+        e = max(ending(a, sr, text), -99.0 if stop is None else -10 + stop / 10)
         if best is None or e < best[0]:
             best = (e, a)
         if e <= CUT:
             break
         print(f"  sentence {n + 1}: the ending of take {seed - SEED + 1} is cut off ({e:.0f} dB): {text}", flush=True)
     a = best[1]
+    if chopped(a, sr, text) is not None:                # and its last 60 ms are faded, so it doesn't stop dead
+        end, k = np.nonzero(np.abs(a) > 0.002)[0][-1] + 1, int(sr * 0.06)
+        a = a.copy()
+        a[end - k: end] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
     wav = os.path.join(out, f"{n}.wav")
     audio_write(wav, a, sr)
     if abs(speed - 1) > 0.01:
