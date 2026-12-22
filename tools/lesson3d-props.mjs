@@ -47,6 +47,9 @@ export const LESSON3D_PROPS = {
   "pentecost-flame": { slug: "lesson-pentecost-flame", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
   "white-dove": { slug: "lesson-white-dove", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
   "swaddled-baby": { slug: "lesson-swaddled-baby", file: "pentecost.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js"] },
+  "tree-of-life": { slug: "lesson-tree-of-life", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
+  "heaven-gate": { slug: "lesson-heaven-gate", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
+  "heaven-city": { slug: "lesson-heaven-city", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
 };
 
 const ctx = { console };
