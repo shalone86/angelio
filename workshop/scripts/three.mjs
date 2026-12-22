@@ -45,6 +45,7 @@ function codeModel(slug) {
 }
 // Library models a set places itself (it reads them from `opts.models`).
 const SET_MODELS = {
+  'sisters-garden': ['usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower'],
   'cloister-class': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'mercy-street': ['town-house-cottage', 'town-house-twin-chimney', 'town-house-narrow-box', 'town-house-stacked-annex', 'town-house-corner'],
 };

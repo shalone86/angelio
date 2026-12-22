@@ -62,9 +62,15 @@ export const LESSON3D_PROPS = {
   "theotokos-icon": { slug: "lesson-theotokos-icon", file: "mary.js" },
   "mary-statue": { slug: "lesson-mary-statue", file: "latin.js" },
   "jesus-statue": { slug: "lesson-jesus-statue", file: "latin.js" },
+  "baby-cradle": { slug: "lesson-baby-cradle", file: "what-is-prayer.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "town.js", "how-we-live.js"] },
+  "holy-water-font": { slug: "lesson-holy-water-font", file: "sign-of-the-cross.js" },
+  "hand-three-fingers": { slug: "lesson-hand-three-fingers", file: "sign-of-the-cross.js" },
+  "hand-open": { slug: "lesson-hand-open", file: "sign-of-the-cross.js" },
   "tree-of-life": { slug: "lesson-tree-of-life", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
   "heaven-gate": { slug: "lesson-heaven-gate", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
   "heaven-city": { slug: "lesson-heaven-city", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
+  "straw-hat": { slug: "lesson-straw-hat", file: "ways-to-pray.js", needs: ["how-we-live.js"] },
+  "prayer-candles": { slug: "lesson-prayer-candles", file: "ways-to-pray.js", needs: ["how-we-live.js"] },
 };
 
 const ctx = { console };

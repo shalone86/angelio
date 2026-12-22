@@ -50,9 +50,9 @@
     halo(CX, CY, 10.6, true);                                              // (behind him, on her veil)
     for (let x = 5; x < IW - 5; x++) for (let y = 5; y < IH - 5; y++) { const d = Math.hypot(x - CX, y - CY); if (d <= 10.6) put(x, y, 1, d > 9.5 ? "#a83a2a" : Math.abs(x - CX) <= 1 || Math.abs(y - CY) <= 1 ? "#c8502e" : "#f6d878"); }
     // her face, framed by the blue cap and the gold edge of the veil
-    const face = (cx, cy, w, h, eye, z) => {                                // his face: a plain block face, two dark eyes with their shine, no mouth
+    const face = (cx, cy, w, h, eye, z) => {                                // his face: a plain block face, two dark eyes with their shine, close together (his note, Dec 22), no mouth
       for (let x = -w; x <= w; x++) for (let y = -h; y <= h; y++) if (Math.abs(x) + Math.abs(y) < w + h - 1) put(cx + x, cy + y, z, y < -h + 2 ? SHADE : SKIN);
-      for (const s of [-1, 1]) for (let i = 0; i < eye; i++) for (let j = 0; j < eye + 1; j++) put(cx + s * (Math.round(w * 0.5)) + i - (s < 0 ? eye - 1 : 0), cy + j - 1, z, i === (s < 0 ? 1 : 1) - 0 && j === eye ? "#ffffff" : EYE);
+      for (const s of [-1, 1]) for (let i = 0; i < eye; i++) for (let j = 0; j < eye + 1; j++) put(cx + s * 2 + i - (s < 0 ? eye - 1 : 0), cy + j - 1, z, i === (s < 0 ? 1 : 1) - 0 && j === eye ? "#ffffff" : EYE);
     };
     for (let x = -9; x <= 9; x++) for (let y = -9; y <= 8; y++) if (Math.hypot(x / 9.4, y / 9.4) <= 1) put(MX + x, MY - 1 + y, 2, Math.hypot(x / 8.4, y / 8.4) > 1 ? TRIM : BLUE[0]);
     face(MX, MY - 2, 7, 6, 3, 2);

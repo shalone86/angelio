@@ -43,6 +43,51 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   name inside its card, captions not over the cards.
 - Show him one lesson at a time as a one-file page; nothing goes to Watch & Sing without his OK.
 
+## Grown-up lessons (catholiccourses.org; the tall people, Caravaggio light)
+
+- Found staging the first grown-up lesson (Confession, Dec 21; ours, from looking at every scene, not his notes yet):
+  - A card never covers a face: frame for the card (`docs/3d-tricks.md`, "Faces clear of the cards"), at video size
+    **and** at phone width. Stills narrower than 1280 draw the cards bigger than the video does: judge at 1280 and 420.
+  - The priest in his confessional stands high enough that his stole shows over the half door (a head alone "peeks").
+  - Film from the lit side. From behind the light a person is a black shape (the host in his pew).
+  - Someone kneeling behind a pew or a half wall is hidden: stand him, or move the camera to the side.
+  - In Caravaggio light a lamp at face height turns the face white: mark it `userData.fill` in the kit, or lower the key.
+  - Nobody waits in the way of someone else's walk (the woman at the candles, clear of the way to the line).
+- Found voicing it (Dec 21; ours):
+  - A lone "..." in a spoken quotation is a pause: it is never sent to the voice (Qwen stopped on it; `voice.py`).
+  - The speech check is `node scripts/three-speech-check.mjs <course>/<lesson>`. Whisper can skip a small word or
+    spell it the American way: listen to that stretch again by itself before respelling anything.
+  - A video frame keeps its 3D picture: the cards are drawn over it (`over: true`), never on a wiped canvas (the
+    studio's "Make the video" made black frames with cards only; `npm test` checks both video makers now).
+- Grown-up lessons (the tall people, Caravaggio light): `stage.smooth: true`, so no block is outlined ("the voxels are all shaded and look like individual voxels"). Turning in one frame is fine (Dec 21).
+- Found staging the second grown-up lesson (Marriage, Dec 22; ours, from looking at every scene, not his notes yet):
+  - One lamp: a face turned away from it is black with white eyes. Lamp near where they face; heads turn, bodies barely.
+  - Long hair covers a white dress from behind: film a bride from the front or the side.
+  - Cut between shots; a long `ease` across a room flies the camera through pews and people.
+  - One shot for quotations with every head on the left half (a phone's card is the right half of the picture).
+  - A wide painting needs its own `w` and `h` on the `painting` prop, or it is squeezed into the tall frame.
+  - Props made for his kids' heads (the wedding crowns) need their height and size set for the tall people.
+  - A true/false statement in white letters is lost over a bright room: in the missal look it is on a paper slip now.
+- His notes on the Marriage lesson (Dec 22, 2026):
+  - "The groom turns his face and his beard disconnects": the lesson named a hair color the model didn't have, so the
+    engine didn't know the beard. A tall person's `look` now paints the model itself (skin, hair, eyes), so they always agree.
+  - "He should be wearing a tux": `tall-groom` (dinner jacket, bow tie, white shirt). Dress people for the occasion.
+  - "We need various skin tones of all nationalities and hair colors. They're all white people right now": every
+    grown-up lesson's people get their own `look: { skin, hair }`. Check the cast list for a mix before showing him.
+  - "I don't think we need any music for adult lessons. It's a bit distracting": no `music:` in a grown-up lesson
+    (the kids' lessons keep theirs at 8%).
+  - "The quiz graphic is longer than the video height": the "Let's remember" list now shrinks to fit any picture, and
+    the finished list takes the whole width. Photograph a lesson's quiz at phone size too (`lesson-stills.cjs … phone`).
+  - White or light grey hair on the priest reads as a hat from behind: a darker grey.
+  - "The eastern priest should be wearing the ruthenian/byzantine style vestments. The western priest should be wearing
+    vestments as well": `tall-priest-east` and `tall-priest-mass`. A priest at a liturgy is vested (cassock and stole is
+    for confession), and gets a shot where his vestments show, lit, when the words are about him.
+  - "When tux man is walking, his pocket square switches sides": two walk frames are mirror pictures of the other two;
+    what is on one side only (a pocket square) is put back on its side. Look at all four walk frames of a new outfit.
+  - "Staring at these 3d characters too long is boring… a full screen motion graphic for catechism quotes where each
+    word is animating in nicely" (Dec 22): every grown-up lesson has `quotes: motion` (his pick: Candlelight for a
+    short quotation, Missal page for a long one). Look at each quotation at its end: the words fit, the source shows.
+
 ## Added Dec 19 (Christmas Vigil review)
 - Every 3D lesson has a `thumb:` block with `hero` figures (Theophany and the Christmas-birthday lesson had none).
   Kits that draw a picture (tetrapod, desk-calendar) do not show in a thumbnail: use figures and plain kits.
@@ -175,45 +220,10 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Someone walking on a hill goes up and down with it: a set with raised ground gives `ground: (x, z) => height`, or his legs sink in (the lost son, Dec 22).
 - An animal in a room is never still: a cat lies down, swishes its tail, looks about and stretches (`restingCat` in kits/doing-good.js) (Dec 22).
 - A thing the teacher talks about stands in front of him, clear of the captions, and low enough that his face shows even when it grows (the sunflower: `short: true`) (Dec 22).
-- Found staging the first grown-up lesson (Confession, Dec 21; ours, from looking at every scene, not his notes yet):
-  - A card never covers a face: frame for the card (`docs/3d-tricks.md`, "Faces clear of the cards"), at video size
-    **and** at phone width. Stills narrower than 1280 draw the cards bigger than the video does: judge at 1280 and 420.
-  - The priest in his confessional stands high enough that his stole shows over the half door (a head alone "peeks").
-  - Film from the lit side. From behind the light a person is a black shape (the host in his pew).
-  - Someone kneeling behind a pew or a half wall is hidden: stand him, or move the camera to the side.
-  - In Caravaggio light a lamp at face height turns the face white: mark it `userData.fill` in the kit, or lower the key.
-  - Nobody waits in the way of someone else's walk (the woman at the candles, clear of the way to the line).
-- Found voicing it (Dec 21; ours):
-  - A lone "..." in a spoken quotation is a pause: it is never sent to the voice (Qwen stopped on it; `voice.py`).
-  - The speech check is `node scripts/three-speech-check.mjs <course>/<lesson>`. Whisper can skip a small word or
-    spell it the American way: listen to that stretch again by itself before respelling anything.
-  - A video frame keeps its 3D picture: the cards are drawn over it (`over: true`), never on a wiped canvas (the
-    studio's "Make the video" made black frames with cards only; `npm test` checks both video makers now).
-- Grown-up lessons (the tall people, Caravaggio light): `stage.smooth: true`, so no block is outlined ("the voxels are all shaded and look like individual voxels"). Turning in one frame is fine (Dec 21).
-- Found staging the second grown-up lesson (Marriage, Dec 22; ours, from looking at every scene, not his notes yet):
-  - One lamp: a face turned away from it is black with white eyes. Lamp near where they face; heads turn, bodies barely.
-  - Long hair covers a white dress from behind: film a bride from the front or the side.
-  - Cut between shots; a long `ease` across a room flies the camera through pews and people.
-  - One shot for quotations with every head on the left half (a phone's card is the right half of the picture).
-  - A wide painting needs its own `w` and `h` on the `painting` prop, or it is squeezed into the tall frame.
-  - Props made for his kids' heads (the wedding crowns) need their height and size set for the tall people.
-  - A true/false statement in white letters is lost over a bright room: in the missal look it is on a paper slip now.
-- His notes on the Marriage lesson (Dec 22, 2026):
-  - "The groom turns his face and his beard disconnects": the lesson named a hair color the model didn't have, so the
-    engine didn't know the beard. A tall person's `look` now paints the model itself (skin, hair, eyes), so they always agree.
-  - "He should be wearing a tux": `tall-groom` (dinner jacket, bow tie, white shirt). Dress people for the occasion.
-  - "We need various skin tones of all nationalities and hair colors. They're all white people right now": every
-    grown-up lesson's people get their own `look: { skin, hair }`. Check the cast list for a mix before showing him.
-  - "I don't think we need any music for adult lessons. It's a bit distracting": no `music:` in a grown-up lesson
-    (the kids' lessons keep theirs at 8%).
-  - "The quiz graphic is longer than the video height": the "Let's remember" list now shrinks to fit any picture, and
-    the finished list takes the whole width. Photograph a lesson's quiz at phone size too (`lesson-stills.cjs … phone`).
-  - White or light grey hair on the priest reads as a hat from behind: a darker grey.
-  - "The eastern priest should be wearing the ruthenian/byzantine style vestments. The western priest should be wearing
-    vestments as well": `tall-priest-east` and `tall-priest-mass`. A priest at a liturgy is vested (cassock and stole is
-    for confession), and gets a shot where his vestments show, lit, when the words are about him.
-  - "When tux man is walking, his pocket square switches sides": two walk frames are mirror pictures of the other two;
-    what is on one side only (a pocket square) is put back on its side. Look at all four walk frames of a new outfit.
-  - "Staring at these 3d characters too long is boring… a full screen motion graphic for catechism quotes where each
-    word is animating in nicely" (Dec 22): every grown-up lesson has `quotes: motion` (his pick: Candlelight for a
-    short quotation, Missal page for a long one). Look at each quotation at its end: the words fit, the source shows.
+- An arm never grows or shrinks to reach what it holds: his arm keeps its sleeve and one hand voxel, and the thing comes to the hand (King David's harp, his note, Dec 22).
+- A lying figure's face lies too: the top of the head at the pillow, the chin toward the body (the swaddled baby, Dec 22).
+- A drawn hand has a short thumb. To join three fingers, the first two curl down to it; the thumb never stretches up (Dec 22).
+- Small painted faces (icons): the eyes sit close together, one eye's width apart (`theotokos-icon`, Dec 22).
+- The dishes of `food: kitchen` fit the table they are on (`short` in `kitchenSupper`). Look at every edge of a table: nothing hangs in the air (Dec 22).
+- Nobody stands half on a raised path or step: their feet sink in. All on it or all off it (`cross-green`, Dec 22).
+- Leave room for hair, not only for the body: long hair reaches 0.6 to each side of a grown-up's mark (the holy water fonts, Dec 22).
