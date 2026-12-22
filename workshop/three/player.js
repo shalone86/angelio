@@ -490,42 +490,47 @@
     if (recapOn && RECAPS.length) {
       const k = smooth((t - TL.recapAt) / 0.5) * (1 - smooth((t - TL.duration + 1.0) / 0.8));
       const last = RECAPS[RECAPS.length - 1], learned = t >= last.t1;
-      const pw = Math.min(W * (learned ? 0.5 : 0.44), learned ? 600 : 500), px = learned ? (W - pw) / 2 : 28, py = 28;
-      let fs = 22, lines, total;
-      const measure = () => {
+      // The list always fits the picture (his note, Dec 22, 2026: on a small screen it ran off the bottom of the video).
+      // Its words get smaller and everything round them with them (z); the finished list takes the picture's whole
+      // width before its words get small. Below it stays room for the captions: two lines, or one on a small screen.
+      let fs = 22, z = 1, pw, lines, total;
+      const measure = (wide) => {
+        z = fs / 22; pw = learned ? (wide ? W - 56 * z : Math.min(W * 0.5, 600)) : Math.min(W * 0.44, 500);
         lines = RECAPS.map((r) => {
-          c.font = `800 ${fs}px ${FONT_T}`; const q = wrapText(c, r.q, pw - 124);
-          c.font = `900 ${fs}px ${FONT_T}`; const ans = wrapText(c, r.choices.find((x) => x.right).text, pw - 124);
-          return { r, q, ans, h: (q.length + ans.length) * fs * 1.25 + 16 };
+          c.font = `800 ${fs}px ${FONT_T}`; const q = wrapText(c, r.q, pw - 124 * z);
+          c.font = `900 ${fs}px ${FONT_T}`; const ans = wrapText(c, r.choices.find((x) => x.right).text, pw - 124 * z);
+          return { r, q, ans, h: (q.length + ans.length) * fs * 1.25 + 16 * z };
         });
-        total = 76 + lines.reduce((s, l) => s + l.h, 0) + 18;
+        total = 76 * z + lines.reduce((s, l) => s + l.h, 0) + 18 * z;
+        return 28 * z + total <= H - (H < 600 ? 84 : 122);
       };
-      measure();
-      while (total > H - 150 && fs > 14) { fs -= 1; measure(); }
+      const fits = (wide, least) => { for (fs = 22; fs > least; fs--) if (measure(wide)) return true; return measure(wide); };
+      if (!fits(false, learned ? 18 : 10) && learned) fits(true, 10);
+      const px = learned ? (W - pw) / 2 : 28 * z, py = 28 * z;
       c.globalAlpha = k;
-      c.fillStyle = "rgba(10,5,20,0.3)"; rr(c, px + 3, py + 6, pw, total, 20); c.fill();
-      c.fillStyle = CREAM; rr(c, px, py, pw, total, 20); c.fill();
-      if (MISSAL) rule(c, px, py, pw, total, 8); else { c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22, 6, total - 44); }
-      c.fillStyle = VIOLET; c.font = `800 34px ${FONT_D}`; c.fillText(learned ? "What we learned" : "Let's remember", px + 30, py + 50);
-      let y = py + 76;
+      c.fillStyle = "rgba(10,5,20,0.3)"; rr(c, px + 3, py + 6, pw, total, 20 * z); c.fill();
+      c.fillStyle = CREAM; rr(c, px, py, pw, total, 20 * z); c.fill();
+      if (MISSAL) rule(c, px, py, pw, total, 8 * z); else { c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22 * z, 6 * z, total - 44 * z); }
+      c.fillStyle = VIOLET; c.font = `800 ${Math.round(34 * z)}px ${FONT_D}`; c.fillText(learned ? "What we learned" : "Let's remember", px + 30 * z, py + 50 * z);
+      let y = py + 76 * z;
       lines.forEach((l, i) => {
         const r = l.r, s = r.steps[0], shown = t >= s.autoAt, now = st.section.id === r.section, ahead = t < r.t0;
         c.globalAlpha = k * (ahead ? 0.45 : 1);
-        if (now && !shown) { c.fillStyle = MISSAL ? "rgba(179,35,29,0.1)" : "rgba(154,107,224,0.18)"; rr(c, px + 14, y - 6, pw - 28, l.h, 10); c.fill(); }
-        c.fillStyle = shown ? (MISSAL ? INK : "#3d8a4f") : VIOLET; c.beginPath(); c.arc(px + 44, y + fs * 0.55, 13, 0, Math.PI * 2); c.fill();
+        if (now && !shown) { c.fillStyle = MISSAL ? "rgba(179,35,29,0.1)" : "rgba(154,107,224,0.18)"; rr(c, px + 14 * z, y - 6 * z, pw - 28 * z, l.h, 10 * z); c.fill(); }
+        c.fillStyle = shown ? (MISSAL ? INK : "#3d8a4f") : VIOLET; c.beginPath(); c.arc(px + 44 * z, y + fs * 0.55, 13 * z, 0, Math.PI * 2); c.fill();
         const cy = y + fs * 0.55;
-        if (shown) { c.strokeStyle = "#fff"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); c.moveTo(px + 38, cy); c.lineTo(px + 42, cy + 4); c.lineTo(px + 50, cy - 5); c.stroke(); c.lineCap = "butt"; }
-        else { c.fillStyle = "#fff"; c.font = `900 15px ${FONT_T}`; c.textAlign = "center"; c.fillText(String(i + 1), px + 44, cy + 5); c.textAlign = "left"; }
+        if (shown) { c.strokeStyle = "#fff"; c.lineWidth = 3 * z; c.lineCap = "round"; c.beginPath(); c.moveTo(px + 38 * z, cy); c.lineTo(px + 42 * z, cy + 4 * z); c.lineTo(px + 50 * z, cy - 5 * z); c.stroke(); c.lineCap = "butt"; }
+        else { c.fillStyle = "#fff"; c.font = `900 ${Math.round(15 * z)}px ${FONT_T}`; c.textAlign = "center"; c.fillText(String(i + 1), px + 44 * z, cy + 5 * z); c.textAlign = "left"; }
         c.fillStyle = INK; c.font = `800 ${fs}px ${FONT_T}`;
-        l.q.forEach((q, j) => c.fillText(q, px + 68, y + fs * 0.9 + j * fs * 1.25));
+        l.q.forEach((q, j) => c.fillText(q, px + 68 * z, y + fs * 0.9 + j * fs * 1.25));
         if (shown) {
           c.globalAlpha = k * smooth((t - s.autoAt) / 0.4);
           c.fillStyle = MISSAL ? RED : "#8a5a00"; c.font = `900 ${fs}px ${FONT_T}`;
-          l.ans.forEach((q, j) => c.fillText(q, px + 68, y + fs * 0.9 + (l.q.length + j) * fs * 1.25));
+          l.ans.forEach((q, j) => c.fillText(q, px + 68 * z, y + fs * 0.9 + (l.q.length + j) * fs * 1.25));
           if (o.firstTry && o.firstTry.get(s.id)) {                    // a star for a first-try answer (playing along only)
-            const sx = px + pw - 34, sy = y + fs * 0.6;
+            const sx = px + pw - 34 * z, sy = y + fs * 0.6;
             c.fillStyle = GOLD; c.beginPath();
-            for (let j = 0; j < 10; j++) { const an = -Math.PI / 2 + j * Math.PI / 5, rr2 = j % 2 ? 6 : 14; c.lineTo(sx + Math.cos(an) * rr2, sy + Math.sin(an) * rr2); }
+            for (let j = 0; j < 10; j++) { const an = -Math.PI / 2 + j * Math.PI / 5, rr2 = (j % 2 ? 6 : 14) * z; c.lineTo(sx + Math.cos(an) * rr2, sy + Math.sin(an) * rr2); }
             c.fill();
           }
         }

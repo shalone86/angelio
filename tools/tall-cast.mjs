@@ -9,9 +9,11 @@
 //                          raised (`bless`; his `reach` place) · 12 point · 13, 14 the walk's in-between frames ·
 //                          15 praying standing up. Empty for now: 1 idle (a grown-up stands still: the engine sways
 //                          the head and blinks), 6 wave, 8 peek, 9 to 11 holds (the engine shows them standing).
-// Real colors (a lesson tells the engine the eyes and hair: `look: { eyes: "#2a1a10", hair: "#2e1c10" }`; the priest's
-// hair is #77777c, the woman's #4a2a16). Another dress or jacket: `recolor:` on the cast line. In a lesson they are
-// `size: 0.9302` (43 blocks high, drawn as tall as his people).
+// `groom` is the host in a dinner jacket (black tie): a bridegroom, or any man dressed up.
+// Real colors, the same skin and hair in every file; a lesson paints each person's own: `look: { skin: "#8a5a36",
+// hair: "#14100e" }` (the workshop repaints the file and tells the engine: workshop/scripts/three.mjs `TALL`).
+// Another dress or jacket: `recolor:` on the cast line. In a lesson they are `size: 0.9302` (43 blocks high, drawn as
+// tall as his people).
 import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
@@ -54,7 +56,7 @@ function writeFrames(size, frames) {
 }
 
 fs.mkdirSync(out, { recursive: true });
-for (const who of ["host", "priest", "woman"]) {
+for (const who of ["host", "priest", "woman", "groom"]) {
   const S = sheet(who), files = { [`tall-${who}-idle`]: [S[0]], [`tall-${who}-poses`]: Array.from({ length: 16 }, (_, i) => S[i] || []) };
   for (const [slug, frames] of Object.entries(files)) {
     const bytes = writeFrames(SIZE, frames);

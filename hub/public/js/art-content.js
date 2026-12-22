@@ -985,6 +985,8 @@ export const CHECKLISTS = [
       { slug: "tall-priest-poses", label: "The priest: his poses", size: [18, 43], download: "variation:tall-priest-poses" },
       { slug: "tall-woman-idle", label: "The woman (standing)", size: [18, 43], download: "variation:tall-woman-idle" },
       { slug: "tall-woman-poses", label: "The woman: her poses", size: [18, 43], download: "variation:tall-woman-poses" },
+      { slug: "tall-groom-idle", label: "The bridegroom in a dinner jacket (standing)", size: [18, 43], download: "variation:tall-groom-idle" },
+      { slug: "tall-groom-poses", label: "The bridegroom: his poses", size: [18, 43], download: "variation:tall-groom-poses" },
     ],
   },
   {

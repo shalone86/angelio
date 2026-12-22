@@ -3,7 +3,7 @@
 **Status (Dec 22, 2026):** the first grown-up lesson, **Confession** (section 9), is **approved by him** (script and
 questions Dec 21; the interactive page and the video Dec 22: "Approved"), `status: reviewed`. The second,
 **Marriage** (section 10), is written and staged, and **he approved its script and questions** (Dec 22: "Good, go on
-to the voice"); its voice is made and **the lesson waits for his approval**. Neither is on catholiccourses.org: his choice (Dec 22) is to **revamp that
+to the voice"); its voice is made, **his five notes on it (Dec 22) are done** (below), and **the lesson waits for his approval**. Neither is on catholiccourses.org: his choice (Dec 22) is to **revamp that
 site first** (section 11). The three tall people are real character files on his Drawings checklist, the
 Caravaggio light and the gallery are in the engine, and the missal cards are in the real player (section 8). His
 kids lessons are unchanged, and `npm test` checks that.
@@ -19,6 +19,12 @@ and build the script for you to approve").
 His answers on the draft (Dec 21): the music stays (**Amazing Grace, quiet**); the tall people are for the **grown-up
 site only** (not in the kids' Voxel Diorama, no stickers); the voice is made **on his Mac** (his local voices, not
 Cloudflare: "to save on cloudflare tokens, and the voices sound better").
+**His notes on the Marriage lesson (Dec 22), done in both lessons:** the groom's beard came off when he turned his
+head (a tall person's `look` now paints the model, so the engine always knows the hair); the groom wears a dinner
+jacket (`tall-groom`); **"various skin tones of all nationalities and hair colors"** (each person has their own
+`look: { skin, hair }`, the host stays as he is); **no music** in grown-up lessons (this replaces "Amazing Grace,
+quiet"); the quiz list fits the picture on a phone. The painter's name sounded fine. Confession changed the same
+way after his approval (no music, its people varied): say so when he next looks.
 **Next step (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script approved,
 voice made** (section 10); now his approval of the lesson (the click-along artifact, and the MP4). B, the player's buttons in the missal look: **done**, section 8. C, onto
 catholiccourses.org: **his choice: revamp the site first** (section 11); next there is a short plan for the revamp
@@ -190,7 +196,7 @@ the `gallery` kit, and the three tall people as real files (`tools/tall-cast.mjs
 `workshop/courses/grown-ups-3d/02-marriage/` (`status: draft` until he approves the video). The script, approved
 by him Dec 22: **`marriage-script.md`** (821 words, 7:19 with the voice; Confession is 717 and 6:40).
 
-![Stills from the draft: the aisle, before the priest, the consent, the blessing, the Crowning, a quotation, true or false, the gallery, Murillo's Cana](marriage.jpg)
+![Stills with his notes of Dec 22 done: the aisle, a quotation, the consent, the blessing, the Crowning, the prayer, true or false, the gallery, the quiz list](marriage.jpg)
 
 - **Does:** six exact quotations (Catechism 1601, 1626, 1640, 1652, 1642; Christ – Our Pascha 480, the Crowning
   beside the Latin rite), five questions (one true/false, on nullity), the list at the end. A bride and groom come

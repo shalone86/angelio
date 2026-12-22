@@ -19,9 +19,7 @@ cards: missal                  # the grown-up card look (three/README.md)
 voice:                         # his calm storyteller man (his pick for a man, Dec 18), made on his Mac (Qwen)
   speaker: "qwen:storyteller"
   speed: 0.9
-music:                         # his choice, Dec 21: keep Amazing Grace, quiet
-  song: amazing-grace-lofi
-  volume: 0.08
+# no music in the grown-up lessons (his note, Dec 22, 2026: "a bit distracting"; before that: Amazing Grace, quiet)
 
 images:
   prodigal: { file: images/prodigal.jpg, credit: "Rembrandt, The Return of the Prodigal Son (about 1668), Hermitage Museum. Wikimedia Commons" }
@@ -48,9 +46,10 @@ stage:
     between: { pos: [0.9, 2.0, 2.0], look: [3.1, 1.0, 2.0] }    # the priest on the left, the one in line on the right: a true or false sits between them
   touch: [[priest, the confessional], [host, the confessional], [woman, the confessional]]
   cast:
-    priest: { body: man, figure: tall-priest-idle, size: 0.9302, mark: inside, look: { eyes: "#2a1a10", hair: "#77777c" } }
-    host: { body: man, figure: tall-host-idle, size: 0.9302, mark: back, look: { eyes: "#2a1a10", hair: "#2e1c10" } }
-    woman: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: rack, pose: pray-stand, look: { eyes: "#2a1a10", hair: "#4a2a16" } }
+    # each person's own skin and hair (his note, Dec 22, 2026: "various skin tones of all nationalities and hair colors")
+    priest: { body: man, figure: tall-priest-idle, size: 0.9302, mark: inside }
+    host: { body: man, figure: tall-host-idle, size: 0.9302, mark: back }
+    woman: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: rack, pose: pray-stand, look: { skin: "#a8703f", hair: "#17100d", eyes: "#120b07" } }
   away:
     # the same church, lit down the middle: the host walks in
     nave:
@@ -62,7 +61,7 @@ stage:
       shots:
         come: { pos: [0.5, 1.95, -2.5], look: [-0.02, 0.75, 1.0] }
       cast:
-        host-n: { body: man, figure: tall-host-idle, size: 0.9302, mark: p0, look: { eyes: "#2a1a10", hair: "#2e1c10" } }
+        host-n: { body: man, figure: tall-host-idle, size: 0.9302, mark: p0 }
     # an Eastern Catholic church: confession before the icon of Christ, the priest standing beside
     east:
       set: east-confession
@@ -70,10 +69,10 @@ stage:
       shots:
         east: { pos: [-0.6, 1.9, 1.9], look: [3.5, 0.9, -0.2] }    # the two of them in the left third: the quotation has the right
       cast:
-        priest-e: { body: man, figure: tall-priest-idle, size: 0.9302, mark: confessor, look: { eyes: "#2a1a10", hair: "#77777c" },
+        priest-e: { body: man, figure: tall-priest-idle, size: 0.9302, mark: confessor, look: { skin: "#c99263", hair: "#3c3c42" },
                     recolor: { "#5b2a86": "#b8923a" } }                                   # a gold stole (epitrachelion)
-        woman-e: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: penitent, pose: pray-stand, look: { eyes: "#2a1a10", hair: "#1c1410" },
-                   recolor: { "#4a2a16": "#1c1410", "#8a3a48": "#2f5a52", "#803643": "#2b534b", "#71303b": "#254840", "#662b36": "#22423b", "#612932": "#1f3c36" } }
+        woman-e: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: penitent, pose: pray-stand, look: { hair: "#8a4a22" },
+                   recolor: { "#8a3a48": "#2f5a52", "#803643": "#2b534b", "#71303b": "#254840", "#662b36": "#22423b", "#612932": "#1f3c36" } }
     # a picture gallery: Rembrandt's prodigal son, for what the sacrament gives
     gallery:
       set: gallery

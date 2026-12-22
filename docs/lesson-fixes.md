@@ -107,3 +107,14 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   - A wide painting needs its own `w` and `h` on the `painting` prop, or it is squeezed into the tall frame.
   - Props made for his kids' heads (the wedding crowns) need their height and size set for the tall people.
   - A true/false statement in white letters is lost over a bright room: in the missal look it is on a paper slip now.
+- His notes on the Marriage lesson (Dec 22, 2026):
+  - "The groom turns his face and his beard disconnects": the lesson named a hair color the model didn't have, so the
+    engine didn't know the beard. A tall person's `look` now paints the model itself (skin, hair, eyes), so they always agree.
+  - "He should be wearing a tux": `tall-groom` (dinner jacket, bow tie, white shirt). Dress people for the occasion.
+  - "We need various skin tones of all nationalities and hair colors. They're all white people right now": every
+    grown-up lesson's people get their own `look: { skin, hair }`. Check the cast list for a mix before showing him.
+  - "I don't think we need any music for adult lessons. It's a bit distracting": no `music:` in a grown-up lesson
+    (the kids' lessons keep theirs at 8%).
+  - "The quiz graphic is longer than the video height": the "Let's remember" list now shrinks to fit any picture, and
+    the finished list takes the whole width. Photograph a lesson's quiz at phone size too (`lesson-stills.cjs … phone`).
+  - White or light grey hair on the priest reads as a hat from behind: a darker grey.

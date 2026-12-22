@@ -63,6 +63,8 @@
     host: { head: "man-beard", hair: C.hair, skin: C.skin, outfit: "sweater", main: C.sweater, legs: C.trousers, shoe: C.shoe },
     priest: { head: "man", hair: "#77777c", skin: C.skin, outfit: "cassock", main: "#1d1d24", stole: "#5b2a86", shoe: "#101014" },
     woman: { head: "woman", hair: "#4a2a16", skin: "#f0c69a", outfit: "dress", main: "#8a3a48", shoe: "#3a2018" },
+    // a bridegroom, or any man dressed up (his note on the Marriage lesson, Dec 22, 2026: "he should be wearing a tux")
+    groom: { head: "man-beard", hair: C.hair, skin: C.skin, outfit: "tux", main: "#1b1b23", legs: "#15151b", shoe: "#0c0c10" },
   };
   const GOLD = "#c79a3e";
 
@@ -122,6 +124,7 @@
   // skirt goes, in blocks from the hip (a cassock: all the way); thin: bare legs two blocks thick below the hem.
   const OUTFITS = {
     sweater: { sx: 7, sleeveK: 0.93, shoe: [4, -2, 3], sole: true },
+    tux: { sx: 7, sleeveK: 1.22, shoe: [4, -2, 3], sole: true, cuff: "#f1ede4" },       // cuff: a white shirt cuff at the wrist
     cassock: { sx: 7, sleeveK: 1.25, shoe: [4, -2, 3], skirt: 99 },
     dress: { sx: 6, sleeveK: 0.93, sleeve: 5.5, shoe: [2, -1, 2], skirt: 9.5, thin: true },
   };
@@ -137,6 +140,19 @@
       for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, 34 + up, z);
       for (const x of [-4, 3]) { M.set(x, 34 + up, 1, C.collar); M.set(x, 34 + up, 0, C.collar); }
       M.box(-5 - hips, 4 + hips, 17 + up, 20 + up, -2, 1, who.legs);
+    } else if (who.outfit === "tux") {
+      // a black dinner jacket down over the hips, satin lapels round a white shirt front, a black bow tie, a white pocket square
+      const SHIRT = "#f1ede4", SATIN = "#34343f", BOW = "#0c0c10";
+      M.box(-6, 5, 27 + up, 34 + up, -2, 1, m); M.box(-5, 4, 21 + up, 26 + up, -2, 1, m); M.box(-5 - hips, 4 + hips, 19 + up, 20 + up, -2, 1, m);
+      M.box(-5 - hips, 4 + hips, 19 + up, 19 + up, -2, 1, mul(m, 0.8)); M.box(-5 - hips, 4 + hips, 17 + up, 18 + up, -2, 1, who.legs);
+      for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, 34 + up, z);
+      for (const [y, hw] of [[34, 3], [33, 3], [32, 2], [31, 2], [30, 1], [29, 1], [28, 1]]) {
+        M.box(-hw, hw - 1, y + up, y + up, 1, 1, SHIRT);
+        for (const x of [-hw - 1, hw]) M.set(x, y + up, 1, SATIN);
+      }
+      M.box(-2, 1, 33 + up, 33 + up, 1, 1, BOW);
+      for (const x of [3, 4]) M.set(x, 30 + up, 1, SHIRT);
+      for (const x of [-1, 0]) M.set(x, 26 + up, 1, SATIN);                                        // the button
     } else if (who.outfit === "cassock") {
       M.box(-6, 5, 27 + up, 34 + up, -2, 1, m); M.box(-5, 4, 21 + up, 26 + up, -2, 1, m); M.box(-5 - hips, 4 + hips, 17 + up, 20 + up, -2, 1, m);
       for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, 34 + up, z);
@@ -199,7 +215,7 @@
       const pts = [rel(A.from || [0, 0, 0]), ...(A.pts || [[0, -7, 0], [0, -14, 0]]).map(rel)];
       let len = 0; for (let i = 0; i + 1 < pts.length; i++) len += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1], pts[i + 1][2] - pts[i][2]);
       const cut = O.sleeve ?? len - (A.hand === "none" ? 0 : 2.5);                                    // where the sleeve ends
-      limb(T, pts, ARM, (d) => (d > cut ? who.skin : d > cut - 1 && (O.sleeve || A.cuff !== false) ? mul(sleeve, 0.8) : sleeve));
+      limb(T, pts, ARM, (d) => (d > cut ? who.skin : d > cut - 1 && (O.sleeve || A.cuff !== false) ? O.cuff || mul(sleeve, 0.8) : sleeve));
       if (!A.from) for (let z = -2; z <= 0; z++) T.del(O.sx, 33 + up, z);                           // the rounded shoulder
       if (A.hand === "open") { const b = pts[pts.length - 1]; T.box(Math.round(b[0] - 1), Math.round(b[0]), Math.round(b[1]), Math.round(b[1]) + 1, Math.round(b[2] - 1), Math.round(b[2]), who.skin); }   // fingers: the hand two blocks taller
       if (A.hand === "point") {                                                                     // the first finger, straight on from the top of the fist

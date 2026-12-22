@@ -191,6 +191,12 @@ test("3D rooms: `caravaggio:` turns the room's lights down and adds one warm sha
   assert.deepEqual(Object.keys(set.shots), ["wide", "close"]);
 });
 
+test("3D quiz list: it shrinks to fit any picture (his note: it ran off the bottom of the video), the finished list wide first", () => {
+  const player = fs.readFileSync(path.join(ROOT, "three", "player.js"), "utf8");
+  assert.match(player, /return 28 \* z \+ total <= H - \(H < 600 \? 84 : 122\);/);
+  assert.match(player, /if \(!fits\(false, learned \? 18 : 10\) && learned\) fits\(true, 10\);/);
+});
+
 test("3D lines: each say and recap line, with its choices and its right answer (counted from 1)", () => {
   const lines = threeLines(sample);
   assert.deepEqual(lines.map((l) => l.name), ["intro", "quote", "comings", "comings-recap", "pick", "pick-recap", "remember", "outro"]);
@@ -252,6 +258,14 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
     const deps = { recording: () => null, ttsUrl: (name) => (fs.existsSync(path.join(dir, "tts", `${name}.m4a`)) ? `tts/${name}.m4a` : null), fileUrl: () => null };
     const { lesson, notes } = playerLesson(info.lesson, readTts(dir), deps, { preview: false });
     assert.deepEqual(notes, [], `${where}: a cue's words aren't in its line`);
+    // a tall person's look is painted on the model itself: the engine finds the head and the beard by those colors
+    // (his note, Dec 22, 2026: the groom's beard stayed on his shirt when he turned his head); and no music there
+    for (const [who, c] of [...Object.entries(lesson.stage.cast ?? {}), ...Object.values(lesson.stage.away ?? {}).flatMap((a) => Object.entries(a?.cast ?? {}))]) {
+      if (!/^tall-/.test(c.figure ?? "")) continue;
+      const colors = new Set((Array.isArray(c.cells?.[0]?.[0]) ? c.cells.flat() : c.cells ?? []).map((x) => String(x[3]).toLowerCase()));
+      for (const k of ["skin", "hair", "eyes"]) assert.ok(colors.has(c.look?.[k]), `${where}: ${who}'s ${k} (${c.look?.[k]}) isn't on the model`);
+    }
+    if (/grown-ups-3d/.test(where)) assert.equal(info.lesson.music, undefined, `${where}: no music in a grown-up lesson (his note, Dec 22, 2026)`);
     const C = loadCore(kitNames(info.lesson));
     const tl = C.compile(lesson); // throws on a cue word that isn't in the line, a wrong pose, a question with no right answer
     const set = C.SETS[lesson.stage.set] && C.room(fakeThree(), fakeThree(), lesson.stage);   // the room is built from its spec (table, cast seats, the lesson's own marks and shots)

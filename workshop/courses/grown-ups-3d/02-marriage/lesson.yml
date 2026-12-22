@@ -21,9 +21,7 @@ cards: missal                  # the grown-up card look (three/README.md)
 voice:                         # the series' host voice: his calm storyteller man, made on his Mac (Qwen)
   speaker: "qwen:storyteller"
   speed: 0.9
-music:                         # the series' track, quiet (his choice for Confession, Dec 21)
-  song: amazing-grace-lofi
-  volume: 0.08
+# no music in the grown-up lessons (his note, Dec 22, 2026: "a bit distracting")
 
 images:
   cana: { file: images/cana.jpg, credit: "Bartolomé Esteban Murillo, The Marriage Feast at Cana (about 1672), Barber Institute of Fine Arts. The Free Catholic Gallery (sdcason.com)" }
@@ -57,14 +55,14 @@ stage:
     out: { pos: [-1.7, 2.7, -3.3], look: [0.2, 0.6, 1.0] }          # the walk out: past the priest's shoulder, down the aisle
   touch: [[groom, bride]]      # they walk arm in arm
   cast:
-    priest: { body: man, figure: tall-priest-idle, size: 0.9302, mark: wed-priest, look: { eyes: "#2a1a10", hair: "#77777c" },
+    # each person's own skin and hair (his note, Dec 22, 2026: "various skin tones of all nationalities and hair colors")
+    priest: { body: man, figure: tall-priest-idle, size: 0.9302, mark: wed-priest, look: { skin: "#5e3a20", hair: "#6c6c72", eyes: "#120b07" },
               recolor: { "#5b2a86": "#e9dfc8" } }                                          # a white stole for a wedding
-    groom: { body: man, figure: tall-host-idle, size: 0.9302, mark: g0, look: { eyes: "#2a1a10", hair: "#17110d" },
-             recolor: { "#3f6796": "#2a3a5c", "#3b608c": "#273656", "#325278": "#212e4a", "#2f4d70": "#1e2a44" } }   # a dark jacket
-    bride: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: b0, look: { eyes: "#2a1a10", hair: "#6a3a1c" },
+    groom: { body: man, figure: tall-groom-idle, size: 0.9302, mark: g0, look: { skin: "#80502c", hair: "#14100e", eyes: "#120b07" } }   # in a dinner jacket (his note, Dec 22)
+    bride: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: b0, look: { skin: "#b9824f", hair: "#1a120e" },
              recolor: { "#8a3a48": "#f3eee4", "#803643": "#e7e1d5", "#71303b": "#d6cfc2", "#662b36": "#cbc4b6", "#612932": "#bfb8aa" } }   # in white
-    host: { body: man, figure: tall-host-idle, size: 0.9302, mark: witness-r, look: { eyes: "#2a1a10", hair: "#2e1c10" } }     # the two witnesses
-    woman: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: witness-l, look: { eyes: "#2a1a10", hair: "#4a2a16" } }
+    host: { body: man, figure: tall-host-idle, size: 0.9302, mark: witness-r }     # the two witnesses (the host: as in every lesson)
+    woman: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: witness-l, look: { hair: "#b98b45" } }
   away:
     # an Eastern Catholic church: the Crowning
     east:
@@ -75,12 +73,11 @@ stage:
         words: { pos: [-2.3, 1.65, -1.9], look: [-0.3, 0.95, 0.1] }     # for the quotation: the two on the left half, clear of the card
         side: { pos: [-2.9, 2.5, -2.4], look: [0.4, 0.8, -1.0] }        # everyone, from beside the icon screen: the priest, the tetrapod, the two, the crowns
       cast:
-        priest-e: { body: man, figure: tall-priest-idle, size: 0.9302, mark: wed-priest, look: { eyes: "#2a1a10", hair: "#77777c" },
+        priest-e: { body: man, figure: tall-priest-idle, size: 0.9302, mark: wed-priest, look: { skin: "#c99263", hair: "#4a4a50" },
                     recolor: { "#5b2a86": "#b8923a" } }                                   # a gold stole (epitrachelion)
-        groom-e: { body: man, figure: tall-host-idle, size: 0.9302, mark: groom, look: { eyes: "#2a1a10", hair: "#5a3a1e" },
-                   recolor: { "#3f6796": "#3a3a40", "#3b608c": "#35353b", "#325278": "#2d2d33", "#2f4d70": "#28282e" } }
-        bride-e: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: bride, look: { eyes: "#2a1a10", hair: "#1c1410" },
-                   recolor: { "#4a2a16": "#1c1410", "#8a3a48": "#f3eee4", "#803643": "#e7e1d5", "#71303b": "#d6cfc2", "#662b36": "#cbc4b6", "#612932": "#bfb8aa" } }
+        groom-e: { body: man, figure: tall-groom-idle, size: 0.9302, mark: groom, look: { skin: "#f0c69a", hair: "#8a4a22" } }
+        bride-e: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: bride, look: { skin: "#d9a877", hair: "#1c1410" },
+                   recolor: { "#8a3a48": "#f3eee4", "#803643": "#e7e1d5", "#71303b": "#d6cfc2", "#662b36": "#cbc4b6", "#612932": "#bfb8aa" } }
       props:
         crowns: { kit: east-crowns, mark: crowns, over: 1.21, size: 0.78 }      # on the tall people's heads
     # a picture gallery: Murillo's Marriage Feast at Cana, for the grace of the sacrament
@@ -93,7 +90,7 @@ stage:
         room: { pos: [-1.55, 1.45, 1.5], look: [0.1, 1.3, -2.0] }       # the tall host whole, the painting beside him
         table: { pos: [0.3, 1.5, -1.25], look: [0.3, 1.5, -2.49] }      # Christ at the left, the bride and groom at the middle of the table
       cast:
-        host-g: { body: man, figure: tall-host-idle, size: 0.9302, mark: stand, look: { eyes: "#2a1a10", hair: "#2e1c10" } }
+        host-g: { body: man, figure: tall-host-idle, size: 0.9302, mark: stand }
       props:
         art: { kit: painting, mark: painting, image: cana, w: 2.0, h: 1.527 }     # as wide as it is: 1500 × 1145
 
