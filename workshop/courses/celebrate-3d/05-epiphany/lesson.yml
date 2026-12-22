@@ -26,7 +26,7 @@ stage:
     # his characters (`figure:`), dressed with `look`
     dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (his pick, Dec 22; the cue name stays dad)
     kid: { body: child, figure: child-idle, mark: rug, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#d8a020", shoes: "#3a2a20" } }
-    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
     s2: { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
   props:
     star: { kit: night-star, mark: window, hidden: true }
@@ -40,7 +40,7 @@ stage:
       cast:
         mary: { body: woman, figure: mary-holding-baby-idle, mark: mary-magi, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         magi-1: { body: man-beard, figure: magi-old-idle, mark: magi-1, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e2b085", shirt: "#8f1d2c", shoes: "#4a2c1a" } }
-        magi-2: { body: man-beard, figure: magi-bearded-idle, mark: magi-2, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8744a", shirt: "#1f4a9a", shoes: "#3b2314" } }
+        magi-2: { body: man-beard, figure: magi-bearded-idle, mark: magi-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8744a", shirt: "#1f4a9a", shoes: "#3b2314" } }
         magi-3: { body: man, figure: magi-young-idle, mark: magi-3, look: { hair: "#1a1010", eyes: "#2a1a10", skin: "#6a4028", shirt: "#1d6b3b", shoes: "#3b2314" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
@@ -56,7 +56,7 @@ stage:
       set: jordan
       cast:
         jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        john: { body: man-beard, figure: john-baptist-idle, mark: john, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john: { body: man-beard, figure: john-baptist-idle, mark: john, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
 
 sections:
   - id: title
@@ -309,5 +309,5 @@ thumb:
   hero:
     - { kit: bethlehem-star, pos: [0.05, 1.54, -0.08], scale: 1.05, place: [star], light: [shine] }
     - { figure: magi-old-idle, pos: [-0.82, 0, 0.0], face: 0.12, size: 1.08, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e2b085", shirt: "#8f1d2c", shoes: "#4a2c1a" } }
-    - { figure: magi-bearded-idle, pos: [0, 0, 0.14], face: -0.12, size: 1.12, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8744a", shirt: "#1f4a9a", shoes: "#3b2314" } }
+    - { figure: magi-bearded-idle, pos: [0, 0, 0.14], face: -0.12, size: 1.12, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8744a", shirt: "#1f4a9a", shoes: "#3b2314" } }
     - { figure: magi-young-idle, pos: [0.82, 0, 0.02], face: -0.32, size: 1.08, look: { hair: "#1a1010", eyes: "#2a1a10", skin: "#6a4028", shirt: "#1d6b3b", shoes: "#3b2314" } }

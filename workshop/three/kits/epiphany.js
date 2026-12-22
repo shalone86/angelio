@@ -234,6 +234,62 @@
     };
   };
 
+  // The three gifts, each designed big and drawn small (his note, Dec 22: they need detailed models).
+  const turn = (v, rows, y0, color, cx = 0, cz = 0) => rows.forEach((r, i) => { const n = Math.ceil(r); for (let x = -n; x <= n; x++) for (let z = -n; z <= n; z++) { const d = Math.hypot(x, z); if (d <= r + 0.25) v.set(x + cx, y0 + i, z + cz, color(x, y0 + i, z, d > r - 1)); } });
+  const of = (list, x, y, z) => list[Math.floor(hash(x, y, z) * list.length) % list.length];
+  // gold: a cedar chest with gold bands, corners, feet and a lock, its round lid open, heaped with coins, a cup, a pearl string and gems
+  function goldVox() {
+    const v = new Vox(), WOOD = ["#7a4526", "#6f3e22", "#844c2a"], G = ["#e8b923", "#f2c93a", "#d9a81c"], EDGE = ["#d8a838", "#c99a2c"], W = 14, D = 9;
+    for (let x = -W; x <= W; x++) for (let y = 2; y <= 13; y++) for (let z = -D; z <= D; z++) {
+      const wall = Math.abs(x) === W || Math.abs(z) === D || y === 2; if (!wall) continue;
+      const band = y === 2 || y === 13 || Math.abs(x) >= W - 1 && Math.abs(z) >= D - 1 || (Math.abs(z) === D && (Math.abs(x) === 7 || Math.abs(x) === 6)) || (Math.abs(x) === W && Math.abs(z) <= 1);
+      v.set(x, y, z, band ? of(EDGE, x, y, z) : y % 4 === 1 ? "#58301a" : of(WOOD, x >> 2, y >> 2, z >> 2));
+    }
+    for (const [a, b] of [[-W, -D], [-W, D - 2], [W - 2, -D], [W - 2, D - 2]]) for (let x = 0; x < 3; x++) for (let z = 0; z < 3; z++) for (let y = 0; y < 2; y++) v.set(a + x, y, b + z, "#b8862a");   // feet
+    for (let x = -2; x <= 2; x++) for (let y = 8; y <= 12; y++) v.set(x, y, D + 1, Math.abs(x) < 1 && y > 8 && y < 11 ? "#2a1a10" : "#f0c848");                                                   // the lock
+    for (const s of [-1, 1]) for (const [z, y] of [[-2, 9], [-2, 8], [-1, 7], [0, 7], [1, 7], [2, 8], [2, 9]]) v.set(s * (W + 1), y, z, "#c99a2c");                                                  // handles
+    for (let x = -W; x <= W; x++) for (let k = 0; k <= 18; k++) { const a = k / 18 * Math.PI, y = 14 + Math.round(9 - Math.cos(a) * 9), z = -D - Math.round(Math.sin(a) * 6), rim = Math.abs(x) === W || k === 0 || k === 18 || Math.abs(x) === 7 || Math.abs(x) === 6;   // the open lid, standing up behind
+      v.set(x, y, z, rim ? of(EDGE, x, y, z) : of(WOOD, x >> 2, y, 1)); if (Math.abs(x) === W) for (let q = z; q <= -D; q++) v.set(x, y, q, of(EDGE, x, y, q)); else v.set(x, y, z + 1, rim ? "#c99a2c" : "#a8323a"); }
+    for (let x = -W + 1; x < W; x++) for (let z = -D + 1; z < D; z++) { const h = 13 + Math.round(4.6 * Math.max(0, 1 - (x / 14) ** 2 - (z / 11) ** 2) + hash(x >> 1, 5, z >> 1) * 1.4); for (let y = 10; y <= h; y++) v.set(x, y, z, y === h && (x + z * 2) % 5 === 0 ? "#ffe998" : of(G, x >> 1, y, z >> 1)); }
+    for (const [x, y, z] of [[-8, 17, 5], [5, 18, 5], [9, 16, 2], [-3, 19, 2], [-10, 16, -2]]) for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) if (a * a + b * b <= 5) v.set(x + a, y, z + b, a * a + b * b >= 4 ? "#c99a1c" : a === 0 && b === 0 ? "#c99a1c" : "#ffd84a");   // coins lying on top
+    turn(v, [2.4, 1, 1, 1.4, 2.6, 3.2, 3.4, 3.4, 3.6], 18, (x, y, z, rim) => (y === 23 && (x + z) % 3 === 0 ? "#c0263a" : y === 26 && !rim ? "#8a6414" : of(["#f4d050", "#e8bc38"], x, y, z)), 5, -3);   // a cup
+    for (let k = 0; k < 15; k++) v.set(-12 + k, 17 + Math.round(Math.sin(k / 14 * Math.PI) * 2.4), 6 + (k % 2), "#f8f2e8"); for (let k = 0; k < 6; k++) v.set(-12, 16 - k, D + 1, "#f8f2e8");   // pearls, over the side
+    for (const [x, y, z, c] of [[-5, 20, -2, "#c0263a"], [-1, 20, -4, "#2f7a4a"], [10, 18, -3, "#2f5fae"], [1, 19, 6, "#c0263a"]]) for (const [a, b, q] of [[0, 0, 0], [1, 0, 0], [0, 0, 1], [1, 0, 1], [0, 1, 0]]) v.set(x + a, y + b, z + q, c);
+    return v;
+  }
+  // frankincense: a brass bowl on a foot with a pierced, domed lid and blue stones, smoke curling up, and golden tears of resin on the dish
+  function incenseVox() {
+    const v = new Vox(), B = ["#c9a24a", "#d4ae56", "#bd9640"], DK = "#8a6a26";
+    turn(v, [11, 11.6, 10.6], 0, (x, y, z, rim) => (rim ? (y === 1 ? "#e0bc66" : DK) : y === 2 ? "#a8842f" : of(B, x, y, z)));                                      // the dish
+    turn(v, [5, 3.6, 2.4, 2, 2.6, 3.4], 3, (x, y, z) => (y === 6 ? "#e8c870" : of(B, x, y, z)));                                                              // the foot
+    turn(v, [4.6, 6, 7, 7.6, 7.8, 7.8, 8.2], 9, (x, y, z, rim) => { const a = Math.round(Math.atan2(z, x) / 6.283 * 24); return y === 15 ? "#e8c870" : y === 12 && rim && a % 3 === 0 ? "#2f5fae" : y === 9 || y === 14 ? DK : of(B, x, y, z); });
+    turn(v, [7.6, 7.4, 6.9, 6.2, 5.2, 3.8, 2.2], 16, (x, y, z, rim) => { const a = Math.round(Math.atan2(z, x) / 6.283 * 20); return rim && y > 16 && y < 21 && (a + y) % 2 === 0 ? (hash(x, y, z) < 0.35 ? "#ff9a3a" : "#5a2a14") : y === 16 ? DK : of(B, x, y, z); });   // pierced, embers inside
+    turn(v, [1.2, 1, 1.9, 1.9, 1, 0.4], 23, (x, y, z) => (y === 25 || y === 26 ? "#e8c870" : DK));                                                          // the knob
+    for (const s of [-1, 1]) for (const [x, y] of [[9, 14], [10, 13], [11, 12], [11, 11], [10, 10], [9, 10]]) for (const z of [0, 1]) v.set(s * x, y, z, "#e0bc66");
+    for (let k = 0; k < 17; k++) for (const o of [0, 1]) if (hash(k, o, 5) > 0.12) v.set(Math.round(Math.sin(k * 0.55) * (1 + k * 0.14)) + o, 30 + k, Math.round(Math.cos(k * 0.45) * 1.2), ["#d8d2c8", "#e4dfd6", "#eeeae4"][k % 3]);
+    [[8, 3], [9, 0], [7, 6], [-8, 4], [-7, 6], [-9, 1], [3, 9], [-2, 9], [0, 8], [5, 8], [-5, 8]].forEach(([x, z], i) => { const c = ["#f2d88a", "#e8c46a", "#fae8b0"][i % 3]; v.set(x, 3, z, c); if (i % 2) v.set(x + 1, 3, z, c); if (i % 3 === 0) v.set(x, 4, z, "#fff4cc"); });
+    return v;
+  }
+  // myrrh: a dark red stone jar with a painted band, two handles, a linen-covered stopper tied with a cord, and the brown resin beside it
+  function myrrhVox() {
+    const v = new Vox(), R = ["#7a332c", "#6e2d27", "#853a32"], L = ["#efe4cc", "#e4d7ba"];
+    turn(v, [5, 4.6, 5.4, 6.6, 7.6, 8.4, 8.8, 9, 9, 8.8, 8.4, 7.6, 6.4, 5, 4, 3.6, 3.6, 4.2, 5], 0, (x, y, z) => {
+      const a = Math.round((Math.atan2(z, x) / 6.283 + 0.5) * 36);
+      if (y === 0 || y === 18) return "#4e1e1a"; if (y === 5 || y === 11) return "#d8a838";
+      if (y > 5 && y < 11) { const t = a % 6; return Math.abs(t - 3) + Math.abs(y - 8) === 2 ? "#e8d8b0" : t === 3 && y === 8 ? "#d8a838" : "#4a5a7a"; }
+      return y === 14 ? "#c9983a" : of(R, x >> 1, y >> 1, z >> 1);
+    });
+    turn(v, [5.4, 5.6, 5, 4.2, 3], 19, (x, y, z, rim) => (rim && (x * 3 + z) % 5 === 0 ? "#cdbf9e" : of(L, x, y, z)));                                         // linen over the stopper
+    turn(v, [4.6], 17, (x, y, z) => "#a8803a"); for (const [x, y] of [[1, 16], [2, 15], [2, 14], [-1, 16], [-2, 15], [-3, 14]]) v.set(x, y, 5, "#a8803a");      // the cord and its ends
+    for (const s of [-1, 1]) for (const [x, y] of [[4, 17], [5, 17], [6, 17], [7, 16], [8, 15], [8, 14], [8, 13], [8, 12]]) for (const z of [0, 1]) v.set(s * x, y, z, "#5e2420");
+    [[9, 5], [8, 7], [10, 7], [6, 9], [9, 9], [-8, 8], [-9, 6], [-6, 9]].forEach(([x, z], i) => { const c = ["#8a4a22", "#a05a2a", "#743a1a"][i % 3]; for (const [a, b] of [[0, 0], [1, 0], [0, 1]]) v.set(x + a, 0, z + b, c); v.set(x, 1, z, i % 2 ? "#c07a3a" : c); });
+    return v;
+  }
+  for (const [k, make] of [["gift-gold-chest", goldVox], ["gift-frankincense", incenseVox], ["gift-myrrh-jar", myrrhVox]]) {
+    PROPS[k] = (THREE) => { const group = new THREE.Group(), m = make().mesh(THREE, 0.0125); m.position.set(-0.00625, 0, -0.00625); group.add(m); return { group }; };
+    PROPS[k].vox = make;                                                 // for tools/lesson3d-props.mjs (his Drawings checklist)
+  }
+
   // ───────── the magi's three gifts, laid before the Child (a build: gift1 gold, gift2 frankincense, gift3 myrrh) ─────────
   // Stands on the cave's `magi-gifts` mark (in front of the manger); each gift pops in when placed.
   PROPS["magi-gifts"] = function (THREE, { glow, tint }) {
@@ -245,24 +301,10 @@
       const hit = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.35, 0.3), new THREE.MeshBasicMaterial({ visible: false }));
       hit.position.set(x, 0.15, z); group.add(hit); hits[key] = hit;
     }
-    const V = 0.022;
-    piece("gift1", -0.32, 0, (g) => {                                   // gold: a little chest, heaped with coins
-      const c = new Vox(), wood = tint("#6a3f22", 0.05), gold = (x, y, z) => (hash(x, y, z) < 0.5 ? "#e8b923" : "#ffd35c");
-      c.box(-4, 0, -3, 4, 4, 3, wood); c.box(-4, 2, -3, 4, 2, 3, "#c9a24a"); c.box(-3, 5, -2, 3, 6, 2, gold); c.set(0, 7, 0, "#fff1a8");
-      g.add(c.mesh(THREE, V)); const h = glow("#ffd35c", 0.35); h.position.y = 0.16; g.add(h);
-    });
-    piece("gift2", 0.0, 0.12, (g) => {                                    // frankincense: a golden censer, a curl of smoke
-      const c = new Vox();
-      c.box(-3, 0, -3, 3, 0, 3, "#9a7a2c"); c.box(-4, 1, -4, 4, 4, 4, "#c9a24a"); c.box(-3, 5, -3, 3, 5, 3, "#9a7a2c"); c.box(-1, 6, -1, 1, 7, 1, "#c9a24a");
-      c.set(0, 9, 0, "#d8d2c8"); c.set(1, 10, 0, "#e4dfd6"); c.set(0, 11, 0, "#eeeae4");
-      g.add(c.mesh(THREE, V));
-    });
-    piece("gift3", 0.32, 0, (g) => {                                    // myrrh: a dark jar with a stopper
-      const c = new Vox();
-      c.box(-3, 0, -3, 3, 5, 3, "#6b2f2a"); c.box(-2, 6, -2, 2, 7, 2, "#6b2f2a"); c.box(-2, 8, -2, 2, 9, 2, "#c79a6a");
-      c.box(-3, 3, -3, 3, 3, 3, "#c9a24a");
-      g.add(c.mesh(THREE, V));
-    });
+    const V = 0.0078, put = (g, vox) => { const m = vox.mesh(THREE, V); m.position.set(-0.5 * V, 0, -0.5 * V); g.add(m); };
+    piece("gift1", -0.32, 0, (g) => { put(g, goldVox()); const h = glow("#ffd35c", 0.35); h.position.y = 0.16; g.add(h); });
+    piece("gift2", 0.0, 0.12, (g) => put(g, incenseVox()));
+    piece("gift3", 0.32, 0, (g) => put(g, myrrhVox()));
     return { group, places, spots, hits };
   };
 

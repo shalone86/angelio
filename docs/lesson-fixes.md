@@ -176,3 +176,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - An animal in a room is never still: a cat lies down, swishes its tail, looks about and stretches (`restingCat` in kits/doing-good.js) (Dec 22).
 - A thing the teacher talks about stands in front of him, clear of the captions, and low enough that his face shows even when it grows (the sunflower: `short: true`) (Dec 22).
 - How We Celebrate is always taught by Mom, one and the same Mom (voice `qwen:presenter-woman`; copy her cast line from any lesson of the series). One host per series; the old "vary man and woman teachers" is gone (his pick, Dec 22).
+- **Everyone's eyes shine and blink** (his notes, Dec 22): hair must never be the same color as the eyes (`#2a1a10` hair turns the shine off; use `#33200f`). A mother with a baby in her arms has two faces; both get the shine (`eyeParts` in core.js). Check the whole cast of every lesson, not only the ones in his note.
+- **Someone lying on the ground**: long back hair must not hold the body up. Set the mark lower so the back rests on the blanket.
+- **People who leave walk all the way out of the picture**: put the mark well past its edge, and give them time to get there.
+- **No sheer drop at the edge of a place**: look at each set from every camera, also from the side. Ground, hills and sky go all the way round.
+- **Sheep are `flock` or `sheep-flock`** (the walking ones), clear of trees and people. A set lists its trees in `solids`.
+- **A zoom on the tetrapod shows a real icon**: mount the `tetrapod` prop with an `image:` and use the `icon-close` shot.

@@ -31,7 +31,7 @@ stage:
   cast:                       # his characters (`figure:`), dressed with `look`
     dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (his pick, Dec 22; the cue name stays dad)
     kid: { body: child-girl, figure: child-girl-idle, mark: rug, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c0262d", shoes: "#3a2a20" } }
-    s1:  { body: child, figure: child-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#2f6a4a", shoes: "#2a2020" } }
+    s1:  { body: child, figure: child-idle, mark: class-a, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#2f6a4a", shoes: "#2a2020" } }
     s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#3f6fb0", shoes: "#3a2a20" } }
   props:
     home-star: { kit: night-star, mark: window }
@@ -65,11 +65,11 @@ stage:
     church:
       set: byzantine-church
       cast:
-        basil: { body: man-beard, figure: east-bishop-liturgy-idle, halo: true, mark: priest, size: 1.4, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060" } }
+        basil: { body: man-beard, figure: east-bishop-liturgy-idle, halo: true, mark: priest, size: 1.4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
         # his flock, in neat rows, in the clothes of long ago: robes, veils, head cloths
-        c1: { body: man-beard, figure: joseph-idle, mark: row1-c, recolor: { "#3f6b4a": "#7a5a3a", "#b8863b": "#c8a878" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
-        c2: { body: woman, figure: woman-veil-idle, mark: row1-d, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
-        c3: { body: child, figure: samuel-idle, mark: row2-c, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+        c1: { body: man-beard, figure: joseph-idle, mark: row1-c, recolor: { "#3f6b4a": "#7a5a3a", "#b8863b": "#c8a878" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
+        c2: { body: woman, figure: woman-veil-idle, mark: row1-d, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        c3: { body: child, figure: samuel-idle, mark: row2-c, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
         c4: { body: child-girl, figure: manna-girl-idle, mark: row2-d, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         c5: { body: man, figure: shepherd-idle, mark: row1-a, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         c6: { body: grandmother, figure: naomi-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#c89060" } }
@@ -151,7 +151,7 @@ sections:
       hint: 4
       auto: 1.6
       hold: 5.5
-      then: { camera: road, hide: [sleeper, mary-z, baby-z, angel, glory], show: [joseph, mary], joseph: { walk: joseph-go }, mary: { walk: mary-go } }
+      then: { camera: road, hide: [sleeper, mary-z, baby-z, angel, glory], show: [joseph, mary], joseph: { walk: joseph-go, speed: 0.85 }, mary: { walk: mary-go, speed: 0.85 } }
       recap:
         say: Where did the angel tell Joseph to go? To Egypt, to Rome, or to the sea?
         q: Where did the angel tell Joseph to go?

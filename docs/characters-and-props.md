@@ -793,7 +793,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (537)
+## Props (540)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -1113,6 +1113,9 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-fruit-dish`: Clay dish of pomegranates and figs (3D kit name `fruit-dish`) (built in code; Watch & Sing 3D lessons)
 - `lesson-fruit-tree`: Fruit tree (built in code; Watch & Sing 3D lessons)
 - `lesson-garden-well`: Garden well with a tiled roof (built in code; Watch & Sing 3D lessons)
+- `lesson-gift-frankincense`: Frankincense in a brass burner (built in code; Watch & Sing 3D lessons)
+- `lesson-gift-gold`: Gold: the wise men's treasure chest (built in code; Watch & Sing 3D lessons)
+- `lesson-gift-myrrh`: Myrrh in a stone jar (built in code; Watch & Sing 3D lessons)
 - `lesson-growing-plant`: Sunflower that grows in a pot (3D kit name `growing-plant`) (built in code; Lesson: What Are Virtues? (live-3d), Watch & Sing 3D lessons)
 - `lesson-hand-candle`: Easter candle for the hand (3D kit name `hand-candle`) (built in code; Watch & Sing 3D lessons)
 - `lesson-hand-cross`: Priest's hand cross (3D kit name `hand-cross`) (built in code; Watch & Sing 3D lessons)
@@ -1151,7 +1154,7 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-stone-tables`: Stone tables of the Ten Commandments (3D kit name `stone-tables`) (built in code; Lesson: The Ten Commandments: Loving God (live-3d), Watch & Sing 3D lessons)
 - `lesson-swaddled-baby`: Baby in white swaddling (3D kit name `swaddled-baby`) (built in code; Lesson: Who Is the Virgin Mary? (believe-3d), Watch & Sing 3D lessons)
 - `lesson-temple-lamp`: Tall bronze lampstand (built in code; Watch & Sing 3D lessons)
-- `lesson-tetrapod`: Tetrapod (the little table before the icon screen) (3D kit name `tetrapod`) (built in code; Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is Philip's Fast? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Watch & Sing 3D lessons)
+- `lesson-tetrapod`: Tetrapod (the little table before the icon screen) (3D kit name `tetrapod`) (built in code; Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is Philip's Fast? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Watch & Sing 3D lessons)
 - `lesson-theotokos-icon`: Icon of the Theotokos (3D kit name `theotokos-icon`) (built in code; Watch & Sing 3D lessons)
 - `lesson-toy-truck`: Red toy truck (3D kit name `toy-truck`) (built in code; Watch & Sing 3D lessons)
 - `lesson-tree-of-life`: Tree of life (3D kit name `tree-of-life`) (built in code; Watch & Sing 3D lessons)
