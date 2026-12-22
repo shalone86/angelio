@@ -326,6 +326,12 @@ html.click-along-full, html.click-along-full body { overflow: hidden; }
 .thumb.course-scene-thumb { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: linear-gradient(var(--sky1, #2568ad), var(--sky2, #1d4f86)); }
 .thumb.course-scene-thumb canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; }
 .thumb.course-scene-thumb canvas[data-ready] { opacity: 1; }
+/* A classic course: the look of his first videos' own pictures (teal, yellow, purple and peach bubbles, the red play button; his pick, Dec 22, 2026) */
+.thumb.classic-thumb { position: relative; background:
+  radial-gradient(ellipse 26% 40% at 20% 26%, #fbe58c 98%, transparent), radial-gradient(ellipse 22% 34% at 31% 60%, #fbe58c 98%, transparent),
+  radial-gradient(circle at 103% -8%, #a78bf5 0 21%, transparent 21.5%), radial-gradient(circle at 90% 104%, #ffb59c 0 15%, transparent 15.5%), #6cecdd; }
+.thumb.classic-thumb::before { content: ""; position: absolute; left: 8%; bottom: 10%; width: 30px; height: 30px; border-radius: 50%; background: #f0243f; z-index: 1; }
+.thumb.classic-thumb::after { content: ""; position: absolute; left: calc(8% + 11px); bottom: calc(10% + 8px); border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: #fff; z-index: 1; }
 .course-hero.has-scene { padding-top: 56px; justify-content: center; gap: 0; }
 .course-hero.has-scene .course-emoji { font-size: 2.4rem; }
 @media (min-width: 640px) { /* wide: the words on the left, the scene on the right */

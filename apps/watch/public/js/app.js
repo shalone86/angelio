@@ -137,13 +137,13 @@ const card = (href, item, extra = "", badge = "") => `
 // A lesson's card, with its quiz stars; `mark` puts a small "Classic" on an old one (where old and new are side by side).
 const lessonCard = (l, mark = false) => card(`#/lesson/${l.id}`, l, l.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(l.id).stars)}</span>` : "", mark && isClassic(l) ? CLASSIC_BADGE : "");
 const CLASSIC_BADGE = '<span class="card-badge classic">Classic</span>';
-const courseCard = (c, mark = false) => groupCard(`#/course/${c.id}`, c, LIB.lessons, "lessons", mark && isClassicCourse(c, LIB.lessons) ? CLASSIC_BADGE : "");
-const groupCard = (href, g, list, noun, badge = "") => {
+const courseCard = (c, mark = false) => groupCard(`#/course/${c.id}`, c, LIB.lessons, "lessons", mark && isClassicCourse(c, LIB.lessons) ? CLASSIC_BADGE : "", isClassicCourse(c, LIB.lessons));
+const groupCard = (href, g, list, noun, badge = "", old = false) => {
   const first = list.find((x) => x.id === g.items[0]);
   const done = g.items.filter(watched).length;
   const sid = noun === "lessons" ? sceneIdForCourse(g) : null, scene = sid && SCENES[sid];
   const thumb = scene
-    ? `<span class="thumb course-scene-thumb" style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"><canvas class="course-thumb-canvas" data-scene="${esc(sid)}" aria-hidden="true"></canvas>${badge}</span>`
+    ? `<span class="thumb course-scene-thumb${old ? " classic-thumb" : ""}" style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"><canvas class="course-thumb-canvas" data-scene="${esc(sid)}" aria-hidden="true"></canvas>${badge}</span>`
     : `<span class="thumb"><img src="${esc(first?.poster ?? "")}" alt="" loading="lazy">${badge}</span>`;
   return `
     <a class="video-card group-card" href="${href}">
