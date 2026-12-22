@@ -760,6 +760,163 @@
    ],
    "dur": 2.58
   },
+  "explain-2": {
+   "text": "On the cross, Jesus gave his life for us. And on the third day, he rose again! So when we make the cross, we remember how much Jesus loves us.",
+   "key": "qwen:pray|0.9|On the cross, Jesus gave his life for us. And on the third day, he rose again! So when we make the cross, we remember how much Jesus loves us.",
+   "words": [
+    [
+     0.315,
+     0.495,
+     "On"
+    ],
+    [
+     0.506,
+     0.686,
+     "the"
+    ],
+    [
+     0.697,
+     1.016,
+     "cross,"
+    ],
+    [
+     1.529,
+     1.904,
+     "Jesus"
+    ],
+    [
+     1.928,
+     2.19,
+     "gave"
+    ],
+    [
+     2.206,
+     2.411,
+     "his"
+    ],
+    [
+     2.424,
+     2.685,
+     "life"
+    ],
+    [
+     2.702,
+     2.906,
+     "for"
+    ],
+    [
+     2.919,
+     3.067,
+     "us."
+    ],
+    [
+     4.133,
+     4.383,
+     "And"
+    ],
+    [
+     4.399,
+     4.58,
+     "on"
+    ],
+    [
+     4.591,
+     4.772,
+     "the"
+    ],
+    [
+     4.784,
+     5.034,
+     "third"
+    ],
+    [
+     5.05,
+     5.3,
+     "day,"
+    ],
+    [
+     5.316,
+     5.497,
+     "he"
+    ],
+    [
+     5.508,
+     5.828,
+     "rose"
+    ],
+    [
+     5.849,
+     6.169,
+     "again!"
+    ],
+    [
+     7.126,
+     7.222,
+     "So"
+    ],
+    [
+     7.228,
+     7.324,
+     "when"
+    ],
+    [
+     7.331,
+     7.4,
+     "we"
+    ],
+    [
+     7.405,
+     7.528,
+     "make"
+    ],
+    [
+     7.535,
+     7.605,
+     "the"
+    ],
+    [
+     7.609,
+     7.732,
+     "cross,"
+    ],
+    [
+     7.843,
+     8.027,
+     "we"
+    ],
+    [
+     8.039,
+     8.577,
+     "remember"
+    ],
+    [
+     8.611,
+     8.866,
+     "how"
+    ],
+    [
+     8.882,
+     9.208,
+     "much"
+    ],
+    [
+     9.228,
+     9.696,
+     "Jesus"
+    ],
+    [
+     9.725,
+     10.051,
+     "loves"
+    ],
+    [
+     10.072,
+     10.256,
+     "us."
+    ]
+   ],
+   "dur": 10.57
+  },
   "shows": {
    "text": "What does the cross help us remember? how much Jesus loves us, what day it is, or how tall we are?",
    "key": "qwen:pray|0.9|What does the cross help us remember? how much Jesus loves us, what day it is, or how tall we are?",
@@ -1153,169 +1310,581 @@
    ],
    "dur": 5.247
   },
-  "fingers": {
-   "text": "What do the three fingers stand for? three wishes, the Holy Trinity, or three cookies?",
-   "key": "qwen:pray|0.9|What do the three fingers stand for? three wishes, the Holy Trinity, or three cookies?",
+  "roman": {
+   "text": "So we go slowly. Luke and his dad are Roman Catholic. They use an open hand. First, touch your forehead. Next, your chest. Now, your left shoulder. And then, your right shoulder.",
+   "key": "qwen:pray|0.9|So we go slowly. Luke and his dad are Roman Catholic. They use an open hand. First, touch your forehead. Next, your chest. Now, your left shoulder. And then, your right shoulder.",
    "words": [
     [
-     0.186,
-     0.425,
-     "What"
+     0.743,
+     0.965,
+     "So"
     ],
     [
-     0.44,
-     0.613,
-     "do"
+     0.979,
+     1.139,
+     "we"
     ],
     [
-     0.624,
-     0.797,
-     "the"
+     1.15,
+     1.372,
+     "go"
     ],
     [
-     0.808,
-     1.047,
-     "three"
+     1.386,
+     1.793,
+     "slowly."
     ],
     [
-     1.062,
-     1.5,
-     "fingers"
+     2.543,
+     2.761,
+     "Luke"
     ],
     [
-     1.528,
-     1.9,
-     "stand"
+     2.775,
+     2.994,
+     "and"
     ],
     [
-     1.924,
-     2.163,
-     "for?"
+     3.008,
+     3.227,
+     "his"
     ],
     [
-     2.956,
-     3.213,
-     "three"
+     3.241,
+     3.46,
+     "dad"
     ],
     [
-     3.23,
-     3.63,
-     "wishes,"
+     3.474,
+     3.632,
+     "are"
     ],
     [
-     4.139,
-     4.361,
-     "the"
+     3.642,
+     4.043,
+     "Roman"
     ],
     [
-     4.375,
-     4.853,
-     "Holy"
+     4.069,
+     4.47,
+     "Catholic."
     ],
     [
-     4.884,
-     5.532,
-     "Trinity,"
+     5.283,
+     5.515,
+     "They"
     ],
     [
-     5.736,
-     5.886,
-     "or"
+     5.53,
+     5.762,
+     "use"
     ],
     [
-     5.895,
-     6.103,
-     "three"
+     5.777,
+     5.944,
+     "an"
     ],
     [
-     6.116,
-     6.439,
-     "cookies?"
+     5.955,
+     6.316,
+     "open"
+    ],
+    [
+     6.339,
+     6.636,
+     "hand."
+    ],
+    [
+     7.287,
+     7.656,
+     "First,"
+    ],
+    [
+     7.851,
+     8.11,
+     "touch"
+    ],
+    [
+     8.127,
+     8.329,
+     "your"
+    ],
+    [
+     8.342,
+     8.714,
+     "forehead."
+    ],
+    [
+     9.374,
+     9.729,
+     "Next,"
+    ],
+    [
+     9.751,
+     9.98,
+     "your"
+    ],
+    [
+     9.994,
+     10.349,
+     "chest."
+    ],
+    [
+     11.05,
+     11.3,
+     "Now,"
+    ],
+    [
+     11.316,
+     11.566,
+     "your"
+    ],
+    [
+     11.582,
+     11.902,
+     "left"
+    ],
+    [
+     11.922,
+     12.381,
+     "shoulder."
+    ],
+    [
+     13.334,
+     13.605,
+     "And"
+    ],
+    [
+     13.622,
+     13.893,
+     "then,"
+    ],
+    [
+     14.471,
+     14.714,
+     "your"
+    ],
+    [
+     14.729,
+     15.039,
+     "right"
+    ],
+    [
+     15.059,
+     15.504,
+     "shoulder."
     ]
    ],
-   "dur": 6.634
+   "dur": 15.734
   },
-  "fingers-recap": {
-   "text": "What do the three fingers stand for? three wishes, the Holy Trinity, or three cookies?",
-   "key": "qwen:pray|0.9|What do the three fingers stand for? three wishes, the Holy Trinity, or three cookies?",
+  "east": {
+   "text": "I am an Eastern Catholic. We join three fingers, for the Holy Trinity. And we bend the other two, for Jesus is true God and true man. First, touch your forehead. Next, your chest. Now, your right shoulder. And then, your left shoulder.",
+   "key": "qwen:pray|0.9|I am an Eastern Catholic. We join three fingers, for the Holy Trinity. And we bend the other two, for Jesus is true God and true man. First, touch your forehead. Next, your chest. Now, your right shoulder. And then, your left shoulder.",
    "words": [
     [
-     0.186,
-     0.425,
-     "What"
+     0.322,
+     0.495,
+     "I"
     ],
     [
-     0.44,
-     0.613,
-     "do"
+     0.506,
+     0.679,
+     "am"
     ],
     [
-     0.624,
-     0.797,
-     "the"
+     0.69,
+     0.864,
+     "an"
     ],
     [
-     0.808,
-     1.047,
+     0.875,
+     1.248,
+     "Eastern"
+    ],
+    [
+     1.272,
+     1.712,
+     "Catholic."
+    ],
+    [
+     2.427,
+     2.619,
+     "We"
+    ],
+    [
+     2.631,
+     3.045,
+     "join"
+    ],
+    [
+     3.071,
+     3.336,
      "three"
     ],
     [
-     1.062,
-     1.5,
-     "fingers"
+     3.353,
+     3.84,
+     "fingers,"
     ],
     [
-     1.528,
-     1.9,
-     "stand"
+     4.285,
+     4.479,
+     "for"
     ],
     [
-     1.924,
-     2.163,
-     "for?"
-    ],
-    [
-     2.956,
-     3.213,
-     "three"
-    ],
-    [
-     3.23,
-     3.63,
-     "wishes,"
-    ],
-    [
-     4.139,
-     4.361,
+     4.491,
+     4.631,
      "the"
     ],
     [
-     4.375,
-     4.853,
+     4.64,
+     4.942,
      "Holy"
     ],
     [
-     4.884,
-     5.532,
-     "Trinity,"
+     4.962,
+     5.372,
+     "Trinity."
     ],
     [
-     5.736,
-     5.886,
-     "or"
+     6.038,
+     6.313,
+     "And"
     ],
     [
-     5.895,
-     6.103,
-     "three"
+     6.331,
+     6.53,
+     "we"
     ],
     [
-     6.116,
-     6.439,
-     "cookies?"
+     6.542,
+     6.894,
+     "bend"
+    ],
+    [
+     6.917,
+     7.115,
+     "the"
+    ],
+    [
+     7.128,
+     7.403,
+     "other"
+    ],
+    [
+     7.421,
+     7.62,
+     "two,"
+    ],
+    [
+     8.0,
+     8.239,
+     "for"
+    ],
+    [
+     8.254,
+     8.692,
+     "Jesus"
+    ],
+    [
+     8.72,
+     8.893,
+     "is"
+    ],
+    [
+     8.904,
+     9.143,
+     "true"
+    ],
+    [
+     9.158,
+     9.398,
+     "God"
+    ],
+    [
+     9.413,
+     9.652,
+     "and"
+    ],
+    [
+     9.667,
+     9.906,
+     "true"
+    ],
+    [
+     9.922,
+     10.161,
+     "man."
+    ],
+    [
+     10.842,
+     11.211,
+     "First,"
+    ],
+    [
+     11.407,
+     11.666,
+     "touch"
+    ],
+    [
+     11.682,
+     11.885,
+     "your"
+    ],
+    [
+     11.898,
+     12.269,
+     "forehead."
+    ],
+    [
+     12.929,
+     13.284,
+     "Next,"
+    ],
+    [
+     13.307,
+     13.535,
+     "your"
+    ],
+    [
+     13.55,
+     13.905,
+     "chest."
+    ],
+    [
+     14.832,
+     15.218,
+     "Now,"
+    ],
+    [
+     15.47,
+     15.7,
+     "your"
+    ],
+    [
+     15.715,
+     16.01,
+     "right"
+    ],
+    [
+     16.028,
+     16.451,
+     "shoulder."
+    ],
+    [
+     17.283,
+     17.494,
+     "And"
+    ],
+    [
+     17.508,
+     17.718,
+     "then,"
+    ],
+    [
+     18.359,
+     18.64,
+     "your"
+    ],
+    [
+     18.658,
+     19.018,
+     "left"
+    ],
+    [
+     19.041,
+     19.557,
+     "shoulder."
     ]
    ],
-   "dur": 6.634
+   "dur": 19.912
+  },
+  "together": {
+   "text": "Both ways are right, and both are beautiful. Now you try! Pray it with us, just as your family does. In the name of the Father. And of the Son! And of the Holy Spirit. Amen.",
+   "key": "qwen:pray|0.9|Both ways are right, and both are beautiful. Now you try! Pray it with us, just as your family does. In the name of the Father. And of the Son! And of the Holy Spirit. Amen.",
+   "words": [
+    [
+     0.273,
+     0.577,
+     "Both"
+    ],
+    [
+     0.596,
+     0.9,
+     "ways"
+    ],
+    [
+     0.92,
+     1.091,
+     "are"
+    ],
+    [
+     1.102,
+     1.406,
+     "right,"
+    ],
+    [
+     1.987,
+     2.289,
+     "and"
+    ],
+    [
+     2.309,
+     2.695,
+     "both"
+    ],
+    [
+     2.719,
+     2.937,
+     "are"
+    ],
+    [
+     2.951,
+     3.673,
+     "beautiful."
+    ],
+    [
+     4.601,
+     4.876,
+     "Now"
+    ],
+    [
+     4.893,
+     5.092,
+     "you"
+    ],
+    [
+     5.104,
+     5.455,
+     "try!"
+    ],
+    [
+     6.229,
+     6.474,
+     "Pray"
+    ],
+    [
+     6.49,
+     6.629,
+     "it"
+    ],
+    [
+     6.638,
+     6.83,
+     "with"
+    ],
+    [
+     6.842,
+     6.98,
+     "us,"
+    ],
+    [
+     6.989,
+     7.288,
+     "just"
+    ],
+    [
+     7.307,
+     7.446,
+     "as"
+    ],
+    [
+     7.455,
+     7.647,
+     "your"
+    ],
+    [
+     7.659,
+     8.011,
+     "family"
+    ],
+    [
+     8.033,
+     8.225,
+     "does."
+    ],
+    [
+     9.275,
+     9.422,
+     "In"
+    ],
+    [
+     9.432,
+     9.579,
+     "the"
+    ],
+    [
+     9.589,
+     9.85,
+     "name"
+    ],
+    [
+     9.867,
+     10.015,
+     "of"
+    ],
+    [
+     10.024,
+     10.172,
+     "the"
+    ],
+    [
+     10.181,
+     10.443,
+     "Father."
+    ],
+    [
+     11.319,
+     11.646,
+     "And"
+    ],
+    [
+     11.667,
+     11.903,
+     "of"
+    ],
+    [
+     11.918,
+     12.154,
+     "the"
+    ],
+    [
+     12.169,
+     12.496,
+     "Son!"
+    ],
+    [
+     13.09,
+     13.289,
+     "And"
+    ],
+    [
+     13.301,
+     13.445,
+     "of"
+    ],
+    [
+     13.454,
+     13.598,
+     "the"
+    ],
+    [
+     13.607,
+     13.917,
+     "Holy"
+    ],
+    [
+     13.936,
+     14.301,
+     "Spirit."
+    ],
+    [
+     15.204,
+     15.781,
+     "Amen."
+    ]
+   ],
+   "dur": 16.09
   },
   "lead-4": {
    "text": "The Holy Trinity! So when do we make the Sign of the Cross? The Catechism says",
@@ -2382,738 +2951,179 @@
    ],
    "dur": 7.992
   },
-  "explain-2": {
-   "text": "On the cross, Jesus gave his life for us. And on the third day, he rose again! So when we make the cross, we remember how much Jesus loves us.",
-   "key": "qwen:pray|0.9|On the cross, Jesus gave his life for us. And on the third day, he rose again! So when we make the cross, we remember how much Jesus loves us.",
+  "fingers": {
+   "text": "What do the three fingers stand for? three wishes, the Holy Trinity, or three yummy cookies?",
+   "key": "qwen:pray|0.9|What do the three fingers stand for? three wishes, the Holy Trinity, or three yummy cookies?",
    "words": [
     [
-     0.315,
-     0.495,
-     "On"
+     0.186,
+     0.425,
+     "What"
     ],
     [
-     0.506,
-     0.686,
+     0.44,
+     0.613,
+     "do"
+    ],
+    [
+     0.624,
+     0.797,
      "the"
     ],
     [
-     0.697,
-     1.016,
-     "cross,"
-    ],
-    [
-     1.529,
-     1.904,
-     "Jesus"
-    ],
-    [
-     1.928,
-     2.19,
-     "gave"
-    ],
-    [
-     2.206,
-     2.411,
-     "his"
-    ],
-    [
-     2.424,
-     2.685,
-     "life"
-    ],
-    [
-     2.702,
-     2.906,
-     "for"
-    ],
-    [
-     2.919,
-     3.067,
-     "us."
-    ],
-    [
-     4.133,
-     4.383,
-     "And"
-    ],
-    [
-     4.399,
-     4.58,
-     "on"
-    ],
-    [
-     4.591,
-     4.772,
-     "the"
-    ],
-    [
-     4.784,
-     5.034,
-     "third"
-    ],
-    [
-     5.05,
-     5.3,
-     "day,"
-    ],
-    [
-     5.316,
-     5.497,
-     "he"
-    ],
-    [
-     5.508,
-     5.828,
-     "rose"
-    ],
-    [
-     5.849,
-     6.169,
-     "again!"
-    ],
-    [
-     7.126,
-     7.222,
-     "So"
-    ],
-    [
-     7.228,
-     7.324,
-     "when"
-    ],
-    [
-     7.331,
-     7.4,
-     "we"
-    ],
-    [
-     7.405,
-     7.528,
-     "make"
-    ],
-    [
-     7.535,
-     7.605,
-     "the"
-    ],
-    [
-     7.609,
-     7.732,
-     "cross,"
-    ],
-    [
-     7.843,
-     8.027,
-     "we"
-    ],
-    [
-     8.039,
-     8.577,
-     "remember"
-    ],
-    [
-     8.611,
-     8.866,
-     "how"
-    ],
-    [
-     8.882,
-     9.208,
-     "much"
-    ],
-    [
-     9.228,
-     9.696,
-     "Jesus"
-    ],
-    [
-     9.725,
-     10.051,
-     "loves"
-    ],
-    [
-     10.072,
-     10.256,
-     "us."
-    ]
-   ],
-   "dur": 10.57
-  },
-  "roman": {
-   "text": "So we go slowly. Luke and his dad are Roman Catholic. They use an open hand. First, touch your forehead. Next, your chest. Now, your left shoulder. And then, your right shoulder.",
-   "key": "qwen:pray|0.9|So we go slowly. Luke and his dad are Roman Catholic. They use an open hand. First, touch your forehead. Next, your chest. Now, your left shoulder. And then, your right shoulder.",
-   "words": [
-    [
-     0.743,
-     0.965,
-     "So"
-    ],
-    [
-     0.979,
-     1.139,
-     "we"
-    ],
-    [
-     1.15,
-     1.372,
-     "go"
-    ],
-    [
-     1.386,
-     1.793,
-     "slowly."
-    ],
-    [
-     2.543,
-     2.761,
-     "Luke"
-    ],
-    [
-     2.775,
-     2.994,
-     "and"
-    ],
-    [
-     3.008,
-     3.227,
-     "his"
-    ],
-    [
-     3.241,
-     3.46,
-     "dad"
-    ],
-    [
-     3.474,
-     3.632,
-     "are"
-    ],
-    [
-     3.642,
-     4.043,
-     "Roman"
-    ],
-    [
-     4.069,
-     4.47,
-     "Catholic."
-    ],
-    [
-     5.283,
-     5.515,
-     "They"
-    ],
-    [
-     5.53,
-     5.762,
-     "use"
-    ],
-    [
-     5.777,
-     5.944,
-     "an"
-    ],
-    [
-     5.955,
-     6.316,
-     "open"
-    ],
-    [
-     6.339,
-     6.636,
-     "hand."
-    ],
-    [
-     7.287,
-     7.656,
-     "First,"
-    ],
-    [
-     7.851,
-     8.11,
-     "touch"
-    ],
-    [
-     8.127,
-     8.329,
-     "your"
-    ],
-    [
-     8.342,
-     8.714,
-     "forehead."
-    ],
-    [
-     9.374,
-     9.729,
-     "Next,"
-    ],
-    [
-     9.751,
-     9.98,
-     "your"
-    ],
-    [
-     9.994,
-     10.349,
-     "chest."
-    ],
-    [
-     11.05,
-     11.3,
-     "Now,"
-    ],
-    [
-     11.316,
-     11.566,
-     "your"
-    ],
-    [
-     11.582,
-     11.902,
-     "left"
-    ],
-    [
-     11.922,
-     12.381,
-     "shoulder."
-    ],
-    [
-     13.334,
-     13.605,
-     "And"
-    ],
-    [
-     13.622,
-     13.893,
-     "then,"
-    ],
-    [
-     14.471,
-     14.714,
-     "your"
-    ],
-    [
-     14.729,
-     15.039,
-     "right"
-    ],
-    [
-     15.059,
-     15.504,
-     "shoulder."
-    ]
-   ],
-   "dur": 15.734
-  },
-  "east": {
-   "text": "I am an Eastern Catholic. We join three fingers, for the Holy Trinity. And we bend the other two, for Jesus is true God and true man. First, touch your forehead. Next, your chest. Now, your right shoulder. And then, your left shoulder.",
-   "key": "qwen:pray|0.9|I am an Eastern Catholic. We join three fingers, for the Holy Trinity. And we bend the other two, for Jesus is true God and true man. First, touch your forehead. Next, your chest. Now, your right shoulder. And then, your left shoulder.",
-   "words": [
-    [
-     0.322,
-     0.495,
-     "I"
-    ],
-    [
-     0.506,
-     0.679,
-     "am"
-    ],
-    [
-     0.69,
-     0.864,
-     "an"
-    ],
-    [
-     0.875,
-     1.248,
-     "Eastern"
-    ],
-    [
-     1.272,
-     1.712,
-     "Catholic."
-    ],
-    [
-     2.427,
-     2.619,
-     "We"
-    ],
-    [
-     2.631,
-     3.045,
-     "join"
-    ],
-    [
-     3.071,
-     3.336,
+     0.808,
+     1.047,
      "three"
     ],
     [
-     3.353,
-     3.84,
-     "fingers,"
+     1.062,
+     1.5,
+     "fingers"
     ],
     [
-     4.285,
-     4.479,
-     "for"
+     1.528,
+     1.9,
+     "stand"
     ],
     [
-     4.491,
-     4.631,
+     1.924,
+     2.163,
+     "for?"
+    ],
+    [
+     2.973,
+     3.288,
+     "three"
+    ],
+    [
+     3.308,
+     3.797,
+     "wishes,"
+    ],
+    [
+     3.828,
+     4.055,
      "the"
     ],
     [
-     4.64,
-     4.942,
+     4.069,
+     4.558,
      "Holy"
     ],
     [
-     4.962,
-     5.372,
-     "Trinity."
+     4.59,
+     5.253,
+     "Trinity,"
     ],
     [
-     6.038,
-     6.313,
-     "And"
+     5.295,
+     5.522,
+     "or"
     ],
     [
-     6.331,
-     6.53,
-     "we"
+     5.537,
+     5.851,
+     "three"
     ],
     [
-     6.542,
-     6.894,
-     "bend"
+     5.871,
+     6.273,
+     "yummy"
     ],
     [
-     6.917,
-     7.115,
-     "the"
-    ],
-    [
-     7.128,
-     7.403,
-     "other"
-    ],
-    [
-     7.421,
-     7.62,
-     "two,"
-    ],
-    [
-     8.0,
-     8.239,
-     "for"
-    ],
-    [
-     8.254,
-     8.692,
-     "Jesus"
-    ],
-    [
-     8.72,
-     8.893,
-     "is"
-    ],
-    [
-     8.904,
-     9.143,
-     "true"
-    ],
-    [
-     9.158,
-     9.398,
-     "God"
-    ],
-    [
-     9.413,
-     9.652,
-     "and"
-    ],
-    [
-     9.667,
-     9.906,
-     "true"
-    ],
-    [
-     9.922,
-     10.161,
-     "man."
-    ],
-    [
-     10.842,
-     11.211,
-     "First,"
-    ],
-    [
-     11.407,
-     11.666,
-     "touch"
-    ],
-    [
-     11.682,
-     11.885,
-     "your"
-    ],
-    [
-     11.898,
-     12.269,
-     "forehead."
-    ],
-    [
-     12.929,
-     13.284,
-     "Next,"
-    ],
-    [
-     13.307,
-     13.535,
-     "your"
-    ],
-    [
-     13.55,
-     13.905,
-     "chest."
-    ],
-    [
-     14.832,
-     15.218,
-     "Now,"
-    ],
-    [
-     15.47,
-     15.7,
-     "your"
-    ],
-    [
-     15.715,
-     16.01,
-     "right"
-    ],
-    [
-     16.028,
-     16.451,
-     "shoulder."
-    ],
-    [
-     17.283,
-     17.494,
-     "And"
-    ],
-    [
-     17.508,
-     17.718,
-     "then,"
-    ],
-    [
-     18.359,
-     18.64,
-     "your"
-    ],
-    [
-     18.658,
-     19.018,
-     "left"
-    ],
-    [
-     19.041,
-     19.557,
-     "shoulder."
+     6.299,
+     6.788,
+     "cookies?"
     ]
    ],
-   "dur": 19.912
+   "dur": 7.079
   },
-  "together": {
-   "text": "Both ways are right, and both are beautiful. Now you try! Pray it with us, just as your family does. In the name of the Father. And of the Son! And of the Holy Spirit. Amen.",
-   "key": "qwen:pray|0.9|Both ways are right, and both are beautiful. Now you try! Pray it with us, just as your family does. In the name of the Father. And of the Son! And of the Holy Spirit. Amen.",
+  "fingers-recap": {
+   "text": "What do the three fingers stand for? three wishes, the Holy Trinity, or three yummy cookies?",
+   "key": "qwen:pray|0.9|What do the three fingers stand for? three wishes, the Holy Trinity, or three yummy cookies?",
    "words": [
     [
-     0.273,
-     0.577,
-     "Both"
+     0.186,
+     0.425,
+     "What"
     ],
     [
-     0.596,
-     0.9,
-     "ways"
+     0.44,
+     0.613,
+     "do"
     ],
     [
-     0.92,
-     1.091,
-     "are"
-    ],
-    [
-     1.102,
-     1.406,
-     "right,"
-    ],
-    [
-     1.987,
-     2.289,
-     "and"
-    ],
-    [
-     2.309,
-     2.695,
-     "both"
-    ],
-    [
-     2.719,
-     2.937,
-     "are"
-    ],
-    [
-     2.951,
-     3.673,
-     "beautiful."
-    ],
-    [
-     4.601,
-     4.876,
-     "Now"
-    ],
-    [
-     4.893,
-     5.092,
-     "you"
-    ],
-    [
-     5.104,
-     5.455,
-     "try!"
-    ],
-    [
-     6.229,
-     6.474,
-     "Pray"
-    ],
-    [
-     6.49,
-     6.629,
-     "it"
-    ],
-    [
-     6.638,
-     6.83,
-     "with"
-    ],
-    [
-     6.842,
-     6.98,
-     "us,"
-    ],
-    [
-     6.989,
-     7.288,
-     "just"
-    ],
-    [
-     7.307,
-     7.446,
-     "as"
-    ],
-    [
-     7.455,
-     7.647,
-     "your"
-    ],
-    [
-     7.659,
-     8.011,
-     "family"
-    ],
-    [
-     8.033,
-     8.225,
-     "does."
-    ],
-    [
-     9.275,
-     9.422,
-     "In"
-    ],
-    [
-     9.432,
-     9.579,
+     0.624,
+     0.797,
      "the"
     ],
     [
-     9.589,
-     9.85,
-     "name"
+     0.808,
+     1.047,
+     "three"
     ],
     [
-     9.867,
-     10.015,
-     "of"
+     1.062,
+     1.5,
+     "fingers"
     ],
     [
-     10.024,
-     10.172,
+     1.528,
+     1.9,
+     "stand"
+    ],
+    [
+     1.924,
+     2.163,
+     "for?"
+    ],
+    [
+     2.973,
+     3.288,
+     "three"
+    ],
+    [
+     3.308,
+     3.797,
+     "wishes,"
+    ],
+    [
+     3.828,
+     4.055,
      "the"
     ],
     [
-     10.181,
-     10.443,
-     "Father."
-    ],
-    [
-     11.319,
-     11.646,
-     "And"
-    ],
-    [
-     11.667,
-     11.903,
-     "of"
-    ],
-    [
-     11.918,
-     12.154,
-     "the"
-    ],
-    [
-     12.169,
-     12.496,
-     "Son!"
-    ],
-    [
-     13.09,
-     13.289,
-     "And"
-    ],
-    [
-     13.301,
-     13.445,
-     "of"
-    ],
-    [
-     13.454,
-     13.598,
-     "the"
-    ],
-    [
-     13.607,
-     13.917,
+     4.069,
+     4.558,
      "Holy"
     ],
     [
-     13.936,
-     14.301,
-     "Spirit."
+     4.59,
+     5.253,
+     "Trinity,"
     ],
     [
-     15.204,
-     15.781,
-     "Amen."
+     5.295,
+     5.522,
+     "or"
+    ],
+    [
+     5.537,
+     5.851,
+     "three"
+    ],
+    [
+     5.871,
+     6.273,
+     "yummy"
+    ],
+    [
+     6.299,
+     6.788,
+     "cookies?"
     ]
    ],
-   "dur": 16.09
+   "dur": 7.079
   }
  }
 }

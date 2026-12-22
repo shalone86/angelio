@@ -34,12 +34,12 @@ thumb:
 stage:
   set: sisters-garden
   cast:
-    sister: { body: woman, figure: east-nun-idle, mark: host, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
-    kid: { body: child, figure: child-idle, mark: kid, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#d8443a", shoes: "#3a2a20" } }
+    sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#d8443a", shoes: "#3a2a20" } }
     s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
     s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a6a", shoes: "#3a2a20" } }
   props:
-    board: { kit: chalkboard, mark: board, title: "The Sign of the Cross" }
+    board: { kit: chalkboard, mark: board, hidden: true, title: "The Sign of the Cross" }
   away:
     river:
       set: jordan-white-dove
@@ -108,10 +108,10 @@ sections:
   - id: lead-1
     say: Welcome back to our garden! Today we learn a short prayer. We pray it with words, and with our hand. It is the Sign of the Cross! An Eastern Catholic catechism says
     cues:
-      - { at: 0, camera: host, card: none, sister: wave, kid: hands-back }
+      - { at: 0, camera: wide, card: none, show: [sister, kid, board], sister: wave, kid: hands-back }
       - { at: Today we, sister: stand }
       - { at: and with our, sister: cross-east, kid: stand }
-      - { at: An Eastern, camera: wide, sister: point }
+      - { at: An Eastern, camera: talk, sister: point }
 
   - id: quote-1
     say: By the sign of the holy Cross, the Christian professes faith in the Most Holy Trinity
@@ -140,14 +140,14 @@ sections:
       answer: 3
       recap: { say: "Who do we name in the Sign of the Cross? our pets, our teachers, or the Father, the Son, and the Holy Spirit?", q: "Who do we name in the Sign of the Cross?", cues: [{ at: 0, sister: think, kid: think }, { at: our teachers, s1: hands-back }, { at: the Father, sister: cross-east, kid: cross }] }
     cues:
-      - { at: 0, go: home, camera: wide, sister: think, kid: think }
+      - { at: 0, go: home, camera: answers, sister: think, kid: think }
 
   # 2. What it shows
   - id: lead-2
     say: That's right! And our hand makes a cross. Why a cross? The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
-      - { at: And our, camera: host, sister: cross-east }
+      - { at: And our, camera: talk, sister: cross-east }
       - { at: Why a, sister: think }
       - { at: The Catechism, sister: point }
 
@@ -175,14 +175,14 @@ sections:
       answer: 1
       recap: { say: "What does the cross help us remember? how much Jesus loves us, what day it is, or how tall we are?", q: "What does the cross help us remember?", cues: [{ at: 0, sister: hands-back, kid: hands-back }, { at: what day, s2: think }] }
     cues:
-      - { at: 0, go: home, camera: wide, sister: hands-back, kid: hands-back }
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: hands-back }
 
   # 3. How we make it, East and West
   - id: lead-3
     say: He loves us so much! Now let's learn to make it. An Eastern Catholic catechism says
     cues:
       - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
-      - { at: "Now let's", camera: host, sister: point }
+      - { at: "Now let's", camera: talk, sister: point }
 
   - id: quote-3
     say: We make the sign of the Cross with our right hand, devoutly and without haste
@@ -230,22 +230,22 @@ sections:
       - { at: Amen, sister-g: pray-standing, girl-g: pray-standing, dad-g: pray-standing, boy-g: pray-standing }
 
   - id: fingers
-    say: "What do the three fingers stand for? three wishes, the Holy Trinity, or three cookies?"
+    say: "What do the three fingers stand for? three wishes, the Holy Trinity, or three yummy cookies?"
     ask:
       choose:
         - { text: "Three wishes", say: "three wishes" }
         - { text: "The Holy Trinity", say: "the Holy Trinity" }
-        - { text: "Three cookies", say: "three cookies" }
+        - { text: "Three yummy cookies", say: "three yummy cookies" }
       answer: 2
-      recap: { say: "What do the three fingers stand for? three wishes, the Holy Trinity, or three cookies?", q: "What do the three fingers stand for?", cues: [{ at: 0, sister: stand, kid: think }, { at: the Holy, sister: cross-east, s1: stand, s2: hands-back }] }
+      recap: { say: "What do the three fingers stand for? three wishes, the Holy Trinity, or three yummy cookies?", q: "What do the three fingers stand for?", cues: [{ at: 0, sister: stand, kid: think }, { at: the Holy, sister: cross-east, s1: stand, s2: hands-back }] }
     cues:
-      - { at: 0, go: home, camera: wide, sister: hands-back, kid: think }
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
 
   # 4. When we make it
   - id: lead-4
     say: The Holy Trinity! So when do we make the Sign of the Cross? The Catechism says
     cues:
-      - { at: 0, go: home, camera: host, sister: stand, kid: hands-back }
+      - { at: 0, go: home, camera: talk, sister: stand, kid: hands-back }
       - { at: So when, sister: think }
 
   - id: quote-4
@@ -280,7 +280,7 @@ sections:
       answer: 3
       recap: { say: "When can we make the Sign of the Cross? only at Christmas, never, or many times each day?", q: "When can we make the Sign of the Cross?", cues: [{ at: 0, sister: think, kid: hands-back }, { at: many times, sister: stand, s2: stand }] }
     cues:
-      - { at: 0, go: home, camera: wide, sister: hands-back, kid: stand }
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: stand }
 
   - id: teach
     say: >-
