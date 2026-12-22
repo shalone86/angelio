@@ -94,7 +94,7 @@
     const base = SETS["nazareth-home"](THREE, scene, opts);
     return {
       ...base,
-      marks: { ...base.marks, boy: { pos: [-0.27, 0, -0.75], face: -0.35 } },
+      marks: { ...base.marks, boy: { pos: [-0.3, 0, -0.71], face: -0.35 } },
       shots: { ...base.shots, work: { pos: [-0.35, 1.45, 1.95], look: [-0.7, 0.6, -1.0] } },
     };
   };

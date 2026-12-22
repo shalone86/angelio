@@ -113,12 +113,20 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Quiz answers: the right answer's place changes from question to question (first, second, third), in the words and on the buttons; never always first.
 - A set mark on raised ground takes the real top of the ground under it; rocks too (Jesus and a rock floated on the Galilee hillside).
 - A held thing is made for each idle frame from that frame's hands; hair that sinks over a hand is tucked.
-- Later: made standing poses (pockets, hands-back, arms-crossed, think) have no idle bob, so they look odd mixed with bobbing people.
+- Made standing poses (pockets, hands-back, arms-crossed, think) bob with everyone else, children and bearded men too (Dec 21). Not on the manna figures: the jar and basket are in the way.
 - A raised hand goes beside the head, never in front of the cheek: same color, so it looks like part of the face.
 - Saint Nicholas: the shoes belong in his lesson. Children leave their shoes out on the eve of December 6 and find treats (prop `nicholas-shoes`, camera `window-floor`) (his note, Dec 21). For a feast, check the family customs kids know, not only the story.
+- A hand or held thing that jumps when the head turns: compare both idle frames with the head turned left and right; the arm must be the same voxels in the sleeve color on both (Jesus blessing) (Dec 21).
+- The teacher does not just stand there: while he talks he shifts pose on the phrase it belongs to (think at a question, point at the quote, pockets or hands-back between), every few seconds at most, not the same in each section. The class children get different poses at different moments, and recap questions have cues too (`recap: { cues: [...] }`) (his note, Dec 21).
+- After the board question the child walks back to her place (`kid: { walk: kid }`), so she does not hide the teacher in the recap and goodbye (Dec 21).
+- The Qwen voice sometimes stops before a sentence's last word is finished ("He prayed to his Fath-"). New lines are checked and retaken by themselves; run `python3 three/clip_check.py <lesson folder>` on lessons made before Dec 21. Louder than -15 dB at the stop is most suspect. Speech recognition does not catch it.
+- Shadows are soft in every lesson: the engine sets it (`softShadows`, `softLight` in core.js). A kit only says `castShadow = true` and the shadow camera's size; its own mapSize, bias and radius are ignored. One shadow-casting light per set (his note, Dec 21).
+- A halo is light, never a solid block: see-through, brightest by the head, with a glow around it, and no block walls inside (his notes, Dec 21). Lessons and thumbnails both draw it with `haloLight` in core.js, for any figure with his gold halo; check the thumbnail too. Anything else see-through made of blocks uses `skinOf` (outside faces only) and a depth pass.
+- Hair moves as one piece: it bends, and never comes apart into blocks, also at the neck when the head turns (his note, Dec 21).
 - Pose cues are a must, above all with a large crowd: check every scene for people all standing (or sitting) the same way (his reminder, Dec 21). In a storm or another fright use `eyes: sad`, not a relaxed pose.
 - Every pose bobs, also sitting, kneeling, blessing, a child's and a big-bearded man's: the engine makes the second frame itself (`bobOf` in core.js). It needs the eyes, so hair is never the eye color (Dec 21).
 - A head cloth with a cord (shepherd) is one piece: it turns and bobs with his head and never swings by itself (Dec 21).
 - Sheep are his sheep from the Diorama and Monastery Porter (`LessonCore.animal(THREE, "sheep-a" | "sheep-b")`, kit `sheep-flock`), and they walk; the old blocky `flock` is out (Dec 21).
 - A lake is one smooth surface with waves, ripples and foam, never loose blocks; its far shore is green hills with trees and houses, never a row of gray boxes (`lake`, `farShore` in kits/life-of-jesus.js) (Dec 21).
 - The computer voice sometimes stops inside a sentence's last word ("told"): qwen_say.py now tries again; listen to sentence ends (Dec 21).
+- An old man's white or gray beard turns and bobs with his face, also when it isn't his hair color (Peter's stayed on his shirt): the engine finds it (`oldBeard` in core.js) (Dec 21).

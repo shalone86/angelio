@@ -1989,8 +1989,9 @@ def arms(frames, right=None, left=None):
         for side, hx, how in ((1, max(xs), left), (-1, min(xs), right)):
             if not how: continue
             hx, hy, hz = min((h for h in hands if h[0] == hx), key=lambda h: h[2])
-            arm = [(hx, hy, hz + 2), (hx, hy, hz + 1), (hx, hy, hz)]
+            arm = [a for a in ((hx, hy, hz + 2), (hx, hy, hz + 1), (hx, hy, hz)) if v[a] not in (HAIR, *GRAY)]  # on the low frame the hair covers the shoulder: it stays hair (it became a brown sleeve and left a hole)
             cols = [v.pop(a) for a in arm]
+            cols = [cols[0]] * (3 - len(cols)) + cols
             sx, sy, sz = hx, hy, top - drop
             for i, d in enumerate(ONE_ARM[how]): v[(sx + side * d[0], sy + d[1], sz + d[2])] = cols[i] if i < 2 else SKIN
         out.append([(*k, c) for k, c in v.items()])
