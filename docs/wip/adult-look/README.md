@@ -1,8 +1,8 @@
 # The grown-up look for the Catechism series (try-out)
 
-**Status (Dec 21, 2026):** the first real grown-up lesson, **Confession** (section 9): **he approved the script and
-its five questions** ("Good, go on to the voice"). **The voice is made** (his storyteller, on his Mac) and **the
-video is made** (6:40, with voice and music): it waits for his approval. Not approved yet. The three tall people are real character files on his Drawings checklist, the
+**Status (Dec 22, 2026):** the first grown-up lesson, **Confession** (section 9), is **approved by him** (script and
+questions Dec 21; the interactive page and the video Dec 22: "Approved"), `status: reviewed`. It is not on
+catholiccourses.org yet. The three tall people are real character files on his Drawings checklist, the
 Caravaggio light and the gallery are in the engine, and the missal cards are in the real player (section 8). His
 kids lessons are unchanged, and `npm test` checks that.
 **His choices (Dec 21, 2026):** tall style **2, double detail** (his head doubled, a finer body), and **Caravaggio
@@ -17,8 +17,9 @@ and build the script for you to approve").
 His answers on the draft (Dec 21): the music stays (**Amazing Grace, quiet**); the tall people are for the **grown-up
 site only** (not in the kids' Voxel Diorama, no stickers); the voice is made **on his Mac** (his local voices, not
 Cloudflare: "to save on cloudflare tokens, and the voices sound better").
-**Next step:** he watches the video and says what to change (voice, words, scenes) or approves it; only his
-approval sets `status: reviewed`. After that:
+**Next step (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson (quotes and script first, for
+his approval); B, the interactive player's buttons in the missal look (not the kids' yellow); C, how the video and
+the interactive lesson get onto catholiccourses.org. Earlier list:
 the marriage lesson (the wedding set is ready, section 6), and getting finished videos onto the courses site.
 **Where it lives (his choice, Dec 21):** the lessons are made here, in `workshop/`, because the engine, his church,
 the confessional and the wedding set are here and are shared with the kids lessons; a second copy in the courses repo
@@ -145,7 +146,7 @@ E, no boxes):
 
 ## 9. The first real lesson: Confession
 
-`workshop/courses/grown-ups-3d/01-confession/` (`status: draft` until he approves the video). The script, approved by
+`workshop/courses/grown-ups-3d/01-confession/` (`status: reviewed`: he approved it Dec 22). The script, approved by
 him Dec 21: **`confession-script.md`**.
 
 ![Stills from the video: the aisle, the confessional, a quotation, the East, kneeling, the absolution, his penance, the painting, a question](confession.jpg)

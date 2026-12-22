@@ -3,11 +3,11 @@
 # (`cards: missal`). The host walks in, goes to confession himself and prays his penance, so the three acts are seen,
 # not only said; the woman is next in line. Three cut-aways: the nave he walks up, an Eastern church for the East's own
 # words, and a picture gallery with Rembrandt's prodigal son.
-# He approved the script and the five questions on Dec 21, 2026 ("Good, go on to the voice"). The video is not approved
-# yet: status stays draft until he says so. No intro or outro.
+# He approved the script and the five questions on Dec 21, 2026 ("Good, go on to the voice"), and the lesson itself
+# (the interactive page and the video) on Dec 22 ("Approved"). No intro or outro.
 title: Confession
 slug: confession
-status: draft
+status: reviewed
 course: grown-ups-3d
 number: 1
 excerpt: >-
