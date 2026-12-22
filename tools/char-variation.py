@@ -2673,26 +2673,58 @@ MAKERS.update({f"saint-{k}-idle": (lambda k=k: bell_saint(k)) for k in ("gregory
 
 
 def east_nun(pose="idle"):
-    """The Eastern nun (host of How We Pray, his pick, Dec 22, 2026): his woman in a black habit and the Eastern veil that covers
-    the ears, the neck and the top of the chest (an apostolnik), under his klobuk (the tall monastic hat). His face and head are
-    untouched. Skin and eyes stay his markers. pose: idle, walk, or poses (all 12 of his woman's poses)."""
-    VEIL, HABIT, CORD = "#2b2b38", "#17171d", "#4a3524"
+    """The Eastern nun (host of How We Pray, his pick, Dec 22, 2026): his all-black nun, her ears showing, with his klobuk (the
+    tall flat-topped monastic hat) added and nothing else changed. Skin and eyes stay his markers. pose: idle, walk, or poses (all
+    12 of his woman's poses)."""
+    VEIL, HABIT = "#111111", "#1c1c22"
     h, k, p, fs = read(f"woman-{pose}")
-    out = []
-    for f in fs:
-        fy = min(y for x, y, z, c in f if c == "#0066ff"); ez = min(z for x, y, z, c in f if c == "#0066ff")
-        v = {(x, y, z): (VEIL if c == HAIR else HABIT if c in (DRESS, SHOES) else CORD if c == BELT else c) for x, y, z, c in f if c != INSIDE}
-        eyes = [x for (x, y, z), c in v.items() if c == "#0066ff"]
-        for x in (min(eyes) - 1, max(eyes) + 1):                       # the ears are under the veil
-            if v.get((x, fy, ez)) == "#cccc99": v[(x, fy, ez)] = VEIL
-        for x in range(min(eyes), max(eyes) + 1):                       # and it covers the neck, below the chin
-            v.setdefault((x, fy, ez - 2), VEIL)
-        out.append([(*q, c) for q, c in v.items()])
-    return h, k, p, put_hat(out, "klobuk")
+    color = {HAIR: VEIL, DRESS: HABIT, SHOES: HABIT, BELT: VEIL}
+    return h, k, p, put_hat([[(x, y, z, color.get(c, c)) for x, y, z, c in f if c != INSIDE] for f in fs], "klobuk")
 
 
 for _p in ("idle", "walk", "poses"):
     MAKERS[f"east-nun-{_p}"] = lambda _p=_p: east_nun(_p)
+
+def cross_hold(name):
+    """The sign of the cross one touch at a time (How We Pray, "The Sign of the Cross"): his poses sheet with four frames he does
+    not need there replaced by the engine's own sign of the cross (`cross` in core.js: only the right arm moves, the same sleeves
+    and one hand, but a grown-up's hand reaches the forehead, over the eyes), so a cue can hold each touch while Sister explains it: kneel = forehead, peek = chest, bless = left shoulder,
+    sit = right shoulder (their own left and right). name: man, child, child-girl, east-nun."""
+    h, k, p, fs = read("child-poses" if name == "child" else f"{name}-poses") if name != "east-nun" else east_nun("poses")
+    fs = [list(f) for f in fs]
+    if name == "child":                                                # his boy's poses: a white shirt and black shoes, read as the markers (three.mjs does the same)
+        fs = [[(x, y, z, {"#dddddd": "#ffcc99", "#111111": "#ffcccc"}.get(c, c)) for x, y, z, c in f] for f in fs]
+    base = {(x, y, z): c for x, y, z, c in fs[0]}
+    eyes = [q for q, c in base.items() if c == "#0066ff"]
+    cx, fy, sh = (min(e[0] for e in eyes) + max(e[0] for e in eyes)) // 2, min(e[1] for e in eyes), max(e[2] for e in eyes) - 2
+    arm = []
+    while len(arm) < 3 and (cx - 2, fy + 1, sh - len(arm)) in base:
+        arm.append((cx - 2, fy + 1, sh - len(arm)))
+    sleeve, hand = base[arm[0]], base[arm[-1]]
+    F, B, O = fy, fy + 1, fy - 1                                       # the face's plane, the body's, and one out in front
+    pts = ([[(-1, 1, O), (0, 2, O), (0, 3, O)], [(-2, 0, B), (-1, -1, F), (0, -1, F)], [(-1, 0, F), (0, 0, F), (1, 0, F)], [(-2, 0, B), (-2, -1, B), (-2, 0, F)]]
+           if len(arm) == 3 else [[(-1, 1, O), (0, 2, O)], [(-1, 0, F), (0, 0, F)], [(0, 0, F), (1, 0, F)], [(-2, 0, B), (-2, 0, F)]])
+    for slot, way in zip((4, 8, 7, 5), pts):
+        f = {q: c for q, c in base.items() if q not in arm}
+        for i, (dx, dz, y) in enumerate(way):
+            f[(cx + dx, y, sh + dz)] = hand if i == len(way) - 1 else sleeve
+        fs[slot] = [(*q, c) for q, c in f.items()]
+    return h, k, p, fs
+
+
+for _n in ("man", "child", "child-girl", "east-nun"):
+    MAKERS[f"{_n}-cross-poses"] = lambda _n=_n: cross_hold(_n)
+
+
+def cross_still(name, slot):
+    """One touch of the sign of the cross as a standing figure of its own (for a thumbnail), on both idle frames."""
+    h, k, p, fs = cross_hold(name)
+    idle = east_nun("idle") if name == "east-nun" else read(f"{name}-idle")
+    return idle[0], idle[1], idle[2], [fs[slot]] * len(idle[3])
+
+
+MAKERS["east-nun-cross-shoulder"] = lambda: cross_still("east-nun", 5)   # her right shoulder: the Eastern way
+MAKERS["man-cross-shoulder"] = lambda: cross_still("man", 7)            # his left shoulder: the Roman way
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
