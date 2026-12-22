@@ -14,6 +14,7 @@
 //   SETS["saints-heaven"]    heaven (places-world.js) with the blue light of the icons round Jesus. Marks as there.
 //   SETS["stole-confession"] confession in the Byzantine church (places.js): the priest close beside, the end of his stole laid
 //                            over the bowed head. Part stole.on. Marks: penitent, confessor. Shot: confession.
+//   PROPS["christ-icon"]     an icon of Christ in a wooden frame. Has a .vox.
 //   SETS["kneeling-confession"] confession in the Latin church (latin.js): a kneeler with a screen, the priest on his chair beside it.
 //                            Marks: penitent, confessor. Shot: confession.
 //   PROPS["confession-screen"] the kneeler with its wooden screen. Has a .vox.
@@ -108,6 +109,12 @@
       for (let i = 0; i < n; i++) { const x = cx - w / 2 + (i + 0.5) * w / n; box(w / n, 0.72, 0.03, STR[(i >> 1) % 5], x, 1.86, -2.33 + (i % 2) * 0.006, { cast: false }); box(0.02, 0.07, 0.02, "#e8c87a", x, 1.465, -2.328, { cast: false }); }
       box(w + 0.16, 0.05, 0.06, "#5e3a1e", cx, 2.245, -2.32, { cast: false });
     }
+    for (const o of scene.children) if (o.isMesh && o.position.z === -2.1) o.visible = false;                    // no tall jars behind the people at the ends
+    // everyone sits higher, on a long bench, so the whole face stays over the table and the food even on the low beat
+    const UP = 0.38, marks = { ...base.marks }; for (const k of ["jesus", ...Array.from({ length: 12 }, (_, i) => `a${i + 1}`)]) { const { pos: [x, y, z], face } = marks[k]; marks[k] = { pos: [x, (k === "jesus" ? 0 : -0.15) + UP, z], face }; }
+    marks.a8 = { pos: [4.72, -0.15 + UP, -0.62], face: -0.75 };
+    for (const o of scene.children) if (o.geometry?.parameters?.width === 0.92) o.position.y += o.position.x === 0 ? 0.285 : 0.13;
+    box(7.7, 0.2, 0.74, "#7a5a3a", 0.65, 0.1, -1.55); box(0.8, 0.2, 0.7, "#7a5a3a", 4.75, 0.1, -0.5);
     // the room goes on toward us, so its floor and roof fill the picture
     for (let i = -6; i < 6; i++) for (let j = 4; j < 11; j++) box(0.9, 0.1, 0.9, (i + j) & 1 ? "#a89474" : "#9c8868", i * 0.9 + 0.45, -0.052, j * 0.9 + 0.2, { cast: false });
     box(11.1, 0.1, 6, "#8a7a5a", 0, 2.96, 6.9, { cast: false, recv: false }); for (let i = 7; i < 12; i++) box(10.8, 0.16, 0.18, i % 2 ? "#5e3a1e" : "#6a4a2a", 0, 2.82, -2.2 + i * 0.9, { cast: false, recv: false });
@@ -123,16 +130,16 @@
     const m = v.mesh(THREE, 0.017); m.position.set(TX, T + 0.034, TZ); scene.add(m);
     const face = new THREE.PointLight("#fff0d4", 0.5, 7, 1.2); face.position.set(0, 1.6, 2.4); scene.add(face);
     return { ...base,
-      marks: { ...base.marks, "grumble-1": { pos: [-4.62, 0, -0.75], face: 0.75 }, "grumble-2": { pos: [-3.72, 0, -1.55], face: 0.55 } },
+      marks: { ...marks, "grumble-1": { pos: [-4.62, 0, -0.75], face: 0.75 }, "grumble-2": { pos: [-3.72, 0, -1.55], face: 0.55 } },
       solids: [...base.solids, [TX, TZ, 0.62, 1.0, T]], solidNames: [...base.solidNames, "the tax table"],
-      shots: { ...base.shots, wide: { pos: [0.1, 2.2, 9.0], look: [0.05, 0.95, -0.7] }, card: { pos: [0.1, 2.0, 8.8], look: [0.05, 1.55, -0.7] }, table: { pos: [0.0, 1.72, 3.75], look: [0, 0.75, -1.1] }, ask: { pos: [0.1, 2.1, 8.0], look: [0.05, -0.75, -0.7] } } };
+      shots: { ...base.shots, wide: { pos: [0.1, 2.2, 9.0], look: [0.05, 0.95, -0.7] }, card: { pos: [0.1, 2.0, 8.8], look: [0.05, 1.55, -0.7] }, table: { pos: [0.0, 1.72, 3.75], look: [0, 0.75, -1.1] }, ask: { pos: [0.1, 2.15, 8.7], look: [0.05, -0.8, -0.7] } } };
   };
 
   // ───────── the green before the two churches ─────────
   SETS["mercy-green"] = function (THREE, scene, opts) {
     const base = SETS["church-green"](THREE, scene, opts), box = boxer(THREE, scene);
     box(1.5, 0.26, 0.86, "#b8b2a6", 0, 0.43, -2.42); box(1.6, 0.05, 0.94, "#cfc9bc", 0, 0.585, -2.42);   // one more step, so he is seen over his friends
-    return { ...base, marks: { ...base.marks, lord: { pos: [0, 0.61, -2.36], face: 0 } }, shots: { ...base.shots, ask: { pos: [-1.5, 2.6, 10.8], look: [-2.4, 2.0, -3.0] } } };
+    return { ...base, marks: { ...base.marks, lord: { pos: [0, 0.61, -2.36], face: 0 } }, shots: { ...base.shots, card: { pos: [3.55, 2.2, 13.0], look: [3.6, 4.62, -3.0] }, ask: { pos: [-1.5, 2.6, 10.8], look: [-2.4, 2.0, -3.0] } } };
   };
 
   // ───────── the courtyard at night ─────────
@@ -190,11 +197,33 @@
   };
 
   // ───────── Confession in the Byzantine church ─────────
+  // an icon of Christ, painted block by block (31 x 41): gold ground, the halo with its cross, the blessing hand and the Gospel book
+  const christIconVox = () => {
+    const v = new Vox(), P = (x, y, c, z = 0) => v.set(x, y, z, c), W = ["#7a4e2c", "#6e4526", "#835634"];
+    for (let x = -17; x <= 17; x++) for (let y = 0; y <= 44; y++) for (const z of [-2, -1]) { P(x, y, W[Math.floor(hash(x >> 2, y >> 1) * 3)], z); if (Math.abs(x) > 15 || y < 2 || y > 42) P(x, y, W[Math.floor(hash(x >> 2, y >> 1) * 3)], 0); }
+    for (let x = -15; x <= 15; x++) for (let y = 2; y <= 42; y++) {
+      const X = Math.abs(x), hx = Math.hypot(x, y - 29);
+      let c = hash(x >> 1, y >> 1, 9) < 0.2 ? "#e2b040" : "#ecbe50";                                                   // gold
+      if (hx < 12.6) c = hx > 11.5 ? "#a8342e" : (X <= 1 || Math.abs(y - 30) <= 1) ? "#b8443a" : "#fbe08a";           // the halo and its cross
+      if (y <= 19 && X <= 6 + (19 - y) * 0.9) c = x > 1 + (y - 10) * 0.35 ? "#2f56a0" : "#9a2f36";                     // red tunic, blue mantle
+      if (y <= 19 && X <= 6 + (19 - y) * 0.9 && Math.abs(x - 1 - (y - 10) * 0.35) < 0.9) c = "#e8b84a";
+      if (y >= 18 && y <= 37 && X <= (y > 34 ? 5 : y > 22 ? 7 : 6)) c = "#4a2c18";                                      // long brown hair
+      if (y >= 22 && y <= 34 && X <= 4) c = "#e0ac78";                                                                 // the face
+      if (y >= 20 && y <= 25 && X <= 4 && (X >= 3 || y <= 23)) c = "#5a3820"; if (y === 24 && X <= 2) c = "#5a3820"; if (y === 23 && X <= 1) c = "#b8605a";   // beard, lips
+      if ((y === 29 || y === 30) && (X === 2 || X === 3)) c = X === 2 || y === 29 ? "#1e1410" : "#ffffff"; if (y === 32 && X >= 2 && X <= 3) c = "#4a2c18"; if (x === 0 && y >= 26 && y <= 29) c = "#c88e5c";
+      if (x >= -11 && x <= -8 && y >= 9 && y <= 13) c = "#e0ac78"; if ((x === -10 || x === -9) && y >= 14 && y <= 17) c = "#e0ac78";     // the blessing hand
+      if (x >= 4 && x <= 12 && y >= 4 && y <= 14) c = x === 4 || x === 12 || y === 4 || y === 14 ? "#e8b84a" : x === 8 || y === 10 ? "#e8b84a" : "#a8202c";   // the Gospel book
+      P(x, y, c);
+    }
+    return v;
+  };
+  PROPS["christ-icon"] = function (THREE) { const group = new THREE.Group(); group.add(christIconVox().mesh(THREE, 0.02)); return { group }; };
+  PROPS["christ-icon"].vox = christIconVox;
   // the end of the priest's stole, laid over a bowed head: violet cloth with gold edges and crosses
-  const stoleVox = () => {                                                 // its path (x across, y up), block by block: down the far side, over the head, down to his chest
+  const stoleVox = () => {                                                 // its path (x across, y up), block by block: over the head, down to his chest
     const v = new Vox(), W = 7, path = [];
-    for (let y = -7; y < 0; y++) path.push([0, y]); for (let x = 0; x <= 34; x++) path.push([x, 0]);
-    for (let k = 1; k <= 17; k++) path.push([34 + Math.round(k * 0.75), -k]);
+    for (let x = 0; x <= 28; x++) path.push([x, 0]);
+    for (let k = 1; k <= 17; k++) path.push([28 + Math.round(k * 0.75), -k]);
     path.forEach(([x, y], u) => { for (let w = -W; w <= W; w++) { const e = Math.abs(w) >= W - 1, X = ((u + 57) % 13) - 6, cross = (w === 0 && Math.abs(X) <= 3) || (Math.abs(w) <= 2 && X === 1); v.set(x, y, w, u === 0 ? (w & 1 ? "#f0d070" : "#c8963a") : e || cross ? "#e0b44a" : hash(w, u) < 0.12 ? "#7646a8" : "#6a3a9a"); } });
     return v;
   };
@@ -224,13 +253,18 @@
       shots: { ...base.shots, confession: { pos: [1.2, 1.45, 2.5], look: [1.35, 0.6, -0.9] } } };
   };
   SETS["stole-confession"] = function (THREE, scene, opts) {
-    const base = SETS["east-confession"](THREE, scene, opts), PEN = [1.65, -0.3], PR = [2.62, -0.42], HEAD = 0.875;   // HEAD: the top of the bowed head; the cloth goes down with it on every bob
+    const base = SETS["east-confession"](THREE, scene, opts), PEN = [1.72, -0.2], PR = [2.66, -0.42], IC = [0.5, 0.0], HEAD = 0.872, box = boxer(THREE, scene);   // HEAD: the top of his head; the cloth goes down with it on every bob
     const g = new THREE.Group(); g.add(stoleVox().mesh(THREE, 0.019)); g.visible = false; scene.add(g);
+    // the icon of Christ he stands before, on a stand under a red cloth, turned so that he and we both see it
+    const st = new THREE.Group(); st.position.set(IC[0], 0, IC[1]); st.rotation.y = 0.45; scene.add(st);
+    { const b = boxer(THREE, st); b(0.56, 0.42, 0.36, "#8a2a32", 0, 0.21, 0); b(0.58, 0.05, 0.38, "#d4a436", 0, 0.035, 0); b(0.58, 0.05, 0.38, "#d4a436", 0, 0.4, 0); b(0.05, 0.24, 0.012, "#e8b84a", 0, 0.21, 0.186, { cast: false }); b(0.16, 0.05, 0.012, "#e8b84a", 0, 0.25, 0.187, { cast: false }); b(0.64, 0.04, 0.42, "#6e4526", 0, 0.445, 0); }
+    const icon = PROPS["christ-icon"](THREE).group; icon.position.set(0, 0.468, 0.02); icon.rotation.x = -0.12; st.add(icon);
     let on = 0;
     return { ...base,
-      marks: { ...base.marks, penitent: { pos: [PEN[0], 0, PEN[1]], face: Math.PI }, confessor: { pos: [PR[0], 0, PR[1]], face: -1.35 } },
-      shots: { ...base.shots, confession: { pos: [-1.0, 1.6, 1.55], look: [1.6, 0.72, -0.9] } },
+      marks: { ...base.marks, penitent: { pos: [PEN[0], 0, PEN[1]], face: -0.95 }, confessor: { pos: [PR[0], 0, PR[1]], face: -0.6 } },
+      solids: [...base.solids, [IC[0], IC[1], 0.64, 0.42, 1.3]], solidNames: [...base.solidNames, "the icon of Christ"],
+      shots: { ...base.shots, confession: { pos: [1.4, 1.75, 3.05], look: [1.6, 0.58, -0.35] } },
       parts: { ...(base.parts || {}), "stole.on": { fade: 0.9, set(k) { on = smooth(k); } } },
-      tick(t, idle, since) { base.tick?.(t, idle, since); g.visible = on > 0.02; g.position.set(PEN[0] - 0.33, HEAD - (Math.floor(idle / 0.6) % 2) * 0.12 + (1 - on) * 0.2, PEN[1] - 0.03); } };
+      tick(t, idle, since) { base.tick?.(t, idle, since); g.visible = on > 0.02; g.rotation.y = 0.22; g.position.set(PEN[0] - 0.19, HEAD - (Math.floor(idle / 0.6) % 2) * 0.12 + (1 - on) * 0.2, PEN[1] + 0.04); } };
   };
 })(typeof window !== "undefined" ? window : globalThis);

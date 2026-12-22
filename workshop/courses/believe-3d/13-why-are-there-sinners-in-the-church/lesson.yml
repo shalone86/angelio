@@ -26,8 +26,8 @@ thumb:
   zoom: 1.3
   hero:
     - { kit: charcoal-fire, scale: 0.95, fish: true, pos: [0, -0.12, 0.8] }
-    - { figure: jesus-risen-idle, size: 1.3, pos: [-0.72, 0, 0], face: 0.35, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-    - { figure: peter-fisherman-idle, size: 1.3, pos: [0.72, 0, 0], face: -0.35, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: jesus-risen-idle, size: 1.45, pos: [-0.68, 0, 0.1], face: 0.04, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: peter-fisherman-idle, size: 1.2, pos: [0.76, 0, 0], face: -0.15, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
 stage:
   set: classroom
   cast:
@@ -180,7 +180,7 @@ sections:
     say: The Church is therefore holy, though having sinners in her midst
     quote: { cite: Catechism 827, highlight: holy }
     cues:
-      - { at: 0, go: green, camera: sky, card: quote }
+      - { at: 0, go: green, camera: card, card: quote }
       - { at: end, card: none }
 
   - id: explain-2
@@ -262,7 +262,7 @@ sections:
     say: >-
       God can change a sinner into a saint! When we are sorry, we tell our sins to the priest in Confession, and Jesus forgives us. Byzantine Catholics often stand before the icon of Jesus. Roman Catholics often kneel. Then we try to make things right. And if someone hurts you, always tell a grown-up you trust.
     cues:
-      - { at: When we are, go: east, camera: confession, pen-e: { head: down } }
+      - { at: When we are, go: east, camera: confession }
       - { at: and Jesus forgives, light: stole.on }
       - { at: Roman Catholics, go: west, camera: confession }
       - { at: Then we, go: yard, camera: toy, taker: stand, owner: { pose: hold-out, eyes: open }, holds: { truck: owner } }

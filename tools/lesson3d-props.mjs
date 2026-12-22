@@ -36,6 +36,7 @@ export const LESSON3D_PROPS = {
   "toy-truck": { slug: "lesson-toy-truck", file: "mercy.js" },
   "confession-screen": { slug: "lesson-confession-screen", file: "mercy.js" },
   "fruit-dish": { slug: "lesson-fruit-dish", file: "mercy.js" },
+  "christ-icon": { slug: "lesson-christ-icon", file: "mercy.js" },
   "stone-tables": { slug: "lesson-stone-tables", file: "how-we-live.js" },
   "garden-well": { slug: "lesson-garden-well", file: "how-we-live.js" },
   "riding-donkey": { slug: "lesson-riding-donkey", file: "how-we-live.js" },
