@@ -35,9 +35,9 @@ short quotes one, long the other), and they are in the player: `quotes: motion` 
 He said the sample is good and to turn it on in both finished lessons ("Yes, both"): done, their videos are being
 made again.
 **Next step (Dec 22, his words: "Let's work on videos now and try to get the site all filled in"):** the third
-lesson, **Baptism**: its script and five questions wait for his read ([baptism-script.md](baptism-script.md)); then the
-voice (his Mac), the staging, the video. After it, for The Seven Sacraments: Confirmation, the Eucharist, Anointing of
-the Sick, Holy Orders. Before that: the courses site (`docs/wip/courses-revamp.md`). Both videos with the full-screen quotations were made and sent to him Dec 22 (Marriage 7:28, Confession 6:48), and both lessons play on the new site's test address.
+and fourth lessons, **Baptism** and **Confirmation**: their scripts and five questions each wait for his read
+([baptism-script.md](baptism-script.md), [confirmation-script.md](confirmation-script.md)); then the voice (his Mac),
+the staging, the video. After them, for The Seven Sacraments: the Eucharist, Anointing of the Sick, Holy Orders. Before that: the courses site (`docs/wip/courses-revamp.md`). Both videos with the full-screen quotations were made and sent to him Dec 22 (Marriage 7:28, Confession 6:48), and both lessons play on the new site's test address.
 **Before that (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script approved,
 voice made** (section 10); now his approval of the lesson (the click-along artifact, and the MP4). B, the player's buttons in the missal look: **done**, section 8. C, onto
 catholiccourses.org: **his choice: revamp the site first** (section 11); next there is a short plan for the revamp

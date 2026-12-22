@@ -1,0 +1,240 @@
+# The fourth grown-up lesson (Dec 22, 2026), for catholiccourses.org: Confirmation. His words that day: "Let's work
+# on videos now and try to get the site all filled in."
+# **Status: the script only (words, quotations, five questions), waiting for his read.** Not staged, no voice yet.
+# Plan for the staging once he passes the script (reuse first): his Latin church with the tall people; an Eastern
+# church for Chrismation; the gallery with a painting of Pentecost. New things it would need: a bishop in the tall
+# style (his normal-size bishop has the pose already: `bishop-mass-bless`, the hand held out to anoint) and the
+# vessel of chrism (both go on his Drawings checklist).
+# No intro or outro (his to write if he wants them).
+title: Confirmation
+slug: confirmation
+status: draft
+course: grown-ups-3d
+number: 4
+excerpt: >-
+  What Confirmation is, what the anointing means, what it gives, why West and East give it at different ages, and
+  why it is not a graduation. For teens and adults.
+kits: [latin, east, places, gallery, missal]
+kicker: The Seven Sacraments
+cards: missal                  # the grown-up card look (three/README.md)
+quotes: motion                   # each quotation takes the whole picture (his picks, Dec 22, 2026)
+voice:                         # the series' host voice: his calm storyteller man, made on his Mac (Qwen)
+  speaker: "qwen:storyteller"
+  speed: 0.9
+# no music in the grown-up lessons (his note, Dec 22, 2026: "a bit distracting")
+
+sections:
+  - id: title
+    hold: 4
+
+  # 1. Pentecost
+  - id: lead-1
+    say: >-
+      Many people remember Confirmation as a kind of graduation: the day religion class was over. The Catechism
+      describes something very different.
+
+  - id: quote-1
+    say: It is evident from its celebration that the effect of the sacrament of Confirmation is the full outpouring of the Holy Spirit as once granted to the apostles on the day of Pentecost.
+    quote: { cite: Catechism 1302, highlight: the full outpouring of the Holy Spirit }
+
+  - id: explain-1
+    say: >-
+      It began with the apostles. When Samaria received the word of God, Peter and John went there. The people had
+      been baptized. Then the apostles laid their hands on them, and they received the Holy Spirit. First Baptism,
+      then the laying on of hands: the gift of the Spirit that completes the grace of Baptism.
+
+  - id: pentecost
+    say: Which day does Confirmation continue in the Church? Christmas, Good Friday, or Pentecost?
+    ask:
+      choose:
+        - { text: Christmas, say: Christmas }
+        - { text: Good Friday, say: Good Friday }
+        - { text: Pentecost, say: or Pentecost }
+      answer: 3
+      recap: { say: "Which day does Confirmation continue in the Church? Christmas, Good Friday, or Pentecost?", q: "Which day does Confirmation continue in the Church?" }
+
+  # 2. The anointing
+  - id: lead-2
+    say: Pentecost. Very early, an anointing with perfumed oil was added to the laying on of hands. The oil is called chrism. The Catechism says
+
+  - id: quote-2
+    say: This anointing highlights the name "Christian," which means "anointed" and derives from that of Christ himself whom God "anointed with the Holy Spirit."
+    quote: { cite: Catechism 1289, highlight: Christian }
+
+  - id: explain-2
+    say: >-
+      The bishop consecrates the chrism for his whole diocese at the Chrism Mass of Holy Thursday. In the Latin rite
+      he anoints the forehead, laying on his hand, and says: Be sealed with the Gift of the Holy Spirit. In the
+      Eastern Churches the forehead, eyes, nose, ears, lips, breast, back, hands and feet are anointed, each with the
+      words: The seal of the gift that is the Holy Spirit. A seal is a mark of ownership. Soldiers were once marked
+      with their leader's seal. This seal marks our total belonging to Christ.
+
+  - id: anointed
+    say: What does the name Christian mean? Follower, anointed, or baptized?
+    ask:
+      choose:
+        - { text: Follower, say: Follower }
+        - { text: Anointed, say: anointed }
+        - { text: Baptized, say: or baptized }
+      answer: 2
+      recap: { say: "What does the name Christian mean? Follower, anointed, or baptized?", q: "What does the name Christian mean?" }
+
+  # 3. What it gives
+  - id: lead-3
+    say: Anointed. And what does the anointing give? The Catechism lists five things. The last is this.
+
+  - id: quote-3
+    say: It gives us a special strength of the Holy Spirit to spread and defend the faith by word and action as true witnesses of Christ, to confess the name of Christ boldly, and never to be ashamed of the Cross.
+    quote: { cite: Catechism 1303, highlight: never to be ashamed of the Cross }
+
+  - id: explain-3
+    say: >-
+      The other four: it roots us more deeply as children of God, unites us more firmly to Christ, increases the
+      gifts of the Holy Spirit in us, and makes our bond with the Church more perfect. And like Baptism, which it
+      completes, Confirmation is given only once. It too leaves a mark on the soul that cannot be removed.
+
+  - id: once
+    say: True or false? Confirmation can be received a second time, to renew it.
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+      recap: { say: "True or false? Confirmation can be received a second time, to renew it.", q: "True or false? Confirmation can be received a second time, to renew it." }
+
+  # 4. East and West
+  - id: lead-east
+    say: >-
+      False. Once. In the first centuries Confirmation was one celebration with Baptism. Then the Church grew, and
+      the bishop could no longer be present at every Baptism. The East kept the two together: the priest who
+      baptizes anoints at once, with chrism consecrated by a bishop. The Ukrainian Catholic catechism gives the reason.
+
+  - id: quote-east
+    say: The Rite of Chrismation is performed immediately after Baptism because where there is life, there is breath.
+    quote: { cite: Christ – Our Pascha 428, highlight: "where there is life, there is breath" }
+
+  - id: explain-east
+    say: >-
+      The West chose to keep the completion of Baptism for the bishop, so for a child baptized as a baby it comes
+      later. Bishops are the successors of the apostles. Receiving the sacrament from the bishop shows that it
+      unites a Christian more closely to the Church and to her apostolic origins. There are exceptions. A priest
+      who baptizes an adult confirms him then and there. And if a Christian is in danger of death, any priest
+      should confirm him.
+
+  - id: bishop
+    say: In the Latin Church, who ordinarily gives Confirmation? The parish priest, the bishop, or the sponsor?
+    ask:
+      choose:
+        - { text: The parish priest, say: The parish priest }
+        - { text: The bishop, say: the bishop }
+        - { text: The sponsor, say: or the sponsor }
+      answer: 2
+      recap: { say: "In the Latin Church, who ordinarily gives Confirmation? The parish priest, the bishop, or the sponsor?", q: "In the Latin Church, who ordinarily gives Confirmation?" }
+
+  # 5. Not a graduation
+  - id: lead-5
+    say: The bishop. So is Confirmation the sacrament of growing up? The Catechism gives a warning.
+
+  - id: quote-5
+    say: Although Confirmation is sometimes called the "sacrament of Christian maturity," we must not confuse adult faith with the adult age of natural growth.
+    quote: { cite: Catechism 1308, highlight: we must not confuse }
+
+  - id: explain-5
+    say: >-
+      Saint Thomas Aquinas says it shortly: age of body does not determine age of soul. Many children, through the
+      strength of the Holy Spirit, have fought bravely for Christ, even to the shedding of their blood. So
+      Confirmation is not earned by growing up, and it is not a goodbye. Every baptized person not yet confirmed
+      can and should receive it. Without it Baptism is valid, but Christian initiation remains incomplete. To
+      prepare, go to confession, pray, and find a sponsor. It is fitting to ask one of your godparents.
+
+  - id: adult
+    say: True or false? An adult who was never confirmed is too late to receive it.
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+      recap: { say: "True or false? An adult who was never confirmed is too late to receive it.", q: "True or false? An adult who was never confirmed is too late to receive it." }
+
+  # The end
+  - id: lead-6
+    say: False. It is never too late. And to those who are confirmed, the Catechism gives the words of Saint Ambrose.
+
+  - id: quote-6
+    say: God the Father has marked you with his sign; Christ the Lord has confirmed you and has placed his pledge, the Spirit, in your hearts.
+    quote: { cite: Catechism 1303, highlight: has placed his pledge }
+
+  - id: remember
+    say: Before you go, five questions.
+    recap: all
+
+  - id: goodbye
+    say: "And in the same place Saint Ambrose gives his advice in one line: Guard what you have received."
+
+sources:
+  - { id: ccc-1285, label: "Catechism of the Catholic Church 1285", url: "https://www.vatican.va/archive/ENG0015/__P3P.HTM" }
+  - { id: ccc-1286, label: "Catechism of the Catholic Church 1286–1292", url: "https://www.vatican.va/archive/ENG0015/__P3Q.HTM" }
+  - { id: ccc-1293, label: "Catechism of the Catholic Church 1293–1301", url: "https://www.vatican.va/archive/ENG0015/__P3R.HTM" }
+  - { id: ccc-1302, label: "Catechism of the Catholic Church 1302–1305", url: "https://www.vatican.va/archive/ENG0015/__P3S.HTM" }
+  - { id: ccc-1306, label: "Catechism of the Catholic Church 1306–1311", url: "https://www.vatican.va/archive/ENG0015/__P3T.HTM" }
+  - { id: ccc-1312, label: "Catechism of the Catholic Church 1312–1314", url: "https://www.vatican.va/archive/ENG0015/__P3U.HTM" }
+  - { id: ccc-1315, label: "Catechism of the Catholic Church 1315–1321", url: "https://www.vatican.va/archive/ENG0015/__P3V.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: The effect of Confirmation is the full outpouring of the Holy Spirit as at Pentecost; the apostles laid hands on the baptized of Samaria; the laying on of hands gives the gift of the Spirit that completes the grace of Baptism and perpetuates the grace of Pentecost.
+    in: [quote-1, explain-1, pentecost, lead-2]
+    quotes:
+      - { from: ccc-1302, cite: CCC 1302, text: "It is evident from its celebration that the effect of the sacrament of Confirmation is the full outpouring of the Holy Spirit as once granted to the apostles on the day of Pentecost" }
+      - { from: ccc-1315, cite: CCC 1315, text: "heard that Samaria had received the word of God, they sent to them Peter and John" }
+      - { from: ccc-1315, cite: CCC 1315, text: "Then they laid their hands on them and they received the Holy Spirit" }
+      - { from: ccc-1286, cite: CCC 1288, text: "imparted to the newly baptized by the laying on of hands the gift of the Spirit that completes the grace of Baptism" }
+      - { from: ccc-1286, cite: CCC 1288, text: "which in a certain way perpetuates the grace of Pentecost in the Church" }
+  - says: An anointing with perfumed oil (chrism) was added very early; Christian means anointed; the bishop consecrates the chrism at the Chrism Mass of Holy Thursday; the Latin and the Eastern rites of anointing and their words; the seal marks belonging to Christ.
+    in: [lead-2, quote-2, explain-2, anointed, lead-3]
+    quotes:
+      - { from: ccc-1286, cite: CCC 1289, text: "an anointing with perfumed oil (chrism) was added to the laying on of hands" }
+      - { from: ccc-1286, cite: CCC 1289, text: "This anointing highlights the name \"Christian,\" which means \"anointed\" and derives from that of Christ himself whom God \"anointed with the Holy Spirit.\"" }
+      - { from: ccc-1293, cite: CCC 1297, text: "in the course of the Chrism Mass of Holy Thursday, consecrates the sacred chrism for his whole diocese" }
+      - { from: ccc-1293, cite: CCC 1300, text: "is conferred through the anointing with chrism on the forehead, which is done by the laying on of the hand" }
+      - { from: ccc-1293, cite: CCC 1300, text: "Be sealed with the Gift of the Holy Spirit" }
+      - { from: ccc-1293, cite: CCC 1300, text: "forehead, eyes, nose, ears, lips, breast, back, hands, and feet" }
+      - { from: ccc-1293, cite: CCC 1300, text: "The seal of the gift that is the Holy Spirit" }
+      - { from: ccc-1293, cite: CCC 1295, text: "Hence soldiers were marked with their leader's seal" }
+      - { from: ccc-1293, cite: CCC 1296, text: "This seal of the Holy Spirit marks our total belonging to Christ" }
+  - says: Confirmation increases and deepens baptismal grace in five ways, the last a special strength to witness; it is given only once and imprints an indelible mark.
+    in: [lead-3, quote-3, explain-3, once, lead-east]
+    quotes:
+      - { from: ccc-1302, cite: CCC 1303, text: "it gives us a special strength of the Holy Spirit to spread and defend the faith by word and action as true witnesses of Christ, to confess the name of Christ boldly, and never to be ashamed of the Cross" }
+      - { from: ccc-1302, cite: CCC 1303, text: "it roots us more deeply in the divine filiation" }
+      - { from: ccc-1302, cite: CCC 1303, text: "it unites us more firmly to Christ" }
+      - { from: ccc-1302, cite: CCC 1303, text: "it increases the gifts of the Holy Spirit in us" }
+      - { from: ccc-1302, cite: CCC 1303, text: "it renders our bond with the Church more perfect" }
+      - { from: ccc-1302, cite: CCC 1304, text: "Like Baptism which it completes, Confirmation is given only once, for it too imprints on the soul an indelible spiritual mark" }
+  - says: In the first centuries Confirmation was one celebration with Baptism; the bishop could not be at every Baptism; the East kept them united (the priest who baptizes confirms, with myron consecrated by a bishop); the West reserved the completion of Baptism to the bishop, successor of the apostles; a priest confirms an adult he baptizes, and any priest in danger of death.
+    in: [lead-east, quote-east, explain-east, bishop, lead-5]
+    quotes:
+      - { from: ccc-1286, cite: CCC 1290, text: "In the first centuries Confirmation generally comprised one single celebration with Baptism" }
+      - { from: ccc-1286, cite: CCC 1290, text: "often prevented the bishop from being present at all baptismal celebrations" }
+      - { from: ccc-1286, cite: CCC 1290, text: "In the West the desire to reserve the completion of Baptism to the bishop caused the temporal separation of the two sacraments" }
+      - { from: ccc-1286, cite: CCC 1290, text: "East has kept them united, so that Confirmation is conferred by the priest who baptizes" }
+      - { from: cop, cite: Christ – Our Pascha 428, text: "The Rite of Chrismation is performed immediately after Baptism because where there is life, there is breath" }
+      - { from: ccc-1312, cite: CCC 1313, text: "In the Latin Rite, the ordinary minister of Confirmation is the bishop" }
+      - { from: ccc-1312, cite: CCC 1313, text: "Bishops are the successors of the apostles" }
+      - { from: ccc-1312, cite: CCC 1313, text: "its effect is to unite those who receive it more closely to the Church, to her apostolic origins" }
+      - { from: ccc-1312, cite: CCC 1312, text: "In the Latin Church, the same discipline applies to the Baptism of adults" }
+      - { from: ccc-1312, cite: CCC 1314, text: "If a Christian is in danger of death, any priest should give him Confirmation" }
+  - says: Christian maturity is not the adult age; Saint Thomas on age of body and age of soul; every baptized person not yet confirmed can and should receive it; without it initiation is incomplete; one prepares by Penance and prayer and seeks a sponsor, fittingly a baptismal godparent.
+    in: [quote-5, explain-5, adult, lead-6]
+    quotes:
+      - { from: ccc-1306, cite: CCC 1308, text: "Although Confirmation is sometimes called the \"sacrament of Christian maturity,\" we must not confuse adult faith with the adult age of natural growth" }
+      - { from: ccc-1306, cite: CCC 1308, text: "Age of body does not determine age of soul" }
+      - { from: ccc-1306, cite: CCC 1308, text: "Many children, through the strength of the Holy Spirit they have received, have bravely fought for Christ even to the shedding of their blood" }
+      - { from: ccc-1306, cite: CCC 1306, text: "Every baptized person not yet confirmed can and should receive the sacrament of Confirmation" }
+      - { from: ccc-1306, cite: CCC 1306, text: "Baptism is certainly valid and efficacious, but Christian initiation remains incomplete" }
+      - { from: ccc-1306, cite: CCC 1310, text: "One should receive the sacrament of Penance in order to be cleansed for the gift of the Holy Spirit" }
+      - { from: ccc-1306, cite: CCC 1311, text: "it is appropriate that this be one of the baptismal godparents" }
+  - says: Saint Ambrose's words to the confirmed, as the Catechism gives them.
+    in: [lead-6, quote-6, goodbye]
+    quotes:
+      - { from: ccc-1302, cite: CCC 1303, text: "God the Father has marked you with his sign; Christ the Lord has confirmed you and has placed his pledge, the Spirit, in your hearts" }
+      - { from: ccc-1302, cite: CCC 1303, text: "Guard what you have received" }

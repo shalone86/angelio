@@ -2,7 +2,7 @@
 
 **Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
 What is on screen (in italics) is the plan, from what exists already: the baptism scene of the kids lessons (his Latin
-church in white, the font, the Easter candle, pouring water), the tall priest, the woman and the host. The quotations are exact and checked against their sources (`npm run check`). 972 words, about 6 minutes. No intro or outro (his to write if he
+church in white, the font, the Easter candle, pouring water), the tall priest, the woman and the host. The quotations are exact and checked against their sources (`npm run check`). 972 words, about 8 and a half minutes (Marriage, with 821 words, is 7:19). No intro or outro (his to write if he
 wants them). The lesson: `workshop/courses/grown-ups-3d/03-baptism/lesson.yml`. This page: `node docs/wip/adult-look/tryout/script-page.cjs`.
 
 Lines in *italics* are what is on screen.

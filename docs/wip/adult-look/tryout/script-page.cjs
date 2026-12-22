@@ -1,4 +1,4 @@
-// node docs/wip/adult-look/tryout/script-page.cjs [confession|marriage|baptism]: a grown-up lesson's words as a page he can read
+// node docs/wip/adult-look/tryout/script-page.cjs [confession|marriage|baptism|confirmation]: a grown-up lesson's words as a page he can read
 // on his phone (docs/wip/adult-look/<name>-script.md): each line, each quotation with its link, each question with its
 // answer. No name: every lesson. Run it again after a lesson's words change. (Needs the workshop's packages:
 // cd workshop && npm install.)
@@ -47,7 +47,7 @@ is his storyteller (made on his Mac, every line checked with Whisper). He approv
     },
   },
   baptism: {
-    id: "grown-ups-3d/03-baptism", title: "Baptism", length: "about 6 minutes",
+    id: "grown-ups-3d/03-baptism", title: "Baptism", length: "about 8 and a half minutes (Marriage, with 821 words, is 7:19)",
     status: `**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
 What is on screen (in italics) is the plan, from what exists already: the baptism scene of the kids lessons (his Latin
 church in white, the font, the Easter candle, pouring water), the tall priest, the woman and the host.`,
@@ -62,6 +62,25 @@ church in white, the font, the Easter candle, pouring water), the tall priest, t
       "explain-5": "A couple bring their baby to the font; the godparents stand beside them.",
       "lead-6": "The priest at the font.",
       "lead-7": "Cut to a gallery: a painting of the Baptism of Christ.",
+      remember: "The five questions again, one by one.",
+      goodbye: "The list of what we learned.",
+    },
+  },
+  confirmation: {
+    id: "grown-ups-3d/04-confirmation", title: "Confirmation", length: "about 7 minutes",
+    status: `**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+What is on screen (in italics) is the plan: his Latin church and the tall people, an Eastern church, a painting of
+Pentecost. It would need two new things: a bishop in the tall style and the vessel of chrism.`,
+    seen: {
+      title: "A dark church. The bishop's chair stands before the altar.",
+      "lead-1": "A line of people comes up the aisle, each with a sponsor behind.",
+      "explain-1": "Cut to a gallery: a painting of Pentecost, then in to the apostles' faces.",
+      "lead-2": "Back in the church: the vessel of chrism on its table.",
+      "explain-2": "The bishop anoints a forehead, his hand laid on the head. The sponsor's hand rests on the shoulder.",
+      "lead-east": "Cut to an Eastern Catholic church: a baby just baptized; the priest anoints the forehead.",
+      "explain-east": "Back in the Latin church: the bishop.",
+      "lead-5": "The host, as a sponsor, stands behind a grown man in the line.",
+      "lead-6": "The newly confirmed walk back down the aisle.",
       remember: "The five questions again, one by one.",
       goodbye: "The list of what we learned.",
     },
