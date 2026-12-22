@@ -1,0 +1,241 @@
+# The seventh grown-up lesson (Dec 22, 2026), for catholiccourses.org: Holy Orders. With it The Seven Sacraments has
+# all seven. His words that day: "Let's work on videos now and try to get the site all filled in."
+# **Status: the script only (words, quotations, five questions), waiting for his read.** Not staged, no voice yet.
+# Plan for the staging once he passes the script (reuse first): his Latin church; a bishop in the tall style (the
+# same one Confirmation needs) laying his hands on a man kneeling; the tall priest and a deacon beside him; an
+# Eastern church with the vested Eastern priest; the gallery with a painting of the apostles. New things it would
+# need: the tall bishop, a deacon's vestments (a dalmatic and a stole worn across) for a tall man.
+# No intro or outro (his to write if he wants them).
+title: Holy Orders
+slug: holy-orders
+status: draft
+course: grown-ups-3d
+number: 7
+excerpt: >-
+  What Holy Orders is, why there is only one priest, what bishops, priests and deacons are, how a man is ordained in
+  West and East, and who may be ordained. For teens and adults.
+kits: [latin, east, places, gallery, missal]
+kicker: The Seven Sacraments
+cards: missal                  # the grown-up card look (three/README.md)
+quotes: motion                   # each quotation takes the whole picture (his picks, Dec 22, 2026)
+voice:                         # the series' host voice: his calm storyteller man, made on his Mac (Qwen)
+  speaker: "qwen:storyteller"
+  speed: 0.9
+# no music in the grown-up lessons (his note, Dec 22, 2026: "a bit distracting")
+
+sections:
+  - id: title
+    hold: 4
+
+  # 1. The apostles' mission goes on
+  - id: lead-1
+    say: >-
+      Christ chose twelve apostles and sent them out. But apostles die. How does their mission go on, century after
+      century? The Catechism answers.
+
+  - id: quote-1
+    say: Holy Orders is the sacrament through which the mission entrusted by Christ to his apostles continues to be exercised in the Church until the end of time.
+    quote: { cite: Catechism 1536, highlight: until the end of time }
+
+  - id: explain-1
+    say: >-
+      It has three degrees: bishop, priest and deacon. Why the word orders? In ancient Rome an order was an
+      established body, especially a governing body. Ordination brings a man into the order of bishops, of
+      presbyters, or of deacons. And it is more than being chosen by the community. It confers a gift of the Holy
+      Spirit, which can come only from Christ himself through his Church.
+
+  - id: degrees
+    say: How many degrees does the sacrament of Holy Orders have? Two, three, or seven?
+    ask:
+      choose:
+        - { text: Two, say: Two }
+        - { text: Three, say: three }
+        - { text: Seven, say: or seven }
+      answer: 2
+      recap: { say: "How many degrees does the sacrament of Holy Orders have? Two, three, or seven?", q: "How many degrees does the sacrament of Holy Orders have?" }
+
+  # 2. One priest
+  - id: lead-2
+    say: Three. And yet the Church insists that there is only one priest. The Catechism quotes Saint Thomas Aquinas.
+
+  - id: quote-2
+    say: Only Christ is the true priest, the others being only his ministers.
+    quote: { cite: Catechism 1545, highlight: Only Christ is the true priest }
+
+  - id: explain-2
+    say: >-
+      When a priest absolves, or says the words of consecration at Mass, it is Christ himself who is present to his
+      Church. The priest acts in the person of Christ. That is why the unworthiness of the minister does not prevent
+      Christ from acting. And the Catechism calls this priesthood, in the strict sense of the term, a service.
+
+  - id: unworthy
+    say: True or false? If a priest is a great sinner, the sacraments he gives are empty.
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+      recap: { say: "True or false? If a priest is a great sinner, the sacraments he gives are empty.", q: "True or false? If a priest is a great sinner, the sacraments he gives are empty." }
+
+  # 3. Bishops, priests, deacons
+  - id: lead-3
+    say: False. Christ still acts. Now the three degrees. The Catechism says
+
+  - id: quote-3
+    say: "Since the beginning, the ordained ministry has been conferred and exercised in three degrees: that of bishops, that of presbyters, and that of deacons."
+    quote: { cite: Catechism 1593, highlight: Since the beginning }
+
+  - id: explain-3
+    say: >-
+      The bishops are the successors of the apostles, and they receive the fullness of the sacrament. The priests
+      are their co-workers, consecrated to preach the Gospel, to shepherd the faithful and to celebrate divine
+      worship. The deacons are ordained not unto the priesthood, but unto the ministry. They assist at the
+      Eucharist, distribute Holy Communion, bless marriages, proclaim the Gospel and preach, preside over
+      funerals, and give themselves to works of charity.
+
+  - id: fullness
+    say: Who receives the fullness of the sacrament of Holy Orders? The deacon, the priest, or the bishop?
+    ask:
+      choose:
+        - { text: The deacon, say: The deacon }
+        - { text: The priest, say: the priest }
+        - { text: The bishop, say: or the bishop }
+      answer: 3
+      recap: { say: "Who receives the fullness of the sacrament of Holy Orders? The deacon, the priest, or the bishop?", q: "Who receives the fullness of the sacrament of Holy Orders?" }
+
+  # 4. How a man is ordained
+  - id: lead-4
+    say: The bishop. And it is bishops who ordain, in all three degrees. How? As the apostles did. The Catechism says
+
+  - id: quote-4
+    say: The sacrament of Holy Orders is conferred by the laying on of hands followed by a solemn prayer of consecration asking God to grant the ordinand the graces of the Holy Spirit required for his ministry.
+    quote: { cite: Catechism 1597, highlight: the laying on of hands }
+
+  - id: lead-east
+    say: The Eastern Churches ordain in the same way, and there the people answer with a shout. The Ukrainian Catholic catechism explains.
+
+  - id: quote-east
+    say: By the repeated acclamation Axios! (in Greek, meaning worthy), the community affirms that through divine grace the one ordained has become worthy of the presbyteral ministry.
+    quote: { cite: Christ – Our Pascha 494, highlight: through divine grace }
+
+  - id: explain-east
+    say: >-
+      East and West differ in one more thing. In the Latin Church priests are normally chosen from among men who
+      live a celibate life and intend to remain celibate, for the sake of the kingdom of heaven. In the Eastern
+      Churches married men can be ordained as deacons and priests, while bishops are chosen solely from among
+      celibates. In the East as in the West, a man who has already received Holy Orders can no longer marry.
+
+  - id: married
+    say: True or false? In the Eastern Catholic Churches a married man can be ordained a priest.
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+      recap: { say: "True or false? In the Eastern Catholic Churches a married man can be ordained a priest.", q: "True or false? In the Eastern Catholic Churches a married man can be ordained a priest." }
+
+  # 5. Who, and for how long
+  - id: lead-5
+    say: True. Then who may be ordained? Not whoever wishes it. The Catechism says
+
+  - id: quote-5
+    say: No one has a right to receive the sacrament of Holy Orders. Indeed, no one claims this office for himself; he is called to it by God.
+    quote: { cite: Catechism 1578, highlight: he is called to it by God }
+
+  - id: explain-5
+    say: >-
+      A man who thinks he recognizes that call submits his desire to the authority of the Church. The Church
+      ordains only baptized men. The Lord Jesus chose men to form the twelve apostles, the apostles did the same,
+      and the Church recognizes herself to be bound by this choice made by the Lord himself. And ordination is for
+      ever. Like Baptism and Confirmation it confers an indelible character, and cannot be repeated or given for a
+      time. A priest can be released from his duties, but he cannot become a layman again in the strict sense.
+
+  - id: forever
+    say: Which sacraments leave a mark for ever, and are never repeated? Baptism, Confirmation and Holy Orders? Or Confession, the Eucharist and Marriage?
+    ask:
+      choose:
+        - { text: "Baptism, Confirmation and Holy Orders", say: "Baptism, Confirmation and Holy Orders" }
+        - { text: "Confession, the Eucharist and Marriage", say: "or Confession, the Eucharist and Marriage" }
+      answer: 1
+      recap: { say: "Which sacraments leave a mark for ever, and are never repeated? Baptism, Confirmation and Holy Orders? Or Confession, the Eucharist and Marriage?", q: "Which sacraments leave a mark for ever, and are never repeated?" }
+
+  # The end
+  - id: lead-6
+    say: Baptism, Confirmation and Holy Orders. The Catechism closes its teaching with the words of a parish priest, the holy Curé of Ars.
+
+  - id: quote-6
+    say: The priest continues the work of redemption on earth. ... The Priesthood is the love of the heart of Jesus.
+    quote: { cite: Catechism 1589, highlight: the love of the heart of Jesus }
+
+  - id: remember
+    say: Before you go, five questions.
+    recap: all
+
+  - id: goodbye
+    say: So pray for your bishop, your priests and your deacons. They were ordained for the service of the faithful. That means for you.
+
+sources:
+  - { id: ccc-1536, label: "Catechism of the Catholic Church 1536", url: "https://www.vatican.va/archive/ENG0015/__P4R.HTM" }
+  - { id: ccc-1537, label: "Catechism of the Catholic Church 1537–1538", url: "https://www.vatican.va/archive/ENG0015/__P4S.HTM" }
+  - { id: ccc-1539, label: "Catechism of the Catholic Church 1539–1553", url: "https://www.vatican.va/archive/ENG0015/__P4T.HTM" }
+  - { id: ccc-1554, label: "Catechism of the Catholic Church 1554–1571", url: "https://www.vatican.va/archive/ENG0015/__P4U.HTM" }
+  - { id: ccc-1575, label: "Catechism of the Catholic Church 1575–1576", url: "https://www.vatican.va/archive/ENG0015/__P4W.HTM" }
+  - { id: ccc-1577, label: "Catechism of the Catholic Church 1577–1580", url: "https://www.vatican.va/archive/ENG0015/__P4X.HTM" }
+  - { id: ccc-1581, label: "Catechism of the Catholic Church 1581–1589", url: "https://www.vatican.va/archive/ENG0015/__P4Y.HTM" }
+  - { id: ccc-1590, label: "Catechism of the Catholic Church 1590–1600", url: "https://www.vatican.va/archive/ENG0015/__P4Z.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Holy Orders continues the apostles' mission until the end of time, in three degrees; the word order meant an established body in Roman antiquity; ordination integrates a man into the order of bishops, presbyters or deacons and confers a gift of the Holy Spirit that comes only from Christ through his Church.
+    in: [lead-1, quote-1, explain-1, degrees, lead-2]
+    quotes:
+      - { from: ccc-1536, cite: CCC 1536, text: "Holy Orders is the sacrament through which the mission entrusted by Christ to his apostles continues to be exercised in the Church until the end of time" }
+      - { from: ccc-1536, cite: CCC 1536, text: "It includes three degrees: episcopate, presbyterate, and diaconate" }
+      - { from: ccc-1537, cite: CCC 1537, text: "The word order in Roman antiquity designated an established civil body, especially a governing body" }
+      - { from: ccc-1537, cite: CCC 1538, text: "integrates a man into the order of bishops, presbyters, or deacons, and goes beyond a simple election, designation, delegation, or institution by the community, for it confers a gift of the Holy Spirit" }
+      - { from: ccc-1537, cite: CCC 1538, text: "which can come only from Christ himself through his Church" }
+  - says: Only Christ is the true priest; in the ordained minister Christ himself is present, and the priest acts in the person of Christ; the minister's unworthiness does not prevent Christ from acting; this priesthood is a service.
+    in: [lead-2, quote-2, explain-2, unworthy, lead-3]
+    quotes:
+      - { from: ccc-1539, cite: CCC 1545, text: "Only Christ is the true priest, the others being only his ministers" }
+      - { from: ccc-1539, cite: CCC 1548, text: "it is Christ himself who is present to his Church" }
+      - { from: ccc-1539, cite: CCC 1548, text: "the priest of the new law acts in the person of Christ" }
+      - { from: ccc-1581, cite: CCC 1584, text: "the unworthiness of the latter does not prevent Christ from acting" }
+      - { from: ccc-1539, cite: CCC 1551, text: "is in the strict sense of the term a service" }
+  - says: The three degrees from the beginning; bishops are successors of the apostles with the fullness of the sacrament; priests are their co-workers, consecrated to preach, shepherd and celebrate worship; deacons are ordained unto the ministry, and their tasks.
+    in: [quote-3, explain-3, fullness, lead-4]
+    quotes:
+      - { from: ccc-1590, cite: CCC 1593, text: "Since the beginning, the ordained ministry has been conferred and exercised in three degrees: that of bishops, that of presbyters, and that of deacons" }
+      - { from: ccc-1575, cite: CCC 1576, text: "the bishops as the successors of the apostles" }
+      - { from: ccc-1554, cite: CCC 1557, text: "the fullness of the sacrament of Holy Orders is conferred by episcopal consecration" }
+      - { from: ccc-1554, cite: CCC 1562, text: "co-workers of the episcapal order" }
+      - { from: ccc-1554, cite: CCC 1564, text: "they are consecrated in order to preach the Gospel and shepherd the faithful as well as to celebrate divine worship" }
+      - { from: ccc-1554, cite: CCC 1569, text: "not unto the priesthood, but unto the ministry" }
+      - { from: ccc-1554, cite: CCC 1570, text: "to assist the bishop and priests in the celebration of the divine mysteries, above all the Eucharist, in the distribution of Holy Communion, in assisting at and blessing marriages, in the proclamation of the Gospel and preaching, in presiding over funerals, and in dedicating themselves to the various ministries of charity" }
+  - says: Bishops confer the sacrament in the three degrees, by the laying on of hands and a prayer of consecration; in the East the people acclaim Axios; Latin priests are normally celibate; in the East married men can be ordained deacons and priests, bishops are celibates; no one ordained can marry afterwards.
+    in: [lead-4, quote-4, lead-east, quote-east, explain-east, married, lead-5]
+    quotes:
+      - { from: ccc-1590, cite: CCC 1600, text: "It is bishops who confer the sacrament of Holy Orders in the three degrees" }
+      - { from: ccc-1590, cite: CCC 1597, text: "The sacrament of Holy Orders is conferred by the laying on of hands followed by a solemn prayer of consecration asking God to grant the ordinand the graces of the Holy Spirit required for his ministry" }
+      - { from: cop, cite: Christ – Our Pascha 494, text: "By the repeated acclamation Axios! (in Greek, meaning worthy), the community affirms that through divine grace the one ordained has become worthy of the presbyteral ministry" }
+      - { from: cop, cite: Christ – Our Pascha 494, text: "This is accomplished by the bishop’s laying on of hands" }
+      - { from: ccc-1577, cite: CCC 1579, text: "are normally chosen from among men of faith who live a celibate life and who intend to remain celibate \"for the sake of the kingdom of heaven.\"" }
+      - { from: ccc-1577, cite: CCC 1580, text: "while bishops are chosen solely from among celibates, married men can be ordained as deacons and priests" }
+      - { from: ccc-1577, cite: CCC 1580, text: "In the East as in the West a man who has already received the sacrament of Holy Orders can no longer marry" }
+  - says: No one has a right to Holy Orders; a man submits his desire to the Church; only a baptized man is ordained, because the Lord chose men and the Church is bound by his choice; ordination confers an indelible character and is not repeated or temporary; an ordained man cannot become a layman again in the strict sense.
+    in: [quote-5, explain-5, forever, lead-6]
+    quotes:
+      - { from: ccc-1577, cite: CCC 1578, text: "No one has a right to receive the sacrament of Holy Orders. Indeed, no one claims this office for himself; he is called to it by God" }
+      - { from: ccc-1577, cite: CCC 1578, text: "must humbly submit his desire to the authority of the Church" }
+      - { from: ccc-1577, cite: CCC 1577, text: "Only a baptized man (vir) validly receives sacred ordination" }
+      - { from: ccc-1577, cite: CCC 1577, text: "The Lord Jesus chose men (viri) to form the college of the twelve apostles, and the apostles did the same" }
+      - { from: ccc-1577, cite: CCC 1577, text: "The Church recognizes herself to be bound by this choice made by the Lord himself" }
+      - { from: ccc-1581, cite: CCC 1582, text: "confers an indelible spiritual character and cannot be repeated or conferred temporarily" }
+      - { from: ccc-1581, cite: CCC 1583, text: "be discharged from the obligations and functions linked to ordination" }
+      - { from: ccc-1581, cite: CCC 1583, text: "but he cannot become a layman again in the strict sense" }
+  - says: The Curé of Ars on the priest; the ministerial priesthood is for the service of the faithful.
+    in: [lead-6, quote-6, goodbye]
+    quotes:
+      - { from: ccc-1581, cite: CCC 1589, text: "The priest continues the work of redemption on earth" }
+      - { from: ccc-1581, cite: CCC 1589, text: "Priesthood is the love of the heart of Jesus" }
+      - { from: ccc-1581, cite: CCC 1589, text: "holy Cure of Ars" }
+      - { from: ccc-1590, cite: CCC 1592, text: "it confers a sacred power for the service of the faithful" }

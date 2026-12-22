@@ -1,0 +1,235 @@
+# The sixth grown-up lesson (Dec 22, 2026), for catholiccourses.org: the Anointing of the Sick. His words that day:
+# "Let's work on videos now and try to get the site all filled in."
+# **Status: the script only (words, quotations, five questions), waiting for his read.** Not staged, no voice yet.
+# Plan for the staging once he passes the script (reuse first): a bedroom from the kits (search
+# docs/characters-and-props.md for the sick room of the kids lessons and `old-man-lying`), the tall priest in his
+# stole, the family at the bedside (the tall woman, the host); an Eastern church for the several priests. New things
+# it would need: a sick person in the tall style, lying in bed, and the vessel of the oil of the sick (both go on
+# his Drawings checklist).
+# No intro or outro (his to write if he wants them).
+title: Anointing of the Sick
+slug: anointing-of-the-sick
+status: draft
+course: grown-ups-3d
+number: 6
+excerpt: >-
+  What the Anointing of the Sick is, why it is not only for the dying, how it is given in West and East, what it
+  gives, and which sacrament is truly the last. For teens and adults.
+kits: [latin, east, places, gallery, missal]
+kicker: The Seven Sacraments
+cards: missal                  # the grown-up card look (three/README.md)
+quotes: motion                   # each quotation takes the whole picture (his picks, Dec 22, 2026)
+voice:                         # the series' host voice: his calm storyteller man, made on his Mac (Qwen)
+  speaker: "qwen:storyteller"
+  speed: 0.9
+# no music in the grown-up lessons (his note, Dec 22, 2026: "a bit distracting")
+
+sections:
+  - id: title
+    hold: 4
+
+  # 1. Saint James
+  - id: lead-1
+    say: >-
+      Many Catholics still call it the last rites, and think the priest is called only when all hope is gone. Begin
+      instead with what the apostle James wrote to the first Christians.
+
+  - id: quote-1
+    say: Is any among you sick? Let him call for the presbyters of the Church, and let them pray over him, anointing him with oil in the name of the Lord; and the prayer of faith will save the sick man, and the Lord will raise him up; and if he has committed sins, he will be forgiven.
+    quote: { cite: Catechism 1526, highlight: anointing him with oil in the name of the Lord }
+
+  - id: explain-1
+    say: >-
+      The presbyters are the priests. Christ healed the sick, and he made his disciples share in that work: they
+      anointed with oil many that were sick and healed them. The Church has recognized in this rite one of the seven
+      sacraments, the one especially intended to strengthen those who are being tried by illness.
+
+  - id: james
+    say: Which apostle wrote that the sick should call for the priests of the Church? Peter, James, or John?
+    ask:
+      choose:
+        - { text: Peter, say: Peter }
+        - { text: James, say: James }
+        - { text: John, say: or John }
+      answer: 2
+      recap: { say: "Which apostle wrote that the sick should call for the priests of the Church? Peter, James, or John?", q: "Which apostle wrote that the sick should call for the priests?" }
+
+  # 2. Not only for the dying
+  - id: lead-2
+    say: >-
+      James. Over the centuries the anointing came to be given more and more only to those at the point of death.
+      It even received the name Extreme Unction. But the Catechism says
+
+  - id: quote-2
+    say: 'The Anointing of the Sick "is not a sacrament for those only who are at the point of death. Hence, as soon as anyone of the faithful begins to be in danger of death from sickness or old age, the fitting time for him to receive this sacrament has certainly already arrived."'
+    quote: { cite: Catechism 1514, highlight: has certainly already arrived }
+
+  - id: explain-2
+    say: >-
+      So do not wait for the last hour. It is fitting to receive this anointing just before a serious operation. The
+      elderly may receive it when their frailty becomes more pronounced. And it can be received again: in another
+      grave illness, or if the same illness becomes more serious.
+
+  - id: dying
+    say: True or false? The Anointing of the Sick is only for those who are about to die.
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+      recap: { say: "True or false? The Anointing of the Sick is only for those who are about to die.", q: "True or false? The Anointing of the Sick is only for those who are about to die." }
+
+  # 3. How it is given
+  - id: lead-3
+    say: >-
+      False. How is it given? At home, in a hospital or in church. In the Roman rite the priest lays his hands on
+      the sick person in silence, prays, and anoints the forehead and the hands with blessed oil. He says
+
+  - id: quote-3
+    say: Through this holy anointing may the Lord in his love and mercy help you with the grace of the Holy Spirit. May the Lord who frees you from sin save you and raise you up.
+    quote: { cite: Catechism 1513, highlight: save you and raise you up }
+
+  - id: lead-east
+    say: The Eastern Churches anoint more parts of the body, and they ask for more priests. The Ukrainian Catholic catechism says
+
+  - id: quote-east
+    say: If possible, the Mystery is to be celebrated by several priests (the liturgical prescriptions call for seven). This is intended to manifest the prayer of the whole Church.
+    quote: { cite: Christ – Our Pascha 468, highlight: the prayer of the whole Church }
+
+  - id: explain-east
+    say: >-
+      In East and West alike, one thing is the same. A layman can baptize in an emergency. But only priests,
+      that is, bishops and presbyters, are ministers of the Anointing of the Sick.
+
+  - id: priest
+    say: Who can give the Anointing of the Sick? Any Christian, a deacon, or only a priest?
+    ask:
+      choose:
+        - { text: Any Christian, say: Any Christian }
+        - { text: A deacon, say: a deacon }
+        - { text: Only a priest, say: or only a priest }
+      answer: 3
+      recap: { say: "Who can give the Anointing of the Sick? Any Christian, a deacon, or only a priest?", q: "Who can give the Anointing of the Sick?" }
+
+  # 4. What it gives
+  - id: lead-4
+    say: Only a priest. And what does the anointing give? Not always a cure. The Catechism names its first gift.
+
+  - id: quote-4
+    say: The first grace of this sacrament is one of strengthening, peace and courage to overcome the difficulties that go with the condition of serious illness or the frailty of old age.
+    quote: { cite: Catechism 1520, highlight: "strengthening, peace and courage" }
+
+  - id: explain-4
+    say: >-
+      It is meant to lead the sick person to healing of the soul, and of the body too, if such is God's will. It
+      brings the forgiveness of sins, if the sick person was not able to obtain it through the sacrament of Penance.
+      And it gives suffering a new meaning. The sick person is united more closely to the Passion of Christ, and
+      his suffering becomes a participation in the saving work of Jesus.
+
+  - id: forgiven
+    say: True or false? This sacrament can forgive the sins of a sick person who was not able to confess.
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+      recap: { say: "True or false? This sacrament can forgive the sins of a sick person who was not able to confess.", q: "True or false? This sacrament can forgive the sins of a sick person who was not able to confess." }
+
+  # 5. The last sacrament
+  - id: lead-5
+    say: True. And when death truly is near? Then the Church has three sacraments to give, and the Catechism names them together.
+
+  - id: quote-5
+    say: Penance, the Anointing of the Sick and the Eucharist as viaticum constitute at the end of Christian life "the sacraments that prepare for our heavenly homeland."
+    quote: { cite: Catechism 1525, highlight: our heavenly homeland }
+
+  - id: explain-5
+    say: >-
+      Viaticum is Holy Communion given to those who are about to leave this life, for their passing over to the
+      Father. So the last sacrament is not the anointing. The Catechism says the Eucharist should always be the
+      last sacrament of the earthly journey.
+
+  - id: last
+    say: Which should be the last sacrament of a Christian's life? Confession, the Anointing of the Sick, or the Eucharist?
+    ask:
+      choose:
+        - { text: Confession, say: Confession }
+        - { text: The Anointing of the Sick, say: the Anointing of the Sick }
+        - { text: The Eucharist, say: or the Eucharist }
+      answer: 3
+      recap: { say: "Which should be the last sacrament of a Christian's life? Confession, the Anointing of the Sick, or the Eucharist?", q: "Which should be the last sacrament of a Christian's life?" }
+
+  # The end
+  - id: lead-6
+    say: The Eucharist. One sentence of the Catechism joins the end of a Christian life to its beginning.
+
+  - id: quote-6
+    say: The Anointing of the Sick completes our conformity to the death and Resurrection of Christ, just as Baptism began it.
+    quote: { cite: Catechism 1523, highlight: just as Baptism began it }
+
+  - id: remember
+    say: Before you go, five questions.
+    recap: all
+
+  - id: goodbye
+    say: >-
+      So if someone you love is seriously ill, or is going into a serious operation, do not wait. Encourage him to
+      call for a priest.
+
+sources:
+  - { id: ccc-1499, label: "Catechism of the Catholic Church 1499", url: "https://www.vatican.va/archive/ENG0015/__P4J.HTM" }
+  - { id: ccc-1500, label: "Catechism of the Catholic Church 1500–1513", url: "https://www.vatican.va/archive/ENG0015/__P4K.HTM" }
+  - { id: ccc-1514, label: "Catechism of the Catholic Church 1514–1516", url: "https://www.vatican.va/archive/ENG0015/__P4L.HTM" }
+  - { id: ccc-1517, label: "Catechism of the Catholic Church 1517–1519", url: "https://www.vatican.va/archive/ENG0015/__P4M.HTM" }
+  - { id: ccc-1520, label: "Catechism of the Catholic Church 1520–1523", url: "https://www.vatican.va/archive/ENG0015/__P4N.HTM" }
+  - { id: ccc-1524, label: "Catechism of the Catholic Church 1524–1525", url: "https://www.vatican.va/archive/ENG0015/__P4O.HTM" }
+  - { id: ccc-1526, label: "Catechism of the Catholic Church 1526–1532", url: "https://www.vatican.va/archive/ENG0015/__P4P.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Saint James on calling the presbyters to anoint the sick; the disciples anointed the sick with oil; Tradition recognized in this rite one of the seven sacraments, intended to strengthen those tried by illness.
+    in: [lead-1, quote-1, explain-1, james, lead-2]
+    quotes:
+      - { from: ccc-1526, cite: CCC 1526, text: "Is any among you sick? Let him call for the presbyters of the Church, and let them pray over him, anointing him with oil in the name of the Lord; and the prayer of faith will save the sick man, and the Lord will raise him up; and if he has committed sins, he will be forgiven" }
+      - { from: ccc-1500, cite: CCC 1506, text: "anointed with oil many that were sick and healed them" }
+      - { from: ccc-1500, cite: CCC 1506, text: "He makes them share in his ministry of compassion and healing" }
+      - { from: ccc-1500, cite: CCC 1510, text: "Tradition has recognized in this rite one of the seven sacraments" }
+      - { from: ccc-1500, cite: CCC 1511, text: "there is one especially intended to strengthen those who are being tried by illness, the Anointing of the Sick" }
+  - says: The anointing came to be given only at the point of death and was named Extreme Unction; it is not only for the dying; it is fitting before a serious operation and for the frail elderly, and may be received again.
+    in: [lead-2, quote-2, explain-2, dying, lead-3]
+    quotes:
+      - { from: ccc-1500, cite: CCC 1512, text: "Over the centuries the Anointing of the Sick was conferred more and more exclusively on those at the point of death. Because of this it received the name \"Extreme Unction.\"" }
+      - { from: ccc-1514, cite: CCC 1514, text: "The Anointing of the Sick \"is not a sacrament for those only who are at the point of death. Hence, as soon as anyone of the faithful begins to be in danger of death from sickness or old age, the fitting time for him to receive this sacrament has certainly already arrived.\"" }
+      - { from: ccc-1514, cite: CCC 1515, text: "It is fitting to receive the Anointing of the Sick just prior to a serious operation" }
+      - { from: ccc-1514, cite: CCC 1515, text: "same holds for the elderly whose frailty becomes more pronounced" }
+      - { from: ccc-1514, cite: CCC 1515, text: "he can in the case of another grave illness receive this sacrament again. If during the same illness the person's condition becomes more serious, the sacrament may be repeated" }
+  - says: Where and how it is celebrated in the Roman rite (laying on of hands in silence, prayer, anointing of forehead and hands with blessed oil, the words); the Eastern rite with several priests; only priests are its ministers.
+    in: [lead-3, quote-3, lead-east, quote-east, explain-east, priest, lead-4]
+    quotes:
+      - { from: ccc-1517, cite: CCC 1517, text: "whether it takes place in the family home, a hospital or church" }
+      - { from: ccc-1517, cite: CCC 1519, text: "in silence - lay hands on the sick; they pray over them in the faith of the Church" }
+      - { from: ccc-1500, cite: CCC 1513, text: "by anointing them on the forehead and hands with duly blessed oil" }
+      - { from: ccc-1500, cite: CCC 1513, text: "Through this holy anointing may the Lord in his love and mercy help you with the grace of the Holy Spirit. May the Lord who frees you from sin save you and raise you up." }
+      - { from: ccc-1526, cite: CCC 1531, text: "or of other parts of the body (in the Eastern rite)" }
+      - { from: cop, cite: Christ – Our Pascha 468, text: "If possible, the Mystery is to be celebrated by several priests (the liturgical prescriptions call for seven). This is intended to manifest the prayer of the whole Church" }
+      - { from: ccc-1514, cite: CCC 1516, text: "Only priests (bishops and presbyters) are ministers of the Anointing of the Sick" }
+  - says: Its first grace is strengthening, peace and courage; healing of soul, and of body if God wills; forgiveness of sins if the person could not obtain it through Penance; union with Christ's Passion, so that suffering becomes a participation in the saving work of Jesus.
+    in: [quote-4, explain-4, forgiven, lead-5]
+    quotes:
+      - { from: ccc-1520, cite: CCC 1520, text: "first grace of this sacrament is one of strengthening, peace and courage to overcome the difficulties that go with the condition of serious illness or the frailty of old age" }
+      - { from: ccc-1520, cite: CCC 1520, text: "is meant to lead the sick person to healing of the soul, but also of the body if such is God's will" }
+      - { from: ccc-1526, cite: CCC 1532, text: "the forgiveness of sins, if the sick person was not able to obtain it through the sacrament of Penance" }
+      - { from: ccc-1520, cite: CCC 1521, text: "the sick person receives the strength and the gift of uniting himself more closely to Christ's Passion" }
+      - { from: ccc-1520, cite: CCC 1521, text: "it becomes a participation in the saving work of Jesus" }
+      - { from: cop, cite: Christ – Our Pascha 467, text: "if the one anointed repents but for some reason does not have an opportunity to approach the Mystery of Confession, they receive forgiveness of sins" }
+  - says: At the end of life Penance, the Anointing and the Eucharist as viaticum belong together; viaticum is Communion for those about to leave this life; the Eucharist should always be the last sacrament.
+    in: [lead-5, quote-5, explain-5, last, lead-6]
+    quotes:
+      - { from: ccc-1524, cite: CCC 1525, text: "Penance, the Anointing of the Sick and the Eucharist as viaticum constitute at the end of Christian life \"the sacraments that prepare for our heavenly homeland\"" }
+      - { from: ccc-1524, cite: CCC 1524, text: "the Church offers those who are about to leave this life the Eucharist as viaticum" }
+      - { from: ccc-1524, cite: CCC 1524, text: "received at this moment of \"passing over\" to the Father" }
+      - { from: ccc-1517, cite: CCC 1517, text: "the Eucharist should always be the last sacrament of the earthly journey" }
+  - says: The Anointing completes what Baptism began; the faithful should encourage the sick to call for a priest.
+    in: [quote-6, goodbye]
+    quotes:
+      - { from: ccc-1520, cite: CCC 1523, text: "The Anointing of the Sick completes our conformity to the death and Resurrection of Christ, just as Baptism began it" }
+      - { from: ccc-1514, cite: CCC 1516, text: "faithful should encourage the sick to call for a priest to receive this sacrament" }

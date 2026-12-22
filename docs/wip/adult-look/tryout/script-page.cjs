@@ -1,4 +1,4 @@
-// node docs/wip/adult-look/tryout/script-page.cjs [confession|marriage|baptism|confirmation]: a grown-up lesson's words as a page he can read
+// node docs/wip/adult-look/tryout/script-page.cjs [confession|marriage|baptism|confirmation|eucharist|anointing|orders]: a grown-up lesson's words as a page he can read
 // on his phone (docs/wip/adult-look/<name>-script.md): each line, each quotation with its link, each question with its
 // answer. No name: every lesson. Run it again after a lesson's words change. (Needs the workshop's packages:
 // cd workshop && npm install.)
@@ -81,6 +81,65 @@ Pentecost. It would need two new things: a bishop in the tall style and the vess
       "explain-east": "Back in the Latin church: the bishop.",
       "lead-5": "The host, as a sponsor, stands behind a grown man in the line.",
       "lead-6": "The newly confirmed walk back down the aisle.",
+      remember: "The five questions again, one by one.",
+      goodbye: "The list of what we learned.",
+    },
+  },
+  eucharist: {
+    id: "grown-ups-3d/05-the-eucharist", title: "The Eucharist", length: "about 7 minutes",
+    status: `**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+What is on screen (in italics) is the plan, from what exists already: his Latin church, the priest vested for Mass,
+an Eastern church with its vested priest, a painting of the Last Supper.`,
+    seen: {
+      title: "A dark church. Candles burn on the altar.",
+      "lead-1": "Mass: the priest at the altar, the people in the pews.",
+      "explain-1": "Cut to a gallery: a painting of the Last Supper, then in to Christ and the bread.",
+      "lead-2": "Back at the altar: the priest raises the host.",
+      "explain-2": "The people kneel.",
+      "lead-east": "Cut to an Eastern Catholic church: the priest before the altar with the chalice.",
+      "lead-3": "Back in the Latin church: the crucifix over the altar, then the altar beneath it.",
+      "lead-4": "The people come up the aisle for Communion. One stays in his pew.",
+      "lead-5": "A woman receives Communion and goes back to her place to pray.",
+      "lead-6": "The altar candles and the tabernacle lamp.",
+      remember: "The five questions again, one by one.",
+      goodbye: "The list of what we learned.",
+    },
+  },
+  anointing: {
+    id: "grown-ups-3d/06-anointing-of-the-sick", title: "Anointing of the Sick", length: "about 7 minutes",
+    status: `**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+What is on screen (in italics) is the plan: a bedroom, the priest in his stole, the family at the bedside. It would
+need two new things: a sick person in the tall style, lying in bed, and the vessel of the oil of the sick.`,
+    seen: {
+      title: "A bedroom at night. A lamp burns by the bed.",
+      "lead-1": "A man lies ill in bed. His wife opens the door to the priest.",
+      "explain-1": "The priest comes to the bedside. The family stand around.",
+      "lead-2": "Close on the sick man: awake, and listening.",
+      "lead-3": "The priest lays his hands on the man's head in silence, then anoints his forehead and his hands.",
+      "lead-east": "Cut to an Eastern Catholic church: several priests around a sick woman.",
+      "lead-4": "Back in the bedroom: the man's face is at peace. His wife holds his hand.",
+      "lead-5": "The priest opens the small gold case he carries: Holy Communion for the sick.",
+      "lead-6": "Cut to a font in a dark church, the Easter candle beside it.",
+      remember: "The five questions again, one by one.",
+      goodbye: "The list of what we learned.",
+    },
+  },
+  orders: {
+    id: "grown-ups-3d/07-holy-orders", title: "Holy Orders", length: "about 7 minutes",
+    status: `**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+What is on screen (in italics) is the plan: his Latin church, an Eastern church, a painting of the apostles. It
+would need new things: a bishop in the tall style (Confirmation needs him too) and a deacon's vestments.`,
+    seen: {
+      title: "A dark cathedral. The bishop's chair stands before the altar.",
+      "lead-1": "Cut to a gallery: a painting of Christ and the twelve apostles.",
+      "explain-1": "Back in the cathedral: a man in a white alb comes up the aisle.",
+      "lead-2": "A priest at the altar, the crucifix above him.",
+      "lead-3": "The bishop, a priest and a deacon stand side by side.",
+      "lead-4": "The man kneels. The bishop lays both hands on his head, in silence.",
+      "lead-east": "Cut to an Eastern Catholic church: a bishop ordains a deacon at the altar; the people call out.",
+      "explain-east": "The Eastern priest with his wife and child at the church door.",
+      "lead-5": "Back in the cathedral: the newly ordained priest is vested.",
+      "lead-6": "He gives his first blessing.",
       remember: "The five questions again, one by one.",
       goodbye: "The list of what we learned.",
     },
