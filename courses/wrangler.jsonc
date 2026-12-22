@@ -9,6 +9,8 @@
   // the old site's pictures, sound and video (/content/…), copied here Dec 22, 2026 (old-site/move-files.mjs):
   // the site needs nothing from the old server any more.
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "courses-media" }],
+  // the Studio's key is checked by the owner's Angelio Worker, so he has one key; an ADMIN_KEY secret here, if ever set, is used instead
+  "services": [{ "binding": "ANGELIO", "service": "angelio" }],
   // html_handling none: a file is served at its own address (Cloudflare would otherwise send /lesson3d.html on to
   // /lesson3d, past the player's content policy); the pages themselves come from the Worker, not from files.
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" }

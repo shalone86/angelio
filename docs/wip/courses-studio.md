@@ -1,7 +1,12 @@
 # The courses site's Studio page (catholiccourses.org/studio/)
 
-**Status (Dec 22, 2026):** his pick: "A Studio page". Planned here; being coded (a Sonnet subagent, reviewed after).
-**Next step:** review, tests, the test address, his try.
+**Status (Dec 22, 2026):** made (his pick: "A Studio page"), on the test address:
+https://courses-site.ariyandhamma.workers.dev/studio/ . Coded by a Sonnet subagent from this plan, reviewed and
+corrected here; 37 tests. Tried in a browser against stand-in storage only: **nobody has signed in on the real
+site yet** (only he has the key).
+**Next step:** his try with his key. Then: a nightly copy of his saves into the repo, and what he finds.
+
+![The Studio on a phone: the courses, a course, a lesson, a quiz question](courses-site/studio.jpg)
 
 His rule: the Studio comes first; he edits everything without code or AI.
 
@@ -17,8 +22,14 @@ His rule: the Studio comes first; he edits everything without code or AI.
 lessons, long reads, blog posts and plain pages (title, words as blocks, pictures, video, quiz, hide, new lesson).
 A save is live within about a minute.
 
-**Doesn't (v1):** the new 3D lessons (they are made in the Lesson Studio and brought by `node courses/lessons.mjs`);
-a nightly copy into the repo (older versions stay in the Studio's storage); delete for good (hide instead).
+**Doesn't (v1):** the new 3D lessons (they are made in the Lesson Studio and brought by `node courses/lessons.mjs`;
+only their course's title and picture are edited here); a nightly copy into the repo (older versions stay in the
+Studio's storage); delete for good (hide instead); taking a lesson out of its old course when its course is changed
+(open the old course and remove it there). Not tried: Safari or a real phone, video and sound uploads, the real key.
+
+**Once he has saved something, the Studio's copy is the master:** changing `courses/public/data/` in the repo no
+longer changes that document on the site (the same rule as the Angelio Studio). A 3D course the lesson script adds
+later still shows (the site adds any it finds in the bundled `site.json`). The raw `/data/…` files are not served.
 
 ## Shapes (what the pages read)
 
@@ -32,3 +43,5 @@ a nightly copy into the repo (older versions stay in the Studio's storage); dele
   bookmark{url,title,about?,by?} product{title,html?|blocks?,image?,url?,button?}`.
 - inline markup allowed in `html`, list items and captions: `a[href] strong b em i u s br sup sub code`, nothing else.
 - quiz questions: `choice{question,options[],answer: index,why}`, `truefalse{question,answer: bool,why}`, `blank{question,accept[],why}`.
+
+**Differs from the plan:** the six group entries (`_courses` and the like) are listed under "Groups" in the Courses tab (title, words, picture), not as courses.

@@ -7,7 +7,8 @@ quizzes, the plain pages) at its old addresses in the new look. It is on a **tes
 https://courses-site.ariyandhamma.workers.dev. catholiccourses.org itself is untouched, still Ghost.
 His look at the old lessons: **"Good, go on."** The old files are copied into the site's own storage (his go-ahead),
 and The Seven Sacraments has its own thumbnail (his wish).
-**Next step:** a Studio page (his pick: "A Studio page"), then the domain switch (his go-ahead).
+The Studio page is made (`/studio/`, `docs/wip/courses-studio.md`).
+**Next step:** his try of the Studio with his key, then the domain switch (his go-ahead).
 
 ## His choices (Dec 22, 2026)
 
@@ -131,7 +132,7 @@ Like Angelio's hub: **plain pages on a Cloudflare Worker, no Ghost.**
    (right size), a video played and scrubbed. Ghost keeps its copies. Not moved: the ten sound files and two
    pictures on sdcason.com (links for now).
 3c. ~~**Course thumbnails.**~~ Done Dec 22 for The Seven Sacraments (`docs/wip/adult-look/README.md` section 12).
-4. **A Studio page** for the site's words and lessons (the Studio comes first: he edits without code).
+4. ~~**A Studio page.**~~ Made Dec 22 (v1): `docs/wip/courses-studio.md`. His try with his key is next.
 5. **Switch the domain** to the new site; Ghost stays up at another address until he is sure.
 6. **Then** the next grown-up lessons, the kids videos, About, Files and Donate.
 
