@@ -349,7 +349,7 @@
       for (let k = 0; k < 6; k++) box(0.08, 3.4, 0.08, GOLD, sx * (1.75 + 0.1) + sx * 0.0, 1.7, gz + 0.5 + k * 0.26, { ...glowGold, cast: false });   // the open door, seen edge on
       box(0.1, 0.1, 1.5, GOLD, sx * 1.85, 3.4, gz + 1.15, { ...glowGold, cast: false }); box(0.1, 0.1, 1.5, GOLD, sx * 1.85, 0.3, gz + 1.15, { ...glowGold, cast: false }); box(0.1, 0.1, 1.5, GOLD, sx * 1.85, 1.85, gz + 1.15, { ...glowGold, cast: false });
       box(1.3, 1.0, 1.3, CL[0], sx * 3.9, 0.5, gz + 1.6, { cast: false }); box(1.7, 0.4, 1.7, CL[1], sx * 3.9, 0.2, gz + 1.6, { cast: false });
-      for (let k = 0; k < 6; k++) box(3.0, 3.0 - k * 0.2, 0.7, PEARL, sx * (4.1 + k * 2.6), (3.0 - k * 0.2) / 2, gz - 0.2 - k * 0.3, { cast: false });   // the wall running off both ways
+      for (let k = 0; k < 6; k++) box(3.0, 3.0 - k * 0.2, 0.7, "#8fb0e4", sx * (4.1 + k * 2.6), (3.0 - k * 0.2) / 2, gz - 0.2 - k * 0.3, { cast: false });   // the wall running off both ways, blue so the saints' halos show against it (Dec 22)
     }
     box(5.1, 0.6, 0.9, PEARL, 0, 4.74, gz); box(5.5, 0.2, 1.1, GOLD, 0, 5.14, gz, glowGold); box(1.6, 0.5, 0.9, PEARL, 0, 5.5, gz); cross(box, 0, 5.75, gz, 1.6, "#f0d050", false, { ...glowGold, cast: false });
     // the light beyond the gate (God is not drawn): a bright field, and rays fanning out
@@ -365,7 +365,7 @@
     return {
       marks: {
         center: { pos: [0, 0, -2.6], face: 0 }, arrive: { pos: [0, 0, 1.4], face: Math.PI },
-        ...Object.fromEntries([0, 1, 2, 3].flatMap((i) => [[`saint-l${i + 1}`, { pos: [i < 2 ? -2.7 : -3.9, i < 2 ? 0.3 : 0.6, i < 2 ? -0.4 - i * 1.5 : -1.15 - (i - 2) * 1.5], face: 0.7 }], [`saint-r${i + 1}`, { pos: [i < 2 ? 2.7 : 3.9, i < 2 ? 0.3 : 0.6, i < 2 ? -0.4 - i * 1.5 : -1.15 - (i - 2) * 1.5], face: -0.7 }]])),
+        ...Object.fromEntries([0, 1, 2, 3].flatMap((i) => [[`saint-l${i + 1}`, { pos: [i === 1 ? -2.25 : i < 1 ? -2.7 : -3.9, i < 2 ? 0.3 : 0.6, i < 2 ? -0.4 - i * 1.5 : -1.15 - (i - 2) * 1.5], face: i < 2 ? 0.2 : 0.7 }], [`saint-r${i + 1}`, { pos: [i === 1 ? 2.25 : i < 1 ? 2.7 : 3.9, i < 2 ? 0.3 : 0.6, i < 2 ? -0.4 - i * 1.5 : -1.15 - (i - 2) * 1.5], face: i < 2 ? -0.2 : -0.7 }]])),
         "angel-l": { pos: [-3.9, 1.0, gz + 1.6], face: 0.5 }, "angel-r": { pos: [3.9, 1.0, gz + 1.6], face: -0.5 },
       },
       solids: [[-2.1, gz, 0.9, 0.9, 4], [2.1, gz, 0.9, 0.9, 4]],

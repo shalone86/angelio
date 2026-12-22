@@ -217,3 +217,13 @@ test("the lesson animals in core.js match the games' (run node tools/lesson-anim
   const src = fs.readFileSync(path.join(THREE, "core.js"), "utf8");
   assert.equal(withBlock(src), src);
 });
+
+test("halo: add gives a saint a halo also when his figure has a little gold trim (Mary's veil), and only one", { skip: !hasYaml }, async () => {
+  const { playerLesson, figureCells } = await import("../scripts/three.mjs");
+  const gold = (f) => f.filter((v) => String(v[3]).toLowerCase() === "#ffd75e").length;
+  if (!figureCells("mary-idle", { eyes: "#2a1a10" })) return;   // his library isn't on this computer
+  const cells = (figure) => playerLesson({ title: "t", slug: "t", stage: { set: "void", cast: { m: { body: "woman", figure, halo: "add", look: { eyes: "#2a1a10" } } } }, sections: [] }, {}, { recording: () => null }).lesson.stage.cast.m.cells;
+  for (const f of cells("mary-idle")) assert.ok(gold(f) >= 30, "Mary has a halo");
+  const risen = figureCells("jesus-risen-idle", { eyes: "#2a1a10" });
+  cells("jesus-risen-idle").forEach((f, i) => assert.equal(gold(f), gold(risen[i]), "his own halo stays as it is"));
+});
