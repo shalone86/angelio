@@ -8,6 +8,10 @@ import {clean, threeLines} from './three-lines.mjs';
 import {key, lcs} from './voice.mjs';
 import {readVox, toScene} from './vox.mjs';
 import {withLook} from '../video/voxel-draw.js';
+import {FOOD_CATALOG, buildFood} from '../../hub/public/js/food-voxels.js';
+import {gardenVox} from '../../hub/public/games/diorama/garden-props.js';
+import {usherVox} from '../../hub/public/games/diorama/usher-props.js';
+import {belltowerVox} from '../../hub/public/games/diorama/belltower-props.js';
 
 const r3 = (x) => Math.round(x * 1000) / 1000;
 
@@ -20,12 +24,29 @@ const VOX_DIRS = [path.join(import.meta.dirname, '..', 'voxels'), path.join(impo
 const AS_MARKERS = { 'child-poses': { '#dddddd': '#ffcc99', '#111111': '#ffcccc' } };
 const shade = (hex, k) => '#' + [1, 3, 5].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(String(hex).slice(i, i + 2), 16) * k))).toString(16).padStart(2, '0')).join('');
 
+// The library's things that are drawn in code and have no file: the Convent Kitchen's dishes and food (dish-…, food-…),
+// and the diorama's garden, church and bell tower things (garden-…, usher-…, belltower-…).
+const CODE_MODELS = [['garden-', gardenVox], ['usher-', usherVox], ['belltower-', belltowerVox]];
+function codeModel(slug) {
+  const food = FOOD_CATALOG.find((f) => f.slug === slug), hit = CODE_MODELS.find(([p]) => slug.startsWith(p));
+  const m = food ? buildFood(food.id) : hit ? hit[1](slug.slice(hit[0].length)) : null;
+  if (!m) return null;
+  const nums = new Map(), out = [];
+  for (const [x, y, z, c] of m.voxels) { if (!nums.has(c)) nums.set(c, nums.size + 1); out.push(x, y, z, nums.get(c)); }
+  return { size: m.size, pal: Object.fromEntries([...nums].map(([c, i]) => [i, c])), glass: [], data: Buffer.from(out).toString('base64') };
+}
+// Library models a set places itself (it reads them from `opts.models`).
+const SUPPER = ['dish-andrew-fish', 'dish-francis-salad', 'dish-martha-dip', 'dish-peter-pie', 'dish-brigid-scones', 'dish-martha-butter'];
+const SET_MODELS = {
+  'cloister-class': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
+};
+
 /** A voxel model for the `model` prop, packed small: its size, the colors it uses, which are glass, and the voxels
  * (x, y, z, color number, as MagicaVoxel has them) in base64. */
 export function modelVox(slug, dirs = [path.join(import.meta.dirname, '..', '..', 'hub', 'public', 'studio', 'lesson3d'), ...VOX_DIRS]) {
   if (!/^[\w-]+$/.test(slug ?? '')) return null;
   const file = dirs.map((d) => path.join(d, `${slug}.vox`)).find((f) => fs.existsSync(f));
-  if (!file) return null;
+  if (!file) return codeModel(slug);
   const u8 = fs.readFileSync(file), raw = readVox(u8), f = raw.frames[0];
   const used = [...new Set(f.voxels.map((v) => v[3]))].sort((a, b) => a - b);
   // MATL chunks: the color numbers whose material is glass
@@ -215,6 +236,8 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
         f.push(...add.filter((v) => !has.has(v.slice(0, 3).join())));
       }
     }
+    // `paint: [[x, y, z, "#b3202a"], …]`: single voxels of him in another color (the hurt man's wounds), where he has them
+    for (const [x, y, z, color] of c.paint ?? []) for (const f of Array.isArray(c.cells?.[0]?.[0]) ? c.cells : [c.cells ?? []]) for (const v of f) if (v[0] === x && v[1] === y && v[2] === z) v[3] = color;
     // variety in a family (his note, Dec 19), the same in every pose: `streaks: 3` (any number: which voxels) shades some
     // of the hair a little lighter or darker, so it isn't one block of color; `bow: "#e8574a"` puts a bow in a girl's hair
     if (c.streaks || c.bow) for (const cl of [c.cells, ...Object.values(poseCells)]) for (const f of !cl ? [] : Array.isArray(cl[0]?.[0]) ? cl : [cl]) {
@@ -244,6 +267,11 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     if (!p?.model || !['model', 'open-church'].includes(p.kit)) continue;
     const m = (deps.model ?? modelVox)(p.model);
     if (m) p.vox = m; else notes.push(`I can't find the model "${p.model}".`);
+  }
+  // the library models a set places itself: the garden's shrine and roses; `food: kitchen`: the family's supper in the Convent Kitchen's dishes
+  for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
+    const want = sp ? SET_MODELS[sp.set] ?? (sp.food === 'kitchen' ? SUPPER : null) : null;
+    if (want) sp.models = Object.fromEntries(want.map((s) => [s, (deps.model ?? modelVox)(s)]).filter(([, m]) => m));
   }
   // the Latin church's statues by its doors: his Mary and Jesus (kits/latin.js; the looks his Advent lesson gives them)
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {

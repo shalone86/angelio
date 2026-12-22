@@ -151,3 +151,10 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - An angel's or person's hair is never exactly the eye color: the eye sparkles go missing (Dec 21).
 - Seated people sunk behind cushions read as "inside the floor": let them stand unless the scene is the meal itself (Dec 21).
 - To shorten a finished lesson: drop one repeated question (its review goes too, about 20 seconds), then trim lines; keep every scene, move its cues to words that stay, and make "N quick questions" match the count (Dec 21).
+- Everyone who walks has walking frames: check that `<figure>-walk.vox` exists (a priest slid along like a statue), and make one from his figure when it doesn't (`zechariah-walk`) (his note, Dec 22).
+- Someone hurt looks hurt: `eyes: sad` works on a lying figure too (a tear runs down), and `paint: [[x, y, z, "#color"], …]` on a cast entry colors a few voxels dark red. Never right beside an eye: it reads as a red eye (his notes, Dec 22).
+- A hand is always joined to a sleeve, on both frames of a pose: look at a pose from the front and the side, with long hair too (the girl pointing at the board, the monk thinking) (his notes, Dec 22).
+- Food is the Convent Kitchen's: `food: kitchen` on a `family` stage sets the table with his dishes, plates and cups, and `camera: feast` looks down over them (his note, Dec 22).
+- Gardens and buildings have small detail: cut stone, roof tiles, real flower beds, his library's pieces (`cloister` in kits/how-we-live.js; `SET_MODELS` in scripts/three.mjs hands library models to a set). `fineLayer` draws only outside faces, so small voxels stay light on a phone (his note, Dec 22).
+- A word can fade to a mumble at the end and still pass the clip check ("each other"): the same words always give the same take, so change the words (Dec 22).
+- An animal people ride is big enough for a grown-up to sit on: stand it next to an adult and seat one on it before showing him (`riding-donkey`) (his note, Dec 22).

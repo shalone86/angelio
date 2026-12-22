@@ -9,7 +9,7 @@ number: 1
 excerpt: >-
   Someone asked Jesus which commandment is the greatest. His answer: love God, and love your neighbor. With the Good Samaritan and the Golden Rule. For kids.
 watch_id: the-two-great-commandments
-kits: [believe, places-bible, places-world, christmas, how-we-live]
+kits: [believe, places-bible, places-world, christmas, town, how-we-live]
 kicker: How We Live · Lesson 1
 voice:
   speaker: "qwen:live"
@@ -55,12 +55,12 @@ stage:
     road:
       set: jericho-road
       cast:
-        hurt: { body: man-beard, figure: joseph-asleep, mark: hurt, recolor: { "#b8863b": "#5a7aa0", "#3f6b4a": "#3f5a80" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+        hurt: { body: man-beard, figure: joseph-asleep, mark: hurt, paint: [[-0.5, 1.5, -2.5, "#8c1822"], [-1.5, 0.5, 1.5, "#7a121c"], [-0.5, 0.5, 1.5, "#8c1822"], [1.5, 0.5, 0.5, "#7a121c"], [0.5, 0.5, 3.5, "#8c1822"]], recolor: { "#b8863b": "#5a7aa0", "#3f6b4a": "#3f5a80" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
         priest: { body: man-beard, figure: zechariah-idle, mark: in, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#c89060" } }
         levite: { body: man-beard, figure: joseph-idle, mark: in-2, hidden: true, recolor: { "#b8863b": "#f0ead8", "#3f6b4a": "#4a6a9a" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
         sam: { body: man-beard, figure: joseph-idle, mark: in-3, hidden: true, recolor: { "#b8863b": "#c0502e", "#3f6b4a": "#e0b050" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8703e" } }
       props:
-        donkey: { kit: donkey, mark: donkey, hidden: true }
+        donkey: { kit: riding-donkey, mark: donkey, hidden: true }
     yard:
       set: schoolyard
       cast:
@@ -166,7 +166,7 @@ sections:
       came, and he walked past, too. Then a Samaritan came. His people and the hurt man's people were not friends. But he
       stopped! He took care of him, and brought him to an inn on his own donkey.
     cues:
-      - { at: 0, go: road, camera: wide }
+      - { at: 0, go: road, camera: wide, hurt: { eyes: sad } }
       - { at: A priest came, priest: { walk: past, speed: 1.75 } }
       - { at: Another man, hide: priest, show: levite, levite: { walk: past-2, speed: 1.75 } }
       - { at: Then a Samaritan, hide: levite, show: [sam, donkey] }

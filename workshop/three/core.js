@@ -120,6 +120,19 @@
     const has = (i) => L[i]?.length;
     if (!has(0)) return { L, ids };
     const xs = L[0].map((c) => c[0]), mid = (Math.min(...xs) + Math.max(...xs)) / 2, floor = Math.min(...L[0].map((c) => c[1]));
+    // A reaching hand with only a lock of hair behind it hung in the air (his girl, his note Dec 22): the sleeve comes
+    // down from the shoulder under the hair, and the hand goes out from it.
+    if (has(7)) {
+      const A = map(L[0]), M = map(L[7]), hand = diff(L[0], L[7]).add.filter((c) => c[1] > floor).sort((a, b) => b[2] - a[2])[0];
+      if (hand) {
+        const [x, y, z] = hand, k = (a, b, c) => `${a},${b},${c}`, behind = M.get(k(x, y, z - 1)), was = A.get(k(x, y, z - 1)), up = A.get(k(x, y, z - 2));
+        if (behind && was && behind[3] === was[3] && up && !M.has(k(x, y, z - 2)) && !M.has(k(x, y - 1, z - 2)) && !M.has(k(x, y - 1, z - 1))) {
+          M.delete(k(x, y, z));
+          M.set(k(x, y, z - 2), up); M.set(k(x, y - 1, z - 2), [x, y - 1, z - 2, ...up.slice(3)]); M.set(k(x, y - 1, z - 1), [x, y - 1, z - 1, ...hand.slice(3)]);
+          L[7] = [...M.values()];
+        }
+      }
+    }
     if (has(11)) ids["hold-left"] = [L.push(apply(L[0], diff(L[0], L[11]), (c) => [2 * mid - c[0], ...c.slice(1)])) - 1];
     if (has(12)) ids.point = [12];
     else if (has(7)) {
@@ -1036,6 +1049,12 @@
     const flatMat = (c, n, basic) => new THREE[basic ? "MeshBasicMaterial" : "MeshLambertMaterial"]({ color: c, polygonOffset: true, polygonOffsetFactor: -2 * n, polygonOffsetUnits: -2 * n });
     function eyeParts(cells, split, mesh) {
       if (!eyeCol) return;
+      // his lying figures (joseph-asleep) look straight up: the eyes are on top, so the crying face goes there, turned
+      // to lie with him (his note, Dec 22). Only that: a sleeper keeps his plain eyes.
+      const has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`)), E0 = cells.filter((c) => String(c[3]).toLowerCase() === eyeCol), up = E0.filter((c) => !has.has(`${c[0]},${c[1] + 1},${c[2]}`));
+      const flat = !split && up.length === 2 && up.every((c) => has.has(`${c[0]},${c[1]},${c[2] + 1}`));
+      let face = null;
+      if (flat) { cells = cells.map(([x, y, z, ...q]) => [x, -z, y, ...q]); face = new THREE.Group(); face.rotation.x = -Math.PI / 2; mesh.add(face); }
       const topAll = Math.max(...cells.map((c) => c[1])), big = tall > 12 ? 2 : 1, low = (c) => String(c[3]).toLowerCase();
       const ec = cells.filter((c) => low(c) === eyeCol && c[1] > topAll - 7 * big);
       if (!ec.length || ec.length > 4 * big * big) return;
@@ -1045,7 +1064,7 @@
       const ymid = front.reduce((a, c) => a + c[1], 0) / front.length, xmid = front.reduce((a, c) => a + c[0], 0) / front.length;
       const near = cells.filter((c) => c[2] === zf && low(c) !== eyeCol && Math.abs(c[1] - ymid) < big).sort((a, b) => Math.abs(a[0] - xmid) - Math.abs(b[0] - xmid))[0];
       const lidCol = new THREE.Color(near ? near[3] : "#e0b080").multiplyScalar(0.86);
-      const host = split ? mesh.userData.headPivot : mesh, oy = split ? split.neck : 0, oz = split ? split.mid : 0;
+      const host = face || (split ? mesh.userData.headPivot : mesh), oy = split ? split.neck : 0, oz = split ? split.mid : 0;
       for (const g of groups) {
         const xs = g.map((c) => c[0]), ys = g.map((c) => c[1]), x0 = Math.min(...xs) - 0.5, y0 = Math.min(...ys) - 0.5, w = Math.max(...xs) + 0.5 - x0, h = Math.max(...ys) + 0.5 - y0, z = (zf + 0.5 - oz) * V;
         const shine = new THREE.Mesh(plane, flatMat("#d6d6d6", 2, true)); shine.scale.set(0.3 * w * V, 0.3 * h * V, 1); shine.position.set((x0 + 0.72 * w) * V, (y0 + 0.74 * h - oy) * V, z + 0.02 * V);
@@ -1060,7 +1079,8 @@
         const list = split ? split.head : cells, low3 = (c) => `${c[0]},${c[1]},${c[2]}`, keys = new Set(g.map(low3));
         const eye = { shine, sad, tear, mesh: split ? host.children[0] : mesh, idx: list.map((c, j) => (keys.has(low3(c)) ? j : -1)).filter((j) => j >= 0), dark, skin: near ? near[3] : dark, x0, y0: y0 - oy, w, h, mode: false };
         for (const o of [shine, lid, sad, tear]) if (o) { o.userData.ignoreBounds = true; host.add(o); }
-        lids.push(lid); eyeList.push(eye);
+        if (flat) shine.visible = false; else lids.push(lid);
+        eyeList.push(eye);
       }
     }
     /** The look of the eyes: "sad" (tilted, with a tear running down) or the everyday eye. t moves the tear. */
@@ -1172,7 +1192,7 @@
       let f = madeFrame(standCells, id, opts.eyes); const beard = (!f && BEARDED[id]) || null;
       if (beard) f = madeFrame(standCells, id, opts.eyes, null, beard);
       // his idle frame drops a beard onto the arms: then they go one row lower, as on the stand frame
-      let f1 = null; if (f && idleCells?.length) for (const use of [beard, MADE[id][3], BEARDED[id]]) if ((f1 = madeFrame(idleCells, id, opts.eyes, standCells, use))) break;
+      let f1 = null; if (f && idleCells?.length) for (const use of [beard || (id === "think" && grownUp(standCells, opts.eyes) ? MADE[id][3] : null), MADE[id][3], BEARDED[id]]) if ((f1 = madeFrame(idleCells, id, opts.eyes, standCells, use))) break;
       if (beard && !f1) f = null;                                       // something in front of him on the idle frame (a jar): he keeps standing and bobbing
       if (f && !f1) f1 = bobOf(f, opts.eyes, grownUp(standCells, opts.eyes));   // still nothing: made from the pose itself
       if (f) {
@@ -1285,7 +1305,7 @@
       }
       P.needsUpdate = N.needsUpdate = true;
     }
-    return { group, pose, head, setHead, life, made: Object.keys(made), blink: lids.length ? blink : null, eyes: lids.length ? eyes : null, hand: handSpot, standIn: false, label: name, censer, V };
+    return { group, pose, head, setHead, life, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, standIn: false, label: name, censer, V };
   }
 
   // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from

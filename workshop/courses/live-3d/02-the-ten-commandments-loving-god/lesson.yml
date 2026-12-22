@@ -9,7 +9,7 @@ number: 2
 excerpt: >-
   God gave Moses ten commandments on two tables of stone. The first three teach us to love God: put him first, honor his name, and keep Sunday holy. For kids.
 watch_id: the-ten-commandments-loving-god
-kits: [believe, places-bible, places-world, latin, the-cross, east, how-we-live]
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, how-we-live]
 kicker: How We Live · Lesson 2
 voice:
   speaker: "qwen:live"
@@ -81,6 +81,7 @@ stage:
         e7: { body: woman, figure: woman-idle, mark: row2-d, look: { hair: "#c89048", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a85a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
     dinner:
       set: family
+      food: kitchen
       table: 2.4
       cast:
         dad-h: { body: man-beard, figure: man-beard-idle, mark: dad-seat, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
@@ -115,7 +116,7 @@ sections:
 
   - id: explain-1
     say: >-
-      Count them! The first three commandments teach us to love God. The other seven teach us to love each other. Good rules
+      Count them! The first three commandments teach us to love God. The other seven teach us to love our neighbors. Good rules
       are a gift. They keep us safe and happy, because God loves us.
     cues:
       - { at: 0, camera: tables }
@@ -225,8 +226,9 @@ sections:
       and we visit people who are sick or lonely. It is God's own day, and he gives it to us!
     cues:
       - { at: Then we rest, go: dinner, camera: wide }
+      - { at: We eat, camera: feast }
       - { at: we play, k1: { head: right }, k3: { head: left } }
-      - { at: "It is God's", dad-h: { head: left }, mom-h: { head: right } }
+      - { at: "It is God's", camera: wide, dad-h: { head: left }, mom-h: { head: right } }
 
   - id: sunday
     say: "What do we do on Sunday? go to church and rest, work all day long, or forget about God?"
