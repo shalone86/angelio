@@ -45,7 +45,7 @@ stage:
       set: jordan-white-dove
       cast:
         jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        baptist: { body: man-beard, figure: john-baptist-idle, mark: john, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+        baptist: { body: man-beard, figure: john-baptist-idle, mark: john, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
     easter:
       set: cross-easter
       cast:
