@@ -2,6 +2,7 @@
 // life-of-jesus, risen, believe and how-we-live, whose places it wraps.
 //   SETS["john-ephesus"]   a stone house in Ephesus by the sea, where old Saint John writes his Gospel. Marks: scroll (PROPS john-scroll), writer (on the
 //                          stool: a `…-writing` figure), speaker, l1…l5 (friends listening). Shots: wide, desk, friends, ask.
+//   SETS["john-supper"]    the Last Supper (last-supper) with everyone sitting on top of the cushions: `pose: sit`. Marks and shots as there.
 //   SETS["john-race"]      the garden tomb (easter-garden) with marks for the run: far-1, far-2, john-tomb, peter-behind,
 //                          peter-tomb. Shots: race, tomb, ask.
 //   SETS["andrew-jordan"]  the bank of the Jordan. Marks: baptist, andrew, friend, pass-1, pass-2 (Jesus walking by), meet-1, meet-2, tell.
@@ -136,6 +137,13 @@
       solids: [[X, Z, 1.5, 0.62, 0.7], [-3.9, -1.85, 1.0, 0.5, 0.5]], solidNames: ["the desk", "the chest of scrolls"],
       shots: { ...base.shots, wide: { pos: [0.1, 2.25, 6.2], look: [0.0, 0.85, -0.7] }, desk: { pos: [0.85, 1.75, 1.75], look: [0.25, 0.92, -0.75] }, friends: { pos: [0.5, 1.9, 4.6], look: [0.45, 0.7, -0.3] }, ask: { pos: [0.2, 2.3, 6.2], look: [0.15, 0.0, -0.7] } },
     };
+  };
+
+  // ───────── the Last Supper, everyone seated on top of the cushions (his note, Dec 22: they were in the floor) ─────────
+  SETS["john-supper"] = function (THREE, scene, opts) {
+    const base = SETS["last-supper"](THREE, scene, opts), marks = { ...base.marks };
+    for (const k of ["jesus", ...Array.from({ length: 12 }, (_, i) => `a${i + 1}`)]) { const { pos: [x, , z], face } = marks[k]; marks[k] = { pos: [x, 0.1, z], face }; }
+    return { ...base, marks };
   };
 
   // ───────── the race to the tomb ─────────

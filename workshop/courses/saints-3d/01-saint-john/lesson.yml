@@ -39,15 +39,15 @@ stage:
     john: { body: man, figure: john-fisherman-idle, mark: fisher-4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
   away:
     supper:
-      set: last-supper
+      set: john-supper
       cast:
-        jesus-s: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        peter-s: { body: man, figure: peter-fisherman-idle, mark: a3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
-        andrew-s: { body: man, figure: andrew-fisherman-idle, mark: a2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
-        james-s: { body: man-beard, figure: james-fisherman-idle, mark: a5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
-        john-s: { body: man, figure: john-fisherman-idle, mark: a4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
-        philip-s: { body: man-beard, figure: joseph-idle, mark: a1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
-        bart-s: { body: man-beard, figure: joseph-idle, mark: a6, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        jesus-s: { body: man-beard, figure: jesus-idle, mark: jesus, pose: sit, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-s: { body: man, figure: peter-fisherman-idle, mark: a3, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew-s: { body: man, figure: andrew-fisherman-idle, mark: a2, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james-s: { body: man-beard, figure: james-fisherman-idle, mark: a5, pose: sit, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john-s: { body: man, figure: john-fisherman-idle, mark: a4, pose: sit, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        philip-s: { body: man-beard, figure: joseph-idle, mark: a1, pose: sit, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart-s: { body: man-beard, figure: joseph-idle, mark: a6, pose: sit, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
         matthew-s: { body: man-beard, figure: man-beard-idle, mark: a7, pose: sit, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
         thomas-s: { body: man, figure: man-idle, mark: a8, pose: sit-long, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
         james-2s: { body: man-beard, figure: man-beard-idle, mark: a9, pose: sit-cross, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
@@ -124,7 +124,7 @@ sections:
   # 2. He stays at the cross
   - id: lead-2
     say: >-
-      Sons of thunder! John became one of Jesus' closest friends. At the Last Supper, he sat right beside him. The next day, Jesus was on the cross. Many of his friends had run away. But John stayed, close to Jesus' mother, Mary. Jesus said to him,
+      Sons of thunder! John became one of Jesus' closest friends. At the Last Supper, he sat right beside him. The next day, Jesus was on the cross. Many of his friends had run away. But John stayed, close to Jesus' mother, the Virgin Mary. Jesus said to him,
     cues:
       - { at: 0, go: supper, camera: wide, peter-s: { head: right }, andrew-s: { head: right } }
       - { at: he sat right, john-s: { head: left }, jesus-s: { head: right } }
@@ -142,25 +142,25 @@ sections:
 
   - id: explain-1
     say: >-
-      So John took Mary into his home, and cared for her like his own mother. Jesus gives Mary to us, too. She is our mother, and she prays for us.
+      So John took the Virgin Mary into his home, and cared for her like his own mother. Jesus gives her to us, too. She is our mother, and she prays for us.
     cues:
       - { at: 0, john-x: { head: left, eyes: normal } }
 
   - id: mother-q
-    say: "Who did Jesus ask John to care for? Peter, Mary, or a little lamb?"
+    say: "Who did Jesus ask John to care for? Peter, the Virgin Mary, or a little lamb?"
     ask:
       choose:
         - { text: "Peter", say: "Peter" }
-        - { text: "Mary", say: "Mary" }
+        - { text: "The Virgin Mary", say: "the Virgin Mary" }
         - { text: "A little lamb", say: "a little lamb" }
       answer: 2
-      recap: { say: "Who did Jesus ask John to care for? Peter, Mary, or a little lamb?", q: "Who did Jesus ask John to care for?" }
+      recap: { say: "Who did Jesus ask John to care for? Peter, the Virgin Mary, or a little lamb?", q: "Who did Jesus ask John to care for?" }
     cues: []
 
   # 3. The race to the tomb
   - id: lead-3
     say: >-
-      Mary! On Sunday morning, John heard that Jesus' tomb was empty. So he and Peter ran to see! John ran faster. He got there first, but he waited for Peter. Then they went in. John saw, and he believed. Jesus is risen!
+      The Virgin Mary! On Sunday morning, John heard that Jesus' tomb was empty. So he and Peter ran to see! John ran faster. He got there first, but he waited for Peter. Then they went in. John looked inside, and he believed. Jesus is risen!
     cues:
       - { at: 0, go: race, camera: race, light: tomb.stone }
       - { at: So he, john-r: { walk: john-tomb }, peter-r: { walk: peter-behind } }
@@ -169,14 +169,14 @@ sections:
       - { at: Jesus is, john-r: { pose: hold-wide } }
 
   - id: race-q
-    say: "Who ran faster to the tomb? Peter, a soldier, or John?"
+    say: "Who got to the tomb first? Peter, a soldier, or John?"
     ask:
       choose:
         - { text: "Peter", say: "Peter" }
         - { text: "A soldier", say: "a soldier" }
         - { text: "John", say: "John" }
       answer: 3
-      recap: { say: "Who ran faster to the tomb? Peter, a soldier, or John?", q: "Who ran faster to the tomb?" }
+      recap: { say: "Who got to the tomb first? Peter, a soldier, or John?", q: "Who got to the tomb first?" }
     cues: []
 
   # 4. Old John in Ephesus
@@ -263,7 +263,7 @@ claims:
     quotes:
       - { from: mk3, cite: "Mark 3:17", text: "whom he named Boanerges, that is, sons of thunder" }
     note: "The call is Mark 1:19-20."
-  - says: At the cross, Jesus gave Mary to John, and he took her into his home.
+  - says: At the cross, Jesus gave the Virgin Mary to John, and he took her into his home.
     in: [lead-2, quote-1, explain-1, mother-q]
     quotes:
       - { from: jn19, cite: "John 19:27", text: "Behold, your mother." }
