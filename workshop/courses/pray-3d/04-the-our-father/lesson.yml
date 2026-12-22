@@ -138,14 +138,14 @@ sections:
       - { at: We also, sister: point }
 
   - id: who
-    say: "Who gave us the Our Father? a talking bird, Jesus, or a friendly mail carrier?"
+    say: "Who gave us the Our Father? a talking bird, a friendly mail carrier, or Jesus?"
     ask:
       choose:
         - { text: "A talking bird", say: "a talking bird" }
-        - { text: "Jesus", say: "Jesus" }
         - { text: "A friendly mail carrier", say: "a friendly mail carrier" }
-      answer: 2
-      recap: { say: "Who gave us the Our Father? a talking bird, Jesus, or a friendly mail carrier?", q: "Who gave us the Our Father?", cues: [{ at: 0, sister: think, kid: hands-back }, { at: Jesus, s1: hands-back }] }
+        - { text: "Jesus", say: "Jesus" }
+      answer: 3
+      recap: { say: "Who gave us the Our Father? a talking bird, a friendly mail carrier, or Jesus?", q: "Who gave us the Our Father?", cues: [{ at: 0, sister: think, kid: hands-back }, { at: Jesus, s1: hands-back }] }
     cues:
       - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
 
@@ -172,7 +172,7 @@ sections:
       - { at: 0, go: world, camera: wide }
       - { at: Hallowed be, camera: near, ease: 5 }
       - { at: Thy will, go: street, camera: give, holds: { soup: ben } }
-      - { at: He wants, man: { pose: hold-close }, holds: { soup: man } }
+      - { at: He wants, man: { pose: hold-wide }, holds: { soup: man } }
       - { at: us to, ben: hands-back }
 
   - id: hallowed

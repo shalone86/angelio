@@ -342,160 +342,6 @@
    ],
    "dur": 6.99
   },
-  "who": {
-   "text": "Who gave us the Our Father? a talking bird, Jesus, or a mail carrier?",
-   "key": "qwen:pray|0.9|Who gave us the Our Father? a talking bird, Jesus, or a mail carrier?",
-   "words": [
-    [
-     0.255,
-     0.448,
-     "Who"
-    ],
-    [
-     0.46,
-     0.802,
-     "gave"
-    ],
-    [
-     0.823,
-     1.016,
-     "us"
-    ],
-    [
-     1.029,
-     1.222,
-     "the"
-    ],
-    [
-     1.234,
-     1.501,
-     "Our"
-    ],
-    [
-     1.518,
-     1.86,
-     "Father?"
-    ],
-    [
-     2.786,
-     3.002,
-     "a"
-    ],
-    [
-     3.016,
-     3.481,
-     "talking"
-    ],
-    [
-     3.511,
-     3.81,
-     "bird,"
-    ],
-    [
-     3.829,
-     4.377,
-     "Jesus,"
-    ],
-    [
-     4.412,
-     4.628,
-     "or"
-    ],
-    [
-     4.641,
-     4.857,
-     "a"
-    ],
-    [
-     4.871,
-     5.253,
-     "mail"
-    ],
-    [
-     5.277,
-     5.742,
-     "carrier?"
-    ]
-   ],
-   "dur": 6.101
-  },
-  "who-recap": {
-   "text": "Who gave us the Our Father? a talking bird, Jesus, or a mail carrier?",
-   "key": "qwen:pray|0.9|Who gave us the Our Father? a talking bird, Jesus, or a mail carrier?",
-   "words": [
-    [
-     0.255,
-     0.448,
-     "Who"
-    ],
-    [
-     0.46,
-     0.802,
-     "gave"
-    ],
-    [
-     0.823,
-     1.016,
-     "us"
-    ],
-    [
-     1.029,
-     1.222,
-     "the"
-    ],
-    [
-     1.234,
-     1.501,
-     "Our"
-    ],
-    [
-     1.518,
-     1.86,
-     "Father?"
-    ],
-    [
-     2.786,
-     3.002,
-     "a"
-    ],
-    [
-     3.016,
-     3.481,
-     "talking"
-    ],
-    [
-     3.511,
-     3.81,
-     "bird,"
-    ],
-    [
-     3.829,
-     4.377,
-     "Jesus,"
-    ],
-    [
-     4.412,
-     4.628,
-     "or"
-    ],
-    [
-     4.641,
-     4.857,
-     "a"
-    ],
-    [
-     4.871,
-     5.253,
-     "mail"
-    ],
-    [
-     5.277,
-     5.742,
-     "carrier?"
-    ]
-   ],
-   "dur": 6.101
-  },
   "lead-2": {
    "text": "Jesus did! Now let's look at the words. First, we think of God. The Catechism says",
    "key": "qwen:pray|0.9|Jesus did! Now let's look at the words. First, we think of God. The Catechism says",
@@ -661,8 +507,8 @@
    "dur": 4.654
   },
   "explain-2": {
-   "text": "Our Father. God is our Father, and he loves us. We say our, because we pray as brothers and sisters, all over the world! Hallowed be thy name. Hallowed means holy. God's name is holy! Thy will be done. Thy means your. We ask to do what God wants. He wants us to love.",
-   "key": "qwen:pray|0.9|Our Father. God is our Father, and he loves us. We say our, because we pray as brothers and sisters, all over the world! Hallowed be thy name. Hallowed means holy. God's name is holy! Thy will be done. Thy means your. We ask to do what God wants. He wants us to love.",
+   "text": "Our Father. God is our Father, and he loves us. We say our, because we pray as brothers and sisters, all over the world! Hallowed be thy name. Hallowed means holy. God's name is holy! Thy kingdom come. We ask God to be our King! Thy will be done. We ask to do what God wants. He wants us to love.",
+   "key": "qwen:pray|0.9|Our Father. God is our Father, and he loves us. We say our, because we pray as brothers and sisters, all over the world! Hallowed be thy name. Hallowed means holy. God's name is holy! Thy kingdom come. We ask God to be our King! Thy will be done. We ask to do what God wants. He wants us to love.",
    "words": [
     [
      0.435,
@@ -840,106 +686,141 @@
      "holy!"
     ],
     [
-     16.007,
-     16.278,
+     16.081,
+     16.341,
      "Thy"
     ],
     [
-     16.296,
-     16.567,
-     "will"
+     16.358,
+     16.835,
+     "kingdom"
     ],
     [
-     16.584,
-     16.78,
-     "be"
+     16.865,
+     17.125,
+     "come."
     ],
     [
-     16.793,
-     17.064,
-     "done."
-    ],
-    [
-     17.718,
-     18.061,
-     "Thy"
-    ],
-    [
-     18.082,
-     18.52,
-     "means"
-    ],
-    [
-     18.548,
-     18.891,
-     "your."
-    ],
-    [
-     19.829,
-     20.002,
+     17.938,
+     18.12,
      "We"
     ],
     [
-     20.013,
-     20.252,
+     18.132,
+     18.385,
      "ask"
     ],
     [
-     20.268,
-     20.441,
-     "to"
-    ],
-    [
-     20.452,
-     20.625,
-     "do"
-    ],
-    [
-     20.636,
-     20.876,
-     "what"
-    ],
-    [
-     20.891,
-     21.131,
+     18.401,
+     18.654,
      "God"
     ],
     [
-     21.146,
-     21.519,
-     "wants."
-    ],
-    [
-     22.371,
-     22.547,
-     "He"
-    ],
-    [
-     22.559,
-     22.938,
-     "wants"
-    ],
-    [
-     22.962,
-     23.138,
-     "us"
-    ],
-    [
-     23.15,
-     23.326,
+     18.67,
+     18.853,
      "to"
     ],
     [
-     23.337,
-     23.581,
+     18.865,
+     19.048,
+     "be"
+    ],
+    [
+     19.059,
+     19.312,
+     "our"
+    ],
+    [
+     19.328,
+     19.581,
+     "King!"
+    ],
+    [
+     20.234,
+     20.505,
+     "Thy"
+    ],
+    [
+     20.522,
+     20.794,
+     "will"
+    ],
+    [
+     20.811,
+     21.007,
+     "be"
+    ],
+    [
+     21.019,
+     21.291,
+     "done."
+    ],
+    [
+     21.986,
+     22.159,
+     "We"
+    ],
+    [
+     22.17,
+     22.41,
+     "ask"
+    ],
+    [
+     22.425,
+     22.599,
+     "to"
+    ],
+    [
+     22.61,
+     22.783,
+     "do"
+    ],
+    [
+     22.794,
+     23.033,
+     "what"
+    ],
+    [
+     23.049,
+     23.288,
+     "God"
+    ],
+    [
+     23.304,
+     23.676,
+     "wants."
+    ],
+    [
+     24.529,
+     24.705,
+     "He"
+    ],
+    [
+     24.716,
+     25.096,
+     "wants"
+    ],
+    [
+     25.12,
+     25.296,
+     "us"
+    ],
+    [
+     25.308,
+     25.484,
+     "to"
+    ],
+    [
+     25.495,
+     25.739,
      "love."
     ]
    ],
-   "dur": 23.808
+   "dur": 25.966
   },
   "hallowed": {
-   "text": "What does hallowed mean? holy, hungry, or very, very loud?",
-   "key": "qwen:pray|0.9|What does hallowed mean? holy, hungry, or very, very loud?",
+   "text": "What does hallowed mean? holy, hungry, or as loud as thunder?",
+   "key": "qwen:pray|0.9|What does hallowed mean? holy, hungry, or as loud as thunder?",
    "words": [
     [
      0.164,
@@ -962,41 +843,46 @@
      "mean?"
     ],
     [
-     2.381,
-     2.916,
+     2.359,
+     2.905,
      "holy,"
     ],
     [
-     2.95,
-     3.58,
+     3.213,
+     3.702,
      "hungry,"
     ],
     [
-     3.621,
-     3.869,
+     4.088,
+     4.259,
      "or"
     ],
     [
-     3.885,
-     4.324,
-     "very,"
+     4.27,
+     4.441,
+     "as"
     ],
     [
-     4.352,
-     4.792,
-     "very"
+     4.451,
+     4.754,
+     "loud"
     ],
     [
-     4.82,
-     5.259,
-     "loud?"
+     4.773,
+     4.944,
+     "as"
+    ],
+    [
+     4.955,
+     5.323,
+     "thunder?"
     ]
    ],
    "dur": 5.479
   },
   "hallowed-recap": {
-   "text": "What does hallowed mean? holy, hungry, or very, very loud?",
-   "key": "qwen:pray|0.9|What does hallowed mean? holy, hungry, or very, very loud?",
+   "text": "What does hallowed mean? holy, hungry, or as loud as thunder?",
+   "key": "qwen:pray|0.9|What does hallowed mean? holy, hungry, or as loud as thunder?",
    "words": [
     [
      0.164,
@@ -1019,34 +905,39 @@
      "mean?"
     ],
     [
-     2.381,
-     2.916,
+     2.359,
+     2.905,
      "holy,"
     ],
     [
-     2.95,
-     3.58,
+     3.213,
+     3.702,
      "hungry,"
     ],
     [
-     3.621,
-     3.869,
+     4.088,
+     4.259,
      "or"
     ],
     [
-     3.885,
-     4.324,
-     "very,"
+     4.27,
+     4.441,
+     "as"
     ],
     [
-     4.352,
-     4.792,
-     "very"
+     4.451,
+     4.754,
+     "loud"
     ],
     [
-     4.82,
-     5.259,
-     "loud?"
+     4.773,
+     4.944,
+     "as"
+    ],
+    [
+     4.955,
+     5.323,
+     "thunder?"
     ]
    ],
    "dur": 5.479
@@ -2214,8 +2105,8 @@
    "dur": 1.366
   },
   "when": {
-   "text": "When can we pray the Our Father? only in summer, every day, or only on our birthday?",
-   "key": "qwen:pray|0.9|When can we pray the Our Father? only in summer, every day, or only on our birthday?",
+   "text": "When can we pray the Our Father? only in summer, every day, or only at Christmas?",
+   "key": "qwen:pray|0.9|When can we pray the Our Father? only in summer, every day, or only at Christmas?",
    "words": [
     [
      0.21,
@@ -2253,61 +2144,56 @@
      "Father?"
     ],
     [
-     2.83,
-     3.224,
+     2.914,
+     3.326,
      "only"
     ],
     [
-     3.249,
-     3.432,
+     3.352,
+     3.543,
      "in"
     ],
     [
-     3.444,
-     3.767,
+     3.555,
+     3.893,
      "summer,"
     ],
     [
-     4.043,
-     4.422,
+     4.233,
+     4.594,
      "every"
     ],
     [
-     4.446,
-     4.743,
+     4.618,
+     4.901,
      "day,"
     ],
     [
-     4.935,
-     5.079,
+     5.037,
+     5.172,
      "or"
     ],
     [
-     5.088,
-     5.399,
+     5.181,
+     5.473,
      "only"
     ],
     [
-     5.419,
-     5.563,
-     "on"
+     5.492,
+     5.627,
+     "at"
     ],
     [
-     5.572,
-     5.772,
-     "our"
-    ],
-    [
-     5.785,
-     6.151,
-     "birthday?"
+     5.636,
+     6.032,
+     "Christmas?"
     ]
    ],
-   "dur": 6.723
+   "dur": 6.368
   },
   "when-recap": {
-   "text": "When can we pray the Our Father? only in summer, every day, or only on our birthday?",
-   "key": "qwen:pray|0.9|When can we pray the Our Father? only in summer, every day, or only on our birthday?",
+   "text": "When can we pray the Our Father? only in summer, every day, or only at Christmas?",
+   "key": "qwen:pray|0.9|When can we pray the Our Father? only in summer, every day, or only at Christmas?",
    "words": [
     [
      0.21,
@@ -2345,61 +2231,56 @@
      "Father?"
     ],
     [
-     2.83,
-     3.224,
+     2.914,
+     3.326,
      "only"
     ],
     [
-     3.249,
-     3.432,
+     3.352,
+     3.543,
      "in"
     ],
     [
-     3.444,
-     3.767,
+     3.555,
+     3.893,
      "summer,"
     ],
     [
-     4.043,
-     4.422,
+     4.233,
+     4.594,
      "every"
     ],
     [
-     4.446,
-     4.743,
+     4.618,
+     4.901,
      "day,"
     ],
     [
-     4.935,
-     5.079,
+     5.037,
+     5.172,
      "or"
     ],
     [
-     5.088,
-     5.399,
+     5.181,
+     5.473,
      "only"
     ],
     [
-     5.419,
-     5.563,
-     "on"
+     5.492,
+     5.627,
+     "at"
     ],
     [
-     5.572,
-     5.772,
-     "our"
-    ],
-    [
-     5.785,
-     6.151,
-     "birthday?"
+     5.636,
+     6.032,
+     "Christmas?"
     ]
    ],
-   "dur": 6.723
+   "dur": 6.368
   },
   "teach": {
-   "text": "Every day! Now you're the teacher. Which sentence goes on the board? God is our loving Father. God is too busy for us. Or, God only loves grown-ups?",
-   "key": "qwen:pray|0.9|Every day! Now you're the teacher. Which sentence goes on the board? God is our loving Father. God is too busy for us. Or, God only loves grown-ups?",
+   "text": "Every day! Now you're the teacher. Which sentence goes on the board? God is our loving Father. God is too busy to listen. Or, God only loves grown-ups?",
+   "key": "qwen:pray|0.9|Every day! Now you're the teacher. Which sentence goes on the board? God is our loving Father. God is too busy to listen. Or, God only loves grown-ups?",
    "words": [
     [
      0.198,
@@ -2487,62 +2368,62 @@
      "Father."
     ],
     [
-     8.617,
-     8.856,
+     9.062,
+     9.302,
      "God"
     ],
     [
-     8.872,
-     9.045,
+     9.317,
+     9.49,
      "is"
     ],
     [
-     9.056,
-     9.229,
+     9.501,
+     9.673,
      "too"
     ],
     [
-     9.24,
-     9.546,
+     9.684,
+     9.99,
      "busy"
     ],
     [
-     9.566,
-     9.805,
-     "for"
+     10.009,
+     10.182,
+     "to"
     ],
     [
-     9.821,
-     9.994,
-     "us."
+     10.193,
+     10.565,
+     "listen."
     ],
     [
-     10.568,
-     10.831,
+     11.545,
+     11.809,
      "Or,"
     ],
     [
-     11.337,
-     11.567,
+     12.315,
+     12.545,
      "God"
     ],
     [
-     11.581,
-     11.939,
+     12.559,
+     12.916,
      "only"
     ],
     [
-     11.961,
-     12.255,
+     12.939,
+     13.233,
      "loves"
     ],
     [
-     12.274,
-     12.822,
+     13.251,
+     13.8,
      "grown-ups?"
     ]
    ],
-   "dur": 13.043
+   "dur": 14.021
   },
   "teach-recap": {
    "text": "True or false? We forgive others, as God forgives us.",
@@ -2776,6 +2657,170 @@
     ]
    ],
    "dur": 9.35
+  },
+  "who": {
+   "text": "Who gave us the Our Father? a talking bird, a friendly mail carrier, or Jesus?",
+   "key": "qwen:pray|0.9|Who gave us the Our Father? a talking bird, a friendly mail carrier, or Jesus?",
+   "words": [
+    [
+     0.255,
+     0.448,
+     "Who"
+    ],
+    [
+     0.46,
+     0.802,
+     "gave"
+    ],
+    [
+     0.823,
+     1.016,
+     "us"
+    ],
+    [
+     1.029,
+     1.222,
+     "the"
+    ],
+    [
+     1.234,
+     1.501,
+     "Our"
+    ],
+    [
+     1.518,
+     1.86,
+     "Father?"
+    ],
+    [
+     2.682,
+     2.896,
+     "a"
+    ],
+    [
+     2.909,
+     3.37,
+     "talking"
+    ],
+    [
+     3.399,
+     3.695,
+     "bird,"
+    ],
+    [
+     4.055,
+     4.23,
+     "a"
+    ],
+    [
+     4.241,
+     4.751,
+     "friendly"
+    ],
+    [
+     4.784,
+     5.093,
+     "mail"
+    ],
+    [
+     5.113,
+     5.489,
+     "carrier,"
+    ],
+    [
+     6.04,
+     6.281,
+     "or"
+    ],
+    [
+     6.297,
+     6.91,
+     "Jesus?"
+    ]
+   ],
+   "dur": 7.079
+  },
+  "who-recap": {
+   "text": "Who gave us the Our Father? a talking bird, a friendly mail carrier, or Jesus?",
+   "key": "qwen:pray|0.9|Who gave us the Our Father? a talking bird, a friendly mail carrier, or Jesus?",
+   "words": [
+    [
+     0.255,
+     0.448,
+     "Who"
+    ],
+    [
+     0.46,
+     0.802,
+     "gave"
+    ],
+    [
+     0.823,
+     1.016,
+     "us"
+    ],
+    [
+     1.029,
+     1.222,
+     "the"
+    ],
+    [
+     1.234,
+     1.501,
+     "Our"
+    ],
+    [
+     1.518,
+     1.86,
+     "Father?"
+    ],
+    [
+     2.682,
+     2.896,
+     "a"
+    ],
+    [
+     2.909,
+     3.37,
+     "talking"
+    ],
+    [
+     3.399,
+     3.695,
+     "bird,"
+    ],
+    [
+     4.055,
+     4.23,
+     "a"
+    ],
+    [
+     4.241,
+     4.751,
+     "friendly"
+    ],
+    [
+     4.784,
+     5.093,
+     "mail"
+    ],
+    [
+     5.113,
+     5.489,
+     "carrier,"
+    ],
+    [
+     6.04,
+     6.281,
+     "or"
+    ],
+    [
+     6.297,
+     6.91,
+     "Jesus?"
+    ]
+   ],
+   "dur": 7.079
   }
  }
 }
