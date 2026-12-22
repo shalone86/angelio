@@ -1,0 +1,363 @@
+# The thirteenth "What We Believe" lesson, a 3D click-along (Dec 22, 2026). Home base is the classroom; it cuts away to a schoolyard
+# (a grabbed toy, given back later), supper at Matthew's house, the green with a Byzantine and a Latin church, the courtyard at
+# night where Peter said he didn't know Jesus, breakfast by the lake, Confession in both churches, and heaven.
+# No intro or outro. Computer voice. All characters are his. The old video keeps its own place.
+title: Why Are There Sinners in the Church?
+slug: why-are-there-sinners-in-the-church
+status: draft
+course: believe-3d
+number: 13
+excerpt: >-
+  We all do wrong things sometimes, and Jesus came for people like us. Meet Matthew and Peter, and see how Jesus forgives us and makes sinners into saints. For kids.
+watch_id: why-are-there-sinners-in-the-church
+kits: [believe, christmas, after-christmas, jesse-tree, places-bible, places-world, east, latin, places, the-cross, life-of-jesus, ascension, pentecost, town, risen, the-church, how-we-live, mercy]
+kicker: What We Believe · Lesson 13
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
+  lead: "Why Are There"
+  title: "Sinners in the Church?"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.3
+  hero:
+    - { kit: charcoal-fire, scale: 0.95, fish: true, pos: [0, -0.12, 0.8] }
+    - { figure: jesus-risen-idle, size: 1.3, pos: [-0.72, 0, 0], face: 0.35, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: peter-fisherman-idle, size: 1.3, pos: [0.72, 0, 0], face: -0.35, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+stage:
+  set: classroom
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8574a", shoes: "#3a2a20" } }
+    s1:  { body: child, figure: child-idle, mark: class-a, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#f0b632", shoes: "#3a2a20" } }
+    s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#4f9a78", shoes: "#5a3a1e" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Jesus Forgives" }
+    globe: { kit: globe, mark: table }
+  away:
+    yard:
+      set: toy-yard
+      cast:
+        taker: { body: child, figure: child-idle, mark: taker, pose: hold-out, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f8fc0", shoes: "#3a2a20" } }
+        owner: { body: child-girl, figure: child-girl-idle, mark: owner, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#f0b632", shoes: "#3a2a20" } }
+        pal: { body: child, figure: child-idle, mark: friend, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        teller: { body: child-girl, figure: child-girl-idle, mark: tell, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#9a6ac0", shoes: "#3a2a20" } }
+        grown: { body: woman, figure: woman-idle, mark: grown, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#2f6a8a", belt: "#3a2820", shoes: "#3a2a20" } }
+    supper:
+      set: matthews-house
+      cast:
+        jesus-s: { body: man-beard, figure: jesus-idle, mark: jesus, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        matthew-s: { body: man-beard, figure: joseph-idle, mark: a4, recolor: { "#b8863b": "#8a6a2a", "#3f6b4a": "#6a3a2a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-s: { body: man, figure: peter-fisherman-idle, mark: a3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        tax-1: { body: man-beard, figure: joseph-idle, mark: a2, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        tax-2: { body: man-beard, figure: joseph-idle, mark: a6, recolor: { "#b8863b": "#2f6a72", "#3f6b4a": "#e0d0b0" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#a8703e" } }
+        tax-3: { body: man-beard, figure: joseph-idle, mark: a5, recolor: { "#b8863b": "#a85a3a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c68c5a" } }
+        guest: { body: woman, figure: woman-veil-idle, mark: a8, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a", dress: "#a83a4a" } }
+        gr-1: { body: man-beard, figure: joseph-idle, mark: grumble-1, recolor: { "#b8863b": "#4a5a7a", "#3f6b4a": "#e0d8c0" }, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#b07a4a" } }
+        gr-2: { body: man-beard, figure: joseph-idle, mark: grumble-2, recolor: { "#b8863b": "#5a5a4a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+    green:
+      set: mercy-green
+      cast:
+        lord: { body: man-beard, figure: jesus-risen-orans, mark: lord, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        g1: { body: man-beard, figure: man-beard-idle, mark: a1, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#3f6fb0", belt: "#3a2820", shoes: "#3a2a20" } }
+        g2: { body: woman, figure: woman-idle, mark: a2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#c0485a", belt: "#3a2820", shoes: "#3a2a20" } }
+        g3: { body: man, figure: man-idle, mark: a5, pose: arms-crossed, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#6a4a8a", belt: "#3a2820", shoes: "#3a2a20" } }
+        g4: { body: woman, figure: woman-idle, mark: a6, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#e0902e", belt: "#3a2820", shoes: "#3a2a20" } }
+        g5: { body: woman, figure: woman-idle, mark: b1, pose: hands-back, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a7a6a", belt: "#3a2820", shoes: "#3a2a20" } }
+        g6: { body: man, figure: man-idle, mark: b2, pose: pockets, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f9a48", belt: "#3a2820", shoes: "#3a2a20" } }
+        g7: { body: woman, figure: woman-idle, mark: b4, look: { hair: "#d8b060", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a78c2", belt: "#3a2820", shoes: "#3a2a20" } }
+        g8: { body: man-beard, figure: man-beard-idle, mark: b5, pose: think, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#b8433a", belt: "#3a2820", shoes: "#3a2a20" } }
+        g9: { body: child-girl, figure: child-girl-idle, mark: c1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" } }
+        g10: { body: child, figure: child-idle, mark: c2, pose: hands-back, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+        g11: { body: child-girl, figure: child-girl-idle, mark: c3, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a9ad0", shoes: "#3a2a20" } }
+        g12: { body: child, figure: child-idle, mark: c4, pose: think, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        g-nun: { body: woman, figure: nun-idle, mark: a3, look: { skin: "#f0c69a", eyes: "#2a1a10" } }
+        g-old: { body: man, figure: old-man-idle, mark: a4, look: { skin: "#b07a4a", shirt: "#a8703a", belt: "#4a2c1a", shoes: "#3a2a20", eyes: "#2a1a10" } }
+        pr-w: { body: man, figure: priest-mass-idle, mark: latin-priest, recolor: { "#ffff33": "#d4a436", "#ffff00": "#d4a436" }, look: { hair: "#5a5a5a", skin: "#e2b085", chasuble: "#f4f1e8", eyes: "#2a1a10" } }
+        pr-e: { body: man-beard, figure: east-priest-phelonion-idle, mark: east-priest, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, look: { hair: "#4a3020", skin: "#c89060", chasuble: "#f4f1e8", eyes: "#2a1a10" } }
+      props:
+        east-1: { kit: open-church, model: church-byzantine, mark: east }
+        latin-1: { kit: latin-parish, mark: latin }
+    night:
+      set: night-courtyard
+      cast:
+        jesus-n: { body: man-beard, figure: jesus-idle, mark: jesus, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-n: { body: man, figure: peter-fisherman-idle, mark: peter, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        maid: { body: woman, figure: woman-veil-idle, mark: maid, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a", dress: "#7a5a8a" } }
+        w1: { body: man-beard, figure: joseph-idle, mark: warm-1, recolor: { "#b8863b": "#6a4a3a", "#3f6b4a": "#b8a078" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        w3: { body: man-beard, figure: joseph-idle, mark: warm-3, pose: hands-back, recolor: { "#b8863b": "#5a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e" } }
+        gd1: { body: man-beard, figure: joseph-idle, mark: guard-1, pose: hands-back, recolor: { "#b8863b": "#5a3030", "#3f6b4a": "#8a7a5a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        gd2: { body: man-beard, figure: joseph-idle, mark: guard-2, recolor: { "#b8863b": "#5a3030", "#3f6b4a": "#8a7a5a" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+    lake:
+      set: lake-breakfast
+      cast:
+        jesus-l: { body: man-beard, figure: jesus-risen-idle, mark: risen, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-l: { body: man, figure: peter-fisherman-idle, mark: peter, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-l: { body: man, figure: john-fisherman-idle, mark: d1, pose: hands-back, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        james-l: { body: man-beard, figure: james-fisherman-idle, mark: d3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        thomas-l: { body: man, figure: man-idle, mark: d4, pose: hands-back, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#3a2820", shoes: "#3a2a20" } }
+        nath-l: { body: man-beard, figure: joseph-idle, mark: d2, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+    east:
+      set: stole-confession
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-idle, mark: confessor, poses: { sheet: none }, paint: [[0.5, 1.5, 0.5, "#6a3a9a"], [0.5, 2.5, 0.5, "#6a3a9a"], [0.5, 3.5, 0.5, "#6a3a9a"]], look: { hair: "#4a3020", skin: "#c89060", eyes: "#2a1a10" } }
+        pen-e: { body: child, figure: child-idle, mark: penitent, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#3a78c2", shoes: "#3a2a20" } }
+    west:
+      set: kneeling-confession
+      cast:
+        priest-w: { body: man, figure: priest-idle, mark: confessor, pose: sit, look: { hair: "#5a5a5a", skin: "#e2b085", eyes: "#2a1a10" } }
+        pen-w: { body: woman, figure: woman-idle, mark: penitent, pose: kneel, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#2f6a5a", belt: "#3a2820", shoes: "#3a2a20" } }
+    heaven:
+      set: saints-heaven
+      cast:
+        jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: center, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-g: { body: man, figure: peter-fisherman-idle, mark: saint-l2, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#c89060", eyes: "#2a1a10" } }
+        matthew-g: { body: man-beard, figure: joseph-idle, mark: saint-r2, pose: pray-standing, halo: add, recolor: { "#b8863b": "#8a6a2a", "#3f6b4a": "#6a3a2a" }, look: { hair: "#33200f", skin: "#c89060", eyes: "#2a1a10" } }
+        augustine-g: { body: man-beard, figure: saint-augustine-idle, mark: saint-r3, pose: pray-standing, halo: add, look: { hair: "#33200f", skin: "#a8703e", eyes: "#2a1a10" } }
+        olga-g: { body: woman, figure: saint-olga-idle, mark: saint-l4, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
+        bakhita-g: { body: woman, figure: saint-bakhita-idle, mark: saint-l3, pose: pray-standing, halo: add, look: { hair: "#141014", skin: "#6f4329", eyes: "#2a1a10" } }
+        kateri-g: { body: woman, figure: saint-kateri-idle, mark: saint-r4, pose: pray-standing, halo: add, look: { hair: "#1a171c", skin: "#c08050", eyes: "#2a1a10" } }
+        ang-l: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", skin: "#f0c69a", eyes: "#2a1a10" } }
+        ang-r: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", skin: "#8a5a3a", eyes: "#2a1a10" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Jesus came for sinners
+  - id: lead-1
+    say: Have you ever grabbed a toy, or said something unkind? A sin is when we choose to do what is wrong. We all sin sometimes, but God never stops loving us. The Catechism says
+    cues:
+      - { at: 0, camera: wide, card: none, dad: wave, kid: hands-back }
+      - { at: A sin is, go: yard, camera: toy, holds: { truck: taker }, owner: { eyes: sad }, dad: stand }
+      - { at: We all sin, go: home, camera: wide, dad: hands-back, kid: think }
+      - { at: The Catechism, dad: point, kid: stand }
+
+  - id: quote-1
+    say: Jesus invites sinners to the table of the kingdom
+    quote: { cite: Catechism 545, highlight: invites sinners }
+    cues:
+      - { at: 0, go: supper, camera: card, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Matthew was a tax collector, and people called him a sinner. But Jesus told him, follow me! Then Jesus ate at Matthew's house, with many other sinners. Some people grumbled. So Jesus said, sick people need a doctor. He came to help sinners like us!
+    cues:
+      - { at: 0, camera: table, matthew-s: { head: right } }
+      - { at: But Jesus told, jesus-s: { head: left }, tax-1: { head: left }, tax-3: { head: right } }
+      - { at: Some people, camera: wide, gr-1: think, gr-2: { head: left }, tax-2: { head: right } }
+      - { at: So Jesus, jesus-s: { head: right } }
+      - { at: He came to, camera: table, jesus-s: { head: ahead }, matthew-s: { head: ahead } }
+
+  - id: supper-q
+    say: "Why did Jesus eat with sinners? For their money, by mistake, or to help them?"
+    ask:
+      choose:
+        - { text: "For their money", say: "For their money" }
+        - { text: "By mistake", say: "by mistake" }
+        - { text: "To help them", say: "to help them" }
+      answer: 3
+      recap: { say: "Why did Jesus eat with sinners? For their money, by mistake, or to help them?", q: "Why did Jesus eat with sinners?", cues: [{ at: 0, dad: think, kid: think }, { at: to help, s1: hands-back }] }
+    cues:
+      - { at: 0, camera: ask }
+
+  # 2. The Church is holy because Jesus is holy
+  - id: lead-2
+    say: To help them! But if we all sin, how can the Church be holy? The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: pockets, kid: hands-back }
+      - { at: But if, dad: think, kid: think }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-2
+    say: The Church is therefore holy, though having sinners in her midst
+    quote: { cite: Catechism 827, highlight: holy }
+    cues:
+      - { at: 0, go: green, camera: sky, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      We are sinners, but the Church is holy, because Jesus is holy, and he never sins! Like a good mother, the Church holds us close and helps us to love. Priests need forgiveness, too, but Jesus still works through them.
+    cues:
+      - { at: 0, camera: people, g5: stand, g9: { head: left } }
+      - { at: Like a good, g3: hands-back, g11: wave, g8: stand }
+      - { at: Priests need, pr-w: { head: right }, pr-e: { head: left } }
+      - { at: but Jesus still, camera: wide, g12: stand, g10: stand }
+
+  - id: holy-q
+    say: "Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?"
+    ask:
+      choose:
+        - { text: "Jesus is holy", say: "Jesus is holy" }
+        - { text: "Nobody ever sins", say: "nobody ever sins" }
+        - { text: "It has a big door", say: "it has a big door" }
+      answer: 1
+      recap: { say: "Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?", q: "Why is the Church holy?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: nobody ever, s2: think }] }
+    cues:
+      - { at: 0, camera: ask }
+
+  # 3. Peter
+  - id: lead-3
+    say: Jesus is holy! Even Peter, the leader of the apostles, sinned. One night, some men took Jesus away, and Peter was afraid. Three times he said, I don't know Jesus! The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: { pose: stand, head: ahead }, kid: { pose: pockets, head: ahead } }
+      - { at: Even Peter, dad: hands-back, kid: hands-back }
+      - { at: One night, go: night, camera: wide }
+      - { at: and Peter was, camera: fire, maid: { head: right }, w1: { head: right } }
+      - { at: Three times, peter-n: { eyes: sad } }
+
+  - id: quote-3
+    say: Jesus' look of infinite mercy drew tears of repentance from Peter
+    quote: { cite: Catechism 1429, highlight: look of infinite mercy }
+    cues:
+      - { at: 0, camera: card, card: quote, peter-n: { walk: peter-turn, eyes: sad } }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Jesus looked at Peter with so much love, and Peter was sorry. After Jesus rose, he made breakfast by the lake. Three times he asked, do you love me, Peter? Yes, Lord, said Peter! Jesus forgave him, and trusted him to take care of the Church.
+    cues:
+      - { at: 0, camera: look }
+      - { at: After Jesus, go: lake, camera: wide }
+      - { at: Three times, john-l: { head: right }, james-l: { head: left } }
+      - { at: Yes, peter-l: { pose: pray-standing } }
+      - { at: Jesus forgave, thomas-l: stand }
+
+  - id: peter-q
+    say: "What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?"
+    ask:
+      choose:
+        - { text: "Are you hungry?", say: "Are you hungry" }
+        - { text: "Do you love me?", say: "do you love me" }
+        - { text: "Can you swim?", say: "can you swim" }
+      answer: 2
+      recap: { say: "What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?", q: "What did Jesus ask Peter?", cues: [{ at: 0, dad: stand, kid: hands-back }, { at: do you love, s1: think }] }
+    cues:
+      - { at: 0, camera: ask }
+
+  # 4. Confession, and saints
+  - id: lead-4
+    say: Do you love me! Jesus forgives us, too. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: pockets }
+      - { at: Jesus forgives, dad: hands-back, kid: stand }
+      - { at: An Eastern, dad: point }
+
+  - id: quote-4
+    say: The greatest miracle that takes place in the Holy Church is the transfiguration of a sinner into a saint.
+    quote: { cite: Christ – Our Pascha 289, highlight: a sinner into a saint }
+    cues:
+      - { at: 0, go: heaven, camera: wide, card: quote, light: heaven.glory }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      God can change a sinner into a saint! When we are sorry, we tell our sins to the priest in Confession, and Jesus forgives us. Byzantine Catholics often stand before the icon of Jesus. Roman Catholics often kneel. Then we try to make things right. And if someone hurts you, always tell a grown-up you trust.
+    cues:
+      - { at: When we are, go: east, camera: confession, pen-e: { head: down } }
+      - { at: and Jesus forgives, light: stole.on }
+      - { at: Roman Catholics, go: west, camera: confession }
+      - { at: Then we, go: yard, camera: toy, taker: stand, owner: { pose: hold-out, eyes: open }, holds: { truck: owner } }
+      - { at: And if someone, camera: tell, hide: [taker, owner, pal], show: [teller, grown], holds: { truck: none }, grown: { head: down }, teller: { head: up } }
+
+  - id: confess-q
+    say: "What happens in Confession? We win a prize, take a test, or Jesus forgives us?"
+    ask:
+      choose:
+        - { text: "We win a prize", say: "We win a prize" }
+        - { text: "We take a test", say: "take a test" }
+        - { text: "Jesus forgives us", say: "Jesus forgives us" }
+      answer: 3
+      recap: { say: "What happens in Confession? We win a prize, take a test, or Jesus forgives us?", q: "What happens in Confession?", cues: [{ at: 0, dad: hands-back, kid: think }, { at: Jesus forgives, s2: arms-crossed }] }
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: teach
+    say: >-
+      Now you're the teacher! Why are there sinners in the Church? Which sentence goes on the board?
+      The Church is for perfect people. Jesus came to help sinners. Or, God does not see us.
+    ask:
+      choose:
+        - { text: The Church is for perfect people., say: The Church is for perfect people }
+        - { text: Jesus came to help sinners., say: Jesus came to help sinners }
+        - { text: God does not see us., say: God does not see us }
+      answer: 2
+      write: board
+      hold: 4
+      recap:
+        say: True or false? God stops loving us when we sin.
+        q: "True or false? God stops loving us when we sin."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: loving us, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: Why are, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, dad: hands-back }
+      - { at: Jesus came, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, dad: pockets, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", dad: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, dad: stand }
+
+  - id: goodbye
+    say: Great remembering! When you do wrong, tell Jesus you are sorry. He loves you! See you next time.
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: stand, s1: stand }
+      - { at: When you do, dad: point, kid: hands-back }
+      - { at: See you, dad: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: kingdom, label: "Catechism of the Catholic Church (the proclamation of the Kingdom)", url: "https://www.vatican.va/archive/ENG0015/__P1L.HTM" }
+  - { id: holy, label: "Catechism of the Catholic Church (the Church is holy)", url: "https://www.vatican.va/archive/ENG0015/__P29.HTM" }
+  - { id: convert, label: "Catechism of the Catholic Church (the conversion of the baptized)", url: "https://www.vatican.va/archive/ENG0015/__P49.HTM" }
+  - { id: penance, label: "Catechism of the Catholic Church (the sacrament of forgiveness)", url: "https://www.vatican.va/archive/ENG0015/__P4C.HTM" }
+  - { id: minister, label: "Catechism of the Catholic Church (the minister of this sacrament)", url: "https://www.vatican.va/archive/ENG0015/__P4E.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: We are all sinners, and Jesus came for sinners; he ate with them at Matthew's house.
+    in: [lead-1, quote-1, explain-1, supper-q, teach]
+    quotes:
+      - { from: kingdom, cite: CCC 545, text: "Jesus invites sinners to the table of the kingdom" }
+      - { from: holy, cite: CCC 827, text: "All members of the Church, including her ministers, must acknowledge that they are sinners." }
+      - { from: cop, cite: Christ – Our Pascha 757, text: "Those who are well have no need of a physician, but those who are sick" }
+    note: Matthew's call and the supper are Matthew 9:9-13. "We all" means us, the people watching; the Church teaches that Jesus and Mary never sinned.
+  - says: The Church is holy because Jesus is holy, and she holds sinners in her arms; Christ acts in the sacraments, not the priest's own goodness.
+    in: [lead-2, quote-2, explain-2, holy-q]
+    quotes:
+      - { from: holy, cite: CCC 827, text: "The Church is therefore holy, though having sinners in her midst" }
+      - { from: cop, cite: Christ – Our Pascha 289, text: "embracing in her bosom sinners" }
+    note: That Christ himself acts in the sacraments, whatever the holiness of the minister, is CCC 1127-1128 and 1584.
+  - says: Peter said three times that he did not know Jesus, was sorry, and was forgiven and trusted again.
+    in: [lead-3, quote-3, explain-3, peter-q]
+    quotes:
+      - { from: convert, cite: CCC 1429, text: "Jesus' look of infinite mercy drew tears of repentance from Peter" }
+      - { from: convert, cite: CCC 1429, text: "a threefold affirmation of love for him" }
+    note: The courtyard is Luke 22:54-62 and John 18:15-18; the breakfast by the lake is John 21:9-17.
+  - says: In Confession Jesus forgives us through the priest, and God makes saints out of sinners.
+    in: [lead-4, quote-4, explain-4, confess-q, goodbye]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 289, text: "The greatest miracle that takes place in the Holy Church is the transfiguration of a sinner into a saint." }
+      - { from: minister, cite: CCC 1465, text: "the priest is the sign and the instrument of God's merciful love for the sinner." }
+      - { from: cop, cite: Christ – Our Pascha 449, text: "He forgives us if we repent and confess our sins" }
