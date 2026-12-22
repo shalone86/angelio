@@ -26,7 +26,7 @@ names one.
 3. `npm run new -- lesson <course> "<Title>"` (or edit the lesson already there) and build `lesson.yml`: 3–5 points,
    each on one exact quotation with its link, a 60–100-word explanation in plain kids words, 1–2 visuals (his pixel or
    voxel characters guide; real pictures for real things), and a quiz (mix `choice`, `truefalse`, `blank` with
-   `wrong:`). Set `replaces:` when it takes an old video's place. Facts for his intro/outro go in `notes`; their
+   `wrong:`). Old videos are never hidden or deleted: they stay in Classic Videos (his decision, Dec 22, 2026), and sending a 3D lesson under an old video's id keeps the video there as `<id>-classic`. Facts for his intro/outro go in `notes`; their
    `text` holds only his fixed lines (the template has them). Also add a `voxels:` block (`characters:` and `props:`,
    reusing Candle Rack and shared lesson slugs where possible) so he knows which MagicaVoxel models to build for the script.
 4. `npm run check -- <course>/<lesson>` until it passes; set the checklist entry to `script`.

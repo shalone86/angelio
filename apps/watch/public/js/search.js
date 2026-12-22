@@ -3,6 +3,10 @@
 // lesson in the Advent course). Pure functions here, tested in test/search.test.js; app.js draws the results.
 
 // "Mary's Song!" → "marys song": lower case, no accents, no punctuation.
+// Classic videos (classic.js) come a little lower, so a new lesson on the same thing is first.
+import { isClassic, isClassicCourse } from "./classic.js";
+const CLASSIC_LOWER = 2.5;
+
 export const fold = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
@@ -35,14 +39,14 @@ export function search(lib, query, limit = 40) {
   const tagWords = (tags) => (tags ?? []).map((x) => fold(String(x).replace(/-/g, " ")).split(" ").filter((w) => !FILLER.has(w)).join(" "));
   const people = (credits) => Object.values(credits ?? {}).flat().filter((x) => typeof x === "string");
   const out = [];
-  const add = (kind, item, extra, order) => {
+  const add = (kind, item, extra, order, classic = false) => {
     if (!item?.id || !item.title) return; // a broken entry is skipped, never breaks the page
     const score = scoreItem(words, item.title, extra);
-    if (score) out.push({ kind, item, score, order });
+    if (score) out.push({ kind, item, score: classic ? Math.max(0.5, score - CLASSIC_LOWER) : score, order });
   };
-  (lib.courses ?? []).forEach((c, i) => add("course", c, [], i));
+  (lib.courses ?? []).forEach((c, i) => add("course", c, [], i, isClassicCourse(c, lib.lessons ?? [])));
   (lib.albums ?? []).forEach((a, i) => add("album", a, [], i));
-  (lib.lessons ?? []).forEach((l, i) => add("lesson", l, [...groupOf(lib.courses, l.id), ...tagWords(l.tags)], -i));
+  (lib.lessons ?? []).forEach((l, i) => add("lesson", l, [...groupOf(lib.courses, l.id), ...tagWords(l.tags)], -i, isClassic(l)));
   (lib.songs ?? []).forEach((s, i) => add("song", s, [...groupOf(lib.albums, s.id), ...tagWords(s.tags), ...people(s.credits)], -i));
   return out.sort((a, b) => b.score - a.score || a.order - b.order).slice(0, limit);
 }

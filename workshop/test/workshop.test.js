@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { inLessonOrder, watchQuiz, watchLesson } from "../scripts/watch-lesson.mjs";
+import { inLessonOrder, keepClassic, watchQuiz, watchLesson } from "../scripts/watch-lesson.mjs";
 import { validateLibrary } from "../../hub/public/js/watch-content.js";
 
 test("the .vox reader is the same as Angelio's (scripts/vox.mjs is a copy of hub/public/js/vox.js)", () => {
@@ -54,4 +54,12 @@ test('a voxel picture\'s look swaps only his marker colors', () => {
   assert.equal(withLook({...art, palette: [null, '#ffcc66']}, {chasuble: '#2e5fa8'}).palette[1], '#2e5fa8'); // a Byzantine phelonion
   assert.deepEqual(withLook({...art, palette: [null, '#cccc99', '#0066ff', '#ffcc99', '#ffcccc']}, {skin: '#5a3622', eyes: '#3f7a4a', shirt: '#c8262f'}).palette,
     [null, '#5a3622', '#3f7a4a', '#c8262f', '#ffcccc']); // his Nov 22 palette; shoes not picked
+});
+
+test("a 3D lesson that takes an old video's id leaves the video in Classic Videos", () => {
+  const lib = { lessons: [{ id: "a", video: "a.mp4" }, { id: "b", lesson3d: "b.json" }], courses: [{ id: "angels", items: ["a", "b"] }, { id: "believe", items: ["a"] }] };
+  assert.equal(keepClassic(lib, "a", "believe"), true);
+  assert.deepEqual(lib.lessons.map((l) => l.id), ["a-classic", "a", "b"]);
+  assert.deepEqual(lib.courses.map((c) => c.items), [["a-classic", "b"], ["a"]]);
+  assert.equal(keepClassic(lib, "a", "believe"), false); assert.equal(keepClassic(lib, "b", "believe"), false); assert.equal(keepClassic(lib, "new", "believe"), false);
 });

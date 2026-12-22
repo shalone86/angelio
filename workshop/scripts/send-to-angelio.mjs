@@ -11,7 +11,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {ROOT, lessonDir, loadLesson, outDir} from './lib.mjs';
 import {renderKidsThumb} from './kids-thumb.mjs';
-import {inLessonOrder, watchLesson} from './watch-lesson.mjs';
+import {inLessonOrder, keepClassic, watchLesson} from './watch-lesson.mjs';
 
 const SITE = (process.env.ANGELIO_URL || 'https://angelio.org').replace(/\/$/, '');
 const KEY = process.env.ANGELIO_ADMIN_KEY;
@@ -85,11 +85,12 @@ console.log('STEP 4/4 Putting it in Watch & Sing…');
 const cur = await studio('/watch');
 const lib = cur.library;
 const made = watchLesson(info, {video: videoUrl, poster: posterUrl, lesson3d});
+const courseId = info.course.watch || info.course.slug;
+if (info.three && keepClassic(lib, made.id, courseId)) console.log(`The old video stays in Classic Videos: ${made.id}-classic`);
 if (info.three) delete lib.lessons.find((l) => l.id === made.id)?.video; // its click-along takes the old video's place
 const at = lib.lessons.findIndex((l) => l.id === made.id);
 if (at >= 0) lib.lessons[at] = {...lib.lessons[at], ...made}; else lib.lessons.push(made);
 // its course in Watch & Sing: the course's `watch:` id (else its slug), made if it isn't there yet
-const courseId = info.course.watch || info.course.slug;
 let course = lib.courses.find((c) => c.id === courseId);
 if (!course) { course = {id: courseId, title: info.course.watchTitle || info.course.series || info.course.title, emoji: info.course.emoji || '📘', items: []}; lib.courses.push(course); }
 if (!course.items.includes(made.id)) course.items.push(made.id);
