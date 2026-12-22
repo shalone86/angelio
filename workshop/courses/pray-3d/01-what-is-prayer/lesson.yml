@@ -1,0 +1,315 @@
+# "How We Pray" lesson 1, a 3D click-along (Dec 2026). It cuts away to a baby's cradle, the Temple in Jerusalem (the proud man and
+# the humble man), a family's prayer corner, and three places to pray (school, bed, by a lake).
+# Home base is an Eastern convent's garden and the host is an Eastern nun (his picks, Dec 22, 2026). No intro or outro. Computer voice.
+title: "What Is Prayer?"
+slug: what-is-prayer
+status: draft
+course: pray-3d
+number: 1
+excerpt: >-
+  Prayer is talking with God and listening to him. Jesus' story of the proud man and the humble man, four things we can say to God, and why we can pray anywhere. For kids.
+watch_id: what-is-prayer
+kits: [believe, places-bible, places-world, christmas, after-christmas, jesse-tree, latin, the-cross, east, town, places, ascension, pentecost, life-of-jesus, risen, the-church, how-we-live, mary, mercy, how-we-pray, what-is-prayer]
+kicker: How We Pray · Lesson 1
+voice: { speaker: "qwen:pray", speed: 0.9 }
+music:
+  song: all-creatures-blues
+  volume: 0.08
+thumb:
+  bg: ["#3d2470", "#8a4fb0", "#ffe2a0"]
+  lead: "What Is"
+  title: "Prayer?"
+  cam: [0.0, 0.05, 1.0]
+  zoom: 1.3
+  hero:
+    - { kit: heart, whole: true, scale: 2.3, pos: [0, 1.12, -0.3] }
+    - { figure: child-kneel, size: 1.35, pos: [-0.88, 0, 0.1], face: 0.45, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    - { figure: child-girl-kneel, size: 1.35, pos: [0.88, 0, 0.1], face: -0.2, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a8ad0", belt: "#3f6cb0", shoes: "#3a2a20" } }
+stage:
+  set: sisters-garden
+  cast:
+    sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+    # the class is a mix of children (his note, Dec 21)
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a8ad0", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Prayer" }
+  away:
+    cradle:
+      set: cradle-room
+      cast:
+        mama: { body: woman, figure: woman-idle, mark: mother, recolor: { "#3399cc": skin }, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#b07a4c", dress: "#c8586a", belt: "#7a2f3a", shoes: "#3a2a20" } }
+        papa: { body: man-beard, figure: man-beard-idle, mark: father, recolor: { "#3399cc": skin }, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#a8703e", shirt: "#3f7a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    temple:
+      set: temple-two-men
+      cast:
+        proud: { body: man-beard, figure: joseph-idle, mark: proud, pose: arms-crossed, recolor: { "#b8863b": "#2f4a8a", "#3f6b4a": "#e8dcc0" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+        humble: { body: man-beard, figure: joseph-idle, mark: humble, recolor: { "#b8863b": "#8a7258", "#3f6b4a": "#a89478" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        w1: { body: woman, figure: woman-veil-idle, mark: far-1, pose: pray-standing, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#7a3a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        b1: { body: child, figure: samuel-idle, mark: far-2, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        m1: { body: man, figure: john-fisherman-idle, mark: far-3, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+    corner:
+      set: family-corner
+      cast:
+        pa: { body: man, figure: man-idle, mark: pa, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e0b888", shirt: "#4a6fa8", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ma: { body: woman, figure: woman-idle, mark: ma, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#4f8a5a", belt: "#2f5a3a", shoes: "#3a2a20" } }
+        dau: { body: child-girl, figure: child-girl-idle, mark: dau, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e88aa8", shoes: "#3a2a20" } }
+        son: { body: child, figure: child-idle, mark: son, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#e0b888", shirt: "#e8574a", shoes: "#3a2a20" } }
+        gran: { body: woman, figure: old-woman-idle, mark: gran, recolor: { "#3399cc": skin }, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#e0b888", dress: "#7a5a9a", belt: "#4a3a6a", shoes: "#3a2a20" } }
+    yard:
+      set: school-prayer
+      cast:
+        ann: { body: child-girl, figure: child-girl-idle, mark: side-r, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#8a5ab8", shoes: "#3a2a20" } }
+        leo: { body: child, figure: child-idle, mark: side-l, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3a78c2", shoes: "#3a2a20" } }
+    bed:
+      set: bedtime-prayer
+      night: true
+      cast:
+        ben: { body: child, figure: child-idle, mark: kneel-1, pose: pray, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#4f86c8", shoes: "#3a2a20" } }
+        dad-b: { body: man-beard, figure: man-beard-idle, mark: stand-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#a8503a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    lake:
+      set: lake-prayer
+      cast:
+        opa: { body: man, figure: old-man-idle, mark: opa, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#aaaaaa", eyes: "#2a1a10", skin: "#c89060", shirt: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ina: { body: child-girl, figure: child-girl-idle, mark: ina, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#f0b632", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  # 1. Talking with God, and listening to him
+  - id: lead-1
+    say: Welcome to our garden! I'm so glad you came. Today, let's learn about prayer. What is prayer? An Eastern Catholic catechism says
+    cues:
+      - { at: 0, camera: talk, card: none, show: [sister, kid, board], sister: wave, kid: hands-back }
+      - { at: Today, sister: stand }
+      - { at: What is prayer, sister: think, kid: think }
+
+  - id: quote-1
+    say: Prayer is a conversation with God initiated not by us but by God.
+    quote: { cite: Christ – Our Pascha 800, highlight: "conversation with God" }
+    cues:
+      - { at: 0, card: quote, sister: point, kid: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      A conversation is talking and listening. And God starts it! Look at this baby. Her mother and father talk to her with love, long
+      before she can say a word. She listens. And one day, she will talk, too. God speaks to us first, most of all in Jesus, his Son. So we
+      listen to God, and we talk to him, too.
+    cues:
+      - { at: 0, sister: hands-back }
+      - { at: Look at, go: cradle, camera: wide, mama: { head: down }, papa: { head: down } }
+      - { at: She listens, camera: cradle }
+      - { at: God speaks, go: home, camera: wide, sister: stand, kid: hands-back }
+      - { at: So we, sister: pray-standing }
+
+  - id: what
+    say: "What is prayer? winning a game, talking with God and listening to him, or taking a nap?"
+    ask:
+      choose:
+        - { text: "Winning a game", say: "winning a game" }
+        - { text: "Talking with God and listening to him", say: "talking with God and listening to him" }
+        - { text: "Taking a nap", say: "taking a nap" }
+      answer: 2
+      recap: { say: "What is prayer? winning a game, talking with God and listening to him, or taking a nap?", q: "What is prayer?", cues: [{ at: 0, sister: think, kid: think }, { at: taking a, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back }
+
+  # 2. A humble heart
+  - id: lead-2
+    say: Talking with God, and listening to him! And how should we come to God? With a humble heart. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
+      - { at: And how, camera: talk, sister: think }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-2
+    say: humility is the foundation of prayer.
+    quote: { cite: Catechism 2559, highlight: "humility" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Jesus told a story about it. Two men went to the Temple to pray. One was proud. He said, thank you, God, that I am better than other people.
+      The other man had done wrong things, and he was sorry. He stood far away, with his head bowed low. He said, God, have mercy on me. Jesus said, it was the humble
+      man who went home right with God.
+    cues:
+      - { at: 0, go: temple, camera: wide, sister: stand }
+      - { at: One was proud, camera: proud, proud: { head: up } }
+      - { at: The other man, camera: humble, humble: { eyes: sad } }
+      - { at: with his head, humble: { head: down } }
+      - { at: He said God have, humble: { pose: pray-standing } }
+      - { at: Jesus said, camera: wide }
+
+  - id: humble
+    say: "How did the humble man pray? he asked God for mercy, he showed off, or he fell asleep?"
+    ask:
+      choose:
+        - { text: "He asked God for mercy", say: "he asked God for mercy" }
+        - { text: "He showed off", say: "he showed off" }
+        - { text: "He fell asleep", say: "he fell asleep" }
+      answer: 1
+      recap: { say: "How did the humble man pray? he asked God for mercy, he showed off, or he fell asleep?", q: "How did the humble man pray?", cues: [{ at: 0, sister: hands-back, kid: hands-back }, { at: he fell, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: think, kid: hands-back }
+
+  # 3. What we can say
+  - id: lead-3
+    say: He asked God for mercy! So what can we say when we pray? The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
+      - { at: So what, camera: talk, sister: hands-back, kid: think }
+
+  - id: quote-3
+    say: Prayer is the raising of one's mind and heart to God or the requesting of good things from God.
+    quote: { cite: Catechism 2559, highlight: "heart to God" }
+    cues:
+      - { at: 0, card: quote, sister: point, kid: stand }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      So we lift up our hearts to God, and we tell him everything. We can say, thank you, God, for my family. We can say, I'm sorry I was mean today. We can say, please help
+      my friend who is sick. And we can say, I love you, God.
+    cues:
+      - { at: 0, go: corner, camera: wide, sister: stand }
+      - { at: thank you, camera: close }
+      - { at: I'm sorry, son: { head: down, eyes: sad } }
+      - { at: please help, son: { pose: pray-standing, eyes: normal, head: ahead }, gran: pray-standing }
+      - { at: And we can, camera: wide }
+
+  - id: say
+    say: "Which one is a prayer? look how great I am, go away, or thank you, God?"
+    ask:
+      choose:
+        - { text: "Look how great I am!", say: "look how great I am" }
+        - { text: "Go away!", say: "go away" }
+        - { text: "Thank you, God!", say: "thank you, God" }
+      answer: 3
+      recap: { say: "Which one is a prayer? look how great I am, go away, or thank you, God?", q: "Which one is a prayer?", cues: [{ at: 0, sister: stand, kid: think }, { at: or thank, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: stand }
+
+  # 4. Any time, any place
+  - id: lead-4
+    say: Thank you, God! That is a beautiful prayer. So when is a good time to pray? The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, sister: stand, kid: hands-back }
+      - { at: So when, camera: talk, sister: think }
+
+  - id: quote-4
+    say: It is always possible to pray.
+    quote: { cite: Catechism 2743, highlight: "always" }
+    cues:
+      - { at: 0, card: quote, sister: point }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Always! You can pray at school. You can pray at bedtime. You can pray outside, by a big blue lake. God always hears you. He may not give us just what
+      we ask for. But he loves us, and he gives us what is truly good.
+    cues:
+      - { at: 0, sister: stand }
+      - { at: You can pray at school, go: yard, camera: two }
+      - { at: You can pray at bedtime, go: bed, camera: praying }
+      - { at: You can pray outside, go: lake, camera: two }
+      - { at: He may not, go: home, camera: wide, sister: hands-back, kid: stand }
+      - { at: But he loves, sister: pray-standing }
+
+  - id: where
+    say: "Where can we pray? only in church, anywhere we are, or only in our bedroom?"
+    ask:
+      choose:
+        - { text: "Only in church", say: "only in church" }
+        - { text: "Anywhere we are", say: "anywhere we are" }
+        - { text: "Only in our bedroom", say: "only in our bedroom" }
+      answer: 2
+      recap: { say: "Where can we pray? only in church, anywhere we are, or only in our bedroom?", q: "Where can we pray?", cues: [{ at: 0, sister: think, kid: hands-back }, { at: or only, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back }
+
+  - id: teach
+    say: >-
+      Anywhere! Now you're the teacher. What is prayer? Which sentence goes on the board? Prayer is talking with God. Prayer is showing off. Or, prayer is only for grown-ups?
+    ask:
+      choose:
+        - { text: "Prayer is talking with God.", say: "Prayer is talking with God" }
+        - { text: "Prayer is showing off.", say: "Prayer is showing off" }
+        - { text: "Prayer is only for grown-ups.", say: "prayer is only for grown-ups" }
+      answer: 1
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? God always hears us when we pray."
+        q: "True or false? God always hears us when we pray."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, sister: hands-back, kid: think }, { at: when we pray, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], sister: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What is, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, sister: hands-back }
+      - { at: Prayer is showing, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, sister: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", sister: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, sister: stand }
+
+  - id: goodbye
+    say: Great remembering! Today, tell God one thing you are thankful for. Next time, we will learn some ways to pray. Goodbye!
+    cues:
+      - { at: 0, camera: end, sister: stand, kid: stand, s1: stand }
+      - { at: Today, sister: pray-standing, kid: pray-standing, s1: pray-standing }
+      - { at: Next time, sister: hands-back, kid: stand, s1: stand }
+      - { at: Goodbye, sister: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: gift, label: "Catechism of the Catholic Church (what is prayer?)", url: "https://www.vatican.va/archive/ENG0015/__P8Z.HTM" }
+  - { id: petition, label: "Catechism of the Catholic Church (asking forgiveness and help)", url: "https://www.vatican.va/archive/ENG0015/__P97.HTM" }
+  - { id: thanks, label: "Catechism of the Catholic Church (thanking God)", url: "https://www.vatican.va/archive/ENG0015/__P99.HTM" }
+  - { id: trust, label: "Catechism of the Catholic Church (trusting God when we ask)", url: "https://www.vatican.va/archive/ENG0015/__P9R.HTM" }
+  - { id: love, label: "Catechism of the Catholic Church (persevering in love)", url: "https://www.vatican.va/archive/ENG0015/__P9S.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Prayer is a conversation with God, and God speaks first, as parents talk to a baby in the cradle.
+    in: [lead-1, quote-1, explain-1, what, teach]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 800, text: "Prayer is a conversation with God initiated not by us but by God." }
+      - { from: cop, cite: Christ – Our Pascha 800, text: "When parents lean over a cradle and talk" }
+      - { from: cop, cite: Christ – Our Pascha 801, text: "the conversation begins not with our words, but rather with our listening" }
+    note: God speaks to us "through his Son" (Christ – Our Pascha 800, from Hebrews 1).
+  - says: We pray with a humble heart, like the tax collector in Jesus' story.
+    in: [lead-2, quote-2, explain-2, humble]
+    quotes:
+      - { from: gift, cite: CCC 2559, text: "humility is the foundation of prayer" }
+      - { from: petition, cite: CCC 2631, text: "The first movement of the prayer of petition is asking forgiveness, like the tax collector in the parable" }
+    note: Luke 18:9-14, told in Sister's own words. "Right with God" is Jesus' "justified". The lesson says only "one proud man" and "the other man", so it is not about any people or group.
+  - says: We lift up our hearts to God, and we can thank him, say sorry, ask for help and tell him we love him.
+    in: [lead-3, quote-3, explain-3, say]
+    quotes:
+      - { from: gift, cite: CCC 2559, text: "Prayer is the raising of one's mind and heart to God or the requesting of good things from God." }
+      - { from: thanks, cite: CCC 2638, text: "every event and need can become an offering of thanksgiving" }
+  - says: We can always pray. God always hears us, and he gives what is truly good, not always what we ask.
+    in: [lead-4, quote-4, explain-4, where, teach]
+    quotes:
+      - { from: love, cite: CCC 2743, text: "It is always possible to pray" }
+      - { from: trust, cite: CCC 2737, text: "Do not be troubled if you do not immediately receive from God what you ask him; for he desires to do something even greater for you" }
