@@ -33,10 +33,14 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 
 ![Abraham's head tipped back to look at the stars](img/head-tilt.jpg)
 
+| **People speak their own lines** | A lesson names other voices (`voice.cast`) and a section gives words to them (`voices: { "Come, and you": jesus }`): the voice changes there, even mid-sentence, and the narrator goes on after. | `parts_of` in `workshop/three/voice.py`; `saints-3d` lessons |
+
 ## Scenes
 
 | Trick | What it does | Where |
 |---|---|---|
+| **A shared place, dressed as another** | A new set calls an old one, hides what's in the way (`near`), takes its solids along (`without`) and adds its own landmark: the lake shore becomes Patras (temple, X cross) and India (palms, church). | `workshop/three/kits/saints.js` |
+| **Trodden sand** | One-block bumps of an instanced floor are pushed down where people stand, so no feet sink and no block hides them. | `andrew-jordan` in `saints.js` |
 | **Things appear as the story goes** | A prop with `from` (0…1 of the scene) grows in at that moment. Islands, then palms, then sun… | scene props, `jesse-scenes.js` |
 | **Effects start and stop** | `from` / `until` on an effect: rain stops, then the rainbow comes. | scene `fx` |
 | **Stars fill the sky** | `grow: true` shows more stars as the scene plays ("count the stars"). | `effect()` stars, `jesse-play.js` |

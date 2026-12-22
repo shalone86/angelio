@@ -23,11 +23,11 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
 
 ## First three: John, Andrew, Thomas (started Dec 22, 2026)
 
-**Status:** scripts and scenes being written on branch `claude/ecstatic-carson-ujjk9y`. Nothing is voiced or sent yet.
-**Next step:** `workshop/courses/saints-3d/` + `workshop/three/kits/saints.js`, then voices (on his Mac), then he reviews all three at once.
+**Status:** scripts, places and scenes made and checked on branch `claude/ecstatic-carson-ujjk9y`; voices being made. Nothing is sent yet.
+**Next step:** he reviews all three drafts at once; fix his notes; send each one only after he approves it.
 
 **His picks (Dec 22):** an animated life story told by a narrator, in the saint's own world: no teacher, no classroom.
-Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for men: `qwen:men-saints` (his pick, Dec 19).
+Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for men: `qwen:men-saints` (his pick, Dec 19). The people in the story speak their own lines in their own voices (his wish, Dec 22).
 
 | Saint | Scenes (reused sets) | New |
 |---|---|---|
