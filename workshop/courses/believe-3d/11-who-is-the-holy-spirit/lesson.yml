@@ -1,0 +1,348 @@
+# The eleventh "What We Believe" lesson, a 3D click-along (Dec 21, 2026). Home base is the classroom; it cuts away to the river
+# Jordan (the dove), the upper room at Pentecost (the wind, the light, a flame over each one), a square in Jerusalem (Peter and
+# the crowd), an Eastern baptism with Chrismation, and a Roman Catholic Confirmation. The Holy Spirit is shown only by his
+# signs, never as a person or a ghost; God the Father is not drawn. No intro or outro. Computer voice. All characters are his.
+title: Who Is the Holy Spirit?
+slug: who-is-the-holy-spirit
+status: reviewed
+course: believe-3d
+number: 11
+excerpt: >-
+  The Holy Spirit is God! He came at Pentecost with a strong wind and flames like fire, he made the apostles brave, and he comes to us, too. For kids.
+watch_id: who-is-the-holy-spirit
+kits: [believe, places-bible, places-world, east, latin, places, the-cross, ascension, pentecost]
+kicker: What We Believe · Lesson 11
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
+  lead: "Who Is"
+  title: "The Holy Spirit?"
+  cam: [0.0, 0.04, 1.0]
+  zoom: 1.15
+  hero:
+    - { figure: mary-pray, size: 1.2, pos: [0, 0, 0.1], face: 0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: peter-fisherman-idle, size: 1.2, pos: [-1.15, 0, -0.1], face: 0.2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: james-fisherman-idle, size: 1.2, pos: [1.15, 0, -0.1], face: -0.2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+    - { kit: pentecost-flame, seed: 0, scale: 1.35, pos: [0, 1.34, 0.1] }
+    - { kit: pentecost-flame, seed: 1, scale: 1.35, pos: [-1.15, 1.34, -0.1] }
+    - { kit: pentecost-flame, seed: 2, scale: 1.35, pos: [1.15, 1.34, -0.1] }
+stage:
+  set: classroom-quote
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#d8483a", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e88a3a", shoes: "#3a2a20" } }
+    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#c8843a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f8a6a", shoes: "#5a3a1e" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "The Holy Spirit" }
+    globe: { kit: globe, mark: table }
+  away:
+    jordan:
+      set: jordan-white-dove
+      cast:
+        jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        baptist: { body: man-beard, figure: john-baptist-idle, mark: john, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+    room:                       # the friends look just as they did in "What Is the Ascension?"; Matthias makes them twelve again
+      set: pentecost-room
+      cast:
+        mary: { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        peter: { body: man, figure: peter-fisherman-idle, mark: s9, pose: pray-standing, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew: { body: man, figure: andrew-fisherman-idle, mark: s3, pose: hands-back, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james: { body: man-beard, figure: james-fisherman-idle, mark: s4, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john: { body: man, figure: john-fisherman-idle, mark: s10, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        philip: { body: man-beard, figure: joseph-idle, mark: s2, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart: { body: man-beard, figure: joseph-idle, mark: s5, pose: pray-standing, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew: { body: man-beard, figure: man-beard-idle, mark: s8, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        thomas: { body: man, figure: man-idle, mark: s11, pose: hands-back, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james-2: { body: man-beard, figure: man-beard-idle, mark: s1, pose: think, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        jude: { body: man, figure: man-idle, mark: s6, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        simon: { body: man-beard, figure: man-beard-idle, mark: s12, pose: arms-crossed, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        matthias: { body: man, figure: man-idle, mark: s7, pose: pray-standing, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#b88050", shirt: "#c8a060", belt: "#4a3020", shoes: "#5a4030" } }
+    square:
+      set: jerusalem-square
+      cast:
+        peter-q: { body: man, figure: peter-fisherman-idle, poses: { bless: peter-fisherman-teach }, mark: peter, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-q: { body: man, figure: john-fisherman-idle, mark: a1, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        james-q: { body: man-beard, figure: james-fisherman-idle, mark: a2, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        matthew-q: { body: man-beard, figure: man-beard-idle, mark: a3, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        thomas-q: { body: man, figure: man-idle, mark: a4, pose: hands-back, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        c1: { body: man-beard, figure: joseph-idle, mark: l1, recolor: { "#b8863b": "#2f5a8a", "#3f6b4a": "#e0c890" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        c2: { body: woman, figure: woman-veil-idle, mark: l2, recolor: { "#f4efe6": "#d8a040" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6a4028", dress: "#a83a2a", belt: "#e0b050", shoes: "#3a2a20" } }
+        c3: { body: man, figure: shepherd-idle, mark: l3, pose: think, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
+        c4: { body: child-girl, figure: child-girl-idle, mark: l6, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#d8a040", shoes: "#5a3b26" } }
+        c5: { body: man-beard, figure: man-beard-idle, mark: l5, pose: arms-crossed, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080", shirt: "#5a7a4a", belt: "#4a3020", shoes: "#5a3b26" } }
+        c6: { body: woman, figure: naomi-idle, mark: l4, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#d8a878" } }
+        c8: { body: woman, figure: woman-veil-idle, mark: r1, recolor: { "#f4efe6": "#5a7aa0" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080", dress: "#c8a878", belt: "#4a3020", shoes: "#3a2a20" } }
+        c9: { body: man-beard, figure: joseph-idle, mark: r2, recolor: { "#b8863b": "#8a3a4a", "#3f6b4a": "#d8d0c0" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#c68c5a" } }
+        c10: { body: man, figure: man-idle, mark: r3, pose: hands-back, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#f0e8d8", belt: "#a8323a", shoes: "#5a3b26" } }
+        c11: { body: child, figure: samuel-idle, mark: r6, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        c12: { body: man, figure: shepherd-idle, mark: r5, recolor: { "#e6d8b5": "#c8584a", "#6b4a2b": "#e8d8b0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e8dcc0", shoes: "#5a3b26" } }
+        c13: { body: woman, figure: woman-veil-idle, mark: r4, recolor: { "#f4efe6": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#5a4a8a", belt: "#c8a050", shoes: "#3a2a20" } }
+    east:
+      set: chrismation-church
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-oil, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        god-e: { body: woman, figure: woman-veil-idle, pose: hold-out, mark: holder, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878", dress: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        mom-e: { body: woman, figure: woman-idle, mark: kin-r, pose: pray-standing, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-e: { body: man, figure: man-idle, mark: kin-l, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#4a7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gma-e: { body: grandmother, figure: grandmother-idle, mark: kin-2l, look: { eyes: "#2a1a10", skin: "#e0b890", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        sis-e: { body: child-girl, figure: child-girl-idle, mark: kin-2r, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878", dress: "#f0b632", shoes: "#3a2a20" } }
+    west:
+      set: confirmation-church
+      cast:
+        bishop-w: { body: man, figure: bishop-mass-idle, mark: bishop, look: { hair: "#6a6a6a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#b8222a" } }
+        girl-w: { body: child-girl, figure: child-girl-idle, size: 0.92, mark: candidate, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f4f1e8", shoes: "#3a2a20" } }
+        sponsor-w: { body: woman, figure: woman-idle, mark: sponsor, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3a6a8a", belt: "#2a2020", shoes: "#2a2020" } }
+        boy-w: { body: child, figure: child-idle, size: 0.92, mark: next-1, pose: pray-standing, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#f4f1e8", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Who he is
+  - id: lead-1
+    say: Can you see the wind? No! But you can see the leaves dance. We can't see the Holy Spirit either. So who is he? The Catechism says
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave, kid: hands-back }
+      - { at: But you can, dad: stand }
+      - { at: So who, dad: think, kid: think }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-1
+    say: the Holy Spirit is one of the persons of the Holy Trinity
+    quote: { cite: Catechism 685, highlight: one of the persons }
+    cues:
+      - { at: 0, camera: quote, card: quote, dad: hands-back, kid: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      The Father is God. The Son is God. And the Holy Spirit is God. One God in three Persons!
+      He gives us signs that we can see. When Jesus was baptized in the river Jordan, the Holy Spirit came down like a dove.
+    cues:
+      - { at: 0, camera: host, dad: stand }
+      - { at: One God, dad: point, kid: arms-crossed }
+      - { at: When Jesus, go: jordan, camera: wide, light: jordan.open }
+      - { at: in the river, light: jordan.dove }
+
+  - id: who
+    say: "Who is the Holy Spirit? A star, a king, or God?"
+    ask:
+      choose:
+        - { text: "A star", say: "A star" }
+        - { text: "A king", say: "a king" }
+        - { text: "God", say: "God" }
+      answer: 3
+      recap: { say: "Who is the Holy Spirit? A star, a king, or God?", q: "Who is the Holy Spirit?", cues: [{ at: 0, dad: think, kid: think }, { at: a king, s1: hands-back }] }
+    cues: []
+
+  # 2. Pentecost
+  - id: lead-2
+    say: He is God! After Jesus went up to heaven, his friends waited and prayed with Mary, his mother. Then came the day of Pentecost! The Catechism says
+    cues:
+      - { at: 0, go: room, camera: wide }
+      - { at: waited and, john: { head: right }, philip: { head: left } }
+      - { at: Then came, john: { head: ahead }, philip: { head: ahead } }
+
+  - id: quote-2
+    say: the Holy Spirit rests on the disciples on the morning of Pentecost and fills them with himself
+    quote: { cite: Catechism 696, highlight: fills them with himself }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      First came a sound from heaven, like a strong wind! It filled the whole house. Then they saw what looked like flames of
+      fire. One came to rest over each of them. It was a sign. The Holy Spirit had come!
+    cues:
+      - { at: 0, light: spirit.wind, james-2: { pose: stand, head: up-left }, thomas: { pose: stand, head: up-right }, simon: { pose: stand, head: up-right }, andrew: { pose: stand, head: right }, peter: { head: left }, matthew: { head: up-left } }
+      - { at: It filled, philip: { head: up-left }, bart: { head: up-right }, jude: { head: up-right } }
+      - { at: Then they saw, light: spirit.light, mary: { head: ahead }, peter: { head: ahead }, andrew: { pose: pray-standing, head: ahead }, james-2: { pose: pray-standing, head: ahead }, thomas: { pose: pray-standing, head: ahead }, simon: { pose: pray-standing, head: ahead }, philip: { pose: pray-standing, head: ahead }, bart: { head: ahead }, jude: { head: ahead }, matthew: { head: ahead } }
+      - { at: flames of, light: spirit.fire }
+      - { at: One came, unlight: spirit.wind }
+
+  - id: flames
+    say: "What did they see over each one? Flames like fire, snowflakes, or butterflies?"
+    ask:
+      choose:
+        - { text: "Flames like fire", say: "Flames like fire" }
+        - { text: "Snowflakes", say: "snowflakes" }
+        - { text: "Butterflies", say: "butterflies" }
+      answer: 1
+      recap: { say: "What did they see over each one? Flames like fire, snowflakes, or butterflies?", q: "At Pentecost, what did they see over each one?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: butterflies, s2: think }] }
+    cues: []
+
+  # 3. He made them brave
+  - id: lead-3
+    say: Flames like fire! Now look at Peter. Once he was afraid to say he knew Jesus. But now he stood before a big crowd! An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: room, camera: wide }
+      - { at: Now look, go: home, camera: host, dad: stand, kid: pockets }
+      - { at: But now, go: square, camera: wide }
+
+  - id: quote-3
+    say: The apostles are inspired by the Holy Spirit to preach Christ boldly
+    quote: { cite: Christ – Our Pascha 263, highlight: boldly }
+    cues:
+      - { at: 0, camera: friends, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Boldly means bravely! Peter told them, Jesus died, and God raised him up! The people came from many lands, but
+      everyone heard it in his own language. That day, about three thousand people were baptized!
+    cues:
+      - { at: 0, peter-q: bless }
+      - { at: The people came, camera: wide, c1: { head: left }, c9: { head: right }, c10: { head: right } }
+      - { at: everyone heard, c1: { head: right }, c2: { head: left }, c8: { pose: pray-standing, head: right }, c12: { head: left }, c5: stand }
+      - { at: That day, c2: { pose: pray-standing, head: left }, c5: pray-standing, c10: pray-standing, c1: { head: left } }
+
+  - id: brave
+    say: "What did the Holy Spirit help Peter do? Take a nap, tell everyone about Jesus, or build a boat?"
+    ask:
+      choose:
+        - { text: "Take a nap", say: "Take a nap" }
+        - { text: "Tell everyone about Jesus", say: "tell everyone about Jesus" }
+        - { text: "Build a boat", say: "build a boat" }
+      answer: 2
+      recap: { say: "What did the Holy Spirit help Peter do? Take a nap, tell everyone about Jesus, or build a boat?", q: "What did the Holy Spirit help Peter do?", cues: [{ at: 0, dad: stand, kid: hands-back }, { at: tell everyone, s1: think }] }
+    cues: []
+
+  # 4. He comes to us
+  - id: lead-4
+    say: He told everyone! Does the Holy Spirit come to us, too? Yes, he does! The Eastern catechism says
+    cues:
+      - { at: 0, go: home, camera: host, dad: hands-back, kid: stand }
+      - { at: Does the, dad: think }
+      - { at: "Yes, he", dad: point }
+
+  - id: quote-4
+    say: every baptized person receives the coming of the Holy Spirit, as did the apostles at Pentecost
+    quote: { cite: Christ – Our Pascha 424, highlight: every baptized person }
+    cues:
+      - { at: 0, camera: quote, card: quote, dad: stand, kid: think }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      He comes to us in Baptism. Then we are sealed with holy oil, and he makes us strong! In Eastern churches, even babies
+      are sealed, right after Baptism. That is called Chrismation! In Roman Catholic churches, it is usually for older
+      children. That is called Confirmation. It is the same gift! The Holy Spirit lives in us, and he helps us to pray, to
+      love, and to be brave.
+    cues:
+      - { at: 0, go: east, camera: oil, holds: { baby: god-e }, god-e: hold-out }
+      - { at: even babies, priest-e: bless, light: gift.light }
+      - { at: In Roman, go: west, camera: seal }
+      - { at: That is called Confirmation, bishop-w: bless, light: gift.light-west }
+      - { at: The Holy Spirit lives, go: home, camera: wide, dad: point, kid: hands-back }
+      - { at: to pray, dad: pray-standing, kid: pray-standing }
+
+  - id: help
+    say: "What does the Holy Spirit help us do? Win every game, sleep all day, or pray, love, and be brave?"
+    ask:
+      choose:
+        - { text: "Win every game", say: "Win every game" }
+        - { text: "Sleep all day", say: "sleep all day" }
+        - { text: "Pray, love, and be brave", say: "pray, love, and be brave" }
+      answer: 3
+      recap: { say: "What does the Holy Spirit help us do? Win every game, sleep all day, or pray, love, and be brave?", q: "What does the Holy Spirit help us do?", cues: [{ at: 0, dad: hands-back, kid: think }, { at: sleep all, s2: arms-crossed }] }
+    cues:
+      - { at: 0, dad: stand, kid: stand }
+
+  - id: teach
+    say: >-
+      Now you're the teacher! Which sentence goes on the board?
+      The Holy Spirit is only the wind. The Holy Spirit is God, and he helps us. Or, the Holy Spirit is far away?
+    ask:
+      choose:
+        - { text: The Holy Spirit is only the wind., say: The Holy Spirit is only the wind }
+        - { text: "The Holy Spirit is God, and he helps us.", say: "The Holy Spirit is God, and he helps us" }
+        - { text: The Holy Spirit is far away., say: the Holy Spirit is far away }
+      answer: 2
+      write: board
+      hold: 4
+      recap:
+        say: True or false? The Holy Spirit is only a bird.
+        q: "True or false? The Holy Spirit is only a bird."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: only a bird, s2: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: the teacher, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, dad: hands-back }
+      - { at: is only the wind, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, dad: pockets, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", dad: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, dad: stand }
+
+  - id: goodbye
+    say: Great remembering! When you need to be brave, you can pray. Come, Holy Spirit! See you next time.
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: stand, s1: stand }
+      - { at: When you need, dad: point }
+      - { at: "Come, Holy", dad: pray-standing, kid: pray-standing, s1: pray-standing }
+      - { at: See you, dad: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: ccc, label: "Catechism of the Catholic Church (I believe in the Holy Spirit)", url: "https://www.vatican.va/archive/ENG0015/__P1Y.HTM" }
+  - { id: god, label: "Catechism of the Catholic Church (the Son and the Spirit)", url: "https://www.vatican.va/archive/ENG0015/__P20.HTM" }
+  - { id: signs, label: "Catechism of the Catholic Church (the symbols of the Holy Spirit)", url: "https://www.vatican.va/archive/ENG0015/__P21.HTM" }
+  - { id: conf, label: "Catechism of the Catholic Church (Confirmation, East and West)", url: "https://www.vatican.va/archive/ENG0015/__P3Q.HTM" }
+  - { id: church, label: "Catechism of the Catholic Church (Pentecost)", url: "https://www.vatican.va/archive/ENG0015/__P24.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: The Holy Spirit is God, one of the three Persons of the Holy Trinity. He came down on Jesus at the Jordan like a dove.
+    in: [lead-1, quote-1, explain-1, who, teach]
+    quotes:
+      - { from: ccc, cite: CCC 685, text: "the Holy Spirit is one of the persons of the Holy Trinity" }
+      - { from: god, cite: CCC 689, text: "is truly God." }
+      - { from: conf, cite: CCC 1286, text: "The descent of the Holy Spirit on Jesus at his baptism by John was the sign that this was he who was to come" }
+  - says: At Pentecost there was the sound of a strong wind, and tongues as of fire rested on each of them.
+    in: [lead-2, quote-2, explain-2, flames]
+    quotes:
+      - { from: signs, cite: CCC 696, text: "the Holy Spirit rests on the disciples on the morning of Pentecost and fills them with himself" }
+      - { from: cop, cite: Christ – Our Pascha 257, text: "the signs indicating the descent of the Holy Spirit upon the apostles were" }
+    note: Acts 1:12-14, 1:26 (Matthias) and 2:1-4, told in our own words. Acts says they were in one house; the upper room and Mary among them are how the Church remembers it and paints it.
+  - says: The Holy Spirit made the apostles brave; Peter preached, each heard in his own language, and about three thousand were baptized.
+    in: [lead-3, quote-3, explain-3, brave]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 263, text: "The apostles are inspired by the Holy Spirit to preach Christ boldly" }
+      - { from: conf, cite: CCC 1287, text: "Those who believed in the apostolic preaching and were baptized received the gift of the Holy Spirit in their turn." }
+      - { from: cop, cite: Christ – Our Pascha 262, text: "in our own native language" }
+    note: Acts 2:5-41. Peter's denial is Luke 22:54-62.
+  - says: He comes to us in Baptism and in Confirmation, called Chrismation in the East; babies receive it there right after Baptism.
+    in: [lead-4, quote-4, explain-4]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 424, text: "every baptized person receives the coming of the Holy Spirit, as did the apostles at Pentecost" }
+      - { from: cop, cite: Christ – Our Pascha 428, text: "The Rite of Chrismation is performed immediately after Baptism" }
+      - { from: conf, cite: CCC 1289, text: "For this reason the Eastern Churches call this sacrament Chrismation" }
+      - { from: conf, cite: CCC 1290, text: "In the West the desire to reserve the completion of Baptism to the bishop caused the temporal separation of the two sacraments." }
+  - says: He lives in us and helps us to pray, to love and to be brave.
+    in: [explain-4, help, goodbye]
+    quotes:
+      - { from: church, cite: CCC 733, text: "God's love has been poured into our hearts through the Holy Spirit who has been given to us." }
+      - { from: church, cite: CCC 741, text: "The Holy Spirit, the artisan of God's works, is the master of prayer." }
+      - { from: cop, cite: Christ – Our Pascha 263, text: "spoke the word of God with boldness" }
