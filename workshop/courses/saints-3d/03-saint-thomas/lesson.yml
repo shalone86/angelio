@@ -255,6 +255,8 @@ sources:
   - { id: b16, label: "Pope Benedict XVI, General Audience on Thomas the twin", url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2006/documents/hf_ben-xvi_aud_20060927.html" }
   - { id: cathen, label: "Catholic Encyclopedia: St. Thomas the Apostle", url: "https://www.newadvent.org/cathen/14658b.htm" }
   - { id: mci, label: "Metropolitan Cantor Institute: Menaion, October 6", url: "https://mci.archpitt.org/menaion/10-06.html" }
+  - { id: vnews, label: "Vatican News: Saint Thomas, Apostle", url: "https://www.vaticannews.va/en/saints/07/03/st--thomas--apostle.html" }
+  - { id: franciscan, label: "Franciscan Media: Saint Thomas", url: "https://www.franciscanmedia.org/saint-of-the-day/saint-thomas/" }
   - { id: letter, label: "Pope Francis, Letter to the Bishops of India, October 9, 2017", url: "https://www.vatican.va/content/francesco/en/letters/2017/documents/papa-francesco_20171009_vescovi-india.html" }
 
 claims:
@@ -282,4 +284,6 @@ claims:
     note: "The palace is from the old Acts of Thomas, a legend, so the lesson says story."
   - says: His feast is October 6 in Byzantine churches and July 3 in the Latin Church.
     in: [goodbye]
-    note: "October 6: Metropolitan Cantor Institute, Menaion. July 3 is from the General Roman Calendar; check it before approval."
+    quotes:
+      - { from: franciscan, cite: "Franciscan Media, Saint Thomas", text: "Saint of the Day for July 3" }
+    note: "October 6: Metropolitan Cantor Institute, Menaion. July 3 is also in Vatican News."

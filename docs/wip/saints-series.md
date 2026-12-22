@@ -40,4 +40,6 @@ Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for 
 - **Say it is tradition, not Scripture:** John's old age in Ephesus and "Little children, love one another" (Saint Jerome),
   Andrew's X-shaped cross at Patras, Thomas in India.
 - **Same looks as other lessons:** John `john-fisherman-idle`, Andrew `andrew-fisherman-idle`, Thomas `man-idle` with a purple shirt.
-- **Other chats:** Kids Catechism 1 and 2 are on his Mac; a cloud chat can't message them, so he passes notes along.
+- **Sources he likes for saints (Dec 22):** Catholic Encyclopedia (newadvent.org), usccb.org, Franciscan Media, Vatican News "Saints"
+  (vaticannews.va/en/saints).
+- **Other chats:** the note for them is `docs/wip/saints-chat-note.md`. Kids Catechism 1 and 2 are on his Mac; a cloud chat can't message them, so he passes notes along.
