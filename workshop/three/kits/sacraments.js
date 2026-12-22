@@ -80,7 +80,7 @@
     for (const dx of [-0.17, 0.17]) for (const [h, d, y, z] of [[0.004, 0.8, 0.784, -1.45], [0.25, 0.004, 0.66, -1.052]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.025, h, d), m); b.position.set(0.2 + dx, y, z); scene.add(b); }
     scene.add(new THREE.HemisphereLight("#fff6e8", "#8a7060", 0.24));
     const fill = new THREE.DirectionalLight("#fff2dc", 0.2); fill.position.set(1.0, 2.6, 4.5); fill.target.position.set(-0.6, 0.6, -1.2); scene.add(fill, fill.target);
-    return { ...base, marks: { ...base.marks, rug: { pos: [1.3, 0, 0.1], face: -0.35 } } };          // a step back, so the child is not cut off
+    return { ...base, marks: { ...base.marks, rug: { pos: [1.3, 0, 0.1], face: -0.35 }, "board-side": { pos: [2.0, 0, -0.68], face: -0.75 } } };          // a step back, so the child is not cut off
   };
 
   // ───────── Baptism ─────────

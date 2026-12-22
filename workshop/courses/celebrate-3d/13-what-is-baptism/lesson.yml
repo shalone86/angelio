@@ -1,0 +1,310 @@
+# "How We Celebrate" lesson 13, a 3D click-along (Dec 2026). It cuts away to the Mount of Olives (go and baptize),
+# Baptism in a Latin church and Baptism in a Byzantine church.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "What Is Baptism?"
+slug: what-is-baptism
+status: draft
+course: celebrate-3d
+number: 13
+excerpt: >-
+  Baptism makes us children of God. The water and the words, East and West, and the white garment and the candle. For kids.
+watch_id: what-is-baptism-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, sacraments]
+kicker: How We Celebrate · Sacraments
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+music: { song: praise-bright, volume: 0.08 }
+thumb:
+  bg: ["#5a1420", "#a8262f", "#d4a436"]
+  lead: "What Is"
+  title: "Baptism?"
+  cam: [0.0, 0.12, 1.0]
+  zoom: 1.25
+  hero:
+    - { kit: baptism-font, scale: 1.75, pos: [0, 0.1, 0.2] }
+
+images:
+  picture: { file: images/theophany.jpg, credit: "The Baptism of Christ, icon (late 19th century), Vetka Museum. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child-girl, figure: child-girl-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3a78c2", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#e8574a", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "Baptism", hidden: true }
+  away:
+    west:
+      set: baptism-west
+      cast:
+        priest: { body: man, figure: priest-mass-idle, mark: priest, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        leo: { body: child, figure: child-idle, mark: kid, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#ffffff", shoes: "#3a2a20" } }
+        mum-w: { body: woman, figure: woman-idle, mark: mom, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#3a78c2", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        pa-w: { body: man-beard, figure: man-beard-idle, mark: dad, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    east:
+      set: baptism-east
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-dip, pose: hold-out, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        godma: { body: woman, figure: woman-veil-idle, mark: godma, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ma-e: { body: woman, figure: woman-idle, mark: kin-r, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        pa-e: { body: man-beard, figure: man-beard-idle, mark: kin-l, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#4a7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gm-e: { body: woman, figure: old-woman-idle, mark: kin-2l, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#c89060", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        sis-e: { body: child-girl, figure: child-girl-idle, mark: kin-2r, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#f0b632", shoes: "#3a2a20" } }
+    light:
+      set: baptism-light
+      cast:
+        leo-2: { body: child, figure: child-idle, mark: kid, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#ffffff", shoes: "#3a2a20" } }
+        god: { body: man, figure: man-idle, mark: godfather, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#6a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        mum-2: { body: woman, figure: woman-idle, mark: mom, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#3a78c2", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        pr-2: { body: man, figure: priest-mass-idle, mark: priest-by, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+    olives:
+      set: mount-of-olives
+      cast:
+        lord: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-h: { body: man, figure: peter-fisherman-idle, mark: l1, pose: pray-standing, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-h: { body: man, figure: john-fisherman-idle, mark: r1, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        andrew-h: { body: man, figure: andrew-fisherman-idle, mark: l2, pose: think, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james-h: { body: man-beard, figure: james-fisherman-idle, mark: r2, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        philip-h: { body: man-beard, figure: joseph-idle, mark: l3, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart-h: { body: man-beard, figure: joseph-idle, mark: r6, pose: hands-back, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew-h: { body: man-beard, figure: man-beard-idle, mark: l4, pose: hands-back, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        thomas-h: { body: man, figure: man-idle, mark: r4, pose: think, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james-2-h: { body: man-beard, figure: man-beard-idle, mark: l5, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        jude-h: { body: man, figure: man-idle, mark: r5, pose: arms-crossed, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        simon-h: { body: man-beard, figure: man-beard-idle, mark: l6, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. A child of God
+  - id: lead-1
+    say: >-
+      Do you know the day you were baptized? It's a day to celebrate, like a birthday! So what happens to us in Baptism? The Catechism says
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
+      - { at: It's a day, dad: stand }
+      - { at: So what, camera: wide, dad: think, kid: hands-back }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-1
+    say: The newly baptized is now, in the only Son, a child of God
+    quote: { cite: Catechism 1243, highlight: "a child of God" }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      The only Son is Jesus. In Baptism, we are joined to him. So God the Father is our Father, too! And we join God's big family, the Church. Baptism is the first of the sacraments. Babies can be baptized, and children, and grown-ups, too.
+    cues:
+      - { at: 0, camera: dad, dad: stand }
+      - { at: So God the, go: west, camera: wide }
+      - { at: Babies can, go: east, camera: dip }
+
+  - id: what
+    say: "What do we become in Baptism? An angel, a child of God, or a king?"
+    ask:
+      choose:
+        - { text: "An angel", say: "An angel" }
+        - { text: "A child of God", say: "a child of God" }
+        - { text: "A king", say: "a king" }
+      answer: 2
+      recap: { say: "What do we become in Baptism? An angel, a child of God, or a king?", q: "What do we become in Baptism?", cues: [{ at: 0, dad: stand, kid: think }, { at: a king, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }]
+
+  # 2. Water and words
+  - id: lead-2
+    say: >-
+      A child of God! Before Jesus went up to heaven, he told his friends, go to all the nations, and baptize them. So we use water, and these words.
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Before Jesus, go: olives, camera: wide }
+      - { at: So we use, go: home, camera: wide, dad: point, kid: hands-back }
+
+  - id: quote-2
+    say: I baptize you in the name of the Father, and of the Son, and of the Holy Spirit.
+    quote: { cite: Catechism 1240, highlight: "in the name of the Father" }
+    cues:
+      - { at: 0, go: west, camera: wide, card: quote, priest: bless }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      In Roman Catholic churches, the priest often pours the water three times. In Eastern Catholic churches, the priest often immerses the baby in the water three times. Immerse means to dip all the way in! In the West, and in the East, it is one Baptism.
+    cues:
+      - { at: 0, camera: pour, priest: bless }
+      - { at: pours the, light: font.pour }
+      - { at: In Eastern, go: east, camera: dip }
+      - { at: immerses the, light: font.dip }
+      - { at: it is one, sis-e: wave, pa-e: stand }
+
+  - id: times
+    say: "How many times is the water poured? Three times, ten times, or a hundred times?"
+    ask:
+      choose:
+        - { text: "Three times", say: "Three times" }
+        - { text: "Ten times", say: "ten times" }
+        - { text: "A hundred times", say: "a hundred times" }
+      answer: 1
+      recap: { say: "How many times is the water poured? Three times, ten times, or a hundred times?", q: "How many times is the water poured?", cues: [{ at: 0, dad: hands-back, kid: stand }, { at: a hundred, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: stand, head: ahead } }]
+
+  # 3. New life
+  - id: lead-3
+    say: >-
+      Three times! For the Father, for the Son, and for the Holy Spirit. And what does God do for us in Baptism? The Catechism says
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: cross }
+      - { at: And what, camera: dad, dad: think }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-3
+    say: By Baptism all sins are forgiven
+    quote: { cite: Catechism 1263, highlight: "all sins" }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      All of them! Even a tiny baby needs Baptism. A baby has not done anything wrong. But since Adam and Eve turned away from God, all of us are born needing his grace. Grace is God's own life in us. In Baptism, he fills us with it, and the Holy Spirit comes to live in us!
+    cues:
+      - { at: 0, camera: dad, dad: point, kid: hands-back }
+      - { at: Even a tiny, go: east, camera: dip }
+      - { at: But since, go: home, camera: wide, dad: hands-back, kid: think }
+      - { at: Grace is, camera: dad, dad: stand }
+      - { at: and the Holy, camera: wide, dad: pray-standing, kid: pray-standing }
+
+  - id: gives
+    say: "What does God do in Baptism? He makes us taller, he gives us a crown, or he forgives our sins?"
+    ask:
+      choose:
+        - { text: "He makes us taller", say: "He makes us taller" }
+        - { text: "He gives us a crown", say: "he gives us a crown" }
+        - { text: "He forgives our sins", say: "he forgives our sins" }
+      answer: 3
+      recap: { say: "What does God do in Baptism? He makes us taller, he gives us a crown, or he forgives our sins?", q: "What does God do in Baptism?", cues: [{ at: 0, dad: point, kid: hands-back }, { at: he gives us, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: point, kid: { pose: hands-back, head: ahead } }]
+
+  # 4. The white garment and the candle
+  - id: lead-4
+    say: >-
+      He forgives our sins! Then come two beautiful gifts. Here is the first one. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Then come, camera: dad, dad: point }
+
+  - id: quote-4
+    say: The newborn in Christ is given a white garment, the baptismal robe
+    quote: { cite: "Christ – Our Pascha 422", highlight: "a white garment" }
+    cues:
+      - { at: 0, go: light, camera: light, card: quote, holds: { candle: god } }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      White means clean and new! The second gift is a candle, because Jesus is the light of the world. The godparents are there, too. They promise to help the child know Jesus and follow him.
+    cues:
+      - { at: 0, camera: light }
+      - { at: The second, god: hold-one, leo-2: { head: left } }
+      - { at: The godparents, leo-2: { head: ahead }, mum-2: pray-standing }
+
+  - id: candle
+    say: "What does the candle tell us? It is bedtime, Jesus is our light, or it is time for cake?"
+    ask:
+      choose:
+        - { text: "It is bedtime", say: "It is bedtime" }
+        - { text: "Jesus is our light", say: "Jesus is our light" }
+        - { text: "It is time for cake", say: "it is time for cake" }
+      answer: 2
+      recap: { say: "What does the candle tell us? It is bedtime, Jesus is our light, or it is time for cake?", q: "What does the candle tell us?", cues: [{ at: 0, dad: think, kid: hands-back }, { at: it is time, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }]
+
+  # teach: the child is the teacher
+  - id: teach
+    say: >-
+      Jesus is our light! Now you're the teacher. Your class wants to know what Baptism is. Which sentence goes on the board? Baptism makes us children of God, Baptism is a swimming lesson, or Baptism is only for grown-ups?
+    ask:
+      choose:
+        - { text: "Baptism makes us children of God.", say: "Baptism makes us children" }
+        - { text: "Baptism is a swimming lesson.", say: "Baptism is a swimming" }
+        - { text: "Baptism is only for grown-ups.", say: "Baptism is only" }
+      answer: 1
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? Baptism is only for grown-ups."
+        q: "True or false? Baptism is only for grown-ups."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: only for, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+      - { at: a swimming, s2: hands-back }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: hands-back, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: Great remembering! Ask your family about the day you were baptized. And thank God for making you his child! See you next time!
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: And thank, dad: point, kid: hands-back }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: ccc-a, label: "Catechism of the Catholic Church (1223)", url: "https://www.vatican.va/archive/ENG0015/__P3I.HTM" }
+  - { id: ccc-b, label: "Catechism of the Catholic Church (1229-1245)", url: "https://www.vatican.va/archive/ENG0015/__P3J.HTM" }
+  - { id: ccc-c, label: "Catechism of the Catholic Church (1246-1255)", url: "https://www.vatican.va/archive/ENG0015/__P3K.HTM" }
+  - { id: ccc-d, label: "Catechism of the Catholic Church (1262-1274)", url: "https://www.vatican.va/archive/ENG0015/__P3N.HTM" }
+  - { id: ccc-e, label: "Catechism of the Catholic Church (1213)", url: "https://www.vatican.va/archive/ENG0015/__P3G.HTM" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+
+claims:
+  - says: "Baptism makes us children of God, joined to Jesus, and members of the Church. It is the first sacrament."
+    in: [lead-1, quote-1, explain-1, what]
+    quotes:
+      - { from: ccc-b, cite: "Catechism 1243", text: 'The newly baptized is now, in the only Son, a child of God' }
+      - { from: ccc-e, cite: "Catechism 1213", text: 'we become members of Christ, are incorporated into the Church and made sharers in her mission' }
+      - { from: cop, cite: "Christ – Our Pascha 414", text: 'Baptism is the first Mystery that a person needs to receive' }
+  - says: "Jesus told his apostles to baptize all nations, in the name of the Father, and of the Son, and of the Holy Spirit."
+    in: [lead-2, quote-2]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1223", text: 'Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit' }
+      - { from: ccc-b, cite: "Catechism 1240", text: 'I baptize you in the name of the Father, and of the Son, and of the Holy Spirit.' }
+  - says: "The water is poured three times, or the person is immersed three times. It is one Baptism, East and West."
+    in: [explain-2, times, lead-3]
+    quotes:
+      - { from: ccc-b, cite: "Catechism 1239", text: "Baptism is performed in the most expressive way by triple immersion in the baptismal water. However, from ancient times it has also been able to be conferred by pouring the water three times over the candidate's head." }
+      - { from: ccc-b, cite: "Catechism 1240", text: 'the priest immerses the candidate in the water and raises him up again' }
+    note: "In the East the priest says: The servant of God, N., is baptized in the name of the Father, and of the Son, and of the Holy Spirit."
+  - says: "Baptism forgives all sins and gives grace; babies need it too, because of original sin."
+    in: [lead-3, quote-3, explain-3, gives]
+    quotes:
+      - { from: ccc-d, cite: "Catechism 1263", text: 'By Baptism all sins are forgiven, original sin and all personal sins' }
+      - { from: ccc-c, cite: "Catechism 1250", text: 'Born with a fallen human nature and tainted by original sin, children also have need of the new birth in Baptism' }
+      - { from: ccc-d, cite: "Catechism 1265", text: 'a temple of the Holy Spirit' }
+  - says: "The white garment, the candle and the godparents."
+    in: [lead-4, quote-4, explain-4, candle]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 422", text: 'The newborn in Christ is given a white garment, the baptismal robe' }
+      - { from: ccc-b, cite: "Catechism 1243", text: 'signifies that Christ has enlightened the neophyte' }
+      - { from: ccc-c, cite: "Catechism 1255", text: 'the role of the godfather and godmother, who must be firm believers, able and ready to help the newly baptized' }

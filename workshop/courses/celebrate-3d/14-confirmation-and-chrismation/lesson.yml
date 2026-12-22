@@ -1,0 +1,311 @@
+# "How We Celebrate" lesson 14, a 3D click-along (Dec 2026). It cuts away to the upper room at Pentecost,
+# Chrismation in a Byzantine church, Confirmation in a Latin church and a schoolyard.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "Confirmation and Chrismation"
+slug: what-is-confirmation
+status: draft
+course: celebrate-3d
+number: 14
+excerpt: >-
+  One sacrament with two names. The holy oil, when it is given in the East and in the West, and how the Holy Spirit makes us brave. For kids.
+watch_id: what-is-confirmation-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, sacraments]
+kicker: How We Celebrate · Sacraments
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#5a1420", "#a8262f", "#d4a436"]
+  lead: "Confirmation and"
+  title: "Chrismation"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.25
+  hero:
+    - { figure: bishop-mass-idle, size: 2.3, pos: [-0.72, 0, 0], face: 0.4, look: { hair: "#6a6a6a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#b8222a" } }
+    - { figure: child-girl-idle, size: 1.3, pos: [0.72, 0, 0.1], face: -0.4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f4f1e8", shoes: "#3a2a20" } }
+    - { kit: chrism-jar, scale: 1.7, pos: [0.02, 0.0, 0.75] }
+    - { kit: white-dove, scale: 1.2, pos: [0.85, 1.55, 0.0] }
+
+images:
+  picture: { file: images/theophany.jpg, credit: "The Baptism of Christ, icon (late 19th century), Vetka Museum. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child, figure: child-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a78c2", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "Confirmation", hidden: true }
+  away:
+    room:
+      set: pentecost-room
+      cast:
+        mary: { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        peter: { body: man, figure: peter-fisherman-idle, mark: s9, pose: pray-standing, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew: { body: man, figure: andrew-fisherman-idle, mark: s3, pose: hands-back, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james: { body: man-beard, figure: james-fisherman-idle, mark: s4, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john: { body: man, figure: john-fisherman-idle, mark: s10, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        philip: { body: man-beard, figure: joseph-idle, mark: s2, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart: { body: man-beard, figure: joseph-idle, mark: s5, pose: pray-standing, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew: { body: man-beard, figure: man-beard-idle, mark: s8, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        thomas: { body: man, figure: man-idle, mark: s11, pose: hands-back, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james-2: { body: man-beard, figure: man-beard-idle, mark: s1, pose: think, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        jude: { body: man, figure: man-idle, mark: s6, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        simon: { body: man-beard, figure: man-beard-idle, mark: s12, pose: arms-crossed, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        matthias: { body: man, figure: man-idle, mark: s7, pose: pray-standing, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#b88050", shirt: "#c8a060", belt: "#4a3020", shoes: "#5a4030" } }
+    east:
+      set: chrismation-church
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-oil, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        god-e: { body: woman, figure: woman-veil-idle, pose: hold-out, mark: holder, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878", dress: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        mom-e: { body: woman, figure: woman-idle, mark: kin-r, pose: pray-standing, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-e: { body: man, figure: man-idle, mark: kin-l, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#4a7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gma-e: { body: grandmother, figure: grandmother-idle, mark: kin-2l, look: { eyes: "#2a1a10", skin: "#e0b890", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        sis-e: { body: child-girl, figure: child-girl-idle, mark: kin-2r, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878", dress: "#f0b632", shoes: "#3a2a20" } }
+    west:
+      set: confirmation-church
+      cast:
+        bishop-w: { body: man, figure: bishop-mass-idle, mark: bishop, look: { hair: "#6a6a6a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#b8222a" } }
+        girl-w: { body: child-girl, figure: child-girl-idle, size: 0.92, mark: candidate, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f4f1e8", shoes: "#3a2a20" } }
+        sponsor-w: { body: woman, figure: woman-idle, mark: sponsor, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3a6a8a", belt: "#2a2020", shoes: "#2a2020" } }
+        boy-w: { body: child, figure: child-idle, size: 0.92, mark: next-1, pose: pray-standing, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#f4f1e8", shoes: "#3a2a20" } }
+    yard:
+      set: schoolyard-friends
+      cast:
+        r1: { body: child, figure: child-idle, mark: play-1, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        r2: { body: child-girl, figure: child-girl-idle, mark: play-2, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e88aa8", shoes: "#3a2a20" } }
+        ben: { body: child, figure: child-idle, mark: play-3, recolor: { "#3399cc": skin }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3a78c2", shoes: "#3a2a20" } }
+        rosa: { body: child-girl, figure: child-girl-idle, mark: alone, eyes: sad, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#f0b632", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The gift of Pentecost
+  - id: lead-1
+    say: >-
+      Here are two big words. Confirmation! And Chrismation! They are two names for one sacrament. And what a gift it is! The Catechism calls it
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
+      - { at: And Chrismation, dad: point }
+      - { at: They are, camera: wide, dad: stand, kid: hands-back }
+      - { at: The Catechism, dad: hands-back }
+
+  - id: quote-1
+    say: the full outpouring of the Holy Spirit as once granted to the apostles on the day of Pentecost
+    quote: { cite: Catechism 1302, highlight: "the Holy Spirit" }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Do you remember Pentecost? The apostles were praying with Mary. Then the Holy Spirit came, with a sound like wind, and with flames like fire! He filled them, and he made them brave. That same Holy Spirit is given to us.
+    cues:
+      - { at: 0, go: room, camera: wide }
+      - { at: Then the Holy, light: spirit.wind, andrew: { head: right }, thomas: { pose: stand, head: up-right }, matthew: { head: up-left } }
+      - { at: and with, light: spirit.light, andrew: { pose: pray-standing, head: ahead }, thomas: { pose: pray-standing, head: ahead }, matthew: { head: ahead } }
+      - { at: flames like, light: spirit.fire }
+      - { at: He filled, unlight: spirit.wind }
+
+  - id: who
+    say: "Who is given to us in Confirmation? The angel Gabriel, Saint Nicholas, or the Holy Spirit?"
+    ask:
+      choose:
+        - { text: "The angel Gabriel", say: "The angel Gabriel" }
+        - { text: "Saint Nicholas", say: "Saint Nicholas" }
+        - { text: "The Holy Spirit", say: "the Holy Spirit" }
+      answer: 3
+      recap: { say: "Who is given to us in Confirmation? The angel Gabriel, Saint Nicholas, or the Holy Spirit?", q: "Who is given to us in Confirmation?", cues: [{ at: 0, dad: stand, kid: think }, { at: Saint Nicholas, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }]
+
+  # 2. The holy oil
+  - id: lead-2
+    say: >-
+      The Holy Spirit! And here is how. We are anointed. That means holy oil is put on us, in the shape of a cross. This holy oil is called chrism, and it smells wonderful! In an Eastern church, the priest says
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: That means, camera: dad, dad: point }
+      - { at: This holy, camera: wide, dad: hands-back, kid: think }
+      - { at: In an Eastern, go: east, camera: oil, holds: { baby: god-e }, god-e: hold-out }
+
+  - id: quote-2
+    say: The seal of the gift of the Holy Spirit
+    quote: { cite: "Christ – Our Pascha 430", highlight: "The seal" }
+    cues:
+      - { at: 0, camera: oil, card: quote, priest-e: bless, light: gift.light }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      A seal is a mark that shows who we belong to. We belong to God! The Eastern priest puts the chrism on the baby's forehead, eyes, ears, hands, and feet. In the Roman Catholic Church, the bishop puts it on the forehead. He says, be sealed with the gift of the Holy Spirit.
+    cues:
+      - { at: 0, camera: oil }
+      - { at: In the Roman, go: west, camera: seal }
+      - { at: He says, bishop-w: bless, light: gift.light-west }
+
+  - id: oil
+    say: "What is chrism? Holy oil, a white candle, or a big book?"
+    ask:
+      choose:
+        - { text: "Holy oil", say: "Holy oil" }
+        - { text: "A white candle", say: "a white candle" }
+        - { text: "A big book", say: "a big book" }
+      answer: 1
+      recap: { say: "What is chrism? Holy oil, a white candle, or a big book?", q: "What is chrism?", cues: [{ at: 0, dad: hands-back, kid: stand }, { at: a big, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: stand, head: ahead } }]
+
+  # 3. East and West
+  - id: lead-3
+    say: >-
+      Holy oil! So when do we receive this sacrament? In the East and in the West, the time is different. The Catechism says
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: So when, camera: dad, dad: think }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-3
+    say: In the East this sacrament is administered immediately after Baptism
+    quote: { cite: Catechism 1318, highlight: "immediately after Baptism" }
+    cues:
+      - { at: 0, go: east, camera: oil, card: quote, holds: { baby: god-e }, god-e: hold-out }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      So in Eastern churches, even babies receive it, right after they are baptized. That is called Chrismation. In the Roman Catholic Church, children are usually older, and the bishop comes to them. That is called Confirmation. It is the same sacrament! And we receive it only once.
+    cues:
+      - { at: 0, camera: oil, mom-e: hands-back }
+      - { at: In the Roman, go: west, camera: seal }
+      - { at: It is the same, go: home, camera: wide, dad: point, kid: hands-back }
+
+  - id: when
+    say: "In Eastern churches, when do babies receive Chrismation? When they start school, right after Baptism, or when they can walk?"
+    ask:
+      choose:
+        - { text: "When they start school", say: "When they start school" }
+        - { text: "Right after Baptism", say: "right after Baptism" }
+        - { text: "When they can walk", say: "when they can walk" }
+      answer: 2
+      recap: { say: "In Eastern churches, when do babies receive Chrismation? When they start school, right after Baptism, or when they can walk?", q: "In Eastern churches, when do babies receive Chrismation?", cues: [{ at: 0, dad: point, kid: hands-back }, { at: when they can, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: point, kid: { pose: hands-back, head: ahead } }]
+
+  # 4. Strong and brave
+  - id: lead-4
+    say: >-
+      Right after Baptism! And how does the Holy Spirit help us? The Catechism says he gives us
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: And how, camera: dad, dad: think }
+
+  - id: quote-4
+    say: a special strength of the Holy Spirit to spread and defend the faith by word and action
+    quote: { cite: Catechism 1303, highlight: "a special strength" }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      That means he helps us tell people about Jesus, and live like his friends. Look! Everyone is playing, but Rosa is all alone. It is hard to go first. So Ben prays, Holy Spirit, help me! And he goes and asks her to play. The Holy Spirit makes us brave and kind.
+    cues:
+      - { at: 0, camera: wide, dad: point, kid: stand }
+      - { at: Look, go: yard, camera: wide, rosa: { eyes: sad } }
+      - { at: but Rosa, camera: alone }
+      - { at: So Ben, camera: wide, ben: { pose: pray-standing } }
+      - { at: And he goes, ben: { walk: friend } }
+      - { at: The Holy Spirit makes, camera: alone, rosa: { eyes: normal, pose: wave, head: right }, ben: { pose: wave } }
+
+  - id: brave
+    say: "How does the Holy Spirit help us? He does our homework, he makes us win every race, or he makes us brave to follow Jesus?"
+    ask:
+      choose:
+        - { text: "He does our homework", say: "He does our homework" }
+        - { text: "He makes us win every race", say: "he makes us win every race" }
+        - { text: "He makes us brave to follow Jesus", say: "he makes us brave to follow Jesus" }
+      answer: 3
+      recap: { say: "How does the Holy Spirit help us? He does our homework, he makes us win every race, or he makes us brave to follow Jesus?", q: "How does the Holy Spirit help us?", cues: [{ at: 0, dad: think, kid: hands-back }, { at: he makes us win, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }]
+
+  # teach: the child is the teacher
+  - id: teach
+    say: >-
+      He makes us brave to follow Jesus! Now you're the teacher. Your class wants to know what Confirmation is. Which sentence goes on the board? Confirmation is a hard test, the Holy Spirit makes us strong, or Confirmation is a birthday party?
+    ask:
+      choose:
+        - { text: "Confirmation is a hard test.", say: "Confirmation is a hard" }
+        - { text: "The Holy Spirit makes us strong.", say: "the Holy Spirit makes us strong" }
+        - { text: "Confirmation is a birthday party.", say: "Confirmation is a birthday" }
+      answer: 2
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? Confirmation and Chrismation are the same sacrament."
+        q: "True or false? Confirmation and Chrismation are the same sacrament."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: the same, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+      - { at: a birthday, s2: hands-back }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: hands-back, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: Great remembering! Here is a little prayer you can say every day. Come, Holy Spirit! See you next time!
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: Here is, dad: point, kid: hands-back }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: ccc-a, label: "Catechism of the Catholic Church (1302-1305)", url: "https://www.vatican.va/archive/ENG0015/__P3S.HTM" }
+  - { id: ccc-b, label: "Catechism of the Catholic Church (1286-1292)", url: "https://www.vatican.va/archive/ENG0015/__P3Q.HTM" }
+  - { id: ccc-c, label: "Catechism of the Catholic Church (1293-1301)", url: "https://www.vatican.va/archive/ENG0015/__P3R.HTM" }
+  - { id: ccc-d, label: "Catechism of the Catholic Church (1315-1321)", url: "https://www.vatican.va/archive/ENG0015/__P3V.HTM" }
+  - { id: ccc-e, label: "Catechism of the Catholic Church (1312-1314)", url: "https://www.vatican.va/archive/ENG0015/__P3U.HTM" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+
+claims:
+  - says: "Confirmation gives us the Holy Spirit, as at Pentecost. The East calls it Chrismation."
+    in: [lead-1, quote-1, explain-1, who]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1302", text: 'the full outpouring of the Holy Spirit as once granted to the apostles on the day of Pentecost' }
+      - { from: ccc-b, cite: "Catechism 1289", text: 'the Eastern Churches call this sacrament Chrismation' }
+    note: "The Holy Spirit is already given in Baptism; Confirmation increases and deepens that grace (Catechism 1303)."
+  - says: "We are anointed with holy chrism, a seal that shows we belong to God."
+    in: [lead-2, quote-2, explain-2, oil]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 430", text: 'The seal of the gift of the Holy Spirit' }
+      - { from: cop, cite: "Christ – Our Pascha 429", text: 'the priest anoints the newly baptized on the forehead, eyes, nostrils, lips, ears, breast, hands, and feet' }
+      - { from: ccc-d, cite: "Catechism 1320", text: 'Be sealed with the Gift of the Holy Spirit.' }
+      - { from: cop, cite: "Christ – Our Pascha 428", text: 'Holy Chrism, a fragrant mixture of oils' }
+  - says: "In the East it comes right after Baptism; in the Latin Church usually later, from the bishop. It is received once."
+    in: [lead-3, quote-3, explain-3, when]
+    quotes:
+      - { from: ccc-d, cite: "Catechism 1318", text: 'In the East this sacrament is administered immediately after Baptism' }
+      - { from: ccc-d, cite: "Catechism 1318", text: 'its celebration is ordinarily reserved to the bishop' }
+      - { from: ccc-a, cite: "Catechism 1304", text: 'Confirmation is given only once' }
+    note: "In the Latin Church a grown-up who is baptized is confirmed at the same celebration, usually by the priest."
+  - says: "The Holy Spirit makes us strong to live and share the faith."
+    in: [lead-4, quote-4, explain-4, brave]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1303", text: 'a special strength of the Holy Spirit to spread and defend the faith by word and action' }
