@@ -1,0 +1,283 @@
+# The third grown-up lesson (Dec 22, 2026), for catholiccourses.org: Baptism. His words that day: "Let's work on
+# videos now and try to get the site all filled in." The Seven Sacraments course has Confession and Marriage; this is
+# the next of the five still to make (Baptism, Confirmation, the Eucharist, Anointing of the Sick, Holy Orders).
+# **Status: the script only (words, quotations, five questions), waiting for his read.** Not staged, no voice yet.
+# Plan for the staging once he passes the script (reuse first): the baptism scene that exists (`font` in
+# kits/believe.js: his Latin church in white, the font, the Easter candle, pouring water), the tall priest, an adult
+# baptized at the Easter Vigil (the tall woman, then in white: `recolor`), the host as sponsor; an Eastern church for
+# the three mysteries together; the gallery with a painting of the Baptism of Christ. New things it would need: a
+# baptismal candle, and a baby in the tall style for the part on infants (both go on his Drawings checklist).
+# No intro or outro (his to write if he wants them).
+title: Baptism
+slug: baptism
+status: draft
+course: grown-ups-3d
+number: 3
+excerpt: >-
+  What Baptism is, how it is given in West and East, what it does, why it is given only once, why babies are
+  baptized, and who can baptize. For teens and adults.
+kits: [latin, east, places, gallery, missal, believe]
+kicker: The Seven Sacraments
+cards: missal                  # the grown-up card look (three/README.md)
+quotes: motion                   # each quotation takes the whole picture (his picks, Dec 22, 2026)
+voice:                         # the series' host voice: his calm storyteller man, made on his Mac (Qwen)
+  speaker: "qwen:storyteller"
+  speed: 0.9
+# no music in the grown-up lessons (his note, Dec 22, 2026: "a bit distracting")
+
+sections:
+  - id: title
+    hold: 4
+
+  # 1. The door
+  - id: lead-1
+    say: >-
+      Most Catholics were carried to it before they could walk, and remember nothing. Others walk to it as adults,
+      at the Easter Vigil, after months of preparation. Either way, everything else begins here. The Catechism says
+
+  - id: quote-1
+    say: "Holy Baptism is the basis of the whole Christian life, the gateway to life in the Spirit ... and the door which gives access to the other sacraments."
+    quote: { cite: Catechism 1213, highlight: the door }
+
+  - id: explain-1
+    say: >-
+      A door, because no other sacrament can be received before this one. The word itself is Greek: to baptize means
+      to plunge. Going down into the water is a burial with Christ in his death. Coming up out of it is rising with
+      him, as a new creature. So Baptism is more than a welcome. Something is buried, and someone is born.
+
+  - id: plunge
+    say: What does the word baptize mean? To name, to plunge, or to bless?
+    ask:
+      choose:
+        - { text: To name, say: To name }
+        - { text: To plunge, say: to plunge }
+        - { text: To bless, say: or to bless }
+      answer: 2
+      recap: { say: "What does the word baptize mean? To name, to plunge, or to bless?", q: "What does the word baptize mean?" }
+
+  # 2. Water and the words
+  - id: lead-2
+    say: To plunge. So how is it done? The Catechism says
+
+  - id: quote-2
+    say: "Baptism is performed in the most expressive way by triple immersion in the baptismal water. However, from ancient times it has also been able to be conferred by pouring the water three times over the candidate's head."
+    quote: { cite: Catechism 1239, highlight: three times }
+
+  - id: explain-2
+    say: >-
+      Three times, once for each Person of the Trinity. In the Latin Church the minister says: I baptize you in the
+      name of the Father, and of the Son, and of the Holy Spirit. In the Eastern Churches the priest says: The servant
+      of God is baptized in the name of the Father, and of the Son, and of the Holy Spirit. Water and those words:
+      that is the sacrament. Then come signs that show what has happened. An anointing with sacred chrism. A white
+      garment, because the baptized has put on Christ. And a candle, lit from the Easter candle.
+
+  - id: pour
+    say: True or false? Only immersion counts. Pouring water over the head is not a real Baptism.
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+      recap: { say: "True or false? Only immersion counts. Pouring water over the head is not a real Baptism.", q: "True or false? Only immersion counts: pouring water is not a real Baptism." }
+
+  # The East: the three together
+  - id: lead-east
+    say: >-
+      False. Both are Baptism. In the Eastern Churches there is another difference. Even a baby receives Baptism,
+      Chrismation and Holy Communion on the same day. The Ukrainian Catholic catechism explains why they belong together.
+
+  - id: quote-east
+    say: "As a person after birth begins to breathe and then receives nourishment in order to live, so the newly baptized, born to new life in the baptismal font, begins to breathe by the Holy Spirit and receives the nourishment of Holy Communion in order to grow in Christ."
+    quote: { cite: Christ – Our Pascha 408, highlight: begins to breathe by the Holy Spirit }
+
+  - id: explain-east
+    say: >-
+      In the Roman rite a child baptized as a baby is confirmed and receives the Eucharist years later. An adult, in
+      every rite, receives all three in one celebration.
+
+  # 3. What it does
+  - id: lead-3
+    say: The water is poured in a few seconds. What has changed? The Catechism says
+
+  - id: quote-3
+    say: By Baptism all sins are forgiven, original sin and all personal sins, as well as all punishment for sin.
+    quote: { cite: Catechism 1263, highlight: all sins are forgiven }
+
+  - id: explain-3
+    say: >-
+      All of them. Nothing remains that would keep the newly baptized out of the Kingdom of God. And Baptism does more
+      than wash. It makes a person a new creature: an adopted son of God, a member of Christ, a temple of the Holy
+      Spirit. It also brings him into the Church, one people that goes beyond every limit of nation, culture, race
+      and sex.
+
+  - id: sins
+    say: What does Baptism forgive? Only original sin, only the sins we chose, or all sins?
+    ask:
+      choose:
+        - { text: Only original sin, say: Only original sin }
+        - { text: Only the sins we chose, say: only the sins we chose }
+        - { text: All sins, say: or all sins }
+      answer: 3
+      recap: { say: "What does Baptism forgive? Only original sin, only the sins we chose, or all sins?", q: "What does Baptism forgive?" }
+
+  # 4. Once
+  - id: lead-4
+    say: All sins. Yet the baptized still sin afterwards. Is Baptism lost then? Must it be done again? The Catechism says
+
+  - id: quote-4
+    say: "Baptism seals the Christian with the indelible spiritual mark (character) of his belonging to Christ. No sin can erase this mark, even if sin prevents Baptism from bearing the fruits of salvation."
+    quote: { cite: Catechism 1272, highlight: No sin can erase this mark }
+
+  - id: explain-4
+    say: >-
+      A mark that cannot be removed. So Baptism is given once, and it cannot be repeated. Someone who has turned away
+      does not need a second Baptism. He needs the sacrament that exists for coming back: Confession.
+
+  - id: again
+    say: True or false? A Catholic who left the Church for years is baptized again when he returns.
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+      recap: { say: "True or false? A Catholic who left the Church for years is baptized again when he returns.", q: "True or false? A Catholic who left for years is baptized again when he returns." }
+
+  # 5. Babies
+  - id: lead-5
+    say: False. Once, and for life. Then why baptize a baby, who cannot ask for it? The Catechism answers
+
+  - id: quote-5
+    say: The sheer gratuitousness of the grace of salvation is particularly manifest in infant Baptism.
+    quote: { cite: Catechism 1250, highlight: the grace of salvation }
+
+  - id: explain-5
+    say: >-
+      Gratuitous means free: a gift that nobody earns. A baby shows that better than anyone. Children too are born
+      with a fallen human nature and need this new birth, and there is written testimony of infant Baptism from the
+      second century on. The godparents profess the faith on the child's behalf, and with the father and mother they
+      take responsibility for bringing him up as a Christian. The Eastern catechism calls it the most precious gift
+      parents can give, together with the gift of life. An adult who asks for Baptism prepares first. That time is
+      called the catechumenate.
+
+  # 6. Who can baptize
+  - id: lead-6
+    say: >-
+      One more thing surprises people. Who is able to baptize? Normally a bishop or a priest and, in the Latin Church,
+      also a deacon. But the Catechism adds
+
+  - id: quote-6
+    say: In case of necessity, any person, even someone not baptized, can baptize, if he has the required intention.
+    quote: { cite: Catechism 1256, highlight: any person }
+
+  - id: explain-6
+    say: >-
+      The intention is to do what the Church does when she baptizes. Then he pours water on the person's head and says
+      the words: I baptize you in the name of the Father, and of the Son, and of the Holy Spirit. A nurse may do this
+      for a newborn who is dying. The Church allows it because God wants all to be saved, and because Baptism is
+      necessary for salvation.
+
+  - id: anyone
+    say: In an emergency, who can baptize? Only a priest, only a Catholic, or anyone who intends what the Church does?
+    ask:
+      choose:
+        - { text: Only a priest, say: Only a priest }
+        - { text: Only a Catholic, say: only a Catholic }
+        - { text: Anyone who intends what the Church does, say: or anyone who intends what the Church does }
+      answer: 3
+      recap: { say: "In an emergency, who can baptize? Only a priest, only a Catholic, or anyone who intends what the Church does?", q: "In an emergency, who can baptize?" }
+
+  # The end: those who were never baptized
+  - id: lead-7
+    say: Anyone. And what of those who never had the chance to be baptized? The Catechism gives one sentence to hold on to.
+
+  - id: quote-7
+    say: God has bound salvation to the sacrament of Baptism, but he himself is not bound by his sacraments.
+    quote: { cite: Catechism 1257, highlight: he himself is not bound }
+
+  - id: remember
+    say: Before you go, five questions.
+    recap: all
+
+  - id: goodbye
+    say: >-
+      So the Church keeps baptizing, as the Lord commanded. And the children who have died without Baptism she
+      entrusts to the mercy of God, with hope.
+
+sources:
+  - { id: ccc-1213, label: "Catechism of the Catholic Church 1213", url: "https://www.vatican.va/archive/ENG0015/__P3G.HTM" }
+  - { id: ccc-1214, label: "Catechism of the Catholic Church 1214–1216", url: "https://www.vatican.va/archive/ENG0015/__P3H.HTM" }
+  - { id: ccc-1229, label: "Catechism of the Catholic Church 1229–1245", url: "https://www.vatican.va/archive/ENG0015/__P3J.HTM" }
+  - { id: ccc-1246, label: "Catechism of the Catholic Church 1246–1255", url: "https://www.vatican.va/archive/ENG0015/__P3K.HTM" }
+  - { id: ccc-1256, label: "Catechism of the Catholic Church 1256", url: "https://www.vatican.va/archive/ENG0015/__P3L.HTM" }
+  - { id: ccc-1257, label: "Catechism of the Catholic Church 1257–1261", url: "https://www.vatican.va/archive/ENG0015/__P3M.HTM" }
+  - { id: ccc-1262, label: "Catechism of the Catholic Church 1262–1274", url: "https://www.vatican.va/archive/ENG0015/__P3N.HTM" }
+  - { id: ccc-1275, label: "Catechism of the Catholic Church 1275–1284", url: "https://www.vatican.va/archive/ENG0015/__P3O.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Baptism is the basis of the Christian life and the door to the other sacraments; to baptize means to plunge; the plunge is burial into Christ's death and rising with him as a new creature.
+    in: [lead-1, quote-1, explain-1, plunge, lead-2]
+    quotes:
+      - { from: ccc-1213, cite: CCC 1213, text: "Holy Baptism is the basis of the whole Christian life, the gateway to life in the Spirit" }
+      - { from: ccc-1213, cite: CCC 1213, text: "and the door which gives access to the other sacraments" }
+      - { from: ccc-1214, cite: CCC 1214, text: "to baptize (Greek baptizein) means to \"plunge\" or \"immerse\"" }
+      - { from: ccc-1214, cite: CCC 1214, text: "symbolizes the catechumen's burial into Christ's death, from which he rises up by resurrection with him" }
+      - { from: ccc-1246, cite: CCC 1247, text: "adult Baptism is the common practice where the proclamation of the Gospel is still new" }
+  - says: Baptism is given by triple immersion or by pouring water three times, with the words naming the Trinity (Latin and Eastern forms); then chrism, the white garment and the candle lit from the Easter candle.
+    in: [quote-2, explain-2, pour, lead-east]
+    quotes:
+      - { from: ccc-1229, cite: CCC 1239, text: "Baptism is performed in the most expressive way by triple immersion in the baptismal water. However, from ancient times it has also been able to be conferred by pouring the water three times over the candidate's head." }
+      - { from: ccc-1229, cite: CCC 1240, text: "I baptize you in the name of the Father, and of the Son, and of the Holy Spirit" }
+      - { from: ccc-1229, cite: CCC 1240, text: "is baptized in the name of the Father, and of the Son, and of the Holy Spirit" }
+      - { from: ccc-1229, cite: CCC 1240, text: "At the invocation of each person of the Most Holy Trinity, the priest immerses the candidate in the water" }
+      - { from: ccc-1275, cite: CCC 1278, text: "while pronouncing the invocation of the Most Holy Trinity" }
+      - { from: ccc-1229, cite: CCC 1241, text: "The anointing with sacred chrism" }
+      - { from: ccc-1229, cite: CCC 1243, text: "The white garment symbolizes that the person baptized has \"put on Christ,\"" }
+      - { from: ccc-1229, cite: CCC 1243, text: "the candle, lit from the Easter candle" }
+  - says: In the Eastern rites infants receive Baptism, Chrismation and the Eucharist together; in the Roman rite the other two come years later; adults in every rite receive all three in one celebration.
+    in: [lead-east, quote-east, explain-east]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 408, text: "As a person after birth begins to breathe and then receives nourishment in order to live, so the newly baptized, born to new life in the baptismal font, begins to breathe by the Holy Spirit and receives the nourishment of Holy Communion in order to grow in Christ" }
+      - { from: ccc-1229, cite: CCC 1233, text: "In the Eastern rites the Christian initiation of infants also begins with Baptism followed immediately by Confirmation and the Eucharist" }
+      - { from: ccc-1229, cite: CCC 1233, text: "while in the Roman rite it is followed by years of catechesis before being completed later by Confirmation and the Eucharist" }
+      - { from: ccc-1229, cite: CCC 1233, text: "reaches its culmination in a single celebration of the three sacraments of initiation" }
+  - says: Baptism forgives all sins and all punishment for sin; it makes a new creature, an adopted son of God, a member of Christ, a temple of the Holy Spirit, and a member of the Church beyond all human limits.
+    in: [lead-3, quote-3, explain-3, sins, lead-4]
+    quotes:
+      - { from: ccc-1262, cite: CCC 1263, text: "By Baptism all sins are forgiven, original sin and all personal sins, as well as all punishment for sin" }
+      - { from: ccc-1262, cite: CCC 1263, text: "nothing remains that would impede their entry into the Kingdom of God" }
+      - { from: ccc-1262, cite: CCC 1265, text: "Baptism not only purifies from all sins, but also makes the neophyte \"a new creature,\" an adopted son of God" }
+      - { from: ccc-1262, cite: CCC 1265, text: "and a temple of the Holy Spirit" }
+      - { from: ccc-1262, cite: CCC 1267, text: "Baptism incorporates us into the Church" }
+      - { from: ccc-1262, cite: CCC 1267, text: "which transcends all the natural or human limits of nations, cultures, races, and sexes" }
+  - says: Baptism leaves an indelible mark that no sin erases, so it is given once and cannot be repeated; one who sins afterwards turns to Repentance (Confession).
+    in: [quote-4, explain-4, again, lead-5]
+    quotes:
+      - { from: ccc-1262, cite: CCC 1272, text: "Baptism seals the Christian with the indelible spiritual mark (character) of his belonging to Christ. No sin can erase this mark, even if sin prevents Baptism from bearing the fruits of salvation." }
+      - { from: ccc-1262, cite: CCC 1272, text: "Given once for all, Baptism cannot be repeated" }
+      - { from: cop, cite: Christ – Our Pascha 415, text: "That is why this Mystery can be received only once in a lifetime" }
+      - { from: cop, cite: Christ – Our Pascha 415, text: "Therefore, one turns to the Mystery of Repentance" }
+  - says: Infant Baptism shows that grace is a free gift; children need the new birth; the practice is attested from the second century; godparents profess the faith for the child and share responsibility with the parents; adults prepare in the catechumenate.
+    in: [quote-5, explain-5]
+    quotes:
+      - { from: ccc-1246, cite: CCC 1250, text: "The sheer gratuitousness of the grace of salvation is particularly manifest in infant Baptism" }
+      - { from: ccc-1246, cite: CCC 1250, text: "Born with a fallen human nature and tainted by original sin, children also have need of the new birth in Baptism" }
+      - { from: ccc-1246, cite: CCC 1252, text: "There is explicit testimony to this practice from the second century on" }
+      - { from: cop, cite: Christ – Our Pascha 418, text: "When children are baptized, the Church community, represented by the Godparents, expresses faith in Christ on their behalf" }
+      - { from: cop, cite: Christ – Our Pascha 418, text: "Together with the father and mother they accept responsibility before God and the Church for the Christian upbringing of the child" }
+      - { from: cop, cite: Christ – Our Pascha 418, text: "Together with the gift of life, the most precious gift that parents can give is to bring their child to the Mystery of Baptism" }
+      - { from: ccc-1246, cite: CCC 1247, text: "catechumenate (preparation for Baptism)" }
+  - says: The ordinary ministers are the bishop, the priest and, in the Latin Church, the deacon; in necessity anyone with the required intention can baptize, pouring water and saying the Trinitarian words; the reason is God's will that all be saved and the necessity of Baptism.
+    in: [lead-6, quote-6, explain-6, anyone, lead-7]
+    quotes:
+      - { from: ccc-1256, cite: CCC 1256, text: "The ordinary ministers of Baptism are the bishop and priest and, in the Latin Church, also the deacon" }
+      - { from: ccc-1256, cite: CCC 1256, text: "In case of necessity, any person, even someone not baptized, can baptize, if he has the required intention" }
+      - { from: ccc-1256, cite: CCC 1256, text: "to will to do what the Church does when she baptizes" }
+      - { from: ccc-1256, cite: CCC 1256, text: "the universal saving will of God and the necessity of Baptism for salvation" }
+      - { from: ccc-1275, cite: CCC 1284, text: "provided that he pours water on the candidate's head while saying" }
+  - says: God has bound salvation to Baptism but is not bound by his sacraments; the Lord commanded his disciples to baptize; children who died without Baptism are entrusted to God's mercy, with hope.
+    in: [quote-7, goodbye]
+    quotes:
+      - { from: ccc-1257, cite: CCC 1257, text: "God has bound salvation to the sacrament of Baptism, but he himself is not bound by his sacraments" }
+      - { from: ccc-1257, cite: CCC 1257, text: "He also commands his disciples to proclaim the Gospel to all nations and to baptize them" }
+      - { from: ccc-1257, cite: CCC 1261, text: "As regards children who have died without Baptism, the Church can only entrust them to the mercy of God" }
+      - { from: ccc-1257, cite: CCC 1261, text: "allow us to hope that there is a way of salvation for children who have died without Baptism" }

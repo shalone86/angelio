@@ -1,4 +1,4 @@
-// node docs/wip/adult-look/tryout/script-page.cjs [confession|marriage]: a grown-up lesson's words as a page he can read
+// node docs/wip/adult-look/tryout/script-page.cjs [confession|marriage|baptism]: a grown-up lesson's words as a page he can read
 // on his phone (docs/wip/adult-look/<name>-script.md): each line, each quotation with its link, each question with its
 // answer. No name: every lesson. Run it again after a lesson's words change. (Needs the workshop's packages:
 // cd workshop && npm install.)
@@ -42,6 +42,26 @@ is his storyteller (made on his Mac, every line checked with Whisper). He approv
       "quote-3": "They kneel. The priest blesses them.",
       "lead-4": "They stand.",
       "explain-5": "Cut to a gallery: Murillo's Marriage Feast at Cana, then in to Christ, the bride and the groom at the table. Then the church again: the couple walk out down the aisle, arm in arm.",
+      remember: "The five questions again, one by one.",
+      goodbye: "The list of what we learned.",
+    },
+  },
+  baptism: {
+    id: "grown-ups-3d/03-baptism", title: "Baptism", length: "about 6 minutes",
+    status: `**Status (Dec 22, 2026):** the script and its five questions, **waiting for his read**. Not staged, no voice yet.
+What is on screen (in italics) is the plan, from what exists already: the baptism scene of the kids lessons (his Latin
+church in white, the font, the Easter candle, pouring water), the tall priest, the woman and the host.`,
+    seen: {
+      title: "The Easter Vigil: a dark church, the Easter candle lit beside the font.",
+      "lead-1": "A woman comes up the aisle to the font, her sponsor (the host) beside her. The priest waits there.",
+      "explain-1": "Close on the water in the font.",
+      "lead-2": "She bows her head over the font.",
+      "explain-2": "The priest pours water over her head three times. Then: the chrism, a white garment, a candle lit from the Easter candle.",
+      "lead-east": "Cut to an Eastern Catholic church: a couple with their baby before the priest.",
+      "lead-3": "Back at the font. She stands in white, holding her candle.",
+      "explain-5": "A couple bring their baby to the font; the godparents stand beside them.",
+      "lead-6": "The priest at the font.",
+      "lead-7": "Cut to a gallery: a painting of the Baptism of Christ.",
       remember: "The five questions again, one by one.",
       goodbye: "The list of what we learned.",
     },
