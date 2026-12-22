@@ -11,12 +11,7 @@ course: celebrate-3d
 number: 5
 watch_id: what-is-epiphany-3d # its own place in Watch & Sing; `replaces: what-is-epiphany` would put it over the old video
 kits: [ christmas, epiphany, jesse-tree, believe ] # Bethlehem (christmas), the room and gifts (epiphany), the hills (jesse-tree), the Jordan (believe)
-voice:
-  speaker: arcas
-  respell:
-    Christus: Kris-tus
-    mansionem: mahn-syo-nem
-    benedicat: beh-neh-dee-kot
+voice: { speaker: "qwen:presenter-woman", respell: { Christus: Kris-tus, mansionem: mahn-syo-nem, benedicat: beh-neh-dee-kot } }   # the Warm woman: one host for the whole series
 music:
   song: we-three-kings-bossa
   volume: 0.08
@@ -29,7 +24,7 @@ stage:
   set: epiphany-corner # the prayer corner with a front door on the left wall (for the chalk blessing)
   cast:
     # his characters (`figure:`), dressed with `look`
-    dad: { body: man-beard, figure: man-beard-idle, mark: lectern-side, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (his pick, Dec 22; the cue name stays dad)
     kid: { body: child, figure: child-idle, mark: rug, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#d8a020", shoes: "#3a2a20" } }
     s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
     s2: { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }

@@ -12,7 +12,7 @@ watch_id: the-days-after-christmas-3d
 seasons: [christmas]
 kits: [christmas, east, after-christmas]   # the room's star and the angel's light (christmas), the Byzantine church (east), this lesson's three places
 kicker: How We Celebrate · Christmas
-voice: { speaker: "qwen:storyteller", speed: 0.9 }   # Dad teaches
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
 music: { song: silent-night, volume: 0.08 }   # Silent Night under the voice, at his 8%
 thumb:
   bg: ["#5a1420", "#a8262f", "#d4a436"]
@@ -29,7 +29,7 @@ images:
 stage:
   set: prayer-corner
   cast:                       # his characters (`figure:`), dressed with `look`
-    dad: { body: man-beard, figure: man-beard-idle, mark: lectern-side, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", shirt: "#2f4a7a", belt: "#2a2020", shoes: "#2a2020" } }
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (his pick, Dec 22; the cue name stays dad)
     kid: { body: child-girl, figure: child-girl-idle, mark: rug, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c0262d", shoes: "#3a2a20" } }
     s1:  { body: child, figure: child-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#2f6a4a", shoes: "#2a2020" } }
     s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#3f6fb0", shoes: "#3a2a20" } }

@@ -6,7 +6,7 @@ Each `<name>.wav` is the clip a lesson's voice is copied from (`voice: { speaker
 | Series | Speaker | Who |
 |---|---|---|
 | What We Believe | `qwen:storyteller` (speed 0.9) | the calm storyteller man |
-| How We Worship / Celebrate | `qwen:presenter-woman` | the Warm woman (Dec 19) |
+| How We Worship / Celebrate | `qwen:presenter-woman` | the Warm woman (Dec 19); on screen the host is Mom in every lesson (his pick, Dec 22) |
 | How We Live | `qwen:live` | a friendly dad voice; on screen the host is a monk (his pick, Dec 21) |
 | How We Pray | `qwen:pray` | a gentle sister (nun) |
 | Church History | `qwen:history` | a wise grandfather |

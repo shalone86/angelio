@@ -1,713 +1,790 @@
 {
- "speaker": "arcas",
+ "speaker": "qwen:presenter-woman",
  "lines": {
   "lead": {
    "text": "After Christmas comes a great feast, the Epiphany! The Catechism tells us what it means.",
-   "key": "arcas|1.0|After Christmas comes a great feast, the Epiphany! The Catechism tells us what it means.",
+   "key": "qwen:presenter-woman|1.0|After Christmas comes a great feast, the Epiphany! The Catechism tells us what it means.",
    "words": [
     [
-     0.431,
-     0.665,
+     0.721,
+     0.996,
      "After"
     ],
     [
-     0.68,
-     1.066,
+     1.014,
+     1.469,
      "Christmas"
     ],
     [
-     1.091,
-     1.325,
+     1.498,
+     1.773,
      "comes"
     ],
     [
-     1.34,
-     1.472,
+     1.791,
+     1.946,
      "a"
     ],
     [
-     1.481,
-     1.766,
+     1.956,
+     2.292,
      "great"
     ],
     [
-     1.784,
-     2.018,
+     2.313,
+     2.589,
      "feast,"
     ],
     [
-     2.565,
-     2.694,
+     3.145,
+     3.33,
      "the"
     ],
     [
-     2.702,
-     3.079,
+     3.341,
+     3.882,
      "Epiphany!"
     ],
     [
-     4.036,
-     4.172,
+     4.771,
+     4.906,
      "The"
     ],
     [
-     4.181,
-     4.735,
+     4.915,
+     5.468,
      "Catechism"
     ],
     [
-     4.77,
-     5.011,
+     5.504,
+     5.744,
      "tells"
     ],
     [
-     5.026,
-     5.162,
+     5.759,
+     5.895,
      "us"
     ],
     [
-     5.171,
-     5.359,
+     5.903,
+     6.091,
      "what"
     ],
     [
-     5.371,
-     5.507,
+     6.103,
+     6.239,
      "it"
     ],
     [
-     5.515,
-     5.756,
+     6.248,
+     6.488,
      "means."
     ]
    ],
-   "dur": 5.91
+   "dur": 6.71
   },
   "quote": {
    "text": "The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world.",
-   "key": "arcas|0.9|The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world.",
+   "key": "qwen:presenter-woman|0.9|The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world.",
    "words": [
     [
-     0.509,
-     0.646,
+     0.42,
+     0.601,
      "The"
     ],
     [
-     0.655,
-     1.056,
+     0.613,
+     1.144,
      "Epiphany"
     ],
     [
-     1.081,
-     1.219,
+     1.178,
+     1.36,
      "is"
     ],
     [
-     1.227,
-     1.364,
+     1.372,
+     1.553,
      "the"
     ],
     [
-     1.373,
-     2.091,
+     1.565,
+     2.516,
      "manifestation"
     ],
     [
-     2.136,
-     2.274,
+     2.576,
+     2.758,
      "of"
     ],
     [
-     2.282,
-     2.63,
+     2.77,
+     3.231,
      "Jesus"
     ],
     [
-     2.653,
-     2.79,
+     3.261,
+     3.442,
      "as"
     ],
     [
-     2.799,
-     3.147,
+     3.454,
+     3.915,
      "Messiah"
     ],
     [
-     3.169,
-     3.306,
+     3.945,
+     4.127,
      "of"
     ],
     [
-     3.315,
-     3.663,
+     4.138,
+     4.6,
      "Israel,"
     ],
     [
-     4.08,
-     4.261,
+     4.966,
+     5.215,
      "Son"
     ],
     [
-     4.272,
-     4.403,
+     5.231,
+     5.41,
      "of"
     ],
     [
-     4.411,
-     4.592,
+     5.422,
+     5.671,
      "God"
     ],
     [
-     4.603,
-     4.784,
+     5.687,
+     5.936,
      "and"
     ],
     [
-     4.796,
-     5.127,
+     5.951,
+     6.408,
      "Saviour"
     ],
     [
-     5.148,
-     5.278,
+     6.437,
+     6.616,
      "of"
     ],
     [
-     5.287,
-     5.417,
+     6.628,
+     6.808,
      "the"
     ],
     [
-     5.426,
-     5.656,
+     6.819,
+     7.137,
      "world."
     ]
    ],
-   "dur": 5.95
+   "dur": 7.321
   },
   "meaning": {
    "text": "Manifestation means showing. On the Epiphany, God shows the whole world who Jesus is!",
-   "key": "arcas|1.0|Manifestation means showing. On the Epiphany, God shows the whole world who Jesus is!",
+   "key": "qwen:presenter-woman|1.0|Manifestation means showing. On the Epiphany, God shows the whole world who Jesus is!",
    "words": [
     [
-     0.434,
-     1.466,
+     0.665,
+     1.566,
      "Manifestation"
     ],
     [
-     1.532,
-     1.881,
+     1.623,
+     1.928,
      "means"
     ],
     [
-     1.903,
-     2.328,
+     1.947,
+     2.318,
      "showing."
     ],
     [
-     3.192,
-     3.325,
+     3.309,
+     3.468,
      "On"
     ],
     [
-     3.333,
-     3.466,
+     3.478,
+     3.637,
      "the"
     ],
     [
-     3.475,
-     3.863,
+     3.647,
+     4.112,
      "Epiphany,"
     ],
     [
-     4.268,
-     4.47,
+     4.762,
+     5.01,
      "God"
     ],
     [
-     4.483,
-     4.74,
+     5.025,
+     5.342,
      "shows"
     ],
     [
-     4.756,
-     4.902,
+     5.362,
+     5.541,
      "the"
     ],
     [
-     4.911,
-     5.168,
+     5.553,
+     5.869,
      "whole"
     ],
     [
-     5.184,
-     5.442,
+     5.89,
+     6.206,
      "world"
     ],
     [
-     5.458,
-     5.603,
+     6.226,
+     6.405,
      "who"
     ],
     [
-     5.613,
-     5.982,
+     6.417,
+     6.871,
      "Jesus"
     ],
     [
-     6.005,
-     6.151,
+     6.9,
+     7.079,
      "is!"
     ]
    ],
-   "dur": 6.27
+   "dur": 7.19
   },
   "story": {
    "text": "When Jesus was born in Bethlehem, wise men called magi came from the east. They said, we saw his star rise, and we have come to worship him! The star went ahead of them, until it stopped over the place where the child was.",
-   "key": "arcas|1.0|When Jesus was born in Bethlehem, wise men called magi came from the east. They said, we saw his star rise, and we have come to worship him! The star went ahead of them, until it stopped over the place where the child was.",
+   "key": "qwen:presenter-woman|1.0|When Jesus was born in Bethlehem, wise men called magi came from the east. They said, we saw his star rise, and we have come to worship him! The star went ahead of them, until it stopped over the place where the child was.",
    "words": [
     [
-     0.55,
-     0.726,
+     0.247,
+     0.456,
      "When"
     ],
     [
-     0.737,
-     1.061,
+     0.469,
+     0.852,
      "Jesus"
     ],
     [
-     1.081,
-     1.258,
+     0.876,
+     1.085,
      "was"
     ],
     [
-     1.269,
-     1.494,
+     1.099,
+     1.366,
      "born"
     ],
     [
-     1.509,
-     1.636,
+     1.383,
+     1.534,
      "in"
     ],
     [
-     1.644,
-     2.065,
+     1.543,
+     2.042,
      "Bethlehem,"
     ],
     [
-     2.616,
-     2.84,
+     2.453,
+     2.715,
      "wise"
     ],
     [
-     2.854,
-     3.03,
+     2.732,
+     2.937,
      "men"
     ],
     [
-     3.041,
-     3.265,
+     2.95,
+     3.212,
      "called"
     ],
     [
-     3.279,
-     3.649,
+     3.229,
+     3.661,
      "magi"
     ],
     [
-     3.673,
-     3.897,
+     3.689,
+     3.951,
      "came"
     ],
     [
-     3.911,
-     4.135,
+     3.968,
+     4.229,
      "from"
     ],
     [
-     4.15,
-     4.276,
+     4.246,
+     4.394,
      "the"
     ],
     [
-     4.285,
-     4.46,
+     4.404,
+     4.609,
      "east."
     ],
     [
-     5.373,
-     5.588,
+     5.834,
+     6.071,
      "They"
     ],
     [
-     5.601,
-     5.816,
+     6.086,
+     6.324,
      "said,"
     ],
     [
-     6.265,
-     6.439,
+     6.916,
+     7.09,
      "we"
     ],
     [
-     6.45,
-     6.625,
+     7.101,
+     7.275,
      "saw"
     ],
     [
-     6.636,
-     6.877,
+     7.286,
+     7.526,
      "his"
     ],
     [
-     6.892,
-     7.2,
+     7.541,
+     7.849,
      "star"
     ],
     [
-     7.22,
-     7.528,
+     7.868,
+     8.176,
      "rise,"
     ],
     [
-     8.035,
-     8.196,
+     8.679,
+     8.867,
      "and"
     ],
     [
-     8.206,
-     8.323,
+     8.879,
+     9.015,
      "we"
     ],
     [
-     8.331,
-     8.492,
+     9.023,
+     9.211,
      "have"
     ],
     [
-     8.502,
-     8.664,
+     9.223,
+     9.411,
      "come"
     ],
     [
-     8.674,
-     8.791,
+     9.423,
+     9.559,
      "to"
     ],
     [
-     8.798,
-     9.049,
+     9.567,
+     9.86,
      "worship"
     ],
     [
-     9.065,
-     9.227,
+     9.878,
+     10.066,
      "him!"
     ],
     [
-     10.088,
-     10.201,
+     10.87,
+     10.997,
      "The"
     ],
     [
-     10.208,
-     10.409,
+     11.005,
+     11.231,
      "star"
     ],
     [
-     10.422,
-     10.622,
+     11.245,
+     11.471,
      "went"
     ],
     [
-     10.635,
-     10.835,
+     11.485,
+     11.71,
      "ahead"
     ],
     [
-     10.848,
-     10.962,
+     11.725,
+     11.852,
      "of"
     ],
     [
-     10.969,
-     11.126,
+     11.86,
+     12.037,
      "them,"
     ],
     [
-     11.616,
-     11.87,
+     12.384,
+     12.674,
      "until"
     ],
     [
-     11.886,
-     12.003,
+     12.693,
+     12.828,
      "it"
     ],
     [
-     12.011,
-     12.264,
+     12.837,
+     13.127,
      "stopped"
     ],
     [
-     12.28,
-     12.488,
+     13.146,
+     13.384,
      "over"
     ],
     [
-     12.501,
-     12.619,
+     13.399,
+     13.534,
      "the"
     ],
     [
-     12.626,
-     12.879,
+     13.543,
+     13.833,
      "place"
     ],
     [
-     12.895,
-     13.058,
+     13.852,
+     14.039,
      "where"
     ],
     [
-     13.069,
-     13.186,
+     14.051,
+     14.186,
      "the"
     ],
     [
-     13.194,
-     13.492,
+     14.194,
+     14.537,
      "child"
     ],
     [
-     13.511,
-     13.674,
+     14.558,
+     14.745,
      "was."
     ]
    ],
-   "dur": 13.87
+   "dur": 14.87
   },
   "homage": {
    "text": "They went inside and saw the child with Mary his mother. They bowed down low and worshiped him. Then they opened their treasures and gave him gifts.",
-   "key": "arcas|1.0|They went inside and saw the child with Mary his mother. They bowed down low and worshiped him. Then they opened their treasures and gave him gifts.",
+   "key": "qwen:presenter-woman|1.0|They went inside and saw the child with Mary his mother. They bowed down low and worshiped him. Then they opened their treasures and gave him gifts.",
    "words": [
     [
-     0.525,
-     0.689,
+     0.526,
+     0.709,
      "They"
     ],
     [
-     0.699,
-     0.908,
+     0.721,
+     0.955,
      "went"
     ],
     [
-     0.921,
-     1.221,
+     0.97,
+     1.307,
      "inside"
     ],
     [
-     1.24,
-     1.403,
+     1.328,
+     1.512,
      "and"
     ],
     [
-     1.413,
-     1.531,
+     1.524,
+     1.656,
      "saw"
     ],
     [
-     1.539,
-     1.657,
+     1.665,
+     1.797,
      "the"
     ],
     [
-     1.664,
-     1.964,
+     1.806,
+     2.142,
      "child"
     ],
     [
-     1.983,
-     2.146,
+     2.163,
+     2.347,
      "with"
     ],
     [
-     2.156,
-     2.365,
+     2.359,
+     2.593,
      "Mary"
     ],
     [
-     2.378,
-     2.542,
+     2.608,
+     2.792,
      "his"
     ],
     [
-     2.552,
-     2.761,
+     2.803,
+     3.038,
      "mother."
     ],
     [
-     3.639,
-     3.808,
+     4.16,
+     4.382,
      "They"
     ],
     [
-     3.819,
-     4.036,
+     4.396,
+     4.68,
      "bowed"
     ],
     [
-     4.05,
-     4.267,
+     4.698,
+     4.981,
      "down"
     ],
     [
-     4.28,
-     4.45,
+     4.999,
+     5.221,
      "low"
     ],
     [
-     4.461,
-     4.631,
+     5.236,
+     5.458,
      "and"
     ],
     [
-     4.641,
-     4.952,
+     5.472,
+     5.879,
      "worshiped"
     ],
     [
-     4.972,
-     5.142,
+     5.905,
+     6.127,
      "him."
     ],
     [
-     6.006,
-     6.201,
+     6.669,
+     6.854,
      "Then"
     ],
     [
-     6.214,
-     6.409,
+     6.866,
+     7.051,
      "they"
     ],
     [
-     6.421,
-     6.78,
+     7.063,
+     7.402,
      "opened"
     ],
     [
-     6.802,
-     6.998,
+     7.424,
+     7.609,
      "their"
     ],
     [
-     7.01,
-     7.368,
+     7.621,
+     7.96,
      "treasures"
     ],
     [
-     7.391,
-     7.587,
+     7.982,
+     8.167,
      "and"
     ],
     [
-     7.599,
-     7.849,
+     8.179,
+     8.416,
      "gave"
     ],
     [
-     7.865,
-     8.06,
+     8.431,
+     8.616,
      "him"
     ],
     [
-     8.072,
-     8.376,
+     8.628,
+     8.916,
      "gifts."
     ]
    ],
-   "dur": 8.51
+   "dur": 9.35
   },
   "what-led": {
    "text": "So, what led the wise men to Jesus? A star, a map, or an angel?",
-   "key": "arcas|1.0|So, what led the wise men to Jesus? A star, a map, or an angel?",
+   "key": "qwen:presenter-woman|1.0|So, what led the wise men to Jesus? A star, a map, or an angel?",
    "words": [
     [
-     0.487,
-     0.653,
+     0.822,
+     1.052,
      "So,"
     ],
     [
-     0.664,
-     0.83,
+     1.067,
+     1.297,
      "what"
     ],
     [
-     0.84,
-     1.006,
+     1.311,
+     1.541,
      "led"
     ],
     [
-     1.017,
-     1.137,
+     1.556,
+     1.722,
      "the"
     ],
     [
-     1.145,
-     1.357,
+     1.732,
+     2.026,
      "wise"
     ],
     [
-     1.37,
-     1.536,
+     2.044,
+     2.274,
      "men"
     ],
     [
-     1.547,
-     1.667,
+     2.289,
+     2.455,
      "to"
     ],
     [
-     1.675,
-     1.979,
+     2.465,
+     2.886,
      "Jesus?"
     ],
     [
-     2.709,
-     2.89,
+     3.661,
+     3.868,
      "A"
     ],
     [
-     2.901,
-     3.221,
+     3.881,
+     4.248,
      "star,"
     ],
     [
-     3.758,
-     3.928,
+     4.508,
+     4.651,
      "a"
     ],
     [
-     3.939,
-     4.175,
+     4.66,
+     4.857,
      "map,"
     ],
     [
-     4.622,
-     4.719,
+     5.272,
+     5.405,
      "or"
     ],
     [
-     4.726,
-     4.823,
+     5.413,
+     5.545,
      "an"
     ],
     [
-     4.829,
-     5.115,
+     5.554,
+     5.94,
+     "angel?"
+    ]
+   ],
+   "dur": 6.15
+  },
+  "what-led-recap": {
+   "text": "What led the wise men to Jesus? A star, a map, or an angel?",
+   "key": "qwen:presenter-woman|1.0|What led the wise men to Jesus? A star, a map, or an angel?",
+   "words": [
+    [
+     0.379,
+     0.598,
+     "What"
+    ],
+    [
+     0.612,
+     0.832,
+     "led"
+    ],
+    [
+     0.846,
+     1.005,
+     "the"
+    ],
+    [
+     1.015,
+     1.296,
+     "wise"
+    ],
+    [
+     1.314,
+     1.534,
+     "men"
+    ],
+    [
+     1.548,
+     1.706,
+     "to"
+    ],
+    [
+     1.717,
+     2.12,
+     "Jesus?"
+    ],
+    [
+     2.861,
+     3.068,
+     "A"
+    ],
+    [
+     3.081,
+     3.448,
+     "star,"
+    ],
+    [
+     3.708,
+     3.851,
+     "a"
+    ],
+    [
+     3.86,
+     4.057,
+     "map,"
+    ],
+    [
+     4.472,
+     4.605,
+     "or"
+    ],
+    [
+     4.613,
+     4.745,
+     "an"
+    ],
+    [
+     4.754,
+     5.14,
      "angel?"
     ]
    ],
@@ -715,1921 +792,1844 @@
   },
   "kings": {
    "text": "A star! The Bible doesn't say how many wise men there were. They brought three gifts, so we usually show three, and old stories call them Caspar, Melchior, and Balthasar. Long before, the prophet Isaiah said that kings would come to God's light, and people would come bringing gold and frankincense. That's why we call them the three kings!",
-   "key": "arcas|1.0|A star! The Bible doesn't say how many wise men there were. They brought three gifts, so we usually show three, and old stories call them Caspar, Melchior, and Balthasar. Long before, the prophet Isaiah said that kings would come to God's light, and people would come bringing gold and frankincense. That's why we call them the three kings!",
+   "key": "qwen:presenter-woman|1.0|A star! The Bible doesn't say how many wise men there were. They brought three gifts, so we usually show three, and old stories call them Caspar, Melchior, and Balthasar. Long before, the prophet Isaiah said that kings would come to God's light, and people would come bringing gold and frankincense. That's why we call them the three kings!",
    "words": [
     [
-     0.468,
-     0.605,
+     0.417,
+     0.597,
      "A"
     ],
     [
-     0.614,
-     0.855,
+     0.609,
+     0.927,
      "star!"
     ],
     [
-     1.746,
-     1.847,
+     1.424,
+     1.564,
      "The"
     ],
     [
-     1.854,
-     2.109,
+     1.573,
+     1.928,
      "Bible"
     ],
     [
-     2.125,
-     2.381,
+     1.951,
+     2.307,
      "doesn't"
     ],
     [
-     2.397,
-     2.537,
+     2.33,
+     2.524,
      "say"
     ],
     [
-     2.545,
-     2.685,
+     2.536,
+     2.73,
      "how"
     ],
     [
-     2.694,
-     2.872,
+     2.742,
+     2.99,
      "many"
     ],
     [
-     2.883,
-     3.061,
+     3.006,
+     3.254,
      "wise"
     ],
     [
-     3.073,
-     3.212,
+     3.27,
+     3.464,
      "men"
     ],
     [
-     3.221,
-     3.36,
+     3.476,
+     3.671,
      "there"
     ],
     [
-     3.369,
-     3.47,
+     3.683,
+     3.823,
      "were."
     ],
     [
-     4.39,
-     4.614,
+     4.94,
+     5.027,
      "They"
     ],
     [
-     4.628,
-     4.915,
+     5.032,
+     5.142,
      "brought"
     ],
     [
-     4.933,
-     5.157,
+     5.15,
+     5.236,
      "three"
     ],
     [
-     5.171,
-     5.52,
+     5.241,
+     5.376,
      "gifts,"
     ],
     [
-     5.543,
-     5.767,
+     5.512,
+     5.629,
      "so"
     ],
     [
-     5.781,
-     5.943,
+     5.637,
+     5.721,
      "we"
     ],
     [
-     5.953,
-     6.427,
+     5.727,
+     5.975,
      "usually"
     ],
     [
-     6.457,
-     6.681,
+     5.99,
+     6.108,
      "show"
     ],
     [
-     6.695,
-     6.92,
+     6.115,
+     6.233,
      "three,"
     ],
     [
-     6.934,
-     7.158,
+     6.537,
+     6.706,
      "and"
     ],
     [
-     7.173,
-     7.459,
+     6.717,
+     6.933,
      "old"
     ],
     [
-     7.477,
-     7.888,
+     6.947,
+     7.258,
      "stories"
     ],
     [
-     7.915,
-     8.139,
+     7.278,
+     7.447,
      "call"
     ],
     [
-     8.153,
-     8.377,
+     7.458,
+     7.627,
      "them"
     ],
     [
-     8.392,
-     8.803,
+     7.638,
+     7.948,
      "Caspar,"
     ],
     [
-     8.829,
-     9.24,
+     8.408,
+     10.159,
      "Melchior,"
     ],
     [
-     9.266,
-     9.491,
+     10.394,
+     10.79,
      "and"
     ],
     [
-     9.505,
-     10.041,
+     10.815,
+     11.763,
      "Balthasar."
     ],
     [
-     10.862,
-     11.121,
+     12.588,
+     12.875,
      "Long"
     ],
     [
-     11.138,
-     11.542,
+     12.893,
+     13.339,
      "before,"
     ],
     [
-     11.937,
-     12.077,
+     13.86,
+     14.006,
      "the"
     ],
     [
-     12.085,
-     12.438,
+     14.015,
+     14.384,
      "prophet"
     ],
     [
-     12.461,
-     12.814,
+     14.407,
+     14.777,
      "Isaiah"
     ],
     [
-     12.836,
-     13.029,
+     14.8,
+     15.002,
      "said"
     ],
     [
-     13.041,
-     13.234,
+     15.014,
+     15.216,
      "that"
     ],
     [
-     13.246,
-     13.492,
+     15.229,
+     15.486,
      "kings"
     ],
     [
-     13.508,
-     13.7,
+     15.502,
+     15.704,
      "would"
     ],
     [
-     13.713,
-     13.905,
+     15.717,
+     15.918,
      "come"
     ],
     [
-     13.917,
-     14.056,
+     15.931,
+     16.076,
      "to"
     ],
     [
-     14.065,
-     14.311,
+     16.085,
+     16.343,
      "God's"
     ],
     [
-     14.327,
-     14.573,
+     16.359,
+     16.616,
      "light,"
     ],
     [
-     15.23,
-     15.413,
+     17.013,
+     17.183,
      "and"
     ],
     [
-     15.425,
-     15.711,
+     17.194,
+     17.459,
      "people"
     ],
     [
-     15.729,
-     15.912,
+     17.476,
+     17.647,
      "would"
     ],
     [
-     15.924,
-     16.107,
+     17.657,
+     17.828,
      "come"
     ],
     [
-     16.119,
-     16.455,
+     17.839,
+     18.151,
      "bringing"
     ],
     [
-     16.477,
-     16.762,
+     18.171,
+     18.436,
      "gold"
     ],
     [
-     16.781,
-     16.964,
+     18.453,
+     18.623,
      "and"
     ],
     [
-     16.976,
-     17.567,
+     18.634,
+     19.183,
      "frankincense."
     ],
     [
-     18.481,
-     18.715,
+     20.057,
+     20.321,
      "That's"
     ],
     [
-     18.73,
-     18.913,
+     20.338,
+     20.544,
      "why"
     ],
     [
-     18.925,
-     19.057,
+     20.558,
+     20.707,
      "we"
     ],
     [
-     19.066,
-     19.249,
+     20.716,
+     20.923,
      "call"
     ],
     [
-     19.261,
-     19.444,
+     20.936,
+     21.142,
      "them"
     ],
     [
-     19.456,
-     19.588,
+     21.155,
+     21.304,
      "the"
     ],
     [
-     19.596,
-     19.78,
+     21.314,
+     21.52,
      "three"
     ],
     [
-     19.791,
-     20.025,
+     21.533,
+     21.797,
      "kings!"
     ]
    ],
-   "dur": 20.15
+   "dur": 21.91
   },
   "nations": {
    "text": "The wise men weren't from Israel. They came from the east, from other nations. So the Epiphany shows that Jesus came to save everyone in the whole world!",
-   "key": "arcas|1.0|The wise men weren't from Israel. They came from the east, from other nations. So the Epiphany shows that Jesus came to save everyone in the whole world!",
+   "key": "qwen:presenter-woman|1.0|The wise men weren't from Israel. They came from the east, from other nations. So the Epiphany shows that Jesus came to save everyone in the whole world!",
    "words": [
     [
-     0.484,
-     0.612,
+     0.555,
+     0.708,
      "The"
     ],
     [
-     0.62,
-     0.847,
+     0.718,
+     0.989,
      "wise"
     ],
     [
-     0.861,
-     1.039,
+     1.006,
+     1.219,
      "men"
     ],
     [
-     1.05,
-     1.277,
+     1.232,
+     1.503,
      "weren't"
     ],
     [
-     1.291,
-     1.518,
+     1.521,
+     1.792,
      "from"
     ],
     [
-     1.533,
-     1.858,
+     1.809,
+     2.198,
      "Israel."
     ],
     [
-     2.787,
-     2.946,
+     3.251,
+     3.461,
      "They"
     ],
     [
-     2.956,
-     3.158,
+     3.474,
+     3.742,
      "came"
     ],
     [
-     3.171,
-     3.373,
+     3.759,
+     4.028,
      "from"
     ],
     [
-     3.386,
-     3.501,
+     4.045,
+     4.196,
      "the"
     ],
     [
-     3.508,
-     3.667,
+     4.206,
+     4.416,
      "east,"
     ],
     [
-     3.772,
-     4.009,
+     4.869,
+     5.157,
      "from"
     ],
     [
-     4.024,
-     4.21,
+     5.176,
+     5.401,
      "other"
     ],
     [
-     4.222,
-     4.614,
+     5.416,
+     5.892,
      "nations."
     ],
     [
-     5.411,
-     5.592,
+     7.068,
+     7.282,
      "So"
     ],
     [
-     5.604,
-     5.735,
+     7.295,
+     7.449,
      "the"
     ],
     [
-     5.743,
-     6.126,
+     7.459,
+     7.91,
      "Epiphany"
     ],
     [
-     6.151,
-     6.383,
+     7.939,
+     8.211,
      "shows"
     ],
     [
-     6.397,
-     6.579,
+     8.229,
+     8.442,
      "that"
     ],
     [
-     6.591,
-     6.923,
+     8.456,
+     8.847,
      "Jesus"
     ],
     [
-     6.945,
-     7.176,
+     8.872,
+     9.145,
      "came"
     ],
     [
-     7.191,
-     7.322,
+     9.162,
+     9.316,
      "to"
     ],
     [
-     7.331,
-     7.563,
+     9.326,
+     9.599,
      "save"
     ],
     [
-     7.577,
-     7.961,
+     9.616,
+     10.067,
      "everyone"
     ],
     [
-     7.985,
-     8.116,
+     10.096,
+     10.25,
      "in"
     ],
     [
-     8.125,
-     8.256,
+     10.26,
+     10.414,
      "the"
     ],
     [
-     8.264,
-     8.496,
+     10.424,
+     10.696,
      "whole"
     ],
     [
-     8.511,
-     8.743,
+     10.714,
+     10.987,
      "world!"
     ]
    ],
-   "dur": 9.07
+   "dur": 11.11
   },
   "gifts": {
    "text": "Now let's bring the gifts! Long ago, Saint Irenaeus saw a meaning in each one. Gold is for a king. Frankincense is for God. And myrrh is for the one who would die and be buried for us. Put each gift in front of baby Jesus.",
-   "key": "arcas|1.0|Now let's bring the gifts! Long ago, Saint Irenaeus saw a meaning in each one. Gold is for a king. Frankincense is for God. And myrrh is for the one who would die and be buried for us. Put each gift in front of baby Jesus.",
+   "key": "qwen:presenter-woman|1.0|Now let's bring the gifts! Long ago, Saint Irenaeus saw a meaning in each one. Gold is for a king. Frankincense is for God. And myrrh is for the one who would die and be buried for us. Put each gift in front of baby Jesus.",
    "words": [
     [
-     0.643,
-     0.804,
+     0.54,
+     0.766,
      "Now"
     ],
     [
-     0.814,
-     1.019,
+     0.78,
+     1.069,
      "let's"
     ],
     [
-     1.032,
-     1.237,
+     1.087,
+     1.376,
      "bring"
     ],
     [
-     1.25,
-     1.366,
+     1.394,
+     1.557,
      "the"
     ],
     [
-     1.374,
-     1.623,
+     1.567,
+     1.919,
      "gifts!"
     ],
     [
-     2.363,
-     2.562,
+     2.569,
+     2.806,
      "Long"
     ],
     [
-     2.575,
-     2.83,
+     2.821,
+     3.124,
      "ago,"
     ],
     [
-     2.846,
-     3.156,
+     3.143,
+     3.512,
      "Saint"
     ],
     [
-     3.176,
-     3.597,
+     3.536,
+     4.036,
      "Irenaeus"
     ],
     [
-     3.624,
-     3.768,
+     4.068,
+     4.239,
      "saw"
     ],
     [
-     3.777,
-     3.921,
+     4.25,
+     4.421,
      "a"
     ],
     [
-     3.93,
-     4.241,
+     4.432,
+     4.801,
      "meaning"
     ],
     [
-     4.26,
-     4.404,
+     4.825,
+     4.996,
      "in"
     ],
     [
-     4.414,
-     4.613,
+     5.007,
+     5.244,
      "each"
     ],
     [
-     4.626,
-     4.825,
+     5.259,
+     5.496,
      "one."
     ],
     [
-     5.631,
-     5.904,
+     6.3,
+     6.606,
      "Gold"
     ],
     [
-     5.922,
-     6.049,
+     6.626,
+     6.768,
      "is"
     ],
     [
-     6.057,
-     6.233,
+     6.777,
+     6.974,
      "for"
     ],
     [
-     6.244,
-     6.371,
+     6.986,
+     7.129,
      "a"
     ],
     [
-     6.379,
-     6.555,
+     7.138,
+     7.335,
      "king."
     ],
     [
-     7.424,
-     7.937,
+     7.93,
+     8.667,
      "Frankincense"
     ],
     [
-     7.97,
-     8.085,
+     8.715,
+     8.88,
      "is"
     ],
     [
-     8.093,
-     8.252,
+     8.89,
+     9.119,
      "for"
     ],
     [
-     8.262,
-     8.421,
+     9.134,
+     9.363,
      "God."
     ],
     [
-     9.314,
-     9.497,
+     10.27,
+     10.473,
      "And"
     ],
     [
-     9.509,
-     9.641,
+     10.486,
+     10.633,
      "myrrh"
     ],
     [
-     9.649,
-     9.782,
+     10.642,
+     10.789,
      "is"
     ],
     [
-     9.79,
-     9.973,
+     10.798,
+     11.001,
      "for"
     ],
     [
-     9.985,
-     10.117,
+     11.014,
+     11.16,
      "the"
     ],
     [
-     10.125,
-     10.308,
+     11.17,
+     11.373,
      "one"
     ],
     [
-     10.32,
-     10.452,
+     11.386,
+     11.532,
      "who"
     ],
     [
-     10.46,
-     10.643,
+     11.542,
+     11.745,
      "would"
     ],
     [
-     10.655,
-     10.838,
+     11.757,
+     11.96,
      "die"
     ],
     [
-     10.85,
-     11.033,
+     11.973,
+     12.176,
      "and"
     ],
     [
-     11.044,
-     11.176,
+     12.189,
+     12.336,
      "be"
     ],
     [
-     11.185,
-     11.469,
+     12.345,
+     12.661,
      "buried"
     ],
     [
-     11.487,
-     11.67,
+     12.681,
+     12.884,
      "for"
     ],
     [
-     11.682,
-     11.814,
+     12.897,
+     13.043,
      "us."
     ],
     [
-     12.669,
-     12.825,
+     13.755,
+     13.964,
      "Put"
     ],
     [
-     12.835,
-     12.99,
+     13.978,
+     14.187,
      "each"
     ],
     [
-     13.0,
-     13.199,
+     14.2,
+     14.467,
      "gift"
     ],
     [
-     13.211,
-     13.324,
+     14.484,
+     14.635,
      "in"
     ],
     [
-     13.331,
-     13.573,
+     14.645,
+     14.97,
      "front"
     ],
     [
-     13.588,
-     13.7,
+     14.99,
+     15.141,
      "of"
     ],
     [
-     13.708,
-     13.95,
+     15.151,
+     15.476,
      "baby"
     ],
     [
-     13.965,
-     14.25,
+     15.497,
+     15.88,
      "Jesus."
     ]
    ],
-   "dur": 14.43
+   "dur": 15.99
   },
   "gifts-recap": {
    "text": "Which gift is for a king? Gold, frankincense, or myrrh?",
-   "key": "arcas|1.0|Which gift is for a king? Gold, frankincense, or myrrh?",
+   "key": "qwen:presenter-woman|1.0|Which gift is for a king? Gold, frankincense, or myrrh?",
    "words": [
     [
-     0.521,
-     0.714,
+     0.329,
+     0.586,
      "Which"
     ],
     [
-     0.726,
-     0.919,
+     0.602,
+     0.86,
      "gift"
     ],
     [
-     0.931,
-     1.04,
+     0.876,
+     1.022,
      "is"
     ],
     [
-     1.047,
-     1.198,
+     1.031,
+     1.232,
      "for"
     ],
     [
-     1.207,
-     1.316,
+     1.245,
+     1.391,
      "a"
     ],
     [
-     1.323,
-     1.474,
+     1.4,
+     1.602,
      "king?"
     ],
     [
-     2.214,
-     2.615,
+     2.254,
+     2.602,
      "Gold,"
     ],
     [
-     3.253,
-     3.958,
+     2.9,
+     3.568,
      "frankincense,"
     ],
     [
-     4.226,
-     4.429,
+     3.867,
+     4.129,
      "or"
     ],
     [
-     4.442,
-     4.645,
+     4.146,
+     4.409,
      "myrrh?"
     ]
    ],
-   "dur": 4.79
+   "dur": 4.63
   },
   "chalk-intro": {
    "text": "You gave all three gifts! On the Epiphany, many families bless their home. With blessed chalk, they write the year and the letters C, M, B over the door. Those are the wise men's first letters. They also stand for Christus mansionem benedicat. That means, may Christ bless this house!",
-   "key": "arcas|1.0|You gave all three gifts! On the Epiphany, many families bless their home. With blessed chalk, they write the year and the letters C, M, B over the door. Those are the wise men's first letters. They also stand for Christus mansionem benedicat. That means, may Christ bless this house!|{\"Christus\": \"Kris-tus\", \"benedicat\": \"beh-neh-dee-kot\", \"mansionem\": \"mahn-syo-nem\"}",
+   "key": "qwen:presenter-woman|1.0|You gave all three gifts! On the Epiphany, many families bless their home. With blessed chalk, they write the year and the letters C, M, B over the door. Those are the wise men's first letters. They also stand for Christus mansionem benedicat. That means, may Christ bless this house!|{\"Christus\": \"Kris-tus\", \"benedicat\": \"beh-neh-dee-kot\", \"mansionem\": \"mahn-syo-nem\"}",
    "words": [
     [
-     0.507,
-     0.645,
+     0.376,
+     0.525,
      "You"
     ],
     [
-     0.654,
-     0.897,
+     0.535,
+     0.799,
      "gave"
     ],
     [
-     0.913,
-     1.051,
+     0.816,
+     0.965,
      "all"
     ],
     [
-     1.06,
-     1.25,
+     0.975,
+     1.182,
      "three"
     ],
     [
-     1.263,
-     1.56,
+     1.195,
+     1.517,
      "gifts!"
     ],
     [
-     2.351,
-     2.478,
+     2.37,
+     2.521,
      "On"
     ],
     [
-     2.486,
-     2.614,
+     2.531,
+     2.682,
      "the"
     ],
     [
-     2.622,
-     2.993,
+     2.692,
+     3.133,
      "Epiphany,"
     ],
     [
-     3.017,
-     3.242,
+     3.585,
+     3.857,
      "many"
     ],
     [
-     3.256,
-     3.628,
+     3.874,
+     4.324,
      "families"
     ],
     [
-     3.651,
-     3.876,
+     4.353,
+     4.625,
      "bless"
     ],
     [
-     3.89,
-     4.066,
+     4.643,
+     4.856,
      "their"
     ],
     [
-     4.078,
-     4.302,
+     4.869,
+     5.142,
      "home."
     ],
     [
-     5.189,
-     5.491,
+     5.745,
+     6.004,
      "With"
     ],
     [
-     5.51,
-     5.979,
+     6.02,
+     6.422,
      "blessed"
     ],
     [
-     6.009,
-     6.394,
+     6.448,
+     6.778,
      "chalk,"
     ],
     [
-     6.419,
-     6.72,
+     6.799,
+     7.058,
      "they"
     ],
     [
-     6.739,
-     7.124,
+     7.074,
+     7.405,
      "write"
     ],
     [
-     7.149,
-     7.367,
+     7.426,
+     7.612,
      "the"
     ],
     [
-     7.381,
-     7.682,
+     7.624,
+     7.883,
      "year"
     ],
     [
-     7.701,
-     8.003,
+     7.899,
+     8.158,
      "and"
     ],
     [
-     8.022,
-     8.24,
+     8.174,
+     8.361,
      "the"
     ],
     [
-     8.254,
-     8.722,
+     8.373,
+     8.775,
      "letters"
     ],
     [
-     8.752,
-     8.97,
+     8.8,
+     8.987,
      "C,"
     ],
     [
-     8.984,
-     9.202,
+     8.999,
+     9.185,
      "M,"
     ],
     [
-     9.216,
-     9.433,
+     9.197,
+     9.384,
      "B"
     ],
     [
-     9.447,
-     9.832,
+     9.396,
+     9.726,
      "over"
     ],
     [
-     9.857,
-     10.075,
+     9.747,
+     9.934,
      "the"
     ],
     [
-     10.089,
-     10.39,
+     9.946,
+     10.204,
      "door."
     ],
     [
-     11.246,
-     11.483,
+     11.292,
+     11.577,
      "Those"
     ],
     [
-     11.498,
-     11.632,
+     11.595,
+     11.756,
      "are"
     ],
     [
-     11.641,
-     11.774,
+     11.766,
+     11.928,
      "the"
     ],
     [
-     11.783,
-     12.02,
+     11.938,
+     12.223,
      "wise"
     ],
     [
-     12.035,
-     12.272,
+     12.241,
+     12.526,
      "men's"
     ],
     [
-     12.287,
-     12.523,
+     12.544,
+     12.83,
      "first"
     ],
     [
-     12.538,
-     12.827,
+     12.848,
+     13.195,
      "letters."
     ],
     [
-     13.671,
-     13.915,
+     14.293,
+     14.543,
      "They"
     ],
     [
-     13.931,
-     14.31,
+     14.559,
+     14.947,
      "also"
     ],
     [
-     14.334,
-     14.713,
+     14.972,
+     15.36,
      "stand"
     ],
     [
-     14.737,
-     14.981,
+     15.385,
+     15.634,
      "for"
     ],
     [
-     14.997,
-     15.511,
+     15.65,
+     16.177,
      "Christus"
     ],
     [
-     15.544,
-     16.126,
+     16.211,
+     16.807,
      "mansionem"
     ],
     [
-     16.164,
-     16.814,
+     16.845,
+     17.51,
      "benedicat."
     ],
     [
-     17.728,
-     18.101,
+     18.108,
+     18.346,
      "That"
     ],
     [
-     18.125,
-     18.601,
+     18.362,
+     18.666,
      "means,"
     ],
     [
-     18.749,
-     18.86,
+     19.223,
+     19.465,
      "may"
     ],
     [
-     18.867,
-     19.069,
+     19.48,
+     19.925,
      "Christ"
     ],
     [
-     19.082,
-     19.223,
+     19.953,
+     20.263,
      "bless"
     ],
     [
-     19.232,
-     19.343,
+     20.283,
+     20.525,
      "this"
     ],
     [
-     19.35,
-     19.491,
+     20.541,
+     20.85,
      "house!"
     ]
    ],
-   "dur": 19.63
+   "dur": 20.95
   },
   "chalk": {
    "text": "Let's write it over our door. Tap the top of the door!",
-   "key": "arcas|1.0|Let's write it over our door. Tap the top of the door!",
+   "key": "qwen:presenter-woman|1.0|Let's write it over our door. Tap the top of the door!",
    "words": [
     [
-     0.513,
-     0.705,
+     0.341,
+     0.588,
      "Let's"
     ],
     [
-     0.718,
-     0.91,
+     0.604,
+     0.85,
      "write"
     ],
     [
-     0.922,
-     1.031,
+     0.866,
+     1.005,
      "it"
     ],
     [
-     1.038,
-     1.23,
+     1.014,
+     1.261,
      "over"
     ],
     [
-     1.242,
-     1.392,
+     1.277,
+     1.47,
      "our"
     ],
     [
-     1.402,
-     1.552,
+     1.482,
+     1.675,
      "door."
     ],
     [
-     2.39,
-     2.549,
+     2.155,
+     2.397,
      "Tap"
     ],
     [
-     2.559,
-     2.674,
+     2.412,
+     2.587,
      "the"
     ],
     [
-     2.682,
+     2.599,
      2.841,
      "top"
     ],
     [
-     2.851,
-     2.966,
+     2.856,
+     3.031,
      "of"
     ],
     [
-     2.973,
-     3.088,
+     3.043,
+     3.218,
      "the"
     ],
     [
-     3.096,
-     3.255,
+     3.229,
+     3.471,
      "door!"
+    ]
+   ],
+   "dur": 3.67
+  },
+  "chalk-recap": {
+   "text": "What do the letters C, M, B ask for? May Christ bless this house, count my blessings, or cookies, milk and bread?",
+   "key": "qwen:presenter-woman|1.0|What do the letters C, M, B ask for? May Christ bless this house, count my blessings, or cookies, milk and bread?",
+   "words": [
+    [
+     0.271,
+     0.549,
+     "What"
+    ],
+    [
+     0.567,
+     0.767,
+     "do"
+    ],
+    [
+     0.78,
+     0.981,
+     "the"
+    ],
+    [
+     0.994,
+     1.426,
+     "letters"
+    ],
+    [
+     1.454,
+     1.654,
+     "C,"
+    ],
+    [
+     1.667,
+     1.868,
+     "M,"
+    ],
+    [
+     1.881,
+     2.081,
+     "B"
+    ],
+    [
+     2.094,
+     2.372,
+     "ask"
+    ],
+    [
+     2.39,
+     2.668,
+     "for?"
+    ],
+    [
+     3.178,
+     3.258,
+     "May"
+    ],
+    [
+     3.263,
+     3.41,
+     "Christ"
+    ],
+    [
+     3.419,
+     3.521,
+     "bless"
+    ],
+    [
+     3.528,
+     3.608,
+     "this"
+    ],
+    [
+     3.613,
+     3.715,
+     "house,"
+    ],
+    [
+     3.83,
+     4.101,
+     "count"
+    ],
+    [
+     4.119,
+     4.293,
+     "my"
+    ],
+    [
+     4.304,
+     4.672,
+     "blessings,"
+    ],
+    [
+     4.86,
+     5.177,
+     "or"
+    ],
+    [
+     5.197,
+     5.88,
+     "cookies,"
+    ],
+    [
+     6.137,
+     6.581,
+     "milk"
+    ],
+    [
+     6.61,
+     6.957,
+     "and"
+    ],
+    [
+     6.979,
+     7.424,
+     "bread?"
+    ]
+   ],
+   "dur": 7.59
+  },
+  "teach": {
+   "text": "Now you're the teacher! Your class wants to know what the Epiphany is. Which sentence goes on the board? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?",
+   "key": "qwen:presenter-woman|1.0|Now you're the teacher! Your class wants to know what the Epiphany is. Which sentence goes on the board? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?",
+   "words": [
+    [
+     0.59,
+     0.871,
+     "Now"
+    ],
+    [
+     0.889,
+     1.17,
+     "you're"
+    ],
+    [
+     1.188,
+     1.391,
+     "the"
+    ],
+    [
+     1.404,
+     1.841,
+     "teacher!"
+    ],
+    [
+     2.943,
+     3.14,
+     "Your"
+    ],
+    [
+     3.153,
+     3.404,
+     "class"
+    ],
+    [
+     3.42,
+     3.727,
+     "wants"
+    ],
+    [
+     3.746,
+     3.888,
+     "to"
+    ],
+    [
+     3.897,
+     4.094,
+     "know"
+    ],
+    [
+     4.107,
+     4.304,
+     "what"
+    ],
+    [
+     4.316,
+     4.459,
+     "the"
+    ],
+    [
+     4.468,
+     4.883,
+     "Epiphany"
+    ],
+    [
+     4.91,
+     5.052,
+     "is."
+    ],
+    [
+     5.621,
+     5.849,
+     "Which"
+    ],
+    [
+     5.864,
+     6.241,
+     "sentence"
+    ],
+    [
+     6.265,
+     6.494,
+     "goes"
+    ],
+    [
+     6.508,
+     6.638,
+     "on"
+    ],
+    [
+     6.646,
+     6.775,
+     "the"
+    ],
+    [
+     6.783,
+     7.012,
+     "board?"
+    ],
+    [
+     7.961,
+     8.124,
+     "The"
+    ],
+    [
+     8.134,
+     8.421,
+     "wise"
+    ],
+    [
+     8.44,
+     8.664,
+     "men"
+    ],
+    [
+     8.679,
+     8.966,
+     "came"
+    ],
+    [
+     8.984,
+     9.147,
+     "to"
+    ],
+    [
+     9.157,
+     9.507,
+     "worship"
+    ],
+    [
+     9.529,
+     9.941,
+     "Jesus,"
+    ],
+    [
+     10.488,
+     10.628,
+     "the"
+    ],
+    [
+     10.637,
+     10.885,
+     "night"
+    ],
+    [
+     10.9,
+     11.256,
+     "Jesus"
+    ],
+    [
+     11.279,
+     11.473,
+     "was"
+    ],
+    [
+     11.485,
+     11.733,
+     "born,"
+    ],
+    [
+     12.213,
+     12.347,
+     "or"
+    ],
+    [
+     12.355,
+     12.489,
+     "the"
+    ],
+    [
+     12.498,
+     12.684,
+     "day"
+    ],
+    [
+     12.695,
+     13.036,
+     "Jesus"
+    ],
+    [
+     13.057,
+     13.294,
+     "went"
+    ],
+    [
+     13.31,
+     13.495,
+     "back"
+    ],
+    [
+     13.507,
+     13.641,
+     "to"
+    ],
+    [
+     13.65,
+     13.938,
+     "heaven?"
+    ]
+   ],
+   "dur": 14.15
+  },
+  "teach-recap": {
+   "text": "What is the Epiphany? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?",
+   "key": "qwen:presenter-woman|1.0|What is the Epiphany? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?",
+   "words": [
+    [
+     0.21,
+     0.439,
+     "What"
+    ],
+    [
+     0.453,
+     0.618,
+     "is"
+    ],
+    [
+     0.629,
+     0.794,
+     "the"
+    ],
+    [
+     0.805,
+     1.287,
+     "Epiphany?"
+    ],
+    [
+     2.441,
+     2.604,
+     "The"
+    ],
+    [
+     2.614,
+     2.901,
+     "wise"
+    ],
+    [
+     2.92,
+     3.144,
+     "men"
+    ],
+    [
+     3.159,
+     3.446,
+     "came"
+    ],
+    [
+     3.464,
+     3.627,
+     "to"
+    ],
+    [
+     3.637,
+     3.987,
+     "worship"
+    ],
+    [
+     4.009,
+     4.421,
+     "Jesus,"
+    ],
+    [
+     4.968,
+     5.108,
+     "the"
+    ],
+    [
+     5.117,
+     5.365,
+     "night"
+    ],
+    [
+     5.38,
+     5.736,
+     "Jesus"
+    ],
+    [
+     5.759,
+     5.953,
+     "was"
+    ],
+    [
+     5.965,
+     6.213,
+     "born,"
+    ],
+    [
+     6.693,
+     6.827,
+     "or"
+    ],
+    [
+     6.835,
+     6.969,
+     "the"
+    ],
+    [
+     6.978,
+     7.164,
+     "day"
+    ],
+    [
+     7.175,
+     7.516,
+     "Jesus"
+    ],
+    [
+     7.537,
+     7.774,
+     "went"
+    ],
+    [
+     7.79,
+     7.975,
+     "back"
+    ],
+    [
+     7.987,
+     8.121,
+     "to"
+    ],
+    [
+     8.13,
+     8.418,
+     "heaven?"
+    ]
+   ],
+   "dur": 8.63
+  },
+  "taught": {
+   "text": "Your class learned it! You're a great teacher.",
+   "key": "qwen:presenter-woman|1.0|Your class learned it! You're a great teacher.",
+   "words": [
+    [
+     0.417,
+     0.644,
+     "Your"
+    ],
+    [
+     0.658,
+     0.947,
+     "class"
+    ],
+    [
+     0.966,
+     1.255,
+     "learned"
+    ],
+    [
+     1.274,
+     1.437,
+     "it!"
+    ],
+    [
+     2.252,
+     2.459,
+     "You're"
+    ],
+    [
+     2.472,
+     2.62,
+     "a"
+    ],
+    [
+     2.63,
+     2.951,
+     "great"
+    ],
+    [
+     2.971,
+     3.292,
+     "teacher."
     ]
    ],
    "dur": 3.51
   },
-  "chalk-recap": {
-   "text": "What do the letters C, M, B ask for? May Christ bless this house, count my blessings, or cookies, milk and bread?",
-   "key": "arcas|1.0|What do the letters C, M, B ask for? May Christ bless this house, count my blessings, or cookies, milk and bread?",
-   "words": [
-    [
-     0.513,
-     0.758,
-     "What"
-    ],
-    [
-     0.774,
-     0.951,
-     "do"
-    ],
-    [
-     0.963,
-     1.14,
-     "the"
-    ],
-    [
-     1.151,
-     1.532,
-     "letters"
-    ],
-    [
-     1.557,
-     1.734,
-     "C,"
-    ],
-    [
-     1.745,
-     1.922,
-     "M,"
-    ],
-    [
-     1.933,
-     2.11,
-     "B"
-    ],
-    [
-     2.122,
-     2.367,
-     "ask"
-    ],
-    [
-     2.383,
-     2.628,
-     "for?"
-    ],
-    [
-     3.388,
-     3.581,
-     "May"
-    ],
-    [
-     3.593,
-     3.948,
-     "Christ"
-    ],
-    [
-     3.97,
-     4.217,
-     "bless"
-    ],
-    [
-     4.233,
-     4.426,
-     "this"
-    ],
-    [
-     4.439,
-     4.685,
-     "house,"
-    ],
-    [
-     5.116,
-     5.403,
-     "count"
-    ],
-    [
-     5.422,
-     5.606,
-     "my"
-    ],
-    [
-     5.618,
-     6.008,
-     "blessings,"
-    ],
-    [
-     6.377,
-     6.573,
-     "or"
-    ],
-    [
-     6.586,
-     7.008,
-     "cookies,"
-    ],
-    [
-     7.44,
-     7.629,
-     "milk"
-    ],
-    [
-     7.642,
-     7.79,
-     "and"
-    ],
-    [
-     7.799,
-     7.988,
-     "bread?"
-    ]
-   ],
-   "dur": 8.19
-  },
-  "teach": {
-   "text": "Now you're the teacher! Your class wants to know what the Epiphany is. Which sentence goes on the board? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?",
-   "key": "arcas|1.0|Now you're the teacher! Your class wants to know what the Epiphany is. Which sentence goes on the board? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?",
-   "words": [
-    [
-     0.493,
-     0.646,
-     "Now"
-    ],
-    [
-     0.656,
-     0.81,
-     "you're"
-    ],
-    [
-     0.82,
-     0.93,
-     "the"
-    ],
-    [
-     0.938,
-     1.176,
-     "teacher!"
-    ],
-    [
-     2.115,
-     2.302,
-     "Your"
-    ],
-    [
-     2.314,
-     2.552,
-     "class"
-    ],
-    [
-     2.568,
-     2.858,
-     "wants"
-    ],
-    [
-     2.877,
-     3.012,
-     "to"
-    ],
-    [
-     3.02,
-     3.207,
-     "know"
-    ],
-    [
-     3.219,
-     3.406,
-     "what"
-    ],
-    [
-     3.418,
-     3.553,
-     "the"
-    ],
-    [
-     3.562,
-     3.956,
-     "Epiphany"
-    ],
-    [
-     3.981,
-     4.116,
-     "is."
-    ],
-    [
-     4.949,
-     5.147,
-     "Which"
-    ],
-    [
-     5.16,
-     5.486,
-     "sentence"
-    ],
-    [
-     5.507,
-     5.705,
-     "goes"
-    ],
-    [
-     5.718,
-     5.83,
-     "on"
-    ],
-    [
-     5.837,
-     5.949,
-     "the"
-    ],
-    [
-     5.956,
-     6.154,
-     "board?"
-    ],
-    [
-     7.109,
-     7.257,
-     "The"
-    ],
-    [
-     7.267,
-     7.529,
-     "wise"
-    ],
-    [
-     7.546,
-     7.751,
-     "men"
-    ],
-    [
-     7.764,
-     8.026,
-     "came"
-    ],
-    [
-     8.042,
-     8.191,
-     "to"
-    ],
-    [
-     8.2,
-     8.519,
-     "worship"
-    ],
-    [
-     8.539,
-     8.915,
-     "Jesus,"
-    ],
-    [
-     8.939,
-     9.087,
-     "the"
-    ],
-    [
-     9.097,
-     9.359,
-     "night"
-    ],
-    [
-     9.376,
-     9.752,
-     "Jesus"
-    ],
-    [
-     9.776,
-     9.981,
-     "was"
-    ],
-    [
-     9.994,
-     10.256,
-     "born,"
-    ],
-    [
-     10.273,
-     10.421,
-     "or"
-    ],
-    [
-     10.43,
-     10.578,
-     "the"
-    ],
-    [
-     10.588,
-     10.793,
-     "day"
-    ],
-    [
-     10.806,
-     11.182,
-     "Jesus"
-    ],
-    [
-     11.206,
-     11.468,
-     "went"
-    ],
-    [
-     11.485,
-     11.69,
-     "back"
-    ],
-    [
-     11.703,
-     11.851,
-     "to"
-    ],
-    [
-     11.86,
-     12.179,
-     "heaven?"
-    ]
-   ],
-   "dur": 12.43
-  },
-  "taught": {
-   "text": "Your class learned it! You're a great teacher.",
-   "key": "arcas|1.0|Your class learned it! You're a great teacher.",
-   "words": [
-    [
-     0.524,
-     0.696,
-     "Your"
-    ],
-    [
-     0.707,
-     0.928,
-     "class"
-    ],
-    [
-     0.942,
-     1.162,
-     "learned"
-    ],
-    [
-     1.176,
-     1.301,
-     "it!"
-    ],
-    [
-     2.299,
-     2.432,
-     "You're"
-    ],
-    [
-     2.441,
-     2.537,
-     "a"
-    ],
-    [
-     2.543,
-     2.75,
-     "great"
-    ],
-    [
-     2.763,
-     2.97,
-     "teacher."
-    ]
-   ],
-   "dur": 3.23
-  },
   "when": {
    "text": "The Epiphany is on January sixth. In some places, it moves to the Sunday between January second and eighth. In the Eastern Churches, this feast is called Theophany, and it's about Jesus' baptism. That's a lesson of its own!",
-   "key": "arcas|1.0|The Epiphany is on January sixth. In some places, it moves to the Sunday between January second and eighth. In the Eastern Churches, this feast is called Theophany, and it's about Jesus' baptism. That's a lesson of its own!",
+   "key": "qwen:presenter-woman|1.0|The Epiphany is on January sixth. In some places, it moves to the Sunday between January second and eighth. In the Eastern Churches, this feast is called Theophany, and it's about Jesus' baptism. That's a lesson of its own!",
    "words": [
     [
-     0.525,
-     0.657,
+     1.131,
+     1.273,
      "The"
     ],
     [
-     0.665,
-     1.05,
+     1.282,
+     1.699,
      "Epiphany"
     ],
     [
-     1.075,
-     1.207,
+     1.725,
+     1.868,
      "is"
     ],
     [
-     1.215,
-     1.347,
+     1.877,
+     2.019,
      "on"
     ],
     [
-     1.355,
-     1.842,
+     2.028,
+     2.554,
      "January"
     ],
     [
-     1.873,
-     2.156,
+     2.587,
+     2.894,
      "sixth."
     ],
     [
-     3.089,
-     3.211,
+     3.385,
+     3.522,
      "In"
     ],
     [
-     3.219,
-     3.387,
+     3.531,
+     3.721,
      "some"
     ],
     [
-     3.398,
-     3.754,
+     3.733,
+     4.135,
      "places,"
     ],
     [
-     3.777,
-     3.898,
+     4.16,
+     4.298,
      "it"
     ],
     [
-     3.906,
-     4.122,
+     4.306,
+     4.549,
      "moves"
     ],
     [
-     4.135,
-     4.257,
+     4.565,
+     4.702,
      "to"
     ],
     [
-     4.265,
-     4.387,
+     4.711,
+     4.848,
      "the"
     ],
     [
-     4.394,
-     4.703,
+     4.857,
+     5.205,
      "Sunday"
     ],
     [
-     4.723,
-     5.032,
+     5.228,
+     5.576,
      "between"
     ],
     [
-     5.052,
-     5.501,
+     5.598,
+     6.105,
      "January"
     ],
     [
-     5.53,
-     5.839,
+     6.138,
+     6.486,
      "second"
     ],
     [
-     5.859,
-     6.027,
+     6.509,
+     6.699,
      "and"
     ],
     [
-     6.038,
-     6.254,
+     6.711,
+     6.954,
      "eighth."
     ],
     [
-     7.379,
-     7.501,
+     7.722,
+     8.021,
      "In"
     ],
     [
-     7.509,
-     7.631,
+     8.04,
+     8.338,
      "the"
     ],
     [
-     7.639,
-     7.902,
+     8.357,
+     9.0,
      "Eastern"
     ],
     [
-     7.919,
-     8.276,
+     9.041,
+     9.914,
      "Churches,"
     ],
     [
-     8.695,
-     8.89,
+     10.146,
+     10.241,
      "this"
     ],
     [
-     8.903,
-     9.153,
+     10.247,
+     10.368,
      "feast"
     ],
     [
-     9.169,
-     9.31,
+     10.376,
+     10.444,
      "is"
     ],
     [
-     9.319,
-     9.569,
+     10.449,
+     10.57,
      "called"
     ],
     [
-     9.584,
-     9.997,
+     10.578,
+     10.778,
      "Theophany,"
     ],
     [
-     10.805,
-     10.953,
+     11.273,
+     11.479,
      "and"
     ],
     [
-     10.962,
-     11.11,
+     11.492,
+     11.698,
      "it's"
     ],
     [
-     11.119,
-     11.349,
+     11.711,
+     12.032,
      "about"
     ],
     [
-     11.363,
-     11.634,
+     12.052,
+     12.43,
      "Jesus'"
     ],
     [
-     11.651,
-     12.003,
+     12.454,
+     12.947,
      "baptism."
     ],
     [
-     13.272,
-     13.463,
+     13.458,
+     13.701,
      "That's"
     ],
     [
-     13.476,
-     13.584,
+     13.716,
+     13.854,
      "a"
     ],
     [
-     13.591,
-     13.824,
+     13.862,
+     14.158,
      "lesson"
     ],
     [
-     13.839,
-     13.947,
+     14.177,
+     14.314,
      "of"
     ],
     [
-     13.954,
-     14.104,
+     14.323,
+     14.513,
      "its"
     ],
     [
-     14.114,
-     14.264,
+     14.525,
+     14.716,
      "own!"
     ]
    ],
-   "dur": 14.35
+   "dur": 14.87
   },
   "remember": {
    "text": "Let's remember! Four quick questions.",
-   "key": "arcas|1.0|Let's remember! Four quick questions.",
+   "key": "qwen:presenter-woman|1.0|Let's remember! Four quick questions.",
    "words": [
     [
-     0.574,
-     0.756,
+     0.214,
+     0.472,
      "Let's"
     ],
     [
-     0.768,
-     1.068,
+     0.488,
+     0.914,
      "remember!"
     ],
     [
-     2.076,
-     2.245,
+     1.541,
+     1.766,
      "Four"
     ],
     [
-     2.256,
-     2.472,
+     1.78,
+     2.067,
      "quick"
     ],
     [
-     2.486,
-     2.937,
+     2.085,
+     2.684,
      "questions."
     ]
    ],
-   "dur": 3.07
+   "dur": 3.35
   },
   "goodbye": {
    "text": "Great remembering! Happy Epiphany! See you next time.",
-   "key": "arcas|1.0|Great remembering! Happy Epiphany! See you next time.",
+   "key": "qwen:presenter-woman|1.0|Great remembering! Happy Epiphany! See you next time.",
    "words": [
     [
-     0.439,
-     0.652,
+     0.415,
+     0.717,
      "Great"
     ],
     [
-     0.666,
-     1.07,
+     0.737,
+     1.309,
      "remembering!"
     ],
     [
-     2.014,
-     2.247,
+     1.84,
+     2.172,
      "Happy"
     ],
     [
-     2.262,
-     2.647,
+     2.193,
+     2.741,
      "Epiphany!"
     ],
     [
-     3.547,
-     3.657,
+     3.281,
+     3.42,
      "See"
     ],
     [
-     3.665,
-     3.775,
+     3.429,
+     3.568,
      "you"
     ],
     [
-     3.782,
-     4.021,
+     3.577,
+     3.877,
      "next"
     ],
     [
-     4.036,
-     4.232,
+     3.896,
+     4.143,
      "time."
     ]
    ],
-   "dur": 4.43
-  },
-  "what-led-recap": {
-   "text": "What led the wise men to Jesus? A star, a map, or an angel?",
-   "key": "arcas|1.0|What led the wise men to Jesus? A star, a map, or an angel?",
-   "words": [
-    [
-     0.512,
-     0.684,
-     "What"
-    ],
-    [
-     0.695,
-     0.866,
-     "led"
-    ],
-    [
-     0.877,
-     1.0,
-     "the"
-    ],
-    [
-     1.008,
-     1.227,
-     "wise"
-    ],
-    [
-     1.241,
-     1.412,
-     "men"
-    ],
-    [
-     1.423,
-     1.547,
-     "to"
-    ],
-    [
-     1.555,
-     1.869,
-     "Jesus?"
-    ],
-    [
-     2.589,
-     2.77,
-     "A"
-    ],
-    [
-     2.781,
-     3.101,
-     "star,"
-    ],
-    [
-     3.638,
-     3.808,
-     "a"
-    ],
-    [
-     3.819,
-     4.055,
-     "map,"
-    ],
-    [
-     4.502,
-     4.599,
-     "or"
-    ],
-    [
-     4.606,
-     4.703,
-     "an"
-    ],
-    [
-     4.709,
-     4.995,
-     "angel?"
-    ]
-   ],
-   "dur": 5.23
-  },
-  "teach-recap": {
-   "text": "What is the Epiphany? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?",
-   "key": "arcas|1.0|What is the Epiphany? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?",
-   "words": [
-    [
-     0.515,
-     0.69,
-     "What"
-    ],
-    [
-     0.701,
-     0.828,
-     "is"
-    ],
-    [
-     0.836,
-     0.962,
-     "the"
-    ],
-    [
-     0.97,
-     1.34,
-     "Epiphany?"
-    ],
-    [
-     2.269,
-     2.417,
-     "The"
-    ],
-    [
-     2.427,
-     2.689,
-     "wise"
-    ],
-    [
-     2.706,
-     2.911,
-     "men"
-    ],
-    [
-     2.924,
-     3.186,
-     "came"
-    ],
-    [
-     3.202,
-     3.351,
-     "to"
-    ],
-    [
-     3.36,
-     3.679,
-     "worship"
-    ],
-    [
-     3.699,
-     4.075,
-     "Jesus,"
-    ],
-    [
-     4.099,
-     4.247,
-     "the"
-    ],
-    [
-     4.257,
-     4.519,
-     "night"
-    ],
-    [
-     4.536,
-     4.912,
-     "Jesus"
-    ],
-    [
-     4.936,
-     5.141,
-     "was"
-    ],
-    [
-     5.154,
-     5.416,
-     "born,"
-    ],
-    [
-     5.433,
-     5.581,
-     "or"
-    ],
-    [
-     5.59,
-     5.738,
-     "the"
-    ],
-    [
-     5.748,
-     5.953,
-     "day"
-    ],
-    [
-     5.966,
-     6.342,
-     "Jesus"
-    ],
-    [
-     6.366,
-     6.628,
-     "went"
-    ],
-    [
-     6.645,
-     6.85,
-     "back"
-    ],
-    [
-     6.863,
-     7.011,
-     "to"
-    ],
-    [
-     7.02,
-     7.339,
-     "heaven?"
-    ]
-   ],
-   "dur": 7.59
+   "dur": 4.31
   }
  }
 }

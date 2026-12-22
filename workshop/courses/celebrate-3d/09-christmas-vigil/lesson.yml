@@ -10,7 +10,7 @@ number: 9
 watch_id: what-is-the-christmas-vigil-3d
 kits: [christmas, east, latin, midnight-mass]   # the cave and the Holy Supper (christmas), the Byzantine church (east), Midnight Mass (latin, midnight-mass)
 kicker: How We Celebrate · Christmas
-voice: { speaker: "qwen:storyteller", speed: 0.9 }   # the storyteller man (Dad teaches)
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
 music: { song: veni-emmanuel, volume: 0.08 }         # O Come, O Come, Emmanuel: "God is with us"
 thumb:
   bg: ["#1a1440", "#3a2a7a", "#7a4ab0"]
@@ -26,7 +26,7 @@ images:
 stage:
   set: prayer-corner
   cast:                       # his characters (`figure:`), dressed with `look`
-    dad: { body: man-beard, figure: man-beard-idle, mark: lectern-side, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a2f3a", belt: "#2a2020", shoes: "#2a2020" } }
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (his pick, Dec 22; the cue name stays dad)
     kid: { body: child, figure: child-idle, mark: rug, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6a4a", shoes: "#2a2020" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c0262d", shoes: "#3a2a20" } }
     s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3f6fb0", shoes: "#3a2a20" } }
@@ -51,7 +51,7 @@ stage:
       table: 2.4   # a big family, different in every video (his note). Here: Dad, Mom, both grandparents, two kids
       cast:
         dad-eve: { body: man-beard, figure: man-beard-idle, mark: dad-seat, pose: sit, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a2f3a", belt: "#2a2020", shoes: "#2a2020" } }
-        mom-eve: { body: woman, figure: woman-idle, mark: mom-seat, pose: sit, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#2f5fae", belt: "#2a2020", shoes: "#2a2020" } }
+        mom-eve: { body: woman, figure: woman-idle, mark: mom-seat, pose: sit, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
         kid-eve: { body: child, figure: child-idle, mark: back-1, pose: sit, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6a4a", shoes: "#2a2020" } }
         sis-eve: { body: child-girl, figure: child-girl-idle, mark: back-4, pose: sit, bow: "#f0b632", look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#c04a7a", shoes: "#2a2020" } }
         gpa-eve: { body: man, figure: old-man-idle, mark: end-l, pose: sit, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a5a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
@@ -65,7 +65,7 @@ stage:
         priest: { body: man-beard, figure: east-priest-cense, mark: priest-cense, recolor: { "#3399cc": "#d4a436", "#ffff33": "#f7f0dc", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#d4a436" } }
         # the family and the parish, in neat rows (his rule: never scattered, never looking up)
         dad-ch: { body: man-beard, figure: man-beard-idle, mark: row1-c, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a2f3a", belt: "#2a2020", shoes: "#2a2020" } }
-        mom-ch: { body: woman, figure: woman-idle, mark: row1-d, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#2f5fae", belt: "#2a2020", shoes: "#2a2020" } }
+        mom-ch: { body: woman, figure: woman-idle, mark: row1-d, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
         kid-ch: { body: child, figure: child-idle, mark: row2-c, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6a4a", shoes: "#2a2020" } }
         sis-ch: { body: child-girl, figure: child-girl-idle, mark: row2-d, bow: "#f0b632", look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#c04a7a", shoes: "#2a2020" } }
         gpa-ch: { body: grandfather, figure: grandfather-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a5a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }

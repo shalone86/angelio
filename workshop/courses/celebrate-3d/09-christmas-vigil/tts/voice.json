@@ -1,1916 +1,1916 @@
 {
- "speaker": "qwen:storyteller",
+ "speaker": "qwen:presenter-woman",
  "lines": {
   "lead": {
    "text": "It's Christmas Eve. In Byzantine Catholic homes, nobody goes to bed early tonight! Everyone keeps watch, like the shepherds. Long ago, God made a promise.",
-   "key": "qwen:storyteller|0.9|It's Christmas Eve. In Byzantine Catholic homes, nobody goes to bed early tonight! Everyone keeps watch, like the shepherds. Long ago, God made a promise.",
+   "key": "qwen:presenter-woman|1.0|It's Christmas Eve. In Byzantine Catholic homes, nobody goes to bed early tonight! Everyone keeps watch, like the shepherds. Long ago, God made a promise.",
    "words": [
     [
-     0.329,
-     0.568,
+     0.374,
+     0.59,
      "It's"
     ],
     [
-     0.583,
-     1.087,
+     0.604,
+     1.059,
      "Christmas"
     ],
     [
-     1.119,
-     1.291,
+     1.088,
+     1.244,
      "Eve."
     ],
     [
-     2.556,
-     2.746,
+     2.037,
+     2.175,
      "In"
     ],
     [
-     2.758,
-     3.386,
+     2.184,
+     2.639,
      "Byzantine"
     ],
     [
-     3.426,
-     3.909,
+     2.668,
+     3.018,
      "Catholic"
     ],
     [
-     3.939,
-     4.349,
+     3.04,
+     3.337,
      "homes,"
     ],
     [
-     4.773,
-     5.232,
+     3.584,
+     3.937,
      "nobody"
     ],
     [
-     5.262,
-     5.54,
+     3.96,
+     4.174,
      "goes"
     ],
     [
-     5.558,
-     5.715,
+     4.188,
+     4.309,
      "to"
     ],
     [
-     5.725,
-     5.943,
+     4.316,
+     4.484,
      "bed"
     ],
     [
-     5.957,
-     6.174,
+     4.494,
+     4.662,
      "early"
     ],
     [
-     6.188,
-     6.587,
+     4.673,
+     4.979,
      "tonight!"
     ],
     [
-     7.683,
-     8.237,
+     5.805,
+     6.317,
      "Everyone"
     ],
     [
-     8.272,
-     8.608,
+     6.349,
+     6.659,
      "keeps"
     ],
     [
-     8.629,
-     8.964,
+     6.679,
+     6.989,
      "watch,"
     ],
     [
-     9.301,
-     9.602,
+     7.186,
+     7.454,
      "like"
     ],
     [
-     9.621,
-     9.791,
+     7.472,
+     7.623,
      "the"
     ],
     [
-     9.801,
-     10.232,
+     7.633,
+     8.018,
      "shepherds."
     ],
     [
-     11.445,
-     11.741,
+     9.206,
+     9.415,
      "Long"
     ],
     [
-     11.76,
-     12.138,
+     9.428,
+     9.695,
      "ago,"
     ],
     [
-     12.162,
-     12.458,
+     9.712,
+     9.921,
      "God"
     ],
     [
-     12.477,
-     12.855,
+     9.934,
+     10.201,
      "made"
     ],
     [
-     12.879,
-     13.093,
+     10.218,
+     10.369,
      "a"
     ],
     [
-     13.106,
-     13.649,
+     10.379,
+     10.762,
      "promise."
     ]
    ],
-   "dur": 13.826
+   "dur": 10.87
   },
   "quote": {
    "text": "Behold, the virgin shall be with child and bear a son, and they shall name him Emmanuel.",
-   "key": "qwen:storyteller|0.81|Behold, the virgin shall be with child and bear a son, and they shall name him Emmanuel.",
+   "key": "qwen:presenter-woman|0.9|Behold, the virgin shall be with child and bear a son, and they shall name him Emmanuel.",
    "words": [
     [
-     0.53,
-     2.692,
+     0.714,
+     2.809,
      "Behold,"
     ],
     [
-     2.931,
-     2.994,
+     3.07,
+     3.132,
      "the"
     ],
     [
-     2.998,
-     3.159,
+     3.136,
+     3.293,
      "virgin"
     ],
     [
-     3.169,
-     3.257,
+     3.303,
+     3.389,
      "shall"
     ],
     [
-     3.262,
-     3.326,
+     3.395,
+     3.457,
      "be"
     ],
     [
-     3.33,
-     3.417,
+     3.461,
+     3.547,
      "with"
     ],
     [
-     3.423,
-     3.584,
+     3.552,
+     3.71,
      "child"
     ],
     [
-     3.594,
-     3.682,
+     3.72,
+     3.806,
      "and"
     ],
     [
-     3.687,
-     3.775,
+     3.811,
+     3.897,
      "bear"
     ],
     [
-     3.78,
-     3.844,
+     3.902,
+     3.964,
      "a"
     ],
     [
-     3.848,
-     3.935,
+     3.968,
+     4.054,
      "son,"
     ],
     [
-     4.393,
-     4.634,
+     4.503,
+     4.746,
      "and"
     ],
     [
-     4.649,
-     4.89,
+     4.761,
+     5.004,
      "they"
     ],
     [
-     4.906,
-     5.146,
+     5.019,
+     5.262,
      "shall"
     ],
     [
-     5.162,
-     5.47,
+     5.277,
+     5.587,
      "name"
     ],
     [
-     5.489,
-     5.73,
+     5.607,
+     5.849,
      "him"
     ],
     [
-     5.746,
-     6.187,
+     5.865,
+     6.309,
      "Emmanuel."
     ]
    ],
-   "dur": 6.541
+   "dur": 6.966
   },
   "explain": {
    "text": "Emmanuel means God is with us. On Christmas night, the promise came true. Jesus is God, and he came to be with us. So Byzantine Catholics keep this whole night in a special way.",
-   "key": "qwen:storyteller|0.9|Emmanuel means God is with us. On Christmas night, the promise came true. Jesus is God, and he came to be with us. So Byzantine Catholics keep this whole night in a special way.",
+   "key": "qwen:presenter-woman|1.0|Emmanuel means God is with us. On Christmas night, the promise came true. Jesus is God, and he came to be with us. So Byzantine Catholics keep this whole night in a special way.",
    "words": [
     [
-     0.73,
-     1.257,
+     0.363,
+     0.869,
      "Emmanuel"
     ],
     [
-     1.291,
-     1.658,
+     0.902,
+     1.255,
      "means"
     ],
     [
-     1.682,
-     1.97,
+     1.277,
+     1.554,
      "God"
     ],
     [
-     1.988,
-     2.196,
+     1.571,
+     1.771,
      "is"
     ],
     [
-     2.209,
-     2.497,
+     1.784,
+     2.06,
      "with"
     ],
     [
-     2.515,
-     2.723,
+     2.078,
+     2.277,
      "us."
     ],
     [
-     3.56,
-     3.727,
+     2.756,
+     2.898,
      "On"
     ],
     [
-     3.738,
-     4.226,
+     2.907,
+     3.324,
      "Christmas"
     ],
     [
-     4.257,
-     4.552,
+     3.351,
+     3.603,
      "night,"
     ],
     [
-     4.953,
-     5.111,
+     3.718,
+     3.872,
      "the"
     ],
     [
-     5.121,
-     5.522,
+     3.882,
+     4.271,
      "promise"
     ],
     [
-     5.548,
-     5.827,
+     4.296,
+     4.568,
      "came"
     ],
     [
-     5.845,
-     6.064,
+     4.585,
+     4.798,
      "true."
     ],
     [
-     7.074,
-     7.622,
+     5.809,
+     6.306,
      "Jesus"
     ],
     [
-     7.657,
-     7.873,
+     6.338,
+     6.534,
      "is"
     ],
     [
-     7.887,
-     8.186,
+     6.546,
+     6.818,
      "God,"
     ],
     [
-     8.695,
-     8.885,
+     7.286,
+     7.471,
      "and"
     ],
     [
-     8.897,
-     9.034,
+     7.483,
+     7.617,
      "he"
     ],
     [
-     9.043,
-     9.285,
+     7.626,
+     7.863,
      "came"
     ],
     [
-     9.3,
-     9.438,
+     7.878,
+     8.012,
      "to"
     ],
     [
-     9.446,
-     9.583,
+     8.02,
+     8.154,
      "be"
     ],
     [
-     9.592,
-     9.782,
+     8.163,
+     8.349,
      "with"
     ],
     [
-     9.794,
-     9.931,
+     8.36,
+     8.494,
      "us."
     ],
     [
-     11.105,
-     11.338,
+     9.641,
+     9.854,
      "So"
     ],
     [
-     11.353,
-     11.909,
+     9.868,
+     10.378,
      "Byzantine"
     ],
     [
-     11.944,
-     12.435,
+     10.411,
+     10.862,
      "Catholics"
     ],
     [
-     12.467,
-     12.699,
+     10.891,
+     11.105,
      "keep"
     ],
     [
-     12.714,
-     12.947,
+     11.118,
+     11.332,
      "this"
     ],
     [
-     12.962,
-     13.259,
+     11.345,
+     11.618,
      "whole"
     ],
     [
-     13.278,
-     13.576,
+     11.636,
+     11.909,
      "night"
     ],
     [
-     13.595,
-     13.763,
+     11.926,
+     12.081,
      "in"
     ],
     [
-     13.773,
-     13.941,
+     12.09,
+     12.245,
      "a"
     ],
     [
-     13.952,
-     14.379,
+     12.255,
+     12.646,
      "special"
     ],
     [
-     14.406,
-     14.639,
+     12.671,
+     12.885,
      "way."
     ]
    ],
-   "dur": 14.824
+   "dur": 13.11
   },
   "emmanuel": {
    "text": "So, what does Emmanuel mean? God is with us, God is far away, or good night?",
-   "key": "qwen:storyteller|0.9|So, what does Emmanuel mean? God is with us, God is far away, or good night?",
+   "key": "qwen:presenter-woman|1.0|So, what does Emmanuel mean? God is with us, God is far away, or good night?",
    "words": [
     [
-     0.598,
-     0.843,
+     0.723,
+     0.963,
      "So,"
     ],
     [
-     0.859,
-     1.105,
+     0.979,
+     1.219,
      "what"
     ],
     [
-     1.12,
-     1.366,
+     1.235,
+     1.475,
      "does"
     ],
     [
-     1.382,
-     1.832,
+     1.491,
+     1.932,
      "Emmanuel"
     ],
     [
-     1.861,
-     2.107,
+     1.96,
+     2.2,
      "mean?"
     ],
     [
-     2.99,
-     3.271,
+     3.027,
+     3.278,
      "God"
     ],
     [
-     3.289,
-     3.492,
+     3.294,
+     3.476,
      "is"
     ],
     [
-     3.505,
-     3.786,
+     3.487,
+     3.739,
      "with"
     ],
     [
-     3.804,
-     4.007,
+     3.755,
+     3.936,
      "us,"
     ],
     [
-     4.481,
-     4.724,
+     4.526,
+     4.807,
      "God"
     ],
     [
-     4.739,
-     4.915,
+     4.825,
+     5.028,
      "is"
     ],
     [
-     4.926,
-     5.169,
+     5.041,
+     5.322,
      "far"
     ],
     [
-     5.185,
-     5.496,
+     5.34,
+     5.699,
      "away,"
     ],
     [
-     6.038,
-     6.168,
+     5.819,
+     5.915,
      "or"
     ],
     [
-     6.176,
-     6.356,
+     5.921,
+     6.054,
      "good"
     ],
     [
-     6.368,
-     6.598,
+     6.062,
+     6.232,
      "night?"
     ]
    ],
-   "dur": 6.899
+   "dur": 6.47
   },
   "emmanuel-recap": {
    "text": "What does Emmanuel mean? God is with us, God is far away, or good night?",
-   "key": "qwen:storyteller|0.9|What does Emmanuel mean? God is with us, God is far away, or good night?",
+   "key": "qwen:presenter-woman|1.0|What does Emmanuel mean? God is with us, God is far away, or good night?",
    "words": [
     [
-     0.93,
-     1.18,
+     0.308,
+     0.556,
      "What"
     ],
     [
-     1.196,
-     1.446,
+     0.572,
+     0.82,
      "does"
     ],
     [
-     1.462,
-     1.92,
+     0.836,
+     1.291,
      "Emmanuel"
     ],
     [
-     1.949,
-     2.198,
+     1.32,
+     1.568,
      "mean?"
     ],
     [
-     3.017,
-     3.298,
+     2.387,
+     2.638,
      "God"
-    ],
-    [
-     3.316,
-     3.519,
-     "is"
-    ],
-    [
-     3.532,
-     3.813,
-     "with"
-    ],
-    [
-     3.831,
-     4.034,
-     "us,"
-    ],
-    [
-     4.507,
-     4.75,
-     "God"
-    ],
-    [
-     4.766,
-     4.941,
-     "is"
-    ],
-    [
-     4.953,
-     5.196,
-     "far"
-    ],
-    [
-     5.211,
-     5.522,
-     "away,"
-    ],
-    [
-     6.064,
-     6.194,
-     "or"
-    ],
-    [
-     6.202,
-     6.383,
-     "good"
-    ],
-    [
-     6.394,
-     6.625,
-     "night?"
-    ]
-   ],
-   "dur": 6.925
-  },
-  "no-meat": {
-   "text": "True or false? The Holy Supper on Christmas Eve has no meat.",
-   "key": "qwen:storyteller|0.9|True or false? The Holy Supper on Christmas Eve has no meat.",
-   "words": [
-    [
-     0.302,
-     0.561,
-     "True"
-    ],
-    [
-     0.578,
-     0.765,
-     "or"
-    ],
-    [
-     0.777,
-     1.107,
-     "false?"
-    ],
-    [
-     2.023,
-     2.18,
-     "The"
-    ],
-    [
-     2.191,
-     2.53,
-     "Holy"
-    ],
-    [
-     2.552,
-     2.831,
-     "Supper"
-    ],
-    [
-     2.849,
-     3.007,
-     "on"
-    ],
-    [
-     3.017,
-     3.478,
-     "Christmas"
-    ],
-    [
-     3.508,
-     3.666,
-     "Eve"
-    ],
-    [
-     3.676,
-     3.894,
-     "has"
-    ],
-    [
-     3.908,
-     4.127,
-     "no"
-    ],
-    [
-     4.141,
-     4.359,
-     "meat."
-    ]
-   ],
-   "dur": 4.885
-  },
-  "no-meat-recap": {
-   "text": "True or false? The Holy Supper on Christmas Eve has no meat.",
-   "key": "qwen:storyteller|0.9|True or false? The Holy Supper on Christmas Eve has no meat.",
-   "words": [
-    [
-     0.302,
-     0.561,
-     "True"
-    ],
-    [
-     0.578,
-     0.765,
-     "or"
-    ],
-    [
-     0.777,
-     1.107,
-     "false?"
-    ],
-    [
-     2.023,
-     2.18,
-     "The"
-    ],
-    [
-     2.191,
-     2.53,
-     "Holy"
-    ],
-    [
-     2.552,
-     2.831,
-     "Supper"
-    ],
-    [
-     2.849,
-     3.007,
-     "on"
-    ],
-    [
-     3.017,
-     3.478,
-     "Christmas"
-    ],
-    [
-     3.508,
-     3.666,
-     "Eve"
-    ],
-    [
-     3.676,
-     3.894,
-     "has"
-    ],
-    [
-     3.908,
-     4.127,
-     "no"
-    ],
-    [
-     4.141,
-     4.359,
-     "meat."
-    ]
-   ],
-   "dur": 4.885
-  },
-  "light": {
-   "text": "Now you try! Tap the icon of Jesus' birth to light the candles.",
-   "key": "qwen:storyteller|0.9|Now you try! Tap the icon of Jesus' birth to light the candles.",
-   "words": [
-    [
-     0.275,
-     0.528,
-     "Now"
-    ],
-    [
-     0.544,
-     0.726,
-     "you"
-    ],
-    [
-     0.738,
-     1.06,
-     "try!"
-    ],
-    [
-     2.535,
-     2.758,
-     "Tap"
-    ],
-    [
-     2.773,
-     2.934,
-     "the"
-    ],
-    [
-     2.944,
-     3.292,
-     "icon"
-    ],
-    [
-     3.314,
-     3.476,
-     "of"
-    ],
-    [
-     3.486,
-     3.896,
-     "Jesus'"
-    ],
-    [
-     3.922,
-     4.145,
-     "birth"
-    ],
-    [
-     4.159,
-     4.321,
-     "to"
-    ],
-    [
-     4.331,
-     4.617,
-     "light"
-    ],
-    [
-     4.635,
-     4.796,
-     "the"
-    ],
-    [
-     4.807,
-     5.278,
-     "candles."
-    ]
-   ],
-   "dur": 5.48
-  },
-  "light-recap": {
-   "text": "What rings exactly at midnight on Christmas? All the bells, an alarm clock, or a telephone?",
-   "key": "qwen:storyteller|0.9|What rings exactly at midnight on Christmas? All the bells, an alarm clock, or a telephone?",
-   "words": [
-    [
-     0.573,
-     0.81,
-     "What"
-    ],
-    [
-     0.826,
-     1.13,
-     "rings"
-    ],
-    [
-     1.149,
-     1.718,
-     "exactly"
-    ],
-    [
-     1.754,
-     1.926,
-     "at"
-    ],
-    [
-     1.937,
-     2.439,
-     "midnight"
-    ],
-    [
-     2.471,
-     2.643,
-     "on"
     ],
     [
      2.654,
-     3.156,
-     "Christmas?"
+     2.836,
+     "is"
     ],
     [
-     4.162,
-     4.381,
-     "All"
+     2.847,
+     3.099,
+     "with"
     ],
     [
-     4.395,
-     4.614,
-     "the"
+     3.115,
+     3.296,
+     "us,"
     ],
     [
-     4.628,
-     5.016,
-     "bells,"
+     3.886,
+     4.167,
+     "God"
     ],
     [
+     4.185,
+     4.388,
+     "is"
+    ],
+    [
+     4.401,
+     4.682,
+     "far"
+    ],
+    [
+     4.7,
+     5.059,
+     "away,"
+    ],
+    [
+     5.179,
+     5.275,
+     "or"
+    ],
+    [
+     5.281,
      5.414,
-     5.593,
-     "an"
+     "good"
     ],
     [
-     5.605,
-     5.992,
-     "alarm"
-    ],
-    [
-     6.016,
-     6.334,
-     "clock,"
-    ],
-    [
-     6.763,
-     6.89,
-     "or"
-    ],
-    [
-     6.898,
-     7.025,
-     "a"
-    ],
-    [
-     7.034,
-     7.454,
-     "telephone?"
+     5.422,
+     5.592,
+     "night?"
     ]
    ],
-   "dur": 7.56
-  },
-  "song": {
-   "text": "Then, suddenly, everyone sings with joy. God is with us! And the night ends with the angels' own song. Glory to God in the highest!",
-   "key": "qwen:storyteller|0.9|Then, suddenly, everyone sings with joy. God is with us! And the night ends with the angels' own song. Glory to God in the highest!",
-   "words": [
-    [
-     0.564,
-     0.84,
-     "Then,"
-    ],
-    [
-     0.857,
-     1.441,
-     "suddenly,"
-    ],
-    [
-     1.478,
-     2.061,
-     "everyone"
-    ],
-    [
-     2.098,
-     2.451,
-     "sings"
-    ],
-    [
-     2.474,
-     2.75,
-     "with"
-    ],
-    [
-     2.767,
-     3.12,
-     "joy."
-    ],
-    [
-     4.213,
-     4.484,
-     "God"
-    ],
-    [
-     4.501,
-     4.697,
-     "is"
-    ],
-    [
-     4.71,
-     4.981,
-     "with"
-    ],
-    [
-     4.998,
-     5.194,
-     "us!"
-    ],
-    [
-     5.79,
-     6.021,
-     "And"
-    ],
-    [
-     6.035,
-     6.202,
-     "the"
-    ],
-    [
-     6.212,
-     6.506,
-     "night"
-    ],
-    [
-     6.525,
-     6.819,
-     "ends"
-    ],
-    [
-     6.838,
-     7.068,
-     "with"
-    ],
-    [
-     7.083,
-     7.249,
-     "the"
-    ],
-    [
-     7.26,
-     7.81,
-     "angels'"
-    ],
-    [
-     7.845,
-     8.075,
-     "own"
-    ],
-    [
-     8.09,
-     8.32,
-     "song."
-    ],
-    [
-     9.011,
-     9.345,
-     "Glory"
-    ],
-    [
-     9.367,
-     9.522,
-     "to"
-    ],
-    [
-     9.532,
-     9.747,
-     "God"
-    ],
-    [
-     9.761,
-     9.916,
-     "in"
-    ],
-    [
-     9.926,
-     10.081,
-     "the"
-    ],
-    [
-     10.091,
-     10.485,
-     "highest!"
-    ]
-   ],
-   "dur": 10.71
-  },
-  "west": {
-   "text": "Roman Catholics keep this night too. They go to Midnight Mass.",
-   "key": "qwen:storyteller|0.9|Roman Catholics keep this night too. They go to Midnight Mass.",
-   "words": [
-    [
-     0.39,
-     0.808,
-     "Roman"
-    ],
-    [
-     0.834,
-     1.316,
-     "Catholics"
-    ],
-    [
-     1.346,
-     1.574,
-     "keep"
-    ],
-    [
-     1.589,
-     1.817,
-     "this"
-    ],
-    [
-     1.831,
-     2.123,
-     "night"
-    ],
-    [
-     2.141,
-     2.306,
-     "too."
-    ],
-    [
-     3.437,
-     3.659,
-     "They"
-    ],
-    [
-     3.674,
-     3.896,
-     "go"
-    ],
-    [
-     3.91,
-     4.071,
-     "to"
-    ],
-    [
-     4.081,
-     4.551,
-     "Midnight"
-    ],
-    [
-     4.58,
-     4.803,
-     "Mass."
-    ]
-   ],
-   "dur": 4.881
-  },
-  "teach": {
-   "text": "Now you're the teacher! Your class wants to know what the Christmas Vigil is. Which sentence goes on the board? We keep watch in the night and sing God is with us, we sleep all night long, or we open presents in church?",
-   "key": "qwen:storyteller|0.9|Now you're the teacher! Your class wants to know what the Christmas Vigil is. Which sentence goes on the board? We keep watch in the night and sing God is with us, we sleep all night long, or we open presents in church?",
-   "words": [
-    [
-     0.614,
-     0.857,
-     "Now"
-    ],
-    [
-     0.873,
-     1.116,
-     "you're"
-    ],
-    [
-     1.132,
-     1.307,
-     "the"
-    ],
-    [
-     1.319,
-     1.697,
-     "teacher!"
-    ],
-    [
-     2.825,
-     3.03,
-     "Your"
-    ],
-    [
-     3.043,
-     3.305,
-     "class"
-    ],
-    [
-     3.322,
-     3.641,
-     "wants"
-    ],
-    [
-     3.661,
-     3.809,
-     "to"
-    ],
-    [
-     3.819,
-     4.024,
-     "know"
-    ],
-    [
-     4.037,
-     4.242,
-     "what"
-    ],
-    [
-     4.255,
-     4.403,
-     "the"
-    ],
-    [
-     4.412,
-     4.845,
-     "Christmas"
-    ],
-    [
-     4.873,
-     5.248,
-     "Vigil"
-    ],
-    [
-     5.272,
-     5.42,
-     "is."
-    ],
-    [
-     6.576,
-     6.826,
-     "Which"
-    ],
-    [
-     6.842,
-     7.256,
-     "sentence"
-    ],
-    [
-     7.282,
-     7.532,
-     "goes"
-    ],
-    [
-     7.548,
-     7.69,
-     "on"
-    ],
-    [
-     7.699,
-     7.841,
-     "the"
-    ],
-    [
-     7.85,
-     8.1,
-     "board?"
-    ],
-    [
-     9.394,
-     9.558,
-     "We"
-    ],
-    [
-     9.569,
-     9.797,
-     "keep"
-    ],
-    [
-     9.811,
-     10.103,
-     "watch"
-    ],
-    [
-     10.121,
-     10.286,
-     "in"
-    ],
-    [
-     10.297,
-     10.461,
-     "the"
-    ],
-    [
-     10.472,
-     10.763,
-     "night"
-    ],
-    [
-     10.782,
-     11.01,
-     "and"
-    ],
-    [
-     11.024,
-     11.252,
-     "sing"
-    ],
-    [
-     11.267,
-     11.495,
-     "God"
-    ],
-    [
-     11.509,
-     11.674,
-     "is"
-    ],
-    [
-     11.685,
-     11.913,
-     "with"
-    ],
-    [
-     11.927,
-     12.092,
-     "us,"
-    ],
-    [
-     12.702,
-     12.911,
-     "we"
-    ],
-    [
-     12.925,
-     13.295,
-     "sleep"
-    ],
-    [
-     13.318,
-     13.528,
-     "all"
-    ],
-    [
-     13.541,
-     13.911,
-     "night"
-    ],
-    [
-     13.935,
-     14.224,
-     "long,"
-    ],
-    [
-     14.672,
-     14.818,
-     "or"
-    ],
-    [
-     14.827,
-     14.973,
-     "we"
-    ],
-    [
-     14.982,
-     15.296,
-     "open"
-    ],
-    [
-     15.316,
-     15.798,
-     "presents"
-    ],
-    [
-     15.828,
-     15.974,
-     "in"
-    ],
-    [
-     15.983,
-     16.297,
-     "church?"
-    ]
-   ],
-   "dur": 16.403
-  },
-  "teach-recap": {
-   "text": "What is the Christmas Vigil? We keep watch in the night and sing God is with us, we sleep all night long, or we open presents in church?",
-   "key": "qwen:storyteller|0.9|What is the Christmas Vigil? We keep watch in the night and sing God is with us, we sleep all night long, or we open presents in church?",
-   "words": [
-    [
-     0.97,
-     1.168,
-     "What"
-    ],
-    [
-     1.181,
-     1.324,
-     "is"
-    ],
-    [
-     1.333,
-     1.476,
-     "the"
-    ],
-    [
-     1.485,
-     1.904,
-     "Christmas"
-    ],
-    [
-     1.931,
-     2.294,
-     "Vigil?"
-    ],
-    [
-     3.634,
-     3.798,
-     "We"
-    ],
-    [
-     3.809,
-     4.037,
-     "keep"
-    ],
-    [
-     4.051,
-     4.343,
-     "watch"
-    ],
-    [
-     4.361,
-     4.526,
-     "in"
-    ],
-    [
-     4.536,
-     4.701,
-     "the"
-    ],
-    [
-     4.712,
-     5.003,
-     "night"
-    ],
-    [
-     5.022,
-     5.25,
-     "and"
-    ],
-    [
-     5.264,
-     5.492,
-     "sing"
-    ],
-    [
-     5.507,
-     5.735,
-     "God"
-    ],
-    [
-     5.749,
-     5.914,
-     "is"
-    ],
-    [
-     5.924,
-     6.153,
-     "with"
-    ],
-    [
-     6.167,
-     6.332,
-     "us,"
-    ],
-    [
-     6.942,
-     7.151,
-     "we"
-    ],
-    [
-     7.165,
-     7.535,
-     "sleep"
-    ],
-    [
-     7.558,
-     7.767,
-     "all"
-    ],
-    [
-     7.781,
-     8.151,
-     "night"
-    ],
-    [
-     8.175,
-     8.464,
-     "long,"
-    ],
-    [
-     8.912,
-     9.057,
-     "or"
-    ],
-    [
-     9.067,
-     9.212,
-     "we"
-    ],
-    [
-     9.222,
-     9.536,
-     "open"
-    ],
-    [
-     9.556,
-     10.038,
-     "presents"
-    ],
-    [
-     10.068,
-     10.214,
-     "in"
-    ],
-    [
-     10.223,
-     10.537,
-     "church?"
-    ]
-   ],
-   "dur": 10.643
-  },
-  "taught": {
-   "text": "Your class learned it! You're a great teacher.",
-   "key": "qwen:storyteller|0.9|Your class learned it! You're a great teacher.",
-   "words": [
-    [
-     0.682,
-     0.878,
-     "Your"
-    ],
-    [
-     0.891,
-     1.141,
-     "class"
-    ],
-    [
-     1.157,
-     1.407,
-     "learned"
-    ],
-    [
-     1.423,
-     1.565,
-     "it!"
-    ],
-    [
-     2.461,
-     2.657,
-     "You're"
-    ],
-    [
-     2.67,
-     2.811,
-     "a"
-    ],
-    [
-     2.821,
-     3.126,
-     "great"
-    ],
-    [
-     3.145,
-     3.45,
-     "teacher."
-    ]
-   ],
-   "dur": 3.56
-  },
-  "remember": {
-   "text": "Let's remember! Four quick questions.",
-   "key": "qwen:storyteller|0.9|Let's remember! Four quick questions.",
-   "words": [
-    [
-     0.74,
-     1.056,
-     "Let's"
-    ],
-    [
-     1.076,
-     1.597,
-     "remember!"
-    ],
-    [
-     2.774,
-     3.008,
-     "Four"
-    ],
-    [
-     3.023,
-     3.322,
-     "quick"
-    ],
-    [
-     3.341,
-     3.965,
-     "questions."
-    ]
-   ],
-   "dur": 4.231
-  },
-  "goodbye": {
-   "text": "Great remembering! On Christmas, Byzantine Catholics greet each other like this. Christ is born! Glorify him!",
-   "key": "qwen:storyteller|0.9|Great remembering! On Christmas, Byzantine Catholics greet each other like this. Christ is born! Glorify him!",
-   "words": [
-    [
-     0.478,
-     0.741,
-     "Great"
-    ],
-    [
-     0.758,
-     1.256,
-     "remembering!"
-    ],
-    [
-     2.224,
-     2.418,
-     "On"
-    ],
-    [
-     2.431,
-     2.999,
-     "Christmas,"
-    ],
-    [
-     3.387,
-     3.882,
-     "Byzantine"
-    ],
-    [
-     3.914,
-     4.351,
-     "Catholics"
-    ],
-    [
-     4.379,
-     4.644,
-     "greet"
-    ],
-    [
-     4.661,
-     4.868,
-     "each"
-    ],
-    [
-     4.881,
-     5.089,
-     "other"
-    ],
-    [
-     5.102,
-     5.367,
-     "like"
-    ],
-    [
-     5.384,
-     5.591,
-     "this."
-    ],
-    [
-     6.108,
-     6.493,
-     "Christ"
-    ],
-    [
-     6.517,
-     6.669,
-     "is"
-    ],
-    [
-     6.679,
-     6.947,
-     "born!"
-    ],
-    [
-     8.159,
-     8.72,
-     "Glorify"
-    ],
-    [
-     8.756,
-     8.99,
-     "him!"
-    ]
-   ],
-   "dur": 9.145
+   "dur": 5.83
   },
   "supper": {
    "text": "Yes! God is with us. All day, the family fasts. In the evening they share the Holy Supper, with no meat at all. Then, just before midnight, they all go to church.",
-   "key": "qwen:storyteller|0.9|Yes! God is with us. All day, the family fasts. In the evening they share the Holy Supper, with no meat at all. Then, just before midnight, they all go to church.",
+   "key": "qwen:presenter-woman|1.0|Yes! God is with us. All day, the family fasts. In the evening they share the Holy Supper, with no meat at all. Then, just before midnight, they all go to church.",
    "words": [
     [
-     0.337,
-     0.759,
+     0.423,
+     0.814,
      "Yes!"
     ],
     [
-     1.787,
-     2.073,
+     1.986,
+     2.259,
      "God"
     ],
     [
-     2.091,
-     2.297,
+     2.276,
+     2.473,
      "is"
     ],
     [
-     2.311,
-     2.597,
+     2.485,
+     2.758,
      "with"
     ],
     [
-     2.615,
-     2.821,
+     2.775,
+     2.972,
      "us."
     ],
     [
-     3.306,
-     3.64,
+     3.678,
+     3.95,
      "All"
     ],
     [
-     3.662,
-     4.125,
+     3.967,
+     4.342,
      "day,"
     ],
     [
-     4.257,
-     4.413,
+     4.457,
+     4.61,
      "the"
     ],
     [
-     4.423,
-     4.817,
+     4.62,
+     5.009,
      "family"
     ],
     [
-     4.842,
-     5.176,
+     5.034,
+     5.365,
      "fasts."
     ],
     [
-     6.302,
-     6.46,
+     6.105,
+     6.255,
      "In"
     ],
     [
-     6.47,
-     6.628,
+     6.265,
+     6.415,
      "the"
     ],
     [
-     6.638,
-     6.979,
+     6.424,
+     6.748,
      "evening"
     ],
     [
-     7.001,
-     7.22,
+     6.768,
+     6.976,
      "they"
     ],
     [
-     7.234,
-     7.453,
+     6.989,
+     7.197,
      "share"
     ],
     [
-     7.467,
-     7.625,
+     7.21,
+     7.36,
      "the"
     ],
     [
-     7.635,
-     7.976,
+     7.37,
+     7.693,
      "Holy"
     ],
     [
-     7.998,
-     8.278,
+     7.714,
+     7.979,
      "Supper,"
     ],
     [
-     8.721,
-     8.907,
+     8.428,
+     8.651,
      "with"
     ],
     [
-     8.919,
-     9.105,
+     8.665,
+     8.888,
      "no"
     ],
     [
-     9.117,
-     9.303,
+     8.902,
+     9.125,
      "meat"
     ],
     [
-     9.315,
-     9.449,
+     9.139,
+     9.3,
      "at"
     ],
     [
-     9.458,
-     9.592,
+     9.31,
+     9.471,
      "all."
     ],
     [
-     10.823,
-     11.27,
+     10.647,
+     11.011,
      "Then,"
     ],
     [
-     11.604,
-     11.93,
+     11.209,
+     11.498,
      "just"
     ],
     [
-     11.951,
-     12.276,
+     11.517,
+     11.806,
      "before"
     ],
     [
-     12.297,
-     12.738,
+     11.825,
+     12.218,
      "midnight,"
     ],
     [
-     13.17,
-     13.377,
+     12.44,
+     12.626,
      "they"
     ],
     [
-     13.39,
-     13.54,
+     12.637,
+     12.772,
      "all"
     ],
     [
-     13.55,
-     13.757,
+     12.78,
+     12.966,
      "go"
     ],
     [
-     13.771,
-     13.921,
+     12.978,
+     13.113,
      "to"
     ],
     [
-     13.93,
-     14.253,
+     13.121,
+     13.41,
      "church."
     ]
    ],
-   "dur": 14.408
+   "dur": 13.51
+  },
+  "no-meat": {
+   "text": "True or false? The Holy Supper on Christmas Eve has no meat.",
+   "key": "qwen:presenter-woman|1.0|True or false? The Holy Supper on Christmas Eve has no meat.",
+   "words": [
+    [
+     0.407,
+     0.684,
+     "True"
+    ],
+    [
+     0.701,
+     0.901,
+     "or"
+    ],
+    [
+     0.914,
+     1.267,
+     "false?"
+    ],
+    [
+     2.133,
+     2.293,
+     "The"
+    ],
+    [
+     2.303,
+     2.65,
+     "Holy"
+    ],
+    [
+     2.672,
+     2.956,
+     "Supper"
+    ],
+    [
+     2.974,
+     3.135,
+     "on"
+    ],
+    [
+     3.145,
+     3.615,
+     "Christmas"
+    ],
+    [
+     3.645,
+     3.805,
+     "Eve"
+    ],
+    [
+     3.816,
+     4.038,
+     "has"
+    ],
+    [
+     4.052,
+     4.275,
+     "no"
+    ],
+    [
+     4.289,
+     4.512,
+     "meat."
+    ]
+   ],
+   "dur": 4.71
+  },
+  "no-meat-recap": {
+   "text": "True or false? The Holy Supper on Christmas Eve has no meat.",
+   "key": "qwen:presenter-woman|1.0|True or false? The Holy Supper on Christmas Eve has no meat.",
+   "words": [
+    [
+     0.407,
+     0.684,
+     "True"
+    ],
+    [
+     0.701,
+     0.901,
+     "or"
+    ],
+    [
+     0.914,
+     1.267,
+     "false?"
+    ],
+    [
+     2.133,
+     2.293,
+     "The"
+    ],
+    [
+     2.303,
+     2.65,
+     "Holy"
+    ],
+    [
+     2.672,
+     2.956,
+     "Supper"
+    ],
+    [
+     2.974,
+     3.135,
+     "on"
+    ],
+    [
+     3.145,
+     3.615,
+     "Christmas"
+    ],
+    [
+     3.645,
+     3.805,
+     "Eve"
+    ],
+    [
+     3.816,
+     4.038,
+     "has"
+    ],
+    [
+     4.052,
+     4.275,
+     "no"
+    ],
+    [
+     4.289,
+     4.512,
+     "meat."
+    ]
+   ],
+   "dur": 4.71
   },
   "midnight": {
    "text": "True! Now the church is full, and everyone waits. Exactly at midnight, all the bells ring! Jesus is born! A prayer called Great Compline begins. First come quiet psalms.",
-   "key": "qwen:storyteller|0.9|True! Now the church is full, and everyone waits. Exactly at midnight, all the bells ring! Jesus is born! A prayer called Great Compline begins. First come quiet psalms.",
+   "key": "qwen:presenter-woman|1.0|True! Now the church is full, and everyone waits. Exactly at midnight, all the bells ring! Jesus is born! A prayer called Great Compline begins. First come quiet psalms.",
    "words": [
     [
-     0.304,
-     0.663,
+     0.615,
+     1.032,
      "True!"
     ],
     [
-     1.753,
-     2.007,
+     2.005,
+     2.252,
      "Now"
     ],
     [
-     2.023,
-     2.207,
+     2.268,
+     2.446,
      "the"
     ],
     [
-     2.218,
-     2.613,
+     2.457,
+     2.842,
      "church"
     ],
     [
-     2.638,
-     2.821,
+     2.866,
+     3.045,
      "is"
     ],
     [
-     2.833,
-     3.087,
+     3.056,
+     3.303,
      "full,"
     ],
     [
-     3.444,
-     3.652,
+     3.419,
+     3.6,
      "and"
     ],
     [
-     3.665,
-     4.104,
+     3.611,
+     3.993,
      "everyone"
     ],
     [
-     4.132,
-     4.455,
+     4.018,
+     4.299,
      "waits."
     ],
     [
-     5.26,
-     5.841,
+     4.979,
+     5.465,
      "Exactly"
     ],
     [
-     5.878,
-     6.053,
+     5.496,
+     5.644,
      "at"
     ],
     [
-     6.064,
-     6.577,
+     5.653,
+     6.083,
      "midnight,"
     ],
     [
-     7.07,
-     7.237,
+     6.518,
+     6.696,
      "all"
     ],
     [
-     7.248,
-     7.415,
+     6.707,
+     6.885,
      "the"
     ],
     [
-     7.426,
-     7.721,
+     6.897,
+     7.211,
      "bells"
     ],
     [
-     7.74,
-     7.972,
+     7.231,
+     7.477,
      "ring!"
     ],
     [
-     9.023,
-     9.568,
+     8.089,
+     8.689,
      "Jesus"
     ],
     [
-     9.602,
-     9.817,
+     8.727,
+     8.964,
      "is"
     ],
     [
-     9.831,
-     10.21,
+     8.979,
+     9.398,
      "born!"
     ],
     [
-     11.435,
-     11.601,
+     10.314,
+     10.463,
      "A"
     ],
     [
-     11.611,
-     11.904,
+     10.473,
+     10.738,
      "prayer"
     ],
     [
-     11.922,
-     12.215,
+     10.755,
+     11.019,
      "called"
     ],
     [
-     12.234,
-     12.59,
+     11.036,
+     11.359,
      "Great"
     ],
     [
-     12.612,
-     13.159,
+     11.379,
+     11.875,
      "Compline"
     ],
     [
-     13.194,
-     13.614,
+     11.906,
+     12.286,
      "begins."
     ],
     [
-     15.201,
-     15.542,
+     13.332,
+     13.646,
      "First"
     ],
     [
-     15.564,
-     15.83,
+     13.666,
+     13.911,
      "come"
     ],
     [
-     15.847,
-     16.336,
+     13.927,
+     14.376,
      "quiet"
     ],
     [
-     16.368,
-     16.708,
+     14.405,
+     14.719,
      "psalms."
     ]
    ],
-   "dur": 16.861
+   "dur": 14.79
+  },
+  "light": {
+   "text": "Now you try! Tap the icon of Jesus' birth to light the candles.",
+   "key": "qwen:presenter-woman|1.0|Now you try! Tap the icon of Jesus' birth to light the candles.",
+   "words": [
+    [
+     0.188,
+     0.446,
+     "Now"
+    ],
+    [
+     0.462,
+     0.648,
+     "you"
+    ],
+    [
+     0.66,
+     0.989,
+     "try!"
+    ],
+    [
+     2.226,
+     2.446,
+     "Tap"
+    ],
+    [
+     2.46,
+     2.619,
+     "the"
+    ],
+    [
+     2.629,
+     2.971,
+     "icon"
+    ],
+    [
+     2.992,
+     3.151,
+     "of"
+    ],
+    [
+     3.161,
+     3.564,
+     "Jesus'"
+    ],
+    [
+     3.59,
+     3.809,
+     "birth"
+    ],
+    [
+     3.823,
+     3.982,
+     "to"
+    ],
+    [
+     3.992,
+     4.273,
+     "light"
+    ],
+    [
+     4.291,
+     4.449,
+     "the"
+    ],
+    [
+     4.459,
+     4.923,
+     "candles."
+    ]
+   ],
+   "dur": 5.27
+  },
+  "light-recap": {
+   "text": "What rings exactly at midnight on Christmas? All the bells, an alarm clock, or a telephone?",
+   "key": "qwen:presenter-woman|1.0|What rings exactly at midnight on Christmas? All the bells, an alarm clock, or a telephone?",
+   "words": [
+    [
+     0.172,
+     0.377,
+     "What"
+    ],
+    [
+     0.39,
+     0.651,
+     "rings"
+    ],
+    [
+     0.668,
+     1.157,
+     "exactly"
+    ],
+    [
+     1.188,
+     1.336,
+     "at"
+    ],
+    [
+     1.345,
+     1.777,
+     "midnight"
+    ],
+    [
+     1.804,
+     1.952,
+     "on"
+    ],
+    [
+     1.962,
+     2.393,
+     "Christmas?"
+    ],
+    [
+     3.162,
+     3.361,
+     "All"
+    ],
+    [
+     3.373,
+     3.572,
+     "the"
+    ],
+    [
+     3.585,
+     3.937,
+     "bells,"
+    ],
+    [
+     3.96,
+     4.159,
+     "an"
+    ],
+    [
+     4.172,
+     4.6,
+     "alarm"
+    ],
+    [
+     4.628,
+     4.98,
+     "clock,"
+    ],
+    [
+     5.002,
+     5.201,
+     "or"
+    ],
+    [
+     5.214,
+     5.413,
+     "a"
+    ],
+    [
+     5.426,
+     6.084,
+     "telephone?"
+    ]
+   ],
+   "dur": 6.23
+  },
+  "song": {
+   "text": "Then, suddenly, everyone sings with joy. God is with us! And the night ends with the angels' own song. Glory to God in the highest!",
+   "key": "qwen:presenter-woman|1.0|Then, suddenly, everyone sings with joy. God is with us! And the night ends with the angels' own song. Glory to God in the highest!",
+   "words": [
+    [
+     0.418,
+     0.65,
+     "Then,"
+    ],
+    [
+     0.665,
+     1.154,
+     "suddenly,"
+    ],
+    [
+     1.185,
+     1.674,
+     "everyone"
+    ],
+    [
+     1.705,
+     2.001,
+     "sings"
+    ],
+    [
+     2.02,
+     2.252,
+     "with"
+    ],
+    [
+     2.267,
+     2.563,
+     "joy."
+    ],
+    [
+     3.739,
+     3.964,
+     "God"
+    ],
+    [
+     3.978,
+     4.14,
+     "is"
+    ],
+    [
+     4.151,
+     4.375,
+     "with"
+    ],
+    [
+     4.389,
+     4.551,
+     "us!"
+    ],
+    [
+     5.164,
+     5.38,
+     "And"
+    ],
+    [
+     5.394,
+     5.55,
+     "the"
+    ],
+    [
+     5.56,
+     5.835,
+     "night"
+    ],
+    [
+     5.853,
+     6.129,
+     "ends"
+    ],
+    [
+     6.146,
+     6.362,
+     "with"
+    ],
+    [
+     6.376,
+     6.532,
+     "the"
+    ],
+    [
+     6.542,
+     7.057,
+     "angels'"
+    ],
+    [
+     7.09,
+     7.306,
+     "own"
+    ],
+    [
+     7.32,
+     7.535,
+     "song."
+    ],
+    [
+     8.346,
+     8.652,
+     "Glory"
+    ],
+    [
+     8.672,
+     8.814,
+     "to"
+    ],
+    [
+     8.823,
+     9.019,
+     "God"
+    ],
+    [
+     9.032,
+     9.174,
+     "in"
+    ],
+    [
+     9.183,
+     9.325,
+     "the"
+    ],
+    [
+     9.334,
+     9.695,
+     "highest!"
+    ]
+   ],
+   "dur": 9.83
+  },
+  "west": {
+   "text": "Roman Catholics keep this night too. They go to Midnight Mass.",
+   "key": "qwen:presenter-woman|1.0|Roman Catholics keep this night too. They go to Midnight Mass.",
+   "words": [
+    [
+     0.317,
+     0.722,
+     "Roman"
+    ],
+    [
+     0.748,
+     1.215,
+     "Catholics"
+    ],
+    [
+     1.245,
+     1.466,
+     "keep"
+    ],
+    [
+     1.481,
+     1.702,
+     "this"
+    ],
+    [
+     1.716,
+     1.999,
+     "night"
+    ],
+    [
+     2.017,
+     2.177,
+     "too."
+    ],
+    [
+     2.983,
+     3.196,
+     "They"
+    ],
+    [
+     3.209,
+     3.422,
+     "go"
+    ],
+    [
+     3.435,
+     3.589,
+     "to"
+    ],
+    [
+     3.598,
+     4.047,
+     "Midnight"
+    ],
+    [
+     4.076,
+     4.288,
+     "Mass."
+    ]
+   ],
+   "dur": 4.31
+  },
+  "teach": {
+   "text": "Now you're the teacher! Your class wants to know what the Christmas Vigil is. Which sentence goes on the board? We keep watch in the night and sing God is with us, we sleep all night long, or we open presents in church?",
+   "key": "qwen:presenter-woman|1.0|Now you're the teacher! Your class wants to know what the Christmas Vigil is. Which sentence goes on the board? We keep watch in the night and sing God is with us, we sleep all night long, or we open presents in church?",
+   "words": [
+    [
+     0.59,
+     0.871,
+     "Now"
+    ],
+    [
+     0.889,
+     1.17,
+     "you're"
+    ],
+    [
+     1.188,
+     1.391,
+     "the"
+    ],
+    [
+     1.404,
+     1.841,
+     "teacher!"
+    ],
+    [
+     2.942,
+     3.125,
+     "Your"
+    ],
+    [
+     3.137,
+     3.371,
+     "class"
+    ],
+    [
+     3.385,
+     3.67,
+     "wants"
+    ],
+    [
+     3.688,
+     3.82,
+     "to"
+    ],
+    [
+     3.829,
+     4.012,
+     "know"
+    ],
+    [
+     4.023,
+     4.206,
+     "what"
+    ],
+    [
+     4.218,
+     4.35,
+     "the"
+    ],
+    [
+     4.358,
+     4.744,
+     "Christmas"
+    ],
+    [
+     4.769,
+     5.104,
+     "Vigil"
+    ],
+    [
+     5.126,
+     5.258,
+     "is."
+    ],
+    [
+     6.101,
+     6.329,
+     "Which"
+    ],
+    [
+     6.344,
+     6.721,
+     "sentence"
+    ],
+    [
+     6.745,
+     6.974,
+     "goes"
+    ],
+    [
+     6.988,
+     7.118,
+     "on"
+    ],
+    [
+     7.126,
+     7.255,
+     "the"
+    ],
+    [
+     7.263,
+     7.492,
+     "board?"
+    ],
+    [
+     8.309,
+     8.469,
+     "We"
+    ],
+    [
+     8.479,
+     8.701,
+     "keep"
+    ],
+    [
+     8.715,
+     8.997,
+     "watch"
+    ],
+    [
+     9.015,
+     9.175,
+     "in"
+    ],
+    [
+     9.185,
+     9.345,
+     "the"
+    ],
+    [
+     9.355,
+     9.638,
+     "night"
+    ],
+    [
+     9.656,
+     9.877,
+     "and"
+    ],
+    [
+     9.892,
+     10.113,
+     "sing"
+    ],
+    [
+     10.127,
+     10.348,
+     "God"
+    ],
+    [
+     10.362,
+     10.522,
+     "is"
+    ],
+    [
+     10.532,
+     10.754,
+     "with"
+    ],
+    [
+     10.768,
+     10.928,
+     "us,"
+    ],
+    [
+     11.447,
+     11.62,
+     "we"
+    ],
+    [
+     11.631,
+     11.938,
+     "sleep"
+    ],
+    [
+     11.957,
+     12.131,
+     "all"
+    ],
+    [
+     12.142,
+     12.448,
+     "night"
+    ],
+    [
+     12.468,
+     12.708,
+     "long,"
+    ],
+    [
+     13.046,
+     13.186,
+     "or"
+    ],
+    [
+     13.195,
+     13.335,
+     "we"
+    ],
+    [
+     13.344,
+     13.644,
+     "open"
+    ],
+    [
+     13.664,
+     14.126,
+     "presents"
+    ],
+    [
+     14.155,
+     14.295,
+     "in"
+    ],
+    [
+     14.304,
+     14.605,
+     "church?"
+    ]
+   ],
+   "dur": 14.71
+  },
+  "teach-recap": {
+   "text": "What is the Christmas Vigil? We keep watch in the night and sing God is with us, we sleep all night long, or we open presents in church?",
+   "key": "qwen:presenter-woman|1.0|What is the Christmas Vigil? We keep watch in the night and sing God is with us, we sleep all night long, or we open presents in church?",
+   "words": [
+    [
+     0.196,
+     0.375,
+     "What"
+    ],
+    [
+     0.387,
+     0.516,
+     "is"
+    ],
+    [
+     0.525,
+     0.654,
+     "the"
+    ],
+    [
+     0.662,
+     1.042,
+     "Christmas"
+    ],
+    [
+     1.066,
+     1.395,
+     "Vigil?"
+    ],
+    [
+     2.229,
+     2.389,
+     "We"
+    ],
+    [
+     2.399,
+     2.621,
+     "keep"
+    ],
+    [
+     2.635,
+     2.917,
+     "watch"
+    ],
+    [
+     2.935,
+     3.095,
+     "in"
+    ],
+    [
+     3.105,
+     3.265,
+     "the"
+    ],
+    [
+     3.275,
+     3.558,
+     "night"
+    ],
+    [
+     3.576,
+     3.797,
+     "and"
+    ],
+    [
+     3.812,
+     4.033,
+     "sing"
+    ],
+    [
+     4.047,
+     4.268,
+     "God"
+    ],
+    [
+     4.282,
+     4.442,
+     "is"
+    ],
+    [
+     4.452,
+     4.674,
+     "with"
+    ],
+    [
+     4.688,
+     4.848,
+     "us,"
+    ],
+    [
+     5.367,
+     5.54,
+     "we"
+    ],
+    [
+     5.551,
+     5.858,
+     "sleep"
+    ],
+    [
+     5.877,
+     6.051,
+     "all"
+    ],
+    [
+     6.062,
+     6.368,
+     "night"
+    ],
+    [
+     6.388,
+     6.628,
+     "long,"
+    ],
+    [
+     6.966,
+     7.106,
+     "or"
+    ],
+    [
+     7.115,
+     7.255,
+     "we"
+    ],
+    [
+     7.264,
+     7.564,
+     "open"
+    ],
+    [
+     7.584,
+     8.046,
+     "presents"
+    ],
+    [
+     8.075,
+     8.215,
+     "in"
+    ],
+    [
+     8.224,
+     8.525,
+     "church?"
+    ]
+   ],
+   "dur": 8.63
+  },
+  "taught": {
+   "text": "Your class learned it! You're a great teacher.",
+   "key": "qwen:presenter-woman|1.0|Your class learned it! You're a great teacher.",
+   "words": [
+    [
+     0.417,
+     0.644,
+     "Your"
+    ],
+    [
+     0.658,
+     0.947,
+     "class"
+    ],
+    [
+     0.966,
+     1.255,
+     "learned"
+    ],
+    [
+     1.274,
+     1.437,
+     "it!"
+    ],
+    [
+     2.252,
+     2.459,
+     "You're"
+    ],
+    [
+     2.472,
+     2.62,
+     "a"
+    ],
+    [
+     2.63,
+     2.951,
+     "great"
+    ],
+    [
+     2.971,
+     3.292,
+     "teacher."
+    ]
+   ],
+   "dur": 3.51
+  },
+  "remember": {
+   "text": "Let's remember! Four quick questions.",
+   "key": "qwen:presenter-woman|1.0|Let's remember! Four quick questions.",
+   "words": [
+    [
+     0.214,
+     0.472,
+     "Let's"
+    ],
+    [
+     0.488,
+     0.914,
+     "remember!"
+    ],
+    [
+     1.541,
+     1.766,
+     "Four"
+    ],
+    [
+     1.78,
+     2.067,
+     "quick"
+    ],
+    [
+     2.085,
+     2.684,
+     "questions."
+    ]
+   ],
+   "dur": 3.35
+  },
+  "goodbye": {
+   "text": "Great remembering! On Christmas, Byzantine Catholics greet each other like this. Christ is born! Glorify him!",
+   "key": "qwen:presenter-woman|1.0|Great remembering! On Christmas, Byzantine Catholics greet each other like this. Christ is born! Glorify him!",
+   "words": [
+    [
+     0.415,
+     0.717,
+     "Great"
+    ],
+    [
+     0.737,
+     1.309,
+     "remembering!"
+    ],
+    [
+     2.142,
+     2.333,
+     "On"
+    ],
+    [
+     2.345,
+     2.904,
+     "Christmas,"
+    ],
+    [
+     3.496,
+     4.007,
+     "Byzantine"
+    ],
+    [
+     4.039,
+     4.491,
+     "Catholics"
+    ],
+    [
+     4.52,
+     4.793,
+     "greet"
+    ],
+    [
+     4.811,
+     5.025,
+     "each"
+    ],
+    [
+     5.038,
+     5.252,
+     "other"
+    ],
+    [
+     5.266,
+     5.539,
+     "like"
+    ],
+    [
+     5.557,
+     5.771,
+     "this."
+    ],
+    [
+     6.543,
+     6.972,
+     "Christ"
+    ],
+    [
+     7.0,
+     7.169,
+     "is"
+    ],
+    [
+     7.18,
+     7.479,
+     "born!"
+    ],
+    [
+     8.216,
+     8.752,
+     "Glorify"
+    ],
+    [
+     8.786,
+     9.011,
+     "him!"
+    ]
+   ],
+   "dur": 9.19
   }
  }
 }
