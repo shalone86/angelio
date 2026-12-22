@@ -2,8 +2,8 @@
  "speaker": "qwen:pray",
  "lines": {
   "lead-1": {
-   "text": "Welcome back! Today we learn a very short prayer. It is called the Glory Be. When we pray it, we praise God! The Catechism says",
-   "key": "qwen:pray|0.9|Welcome back! Today we learn a very short prayer. It is called the Glory Be. When we pray it, we praise God! The Catechism says",
+   "text": "Welcome back! Today we learn a very short prayer, the Glory Be. When we pray it, we praise God! The Catechism says",
+   "key": "qwen:pray|0.9|Welcome back! Today we learn a very short prayer, the Glory Be. When we pray it, we praise God! The Catechism says",
    "words": [
     [
      0.169,
@@ -16,122 +16,107 @@
      "back!"
     ],
     [
-     1.655,
-     2.053,
+     1.646,
+     2.058,
      "Today"
     ],
     [
-     2.078,
-     2.263,
+     2.084,
+     2.275,
      "we"
     ],
     [
-     2.275,
-     2.531,
+     2.287,
+     2.552,
      "learn"
     ],
     [
-     2.547,
-     2.732,
+     2.569,
+     2.761,
      "a"
     ],
     [
-     2.743,
-     3.07,
+     2.773,
+     3.111,
      "very"
     ],
     [
-     3.091,
-     3.418,
+     3.133,
+     3.471,
      "short"
     ],
     [
-     3.439,
-     3.766,
-     "prayer."
+     3.493,
+     3.832,
+     "prayer,"
     ],
     [
-     4.43,
-     4.681,
-     "It"
-    ],
-    [
-     4.697,
-     4.947,
-     "is"
-    ],
-    [
-     4.963,
-     5.406,
-     "called"
-    ],
-    [
-     5.435,
-     5.685,
+     4.44,
+     4.678,
      "the"
     ],
     [
-     5.701,
-     6.241,
+     4.693,
+     5.205,
      "Glory"
     ],
     [
-     6.275,
-     6.526,
+     5.237,
+     5.475,
      "Be."
     ],
     [
-     7.105,
-     7.334,
+     6.28,
+     6.51,
      "When"
     ],
     [
-     7.349,
-     7.515,
+     6.524,
+     6.69,
      "we"
     ],
     [
-     7.525,
-     7.819,
+     6.701,
+     6.994,
      "pray"
     ],
     [
-     7.837,
-     8.003,
+     7.013,
+     7.179,
      "it,"
     ],
     [
-     8.181,
-     8.366,
+     7.356,
+     7.541,
      "we"
     ],
     [
-     8.378,
-     8.776,
+     7.553,
+     7.952,
      "praise"
     ],
     [
-     8.802,
-     9.058,
+     7.977,
+     8.233,
      "God!"
     ],
     [
-     9.807,
-     9.969,
+     8.982,
+     9.145,
      "The"
     ],
     [
-     9.98,
-     10.643,
+     9.155,
+     9.818,
      "Catechism"
     ],
     [
-     10.685,
-     10.91,
+     9.861,
+     10.086,
      "says"
     ]
    ],
-   "dur": 11.597
+   "dur": 10.772
   },
   "quote-1": {
    "text": "Praise is the form of prayer which recognizes most immediately that God is God.",
@@ -211,8 +196,8 @@
    "dur": 6.531
   },
   "explain-1": {
-   "text": "Praise means telling God how great and good he is, just because he is God! On the night Jesus was born, angels filled the sky. Glory to God, they said! And the shepherds praised God, too.",
-   "key": "qwen:pray|0.9|Praise means telling God how great and good he is, just because he is God! On the night Jesus was born, angels filled the sky. Glory to God, they said! And the shepherds praised God, too.",
+   "text": "Praise means telling God how great and good he is, just because he is God! On the night Jesus was born, angels filled the sky. Glory to God, they said!",
+   "key": "qwen:pray|0.9|Praise means telling God how great and good he is, just because he is God! On the night Jesus was born, angels filled the sky. Glory to God, they said!",
    "words": [
     [
      0.337,
@@ -363,395 +348,213 @@
      11.236,
      11.463,
      "said!"
-    ],
-    [
-     11.999,
-     12.117,
-     "And"
-    ],
-    [
-     12.125,
-     12.21,
-     "the"
-    ],
-    [
-     12.216,
-     12.433,
-     "shepherds"
-    ],
-    [
-     12.446,
-     12.663,
-     "praised"
-    ],
-    [
-     12.677,
-     12.796,
-     "God,"
-    ],
-    [
-     12.911,
-     14.25,
-     "too."
     ]
    ],
-   "dur": 14.506
+   "dur": 11.637
   },
   "praise": {
-   "text": "What do we do when we praise God? ask for a pony, tell him how great he is, or play a game?",
-   "key": "qwen:pray|0.9|What do we do when we praise God? ask for a pony, tell him how great he is, or play a game?",
+   "text": "How do we praise God? ask for a pony, tell him how great he is, or play a game?",
+   "key": "qwen:pray|0.9|How do we praise God? ask for a pony, tell him how great he is, or play a game?",
    "words": [
     [
-     0.166,
-     0.418,
-     "What"
+     0.311,
+     0.532,
+     "How"
     ],
     [
-     0.434,
-     0.616,
+     0.546,
+     0.705,
      "do"
     ],
     [
-     0.628,
-     0.81,
+     0.715,
+     0.874,
      "we"
     ],
     [
-     0.822,
-     1.004,
-     "do"
-    ],
-    [
-     1.016,
-     1.268,
-     "when"
-    ],
-    [
-     1.284,
-     1.467,
-     "we"
-    ],
-    [
-     1.478,
-     1.871,
+     0.884,
+     1.227,
      "praise"
     ],
     [
-     1.896,
-     2.148,
+     1.249,
+     1.469,
      "God?"
     ],
     [
-     3.043,
-     3.26,
+     1.976,
+     2.193,
      "ask"
     ],
     [
-     3.274,
-     3.49,
+     2.207,
+     2.424,
      "for"
     ],
     [
-     3.504,
-     3.661,
+     2.437,
+     2.594,
      "a"
     ],
     [
-     3.671,
-     4.008,
+     2.604,
+     2.941,
      "pony,"
     ],
     [
-     4.292,
-     4.476,
+     3.226,
+     3.409,
      "tell"
     ],
     [
-     4.488,
-     4.671,
+     3.421,
+     3.604,
      "him"
     ],
     [
-     4.683,
-     4.866,
+     3.616,
+     3.8,
      "how"
     ],
     [
-     4.878,
-     5.163,
+     3.811,
+     4.097,
      "great"
     ],
     [
-     5.182,
-     5.314,
+     4.115,
+     4.247,
      "he"
     ],
     [
-     5.323,
-     5.455,
+     4.256,
+     4.388,
      "is,"
     ],
     [
-     5.893,
-     6.036,
+     4.827,
+     4.969,
      "or"
     ],
     [
-     6.045,
-     6.298,
+     4.978,
+     5.231,
      "play"
     ],
     [
-     6.314,
-     6.456,
+     5.247,
+     5.39,
      "a"
     ],
     [
-     6.465,
-     6.718,
+     5.399,
+     5.651,
      "game?"
     ]
    ],
-   "dur": 6.99
+   "dur": 5.923
   },
   "praise-recap": {
-   "text": "What do we do when we praise God? ask for a pony, tell him how great he is, or play a game?",
-   "key": "qwen:pray|0.9|What do we do when we praise God? ask for a pony, tell him how great he is, or play a game?",
+   "text": "How do we praise God? ask for a pony, tell him how great he is, or play a game?",
+   "key": "qwen:pray|0.9|How do we praise God? ask for a pony, tell him how great he is, or play a game?",
    "words": [
     [
-     0.166,
-     0.418,
-     "What"
+     0.311,
+     0.532,
+     "How"
     ],
     [
-     0.434,
-     0.616,
+     0.546,
+     0.705,
      "do"
     ],
     [
-     0.628,
-     0.81,
+     0.715,
+     0.874,
      "we"
     ],
     [
-     0.822,
-     1.004,
-     "do"
-    ],
-    [
-     1.016,
-     1.268,
-     "when"
-    ],
-    [
-     1.284,
-     1.467,
-     "we"
-    ],
-    [
-     1.478,
-     1.871,
+     0.884,
+     1.227,
      "praise"
     ],
     [
-     1.896,
-     2.148,
+     1.249,
+     1.469,
      "God?"
     ],
     [
-     3.043,
-     3.26,
+     1.976,
+     2.193,
      "ask"
     ],
     [
-     3.274,
-     3.49,
+     2.207,
+     2.424,
      "for"
     ],
     [
-     3.504,
-     3.661,
+     2.437,
+     2.594,
      "a"
     ],
     [
-     3.671,
-     4.008,
+     2.604,
+     2.941,
      "pony,"
     ],
     [
-     4.292,
-     4.476,
+     3.226,
+     3.409,
      "tell"
     ],
     [
-     4.488,
-     4.671,
+     3.421,
+     3.604,
      "him"
     ],
     [
-     4.683,
-     4.866,
+     3.616,
+     3.8,
      "how"
     ],
     [
-     4.878,
-     5.163,
+     3.811,
+     4.097,
      "great"
     ],
     [
-     5.182,
-     5.314,
+     4.115,
+     4.247,
      "he"
     ],
     [
-     5.323,
-     5.455,
+     4.256,
+     4.388,
      "is,"
     ],
     [
-     5.893,
-     6.036,
+     4.827,
+     4.969,
      "or"
     ],
     [
-     6.045,
-     6.298,
+     4.978,
+     5.231,
      "play"
     ],
     [
-     6.314,
-     6.456,
+     5.247,
+     5.39,
      "a"
     ],
     [
-     6.465,
-     6.718,
+     5.399,
+     5.651,
      "game?"
     ]
    ],
-   "dur": 6.99
-  },
-  "lead-2": {
-   "text": "That's right! And who is God? The Father, and the Son, and the Holy Spirit. One God, in three Persons. The Catechism says",
-   "key": "qwen:pray|0.9|That's right! And who is God? The Father, and the Son, and the Holy Spirit. One God, in three Persons. The Catechism says",
-   "words": [
-    [
-     0.312,
-     0.665,
-     "That's"
-    ],
-    [
-     0.687,
-     1.04,
-     "right!"
-    ],
-    [
-     1.557,
-     1.806,
-     "And"
-    ],
-    [
-     1.822,
-     2.002,
-     "who"
-    ],
-    [
-     2.014,
-     2.194,
-     "is"
-    ],
-    [
-     2.205,
-     2.455,
-     "God?"
-    ],
-    [
-     3.308,
-     3.517,
-     "The"
-    ],
-    [
-     3.53,
-     3.9,
-     "Father,"
-    ],
-    [
-     4.235,
-     4.47,
-     "and"
-    ],
-    [
-     4.486,
-     4.656,
-     "the"
-    ],
-    [
-     4.667,
-     4.903,
-     "Son,"
-    ],
-    [
-     5.431,
-     5.612,
-     "and"
-    ],
-    [
-     5.623,
-     5.753,
-     "the"
-    ],
-    [
-     5.762,
-     6.042,
-     "Holy"
-    ],
-    [
-     6.06,
-     6.391,
-     "Spirit."
-    ],
-    [
-     6.994,
-     7.306,
-     "One"
-    ],
-    [
-     7.326,
-     7.638,
-     "God,"
-    ],
-    [
-     7.658,
-     7.883,
-     "in"
-    ],
-    [
-     7.898,
-     8.21,
-     "three"
-    ],
-    [
-     8.23,
-     8.802,
-     "Persons."
-    ],
-    [
-     9.807,
-     9.969,
-     "The"
-    ],
-    [
-     9.98,
-     10.643,
-     "Catechism"
-    ],
-    [
-     10.685,
-     10.91,
-     "says"
-    ]
-   ],
-   "dur": 11.597
+   "dur": 5.923
   },
   "quote-2": {
    "text": "the Godhead of the Father, Son and Holy Spirit is one, their glory equal",
@@ -830,231 +633,9 @@
    ],
    "dur": 6.531
   },
-  "explain-2": {
-   "text": "No Person is greater, and no Person is smaller. And there is only one God! Look at these three candles, burning close together. They remind us of the Holy Trinity. But they are only a little picture. God is greater than any picture!",
-   "key": "qwen:pray|0.9|No Person is greater, and no Person is smaller. And there is only one God! Look at these three candles, burning close together. They remind us of the Holy Trinity. But they are only a little picture. God is greater than any picture!",
-   "words": [
-    [
-     0.297,
-     0.55,
-     "No"
-    ],
-    [
-     0.566,
-     0.96,
-     "Person"
-    ],
-    [
-     0.985,
-     1.168,
-     "is"
-    ],
-    [
-     1.18,
-     1.644,
-     "greater,"
-    ],
-    [
-     2.139,
-     2.393,
-     "and"
-    ],
-    [
-     2.41,
-     2.665,
-     "no"
-    ],
-    [
-     2.681,
-     3.077,
-     "Person"
-    ],
-    [
-     3.102,
-     3.286,
-     "is"
-    ],
-    [
-     3.298,
-     3.695,
-     "smaller."
-    ],
-    [
-     4.511,
-     4.717,
-     "And"
-    ],
-    [
-     4.73,
-     4.936,
-     "there"
-    ],
-    [
-     4.949,
-     5.098,
-     "is"
-    ],
-    [
-     5.108,
-     5.428,
-     "only"
-    ],
-    [
-     5.448,
-     5.654,
-     "one"
-    ],
-    [
-     5.667,
-     5.873,
-     "God!"
-    ],
-    [
-     6.567,
-     6.805,
-     "Look"
-    ],
-    [
-     6.82,
-     6.992,
-     "at"
-    ],
-    [
-     7.003,
-     7.24,
-     "these"
-    ],
-    [
-     7.255,
-     7.493,
-     "three"
-    ],
-    [
-     7.508,
-     8.01,
-     "candles,"
-    ],
-    [
-     8.375,
-     8.748,
-     "burning"
-    ],
-    [
-     8.771,
-     9.144,
-     "close"
-    ],
-    [
-     9.168,
-     9.608,
-     "together."
-    ],
-    [
-     10.38,
-     10.566,
-     "They"
-    ],
-    [
-     10.578,
-     10.97,
-     "remind"
-    ],
-    [
-     10.995,
-     11.129,
-     "us"
-    ],
-    [
-     11.138,
-     11.272,
-     "of"
-    ],
-    [
-     11.281,
-     11.415,
-     "the"
-    ],
-    [
-     11.424,
-     11.713,
-     "Holy"
-    ],
-    [
-     11.731,
-     12.123,
-     "Trinity."
-    ],
-    [
-     13.263,
-     13.474,
-     "But"
-    ],
-    [
-     13.487,
-     13.697,
-     "they"
-    ],
-    [
-     13.711,
-     13.863,
-     "are"
-    ],
-    [
-     13.872,
-     14.199,
-     "only"
-    ],
-    [
-     14.22,
-     14.372,
-     "a"
-    ],
-    [
-     14.382,
-     14.709,
-     "little"
-    ],
-    [
-     14.73,
-     15.115,
-     "picture."
-    ],
-    [
-     15.864,
-     16.101,
-     "God"
-    ],
-    [
-     16.116,
-     16.287,
-     "is"
-    ],
-    [
-     16.298,
-     16.733,
-     "greater"
-    ],
-    [
-     16.76,
-     16.997,
-     "than"
-    ],
-    [
-     17.013,
-     17.25,
-     "any"
-    ],
-    [
-     17.265,
-     17.7,
-     "picture!"
-    ]
-   ],
-   "dur": 17.932
-  },
   "who": {
-   "text": "Who do we give glory to? a king in a castle, the man in the moon, or the Father, the Son, and the Holy Spirit?",
-   "key": "qwen:pray|0.9|Who do we give glory to? a king in a castle, the man in the moon, or the Father, the Son, and the Holy Spirit?",
+   "text": "Who do we give glory to? a king, the moon, or the Father, the Son, and the Holy Spirit?",
+   "key": "qwen:pray|0.9|Who do we give glory to? a king, the moon, or the Father, the Son, and the Holy Spirit?",
    "words": [
     [
      0.36,
@@ -1087,106 +668,76 @@
      "to?"
     ],
     [
-     2.55,
-     2.751,
+     2.288,
+     2.553,
      "a"
     ],
     [
-     2.764,
-     3.043,
-     "king"
+     2.569,
+     2.936,
+     "king,"
     ],
     [
-     3.061,
-     3.262,
-     "in"
-    ],
-    [
-     3.275,
-     3.476,
-     "a"
-    ],
-    [
-     3.489,
-     3.922,
-     "castle,"
-    ],
-    [
-     3.95,
-     4.151,
+     2.959,
+     3.223,
      "the"
     ],
     [
-     4.164,
-     4.443,
-     "man"
-    ],
-    [
-     4.461,
-     4.662,
-     "in"
-    ],
-    [
-     4.675,
-     4.876,
-     "the"
-    ],
-    [
-     4.889,
-     5.167,
+     3.24,
+     3.606,
      "moon,"
     ],
     [
-     5.185,
-     5.387,
+     3.63,
+     3.894,
      "or"
     ],
     [
-     5.399,
-     5.601,
+     3.911,
+     4.176,
      "the"
     ],
     [
-     5.613,
-     5.97,
+     4.193,
+     4.66,
      "Father,"
     ],
     [
-     5.992,
-     6.194,
+     4.69,
+     4.955,
      "the"
     ],
     [
-     6.206,
-     6.485,
+     4.972,
+     5.338,
      "Son,"
     ],
     [
-     6.503,
-     6.782,
+     5.361,
+     5.727,
      "and"
     ],
     [
-     6.799,
-     7.001,
+     5.751,
+     6.015,
      "the"
     ],
     [
-     7.013,
-     7.447,
+     6.032,
+     6.602,
      "Holy"
     ],
     [
-     7.475,
-     7.985,
+     6.638,
+     7.309,
      "Spirit?"
     ]
    ],
-   "dur": 8.146
+   "dur": 7.701
   },
   "who-recap": {
-   "text": "Who do we give glory to? a king in a castle, the man in the moon, or the Father, the Son, and the Holy Spirit?",
-   "key": "qwen:pray|0.9|Who do we give glory to? a king in a castle, the man in the moon, or the Father, the Son, and the Holy Spirit?",
+   "text": "Who do we give glory to? a king, the moon, or the Father, the Son, and the Holy Spirit?",
+   "key": "qwen:pray|0.9|Who do we give glory to? a king, the moon, or the Father, the Son, and the Holy Spirit?",
    "words": [
     [
      0.36,
@@ -1219,106 +770,76 @@
      "to?"
     ],
     [
-     2.55,
-     2.751,
+     2.288,
+     2.553,
      "a"
     ],
     [
-     2.764,
-     3.043,
-     "king"
+     2.569,
+     2.936,
+     "king,"
     ],
     [
-     3.061,
-     3.262,
-     "in"
-    ],
-    [
-     3.275,
-     3.476,
-     "a"
-    ],
-    [
-     3.489,
-     3.922,
-     "castle,"
-    ],
-    [
-     3.95,
-     4.151,
+     2.959,
+     3.223,
      "the"
     ],
     [
-     4.164,
-     4.443,
-     "man"
-    ],
-    [
-     4.461,
-     4.662,
-     "in"
-    ],
-    [
-     4.675,
-     4.876,
-     "the"
-    ],
-    [
-     4.889,
-     5.167,
+     3.24,
+     3.606,
      "moon,"
     ],
     [
-     5.185,
-     5.387,
+     3.63,
+     3.894,
      "or"
     ],
     [
-     5.399,
-     5.601,
+     3.911,
+     4.176,
      "the"
     ],
     [
-     5.613,
-     5.97,
+     4.193,
+     4.66,
      "Father,"
     ],
     [
-     5.992,
-     6.194,
+     4.69,
+     4.955,
      "the"
     ],
     [
-     6.206,
-     6.485,
+     4.972,
+     5.338,
      "Son,"
     ],
     [
-     6.503,
-     6.782,
+     5.361,
+     5.727,
      "and"
     ],
     [
-     6.799,
-     7.001,
+     5.751,
+     6.015,
      "the"
     ],
     [
-     7.013,
-     7.447,
+     6.032,
+     6.602,
      "Holy"
     ],
     [
-     7.475,
-     7.985,
+     6.638,
+     7.309,
      "Spirit?"
     ]
    ],
-   "dur": 8.146
+   "dur": 7.701
   },
   "lead-3": {
-   "text": "The Holy Trinity! And how long has God been God? In the Catechism, a psalm says to God",
-   "key": "qwen:pray|0.9|The Holy Trinity! And how long has God been God? In the Catechism, a psalm says to God",
+   "text": "The Holy Trinity! How long has God been God? In the Catechism, a psalm says to God",
+   "key": "qwen:pray|0.9|The Holy Trinity! How long has God been God? In the Catechism, a psalm says to God",
    "words": [
     [
      0.208,
@@ -1336,82 +857,77 @@
      "Trinity!"
     ],
     [
-     1.819,
-     2.074,
-     "And"
+     1.83,
+     2.069,
+     "How"
     ],
     [
-     2.091,
-     2.346,
-     "how"
-    ],
-    [
-     2.363,
-     2.618,
+     2.084,
+     2.324,
      "long"
     ],
     [
-     2.635,
-     2.891,
+     2.339,
+     2.578,
      "has"
     ],
     [
-     2.907,
-     3.163,
+     2.593,
+     2.832,
      "God"
     ],
     [
-     3.179,
-     3.435,
+     2.848,
+     3.087,
      "been"
     ],
     [
-     3.451,
-     3.707,
+     3.102,
+     3.341,
      "God?"
     ],
     [
-     4.709,
-     4.881,
+     4.264,
+     4.437,
      "In"
     ],
     [
-     4.892,
-     5.065,
+     4.448,
+     4.62,
      "the"
     ],
     [
-     5.076,
-     5.779,
+     4.631,
+     5.334,
      "Catechism,"
     ],
     [
-     5.824,
-     5.996,
+     5.379,
+     5.552,
      "a"
     ],
     [
-     6.007,
-     6.246,
+     5.563,
+     5.801,
      "psalm"
     ],
     [
-     6.261,
-     6.5,
+     5.817,
+     6.055,
      "says"
     ],
     [
-     6.515,
-     6.688,
+     6.071,
+     6.243,
      "to"
     ],
     [
-     6.699,
-     6.937,
+     6.254,
+     6.493,
      "God"
     ]
    ],
-   "dur": 7.548
+   "dur": 7.103
   },
   "quote-3": {
    "text": "you are the same, and your years have no end.",
@@ -1471,211 +987,196 @@
    "dur": 4.062
   },
   "explain-3": {
-   "text": "Before there were any stars, there was God. He made the whole wide world! Today, God is God, and he loves us. And he will be God always! World without end means forever. God has no beginning, and no end.",
-   "key": "qwen:pray|0.9|Before there were any stars, there was God. He made the whole wide world! Today, God is God, and he loves us. And he will be God always! World without end means forever. God has no beginning, and no end.",
+   "text": "God has no beginning. Before there were any stars, there was God! He made the whole wide world. Today, he is God, and he loves us. And he will always be God! World without end means always.",
+   "key": "qwen:pray|0.9|God has no beginning. Before there were any stars, there was God! He made the whole wide world. Today, he is God, and he loves us. And he will always be God! World without end means always.",
    "words": [
     [
-     0.177,
-     0.51,
-     "Before"
-    ],
-    [
-     0.531,
-     0.745,
-     "there"
-    ],
-    [
-     0.759,
-     0.914,
-     "were"
-    ],
-    [
-     0.924,
-     1.137,
-     "any"
-    ],
-    [
-     1.151,
-     1.484,
-     "stars,"
-    ],
-    [
-     1.65,
-     1.874,
-     "there"
-    ],
-    [
-     1.888,
-     2.113,
-     "was"
-    ],
-    [
-     2.127,
-     2.351,
-     "God."
-    ],
-    [
-     2.914,
-     3.064,
-     "He"
-    ],
-    [
-     3.074,
-     3.34,
-     "made"
-    ],
-    [
-     3.357,
-     3.507,
-     "the"
-    ],
-    [
-     3.517,
-     3.783,
-     "whole"
-    ],
-    [
-     3.8,
-     4.066,
-     "wide"
-    ],
-    [
-     4.083,
-     4.349,
-     "world!"
-    ],
-    [
-     4.959,
-     5.377,
-     "Today,"
-    ],
-    [
-     5.403,
-     5.672,
+     0.168,
+     0.4,
      "God"
     ],
     [
-     5.689,
-     5.883,
-     "is"
-    ],
-    [
-     5.896,
-     6.164,
-     "God,"
-    ],
-    [
-     6.181,
-     6.45,
-     "and"
-    ],
-    [
-     6.467,
-     6.661,
-     "he"
-    ],
-    [
-     6.673,
-     7.017,
-     "loves"
-    ],
-    [
-     7.038,
-     7.232,
-     "us."
-    ],
-    [
-     8.376,
-     8.629,
-     "And"
-    ],
-    [
-     8.646,
-     8.829,
-     "he"
-    ],
-    [
-     8.841,
-     9.095,
-     "will"
-    ],
-    [
-     9.111,
-     9.294,
-     "be"
-    ],
-    [
-     9.306,
-     9.56,
-     "God"
-    ],
-    [
-     9.576,
-     10.042,
-     "always!"
-    ],
-    [
-     10.751,
-     11.098,
-     "World"
-    ],
-    [
-     11.12,
-     11.617,
-     "without"
-    ],
-    [
-     11.648,
-     11.919,
-     "end"
-    ],
-    [
-     11.937,
-     12.283,
-     "means"
-    ],
-    [
-     12.305,
-     12.802,
-     "forever."
-    ],
-    [
-     13.483,
-     13.694,
-     "God"
-    ],
-    [
-     13.708,
-     13.919,
+     0.415,
+     0.647,
      "has"
     ],
     [
-     13.933,
-     14.144,
+     0.662,
+     0.894,
      "no"
     ],
     [
-     14.158,
-     14.604,
-     "beginning,"
+     0.909,
+     1.4,
+     "beginning."
     ],
     [
-     15.086,
-     15.28,
+     2.327,
+     2.705,
+     "Before"
+    ],
+    [
+     2.729,
+     2.972,
+     "there"
+    ],
+    [
+     2.988,
+     3.163,
+     "were"
+    ],
+    [
+     3.175,
+     3.418,
+     "any"
+    ],
+    [
+     3.433,
+     3.811,
+     "stars,"
+    ],
+    [
+     4.471,
+     4.716,
+     "there"
+    ],
+    [
+     4.732,
+     4.976,
+     "was"
+    ],
+    [
+     4.992,
+     5.237,
+     "God!"
+    ],
+    [
+     6.004,
+     6.145,
+     "He"
+    ],
+    [
+     6.154,
+     6.402,
+     "made"
+    ],
+    [
+     6.418,
+     6.558,
+     "the"
+    ],
+    [
+     6.567,
+     6.816,
+     "whole"
+    ],
+    [
+     6.832,
+     7.08,
+     "wide"
+    ],
+    [
+     7.096,
+     7.345,
+     "world."
+    ],
+    [
+     8.545,
+     8.967,
+     "Today,"
+    ],
+    [
+     9.106,
+     9.318,
+     "he"
+    ],
+    [
+     9.332,
+     9.544,
+     "is"
+    ],
+    [
+     9.558,
+     9.852,
+     "God,"
+    ],
+    [
+     10.429,
+     10.665,
      "and"
     ],
     [
-     15.292,
-     15.485,
-     "no"
+     10.68,
+     10.85,
+     "he"
     ],
     [
-     15.498,
-     15.691,
-     "end."
+     10.861,
+     11.162,
+     "loves"
+    ],
+    [
+     11.181,
+     11.351,
+     "us."
+    ],
+    [
+     12.115,
+     12.346,
+     "And"
+    ],
+    [
+     12.361,
+     12.528,
+     "he"
+    ],
+    [
+     12.539,
+     12.77,
+     "will"
+    ],
+    [
+     12.785,
+     13.209,
+     "always"
+    ],
+    [
+     13.237,
+     13.404,
+     "be"
+    ],
+    [
+     13.414,
+     13.646,
+     "God!"
+    ],
+    [
+     14.305,
+     14.638,
+     "World"
+    ],
+    [
+     14.659,
+     15.138,
+     "without"
+    ],
+    [
+     15.168,
+     15.429,
+     "end"
+    ],
+    [
+     15.446,
+     15.78,
+     "means"
+    ],
+    [
+     15.801,
+     16.279,
+     "always."
     ]
    ],
-   "dur": 15.977
+   "dur": 16.599
   },
   "long": {
    "text": "How long will God be God? always and forever, until bedtime, or until Tuesday?",
@@ -1832,146 +1333,126 @@
    "dur": 7.168
   },
   "lead-4": {
-   "text": "Always and forever! We pray the Glory Be after a psalm, and with the Rosary, and in church. When the Church sings, an Eastern Catholic catechism says",
-   "key": "qwen:pray|0.9|Always and forever! We pray the Glory Be after a psalm, and with the Rosary, and in church. When the Church sings, an Eastern Catholic catechism says",
+   "text": "Forever! We pray the Glory Be with psalms, with the Rosary, and in church. When the Church sings, an Eastern Catholic catechism says",
+   "key": "qwen:pray|0.9|Forever! We pray the Glory Be with psalms, with the Rosary, and in church. When the Church sings, an Eastern Catholic catechism says",
    "words": [
     [
-     0.338,
-     0.795,
-     "Always"
+     0.253,
+     0.762,
+     "Forever!"
     ],
     [
-     0.825,
-     1.074,
-     "and"
-    ],
-    [
-     1.09,
-     1.547,
-     "forever!"
-    ],
-    [
-     2.435,
-     2.639,
+     1.448,
+     1.636,
      "We"
     ],
     [
-     2.652,
-     3.012,
+     1.648,
+     1.979,
      "pray"
     ],
     [
-     3.035,
-     3.238,
+     2.0,
+     2.187,
      "the"
     ],
     [
-     3.251,
-     3.69,
+     2.199,
+     2.602,
      "Glory"
     ],
     [
-     3.718,
-     3.921,
+     2.628,
+     2.815,
      "Be"
     ],
     [
-     3.934,
-     4.295,
-     "after"
-    ],
-    [
-     4.318,
-     4.521,
-     "a"
-    ],
-    [
-     4.534,
-     4.816,
-     "psalm,"
-    ],
-    [
-     5.444,
-     5.659,
-     "and"
-    ],
-    [
-     5.673,
-     5.888,
+     2.827,
+     3.086,
      "with"
     ],
     [
-     5.902,
-     6.057,
+     3.103,
+     3.434,
+     "psalms,"
+    ],
+    [
+     3.843,
+     4.045,
+     "with"
+    ],
+    [
+     4.058,
+     4.204,
      "the"
     ],
     [
-     6.067,
-     6.521,
+     4.213,
+     4.639,
      "Rosary,"
     ],
     [
-     6.93,
-     7.209,
+     4.759,
+     4.97,
      "and"
     ],
     [
-     7.227,
-     7.429,
+     4.983,
+     5.135,
      "in"
     ],
     [
-     7.442,
-     7.876,
+     5.145,
+     5.472,
      "church."
     ],
     [
-     8.493,
-     8.723,
+     6.182,
+     6.412,
      "When"
     ],
     [
-     8.738,
-     8.904,
+     6.427,
+     6.593,
      "the"
     ],
     [
-     8.914,
-     9.272,
+     6.603,
+     6.961,
      "Church"
     ],
     [
-     9.295,
-     9.589,
+     6.984,
+     7.277,
      "sings,"
     ],
     [
-     10.121,
-     10.308,
+     7.809,
+     7.997,
      "an"
     ],
     [
-     10.32,
-     10.723,
+     8.009,
+     8.412,
      "Eastern"
     ],
     [
-     10.749,
-     11.224,
+     8.438,
+     8.913,
      "Catholic"
     ],
     [
-     11.255,
-     12.018,
+     8.944,
+     9.707,
      "catechism"
     ],
     [
-     12.067,
-     12.326,
+     9.756,
+     10.015,
      "says"
     ]
    ],
-   "dur": 12.614
+   "dur": 10.303
   },
   "quote-4": {
    "text": "the Church is united with the angelic choirs in glorifying the Most Holy Trinity.",
@@ -2051,253 +1532,238 @@
    "dur": 6.432
   },
   "explain-4": {
-   "text": "We praise God together with the angels! Eastern Catholics pray it many, many times in church. We make the Sign of the Cross, and we bow. Many Roman Catholics bow their heads, too.",
-   "key": "qwen:pray|0.9|We praise God together with the angels! Eastern Catholics pray it many, many times in church. We make the Sign of the Cross, and we bow. Many Roman Catholics bow their heads, too.",
+   "text": "We praise God with the angels! In Eastern churches, we pray it again and again. We make the Sign of the Cross, and we bow. Many Roman Catholics bow their heads, too.",
+   "key": "qwen:pray|0.9|We praise God with the angels! In Eastern churches, we pray it again and again. We make the Sign of the Cross, and we bow. Many Roman Catholics bow their heads, too.",
    "words": [
     [
-     0.274,
-     0.434,
+     0.253,
+     0.424,
      "We"
     ],
     [
-     0.444,
-     0.789,
+     0.435,
+     0.804,
      "praise"
     ],
     [
-     0.811,
-     1.033,
+     0.827,
+     1.064,
      "God"
     ],
     [
-     1.047,
-     1.454,
-     "together"
-    ],
-    [
-     1.48,
-     1.702,
+     1.08,
+     1.317,
      "with"
     ],
     [
-     1.716,
-     1.877,
+     1.332,
+     1.503,
      "the"
     ],
     [
-     1.887,
-     2.417,
+     1.514,
+     2.08,
      "angels!"
     ],
     [
-     3.181,
-     3.382,
+     2.655,
+     2.822,
+     "In"
+    ],
+    [
+     2.832,
+     3.191,
      "Eastern"
     ],
     [
-     3.394,
-     3.667,
-     "Catholics"
+     3.214,
+     3.701,
+     "churches,"
     ],
     [
-     3.685,
-     3.85,
-     "pray"
-    ],
-    [
-     3.861,
-     3.954,
-     "it"
-    ],
-    [
-     3.96,
-     4.125,
-     "many,"
-    ],
-    [
-     4.231,
-     4.729,
-     "many"
-    ],
-    [
-     4.761,
-     5.367,
-     "times"
-    ],
-    [
-     5.406,
-     5.687,
-     "in"
-    ],
-    [
-     5.705,
-     6.311,
-     "church."
-    ],
-    [
-     6.886,
-     7.06,
-     "We"
-    ],
-    [
-     7.071,
-     7.38,
-     "make"
-    ],
-    [
-     7.4,
-     7.574,
-     "the"
-    ],
-    [
-     7.585,
-     7.894,
-     "Sign"
-    ],
-    [
-     7.914,
-     8.088,
-     "of"
-    ],
-    [
-     8.099,
-     8.274,
-     "the"
-    ],
-    [
-     8.285,
-     8.594,
-     "Cross,"
-    ],
-    [
-     8.614,
-     8.855,
-     "and"
-    ],
-    [
-     8.871,
-     9.045,
+     3.732,
+     3.898,
      "we"
     ],
     [
-     9.056,
-     9.298,
-     "bow."
-    ],
-    [
-     10.351,
-     10.634,
-     "Many"
-    ],
-    [
-     10.652,
-     11.057,
-     "Roman"
-    ],
-    [
-     11.083,
-     11.549,
-     "Catholics"
-    ],
-    [
-     11.579,
-     11.8,
-     "bow"
-    ],
-    [
-     11.814,
-     12.035,
-     "their"
-    ],
-    [
-     12.049,
-     12.331,
-     "heads,"
-    ],
-    [
-     12.349,
-     12.508,
-     "too."
-    ]
-   ],
-   "dur": 12.906
-  },
-  "ready": {
-   "text": "Now, pray it with us, nice and slowly. First, as Roman Catholics pray it.",
-   "key": "qwen:pray|0.9|Now, pray it with us, nice and slowly. First, as Roman Catholics pray it.",
-   "words": [
-    [
-     0.571,
-     0.909,
-     "Now,"
-    ],
-    [
-     1.528,
-     1.803,
+     3.909,
+     4.204,
      "pray"
     ],
     [
-     1.821,
-     1.976,
+     4.222,
+     4.389,
      "it"
     ],
     [
-     1.986,
-     2.202,
-     "with"
+     4.4,
+     4.694,
+     "again"
     ],
     [
-     2.215,
-     2.371,
-     "us,"
-    ],
-    [
-     2.851,
-     3.224,
-     "nice"
-    ],
-    [
-     3.247,
-     3.539,
+     4.713,
+     4.943,
      "and"
     ],
     [
-     3.557,
-     4.092,
-     "slowly."
+     4.958,
+     5.253,
+     "again."
     ],
     [
-     4.935,
-     5.224,
-     "First,"
+     6.086,
+     6.26,
+     "We"
     ],
     [
-     5.243,
-     5.407,
-     "as"
+     6.271,
+     6.58,
+     "make"
     ],
     [
-     5.417,
-     5.833,
+     6.6,
+     6.774,
+     "the"
+    ],
+    [
+     6.785,
+     7.094,
+     "Sign"
+    ],
+    [
+     7.114,
+     7.288,
+     "of"
+    ],
+    [
+     7.299,
+     7.474,
+     "the"
+    ],
+    [
+     7.485,
+     7.794,
+     "Cross,"
+    ],
+    [
+     7.814,
+     8.055,
+     "and"
+    ],
+    [
+     8.071,
+     8.245,
+     "we"
+    ],
+    [
+     8.256,
+     8.498,
+     "bow."
+    ],
+    [
+     9.552,
+     9.834,
+     "Many"
+    ],
+    [
+     9.852,
+     10.257,
      "Roman"
     ],
     [
-     5.859,
-     6.338,
+     10.283,
+     10.749,
      "Catholics"
     ],
     [
-     6.369,
-     6.658,
+     10.779,
+     11.0,
+     "bow"
+    ],
+    [
+     11.014,
+     11.235,
+     "their"
+    ],
+    [
+     11.249,
+     11.531,
+     "heads,"
+    ],
+    [
+     11.549,
+     11.708,
+     "too."
+    ]
+   ],
+   "dur": 12.106
+  },
+  "ready": {
+   "text": "Now, let us pray it together. First, as Roman Catholics pray it.",
+   "key": "qwen:pray|0.9|Now, let us pray it together. First, as Roman Catholics pray it.",
+   "words": [
+    [
+     0.167,
+     0.541,
+     "Now,"
+    ],
+    [
+     1.243,
+     1.478,
+     "let"
+    ],
+    [
+     1.493,
+     1.662,
+     "us"
+    ],
+    [
+     1.673,
+     1.974,
      "pray"
     ],
     [
-     6.677,
-     6.841,
+     1.993,
+     2.162,
+     "it"
+    ],
+    [
+     2.173,
+     2.604,
+     "together."
+    ],
+    [
+     3.246,
+     3.535,
+     "First,"
+    ],
+    [
+     3.554,
+     3.718,
+     "as"
+    ],
+    [
+     3.728,
+     4.144,
+     "Roman"
+    ],
+    [
+     4.17,
+     4.649,
+     "Catholics"
+    ],
+    [
+     4.68,
+     4.969,
+     "pray"
+    ],
+    [
+     4.988,
+     5.152,
      "it."
     ]
    ],
-   "dur": 7.079
+   "dur": 5.39
   },
   "west-1": {
    "text": "Glory be to the Father,",
@@ -2667,8 +2133,8 @@
    "dur": 3.523
   },
   "when": {
-   "text": "When can we pray the Glory Be? only on birthdays, only in the rain, or any time, day or night?",
-   "key": "qwen:pray|0.9|When can we pray the Glory Be? only on birthdays, only in the rain, or any time, day or night?",
+   "text": "When can we pray the Glory Be? only on birthdays, any time at all, or only in the rain?",
+   "key": "qwen:pray|0.9|When can we pray the Glory Be? only on birthdays, any time at all, or only in the rain?",
    "words": [
     [
      0.176,
@@ -2706,76 +2172,71 @@
      "Be?"
     ],
     [
-     2.939,
-     3.422,
+     3.015,
+     3.42,
      "only"
     ],
     [
-     3.453,
-     3.677,
+     3.445,
+     3.633,
      "on"
     ],
     [
-     3.691,
-     4.347,
+     3.645,
+     4.194,
      "birthdays,"
     ],
     [
-     4.389,
-     4.872,
-     "only"
-    ],
-    [
-     4.902,
-     5.127,
-     "in"
-    ],
-    [
-     5.141,
-     5.365,
-     "the"
-    ],
-    [
-     5.38,
-     5.776,
-     "rain,"
-    ],
-    [
-     5.802,
-     6.026,
-     "or"
-    ],
-    [
-     6.04,
-     6.351,
+     4.77,
+     5.026,
      "any"
     ],
     [
-     6.371,
-     6.767,
-     "time,"
+     5.042,
+     5.368,
+     "time"
     ],
     [
-     6.793,
-     7.103,
-     "day"
+     5.389,
+     5.574,
+     "at"
     ],
     [
-     7.123,
-     7.347,
+     5.586,
+     5.77,
+     "all,"
+    ],
+    [
+     6.26,
+     6.413,
      "or"
     ],
     [
-     7.362,
-     7.758,
-     "night?"
+     6.423,
+     6.753,
+     "only"
+    ],
+    [
+     6.774,
+     6.928,
+     "in"
+    ],
+    [
+     6.937,
+     7.091,
+     "the"
+    ],
+    [
+     7.101,
+     7.372,
+     "rain?"
     ]
    ],
-   "dur": 8.234
+   "dur": 7.701
   },
   "when-recap": {
-   "text": "When can we pray the Glory Be? only on birthdays, only in the rain, or any time, day or night?",
-   "key": "qwen:pray|0.9|When can we pray the Glory Be? only on birthdays, only in the rain, or any time, day or night?",
+   "text": "When can we pray the Glory Be? only on birthdays, any time at all, or only in the rain?",
+   "key": "qwen:pray|0.9|When can we pray the Glory Be? only on birthdays, any time at all, or only in the rain?",
    "words": [
     [
      0.176,
@@ -2813,209 +2274,67 @@
      "Be?"
     ],
     [
-     2.939,
-     3.422,
+     3.015,
+     3.42,
      "only"
     ],
     [
-     3.453,
-     3.677,
+     3.445,
+     3.633,
      "on"
     ],
     [
-     3.691,
-     4.347,
+     3.645,
+     4.194,
      "birthdays,"
     ],
     [
-     4.389,
-     4.872,
-     "only"
-    ],
-    [
-     4.902,
-     5.127,
-     "in"
-    ],
-    [
-     5.141,
-     5.365,
-     "the"
-    ],
-    [
-     5.38,
-     5.776,
-     "rain,"
-    ],
-    [
-     5.802,
-     6.026,
-     "or"
-    ],
-    [
-     6.04,
-     6.351,
+     4.77,
+     5.026,
      "any"
     ],
     [
-     6.371,
-     6.767,
-     "time,"
+     5.042,
+     5.368,
+     "time"
     ],
     [
-     6.793,
-     7.103,
-     "day"
+     5.389,
+     5.574,
+     "at"
     ],
     [
-     7.123,
-     7.347,
+     5.586,
+     5.77,
+     "all,"
+    ],
+    [
+     6.26,
+     6.413,
      "or"
     ],
     [
-     7.362,
-     7.758,
-     "night?"
-    ]
-   ],
-   "dur": 8.234
-  },
-  "teach": {
-   "text": "Any time! Now you're the teacher. Which sentence goes on the board? God is God, always. God is getting old. Or, God was born last year?",
-   "key": "qwen:pray|0.9|Any time! Now you're the teacher. Which sentence goes on the board? God is God, always. God is getting old. Or, God was born last year?",
-   "words": [
-    [
-     0.209,
-     0.514,
-     "Any"
+     6.423,
+     6.753,
+     "only"
     ],
     [
-     0.533,
-     0.923,
-     "time!"
+     6.774,
+     6.928,
+     "in"
     ],
     [
-     1.652,
-     1.887,
-     "Now"
-    ],
-    [
-     1.902,
-     2.137,
-     "you're"
-    ],
-    [
-     2.152,
-     2.321,
+     6.937,
+     7.091,
      "the"
     ],
     [
-     2.332,
-     2.697,
-     "teacher."
-    ],
-    [
-     3.45,
-     3.731,
-     "Which"
-    ],
-    [
-     3.749,
-     4.213,
-     "sentence"
-    ],
-    [
-     4.243,
-     4.524,
-     "goes"
-    ],
-    [
-     4.542,
-     4.701,
-     "on"
-    ],
-    [
-     4.711,
-     4.87,
-     "the"
-    ],
-    [
-     4.88,
-     5.161,
-     "board?"
-    ],
-    [
-     6.236,
-     6.513,
-     "God"
-    ],
-    [
-     6.531,
-     6.731,
-     "is"
-    ],
-    [
-     6.744,
-     7.02,
-     "God,"
-    ],
-    [
-     7.217,
-     7.742,
-     "always."
-    ],
-    [
-     8.389,
-     8.61,
-     "God"
-    ],
-    [
-     8.624,
-     8.784,
-     "is"
-    ],
-    [
-     8.794,
-     9.137,
-     "getting"
-    ],
-    [
-     9.159,
-     9.442,
-     "old."
-    ],
-    [
-     10.412,
-     10.656,
-     "Or,"
-    ],
-    [
-     11.065,
-     11.344,
-     "God"
-    ],
-    [
-     11.362,
-     11.641,
-     "was"
-    ],
-    [
-     11.659,
-     12.016,
-     "born"
-    ],
-    [
-     12.038,
-     12.395,
-     "last"
-    ],
-    [
-     12.418,
-     12.696,
-     "year?"
+     7.101,
+     7.372,
+     "rain?"
     ]
    ],
-   "dur": 13.043
+   "dur": 7.701
   },
   "teach-recap": {
    "text": "True or false? Only grown-ups can pray the Glory Be.",
@@ -3075,8 +2394,8 @@
    "dur": 4.501
   },
   "taught": {
-   "text": "Your class learned it! You are a great teacher.",
-   "key": "qwen:pray|0.9|Your class learned it! You are a great teacher.",
+   "text": "Your class learned it! Great teaching!",
+   "key": "qwen:pray|0.9|Your class learned it! Great teaching!",
    "words": [
     [
      0.166,
@@ -3099,29 +2418,14 @@
      "it!"
     ],
     [
-     1.875,
-     2.017,
-     "You"
+     1.908,
+     2.261,
+     "Great"
     ],
     [
-     2.026,
-     2.168,
-     "are"
-    ],
-    [
-     2.177,
-     2.319,
-     "a"
-    ],
-    [
-     2.329,
-     2.634,
-     "great"
-    ],
-    [
-     2.654,
-     2.96,
-     "teacher."
+     2.283,
+     2.698,
+     "teaching!"
     ]
    ],
    "dur": 3.257
@@ -3159,8 +2463,8 @@
    "dur": 3.257
   },
   "goodbye": {
-   "text": "Great remembering! Tonight, pray the Glory Be with your family. The angels are praising God, too! See you next time.",
-   "key": "qwen:pray|0.9|Great remembering! Tonight, pray the Glory Be with your family. The angels are praising God, too! See you next time.",
+   "text": "Great remembering! Tonight, pray the Glory Be with your family, and with the angels. See you next time!",
+   "key": "qwen:pray|0.9|Great remembering! Tonight, pray the Glory Be with your family, and with the angels. See you next time!",
    "words": [
     [
      0.252,
@@ -3173,97 +2477,448 @@
      "remembering!"
     ],
     [
-     2.067,
-     2.554,
+     2.179,
+     2.682,
      "Tonight,"
     ],
     [
-     2.913,
-     3.231,
+     3.329,
+     3.597,
      "pray"
     ],
     [
-     3.251,
-     3.43,
+     3.615,
+     3.766,
      "the"
     ],
     [
-     3.442,
-     3.829,
+     3.776,
+     4.102,
      "Glory"
     ],
     [
-     3.853,
-     4.033,
+     4.123,
+     4.275,
      "Be"
     ],
     [
-     4.044,
-     4.293,
+     4.284,
+     4.494,
      "with"
     ],
     [
-     4.309,
-     4.557,
+     4.507,
+     4.717,
      "your"
     ],
     [
-     4.573,
-     5.029,
-     "family."
+     4.731,
+     5.115,
+     "family,"
     ],
     [
-     5.807,
-     5.973,
-     "The"
+     5.465,
+     5.666,
+     "and"
     ],
     [
-     5.984,
-     6.532,
-     "angels"
+     5.679,
+     5.88,
+     "with"
     ],
     [
-     6.568,
-     6.733,
-     "are"
+     5.893,
+     6.038,
+     "the"
     ],
     [
-     6.744,
-     7.229,
-     "praising"
+     6.048,
+     6.529,
+     "angels."
     ],
     [
-     7.26,
-     7.49,
-     "God,"
-    ],
-    [
-     7.505,
-     7.67,
-     "too!"
-    ],
-    [
-     8.769,
-     8.909,
+     7.226,
+     7.357,
      "See"
     ],
     [
-     8.918,
-     9.058,
+     7.366,
+     7.497,
      "you"
     ],
     [
-     9.067,
-     9.369,
+     7.505,
+     7.787,
      "next"
     ],
     [
-     9.388,
-     9.636,
-     "time."
+     7.805,
+     8.037,
+     "time!"
     ]
    ],
-   "dur": 9.883
+   "dur": 8.348
+  },
+  "lead-2": {
+   "text": "That's right! God is one God, in three Persons. The Catechism says",
+   "key": "qwen:pray|0.9|That's right! God is one God, in three Persons. The Catechism says",
+   "words": [
+    [
+     0.312,
+     0.665,
+     "That's"
+    ],
+    [
+     0.687,
+     1.04,
+     "right!"
+    ],
+    [
+     1.58,
+     1.855,
+     "God"
+    ],
+    [
+     1.873,
+     2.072,
+     "is"
+    ],
+    [
+     2.084,
+     2.359,
+     "one"
+    ],
+    [
+     2.377,
+     2.652,
+     "God,"
+    ],
+    [
+     3.029,
+     3.226,
+     "in"
+    ],
+    [
+     3.238,
+     3.511,
+     "three"
+    ],
+    [
+     3.528,
+     4.027,
+     "Persons."
+    ],
+    [
+     4.958,
+     5.121,
+     "The"
+    ],
+    [
+     5.131,
+     5.794,
+     "Catechism"
+    ],
+    [
+     5.836,
+     6.061,
+     "says"
+    ]
+   ],
+   "dur": 6.748
+  },
+  "explain-2": {
+   "text": "The three Persons are equal, and there is only one God! Look at these three candles! They are a little picture of the Holy Trinity. But God is greater than any picture!",
+   "key": "qwen:pray|0.9|The three Persons are equal, and there is only one God! Look at these three candles! They are a little picture of the Holy Trinity. But God is greater than any picture!",
+   "words": [
+    [
+     0.321,
+     0.505,
+     "The"
+    ],
+    [
+     0.517,
+     0.771,
+     "three"
+    ],
+    [
+     0.787,
+     1.253,
+     "Persons"
+    ],
+    [
+     1.283,
+     1.467,
+     "are"
+    ],
+    [
+     1.478,
+     1.874,
+     "equal,"
+    ],
+    [
+     2.348,
+     2.547,
+     "and"
+    ],
+    [
+     2.56,
+     2.76,
+     "there"
+    ],
+    [
+     2.772,
+     2.916,
+     "is"
+    ],
+    [
+     2.926,
+     3.236,
+     "only"
+    ],
+    [
+     3.256,
+     3.455,
+     "one"
+    ],
+    [
+     3.468,
+     3.667,
+     "God!"
+    ],
+    [
+     4.323,
+     4.552,
+     "Look"
+    ],
+    [
+     4.567,
+     4.732,
+     "at"
+    ],
+    [
+     4.743,
+     4.972,
+     "these"
+    ],
+    [
+     4.987,
+     5.216,
+     "three"
+    ],
+    [
+     5.231,
+     5.715,
+     "candles!"
+    ],
+    [
+     6.928,
+     7.138,
+     "They"
+    ],
+    [
+     7.151,
+     7.302,
+     "are"
+    ],
+    [
+     7.312,
+     7.464,
+     "a"
+    ],
+    [
+     7.473,
+     7.8,
+     "little"
+    ],
+    [
+     7.821,
+     8.205,
+     "picture"
+    ],
+    [
+     8.23,
+     8.382,
+     "of"
+    ],
+    [
+     8.391,
+     8.543,
+     "the"
+    ],
+    [
+     8.553,
+     8.879,
+     "Holy"
+    ],
+    [
+     8.9,
+     9.343,
+     "Trinity."
+    ],
+    [
+     10.461,
+     10.687,
+     "But"
+    ],
+    [
+     10.701,
+     10.927,
+     "God"
+    ],
+    [
+     10.942,
+     11.105,
+     "is"
+    ],
+    [
+     11.115,
+     11.529,
+     "greater"
+    ],
+    [
+     11.556,
+     11.782,
+     "than"
+    ],
+    [
+     11.796,
+     12.022,
+     "any"
+    ],
+    [
+     12.037,
+     12.451,
+     "picture!"
+    ]
+   ],
+   "dur": 12.817
+  },
+  "teach": {
+   "text": "Now you're the teacher. Which sentence goes on the board? God is always God. God is getting old. Or, God was born last year?",
+   "key": "qwen:pray|0.9|Now you're the teacher. Which sentence goes on the board? God is always God. God is getting old. Or, God was born last year?",
+   "words": [
+    [
+     0.294,
+     0.529,
+     "Now"
+    ],
+    [
+     0.544,
+     0.779,
+     "you're"
+    ],
+    [
+     0.794,
+     0.963,
+     "the"
+    ],
+    [
+     0.974,
+     1.339,
+     "teacher."
+    ],
+    [
+     2.092,
+     2.373,
+     "Which"
+    ],
+    [
+     2.391,
+     2.856,
+     "sentence"
+    ],
+    [
+     2.885,
+     3.166,
+     "goes"
+    ],
+    [
+     3.184,
+     3.343,
+     "on"
+    ],
+    [
+     3.353,
+     3.512,
+     "the"
+    ],
+    [
+     3.522,
+     3.803,
+     "board?"
+    ],
+    [
+     4.883,
+     5.188,
+     "God"
+    ],
+    [
+     5.207,
+     5.427,
+     "is"
+    ],
+    [
+     5.441,
+     5.998,
+     "always"
+    ],
+    [
+     6.034,
+     6.338,
+     "God."
+    ],
+    [
+     6.943,
+     7.164,
+     "God"
+    ],
+    [
+     7.178,
+     7.337,
+     "is"
+    ],
+    [
+     7.347,
+     7.691,
+     "getting"
+    ],
+    [
+     7.713,
+     7.995,
+     "old."
+    ],
+    [
+     8.965,
+     9.21,
+     "Or,"
+    ],
+    [
+     9.619,
+     9.898,
+     "God"
+    ],
+    [
+     9.916,
+     10.195,
+     "was"
+    ],
+    [
+     10.212,
+     10.569,
+     "born"
+    ],
+    [
+     10.592,
+     10.948,
+     "last"
+    ],
+    [
+     10.971,
+     11.25,
+     "year?"
+    ]
+   ],
+   "dur": 11.597
   }
  }
 }
