@@ -43,7 +43,7 @@ stage:
       cast:
         jesus-b: { body: man-beard, figure: jesus-idle, mark: pass-2, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         andrew-b: { body: man, figure: andrew-fisherman-idle, mark: meet-2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
-        peter-b: { body: man, figure: peter-fisherman-idle, mark: meet-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-b: { body: man, figure: peter-fisherman-idle, mark: tell, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
     feed:
       set: galilee-day
       cast:
@@ -145,7 +145,7 @@ sections:
       Then he brought his brother to Jesus. And Jesus gave him a new name. Peter! Later, Peter became the leader of the apostles. And it all began because Andrew told his brother.
     voices: { "Peter!": jesus }
     cues:
-      - { at: 0, show: jesus-b, andrew-b: point, peter-b: stand }
+      - { at: 0, show: jesus-b, andrew-b: point, peter-b: { walk: meet-1, pose: stand } }
       - { at: And Jesus gave, jesus-b: hold-out, peter-b: hands-back }
       - { at: And it all, andrew-b: hands-back, jesus-b: stand }
 

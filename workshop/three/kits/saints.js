@@ -4,13 +4,13 @@
 //                          stool: a `…-writing` figure), speaker, l1…l5 (friends listening). Shots: wide, desk, friends, ask.
 //   SETS["john-race"]      the garden tomb (easter-garden) with marks for the run: far-1, far-2, john-tomb, peter-behind,
 //                          peter-tomb. Shots: race, tomb, ask.
-//   SETS["andrew-jordan"]  the bank of the Jordan. Marks: baptist, andrew, friend, pass-1, pass-2 (Jesus walking by), meet-1…3.
+//   SETS["andrew-jordan"]  the bank of the Jordan. Marks: baptist, andrew, friend, pass-1, pass-2 (Jesus walking by), meet-1, meet-2, tell.
 //                          Shots: bank, meet, ask.
 //   SETS["patras"]         the shore at Patras in Greece: a white temple, Andrew's X-shaped cross. Marks: cross, preach, cross-side,
 //                          g1…g6. Shots: wide, cross, ask.
-//   SETS["thomas-road"]    the road to Judea (jericho-road). Marks: r1…r6. Shots: wide, ask.
-//   SETS["thomas-room"]    the locked room (apostles-room) with marks thomas, thomas-near, thomas-kneel. Shots: wide, meet, ask.
-//   SETS["india-shore"]    the coast of India: coconut palms, a boat, a little church. Marks: church, thomas, i1…i6, king, poor-1, poor-2.
+//   SETS["thomas-road"]    the road to Judea (jericho-road). Marks: r1…r6. Shots: wide, brave, ask.
+//   SETS["thomas-room"]    the locked room (apostles-room) with marks door, thomas, thomas-near, thomas-kneel. Shots: wide, meet, ask.
+//   SETS["india-shore"]    the coast of India: coconut palms, a boat, a little church. Marks: church, thomas, give, king, poor-1…3, i1…i3.
 //                          Shots: wide, story, church, ask.
 //   PROPS["andrew-cross"], ["greek-temple"], ["coconut-palm"], ["thomas-church"], ["john-scroll"]: as .vox on his checklist.
 (function (root) {
@@ -29,7 +29,10 @@
   /** A prop from its blocks. tap: { name, box: [w, h, d], at: [x, y, z] } is the part a child can tap. */
   const prop = (vox, size, tap) => {
     const P = (THREE, { spec } = {}) => {
-      const group = new THREE.Group(), out = { group }; group.add(shell(vox()).mesh(THREE, spec?.size ?? size));
+      const group = new THREE.Group(), out = { group }, own = new Vox();
+      for (const [x, y, z, c] of spec?.cells ?? []) own.set(x, y, z, c);        // his own drawing (Drawings checklist) wins, its middle where ours is
+      if (own.m.size) { const at = (k) => { const v = [...own.m.values()].map((c) => c[k]); return [Math.min(...v), Math.max(...v)]; }, [xa, xb] = at(0), [ya] = at(1), [za, zb] = at(2), mid = [Math.round((xa + xb) / 2), Math.round((za + zb) / 2)], cells = [...own.m.values()]; own.m.clear(); for (const [x, y, z, c] of cells) own.set(x - mid[0], y - ya, z - mid[1], c); }
+      group.add(shell(own.m.size ? own : vox()).mesh(THREE, spec?.size ?? size));
       if (tap) {
         const hit = new THREE.Mesh(new THREE.BoxGeometry(...tap.box), new THREE.MeshBasicMaterial({ visible: false })), spot = new THREE.Group();
         hit.position.set(...tap.at); spot.position.set(...tap.at); group.add(hit, spot); out.hits = { [tap.name]: hit }; out.spots = { [tap.name]: spot };
@@ -40,6 +43,9 @@
   };
   const put = (THREE, scene, vox, size, x, y, z, ry = 0) => { const m = shell(vox).mesh(THREE, size); m.position.set(x, y, z); m.rotation.y = ry; scene.add(m); return m; };
   const near = (scene, x, z, r, keep = () => false) => { for (const o of scene.children) if ((o.isMesh || o.type === "Group") && Math.hypot(o.position.x - x, o.position.z - z) < r && !keep(o)) o.visible = false; };
+
+  /** The set's furniture without a rock that was taken away at (x, z), so nobody walks round it. */
+  const without = (base, x, z) => { const keep = (base.solids || []).map((q) => Math.hypot(q[0] - x, q[1] - z) > 0.6); return { solids: (base.solids || []).filter((_, i) => keep[i]), solidNames: (base.solidNames || []).filter((_, i) => keep[i]) }; };
 
   // ───────── new things, built from many small blocks ─────────
   // Andrew's cross: two beams crossed like an X, with rope round the middle
@@ -124,12 +130,11 @@
     for (const y of [1.25, 1.75]) { box(1.3, 0.05, 0.3, "#6e4526", 1.65, y, -2.3); for (let i = 0; i < 5; i++) box(0.1, 0.1, 0.26, ["#efe2bc", "#e4d4a8", "#f4ead0"][i % 3], 1.15 + i * 0.16, y + 0.075, -2.3, { cast: false }); fine.put(THREE, scene, "jug", 2.12, y + 0.025, -2.3, { size: 0.014 }); }
     box(3.8, 0.014, 1.5, "#3f6a7a", 0.2, 0.008, 1.15, { cast: false }); box(3.5, 0.016, 1.24, "#c8a058", 0.2, 0.009, 1.15, { cast: false }); box(3.3, 0.018, 1.06, "#4a7a8a", 0.2, 0.01, 1.15, { cast: false });
     const face = new THREE.PointLight("#fff0d8", 0.55, 6, 1.2); face.position.set(0.3, 1.7, 2.0); scene.add(face);
-    const S = [X, SZ + 0.2];
     return { ...base,
       marks: { ...base.marks, scroll: { pos: [X - 0.05, DT + 0.004, Z + 0.04], face: 0 }, writer: { pos: [X, 0.5, SZ], face: 0 }, speaker: { pos: [1.75, 0, -0.75], face: -0.35 },
-        l1: at(-1.75, -0.1, ...S), l2: at(-2.6, 0.75, ...S), l3: at(-1.45, 1.15, ...S), l4: at(2.95, 0.15, 1.2, -0.7), l5: at(2.35, 1.2, 1.2, -0.7) },
+        l1: { pos: [-2.45, 0, -0.75], face: 0.95 }, l2: { pos: [-3.15, 0, 0.1], face: 1.05 }, l3: { pos: [-1.75, 0, 0.35], face: 0.75 }, l4: { pos: [3.05, 0, -0.45], face: -0.85 }, l5: { pos: [2.35, 0, 0.6], face: -0.75 } },
       solids: [[X, Z, 1.5, 0.62, 0.7], [-3.9, -1.85, 1.0, 0.5, 0.5]], solidNames: ["the desk", "the chest of scrolls"],
-      shots: { ...base.shots, wide: { pos: [0.2, 2.2, 5.6], look: [0.15, 0.85, -0.7] }, desk: { pos: [0.85, 1.75, 1.75], look: [0.25, 0.92, -0.75] }, friends: { pos: [0.5, 1.9, 4.6], look: [0.45, 0.7, -0.3] }, ask: { pos: [0.2, 2.3, 6.2], look: [0.15, 0.0, -0.7] } },
+      shots: { ...base.shots, wide: { pos: [0.1, 2.25, 6.2], look: [0.0, 0.85, -0.7] }, desk: { pos: [0.85, 1.75, 1.75], look: [0.25, 0.92, -0.75] }, friends: { pos: [0.5, 1.9, 4.6], look: [0.45, 0.7, -0.3] }, ask: { pos: [0.2, 2.3, 6.2], look: [0.15, 0.0, -0.7] } },
     };
   };
 
@@ -137,16 +142,22 @@
   SETS["john-race"] = function (THREE, scene, opts) {
     const base = SETS["easter-garden"](THREE, scene, opts);
     return { ...base,
-      marks: { ...base.marks, "far-1": { pos: [-3.6, 0, 1.0], face: 1.35 }, "far-2": { pos: [-4.7, 0, 1.75], face: 1.35 }, "john-tomb": at(2.05, -0.95, 3.0, -2.6), "peter-behind": at(-1.0, 1.2, 3.0, -2.2), "peter-tomb": { pos: [3.0, 0, -2.0], face: 2.9 } },
+      marks: { ...base.marks, "far-1": { pos: [-2.0, 0, 1.0], face: 0.9 }, "far-2": { pos: [-3.3, 0, 1.45], face: 0.95 }, "john-tomb": { pos: [1.3, 0, -0.85], face: 1.9 }, "john-joy": { pos: [1.2, 0, -0.6], face: 0.35 }, "peter-behind": { pos: [1.5, 0, 1.15], face: 2.2 }, "peter-tomb": { pos: [3.0, 0, -1.4], face: 2.9 } },
       shots: { ...base.shots, race: { pos: [-0.4, 1.9, 6.6], look: [-0.5, 0.8, -0.4] }, tomb: { pos: [2.55, 1.6, 4.3], look: [2.5, 0.85, -1.4] }, ask: { pos: [1.4, 1.9, 6.4], look: [1.4, 0.1, -1.0] } } };
   };
 
   // ───────── the bank of the Jordan ─────────
   SETS["andrew-jordan"] = function (THREE, scene, opts) {
-    const base = SETS.jordan(THREE, scene, opts), J = [1.9, 2.0];
+    const base = SETS.jordan(THREE, scene, opts), m4 = new THREE.Matrix4();
+    scene.fog = new THREE.Fog("#e6dcc4", 16, 46);
+    scene.traverse((o) => {                                               // the sand by the water is trodden flat where they stand and walk
+      if (!o.isInstancedMesh || Math.abs(o.position.y + 0.25) > 0.001) return;
+      for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); const e = m4.elements; if (e[13] > 0.25 && Math.abs(e[12]) < 5 && e[14] > 0.3) { e[13] -= 0.25; o.setMatrixAt(i, m4); } }
+      o.instanceMatrix.needsUpdate = true;
+    });
     return { ...base,
-      marks: { ...base.marks, baptist: at(-0.55, 1.95, 1.2, 2.3), andrew: at(-1.6, 2.3, 1.2, 2.1), friend: at(-2.6, 1.95, 1.2, 2.1), "pass-1": { pos: [4.4, 0, 1.85], face: -1.57 }, "pass-2": at(J[0], J[1], 0.2, 2.7),
-        "meet-1": at(0.55, 2.35, ...J), "meet-2": at(-0.35, 2.0, ...J) },
+      marks: { ...base.marks, baptist: { pos: [-0.35, 0, 1.75], face: 0.9 }, andrew: { pos: [-1.45, 0, 2.15], face: 1.0 }, friend: { pos: [-2.5, 0, 1.7], face: 0.95 }, "pass-1": { pos: [4.4, 0, 1.75], face: -1.4 }, "pass-2": { pos: [2.0, 0, 1.85], face: -0.95 },
+        "meet-2": { pos: [-0.45, 0, 1.85], face: 0.95 }, "meet-1": { pos: [0.72, 0, 2.2], face: 0.85 }, tell: { pos: [0.95, 0, 1.95], face: -0.9 } },
       shots: { ...base.shots, bank: { pos: [0.05, 1.9, 7.2], look: [0.05, 0.85, 1.0] }, meet: { pos: [0.75, 1.55, 5.7], look: [0.75, 0.75, 1.6] }, ask: { pos: [0.3, 2.0, 7.4], look: [0.3, 0.0, 1.0] } } };
   };
 
@@ -155,28 +166,27 @@
     const base = SETS["galilee-day"](THREE, scene, opts);
     near(scene, -6.4, -3.2, 1.3, (o) => o.position.y < 0.9 && o.geometry?.parameters?.width > 2); near(scene, -3.6, -2.95, 0.5);   // the olive tree and rocks, where the temple and the cross stand
     put(THREE, scene, templeVox(), 0.042, -6.3, 0.88, -3.2, 0.32);
-    const P = [-3.2, -1.5];
     return { ...base,
-      marks: { ...base.marks, cross: { pos: [-3.55, 0.66, -3.05], face: 0.3 }, preach: { pos: [P[0], 0.44, P[1]], face: 1.0 }, "cross-side": { pos: [-2.45, 0.44, -2.45], face: 0.35 },
-        g1: at(-0.1, -2.2, ...P), g2: at(0.15, -1.1, ...P), g3: at(-0.05, 0.05, ...P), g4: at(1.2, -1.75, ...P), g5: at(1.3, -0.55, ...P), g6: at(1.05, 0.65, ...P) },
-      shots: { ...base.shots, wide: { pos: [-1.0, 2.5, 5.2], look: [-1.9, 1.35, -2.6] }, cross: { pos: [-1.6, 1.9, 1.7], look: [-3.0, 1.35, -2.8] }, ask: { pos: [-1.0, 2.7, 5.9], look: [-1.9, 0.55, -2.6] } } };
+      ...without(base, -3.2, -2.7),
+      marks: { ...base.marks, cross: { pos: [-3.55, 0.66, -3.05], face: 0.3 }, preach: { pos: [-2.65, 0.415, -1.5], face: 0.9 }, "cross-side": { pos: [-2.45, 0.44, -2.45], face: 0.35 },
+        g1: { pos: [-1.15, 0.215, -2.45], face: -0.75 }, g2: { pos: [0.1, 0, -2.1], face: -0.8 }, g3: { pos: [-1.15, 0.21, -1.2], face: -0.9 }, g4: { pos: [1.15, 0, -1.75], face: -0.8 }, g5: { pos: [0.45, 0, -0.95], face: -0.95 }, g6: { pos: [1.35, 0, -0.65], face: -0.95 } },
+      shots: { ...base.shots, wide: { pos: [-0.35, 2.3, 4.6], look: [-1.2, 1.15, -2.2] }, cross: { pos: [-1.6, 1.9, 1.7], look: [-3.0, 1.35, -2.8] }, ask: { pos: [-1.0, 2.7, 5.9], look: [-1.9, 0.55, -2.6] } } };
   };
 
   // ───────── the road to Judea ─────────
   SETS["thomas-road"] = function (THREE, scene, opts) {
     const base = SETS["jericho-road"](THREE, scene, opts);
     near(scene, 1.7, 0.55, 0.3);                                         // nobody's bag lies here
-    const J = [1.3, -0.95];
     return { ...base,
-      marks: { r1: at(...J, -0.5, -0.4), r2: at(0.05, -0.55, ...J), r3: at(-0.95, -1.15, ...J), r4: at(-1.1, 0.0, ...J), r5: at(-2.05, -0.75, ...J), r6: at(-2.2, 0.35, ...J) },
+      marks: { r1: { pos: [1.35, 0, -0.95], face: -0.65 }, r2: { pos: [0.25, 0, -0.5], face: 0.5 }, r3: { pos: [-0.85, 0, -1.15], face: 0.75 }, r4: { pos: [-1.35, 0, -0.1], face: 0.8 }, r5: { pos: [-2.1, 0, -1.1], face: 0.8 }, r6: { pos: [-2.65, 0, -0.15], face: 0.8 } },
       shots: { ...base.shots, wide: { pos: [-0.2, 1.9, 4.9], look: [-0.3, 0.85, -0.9] }, brave: { pos: [0.4, 1.5, 3.1], look: [0.25, 0.75, -0.7] }, ask: { pos: [-0.2, 2.05, 5.4], look: [-0.3, 0.05, -0.9] } } };
   };
 
   // ───────── the locked room ─────────
   SETS["thomas-room"] = function (THREE, scene, opts) {
-    const base = SETS["apostles-room"](THREE, scene, opts), R = [0, -0.35];
+    const base = SETS["apostles-room"](THREE, scene, opts);
     return { ...base,
-      marks: { ...base.marks, door: { pos: [-3.7, 0, 1.6], face: 1.5 }, thomas: at(-1.35, 0.75, 0.6, -0.9), "thomas-near": at(-0.95, 0.2, ...R), "thomas-kneel": at(-0.85, 0.25, ...R) },
+      marks: { ...base.marks, door: { pos: [-3.7, 0, 1.6], face: 1.5 }, thomas: { pos: [-1.2, 0, 0.8], face: 0.4 }, "thomas-near": { pos: [-1.05, 0, 0.15], face: 1.05 }, "thomas-kneel": { pos: [-0.98, 0, 0.15], face: 1.1 } },
       shots: { ...base.shots, meet: { pos: [0.55, 1.55, 3.4], look: [-0.25, 0.8, -0.4] }, ask: { pos: [0.3, 2.4, 6.6], look: [0, 0.0, -0.8] } } };
   };
 
@@ -186,9 +196,10 @@
     near(scene, -6.4, -3.2, 1.3, (o) => o.position.y < 0.9 && o.geometry?.parameters?.width > 2); near(scene, 5.6, -2.6, 1.3); near(scene, 7.2, 1.2, 1.3); near(scene, -3.6, -2.95, 0.5);
     box(40, 0.02, 2.2, "#ecd9a8", 0, 0.008, -4.6, { cast: false });
     [[-1.75, -4.4, 1, 0.06, 0.4], [6.2, -3.4, 2, 0.06, 2.7], [7.6, -0.6, 3, 0.064, 2.2], [-8.4, 0.4, 4, 0.06, 0.3], [5.0, -5.0, 5, 0.052, 3.4]].forEach(([x, z, s, k, r]) => put(THREE, scene, palmVox(s), k, x, x < -5 ? 0.2 : 0, z, r));
-    const T = [0.35, -1.7];
     return { ...base,
-      marks: { ...base.marks, church: { pos: [-5.2, 0.86, -3.1], face: 0.42 }, land: { pos: [1.7, 0, -3.9], face: 0.1 }, thomas: { pos: [T[0], 0, T[1]], face: 0.55 }, king: at(1.75, -2.35, ...T), "poor-1": at(1.75, -1.0, ...T), "poor-2": at(1.0, -0.35, ...T), "poor-3": at(-0.45, -0.15, ...T), i1: at(2.75, -1.75, ...T), i2: at(2.6, -0.4, ...T), i3: at(-0.35, -2.75, ...T) },
-      shots: { ...base.shots, wide: { pos: [0.4, 2.5, 6.6], look: [-0.5, 1.75, -2.8] }, story: { pos: [0.9, 1.7, 3.0], look: [0.85, 0.75, -1.5] }, church: { pos: [-1.2, 2.2, 4.6], look: [-3.5, 2.1, -2.9] }, ask: { pos: [0.7, 2.1, 4.8], look: [0.7, 0.15, -1.7] } } };
+      ...without(base, -3.2, -2.7),
+      marks: { ...base.marks, church: { pos: [-5.2, 0.86, -3.1], face: 0.42 }, land: { pos: [1.7, 0, -3.9], face: 0.1 }, thomas: { pos: [0.05, 0, -1.75], face: 0.45 }, give: { pos: [0.05, 0, -1.75], face: -0.65 }, king: { pos: [1.25, 0, -1.95], face: -0.6 },
+        "poor-1": { pos: [-1.2, 0.21, -1.9], face: 0.75 }, "poor-2": { pos: [-1.2, 0.21, -0.85], face: 0.7 }, "poor-3": { pos: [-2.45, 0.41, -0.95], face: 0.8 }, i1: { pos: [2.2, 0, -1.85], face: -0.7 }, i2: { pos: [3.05, 0, -0.85], face: -0.8 }, i3: { pos: [0.75, 0, -3.0], face: -0.2 } },
+      shots: { ...base.shots, wide: { pos: [0.6, 2.3, 5.4], look: [-0.5, 1.65, -2.8] }, story: { pos: [0.45, 1.8, 3.6], look: [0.3, 0.8, -1.5] }, church: { pos: [-1.2, 2.2, 4.6], look: [-3.5, 2.1, -2.9] }, ask: { pos: [0.7, 2.1, 4.8], look: [0.7, 0.15, -1.7] } } };
   };
 })(typeof window !== "undefined" ? window : globalThis);

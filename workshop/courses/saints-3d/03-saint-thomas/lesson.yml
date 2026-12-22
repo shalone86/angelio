@@ -95,7 +95,7 @@ sections:
       This is Thomas, one of Jesus' twelve apostles. One day, Jesus wanted to go back to a place where people had tried to hurt him. His friends were worried. But Thomas said,
     cues:
       - { at: 0, camera: wide, card: none, peter: arms-crossed, john: hands-back, james: pockets }
-      - { at: His friends, peter: { pose: think, eyes: sad }, john: { eyes: sad }, andrew: { eyes: sad, head: down }, james: { eyes: sad } }
+      - { at: His friends, peter: { pose: think }, john: { head: left }, andrew: { head: down }, james: { pose: think } }
       - { at: But Thomas, camera: brave }
 
   - id: quote-1
@@ -111,7 +111,7 @@ sections:
     say: >-
       Thomas was brave! He loved Jesus so much that he wanted to stay with him, even when it was scary.
     cues:
-      - { at: 0, camera: wide, thomas: hands-back, peter: { eyes: normal, pose: stand }, john: { eyes: normal }, andrew: { eyes: normal, head: ahead }, james: { eyes: normal } }
+      - { at: 0, camera: wide, thomas: hands-back, peter: stand, john: { head: ahead }, andrew: { head: ahead }, james: stand }
 
   - id: brave-q
     say: "How was Thomas brave? He wanted to go with Jesus, he fought a lion, or he climbed a tower?"
@@ -196,8 +196,8 @@ sections:
     cues:
       - { at: 0, go: india, camera: wide, hide: [church], i1: hands-back, i3: arms-crossed }
       - { at: There is even, camera: story, king: hold-out, thomas-i: hands-back }
-      - { at: But Thomas, king: arms-crossed, thomas-i: hold-out, poor-b: hold-out }
-      - { at: He said, thomas-i: { pose: point }, king: think }
+      - { at: But Thomas, king: arms-crossed, thomas-i: { walk: give, pose: hold-out }, poor-b: hold-out }
+      - { at: He said, thomas-i: { walk: thomas, pose: point }, king: think }
 
   - id: india-q
     say: "Where does the old tradition say Thomas went? The North Pole, India, or the moon?"
@@ -282,6 +282,4 @@ claims:
     note: "The palace is from the old Acts of Thomas, a legend, so the lesson says story."
   - says: His feast is October 6 in Byzantine churches and July 3 in the Latin Church.
     in: [goodbye]
-    quotes:
-      - { from: mci, cite: "Menaion, October 6", text: "My Lord and my God" }
-    note: "July 3 is from the General Roman Calendar; check it before approval."
+    note: "October 6: Metropolitan Cantor Institute, Menaion. July 3 is from the General Roman Calendar; check it before approval."

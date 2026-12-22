@@ -31,6 +31,7 @@ thumb:
     - { figure: john-fisherman-idle, size: 1.0, pos: [-1.3, 0, -0.1], face: 0.35, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
 stage:
   set: galilee-day
+  touch: [[old-john, the desk]]   # he sits at it
   cast:
     jesus: { body: man-beard, figure: jesus-idle, mark: caller, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
     peter: { body: man, figure: peter-fisherman-idle, mark: fisher-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
@@ -126,7 +127,7 @@ sections:
     say: >-
       Sons of thunder! John became one of Jesus' closest friends. At the Last Supper, he sat right beside him. The next day, Jesus was on the cross. Many of his friends had run away. But John stayed, close to Jesus' mother, Mary. Jesus said to him,
     cues:
-      - { at: 0, go: supper, camera: wide, holds: { bread: jesus-s }, peter-s: { head: right }, andrew-s: { head: right } }
+      - { at: 0, go: supper, camera: wide, peter-s: { head: right }, andrew-s: { head: right } }
       - { at: he sat right, john-s: { head: left }, jesus-s: { head: right } }
       - { at: The next day, go: friday, camera: wide, john-x: { eyes: sad }, mary-x: { eyes: sad }, w1: { head: down, eyes: sad }, w2: { pose: think, eyes: sad } }
       - { at: But John, camera: foot }
@@ -165,8 +166,8 @@ sections:
       - { at: 0, go: race, camera: race, light: tomb.stone }
       - { at: So he, john-r: { walk: john-tomb }, peter-r: { walk: peter-behind } }
       - { at: He got, camera: tomb, john-r: { head: down } }
-      - { at: Then they, peter-r: { walk: peter-tomb }, john-r: { pose: think, head: ahead } }
-      - { at: Jesus is, john-r: { pose: hold-wide, head: up } }
+      - { at: Then they, peter-r: { walk: peter-tomb }, john-r: { walk: john-joy, head: ahead } }
+      - { at: Jesus is, john-r: { pose: hold-wide } }
 
   - id: race-q
     say: "Who ran faster to the tomb? Peter, a soldier, or John?"

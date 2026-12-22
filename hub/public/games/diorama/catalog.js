@@ -841,6 +841,12 @@ export const PIECES = [
     blurb: "Jesus is risen! Alleluia!", sound: "chime",
   },
   {
+    id: "saint-john-old", name: "Old Saint John", category: "people", rarity: "special",
+    vox: ["saint-john-old-idle"],
+    look: { hair: "#b8b4ac", skin: "#d8a878", eyes: "#2a1a10" },
+    blurb: "Saint John the Apostle, very old. Love one another!", sound: "chime",
+  },
+  {
     id: "jesus-crucified", name: "Jesus on the Cross", category: "people", rarity: "special",
     vox: ["jesus-crucified"],
     look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" },
