@@ -1084,7 +1084,7 @@ const SENTENCE_PASS = 0.9;
 
 function viewSentences() {
   const asked = query.get("s");
-  ss ??= { section: store.settings().sentenceSection, card: "all", history: [] };
+  ss ??= { section: store.settings().sentenceSection, card: "all", history: [], count: 0 };
   if (asked && SENTENCE_SECTIONS.some((x) => x.id === asked)) ss.section = asked;
   if (!SENTENCE_SECTIONS.some((x) => x.id === ss.section)) ss.section = "consonants";
   const pool = sectionSentences(ss.section);
@@ -1131,7 +1131,8 @@ function sentencePool() {
 function updateSentenceCount() {
   const pool = sentencePool();
   const el = document.getElementById("sen-count");
-  if (el) el.textContent = `${pool.filter((x) => store.sentenceWon(x.text)).length} of ${pool.length} said well`;
+  const won = pool.filter((x) => store.sentenceWon(x.text)).length;
+  if (el) el.textContent = `Card ${ss.item.n}${won ? ` · ${won} of ${pool.length} said well` : ""}`;
 }
 
 /** New sentences first (shuffled), then the ones already said well, so practice keeps moving. */
@@ -1139,7 +1140,8 @@ function nextSentence() {
   const pool = sentencePool();
   if (!pool.length) return (document.getElementById("sen").innerHTML = `<p class="muted">No sentences here yet.</p>`);
   if (!ss.queue?.length) ss.queue = [...shuffle(pool.filter((x) => !store.sentenceWon(x.text))), ...shuffle(pool.filter((x) => store.sentenceWon(x.text)))];
-  const item = ss.queue.shift();
+  ss.count = (ss.history.at(-1)?.n ?? ss.count) + 1; // card number, recorded or not; ◀ then Next doesn't count twice
+  const item = { ...ss.queue.shift(), n: ss.count };
   ss.history.push(item);
   if (ss.history.length > 50) ss.history.shift();
   showSentence(item);
