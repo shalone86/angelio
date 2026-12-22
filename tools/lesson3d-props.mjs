@@ -71,6 +71,9 @@ export const LESSON3D_PROPS = {
   "heaven-city": { slug: "lesson-heaven-city", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
   "straw-hat": { slug: "lesson-straw-hat", file: "ways-to-pray.js", needs: ["how-we-live.js"] },
   "prayer-candles": { slug: "lesson-prayer-candles", file: "ways-to-pray.js", needs: ["how-we-live.js"] },
+  "three-candles": { slug: "lesson-three-candles", file: "glory-be.js", needs: ["how-we-live.js"] },
+  "three-rings-window": { slug: "lesson-three-rings-window", file: "glory-be.js", needs: ["how-we-live.js"] },
+  "glory-bethlehem": { slug: "lesson-glory-bethlehem", file: "glory-be.js", needs: ["how-we-live.js"] },
 };
 
 const ctx = { console };
