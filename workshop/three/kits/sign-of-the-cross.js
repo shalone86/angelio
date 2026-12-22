@@ -116,7 +116,7 @@
   };
   SETS["cross-green"] = function (THREE, scene, opts = {}) {
     const base = SETS["church-green"](THREE, scene, opts), V = 0.15, parts = {}, dots = [], Z = 1.7, at = (x, z, face) => ({ pos: [x, 0, z], face });
-    const WHO = { east: -1.95, roman: 1.95 };
+    const WHO = { east: -2.4, roman: 2.4 };      // everyone on the grass: the raised path is 0.87 wide on each side (his note, Dec 22)
     for (const [who, x] of Object.entries(WHO)) for (let n = 1; n <= 4; n++) {
       // 1 over the forehead, 2 under the hand on the chest, 3 and 4 outside the shoulders: the Eastern way goes to her own
       // right shoulder first (on our left as she faces us), the Roman way to his own left first
@@ -127,8 +127,8 @@
     }
     return {
       ...base, parts: { ...base.parts, ...parts },
-      marks: { ...base.marks, sister: at(WHO.east, Z, 0), girl: at(-0.72, Z + 0.1, 0), dad: at(WHO.roman, Z, 0), boy: at(0.72, Z + 0.1, 0) },
-      shots: { ...base.shots, both: { pos: [0, 1.7, 6.7], look: [0, 1.0, 1.0] }, east: { pos: [-1.5, 1.15, 4.75], look: [-1.5, 0.66, 1.7] }, roman: { pos: [1.5, 1.15, 4.75], look: [1.5, 0.66, 1.7] } },
+      marks: { ...base.marks, sister: at(WHO.east, Z, 0), girl: at(-1.18, Z + 0.1, 0), dad: at(WHO.roman, Z, 0), boy: at(1.18, Z + 0.1, 0) },
+      shots: { ...base.shots, both: { pos: [0, 1.75, 7.5], look: [0, 1.0, 1.0] }, east: { pos: [-1.95, 1.15, 4.75], look: [-1.95, 0.66, 1.7] }, roman: { pos: [1.95, 1.15, 4.75], look: [1.95, 0.66, 1.7] } },
       tick(t, idle, since) { base.tick?.(t, idle, since);
         for (const { g, k } of dots) { g.visible = k > 0; if (!g.visible) continue; g.scale.setScalar(Math.max(0.01, smooth(k) + Math.sin(k * Math.PI) * 0.25)); g.userData.glow.material.uniforms.amt.value = k * (0.55 + Math.sin(idle * 3) * 0.12); } },
     };
@@ -167,11 +167,11 @@
     const base = SETS["latin-church"](THREE, scene, opts);
     // the last pews make room, so the people coming in are seen whole
     const last = scene.children.filter((o) => Math.abs(Math.abs(o.position.x) - 1.35) < 0.75 && Math.abs(o.position.z - 2.45) < 0.3 && o.position.y < 1); last.forEach((o) => scene.remove(o)); base.hidPews = last.length;
-    for (const s of [-1, 1]) { const f = PROPS["holy-water-font"](THREE, {}).group; f.position.set(s * 1.62, 0, 3.45); scene.add(f); }
+    for (const s of [-1, 1]) { const f = PROPS["holy-water-font"](THREE, {}).group; f.position.set(s * 1.88, 0, 3.2); scene.add(f); }
     const l = new THREE.PointLight("#fff0d8", 0.55, 5, 1.2); l.position.set(0, 2.3, 1.9); scene.add(l);
     return { ...base,
-      marks: { ...base.marks, "in-l": { pos: [-0.98, 0, 3.72], face: Math.PI + 0.1 }, "in-r": { pos: [0.98, 0, 3.72], face: Math.PI - 0.1 }, "in-kid": { pos: [0, 0, 3.6], face: Math.PI } },
-      solids: [...base.solids.filter((_, i) => !(/pew/.test(base.solidNames[i]) && base.solids[i][1] > 2.3)), [-1.62, 3.45, 0.36, 0.36, 0.66], [1.62, 3.45, 0.36, 0.36, 0.66]], solidNames: [...base.solidNames.filter((n, i) => !(/pew/.test(n) && base.solids[i][1] > 2.3)), "a holy water font", "a holy water font"],
-      shots: { ...base.shots, water: { pos: [0.1, 2.75, -1.0], look: [0, 1.05, 3.9] } } };
+      marks: { ...base.marks, "in-l": { pos: [-0.98, 0, 3.72], face: Math.PI + 0.1 }, "in-r": { pos: [0.98, 0, 3.72], face: Math.PI - 0.1 }, "in-kid": { pos: [0, 0, 3.4], face: Math.PI } },
+      solids: [...base.solids.filter((_, i) => !(/pew/.test(base.solidNames[i]) && base.solids[i][1] > 2.3)), [-1.88, 3.2, 0.5, 0.5, 0.66], [1.88, 3.2, 0.5, 0.5, 0.66]], solidNames: [...base.solidNames.filter((n, i) => !(/pew/.test(n) && base.solids[i][1] > 2.3)), "a holy water font", "a holy water font"],
+      shots: { ...base.shots, water: { pos: [0.1, 2.75, -1.0], look: [0, 0.95, 3.9] } } };
   };
 })(typeof window !== "undefined" ? window : globalThis);

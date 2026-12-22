@@ -1930,7 +1930,9 @@ def king_david_idle():
     h, k, p, f = with_hat(lambda: clergy(["#5a2a7a", "#5a2a7a", "#6b3a8a", "#6b3a8a"], GOLD, beard=True), "crown-red")
     hx, hy, hz = one_hand(f[0], 1)
     x = hx + 2  # the harp stands at his side, held by the hand: the pillar in front, the sound box behind, strings between
-    grip = [(hx + 1, hy, hz, SKIN)]  # the hand reaches out to it, so his head turns without touching the harp (his note, Dec 21)
+    # his arm keeps its 3 voxels: two of sleeve, then one hand, a voxel higher and out at the harp (his notes, Dec 21 and 22)
+    f = [[v for v in fr if v[:3] not in ((hx, hy, hz), (hx, hy, hz + 1))] for fr in f]
+    grip = [(hx, hy, hz + 1, "#6b3a8a"), (hx + 1, hy, hz + 1, SKIN)]
     wood, string = "#8a5a2e", "#f2efe4"
     harp = [(x, hy - 1, z, wood) for z in range(hz, hz + 5)] + [(x, y, hz + 4, GOLD) for y in (hy, hy + 1)]
     harp += [(x, hy + 2, z, wood) for z in range(hz, hz + 4)] + [(x, hy, hz, wood), (x, hy + 1, hz, wood)]

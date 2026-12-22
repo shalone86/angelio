@@ -175,3 +175,10 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Someone walking on a hill goes up and down with it: a set with raised ground gives `ground: (x, z) => height`, or his legs sink in (the lost son, Dec 22).
 - An animal in a room is never still: a cat lies down, swishes its tail, looks about and stretches (`restingCat` in kits/doing-good.js) (Dec 22).
 - A thing the teacher talks about stands in front of him, clear of the captions, and low enough that his face shows even when it grows (the sunflower: `short: true`) (Dec 22).
+- An arm never grows or shrinks to reach what it holds: his arm keeps its sleeve and one hand voxel, and the thing comes to the hand (King David's harp, his note, Dec 22).
+- A lying figure's face lies too: the top of the head at the pillow, the chin toward the body (the swaddled baby, Dec 22).
+- A drawn hand has a short thumb. To join three fingers, the first two curl down to it; the thumb never stretches up (Dec 22).
+- Small painted faces (icons): the eyes sit close together, one eye's width apart (`theotokos-icon`, Dec 22).
+- The dishes of `food: kitchen` fit the table they are on (`short` in `kitchenSupper`). Look at every edge of a table: nothing hangs in the air (Dec 22).
+- Nobody stands half on a raised path or step: their feet sink in. All on it or all off it (`cross-green`, Dec 22).
+- Leave room for hair, not only for the body: long hair reaches 0.6 to each side of a grown-up's mark (the holy water fonts, Dec 22).
