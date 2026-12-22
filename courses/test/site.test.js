@@ -129,4 +129,5 @@ test("the Worker's name is not his other site's", () => {
   const w = fs.readFileSync(path.join(HERE, "..", "wrangler.jsonc"), "utf8");
   assert.match(w, /"name": "courses-site"/); assert.doesNotMatch(w, /"name": "catholic-courses"/);
   assert.doesNotMatch(w, /"routes?"|custom_domain/, "no address yet: a deploy reaches only the test address until he says to switch");
+  assert.match(w, /"html_handling": "none"/, "the player page stays at /lesson3d.html, under its content policy");
 });
