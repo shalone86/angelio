@@ -23,13 +23,12 @@ thumb:
   lead: "What Is"
   title: "The Church?"
   cam: [0.0, 0.1, 1.0]
-  zoom: 1.4
+  zoom: 1.35
   hero:
-    - { figure: pope-idle, size: 1.3, pos: [0, 0, 0.2], look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e8c0a0" } }
-    - { figure: priest-idle, size: 1.12, pos: [1.15, 0, 0], face: -0.25, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#8a5a3a" } }
-    - { figure: east-priest-idle, size: 1.12, pos: [-1.15, 0, 0], face: 0.25, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
-    - { figure: child-girl-idle, size: 1.0, pos: [-2.2, 0, 0.15], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" } }
-    - { figure: child-idle, size: 1.0, pos: [2.2, 0, 0.15], face: -0.35, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+    - { kit: two-churches, scale: 0.42, gap: 4.7, pos: [0, 0, -1.4] }
+    - { figure: pope-idle, size: 1.25, pos: [0, 0, 0.4], look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e8c0a0" } }
+    - { figure: child-girl-idle, size: 0.95, pos: [-0.98, 0, 0.6], face: 0.2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" } }
+    - { figure: child-idle, size: 0.95, pos: [0.98, 0, 0.6], face: -0.2, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
 stage:
   set: classroom
   touch: [[m1, "a pew"], [m2, "a pew"], [m3, "a pew"], [m4, "a pew"], [m5, "a pew"], [m6, "a pew"], [m7, "a pew"], [m8, "a pew"], [priest-l, "the altar"], [priest-l, "the tabernacle"], [priest-l, "the sanctuary lamp"]]   # standing at their places in the pews
@@ -68,7 +67,7 @@ stage:
     keys-hill:
       set: keys-hill
       cast:
-        jesus-k: { body: man-beard, figure: jesus-idle, mark: jesus, look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" } }
+        jesus-k: { body: man-beard, figure: jesus-idle, mark: jesus, halo: add, look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" } }
         peter-k: { body: man, figure: peter-fisherman-idle, mark: peter, look: { hair: "#5a3a1e", skin: "#c89060", eyes: "#2a1a10" } }
         andrew-k: { body: man, figure: andrew-fisherman-idle, mark: p2, pose: hands-back, look: { hair: "#5a3a1e", skin: "#c68c5a", eyes: "#2a1a10" } }
         james-k: { body: man-beard, figure: james-fisherman-idle, mark: p5, look: { hair: "#1a1210", skin: "#b07a4a", eyes: "#2a1a10" } }
@@ -152,9 +151,9 @@ stage:
       cast:
         jesus-g: { body: man-beard, figure: jesus-risen-orans, mark: center, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" } }
         mary-g: { body: woman, figure: mary-idle, mark: saint-l2, pose: pray, halo: add, poses: { kneel: mary-pray }, look: { hair: "#3a2414", skin: "#d8a878", eyes: "#2a1a10" } }
-        nicholas-g: { body: man-beard, figure: saint-nicholas-idle, mark: saint-l4, halo: add, look: { hair: "#d8d8d8", skin: "#c89060", eyes: "#2a1a10" } }
+        nicholas-g: { body: man-beard, figure: saint-nicholas-idle, mark: saint-l4, pose: pray-standing, halo: add, look: { hair: "#d8d8d8", skin: "#c89060", eyes: "#2a1a10" } }
         bakhita-g: { body: woman, figure: saint-bakhita-idle, mark: saint-l3, pose: pray-standing, halo: add, look: { hair: "#141014", skin: "#6f4329", eyes: "#2a1a10" } }
-        francis-g: { body: man-beard, figure: saint-francis-idle, mark: saint-r2, halo: add, look: { hair: "#4a3020", skin: "#e2b085", eyes: "#2a1a10" } }
+        carlo-g: { body: man, figure: saint-carlo-idle, mark: saint-r2, pose: pray-standing, halo: add, look: { hair: "#2a1c14", skin: "#e2b085", eyes: "#2a1a10" } }
         olga-g: { body: woman, figure: saint-olga-idle, mark: saint-r3, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", skin: "#f0c69a", eyes: "#2a1a10" } }
         kateri-g: { body: woman, figure: saint-kateri-idle, mark: saint-r4, pose: pray-standing, halo: add, look: { hair: "#1a171c", skin: "#c08050", eyes: "#2a1a10" } }
         ang-l: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", skin: "#f0c69a", eyes: "#2a1a10" } }
@@ -173,7 +172,7 @@ sections:
     cues:
       - { at: 0, camera: host, card: none, dad: wave, kid: hands-back }
       - { at: Is it only, go: green, camera: wide, dad: stand }
-      - { at: The Church is, show: [g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, g15, pr-w, pr-e] }
+      - { at: Church is much, camera: people, show: [g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, g15, pr-w, pr-e] }
 
   - id: quote-1
     say: The Church is the People that God gathers in the whole world.
@@ -184,7 +183,7 @@ sections:
 
   - id: explain-1
     say: >-
-      People! The Church is God's family. You became part of it when you were baptized. Children and grandparents, priests and sisters, from every country, follow Jesus together. We are the Church!
+      People! The Church is God's family. We become part of it when we are baptized. Children and grandparents, priests and sisters, from every country, follow Jesus together. We are the Church!
     cues:
       - { at: 0, camera: people }
       - { at: Children and, g7: hands-back, g12: stand, g10: { head: left } }
@@ -298,6 +297,7 @@ sections:
     say: >-
       A mission is a big job, and you can help! We are the Church at home, when we pray, and at school, when we are kind. When we share our food, help someone, or tell a friend about Jesus, we are the Church! The saints in heaven are in this family, too, and they pray for us.
     cues:
+      - { at: 0, camera: table }
       - { at: We are the Church at home, go: family, camera: wide, dad-m: { head: down }, boy-m: { head: down }, sis-m: { head: down } }
       - { at: and at school, go: home, camera: wide, show: [s1, s2], dad: hands-back, kid: { pose: wave, head: ahead }, s1: wave, s2: hands-back }
       - { at: When we share, go: share, camera: table, old: hold-out, holds: { loaf: old } }

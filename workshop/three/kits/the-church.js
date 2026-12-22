@@ -12,6 +12,7 @@
 //   SETS["rome-square"]      Saint Peter's Square in Rome by day: the basilica with its dome, the curved columns, the obelisk,
 //                            two fountains. Marks: pope, w1..w3, e1..e3 (bishops beside him), Shots: wide, pope.
 //   SETS["one-faith-latin"], SETS["one-faith-east"]  Mass (mass-today) and the Divine Liturgy (byzantine-church), the servers in view.
+//   PROPS["two-churches"]    both churches side by side, for the thumbnail.
 //   PROPS["latin-parish"], PROPS["peters-keys"], PROPS["rome-basilica"]: each with a .vox for his Drawings checklist.
 (function (root) {
   "use strict";
@@ -94,6 +95,13 @@
   const own = (spec) => { const v = new Vox(); spec.cells.forEach(([x, y, z, c]) => v.set(x, y, z, c)); return v; };
   PROPS["latin-parish"] = function (THREE, { spec } = {}) { const group = new THREE.Group(); group.add(centered(THREE, spec?.cells?.length ? own(spec) : parishVox(), spec?.size ?? 0.15, 18, 11)); return { group }; };
   PROPS["latin-parish"].vox = parishVox;
+  // For the thumbnail: his Byzantine church and the parish church side by side. A thumbnail hero has no voxel model of its
+  // own, so his church is the one this lesson already carries (its open-church prop).
+  PROPS["two-churches"] = function (THREE, ctx = {}) {
+    const group = new THREE.Group(), L = JSON.parse(root.document?.getElementById("lesson-data")?.textContent || "{}");
+    const his = Object.values(L.stage?.away || {}).flatMap((a) => Object.values(a.props || {})).find((p) => p.kit === "open-church" && p.vox), gap = ctx.spec?.gap ?? 3.4;
+    const e = PROPS["open-church"](THREE, { ...ctx, spec: his || {} }).group, l = PROPS["latin-parish"](THREE, {}).group; e.position.x = -gap; l.position.x = gap; group.add(e, l); return { group };
+  };
 
   // ───────── the keys: one gold, one silver, on a ring, crossed ─────────
   const keysVox = () => {
@@ -128,26 +136,25 @@
 
   // ───────── the green with the two churches ─────────
   SETS["church-green"] = function (THREE, scene, opts = {}) {
-    scene.background = new THREE.Color("#9fd0f4"); scene.fog = new THREE.Fog("#c4e2f6", 18, 44);
-    const beasts = critters ? critters(THREE, scene, [{ is: "bird-c", from: [7, 5.6, -8], to: [-7, 6.1, -7.4], first: 6, every: 23 }]) : () => {};
-    const box = boxer(THREE, scene), G = ["#6aa04c", "#629646", "#74aa56"], X = 3.55, CZ = -5.2, FRONT = CZ + 1.75;
+    scene.background = new THREE.Color("#9fd0f4"); scene.fog = new THREE.Fog("#c4e2f6", 26, 60);
+    const beasts = critters ? critters(THREE, scene, [{ is: "bird-c", from: [9, 6.6, -12], to: [-9, 7.1, -11.6], first: 6, every: 23 }]) : () => {};
+    const box = boxer(THREE, scene), G = ["#6aa04c", "#629646", "#74aa56"], X = 3.55, CZ = -9, FRONT = CZ + 1.75;
     box(60, 0.1, 40, G[0], 0, -0.05, -8, { cast: false });
-    for (let i = 0; i < 90; i++) box(0.5 + hash(i, 1) * 0.9, 0.012, 0.4 + hash(i, 2) * 0.7, G[1 + (i & 1)], (hash(i, 3) - 0.5) * 22, 0.002 + i * 0.0003, -7 + hash(i, 4) * 13, { cast: false });
+    for (let i = 0; i < 120; i++) box(0.5 + hash(i, 1) * 0.9, 0.012, 0.4 + hash(i, 2) * 0.7, G[1 + (i & 1)], (hash(i, 3) - 0.5) * 22, 0.002 + i * 0.0003, -10.6 + hash(i, 4) * 17, { cast: false });
     // a path from each door; they meet in the middle and go on as one
     const S = ["#c2b498", "#b4a688", "#ccbfa4"]; let n = 0;
     const slab = (x, z, ry) => box(0.42, 0.03, 0.4, S[Math.floor(hash(n, 20) * 3)], x, 0.032 + (n++ % 90) * 0.00025, z, { cast: false, ry });
-    for (const s of [-1, 1]) for (let k = 0; k <= 16; k++) { const u = k / 16, x = s * (X - 0.45) * (1 - u) ** 1.25, z = FRONT + 0.1 + u * 5.0; for (let i = 0; i < 3; i++) slab(x + (i - 1) * 0.43 + (hash(k, i) - 0.5) * 0.05, z, 0); }
-    for (let k = 0; k < 9; k++) for (let i = 0; i < 4; i++) slab((i - 1.5) * 0.44, FRONT + 5.5 + k * 0.42, 0);
+    for (const s of [-1, 1]) for (let k = 0; k <= 24; k++) { const u = k / 24, x = s * (X - 0.45) * (1 - u) ** 1.25, z = FRONT + 0.1 + u * 7.7; for (let i = 0; i < 3; i++) slab(x + (i - 1) * 0.43 + (hash(k, i) - 0.5) * 0.05, z, 0); }
+    for (let k = 0; k < 9; k++) for (let i = 0; i < 4; i++) slab((i - 1.5) * 0.44, FRONT + 8.1 + k * 0.42, 0);
     // trees, round bushes and flower beds, always the same number on both sides
     const tree = (x, z, s) => { box(0.26 * s, 1.4 * s, 0.26 * s, "#5a4030", x, 0.7 * s, z); [[0, 1.7, 0, 1.4], [-0.5, 1.5, 0.2, 0.9], [0.5, 1.6, -0.1, 1.0], [0.1, 2.3, 0.04, 0.9]].forEach(([dx, y, dz, k], i) => box(k * s, k * 0.7 * s, k * s, y > 2 ? "#6cae54" : i ? "#62a24c" : "#5c9c48", x + dx * s, y * s, z + dz * s)); };
-    tree(-8.0, -5.6, 1.35); tree(8.0, -5.6, 1.3); tree(-7.2, -8.6, 1.2); tree(7.4, -8.8, 1.3); tree(0.1, -8.4, 1.5); tree(-10.6, -3.6, 1.2); tree(10.6, -3.8, 1.2);
+    tree(-8.2, -9.2, 1.35); tree(8.2, -9.2, 1.3); tree(-7.2, -12.4, 1.2); tree(7.4, -12.6, 1.3); tree(0.1, -12.2, 1.5); tree(-10.8, -6.6, 1.2); tree(10.8, -6.8, 1.2);
     for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const x = s * (1.0 + i * 0.62), z = FRONT + 0.22; if (Math.abs(x - s * (X - 0.4)) < 0.95) continue; box(0.07, 0.15, 0.07, "#4f8a45", x, 0.075, z, { cast: false }); box(0.14, 0.1, 0.14, ["#ffffff", "#f2a0b4", "#ffe07a", "#e8604e"][i % 4], x, 0.19, z, { cast: false }); }
     // hills far off
     const far = new Vox(); for (let x = -70; x <= 70; x++) { const h = Math.round(5 + Math.sin(x * 0.09) * 2.4 + Math.sin(x * 0.23 + 1) * 1.4); for (let y = 0; y <= h; y++) far.set(x, y, 0, y > h - 2 ? "#a4c890" : "#98bc86"); }
     const fm = far.mesh(THREE, 0.42, { shadow: false }); fm.position.set(0, -0.6, -22); scene.add(fm);
     const drift = clouds(THREE, scene, [[-9, 8.4, 1.1], [0.4, 9.4, 1.0], [9.5, 8.0, 1.0], [-15, 7, 0.9], [16, 7.2, 0.9]]);
-    sunlight(THREE, scene);
-    // a wide, low stone step where the back row stands, so every face is seen
+    sunlight(THREE, scene, { span: 12 });    // a wide, low stone step where the back row stands, so every face is seen
     const UP = opts.table ? 0 : 0.3; if (UP) { box(10.2, UP - 0.06, 1.0, "#b8b2a6", 0, (UP - 0.06) / 2, -2.42); box(10.3, 0.06, 1.1, "#cfc9bc", 0, UP - 0.03, -2.42); for (let i = 0; i < 11; i++) box(0.02, UP - 0.07, 0.02, "#98928a", -4.9 + i * 0.98, (UP - 0.07) / 2, -1.915, { cast: false }); }
     const held = {}, marks = {
       latin: { pos: [X, 0, CZ], face: 0 }, east: { pos: [-X, 0, CZ], face: 0 },
@@ -157,12 +164,12 @@
       ...Object.fromEntries([-3.0, -1.82, 1.82, 3.0].map((x, i) => [`c${i + 1}`, { pos: [x, 0, 0.12 + (i % 2) * 0.12], face: -x * 0.1 }])),
     }, solids = [[-X, CZ, 5.4, 3.3, 6], [X, CZ, 5.4, 3.3, 6]], solidNames = ["the Byzantine church", "the Latin church"];
     const shots = {
-      wide: { pos: [0.3, 2.6, 9.3], look: [0, 2.22, -3.0] },
-      sky: { pos: [0.3, 2.7, 12.8], look: [0, 4.4, -3.0] },
+      wide: { pos: [0.3, 2.5, 8.6], look: [0, 1.72, -3.0] },
+      sky: { pos: [0.3, 1.9, 14.8], look: [0, 5.3, -3.0] },
       people: { pos: [0.1, 2.25, 6.0], look: [0, 0.85, -1.6] },
     };
     if (opts.table) {
-      const fine = root.LessonCore.fine, TX = 0, TZ = -1.35, W = 3.9, D = 0.86, TOP = 0.46;
+      const fine = root.LessonCore.fine, TX = 0, NEAR = 2.2, TZ = NEAR - 1.35, W = 3.9, D = 0.86, TOP = 0.46;
       box(W, 0.06, D, "#8a5a34", TX, TOP - 0.06, TZ); box(W - 0.02, 0.02, D + 0.1, "#fbf7ec", TX, TOP - 0.01, TZ);                         // the top, and a white cloth over it
       for (const s of [-1, 1]) box(W - 0.02, 0.2, 0.02, "#f3edde", TX, TOP - 0.11, TZ + s * (D / 2 + 0.05), { cast: false });
       for (let i = 0; i < 13; i++) box(0.12, 0.05, 0.022, i & 1 ? "#d8584a" : "#4a7ac0", TX - W / 2 + 0.18 + i * 0.295, TOP - 0.17, TZ + D / 2 + 0.053, { cast: false });
@@ -175,12 +182,12 @@
       held.loaf.userData.arc = [0.1, 0.34];
       Object.assign(marks, {
         ...Object.fromEntries([-1.55, -0.5, 0.55, 1.6].map((x, i) => [`s${i + 1}`, { pos: [x, 0, TZ - 0.98], face: -x * 0.1 }])),
-        give: { pos: [-1.95, 0, 0.3], face: 1.05 }, old: { pos: [-0.7, 0, 0.42], face: -0.95 },
-        "tell-1": { pos: [0.98, 0, 0.42], face: 0.55 }, "tell-2": { pos: [2.36, 0, 0.42], face: -0.75 }, "tell-3": { pos: [1.68, 0, -0.18], face: 0 },
-        "help-1": { pos: [-3.98, 0, -1.0], face: 0.7 }, "help-2": { pos: [-3.02, 0, -1.3], face: 0.3 }, "help-3": { pos: [2.72, 0, -1.2], face: -0.3 }, "help-4": { pos: [3.55, 0, -0.9], face: -0.65 },
+        give: { pos: [-1.95, 0, 2.50], face: 1.05 }, old: { pos: [-0.7, 0, 2.62], face: -0.95 },
+        "tell-1": { pos: [0.98, 0, 2.62], face: 0.55 }, "tell-2": { pos: [2.36, 0, 2.62], face: -0.75 }, "tell-3": { pos: [1.68, 0, 2.02], face: 0 },
+        "help-1": { pos: [-3.82, 0, 1.20], face: 0.7 }, "help-2": { pos: [-3.02, 0, 0.90], face: 0.3 }, "help-3": { pos: [2.72, 0, 1.00], face: -0.3 }, "help-4": { pos: [3.55, 0, 1.30], face: -0.65 },
       });
       solids.push([TX, TZ, W, D, TOP]); solidNames.push("the food table");
-      shots.table = { pos: [0.05, 2.2, 6.0], look: [-0.1, 0.85, -1.2] }; shots.share = { pos: [0.2, 2.7, 12.4], look: [0, 4.3, -2.6] };
+      shots.table = { pos: [0.05, 2.2, 8.2], look: [-0.1, 0.85, 1.0] }; shots.share = { pos: [0.3, 1.6, 14.8], look: [0, 5.1, -3.0] };
     }
     return { marks, held, solids, solidNames, shots, tick(t, idle) { beasts(idle); drift(idle); restAll(held); } };
   };
@@ -209,21 +216,25 @@
     const mt = new Vox(); for (let x = -46; x <= 46; x++) for (let z = -5; z <= 5; z++) { const h = Math.round(31 - Math.abs(x) * 0.66 - Math.abs(z) * 1.5 + Math.sin(x * 0.5 + z) * 1.8 + Math.sin(x * 0.17) * 2); for (let y = Math.max(0, h - 5); y <= h; y++) mt.set(x, y, z, y > 19 + Math.sin(x * 0.7) * 2.5 ? (hash(x, y, z) < 0.5 ? "#ffffff" : "#eef4fc") : hash(x, y, z) < 0.5 ? "#8fa4b8" : "#859ab0"); }
     const mm = mt.mesh(THREE, 0.48, { shadow: false }); mm.position.set(-5, -1.5, -34); scene.add(mm);
     const tree = (x, z, s) => { const y0 = Math.max(0, lift(Math.round(x / G), Math.round(z / G))) * G; box(0.2 * s, 1.2 * s, 0.2 * s, "#6a4a30", x, y0 + 0.6 * s, z); for (let k = 0; k < 5; k++) box((0.9 - k * 0.03) * s, (0.5 - k * 0.02) * s, (0.9 - k * 0.04) * s, k % 2 ? "#5c8a48" : "#527e40", x + Math.sin(k * 2.1) * 0.36 * s, y0 + (1.35 + (k % 3) * 0.24 + k * 0.011) * s, z + Math.cos(k * 2.1) * 0.36 * s); };
-    tree(-5.2, -3.7, 1.2); tree(-6.4, -1.2, 1.1); tree(6.6, -3.4, 1.2); tree(-3.9, -5.0, 0.9);
+    tree(-6.2, -4.0, 1.2); tree(-6.9, -1.2, 1.1); tree(6.6, -3.4, 1.2); tree(-4.9, -5.3, 0.9);
     for (let i = 0; i < 60; i++) { const x = (hash(i, 11) - 0.5) * 13, z = -4.8 + hash(i, 12) * 8; if ((x / 4.1) ** 2 + ((z + 1.5) / 2.9) ** 2 < 1 || (x > 1.9 && x < 6.2 && Math.abs(z - (-5.9 + (x - 2.7) / 2.6 * 5.4)) < 1.6)) continue; const y = Math.max(0, lift(Math.round(x / G), Math.round(z / G))) * G; box(0.05, 0.12, 0.05, "#4f8a45", x, y + 0.06, z, { cast: false }); box(0.1, 0.07, 0.1, ["#ffffff", "#f6d860", "#e8574a", "#c09ae0"][i % 4], x, y + 0.14, z, { cast: false }); }
     sunlight(THREE, scene, { at: [2.4, 10, 4.6], span: 8, ground: "#7a8a58" });
     const drift = clouds(THREE, scene, [[7, 9.6, 1.2], [13, 7.6, 1.0], [-14, 9.4, 1.2]], -30);
-    const held = { keys: heldThing(THREE, scene, (g) => g.add(keysVox().mesh(THREE, 0.019, keyMat(THREE)))) };
-    held.keys.userData.grip = [0, -held.keys.userData.box.y + 0.16, 0.05]; held.keys.userData.arc = [0.1, 0.85];   // they hang from his hands
+    const held = { keys: heldThing(THREE, scene, (g) => g.add(keysVox().mesh(THREE, 0.0135, keyMat(THREE)))) };
+    held.keys.userData.grip = [0, -held.keys.userData.box.y + 0.18, 0.05]; held.keys.userData.arc = [0.1, 0.85];   // they hang from his hands
+    // a thick dark bush right behind Jesus, so the light around his head is seen against it
+    const bush = new Vox(), BC = ["#264a2c", "#224327", "#2b5231", "#2f5a34"], CL = [[0, 6, 0, 7.4], [-5, 4, 1, 5.2], [5, 4, 1, 5], [-3, 10, -1, 4.2], [3, 10, -1, 3.8], [-7, 2, 2, 3], [7, 2, 2, 3]];
+    for (let x = -11; x <= 11; x++) for (let y = 0; y <= 15; y++) for (let z = -5; z <= 6; z++) { const n = (hash(x, y, z + 9) - 0.5) * 0.35, d = Math.min(...CL.map(([a, b, c, q]) => Math.hypot(x - a, y - b, (z - c) * 1.7) / q)) + n; if (d < 1 && d > 0.55) bush.set(x, y, z, hash(x, y, z + 40) < 0.02 && (Math.abs(x) > 7 || y < 3) ? "#e8d9e8" : y > 11 || Math.abs(x) > 7 ? BC[2 + (hash(x, y, z) < 0.5 ? 1 : 0)] : BC[Math.floor(hash(x, y, z) * 3)]); }
+    const bm = bush.mesh(THREE, 0.095); bm.position.set(-1.12, 0, -1.75); scene.add(bm);
     // a low ledge of the same rock, where the apostles at the back stand, so every face is seen
-    const LV = 0.1, LH = 4, ledge = new Vox(); for (let x = -40; x <= 27; x++) { const f = Math.round(Math.sin(x * 0.4) * 1.2 + (hash(x >> 2, 21) - 0.5) * 2); for (let z = -8; z <= 5 + f; z++) for (let y = 0; y < LH; y++) if (y === LH - 1 || z >= 4 + f || x < -38 || x > 25) ledge.set(x, y, z, y === LH - 1 ? (hash(x, z, 5) < 0.3 ? "#7a9a50" : ROCK[Math.floor(hash(x >> 1, z >> 1, 6) * 4)]) : ROCK[Math.floor(hash(x >> 1, y, 7) * 4)]); }
+    const LV = 0.1, LH = 4, ledge = new Vox(); for (let x = -51; x <= 27; x++) { const f = Math.round(Math.sin(x * 0.4) * 1.2 + (hash(x >> 2, 21) - 0.5) * 2); for (let z = -8; z <= 5 + f; z++) for (let y = 0; y < LH; y++) if (y === LH - 1 || z >= 4 + f || x < -49 || x > 25) ledge.set(x, y, z, y === LH - 1 ? (hash(x, z, 5) < 0.3 ? "#7a9a50" : ROCK[Math.floor(hash(x >> 1, z >> 1, 6) * 4)]) : ROCK[Math.floor(hash(x >> 1, y, 7) * 4)]); }
     const lm = ledge.mesh(THREE, LV); lm.position.set(0, 0.004, -3.95); lm.receiveShadow = true; scene.add(lm);
-    const UP = LH * LV + 0.004, rows = [[-3.0, -2.35], [-2.02, -2.5], [-1.5, -3.8, UP], [0.02, -2.6], [1.42, -3.8, UP], [2.1, -2.5], [-3.45, -3.8, UP], [-2.45, -3.85, UP], [-0.55, -3.85, UP], [0.45, -3.8, UP], [2.3, -3.85, UP]];
+    const UP = LH * LV + 0.004, rows = [[-3.6, -2.35], [-2.62, -2.45], [-2.62, -3.85, UP], [0.34, -2.75], [1.5, -3.8, UP], [2.1, -2.5], [-4.45, -3.8, UP], [-3.52, -3.9, UP], [-0.05, -3.85, UP], [0.73, -3.8, UP], [2.28, -3.85, UP]];   // a gap behind Jesus, so his halo is seen against the rock
     return {
       held,
-      marks: { jesus: { pos: [-0.62, 0, -0.95], face: 0.95 }, peter: { pos: [0.66, 0, -0.95], face: -0.95 }, ...Object.fromEntries(rows.map(([x, z, y = 0], i) => [`p${i + 1}`, { pos: [x, y, z], face: Math.max(-0.7, Math.min(0.7, toward(x, z, 0, 0.6) * 0.8)) }])) },
+      marks: { jesus: { pos: [-0.62, 0, 0.1], face: 0.55 }, peter: { pos: [0.66, 0, 0.1], face: -0.5 }, ...Object.fromEntries(rows.map(([x, z, y = 0], i) => [`p${i + 1}`, { pos: [x, y, z], face: Math.max(-0.7, Math.min(0.7, toward(x, z, 0, 0.6) * 0.8)) }])) },
       solids: [[4.1, -3.3, 1.2, 4, 0.05]], solidNames: ["the stream"],
-      shots: { wide: { pos: [0.3, 2.3, 5.4], look: [0, 1.35, -1.9] }, keys: { pos: [0.1, 1.55, 3.4], look: [-0.05, 0.9, -1.0] }, gift: { pos: [0.1, 1.62, 3.7], look: [0.02, 1.5, -1.0] } },
+      shots: { wide: { pos: [0.2, 2.3, 5.9], look: [0, 1.3, -1.4] }, keys: { pos: [0.0, 1.65, 4.4], look: [-0.2, 0.88, -0.2] }, gift: { pos: [0.05, 1.8, 5.0], look: [0.02, 1.42, -0.2] } },
       tick(t, idle) { beasts(idle); drift(idle); restAll(held); glints.forEach(([m, x, z], i) => { const k = (idle * 0.25 + i * 0.37) % 1; m.position.z = z + (k - 0.5) * 0.7; m.scale.x = Math.sin(k * Math.PI); }); },
     };
   };
