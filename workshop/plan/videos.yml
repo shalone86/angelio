@@ -320,8 +320,10 @@ videos:
   - id: an-introduction-to-prayer
     title: "What Is Prayer?"
     course: pray
-    status: todo
-    replaces: [an-introduction-to-prayer, the-need-for-prayer, what-difference-does-prayer-make, conditions-of-prayer]
+    status: done
+    lesson: pray-3d/01-what-is-prayer
+    old: [an-introduction-to-prayer, the-need-for-prayer, what-difference-does-prayer-make, conditions-of-prayer]
+    note: "approved Dec 22, 2026"
     voxels:
       characters:
         - {slug: child-kneel, label: Child praying, note: "Morning and night prayer, asking God with faith (also on Candle Rack checklist)"}
@@ -336,8 +338,10 @@ videos:
   - id: what-is-vocal-prayer
     title: "Ways to Pray"
     course: pray
-    status: todo
-    replaces: [what-is-vocal-prayer, what-is-mental-prayer, what-is-public-and-private-prayer, posture-during-prayer, why-pay-attention-during-prayer]
+    status: done
+    lesson: pray-3d/02-ways-to-pray
+    old: [what-is-vocal-prayer, what-is-mental-prayer, what-is-public-and-private-prayer, posture-during-prayer, why-pay-attention-during-prayer]
+    note: "approved Dec 22, 2026"
     voxels:
       characters:
         - {slug: child-kneel, label: Child kneeling, note: "Private prayer and reverent posture (also on Candle Rack checklist)"}
@@ -352,9 +356,10 @@ videos:
   - id: why-should-we-make-the-sign-of-the-cross
     title: "The Sign of the Cross"
     course: pray
-    status: todo
-    replaces: [why-should-we-make-the-sign-of-the-cross]
-    note: "West; the Byzantine one is made (next line)"
+    status: done
+    lesson: pray-3d/03-the-sign-of-the-cross
+    old: [why-should-we-make-the-sign-of-the-cross]
+    note: "East and West in one lesson; approved Dec 22, 2026"
     voxels:
       characters:
         - {slug: priest-bless, label: Roman priest blessing, note: "Making the Sign of the Cross during Mass and blessings"}

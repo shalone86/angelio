@@ -1,6 +1,7 @@
 // "What Is Baptism?", "Confirmation and Chrismation" and "What Is the Eucharist?" (celebrate-3d 13 to 15, Dec 2026).
 // Loaded after believe, latin, east, places, pentecost, risen and how-we-live. The churches are the ones we have, set up for these moments.
 //   SETS["prayer-corner-day"] the prayer corner by day, with a white and gold runner. Home base of the sacrament lessons.
+//   SETS["eucharist-supper"] the Last Supper (the-cross.js), everyone sitting on top of his cushion.
 //   SETS["baptism-west"]    Baptism in the Latin church (believe.js `font`). Held: candle (lit from the Easter candle). Extra mark:
 //                           godfather. Extra shot: light (the child in white and the candle), pour. Part `font.pour`: water over his head, three times.
 //   SETS["baptism-light"]   the same without the water parts, for a second scene in the same lesson.
@@ -80,7 +81,17 @@
     for (const dx of [-0.17, 0.17]) for (const [h, d, y, z] of [[0.004, 0.8, 0.784, -1.45], [0.25, 0.004, 0.66, -1.052]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.025, h, d), m); b.position.set(0.2 + dx, y, z); scene.add(b); }
     scene.add(new THREE.HemisphereLight("#fff6e8", "#8a7060", 0.24));
     const fill = new THREE.DirectionalLight("#fff2dc", 0.2); fill.position.set(1.0, 2.6, 4.5); fill.target.position.set(-0.6, 0.6, -1.2); scene.add(fill, fill.target);
+    // boards under the floor: the grass outside showed through the cracks between the planks (his note, Dec 22)
+    const under = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.02, 9), new THREE.MeshLambertMaterial({ color: "#2a1810" })); under.position.set(0, -0.1, 0.9); scene.add(under);
     return { ...base, marks: { ...base.marks, rug: { pos: [1.3, 0, 0.1], face: -0.35 }, "board-side": { pos: [2.0, 0, -0.68], face: -0.75 } } };          // a step back, so the child is not cut off
+  };
+
+  // The Last Supper with everyone sitting on top of his cushion, not sunk into it and the floor (his note, Dec 22). The
+  // marks of `last-supper` itself stay as they are for the lessons made with them.
+  SETS["eucharist-supper"] = function (THREE, scene, opts) {
+    const base = SETS["last-supper"](THREE, scene, opts), marks = { ...base.marks }, UP = 0.103;
+    for (const k of ["jesus", ...Array.from({ length: 12 }, (_, i) => `a${i + 1}`)]) marks[k] = { ...marks[k], pos: [marks[k].pos[0], UP, marks[k].pos[2]] };
+    return { ...base, marks, shots: { ...base.shots, bread: { pos: [0.15, 1.98, 2.7], look: [0, 0.74, -1.2] } } };
   };
 
   // ───────── Baptism ─────────

@@ -181,4 +181,14 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **People who leave walk all the way out of the picture**: put the mark well past its edge, and give them time to get there.
 - **No sheer drop at the edge of a place**: look at each set from every camera, also from the side. Ground, hills and sky go all the way round.
 - **Sheep are `flock` or `sheep-flock`** (the walking ones), clear of trees and people. A set lists its trees in `solids`.
+- **People sit on top of a cushion**, never sunk into it or the floor: use `eucharist-supper` (sacraments.js), not `last-supper` as it is (Dec 22).
+- **Baptism, how it is said**: the water flows over the skin three times, once for each Person of the Trinity, by immersion or by pouring. Pouring is common in the West and immersion in the East; never "often" (Dec 22).
+- **The cup at the Last Supper, how it is said**: Jesus gave them the wine and said, this is my blood; not "he gave them his blood" (Dec 22).
 - **A zoom on the tetrapod shows a real icon**: mount the `tetrapod` prop with an `image:` and use the `icon-close` shot.
+- An arm never grows or shrinks to reach what it holds: his arm keeps its sleeve and one hand voxel, and the thing comes to the hand (King David's harp, his note, Dec 22).
+- A lying figure's face lies too: the top of the head at the pillow, the chin toward the body (the swaddled baby, Dec 22).
+- A drawn hand has a short thumb. To join three fingers, the first two curl down to it; the thumb never stretches up (Dec 22).
+- Small painted faces (icons): the eyes sit close together, one eye's width apart (`theotokos-icon`, Dec 22).
+- The dishes of `food: kitchen` fit the table they are on (`short` in `kitchenSupper`). Look at every edge of a table: nothing hangs in the air (Dec 22).
+- Nobody stands half on a raised path or step: their feet sink in. All on it or all off it (`cross-green`, Dec 22).
+- Leave room for hair, not only for the body: long hair reaches 0.6 to each side of a grown-up's mark (the holy water fonts, Dec 22).

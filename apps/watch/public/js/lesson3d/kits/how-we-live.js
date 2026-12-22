@@ -159,6 +159,7 @@
     v.box(-14, 9, 0, -14, 13, 0, coat); v.box(-15, 5, 0, -14, 9, 0, coat); v.box(-15, 2, -1, -14, 5, 1, dark);
     return v;
   };
+  root.LessonCore.fineTools = { fineLayer, aside, unpack, mix, pick, ashlar, treeVox, cypressVox, lavenderVox, sun, boxer, CREAM, WARM, ROOF, LEAF, BLOOM };   // for the other kits (how-we-pray.js)
   const asProp = (vox, size) => { const P = (THREE, { spec } = {}) => { const group = new THREE.Group(); group.add(vox().mesh(THREE, spec?.size ?? size)); return { group }; }; P.vox = vox; return P; };
   PROPS["riding-donkey"] = asProp(donkeyVox, 0.045); PROPS["garden-well"] = asProp(wellVox, 0.042); PROPS["fruit-tree"] = asProp(() => treeVox(1), 0.075); PROPS.cypress = asProp(() => cypressVox(1), 0.075); PROPS.lavender = asProp(() => lavenderVox(20), 0.045);
 

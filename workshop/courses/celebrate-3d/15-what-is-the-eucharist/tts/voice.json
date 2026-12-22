@@ -235,258 +235,6 @@
    ],
    "dur": 5.923
   },
-  "explain-1": {
-   "text": "He took a cup of wine, too, and gave them his own blood. And he told the apostles to do this in memory of him. That is what we do at every Mass, and at every Divine Liturgy! This sacrament is called the Eucharist. The word Eucharist means thanksgiving.",
-   "key": "qwen:presenter-woman|1.0|He took a cup of wine, too, and gave them his own blood. And he told the apostles to do this in memory of him. That is what we do at every Mass, and at every Divine Liturgy! This sacrament is called the Eucharist. The word Eucharist means thanksgiving.",
-   "words": [
-    [
-     0.559,
-     0.707,
-     "He"
-    ],
-    [
-     0.716,
-     0.921,
-     "took"
-    ],
-    [
-     0.934,
-     1.082,
-     "a"
-    ],
-    [
-     1.091,
-     1.296,
-     "cup"
-    ],
-    [
-     1.309,
-     1.456,
-     "of"
-    ],
-    [
-     1.466,
-     1.727,
-     "wine,"
-    ],
-    [
-     1.744,
-     1.892,
-     "too,"
-    ],
-    [
-     1.901,
-     2.106,
-     "and"
-    ],
-    [
-     2.119,
-     2.38,
-     "gave"
-    ],
-    [
-     2.397,
-     2.601,
-     "them"
-    ],
-    [
-     2.614,
-     2.819,
-     "his"
-    ],
-    [
-     2.832,
-     3.036,
-     "own"
-    ],
-    [
-     3.049,
-     3.311,
-     "blood."
-    ],
-    [
-     4.54,
-     4.724,
-     "And"
-    ],
-    [
-     4.736,
-     4.869,
-     "he"
-    ],
-    [
-     4.877,
-     5.163,
-     "told"
-    ],
-    [
-     5.181,
-     5.314,
-     "the"
-    ],
-    [
-     5.323,
-     5.711,
-     "apostles"
-    ],
-    [
-     5.735,
-     5.868,
-     "to"
-    ],
-    [
-     5.877,
-     6.009,
-     "do"
-    ],
-    [
-     6.018,
-     6.202,
-     "this"
-    ],
-    [
-     6.214,
-     6.346,
-     "in"
-    ],
-    [
-     6.355,
-     6.692,
-     "memory"
-    ],
-    [
-     6.713,
-     6.846,
-     "of"
-    ],
-    [
-     6.855,
-     7.038,
-     "him."
-    ],
-    [
-     8.01,
-     8.233,
-     "That"
-    ],
-    [
-     8.247,
-     8.408,
-     "is"
-    ],
-    [
-     8.419,
-     8.641,
-     "what"
-    ],
-    [
-     8.655,
-     8.816,
-     "we"
-    ],
-    [
-     8.827,
-     8.987,
-     "do"
-    ],
-    [
-     8.998,
-     9.159,
-     "at"
-    ],
-    [
-     9.169,
-     9.453,
-     "every"
-    ],
-    [
-     9.472,
-     9.694,
-     "Mass,"
-    ],
-    [
-     10.004,
-     10.218,
-     "and"
-    ],
-    [
-     10.231,
-     10.386,
-     "at"
-    ],
-    [
-     10.395,
-     10.669,
-     "every"
-    ],
-    [
-     10.686,
-     11.078,
-     "Divine"
-    ],
-    [
-     11.103,
-     11.554,
-     "Liturgy!"
-    ],
-    [
-     12.984,
-     13.163,
-     "This"
-    ],
-    [
-     13.175,
-     13.654,
-     "sacrament"
-    ],
-    [
-     13.685,
-     13.815,
-     "is"
-    ],
-    [
-     13.823,
-     14.052,
-     "called"
-    ],
-    [
-     14.067,
-     14.197,
-     "the"
-    ],
-    [
-     14.205,
-     14.635,
-     "Eucharist."
-    ],
-    [
-     15.301,
-     15.456,
-     "The"
-    ],
-    [
-     15.466,
-     15.68,
-     "word"
-    ],
-    [
-     15.694,
-     16.205,
-     "Eucharist"
-    ],
-    [
-     16.238,
-     16.512,
-     "means"
-    ],
-    [
-     16.529,
-     17.16,
-     "thanksgiving."
-    ]
-   ],
-   "dur": 17.35
-  },
   "word": {
    "text": "What does the word Eucharist mean? Good night, thanksgiving, or happy birthday?",
    "key": "qwen:presenter-woman|1.0|What does the word Eucharist mean? Good night, thanksgiving, or happy birthday?",
@@ -620,6 +368,163 @@
     ]
    ],
    "dur": 5.83
+  },
+  "lead-2": {
+   "text": "Thanksgiving! At the altar, the priest says the words of Jesus, and he asks for the Holy Spirit. Then God does something wonderful. The Catechism says the bread and wine",
+   "key": "qwen:presenter-woman|1.0|Thanksgiving! At the altar, the priest says the words of Jesus, and he asks for the Holy Spirit. Then God does something wonderful. The Catechism says the bread and wine",
+   "words": [
+    [
+     0.427,
+     1.083,
+     "Thanksgiving!"
+    ],
+    [
+     2.145,
+     2.307,
+     "At"
+    ],
+    [
+     2.317,
+     2.479,
+     "the"
+    ],
+    [
+     2.489,
+     2.775,
+     "altar,"
+    ],
+    [
+     2.794,
+     2.955,
+     "the"
+    ],
+    [
+     2.966,
+     3.314,
+     "priest"
+    ],
+    [
+     3.336,
+     3.56,
+     "says"
+    ],
+    [
+     3.574,
+     3.736,
+     "the"
+    ],
+    [
+     3.747,
+     4.033,
+     "words"
+    ],
+    [
+     4.051,
+     4.213,
+     "of"
+    ],
+    [
+     4.223,
+     4.634,
+     "Jesus,"
+    ],
+    [
+     4.66,
+     4.884,
+     "and"
+    ],
+    [
+     4.898,
+     5.06,
+     "he"
+    ],
+    [
+     5.07,
+     5.356,
+     "asks"
+    ],
+    [
+     5.374,
+     5.598,
+     "for"
+    ],
+    [
+     5.613,
+     5.774,
+     "the"
+    ],
+    [
+     5.785,
+     6.133,
+     "Holy"
+    ],
+    [
+     6.155,
+     6.566,
+     "Spirit."
+    ],
+    [
+     7.181,
+     7.41,
+     "Then"
+    ],
+    [
+     7.424,
+     7.653,
+     "God"
+    ],
+    [
+     7.667,
+     7.896,
+     "does"
+    ],
+    [
+     7.911,
+     8.33,
+     "something"
+    ],
+    [
+     8.357,
+     8.903,
+     "wonderful."
+    ],
+    [
+     9.671,
+     9.804,
+     "The"
+    ],
+    [
+     9.813,
+     10.357,
+     "Catechism"
+    ],
+    [
+     10.392,
+     10.577,
+     "says"
+    ],
+    [
+     10.589,
+     10.723,
+     "the"
+    ],
+    [
+     10.731,
+     10.968,
+     "bread"
+    ],
+    [
+     10.983,
+     11.168,
+     "and"
+    ],
+    [
+     11.179,
+     11.416,
+     "wine"
+    ]
+   ],
+   "dur": 11.51
   },
   "quote-2": {
    "text": "become Christ's Body and Blood.",
@@ -1779,6 +1684,108 @@
    ],
    "dur": 6.87
   },
+  "lead-4": {
+   "text": "Jesus comes to live in us! So we treat the Eucharist with great love. How? The Catechism tells us.",
+   "key": "qwen:presenter-woman|1.0|Jesus comes to live in us! So we treat the Eucharist with great love. How? The Catechism tells us.",
+   "words": [
+    [
+     0.727,
+     1.113,
+     "Jesus"
+    ],
+    [
+     1.138,
+     1.407,
+     "comes"
+    ],
+    [
+     1.424,
+     1.576,
+     "to"
+    ],
+    [
+     1.586,
+     1.855,
+     "live"
+    ],
+    [
+     1.872,
+     2.024,
+     "in"
+    ],
+    [
+     2.034,
+     2.186,
+     "us!"
+    ],
+    [
+     2.892,
+     3.089,
+     "So"
+    ],
+    [
+     3.102,
+     3.245,
+     "we"
+    ],
+    [
+     3.254,
+     3.507,
+     "treat"
+    ],
+    [
+     3.523,
+     3.665,
+     "the"
+    ],
+    [
+     3.675,
+     4.147,
+     "Eucharist"
+    ],
+    [
+     4.177,
+     4.375,
+     "with"
+    ],
+    [
+     4.387,
+     4.695,
+     "great"
+    ],
+    [
+     4.714,
+     4.912,
+     "love."
+    ],
+    [
+     5.596,
+     5.873,
+     "How?"
+    ],
+    [
+     6.716,
+     6.856,
+     "The"
+    ],
+    [
+     6.865,
+     7.436,
+     "Catechism"
+    ],
+    [
+     7.473,
+     7.721,
+     "tells"
+    ],
+    [
+     7.736,
+     7.877,
+     "us."
+    ]
+   ],
+   "dur": 8.07
+  },
   "quote-4": {
    "text": "genuflecting or bowing deeply as a sign of adoration of the Lord",
    "key": "qwen:presenter-woman|0.9|genuflecting or bowing deeply as a sign of adoration of the Lord",
@@ -2842,264 +2849,282 @@
    ],
    "dur": 8.07
   },
-  "lead-2": {
-   "text": "Thanksgiving! At the altar, the priest says the words of Jesus, and he asks for the Holy Spirit. Then God does something wonderful. The Catechism says the bread and wine",
-   "key": "qwen:presenter-woman|1.0|Thanksgiving! At the altar, the priest says the words of Jesus, and he asks for the Holy Spirit. Then God does something wonderful. The Catechism says the bread and wine",
+  "explain-1": {
+   "text": "Then he took a cup of wine. He gave it to them and said, this is my blood. And he told the apostles to do this in memory of him. That is what we do at every Mass, and at every Divine Liturgy! This sacrament is called the Eucharist. The word Eucharist means thanksgiving.",
+   "key": "qwen:presenter-woman|1.0|Then he took a cup of wine. He gave it to them and said, this is my blood. And he told the apostles to do this in memory of him. That is what we do at every Mass, and at every Divine Liturgy! This sacrament is called the Eucharist. The word Eucharist means thanksgiving.",
    "words": [
     [
-     0.427,
-     1.083,
-     "Thanksgiving!"
-    ],
-    [
-     2.145,
-     2.307,
-     "At"
-    ],
-    [
-     2.317,
-     2.479,
-     "the"
-    ],
-    [
-     2.489,
-     2.775,
-     "altar,"
-    ],
-    [
-     2.794,
-     2.955,
-     "the"
-    ],
-    [
-     2.966,
-     3.314,
-     "priest"
-    ],
-    [
-     3.336,
-     3.56,
-     "says"
-    ],
-    [
-     3.574,
-     3.736,
-     "the"
-    ],
-    [
-     3.747,
-     4.033,
-     "words"
-    ],
-    [
-     4.051,
-     4.213,
-     "of"
-    ],
-    [
-     4.223,
-     4.634,
-     "Jesus,"
-    ],
-    [
-     4.66,
-     4.884,
-     "and"
-    ],
-    [
-     4.898,
-     5.06,
-     "he"
-    ],
-    [
-     5.07,
-     5.356,
-     "asks"
-    ],
-    [
-     5.374,
-     5.598,
-     "for"
-    ],
-    [
-     5.613,
-     5.774,
-     "the"
-    ],
-    [
-     5.785,
-     6.133,
-     "Holy"
-    ],
-    [
-     6.155,
-     6.566,
-     "Spirit."
-    ],
-    [
-     7.181,
-     7.41,
+     0.745,
+     0.949,
      "Then"
     ],
     [
-     7.424,
-     7.653,
-     "God"
+     0.962,
+     1.109,
+     "he"
     ],
     [
-     7.667,
-     7.896,
-     "does"
+     1.118,
+     1.321,
+     "took"
     ],
     [
-     7.911,
-     8.33,
-     "something"
+     1.334,
+     1.481,
+     "a"
     ],
     [
-     8.357,
-     8.903,
-     "wonderful."
+     1.491,
+     1.694,
+     "cup"
     ],
     [
-     9.671,
-     9.804,
-     "The"
+     1.707,
+     1.854,
+     "of"
     ],
     [
-     9.813,
-     10.357,
-     "Catechism"
+     1.864,
+     2.124,
+     "wine."
     ],
     [
-     10.392,
-     10.577,
-     "says"
+     3.04,
+     3.156,
+     "He"
     ],
     [
-     10.589,
-     10.723,
-     "the"
+     3.164,
+     3.369,
+     "gave"
     ],
     [
-     10.731,
-     10.968,
-     "bread"
+     3.382,
+     3.499,
+     "it"
     ],
     [
-     10.983,
-     11.168,
-     "and"
-    ],
-    [
-     11.179,
-     11.416,
-     "wine"
-    ]
-   ],
-   "dur": 11.51
-  },
-  "lead-4": {
-   "text": "Jesus comes to live in us! So we treat the Eucharist with great love. How? The Catechism tells us.",
-   "key": "qwen:presenter-woman|1.0|Jesus comes to live in us! So we treat the Eucharist with great love. How? The Catechism tells us.",
-   "words": [
-    [
-     0.727,
-     1.113,
-     "Jesus"
-    ],
-    [
-     1.138,
-     1.407,
-     "comes"
-    ],
-    [
-     1.424,
-     1.576,
+     3.506,
+     3.622,
      "to"
     ],
     [
-     1.586,
-     1.855,
-     "live"
+     3.629,
+     3.79,
+     "them"
     ],
     [
-     1.872,
-     2.024,
-     "in"
+     3.8,
+     3.961,
+     "and"
     ],
     [
-     2.034,
-     2.186,
-     "us!"
+     3.972,
+     4.132,
+     "said,"
     ],
     [
-     2.892,
-     3.089,
-     "So"
+     4.611,
+     4.793,
+     "this"
     ],
     [
-     3.102,
-     3.245,
-     "we"
+     4.805,
+     4.936,
+     "is"
     ],
     [
-     3.254,
-     3.507,
-     "treat"
+     4.945,
+     5.127,
+     "my"
     ],
     [
-     3.523,
-     3.665,
+     5.138,
+     5.371,
+     "blood."
+    ],
+    [
+     6.38,
+     6.564,
+     "And"
+    ],
+    [
+     6.576,
+     6.709,
+     "he"
+    ],
+    [
+     6.717,
+     7.003,
+     "told"
+    ],
+    [
+     7.021,
+     7.154,
      "the"
     ],
     [
-     3.675,
-     4.147,
-     "Eucharist"
+     7.163,
+     7.551,
+     "apostles"
     ],
     [
-     4.177,
-     4.375,
-     "with"
+     7.575,
+     7.708,
+     "to"
     ],
     [
-     4.387,
-     4.695,
-     "great"
+     7.717,
+     7.849,
+     "do"
     ],
     [
-     4.714,
-     4.912,
-     "love."
+     7.858,
+     8.042,
+     "this"
     ],
     [
-     5.596,
-     5.873,
-     "How?"
+     8.054,
+     8.186,
+     "in"
     ],
     [
-     6.716,
-     6.856,
+     8.195,
+     8.532,
+     "memory"
+    ],
+    [
+     8.553,
+     8.686,
+     "of"
+    ],
+    [
+     8.695,
+     8.878,
+     "him."
+    ],
+    [
+     9.85,
+     10.073,
+     "That"
+    ],
+    [
+     10.087,
+     10.248,
+     "is"
+    ],
+    [
+     10.259,
+     10.481,
+     "what"
+    ],
+    [
+     10.495,
+     10.656,
+     "we"
+    ],
+    [
+     10.667,
+     10.827,
+     "do"
+    ],
+    [
+     10.838,
+     10.999,
+     "at"
+    ],
+    [
+     11.009,
+     11.293,
+     "every"
+    ],
+    [
+     11.312,
+     11.534,
+     "Mass,"
+    ],
+    [
+     11.844,
+     12.058,
+     "and"
+    ],
+    [
+     12.071,
+     12.226,
+     "at"
+    ],
+    [
+     12.235,
+     12.509,
+     "every"
+    ],
+    [
+     12.526,
+     12.918,
+     "Divine"
+    ],
+    [
+     12.943,
+     13.394,
+     "Liturgy!"
+    ],
+    [
+     14.824,
+     15.003,
+     "This"
+    ],
+    [
+     15.015,
+     15.494,
+     "sacrament"
+    ],
+    [
+     15.525,
+     15.655,
+     "is"
+    ],
+    [
+     15.663,
+     15.892,
+     "called"
+    ],
+    [
+     15.907,
+     16.037,
+     "the"
+    ],
+    [
+     16.045,
+     16.475,
+     "Eucharist."
+    ],
+    [
+     17.141,
+     17.296,
      "The"
     ],
     [
-     6.865,
-     7.436,
-     "Catechism"
+     17.306,
+     17.52,
+     "word"
     ],
     [
-     7.473,
-     7.721,
-     "tells"
+     17.534,
+     18.045,
+     "Eucharist"
     ],
     [
-     7.736,
-     7.877,
-     "us."
+     18.078,
+     18.352,
+     "means"
+    ],
+    [
+     18.369,
+     19.0,
+     "thanksgiving."
     ]
    ],
-   "dur": 8.07
+   "dur": 19.19
   }
  }
 }

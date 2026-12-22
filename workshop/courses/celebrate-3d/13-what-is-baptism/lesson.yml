@@ -136,23 +136,23 @@ sections:
 
   - id: explain-2
     say: >-
-      In Roman Catholic churches, the priest often pours the water three times. In Eastern Catholic churches, the priest often immerses the baby in the water three times. Immerse means to dip all the way in! In the West, and in the East, it is one Baptism.
+      The water flows over the skin three times, once for each Person of the Holy Trinity. The priest may pour the water over the head. That is common in the West. Or he may immerse the person in the water. That is common in the East. Immerse means to go all the way in! So you may see it done in different ways, but it is one Baptism.
     cues:
       - { at: 0, camera: pour, priest: bless }
-      - { at: pours the, light: font.pour }
-      - { at: In Eastern, go: east, camera: dip }
-      - { at: immerses the, light: font.dip }
+      - { at: pour the, light: font.pour }
+      - { at: Or he may, go: east, camera: dip }
+      - { at: immerse the, light: font.dip }
       - { at: it is one, sis-e: wave, pa-e: stand }
 
   - id: times
-    say: "How many times is the water poured? Three times, ten times, or a hundred times?"
+    say: "How many times does the water flow over the person? Three times, ten times, or a hundred times?"
     ask:
       choose:
         - { text: "Three times", say: "Three times" }
         - { text: "Ten times", say: "ten times" }
         - { text: "A hundred times", say: "a hundred times" }
       answer: 1
-      recap: { say: "How many times is the water poured? Three times, ten times, or a hundred times?", q: "How many times is the water poured?", cues: [{ at: 0, dad: hands-back, kid: stand }, { at: a hundred, s1: hands-back }] }
+      recap: { say: "How many times does the water flow over the person? Three times, ten times, or a hundred times?", q: "How many times does the water flow over the person?", cues: [{ at: 0, dad: hands-back, kid: stand }, { at: a hundred, s1: hands-back }] }
     cues: [{ at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: stand, head: ahead } }]
 
   # 3. New life
@@ -290,7 +290,7 @@ claims:
     quotes:
       - { from: ccc-a, cite: "Catechism 1223", text: 'Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit' }
       - { from: ccc-b, cite: "Catechism 1240", text: 'I baptize you in the name of the Father, and of the Son, and of the Holy Spirit.' }
-  - says: "The water is poured three times, or the person is immersed three times. It is one Baptism, East and West."
+  - says: "The water flows over the person three times, by immersion or by pouring. It is one Baptism, East and West."
     in: [explain-2, times, lead-3]
     quotes:
       - { from: ccc-b, cite: "Catechism 1239", text: "Baptism is performed in the most expressive way by triple immersion in the baptismal water. However, from ancient times it has also been able to be conferred by pouring the water three times over the candidate's head." }

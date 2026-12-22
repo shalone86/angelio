@@ -42,7 +42,7 @@ stage:
     board: { kit: chalkboard, mark: board, title: "The Eucharist", hidden: true }
   away:
     supper:
-      set: last-supper
+      set: eucharist-supper
       cast:
         jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         peter: { body: man, figure: peter-fisherman-idle, mark: a3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
@@ -122,7 +122,7 @@ sections:
 
   - id: explain-1
     say: >-
-      He took a cup of wine, too, and gave them his own blood. And he told the apostles to do this in memory of him. That is what we do at every Mass, and at every Divine Liturgy! This sacrament is called the Eucharist. The word Eucharist means thanksgiving.
+      Then he took a cup of wine. He gave it to them and said, this is my blood. And he told the apostles to do this in memory of him. That is what we do at every Mass, and at every Divine Liturgy! This sacrament is called the Eucharist. The word Eucharist means thanksgiving.
     cues:
       - { at: 0, camera: wide, jesus: stand, holds: { bread: none } }
       - { at: And he told, jesus: { pose: bless } }
