@@ -3,7 +3,8 @@
 **Status (Dec 22, 2026):** the first grown-up lesson, **Confession** (section 9), is **approved by him** (script and
 questions Dec 21; the interactive page and the video Dec 22: "Approved"), `status: reviewed`. The second,
 **Marriage** (section 10), is written and staged, and **he approved its script and questions** (Dec 22: "Good, go on
-to the voice"); its voice is made, **his five notes on it (Dec 22) are done** (below), and **the lesson waits for his approval**. Neither is on catholiccourses.org: his choice (Dec 22) is to **revamp that
+to the voice"); its voice is made, his notes on it (Dec 22) are done (below), and **he approved it the same day** ("Looks good. This
+video is done."), `status: reviewed`. Both have a **thumbnail** (section 12). Neither is on catholiccourses.org: his choice (Dec 22) is to **revamp that
 site first** (section 11). The three tall people are real character files on his Drawings checklist, the
 Caravaggio light and the gallery are in the engine, and the missal cards are in the real player (section 8). His
 kids lessons are unchanged, and `npm test` checks that.
@@ -28,7 +29,10 @@ way after his approval (no music, its people varied): say so when he next looks.
 **His next notes the same day, done:** the priests are vested (`tall-priest-mass`: alb and chasuble;
 `tall-priest-east`: sticharion, epitrachelion, gold phelonion, with a shot of his own in the Eastern church), and
 the groom's pocket square stays on its side when he walks.
-**Next step (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script approved,
+**Next step (his wish, Dec 22):** a **full-screen motion graphic for the Catechism quotes** ("staring at these 3d
+characters too long is boring… each word is animating in nicely and maybe there's some other motion lines"), to
+workshop first and then add to the older videos too: section 13.
+**Before that (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script approved,
 voice made** (section 10); now his approval of the lesson (the click-along artifact, and the MP4). B, the player's buttons in the missal look: **done**, section 8. C, onto
 catholiccourses.org: **his choice: revamp the site first** (section 11); next there is a short plan for the revamp
 for him to steer (what the Ghost site holds today, what the new one keeps), before anything is built.
@@ -308,3 +312,16 @@ add `phone` for the real page at phone width), `python3 tryout/lesson-sheets.py 
 Don't commit steps 1 and 2 (or what `cast-install.sh` copies): `workshop/test/three.test.js` plays every lesson in
 `courses/`, and `tools/lesson3d-sync.mjs` would send the try-out kits to Watch & Sing.
 (The first try, one painting scene: `tryout/lesson.yml` and `tryout/shots.cjs`, same steps.)
+
+## 12. Thumbnails
+
+His wish (Dec 22): "we need thumbnails for each video". `poster: { at: 30, side: right }` in a lesson's file: the
+lesson at that second, its title large in the lower left or right (the studio's `/three?id=…&poster=1`).
+`node tryout/poster.cjs <course>/<lesson> <out.png>` saves it (the studio running). Kept in `thumbs/`.
+
+![The two thumbnails: Confession and Marriage](thumbs/both.jpg)
+
+**Does:** a real moment of the lesson, the series rubric and the title, readable small.
+**Doesn't:** change the kids' 3D lessons (their thumbnails are the hero pictures, `thumb:`), or go anywhere by itself:
+the courses site will take them from `thumbs/`.
+

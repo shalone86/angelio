@@ -5,11 +5,12 @@
 # Marriage Feast at Cana.
 # He picked the topic (Dec 22, "I want to do A B and C") and approved the script and its five questions the same day
 # ("Good, go on to the voice"); the divorced and civilly remarried stay out (his answer: "Leave it out"). Next: the
-# voice (his Mac), then the video, which he approves by itself: status stays draft until then. No intro or outro
-# (his to write if he wants them).
+# voice (his Mac), then the video. His notes on it the same day (the beard, a dinner jacket, skin tones and hair,
+# no music, the quiz list, the priests vested, the pocket square) are in docs/lesson-fixes.md. **He approved the lesson
+# Dec 22, 2026: "Looks good. This video is done."** No intro or outro (his to write if he wants them).
 title: Marriage
 slug: marriage
-status: draft
+status: reviewed
 course: grown-ups-3d
 number: 2
 excerpt: >-
@@ -18,6 +19,7 @@ excerpt: >-
 kits: [latin, east, places, gallery, missal]
 kicker: The Seven Sacraments
 cards: missal                  # the grown-up card look (three/README.md)
+poster: { at: 30, side: right }   # the thumbnail: the lesson at this second (the two before the altar), the title large on the right
 voice:                         # the series' host voice: his calm storyteller man, made on his Mac (Qwen)
   speaker: "qwen:storyteller"
   speed: 0.9

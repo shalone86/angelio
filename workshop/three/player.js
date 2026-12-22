@@ -229,12 +229,38 @@
     return rows.map((row) => { const r = { x, y, w, h: row.h, lines: row.lines, font: `800 ${fs}px ${FONT_T}`, lh: fs * 1.22 }; y += row.h + gap; return r; });
   }
 
+  // A lesson's thumbnail (his wish, Dec 22, 2026: "we need thumbnails for each video"). `poster: { at: 90 }` in
+  // lesson.yml: the studio's poster page (/three?poster=1) shows the lesson at that second with its title large in
+  // the lower left (`side: right`: the lower right), so it reads on a small picture. Without `poster:` the poster is
+  // the title card, as before.
+  const POSTER = document.body.classList.contains("poster") && LESSON.poster ? LESSON.poster : null;
+  function drawPoster(c, W, H) {
+    const g = c.createLinearGradient(0, H * 0.3, 0, H);
+    g.addColorStop(0, "rgba(10,5,3,0)"); g.addColorStop(0.55, "rgba(10,5,3,0.72)"); g.addColorStop(1, "rgba(10,5,3,0.94)");
+    c.fillStyle = g; c.fillRect(0, H * 0.3, W, H * 0.7);
+    const kicker = LESSON.kicker || "", right = POSTER.side === "right";
+    c.fillStyle = MISSAL ? "#f5ead2" : "#fff4e0"; c.shadowColor = "rgba(0,0,0,0.6)"; c.shadowBlur = 18; c.shadowOffsetY = 4;
+    const size = fitFont(c, LESSON.title, W - 150, [176, 156, 136, 118, 102, 88, 76, 64], 800, FONT_D);
+    const x = right ? W - 64 - c.measureText(LESSON.title).width : 64;
+    c.fillText(LESSON.title, x - 4, H - 70);
+    c.shadowColor = "transparent"; c.shadowBlur = 0; c.shadowOffsetY = 0;
+    if (!kicker) return;
+    const ky = H - 70 - size * 0.92, kf = 34;
+    c.font = `900 ${kf}px ${FONT_T}`;
+    if (MISSAL) {                                                      // the rubric: a red cross, then red capitals set apart
+      const a = kf * 0.36;
+      c.fillStyle = "#e2574c"; c.fillRect(x + a - 2, ky - kf * 0.36 - a, 4, a * 2); c.fillRect(x, ky - kf * 0.36 - 2, a * 2, 4);
+      spaced(c, kicker, x + a * 2 + 14, ky, kf * 0.14);
+    } else { c.fillStyle = GOLD; c.fillText(kicker, x, ky); }
+  }
+
   /** Everything 2D, drawn in a VW-wide space: the same call for the screen and for each MP4 frame. */
   function drawOverlay(c, st, t, o) {
     const W = o.VW, H = W * 9 / 16, cam = o.camera, hits = o.hits || [];
     const live = o.live;                                               // a child is playing along (not watching, not the MP4)
     c.save(); c.setTransform(o.scale, 0, 0, o.scale, 0, 0);
     if (!o.over) c.clearRect(0, 0, W, H);                              // over: a video frame, the 3D picture is already on this canvas
+    if (POSTER) { drawPoster(c, W, H); c.restore(); return hits; }
     c.textBaseline = "alphabetic";
     const recapOn = TL.recapAt != null && t >= TL.recapAt;
     if (recapOn) {                                                     // a soft dim behind the recap
@@ -891,7 +917,7 @@
     }
   }
   // the thumbnail (page with class "poster", studio /three?poster=1): the title card, a moment in, nothing else on top
-  if (document.body.classList.contains("poster")) t = Math.min(1.5, TL.duration);
+  if (document.body.classList.contains("poster")) t = Math.min(POSTER ? +POSTER.at || 0 : 1.5, TL.duration);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(frame));
   try {                                                                 // the family's last choice (Play along / Just watch)
     const m = localStorage.getItem("lesson3d-mode"), b = m && document.querySelector(`[data-mode="${m}"]`);

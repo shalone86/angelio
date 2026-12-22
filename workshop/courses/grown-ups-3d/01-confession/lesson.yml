@@ -16,6 +16,7 @@ excerpt: >-
 kits: [latin, east, places, gallery, missal]
 kicker: The Seven Sacraments
 cards: missal                  # the grown-up card look (three/README.md)
+poster: { at: 110 }             # the thumbnail: the lesson at this second, the title large (the priest in the confessional, the host and the woman waiting)
 voice:                         # his calm storyteller man (his pick for a man, Dec 18), made on his Mac (Qwen)
   speaker: "qwen:storyteller"
   speed: 0.9

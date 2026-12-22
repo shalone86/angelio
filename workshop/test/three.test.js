@@ -191,6 +191,13 @@ test("3D rooms: `caravaggio:` turns the room's lights down and adds one warm sha
   assert.deepEqual(Object.keys(set.shots), ["wide", "close"]);
 });
 
+test("3D thumbnail: `poster: { at }` shows the lesson at that second with only its title, large; without it, the title card as before", () => {
+  const player = fs.readFileSync(path.join(ROOT, "three", "player.js"), "utf8");
+  assert.match(player, /const POSTER = document\.body\.classList\.contains\("poster"\) && LESSON\.poster \? LESSON\.poster : null;/);
+  assert.match(player, /if \(POSTER\) \{ drawPoster\(c, W, H\); c\.restore\(\); return hits; \}/);
+  assert.match(player, /t = Math\.min\(POSTER \? \+POSTER\.at \|\| 0 : 1\.5, TL\.duration\);/);
+});
+
 test("3D quiz list: it shrinks to fit any picture (his note: it ran off the bottom of the video), the finished list wide first", () => {
   const player = fs.readFileSync(path.join(ROOT, "three", "player.js"), "utf8");
   assert.match(player, /return 28 \* z \+ total <= H - \(H < 600 \? 84 : 122\);/);
