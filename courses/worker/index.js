@@ -4,11 +4,12 @@
 import { home, coursePage, lessonPage, notFound } from "./pages.js";
 import { allCourses, courseCards, postPage, plainPage, coursesPage, topicPage, categoryPage, blogPage, learningPage } from "./old.js";
 
-// The old site's pictures, sound and video are still on its own server (/content/…, sent on below).
-const OLD_SITE = "https://catholiccourses.org";
-// What a page may load: this site, the old server's files, and three video services, only once a video is tapped.
-// The pages have no script or style written inside them.
-export const sitePolicy = (old = OLD_SITE) => `default-src 'self'; img-src 'self' data: ${old}; media-src 'self' ${old}; frame-src 'self' https://www.youtube-nocookie.com https://iframe.mediadelivery.net https://videos.sproutvideo.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'`;
+// The old site's pictures, sound and video (/content/…) are in this site's own storage (R2 bucket courses-media,
+// binding MEDIA; copied by old-site/move-files.mjs). Only while OLD_SITE is set is a file that is not there yet sent
+// on to the old server, and only then may a page load from it.
+// What a page may load: this site and three video services, only once a video is tapped. The pages have no script
+// or style written inside them.
+export const sitePolicy = (old = "") => `default-src 'self'; img-src 'self' data:${old && ` ${old}`}; media-src 'self'${old && ` ${old}`}; frame-src 'self' https://www.youtube-nocookie.com https://iframe.mediadelivery.net https://videos.sproutvideo.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'`;
 // The lesson player (lesson3d.html, the workshop's page) has its start-up script and styles inside it, unpacks its
 // letters from the lesson kit, and reads sound it has already fetched.
 export const PLAYER_POLICY = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
@@ -60,12 +61,42 @@ const html = (env, body, status = 200, host = "") => new Response(body, { status
   ...(REAL.includes(host) ? {} : { "x-robots-tag": "noindex" }),
 } });
 
+/** Where a /content/… address is kept in the storage. Two dots in a row become one: one old video's name has them
+    ("…Consumption..mp4"), and Cloudflare's own upload address refuses such a name. */
+export const storeKey = (pathname) => decodeURIComponent(pathname.slice(1)).replace(/\.{2,}/g, ".");
+
+// A file from the storage, with Range requests so a video can be scrubbed and starts before it has all arrived.
+async function media(request, env, url) {
+  let key;
+  try { key = storeKey(url.pathname); } catch { return new Response("bad address", { status: 400 }); }
+  const range = request.headers.get("range");
+  const obj = !env.MEDIA ? null : request.method === "HEAD" ? await env.MEDIA.head(key) : await env.MEDIA.get(key, range ? { range: request.headers } : {});
+  if (!obj) {
+    // not moved yet: the old server has it (never when this site is that server, or it would point at itself)
+    if (env.OLD_SITE && new URL(env.OLD_SITE).hostname !== url.hostname) return Response.redirect(`${env.OLD_SITE}${url.pathname}${url.search}`, 302);
+    return new Response("not found", { status: 404 });
+  }
+  const h = new Headers();
+  obj.writeHttpMetadata(h);
+  h.set("etag", obj.httpEtag);
+  h.set("accept-ranges", "bytes");
+  h.set("cache-control", "public, max-age=31536000, immutable");
+  h.set("x-content-type-options", "nosniff");
+  if (range && obj.range && request.method === "GET") {
+    const r = obj.range, offset = r.offset ?? (r.suffix != null ? obj.size - r.suffix : 0), length = r.length ?? obj.size - offset;
+    h.set("content-range", `bytes ${offset}-${offset + length - 1}/${obj.size}`);
+    h.set("content-length", String(length));
+    return new Response(obj.body, { status: 206, headers: h });
+  }
+  h.set("content-length", String(obj.size));
+  return new Response(request.method === "HEAD" ? null : obj.body, { headers: h });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), p = url.pathname;
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Not allowed", { status: 405, headers: { allow: "GET, HEAD" } });
-    // the old site's files, until they are moved here
-    if (p.startsWith("/content/")) return Response.redirect(`${env.OLD_SITE || OLD_SITE}${p}${url.search}`, 302);
+    if (p.startsWith("/content/")) return media(request, env, url);
     const bare = p.replace(/\/$/, "");
     if (Object.hasOwn(SENT_ON, bare)) return Response.redirect(new URL(SENT_ON[bare], url), 301);
     // the pages, at the old site's addresses (without the last slash: sent on)

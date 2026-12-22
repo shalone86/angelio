@@ -5,15 +5,16 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import worker, { sitePolicy } from "../worker/index.js";
+import worker, { sitePolicy, storeKey } from "../worker/index.js";
 import { assets } from "../preview.mjs";
+import { contentFiles, moved } from "../old-site/move-files.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), PUB = path.join(HERE, "..", "public"), OLD = path.join(PUB, "data", "old");
 const json = (...p) => JSON.parse(fs.readFileSync(path.join(OLD, ...p), "utf8"));
 const index = json("index.json");
 const urls = fs.readFileSync(path.join(HERE, "..", "old-site", "urls.txt"), "utf8").trim().split("\n");
 const SENT_ON = { "/home-v2/": "/", "/home-v3/": "/", "/offline/": "/", "/lesson/": "/courses/", "/topics/": "/courses/" };
-const get = (p) => worker.fetch(new Request(`https://catholiccourses.org${p}`), { ASSETS: assets, OLD_SITE: "https://catholiccourses.org" });
+const get = (p) => worker.fetch(new Request(`https://catholiccourses.org${p}`), { ASSETS: assets });
 const files = ["lesson", "course", "blog", "page"].flatMap((kind) => fs.readdirSync(path.join(OLD, kind)).map((f) => ({ kind, ...json(kind, f) })));
 const all = (blocks) => blocks.flatMap((b) => [b, ...(b.blocks ? all(b.blocks) : [])]);
 
@@ -90,14 +91,14 @@ test("no page has anything written inside it, or speaks of signing in, a newslet
   }
 });
 
-test("the content policy: this site, the old server's files, and the three video services", () => {
-  const want = ["img-src 'self' data: https://catholiccourses.org", "media-src 'self' https://catholiccourses.org", "frame-src 'self' https://www.youtube-nocookie.com https://iframe.mediadelivery.net https://videos.sproutvideo.com", "default-src 'self'"];
+test("the content policy: this site and the three video services, nothing from the old server", () => {
+  const want = ["img-src 'self' data:", "media-src 'self'", "frame-src 'self' https://www.youtube-nocookie.com https://iframe.mediadelivery.net https://videos.sproutvideo.com", "default-src 'self'", "object-src 'none'", "form-action 'none'"];
   for (const [u, r] of shown) {
-    assert.equal(r.policy, sitePolicy("https://catholiccourses.org"), u);
+    assert.equal(r.policy, sitePolicy(), u);
     for (const line of want) assert.ok(r.policy.split("; ").includes(line), line);
-    assert.doesNotMatch(r.policy, /unsafe|script-src/);
+    assert.doesNotMatch(r.policy, /unsafe|script-src|catholiccourses/);
   }
-  assert.ok(sitePolicy("https://old.example").includes("media-src 'self' https://old.example;"), "made from OLD_SITE");
+  assert.ok(sitePolicy("https://old.example").includes("media-src 'self' https://old.example;"), "the old server only while OLD_SITE is set");
 });
 
 test("another service's video is not loaded until it is tapped", () => {
@@ -106,10 +107,44 @@ test("another service's video is not loaded until it is tapped", () => {
   for (const f of with_) assert.match(pages.get(`/${f.kind}/${f.slug}/`).html, /<a class="shot" href="https:\/\/(www\.youtube-nocookie\.com|iframe\.mediadelivery\.net|videos\.sproutvideo\.com)\/[^"]+" data-embed/, f.slug);
 });
 
-test("the old server still has the files: /content/ is sent on to it", async () => {
-  const r = await get("/content/media/2023/03/a.mp4?v=1");
-  assert.equal(r.status, 302);
-  assert.equal(r.headers.get("location"), "https://catholiccourses.org/content/media/2023/03/a.mp4?v=1");
+// a stand-in for the storage: one video of 10 bytes
+const bucket = (files) => {
+  const meta = (key, range) => {
+    const body = files[key]; if (body == null) return null;
+    const o = { size: body.length, httpEtag: '"e"', writeHttpMetadata: (h) => h.set("content-type", "video/mp4") };
+    if (range === undefined) return o;                                  // head()
+    const m = /bytes=(\d+)-(\d*)/.exec(range || ""), from = m ? +m[1] : 0, to = m && m[2] ? +m[2] : body.length - 1;
+    return { ...o, body: body.slice(from, to + 1), ...(m ? { range: { offset: from, length: to - from + 1 } } : {}) };
+  };
+  return { head: async (k) => meta(k), get: async (k, o = {}) => meta(k, o.range ? o.range.get("range") : null) };
+};
+const A = "/content/media/2023/03/a.mp4", MEDIA = bucket({ "content/media/2023/03/a.mp4": "0123456789", "content/media/2023/04/Meat-Consumption.mp4": "x" });
+const ask = (p, env = {}, init = {}, host = "catholiccourses.org") => worker.fetch(new Request(`https://${host}${p}`, init), { ASSETS: assets, MEDIA, ...env });
+
+test("the old files come from this site's own storage, whole or in part (so a video can be scrubbed)", async () => {
+  let r = await ask(A);
+  assert.equal(r.status, 200); assert.equal(await r.text(), "0123456789");
+  assert.equal(r.headers.get("content-type"), "video/mp4"); assert.equal(r.headers.get("accept-ranges"), "bytes"); assert.equal(r.headers.get("content-length"), "10");
+  r = await ask(A, {}, { headers: { range: "bytes=2-5" } });
+  assert.equal(r.status, 206); assert.equal(await r.text(), "2345"); assert.equal(r.headers.get("content-range"), "bytes 2-5/10"); assert.equal(r.headers.get("content-length"), "4");
+  r = await ask(A, {}, { method: "HEAD" });
+  assert.equal(r.status, 200); assert.equal(r.headers.get("content-length"), "10"); assert.equal(await r.text(), "");
+  assert.equal((await ask("/content/media/2023/03/none.mp4")).status, 404, "not there, and no old server: not found");
+  assert.equal((await ask("/content/media/2023/04/Meat-Consumption..mp4")).status, 200, "the one name with two dots is kept with one");
+  assert.equal(storeKey("/content/images/2023/a%20b..png"), "content/images/2023/a b.png");
+});
+
+test("only while OLD_SITE is set is a missing file sent on to the old server, never to itself", async () => {
+  const r = await ask("/content/media/x.mp4?v=1", { OLD_SITE: "https://old.example" });
+  assert.equal(r.status, 302); assert.equal(r.headers.get("location"), "https://old.example/content/media/x.mp4?v=1");
+  assert.equal((await ask("/content/media/x.mp4", { OLD_SITE: "https://catholiccourses.org" })).status, 404, "this site is that server: no loop");
+  assert.equal((await ask(A, { OLD_SITE: "https://old.example" })).status, 200, "what is here is served from here");
+});
+
+test("every file the old pages use has been copied into the storage (old-site/moved.txt)", () => {
+  const all = contentFiles(), done = moved();
+  assert.ok(all.length > 300);
+  assert.deepEqual(all.filter((u) => !done.has(u)), [], "run node courses/old-site/move-files.mjs");
 });
 
 test("a finished quiz is kept in this browser only, in the shape the other pages read", () => {

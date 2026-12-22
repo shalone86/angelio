@@ -13,7 +13,7 @@ import { lesson3dFiles } from "../../tools/lesson3d-sync.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, "..", ".."), PUB = path.join(HERE, "..", "public");
 const { lessons } = JSON.parse(fs.readFileSync(path.join(PUB, "data", "lessons.json"), "utf8"));
 const site = JSON.parse(fs.readFileSync(path.join(PUB, "data", "site.json"), "utf8"));
-const get = (p, init) => worker.fetch(new Request(`https://catholiccourses.org${p}`, init), { ASSETS: assets, OLD_SITE: "https://catholiccourses.org" });
+const get = (p, init) => worker.fetch(new Request(`https://catholiccourses.org${p}`, init), { ASSETS: assets });
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const shown = (t) => esc(curly(t));
 
