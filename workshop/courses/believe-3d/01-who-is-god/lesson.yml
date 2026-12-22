@@ -15,7 +15,7 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#1a2b78", "#354fb8", "#5f49ba"]
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
   cam: [0.30, 0.24, 1.0]
   hero:
     - { kit: globe, pos: [-0.26, 0, 0.04], face: -0.35, scale: 1.38 }

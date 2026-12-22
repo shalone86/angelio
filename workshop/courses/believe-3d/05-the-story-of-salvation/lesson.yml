@@ -19,7 +19,7 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#1c2f6e", "#4a78c8", "#ffe2a0"]
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
   title: "The Story of Salvation"
   lead: "From Adam to Jesus"
   cam: [0.0, 0.2, 1.0]
