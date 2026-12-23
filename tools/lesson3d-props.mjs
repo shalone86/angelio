@@ -181,9 +181,15 @@ export const LESSON3D_PROPS = {
   "resting-camel": { slug: "lesson-resting-camel", file: "history-pentecost.js", needs: ["how-we-live.js"] },
   "grape-basket": { slug: "lesson-grape-basket", file: "history-pentecost.js", needs: ["how-we-live.js"] },
   "clay-lamp": { slug: "lesson-clay-lamp", file: "history-pentecost.js", needs: ["how-we-live.js"] },
-  bandura: { slug: "lesson-bandura", file: "party-pray.js", needs: ["how-we-live.js"] },
-  "hand-drum": { slug: "lesson-hand-drum", file: "party-pray.js", needs: ["how-we-live.js"] },
-  tambourine: { slug: "lesson-tambourine", file: "party-pray.js", needs: ["how-we-live.js"] },
+  bandura: { slug: "lesson-bandura", file: "party.js", needs: ["how-we-live.js"] },
+  "hand-drum": { slug: "lesson-hand-drum", file: "party.js", needs: ["how-we-live.js"] },
+  tambourine: { slug: "lesson-tambourine", file: "party.js", needs: ["how-we-live.js"] },
+  "accordion": { slug: "lesson-accordion", file: "party-celebrate.js", needs: ["how-we-live.js"] },
+  "hand-bell": { slug: "lesson-hand-bell", file: "party-celebrate.js", needs: ["how-we-live.js"] },
+  "party-star": { slug: "lesson-party-star", file: "party-celebrate.js", needs: ["how-we-live.js"] },
+  "ribbon-pole": { slug: "lesson-ribbon-pole", file: "party-celebrate.js", needs: ["how-we-live.js"] },
+  "season-cross": { slug: "lesson-season-cross", file: "party-celebrate.js", needs: ["how-we-live.js"] },
+  "christmas-crib": { slug: "lesson-christmas-crib", file: "party-celebrate.js", needs: ["how-we-live.js"] },
   "house-table": { slug: "lesson-house-table", file: "history-pentecost.js", needs: ["how-we-live.js"] },
 };
 
