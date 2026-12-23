@@ -1,0 +1,75 @@
+# TRY-OUT ONLY, not a lesson (docs/wip/adult-look/): the grown-up host as real cast. The engine walks him (its own
+# route code), seats him, kneels him and turns his head, from his two character files (tall-cast.mjs). No voice.
+# `speed: 0.62` on his walks: his step is 0.29 m and the engine takes about two steps a second, so his feet don't slide.
+title: Host as cast
+slug: adult-mock-host-cast
+status: draft
+course: adult-mock
+number: 4
+kits: [gallery, adult-mock, latin, tall-styles]
+kicker: Try-out
+images:
+  prodigal: { file: images/prodigal.jpg, credit: "Rembrandt, The Return of the Prodigal Son (about 1668), Hermitage. Wikimedia Commons" }
+stage:
+  set: gallery-poses
+  key: { from: [-3.0, 3.2, -0.3], at: [0.8, 0.7, -0.3], power: 2.0, angle: 0.62, bounce: [1.9, 0.3, 0.4] }
+  marks:
+    guide: { pos: [1.75, 0, -1.9], face: -1.9 }
+    seat: { pos: [0.3, 0, 0.84], face: 3.1416 }
+  shots:
+    guide: { pos: [-0.25, 1.0, 0.75], look: [1.2, 0.78, -2.2] }
+    walk: { pos: [-1.3, 1.0, 1.45], look: [1.0, 0.72, -0.7] }
+    bench: { pos: [-1.3, 0.9, -0.5], look: [0.35, 0.6, 0.95] }
+  props:
+    art: { kit: painting, mark: painting, image: prodigal, dim: 0.8 }
+  cast:
+    host: { body: man, figure: tall-host-idle, size: 0.9302, mark: guide, look: { eyes: "#2a1a10", hair: "#2e1c10" } }
+  away:
+    church:
+      set: church-poses
+      key: { from: [-2.8, 3.8, -3.2], at: [0, 0.7, -1.0], power: 1.85, angle: 0.45, keep: 0.1, bounce: [0.8, 0.3, -0.4] }
+      marks:
+        nave: { pos: [0, 0, 1.7], face: 3.1416 }
+        rail: { pos: [0, 0, -1.15], face: 3.1416 }
+      shots:
+        aisle: { pos: [-1.3, 1.15, -2.7], look: [0, 0.75, 0.4] }
+        see: { pos: [-1.75, 0.95, -2.35], look: [-0.05, 0.58, -1.15] }
+      cast:
+        host-c: { body: man, figure: tall-host-idle, size: 0.9302, mark: nave, look: { eyes: "#2a1a10", hair: "#2e1c10" } }
+    candles:
+      set: church-poses
+      key: { from: [-1.3, 3.0, 5.0], at: [-2.6, 0.9, 3.25], power: 1.85, angle: 0.45, keep: 0.1, bounce: [-2.2, 0.3, 2.6] }
+      marks: { rack: { pos: [-2.6, 0, 3.15], face: 0.15 } }
+      shots: { see: { pos: [-0.9, 1.2, 4.35], look: [-2.45, 0.8, 3.3] } }
+      cast:
+        host-m: { body: man, figure: tall-host-idle, size: 0.9302, mark: rack, pose: pray-stand, look: { eyes: "#2a1a10", hair: "#2e1c10" } }
+sections:
+  - id: point
+    hold: 6.5
+    cues:
+      - { at: 0.05, camera: guide, card: none }
+      - { at: 0.9, host: { pose: point } }
+      - { at: 1.9, host: { head: left } }
+      - { at: 4.3, host: { head: ahead } }
+      - { at: 5.5, host: { pose: stand } }
+  - id: sit
+    hold: 10
+    cues:
+      - { at: 0.05, camera: walk }
+      - { at: 0.4, host: { walk: seat, speed: 0.62 } }
+      - { at: 5.36, camera: bench, ease: 0.01 }
+      - { at: 6.3, host: { pose: sit } }
+      - { at: 8.0, host: { head: up } }
+  - id: kneel
+    hold: 9
+    cues:
+      - { at: 0.05, go: church, camera: aisle, card: none }
+      - { at: 0.3, host-c: { walk: rail, speed: 0.62 } }
+      - { at: 4.0, camera: see }
+      - { at: 6.0, host-c: { pose: kneel } }
+      - { at: 7.2, host-c: { head: down } }
+  - id: pray
+    hold: 5
+    cues:
+      - { at: 0.05, go: candles, camera: see, card: none }
+      - { at: 1.5, host-m: { head: down } }

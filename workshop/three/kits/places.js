@@ -15,6 +15,9 @@
 //                               groom, wed-priest, crowns. Shots: crowning, couple. Put PROPS["east-crowns"] at mark
 //                               `crowns`: tap `crowns`; part `lift` raises them over the couple's heads.
 // (Baptism in the Latin church is already SETS.font, in believe.js.)
+// (The chrism and a held baptism candle are in sacraments.js: PROPS["chrism-jar"], SETS["baptism-west"] `held: candle`.)
+//   PROPS["sick-blanket"]       the covers of a sick-bed over someone lying in it (`lie: true`): at the same mark as
+//                               the sleeper (SETS["family-bedroom"] with `bed: single`). As a .vox on his Drawings checklist.
 // People who stand right at a piece touch it on purpose: list them in the lesson's `touch:` (the king and the throne,
 // the priest in the confessional, the couple and their kneelers, the priest and the altar).
 //
@@ -27,6 +30,35 @@
 (function (root) {
   "use strict";
   const { SETS, PROPS } = root.LessonCore;
+
+  // The covers of a sick-bed, over someone lying in it (`lie: true`): put it at the same mark as the sleeper (the set's
+  // `bed`), with the same face. From the chest down to the foot of the bed: a wool blanket that rises over the body and
+  // the feet and hangs over both sides, a white sheet turned down at the top. Made for the tall people (1.2 long, one
+  // block 1.2 / 43) in SETS["family-bedroom"] with `bed: single`; another bed: `half` (blocks from the middle to the
+  // bed's edge, 16) and `foot` (blocks from the feet to the bed's end, 16); `colors: [wool, band]`.
+  // On his Drawings checklist (lesson-sick-blanket).
+  const blanketVox = (wool = "#7a2b2e", band = "#c9a35a", half = 16, foot = 16) => {
+    const v = new root.LessonCore.Vox(), SHEET = "#f4f0e6", W2 = "#74282b", W3 = "#802f30", HANG = 5, Z0 = -29;
+    // the sleeper under it, in blocks: [half width, first row, last row, how high he lies]: chest and arms, legs, toes
+    const BODY = [[8, -34, -20, 4], [6, -19, -3, 4], [5, -2, -1, 6]];
+    const inBody = (x, y, z) => BODY.some(([w, z0, z1, h]) => Math.abs(x + 0.5) <= w && z >= z0 && z <= z1 && y < h);
+    // how high the covers lie: over him and one block round him, then falling away like cloth to the flat of the bed
+    // (steeply at the sides of the feet, gently down the bed: a soft ridge, not a little pyramid)
+    const top = (x, z) => Math.max(0, Math.round(Math.max(...BODY.map(([w, z0, z1, h], i) => h - Math.hypot(Math.max(0, Math.abs(x + 0.5) - w - 1) * (i === 2 ? 2 : 1), Math.max(0, z0 - 1 - z, z - z1 - 1))))));
+    for (let z = Z0; z <= foot; z++) for (let x = -half; x < half; x++) {
+      const side = x === -half || x === half - 1, t = side ? 0 : top(x, z), fold = z <= Z0 + 3;
+      const h = ((x * 7 + z * 13) % 5 + 5) % 5, c = fold ? SHEET : (z >= foot - 6 && z <= foot - 5) || z === foot - 2 ? band : h === 0 ? W2 : h === 3 ? W3 : wool;
+      for (let y = side ? -HANG : 0; y <= t; y++) if (!inBody(x, y, z)) v.set(x, y, z, y === -HANG ? band : c);
+      if (fold && !side) v.set(x, t + 1, z, z === Z0 + 3 ? "#e4dfd2" : SHEET);   // the sheet lies doubled over the blanket's edge
+    }
+    return v;
+  };
+  PROPS["sick-blanket"] = function (THREE, { spec = {} } = {}) {
+    const group = new THREE.Group(), c = spec.colors || [];
+    group.add(blanketVox(c[0], c[1], spec.half, spec.foot).mesh(THREE, spec.size ?? 1.2 / 43));
+    return { group };
+  };
+  PROPS["sick-blanket"].vox = () => blanketVox();
   const hash = (i, j) => (((Math.imul(i + 11, 73856093) ^ Math.imul(j + 7, 19349663)) >>> 0) % 1000) / 1000;
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -81,6 +113,7 @@
     }
     const lamp = box(0.09, 0.09, 0.05, "#3a8a4a", 0, H + 0.02, D / 2 + 0.03, { cast: false, emissive: new THREE.Color("#2fbf5a"), emissiveIntensity: 0.9 });
     const glow = new THREE.PointLight("#ffd8a0", 0.5, 3, 1.4); glow.position.set(2.6, 1.6, 1.5); scene.add(glow);
+    glow.userData.fill = true;   // only there to light the priest's face: Caravaggio light turns it far down (core.js), or he comes out white
     return {
       ...base,
       marks: {
@@ -158,6 +191,8 @@
     const pool = cyl(0.425, 0.425, 0.012, 0.968, new THREE.MeshLambertMaterial({ color: "#58ace8", emissive: new THREE.Color("#204868"), transparent: true, opacity: 0.78, depthWrite: false }), 20); pool.renderOrder = 2;
     const rip = new THREE.Mesh(new THREE.RingGeometry(0.14, 0.18, 18), new THREE.MeshBasicMaterial({ color: "#eefbff", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
     rip.rotation.x = -Math.PI / 2; rip.position.set(fx, 0.98, fz); rip.renderOrder = 3; scene.add(rip);
+    // `water: real` on the room (the grown-up lessons): a dark, clear, moving surface (core.js `water`)
+    const real = opts.water === "real" ? root.LessonCore.water.surface(THREE, pool, { r: 0.425, top: 0.008 }) : null;
     box(0.05, 0.2, 0.02, GOLD2, fx, 0.72, fz + 0.4, { cast: false }); box(0.14, 0.05, 0.02, GOLD2, fx, 0.75, fz + 0.401, { cast: false });
     const flames = [];
     for (let i = 0; i < 3; i++) { const a = Math.PI / 2 + i * Math.PI * 2 / 3 + Math.PI; const x = fx + Math.cos(a) * 0.47, z = fz + Math.sin(a) * 0.47; box(0.035, 0.26, 0.035, "#fbf6ea", x, 1.09, z); flames.push(flameOf(THREE, box, x, 1.25, z)); }
@@ -176,9 +211,11 @@
       shots: { ...base.shots, font: { pos: [0.3, 1.55, 1.9], look: [0, 0.95, -0.3] }, "font-wide": { pos: [0.5, 2.3, 3.6], look: [0, 0.9, -0.8] }, "font-water": { pos: [0.15, 1.7, 0.75], look: [0, 0.95, -0.25] } },
       solids: [...base.solids, [fx, fz, 0.95, 0.95, 1.0], [-1.35, -1.1, 0.46, 0.36, 0.8]], solidNames: [...base.solidNames, "the font", "the oils' table"],
       parts: { ...(base.parts || {}), "font.water": { fade: 1.4, set(k) { water = k; } } },
+      water: real,                                                            // with `water: real`: its `falls` is where something is dipped (baptism-east sets it)
       tick(t, idle) {
         if (base.tick) base.tick(t, idle);
         flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 10 + i * 2) * 0.18; });
+        if (real) { real.tick(idle); rip.visible = false; return; }
         pool.material.emissiveIntensity = 0.8 + Math.sin(idle * 2.2) * 0.2 + water * 0.8;
         const r = (idle * 0.6) % 1; rip.scale.setScalar(0.6 + r * 2.0); rip.material.opacity = water * (1 - r) * 0.8;
       },
@@ -232,7 +269,9 @@
   };
 
   // The two wedding crowns. At mark `crowns` (the tray). Tap `crowns`; part `lift` carries them over the couple's heads.
-  PROPS["east-crowns"] = function (THREE, { glow }) {
+  // For the tall people (their heads are higher and smaller): `over: 1.21, size: 0.78` on the prop's line.
+  PROPS["east-crowns"] = function (THREE, { glow, spec = {} }) {
+    const over = spec.over ?? 1.27, big = spec.size ?? 1.37;               // how high they end, and how big (1 = as made)
     const group = new THREE.Group();
     const gold = new THREE.MeshPhongMaterial({ color: GOLD, emissive: "#5a3e06", shininess: 80 }), red = new THREE.MeshLambertMaterial({ color: "#a8202c" });
     const crown = (i) => {
@@ -251,9 +290,9 @@
     let lift = 0;
     const place = (idle) => crowns.forEach((c, i) => {
       const p = smooth(lift), [rx, ry, rz] = c.rest;
-      const tx = COUPLE[i][0] - CROWN_TABLE[0], ty = 1.27 - 0.77, tz = COUPLE[i][1] - CROWN_TABLE[2];
+      const tx = COUPLE[i][0] - CROWN_TABLE[0], ty = over - 0.77, tz = COUPLE[i][1] - CROWN_TABLE[2];
       c.g.position.set(rx + (tx - rx) * p, ry + (ty - ry) * p + Math.sin(p * Math.PI) * 0.35 + (p > 0.99 ? Math.sin((idle || 0) * 1.6 + i) * 0.012 : 0), rz + (tz - rz) * p);
-      c.g.scale.setScalar(0.62 + 0.75 * p);                                 // full size over their heads (his people's heads are big)
+      c.g.scale.setScalar(0.62 + (big - 0.62) * p);                         // full size over their heads (his people's heads are big)
       c.sh.material.uniforms.amt.value = 0.15 + p * 0.5;
     });
     place(0);

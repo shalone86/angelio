@@ -49,6 +49,191 @@ const sample = {
   claims: [{ says: "Advent gets us ready for two comings.", in: ["comings"], quotes: [{ from: "ccc", cite: "CCC 524", text: "the faithful renew their ardent desire" }] }],
 };
 
+test("3D cast: a poses file with frames 13 to 15 walks on four frames and can pray standing up; his 12 frames are as before", () => {
+  const C = loadCore(), one = (n) => [[0, 0.5 + n, 0, "#111111"]];
+  const tall = C.sheetFrames(Array.from({ length: 16 }, (_, i) => ([0, 2, 3, 4, 5, 12, 13, 14, 15].includes(i) ? one(i) : [])), "#0066ff").ids;
+  assert.deepEqual([...tall.walk], [2, 13, 3, 14]);                       // stride, the foot coming through, stride, the other foot
+  assert.deepEqual([...tall["pray-stand"]], [15]);
+  assert.deepEqual([...tall.point], [12]);
+  const his = C.sheetFrames(Array.from({ length: 12 }, (_, i) => one(i)), "#0066ff").ids;
+  assert.deepEqual([...his.walk], [2, 3]);
+  assert.equal(his["pray-stand"], undefined);                         // the engine shows him standing
+  assert.ok("pray-stand" in C.POSES);
+  // 16 to 22: the poses of the other sacraments; a sheet without them keeps his reach frame for `pour` and stands for the rest
+  const rites = C.sheetFrames(Array.from({ length: 24 }, (_, i) => ([0, 7, 16, 17, 18, 19, 20, 21, 22, 23].includes(i) ? one(i) : [])), "#0066ff").ids;
+  assert.deepEqual(["lay", "anoint", "anoint-low", "offer", "pour", "elevate", "bow", "anoint-child"].map((n) => rites[n][0]), [16, 17, 18, 19, 20, 21, 22, 23]);
+  assert.deepEqual([...his.pour], [7]);
+  for (const n of ["lay", "anoint", "anoint-low", "anoint-child", "offer", "elevate", "bow"]) { assert.equal(his[n], undefined); assert.ok(n in C.POSES); }
+  // His own pointing frame (12) is what he points with, tall frames or not. (A slip once joined "else, make a pointing
+  // pose from his reach" to the line for frame 15: every one of his people then pointed with a made pose, not his own.)
+  const pointing = C.sheetFrames(Array.from({ length: 13 }, (_, i) => one(i)), "#0066ff");
+  assert.equal(pointing.ids.point[0], 12);
+  assert.match(fs.readFileSync(path.join(THREE, "core.js"), "utf8"), /if \(has\(12\)\) ids\.point = \[12\];\n\s*else if \(has\(7\)\) \{/, "the made pointing pose is only for a body without frame 12");
+});
+
+test("3D cast: a doubled head (the grown-up host) turns whole, chin and beard too; his own head splits as before", () => {
+  const C = loadCore(), EYE = "#0066ff", HAIR = "#255359", SKIN = "#cccc99", SHIRT = "#ffcc99";
+  // a little man like his: shirt rows 0 to 3, a beard row in front of the shirt's top, chin, eyes (two deep), hair
+  const man = [];
+  for (let y = 0; y < 4; y++) for (let x = -1; x <= 1; x++) for (let z = -1; z <= 0; z++) man.push([x, y + 0.5, z, SHIRT]);
+  for (let x = -1; x <= 1; x++) man.push([x, 3.5, 1, HAIR]);
+  for (let y = 4; y < 8; y++) for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++)
+    man.push([x, y + 0.5, z, y === 5 && x !== 0 && z >= 0 ? EYE : y >= 6 || z < 0 ? HAIR : SKIN]);
+  const small = C.splitHead(man, EYE, 1, HAIR);
+  assert.equal(small.neck, 4);
+  assert.equal(small.head.length, 3 + 4 * 9);                         // the beard row and the four rows of the head
+  assert.ok(small.body.every((c) => c[3] === SHIRT));
+  // the same man, every block made 2 x 2 x 2 (centers on the half, as his files come in)
+  const twice = man.flatMap(([x, y, z, c]) => [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [2 * x + (i & 1) - 0.5, 2 * (y - 0.5) + ((i >> 1) & 1) + 0.5, 2 * z + ((i >> 2) & 1) - 0.5, c]));
+  const big = C.splitHead(twice, EYE, 2, HAIR);
+  assert.ok(big, "32 eye blocks are still his two eyes");
+  assert.equal(big.neck, 8);
+  assert.equal(big.head.length, 8 * small.head.length);
+  assert.ok(big.body.every((c) => c[3] === SHIRT));
+  // a tall hat on one of his 8-high people (eyes one row high) keeps the neck it had
+  const hat = [...man, ...[8, 9, 10, 11, 12, 13].map((y) => [0, y + 0.5, 0, "#ffffff"])];
+  assert.equal(C.splitHead(hat, EYE, 2, HAIR).neck, 5.5 + 4 - 7);
+});
+
+/** The few three.js pieces a skin is made of (real numbers, no drawing). */
+function tinyThree() {
+  class Color { set(c) { if (c instanceof Color) { this.r = c.r; this.g = c.g; this.b = c.b; } else { const n = parseInt(String(c).slice(1), 16); this.r = (n >> 16) / 255; this.g = ((n >> 8) & 255) / 255; this.b = (n & 255) / 255; } return this; } }
+  class BufferAttribute { constructor(array, size) { this.array = array; this.itemSize = size; } setXYZ(i, x, y, z) { this.array.set([x, y, z], i * 3); } }
+  class BufferGeometry { constructor() { this.attributes = {}; } setAttribute(k, a) { this.attributes[k] = a; } setIndex(a) { this.index = a; } }
+  class Mesh { constructor(geometry, material) { this.geometry = geometry; this.material = material; this.userData = {}; } }
+  class InstancedMesh extends Mesh { constructor(g, m, count) { super(g, m); this.isInstancedMesh = true; this.count = count; } setMatrixAt() {} setColorAt() {} }
+  class Matrix4 { makeTranslation() { return this; } }
+  return { Color, BufferAttribute, BufferGeometry, Mesh, InstancedMesh, Matrix4, BoxGeometry: class {}, MeshLambertMaterial: class {} };
+}
+
+test("3D smooth look: a model is one skin (only the faces that show, corners shared exactly); without it, his cubes as before", () => {
+  const core = loadCore(), T = tinyThree();
+  // an L of three blocks and one more block touching only by a corner (middles at whole and half numbers alike)
+  const cells = [[0.5, 0, 0, "#ff0000"], [1.5, 0, 0, "#00ff00"], [1.5, 1, 0, "#0000ff"], [2.5, 2, 1, "#ffffff"]];
+  assert.ok(core.blocks(T, cells, 0.1, new T.MeshLambertMaterial()).isInstancedMesh, "no smooth asked: cubes");
+  for (const smooth of [true, "soft", "round"]) {
+    const mat = new T.MeshLambertMaterial(), skin = core.blocks(T, cells, 0.1, mat, smooth), g = skin.geometry;
+    assert.ok(!skin.isInstancedMesh && skin.userData.oneSkin && mat.vertexColors, `${smooth}: one plain mesh with its colors on the corners`);
+    // 4 blocks have 24 faces; the L hides 2 pairs (4 faces): 20 show, two triangles each
+    assert.equal(g.index.array.length, 20 * 6, `${smooth}: only the faces that show`);
+    assert.equal(g.attributes.position.array.length, 20 * 4 * 3);
+    // the same corner is the very same number for every face that uses it (no hairline gaps): few distinct corners
+    const P = g.attributes.position.array, seen = new Set();
+    for (let i = 0; i < P.length; i += 3) seen.add(`${P[i]},${P[i + 1]},${P[i + 2]}`);
+    assert.ok(seen.size <= 24, `${smooth}: ${seen.size} different corners for 20 faces (shared ones must match exactly)`);
+    // every face looks outward: its corners go round counter-clockwise seen from outside (the middle of the L is inside)
+    const N = g.attributes.normal.array, I = g.index.array;
+    for (let f = 0; f < I.length; f += 3) {
+      const [a, b, c] = [I[f], I[f + 1], I[f + 2]].map((k) => [P[k * 3], P[k * 3 + 1], P[k * 3 + 2]]);
+      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const face = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      const n = [N[I[f] * 3], N[I[f] * 3 + 1], N[I[f] * 3 + 2]];
+      assert.ok(face[0] * n[0] + face[1] * n[1] + face[2] * n[2] > 0, `${smooth}: a face is wound the wrong way round`);
+      assert.ok(Math.abs(Math.hypot(...n) - 1) < 1e-4, `${smooth}: a normal isn't length 1`);
+    }
+    // repainting one block (the sad eye does this) changes its faces and nobody else's
+    const C = g.attributes.color.array, reds = () => { let k = 0; for (let i = 0; i < C.length; i += 3) if (C[i] === 1 && C[i + 1] === 0 && C[i + 2] === 0) k++; return k; };
+    assert.equal(reds(), 5 * 4, "the first block shows five faces");
+    skin.setColorAt(0, new T.Color().set("#00ff00"));
+    assert.equal(reds(), 0); assert.ok(g.attributes.color.needsUpdate);
+  }
+  // flat faces keep their own straight normals; soft ones lean
+  const flat = core.blocks(T, cells, 0.1, new T.MeshLambertMaterial(), true).geometry.attributes.normal.array;
+  assert.ok(flat.every((v) => v === 0 || Math.abs(v) === 1), "flat: every normal is straight along one axis");
+  const soft = core.blocks(T, cells, 0.1, new T.MeshLambertMaterial(), "soft").geometry.attributes.normal.array;
+  assert.ok(soft.some((v) => v !== 0 && Math.abs(v) < 0.99), "soft: corners lean the way the model slopes");
+});
+
+test("3D missal look (`cards: missal`): the missal kit brings a face for every letter weight the player asks for", () => {
+  const core = loadCore(["missal"]);
+  const have = new Set(core.missalFaces.map((f) => `${f.family}|${f.weight}|${f.style}`));
+  const src = fs.readFileSync(path.join(THREE, "player.js"), "utf8"), family = { FONT_T: "Missal", FONT_D: "Missal Display" };
+  const asked = new Set();
+  // c.font = `800 ${fs}px ${FONT_T}`, `${hl ? 900 : 700} …`, `italic 800 …`
+  for (const m of src.matchAll(/`(italic )?([^`]*?)px \$\{(FONT_[DT])\}`/g)) for (const w of m[2].match(/\b[1-9]00\b/g) || []) asked.add(`${family[m[3]]}|${w}|${m[1] ? "italic" : "normal"}`);
+  // fitFont(c, text, width, [sizes], 800, FONT_D)
+  for (const m of src.matchAll(/\], (\d+), (FONT_[DT])\)/g)) asked.add(`${family[m[2]]}|${m[1]}|normal`);
+  assert.ok(asked.size >= 4, "the player's fonts were found");
+  for (const a of asked) assert.ok(have.has(a), `the player asks for ${a.replaceAll("|", " ")}: add that face in tools/missal-kit.mjs (or use 700, 800 or 900)`);
+  assert.ok(src.includes('LESSON.cards === "missal"'), "the look is asked for with `cards: missal`");
+});
+
+test("3D missal look: the page's controls follow too, only for `cards: missal` lessons", () => {
+  const page = fs.readFileSync(path.join(THREE, "page.html"), "utf8"), player = fs.readFileSync(path.join(THREE, "player.js"), "utf8");
+  assert.match(page, /body\.missal \.btn\{/);
+  assert.match(player, /const MISSAL = LESSON\.cards === "missal"/);
+  assert.deepEqual(player.match(/.*classList\.add\("missal"\)/g)?.map((l) => l.trim()), ['if (MISSAL) document.body.classList.add("missal")']);
+  // a true/false statement gets its paper slip only in the missal look, and never in the recap (its own panel is there)
+  assert.match(player, /if \(MISSAL && tf && !a\.recapOf\) \{/);
+});
+
+test("3D rooms: `caravaggio:` turns the room's lights down and adds one warm shadow-casting spot; a lesson's own marks and shots join the set's", () => {
+  const C = loadCore();
+  class Color { constructor(c) { this.c = c; } }
+  class Fog { constructor(c, near, far) { Object.assign(this, { c, near, far }); } }
+  class Obj { constructor() { this.position = { set: (...a) => { this.at = a; } }; this.userData = {}; } }
+  class SpotLight extends Obj { constructor(color, intensity) { super(); Object.assign(this, { isLight: true, isSpotLight: true, color, intensity, castShadow: false, target: new Obj() }); this.shadow = { mapSize: { set() {} }, camera: {} }; } }
+  class PointLight extends Obj { constructor(color, intensity) { super(); Object.assign(this, { isLight: true, isPointLight: true, color, intensity }); } }
+  const T = { Color, Fog, SpotLight, PointLight };
+  const made = () => {
+    const sun = { isLight: true, intensity: 1, castShadow: true, userData: {} }, candle = { isLight: true, isPointLight: true, intensity: 1, userData: {} };
+    const lamp = { isLight: true, isPointLight: true, intensity: 1, userData: { fill: true } }, pew = { userData: {} };
+    const all = [sun, candle, lamp, pew];
+    return { sun, candle, lamp, all, scene: { traverse: (f) => all.forEach(f), add: (...o) => all.push(...o) } };
+  };
+  C.SETS["test-room"] = () => ({ marks: { door: { pos: [0, 0, 0] }, seat: { pos: [1, 0, 0] } }, shots: { wide: { pos: [0, 2, 5], look: [0, 1, 0] } }, solids: [], parts: {} });
+
+  const plain = made(), set0 = C.room(T, plain.scene, { set: "test-room" });
+  assert.deepEqual([plain.sun.intensity, plain.candle.intensity, plain.all.length], [1, 1, 4], "a room without it is lit as before");
+  assert.deepEqual(Object.keys(set0.marks), ["door", "seat"]);
+
+  const r = made(), set = C.room(T, r.scene, {
+    set: "test-room", caravaggio: { from: [1, 3, 1], at: [2, 1, 0], bounce: [0, 0.3, 0] },
+    marks: { seat: { pos: [2, 0, 0] }, line: { pos: [3, 0, 0] } }, shots: { close: { pos: [0, 1, 2], look: [0, 1, 0] } },
+  });
+  assert.deepEqual([r.sun.intensity, r.candle.intensity, r.lamp.intensity].map((v) => +v.toFixed(2)), [0.16, 0.7, 0.2], "the room's light to 16%, candles to 70%, a fill lamp (userData.fill) to 20%");
+  assert.equal(r.sun.castShadow, false, "the room's own lights stop casting shadows (two shadow lights mix up)");
+  const spots = r.all.filter((o) => o.isSpotLight), bounce = r.all.filter((o) => o.isPointLight && o !== r.candle && o !== r.lamp);
+  assert.equal(spots.length, 1); assert.equal(spots[0].castShadow, true); assert.deepEqual(spots[0].at, [1, 3, 1]); assert.deepEqual(spots[0].target.at, [2, 1, 0]);
+  assert.equal(bounce.length, 1, "the faint warm bounce from the floor");
+  assert.ok(r.scene.background instanceof Color && r.scene.fog instanceof Fog, "the room fades into the dark");
+  assert.equal(JSON.stringify(set.marks), JSON.stringify({ door: { pos: [0, 0, 0] }, seat: { pos: [2, 0, 0] }, line: { pos: [3, 0, 0] } }), "the lesson's marks join the set's, and win");
+  assert.deepEqual(Object.keys(set.shots), ["wide", "close"]);
+});
+
+test("3D quotation over the whole picture (`quotes: motion`): it rests after its last word; candle for a short one, page for a long one", () => {
+  // his wish and his pick, Dec 22, 2026: "a full screen motion graphic for catechism quotes where each word is animating in nicely"
+  const C = loadCore();
+  const mk = (extra, q = {}) => ({ stage: { set: "church", cast: {} }, ...extra, sections: [
+    { id: "q", say: "One two three.", words: [[0.5, 0.8, "One"], [0.9, 1.2, "two"], [1.3, 1.9, "three."]], dur: 2.2, quote: { cite: "Catechism 1", ...q } },
+    { id: "n", say: "Next.", words: [[0.2, 0.6, "Next."]], dur: 1 }] });
+  const len = (l) => { const s = C.compile(l).sections[0]; return +(s.t1 - s.t0).toFixed(2); };
+  assert.equal(len(mk({})), 2.8, "a card over the scene: half a second after the words, as before");
+  assert.equal(len(mk({ quotes: "motion" })), 4.2, "over the whole picture: it stays while its source comes in");
+  assert.equal(len(mk({ quotes: "motion" }, { motion: "off" })), 2.8, "`motion: off` on one quotation: the card, and the card's timing");
+  const own = mk({ quotes: "motion" }); own.sections[0].pad = 0.8;
+  assert.equal(len(own), 3.1, "a section's own `pad:` still wins");
+  const player = fs.readFileSync(path.join(ROOT, "three", "player.js"), "utf8");
+  assert.match(player, /const MOTION = LESSON\.quotes === "motion";/);
+  assert.match(player, /s\.quote\.motion === "page" \|\| s\.quote\.motion === "candle" \? s\.quote\.motion : s\.words\.length <= 20 \? "candle" : "page"/);
+  assert.match(player, /if \(motion\) motionQuote\(c, o, t, qs, qc, kq, motion, W, H\);\n\s+else if \(kq > 0 && qs && MISSAL\)/, "without it, the cards as before");
+  assert.match(player, /if \(o\.cc && kq < 0\.3 /, "no captions under a quotation: it is the text");
+  for (const look of ["candle", "page"]) assert.match(player, new RegExp(`\\n    ${look}\\(c, t, Q, W, H`), `the "${look}" look`);
+});
+
+test("3D thumbnail: `poster: { at }` shows the lesson at that second with only its title, large; without it, the title card as before", () => {
+  const player = fs.readFileSync(path.join(ROOT, "three", "player.js"), "utf8");
+  assert.match(player, /const POSTER = document\.body\.classList\.contains\("poster"\) && LESSON\.poster \? LESSON\.poster : null;/);
+  assert.match(player, /if \(POSTER\) \{ drawPoster\(c, W, H\); c\.restore\(\); return hits; \}/);
+  assert.match(player, /t = Math\.min\(POSTER \? \+POSTER\.at \|\| 0 : 1\.5, TL\.duration\);/);
+});
+
+test("3D quiz list: it shrinks to fit any picture (his note: it ran off the bottom of the video), the finished list wide first", () => {
+  const player = fs.readFileSync(path.join(ROOT, "three", "player.js"), "utf8");
+  assert.match(player, /return 28 \* z \+ total <= H - \(H < 600 \? 84 : 122\);/);
+  assert.match(player, /if \(!fits\(false, learned \? 18 : 10\) && learned\) fits\(true, 10\);/);
+});
+
 test("3D lines: each say and recap line, with its choices and its right answer (counted from 1)", () => {
   const lines = threeLines(sample);
   assert.deepEqual(lines.map((l) => l.name), ["intro", "quote", "comings", "comings-recap", "pick", "pick-recap", "remember", "outro"]);
@@ -110,9 +295,18 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
     const deps = { recording: () => null, ttsUrl: (name) => (fs.existsSync(path.join(dir, "tts", `${name}.m4a`)) ? `tts/${name}.m4a` : null), fileUrl: () => null };
     const { lesson, notes } = playerLesson(info.lesson, readTts(dir), deps, { preview: false });
     assert.deepEqual(notes, [], `${where}: a cue's words aren't in its line`);
+    // a tall person's look is painted on the model itself: the engine finds the head and the beard by those colors
+    // (his note, Dec 22, 2026: the groom's beard stayed on his shirt when he turned his head); and no music there
+    for (const [who, c] of [...Object.entries(lesson.stage.cast ?? {}), ...Object.values(lesson.stage.away ?? {}).flatMap((a) => Object.entries(a?.cast ?? {}))]) {
+      if (!/^tall-/.test(c.figure ?? "")) continue;
+      const colors = new Set((Array.isArray(c.cells?.[0]?.[0]) ? c.cells.flat() : c.cells ?? []).map((x) => String(x[3]).toLowerCase()));
+      for (const k of ["skin", "hair", "eyes"]) assert.ok(colors.has(c.look?.[k]), `${where}: ${who}'s ${k} (${c.look?.[k]}) isn't on the model`);
+    }
+    if (/grown-ups-3d/.test(where)) assert.equal(info.lesson.music, undefined, `${where}: no music in a grown-up lesson (his note, Dec 22, 2026)`);
+    if (/grown-ups-3d/.test(where)) assert.equal(info.lesson.quotes, "motion", `${where}: a grown-up lesson's quotations take the whole picture (his pick, Dec 22, 2026)`);
     const C = loadCore(kitNames(info.lesson));
     const tl = C.compile(lesson); // throws on a cue word that isn't in the line, a wrong pose, a question with no right answer
-    const set = C.SETS[lesson.stage.set]?.(fakeThree(), fakeThree(), lesson.stage);   // the room is built from its spec (table, cast seats)
+    const set = C.SETS[lesson.stage.set] && C.room(fakeThree(), fakeThree(), lesson.stage);   // the room is built from its spec (table, cast seats, the lesson's own marks and shots)
     assert.ok(set, `${where}: no room "${lesson.stage.set}"`);
     const props = {};
     for (const [name, p] of Object.entries(lesson.stage.props ?? {})) {
@@ -138,7 +332,7 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
     // away scenes (`stage.away`, cut to with `go:`): their own rooms, shots and parts
     const away = {};
     for (const [name, a] of Object.entries(lesson.stage.away ?? {})) {
-      away[name] = C.SETS[a.set]?.(fakeThree(), fakeThree(), a); assert.ok(away[name], `${where}: no room "${a.set}" for away scene ${name}`);
+      away[name] = C.SETS[a.set] && C.room(fakeThree(), fakeThree(), a); assert.ok(away[name], `${where}: no room "${a.set}" for away scene ${name}`);
       for (const [pn, p] of Object.entries(a.props ?? {})) {                     // props there, on that scene's marks
         assert.ok(C.PROPS[p.kit], `${where}: prop ${pn} has no kit "${p.kit}"`);
         assert.ok(away[name].marks[p.mark], `${where}: prop ${pn} stands on no mark "${p.mark}" in ${a.set}`);
@@ -210,6 +404,37 @@ test("the Script tab's edits change a 3D lesson's line and choices, and never a 
   const quote = threeLines(L).find((l) => l.quote);
   assert.throws(() => applyEdits(dir, [{ section: quote.name, text: "Something else" }]), /quotation/);
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("3D video frames: the cards are drawn over the 3D picture, never on a wiped canvas (both ways of making the video)", () => {
+  // drawOverlay() clears its canvas for the screen (the overlay has a canvas of its own there). A video frame has the 3D
+  // picture on its canvas already (Dec 21, 2026: videos came out black with cards), so both exports draw the words on a
+  // canvas of their own and lay that over the picture; a script that draws straight on the frame says over: true.
+  const player = fs.readFileSync(path.join(THREE, "player.js"), "utf8"), exp = fs.readFileSync(path.join(THREE, "export.js"), "utf8");
+  assert.match(player, /if \(!o\.over\) c\.clearRect\(0, 0, W, H\);/);
+  for (const [name, src] of [["player.js", player], ["export.js", exp]]) {
+    const calls = [...src.matchAll(/(\w+)\.drawImage\(xc, 0, 0\);\s*(?:P\.)?drawOverlay\((\w+), ([^;]*)\);\s*(\w+)\.drawImage\((\w+), 0, 0\);/g)];
+    assert.ok(calls.length === 1, `${name}: one video frame loop`);
+    const [, frame, words, , onto, from] = calls[0];
+    assert.notEqual(words, frame, `${name}: the words are not drawn on the frame itself (that wipes the picture)`);
+    assert.equal(onto, frame, `${name}: the words are laid over the frame`);
+    assert.match(src, new RegExp(`${from} = (?:P\\.)?newCanvas\\(W, H\\), ${words} = ${from}\\.getContext\\("2d"\\)`), `${name}: the words have a canvas of their own`);
+  }
+});
+
+test("3D speech check: what Whisper hears against the script, word by word; marks, capitals and small numbers don't count", needsYaml, async () => {
+  const { sounds, differences } = await import("../scripts/three-speech-check.mjs");
+  const said = sounds("Only God forgives sins. ... by virtue of his divine authority he gives this power to men, 3 times.");
+  assert.deepEqual(differences(said, sounds(" Only God forgives sins by virtue of his divine authority. He gives this power to men three times")), []);
+  assert.deepEqual(differences(said, sounds("Only God forgive sins by virtue of his authority he gives this power to men three times")),
+    [{ said: ["forgives"], heard: ["forgive"] }, { said: ["divine"], heard: [] }]);
+  assert.deepEqual(differences(sounds("Christ – Our Pascha"), sounds("Christ, our Pasca!")), [{ said: ["pascha"], heard: ["pasca"] }]);
+  assert.deepEqual(differences(sounds("the penitent’s three acts"), sounds("The penitent's three acts.")), []);
+  assert.deepEqual(differences(sounds("Christ himself, our Saviour, at this hour"), sounds("Christ Himself, our Savior, at this hour.")), []);
+  // the voice itself: a "sentence" with nothing to say (the "..." of a shortened quotation) is a pause, never sent to a voice
+  const py = fs.readFileSync(path.join(THREE, "voice.py"), "utf8");
+  assert.match(py, /if not silent\(x\):\s+by\.setdefault\(who/);          // whoever talks, the "..." goes to no voice
+  assert.match(py, /if silent\(sent\):/);
 });
 
 test("the lesson animals in core.js match the games' (run node tools/lesson-animals.mjs)", async () => {

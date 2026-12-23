@@ -1,0 +1,6 @@
+slug: grown-ups-3d
+title: For Grown-Ups (3D)
+# The grown-up lessons (Dec 2026): topics the kids series doesn't cover (confession, marriage…), in the grown-up look
+# (the tall people, Caravaggio light, missal cards: docs/wip/adult-look/README.md). Made here, shown on
+# catholiccourses.org. Never sent to Watch & Sing, which is for kids: `watch: false` makes "Approve and send" refuse.
+watch: false

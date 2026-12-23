@@ -1,0 +1,2434 @@
+// Lesson core: turns a lesson file into a timeline, and the timeline into a three.js scene at any moment t.
+// Everything on screen is a pure function of t (plus `idle`, used only for flicker and breathing), so the player can
+// pause for a child's tap, seek anywhere, and the MP4 export can step frame by frame and get the same picture.
+// No DOM here: the same file runs in the browser and in node (headless tests). three.js r128 (Angelio's vendored copy).
+(function (root) {
+  "use strict";
+
+  // ───────── little helpers ─────────
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const lerp = (a, b, k) => a + (b - a) * k;
+  // ───────── keeping clear of the furniture (the same code as the games': kit/steer.js is the master) ─────────
+  // <route>
+  const grow = (w, by) => ({ x0: w.x - w.w / 2 - by, x1: w.x + w.w / 2 + by, z0: w.z - w.d / 2 - by, z1: w.z + w.d / 2 + by });
+  const within = (b, x, z) => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1;
+  /** Does the straight walk from (ax, az) to (bx, bz) go through box b (not just along its edge)? */
+  function crosses(b, ax, az, bx, bz) {
+    let t0 = 0, t1 = 1;
+    for (const [p, d, lo, hi] of [[ax, bx - ax, b.x0, b.x1], [az, bz - az, b.z0, b.z1]]) {
+      if (Math.abs(d) < 1e-9) { if (p <= lo || p >= hi) return false; continue; }
+      let u0 = (lo - p) / d, u1 = (hi - p) / d;
+      if (u0 > u1) [u0, u1] = [u1, u0];
+      t0 = Math.max(t0, u0); t1 = Math.min(t1, u1);
+      if (t1 - t0 < 1e-9) return false;
+    }
+    return true;
+  }
+
+  /** Is the straight walk from `from` to `to` clear of every wall, for someone `r` wide (half their width)? */
+  function clearWalk(from, to, walls = [], r = 0) {
+    return walls.every((w) => !crosses(grow(w, r), from.x, from.z, to.x, to.z));
+  }
+
+  /**
+   * The way from `from` to `to` round the walls, for someone `r` wide: [{ x, z }, …] to walk to in turn, ending at `to`.
+   * Straight there when nothing is in the way (so a walk that was already clear doesn't change); else the shortest way
+   * round the walls' corners, `pad` clear of them. A wall either end is already standing in may be walked out of (or
+   * into): the way is only kept clear of the others. If there is no way round at all, straight there (never stuck).
+   */
+  function routeAround(from, to, walls = [], r = 0, pad = 0.25) {
+    const end = { x: to.x, z: to.z };
+    if (!walls.length) return [end];
+    const hard = walls.map((w) => grow(w, r)), soft = walls.map((w) => grow(w, r + pad));
+    const mine = new Set(hard.filter((b) => within(b, from.x, from.z) || within(b, to.x, to.z)));
+    const clear = (a, b) => hard.every((h) => mine.has(h) || !crosses(h, a.x, a.z, b.x, b.z));
+    if (clear(from, end)) return [end];
+    const nodes = [from, end];
+    for (const s of soft) for (const [x, z] of [[s.x0, s.z0], [s.x0, s.z1], [s.x1, s.z0], [s.x1, s.z1]]) if (!hard.some((h) => within(h, x, z))) nodes.push({ x, z });
+    const n = nodes.length, far = Array(n).fill(Infinity), prev = Array(n).fill(-1), done = Array(n).fill(false);
+    far[0] = 0;
+    for (;;) {
+      let u = -1;
+      for (let i = 0; i < n; i++) if (!done[i] && far[i] < Infinity && (u < 0 || far[i] < far[u])) u = i;
+      if (u < 0 || u === 1) break;
+      done[u] = true;
+      for (let v = 1; v < n; v++) {
+        if (done[v]) continue;
+        const d = far[u] + Math.hypot(nodes[v].x - nodes[u].x, nodes[v].z - nodes[u].z);
+        if (d < far[v] && clear(nodes[u], nodes[v])) { far[v] = d; prev[v] = u; }
+      }
+    }
+    if (far[1] === Infinity) return [end];
+    const path = [];
+    for (let i = 1; i > 0; i = prev[i]) path.unshift({ x: nodes[i].x, z: nodes[i].z });
+    return path;
+  }
+  // </route>
+  // A walk from one mark to another goes straight there, as always, unless a set's furniture (`solids`) is in the way:
+  // then round its corners (his note, Dec 18: "clipping into things ... fix this once and for all"). WALK_R is slimmer
+  // than anyone, so a walk that was already clear is never changed; a way round keeps WALK_R + WALK_PAD clear.
+  const WALK_R = 0.18, WALK_PAD = 0.3;
+  /** The points to walk to in turn ([[x, z], …], ending at `to`) from `from` ([x, y, z]) to `to`, round `solids` ([x, z, w, d, h]). */
+  function walkWay(from, to, solids) {
+    const walls = (solids || []).map(([x, z, w, d]) => ({ x, z, w, d }));
+    return routeAround({ x: from[0], z: from[2] }, { x: to[0], z: to[2] }, walls, WALK_R, WALK_PAD).map((p) => [p.x, p.z]);
+  }
+  /** Where someone is `k` (0 to 1) of the way along `way` from `from`: { pos, heading }. */
+  function walkAlong(from, way, k) {
+    const pts = [[from[0], from[2]], ...way], lens = way.map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+    let d = lens.reduce((n, l) => n + l, 0) * k, i = 0;
+    while (i < lens.length - 1 && d > lens[i]) d -= lens[i++];
+    const u = lens[i] > 1e-9 ? d / lens[i] : 1, A = pts[i], B = pts[i + 1];
+    return { pos: u >= 1 ? [B[0], 0, B[1]] : [lerp(A[0], B[0], u), 0, lerp(A[1], B[1], u)], heading: Math.atan2(B[0] - A[0], B[1] - A[1]) };
+  }
+  const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
+  const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+
+  // ───────── 1. the timeline ─────────
+  // Sections play one after another. A section lasts as long as its voice (or `hold` seconds). A section with an
+  // `ask` plays its question, then waits for the child at `waitAt`; a right answer jumps the clock to `autoAt`, where
+  // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
+  // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
+  /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5, "pray-stand": 1, lay: 1, anoint: 7, "anoint-low": 7, "anoint-child": 7, offer: 9, elevate: 1, bow: 4 };
+  /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
+  const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], bless: [7], pour: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
+  const HAND = "#00ff00";                                         // his hand voxel in a hold pose: held things sit on it
+  // From his poses file: the left-hand hold (his right-hand hold with the arm mirrored); point, until he draws frame 12
+  // (his reach with only the reaching arm: the feet and the other arm stay as in stand; his pick, Dec 16); and each arm
+  // gesture done over his idle too (what the arm changes from frame 0, put on frame 1), so a figure holding or pointing still bobs.
+  const GESTURES = ["wave", "reach", "hold-wide", "hold-close", "hold-one", "hold-left", "point"];
+  /** Any pose's second frame, made the way his idle is: one row of the body goes in and everything above it drops a voxel,
+   *  arms, hands and held things too. His rule (Dec 21): whoever holds a pose still bobs; frozen people look wrong. Null when
+   *  there are no eyes to measure from. `grown`: three rows from shoulder to hand (a child has two). */
+  function bobOf(f, eyes, grown) {
+    const e = String(eyes || "").toLowerCase(), E = e ? f.filter((c) => String(c[3]).toLowerCase() === e) : [];
+    if (!E.length || E.length > 4) return null;
+    const row = Math.max(...E.map((c) => c[1])) - (grown ? 3 : 2), zb = Math.max(...E.map((c) => c[2])) - 1, key = (x, y, z) => `${x},${y},${z}`, M = new Map();
+    for (const c of f) if (c[1] !== row) { const y = c[1] > row ? c[1] - 1 : c[1]; M.set(key(c[0], y, c[2]), [c[0], y, ...c.slice(2)]); }
+    for (const c of f) if (c[1] === row && c[2] !== zb && !M.has(key(c[0], row - 1, c[2]))) M.set(key(c[0], row - 1, c[2]), [c[0], row - 1, ...c.slice(2)]);   // an arm in front or behind, a lock of hair
+    return [...M.values()];
+  }
+  /** A step made from a standing or bobbing frame, the way his own walk models are drawn (joseph-walk): one foot a block
+   *  forward and the other a block back, the hands swinging the other way. side: 1 or -1. Null when his feet aren't found. */
+  function strideOf(f, eyes, side) {
+    const e = String(eyes || "").toLowerCase(), E = e && f ? f.filter((c) => String(c[3]).toLowerCase() === e) : [];
+    if (!E.length || E.length > 4) return null;
+    const X = E.map((c) => c[0]), cX = (Math.min(...X) + Math.max(...X)) / 2, zb = Math.max(...E.map((c) => c[2])) - 1, y0 = Math.min(...f.map((c) => c[1])), key = (x, y, z) => `${x},${y},${z}`;
+    const M = new Map(f.map((c) => [key(c[0], c[1], c[2]), c]));
+    if (!M.has(key(cX - 1, y0, zb)) || !M.has(key(cX + 1, y0, zb)) || M.has(key(cX - 2, y0, zb)) || M.has(key(cX + 2, y0, zb))) return null;
+    const move = (dx, y, dz) => { const c = M.get(key(cX + dx, y, zb)), to = key(cX + dx, y, zb + dz); if (!c || M.has(to)) return; M.delete(key(cX + dx, y, zb)); M.set(to, [c[0], y, zb + dz, ...c.slice(3)]); };
+    for (const s of [-1, 1]) {
+      move(s, y0, s * side);
+      if (!M.has(key(cX + 2 * s, y0 + 2, zb + 1)) && !M.has(key(cX + 3 * s, y0 + 1, zb))) move(2 * s, y0 + 1, -s * side);   // a hand with something in it stays
+    }
+    return [...M.values()];
+  }
+  /** Is this a grown-up's body? From his stand frame: eyes to the floor. */
+  const grownUp = (f, eyes) => { const e = String(eyes || "").toLowerCase(), E = f.filter((c) => String(c[3]).toLowerCase() === e); return !E.length || Math.max(...E.map((c) => c[1])) - Math.min(...f.map((c) => c[1])) >= 5; };
+  function sheetFrames(list, eyes) {
+    const L = list.slice(), ids = { ...SHEET }, key = (c) => `${c[0]},${c[1]},${c[2]}`;
+    const map = (f) => new Map(f.map((c) => [key(c), c]));
+    const diff = (a, b) => { const A = map(a), B = map(b); return { add: [...B.values()].filter((c) => A.get(key(c))?.[3] !== c[3]), del: [...A.values()].filter((c) => !B.has(key(c))) }; };
+    const apply = (f, d, fx = (c) => c) => { const M = map(f); for (const c of d.del) M.delete(key(fx(c))); for (const c of d.add) { const m = fx(c); M.set(key(m), m); } return [...M.values()]; };
+    const has = (i) => L[i]?.length;
+    if (!has(0)) return { L, ids };
+    const xs = L[0].map((c) => c[0]), mid = (Math.min(...xs) + Math.max(...xs)) / 2, floor = Math.min(...L[0].map((c) => c[1]));
+    // A reaching hand with only a lock of hair behind it hung in the air (his girl, his note Dec 22): the sleeve comes
+    // down from the shoulder under the hair, and the hand goes out from it.
+    if (has(7)) {
+      const A = map(L[0]), M = map(L[7]), hand = diff(L[0], L[7]).add.filter((c) => c[1] > floor).sort((a, b) => b[2] - a[2])[0];
+      if (hand) {
+        const [x, y, z] = hand, k = (a, b, c) => `${a},${b},${c}`, behind = M.get(k(x, y, z - 1)), was = A.get(k(x, y, z - 1)), up = A.get(k(x, y, z - 2));
+        if (behind && was && behind[3] === was[3] && up && !M.has(k(x, y, z - 2)) && !M.has(k(x, y - 1, z - 2)) && !M.has(k(x, y - 1, z - 1))) {
+          M.delete(k(x, y, z));
+          M.set(k(x, y, z - 2), up); M.set(k(x, y - 1, z - 2), [x, y - 1, z - 2, ...up.slice(3)]); M.set(k(x, y - 1, z - 1), [x, y - 1, z - 1, ...hand.slice(3)]);
+          L[7] = [...M.values()];
+        }
+      }
+    }
+    if (has(11)) ids["hold-left"] = [L.push(apply(L[0], diff(L[0], L[11]), (c) => [2 * mid - c[0], ...c.slice(1)])) - 1];
+    if (has(12)) ids.point = [12];
+    else if (has(7)) {
+      const d = diff(L[0], L[7]), up = d.add.filter((c) => c[1] > floor);
+      if (up.length) {
+        const top = up.reduce((a, c) => (c[1] > a[1] ? c : a)), side = (c) => Math.sign(c[0] - mid) === Math.sign(top[0] - mid);
+        const arm = (c) => c[1] > floor && side(c);
+        ids.point = [L.push(apply(L[0], { add: d.add.filter(arm), del: d.del.filter(arm) })) - 1];
+      }
+    }
+    // A tall body (the grown-up host, docs/wip/adult-look) may carry more: 13 and 14 are the walk's in-between frames
+    // (each foot coming through), played stride, through, stride, through; 15 is praying standing up (`pray-stand`).
+    // A body without them walks on his two frames, and stands.
+    if (has(13) && has(14)) ids.walk = [2, 13, 3, 14];
+    if (has(15)) ids["pray-stand"] = [15];
+    // 16 to 21, for the other sacraments (Dec 23, 2026): both hands laid on the head of someone kneeling (`lay`); the
+    // right hand held out to anoint a forehead (`anoint`; `anoint-low`: of someone lying in bed; `anoint-child`, 23: of a
+    // child in someone's arms); a child held out over
+    // the font (`offer`); water poured from a shell (`pour`, in place of the reach frame); the Host raised (`elevate`).
+    for (const [name, i] of [["lay", 16], ["anoint", 17], ["anoint-low", 18], ["offer", 19], ["pour", 20], ["elevate", 21], ["bow", 22], ["anoint-child", 23]]) if (has(i)) ids[name] = [i];
+    // The sign of the cross (his picks, Dec 20): his stand frame with only the right arm moved, the same sleeves and one
+    // hand, never longer. Four frames: forehead (the hand reaches the middle of the face), chest, left shoulder, right
+    // shoulder. A child's arm is a sleeve and a hand. Found from his eyes; a body without that arm just stands.
+    const e = String(eyes || "").toLowerCase(), eyeC = e ? L[0].filter((c) => String(c[3]).toLowerCase() === e) : [];
+    if (eyeC.length && eyeC.length <= 4) {
+      const ex = eyeC.map((c) => c[0]), cX = (Math.min(...ex) + Math.max(...ex)) / 2, sh = Math.max(...eyeC.map((c) => c[1])) - 2, zf = Math.max(...eyeC.map((c) => c[2])), zb = zf - 1;
+      const M = map(L[0]), at = (x, y, z) => M.get(`${x},${y},${z}`), arm = [];
+      for (let i = 0; i < 3 && at(cX - 2, sh - i, zb); i++) arm.push(at(cX - 2, sh - i, zb));
+      const sleeve = arm[0], hand = arm[arm.length - 1];
+      if (arm.length >= 2 && sleeve[3] !== hand[3] && Math.max(...ex) - Math.min(...ex) === 2) {
+        const P = arm.length === 3
+          ? [[[-2, 0, zf], [-1, 1, zf + 1], [0, 2, zf + 1]], [[-2, 0, zb], [-1, -1, zf], [0, -1, zf]], [[-1, 0, zf], [0, 0, zf], [1, 0, zf]], [[-2, 0, zb], [-2, -1, zb], [-2, 0, zf]]]
+          : [[[-1, 1, zf + 1], [0, 2, zf + 1]], [[-1, 0, zf], [0, 0, zf]], [[0, 0, zf], [1, 0, zf]], [[-2, 0, zb], [-2, 0, zf]]];
+        const fr = P.map((pts) => apply(L[0], { del: arm, add: pts.map(([dx, dy, z], i) => { const src = i === pts.length - 1 ? hand : sleeve; return [cX + dx, sh + dy, z, ...src.slice(3)]; }) }));
+        const [f, c, l, r] = fr.map((x) => L.push(x) - 1);
+        ids.cross = [f, c, l, r]; ids["cross-east"] = [f, c, r, l];
+      }
+    }
+    // Sitting on the ground (his picks, Dec 20): his sit frame on a floor mark is `sit`; `sit-long` has the legs one voxel
+    // longer in front (a dress: the skirt reaches one further); `sit-cross` has the knees out to the sides and the feet
+    // tucked in (a dress: the skirt spreads wide). Only the legs change.
+    const sitEyes = e && has(5) ? L[5].filter((c) => String(c[3]).toLowerCase() === e) : [];
+    if (sitEyes.length && sitEyes.length <= 4) {
+      const ex = sitEyes.map((c) => c[0]), cX = (Math.min(...ex) + Math.max(...ex)) / 2, zf = Math.max(...sitEyes.map((c) => c[2])), fl = Math.min(...L[5].map((c) => c[1]));
+      const M = map(L[5]), front = L[5].filter((c) => c[1] === fl && c[2] === zf), cloth = M.get(`${cX},${fl},${zf - 1}`) || M.get(`${cX},${fl + 1},${zf - 1}`);
+      if (front.length && cloth) {
+        const as = (c, x, z) => [x, fl, z, ...c.slice(3)];
+        const long = [...front.map((c) => as(cloth, c[0], zf)), ...front.map((c) => as(c, c[0], zf + 1))];
+        const cross = front.length === 2 ? [-2, 0, 2].map((dx) => as(cloth, cX + dx, zf)) : [-2, -1, 0, 1, 2].map((dx) => as(front[0], cX + dx, zf));
+        ids["sit-long"] = [L.push(apply(L[5], { del: [], add: long })) - 1];
+        ids["sit-cross"] = [L.push(apply(L[5], { del: [], add: cross })) - 1];
+      }
+    }
+    if (has(1)) for (const name of GESTURES) {
+      const v = ids[name];
+      if (v?.length !== 1 || !has(v[0])) continue;
+      ids[name] = [v[0], L.push(apply(L[1], diff(L[0], L[v[0]]))) - 1];
+    }
+    const grown = grownUp(L[0], eyes);
+    for (const [name, v] of Object.entries(ids)) {
+      if (v.length !== 1 || !has(v[0])) continue;
+      const f = bobOf(L[v[0]], eyes, grown);
+      if (f) ids[name] = [v[0], L.push(f) - 1];
+    }
+    return { L, ids };
+  }
+  // The line shown with a question: its own `q:`, else the first sentence that asks something, else the last sentence.
+  const askLine = (say) => {
+    const ss = String(say || "").match(/[^.!?]+[.!?]+/g) || [String(say || "")];
+    const i = ss.findIndex((x) => x.includes("?")), line = (i >= 0 ? ss[i] : ss[ss.length - 1]).trim();
+    // "True or false?" alone says nothing: show it with the sentence it's about
+    if (/^true or false\??$/i.test(line)) { const about = ss[i + 1] || ss[i - 1]; if (about) return `True or false? ${about.trim()}`; }
+    return line;
+  };
+
+  /** A section with `recap: all` is followed by every earlier question again (each ask's `recap:` block). */
+  function expand(lesson) {
+    const out = [], withRecap = lesson.sections.filter((s) => s.ask && s.ask.recap);
+    for (const s of lesson.sections) {
+      out.push(s);
+      if (s.recap !== "all") continue;
+      withRecap.forEach((q) => {
+        const r = q.ask.recap, own = q.ask.choose ? q.ask : {};
+        out.push({
+          id: `${q.id}-recap`, say: r.say, q: r.q, words: r.words, audio: r.audio, dur: r.dur, recapOf: q.id, cues: r.cues,
+          ask: { choose: r.choose || own.choose, answer: r.answer ?? own.answer, auto: r.auto ?? 1.4, hold: r.hold ?? 1.8 },
+        });
+      });
+    }
+    return out;
+  }
+
+  function compile(lesson) {
+    const sections = [], cues = [], asks = [];
+    const castNames = [...Object.keys((lesson.stage && lesson.stage.cast) || {}),
+      ...Object.values((lesson.stage && lesson.stage.away) || {}).flatMap((a) => Object.keys(a.cast || {}))];
+    let t = 0, recapAt = null;
+    for (const s of expand(lesson)) {
+      const words = (s.words || []).map(([a, b, w]) => [t + a, t + b, w]);
+      const lastWord = s.words && s.words.length ? s.words[s.words.length - 1][1] : 0;
+      const spoken = s.say ? Math.max(lastWord + 0.35, (s.dur || 0) + 0.1) : 0;
+      const A = s.ask;
+      const kind = !A ? null : A.tap ? "tap" : A.build ? "build" : A.write ? "teach" : "choose";
+      const n = kind === "build" ? A.build.length : kind === "tap" && Array.isArray(A.tap) ? A.tap.length : 1;   // tap: [a, b, b]: several taps, one after another
+      const auto = A ? A.auto ?? 1.5 : 0, gap = A ? A.gap ?? 1.2 : 0;
+      // (a quotation that takes the whole picture, `quotes: motion`, stays a moment after its last word: its source comes in then)
+      const rest = lesson.quotes === "motion" && s.quote && s.quote.motion !== "off" ? 1.9 : 0.5;
+      const dur = A ? spoken + auto + (n - 1) * gap + (A.hold ?? 3) : Math.max(spoken + (s.pad ?? rest), s.hold ?? 0);
+      const sec = { id: s.id, t0: t, t1: t + dur, words, spoken, audio: s.audio, say: s.say, quote: s.quote, src: s, recapOf: s.recapOf, speaks: (s.speaks || []).map(([a, b, who, as]) => [t + a, t + b, who, as]) };
+      if (s.recap === "all") recapAt = t;
+      if (A) {
+        const steps = [];
+        for (let i = 0; i < n; i++) {
+          const autoAt = Math.min(t + spoken + auto + i * gap, sec.t1 - 0.3);
+          steps.push({ i, id: `${s.id}#${i}`, section: s.id, waitAt: i ? autoAt - gap * 0.45 : t + spoken, autoAt });
+        }
+        const choices = (A.choose || []).map((c, i) => {
+          const o = typeof c === "string" ? { text: c } : { ...c };
+          o.right = i + 1 === A.answer; o.at = findAt(o.say || o.text, sec);
+          return o;
+        });
+        if ((kind === "choose" || kind === "teach") && !choices.some((c) => c.right)) throw new Error(`Question "${s.id}": answer must be a number from 1 to ${choices.length}.`);
+        const tray = kind === "build" ? Object.entries(A.tray).map(([id, p]) => ({ id, ...p })) : [];
+        const a = { ...A, kind, section: s.id, steps, waitAt: steps[0].waitAt, autoAt: steps[n - 1].autoAt, choices, tray,
+          recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q || askLine(s.say) };
+        sec.ask = a; asks.push(a);
+        if (A.sound !== "none") steps.forEach((st) => cues.push({ chime: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
+        if (kind === "build") A.build.forEach((b, i) => cues.push({ place: b.slot, t: steps[i].autoAt, from: s.id }));
+        if (kind === "tap" && A.each) A.each.forEach((e, i) => e && steps[i] && cues.push({ ...e, t: steps[i].autoAt, from: s.id }));   // what each tap does
+        if (kind === "teach") cues.push({ write: A.write, text: choices.find((c) => c.right).text, t: a.autoAt, from: s.id });
+        if (A.then) cues.push({ ...A.then, t: a.autoAt, from: s.id });
+      }
+      for (const c of s.cues || []) cues.push({ ...c, t: resolveAt(c.at, sec), from: s.id });
+      sections.push(sec);
+      t += dur;
+    }
+    for (const c of cues) for (const name of castNames) {
+      const v = c[name];
+      const p = typeof v === "string" ? v : v && typeof v === "object" ? v.pose : null;
+      if (p && !(p in POSES) && !(p in MADE)) throw new Error(`"${name}: ${p}" in section "${c.from}": the poses are ${[...Object.keys(POSES), ...Object.keys(MADE)].join(", ")}.`);   // the made standing poses are cues too (they were refused here)
+    }
+    cues.sort((a, b) => a.t - b.t);
+    return { lesson, sections, cues, asks, duration: t, recapAt };
+  }
+
+  /** `at:` is seconds into the section, "end", or a phrase from the voice (its first word's time). */
+  function resolveAt(at, sec) {
+    if (at == null || at === 0 || at === "start") return sec.t0;
+    if (typeof at === "number") return sec.t0 + at;
+    if (at === "end") return sec.t1 - 0.05;
+    const found = findAt(at, sec);
+    if (found == null) throw new Error(`Section "${sec.id}": I can't find "${at}" in the voice.`);
+    return found;
+  }
+  function findAt(phrase, sec) {
+    const want = norm(phrase).split(" ").filter(Boolean);
+    const got = sec.words.map((w) => norm(w[2]));
+    for (let i = 0; want.length && i + want.length <= got.length; i++) {
+      if (want.every((w, j) => got[i + j] === w)) return sec.words[i][0];
+    }
+    return null;
+  }
+
+  // ───────── 2. the kit: a voxel sculptor ─────────
+  class Vox {
+    constructor() { this.m = new Map(); }
+    set(x, y, z, c) { this.m.set(`${x},${y},${z}`, [x, y, z, typeof c === "function" ? c(x, y, z) : c]); }
+    box(x0, y0, z0, x1, y1, z1, c) { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) this.set(x, y, z, c); }
+    mesh(THREE, size, opts = {}) {
+      const list = [...this.m.values()];
+      const mat = opts.material ?? new THREE.MeshLambertMaterial({ color: 0xffffff, ...opts.mat });   // opts.material: its own (e.g. gold foil)
+      const field = SMOOTH && !opts.material ? skinField([list], false) : null;   // a smooth lesson: one skin, not a pile of cubes (props keep flat faces)
+      if (field) { const sk = skinMesh(THREE, field, 0, list, size, mat, [-0.5, -0.5, -0.5]); sk.castShadow = opts.shadow !== false; sk.receiveShadow = true; return sk; }
+      const geo = new THREE.BoxGeometry(size, size, size);
+      const mesh = new THREE.InstancedMesh(geo, mat, list.length);
+      const m4 = new THREE.Matrix4(), col = new THREE.Color();
+      list.forEach(([x, y, z, c], i) => {
+        m4.makeTranslation((x + 0.5) * size, (y + 0.5) * size, (z + 0.5) * size);
+        mesh.setMatrixAt(i, m4);
+        mesh.setColorAt(i, col.set(c));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.castShadow = opts.shadow !== false; mesh.receiveShadow = true;
+      return mesh;
+    }
+  }
+  /** A model's blocks ([[x, y, z, color]], middles at (x, y, z) * size) as one mesh: cubes, or one skin in a smooth lesson
+   *  (`smooth`: as `stage.smooth`, to ask for it whatever the lesson says). */
+  function blocks(THREE, cells, size, mat = new THREE.MeshLambertMaterial({ color: 0xffffff }), smooth) {
+    const sm = smooth === undefined ? SMOOTH : smoothOf(smooth), field = sm ? skinField([cells], sm.soft > 0, sm.round) : null;
+    if (field) return skinMesh(THREE, field, 0, cells, size, mat, [0, 0, 0], sm.soft);
+    const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(size, size, size), mat, cells.length), m4 = new THREE.Matrix4(), col = new THREE.Color();
+    cells.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * size, y * size, z * size); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
+    return mesh;
+  }
+  const tint = (hex, amt) => (x, y, z) => {
+    const n = parseInt(hex.slice(1), 16), k = 1 + (hash(x, y, z) - 0.5) * 2 * amt;
+    const ch = (v) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, "0");
+    return "#" + ch((n >> 16) & 255) + ch((n >> 8) & 255) + ch(n & 255);
+  };
+
+  // ───────── the smooth look: one skin instead of a pile of cubes ─────────
+  // His note (Dec 21, 2026): "the voxels are all shaded and look like individual voxels, how do we make it look more
+  // smooth?" A pile of cubes has a hidden face between every two blocks, and each one fights the surface for the pixels
+  // along its edge: a fine grid over every sweater, face and altar cloth. A lesson with `stage.smooth` draws its voxel
+  // people and props as ONE SKIN: only the faces that show, joined corner to corner (no seams, fewer triangles).
+  // `smooth: soft` (or a number 0 to 1) also lets the light fall as on a rounded shape: each corner leans the way the
+  // whole model slopes there, not the way its own block faces. Lessons without it are drawn exactly as before.
+  let SMOOTH = null;                                                       // the lesson being built: null, or { soft: 0 to 1, round: passes }
+  const smoothOf = (v) => (v == null || v === false ? null : v === "soft" ? { soft: 1, round: 0 } : v === "round" ? { soft: 1, round: 3 }
+    : typeof v === "number" ? { soft: clamp(v), round: 0 } : typeof v === "object" ? { soft: clamp(v.soft ?? 0), round: v.round ?? 0 } : { soft: 0, round: 0 });
+  /** What a skin needs to know of the whole model: which blocks are where (parts: [cells, cells…], e.g. body and head,
+   *  so a part knows what it touches), and for a soft skin the way the surface leans. Null when the blocks aren't on
+   *  one grid (or the model is huge): the caller draws cubes then. */
+  function skinField(parts, soft, round = 0) {
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (const cells of parts) for (const c of cells) for (let a = 0; a < 3; a++) { if (c[a] < lo[a]) lo[a] = c[a]; if (c[a] > hi[a]) hi[a] = c[a]; }
+    if (!(hi[0] >= lo[0])) return null;
+    const P = 3, n = [0, 1, 2].map((a) => Math.round(hi[a] - lo[a]) + 1 + 2 * P), N = n[0] * n[1] * n[2];
+    if (N > 6e6) return null;
+    const S = [1, n[0], n[0] * n[1]], occ = new Uint8Array(N);
+    const cell = (c) => { let i = 0; for (let a = 0; a < 3; a++) { const k = Math.round(c[a] - lo[a]); if (Math.abs(c[a] - lo[a] - k) > 1e-6) return -1; i += (k + P) * S[a]; } return i; };
+    for (let p = 0; p < parts.length; p++) for (const c of parts[p]) { const i = cell(c); if (i < 0) return null; occ[i] = p + 1; }
+    let lean = null;
+    if (soft) {                                                            // how much stuff is near each block: blurred twice, about two blocks wide
+      let d = Float32Array.from(occ, (v) => (v ? 1 : 0));
+      for (let pass = 0; pass < 2; pass++) for (const s of S) { const b = new Float32Array(N); for (let i = s; i < N - s; i++) b[i] = (d[i - s] + d[i] + d[i + s]) / 3; d = b; }
+      lean = d;
+    }
+    // round: the corners themselves move (the steps of an arm become a slope). Each corner goes toward the middle of the
+    // corners joined to it, then a little back out, so the model doesn't shrink (Taubin's two steps), `round` times.
+    let moved = null;
+    if (round > 0) {
+      const pts = new Map(), q = [0, 0, 0], ids = [0, 0, 0, 0];
+      for (const cells of parts) for (const c of cells) {
+        const i = cell(c);
+        for (let a = 0; a < 3; a++) for (let s = -1; s <= 1; s += 2) {
+          if (occ[i + s * S[a]]) continue;
+          const u = (a + 1) % 3, v = (a + 2) % 3;
+          [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([du, dv], k) => {
+            q[a] = Math.round(c[a] - lo[a]) + (s > 0 ? 1 : 0); q[u] = Math.round(c[u] - lo[u]) + du; q[v] = Math.round(c[v] - lo[v]) + dv;
+            const id = (q[0] + P) + (q[1] + P) * S[1] + (q[2] + P) * S[2]; ids[k] = id;
+            if (!pts.has(id)) pts.set(id, { p: [q[0], q[1], q[2]], o: [q[0], q[1], q[2]], n: new Set() });
+          });
+          for (let k = 0; k < 4; k++) { pts.get(ids[k]).n.add(ids[(k + 1) % 4]); pts.get(ids[(k + 1) % 4]).n.add(ids[k]); }
+        }
+      }
+      for (let it = 0; it < round; it++) for (const f of [0.5, -0.53]) {
+        const next = new Map();
+        for (const [id, pt] of pts) { const m = [0, 0, 0]; for (const nb of pt.n) { const o = pts.get(nb).p; m[0] += o[0]; m[1] += o[1]; m[2] += o[2]; } const k = f / pt.n.size; next.set(id, [pt.p[0] * (1 - f) + m[0] * k, pt.p[1] * (1 - f) + m[1] * k, pt.p[2] * (1 - f) + m[2] * k]); }
+        for (const [id, pt] of pts) pt.p = next.get(id);
+      }
+      moved = new Map(); for (const [id, pt] of pts) moved.set(id, [pt.p[0] - pt.o[0], pt.p[1] - pt.o[1], pt.p[2] - pt.o[2]]);
+    }
+    return { lo, P, S, occ, cell, lean, moved };
+  }
+  /** One part of a model as a skin. cells: [[x, y, z, color]] (middles at (x, y, z) - origin, times V); `part` is its place
+   *  in the field's parts. `mesh.setColorAt(j, color)` repaints block j (the sad eye uses it), as on an InstancedMesh. */
+  function skinMesh(THREE, field, part, cells, V, mat, origin = [0, 0, 0], soft = 0) {
+    const { lo, P, S, occ, cell, lean, moved } = field, id = part + 1, col = new THREE.Color();
+    const pos = [], nor = [], rgb = [], idx = [], faces = new Array(cells.length), g3 = [0, 0, 0], p = [0, 0, 0], q = [0, 0, 0];
+    cells.forEach((c, j) => {
+      const i = cell(c); col.set(c[3]);
+      for (let a = 0; a < 3; a++) for (let s = -1; s <= 1; s += 2) {
+        const nb = occ[i + s * S[a]];
+        if (nb === id) continue;                                           // a block of this part is there: no face
+        const u = (a + 1) % 3, v = (a + 2) % 3, base = pos.length / 3;
+        for (const [du, dv] of s > 0 ? [[0, 0], [1, 0], [1, 1], [0, 1]] : [[0, 0], [0, 1], [1, 1], [1, 0]]) {
+          // corners counted in whole steps from the model's low corner, so two blocks get the very same number for a shared corner
+          q[a] = Math.round(c[a] - lo[a]) + (s > 0 ? 1 : 0); q[u] = Math.round(c[u] - lo[u]) + du; q[v] = Math.round(c[v] - lo[v]) + dv;
+          for (let k = 0; k < 3; k++) p[k] = lo[k] - 0.5 + q[k];
+          const ci = (q[0] + P) + (q[1] + P) * S[1] + (q[2] + P) * S[2], mv = moved && moved.get(ci);
+          if (mv) for (let k = 0; k < 3; k++) p[k] += mv[k];              // a rounded model: the corner has moved
+          if (nb) p[a] -= s * 0.03;                                        // where it touches another part (head on neck): a hair inside, so it never fights the surface
+          pos.push((p[0] - origin[0]) * V, (p[1] - origin[1]) * V, (p[2] - origin[2]) * V);
+          g3[0] = g3[1] = g3[2] = 0; g3[a] = s;
+          if (lean && soft > 0 && !nb) {                                   // lean away from where the stuff is
+            let gx = 0, gy = 0, gz = 0;
+            for (let m = 0; m < 4; m++) {
+              const e = m & 1, f = m >> 1;
+              gx += lean[ci - e * S[1] - f * S[2]] - lean[ci - S[0] - e * S[1] - f * S[2]];
+              gy += lean[ci - e * S[0] - f * S[2]] - lean[ci - S[1] - e * S[0] - f * S[2]];
+              gz += lean[ci - e * S[0] - f * S[1]] - lean[ci - S[2] - e * S[0] - f * S[1]];
+            }
+            const L = Math.hypot(gx, gy, gz), w = [-gx / L, -gy / L, -gz / L];
+            if (L > 1e-6 && w[a] * s > 0.15) { for (let k = 0; k < 3; k++) g3[k] = g3[k] * (1 - soft) + w[k] * soft; const M = Math.hypot(...g3); for (let k = 0; k < 3; k++) g3[k] /= M; }
+          }
+          nor.push(g3[0], g3[1], g3[2]); rgb.push(col.r, col.g, col.b);
+        }
+        idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+        (faces[j] || (faces[j] = [])).push(base);
+      }
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pos), 3));
+    geo.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(nor), 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(rgb), 3));
+    geo.setIndex(new THREE.BufferAttribute(new (pos.length / 3 > 65535 ? Uint32Array : Uint16Array)(idx), 1));
+    mat.vertexColors = true;
+    const mesh = new THREE.Mesh(geo, mat); mesh.userData.oneSkin = true;   // (userData.skin is the moving hair's, further down)
+    mesh.setColorAt = (j, c) => { const ca = geo.attributes.color; for (const b of faces[j] || []) for (let k = 0; k < 4; k++) ca.setXYZ(b + k, c.r, c.g, c.b); ca.needsUpdate = true; };
+    return mesh;
+  }
+  // ───────── soft shadows, for every lesson ─────────
+  // three r128's own soft shadows blur 2 shadow-map pixels, whatever the light covers: a hard stair-stepped line. Its
+  // Lambert material also takes the light of EVERY lamp away in the shadow of one, so shadows were near black.
+  // Here the edge is a set width in the room (SOFT, in meters), and a shadow takes away its own light, plus a share
+  // (SHARE) of the lamps that throw none, so people still stand on the floor. Works for the player, the export and tests:
+  // buildStage calls softShadows() before anything is drawn, and softLight() for each light.
+  const SOFT = 0.075, SHARE = 0.4, TAP = 3;
+  function softShadows(THREE) {
+    const C = THREE.ShaderChunk, L = THREE.ShaderLib && THREE.ShaderLib.lambert;
+    if (!C || !L || C.softShadows) return;
+    const swap = (src, from, to) => { if (!src.includes(from)) throw new Error("soft shadows: this three.js is not r128"); return src.split(from).join(to); };
+    let f = C.shadowmap_pars_fragment;
+    // directional and spot lights: 6 x 6 pixels under a smooth round-topped weight. Each tap is compared with the depth the lit
+    // face itself has there (its slope), so a wide edge makes no stripes and needs no big offset that lifts shadows off the feet.
+    f = swap(f, "float getShadow( sampler2D", `vec4 softWeight( vec4 d, float r ) { vec4 w = max( vec4( 0.0 ), 1.0 - d * d / ( r * r ) ); return w * w; }
+	float getShadow( sampler2D shadowMap, vec2 shadowMapSize, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
+		vec3 p = shadowCoord.xyz / shadowCoord.w;
+		vec2 slope = vec2( 0.0 );
+		#if __VERSION__ >= 300
+			vec3 px = dFdx( p ), py = dFdy( p );
+			float det = px.x * py.y - px.y * py.x;
+			if ( abs( det ) > 1e-14 ) slope = vec2( px.z * py.y - py.z * px.y, py.z * px.x - px.z * py.x ) / ( det * shadowMapSize );
+			slope = clamp( slope, vec2( 25.0 * shadowBias ), vec2( -25.0 * shadowBias ) );
+		#else
+			p.z += 3.0 * shadowBias;
+		#endif
+		p.z += shadowBias;
+		if ( p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0 ) return 1.0;
+		vec2 at = p.xy * shadowMapSize - 0.5, base = floor( at ), f = at - base;
+		vec4 wx = softWeight( vec4( -1.0, 0.0, 1.0, 2.0 ) - f.x, shadowRadius ), wy = softWeight( vec4( -1.0, 0.0, 1.0, 2.0 ) - f.y, shadowRadius );
+		vec4 ox = softWeight( vec4( -2.0, 3.0, 9.0, 9.0 ) - f.x, shadowRadius ), oy = softWeight( vec4( -2.0, 3.0, 9.0, 9.0 ) - f.y, shadowRadius );
+		float sum = 0.0;
+		for ( int j = 0; j < 6; j ++ ) {
+			float y = float( j ) - 2.0, w = j == 0 ? oy.x : j == 1 ? wy.x : j == 2 ? wy.y : j == 3 ? wy.z : j == 4 ? wy.w : oy.y;
+			#define SOFT_TAP( X ) texture2DCompare( shadowMap, ( base + vec2( X, y ) + 0.5 ) / shadowMapSize, p.z + dot( slope, vec2( X, y ) - f ) )
+			sum += w * ( ox.x * SOFT_TAP( -2.0 ) + wx.x * SOFT_TAP( -1.0 ) + wx.y * SOFT_TAP( 0.0 ) + wx.z * SOFT_TAP( 1.0 ) + wx.w * SOFT_TAP( 2.0 ) + ox.y * SOFT_TAP( 3.0 ) );
+		}
+		float lit = sum / ( ( dot( wx, vec4( 1.0 ) ) + ox.x + ox.y ) * ( dot( wy, vec4( 1.0 ) ) + oy.x + oy.y ) );
+		vec2 edge = min( p.xy, 1.0 - p.xy );                              // the light's own border fades, never a cut line
+		return mix( 1.0, lit, smoothstep( 0.0, 0.03, min( edge.x, edge.y ) ) );
+	}
+	float hardShadow( sampler2D`);
+    // lamps that throw shadows all round: 20 taps in a spiral, each compared with where its own ray meets the lit face
+    f = swap(f, "float getPointShadow( sampler2D", `float getPointShadow( sampler2D shadowMap, vec2 shadowMapSize, float shadowBias, float shadowRadius, vec4 shadowCoord, float shadowCameraNear, float shadowCameraFar ) {
+		vec3 p = shadowCoord.xyz; float len = length( p ), range = shadowCameraFar - shadowCameraNear, ty = 0.5 / shadowMapSize.y;
+		vec3 d = p / len, n = d;
+		#if __VERSION__ >= 300
+			n = cross( dFdx( p ), dFdy( p ) ); n = dot( n, n ) > 0.0 ? normalize( n ) : d;
+		#endif
+		float pn = dot( p, n ), sum = 0.0, all_ = 0.0;
+		vec3 u = normalize( cross( d, abs( d.y ) < 0.9 ? vec3( 0.0, 1.0, 0.0 ) : vec3( 1.0, 0.0, 0.0 ) ) ), v = cross( d, u );
+		for ( int i = 0; i < 20; i ++ ) {
+			float k = ( float( i ) + 0.5 ) / 20.0, a = float( i ) * 2.399963, w = ( 1.0 - k ) * ( 1.0 - k );
+			vec3 e = normalize( d + ( u * cos( a ) + v * sin( a ) ) * sqrt( k ) * shadowRadius / len );
+			float dn = dot( e, n ), hit = abs( dn ) > 0.02 ? clamp( pn / dn, len - 0.1, len + 0.1 ) : len;
+			sum += w * texture2DCompare( shadowMap, cubeToUV( e, ty ), ( hit - shadowCameraNear ) / range + shadowBias ); all_ += w;
+		}
+		return sum / all_;
+	}
+	float hardPointShadow( sampler2D`);
+    // Lambert: the light that throws the shadow is added up apart from the rest
+    const v = C.lights_lambert_vertex.replace(/(NUM_(POINT|SPOT|DIR)_LIGHTS; i \+\+ \) \{)([\s\S]*?)(#pragma unroll_loop_end)/g, (_, head, kind, body, end) =>
+      head + body.replace("vLightFront += saturate( dotNL ) * directLightColor_Diffuse;", `#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_${kind}_LIGHT_SHADOWS )
+			vKeyFront += saturate( dotNL ) * directLightColor_Diffuse;
+			#ifdef DOUBLE_SIDED
+				vKeyBack += saturate( -dotNL ) * directLightColor_Diffuse;
+			#endif
+		#else
+			vLightFront += saturate( dotNL ) * directLightColor_Diffuse;
+			#ifdef DOUBLE_SIDED
+				vLightBack += saturate( -dotNL ) * directLightColor_Diffuse;
+			#endif
+		#endif`).replace(/(#endif)(\s*)#ifdef DOUBLE_SIDED\s*vLightBack \+= saturate\( -dotNL \) \* directLightColor_Diffuse;\s*#endif(?=\s*\}\s*$)/, "$1$2") + end);
+    if ((v.match(/vKeyFront \+=/g) || []).length !== 3) throw new Error("soft shadows: this three.js is not r128");
+    const vary = "#ifdef USE_SHADOWMAP\n\tvarying vec3 vKeyFront;\n\t#ifdef DOUBLE_SIDED\n\t\tvarying vec3 vKeyBack;\n\t#endif\n#endif\n";
+    const frag = swap(L.fragmentShader, "reflectedLight.directDiffuse *= BRDF_Diffuse_Lambert( diffuseColor.rgb ) * getShadowMask();", `#ifdef USE_SHADOWMAP
+		#ifdef DOUBLE_SIDED
+			vec3 keyLight = gl_FrontFacing ? vKeyFront : vKeyBack;
+		#else
+			vec3 keyLight = vKeyFront;
+		#endif
+		float mask = getShadowMask();
+		reflectedLight.directDiffuse = reflectedLight.directDiffuse * mix( 1.0, mask, ${SHARE.toFixed(2)} ) + keyLight * mask;
+	#endif
+	reflectedLight.directDiffuse *= BRDF_Diffuse_Lambert( diffuseColor.rgb );`);
+    C.shadowmap_pars_fragment = f;
+    C.lights_lambert_vertex = "#ifdef USE_SHADOWMAP\n\tvKeyFront = vec3( 0.0 );\n\t#ifdef DOUBLE_SIDED\n\t\tvKeyBack = vec3( 0.0 );\n\t#endif\n#endif\n" + v;
+    L.vertexShader = vary + L.vertexShader; L.fragmentShader = vary + frag;
+    C.softShadows = "// done";   // once: the export builds a second stage on the same page
+  }
+  /** One light's shadow in room sizes: the map has just enough pixels for the edge (sharper only costs), and the offset that
+   *  stops stripes is a centimeter, whatever the light's reach (a reach of 500 made it a whole meter: shadows with no feet). */
+  function softLight(l) {
+    const s = l.shadow, c = s.camera, range = c.far - c.near;
+    s.bias = -0.012 / range; s.normalBias = 0.02;
+    if (l.isPointLight) { s.mapSize.set(512, 512); s.radius = SOFT; return; }
+    if (!c.isOrthographicCamera) { s.mapSize.set(1024, 1024); s.radius = TAP; return; }
+    for (const k of ["left", "right", "top", "bottom"]) c[k] *= 1.25;   // a wider reach: people near the border of a set lost their shadow
+    c.updateProjectionMatrix();
+    const w = c.right - c.left, h = c.top - c.bottom, px = (m) => Math.min(2048, Math.ceil(m * TAP / SOFT));
+    s.mapSize.set(px(w), px(h)); s.radius = TAP;
+  }
+
+  // ───────── 3. the stage ─────────
+  // Caravaggio light (his wish for the grown-up lessons, Dec 21, 2026; docs/3d-tricks.md): `caravaggio: { from, at,
+  // power, angle, keep, bounce }` beside a room's `set:` (the stage, or an away place) turns the room's own lights down
+  // to `keep` and adds one strong warm spot from high on one side: the only light that casts shadows (two spot shadows
+  // in one room came out mixed up). His blocks have flat faces, so a head seen straight on is one flat tone: turn the
+  // person a little toward the light (about 0.5) and the camera sees a bright face and a dark side, which is the whole
+  // effect. The pool is aimed at heads and chests, so legs and the room fade out; `bounce` is a faint warm glow from
+  // the floor that keeps the dark side's shape. A set's lamp marked `userData.fill` (one that is only there to light a
+  // face, like the confessional's) is turned down further, or the face under it comes out white.
+  function caravaggio(THREE, scene, o) {
+    const { keep = 0.16, from = [-3.2, 3.8, 0.5], at = [0, 0.95, -0.5], power = 1.7, angle = 0.5, bounce, dark = "#0a0706" } = o && typeof o === "object" ? o : {};
+    scene.traverse((l) => { if (l.isLight) { l.intensity *= l.userData && l.userData.fill ? 0.2 : l.isPointLight ? 0.7 : keep; l.castShadow = false; } });
+    scene.background = new THREE.Color(dark); scene.fog = new THREE.Fog(dark, 7, 18);
+    const key = new THREE.SpotLight("#ffe0b4", power, 16, angle, 0.8, 1.0);
+    key.position.set(...from); key.target.position.set(...at);
+    key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0008; key.shadow.normalBias = 0.012; key.shadow.radius = 2.5;
+    key.shadow.camera.near = 1; key.shadow.camera.far = 14;      // a tight range, or the blocks speckle
+    scene.add(key, key.target);
+    if (bounce) { const b = new THREE.PointLight("#b5602c", 0.5, 4.5, 1.4); b.position.set(...bounce); scene.add(b); }
+  }
+  /** A room from its spec (the stage, or one away place): the set, the lesson's own `marks:` and `shots:` added to the
+   *  set's (so a lesson can stand people and point the camera where the set's maker didn't), and `caravaggio:`. */
+  function room(THREE, scene, spec) {
+    const set = SETS[spec.set](THREE, scene, spec);
+    if (spec.marks) set.marks = { ...set.marks, ...spec.marks };
+    if (spec.shots) set.shots = { ...set.shots, ...spec.shots };
+    if (spec.caravaggio) caravaggio(THREE, scene, spec.caravaggio);
+    return set;
+  }
+  /** opts.makeCanvas(w, h): a 2D canvas for the class board and pictures (the browser's by default; node passes one).
+   *  opts.images: { name: image or canvas } for the lesson's real pictures (missing ones show a "your picture" card). */
+  function buildStage(THREE, lesson, opts = {}) {
+    softShadows(THREE);
+    const tl = compile(lesson);
+    const makeCanvas = opts.makeCanvas || ((w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; });
+    const images = opts.images || {};
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#120c1e");
+    scene.fog = new THREE.Fog("#120c1e", 7, 14);
+    const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
+    SMOOTH = smoothOf(lesson.stage.smooth);                               // before any set, prop or person is built
+    const set = room(THREE, scene, lesson.stage);
+    // Away scenes (`stage.away: { creation: { set: creation } }`): whole other places the lesson cuts to with a cue
+    // `go: creation`, and back with `go: home`. Each is its own scene with its own camera shots and parts.
+    const away = {};
+    for (const [name, a] of Object.entries(lesson.stage.away || {})) {
+      const sc = new THREE.Scene(); sc.background = new THREE.Color("#000000");
+      away[name] = { scene: sc, set: room(THREE, sc, a), spec: a };
+    }
+    for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) sc.traverse((o) => { if (o.isLight && o.castShadow && o.shadow) softLight(o); });
+    let active = scene;
+    const glowMats = [];
+    const glow = (color, size) => {
+      const mat = new THREE.ShaderMaterial({
+        // pulled toward the camera by half its size, so it never cuts through the thing it shines on (no hard edges)
+        uniforms: { color: { value: new THREE.Color(color) }, amt: { value: 1 }, push: { value: size * 0.5 } },
+        vertexShader: "uniform float push; varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); mv.xyz += normalize(-mv.xyz) * min(push, max(0.0, length(mv.xyz) - 0.3)); gl_Position = projectionMatrix * mv; }",
+        fragmentShader: "uniform vec3 color; uniform float amt; varying vec2 vUv; void main(){ float d = length(vUv-0.5)*2.0; float a = pow(max(0.0,1.0-d),2.2)*amt; gl_FragColor = vec4(color*a, a); }",
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      });
+      glowMats.push(mat);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat);
+      m.userData.billboard = true;
+      return m;
+    };
+
+    // props from the kit
+    const props = {};
+    // What a prop that moves by itself (the flock) must keep clear of: the set's furniture, and everyone in that scene:
+    // where they stand, the lines they walk, and the other props. [x1, z1, x2, z2] each, in the scene's own numbers.
+    const nearOf = (S, spec, me) => {
+      const M = S.marks, lines = [], cues = (lesson.sections || []).flatMap((s) => [...(s.cues || []), ...(s.ask?.then ? [].concat(s.ask.then) : [])]);
+      for (const [n, c] of Object.entries(spec.cast || {})) {
+        let at = M[c.mark]?.pos; if (!at) continue; lines.push([at[0], at[2], at[0], at[2]]);
+        for (const q of cues) { const to = q?.[n]?.walk && M[q[n].walk]?.pos; if (to) { lines.push([at[0], at[2], to[0], to[2]]); at = to; } }
+      }
+      for (const [n, c] of Object.entries(spec.props || {})) { const at = n !== me && M[c.mark]?.pos; if (at && at[1] < 1) lines.push([at[0], at[2], at[0], at[2]]); }
+      return { solids: S.solids || [], lines, flat: S.flat, mark: M[(spec.props || {})[me].mark] };
+    };
+    for (const [name, p] of Object.entries(lesson.stage.props || {})) {
+      const built = PROPS[p.kit](THREE, { glow, Vox, tint, makeCanvas, spec: p, near: nearOf(set, lesson.stage, name) });
+      const mark = set.marks[p.mark];
+      built.group.position.set(...mark.pos);
+      built.group.rotation.y = mark.face ?? 0;
+      scene.add(built.group);
+      props[name] = { ...built, spec: p };
+    }
+    // props in an away scene (`stage.away.<name>.props`): built there, on that scene's marks
+    for (const a of Object.values(away)) for (const [name, p] of Object.entries(a.spec.props || {})) {
+      const built = PROPS[p.kit](THREE, { glow, Vox, tint, makeCanvas, spec: p, near: a.set.marks[p.mark] && nearOf(a.set, a.spec, name) });
+      const mark = a.set.marks[p.mark];
+      if (!mark) throw new Error(`No mark "${p.mark}" in the ${a.spec.set} scene (for ${name}).`);
+      built.group.position.set(...mark.pos);
+      built.group.rotation.y = mark.face ?? 0;
+      a.scene.add(built.group);
+      props[name] = { ...built, spec: p };
+    }
+    // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
+    const cast = {};
+    for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, walks: tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const mark = set.marks[c.mark];
+      fig.group.position.set(...mark.pos);
+      fig.group.rotation.y = mark.face ?? 0;
+      scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
+      cast[name] = { ...fig, spec: c, home: c.mark, marks: set.marks, solids: set.solids, ground: set.ground };
+    }
+    // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
+    for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, walks: tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      a.scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
+      cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
+    }
+
+    // the parts a cue can turn on: "wreath.candle1", "window.dawn"
+    const parts = {};
+    for (const [name, p] of Object.entries(props)) for (const [k, v] of Object.entries(p.parts || {})) parts[`${name}.${k}`] = v;
+    for (const [k, v] of Object.entries(set.parts || {})) parts[k] = v;
+    for (const a of Object.values(away)) for (const [k, v] of Object.entries(a.set.parts || {})) parts[k] = v;
+
+    function shot(name, where = set) {
+      if (where !== set) return where.shots[name] || Object.values(where.shots)[0];
+      if (set.shots[name]) return set.shots[name];
+      throw new Error(`No camera shot "${name}" in this set.`);
+    }
+
+    // `head:` words: subtle on purpose (his note, Dec 19: "subtle head turns, looking up and down as it fits")
+    const HEADS = { ahead: [0, 0], up: [-0.38, 0], down: [0.3, 0], left: [0, 0.5], right: [0, -0.5], "up-left": [-0.3, 0.4], "up-right": [-0.3, -0.4], "down-left": [0.25, 0.4], "down-right": [0.25, -0.4], nod: [0.18, 0] };
+    const WAYS = new WeakMap(); // each walk cue's way, per person (walkWay)
+    /** Where each actor is at time t, and its pose: walks are worked out from their cues, in order. */
+    function actorAt(name, t) {
+      const a = cast[name];
+      const M = a.marks;
+      let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
+      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || "normal";
+      let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
+      for (const c of tl.cues) {
+        if (c.t > t) break;
+        const v = c[name];
+        if (v == null) continue;
+        if (typeof v === "string") { prev = pose; pose = v; poseAt = c.t; continue; }
+        if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
+        if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
+        if (v.eyes != null) eyeLook = v.eyes;                            // `eyes: sad` (a tear runs down), `eyes: normal`
+        if (v.head != null) { const k = smooth((c.t - headAt) / 0.5); headFrom = [lerp(headFrom[0], head[0], k), lerp(headFrom[1], head[1], k)]; head = HEADS[v.head] ?? (Array.isArray(v.head) ? v.head : [0, 0]); headAt = c.t; }
+        else if (v.walk && (head[0] || head[1])) { headFrom = head; head = [0, 0]; headAt = c.t; }     // walking: eyes front again
+        else if (v.walk && tilt !== 0) { tiltFrom = tilt; tilt = 0; tiltAt = c.t; }
+        if (v.walk) {
+          const to = M[v.walk], from = pos;
+          // straight there, or round the set's furniture when it's in the way (walkWay; worked out once for each cue)
+          let ways = WAYS.get(c); if (!ways) WAYS.set(c, ways = {});
+          const way = ways[name] || (ways[name] = walkWay(from, to.pos, a.solids));
+          const dist = way.reduce((n, p, i) => n + Math.hypot(p[0] - (i ? way[i - 1][0] : from[0]), p[1] - (i ? way[i - 1][1] : from[2])), 0);
+          const dur = dist / (v.speed ?? 0.85);
+          const k = clamp((t - c.t) / dur);
+          const last = way.length > 1 ? way[way.length - 2] : [from[0], from[2]];
+          const heading = Math.atan2(to.pos[0] - last[0], to.pos[2] - last[1]);
+          if (k < 1) {
+            walk = { phase: (t - c.t) * 6.5 };
+            if (way.length === 1) { face = heading; pos = [lerp(from[0], to.pos[0], k), 0, lerp(from[2], to.pos[2], k)]; }
+            else { const w = walkAlong(from, way, k); face = w.heading; pos = w.pos; }
+            if (a.ground) pos = [pos[0], a.ground(pos[0], pos[2]), pos[2]];   // up and down a hill, never into it (his note, Dec 22)
+          }
+          else { pos = to.pos.slice(); face = to.face ?? heading; }
+        }
+      }
+      const hk = smooth((t - headAt) / 0.5);
+      return { pos, face, pose, prev, poseAt, walk, eyes: eyeLook, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
+    }
+
+    /** Everything that depends on t (and only on t). */
+    function state(t) {
+      const st = { t, camFrom: null, camTo: null, camK: 1, shown: {}, on: {}, placed: {}, written: {}, pictures: {}, holds: {}, card: null, section: null, ask: null, soft: {}, swap: {} };
+      let camPrev = null, camCur = null;
+      for (const c of tl.cues) {
+        if (c.t > t) break;
+        if (c.camera) { camPrev = camCur; camCur = c; }
+        if (c.go) { st.place = c.go === "home" ? null : c.go; st.placeAt = c.t; }
+        if (c.show) for (const n of [].concat(c.show)) { st.shown[n] = c.t; st.swap[n] = !!c.hide; }
+        // People who leave shrink away, never just vanish (his note, Dec 23). At once only where nobody sees it: a cut, another
+        // place, or a swap (`hide` and `show` in one cue: the same man in another body).
+        if (c.hide) for (const n of [].concat(c.hide)) {
+          const was = st.shown[n], seen = was == null ? !cast[n]?.spec.hidden : was >= 0;
+          if (seen) st.soft[n] = !(c.go || c.show || (c.camera && (c.ease ?? 1.4) < 0.1));
+          if (seen || was == null) st.shown[n] = -c.t;
+        }
+        if (c.light) for (const n of [].concat(c.light)) st.on[n] = c.t;          // one part, or a list of them
+        // `holds: { bread: kid }`: the thing (a prop, or one a set offers as `held`) stays in that person's hand (his
+        // #00FF00 voxel in a hold pose) until `holds: { bread: none }`
+        // #00FF00 voxel in a hold pose) until `holds: { bread: none }`; handed to someone else, it goes over hand to hand
+        if (c.holds) for (const [thing, who] of Object.entries(c.holds)) st.holds[thing] = { who: who === "none" ? null : who, from: st.holds[thing]?.who ?? null, at: c.t };
+        if (c.unlight) for (const n of [].concat(c.unlight)) delete st.on[n];
+        if (c.place) st.placed[c.place] = c.t;
+        if (c.write) st.written[c.write] = { t: c.t, text: c.text };
+        if (c.picture) st.pictures[c.picture] = { image: c.image, t: c.t };
+        if (c.card) st.card = c.card === "none" ? { off: c.t, was: st.card }
+          : typeof c.card === "object" ? { kind: "image", ...c.card, at: c.t, from: c.from } : { kind: c.card, at: c.t, from: c.from };
+      }
+      st.camTo = camCur ? camCur.camera : "wide";
+      st.camFrom = camPrev ? camPrev.camera : st.camTo;
+      st.camK = camCur ? smooth((t - camCur.t) / (camCur.ease ?? (camPrev ? 1.4 : 0.01))) : 1;
+      // a cut to another place: no easing from a shot that was somewhere else
+      if (st.placeAt != null && camCur && camCur.t < st.placeAt) { st.camTo = st.place ? "" : st.camTo; st.camFrom = st.camTo; st.camK = 1; }
+      else if (st.placeAt != null && camPrev && camPrev.t < st.placeAt) { st.camFrom = st.camTo; st.camK = 1; }
+      st.section = tl.sections.find((s) => t >= s.t0 && t < s.t1) || tl.sections[tl.sections.length - 1];
+      st.ask = st.section.ask || null;
+      return st;
+    }
+
+    const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3(), tmpQ = new THREE.Quaternion();
+    const faceCam = (o, rootScene) => {
+      o.quaternion.copy(camera.quaternion);
+      if (o.parent && o.parent !== rootScene) { o.parent.getWorldQuaternion(tmpQ); o.quaternion.premultiply(tmpQ.invert()); }
+    };
+    let still = false;
+    function update(t, idle = t) {
+      const st = state(t);
+      // camera: ease from the last shot to this one
+      const here = st.place ? away[st.place] : null;
+      active = here ? here.scene : scene;
+      const A = shot(st.camFrom, here ? here.set : set), B = shot(st.camTo, here ? here.set : set), k = st.camK;
+      camera.position.copy(tmpA.fromArray(A.pos).lerp(tmpB.fromArray(B.pos), k));
+      const look = tmpA.fromArray(A.look).lerp(tmpB.fromArray(B.look), k);
+      // a slow drift so held shots breathe (a pure function of t)
+      camera.position.x += Math.sin(t * 0.21) * 0.03; camera.position.y += Math.sin(t * 0.17) * 0.015;
+      camera.lookAt(look);
+      // props appearing (a little pop) or hidden, pieces placed, the board written, pictures shown
+      for (const [name, p] of Object.entries(props)) {
+        const at = st.shown[name];
+        if (p.spec.hidden) {
+          const k = at != null && at >= 0 ? clamp((t - at) / 0.6) : 0;
+          p.group.visible = k > 0;
+          p.group.scale.setScalar(0.3 + 0.7 * smooth(k) + Math.sin(k * Math.PI) * 0.15);
+        } else p.group.visible = !(at != null && at < 0);
+        if (p.places) for (const [k, pl] of Object.entries(p.places)) {
+          const when = st.placed[`${name}.${k}`];
+          pl.set(p.spec.start === "empty" ? (when != null ? clamp((t - when) / 0.5) : 0) : 1);
+        }
+        if (p.write) { const w = st.written[name]; p.write(w ? w.text : "", w ? clamp((t - w.t - 0.2) / (w.text.length / 22)) : 0); }
+        if (p.picture) { const pc = st.pictures[name] || (p.spec.image ? { image: p.spec.image, t: -9 } : null); p.picture(pc ? images[pc.image] || null : null, pc ? pc.image : null); }
+        if (p.tick) p.tick(t, idle);
+      }
+      // parts switched on (candles, dawn light…), each with its own fade
+      for (const [key, part] of Object.entries(parts)) part.set(st.on[key] != null ? clamp((t - st.on[key]) / (part.fade ?? 0.5)) : 0, idle);
+      // people: hidden ones pop in when shown
+      for (const [name, a] of Object.entries(cast)) {
+        const at = st.shown[name];
+        let vis = 1;
+        if (at != null && at < 0) vis = st.soft[name] ? 1 - clamp((t + at) / 0.6) : 0;
+        else if (a.spec.hidden) vis = at != null ? clamp((t - at) / (st.swap[name] ? 0.45 : 0.7)) : 0;
+        a.group.visible = vis > 0;
+        const s = actorAt(name, t);
+        a.group.position.set(s.pos[0], s.pos[1] ?? 0, s.pos[2]);
+        a.group.rotation.order = "YXZ";
+        a.group.rotation.y = s.face;
+        a.group.rotation.x = s.tilt || 0;
+        a.group.scale.setScalar(vis >= 1 ? 1 : st.swap[name] && at >= 0 ? 0.5 + 0.5 * smooth(vis) : Math.max(0.02, smooth(vis)));
+        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev, t - s.poseAt, Object.values(st.holds).some((h) => h.who === name));
+        const sway = still || a.spec.head === false ? 0 : 1;
+        // Standing still (his picks, Dec 21, 2026), all from the clock, each person at his own moment: he breathes
+        // (children a little faster); standing, he leans his weight to one side now and then; and, sparingly ("not to
+        // distract": about once a minute each, never while a cue turns his head), he glances aside.
+        const id = a.group.id, quietHead = Math.abs(s.head[0]) + Math.abs(s.head[1]) < 0.01, standing = !s.walk && !/kneel|pray|sit|peek|cross|bless|pour/.test(s.pose);
+        let glance = [0, 0], thinkK = !s.walk && s.pose === "think" && a.made?.includes("think") ? smooth((t - s.poseAt) / 0.35) : 0;
+        if (a.life && !still) {
+          const breath = 0.5 - 0.5 * Math.cos((idle + id * 1.9) * 2 * Math.PI / (/^child/.test(a.spec.body) ? 3.1 : 4.2));
+          const lu = idle / 7.5 + id * 0.37, ln = Math.floor(lu), lp = (lu - ln) * 7.5, lh = hash(ln, id, 5);
+          a.life(idle, s.walk ? 0 : breath * (/^child/.test(a.spec.body) ? 1.7 : 1),   // a child's chest is one small row: at the grown-up strength it did not show ("kids in the classroom aren't using fidget animations")
+             standing && lh < 0.45 ? (lh < 0.225 ? -1 : 1) * smooth(lp / 1.2) * smooth((7.5 - lp) / 1.2) : 0);
+          const gu = idle / 12 + id * 0.61, gn = Math.floor(gu), gp = (gu - gn) * 12;
+          if (sway && standing && quietHead && !thinkK && hash(gn, id, 9) < 0.2 && gp > 3 && gp < 5.2) {
+            const k = smooth((gp - 3) / 0.45) * smooth((5.2 - gp) / 0.45);
+            glance = [(-0.08 + 0.14 * hash(gn, id, 12)) * k, (hash(gn, id, 10) < 0.5 ? -1 : 1) * (0.25 + 0.2 * hash(gn, id, 11)) * k];
+          }
+        }
+        if (a.setHead) a.setHead(s.head[0] + glance[0] + thinkK * THINK_HEAD[0] + sway * Math.sin(idle * 0.5 + id) * 0.03, s.head[1] + glance[1] + thinkK * THINK_HEAD[1] + sway * Math.sin(idle * 0.31 + id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
+        // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
+        if (a.eyes) a.eyes(s.eyes, idle);
+        if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
+        if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
+      }
+      // glows always face the camera
+      scene.traverse((o) => { if (o.userData.billboard) faceCam(o, scene); });
+      if (set.tick) set.tick(t, idle);
+      if (here) {
+        here.scene.traverse((o) => { if (o.userData.billboard) faceCam(o, here.scene); });
+        if (here.set.tick) here.set.tick(t, idle, t - st.placeAt);
+      }
+      for (const [thing, h] of Object.entries(st.holds)) {
+        const obj = props[thing]?.group ?? (here ? here.set.held?.[thing] : null) ?? set.held?.[thing];
+        if (!obj?.parent || !h.who || !cast[h.who]?.hand) continue;
+        const lay = obj.quaternion.clone(), on = onHand(obj, cast[h.who], tmpA), k = smooth((t - h.at) / 0.8), way = obj.quaternion.clone();
+        if (h.from && cast[h.from]?.hand && k < 1) { const [up, fwd] = obj.userData.arc || [0.12, 0], s = Math.sin(k * Math.PI); on.lerp(onHand(obj, cast[h.from], tmpB), 1 - k); on.y += s * up; on.z += s * fwd; obj.quaternion.slerp(way, k); }   // `arc`: how it swings from hand to hand, up and toward us
+        if (!h.from && obj.userData.rest && k < 1) { on.lerp(tmpB.set(...obj.userData.rest), 1 - k); if (obj.userData.arc) { const s = Math.sin(k * Math.PI); on.y += s * obj.userData.arc[0]; on.z += s * obj.userData.arc[1]; } if (obj.userData.turn != null) obj.quaternion.copy(lay).slerp(way, k); }   // picked up from where it lies
+        obj.position.copy(obj.parent.worldToLocal(on));
+      }
+      return st;
+    }
+
+    /** Where a held thing goes: on top of that person's hand voxel, its back at the hand's middle (so it rests on the hand
+     *  in front of the body, not through it), turned the way the person faces. */
+    function onHand(obj, a, out) {
+      if (!obj.userData.box) { const q = obj.quaternion.clone(); obj.quaternion.identity(); obj.updateMatrixWorld(true); obj.userData.box = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3()); obj.quaternion.copy(q); }
+      const b = obj.userData.box, V = a.hand.userData.V ?? 0.15;
+      a.group.updateMatrixWorld(true);
+      obj.quaternion.copy(a.group.getWorldQuaternion(new THREE.Quaternion()));
+      // `grip` [out, up, forward]: how a thing sits in the hand when not simply on top (a candle: its cup on the hand, its
+      // flame clear of the face when the head turns); out is away from the body, on whichever side the hand is
+      const g = obj.userData.grip || [0, 0, 0], side = a.hand.position.x < 0 ? -1 : 1, k = V / 0.15;
+      return a.hand.localToWorld(out.set(side * g[0] * k, V / 2 + b.y / 2 + g[1], b.z / 2 + g[2] * k));
+    }
+
+    /** What a tap can hit: "wreath.candle1" → its (generous) hit box. */
+    function target(key) {
+      const [prop, part] = key.split(".");
+      return props[prop] && props[prop].hits && props[prop].hits[part];
+    }
+    /** Who on stage now is the one talking: `who` is a name in voice.cast; the same person is `martha` at home and
+     *  `martha-r` on the road. `as`: the name he goes by on stage, if it's another (voice.cast `on_stage`). */
+    function speaker(who, st, as = who) {
+      const here = (n) => (cast[n].place || null) === (st.place || null) && cast[n].group.visible;
+      return Object.keys(cast).find((n) => n === as && here(n)) ?? Object.keys(cast).find((n) => (n.startsWith(`${as}-`) || n.endsWith(`-${as}`)) && here(n)) ?? null;
+    }
+    /** A point in the scene for the overlay: where to draw a label or a hint ring. */
+    function anchor(key) {
+      if (cast[key]) return cast[key].head.getWorldPosition(new THREE.Vector3());
+      const [prop, part] = key.split(".");
+      const spot = props[prop] && props[prop].spots && props[prop].spots[part];
+      if (spot) return spot.getWorldPosition(new THREE.Vector3());
+      const hit = target(key);
+      if (hit) return hit.getWorldPosition(new THREE.Vector3());
+      return null;
+    }
+
+    /**
+     * Who walks or stands inside someone or something (his rule, as in his games: nobody overlaps). Steps through the
+     * whole lesson and returns [{ t, a, b, place }]: each pair once, with the first time it happens. People are their
+     * visible blocks; props too (lights and glows don't count); furniture drawn by a set is its `solids`
+     * ([x, z, width, depth, height], named by `solidNames`). A lying figure (the Child in the manger) and pairs in
+     * `stage.touch` ([["mary", "baby"]]) may touch.
+     */
+    function collisions(step = 0.25, margin = 0.01) {
+      const B = (o) => {
+        const box = new THREE.Box3(), b = new THREE.Box3();
+        o.updateMatrixWorld(true);
+        o.traverse((m) => {
+          if (!m.isMesh || !m.visible || m.userData.billboard || m.userData.ignoreBounds || !m.material || m.material.visible === false || m.material.transparent || m.material.isShaderMaterial) return;
+          let p = m; while (p) { if (!p.visible) return; p = p.parent; }
+          if (m.isInstancedMesh) {                                   // every block, not just the first
+            if (!m.userData.localBox) {
+              const lb = new THREE.Box3(), one = new THREE.Box3(), mm = new THREE.Matrix4();
+              if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+              for (let k = 0; k < m.count; k++) { m.getMatrixAt(k, mm); one.copy(m.geometry.boundingBox).applyMatrix4(mm); lb.union(one); }
+              m.userData.localBox = lb;
+            }
+            b.copy(m.userData.localBox).applyMatrix4(m.matrixWorld);
+          } else if (m.userData.oneSkin) {
+            if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+            b.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
+          } else b.setFromObject(m);
+          box.union(b);
+        });
+        return box.isEmpty() ? null : box.expandByScalar(-margin);
+      };
+      const touch = new Set((lesson.stage.touch || []).map((p) => [...p].sort().join("|")));
+      const places = [[null, scene, set], ...Object.entries(away).map(([n, a]) => [n, a.scene, a.set])];
+      const found = new Map(), end = tl.sections.length ? tl.sections[tl.sections.length - 1].t1 : 0;
+      for (let t = 0; t <= end; t += step) {
+        still = true; update(t, t); still = false;                  // the idle head sway is not part of where people stand
+        for (const [place, sc, st] of places) {
+          const things = [];
+          for (const [n, a] of Object.entries(cast)) if (a.group.parent === sc && a.group.visible && !a.spec.lie && !/lying/.test(a.spec.figure || "") && !/^sit/.test(actorAt(n, t).pose)) {   // someone sitting was put on a seat on purpose, close to the table and the others
+            // a person is a circle on the floor (his blocks' width, not the box around them when turned)
+            if (a.r == null) { const rot = a.group.rotation.y; a.group.rotation.y = 0; const lb = B(a.group); a.group.rotation.y = rot;
+              a.r = lb ? Math.max(lb.max.x - lb.min.x, lb.max.z - lb.min.z) / 2 * 0.95 + 0.03 : 0.3; }
+            const b = B(a.group); if (b) things.push({ n, b, person: true, x: a.group.position.x, z: a.group.position.z, r: a.r });
+          }
+          // a prop made of things standing apart (a flock) lists them as `pieces`: each is checked on its own
+          for (const [n, p] of Object.entries(props)) if (p.group.parent === sc && p.group.visible) for (const o of (p.group.updateMatrixWorld(true), p.pieces || [p.group])) { const b = B(o); if (b) things.push({ n, b }); }
+          (st.solids || []).forEach(([x, z, w, d, h], i) => things.push({ n: (st.solidNames || [])[i] || `furniture ${i + 1}`,
+            b: new THREE.Box3(new THREE.Vector3(x - w / 2, 0, z - d / 2), new THREE.Vector3(x + w / 2, h, z + d / 2)).expandByScalar(-margin) }));
+          for (let i = 0; i < things.length; i++) for (let j = i + 1; j < things.length; j++) {
+            const A = things[i], C = things[j];
+            if (!A.person && !C.person) continue;
+            const key = [A.n, C.n].sort().join("|");
+            if (touch.has(key) || found.has(key)) continue;
+            const hitCircle = (P, Q) => {                                  // a person against a person, or against a box
+              if (Q.person) return Math.hypot(P.x - Q.x, P.z - Q.z) < P.r + Q.r;
+              if (P.b.min.y > Q.b.max.y || P.b.max.y < Q.b.min.y) return false;
+              const cx = Math.max(Q.b.min.x, Math.min(P.x, Q.b.max.x)), cz = Math.max(Q.b.min.z, Math.min(P.z, Q.b.max.z));
+              return Math.hypot(P.x - cx, P.z - cz) < P.r;
+            };
+            if (!(A.person ? hitCircle(A, C) : hitCircle(C, A))) continue;
+            found.set(key, { t: Math.round(t * 10) / 10, a: A.n, b: C.n, place: place || "home" });
+          }
+        }
+      }
+      return [...found.values()];
+    }
+
+    return { THREE, get scene() { return active; }, home: scene, away, camera, timeline: tl, update, state, target, anchor, speaker, cast, props, glowMats, images, collisions };
+  }
+
+  // ───────── 4. a stand-in person (until his <body>-poses.vox is loaded) ─────────
+  // A plain grey mannequin built from voxels, the size of his characters, with his pose frames' names. His file swaps
+  // whole frames (stand = 1, walk = 2 and 3 in turn, … point = 10); the stand-in eases between them instead.
+  function standIn(THREE, scale, name) {
+    const V = 0.062 * scale;
+    const group = new THREE.Group();
+    const body = new Vox(), lArm = new Vox(), rArm = new Vox(), head = new Vox(), lLeg = new Vox(), rLeg = new Vox();
+    const grey = tint("#8c97a3", 0.06), dark = tint("#5d6670", 0.06), light = tint("#c5ccd4", 0.04);
+    // feet at y=0; 28 voxels tall at scale 1 (about 1.74 m)
+    lLeg.box(-3, -12, -1, -1, -1, 1, dark); rLeg.box(1, -12, -1, 3, -1, 1, dark);
+    body.box(-3, 0, -2, 3, 9, 2, grey);
+    body.box(-1, 10, -1, 1, 10, 1, light);
+    head.box(-3, 0, -3, 3, 5, 3, light);
+    head.set(-1, 3, 3, "#2a2f36"); head.set(1, 3, 3, "#2a2f36");
+    lArm.box(-1, -10, -1, 0, 0, 0, grey); rArm.box(0, -10, -1, 1, 0, 0, grey);
+    const hips = new THREE.Group(); group.add(hips);                 // everything above the legs hangs from the hips
+    const part = (vx, parent, x, y) => { const g = new THREE.Group(); g.add(vx.mesh(THREE, V)); g.position.set(x * V, y * V, 0); parent.add(g); return g; };
+    hips.position.y = 12 * V;
+    const torso = new THREE.Group(); hips.add(torso);
+    const bodyG = part(body, torso, 0, 0);
+    const legL = part(lLeg, hips, 0, 0), legR = part(rLeg, hips, 0, 0);
+    const armL = part(lArm, torso, -4, 9), armR = part(rArm, torso, 4, 9);
+    const headG = part(head, torso, 0, 11);
+    const headTop = new THREE.Object3D(); headTop.position.set(0, 7 * V, 0); headG.add(headTop);
+    // each pose: [right arm x, right arm z], [left arm x, left arm z], lean forward, hips down (voxels), legs x
+    const P = (idle) => ({
+      stand: [[0, -0.06], [0, 0.06], 0, 0, 0],
+      point: [[-1.0, 0.8], [0, 0.06], 0, 0, 0],
+      wave: [[-2.6, 0.35 + Math.sin(idle * 7) * 0.35], [0, 0.06], 0, 0, 0],
+      reach: [[-2.0, 0.1], [-0.3, 0.06], 0.12, 0, 0],
+      peek: [[-2.5, 0.95], [0, 0.06], 0.28, 0, 0],
+      hold: [[-1.25, 0.2], [-1.25, -0.2], 0, 0, 0],
+      sit: [[-0.6, -0.1], [-0.6, 0.1], 0, 10.5, -Math.PI / 2],
+      kneel: [[-0.25, -0.06], [-0.25, 0.06], 0, 5.5, 1.15],
+    });
+    function pose(name, k, walk, idle, prev) {
+      const all = P(idle), A = all[prev] || all.stand, B = all[name] || all.stand, e = smooth(k);
+      const L = (i, j) => lerp(j == null ? A[i] : A[i][j], j == null ? B[i] : B[i][j], e);
+      const breathe = Math.sin(idle * 1.9 + scale * 3) * 0.012;
+      bodyG.scale.y = 1 + breathe;
+      armR.rotation.x = L(0, 0); armR.rotation.z = L(0, 1);
+      armL.rotation.x = L(1, 0); armL.rotation.z = L(1, 1);
+      torso.rotation.x = L(2);
+      hips.position.y = (12 - L(3)) * V;
+      legL.rotation.x = legR.rotation.x = L(4);
+      if (name === "kneel") legR.rotation.x = lerp(A[4], 0.25, e);         // one knee up
+      if (walk) {                                                        // frames 2 and 3, in turn
+        const s = Math.sin(walk.phase) * 0.5;
+        legL.rotation.x = s; legR.rotation.x = -s;
+        armL.rotation.x = -s * 0.9; if (name === "stand") armR.rotation.x = s * 0.9;
+      }
+    }
+    return { group, pose, head: headTop, standIn: true, label: name };
+  }
+
+  // ───────── 4b. his own character, from one of his idle .vox files (until his <body>-poses.vox has every pose) ─────────
+  // `cells`: his idle's frames, each [[x, y, z, "#color"]] (y up, centered, standing on y = 0, facing +z), already in
+  // the lesson's look. It plays its two idle frames; walking bobs it along. His other poses come with his poses file.
+  const FIG_V = 0.15;                                                   // one of his voxels: a grown-up (8 tall) is 1.2 high
+  // His models are 8 blocks tall; one made at double detail (16 tall, like Mary holding Jesus) is drawn at half the
+  // block size, so everyone stands the same height. `poses` ({ walk, kneel }: his walk and kneel models' frames) are
+  // shown while walking and for the kneel/pray pose.
+  // `glow: "#ffe7a8"` on a cast member: their whole body gives off that light (the Child in the manger)
+  // `glow: <color>` on a cast entry: the figure shines and lights what is near. `glowAmount` (default 0.3) is how
+  // strongly its own colors wash toward the glow: keep it near 0.12 for a grown figure so the face stays readable.
+  function glowFigure(THREE, fig, color, amt = 0.3) {
+    if (!color) return;
+    fig.group.traverse((o) => { if (o.isMesh && o.material?.emissive) { o.material.emissive = new THREE.Color(color); o.material.emissiveIntensity = amt; } });
+    const l = new THREE.PointLight(color, 0.9, 1.6, 2); l.position.y = 0.25; fig.group.add(l);
+  }
+
+  /** The color of a head cloth held by a cord (a shepherd's): cloth on top, a row of cord under it. Null for anything else. */
+  function cordCloth(cells, big = 1) {
+    const low = (c) => String(c[3]).toLowerCase().slice(0, 7), top = Math.max(...cells.map((c) => c[1])), row = (k) => cells.filter((c) => c[1] === top - k * big).map(low);
+    const a = row(0), b = row(1), cloth = a[0], cord = b[0];
+    return a.length > 3 && a.every((c) => c === cloth) && b.filter((c) => c === cord).length > 6 && cord !== cloth && !b.includes(cloth) && row(2).includes(cloth) ? cloth : null;
+  }
+  /** The head of one frame: { head, body, neck, mid } (cells; the neck's height and the head's middle front to back), or
+   *  null when his eyes can't be told apart (no eye color given, or it is used for much more than two eyes). */
+  function splitHead(cells, eyes, big = 1, hair = null) {
+    const e = String(eyes || "").toLowerCase(); if (!e) return null;
+    const topAll = Math.max(...cells.map((c) => c[1]));
+    const eyeCells = cells.filter((c) => String(c[3]).toLowerCase() === e && c[1] > topAll - 7 * big);
+    if (!eyeCells.length || eyeCells.length > 4 * big ** 3) return null;   // his two eyes, each two deep; doubled, 8 blocks for each of his
+    // (a head drawn at double detail has eyes two rows high: its neck is half a row lower, so the whole chin row goes with the head)
+    const eyeYs = eyeCells.map((c) => c[1]), top = Math.max(...eyeYs) + 2 * big, doubled = big > 1 && Math.max(...eyeYs) - Math.min(...eyeYs) === big - 1;
+    const neck = top - 3.5 * big - (doubled ? (big - 1) / 2 : 0), key = (c) => `${c[0]},${c[1]},${c[2]}`;
+    // a beard hangs a row below the chin: it goes with the head (his note on Jesse), so it never stays behind on the shirt
+    const h = String(hair || "").toLowerCase(), isBeard = (c) => oldBeard?.has(c) || (h && c[1] > neck - big && c[1] <= neck && String(c[3]).toLowerCase().slice(0, 7) === h);
+    // An old man's white or gray beard is painted its own color, so the hair color misses it (Peter's stayed on his shirt
+    // while his face turned; his note, Dec 21): blocks of one gray right under the chin, a color the body hardly has anywhere else.
+    const exs = eyeCells.map((c) => c[0]), mx = (Math.min(...exs) + Math.max(...exs)) / 2, face = Math.max(...eyeCells.map((c) => c[2]));
+    const low7 = (c) => String(c[3]).toLowerCase().slice(0, 7), underChin = (c) => c[1] > neck - big && c[1] <= neck && Math.abs(c[0] - mx) < 1.6 * big;
+    const isGray = (g) => /^#[0-9a-f]{6}$/.test(g) && ((v) => Math.max(...v) - Math.min(...v) < 34 && Math.min(...v) > 90 && Math.min(...v) < 228)([1, 3, 5].map((k) => parseInt(g.slice(k, k + 2), 16)));
+    const chin = cells.filter((c) => underChin(c) && c[2] > face - 0.1 && isGray(low7(c))), g = chin.length && low7(chin[0]);
+    const inBeard = (c) => underChin(c) && c[2] > face - 1.1 * big && low7(c) === g;   // (Saint Nicholas has a block of it behind)
+    // two are enough (a thinking hand covers the third), and a little trim of the same white on a robe is allowed
+    const oldBeard = chin.length >= 2 * big && chin.every((c) => low7(c) === g) && cells.filter((c) => c[1] <= neck && !inBeard(c) && low7(c) === g).length < 3 * big * big ? new Set(cells.filter(inBeard)) : null;
+    // a corded head cloth is one piece: what falls on the shoulders and back goes with the head, never on its own
+    // (the shepherd's hem wiggled loose from the rest; his note, Dec 21)
+    const cloth = cordCloth(cells, big), isHem = (c) => cloth && c[1] <= neck && c[1] > neck - 3 * big && String(c[3]).toLowerCase().slice(0, 7) === cloth;
+    const above = new Map(cells.filter((c) => c[1] > neck || isBeard(c) || isHem(c)).map((c) => [key(c), c])), inHead = new Set(), todo = eyeCells.map(key).filter((k) => above.has(k));
+    while (todo.length) {
+      const k = todo.pop(); if (inHead.has(k)) continue; inHead.add(k);
+      const [x, y, z] = k.split(",").map(Number);
+      for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const n = `${x + dx},${y + dy},${z + dz}`; if (above.has(n) && !inHead.has(n)) todo.push(n); }
+    }
+    // A raised hand, or a staff, lily, candle or wing, that touches the hair is joined to the head too, but it stays with
+    // the body: Jesus' blessing hand turned with his head on one idle frame and not on the other (his note, Dec 21). His
+    // heads are 5 wide, so out past that (or in front of the face, below the eyes; a red nose in the middle is his) skin is a hand, and a color the head
+    // has nowhere else that stands on something of the body (Gabriel's lily: with a lock of hair between) is a held thing. What joins them goes along, never the
+    // head's own colors (hair, a veil, a hat, a halo).
+    const low = (c) => String(c[3]).toLowerCase(), at = new Map(cells.map((c) => [key(c), c])), cell = (k) => at.get(k);
+    const ex = eyeCells.map((c) => c[0]), cx = (Math.min(...ex) + Math.max(...ex)) / 2, eyeLow = Math.min(...eyeCells.map((c) => c[1])), front = Math.max(...eyeCells.map((c) => c[2]));
+    const beside = (c) => Math.abs(c[0] - cx) > 2.5 * big, outside = (c) => beside(c) || c[2] > front + 0.1;
+    const under = (c) => `${c[0]},${c[1] - 1},${c[2]}`;
+    const skin = new Set(eyeCells.map((c) => cell(under(c))).filter((c) => c && c[2] > front - 0.1 && low(c) !== e && low(c) !== h).map(low));
+    const own = new Set([h, "#ffd75e", ...[...inHead].map(cell).filter((c) => !outside(c) && c[2] > front - 3.5 * big && !skin.has(low(c))).map(low)]);
+    const around = (c) => { const r = []; for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) for (let dz = -1; dz < 2; dz++) { const n = cell(`${c[0] + dx},${c[1] + dy},${c[2] + dz}`); if (n && n !== c && outside(n)) r.push(n); } return r; };
+    const onBody = (c) => { let u = cell(under(c)); for (let i = 0; i < 2 * big && u && own.has(low(u)); i++) u = cell(under(u)); return (u && !inHead.has(key(u)) && !own.has(low(u))) || around(c).some((n) => skin.has(low(n)) && !inHead.has(key(n))); };
+    const held = [...inHead].map(cell).filter((c) => outside(c) && (skin.has(low(c)) ? beside(c) || c[1] < eyeLow : !own.has(low(c)) && ((!beside(c) && c[1] < eyeLow && Math.abs(c[0] - cx) > 0.6 * big) || onBody(c))));
+    while (held.length) { const c = held.pop(); if (inHead.delete(key(c))) held.push(...around(c).filter((n) => inHead.has(key(n)) && !own.has(low(n)))); }
+    const head = cells.filter((c) => inHead.has(key(c))), body = cells.filter((c) => !inHead.has(key(c)));
+    if (!head.length || !body.length) return null;
+    const zs = head.filter((c) => c[1] > neck).map((c) => c[2]), mid = (Math.min(...zs) + Math.max(...zs)) / 2, beard = head.filter(isBeard);
+    // a bearded head lifts a little as it bows (`lift`: how far its beard sticks out in front of the neck), so the beard
+    // slides over the shirt instead of into it (his note, Dec 19)
+    return { head, body, neck, mid, cloth, lift: beard.length ? Math.max(...beard.map((c) => c[2])) + 0.5 - mid : 0, wide: beard.length ? Math.max(...beard.map((c) => c[0])) - Math.min(...beard.map((c) => c[0])) + 1 : 0 };
+  }
+
+  // ANGELS ALWAYS LOOK THE SAME (his note, Dec 20, 2026; the Jesse Tree's look, hub/public/js/jesse-play.js `finishOf`):
+  // a little see-through with a soft warm glow, and a glowing halo. Any cast member whose figure is an angel gets it
+  // (angel, gabriel, michael, raphael, seraph, cherub); `angel: true` / `angel: false` on a cast entry overrides.
+  const isAngel = (c) => c.angel ?? /(^|-)(angel|gabriel|michael|raphael|seraph|cherub)/.test(String(c.figure || ""));
+  const angelMat = (THREE) => new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.82, emissive: new THREE.Color("#fff1c8"), emissiveIntensity: 0.14 });   // gentler than the Jesse Tree (0.4): lesson rooms are bright, and 0.4 washed the faces out
+  // Drawn first and writing only depth, so the see-through body shows what is behind the angel and never its own insides.
+  const angelDepth = (THREE, of) => {
+    const dm = new THREE.MeshBasicMaterial({ colorWrite: false });
+    const d = of.isInstancedMesh ? new THREE.InstancedMesh(of.geometry, dm, of.count) : new THREE.Mesh(of.geometry, dm);   // a skin (smooth lessons) is one plain mesh
+    if (of.isInstancedMesh) d.instanceMatrix = of.instanceMatrix;
+    d.renderOrder = 1; d.userData.ignoreBounds = true; return d;
+  };
+  // STANDING STILL (his picks on the try-out pages, Dec 21, 2026; docs/3d-tricks.md). Four standing poses made from his
+  // stand frame the way the sign of the cross is: only the arms move, the same sleeve and hand colors. Cues: `dad: pockets`,
+  // `hands-back`, `arms-crossed`, `think`. Each arm: [dx from his middle, dy from the shoulder row, plane, kind]; `both`
+  // is his right arm, mirrored for the left. Plane 0 is the body's, 1 the face's (just in front of the chest), -1 behind
+  // the back. Kind: s sleeve, h hand. `3`: grown-ups (sleeve, sleeve, hand); `2`: children (sleeve, hand).
+  // No hand on hip (he said no), and never a hand on the face: skin on skin disappears, so the thinking hand sits under the chin.
+  const MADE = {
+    pockets: { trousers: true, 3: { both: [[-2, 0, 0, "s"], [-2, -1, 0, "s"]] }, 2: { both: [[-2, 0, 0, "s"]] } },   // the hands are in the trousers: not in a dress
+    "hands-back": { 3: { both: [[-2, 0, 0, "s"], [-2, -1, -1, "s"], [-1, -2, -1, "h"]] }, 2: { both: [[-2, 0, 0, "s"], [-1, -1, -1, "h"]] } },
+    "arms-crossed": { 3: { R: [[-2, 0, 0, "s"], [-2, -1, 0, "s"], [-1, -1, 1, "h"]], L: [[2, 0, 0, "s"], [2, -1, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "s"]] },
+      2: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "h"]], L: [[2, 0, 0, "s"], [1, 0, 1, "s"], [0, 0, 1, "s"]] } },
+    think: { 3: { R: [[-2, 0, 0, "s"], [-1, -1, 1, "s"], [-1, 0, 1, "h"]], L: [[2, 0, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "h"]] }, 2: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "h"]] } },
+    // standing with his hands together, as his `mary-pray` has them (`pray` alone is the kneeling one); no beard in the way
+    "pray-standing": { 3: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "s"], [0, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, 0, 1, "s"]] }, 2: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "s"], [0, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, 0, 1, "s"]] } },
+    // both hands out in front, holding something up between them (`holds: { bread: jesus }`)
+    "hold-out": { 3: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 0, 2, "h"]] }, 2: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 0, 2, "h"]] } },
+  };
+  // A beard covers the place under the chin (the pose was refused, so a bearded man just stood): his hand is on the beard.
+  const BEARD_THINK = { R: [[-2, 0, 0, "s"], [-1, -1, 1, "s"], [-1, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "h"]] };
+  // The same for hands joined in prayer: a bearded man's sleeves come in under his beard, his hands just in front (his note, Dec 21).
+  const BEARD_PRAY = { R: [[-2, 0, 0, "s"], [-1, -1, 1, "s"], [0, -1, 2, "h"]], L: [[2, 0, 0, "s"], [1, -1, 1, "s"]] };
+  const BEARDED = { think: BEARD_THINK, "pray-standing": BEARD_PRAY };
+  // A child's idle frame has only the hand left of his arm: the same pose one row lower, its sleeve color from the stand frame.
+  const CHILD_IDLE = { pockets: MADE.pockets[2], "hands-back": { both: [[-2, 0, 0, "s"], [-1, 0, -1, "h"]] }, "arms-crossed": MADE["arms-crossed"][2], think: MADE.think[2] };
+  const THINK_HEAD = [-0.1, 0.3];                                       // thinking: the head tips up and turns a little
+  /** His stand frame in a made pose, or null when this body can't do it (no plain arms, a dress for pockets, something in the way). */
+  function madeFrame(cells, id, eyes, stand = null, use = null) {
+    const P = MADE[id], e = String(eyes || "").toLowerCase(), low = (c) => String(c[3]).toLowerCase(), key = (x, y, z) => `${x},${y},${z}`;
+    const eyeC = e ? cells.filter((c) => low(c) === e) : [];
+    if (!P || !eyeC.length || eyeC.length > 4) return null;
+    const ex = eyeC.map((c) => c[0]), cX = (Math.min(...ex) + Math.max(...ex)) / 2, sh = Math.max(...eyeC.map((c) => c[1])) - 2, zb = Math.max(...eyeC.map((c) => c[2])) - 1;
+    const M = new Map(cells.map((c) => [key(c[0], c[1], c[2]), c])), arms = {};
+    for (const s of [-1, 1]) { const a = []; for (let i = 0; i < 3 && M.get(key(cX + 2 * s, sh - i, zb)); i++) a.push(M.get(key(cX + 2 * s, sh - i, zb))); arms[s] = a; }
+    const n = arms[-1].length; if (use && n < 2) return null;              // those are grown-up arms
+    if (n === 1 && arms[1].length === 1 && stand) {                      // a child's idle frame: the sleeve is one above the hand in his stand frame
+      const S = new Map(stand.map((c) => [key(c[0], c[1], c[2]), c]));
+      for (const s of [-1, 1]) { const hand = arms[s][0], up = S.get(key(hand[0], hand[1] + 1, hand[2])), was = S.get(key(...hand)); if (!up || !was || low(was) !== low(hand)) return null; arms[s] = [up, hand]; }
+    }
+    const spec = use || (n === 1 ? CHILD_IDLE[id] : P[n]), last = arms[-1].length - 1;
+    if (last < 1 || arms[1].length !== last + 1 || low(arms[-1][0]) === low(arms[-1][last]) || Math.max(...ex) - Math.min(...ex) !== 2 || !spec) return null;
+    if (P.trousers && M.has(key(cX, Math.min(...cells.map((c) => c[1])), zb))) return null;
+    const sides = spec.both ? [[-1, spec.both], [1, spec.both.map(([dx, ...r]) => [-dx, ...r])]] : [[-1, spec.R], [1, spec.L]].filter((x) => x[1]);
+    for (const [s] of sides) for (const c of arms[s]) M.delete(key(c[0], c[1], c[2]));
+    for (const [s, pts] of sides) for (const [dx, dy, pl, kind] of pts) {
+      const x = cX + dx, y = sh + dy, z = zb + pl, k = key(x, y, z);
+      if (M.has(k)) return null;
+      M.set(k, [x, y, z, ...(kind === "h" ? arms[s][last] : arms[s][0]).slice(3)]);
+    }
+    return [...M.values()];
+  }
+  // His fidgets, at the strength he set on the page (0.4): small on purpose, so nobody pulls the eye from the story.
+  const BREATH = 0.024, BREATH_DEEP = 0.028, LEAN = 0.018, HAIR_AMT = 0.4, HAIR_BOUNCE = 0.4;   // the bounce again less than half ("less prominent", his note on the Advent lesson: it pulses with every bob)
+  /** What each hair voxel of a head may do (hair = the look's hair color, joined to the head's hair): m = how loose
+   *  (0 on the scalp; 1 to 3 down a lock or the tail), n = the way out from the head, up = a scalp voxel with nothing
+   *  on top (it may grow a little). A beard (hair right under skin) never moves. */
+  function hairPlan(split, hairCol, big, eyeCol) {
+    let hc = String(hairCol || "").toLowerCase(); const low = (c) => String(c[3]).toLowerCase().slice(0, 7), key = (x, y, z) => `${x},${y},${z}`;
+    // A veil, a head cloth or painted grey hair is not the look's hair color, so nothing on that head moved (Mary,
+    // grandma, grandpa: his note, Dec 21, 2026). Then the cover is what the top of the head is made of, unless that
+    // is skin (a bald head) or gold (a crown).
+    // Hair color only in a beard, under a cloth that hangs past the eyes: the cloth is what moves (a hat stays still).
+    const eyeY = Math.max(...split.head.filter((c) => low(c) === String(eyeCol || "").toLowerCase()).map((c) => c[1]));
+    const beardOnly = hc && split.head.some((c) => low(c) === hc) && !split.head.some((c) => low(c) === hc && c[1] >= eyeY);
+    if (!hc || beardOnly || !split.head.some((c) => low(c) === hc)) {
+      const top = Math.max(...split.head.map((c) => c[1])), n = {}, ec = String(eyeCol || "").toLowerCase();
+      for (const c of split.head) if (c[1] === top) n[low(c)] = (n[low(c)] || 0) + 1;
+      const cover = Object.keys(n).sort((p, q) => n[q] - n[p])[0] || "", skin = new Set();
+      for (const e of split.head) if (low(e) === ec) for (const c of split.head) if (c[1] === e[1] - 1 && c[0] === e[0] && c[2] === e[2]) skin.add(low(c));
+      const r = parseInt(cover.slice(1, 3), 16), g = parseInt(cover.slice(3, 5), 16), bl = parseInt(cover.slice(5, 7), 16);
+      const none = skin.has(cover) || cover === ec || (r > 180 && g > 130 && bl < 110);
+      if (!beardOnly) hc = none ? "" : cover;
+      else if (!none && split.head.some((c) => low(c) === cover && c[1] < eyeY)) hc = cover;
+    }
+    if (split.cloth) return [];                                        // the cord holds it: it only bobs with him
+    const headHair = hc ? split.head.filter((c) => low(c) === hc) : [], solid = split.head.filter((c) => low(c) !== hc);
+    if (!headHair.length || !solid.length) return [];
+    const SIDES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], S = new Set(solid.map((c) => key(c[0], c[1], c[2])));
+    const H = new Map(), may = new Map(split.body.map((c, j) => [key(c[0], c[1], c[2]), [c, j]]).filter(([, v]) => low(v[0]) === hc && v[0][1] > split.neck - 2 * big));
+    split.head.forEach((c, j) => { if (low(c) === hc) H.set(key(c[0], c[1], c[2]), { c, j, head: true }); });
+    const grow = [...H.values()];
+    while (grow.length) { const { c } = grow.pop(); for (const [a, b, d] of SIDES) { const k = key(c[0] + a, c[1] + b, c[2] + d); if (may.has(k) && !H.has(k)) { const [bc, j] = may.get(k), e = { c: bc, j, head: false }; H.set(k, e); grow.push(e); } } }
+    const depth = new Map(), todo = [];
+    for (const [k, e] of H) if (SIDES.some(([a, b, d]) => S.has(key(e.c[0] + a, e.c[1] + b, e.c[2] + d)))) { depth.set(k, 0); todo.push(e); }
+    while (todo.length) { const e = todo.shift(), d0 = depth.get(key(e.c[0], e.c[1], e.c[2])); for (const [a, b, d] of SIDES) { const k = key(e.c[0] + a, e.c[1] + b, e.c[2] + d); if (H.has(k) && !depth.has(k)) { depth.set(k, d0 + 1); todo.push(H.get(k)); } } }
+    const bottom = Math.min(...solid.map((c) => c[1])), xs = solid.map((c) => c[0]), cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+    return [...H.values()].map(({ c, j, head }) => {
+      const [x, y, z] = c, beard = S.has(key(x, y + 1, z));
+      const m = beard ? 0 : Math.min(3, Math.max(0, (depth.get(key(x, y, z)) ?? 2) - 1) + (y < bottom ? 1 : 0));
+      const len = Math.hypot(x - cx, z - split.mid), n = len < 0.01 ? [0, -1] : [(x - cx) / len, (z - split.mid) / len];
+      return { j, head, x, y, z, m, n, up: !m && head && !beard && !S.has(key(x, y + 1, z)) && !H.has(key(x, y + 1, z)) };
+    });
+  }
+  /** Blocks as one skin: only the outside faces, and neighbors share their corners. A see-through halo shows no walls between
+   *  its blocks, and hair that moves bends instead of coming apart (his notes, Dec 21, 2026). cells: [x, y, z, color].
+   *  corners[i] = { x, y, z, of: the cells touching it }; at[v] = the corner of vertex v. */
+  function skinOf(THREE, cells, V) {
+    const key = (x, y, z) => `${x},${y},${z}`, has = new Set(cells.map((c) => key(c[0], c[1], c[2]))), corners = [], byKey = new Map(), at = [], nor = [], color = [], index = [], col = new THREE.Color();
+    const corner = (x, y, z) => { const k = key(x, y, z); if (!byKey.has(k)) { byKey.set(k, corners.length); corners.push({ x, y, z, of: [] }); } return byKey.get(k); };
+    const FACES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+    cells.forEach(([x, y, z, c], j) => {
+      for (const a of [-0.5, 0.5]) for (const b of [-0.5, 0.5]) for (const d of [-0.5, 0.5]) corners[corner(x + a, y + b, z + d)].of.push(j);
+      col.set(c);
+      for (const n of FACES) {
+        if (has.has(key(x + n[0], y + n[1], z + n[2]))) continue;
+        const u = [n[1], n[2], n[0]].map(Math.abs), w = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]], v0 = at.length;
+        for (const [p, q] of [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]) {
+          at.push(corner(...[x, y, z].map((o, i) => o + n[i] / 2 + u[i] * p + w[i] * q))); nor.push(...n); color.push(col.r, col.g, col.b);
+        }
+        index.push(v0, v0 + 1, v0 + 2, v0, v0 + 2, v0 + 3);
+      }
+    });
+    const geo = new THREE.BufferGeometry(), F = (a) => new THREE.BufferAttribute(new Float32Array(a), 3);
+    geo.setAttribute("position", F(at.flatMap((i) => [corners[i].x * V, corners[i].y * V, corners[i].z * V]))); geo.setAttribute("normal", F(nor)); geo.setAttribute("color", F(color)); geo.setIndex(index);
+    return { geo, corners, at, nor };
+  }
+  // His halo: 37 blocks of this gold behind a head (Mary's 3 gold blocks are her trim, and a held baby's 24 are blanket or trim).
+  const HALO = "#ffd75e", hasHalo = (cells) => cells.filter((c) => String(c[3]).toLowerCase() === HALO).length >= 30;
+  /** A halo is light, not a block: see-through, its own light (no shade on it), brightest by the head and fainter toward
+   *  the edge. One skin, and its depth goes first, so no walls show inside. Lessons and thumbnails both draw it with this. */
+  function haloLight(THREE, cells, V) {
+    const geo = skinOf(THREE, cells, V).geo, g = new THREE.Group(), xs = cells.map((c) => c[0]), ys = cells.map((c) => c[1]);
+    const mid = (a) => (Math.min(...a) + Math.max(...a)) / 2 * V, r = (Math.max(...xs) - Math.min(...xs) + 1) / 2 * V;
+    const depth = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 }));
+    const light = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+      uniforms: { mid: { value: new THREE.Vector2(mid(xs), mid(ys)) }, r: { value: r } }, transparent: true, depthWrite: false, premultipliedAlpha: true,
+      vertexShader: "varying vec3 vP; varying vec3 vN; void main(){ vP = position; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      // adds light and covers only a little, so what is behind it shows through
+      fragmentShader: "uniform vec2 mid; uniform float r; varying vec3 vP; varying vec3 vN; void main(){ float d = clamp(length(vP.xy - mid) / (r * 1.15), 0.0, 1.0); float k = mix(0.78, 0.3, smoothstep(0.35, 1.0, d)) * (abs(vN.z) > 0.5 ? 1.0 : 0.8); vec3 c = mix(vec3(1.0, 0.95, 0.68), vec3(1.0, 0.82, 0.36), d); gl_FragColor = vec4(c * k, k * 0.72); }",
+    }));
+    depth.renderOrder = 1.9; light.renderOrder = 2; depth.userData.ignoreBounds = light.userData.ignoreBounds = true;
+    g.add(depth, light); return g;
+  }
+  /** The white shine in each eye of a still figure (the thumbnails): [{ x, y, z, w, h }] in his voxels, the middle of each
+   *  shine. The highest pair of eyes is his own; a baby in someone's arms, lying on his side, has one block over the other. */
+  function eyeShines(cells, eyes) {
+    const e = String(eyes || "#2a1a10").toLowerCase(), has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`)), out = [], blobs = [];
+    const open = new Map(cells.filter((c) => String(c[3]).toLowerCase() === e && !has.has(`${c[0]},${c[1]},${c[2] + 1}`)).map((c) => [`${c[0]},${c[1]},${c[2]}`, c]));
+    while (open.size) {
+      const todo = [open.values().next().value], b = [];
+      while (todo.length) { const c = todo.pop(), k = `${c[0]},${c[1]},${c[2]}`; if (!open.delete(k)) continue; b.push(c); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = open.get(`${c[0] + dx},${c[1] + dy},${c[2]}`); if (n) todo.push(n); } }
+      const xs = b.map((c) => c[0]), ys = b.map((c) => c[1]), x0 = Math.min(...xs) - 0.5, y0 = Math.min(...ys) - 0.5, w = Math.max(...xs) + 0.5 - x0, h = Math.max(...ys) + 0.5 - y0;
+      if (w <= 2 && h <= 2 && b.length === w * h) blobs.push({ x0, y0, w, h, z: b[0][2] + 0.5 });
+    }
+    const pairs = (ok) => blobs.flatMap((a, i) => blobs.slice(i + 1).filter((b) => a.z === b.z && a.w === b.w && a.h === b.h && ok(a, b)).map((b) => [a, b]));
+    const own = pairs((a, b) => a.y0 === b.y0 && Math.abs(a.x0 - b.x0) > a.w && Math.abs(a.x0 - b.x0) <= 3 * a.w).sort((p, q) => q[0].y0 - p[0].y0)[0];
+    for (const b of own || []) out.push({ x: b.x0 + 0.72 * b.w, y: b.y0 + 0.74 * b.h, z: b.z, w: 0.3 * b.w, h: 0.3 * b.h });
+    const baby = own && pairs((a, b) => a.x0 === b.x0 && Math.abs(a.y0 - b.y0) === 2 * a.h && Math.max(a.y0, b.y0) < own[0].y0 - own[0].h)[0];
+    for (const b of baby || []) out.push({ x: b.x0 + 0.74 * b.w, y: b.y0 + 0.28 * b.h, z: b.z, w: 0.3 * b.w, h: 0.3 * b.h });
+    return out;
+  }
+  function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
+    let frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
+    // `bob: true` on a cast entry: his idle moves (a flame) but the head never dips, so each frame is followed by its bob
+    if (opts.bob) { const g = grownUp(frames[0], opts.eyes); frames = frames.flatMap((f) => [f, bobOf(f, opts.eyes, g) ?? f]); }
+    const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
+    const tall = Math.max(...frames[0].map((c) => c[1])) + 0.5;
+    const V = FIG_V * size * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1), geo = new THREE.BoxGeometry(V, V, V), m4 = new THREE.Matrix4(), col = new THREE.Color();
+    const torsoZs = lie ? frames[0].filter((c) => c[1] <= 3.0).map((c) => c[2]) : [];
+    const lieMinZ = lie ? (torsoZs.length ? Math.min(...torsoZs) : Math.min(...frames[0].map((c) => c[2]))) : -Infinity;
+    const haloCol = typeof opts.halo === "string" ? opts.halo.toLowerCase() : opts.halo === true || (opts.halo !== false && hasHalo(frames[0])) ? HALO : null;
+    let haloGlowAdded = false;
+    // His eyes get a white shine and a lid that blinks (his picks on the eye page, Dec 20): flat pieces smaller than a
+    // voxel, just in front of the eye, riding on the head. Flat planes with a depth nudge, so no edge shows and nothing flickers.
+    const lids = [], eyeList = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
+    const flatMat = (c, n, basic) => new THREE[basic ? "MeshBasicMaterial" : "MeshLambertMaterial"]({ color: c, polygonOffset: true, polygonOffsetFactor: -2 * n, polygonOffsetUnits: -2 * n });
+    function eyeParts(cells, split, mesh) {
+      if (!eyeCol) return;
+      // his lying figures (joseph-asleep) look straight up: the eyes are on top, so the crying face goes there, turned
+      // to lie with him (his note, Dec 22). Only that: a sleeper keeps his plain eyes.
+      const has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`)), E0 = cells.filter((c) => String(c[3]).toLowerCase() === eyeCol), up = E0.filter((c) => !has.has(`${c[0]},${c[1] + 1},${c[2]}`));
+      const flat = !split && up.length === 2 && up.every((c) => has.has(`${c[0]},${c[1]},${c[2] + 1}`));
+      let face = null;
+      if (flat) { cells = cells.map(([x, y, z, ...q]) => [x, -z, y, ...q]); face = new THREE.Group(); face.rotation.x = -Math.PI / 2; mesh.add(face); }
+      const topAll = Math.max(...cells.map((c) => c[1])), big = tall > 12 ? 2 : 1, low = (c) => String(c[3]).toLowerCase();
+      let ec = cells.filter((c) => low(c) === eyeCol && c[1] > topAll - 7 * big);
+      // A mother with her baby in her arms has two faces (his note, Dec 22: Mary and Jesus had no eye shine). The top
+      // eyes are hers. Eyes well below them, with skin beside them, are the baby's, who lies on his side.
+      const topEye = Math.max(...ec.map((c) => c[1])), baby = flat ? [] : babyEyes(cells, cells.filter((c) => low(c) === eyeCol && c[1] < topEye - 1.5 * big));
+      if (baby.length) {
+        const zf = baby[0][2], bx = baby[0][0], hairCol = String(opts.hair || "").toLowerCase().slice(0, 7), hairOn = (s) => cells.filter((c) => c[2] === zf && low(c).slice(0, 7) === hairCol && Math.sign(c[0] - bx) === s).length;
+        const up = hairOn(1) >= hairOn(-1) ? 1 : -1, turned = (c) => [-up * c[1], up * c[0], ...c.slice(2)], g = new THREE.Group(); g.rotation.z = -up * Math.PI / 2; mesh.add(g);   // his own up is toward his hair
+        const all = split ? split.body : cells;
+        eyeFace(cells.map(turned), baby.map(turned), { host: g, oy: 0, oz: 0, inst: mesh, list: all.map(turned), big: 1 });
+        ec = ec.filter((c) => c[1] >= topEye - 1.5 * big && !has.has(`${c[0]},${c[1]},${c[2] + 1}`));     // hers: only the ones that show
+      }
+      if (!ec.length || ec.length > 4 * big ** 3) return;
+      eyeFace(cells, ec, { host: face || (split ? mesh.userData.headPivot : mesh), oy: split ? split.neck : 0, oz: split ? split.mid : 0, inst: split ? mesh.userData.headPivot.children[0] : mesh, list: split ? split.head : cells, big, flat });
+    }
+    /** The front eyes of a baby lying on his side in someone's arms: two single blocks, one above the other, a block of skin between them. */
+    function babyEyes(cells, low) {
+      if (low.length < 2 || low.length > 8) return [];
+      const zf = Math.max(...low.map((c) => c[2])), e = low.filter((c) => c[2] === zf);
+      if (e.length !== 2 || e[0][0] !== e[1][0] || Math.abs(e[0][1] - e[1][1]) !== 2) return [];
+      return cells.some((c) => c[2] === zf && c[0] === e[0][0] && c[1] === (e[0][1] + e[1][1]) / 2) ? e : [];
+    }
+    function eyeFace(cells, ec, { host, oy, oz, inst, list, big, flat }) {
+      const low = (c) => String(c[3]).toLowerCase();
+      const zf = Math.max(...ec.map((c) => c[2])), front = ec.filter((c) => c[2] === zf).sort((a, b) => a[0] - b[0]), groups = [];
+      for (const c of front) { const g = groups[groups.length - 1]; if (g && c[0] - g[g.length - 1][0] <= 1) g.push(c); else groups.push([c]); }
+      if (groups.length !== 2) return;
+      const ymid = front.reduce((a, c) => a + c[1], 0) / front.length, xmid = front.reduce((a, c) => a + c[0], 0) / front.length;
+      const near = cells.filter((c) => c[2] === zf && low(c) !== eyeCol && Math.abs(c[1] - ymid) < big).sort((a, b) => Math.abs(a[0] - xmid) - Math.abs(b[0] - xmid))[0];
+      const lidCol = new THREE.Color(near ? near[3] : "#e0b080").multiplyScalar(0.86);
+      for (const g of groups) {
+        const xs = g.map((c) => c[0]), ys = g.map((c) => c[1]), x0 = Math.min(...xs) - 0.5, y0 = Math.min(...ys) - 0.5, w = Math.max(...xs) + 0.5 - x0, h = Math.max(...ys) + 0.5 - y0, z = (zf + 0.5 - oz) * V;
+        const shine = new THREE.Mesh(plane, flatMat("#d6d6d6", 2, true)); shine.scale.set(0.3 * w * V, 0.3 * h * V, 1); shine.position.set((x0 + 0.72 * w) * V, (y0 + 0.74 * h - oy) * V, z + 0.02 * V);
+        const lid = new THREE.Mesh(plane, flatMat(lidCol, 3)); lid.position.set((x0 + w / 2) * V, 0, z + 0.03 * V); lid.visible = false; lid.receiveShadow = true;   // a lid in a shadowed face is shadowed too (his note, Dec 21)
+        lid.userData = { top: (y0 + h - oy) * V, w: w * V, h: h * V };
+        // the sad eye (his pick): the voxel itself turns skin and a dark eye shape, tilted up toward the middle, sits in
+        // its place; a tear runs down from the eye on his right
+        const side = groups.indexOf(g) ? 1 : -1, dark = g[0][3];
+        const sad = new THREE.Mesh(plane, flatMat(dark, 1)); sad.scale.set(w * V, 0.72 * h * V, 1); sad.position.set((x0 + 0.5 * w) * V, (y0 + 0.46 * h - oy) * V, z + 0.01 * V); sad.rotation.z = -side * 0.32; sad.visible = false;
+        const tear = side < 0 ? new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ color: "#8fd0ff", transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })) : null;
+        if (tear) { tear.scale.set(0.3 * w * V, 0.42 * h * V, 1); tear.position.set((x0 + 0.5 * w) * V, 0, z + 0.01 * V); tear.visible = false; }
+        const low3 = (c) => `${c[0]},${c[1]},${c[2]}`, keys = new Set(g.map(low3));
+        const eye = { shine, sad, tear, mesh: inst, idx: list.map((c, j) => (keys.has(low3(c)) ? j : -1)).filter((j) => j >= 0), dark, skin: near ? near[3] : dark, x0, y0: y0 - oy, w, h, mode: false };
+        for (const o of [shine, lid, sad, tear]) if (o) { o.userData.ignoreBounds = true; host.add(o); }
+        if (flat) shine.visible = false; else lids.push(lid);
+        eyeList.push(eye);
+      }
+    }
+    /** The look of the eyes: "sad" (tilted, with a tear running down) or the everyday eye. t moves the tear. */
+    function eyes(mode, t) {
+      for (const e of eyeList) {
+        const sadNow = mode === "sad";
+        if (e.mode !== sadNow) {
+          e.mode = sadNow; col.set(sadNow ? e.skin : e.dark);
+          for (const j of e.idx) e.mesh.setColorAt(j, col);
+          if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true;
+          e.sad.visible = sadNow;
+          const k = sadNow ? 0.24 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.x = (e.x0 + 0.72 * e.w) * V; e.shine.position.y = (e.y0 + (sadNow ? 0.6 : 0.74) * e.h) * V;
+        }
+        if (e.tear) { e.tear.visible = sadNow; if (sadNow) { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
+      }
+    }
+    /** Blink: k 0 (open) to 1 (shut); the lid comes down from the top of the eye and covers the shine. */
+    function blink(k) { for (const e of eyeList) if (e.mode) e.sad.visible = k < 0.5; for (const l of lids) { const u = l.userData; l.visible = k > 0.02; if (l.visible) { l.scale.set(u.w, u.h * k, 1); l.position.y = u.top - u.h * k / 2; } } }
+    const build = (f0, i) => {
+      // his #00FF00 voxel is the hand: drawn in the skin color three.mjs gives it (c[4]), else the nearest other voxel's
+      const isHand = (c) => String(c[3]).toLowerCase() === HAND, hand = f0.filter(isHand), rest = f0.filter((c) => !isHand(c));
+      const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+      let f = hand.length ? [...rest, ...hand.map((h) => [h[0], h[1], h[2], h[4] ?? rest.reduce((a, c) => (d2(c, h) < d2(a, h) ? c : a))[3]])] : rest;
+      if (lie) {
+        const occ = new Set(f.filter((c) => c[2] >= lieMinZ).map((c) => `${c[0]}|${c[1]}|${c[2]}`));
+        const flat = [];
+        for (const c of f) {
+          if (c[2] >= lieMinZ) { flat.push(c); continue; }
+          const k = `${c[0]}|${c[1]}|${lieMinZ}`;
+          if (!occ.has(k)) { occ.add(k); flat.push([c[0], c[1], lieMinZ, c[3], c[4], c[5]]); }
+        }
+        f = flat;
+      }
+      const haloCells = haloCol ? f.filter((c) => String(c[3]).toLowerCase() === haloCol) : [];
+      const bodyCells = haloCells.length ? f.filter((c) => String(c[3]).toLowerCase() !== haloCol) : f;
+      const drawCells = bodyCells.length ? bodyCells : f;
+      // The head turns on its own (his trick from the Jesse scenes, docs/3d-tricks.md): everything above the neck that is
+      // joined to his eyes (hair, a hat, a beard's top row), never a staff beside it. Found in each frame, so a bowed or
+      // seated frame turns its own head. No eyes found (or a lying figure): the head stays part of the body.
+      const split = lie ? null : splitHead(drawCells, opts.eyes, tall > 12 ? 2 : 1, opts.hair);
+      const torso = split ? split.body : drawCells;
+      // a smooth lesson (stage.smooth): body and head are each one skin; else his blocks as cubes
+      const field = SMOOTH ? skinField(split ? [split.body, split.head] : [drawCells], SMOOTH.soft > 0, SMOOTH.round) : null;
+      const lump = (list, part, oy, oz) => {
+        const mat = opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff });
+        if (field) return skinMesh(THREE, field, part, list, V, mat, [0, oy, oz], SMOOTH.soft);
+        const im = new THREE.InstancedMesh(geo, mat, list.length);
+        list.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - oy) * V, (z - oz) * V); im.setMatrixAt(j, m4); im.setColorAt(j, col.set(c)); });
+        return im;
+      };
+      const mesh = lump(torso, 0, 0, 0);
+      if (split) {
+        const hm = lump(split.head, 1, split.neck, split.mid), piv = new THREE.Group();
+        piv.position.set(0, split.neck * V, split.mid * V);
+        split.mesh = hm; hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); if (opts.angel) hm.add(angelDepth(THREE, hm)); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V; piv.userData.wide = split.wide / 2 * V; piv.userData.z = piv.position.z; piv.userData.V = V;
+      }
+      if (split) {                                                      // what breathes (the two rows under the neck) and what hair may move
+        // (a smooth lesson's people are one skin, not blocks that can each move: no moving hair, no breathing chest there yet)
+        const big = tall > 12 ? 2 : 1, plan = field ? [] : hairPlan(split, opts.hair, big, opts.eyes), hair = plan.some((h) => h.m || h.up) ? plan : [], mine = new Set(hair.filter((h) => !h.head).map((h) => h.j));
+        if (hair.length) {
+          // the hair is one skin over head and body: a corner that touches his face or hat stays on it, one below the head
+          // follows its turn less and less, so nothing tears between the two
+          const k = skinOf(THREE, hair.map((h) => [h.x, h.y, h.z, (h.head ? split.head : torso)[h.j][3]]), V), sk = new THREE.Mesh(k.geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }));
+          sk.material.vertexColors = true; sk.castShadow = true; sk.receiveShadow = true; sk.frustumCulled = false; mesh.add(sk);
+          if (opts.angel) { const d = new THREE.Mesh(k.geo, new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 })); d.frustumCulled = false; d.renderOrder = 1; d.userData.ignoreBounds = true; sk.add(d); }
+          const mineHead = new Set(hair.filter((h) => h.head).map((h) => h.j)), pins = new Set(), near = (c, f) => { for (const a of [-0.5, 0.5]) for (const b of [-0.5, 0.5]) for (const d of [-0.5, 0.5]) f(`${c[0] + a},${c[1] + b},${c[2] + d}`); };
+          split.head.forEach((c, j) => { if (!mineHead.has(j)) near(c, (q) => pins.add(q)); });
+          const low = Math.min(...split.head.map((c) => c[1])) - 0.5;
+          for (const c of k.corners) {
+            const under = c.of.filter((j) => hair[j].y < c.y), drop = (low - c.y) / big;
+            c.pin = pins.has(`${c.x},${c.y},${c.z}`); c.top = under.filter((j) => hair[j].up).length / Math.max(1, c.of.length);
+            c.w = c.of.some((j) => hair[j].head) || drop <= 0 ? 1 : drop <= 1 ? 0.45 : drop <= 2 ? 0.12 : 0; c.d = [0, 0, 0]; c.q = [0, 0, 0];
+          }
+          for (const h of hair) { const M = h.head ? split.mesh : mesh, y = h.head ? h.y - split.neck : h.y, z = h.head ? h.z - split.mid : h.z; h.hide = () => M.setMatrixAt(h.j, m4.makeScale(0, 0, 0).setPosition(h.x * V, y * V, z * V)); h.d = [0, 0, 0]; }
+          mesh.userData.skin = k;
+        }
+        mesh.userData.split = split; mesh.userData.hair = hair; mesh.userData.waist = split.neck - 2 * big;
+        mesh.userData.chest = field ? [] : torso.map((c, j) => [j, c]).filter(([j, c]) => c[1] > split.neck - 2 * big && !mine.has(j));
+      }
+      if (!lie) eyeParts(drawCells, split, mesh);
+      if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
+      const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
+      if (cen) mesh.userData.censer = [cen[0] * V, (cen[1] + 0.6) * V, cen[2] * V];
+      for (const h of mesh.userData.hair || []) h.hide();             // the skin draws these
+      mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
+      if (opts.angel) mesh.add(angelDepth(THREE, mesh));
+      if (haloCells.length && bodyCells.length) {
+        mesh.add(haloLight(THREE, haloCells, V));
+        if (!haloGlowAdded) {
+          haloGlowAdded = true;
+          const center = [0, 1, 2].map((k) => haloCells.reduce((s, c) => s + c[k], 0) / haloCells.length * V);
+          if (!opts.angel && opts.lamp !== false) { const hl = new THREE.PointLight(haloCol, 1.0, 2.8, 1.6); hl.position.set(...center); body.add(hl); }   // an angel glows by itself (a choir would be a dozen lamps)
+          if (opts.glow) {
+            const hg = opts.glow(haloCol, V * 15);
+            hg.material.uniforms.amt.value = opts.angel ? 0.35 : 0.45; hg.material.uniforms.push.value = 0;   // light behind the head, never over the face
+            hg.position.set(...center);
+            hg.renderOrder = 1;
+            body.add(hg);
+          }
+        }
+      }
+      return mesh;
+    };
+    const meshes = frames.map(build);
+    const extra = {};
+    let sheetIds = SHEET;
+    for (const [k, list] of Object.entries(poses || {})) {
+      const fr = (Array.isArray(list?.[0]?.[0]) ? list : [list]).filter((f) => f?.length);
+      if (k === "sheet") { const { L, ids } = sheetFrames(list, opts.eyes); extra.sheet = L.map((f) => (f?.length ? build(f, 1) : null)); sheetIds = ids; continue; }   // frame numbers matter here
+      if (fr.length === 1 && k !== "walk" && !lie) { const f = bobOf(fr[0], opts.eyes, grownUp(frames[0], opts.eyes)); if (f) fr.push(f); }
+      if (fr.length) extra[k] = fr.map((f) => build(f, 1));
+    }
+    // nobody drew him walking: his steps are made from his two standing frames (Jesus slid along, his note, Dec 23)
+    if (opts.walks && !lie && !opts.angel && !extra.sheet && !extra.walk) {
+      const down = frames[1] || bobOf(frames[0], opts.eyes, grownUp(frames[0], opts.eyes)), a = strideOf(frames[0], opts.eyes, -1), b = strideOf(down, opts.eyes, 1);
+      if (a && b) extra.walk = [build(a, 1), build(b, 1)];
+    }
+    // his made standing poses (MADE), from his stand frame, and from his idle frame too where its arms allow, so a
+    // posed person still bobs (he kept his bob, Dec 21), a child too
+    const made = {}, bySheet = poses?.sheet?.[0]?.length, standCells = bySheet ? poses.sheet[0] : frames[0], idleCells = bySheet ? poses.sheet[1] : frames[1];
+    if (!lie) for (const id of Object.keys(MADE)) {
+      let f = madeFrame(standCells, id, opts.eyes); const beard = (!f && BEARDED[id]) || null;
+      if (beard) f = madeFrame(standCells, id, opts.eyes, null, beard);
+      // his idle frame drops a beard onto the arms: then they go one row lower, as on the stand frame
+      let f1 = null; if (f && idleCells?.length) for (const use of [beard || (id === "think" && grownUp(standCells, opts.eyes) ? MADE[id][3] : null), MADE[id][3], BEARDED[id]]) if ((f1 = madeFrame(idleCells, id, opts.eyes, standCells, use))) break;
+      if (beard && !f1) f = null;                                       // something in front of him on the idle frame (a jar): he keeps standing and bobbing
+      if (f && !f1) f1 = bobOf(f, opts.eyes, grownUp(standCells, opts.eyes));   // still nothing: made from the pose itself
+      if (f) {
+        const m = build(f, 1); made[id] = [m, f1 ? build(f1, 1) : m];
+        if (id === "hold-out" && opts.walks && !opts.angel) { const a = strideOf(f, opts.eyes, -1), b = strideOf(f1 || f, opts.eyes, 1); if (a && b) made["carry"] = [build(a, 1), build(b, 1)]; }   // walking with something in his hands
+        // the thing he holds is between his two hands, and dips with them
+          if (id === "hold-out") [f, f1].forEach((g, i) => { const E = (g || []).filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()); if (E.length) made[id][i].userData.hand = [E.reduce((a, c) => a + c[0], 0) / E.length * V, (Math.max(...E.map((c) => c[1])) - 3) * V, (Math.max(...E.map((c) => c[2])) + 0.5) * V]; });
+      }
+    }
+    const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat()])];
+    let cur = meshes[0], rise = 0, headLean = 0;
+    const show = (m) => { all.forEach((x) => { x.visible = false; }); m.visible = true; cur = m; };
+    if (lie) {                                                          // lying on his back, head toward -z (back hair squished flush with torso)
+      body.rotation.x = -Math.PI / 2; body.position.y = (-lieMinZ + 0.5) * V;
+    }
+    const top = Math.max(...frames[0].map((c) => c[1])) + 0.5;
+    const head = new THREE.Object3D(); head.position.y = top * V; group.add(head);
+    const handSpot = new THREE.Object3D(); handSpot.userData.V = V; body.add(handSpot);          // his #00FF00 voxel in a hold pose: held things go here
+    const S_cross = (n) => sheetIds[n]?.length === 4;
+    function pose(poseName, k, walk, idle, prev, since = 0, carrying = false) {
+      // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
+      // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
+      if (walk && carrying && poseName === "hold-out" && made.carry) { const m = Math.floor(walk.phase / Math.PI) % 2; show(made.carry[m]); if (made["hold-out"][m].userData.hand) handSpot.position.set(...made["hold-out"][m].userData.hand); body.position.y = 0; return; }
+      if (!walk && made[poseName]) { show(made[poseName][Math.floor(idle / 0.6) % 2]); if (cur.userData.hand) handSpot.position.set(...cur.userData.hand); body.position.y = 0; return; }
+      if (extra.sheet) {
+        // the sign of the cross plays once (0.7 s a touch) from its cue, then he stands
+        const step = Math.floor(since / 0.7), sign = !walk && /^cross/.test(poseName) && S_cross(poseName) && step < 4;
+        const S = sheetIds, ids = (walk ? S.walk : sign ? [S[poseName][step]] : (!/^cross/.test(poseName) && S[poseName]) || S.stand).filter((k) => extra.sheet[k]);
+        const k = walk ? Math.floor(walk.phase / Math.PI * ids.length / 2) % ids.length : Math.floor(idle / 0.6) % ids.length;   // two steps a turn of the phase, in two frames or four
+        const m = extra.sheet[ids[k]] ?? extra.sheet[0] ?? meshes[0];
+        show(m);
+        if (m.userData.hand) handSpot.position.set(...m.userData.hand);
+        if (!lie) body.position.y = 0;
+        return;
+      }
+      const set = walk && extra.walk ? extra.walk
+        : !walk && (poseName === "kneel" || poseName === "pray") && extra.kneel ? extra.kneel
+        : !walk && (poseName === "bless" || poseName === "pour") && extra.bless ? extra.bless
+        : meshes;
+      const f = walk && set === extra.walk ? Math.floor(walk.phase / Math.PI) % set.length
+        : set === extra.bless ? Math.floor(idle / 0.28) % set.length
+        : walk ? 0 : Math.floor(idle / 0.6) % set.length;
+      show(set[f]);
+      if (!lie) body.position.y = walk && set !== extra.walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
+    }
+    // incense: the middle of where his censer swings, in the body's own space (one steady column, not one per swing)
+    const cens = meshes.map((m) => m.userData.censer).filter(Boolean);
+    const censer = cens.length ? new THREE.Vector3(...[0, 1, 2].map((k) => cens.reduce((a, c) => a + c[k], 0) / cens.length)) : null;
+    /** Turn only the head: rx tips it (minus looks up, plus bows), ry turns it (plus is to his own left). */
+    function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, headLean); p.position.y = p.userData.y + rise + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); p.position.z = p.userData.z + beardRoom(p.userData, ry); } } drape(cur); }
+    /** A turned beard swings its far corner back into the shirt, which then showed through it (his note, Dec 21): the head comes forward just enough. */
+    function beardRoom({ lift, wide, V: v }, ry) {
+      if (!wide) return 0;
+      const s = Math.abs(Math.sin(ry)), c = Math.cos(ry), d = lift - v, x = Math.min(2.5 * v, (wide + d * s) / c);   // d: the shirt's front; x: how far out it still lies behind the beard
+      return Math.min(v, Math.max(0, x * s + d * c - lift + 0.12 * v) / c);
+    }
+    // Standing still, alive (his picks, Dec 21, 2026; on top of his bob, which he kept): he breathes (the chest rows grow a part of a block and the head
+    // rides up), leans his weight a little (the head stays level), and his hair trails on two springs: `swing` moves
+    // the loose parts (a tail, shoulder locks) when he walks, stops or kneels; `bounce` lifts the top and flares them
+    // when his head drops. The hair is one skin (skinOf), so it bends and never comes apart. No block changes place at rest. Call after pose() and before setHead().
+    const hs = { p1: null, v1: [0, 0, 0], p2: null, v2: [0, 0, 0], t: null }, anchor = new THREE.Vector3(), hq = new THREE.Quaternion(), hv = new THREE.Vector3(), one = new THREE.Vector3(), q0 = new THREE.Quaternion();
+    const SPRINGS = [["p1", "v1", (2 * Math.PI * 1.5) ** 2, 2 * 0.2 * 2 * Math.PI * 1.5], ["p2", "v2", (2 * Math.PI * 2.6) ** 2, 2 * 0.28 * 2 * Math.PI * 2.6]];
+    function life(clock, breath = 0, lean = 0) {
+      const m = cur, u = m.userData;
+      if (lie || !u.split || u.oneSkin) return;                        // (a smooth lesson's people stand as they were passed: no breath, lean or hair yet)
+      const r = BREATH * breath, deep = BREATH_DEEP * breath;
+      if (u.chest.length && (r || u.breathed)) {
+        for (const [j, c] of u.chest) { hv.set(c[0] * V, (u.waist + (c[1] - u.waist) * (1 + r)) * V, c[2] * V); one.set(1 + r / 3, 1 + r, 1 + deep); m.setMatrixAt(j, m4.compose(hv, q0, one)); }
+        m.instanceMatrix.needsUpdate = true; u.breathed = r > 0;
+      }
+      rise = 2 * (tall > 12 ? 2 : 1) * r * V; headLean = -lean * LEAN;
+      body.rotation.z = lean * LEAN; body.position.x = -lean * LEAN * 0.3 * V * 8;
+      if (!u.hair.length) return;
+      // the springs: a weight tied to the back of his head; how far it trails (in blocks, as his body sees it) moves the hair
+      const Vw = V * Math.max(0.05, group.scale.x), dt = hs.t == null ? 0 : clock - hs.t; hs.t = clock;
+      m.updateWorldMatrix(true, false); anchor.set(0, (u.split.neck + 1.5) * V, (u.split.mid - 2) * V).applyMatrix4(m.matrixWorld); m.getWorldQuaternion(hq).invert();
+      const a = [anchor.x, anchor.y, anchor.z], fresh = !hs.p1 || !(dt > 0) || dt > 0.25, tr = [];
+      for (const [P, Vl, k, c] of SPRINGS) {
+        if (fresh) { hs[P] = a.slice(); hs[Vl] = [0, 0, 0]; }
+        const p = hs[P], v = hs[Vl], n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n;
+        if (!fresh) for (let s = 0; s < n; s++) for (let i = 0; i < 3; i++) { v[i] += (-k * (p[i] - a[i]) - c * v[i]) * h; p[i] += v[i] * h; }
+        for (let i = 0; i < 3; i++) { const d = p[i] - a[i], lim = 2.2 * Vw; if (Math.abs(d) > lim) { p[i] = a[i] + Math.sign(d) * lim; v[i] *= 0.5; } }
+        tr.push(hv.set(p[0] - a[0], p[1] - a[1], p[2] - a[2]).applyQuaternion(hq).divideScalar(Vw).toArray());
+      }
+      const [sw, bo] = tr;
+      const b = clamp(bo[1], -0.6, 1.2) * HAIR_BOUNCE, up = clamp(bo[1] * 0.4 * HAIR_AMT * HAIR_BOUNCE, -0.18, 0.55);
+      for (const c of u.hair) {
+        if (!c.m) continue;
+        const f = Math.max(0, b) * c.m * 0.35 * HAIR_AMT, far = 0.85 * c.m;
+        let dx = sw[0] * c.m * 0.8 * HAIR_AMT + c.n[0] * f, dz = sw[2] * c.m * 0.8 * HAIR_AMT + c.n[1] * f, dy = b * c.m * 0.5 * HAIR_AMT;
+        const len = Math.hypot(dx, dz); if (len > far) { dx *= far / len; dz *= far / len; }
+        const inward = dx * c.n[0] + dz * c.n[1]; if (inward < 0) { dx -= c.n[0] * inward * 0.9; dz -= c.n[1] * inward * 0.9; }   // never into his neck or back
+        c.d[0] = dx; c.d[1] = dy + 0.22 * Math.hypot(dx, dz); c.d[2] = dz;
+      }
+      // a corner moves by the middle of its blocks, so the hair bends as one piece; on his face it stays
+      for (const c of u.skin.corners) for (let i = 0; i < 3; i++) c.d[i] = c.pin ? 0 : c.of.reduce((a, j) => a + u.hair[j].d[i], 0) / c.of.length + (i === 1 ? up * c.top : 0);
+    }
+    /** The hair's skin where the head and the springs have it now (after setHead). */
+    const hN = new THREE.Vector3(), hR = new THREE.Vector3();
+    function drape(m) {
+      const u = m.userData, k = u.skin, p = u.headPivot; if (!k || !p) return;
+      p.updateMatrix();
+      for (const c of k.corners) {
+        const x = (c.x + c.d[0]) * V, y = (c.y + c.d[1]) * V, z = (c.z + c.d[2]) * V;
+        hv.set(x, y - u.split.neck * V, z - u.split.mid * V).applyMatrix4(p.matrix);
+        c.q[0] = x + (hv.x - x) * c.w; c.q[1] = y + (hv.y - y) * c.w; c.q[2] = z + (hv.z - z) * c.w;
+      }
+      const P = k.geo.attributes.position, N = k.geo.attributes.normal;
+      for (let i = 0; i < k.at.length; i++) {
+        const c = k.corners[k.at[i]]; P.setXYZ(i, ...c.q);
+        hN.fromArray(k.nor, i * 3); hR.copy(hN).applyQuaternion(p.quaternion); hN.lerp(hR, c.w).normalize(); N.setXYZ(i, hN.x, hN.y, hN.z);
+      }
+      P.needsUpdate = N.needsUpdate = true;
+    }
+    return { group, pose, head, setHead, life, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, standIn: false, label: name, censer, V };
+  }
+
+  // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from
+  // the clock alone (puff i is born every 0.13 s and lives 2.6 s), so a video frame at any time is always the same.
+  let smokeTex = null;
+  function smoke(THREE, a) {
+    if (!smokeTex) {
+      const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d");
+      const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(245,245,250,.9)"); gr.addColorStop(0.5, "rgba(225,225,235,.45)"); gr.addColorStop(1, "rgba(220,220,230,0)");
+      x.fillStyle = gr; x.fillRect(0, 0, 64, 64); smokeTex = new THREE.CanvasTexture(c);
+    }
+    const N = 20, EVERY = 0.13, LIFE = N * EVERY, u = a.V;   // u: one voxel of this figure, in meters
+    const puffs = Array.from({ length: N }, () => new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, transparent: true, depthWrite: false, opacity: 0 })));
+    const at = new THREE.Vector3();
+    return {
+      tick(t) {
+        const parent = a.group.parent;
+        for (const s of puffs) if (s.parent !== parent) parent?.add(s);
+        a.group.updateMatrixWorld(true); at.copy(a.censer); a.group.children[0].localToWorld(at);
+        for (let i = 0; i < N; i++) {
+          const born = Math.floor((t - i * EVERY) / LIFE) * LIFE + i * EVERY, life = t - born, seed = (Math.floor(born / LIFE) * 7 + i * 13) % 6;
+          const s = puffs[i];
+          s.visible = a.group.visible && life >= 0;
+          s.position.set(at.x + Math.sin(life * 2 + seed) * 0.3 * u * Math.min(1, life), at.y + life * 2.3 * u, at.z);
+          const k = (0.55 + life * 0.8) * u; s.scale.set(k, k, 1);
+          s.material.opacity = 0.85 * Math.max(0, 1 - life / LIFE);
+        }
+      },
+    };
+  }
+
+  // ───────── the world outside a window (every room's window shows the same one) ─────────
+  // outside(THREE, scene, { x, z, day }): behind a back wall at depth z (the window around x), rolling grass, hills, a
+  // few trees, clouds and the sky; at night stars and a moon. Everything out there is unlit by the room (it only gets
+  // brighter or darker with the time of day). Returns setDay(k): 0 night … 1 day (dawn on the way).
+  function outside(THREE, scene, { x = 0, z = -2.6, day = 0 } = {}) {
+    const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+    const tinted = [];                                                  // materials that go dark at night
+    const vox = (V, size, nightCol) => { const m = V.mesh(THREE, size, { shadow: false }); m.castShadow = false; m.receiveShadow = false;
+      m.material = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }); tinted.push({ mat: m.material, night: new THREE.Color(nightCol) }); g.add(m); return m; };
+    // the sky: a big dome-like backdrop
+    const skyMat = new THREE.ShaderMaterial({
+      uniforms: { day: { value: day } }, depthWrite: false,
+      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      fragmentShader: `uniform float day; varying vec2 vUv;
+        void main(){ float y = clamp((vUv.y - 0.25) / 0.75, 0.0, 1.0);
+          vec3 nTop = vec3(0.03,0.04,0.14), nLow = vec3(0.10,0.11,0.30);
+          vec3 aTop = vec3(0.32,0.36,0.66), aLow = vec3(1.0,0.66,0.45);
+          vec3 dTop = vec3(0.30,0.56,0.92), dLow = vec3(0.70,0.86,0.98);
+          vec3 night = mix(nLow, nTop, y), dawn = mix(aLow, aTop, pow(y, 0.8)), noon = mix(dLow, dTop, y);
+          vec3 c = day < 0.5 ? mix(night, dawn, day * 2.0) : mix(dawn, noon, day * 2.0 - 1.0);
+          gl_FragColor = vec4(c, 1.0); }`,
+    });
+    const sky = new THREE.Mesh(new THREE.PlaneGeometry(60, 26), skyMat); sky.position.set(0, 8, -18); g.add(sky);
+    // stars and the moon
+    const starMat = new THREE.MeshBasicMaterial({ color: "#fff6d8", transparent: true, fog: false });
+    const starGeo = new THREE.BoxGeometry(0.09, 0.09, 0.09);
+    for (let i = 0; i < 90; i++) { const st = new THREE.Mesh(starGeo, starMat); st.position.set((hash(i, 3, 1) - 0.5) * 34, 2.6 + hash(i, 8, 2) * 10, -17.5); st.scale.setScalar(0.6 + hash(i, 1, 9) * 0.9); g.add(st); }
+    const moonMat = new THREE.MeshBasicMaterial({ color: "#f4f0d8", transparent: true, fog: false });
+    const moon = new THREE.Mesh(new THREE.CircleGeometry(0.75, 24), moonMat); moon.position.set(-2.2, 6.4, -17.4); g.add(moon);
+    const bite = new THREE.Mesh(new THREE.CircleGeometry(0.66, 24), skyMat); bite.position.set(-1.9, 6.6, -17.38); g.add(bite);   // a crescent
+    const moonGlow = (() => { const mat = new THREE.ShaderMaterial({ uniforms: { amt: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      fragmentShader: "uniform float amt; varying vec2 vUv; void main(){ float d = length(vUv-0.5)*2.0; float a = pow(max(0.0,1.0-d),2.0)*0.35*amt; gl_FragColor = vec4(vec3(0.8,0.85,1.0)*a, a); }" });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), mat); m.position.set(-2.2, 6.4, -17.45); g.add(m); return mat; })();
+    // clouds: soft white voxel puffs
+    const clouds = new Vox();
+    [[-9, 34, -2], [4, 40, 3], [16, 30, -1], [-20, 42, 1], [28, 38, 0]].forEach(([cx, cy], n) => {
+      for (let i = -7; i <= 7; i++) for (let j = 0; j <= 3; j++) for (let k = -2; k <= 2; k++) {
+        const r = (i * i) / 49 + ((j - 1) * (j - 1)) / 6 + (k * k) / 6;
+        if (r <= 1 + (hash(i + n, j, k) - 0.5) * 0.4) clouds.set(cx + i, cy + j, k + n * 3, hash(i, j, k + n) < 0.5 ? "#ffffff" : "#eef2f8");
+      }
+    });
+    const cm = vox(clouds, 0.25, "#3a4266"); cm.position.set(0, -4, -15);
+    // the land: grass near, rolling hills behind, and a few trees
+    const land = new Vox();
+    for (let i = -40; i <= 40; i++) for (let k = -48; k <= -1; k++) {
+      const hill = Math.max(0, Math.round(1.3 * Math.sin(i * 0.12 + 1.3) + 1.0 * Math.sin(i * 0.05 - 0.6) + (k < -40 ? (-40 - k) * 0.3 : 0) - 0.5));
+      for (let y = 0; y <= hill; y++) land.set(i, y, k, y === hill ? (hash(i, y, k) < 0.5 ? "#5fa83e" : "#55993a") : "#4a8a34");
+    }
+    const lm = vox(land, 0.35, "#1e3050"); lm.position.set(0, -0.36, 0);
+    const trees = new Vox();
+    const tree = (tx, tz, h, r) => {
+      for (let y = 0; y < h; y++) trees.set(tx, y, tz, "#6b4528");
+      for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) for (let k = -r; k <= r; k++)
+        if (i * i + j * j * 1.2 + k * k <= r * r + 0.5) trees.set(tx + i, h + j, tz + k, hash(tx + i, j, tz + k) < 0.5 ? "#2f7a34" : "#3a8f3e");
+    };
+    [[-15, -38, 4, 2], [-6, -44, 5, 3], [4, -40, 4, 2], [12, -46, 5, 3], [19, -39, 4, 2], [-24, -45, 5, 3], [27, -44, 5, 3]].forEach((t) => tree(...t));
+    const tm = vox(trees, 0.35, "#162640"); tm.position.set(0, -0.36, 0);
+    function setDay(k) {
+      skyMat.uniforms.day.value = k;
+      const n = clamp(1 - k * 1.6);                                    // stars and moon fade out by morning
+      starMat.opacity = n; moonMat.opacity = n; moonGlow.uniforms.amt.value = n;
+      for (const t of tinted) t.mat.color.set("#ffffff").lerp(t.night, clamp(1 - k * 1.25));
+    }
+    setDay(day);
+    return { setDay, group: g };
+  }
+
+  // ───────── 4b. furniture: pieces any room can use (his note, Dec 18: the rooms were bare) ─────────
+  // Every piece keeps its boxes from sharing a face: overlapping boxes are inset or a hair thinner, so nothing flickers
+  // (docs/3d-tricks.md, "No flicker where boxes cross"). Each returns a Group already in the scene.
+  // ───────── 4c. furniture for any room (his note, Dec 18: rooms full like a YouTuber's set, never bare) ─────────
+  // Each piece is a group built facing +z (into the room from a back wall); `face` turns it. Nothing shares a face plane
+  // where it overlaps another box (no flicker): fronts and tops step out by a centimeter or more.
+  const furnishMats = new Map();
+  const fbox = (THREE, g, w, h, d, color, x, y, z, { cast = true, glow } = {}) => {
+    const key = color + (glow || "");
+    if (!furnishMats.has(key)) furnishMats.set(key, new THREE.MeshLambertMaterial(glow ? { color, emissive: new THREE.Color(glow) } : { color }));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), furnishMats.get(key));
+    m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; g.add(m); return m;
+  };
+  const fgroup = (THREE, scene, x, y, z, face = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = face; scene.add(g); return g; };
+  const BOOKS = ["#7a2f3a", "#2f4a7a", "#3f6b4a", "#c9a24a", "#5b2d86", "#8a5a32", "#e8e0cc", "#a33a2a", "#264a5a", "#d9cdb0", "#6a7a3a"];
+  /** A row of books standing from x0 to x1 on a board at height y, their backs at depth zb. */
+  function bookRow(THREE, g, x0, x1, y, zb, seed, maxH = 0.24) {
+    let x = x0, k = seed * 31;
+    while (x < x1 - 0.03) {
+      if (hash(k, seed, 1) < 0.1 && x1 - x > 0.24) {                 // now and then a little stack lying down
+        for (let s = 0; s < 3; s++) fbox(THREE, g, 0.2 - s * 0.02, 0.03, 0.15 - s * 0.01, BOOKS[(k + s) % BOOKS.length], x + 0.11 + s * 0.006, y + 0.015 + s * 0.031, zb + 0.08);
+        x += 0.25; k += 3; continue;
+      }
+      const w = 0.03 + hash(k, 2, seed) * 0.028, h = Math.min(maxH, 0.13 + hash(k, 3, seed) * 0.11), d = 0.12 + hash(k, 4, seed) * 0.05;
+      if (x + w > x1) break;
+      fbox(THREE, g, w, h, d, BOOKS[Math.floor(hash(k, 5, seed) * BOOKS.length)], x + w / 2, y + h / 2, zb + d / 2);
+      x += w + 0.004; k++;
+    }
+  }
+  const furnish = {
+    /** A wooden stool. h: its top. A seated person (pose: sit) goes on a mark at [x, h, z]: his sit pose rests on its seat. */
+    stool(THREE, scene, x, z, { h = 0.12, color = "#8a5a32", dark = "#6e4526", w = 0.3 } = {}) {
+      const g = fgroup(THREE, scene, x, 0, z);
+      fbox(THREE, g, w, 0.035, w, color, 0, h - 0.0225, 0);              // the top, a hair below the person's seat
+      const i = w / 2 - 0.035;
+      for (const sx of [-i, i]) for (const sz of [-i, i]) fbox(THREE, g, 0.035, h - 0.04, 0.035, dark, sx, (h - 0.04) / 2, sz);
+      if (h > 0.15) for (const sz of [-i, i]) fbox(THREE, g, 2 * i - 0.034, 0.025, 0.025, dark, 0, h * 0.35, sz);   // a rung on the tall ones
+      return g;
+    },
+    /** A potted plant, a different kind in each room: bush, tall (a little tree), snake (upright blades), fern
+     *  (wide and drooping), flowers (a vase of blooms; `bloom` their color). */
+    plant(THREE, scene, x, z, { size = 1, y = 0, parent, tall = false, kind = tall ? "tall" : "bush", bloom = "#e8574a", pot = "#b8643a" } = {}) {
+      const v = new Vox(), dk = "#" + new THREE.Color(pot).multiplyScalar(0.84).getHexString();
+      if (kind === "flowers") v.box(-2, 0, -2, 2, 7, 2, (a, b2, c) => (b2 > 5 ? dk : pot));
+      else v.box(-3, 0, -3, 3, 5, 3, (a, b2, c) => (b2 === 5 ? dk : hash(a, b2, c) < 0.5 ? pot : dk));
+      const leaf = (a, b2, c) => (hash(c, a, b2) < 0.5 ? "#3f8a3e" : "#2f7334");
+      if (kind === "snake") {                                              // upright blades, yellow at the edge
+        for (let k = 0; k < 9; k++) { const a = Math.round((hash(k, 1, 9) - 0.5) * 5), c = Math.round((hash(k, 2, 9) - 0.5) * 5), h = 12 + Math.round(hash(k, 3, 9) * 12);
+          for (let b2 = 6; b2 <= 6 + h; b2++) { v.set(a, b2, c, b2 % 4 ? "#3a7a48" : "#2f6238"); if (b2 < 4 + h) v.set(a + 1, b2, c, "#c9c45a"); } }
+      } else if (kind === "fern") {                                        // fronds arching out and down
+        for (let k = 0; k < 12; k++) { const ang = k * 0.524 + hash(k, 4, 2), len = 8 + hash(k, 5, 2) * 4;
+          for (let s = 0; s <= len; s++) { const u = s / len, a = Math.round(Math.cos(ang) * s), c = Math.round(Math.sin(ang) * s), b2 = Math.round(7 + Math.sin(u * 2.4) * 7);
+            v.set(a, b2, c, s % 2 ? "#4a9a46" : "#357a38"); if (s > 2) v.set(a, b2 - 1, c, "#2f6f33"); } }
+      } else if (kind === "flowers") {
+        for (let k = 0; k < 7; k++) { const a = Math.round((hash(k, 6, 3) - 0.5) * 8), c = Math.round((hash(k, 7, 3) - 0.5) * 8), h = 13 + Math.round(hash(k, 8, 3) * 6);
+          for (let b2 = 8; b2 < h; b2++) v.set(Math.round(a * (b2 - 8) / (h - 8)), b2, Math.round(c * (b2 - 8) / (h - 8)), "#3f8a3e");
+          v.box(a - 1, h, c - 1, a + 1, h + 1, c + 1, k % 3 === 2 ? "#f4efe2" : bloom); v.set(a, h + 2, c, "#f0c040"); }
+      } else {
+        const top = kind === "tall" ? 30 : 17, mid = kind === "tall" ? 20 : 11, ry = kind === "tall" ? 11 : 6.5;
+        if (kind === "tall") for (let b2 = 6; b2 < 12; b2++) v.set(0, b2, 0, "#5a4028");
+        for (let a = -6; a <= 6; a++) for (let b2 = 6; b2 <= top; b2++) for (let c = -6; c <= 6; c++) {
+          const r = Math.hypot(a / 6, (b2 - mid) / ry, c / 6);
+          if (r <= 1 && hash(a, b2, c) < 0.78 - r * 0.35) v.set(a, b2, c, leaf(a, b2, c));
+        }
+      }
+      const m = v.mesh(THREE, 0.035 * size); m.position.set(x, y, z); (parent || scene).add(m); return m;
+    },
+    /** Ivy in a hanging pot: its cord from the ceiling (ceil), the pot at height y, vines trailing down. */
+    ivy(THREE, scene, x, y, z, { ceil = 3, size = 1 } = {}) {
+      const g = fgroup(THREE, scene, x, 0, z);
+      fbox(THREE, g, 0.01, ceil - y - 0.12, 0.01, "#6a5a40", 0, (ceil + y + 0.12) / 2, 0, { cast: false });
+      const v = new Vox(); v.box(-3, 0, -3, 3, 3, 3, "#e8e0cc");
+      for (let k = 0; k < 10; k++) { const ang = k * 0.63, len = 6 + Math.round(hash(k, 1, 4) * 12), a = Math.round(Math.cos(ang) * 4), c = Math.round(Math.sin(ang) * 4);
+        v.set(Math.round(a * 0.7), 4, Math.round(c * 0.7), "#3f8a3e");
+        for (let s = 0; s < len; s++) v.set(a + (s % 5 === 4 ? 1 : 0), 3 - s, c, s % 3 ? "#3f8a3e" : "#57a44e"); }
+      v.box(-2, 4, -2, 2, 5, 2, (a, b2, c) => (hash(a, b2, c) < 0.5 ? "#3f8a3e" : "#2f7334"));
+      const m = v.mesh(THREE, 0.03 * size); m.position.set(0, y, 0); g.add(m); return g;
+    },
+    /** A table lamp (on a shelf, a desk, a nightstand): its foot at (x, y, z). */
+    tableLamp(THREE, scene, x, y, z, { shade = "#f2dfb0", base = "#c9a24a", parent, lit = true } = {}) {
+      const g = fgroup(THREE, parent || scene, x, y, z);
+      fbox(THREE, g, 0.1, 0.03, 0.1, base, 0, 0.015, 0); fbox(THREE, g, 0.04, 0.17, 0.04, base, 0, 0.115, 0);
+      fbox(THREE, g, 0.2, 0.15, 0.2, shade, 0, 0.27, 0, lit ? { glow: "#a07030" } : {});
+      return g;
+    },
+    /** A wall lamp: a little arm and a glowing shade, its back on the wall at depth z. */
+    sconce(THREE, scene, x, y, z, { shade = "#ffe3a0", face = 0 } = {}) {
+      const g = fgroup(THREE, scene, x, y, z, face);
+      fbox(THREE, g, 0.06, 0.12, 0.02, "#4a2f1c", 0, 0, 0.01); fbox(THREE, g, 0.025, 0.025, 0.09, "#4a2f1c", 0, -0.03, 0.06);
+      fbox(THREE, g, 0.11, 0.13, 0.11, shade, 0, 0.05, 0.11, { glow: "#c08a30", cast: false });
+      return g;
+    },
+    /** A blessed palm tucked behind a cross (from Palm Sunday): (x, y) is the middle of the cross, z just in front of the wall. */
+    palm(THREE, scene, x, y, z) {
+      const g = fgroup(THREE, scene, x, y, z);
+      for (const [dx, rot, len] of [[-0.09, 0.5, 0.5], [0.1, -0.42, 0.46], [-0.02, 0.12, 0.56]]) {
+        const m = fbox(THREE, g, 0.035, len, 0.008, "#9aa84a", dx, 0.02, 0.004 + Math.abs(rot) * 0.004, { cast: false }); m.rotation.z = rot; }
+      return g;
+    },
+    /** A rosary hanging from a peg on the wall: a loop of beads and a little cross below. */
+    rosary(THREE, scene, x, y, z, { bead = "#3a2a5a", face = 0 } = {}) {
+      const g = fgroup(THREE, scene, x, y, z, face);
+      fbox(THREE, g, 0.025, 0.025, 0.04, "#4a2f1c", 0, 0, 0.02);
+      for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2; fbox(THREE, g, 0.016, 0.016, 0.016, k % 5 === 0 ? "#c9a24a" : bead, Math.sin(a) * 0.055, -0.1 + Math.cos(a) * 0.1, 0.03, { cast: false }); }
+      for (let k = 0; k < 3; k++) fbox(THREE, g, 0.016, 0.016, 0.016, bead, 0, -0.225 - k * 0.025, 0.03, { cast: false });
+      fbox(THREE, g, 0.018, 0.075, 0.012, "#c9a24a", 0, -0.335, 0.03, { cast: false }); fbox(THREE, g, 0.05, 0.018, 0.013, "#c9a24a", 0, -0.32, 0.03, { cast: false });
+      return g;
+    },
+    /** A holy water font on the wall by a door: a little shell bowl under a cross. */
+    holyWater(THREE, scene, x, y, z, { face = 0 } = {}) {
+      const g = fgroup(THREE, scene, x, y, z, face);
+      fbox(THREE, g, 0.11, 0.2, 0.02, "#f4efe2", 0, 0.05, 0.01); fbox(THREE, g, 0.02, 0.09, 0.012, "#c9a24a", 0, 0.08, 0.026, { cast: false }); fbox(THREE, g, 0.06, 0.02, 0.013, "#c9a24a", 0, 0.095, 0.026, { cast: false });
+      fbox(THREE, g, 0.13, 0.05, 0.08, "#f4efe2", 0, -0.045, 0.05); fbox(THREE, g, 0.09, 0.012, 0.05, "#7ab8e0", 0, -0.016, 0.053, { cast: false });
+      return g;
+    },
+    /** A framed holy picture: an emblem, never a face. kind: heart (the Sacred Heart: a heart, flames, a cross),
+     *  marian (the M under a cross, with stars), or cross (a gold cross with rays). */
+    holyPicture(THREE, scene, x, y, z, { kind = "heart", w = 0.3, frame = "#c9a24a", face = 0 } = {}) {
+      const W = 13, H = 17, h = w * H / W, g = fgroup(THREE, scene, x, y, z, face), v = new Vox();
+      fbox(THREE, g, w + 0.05, h + 0.05, 0.03, frame, 0, 0, 0.015);
+      const bg = kind === "marian" ? "#2f4a8a" : kind === "heart" ? "#f2e6c8" : "#7a2f3a", gold = "#e0b040";
+      for (let a = 0; a < W; a++) for (let b = 0; b < H; b++) v.set(a, b, 0, bg);
+      const cross = (cx, top, len, arm) => { for (let b = top - len + 1; b <= top; b++) v.set(cx, b, 0, gold); for (let a = cx - arm; a <= cx + arm; a++) v.set(a, top - Math.max(1, Math.round(len / 3)), 0, gold); };
+      if (kind === "heart") {
+        for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) { const X = a / 3.7, Y = (b + 0.6) / 3.7; if ((X * X + Y * Y - 1) ** 3 - X * X * Y ** 3 <= 0) v.set(6 + a, 6 + b, 0, "#c0262d"); }
+        for (const [a, b] of [[5, 11], [6, 11], [7, 11], [6, 12], [5, 12], [7, 12]]) v.set(a, b, 0, a === 6 ? "#f0c040" : "#ef8a2a");   // flames
+        cross(6, 16, 4, 1);
+        for (const a of [3, 4, 8, 9]) v.set(a, 7, 0, "#6a3a1e"); for (const a of [4, 5, 6, 7, 8]) v.set(a, 8 - (a % 2), 0, "#6a3a1e");   // the crown of thorns across it
+        for (const [a, b] of [[1, 3], [11, 3], [0, 9], [12, 9], [1, 14], [11, 14]]) v.set(a, b, 0, gold);                                  // rays
+      } else if (kind === "marian") {
+        for (let b = 2; b <= 8; b++) { v.set(3, b, 0, gold); v.set(9, b, 0, gold); } v.set(4, 7, 0, gold); v.set(5, 6, 0, gold); v.set(6, 5, 0, gold); v.set(7, 6, 0, gold); v.set(8, 7, 0, gold);
+        for (let a = 2; a <= 10; a++) v.set(a, 9, 0, gold);
+        cross(6, 15, 6, 2);
+        for (const [a, b] of [[1, 15], [11, 15], [0, 11], [12, 11], [1, 1], [11, 1], [6, 0]]) v.set(a, b, 0, "#fff3c4");                     // stars
+      } else { cross(6, 14, 12, 3); for (const [a, b] of [[2, 14], [10, 14], [1, 5], [11, 5], [3, 2], [9, 2]]) v.set(a, b, 0, gold); }
+      const pic = v.mesh(THREE, w / W, { shadow: false }); pic.scale.z = 0.3; pic.position.set(-w / 2 + w / W / 2, -h / 2 + w / W / 2, 0.031); g.add(pic);
+      return g;
+    },
+    /** His statue (cells from three.mjs: opts.statues.mary) in his own colors, small, like a painted home statue: feet at (x, y, z). */
+    statue(THREE, scene, cells, x, y, z, { S = 0.045, face = 0 } = {}) {
+      if (!cells) return null;
+      const f = Array.isArray(cells[0]?.[0]) ? cells[0] : cells, tall = Math.max(...f.map((c) => c[1])) + 0.5, s = S * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1);
+      const MARK = { "#cccc99": "#f0d8c0", "#fad689": "#f0d8c0", "#00ff00": "#f0d8c0", "#0066ff": "#2a1a10" };          // his skin and eye markers
+      const mesh = blocks(THREE, f.map(([cx, cy, cz, c]) => { const k = String(c).toLowerCase(); return [cx, cy, cz, MARK[k] || k]; }), s);
+      mesh.castShadow = true; mesh.position.set(x, y, z); mesh.rotation.y = face; scene.add(mesh); return mesh;
+    },
+    /** A votive candle in colored glass. */
+    votive(THREE, scene, x, y, z, { color = "#b01e28", parent } = {}) {
+      const g = fgroup(THREE, parent || scene, x, y, z);
+      fbox(THREE, g, 0.06, 0.08, 0.06, color, 0, 0.04, 0, { glow: "#" + new THREE.Color(color).multiplyScalar(0.45).getHexString() }); fbox(THREE, g, 0.015, 0.025, 0.015, "#ffd27a", 0, 0.09, 0, { glow: "#ffb030", cast: false });
+      return g;
+    },
+    /**
+     * Stools round a supper table for a family of any size (his note, Dec 19: big families, grandparents, a priest, monk
+     * or nun as a guest). The table's middle is (cx, cz), `len` long and `depth` deep. Seats: back-1… (facing the
+     * camera), end-l and end-r (the heads of the table), front-1… (backs to the camera: for kids; fill the outer ones first). A stool is built
+     * for each seat someone in `spec.cast` sits on (children's taller), or the first four when nobody is cast.
+     * Returns { marks, solids, solidNames } to merge into the set's.
+     */
+    supper(THREE, scene, spec, { cx = 0, cz = -0.7, len = 1.6, depth = 0.9 } = {}) {
+      const big = len > 2, seats = {}, hx = len / 2;
+      const back = big ? [-1.12, -0.45, 0.45, 1.12] : [-Math.max(0.42, len * 0.31), Math.max(0.42, len * 0.31)];
+      const front = big ? [-0.86, 0.86, -0.3, 0.3] : [-0.55, 0.55];   // the outer ones first: the middle of the table stays in view
+      back.forEach((x, k) => { seats[`back-${k + 1}`] = [cx + x, cz - depth / 2 - 0.27, 0]; });
+      seats["end-l"] = [cx - hx - 0.42, cz, Math.PI / 2]; seats["end-r"] = [cx + hx + 0.42, cz, -Math.PI / 2];   // far enough that seated knees stay out of the table (his note, Dec 19)
+      front.forEach((x, k) => { seats[`front-${k + 1}`] = [cx + x, cz + depth / 2 + 0.27, Math.PI]; });
+      const alias = { "dad-seat": big ? "back-2" : "back-1", "mom-seat": big ? "back-3" : "back-2", "kid-seat": "end-l", "sis-seat": "end-r" };
+      const who = {};                                                    // seat → the one sitting there
+      for (const c of Object.values(spec?.cast || {})) { const s = alias[c?.mark] || c?.mark; if (seats[s]) who[s] = c; }
+      const empty = !Object.keys(spec?.cast || {}).length;   // stools for an empty room (the set tour); a lesson whose people stand gets none
+      const used = Object.keys(who).length || !empty ? who : { [alias["dad-seat"]]: {}, [alias["mom-seat"]]: {}, "end-l": { body: "child" }, "end-r": { body: "child" } };
+      const height = (c) => 0.12 + (1 - (c?.size ?? (/^child/.test(c?.body || "") ? 0.8 : 1))) * 0.4;   // the smaller the person, the taller the stool (a teen: the grown-up's model at 0.9)
+      const marks = {}, solids = [], solidNames = [];
+      for (const [name, [x, z, face]] of Object.entries(seats)) {
+        const h = used[name] ? height(used[name]) : 0.12;
+        marks[name] = { pos: [x, h, z], face };
+        if (used[name]) { this.stool(THREE, scene, x, z, { h }); solids.push([x, z, 0.3, 0.3, h]); solidNames.push("a stool"); }
+      }
+      for (const [a, s] of Object.entries(alias)) marks[a] = marks[s];
+      return { marks, solids, solidNames };
+    },
+    /** A framed family photo on a wall: (x, y) on the wall's face at depth z. */
+    photo(THREE, scene, x, y, z, { w = 0.26, h = 0.2, frame = "#6e4526", seed = 1, face = 0 } = {}) {
+      const g = fgroup(THREE, scene, x, y, z, face);
+      fbox(THREE, g, w + 0.04, h + 0.04, 0.025, frame, 0, 0, 0);
+      // a tiny voxel picture: sky, a green hill and two or three little people
+      const v = new Vox(), W = 12, H = 9;
+      for (let a = 0; a < W; a++) for (let b2 = 0; b2 < H; b2++) v.set(a, b2, 0, b2 < 3 ? "#6a9a4a" : seed % 3 === 2 ? "#e8c890" : "#a9cdea");
+      const tops = [["#3a2414", "#3f6fb0"], ["#6a3a1e", "#c0262d"], ["#5a3a1e", "#f0b632"]];
+      [2, 5, 8].slice(0, 2 + (seed % 2)).forEach((a, k) => {             // a grown-up (taller) or a child: shirt, face, hair
+        const [hair, shirt] = tops[(k + seed) % 3], t = k === 2 ? 0 : 1;
+        for (let b2 = 2; b2 <= 3 + t; b2++) v.set(a, b2, 0, shirt);
+        v.set(a, 4 + t, 0, "#e2b085"); v.set(a, 5 + t, 0, hair);
+      });
+      const pic = v.mesh(THREE, w / W, { shadow: false }); pic.scale.z = 0.3; pic.position.set(-w / 2, -h / 2 + (h - H * w / W) / 2, 0.013); g.add(pic);
+      return g;
+    },
+    /** Curtains on both sides of a window centered at wx (width ww, from y0 to y1), hanging just in front of depth z. */
+    curtains(THREE, scene, wx, ww, y0, y1, z, { color = "#7a2f3a", rod = "#4a2f1c" } = {}) {
+      const g = fgroup(THREE, scene, 0, 0, 0), light = "#" + new THREE.Color(color).lerp(new THREE.Color("#ffffff"), 0.16).getHexString();
+      fbox(THREE, g, ww + 0.7, 0.035, 0.035, rod, wx, y1 + 0.1, z + 0.06, { cast: false });
+      for (const s of [-1, 1]) for (let k = 0; k < 4; k++)                // each side four folds, every other one a little forward
+        fbox(THREE, g, 0.075, y1 - y0 + 0.08 - k * 0.003, 0.03, k % 2 ? color : light, wx + s * (ww / 2 + 0.06 + k * 0.07), (y0 + y1) / 2 + 0.04, z + 0.02 + (k % 2) * 0.018, { cast: false });
+      return g;
+    },
+    /** A floating wall shelf (its back on the wall at depth z): books, and at one end a candle, a little vase or plant. */
+    shelf(THREE, scene, x, y, z, w = 0.9, { seed = 1, face = 0, wood = "#7a4b28", things = true, books = true } = {}) {
+      const g = fgroup(THREE, scene, x, y, z, face);
+      fbox(THREE, g, w, 0.035, 0.22, wood, 0, 0, 0.11);
+      for (const sx of [-w / 2 + 0.1, w / 2 - 0.1]) fbox(THREE, g, 0.03, 0.12, 0.03, "#4a2f1c", sx, -0.075, 0.025);
+      const flip = seed % 2 ? -1 : 1, end = things ? w * 0.42 : 0;           // books on one side, little things on the other
+      if (books) bookRow(THREE, g, flip > 0 ? -w / 2 + 0.03 : -w / 2 + end + 0.02, flip > 0 ? w / 2 - end - 0.02 : w / 2 - 0.03, 0.0175, 0.02, seed);
+      if (things) {
+        const cx = flip * (w / 2 - end / 2);
+        if (seed % 3 === 0) { fbox(THREE, g, 0.07, 0.12, 0.07, "#f2eadc", cx - 0.08, 0.078, 0.11); fbox(THREE, g, 0.012, 0.025, 0.012, "#ffd27a", cx - 0.08, 0.152, 0.11, { glow: "#ffb030", cast: false }); }
+        else { fbox(THREE, g, 0.08, 0.13, 0.08, seed % 3 === 1 ? "#2f6a8a" : "#c9a24a", cx - 0.08, 0.083, 0.11); fbox(THREE, g, 0.05, 0.03, 0.05, seed % 3 === 1 ? "#3d7a9a" : "#d9b45a", cx - 0.08, 0.162, 0.11); }
+        this.plant(THREE, scene, cx + 0.09, 0.11, { size: 0.32, y: 0.0175, parent: g });
+      }
+      return g;
+    },
+    /** A bookcase against a wall: its back at depth z (or turned by `face`), full of books, a plant on top. */
+    bookcase(THREE, scene, x, z, { w = 0.9, h = 1.7, d = 0.3, face = 0, seed = 1, wood = "#7a4b28", top = "bush" } = {}) {
+      const g = fgroup(THREE, scene, x, 0, z, face), t = 0.035;
+      for (const sx of [-w / 2 + t / 2, w / 2 - t / 2]) fbox(THREE, g, t, h, d, wood, sx, h / 2, d / 2);
+      fbox(THREE, g, w + 0.03, t, d + 0.02, wood, 0, h + t / 2, d / 2 + 0.01);
+      fbox(THREE, g, w - 2 * t, h - 0.02, 0.012, "#5a3a20", 0, h / 2, 0.006, { cast: false });   // the back panel
+      const n = Math.max(3, Math.round(h / 0.38)), step = (h - 0.08) / n;
+      for (let k = 0; k < n; k++) {
+        const y = 0.06 + k * step;
+        fbox(THREE, g, w - 2 * t, 0.03, d - 0.032, wood, 0, y, 0.012 + (d - 0.032) / 2);
+        bookRow(THREE, g, -w / 2 + t + 0.015, w / 2 - t - 0.015 - (k % 2 ? 0.18 : 0), y + 0.015, 0.03, seed * 5 + k, step - 0.05);
+        if (k % 2) this.plant(THREE, scene, w / 2 - t - 0.1, d / 2, { size: 0.3, y: y + 0.015, parent: g });
+      }
+      if (top) this.plant(THREE, scene, w / 2 - 0.2, d / 2, { size: 0.5, y: h + t, parent: g, kind: top === true ? "bush" : top });
+      return g;
+    },
+    /** A low sideboard against a wall (back at depth z): two doors, knobs, and a lamp and a few things on top. */
+    sideboard(THREE, scene, x, z, { w = 1.1, h = 0.7, d = 0.36, face = 0, wood = "#7a4b28", seed = 1 } = {}) {
+      const g = fgroup(THREE, scene, x, 0, z, face);
+      const bh = h - 0.085, by = 0.05 + bh / 2;
+      fbox(THREE, g, w, bh, d, wood, 0, by, d / 2);
+      fbox(THREE, g, w + 0.04, 0.035, d + 0.03, "#5e3a1e", 0, h - 0.0175, d / 2 + 0.015);
+      for (const sx of [-w / 4, w / 4]) { fbox(THREE, g, w / 2 - 0.05, bh - 0.1, 0.015, "#8a5a32", sx, by, d + 0.0075); fbox(THREE, g, 0.025, 0.025, 0.02, "#d9b45a", sx + (sx < 0 ? w / 4 - 0.06 : -w / 4 + 0.06), h / 2 + 0.02, d + 0.025); }
+      for (const sx of [-w / 2 + 0.05, w / 2 - 0.05]) fbox(THREE, g, 0.04, 0.05, 0.04, "#4a2f1c", sx, 0.025, d / 2);
+      // a little lamp, a stack of books, a bowl
+      fbox(THREE, g, 0.08, 0.2, 0.08, "#c9a24a", -w / 2 + 0.2, h + 0.1, d / 2); fbox(THREE, g, 0.24, 0.16, 0.24, "#f2dfb0", -w / 2 + 0.2, h + 0.27, d / 2, { glow: "#a07030" });
+      for (let s = 0; s < 3; s++) fbox(THREE, g, 0.22 - s * 0.02, 0.035, 0.16, BOOKS[(seed + s * 3) % BOOKS.length], 0.05 + s * 0.006, h + 0.0175 + s * 0.036, d / 2);
+      fbox(THREE, g, 0.18, 0.06, 0.18, "#2f6a8a", w / 2 - 0.2, h + 0.03, d / 2); fbox(THREE, g, 0.1, 0.03, 0.1, "#d86b3a", w / 2 - 0.2, h + 0.075, d / 2);
+      return g;
+    },
+    /** A red oil lamp (lampada) hanging on three thin chains before an icon or a cross: its cup at height y. */
+    lampada(THREE, scene, x, y, z) {
+      const g = fgroup(THREE, scene, x, y, z);
+      fbox(THREE, g, 0.08, 0.08, 0.08, "#b01e28", 0, 0, 0, { glow: "#801010" });
+      fbox(THREE, g, 0.1, 0.02, 0.1, "#d9b45a", 0, -0.05, 0); fbox(THREE, g, 0.015, 0.02, 0.015, "#ffd27a", 0, 0.05, 0, { glow: "#ffb030", cast: false });
+      for (const [cx, cz] of [[-0.035, -0.02], [0.035, -0.02], [0, 0.035]]) fbox(THREE, g, 0.006, 0.22, 0.006, "#c9a24a", cx, 0.15, cz, { cast: false });
+      return g;
+    },
+    /** Hanging bulbs on long cords from the ceiling (ceil), their warm glow at height y. */
+    pendant(THREE, scene, x, y, z, { ceil = 3, shade } = {}) {
+      const g = fgroup(THREE, scene, x, 0, z);
+      fbox(THREE, g, 0.012, ceil - y - 0.07, 0.012, "#222", 0, (ceil + y + 0.07) / 2, 0, { cast: false });
+      fbox(THREE, g, 0.04, 0.05, 0.04, "#3a3a3a", 0, y + 0.07, 0, { cast: false });
+      fbox(THREE, g, 0.07, 0.09, 0.07, "#ffe3a0", 0, y, 0, { glow: "#e0a040", cast: false });
+      if (shade) { fbox(THREE, g, 0.3, 0.05, 0.3, shade, 0, y + 0.03, 0, { cast: false }); fbox(THREE, g, 0.2, 0.06, 0.2, shade, 0, y + 0.085, 0, { cast: false }); }   // a wide shade
+      else for (const sx of [-1, 1]) fbox(THREE, g, 0.006, 0.12, 0.09, "#2a2a2a", sx * 0.05, y - 0.005, 0, { cast: false });   // or a little wire cage
+      return g;
+    },
+    /** A round wall clock (an eight-sided voxel round), its face at depth z. */
+    clock(THREE, scene, x, y, z, { r = 0.17, rim = "#4a2f1c", face = 0 } = {}) {
+      const g = fgroup(THREE, scene, x, y, z, face);
+      fbox(THREE, g, r * 2, r * 1.2, 0.03, rim, 0, 0, 0.015); fbox(THREE, g, r * 1.2, r * 2, 0.03, rim, 0, 0, 0.015);
+      fbox(THREE, g, r * 1.7, r * 1.0, 0.03, "#f4efe2", 0, 0, 0.025, { cast: false }); fbox(THREE, g, r * 1.0, r * 1.7, 0.03, "#f4efe2", 0, 0, 0.026, { cast: false });
+      fbox(THREE, g, 0.012, r * 0.7, 0.008, "#222", 0, r * 0.3, 0.047, { cast: false });
+      const hand = fbox(THREE, g, 0.014, r * 0.5, 0.008, "#222", r * 0.17, r * 0.12, 0.05, { cast: false }); hand.rotation.z = -1.1;
+      return g;
+    },
+    /** A rug on the floor: a border and a field with two stripes, each layer a few millimeters higher. */
+    rug(THREE, scene, x, z, w, d, { colors = ["#7a2f3a", "#d9b45a", "#2f4a7a"], face = 0 } = {}) {
+      const g = fgroup(THREE, scene, x, 0, z, face);
+      fbox(THREE, g, w, 0.008, d, colors[0], 0, 0.004, 0, { cast: false });
+      fbox(THREE, g, w - 0.14, 0.008, d - 0.14, colors[2], 0, 0.007, 0, { cast: false });
+      for (const s of [-1, 1]) fbox(THREE, g, w - 0.24, 0.008, 0.05, colors[1], 0, 0.01, s * (d / 2 - 0.2), { cast: false });
+      return g;
+    },
+  };
+
+  /** One of the games' animals (ANIMALS), standing at its group's origin and facing +z: { group, body, parts, walk(phase, k) }.
+   *  walk: its four legs swing cross-wise, k 0 (standing) to 1 (walking). For a prop that is an animal. */
+  const stepLegs = (P, a) => { for (let i = 0; i < 4; i++) if (P["leg" + i]) P["leg" + i].rotation.x = i === 0 || i === 3 ? a : -a; };   // like a real walk
+  function animal(THREE, id, { size = 1, mats = {} } = {}) {
+    const a = ANIMALS[id], group = new THREE.Group(), body = new THREE.Group(), parts = {}, unitBox = new THREE.BoxGeometry(1, 1, 1);
+    const mat = (col, glow) => mats[col + glow] ??= new THREE.MeshLambertMaterial(glow ? { color: col, emissive: col, emissiveIntensity: 0.6 } : { color: col });
+    group.add(body); body.scale.setScalar(a.unit * size);
+    for (const [w, h, d, x, y, z, col, glow, part] of a.boxes) {
+      const m = new THREE.Mesh(unitBox, mat(col, glow)); m.scale.set(w, h, d); m.castShadow = a.move !== "fly";
+      const piv = part && a.parts[part];
+      if (piv) {
+        if (!parts[part]) { parts[part] = new THREE.Group(); parts[part].position.set(...piv); body.add(parts[part]); }
+        m.position.set(x - piv[0], y + h / 2 - piv[1], z - piv[2]); parts[part].add(m);
+      } else { m.position.set(x, y + h / 2, z); body.add(m); }
+    }
+    return { group, body, parts, walk(phase, k = 1) { const w = Math.sin(phase); stepLegs(parts, w * 0.5 * k); body.position.y = Math.abs(w) * 0.012 * k; } };
+  }
+
+  // ───────── 4d. critters: one or two animals that come by now and then outside (his note, Dec 18) ─────────
+  // They are the games' sculpted animals (his rule, Dec 19: use what's on the checklist, never rough new ones; they are
+  // drawn bigger than 8x8 and shrunk down), copied in below by tools/lesson-animals.mjs with their moving parts named.
+  // animals:begin (made by tools/lesson-animals.mjs from the games' animals; don't edit by hand)
+  const ANIMALS = {
+    "cat-a": {"name":"Ginger Tabby","move":"walk","unit":0.085,"boxes":[[0.55,0.98,0.55,-0.68,0.42,-1.45,"#e08a38",0,"leg0"],[0.61,0.42,0.61,-0.68,0,-1.45,"#f7f1e6",0,"leg0"],[0.55,0.98,0.55,-0.68,0.42,1.3,"#e08a38",0,"leg1"],[0.61,0.42,0.61,-0.68,0,1.3,"#f7f1e6",0,"leg1"],[0.55,0.98,0.55,0.68,0.42,-1.45,"#e08a38",0,"leg2"],[0.61,0.42,0.61,0.68,0,-1.45,"#f7f1e6",0,"leg2"],[0.55,0.98,0.55,0.68,0.42,1.3,"#e08a38",0,"leg3"],[0.61,0.42,0.61,0.68,0,1.3,"#f7f1e6",0,"leg3"],[2,1.9,3.9,0,1.4,0,"#e08a38",0,null],[2.1,1.9,2,0,2.65,1.7,"#e08a38",0,null],[1.3,0.95,0.7,0,2.6,2.7,"#f7f1e6",0,null],[0.45,0.35,0.25,0,3.2,3.05,"#e87e92",0,null],[0.6,0.95,0.55,-0.72,4.4,1.5,"#e08a38",0,null],[0.3,0.5,0.2,-0.72,4.45,1.72,"#f0a0b0",0,null],[0.6,0.95,0.55,0.72,4.4,1.5,"#e08a38",0,null],[0.3,0.5,0.2,0.72,4.45,1.72,"#f0a0b0",0,null],[0.55,2.4,0.55,0,2.4,-2.15,"#e08a38",0,"tail"],[0.58,0.75,0.65,0,4.4,-2.45,"#f7f1e6",0,"tail"],[0.44,0.46,0.25,-0.56,3.65,2.7,"#fff08a",1,null],[0.44,0.46,0.25,0.56,3.65,2.7,"#fff08a",1,null]],"parts":{"leg0":[-0.68,1.4,-1.45],"leg1":[-0.68,1.4,1.3],"leg2":[0.68,1.4,-1.45],"leg3":[0.68,1.4,1.3],"tail":[0,2.4,-2.15]}},
+    "cat-b": {"name":"Tuxedo Cat","move":"walk","unit":0.085,"boxes":[[0.55,0.95,0.55,-0.68,0.45,-1.45,"#32353d",0,"leg0"],[0.61,0.45,0.61,-0.68,0,-1.45,"#f4f2ec",0,"leg0"],[0.55,0.95,0.55,-0.68,0.45,1.3,"#32353d",0,"leg1"],[0.61,0.45,0.61,-0.68,0,1.3,"#f4f2ec",0,"leg1"],[0.55,0.95,0.55,0.68,0.45,-1.45,"#32353d",0,"leg2"],[0.61,0.45,0.61,0.68,0,-1.45,"#f4f2ec",0,"leg2"],[0.55,0.95,0.55,0.68,0.45,1.3,"#32353d",0,"leg3"],[0.61,0.45,0.61,0.68,0,1.3,"#f4f2ec",0,"leg3"],[2.05,1.95,3.9,0,1.4,0,"#32353d",0,null],[1.6,1.5,1.1,0,1.55,1.5,"#f8f6f0",0,null],[2.15,1.95,2.05,0,2.7,1.7,"#32353d",0,null],[1.35,0.95,0.55,0,2.7,2.7,"#f8f6f0",0,null],[0.45,0.32,0.22,0,3.28,2.98,"#eb889c",0,null],[0.6,0.95,0.55,-0.72,4.45,1.5,"#32353d",0,null],[0.6,0.95,0.55,0.72,4.45,1.5,"#32353d",0,null],[0.55,2.3,0.55,0,2.5,-2.1,"#32353d",0,"tail"],[0.6,0.7,0.6,0,4.5,-2.4,"#f8f6f0",0,"tail"],[0.42,0.48,0.25,-0.56,3.7,2.72,"#9ff06b",1,null],[0.42,0.48,0.25,0.56,3.7,2.72,"#9ff06b",1,null]],"parts":{"leg0":[-0.68,1.4,-1.45],"leg1":[-0.68,1.4,1.3],"leg2":[0.68,1.4,-1.45],"leg3":[0.68,1.4,1.3],"tail":[0,2.5,-2.1]}},
+    "sheep-a": {"name":"Woolly Lamb","move":"walk","unit":0.115,"boxes":[[0.65,1.25,0.65,-1.15,0.45,-1.5,"#363840",0,"leg0"],[0.71,0.45,0.71,-1.15,0,-1.5,"#1e1f24",0,"leg0"],[0.65,1.25,0.65,-1.15,0.45,1.4,"#363840",0,"leg1"],[0.71,0.45,0.71,-1.15,0,1.4,"#1e1f24",0,"leg1"],[0.65,1.25,0.65,1.15,0.45,-1.5,"#363840",0,"leg2"],[0.71,0.45,0.71,1.15,0,-1.5,"#1e1f24",0,"leg2"],[0.65,1.25,0.65,1.15,0.45,1.4,"#363840",0,"leg3"],[0.71,0.45,0.71,1.15,0,1.4,"#1e1f24",0,"leg3"],[3.6,2.9,4.6,0,1.7,0,"#f5f1e6",0,null],[3.9,2.2,3.8,0,2,0,"#fffaf0",0,null],[2.2,1.2,2.2,0,4.3,1.6,"#fffaf0",0,null],[2.1,2,1.9,0,2.9,2.2,"#363840",0,null],[1.4,1.1,0.9,0,2.9,3.1,"#4c4e59",0,null],[1.1,0.65,0.55,-1.45,3.8,2,"#363840",0,null],[1.1,0.65,0.55,1.45,3.8,2,"#363840",0,null],[1.2,1.2,0.9,0,3.2,-2.5,"#fffaf0",0,"tail"],[0.64,0.58,0.18,-0.62,3.81,3.11,"#fffaf2",0,null],[0.36,0.44,0.25,-0.62,3.85,3.16,"#14151a",0,null],[0.64,0.58,0.18,0.62,3.81,3.11,"#fffaf2",0,null],[0.36,0.44,0.25,0.62,3.85,3.16,"#14151a",0,null]],"parts":{"leg0":[-1.15,1.75,-1.5],"leg1":[-1.15,1.75,1.4],"leg2":[1.15,1.75,-1.5],"leg3":[1.15,1.75,1.4],"tail":[0,3.2,-2.5]}},
+    "sheep-b": {"name":"Fluffy Ewe","move":"walk","unit":0.115,"boxes":[[0.7,1.25,0.7,-1.2,0.4,-1.55,"#3a3634",0,"leg0"],[0.76,0.4,0.76,-1.2,0,-1.55,"#242120",0,"leg0"],[0.7,1.25,0.7,-1.2,0.4,1.45,"#3a3634",0,"leg1"],[0.76,0.4,0.76,-1.2,0,1.45,"#242120",0,"leg1"],[0.7,1.25,0.7,1.2,0.4,-1.55,"#3a3634",0,"leg2"],[0.76,0.4,0.76,1.2,0,-1.55,"#242120",0,"leg2"],[0.7,1.25,0.7,1.2,0.4,1.45,"#3a3634",0,"leg3"],[0.76,0.4,0.76,1.2,0,1.45,"#242120",0,"leg3"],[3.8,3,4.6,0,1.65,0,"#fbf6eb",0,null],[4.3,2.1,3.5,0,2.1,-0.1,"#f2eadb",0,null],[3,0.7,3.4,0,4.5,-0.2,"#fffdf8",0,null],[2.3,2.2,2,0,3,2.25,"#3a3634",0,null],[1.8,0.9,1.4,0,4.9,2,"#fffdf8",0,null],[0.55,1.1,0.65,-1.25,3.2,2,"#3a3634",0,null],[0.55,1.1,0.65,1.25,3.2,2,"#3a3634",0,null],[1.3,1.3,1,0,3,-2.6,"#fbf6eb",0,"tail"],[0.64,0.58,0.18,-0.68,3.91,3.2,"#fffaf2",0,null],[0.36,0.44,0.25,-0.68,3.95,3.25,"#19191c",0,null],[0.64,0.58,0.18,0.68,3.91,3.2,"#fffaf2",0,null],[0.36,0.44,0.25,0.68,3.95,3.25,"#19191c",0,null]],"parts":{"leg0":[-1.2,1.7,-1.55],"leg1":[-1.2,1.7,1.45],"leg2":[1.2,1.7,-1.55],"leg3":[1.2,1.7,1.45],"tail":[0,3,-2.6]}},
+    "rabbit-a": {"name":"Cottontail Bunny","move":"hop","unit":0.07,"boxes":[[0.65,0.45,1.55,-0.85,0,-0.45,"#c4bbb0",0,null],[0.55,1.1,0.55,-0.65,0,1.1,"#c4bbb0",0,null],[0.55,2.2,0.5,-0.62,4,0.85,"#dcd5c8",0,null],[0.28,1.55,0.18,-0.62,4.15,1.05,"#f2b0bf",0,null],[0.65,0.45,1.55,0.85,0,-0.45,"#c4bbb0",0,null],[0.55,1.1,0.55,0.65,0,1.1,"#c4bbb0",0,null],[0.55,2.2,0.5,0.62,4,0.85,"#dcd5c8",0,null],[0.28,1.55,0.18,0.62,4.15,1.05,"#f2b0bf",0,null],[2.5,2.25,3.4,0,0.45,-0.1,"#dcd5c8",0,null],[2.2,1.95,2,0,2.15,1.15,"#dcd5c8",0,null],[0.6,0.42,0.25,0,2.75,2.18,"#f08ea6",0,null],[0.95,0.95,0.95,0,0.9,-1.9,"#ffffff",0,null],[0.66,0.58,0.18,-0.72,3.21,2.1,"#fffaf2",0,null],[0.38,0.44,0.25,-0.72,3.25,2.15,"#231e1f",0,null],[0.66,0.58,0.18,0.72,3.21,2.1,"#fffaf2",0,null],[0.38,0.44,0.25,0.72,3.25,2.15,"#231e1f",0,null]],"parts":{}},
+    "rabbit-c": {"name":"Dutch Bunny","move":"hop","unit":0.07,"boxes":[[0.65,0.45,1.5,-0.85,0,-0.5,"#34353c",0,null],[0.55,1.3,0.55,-0.65,0,1.1,"#f7f5f0",0,null],[0.52,2.2,0.48,-0.6,4.15,0.9,"#34353c",0,null],[0.65,0.45,1.5,0.85,0,-0.5,"#34353c",0,null],[0.55,1.3,0.55,0.65,0,1.1,"#f7f5f0",0,null],[0.52,2.2,0.48,0.6,4.15,0.9,"#34353c",0,null],[2.5,2.3,3.4,0,0.6,-0.1,"#34353c",0,null],[2.58,2.35,1.45,0,0.6,0.9,"#f7f5f0",0,null],[2.2,1.95,2,0,2.3,1.2,"#34353c",0,null],[0.7,1.4,0.3,0,2.75,2.2,"#f7f5f0",0,null],[0.55,0.38,0.25,0,2.85,2.3,"#f08ea6",0,null],[0.95,0.95,0.95,0,1.05,-1.9,"#ffffff",0,null],[0.66,0.58,0.18,-0.72,3.31,2.13,"#fffaf2",0,null],[0.38,0.44,0.25,-0.72,3.35,2.18,"#1e1f24",0,null],[0.66,0.58,0.18,0.72,3.31,2.13,"#fffaf2",0,null],[0.38,0.44,0.25,0.72,3.35,2.18,"#1e1f24",0,null]],"parts":{}},
+    "bird-b": {"name":"Orchard Blue Jay","move":"fly","unit":0.085,"boxes":[[0.24,0.75,0.24,-0.4,0.1,0,"#363a45",0,"legs"],[0.55,0.18,0.65,-0.4,0,0.15,"#363a45",0,"legs"],[0.24,0.75,0.24,0.4,0.1,0,"#363a45",0,"legs"],[0.55,0.18,0.65,0.4,0,0.15,"#363a45",0,"legs"],[1.55,1.25,2.1,0,0.85,0,"#f2efe8",0,null],[1.6,0.65,2.1,0,1.55,-0.05,"#3678c4",0,null],[0.32,0.85,1.75,-0.9,1.2,-0.1,"#2a60a6",0,"wingL"],[0.32,0.85,1.75,0.9,1.2,-0.1,"#2a60a6",0,"wingR"],[1.18,1,1.15,0,1.9,0.9,"#3678c4",0,null],[1.24,0.3,1.2,0,1.95,0.85,"#23262e",0,null],[0.6,0.55,0.65,0,2.85,0.7,"#478ee0",0,null],[0.45,0.35,0.8,0,2.2,1.7,"#2a2d36",0,null],[0.85,0.45,1.35,0,1.55,-1.5,"#3678c4",0,null],[0.2,0.24,0.22,-0.52,2.5,1.1,"#16171c",0,null],[0.2,0.24,0.22,0.52,2.5,1.1,"#16171c",0,null]],"parts":{"wingL":[-0.74,2.05,-0.1],"wingR":[0.74,2.05,-0.1],"legs":[0,0.9,0]}},
+    "bird-c": {"name":"Orchard Robin","move":"fly","unit":0.085,"boxes":[[0.26,0.8,0.26,-0.42,0.1,0,"#4a382b",0,"legs"],[0.55,0.18,0.65,-0.42,0,0.15,"#4a382b",0,"legs"],[0.26,0.8,0.26,0.42,0.1,0,"#4a382b",0,"legs"],[0.55,0.18,0.65,0.42,0,0.15,"#4a382b",0,"legs"],[1.6,1.2,2.15,0,0.85,0,"#59483b",0,null],[1.4,0.95,1.1,0,0.9,0.65,"#d85f32",0,null],[0.32,0.9,1.8,-0.92,1.15,-0.1,"#3b3028",0,"wingL"],[0.32,0.9,1.8,0.92,1.15,-0.1,"#3b3028",0,"wingR"],[1.18,1.05,1.15,0,1.85,0.95,"#46392f",0,null],[0.48,0.38,0.82,0,2.2,1.78,"#f0b828",0,null],[0.88,0.42,1.25,0,1.55,-1.45,"#3b3028",0,null],[0.2,0.24,0.22,-0.52,2.48,1.15,"#ffffff",0,null],[0.2,0.24,0.22,0.52,2.48,1.15,"#ffffff",0,null]],"parts":{"wingL":[-0.76,2.05,-0.1],"wingR":[0.76,2.05,-0.1],"legs":[0,0.9,0]}},
+  };
+  // animals:end
+  // Each goes from `from` to `to` ([x, y, z]) every `every` seconds, the first time after `first`, then waits out of
+  // sight; keep their lanes clear of the people's marks. is: an id above (cat-a, cat-b, rabbit-a, rabbit-c, bird-b, bird-c).
+  // Walkers swing their legs and tail, rabbits hop, birds open their wings and flap. Returns tick(idle) for the set's tick.
+  function critters(THREE, scene, list) {
+    const mats = {};
+    const made = list.map((c) => {
+      const a = ANIMALS[c.is]; if (!a) return null;
+      const { group: g, body, parts } = animal(THREE, c.is, { size: c.size, mats }); g.visible = false; scene.add(g);
+      if (a.move === "fly" && parts.legs) parts.legs.visible = false;                      // tucked up in flight
+      const [x0, , z0] = c.from, [x1, , z1] = c.to, dist = Math.hypot(x1 - x0, z1 - z0);
+      g.rotation.y = Math.atan2(x1 - x0, z1 - z0);
+      const speed = c.speed ?? { walk: 0.7, hop: 0.8, fly: 2.2 }[a.move];
+      return { ...c, move: a.move, g, body, parts, dist, takes: dist / speed };
+    }).filter(Boolean);
+    return (idle) => {
+      for (const c of made) {
+        const t = idle - (c.first ?? 3), k = t < 0 ? -1 : t % (c.every ?? 20);
+        c.g.visible = k >= 0 && k < c.takes;
+        if (!c.g.visible) continue;
+        const u = k / c.takes, P = c.parts;
+        let y = lerp(c.from[1], c.to[1], u);
+        c.g.scale.setScalar(Math.min(1, u * 8 + 0.001, (1 - u) * 8 + 0.001));               // it grows in and out, never a sudden blink
+        if (c.move === "fly") {
+          y += Math.sin(idle * 1.7) * 0.07;
+          const f = Math.sin(idle * 14) * 0.7;                                              // wings out to the sides, beating
+          if (P.wingL) { P.wingL.rotation.z = -Math.PI / 2 - f; P.wingL.scale.set(1, 1.7, 1); }
+          if (P.wingR) { P.wingR.rotation.z = Math.PI / 2 + f; P.wingR.scale.set(1, 1.7, 1); }
+        } else if (c.move === "hop") {
+          const hops = Math.max(1, Math.round(c.dist / 0.45)), h = Math.min(1, ((u * hops) % 1) * 1.5);   // a hop, then a little sit
+          y += Math.sin(h * Math.PI) * 0.16; c.body.rotation.x = -Math.cos(h * Math.PI) * (h < 1 ? 0.25 : 0);
+        } else {
+          const w = Math.sin(idle * 9); stepLegs(P, w * 0.5);
+          if (P.tail) P.tail.rotation.x = -0.15 + Math.sin(idle * 2.3) * 0.2;
+          c.body.position.y = Math.abs(w) * 0.008;
+        }
+        c.g.position.set(lerp(c.from[0], c.to[0], u), y, lerp(c.from[2], c.to[2], u));
+      }
+    };
+  }
+
+  // ───────── 5. sets ─────────
+  const SETS = {
+    // A family prayer corner at night: plank floor, a window on the back wall, a table for the wreath, a lectern.
+    "prayer-corner"(THREE, scene, opts = {}) {
+      const box = (w, h, d, color, x, y, z, o = {}) => {
+        const { cast, ...mo } = o;
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
+        m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
+      };
+      // floor planks
+      for (let i = 0; i < 24; i++) {
+        const c = ["#6b4528", "#734b2b", "#5f3d23", "#7a5130"][i % 4];
+        box(0.26, 0.04, 6, c, -3.1 + i * 0.27, -0.02, 0, { cast: false });
+      }
+      // walls: back wall with a window opening, left wall, a darker skirting
+      const wall = "#d9c9b0", wx = 1.55, ww = 1.0, wy = 1.0, wh = 1.25;
+      box(wx - ww / 2 + 3.2, 3.2, 0.12, wall, (-3.2 + wx - ww / 2) / 2, 1.6, -2.56);
+      box(3.2 - (wx + ww / 2), 3.2, 0.12, wall, (wx + ww / 2 + 3.2) / 2, 1.6, -2.56);
+      box(ww, wy, 0.12, wall, wx, wy / 2, -2.56);
+      box(ww, 3.2 - wy - wh, 0.12, wall, wx, wy + wh + (3.2 - wy - wh) / 2, -2.56);
+      box(0.12, 3.2, 5.2, "#cfbea4", -3.2, 1.6, 0);
+      box(0.12, 3.2, 5.2, "#cfbea4", 3.2, 1.6, 0, { cast: false });
+      box(6.4, 0.14, 0.05, "#4a2f1c", 0, 0.07, -2.49);
+      box(0.05, 0.14, 5.2, "#4a2f1c", -3.13, 0.07, 0);
+      // window frame, sill and the sky behind it (night that can turn to dawn)
+      box(ww + 0.12, 0.08, 0.2, "#efe6d4", wx, wy - 0.02, -2.46);
+      box(ww + 0.12, 0.06, 0.16, "#efe6d4", wx, wy + wh, -2.5);
+      box(0.06, wh, 0.16, "#efe6d4", wx - ww / 2, wy + wh / 2, -2.5);
+      box(0.06, wh, 0.16, "#efe6d4", wx + ww / 2, wy + wh / 2, -2.5);
+      box(0.04, wh, 0.08, "#efe6d4", wx, wy + wh / 2, -2.52);
+      box(ww, 0.04, 0.08, "#efe6d4", wx, wy + wh * 0.55, -2.52);
+      const world = outside(THREE, scene, { x: wx, z: -2.62, day: opts.sky === "day" ? 1 : 0 });   // the same world in every window
+      // table with an Advent-purple runner
+      box(1.3, 0.06, 0.75, "#8a5a32", 0.2, 0.74, -1.45);
+      for (const [x, z] of [[-0.38, -1.75], [0.78, -1.75], [-0.38, -1.15], [0.78, -1.15]]) box(0.06, 0.72, 0.06, "#6e4526", x, 0.36, z);
+      box(0.42, 0.012, 0.8, "#5b2d86", 0.2, 0.776, -1.45, { cast: false });
+      box(0.42, 0.25, 0.012, "#5b2d86", 0.2, 0.66, -1.06, { cast: false });
+      // lectern with an open book
+      // (lectern-high: about his chest, never his face; it stands clear of his shoulder)
+      const LX = -1.35, LZ = -0.7, LH = 0.66;
+      box(0.1, LH, 0.1, "#6e4526", LX, LH / 2, LZ);
+      box(0.44, 0.05, 0.36, "#6e4526", LX, 0.03, LZ);
+      const top = box(0.5, 0.05, 0.38, "#8a5a32", LX, LH + 0.04, LZ); top.rotation.x = 0.35;
+      const page = (x) => { const p = box(0.2, 0.02, 0.27, "#f4ecd8", LX + x, LH + 0.08, LZ + 0.01); p.rotation.x = 0.35; p.rotation.z = x > 0 ? -0.05 : 0.05; };
+      page(-0.105); page(0.105);
+      const ribbon = box(0.015, 0.005, 0.2, "#b8262f", LX + 0.02, LH + 0.09, LZ + 0.13, { cast: false }); ribbon.rotation.x = 0.6;
+      // a bookshelf on the left wall
+      box(0.32, 1.5, 1.0, "#5c3a21", -2.96, 0.75, 0.9);
+      const bookC = ["#2f5d8a", "#8c2f2f", "#d0a24a", "#3f6b3a", "#6a3d8a", "#c9c2b0"];
+      for (let row = 0; row < 3; row++) {
+        box(0.3, 0.03, 0.96, "#4a2f1c", -2.92, 0.32 + row * 0.42, 0.9);
+        let z = 0.45;
+        for (let i = 0; z < 1.32; i++) {
+          const w = 0.05 + hash(i, row, 3) * 0.04, h = 0.22 + hash(row, i, 7) * 0.1;
+          box(0.2, h, w, bookC[(i * 3 + row) % bookC.length], -2.88, 0.335 + row * 0.42 + h / 2, z, { cast: false });
+          z += w + 0.008;
+        }
+      }
+      // a wooden cross on the back wall, a round rug, a floor lamp
+      box(0.07, 0.55, 0.04, "#7a4b28", -0.55, 2.05, -2.48); box(0.34, 0.07, 0.04, "#7a4b28", -0.55, 2.17, -2.48);
+      const rug = new Vox();
+      for (let x = -14; x <= 14; x++) for (let z = -9; z <= 9; z++) {
+        const r = Math.hypot(x / 14, z / 9);
+        if (r <= 1) rug.set(x, 0, z, r > 0.86 ? "#7d2f3f" : r > 0.7 ? "#e2c27a" : tint("#a8455a", 0.05));
+      }
+      const rugM = rug.mesh(THREE, 0.06, { shadow: false }); rugM.scale.y = 0.15; rugM.position.set(0.9, 0, 0.55); scene.add(rugM);
+      box(0.05, 1.5, 0.05, "#2e2a26", 2.55, 0.75, -1.9); box(0.3, 0.05, 0.3, "#2e2a26", 2.55, 0.03, -1.9);
+      box(0.42, 0.28, 0.42, "#f2d7a1", 2.55, 1.58, -1.9, { emissive: new THREE.Color("#a8742c"), cast: false });
+      // a lived-in Catholic home (his notes, Dec 18 and 19): layers on every wall, like a YouTuber's set. A blessed palm
+      // behind the cross and a red lamp under it, his Mary on her own little shelf with candles, the Sacred Heart, a
+      // rosary on its peg, holy water by the door; books, family photos, a clock; a fern (each room its own plants and lamps)
+      furnish.curtains(THREE, scene, wx, ww, wy, wy + wh, -2.33, { color: "#7a2f3a" });
+      furnish.plant(THREE, scene, -1.7, -2.2, { kind: "fern", pot: "#8a6a4a" });
+      furnish.photo(THREE, scene, -2.35, 1.72, -2.487, { seed: 1 }); furnish.photo(THREE, scene, -1.88, 1.98, -2.487, { w: 0.22, h: 0.28, seed: 2 });
+      // a lesson that hangs its own icon over the table (mark `icon`) needs that wall: Mary stands on the left shelf instead
+      const iconHung = Object.values(opts.props || {}).some((p) => p?.mark === "icon" || p?.mark === "icon-high");
+      const [mx, my] = iconHung ? [-2.0, 1.25] : [0.2, 1.72];
+      furnish.shelf(THREE, scene, -2.2, 1.25, -2.495, 1.0, iconHung ? { things: false, books: false } : { seed: 1 });
+      furnish.palm(THREE, scene, -0.55, 2.05, -2.494);
+      furnish.lampada(THREE, scene, -0.55, 1.62, -2.36);
+      furnish.holyPicture(THREE, scene, -1.25, 1.62, -2.495, { kind: "heart", w: 0.26 });
+      if (!iconHung) furnish.shelf(THREE, scene, 0.2, 1.72, -2.495, 0.56, { things: false, books: false });
+      furnish.statue(THREE, scene, opts.statues?.mary, mx, my + 0.0175, -2.38);
+      for (const dx of [-0.19, 0.19]) furnish.votive(THREE, scene, mx + dx, my + 0.0175, -2.37, { color: "#2f5a9a" });
+      furnish.rosary(THREE, scene, 0.72, 1.62, -2.495);
+      furnish.holyWater(THREE, scene, -3.135, 1.3, -0.55, { face: Math.PI / 2 });
+      furnish.clock(THREE, scene, -0.98, 2.4, -2.495);
+      for (const [x, y] of [[-1.55, 2.3], [-2.55, 2.45]]) furnish.pendant(THREE, scene, x, y, -2.2, { ceil: 3.2 });
+      if (!opts.clearCorner) furnish.bookcase(THREE, scene, -3.135, -1.75, { w: 0.9, h: 1.8, seed: 7, face: Math.PI / 2, top: "snake" });   // Epiphany's door and Theophany's priest need that corner
+
+      // light: warm lamp, a little moonlight through the window, soft fill
+      scene.add(new THREE.HemisphereLight("#ffd9b8", "#2a1a2e", 0.42));
+      const lamp = new THREE.PointLight("#ffc07a", 1.0, 6, 1.6); lamp.position.set(2.45, 1.55, -1.7); scene.add(lamp);
+      const key = new THREE.DirectionalLight("#ffd2a0", 0.42);
+      key.position.set(2.5, 3.2, 2.0); key.target.position.set(-0.6, 0.6, -1.2);
+      key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+      Object.assign(key.shadow.camera, { left: -3.5, right: 3.5, top: 3.5, bottom: -3.5, near: 0.5, far: 10 });
+      key.shadow.bias = -0.002; key.shadow.normalBias = 0.02;
+      scene.add(key, key.target);
+      const moon = new THREE.DirectionalLight("#8fa2ff", 0.18); moon.position.set(1.5, 2.5, -4); scene.add(moon);
+
+      return {
+        marks: {
+          "lectern-side": { pos: [-2.1, 0, -0.9], face: 0.6 },
+          rug: { pos: [1.15, 0, 0.75], face: -0.3 },
+          "table-front": { pos: [1.1, 0, -0.6], face: -2.4 },
+          table: { pos: [0.2, 0.78, -1.45] },
+          window: { pos: [wx, wy + 0.82, -2.85] },
+          icon: { pos: [0.22, 1.66, -2.49] },
+          board: { pos: [2.62, 0, 0.35], face: -Math.PI / 2 },
+          "board-side": { pos: [2.15, 0, -0.5], face: -0.75 },
+          "class-a": { pos: [1.05, 0, 1.05], face: 1.9 },
+          "class-b": { pos: [1.05, 0, 0.2], face: 1.38 },
+          "window-floor": { pos: [1.5, 0, -2.05], face: -0.25 },   // on the floor under the window (shoes for Saint Nicholas)
+        },
+        shots: {
+          wide: { pos: [0.7, 1.85, 3.7], look: [-0.3, 0.95, -1.1] },
+          dad: { pos: [-0.95, 1.2, 1.55], look: [-1.8, 0.78, -0.8] },
+          lectern: { pos: [-0.7, 1.3, 1.0], look: [-1.65, 0.72, -0.8] },
+          window: { pos: [0.75, 1.35, 0.55], look: [1.5, 1.65, -2.6] },
+          wreath: { pos: [-0.6, 1.5, 0.15], look: [0.2, 0.84, -1.45] },
+          "wreath-close": { pos: [-0.2, 1.36, -0.3], look: [0.18, 0.93, -1.45] },
+          end: { pos: [0.2, 2.15, 4.2], look: [-0.1, 0.9, -1.2] },
+          icon: { pos: [0.1, 1.55, -0.85], look: [0.22, 1.5, -2.5] },
+          class: { pos: [-0.2, 1.75, 2.4], look: [2.3, 0.75, 0.2] },
+          "window-floor": { pos: [1.2, 0.5, -1.0], look: [1.5, 0.15, -2.05] },   // down low, at what stands under the window
+          board: { pos: [1.05, 1.45, 0.05], look: [2.62, 1.08, 0.4] },   // square on to the wall: never past the room's open front (his note, Dec 19)
+        },
+        parts: {
+          "window.dawn": {
+            fade: 2.5,
+            set(k) { world.setDay(opts.sky === "day" ? 1 : k * 0.85); moon.color.set("#8fa2ff").lerp(new THREE.Color("#ffb38a"), k); moon.intensity = 0.18 + k * 0.35; },
+          },
+        },
+        solids: [[0.2, -1.45, 1.3, 0.75, 0.78], [-1.35, -0.7, 0.44, 0.4, 0.75], [-2.96, 0.9, 0.32, 1.0, 1.5], [2.55, -1.9, 0.42, 0.42, 1.7], [-1.7, -2.2, 0.44, 0.44, 0.62], ...(opts.clearCorner ? [] : [[-2.97, -1.75, 0.34, 0.92, 1.8]])],
+        solidNames: ["the table", "the lectern", "the bookshelf", "the lamp", "the plant", "the corner bookcase"],
+        tick(t, idle) { lamp.intensity = 1.0 + Math.sin(idle * 2.3) * 0.02; },
+      };
+    },
+  };
+
+  // ───────── 6. props ─────────
+  const PROPS = {
+    // An Advent wreath: fir ring with berries, three purple candles and one rose one. candle1..4 can be lit, and
+    // placed (`start: empty` leaves the four brass holders bare until a build question puts each candle in).
+    "advent-wreath"(THREE, { glow, Vox, tint }) {
+      const V = 0.026, group = new THREE.Group();
+      const ring = new Vox();
+      const R = 8.2, r = 2.6;
+      for (let x = -12; x <= 12; x++) for (let z = -12; z <= 12; z++) for (let y = 0; y <= 5; y++) {
+        if (Math.hypot(Math.hypot(x, z) - R, (y - 1.6) * 1.15) <= r) {
+          const h = hash(x, y, z);
+          ring.set(x, y, z, h < 0.06 ? "#d63a3a" : h < 0.4 ? "#1f6b34" : h < 0.7 ? "#2b8741" : "#175a2a");
+        }
+      }
+      // a purple bow at the front
+      ring.box(-2, 3, 10, 2, 4, 11, "#6a35a0"); ring.set(-3, 4, 11, "#7d45b8"); ring.set(3, 4, 11, "#7d45b8"); ring.box(-1, 1, 11, -1, 2, 11, "#6a35a0"); ring.box(1, 1, 11, 1, 2, 11, "#6a35a0");
+      const angles = [-Math.PI * 0.25, -Math.PI * 0.75, Math.PI * 0.75, Math.PI * 0.25]; // candle1 front left, then round
+      for (const a of angles) {                                          // a brass holder under each candle
+        const cx = Math.round(Math.sin(a) * R), cz = Math.round(Math.cos(a) * R);
+        ring.box(cx - 2, 3, cz - 2, cx + 1, 3, cz + 1, (x, y, z) => (hash(x, y, z) < 0.5 ? "#c9a24a" : "#b08a3a"));
+        for (let x = cx - 2; x <= cx + 1; x++) for (let z = cz - 2; z <= cz + 1; z++) for (let y = 4; y <= 6; y++) ring.m.delete(`${x},${y},${z}`);
+      }
+      const ringM = ring.mesh(THREE, V); ringM.position.set(-0.5 * V, 0, -0.5 * V); group.add(ringM);
+      const parts = {}, hits = {}, places = {}, spots = {};
+      const colors = ["#6a2fa3", "#6a2fa3", "#e58fb5", "#6a2fa3"];
+      angles.forEach((a, i) => {
+        const cg = new THREE.Group();
+        const c = new Vox();
+        c.box(-1, 0, -1, 0, 8, 0, tint(colors[i], 0.05));
+        c.set(-1, 9, -1, "#3a2a20");
+        const cm = c.mesh(THREE, V); cg.add(cm);
+        const baseY = 4 * V;
+        cg.position.set(Math.sin(a) * R * V, baseY, Math.cos(a) * R * V);
+        group.add(cg);
+        places[`candle${i + 1}`] = {
+          set(k) {                                                         // drops in from above with a little bounce
+            cg.visible = k > 0.001;
+            const e = smooth(k);
+            cg.position.y = baseY + (1 - e) * 0.3 + Math.sin(clamp((k - 0.6) / 0.4) * Math.PI) * 0.025;
+          },
+        };
+        // the flame: two voxels and a glow, and its light
+        const flame = new THREE.Group();
+        const outer = new THREE.Mesh(new THREE.BoxGeometry(V * 1.6, V * 3, V * 1.6), new THREE.MeshBasicMaterial({ color: "#ff9a2a" }));
+        const inner = new THREE.Mesh(new THREE.BoxGeometry(V * 0.9, V * 1.8, V * 0.9), new THREE.MeshBasicMaterial({ color: "#fff4c2" }));
+        outer.position.y = V * 11.6; inner.position.y = V * 11.2;
+        const halo = glow("#ffb347", 0.5); halo.position.y = V * 11.8;
+        flame.add(outer, inner, halo); flame.position.set(-0.5 * V, 0, -0.5 * V);
+        cg.add(flame);
+        const light = new THREE.PointLight("#ffa04a", 0, 2.2, 2); light.position.set(0, V * 12, 0); cg.add(light);
+        // a hit box bigger than the candle, for small fingers
+        const spot = new THREE.Object3D(); spot.position.set(cg.position.x, baseY + 0.14, cg.position.z); group.add(spot);
+        spots[`candle${i + 1}`] = spot;                                    // where the candle stands, placed or not
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.42, 0.16), new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.y = 0.14; cg.add(hit);
+        hits[`candle${i + 1}`] = hit;
+        parts[`candle${i + 1}`] = {
+          fade: 0.45,
+          set(k, idle) {
+            flame.visible = k > 0.001;
+            const f = 1 + Math.sin(idle * 13 + i) * 0.08 + Math.sin(idle * 7.3 + i * 2) * 0.06;
+            flame.scale.set(k, k * f, k);
+            halo.material.uniforms.amt.value = k * (0.85 + Math.sin(idle * 9 + i) * 0.1);
+            light.intensity = k * 1.3 * f;
+          },
+        };
+      });
+      return { group, parts, hits, places, spots };
+    },
+
+    // The star of Bethlehem, seen through the window.
+    "night-star"(THREE, { glow, Vox }) {
+      const group = new THREE.Group();
+      const s = new Vox();
+      for (let x = -7; x <= 7; x++) for (let y = -7; y <= 7; y++) {
+        const a = Math.atan2(y, x), r = Math.hypot(x, y);
+        const spike = 3.2 + 3.6 * Math.pow(Math.abs(Math.cos(a * 2.5)), 6);
+        if (r <= spike) s.set(x, y, 0, r < 2 ? "#fffbe6" : "#ffd35c");
+      }
+      const m = s.mesh(THREE, 0.022, { mat: { emissive: new THREE.Color("#ffcf4a") }, shadow: false });
+      group.add(m);
+      const g = glow("#ffd77a", 1.0); g.position.z = 0.02; group.add(g);
+      return { group, tick(t, idle) { m.rotation.z = Math.sin(idle * 0.6) * 0.06; g.material.uniforms.amt.value = 0.8 + Math.sin(idle * 2.1) * 0.15; } };
+    },
+
+    // A chalkboard on an easel, for "now you teach": `title` is chalked at the top; a teach question writes its answer.
+    chalkboard(THREE, { makeCanvas, spec }) {
+      const group = new THREE.Group(), bw = 1.1, bh = 0.72, by = 0.78;
+      const wood = new THREE.MeshLambertMaterial({ color: "#7a4b28" });
+      const add = (w, h, d, mat, x, y, z, rx = 0) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.rotation.x = rx;
+        m.castShadow = true; m.receiveShadow = true; group.add(m); return m;
+      };
+      add(0.05, 1.72, 0.05, wood, -0.46, 0.86, 0.02); add(0.05, 1.72, 0.05, wood, 0.46, 0.86, 0.02);
+      add(0.05, 1.7, 0.05, wood, 0, 0.84, -0.12, 0.14);   // the back leg: its foot on the floor, short of the wall behind (his note, Dec 19)
+      add(bw + 0.14, 0.04, 0.1, wood, 0, by - 0.05, 0.08);
+      add(bw + 0.08, bh + 0.08, 0.035, wood, 0, by + bh / 2, 0.05);
+      const chalk = new THREE.MeshLambertMaterial({ color: "#f4efe2" });
+      add(0.08, 0.018, 0.018, chalk, 0.3, by - 0.02, 0.1); add(0.06, 0.018, 0.018, chalk, 0.4, by - 0.02, 0.09);
+      const W = 1024, H = Math.round(W * bh / bw), cv = makeCanvas(W, H), c = cv.getContext("2d");
+      const tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+      const mat = new THREE.MeshLambertMaterial({ map: tex, emissive: new THREE.Color("#4a4a4a"), emissiveMap: tex });
+      const surf = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), mat);
+      surf.position.set(0, by + bh / 2, 0.07); surf.receiveShadow = true; group.add(surf);
+      const FONT = "'Baloo 2', 'Trebuchet MS', sans-serif";
+      let drawn = null;
+      function write(text, k) {
+        const n = Math.round(text.length * clamp(k)), key = text.slice(0, n);
+        if (key === drawn) return;
+        drawn = key;
+        c.fillStyle = "#24392d"; c.fillRect(0, 0, W, H);
+        for (let i = 0; i < 16; i++) {                                    // old chalk smudges
+          c.fillStyle = `rgba(255,255,255,${0.025 + hash(i, 2, 3) * 0.03})`;
+          c.beginPath(); c.ellipse(hash(i, 1, 1) * W, hash(i, 4, 2) * H, 60 + hash(i, 3, 3) * 150, 18 + hash(i, 5, 5) * 40, hash(i, 6, 6) * 3, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "rgba(255,250,235,0.93)"; c.textAlign = "center"; c.textBaseline = "alphabetic";
+        c.font = `800 104px ${FONT}`; c.fillText(spec.title || "", W / 2, 128);
+        c.fillRect(W / 2 - 150, 146, 300, 6);
+        c.textAlign = "left"; c.font = `800 70px ${FONT}`;
+        const lines = [], sp = c.measureText(" ").width; let line = "";
+        for (const word of text.split(" ")) { const tryL = line ? line + " " + word : word; if (line && c.measureText(tryL).width > W - 120) { lines.push(line); line = word; } else line = tryL; }
+        if (line) lines.push(line);
+        let left = n, y = 260, x = 60;
+        for (const l of lines) {
+          if (left <= 0) break;
+          const part = l.slice(0, left); left -= l.length + 1;
+          c.fillText(part, 60, y); x = 60 + c.measureText(part).width; y += 88;
+        }
+        if (n > 0 && n < text.length) { c.fillStyle = "#ffffff"; c.fillRect(x + 6, y - 88 - 34, 12, 34); }   // the chalk tip
+        tex.needsUpdate = true;
+      }
+      write("", 0);
+      return { group, write, hits: { surface: surf } };
+    },
+
+    // A framed picture on the wall: one of the lesson's real images (an icon, a painting, a photo).
+    "picture-frame"(THREE, { makeCanvas, spec }) {
+      const group = new THREE.Group(), w = spec.w ?? 0.44, h = spec.h ?? 0.56, b = 0.045;
+      const gold = new THREE.MeshLambertMaterial({ color: "#c79a3e", emissive: new THREE.Color("#3a2810") });
+      const add = (x, y, sx, sy) => { const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, 0.04), gold); m.position.set(x, y, 0.02); m.castShadow = true; group.add(m); };
+      add(0, h / 2 + b / 2, w + 2 * b, b); add(0, -h / 2 - b / 2, w + 2 * b, b); add(-w / 2 - b / 2, 0, b, h); add(w / 2 + b / 2, 0, b, h);
+      const cv = makeCanvas(400, Math.round(400 * h / w)), tex = new THREE.CanvasTexture(cv);
+      tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+      const surf = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex, emissive: new THREE.Color("#555555"), emissiveMap: tex }));
+      surf.position.z = 0.015; group.add(surf);
+      let last = undefined;
+      function picture(img, name) {
+        if (img === last) return;
+        last = img; drawPicture(cv.getContext("2d"), cv.width, cv.height, img, name); tex.needsUpdate = true;
+      }
+      return { group, picture, hits: { picture: surf } };
+    },
+  };
+
+  /** A real picture, cropped to fill w × h; until there is one, a plain card that says which picture goes here. */
+  function drawPicture(c, w, h, img, name) {
+    c.save();
+    if (img && (img.naturalWidth || img.width)) {
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, s = Math.max(w / iw, h / ih);
+      c.drawImage(img, (w - iw * s) / 2, (h - ih * s) / 2, iw * s, ih * s);
+    } else {
+      const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#2b2350"); g.addColorStop(1, "#5a3f78");
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+      c.strokeStyle = "rgba(255,240,210,0.55)"; c.lineWidth = Math.max(3, w / 90); c.setLineDash([w / 30, w / 45]);
+      c.strokeRect(w * 0.06, h * 0.06, w * 0.88, h * 0.88); c.setLineDash([]);
+      const cx = w / 2, cy = h * 0.4, r = Math.min(w, h) * 0.16;            // a little star over a stable roof
+      c.fillStyle = "#ffd35c"; c.beginPath();
+      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.42 : r; c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+      c.fill();
+      c.fillStyle = "rgba(255,240,210,0.85)"; c.beginPath(); c.moveTo(w * 0.28, h * 0.68); c.lineTo(cx, h * 0.56); c.lineTo(w * 0.72, h * 0.68); c.closePath(); c.fill();
+      c.fillRect(w * 0.33, h * 0.68, w * 0.34, h * 0.1);
+      c.fillStyle = "#fff4e0"; c.textAlign = "center"; c.font = `800 ${Math.round(w / 9)}px Nunito, sans-serif`;
+      c.fillText("Your picture", cx, h * 0.88);
+    }
+    c.restore();
+  }
+
+  // ───────── water that looks like water (`water: real` beside a room's `set:`) ─────────
+  // His note on the grown-up Baptism (Dec 23, 2026): "can we get more realistic water". The kids' sets draw a font's
+  // water as a flat light-blue disc and a pour as blue cubes, which suits them. A room with `water: real` gets, from
+  // the same sets: a dark, clear surface that takes the room's light and shadows, slow swells that catch the light as
+  // moving glints, and rings spreading from wherever water falls in or a child is dipped; a pour is a thin clear thread
+  // that breaks over the head, runs off it and falls back as drops. Everything is worked out from the clock alone
+  // (nothing is remembered from frame to frame), so a video frame comes out the same whenever it is drawn.
+  const water = { surface: waterSurface, stream: waterStream };
+    /** Make a set's flat pool (an upright cylinder or disc mesh, `r` its radius) a real-looking surface. `top`: how far
+     *  the surface is over the mesh's middle. Returns { falls, tick(idle) }: set `falls` to [{ x, z, power, reach }],
+     *  the places water is falling in (or something is dipped) right now, before each tick. */
+  function waterSurface(THREE, pool, { r, top = 0.008, bright = 1 } = {}) {
+      pool.material = new THREE.MeshStandardMaterial({ color: "#0a3847", roughness: 0.2, metalness: 0.1, emissive: new THREE.Color("#03161b"), transparent: true, opacity: 0.92, depthWrite: false });
+      pool.receiveShadow = true;
+      const U = { time: { value: 0 }, mid: { value: new THREE.Vector2() }, r: { value: r }, bright: { value: bright }, rings: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) } };
+      const sheen = new THREE.Mesh(new THREE.CircleGeometry(r * 0.97, 40), new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: "varying vec3 w; void main() { vec4 p = modelMatrix * vec4(position, 1.0); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }",
+        fragmentShader: `
+          uniform float time, r, bright; uniform vec2 mid; uniform vec4 rings[6]; varying vec3 w;
+          float swell(vec2 p) {
+            float v = sin(dot(p, vec2(9.0, 5.0)) + time * 0.9) * 0.5 + sin(dot(p, vec2(-6.0, 12.0)) - time * 1.2) * 0.45
+              + sin(dot(p, vec2(17.0, -14.0)) + time * 1.7) * 0.2 + sin(dot(p, vec2(-30.0, -9.0)) - time * 2.4) * 0.07;
+            for (int i = 0; i < 6; i++) { float d = length(p - rings[i].xy) - rings[i].z; v += sin(d * 120.0) * exp(-d * d * 1100.0) * rings[i].w; }
+            return v;
+          }
+          void main() {
+            vec2 p = w.xz; float e = 0.003;
+            vec3 n = normalize(vec3((swell(p - vec2(e, 0.0)) - swell(p + vec2(e, 0.0))) * 2.6, 1.0, (swell(p - vec2(0.0, e)) - swell(p + vec2(0.0, e))) * 2.6));
+            vec3 V = normalize(cameraPosition - w);
+            // two lights it mirrors, both high up (the windows behind, the lamp's side): from where a camera stands
+            // only the slope of a swell or a ring turns one to the eye, so the glints are few and they move
+            float s1 = pow(max(dot(n, normalize(normalize(vec3(-0.15, 0.85, -0.5)) + V)), 0.0), 260.0);
+            float s2 = pow(max(dot(n, normalize(normalize(vec3(-0.5, 0.8, 0.35)) + V)), 0.0), 320.0);
+            float graze = pow(1.0 - max(dot(n, V), 0.0), 4.0), far = length(p - mid) / r;
+            float edge = 1.0 - smoothstep(0.86, 1.0, far);
+            vec3 col = vec3(1.0, 0.93, 0.8) * s1 * 0.7 + vec3(1.0, 0.86, 0.66) * s2 * 0.6 + vec3(0.5, 0.64, 0.7) * graze * 0.5
+              + vec3(0.07, 0.12, 0.12) * smoothstep(0.45, 0.95, far);               // shallower at the rim: the stone shows through
+            gl_FragColor = vec4(col * bright * edge, 1.0);
+          }` }));
+      sheen.rotation.x = -Math.PI / 2; sheen.position.y = top; sheen.renderOrder = (pool.renderOrder || 0) + 1; pool.add(sheen);
+      const P = new THREE.Vector3();
+      const me = { falls: [], tick(idle) {
+        U.time.value = idle; pool.getWorldPosition(P); U.mid.value.set(P.x, P.z);
+        let n = 0;
+        for (const f of me.falls || []) for (let j = 0; j < 3 && n < 6; j++, n++) {
+          const k = (idle * (f.rate || 0.8) + j / 3) % 1;
+          U.rings.value[n].set(f.x, f.z, 0.015 + k * (f.reach || 0.3), (f.power ?? 0.5) * (1 - k) * Math.min(1, k * 8));
+        }
+        for (; n < 6; n++) U.rings.value[n].set(0, 0, 0, 0);
+      } };
+      return me;
+  }
+    /** A pour of clear water. `draw(u, idle, o)`: u is how far through one pouring (0 to 1; below 0: none), o = { from,
+     *  to, run, off, floor }: from the hand down to the crown of the head, off the head the way `run` points (an angle,
+     *  as a `face`), `off` meters along, then falling to `floor` (the pool's height). Returns the place it falls in. */
+  function waterStream(THREE, scene, n = 220) {
+      const mat = new THREE.MeshStandardMaterial({ color: "#d5ecf8", roughness: 0.06, metalness: 0, emissive: new THREE.Color("#3f7da3"), emissiveIntensity: 0.4, transparent: true, opacity: 0.52, depthWrite: false });
+      const geo = new THREE.SphereGeometry(1, 7, 5), UP = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3();
+      const drops = Array.from({ length: n }, () => { const m = new THREE.Mesh(geo, mat); m.visible = false; m.renderOrder = 4; scene.add(m); return m; });
+      const R = 6, T = Math.round(n * 0.27), per = Math.floor((n * 0.58) / R), S = per * R;   // the thread; six rivulets off the head; the rest splash
+      const put = (m, a, b, r, long) => {                                           // a drop at b, drawn out along the way it moves (from a)
+        m.visible = true; m.position.set(b[0], b[1], b[2]); m.scale.set(r, r * long, r);
+        d.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); if (d.lengthSq() > 1e-12) m.quaternion.setFromUnitVectors(UP, d.normalize());
+      };
+      return { draw(u, idle, { from, to, run = 0, off = 0.13, floor = 0 }) {
+        const [HX, HY, HZ] = from, [CX, CY, CZ] = to, thread = u >= 0 && u < 0.72, runs = u >= 0.06 && u < 0.92;
+        drops.forEach((m, i) => {
+          if (i < T) {                                                               // falling from the hand: faster and thinner as it goes
+            if (!thread) { m.visible = false; return; }
+            const at = (k) => [HX + (CX - HX) * k + Math.sin(idle * 9 + k * 14) * 0.002, HY + (CY - HY) * k * k, HZ + (CZ - HZ) * k + Math.cos(idle * 7 + k * 11) * 0.002];
+            const k = (idle * 1.9 + i / T) % 1;
+            put(m, at(Math.max(0, k - 0.02)), at(k), 0.008 - k * 0.002, 2.2 + k * 1.6);
+          } else if (i < T + S) {                                                    // six rivulets over the head, off its edge, down into the font as drops
+            if (!runs) { m.visible = false; return; }
+            const j = (i - T) % R, o = Math.floor((i - T) / R);
+            const a = run + (j - (R - 1) / 2) * 0.3 + (hash(j, 3, 1) - 0.5) * 0.12, reach = off * (0.75 + hash(j, 7, 2) * 0.5), sx = Math.sin(a), sz = Math.cos(a);
+            const at = (k) => {
+              if (k < 0.75) { const q = k / 0.75; return [CX + sx * reach * q, CY + 0.012 - q * q * 0.05, CZ + sz * reach * q]; }
+              const q = (k - 0.75) / 0.25, y0 = CY - 0.038;
+              return [CX + sx * (reach + 0.02 * q), y0 - (y0 - floor) * q * q, CZ + sz * (reach + 0.02 * q)];
+            };
+            const k = (idle * 0.55 + o / per + hash(j, 1, 5)) % 1;
+            put(m, at(Math.max(0, k - 0.02)), at(k), k < 0.75 ? 0.004 : 0.0046, k < 0.75 ? 3 : 1.8 + (k - 0.75) * 6);
+          } else {                                                                   // small drops jumping where it lands on the head
+            if (!thread) { m.visible = false; return; }
+            const h = hash(i, 5, 1), g = hash(i, 9, 2), k = (idle * 2.4 + h * 5) % 1, b = g * 6.283, out = 0.015 + k * (0.02 + h * 0.035);
+            m.position.set(CX + Math.cos(b) * out, CY + 0.01 + Math.sin(k * Math.PI) * (0.015 + g * 0.03), CZ + Math.sin(b) * out);
+            m.visible = true; m.scale.setScalar(0.003 + h * 0.002); m.quaternion.identity();
+          }
+        });
+        return runs && floor > 0 ? [{ x: CX + Math.sin(run) * off, z: CZ + Math.cos(run) * off, power: 0.55, reach: 0.26 }] : [];
+      } };
+  }
+
+  root.LessonCore = { compile, buildStage, room, resolveAt, SETS, PROPS, Vox, blocks, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, sheetFrames, splitHead, voxFigure, eyeShines, haloLight, hasHalo, HALO, water };
+})(typeof window !== "undefined" ? window : globalThis);

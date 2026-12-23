@@ -1,0 +1,114 @@
+{
+ "slug": "what-is-the-byzantine-catholic-eucharist-fast",
+ "title": "What is the Byzantine Catholic Eucharist Fast?",
+ "topic": "byzantine-catholic-fasting",
+ "date": "2025-03-31",
+ "image": "/content/images/2026/11/674099bcdcc1340001cb47ea-1.png",
+ "about": "",
+ "blocks": [
+  {
+   "t": "toggle",
+   "title": "Chapter: The Eucharistic Fast",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "Fasting and Vigils in the Life of the Church"
+    },
+    {
+     "t": "p",
+     "html": "The liturgical books of the Byzantine Rite say very little about fasting; in fact, they are more likely to say when food <i><em>is</em></i> to be eaten rather than when it is not. But the <b><strong>self-discipline</strong></b> that comes from <b><strong>fasting</strong></b>, and the <b><strong>watchfulness</strong></b> that comes from <b><strong>keeping vigil</strong></b>, are important Christian virtues, and so both fasting and vigils are an important aspect of Byzantine liturgy."
+    },
+    {
+     "t": "p",
+     "html": "The Eucharistic Fast"
+    },
+    {
+     "t": "p",
+     "html": "In the early Church, the <a href=\"https://mci.archpitt.org/liturgy/Eucharist.html\">Eucharist</a> was sometimes celebrated in the context of a meal, and there was little sense that Holy Communion should be separated entirely from ordinary food. But over time, a sense of the enormity of receiving the Body and Blood of Christ (and the fear that some might receive it unworthily to their own harm) led to a sense that one should pray, purify oneself, and fast before Holy Communion. To this day, in some Orthodox churches, confession, absolution, and one or more days of fasting are required for each reception of the Body and Blood of Christ."
+    },
+    {
+     "t": "p",
+     "html": "The Byzantine Catholic liturgikon for the Divine Liturgy opens with the following:"
+    },
+    {
+     "t": "p",
+     "html": "The priest who intends to celebrate the divine mystery should be reconciled, first of all, with everyone and have no animosity toward anyone. To the best of his ability, he must keep his mind free from evil thoughts. He must abstain from food and drink in accordance with ecclesiastical legislation until his liturgical function..."
+    },
+    {
+     "t": "p",
+     "html": "Here the spiritual requirements are followed by bodily ones: the priest is expected to fast from food and water, generally from the night before. The particular law for our church states that those receiving Holy Communion must fast from food and drink for at least one hour (water and medication are permitted), but the faithful are encouraged to fast more strictly, in accordance with tradition."
+    },
+    {
+     "t": "p",
+     "html": "Why fast before Holy Communion? In order to show that we recognize the great value of the Gifts we will receive. This is not a punishment or a penance (both of which are excluded on Sundays), but a positive recognition of the great mystery and importance of the Eucharist."
+    },
+    {
+     "t": "p",
+     "html": "source: <a href=\"https://mci.archpitt.org/liturgy/Fasting.html\">https://mci.archpitt.org/liturgy/Fasting.html</a>"
+    }
+   ]
+  },
+  {
+   "t": "hr"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Recommended Reading",
+   "id": "recommended-reading"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "The Holy Eucharist—the Mystery of the Body and Blood of Jesus Christ. Byzantine Leaflet Series, No. 53. (Pittsburgh: Byzantine Seminary Press, 1992).",
+    "Light for Life: Part Two, The Mystery Celebrated. (Pittsburgh: God With Us Publications, 1996).<br>Chapter Five covers the Holy Mysteries.",
+    "Nicholas Cabasilas. The Life in Christ (Crestwood, NJ: St. Vladimir's Seminary Press, 1974.)<br>Classic Orthodox explanation of the place of the Mysteries in the life of the Christian believer.",
+    "Catechism of the Catholic Church, 1322-1419"
+   ]
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "How long must the faithful fast from food and drink before Holy Communion in the Byzantine Catholic Church?",
+    "options": [
+     "At least one hour",
+     "At least three hours",
+     "From midnight"
+    ],
+    "answer": 0,
+    "why": "The particular law requires at least one hour; water and medication are permitted, and a stricter fast is encouraged."
+   },
+   {
+    "type": "truefalse",
+    "question": "Water and medication are permitted during the one-hour Eucharistic fast.",
+    "answer": true,
+    "why": "True. The lesson: \"(water and medication are permitted).\""
+   },
+   {
+    "type": "choice",
+    "question": "How is the priest who will celebrate the Divine Liturgy expected to fast?",
+    "options": [
+     "From food and water, generally from the night before",
+     "For one hour, like the faithful",
+     "He does not fast"
+    ],
+    "answer": 0,
+    "why": "The lesson: \"the priest is expected to fast from food and water, generally from the night before.\""
+   },
+   {
+    "type": "choice",
+    "question": "Why do we fast before Holy Communion?",
+    "options": [
+     "To show we recognize the great value of the Gifts we will receive",
+     "As a punishment for our sins",
+     "Because the liturgical books forbid eating on Sundays"
+    ],
+    "answer": 0,
+    "why": "It is \"not a punishment or a penance\" but \"a positive recognition of the great mystery and importance of the Eucharist.\""
+   }
+  ]
+ }
+}

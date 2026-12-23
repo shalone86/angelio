@@ -6,6 +6,8 @@
   (recording Letter Lane's sounds was hard enough, done only because AI wasn't up to par): the choice is this site with AI, or no
   site. His part is reviewing: he and his kids use the apps every day and find the glitches. So: reach for AI first (voices,
   singing, art, music), hand-make only what AI does badly, and say plainly when it does badly.
+  The same day, his words: **"AI can make anything as long as it looks good"** (poses and whole characters too). So look before
+  you show him: render it, check it from every side, fix what looks off.
   **No notes about AI on the site** ("people don't care"): no "made without AI", "no AI voices", "drawn by hand" promises. Remove any you find.
 - **Questions for him come as a box he can click or type in (owner's wish, Dec 19, 2026):** "I always forget and have to scroll
   back to see what I'm answering." Use the question tool (choices, with room to type), not a question buried in a long message.
@@ -47,6 +49,16 @@
   Its 3D lessons (three.js, click-along; Advent to Theophany in `workshop/courses/celebrate-3d/`): `workshop/three/README.md`.
   Watch & Sing plays them as click-alongs (`lesson3d`), with a copy of the engine: after changing `workshop/three/`, run
   `node tools/lesson3d-sync.mjs` and bump the Watch sw.js VERSION.
+- **Grown-up lessons** (Dec 21, 2026, for catholiccourses.org; never in Watch & Sing): `workshop/courses/grown-ups-3d/` (first: Confession).
+  The kids videos go to that site as they are; the adult topics get the grown-up look: the tall people (`tall-host`, `tall-priest`,
+  `tall-woman`; `tools/tall-cast.mjs`), `caravaggio:` light, `stage.smooth: true`, `cards: missal`, `quotes: motion` (each quotation takes the whole picture), real paintings (`gallery` kit).
+  What it does and doesn't, his choices, the next step: `docs/wip/adult-look/README.md`.
+- **The grown-up site** (Dec 22, 2026, `courses/`, the new catholiccourses.org; his Ghost site is live until he says switch): plain pages from a
+  Worker (`courses-site`, never "catholic-courses": that is his other site), light = missal, dark = candlelight, no sign-in, no newsletter, nothing from
+  other sites. `node courses/lessons.mjs` turns each approved grown-up lesson into a page. The old site's lessons are in
+  `courses/public/data/old/`, its files in the R2 bucket `courses-media` (`/content/…`). Its own Studio is at `/studio/` (same key as
+  Angelio's): once he saves a document there, that copy (R2 `studio/…`) is the master and the repo's is only the fallback (`docs/wip/courses-studio.md`);
+  a nightly GitHub job copies his saves into `backup/courses-studio/` ("Studio backup: courses site …" commits on main). Deploy by hand only. Notes: `courses/README.md`, `docs/wip/courses-revamp.md`.
 - **Read Together** (Dec 2026, angelio.org/read-together/, parents section): fluency practice, parent + child. Words and levels: `hub/public/js/fluency-words.js`
   (hearts, rules, overrides; chunk sounds come from `apps/letters/public/js/phonics.js`), rules: `fluency-content.js` (every passage word must be decodable at its
   level or a heart word; `npm test` checks), state `readtogether:v1`. Master content: Studio → Read Together (`content/reading/fluency.json`); `hub/public/data/fluency.json` is the fallback.

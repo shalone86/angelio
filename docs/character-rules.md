@@ -240,6 +240,22 @@ already want (never used until he uploads one there):
 - Monastery Porter's monk and nun (marker-color versions: `monk-marker-idle`, `nun-marker-idle`, so the game recolors
   the habits) and bishop; Watch & Sing's Pope.
 
+## The tall people (grown-up lessons only)
+
+For catholiccourses.org (his picks, Dec 21, 2026: "double detail", and "AI can make anything as long as it looks
+good"). `tall-host`, `tall-priest`, `tall-woman`, `tall-groom` (the host in a dinner jacket: "he should be wearing
+a tux", Dec 22), `tall-priest-mass` (alb and chasuble) and `tall-priest-east` (Byzantine: sticharion, epitrachelion,
+gold phelonion; "the eastern priest should be wearing the ruthenian/byzantine style vestments. The western priest
+should be wearing vestments as well", Dec 22; after his own small `priest-mass-orans` and `east-priest-phelonion`): 43 blocks high, **his head with every block doubled** (his eye
+shine kept), a finer code-made body, every pose code-made. Each is two files, `-idle` and `-poses` (16 frames, his
+frame order plus a four-frame walk, pray standing, bless), made by `node tools/tall-cast.mjs` and on his checklist
+(group "Grown-up lessons: the tall people"; his upload with that slug wins). **Every lesson's people have their own
+skin and hair** (his note, Dec 22, 2026: "various skin tones of all nationalities and hair colors. They're all white
+people right now"): `look: { skin, hair, eyes }` on the cast line paints them (darker eyes, `#120b07`, on dark skin). In a lesson: `size: 0.9302`,
+`look: { eyes, hair }` with the file's real colors, another dress or stole with `recolor:`. They never stand in a
+kids lesson beside his 8-high people. Not in the Voxel Diorama and no stickers: his choice, Dec 21 ("grown-up site
+only").
+
 ## Clergy clothes
 
 ![Priest, bishop, cardinal, Pope, Eastern bishop](img/character-clergy.png)

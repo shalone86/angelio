@@ -1,0 +1,27 @@
+{
+ "slug": "sources-2",
+ "title": "Sources",
+ "topic": "an-explanation-of-the-our-father-prayer",
+ "date": "2023-03-17",
+ "image": "/content/images/2026/11/6414e1218fb592003d589aac-1.png",
+ "about": "",
+ "blocks": [
+  {
+   "t": "p",
+   "html": "<strong>APA citation.</strong> Thurston, H. (1910). The Lord's Prayer. In The Catholic Encyclopedia. New York: Robert Appleton Company. Retrieved March 17, 2023 from New Advent: http://www.newadvent.org/cathen/09356a.htm"
+  },
+  {
+   "t": "p",
+   "html": "<strong>MLA citation.</strong> Thurston, Herbert. &quot;The Lord's Prayer.&quot; The Catholic Encyclopedia. Vol. 9. New York: Robert Appleton Company, 1910. 17 Mar. 2023 &lt;http://www.newadvent.org/cathen/09356a.htm&gt;."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Transcription.</strong> This article was transcribed for New Advent by Tomas Hancil."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Ecclesiastical approbation.</strong> <em>Nihil Obstat.</em> October 1, 1910. Remy Lafort, Censor. <em>Imprimatur.</em> +John M. Farley, Archbishop of New York."
+  }
+ ],
+ "quiz": null
+}

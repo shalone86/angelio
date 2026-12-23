@@ -1,0 +1,53 @@
+# Every night: what he has saved in the courses site's Studio (catholiccourses.org/studio/, kept in Cloudflare storage)
+# is copied into backup/courses-studio/, so there is a copy outside Cloudflare. Only the words (the front page, the
+# lists, each lesson and page he has saved): not the older versions, not uploaded pictures or video.
+# Needs the same two repository secrets as the deploy: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+# Its commits start "Studio backup:", so they don't deploy anything. Run it by hand: Actions > Courses Studio backup > Run workflow.
+name: Courses Studio backup
+
+on:
+  schedule:
+    - cron: "23 10 * * *" # 4:23 am Central (winter), after the Angelio Studio's own backup
+  workflow_dispatch:
+
+concurrency:
+  group: courses-studio-backup
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Copy the Studio's documents
+        id: copy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # (no pipe: if the script fails, the step fails and nothing is committed)
+        run: |
+          node courses/studio-backup.mjs > "$RUNNER_TEMP/says.txt"
+          cat "$RUNNER_TEMP/says.txt"
+          echo "message=$(tail -n 1 "$RUNNER_TEMP/says.txt")" >> "$GITHUB_OUTPUT"
+
+      - name: Commit what changed
+        env:
+          MESSAGE: ${{ steps.copy.outputs.message }}
+        run: |
+          git add backup/courses-studio
+          if git diff --cached --quiet; then echo "Nothing new to commit."; exit 0; fi
+          case "$MESSAGE" in "Studio backup:"*) ;; *) MESSAGE="Studio backup: courses site" ;; esac
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$MESSAGE"
+          git push || (git pull --rebase && git push)

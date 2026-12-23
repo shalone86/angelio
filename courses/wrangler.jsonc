@@ -1,0 +1,17 @@
+{
+  // The new catholiccourses.org (docs/wip/courses-revamp.md). No address is set here, so a deploy only reaches its
+  // test address (courses-site.<account>.workers.dev): the real site stays on Ghost until he says to switch.
+  // The name is NOT "catholic-courses": that Worker is his other site (The Catholic Sketchbook).
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "courses-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  // the old site's pictures, sound and video (/content/…), copied here Dec 22, 2026 (old-site/move-files.mjs):
+  // the site needs nothing from the old server any more.
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "courses-media" }],
+  // the Studio's key is checked by the owner's Angelio Worker, so he has one key; an ADMIN_KEY secret here, if ever set, is used instead
+  "services": [{ "binding": "ANGELIO", "service": "angelio" }],
+  // html_handling none: a file is served at its own address (Cloudflare would otherwise send /lesson3d.html on to
+  // /lesson3d, past the player's content policy); the pages themselves come from the Worker, not from files.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" }
+}

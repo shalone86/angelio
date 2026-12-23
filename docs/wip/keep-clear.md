@@ -57,3 +57,9 @@ Mass Usher: the servers used the royal doors. Now one comes out of each deacon's
 (The iconostasis sits 3 further back so they clear the front row.)
 
 ![Mass Usher](../img/usher-deacon-doors.png)
+
+## Not caught yet: a mark right beside a solid (Dec 23)
+
+A walk may go into the solid its mark stands in (or it could never arrive). A mark within a walker's width of a solid
+counts as "in" it, so the walk goes straight through (the grown-up Baptism: the woman through the font). For now the
+lesson gives a mark to walk to first. A real fix: go round by the solid's own edge and come to the mark from its near side.

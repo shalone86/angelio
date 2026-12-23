@@ -1,0 +1,169 @@
+{
+  "lessons": [
+    {
+      "slug": "confession",
+      "title": "Confession",
+      "course": "The Seven Sacraments",
+      "courseSlug": "the-seven-sacraments",
+      "about": "Why Christ gave the Church this sacrament, why we confess to a priest, what the penitent does, the seal, and what it gives. For teens and adults.",
+      "seconds": 408,
+      "quotes": [
+        {
+          "text": "Christ instituted the sacrament of Penance for all sinful members of his Church",
+          "cite": "Catechism 1446",
+          "source": "Catechism of the Catholic Church 1440–1449",
+          "url": "https://www.vatican.va/archive/ENG0015/__P4C.HTM"
+        },
+        {
+          "text": "Only God forgives sins. ... by virtue of his divine authority he gives this power to men to exercise in his name.",
+          "cite": "Catechism 1441",
+          "source": "Catechism of the Catholic Church 1440–1449",
+          "url": "https://www.vatican.va/archive/ENG0015/__P4C.HTM"
+        },
+        {
+          "text": "Know, O child, that Christ himself, our Saviour, who knows all the hidden secrets of people's hearts, is invisibly present, accepting your confession.",
+          "cite": "Christ – Our Pascha 456",
+          "source": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+          "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+        },
+        {
+          "text": "The sacrament of Penance is a whole consisting in three actions of the penitent and the priest's absolution.",
+          "cite": "Catechism 1491",
+          "source": "Catechism of the Catholic Church 1485–1498",
+          "url": "https://www.vatican.va/archive/ENG0015/__P4I.HTM"
+        },
+        {
+          "text": "Every priest who hears confessions is bound under very severe penalties to keep absolute secrecy regarding the sins that his penitents have confessed to him.",
+          "cite": "Catechism 1467",
+          "source": "Catechism of the Catholic Church 1461–1467",
+          "url": "https://www.vatican.va/archive/ENG0015/__P4E.HTM"
+        },
+        {
+          "text": "The whole power of the sacrament of Penance consists in restoring us to God's grace and joining us with him in an intimate friendship.",
+          "cite": "Catechism 1468",
+          "source": "Catechism of the Catholic Church 1468–1470",
+          "url": "https://www.vatican.va/archive/ENG0015/__P4F.HTM"
+        }
+      ],
+      "questions": [
+        "Who is this sacrament for?",
+        "True or false? The priest forgives sins by his own power.",
+        "Which of the penitent's three acts comes first?",
+        "True or false? The seal of confession has no exceptions.",
+        "At least how often must serious sins be confessed?"
+      ]
+    },
+    {
+      "slug": "marriage",
+      "title": "Marriage",
+      "course": "The Seven Sacraments",
+      "courseSlug": "the-seven-sacraments",
+      "about": "What marriage is, what makes two people married, the Crowning in the East, why it is for life, children and the home, and the grace Christ gives. For teens and adults.",
+      "seconds": 448,
+      "quotes": [
+        {
+          "text": "This covenant between baptized persons has been raised by Christ the Lord to the dignity of a sacrament.",
+          "cite": "Catechism 1601",
+          "source": "Catechism of the Catholic Church 1601",
+          "url": "https://www.vatican.va/archive/ENG0015/__P50.HTM"
+        },
+        {
+          "text": "The Church holds the exchange of consent between the spouses to be the indispensable element that \"makes the marriage.\"",
+          "cite": "Catechism 1626",
+          "source": "Catechism of the Catholic Church 1625–1637",
+          "url": "https://www.vatican.va/archive/ENG0015/__P53.HTM"
+        },
+        {
+          "text": "The priest completes the rite by crowning the groom and bride, blessing them thrice, and proclaiming: \"Lord our God, crown them with glory and honour.\"",
+          "cite": "Christ – Our Pascha 480",
+          "source": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+          "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+        },
+        {
+          "text": "The marriage bond has been established by God himself in such a way that a marriage concluded and consummated between baptized persons can never be dissolved.",
+          "cite": "Catechism 1640",
+          "source": "Catechism of the Catholic Church 1638–1642",
+          "url": "https://www.vatican.va/archive/ENG0015/__P54.HTM"
+        },
+        {
+          "text": "Children are the supreme gift of marriage and contribute greatly to the good of the parents themselves.",
+          "cite": "Catechism 1652",
+          "source": "Catechism of the Catholic Church 1643–1654",
+          "url": "https://www.vatican.va/archive/ENG0015/__P55.HTM"
+        },
+        {
+          "text": "Christ dwells with them, gives them the strength to take up their crosses and so follow him, to rise again after they have fallen, to forgive one another.",
+          "cite": "Catechism 1642",
+          "source": "Catechism of the Catholic Church 1638–1642",
+          "url": "https://www.vatican.va/archive/ENG0015/__P54.HTM"
+        }
+      ],
+      "questions": [
+        "Who is the author of marriage?",
+        "In the Latin Church, who are the ministers of Matrimony?",
+        "What do the Eastern Churches call this sacrament?",
+        "True or false? A declaration of nullity ends a marriage.",
+        "Unity, indissolubility, and what third thing is essential to marriage?"
+      ]
+    },
+    {
+      "slug": "baptism",
+      "title": "Baptism",
+      "course": "The Seven Sacraments",
+      "courseSlug": "the-seven-sacraments",
+      "about": "What Baptism is, how it is given in West and East, what it does, why it is given only once, why babies are baptized, and who can baptize. For teens and adults.",
+      "seconds": 469,
+      "quotes": [
+        {
+          "text": "Holy Baptism is the basis of the whole Christian life, the gateway to life in the Spirit.",
+          "cite": "Catechism 1213",
+          "source": "Catechism of the Catholic Church 1213",
+          "url": "https://www.vatican.va/archive/ENG0015/__P3G.HTM"
+        },
+        {
+          "text": "Baptism is performed in the most expressive way by triple immersion in the baptismal water. However, from ancient times it has also been able to be conferred by pouring the water three times over the candidate's head.",
+          "cite": "Catechism 1239",
+          "source": "Catechism of the Catholic Church 1229–1245",
+          "url": "https://www.vatican.va/archive/ENG0015/__P3J.HTM"
+        },
+        {
+          "text": "As a person after birth begins to breathe and then receives nourishment in order to live, so the newly baptized, born to new life in the baptismal font, begins to breathe by the Holy Spirit and receives the nourishment of Holy Communion in order to grow in Christ.",
+          "cite": "Christ – Our Pascha 408",
+          "source": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+          "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+        },
+        {
+          "text": "By Baptism all sins are forgiven, original sin and all personal sins, as well as all punishment for sin.",
+          "cite": "Catechism 1263",
+          "source": "Catechism of the Catholic Church 1262–1274",
+          "url": "https://www.vatican.va/archive/ENG0015/__P3N.HTM"
+        },
+        {
+          "text": "Baptism seals the Christian with the indelible spiritual mark (character) of his belonging to Christ. No sin can erase this mark, even if sin prevents Baptism from bearing the fruits of salvation.",
+          "cite": "Catechism 1272",
+          "source": "Catechism of the Catholic Church 1262–1274",
+          "url": "https://www.vatican.va/archive/ENG0015/__P3N.HTM"
+        },
+        {
+          "text": "The sheer gratuitousness of the grace of salvation is particularly manifest in infant Baptism.",
+          "cite": "Catechism 1250",
+          "source": "Catechism of the Catholic Church 1246–1255",
+          "url": "https://www.vatican.va/archive/ENG0015/__P3K.HTM"
+        },
+        {
+          "text": "In case of necessity, any person, even someone not baptized, can baptize, if he has the required intention.",
+          "cite": "Catechism 1256",
+          "source": "Catechism of the Catholic Church 1256",
+          "url": "https://www.vatican.va/archive/ENG0015/__P3L.HTM"
+        }
+      ],
+      "questions": [
+        "What does the word baptize mean?",
+        "True or false? Only immersion counts: pouring water is not a real Baptism.",
+        "What does Baptism forgive?",
+        "True or false? A Catholic who left for years is baptized again when he returns.",
+        "In an emergency, who can baptize?"
+      ]
+    }
+  ]
+}

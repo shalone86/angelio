@@ -1,0 +1,35 @@
+{
+ "slug": "january-28th-class",
+ "title": "Augustine's Confessions Class, Book 02, January 28th Class",
+ "topic": "augustine-class-with-father-kluge",
+ "date": "2023-03-16",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Part 1",
+   "id": "part-1"
+  },
+  {
+   "t": "embed",
+   "host": "youtube",
+   "src": "https://www.youtube-nocookie.com/embed/WmJoSoVeo20",
+   "title": "Augustine Class January 28, 2023"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Part 2",
+   "id": "part-2"
+  },
+  {
+   "t": "bookmark",
+   "url": "https://sdcason.com/content/media/2023/01/Confessions-book-2-part-2.m4a",
+   "title": "Confessions book 2 part 2",
+   "about": "Listen on sdcason.com · 45 min"
+  }
+ ],
+ "quiz": null
+}

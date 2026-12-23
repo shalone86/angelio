@@ -1,0 +1,115 @@
+{
+ "slug": "the-byzantine-catholic-dormition-fast",
+ "title": "The Byzantine Catholic Dormition Fast",
+ "topic": "byzantine-catholic-fasting",
+ "date": "2025-03-31",
+ "image": "/content/images/2026/11/67476ee83f11010001265c79-1.png",
+ "about": "The Dormition Fast is a significant, albeit voluntary, period of spiritual preparation in the Byzantine Catholic tradition leading up to one of the most important feasts dedicated to the Virgin Mary.",
+ "blocks": [
+  {
+   "t": "toggle",
+   "title": "Chapter: The Dormition Fast",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "The liturgical year starts in September with a feast of the Mother of God and a feast of the Lord. That is the Nativity of the Theotokos birth and the Exaltation of the Cross. We end the liturgical year in August with another feast celebrating the death of the Mother of God (the Dormition) and a feast celebrating the Lord, the Transfiguration. According to tradition, there is strict abstinence from August 1 to 14 to prepare for the feast of the Dormition."
+    },
+    {
+     "t": "p",
+     "html": "As I stated earlier, the liturgical year starts in September with a feast of the Mother of God and a feast of the Lord. The Nativity of the Theotokos is September 8 and the Exaltation of the Cross is September 14. We end the liturgical year in August with another a feast celebrating the Lord, the Transfiguration on August 6, and a feast celebrating the death of the Mother of God (the Dormition)."
+    },
+    {
+     "t": "p",
+     "html": "The feast of the Dormition on August 15 is one of the oldest and greatest feasts of the Theotokos and Ever-Virgin Mary, and it is preceded by a fourteen-day fast, from August 1 to August 14. By tradition, this is a strict fast (no meat, fish, animal products, wine or oil) on the days of the fast, with wine and oil allowed on Saturday and Sunday, and on the feast of the Transfiguration on August 6. So the fasting on these days essentially resembles that of the Great Fast."
+    },
+    {
+     "t": "p",
+     "html": "Unlike the Great Fast, however, the celebration of the Divine Liturgy is allowed on weekdays, except for the days of Alleluia on August 3 and 4. Also, during these preparatory days for the feast of the Dormition, it is customary to celebrate the service of the <a href=\"https://mci.archpitt.org/liturgy/Paraklesis.html\">Supplicatory Canon to the Mother of God</a>, also called the Paraklesis. Of course, this fast, just like the Apostles' Fast and Nativity Fast, is voluntary. The faithful should practice it if they can, but are not required to do so."
+    },
+    {
+     "t": "p",
+     "html": "So, what is the Dormition Fast?"
+    },
+    {
+     "t": "p",
+     "html": "It is a penitential season near the end of the liturgical year. According to tradition, there is strict abstinence from August 1 to 14 to prepare for the feast of the Dormition, which is one of the oldest and greatest feasts of the Theotokos and Ever-Virgin Mary. It is a voluntary fast, but it could help bring the faithful closer to God. Ask your parish priest or deacon for more information on the Dormition Fast."
+    },
+    {
+     "t": "p",
+     "html": "And that was the Dormition Fast in a nutshell. Thanks for learning with us, until next time, may God grant you many blessed years."
+    },
+    {
+     "t": "p",
+     "html": "source: <a href=\"https://mci.archpitt.org/liturgy/August.html\">https://mci.archpitt.org/liturgy/August.html</a>"
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Recommended Reading",
+   "id": "recommended-reading"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Father Basil Shereghy. The Liturgical Year of the Byzantine-Slavonic Rite. (Pittsburgh, PA: Byzantine Seminary Press, 1968.)<br>A good book-length introduction to the liturgical year as celebrated in the Byzantine Catholic Church.",
+    "A Monk of the Eastern Church (Father Lev Gilet). The Year of Grace of the Lord. (Crestwood, NY: St. Vladimir's Seminary Press, 2001.)<br>An beautiful explanation and commentary on the liturgical year; an Orthodox standard."
+   ]
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "When is the Dormition Fast kept?",
+    "options": [
+     "August 1 to August 14",
+     "August 15 to August 30",
+     "The forty days before August 15"
+    ],
+    "answer": 0,
+    "why": "The feast of the Dormition on August 15 is preceded by a fourteen-day fast, from August 1 to August 14."
+   },
+   {
+    "type": "blank",
+    "question": "The feast of the Dormition of the Mother of God is celebrated on August ____.",
+    "accept": [
+     "15",
+     "15th",
+     "fifteenth"
+    ],
+    "why": "The lesson: \"The feast of the Dormition on August 15 is one of the oldest and greatest feasts of the Theotokos.\""
+   },
+   {
+    "type": "choice",
+    "question": "On which days of the Dormition Fast are wine and oil allowed?",
+    "options": [
+     "Saturdays, Sundays and the Transfiguration (August 6)",
+     "Mondays, Wednesdays and Fridays",
+     "Every day of the fast"
+    ],
+    "answer": 0,
+    "why": "Wine and oil are allowed on Saturday and Sunday, and on the feast of the Transfiguration on August 6."
+   },
+   {
+    "type": "truefalse",
+    "question": "Unlike the Great Fast, the Divine Liturgy may be celebrated on weekdays during the Dormition Fast.",
+    "answer": true,
+    "why": "True, except on the days of Alleluia, August 3 and 4."
+   },
+   {
+    "type": "choice",
+    "question": "Which service is customary during the Dormition Fast?",
+    "options": [
+     "The Paraklesis (Supplicatory Canon to the Mother of God)",
+     "The Liturgy of the Presanctified Gifts",
+     "The Royal Hours"
+    ],
+    "answer": 0,
+    "why": "The lesson: it is customary to celebrate the Supplicatory Canon to the Mother of God, also called the Paraklesis."
+   }
+  ]
+ }
+}

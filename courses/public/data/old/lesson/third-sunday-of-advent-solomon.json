@@ -1,0 +1,89 @@
+{
+ "slug": "third-sunday-of-advent-solomon",
+ "title": "301 Third Sunday of Advent: Solomon and Gaudete Sunday",
+ "topic": "jesse-tree_week-3",
+ "date": "2023-11-22",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Third-Sunday-Solomon.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Third-Sunday-Solomon.jpg"
+  },
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Gaudete-Sunday-1.mp4",
+   "poster": "/content/images/2023/11/gaudete-sunday.jpg"
+  },
+  {
+   "t": "product",
+   "title": "1 Kings 4:29-30",
+   "html": "“And God gave Solomon wisdom and understanding beyond measure, and breadth of mind like the sand on the seashore, so that Solomon's wisdom surpassed the wisdom of all the people of the east and all the wisdom of Egypt.”"
+  },
+  {
+   "t": "p",
+   "html": "Now we are in the third week of Advent, Gaudete Sunday. After this video, check out our Gaudete Sunday video to learn more! On the third Sunday of Advent, we remember King Solomon.<br>The ornament for today should represent Solomon (a crown or a temple)."
+  },
+  {
+   "t": "p",
+   "html": "Solomon was the son of David and Bathsheba, and he became king after his father's death. He was known for his wisdom, wealth, and building projects, including the construction of the first temple in Jerusalem. The story also highlights his flaws, including his many wives and turning away from God in his later years."
+  },
+  {
+   "t": "p",
+   "html": "One of the key lessons we can learn from the story of King Solomon is the importance of wisdom and discernment. Solomon was known for his wise decisions and ability to judge fairly, which earned him respect and admiration from his people. Another lesson is the danger of pride and turning away from God. Despite his many accomplishments, Solomon's downfall was ultimately caused by his unfaithfulness and disobedience to God's commands."
+  },
+  {
+   "t": "p",
+   "html": "Overall, the story of King Solomon serves as a reminder that even the most successful and powerful leaders are not immune to mistakes and shortcomings, and that true wisdom comes from a humble and faithful heart.<br>For further reading, check out 1 Kings chapter 5 and chapter 6."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "Who were King Solomon's parents?",
+    "options": [
+     "David and Bathsheba",
+     "Abraham and Sarah",
+     "Zechariah and Elizabeth"
+    ],
+    "answer": 0,
+    "why": "\"Solomon was the son of David and Bathsheba.\""
+   },
+   {
+    "type": "choice",
+    "question": "What great building did Solomon construct?",
+    "options": [
+     "The first Temple in Jerusalem",
+     "The walls of Jericho",
+     "The ark of the covenant"
+    ],
+    "answer": 0,
+    "why": "He was known for \"the construction of the first temple in Jerusalem.\""
+   },
+   {
+    "type": "choice",
+    "question": "What gift did God give Solomon \"beyond measure\"?",
+    "options": [
+     "Wisdom and understanding",
+     "Great strength",
+     "A long life"
+    ],
+    "answer": 0,
+    "why": "1 Kings 4:29: \"God gave Solomon wisdom and understanding beyond measure.\""
+   },
+   {
+    "type": "choice",
+    "question": "What is the third Sunday of Advent called?",
+    "options": [
+     "Gaudete Sunday",
+     "Laetare Sunday",
+     "Palm Sunday"
+    ],
+    "answer": 0,
+    "why": "\"Now we are in the third week of Advent, Gaudete Sunday.\" (Laetare Sunday is in Lent.)"
+   }
+  ]
+ }
+}

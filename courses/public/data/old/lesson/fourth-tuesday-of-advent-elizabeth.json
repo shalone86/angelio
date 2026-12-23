@@ -1,0 +1,93 @@
+{
+ "slug": "fourth-tuesday-of-advent-elizabeth",
+ "title": "403 Fourth Tuesday of Advent: Elizabeth",
+ "topic": "jesse-tree_week-4",
+ "date": "2023-11-22",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Fourth-Tuesday-Elizabeth.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Fourth-Tuesday-Elizabeth.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Luke 1:46-49",
+   "html": "“And Mary said: 'My soul glorifies the Lord and my spirit rejoices in God my Savior, for he has been mindful of the humble state of his servant. From now on all generations will call me blessed, for the Mighty One has done great things for me— holy is his name.’”"
+  },
+  {
+   "t": "p",
+   "html": "If Christmas has come, skip to our final video on the Nativity. If Christmas hasn't come, on this fourth Tuesday of Advent, we can remember Elizabeth. The ornament for today should represent Elizabeth meeting the Virgin Mary (two women)."
+  },
+  {
+   "t": "p",
+   "html": "The Visitation is a story from the Bible that follows the Annunciation. After Mary receives the news that she will bear the Son of God, she goes to visit her relative Elizabeth, who is also miraculously pregnant with John the Baptist."
+  },
+  {
+   "t": "p",
+   "html": "Upon Mary's arrival, Elizabeth is filled with the Holy Spirit and recognizes that Mary is carrying the Messiah. She exclaims, &quot;Blessed are you among women, and blessed is the child you will bear!&quot; Mary responds with a beautiful song of praise known as the Magnificat, expressing her joy and gratitude to God."
+  },
+  {
+   "t": "p",
+   "html": "The story of the Visitation teaches us several important lessons. Firstly, it highlights the power of community and support. Mary and Elizabeth, both chosen by God for extraordinary roles, come together to share in their unique experiences and provide encouragement to one another."
+  },
+  {
+   "t": "p",
+   "html": "Secondly, it emphasizes the importance of recognizing and celebrating God's work in others. Elizabeth's recognition of Mary's blessedness and her affirmation of Mary's role in God's plan demonstrate the value of acknowledging and uplifting one another."
+  },
+  {
+   "t": "p",
+   "html": "Lastly, the Visitation reminds us of God's faithfulness and the fulfillment of His promises. Through Mary and Elizabeth, we witness the unfolding of God's plan for salvation and His continuous presence in the lives of His chosen ones."
+  },
+  {
+   "t": "p",
+   "html": "The story of the Visitation can be found in the Gospel of Luke, chapter 1, verses 39-56 in the New Testament of the Bible."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What is Mary's visit to Elizabeth called?",
+    "options": [
+     "The Visitation",
+     "The Annunciation",
+     "The Presentation"
+    ],
+    "answer": 0,
+    "why": "\"The Visitation is a story from the Bible that follows the Annunciation.\""
+   },
+   {
+    "type": "blank",
+    "question": "Elizabeth greeted Mary: \"Blessed are you among ____, and blessed is the child you will bear!\"",
+    "accept": [
+     "women"
+    ],
+    "why": "Filled with the Holy Spirit, Elizabeth recognized that Mary was carrying the Messiah."
+   },
+   {
+    "type": "choice",
+    "question": "What is Mary's song of praise called?",
+    "options": [
+     "The Magnificat",
+     "The Benedictus",
+     "The Gloria"
+    ],
+    "answer": 0,
+    "why": "\"Mary responds with a beautiful song of praise known as the Magnificat.\" (The Benedictus is Zechariah's song.)"
+   },
+   {
+    "type": "choice",
+    "question": "Which child was Elizabeth expecting?",
+    "options": [
+     "John the Baptist",
+     "Jesus",
+     "Samuel"
+    ],
+    "answer": 0,
+    "why": "Elizabeth \"is also miraculously pregnant with John the Baptist.\""
+   }
+  ]
+ }
+}

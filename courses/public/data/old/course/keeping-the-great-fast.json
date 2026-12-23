@@ -1,0 +1,117 @@
+{
+ "slug": "keeping-the-great-fast",
+ "title": "Keeping the Great Fast",
+ "topic": "what-is-the-great-fast",
+ "date": "2025-03-31",
+ "image": "/content/images/2026/11/67409d9ddcc1340001cb4866-1.png",
+ "about": "This lesson describes the practices and spiritual significance of the Great Fast, including adjustments for feasts, emphasizing spiritual growth, prayer, and engagement with church services.",
+ "blocks": [
+  {
+   "t": "toggle",
+   "title": "Chapter: Keeping the Fast",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "Feasts falling during the Fast"
+    },
+    {
+     "t": "p",
+     "html": "During the Great Fast, a feast which falls on a weekday is often &quot;transferred&quot; to a day on which the Divine Liturgy can be celebrated. (Some of the Sunday commemorations of saints are actually &quot;transferred&quot; from their original days in the calendar of saints when those fall during the Fast.)"
+    },
+    {
+     "t": "p",
+     "html": "However, if the feast of the Annunciation falls during the Great Fast, it is not transferred; neither is the Divine Liturgy of the feast celebrated during the morning on a weekday. Instead, the Divine Liturgy is celebrated in the evening of the feast day itself, preceded by Vespers. Thus, the Church celebrates the great feast of the Annunciation with full solemnity, but in such a way that the daily fast is not broken until the evening."
+    },
+    {
+     "t": "p",
+     "html": "Keeping the Fast"
+    },
+    {
+     "t": "p",
+     "html": "To keep a good fast, we should begin with the things that the Church points out to us in the weeks that precede the Fast: a desire for God; humility before Him; a desire to return from the exile into which our sins have drawn us; a remembrance of the Last Judgment, and our Lord's words, &quot;Whatsoever you have done for the least of my brothers, you did for me&quot;; and a desire to forgive, and be forgiven."
+    },
+    {
+     "t": "p",
+     "html": "The Church presents us with a required minimum of bodily fasting, and traditional recommendations that go beyond these. Any fasting, of course, is best done under the guidance of a spiritual father; it must take into account our own capacities, and must be done in a way that minimizes pride in our own &quot;accomplishments&quot;, as well as any tendency to pay attention to what others do. We can also remove unnecessary distractions from our lives to &quot;make room for God.&quot;"
+    },
+    {
+     "t": "p",
+     "html": "We can attend the Church's services, on weekdays as well as Sundays, listening to the readings and prayers. We can receive the Mystery of Repentance, and also take advantage of opportunities to be nourished with the Bread of Life in the mystery of Holy Communion."
+    },
+    {
+     "t": "p",
+     "html": "Perhaps even more important, we can take time to foster our own personal prayer. We can learn what it is that God asks of us, and ask Him for the strength and courage to do it. Regular reading of the Scriptures, especially the Gospels, can be a great aid in this process."
+    },
+    {
+     "t": "p",
+     "html": "Finally, by Lenten spiritual reading, through missions, homilies and sermons, and by <i><em>paying attention</em></i> to the Church's services as well as God's voice in our hearts and our lives, we can come to appreciate and make our own the &quot;bright sadness&quot; of the Lenten springtime of the Great Fast, which leads to <a href=\"https://mci.archpitt.org/liturgy/Pascha.html\">Pascha</a>."
+    },
+    {
+     "t": "p",
+     "html": "Recommended Reading"
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "items": [
+      "The Great Forty Days Fast (Great Lent) - A Traditional Custom of the Byzantine Rite. Byzantine Leaflet Series, No. 13. (Pittsburgh: Byzantine Seminary Press, 1979).",
+      "Father Alexander Schmemann. Great Lent. (Crestwood, NY: St. Vladimir's Seminary Press, 1969.)",
+      "Father Basil Shereghy. The Liturgical Year of the Byzantine-Slavonic Rite. (Pittsburgh, PA: Byzantine Seminary Press, 1968.)",
+      "A Monk of the Eastern Church (Father Lev Gilet). The Year of Grace of the Lord. (Crestwood, NY: St. Vladimir's Seminary Press, 2001.)"
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What usually happens to a feast that falls on a weekday during the Great Fast?",
+    "options": [
+     "It is transferred to a day when the Divine Liturgy can be celebrated",
+     "It is cancelled for that year",
+     "It is celebrated with a morning Divine Liturgy as usual"
+    ],
+    "answer": 0,
+    "why": "The lesson: a feast on a weekday is often \"transferred\" to a day on which the Divine Liturgy can be celebrated."
+   },
+   {
+    "type": "choice",
+    "question": "Which feast is not transferred if it falls during the Great Fast?",
+    "options": [
+     "The Annunciation",
+     "The Nativity of Christ",
+     "The Exaltation of the Cross"
+    ],
+    "answer": 0,
+    "why": "The Annunciation is not transferred; its Divine Liturgy is celebrated in the evening, after Vespers, so the day's fast is kept until evening."
+   },
+   {
+    "type": "truefalse",
+    "question": "When the Annunciation falls on a weekday of the Fast, its Divine Liturgy is celebrated in the evening, preceded by Vespers.",
+    "answer": true,
+    "why": "True. That way the feast is kept with full solemnity, but the daily fast is not broken until the evening."
+   },
+   {
+    "type": "choice",
+    "question": "Under whose guidance is any fasting best done?",
+    "options": [
+     "A spiritual father",
+     "A doctor",
+     "Your own judgment alone"
+    ],
+    "answer": 0,
+    "why": "The lesson: \"Any fasting, of course, is best done under the guidance of a spiritual father.\""
+   },
+   {
+    "type": "blank",
+    "question": "We can remove unnecessary distractions from our lives to \"make room for ____.\"",
+    "accept": [
+     "God"
+    ],
+    "why": "The lesson suggests removing distractions to \"make room for God.\""
+   }
+  ]
+ }
+}

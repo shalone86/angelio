@@ -7,7 +7,11 @@ video checklist; the stopping point is in the Angelio ROADMAP.md, "Videos: the s
 
 This folder runs on his Mac only (`npm install` here once; it isn't part of the website and isn't in the repo's
 workspaces). Moved here from shalone86/sdcourses in Nov 2026; that repo is now the archive (the adult courses, the Ghost
-theme and publishing, Battles, Town, the PICO-8 game tools). His adult videos are finished: everything here is for kids.
+theme and publishing, Battles, Town, the PICO-8 game tools). His adult videos are finished: everything here is for kids,
+except one course: `courses/grown-ups-3d/` (Dec 21, 2026), 3D lessons for teens and adults on catholiccourses.org
+(confession, marriage…) in the grown-up look: the tall people, `caravaggio:` light, `smooth: true`, `cards: missal`
+(`three/README.md`, `docs/wip/adult-look/README.md`). Its course.yml says `watch: false`: `npm run send` refuses it,
+so nothing of it reaches Watch & Sing. Same rules: he picks topics, approves script and quiz, then the video.
 
 - **The owner is Shalone Cason, a man (he/him).** In the recordings he is Dad; his wife is Mom. Never call him "she".
 

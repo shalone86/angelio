@@ -1,0 +1,64 @@
+{
+ "slug": "about",
+ "title": "About this site",
+ "topic": "",
+ "date": "",
+ "image": "",
+ "about": "This site is a place where public-domain Catholic books become audiovisual courses. Anyone can come here and find the perfect Catholic course for their knowledge needs. Did I mention that all the courses are free? That means that you won't have to worry about tuition or student loans!",
+ "blocks": [
+  {
+   "t": "img",
+   "src": "/content/images/2023/03/Aelred-Vita-S-Eduardi-regis-et-confessoris.jpg",
+   "alt": "",
+   "caption": "Aelred's Life of <a href=\"https://en.wikipedia.org/wiki/Edward_the_Confessor\">Edward the Confessor</a>, a late 12th-century illuminated manuscript in the <a href=\"https://en.wikipedia.org/wiki/British_Library\">British Library</a>",
+   "width": 1500,
+   "height": 1055
+  },
+  {
+   "t": "p",
+   "html": "First things first: I created this site because I wanted something like it. I am a teacher by trade, and the vast majority of Catholic information online is hidden behind walls of text with no interactive features. The Catholic courses that are interactive are hidden behind paywalls. Therefore, I decided to turn the wealth of online Catholic information into interactive, audiovisual courses which will be free, for everyone, forever."
+  },
+  {
+   "t": "hr"
+  },
+  {
+   "t": "img",
+   "src": "/content/images/2023/03/Vicente_salvador_gomez-san_alberto.jpg",
+   "alt": "",
+   "caption": "La obra representa a la <a href=\"https://commons.wikimedia.org/wiki/Virgen_Mar%C3%ADa\"><b><strong>Virgen María</strong></b></a> apareciéndose a San Alberto Magno.",
+   "width": 605,
+   "height": 800
+  },
+  {
+   "t": "p",
+   "html": "I'm just getting started. In the beginning, there will only be a few full courses and a few mini-courses. As time goes on, I will add more and more courses, until almost all topics concerning Catholicism are covered...Lord willing."
+  },
+  {
+   "t": "p",
+   "html": "<em>This is 100% a labor of love.</em> Having a site like this would have given me so much insight into the Catholic faith. If it would have helped me, it will likely help other Catholics as well. So here we are!"
+  },
+  {
+   "t": "img",
+   "src": "/content/images/2023/03/Dionisius_002.jpg",
+   "alt": "",
+   "caption": "<b><strong>Saint Alexius</strong></b> (<i><em>Алекси́й</em></i> or <i><em>Aleksij</em></i> in Russian) (before 1296–1378) <a href=\"https://en.wikipedia.org/wiki/Metropolitan_bishop\">Metropolitan</a> of <a href=\"https://en.wikipedia.org/wiki/Kiev\">Kiev</a> and all <a href=\"https://en.wikipedia.org/wiki/Russia\">Russia</a> (from 1354)",
+   "width": 761,
+   "height": 1000
+  },
+  {
+   "t": "p",
+   "html": "Of course, there are costs involved in this endeavor. I have to pay for web hosting. Those prices are variable, depending on how many people this site ends up helping. That's why I set up monthly donation and <a href=\"/donate/\">one-time donation</a> pages. If you'd like to keep this site free, all you have to do is give a <a href=\"/donate/\">one-time donation</a> or a monthly donation. <em>I'd really appreciate it, and someone somewhere will benefit from the beauty of the Catholic faith.</em>"
+  },
+  {
+   "t": "p",
+   "html": "Until then,<br><em>Godspeed and Stay Holy,</em>"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Shalone",
+   "id": "shalone"
+  }
+ ],
+ "quiz": null
+}

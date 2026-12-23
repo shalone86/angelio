@@ -1,0 +1,93 @@
+{
+ "slug": "fourth-monday-of-advent-virgin-mary",
+ "title": "402 Fourth Monday of Advent: Virgin Mary",
+ "topic": "jesse-tree_week-4",
+ "date": "2023-11-22",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Fourth-Monday-Virgin-Mary.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Fourth-Monday-Virgin-Mary.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Luke 1:31-32",
+   "html": "“You will conceive and give birth to a son, and you are to call him Jesus. He will be great and will be called the Son of the Most High.’”"
+  },
+  {
+   "t": "p",
+   "html": "If Christmas has come, skip to our final video on the Nativity. If Christmas hasn't come, on this fourth Monday of Advent, we can remember the Virgin Mary. The ornament for today should represent the Virgin Mary (a lily)."
+  },
+  {
+   "t": "p",
+   "html": "The Annunciation is a story from the Bible that describes the angel Gabriel's visit to the Virgin Mary to tell her that she has been chosen by God to bear his son, Jesus Christ. Gabriel tells Mary that she has found favor with God and that she will conceive and give birth to a son who will be called the Son of God."
+  },
+  {
+   "t": "p",
+   "html": "Mary is initially afraid and confused by the news, but she ultimately accepts God's plan for her life and responds with faith and obedience, saying, &quot;I am the Lord's servant. May your word to me be fulfilled.&quot;"
+  },
+  {
+   "t": "p",
+   "html": "The story of the Annunciation teaches us several important lessons. Firstly, it shows us the power of faith and obedience in God's plan for our lives. Mary's willingness to submit to God's will, even when it was difficult or scary, is an example for us to follow."
+  },
+  {
+   "t": "p",
+   "html": "Secondly, the story reminds us of the importance of humility. Mary was a young, unmarried woman from a small town, but she was chosen by God for an incredible task. Her response was not one of pride or self-importance, but of humility and gratitude."
+  },
+  {
+   "t": "p",
+   "html": "Finally, the Annunciation is a reminder of God's love and grace towards us. In choosing Mary to be the mother of Jesus, God showed his love for humanity and his desire to save us from sin and death. This act of love should inspire us to live lives of gratitude and service to others."
+  },
+  {
+   "t": "p",
+   "html": "The story of the Annunciation is found in the Gospel of Luke, chapter 1, verses 26-38."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What ornament can represent the Virgin Mary?",
+    "options": [
+     "A lily",
+     "A shell",
+     "A star"
+    ],
+    "answer": 0,
+    "why": "The lesson: \"The ornament for today should represent the Virgin Mary (a lily).\""
+   },
+   {
+    "type": "choice",
+    "question": "Which angel announced to Mary that she would bear God's Son?",
+    "options": [
+     "Gabriel",
+     "Michael",
+     "Raphael"
+    ],
+    "answer": 0,
+    "why": "The Annunciation \"describes the angel Gabriel's visit to the Virgin Mary.\""
+   },
+   {
+    "type": "blank",
+    "question": "Mary answered: \"I am the Lord's ____. May your word to me be fulfilled.\"",
+    "accept": [
+     "servant"
+    ],
+    "why": "Mary responded with faith and obedience."
+   },
+   {
+    "type": "choice",
+    "question": "Where is the story of the Annunciation found?",
+    "options": [
+     "The Gospel of Luke, chapter 1",
+     "The Gospel of John, chapter 3",
+     "The Book of Acts, chapter 2"
+    ],
+    "answer": 0,
+    "why": "\"The story of the Annunciation is found in the Gospel of Luke, chapter 1, verses 26-38.\""
+   }
+  ]
+ }
+}

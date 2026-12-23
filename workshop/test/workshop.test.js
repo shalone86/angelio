@@ -63,3 +63,16 @@ test("a 3D lesson that takes an old video's id leaves the video in Classic Video
   assert.deepEqual(lib.courses.map((c) => c.items), [["a-classic", "b"], ["a"]]);
   assert.equal(keepClassic(lib, "a", "believe"), false); assert.equal(keepClassic(lib, "b", "believe"), false); assert.equal(keepClassic(lib, "new", "believe"), false);
 });
+
+// A note written with a bare " inside it ("…he said ("All good")…") makes the whole checklist unreadable: the Lesson
+// Studio's checklist tab then shows nothing. (It happened Dec 22, 2026, on five grown-up lessons.)
+test("the video checklist reads: no bare double quote inside a note (plan/videos.yml)", () => {
+  const bare = (text) => text.split("\n").filter((l) => /^\s*- \{id: /.test(l)).flatMap((l) => {
+    const m = l.match(/note: "(.*)"\}\s*$/);
+    return m && /(?<!\\)"/.test(m[1]) && !/", \w+: /.test(m[1]) ? [l.match(/id: ([\w-]+)/)[1]] : [];
+  });
+  assert.deepEqual(bare('  - {id: a, note: "he said ("yes") twice"}\n  - {id: b, note: "he said (\'yes\') and \\"no\\""}'), ["a"]);
+  const text = fs.readFileSync(new URL("../plan/videos.yml", import.meta.url), "utf8");
+  assert.ok(text.split("\n").filter((l) => /^\s*- \{id: /.test(l)).length > 50);
+  assert.deepEqual(bare(text), []);
+});

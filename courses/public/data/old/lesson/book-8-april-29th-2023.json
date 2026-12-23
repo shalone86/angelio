@@ -1,0 +1,29 @@
+{
+ "slug": "book-8-april-29th-2023",
+ "title": "Augustine's Confessions Class, Book 08, April 29th, 2023",
+ "topic": "augustine-class-with-father-kluge",
+ "date": "2023-05-01",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "embed",
+   "host": "youtube",
+   "src": "https://www.youtube-nocookie.com/embed/9AM6LAZ0OZg",
+   "title": "Confessions Class Book 8 (April 29, 2023)"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Audio Version",
+   "id": "audio-version"
+  },
+  {
+   "t": "audio",
+   "src": "/content/media/2023/05/Confessions-book-8.m4a",
+   "title": "Confessions book 8",
+   "seconds": 6865
+  }
+ ],
+ "quiz": null
+}

@@ -1,0 +1,19 @@
+{
+ "slug": "kids",
+ "title": "Kids",
+ "topic": "",
+ "date": "",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "p",
+   "html": "The songs, videos, games and quizzes for children are on Angelio, and they are free."
+  },
+  {
+   "t": "p",
+   "html": "<a href=\"https://angelio.org/\">Go to Angelio</a>"
+  }
+ ],
+ "quiz": null
+}

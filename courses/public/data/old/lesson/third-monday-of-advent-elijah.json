@@ -1,0 +1,87 @@
+{
+ "slug": "third-monday-of-advent-elijah",
+ "title": "302 Third Monday of Advent: Elijah",
+ "topic": "jesse-tree_week-3",
+ "date": "2023-11-22",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-Third-Monday-Elijah.mp4",
+   "poster": "/content/images/2023/11/Jesse-Tree-Third-Monday-Elijah.jpg"
+  },
+  {
+   "t": "product",
+   "title": "1 Kings 17:4-6",
+   "html": "“You will drink from the brook, and I have directed the ravens to supply you with food there.&quot; So he did what the Lord had told him...The ravens brought him bread and meat in the morning and bread and meat in the evening, and he drank from the brook.”"
+  },
+  {
+   "t": "p",
+   "html": "On the third Monday of Advent, we remember Elijah.<br>The ornament for today should represent Elijah (a stone altar or a raven)"
+  },
+  {
+   "t": "p",
+   "html": "During a time of drought and famine, God commanded the prophet Elijah to go to a specific location where he would be provided for. Instead of sending humans to help Elijah, God miraculously used ravens to bring him food. The ravens brought him bread and meat in the morning and evening, ensuring his sustenance during the difficult times."
+  },
+  {
+   "t": "p",
+   "html": "From this story, we can learn several lessons. Firstly, it teaches us about God's faithfulness and provision. Even in the midst of challenging circumstances, God can provide for His people in unexpected ways. Secondly, it highlights the importance of obedience. Elijah followed God's command to go to the designated place, and as a result, he experienced God's miraculous provision."
+  },
+  {
+   "t": "p",
+   "html": "Additionally, the story reminds us of the significance of God's creation. God used an unlikely creature like a raven to carry out His plan, emphasizing that He is in control of all things and can use any means to accomplish His purposes."
+  },
+  {
+   "t": "p",
+   "html": "Overall, the story of Elijah and the ravens encourages us to trust in God's provision, obey His commands, and recognize His sovereignty over all aspects of our lives."
+  },
+  {
+   "t": "p",
+   "html": "For further reading, check out Elijah's story, which begins in 1 Kings 17 and continues until his departure from earth in 2 Kings 2."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "How did God feed Elijah during the drought?",
+    "options": [
+     "Ravens brought him bread and meat",
+     "An angel brought manna",
+     "A widow fed him every day"
+    ],
+    "answer": 0,
+    "why": "1 Kings 17:6: \"The ravens brought him bread and meat in the morning and bread and meat in the evening.\""
+   },
+   {
+    "type": "choice",
+    "question": "What ornament can represent Elijah?",
+    "options": [
+     "A stone altar or a raven",
+     "A harp",
+     "A lily"
+    ],
+    "answer": 0,
+    "why": "The ornament should represent Elijah \"(a stone altar or a raven).\""
+   },
+   {
+    "type": "choice",
+    "question": "Where did Elijah get water?",
+    "options": [
+     "From a brook",
+     "From a well in Jerusalem",
+     "From the Jordan River"
+    ],
+    "answer": 0,
+    "why": "\"You will drink from the brook\" (1 Kings 17:4)."
+   },
+   {
+    "type": "truefalse",
+    "question": "The lesson says the story of the ravens teaches us to trust in God's provision.",
+    "answer": true,
+    "why": "True. It \"encourages us to trust in God's provision, obey His commands, and recognize His sovereignty.\""
+   }
+  ]
+ }
+}

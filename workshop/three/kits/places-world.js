@@ -13,7 +13,8 @@
 //                           (listeners), well, chapel-door, path-a, path-b. Shots: wide, teacher, crowd, chapel.
 //   SETS["family-bedroom"]  a bedroom in a Catholic home: bed, crucifix over it, nightstand and lamp, holy picture,
 //                           rosary, dresser, bookcase, window, rug. Options: `night`, `sick: true` (a small table with a
-//                           white cloth, a candle and a cross, for the anointing of the sick). Marks: bed (on the
+//                           white cloth, a candle and a cross, for the anointing of the sick), `bed: single` (a narrow
+//                           bed, to stand right beside the sick: more marks anoint, bedside-3). Marks: bed (on the
 //                           mattress; use a lying figure), priest, bedside, bedside-2, foot, door. Shots: wide, bed,
 //                           bedside, table.
 //   SETS.heaven             clouds, the open golden gate and the light beyond it (God is not drawn). Marks: center,
@@ -259,7 +260,7 @@
 
   // ───────── a bedroom in a Catholic home ─────────
   SETS["family-bedroom"] = function (THREE, scene, opts = {}) {
-    const night = !!opts.night, sick = !!opts.sick;
+    const night = !!opts.night, sick = !!opts.sick, single = opts.bed === "single";   // `bed: single`: a narrow bed someone can stand right beside (a sick-call)
     scene.background = new THREE.Color(night ? "#101638" : "#a8d4f4");
     const box = boxer(THREE, scene), HX = 3.3, WZ = -2.5, H = 3.0, WALL = opts.color || "#cfdcec", SKIRT = "#f4efe2";
     for (let i = 0; i < 26; i++) box(0.26, 0.04, 6, ["#a8824e", "#b08a56", "#9c7846", "#b4905c"][i % 4], -3.38 + i * 0.27, -0.02, 0.2, { cast: false });
@@ -274,18 +275,19 @@
     box(2 * HX, 0.14, 0.03, SKIRT, 0, 0.07, WZ + 0.015, { cast: false, recv: false });
     furnish.curtains(THREE, scene, wx, WW, S0 - 0.1, S1 + 0.12, WZ + 0.06, { color: opts.curtains || "#5a7ab0" });
     // the bed, its head to the back wall: frame, mattress, pillow, a quilt of squares
-    const bx = -1.2, bz = -1.25, BW = 1.5, BL = 2.3, TOP = 0.52;
+    const BW = single ? 0.84 : 1.5, BL = single ? 1.8 : 2.3, bx = single ? -0.87 : -1.2, bz = single ? -2.4 + BL / 2 : -1.25, TOP = 0.52;
+    const QN = single ? 3 : 5, QL = single ? 1.0 : 1.5, q0 = single ? bz + BL / 2 - QL : bz - 0.1 - 0.25;
     box(BW + 0.1, 1.1, 0.1, "#7a4b28", bx, 0.55, WZ + 0.06); box(BW + 0.1, 0.6, 0.1, "#7a4b28", bx, 0.3, bz + BL / 2 + 0.05); box(BW, 0.2, BL, "#6e4526", bx, 0.26, bz);
-    box(BW - 0.04, 0.2, BL - 0.04, "#f4f1e8", bx, TOP - 0.1, bz); box(0.8, 0.1, 0.4, "#ffffff", bx, TOP + 0.04, bz - BL / 2 + 0.32);
+    box(BW - 0.04, 0.2, BL - 0.04, "#f4f1e8", bx, TOP - 0.1, bz); box(single ? 0.66 : 0.8, 0.1, 0.4, "#ffffff", bx, TOP + 0.04, bz - BL / 2 + 0.32);
     const QUILT = ["#c0473a", "#f0e8d0", "#3f6fb0", "#e8c060"];
-    for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) box(BW / 5, 0.035, 1.5 / 4, QUILT[(i + j * 2) % 4], bx - BW / 2 + (i + 0.5) * BW / 5, TOP + 0.016, bz - 0.1 + (j + 0.5) * 1.5 / 4 - 0.25, { cast: false });
+    for (let i = 0; i < QN; i++) for (let j = 0; j < 4; j++) box(BW / QN, 0.035, QL / 4, QUILT[(i + j * 2) % 4], bx - BW / 2 + (i + 0.5) * BW / QN, TOP + 0.016, q0 + (j + 0.5) * QL / 4, { cast: false });
     box(BW + 0.02, 0.3, 0.02, QUILT[0], bx, TOP - 0.13, bz + BL / 2 - 0.021, { cast: false });
     // over the bed: a crucifix; beside it a holy picture and family photos
     box(0.07, 0.5, 0.04, "#4a2f1c", bx, 1.95, WZ + 0.03, { cast: false }); box(0.32, 0.07, 0.04, "#4a2f1c", bx, 2.06, WZ + 0.031, { cast: false }); box(0.05, 0.2, 0.02, "#e8dcc0", bx, 2.0, WZ + 0.055, { cast: false }); box(0.2, 0.04, 0.02, "#e8dcc0", bx, 2.07, WZ + 0.056, { cast: false });
     furnish.holyPicture(THREE, scene, -2.65, 1.75, WZ + 0.005, { kind: "heart", w: 0.3 });
     furnish.photo(THREE, scene, 0.1, 1.8, WZ + 0.013, { seed: 3 }); furnish.photo(THREE, scene, 0.1, 1.45, WZ + 0.013, { w: 0.22, h: 0.26, seed: 5 });
     // the nightstand on the far side: a lamp, a rosary, a little book
-    const nx = -2.6, nz = -2.15;
+    const nx = single ? bx - BW / 2 - 0.42 : -2.6, nz = -2.15;
     box(0.56, 0.56, 0.44, "#7a4b28", nx, 0.28, nz); box(0.6, 0.04, 0.48, "#6e4526", nx, 0.58, nz); box(0.4, 0.16, 0.02, "#8a5a32", nx, 0.4, nz + 0.225, { cast: false }); box(0.06, 0.04, 0.03, "#c9a24a", nx, 0.4, nz + 0.24, { cast: false });
     furnish.tableLamp(THREE, scene, nx - 0.1, 0.6, nz - 0.04, { lit: night });
     furnish.rosary(THREE, scene, nx + 0.16, 0.602, nz + 0.1); box(0.16, 0.04, 0.22, "#2f4a7a", nx + 0.14, 0.62, nz - 0.1, { ry: 0.3 });
@@ -312,9 +314,10 @@
     sun(THREE, scene, night ? "#c8d0ff" : "#fff4d8", night ? 0.26 : 0.46, [0.8, 8, 2.6], [0, 0, -0.6], 5);
     return {
       marks: {
-        bed: { pos: [bx, TOP + 0.035, bz + 0.1], face: 0 },                  // on the quilt: use a lying figure
+        bed: { pos: [bx, TOP + 0.035, bz + (single ? 0.42 : 0.1)], face: 0 },   // on the quilt: use a lying figure (the feet are at the mark, the head on the pillow)
         priest: { pos: [0.3, 0, -1.25], face: -Math.PI / 2 }, bedside: { pos: [0.3, 0, 0.1], face: -Math.PI / 2 - 0.3 },
-        "bedside-2": { pos: [-2.75, 0, -0.75], face: Math.PI / 2 }, foot: { pos: [-1.2, 0, 0.95], face: Math.PI },
+        "bedside-2": { pos: [single ? bx - BW / 2 - 0.4 : -2.75, 0, single ? -1.1 : -0.75], face: Math.PI / 2 }, foot: { pos: [bx, 0, single ? bz + BL / 2 + 0.5 : 0.95], face: Math.PI },
+        ...(single ? { anoint: { pos: [bx + BW / 2 + 0.13, 0, bz - BL / 2 + 0.47], face: -Math.PI / 2 }, "bedside-3": { pos: [bx + BW / 2 + 0.4, 0, bz + 0.35], face: -Math.PI / 2 - 0.25 } } : {}),   // anoint: right at the pillow, to reach the forehead
         door: { pos: [1.8, 0, 2.0], face: Math.PI + 0.5 },
       },
       solids: [[bx, bz, BW + 0.1, BL + 0.1, 0.6], [nx, nz, 0.6, 0.48, 0.6], ...(sick ? [[0.25, -2.12, 0.6, 0.48, 0.75]] : []), [2.7, WZ + 0.17, 0.9, 0.3, 1.7], [HX - 0.2, 0.3, 0.36, 1.2, 0.8], [-2.75, 1.2, 0.84, 0.54, 0.5], [1.35, -1.9, 0.36, 0.36, 0.36]],

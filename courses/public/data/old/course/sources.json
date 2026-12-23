@@ -1,0 +1,27 @@
+{
+ "slug": "sources",
+ "title": "Sources",
+ "topic": "ecclesiastical-art-history",
+ "date": "2023-03-16",
+ "image": "/content/images/2026/11/6413182c8fb592003d589875-1.png",
+ "about": "",
+ "blocks": [
+  {
+   "t": "p",
+   "html": "<strong>APA citation.</strong> Williamson, G. (1909). Ecclesiastical Art. In The Catholic Encyclopedia. New York: Robert Appleton Company. Retrieved March 8, 2023 from New Advent: http://www.newadvent.org/cathen/05248a.htm"
+  },
+  {
+   "t": "p",
+   "html": "<strong>MLA citation.</strong> Williamson, George. &quot;Ecclesiastical Art.&quot; The Catholic Encyclopedia. Vol. 5. New York: Robert Appleton Company, 1909. 8 Mar. 2023 &lt;http://www.newadvent.org/cathen/05248a.htm&gt;."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Transcription.</strong> This article was transcribed for New Advent by Michael C. Tinkler."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Ecclesiastical approbation.</strong> <em>Nihil Obstat.</em> May 1, 1909. Remy Lafort, Censor. <em>Imprimatur.</em> +John M. Farley, Archbishop of New York."
+  }
+ ],
+ "quiz": null
+}

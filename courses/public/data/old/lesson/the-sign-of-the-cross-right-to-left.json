@@ -1,0 +1,158 @@
+{
+ "slug": "the-sign-of-the-cross-right-to-left",
+ "title": "The Sign of the Cross, Right to Left",
+ "topic": "byzantine-catholic-basics",
+ "date": "2026-10-26",
+ "image": "",
+ "about": "Why Byzantine Catholics touch the right shoulder before the left, what the three fingers mean, and how this differs from the Latin Church.",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2026/10/lesson-13.mp4",
+   "poster": "/content/images/2026/10/poster-12.jpg"
+  },
+  {
+   "t": "p",
+   "html": "Have you noticed that Byzantine Catholics make the Sign of the Cross from right to left, the opposite of Roman Catholics? Let’s take a look at how these two traditions compare in this lesson. I’m your host, Shalone Cason, and let’s begin in the name of the Father and of the Son and of the Holy Spirit."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "A prayer of faith",
+   "id": "a-prayer-of-faith"
+  },
+  {
+   "t": "quote",
+   "html": "By the sign of the holy Cross, the Christian professes faith in the Most Holy Trinity<br><br>— Christ – Our Pascha 626"
+  },
+  {
+   "t": "p",
+   "html": "The Sign of the Cross is a prayer made with the whole body. As we say, “In the name of the Father, and of the Son, and of the Holy Spirit,” we name the Trinity. The catechism adds that we also profess the Incarnation, that God’s Son became man. The words are short, but they hold the heart of the faith. The catechism asks us to make the sign with the right hand, devoutly and without haste."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Right shoulder, then left",
+   "id": "right-shoulder-then-left"
+  },
+  {
+   "t": "quote",
+   "html": "from the forehead to the breast and from the right shoulder to the left<br><br>— Christ – Our Pascha 626"
+  },
+  {
+   "t": "p",
+   "html": "Byzantine Catholics touch the forehead, then the breast, then the right shoulder, and last the left. The catechism says that by signing ourselves crosswise like this, we profess the Paschal Mystery of Christ, his dying and rising. Every time, we confess that our salvation, accomplished on the cross by Jesus Christ, is the work of the Holy Trinity."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Three fingers and two",
+   "id": "three-fingers-and-two"
+  },
+  {
+   "t": "quote",
+   "html": "Joining the first three fingers of our hand is a sign of our profession of faith in the Holy Trinity<br><br>— Christ – Our Pascha 626"
+  },
+  {
+   "t": "p",
+   "html": "The thumb, forefinger and middle finger are joined for the three Persons of the Trinity. The last two fingers are bent to the palm. The catechism says this signifies our confession of two natures, divine and human, in the incarnate Son of God. So even the hand tells the faith: one God in three Persons, and Christ true God and true man."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "How the West does it",
+   "id": "how-the-west-does-it"
+  },
+  {
+   "t": "quote",
+   "html": "the large sign of the cross was more commonly made in the West with the open hand and that the bar of the cross was traced from left to right<br><br>— Catholic Encyclopedia, Sign of the Cross"
+  },
+  {
+   "t": "p",
+   "html": "In the Roman tradition the hand goes from the left shoulder to the right. The same article says that in earlier centuries the West may have used the Eastern way, three fingers and right to left, but it admits that this point is not entirely clear. What we can say is that, by the end of the Middle Ages, the Western habit was left to right."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Different, but equal",
+   "id": "different-but-equal"
+  },
+  {
+   "t": "quote",
+   "html": "of equal right and dignity<br><br>— Catechism 1203"
+  },
+  {
+   "t": "p",
+   "html": "Neither way is a mistake. It is the same cross, the same Trinity, and the same Lord. The Church receives both with equal respect, and each shows something of the faith. When a Byzantine Catholic and a Roman Catholic stand side by side and bless themselves in different directions, they are praying the same prayer."
+  },
+  {
+   "t": "p",
+   "html": "And that was the Byzantine sign of the cross in a nutshell. Three fingers represent the Trinity, and two fingers represent Christ’s dual natures. Right to left or left to right, both are approved ways to make the sign of the cross. Thanks for learning with us. I’ve been your host, Shalone, and until next time, stay holy, my friends."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Sources",
+   "id": "sources"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "<a href=\"https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf\">Christ – Our Pascha: Catechism of the Ukrainian Catholic Church, 626</a>",
+    "<a href=\"https://www.newadvent.org/cathen/13785a.htm\">Catholic Encyclopedia, Sign of the Cross</a>",
+    "<a href=\"https://www.vatican.va/archive/ENG0015/__P3C.HTM\">Catechism of the Catholic Church, 1203</a>"
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Written and narrated by Shalone Cason, who chose the topic, selected the points, and reviewed every line. Every quotation is checked word for word against its source."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What does the Christian profess by the Sign of the Cross?",
+    "why": "Christ – Our Pascha 626: the Christian \"professes faith in the Most Holy Trinity.\"",
+    "options": [
+     "Faith in the Most Holy Trinity",
+     "Faith in the saints only",
+     "Nothing, it is only a habit"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "choice",
+    "question": "Which shoulder do Byzantine Catholics touch first?",
+    "why": "Christ – Our Pascha 626: \"from the right shoulder to the left.\"",
+    "options": [
+     "The right",
+     "The left",
+     "Neither"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "blank",
+    "question": "The first three fingers joined stand for the Holy ____.",
+    "why": "Christ – Our Pascha 626: joining the first three fingers is \"a sign of our profession of faith in the Holy Trinity.\"",
+    "accept": [
+     "Trinity"
+    ]
+   },
+   {
+    "type": "truefalse",
+    "question": "In the Roman tradition, the cross is traced from left to right.",
+    "why": "True. The Catholic Encyclopedia says the bar of the cross was traced \"from left to right\" in the West.",
+    "answer": true
+   },
+   {
+    "type": "truefalse",
+    "question": "The Church holds all lawful rites to be of equal right and dignity.",
+    "why": "True. Catechism 1203: all lawful rites are \"of equal right and dignity.\"",
+    "answer": true
+   }
+  ]
+ }
+}

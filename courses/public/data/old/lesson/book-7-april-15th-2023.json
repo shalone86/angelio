@@ -1,0 +1,23 @@
+{
+ "slug": "book-7-april-15th-2023",
+ "title": "Augustine's Confessions Class, Book 07, April 15th, 2023",
+ "topic": "augustine-class-with-father-kluge",
+ "date": "2023-04-25",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "embed",
+   "host": "youtube",
+   "src": "https://www.youtube-nocookie.com/embed/OZXsZlj9Th8",
+   "title": "Confessions Book 7 (April 15th, 2023)"
+  },
+  {
+   "t": "audio",
+   "src": "/content/media/2023/04/Confessions-book-7.m4a",
+   "title": "Confessions book 7",
+   "seconds": 6601
+  }
+ ],
+ "quiz": null
+}

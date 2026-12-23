@@ -1,0 +1,101 @@
+{
+ "slug": "who-is-the-archangel-gabriel",
+ "title": "Who is the Archangel Gabriel?",
+ "topic": "what-are-angels",
+ "date": "2023-06-23",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/06/Who-is-the-Archangel-Gabriel-720.mp4",
+   "poster": "/content/images/2023/06/media-thumbnail-ember382.jpg"
+  },
+  {
+   "t": "p",
+   "html": "Only four appearances of Gabriel are recorded: In Daniel 8, he explains the vision of the horned ram as portending the destruction of the Persian Empire by the Macedonian Alexander the Great, after whose death the kingdom will be divided up among his generals, from one of whom will spring Antiochus Epiphanes. In chapter 9, after Daniel had prayed for Israel, we read that &quot;the man Gabriel . . . . flying swiftly touched me&quot; and he communicated to him the mysterious prophecy of the &quot;seventy weeks&quot; of years which should elapse before the coming of Christ. In chapter 10, it is not clear whether the angel is Gabriel or not, but at any rate we may apply to him the marvelous description in verses 5 and 6. In the New Testament he foretells to Zachary the birth of the Precursor, and to Mary that of the Savior."
+  },
+  {
+   "t": "p",
+   "html": "Thus he is throughout the angel of the Incarnation and of Consolation, and so in Christian tradition Gabriel is ever the angel of mercy while Michael is rather the angel of judgment. At the same time, even in the Bible, Gabriel is, in accordance with his name, the angel of the Power of God, and it is worth while noting the frequency with which such words as &quot;great&quot;, &quot;might&quot;, &quot;power&quot;, and &quot;strength&quot; occur in the passages referred to above. The Jews indeed seem to have dwelt particularly upon this feature in Gabriel's character, and he is regarded by them as the angel of judgment, while Michael is called the angel of mercy. Thus they attribute to Gabriel the destruction of Sodom and of the host of Sennacherib, though they also regard him as the angel who buried Moses, and as the man deputed to mark the figure Tau on the foreheads of the elect (Ezekiel 9:4). In later Jewish literature the names of angels were considered to have a peculiar efficacy, and the British Museum possesses some magic bowls inscribed with Hebrew, Aramaic, and Syriac incantations in which the names of Michael, Raphael, and Gabriel occur. These bowls were found at Hillah, the site of Babylon, and constitute an interesting relic of the Jewish captivity. In apocryphal Christian literature the same names occur, cf. Enoch, ix, and the Apocalypse of the Blessed Virgin."
+  },
+  {
+   "t": "p",
+   "html": "As remarked above, Gabriel is mentioned only twice in the New Testament, but it is not unreasonable to suppose with Christian tradition that it is he who appeared to St. Joseph and to the shepherds, and also that it was he who &quot;strengthened&quot; Our Lord in the garden (cf. the Hymn for Lauds on 24 March). Gabriel is generally termed only an archangel, but the expression used by St. Raphael, &quot;I am the angel Raphael, one of the seven, who stand before the Lord&quot; (Tobit 12:15) and St. Gabriel's own words, &quot;I am Gabriel, who stand before God&quot; (Luke 1:19), have led some to think that these angels must belong to the highest rank; but this is generally explained as referring to their rank as the highest of God's messengers, and not as placing them among the Seraphim and Cherubim (cf. St. Thomas, I.112.3; III.30.2 ad 4um)."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Sources",
+   "id": "sources"
+  },
+  {
+   "t": "p",
+   "html": "In addition to the literature under ANGEL and in the biblical dictionaries, see PUSEY, The Prophet Daniel (London, 1868); EDERSHEIM, Jesus the Messiah (London and New York, 1890), Append. XIII; H. CROSBY, Michael and Gabriel in Homiletic Review (1890), XIX, 160-162; BARDENHEWER, Mariä-Verkündigung in Bibl. Studien, X, 496 sqq.<br>About this page"
+  },
+  {
+   "t": "p",
+   "html": "APA citation. Pope, H. (1909). St. Gabriel the Archangel. In The Catholic Encyclopedia. New York: Robert Appleton Company. Retrieved June 21, 2023 from <a href=\"http://www.newadvent.org/cathen/06330a.htm\">New Advent</a>"
+  },
+  {
+   "t": "p",
+   "html": "MLA citation. Pope, Hugh. &quot;<a href=\"http://www.newadvent.org/cathen/06330a.htm\">St. Gabriel the Archangel</a>.&quot; The Catholic Encyclopedia. Vol. 6. New York: Robert Appleton Company, 1909. 21 Jun. 2023"
+  },
+  {
+   "t": "p",
+   "html": "Transcription. This article was transcribed for New Advent by Sean Hyland."
+  },
+  {
+   "t": "p",
+   "html": "Ecclesiastical approbation. Nihil Obstat. September 1, 1909. Remy Lafort, Censor. Imprimatur. +John M. Farley, Archbishop of New York."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "In Christian tradition, Gabriel is known as the angel of...",
+    "options": [
+     "Mercy and consolation",
+     "War against Satan",
+     "Healing"
+    ],
+    "answer": 0,
+    "why": "\"He is throughout the angel of the Incarnation and of Consolation, and so in Christian tradition Gabriel is ever the angel of mercy while Michael is rather the angel of judgment.\""
+   },
+   {
+    "type": "choice",
+    "question": "What does Gabriel inform Mary about?",
+    "options": [
+     "A great calamity",
+     "The birth of the Savior",
+     "A secret message for the believers"
+    ],
+    "answer": 1,
+    "why": "Gabriel informs Mary about the birth of the Savior, Jesus Christ. This significant announcement highlights Gabriel's role as an important messenger of God in the Bible."
+   },
+   {
+    "type": "choice",
+    "question": "What is Gabriel associated with in Jewish tradition?",
+    "options": [
+     "The creation of the world",
+     "Angel of judgment",
+     "The parting of the Red Sea"
+    ],
+    "answer": 1,
+    "why": "In Jewish tradition, Gabriel is associated with judgment, while Michael is the angel of mercy. He is linked to events such as the destruction of Sodom, the army of Sennacherib, the burial of Moses, and marking the figure Tau on the foreheads of the elect."
+   },
+   {
+    "type": "choice",
+    "question": "In which non-biblical Christian literature do the names Michael, Raphael, and Gabriel appear?",
+    "options": [
+     "The Gospel of Thomas",
+     "The Nag Hammadi Library",
+     "Enoch and the Apocalypse of the Blessed Virgin"
+    ],
+    "answer": 2,
+    "why": "The names of angels Michael, Raphael, and Gabriel appear in non-biblical Christian literature such as Enoch and the Apocalypse of the Blessed Virgin. The names are believed to hold special power and significance in both Jewish and Christian traditions."
+   }
+  ]
+ }
+}

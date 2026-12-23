@@ -616,6 +616,9 @@
     const bed = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.01, 8), new THREE.MeshLambertMaterial({ color: "#2d608a" })); bed.position.set(fx, 0.912, fz); scene.add(bed);
     const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.02, 8), new THREE.MeshLambertMaterial({ color: "#58ace8", emissive: new THREE.Color("#204868"), transparent: true, opacity: 0.74, depthWrite: false }));
     pool.position.set(fx, 0.926, fz); pool.renderOrder = 2; scene.add(pool);
+    // `water: real` on the room (the grown-up lessons): a dark, clear, moving surface (core.js `water`)
+    const real = opts.water === "real" ? root.LessonCore.water.surface(THREE, pool, { r: 0.36, top: 0.012 }) : null;
+    if (real) bed.material.color.set("#16323e");
     const fontRip = new THREE.Mesh(new THREE.RingGeometry(0.12, 0.16, 16), new THREE.MeshBasicMaterial({ color: "#eefbff", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
     fontRip.rotation.x = -Math.PI / 2; fontRip.position.set(fx, 0.938, fz); fontRip.renderOrder = 3; scene.add(fontRip);
     // the tall Easter candle beside the font
@@ -649,13 +652,15 @@
         close: { pos: [-0.08, 1.62, 0.62], look: [0.22, 0.82, -0.62] },
       },
       parts: { ...(base.parts || {}), "font.water": { fade: 3, set(v) { pour = v; } } },
+      water: real,                                                            // with `water: real`: its `falls` is where water drops in (baptism-west sets it)
       tick(t, idle) {
         base.tick(t, idle);
         flame.scale.y = 1 + Math.sin(idle * 11) * 0.15;
         pool.position.y = 0.926 + Math.sin(idle * 2.2) * 0.004;
         const pouring = pour > 0 && pour < 1;
         const fr = (idle * 1.1) % 1;
-        fontRip.visible = pouring || pour > 0;
+        if (real) real.tick(idle);
+        fontRip.visible = !real && (pouring || pour > 0);
         fontRip.scale.setScalar(pouring ? 0.6 + fr * 1.4 : 0.8 + 0.12 * Math.sin(idle * 2.6));
         fontRip.material.opacity = pouring ? 0.72 * (1 - fr) : 0.35 * pour;
         drops.forEach((d, i) => {

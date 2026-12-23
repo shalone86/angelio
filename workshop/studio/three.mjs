@@ -76,9 +76,16 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
   }
 
   /** The 3D player page: the studio's Preview tab, and (with export=1) the page that makes the video. */
-  function page(id, {exporting, poster = false}) {
+  function page(id, {exporting, poster = false, as = null}) {
     const {lesson} = build(id, {preview: !exporting && !poster});
     if (poster) lesson.badge = '';
+    // a course's thumbnail (his wish, Dec 22, 2026: "we also need course thumbnails"): one of its lessons at a
+    // chosen second, with the course's name large in place of the lesson's (/three?poster=1&title=…&kicker=…&at=…&side=…)
+    if (poster && as) {
+      if (as.title) lesson.title = as.title;
+      if (as.kicker != null) lesson.kicker = as.kicker;
+      if (as.at != null) lesson.poster = {...lesson.poster, at: as.at, ...(as.side ? {side: as.side} : {})};
+    }
     const json = JSON.stringify(lesson).replace(/</g, '\\u003c');
     const kits = kitNames(lesson).filter((k) => fs.existsSync(path.join(THREE_DIR, 'kits', `${k}.js`)))
       .map((k) => `<script src="/three/kits/${k}.js?v=${mtime(path.join(THREE_DIR, 'kits', `${k}.js`))}"></script>`).join('\n');
@@ -241,7 +248,9 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
       return true;
     }
     if (p === '/three') {
-      const html = page(id, {exporting: url.searchParams.get('export') === '1', poster: url.searchParams.get('poster') === '1'});
+      const q = url.searchParams, num = (v) => (v != null && Number.isFinite(+v) ? +v : null);
+      const as = q.has('title') || q.has('at') ? {title: q.get('title'), kicker: q.get('kicker'), at: num(q.get('at')), side: q.get('side') === 'right' ? 'right' : q.get('side') === 'left' ? 'left' : null} : null;
+      const html = page(id, {exporting: q.get('export') === '1', poster: q.get('poster') === '1', as});
       res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
       res.end(html);
       return true;

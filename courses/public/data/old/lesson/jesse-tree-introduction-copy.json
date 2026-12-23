@@ -1,0 +1,95 @@
+{
+ "slug": "jesse-tree-introduction-copy",
+ "title": "What is a Jesse Tree?",
+ "topic": "what-is-advent",
+ "date": "2023-11-21",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Short-Version-What-is-the-Jesse-Tree.mp4",
+   "poster": "/content/media/2023/11/Short-Version-What-is-the-Jesse-Tree_thumb.jpg"
+  },
+  {
+   "t": "hr"
+  },
+  {
+   "t": "toggle",
+   "title": "FULL SCRIPT",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "The Jesse tree is a traditional and popular way of connecting the Advent season with the history of God's faithfulness across the Old Testament. The ornaments on the Jesse tree tell the story of God over a span of four thousand years leading up to the birth of Jesus."
+    },
+    {
+     "t": "p",
+     "html": "The Jesse tree takes its name from Isaiah 11:1: “There shall come forth a shoot from the stump of Jesse, and a branch shall grow out of his roots.” Since the Middle Ages, artists have shown Jesus’ family tree growing from Jesse, the father of King David, in stained glass windows, carvings and illuminated manuscripts. The Advent Jesse tree, a small tree or branch hung with ornaments for the people and prophecies that lead up to Jesus’ birth, grew out of that old image. Many parishes and families make Jesse trees during Advent to remind themselves of these events as they prepare for Christmas."
+    },
+    {
+     "t": "p",
+     "html": "There isn't an official set of ornaments or events for the Jesse tree, and you will find many different combinations online. Also, Advent can vary from 22 up to 28 days. So, You should find what works best for you and your family. If you'd like to follow along with our list, here are the days and ornaments. We've also provided a printout on <a href=\"/lesson/downloads/\">this page</a>."
+    },
+    {
+     "t": "p",
+     "html": "First week of Advent<br>Sunday: Creation (World ornament)<br>Mon: Adam &amp; Eve (Apple ornament)<br>Tues: Noah (Ark ornament)<br>Wed: Abraham (Starry Sky ornament)<br>Thurs: Isaac (Ram ornament)<br>Fri: Jacob (Ladder ornament)<br>Sat: Joseph (Colorful Coat ornament)"
+    },
+    {
+     "t": "p",
+     "html": "Second Week of Advent<br>Sunday: Moses (Ten Commandments ornament)<br>Mon: Israelites (Tent or Shaddai ornament)<br>Tue: Joshua (ram's horn ornament)<br>Wed: Ruth (grain ornament)<br>Thu: Samuel (Lamp ornament)<br>Fri: David (Harp ornament)<br>Sat: King David (shepherd staff or crown ornament)"
+    },
+    {
+     "t": "p",
+     "html": "Third Week of Advent<br>Sun: Solomon (gold crown or temple ornament)<br>Mon: Elijah (Raven ornament)<br>Tue: Isaiah (Tongs and Hot Coals ornament)<br>Wed: Esther (A Heart or Staff ornament)<br>Thu: Nehemiah (a wall or church ornament)<br>Fri: Prophecy of Christ (the sky at dawn ornament)<br>Sat: Zechariah (censer or jewish priest ornament)"
+    },
+    {
+     "t": "p",
+     "html": "Fourth Week of Advent<br>Sun: Prophecy to Mary (angel)<br>Mon: Virgin Mary (lily)<br>Tue: Elizabeth (two women)<br>Wed: John the Baptist (shell)<br>Thu: Joseph (carpenter tools)<br>Fri: Magi (star)<br>Sat: Nativity (manger with baby Jesus)"
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What does the Jesse Tree connect Advent with?",
+    "options": [
+     "God's faithfulness across the Old Testament",
+     "The lives of the twelve apostles",
+     "The history of the Church after Pentecost"
+    ],
+    "answer": 0,
+    "why": "\"The Jesse tree is a traditional and popular way of connecting the Advent season with the history of God's faithfulness across the Old Testament.\""
+   },
+   {
+    "type": "truefalse",
+    "question": "There is one official set of ornaments that every Jesse Tree must use.",
+    "answer": false,
+    "why": "False. \"There isn't an official set of ornaments or events for the Jesse tree.\""
+   },
+   {
+    "type": "choice",
+    "question": "In this course, what ornament is used for Noah?",
+    "options": [
+     "An ark",
+     "An apple",
+     "A ladder"
+    ],
+    "answer": 0,
+    "why": "The list: \"Tues: Noah (Ark ornament).\""
+   },
+   {
+    "type": "choice",
+    "question": "How long can Advent last?",
+    "options": [
+     "From 22 to 28 days",
+     "Exactly 40 days",
+     "Exactly 30 days"
+    ],
+    "answer": 0,
+    "why": "\"Advent can vary from 22 up to 28 days.\""
+   }
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "slug": "february-25th-class",
+ "title": "Augustine's Confessions Class, Book 04, February 25th Class",
+ "topic": "augustine-class-with-father-kluge",
+ "date": "2023-03-16",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "embed",
+   "host": "youtube",
+   "src": "https://www.youtube-nocookie.com/embed/MMNi9HKxXKw",
+   "title": "Augustine Class February 25 2023"
+  },
+  {
+   "t": "p",
+   "html": "Audio only"
+  },
+  {
+   "t": "bookmark",
+   "url": "https://sdcason.com/content/media/2023/02/Confessions-book-4.m4a",
+   "title": "Confessions book 4",
+   "about": "Listen on sdcason.com · 117 min"
+  }
+ ],
+ "quiz": null
+}

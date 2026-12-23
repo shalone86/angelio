@@ -91,7 +91,7 @@
   // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
   // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
   /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
-  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5 };
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5, "pray-stand": 1, lay: 1, anoint: 7, "anoint-low": 7, "anoint-child": 7, offer: 9, elevate: 1, bow: 4 };
   /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
   const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], bless: [7], pour: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
   const HAND = "#00ff00";                                         // his hand voxel in a hold pose: held things sit on it
@@ -158,6 +158,16 @@
         ids.point = [L.push(apply(L[0], { add: d.add.filter(arm), del: d.del.filter(arm) })) - 1];
       }
     }
+    // A tall body (the grown-up host, docs/wip/adult-look) may carry more: 13 and 14 are the walk's in-between frames
+    // (each foot coming through), played stride, through, stride, through; 15 is praying standing up (`pray-stand`).
+    // A body without them walks on his two frames, and stands.
+    if (has(13) && has(14)) ids.walk = [2, 13, 3, 14];
+    if (has(15)) ids["pray-stand"] = [15];
+    // 16 to 21, for the other sacraments (Dec 23, 2026): both hands laid on the head of someone kneeling (`lay`); the
+    // right hand held out to anoint a forehead (`anoint`; `anoint-low`: of someone lying in bed; `anoint-child`, 23: of a
+    // child in someone's arms); a child held out over
+    // the font (`offer`); water poured from a shell (`pour`, in place of the reach frame); the Host raised (`elevate`).
+    for (const [name, i] of [["lay", 16], ["anoint", 17], ["anoint-low", 18], ["offer", 19], ["pour", 20], ["elevate", 21], ["bow", 22], ["anoint-child", 23]]) if (has(i)) ids[name] = [i];
     // The sign of the cross (his picks, Dec 20): his stand frame with only the right arm moved, the same sleeves and one
     // hand, never longer. Four frames: forehead (the hand reaches the middle of the face), chest, left shoulder, right
     // shoulder. A child's arm is a sleeve and a hand. Found from his eyes; a body without that arm just stands.
@@ -243,7 +253,9 @@
       const kind = !A ? null : A.tap ? "tap" : A.build ? "build" : A.write ? "teach" : "choose";
       const n = kind === "build" ? A.build.length : kind === "tap" && Array.isArray(A.tap) ? A.tap.length : 1;   // tap: [a, b, b]: several taps, one after another
       const auto = A ? A.auto ?? 1.5 : 0, gap = A ? A.gap ?? 1.2 : 0;
-      const dur = A ? spoken + auto + (n - 1) * gap + (A.hold ?? 3) : Math.max(spoken + (s.pad ?? 0.5), s.hold ?? 0);
+      // (a quotation that takes the whole picture, `quotes: motion`, stays a moment after its last word: its source comes in then)
+      const rest = lesson.quotes === "motion" && s.quote && s.quote.motion !== "off" ? 1.9 : 0.5;
+      const dur = A ? spoken + auto + (n - 1) * gap + (A.hold ?? 3) : Math.max(spoken + (s.pad ?? rest), s.hold ?? 0);
       const sec = { id: s.id, t0: t, t1: t + dur, words, spoken, audio: s.audio, say: s.say, quote: s.quote, src: s, recapOf: s.recapOf, speaks: (s.speaks || []).map(([a, b, who, as]) => [t + a, t + b, who, as]) };
       if (s.recap === "all") recapAt = t;
       if (A) {
@@ -306,8 +318,10 @@
     box(x0, y0, z0, x1, y1, z1, c) { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) this.set(x, y, z, c); }
     mesh(THREE, size, opts = {}) {
       const list = [...this.m.values()];
-      const geo = new THREE.BoxGeometry(size, size, size);
       const mat = opts.material ?? new THREE.MeshLambertMaterial({ color: 0xffffff, ...opts.mat });   // opts.material: its own (e.g. gold foil)
+      const field = SMOOTH && !opts.material ? skinField([list], false) : null;   // a smooth lesson: one skin, not a pile of cubes (props keep flat faces)
+      if (field) { const sk = skinMesh(THREE, field, 0, list, size, mat, [-0.5, -0.5, -0.5]); sk.castShadow = opts.shadow !== false; sk.receiveShadow = true; return sk; }
+      const geo = new THREE.BoxGeometry(size, size, size);
       const mesh = new THREE.InstancedMesh(geo, mat, list.length);
       const m4 = new THREE.Matrix4(), col = new THREE.Color();
       list.forEach(([x, y, z, c], i) => {
@@ -321,12 +335,123 @@
       return mesh;
     }
   }
+  /** A model's blocks ([[x, y, z, color]], middles at (x, y, z) * size) as one mesh: cubes, or one skin in a smooth lesson
+   *  (`smooth`: as `stage.smooth`, to ask for it whatever the lesson says). */
+  function blocks(THREE, cells, size, mat = new THREE.MeshLambertMaterial({ color: 0xffffff }), smooth) {
+    const sm = smooth === undefined ? SMOOTH : smoothOf(smooth), field = sm ? skinField([cells], sm.soft > 0, sm.round) : null;
+    if (field) return skinMesh(THREE, field, 0, cells, size, mat, [0, 0, 0], sm.soft);
+    const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(size, size, size), mat, cells.length), m4 = new THREE.Matrix4(), col = new THREE.Color();
+    cells.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * size, y * size, z * size); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
+    return mesh;
+  }
   const tint = (hex, amt) => (x, y, z) => {
     const n = parseInt(hex.slice(1), 16), k = 1 + (hash(x, y, z) - 0.5) * 2 * amt;
     const ch = (v) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, "0");
     return "#" + ch((n >> 16) & 255) + ch((n >> 8) & 255) + ch(n & 255);
   };
 
+  // ───────── the smooth look: one skin instead of a pile of cubes ─────────
+  // His note (Dec 21, 2026): "the voxels are all shaded and look like individual voxels, how do we make it look more
+  // smooth?" A pile of cubes has a hidden face between every two blocks, and each one fights the surface for the pixels
+  // along its edge: a fine grid over every sweater, face and altar cloth. A lesson with `stage.smooth` draws its voxel
+  // people and props as ONE SKIN: only the faces that show, joined corner to corner (no seams, fewer triangles).
+  // `smooth: soft` (or a number 0 to 1) also lets the light fall as on a rounded shape: each corner leans the way the
+  // whole model slopes there, not the way its own block faces. Lessons without it are drawn exactly as before.
+  let SMOOTH = null;                                                       // the lesson being built: null, or { soft: 0 to 1, round: passes }
+  const smoothOf = (v) => (v == null || v === false ? null : v === "soft" ? { soft: 1, round: 0 } : v === "round" ? { soft: 1, round: 3 }
+    : typeof v === "number" ? { soft: clamp(v), round: 0 } : typeof v === "object" ? { soft: clamp(v.soft ?? 0), round: v.round ?? 0 } : { soft: 0, round: 0 });
+  /** What a skin needs to know of the whole model: which blocks are where (parts: [cells, cells…], e.g. body and head,
+   *  so a part knows what it touches), and for a soft skin the way the surface leans. Null when the blocks aren't on
+   *  one grid (or the model is huge): the caller draws cubes then. */
+  function skinField(parts, soft, round = 0) {
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (const cells of parts) for (const c of cells) for (let a = 0; a < 3; a++) { if (c[a] < lo[a]) lo[a] = c[a]; if (c[a] > hi[a]) hi[a] = c[a]; }
+    if (!(hi[0] >= lo[0])) return null;
+    const P = 3, n = [0, 1, 2].map((a) => Math.round(hi[a] - lo[a]) + 1 + 2 * P), N = n[0] * n[1] * n[2];
+    if (N > 6e6) return null;
+    const S = [1, n[0], n[0] * n[1]], occ = new Uint8Array(N);
+    const cell = (c) => { let i = 0; for (let a = 0; a < 3; a++) { const k = Math.round(c[a] - lo[a]); if (Math.abs(c[a] - lo[a] - k) > 1e-6) return -1; i += (k + P) * S[a]; } return i; };
+    for (let p = 0; p < parts.length; p++) for (const c of parts[p]) { const i = cell(c); if (i < 0) return null; occ[i] = p + 1; }
+    let lean = null;
+    if (soft) {                                                            // how much stuff is near each block: blurred twice, about two blocks wide
+      let d = Float32Array.from(occ, (v) => (v ? 1 : 0));
+      for (let pass = 0; pass < 2; pass++) for (const s of S) { const b = new Float32Array(N); for (let i = s; i < N - s; i++) b[i] = (d[i - s] + d[i] + d[i + s]) / 3; d = b; }
+      lean = d;
+    }
+    // round: the corners themselves move (the steps of an arm become a slope). Each corner goes toward the middle of the
+    // corners joined to it, then a little back out, so the model doesn't shrink (Taubin's two steps), `round` times.
+    let moved = null;
+    if (round > 0) {
+      const pts = new Map(), q = [0, 0, 0], ids = [0, 0, 0, 0];
+      for (const cells of parts) for (const c of cells) {
+        const i = cell(c);
+        for (let a = 0; a < 3; a++) for (let s = -1; s <= 1; s += 2) {
+          if (occ[i + s * S[a]]) continue;
+          const u = (a + 1) % 3, v = (a + 2) % 3;
+          [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([du, dv], k) => {
+            q[a] = Math.round(c[a] - lo[a]) + (s > 0 ? 1 : 0); q[u] = Math.round(c[u] - lo[u]) + du; q[v] = Math.round(c[v] - lo[v]) + dv;
+            const id = (q[0] + P) + (q[1] + P) * S[1] + (q[2] + P) * S[2]; ids[k] = id;
+            if (!pts.has(id)) pts.set(id, { p: [q[0], q[1], q[2]], o: [q[0], q[1], q[2]], n: new Set() });
+          });
+          for (let k = 0; k < 4; k++) { pts.get(ids[k]).n.add(ids[(k + 1) % 4]); pts.get(ids[(k + 1) % 4]).n.add(ids[k]); }
+        }
+      }
+      for (let it = 0; it < round; it++) for (const f of [0.5, -0.53]) {
+        const next = new Map();
+        for (const [id, pt] of pts) { const m = [0, 0, 0]; for (const nb of pt.n) { const o = pts.get(nb).p; m[0] += o[0]; m[1] += o[1]; m[2] += o[2]; } const k = f / pt.n.size; next.set(id, [pt.p[0] * (1 - f) + m[0] * k, pt.p[1] * (1 - f) + m[1] * k, pt.p[2] * (1 - f) + m[2] * k]); }
+        for (const [id, pt] of pts) pt.p = next.get(id);
+      }
+      moved = new Map(); for (const [id, pt] of pts) moved.set(id, [pt.p[0] - pt.o[0], pt.p[1] - pt.o[1], pt.p[2] - pt.o[2]]);
+    }
+    return { lo, P, S, occ, cell, lean, moved };
+  }
+  /** One part of a model as a skin. cells: [[x, y, z, color]] (middles at (x, y, z) - origin, times V); `part` is its place
+   *  in the field's parts. `mesh.setColorAt(j, color)` repaints block j (the sad eye uses it), as on an InstancedMesh. */
+  function skinMesh(THREE, field, part, cells, V, mat, origin = [0, 0, 0], soft = 0) {
+    const { lo, P, S, occ, cell, lean, moved } = field, id = part + 1, col = new THREE.Color();
+    const pos = [], nor = [], rgb = [], idx = [], faces = new Array(cells.length), g3 = [0, 0, 0], p = [0, 0, 0], q = [0, 0, 0];
+    cells.forEach((c, j) => {
+      const i = cell(c); col.set(c[3]);
+      for (let a = 0; a < 3; a++) for (let s = -1; s <= 1; s += 2) {
+        const nb = occ[i + s * S[a]];
+        if (nb === id) continue;                                           // a block of this part is there: no face
+        const u = (a + 1) % 3, v = (a + 2) % 3, base = pos.length / 3;
+        for (const [du, dv] of s > 0 ? [[0, 0], [1, 0], [1, 1], [0, 1]] : [[0, 0], [0, 1], [1, 1], [1, 0]]) {
+          // corners counted in whole steps from the model's low corner, so two blocks get the very same number for a shared corner
+          q[a] = Math.round(c[a] - lo[a]) + (s > 0 ? 1 : 0); q[u] = Math.round(c[u] - lo[u]) + du; q[v] = Math.round(c[v] - lo[v]) + dv;
+          for (let k = 0; k < 3; k++) p[k] = lo[k] - 0.5 + q[k];
+          const ci = (q[0] + P) + (q[1] + P) * S[1] + (q[2] + P) * S[2], mv = moved && moved.get(ci);
+          if (mv) for (let k = 0; k < 3; k++) p[k] += mv[k];              // a rounded model: the corner has moved
+          if (nb) p[a] -= s * 0.03;                                        // where it touches another part (head on neck): a hair inside, so it never fights the surface
+          pos.push((p[0] - origin[0]) * V, (p[1] - origin[1]) * V, (p[2] - origin[2]) * V);
+          g3[0] = g3[1] = g3[2] = 0; g3[a] = s;
+          if (lean && soft > 0 && !nb) {                                   // lean away from where the stuff is
+            let gx = 0, gy = 0, gz = 0;
+            for (let m = 0; m < 4; m++) {
+              const e = m & 1, f = m >> 1;
+              gx += lean[ci - e * S[1] - f * S[2]] - lean[ci - S[0] - e * S[1] - f * S[2]];
+              gy += lean[ci - e * S[0] - f * S[2]] - lean[ci - S[1] - e * S[0] - f * S[2]];
+              gz += lean[ci - e * S[0] - f * S[1]] - lean[ci - S[2] - e * S[0] - f * S[1]];
+            }
+            const L = Math.hypot(gx, gy, gz), w = [-gx / L, -gy / L, -gz / L];
+            if (L > 1e-6 && w[a] * s > 0.15) { for (let k = 0; k < 3; k++) g3[k] = g3[k] * (1 - soft) + w[k] * soft; const M = Math.hypot(...g3); for (let k = 0; k < 3; k++) g3[k] /= M; }
+          }
+          nor.push(g3[0], g3[1], g3[2]); rgb.push(col.r, col.g, col.b);
+        }
+        idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+        (faces[j] || (faces[j] = [])).push(base);
+      }
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pos), 3));
+    geo.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(nor), 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(rgb), 3));
+    geo.setIndex(new THREE.BufferAttribute(new (pos.length / 3 > 65535 ? Uint32Array : Uint16Array)(idx), 1));
+    mat.vertexColors = true;
+    const mesh = new THREE.Mesh(geo, mat); mesh.userData.oneSkin = true;   // (userData.skin is the moving hair's, further down)
+    mesh.setColorAt = (j, c) => { const ca = geo.attributes.color; for (const b of faces[j] || []) for (let k = 0; k < 4; k++) ca.setXYZ(b + k, c.r, c.g, c.b); ca.needsUpdate = true; };
+    return mesh;
+  }
   // ───────── soft shadows, for every lesson ─────────
   // three r128's own soft shadows blur 2 shadow-map pixels, whatever the light covers: a hard stair-stepped line. Its
   // Lambert material also takes the light of EVERY lamp away in the shadow of one, so shadows were near black.
@@ -431,6 +556,34 @@
   }
 
   // ───────── 3. the stage ─────────
+  // Caravaggio light (his wish for the grown-up lessons, Dec 21, 2026; docs/3d-tricks.md): `caravaggio: { from, at,
+  // power, angle, keep, bounce }` beside a room's `set:` (the stage, or an away place) turns the room's own lights down
+  // to `keep` and adds one strong warm spot from high on one side: the only light that casts shadows (two spot shadows
+  // in one room came out mixed up). His blocks have flat faces, so a head seen straight on is one flat tone: turn the
+  // person a little toward the light (about 0.5) and the camera sees a bright face and a dark side, which is the whole
+  // effect. The pool is aimed at heads and chests, so legs and the room fade out; `bounce` is a faint warm glow from
+  // the floor that keeps the dark side's shape. A set's lamp marked `userData.fill` (one that is only there to light a
+  // face, like the confessional's) is turned down further, or the face under it comes out white.
+  function caravaggio(THREE, scene, o) {
+    const { keep = 0.16, from = [-3.2, 3.8, 0.5], at = [0, 0.95, -0.5], power = 1.7, angle = 0.5, bounce, dark = "#0a0706" } = o && typeof o === "object" ? o : {};
+    scene.traverse((l) => { if (l.isLight) { l.intensity *= l.userData && l.userData.fill ? 0.2 : l.isPointLight ? 0.7 : keep; l.castShadow = false; } });
+    scene.background = new THREE.Color(dark); scene.fog = new THREE.Fog(dark, 7, 18);
+    const key = new THREE.SpotLight("#ffe0b4", power, 16, angle, 0.8, 1.0);
+    key.position.set(...from); key.target.position.set(...at);
+    key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0008; key.shadow.normalBias = 0.012; key.shadow.radius = 2.5;
+    key.shadow.camera.near = 1; key.shadow.camera.far = 14;      // a tight range, or the blocks speckle
+    scene.add(key, key.target);
+    if (bounce) { const b = new THREE.PointLight("#b5602c", 0.5, 4.5, 1.4); b.position.set(...bounce); scene.add(b); }
+  }
+  /** A room from its spec (the stage, or one away place): the set, the lesson's own `marks:` and `shots:` added to the
+   *  set's (so a lesson can stand people and point the camera where the set's maker didn't), and `caravaggio:`. */
+  function room(THREE, scene, spec) {
+    const set = SETS[spec.set](THREE, scene, spec);
+    if (spec.marks) set.marks = { ...set.marks, ...spec.marks };
+    if (spec.shots) set.shots = { ...set.shots, ...spec.shots };
+    if (spec.caravaggio) caravaggio(THREE, scene, spec.caravaggio);
+    return set;
+  }
   /** opts.makeCanvas(w, h): a 2D canvas for the class board and pictures (the browser's by default; node passes one).
    *  opts.images: { name: image or canvas } for the lesson's real pictures (missing ones show a "your picture" card). */
   function buildStage(THREE, lesson, opts = {}) {
@@ -442,13 +595,14 @@
     scene.background = new THREE.Color("#120c1e");
     scene.fog = new THREE.Fog("#120c1e", 7, 14);
     const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
-    const set = SETS[lesson.stage.set](THREE, scene, lesson.stage);
+    SMOOTH = smoothOf(lesson.stage.smooth);                               // before any set, prop or person is built
+    const set = room(THREE, scene, lesson.stage);
     // Away scenes (`stage.away: { creation: { set: creation } }`): whole other places the lesson cuts to with a cue
     // `go: creation`, and back with `go: home`. Each is its own scene with its own camera shots and parts.
     const away = {};
     for (const [name, a] of Object.entries(lesson.stage.away || {})) {
       const sc = new THREE.Scene(); sc.background = new THREE.Color("#000000");
-      away[name] = { scene: sc, set: SETS[a.set](THREE, sc, a), spec: a };
+      away[name] = { scene: sc, set: room(THREE, sc, a), spec: a };
     }
     for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) sc.traverse((o) => { if (o.isLight && o.castShadow && o.shadow) softLight(o); });
     let active = scene;
@@ -757,6 +911,9 @@
               m.userData.localBox = lb;
             }
             b.copy(m.userData.localBox).applyMatrix4(m.matrixWorld);
+          } else if (m.userData.oneSkin) {
+            if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+            b.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
           } else b.setFromObject(m);
           box.union(b);
         });
@@ -884,8 +1041,10 @@
     const e = String(eyes || "").toLowerCase(); if (!e) return null;
     const topAll = Math.max(...cells.map((c) => c[1]));
     const eyeCells = cells.filter((c) => String(c[3]).toLowerCase() === e && c[1] > topAll - 7 * big);
-    if (!eyeCells.length || eyeCells.length > 4 * big * big) return null;
-    const top = Math.max(...eyeCells.map((c) => c[1])) + 2 * big, neck = top - 3.5 * big, key = (c) => `${c[0]},${c[1]},${c[2]}`;
+    if (!eyeCells.length || eyeCells.length > 4 * big ** 3) return null;   // his two eyes, each two deep; doubled, 8 blocks for each of his
+    // (a head drawn at double detail has eyes two rows high: its neck is half a row lower, so the whole chin row goes with the head)
+    const eyeYs = eyeCells.map((c) => c[1]), top = Math.max(...eyeYs) + 2 * big, doubled = big > 1 && Math.max(...eyeYs) - Math.min(...eyeYs) === big - 1;
+    const neck = top - 3.5 * big - (doubled ? (big - 1) / 2 : 0), key = (c) => `${c[0]},${c[1]},${c[2]}`;
     // a beard hangs a row below the chin: it goes with the head (his note on Jesse), so it never stays behind on the shirt
     const h = String(hair || "").toLowerCase(), isBeard = (c) => oldBeard?.has(c) || (h && c[1] > neck - big && c[1] <= neck && String(c[3]).toLowerCase().slice(0, 7) === h);
     // An old man's white or gray beard is painted its own color, so the hair color misses it (Peter's stayed on his shirt
@@ -936,8 +1095,10 @@
   const angelMat = (THREE) => new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.82, emissive: new THREE.Color("#fff1c8"), emissiveIntensity: 0.14 });   // gentler than the Jesse Tree (0.4): lesson rooms are bright, and 0.4 washed the faces out
   // Drawn first and writing only depth, so the see-through body shows what is behind the angel and never its own insides.
   const angelDepth = (THREE, of) => {
-    const d = new THREE.InstancedMesh(of.geometry, new THREE.MeshBasicMaterial({ colorWrite: false }), of.count);
-    d.instanceMatrix = of.instanceMatrix; d.renderOrder = 1; d.userData.ignoreBounds = true; return d;
+    const dm = new THREE.MeshBasicMaterial({ colorWrite: false });
+    const d = of.isInstancedMesh ? new THREE.InstancedMesh(of.geometry, dm, of.count) : new THREE.Mesh(of.geometry, dm);   // a skin (smooth lessons) is one plain mesh
+    if (of.isInstancedMesh) d.instanceMatrix = of.instanceMatrix;
+    d.renderOrder = 1; d.userData.ignoreBounds = true; return d;
   };
   // STANDING STILL (his picks on the try-out pages, Dec 21, 2026; docs/3d-tricks.md). Four standing poses made from his
   // stand frame the way the sign of the cross is: only the arms move, the same sleeve and hand colors. Cues: `dad: pockets`,
@@ -1124,7 +1285,7 @@
         eyeFace(cells.map(turned), baby.map(turned), { host: g, oy: 0, oz: 0, inst: mesh, list: all.map(turned), big: 1 });
         ec = ec.filter((c) => c[1] >= topEye - 1.5 * big && !has.has(`${c[0]},${c[1]},${c[2] + 1}`));     // hers: only the ones that show
       }
-      if (!ec.length || ec.length > 4 * big * big) return;
+      if (!ec.length || ec.length > 4 * big ** 3) return;
       eyeFace(cells, ec, { host: face || (split ? mesh.userData.headPivot : mesh), oy: split ? split.neck : 0, oz: split ? split.mid : 0, inst: split ? mesh.userData.headPivot.children[0] : mesh, list: split ? split.head : cells, big, flat });
     }
     /** The front eyes of a baby lying on his side in someone's arms: two single blocks, one above the other, a block of skin between them. */
@@ -1199,15 +1360,24 @@
       // seated frame turns its own head. No eyes found (or a lying figure): the head stays part of the body.
       const split = lie ? null : splitHead(drawCells, opts.eyes, tall > 12 ? 2 : 1, opts.hair);
       const torso = split ? split.body : drawCells;
-      const mesh = new THREE.InstancedMesh(geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }), torso.length);
+      // a smooth lesson (stage.smooth): body and head are each one skin; else his blocks as cubes
+      const field = SMOOTH ? skinField(split ? [split.body, split.head] : [drawCells], SMOOTH.soft > 0, SMOOTH.round) : null;
+      const lump = (list, part, oy, oz) => {
+        const mat = opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff });
+        if (field) return skinMesh(THREE, field, part, list, V, mat, [0, oy, oz], SMOOTH.soft);
+        const im = new THREE.InstancedMesh(geo, mat, list.length);
+        list.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - oy) * V, (z - oz) * V); im.setMatrixAt(j, m4); im.setColorAt(j, col.set(c)); });
+        return im;
+      };
+      const mesh = lump(torso, 0, 0, 0);
       if (split) {
-        const hm = new THREE.InstancedMesh(geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }), split.head.length), piv = new THREE.Group();
+        const hm = lump(split.head, 1, split.neck, split.mid), piv = new THREE.Group();
         piv.position.set(0, split.neck * V, split.mid * V);
-        split.head.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - split.neck) * V, (z - split.mid) * V); hm.setMatrixAt(j, m4); hm.setColorAt(j, col.set(c)); });
         split.mesh = hm; hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); if (opts.angel) hm.add(angelDepth(THREE, hm)); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V; piv.userData.wide = split.wide / 2 * V; piv.userData.z = piv.position.z; piv.userData.V = V;
       }
       if (split) {                                                      // what breathes (the two rows under the neck) and what hair may move
-        const big = tall > 12 ? 2 : 1, plan = hairPlan(split, opts.hair, big, opts.eyes), hair = plan.some((h) => h.m || h.up) ? plan : [], mine = new Set(hair.filter((h) => !h.head).map((h) => h.j));
+        // (a smooth lesson's people are one skin, not blocks that can each move: no moving hair, no breathing chest there yet)
+        const big = tall > 12 ? 2 : 1, plan = field ? [] : hairPlan(split, opts.hair, big, opts.eyes), hair = plan.some((h) => h.m || h.up) ? plan : [], mine = new Set(hair.filter((h) => !h.head).map((h) => h.j));
         if (hair.length) {
           // the hair is one skin over head and body: a corner that touches his face or hat stays on it, one below the head
           // follows its turn less and less, so nothing tears between the two
@@ -1226,13 +1396,12 @@
           mesh.userData.skin = k;
         }
         mesh.userData.split = split; mesh.userData.hair = hair; mesh.userData.waist = split.neck - 2 * big;
-        mesh.userData.chest = torso.map((c, j) => [j, c]).filter(([j, c]) => c[1] > split.neck - 2 * big && !mine.has(j));
+        mesh.userData.chest = field ? [] : torso.map((c, j) => [j, c]).filter(([j, c]) => c[1] > split.neck - 2 * big && !mine.has(j));
       }
       if (!lie) eyeParts(drawCells, split, mesh);
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
       if (cen) mesh.userData.censer = [cen[0] * V, (cen[1] + 0.6) * V, cen[2] * V];
-      torso.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
       for (const h of mesh.userData.hair || []) h.hide();             // the skin draws these
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
       if (opts.angel) mesh.add(angelDepth(THREE, mesh));
@@ -1303,7 +1472,7 @@
         // the sign of the cross plays once (0.7 s a touch) from its cue, then he stands
         const step = Math.floor(since / 0.7), sign = !walk && /^cross/.test(poseName) && S_cross(poseName) && step < 4;
         const S = sheetIds, ids = (walk ? S.walk : sign ? [S[poseName][step]] : (!/^cross/.test(poseName) && S[poseName]) || S.stand).filter((k) => extra.sheet[k]);
-        const k = walk ? Math.floor(walk.phase / Math.PI) % ids.length : Math.floor(idle / 0.6) % ids.length;
+        const k = walk ? Math.floor(walk.phase / Math.PI * ids.length / 2) % ids.length : Math.floor(idle / 0.6) % ids.length;   // two steps a turn of the phase, in two frames or four
         const m = extra.sheet[ids[k]] ?? extra.sheet[0] ?? meshes[0];
         show(m);
         if (m.userData.hand) handSpot.position.set(...m.userData.hand);
@@ -1339,7 +1508,7 @@
     const SPRINGS = [["p1", "v1", (2 * Math.PI * 1.5) ** 2, 2 * 0.2 * 2 * Math.PI * 1.5], ["p2", "v2", (2 * Math.PI * 2.6) ** 2, 2 * 0.28 * 2 * Math.PI * 2.6]];
     function life(clock, breath = 0, lean = 0) {
       const m = cur, u = m.userData;
-      if (lie || !u.split) return;
+      if (lie || !u.split || u.oneSkin) return;                        // (a smooth lesson's people stand as they were passed: no breath, lean or hair yet)
       const r = BREATH * breath, deep = BREATH_DEEP * breath;
       if (u.chest.length && (r || u.breathed)) {
         for (const [j, c] of u.chest) { hv.set(c[0] * V, (u.waist + (c[1] - u.waist) * (1 + r)) * V, c[2] * V); one.set(1 + r / 3, 1 + r, 1 + deep); m.setMatrixAt(j, m4.compose(hv, q0, one)); }
@@ -1631,9 +1800,8 @@
     statue(THREE, scene, cells, x, y, z, { S = 0.045, face = 0 } = {}) {
       if (!cells) return null;
       const f = Array.isArray(cells[0]?.[0]) ? cells[0] : cells, tall = Math.max(...f.map((c) => c[1])) + 0.5, s = S * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1);
-      const m4 = new THREE.Matrix4(), col = new THREE.Color(), mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(s, s, s), new THREE.MeshLambertMaterial({ color: 0xffffff }), f.length);
       const MARK = { "#cccc99": "#f0d8c0", "#fad689": "#f0d8c0", "#00ff00": "#f0d8c0", "#0066ff": "#2a1a10" };          // his skin and eye markers
-      f.forEach(([cx, cy, cz, c], j) => { m4.makeTranslation(cx * s, cy * s, cz * s); mesh.setMatrixAt(j, m4); const k = String(c).toLowerCase(); mesh.setColorAt(j, col.set(MARK[k] || k)); });
+      const mesh = blocks(THREE, f.map(([cx, cy, cz, c]) => { const k = String(c).toLowerCase(); return [cx, cy, cz, MARK[k] || k]; }), s);
       mesh.castShadow = true; mesh.position.set(x, y, z); mesh.rotation.y = face; scene.add(mesh); return mesh;
     },
     /** A votive candle in colored glass. */
@@ -2168,5 +2336,99 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, voxFigure, eyeShines, haloLight, hasHalo, HALO };
+  // ───────── water that looks like water (`water: real` beside a room's `set:`) ─────────
+  // His note on the grown-up Baptism (Dec 23, 2026): "can we get more realistic water". The kids' sets draw a font's
+  // water as a flat light-blue disc and a pour as blue cubes, which suits them. A room with `water: real` gets, from
+  // the same sets: a dark, clear surface that takes the room's light and shadows, slow swells that catch the light as
+  // moving glints, and rings spreading from wherever water falls in or a child is dipped; a pour is a thin clear thread
+  // that breaks over the head, runs off it and falls back as drops. Everything is worked out from the clock alone
+  // (nothing is remembered from frame to frame), so a video frame comes out the same whenever it is drawn.
+  const water = { surface: waterSurface, stream: waterStream };
+    /** Make a set's flat pool (an upright cylinder or disc mesh, `r` its radius) a real-looking surface. `top`: how far
+     *  the surface is over the mesh's middle. Returns { falls, tick(idle) }: set `falls` to [{ x, z, power, reach }],
+     *  the places water is falling in (or something is dipped) right now, before each tick. */
+  function waterSurface(THREE, pool, { r, top = 0.008, bright = 1 } = {}) {
+      pool.material = new THREE.MeshStandardMaterial({ color: "#0a3847", roughness: 0.2, metalness: 0.1, emissive: new THREE.Color("#03161b"), transparent: true, opacity: 0.92, depthWrite: false });
+      pool.receiveShadow = true;
+      const U = { time: { value: 0 }, mid: { value: new THREE.Vector2() }, r: { value: r }, bright: { value: bright }, rings: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) } };
+      const sheen = new THREE.Mesh(new THREE.CircleGeometry(r * 0.97, 40), new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: "varying vec3 w; void main() { vec4 p = modelMatrix * vec4(position, 1.0); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }",
+        fragmentShader: `
+          uniform float time, r, bright; uniform vec2 mid; uniform vec4 rings[6]; varying vec3 w;
+          float swell(vec2 p) {
+            float v = sin(dot(p, vec2(9.0, 5.0)) + time * 0.9) * 0.5 + sin(dot(p, vec2(-6.0, 12.0)) - time * 1.2) * 0.45
+              + sin(dot(p, vec2(17.0, -14.0)) + time * 1.7) * 0.2 + sin(dot(p, vec2(-30.0, -9.0)) - time * 2.4) * 0.07;
+            for (int i = 0; i < 6; i++) { float d = length(p - rings[i].xy) - rings[i].z; v += sin(d * 120.0) * exp(-d * d * 1100.0) * rings[i].w; }
+            return v;
+          }
+          void main() {
+            vec2 p = w.xz; float e = 0.003;
+            vec3 n = normalize(vec3((swell(p - vec2(e, 0.0)) - swell(p + vec2(e, 0.0))) * 2.6, 1.0, (swell(p - vec2(0.0, e)) - swell(p + vec2(0.0, e))) * 2.6));
+            vec3 V = normalize(cameraPosition - w);
+            // two lights it mirrors, both high up (the windows behind, the lamp's side): from where a camera stands
+            // only the slope of a swell or a ring turns one to the eye, so the glints are few and they move
+            float s1 = pow(max(dot(n, normalize(normalize(vec3(-0.15, 0.85, -0.5)) + V)), 0.0), 260.0);
+            float s2 = pow(max(dot(n, normalize(normalize(vec3(-0.5, 0.8, 0.35)) + V)), 0.0), 320.0);
+            float graze = pow(1.0 - max(dot(n, V), 0.0), 4.0), far = length(p - mid) / r;
+            float edge = 1.0 - smoothstep(0.86, 1.0, far);
+            vec3 col = vec3(1.0, 0.93, 0.8) * s1 * 0.7 + vec3(1.0, 0.86, 0.66) * s2 * 0.6 + vec3(0.5, 0.64, 0.7) * graze * 0.5
+              + vec3(0.07, 0.12, 0.12) * smoothstep(0.45, 0.95, far);               // shallower at the rim: the stone shows through
+            gl_FragColor = vec4(col * bright * edge, 1.0);
+          }` }));
+      sheen.rotation.x = -Math.PI / 2; sheen.position.y = top; sheen.renderOrder = (pool.renderOrder || 0) + 1; pool.add(sheen);
+      const P = new THREE.Vector3();
+      const me = { falls: [], tick(idle) {
+        U.time.value = idle; pool.getWorldPosition(P); U.mid.value.set(P.x, P.z);
+        let n = 0;
+        for (const f of me.falls || []) for (let j = 0; j < 3 && n < 6; j++, n++) {
+          const k = (idle * (f.rate || 0.8) + j / 3) % 1;
+          U.rings.value[n].set(f.x, f.z, 0.015 + k * (f.reach || 0.3), (f.power ?? 0.5) * (1 - k) * Math.min(1, k * 8));
+        }
+        for (; n < 6; n++) U.rings.value[n].set(0, 0, 0, 0);
+      } };
+      return me;
+  }
+    /** A pour of clear water. `draw(u, idle, o)`: u is how far through one pouring (0 to 1; below 0: none), o = { from,
+     *  to, run, off, floor }: from the hand down to the crown of the head, off the head the way `run` points (an angle,
+     *  as a `face`), `off` meters along, then falling to `floor` (the pool's height). Returns the place it falls in. */
+  function waterStream(THREE, scene, n = 220) {
+      const mat = new THREE.MeshStandardMaterial({ color: "#d5ecf8", roughness: 0.06, metalness: 0, emissive: new THREE.Color("#3f7da3"), emissiveIntensity: 0.4, transparent: true, opacity: 0.52, depthWrite: false });
+      const geo = new THREE.SphereGeometry(1, 7, 5), UP = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3();
+      const drops = Array.from({ length: n }, () => { const m = new THREE.Mesh(geo, mat); m.visible = false; m.renderOrder = 4; scene.add(m); return m; });
+      const R = 6, T = Math.round(n * 0.27), per = Math.floor((n * 0.58) / R), S = per * R;   // the thread; six rivulets off the head; the rest splash
+      const put = (m, a, b, r, long) => {                                           // a drop at b, drawn out along the way it moves (from a)
+        m.visible = true; m.position.set(b[0], b[1], b[2]); m.scale.set(r, r * long, r);
+        d.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); if (d.lengthSq() > 1e-12) m.quaternion.setFromUnitVectors(UP, d.normalize());
+      };
+      return { draw(u, idle, { from, to, run = 0, off = 0.13, floor = 0 }) {
+        const [HX, HY, HZ] = from, [CX, CY, CZ] = to, thread = u >= 0 && u < 0.72, runs = u >= 0.06 && u < 0.92;
+        drops.forEach((m, i) => {
+          if (i < T) {                                                               // falling from the hand: faster and thinner as it goes
+            if (!thread) { m.visible = false; return; }
+            const at = (k) => [HX + (CX - HX) * k + Math.sin(idle * 9 + k * 14) * 0.002, HY + (CY - HY) * k * k, HZ + (CZ - HZ) * k + Math.cos(idle * 7 + k * 11) * 0.002];
+            const k = (idle * 1.9 + i / T) % 1;
+            put(m, at(Math.max(0, k - 0.02)), at(k), 0.008 - k * 0.002, 2.2 + k * 1.6);
+          } else if (i < T + S) {                                                    // six rivulets over the head, off its edge, down into the font as drops
+            if (!runs) { m.visible = false; return; }
+            const j = (i - T) % R, o = Math.floor((i - T) / R);
+            const a = run + (j - (R - 1) / 2) * 0.3 + (hash(j, 3, 1) - 0.5) * 0.12, reach = off * (0.75 + hash(j, 7, 2) * 0.5), sx = Math.sin(a), sz = Math.cos(a);
+            const at = (k) => {
+              if (k < 0.75) { const q = k / 0.75; return [CX + sx * reach * q, CY + 0.012 - q * q * 0.05, CZ + sz * reach * q]; }
+              const q = (k - 0.75) / 0.25, y0 = CY - 0.038;
+              return [CX + sx * (reach + 0.02 * q), y0 - (y0 - floor) * q * q, CZ + sz * (reach + 0.02 * q)];
+            };
+            const k = (idle * 0.55 + o / per + hash(j, 1, 5)) % 1;
+            put(m, at(Math.max(0, k - 0.02)), at(k), k < 0.75 ? 0.004 : 0.0046, k < 0.75 ? 3 : 1.8 + (k - 0.75) * 6);
+          } else {                                                                   // small drops jumping where it lands on the head
+            if (!thread) { m.visible = false; return; }
+            const h = hash(i, 5, 1), g = hash(i, 9, 2), k = (idle * 2.4 + h * 5) % 1, b = g * 6.283, out = 0.015 + k * (0.02 + h * 0.035);
+            m.position.set(CX + Math.cos(b) * out, CY + 0.01 + Math.sin(k * Math.PI) * (0.015 + g * 0.03), CZ + Math.sin(b) * out);
+            m.visible = true; m.scale.setScalar(0.003 + h * 0.002); m.quaternion.identity();
+          }
+        });
+        return runs && floor > 0 ? [{ x: CX + Math.sin(run) * off, z: CZ + Math.cos(run) * off, power: 0.55, reach: 0.26 }] : [];
+      } };
+  }
+
+  root.LessonCore = { compile, buildStage, room, resolveAt, SETS, PROPS, Vox, blocks, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, sheetFrames, splitHead, voxFigure, eyeShines, haloLight, hasHalo, HALO, water };
 })(typeof window !== "undefined" ? window : globalThis);

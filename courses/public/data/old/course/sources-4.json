@@ -1,0 +1,27 @@
+{
+ "slug": "sources-4",
+ "title": "Sources",
+ "topic": "saint-dymphna",
+ "date": "2023-03-17",
+ "image": "/content/images/2026/11/6414f1668fb592003d589bd8-1.png",
+ "about": "",
+ "blocks": [
+  {
+   "t": "p",
+   "html": "<strong>APA citation.</strong> Kirsch, J.P. (1909). St. Dymphna. In The Catholic Encyclopedia. New York: Robert Appleton Company. Retrieved March 17, 2023 from New Advent: http://www.newadvent.org/cathen/05221b.htm"
+  },
+  {
+   "t": "p",
+   "html": "<strong>MLA citation.</strong> Kirsch, Johann Peter. &quot;St. Dymphna.&quot; The Catholic Encyclopedia. Vol. 5. New York: Robert Appleton Company, 1909. 17 Mar. 2023 &lt;http://www.newadvent.org/cathen/05221b.htm&gt;."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Transcription.</strong> This article was transcribed for New Advent by Paul T. Crowley. <em>Dedicated to Tracy Sedin and Family.</em>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>Ecclesiastical approbation.</strong> <em>Nihil Obstat.</em> May 1, 1909. Remy Lafort, Censor. <em>Imprimatur.</em> +John M. Farley, Archbishop of New York."
+  }
+ ],
+ "quiz": null
+}

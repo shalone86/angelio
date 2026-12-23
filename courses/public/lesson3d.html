@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson · 3D lesson</title>
+<!-- The Lesson Studio's page for a 3D lesson (three/README.md): the Preview tab plays it; the Video tab makes the video
+     here (export.js). The server fills in the lesson, its kits and file versions. -->
+<style>
+:root{color-scheme:dark;--bg:#1b1229;--band:#231838;--panel:#2c2045;--ink:#fbf1e3;--muted:#cbbbe0;--gold:#f2b84b;--rose:#e58fb5;--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,'Segoe UI',sans-serif;padding:12px}
+#stage{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#120c1e;box-shadow:0 0 0 1px var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage .ov{cursor:pointer}
+#bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;border:0;background:var(--gold);color:#2a1a10;cursor:pointer;box-shadow:0 0 0 8px rgba(242,184,75,.25)}
+#bigplay svg{width:32px;height:32px;margin-left:6px}
+#waitbar{position:absolute;left:10px;top:10px;transform:none;pointer-events:none;white-space:nowrap;display:flex;gap:8px;align-items:center;background:rgba(20,12,32,.82);border-radius:99px;padding:5px 5px 5px 12px;font-weight:800;font-size:13px}
+#waitbar button{pointer-events:auto;font:800 13px Nunito,sans-serif;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:5px 11px;cursor:pointer}
+@media (max-width:640px){#waitbar{left:4px;top:4px;gap:4px;padding:2px 3px 2px 7px;font-size:9px}#waitbar button{font-size:9px;padding:2px 6px}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px}
+.btn{font:800 15px Nunito,sans-serif;border-radius:10px;border:0;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:#2a1a10}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+#play{min-width:96px}
+#time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700;white-space:nowrap}
+.track{position:relative;flex:1 1 260px;height:44px;display:flex;align-items:center}
+.track input{width:100%;margin:0;accent-color:var(--gold);position:relative;z-index:1;background:transparent}
+#marks{position:absolute;left:8px;right:8px;top:0;bottom:0;pointer-events:none}
+#marks i{position:absolute;top:50%;transform:translate(-50%,-50%)}
+#marks .sec{width:2px;height:16px;background:var(--muted);opacity:.55;top:calc(50% + 14px)}
+#marks .ask{width:12px;height:12px;background:var(--rose);transform:translate(-50%,-50%) rotate(45deg);top:calc(50% + 15px)}
+#marks .ask.recap{background:var(--gold);width:9px;height:9px}
+.seg{display:inline-flex;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.seg button,.tog{font:700 14px Nunito,sans-serif;background:transparent;color:var(--muted);border:0;padding:10px 13px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+.tog{border-radius:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.tog[aria-pressed=true]{color:var(--ink);background:var(--panel)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#chips button{font:700 14px/1 ui-monospace,Menlo,Consolas,monospace;background:var(--band);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:9px 11px;cursor:pointer;min-height:36px}
+#chips button b{font:800 12px Nunito,sans-serif;color:#2a1030;background:var(--rose);border-radius:99px;padding:2px 6px;margin-left:4px}
+#chips button[aria-current=true]{color:var(--ink);border-color:var(--gold)}
+#make-box{margin-top:12px;background:var(--panel);border-radius:12px;padding:14px 16px;box-shadow:0 0 0 1px var(--line)}
+#make-box p{margin:0 0 8px;color:var(--muted)}
+progress{width:100%;height:10px;accent-color:var(--gold);margin:8px 0 4px}
+#make-msg{font-weight:700;min-height:1.5em;margin:0}
+/* `cards: missal` (the grown-up lessons; player.js adds the class): the controls as a printed missal page. */
+body.missal{--bg:#120d0a;--band:#1d1612;--panel:#241b15;--ink:#f3e8cf;--muted:#b7a58a;--gold:#d9a441;--rose:#b3231d;--line:rgba(243,232,207,.24);--serif:Missal,Georgia,'Times New Roman',serif;font:700 16px/1.5 var(--serif)}
+body.missal #stage{border-radius:3px;background:#0a0706}
+body.missal #bigplay{background:#f3e8cf;color:#b3231d;box-shadow:inset 0 0 0 5px #f3e8cf,inset 0 0 0 6px #b3231d,0 0 0 7px rgba(10,7,6,.45),0 6px 28px 8px rgba(0,0,0,.45)}
+body.missal .btn{font:800 17px var(--serif);border-radius:3px;background:#f3e8cf;color:#1b1410;box-shadow:inset 0 0 0 3px #f3e8cf,inset 0 0 0 4px #b3231d}
+body.missal .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+body.missal #time{font-weight:700}
+body.missal .track input,body.missal progress{accent-color:#e0574a} /* lighter than the rubric: Chrome then draws the unplayed line dark, not white */
+body.missal #marks .sec{background:#f3e8cf;opacity:.4}
+body.missal #marks .ask{width:11px;height:11px;box-shadow:0 0 0 1px #f3e8cf}
+body.missal #marks .ask.recap{width:8px;height:8px;background:#d9a441;box-shadow:none}
+body.missal .seg,body.missal .tog{border-radius:3px}
+body.missal .seg button,body.missal .tog{font:700 16px var(--serif)}
+body.missal .seg button[aria-pressed=true],body.missal .tog[aria-pressed=true]{color:var(--ink);background:rgba(243,232,207,.08);box-shadow:inset 0 -2px 0 #b3231d}
+body.missal .tog[aria-pressed=true]{box-shadow:inset 0 -2px 0 #b3231d,inset 0 0 0 1px var(--line)}
+body.missal #waitbar{background:rgba(243,232,207,.95);color:#1b1410;border-radius:3px;font-weight:800;font-size:14px}
+body.missal #waitbar button{font:800 14px var(--serif);color:#1b1410;border-color:#b3231d;border-radius:2px}
+@media (max-width:640px){body.missal #waitbar{font-size:11px}body.missal #waitbar button{font-size:11px}}
+body.missal #chips button{font:700 14px/1 var(--serif);border-radius:3px}
+body.missal #chips button b{font:800 12px var(--serif);color:#f3e8cf;border-radius:2px}
+body.missal #chips button[aria-current=true]{border-color:#d9a441}
+body.missal #make-box,body.missal #err{border-radius:3px!important}
+body.missal button:focus-visible,body.missal input:focus-visible{outline:2px solid #f3e8cf;outline-offset:2px}
+body.missal .seg button:focus-visible{outline-offset:-5px}
+body.missal #bigplay:focus-visible{outline-offset:10px}
+body.missal #waitbar button:focus-visible{outline-color:#b3231d;outline-offset:1px}
+#full{width:44px;padding:0;display:inline-grid;place-items:center}#full svg{width:22px;height:22px}
+/* full screen (the ⛶ button): the picture as big as the screen lets it be, the bar under it */
+body.full{height:100vh;height:100dvh;padding:8px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+body.full #stage{flex:none;width:min(100%,calc((100vh - var(--barh,64px) - 16px) * 16 / 9));width:min(100%,calc((100dvh - var(--barh,64px) - 16px) * 16 / 9));margin-inline:auto}
+body.full .bar{flex:none;width:100%}
+body.poster{padding:0;overflow:hidden}body.poster #stage{border-radius:0;box-shadow:none}body.poster .bar,body.poster #chips,body.poster #bigplay,body.poster #waitbar{display:none!important}
+body.export .not-export,body.export .preview-only,body.preview .export-only,body.app .preview-only,body.app .export-only,[hidden]{display:none!important}
+</style>
+</head>
+<body class="app">
+<div id="stage">
+  <button id="bigplay" type="button" aria-label="Play the lesson"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="currentColor"/></svg></button>
+  <div id="waitbar" hidden><span id="waittext">Waiting</span><button id="skip" type="button">Skip</button><button id="skipquiz" type="button" hidden>Skip quiz</button></div>
+</div>
+<div class="bar">
+  <button id="play" class="btn" type="button">Play</button>
+  <span id="time">0:00 / 0:00</span>
+  <div class="track"><input id="scrub" type="range" min="0" step="0.01" value="0" aria-label="Lesson time"><div id="marks"></div></div>
+  <div class="seg not-export" role="group" aria-label="How it plays">
+    <button type="button" data-mode="play" aria-pressed="true" title="Answer the questions as you go">Play along</button>
+    <button type="button" data-mode="watch" aria-pressed="false" title="The questions answer themselves; a short quiz waits at the end">Just watch</button>
+  </div>
+  <button id="full" class="btn ghost not-export" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div class="bar preview-only">
+  <button id="cc" class="tog" type="button" aria-pressed="true">Captions</button>
+  <button id="tags" class="tog" type="button" aria-pressed="true">Stand-in labels</button>
+</div>
+<div id="chips" class="preview-only" aria-label="Sections"></div>
+<section id="make-box" class="export-only" aria-label="Make the video">
+  <p>The video is the lesson watched straight through: every question answers itself, captions on, no stand-in labels and no "Sample" mark. Keep this window open while it's made.</p>
+  <div class="bar"><button id="make" class="btn" type="button">Make the video</button><button id="make-stop" class="btn ghost" type="button" hidden>Stop</button></div>
+  <progress id="make-bar" max="1" value="0"></progress>
+  <p id="make-msg" role="status"></p>
+</section>
+<p id="err" role="alert" hidden style="background:#5a1f2e;border-radius:10px;padding:12px 14px;font-weight:700"></p>
+<script>
+// A lesson that can't play (a cue that names something the room doesn't have…): say so here and on the studio page.
+window.addEventListener("error", (e) => {
+  const d = document.getElementById("err"), m = String(e.message || e).replace(/^Uncaught (Error: )?/, "");
+  d.hidden = false; d.textContent = "This lesson can't play: " + m;
+  try { parent.postMessage({three: "error", message: m}, location.origin); } catch (x) {}
+});
+</script>
+<script>
+// In the studio this page sits in a frame: tell it how tall the page is, so nothing is cut off.
+if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
+  try { parent.postMessage({three: "size", h: document.body.getBoundingClientRect().height}, location.origin); } catch (x) {}
+}).observe(document.body);
+</script>
+<script>
+// Full screen: the browser's own where it has it (computers, Android, iPad); on an iPhone, which has none for a page,
+// the frame's page (Watch & Sing) stretches this frame over the whole screen instead ("full" message).
+(() => {
+  const b = document.getElementById("full"), d = document, el = d.documentElement, bar = d.querySelector(".bar");
+  const real = () => d.fullscreenElement || d.webkitFullscreenElement;
+  const can = d.fullscreenEnabled || d.webkitFullscreenEnabled;
+  let fake = false;
+  const show = () => {
+    const on = !!real() || fake;
+    d.body.classList.toggle("full", on);
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", on ? "Leave full screen" : "Full screen"); b.title = b.getAttribute("aria-label");
+    d.body.style.setProperty("--barh", bar.getBoundingClientRect().height + 10 + "px");
+  };
+  const setFake = (on) => { fake = on; try { parent.postMessage({three: "full", on}, location.origin); } catch (x) {} show(); };
+  b.onclick = () => {
+    if (real()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else if (fake) setFake(false);
+    else if (can) Promise.resolve((el.requestFullscreen || el.webkitRequestFullscreen).call(el)).catch(() => setFake(true));
+    else setFake(true);
+  };
+  d.addEventListener("fullscreenchange", show); d.addEventListener("webkitfullscreenchange", show);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && fake) setFake(false); });
+  addEventListener("resize", () => { if (d.body.classList.contains("full")) show(); });
+})();
+</script>
+<script type="application/json" id="lesson-data">{}</script>
+<script>
+// Made by tools/lesson3d-sync.mjs from workshop/three/page.html: don't edit here. Loads the lesson file (?src=), then
+// three.js, the engine, the lesson's kits and the player, all from this app (so a saved trip plays it offline).
+(async () => {
+  const KITS = ["advent","after-christmas","ascension","believe","christmas-date","christmas","church-life","doing-good","east","epiphany","gallery","glory-be","hail-mary","healing-and-marriage","heaven-home","how-we-live","how-we-pray","icon-screen","jesse-tree","jesus-prayer","latin","life-of-jesus","mary","mercy","midnight-mass","missal","morning-and-night","nicholas","our-father","pentecost","philips-fast","places-bible","places-world","places","risen","sacraments","saints","sign-of-the-cross","the-church","the-cross","the-rosary","theophany","three-kings","town","ways-to-pray","what-is-prayer"];
+  const src = new URLSearchParams(location.search).get("src") || "";
+  const fail = (m) => { const d = document.getElementById("err"); d.hidden = false; d.textContent = m; try { parent.postMessage({ three: "error", message: m }, location.origin); } catch (e) {} };
+  if (!/^media\/[\w./-]+\.json$/.test(src) || src.includes("..")) return fail("This lesson can't be found.");
+  let b;
+  try { const r = await fetch(src); if (!r.ok) throw new Error(r.status); b = await r.json(); }
+  catch (e) { return fail(navigator.onLine ? "This lesson couldn't load. Try again in a minute." : "This lesson isn't saved on this device. Connect to the internet to play it."); }
+  // a person who is in more than one scene is in the file once (courses/lessons.mjs): put the copies back
+  const rooms = { "": b.lesson.stage?.cast, ...Object.fromEntries(Object.entries(b.lesson.stage?.away || {}).map(([k, a]) => [k, a.cast])) };
+  for (const cast of Object.values(rooms)) for (const p of Object.values(cast || {})) for (const key of ["cells", "poseCells"]) { const s = p?.[key]?.same; if (s) p[key] = rooms[s[0]]?.[s[1]]?.[s[2]]; }
+  document.getElementById("lesson-data").textContent = JSON.stringify(b.lesson);
+  const load = (f) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = f; s.onload = ok; s.onerror = () => no(new Error(f)); document.body.append(s); });
+  try {
+    await load("vendor/three-r128.min.js");
+    await load("js/lesson3d/core.js");
+    await load("js/lesson3d/boba-synth.js");             // Boba Beats synth & drum engine
+    await load("js/lesson3d/vcsl-pack.js");              // the acoustic sample pack (VCSL, CC0) the lesson music plays
+    await load("js/lesson3d/music.js");                   // the lesson's music (LessonMusic), under the voice
+    const kits = b.kits || [];
+    if (!kits.includes("icon-screen") && (kits.includes("east") || kits.includes("mary"))) kits.unshift("icon-screen");   // lessons sent before the painted icons get them too
+    for (const k of kits.filter((k) => KITS.includes(k))) await load(`js/lesson3d/kits/${k}.js`);
+    await load("js/lesson3d/player.js");
+  } catch (e) { fail("This lesson couldn't load. Try again in a minute."); }
+})();
+</script>
+</body>
+</html>

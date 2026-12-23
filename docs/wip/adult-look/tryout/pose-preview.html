@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- TRY-OUT ONLY: the host's poses side by side under one warm light, to judge them fast (no studio needed).
+     ?poses=stand,kneel (or stand@bishop,lay@bishop: who each one is)  ?who=priest  ?view=front|quarter|side|back|left  ?gap=0.8  ?light=flat  ?walk=0..1 (one walker, for the walk film) -->
+<meta charset="utf-8"><title>Host poses</title>
+<style>html,body{margin:0;background:#0a0706}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../../../workshop/three/core.js"></script>
+<script src="tall-styles.js"></script>
+<script>
+const q = new URLSearchParams(location.search), W = +(q.get("w") || 1600), H = +(q.get("h") || 700);
+const names = (q.get("poses") || "stand,walk-1,walk-2,kneel,sit,point,pray").split(","), gap = +(q.get("gap") || 0.82), view = q.get("view") || "quarter";
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#0c0908");
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshLambertMaterial({ color: "#4a3222" })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(30, 8), new THREE.MeshLambertMaterial({ color: "#4d2930" })); wall.position.set(0, 4, -1.6); wall.receiveShadow = true; scene.add(wall);
+const span = (names.length - 1) * gap;
+if (q.get("light") === "warm") {                                         // the pose sheet: a warm key from the upper left, shadows, enough fill to read every pose
+  scene.add(new THREE.HemisphereLight("#ffe8c8", "#4a3020", 0.36));
+  const key = new THREE.DirectionalLight("#ffe0b4", 1.08); key.position.set(-3.2, 4.6, 5.2); key.target.position.set(0, 0.6, 0);
+  key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.01; key.shadow.radius = 2;
+  Object.assign(key.shadow.camera, { left: -span / 2 - 1.6, right: span / 2 + 1.6, top: 2.4, bottom: -1.8, near: 1, far: 18 }); scene.add(key, key.target);
+} else if (q.get("spot")) {                                                    // spot=x,y,z,tx,ty,tz: the lessons' own key light, to test it here
+  const v = q.get("spot").split(",").map(Number), key = new THREE.SpotLight("#ffe0b4", 1.7, 16, 0.45, 0.8, 1.0);
+  key.position.set(v[0], v[1], v[2]); key.target.position.set(v[3], v[4], v[5]); key.castShadow = q.get("shadow") !== "0";
+  key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0008; key.shadow.normalBias = 0.012; key.shadow.radius = 2.5; key.shadow.camera.near = 1; key.shadow.camera.far = 14;
+  scene.add(key, key.target, new THREE.HemisphereLight("#ffe8c8", "#4a3020", 0.11));
+} else if (q.get("light") === "flat") { scene.add(new THREE.HemisphereLight("#fff4e0", "#6a5040", 0.9)); const d = new THREE.DirectionalLight("#ffffff", 0.5); d.position.set(1, 3, 4); scene.add(d); }
+else {
+  scene.add(new THREE.HemisphereLight("#ffe8c8", "#4a3020", 0.22));
+  const key = new THREE.DirectionalLight("#ffe0b4", 1.15); key.position.set(-4.5, 4.6, 3.8); key.target.position.set(0, 0.6, 0);
+  key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.01; key.shadow.radius = 2;
+  Object.assign(key.shadow.camera, { left: -span / 2 - 1.6, right: span / 2 + 1.6, top: 2.2, bottom: -1.6, near: 1, far: 16 }); scene.add(key, key.target);
+  const b = new THREE.PointLight("#b5602c", 0.4, 9, 1.2); b.position.set(span / 2 + 1, 0.3, 1.8); scene.add(b);
+}
+const face = +(q.get("face") || 0), faces = (q.get("faces") || "").split(",").filter(Boolean).map(Number);   // faces=0,-0.8,…: one turn per figure (a turnaround)
+const walk = q.get("walk");                                              // walk=k: one walker, k blocks of a step along (the walk film)
+names.forEach((n, i) => {
+  const [pose, who] = n.split("@"), g = LessonCore.PROPS.tall(THREE, { spec: { style: "double", pose, who: who || q.get("who") || "host" } }).group;   // stand@bishop: that person
+  g.position.set(walk != null ? +walk : -span / 2 + i * gap, 0, walk != null ? 0.2 : 0); g.rotation.y = faces.length ? faces[i % faces.length] : face; scene.add(g);
+  if (pose === "sit") {                                                   // the gallery bench: a top 0.33 high on two legs
+    const mat = new THREE.MeshLambertMaterial({ color: "#3a261a" }), add = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); };
+    add(0.8, 0.06, 0.36, 0, 0.3, 0.05); add(0.07, 0.28, 0.3, -0.33, 0.14, 0.05); add(0.07, 0.28, 0.3, 0.33, 0.14, 0.05);
+  }
+});
+const cam = new THREE.PerspectiveCamera(+(q.get("fov") || 24), W / H, 0.1, 60), dist = +(q.get("dist") || (span + 1.5) * 1.18), cy = +(q.get("cy") || 0.62);
+const at = { front: [0, 0.85, dist], quarter: [-dist * 0.5, 1.25, dist * 0.87], side: [-dist, 0.85, 0.001], left: [dist, 0.85, 0.001], back: [0.001, 0.9, -dist], threeq: [dist * 0.6, 1.1, dist * 0.8] }[view];
+cam.position.set(...at); cam.lookAt(0, cy, 0);
+renderer.render(scene, cam); document.title = "ready";
+</script>

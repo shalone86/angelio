@@ -1,0 +1,491 @@
+# The third grown-up lesson (Dec 22, 2026), for catholiccourses.org: Baptism. His words that day: "Let's work on
+# videos now and try to get the site all filled in." The Seven Sacraments course has Confession and Marriage; this is
+# the next of the five still to make (Baptism, Confirmation, the Eucharist, Anointing of the Sick, Holy Orders).
+# **Status: he passed the script Dec 22 ("All good, make the voices") and asked for it shorter ("Shorten to about 7").
+# The voice is made (his Mac, Dec 22) and it is staged (Dec 23): waiting for his approval of the video.**
+# Staging (reuse first): the scenes of main's kids lesson "What Is Baptism?" (kit sacraments: the Latin font with
+# water poured three times, the Byzantine font with the child immersed, the candle lit from the Easter candle), with
+# the tall people: an adult baptized at the Easter Vigil (she bows over the font; then in white), the host as her
+# sponsor, a mother and child, a deacon baptizing the child, the bishop and a priest; the confessional of lesson 1;
+# the gallery with Veronese's Baptism of Christ (his own Free Catholic Gallery).
+# No intro or outro (his to write if he wants them).
+title: Baptism
+slug: baptism
+status: reviewed
+course: grown-ups-3d
+number: 3
+excerpt: >-
+  What Baptism is, how it is given in West and East, what it does, why it is given only once, why babies are
+  baptized, and who can baptize. For teens and adults.
+kits: [believe, places-bible, places-world, latin, east, town, places, ascension, pentecost, risen, how-we-live, sacraments, gallery, missal]
+kicker: The Seven Sacraments
+cards: missal                  # the grown-up card look (three/README.md)
+poster: { at: 104, side: right }  # the thumbnail: the water poured over her bowed head, the title large on the right
+quotes: motion                   # each quotation takes the whole picture (his picks, Dec 22, 2026)
+voice:                         # the series' host voice: his calm storyteller man, made on his Mac (Qwen)
+  speaker: "qwen:storyteller"
+  speed: 0.9
+# no music in the grown-up lessons (his note, Dec 22, 2026: "a bit distracting")
+
+images:
+  jordan: { file: images/baptism-of-christ.jpg, credit: "Paolo Veronese, The Baptism of Christ (about 1580–1588), J. Paul Getty Museum. The Free Catholic Gallery (sdcason.com)" }
+
+stage:
+  smooth: true                 # one skin a person, no grid between the blocks (docs/3d-tricks.md)
+  # the Latin church in white, the font before the sanctuary steps, the Easter candle beside it
+  set: baptism-west
+  water: real
+  pour: { from: [-0.222, 1.355, -1.325], to: [-0.222, 1.225, -1.325], run: 0 }    # from the priest's shell to the crown of her bowed head, and off into the font
+  caravaggio: { from: [-2.6, 3.5, 1.2], at: [-0.2, 1.0, -1.4], power: 1.9, angle: 0.62, keep: 0.3, bounce: [0.3, 0.9, -0.6] }   # from the Easter candle's side, on the faces at the font
+  marks:
+    # she bows over the font from the first sanctuary step (0.1 up), facing the people; the priest beside her, the shell over her head
+    cf: { pos: [-0.25, 0.1, -1.66], face: 0 }
+    pf: { pos: [0.11, 0.1, -1.557], face: -0.15 }
+    p0: { pos: [1.05, 0.2, -1.92], face: -0.5 }             # the priest waits on the second step, clear of her way round the font
+    cw: { pos: [0.5, 0.1, -1.64], face: -1.5 }            # her way round the font: up onto the step beside it, then along the step (his note, Dec 23: "the woman walks thru the baptismal font instead of around")
+    c0: { pos: [-0.17, 0, 3.3], face: 3.1416 }             # up the aisle, her sponsor beside her
+    s0: { pos: [0.17, 0, 3.3], face: 3.1416 }
+    c1: { pos: [0.9, 0, -0.4], face: -2.1 }                # before the font
+    s1: { pos: [1.45, 0, -0.25], face: -2.2 }
+    m0: { pos: [-0.25, 0, 2.3], face: 3.1416 }             # a mother carries her child up to the font
+    m1: { pos: [-1.25, 0, 0.1], face: 0.9 }
+  shots:
+    carried: { pos: [-0.75, 1.3, -1.6], look: [-0.85, 0.95, 0.6] }  # from beside the font: the mother carries her child toward us
+    aisle: { pos: [0.9, 1.45, -1.9], look: [0.75, 0.95, 1.2] }      # from the sanctuary: the two who walk up the aisle
+    font: { pos: [0.35, 1.65, 1.2], look: [-0.1, 1.05, -1.45] }     # the candle, the font, the priest behind it
+    pour: { pos: [0.7, 1.6, 0.1], look: [-0.1, 1.15, -1.45] }       # the water over her head, the priest's hand above it
+    all: { pos: [0.3, 2.1, 2.9], look: [0.0, 0.85, -1.0] }          # everyone at the font
+  # who may touch whom (the whole lesson's list is read here, the other scenes' people too)
+  touch: [[priest, cand], [priest, the font], [cand, the font], [sponsor, cand], [priest-l, neo], [sponsor-l, neo],
+          [deacon, mother-i], [deacon, the font], [mother-i, the font], [father, mother-i],
+          [priest-c, the confessional], [penitent, the confessional]]
+  cast:
+    # each person's own skin and hair (his note, Dec 22, 2026)
+    priest: { body: man, figure: tall-priest-mass-idle, size: 0.9302, mark: p0, look: { skin: "#d9a877", hair: "#8a8a8e" } }
+    cand: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: c0, look: { skin: "#8a5a36", hair: "#14100e", eyes: "#120b07" }, recolor: { "#8a3a48": "#5f6a3c", "#803643": "#586238", "#71303b": "#4e5731", "#662b36": "#474f2d", "#612932": "#434a2a" } }
+    sponsor: { body: man, figure: tall-host-idle, size: 0.9302, mark: s0 }      # the host, as in every lesson: her sponsor
+    mother: { body: woman, figure: tall-mother-idle, size: 0.9302, mark: m0, look: { skin: "#c99263", hair: "#1c1410" } }
+  away:
+    # a moment later: the white garment, the chrism, the candle lit from the Easter candle
+    light:
+      set: baptism-light
+      water: real
+      candle: { grip: [0.45, -0.12, 0.03] }        # held by its lower half and a little out, clear of a tall person's face
+      caravaggio: { from: [-2.6, 3.5, 1.2], at: [0.2, 1.0, -0.6], power: 1.9, angle: 0.62, keep: 0.32, bounce: [0.6, 0.9, 0.2] }
+      marks:
+        n1: { pos: [0.4, 0, -0.4], face: 0.3 }
+        pl: { pos: [0.93, 0, -0.26], face: -1.45 }             # the priest at her side: his thumb to her forehead from the side, her face clear
+        pl2: { pos: [1.35, 0, -0.9], face: -1.0 }
+        sl: { pos: [-0.08, 0, -0.28], face: 0.6 }              # her sponsor at her shoulder, clear of the font, the candle in his hand
+        ml: { pos: [-1.25, 0, 0.1], face: 0.9 }
+      shots:
+        white: { pos: [0.5, 1.4, 2.0], look: [0.4, 0.95, -0.4] }        # the three of them, her white garment whole
+        face: { pos: [0.3, 1.35, 0.8], look: [0.66, 1.08, -0.3] }       # the two of them, the priest's thumb on her forehead
+        candle: { pos: [0.75, 1.4, 1.3], look: [0.1, 1.05, -0.5] }      # the candle in her hand, the Easter candle behind
+        ask: { pos: [1.15, 1.25, 0.55], look: [0.36, 1.08, -2.35] }       # a question: her face low in the left corner, the priest's in the right, the cards over the sanctuary
+        all: { pos: [0.3, 2.1, 3.0], look: [0.0, 0.85, -0.8] }
+      cast:
+        neo: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: n1, look: { skin: "#8a5a36", hair: "#14100e", eyes: "#120b07" }, recolor: { "#8a3a48": "#f3eee4", "#803643": "#e7e1d5", "#71303b": "#d6cfc2", "#662b36": "#cbc4b6", "#612932": "#bfb8aa" } }   # in white
+        priest-l: { body: man, figure: tall-priest-mass-idle, size: 0.9302, mark: pl, look: { skin: "#d9a877", hair: "#8a8a8e" } }
+        sponsor-l: { body: man, figure: tall-host-idle, size: 0.9302, mark: sl, pose: hold-one }
+        mother-l: { body: woman, figure: tall-mother-idle, size: 0.9302, mark: ml, look: { skin: "#c99263", hair: "#1c1410" } }
+    # a child is baptized: the mother holds him over the font, a deacon pours the water; the bishop and a priest in the sanctuary
+    infant:
+      set: baptism-west
+      water: real
+      pour: { from: [-0.222, 1.355, -1.325], to: [-0.222, 1.16, -1.335], run: 0, part: font.child }
+      caravaggio: { from: [-2.6, 3.5, 1.2], at: [-0.2, 1.0, -1.4], power: 1.9, angle: 0.62, keep: 0.32, bounce: [0.3, 0.9, -0.6] }
+      marks:
+        mi: { pos: [-0.364, 0.16, -1.64], face: 0 }            # a little above the step (the font hides her feet), so the child is over the water, not in it
+        di: { pos: [0.11, 0.1, -1.557], face: -0.15 }
+        gf: { pos: [0.85, 0, -1.15], face: -1.2 }              # the godparents
+        gm: { pos: [1.3, 0, -0.95], face: -1.2 }
+        fa: { pos: [-0.87, 0.1, -1.7], face: 0.3 }             # the father, beside his wife
+        bi: { pos: [0.75, 0.3, -2.12], face: -0.25 }           # in the sanctuary, before the altar's right end
+        pi: { pos: [1.3, 0.3, -2.12], face: -0.4 }
+      shots:
+        font: { pos: [0.3, 1.8, 2.6], look: [0.2, 1.0, -1.4] }              # the parents and the deacon at the font, the godparents beside
+        child: { pos: [-0.9, 1.55, 0.3], look: [-0.1, 1.15, -1.45] }        # the child over the water, the deacon's hand above him
+        parents: { pos: [-0.55, 1.5, 0.2], look: [-0.6, 1.15, -1.66] }      # the father and the mother with the child
+        godparents: { pos: [0.45, 1.55, 0.3], look: [1.12, 0.98, -1.05] }
+        clergy: { pos: [0.2, 1.75, -0.9], look: [1.05, 1.5, -2.12] }        # the bishop and the priest
+        deacon: { pos: [0.9, 1.5, -0.5], look: [-0.12, 1.2, -1.6] }           # the deacon, the mother and child beside him
+        all: { pos: [0.3, 2.1, 2.9], look: [0.0, 0.9, -1.2] }
+        ask: { pos: [0.3, 2.1, 2.9], look: [0.2, 1.72, -1.2] }              # a question: everyone low in the picture, the answers over the sanctuary
+      cast:
+        mother-i: { body: woman, figure: tall-mother-idle, size: 0.9302, mark: mi, look: { skin: "#c99263", hair: "#1c1410" } }
+        deacon: { body: man, figure: tall-deacon-idle, size: 0.9302, mark: di, look: { skin: "#6b4226", hair: "#14100e", eyes: "#120b07" } }
+        godfather: { body: man, figure: tall-host-idle, size: 0.9302, mark: gf, look: { skin: "#b9824f", hair: "#14100e" }, recolor: { "#3f6796": "#4a6a4a", "#3b608c": "#456345", "#325278": "#3b553b", "#2f4d70": "#374f37" } }
+        godmother: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: gm, look: { skin: "#e8bf98", hair: "#7a3b1e" }, recolor: { "#8a3a48": "#3f5f8a", "#803643": "#3b5880", "#71303b": "#344e71", "#662b36": "#2f4766", "#612932": "#2c4361" } }
+        father: { body: man, figure: tall-host-idle, size: 0.9302, mark: fa, look: { skin: "#c99263", hair: "#1c1410" }, recolor: { "#3f6796": "#7a5236", "#3b608c": "#724d32", "#325278": "#61412b", "#2f4d70": "#5b3d28" } }
+        bishop: { body: man, figure: tall-bishop-idle, size: 1.1163, mark: bi, hidden: true, look: { skin: "#a9703f", hair: "#d8d8dc" } }
+        priest-i: { body: man, figure: tall-priest-mass-idle, size: 0.9302, mark: pi, hidden: true, look: { skin: "#d9a877", hair: "#8a8a8e" } }
+    # an Eastern Catholic church: the child is immersed three times
+    east:
+      set: baptism-east
+      water: real
+      baby: { size: 0.62, at: [-0.3, -0.16] }      # the kids lessons' child in the font, smaller beside the tall people
+      caravaggio: { from: [-2.9, 3.6, 2.2], at: [0, 1.0, -0.3], power: 1.6, angle: 0.62, keep: 0.34, bounce: [0.4, 0.8, 0.6] }
+      shots:
+        dip: { pos: [0.5, 1.9, 2.6], look: [-0.2, 0.95, -0.3] }           # the priest, the font, the child
+        close: { pos: [0.55, 1.5, 1.2], look: [-0.25, 1.05, -0.3] }
+        family: { pos: [-0.1, 2.1, 4.2], look: [0.05, 0.9, -0.2] }
+      cast:
+        priest-e: { body: man, figure: tall-priest-east-idle, size: 0.9302, mark: priest-dip, pose: lay, look: { skin: "#c99263", hair: "#2b2b30" } }
+        godma: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: godma, look: { skin: "#f0c69a", hair: "#8a4a22" }, recolor: { "#8a3a48": "#3f5f8a", "#803643": "#3b5880", "#71303b": "#344e71", "#662b36": "#2f4766", "#612932": "#2c4361" } }
+        father-e: { body: man, figure: tall-host-idle, size: 0.9302, mark: kin-l, look: { skin: "#d9a877", hair: "#2e1c10" }, recolor: { "#3f6796": "#7a5236", "#3b608c": "#724d32", "#325278": "#61412b", "#2f4d70": "#5b3d28" } }
+        mother-e: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: kin-r, look: { skin: "#e2b085", hair: "#3a2418" }, recolor: { "#8a3a48": "#5f6a3c", "#803643": "#586238", "#71303b": "#4e5731", "#662b36": "#474f2d", "#612932": "#434a2a" } }
+    # a picture gallery: Veronese's Baptism of Christ
+    gallery:
+      set: gallery
+      caravaggio: { from: [-2.8, 3.3, 2.4], at: [-0.6, 0.9, -0.9], power: 1.5, angle: 0.55, keep: 0.6, bounce: [-0.3, 0.3, 0.2] }
+      marks:
+        stand: { pos: [-0.75, 0, -0.9], face: 2.4 }                     # left of the painting, turned to it
+      shots:
+        room: { pos: [-1.0, 1.35, 2.3], look: [0.15, 1.2, -2.0] }       # the host whole, the painting beside him
+        christ: { pos: [0.5, 1.5, -1.2], look: [0.5, 1.5, -2.49] }      # Christ bowed under John's hand
+      cast:
+        host-g: { body: man, figure: tall-host-idle, size: 0.9302, mark: stand }
+      props:
+        art: { kit: painting, mark: painting, image: jordan, w: 1.275, h: 1.6 }     # as tall as it is: 1195 × 1500
+    # the confessional of the first lesson: the way back after Baptism
+    confession:
+      set: latin-confession
+      caravaggio: { from: [0.4, 3.5, -0.4], at: [2.85, 0.8, 1.6], power: 1.65, angle: 0.5, bounce: [2.2, 0.3, 1.7] }
+      marks:
+        inside: { pos: [3.15, 0.36, 1.5], face: -1.5708 }
+        line: { pos: [2.64, 0, 2.55], face: 3.1416 }           # he waits his turn by the wall, then walks straight to the bay
+        bay: { pos: [2.68, 0, 0.88], face: 1.5708 }
+      shots:
+        three: { pos: [0.5, 2.0, 1.3], look: [3.1, 0.85, 1.65] }
+        wide: { pos: [-1.7, 2.4, 1.6], look: [3.0, 0.9, 1.9] }
+        ask: { pos: [1.6, 1.6, 2.2], look: [3.455, 1.6, -0.158] }         # a question: the priest low in the right corner
+      cast:
+        priest-c: { body: man, figure: tall-priest-idle, size: 0.9302, mark: inside, look: { skin: "#5e3a20", hair: "#6c6c72", eyes: "#120b07" } }
+        penitent: { body: man, figure: tall-host-idle, size: 0.9302, mark: line, look: { skin: "#e2b085", hair: "#8a4a22" }, recolor: { "#3f6796": "#4a6a4a", "#3b608c": "#456345", "#325278": "#3b553b", "#2f4d70": "#374f37" } }
+
+sections:
+  - id: title
+    hold: 4
+    cues:
+      - { at: 0, camera: font, card: title }
+
+  # 1. The door
+  - id: lead-1
+    say: >-
+      Most Catholics were carried to it before they could walk, and remember nothing. Others walk to it as adults,
+      at the Easter Vigil, after months of preparation. Either way, everything else begins here. The Catechism says
+    cues:
+      - { at: 0, card: none, camera: carried, mother: { walk: m1, speed: 0.4 } }
+      - { at: Others walk, camera: aisle, ease: 0.01, cand: { walk: c1, speed: 0.85 }, sponsor: { walk: s1, speed: 0.85 } }
+      - { at: Either way, camera: all, ease: 0.01 }
+
+  - id: quote-1
+    say: Holy Baptism is the basis of the whole Christian life, the gateway to life in the Spirit.
+    quote: { cite: Catechism 1213, highlight: the gateway to life in the Spirit }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      The Catechism also calls it the door which gives access to the other sacraments: none of them can be received
+      before this one. The word itself is Greek: to baptize means
+      to plunge. Going down into the water is a burial with Christ in his death. Coming up out of it is rising with
+      him, as a new creature. Something is buried, and someone is born.
+    cues:
+      - { at: 0, go: gallery, camera: room }
+      - { at: The word itself, camera: christ, ease: 14 }
+
+  - id: plunge
+    say: What does the word baptize mean? To name, to plunge, or to bless?
+    ask:
+      choose:
+        - { text: To name, say: To name }
+        - { text: To plunge, say: to plunge }
+        - { text: To bless, say: or to bless }
+      answer: 2
+      recap: { say: "What does the word baptize mean? To name, to plunge, or to bless?", q: "What does the word baptize mean?" }
+    cues:
+      - { at: 0, camera: room }
+
+  # 2. Water and the words
+  - id: lead-2
+    say: To plunge. So how is it done? The Catechism says
+    cues:
+      - { at: 0, go: home, camera: all, holds: { candle: none }, cand: { walk: cw, speed: 1.0 } }
+      - { at: 1.45, cand: { walk: cf, speed: 0.8 } }
+
+  - id: quote-2
+    say: "Baptism is performed in the most expressive way by triple immersion in the baptismal water. However, from ancient times it has also been able to be conferred by pouring the water three times over the candidate's head."
+    quote: { cite: Catechism 1239, highlight: three times }
+    cues:
+      - { at: 0, card: quote, priest: { walk: pf, speed: 0.7 } }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Three times, once for each Person of the Trinity. In the Latin Church the minister says: I baptize you in the
+      name of the Father, and of the Son, and of the Holy Spirit. In the Eastern Churches the priest says: The servant
+      of God is baptized in the name of the Father, and of the Son, and of the Holy Spirit. Water and those words:
+      that is the sacrament. Then the newly baptized is anointed with sacred chrism, clothed in a white garment, and
+      given a candle lit from the Easter candle.
+    cues:
+      - { at: 0, camera: font, cand: bow, priest: pour }
+      - { at: In the Latin Church, camera: pour }
+      - { at: I baptize you, light: font.pour }
+      - { at: In the Eastern Churches, go: east, camera: dip }
+      - { at: The servant of God, light: font.dip, camera: close }
+      - { at: Then the newly, go: light, camera: face, holds: { candle: sponsor-l }, priest-l: anoint }
+      - { at: clothed in, camera: white, priest-l: { pose: stand, walk: pl2, speed: 0.6 } }
+      - { at: given a candle, camera: candle, neo: hold-one, holds: { candle: neo }, sponsor-l: stand }       # his hand comes down once she has it (his note, Dec 23)
+
+  - id: pour
+    say: True or false? Only immersion counts. Pouring water over the head is not a real Baptism.
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+      recap: { say: "True or false? Only immersion counts. Pouring water over the head is not a real Baptism.", q: "True or false? Only immersion counts: pouring water is not a real Baptism." }
+    cues:
+      - { at: 0, camera: ask, ease: 0.01 }
+
+  # The East: the three together
+  - id: lead-east
+    say: >-
+      False. Both are Baptism. In the Eastern Churches there is another difference. Even a baby receives Baptism,
+      Chrismation and Holy Communion on the same day. The Ukrainian Catholic catechism explains why they belong together.
+    cues:
+      - { at: 0, go: east, camera: family }
+      - { at: Even a baby, camera: dip }
+
+  - id: quote-east
+    say: "As a person after birth begins to breathe and then receives nourishment in order to live, so the newly baptized, born to new life in the baptismal font, begins to breathe by the Holy Spirit and receives the nourishment of Holy Communion in order to grow in Christ."
+    quote: { cite: Christ – Our Pascha 408, highlight: begins to breathe by the Holy Spirit }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-east
+    say: >-
+      In the Roman rite a child baptized as a baby is confirmed and receives the Eucharist years later.
+    cues:
+      - { at: 0, go: infant, camera: font, holds: { candle: none } }
+
+  # 3. What it does
+  - id: lead-3
+    say: The water is poured in a few seconds. What has changed? The Catechism says
+    cues:
+      - { at: 0, go: infant, camera: child, holds: { candle: none }, mother-i: offer, deacon: pour, light: font.child }
+
+  - id: quote-3
+    say: By Baptism all sins are forgiven, original sin and all personal sins, as well as all punishment for sin.
+    quote: { cite: Catechism 1263, highlight: all sins are forgiven }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      All of them. Nothing remains that would keep the newly baptized out of the Kingdom of God. And Baptism does more
+      than wash. It makes a person a new creature: an adopted son of God, a member of Christ, a temple of the Holy
+      Spirit. And it brings him into the Church.
+    cues:
+      - { at: 0, go: light, camera: white, holds: { candle: neo } }
+      - { at: It makes a person, camera: face, ease: 8 }
+      - { at: And it brings, camera: all }
+
+  - id: sins
+    say: What does Baptism forgive? Only original sin, only the sins we chose, or all sins?
+    ask:
+      choose:
+        - { text: Only original sin, say: Only original sin }
+        - { text: Only the sins we chose, say: only the sins we chose }
+        - { text: All sins, say: or all sins }
+      answer: 3
+      recap: { say: "What does Baptism forgive? Only original sin, only the sins we chose, or all sins?", q: "What does Baptism forgive?" }
+    cues:
+      - { at: 0, camera: ask, ease: 0.01 }
+
+  # 4. Once
+  - id: lead-4
+    say: All sins. Yet the baptized still sin afterwards. Is Baptism lost then? Must it be done again? The Catechism says
+    cues:
+      - { at: 0, go: confession, camera: wide, penitent: { walk: bay } }
+
+  - id: quote-4
+    say: "Baptism seals the Christian with the indelible spiritual mark (character) of his belonging to Christ. No sin can erase this mark, even if sin prevents Baptism from bearing the fruits of salvation."
+    quote: { cite: Catechism 1272, highlight: No sin can erase this mark }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      A mark that cannot be removed. So Baptism is given once, and it cannot be repeated. Someone who has turned away
+      does not need a second Baptism. He needs the sacrament that exists for coming back: Confession.
+    cues:
+      - { at: 0, go: light, camera: candle, holds: { candle: neo } }
+      - { at: Someone who has, go: confession, camera: three, penitent: kneel }
+
+  - id: again
+    say: True or false? A Catholic who left the Church for years is baptized again when he returns.
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+      recap: { say: "True or false? A Catholic who left the Church for years is baptized again when he returns.", q: "True or false? A Catholic who left for years is baptized again when he returns." }
+    cues:
+      - { at: 0, camera: ask, ease: 0.01 }
+
+  # 5. Babies
+  - id: lead-5
+    say: False. Once, and for life. Then why baptize a baby, who cannot ask for it? The Catechism answers
+    cues:
+      - { at: 0, go: infant, camera: font, holds: { candle: none }, mother-i: stand, deacon: stand, unlight: font.child }
+      - { at: Then why baptize, camera: child }
+
+  - id: quote-5
+    say: The sheer gratuitousness of the grace of salvation is particularly manifest in infant Baptism.
+    quote: { cite: Catechism 1250, highlight: the grace of salvation }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-5
+    say: >-
+      Gratuitous means free: a gift that nobody earns. Children too are born with a fallen human nature and need
+      this new birth, and there is written testimony of infant Baptism from the second century on. The godparents
+      profess the faith on the child's behalf, and with the father and mother they take responsibility for bringing
+      him up as a Christian.
+    cues:
+      - { at: 0, camera: parents, ease: 0.01 }
+      - { at: The godparents, camera: godparents, ease: 0.01 }
+
+  # 6. Who can baptize
+  - id: lead-6
+    say: >-
+      Who is able to baptize? Normally a bishop or a priest and, in the Latin Church, also a deacon. But the
+      Catechism adds
+    cues:
+      - { at: 0, camera: clergy, ease: 0.01, show: [bishop, priest-i] }
+      - { at: also a deacon, camera: deacon, ease: 0.01 }
+
+  - id: quote-6
+    say: In case of necessity, any person, even someone not baptized, can baptize, if he has the required intention.
+    quote: { cite: Catechism 1256, highlight: any person }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-6
+    say: >-
+      The intention is to do what the Church does when she baptizes. Then he pours water on the person's head and says
+      the words: I baptize you in the name of the Father, and of the Son, and of the Holy Spirit. A nurse may do this
+      for a newborn who is dying. The Church allows it because God wants all to be saved.
+    cues:
+      - { at: 0, camera: font, mother-i: offer, deacon: pour }
+      - { at: Then he pours, light: font.child, camera: child }
+      - { at: A nurse may, camera: all, ease: 10 }
+
+  - id: anyone
+    say: In an emergency, who can baptize? Only a priest, only a Catholic, or anyone who intends what the Church does?
+    ask:
+      choose:
+        - { text: Only a priest, say: Only a priest }
+        - { text: Only a Catholic, say: only a Catholic }
+        - { text: Anyone who intends what the Church does, say: or anyone who intends what the Church does }
+      answer: 3
+      recap: { say: "In an emergency, who can baptize? Only a priest, only a Catholic, or anyone who intends what the Church does?", q: "In an emergency, who can baptize?" }
+    cues:
+      - { at: 0, camera: ask, ease: 0.01 }
+
+  # The end
+  - id: lead-7
+    say: Anyone. So wide is this door held open.
+    cues:
+      - { at: 0, go: light, camera: all, holds: { candle: neo } }
+
+  - id: remember
+    say: Before you go, five questions.
+    recap: all
+    cues:
+      - { at: 0, camera: all }
+
+  - id: goodbye
+    say: >-
+      Every year at the Easter Vigil the Church renews her baptismal promises. Next time, say them as your own.
+    cues:
+      - { at: 0, camera: candle, ease: 9 }
+
+sources:
+  - { id: ccc-1213, label: "Catechism of the Catholic Church 1213", url: "https://www.vatican.va/archive/ENG0015/__P3G.HTM" }
+  - { id: ccc-1214, label: "Catechism of the Catholic Church 1214–1216", url: "https://www.vatican.va/archive/ENG0015/__P3H.HTM" }
+  - { id: ccc-1229, label: "Catechism of the Catholic Church 1229–1245", url: "https://www.vatican.va/archive/ENG0015/__P3J.HTM" }
+  - { id: ccc-1246, label: "Catechism of the Catholic Church 1246–1255", url: "https://www.vatican.va/archive/ENG0015/__P3K.HTM" }
+  - { id: ccc-1256, label: "Catechism of the Catholic Church 1256", url: "https://www.vatican.va/archive/ENG0015/__P3L.HTM" }
+  - { id: ccc-1262, label: "Catechism of the Catholic Church 1262–1274", url: "https://www.vatican.va/archive/ENG0015/__P3N.HTM" }
+  - { id: ccc-1275, label: "Catechism of the Catholic Church 1275–1284", url: "https://www.vatican.va/archive/ENG0015/__P3O.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Baptism is the basis of the Christian life and the door to the other sacraments; to baptize means to plunge; the plunge is burial into Christ's death and rising with him as a new creature.
+    in: [lead-1, quote-1, explain-1, plunge, lead-2]
+    quotes:
+      - { from: ccc-1213, cite: CCC 1213, text: "Holy Baptism is the basis of the whole Christian life, the gateway to life in the Spirit" }
+      - { from: ccc-1213, cite: CCC 1213, text: "and the door which gives access to the other sacraments" }
+      - { from: ccc-1214, cite: CCC 1214, text: "to baptize (Greek baptizein) means to \"plunge\" or \"immerse\"" }
+      - { from: ccc-1214, cite: CCC 1214, text: "symbolizes the catechumen's burial into Christ's death, from which he rises up by resurrection with him" }
+  - says: Baptism is given by triple immersion or by pouring water three times, with the words naming the Trinity (Latin and Eastern forms); then chrism, the white garment and the candle lit from the Easter candle.
+    in: [quote-2, explain-2, pour, lead-east]
+    quotes:
+      - { from: ccc-1229, cite: CCC 1239, text: "Baptism is performed in the most expressive way by triple immersion in the baptismal water. However, from ancient times it has also been able to be conferred by pouring the water three times over the candidate's head." }
+      - { from: ccc-1229, cite: CCC 1240, text: "I baptize you in the name of the Father, and of the Son, and of the Holy Spirit" }
+      - { from: ccc-1229, cite: CCC 1240, text: "is baptized in the name of the Father, and of the Son, and of the Holy Spirit" }
+      - { from: ccc-1229, cite: CCC 1240, text: "At the invocation of each person of the Most Holy Trinity, the priest immerses the candidate in the water" }
+      - { from: ccc-1275, cite: CCC 1278, text: "while pronouncing the invocation of the Most Holy Trinity" }
+      - { from: ccc-1229, cite: CCC 1241, text: "The anointing with sacred chrism" }
+      - { from: ccc-1229, cite: CCC 1243, text: "The white garment symbolizes that the person baptized has \"put on Christ,\"" }
+      - { from: ccc-1229, cite: CCC 1243, text: "the candle, lit from the Easter candle" }
+  - says: In the Eastern rites infants receive Baptism, Chrismation and the Eucharist together; in the Roman rite the other two come years later.
+    in: [lead-east, quote-east, explain-east]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 408, text: "As a person after birth begins to breathe and then receives nourishment in order to live, so the newly baptized, born to new life in the baptismal font, begins to breathe by the Holy Spirit and receives the nourishment of Holy Communion in order to grow in Christ" }
+      - { from: ccc-1229, cite: CCC 1233, text: "In the Eastern rites the Christian initiation of infants also begins with Baptism followed immediately by Confirmation and the Eucharist" }
+      - { from: ccc-1229, cite: CCC 1233, text: "while in the Roman rite it is followed by years of catechesis before being completed later by Confirmation and the Eucharist" }
+  - says: Baptism forgives all sins and all punishment for sin; it makes a new creature, an adopted son of God, a member of Christ, a temple of the Holy Spirit, and a member of the Church.
+    in: [lead-3, quote-3, explain-3, sins, lead-4]
+    quotes:
+      - { from: ccc-1262, cite: CCC 1263, text: "By Baptism all sins are forgiven, original sin and all personal sins, as well as all punishment for sin" }
+      - { from: ccc-1262, cite: CCC 1263, text: "nothing remains that would impede their entry into the Kingdom of God" }
+      - { from: ccc-1262, cite: CCC 1265, text: "Baptism not only purifies from all sins, but also makes the neophyte \"a new creature,\" an adopted son of God" }
+      - { from: ccc-1262, cite: CCC 1265, text: "and a temple of the Holy Spirit" }
+      - { from: ccc-1262, cite: CCC 1267, text: "Baptism incorporates us into the Church" }
+  - says: Baptism leaves an indelible mark that no sin erases, so it is given once and cannot be repeated; one who sins afterwards turns to Repentance (Confession).
+    in: [quote-4, explain-4, again, lead-5]
+    quotes:
+      - { from: ccc-1262, cite: CCC 1272, text: "Baptism seals the Christian with the indelible spiritual mark (character) of his belonging to Christ. No sin can erase this mark, even if sin prevents Baptism from bearing the fruits of salvation." }
+      - { from: ccc-1262, cite: CCC 1272, text: "Given once for all, Baptism cannot be repeated" }
+      - { from: cop, cite: Christ – Our Pascha 415, text: "That is why this Mystery can be received only once in a lifetime" }
+      - { from: cop, cite: Christ – Our Pascha 415, text: "Therefore, one turns to the Mystery of Repentance" }
+  - says: Infant Baptism shows that grace is a free gift; children need the new birth; the practice is attested from the second century; godparents profess the faith for the child and share responsibility with the parents.
+    in: [quote-5, explain-5]
+    quotes:
+      - { from: ccc-1246, cite: CCC 1250, text: "The sheer gratuitousness of the grace of salvation is particularly manifest in infant Baptism" }
+      - { from: ccc-1246, cite: CCC 1250, text: "Born with a fallen human nature and tainted by original sin, children also have need of the new birth in Baptism" }
+      - { from: ccc-1246, cite: CCC 1252, text: "There is explicit testimony to this practice from the second century on" }
+      - { from: cop, cite: Christ – Our Pascha 418, text: "When children are baptized, the Church community, represented by the Godparents, expresses faith in Christ on their behalf" }
+      - { from: cop, cite: Christ – Our Pascha 418, text: "Together with the father and mother they accept responsibility before God and the Church for the Christian upbringing of the child" }
+  - says: The ordinary ministers are the bishop, the priest and, in the Latin Church, the deacon; in necessity anyone with the required intention can baptize, pouring water and saying the Trinitarian words; the reason is God's will that all be saved.
+    in: [lead-6, quote-6, explain-6, anyone, lead-7]
+    quotes:
+      - { from: ccc-1256, cite: CCC 1256, text: "The ordinary ministers of Baptism are the bishop and priest and, in the Latin Church, also the deacon" }
+      - { from: ccc-1256, cite: CCC 1256, text: "In case of necessity, any person, even someone not baptized, can baptize, if he has the required intention" }
+      - { from: ccc-1256, cite: CCC 1256, text: "to will to do what the Church does when she baptizes" }
+      - { from: ccc-1256, cite: CCC 1256, text: "the universal saving will of God and the necessity of Baptism for salvation" }
+      - { from: ccc-1275, cite: CCC 1284, text: "provided that he pours water on the candidate's head while saying" }
+  - says: Each year at the Easter Vigil the Church celebrates the renewal of baptismal promises.
+    in: [goodbye]
+    quotes:
+      - { from: ccc-1246, cite: CCC 1254, text: "the Church celebrates each year at the Easter Vigil the renewal of baptismal promises" }

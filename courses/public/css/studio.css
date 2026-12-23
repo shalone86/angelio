@@ -1,0 +1,67 @@
+/* The Studio page: the site's own colours and letters (site.css), with big things to tap. Phone first. */
+.studio .site { max-width: 760px; }
+.studio h1 { font-size: 30px; margin: 18px 0 8px; }
+.studio h2 { margin: 34px 0 10px; }
+.tabs { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); }
+@media (min-width: 600px) { .tabs { justify-content: flex-start; gap: 28px; } }
+.tabs a { display: flex; align-items: center; min-height: 48px; padding: 0 6px; text-decoration: none; border-bottom: 3px solid transparent; }
+.tabs a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.studio button, .studio .button, .studio input, .studio select, .studio textarea { font: 500 17px/1.3 "Spectral", Georgia, serif; min-height: 44px; border: 1px solid var(--line); border-radius: 3px; background: var(--card); color: var(--ink); }
+.studio button, .studio .button { display: inline-flex; align-items: center; justify-content: center; padding: 6px 14px; cursor: pointer; text-decoration: none; }
+.studio .theme { font: 600 13px/1 "Spectral", Georgia, serif; background: transparent; color: var(--soft); }
+.studio button:disabled { opacity: .4; cursor: default; }
+.studio button.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; min-width: 130px; min-height: 50px; }
+.studio button.small { min-width: 44px; padding: 0 8px; }
+.studio button.quiet { background: transparent; color: var(--soft); }
+.studio input[type=text], .studio input[type=search], .studio input[type=password], .studio input[type=date], .studio select, .studio textarea { display: block; width: 100%; min-width: 0; padding: 8px 10px; background: var(--page); }
+.studio textarea { resize: vertical; }
+.studio input[type=checkbox], .studio input[type=radio] { width: 22px; height: 22px; min-height: 0; flex: none; margin: 0; accent-color: var(--accent); }
+.field { display: block; margin: 14px 0 0; }
+.field > span { display: block; margin-bottom: 4px; font-weight: 600; font-size: 15px; }
+.studio small { display: block; margin-top: 4px; font-size: 14px; color: var(--soft); }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; }
+.studio fieldset { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 3px; }
+.studio legend { font-weight: 600; font-size: 15px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.row input[type=text] { flex: 1 1 200px; width: auto; }
+.preview { max-height: 200px; width: auto; margin: 4px 0; border-radius: 3px; }
+.upload .prog { height: 8px; margin-top: 6px; min-width: 140px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.prog i { display: block; height: 100%; width: 0; background: var(--accent); }
+.errors { color: var(--accent); font-weight: 600; margin: 6px 0; }
+.errors ul { margin: 4px 0; padding-left: 1.2em; font-weight: 500; }
+/* lists */
+.lines { margin: 12px 0 0; padding: 0; list-style: none; }
+.line { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); min-height: 56px; }
+.line > a { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; min-height: 56px; padding: 8px 0; text-decoration: none; }
+.line > span:first-child { flex: 1; }
+.line .name { display: block; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.line .meta { display: block; margin: 2px 0 0; font-size: 14px; }
+.studio .line button.pick { flex: 1; justify-content: flex-start; text-align: left; margin: 4px 0; }
+.thumb { width: 64px; height: 36px; flex: none; border-radius: 3px; overflow: hidden; background: var(--line); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.tag { margin-left: 8px; padding: 0 6px; border: 1px solid var(--accent); border-radius: 3px; color: var(--accent); font-style: normal; }
+.movers { display: inline-flex; gap: 4px; flex: none; }
+/* blocks and questions */
+.block { margin: 8px 0; padding: 10px 12px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); }
+.block .block { background: var(--page); }
+.block .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.head strong { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
+.studio button.add { display: flex; margin: 0 auto; min-height: 44px; border-style: dashed; background: transparent; color: var(--soft); font-size: 15px; }
+.chooser { padding: 4px 12px 12px; border: 1px dashed var(--accent); border-radius: 4px; }
+.tools { display: flex; gap: 4px; margin-bottom: 4px; }
+.rich { min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; background: var(--page); overflow-wrap: anywhere; }
+.rich a { color: var(--accent); }
+.item { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; margin: 10px 0; }
+.item .richwrap { flex: 1 1 100%; }
+.option { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.option input[type=text] { flex: 1; }
+.older { margin-top: 30px; }
+/* saving: always within reach */
+.savebar { position: sticky; bottom: 0; z-index: 2; margin-top: 28px; padding: 8px 0 10px; background: var(--page); border-top: 1px solid var(--line); }
+.savebar .row { justify-content: space-between; margin-top: 0; }
+.said-save { font-size: 15px; max-height: 40vh; overflow: auto; }
+.view { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
+.keybox { max-width: 26em; margin: 40px auto; }
+.keybox h1 { margin-top: 4px; }
+.keybox input { margin: 8px 0 10px; }
+.keybox p { margin: 0; }

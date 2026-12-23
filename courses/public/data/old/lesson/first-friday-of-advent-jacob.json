@@ -1,0 +1,100 @@
+{
+ "slug": "first-friday-of-advent-jacob",
+ "title": "106 First Friday of Advent: Jacob",
+ "topic": "jesse-tree_week-1",
+ "date": "2023-11-20",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Jesse-Tree-First-Friday-Jacob.mp4",
+   "poster": "/content/media/2023/11/Jesse-Tree-First-Friday-Jacob_thumb.jpg"
+  },
+  {
+   "t": "product",
+   "title": "Genesis 28:12(NIV)",
+   "html": "He had a dream in which he saw a stairway resting on the earth, with its top reaching to heaven, and the angels of God were ascending and descending on it"
+  },
+  {
+   "t": "p",
+   "html": "On the first Friday of Advent, we remember Jacob's Dream.<br>The ornament for today could be a wooden ladder."
+  },
+  {
+   "t": "p",
+   "html": "The story of Jacob's ladder is found in the book of Genesis, specifically in Genesis 28. According to the story, Jacob, the son of Isaac and grandson of Abraham, was fleeing from his brother Esau after tricking their father Isaac into giving him the blessing meant for Esau (Genesis 27). Jacob stopped for the night and used a stone for a pillow. While he was sleeping, he had a dream in which he saw a ladder stretching from earth to heaven, with angels ascending and descending on it. At the top of the ladder, Jacob saw God, who spoke to him and reaffirmed the covenant He had made with his grandfather Abraham."
+  },
+  {
+   "t": "p",
+   "html": "From this story, we can learn several important lessons. Firstly, it teaches us about the accessibility of God. The ladder in Jacob's dream represents the connection between heaven and earth, reminding us that God is accessible to us and desires to communicate with us."
+  },
+  {
+   "t": "p",
+   "html": "Secondly, the story highlights the faithfulness of God. Despite Jacob's deceitful actions, God reaffirmed His covenant with him and promised to be with him wherever he went. It reminds us that God's faithfulness is not dependent on our merit or performance but is based on His character."
+  },
+  {
+   "t": "p",
+   "html": "Additionally, the story emphasizes the importance of trusting in God's promises. Jacob's dream reminded him of God's promises to his grandfather Abraham and encouraged him to trust in God's guidance and provision. It reminds us that we can rely on God's promises and trust that He will fulfill them in His perfect timing."
+  },
+  {
+   "t": "p",
+   "html": "Furthermore, the story of Jacob's ladder points forward to Jesus Christ as the ultimate connection between heaven and earth. Jesus referred to Himself as the &quot;Son of Man,&quot; who would be the bridge between heaven and earth (John 1:51). It reminds us that Jesus is the way to access God and receive eternal life."
+  },
+  {
+   "t": "p",
+   "html": "Overall, the story of Jacob's ladder teaches us about the accessibility of God, the faithfulness of God, the importance of trusting in His promises, and the hope found in Jesus Christ as our Savior. It encourages us to seek God's presence, trust in His guidance, and rely on His faithfulness."
+  },
+  {
+   "t": "p",
+   "html": "For further reading, check out Jacob and Esau in Genesis 25:19-34; 27, Jacob’s Vision of God in Genesis 28:10-22, and Jacob Returns to the Land of His Fathers in Genesis 31-33."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What did Jacob see in his dream?",
+    "options": [
+     "A stairway to heaven with angels going up and down",
+     "A burning bush",
+     "Seven fat cows and seven thin cows"
+    ],
+    "answer": 0,
+    "why": "Genesis 28:12: \"a stairway resting on the earth, with its top reaching to heaven, and the angels of God were ascending and descending on it.\""
+   },
+   {
+    "type": "choice",
+    "question": "What did Jacob use for a pillow that night?",
+    "options": [
+     "A stone",
+     "His cloak",
+     "A bundle of wheat"
+    ],
+    "answer": 0,
+    "why": "\"Jacob stopped for the night and used a stone for a pillow.\""
+   },
+   {
+    "type": "choice",
+    "question": "Which ornament represents Jacob's dream?",
+    "options": [
+     "A wooden ladder",
+     "A colorful coat",
+     "A ram"
+    ],
+    "answer": 0,
+    "why": "\"The ornament for today could be a wooden ladder.\""
+   },
+   {
+    "type": "choice",
+    "question": "Whose covenant did God reaffirm to Jacob in the dream?",
+    "options": [
+     "His grandfather Abraham's",
+     "Noah's",
+     "Moses'"
+    ],
+    "answer": 0,
+    "why": "God \"reaffirmed the covenant He had made with his grandfather Abraham.\""
+   }
+  ]
+ }
+}

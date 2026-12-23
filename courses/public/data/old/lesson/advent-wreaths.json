@@ -1,0 +1,240 @@
+{
+ "slug": "advent-wreaths",
+ "title": "Advent Wreaths",
+ "topic": "what-is-advent",
+ "date": "2023-11-14",
+ "image": "",
+ "about": "Understanding the Basics of the Catholic Advent Season",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2023/11/Advent-Wreath.mp4",
+   "poster": "/content/media/2023/11/Advent-Wreath_thumb.jpg"
+  },
+  {
+   "t": "hr"
+  },
+  {
+   "t": "toggle",
+   "title": "Full Chapter",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "<u><b><strong>Advent wreaths</strong></b></u>"
+    },
+    {
+     "t": "p",
+     "html": "The Advent wreath is a special Christian tradition that has been around for centuries. The wreath holds candles that light the way for the birth of Jesus. But did you know that the wreath itself is also a symbol of important themes and beliefs in the Christian faith? In church, you might see an Advent wreath on the altar or a side table. At home, you can place your wreath on a table where you and your family can enjoy it during the Advent season. It's a beautiful way to remember the true meaning of Christmas."
+    },
+    {
+     "t": "p",
+     "html": "<u><b><strong>History of the Advent wreath</strong></b></u>"
+    },
+    {
+     "t": "p",
+     "html": "The Advent wreath comes from Germany, but we're not sure when exactly. A long time ago, people in Germany used to put candles around wreaths during the dark, cold winter months. They did this because they were looking forward to the warm, sunny months of spring. This tradition became an &quot;Advent wreath&quot; during the Middle Ages when it became more of a Christian tradition. By the year 1600, both Catholics and Lutherans had more formal traditions around the Advent wreath. Today, people all over the world, especially in Western churches, celebrate the Advent wreath tradition."
+    },
+    {
+     "t": "p",
+     "html": "<u><b><strong>Advent wreath meaning</strong></b></u>"
+    },
+    {
+     "t": "p",
+     "html": "The Advent wreath has a round shape and is made of evergreen leaves like pine or fir. That is a reminder that God's love never ends. Jesus is the Light of the World and this wreath helps us prepare for His coming with the light of each candle. Some modern wreaths have LED lights that don't need to be lit each week which makes it even easier to continue the tradition."
+    },
+    {
+     "t": "p",
+     "html": "Advent wreaths are made of a round of evergreen branches with four candles. The candles represent the four weeks of Advent. Usually, three candles are purple and one is rose, but you can use white candles as well."
+    },
+    {
+     "t": "p",
+     "html": "In Advent, the purple candles mean praying, being sorry for mistakes, and doing good things. On Gaudete Sunday, which is the third Sunday of Advent, we light a pink candle and the priest wears pink clothes to show that we are happy. This is because we are halfway through Advent and getting close to Christmas."
+    },
+    {
+     "t": "p",
+     "html": "The lighting of candles during Advent represents the waiting for Jesus' first arrival and the expectation for his second arrival to judge everyone, who ever lived."
+    },
+    {
+     "t": "p",
+     "html": "And that is the advent wreath in a nutshell."
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>ADVENT WREATH BLESSING</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<i><em>The blessing of an Advent Wreath takes place on the First Sunday of Advent or the evening before the First Sunday of Advent.</em></i>"
+    },
+    {
+     "t": "p",
+     "html": "<i><em>When the blessing of the Advent Wreath is celebrated in the home, it is appropriate that it be blessed by a parent or another member of the family.</em></i>"
+    },
+    {
+     "t": "p",
+     "html": "These are the prayers to bless an Advent Wreath:"
+    },
+    {
+     "t": "p",
+     "html": "All make the Sign of the Cross as the leader says:"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>Our help is in the name of the Lord.</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "Response (<b><strong>R/.</strong></b>) <b><strong>Who made heaven and earth.</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "Then the Scripture, <a href=\"https://www.usccb.org/bible/Isaiah9:1\">Isaiah 9:</a> (lines 1-2 and 5-6) or <a href=\"https://www.usccb.org/bible/Isaiah63\">Isaiah 63</a> (lines 16-17 &amp; 19) or <a href=\"http://usccb.org/bible/Isaiah64\">Isaiah 64</a> (lines 2-7) is read:"
+    },
+    {
+     "t": "p",
+     "html": "Reader: <b><strong>The word of the Lord.</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>R/.</strong></b> <b><strong>Thanks be to God</strong></b>."
+    },
+    {
+     "t": "p",
+     "html": "With hands joined, the leader says:"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>Lord our God,</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>we praise you for your Son, Jesus Christ:</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>he is Emmanuel, the hope of the peoples,</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>he is the wisdom that teaches and guides us,</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>he is the Savior of every nation.</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>Lord God,</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>let your blessing come upon us</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>as we light the candles of this wreath.</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>May the wreath and its light</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>be a sign of Christ’s promise to bring us salvation.</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>May he come quickly and not delay.</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>We ask this through Christ our Lord.</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>R/. Amen.</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "The blessing may conclude with a verse from"
+    },
+    {
+     "t": "p",
+     "html": "“O Come, O Come, Emmanuel”:"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>O come, desire of nations, bind</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>in one the hearts of humankind;</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>bid ev’ry sad division cease</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>and be thyself our Prince of peace.</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>Rejoice! Rejoice! Emmanuel</strong></b>"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>shall come to thee, O Israel.</strong></b>"
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What do the four candles of the Advent wreath stand for?",
+    "options": [
+     "The four weeks of Advent",
+     "The four Gospels",
+     "The four seasons"
+    ],
+    "answer": 0,
+    "why": "\"The candles represent the four weeks of Advent.\""
+   },
+   {
+    "type": "choice",
+    "question": "Which candle is lit on Gaudete Sunday?",
+    "options": [
+     "The rose (pink) candle",
+     "A white candle",
+     "The tallest purple candle"
+    ],
+    "answer": 0,
+    "why": "\"On Gaudete Sunday... we light a pink candle and the priest wears pink clothes to show that we are happy.\""
+   },
+   {
+    "type": "choice",
+    "question": "What does the wreath's round shape of evergreens remind us of?",
+    "options": [
+     "God's love never ends",
+     "The crown of thorns",
+     "The sun of springtime"
+    ],
+    "answer": 0,
+    "why": "\"The Advent wreath has a round shape and is made of evergreen leaves... That is a reminder that God's love never ends.\""
+   },
+   {
+    "type": "choice",
+    "question": "Where does the Advent wreath come from?",
+    "options": [
+     "Germany",
+     "Italy",
+     "Ireland"
+    ],
+    "answer": 0,
+    "why": "\"The Advent wreath comes from Germany, but we're not sure when exactly.\""
+   }
+  ]
+ }
+}

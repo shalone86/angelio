@@ -1,0 +1,34 @@
+{
+ "slug": "2025-yearly-review",
+ "title": "2025 Yearly Review",
+ "topic": "",
+ "date": "2026-01-01",
+ "image": "/content/images/2026/11/6956742f1bb86500017e6221-1.png",
+ "about": "",
+ "blocks": [
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "We received <strong>8,183</strong> views. <strong>32%</strong> more than last year.",
+    "Our top page was <a href=\"/blog/confirmation-memorization-list-2/\">Confirmation Memorization</a> with <strong>409</strong> views.",
+    "We had views all over the world! The <strong>US was top with</strong> <strong>2,539</strong> <strong>visits</strong>.",
+    "We have <strong>51 free members (+46%)</strong> and <strong>6 paid members (+100%)</strong>.",
+    "We collect a total of <strong>$16 a month (14% growth)</strong>."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Thank you so much for being a member and contributing in any way you can! Many people are learning more about the Catholic faith because of you."
+  },
+  {
+   "t": "p",
+   "html": "And may God bless you and your family!"
+  },
+  {
+   "t": "p",
+   "html": "<em>Sincerely,<br><strong>Shalone Cason</strong></em>"
+  }
+ ],
+ "quiz": null
+}

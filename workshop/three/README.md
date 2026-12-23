@@ -24,6 +24,34 @@ from `voxels/` or Angelio's variations; without one, a grey stand-in).
 new random order every play. **After changing anything in `three/`**, run `node tools/lesson3d-sync.mjs` at the repo root
 and bump `apps/watch/public/sw.js` VERSION (`npm test` fails while the copies differ).
 
+**The smooth look** (Dec 2026): `stage.smooth: true` draws every person and voxel prop as one skin instead of a pile of
+cubes, so no grid shows between the blocks (`soft` and `round` go further; `docs/3d-tricks.md`). Lessons without it are
+unchanged.
+
+**Grown-up cards** (Dec 2026): `cards: missal` on a lesson, with `missal` in its `kits:`, gives the title, quotation,
+question, recap and words bar a missal's look: parchment, red rubrics, a big red first letter on the quotation, book
+letters (Spectral, packed into `kits/missal.js` by `tools/missal-kit.mjs`; its licence: `fonts/Spectral-OFL.txt`).
+The page's controls follow (Play, the timeline, Play along / Just watch: `body.missal` in `page.html`).
+A true/false statement sits on its own slip of paper there (white letters were lost over a bright room).
+Lessons without it keep the kids cards and the kids controls.
+
+**Grown-up light and a lesson's own staging** (Dec 2026): beside any room's `set:` (the stage or an away place),
+`caravaggio: { from, at, power, angle, keep, bounce }` turns the room's lights down and adds one warm spotlight with
+soft shadows; `marks:` and `shots:` there add the lesson's own places and camera shots to the set's (the lesson's win).
+The tall people are cast like anyone: `figure: tall-host-idle` (`tall-priest-`: cassock and stole, for confession;
+`tall-priest-mass-`: alb and chasuble; `tall-priest-east-`: Byzantine vestments; `tall-woman-`; `tall-groom-`: a dinner
+jacket), `size: 0.9302`. A priest at a liturgy is vested. They are drawn in real colors, all alike: give each person their own with
+`look: { skin: "#80502c", hair: "#14100e", eyes: "#120b07" }` (what you leave out stays as drawn; skins we use, fair to
+deep: `#f0c69a` `#e2b085` `#d9a877` `#c99263` `#b9824f` `#a8703f` `#80502c` `#5e3a20`; hair: `#14100e` black, `#2e1c10`,
+`#4a2a16`, `#8a4a22` auburn, `#b98b45` blond, `#6c6c72` grey). A mix in every lesson, and no music. **Quotations over the whole picture:**
+`quotes: motion` (his pick, Dec 22, 2026): each quotation fills the picture and every word comes in as the voice says
+it; 20 words or fewer is `candle` (dark church, beams, dust, glowing words), longer is `page` (a missal's page: red rule,
+ribbon, big first letter); `quote: { …, motion: page | candle | off }` chooses by hand; the quotation stays 1.9 s after
+its last word (its source comes in then), so the lesson gets about 1.4 s longer for each. Every grown-up lesson has it; it works in any 3D lesson. The thumbnail:
+`poster: { at: 30, side: right }` (the lesson at that second, its title large in the lower left or right; the studio's
+`/three?id=…&poster=1`; without it the poster is the title card). A big painting:
+the `gallery` kit. First lesson: `courses/grown-ups-3d/01-confession`. Lessons without these are unchanged.
+
 **Cutting away** (Dec 2026): `stage.away: { creation: { set: creation } }` adds a whole other place; a cue `go: creation`
 cuts there (its own shots and parts, e.g. `light: creation.bang`), and `go: home` cuts back to the room. The classroom
 (`kits/believe.js`) is home base; cut away whenever something can be shown as a whole scene.
@@ -35,6 +63,10 @@ cuts there (its own shots and parts, e.g. `light: creation.bang`), and `go: home
 3. Else a beep, so you can still preview.
 
 A cue pinned to words you took out of a line moves to the line's start, and the 3D preview tab says so.
+
+A lesson's `voice: { speaker: "qwen:<name>" }` is one of his own voices (`voices/README.md`), made on his Mac by
+`node scripts/three-voice.mjs <course>/<lesson>`. Then `node scripts/three-speech-check.mjs <course>/<lesson>`:
+Whisper listens to every line and lists the ones where a word differs from the script.
 
 **Setting up the computer voice on the Mac** (once): `python3 -m pip install kokoro-onnx==0.4.9 pyyaml numpy`, then
 put its two model files from the kokoro-onnx releases (`kokoro-v1.0.int8.onnx`, `voices-v1.0.bin`, about 115 MB)

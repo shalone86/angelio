@@ -1,0 +1,100 @@
+{
+ "slug": "what-difference-does-prayer-make",
+ "title": "What Difference Does Prayer Make?",
+ "topic": "what-is-prayer",
+ "date": "2024-03-14",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "embed",
+   "host": "bunny",
+   "src": "https://iframe.mediadelivery.net/embed/214039/775549af-7cbc-486f-b27e-c4acff8263de?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+  },
+  {
+   "t": "hr"
+  },
+  {
+   "t": "toggle",
+   "title": "Full Chapter",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "Do you ever wonder if your prayers make a difference? Are you unsure if they are effective or if they have any impact?"
+    },
+    {
+     "t": "p",
+     "html": "Jesus promises, 'whatever you ask in prayer, you will receive if you have faith' (Matt. 21:22). St. James affirms that 'the prayer of a righteous man has great power in its effects' (James 5:6)."
+    },
+    {
+     "t": "p",
+     "html": "Through prayer, we connect with a loving Father who responds to our needs. As Luke 11:13 states, 'How much more will the heavenly Father give the Holy Spirit to those who ask him!'&quot;"
+    },
+    {
+     "t": "p",
+     "html": "But some might say, &quot;Hey, I've prayed for lots of things and I never seem to get them. Well...While we may think we know what we want, James warns us, 'You ask and do not receive, because you ask wrongly, to spend it on your passions' (James 4:3), sometimes we pray for the wrong things, and God does not answer those prayers, because He knows what's best for us."
+    },
+    {
+     "t": "p",
+     "html": "So, when we don't get what we ask for, it's important to believe that God has a bigger plan for us than we can imagine. Joe Heshmeyer suggests that 'God's plans for us consistently turn out better than our plans for ourselves.'&quot;"
+    },
+    {
+     "t": "p",
+     "html": "When we pray to God, He doesn't change His actions towards us, but instead brings about what He had always planned to do, taking our prayer into account. Sometimes God grants our prayers directly or with a miracle, without any help from other sources. Sometimes he grants them indirectly, by using natural events, family, friends, or even strangers to answer our prayer."
+    },
+    {
+     "t": "p",
+     "html": "So what is the effect of prayer? Well, Prayer is a helpful practice that can benefit us in many ways. It can help us receive the gifts and graces we need, as well as elevate our thoughts and feelings toward God. It can also increase our trust in God, and provide us with many other positive emotions. Even if our prayers aren't answered in the way we want, the benefits of prayer are still worth it. Nothing is more valuable than being able to talk with God through prayer."
+    },
+    {
+     "t": "p",
+     "html": "So, why not pray more? Talk with God. Seek His guidance, find peace, and try to find God's loving plan for your life."
+    },
+    {
+     "t": "p",
+     "html": "sources: <a href=\"https://www.catholic.com/magazine/print-edition/what-difference-does-prayer-make\">https://www.catholic.com/magazine/print-edition/what-difference-does-prayer-make</a><br><a href=\"https://www.catholic.com/encyclopedia/prayer#e-effects-of-prayer\">https://www.catholic.com/encyclopedia/prayer#e-effects-of-prayer</a>"
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "blank",
+    "question": "\"Whatever you ask in prayer, you will receive if you have ____\" (Matthew 21:22).",
+    "accept": [
+     "faith"
+    ],
+    "why": "The lesson quotes Jesus' promise in Matthew 21:22."
+   },
+   {
+    "type": "choice",
+    "question": "According to James 4:3, why do some prayers go unanswered?",
+    "options": [
+     "We ask wrongly, to spend it on our passions",
+     "God does not hear quiet prayers",
+     "We did not pray in church"
+    ],
+    "answer": 0,
+    "why": "\"You ask and do not receive, because you ask wrongly, to spend it on your passions\" (James 4:3)."
+   },
+   {
+    "type": "choice",
+    "question": "How does God sometimes answer prayers indirectly?",
+    "options": [
+     "Through natural events, family, friends or even strangers",
+     "Only through dreams",
+     "He never answers indirectly"
+    ],
+    "answer": 0,
+    "why": "The lesson: he grants them \"indirectly, by using natural events, family, friends, or even strangers.\""
+   },
+   {
+    "type": "truefalse",
+    "question": "When we pray, God changes His plans because of our prayer.",
+    "answer": false,
+    "why": "False. The lesson: He \"doesn't change His actions towards us, but instead brings about what He had always planned to do, taking our prayer into account.\""
+   }
+  ]
+ }
+}

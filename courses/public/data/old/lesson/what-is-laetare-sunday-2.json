@@ -1,0 +1,90 @@
+{
+ "slug": "what-is-laetare-sunday-2",
+ "title": "What is Laetare Sunday?",
+ "topic": "what-is-lent",
+ "date": "2023-03-20",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "callout",
+   "html": "This lesson is for educational purposes and uses historical information from the Catholic Encyclopedia from 1909, so some information may seem outdated. To learn about current liturgical practices in your diocese, check your local bishop's website."
+  },
+  {
+   "t": "video",
+   "src": "/content/media/2023/03/laetare-sunday-adult-course.mp4",
+   "poster": "/content/images/2023/03/media-thumbnail-ember626.jpg"
+  },
+  {
+   "t": "toggle",
+   "title": "Chapter",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "The fourth, or middle, Sunday of Lent, so called from the first words of the Introit at Mass, &quot;Laetare Jerusalem&quot; — &quot;Rejoice, O Jerusalem&quot;. During the first six or seven centuries the season of Lent commenced on the Sunday following Quinquagesima, and thus comprised only thirty-six fasting days. To these were afterwards added the four days preceding the first Sunday, in order to make up the forty days' fast, and one of the earliest liturgical notices of these extra days occurs in the special Gospels assigned to them in a Toulon manuscript of 714. Strictly speaking, the Thursday before Laetare Sunday is the middle day of Lent, and it was at one time observed as such, but afterwards the special signs of joy permitted on this day, intended to encourage the faithful in their course through the season of penance, were transferred to the Sunday following."
+    },
+    {
+     "t": "p",
+     "html": "They consist of (like those of Gaudete Sunday in Advent) in the use of flowers on the altar, and of the organ at Mass and Vespers; rose-coloured vestments also allowed instead of purple, and the deacon and subdeacon wear dalmatics, instead of folded chasubles as on the other Sundays of Lent. The contrast between Laetare and the other Sundays is thus emphasized, and is emblematical of the joys of this life, restrained rejoicing mingled with a certain amount of sadness. The station at Rome was on this day made at the church of S. Croce in Gerusalemme, one of the seven chief basilicas; the Golden Rose, sent by the popes to Catholic sovereigns, used to be blessed at this time, and for this reason the day was sometimes called &quot;Dominica de Rosa&quot;. Other names applied to it were Refreshment Sunday, or the Sunday of the Five Loaves, from a miracle recorded in the Gospel; Mid-Lent, mi-carême, or mediana; and Mothering Sunday, in allusion to the Epistle, which indicates our right to be called the sons of God as the source of all our joy, and also because formerly the faithful used to make their offerings in the cathedral or mother-church on this day. This latter name is still kept up in some remote parts of England, though the reason for it has ceased to exist."
+    },
+    {
+     "t": "p",
+     "html": "Sources"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>APA citation.</strong></b> Alston, G.C. (1910). Laetare Sunday. In The Catholic Encyclopedia. New York: Robert Appleton Company. Retrieved March 20, 2023 from New Advent: <br>http://www.newadvent.org/cathen/08737c.htm"
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>MLA citation.</strong></b> Alston, George Cyprian. &quot;Laetare Sunday.&quot; The Catholic Encyclopedia. Vol. 8. New York: Robert Appleton Company, 1910. 20 Mar. 2023 <br>&lt;http://www.newadvent.org/cathen/08737c.htm&gt;."
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>Transcription.</strong></b> This article was transcribed for New Advent by Christine J. Murray."
+    },
+    {
+     "t": "p",
+     "html": "<b><strong>Ecclesiastical approbation.</strong></b> <i><em>Nihil Obstat.</em></i> October 1, 1910. Remy Lafort, S.T.D., Censor. <i><em>Imprimatur.</em></i> +John Cardinal Farley, Archbishop of New York."
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What is Laetare Sunday?",
+    "options": [
+     "The first day of Lent",
+     "The middle Sunday of Lent",
+     "The last day of Lent"
+    ],
+    "answer": 1,
+    "why": "Laetare Sunday is the fourth Sunday of Lent, which is considered to be the middle of the season. It is also known as \"Refreshment Sunday\" or \"Rose Sunday\"."
+   },
+   {
+    "type": "choice",
+    "question": "What special signs of joy are permitted on Laetare Sunday?",
+    "options": [
+     "The use of flowers on the altar, and of the organ at Mass and Vespers",
+     "The use of fireworks during Mass",
+     "The wearing of colorful costumes by the priests"
+    ],
+    "answer": 0,
+    "why": "On Laetare Sunday, the Church allows for some signs of joy to be used during the Mass and Vespers services. These include the use of flowers on the altar, and the use of the organ. Rose-colored vestments are also allowed instead of purple."
+   },
+   {
+    "type": "choice",
+    "question": "Why is Laetare Sunday different from the other Sundays of Lent?",
+    "options": [
+     "Because it is the last Sunday before Easter",
+     "Because it is a day of fasting and abstinence",
+     "Because it is a day of restrained rejoicing"
+    ],
+    "answer": 2,
+    "why": "Laetare Sunday is a day when we are called to rejoice but restrainedly. This is symbolized by the use of rose-colored vestments and the permission to use some signs of joy during the Mass and Vespers services. The contrast between Laetare and Lent's other Sundays helps us appreciate the joys of this life, while still recognizing that we are in a season of penance and preparation for Easter."
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "slug": "jesse-tree-adventure",
+ "title": "Jesse Tree Home Page",
+ "topic": "jesse-tree",
+ "date": "2023-11-17",
+ "image": "/content/images/2026/11/6557a4851c96660001694133-1.png",
+ "about": "",
+ "blocks": [
+  {
+   "t": "h",
+   "level": 3,
+   "text": "The Jesse tree is a traditional and popular way of connecting the Advent season with the history of God's faithfulness across the Old Testament. Find a video lesson for each day of Advent with the links below!",
+   "id": "the-jesse-tree-is-a-traditional-and-popular-way-of-connecting-the-advent-season-with-the-history-of-gods-faithfulness-across-the-old-testament-find-a-video-lesson-for-each-day-of-advent-with-the-links-below"
+  },
+  {
+   "t": "p",
+   "html": "<a href=\"/topic/jesse-tree_week-1/\">Week 1</a>"
+  },
+  {
+   "t": "p",
+   "html": "<a href=\"/topic/jesse-tree_week-2/\">Week 2</a>"
+  },
+  {
+   "t": "p",
+   "html": "<a href=\"/topic/jesse-tree_week-3/\">Week 3</a>"
+  },
+  {
+   "t": "p",
+   "html": "<a href=\"/topic/jesse-tree_week-4/\">Week 4</a>"
+  }
+ ],
+ "quiz": null
+}

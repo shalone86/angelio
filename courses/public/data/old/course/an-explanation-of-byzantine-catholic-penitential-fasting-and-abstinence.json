@@ -1,0 +1,149 @@
+{
+ "slug": "an-explanation-of-byzantine-catholic-penitential-fasting-and-abstinence",
+ "title": "An Explanation of Byzantine Catholic Penitential Fasting and Abstinence",
+ "topic": "byzantine-catholic-fasting",
+ "date": "2025-03-30",
+ "image": "/content/images/2026/11/67409a09dcc1340001cb47f8-1.png",
+ "about": "An overview of the theology and practice of penitential fasting and abstinence in the Byzantine Christian tradition. This course highlights the historical roots of these practices, their spiritual significance, and the regulations governing the major fasting periods, particularly the Great Fast.",
+ "blocks": [
+  {
+   "t": "audio",
+   "src": "/content/media/2025/03/Byzantine-Penitential-Fasting-and-Abstinence.wav",
+   "title": "Byzantine Penitential Fasting and Abstinence",
+   "seconds": 690
+  },
+  {
+   "t": "toggle",
+   "title": "Chapter: Penitential Fasting and Abstinence",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "Penitential Fasting and Abstinence"
+    },
+    {
+     "t": "p",
+     "html": "To <b><strong>fast</strong></b> is to go without eating for a period of time; to <b><strong>abstain</strong></b> means to omit certain foods, generally ones we would otherwise prefer. Both kinds of <b><strong>self-discipline</strong></b> are practiced during the Church's penitential seasons:"
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "items": [
+      "the <b><strong>Great Fast</strong></b> of forty days, leading up to the <b><strong>Great and Holy Week</strong></b> of the Lord's suffering and death",
+      "The <b><strong>Apostles' Fast</strong></b>, from the Monday after All Saints Day to June 28, the eve of the feast of Saints Peter and Paul",
+      "the <b><strong>Dormition Fast</strong></b>, from August 1 to August 14",
+      "the <b><strong>Nativity Fast</strong></b>, from November 15 to December 24 (also called St. Philip's Fast, since November 14 is the feast of St. Philip)"
+     ]
+    },
+    {
+     "t": "p",
+     "html": "Penitential fasting and abstinence are different in kind from the Eucharistic fast: they are more rigorous, and can be perceived as a real though temporary hardship. When undertaken in the proper spirit, they can instill self-discipline, perseverance, and a recognition of how dependent we are on God's gifts, and how easily we become disagreeable when we don't immediately get our way. But like the Eucharistic fast, each of the fasting seasons is aimed toward a feast-day which &quot;completes&quot; and ends the fast."
+    },
+    {
+     "t": "p",
+     "html": "During the Great Fast"
+    },
+    {
+     "t": "p",
+     "html": "During the Great Fast, it is traditional to fast until evening on weekdays, and to abstain from meat, fish, eggs, dairy products, and foods cooked with oil, as well as from alcohol and sexual relations. This is called <b><strong>strict abstinence</strong></b>."
+    },
+    {
+     "t": "p",
+     "html": "(Why do we abstain from these particular things? In doing so, we are imitating the life of paradise, before the fall of Adam and Eve, who refused to abstain appropriately. We make do with simpler things, and discipline ourselves to our needs rather than our desires.)"
+    },
+    {
+     "t": "p",
+     "html": "Even according to the strictest rules of fast, Saturday and Sunday are not observed in the same way as the weekdays of the Great Fast. Two meals may be taken, at midday and in the evening, and wine and oil are allowed. Wine and oil are also permitted on:"
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "items": [
+      "the feast of the second and third findings of the head of John the Baptist (February 24)",
+      "the feast of the Forty Martyrs of Sebaste (March 9)",
+      "the feast of the Annunciation, together with its prefestive and postfestive days (March 24-26)",
+      "Wednesday and Thursday in the fifth week of the Fast, because of the rigors of the Great Canon",
+      "the patronal feast of a church or monastery"
+     ]
+    },
+    {
+     "t": "p",
+     "html": "Fish may be eaten on"
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "items": [
+      "The feast of the Annunciation (March 25) is it falls during the Great Fast",
+      "Palm Sunday (the Sunday before Pascha)"
+     ]
+    },
+    {
+     "t": "p",
+     "html": "Fasting during Great and Holy Week continues the pattern of the Great Fast. On Holy Saturday, alone among all the Saturdays of the year, foods may not be cooked in oil, since in monasteries, after the celebration of Vespers with the Divine Liturgy of Saint Basil the Great, the monks or nuns would remain in church for the reading of the Acts of the Apostles, and each was given some bread and a little dried fruit, together with a cup of wine, to sustain them during the Paschal vigil."
+    },
+    {
+     "t": "p",
+     "html": "In practice, the Church only requires that the faithful abstain from meat, fish, eggs, and dairy products on the first day of the Great Fast and on Great and Holy Friday, and fast from meat on Wednesdays and Fridays during the Great Fast and on Fridays through the year. Guidelines are posted annually for each eparchy; and as with fasting, the faithful are encouraged to keep the tradition more fully if they are able."
+    },
+    {
+     "t": "p",
+     "html": "source: <a href=\"https://mci.archpitt.org/liturgy/Fasting.html\">https://mci.archpitt.org/liturgy/Fasting.html</a>"
+    }
+   ]
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "What is the difference between fasting and abstinence?",
+    "options": [
+     "Fasting is going without food for a time; abstinence is omitting certain foods",
+     "Fasting is for Lent; abstinence is for Fridays only",
+     "They mean the same thing"
+    ],
+    "answer": 0,
+    "why": "The lesson: \"To fast is to go without eating for a period of time; to abstain means to omit certain foods.\""
+   },
+   {
+    "type": "choice",
+    "question": "On weekdays of the Great Fast, what does traditional strict abstinence leave out?",
+    "options": [
+     "Meat, fish, eggs, dairy, foods cooked with oil, and alcohol",
+     "Only meat",
+     "Only sweets and desserts"
+    ],
+    "answer": 0,
+    "why": "Strict abstinence omits meat, fish, eggs, dairy products, foods cooked with oil, alcohol and sexual relations."
+   },
+   {
+    "type": "choice",
+    "question": "On which days of the Great Fast are two meals, with wine and oil, allowed even under the strictest rules?",
+    "options": [
+     "Saturdays and Sundays",
+     "Mondays and Tuesdays",
+     "Wednesdays and Fridays"
+    ],
+    "answer": 0,
+    "why": "\"Saturday and Sunday are not observed in the same way... Two meals may be taken, at midday and in the evening, and wine and oil are allowed.\""
+   },
+   {
+    "type": "choice",
+    "question": "On which two days does the Church require abstaining from meat, fish, eggs and dairy?",
+    "options": [
+     "The first day of the Great Fast and Great and Holy Friday",
+     "Christmas Eve and Theophany",
+     "Every Friday of the year"
+    ],
+    "answer": 0,
+    "why": "The lesson: the Church requires this \"on the first day of the Great Fast and on Great and Holy Friday.\""
+   },
+   {
+    "type": "truefalse",
+    "question": "Abstaining from certain foods during the Fast imitates the life of paradise before the fall of Adam and Eve.",
+    "answer": true,
+    "why": "True. \"We make do with simpler things, and discipline ourselves to our needs rather than our desires.\""
+   }
+  ]
+ }
+}

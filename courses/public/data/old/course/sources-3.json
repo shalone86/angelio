@@ -1,0 +1,27 @@
+{
+ "slug": "sources-3",
+ "title": "Sources",
+ "topic": "ivory-in-art-history",
+ "date": "2023-03-17",
+ "image": "/content/images/2026/11/6414e7148fb592003d589b27-1.png",
+ "about": "",
+ "blocks": [
+  {
+   "t": "p",
+   "html": "<strong>APA citation.</strong> Coleman, C. (1910). Ivory. In The Catholic Encyclopedia. New York: Robert Appleton Company. Retrieved March 14, 2023 from New Advent: http://www.newadvent.org/cathen/08257b.htm"
+  },
+  {
+   "t": "p",
+   "html": "<strong>MLA citation.</strong> Coleman, Caryl. &quot;Ivory.&quot; The Catholic Encyclopedia. Vol. 8. New York: Robert Appleton Company, 1910. 14 Mar. 2023 &lt;http://www.newadvent.org/cathen/08257b.htm&gt;."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Transcription.</strong> This article was transcribed for New Advent by Michael C. Tinkler."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Ecclesiastical approbation.</strong> <em>Nihil Obstat.</em> October 1, 1910. Remy Lafort, S.T.D., Censor. <em>Imprimatur.</em> +John Cardinal Farley, Archbishop of New York."
+  }
+ ],
+ "quiz": null
+}

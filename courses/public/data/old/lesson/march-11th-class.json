@@ -1,0 +1,27 @@
+{
+ "slug": "march-11th-class",
+ "title": "Augustine's Confessions Class, Book 05, March 11th Class",
+ "topic": "augustine-class-with-father-kluge",
+ "date": "2023-03-16",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "embed",
+   "host": "youtube",
+   "src": "https://www.youtube-nocookie.com/embed/kfKt5-54RRw",
+   "title": "Augustine Class March 11"
+  },
+  {
+   "t": "p",
+   "html": "Audio only"
+  },
+  {
+   "t": "bookmark",
+   "url": "https://sdcason.com/content/media/2023/03/Confessions-book-5.m4a",
+   "title": "Confessions book 5",
+   "about": "Listen on sdcason.com · 109 min"
+  }
+ ],
+ "quiz": null
+}

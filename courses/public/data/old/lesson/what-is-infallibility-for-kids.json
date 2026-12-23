@@ -1,0 +1,151 @@
+{
+ "slug": "what-is-infallibility-for-kids",
+ "title": "What Is Infallibility?",
+ "topic": "all-about-popes",
+ "date": "2026-11-04",
+ "image": "",
+ "about": "What it means that the Pope is infallible, and what it doesn't mean, for kids.",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2026/11/what-is-infallibility.mp4",
+   "poster": "/content/images/2026/11/video-thumbnail.jpg"
+  },
+  {
+   "t": "toggle",
+   "title": "Read the words of the video",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "We all make mistakes, but can our church’s leader, the Pope, ever be wrong? Let’s learn more in this lesson. I’m your host Shalone Cason, and let’s begin in the name of the Father and of the Son and of the Holy Spirit."
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "A gift from Jesus"
+    },
+    {
+     "t": "quote",
+     "html": "a share in his own infallibility.<br><br>— Catechism 889"
+    },
+    {
+     "t": "p",
+     "html": "Infallible means “can’t be wrong.” Jesus is the Truth. He shares this gift with his whole Church, so that what he taught the apostles is kept safe for us."
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "Jesus prayed for Peter"
+    },
+    {
+     "t": "quote",
+     "html": "you must strengthen your brothers.<br><br>— Luke 22:32"
+    },
+    {
+     "t": "p",
+     "html": "Jesus prayed that Peter’s faith would not fail. Then he gave Peter a job: help the other apostles stay strong. The Pope does that same job for the Church today."
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "About faith and being good"
+    },
+    {
+     "t": "quote",
+     "html": "a doctrine pertaining to faith or morals<br><br>— Catechism 891"
+    },
+    {
+     "t": "p",
+     "html": "Faith is what we believe about God. Morals are how God wants us to live. The gift isn’t for math homework, the weather, or who wins the big game!"
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "Not everything he says"
+    },
+    {
+     "t": "quote",
+     "html": "is not attributed to every doctrinal act of the pope<br><br>— Catholic Encyclopedia, Infallibility"
+    },
+    {
+     "t": "p",
+     "html": "The Pope is a person like us. He can make mistakes, and he goes to confession too. Only his rare, solemn teaching for the whole Church is infallible."
+    },
+    {
+     "t": "p",
+     "html": "So can the Pope ever be wrong? Yes, if he’s predicting the weather or answering a math problem. But he can’t be wrong if he teaches on Faith or Morals. Thanks for learning with us. I’ve been your host, Shalone, and until next time, stay holy, my friends."
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Image credits",
+   "id": "image-credits"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "<a href=\"https://sdcason.com/apostolic-blessing-and-plenary-indulgence-parchment-1948-pope-pius-xii-to-della-mora-antonietta-public-domain-catholic-painting/\">Apostolic Blessing and Plenary Indulgence Parchment (1948) Pope Pius XII to Della Mora Antonietta - Vintage Catholic Stock Photo</a> (The Free Catholic Gallery, sdcason.com)",
+    "<a href=\"https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BD%D1%82%D0%BE%D0%BA%D1%80%D0%B0%D1%82%D0%BE%D1%80_(%D0%A1%D0%B2._%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D0%B0,%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0).jpg\">Пантократор (Св. Богородица,Битола)</a>, Petar Milošević (Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
+    "<a href=\"https://commons.wikimedia.org/wiki/File:Pope_Leo_XIV_in_popemobile_at_inauguration.jpg\">Pope Leo XIV in popemobile at inauguration</a>, Congressman Michael McCaul (R-Texas) (Wikimedia Commons, Public domain)"
+   ]
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Sources",
+   "id": "sources"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "<a href=\"https://www.vatican.va/archive/ENG0015/__P2A.HTM\">Catechism of the Catholic Church, 889–891</a>",
+    "<a href=\"https://bible.usccb.org/bible/luke/22\">Luke 22:31–32 (NABRE)</a>",
+    "<a href=\"https://www.newadvent.org/cathen/07790a.htm\">Catholic Encyclopedia: Infallibility</a>"
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Written and narrated by Shalone Cason, who chose the topic, selected the points, and reviewed every line. Every quotation is checked word for word against its source."
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "blank",
+    "question": "Infallible means can't be ____.",
+    "why": "Infallible means unable to be wrong. Catechism 889: Jesus gave his Church \"a share in his own infallibility.\"",
+    "accept": [
+     "wrong",
+     "mistaken"
+    ]
+   },
+   {
+    "type": "choice",
+    "question": "What job did Jesus give Peter?",
+    "why": "Luke 22:32: \"you must strengthen your brothers.\"",
+    "options": [
+     "Strengthen his brothers",
+     "Build a boat",
+     "Count the fish"
+    ],
+    "answer": 0
+   },
+   {
+    "type": "truefalse",
+    "question": "Infallibility means the Pope always knows who will win the big game.",
+    "why": "False! Catechism 891: the gift is for \"a doctrine pertaining to faith or morals.\"",
+    "answer": false
+   },
+   {
+    "type": "truefalse",
+    "question": "The Pope never makes any mistakes at all.",
+    "why": "False! The Catholic Encyclopedia says infallibility \"is not attributed to every doctrinal act of the pope.\"",
+    "answer": false
+   }
+  ]
+ }
+}

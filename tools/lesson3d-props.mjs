@@ -128,6 +128,7 @@ export const LESSON3D_PROPS = {
   "bread-table": { slug: "lesson-bread-table", file: "our-father.js", needs: ["how-we-live.js"] },
   "flower-knoll": { slug: "lesson-flower-knoll", file: "our-father.js", needs: ["how-we-live.js"] },
   "prayer-candles": { slug: "lesson-prayer-candles", file: "ways-to-pray.js", needs: ["how-we-live.js"] },
+  "sick-blanket": { slug: "lesson-sick-blanket", file: "places.js", needs: ["latin.js", "east.js"] },
   "lily-pot": { slug: "lesson-lily-pot", file: "hail-mary.js", needs: ["how-we-live.js"] },
   "almond-tree": { slug: "lesson-almond-tree", file: "hail-mary.js", needs: ["how-we-live.js"] },
   "baby-linens": { slug: "lesson-baby-linens", file: "hail-mary.js", needs: ["how-we-live.js"] },

@@ -1,0 +1,105 @@
+{
+ "slug": "109-what-are-public-and-private-prayer",
+ "title": "What are Public and Private Prayer?",
+ "topic": "what-is-prayer",
+ "date": "2024-05-31",
+ "image": "",
+ "about": "",
+ "blocks": [
+  {
+   "t": "video",
+   "src": "/content/media/2024/05/Public-and-private-prayer.mp4",
+   "poster": "/content/media/2024/05/Public-and-private-prayer_thumb.jpg"
+  },
+  {
+   "t": "toggle",
+   "title": "Chapter",
+   "blocks": [
+    {
+     "t": "p",
+     "html": "Prayer is an important practice in the Catholic faith and is highly valued by Christians around the world. We believe that prayer is a way to talk with God and seek His guidance and help in our daily lives. Private and public prayer are important parts of Christian worship and spiritual practice."
+    },
+    {
+     "t": "p",
+     "html": "Private prayer is when someone prays, either in the presence of others or alone, with the goal of getting help from God. This type of prayer can take many forms, including vocal prayer,. meditation, reflection, or contemplation. We talked about those forms of prayer in the mental and vocal prayer lesson, you can check those videos out for more info."
+    },
+    {
+     "t": "p",
+     "html": "Public prayer, on the other hand, refers to prayer that is offered officially or during a mass, either in public or in private. This type of prayer is often part of a religious service, and may involve a group of people saying prayers together. The act of public prayer is often seen as a way to connect with other Catholics and it can strengthen our spiritual connection to the Holy Trinity."
+    },
+    {
+     "t": "p",
+     "html": "The Church has many special prayers that are said in public. Every mass is a public prayer. Similarly, any liturgical ceremony, including sacraments such as baptism and matrimony, would be considered public prayers. Usually, public prayers are said in special places like churches or chapels. This is similar to how prayers were said in the Temple and synagogue in the Old Jewish Law."
+    },
+    {
+     "t": "p",
+     "html": "At certain times, the Church asks people to come together to pray publicly. This happens during every mass, but also during the Daily Office, days of vigil, and the special times of Advent and Lent. People can also pray together publicly during times of special need, such as during war, natural disasters, or times of thanksgiving."
+    },
+    {
+     "t": "p",
+     "html": "And that is public and private prayer in a nutshell. I hope this lesson helped you understand how important it is to pray together as a community. By praying alone and with others, we can grow closer to God and each other. If you have any further questions, please contact your parish priest or a trusted spiritual advisor."
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Source",
+   "id": "source"
+  },
+  {
+   "t": "bookmark",
+   "url": "https://www.catholic.com/encyclopedia/prayer",
+   "title": "Prayer: Asking Proper Gifts or Graces from God | Catholic Answers",
+   "about": "Prayer is the act of asking proper gifts or graces from God. This may include praise and thanksgiving, but petition is the principal act of prayer.",
+   "by": "Catholic Answers"
+  }
+ ],
+ "quiz": {
+  "questions": [
+   {
+    "type": "choice",
+    "question": "Which kind of prayer is offered officially, as at Mass?",
+    "options": [
+     "Public prayer",
+     "Private prayer",
+     "Mental prayer"
+    ],
+    "answer": 0,
+    "why": "The lesson: public prayer is \"prayer that is offered officially or during a mass.\""
+   },
+   {
+    "type": "blank",
+    "question": "Public prayers are usually said in special places such as ____ and chapels.",
+    "accept": [
+     "churches",
+     "church"
+    ],
+    "why": "The lesson: \"public prayers are said in special places like churches or chapels.\""
+   },
+   {
+    "type": "truefalse",
+    "question": "The Church asks us to pray together publicly during Advent and Lent.",
+    "answer": true,
+    "why": "True. The lesson lists the Daily Office, days of vigil, and \"the special times of Advent and Lent.\""
+   },
+   {
+    "type": "choice",
+    "question": "Which of these is a public prayer?",
+    "options": [
+     "A baptism",
+     "Praying alone before bed",
+     "Quiet meditation in your room"
+    ],
+    "answer": 0,
+    "why": "The lesson: \"any liturgical ceremony, including sacraments such as baptism and matrimony, would be considered public prayers.\""
+   },
+   {
+    "type": "truefalse",
+    "question": "Private prayer is more important than public prayer.",
+    "answer": false,
+    "why": "False. The lesson: \"Private and public prayer are important parts of Christian worship.\""
+   }
+  ]
+ }
+}

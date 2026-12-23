@@ -1,0 +1,36 @@
+{
+ "slug": "ecclesiastical-art-history",
+ "title": "Course Introduction",
+ "topic": "ecclesiastical-art-history",
+ "date": "2022-10-02",
+ "image": "/content/images/2026/11/6412fa228fb592003d58973a-1.png",
+ "about": "This Catholic Art History Course explores the art produced by the Catholic Church throughout history. It covers different periods of Catholic art and its symbolism and iconography.",
+ "blocks": [
+  {
+   "t": "bookmark",
+   "url": "https://sdcason.com/content/media/2023/03/ecclesiastical-art-introduction.mp3",
+   "title": "Ecclesiastical art introduction",
+   "about": "Listen on sdcason.com · 1 min"
+  },
+  {
+   "t": "p",
+   "html": "Before talking about the development of Christian art, it seems natural to say something about the question of where its inspiration came from. It would not be possible here to adequately treat all the various theories that have been propounded, but the essentials of the controversy may be given in a few words. Afterward there will be some mention of the principal works which Christian antiquity has left to us, and a setting forth of the influence of the Catholic Church in stimulating and directing that artistic spirit. For so many centuries, it alone was destined to keep alive."
+  },
+  {
+   "t": "p",
+   "html": "In this course, we will cover the following topics:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Origin of Christian Art",
+    "Mosaics and other early Christian arts",
+    "Ecclesiastical art in the Middle Ages",
+    "Period of the Renaissance",
+    "Post-Renaissance Period"
+   ]
+  }
+ ],
+ "quiz": null
+}
