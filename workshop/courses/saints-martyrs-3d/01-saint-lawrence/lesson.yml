@@ -1,0 +1,262 @@
+# Brave Martyrs 1: Lawrence, deacon of Rome. A street of Rome, the ruler's hall (twice), heaven.
+# An animated life story like saints-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# What only an old story tells (Saint Ambrose) is called an old story. In Rome he wears the white tunic of his time; the red vestment and
+# the gridiron are his later signs (thumbnail only: his vestment figure from the kitchen game, which has no gridiron).
+title: Saint Lawrence and the Treasure
+slug: saint-lawrence-of-rome
+status: script
+course: saints-martyrs-3d
+number: 1
+excerpt: >-
+  A ruler wanted the treasures of the Church. Lawrence showed him the greatest treasure of all: people! For kids.
+watch_id: saint-lawrence-of-rome
+kits: [believe, christmas, after-christmas, jesse-tree, places-bible, places-world, east, town, latin, places, the-cross, risen, ascension, pentecost, the-church, life-of-jesus, how-we-live, mercy, mary, heaven-home, doing-good, jesus-prayer, history, peter-paul, saints, brave-martyrs]
+kicker: Brave Martyrs · Saint 1
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    lawrence: { speaker: "qwen:saint-james", speed: 0.95 }
+    ruler: { speaker: "qwen:emperor", speed: 0.95 }
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a1a3a", "#c8543a", "#ffd9a0"]
+  lead: "Saint"
+  title: "Lawrence"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: kitchen-chef-autoskillet-idle, size: 1.6, pos: [0, 0, 0.1], look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.2, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a8a8a", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#d8a03a", shoes: "#5a3b26" } }
+stage:
+  set: lawrence-rome
+  cast:
+    lawrence: { body: man, figure: lawrence-deacon-idle, mark: lawrence, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+    old-1: { body: old-man, figure: old-man-idle, mark: p2, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+    boy-1: { body: child, figure: child-idle, mark: p1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#a8764a", shoes: "#5a3b26" } }
+    girl-1: { body: child-girl, figure: child-girl-idle, mark: p3, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a", dress: "#8a9a6a", shoes: "#5a3b26" } }
+    mum-1: { body: woman, figure: woman-veil-idle, mark: p4, recolor: { "#f4efe6": "#a87a4a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#6a5a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
+  props:
+    basket: { kit: bread-basket, mark: basket }
+    gold: { kit: gold-bag, mark: lawrence, hidden: true }
+  away:
+    demand:
+      set: treasure-hall
+      cast:
+        lawrence-a: { body: man, figure: lawrence-deacon-idle, mark: visitor, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        ruler-a: { body: man, figure: man-idle, mark: ruler, look: { hair: "#4a4038", eyes: "#2a1a10", skin: "#d8b08a", shirt: "#7a2a6a", belt: "#e0b84a", shoes: "#6a3a1e" } }
+        guard-a1: { body: man, figure: roman-soldier-idle, mark: guard-1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        guard-a2: { body: man, figure: roman-soldier-idle, mark: guard-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+    treasure:
+      set: treasure-hall
+      cast:
+        lawrence-b: { body: man, figure: lawrence-deacon-idle, mark: visitor, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        ruler-b: { body: man, figure: man-idle, mark: ruler, look: { hair: "#4a4038", eyes: "#2a1a10", skin: "#d8b08a", shirt: "#7a2a6a", belt: "#e0b84a", shoes: "#6a3a1e" } }
+        guard-b1: { body: man, figure: roman-soldier-idle, mark: guard-1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        guard-b2: { body: man, figure: roman-soldier-idle, mark: guard-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+        boy-2: { body: child, figure: child-idle, mark: r1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#a8764a", shoes: "#5a3b26" } }
+        old-2: { body: old-man, figure: old-man-idle, mark: r2, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        mum-2: { body: woman, figure: woman-veil-idle, mark: r3, recolor: { "#f4efe6": "#a87a4a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#6a5a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        girl-2: { body: child-girl, figure: child-girl-idle, mark: r4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a", dress: "#8a9a6a", shoes: "#5a3b26" } }
+        man-2: { body: man-beard, figure: man-beard-idle, mark: r5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a7a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        gran-2: { body: woman, figure: woman-veil-idle, mark: r6, recolor: { "#f4efe6": "#8a8a92" }, look: { hair: "#b8b4ac", eyes: "#2a1a10", skin: "#d8b080", dress: "#5a4a42", belt: "#3a2a20", shoes: "#3a2a20" } }
+        blind-2: { body: man-beard, figure: joseph-idle, mark: r7, recolor: { "#b8863b": "#9a8a6a", "#3f6b4a": "#6a5a4a" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        kid-2: { body: child, figure: child-idle, mark: r8, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#c08a4a", shoes: "#5a3b26" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        lawrence-h: { body: man, figure: lawrence-deacon-idle, mark: martyr, halo: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        peter-h: { body: old-man, figure: saint-peter-idle, mark: h1, halo: true, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        agnes-h: { body: woman, figure: saint-agnes-idle, mark: h3, halo: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. A deacon in Rome
+  - id: lead-1
+    say: >-
+      Long ago, in the great city of Rome, there lived a man named Lawrence. He was a deacon of the Church. A deacon serves other people. An old story says that Lawrence loved to serve the poor. He gave them bread to eat, and he shared the Church's gold with them.
+    cues:
+      - { at: 0, camera: wide, card: none, old-1: hands-back, mum-1: arms-crossed }
+      - { at: A deacon serves, lawrence: hands-back }
+      - { at: An old story, camera: wide, lawrence: point, boy-1: { head: right } }
+      - { at: shared the, show: gold, lawrence: hold-out, holds: { gold: lawrence }, boy-1: hold-out, mum-1: stand }
+      - { at: gold with, holds: { gold: boy-1 } }
+
+  - id: deacon-q
+    say: "What was Lawrence? A sailor, a deacon, or a king?"
+    ask:
+      choose:
+        - { text: "A sailor", say: "A sailor" }
+        - { text: "A deacon", say: "a deacon" }
+        - { text: "A king", say: "a king" }
+      answer: 2
+      recap: { say: "What was Lawrence? A sailor, a deacon, or a king?", q: "What was Lawrence?" }
+    cues: []
+
+  # 2. The ruler wants the treasures
+  - id: lead-2
+    say: >-
+      A deacon! In those days, it was dangerous to be a Christian. The old story says that one day, the ruler called for Lawrence. He wanted the Church's money! He said, Bring me the treasures of the Church! And Lawrence said, I will show them to you tomorrow.
+    voices: { "Bring me": ruler, "I will show": lawrence }
+    cues:
+      - { at: 0, go: demand, camera: wide, lawrence-a: hands-back, ruler-a: arms-crossed }
+      - { at: He said, camera: talk, ruler-a: point }
+      - { at: And Lawrence said, ruler-a: hands-back, lawrence-a: hold-wide }
+
+  - id: treasure-q
+    say: "What did the ruler want? The treasures of the Church, a loaf of bread, or a fast horse?"
+    ask:
+      choose:
+        - { text: "The treasures of the Church", say: "The treasures of the Church" }
+        - { text: "A loaf of bread", say: "a loaf of bread" }
+        - { text: "A fast horse", say: "a fast horse" }
+      answer: 1
+      recap: { say: "What did the ruler want? The treasures of the Church, a loaf of bread, or a fast horse?", q: "What did the ruler want?" }
+    cues: []
+
+  # 3. The real treasure
+  - id: lead-3
+    say: >-
+      The treasures of the Church! The next day, Lawrence came back. But he didn't bring gold. He brought the poor people of Rome! Where are the treasures? asked the ruler. Lawrence pointed to the poor, and he said,
+    voices: { "Where are": ruler }
+    cues:
+      - { at: 0, go: treasure, camera: wide, old-2: hands-back, mum-2: hands-back, man-2: arms-crossed, blind-2: stand, lawrence-b: hands-back, ruler-b: arms-crossed }
+      - { at: He brought, camera: crowd }
+      - { at: Where are, ruler-b: hold-wide }
+      - { at: Lawrence pointed, ruler-b: hands-back, lawrence-b: { walk: show-poor, pose: point } }
+
+  - id: quote-1
+    say: >-
+      These are the treasures of the Church.
+    voices: { "These are": lawrence }
+    quote: { cite: "Saint Ambrose, Duties of the Clergy", highlight: "treasures" }
+    cues:
+      - { at: 0, card: quote, lawrence-b: point }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Lawrence was right! Gold is only a thing. But every person is a treasure to God. And that means you, too!
+    cues:
+      - { at: 0, lawrence-b: stand, ruler-b: think, boy-2: { head: left } }
+      - { at: And that, lawrence-b: hold-wide }
+
+  - id: poor-q
+    say: "What did Lawrence call the treasures of the Church? Gold and silver, shiny jewels, or the poor?"
+    ask:
+      choose:
+        - { text: "Gold and silver", say: "Gold and silver" }
+        - { text: "Shiny jewels", say: "shiny jewels" }
+        - { text: "The poor", say: "the poor" }
+      answer: 3
+      recap: { say: "What did Lawrence call the treasures of the Church? Gold and silver, shiny jewels, or the poor?", q: "What did Lawrence call the treasures of the Church?" }
+    cues: []
+
+  # 4. He gave his life
+  - id: lead-4
+    say: >-
+      The poor! The ruler was angry. But Lawrence would not stop loving Jesus, and he gave his life for him. It was August 10, in the year 258. Someone who gives their life for Jesus is called a martyr. Now Lawrence is with Jesus, who once said,
+    cues:
+      - { at: 0, ruler-b: arms-crossed, lawrence-b: hands-back, boy-2: { eyes: sad }, mum-2: { eyes: sad }, girl-2: { eyes: sad }, old-2: { eyes: sad } }
+      - { at: It was, go: heaven, camera: wide, lawrence-h: pray-standing }
+
+  - id: quote-2
+    say: >-
+      Whatever you did for one of these least brothers of mine, you did for me.
+    voices: { "Whatever you": jesus }
+    quote: { cite: "Matthew 25:40", highlight: "you did for me" }
+    cues:
+      - { at: 0, camera: card, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Jesus loves the poor so much! When we help someone who is poor, we are helping Jesus.
+    cues:
+      - { at: 0, camera: card, lawrence-h: hands-back }
+
+  - id: help-q
+    say: "When we help the poor, who else are we helping? The ruler, Jesus, or nobody?"
+    ask:
+      choose:
+        - { text: "The ruler", say: "The ruler" }
+        - { text: "Jesus", say: "Jesus" }
+        - { text: "Nobody", say: "nobody" }
+      answer: 2
+      recap: { say: "When we help the poor, who else are we helping? The ruler, Jesus, or nobody?", q: "When we help the poor, who else are we helping?" }
+    cues: []
+
+  - id: bread-q
+    say: >-
+      Jesus! Now you can help Lawrence. Tap the bread for the poor!
+    ask:
+      tap: basket.bread
+      q: Tap the bread for the poor!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Every person is a treasure to God."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, go: stage, camera: bread, hide: [gold], lawrence: point, boy-1: stand, old-1: hands-back, mum-1: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! In Byzantine churches and in the Latin Church, Saint Lawrence's feast is August 10. Today, look for someone you can help. That person is a treasure! Saint Lawrence, pray for us!
+    cues:
+      - { at: 0, camera: wide, lawrence: hands-back, old-1: stand, mum-1: hands-back }
+      - { at: Today look, lawrence: point }
+      - { at: Saint Lawrence pray, lawrence: wave, boy-1: wave }
+
+sources:
+  - { id: ambrose, label: "Saint Ambrose, On the Duties of the Clergy, Book II", url: "https://www.newadvent.org/fathers/34012.htm" }
+  - { id: mt25, label: "New American Bible (vatican.va): Matthew 25", url: "https://www.vatican.va/archive/ENG0839/__PVY.HTM" }
+  - { id: cathen, label: "Catholic Encyclopedia: St. Lawrence", url: "https://www.newadvent.org/cathen/09089a.htm" }
+  - { id: vnews, label: "Vatican News: St. Lawrence, Deacon and Martyr", url: "https://www.vaticannews.va/en/saints/08/10/st--lawrence-deacon--and-martyr.html" }
+  - { id: mci, label: "Metropolitan Cantor Institute: Menaion, August 10", url: "https://mci.archpitt.org/menaion/08-10.html" }
+
+claims:
+  - says: Lawrence was a deacon of Rome, and the old story says he cared for the poor.
+    in: [lead-1, deacon-q]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Lawrence", text: "one of the deacons of the Roman Church" }
+      - { from: vnews, cite: "Vatican News, St. Lawrence", text: "catered to the needs of orphans, widows, and the poor generally" }
+    note: "His care for the poor is in Saint Ambrose (about 390) and later writers, so the lesson says an old story."
+  - says: The old story says the ruler demanded the treasures, and Lawrence brought the poor.
+    in: [lead-2, treasure-q, lead-3, quote-1, explain-3, poor-q]
+    quotes:
+      - { from: ambrose, cite: "Saint Ambrose, Duties of the Clergy, II, 28", text: "On the following day he brought the poor together." }
+      - { from: ambrose, cite: "Saint Ambrose, Duties of the Clergy, II, 28", text: "These are the treasures of the Church" }
+    note: "Ambrose does not name the one who asked, so the lesson says the ruler."
+  - says: He died a martyr on August 10, 258.
+    in: [lead-4]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Lawrence", text: "Lawrence, the last of the seven deacons, also suffered a martyr's death." }
+    note: "The gridiron and the joke are left out: later story, and not for small children."
+  - says: What we do for the poor, we do for Jesus.
+    in: [quote-2, explain-4, help-q]
+    quotes:
+      - { from: mt25, cite: "Matthew 25:40", text: "whatever you did for one of these least brothers of mine, you did for me." }
+  - says: His feast is August 10 in Byzantine churches and in the Latin Church.
+    in: [goodbye]
+    quotes:
+      - { from: mci, cite: "Metropolitan Cantor Institute, Menaion, August 10", text: "The holy martyr and archdeacon Lawrence of Rome" }

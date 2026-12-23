@@ -1,0 +1,251 @@
+# Brave Martyrs 2: George, the soldier. A Roman camp, the emperor's hall, heaven, and the lake of the legend.
+# An animated life story like saints-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# His soldier's life is an old story, the dragon a legend told many hundreds of years later: both are called that. The red cross on white is
+# his later sign, so he wears it only in the legend and on the thumbnail.
+title: Saint George the Brave
+slug: saint-george-the-martyr
+status: script
+course: saints-martyrs-3d
+number: 2
+excerpt: >-
+  Was there really a dragon? Meet the real Saint George, a brave man who loved Jesus. For kids.
+watch_id: saint-george-the-martyr
+kits: [believe, christmas, after-christmas, jesse-tree, places-bible, places-world, east, town, latin, places, the-cross, risen, ascension, pentecost, the-church, life-of-jesus, how-we-live, mercy, mary, heaven-home, doing-good, jesus-prayer, history, peter-paul, sacraments, church-life, lent-easter, party, party-live, saints, brave-martyrs]
+kicker: Brave Martyrs · Saint 2
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    george: { speaker: "qwen:saint-andrew", speed: 0.95 }
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a1a3a", "#c8543a", "#ffd9a0"]
+  lead: "Saint"
+  title: "George"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { kit: george-dragon, scale: 0.72, pos: [0.75, 0, -0.25], face: -0.5 }
+    - { figure: saint-george-idle, size: 1.6, pos: [-0.45, 0, 0.2], face: 0.15, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+stage:
+  set: george-camp
+  cast:
+    george: { body: man, figure: george-soldier-idle, mark: george, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+    sol-1: { body: man, figure: roman-soldier-idle, mark: s1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+    sol-2: { body: man, figure: roman-soldier-idle, mark: s2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+    boy-1: { body: child, figure: child-idle, mark: n1, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#b8864a", shoes: "#5a3b26" } }
+    mum-1: { body: woman, figure: woman-veil-idle, mark: n2, hidden: true, recolor: { "#f4efe6": "#7a6a9a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c68c5a", dress: "#8a7a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    girl-1: { body: child-girl, figure: child-girl-idle, mark: n3, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#a86a5a", shoes: "#5a3b26" } }
+    old-1: { body: old-man, figure: old-man-idle, mark: n4, hidden: true, look: { eyes: "#2a1a10", skin: "#d8b080", shirt: "#6a7a6a", belt: "#4a3020", shoes: "#5a4030" } }
+  props:
+    horse: { kit: parish-pony, mark: pony }
+    gold: { kit: gold-bag, mark: george, hidden: true }
+  away:
+    hall:
+      set: treasure-hall
+      color: "#8a1f2c"
+      cast:
+        george-a: { body: man, figure: george-soldier-idle, mark: visitor, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        emperor: { body: man-beard, figure: man-beard-idle, mark: ruler, look: { hair: "#4a4038", eyes: "#2a1a10", skin: "#d8b08a", shirt: "#6a2a7a", belt: "#e0b84a", shoes: "#8a2430" } }
+        guard-1: { body: man, figure: roman-soldier-idle, mark: guard-1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        guard-2: { body: man, figure: roman-soldier-idle, mark: guard-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a3a" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        george-h: { body: man, figure: george-soldier-idle, mark: martyr, halo: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        peter-h: { body: old-man, figure: saint-peter-idle, mark: h1, halo: true, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        agnes-h: { body: woman, figure: saint-agnes-idle, mark: h3, halo: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+    legend:
+      set: dragon-lake
+      cast:
+        george-l: { body: man, figure: saint-george-idle, mark: george-in, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        princess: { body: woman, figure: esther-idle, mark: princess, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+      props:
+        dragon: { kit: dragon-spot, mark: dragon }
+        pony: { kit: parish-pony, mark: pony }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. A soldier
+  - id: lead-1
+    say: >-
+      This is George. An old story says that he was a soldier, long ago. He came from a Christian family, in a land called Cappadocia. George was strong, and he was brave. But most of all, he loved Jesus.
+    cues:
+      - { at: 0, camera: wide, card: none, george: hands-back, sol-1: arms-crossed, sol-2: hands-back }
+      - { at: George was, camera: george, george: arms-crossed }
+      - { at: But most, george: pray-standing }
+
+  - id: job-q
+    say: "What was George's job? A fisherman, a baker, or a soldier?"
+    ask:
+      choose:
+        - { text: "A fisherman", say: "A fisherman" }
+        - { text: "A baker", say: "a baker" }
+        - { text: "A soldier", say: "a soldier" }
+      answer: 3
+      recap: { say: "What was George's job? A fisherman, a baker, or a soldier?", q: "What was George's job?" }
+    cues: []
+
+  # 2. I am a Christian
+  - id: lead-2
+    say: >-
+      A soldier! Then the emperor made a terrible rule. He wanted everyone to stop following Jesus! So what did George do? The old story says that he gave everything he had to the poor. Then he stood in front of the emperor, and he said, I am a Christian!
+    voices: { "I am a": george }
+    cues:
+      - { at: 0, go: hall, camera: wide, emperor: point }
+      - { at: So what, go: stage, camera: wide, show: [boy-1, mum-1, girl-1, old-1, gold], sol-1: hands-back, sol-2: { pose: think }, mum-1: hands-back, george: { walk: give, pose: hold-out }, holds: { gold: george } }
+      - { at: he gave, boy-1: hold-out }
+      - { at: everything he, holds: { gold: boy-1 } }
+      - { at: Then he, go: hall, camera: wide, show: george-a, emperor: arms-crossed, george-a: hands-back }
+      - { at: I am, camera: talk, george-a: hold-wide }
+
+  - id: poor-q
+    say: "What did George give to the poor? Everything he had, just one coin, or his old shoes?"
+    ask:
+      choose:
+        - { text: "Everything he had", say: "Everything he had" }
+        - { text: "Just one coin", say: "just one coin" }
+        - { text: "His old shoes", say: "his old shoes" }
+      answer: 1
+      recap: { say: "What did George give to the poor? Everything he had, just one coin, or his old shoes?", q: "What did George give to the poor?" }
+    cues: []
+
+  # 3. A martyr
+  - id: lead-3
+    say: >-
+      Everything he had! The emperor was angry. But George would not stop loving Jesus, and he gave his life for him. Someone who does that is called a martyr. And Jesus made a promise to all who are brave for him.
+    cues:
+      - { at: 0, camera: talk, emperor: point, george-a: hands-back }
+      - { at: Someone who, go: heaven, camera: wide, george-h: pray-standing }
+
+  - id: quote-1
+    say: >-
+      Everyone who acknowledges me before others I will acknowledge before my heavenly Father.
+    voices: { "Everyone who": jesus }
+    quote: { cite: "Matthew 10:32", highlight: "I will acknowledge" }
+    cues:
+      - { at: 0, camera: card, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      That means, when we say that we belong to Jesus, Jesus says that we belong to him! Christians in the East and in the West have honored George ever since. In the East, they call him the Great Martyr.
+    cues:
+      - { at: 0, camera: card, george-h: hands-back }
+
+  - id: martyr-q
+    say: "What do we call someone who gives their life for Jesus? A dragon, a martyr, or a king?"
+    ask:
+      choose:
+        - { text: "A dragon", say: "A dragon" }
+        - { text: "A martyr", say: "a martyr" }
+        - { text: "A king", say: "a king" }
+      answer: 2
+      recap: { say: "What do we call someone who gives their life for Jesus? A dragon, a martyr, or a king?", q: "What do we call someone who gives their life for Jesus?" }
+    cues: []
+
+  # 4. The legend of the dragon
+  - id: lead-4
+    say: >-
+      A martyr! But wait. What about the dragon? Many hundreds of years later, people told a legend about George. A legend is a story that grew and grew! In the legend, a dragon scared a whole city, and even the king's daughter. But George made the sign of the cross, and he stopped the dragon! And the princess led it away, like a little lamb.
+    cues:
+      - { at: 0, go: legend, camera: wide, princess: { eyes: sad } }
+      - { at: Many hundreds, show: george-l, george-l: { walk: george } }
+      - { at: In the legend, camera: dragon }
+      - { at: But George, george-l: cross, princess: { eyes: normal } }
+      - { at: he stopped, light: dragon.calm, george-l: hands-back }
+      - { at: And the princess, princess: { walk: princess-lead } }
+
+  - id: cross-q
+    say: "In the legend, what did George do before he stopped the dragon? He ran away, he fell asleep, or he made the sign of the cross?"
+    ask:
+      choose:
+        - { text: "He ran away", say: "He ran away" }
+        - { text: "He fell asleep", say: "he fell asleep" }
+        - { text: "He made the sign of the cross", say: "he made the sign of the cross" }
+      answer: 3
+      recap: { say: "In the legend, what did George do before he stopped the dragon? He ran away, he fell asleep, or he made the sign of the cross?", q: "In the legend, what did George do before he stopped the dragon?" }
+    cues: []
+
+  - id: explain-4
+    say: >-
+      The sign of the cross! The dragon is a legend. But George was a real person, and he really was brave. When you are scared, you can make the sign of the cross, too.
+    cues:
+      - { at: 0, camera: dragon, george-l: arms-crossed }
+      - { at: When you, george-l: cross }
+
+  - id: dragon-q
+    say: >-
+      Tap the dragon!
+    ask:
+      tap: dragon.dragon
+      q: Tap the dragon!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? The dragon story is a legend."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: dragon, george-l: hands-back }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! In Byzantine churches and in the Latin Church, Saint George's feast is April 23. When you need to be brave, ask Jesus to help you. Saint George, pray for us!
+    cues:
+      - { at: 0, camera: wide, george-l: hands-back }
+      - { at: When you, george-l: pray-standing }
+      - { at: Saint George pray, george-l: wave, princess: wave }
+
+sources:
+  - { id: mt10, label: "New American Bible (vatican.va): Matthew 10", url: "https://www.vatican.va/archive/ENG0839/__PVJ.HTM" }
+  - { id: cathen, label: "Catholic Encyclopedia: St. George", url: "https://www.newadvent.org/cathen/06453a.htm" }
+  - { id: vnews, label: "Vatican News: St. George, Martyr", url: "https://www.vaticannews.va/en/saints/04/23/st--george--martyr.html" }
+  - { id: vday, label: "Vatican News: Saints of April 23", url: "https://www.vaticannews.va/en/saints/04/23.html" }
+  - { id: mci, label: "Metropolitan Cantor Institute: Menaion, April 23", url: "https://mci.archpitt.org/menaion/04-23.html" }
+
+claims:
+  - says: The old story says George was a soldier from a Christian family in Cappadocia, gave his goods to the poor and confessed Christ before the emperor.
+    in: [lead-1, job-q, lead-2, poor-q]
+    quotes:
+      - { from: vnews, cite: "Vatican News, St. George", text: "was born to a Christian family in Cappadocia" }
+      - { from: vnews, cite: "Vatican News, St. George", text: "George gave all his belongings to the poor" }
+    note: "The torn edict and the emperor's name are left out: they are not sure."
+  - says: George was a real martyr, honored in the East and the West.
+    in: [lead-3, explain-3, martyr-q, explain-4]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. George", text: "suffered at or near Lydda, also known as Diospolis, in Palestine" }
+      - { from: cathen, cite: "Catholic Encyclopedia, St. George", text: "no ground for doubting the historical existence of St. George" }
+    note: "Great Martyr is his title in the Byzantine calendar (Metropolitan Cantor Institute)."
+  - says: Jesus promises to stand by those who stand by him.
+    in: [quote-1, explain-3]
+    quotes:
+      - { from: mt10, cite: "Matthew 10:32", text: "Everyone who acknowledges me before others I will acknowledge before my heavenly Father." }
+  - says: The dragon is a legend told many hundreds of years later.
+    in: [lead-4, cross-q, explain-4, dragon-q]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. George", text: "This episode of the dragon is in fact a very late development" }
+      - { from: cathen, cite: "Catholic Encyclopedia, St. George", text: "making the sign of the cross, bravely attacked it" }
+      - { from: cathen, cite: "Catholic Encyclopedia, St. George", text: "the princess was able to lead it like a lamb" }
+    note: "The lesson stops where the princess leads the dragon; the end of the legend is not for small children."
+  - says: His feast is April 23 in Byzantine churches and in the Latin Church.
+    in: [goodbye]
+    quotes:
+      - { from: vday, cite: "Vatican News, April 23", text: "Both East and West keep his feast on April 23." }

@@ -175,6 +175,8 @@ frames are matched by the head drop, not by position.
 | `peter-fisherman-sit` | Peter the fisherman sitting on a stool, his feet on the floor |
 | `jacob-asleep` | his bearded man in a blue-gray tunic and brown mantle, lying down (`lying()`) |
 | `joseph-coat-idle` | his man in a long coat of many colors, striped on the slant |
+| `lawrence-deacon-idle`, `-walk` | Saint Lawrence in his own time: a long white tunic with two dark red stripes. `saint-lawrence-idle` (red vestment, gridiron) is his later picture |
+| `george-soldier-idle`, `-walk` | Saint George in his own time: Roman armor and a red cloak, no helmet. `saint-george-idle` (red cross on white) is for the legend of the dragon |
 
 Looking up (his idea): the scenes tip only the head back, in code, so any of his characters can look up.
 

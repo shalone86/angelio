@@ -2967,6 +2967,28 @@ def peter_walk():
 MAKERS.update({"paul-idle": paul, "paul-walk": lambda: paul("walk"), "paul-kneel": lambda: paul("kneel"), "paul-teach": paul_teach,
                "paul-writing": paul_writing, "peter-fisherman-walk": peter_walk})
 
+# ---- Saints: Brave Martyrs (Dec 23, 2026): the people as they looked in their own time -------------------------------
+def lawrence_deacon(pose="idle"):
+    """Lawrence, deacon of Rome about the year 258: a long white tunic with two dark red stripes from the shoulders to the hem.
+    No gridiron, no halo; saint-lawrence-idle is the one with his later signs."""
+    h, k, p, fs = clergy(["#f4f1e8"] * 4, "#e6dfcc", pose=pose)
+    return h, k, p, [[(x, y, z, "#7a1f33" if x in (2, 4) and c in ("#f4f1e8", "#e6dfcc") else c) for x, y, z, c in f] for f in fs]
+
+
+def george_soldier(pose="idle"):
+    """George the Roman soldier: the armor and cloak of roman-soldier-idle, his own hair instead of the helmet. No cross on him, no shield."""
+    h, k, p, fs = roman_soldier(pose)
+    _, _, _, bare_head = read(f"man-{pose}")
+    out = []
+    for f, g in zip(fs, bare_head):
+        hair = {(x, y, z) for x, y, z, c in g if c == HAIR}
+        out.append([(x, y, z, HAIR if (x, y, z) in hair else c) for x, y, z, c in f])
+    return h, k, p, out
+
+
+MAKERS.update({"lawrence-deacon-idle": lawrence_deacon, "lawrence-deacon-walk": lambda: lawrence_deacon("walk"),
+               "george-soldier-idle": george_soldier, "george-soldier-walk": lambda: george_soldier("walk")})
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
