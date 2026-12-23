@@ -11,7 +11,7 @@
 # No intro or outro (his to write if he wants them).
 title: Baptism
 slug: baptism
-status: draft
+status: reviewed
 course: grown-ups-3d
 number: 3
 excerpt: >-
@@ -20,6 +20,7 @@ excerpt: >-
 kits: [believe, places-bible, places-world, latin, east, town, places, ascension, pentecost, risen, how-we-live, sacraments, gallery, missal]
 kicker: The Seven Sacraments
 cards: missal                  # the grown-up card look (three/README.md)
+poster: { at: 104, side: right }  # the thumbnail: the water poured over her bowed head, the title large on the right
 quotes: motion                   # each quotation takes the whole picture (his picks, Dec 22, 2026)
 voice:                         # the series' host voice: his calm storyteller man, made on his Mac (Qwen)
   speaker: "qwen:storyteller"

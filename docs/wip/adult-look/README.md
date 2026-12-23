@@ -1,5 +1,11 @@
 # The grown-up look for the Catechism series (try-out)
 
+**Status (Dec 23, 2026):** three lessons approved by him: Confession, Marriage and **Baptism** (Dec 23: his four
+notes done, then "Approved, go on"; section 17). Each has its thumbnail and its page on the courses site's test
+address. **Next step:** stage Confirmation (voice made, script passed), show him, then the Eucharist, Anointing of
+the Sick and Holy Orders, one at a time. Real-looking water (`water: real`) stays in the grown-up lessons only (his
+answer, Dec 23: "Keep the kids' as it is").
+
 **Status (Dec 22, 2026):** the first grown-up lesson, **Confession** (section 9), is **approved by him** (script and
 questions Dec 21; the interactive page and the video Dec 22: "Approved"), `status: reviewed`. The second,
 **Marriage** (section 10), is written and staged, and **he approved its script and questions** (Dec 22: "Good, go on
@@ -312,7 +318,9 @@ Doesn't: the mother cannot put the baby down or hand him over (he is part of her
 under the covers; a tall person has no left-hand hold drawn (the engine mirrors the right).
 Try-out scene: `tryout/rites-cast.lesson.yml` (`sh tryout/cast-install.sh`, lesson `07-rites-cast`).
 
-## 17. Baptism, staged (Dec 23): waiting for his approval
+## 17. Baptism (Dec 23): approved by him ("Approved, go on")
+
+Thumbnail: `thumbs/baptism.jpg` (`poster: { at: 104, side: right }`: the water poured over her bowed head).
 
 **His four notes (Dec 23), all done:** the baby stays in one arm as the mother walks; the woman walks round the font
 (up the step beside it), not through it; the water is real-looking (`water: real`: a dark moving surface with glints

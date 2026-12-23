@@ -22,6 +22,17 @@ function core(kits) {                                                   // the l
   for (const f of ["core.js", ...kits.map((k) => `kits/${k}.js`)]) vm.runInContext(fs.readFileSync(path.join(WORK, "three", f), "utf8"), ctx, { filename: f });
   return ctx.LessonCore;
 }
+// The same person in more than one scene is written once: a later copy of their drawn cells only says where the first
+// is (`{ same: [scene, name, key] }`, scene "" = the lesson's own stage). The page puts them back (tools/lesson3d-sync.mjs).
+function once(lesson) {
+  const seen = new Map(), rooms = [["", lesson.stage?.cast], ...Object.entries(lesson.stage?.away ?? {}).map(([k, a]) => [k, a.cast])];
+  for (const [room, cast] of rooms) for (const [name, p] of Object.entries(cast ?? {})) for (const key of ["cells", "poseCells"]) {
+    if (!p?.[key]) continue;
+    const s = JSON.stringify(p[key]), first = seen.get(s);
+    if (first) p[key] = { same: first }; else seen.set(s, [room, name, key]);
+  }
+  return lesson;
+}
 const write = (file, data) => { if (!check) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, data); } };
 const dirs = fs.readdirSync(path.join(WORK, "courses", COURSE)).map((l) => path.join(WORK, "courses", COURSE, l)).filter((d) => fs.existsSync(path.join(d, "lesson.yml"))).sort();
 const lessons = [];
@@ -46,7 +57,10 @@ for (const dir of dirs) {
   });
   const questions = L.sections.filter((s) => s.ask?.recap).map((s) => s.ask.recap.q || s.ask.recap.say);
   lessons.push({ slug, title: L.title, course: L.kicker, courseSlug: slugOf(L.kicker), about: L.excerpt, seconds, quotes, questions });
-  write(path.join(PUB, "media", `${slug}.json`), JSON.stringify({ v: 1, lesson, kits }));
+  const made = JSON.stringify({ v: 1, lesson: once(lesson), kits });
+  // Cloudflare takes no file over 25 MiB: say so while there is still room (fewer people, or fewer scenes with new looks)
+  if (made.length > 20 * 2 ** 20) console.warn(`${slug}: its click-along is ${(made.length / 2 ** 20).toFixed(1)} MiB; the site takes no file over 25`);
+  write(path.join(PUB, "media", `${slug}.json`), made);
   if (!check) {
     fs.rmSync(path.join(PUB, "media", slug), { recursive: true, force: true }); fs.mkdirSync(path.join(PUB, "media", slug), { recursive: true });
     for (const [rel, f] of files) fs.copyFileSync(f, path.join(PUB, "media", rel));

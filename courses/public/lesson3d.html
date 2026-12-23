@@ -159,6 +159,9 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
   let b;
   try { const r = await fetch(src); if (!r.ok) throw new Error(r.status); b = await r.json(); }
   catch (e) { return fail(navigator.onLine ? "This lesson couldn't load. Try again in a minute." : "This lesson isn't saved on this device. Connect to the internet to play it."); }
+  // a person who is in more than one scene is in the file once (courses/lessons.mjs): put the copies back
+  const rooms = { "": b.lesson.stage?.cast, ...Object.fromEntries(Object.entries(b.lesson.stage?.away || {}).map(([k, a]) => [k, a.cast])) };
+  for (const cast of Object.values(rooms)) for (const p of Object.values(cast || {})) for (const key of ["cells", "poseCells"]) { const s = p?.[key]?.same; if (s) p[key] = rooms[s[0]]?.[s[1]]?.[s[2]]; }
   document.getElementById("lesson-data").textContent = JSON.stringify(b.lesson);
   const load = (f) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = f; s.onload = ok; s.onerror = () => no(new Error(f)); document.body.append(s); });
   try {

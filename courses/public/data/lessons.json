@@ -105,6 +105,65 @@
         "True or false? A declaration of nullity ends a marriage.",
         "Unity, indissolubility, and what third thing is essential to marriage?"
       ]
+    },
+    {
+      "slug": "baptism",
+      "title": "Baptism",
+      "course": "The Seven Sacraments",
+      "courseSlug": "the-seven-sacraments",
+      "about": "What Baptism is, how it is given in West and East, what it does, why it is given only once, why babies are baptized, and who can baptize. For teens and adults.",
+      "seconds": 469,
+      "quotes": [
+        {
+          "text": "Holy Baptism is the basis of the whole Christian life, the gateway to life in the Spirit.",
+          "cite": "Catechism 1213",
+          "source": "Catechism of the Catholic Church 1213",
+          "url": "https://www.vatican.va/archive/ENG0015/__P3G.HTM"
+        },
+        {
+          "text": "Baptism is performed in the most expressive way by triple immersion in the baptismal water. However, from ancient times it has also been able to be conferred by pouring the water three times over the candidate's head.",
+          "cite": "Catechism 1239",
+          "source": "Catechism of the Catholic Church 1229–1245",
+          "url": "https://www.vatican.va/archive/ENG0015/__P3J.HTM"
+        },
+        {
+          "text": "As a person after birth begins to breathe and then receives nourishment in order to live, so the newly baptized, born to new life in the baptismal font, begins to breathe by the Holy Spirit and receives the nourishment of Holy Communion in order to grow in Christ.",
+          "cite": "Christ – Our Pascha 408",
+          "source": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+          "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+        },
+        {
+          "text": "By Baptism all sins are forgiven, original sin and all personal sins, as well as all punishment for sin.",
+          "cite": "Catechism 1263",
+          "source": "Catechism of the Catholic Church 1262–1274",
+          "url": "https://www.vatican.va/archive/ENG0015/__P3N.HTM"
+        },
+        {
+          "text": "Baptism seals the Christian with the indelible spiritual mark (character) of his belonging to Christ. No sin can erase this mark, even if sin prevents Baptism from bearing the fruits of salvation.",
+          "cite": "Catechism 1272",
+          "source": "Catechism of the Catholic Church 1262–1274",
+          "url": "https://www.vatican.va/archive/ENG0015/__P3N.HTM"
+        },
+        {
+          "text": "The sheer gratuitousness of the grace of salvation is particularly manifest in infant Baptism.",
+          "cite": "Catechism 1250",
+          "source": "Catechism of the Catholic Church 1246–1255",
+          "url": "https://www.vatican.va/archive/ENG0015/__P3K.HTM"
+        },
+        {
+          "text": "In case of necessity, any person, even someone not baptized, can baptize, if he has the required intention.",
+          "cite": "Catechism 1256",
+          "source": "Catechism of the Catholic Church 1256",
+          "url": "https://www.vatican.va/archive/ENG0015/__P3L.HTM"
+        }
+      ],
+      "questions": [
+        "What does the word baptize mean?",
+        "True or false? Only immersion counts: pouring water is not a real Baptism.",
+        "What does Baptism forgive?",
+        "True or false? A Catholic who left for years is baptized again when he returns.",
+        "In an emergency, who can baptize?"
+      ]
     }
   ]
 }
