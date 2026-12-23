@@ -179,7 +179,7 @@
     const V1 = new THREE.Vector3(), V2 = new THREE.Vector3(), handOf = (name, v) => { const a = who[name]; if (!a) return v.set(0, 1, 0); a.group.updateMatrixWorld(true); if (a.spec.wheels) return a.group.localToWorld(v.set(0, 0.3, 0.42)); a.hand.getWorldPosition(v); return v.add(V3.set(Math.sin(a.group.rotation.y) * 0.1, 0.05, Math.cos(a.group.rotation.y) * 0.1)); }, V3 = new THREE.Vector3();
     const spot = (w, v) => (typeof w === "string" ? handOf(w, v) : v.set(w[0], TH, w[1]));
     return { ...base, still, solids, solidNames: names, marks: { ...base.marks, ...MARKS },
-      shots: ((S) => (still ? Object.fromEntries(Object.keys(S).map((m) => [m, S.wide])) : S))({ friar: { pos: [0, 2.85, 10.5], look: [0, 0.95, 2.4] }, wide: { pos: [0.1, 4.1, 14.4], look: [0.05, 1.15, 1.5] }, table: { pos: [2.2, 2.9, 10.9], look: [2.2, 0.9, 2.0] } }),
+      shots: ((S) => (still ? Object.fromEntries(Object.keys(S).map((m) => [m, S.wide])) : S))({ friar: { pos: [0, 2.85, 10.5], look: [0, 0.95, 2.4] }, wide: { pos: [0.1, 4.1, 14.4], look: [0.05, 1.15, 1.5] }, table: { pos: [1.15, 3.15, 12.3], look: [1.2, 0.95, 2.0] } }),
       direct,
       tick(t, idle) {
         const b = D.beat(); D.frame(idle); base.tick?.(t, idle); { if (b < lastBeat - 100) rounds++; lastBeat = b; walkers?.((rounds + b / 192) * ROUND); }   // a rabbit in one round of the song, a cat in the next, always in the wide view
