@@ -13,6 +13,7 @@ import {pickSupper} from '../../hub/public/js/dinner-voxels.js';
 import {gardenVox} from '../../hub/public/games/diorama/garden-props.js';
 import {usherVox} from '../../hub/public/games/diorama/usher-props.js';
 import {belltowerVox} from '../../hub/public/games/diorama/belltower-props.js';
+import {processionVox} from '../../hub/public/games/diorama/procession-props.js';
 
 const r3 = (x) => Math.round(x * 1000) / 1000;
 
@@ -27,7 +28,7 @@ const shade = (hex, k) => '#' + [1, 3, 5].map((i) => Math.max(0, Math.min(255, M
 
 // The library's things that are drawn in code and have no file: the Convent Kitchen's dishes and food (dish-…, food-…),
 // and the diorama's garden, church and bell tower things (garden-…, usher-…, belltower-…).
-const CODE_MODELS = [['garden-', gardenVox], ['usher-', usherVox], ['belltower-', belltowerVox]];
+const CODE_MODELS = [['garden-', gardenVox], ['usher-', usherVox], ['belltower-', belltowerVox], ['procession-', processionVox]];
 function codeModel(slug) {
   const food = FOOD_CATALOG.find((f) => f.slug === slug), hit = CODE_MODELS.find(([p]) => slug.startsWith(p));
   const m = food ? buildFood(food.id) : hit ? hit[1](slug.slice(hit[0].length)) : null;
@@ -39,6 +40,8 @@ function codeModel(slug) {
 // Library models a set places itself (it reads them from `opts.models`).
 const SET_MODELS = {
   'sisters-garden': ['usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower'],
+  'sisters-party': ['usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'procession-garland-gate', 'procession-lantern-string', 'belltower-feast-bunting',
+    'supper-strawberry-cake', 'supper-fruit-bowl', 'supper-braided-bread', 'supper-berry-pie', 'supper-varenyky', 'dish-hildegard-tea', 'dish-citrus-spritzer', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-bread-basket', 'lesson-prayer-rope', 'lesson-big-rosary', 'lesson-holy-water-font', 'lesson-christ-icon'],
   'cloister-class': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'mercy-street': ['town-house-cottage', 'town-house-twin-chimney', 'town-house-narrow-box', 'town-house-stacked-annex', 'town-house-corner'],
 };

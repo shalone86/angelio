@@ -167,6 +167,9 @@ export const LESSON3D_PROPS = {
   "resting-camel": { slug: "lesson-resting-camel", file: "history-pentecost.js", needs: ["how-we-live.js"] },
   "grape-basket": { slug: "lesson-grape-basket", file: "history-pentecost.js", needs: ["how-we-live.js"] },
   "clay-lamp": { slug: "lesson-clay-lamp", file: "history-pentecost.js", needs: ["how-we-live.js"] },
+  bandura: { slug: "lesson-bandura", file: "party-pray.js", needs: ["how-we-live.js"] },
+  "hand-drum": { slug: "lesson-hand-drum", file: "party-pray.js", needs: ["how-we-live.js"] },
+  tambourine: { slug: "lesson-tambourine", file: "party-pray.js", needs: ["how-we-live.js"] },
   "house-table": { slug: "lesson-house-table", file: "history-pentecost.js", needs: ["how-we-live.js"] },
 };
 
