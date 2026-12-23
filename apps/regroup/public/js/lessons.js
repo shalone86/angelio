@@ -135,7 +135,10 @@ function kindCard(stage, w) {
         emoji: w.emoji,
         title: "Missing digits",
         rule: "A digit is hiding in a box! Work one lane at a time, <b>starting on the right</b>, and think about the trades.",
-        exampleHtml: `
+        exampleHtml: stage.world === 1 ? `
+          <p class="lesson-problem">4<b class="blankmark">?</b> + ${c(0, "8")} = 53</p>
+          ${step(`${c(0, "? + 8")} has to end in 3. ${c(0, "5 + 8 = 13")}: trade 1 ten!`)}
+          ${step(`${c(1, "4 + 1 = 5")} ✅ The digit is <b>5</b>.`)}` : `
           <p class="lesson-problem">4<b class="blankmark">?</b> + 2${c(0, "8")} = 73</p>
           ${step(`${c(0, "? + 8")} has to end in 3. ${c(0, "5 + 8 = 13")}: trade 1 ten!`)}
           ${step(`${c(1, "4 + 2 + 1 = 7")} ✅ The digit is <b>5</b>.`)}`,

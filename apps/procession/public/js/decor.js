@@ -27,13 +27,13 @@ const AREA = { x: [-30, 30], z: [-60, 56], y: [0, 34] };
  * @param {object} o THREE, scene, procGroup (the procession's group: carried things go in it), stageId, flairId, night,
  *   reduced (prefers-reduced-motion), track (the tests ask where every block is), week (Advent week 1-4, else by today's date)
  */
-export function createDecor({ THREE, scene, procGroup = null, stageId = "town", flairId = "classic", night = false, reduced = false, track = false, week = null, tiles = TILES }) {
+export function createDecor({ THREE, scene, procGroup = null, stageId = "town", flairId = "classic", night = false, reduced = false, track = false, week = null, tiles = TILES, houses = null }) {
   const root = new THREE.Group(); root.name = "decor"; scene.add(root);
   const shared = sharedParts(THREE), kits = [], tileGroups = [];
   const spec = BANNER_DECOR[flairId] ?? BANNER_DECOR.classic;
   for (let i = 0; i < tiles; i++) {
     const g = new THREE.Group(); root.add(g); tileGroups.push(g);
-    const k = makeKit({ THREE, group: g, id: `${stageId}:${flairId}:${i}`, track, shared, still: reduced });
+    const k = makeKit({ THREE, group: g, id: `${stageId}:${flairId}:${i}`, track, shared, still: reduced, houses }); // (houses: his town houses, town-houses.js)
     const T = { idx: i, night };
     buildStageTile(k, stageId, T);
     spec.road?.(k, T);
@@ -109,5 +109,6 @@ export function createDecor({ THREE, scene, procGroup = null, stageId = "town", 
     if (fog && oldFog) { fog.near = oldFog.near; fog.far = oldFog.far; }
   }
   const boxes = () => skyKit.boxes() + kits.reduce((s, k) => s + k.boxes(), 0) + (procKit?.boxes() ?? 0);
-  return { root, kits, skyKit, procKit, update, dispose, boxes, bounds, fx, spec, tiles: tileGroups };
+  const quads = () => kits.reduce((s, k) => s + k.quads(), 0); // (his town houses' faces)
+  return { root, kits, skyKit, procKit, update, dispose, boxes, quads, bounds, fx, spec, tiles: tileGroups };
 }

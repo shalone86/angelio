@@ -21,12 +21,13 @@ import {
   newGame, tick, steerProcession, setTarget, setStick, runnerOf, sideOfOb, canFix,
   starsFor, multiplierOf, KINDS, MOVING_KINDS, isNight, FRONT_Z, SPAWN_Z, ROAD_HALF, LANE_X, spawnFlock, GEESE_INTRO, GEESE_LINES, GEESE_DONE,
 } from "./procession.js";
-import { createRoad, loadModels, MODELS } from "./road.js";
+import { createRoad, loadModels, loadHouses, MODELS } from "./road.js";
 import { lockPageZoom } from "./kit/no-zoom.js";
 lockPageZoom({ active: () => document.body.classList.contains("proc-game") }); // a pinch during play never zooms the whole page (kit/no-zoom.js)
 
 // Preload Shalone's .vox art immediately on launch so starting a stage never flashes stand-ins.
 const modelsPromise = loadModels(MODELS);
+const housesPromise = loadHouses(); // his town houses beside the road (town-houses.js)
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";
@@ -51,7 +52,8 @@ const myFlair = () => equippedItem(S, FLAIR, "flair", { starsById }) ?? FLAIR[0]
 async function previewRoad(canvas, item) {
   const models = await modelsPromise;
   const crew = myCrew(), g = newGame(STAGES[0], { crewId: crew.id, rng: () => 0.5 });
-  let road; try { road = createRoad(canvas, { models, crewInfo: crew, flairId: item.id }); } catch { return () => {}; } // (no WebGL: no picture, no error)
+  const houses = await housesPromise;
+  let road; try { road = createRoad(canvas, { models, houses, crewInfo: crew, flairId: item.id }); } catch { return () => {}; } // (no WebGL: no picture, no error)
   road.resize();
   let raf = 0;
   const frame = () => { road.sync(g); raf = requestAnimationFrame(frame); };
@@ -600,9 +602,9 @@ function viewPlay(stageId) {
   say(bubble, "Getting the road ready…", { speakText: false });
 
   // Wait for decoded .vox models BEFORE building the 3D scene so stand-in characters never flash.
-  modelsPromise.then((models) => {
+  Promise.all([modelsPromise, housesPromise]).then(([models, houses]) => {
     if (!alive || !canvas.isConnected) return;
-    try { road = createRoad(canvas, { models, crewInfo: who, crews, together: two, flairId: activeFlair.id }); }
+    try { road = createRoad(canvas, { models, houses, crewInfo: who, crews, together: two, flairId: activeFlair.id }); }
     catch { road = null; say(bubble, "This screen can't show the road. Tap the ✕ to go back and pick another game!"); return; } // (no WebGL: a gentle message, the page stays usable)
     road.sync(g);
     syncHud();
