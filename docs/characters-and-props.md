@@ -834,7 +834,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (692)
+## Props (695)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -898,6 +898,7 @@ lesson wants it and uses a stand-in until it's made.
 - `church-byz-taper-stand`: Taper stand (not made yet; Candle Rack)
 - `church-byz-tetrapod`: Tetrapod (not made yet; Candle Rack)
 - `church-byzantine`: Byzantine church (yours) (built in code; 3D lessons and games, Procession!)
+- `church-byzantine-big`: Byzantine church (yours), big (built in code; 3D lessons and games, Procession!)
 - `church-crib`: Christmas crib (built in code; Candle Rack, Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Sticker World, Voxel Diorama)
 - `church-door`: Door (not made yet; Candle Rack)
 - `church-grotto`: Lourdes grotto (built in code; Candle Rack, Sticker World, Voxel Diorama)
@@ -1247,6 +1248,7 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-latin-bishop-chair`: Latin church: bishop's chair (3D kit name `latin-bishop-chair`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-credence`: Latin church: credence table (3D kit name `latin-credence`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-parish`: Roman Catholic church (Latin parish church) (3D kit name `latin-parish`) (built in code; Lesson: Pentecost: the Church Is Born (history-3d), Lesson: The Our Father (pray-3d), Lesson: The Sign of the Cross (pray-3d), Lesson: What Is Holy Week? (celebrate-3d), Lesson: What Is the Church? (believe-3d), Lesson: Why Are There Sinners in the Church? (believe-3d), Procession!, Watch & Sing 3D lessons)
+- `lesson-latin-parish-big`: Latin parish church, big (built in code; 3D lessons and games, Procession!)
 - `lesson-latin-priest-chair`: Latin church: priest's chair (3D kit name `latin-priest-chair`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-sanctuary-lamp`: Latin church: sanctuary lamp (3D kit name `latin-sanctuary-lamp`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-statue-jesus`: Latin church: Jesus statue (built in code; Watch & Sing 3D lessons)
@@ -1416,6 +1418,7 @@ lesson wants it and uses a stand-in until it's made.
 - `procession-bridge`: Bridge plank (not made yet; Procession!)
 - `procession-canopy`: Procession Canopy (built in code; Procession!, Sticker World, Voxel Diorama)
 - `procession-car`: Parked car (built in code; Procession!, Sticker World, Voxel Diorama)
+- `procession-church-lot`: Church grounds: parking lot corner (built in code; Procession!, Sticker World, Voxel Diorama)
 - `procession-feast-flag`: Feast Flag (built in code; Procession!, Sticker World, Voxel Diorama)
 - `procession-flower-carpet`: Flower Carpet (built in code; Procession!, Sticker World, Voxel Diorama)
 - `procession-footbridge`: Stone Footbridge (built in code; Procession!, Sticker World, Voxel Diorama)

@@ -7,9 +7,10 @@ import { pickVariant, roadScale } from "./critters.js";
 import { turnToward } from "./kit/steer.js"; // the one walking module: every turn goes through it (no snapping, no spinning)
 import { MARCH, frameAt, drawnCycles, idleFps, leanFor } from "./gait.js";
 import { MARCHERS, CREW } from "./crew.js";
-import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, stretchOf, isNight } from "./procession.js";
+import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, CHURCH_HALL, ARRIVE_T, arrivalZ, stretchOf, isNight } from "./procession.js";
 import { flairById } from "./flair.js";
 import { crewFit, accessoryBoxes, beltY } from "./crew-fit.js";
+import { buildGrounds } from "./church-grounds.js";
 import { PAINT, CAR_SHAPES, carBoxes, truckBoxes, instrumentBoxes, hatBoxes, listBoxes, BAND_COLORS } from "./road-props.js";
 import { ROAD_HOUSES, CHURCHES, CHURCH_SCALE, HOUSE_SCALE, houseFaces, glassIds, isChurchDoor, churchGlass } from "./town-houses.js";
 import { createDecor } from "./decor.js";
@@ -209,7 +210,13 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   const churchGroup = new THREE.Group();
   churchGroup.visible = false;
   const churchRoofMat = new THREE.MeshLambertMaterial({ color: "#9c4338" });
-  block(120, 0.24, 72, 0, 0.20, -24, mat("#d8cfb9"), churchGroup); // limestone plaza apron (under his big church)
+  if (!Object.keys(houses ?? {}).length) block(120, 0.24, 72, 0, 0.20, -24, mat("#d8cfb9"), churchGroup); // limestone plaza apron (the stand-in church's)
+  // his church's grounds round it: forecourt, parking lots with cars, lawns, trees, lamps and a wall (church-grounds.js)
+  if (Object.keys(houses ?? {}).length) {
+    const gk = makeKit({ THREE, group: churchGroup, id: "church-grounds" });
+    buildGrounds(gk, { night: false });
+    gk.finish();
+  }
   // his churches (town-houses.js CHURCHES), one or the other each time the procession nears the end (his wish, Dec 23), with their
   // gold doors on hinges; else the stand-in of boxes
   let doorPivots = [];
@@ -218,20 +225,31 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     const his = houses?.[name]; if (!his) continue;
     const D = CHURCHES[name], S = CHURCH_SCALE, sx = his.w, sy = his.d, g = new THREE.Group();
     const fileX = (x) => (x - Math.floor(sx / 2)) * S, fileZ = (y) => (sy - 1 - y - Math.floor(sy / 2)) * S; // a voxel's near corner, from the file's numbers
-    const doorFront = fileZ(D.y) + S, z0 = 0.2 - doorFront; // his doors stand where the old ones did (local z 0): the procession walks up to them
+    const doorFront = fileZ(D.y0) + S, z0 = 0.2 - doorFront; // his doors stand where the old ones did (local z 0): the procession walks up to them
     const kit = makeKit({ THREE, group: g, id: "church-" + name });
     const Y = 0.44 - D.z0 * S; // (on the plaza, its doorstep at the plaza: anything under the door goes under the ground)
     kit.townHouse(his, 0, z0, { s: S, pal: his.palette, lit: false, front: true, y: Y });
     kit.finish();
-    const gold = mat(D.colors[0]), handle = mat("#b8892a"), x0 = fileX(D.x0), x1 = fileX(D.x0 + D.w), half = (x1 - x0) / 2, high = D.h * S, dz = z0 + fileZ(D.y) + S / 2, y0 = Y + D.z0 * S;
-    block(x1 - x0, high, 0.3, (x0 + x1) / 2, y0, dz - S / 2 - 0.2, new THREE.MeshBasicMaterial({ color: "#ffe39a" }), g); // warm light inside, behind the doors
+    const x0 = fileX(D.x0), x1 = fileX(D.x0 + D.w), half = (x1 - x0) / 2, high = D.h * S, y0 = Y + D.z0 * S;
+    const back = z0 + fileZ(D.y1), thick = doorFront - fileZ(D.y1) - 0.2; // the doors' back face (their hinges) and how thick they are
+    // inside the doors: a hall the procession walks into, its floor, walls and ceiling dim and its far end warm with candlelight
+    const IN = CHURCH_HALL, wall = mat("#4a3c34"), floor = mat("#7a5232"), glow = new THREE.MeshBasicMaterial({ color: "#ffd98a" });
+    block(x1 - x0, 0.3, IN, (x0 + x1) / 2, y0 - 0.1, back - IN / 2, floor, g);
+    for (const sx of [x0 - 0.4, x1 + 0.4]) block(0.8, high + 1, IN, sx, y0 - 0.1, back - IN / 2, wall, g);
+    block(x1 - x0 + 1.6, 0.6, IN, (x0 + x1) / 2, y0 + high, back - IN / 2, wall, g);
+    block(x1 - x0, high, 0.4, (x0 + x1) / 2, y0, back - IN, glow, g); // the far end, lit
+    for (const cx of [x0 + half * 0.5, x1 - half * 0.5]) { block(0.6, 3.2, 0.6, cx, y0, back - IN + 1.4, mat("#c9a040"), g); block(0.5, 0.9, 0.5, cx, y0 + 3.2, back - IN + 1.4, glow, g); } // two candlesticks
+    // his gold doors, on hinges at their back corners: they swing in (road.js sync), out of the helpers' way beside the door
+    const gold = mat(D.colors[0]), seam = mat(D.colors[1] ?? "#d2a53c"), handle = mat("#b8892a");
     const doors = [-1, 1].map((s) => {
       const pv = new THREE.Group();
-      pv.position.set(s < 0 ? x0 : x1, y0, dz);
+      pv.position.set(s < 0 ? x0 : x1, y0, back);
       g.add(pv);
-      block(half, high, S, -s * half / 2, 0, 0, gold, pv);
-      block(1.0, 1.0, 0.8, -s * (half - S * 1.5), (D.hz - D.z0) * S, S / 2 + 0.4, handle, pv); // his handles, one each
-      return { pv, s };
+      block(half, high, thick, -s * half / 2, 0, thick / 2, gold, pv);
+      for (let k = 1; k < 4; k++) block(0.25, high - 1.2, 0.2, -s * (half * k) / 4, 0.6, thick + 0.1, seam, pv); // its planks
+      for (const yy of [high * 0.22, high * 0.72]) block(half - 0.8, 0.4, 0.2, -s * half / 2, yy, thick + 0.1, seam, pv); // and bands
+      block(0.9, 1.6, 0.6, -s * (half - 1.4), high * 0.45, thick + 0.3, handle, pv); // his handles, one each
+      return { pv, s: -s };
     });
     g.visible = false; churchGroup.add(g); churchLooks.push({ name, g, doors });
   }
@@ -608,7 +626,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   for (const m of MARCHERS) {
     const look = m.server ? { ...m.look, shirt: fl.serverShirt || "#c8262f" } : m.look;
     const p = makePerson(m.slugs, look, 0.96, m.priest ? (fl.vestment || SEASON_VESTMENT) : null, { march: true });
-    p.baseZ = m.z;
+    p.baseZ = m.z; p.baseX = m.x;
     p.g.position.set(m.x, 0, m.z);
     p.g.rotation.y = Math.PI; // face forward (-Z) up the road
     procGroup.add(p.g);
@@ -875,6 +893,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   let decor = null; // DECOR HOOK (part B)
   let time = 0, disposed = false, marchT = 0, prevProcX = LANE_X[1], slideNow = 0;
 
+  const camPlay = { pos: new THREE.Vector3(), look: new THREE.Vector3() }, camEnd = { pos: new THREE.Vector3(), look: new THREE.Vector3() }, camLook = new THREE.Vector3();
+  let endCam = 0; // 0 the play camera, 1 the ending's (the whole church)
   function resize() {
     const w = canvas.clientWidth || innerWidth;
     const h = canvas.clientHeight || innerHeight;
@@ -887,10 +907,16 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       cam.position.set(0, 10 + narrow * 3, 40 + narrow * 12);
       cam.lookAt(0, 5.5, 0);
     } else {
-      cam.position.set(0, 82 + narrow * 46, 114 + narrow * 44);
-      cam.lookAt(0, 0, 2 + narrow * 6);
+      camPlay.pos.set(0, 82 + narrow * 46, 114 + narrow * 44); camPlay.look.set(0, 0, 2 + narrow * 6);
+      // at the end the camera rises and steps back so his whole church shows, towers and crosses too
+      camEnd.pos.set(0, 64 + narrow * 44, 176 + narrow * 105); camEnd.look.set(0, 40 + narrow * 6, -8);
+      placeCam(endCam);
     }
     cam.updateProjectionMatrix();
+  }
+  function placeCam(k) {
+    cam.position.lerpVectors(camPlay.pos, camEnd.pos, k);
+    camLook.lerpVectors(camPlay.look, camEnd.look, k); cam.lookAt(camLook);
   }
   resize();
 
@@ -968,11 +994,14 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       let z = -110 + i * 22 + scOff;
       while (z > 66) z -= scSpan;
       sceneries[i].position.z = z;
-      sceneries[i].visible = g.stage.id !== "river" && (g.churchZ == null || Math.abs(z - g.churchZ + 12) > 22); // River Crossing brings its own town (decor-river.js): these would stand in its water
+      sceneries[i].visible = !Object.keys(houses ?? {}).length && g.stage.id !== "river" && (g.churchZ == null || Math.abs(z - g.churchZ + 12) > 22); // only until his houses load (then the roadside has its own trees, and these would stand in the side streets); River Crossing brings its own town (decor-river.js): these would stand in its water
     }
 
     // Update procession column + steering bank + church entrance march
-    const procZ = g.arriving ? FRONT_Z - Math.min(1, g.arriveT / 2.0) * (FRONT_Z - CHURCH_STOP_Z) : FRONT_Z;
+    const procZ = g.arriving ? arrivalZ(g.arriveT) : FRONT_Z;
+    if (!closeUp) { const want = g.arriving ? Math.min(1, g.arriveT / 1.8) : 0, k = want * want * (3 - 2 * want); if (k !== endCam) { endCam = k; placeCam(k); } }
+    // at the end the column narrows to go through the doors, two by two, and each one is gone once well inside (the hall is dim)
+    const narrowAt = (z) => (g.arriving ? Math.max(0.5, Math.min(1, (z - CHURCH_STOP_Z) / 10)) : 1), goneAt = CHURCH_STOP_Z - CHURCH_HALL + 4;
     procGroup.position.set(g.procX, 0, procZ);
     const lean = (LANE_X[g.procLane] - g.procX) * 0.014;
     procGroup.rotation.z = g.wobble > 0 ? Math.sin(time * 28) * 0.08 : -lean;
@@ -985,11 +1014,13 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     const wantYaw = Math.PI - leanFor(slideNow), beat = marchT * MARCH;
     if (walkingProc) marchT += dt;
     for (const pm of procMembers) {
-      pm.g.visible = !g.arriving || procZ + pm.baseZ >= CHURCH_STOP_Z - 1.5;
+      pm.g.visible = !g.arriving || procZ + pm.baseZ >= goneAt;
+      pm.g.position.x = pm.baseX * narrowAt(procZ + pm.baseZ);
       pm.g.rotation.y = turnToward(pm.g.rotation.y, wantYaw, dt, 7);
       pm.animate(dt, walkingProc, beat);
     }
-    bannerGroup.visible = !g.arriving || procZ + 4.6 >= CHURCH_STOP_Z - 1.5;
+    bannerGroup.visible = !g.arriving || procZ + 4.6 >= goneAt;
+    bannerGroup.scale.x = narrowAt(procZ + 4.6);
     for (const f of bannerFlaps) {
       f.mesh.rotation[f.axis || "x"] = f.base + Math.sin(time * (walkingProc ? 4.8 : 2.2) + f.phase) * f.amp;
     }

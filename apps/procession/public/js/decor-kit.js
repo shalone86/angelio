@@ -88,8 +88,8 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
   const note = (w, h, d, x, y, z) => seen.push([x - w / 2, x + w / 2, y, y + h, z - d / 2, z + d / 2]);
   // the side streets (streets.js tileStreets): nothing beside the road stands in one. A long thing (a curb, a wall) is cut short at
   // the street; anything smaller in it is left out.
-  const STREET_X = 30.2;
-  const inStreet = (x0, x1, z0, z1) => streets.filter((st) => (st.side < 0 ? x0 < -STREET_X - 1e-6 && x1 <= 0 : x1 > STREET_X + 1e-6 && x0 >= 0) && (st.side < 0 ? x1 : x0) * st.side >= STREET_X - 1e-6 && z1 > st.z0 && z0 < st.z1);
+  const STREET_X = 30.2, STREET_END = 113; // (streets.js: from the tarmac's edge out to the back lane)
+  const inStreet = (x0, x1, z0, z1) => streets.filter((st) => (st.side < 0 ? x0 < -STREET_X - 1e-6 && x1 <= 0 && x1 > -STREET_END : x1 > STREET_X + 1e-6 && x0 >= 0 && x0 < STREET_END) && (st.side < 0 ? x1 : x0) * st.side >= STREET_X - 1e-6 && z1 > st.z0 && z0 < st.z1);
   const pieces = (w, h, d, x, y, z, add) => {
     const hit = inStreet(x - w / 2, x + w / 2, z - d / 2, z + d / 2);
     if (!hit.length) return add(w, h, d, x, y, z);
@@ -144,10 +144,11 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
    * further along it, and above): not the far side, the side facing away along the road, or the bottoms. `lit`: the windows
    * glow (night). Returns its size on the road: [along x, along z, high]. */
   const placed = []; // (tests: where each town house stands)
-  const townHouse = (h, x, z, { s = 1, pal, lit = false, front = false, y = 0 } = {}) => {
+  const townHouse = (h, x, z, { s = 1, pal, lit = false, front = false, y = 0, away = false, far = false } = {}) => {
     { const a = (front ? h.w : h.d) * s / 2, b = (front ? h.d : h.w) * s / 2; if (inStreet(x - a, x + a, z - b, z + b).length) return [0, 0, 0]; } // (never in a street)
     // its front (+z) turns to face the road (-side x); `front`: it stays facing +z, toward the procession (the church)
-    const side = x < 0 ? -1 : 1, rot = front ? (v) => v : ([a, b, c]) => [-side * c, b, side * a];
+    // `away`: its front faces away from the road (a house on the next street out, its back to the road's houses)
+    const side = x < 0 ? -1 : 1, rot = front ? (v) => v : away ? ([a, b, c]) => [side * c, b, -side * a] : ([a, b, c]) => [-side * c, b, side * a];
     const put = (list, batch, color) => {
       for (const [vx, vy, vz, d, i] of list) {
         const n = rot(FACES[d].n);
@@ -156,8 +157,10 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
         batch.quad(corners, n, color ?? pal[i] ?? "#ff00ff");
       }
     };
-    put(h.faces, sBatch);
-    put(h.panes, lit ? lBatch : gBatch, lit ? "#ffd070" : "#bfe3ff");
+    put(far && h.shell ? h.shell : h.faces, sBatch); // `far`: only its outside (the rooms behind the glass are left out)
+    // far off, the rooms behind the glass are left out, so its glass is solid there (else you'd see the grass through the house)
+    if (far) put(h.shellPanes ?? h.panes, lit ? lBatch : sBatch, lit ? "#ffd070" : "#8fb2cc");
+    else put(h.panes, lit ? lBatch : gBatch, lit ? "#ffd070" : "#bfe3ff");
     const along = h.w * s, across = h.d * s, high = h.h * s;
     if (seen) { if (front) note(along, high, across, x, 0, z); else note(across, high, along, x, 0, z); placed.push(seen[seen.length - 1]); }
     return front ? [along, across, high] : [across, along, high];
