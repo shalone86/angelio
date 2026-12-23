@@ -8,7 +8,7 @@ kind: party
 course: pray-3d
 excerpt: >-
   A celebration for children who finished How We Pray: Sister, her class and families from many lands sing and dance in the garden.
-kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, risen, life-of-jesus, how-we-live, mercy, mary, doing-good, how-we-pray, ways-to-pray, sign-of-the-cross, jesus-prayer, the-rosary, party-pray]
+kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, risen, life-of-jesus, how-we-live, mercy, mary, doing-good, how-we-pray, ways-to-pray, sign-of-the-cross, jesus-prayer, the-rosary, party, party-pray]
 kicker: How We Pray
 voice:
   speaker: "qwen:pray"

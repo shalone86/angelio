@@ -239,14 +239,17 @@ test("every thumbnail of a 3D series has the same background (his rule, Dec 22)"
   }
 });
 
-test("the course party: its loop is a whole number of the song's rounds, everybody ends where they began, and it is never sent as a lesson", needsYaml, async () => {
-  const { parse } = await import("yaml"), { kitNames } = await import("../scripts/three.mjs"), party = parse(fs.readFileSync(path.join(ROOT, "courses/pray-3d/party/lesson.yml"), "utf8"));
+test("every course party: its loop is a whole number of the song's rounds, everybody ends where they began, and it is never sent as a lesson", needsYaml, async () => {
+  const { parse } = await import("yaml"), { kitNames } = await import("../scripts/three.mjs"), all = fs.readdirSync(path.join(ROOT, "courses")).map((c) => path.join(ROOT, "courses", c, "party/lesson.yml")).filter((f) => fs.existsSync(f));
+  assert.ok(all.length);
+  for (const file of all) {
+  const party = parse(fs.readFileSync(file, "utf8"));
   assert.equal(party.kind, "party");
   assert.ok(!party.watch_id && !party.number && party.status !== "reviewed");
   assert.match(fs.readFileSync(path.join(ROOT, "scripts/send-to-angelio.mjs"), "utf8"), /kind === 'party'\) throw/);
   const L = loadCore(kitNames(party)), set = L.SETS[party.stage.set](fakeThree(), fakeThree(), party.stage), lp = party.sections.at(-1).loop, tl = L.compile(party);
   assert.ok(Math.abs(tl.loop.t1 - tl.loop.t0 - (lp.beats * 60) / lp.bpm) < 1e-6);
-  const song = fs.readFileSync(path.join(THREE, "music.js"), "utf8").match(/"joyful-bossa"[\s\S]{0,400}?bpm: (\d+)/);
+  const song = fs.readFileSync(path.join(THREE, "music.js"), "utf8").match(new RegExp(`"${lp.song}"[\\s\\S]{0,400}?bpm: (\\d+)`));
   assert.equal(lp.bpm, Number(song[1]));
   for (const [name, c] of Object.entries(party.stage.cast)) {
     const P = L.party.plan(c, set.marks, set.solids, lp.beats), at = (b) => { const s = {}; L.party.dance(s, P, b, 50 + (b * 60) / lp.bpm, lp.bpm, c, { group: { id: 3 } }, false); return s; };
@@ -254,5 +257,6 @@ test("the course party: its loop is a whole number of the song's rounds, everybo
     for (const g of P) if (g.what === "go") assert.ok(((1.1 * 60) / lp.bpm + g.len / g.speed) * (lp.bpm / 60) < g.b1 - g.b0 - 1.4, `${name} has time to walk to ${g.arg} (${g.b0})`);
     let was = at(lp.beats - 0.02);
     for (let b = 0; b < lp.beats; b += 0.02) { const s = at(b), d = Math.hypot(s.pos[0] - was.pos[0], s.pos[1] - was.pos[1], s.pos[2] - was.pos[2]); assert.ok(d < 0.03, `${name} jumps ${d.toFixed(3)} m at beat ${b.toFixed(2)}`); assert.ok(Math.abs(Math.sin((s.face - was.face) / 2)) < 0.06, `${name} turns too fast at beat ${b.toFixed(2)}`); was = s; }
+  }
   }
 });
