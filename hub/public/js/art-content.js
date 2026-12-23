@@ -892,6 +892,13 @@ export const CHECKLISTS = [
       { slug: "lesson-big-rosary", label: "Rosary", size: [49, 63], download: "lesson3d:lesson-big-rosary", note: "The Rosary: the crucifix, a big bead, three small ones, a big one, and five decades of ten. In the lesson the beads light up as Sister counts. It is in both of the lesson's pictures too." },
       { slug: "lesson-rosary-crucifix", label: "Crucifix of the rosary", size: [47, 63], download: "lesson3d:lesson-rosary-crucifix", note: "The Rosary: the crucifix where the Rosary begins, dark wood with golden ends and Jesus in silver." },
       { slug: "lesson-red-roses", label: "Rose", size: [33, 31], download: "lesson3d:lesson-red-roses", note: "The Rosary: a rose with leaves. Red, pink, and white ones lie around the big rosary on the blue velvet." },
+      { slug: "lesson-pancake-stack", label: "Stack of pancakes", size: [27, 15], download: "lesson3d:lesson-pancake-stack", note: "Morning and Night Prayers: breakfast on the family's table, with butter, berries and syrup." },
+      { slug: "lesson-milk-jug", label: "Jug of milk", size: [17, 22], download: "lesson3d:lesson-milk-jug", note: "Morning and Night Prayers: the white jug with a blue band on the breakfast table." },
+      { slug: "lesson-song-stand", label: "Song book on a stand", size: [29, 46], download: "lesson3d:lesson-song-stand", note: "Morning and Night Prayers: the big open book the Church sings from at evening prayer, one on the Eastern side and one on the Roman side." },
+      { slug: "lesson-harbor-lighthouse", label: "Lighthouse on the rocks", size: [28, 59], download: "lesson3d:lesson-harbor-lighthouse", note: "Morning and Night Prayers: it stands in the harbor outside the boy's window, and its light goes around at night." },
+      { slug: "lesson-cozy-bed", label: "Bed with a quilt of waves", size: [44, 23], download: "lesson3d:lesson-cozy-bed", note: "Morning and Night Prayers: the boy's bed, with a shell carved in the headboard." },
+      { slug: "lesson-cozy-bed-tucked", label: "Bed with somebody tucked in", size: [44, 23], download: "lesson3d:lesson-cozy-bed-tucked", note: "Morning and Night Prayers: the same bed with the quilt over the one who sleeps, in one of the lesson's two pictures." },
+      { slug: "lesson-day-night-window", label: "Window of night and morning", size: [63, 61], download: "lesson3d:lesson-day-night-window", note: "Morning and Night Prayers: the moon on one side and the sunrise on the other, in one of the lesson's two pictures." },
     ],
   },
   {

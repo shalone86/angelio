@@ -1,0 +1,363 @@
+# "How We Pray" lesson 9, a 3D click-along (Dec 23, 2026). Home base is Sister's garden. It cuts away to a house by the sea
+# (kits/morning-and-night.js): a boy's bedroom at sunrise and at night, with his father and his guardian angel, and the family's breakfast; to the
+# schoolyard; and to an Eastern and a Roman church side by side at evening prayer. The two little prayers are called "our own words" on
+# purpose. The last one is the psalm verse that Christ – Our Pascha 698 gives for the end of the day.
+title: "Morning and Night Prayers"
+slug: morning-and-night-prayers
+status: draft
+course: pray-3d
+number: 9
+excerpt: >-
+  How we talk to God when we wake up, all day long, and at bedtime, and how the whole Church prays morning and evening. For kids.
+watch_id: morning-and-night-prayers
+kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, life-of-jesus, how-we-live, mercy, mary, how-we-pray, what-is-prayer, ways-to-pray, morning-and-night]
+kicker: How We Pray · Lesson 9
+voice:
+  speaker: "qwen:pray"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#3d2470", "#8a4fb0", "#ffe2a0"]
+  title: "Morning and Night Prayers"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.42
+  hero:
+    - { kit: day-night-window, scale: 1.12, pos: [0, 0.3, -0.7] }
+    - { figure: child-kneel, size: 1.3, pos: [-1.3, 0, 0.4], face: 0.35, look: { hair: "#141014", eyes: "#2a1a10", skin: "#d8a070", shirt: "#5a8ad0", shoes: "#d8a070" } }
+    - { figure: child-girl-kneel, size: 1.3, pos: [1.3, 0, 0.4], face: -0.35, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", belt: "#e09a20", shoes: "#3a2a20" } }
+
+stage:
+  set: sisters-garden
+  touch: [[sleepy, the bed]]
+  cast:
+    sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8b030", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#a8582a", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3f9a78", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#d8609a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Morning and Night" }
+  away:
+    room:
+      set: harbor-bedroom
+      cast:
+        boy: { body: child, figure: child-idle, mark: wake, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#d8a070", shirt: "#5a8ad0", shoes: "#d8a070" } }
+        boy-k: { body: child, figure: child-idle, mark: kneel, pose: kneel, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#d8a070", shirt: "#5a8ad0", shoes: "#d8a070" } }
+        dad-k: { body: man, figure: man-idle, mark: papa, pose: kneel, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c98f60", shirt: "#c8553a", belt: "#3a2820", shoes: "#2e2420" } }
+        sleepy: { body: child, figure: child-asleep, mark: bed, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#d8a070", shirt: "#5a8ad0", shoes: "#d8a070" } }
+        angel: { body: woman, figure: angel-halo-pray, mark: angel, hidden: true, look: { hair: "#7a4a24", eyes: "#2a1a10", skin: "#e8c090" } }
+    breakfast:
+      set: harbor-kitchen
+      food: [dish-brigid-scones, supper-fruit-bowl, supper-braided-bread]
+      cast:
+        dad-b: { body: man, figure: man-idle, mark: papa, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c98f60", shirt: "#c8553a", belt: "#3a2820", shoes: "#2e2420" } }
+        tot-b: { body: child-girl, figure: child-girl-idle, mark: tot, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#dca878", dress: "#f6c65a", shoes: "#3a2a20" } }
+        mom-b: { body: woman, figure: woman-idle, mark: mama, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#dca878", dress: "#3f8a6a", belt: "#3a2820", shoes: "#2e2420" } }
+        boy-b: { body: child, figure: child-idle, mark: boy, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#d8a070", shirt: "#3f86c8", shoes: "#3a2a20" } }
+        sis-b: { body: child-girl, figure: child-girl-idle, mark: sis, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a070", dress: "#a86ac8", shoes: "#3a2a20" } }
+    play:
+      set: school-friends
+      cast:
+        pal-1: { body: child, figure: child-idle, mark: friend-l, recolor: { "#3399cc": skin }, look: { hair: "#e0b858", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#e8574a", shoes: "#3a2a20" } }
+        pal-2: { body: child-girl, figure: child-girl-idle, mark: friend-r, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#4fa0c8", shoes: "#3a2a20" } }
+    church:
+      set: evening-praise
+      cast:
+        ep: { body: man-beard, figure: east-priest-phelonion-idle, mark: ep, recolor: { "#3399cc": "#f4f1e8", "#ffff33": "#d4a436" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", chasuble: "#6a4ab0" } }
+        e1: { body: woman, figure: woman-veil-idle, mark: e-1, pose: pray-standing, recolor: { "#f4efe6": "#e8a0b0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f7a6a", belt: "#e8c25a", shoes: "#3a2a20" } }
+        e2: { body: child, figure: child-idle, mark: e-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8903a", shoes: "#3a2a20" } }
+        e3: { body: woman, figure: east-nun-idle, mark: e-3, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+        wp: { body: man, figure: monk-white-idle, mark: wp, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#6f4329" } }
+        w1: { body: man, figure: man-idle, mark: w-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6ab0", belt: "#3a2820", shoes: "#2e2420" } }
+        w2: { body: child-girl, figure: child-girl-idle, mark: w-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8574a", shoes: "#3a2a20" } }
+        w3: { body: woman, figure: nun-white-idle, mark: w-3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  # 1. Morning: we give God the new day
+  - id: lead-1
+    say: Good morning, everybody! When can we meet God in prayer? The Catechism says
+    cues:
+      - { at: 0, camera: talk, card: none, show: [sister, kid, board], sister: wave, kid: hands-back }
+      - { at: When can, sister: think, kid: stand }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-1
+    say: it is in the present that we encounter him, not yesterday nor tomorrow, but today
+    quote: { cite: Catechism 2659, highlight: but today }
+    cues:
+      - { at: 0, card: quote, sister: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      We can meet God today! So when we wake up, we give God the new day.
+      We make the Sign of the Cross. Then we say, thank you, God, for this new day!
+    cues:
+      - { at: 0, go: room, camera: wide, light: harbor.dawn, show: boy }
+      - { at: So when, camera: sun, ease: 5 }
+      - { at: We make, boy: cross }
+      - { at: Then we, boy: pray-standing }
+
+  - id: morning
+    say: "What can we do when we wake up? hide, count our spoons, or give God the new day?"
+    ask:
+      choose:
+        - { text: "Hide", say: "hide" }
+        - { text: "Count our spoons", say: "count our spoons" }
+        - { text: "Give God the new day", say: "give God the new day" }
+      answer: 3
+      recap: { say: "What can we do when we wake up? hide, count our spoons, or give God the new day?", q: "What can we do when we wake up?", cues: [{ at: 0, sister: think, kid: hands-back }, { at: count, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, unlight: harbor.dawn, hide: boy, sister: hands-back, kid: think }
+
+  # 2. All day long
+  - id: lead-2
+    say: That's right! And we can pray all day long. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-2
+    say: We must remember God more often than we draw breath.
+    quote: { cite: Catechism 2697, highlight: remember God }
+    cues:
+      - { at: 0, card: quote, sister: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Before we eat, we thank God for our food, and we ask God to bless it.
+      And when we play, we can say, thank you, God, for all my friends!
+    cues:
+      - { at: 0, go: breakfast, camera: wide }
+      - { at: and we ask, camera: near, ease: 4 }
+      - { at: And when, go: play, camera: two, pal-1: stand, pal-2: stand }
+      - { at: thank you, pal-1: pray-standing, pal-2: pray-standing }
+
+  - id: meals
+    say: "What do we do before we eat? thank God for the food, sing to the spoons, or run away?"
+    ask:
+      choose:
+        - { text: "Thank God for the food", say: "thank God for the food" }
+        - { text: "Sing to the spoons", say: "sing to the spoons" }
+        - { text: "Run away", say: "run away" }
+      answer: 1
+      recap: { say: "What do we do before we eat? thank God for the food, sing to the spoons, or run away?", q: "What do we do before we eat?", cues: [{ at: 0, sister: hands-back, kid: think }, { at: sing to, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: stand }
+
+  # 3. Night: thank you, I am sorry, please bless
+  - id: lead-3
+    say: We thank God! Then night comes. In an Eastern Catholic catechism, Saint Basil says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: hands-back }
+      - { at: In an, sister: point }
+
+  - id: quote-3
+    say: When the day's work is ended, thanksgiving should be offered
+    quote: { cite: Christ – Our Pascha 697, highlight: thanksgiving }
+    cues:
+      - { at: 0, card: quote, sister: hands-back, kid: stand }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      At bedtime, we thank God. We tell God we are sorry for what we did wrong. God loves to forgive us!
+      We ask God to bless the people we love. And God gives each of us a guardian angel to take care of us.
+    cues:
+      - { at: 0, go: room, camera: wide, show: [boy-k, dad-k] }
+      - { at: We tell, camera: pray, ease: 4 }
+      - { at: And God gives, camera: rest, ease: 0.01, light: bed.tucked, hide: [boy-k, dad-k], show: [sleepy, angel] }
+
+  - id: night
+    say: "When night comes, what can we tell God? good morning, thank you and I'm sorry, or nothing at all?"
+    ask:
+      choose:
+        - { text: "Good morning", say: "good morning" }
+        - { text: "Thank you, and I'm sorry", say: "thank you and I'm sorry" }
+        - { text: "Nothing at all", say: "nothing at all" }
+      answer: 2
+      recap: { say: "When night comes, what can we tell God? good morning, thank you and I'm sorry, or nothing at all?", q: "When night comes, what can we tell God?", cues: [{ at: 0, sister: think, kid: stand }, { at: thank you, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
+
+  # 4. The whole Church, morning and evening
+  - id: lead-4
+    say: Yes! And the whole Church prays every morning and evening, too. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-4
+    say: the whole course of the day and night is made holy by the praise of God.
+    quote: { cite: Catechism 1174, highlight: the praise of God }
+    cues:
+      - { at: 0, card: quote, sister: hands-back, kid: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      In the evening, the Church lights candles and sings to God. Roman Catholics call these prayers the Liturgy of the Hours.
+      Eastern Catholics call them the Divine Praises. The sweet smoke goes up, like our prayers to God!
+    cues:
+      - { at: 0, go: church, camera: wide }
+      - { at: Roman, camera: west }
+      - { at: Eastern, camera: east }
+      - { at: The sweet, camera: wide, ease: 3 }
+
+  - id: church
+    say: "Who prays every morning and evening? only the birds in the trees, the moon, or the whole Church?"
+    ask:
+      choose:
+        - { text: "Only the birds in the trees", say: "only the birds in the trees" }
+        - { text: "The moon", say: "the moon" }
+        - { text: "The whole Church", say: "the whole Church" }
+      answer: 3
+      recap: { say: "Who prays every morning and evening? only the birds in the trees, the moon, or the whole Church?", q: "Who prays every morning and evening?", cues: [{ at: 0, sister: hands-back, kid: hands-back }, { at: the moon, s2: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: hands-back }
+
+  # Pray it with us: a morning prayer and a night prayer in our own words, then the psalm verse
+  - id: ready
+    say: Now, pray it with us! First, a little morning prayer, in our own words.
+    pad: 0.5
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: First, sister: pray-standing, kid: pray-standing }
+
+  - id: morning-1
+    say: Thank you, God, for this new day.
+    pad: 1.7
+    cues:
+      - { at: 0, go: room, camera: sun, unlight: bed.tucked, light: harbor.dawn, hide: [sleepy, angel], show: boy, boy: pray-standing }
+
+  - id: morning-2
+    say: Help me to love everyone today. Amen.
+    pad: 1.7
+
+  - id: ready-night
+    say: And now, a little night prayer, in our own words, too.
+    pad: 0.4
+    cues:
+      - { at: 0, go: home, camera: talk, unlight: harbor.dawn, hide: boy, sister: pray-standing, kid: pray-standing }
+
+  - id: night-1
+    say: Thank you, God, for today.
+    pad: 1.7
+    cues:
+      - { at: 0, go: room, camera: pray, show: [boy-k, dad-k] }
+
+  - id: night-2
+    say: I am sorry for the wrong things I did.
+    pad: 1.7
+
+  - id: night-3
+    say: Please bless everyone I love. Amen.
+    pad: 1.7
+
+  - id: ready-psalm
+    say: Here is a psalm from the Bible. It says, the Lord sustains me. That means, the Lord takes care of us!
+    pad: 0.5
+    cues:
+      - { at: 0, go: home, camera: talk, hide: [boy-k, dad-k], sister: point, kid: stand }
+      - { at: That means, sister: pray-standing, kid: pray-standing }
+
+  - id: psalm-1
+    say: I lie down and sleep;
+    pad: 1.4
+    cues:
+      - { at: 0, go: room, camera: rest, light: bed.tucked, show: [sleepy, angel] }
+
+  - id: psalm-2
+    say: I awake again, for the Lord sustains me.
+    pad: 1.8
+    cues:
+      - { at: 0, camera: sun, ease: 0.01, unlight: bed.tucked, light: harbor.dawn, hide: [sleepy, angel], show: boy, boy: stand }
+      - { at: for the Lord, boy: pray-standing }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. Which goes on the board? God is asleep at night. We can pray all day long. Or, only grown-ups can pray?
+    ask:
+      choose:
+        - { text: "God is asleep at night.", say: "God is asleep at night" }
+        - { text: "We can pray all day long.", say: "We can pray all day long" }
+        - { text: "Only grown-ups can pray.", say: "only grown-ups can pray" }
+      answer: 2
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? God takes care of us, day and night."
+        q: "True or false? God takes care of us, day and night."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, sister: think, kid: hands-back }, { at: God takes, s1: stand, sister: stand, s2: hands-back }]
+      then: { kid: reach, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], sister: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: Now you're, kid: { walk: board-side } }
+      - { at: Which goes, camera: board, kid: { head: up }, sister: hands-back }
+      - { at: We can, s1: think }
+
+  - id: taught
+    say: Your class learned it! What a good teacher!
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, sister: stand, s1: wave, s2: arms-crossed }
+      - { at: What a, sister: point, s1: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, sister: stand }
+
+  - id: goodbye
+    say: Great remembering! Tonight, before you sleep, thank God for one good thing. God bless you. See you next time!
+    cues:
+      - { at: 0, camera: end, sister: stand, kid: stand, s1: stand, s2: hands-back }
+      - { at: Tonight, sister: pray-standing, kid: pray-standing }
+      - { at: See you, sister: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: today, label: "Catechism of the Catholic Church (at the wellsprings of prayer: today)", url: "https://www.vatican.va/archive/ENG0015/__P9D.HTM" }
+  - { id: life, label: "Catechism of the Catholic Church (the life of prayer)", url: "https://www.vatican.va/archive/ENG0015/__P9J.HTM" }
+  - { id: hours, label: "Catechism of the Catholic Church (the Liturgy of the Hours)", url: "https://www.vatican.va/archive/ENG0015/__P39.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: We meet God today, so in the morning we give him the new day.
+    in: [lead-1, quote-1, explain-1, morning, ready, morning-1, morning-2]
+    quotes:
+      - { from: today, cite: CCC 2659, text: "it is in the present that we encounter him, not yesterday nor tomorrow, but today" }
+      - { from: life, cite: CCC 2698, text: "Some are daily, such as morning and evening prayer, grace before and after meals, the Liturgy of the Hours." }
+      - { from: cop, cite: Christ – Our Pascha 700, text: "As a minimum this would be twice a day—in the morning and in the evening." }
+    note: The morning prayer is our own words, and Sister says so.
+  - says: We can pray all day, before meals, at home and at play.
+    in: [lead-2, quote-2, explain-2, meals, teach]
+    quotes:
+      - { from: life, cite: CCC 2697, text: "We must remember God more often than we draw breath." }
+      - { from: today, cite: CCC 2660, text: "to bring the help of prayer into humble, everyday situations" }
+      - { from: cop, cite: Christ – Our Pascha 659, text: "prays in the morning and in the evening, before a meal and after" }
+    note: The Catechism takes the first sentence from Saint Gregory of Nazianzus.
+  - says: At night we thank God, tell God we are sorry, ask God to bless those we love, and rest. God gives each of us a guardian angel.
+    in: [lead-3, quote-3, explain-3, night, night-1, night-2, night-3, ready-psalm, psalm-1, psalm-2]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 697 (Saint Basil the Great, The Longer Rules 37, 4)", text: "When the day’s work is ended, thanksgiving should be offered" }
+      - { from: cop, cite: Christ – Our Pascha 698 (Psalm 3), text: "I lie down and sleep; I awake again, for the Lord sustains me" }
+      - { from: cop, cite: Christ – Our Pascha 117, text: "teaches that God grants every human being a guardian angel" }
+    note: Christ – Our Pascha 698 gives the psalm verse as a prayer to say before falling asleep. The night prayer before it is our own words.
+  - says: The whole Church prays morning and evening, the Liturgy of the Hours or the Divine Praises, with light, singing and incense.
+    in: [lead-4, quote-4, explain-4, church]
+    quotes:
+      - { from: hours, cite: CCC 1174, text: "the whole course of the day and night is made holy by the praise of God." }
+      - { from: cop, cite: Christ – Our Pascha 542, text: "elements of Vespers are incense and light" }
+    note: Vespers has singing, light and incense in both East and West. "Divine Praises" is the usual English name in Byzantine Catholic churches.
