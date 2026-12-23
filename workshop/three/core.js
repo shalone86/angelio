@@ -1032,10 +1032,13 @@
     if (P.trousers && M.has(key(cX, Math.min(...cells.map((c) => c[1])), zb))) return null;
     const sides = spec.both ? [[-1, spec.both], [1, spec.both.map(([dx, ...r]) => [-dx, ...r])]] : [[-1, spec.R], [1, spec.L]].filter((x) => x[1]);
     for (const [s] of sides) for (const c of arms[s]) M.delete(key(c[0], c[1], c[2]));
+    // the sleeve is the robe's color, the one right above his hand: the gold trim on the Mass priest's shoulder, seen on one
+    // frame only, made his arms blink green and gold (his note, Dec 23). A bare forearm keeps the sleeve above it.
+    const sleeve = {}; for (const s of [-1, 1]) sleeve[s] = last === 2 && low(arms[s][1]) !== low(arms[s][2]) ? arms[s][1] : arms[s][0];
     for (const [s, pts] of sides) for (const [dx, dy, pl, kind] of pts) {
       const x = cX + dx, y = sh + dy, z = zb + pl, k = key(x, y, z);
       if (M.has(k)) return null;
-      M.set(k, [x, y, z, ...(kind === "h" ? arms[s][last] : arms[s][0]).slice(3)]);
+      M.set(k, [x, y, z, ...(kind === "h" ? arms[s][last] : sleeve[s]).slice(3)]);
     }
     return [...M.values()];
   }

@@ -242,3 +242,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - At the altar things are lifted, never popped in: the Host goes up and down, then the chalice up and down (set `mass-altar`, `holds:` with poses `hold-out` and `hold-high`), and nobody is swapped in view (Dec 23).
 - Whoever carries something is in a holding pose, also while walking; a woman with long hair uses `hold-low` (Dec 23). A held thing (a baby too) is there from the start of the scene.
 - No unexplained person behind the priest at Communion (Dec 23).
+- A priest's raised arms keep his robe's color on both frames; gold shoulder trim never makes them blink (`sleeve` in `madeFrame`, core.js) (Dec 23).
