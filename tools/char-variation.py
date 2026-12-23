@@ -2974,7 +2974,8 @@ def prostration(name):
     on his knees with his hands on the floor, `peek` = his forehead on the floor, `sit` = a low bow
     from the waist, standing. Nothing is redrawn: his standing head, face and hair and his
     body's back are turned over as they are, his lower legs are those of his kneel frame, each arm is his sleeves and ONE hand voxel.
-    In the new frames his eyes are dark brown, not the marker, so the engine leaves them still (its bob would push him through the floor)."""
+    In the two frames where he looks at the floor his eyes are dark brown, not the marker: nobody sees them, and the engine leaves him
+    still (its bob would push him through the floor)."""
     if name == "man-beard": h, k, p, fs = man_beard_poses()
     else: h, k, p, fs = read(f"{name}-poses")
     if name == "child":                                                # a white shirt and black shoes, read as the markers (as in cross_hold)
@@ -3008,12 +3009,12 @@ def prostration(name):
     for x in range(cx - 1, cx + 2):
         for z in range(0, 3): f.setdefault((x, hips, z), body)
         if not small:
-            f.setdefault((x, hips, 3), body); f.setdefault((x, hips + 1, 1), body); f.setdefault((x, hips + 1, 2), body); f.setdefault((x, hips - 1, 2), body)
+            f.setdefault((x, hips + 1, 1), body); f.setdefault((x, hips + 1, 2), body); f.setdefault((x, hips - 1, 2), body)
         else: f.setdefault((x, hips + 1, 1), body)
         f.setdefault((x, YC + 1, 2), body if not robe else "#ffcc66")
     if long_hair:                                                      # her tail lies down on her back
         for x in range(cx - 1, cx + 2):
-            for y in ((YC + 1, YC + 2) if not small else (YC + 1,)): f[(x, y, 3)] = HAIR
+            for y in ((YC + 1, YC + 2) if not small else (YC + 1,)): f[(x, y, 2)] = HAIR      # level with her back, no bump (his note, Dec 23)
     for s in (-1, 1):
         # sleeve against the body, hand right under the sleeve: nothing meets only at a corner (a loose cube on the floor, Dec 23)
         if small: f.pop((cx + 2 * s, YC + 1, 2), None)
@@ -3043,18 +3044,21 @@ def prostration(name):
     g = dict(legs)
     kfy = min(q[1] for q, c in kn.items() if c == EYE)
     fwd = 1 if small else 2
+    beard = name in ("man-beard", "east-priest")
     for (x, y, z), c in kn.items():
-        if z >= kchin or (c == HAIR and z == kchin - 1 and y > kfy): g[(x, y - fwd, z - (0 if small else 1))] = c
-    top = kchin - (0 if small else 1)                                 # the chin's height now
+        if z >= kchin or (c == HAIR and z == kchin - 1 and (y > kfy or (beard and abs(x - cx) < 2))): g[(x, y - fwd, z)] = c
+    top = kchin                                                        # the chin's height
     for x in range(cx - 1, cx + 2):
         for y in range(kfy + 1 - fwd, kfy + 3):
             for z in range(0 if y > kfy else 1, top): g.setdefault((x, y, z), body)
+    # The eyes keep the marker here, so they shine and blink, and the engine bobs him: it takes out one row (z 1) and lowers what is
+    # above it. So each arm stands straight down from the shoulder: sleeves, then the hand on the floor, and one sleeve goes in with the bob.
     for s in (-1, 1):
-        y = kfy + 1 - fwd                                             # the shoulder's row; a grown-up's sleeve reaches one farther, under his jaw
+        y = kfy + 1 - fwd                                             # the shoulder's row
         for z in range(1, top): g[(cx + 2 * s, y, z)] = sleeve
-        if not small: y -= 1; g[(cx + 2 * s, y, 1)] = sleeve
+        if small: g[(cx + 2 * s, y + 1, 1)] = sleeve                  # a child has one row of sleeve: this one stays beside the hand when he bobs
         g[(cx + 2 * s, y, 0)] = SKIN                                  # the hand right under the sleeve, never a loose cube on the floor
-    lean = [(*q, OFF if c == EYE else c) for q, c in g.items()]
+    lean = [(*q, c) for q, c in g.items()]
 
     ly = min(0, min(v[1] for v in down + lean + bow)); lx = min(0, min(v[0] for v in down + lean + bow))
     out = [list(q) for q in fs]
