@@ -68,7 +68,7 @@ stage:
     east:
       set: stations-east
       cast:
-        priest-e: { body: man-beard, figure: east-priest-idle, mark: priest-e, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        priest-e: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-e, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#9a2434" } }
         bow-e: { body: man-beard, figure: man-beard-idle, mark: e0, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
         gma-e: { body: grandmother, figure: grandmother-idle, mark: e1, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
         mom-e: { body: woman, figure: woman-idle, mark: e3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }

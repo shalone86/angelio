@@ -11,7 +11,7 @@ excerpt: >-
   Peter was a fisherman, and Paul once hurt Christians. Jesus changed them both! How they told the world about Jesus, and why we remember them in Rome. For kids.
 watch_id: history-peter-and-paul-3d
 kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, christmas, after-christmas, life-of-jesus, ascension, pentecost, risen, the-church, how-we-live, mercy, mary, heaven-home, doing-good, how-we-pray, hail-mary, jesus-prayer, the-rosary, history, peter-paul]
-kicker: The Church Through the Ages · Lesson 2
+kicker: The Early Church · Lesson 2
 voice:
   speaker: "qwen:history"
   speed: 0.9
@@ -19,7 +19,7 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#5a2a1a", "#c87a3a", "#ffe6b0"]
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
   title: "Saints Peter and Paul"
   cam: [0.0, 0.06, 1.0]
   zoom: 1.25
