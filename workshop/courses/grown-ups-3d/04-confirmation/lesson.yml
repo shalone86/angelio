@@ -55,7 +55,7 @@ sections:
 
   # 2. The anointing
   - id: lead-2
-    say: Pentecost. Very early, an anointing with perfumed oil was added to the laying on of hands. The oil is called chrism. The Catechism says
+    say: "Pentecost. Very early, an anointing with perfumed oil was added to the laying on of hands. The oil is called chrism. The Catechism says:"
 
   - id: quote-2
     say: This anointing highlights the name "Christian," which means "anointed" and derives from that of Christ himself whom God "anointed with the Holy Spirit."
@@ -89,7 +89,7 @@ sections:
 
   - id: explain-3
     say: >-
-      The other four: it roots us more deeply as children of God, unites us more firmly to Christ, increases the
+      The other four. It roots us more deeply as children of God, unites us more firmly to Christ, increases the
       gifts of the Holy Spirit in us, and makes our bond with the Church more perfect. And like Baptism, which it
       completes, Confirmation is given only once. It too leaves a mark on the soul that cannot be removed.
 
