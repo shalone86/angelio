@@ -352,7 +352,7 @@ forehead from the side (a hand from the front hides a voxel face).
 
 ![Confirmation: the painting, the chrism, the seal, the East, the Easter Vigil, an adult confirmed](confirmation.jpg)
 
-7:07, 35 sections, five questions. `workshop/courses/grown-ups-3d/04-confirmation/lesson.yml`.
+7:06, 30 sections, five questions. `workshop/courses/grown-ups-3d/04-confirmation/lesson.yml`.
 
 | It shows | With |
 |---|---|
