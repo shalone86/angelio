@@ -47,3 +47,9 @@ test("road.js narrows the column at the doors and keeps people in sight until th
   assert.match(road, /goneAt = CHURCH_STOP_Z - CHURCH_HALL \+ 4/);
   assert.match(road, /const procZ = g\.arriving \? arrivalZ\(g\.arriveT\)/);
 });
+
+test("at the end the camera rises and steps back to show the whole church, then a new round starts on the play camera", () => {
+  const road = fs.readFileSync(new URL("../public/js/road.js", import.meta.url), "utf8");
+  assert.match(road, /const want = g\.arriving \? Math\.min\(1, g\.arriveT \/ 1\.8\) : 0/);
+  assert.match(road, /camEnd\.pos\.set\(/);
+});

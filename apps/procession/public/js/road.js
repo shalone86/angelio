@@ -872,6 +872,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   let decor = null; // DECOR HOOK (part B)
   let time = 0, disposed = false, marchT = 0, prevProcX = LANE_X[1], slideNow = 0;
 
+  const camPlay = { pos: new THREE.Vector3(), look: new THREE.Vector3() }, camEnd = { pos: new THREE.Vector3(), look: new THREE.Vector3() }, camLook = new THREE.Vector3();
+  let endCam = 0; // 0 the play camera, 1 the ending's (the whole church)
   function resize() {
     const w = canvas.clientWidth || innerWidth;
     const h = canvas.clientHeight || innerHeight;
@@ -884,10 +886,16 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       cam.position.set(0, 10 + narrow * 3, 40 + narrow * 12);
       cam.lookAt(0, 5.5, 0);
     } else {
-      cam.position.set(0, 82 + narrow * 46, 114 + narrow * 44);
-      cam.lookAt(0, 0, 2 + narrow * 6);
+      camPlay.pos.set(0, 82 + narrow * 46, 114 + narrow * 44); camPlay.look.set(0, 0, 2 + narrow * 6);
+      // at the end the camera rises and steps back so his whole church shows, towers and crosses too
+      camEnd.pos.set(0, 58 + narrow * 44, 156 + narrow * 105); camEnd.look.set(0, 36 + narrow * 6, -8);
+      placeCam(endCam);
     }
     cam.updateProjectionMatrix();
+  }
+  function placeCam(k) {
+    cam.position.lerpVectors(camPlay.pos, camEnd.pos, k);
+    camLook.lerpVectors(camPlay.look, camEnd.look, k); cam.lookAt(camLook);
   }
   resize();
 
@@ -970,6 +978,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
 
     // Update procession column + steering bank + church entrance march
     const procZ = g.arriving ? arrivalZ(g.arriveT) : FRONT_Z;
+    if (!closeUp) { const want = g.arriving ? Math.min(1, g.arriveT / 1.8) : 0, k = want * want * (3 - 2 * want); if (k !== endCam) { endCam = k; placeCam(k); } }
     // at the end the column narrows to go through the doors, two by two, and each one is gone once well inside (the hall is dim)
     const narrowAt = (z) => (g.arriving ? Math.max(0.5, Math.min(1, (z - CHURCH_STOP_Z) / 10)) : 1), goneAt = CHURCH_STOP_Z - CHURCH_HALL + 4;
     procGroup.position.set(g.procX, 0, procZ);
