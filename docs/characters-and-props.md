@@ -834,7 +834,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (682)
+## Props (685)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -1201,6 +1201,7 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-grape-basket`: Basket of bread and grapes (built in code; Watch & Sing 3D lessons)
 - `lesson-greek-temple`: Greek temple (built in code; Watch & Sing 3D lessons)
 - `lesson-growing-plant`: Sunflower that grows in a pot (3D kit name `growing-plant`) (built in code; Lesson: What Are Virtues? (live-3d), Watch & Sing 3D lessons)
+- `lesson-gubbio-wolf`: The wolf of Gubbio (3D kit name `gubbio-wolf`) (built in code; Watch & Sing 3D lessons)
 - `lesson-hand-bell`: Hand bell (built in code; Watch & Sing 3D lessons)
 - `lesson-hand-candle`: Easter candle for the hand (3D kit name `hand-candle`) (built in code; Watch & Sing 3D lessons)
 - `lesson-hand-cross`: Priest's hand cross (3D kit name `hand-cross`) (built in code; Watch & Sing 3D lessons)
@@ -1270,6 +1271,8 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-olive-tree`: Olive tree (built in code; Watch & Sing 3D lessons)
 - `lesson-palm-branch`: Palm branch (3D kit name `palm-branch`) (built in code; Watch & Sing 3D lessons)
 - `lesson-pancake-stack`: Stack of pancakes (3D kit name `pancake-stack`) (built in code; Watch & Sing 3D lessons)
+- `lesson-paper-lantern`: Paper lantern (3D kit name `paper-lantern`) (built in code; Watch & Sing 3D lessons)
+- `lesson-party-balloon`: Balloon (3D kit name `party-balloon`) (built in code; Watch & Sing 3D lessons)
 - `lesson-party-star`: Star singer's star (3D kit name `party-star`) (built in code; Watch & Sing 3D lessons)
 - `lesson-paschal-candle`: Easter candle (Paschal candle) (built in code; Watch & Sing 3D lessons)
 - `lesson-paul-scroll`: Paul's letter, a scroll (built in code; Watch & Sing 3D lessons)

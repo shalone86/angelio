@@ -27,22 +27,27 @@
   const MARKS = {
     host: at(0, 3.15, 0.03), "bell-rope": at(4.95, -3.55, -0.3),
     // the musicians on their rug, and the friends who come close when the bandura plays
-    bandura: at(-3.05, 2.35, 0.3), drum: at(-4.42, 2.1, 0.4), tambourine: at(-5.45, 2.5, 0.6), "sing-1": at(-4.27, 0.95, 0.25), "sing-2": at(-5.72, 1.0, 0.4),
+    bandura: at(-3.05, 2.35, 0.3), drum: at(-4.42, 2.1, 0.4), tambourine: at(-5.38, 2.5, 0.6), "sing-1": at(-4.27, 0.95, 0.25), "sing-2": at(-5.42, 1.22, 0.4),
     solo: at(-2.95, 3.75, 0.25), "hear-1": at(-4.35, 4.25, 1.0), "hear-2": at(-4.75, 3.45, 1.1), "hear-3": at(-2.0, 4.85, -1.1),
     // behind the ring
-    "back-1": at(-2.72, 1.22, 0.2), "back-2": at(-1.62, 1.0, 0.1), "back-3": at(1.02, 0.92, -0.1),
+    "back-1": at(-2.72, 1.22, 0.2), "back-2": at(-1.62, 1.0, 0.1), "back-3": at(1.12, 0.89, -0.1),
     // the feast table, and the prayer table behind it
-    "table-1": at(2.72, 3.5, 0.15), "table-2": at(4.6, 1.95, -0.25), "table-3": at(5.72, 1.85, -0.35), "table-4": at(5.55, 4.15, -0.75),
-    "pray-1": at(2.35, 1.35, 1.85), "pray-2": at(3.8, 1.4, -0.6),
-    friar: at(-5.76, 3.62, 0.55), "round-1": at(-3.3, 4.85), "round-2": at(-2.9, 5.1), icon: at(3.05, 1.12), "path-1": at(0.85, -2.95, 0), "path-2": at(0.6, -2.1, 0), "gate-in": at(0, 0.3, 0), "lane-l": at(-2.5, 5.25, 0.2), "lane-r": at(2.5, 5.05, -0.2), "lane-m": at(0.1, 5.68, 0),
+    "table-1": at(2.72, 3.5, 0.15), "table-2": at(4.48, 1.98, -0.25), "table-3": at(5.58, 1.9, -0.35), "table-4": at(5.55, 4.15, -0.75),
+    "pray-1": at(2.15, 1.45, 1.85), "pray-2": at(3.7, 1.56, -0.6),
+    friar: at(-5.5, 3.6, 0.55), "round-1": at(-3.15, 5.2), "round-2": at(-2.9, 5.1), icon: at(3.05, 1.12), "path-1": at(0.85, -2.95, 0), "path-2": at(0.6, -2.1, 0), "gate-in": at(-0.12, 0.3, 0), "gate-out": at(-0.3, 0.98, 0), "lane-l": at(-2.5, 5.62, 0.2), "lane-r": at(2.5, 5.05, -0.2), "lane-m": at(0.1, 5.85, 0),
     rug: at(-4.25, 1.95), gate: at(0, 0.12), feast: at(4.55, 3.05), holy: at(3.05, 0.72),
   };
   for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; MARKS[`ring-${i + 1}`] = at(C[0] + Math.cos(a) * RING, C[1] - Math.sin(a) * RING, [-0.4, -0.15, 0.15, 0.4, 0.2, -0.2][i]); }
   MARKS["ring-2"].pos = [1.22, 0, 1.95]; MARKS["ring-3"].pos = [-1.22, 0, 1.95];   // a little wider at the back, so Sister hides nobody
 
+  // a paper lantern that rises into the sky: warm paper on a thin wooden frame, a gold cross on each side, a little flame's light below
+  const lanternVox = () => { const v = new Vox(), R = 6; for (let y = 0; y <= 17; y++) { const r = y < 3 ? R - 2 + Math.floor(y / 2) : y > 14 ? R - (y - 14) : R; for (let x = -r; x <= r; x++) for (let z = -r; z <= r; z++) { const e = Math.max(Math.abs(x), Math.abs(z)); if (e < r - (y > 14 ? 1 : 0) || (y > 15 && e < r - 2)) { if (y === 17) v.set(x, y, z, "#f7c878"); continue; } const post = Math.abs(x) === r && Math.abs(z) === r, u = Math.abs(x) === r ? z : x, cross = (u === 0 && y >= 5 && y <= 13) || (Math.abs(u) <= 2 && y === 10);
+      v.set(x, y, z, post || y === 3 || y === 14 ? "#a8682e" : y < 3 ? "#c8843c" : cross ? "#fffbe6" : y < 7 ? pick(["#ffe08a", "#ffd878"], x, y, z) : y < 11 ? pick(["#ffc45e", "#ffcb6a"], x, y, z) : pick(["#f8a548", "#f4b054"], x, y, z)); } } return v; };
+  PROPS["paper-lantern"] = Object.assign((THREE, { spec } = {}) => { const group = new THREE.Group(); group.add(lanternVox().mesh(THREE, spec?.size ?? 0.022)); return { group }; }, { vox: lanternVox });
+
   SETS["sisters-party"] = function (THREE, scene, opts = {}) {
     const base = SETS["sisters-garden"](THREE, scene, opts), still = !!root.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    const P = fineLayer(0.04), F = fineLayer(0.02), solids = [...base.solids], names = [...base.solidNames];
+    const P = fineLayer(0.04), F = fineLayer(0.02), solids = [...base.solids], names = [...base.solidNames], stars = opts.stars ?? 3;
     const D = root.LessonCore.party.dress(THREE, scene, opts, base, { marks: MARKS, still, solids, names }), { lib, glowAt, cloth, light } = D;
     // ── the evening sky of this course: gold low down, rose, then violet, with a warm low sun
     const sky = new THREE.SphereGeometry(24, 40, 30), N = sky.attributes?.position?.count || 0, col = new Float32Array(N * 3), k = new THREE.Color(), q = new THREE.Color();
@@ -89,16 +94,25 @@
     { const g = PROPS["hand-drum"](THREE).group, m = MARKS.drum; g.position.set(m.pos[0] + Math.sin(m.face) * 0.46, 0.012, m.pos[2] + Math.cos(m.face) * 0.46); scene.add(g); }
     // ── petals in the air: a soft burst on the first beat, then one now and then. One mesh, 56 of them
     // ── animals: a cat strolls by in front, then a rabbit hops the other way; birds cross the evening sky; a lamb by the musicians nods to the beat
-    const walkers = critters?.(THREE, scene, [{ is: "cat-a", from: [-5.85, 0, 6.15], to: [5.85, 0, 6.15], first: 14, every: 47, speed: 0.55, across: true }, { is: "rabbit-a", from: [5.85, 0, 6.3], to: [-5.85, 0, 6.3], first: 39, every: 47, across: true },
+    const walkers = stars > 1 && critters?.(THREE, scene, [{ is: "cat-a", from: [-5.85, 0, 6.15], to: [5.85, 0, 6.15], first: 14, every: 47, speed: 0.55, across: true }, { is: "rabbit-a", from: [5.85, 0, 6.3], to: [-5.85, 0, 6.3], first: 39, every: 47, across: true },
       { is: "bird-b", from: [-14, 4.1, -2.5], to: [14, 4.6, -3.2], first: 5, every: 31, across: true }, { is: "bird-c", from: [14, 3.9, -2.8], to: [-14, 4.5, -2.2], first: 9, every: 43, across: true }]);
-    const lamb = root.LessonCore.animal?.(THREE, "sheep-a", { size: 0.8 }); if (lamb) { lamb.group.position.set(-5.65, 0, 4.75); lamb.group.rotation.y = 1.0; scene.add(lamb.group); solids.push([-5.65, 4.75, 0.6, 0.6, 0.6]); names.push("the lamb"); }
-    if (scene.children?.length) for (const o of scene.children) if (o.isLight) { if (o.isHemisphereLight) { o.color.set("#ffe9dc"); o.groundColor.set("#a88f86"); o.intensity = 0.6; } else if (o.isDirectionalLight) { o.color.set("#ffdcae"); o.intensity = 0.56; } }
+    const lamb = stars > 1 ? root.LessonCore.animal?.(THREE, "sheep-a", { size: 0.8 }) : null; if (lamb) { lamb.group.position.set(-5.65, 0, 4.75); lamb.group.rotation.y = 1.0; scene.add(lamb.group); solids.push([-5.65, 4.75, 0.6, 0.6, 0.6]); names.push("the lamb"); }
+    // ── three stars: at the end of the round the evening comes, the stars come out, and lanterns rise from the garden "like prayers" (Psalm 141: as incense)
+    const NL = 74, RISE = 138, SPAN = 46, lanterns = stars > 2 && !still ? D.many((() => { const L = fineLayer(0.022); for (const [a, b, c, h] of lanternVox().m.values()) L.set(a, b, c, h); return L.mesh(THREE, { cast: false, recv: false, mat: { emissive: new THREE.Color("#b06a20"), fog: false } }); })(), NL) : null, night = lanterns ? D.many(new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.075, 0.075), new THREE.MeshBasicMaterial({ color: "#fff4d0", fog: false, transparent: true, depthWrite: false })), 90) : null;
+    if (night) for (let i = 0; i < 90; i++) { const a = -Math.PI / 2 + (hash(i, 61) - 0.5) * 2.3, e = 0.16 + hash(i, 62) * 0.9, r = 21; night.place(i, Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r, Math.sin(a) * Math.cos(e) * r, a, 0.6 + hash(i, 63) * 0.9); }
+    const sails = []; if (lanterns) { scene.updateMatrixWorld?.(true); scene.traverse?.((o) => { if (!o.isMesh || o.isInstancedMesh || o === dome || o === night || !o.material?.emissive) return; o.geometry.computeBoundingBox(); const y = o.geometry.boundingBox.min.y * o.matrixWorld.elements[5] + o.matrixWorld.elements[13]; if (y > 4.6) { o.material = o.material.clone(); sails.push([o.material, o.material.emissive.clone()]); } }); }   // the clouds turn violet with the sky
+    const lit0 = [], dusk = new THREE.Color("#7a6ab4"), white = new THREE.Color("#ffffff"), fogDay = new THREE.Color("#f4d2b0"), fogNight = new THREE.Color("#8d78a8"), warm = lanterns ? new THREE.PointLight("#ffb45e", 0, 14, 1.1) : null; if (warm) { warm.position.set(0, 2.6, 5); scene.add(warm); }
+    const evening = (idle) => { if (!lanterns) return; const x = D.since(RISE), dk = x < 0 ? 0 : smooth(x / 14) * (1 - smooth((x - 50) / 14)); lanterns.visible = x >= 0; night.visible = dk > 0.01; night.material.opacity = dk * (0.85 + 0.15 * Math.sin(idle * 1.7)); dome.material.color.copy(white).lerp(dusk, dk); scene.fog.color.copy(fogDay).lerp(fogNight, dk); for (const [o, n] of lit0) o.intensity = n * (1 - 0.3 * dk); warm.intensity = 0.55 * dk; for (const [m, e] of sails) { m.color.copy(white).lerp(dusk, dk); m.emissive.copy(e).multiplyScalar(1 - 0.62 * dk); } if (x < 0) return;
+      for (let i = 0; i < NL; i++) { const near = i < 20, u = x - 2 - hash(i, 51) * 18, px = near ? (hash(i, 52) - 0.5) * 10.4 : (hash(i, 52) - 0.5) * 30, pz = near ? -0.6 + hash(i, 53) * 1.0 : -5 - hash(i, 53) * 11, y0 = near ? 1.5 : 0.8, s = smooth(u / 2.5) * (1 - smooth((u - SPAN + 5) / 5)); lanterns.place(i, px + Math.sin(u * 0.13 + i) * 0.35, y0 + Math.max(0, u) * (0.15 + hash(i, 54) * 0.07), pz + Math.cos(u * 0.1 + i * 2) * 0.25, i + Math.sin(u * 0.07 + i) * 0.5, s * (near ? 0.9 : 1.35), Math.sin(u * 0.16 + i * 1.3) * 0.06); } lanterns.instanceMatrix.needsUpdate = true; };
+    if (scene.children?.length) for (const o of scene.children) if (o.isLight && o !== warm) lit0.push([o, 0]);
+    if (scene.children?.length) for (const o of scene.children) if (o.isLight && o !== warm) { if (o.isHemisphereLight) { o.color.set("#ffe9dc"); o.groundColor.set("#a88f86"); o.intensity = 0.6; } else if (o.isDirectionalLight) { o.color.set("#ffdcae"); o.intensity = 0.56; } }
+    for (const l of lit0) l[1] = l[0].intensity;
     return { ...base, still, solids, solidNames: names, marks: { ...base.marks, ...MARKS },
-      shots: ((S) => (still ? Object.fromEntries(Object.keys(S).map((n) => [n, S.wide])) : S))({ sister: { pos: [0.45, 2.45, 9.1], look: [0.05, 1.1, 2.4] }, wide: { pos: [0.1, 3.3, 12.7], look: [0, 1.55, 1.6] }, music: { pos: [-1.0, 2.9, 11.2], look: [-2.75, 1.0, 2.2] }, table: { pos: [2.3, 2.75, 10.7], look: [2.75, 0.95, 1.9] } }),
+      shots: ((S) => (still ? Object.fromEntries(Object.keys(S).map((n) => [n, S.wide])) : S))({ sister: { pos: [0.45, 2.45, 9.1], look: [0.05, 1.1, 2.4] }, wide: { pos: [0.1, 3.3, 12.7], look: [0, 1.55, 1.6] }, music: { pos: [-1.0, 2.9, 11.2], look: [-2.75, 1.0, 2.2] }, table: { pos: [2.3, 2.75, 10.7], look: [2.75, 0.95, 1.9] }, end: stars > 2 ? { pos: [0.1, 2.9, 12.9], look: [0, 2.35, 1.6] } : { pos: [0.45, 2.45, 9.1], look: [0.05, 1.1, 2.4] } }),
       direct: D.direct,
       tick(t, idle) {
         const beat = D.beat(), ringer = D.ringer(); D.frame(idle);
-        base.tick?.(t, idle); walkers?.(idle);
+        base.tick?.(t, idle); if (walkers) walkers(idle); evening(idle);
         bells.forEach((g, i) => { const w = Math.sin((beat / 2) * Math.PI + i * 0.5); g.rotation.x = w * (i === 2 ? 0.42 : 0.3); });
         if (ringer) { ringer.group.updateWorldMatrix(true, true); ringer.hand.getWorldPosition(ra); ra.y -= 0.18; rb.set(bx, 3.98, bz + 0.12); rope.position.copy(ra).add(rb).multiplyScalar(0.5); rope.scale.y = ra.distanceTo(rb); rope.quaternion.setFromUnitVectors(up, rb.sub(ra).normalize()); }
         if (lamb?.parts?.head) lamb.parts.head.rotation.x = 0.1 + Math.sin(beat * Math.PI / 2) * 0.12; if (lamb) { lamb.body.position.y = Math.abs(Math.sin(beat * Math.PI / 2)) * 0.012; if (lamb.parts?.tail) lamb.parts.tail.rotation.x = Math.sin(idle * 5) * 0.2; }

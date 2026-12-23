@@ -4,6 +4,8 @@
 //     cloth(x, z, w, d, h)   a table with an embroidered cloth (gives its height)      light(x, y, z, size)   a little flame      glowAt(x, y, z, size)   a soft glow
 //     direct(...)            hand it on as the set's `direct`: everybody dances by their `party:` list          frame(idle)   call it in the set's tick: petals, flames, glows
 //     petals: false   (an option) no petals: the set has its own weather
+//     since(b)   for a surprise at the end of the round: the beats since beat `b` (it may go on into the next round), or -1 when it isn't on (never in the welcome)
+//     many(mesh, n)   one model n times in one drawing (balloons, lanterns); place(i, x, y, z, turn, size, tip) puts number i
 //     beat()   where the song is, in beats      ringer()   who holds the bell rope (`plays: rope`), if anybody
 //   How people move: `party:` on a cast entry, see party-pray.js. The ring goes round the mark `host`.
 //   A song in three (a waltz): `meter: 3` on the mark `host`. Then hops land, hands clap and steps begin on the first beat of each bar. Also (party-believe.js):
@@ -11,6 +13,8 @@
 //     [b, line, way, back]     once round the closed way `marks[way].way` (a list of [x, z], evenly spaced), `back` meters behind its start: a line of children
 //     [b, waltz, mark, turns]  two friends, hand in hand, turn round that mark (each starts on his own side of it)
 //   On a cast entry: `taps: true` plays with both hands up and down (a piano, a glockenspiel); `hold: hold-close` is how the thing in `plays` is held.
+//   How many stars: a cast entry with `stars: 2` comes when the child has 2 stars on every lesson, `stars: 3` with 3 on every one (three/player.js, `?party=1|2|3`);
+//   the set gets `opts.stars`, and brings its animals from 2 and its big surprise at 3.
 (function (root) {
   const { SETS, PROPS, Vox, critters, walkWay, walkAlong } = root.LessonCore;
   const { fineLayer, aside, unpack, mix, pick, LEAF, BLOOM } = root.LessonCore.fineTools || {};   // (a test opens each kit by itself)
@@ -115,7 +119,7 @@
   }
 
   function dress(THREE, scene, opts, base, { marks, still = false, solids = [], names = [], held = {}, petals: falling = true }) {
-    let beat = 0, song = null, ringer = null; const k = new THREE.Color(); 
+    let beat = 0, song = null, ringer = null, before = true; const been = new Set(); const k = new THREE.Color(); 
     const made = new Map(), lib = (slug, size, x, y, z, ry = 0, mat = null) => {
       const vox = opts.models?.[slug]; if (!vox?.data) return null; const key = slug + (mat ? "*" : "");
       if (!made.has(key)) { const L = fineLayer(1), b = unpack(vox.data), [sx, sy] = vox.size; for (let i = 0; i + 3 < b.length; i += 4) L.set(b[i] - (sx >> 1), b[i + 2], sy - 1 - b[i + 1] - (sy >> 1), vox.pal[b[i + 3]]); made.set(key, L.mesh(THREE, mat ? { mat } : {})); }
@@ -140,7 +144,7 @@
     const fall = (b) => { for (let i = 0; i < NP; i++) { const start = i < 38 ? hash(i, 21) * 7 : 24 + ((i - 38) / (NP - 38)) * 140 + hash(i, 22) * 6, T = 13 + hash(i, 23) * 8, x = mod(b - start, song?.beats || 192), u = x / T, on = u < 1.35 ? 1 : 0, a = i * 2.4, q2 = Math.min(1, u);
       PO.set((hash(i, 24) - 0.5) * 10 + Math.sin(x * 0.5 + a) * 0.35 * (1 - q2 * 0.5), Math.max(0.014, 4.3 - q2 * 4.3), 0.7 + hash(i, 25) * 5 + Math.cos(x * 0.4 + a) * 0.25); const live = u < 1 ? 1 : 0; EU.set(Math.sin(x * 0.7 + a) * 1.1 * live, a + q2 * 3, Math.cos(x * 0.6 + a) * 0.9 * live); SC.setScalar(on * smooth(x / 1.5) * (1 - smooth((u - 1.15) / 0.2)) || 0.0001); petals.setMatrixAt(i, M4.compose(PO, QU.setFromEuler(EU), SC)); } petals.instanceMatrix.needsUpdate = true; };
     const direct = (name, s, tl, t, a) => {
-        const L = tl.loop, c = a.spec; song = L; beat = mod(((t - L.t0) * L.bpm) / 60, L.beats); a.plan ??= plan(c, a.marks, solids, L.beats);
+        const L = tl.loop, c = a.spec; song = L; before = t < L.t0; if (before) been.clear(); beat = mod(((t - L.t0) * L.bpm) / 60, L.beats); a.plan ??= plan(c, a.marks, solids, L.beats);
         dance(s, a.plan, beat, t, L.bpm, c, a, still);
         if (c.plays === "rope") ringer = a; else if (c.plays && (c.plays === "basket" || HELD[c.plays])) { a.inst ??= give(a, c); if (c.plays === "tambourine") a.inst.rotation.set(0, Math.sin(beat * Math.PI * 2) * 0.16, 0); }
     };
@@ -148,7 +152,10 @@
       if (petals) fall(beat);
       flames.forEach((m, i) => { m.scale.y = 1 + Math.sin(idle * 7 + i * 1.9) * 0.16; m.rotation.z = Math.sin(idle * 4.3 + i * 2.3) * 0.07; }); lamps.forEach((m, i) => m.scale.setScalar(1 + Math.sin(idle * 1.3 + i * 1.7) * 0.05));
     };
-    return { lib, glowAt, cloth, light, direct, frame, beat: () => beat, song: () => song, ringer: () => ringer };
+    const since = (b0) => { if (!song || before || still) return -1; if (beat >= b0) been.add(b0); return beat >= b0 ? beat - b0 : been.has(b0) ? beat + song.beats - b0 : -1; };
+    const many = (mesh, n) => { const m = new THREE.InstancedMesh(mesh.geometry, mesh.material, n); m.frustumCulled = false; m.userData.ignoreBounds = true; m.visible = false; scene.add(m);
+      m.place = (i, x, y, z, ry = 0, s = 1, tip = 0) => m.setMatrixAt(i, M4.compose(PO.set(x, y, z), QU.setFromEuler(EU.set(tip, ry, tip * 0.7)), SC.setScalar(Math.max(0.0001, s)))); return m; };
+    return { lib, glowAt, cloth, light, direct, frame, since, many, beat: () => beat, song: () => song, ringer: () => ringer };
   }
   root.LessonCore.party = { plan, dance, dress, along };
 })(typeof window !== "undefined" ? window : globalThis);

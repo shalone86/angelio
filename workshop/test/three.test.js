@@ -248,6 +248,9 @@ test("every course party: its loop is a whole number of the song's rounds, every
   assert.ok(!party.watch_id && !party.number && party.status !== "reviewed");
   assert.match(fs.readFileSync(path.join(ROOT, "scripts/send-to-angelio.mjs"), "utf8"), /kind === 'party'\) throw/);
   const L = loadCore(kitNames(party)), set = L.SETS[party.stage.set](fakeThree(), fakeThree(), party.stage), lp = party.sections.at(-1).loop, tl = L.compile(party);
+  const casts = [1, 2, 3].map((n) => Object.fromEntries(Object.entries(party.stage.cast).filter(([, c]) => (c.stars || 1) <= n)));   // it grows with the child's stars
+  assert.ok(Object.keys(casts[0]).length < Object.keys(casts[1]).length && Object.keys(casts[1]).length < Object.keys(casts[2]).length, "more people with more stars");
+  for (const n of [1, 2]) { const st = { ...party.stage, stars: n, cast: casts[n - 1] }; assert.doesNotThrow(() => L.SETS[st.set](fakeThree(), fakeThree(), st), `${file} with ${n} stars`); }
   assert.ok(Math.abs(tl.loop.t1 - tl.loop.t0 - (lp.beats * 60) / lp.bpm) < 1e-6);
   const song = fs.readFileSync(path.join(THREE, "music.js"), "utf8").match(new RegExp(`"${lp.song}"[\\s\\S]{0,400}?bpm: (\\d+)`));
   assert.equal(lp.bpm, Number(song[1]));

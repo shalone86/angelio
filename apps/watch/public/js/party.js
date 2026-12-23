@@ -18,10 +18,20 @@ export const partyLevel = (id) => `party-${id}`;
 export const ENOUGH = 0.8;
 export const sawIt = (seen) => !Number.isFinite(seen) || seen >= ENOUGH;
 
-/** null for a course with no party, else { open, left: the lessons still to watch, total }. */
-export function partyFor(course, { watched, been = false }) {
+/** How big the party is (his choice, Dec 23, 2026: "Grow with stars"): the stars the child has on every lesson of the course, 1 to 3. 1: the host, the class, music
+ *  and cake; 2: more musicians, families and animals; 3: everybody, and a big surprise at the end. `best`: how big it has been, for it never gets smaller. */
+export function partyStars(course, { watched, stars = () => 0, best = 0 }) {
+  const seen = course.items.filter(watched), now = seen.length ? Math.min(...seen.map((id) => stars(id) || 1)) : 1;
+  return Math.max(1, Math.min(3, Math.max(now, Number(best) || 0)));
+}
+/** The setting that remembers it (`best-…` settings keep the higher number when two devices are synced). */
+export const partyBest = (id) => `best-party-${id}`;
+export const GROW = { 1: "Get 2 stars on every lesson, and more friends and animals will come!", 2: "Get 3 stars on every lesson for a big surprise at the end!", 3: "Everybody is here! Watch for the big surprise at the end." };
+
+/** null for a course with no party, else { open, left: the lessons still to watch, total, stars: how big the party is }. */
+export function partyFor(course, { watched, been = false, stars, best }) {
   if (!course || !Object.prototype.hasOwnProperty.call(PARTIES, course.id) || !course.items?.length) return null;
   const left = course.items.filter((id) => !watched(id));
-  return { ...PARTIES[course.id], id: course.id, open: been || !left.length, left, total: course.items.length };
+  return { ...PARTIES[course.id], id: course.id, open: been || !left.length, left, total: course.items.length, stars: partyStars(course, { watched, stars, best }) };
 }
 export const leftLine = (n) => n === 1 ? "Just 1 more lesson to watch!" : `${n} more lessons to watch.`;

@@ -26,7 +26,7 @@ import { backTarget, lengthLabel } from "./nav.js";
 import { search, resultLine } from "./search.js";
 import { HYMN_CARDS } from "./hymn-cards.js";
 import { SAINTS, groupTitle, isSaintsCourse, saintGroups, saintIds } from "./saints.js";
-import { partyFile, partyFor, partyLevel, partyPicture, leftLine, sawIt } from "./party.js";
+import { GROW, partyBest, partyFile, partyFor, partyLevel, partyPicture, leftLine, sawIt } from "./party.js";
 import { CLASSIC, isClassic, isClassicCourse, seasonMix, split } from "./classic.js";
 
 const app = document.getElementById("app");
@@ -50,7 +50,7 @@ const personId = (name) => name.toLowerCase().normalize("NFD").replace(/[\u0300-
 const watched = (id) => !!S.settings().watched?.[id];
 const markWatched = (id) => S.setSetting("watched", { ...S.settings().watched, [id]: Date.now() });
 
-const partyOf = (course) => partyFor(course, { watched, been: !!course && S.progress(partyLevel(course.id)).done > 0 });
+const partyOf = (course) => partyFor(course, { watched, been: !!course && S.progress(partyLevel(course.id)).done > 0, stars: (id) => S.progress(id).stars, best: course && S.settings()[partyBest(course.id)] });
 /** The last button of a course: its party when every lesson has been watched, else back to the course. */
 const courseEnd = (course) => partyOf(course)?.open ? { href: `#/course/${course.id}/party`, label: "🎉 You finished! Go to the party ▶" }
   : partyOf(course) ? { href: `#/course/${course.id}`, label: `${course.emoji} Back to ${course.title} ▶` }
@@ -480,17 +480,19 @@ function viewCourse(id) {
 // ───────── the party at the end of a course (party.js) ─────────
 
 const partyCard = (p) => p.open
-  ? `<a class="party-card open" href="#/course/${p.id}/party"><img src="${partyPicture(p.id)}" alt="" loading="lazy"><span><b>🎉 ${esc(p.title)}</b><small>You watched every lesson. Come and celebrate!</small></span></a>`
+  ? `<a class="party-card open" href="#/course/${p.id}/party"><img src="${partyPicture(p.id)}" alt="" loading="lazy"><span><b>🎉 ${esc(p.title)}</b><em>${starsHtml(p.stars)}</em><small>${GROW[p.stars]}</small></span></a>`
   : `<button class="party-card" data-party-shut><img src="${partyPicture(p.id)}" alt="" loading="lazy"><i aria-hidden="true">🔒</i><span><b>${esc(p.title)}</b><small>Watch every lesson to open the party. ${leftLine(p.left.length)}</small></span></button>`;
 
 function viewParty(id) {
   const c = courseById(id), p = partyOf(c);
   if (!p?.open) { location.hash = c ? `#/course/${c.id}` : "#/"; return; }
   const first = !S.progress(partyLevel(id)).done;
+  if (p.stars > (S.settings()[partyBest(id)] || 0)) S.setSetting(partyBest(id), p.stars);   // a party that has grown stays that big
   app.innerHTML = `
     <section class="watch">
       ${pageHead({ href: `#/course/${id}`, label: `← ${c.title}` }, esc(p.title), "Stay as long as you like!")}
-      <div class="click-along"><iframe src="lesson3d.html?src=${partyFile(id)}" title="${esc(p.title)}" allow="autoplay; fullscreen"></iframe></div>
+      <div class="click-along"><iframe src="lesson3d.html?src=${partyFile(id)}&amp;party=${p.stars}" title="${esc(p.title)}" allow="autoplay; fullscreen"></iframe></div>
+      <p class="party-grow">${starsHtml(p.stars)} ${GROW[p.stars]}</p>
       <div class="party-gift"${first ? "" : " hidden"}><button class="btn big primary pulse" data-gift>🎁 Open your party gift</button></div>
     </section>`;
   const gift = app.querySelector(".party-gift"), open = app.querySelector("[data-gift]");

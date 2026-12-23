@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PARTIES, partyFile, partyFor, partyPicture, leftLine, sawIt } from "../public/js/party.js";
+import { GROW, PARTIES, partyStars, partyFile, partyFor, partyPicture, leftLine, sawIt } from "../public/js/party.js";
 
 const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), "../public");
 const course = { id: "pray", items: ["a", "b", "c"] };
@@ -21,6 +21,14 @@ test("a party once opened stays open when the course gets a new lesson", () => {
   const more = { ...course, items: [...course.items, "d"] };
   assert.equal(partyFor(more, by("a", "b", "c")).open, false);
   assert.equal(partyFor(more, { ...by("a", "b", "c"), been: true }).open, true);
+});
+
+test("the party grows with the stars on every lesson, and never gets smaller", () => {
+  const all = by("a", "b", "c"), with_ = (s, best) => partyFor(course, { ...all, stars: (id) => s[id] ?? 0, best }).stars;
+  assert.equal(with_({}), 1); assert.equal(with_({ a: 3, b: 3 }), 1); assert.equal(with_({ a: 3, b: 2, c: 2 }), 2); assert.equal(with_({ a: 3, b: 3, c: 3 }), 3);
+  assert.equal(with_({ a: 1 }, 3), 3); assert.equal(with_({}, "junk"), 1);
+  const more = { ...course, items: [...course.items, "d"] }; assert.equal(partyStars(more, { ...all, stars: () => 3 }), 3, "a new lesson, not watched yet, takes nothing away");
+  for (const n of [1, 2, 3]) assert.ok(GROW[n]);
 });
 
 test("no party for a course that has none, or has no lessons", () => {

@@ -90,10 +90,10 @@
   const MARKS = {
     host: at(0, 3.15, 0.02),
     // Christmas side: the band before the tree, the star singer, grandpa; the bride and the groom between the crib and the door
-    accordion: at(-3.75, 2.15, 0.3), drum: at(-4.5, 1.9, 0.35), bells: at(-4.95, 2.75, 0.45), star: at(-4.85, 4.3, 0.5),
-    bride: at(-2.02, 0.82, 0.3), groom: at(-1.02, 0.74, -0.1),
+    accordion: at(-3.58, 2.2, 0.3), drum: at(-4.62, 1.82, 0.35), bells: at(-4.95, 2.75, 0.45), star: at(-4.85, 4.3, 0.5),
+    bride: at(-2.12, 0.74, 0.3), groom: at(-1.06, 0.62, -0.1),
     // Easter side
-    dad: at(0.98, 0.9, -0.05), grandma: at(2.15, 1.05, -0.15), priest: at(3.72, 0.95, -0.25), "table-1": at(4.4, 1.42, -0.2), "table-2": at(5.8, 2.05, -0.45), white: at(2.85, 3.75, -0.2),
+    dad: at(1.04, 0.76, -0.05), grandma: at(2.15, 1.05, -0.15), priest: at(3.7, 0.74, -0.25), "table-1": at(4.58, 1.45, -0.2), "table-2": at(6.14, 2.06, -0.5), white: at(2.85, 3.75, -0.2),
     // where the star goes, and where the children go to look
     "lane-l": at(-2.5, 5.05), "lane-m": at(0, 5.42), "lane-r": at(2.5, 5.05), "star-far": at(5.6, 3.95, -0.45), 
     crib: at(-3.3, 0.05), "crib-view": at(-3.3, 0.05), tree: at(-5.15, -0.25), cross: at(1.42, -0.62), paschal: at(2.95, 0.95), feast: at(4.4, 2.45), ribbons: at(6.35, 0.1), blossom: at(4.55, -0.6), pumpkin: at(6.75, 3.3),
@@ -251,8 +251,20 @@
     const hemi = new THREE.HemisphereLight("#cdd0ff", "#8a7a86", 0.62); scene.add(hemi); const key = sun(THREE, scene, "#ffdcae", 0.62, [-2.6, 9.5, 9.5], [0, 0, 1.6], 8.5), near = new THREE.PointLight("#ffbe78", 0, 9, 1.1); near.position.set(0, 2.3, 7.4); scene.add(near); const pl = new THREE.PointLight("#ffc87a", 0.4, 4.2, 1.4); pl.position.set(cx, top + 0.1, cz + 0.5); scene.add(pl);
     { const m = PROPS["hand-drum"](THREE).group, a = MARKS.drum; put(m, a.pos[0] + Math.sin(a.face) * 0.54, 0.008, a.pos[2] + Math.cos(a.face) * 0.54); }
     // a cat strolls by in the front, a rabbit hops the other way; two rabbits sit by the baskets; the lamb of the first party has the evening off
-    const walkers = critters?.(THREE, scene, [{ is: "cat-b", from: [-6.4, 0, 5.8], to: [6.4, 0, 5.8], first: 3, every: 400, speed: 0.55, across: true }, { is: "rabbit-a", speed: 0.6, from: [6.4, 0, 5.8], to: [-6.4, 0, 5.8], first: 56, every: 400, across: true }]);
-    const bunny = root.LessonCore.animal?.(THREE, "rabbit-c", { size: 0.9 }); if (bunny) { put(bunny.group, 5.75, 0, 1.15, -0.5); solid("the rabbit", 5.75, 1.15, 0.3, 0.4, 0.4); }
+    const stars3 = opts.stars ?? 3, walkers = stars3 > 1 && critters?.(THREE, scene, [{ is: "cat-b", from: [-6.4, 0, 5.8], to: [6.4, 0, 5.8], first: 3, every: 400, speed: 0.55, across: true }, { is: "rabbit-a", speed: 0.6, from: [6.4, 0, 5.8], to: [-6.4, 0, 5.8], first: 56, every: 400, across: true }]);
+    const bunny = stars3 > 1 ? root.LessonCore.animal?.(THREE, "rabbit-c", { size: 0.9 }) : null; if (bunny) { put(bunny.group, 5.75, 0, 1.15, -0.5); solid("the rabbit", 5.75, 1.15, 0.3, 0.4, 0.4); }
+
+    // ───────── three stars: at the end of the round, fireworks behind the house in the colors of the feasts. Soft: they grow and fall, they never flash
+    const FIRE = 150, NF = 24, PER = 84, sparks = stars3 > 2 && !still ? D.many(new THREE.Mesh(new THREE.BoxGeometry(0.155, 0.155, 0.155), new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false })), NF * PER) : null, bloom = sparks ? new THREE.PointLight("#ffd9a0", 0, 30, 1) : null, COLS = [["#b58af0", "#e0c8ff"], ["#ffd35a", "#fff6d8"], ["#ff6a5e", "#ffc2a0"], ["#7ae08a", "#e2ffd8"], ["#ff9ac8", "#ffe4f0"], ["#7ab8ff", "#e4f2ff"]], shots3 = [];
+    if (sparks) { bloom.position.set(0, 7, -5); scene.add(bloom); const k3 = new THREE.Color(); for (let f = 0; f < NF; f++) { const last = f >= NF - 3, kind = last ? ["star", "cross", "star"][f - NF + 3] : f % 4 === 2 ? "ring" : "ball", c = last ? COLS[1] : COLS[f % 6]; shots3.push({ kind, at: last ? 29 + (f - NF + 3) * 0.7 : 1 + f * 1.3 + hash(f, 81) * 0.6, x: last ? (f - NF + 2) * 6.4 : (f % 2 ? 1 : -1) * (1.4 + hash(f, 82) * 6.4), y: last ? 9.5 + (f - NF + 3 === 1 ? 0.45 : 0) : 7.3 + hash(f, 83) * 2.1, r: last ? 1.95 : 1.5 + hash(f, 84) * 0.7 });
+      for (let i = 0; i < PER; i++) sparks.setColorAt(f * PER + i, k3.set(c[i % 3 ? 0 : 1])); } }
+    const dirOf = (kind, i) => { const u = (i + 0.5) / PER; if (kind === "ring") { const a = u * Math.PI * 4, r = i % 2 ? 1 : 0.62; return [Math.cos(a) * r, Math.sin(a) * r, 0]; } if (kind === "star") { const a = u * Math.PI * 2, q = mod(a * 5 / (Math.PI * 2), 1), r = lerp(1, 0.42, 1 - Math.abs(q * 2 - 1)); return [Math.sin(a) * r, Math.cos(a) * r, 0]; }
+      if (kind === "cross") { const n = Math.floor(PER * 0.6); if (i < n) return [i % 2 ? 0.07 : -0.07, lerp(-1.05, 1.05, i / n), 0]; return [lerp(-0.66, 0.66, (i - n) / (PER - n)), 0.36 + (i % 2 ? 0.07 : -0.07), 0]; } const y = 1 - 2 * u, a = i * 2.39996, r = Math.sqrt(1 - y * y); return [Math.cos(a) * r, y, Math.sin(a) * r]; };
+    const fireworks = () => { if (!sparks) return; const x = D.since(FIRE); sparks.visible = x >= 0 && x < 46; let glow = 0; if (!sparks.visible) { bloom.intensity = 0; return; }
+      shots3.forEach((F, f) => { const u = x - F.at, up = 1.8, w = u - up, life = F.kind === "ball" || F.kind === "ring" ? 6 : 8.5; if (w > 0) glow += Math.max(0, smooth(w / 0.8) * (1 - w / life)); for (let i = 0; i < PER; i++) { const n = f * PER + i; if (u <= 0 || w >= life) { sparks.place(n, 0, -50, 0, 0, 0); continue; }
+        if (w < 0) { const e = i / 14, q = clamp(u / up - e * 0.16); sparks.place(n, F.x + Math.sin(i) * 0.03, lerp(1.5, F.y, 1 - (1 - q) ** 2), -13, 0, i < 14 ? 0.75 * (1 - e) : 0); continue; }
+        const d = dirOf(F.kind, i), g = 1 - Math.exp(-w * 1.5), k = w / life, fall = F.kind === "ball" || F.kind === "ring" ? 0.055 * w * w : 0.012 * w * w; sparks.place(n, F.x + d[0] * F.r * g, F.y + d[1] * F.r * g - fall, -13 + d[2] * F.r * g, i, (1 - smooth((k - 0.35) / 0.65)) * (0.9 + 0.25 * Math.sin(i * 7 + w * 3))); } });
+      sparks.instanceMatrix.needsUpdate = true; bloom.intensity = Math.min(0.5, glow * 0.12); };
 
     // ───────── who holds what: the candles of the quiet round
     const calmAt = (b) => smooth((b - CALM[0]) / 7) * (1 - smooth((b - CALM[1]) / 11)); let lastT = 0;
@@ -268,10 +280,10 @@
     };
     return {
       still, solids, solidNames: names, marks: MARKS, parts: {},
-      shots: ((S) => (still ? Object.fromEntries(Object.keys(S).map((n) => [n, S.wide])) : S))({ host: { pos: [0.1, 2.7, 11.0], look: [0.0, 1.35, 2.0] }, wide: { pos: [0.1, 3.2, 12.9], look: [0, 1.75, 1.5] }, winter: { pos: [-1.3, 2.95, 11.7], look: [-2.45, 1.35, 1.2] }, spring: { pos: [1.5, 2.95, 11.7], look: [2.8, 1.35, 1.2] }, night: { pos: [0, 2.9, 13.0], look: [0, 2.3, 1.5] } }),
+      shots: ((S) => (still ? Object.fromEntries(Object.keys(S).map((n) => [n, S.wide])) : S))({ host: { pos: [0.1, 2.7, 11.0], look: [0.0, 1.35, 2.0] }, wide: { pos: [0.1, 3.2, 12.9], look: [0, 1.75, 1.5] }, winter: { pos: [-1.3, 2.95, 11.7], look: [-2.45, 1.35, 1.2] }, spring: { pos: [1.5, 2.95, 11.7], look: [2.8, 1.35, 1.2] }, night: { pos: [0, 2.9, 13.0], look: [0, 2.3, 1.5] }, end: stars3 > 2 ? { pos: [0, 2.9, 13.2], look: [0, 2.95, 1.5] } : { pos: [0.1, 2.7, 11.0], look: [0.0, 1.35, 2.0] } }),
       direct,
       tick(t, idle) {
-        const b = D.beat(), q3 = calmAt(b), back = b > CALM[1] - 2; D.frame(idle); walkers?.(b * 60 / 92); wave(idle); if (flakes) weather(idle); dove.tick?.(t, still ? 0.5 : idle * 0.55); if (!still) dove.group.position.y = 3.72 + Math.sin(idle * 0.9) * 0.05;
+        const b = D.beat(), q3 = calmAt(b), back = b > CALM[1] - 2; D.frame(idle); if (walkers) walkers(b * 60 / 92); fireworks(); wave(idle); if (flakes) weather(idle); dove.tick?.(t, still ? 0.5 : idle * 0.55); if (!still) dove.group.position.y = 3.72 + Math.sin(idle * 0.9) * 0.05;
         const lv = back ? smooth((b - CALM[1]) / 12) : 1 - smooth((b - CALM[0]) / 7); PM.uniforms.lv.value = lv; PM.uniforms.t.value = idle; bulbM.color.set("#8a5a30").lerp(tint.set("#ffe6a8"), lv);
         stars.forEach((m, i) => { m.material.opacity = (0.62 + 0.38 * q3) * (0.82 + 0.18 * Math.sin(idle * (0.5 + i * 0.23) + i * 2)); }); bright.rotation.z = Math.sin(idle * 0.4) * 0.04; bright.scale.setScalar(1 + Math.sin(idle * 1.1) * 0.05 + q3 * 0.12);
         hemi.intensity = 0.62 - q3 * 0.2; key.intensity = 0.62 - q3 * 0.3; const lit = clamp((b - LIT) / 20) * q3; near.intensity = lit * 0.7; pl.intensity = 0.4 + q3 * 0.35 + Math.sin(idle * 6) * 0.03; flame.scale.set(1 + q3 * 0.2, 1 + q3 * 0.3 + Math.sin(idle * 8) * 0.09, 1 + q3 * 0.2);

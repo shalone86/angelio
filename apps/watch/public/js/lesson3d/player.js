@@ -8,6 +8,8 @@
 {
   "use strict";
   const LESSON = JSON.parse(document.getElementById("lesson-data").textContent);
+  // a party grows with the stars of its course (his choice, Dec 23, 2026): ?party=1 all lessons watched, 2 or 3: that many stars on every one
+  if (LESSON.sections?.some((s) => s.loop)) { const n = Number(new URLSearchParams(location.search).get("party") || window.PARTY_STARS), S = LESSON.stage; S.stars = n >= 1 && n <= 3 ? Math.floor(n) : 3; S.cast = Object.fromEntries(Object.entries(S.cast).filter(([, c]) => (c.stars || 1) <= S.stars)); }
   const $ = (id) => document.getElementById(id);
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };

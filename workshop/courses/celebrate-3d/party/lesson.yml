@@ -23,6 +23,7 @@ music:
 stage:
   set: celebrate-party
   # `party:` is [beat, what, …] in beats of the song, 64 to the round, 192 in all (kits/party.js has the words; `candle` and `pair` are in kits/party-celebrate.js)
+  # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson
   cast:
     host: { body: woman, figure: woman-idle, mark: host, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" },
       party: [[0, sway], [16, clap], [32, sway], [64, clap], [84, wave], [92, sway], [108, clap], [124, sway], [130, candle], [184, sway]] }
@@ -42,18 +43,18 @@ stage:
     # the band, before the Christmas tree
     grandpa: { body: old-man, figure: old-man-idle, mark: accordion, plays: accordion, poses: { sheet: old-man-poses }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a7a4a", belt: "#4a2c1a", shoes: "#3a2a20" }, party: [[0, play]] }
     drummer: { body: man, figure: man-idle, mark: drum, plays: drum, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8b83a", belt: "#2f6a4a", shoes: "#2a2020" }, party: [[0, play], [128, candle], [184, play]] }
-    bells: { body: child-girl, figure: child-girl-idle, mark: bells, plays: hand-bell, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c99468", dress: "#7a4ab0", shoes: "#3a2a20" }, party: [[0, play]] }
+    bells: { stars: 2, body: child-girl, figure: child-girl-idle, mark: bells, plays: hand-bell, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c99468", dress: "#7a4ab0", shoes: "#3a2a20" }, party: [[0, play]] }
     # a star singer goes round with the star, as on Three Kings' Day
-    star: { body: child, figure: magi-young-idle, size: 0.66, mark: star, walks: true, plays: star, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8f1d2c" }, party: [[0, sway], [18, go, star-far, 0.75, [lane-l, lane-m, lane-r]], [52, sway], [122, go, star, 0.75, [lane-r, lane-m, lane-l]], [156, sway]] }
-    bride: { body: woman, figure: woman-veil-idle, mark: bride, walks: true, recolor: { "#f4efe6": "#ffffff" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#ffffff", belt: "#e8d8a8", shoes: "#f0e8d8" }, party: [[0, sway], [16, pair, groom], [32, sway], [48, pair, groom], [64, sway], [96, pair, groom], [112, sway], [131, candle], [184, sway]] }
-    groom: { body: man-beard, figure: man-beard-idle, mark: groom, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#2a2f4a", belt: "#e8d8a8", shoes: "#1c1a20" }, party: [[0, sway], [16, pair, bride], [32, clap], [48, pair, bride], [64, sway], [96, pair, bride], [112, clap], [128, candle], [184, sway]] }
+    star: { stars: 3, body: child, figure: magi-young-idle, size: 0.66, mark: star, walks: true, plays: star, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8f1d2c" }, party: [[0, sway], [18, go, star-far, 0.75, [lane-l, lane-m, lane-r]], [52, sway], [122, go, star, 0.75, [lane-r, lane-m, lane-l]], [156, sway]] }
+    bride: { stars: 3, body: woman, figure: woman-veil-idle, mark: bride, walks: true, recolor: { "#f4efe6": "#ffffff" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#ffffff", belt: "#e8d8a8", shoes: "#f0e8d8" }, party: [[0, sway], [16, pair, groom], [32, sway], [48, pair, groom], [64, sway], [96, pair, groom], [112, sway], [131, candle], [184, sway]] }
+    groom: { stars: 3, body: man-beard, figure: man-beard-idle, mark: groom, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#2a2f4a", belt: "#e8d8a8", shoes: "#1c1a20" }, party: [[0, sway], [16, pair, bride], [32, clap], [48, pair, bride], [64, sway], [96, pair, bride], [112, clap], [128, candle], [184, sway]] }
     # the Easter side
-    dad: { body: man, figure: man-idle, mark: dad, plays: baby, poses: { sheet: man-poses }, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c98f60", shirt: "#2f8a8a", belt: "#3a2820", shoes: "#2e2420" }, party: [[0, sway], [128, look], [184, sway]] }
-    grandma: { body: grandmother, figure: grandmother-veil-idle, mark: grandma, poses: { sheet: grandmother-veil-poses }, look: { eyes: "#2a1a10", skin: "#e8c090", dress: "#4a5a8a", belt: "#3a2a4a", shoes: "#3a2a20" }, party: [[0, sway], [16, clap], [32, sway], [64, clap], [88, sway], [128, cross], [138, pray], [180, sway]] }
-    priest: { body: man-beard, figure: east-priest-cassock-idle, mark: priest, look: { hair: "#5a4a40", eyes: "#2a1a10", skin: "#e8c0a0" }, party: [[0, sway], [32, clap], [60, sway], [128, candle], [184, sway]] }
-    aunt: { body: woman, figure: woman-idle, mark: table-1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#d8609a", belt: "#4a2c1a", shoes: "#3a2a20" }, party: [[0, clap], [24, sway], [64, clap], [96, wave], [106, sway], [132, candle], [184, clap]] }
-    friend: { body: woman, figure: woman-idle, mark: table-2, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8b83a", belt: "#8a2a2a", shoes: "#3a2a20" }, party: [[0, sway], [16, clap], [40, sway], [64, clap], [96, sway], [133, candle], [184, sway]] }
-    white: { body: child-girl, figure: child-girl-idle, mark: white, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#ffffff", shoes: "#f4f0e8" }, party: [[0, hop], [24, clap], [56, hop, b], [80, twirl], [96, clap], [120, sway], [132, candle], [184, hop]] }
+    dad: { stars: 2, body: man, figure: man-idle, mark: dad, plays: baby, poses: { sheet: man-poses }, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c98f60", shirt: "#2f8a8a", belt: "#3a2820", shoes: "#2e2420" }, party: [[0, sway], [128, look], [184, sway]] }
+    grandma: { stars: 2, body: grandmother, figure: grandmother-veil-idle, mark: grandma, poses: { sheet: grandmother-veil-poses }, look: { eyes: "#2a1a10", skin: "#e8c090", dress: "#4a5a8a", belt: "#3a2a4a", shoes: "#3a2a20" }, party: [[0, sway], [16, clap], [32, sway], [64, clap], [88, sway], [128, cross], [138, pray], [180, sway]] }
+    priest: { stars: 3, body: man-beard, figure: east-priest-cassock-idle, mark: priest, look: { hair: "#5a4a40", eyes: "#2a1a10", skin: "#e8c0a0" }, party: [[0, sway], [32, clap], [60, sway], [128, candle], [184, sway]] }
+    aunt: { stars: 2, body: woman, figure: woman-idle, mark: table-1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#d8609a", belt: "#4a2c1a", shoes: "#3a2a20" }, party: [[0, clap], [24, sway], [64, clap], [96, wave], [106, sway], [132, candle], [184, clap]] }
+    friend: { stars: 2, body: woman, figure: woman-idle, mark: table-2, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8b83a", belt: "#8a2a2a", shoes: "#3a2a20" }, party: [[0, sway], [16, clap], [40, sway], [64, clap], [96, sway], [133, candle], [184, sway]] }
+    white: { stars: 2, body: child-girl, figure: child-girl-idle, mark: white, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#ffffff", shoes: "#f4f0e8" }, party: [[0, hop], [24, clap], [56, hop, b], [80, twirl], [96, clap], [120, sway], [132, candle], [184, hop]] }
   props: {}
 
 sections:
@@ -69,4 +70,4 @@ sections:
       - { at: 25, camera: winter, ease: 9 }
       - { at: 52, camera: spring, ease: 9 }
       - { at: 80, camera: night, ease: 9 }
-      - { at: 108, camera: host, ease: 9 }
+      - { at: 108, camera: end, ease: 9 }   # with 3 stars the big surprise, else the host

@@ -414,9 +414,11 @@ html.s3d-lock, html.s3d-lock body { overflow: hidden; }
 .party-card:not(.open) img { filter: grayscale(.85) brightness(.8); }
 .party-card i { position: absolute; left: calc(10px + min(17%, 50%)); top: 50%; transform: translate(-50%, -50%); font-style: normal; font-size: 2rem; }
 .party-card span { display: flex; flex-direction: column; gap: 4px; }
+.party-card em, .party-card em span { display: inline; font-style: normal; }
 .party-card b { font-size: 1.15rem; }
 .party-card small { font-weight: 700; font-size: .95rem; }
 .party-card.open { border: 3px solid var(--yellow-dark); background: linear-gradient(160deg, var(--yellow-soft), var(--surface)); box-shadow: var(--shadow); }
+.party-grow { margin: 12px 0 0; text-align: center; font-weight: 700; }
 .party-gift { display: grid; justify-items: center; margin-top: 14px; text-align: center; }
 .party-gift[hidden] { display: none; }
 @media (max-width: 430px) { .party-card { grid-template-columns: 1fr; } .party-card i { left: 50%; top: 27%; } }
