@@ -144,5 +144,5 @@ test("home: three cards (usher, church, outfit), no rows of pills; the usher's r
   assert.ok(/wireUnlockDock\(app, \{ \.\.\.USHER_DOCK, S, starsById, preview: previewUsher/.test(app));
   assert.doesNotMatch(app + css + read("../public/index.html"), /char-pill|char-dock|char-perk|data-usher=/, "the pill list is gone");
   assert.ok(/renderUnlockDock\(\{ \.\.\.USHER_DOCK, S, starsById, compact: true, solo: true \}\)/.test(app), "the finish screen has the usher card too");
-  assert.ok(/addUsherRows\(pair0, pick0\)/.test(app) && /Blue's usher/.test(app) && /Red's usher/.test(app), "Play together: an usher each");
+  assert.ok(/playerRows\(\{ \.\.\.USHER_DOCK[^)]*pick: pair0, thing: "usher"/.test(app) && /\{ \.\.\.OUTFIT_DOCK[^}]*pick: pick0, key: "outfit"/.test(app), "Play together: an usher each, one outfit");
 });

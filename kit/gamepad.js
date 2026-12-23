@@ -398,9 +398,10 @@ const gone = (m) => !m.isConnected || Boolean(m.closest?.("[hidden]"));
 function trackModal() {
   const m = activeModal();
   if (m === modalSeen) return;
-  if (m && focusedEl && !m.contains(focusedEl) && !returnTo.some((r) => r.modal === m)) returnTo.push({ modal: m, el: focusedEl, loc: locatorOf(focusedEl) });
   let back = null;
   while (returnTo.length && gone(returnTo[returnTo.length - 1].modal)) back = returnTo.pop();
+  // (only when a pop-up opened: closing the picker grid over the Play together sheet shows that sheet again, and what was highlighted is gone)
+  if (!back && m && focusedEl && !m.contains(focusedEl) && !returnTo.some((r) => r.modal === m)) returnTo.push({ modal: m, el: focusedEl, loc: locatorOf(focusedEl) });
   modalSeen = m;
   if (!back || !gpActive) return;
   const scope = m ?? document;

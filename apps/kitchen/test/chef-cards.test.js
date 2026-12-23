@@ -11,12 +11,10 @@ test("the finish screen shows ONE chef card that opens the picture grid (no row 
   assert.ok(!app.includes("data-pick="));
 });
 
-test("Play together: one row per player, each in its own unlock copy (neither changes the other or the saved chef)", () => {
+test("Play together: a chef row per player and the kitchen as a picture row too (the kit's pickers: no saved pick changes)", () => {
   assert.ok(!app.includes('label: "Chef", perPlayer'));
-  assert.ok(app.includes('label: "Your kitchen", chosen: pendingStyle'));
+  assert.ok(/category: "kitchenStyle", label: "Your kitchen"[^}]*preview: previewKitchen, pick: shared, key: "style"/.test(app));
   assert.ok(!app.includes("Kitchen Style"));
-  const fn = app.slice(app.indexOf("function addChefRows"), app.indexOf("function viewPlay"));
-  assert.ok(/\["blue", "red"\]/.test(fn) && /openUnlockSheet/.test(fn));
-  assert.ok(/mem = getUnlockState\(S\)/.test(fn) && !/equipItem\(S|S\.setSetting/.test(fn), "per-player pick must not touch the saved state");
+  assert.ok(/playerRows\(\{ items: chefItems\(\)[^)]*pick: pair, thing: "chef"/.test(app));
   assert.ok(/lastPair = \{ blue: chefById\(pair\.blue\), red: chefById\(pair\.red\) \}/.test(app));
 });
