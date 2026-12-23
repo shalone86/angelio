@@ -671,6 +671,7 @@ function viewPlay(stageId) {
     if (ended || !alive) return;
     ended = true;
     cancelAnimationFrame(raf);
+    stopGp(); stopGp = () => {}; // the finish screen is a menu: the controller moves its highlight again
     coach.stop();
     idleHand?.stop();
     idleHand = null;
