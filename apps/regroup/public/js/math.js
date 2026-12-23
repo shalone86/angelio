@@ -431,13 +431,15 @@ export function missingSolutions(item) {
 }
 
 function makeMissing(stage, index, rand, mixStart) {
-  const base = { ...stage, kind: "mix", op: "mix" };
+  // Grade 1 keeps it to 1st grade size: adding only, a one-digit number (37 + ? = 41), one box at a time.
+  const g1 = stage.world === 1;
+  const base = { ...stage, kind: "mix", op: g1 ? "add" : "mix" };
   for (let tries = 0; tries < 400; tries++) {
-    const p = makeProblem(base, index, rand, mixStart);
+    const p = makeProblem(base, g1 ? Math.min(index, 2) : index, rand, mixStart);
     const c = p.op === "add" ? p.a + p.b : p.a - p.b;
     const rows = { a: p.a, b: p.b, c };
     const lens = { a: lengthOf(p.a), b: lengthOf(p.b), c: lengthOf(c) };
-    const nBlank = index < 4 ? 1 : 2;
+    const nBlank = g1 || index < 4 ? 1 : 2;
     const cells = [];
     for (const row of ["a", "b", "c"]) for (let pos = 0; pos < lens[row]; pos++) cells.push({ row, pos });
     const blanks = [];
@@ -585,7 +587,7 @@ export const REVIEW_KINDS = {
   5: ["align", "need", "add", "sub", "word", "check", "add", "sub"],
 };
 
-export const itemKey = (it) => [it.type, it.op, it.a, it.b, it.nums?.join("+"), it.check?.claim, it.blanks?.map((b) => `${b.row}${b.pos}`).join("")].join(":");
+export const itemKey = (it) => [it.type, it.op, it.a, it.b, it.nums?.join("+"), it.check?.claim, it.blanks?.map((b) => `${b.row}${b.pos}`).join(""), it.rows ? `${it.rows.a},${it.rows.b}` : ""].join(":");
 
 /** The items of a stage (what `app.js` plays), replayable from a seed. */
 export function makeStage(stage, seed = Date.now(), avoidKeys = []) {
