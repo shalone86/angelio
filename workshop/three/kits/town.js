@@ -40,7 +40,7 @@
       // one smooth pane: only the faces that don't touch more glass (whole cubes would show a grid through the glass)
       const pos = [], nor = [], idx = [], F = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
       for (const [x, y, z] of glass.m.values()) for (const [dx, dy, dz] of F) {
-        if (glass.m.has(`${x + dx},${y + dy},${z + dz}`)) continue;
+        if (glass.m.has(`${x + dx},${y + dy},${z + dz}`) || solid.m.has(`${x + dx},${y + dy},${z + dz}`)) continue;      // nor a wall: its face and the pane's would share one place, and shimmer
         const u = dx ? [0, 1, 0] : [1, 0, 0], v = dz ? [0, 1, 0] : dx ? [0, 0, 1] : [0, 0, 1], at = pos.length / 3, flip = (dx + dy + dz > 0) === !!dy;
         for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { pos.push((x + 0.5 + dx / 2 + (u[0] * a + v[0] * b) / 2) * S, (y + 0.5 + dy / 2 + (u[1] * a + v[1] * b) / 2) * S, (z + 0.5 + dz / 2 + (u[2] * a + v[2] * b) / 2) * S); nor.push(dx, dy, dz); }
         idx.push(...(flip ? [at, at + 2, at + 1, at, at + 3, at + 2] : [at, at + 1, at + 2, at, at + 2, at + 3]));

@@ -340,7 +340,8 @@ export function readChecked(dir) {
 
 /** The kit scripts a lesson needs (three/kits/<name>.js): `kits:` in lesson.yml. */
 export function kitNames(lesson) {
-  return [].concat(lesson.kits ?? []).map(String).filter((k) => /^[a-z0-9-]+$/.test(k));
+  const kits = [].concat(lesson.kits ?? []).map(String).filter((k) => /^[a-z0-9-]+$/.test(k));
+  return !kits.includes('icon-screen') && kits.some((k) => k === 'east' || k === 'mary') ? ['icon-screen', ...kits] : kits;   // the painted icons come with every Byzantine church (his wish, Dec 23, 2026)
 }
 
 /** Parse lesson.yml (for the 3D page and tests). */

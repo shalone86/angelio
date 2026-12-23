@@ -203,10 +203,11 @@
     box(7.8, 0.14, 0.25, "#c9a640", 0, 2.02, -2.9); box(7.8, 0.14, 0.25, "#c9a640", 0, 2.98, -2.9);
     // the columns stand 1 cm proud of the beams: with the same front face the two flickered where they cross (his note, Dec 18)
     for (const x of [-3.7, -2.35, -1.0, 1.0, 2.35, 3.7]) box(0.14, 3.0, 0.27, "#c9a640", x, 1.5, -2.9);
-    [-3.0, -1.65, 1.65, 3.0].forEach((x, i) => {
+    const own = !root.LessonCore.iconScreen; if (!own) root.LessonCore.iconScreen(THREE, scene);   // every icon painted in full (icon-screen.js, his wish, Dec 23); the simple panels only without that kit
+    if (own) [-3.0, -1.65, 1.65, 3.0].forEach((x, i) => {
       const m = iconPanel(THREE, i); m.scale.setScalar(2.2); m.position.set(x, 0.28, ix); scene.add(m);
     });
-    for (let i = 0; i < 7; i++) {
+    if (own) for (let i = 0; i < 7; i++) {
       const m = iconPanel(THREE, i + 1, 7, 9); m.scale.setScalar(1.7); m.position.set(-3.15 + i * 1.05, 2.13, ix); scene.add(m);
     }
     // the royal doors: gold, slightly open toward the altar

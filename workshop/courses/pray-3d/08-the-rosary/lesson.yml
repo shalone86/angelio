@@ -1,0 +1,385 @@
+# "How We Pray" lesson 8, a 3D click-along (Dec 2026). Home base is Sister's garden. It cuts away to the house at Nazareth, to a big rosary on blue
+# velvet whose beads light up as we count, to four mysteries (Bethlehem, the Jordan, the cross, Easter), to a family praying in the evening,
+# and to people singing before the icon of the Mother of God. Then one Hail Mary, slowly. No intro or outro. Computer voice.
+title: "The Rosary"
+slug: the-rosary
+status: reviewed
+course: pray-3d
+number: 8
+excerpt: >-
+  How the beads of the Rosary work, what the mysteries are, and how families pray it with Mary and think about the life of Jesus. For kids.
+watch_id: the-rosary
+kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, risen, life-of-jesus, how-we-live, mercy, mary, doing-good, how-we-pray, hail-mary, the-rosary]
+kicker: How We Pray · Lesson 8
+voice:
+  speaker: "qwen:pray"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#3d2470", "#8a4fb0", "#ffe2a0"]
+  title: "The Rosary"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.35
+  hero:
+    - { kit: big-rosary, size: 0.0168, lit: 0.12, pos: [0, -0.5, -0.4] }
+    - { figure: child-girl-kneel, size: 2.15, pos: [-2.15, -0.5, 0.1], face: 0.3, recolor: { "#3399cc": skin }, look: { hair: "#c0562a", eyes: "#2a1a10", skin: "#f8d8bc", dress: "#3f9a8a", shoes: "#3a2a20" } }
+    - { figure: child-kneel, size: 2.15, pos: [2.15, -0.5, 0.1], face: -0.3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5636", shirt: "#e8b83a", shoes: "#3a2a20" } }
+
+stage:
+  set: sisters-garden
+  cast:
+    sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#c0562a", eyes: "#2a1a10", skin: "#f8d8bc", dress: "#3f9a8a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8b83a", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#d8609a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "The Rosary" }
+  away:
+    nazareth:
+      set: rosary-nazareth
+      cast:
+        joseph-n: { body: man-beard, figure: joseph-idle, mark: joseph, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        jesus-n: { body: child, figure: jesus-boy-idle, mark: boy, recolor: { "#3399cc": skin }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-n: { body: woman, figure: mary-idle, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    beads: { set: rosary-cloth }
+    bethlehem:
+      set: rosary-bethlehem
+      cast:
+        mary-b: { body: woman, figure: mary-idle, mark: mother, pose: arms-crossed, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        joseph-b: { body: man-beard, figure: joseph-idle, mark: father, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        shep-1: { body: man, figure: shepherd-idle, mark: shep-1, poses: { kneel: shepherd-kneel }, pose: kneel, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#9a6a42", shoes: "#5a3b26" } }
+        shep-2: { body: child, figure: samuel-idle, mark: shep-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e" } }
+      props:
+        manger: { kit: manger, mark: manger, baby: false }
+        ox: { kit: ox, mark: ox }
+        donkey: { kit: donkey, mark: donkey }
+        star: { kit: bethlehem-star, mark: star }
+    jordan:
+      set: rosary-jordan
+      cast:
+        jesus-j: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        john-j: { body: man-beard, figure: john-baptist-idle, mark: john, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
+    cross:
+      set: rosary-cross
+      cast:
+        jesus-x: { body: man-beard, figure: jesus-crucified, mark: cross-jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        thief-l: { body: man, figure: thief-crucified, mark: cross-left, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        thief-r: { body: man-beard, figure: thief-beard-crucified, mark: cross-right, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        mary-x: { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        john-x: { body: man, figure: john-fisherman-idle, mark: john, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        w1: { body: woman, figure: woman-veil-idle, mark: woman-1, pose: pray-standing, recolor: { "#f4efe6": "#a8584a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        w2: { body: woman, figure: woman-veil-idle, mark: woman-2, recolor: { "#f4efe6": "#6a7a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#5a6a7a", belt: "#2a2020", shoes: "#2a2020" } }
+    easter:
+      set: rosary-easter
+      cast:
+        jesus-e: { body: man-beard, figure: jesus-risen-orans, mark: risen, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        angel-e: { body: woman, figure: angel-halo-pray, mark: angel-tomb, look: { hair: "#7a4a24", eyes: "#2a1a10", skin: "#d8a070" } }
+        magdalene: { body: woman, figure: mary-magdalene-idle, mark: near-l, poses: { sheet: mary-magdalene-poses }, pose: kneel, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+    evening:
+      set: rosary-evening
+      cast:
+        gran: { body: grandmother, figure: old-woman-idle, mark: gran, poses: { sheet: grandmother-poses }, pose: sit, look: { eyes: "#2a1a10", skin: "#c08850", dress: "#7a5a9a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        opa: { body: man, figure: old-man-idle, mark: opa, poses: { sheet: old-man-poses }, pose: sit, look: { eyes: "#2a1a10", skin: "#b07a48", shirt: "#4a7a5a", belt: "#3a2820", shoes: "#2e2420" } }
+        teen: { body: woman, figure: woman-idle, mark: teen, size: 0.92, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08850", dress: "#e09a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        boy: { body: child, figure: child-idle, mark: boy, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a48", shirt: "#3f78c2", shoes: "#3a2a20" } }
+        girl: { body: child-girl, figure: child-girl-idle, mark: girl, size: 0.68, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#e8708a", shoes: "#3a2a20" } }
+        mom: { body: woman, figure: woman-idle, mark: mom, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#3f8a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad: { body: man-beard, figure: man-beard-idle, mark: dad, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#f0ead8", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    icon:
+      set: rosary-east
+      cast:
+        i1: { body: man-beard, figure: man-beard-idle, mark: s-1, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b088", shirt: "#7a3a4a", belt: "#2a2020", shoes: "#2a2020" } }
+        i2: { body: child, figure: child-idle, mark: s-2, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#e0b858", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#5a9a4a", shoes: "#3a2a20" } }
+        i3: { body: child-girl, figure: child-girl-idle, mark: s-3, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0c040", shoes: "#3a2a20" } }
+        i4: { body: woman, figure: woman-veil-idle, mark: s-4, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3a6a9a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  # 1. With Mary, we think about Jesus
+  - id: lead-1
+    say: Hello, dear friends! Today we learn a prayer on beads, the Rosary! We pray it with Mary. The Catechism says
+    cues:
+      - { at: 0, camera: wide, card: none, show: [sister, kid, board], sister: wave, kid: hands-back }
+      - { at: Today we, sister: stand }
+      - { at: We pray, camera: talk, sister: pray-standing, kid: stand }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-1
+    say: The Church rightly honors the Blessed Virgin with special devotion.
+    quote: { cite: Catechism 971, highlight: rightly honors }
+    cues:
+      - { at: 0, card: quote, sister: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Devotion is love that we show. Mary watched Jesus grow up, and she kept it all in her heart.
+      In the Rosary, we remember his life with her. We adore God alone, and we honor Mary.
+    cues:
+      - { at: 0, camera: talk, sister: stand }
+      - { at: Mary watched, go: nazareth, camera: home, mary-n: { head: right } }
+      - { at: she kept, mary-n: pray-standing }
+      - { at: We adore, go: home, camera: wide, sister: hands-back, kid: hands-back }
+
+  - id: who-q
+    say: "Who do we think about when we pray the Rosary? Jesus, a dragon, or a pirate?"
+    ask:
+      choose:
+        - { text: "Jesus and his life", say: "Jesus" }
+        - { text: "A dragon", say: "a dragon" }
+        - { text: "A pirate", say: "a pirate" }
+      answer: 1
+      recap: { say: "Who do we think about when we pray the Rosary? Jesus, a dragon, or a pirate?", q: "Who do we think about when we pray the Rosary?", cues: [{ at: 0, sister: think, kid: think }, { at: a dragon, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
+
+  # 2. The beads
+  - id: lead-2
+    say: Jesus! Now, how do the beads work? An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: how do, sister: think }
+      - { at: An Eastern, sister: point }
+
+  - id: quote-2
+    say: every decade is measured off by the Our Father
+    quote: { cite: "Christ – Our Pascha 695", highlight: every decade }
+    cues:
+      - { at: 0, card: quote, sister: hands-back, kid: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      We start at the cross, with the Sign of the Cross and the Creed. These beads help us get ready.
+      A big bead is for the Our Father. Now count the Hail Marys with me! One, two, three, four, five, six, seven, eight, nine, ten!
+      That is a decade. Then comes the Glory Be, and we go all the way around, five decades!
+    cues:
+      - { at: 0, go: beads, camera: all }
+      - { at: with the, camera: start, light: rosary.cross }
+      - { at: These beads, light: rosary.begin }
+      - { at: A big, camera: decade, unlight: [rosary.cross, rosary.begin], light: rosary.big }
+      - { at: "One,", light: rosary.h1 }
+      - { at: "two,", light: rosary.h2 }
+      - { at: "three,", light: rosary.h3 }
+      - { at: "four,", light: rosary.h4 }
+      - { at: "five,", light: rosary.h5 }
+      - { at: "six,", light: rosary.h6 }
+      - { at: "seven,", light: rosary.h7 }
+      - { at: "eight,", light: rosary.h8 }
+      - { at: "nine,", light: rosary.h9 }
+      - { at: "ten!", light: rosary.h10 }
+      - { at: Then comes, light: rosary.glory }
+      - { at: we go all, camera: all, light: rosary.round }
+
+  - id: ten-q
+    say: "How many Hail Marys are in one decade? two, a hundred, or ten?"
+    ask:
+      choose:
+        - { text: "Two", say: "two" }
+        - { text: "A hundred", say: "a hundred" }
+        - { text: "Ten, one for each small bead", say: "ten" }
+      answer: 3
+      recap: { say: "How many Hail Marys are in one decade? two, a hundred, or ten?", q: "How many Hail Marys are in one decade?", cues: [{ at: 0, sister: hands-back, kid: stand }, { at: a hundred, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: think, kid: hands-back }
+
+  # 3. The mysteries
+  - id: lead-3
+    say: Ten! With each decade, we think about a mystery, a moment in the life of Jesus and Mary. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
+      - { at: we think, camera: talk, sister: think }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-3
+    say: Christian prayer tries above all to meditate on the mysteries of Christ
+    quote: { cite: Catechism 2708, highlight: the mysteries of Christ }
+    cues:
+      - { at: 0, card: quote, sister: hands-back, kid: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      To meditate is to think quietly with God. In a joyful mystery, Mary holds her newborn son, Jesus.
+      In a luminous mystery, full of light, John baptizes Jesus in the river.
+      In a sorrowful mystery, Jesus gives his life for us on the cross, because he loves us.
+      And in a glorious mystery, Jesus rises from the dead!
+    cues:
+      - { at: 0, camera: talk, sister: pray-standing }
+      - { at: In a joyful, go: bethlehem, camera: born }
+      - { at: In a luminous, go: jordan, camera: mystery, light: [jordan.open, jordan.dove] }
+      - { at: In a sorrowful, go: cross, camera: mystery }
+      - { at: And in, go: easter, camera: mystery, light: tomb.stone }
+
+  - id: mystery-q
+    say: "What are the mysteries? secret codes, moments with Jesus and Mary, or magic tricks?"
+    ask:
+      choose:
+        - { text: "Secret codes", say: "secret codes" }
+        - { text: "Moments with Jesus and Mary", say: "moments with Jesus and Mary" }
+        - { text: "Magic tricks", say: "magic tricks" }
+      answer: 2
+      recap: { say: "What are the mysteries? secret codes, moments with Jesus and Mary, or magic tricks?", q: "What are the mysteries?", cues: [{ at: 0, sister: stand, kid: think }, { at: moments, s1: stand, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
+
+  # 4. Who prays it
+  - id: lead-4
+    say: That's right! Who can pray it? An Eastern Catholic catechism calls it
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: An Eastern, sister: point }
+
+  - id: quote-4
+    say: a pious form of prayer to God, easy and accessible to all.
+    quote: { cite: "Christ – Our Pascha 695", highlight: accessible to all }
+    cues:
+      - { at: 0, card: quote, sister: hands-back, kid: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Children, parents, and grandparents pray it, together or alone.
+      Christians in the West began this prayer, and some Eastern Catholics also pray it.
+      The East has its own beloved prayers to Mary, like a hymn called the Akathist. People stand and sing, Rejoice, holy Mary!
+    cues:
+      - { at: 0, go: evening, camera: wide }
+      - { at: together or, camera: close }
+      - { at: The East, go: icon, camera: sing }
+
+  - id: all-q
+    say: "Who can pray the Rosary? only kings, only grandmothers, or anyone at all?"
+    ask:
+      choose:
+        - { text: "Only kings", say: "only kings" }
+        - { text: "Only grandmothers", say: "only grandmothers" }
+        - { text: "Anyone at all", say: "anyone at all" }
+      answer: 3
+    cues:
+      - { at: 0, go: home, camera: answers, sister: stand, kid: hands-back }
+
+  - id: pray-in
+    say: Now let's pray one Hail Mary, slowly. Pray it with us!
+    pad: 0.8
+    cues:
+      - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
+      - { at: Pray it, sister: pray-standing, kid: pray-standing }
+
+  - id: pray-1
+    say: Hail Mary, full of grace, the Lord is with thee.
+    pad: 1.9
+    cues: [{ at: 0, go: evening, camera: wide }]
+  - id: pray-2
+    say: Blessed art thou among women,
+    pad: 1.7
+    cues: [{ at: 0, camera: close }]
+  - id: pray-3
+    say: and blessed is the fruit of thy womb, Jesus.
+    pad: 1.7
+    cues: [{ at: 0, go: bethlehem, camera: near, ease: 0.01, hide: [shep-1, shep-2] }]
+  - id: pray-4
+    say: Holy Mary, Mother of God,
+    pad: 1.7
+  - id: pray-5
+    say: pray for us sinners.
+    pad: 1.5
+    cues: [{ at: 0, go: evening, camera: close }]
+  - id: pray-6
+    say: now and at the hour of our death.
+    pad: 1.6
+    cues: [{ at: 0, camera: wide }]
+  - id: pray-7
+    say: Amen.
+    pad: 1.4
+    cues: [{ at: 0, go: home, camera: wide, sister: cross-east, kid: cross }]
+
+  - id: teach
+    say: >-
+      Now you're the teacher. Which sentence goes on the board? The Rosary is a necklace. The Rosary is a prayer with Mary. Or, the Rosary is a game?
+    ask:
+      choose:
+        - { text: "The Rosary is a necklace.", say: "The Rosary is a necklace" }
+        - { text: "The Rosary is a prayer with Mary.", say: "The Rosary is a prayer with Mary" }
+        - { text: "The Rosary is a game.", say: "the Rosary is a game" }
+      answer: 2
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? We adore God alone, and we honor Mary."
+        q: "True or false? We adore God alone, and we honor Mary."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, sister: think, kid: hands-back }, { at: God alone, sister: stand, s1: hands-back }]
+      then: { kid: reach, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], sister: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: stand, s2: hands-back }
+      - { at: Now you're, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, sister: hands-back }
+      - { at: is a prayer, s1: think }
+
+  - id: taught
+    say: Your class learned it! You are a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, sister: stand, s1: wave, s2: stand }
+      - { at: You are, sister: point, s1: arms-crossed }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, sister: stand }
+
+  - id: goodbye
+    say: Great remembering! Tonight, you can pray a decade with your family. See you next time!
+    cues:
+      - { at: 0, camera: end, sister: stand, kid: stand, s1: stand, s2: hands-back }
+      - { at: Tonight, sister: pray-standing, kid: pray-standing, s2: pray-standing }
+      - { at: See you, sister: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: mary, label: "Catechism of the Catholic Church (devotion to the Blessed Virgin)", url: "https://www.vatican.va/archive/ENG0015/__P2C.HTM" }
+  - { id: withmary, label: "Catechism of the Catholic Church (in communion with the holy Mother of God)", url: "https://www.vatican.va/archive/ENG0015/__P9F.HTM" }
+  - { id: meditation, label: "Catechism of the Catholic Church (meditation)", url: "https://www.vatican.va/archive/ENG0015/__P9L.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: The Rosary is a prayer to God with Mary, remembering Jesus' life. We honor Mary; we adore God alone.
+    in: [lead-1, quote-1, explain-1, who-q, teach]
+    quotes:
+      - { from: mary, cite: CCC 971, text: 'The Church rightly honors "the Blessed Virgin with special devotion.' }
+      - { from: mary, cite: CCC 971, text: "differs essentially from the adoration which is given to the incarnate Word and equally to the Father and the Holy Spirit" }
+      - { from: mary, cite: CCC 971, text: 'Marian prayer, such as the rosary, an "epitome of the whole Gospel,"' }
+      - { from: withmary, cite: CCC 2679, text: "We can pray with and to her." }
+    note: Mary kept all these things in her heart, Luke 2:19 and 2:51, told in our own words.
+  - says: The beads count the prayers. A decade is ten Hail Marys after an Our Father, then the Glory Be; five decades go once around.
+    in: [lead-2, quote-2, explain-2, ten-q]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 695, text: "every decade is measured off by the “Our Father” and by appropriate meditations on the life of our Lord Jesus Christ" }
+    note: The Creed on the crucifix, one Our Father, three Hail Marys and a Glory Be come before the first decade (the usual way in the West); told simply as "the Creed" and "get ready".
+  - says: The mysteries are moments in the life of Jesus and Mary; joyful, luminous, sorrowful and glorious.
+    in: [lead-3, quote-3, explain-3, mystery-q]
+    quotes:
+      - { from: meditation, cite: CCC 2708, text: "Christian prayer tries above all to meditate on the mysteries of Christ, as in lectio divina or the rosary." }
+      - { from: cop, cite: Christ – Our Pascha 695, text: "five more Luminous Mysteries" }
+    note: The third joyful, first luminous, fifth sorrowful and first glorious mysteries, told in our own words.
+  - says: Anyone can pray it. It grew in the West; some Eastern Catholics pray it too; the East has its own prayers to Mary, like the Akathist Hymn, sung standing.
+    in: [lead-4, quote-4, explain-4, all-q]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 695, text: "pious form of prayer to God, easy and accessible to all." }
+      - { from: cop, cite: Christ – Our Pascha 695, text: "some in our Church also pray the Marian Rosary." }
+      - { from: withmary, cite: CCC 2678, text: "Medieval piety in the West developed the prayer of the rosary" }
+      - { from: cop, cite: Christ – Our Pascha 524, text: "the solemnity of which is stressed by the standing prayer posture." }
+      - { from: cop, cite: Christ – Our Pascha 527, text: "repetition of key words such as “Alleluia” and “Rejoice.”" }
+  - says: The words of the Hail Mary, prayed with the holy Mother of God.
+    in: [pray-in, pray-1, pray-2, pray-3, pray-4, pray-5, pray-6, pray-7]
+    quotes:
+      - { from: withmary, cite: CCC 2677, text: "Mary is Mother of God and our mother" }

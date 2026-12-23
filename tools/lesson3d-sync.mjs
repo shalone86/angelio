@@ -51,7 +51,9 @@ function page(html, kits) {
     await load("js/lesson3d/boba-synth.js");             // Boba Beats synth & drum engine
     await load("js/lesson3d/vcsl-pack.js");              // the acoustic sample pack (VCSL, CC0) the lesson music plays
     await load("js/lesson3d/music.js");                   // the lesson's music (LessonMusic), under the voice
-    for (const k of (b.kits || []).filter((k) => KITS.includes(k))) await load(\`js/lesson3d/kits/\${k}.js\`);
+    const kits = b.kits || [];
+    if (!kits.includes("icon-screen") && (kits.includes("east") || kits.includes("mary"))) kits.unshift("icon-screen");   // lessons sent before the painted icons get them too
+    for (const k of kits.filter((k) => KITS.includes(k))) await load(\`js/lesson3d/kits/\${k}.js\`);
     await load("js/lesson3d/player.js");
   } catch (e) { fail("This lesson couldn't load. Try again in a minute."); }
 })();

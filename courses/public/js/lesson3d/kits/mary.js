@@ -24,60 +24,8 @@
     m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, rz || 0); m.castShadow = cast ?? true; m.receiveShadow = recv ?? true; into.add(m); return m;
   };
 
-  // ───────── the icon of the Theotokos: Mary in his colors (the deep red veil with three gold stars, the blue dress), showing us
-  // her Son, who blesses. Gold ground, two halos (a cross in his), and the Greek letters for "Mother of God". ─────────
-  const IW = 54, IH = 70;
-  const SMALL = { M: ["#...#", "##.##", "#.#.#", "#...#", "#...#"], P: ["###", "#.#", "###", "#..", "#.."], O: [".##.", "#..#", "####", "#..#", ".##."], Y: ["#.#", "#.#", ".#.", ".#.", ".#."] };
-  const iconVox = () => {
-    const v = new Vox(), VEIL = ["#7b2333", "#74202f", "#822838"], FOLD = "#5c1826", TRIM = "#ffd75e", BLUE = ["#2a4f8f", "#264882"], SKIN = "#d8a878", SHADE = "#c08e60", EYE = "#2a1a10", HAIR = "#3a2414";
-    const put = (x, y, z, c) => v.set(x - 27, y, z, c);
-    for (let x = 0; x < IW; x++) for (let y = 0; y < IH; y++) {           // the carved frame, a gold line inside it, the gold ground
-      const e = Math.min(x, y, IW - 1 - x, IH - 1 - y);
-      if (e < 4) { put(x, y, 0, "#5a341c"); put(x, y, 1, e === 1 || e === 2 ? ((x + y) % 4 < 2 ? "#d8a840" : "#a87828") : "#6e4224"); if (e === 3) put(x, y, 1, "#8a5a2e"); }
-      else put(x, y, 0, e === 4 ? "#a87828" : pick(["#dcae48", "#d6a640", "#e2b652"], x, y));
-    }
-    const MX = 23, MY = 45, CX = 35, CY = 29;                              // the middle of her face, and of his
-    const halo = (cx, cy, r, cross) => { for (let x = 5; x < IW - 5; x++) for (let y = 5; y < IH - 5; y++) { const d = Math.hypot(x - cx, y - cy); if (d <= r) put(x, y, 0, d > r - 1.2 ? "#a83a2a" : cross && (Math.abs(x - cx) <= 1 || (Math.abs(y - cy) <= 1)) ? "#b8482e" : "#f6d878"); } };
-    halo(MX, MY, 17.6, false);
-    // her veil and shoulders
-    for (let x = 5; x < IW - 5; x++) for (let y = 5; y < IH - 5; y++) {
-      const dx = x - MX, head = (dx / 13.2) ** 2 + ((y - MY) / 13.6) ** 2 <= 1 && y >= MY - 9;
-      const half = y < 36 ? 10 + (36 - y) * 0.75 : 0, body = y < 37 && Math.abs(x - MX - 1.5) <= Math.min(23, half + 3);
-      if (!head && !body) continue;
-      const fold = body && !head && ((x * 2 + y) % 13 === 0 || (x * 2 - y + 90) % 17 === 0);
-      put(x, y, 1, fold ? FOLD : pick(VEIL, x >> 1, y >> 1)); put(x, y, 0, FOLD);
-    }
-    halo(CX, CY, 10.6, true);                                              // (behind him, on her veil)
-    for (let x = 5; x < IW - 5; x++) for (let y = 5; y < IH - 5; y++) { const d = Math.hypot(x - CX, y - CY); if (d <= 10.6) put(x, y, 1, d > 9.5 ? "#a83a2a" : Math.abs(x - CX) <= 1 || Math.abs(y - CY) <= 1 ? "#c8502e" : "#f6d878"); }
-    // her face, framed by the blue cap and the gold edge of the veil
-    const face = (cx, cy, w, h, eye, z) => {                                // his face: a plain block face, two dark eyes with their shine, close together (his note, Dec 22), no mouth
-      for (let x = -w; x <= w; x++) for (let y = -h; y <= h; y++) if (Math.abs(x) + Math.abs(y) < w + h - 1) put(cx + x, cy + y, z, y < -h + 2 ? SHADE : SKIN);
-      for (const s of [-1, 1]) for (let i = 0; i < eye; i++) for (let j = 0; j < eye + 1; j++) put(cx + s * 2 + i - (s < 0 ? eye - 1 : 0), cy + j - 1, z, i === (s < 0 ? 1 : 1) - 0 && j === eye ? "#ffffff" : EYE);
-    };
-    for (let x = -9; x <= 9; x++) for (let y = -9; y <= 8; y++) if (Math.hypot(x / 9.4, y / 9.4) <= 1) put(MX + x, MY - 1 + y, 2, Math.hypot(x / 8.4, y / 8.4) > 1 ? TRIM : BLUE[0]);
-    face(MX, MY - 2, 7, 6, 3, 2);
-    for (const [sx, sy] of [[MX, MY + 11], [MX - 13, 27]]) for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) put(sx + a, sy + b, 2, TRIM);   // two stars; the third is on the shoulder the Child covers, as in the old icons
-    // her blue dress at the neck, and the gold edge running down the veil
-    for (let y = 22; y <= 34; y++) for (let x = -3; x <= 3; x++) if (Math.abs(x) <= (y - 21) * 0.32) put(MX - 1 + x, y, 2, pick(BLUE, x, y));
-    for (let y = 21; y <= 34; y++) for (const s of [-1, 1]) put(Math.round(MX - 1 + s * ((y - 21) * 0.32 + 1.2)), y, 2, TRIM);
-    // the Child: white and gold, his face, his hand raised to bless, a scroll in the other
-    for (let y = 6; y <= CY - 6; y++) { const w = 5 + (CY - 6 - y) * 0.16; for (let x = -Math.round(w); x <= w; x++) { const g = (x * 2 + y + 60) % 9 === 0; put(CX + x, y, 2, y === 14 || y === 15 ? "#a83a2a" : g ? "#d8a840" : y % 2 ? "#f4efe2" : "#ece4d0"); } }
-    for (let x = -6; x <= 6; x++) for (let y = -5; y <= 7; y++) if (Math.abs(x) + Math.abs(y) < 11) put(CX + x, CY + y, 2, HAIR);
-    face(CX, CY - 1, 5, 4, 2, 3);
-    for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) put(CX - 6 - (i >> 1), 15 + i + j, 3, "#f4efe2");                                    // the sleeve of the hand that blesses
-    for (const [a, b] of [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1, 2], [0, 3], [1, 3], [0, 4], [1, 4]]) put(CX - 10 + a, 22 + b, 3, SKIN);
-    for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) put(CX + 3 + j, 12 + i, 3, i === 3 ? "#a83a2a" : "#fbf6e6");                         // the scroll
-    // her hands: one shows him to us, the other holds him
-    for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) put(13 + i, 11 + j + (i >> 1), 3, i < 2 ? TRIM : SKIN); for (const j of [0, 1]) for (let i = 0; i < 3; i++) put(22 + i, 16 + j, 3, SKIN);
-    for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) put(CX - 1 + i, 7 + j, 3, SKIN); for (let j = 0; j < 3; j++) put(CX + 5, 7 + j, 3, TRIM);
-    // MP and OY, the letters on every icon of the Mother of God
-    const write = (rows, x0, y0) => rows.forEach((r, j) => [...r].forEach((c, i) => { if (c === "#") put(x0 + i, y0 - j, 1, "#8a1c24"); }));
-    write(SMALL.M, 5, 64); write(SMALL.P, 11, 64); write(SMALL.O, 41, 64); write(SMALL.Y, 46, 64);
-    return v;
-  };
-  const iconMesh = (THREE, V) => iconVox().mesh(THREE, V, { mat: { emissive: new THREE.Color("#1c1408") } });
-  PROPS["theotokos-icon"] = function (THREE, { spec } = {}) { const group = new THREE.Group(); group.add(iconMesh(THREE, spec?.v ?? 0.024)); return { group }; };
-  PROPS["theotokos-icon"].vox = iconVox;
+  // the icon of the Theotokos is drawn in icon-screen.js (loaded with this kit)
+  const iconMesh = (THREE, V) => PROPS["theotokos-icon"](THREE, { spec: { v: V } }).group;
 
   const statueVox = () => PROPS["mary-statue"].vox();                              // the painted statue of Mary: latin.js, whose church has one too
 
