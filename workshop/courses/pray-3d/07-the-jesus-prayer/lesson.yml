@@ -1,0 +1,347 @@
+# "How We Pray" lesson 7, a 3D click-along (Dec 2026). Home base is Sister's garden. It cuts away to the gate of Jericho (Jesus heals the
+# blind man, Luke 18), the merciful father, an Eastern monastery in the mountains with a prayer rope, and three places of today: a walk in
+# the woods, a stormy night, a bus stop. Then the Jesus Prayer is prayed three times, slowly. No intro or outro. Computer voice.
+title: "The Jesus Prayer"
+slug: the-jesus-prayer
+status: draft
+course: pray-3d
+number: 7
+excerpt: >-
+  A very short prayer with the holy name of Jesus in it: where it comes from, what its words mean, and how we can pray it anywhere. Then we pray it together, slowly. For kids.
+watch_id: the-jesus-prayer
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, christmas, after-christmas, life-of-jesus, ascension, pentecost, risen, the-church, how-we-live, mercy, mary, heaven-home, doing-good, how-we-pray, hail-mary, jesus-prayer]
+kicker: How We Pray · Lesson 7
+voice:
+  speaker: "qwen:pray"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#3d2470", "#8a4fb0", "#ffe2a0"]
+  title: "The Jesus Prayer"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.45
+  lower: 20
+  hero:
+    - { kit: christ-icon, scale: 1.22, pos: [0, 1.17, -0.05] }
+    - { kit: prayer-rope, light: true, scale: 3.5, pos: [0, -0.1, 0.1] }
+    - { figure: east-nun-idle, size: 1.75, pos: [-1.95, 0, 0.1], face: 0.4, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+    - { figure: child-kneel, size: 1.2, pos: [1.9, 0, 0.2], face: -0.6, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#c99468", shirt: "#e8a030", shoes: "#3a2a20" } }
+stage:
+  set: sisters-garden
+  cast:
+    sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#c99468", shirt: "#e8a030", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#a86a30", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4a9a8a", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", shirt: "#c8504a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "The Jesus Prayer" }
+  away:
+    jericho:
+      set: jericho-gate
+      cast:
+        blind: { body: man-beard, figure: man-beard-idle, mark: blind, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c08a58", shirt: "#8a7250", belt: "#5a4030", shoes: "#8a6a48" } }
+        jesus: { body: man-beard, figure: jesus-idle, mark: jesus-in, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        c1: { body: man-beard, figure: joseph-idle, mark: c1, pose: arms-crossed, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        c2: { body: woman, figure: woman-veil-idle, mark: c2, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#7a3a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        c3: { body: man, figure: john-fisherman-idle, mark: c3, pose: hands-back, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        c4: { body: man, figure: peter-fisherman-idle, mark: c4, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        c5: { body: child, figure: samuel-idle, mark: c5, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a36" } }
+        c6: { body: woman, figure: woman-veil-idle, mark: c6, pose: hands-back, recolor: { "#f4efe6": "#6a7a9a" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080", dress: "#5a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    house:
+      set: fathers-house
+      cast:
+        father: { body: man-beard, figure: joseph-idle, mark: father-hug, pose: hold-out, recolor: { "#b8863b": "#8a3a3a", "#3f6b4a": "#5a3a24" }, look: { hair: "#c8c8c8", eyes: "#2a1a10", skin: "#c89060" } }
+        son: { body: man-beard, figure: joseph-idle, mark: son-hug, pose: hold-out, recolor: { "#b8863b": "#7a6a4e", "#3f6b4a": "#5a4030" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+    mountain:
+      set: rope-monastery
+      cast:
+        n1: { body: woman, figure: east-nun-idle, mark: m1, pose: pray-standing, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#e8c090" } }
+        k1: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: m2, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5636" } }
+        n2: { body: woman, figure: east-nun-idle, mark: m3, pose: pray-standing, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#6f4329" } }
+        k2: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m4, pose: pray-standing, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#f0c69a" } }
+    woods:
+      set: autumn-walk
+      cast:
+        gran: { body: woman, figure: old-woman-idle, mark: far-1, recolor: { "#3399cc": skin }, look: { hair: "#c8c4bc", eyes: "#2a1a10", skin: "#e8c090", dress: "#5a4a8a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        sam: { body: child, figure: child-idle, mark: far-2, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#d8443a", shoes: "#3a2a20" } }
+    storm:
+      set: storm-night
+      cast:
+        big: { body: child-girl, figure: child-girl-idle, mark: sofa-l, pose: sit, eyes: sad, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0c050", shoes: "#3a2a20" } }
+        small: { body: child, figure: child-idle, mark: sofa-r, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5aa0c8", shoes: "#3a2a20" } }
+    bus:
+      set: mercy-street
+      stop: true
+      cast:
+        gpa: { body: man, figure: old-man-idle, mark: wait-1, pose: pockets, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060", shirt: "#3a6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        lia: { body: child-girl, figure: child-girl-idle, mark: wait-2, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c8508a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  # 1. The holy name of Jesus
+  - id: lead-1
+    say: Welcome, dear friends! Today we learn a very short prayer. It holds a very holy name, the name of Jesus! The Catechism says
+    cues:
+      - { at: 0, camera: wide, card: none, show: [sister, kid, board], sister: wave, kid: hands-back }
+      - { at: Today we, sister: stand }
+      - { at: It holds, camera: talk, sister: hands-back, kid: stand }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-1
+    say: The name of Jesus is at the heart of Christian prayer.
+    quote: { cite: Catechism 435, highlight: The name of Jesus }
+    cues:
+      - { at: 0, card: quote, sister: hands-back, kid: think }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      A blind man sat by the road near Jericho. He heard that Jesus was coming! So the man called out, Jesus, have mercy on me!
+      People told him to be quiet, but he called even louder. Jesus stopped, and Jesus healed him. The man opened his eyes and saw Jesus!
+    cues:
+      - { at: 0, go: jericho, camera: wide }
+      - { at: He heard, jesus: { walk: jesus } }
+      - { at: Jesus stopped, camera: jesus-blind, ease: 0.01, hide: [c3, c5, c6], jesus: { head: [0.14, -0.15] } }
+      - { at: The man opened, light: jericho.eyes, blind: { head: up-left } }
+      - { at: saw Jesus, camera: wide, ease: 0.01, show: [c3, c5, c6], blind: { walk: blind-up, pose: pray-standing }, c2: pray-standing, c5: wave, c4: hands-back }
+
+  - id: call-q
+    say: "What did the blind man call out? Good night! Jesus, have mercy on me! or, I want my lunch!"
+    ask:
+      choose:
+        - { text: "Good night!", say: "Good night" }
+        - { text: "Jesus, have mercy on me!", say: "Jesus, have mercy on me" }
+        - { text: "I want my lunch!", say: "I want my lunch" }
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
+
+  # 2. What the words mean
+  - id: lead-2
+    say: Jesus, have mercy on me! That cry is in the Jesus Prayer, too. The Catechism tells us the words.
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-2
+    say: Lord Jesus Christ, Son of God, have mercy on me, a sinner.
+    quote: { cite: Catechism 435, highlight: have mercy on me }
+    cues:
+      - { at: 0, card: quote, sister: pray-standing, kid: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      We call Jesus Lord, and Son of God. Jesus is truly God! Christ means the one God sent to save us.
+      Mercy is God's love that forgives us and helps us. A sinner is a person who does wrong things. We all do, and God loves us so much!
+    cues:
+      - { at: 0, go: jericho, camera: jesus, jesus: { walk: jesus-front, speed: 60 }, hide: [c2, c3, c5, c6] }
+      - { at: Mercy is, go: house, camera: meet, father: { head: right }, son: { head: left } }
+      - { at: A sinner, go: home, camera: wide, sister: stand, kid: hands-back }
+      - { at: and God loves, sister: arms-crossed }
+
+  - id: mercy-q
+    say: "What is mercy? God's love that forgives us. A sandwich. Or, a tall hat?"
+    ask:
+      choose:
+        - { text: "God's love that forgives us", say: "God's love that forgives us" }
+        - { text: "A sandwich", say: "A sandwich" }
+        - { text: "A tall hat", say: "a tall hat" }
+      answer: 1
+      recap: { say: "What is mercy? God's love that forgives us. A sandwich. Or, a tall hat?", q: "What is mercy?", cues: [{ at: 0, sister: hands-back, kid: hands-back }, { at: A sandwich, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
+
+  # 3. The prayer rope
+  - id: lead-3
+    say: God's love! In the Christian East, monks and nuns have prayed this prayer for hundreds of years. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
+      - { at: In the Christian, go: mountain, camera: wide }
+
+  - id: quote-3
+    say: The Jesus Prayer is recited on a prayer cord
+    quote: { cite: "Christ – Our Pascha 694", highlight: a prayer cord }
+    cues:
+      - { at: 0, go: home, camera: talk, card: quote, sister: hands-back, kid: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      A prayer cord is a prayer rope, made of soft wool knots. At every knot, we pray the prayer once more.
+      We pray it slowly and quietly, as we breathe in and out. Roman Catholics pray it too!
+    cues:
+      - { at: 0, go: mountain, camera: rope }
+      - { at: At every, light: rope.count }
+      - { at: We pray it slowly, camera: wide, ease: 0.01 }
+      - { at: Roman, go: home, camera: wide, sister: stand, kid: pray-standing }
+
+  - id: knot-q
+    say: "What do we do at each knot? We tie our shoes, we jump, or we pray the prayer?"
+    ask:
+      choose:
+        - { text: "We tie our shoes", say: "We tie our shoes" }
+        - { text: "We jump", say: "we jump" }
+        - { text: "We pray the prayer", say: "we pray the prayer" }
+      answer: 3
+      recap: { say: "What do we do at each knot? We tie our shoes, we jump, or we pray the prayer?", q: "What do we do at each knot?", cues: [{ at: 0, sister: stand, kid: think }, { at: we jump, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: think, kid: stand }
+
+  # 4. Anywhere, any time
+  - id: lead-4
+    say: We pray! And you can pray it without a rope, too. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-4
+    say: The invocation of the holy name of Jesus is the simplest way of praying always.
+    quote: { cite: Catechism 2668, highlight: the simplest way of praying always }
+    cues:
+      - { at: 0, card: quote, sister: hands-back, kid: think }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Invocation means calling on Jesus by name. You can pray on a walk. You can pray when you are afraid.
+      You can pray while you are waiting for a bus. Jesus always listens to us!
+    cues:
+      - { at: 0, camera: wide, sister: stand, kid: stand }
+      - { at: You can pray on, go: woods, camera: wide, gran: { walk: near-1, speed: 0.75 }, sam: { walk: near-2, speed: 0.75 } }
+      - { at: You can pray when, go: storm, camera: safe, big: { head: right }, small: { head: left } }
+      - { at: You can pray while, go: bus, camera: stop, lia: { pose: pray-standing } }
+
+  - id: when-q
+    say: "When can we pray the Jesus Prayer? Only on Mondays, any time, or only in the bathtub?"
+    ask:
+      choose:
+        - { text: "Only on Mondays", say: "Only on Mondays" }
+        - { text: "Any time, day or night", say: "any time" }
+        - { text: "Only in the bathtub", say: "only in the bathtub" }
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: hands-back }
+
+  # Three times, slowly
+  - id: pray-in
+    say: Yes, any time at all! Now let's pray it three times, slowly. Pray it with us!
+    pad: 0.9
+    cues:
+      - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
+      - { at: Pray it, sister: pray-standing, kid: pray-standing }
+
+  - id: pray-1
+    say: Lord Jesus Christ,
+    pad: 1.7
+    cues: [{ at: 0, camera: talk }]
+  - id: pray-2
+    say: Son of God,
+    pad: 1.5
+  - id: pray-3
+    say: have mercy on me,
+    pad: 1.6
+  - id: pray-4
+    say: a sinner.
+    pad: 1.5
+  - id: pray-5
+    say: Lord Jesus Christ, Son of God,
+    pad: 2.2
+    cues: [{ at: 0, go: jericho, camera: jesus, jesus: { walk: jesus-front, speed: 60 }, hide: [c2, c3, c5, c6] }]
+  - id: pray-6
+    say: have mercy on me, a sinner.
+    pad: 2.2
+    cues: [{ at: 0, go: house, camera: meet, father: { head: right }, son: { head: left } }]
+  - id: pray-7
+    say: Lord Jesus Christ, Son of God,
+    pad: 2.2
+    cues: [{ at: 0, go: mountain, camera: wide }]
+  - id: pray-8
+    say: have mercy on me, a sinner.
+    pad: 2.2
+  - id: pray-9
+    say: Amen.
+    pad: 1.4
+    cues: [{ at: 0, go: home, camera: wide, sister: cross-east, kid: cross }]
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What is the Jesus Prayer? Which sentence goes on the board? It asks Jesus for mercy. It is a recipe for soup. Or, it is a race to win?
+    ask:
+      choose:
+        - { text: "It asks Jesus for mercy.", say: "It asks Jesus for mercy" }
+        - { text: "It is a recipe for soup.", say: "It is a recipe for soup" }
+        - { text: "It is a race to win.", say: "it is a race to win" }
+      answer: 1
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? We can only pray the Jesus Prayer in church."
+        q: "True or false? We can only pray the Jesus Prayer in church."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, sister: think, kid: hands-back }, { at: in church, sister: stand, s1: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], sister: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What is, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, sister: hands-back }
+      - { at: It is a recipe, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, sister: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", sister: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, sister: stand }
+
+  - id: goodbye
+    say: Great remembering! Tonight, sit quietly and pray the Jesus Prayer. See you next time.
+    cues:
+      - { at: 0, camera: end, sister: stand, kid: stand, s1: stand, s2: hands-back }
+      - { at: Tonight, sister: pray-standing, kid: pray-standing, s1: pray-standing }
+      - { at: See you, sister: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: name, label: "Catechism of the Catholic Church (the name of Jesus)", url: "https://www.vatican.va/archive/ENG0015/__P1E.HTM" }
+  - { id: prayer, label: "Catechism of the Catholic Church (prayer to Jesus)", url: "https://www.vatican.va/archive/ENG0015/__P9F.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: The holy name of Jesus is at the heart of prayer. A blind man near Jericho called to Jesus for mercy, and Jesus healed him.
+    in: [lead-1, quote-1, explain-1, call-q]
+    quotes:
+      - { from: name, cite: CCC 435, text: "The name of Jesus is at the heart of Christian prayer." }
+      - { from: prayer, cite: CCC 2667, text: "the cry of the publican and the blind men begging for light" }
+    note: Luke 18:35-43, told in our own words.
+  - says: The words of the Jesus Prayer, and what they mean.
+    in: [lead-2, quote-2, explain-2, mercy-q, pray-1, pray-2, pray-3, pray-4, pray-5, pray-6, pray-7, pray-8, teach]
+    quotes:
+      - { from: name, cite: CCC 435, text: "Lord Jesus Christ, Son of God, have mercy on me, a sinner." }
+      - { from: prayer, cite: CCC 2667, text: "By it the heart is opened to human wretchedness and the Savior's mercy." }
+    note: The picture of mercy is the father who runs to his lost son, Luke 15.
+  - says: The Jesus Prayer comes to us from the Christian East, on a prayer rope, one prayer for each knot, again and again.
+    in: [lead-3, quote-3, explain-3, knot-q]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 694", text: "The Jesus Prayer is recited on a prayer cord" }
+      - { from: prayer, cite: CCC 2667, text: "transmitted by the spiritual writers of the Sinai, Syria, and Mt. Athos" }
+      - { from: prayer, cite: CCC 2667, text: "under many forms in East and West" }
+  - says: We can pray it anywhere, at all times.
+    in: [lead-4, quote-4, explain-4, when-q]
+    quotes:
+      - { from: prayer, cite: CCC 2668, text: "The invocation of the holy name of Jesus is the simplest way of praying always." }
+      - { from: prayer, cite: CCC 2668, text: 'This prayer is possible "at all times"' }
