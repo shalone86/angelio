@@ -393,8 +393,10 @@ videos:
   - id: what-are-the-stations-of-the-cross
     title: "The Stations of the Cross"
     course: pray
-    status: todo
-    replaces: [what-are-the-stations-of-the-cross]
+    status: done
+    lesson: pray-3d/10-the-stations-of-the-cross
+    old: [what-are-the-stations-of-the-cross]
+    note: "approved Dec 23, 2026"
     voxels:
       characters:
         - {slug: jesus-cross, label: Jesus carrying the cross, note: "Walking the Via Dolorosa (Stations 2–9)"}
@@ -411,8 +413,8 @@ videos:
 
   # ── Church history, East and West (each stop short, with its saint or pope) ──
   # · Early Church ·
-  - {id: history-pentecost, title: "Pentecost: the Church Is Born", course: history, era: early, status: todo}
-  - {id: history-peter-and-paul, title: "Saints Peter and Paul in Rome", course: history, era: early, status: todo}
+  - {id: history-pentecost, title: "Pentecost: the Church Is Born", course: history, era: early, status: done, lesson: history-3d/01-pentecost-the-church-is-born, note: "approved Dec 23, 2026"}
+  - {id: history-peter-and-paul, title: "Saints Peter and Paul in Rome", course: history, era: early, status: done, lesson: history-3d/02-peter-and-paul-in-rome, note: "approved Dec 23, 2026"}
   - {id: history-the-martyrs, title: "The Martyrs: Saint Perpetua", course: history, era: early, status: todo}
   - {id: history-constantine, title: "Constantine: the Church Set Free", course: history, era: early, status: todo, note: "313"}
   - {id: history-nicaea, title: "The Council of Nicaea and the Creed", course: history, era: early, status: todo, note: "325; St Nicholas, St Athanasius"}

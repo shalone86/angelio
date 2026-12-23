@@ -955,6 +955,8 @@
     "pray-standing": { 3: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "s"], [0, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, 0, 1, "s"]] }, 2: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "s"], [0, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, 0, 1, "s"]] } },
     // both hands out in front, holding something up between them (`holds: { bread: jesus }`)
     "hold-out": { 3: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 0, 2, "h"]] }, 2: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 0, 2, "h"]] } },
+    // the same one row lower, for a woman whose hair or veil hangs in front of her shoulders (`hold-out` is refused there)
+    "hold-low": { 3: { both: [[-2, 0, 0, "s"], [-2, -1, 0, "s"], [-2, -1, 1, "s"], [-2, -1, 2, "h"]] } },
   };
   // A beard covers the place under the chin (the pose was refused, so a bearded man just stood): his hand is on the beard.
   const BEARD_THINK = { R: [[-2, 0, 0, "s"], [-1, -1, 1, "s"], [-1, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "h"]] };
@@ -1281,7 +1283,7 @@
         const m = build(f, 1); made[id] = [m, f1 ? build(f1, 1) : m];
         if (id === "hold-out" && opts.walks && !opts.angel) { const a = strideOf(f, opts.eyes, -1), b = strideOf(f1 || f, opts.eyes, 1); if (a && b) made["carry"] = [build(a, 1), build(b, 1)]; }   // walking with something in his hands
         // the thing he holds is between his two hands, and dips with them
-          if (id === "hold-out") [f, f1].forEach((g, i) => { const E = (g || []).filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()); if (E.length) made[id][i].userData.hand = [E.reduce((a, c) => a + c[0], 0) / E.length * V, (Math.max(...E.map((c) => c[1])) - 3) * V, (Math.max(...E.map((c) => c[2])) + 0.5) * V]; });
+        if (id === "hold-out" || id === "hold-low") [f, f1].forEach((g, i) => { const E = (g || []).filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()); if (E.length) made[id][i].userData.hand = [E.reduce((a, c) => a + c[0], 0) / E.length * V, (Math.max(...E.map((c) => c[1])) - (id === "hold-low" ? 4 : 3)) * V, (Math.max(...E.map((c) => c[2])) + 0.5) * V]; });
       }
     }
     const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat()])];

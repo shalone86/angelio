@@ -46,6 +46,27 @@ const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
       });
       gridOf.set(scene, g); return g;
     };
+    // raised ground (a hillside, a bank, a step) made as one mesh: the tops of it, in a grid of 0.1, so feet that walk into it are found
+    const topsOf = new Map();
+    const tops = (scene) => {
+      if (topsOf.has(scene)) return topsOf.get(scene);
+      const people = new Set(Object.values(st.cast).map((a) => a.group)), g = new Map(), P3 = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+      scene.traverse((o) => {
+        if (!o.isMesh || o.isInstancedMesh || !o.visible || o.material.transparent || !o.geometry.attributes.position) return; for (let x = o; x; x = x.parent) if (!x.visible || people.has(x) || x.userData.box) return;
+        const pos = o.geometry.attributes.position, ix = o.geometry.index, m = ix ? ix.count : pos.count;
+        for (let i = 0; i + 2 < m; i += 3) {
+          for (let k = 0; k < 3; k++) P3[k].fromBufferAttribute(pos, ix ? ix.getX(i + k) : i + k).applyMatrix4(o.matrixWorld);
+          const [a, b, c] = P3, y = a.y; if (y < 0.12 || y > 1.2 || Math.abs(b.y - y) > 0.01 || Math.abs(c.y - y) > 0.01) continue;
+          const up = (b.z - a.z) * (c.x - a.x) - (b.x - a.x) * (c.z - a.z), area = Math.abs(up); if (up <= 0 || area < 1e-6) continue;
+          const x0 = Math.max(-6, Math.min(a.x, b.x, c.x)), x1 = Math.min(6, Math.max(a.x, b.x, c.x)), z0 = Math.max(-8, Math.min(a.z, b.z, c.z)), z1 = Math.min(6, Math.max(a.z, b.z, c.z));
+          for (let X = Math.floor(x0 * 10); X <= Math.floor(x1 * 10); X++) for (let Z = Math.floor(z0 * 10); Z <= Math.floor(z1 * 10); Z++) {
+            const px = (X + 0.5) / 10, pz = (Z + 0.5) / 10, s1 = (b.x - a.x) * (pz - a.z) - (b.z - a.z) * (px - a.x), s2 = (c.x - b.x) * (pz - b.z) - (c.z - b.z) * (px - b.x), s3 = (a.x - c.x) * (pz - c.z) - (a.z - c.z) * (px - c.x);
+            if (!((s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0))) continue; const k = X + "," + Z; (g.get(k) || g.set(k, []).get(k)).push(y);
+          }
+        }
+      });
+      topsOf.set(scene, g); return g;
+    };
     let n = 0;
     const note = (k, t, c) => { const s = P.timeline.sections.find((x) => t >= x.t0 && t < x.t1); const e = (bad[k] ??= { c: 0, at: new Set() }); e.c = Math.max(e.c, c); e.at.add((s?.id ?? "?") + "@" + Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0")); };
     for (const t of times) for (const idle of [t, t + 4.7]) {
@@ -66,6 +87,10 @@ const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
         if (c > 0) note(`staff or raised hand of ${w.k} in his head (${Math.round(deep * 100)}% of a voxel deep)`, t, c);
         let k = 0, hit = ""; for (const a of w.all) for (const b of boxes(st.scene)) { if (b.ground || !b.o.visible) continue; q.set(a.x, a.y, a.z).applyMatrix4(b.inv); if (Math.abs(q.x) < b.s[0] + 0.06 && Math.abs(q.y) < b.s[1] + 0.06 && Math.abs(q.z) < b.s[2] + 0.06) { k++; const p = b.o.getWorldPosition(v); hit = [p.x, p.y, p.z].map((n) => n.toFixed(1)) + " size " + b.s.map((n) => (n * 2).toFixed(2)); break; } }
         if (k) note(`${w.k} in the scenery (${hit})`, t, k);
+        // feet in the ground: his lowest voxels with raised ground above them
+        const T = tops(st.scene), low = Math.min(...w.all.map((c) => c.y)); let sunk = 0, by = 0;
+        for (const c of w.all) if (c.y < low + 0.05) { const h = Math.max(0, ...(T.get(Math.floor(c.x * 10) + "," + Math.floor(c.z * 10)) || []).filter((y) => y - c.y < 0.9)) - c.y; if (h > 0.1) { sunk++; by = Math.max(by, h); } }
+        if (sunk) note(`feet of ${w.k} in raised ground`, t, sunk);
         // rocks: his voxels (about 0.15) with a scenery voxel well inside them
         const g = grid(st.scene); let r = 0, where = "";
         for (const c of w.all) { if (c.y < 0.12) continue; const X = Math.floor(c.x / 0.3), Y = Math.floor(c.y / 0.3), Z = Math.floor(c.z / 0.3); let f = 0;

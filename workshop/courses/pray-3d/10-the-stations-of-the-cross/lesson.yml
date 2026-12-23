@@ -1,0 +1,376 @@
+# "How We Pray" lesson 10, a 3D click-along (Dec 23, 2026). Home base is Sister's garden. It cuts away (kits/stations.js) to the side aisle of a
+# Latin church with the stations on its wall; to an old street in Jerusalem, once with pilgrims of long ago and once on the first Good Friday
+# (Jesus, his Mother, Simon of Cyrene, Veronica); to a hillside with all fourteen stations; to a bright Eastern church where people honor the Cross; to Good Friday
+# (the-cross.js) and the Easter garden. Then the short prayer of the Stations, slowly. No intro or outro. Computer voice.
+title: "The Stations of the Cross"
+slug: the-stations-of-the-cross
+status: reviewed
+course: pray-3d
+number: 10
+excerpt: >-
+  What the fourteen Stations of the Cross are, how they began, who helped Jesus on the way, and why we pray them. Then we pray the short prayer of the Stations, slowly. For kids.
+watch_id: the-stations-of-the-cross-3d
+kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, risen, life-of-jesus, how-we-live, mercy, mary, doing-good, how-we-pray, stations]
+kicker: How We Pray · Lesson 10
+voice:
+  speaker: "qwen:pray"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#3d2470", "#8a4fb0", "#ffe2a0"]
+  title: "The Stations of the Cross"
+  cam: [0.0, 0.08, 1.0]
+  zoom: 1.6
+  lower: 26
+  hero:
+    # the cross lies at his shoulder as in the lesson: 0.458 out and 0.55 up from the middle of his feet, times his size
+    - { kit: heavy-cross, lean: 0.243, scale: 1.9, pos: [1.17, 1.045, -0.432], face: 1.0 }
+    - { figure: jesus-cross-idle, size: 1.9, pos: [0.7, 0, 0.3], face: 1.0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: simon-cyrene-carry-idle, size: 1.9, pos: [-1.457, 0, -1.086], face: 1.0, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5636" } }
+
+stage:
+  set: sisters-garden
+  cast:
+    sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#c99468", dress: "#e07a4a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#e0b858", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4a86c8", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", dress: "#f0c040", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "The Stations" }
+  away:
+    church:
+      set: stations-church
+      cast:
+        server-c: { body: man, figure: server-cross-idle, mark: cross-in, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b088" } }
+        c-mom: { body: woman, figure: woman-veil-idle, mark: in-1, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3f7aa8", belt: "#2a2a40", shoes: "#3a2a20" } }
+        c-boy: { body: child, figure: child-idle, mark: in-2, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8a030", shoes: "#3a2a20" } }
+        c-girl: { body: child-girl, figure: child-girl-idle, mark: in-3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#d8609a", shoes: "#3a2a20" } }
+        c-opa: { body: man, figure: old-man-idle, mark: in-4, poses: { sheet: old-man-poses }, look: { eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a7a5a", belt: "#3a2820", shoes: "#2e2420" } }
+        c-dad: { body: man-beard, figure: man-beard-idle, mark: g5, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c08a5a", shirt: "#8a3f5a", belt: "#2a2020", shoes: "#2a2020" } }
+        c-teen: { body: woman, figure: woman-idle, mark: g6, size: 0.92, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#a8582a", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#5a9a7a", belt: "#3a4a3a", shoes: "#3a2a20" } }
+    pilgrims:
+      set: jerusalem-way
+      pilgrims: true
+      cast:
+        p-man: { body: man-beard, figure: joseph-idle, mark: p1-in, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        p-gran: { body: woman, figure: old-woman-idle, mark: p2-in, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#c08850", dress: "#6a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        p-woman: { body: woman, figure: woman-veil-idle, mark: p3-in, recolor: { "#f4efe6": "#e0b45a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a8443a", belt: "#4a3020", shoes: "#5a4030" } }
+        p-shep: { body: man, figure: shepherd-idle, mark: p4-in, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#7a8a4a", shoes: "#5a3b26" } }
+        p-woman2: { body: woman, figure: woman-veil-idle, mark: p5-in, recolor: { "#f4efe6": "#8ab0c8" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4a5a8a", belt: "#2a2a40", shoes: "#3a2a20" } }
+    hill:
+      set: stations-hill
+      cast:
+        friar: { body: man, figure: monk-brown-idle, mark: friar, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+        h-mom: { body: woman, figure: woman-veil-idle, mark: h2, pose: pray-standing, recolor: { "#f4efe6": "#f0e2c0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a6a9a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        h-girl: { body: child-girl, figure: child-girl-idle, mark: h1, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#c8504a", shoes: "#3a2a20" } }
+        h-opa: { body: man, figure: old-man-idle, mark: h4, poses: { sheet: old-man-poses }, pose: hands-back, look: { eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#8a6a3a", belt: "#3a2820", shoes: "#2e2420" } }
+        h-boy: { body: child, figure: child-idle, mark: h5, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a48", shirt: "#e8c040", shoes: "#3a2a20" } }
+    east:
+      set: stations-east
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-e, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#9a2434" } }
+        bow-e: { body: man-beard, figure: man-beard-idle, mark: e0, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        gma-e: { body: grandmother, figure: grandmother-idle, mark: e1, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        mom-e: { body: woman, figure: woman-idle, mark: e3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        girl-e: { body: child-girl, figure: child-girl-idle, mark: e4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c99468", dress: "#f0b632", shoes: "#2a2020" } }
+      props:
+        cross-e: { kit: flower-cross, mark: tetrapod }
+    way:
+      set: jerusalem-way
+      cast:
+        jesus-w: { body: man-beard, figure: jesus-cross-idle, mark: jesus-in, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-w: { body: woman, figure: mary-idle, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        john-w: { body: man, figure: john-fisherman-idle, mark: john, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        simon-in: { body: man-beard, figure: simon-cyrene-idle, mark: tail-in, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5636" } }
+        simon: { body: man-beard, figure: simon-cyrene-carry-idle, mark: tail-1, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5636" } }
+        veronica: { body: woman, figure: st-veronica-idle, mark: veronica-in, poses: { sheet: st-veronica-poses }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        soldier: { body: man, figure: roman-soldier-idle, mark: soldier, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+    friday:
+      set: good-friday
+      cast:
+        jesus-x: { body: man-beard, figure: jesus-crucified, mark: cross-jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        thief-l: { body: man, figure: thief-crucified, mark: cross-left, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        thief-r: { body: man-beard, figure: thief-beard-crucified, mark: cross-right, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        mary-x: { body: woman, figure: mary-idle, mark: mary, pose: pray, eyes: sad, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        john-x: { body: man, figure: john-fisherman-idle, mark: john, pose: pray-standing, eyes: sad, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        mag-x: { body: woman, figure: mary-magdalene-idle, mark: woman-1, poses: { sheet: mary-magdalene-poses }, pose: pray-standing, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+        w-x: { body: woman, figure: woman-veil-idle, mark: woman-2, recolor: { "#f4efe6": "#6a7a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#5a6a7a", belt: "#2a2020", shoes: "#2a2020" } }
+    easter:
+      set: stations-easter
+      cast:
+        jesus-e: { body: man-beard, figure: jesus-risen-orans, mark: risen, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mag-e: { body: woman, figure: mary-magdalene-idle, mark: near-l, poses: { sheet: mary-magdalene-poses }, pose: kneel, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+        w-e: { body: woman, figure: woman-veil-idle, mark: near-r, pose: pray-standing, recolor: { "#f4efe6": "#7a8ab0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#4a5a7a", belt: "#2a2020", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  # 1. What the Stations are
+  - id: lead-1
+    say: Hello, dear friends! Today we take a walk with Jesus. We call it the Stations of the Cross! The Catechism says
+    cues:
+      - { at: 0, camera: wide, card: none, show: [sister, kid, board], sister: wave, kid: hands-back }
+      - { at: Today we, sister: stand }
+      - { at: We call, camera: talk, sister: think, kid: stand }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-1
+    say: Christian prayer loves to follow the way of the cross in the Savior's steps.
+    quote: { cite: Catechism 2669, highlight: the way of the cross }
+    cues:
+      - { at: 0, card: quote, sister: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Our Savior is Jesus. In this church there are fourteen pictures, each one with a little cross.
+      A station is a place to stop. We walk to it, we look, and we pray. We go with Jesus on his way to the cross.
+    cues:
+      - { at: 0, go: church, camera: wide }
+      - { at: We walk, server-c: { walk: cross-by }, c-mom: { walk: g1 }, c-boy: { walk: g2 }, c-girl: { walk: g3 }, c-opa: { walk: g4 } }
+      - { at: and we pray, c-mom: pray-standing, c-girl: pray-standing }
+      - { at: We go with, c-boy: kneel, c-opa: hands-back }
+
+  - id: how-many-q
+    say: "How many Stations of the Cross are there? two, fourteen, or a million?"
+    ask:
+      choose:
+        - { text: "Two", say: "two" }
+        - { text: "Fourteen, each with a cross", say: "fourteen" }
+        - { text: "A million", say: "a million" }
+      answer: 2
+      recap: { say: "How many Stations of the Cross are there? two, fourteen, or a million?", q: "How many Stations of the Cross are there?", cues: [{ at: 0, sister: think, kid: think }, { at: a million, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
+
+  # 2. How they began
+  - id: lead-2
+    say: Fourteen! How did they begin? Long ago, Christians went to Jerusalem, to walk where Jesus walked. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: How did, sister: think }
+      - { at: Long ago, go: pilgrims, camera: pilgrims, p-man: { walk: p1 }, p-gran: { walk: p2 }, p-woman: { walk: p3 }, p-shep: { walk: p4 }, p-woman2: { walk: p5 } }
+
+  - id: quote-2
+    say: Pilgrimages evoke our earthly journey toward heaven.
+    quote: { cite: Catechism 2691, highlight: journey toward heaven }
+    cues:
+      - { at: 0, card: quote, camera: card, ease: 5, p-gran: pray-standing, p-shep: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      A pilgrimage is a trip to a holy place, to pray. But for many people, Jerusalem was too far away.
+      So Christians made the way of Jesus close to home! The Franciscans, the brothers of Saint Francis, helped to spread it.
+      Many Roman Catholics pray it on the Fridays of Lent. Some Eastern Catholics pray it as well.
+      And the East has its own beautiful services to honor the Cross.
+    cues:
+      - { at: 0, p-woman: pray-standing }
+      - { at: So Christians, go: hill, camera: wide }
+      - { at: The Franciscans, friar: point }
+      - { at: Many Roman, friar: pray-standing, camera: card, ease: 6 }
+      - { at: And the East, go: east, camera: honor }
+      - { at: services to, bow-e: cross-east, gma-e: pray-standing }
+
+  - id: why-home-q
+    say: "Why did people make the stations close to home? Jerusalem was far away, they lost a sheep, or it was raining?"
+    ask:
+      choose:
+        - { text: "Jerusalem was far away", say: "Jerusalem was far away" }
+        - { text: "They lost a sheep", say: "they lost a sheep" }
+        - { text: "It was raining", say: "it was raining" }
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, sister: think, kid: hands-back }
+
+  # 3. Who helped Jesus
+  - id: lead-3
+    say: Yes! And who helped Jesus on the way? The Catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-3
+    say: Christ invites his disciples to follow him by taking up their cross
+    quote: { cite: Catechism 1506, highlight: follow him }
+    cues:
+      - { at: 0, card: quote, sister: hands-back, kid: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Look, Jesus carries his cross. His Mother, Mary, comes to meet him. She stays close to him.
+      Then Simon of Cyrene comes, and he carries the cross with Jesus. The Bible tells us about Simon.
+      And here is Veronica! She wipes the face of Jesus with her veil. She is not in the Bible. Christians have told her story for a very long time.
+    cues:
+      - { at: 0, go: way, camera: wide, holds: { cross: jesus-w, veil: veronica }, jesus-w: { walk: jesus-1 } }
+      - { at: His Mother, mary-w: { eyes: sad } }
+      - { at: She stays, mary-w: pray-standing }
+      - { at: Then Simon, simon-in: { walk: tail-1 } }
+      - { at: he carries, hide: [simon-in], show: [simon], light: way.lift }
+      - { at: The Bible, jesus-w: { walk: jesus-2, speed: 0.6 }, simon: { walk: tail-2, speed: 0.6 }, mary-w: { walk: mary-2, pose: pray-standing } }
+      - { at: And here, veronica: { walk: veronica } }
+      - { at: She is not, light: way.face }
+      - { at: Christians have, veronica: { walk: veronica-show } }
+
+  - id: who-q
+    say: "Who carried the cross with Jesus? Goliath, a king, or Simon of Cyrene?"
+    ask:
+      choose:
+        - { text: "Goliath", say: "Goliath" }
+        - { text: "A king with a gold crown", say: "a king" }
+        - { text: "Simon of Cyrene", say: "Simon of Cyrene" }
+      answer: 3
+      recap: { say: "Who carried the cross with Jesus? Goliath, a king, or Simon of Cyrene?", q: "Who carried the cross with Jesus?", cues: [{ at: 0, sister: hands-back, kid: stand }, { at: a king, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
+
+  # 4. Why we pray it
+  - id: lead-4
+    say: Simon! So why do we pray the Stations? An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: So why, sister: think }
+      - { at: An Eastern, sister: point }
+
+  - id: quote-4
+    say: The Cross is the sign of Christ's victory over sin and death, the manifestation of God's love for us.
+    quote: { cite: "Christ – Our Pascha 641", highlight: God's love for us }
+    cues:
+      - { at: 0, card: quote, sister: hands-back, kid: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      The Cross shows us how much God loves us. Jesus gave his life for every one of us, because he loves us.
+      We thank him, and we stay with him. And the way doesn't end at the tomb. Jesus rose from the dead! He is alive!
+    cues:
+      - { at: 0, go: friday, camera: wide }
+      - { at: And the way, go: easter, camera: risen, light: tomb.stone }
+
+  - id: why-q
+    say: "Why did Jesus give his life for us? because he was lost, because he loves us, or because he was sleepy?"
+    ask:
+      choose:
+        - { text: "He was lost", say: "because he was lost" }
+        - { text: "He loves every one of us", say: "because he loves us" }
+        - { text: "He was sleepy", say: "because he was sleepy" }
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, sister: stand, kid: hands-back }
+
+  - id: pray-in
+    say: >-
+      At each station, we say a short prayer. When we adore Jesus, we tell him, you are God!
+      When we say redeemed, we mean that he set us free from sin. Now we pray it slowly, and you can pray with us!
+    pad: 0.7
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: When we adore, sister: think }
+      - { at: When we say, sister: point }
+      - { at: Now we pray, sister: pray-standing, kid: pray-standing }
+
+  - id: pray-1
+    say: We adore you, O Christ,
+    pad: 2.0
+    cues: [{ at: 0, go: church, camera: pray, c-mom: { walk: g1, pose: kneel }, c-girl: { walk: g3, pose: kneel }, c-boy: { walk: g2, pose: kneel }, c-opa: { walk: g4, pose: pray-standing } }]
+  - id: pray-2
+    say: and we praise you,
+    pad: 1.8
+  - id: pray-3
+    say: because by your holy cross
+    pad: 2.0
+  - id: pray-4
+    say: you have redeemed the world.
+    pad: 2.2
+
+  - id: teach
+    say: >-
+      Now you're the teacher. Which sentence goes on the board? The Stations are a race. The Stations are a walk with Jesus. Or, the Stations are a train ride?
+    ask:
+      choose:
+        - { text: "The Stations are a race.", say: "The Stations are a race" }
+        - { text: "The Stations are a walk with Jesus.", say: "The Stations are a walk with Jesus" }
+        - { text: "The Stations are a train ride.", say: "the Stations are a train ride" }
+      answer: 2
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? Jesus stayed in the tomb."
+        q: "True or false? Jesus stayed in the tomb."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, sister: think, kid: hands-back }, { at: stayed, sister: stand, s1: hands-back }]
+      then: { kid: reach, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], sister: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: stand, s2: hands-back }
+      - { at: Now you're, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, sister: hands-back }
+      - { at: a train ride, s1: think }
+
+  - id: taught
+    say: Your class learned it! You are a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, sister: stand, s1: wave, s2: stand }
+      - { at: You are, sister: point, s1: arms-crossed }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, sister: stand }
+
+  - id: goodbye
+    say: Great remembering! When you see the stations in a church, stop and pray with Jesus. See you next time!
+    cues:
+      - { at: 0, camera: end, sister: stand, kid: stand, s1: stand, s2: hands-back }
+      - { at: stop and, sister: cross-east, kid: pray-standing, s2: pray-standing }
+      - { at: See you, sister: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: way, label: "Catechism of the Catholic Church (prayer to Jesus, the way of the cross)", url: "https://www.vatican.va/archive/ENG0015/__P9F.HTM" }
+  - { id: places, label: "Catechism of the Catholic Church (places favorable for prayer)", url: "https://www.vatican.va/archive/ENG0015/__P9H.HTM" }
+  - { id: sick, label: "Catechism of the Catholic Church (taking up our cross)", url: "https://www.vatican.va/archive/ENG0015/__P4K.HTM" }
+  - { id: sacrifice, label: "Catechism of the Catholic Church (Christ offered himself for our sins)", url: "https://www.vatican.va/archive/ENG0015/__P1O.HTM" }
+  - { id: encyclopedia, label: "Catholic Encyclopedia, Way of the Cross (1912)", url: "https://www.newadvent.org/cathen/15569a.htm" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: The Stations are fourteen pictures or crosses, in a church or outdoors, where we stop and pray with Jesus on his way to the cross.
+    in: [lead-1, quote-1, explain-1, how-many-q, teach]
+    quotes:
+      - { from: way, cite: CCC 2669, text: "Christian prayer loves to follow the way of the cross in the Savior's steps." }
+      - { from: way, cite: CCC 2669, text: "trace the way of Jesus, who by his holy Cross has redeemed the world." }
+      - { from: encyclopedia, cite: Catholic Encyclopedia, text: "fourteen are now prescribed by authority" }
+      - { from: encyclopedia, cite: Catholic Encyclopedia, text: "It is carried out by passing from Station to Station, with certain prayers at each" }
+  - says: Pilgrims walked the way of Jesus in Jerusalem; those who could not go made it at home; the Franciscans helped spread it.
+    in: [lead-2, quote-2, explain-2, why-home-q]
+    quotes:
+      - { from: places, cite: CCC 2691, text: "Pilgrimages evoke our earthly journey toward heaven" }
+      - { from: encyclopedia, cite: Catholic Encyclopedia, text: "in order to satisfy the devotion of those who were hindered from making the actual" }
+      - { from: encyclopedia, cite: Catholic Encyclopedia, text: "The custom originated with the" }
+      - { from: cop, cite: Christ – Our Pascha 641, text: "we venerate the Cross by prostrating ourselves before it and kissing it." }
+    note: Pilgrims came from the time of Constantine (300s); the Stations in their present form are from the 1400s to 1700s. "Long ago" says no more than that. Friday in Lent is the common Roman Catholic custom.
+  - says: On the way his Mother meets him, Simon of Cyrene carries the cross with him, and Veronica wipes his face.
+    in: [lead-3, quote-3, explain-3, who-q]
+    quotes:
+      - { from: sick, cite: CCC 1506, text: "Christ invites his disciples to follow him by taking up their cross" }
+      - { from: encyclopedia, cite: Catholic Encyclopedia, text: "Christ's face is wiped by Veronica" }
+    note: Simon is in Matthew 27:32, Mark 15:21 and Luke 23:26. That Mary meets him on the road is the fourth station (John 19:25 has her at the cross). Veronica is not in the Bible, and the lesson says so.
+  - says: Jesus gave his life for all of us because he loves us, and he rose from the dead.
+    in: [lead-4, quote-4, explain-4, why-q]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 641, text: "The Cross is the sign of Christ’s victory over sin and death, the manifestation of God’s love for us." }
+      - { from: sacrifice, cite: CCC 616, text: "He knew and loved us all when he offered his life." }
+  - says: The prayer said at each station; to adore is to worship God, redeemed means set free from sin.
+    in: [pray-in, pray-1, pray-2, pray-3, pray-4]
+    quotes:
+      - { from: way, cite: CCC 2669, text: "by his holy Cross has redeemed the world" }
