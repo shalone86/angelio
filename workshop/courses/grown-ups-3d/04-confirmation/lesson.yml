@@ -1,10 +1,11 @@
 # The fourth grown-up lesson (Dec 22, 2026), for catholiccourses.org: Confirmation. His words that day: "Let's work
 # on videos now and try to get the site all filled in."
-# **Status: he passed the script and its five questions Dec 22 ("All good, make the voices").** Not staged yet.
-# Plan for the staging once he passes the script (reuse first): his Latin church with the tall people; an Eastern
-# church for Chrismation; the gallery with a painting of Pentecost. New things it would need: a bishop in the tall
-# style (his normal-size bishop has the pose already: `bishop-mass-bless`, the hand held out to anoint) and the
-# vessel of chrism (both go on his Drawings checklist).
+# **Status: he passed the script and its five questions Dec 22 ("All good, make the voices"). Staged Dec 23: waiting
+# for his approval of the video.**
+# Every place is reused (the kids lessons' sets, with the tall people): the Latin church set up for Confirmation
+# (`confirmation-church`), the Eastern church for Chrismation (`chrismation-church`), the Easter Vigil of the Baptism
+# lesson (`baptism-light`: a priest confirms the adult he has baptized), and the gallery with a Pentecost from his
+# own Free Catholic Gallery. The host is the adult who was never confirmed: he receives it at the end.
 # No intro or outro (his to write if he wants them).
 title: Confirmation
 slug: confirmation
@@ -14,7 +15,7 @@ number: 4
 excerpt: >-
   What Confirmation is, what the anointing means, what it gives, why West and East give it at different ages, and
   why it is not a graduation. For teens and adults.
-kits: [latin, east, places, gallery, missal]
+kits: [believe, places-bible, places-world, latin, east, town, places, ascension, pentecost, risen, how-we-live, sacraments, gallery, missal]
 kicker: The Seven Sacraments
 cards: missal                  # the grown-up card look (three/README.md)
 quotes: motion                   # each quotation takes the whole picture (his picks, Dec 22, 2026)
@@ -23,25 +24,143 @@ voice:                         # the series' host voice: his calm storyteller ma
   speed: 0.9
 # no music in the grown-up lessons (his note, Dec 22, 2026: "a bit distracting")
 
+images:
+  pentecost: { file: images/pentecost.jpg, credit: "Workshop of Bernard van Orley, Pentecost (about 1515–1525). The Free Catholic Gallery (sdcason.com)" }
+
+stage:
+  smooth: true                 # one skin a person, no grid between the blocks (docs/3d-tricks.md)
+  # the Latin church in red, the chrism on its table by the steps, the floor before the steps clear
+  set: confirmation-church
+  caravaggio: { from: [-2.8, 3.6, 1.6], at: [0.1, 1.0, -0.4], power: 1.9, angle: 0.62, keep: 0.3, bounce: [0.5, 0.9, 0.4] }
+  marks:
+    b0: { pos: [0, 0.3, -2.1], face: 0 }                    # the bishop before the altar
+    bt: { pos: [1.3, 0.1, -1.64], face: 0 }                 # behind the chrism table, on the first step, turned to the people
+    b1: { pos: [0.63, 0, -0.36], face: -1.45 }              # at the candidate's side: his thumb to the forehead from the side, the face clear
+    c0: { pos: [0.17, 0, 3.3], face: 3.1416 }               # up the aisle, her sponsor a step behind
+    g0: { pos: [-0.17, 0, 3.9], face: 3.1416 }
+    c1: { pos: [0.1, 0, -0.5], face: 0.1 }                  # before the bishop, turned to the people
+    g1: { pos: [-0.16, 0, -0.88], face: 0.66 }              # her sponsor behind her, a hand on her right shoulder
+    b2: { pos: [0.63, 0, -0.36], face: -0.35 }              # the bishop turned to the people
+    c2: { pos: [-1.5, 0, 0.35], face: 0.6 }                 # confirmed: aside, at prayer
+    g2: { pos: [-2.0, 0, 0.15], face: 0.6 }
+    h0: { pos: [0.17, 0, 3.3], face: 3.1416 }               # the host comes up the aisle in his turn, his sponsor behind him
+    e0: { pos: [-0.17, 0, 3.9], face: 3.1416 }
+  shots:
+    title: { pos: [0.3, 1.7, 1.2], look: [0.25, 1.3, -2.1] }          # the bishop before the altar, the chrism at the right
+    aisle: { pos: [-1.6, 1.6, -0.9], look: [-0.2, 1.0, 1.6] }         # from the sanctuary: the two who walk up the aisle
+    all: { pos: [0.1, 2.0, 3.4], look: [0.0, 0.95, -0.6] }            # everyone before the steps
+    oil: { pos: [1.85, 1.4, -0.1], look: [1.36, 1.1, -1.5] }          # the chrism on its table, the bishop behind it
+    seal: { pos: [-0.25, 1.4, 1.2], look: [0.3, 1.15, -0.45] }        # the bishop's thumb on the forehead
+    face: { pos: [0.0, 1.25, 0.5], look: [-0.1, 1.08, -0.5] }          # the one confirmed, close
+    bishop: { pos: [0.15, 1.3, 1.25], look: [0.63, 1.2, -0.36] }      # the bishop, from the front
+    pray: { pos: [-1.2, 1.3, 2.3], look: [-1.76, 1.0, 0.25] }         # the two aside, at prayer
+    ask: { pos: [-0.6, 0.95, 4.1], look: [-0.6, 0.1, -0.5] }          # a true or false: the two at prayer at the left, the bishop at the right, their heads along the top (a phone puts the question higher)
+    ask-c: { pos: [-0.25, 0.95, 2.2], look: [0.2, 0.72, -0.45] }      # three answers while three stand together: their faces above the cards
+    ask-t: { pos: [-0.25, 0.95, 3.7], look: [0.2, 0.2, -0.45] }       # a true or false while three stand together: their heads along the top
+    ask-b: { pos: [-0.5, 1.35, 1.6], look: [-0.1, 1.3, -0.36] }       # a list of long answers (upper left): the bishop low at the right
+    end: { pos: [0.9, 1.6, 4.0], look: [1.84, 1.0, -0.4] }            # the last picture: the three in the left half, the list of answers at the right
+  # who may touch whom (the whole lesson's list is read here, the other scenes' people too)
+  touch: [[bishop, cand], [godma, cand], [bishop, host], [elder, host], [bishop, the chrism table],
+          [priest-e, godma-e], [priest-l, neo], [priest-c, the confessional], [host-c, the confessional]]
+  cast:
+    # each person's own skin and hair (his note, Dec 22, 2026); the bishop in red, the color of the Holy Spirit
+    bishop: { body: man, figure: tall-bishop-idle, size: 1.1163, mark: b0, look: { skin: "#a9703f", hair: "#d8d8dc" }, recolor: { "#e6d5a0": "#a3262c" } }
+    cand: { body: woman, figure: tall-woman-idle, size: 0.9, mark: c0, look: { skin: "#c99263", hair: "#1c1410" }, recolor: { "#8a3a48": "#3f5f8a", "#803643": "#3b5880", "#71303b": "#344e71", "#662b36": "#2f4766", "#612932": "#2c4361" } }   # a girl of fifteen
+    godma: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: g0, look: { skin: "#b9824f", hair: "#14100e" } }      # her sponsor: her godmother
+    host: { body: man, figure: tall-host-idle, size: 0.9302, mark: h0, hidden: true }           # the host, as in every lesson: the adult who was never confirmed
+    elder: { body: man, figure: tall-groom-idle, size: 0.9302, mark: e0, hidden: true, look: { skin: "#8a5a36", hair: "#b8b8bc", eyes: "#120b07" }, recolor: { "#1b1b23": "#474c58", "#15151b": "#3d414c", "#21212b": "#525866", "#16161c": "#3f434e", "#18181f": "#434752", "#34343f": "#646b7a" } }   # his sponsor, in his Sunday suit
+  away:
+    # a picture gallery: Pentecost
+    gallery:
+      set: gallery
+      caravaggio: { from: [-2.8, 3.3, 2.4], at: [-0.6, 0.9, -0.9], power: 1.5, angle: 0.55, keep: 0.6, bounce: [-0.3, 0.3, 0.2] }
+      marks:
+        stand: { pos: [-0.75, 0, -0.9], face: 2.4 }                     # left of the painting, turned to it
+      shots:
+        room: { pos: [-1.0, 1.35, 2.3], look: [0.15, 1.2, -2.0] }       # the host whole, the painting beside him
+        dove: { pos: [0.5, 1.95, -1.5], look: [0.5, 1.95, -2.49] }      # the dove in its ring of cloud
+        mary: { pos: [0.5, 1.35, -1.25], look: [0.5, 1.35, -2.49] }     # Mary and the apostles, the flames over their heads
+      cast:
+        host-g: { body: man, figure: tall-host-idle, size: 0.9302, mark: stand }
+      props:
+        art: { kit: painting, mark: painting, image: pentecost, w: 1.25, h: 1.6 }     # as tall as it is: 1686 × 2154
+    # an Eastern Catholic church: Chrismation at once after Baptism
+    east:
+      set: chrismation-church
+      water: real
+      baby: { size: 0.42, grip: [-0.75, -0.1, 0.02] }    # the kids lessons' child, smaller, and across both of a tall godmother's arms
+      caravaggio: { from: [-2.9, 3.6, 2.6], at: [0, 1.0, 0.9], power: 1.6, angle: 0.62, keep: 0.34, bounce: [0.4, 0.8, 1.6] }
+      marks:
+        pe0: { pos: [-0.55, 0, 1.4], face: 1.2 }                # the priest, a step away
+        pe: { pos: [-0.02, 0, 1.1], face: 1.5708 }                # the priest at the child's head, his hand to the forehead from the side
+        ge: { pos: [0.42, 0, 0.95], face: 0 }                   # the godmother holds the child, turned to the people
+      shots:
+        oil: { pos: [1.3, 1.4, 2.45], look: [0.12, 0.93, 1.0] }      # from the right: the priest from the front, the godmother and the child
+        family: { pos: [0.0, 2.1, 5.2], look: [0.0, 0.9, 0.5] }
+        ask: { pos: [0.0, 2.1, 5.2], look: [0.0, 1.75, 0.5] }
+      cast:
+        priest-e: { body: man, figure: tall-priest-east-idle, size: 0.9302, mark: pe0, look: { skin: "#c99263", hair: "#2b2b30" } }
+        godma-e: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: ge, pose: hold, look: { skin: "#f0c69a", hair: "#8a4a22" }, recolor: { "#8a3a48": "#3f5f8a", "#803643": "#3b5880", "#71303b": "#344e71", "#662b36": "#2f4766", "#612932": "#2c4361" } }
+        father-e: { body: man, figure: tall-host-idle, size: 0.9302, mark: kin-l, look: { skin: "#d9a877", hair: "#2e1c10" }, recolor: { "#3f6796": "#7a5236", "#3b608c": "#724d32", "#325278": "#61412b", "#2f4d70": "#5b3d28" } }
+        mother-e: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: kin-r, look: { skin: "#e2b085", hair: "#3a2418" }, recolor: { "#8a3a48": "#5f6a3c", "#803643": "#586238", "#71303b": "#4e5731", "#662b36": "#474f2d", "#612932": "#434a2a" } }
+    # the Easter Vigil of the Baptism lesson: the priest who has baptized an adult confirms her then and there
+    vigil:
+      set: baptism-light
+      water: real
+      caravaggio: { from: [-2.6, 3.5, 1.2], at: [0.2, 1.0, -0.6], power: 1.9, angle: 0.62, keep: 0.32, bounce: [0.6, 0.9, 0.2] }
+      marks:
+        n1: { pos: [0.4, 0, -0.4], face: 0.3 }
+        pl: { pos: [0.93, 0, -0.26], face: -1.45 }             # the priest at her side: his thumb to her forehead from the side, her face clear
+      shots:
+        white: { pos: [0.5, 1.4, 2.0], look: [0.4, 0.95, -0.4] }        # the two of them, her white garment whole
+        face: { pos: [0.3, 1.35, 0.8], look: [0.66, 1.08, -0.3] }       # the priest's thumb on her forehead
+      cast:
+        neo: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: n1, look: { skin: "#8a5a36", hair: "#14100e", eyes: "#120b07" }, recolor: { "#8a3a48": "#f3eee4", "#803643": "#e7e1d5", "#71303b": "#d6cfc2", "#662b36": "#cbc4b6", "#612932": "#bfb8aa" } }   # in white, as in the Baptism lesson
+        priest-l: { body: man, figure: tall-priest-mass-idle, size: 0.9302, mark: pl, pose: anoint, look: { skin: "#d9a877", hair: "#8a8a8e" } }
+    # the confessional of the first lesson: to prepare, go to confession
+    confession:
+      set: latin-confession
+      caravaggio: { from: [0.4, 3.5, -0.4], at: [2.85, 0.8, 1.6], power: 1.65, angle: 0.5, bounce: [2.2, 0.3, 1.7] }
+      marks:
+        inside: { pos: [3.15, 0.36, 1.5], face: -1.5708 }
+        bay: { pos: [2.68, 0, 0.88], face: 1.5708 }
+      shots:
+        three: { pos: [0.5, 2.0, 1.3], look: [3.1, 0.85, 1.65] }
+      cast:
+        priest-c: { body: man, figure: tall-priest-idle, size: 0.9302, mark: inside, look: { skin: "#5e3a20", hair: "#6c6c72", eyes: "#120b07" } }
+        host-c: { body: man, figure: tall-host-idle, size: 0.9302, mark: bay, pose: kneel }
+
 sections:
   - id: title
     hold: 4
+    cues:
+      - { at: 0, camera: title, card: title }
 
   # 1. Pentecost
   - id: lead-1
     say: >-
       Many people remember Confirmation as a kind of graduation: the day religion class was over. The Catechism
       describes something very different.
+    cues:
+      - { at: 0, card: none, camera: aisle, cand: { walk: c1, speed: 0.9 }, godma: { walk: g1, speed: 0.9 } }
+      - { at: 2.5, camera: all, ease: 0.01 }
 
   - id: quote-1
     say: It is evident from its celebration that the effect of the sacrament of Confirmation is the full outpouring of the Holy Spirit as once granted to the apostles on the day of Pentecost.
     quote: { cite: Catechism 1302, highlight: the full outpouring of the Holy Spirit }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
 
   - id: explain-1
     say: >-
       It began with the apostles. When Samaria received the word of God, Peter and John went there. The people had
       been baptized. Then the apostles laid their hands on them, and they received the Holy Spirit. First Baptism,
       then the laying on of hands: the gift of the Spirit that completes the grace of Baptism.
+    cues:
+      - { at: 0, go: gallery, camera: room }
+      - { at: When Samaria, camera: mary, ease: 18 }
+      - { at: First Baptism, camera: dove, ease: 8 }
 
   - id: pentecost
     say: Which day does Confirmation continue in the Church? Christmas, Good Friday, or Pentecost?
@@ -52,14 +171,22 @@ sections:
         - { text: Pentecost, say: or Pentecost }
       answer: 3
       recap: { say: "Which day does Confirmation continue in the Church? Christmas, Good Friday, or Pentecost?", q: "Which day does Confirmation continue in the Church?" }
+    cues:
+      - { at: 0, camera: room }
 
   # 2. The anointing
   - id: lead-2
     say: "Pentecost. Very early, an anointing with perfumed oil was added to the laying on of hands. The oil is called chrism. The Catechism says:"
+    cues:
+      - { at: 0, go: home, camera: all, bishop: { walk: bt, speed: 0.7 } }
+      - { at: The oil is called, camera: oil }
 
   - id: quote-2
     say: This anointing highlights the name "Christian," which means "anointed" and derives from that of Christ himself whom God "anointed with the Holy Spirit."
     quote: { cite: Catechism 1289, highlight: Christian }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
 
   - id: explain-2
     say: >-
@@ -68,6 +195,17 @@ sections:
       Eastern Churches the forehead, eyes, nose, ears, lips, breast, back, hands and feet are anointed, each with the
       words: The seal of the gift that is the Holy Spirit. A seal is a mark of ownership. Soldiers were once marked
       with their leader's seal. This seal marks our total belonging to Christ.
+    cues:
+      - { at: 0, camera: oil, bishop: bless }
+      - { at: at the Chrism Mass, bishop: stand }
+      - { at: In the Latin rite, camera: all, ease: 0.01, bishop: { walk: b1, speed: 0.8 } }
+      - { at: laying on his hand, camera: seal, bishop: anoint, godma: point }
+      - { at: Be sealed, light: gift.light-west }
+      - { at: In the Eastern Churches, go: east, camera: family, holds: { baby: godma-e }, unlight: gift.light-west, priest-e: { walk: pe, speed: 0.5 } }
+      - { at: "eyes, nose", camera: oil, priest-e: anoint-child }
+      - { at: The seal of the gift, light: gift.light }
+      - { at: A seal is a mark, go: home, camera: face, unlight: gift.light, bishop: stand, godma: stand }
+      - { at: This seal marks, light: gift.light-west }
 
   - id: anointed
     say: What does the name Christian mean? Follower, anointed, or baptized?
@@ -78,20 +216,30 @@ sections:
         - { text: Baptized, say: or baptized }
       answer: 2
       recap: { say: "What does the name Christian mean? Follower, anointed, or baptized?", q: "What does the name Christian mean?" }
+    cues:
+      - { at: 0, camera: ask-c, ease: 0.01, unlight: gift.light-west }
 
   # 3. What it gives
   - id: lead-3
     say: Anointed. And what does the anointing give? The Catechism lists five things. The last is this.
+    cues:
+      - { at: 0, camera: all, cand: { walk: c2, speed: 0.8 }, godma: { walk: g2, speed: 0.8 }, bishop: { walk: b2, speed: 0.6 } }
 
   - id: quote-3
     say: It gives us a special strength of the Holy Spirit to spread and defend the faith by word and action as true witnesses of Christ, to confess the name of Christ boldly, and never to be ashamed of the Cross.
     quote: { cite: Catechism 1303, highlight: never to be ashamed of the Cross }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
 
   - id: explain-3
     say: >-
       The other four. It roots us more deeply as children of God, unites us more firmly to Christ, increases the
       gifts of the Holy Spirit in us, and makes our bond with the Church more perfect. And like Baptism, which it
       completes, Confirmation is given only once. It too leaves a mark on the soul that cannot be removed.
+    cues:
+      - { at: 0, camera: pray, cand: pray }
+      - { at: And like Baptism, camera: all, ease: 9 }
 
   - id: once
     say: True or false? Confirmation can be received a second time, to renew it.
@@ -99,6 +247,8 @@ sections:
       choose: ["True", "False"]
       answer: 2
       recap: { say: "True or false? Confirmation can be received a second time, to renew it.", q: "True or false? Confirmation can be received a second time, to renew it." }
+    cues:
+      - { at: 0, camera: ask, ease: 0.01 }
 
   # 4. East and West
   - id: lead-east
@@ -106,10 +256,18 @@ sections:
       False. Once. In the first centuries Confirmation was one celebration with Baptism. Then the Church grew, and
       the bishop could no longer be present at every Baptism. The East kept the two together: the priest who
       baptizes anoints at once, with chrism consecrated by a bishop. The Ukrainian Catholic catechism gives the reason.
+    cues:
+      - { at: 0, camera: all }
+      - { at: In the first centuries, go: east, camera: family, holds: { baby: godma-e }, priest-e: stand, unlight: gift.light }
+      - { at: Then the Church grew, go: home, camera: bishop }
+      - { at: The East kept, go: east, camera: oil, priest-e: anoint-child, light: gift.light }
 
   - id: quote-east
     say: The Rite of Chrismation is performed immediately after Baptism because where there is life, there is breath.
     quote: { cite: Christ – Our Pascha 428, highlight: "where there is life, there is breath" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
 
   - id: explain-east
     say: >-
@@ -118,6 +276,11 @@ sections:
       unites a Christian more closely to the Church and to her apostolic origins. There are exceptions. A priest
       who baptizes an adult confirms him then and there. And if a Christian is in danger of death, any priest
       should confirm him.
+    cues:
+      - { at: 0, go: home, camera: all, unlight: gift.light }
+      - { at: Bishops are the successors, camera: bishop }
+      - { at: There are exceptions, go: vigil, camera: white }
+      - { at: confirms him, camera: face, ease: 4 }
 
   - id: bishop
     say: In the Latin Church, who ordinarily gives Confirmation? The parish priest, the bishop, or the sponsor?
@@ -128,14 +291,21 @@ sections:
         - { text: The sponsor, say: or the sponsor }
       answer: 2
       recap: { say: "In the Latin Church, who ordinarily gives Confirmation? The parish priest, the bishop, or the sponsor?", q: "In the Latin Church, who ordinarily gives Confirmation?" }
+    cues:
+      - { at: 0, go: home, camera: ask-b, ease: 0.01 }
 
   # 5. Not a graduation
   - id: lead-5
     say: The bishop. So is Confirmation the sacrament of growing up? The Catechism gives a warning.
+    cues:
+      - { at: 0, camera: pray }
 
   - id: quote-5
     say: Although Confirmation is sometimes called the "sacrament of Christian maturity," we must not confuse adult faith with the adult age of natural growth.
     quote: { cite: Catechism 1308, highlight: we must not confuse }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
 
   - id: explain-5
     say: >-
@@ -144,6 +314,13 @@ sections:
       Confirmation is not earned by growing up, and it is not a goodbye. Every baptized person not yet confirmed
       can and should receive it. Without it Baptism is valid, but Christian initiation remains incomplete. To
       prepare, go to confession, pray, and find a sponsor. It is fitting to ask one of your godparents.
+    cues:
+      - { at: 0, camera: pray }
+      - { at: So Confirmation is not, camera: all, ease: 0.01 }
+      - { at: Every baptized person, camera: aisle, ease: 0.01, show: [host, elder], host: { walk: c1, speed: 0.9 }, elder: { walk: g1, speed: 0.9 }, bishop: { walk: b1, speed: 0.6 } }
+      - { at: Without it, camera: all, ease: 0.01 }
+      - { at: To prepare, go: confession, camera: three }
+      - { at: and find a sponsor, go: home, camera: seal, elder: point }
 
   - id: adult
     say: True or false? An adult who was never confirmed is too late to receive it.
@@ -151,21 +328,33 @@ sections:
       choose: ["True", "False"]
       answer: 2
       recap: { say: "True or false? An adult who was never confirmed is too late to receive it.", q: "True or false? An adult who was never confirmed is too late to receive it." }
+    cues:
+      - { at: 0, camera: ask-t, ease: 0.01 }
 
   # The end
   - id: lead-6
     say: False. It is never too late. And to those who are confirmed, the Catechism gives the words of Saint Ambrose.
+    cues:
+      - { at: 0, camera: seal, ease: 0.01, bishop: anoint }
+      - { at: It is never, light: gift.light-west }
 
   - id: quote-6
     say: God the Father has marked you with his sign; Christ the Lord has confirmed you and has placed his pledge, the Spirit, in your hearts.
     quote: { cite: Catechism 1303, highlight: has placed his pledge }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none, bishop: stand, elder: stand }
 
   - id: remember
     say: Before you go, five questions.
     recap: all
+    cues:
+      - { at: 0, camera: end, unlight: gift.light-west }
 
   - id: goodbye
     say: "And in the same place Saint Ambrose gives his advice in one line: Guard what you have received."
+    cues:
+      - { at: 0, camera: end, bishop: bless }
 
 sources:
   - { id: ccc-1285, label: "Catechism of the Catholic Church 1285", url: "https://www.vatican.va/archive/ENG0015/__P3P.HTM" }

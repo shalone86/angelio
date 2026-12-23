@@ -145,6 +145,7 @@
     "hold-one": { arms: { r: { pts: [[0.5, -5.5, 3.5], [-0.5, -5, 8.5]], hand: "grip" } } },
     hold: { arms: { r: { pts: [[0.5, -5.5, 3.5], [-4.5, -5, 8.5]], hand: "grip" }, l: { pts: [[0.5, -5.5, 3.5], [-4.5, -5, 8.5]] } } },
     anoint: { arms: { r: { pts: [[0.5, -3, 6], [-2.5, 5, 11.5]] } } },
+    "anoint-child": { arms: { r: { pts: [[0.5, -4.5, 5], [-1.5, -2.5, 11]] } } },      // the hand on the head of a child in someone's arms (chrismation of a baby)
     "anoint-low": { lean: 0.4, arms: { r: { pts: [[0, -4.5, 6.5], [-1.5, -7, 13]] } } },   // bent over a bed 0.55 high, the hand just over the forehead of someone lying on it
     pour: { arms: { r: { pts: [[1.5, 2, 5.5], [4, 10.5, 9]], hand: "shell" } } },   // the shell held up and out, over the bowed head of someone beside him
     bow: { lean: 0.7, dip: 0.18, arms: BOTH(PRAY_ARM), extra: JOINED },                // bowed low from the hips, hands joined (over the font; before a bishop)

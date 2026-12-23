@@ -348,8 +348,10 @@
   };
   SETS["chrismation-church"] = function (THREE, scene, opts) {
     const base = SETS["east-baptism"](THREE, scene, opts), fill = new THREE.PointLight("#fff0dc", 0.42, 7, 1.1), glowOn = shaft(THREE, scene, [0.42, 0.7, 0.95]); let k = 0;
-    const baby = new THREE.Group(), m = babyVox().mesh(THREE, 0.025, { mat: { emissive: new THREE.Color("#2c2a26") } }); m.rotation.z = -0.2; m.position.set(-0.15, 0.17, 0.29); baby.add(m); scene.add(baby); baby.position.set(0, -9, 0);
-    baby.userData.box = new THREE.Vector3(0.8, 0.3, 0.26); baby.userData.grip = [0, -0.06, 0.02];
+    // `baby: { size, grip }`: a smaller child in the arms of the grown-up lessons' tall people
+    const BS = opts?.baby?.size ?? 1;
+    const baby = new THREE.Group(), m = babyVox().mesh(THREE, 0.025 * BS, { mat: { emissive: new THREE.Color("#2c2a26") } }); m.rotation.z = -0.2; m.position.set(-0.15 * BS, 0.17 * BS, 0.29 * BS); baby.add(m); scene.add(baby); baby.position.set(0, -9, 0);
+    baby.userData.box = new THREE.Vector3(0.8 * BS, 0.3 * BS, 0.26 * BS); baby.userData.grip = opts?.baby?.grip || [0, -0.06, 0.02];
     fill.position.set(0, 2.3, 3.6); scene.add(fill);                          // their faces, and the baby's
     return { ...base, held: { ...base.held, baby },
       marks: { ...base.marks, "priest-oil": { pos: [-0.67, 0, 1.2], face: 1.15 }, holder: { pos: [0.42, 0, 0.95], face: -0.1 }, "kin-l": { pos: [-1.75, 0, 0.45], face: 0.45 }, "kin-r": { pos: [1.55, 0, 0.6], face: -0.45 }, "kin-2l": { pos: [-2.6, 0, 0.0], face: 0.6 }, "kin-2r": { pos: [2.35, 0, 0.75], face: -0.6 } },
