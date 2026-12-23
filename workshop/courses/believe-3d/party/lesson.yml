@@ -1,0 +1,78 @@
+# The party at the end of "What We Believe" (Dec 2026), like the first one (pray-3d/party). Not a lesson: no questions, no quiz, no cards. Dad says one welcome,
+# then the song goes round and round on the church square for as long as the child stays (kits/party.js, kits/party-believe.js).
+# `kind: party` keeps it off the course's shelf: "Approve and send" refuses it. Showing it after the last lesson is the app's job, later.
+title: "The What We Believe Party"
+slug: what-we-believe-party
+status: draft
+kind: party
+course: believe-3d
+excerpt: >-
+  A celebration for children who finished What We Believe: Dad, the class and their families sing and dance on the church square on a bright morning.
+kits: [believe, places-bible, places-world, christmas, after-christmas, east, latin, places, the-cross, ascension, pentecost, how-we-live, party, party-believe]
+kicker: What We Believe
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+# "Praise to the Lord, the Almighty", four times: everybody, then the music box leads the children's line, then the whole band, then quietly without the drums.
+# The welcome is spoken over the end of the quiet part, so the party starts on the first beat of the song.
+music:
+  song: praise-bright
+  volume: 0.1
+  lift: 4
+  takes: [{}, { solo: accent, take: 1 }, { take: 2 }, { beat: false }]
+
+stage:
+  set: believe-party
+  # `party:` is [beat, what, …] in beats of the song: 48 to the round, 192 in all, three to the bar (the words are in kits/party-pray.js and kits/party.js).
+  # `ribbon`: which of the seven ribbons this child carries in the line
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, walks: true, poses: { sheet: man-beard-poses }, recolor: { "#3399cc": skin }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" },
+      party: [[0, clap], [18, sway], [30, step], [42, wave], [50, line, eight, 0], [98, clap], [120, step], [135, sway], [144, pray, cross], [150, cross, cross, west], [157, look], [174, sway]] }
+    # the class: seven children, seven ribbons
+    k1: { body: child, figure: child-idle, mark: home-4, walks: true, ribbon: 1, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8574a", shoes: "#3a2a20" },
+      party: [[0, hop], [21, clap], [36, go, line-1, 0.8], [50, line, eight, 0.82], [98, go, home-4, 0.8], [112, hop], [132, sway], [144, pray, cross], [151, cross, cross, west], [158, look], [176, sway]] }
+    k2: { body: child-girl, figure: child-girl-idle, mark: home-3, walks: true, ribbon: 2, poses: { sheet: child-girl-poses }, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#5a9ad0", shoes: "#3a2a20" },
+      party: [[0, clap], [15, twirl], [33, go, line-2, 0.8], [50, line, eight, 1.64], [98, go, home-3, 0.8], [114, twirl], [132, sway], [144, pray, cross], [149, cross, cross, west], [156, look], [177, sway]] }
+    k3: { body: child, figure: child-idle, mark: home-7, walks: true, ribbon: 3, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#5a3a1e" },
+      party: [[0, hop, b], [24, step], [36, go, line-3, 0.8], [50, line, eight, 2.46], [98, go, home-7, 0.8], [112, clap], [126, hop], [138, sway], [144, pray, cross], [150, cross, cross, west], [159, look], [175, sway]] }
+    k4: { body: child-girl, figure: child-girl-idle, mark: home-1, walks: true, ribbon: 4, poses: { sheet: child-girl-poses }, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#f0b632", shoes: "#3a2a20" },
+      party: [[0, sway], [12, hop], [36, go, line-4, 0.8], [50, line, eight, 3.28], [98, go, home-1, 0.8], [114, clap], [132, sway], [144, pray, cross], [150, cross, cross], [158, look], [178, sway]] }
+    k5: { body: child, figure: child-idle, mark: home-2, walks: true, ribbon: 5, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#8a5ac0", shoes: "#3a2a20" },
+      party: [[0, hop], [18, step, b], [34, go, line-5, 0.8], [50, line, eight, 4.1], [98, go, home-2, 0.8], [114, hop, b], [135, sway], [144, pray, cross], [151, cross, cross, west], [157, look], [174, sway]] }
+    k6: { body: child-girl, figure: child-girl-idle, mark: home-6, walks: true, ribbon: 6, poses: { sheet: child-girl-poses }, recolor: { "#3399cc": skin }, look: { hair: "#c0562a", eyes: "#2a1a10", skin: "#f8d8bc", dress: "#3f9a8a", shoes: "#3a2a20" },
+      party: [[0, twirl], [18, clap], [30, go, line-6, 0.8], [50, line, eight, 4.92], [98, go, home-6, 0.8], [118, step], [132, sway], [144, pray, cross], [149, cross, cross, west], [156, look], [176, sway]] }
+    k7: { body: child, figure: child-idle, mark: home-5, walks: true, ribbon: 7, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5636", shirt: "#f08a3c", shoes: "#3a2a20" },
+      party: [[0, clap], [12, hop, b], [30, go, line-7, 0.8], [50, line, eight, 5.74], [98, go, home-5, 0.8], [116, hop], [132, sway], [144, pray, cross], [150, cross, cross], [158, look], [177, sway]] }
+    # the band
+    pianist: { body: man, figure: man-idle, mark: piano, plays: piano, taps: true, poses: { sheet: man-poses }, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#f4efe2", belt: "#b8322c", shoes: "#2a2020" }, party: [[0, play]] }
+    bassist: { body: man-beard, figure: man-beard-idle, mark: bass, plays: bass, taps: true, poses: { sheet: man-beard-poses }, recolor: { "#3399cc": skin }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f7a6a", belt: "#3a2820", shoes: "#2e2420" }, party: [[0, play]] }
+    violinist: { body: woman, figure: woman-idle, mark: violin, plays: violin, hold: hold-close, poses: { sheet: woman-poses }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#c0386a", belt: "#e2b444", shoes: "#3a2a20" }, party: [[0, play]] }
+    glock: { body: child-girl, figure: child-girl-idle, mark: glock, plays: mallets, taps: true, poses: { sheet: child-girl-poses }, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#f4efe2", shoes: "#3a2a20" }, bow: "#e8423c", party: [[0, play]] }
+    # a grandfather and a grandmother waltz
+    grandpa: { body: old-man, figure: old-man-idle, mark: waltz-1, walks: true, poses: { sheet: old-man-poses }, look: { eyes: "#2a1a10", skin: "#e2b085", shirt: "#5a7a4a", belt: "#4a2c1a", shoes: "#3a2a20" }, party: [[0, sway], [9, waltz, waltz, 3], [48, clap], [66, sway], [100, waltz, waltz, 3], [142, sway], [144, pray, cross], [150, cross, cross, west], [158, look], [174, sway]] }
+    grandma: { body: grandmother, figure: grandmother-veil-idle, mark: waltz-2, walks: true, poses: { sheet: grandmother-veil-poses }, look: { eyes: "#2a1a10", skin: "#c89060", dress: "#6a4a9a", belt: "#3a2a4a", shoes: "#3a2a20" }, party: [[0, sway], [9, waltz, waltz, 3], [48, clap], [66, sway], [100, waltz, waltz, 3], [142, sway], [144, pray, cross], [150, cross, cross, west], [158, look], [174, sway]] }
+    # the priests of the two churches, and a sister
+    father-e: { body: man-beard, figure: east-priest-cassock-idle, mark: priest-e, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" }, party: [[0, sway], [24, clap], [48, sway], [72, clap], [99, sway], [120, clap], [138, sway], [144, pray, cross], [150, cross, cross], [158, look], [174, sway]] }
+    father-w: { body: man, figure: priest-cassock-idle, mark: priest-w, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#8a5a3a" }, party: [[0, clap], [24, sway], [48, clap], [75, sway], [102, clap], [126, sway], [144, pray, cross], [150, cross, cross, west], [157, look], [176, sway]] }
+    nun: { body: woman, figure: nun-brown-idle, mark: nun, look: { eyes: "#2a1a10", skin: "#f0c69a" }, party: [[0, sway], [48, clap], [72, step], [99, sway], [144, pray, cross], [150, cross, cross, west], [157, look], [174, sway]] }
+    # families at the table; the father carries lemonade round to the band
+    mom: { body: woman, figure: woman-hat-idle, mark: table-1, poses: { sheet: woman-hat-poses }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8b83a", belt: "#4a2c1a", shoes: "#3a2a20" }, party: [[0, step], [36, sway], [60, wave], [78, sway], [102, step, b], [132, sway], [144, pray, cross], [157, look], [174, sway]] }
+    aunt: { body: woman, figure: woman-idle, mark: table-2, poses: { sheet: woman-poses }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a7ac0", belt: "#f4efe2", shoes: "#3a2a20" }, party: [[0, sway], [24, step, b], [60, sway], [96, step], [132, sway], [144, pray, cross], [150, cross, cross, west], [157, look], [174, sway]] }
+    papa: { body: man, figure: man-idle, mark: table-3, walks: true, plays: tray, hold: hold-out, poses: { sheet: man-poses }, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c98f60", shirt: "#e8574a", belt: "#3a2820", shoes: "#2e2420" }, party: [[0, sway], [92, go, lane-l, 0.85, [lane-r, lane-m]], [118, go, table-3, 0.85, [lane-m, lane-r]], [156, sway]] }
+  props:
+    board: { kit: chalkboard, mark: board, title: "We believe!" }
+
+sections:
+  - id: welcome
+    say: >-
+      You finished What We Believe! We are so happy! Now you can tell your family and your friends about Jesus. Come and celebrate with us!
+    cues:
+      - { at: 0, camera: dad }
+  - id: party
+    loop: { song: praise-bright, bpm: 116, beats: 192 }
+    cues:
+      - { at: 0, camera: wide, ease: 9 }
+      - { at: 22, camera: dance, ease: 8 }
+      - { at: 48, camera: music, ease: 9 }
+      - { at: 67, camera: cross, ease: 9 }
+      - { at: 82, camera: dad, ease: 10 }

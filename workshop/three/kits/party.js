@@ -5,6 +5,11 @@
 //     direct(...)            hand it on as the set's `direct`: everybody dances by their `party:` list          frame(idle)   call it in the set's tick: petals, flames, glows
 //     beat()   where the song is, in beats      ringer()   who holds the bell rope (`plays: rope`), if anybody
 //   How people move: `party:` on a cast entry, see party-pray.js. The ring goes round the mark `host`.
+//   A song in three (a waltz): `meter: 3` on the mark `host`. Then hops land, hands clap and steps begin on the first beat of each bar. Also (party-believe.js):
+//     [b, cross, mark, west]   the Roman sign of the cross (without `west`: the Eastern one)
+//     [b, line, way, back]     once round the closed way `marks[way].way` (a list of [x, z], evenly spaced), `back` meters behind its start: a line of children
+//     [b, waltz, mark, turns]  two friends, hand in hand, turn round that mark (each starts on his own side of it)
+//   On a cast entry: `taps: true` plays with both hands up and down (a piano, a glockenspiel); `hold: hold-close` is how the thing in `plays` is held.
 (function (root) {
   const { SETS, PROPS, Vox, critters, walkWay, walkAlong } = root.LessonCore;
   const { fineLayer, aside, unpack, mix, pick, LEAF, BLOOM } = root.LessonCore.fineTools || {};   // (a test opens each kit by itself)
@@ -58,9 +63,14 @@
       } else if ((what === "watch" || what === "pray" || what === "cross") && marks[arg]) s.f = Math.atan2(marks[arg].pos[0] - pos[0], marks[arg].pos[2] - pos[2]);
       out.push(s);
     });
-    out.end = pos; out.center = marks.host.pos; return out;
+    out.end = pos; out.center = marks.host.pos; out.meter = marks.host.meter || 4; out.marks = marks; return out;
   }
   const HOP = { child: 0.15, grown: 0.075 };
+  /** The place `d` meters along a closed way (a list of [x, z], evenly spaced), and which way it goes there. */
+  function along(way, d) {
+    const n = way.length, len = (way.len ??= way.reduce((a, p, i) => a + Math.hypot(way[(i + 1) % n][0] - p[0], way[(i + 1) % n][1] - p[1]), 0)), at = (q) => { const u = mod(q / len, 1) * n, i = Math.floor(u) % n, k = u - Math.floor(u), p = way[i], r = way[(i + 1) % n]; return [lerp(p[0], r[0], k), lerp(p[1], r[1], k)]; };
+    const p = at(d), a = at(d - 0.12), b = at(d + 0.12); return { pos: p, len, heading: Math.atan2(b[0] - a[0], b[1] - a[1]) };
+  }
   /** Where this person is `b` beats into the song, and what they do: written into the engine's `s`. */
   function dance(s, P, b, t, bpm, c, a, calm) {
     let i = P.length - 1; while (i > 0 && b < P[i].b0) i--;
@@ -68,19 +78,24 @@
     let face = turnTo(was.f, g.f, smooth(x / 1.4)); const pos = g.p0.slice(), sec = 60 / bpm;
     s.walk = null; s.pose = "stand"; s.prev = "stand"; s.poseAt = t - x * sec; s.roll = 0; s.clock = b * 0.3; s.head = [0, 0]; s.tilt = 0; s.eyes = "normal";
     const side = (d) => { pos[0] += Math.cos(face) * d; pos[2] -= Math.sin(face) * d; };
-    const sway = (k = 1, per = 4) => { const w = Math.sin((b / per) * Math.PI * 2 + (id % 2) * Math.PI) * k * amp; s.roll = -w * 0.055; side(w * 0.03); s.head = [0, w * 0.1]; };
+    const M3 = P.meter === 3, BAR = M3 ? 3 : 2, shut = (k) => (M3 ? k > 2.8 || k < 0.42 : k > 1 && k < 1.55), sway = (k = 1, per = M3 ? 6 : 4) => { const w = Math.sin((b / per) * Math.PI * 2 + (id % 2) * Math.PI) * k * amp; s.roll = -w * 0.055; side(w * 0.03); s.head = [0, w * 0.1]; };
     const swing = (n, on) => mod(n, 2) < 1 === on;
     switch (g.what) {
-      case "hop": { if (calm) { sway(); break; } const y = mod(b + (g.arg === "b" ? 1 : 0), 2); if (y > 1 && amp > 0.02) { const k = y - 1; pos[1] += (small ? HOP.child : HOP.grown) * 4 * k * (1 - k) * amp; } s.roll = Math.sin(b * Math.PI / 2 + (g.arg === "b" ? 1 : 0)) * 0.03 * amp; break; }
-      case "clap": { const k = mod(b, 2); s.pose = x < 0.5 || left < 0.5 || !can("hold-out") || !can("pray-standing") ? "stand" : k > 1 && k < 1.55 ? "pray-standing" : "hold-out"; sway(0.8); break; }
-      case "step": { const q = mod(b, 8), to = [1, 1, 2, 2, 1, 1, 0, 0], from = [0, 1, 1, 2, 2, 1, 1, 0], n = Math.floor(q), mv = from[n] !== to[n]; side(lerp(from[n], to[n], smooth((q - n) / 0.8)) * 0.24 * amp * (g.arg === "b" ? -1 : 1)); if (mv && amp > 0.3 && q - n < 0.8) s.walk = { phase: (q - n) * Math.PI / 0.8 }; break; }
-      case "twirl": { const q = mod(x, 8); if (q < 4 && left > 4 - q) { face += Math.PI * 2 * smooth(q / 4) * (id % 2 ? 1 : -1); s.walk = { phase: b * Math.PI }; } else sway(0.7); break; }
+      case "hop": { if (calm) { sway(); break; } if (M3) { const per = g.arg === "b" ? 6 : 3, y = mod(b, per) - per + 1; sway(0.6); if (y > 0 && amp > 0.02) pos[1] += (small ? HOP.child : HOP.grown) * 4 * y * (1 - y) * amp; break; } const y = mod(b + (g.arg === "b" ? 1 : 0), 2); if (y > 1 && amp > 0.02) { const k = y - 1; pos[1] += (small ? HOP.child : HOP.grown) * 4 * k * (1 - k) * amp; } s.roll = Math.sin(b * Math.PI / 2 + (g.arg === "b" ? 1 : 0)) * 0.03 * amp; break; }
+      case "clap": { const k = mod(b, BAR); s.pose = x < 0.5 || left < 0.5 || !can("hold-out") || !can("pray-standing") ? "stand" : shut(k) ? "pray-standing" : "hold-out"; sway(0.8); break; }
+      case "step": { if (M3) { const q = mod(b, 12), n = Math.floor(q), to = [1, 2, 2, 3, 4, 4, 3, 2, 2, 1, 0, 0], f = to[(n + 11) % 12]; side(lerp(f, to[n], smooth((q - n) / 0.85)) * 0.13 * amp * (g.arg === "b" ? -1 : 1)); if (f !== to[n] && amp > 0.3 && q - n < 0.85) s.walk = { phase: (q - n) * Math.PI / 0.85 }; break; } const q = mod(b, 8), to = [1, 1, 2, 2, 1, 1, 0, 0], from = [0, 1, 1, 2, 2, 1, 1, 0], n = Math.floor(q), mv = from[n] !== to[n]; side(lerp(from[n], to[n], smooth((q - n) / 0.8)) * 0.24 * amp * (g.arg === "b" ? -1 : 1)); if (mv && amp > 0.3 && q - n < 0.8) s.walk = { phase: (q - n) * Math.PI / 0.8 }; break; }
+      case "twirl": { const T = M3 ? 6 : 4, q = mod(x, T * 2); if (q < T && left > T - q) { face += Math.PI * 2 * smooth(q / T) * (id % 2 ? 1 : -1); s.walk = { phase: b * Math.PI }; } else sway(0.7); break; }
       case "wave": if (x > 0.3 && left > 0.3) s.pose = "wave"; sway(0.7); break;
       case "look": sway(0.8, 8); s.head = [-0.3 * amp, 0.25 * Math.sin(b * Math.PI / 16 + id) * amp]; break;
       case "sit": s.pose = g.arg || "sit"; s.head = [-0.08 * amp, Math.sin(b * Math.PI / 8 + id) * 0.12]; break;
       case "pray": s.pose = "pray-standing"; s.head = [0.16 * amp, 0]; s.clock = b * 0.15; break;
-      case "cross": s.pose = "cross-east"; break;
-      case "watch": { const k = mod(b, 2), on = mod(b, 32) > 16 && can("hold-out") && can("pray-standing"); if (on && x > 1 && left > 1) s.pose = k > 1 && k < 1.55 ? "pray-standing" : "hold-out"; sway(0.8); break; }
+      case "cross": s.pose = g.more === "west" ? "cross" : "cross-east"; break;
+      case "watch": { const k = mod(b, BAR), on = mod(b, M3 ? 24 : 32) > (M3 ? 12 : 16) && can("hold-out") && can("pray-standing"); if (on && x > 1 && left > 1) s.pose = shut(k) ? "pray-standing" : "hold-out"; sway(0.8); break; }
+      case "line": case "waltz": {
+        const span = g.b1 - g.b0, go = clamp((x - 1.4) / (span - 3.2)), e = 0.05, k = go < e ? go * go / (2 * e * (1 - e)) : go > 1 - e ? 1 - (1 - go) ** 2 / (2 * e * (1 - e)) : (go - e / 2) / (1 - e); let way;
+        if (g.what === "line") { const W = P.marks[g.arg].way, w = along(W, -(g.more || 0)), q = along(W, k * w.len - (g.more || 0)); pos[0] = q.pos[0]; pos[2] = q.pos[1]; way = q.heading; s.pose = "hold-out"; s.carrying = true; }
+        else { const C = P.marks[g.arg].pos, r = Math.hypot(g.p0[0] - C[0], g.p0[2] - C[2]), A = Math.atan2(g.p0[0] - C[0], g.p0[2] - C[2]) + k * Math.PI * 2 * (g.more || 2); pos[0] = C[0] + Math.sin(A) * r; pos[2] = C[2] + Math.cos(A) * r; way = A + Math.PI; s.pose = x > 1 && left > 1 ? (can("hold-out") ? "hold-out" : can("hold-low") ? "hold-low" : "stand") : "stand"; if (go > 0 && go < 1) s.roll = Math.sin((b / 6) * Math.PI * 2) * 0.045; }
+        face = turnTo(turnTo(was.f, way, smooth(x / 1.4)), g.f, smooth(1 - left / 1.4)); if (go > 0 && go < 1) s.walk = { phase: b * Math.PI }; break; }
       case "ring": { const C = [P.center[0], P.center[2] + 0.05];
         const a0 = Math.atan2(-(g.p0[2] - C[1]), g.p0[0] - C[0]), span = g.b1 - g.b0, turn = (g.arg ?? 1) * Math.PI * 2, r = Math.hypot(g.p0[0] - C[0], g.p0[2] - C[1]);
         const go = clamp((x - 1.2) / (span - 2.4)), e = 0.06, k = go < e ? go * go / (2 * e * (1 - e)) : go > 1 - e ? 1 - (1 - go) ** 2 / (2 * e * (1 - e)) : (go - e / 2) / (1 - e), A = a0 + turn * k;
@@ -91,10 +106,10 @@
         const w = walkAlong(g.p0, g.way, k), n = walkAlong(g.p0, g.way, Math.min(1, k + 0.22 / g.len)), p = walkAlong(g.p0, g.way, Math.max(0, k - 0.22 / g.len)); pos[0] = w.pos[0]; pos[2] = w.pos[2]; face = Math.atan2(n.pos[0] - p.pos[0], n.pos[2] - p.pos[2]); s.walk = { phase: b * Math.PI }; break; }
       case "play": {
         const h = mod(b, 1); sway(0.6); s.head = [0.06, Math.sin(b * Math.PI / 8) * 0.12]; s.clock = b * 0.6;
-        s.pose = c.plays === "drum" ? (h < 0.45 ? "hold-low" : "hold-out") : c.plays === "bandura" ? "hold-close" : "hold-one"; break; }
+        s.pose = c.plays === "drum" || c.taps ? (h < 0.45 ? "hold-low" : "hold-out") : c.hold || (c.plays === "bandura" ? "hold-close" : "hold-one"); break; }
       default: break;
     }
-    s.carrying = !!c.plays && !!s.walk; if (c.plays && (s.pose === "stand" || s.walk)) s.pose = s.walk || c.plays === "basket" || c.plays === "drum" ? "hold-out" : c.plays === "bandura" ? "hold-close" : "hold-one";
+    s.carrying = !!s.walk && (!!c.plays || g.what === "line" || g.what === "waltz"); if (c.plays && (s.pose === "stand" || s.walk)) s.pose = s.walk || c.plays === "basket" || c.plays === "drum" || c.taps ? "hold-out" : c.hold ? c.hold : c.plays === "bandura" ? "hold-close" : "hold-one";
     s.pos = pos; s.face = face;
   }
 
@@ -117,7 +132,7 @@
     const flames = [], fire = new THREE.MeshBasicMaterial({ color: "#ffd98a" }), light = (x, y, z, k = 1) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.022 * k, 0.05 * k, 0.022 * k), fire); m.position.set(x, y + 0.026 * k, z); m.userData.ignoreBounds = true; scene.add(m); flames.push(m); };
     const HELD = { bandura: ["bandura", [-0.1, 0.02, 0.05], -1.05], tambourine: ["tambourine", [-0.1, 0.19, 0.135], 0], ...held };   // `held`: more things to hold, { flute: ["flute", [x, y, z], tilt] }
     const give = (a, c) => { const g = new THREE.Group(); g.userData.ignoreBounds = true;
-      if (c.plays === "basket") { const b = lib("lesson-bread-basket", 0.0255, 0, -0.01, 0.13); if (b) { scene.remove(b); g.add(b); } } else { const [k, p, tilt] = HELD[c.plays], o = PROPS[k](THREE).group; o.position.set(...p); o.rotation.set(k === "bandura" ? 0.3 : 0, 0, tilt); g.add(o); }
+      if (c.plays === "basket") { const b = lib("lesson-bread-basket", 0.0255, 0, -0.01, 0.13); if (b) { scene.remove(b); g.add(b); } } else { const [k, p, tilt] = HELD[c.plays], o = (typeof k === "function" ? k() : PROPS[k](THREE).group); o.position.set(...p); o.rotation.set(k === "bandura" ? 0.3 : 0, 0, tilt); g.add(o); }
       a.hand.add(g); return g; };
     const NP = 56, petals = still ? null : new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.012, 0.055), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: new THREE.Color("#40282c") }), NP), M4 = new THREE.Matrix4(), PO = new THREE.Vector3(), QU = new THREE.Quaternion(), EU = new THREE.Euler(), SC = new THREE.Vector3();
     if (petals) { for (let i = 0; i < NP; i++) petals.setColorAt(i, k.set(["#f7a8c0", "#ffffff", "#ffd86a", "#f07a96", "#c8a0f0"][i % 5])); petals.frustumCulled = false; petals.userData.ignoreBounds = true; petals.name = "petals"; scene.add(petals); }
@@ -126,13 +141,13 @@
     const direct = (name, s, tl, t, a) => {
         const L = tl.loop, c = a.spec; song = L; beat = mod(((t - L.t0) * L.bpm) / 60, L.beats); a.plan ??= plan(c, a.marks, solids, L.beats);
         dance(s, a.plan, beat, t, L.bpm, c, a, still);
-        if (c.plays === "rope") ringer = a; else if (c.plays && c.plays !== "drum") { a.inst ??= give(a, c); if (c.plays === "tambourine") a.inst.rotation.set(0, Math.sin(beat * Math.PI * 2) * 0.16, 0); }
+        if (c.plays === "rope") ringer = a; else if (c.plays && (c.plays === "basket" || HELD[c.plays])) { a.inst ??= give(a, c); if (c.plays === "tambourine") a.inst.rotation.set(0, Math.sin(beat * Math.PI * 2) * 0.16, 0); }
     };
     const frame = (idle) => {
       if (petals) fall(beat);
       flames.forEach((m, i) => { m.scale.y = 1 + Math.sin(idle * 7 + i * 1.9) * 0.16; m.rotation.z = Math.sin(idle * 4.3 + i * 2.3) * 0.07; }); lamps.forEach((m, i) => m.scale.setScalar(1 + Math.sin(idle * 1.3 + i * 1.7) * 0.05));
     };
-    return { lib, glowAt, cloth, light, direct, frame, beat: () => beat, ringer: () => ringer };
+    return { lib, glowAt, cloth, light, direct, frame, beat: () => beat, song: () => song, ringer: () => ringer };
   }
-  root.LessonCore.party = { plan, dance, dress };
+  root.LessonCore.party = { plan, dance, dress, along };
 })(typeof window !== "undefined" ? window : globalThis);
