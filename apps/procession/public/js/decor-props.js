@@ -41,6 +41,7 @@ export function onlooker(k, x, z, { face = 1, shirt, skin, hair, wave = false, h
 export function house(k, x, z, { face = 1, w = 11, d = 12, h = 12, wall = "#f0e6d2", roof = "#b5433b", door = "#7a4a2a", glass = "#bfe3ff", lit = false, boxes = false, chimney = true, room = HOUSE_ROOM } = {}) {
   const side = x < 0 ? -1 : 1, nearX = side * (Math.abs(x) - w / 2); // the wall nearest the road
   room = Math.min(room, 2 * Math.min(z + 1, TILE + 1 - z)); // (and inside its tile)
+  const [lo, hi] = streetFree(k, side); room = Math.min(room, 2 * Math.min(z - lo, hi - z)); // (and out of the side streets)
   const fits = k.houses ? ROAD_HOUSES.map((n) => k.houses[n]).filter((m) => m && m.w * HOUSE_SCALE <= room) : [];
   if (fits.length) {
     const m = k.pick(fits), across = m.d * HOUSE_SCALE;
@@ -55,10 +56,19 @@ export const HOUSE_ROOM = 23.5;
 const TILE = 48; // (decor-stages.js TILE_LEN: a tile's length along the road)
 /** A row of houses down one side of a tile: his town houses two to a tile (they're his people's size), else the three boxy ones. */
 export function houseRow(k, s, rows, opts) {
-  const town = !!k.houses && ROAD_HOUSES.some((n) => k.houses[n]);
-  const spots = town ? [[12, rows[0][1]], [36, rows[2]?.[1] ?? rows[0][1]]] : rows;
+  const town = !!k.houses && ROAD_HOUSES.some((n) => k.houses[n]), [lo, hi] = streetFree(k, s);
+  let spots = town ? [[12, rows[0][1]], [36, rows[2]?.[1] ?? rows[0][1]]] : rows;
+  if (lo > 0 || hi < TILE) spots = town ? [[(lo + hi) / 2, rows[1]?.[1] ?? rows[0][1]]] // a side street: one house between them
+    : [[lo + 6.5, rows[0][1]], [hi - 6.5, rows[2]?.[1] ?? rows[0][1]]];
   return spots.map(([z, h], i) => opts(z, h, i, town));
 }
+/** The stretch of this tile (z) clear of side streets on side `s` (streets.js): [from, to]. */
+export function streetFree(k, s) {
+  const st = (k.streets ?? []).filter((t) => t.side === s);
+  return [st.some((t) => t.z0 < 1) ? Math.max(...st.filter((t) => t.z0 < 1).map((t) => t.z1)) + 0.5 : 0, st.some((t) => t.z1 > TILE - 1) ? Math.min(...st.filter((t) => t.z1 > TILE - 1).map((t) => t.z0)) - 0.5 : TILE];
+}
+/** Is z (give or take r) in a side street on side s? */
+export const inStreetZ = (k, s, z, r = 1) => { const [lo, hi] = streetFree(k, s); return z - r < lo || z + r > hi; };
 
 /** The stand-in house of boxes (until his town houses load). */
 function houseBoxes(k, x, z, { face, w, d, h, wall, roof, door, glass, lit, boxes, chimney }) {

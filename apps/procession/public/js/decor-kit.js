@@ -78,28 +78,45 @@ export function disposeShared(sh) { sh.box.dispose(); sh.lit.dispose(); sh.unlit
  * A toolbox for one piece of decor. `group` is a group in the scene. `track`: remember every block (the tests ask where they are).
  * `still`: reduced motion, so nothing is registered to move (the shapes still stand there).
  */
-export function makeKit({ THREE, group, id, track = false, shared = null, still = false, houses = null }) {
+export function makeKit({ THREE, group, id, track = false, shared = null, still = false, houses = null, streets = [] }) {
   const sh = shared ?? sharedParts(THREE), own = !shared;
   const rnd = seeded(id), anims = [], box = sh.box;
   const sBatch = makeBatch(THREE), lBatch = makeBatch(THREE), nBatch = makeBatch(THREE), gBatch = makeBatch(THREE);
   const seen = track ? [] : null; // [x0, x1, y0, y1, z0, z1] of every still block (tests; the real, moving meshes are measured in the scene)
   const note = (w, h, d, x, y, z) => seen.push([x - w / 2, x + w / 2, y, y + h, z - d / 2, z + d / 2]);
+  // the side streets (streets.js tileStreets): nothing beside the road stands in one. A long thing (a curb, a wall) is cut short at
+  // the street; anything smaller in it is left out.
+  const STREET_X = 30.2;
+  const inStreet = (x0, x1, z0, z1) => streets.filter((st) => (st.side < 0 ? x0 < -STREET_X - 1e-6 && x1 <= 0 : x1 > STREET_X + 1e-6 && x0 >= 0) && (st.side < 0 ? x1 : x0) * st.side >= STREET_X - 1e-6 && z1 > st.z0 && z0 < st.z1);
+  const pieces = (w, h, d, x, y, z, add) => {
+    const hit = inStreet(x - w / 2, x + w / 2, z - d / 2, z + d / 2);
+    if (!hit.length) return add(w, h, d, x, y, z);
+    if (d < 6) return; // a small thing in a street: left out
+    let parts = [[z - d / 2, z + d / 2]];
+    for (const st of hit) parts = parts.flatMap(([a, b]) => [[a, Math.min(b, st.z0)], [Math.max(a, st.z1), b]]).filter(([a, b]) => b - a > 0.2);
+    for (const [a, b] of parts) add(w, h, b - a, x, y, (a + b) / 2);
+  };
+  const pointInStreet = (x, z) => inStreet(x, x, z, z).length > 0 && Math.abs(x) > STREET_X;
   /** A lit block (w, h, d), its bottom-centre at x, y, z. */
-  const S = (w, h, d, x, y, z, hex) => { if (seen) note(w, h, d, x, y, z); sBatch.add(w, h, d, x, y, z, hex); };
+  const S = (w, h, d, x, y, z, hex) => pieces(w, h, d, x, y, z, (w, h, d, x, y, z) => { if (seen) note(w, h, d, x, y, z); sBatch.add(w, h, d, x, y, z, hex); });
   /** A self-lit block (windows, lanterns, stars, flames). */
-  const L = (w, h, d, x, y, z, hex) => { if (seen) note(w, h, d, x, y, z); lBatch.add(w, h, d, x, y, z, hex); };
+  const L = (w, h, d, x, y, z, hex) => pieces(w, h, d, x, y, z, (w, h, d, x, y, z) => { if (seen) note(w, h, d, x, y, z); lBatch.add(w, h, d, x, y, z, hex); });
   /** A block that shines through the haze (the moon, stars). */
-  const N = (w, h, d, x, y, z, hex) => { if (seen) note(w, h, d, x, y, z); nBatch.add(w, h, d, x, y, z, hex); };
+  const N = (w, h, d, x, y, z, hex) => pieces(w, h, d, x, y, z, (w, h, d, x, y, z) => { if (seen) note(w, h, d, x, y, z); nBatch.add(w, h, d, x, y, z, hex); });
+  /** The street's own flat patches (its tarmac and lines): they lie in it on purpose. */
+  const street = (w, d, x, z, hex, y = 0.19) => { if (seen) note(w, 0.04, d, x, y, z); sBatch.add(w, 0.04, d, x, y, z, hex); };
   /** A thin flat patch on the road (a paver, a petal pattern, a stripe): lies on the tarmac, 0.04 high. Never taller, so it can never hide a hazard. */
   const F = (w, d, x, z, hex, y = 0.18) => S(w, 0.04, d, x, y, z, hex);
   const mat = (hex) => { if (!sh.mats.has(hex)) sh.mats.set(hex, new THREE.MeshLambertMaterial({ color: hex })); return sh.mats.get(hex); };
   const basic = (hex) => { const k = "b" + hex; if (!sh.mats.has(k)) sh.mats.set(k, new THREE.MeshBasicMaterial({ color: hex })); return sh.mats.get(k); };
   /** A real (movable) lit block inside `parent`. */
-  const B = (w, h, d, x, y, z, hex, parent = group) => { const o = new THREE.Mesh(box, mat(hex)); o.scale.set(w, h, d); o.position.set(x, y + h / 2, z); parent.add(o); return o; };
+  const away = new THREE.Group(); // (what would stand in a street goes here, out of the scene)
+  const where = (parent, x, z) => (parent === group && pointInStreet(x, z) ? away : parent);
+  const B = (w, h, d, x, y, z, hex, parent = group) => { const o = new THREE.Mesh(box, mat(hex)); o.scale.set(w, h, d); o.position.set(x, y + h / 2, z); where(parent, x, z).add(o); return o; };
   /** A real self-lit block. */
-  const BL = (w, h, d, x, y, z, hex, parent = group) => { const o = new THREE.Mesh(box, basic(hex)); o.scale.set(w, h, d); o.position.set(x, y + h / 2, z); parent.add(o); return o; };
+  const BL = (w, h, d, x, y, z, hex, parent = group) => { const o = new THREE.Mesh(box, basic(hex)); o.scale.set(w, h, d); o.position.set(x, y + h / 2, z); where(parent, x, z).add(o); return o; };
   /** A group (a pivot) to hang moving things from. */
-  const G = (x = 0, y = 0, z = 0, parent = group) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+  const G = (x = 0, y = 0, z = 0, parent = group) => { const g = new THREE.Group(); g.position.set(x, y, z); where(parent, x, z).add(g); return g; };
   const R = (a, b) => a + rnd() * (b - a);
   const pick = (list) => list[Math.floor(rnd() * list.length) % list.length];
   /** Something that moves: `fn(t, dt)` runs every frame (nothing, under reduced motion). */
@@ -117,6 +134,7 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
    * glow (night). Returns its size on the road: [along x, along z, high]. */
   const placed = []; // (tests: where each town house stands)
   const townHouse = (h, x, z, { s = 1, pal, lit = false, front = false, y = 0 } = {}) => {
+    { const a = (front ? h.w : h.d) * s / 2, b = (front ? h.d : h.w) * s / 2; if (inStreet(x - a, x + a, z - b, z + b).length) return [0, 0, 0]; } // (never in a street)
     // its front (+z) turns to face the road (-side x); `front`: it stays facing +z, toward the procession (the church)
     const side = x < 0 ? -1 : 1, rot = front ? (v) => v : ([a, b, c]) => [-side * c, b, side * a];
     const put = (list, batch, color) => {
@@ -141,6 +159,6 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
     built = []; anims.length = 0;
     if (own) disposeShared(sh);
   };
-  return { THREE, group, seen, rnd, R, pick, anims, anim, S, L, N, F, B, BL, G, flame, mat, basic, box, update, finish, dispose, houses, townHouse, placed,
+  return { THREE, group, seen, rnd, R, pick, anims, anim, S, L, N, F, B, BL, G, flame, street, streets, mat, basic, box, update, finish, dispose, houses, townHouse, placed,
     boxes: () => sBatch.boxes() + lBatch.boxes() + nBatch.boxes(), quads: () => sBatch.quads() + lBatch.quads() + gBatch.quads() };
 }

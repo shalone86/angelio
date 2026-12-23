@@ -1246,7 +1246,7 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-latin-ambo`: Latin church: ambo (3D kit name `latin-ambo`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-bishop-chair`: Latin church: bishop's chair (3D kit name `latin-bishop-chair`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-credence`: Latin church: credence table (3D kit name `latin-credence`) (built in code; Watch & Sing 3D lessons)
-- `lesson-latin-parish`: Roman Catholic church (Latin parish church) (3D kit name `latin-parish`) (built in code; Lesson: Pentecost: the Church Is Born (history-3d), Lesson: The Our Father (pray-3d), Lesson: The Sign of the Cross (pray-3d), Lesson: What Is Holy Week? (celebrate-3d), Lesson: What Is the Church? (believe-3d), Lesson: Why Are There Sinners in the Church? (believe-3d), Watch & Sing 3D lessons)
+- `lesson-latin-parish`: Roman Catholic church (Latin parish church) (3D kit name `latin-parish`) (built in code; Lesson: Pentecost: the Church Is Born (history-3d), Lesson: The Our Father (pray-3d), Lesson: The Sign of the Cross (pray-3d), Lesson: What Is Holy Week? (celebrate-3d), Lesson: What Is the Church? (believe-3d), Lesson: Why Are There Sinners in the Church? (believe-3d), Procession!, Watch & Sing 3D lessons)
 - `lesson-latin-priest-chair`: Latin church: priest's chair (3D kit name `latin-priest-chair`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-sanctuary-lamp`: Latin church: sanctuary lamp (3D kit name `latin-sanctuary-lamp`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-statue-jesus`: Latin church: Jesus statue (built in code; Watch & Sing 3D lessons)

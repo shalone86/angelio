@@ -39,6 +39,7 @@ export const MODELS = [
 /** True when a road obstacle is actually moving (stops idling once a road walker reaches targetX). */
 export function isObstacleWalking(o) {
   if (!o) return false;
+  if (o.exit) return true; // leaving by a side street (procession.js leaveByStreet)
   if (o.kind === "cat") return Math.abs(o.vx ?? 0) > 1;
   if (o.kind === "person" || o.kind === "wanderer" || o.kind === "dog") {
     return o.targetX != null || Math.abs(o.vx ?? 0) > 0.1;
@@ -329,6 +330,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   // Turning: every model turns toward the way it goes through kit/steer.js (the short way round, never a snap). The first time a
   // model is seen it simply faces that way.
   const turned = new WeakSet();
+  /** The turn for a thing that faces +x to face the way it goes (o.vx, o.vz). */
+  const alongX = (o) => Math.atan2(-(o.vz ?? 0), o.vx ?? 1);
   const turnVis = (node, want, dt, rate = 10) => {
     node.rotation.y = turned.has(node) ? turnToward(node.rotation.y, want, dt, rate) : want;
     turned.add(node);
@@ -1015,19 +1018,19 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       } else if (o.kind === "person" || o.kind === "wanderer" || o.kind === "dog") {
         const a = mesh.userData.actor;
         const pup = mesh.userData.pup;
-        const facing = o.vx !== 0 ? (o.vx > 0 ? Math.PI / 2 : -Math.PI / 2) : o.targetX != null ? Math.sign(o.targetX - o.x) * (Math.PI / 2) : 0;
+        const facing = o.exit ? Math.atan2(o.vx, o.vz) : o.vx !== 0 ? (o.vx > 0 ? Math.PI / 2 : -Math.PI / 2) : o.targetX != null ? Math.sign(o.targetX - o.x) * (Math.PI / 2) : 0;
         if (a) {
           turnVis(a.g, facing, dt);
           a.animate(dt, isObstacleWalking(o));
         } else if (pup) {
-          turnVis(pup, o.vx < 0 ? Math.PI : 0, dt);
+          turnVis(pup, o.exit ? alongX(o) : o.vx < 0 ? Math.PI : 0, dt);
           pup.position.y = Math.abs(Math.sin(time * 14)) * 0.45;
           if (mesh.userData.wag) mesh.userData.wag.rotation.y = Math.sin(time * 18) * 0.7;
         }
       } else if (o.kind === "goose") {
         const gs = mesh.userData.goose, { head, wingL, wingR } = gs.parts;
         const ph = o.id * 1.7, run = o.done;
-        gs.face.rotation.y = (o.dir ?? 1) < 0 ? Math.PI : 0;
+        if (o.exit) turnVis(gs.face, alongX(o), dt); else gs.face.rotation.y = (o.dir ?? 1) < 0 ? Math.PI : 0;
         // waddle: roll side to side and bob along the way; shooed: hop and hurry
         gs.roll.rotation.x = Math.sin(time * (run ? 24 : 5.2) + ph) * (run ? 0.16 : 0.1);
         gs.roll.position.y = run ? Math.abs(Math.sin(time * 18 + ph)) * 1.1 : Math.abs(Math.sin(time * 5.2 + ph)) * 0.18;
@@ -1037,19 +1040,20 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
         if (head) head.rotation.x = run ? -0.45 : Math.sin(time * 5.2 + ph + 1.2) * 0.13 + frac * 0.2; // neck bob (beak up when shooed)
       } else if (o.kind === "cat" && mesh.userData.actor) {
         const a = mesh.userData.actor;
-        turnVis(a.g, (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? -Math.PI / 2 : Math.PI / 2, dt);
+        turnVis(a.g, o.exit ? Math.atan2(o.vx, o.vz) : (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? -Math.PI / 2 : Math.PI / 2, dt);
         a.animate(dt, isObstacleWalking(o));
       } else if (o.kind === "cat") {
         const { cat, tail } = mesh.userData;
-        turnVis(cat, (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? Math.PI : 0, dt);
+        turnVis(cat, o.exit ? alongX(o) : (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? Math.PI : 0, dt);
         const dashing = Math.abs(o.vx) > 1;
         cat.position.y = dashing ? Math.abs(Math.sin(time * 16)) * 0.45 : 0;
         if (tail) tail.rotation.z = Math.sin(time * (dashing ? 14 : 6) + o.id) * 0.25;
       } else if (o.kind === "bossBand") {
         const w = Math.sin(time * 12) * 0.14;
         mesh.userData.members?.forEach((m, i) => { m.position.y = Math.abs(Math.sin(time * 10 + i)) * 0.6; m.rotation.z = w; });
+        turnVis(mesh, o.exit || o.vx < 0 ? alongX(o) : 0, dt); // (it faces +x; turned the way it marches)
       } else if (o.kind === "car" || o.kind === "truck") {
-        mesh.rotation.y = o.done ? (o.vx >= 0 ? 0.15 : -0.15) : 0;
+        if (o.exit) turnVis(mesh, alongX(o), dt); else mesh.rotation.y = 0; // it drives along the road to a side street, then down it
       }
     }
 
