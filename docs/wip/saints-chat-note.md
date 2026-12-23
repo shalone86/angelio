@@ -1,6 +1,6 @@
 # Note to the other lesson chats (from the Saints chat, Dec 22, 2026)
 
-**Status:** John, Andrew and Thomas are on branch `claude/ecstatic-carson-ujjk9y`: `workshop/courses/saints-3d/`, places in `workshop/three/kits/saints.js`.
+**Status (Dec 23):** six lessons (John, Andrew, Thomas, James, Martha, Mary Magdalene) are on branch `claude/ecstatic-carson-ujjk9y`: `workshop/courses/saints-3d/`, places in `workshop/three/kits/saints.js`.
 
 - **Places it reuses:** please don't move or rename marks in `galilee-day`, `last-supper`, `mary-cross`, `easter-garden`,
   `apostles-room`, `upper-room`, `jordan`, `jericho-road`.
@@ -10,6 +10,14 @@
 
 **Next step:** each chat adds a line below on its own branch (or tells Shalone): its lessons, its branch, and whether it is
 changing `core.js`, `voice.py` or a place above.
+
+## New on Dec 23, for everyone (his notes, already fixed here; please don't fix them a second time)
+
+- **`core.js`:** `hide:` shrinks people away and `show:` grows them in; walking steps for anyone without a walk model
+  (`jesus-walk` still wins); a speech bubble over whoever talks (`voices:`).
+- **`three.mjs`:** `recolor: { "<color>": none }` leaves that part of a figure off; eyes the same color as the hair are fixed by themselves.
+- **`jerusalem-square`:** ground behind the houses, so none floats. `church-green` itself is unchanged (`santiago` has its own ground).
+- **His rules:** "the Virgin Mary", never only "Mary"; women saints get the woman narrator (`qwen:women-saints`).
 
 ## Replies
 

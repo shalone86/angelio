@@ -14,7 +14,8 @@
 //   SETS["thomas-room"]    the locked room (apostles-room) with marks door, thomas, thomas-near, thomas-kneel. Shots: wide, meet, ask.
 //   SETS["india-shore"]    the coast of India: coconut palms, a boat, a little church. Marks: church, thomas, give, king, poor-1…3, i1…i3.
 //                          Shots: wide, story, church, ask.
-//   SETS["tabor"]          a mountaintop, light round Jesus (mount-of-olives without the city). Marks: jesus, moses, elijah, peter, james, john.
+//   SETS["tabor"]          the top of a high mountain: rock, clouds below it, fields and a lake far down (sky and clouds of mount-of-olives).
+//                          Marks: jesus, moses, elijah, peter, james, john. Light: tabor.come (Moses and Elijah come in light), ascend.cloud.
 //   SETS["santiago"]       the pilgrims' green before the cathedral of Saint James in Spain (church-green). Marks: stone (PROPS pilgrim-stone),
 //                          james, w1…w4. Shots: wide, story, stone, ask.
 //   SETS["bethany-home"]   Martha's house (nazareth-home). Marks: martha, martha-ask, jesus, sister. Shots: wide, ask.
@@ -420,19 +421,66 @@
   };
   // ───────── the mountain of the Transfiguration ─────────
   SETS.tabor = function (THREE, scene, opts) {
-    const base = SETS["mount-of-olives"](THREE, scene, opts);
-    for (const o of scene.children) if (o.position.z === -20) o.visible = false;                                  // no city below this mountain
-    const lake = new THREE.Mesh(new THREE.BoxGeometry(17, 0.05, 6), new THREE.MeshBasicMaterial({ color: "#8ac0dc" })); lake.position.set(7, -1.6, -24); scene.add(lake);
-    return { ...base,
-      marks: { ...base.marks, moses: { pos: [-1.55, 0, -2.5], face: 0.5 }, elijah: { pos: [1.55, 0, -2.5], face: -0.5 }, peter: { pos: [-2.2, 0, 0.15], face: 0.95 }, james: { pos: [1.95, 0, 0.3], face: -0.7 }, john: { pos: [-3.25, 0, -0.5], face: 1.0 } },
-      shots: { ...base.shots, wide: { pos: [0.2, 1.9, 5.6], look: [0, 1.0, -1.4] }, light: { pos: [0.1, 1.7, 7.4], look: [0, 1.75, -1.6] }, ask: { pos: [0.2, 2.3, 6.4], look: [0, 0.35, -1.4] } } };
+    const base = SETS["mount-of-olives"](THREE, scene, opts), { fineLayer, aside } = root.LessonCore.voxels;
+    // only its sky, light and gathering clouds stay; the grass, trees and city make room for a real high mountain (his note, Dec 23)
+    for (const o of scene.children) if ((o.isMesh || o.type === "Group") && o.position.y <= 0.001) o.visible = false;
+    scene.fog = new THREE.Fog("#d2e6f4", 14, 46);
+    const ST = ["#b0a48e", "#a49882", "#bcb09a", "#988c78"], GR = ["#7fa04e", "#759646", "#8aaa58"], soft = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+    const parts = again("tabor", () => {
+      const G = fineLayer(0.1), F = fineLayer(0.05), L = fineLayer(0.4), C = fineLayer(0.2);
+      // the summit: level where they stand, then steep rock on every side
+      const top = (x, z) => { const dz = z + 0.6, d = Math.hypot(x / 3.95, dz / (dz < 0 ? 2.75 : 5.2)) + 0.05 * Math.sin(Math.atan2(dz, x) * 5), n = 0.3 * Math.sin(x * 1.7 + 1) * Math.cos(z * 1.4) + 0.16 * Math.sin(x * 3.7 + z * 2.6); return d < 1 ? 0 : -Math.pow(d - 1, 0.9) * 6.5 + n * soft((d - 1) * 4) * 1.6; };
+      for (let i = -86; i < 86; i++) for (let j = -70; j < 60; j++) {
+        const x = (i + 0.5) * 0.1, z = (j + 0.5) * 0.1, h = Math.round(top(x, z) * 10); if (h < -52) continue;
+        const green = hash(i >> 2, j >> 2, 3) * 0.5 + hash(i >> 3, j >> 3, 8) * 0.5 > 0.6 + Math.min(0.4, -h * 0.03);
+        for (let y = Math.max(-54, h - 9); y < h; y++) G.set(i, y, j, y === h - 1 && green ? pick(GR, i >> 1, 1, j >> 1) : pick(ST, i >> 1, y >> 1, j >> 1));
+      }
+      const Y = (x, z) => Math.round(top(x, z) * 10) / 10;
+      // the flat rock Jesus stands on, narrow enough that nobody stands in it
+      for (let x = -15; x < 15; x++) for (let z = -13; z < 13; z++) { const d = Math.hypot((x + 0.5) / 15, (z + 0.5) / 13) + hash(x >> 2, z >> 2, 5) * 0.12; for (let y = 0; y < 5; y++) if (d < 1.02 - y * 0.035) F.set(x, y, z - 46, pick(["#c6baa2", "#bcb098", "#d0c4ac"], x >> 1, y, z >> 1)); }
+      for (const [x, z, r] of [[-4.5, -1.7, 0.62], [-3.9, -2.75, 0.42], [4.4, -1.9, 0.6], [3.6, -3.0, 0.36], [4.1, 1.0, 0.34], [-4.3, 1.1, 0.4], [-2.5, -3.2, 0.24], [2.4, -3.35, 0.26]]) F.ball(x, Y(x, z) + r * 0.3, z, r, r * 0.8, r * 0.86, (a, b, q) => pick(ST, a >> 1, b >> 1, q >> 1), 0.14);
+      for (let i = 0; i < 260; i++) {                                      // thin mountain grass and small flowers, clear of everyone's feet
+        const x = -4.6 + hash(i, 21) * 9.2, z = -3.6 + hash(i, 22) * 7; if ([[0, -2.3, 1.05], [-1.75, -2.35, 0.5], [1.75, -2.35, 0.5], [-2.2, 0.15, 0.5], [2.6, 0.1, 0.5], [-3.2, -0.5, 0.5]].some(([a, b, r]) => Math.hypot(x - a, z - b) < r)) continue;
+        const y = Y(x, z), t = 0.05 + Math.floor(hash(i, 23) * 3) * 0.05; F.box(x, y, z, x + 0.05, y + t, z + 0.05, pick(["#6a8c3e", "#7a9c4a", "#5e8038"], i, 1)); if (hash(i, 24) > 0.6) F.box(x, y + t, z, x + 0.05, y + t + 0.05, z + 0.05, ["#ffffff", "#f6d860", "#c09ae0", "#e8788a"][i % 4]);
+      }
+      // far, far below: fields, a lake, a village like crumbs, lower hills
+      const LY = -5.2; for (let x = -75; x < 75; x++) for (let z = -86; z < 14; z++) { const lake = Math.hypot((x - 26) / 20, (z + 66) / 9) < 1 + Math.sin(x * 0.3) * 0.06, f = hash(Math.floor((x + z * 0.3) / 7), Math.floor(z / 5), 4); L.set(x, Math.round(LY / 0.4), z, lake ? pick(["#7ab8d8", "#86c0de", "#70b0d2"], x >> 2, z) : (x + z) % 23 === 0 ? "#d8c89a" : pick(f < 0.3 ? ["#d8c474", "#d0bc6c"] : f < 0.65 ? ["#8cb45c", "#84ac56"] : ["#a4c070", "#9cb86a"], x >> 1, z >> 1)); }
+      for (const [x, z, w, h, c] of [[-22, -30, 9, 3.6, 0], [-9, -33.5, 8, 2.6, 1], [5, -33.5, 7, 2.2, 0], [24, -31, 9, 3.8, 1], [-15, -24, 5, 2.2, 1], [15.5, -22.5, 4.4, 1.8, 0]]) L.ball(x, LY, z, w, h, w * 0.45, (a, b, q) => pick(c ? ["#8aa878", "#7f9e70", "#96b282"] : ["#94a68c", "#889a82", "#a0b096"], a >> 1, b, q >> 1), 0.1);
+      for (let i = 0; i < 16; i++) { const x = -7 + (i % 6) * 0.9 + hash(i, 31) * 0.4, z = -24.5 - Math.floor(i / 6) * 1.1; C.box(x, LY + 0.2, z, x + 0.6, LY + 0.8, z + 0.6, "#efe4cc"); C.box(x, LY + 0.8, z, x + 0.6, LY + 1.0, z + 0.6, "#c0785a"); }
+      return [G.mesh(THREE, { cast: false }), aside(F.mesh(THREE)), L.mesh(THREE, { cast: false, recv: false }), C.mesh(THREE, { cast: false, recv: false })];
+    });
+    for (const m of parts) { const c = m.clone(); c.frustumCulled = false; scene.add(c); }
+    // clouds lower than their feet
+    const low = again("tabor-clouds", () => [0, 1, 2].map((n) => { const W = fineLayer(0.2); for (let k = 0; k < 7; k++) W.ball((k - 3) * 0.75, hash(k, n, 1) * 0.3, (hash(k, n, 2) - 0.5) * 0.8, 0.7 + hash(k, n, 3) * 0.35, 0.45 + hash(k, n, 4) * 0.4, 0.65, (a, b) => (b < 0 ? "#cfdeec" : b < 1 ? "#ecf3f9" : "#ffffff"), 0.04); return W.mesh(THREE, { cast: false, recv: false, mat: { emissive: new THREE.Color("#4e565e") } }); }));
+    const sea = [[-8.6, -2.0, -8], [-4.4, -3.2, -12.5], [8.8, -1.9, -8.5], [4.6, -3.1, -13], [-13, -2.6, -17], [13.5, -2.4, -17], [0.2, -3.6, -19]].map(([x, y, z], i) => { const m = low[i % 3].clone(); m.position.set(x, y, z); m.scale.setScalar(0.85 + hash(i, 9) * 0.5); m.frustumCulled = false; scene.add(m); return [m, x]; });
+    // Moses and Elijah come in light: a glow behind each that opens first and then stays, soft
+    const px = new Uint8Array(64 * 64 * 4); for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) { const k = soft(1 - Math.hypot(x - 31.5, y - 31.5) / 32); px.set([255, 240, 190 + 40 * k, 255 * Math.pow(k, 1.3)], (y * 64 + x) * 4); }
+    const tex = new THREE.DataTexture(px, 64, 64, THREE.RGBAFormat); tex.magFilter = tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
+    const glows = [-1.75, 1.75].map((x) => { const p = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false, fog: false })); p.position.set(x, 0.75, -2.75); p.userData.ignoreBounds = true; p.visible = false; scene.add(p); return p; });
+    let come = 0;
+    return { ...base, solids: [[0, -2.3, 1.5, 1.3, 0.24], [-4.5, -1.7, 1.2, 1.1, 0.7], [4.4, -1.9, 1.2, 1.1, 0.7]], solidNames: ["the flat rock", "a boulder", "a boulder"],
+      parts: { ...base.parts, "tabor.come": { fade: 1.8, set(k) { come = k; } } },
+      tick(t, idle) { base.tick?.(t, idle); sea.forEach(([m, x], i) => { m.position.x = x + Math.sin(idle * 0.05 + i * 1.7) * 0.8; }); const o = come <= 0 ? 0 : 0.45 + 0.55 * Math.sin(Math.PI * Math.min(1, come)); for (const p of glows) { p.visible = come > 0; p.material.opacity = o * Math.min(1, come * 6); p.scale.setScalar(1.6 + 1.1 * Math.sin(Math.PI * Math.min(1, come))); } },
+      marks: { ...base.marks, jesus: { pos: [0, 0.25, -2.3], face: 0 }, moses: { pos: [-1.75, 0, -2.35], face: 0.5 }, elijah: { pos: [1.75, 0, -2.35], face: -0.5 }, peter: { pos: [-2.2, 0, 0.15], face: 0.95 }, james: { pos: [2.6, 0, 0.1], face: -0.8 }, john: { pos: [-3.2, 0, -0.5], face: 1.0 } },
+      shots: { ...base.shots, wide: { pos: [0.2, 2.9, 6.0], look: [0, 0.55, -1.6] }, light: { pos: [0.1, 2.7, 7.6], look: [0, 1.3, -1.6] }, ask: { pos: [0.2, 3.1, 6.8], look: [0, 0.0, -1.4] } } };
   };
 
   // ───────── Santiago, the end of the pilgrims' road ─────────
   SETS.santiago = function (THREE, scene, opts) {
     const base = SETS["church-green"](THREE, scene, opts);
-    // the green's painted patches overlap at one height here and there: each a hair higher than the last, so none flickers
-    let k = 0; scene.traverse((o) => { const g = o.isMesh && !o.isInstancedMesh && o.geometry.parameters; if (g && g.height < 0.02 && o.position.y < 0.008) o.position.y += (k++ % 9) * 0.0008; });
+    // the green's loose slabs and patches lay on top of the ground, so feet sank in them (his note, Dec 23): one level ground of
+    // small blocks instead, the path's stones in it; the step for a back row goes too
+    const { fineLayer, aside } = root.LessonCore.voxels;
+    for (const o of scene.children) { const g = o.isMesh && !o.isInstancedMesh && o.geometry.parameters; if (g && ((g.height < 0.031 && o.position.y < 0.06) || (o.position.z > -3 && o.position.z < -1.8 && o.position.y < 0.31))) o.visible = false; else if (g && g.width === 60) o.position.y = -0.12; }
+    for (const m of again("santiago", () => {
+      const G = fineLayer(0.1), F = fineLayer(0.05), GR = ["#6aa04c", "#629646", "#74aa56", "#6ca350"], S = ["#c8ba9c", "#bcae90", "#d4c7aa", "#b2a486"];
+      const half = (z) => 0.95 + Math.sin(z * 1.1) * 0.08 + Math.max(0, -z - 4) * 0.22, on = (x, z) => Math.abs(x) < half(z);
+      for (let i = -130; i < 130; i++) for (let k = -90; k < 75; k++) { const x = (i + 0.5) * 0.1, z = (k + 0.5) * 0.1; let c = pick(GR, i >> 1, k >> 1);
+        if (on(x, z)) { const r = Math.floor((k + 90) / 4), u = i + 200 + (r % 2) * 3; c = (k + 90) % 4 === 0 || u % 6 === 0 ? "#9c8f74" : pick(S, Math.floor(u / 6), r); }
+        G.set(i, -1, k, c); }
+      for (let i = 0; i < 420; i++) { const x = -9 + hash(i, 21) * 18, z = -6.5 + hash(i, 22) * 11, people = [[1.75, 0.6], [2.95, -0.35], [-3.3, 0.1], [4.1, 0.6], [-1.95, 1.0]].some(([a, b]) => Math.hypot(x - a, z - b) < 0.6); if (on(x, z) || people) continue;
+        const t = 0.05 + Math.floor(hash(i, 23) * 3) * 0.05; F.box(x, 0, z, x + 0.05, t, z + 0.05, pick(["#4f8a3a", "#5a9644", "#467e34"], i, 1)); if (hash(i, 24) > 0.55) F.box(x, t, z, x + 0.05, t + 0.05, z + 0.05, ["#ffffff", "#f6d860", "#e8574a", "#c09ae0"][i % 4]); }
+      return [G.mesh(THREE, { cast: false }), aside(F.mesh(THREE))]; })) scene.add(m.clone());
     put(THREE, scene, cathedralVox(), 0.066, 0, 0, -9.4);
     return { ...base, solids: [[0, -10.6, 7.6, 7, 9]],
       marks: { ...base.marks, stone: { pos: [-1.95, 0, 1.0], face: 0.35 }, james: { pos: [0.95, 0, 0.7], face: -0.35 }, w1: { pos: [-0.45, 0, -0.75], face: 0.35 }, w2: { pos: [2.35, 0, -0.2], face: -0.45 }, w3: { pos: [-3.3, 0, 0.1], face: 0.55 }, w4: { pos: [3.45, 0, 0.75], face: -0.7 } },

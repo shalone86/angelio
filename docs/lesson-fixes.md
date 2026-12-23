@@ -216,3 +216,12 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A desert background is a real range of mountains with ridges, bands and bushes, never one flat row of hills (`desertRange` in kits/saints.js; his note, Dec 23).
 - What the story says is handed over is seen going from hand to hand: `holds: { gold: king }`, then `thomas-i`, then `poor-b` (his note, Dec 23).
 - A building stands on level ground that reaches past it on every side, never over the edge of a hill, and the hillside has grass in shades, flowers, rocks, bushes and a path (`shoreGround` in kits/saints.js, for the lake, Patras and India; his note, Dec 23).
+- People never just vanish or pop in: `hide` shrinks them away and `show` grows them in, by themselves (`core.js`). At once only at a cut, or when one cue hides one body and shows another (Saint Andrew, his note, Dec 23, 2026).
+- Someone from heaven or long ago comes in light: `light: tabor.come` with `show:` (Moses and Elijah, Saint James, Dec 23).
+- A high mountain looks high: rock that drops away on every side, clouds below their feet, fields and a lake far down (`tabor`; Dec 23).
+- Nobody stands in a mound: Jesus' raised rock is narrower than the room between him and the next person (`tabor`, Dec 23).
+- Ground goes on behind and between houses, up to the hills. Sky under a house makes it float (`jerusalem-square`, Dec 23).
+- A path is level with the grass, its stones in the same layer of blocks, so nobody's feet sink in (`santiago`, Dec 23).
+- A saint from the saint pictures may hold his sign (Martha's plate). In a story, leave it off where it makes no sense: `recolor: { "#d8dce2": none }` (Dec 23).
+- Say it the plain way: "for many days", not "for days and days" (Dec 23).
+- Listen for a stray hiss between words ("that ... Jesus' tomb"): the voice stumbles on Jesus' before a t. Say "the tomb of Jesus" (Saint John, Dec 23).

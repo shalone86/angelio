@@ -32,13 +32,13 @@ stage:
   set: bethany-home
   cast:
     jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-    martha: { body: woman, figure: saint-martha-idle, mark: martha, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }
+    martha: { body: woman, figure: saint-martha-idle, recolor: { "#d8dce2": none }, mark: martha, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }
     sister: { body: woman, figure: woman-veil-idle, mark: sister, pose: sit-long, recolor: { "#f4efe6": "#a8c8d0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
   away:
     road:
       set: bethany-road
       cast:
-        martha-r: { body: woman, figure: saint-martha-idle, mark: door, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }
+        martha-r: { body: woman, figure: saint-martha-idle, recolor: { "#d8dce2": none }, mark: door, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }
         jesus-r: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         peter-r: { body: man, figure: peter-fisherman-idle, mark: p1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         john-r: { body: man, figure: john-fisherman-idle, mark: p2, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
@@ -46,7 +46,7 @@ stage:
       set: bethany-tomb
       cast:
         jesus-l: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        martha-l: { body: woman, figure: saint-martha-idle, mark: martha, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }
+        martha-l: { body: woman, figure: saint-martha-idle, recolor: { "#d8dce2": none }, mark: martha, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }
         sister-l: { body: woman, figure: woman-veil-idle, mark: sister, recolor: { "#f4efe6": "#a8c8d0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
         lazarus: { body: man, figure: man-idle, mark: lazarus-in, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#f4efe2", belt: "#d8ceb8", shoes: "#d8ceb8" } }
         john-l: { body: man, figure: john-fisherman-idle, mark: f1, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
@@ -58,7 +58,7 @@ stage:
         sister-s: { body: woman, figure: woman-veil-idle, mark: a5, pose: sit, recolor: { "#f4efe6": "#a8c8d0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
         peter-s: { body: man, figure: peter-fisherman-idle, mark: a3, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         john-s: { body: man, figure: john-fisherman-idle, mark: a2, pose: sit, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
-        martha-s: { body: woman, figure: saint-martha-idle, mark: martha, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }
+        martha-s: { body: woman, figure: saint-martha-idle, recolor: { "#d8dce2": none }, mark: martha, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }
       props:
         serving: { kit: bread-basket, mark: basket }
 

@@ -49,8 +49,8 @@ stage:
       set: tabor
       cast:
         jesus-t: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, glow: "#fff2c0", glowAmount: 0.3, recolor: { "#2f5fae": "#fffdf4", "#9a2a2a": "#fff4d0", "#c9a640": "#ffe9a8" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        moses: { body: man-beard, figure: moses-idle, mark: moses, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
-        elijah: { body: man-beard, figure: elijah-idle, mark: elijah, look: { hair: "#a8a29a", eyes: "#2a1a10", skin: "#b07a4a" } }
+        moses: { body: man-beard, figure: moses-idle, mark: moses, hidden: true, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+        elijah: { body: man-beard, figure: elijah-idle, mark: elijah, hidden: true, look: { hair: "#a8a29a", eyes: "#2a1a10", skin: "#b07a4a" } }
         peter-t: { body: man, figure: peter-fisherman-idle, mark: peter, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         james-t: { body: man-beard, figure: james-fisherman-idle, mark: james, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
         john-t: { body: man, figure: john-fisherman-idle, mark: john, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
@@ -117,7 +117,7 @@ sections:
     cues:
       - { at: 0, go: climb, camera: wide }
       - { at: And there, go: shine, camera: wide, peter-t: { pose: pray-standing }, john-t: { pose: pray-standing } }
-      - { at: Two holy, moses: { head: right }, elijah: { head: left } }
+      - { at: Two holy, light: tabor.come, show: [moses, elijah], moses: { head: right }, elijah: { head: left } }
       - { at: Then a, camera: light, light: ascend.cloud, james-t: { pose: pray-standing } }
 
   - id: quote-1
@@ -166,7 +166,7 @@ sections:
   # 4. The pilgrims' road
   - id: lead-4
     say: >-
-      Someone who gives his life for Jesus! Old stories say that James once went all the way to Spain to tell people about Jesus, and that his friends brought his body back there. Today, people walk for days and days to pray at his church, in the city of Santiago. They follow a special sign.
+      Someone who gives his life for Jesus! Old stories say that James once went all the way to Spain to tell people about Jesus, and that his friends brought his body back there. Today, people walk for many days to pray at his church, in the city of Santiago. They follow a special sign.
     cues:
       - { at: 0, go: camino, camera: story, w1: hands-back, w3: { head: right } }
       - { at: Today people, camera: wide, w1: wave }

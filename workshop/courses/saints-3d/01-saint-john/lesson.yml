@@ -160,7 +160,7 @@ sections:
   # 3. The race to the tomb
   - id: lead-3
     say: >-
-      The Virgin Mary! On Sunday morning, John heard that Jesus' tomb was empty. So he and Peter ran to see! John ran faster. He got there first, but he waited for Peter. Then they went in. John looked inside, and he believed. Jesus is risen!
+      The Virgin Mary! On Sunday morning, John heard that the tomb of Jesus was empty. So he and Peter ran to see! John ran faster. He got there first, but he waited for Peter. Then they went in. John looked inside, and he believed. Jesus is risen!
     cues:
       - { at: 0, go: race, camera: race, light: tomb.stone }
       - { at: So he, john-r: { walk: john-tomb }, peter-r: { walk: peter-behind } }

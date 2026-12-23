@@ -215,7 +215,10 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     const recolor = (cl) => {
       if (!cl || !c.recolor) return;
       const to = Object.fromEntries(Object.entries(c.recolor).map(([k, v]) => [k.toLowerCase(), c.look?.[v] ?? v]));
-      for (const f of Array.isArray(cl[0]?.[0]) ? cl : [cl]) for (const cell of f) { const n = to[String(cell[3]).toLowerCase()]; if (n) cell[3] = n; }
+      for (const f of Array.isArray(cl[0]?.[0]) ? cl : [cl]) {
+        for (const cell of f) { const n = to[String(cell[3]).toLowerCase()]; if (n) cell[3] = n; }
+        for (let i = f.length; i--;) if (f[i][3] === 'none') f.splice(i, 1);      // `"#d8dce2": none`: that part of his file is left off (Martha's plate, away from home)
+      }
     };
     // a censer (his #ccffff voxel in a censing pose): marked before any recolor, so smoke rises from it (core.js)
     const censer = (cl) => { if (cl && /cense/.test(c.figure)) for (const f of Array.isArray(cl[0]?.[0]) ? cl : [cl]) for (const cell of f) if (String(cell[3]).toLowerCase() === '#ccffff') cell[5] = 1; };

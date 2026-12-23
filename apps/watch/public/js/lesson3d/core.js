@@ -573,14 +573,20 @@
 
     /** Everything that depends on t (and only on t). */
     function state(t) {
-      const st = { t, camFrom: null, camTo: null, camK: 1, shown: {}, on: {}, placed: {}, written: {}, pictures: {}, holds: {}, card: null, section: null, ask: null };
+      const st = { t, camFrom: null, camTo: null, camK: 1, shown: {}, on: {}, placed: {}, written: {}, pictures: {}, holds: {}, card: null, section: null, ask: null, soft: {}, swap: {} };
       let camPrev = null, camCur = null;
       for (const c of tl.cues) {
         if (c.t > t) break;
         if (c.camera) { camPrev = camCur; camCur = c; }
         if (c.go) { st.place = c.go === "home" ? null : c.go; st.placeAt = c.t; }
-        if (c.show) for (const n of [].concat(c.show)) st.shown[n] = c.t;
-        if (c.hide) for (const n of [].concat(c.hide)) st.shown[n] = -c.t;
+        if (c.show) for (const n of [].concat(c.show)) { st.shown[n] = c.t; st.swap[n] = !!c.hide; }
+        // People who leave shrink away, never just vanish (his note, Dec 23). At once only where nobody sees it: a cut, another
+        // place, or a swap (`hide` and `show` in one cue: the same man in another body).
+        if (c.hide) for (const n of [].concat(c.hide)) {
+          const was = st.shown[n], seen = was == null ? !cast[n]?.spec.hidden : was >= 0;
+          if (seen) st.soft[n] = !(c.go || c.show || (c.camera && (c.ease ?? 1.4) < 0.1));
+          if (seen || was == null) st.shown[n] = -c.t;
+        }
         if (c.light) for (const n of [].concat(c.light)) st.on[n] = c.t;          // one part, or a list of them
         // `holds: { bread: kid }`: the thing (a prop, or one a set offers as `held`) stays in that person's hand (his
         // #00FF00 voxel in a hold pose) until `holds: { bread: none }`
@@ -643,15 +649,15 @@
       for (const [name, a] of Object.entries(cast)) {
         const at = st.shown[name];
         let vis = 1;
-        if (a.spec.hidden) vis = at != null && at >= 0 ? clamp((t - at) / 0.45) : 0;
-        else if (at != null && at < 0) vis = 0;
+        if (at != null && at < 0) vis = st.soft[name] ? 1 - clamp((t + at) / 0.6) : 0;
+        else if (a.spec.hidden) vis = at != null ? clamp((t - at) / (st.swap[name] ? 0.45 : 0.7)) : 0;
         a.group.visible = vis > 0;
         const s = actorAt(name, t);
         a.group.position.set(s.pos[0], s.pos[1] ?? 0, s.pos[2]);
         a.group.rotation.order = "YXZ";
         a.group.rotation.y = s.face;
         a.group.rotation.x = s.tilt || 0;
-        a.group.scale.setScalar(vis < 1 ? 0.5 + 0.5 * smooth(vis) : 1);
+        a.group.scale.setScalar(vis >= 1 ? 1 : st.swap[name] && at >= 0 ? 0.5 + 0.5 * smooth(vis) : Math.max(0.02, smooth(vis)));
         a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev, t - s.poseAt, Object.values(st.holds).some((h) => h.who === name));
         const sway = still || a.spec.head === false ? 0 : 1;
         // Standing still (his picks, Dec 21, 2026), all from the clock, each person at his own moment: he breathes
