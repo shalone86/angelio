@@ -1,6 +1,6 @@
 {
  "source": "Angelio Studio",
- "built": "2026-12-22",
+ "built": "2026-12-23",
  "courses": [
   {
    "id": "intro-to-byzantine-rite",
@@ -112,8 +112,8 @@
     "what-are-seraphim",
     "who-is-saint-gabriel-the-archangel",
     "who-is-saint-raphael-the-archangel",
-    "who-is-saint-michael-the-archangel",
-    "what-are-angels"
+    "who-is-saint-michael-the-archangel-classic",
+    "what-are-angels-classic"
    ]
   },
   {
@@ -142,7 +142,12 @@
     "the-life-of-jesus",
     "why-did-jesus-die-on-the-cross",
     "jesus-is-risen",
-    "what-is-the-ascension"
+    "what-is-the-ascension",
+    "who-is-the-holy-spirit",
+    "what-is-the-church",
+    "why-are-there-sinners-in-the-church",
+    "who-is-mary",
+    "what-is-heaven"
    ]
   },
   {
@@ -150,18 +155,46 @@
    "title": "How We Celebrate",
    "emoji": "📘",
    "items": [
-    "what-is-christmas-3d",
     "what-is-advent-3d",
     "what-is-philips-fast-3d",
-    "what-is-epiphany-3d",
     "what-is-a-jesse-tree-3d",
-    "is-christmas-really-jesus-birthday-3d",
+    "what-is-christmas-3d",
+    "what-is-epiphany-3d",
     "what-is-theophany-3d",
+    "is-christmas-really-jesus-birthday-3d",
     "what-is-midnight-mass-3d",
     "what-is-the-christmas-vigil-3d",
     "who-is-saint-nicholas-3d",
     "the-days-after-christmas-3d",
-    "how-we-celebrate-three-kings-day-3d"
+    "how-we-celebrate-three-kings-day-3d",
+    "what-is-baptism-3d",
+    "what-is-confirmation-3d",
+    "what-is-the-eucharist-3d"
+   ]
+  },
+  {
+   "id": "live",
+   "title": "How We Live",
+   "emoji": "🌱",
+   "items": [
+    "the-two-great-commandments",
+    "the-ten-commandments-loving-god",
+    "the-ten-commandments-loving-others",
+    "why-we-go-to-mass-on-sunday",
+    "what-are-the-beatitudes",
+    "what-are-the-works-of-mercy",
+    "what-are-virtues",
+    "sin-sorrow-and-forgiveness"
+   ]
+  },
+  {
+   "id": "pray",
+   "title": "How We Pray",
+   "emoji": "🙏",
+   "items": [
+    "what-is-prayer",
+    "ways-to-pray",
+    "how-we-make-the-sign-of-the-cross"
    ]
   }
  ],
@@ -2040,6 +2073,55 @@
    "quizDraft": true
   },
   {
+   "id": "who-is-saint-michael-the-archangel-classic",
+   "title": "Who is Saint Michael the Archangel?",
+   "about": null,
+   "video": "media/files/2023/07/Who-is-Saint-Michael-for-Kids.mp4",
+   "poster": "media/images/size/w600/2023/07/Screenshot-2023-07-06-204623.png",
+   "tags": [
+    "angels",
+    "catholic-kids-video-lessons"
+   ],
+   "date": "2023-07-06",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What does the name Michael mean?",
+     "choices": [
+      "Who is like God?",
+      "Strong horse",
+      "Little star"
+     ],
+     "answer": 0,
+     "why": "In the video: the name Michael means “Who is like God?”"
+    },
+    {
+     "type": "choice",
+     "q": "Who did Michael and the good angels fight?",
+     "choices": [
+      "The devil and his followers",
+      "The Romans",
+      "The giants"
+     ],
+     "answer": 0,
+     "why": "In the video: in a big battle in heaven, Michael and the good angels fought against the devil and his followers."
+    },
+    {
+     "type": "blank",
+     "q": "Saint Michael helps and ____ people.",
+     "words": [
+      "protects",
+      "scares",
+      "forgets"
+     ],
+     "answer": "protects",
+     "why": "In the video: Saint Michael's main job is to help and protect people and to fight against Satan."
+    }
+   ],
+   "transcript": null,
+   "quizDraft": true
+  },
+  {
    "id": "who-is-saint-michael-the-archangel",
    "title": "Michael, Gabriel and Raphael",
    "about": null,
@@ -2136,6 +2218,55 @@
      "url": "https://www.newadvent.org/cathen/10275b.htm"
     }
    ]
+  },
+  {
+   "id": "what-are-angels-classic",
+   "title": "What are Angels",
+   "about": null,
+   "video": "media/files/2023/07/angels-basics-for-kids.mp4",
+   "poster": "media/images/size/w600/2023/06/kids-course-thumbnails-1.png",
+   "tags": [
+    "angels",
+    "catholic-kids-video-lessons"
+   ],
+   "date": "2023-10-30",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Do angels have bodies like ours?",
+     "choices": [
+      "No, they are spirits",
+      "Yes, just like us",
+      "Only on Sundays"
+     ],
+     "answer": 0,
+     "why": "In the video, from Catechism 328–330: angels are helpers from heaven who don't have physical bodies."
+    },
+    {
+     "type": "blank",
+     "q": "Angels are God's ____.",
+     "words": [
+      "messengers",
+      "pets",
+      "toys"
+     ],
+     "answer": "messengers",
+     "why": "In the video: angels are God's messengers, like at the Annunciation and at Christ's birth."
+    },
+    {
+     "type": "choice",
+     "q": "Which angel told Mary she would have baby Jesus?",
+     "choices": [
+      "Gabriel",
+      "Michael",
+      "Raphael"
+     ],
+     "answer": 0,
+     "why": "In the video: the angel Gabriel told Mary she would have a baby who would be the Savior of the world."
+    }
+   ],
+   "transcript": null,
+   "quizDraft": true
   },
   {
    "id": "what-are-angels",
@@ -4323,8 +4454,8 @@
   {
    "id": "what-is-christmas-3d",
    "title": "What Is Christmas?",
-   "lesson3d": "media/studio/2026/12/click-along-e1f718.json",
-   "poster": "media/studio/2026/12/poster-9e14f1.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-3f54c4.json",
+   "poster": "media/studio/2026/12/poster-489939.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4416,8 +4547,8 @@
   {
    "id": "what-is-advent-3d",
    "title": "What Is Advent?",
-   "lesson3d": "media/studio/2026/12/click-along-688ba7.json",
-   "poster": "media/studio/2026/12/poster-11fb39.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-daaf69.json",
+   "poster": "media/studio/2026/12/poster-a74fa8.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4507,13 +4638,13 @@
      "url": "https://www.usccb.org/prayer-and-worship/the-mass/general-instruction-of-the-roman-missal/girm-chapter-6"
     }
    ],
-   "date": "2026-12-19"
+   "date": "2026-12-22"
   },
   {
    "id": "what-is-philips-fast-3d",
    "title": "What Is Philip's Fast?",
-   "lesson3d": "media/studio/2026/12/click-along-069a23.json",
-   "poster": "media/studio/2026/12/poster-362442.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-6112fa.json",
+   "poster": "media/studio/2026/12/poster-435ae6.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4618,8 +4749,8 @@
   {
    "id": "what-is-epiphany-3d",
    "title": "What Is Epiphany?",
-   "lesson3d": "media/studio/2026/12/click-along-c4e23c.json",
-   "poster": "media/studio/2026/12/poster-bb62dd.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-e3195d.json",
+   "poster": "media/studio/2026/12/poster-e93f7d.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4718,13 +4849,13 @@
      "url": "https://www.newadvent.org/cathen/05504c.htm"
     }
    ],
-   "date": "2026-12-19"
+   "date": "2026-12-22"
   },
   {
    "id": "what-is-a-jesse-tree-3d",
    "title": "What Is a Jesse Tree?",
-   "lesson3d": "media/studio/2026/12/click-along-b7ead0.json",
-   "poster": "media/studio/2026/12/poster-6a697b.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-bd9662.json",
+   "poster": "media/studio/2026/12/poster-510720.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4837,8 +4968,8 @@
   {
    "id": "is-christmas-really-jesus-birthday-3d",
    "title": "Is Christmas Really Jesus' Birthday?",
-   "lesson3d": "media/studio/2026/12/click-along-c17203.json",
-   "poster": "media/studio/2026/12/poster-60149c.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-e68d89.json",
+   "poster": "media/studio/2026/12/poster-62fd82.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4922,8 +5053,8 @@
   {
    "id": "what-is-theophany-3d",
    "title": "What Is Theophany?",
-   "lesson3d": "media/studio/2026/12/click-along-b1cc6a.json",
-   "poster": "media/studio/2026/12/poster-67efec.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-984921.json",
+   "poster": "media/studio/2026/12/poster-913e3b.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5026,8 +5157,8 @@
   {
    "id": "what-is-midnight-mass-3d",
    "title": "What Is Midnight Mass?",
-   "lesson3d": "media/studio/2026/12/click-along-b0711e.json",
-   "poster": "media/studio/2026/12/poster-1a9048.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-2cca91.json",
+   "poster": "media/studio/2026/12/poster-5c523b.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5115,8 +5246,8 @@
   {
    "id": "what-is-the-christmas-vigil-3d",
    "title": "What Is the Christmas Vigil?",
-   "lesson3d": "media/studio/2026/12/click-along-25fa40.json",
-   "poster": "media/studio/2026/12/poster-357eea.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-2e09ac.json",
+   "poster": "media/studio/2026/12/poster-2a6899.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5197,8 +5328,8 @@
   {
    "id": "who-is-saint-nicholas-3d",
    "title": "Who Is Saint Nicholas?",
-   "lesson3d": "media/studio/2026/12/click-along-0fb231.json",
-   "poster": "media/studio/2026/12/poster-29dbc9.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-d725ff.json",
+   "poster": "media/studio/2026/12/poster-1da8bd.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5287,8 +5418,8 @@
   {
    "id": "the-days-after-christmas-3d",
    "title": "The Days After Christmas",
-   "lesson3d": "media/studio/2026/12/click-along-676d8a.json",
-   "poster": "media/studio/2026/12/poster-9fe771.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-afe234.json",
+   "poster": "media/studio/2026/12/poster-3a38dd.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5506,8 +5637,8 @@
   {
    "id": "how-we-celebrate-three-kings-day-3d",
    "title": "How We Celebrate Three Kings Day",
-   "lesson3d": "media/studio/2026/12/click-along-567199.json",
-   "poster": "media/studio/2026/12/poster-bc5326.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-a6e5c7.json",
+   "poster": "media/studio/2026/12/poster-2e5282.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6075,6 +6206,2026 @@
     }
    ],
    "date": "2026-12-22"
+  },
+  {
+   "id": "who-is-the-holy-spirit",
+   "title": "Who Is the Holy Spirit?",
+   "lesson3d": "media/studio/2026/12/click-along-40472b.json",
+   "poster": "media/studio/2026/12/poster-fa429a.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Who is the Holy Spirit? A star, a king, or God?",
+     "choices": [
+      "A star",
+      "A king",
+      "God"
+     ],
+     "answer": 2,
+     "why": "The Holy Spirit is God, one of the three Persons of the Holy Trinity. He came down on Jesus at the Jordan like a dove."
+    },
+    {
+     "type": "choice",
+     "q": "What did they see over each one? Flames like fire, snowflakes, or butterflies?",
+     "choices": [
+      "Flames like fire",
+      "Snowflakes",
+      "Butterflies"
+     ],
+     "answer": 0,
+     "why": "At Pentecost there was the sound of a strong wind, and tongues as of fire rested on each of them."
+    },
+    {
+     "type": "choice",
+     "q": "What did the Holy Spirit help Peter do? Take a nap, tell everyone about Jesus, or build a boat?",
+     "choices": [
+      "Take a nap",
+      "Tell everyone about Jesus",
+      "Build a boat"
+     ],
+     "answer": 1,
+     "why": "The Holy Spirit made the apostles brave; Peter preached, each heard in his own language, and about three thousand were baptized."
+    },
+    {
+     "type": "choice",
+     "q": "What does the Holy Spirit help us do? Win every game, sleep all day, or pray, love, and be brave?",
+     "choices": [
+      "Win every game",
+      "Sleep all day",
+      "Pray, love, and be brave"
+     ],
+     "answer": 2,
+     "why": "He lives in us and helps us to pray, to love and to be brave."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? The Holy Spirit is only a bird.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "The Holy Spirit is God, one of the three Persons of the Holy Trinity. He came down on Jesus at the Jordan like a dove."
+    }
+   ],
+   "transcript": [
+    "Can you see the wind? No! But you can see the leaves dance. We can't see the Holy Spirit either. So who is he? The Catechism says",
+    "“the Holy Spirit is one of the persons of the Holy Trinity” (Catechism 685)",
+    "The Father is God. The Son is God. And the Holy Spirit is God. One God in three Persons! He gives us signs that we can see. When Jesus was baptized in the river Jordan, the Holy Spirit came down like a dove.",
+    "Who is the Holy Spirit? A star, a king, or God?",
+    "He is God! After Jesus went up to heaven, his friends waited and prayed with Mary, his mother. Then came the day of Pentecost! The Catechism says",
+    "“the Holy Spirit rests on the disciples on the morning of Pentecost and fills them with himself” (Catechism 696)",
+    "First came a sound from heaven, like a strong wind! It filled the whole house. Then they saw what looked like flames of fire. One came to rest over each of them. It was a sign. The Holy Spirit had come!",
+    "What did they see over each one? Flames like fire, snowflakes, or butterflies?",
+    "Flames like fire! Now look at Peter. Once he was afraid to say he knew Jesus. But now he stood before a big crowd! An Eastern Catholic catechism says",
+    "“The apostles are inspired by the Holy Spirit to preach Christ boldly” (Christ – Our Pascha 263)",
+    "Boldly means bravely! Peter told them, Jesus died, and God raised him up! The people came from many lands, but everyone heard it in his own language. That day, about three thousand people were baptized!",
+    "What did the Holy Spirit help Peter do? Take a nap, tell everyone about Jesus, or build a boat?",
+    "He told everyone! Does the Holy Spirit come to us, too? Yes, he does! The Eastern catechism says",
+    "“every baptized person receives the coming of the Holy Spirit, as did the apostles at Pentecost” (Christ – Our Pascha 424)",
+    "He comes to us in Baptism. Then we are sealed with holy oil, and he makes us strong! In Eastern churches, even babies are sealed, right after Baptism. That is called Chrismation! In Roman Catholic churches, it is usually for older children. That is called Confirmation. It is the same gift! The Holy Spirit lives in us, and he helps us to pray, to love, and to be brave.",
+    "What does the Holy Spirit help us do? Win every game, sleep all day, or pray, love, and be brave?",
+    "Now you're the teacher! Which sentence goes on the board? The Holy Spirit is only the wind. The Holy Spirit is God, and he helps us. Or, the Holy Spirit is far away?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! When you need to be brave, you can pray. Come, Holy Spirit! See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (I believe in the Holy Spirit)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1Y.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the Son and the Spirit)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P20.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (Confirmation, East and West)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3Q.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the symbols of the Holy Spirit)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P21.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (Pentecost)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P24.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "what-is-the-church",
+   "title": "What Is the Church?",
+   "lesson3d": "media/studio/2026/12/click-along-66f00f.json",
+   "poster": "media/studio/2026/12/poster-088568.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "How do we become part of the Church? By winning a race, by being baptized, or by buying a ticket?",
+     "choices": [
+      "By winning a race",
+      "By being baptized",
+      "By buying a ticket"
+     ],
+     "answer": 1,
+     "why": "The Church is the people God gathers, his family; we enter it by faith and Baptism."
+    },
+    {
+     "type": "choice",
+     "q": "What did Jesus give to Peter? A new boat, a gold crown, or the keys of the kingdom of heaven?",
+     "choices": [
+      "A new boat",
+      "A gold crown",
+      "The keys of the kingdom of heaven"
+     ],
+     "answer": 2,
+     "why": "Jesus started the Church and is its head; he chose the Twelve with Peter first, and gave Peter the keys."
+    },
+    {
+     "type": "choice",
+     "q": "What do Catholics in the East and the West share? The same faith, the same shoes, or the same birthday?",
+     "choices": [
+      "The same faith",
+      "The same shoes",
+      "The same birthday"
+     ],
+     "answer": 0,
+     "why": "East and West pray in different ways, with equal dignity, and share one faith, the sacraments and the Pope."
+    },
+    {
+     "type": "choice",
+     "q": "What can you do in God's family? Keep Jesus a secret, help others, or do nothing at all?",
+     "choices": [
+      "Keep Jesus a secret",
+      "Help others",
+      "Do nothing at all"
+     ],
+     "answer": 1,
+     "why": "Every member shares the Church's mission, and the saints in heaven are part of the one Church and pray for us."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? The Church is only a building.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "The Church is the people God gathers, his family; we enter it by faith and Baptism."
+    }
+   ],
+   "transcript": [
+    "What is the Church? Is it only a big building? The Church is much more than that! The Catechism says",
+    "“The Church is the People that God gathers in the whole world.” (Catechism 752)",
+    "People! The Church is God's family. We become part of it when we are baptized. Children and grandparents, priests and sisters, from every country, follow Jesus together. We are the Church!",
+    "How do we become part of the Church? By winning a race, by being baptized, or by buying a ticket?",
+    "By being baptized! And who started the Church? Jesus did! He chose twelve apostles, and he gave one of them, Peter, something special. The Catechism says",
+    "“He gave him the keys of his Church” (Catechism 881)",
+    "They are the keys of the kingdom of heaven. Jesus chose Peter to lead the Church. Today, the Pope in Rome follows Peter, and the bishops, East and West, follow the apostles. The Pope is not God, and Jesus is always the head of the Church. The Pope serves God's family.",
+    "What did Jesus give to Peter? A new boat, a gold crown, or the keys of the kingdom of heaven?",
+    "The keys! Now, Catholics pray in different ways. Some are Roman Catholics, and some are Eastern Catholics, like Byzantine Catholics. An Eastern Catholic catechism says",
+    "“The Church of Christ is one, for God is one” (Christ – Our Pascha 284)",
+    "Roman Catholics pray at Mass. Look at the shining windows! Byzantine Catholics pray at the Divine Liturgy. Look at the golden icons! The songs and the vestments are different. But we have the same faith, the same sacraments, and the same Pope!",
+    "What do Catholics in the East and the West share? The same faith, the same shoes, or the same birthday?",
+    "The same faith! Is the work of the Church only for priests? The Catechism says",
+    "“All members of the Church share in this mission” (Catechism 863)",
+    "A mission is a big job, and you can help! We are the Church at home, when we pray, and at school, when we are kind. When we share our food, help someone, or tell a friend about Jesus, we are the Church! The saints in heaven are in this family, too, and they pray for us.",
+    "What can you do in God's family? Keep Jesus a secret, help others, or do nothing at all?",
+    "Now you're the teacher! What is the Church? Which sentence goes on the board? The Church is a big ship. The Church is only for grown-ups. Or, the Church is God's family.",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! When you go to church, look at all the people. They are your family in Jesus. See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (the Church in God's plan)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P27.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (People of God, Body of Christ)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P28.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the Pope and the bishops)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P2A.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (many liturgies, one mystery)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3C.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (one, holy, catholic, and apostolic)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P29.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the communion of saints)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P2B.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "the-two-great-commandments",
+   "title": "The Two Great Commandments",
+   "lesson3d": "media/studio/2026/12/click-along-4f9f5a.json",
+   "poster": "media/studio/2026/12/poster-21ebf9.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "How much should we love God? just a little bit, only on Sundays, or with all our heart?",
+     "choices": [
+      "Just a little bit",
+      "Only on Sundays",
+      "With all our heart"
+     ],
+     "answer": 2,
+     "why": "Asked which commandment is the greatest, Jesus said to love God with all our heart, soul and mind."
+    },
+    {
+     "type": "choice",
+     "q": "What is the second great commandment? love your neighbor, win every game, or eat all your supper?",
+     "choices": [
+      "Love your neighbor",
+      "Win every game",
+      "Eat all your supper"
+     ],
+     "answer": 0,
+     "why": "The second is like it, to love our neighbor as ourselves."
+    },
+    {
+     "type": "choice",
+     "q": "Who was a good neighbor to the hurt man? the priest, the Samaritan, or the robbers?",
+     "choices": [
+      "The priest",
+      "The Samaritan",
+      "The robbers"
+     ],
+     "answer": 1,
+     "why": "My neighbor is anyone who needs me, even someone who is not my friend."
+    },
+    {
+     "type": "choice",
+     "q": "What does the Golden Rule tell the children to do? walk away from her, laugh at her, or ask her to play?",
+     "choices": [
+      "Walk away from her",
+      "Laugh at her",
+      "Ask her to play"
+     ],
+     "answer": 2,
+     "why": "The Golden Rule, do to others what you want them to do to you."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? We only have to be kind to people we like.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "The Golden Rule, do to others what you want them to do to you."
+    }
+   ],
+   "transcript": [
+    "Welcome to our garden! Do you have rules at your house? God gives us rules, too. We call them commandments. One day, a man asked Jesus which one is the greatest. Jesus said",
+    "“You shall love the Lord your God with all your heart, and with all your soul, and with all your mind.” (Catechism 2083)",
+    "Love God first, more than anything else! He made you, and he loved you before you were born. We love him when we pray, when we thank him, and when we do what he asks.",
+    "How much should we love God? just a little bit, only on Sundays, or with all our heart?",
+    "Yes, with all our heart! That is the first great commandment. But Jesus did not stop there. He gave us a second one, and it is like the first.",
+    "“you shall love your neighbour as yourself.” (Christ – Our Pascha, The Two Great Commandments)",
+    "When you are hungry, you want some food. When you are sad, you want a hug. So when someone else is hungry or sad, help them, too! Loving God and loving people go together.",
+    "What is the second great commandment? love your neighbor, win every game, or eat all your supper?",
+    "Love your neighbor! But who is my neighbor? Is it only my friends? Is it only the people next door? Here is what the Catechism tells us.",
+    "“The Lord asks us to love as he does, even our enemies” (Catechism 1825)",
+    "Jesus told a story. Robbers jumped on a man, hurt him, and left him by the road. A priest came, and he walked right past! Another man came, and he walked past, too. Then a Samaritan came. His people and the hurt man's people were not friends. But he stopped! He took care of him, and brought him to an inn on his own donkey.",
+    "Who was a good neighbor to the hurt man? the priest, the Samaritan, or the robbers?",
+    "The Samaritan! So my neighbor is anyone who needs my help. Jesus gave us an easy way to remember. People call it the Golden Rule.",
+    "“Whatever you wish that men would do to you, do so to them” (Catechism 1970)",
+    "That means, treat other people the way you want them to treat you. Look! These friends are playing ball. But a new girl is standing all alone. How would you feel?",
+    "What does the Golden Rule tell the children to do? walk away from her, laugh at her, or ask her to play?",
+    "Ask her to play! Now everyone is happy. That is what love looks like.",
+    "Now you're the teacher! What did Jesus teach us? Which sentence goes on the board? Always be first in line. Love God and love your neighbor. Or, only help your friends?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Today, find one person who needs help, and be a good neighbor. See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (you shall love the Lord your God)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P7A.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the theological virtues: charity)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P66.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the New Law, the Golden Rule)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P6W.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "the-ten-commandments-loving-god",
+   "title": "The Ten Commandments: Loving God",
+   "lesson3d": "media/studio/2026/12/click-along-92acce.json",
+   "poster": "media/studio/2026/12/poster-1f5328.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "How many commandments did God give Moses? two, a hundred, or ten?",
+     "choices": [
+      "Two",
+      "A hundred",
+      "Ten"
+     ],
+     "answer": 2,
+     "why": "God gave Moses ten commandments on two tables of stone at Mount Sinai; three about loving God, seven about loving our neighbor."
+    },
+    {
+     "type": "choice",
+     "q": "Who should come first in our hearts? God, a movie star, or our toys?",
+     "choices": [
+      "God",
+      "A movie star",
+      "Our toys"
+     ],
+     "answer": 0,
+     "why": "The first commandment, to have no other gods; God comes first."
+    },
+    {
+     "type": "choice",
+     "q": "When is a good time to say God's name? when we are mad, when we pray, or when we tell a joke?",
+     "choices": [
+      "When we are mad",
+      "When we pray",
+      "When we tell a joke"
+     ],
+     "answer": 1,
+     "why": "The second commandment, to say God's name with love and respect."
+    },
+    {
+     "type": "choice",
+     "q": "What do we do on Sunday? go to church and rest, work all day long, or forget about God?",
+     "choices": [
+      "Go to church and rest",
+      "Work all day long",
+      "Forget about God"
+     ],
+     "answer": 0,
+     "why": "The third commandment, to keep Sunday holy with church, rest and works of mercy."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? The first three commandments teach us to love God.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "True."
+    }
+   ],
+   "transcript": [
+    "Welcome back to our garden! Long ago, God set his people free from Egypt. Moses led them to a mountain called Sinai. And there, God gave them ten commandments. The Bible says",
+    "“he wrote them upon two tables of stone” (Catechism 2058)",
+    "Count them! The first three commandments teach us to love God. The other seven teach us to love our neighbors. Good rules are a gift. They keep us safe and happy, because God loves us.",
+    "How many commandments did God give Moses? two, a hundred, or ten?",
+    "Ten! Today we learn the first three. Here is number one. This is how an Eastern Catholic catechism says it.",
+    "“You shall have no other gods before me” (Christ – Our Pascha 837)",
+    "There is only one God! So God comes first. Not money, not games, and not toys. We put God first when we pray to him every day, when we trust him, and when we love him most of all.",
+    "Who should come first in our hearts? God, a movie star, or our toys?",
+    "God comes first! Here is the second commandment. You shall not take the name of the Lord your God in vain. In vain means without love or respect. The Catechism tells us why.",
+    "“the name of the Lord is holy.” (Catechism 2161)",
+    "Your name is special, and you like it when people say it kindly. God's name is the most special name of all! So we never say it as a joke, or when we are mad. We say it with love, when we pray. In the name of the Father, and of the Son, and of the Holy Spirit. Amen.",
+    "When is a good time to say God's name? when we are mad, when we pray, or when we tell a joke?",
+    "When we pray! And here is number three. Remember the Sabbath day, to keep it holy. For us, that day is Sunday, because Jesus rose from the dead on a Sunday!",
+    "“On Sunday the Church of Christ celebrates the Lord’s Day” (Christ – Our Pascha 839)",
+    "On Sunday, we go to Mass or the Divine Liturgy with our family. Then we rest from our work. We eat together, we play, and we visit people who are sick or lonely. It is God's own day, and he gives it to us!",
+    "What do we do on Sunday? go to church and rest, work all day long, or forget about God?",
+    "Church and rest! Now you're the teacher. What do the first three commandments teach us? Which sentence goes on the board? Do whatever you want. Be the fastest. Or, love God first?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Next time, we will learn the other seven, about loving each other. See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (the Ten Commandments)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P78.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the first commandment, in brief)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P7G.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the second commandment, in brief)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P7L.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the third commandment)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P7O.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "the-ten-commandments-loving-others",
+   "title": "The Ten Commandments: Loving Others",
+   "lesson3d": "media/studio/2026/12/click-along-a5647c.json",
+   "poster": "media/studio/2026/12/poster-dc7dfc.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "How can we honor our parents? hide from them, listen and help, or yell at them?",
+     "choices": [
+      "Hide from them",
+      "Listen and help",
+      "Yell at them"
+     ],
+     "answer": 1,
+     "why": "The fourth commandment, to honor our parents; Jesus obeyed Mary and Joseph."
+    },
+    {
+     "type": "choice",
+     "q": "What does number five teach us? be kind and never hurt anyone, run as fast as you can, or say mean things?",
+     "choices": [
+      "Be kind and never hurt anyone",
+      "Run as fast as you can",
+      "Say mean things"
+     ],
+     "answer": 0,
+     "why": "The fifth commandment, not to kill; life is God's gift, so we never hurt anyone."
+    },
+    {
+     "type": "choice",
+     "q": "You find a toy that is not yours. What should you do? keep it, hide it, or give it back?",
+     "choices": [
+      "Keep it",
+      "Hide it",
+      "Give it back"
+     ],
+     "answer": 2,
+     "why": "The seventh commandment, not to steal; the eighth, to tell the truth."
+    },
+    {
+     "type": "choice",
+     "q": "Your friend gets a new bike. What can you do? be happy for your friend, get mad, or take the bike?",
+     "choices": [
+      "Be happy for your friend",
+      "Get mad",
+      "Take the bike"
+     ],
+     "answer": 0,
+     "why": "The tenth commandment, not to covet; be glad for others and thank God."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? It is okay to tell a lie.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "The seventh commandment, not to steal; the eighth, to tell the truth."
+    }
+   ],
+   "transcript": [
+    "Welcome back to our garden! Last time, we learned three commandments about loving God. Today, we learn the other seven. They teach us to love other people. Number four says",
+    "“Honour your father and your mother.” (Christ – Our Pascha 735)",
+    "To honor your parents means to love them, listen to them, and thank them. When Jesus was a boy, he obeyed Mary and Joseph. You can do that, too! Listen, help at home, and say thank you.",
+    "How can we honor our parents? hide from them, listen and help, or yell at them?",
+    "Listen and help! Number five says, you shall not kill. That is because every person's life is a gift. The Catechism says",
+    "“Life and physical health are precious gifts entrusted to us by God.” (Catechism 2288)",
+    "So we never hurt anyone. We don't hit, and we don't say mean things. We are kind, and we take care of each other. Numbers six and nine are about marriage. A husband and wife promise to love each other, and they keep that promise.",
+    "What does number five teach us? be kind and never hurt anyone, run as fast as you can, or say mean things?",
+    "Be kind! Now, number seven says, you shall not steal. And number eight is about telling the truth.",
+    "“You shall not bear false witness against your neighbour” (Christ – Our Pascha 944)",
+    "That means, don't tell lies about people. Look! Ben sees a toy truck in the grass. It is not his. Should he keep it? No! He gives it back, and he tells the truth. He says, I found your truck!",
+    "You find a toy that is not yours. What should you do? keep it, hide it, or give it back?",
+    "Give it back! And here is the last one, number ten.",
+    "“You shall not covet anything that is your neighbour’s.” (Christ – Our Pascha 735)",
+    "To covet means to want what someone else has so much that it makes you sad or mad. Maybe your friend gets a new bike. Be happy for your friend! Then thank God for what he gave you. Your family, your home, and your food!",
+    "Your friend gets a new bike. What can you do? be happy for your friend, get mad, or take the bike?",
+    "Be happy for your friend! Now you're the teacher. What do these seven commandments teach us? Which sentence goes on the board? Take what you want. Love other people. Or, always be first?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Today, do one kind thing for someone in your family. See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the duties of children)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P7U.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the Ten Commandments)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P78.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (respect for health)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P80.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the love of husband and wife)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P86.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the tenth commandment)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P8U.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "why-we-go-to-mass-on-sunday",
+   "title": "Why We Go to Mass on Sunday",
+   "lesson3d": "media/studio/2026/12/click-along-4e1e3d.json",
+   "poster": "media/studio/2026/12/poster-74daaa.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What happened on a Sunday? Noah built a boat, Jesus rose from the dead, or it rained candy?",
+     "choices": [
+      "Noah built a boat",
+      "Jesus rose from the dead",
+      "It rained candy"
+     ],
+     "answer": 1,
+     "why": "Jesus rose on a Sunday, so every Sunday remembers Easter."
+    },
+    {
+     "type": "choice",
+     "q": "Who is with us in the Eucharist? Moses, Noah, or Jesus?",
+     "choices": [
+      "Moses",
+      "Noah",
+      "Jesus"
+     ],
+     "answer": 2,
+     "why": "On Sunday we go to Mass or the Divine Liturgy, where the bread and wine become the Body and Blood of Jesus."
+    },
+    {
+     "type": "choice",
+     "q": "What do we do together in church? pray and sing, play video games, or sleep all day?",
+     "choices": [
+      "Pray and sing",
+      "Play video games",
+      "Sleep all day"
+     ],
+     "answer": 0,
+     "why": "We go together and help each other."
+    },
+    {
+     "type": "choice",
+     "q": "When is it okay to stay home from Mass? when we want to play, when we are very sick, or when it is a sunny day?",
+     "choices": [
+      "When we want to play",
+      "When we are very sick",
+      "When it is a sunny day"
+     ],
+     "answer": 1,
+     "why": "Catholics go every Sunday, unless there is a serious reason, such as being sick or caring for someone."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Every Sunday is like a little Easter.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Jesus rose on a Sunday, so every Sunday remembers Easter."
+    }
+   ],
+   "transcript": [
+    "Welcome back to our garden! Do you have a favorite day? The Church does. It's Sunday! Do you know why? Early one Sunday morning, something wonderful happened. The Catechism says",
+    "“Jesus rose from the dead” (Catechism 2174)",
+    "On Good Friday, Jesus died on the cross. But on Sunday, he was alive again! So every Sunday is like a little Easter. That is why we call it the Lord's Day.",
+    "What happened on a Sunday? Noah built a boat, Jesus rose from the dead, or it rained candy?",
+    "He rose! So on Sunday, we go to church. Some churches call it the Mass. Eastern Catholic churches call it the Divine Liturgy. The Catechism tells us",
+    "“The Sunday celebration of the Lord's Day and his Eucharist is at the heart of the Church's life.” (Catechism 2177)",
+    "The Eucharist is a gift from Jesus. The bread and wine become his Body and Blood! It still looks like bread, but it is really him. So when we go to church on Sunday, we go to be with Jesus.",
+    "Who is with us in the Eucharist? Moses, Noah, or Jesus?",
+    "Jesus! And we don't go alone. We go together, like one big family. Long ago, a letter in the Bible told Christians",
+    "“not to neglect to meet together, as is the habit of some, but to encourage one another.” (Catechism 2178)",
+    "That means, don't stop coming, and help each other be strong. In church, we pray together. We sing together. We listen to God's word. And when you pray, you help the person next to you, too!",
+    "What do we do together in church? pray and sing, play video games, or sleep all day?",
+    "Pray and sing! Going to Mass is so important that Catholics go every Sunday, and we don't skip it. But what if you are sick? The Catechism says we go",
+    "“unless excused for a serious reason” (Catechism 2181)",
+    "A serious reason is a big one, like being very sick. Then you stay home and rest, so you get well, and nobody else gets sick. Mom or Dad can stay home to take care of you. And you can still pray in bed. Jesus loves you, and he is with you!",
+    "When is it okay to stay home from Mass? when we want to play, when we are very sick, or when it is a sunny day?",
+    "When we are very sick! Now you're the teacher. What is special about Sunday? Which sentence goes on the board? Sunday is for chores. Sunday is just a day. Or, Sunday is the Lord's Day?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! This Sunday, tell Jesus one thing you love about him. See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (the Lord's Day)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P7O.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the presence of Christ in the Eucharist)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P41.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "what-are-the-beatitudes",
+   "title": "What Are the Beatitudes?",
+   "lesson3d": "media/studio/2026/12/click-along-2f343a.json",
+   "poster": "media/studio/2026/12/poster-a1a040.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What does blessed mean? very rich, very tall, or truly happy with God?",
+     "choices": [
+      "Very rich",
+      "Very tall",
+      "Truly happy with God"
+     ],
+     "answer": 2,
+     "why": "Jesus taught the Beatitudes; blessed means truly happy with God."
+    },
+    {
+     "type": "choice",
+     "q": "What does God do when we are sad? he comforts us, he laughs at us, or he forgets us?",
+     "choices": [
+      "He comforts us",
+      "He laughs at us",
+      "He forgets us"
+     ],
+     "answer": 0,
+     "why": "God comforts people who mourn."
+    },
+    {
+     "type": "choice",
+     "q": "What does mercy look like? yelling at someone, forgiving someone, or running away?",
+     "choices": [
+      "Yelling at someone",
+      "Forgiving someone",
+      "Running away"
+     ],
+     "answer": 1,
+     "why": "To be merciful is to help and to forgive."
+    },
+    {
+     "type": "choice",
+     "q": "What does a peacemaker do? starts a fight, takes the ball away, or helps people get along?",
+     "choices": [
+      "Starts a fight",
+      "Takes the ball away",
+      "Helps people get along"
+     ],
+     "answer": 2,
+     "why": "Peacemakers are called God's children."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? You have to be rich to be happy.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Jesus taught the Beatitudes; blessed means truly happy with God."
+    }
+   ],
+   "transcript": [
+    "Welcome back to our garden! What makes you happy? One day, Jesus went up a hill, and a big crowd came to listen. He told them who is truly happy. He said",
+    "“Blessed are the poor in spirit, for theirs is the kingdom of heaven.” (Catechism 1716)",
+    "Blessed means truly happy, because God is with you. And poor in spirit means you know that you need God. Jesus taught eight of these. We call them the Beatitudes. Let's learn four today!",
+    "What does blessed mean? very rich, very tall, or truly happy with God?",
+    "Truly happy! But sometimes, we are sad. Jesus has a promise for sad people, too. He said",
+    "“Blessed are those who mourn, for they shall be comforted.” (Catechism 1716)",
+    "To mourn means to be very sad, like when someone we love dies. It's okay to cry. God will comfort you. And we can comfort each other, with kind words and a prayer.",
+    "What does God do when we are sad? he comforts us, he laughs at us, or he forgets us?",
+    "He comforts us! Here is another one. This one is about being kind, even when it is hard.",
+    "“Blessed are the merciful, for they shall obtain mercy.” (Catechism 1716)",
+    "Being merciful means we help, and we forgive. Look! Sam broke Mia's toy truck. He feels bad. He brings it to her, and he says, I'm sorry. And Mia says, I forgive you. That is mercy! And if someone hurts you, always tell a grown-up you trust.",
+    "What does mercy look like? yelling at someone, forgiving someone, or running away?",
+    "Forgiving someone! And here is number four for today.",
+    "“Blessed are the peacemakers, for they shall be called sons of God.” (Catechism 1716)",
+    "Oh no! Leo and Max both want the ball, and they are getting mad. But look, here comes a peacemaker! Zoe says, let's take turns. Now everyone can play. When you make peace, you act like a child of God.",
+    "What does a peacemaker do? starts a fight, takes the ball away, or helps people get along?",
+    "Helps people get along! Now you're the teacher. Who makes us truly happy? Which sentence goes on the board? God makes us truly happy. Winning is everything. Or, more toys, please?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Today, be a peacemaker at your house. See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (the Beatitudes)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P5I.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the desire for happiness)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P5J.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the works of mercy)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P8F.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "why-are-there-sinners-in-the-church",
+   "title": "Why Are There Sinners in the Church?",
+   "lesson3d": "media/studio/2026/12/click-along-f3aabe.json",
+   "poster": "media/studio/2026/12/poster-824738.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Why did Jesus eat with sinners? For their money, by mistake, or to help them?",
+     "choices": [
+      "For their money",
+      "By mistake",
+      "To help them"
+     ],
+     "answer": 2,
+     "why": "We are all sinners, and Jesus came for sinners; he ate with them at Matthew's house."
+    },
+    {
+     "type": "choice",
+     "q": "Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?",
+     "choices": [
+      "Jesus is holy",
+      "Nobody ever sins",
+      "It has a big door"
+     ],
+     "answer": 0,
+     "why": "The Church is holy because Jesus is holy, and she holds sinners in her arms; Christ acts in the sacraments, not the priest's own goodness."
+    },
+    {
+     "type": "choice",
+     "q": "What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?",
+     "choices": [
+      "Are you hungry?",
+      "Do you love me?",
+      "Can you swim?"
+     ],
+     "answer": 1,
+     "why": "Peter said three times that he did not know Jesus, was sorry, and was forgiven and trusted again."
+    },
+    {
+     "type": "choice",
+     "q": "What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
+     "choices": [
+      "We win a prize",
+      "We take a test",
+      "Jesus forgives us"
+     ],
+     "answer": 2,
+     "why": "In Confession Jesus forgives us through the priest, and God makes saints out of sinners."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? God stops loving us when we sin.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "We are all sinners, and Jesus came for sinners; he ate with them at Matthew's house."
+    }
+   ],
+   "transcript": [
+    "Have you ever grabbed a toy, or said something unkind? A sin is when we choose to do what is wrong. We all sin sometimes, but God never stops loving us. The Catechism says",
+    "“Jesus invites sinners to the table of the kingdom” (Catechism 545)",
+    "Matthew was a tax collector, and people called him a sinner. But Jesus told him, follow me! Then Jesus ate at Matthew's house, with many other sinners. Some people grumbled. So Jesus said, sick people need a doctor. He came to help sinners like us!",
+    "Why did Jesus eat with sinners? For their money, by mistake, or to help them?",
+    "To help them! But if we all sin, how can the Church be holy? The Catechism says",
+    "“The Church is therefore holy, though having sinners in her midst” (Catechism 827)",
+    "We are sinners, but the Church is holy, because Jesus is holy, and he never sins! Like a good mother, the Church holds us close and helps us to love. Priests need forgiveness, too, but Jesus still works through them.",
+    "Why is the Church holy? Because Jesus is holy, nobody ever sins, or it has a big door?",
+    "Jesus is holy! Even Peter, the leader of the apostles, sinned. One night, some men took Jesus away, and Peter was afraid. Three times he said, I don't know Jesus! The Catechism says",
+    "“Jesus' look of infinite mercy drew tears of repentance from Peter” (Catechism 1429)",
+    "Jesus looked at Peter with so much love, and Peter was sorry. After Jesus rose, he made breakfast by the lake. Three times he asked, do you love me? Yes, Lord, said Peter! Jesus forgave him, and trusted him to take care of the Church.",
+    "What did Jesus ask Peter? Are you hungry, do you love me, or can you swim?",
+    "Do you love me! Jesus forgives us, too. An Eastern Catholic catechism says",
+    "“The greatest miracle that takes place in the Holy Church is the transfiguration of a sinner into a saint.” (Christ – Our Pascha 289)",
+    "God can change a sinner into a saint! When we are sorry, we tell our sins to the priest in Confession, and Jesus forgives us. Byzantine Catholics often stand before the icon of Jesus. Roman Catholics often kneel. Then we try to make things right. And if someone hurts you, always tell a grown-up you trust.",
+    "What happens in Confession? We win a prize, take a test, or Jesus forgives us?",
+    "Now you're the teacher! Why are there sinners in the Church? Which sentence goes on the board? The Church is for perfect people. Jesus came to help sinners. Or, God does not see us.",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! When you do wrong, tell Jesus you are sorry. He loves you! See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (the proclamation of the Kingdom)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1L.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the Church is holy)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P29.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the conversion of the baptized)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P49.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the minister of this sacrament)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P4E.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "who-is-mary",
+   "title": "Who Is the Virgin Mary?",
+   "lesson3d": "media/studio/2026/12/click-along-198a76.json",
+   "poster": "media/studio/2026/12/poster-6236fc.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What did Mary say to God? No, yes, or maybe later?",
+     "choices": [
+      "No",
+      "Yes",
+      "Maybe later"
+     ],
+     "answer": 1,
+     "why": "God chose Mary; the angel Gabriel told her she would have a son, Jesus, the Son of God, by the power of the Holy Spirit; she said yes."
+    },
+    {
+     "type": "choice",
+     "q": "Why do we call Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?",
+     "choices": [
+      "Because Jesus is God",
+      "Because she made the stars",
+      "Because she lived in a castle"
+     ],
+     "answer": 0,
+     "why": "Mary is the Mother of God because Jesus, her son, is God. The Greek title is Theotokos."
+    },
+    {
+     "type": "choice",
+     "q": "Who is Mary for us? Only a statue, a stranger, or our mother?",
+     "choices": [
+      "Only a statue",
+      "A stranger",
+      "Our mother"
+     ],
+     "answer": 2,
+     "why": "Mary stood by the cross, where Jesus gave her to John as his mother and to us; she prayed with the apostles for the Holy Spirit."
+    },
+    {
+     "type": "choice",
+     "q": "What do we ask Mary to do? Pray for us, clean our room, or make it snow?",
+     "choices": [
+      "Pray for us",
+      "Clean our room",
+      "Make it snow"
+     ],
+     "answer": 0,
+     "why": "We worship only God. We love and honor Mary, with icons and statues, and we ask her to pray for us."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? We worship only God.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Mary is the Mother of God because Jesus, her son, is God. The Greek title is Theotokos."
+    }
+   ],
+   "transcript": [
+    "Who is the Virgin Mary? She is the mother of Jesus! Long ago, she lived in a little town called Nazareth. One day, God sent the angel Gabriel to Mary. The Catechism says",
+    "“God chose the Virgin Mary to be the mother of his Son.” (Catechism 508)",
+    "Gabriel told her, You will have a baby boy, and you will name him Jesus. He is the Son of God! Mary loved God, and she trusted him. She said yes to God! And by the power of the Holy Spirit, baby Jesus began to grow inside her.",
+    "What did Mary say to God? No, yes, or maybe later?",
+    "She said yes to God! Then Jesus was born in Bethlehem. And who is Jesus? He is God! So the Catechism says",
+    "“Mary is truly Mother of God” (Catechism 509)",
+    "God was always there! Mary did not make him. But God the Son became a real baby, and Mary is his real mother. So we call her the Mother of God. Eastern Catholics also call her Theotokos. That is Greek for, the one who gave birth to God.",
+    "Why do we call Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?",
+    "Because Jesus is God! And Mary is our mother, too! The Catechism says",
+    "“Mary is Mother of God and our mother” (Catechism 2677)",
+    "When Jesus was on the cross, Mary stood close to him. She was very sad, but she did not leave him. Jesus gave her to his friend John, to be his mother. And he gave her to all of us, too! After Jesus went up to heaven, Mary prayed with his friends, and the Holy Spirit came.",
+    "Who is Mary for us? Only a statue, a stranger, or our mother?",
+    "Our mother! And at the end of her life on earth, God took Mary to heaven. An Eastern Catholic catechism says",
+    "“In the Dormition, the Mother of God was bodily taken up to heaven.” (Christ – Our Pascha 576)",
+    "God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means falling asleep. Roman Catholics call it the Assumption. Now Mary is with Jesus, and she prays for us. We worship only God. But we love Mary, and we honor her with icons and with statues. And we ask her, Mary, please pray for us!",
+    "What do we ask Mary to do? Pray for us, clean our room, or make it snow?",
+    "Now you're the teacher! Who is Mary? Which sentence goes on the board? Mary is one of the angels. Mary is the Mother of God, and our mother. Or, Mary lived on the moon?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! You can talk to Mary every day. Holy Mary, Mother of God, pray for us! See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (born of the Virgin Mary)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1K.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the Hail Mary)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P9F.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (Mary, Mother of Christ, Mother of the Church)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P2C.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "what-is-heaven",
+   "title": "What Is Heaven?",
+   "lesson3d": "media/studio/2026/12/click-along-a95a28.json",
+   "poster": "media/studio/2026/12/poster-6c95f1.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
+     "choices": [
+      "A very big toy store",
+      "Being with God",
+      "A long nap on a cloud"
+     ],
+     "answer": 1,
+     "why": "Heaven is being with God, the Holy Trinity, in love and joy; it is more than we can imagine."
+    },
+    {
+     "type": "choice",
+     "q": "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?",
+     "choices": [
+      "They pray for us",
+      "They clean our rooms",
+      "They forget about us"
+     ],
+     "answer": 0,
+     "why": "The saints in heaven and we are one family, the communion of saints. They pray for us, and we can ask them to."
+    },
+    {
+     "type": "choice",
+     "q": "Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?",
+     "choices": [
+      "A king with a big key",
+      "A clever explorer",
+      "Jesus"
+     ],
+     "answer": 2,
+     "why": "Heaven is God's gift. Jesus opened it by his death and Resurrection; we say yes by following him in love."
+    },
+    {
+     "type": "choice",
+     "q": "What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?",
+     "choices": [
+      "Take a long trip",
+      "Make everything new",
+      "Play hide and seek"
+     ],
+     "answer": 1,
+     "why": "Jesus will come again; God will raise the dead, and those who love him will live with him forever, body and soul, in the new heaven and the new earth, where heaven and earth are brought together."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? We can pray for people who have died.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Heaven is being with God, the Holy Trinity, in love and joy; it is more than we can imagine."
+    }
+   ],
+   "transcript": [
+    "What do you think heaven is like? Is it only clouds and harps? Oh, it is much better than that! The Catechism says",
+    "“To live in heaven is to be with Christ.” (Catechism 1025)",
+    "Heaven is being with God, the Father, the Son, and the Holy Spirit. It is full of love and joy! Nobody is sick there, and nobody is lonely. It is better than anyone can imagine!",
+    "What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
+    "Being with God! And who is in heaven with Jesus? All the saints, the angels, and Mary! They are still our family! The Catechism says",
+    "“all of us … form one family in Christ” (Catechism 959)",
+    "The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And you can ask them to pray for you. Saint Nicholas, pray for us! Saint Lucy, pray for us!",
+    "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?",
+    "They pray for us! Now, can we buy a ticket to heaven? No! Heaven is a gift from God. The Catechism says",
+    "“By his death and Resurrection, Jesus Christ has opened heaven to us.” (Catechism 1026)",
+    "Jesus opened heaven for us, and he is getting a place ready! We say yes to his gift when we follow him, and love God and one another. When someone we love dies, we feel sad. So we pray for them. God loves them even more than we do, and we hope to be together with him in heaven.",
+    "Who opened heaven for us? A king with a big key, a clever explorer, or Jesus?",
+    "Jesus did! And there is more good news. One day, Jesus will come again! An Eastern Catholic catechism says",
+    "“In his glorious second coming, Christ will transfigure the whole world” (Christ – Our Pascha 252)",
+    "That means he will make the whole world new, and shining with his glory! God will raise up the people who have died. Then there will be a new heaven and a new earth, together! All who love God will live there with him forever, body and soul. There will be no more tears, and no more pain.",
+    "What will Jesus do when he comes again? Take a long trip, make everything new, or play hide and seek?",
+    "Now you're the teacher! What is heaven? Which sentence goes on the board? Heaven means being with God. Heaven is only a big cloud. Or, heaven is a prize for winning a race?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! You have finished What We Believe. When you pray tonight, remember that your big family in heaven is praying with you. See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (Heaven)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P2M.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the new heaven and the new earth)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P2Q.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the communion of saints)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P2B.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (life everlasting, in brief)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P2R.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "what-are-the-works-of-mercy",
+   "title": "What Are the Works of Mercy?",
+   "lesson3d": "media/studio/2026/12/click-along-03cfdd.json",
+   "poster": "media/studio/2026/12/poster-780929.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What are the works of mercy? loving things we do to help people, jobs we do for money, or games we play at school?",
+     "choices": [
+      "Loving things we do to help people",
+      "Jobs we do for money",
+      "Games we play at school"
+     ],
+     "answer": 0,
+     "why": "The works of mercy are loving acts that help people in body and soul."
+    },
+    {
+     "type": "choice",
+     "q": "Someone is hungry. What is a work of mercy? walk away, give them food, or tell them a riddle?",
+     "choices": [
+      "Walk away",
+      "Give them food",
+      "Tell them a riddle"
+     ],
+     "answer": 1,
+     "why": "The seven works of mercy for the body."
+    },
+    {
+     "type": "choice",
+     "q": "Your friend is sad. How can you help? laugh at them, run away, or sit with them and listen?",
+     "choices": [
+      "Laugh at them",
+      "Run away",
+      "Sit with them and listen"
+     ],
+     "answer": 2,
+     "why": "The seven works of mercy for the soul; praying for the living and the dead is one of them."
+    },
+    {
+     "type": "choice",
+     "q": "When we help someone in need, who are we also helping? nobody, Jesus, or only ourselves?",
+     "choices": [
+      "Nobody",
+      "Jesus",
+      "Only ourselves"
+     ],
+     "answer": 1,
+     "why": "Helping someone in need is helping Jesus; he will say so on the last day."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Praying for someone is a work of mercy.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The works of mercy are loving acts that help people in body and soul."
+    }
+   ],
+   "transcript": [
+    "Welcome back to our garden! Here is a beautiful word. Mercy! Mercy is love that helps. When someone is hurting, mercy does something about it. The Catechism says",
+    "“The works of mercy are charitable actions by which we come to the aid of our neighbor” (Catechism 2447)",
+    "Charitable means loving. So the works of mercy are loving things we do to help people. The Church has a list of fourteen! Seven of them help the body, and seven help the soul.",
+    "What are the works of mercy? loving things we do to help people, jobs we do for money, or games we play at school?",
+    "Loving things we do to help people! First, the seven that help the body. Here is how the list begins.",
+    "“to feed the hungry, to give drink to the thirsty” (Christ – Our Pascha 937)",
+    "Look! This man is cold, so Mom gives him a warm coat. He is hungry, too, so Ana gives him hot soup. That is mercy! We also visit people who are sick, like Grandpa. We help people who have no home. We visit people in prison. And when someone dies, we go to the funeral and pray.",
+    "Someone is hungry. What is a work of mercy? walk away, give them food, or tell them a riddle?",
+    "Give them food! Now, the seven that help the soul. Here are two of them.",
+    "“to comfort the sorrowful, to sincerely forgive injuries” (Christ – Our Pascha 937)",
+    "Sorrowful means very sad. Look, Grandma is sad today. So Nia sits with her, and listens. Now Grandma feels better! We also forgive people who hurt us, and we help them learn about God. And we pray for everyone, even people who have died.",
+    "Your friend is sad. How can you help? laugh at them, run away, or sit with them and listen?",
+    "Sit with them and listen! And here is the best part. Jesus told his friends about the last day, when he will come as King. He will thank everyone who helped people in need. He will say",
+    "“as you did it to one of the least of these my brethren, you did it to me.” (Catechism 678)",
+    "So when we help someone, we are helping Jesus! You can start today. Share your snack. Make a card for someone who is sick. Or say a prayer for someone who is sad.",
+    "When we help someone in need, who are we also helping? nobody, Jesus, or only ourselves?",
+    "Jesus! Now you're the teacher. What is mercy? Which sentence goes on the board? Mercy is love that helps. Mercy is only for grown-ups. Or, mercy means looking away?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Today, do one work of mercy for someone near you. See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (the works of mercy)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P8F.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the last day)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1W.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "what-are-virtues",
+   "title": "What Are Virtues?",
+   "lesson3d": "media/studio/2026/12/click-along-8bb504.json",
+   "poster": "media/studio/2026/12/poster-ef9080.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What is a virtue? a kind of flower, a good habit, or a magic trick?",
+     "choices": [
+      "A kind of flower",
+      "A good habit",
+      "A magic trick"
+     ],
+     "answer": 1,
+     "why": "A virtue is a good habit, made strong by doing good again and again."
+    },
+    {
+     "type": "choice",
+     "q": "What does justice mean? being the fastest, getting the most, or being fair?",
+     "choices": [
+      "Being the fastest",
+      "Getting the most",
+      "Being fair"
+     ],
+     "answer": 2,
+     "why": "The four cardinal virtues, prudence, justice, fortitude and temperance, and what each means."
+    },
+    {
+     "type": "choice",
+     "q": "Who gives us faith, hope, and love? God, a store, or a computer?",
+     "choices": [
+      "God",
+      "A store",
+      "A computer"
+     ],
+     "answer": 0,
+     "why": "Faith, hope and love are God's gifts, put in our souls; love is the greatest."
+    },
+    {
+     "type": "choice",
+     "q": "How do virtues grow? with God's help and practice, all in one day, or by eating cake?",
+     "choices": [
+      "With God's help and practice",
+      "All in one day",
+      "By eating cake"
+     ],
+     "answer": 0,
+     "why": "Virtues grow with God's grace, prayer, the sacraments and practice."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Fortitude means being brave.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "A virtue is a good habit, made strong by doing good again and again."
+    }
+   ],
+   "transcript": [
+    "Hello, friends! I planted a seed in this pot. Every day, I give it water, and every day, it grows a little. Good habits grow like that, too! A good habit is called a virtue. Here is how the Catechism explains it.",
+    "“A virtue is an habitual and firm disposition to do the good.” (Catechism 1803)",
+    "That means you do good things again and again, until it becomes a strong habit. It is like learning to catch a ball. At first, it is hard. But you practice every day, and it gets easier!",
+    "What is a virtue? a kind of flower, a good habit, or a magic trick?",
+    "Yes, a virtue is a good habit! Four virtues are very important, because all the others are built around them. They have big names!",
+    "“prudence, justice, fortitude, and temperance” (Catechism 1805)",
+    "Prudence means you stop and think about what is right. Justice means you are fair. Ben had a turn with the truck, and now it is Zoe's turn. Fortitude means you are brave, and you do what is right, even when it is hard. And temperance means you know when to stop. One piece of cake is enough!",
+    "What does justice mean? being the fastest, getting the most, or being fair?",
+    "Being fair! And look, my plant is getting taller. Now, there are three more virtues, and they are the greatest of all. Saint Paul wrote",
+    "“So faith, hope, charity abide, these three. But the greatest of these is charity.” (Catechism 1826)",
+    "Charity is another word for love. God puts these three in our souls when we are baptized. They are his gifts! With faith, we believe in God. With hope, we trust him to bring us to heaven. And with love, we love God most of all, and we love other people, too.",
+    "Who gives us faith, hope, and love? God, a store, or a computer?",
+    "God does! So how can our virtues grow? We need God's help. His help is called grace. The Catechism says",
+    "“Everyone should always ask for this grace of light and strength” (Catechism 1811)",
+    "So every day, we pray, and we ask God to help us. We go to church. And then we practice, again and again. And now, look at my plant! It has a beautiful flower. With God's help, you will grow, too!",
+    "How do virtues grow? with God's help and practice, all in one day, or by eating cake?",
+    "With God's help and practice! Now you're the teacher. What is a virtue? Which sentence goes on the board? Only grown-ups have virtues. A virtue is a good habit. Or, virtues are magic?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Today, pick one virtue and practice it. See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (the virtues)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P64.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the human virtues)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P65.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (faith, hope and charity)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P66.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "sin-sorrow-and-forgiveness",
+   "title": "Sin, Sorrow and Forgiveness",
+   "lesson3d": "media/studio/2026/12/click-along-4842be.json",
+   "poster": "media/studio/2026/12/poster-530908.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Which one is a sin? telling a lie on purpose, dropping a cup by accident, or getting a math problem wrong?",
+     "choices": [
+      "Telling a lie on purpose",
+      "Dropping a cup by accident",
+      "Getting a math problem wrong"
+     ],
+     "answer": 0,
+     "why": "Sin is choosing to do what we know is wrong; it is a failure to love God and people. An accident is not a sin."
+    },
+    {
+     "type": "choice",
+     "q": "What did the father do when his son came home? he locked the door, he ran to meet him, or he hid in the house?",
+     "choices": [
+      "He locked the door",
+      "He ran to meet him",
+      "He hid in the house"
+     ],
+     "answer": 1,
+     "why": "Being sorry turns us back to God, who is like the father of the lost son."
+    },
+    {
+     "type": "choice",
+     "q": "What happens in Confession? we take a test, we get a prize, or Jesus forgives us?",
+     "choices": [
+      "We take a test",
+      "We get a prize",
+      "Jesus forgives us"
+     ],
+     "answer": 2,
+     "why": "Jesus gave his apostles the power to forgive sins; in Confession he forgives us through the priest, who never tells."
+    },
+    {
+     "type": "choice",
+     "q": "You broke something and lied about it. What should you do? blame your brother, tell the truth and help fix it, or hide the pieces?",
+     "choices": [
+      "Blame your brother",
+      "Tell the truth and help fix it",
+      "Hide the pieces"
+     ],
+     "answer": 1,
+     "why": "The priest gives a penance, and we repair the harm we did."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? An accident is a sin.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Sin is choosing to do what we know is wrong; it is a failure to love God and people. An accident is not a sin."
+    }
+   ],
+   "transcript": [
+    "Welcome, friends! Today's lesson has a sad part, and a very happy part. First, the sad part. Sometimes we choose to do wrong. That is called sin. The Catechism says",
+    "“it is failure in genuine love for God and neighbor” (Catechism 1849)",
+    "Look at Leo. Oops! Mom's vase falls and breaks. That was an accident, and an accident is not a sin. But then Mom asks, what happened? And Leo says, the cat did it! That is a lie. Leo knows it is wrong, and he chooses to do it. That is a sin.",
+    "Which one is a sin? telling a lie on purpose, dropping a cup by accident, or getting a math problem wrong?",
+    "Telling a lie on purpose! Now Leo feels sad inside. That sorrow can help him, because it tells him to turn back to God. When we do, here is what we find out.",
+    "“we come to know God as a loving and merciful Father” (Christ – Our Pascha 780)",
+    "Jesus told a story about this. A son took his father's money, went far away, and wasted it all. Then he was hungry, and sorry. So he went back home. His father saw him far down the road, and ran to meet him! My son was lost, he said, and now he is found! God is like that father. When we are sorry, he is so happy to have us back.",
+    "What did the father do when his son came home? he locked the door, he ran to meet him, or he hid in the house?",
+    "He ran to meet him! Jesus gave us a special way to come back, too. After he rose from the dead, he told his apostles",
+    "“If you forgive the sins of any, they are forgiven” (Catechism 976)",
+    "When we are sorry, we tell our sins to the priest in Confession, and Jesus forgives us. Byzantine Catholics stand before the icon of Christ, with the priest beside them. Roman Catholics often kneel by a screen. And the priest never, ever tells our sins to anyone!",
+    "What happens in Confession? we take a test, we get a prize, or Jesus forgives us?",
+    "Jesus forgives us! Then the priest gives us a penance. That is a prayer to say, or a good thing to do. And we try to fix what we did wrong.",
+    "“One must do what is possible in order to repair the harm” (Catechism 1459)",
+    "So Leo tells Mom the truth. I broke it, and I lied. I'm sorry! He helps her clean it up, and he gives her some flowers. And Mom says, I forgive you, Leo. I love you! That is the happy part. God loves to forgive us.",
+    "You broke something and lied about it. What should you do? blame your brother, tell the truth and help fix it, or hide the pieces?",
+    "Tell the truth and help fix it! Now you're the teacher. What is the most important thing to remember? Which sentence goes on the board? We should hide our sins. God never forgives us. Or, God loves to forgive us?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Tonight, think about your day. Say thank you to God, and tell him what you are sorry for. See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (the definition of sin)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P6A.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the acts of the penitent)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P4D.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the forgiveness of sins)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P2D.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "what-is-prayer",
+   "title": "What Is Prayer?",
+   "lesson3d": "media/studio/2026/12/click-along-08ad2d.json",
+   "poster": "media/studio/2026/12/poster-0061fc.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What is prayer? winning a game, talking with God and listening to him, or taking a nap?",
+     "choices": [
+      "Winning a game",
+      "Talking with God and listening to him",
+      "Taking a nap"
+     ],
+     "answer": 1,
+     "why": "Prayer is a conversation with God, and God speaks first, as parents talk to a baby in the cradle."
+    },
+    {
+     "type": "choice",
+     "q": "How did the humble man pray? he asked God for mercy, he showed off, or he fell asleep?",
+     "choices": [
+      "He asked God for mercy",
+      "He showed off",
+      "He fell asleep"
+     ],
+     "answer": 0,
+     "why": "We pray with a humble heart, like the tax collector in Jesus' story."
+    },
+    {
+     "type": "choice",
+     "q": "Which one is a prayer? look how great I am, go away, or thank you, God?",
+     "choices": [
+      "Look how great I am!",
+      "Go away!",
+      "Thank you, God!"
+     ],
+     "answer": 2,
+     "why": "We lift up our hearts to God, and we can thank him, say sorry, ask for help and tell him we love him."
+    },
+    {
+     "type": "choice",
+     "q": "Where can we pray? only in church, anywhere we are, or only in our bedroom?",
+     "choices": [
+      "Only in church",
+      "Anywhere we are",
+      "Only in our bedroom"
+     ],
+     "answer": 1,
+     "why": "We can always pray. God always hears us, and he gives what is truly good, not always what we ask."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? God always hears us when we pray.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Prayer is a conversation with God, and God speaks first, as parents talk to a baby in the cradle."
+    }
+   ],
+   "transcript": [
+    "Welcome to our garden! I'm so glad you came. Today, let's learn about prayer. What is prayer? An Eastern Catholic catechism says",
+    "“Prayer is a conversation with God initiated not by us but by God.” (Christ – Our Pascha 800)",
+    "A conversation is talking and listening. And God starts it! Look at this baby. Her mother and father talk to her with love, long before she can say a word. She listens. And one day, she will talk, too. God speaks to us first, most of all in Jesus, his Son. So we listen to God, and we talk to him, too.",
+    "What is prayer? winning a game, talking with God and listening to him, or taking a nap?",
+    "Talking with God, and listening to him! And how should we come to God? With a humble heart. The Catechism says",
+    "“humility is the foundation of prayer.” (Catechism 2559)",
+    "Jesus told a story about it. Two men went to the Temple to pray. One was proud. He said, thank you, God, that I am better than other people. The other man had done wrong things, and he was sorry. He stood far away, with his head bowed low. He said, God, have mercy on me. Jesus said, it was the humble man who went home right with God.",
+    "How did the humble man pray? he asked God for mercy, he showed off, or he fell asleep?",
+    "He asked God for mercy! So what can we say when we pray? The Catechism says",
+    "“Prayer is the raising of one's mind and heart to God or the requesting of good things from God.” (Catechism 2559)",
+    "So we lift up our hearts to God, and we tell him everything. We can say, thank you, God, for my family. We can say, I'm sorry I was mean today. We can say, please help my friend who is sick. And we can say, I love you, God.",
+    "Which one is a prayer? look how great I am, go away, or thank you, God?",
+    "Thank you, God! That is a beautiful prayer. So when is a good time to pray? The Catechism says",
+    "“It is always possible to pray.” (Catechism 2743)",
+    "Always! You can pray at school. You can pray at bedtime. You can pray outside, by a big blue lake. God always hears you. He may not give us just what we ask for. But he loves us, and he gives us what is truly good.",
+    "Where can we pray? only in church, anywhere we are, or only in our bedroom?",
+    "Anywhere! Now you're the teacher. What is prayer? Which sentence goes on the board? Prayer is talking with God. Prayer is showing off. Or, prayer is only for grown-ups?",
+    "Your class learned it! You're a wonderful teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Today, tell God one thing you are thankful for. Next time, we will learn some ways to pray. Goodbye!"
+   ],
+   "sources": [
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (what is prayer?)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P8Z.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (asking forgiveness and help)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P97.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (thanking God)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P99.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (persevering in love)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P9S.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (trusting God when we ask)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P9R.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "ways-to-pray",
+   "title": "Ways to Pray",
+   "lesson3d": "media/studio/2026/12/click-along-35d6ce.json",
+   "poster": "media/studio/2026/12/poster-b365cf.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What is a psalm in the Bible? a kind of sandwich, a prayer we can sing, or a big balloon?",
+     "choices": [
+      "A kind of sandwich",
+      "A prayer we can sing",
+      "A big balloon"
+     ],
+     "answer": 1,
+     "why": "We pray out loud, with our voice; Jesus taught the Our Father; psalms are sung prayers."
+    },
+    {
+     "type": "choice",
+     "q": "How can we pray quietly? stomp our feet, fall asleep, or be still with Jesus?",
+     "choices": [
+      "Stomp our feet",
+      "Fall asleep",
+      "Be still with Jesus"
+     ],
+     "answer": 2,
+     "why": "We can pray without words, looking at Jesus with love, with an icon or a Bible story; when the mind wanders we turn back to God."
+    },
+    {
+     "type": "choice",
+     "q": "How can our bodies pray? by kneeling or standing, by taking a nap, or by making silly faces?",
+     "choices": [
+      "By kneeling or standing",
+      "By taking a nap",
+      "By making silly faces"
+     ],
+     "answer": 0,
+     "why": "We pray with our bodies, standing, kneeling, bowing and with our hands."
+    },
+    {
+     "type": "choice",
+     "q": "Who is with us when we pray together? nobody, Jesus, or a friendly dragon?",
+     "choices": [
+      "Nobody",
+      "Jesus",
+      "A friendly dragon"
+     ],
+     "answer": 1,
+     "why": "We pray alone, as Jesus did, and together; he is there where two or three gather in his name."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? God hears our quiet prayers.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "True."
+    }
+   ],
+   "transcript": [
+    "Hello, everybody! Did you know there are many ways to pray? We can pray out loud. One day, Jesus' friends asked him to teach them to pray. And he did!",
+    "“Jesus teaches a vocal prayer, the Our Father.” (Catechism 2701)",
+    "Vocal means with your voice. You can say prayers you know, or use your own words. And you can sing! Long ago, King David sang his prayers to God. We call those songs psalms, and we still sing them today.",
+    "What is a psalm in the Bible? a kind of sandwich, a prayer we can sing, or a big balloon?",
+    "A prayer we can sing! We can pray without any words, too. Long ago, a farmer loved to pray in church, close to Jesus in the tabernacle. He told his priest how he prayed. He said",
+    "“I look at him and he looks at me.” (Catechism 2715)",
+    "He was just being with Jesus, his friend. You can do this, too. Look at an icon of Jesus, or think about a Bible story, and be very still. Does your mind wander? That's okay. Just come gently back to Jesus.",
+    "How can we pray quietly? stomp our feet, fall asleep, or be still with Jesus?",
+    "Be still with Jesus! We can pray with our bodies, too. An Eastern Catholic catechism says",
+    "“when we praise God, we stand, and when we confess our sins and ask forgiveness, we kneel.” (Christ – Our Pascha 802)",
+    "Standing says, God, you are great! Kneeling says, God, I need you. Eastern Catholics often stand to pray. Roman Catholics stand, too, and they often kneel. Both are beautiful ways to pray. We can also bow, fold our hands, or lift them up.",
+    "How can our bodies pray? by kneeling or standing, by taking a nap, or by making silly faces?",
+    "By kneeling or standing! Sometimes we pray alone. Jesus did that, too.",
+    "“Jesus often draws apart to pray in solitude, on a mountain, preferably at night.” (Catechism 2602)",
+    "Solitude means being alone. You can find a quiet place at home, and pray to God there. And we pray together, too, with our family, and with everyone at church. Jesus made us a promise. When two or three come together in his name, he is there, too.",
+    "Who is with us when we pray together? nobody, Jesus, or a friendly dragon?",
+    "Jesus is always near! Now you're the teacher. Which sentence goes on the board? Only grown-ups can pray. God only hears loud prayers. Or, we can pray in many ways?",
+    "Your class learned it! You are a wonderful teacher.",
+    "Let's remember! Five quick questions.",
+    "Well done! Today, find a quiet place, and spend some time with Jesus. God bless you. See you next time!"
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (vocal prayer)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P9K.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (contemplative prayer)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P9M.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (meditation)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P9L.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (distraction in prayer)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P9Q.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (Jesus prays)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P93.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "how-we-make-the-sign-of-the-cross",
+   "title": "The Sign of the Cross",
+   "lesson3d": "media/studio/2026/12/click-along-744570.json",
+   "poster": "media/studio/2026/12/poster-c2ecfc.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Who do we name in the Sign of the Cross? our pets, our teachers, or the Father, the Son, and the Holy Spirit?",
+     "choices": [
+      "Our pets",
+      "Our teachers",
+      "The Father, the Son, and the Holy Spirit"
+     ],
+     "answer": 2,
+     "why": "In the Sign of the Cross we name the Father, the Son and the Holy Spirit, one God."
+    },
+    {
+     "type": "choice",
+     "q": "What does the cross help us remember? how much Jesus loves us, what day it is, or how tall we are?",
+     "choices": [
+      "How much Jesus loves us",
+      "What day it is",
+      "How tall we are"
+     ],
+     "answer": 0,
+     "why": "The cross shows how much Jesus loves us; he gave his life for us and rose again."
+    },
+    {
+     "type": "choice",
+     "q": "What do the three fingers stand for? three wishes, the Holy Trinity, or three yummy cookies?",
+     "choices": [
+      "Three wishes",
+      "The Holy Trinity",
+      "Three yummy cookies"
+     ],
+     "answer": 1,
+     "why": "How it is made. Eastern (Byzantine) Catholics join three fingers and bend two, and go from the right shoulder to the left."
+    },
+    {
+     "type": "choice",
+     "q": "When can we make the Sign of the Cross? only at Christmas, never, or many times each day?",
+     "choices": [
+      "Only at Christmas",
+      "Never",
+      "Many times each day"
+     ],
+     "answer": 2,
+     "why": "We make it at the start of the day, at meals, in church and at bedtime."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Eastern and Roman Catholics both make the Sign of the Cross.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "True."
+    }
+   ],
+   "transcript": [
+    "Welcome back to our garden! Today we learn a short prayer. We pray it with words, and with our hand. It is the Sign of the Cross! An Eastern Catholic catechism says",
+    "“By the sign of the holy Cross, the Christian professes faith in the Most Holy Trinity” (Christ – Our Pascha 626)",
+    "That means we say what we believe. We name the Father, and the Son, and the Holy Spirit. Three Persons, one God. We call God the Holy Trinity!",
+    "Who do we name in the Sign of the Cross? our pets, our teachers, or the Father, the Son, and the Holy Spirit?",
+    "That's right! And our hand makes a cross. Why a cross? The Catechism says",
+    "“Hail, O Cross, our only hope.” (Catechism 617)",
+    "On the cross, Jesus gave his life for us. And on the third day, he rose again! So when we make the cross, we remember how much Jesus loves us.",
+    "What does the cross help us remember? how much Jesus loves us, what day it is, or how tall we are?",
+    "He loves us so much! Now let's learn to make it. An Eastern Catholic catechism says",
+    "“We make the sign of the Cross with our right hand, devoutly and without haste” (Christ – Our Pascha 626)",
+    "So we go slowly. Luke and his dad are Roman Catholic. They use an open hand. First, touch your forehead. Next, your chest. Now, your left shoulder. And then, your right shoulder.",
+    "I am an Eastern Catholic. We join three fingers, for the Holy Trinity. And we bend the other two, for Jesus is true God and true man. First, touch your forehead. Next, your chest. Now, your right shoulder. And then, your left shoulder.",
+    "Both ways are right, and both are beautiful. Now you try! Pray it with us, just as your family does. In the name of the Father. And of the Son! And of the Holy Spirit. Amen.",
+    "What do the three fingers stand for? three wishes, the Holy Trinity, or three yummy cookies?",
+    "The Holy Trinity! So when do we make the Sign of the Cross? The Catechism says",
+    "“The Christian begins his day, his prayers, and his activities with the Sign of the Cross” (Catechism 2157)",
+    "We make it in the morning, and before we eat. Long ago, Saint Cyril told people to make it over their bread and their cups! We make it in church, too. Many Roman Catholics touch holy water first. And we make it at night, before we sleep.",
+    "When can we make the Sign of the Cross? only at Christmas, never, or many times each day?",
+    "Many times each day! Now you're the teacher. What is the Sign of the Cross? Which sentence goes on the board? It is a silly game. It is a prayer to God. Or, it is a way to say hello?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Tonight, make the Sign of the Cross slowly, and with love. See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the Christian name)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P7K.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (Christ offered himself for our sins)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1O.HTM"
+    },
+    {
+     "label": "Saint Cyril of Jerusalem, Catechetical Lectures 13",
+     "url": "https://www.newadvent.org/fathers/310113.htm"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "what-is-baptism-3d",
+   "title": "What Is Baptism?",
+   "lesson3d": "media/studio/2026/12/click-along-f59d17.json",
+   "poster": "media/studio/2026/12/poster-8500ee.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What do we become in Baptism? An angel, a child of God, or a king?",
+     "choices": [
+      "An angel",
+      "A child of God",
+      "A king"
+     ],
+     "answer": 1,
+     "why": "Baptism makes us children of God, joined to Jesus, and members of the Church. It is the first sacrament."
+    },
+    {
+     "type": "choice",
+     "q": "How many times does the water flow over the person? Three times, ten times, or a hundred times?",
+     "choices": [
+      "Three times",
+      "Ten times",
+      "A hundred times"
+     ],
+     "answer": 0,
+     "why": "The water flows over the person three times, by immersion or by pouring. It is one Baptism, East and West."
+    },
+    {
+     "type": "choice",
+     "q": "What does God do in Baptism? He makes us taller, he gives us a crown, or he forgives our sins?",
+     "choices": [
+      "He makes us taller",
+      "He gives us a crown",
+      "He forgives our sins"
+     ],
+     "answer": 2,
+     "why": "Baptism forgives all sins and gives grace; babies need it too, because of original sin."
+    },
+    {
+     "type": "choice",
+     "q": "What does the candle tell us? It is bedtime, Jesus is our light, or it is time for cake?",
+     "choices": [
+      "It is bedtime",
+      "Jesus is our light",
+      "It is time for cake"
+     ],
+     "answer": 1,
+     "why": "The white garment, the candle and the godparents."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Baptism is only for grown-ups.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "False."
+    }
+   ],
+   "transcript": [
+    "Do you know the day you were baptized? It's a day to celebrate, like a birthday! So what happens to us in Baptism? The Catechism says",
+    "“The newly baptized is now, in the only Son, a child of God” (Catechism 1243)",
+    "The only Son is Jesus. In Baptism, we are joined to him. So God the Father is our Father, too! And we join God's big family, the Church. Baptism is the first of the sacraments. Babies can be baptized, and children, and grown-ups, too.",
+    "What do we become in Baptism? An angel, a child of God, or a king?",
+    "A child of God! Before Jesus went up to heaven, he told his friends, go to all the nations, and baptize them. So we use water, and these words.",
+    "“I baptize you in the name of the Father, and of the Son, and of the Holy Spirit.” (Catechism 1240)",
+    "The water flows over the skin three times, once for each Person of the Holy Trinity. The priest may pour the water over the head. That is common in the West. Or he may immerse the person in the water. That is common in the East. Immerse means to go all the way in! So you may see it done in different ways, but it is one Baptism.",
+    "How many times does the water flow over the person? Three times, ten times, or a hundred times?",
+    "Three times! For the Father, for the Son, and for the Holy Spirit. And what does God do for us in Baptism? The Catechism says",
+    "“By Baptism all sins are forgiven” (Catechism 1263)",
+    "All of them! Even a tiny baby needs Baptism. A baby has not done anything wrong. But since Adam and Eve turned away from God, all of us are born needing his grace. Grace is God's own life in us. In Baptism, he fills us with it, and the Holy Spirit comes to live in us!",
+    "What does God do in Baptism? He makes us taller, he gives us a crown, or he forgives our sins?",
+    "He forgives our sins! Then come two beautiful gifts. Here is the first one. An Eastern Catholic catechism says",
+    "“The newborn in Christ is given a white garment, the baptismal robe” (Christ – Our Pascha 422)",
+    "White means clean and new! The second gift is a candle, because Jesus is the light of the world. The godparents are there, too. They promise to help the child know Jesus and follow him.",
+    "What does the candle tell us? It is bedtime, Jesus is our light, or it is time for cake?",
+    "Jesus is our light! Now you're the teacher. Your class wants to know what Baptism is. Which sentence goes on the board? Baptism makes us children of God, Baptism is a swimming lesson, or Baptism is only for grown-ups?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Ask your family about the day you were baptized. And thank God for making you his child! See you next time!"
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (1229-1245)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3J.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (1213)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3G.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (1223)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3I.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (1262-1274)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3N.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (1246-1255)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3K.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "what-is-confirmation-3d",
+   "title": "Confirmation and Chrismation",
+   "lesson3d": "media/studio/2026/12/click-along-852f0f.json",
+   "poster": "media/studio/2026/12/poster-776578.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Who is given to us in Confirmation? The angel Gabriel, Saint Nicholas, or the Holy Spirit?",
+     "choices": [
+      "The angel Gabriel",
+      "Saint Nicholas",
+      "The Holy Spirit"
+     ],
+     "answer": 2,
+     "why": "Confirmation gives us the Holy Spirit, as at Pentecost. The East calls it Chrismation."
+    },
+    {
+     "type": "choice",
+     "q": "What is chrism? Holy oil, a white candle, or a big book?",
+     "choices": [
+      "Holy oil",
+      "A white candle",
+      "A big book"
+     ],
+     "answer": 0,
+     "why": "We are anointed with holy chrism, a seal that shows we belong to God."
+    },
+    {
+     "type": "choice",
+     "q": "In Eastern churches, when do babies receive Chrismation? When they start school, right after Baptism, or when they can walk?",
+     "choices": [
+      "When they start school",
+      "Right after Baptism",
+      "When they can walk"
+     ],
+     "answer": 1,
+     "why": "In the East it comes right after Baptism; in the Latin Church usually later, from the bishop. It is received once."
+    },
+    {
+     "type": "choice",
+     "q": "How does the Holy Spirit help us? He does our homework, he makes us win every race, or he makes us brave to follow Jesus?",
+     "choices": [
+      "He does our homework",
+      "He makes us win every race",
+      "He makes us brave to follow Jesus"
+     ],
+     "answer": 2,
+     "why": "The Holy Spirit makes us strong to live and share the faith."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Confirmation and Chrismation are the same sacrament.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "True."
+    }
+   ],
+   "transcript": [
+    "Here are two big words. Confirmation! And Chrismation! They are two names for one sacrament. And what a gift it is! The Catechism calls it",
+    "“the full outpouring of the Holy Spirit as once granted to the apostles on the day of Pentecost” (Catechism 1302)",
+    "Do you remember Pentecost? The apostles were praying with Mary. Then the Holy Spirit came, with a sound like wind, and with flames like fire! He filled them, and he made them brave. That same Holy Spirit is given to us.",
+    "Who is given to us in Confirmation? The angel Gabriel, Saint Nicholas, or the Holy Spirit?",
+    "The Holy Spirit! And here is how. We are anointed. That means holy oil is put on us, in the shape of a cross. This holy oil is called chrism, and it smells wonderful! In an Eastern church, the priest says",
+    "“The seal of the gift of the Holy Spirit” (Christ – Our Pascha 430)",
+    "A seal is a mark that shows who we belong to. We belong to God! The Eastern priest puts the chrism on the baby's forehead, eyes, ears, hands, and feet. In the Roman Catholic Church, the bishop puts it on the forehead. He says, be sealed with the gift of the Holy Spirit.",
+    "What is chrism? Holy oil, a white candle, or a big book?",
+    "Holy oil! So when do we receive this sacrament? In the East and in the West, the time is different. The Catechism says",
+    "“In the East this sacrament is administered immediately after Baptism” (Catechism 1318)",
+    "So in Eastern churches, even babies receive it, right after they are baptized. That is called Chrismation. In the Roman Catholic Church, children are usually older, and the bishop comes to them. That is called Confirmation. It is the same sacrament! And we receive it only once.",
+    "In Eastern churches, when do babies receive Chrismation? When they start school, right after Baptism, or when they can walk?",
+    "Right after Baptism! And how does the Holy Spirit help us? The Catechism says he gives us",
+    "“a special strength of the Holy Spirit to spread and defend the faith by word and action” (Catechism 1303)",
+    "That means he helps us tell people about Jesus, and live like his friends. Look! Everyone is playing, but Rosa is all alone. It is hard to go first. So Ben prays, Holy Spirit, help me! And he goes and asks her to play. The Holy Spirit makes us brave and kind.",
+    "How does the Holy Spirit help us? He does our homework, he makes us win every race, or he makes us brave to follow Jesus?",
+    "He makes us brave to follow Jesus! Now you're the teacher. Your class wants to know what Confirmation is. Which sentence goes on the board? Confirmation is a hard test, the Holy Spirit makes us strong, or Confirmation is a birthday party?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Here is a little prayer you can say every day. Come, Holy Spirit! See you next time!"
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (1302-1305)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3S.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (1286-1292)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3Q.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (1315-1321)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3V.HTM"
+    }
+   ],
+   "date": "2026-12-22"
+  },
+  {
+   "id": "what-is-the-eucharist-3d",
+   "title": "What Is the Eucharist?",
+   "lesson3d": "media/studio/2026/12/click-along-99c2d0.json",
+   "poster": "media/studio/2026/12/poster-244967.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What does the word Eucharist mean? Good night, thanksgiving, or happy birthday?",
+     "choices": [
+      "Good night",
+      "Thanksgiving",
+      "Happy birthday"
+     ],
+     "answer": 1,
+     "why": "Jesus gave us the Eucharist at the Last Supper and told the apostles to do the same. The word means thanksgiving."
+    },
+    {
+     "type": "choice",
+     "q": "At Mass, what do the bread and wine become? A picture of Jesus, a snack, or the Body and Blood of Jesus?",
+     "choices": [
+      "A picture of Jesus",
+      "A snack",
+      "The Body and Blood of Jesus"
+     ],
+     "answer": 2,
+     "why": "The bread and wine truly become the Body and Blood of Christ."
+    },
+    {
+     "type": "choice",
+     "q": "What happens in Holy Communion? Jesus comes to live in us, we get a prize, or we fall asleep?",
+     "choices": [
+      "Jesus comes to live in us",
+      "We get a prize",
+      "We fall asleep"
+     ],
+     "answer": 0,
+     "why": "In Holy Communion Jesus lives in us, in the West and in the East."
+    },
+    {
+     "type": "choice",
+     "q": "What do we call the gold box where Jesus is, in the Eucharist? The bell tower, the tabernacle, or the treasure chest?",
+     "choices": [
+      "The bell tower",
+      "The tabernacle",
+      "The treasure chest"
+     ],
+     "answer": 1,
+     "why": "We genuflect or bow deeply, because the Lord is present; we fast before Communion."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? The Eucharist is only a picture of Jesus.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "False."
+    }
+   ],
+   "transcript": [
+    "Jesus wanted to stay with us always. So the night before he died, he had supper with his apostles. He took bread, and he gave thanks. Then he said",
+    "“This is my body which is given for you. Do this in remembrance of me.” (Catechism 1339)",
+    "Then he took a cup of wine. He gave it to them and said, this is my blood. And he told the apostles to do this in memory of him. That is what we do at every Mass, and at every Divine Liturgy! This sacrament is called the Eucharist. The word Eucharist means thanksgiving.",
+    "What does the word Eucharist mean? Good night, thanksgiving, or happy birthday?",
+    "Thanksgiving! At the altar, the priest says the words of Jesus, and he asks for the Holy Spirit. Then God does something wonderful. The Catechism says the bread and wine",
+    "“become Christ's Body and Blood.” (Catechism 1333)",
+    "It still looks like bread. It still tastes like bread. But it is not bread anymore. It is really Jesus! It is not pretend, and it is not only a picture of him. How do we know? Jesus told us so, and Jesus always tells the truth.",
+    "At Mass, what do the bread and wine become? A picture of Jesus, a snack, or the Body and Blood of Jesus?",
+    "The Body and Blood of Jesus! When we receive him, we call it Holy Communion. Jesus said",
+    "“He who eats my flesh and drinks my blood abides in me, and I in him.” (Catechism 1391)",
+    "Abides means stays. Jesus comes to live in us! In the Roman Catholic Church, children are about seven years old at their First Communion. The host looks like a small, round, white bread. In Eastern Catholic churches, even babies can receive Communion, on a little gold spoon. It is the same Jesus!",
+    "What happens in Holy Communion? Jesus comes to live in us, we get a prize, or we fall asleep?",
+    "Jesus comes to live in us! So we treat the Eucharist with great love. How? The Catechism tells us.",
+    "“genuflecting or bowing deeply as a sign of adoration of the Lord” (Catechism 1378)",
+    "To genuflect means to go down on one knee. Do you see the gold box? It is called the tabernacle, and Jesus is there, in the Eucharist. In Eastern churches, we bow, and make the sign of the cross. Before Communion we get ready, with prayer, and by going without food for a while. And afterward we say, thank you, Jesus!",
+    "What do we call the gold box where Jesus is, in the Eucharist? The bell tower, the tabernacle, or the treasure chest?",
+    "The tabernacle! Now you're the teacher. Your class wants to know what the Eucharist is. Which sentence goes on the board? The Eucharist is really Jesus, the Eucharist is only bread, or the Eucharist is a kind of song?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Next time you are in church, tell Jesus, thank you for staying with us! See you next time!"
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (1333-1344)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3Z.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (1328-1332)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3Y.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (1356-1381)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P41.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church (1382-1401)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P42.HTM"
+    }
+   ],
+   "date": "2026-12-23"
   }
  ],
  "songs": [
