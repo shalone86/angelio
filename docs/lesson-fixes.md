@@ -128,6 +128,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Every pose bobs, also sitting, kneeling, blessing, a child's and a big-bearded man's: the engine makes the second frame itself (`bobOf` in core.js). It needs the eyes, so hair is never the eye color (Dec 21).
 - Jesus never cries, not on the cross either; everyone else there may (`eyes: sad`). Mary and John at the cross have their hands in prayer: `pray` with `poses: { kneel: mary-pray }` for her, `pray-standing` for a man without a beard (his notes, Dec 21).
 - When the words say someone takes or gives a thing, show it in his hands: `hold-out` with `holds: { bread: jesus }` (his note on "He took bread", Dec 21).
+- `hold-out` is quietly refused when long hair or a veil hangs in front of the shoulders (the woman, the veiled woman): their arms stay down and the thing floats. Use `hold-low` for them, and look closely at the hands.
 - A figure whose idle only moves a flame or a page (`server-candle-idle`) gets `bob: true` on its cast entry (Dec 21).
 - `sit`, `sit-long` and `sit-cross` need a `<body>-poses` sheet: his robed figures (`joseph-idle`, the fishermen) have none and stay standing, so use them behind a table and `man-idle` / `man-beard-idle` where the legs show (the Last Supper, Dec 21).
 - A head cloth with a cord (shepherd) is one piece: it turns and bobs with his head and never swings by itself (Dec 21).

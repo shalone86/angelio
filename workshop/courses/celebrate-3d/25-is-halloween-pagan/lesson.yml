@@ -1,0 +1,315 @@
+# "How We Celebrate" lesson 25, a 3D click-along (Dec 2026). It cuts away to a street of children dressed as
+# saints, a chapel in old Rome, a Byzantine church, heaven, and a cottage in old England where soul cakes are given.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "Is Halloween Pagan?"
+slug: is-halloween-pagan
+status: script
+course: celebrate-3d
+number: 25
+excerpt: >-
+  Where do the name and the day of Halloween come from? All Hallows' Eve, the night before All Saints' Day. For kids.
+watch_id: is-halloween-pagan-3d
+kits: [christmas, nicholas, epiphany, three-kings, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, lent-easter, is-it-pagan]
+kicker: How We Celebrate · Halloween
+voice: { speaker: "qwen:presenter-woman", respell: { Hallowe'en: Halloween, "1 November": "the first of November" } }   # the Warm woman: one host for the whole series
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "Is Halloween"
+  title: "Pagan?"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.2
+  hero:
+    - { kit: carved-pumpkin, scale: 1.75, pos: [0, 0, 0.55], face: 0.0 }
+    - { figure: saint-therese-idle, size: 1.3, pos: [-1.02, 0, 0], face: 0.2, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: saint-george-idle, size: 1.3, pos: [1.02, 0, 0], face: -0.2, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child-girl, figure: child-girl-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8574a", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "Halloween", hidden: true }
+  away:
+    street:
+      set: hallow-street
+      cast:
+        dress-1: { body: woman, figure: saint-therese-idle, mark: k1-h, size: 0.68, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        dress-2: { body: man, figure: saint-george-idle, mark: k2-h, size: 0.66, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        dress-3: { body: woman, figure: saint-lucy-idle, mark: k3-h, size: 0.68, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090" } }
+        dress-4: { body: man, figure: saint-francis-idle, mark: k4-h, size: 0.66, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        mom-s: { body: woman, figure: woman-idle, mark: treat, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+      props:
+        h1h: { kit: model, model: town-house-cottage, mark: h1, lit: true, warm: true }
+        h2h: { kit: model, model: town-house-twin-chimney, mark: h2, lit: true, warm: true }
+        h3h: { kit: model, model: town-house-narrow-box, mark: h3, lit: true, warm: true }
+        h4h: { kit: model, model: town-house-stacked-annex, mark: h4, lit: true, warm: true }
+        h5h: { kit: model, model: town-house-corner, mark: h5, lit: true, warm: true }
+    chapel:
+      set: saints-chapel
+      cast:
+        pope-c: { body: man, figure: pope-mass-idle, mark: pope-c, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e2b085" } }
+        r1: { body: woman, figure: woman-veil-idle, mark: by-1, recolor: { "#f4efe6": "#6a7a9a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", dress: "#4a5a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        r2: { body: man-beard, figure: joseph-idle, mark: by-2, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        r3: { body: child, figure: samuel-idle, mark: by-3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        r4: { body: man-beard, figure: joseph-idle, mark: by-4, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#d8b080" } }
+        r5: { body: woman, figure: woman-veil-idle, mark: by-5, recolor: { "#f4efe6": "#e0c890" }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#7a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        r6: { body: child-girl, figure: manna-girl-idle, mark: by-6, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+    east:
+      set: forgiveness-sunday
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-idle, mark: pair-1l, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        e1p: { body: woman, figure: woman-veil-idle, mark: pair-2l, pose: pray-standing, recolor: { "#f4efe6": "#a83a4a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e2b085", dress: "#6a3a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        e2p: { body: man-beard, figure: joseph-idle, mark: pair-3r, pose: pray-standing, recolor: { "#b8863b": "#3f6a8a", "#3f6b4a": "#e0d0a8" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+        e3p: { body: child, figure: samuel-idle, mark: pair-1r, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#e2b085" } }
+        e4p: { body: woman, figure: woman-veil-idle, mark: pair-3l, recolor: { "#f4efe6": "#6a7a9a" }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#b07a4a", dress: "#3a5a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    heaven:
+      set: heaven-saints
+      cast:
+        jesus-s: { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-s: { body: woman, figure: mary-idle, mark: mary, poses: { kneel: mary-pray }, pose: pray, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        kateri-h: { body: woman, figure: saint-kateri-idle, mark: f1, pose: pray-standing, halo: add, look: { hair: "#1a171c", eyes: "#2a1a10", skin: "#c08050" } }
+        bakhita-h: { body: woman, figure: saint-bakhita-idle, mark: f2, pose: pray-standing, halo: add, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329" } }
+        nicholas-h: { body: man-beard, figure: saint-nicholas-pray, mark: f3, halo: add, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+        lucy-h: { body: woman, figure: saint-lucy-idle, mark: f4, pose: pray-standing, halo: add, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0" } }
+        carlo-h: { body: man, figure: saint-carlo-idle, mark: f5, pose: pray-standing, halo: add, look: { hair: "#2a1c14", eyes: "#2a1a10", skin: "#e2b085" } }
+        macrina-h: { body: woman, figure: saint-macrina-idle, mark: f6, pose: pray-standing, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
+        chrysostom-h: { body: man-beard, figure: saint-chrysostom-idle, mark: m1, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+        therese-h: { body: woman, figure: saint-therese-idle, mark: m2, pose: pray-standing, halo: add, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        francis-h: { body: man, figure: saint-francis-idle, mark: m3, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        olga-h: { body: woman, figure: saint-olga-idle, mark: m4, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        vladimir-h: { body: man-beard, figure: saint-vladimir-idle, mark: k1, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        perpetua-h: { body: woman, figure: saint-perpetua-idle, mark: k2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        patrick-h: { body: man-beard, figure: saint-patrick-idle, mark: k3, pose: pray-standing, halo: add, look: { hair: "#b0b0b0", eyes: "#2a1a10", skin: "#f0c69a" } }
+        augustine-h: { body: man-beard, figure: saint-augustine-idle, mark: k4, pose: pray-standing, halo: add, look: { hair: "#2a1a14", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        paraskevi-h: { body: woman, figure: saint-paraskevi-idle, mark: k5, pose: pray-standing, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew-h: { body: man-beard, figure: saint-andrew-idle, mark: k6, pose: pray-standing, halo: add, look: { hair: "#8a5a3a", eyes: "#2a1a10", skin: "#b07a4a" } }
+        teresa-calcutta-h: { body: woman, figure: saint-teresa-calcutta-idle, mark: k7, pose: pray-standing, halo: add, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#b07a4a" } }
+    lane:
+      set: souling-lane
+      cast:
+        giver-w: { body: woman, figure: woman-veil-idle, mark: giver, pose: hold-low, recolor: { "#f4efe6": "#e8dcc0" }, look: { hair: "#8a5a3a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a3a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        o1: { body: child, figure: samuel-idle, mark: soul-1, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        o2: { body: woman, figure: woman-veil-idle, mark: soul-2, recolor: { "#f4efe6": "#8a9a7a" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#4a5a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        o3: { body: man-beard, figure: joseph-idle, mark: soul-3, recolor: { "#b8863b": "#6a4a34", "#3f6b4a": "#a89878" }, look: { hair: "#c08a4a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        o4: { body: child-girl, figure: manna-girl-idle, mark: soul-4, look: { hair: "#c08a4a", eyes: "#2a1a10", skin: "#f6d2b0" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  - id: lead-1
+    say: "Have you heard people say that Halloween is pagan? Pagan means it came from people who did not know the true God. So let's find out! Where does the name Halloween come from? The old Catholic Encyclopedia says"
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
+      - { at: Pagan means, dad: { pose: think }, kid: think }
+      - { at: "So let's", dad: { pose: point, head: ahead }, kid: stand }
+
+  - id: quote-1
+    say: "The vigil of this feast is popularly called Hallowe'en"
+    quote: { cite: "Catholic Encyclopedia, All Saints' Day", highlight: "vigil of this feast" }
+    cues:
+      - { at: 0, go: street, camera: wide, card: quote, holds: { treats: mom-s }, mom-s: hold-low, dress-2: wave }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: "What feast? The feast of All Saints! A vigil is the evening before a big feast, like Christmas Eve. And hallow is an old word for holy. So Halloween means All Hallows' Eve. It's the night before we celebrate all the holy ones, the saints!"
+    cues:
+      - { at: 0, camera: friends, dress-1: { head: right }, dress-2: stand }
+      - { at: A vigil is, dress-3: { head: left }, dress-4: wave }
+      - { at: And hallow, go: home, camera: wide, dad: { pose: point, head: ahead }, kid: { pose: hands-back, head: ahead } }
+      - { at: "It's the night", dad: hands-back, kid: wave }
+
+  - id: name
+    say: "What does the word hallow mean? Scary, pumpkin, or holy?"
+    ask:
+      choose:
+        - { text: "Scary", say: "Scary" }
+        - { text: "Pumpkin", say: "pumpkin" }
+        - { text: "Holy", say: "holy" }
+      answer: 3
+      recap: { say: "What does the word hallow mean? Scary, pumpkin, or holy?", q: "What does the word hallow mean?", cues: [{ at: 0, dad: hands-back }, { at: pumpkin, s1: think }] }
+    cues:
+      - { at: 0, dad: stand, kid: think }
+
+  - id: lead-2
+    say: "Holy! Next question. Who picked the day? It was a pope! About thirteen hundred years ago, Pope Gregory the Third made a chapel in Rome for all the saints, and the encyclopedia says he"
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Who picked, dad: { pose: think }, kid: hands-back }
+      - { at: About thirteen, go: chapel, camera: wide, pope-c: { head: ahead }, r1: { head: up-left } }
+
+  - id: quote-2
+    say: "fixed the anniversary for 1 November"
+    quote: { cite: "Catholic Encyclopedia, All Saints' Day", highlight: "1 November" }
+    cues:
+      - { at: 0, camera: wall, card: quote, light: chapel.light, r4: pray-standing, r2: pray-standing }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: "In the East, Christians had a day like this even earlier! Byzantine Catholics still keep it, on the Sunday after Pentecost. Some people say our day came from an old winter festival in Ireland. But nobody has found proof of that. It came from Christians, who love the saints!"
+    cues:
+      - { at: 0, go: east, camera: bow, priest-e: { head: ahead } }
+      - { at: Some people, go: home, camera: wide, dad: { pose: think }, kid: { pose: stand, head: ahead } }
+      - { at: It came from, dad: { pose: point, head: ahead }, kid: hands-back }
+
+  - id: who
+    say: "Who picked November first for All Saints' Day? A pope, a ghost, or a football team?"
+    ask:
+      choose:
+        - { text: "A pope", say: "A pope" }
+        - { text: "A ghost", say: "a ghost" }
+        - { text: "A football team", say: "a football team" }
+      answer: 1
+      recap: { say: "Who picked November first for All Saints' Day? A pope, a ghost, or a football team?", q: "Who picked November first for All Saints' Day?", cues: [{ at: 0, dad: stand }, { at: a ghost, s2: think }] }
+    cues:
+      - { at: 0, dad: pockets, kid: { pose: think } }
+
+  - id: lead-3
+    say: "A pope! Now here is something beautiful. A saint's day is usually the day that saint died. That sounds sad, but it isn't! The Byzantine catechism calls that day"
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Now here, dad: { pose: hands-back, head: left } }
+      - { at: That sounds, dad: { pose: point, head: ahead }, kid: hands-back }
+
+  - id: quote-3
+    say: "their birth to heaven"
+    quote: { cite: "Christ – Our Pascha 577", highlight: "birth to heaven" }
+    cues:
+      - { at: 0, go: heaven, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: "It's their birthday in heaven! So the day after Halloween is like one big birthday party for all the saints. Some of them are famous. Some of them only God knows. They are alive with Jesus, and they pray for us!"
+    cues:
+      - { at: 0, camera: wide }
+      - { at: They are alive, camera: pair }
+
+  - id: birthday
+    say: "What is a saint's feast day like? A spooky night, a birthday in heaven, or a day of chores?"
+    ask:
+      choose:
+        - { text: "A spooky night", say: "A spooky night" }
+        - { text: "A birthday in heaven", say: "a birthday in heaven" }
+        - { text: "A day of chores", say: "a day of chores" }
+      answer: 2
+      recap: { say: "What is a saint's feast day like? A spooky night, a birthday in heaven, or a day of chores?", q: "What is a saint's feast day like?", cues: [{ at: 0, dad: stand }, { at: a birthday, kid: think }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }
+
+  - id: lead-4
+    say: "A birthday in heaven! And what about going from door to door? Long ago in England, people went out and asked for soul cakes. When they got one, they prayed for people who had died. The Catechism says"
+    cues:
+      - { at: 0, camera: wide, dad: wave, kid: wave }
+      - { at: Long ago, go: lane, camera: wide, holds: { cakes: giver-w }, giver-w: hold-low, o1: { head: ahead } }
+      - { at: When they, o1: pray-standing, o3: pray-standing }
+
+  - id: quote-4
+    say: "it is a holy and a wholesome thought to pray for the dead"
+    quote: { cite: "Catechism 958", highlight: "pray for the dead" }
+    cues:
+      - { at: 0, camera: door, card: quote, o2: pray-standing }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: "So here is what we can do! Dress up like your favorite saint. Share your treats. Go to church for All Saints' Day, and pray for people who have died. We don't celebrate anything evil. Jesus is stronger than the dark!"
+    cues:
+      - { at: Dress up, go: street, camera: friends, holds: { treats: mom-s }, mom-s: hold-low, dress-1: wave, dress-2: hands-back, dress-3: stand }
+      - { at: Go to church, camera: friends, dress-1: pray-standing, dress-4: pray-standing }
+      - { at: "We don't", dress-1: stand, dress-2: wave, dress-3: wave, dress-4: wave }
+
+  - id: do
+    say: "What is a good way to keep Halloween? Be mean to people, be afraid all night, or dress up like a saint?"
+    ask:
+      choose:
+        - { text: "Be mean to people", say: "Be mean to people" }
+        - { text: "Be afraid all night", say: "be afraid all night" }
+        - { text: "Dress up like a saint", say: "dress up like a saint" }
+      answer: 3
+      recap: { say: "What is a good way to keep Halloween? Be mean to people, be afraid all night, or dress up like a saint?", q: "What is a good way to keep Halloween?", cues: [{ at: 0, dad: pockets }, { at: or dress, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: think, head: ahead } }
+
+  - id: teach
+    say: "Dress up like a saint! Now you're the teacher. Your class wants to know, is Halloween pagan? Which sentence goes on the board? It is a day for ghosts, it is the night before All Saints' Day, or nobody knows what it is?"
+    ask:
+      choose:
+        - { text: "It is a day for ghosts.", say: "It is a day for ghosts" }
+        - { text: "It is the night before All Saints' Day!", say: "it is the night before All Saints' Day" }
+        - { text: "Nobody knows what it is.", say: "nobody knows what it is" }
+      answer: 2
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? Long ago, people prayed for the dead when they got a soul cake."
+        q: "True or false? Long ago, people prayed for the dead when they got a soul cake."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: 1.5, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+
+  - id: taught
+    say: "Your class learned it! You're a great teacher."
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: "Let's remember! Five quick questions."
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: stand, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: "Great remembering! Which saint would you like to dress up as? Tell your family! All you holy saints of God, pray for us. See you next time!"
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: Which saint, dad: point, kid: think }
+      - { at: All you holy, dad: { pose: pray-standing }, kid: { pose: pray-standing } }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: ce, label: "Catholic Encyclopedia (1907): All Saints' Day", url: "https://www.newadvent.org/cathen/01315a.htm" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+  - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P2B.HTM" }
+  - { id: ca, label: "Catholic Answers Magazine: The (Fake) Pagan History of Halloween", url: "https://www.catholic.com/magazine/online-edition/is-halloween-a-pagan-festival" }
+
+claims:
+  - says: Halloween is the vigil, the evening before, of All Saints' Day. Its name means All Hallows' Eve.
+    in: [quote-1, explain-1, name]
+    quotes:
+      - { from: ce, cite: "All Saints' Day", text: "The vigil of this feast is popularly called" }
+      - { from: ca, cite: Catholic Answers, text: "it is the vigil before All Saints’ Day" }
+  - says: Pope Gregory III chose November 1 for a chapel in Rome of all the saints; the East had a common day earlier, on the Sunday after Pentecost.
+    in: [lead-2, quote-2, explain-2, who]
+    quotes:
+      - { from: ce, cite: "All Saints' Day", text: "consecrated a chapel in the Basilica of St. Peter to all the saints and fixed the anniversary for 1 November" }
+      - { from: ce, cite: "All Saints' Day", text: "in Antioch on the Sunday after Pentecost" }
+    note: The first Eastern day was for all the martyrs. Gregory IV (827-844) spread November 1 to the whole Western Church. Nobody wrote down why that date was picked.
+  - says: There is no proof that All Saints' Day came from the old Irish festival (Samhain).
+    in: [explain-2]
+    quotes:
+      - { from: ca, cite: Catholic Answers, text: "the historical evidence does not support the idea that it involved jack-o-lanterns, witches, ghosts, or religious ceremonies" }
+  - says: A saint's day is usually the day of the saint's death, the birthday in heaven.
+    in: [lead-3, quote-3, explain-3, birthday]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 577", text: "The date of the veneration of saints is usually the day of their death, that is, their birth to heaven." }
+  - says: The Church prays for the dead.
+    in: [lead-4, quote-4, explain-4]
+    quotes:
+      - { from: ccc, cite: CCC 958, text: "it is a holy and a wholesome thought to pray for the dead" }
+    note: Soul cakes and souling in England are told by the Catholic World Report ("The Season of the Dead", 2025).

@@ -266,9 +266,9 @@ videos:
      lesson: celebrate/03-is-christmas-really-jesus-birthday,
      note: "Made as a 3D click-along Dec 15, 2026 (celebrate-3d/07-is-christmas-really-jesus-birthday), approved and sent Dec 19, 2026. The starter script (celebrate/03) keeps the background notes"}
   - {id: is-halloween-pagan, title: "Is Halloween Pagan?", course: celebrate, status: todo, lesson: celebrate/04-is-halloween-pagan,
-     note: "Outline: quotes and facts per point; All Hallows' Eve, Gregory III's November 1, saints' birthdays in heaven"}
+     note: "Made as a 3D click-along Dec 23, 2026 (celebrate-3d/25-is-halloween-pagan), waiting for review: All Hallows' Eve, Gregory III's November 1, a saint's birthday in heaven, soul cakes. The outline keeps the background notes"}
   - {id: is-easter-pagan, title: "Is Easter Pagan?", course: celebrate, status: todo, lesson: celebrate/05-is-easter-pagan,
-     note: "Outline: quotes and facts per point; Pascha means Passover, Polycarp and Anicetus, the Resurrection as a real event"}
+     note: "Made as a 3D click-along Dec 23, 2026 (celebrate-3d/26-is-easter-pagan), waiting for review: Pascha means Passover, Polycarp and Anicetus, a real event with 500 people, red eggs. The outline keeps the background notes"}
 
   # ── Pillar 3: how we live ──
   - id: what-is-the-golden-rule-moral-lesson

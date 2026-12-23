@@ -44,6 +44,13 @@ const SET_MODELS = {
   'mercy-street': ['town-house-cottage', 'town-house-twin-chimney', 'town-house-narrow-box', 'town-house-stacked-annex', 'town-house-corner'],
 };
 
+// A very big crowd a set draws itself (`opts.crowd`): each kind of person, dressed; the set stands many copies of each.
+const VEIL = '#f4efe6', MAN = ['#b8863b', '#3f6b4a'], man = (hair, skin, a, b) => ({ figure: 'joseph-idle', look: { hair, eyes: '#2a1a10', skin }, recolor: { [MAN[0]]: a, [MAN[1]]: b } }), lady = (hair, skin, veil, dress) => ({ figure: 'woman-veil-idle', look: { hair, eyes: '#2a1a10', skin, dress, belt: '#3a2a20', shoes: '#3a2a20' }, recolor: { [VEIL]: veil } });
+const SET_CROWDS = {
+  'five-hundred': [man('#3a2414', '#b07a4a', '#7a5a3a', '#c8a878'), lady('#33200f', '#c89060', '#6a4a7a', '#8a6a9a'), man('#8a8a8a', '#c89060', '#4a7a7a', '#d8c8a0'), lady('#1a1410', '#8a5a3a', '#e0c890', '#7a4a3a'), man('#1a1210', '#7a4a2a', '#8a3a3a', '#e0d0a8'), lady('#6a3a1e', '#d8b080', '#6a7a9a', '#4a5a7a'),
+    { small: true, figure: 'samuel-idle', look: { hair: '#3a2414', eyes: '#2a1a10', skin: '#c89060' } }, { small: true, figure: 'manna-girl-idle', look: { hair: '#33200f', eyes: '#2a1a10', skin: '#b07a4a' }, recolor: { '#3399cc': '#b07a4a' } }],
+};
+
 /** A voxel model for the `model` prop, packed small: its size, the colors it uses, which are glass, and the voxels
  * (x, y, z, color number, as MagicaVoxel has them) in base64. */
 export function modelVox(slug, dirs = [path.join(import.meta.dirname, '..', '..', 'hub', 'public', 'studio', 'lesson3d'), ...VOX_DIRS]) {
@@ -277,6 +284,10 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
     const want = sp ? SET_MODELS[sp.set] ?? (sp.food ? (sp.supper = Array.isArray(sp.food) ? sp.food : pickSupper(sp.food === 'kitchen' ? lesson.title : sp.food)) : null) : null;
     if (want) sp.models = Object.fromEntries(want.map((s) => [s, (deps.model ?? modelVox)(s)]).filter(([, m]) => m));
+  }
+  for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
+    if (!SET_CROWDS[sp?.set]) continue;
+    sp.crowd = SET_CROWDS[sp.set].map(({ figure, look, recolor = {}, small }) => ({ small, frames: ((deps.figure ?? figureCells)(figure, look) ?? []).map((f) => f.map(([x, y, z, c]) => [x, y, z, recolor[String(c).toLowerCase()] ?? c])) })).filter((c) => c.frames.length);
   }
   // the Latin church's statues by its doors: his Mary and Jesus (kits/latin.js; the looks his Advent lesson gives them)
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
