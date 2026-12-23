@@ -92,6 +92,13 @@ export const LESSON3D_PROPS = {
   "three-candles": { slug: "lesson-three-candles", file: "glory-be.js", needs: ["how-we-live.js"] },
   "three-rings-window": { slug: "lesson-three-rings-window", file: "glory-be.js", needs: ["how-we-live.js"] },
   "glory-bethlehem": { slug: "lesson-glory-bethlehem", file: "glory-be.js", needs: ["how-we-live.js"] },
+  "pancake-stack": { slug: "lesson-pancake-stack", file: "morning-and-night.js", needs: ["how-we-live.js"] },
+  "milk-jug": { slug: "lesson-milk-jug", file: "morning-and-night.js", needs: ["how-we-live.js"] },
+  "song-stand": { slug: "lesson-song-stand", file: "morning-and-night.js", needs: ["how-we-live.js"] },
+  "harbor-lighthouse": { slug: "lesson-harbor-lighthouse", file: "morning-and-night.js", needs: ["how-we-live.js"] },
+  "cozy-bed": { slug: "lesson-cozy-bed", file: "morning-and-night.js", needs: ["how-we-live.js"] },
+  "cozy-bed-tucked": { slug: "lesson-cozy-bed-tucked", file: "morning-and-night.js", needs: ["how-we-live.js"] },
+  "day-night-window": { slug: "lesson-day-night-window", file: "morning-and-night.js", needs: ["how-we-live.js"] },
 };
 
 const ctx = { console };

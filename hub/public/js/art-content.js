@@ -877,6 +877,13 @@ export const CHECKLISTS = [
       { slug: "lesson-three-candles", label: "Three candles on one stand", size: [31, 49], download: "lesson3d:lesson-three-candles", note: "The Glory Be: three candles, all the same, that burn close together, a little picture of the Holy Trinity. They are in one of the lesson's pictures too." },
       { slug: "lesson-three-rings-window", label: "Window with three joined rings", size: [63, 63], download: "lesson3d:lesson-three-rings-window", note: "The Glory Be: the round stained-glass window over the three candles. Three golden rings joined together are an old sign of the Holy Trinity." },
       { slug: "lesson-glory-bethlehem", label: "Little town of Bethlehem", size: [64, 27], download: "lesson3d:lesson-glory-bethlehem", note: "The Glory Be: the town on its hill under the angels, in the lesson's picture and behind the shepherds. The file itself is 82 wide and 35 tall." },
+      { slug: "lesson-pancake-stack", label: "Stack of pancakes", size: [27, 15], download: "lesson3d:lesson-pancake-stack", note: "Morning and Night Prayers: breakfast on the family's table, with butter, berries and syrup." },
+      { slug: "lesson-milk-jug", label: "Jug of milk", size: [17, 22], download: "lesson3d:lesson-milk-jug", note: "Morning and Night Prayers: the white jug with a blue band on the breakfast table." },
+      { slug: "lesson-song-stand", label: "Song book on a stand", size: [29, 46], download: "lesson3d:lesson-song-stand", note: "Morning and Night Prayers: the big open book the Church sings from at evening prayer, one on the Eastern side and one on the Roman side." },
+      { slug: "lesson-harbor-lighthouse", label: "Lighthouse on the rocks", size: [28, 59], download: "lesson3d:lesson-harbor-lighthouse", note: "Morning and Night Prayers: it stands in the harbor outside the boy's window, and its light goes around at night." },
+      { slug: "lesson-cozy-bed", label: "Bed with a quilt of waves", size: [44, 23], download: "lesson3d:lesson-cozy-bed", note: "Morning and Night Prayers: the boy's bed, with a shell carved in the headboard." },
+      { slug: "lesson-cozy-bed-tucked", label: "Bed with somebody tucked in", size: [44, 23], download: "lesson3d:lesson-cozy-bed-tucked", note: "Morning and Night Prayers: the same bed with the quilt over the one who sleeps, in one of the lesson's two pictures." },
+      { slug: "lesson-day-night-window", label: "Window of night and morning", size: [63, 61], download: "lesson3d:lesson-day-night-window", note: "Morning and Night Prayers: the moon on one side and the sunrise on the other, in one of the lesson's two pictures." },
     ],
   },
   {
