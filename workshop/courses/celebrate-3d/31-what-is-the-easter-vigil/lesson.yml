@@ -10,7 +10,7 @@ excerpt: >-
   It's the holiest night of the year! A new fire in the dark, the story of how God saves us, Baptism, and the light of the risen Jesus. For kids.
 watch_id: what-is-the-easter-vigil-3d
 seasons: [easter]
-kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, icon-screen, church-walk, lent-easter, mary, hail-mary, party, party-celebrate, easter-vigil-night]
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, icon-screen, church-walk, lent-easter, mary, hail-mary, party, party-celebrate, stations, ash-wednesday, easter-vigil-night]
 kicker: How We Celebrate · Easter
 voice: { speaker: "qwen:presenter-woman", respell: { Pascha: Paska } }   # the Warm woman: one host for the whole series
 music: { song: holy-god, volume: 0.08 }
@@ -44,7 +44,7 @@ stage:
       set: vigil-yard
       cast:
         pri-y: { body: man, figure: priest-mass-idle, mark: priest-f, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
-        dea-y: { body: man, figure: deacon-idle, mark: deacon-f, pose: hold-out, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        dea-y: { body: man, figure: deacon-idle, mark: deacon-f, pose: hold-close, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
         jo-y: { body: man-beard, figure: man-beard-idle, mark: from-1, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
         gma-y: { body: woman, figure: old-woman-idle, mark: from-2, pose: hold-low, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         ben-y: { body: child, figure: child-idle, mark: from-3, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }
@@ -53,21 +53,19 @@ stage:
         eva-y: { body: woman, figure: woman-idle, mark: from-6, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         max-y: { body: child, figure: child-idle, mark: from-7, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#c83a3a", shoes: "#3a2a20" } }
         mia-y: { body: child-girl, figure: child-girl-idle, mark: from-8, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5aa0", shoes: "#3a2a20" } }
-      props:
-        church-y: { kit: latin-parish, mark: church }
     dark:
       set: vigil-dark
       cast:
-        dea-d: { body: man, figure: deacon-idle, mark: carry, pose: hold-out, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        dea-d: { body: man, figure: deacon-idle, mark: carry, pose: hold-close, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
         pri-d: { body: man, figure: priest-mass-idle, mark: behind, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
-        jo-d: { body: man-beard, figure: man-beard-idle, mark: t1, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        ben-d: { body: child, figure: child-idle, mark: t2, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }
-        mia-d: { body: child-girl, figure: child-girl-idle, mark: t3, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5aa0", shoes: "#3a2a20" } }
-        eva-d: { body: woman, figure: woman-idle, mark: t4, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        gpa-d: { body: man, figure: old-man-idle, mark: u1, pose: hold-out, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        ana-d: { body: woman, figure: woman-idle, mark: u2, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        max-d: { body: child, figure: child-idle, mark: u3, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#c83a3a", shoes: "#3a2a20" } }
-        kim-d: { body: woman, figure: woman-idle, mark: u4, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a5a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        jo-d: { body: man-beard, figure: man-beard-idle, mark: t1n, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ben-d: { body: child, figure: child-idle, mark: t2n, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }
+        mia-d: { body: child-girl, figure: child-girl-idle, mark: t3n, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5aa0", shoes: "#3a2a20" } }
+        eva-d: { body: woman, figure: woman-idle, mark: t4n, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gpa-d: { body: man, figure: old-man-idle, mark: u1n, pose: hold-out, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ana-d: { body: woman, figure: woman-idle, mark: u2n, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        max-d: { body: child, figure: child-idle, mark: u3n, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#c83a3a", shoes: "#3a2a20" } }
+        kim-d: { body: woman, figure: woman-idle, mark: u4n, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a5a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
     make:
       set: vigil-creation
       cast: {}
@@ -87,12 +85,12 @@ stage:
         ora-g: { body: man, figure: priest-mass-orans, mark: altar-near, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
         sv1-g: { body: child, figure: server-idle, mark: ring-l, pose: hold-one, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
         sv2-g: { body: child, figure: server-idle, mark: ring-r, pose: hold-one, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090" } }
-        leo-g: { body: child, figure: child-idle, mark: s2, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
-        mia-g: { body: child-girl, figure: child-girl-idle, mark: s3, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5aa0", shoes: "#3a2a20" } }
-        tom-g: { body: man-beard, figure: man-beard-idle, mark: t1, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        eva-g: { body: woman, figure: woman-idle, mark: t2, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        kim-g: { body: woman, figure: woman-idle, mark: t3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a5a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        sam-g: { body: man, figure: man-idle, mark: t4, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        leo-g: { body: child, figure: child-idle, mark: sing-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        mia-g: { body: child-girl, figure: child-girl-idle, mark: sing-5, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5aa0", shoes: "#3a2a20" } }
+        tom-g: { body: man-beard, figure: man-beard-idle, mark: sing-1, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        eva-g: { body: woman, figure: woman-idle, mark: sing-3, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        kim-g: { body: woman, figure: woman-idle, mark: sing-4, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a5a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        sam-g: { body: man, figure: man-idle, mark: sing-6, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
     font:
       set: vigil-font
       cast:
@@ -117,11 +115,11 @@ stage:
         byz-w: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest-w, pose: hold-close, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
         sam-w: { body: man, figure: man-idle, mark: w1, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         kim-w: { body: woman, figure: woman-idle, mark: w2, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a5a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        leo-w: { body: child, figure: child-idle, mark: w3, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
-        gma-w: { body: woman, figure: old-woman-idle, mark: w4, pose: hold-low, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gma-w: { body: woman, figure: old-woman-idle, mark: w3, pose: hold-low, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        leo-w: { body: child, figure: child-idle, mark: w4, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
         jo-w: { body: man-beard, figure: man-beard-idle, mark: w5, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        ana-w: { body: woman, figure: woman-idle, mark: w6, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        ben-w: { body: child, figure: child-idle, mark: w7, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }
+        ben-w: { body: child, figure: child-idle, mark: w6, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }
+        ana-w: { body: woman, figure: woman-idle, mark: w7, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
       props:
         church-p: { kit: open-church, model: church-byzantine, mark: church, warm: true }
         house-1p: { kit: model, model: town-house-cottage, mark: house-l, lit: true, warm: true, colors: { wall: "#e8d8b8", roof: "#a8503a", door: "#3f6b4a" } }
@@ -151,7 +149,7 @@ sections:
     cues:
       - { at: 0, camera: dad, card: none, light: yard.fire, dad: hands-back, kid: { head: up-left } }
       - { at: and it's dark, dad: point }
-      - { at: But these, go: yard, camera: come, holds: { great: dea-y, taper-1: jo-y, taper-2: gma-y, taper-3: ben-y, taper-4: ana-y, taper-5: tom-y, taper-6: eva-y, taper-7: max-y }, jo-y: { walk: by-1, speed: 0.85 }, gma-y: { walk: by-2, speed: 0.85 }, ben-y: { walk: by-3, speed: 0.85 }, ana-y: { walk: by-4, speed: 0.85 }, tom-y: { walk: by-5, speed: 0.85 }, eva-y: { walk: by-6, speed: 0.85 }, max-y: { walk: by-7, speed: 0.85 } }
+      - { at: But these, go: yard, camera: come, holds: { great: dea-y, taper-1: jo-y, taper-2: gma-y, taper-3: ben-y, taper-4: ana-y, taper-5: tom-y, taper-6: eva-y, taper-7: max-y }, jo-y: { walk: by-1, speed: 0.85 }, gma-y: { walk: by-2, speed: 0.85 }, ben-y: { walk: by-3, speed: 0.85 }, ana-y: { walk: by-4, speed: 0.85 }, tom-y: { walk: by-5, speed: 0.85 }, eva-y: { walk: by-6, speed: 0.85 }, max-y: { walk: by-7, speed: 0.85 }, mia-y: { walk: by-8, speed: 0.85 } }
       - { at: At the Easter, camera: fire, ease: 5 }
 
   - id: quote-1
@@ -197,14 +195,14 @@ sections:
       - { at: end, card: none }
 
   - id: explain-2
-    say: "The creation account is the story of how God made the world! Then we hear how God opened the sea, and set his people free. Story after story, God keeps his promises. And at last comes the best news of all. Jesus is risen! The bells ring, and everyone sings Glory to God!"
+    say: "The creation account is the story of how God made the world! Then we hear how God opened the sea, and set his people free. Story after story, God keeps his promises. Then the bells ring, and everyone sings Glory to God! And at last comes the best news of all. Jesus is risen!"
     cues:
       - { at: 0, camera: alive, ease: 5, light: creation.life }
       - { at: the world, light: sea.part }
       - { at: Then we hear, go: sea, camera: high, moses-r: { walk: go-1, speed: 0.75 }, r1: { walk: go-2, speed: 0.75 }, r2: { walk: go-3, speed: 0.75 }, r3: { walk: go-4, speed: 0.75 }, r4: { walk: go-5, speed: 0.75 }, r5: { walk: go-6, speed: 0.75 }, r6: { walk: go-7, speed: 0.75 } }
       - { at: Story after, camera: near, ease: 5 }
-      - { at: And at last, go: gloria, camera: sing, holds: { bell-1: sv1-g, bell-2: sv2-g } }
-      - { at: Jesus is risen, camera: joy, ease: 5, light: vigil.lights }
+      - { at: Then the bells, go: gloria, camera: sing, light: vigil.lights, holds: { bell-1: sv1-g, bell-2: sv2-g } }
+      - { at: And at last, camera: joy, ease: 5 }
 
   - id: first
     say: "Which story comes first at the Easter Vigil? How God made the world, a lost puppy, or a pirate ship?"
@@ -233,7 +231,7 @@ sections:
       - { at: end, card: none }
 
   - id: explain-3
-    say: "To renew means to make new again. We say no to sin, and yes to God the Father, Jesus, and the Holy Spirit. I do believe! Then, at Holy Communion, Jesus gives us his own Body and Blood. What a night!"
+    say: "To renew means to make new again. We say no to sin, and yes to God the Father, the Son, and the Holy Spirit. I do believe! Then, at Holy Communion, Jesus gives us his own Body and Blood. What a night!"
     cues:
       - { at: 0, camera: vows, ease: 5, lia-f: { head: right }, gma-f: { head: right } }
       - { at: We say no, lia-f: { head: ahead }, gma-f: { head: ahead } }
@@ -255,7 +253,7 @@ sections:
     say: "Our baptismal promises! Byzantine Catholics go to church that night, too. The church is dark. Everyone takes a candle, walks around the church, and stops at the closed doors. The priest knocks with his cross, and the doors open! They sing"
     cues:
       - { at: 0, camera: wide, dad: wave, kid: wave }
-      - { at: Byzantine Catholics, go: round, camera: round, holds: { hc: byz-w, pw1: sam-w, pw2: kim-w, pw3: leo-w, pw4: gma-w, pw5: jo-w, pw6: ana-w, pw7: ben-w }, byz-w: { walk: priest-door, speed: 0.75 }, sam-w: { walk: go1, speed: 0.88 }, kim-w: { walk: go2, speed: 0.88 }, leo-w: { walk: go3, speed: 0.88 }, gma-w: { walk: go4, speed: 0.88 }, jo-w: { walk: go5, speed: 0.88 }, ana-w: { walk: go6, speed: 0.88 }, ben-w: { walk: go7, speed: 0.88 } }
+      - { at: Byzantine Catholics, go: round, camera: round, holds: { hc: byz-w, pw1: sam-w, pw2: kim-w, pw3: gma-w, pw4: leo-w, pw5: jo-w, pw6: ben-w, pw7: ana-w }, byz-w: { walk: priest-door, speed: 0.95 }, sam-w: { walk: go1, speed: 0.88 }, kim-w: { walk: go2, speed: 0.88 }, gma-w: { walk: go3, speed: 0.88 }, leo-w: { walk: go4, speed: 0.88 }, jo-w: { walk: go5, speed: 0.88 }, ben-w: { walk: go6, speed: 0.88 }, ana-w: { walk: go7, speed: 0.88 } }
       - { at: and stops, camera: doors, ease: 4 }
       - { at: The priest knocks, byz-w: hold-high }
       - { at: with his cross, byz-w: hold-close }
