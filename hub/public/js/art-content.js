@@ -877,6 +877,10 @@ export const CHECKLISTS = [
       { slug: "lesson-three-candles", label: "Three candles on one stand", size: [31, 49], download: "lesson3d:lesson-three-candles", note: "The Glory Be: three candles, all the same, that burn close together, a little picture of the Holy Trinity. They are in one of the lesson's pictures too." },
       { slug: "lesson-three-rings-window", label: "Window with three joined rings", size: [63, 63], download: "lesson3d:lesson-three-rings-window", note: "The Glory Be: the round stained-glass window over the three candles. Three golden rings joined together are an old sign of the Holy Trinity." },
       { slug: "lesson-glory-bethlehem", label: "Little town of Bethlehem", size: [64, 27], download: "lesson3d:lesson-glory-bethlehem", note: "The Glory Be: the town on its hill under the angels, in the lesson's picture and behind the shepherds. The file itself is 82 wide and 35 tall." },
+      { slug: "lesson-prayer-rope", label: "Prayer rope", size: [47, 64], download: "lesson3d:lesson-prayer-rope", note: "The Jesus Prayer: soft wool knots in a ring, a red bead after every eleven, a wooden cross and a tassel. One prayer for each knot. It lies on a table in the lesson, small ones hang from the monks' and nuns' hands, and it is in the lesson's picture." },
+      { slug: "lesson-date-palm", label: "Date palm", size: [37, 51], download: "lesson3d:lesson-date-palm", note: "The Jesus Prayer: a palm tree with golden dates. Several stand by the gate of Jericho, the city of palm trees." },
+      { slug: "lesson-wayside-shrine", label: "Little shrine by the wall", size: [26, 62], download: "lesson3d:lesson-wayside-shrine", note: "The Jesus Prayer: brick and stone with a tiled roof and a niche for an icon, on the terrace of the mountain monastery." },
+      { slug: "lesson-bus-shelter", label: "Bus shelter in the snow", size: [44, 47], download: "lesson3d:lesson-bus-shelter", note: "The Jesus Prayer: where a girl prays while she waits for the bus with her grandfather." },
     ],
   },
   {
