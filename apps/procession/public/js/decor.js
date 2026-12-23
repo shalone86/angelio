@@ -32,15 +32,18 @@ const AREA = { x: [-30, 30], z: [-60, 56], y: [0, 34] };
  */
 export function createDecor({ THREE, scene, procGroup = null, stageId = "town", flairId = "classic", night = false, reduced = false, track = false, week = null, tiles = TILES, houses = null }) {
   const root = new THREE.Group(); root.name = "decor"; scene.add(root);
-  const shared = sharedParts(THREE), kits = [], tileGroups = [];
+  const shared = sharedParts(THREE), kits = [], tileGroups = [], nearGroups = [], kitTile = [];
   const spec = BANNER_DECOR[flairId] ?? BANNER_DECOR.classic;
   for (let i = 0; i < tiles; i++) {
+    // a tile is two groups: near the road (hidden where his church stands at the end) and the edge of town (always there)
     const g = new THREE.Group(); root.add(g); tileGroups.push(g);
-    const k = makeKit({ THREE, group: g, id: `${stageId}:${flairId}:${i}`, track, shared, still: reduced, houses, streets: tileStreets(stageId, i) }); // (houses: his town houses, town-houses.js)
+    const near = new THREE.Group(), far = new THREE.Group(); g.add(near, far); nearGroups.push(near);
+    const k = makeKit({ THREE, group: near, id: `${stageId}:${flairId}:${i}`, track, shared, still: reduced, houses, streets: tileStreets(stageId, i) }); // (houses: his town houses, town-houses.js)
+    const kf = makeKit({ THREE, group: far, id: `${stageId}:${flairId}:${i}:edge`, track, shared, still: reduced, streets: tileStreets(stageId, i) });
     const T = { idx: i, night };
-    buildStageTile(k, stageId, T);
+    buildStageTile(k, stageId, T, kf);
     spec.road?.(k, T);
-    k.finish(); kits.push(k);
+    k.finish(); kits.push(k); kf.finish(); kits.push(kf); kitTile.push(i, i);
   }
   const skyGroup = new THREE.Group(); root.add(skyGroup);
   const skyKit = makeKit({ THREE, group: skyGroup, id: `sky:${stageId}`, track, shared, still: true });
@@ -77,9 +80,9 @@ export function createDecor({ THREE, scene, procGroup = null, stageId = "town", 
     for (let i = 0; i < tileGroups.length; i++) {
       const z = TOP + ((i * TILE_LEN + off) % SPAN);
       tileGroups[i].position.z = z;
-      tileGroups[i].visible = churchZ == null || z + TILE_LEN < churchZ - CHURCH_DEEP || z > churchZ + 9;
-      kits[i].update(time, dt);
+      nearGroups[i].visible = churchZ == null || z + TILE_LEN < churchZ - CHURCH_DEEP || z > churchZ + 9;
     }
+    for (const k of kits) k.update(time, dt);
     procKit?.update(time, dt);
     if (fx && dt > 0) {
       const { mesh, kind, P, o } = fx;
@@ -113,5 +116,5 @@ export function createDecor({ THREE, scene, procGroup = null, stageId = "town", 
   }
   const boxes = () => skyKit.boxes() + kits.reduce((s, k) => s + k.boxes(), 0) + (procKit?.boxes() ?? 0);
   const quads = () => kits.reduce((s, k) => s + k.quads(), 0); // (his town houses' faces)
-  return { root, kits, skyKit, procKit, update, dispose, boxes, quads, bounds, fx, spec, tiles: tileGroups };
+  return { root, kits, kitTile, skyKit, procKit, update, dispose, boxes, quads, bounds, fx, spec, tiles: tileGroups, near: nearGroups };
 }

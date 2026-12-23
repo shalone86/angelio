@@ -86,8 +86,8 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
   const note = (w, h, d, x, y, z) => seen.push([x - w / 2, x + w / 2, y, y + h, z - d / 2, z + d / 2]);
   // the side streets (streets.js tileStreets): nothing beside the road stands in one. A long thing (a curb, a wall) is cut short at
   // the street; anything smaller in it is left out.
-  const STREET_X = 30.2;
-  const inStreet = (x0, x1, z0, z1) => streets.filter((st) => (st.side < 0 ? x0 < -STREET_X - 1e-6 && x1 <= 0 : x1 > STREET_X + 1e-6 && x0 >= 0) && (st.side < 0 ? x1 : x0) * st.side >= STREET_X - 1e-6 && z1 > st.z0 && z0 < st.z1);
+  const STREET_X = 30.2, STREET_END = 113; // (streets.js: from the tarmac's edge out to the back lane)
+  const inStreet = (x0, x1, z0, z1) => streets.filter((st) => (st.side < 0 ? x0 < -STREET_X - 1e-6 && x1 <= 0 && x1 > -STREET_END : x1 > STREET_X + 1e-6 && x0 >= 0 && x0 < STREET_END) && (st.side < 0 ? x1 : x0) * st.side >= STREET_X - 1e-6 && z1 > st.z0 && z0 < st.z1);
   const pieces = (w, h, d, x, y, z, add) => {
     const hit = inStreet(x - w / 2, x + w / 2, z - d / 2, z + d / 2);
     if (!hit.length) return add(w, h, d, x, y, z);

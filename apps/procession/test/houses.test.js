@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 const { createDecor, STAGE_DECOR_IDS, TILE_LEN, TILES } = await import("../public/js/decor.js");
 const { BEHIND_X } = await import("../public/js/decor-props.js");
+const { EDGE } = await import("../public/js/decor-stages.js");
 const { ROAD_HOUSES, HOUSE_SCALE, ROLE, CHURCHES, CHURCH_SCALE, houseFaces, glassIds, isChurchDoor, churchGlass } = await import("../public/js/town-houses.js");
 const { readVox } = await import("../public/js/vox.js");
 
@@ -52,7 +53,7 @@ test("the houses face the road: their doors are on the side toward it", () => {
   k.group.traverse((o) => {
     if (!o.isMesh || !o.geometry.attributes.normal) return;
     const pos = o.geometry.attributes.position.array, nor = o.geometry.attributes.normal.array;
-    for (let i = 0; i < nor.length; i += 3) if (pos[i] > BEHIND_X && pos[i] < 100 && pos[i + 1] > 0.5 && nor[i] > 0.5) away++; // (not the side streets: their flat lines and their curbs, which end at 112)
+    for (let i = 0; i < nor.length; i += 3) if (pos[i] > BEHIND_X && pos[i] < EDGE.from && pos[i + 1] > 0.5 && nor[i] > 0.5) away++; // (his houses: not the plain back row past them, decor-stages.js townEdge)
   });
   assert.equal(away, 0);
   decor.dispose();
@@ -69,19 +70,23 @@ test("without the houses (offline, not loaded yet), the boxy ones stand there as
   decor.dispose();
 });
 
-test("his churches end the procession: their gold doors come out of the model to swing open, and their windows are glass", () => {
-  assert.deepEqual(Object.keys(CHURCHES), ["church-byzantine", "lesson-latin-parish"], "the Byzantine one and the Roman one");
+test("his churches end the procession, remade big (tools/big-churches.mjs): their gold doors come out to swing open, and their windows are glass", () => {
+  assert.deepEqual(Object.keys(CHURCHES), ["church-byzantine-big", "lesson-latin-parish-big"], "the Byzantine one and the Roman one");
   for (const [n, D] of Object.entries(CHURCHES)) {
-    const b = fs.readFileSync(mine(n)), vox = readVox(b), skip = isChurchDoor(vox.palette, D);
-    const door = vox.frames[0].voxels.filter(([x, y, z, i]) => skip(x, y, z, i)), leaves = door.filter(([, y]) => y === D.y);
-    assert.equal(door.length - leaves.length, D.hx.length, `${n}: its two handles`);
-    assert.ok(leaves.length >= D.w * D.h - 2, `${n}: the whole door (his Byzantine one has a hole behind each handle)`);
-    assert.equal(Math.min(...leaves.map((v) => v[0])), D.x0, `${n}: the door's left edge`); assert.equal(Math.max(...leaves.map((v) => v[0])), D.x0 + D.w - 1, `${n}: its right edge`);
-    assert.equal(Math.max(...leaves.map((v) => v[2])), D.z0 + D.h - 1, `${n}: its top`);
+    const b = fs.readFileSync(mine(n)), vox = readVox(b), skip = isChurchDoor(vox.palette, D), all = vox.frames[0].voxels;
+    const door = all.filter(([x, y, z, i]) => skip(x, y, z, i));
+    assert.ok(door.length > D.w * D.h, `${n}: the doors and handles come out (${door.length})`);
+    const gold = door.filter(([, , , i]) => D.colors.includes(String(vox.palette[i]).toLowerCase()));
+    assert.equal(Math.min(...gold.map((v) => v[0])), D.x0, `${n}: the door's left edge`); assert.equal(Math.max(...gold.map((v) => v[0])), D.x0 + D.w - 1, `${n}: its right edge`);
+    assert.equal(Math.max(...gold.map((v) => v[2])), D.z0 + D.h - 1, `${n}: its top`);
+    // nothing gold is left in the doorway (it would stand in the column's way)
+    assert.ok(!all.some(([x, y, z, i]) => !skip(x, y, z, i) && x >= D.x0 && x < D.x0 + D.w && z >= D.z0 && z < D.z0 + D.h && y <= D.y1), `${n}: the doorway is open`);
     const glass = churchGlass(n, glassIds(b), vox.palette); assert.ok(glass.length, `${n}'s glass`);
     const h = houseFaces(vox, { glass, skip });
     assert.ok(h.panes.length > 0 && h.faces.length > 1000);
-    assert.ok(D.h * CHURCH_SCALE > 2 * 8 * 0.96, `people fit through the ${n} doors, twice over`);
+    assert.ok(D.h * CHURCH_SCALE > 2 * 8 * 0.96 && D.w * CHURCH_SCALE > 2 * (0.5 * 5.5 + 3.5) + 2, `${n}: the column fits through the doors, narrowed (road.js narrowAt) to two by two`);
+    assert.ok(h.w * CHURCH_SCALE > 75 && h.w * CHURCH_SCALE < 90, `${n} is ${(h.w * CHURCH_SCALE).toFixed(0)} across`);
+    assert.ok(b.length < 600_000, `${n} is ${b.length} bytes`);
   }
 });
 

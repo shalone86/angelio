@@ -12,27 +12,37 @@ export const ROLE = { trim: 1, roofA: 2, wallA: 3, ridge: 4, doorA: 8, glass: 9,
 /** One voxel of a house in road units: his people walk the road about 7.7 tall (8 voxels), and his doors are 9 voxels tall,
  * so a door stays taller than a person. */
 export const HOUSE_SCALE = 0.9;
-/** The churches where the procession ends, one or the other each round (his wish, Dec 23: "sometimes the Byzantine church and
- * sometimes the Roman one"): his own Byzantine church, and the Latin parish church the 3D lesson What Is the Church? stands
- * beside it (both in hub/public/studio/lesson3d). Their gold doors come out of the model so the game can swing them open:
- * in the file's own numbers, the door's first column x0, its width w, its layer y (from the front), its bottom z0 and height
- * h, its colors, and the handles before it (layer y - 1, row hz, columns hx). `glass`: its glass color, where the file marks none. */
-export const CHURCHES = {
+/** His two churches as he made them (hub/public/studio/lesson3d), in the file's own numbers: the door's first column x0, its
+ * width w, its layer y (from the front), its bottom z0 and height h, its colors, and the handles before it (layer y - 1, row hz,
+ * columns hx). `glass`: its glass color, where the file marks none. */
+export const SMALL_CHURCHES = {
   "church-byzantine": { x0: 15, w: 8, y: 2, z0: 0, h: 9, colors: ["#f0c85a"], hz: 2, hx: [17, 20] }, // (as Jesus Is Risen! finds them: risen.js)
   "lesson-latin-parish": { x0: 16, w: 9, y: 3, z0: 1, h: 8, colors: ["#f0c85a", "#d2a53c"], hz: 4, hx: [19, 21], glass: "#c7d7ff" }, // (the-church.js parishVox)
 };
-/** How big a church voxel is on the road: 2.5 times a house's (his note, Dec 23: "The church building needs to be about 2 to 3 x
- * bigger"). Both churches are 36 voxels wide, so about 81 across: the road and the houses on both sides. */
-export const CHURCH_SCALE = 2.25;
-export const CHURCH = "church-byzantine";
+/** How many big voxels one of his small ones became (tools/big-churches.mjs). */
+export const BIG = 2.5;
+const span = (a, n = 1) => [Math.ceil(a * BIG), Math.ceil((a + n) * BIG) - 1];
+/** The churches where the procession ends, one or the other each round (his wish, Dec 23: "sometimes the Byzantine church and
+ * sometimes the Roman one"), as he asked for them that day: "redesigned to be bigger. Instead of just using code to increase
+ * the size": tools/big-churches.mjs remakes each at 2.5 times, at the town houses' block size. Their gold doors come out of the
+ * model so the game can swing them open: the door's columns x0..x0+w-1, layers y0..y1 (from the front), rows z0..z0+h-1, and
+ * each handle's columns and rows in front of it. */
+export const CHURCHES = Object.fromEntries(Object.entries(SMALL_CHURCHES).map(([n, D]) => {
+  const [x0, x1] = span(D.x0, D.w), [y0, y1] = span(D.y), [z0, z1] = span(D.z0, D.h);
+  return [`${n}-big`, { small: n, x0, w: x1 - x0 + 1, y0, y1, z0, h: z1 - z0 + 1, colors: D.colors, handles: D.hx.map((x) => ({ x: span(x), y: span(D.y - 1), z: span(D.hz) })), glass: D.glass ?? "#c7d7ff" }];
+}));
+/** A church voxel on the road: the same as a house's, since the big churches are big in voxels. */
+export const CHURCH_SCALE = HOUSE_SCALE;
+export const CHURCH = "church-byzantine-big"; // (the other: "lesson-latin-parish-big")
 export const CHURCH_DOOR = CHURCHES[CHURCH];
+const inSpan = (v, [a, b]) => v >= a && v <= b;
 /** Which of a church's voxels are its doors (and their handles), to leave out of its model. */
 export const isChurchDoor = (palette, D = CHURCH_DOOR) => (x, y, z, i) =>
-  (y === D.y && z >= D.z0 && z < D.z0 + D.h && x >= D.x0 && x < D.x0 + D.w && D.colors.includes(String(palette[i]).toLowerCase()))
-  || (y === D.y - 1 && z === D.hz && D.hx.includes(x));
+  (y >= D.y0 && y <= D.y1 && z >= D.z0 && z < D.z0 + D.h && x >= D.x0 && x < D.x0 + D.w && D.colors.includes(String(palette[i]).toLowerCase()))
+  || D.handles.some((hd) => inSpan(x, hd.x) && inSpan(y, hd.y) && inSpan(z, hd.z));
 /** A church's glass: what its file marks as glass, else the palette numbers of its glass color. */
 export const churchGlass = (name, ids, palette) => (ids.length ? ids : palette.map((c, i) => (String(c).toLowerCase() === CHURCHES[name]?.glass ? i : -1)).filter((i) => i >= 0));
-// the six directions, in decor-kit.js's face order (+x, -x, +y, -y, +z, -z)
+
 export const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 
 /** The palette numbers a MagicaVoxel file marks as glass (its MATL chunks), as the 3D lessons read them

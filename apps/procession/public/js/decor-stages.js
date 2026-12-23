@@ -5,7 +5,7 @@
 // and scrolls them with the road. `T`: { idx (which tile), night }. Rules are in decor-props.js and kept by test/decor.test.js:
 // the tarmac only gets flat patches, the lamps' strip stays empty, overhead things stay 16 or more up.
 import { ROAD_X, VERGE_X, BEHIND_X, OVERHEAD_Y, onlooker, house, houseRow, inStreetZ, tree, bunting, lantern, star, boat, flagPole, flowerBox, pole, CLOTH } from "./decor-props.js";
-import { STREET_HALF } from "./streets.js";
+import { STREET_HALF, streetSides } from "./streets.js";
 import { riverTown } from "./decor-river.js";
 
 export const TILE_LEN = 48;
@@ -149,16 +149,74 @@ const BUILDERS = {
 };
 
 /** Build one tile of a stage's road into the kit. */
-export function buildStageTile(k, stageId, T) {
+export function buildStageTile(k, stageId, T, edge = k) {
   const f = BUILDERS[stageId] ?? BUILDERS.town;
   f(k, T);
-  sideStreets(k, T);
+  sideStreets(edge, T);
+  townEdge(edge, stageId, T);
+}
+
+/** What lies past the houses (his note, Dec 23: "The outer edges of the town just turn into nothing, we should have something
+ * there, since there's side streets now, it can be lower detail"): a back row of plain houses between the side streets, trees,
+ * a back lane the side streets run into, then fields with hedges and hills far off. Few blocks: the haze softens it all. */
+export const EDGE = { from: 66, riverFrom: 78, lane: [112, 122], fields: [124, 176], hills: 182 };
+const EDGE_LOOK = {
+  town: { walls: ["#efe4cf", "#e8d2b8", "#dfe6ea", "#ecdcdf"], roofs: ["#b5433b", "#a0522d", "#6b4a8a", "#3f6f8f"], field: ["#7fb85a", "#8cc265", "#74ad52"], hill: ["#5c9c47", "#4f8f3e", "#69a852"] },
+  market: { walls: ["#f0d9b0", "#e8c8b0", "#f2e2c0"], roofs: ["#a0522d", "#8a4a2a", "#b5433b"], field: ["#d9c26a", "#c9b15a", "#8cc265"], hill: ["#7aa84e", "#6b9a44", "#8ab45a"] },
+  river: { walls: ["#f0e6d2", "#f2d9c0", "#e6eef4", "#e8d4b8"], roofs: ["#b5433b", "#3f6f8f", "#8a5a3a"], field: ["#7fb85a", "#74ad52"], hill: ["#5c9c47", "#69a852"] },
+  night: { walls: ["#2e3752", "#2a3249", "#333c58"], roofs: ["#1b2240", "#20284a"], field: ["#2d4a3a", "#30503e"], hill: ["#22382c", "#263f31"] },
+  endless: { walls: ["#f0e6d2", "#f2d9c0", "#f0e0e6"], roofs: ["#b5433b", "#a0522d", "#6b4a8a"], field: ["#7fb85a", "#8cc265"], hill: ["#5c9c47", "#4f8f3e"] },
+};
+function townEdge(k, stageId, T) {
+  for (const s of streetSides(stageId)) {
+    const st = (k.streets ?? []).filter((t) => t.side === s);
+    const lo = st.some((t) => t.z0 < 1) ? STREET_HALF + 0.6 : 0.6, hi = st.some((t) => t.z1 > TILE_LEN - 1) ? TILE_LEN - STREET_HALF - 0.6 : TILE_LEN - 0.6;
+    const taken = stageId === "river" && T.idx % 5 === 0 ? [[19.4, 30.6]] : []; // (River Crossing's canal runs out under the town there)
+    edgeStrip(k, stageId, s, 0, TILE_LEN, { lo, hi, taken, lit: !!T.night, x0: stageId === "river" ? EDGE.riverFrom : EDGE.from });
+  }
+}
+/** One side's edge of town (townEdge), along z from z0 to z1: houses and trees between lo and hi (and out of `taken`), the back
+ * lane, the fields and the hills along all of it. Also used round his church at the end (road.js). */
+export function edgeStrip(k, stageId, s, z0, z1, { lo = z0 + 0.6, hi = z1 - 0.6, taken = [], lit = false, x0 = EDGE.from } = {}) {
+  const L = EDGE_LOOK[stageId] ?? EDGE_LOOK.town; lit = lit || stageId === "night";
+  const tar = lit ? "#3b4559" : "#4e5766", len = z1 - z0, mid = (z0 + z1) / 2;
+  const free = (a, b) => a >= lo && b <= hi && !taken.some(([p, q]) => b > p && a < q);
+  // the back row: plain houses, their fronts to the road, a door and two windows (lit at night)
+  for (let z = lo + 0.4; z < hi - 9; ) {
+    const d = k.R(9, 14), w = k.R(9, 12), h = k.R(8, 12), zc = z + d / 2, x = s * (x0 + w / 2 + k.R(0, 3));
+    if (free(z, z + d)) {
+      const face = -s, fx = x + face * w / 2;
+      k.S(w, h, d, x, 0, zc, k.pick(L.walls));
+      const roof = k.pick(L.roofs);
+      k.S(w + 1.0, 1.2, d + 1.0, x, h, zc, roof); k.S(w * 0.6, 1.2, d + 1.0, x, h + 1.2, zc, roof);
+      k.S(0.4, 3.6, 2.2, fx + face * 0.15, 0, zc, "#6b3f24");
+      for (const wz of [-d * 0.3, d * 0.3]) (lit ? k.L : k.S)(0.4, 2.0, 2.0, fx + face * 0.15, h * 0.55, zc + wz, lit ? "#ffd070" : "#bfe3ff");
+    }
+    z += d + k.R(2.5, 6);
+  }
+  // trees behind them
+  for (let z = lo + 2; z < hi - 2; z += k.R(7, 11)) if (free(z - 2, z + 2)) {
+    const x = s * k.R(x0 + 18, x0 + 30), h = k.R(8, 12);
+    k.S(1.4, h * 0.45, 1.4, x, 0, z, lit ? "#3a2a1c" : "#6b4426"); k.S(h * 0.6, h * 0.45, h * 0.6, x, h * 0.4, z, lit ? "#1f3a2a" : k.pick(["#3d8742", "#4c9c50", "#3a7a3e"]));
+  }
+  // the back lane the side streets run into, then fields with a hedge between, then hills
+  const [l0, l1] = EDGE.lane, [f0, f1] = EDGE.fields;
+  let from = z0; for (const [a, b] of [...taken, [z1, z1]]) { if (a - from > 0.2) k.street(l1 - l0, a - from, s * (l0 + l1) / 2, (a + from) / 2, tar); from = b; }
+  k.S(f1 - f0, 0.05, len, s * (f0 + f1) / 2, 0.02, mid, k.pick(L.field));
+  for (let z = z0 + 4; z < z1; z += 8) k.S(f1 - f0 - 2, 0.06, 3.6, s * (f0 + f1) / 2, 0.06, z, k.pick(L.field)); // furrows
+  k.S(1.6, 1.8, len, s * (f0 + 0.8), 0, mid, lit ? "#1f3a2a" : "#3d7a3e"); // the hedge along the lane
+  k.S(1.4, 1.6, len, s * ((f0 + f1) / 2), 0, mid, lit ? "#1f3a2a" : "#4c8a44"); // and between two fields
+  for (let z = z0; z < z1 - 1; z += 48) {
+    const n = Math.min(48, z1 - z), hh = k.R(10, 18);
+    k.S(60, hh, n, s * (EDGE.hills + 30), 0, z + n / 2, k.pick(L.hill));
+    k.S(40, hh * 0.6, n * 0.8, s * (EDGE.hills + 30 + k.R(-6, 6)), hh, z + n / 2 + k.R(-n * 0.08, n * 0.08), k.pick(L.hill));
+  }
 }
 
 /** The side streets (streets.js) off the road at this tile's ends: tarmac out past the houses, a white line down each edge, a
  * dashed line down the middle, and a curb along each side once it is past the lamps. */
 function sideStreets(k, T) {
-  const tar = T.night ? "#3b4559" : "#4e5766", line = T.night ? "#9aa6c8" : "#f4efe2", far = 112;
+  const tar = T.night ? "#3b4559" : "#4e5766", line = T.night ? "#9aa6c8" : "#f4efe2", far = 113; // (into the back lane: townEdge)
   for (const st of k.streets ?? []) {
     const start = st.z0 < 1, inner = start ? STREET_HALF : TILE_LEN - STREET_HALF, mid = start ? STREET_HALF / 2 : TILE_LEN - STREET_HALF / 2;
     const x0 = ROAD_X; // (from the tarmac's edge out)
