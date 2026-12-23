@@ -1,5 +1,9 @@
 # The grown-up look for the Catechism series (try-out)
 
+**Status (Dec 23, 2026, later):** **Confirmation** is staged and waits for his approval (section 18): his answer
+decides `status: reviewed`. **Next step:** his notes or his yes; after a yes its thumbnail, its page on the test
+address, then the Eucharist.
+
 **Status (Dec 23, 2026):** three lessons approved by him: Confession, Marriage and **Baptism** (Dec 23: his four
 notes done, then "Approved, go on"; section 17). Each has its thumbnail and its page on the courses site's test
 address. **Next step:** stage Confirmation (voice made, script passed), show him, then the Eucharist, Anointing of
@@ -309,7 +313,7 @@ offering is different…"; Anointing: "And when death truly is near?"). Whisper 
 | `tall-deacon` | dalmatic | `size: 0.9302` |
 | `tall-mother` | a baby in a christening gown and bonnet in her arms | poses stand, walk, kneel, sit, `offer` (holds him out over the font) |
 | `tall-sick` | nightshirt, bare feet | `lie: true` on the bed's mark |
-| poses for everyone | `lay` (both hands on a head), `anoint`, `anoint-low` (bent over a bed), `pour` (a shell of water, held up and out), `bow` (deep, over the font), `elevate` (the Host), `hold`, `hold-one` | `holds: { candle: deacon }` puts a prop in the hand |
+| poses for everyone | `lay` (both hands on a head), `anoint`, `anoint-low` (bent over a bed), `anoint-child` (the hand on the head of a child in arms), `pour` (a shell of water, held up and out), `bow` (deep, over the font), `elevate` (the Host), `hold`, `hold-one` | `holds: { candle: deacon }` puts a prop in the hand |
 | `sick-blanket` | the covers of the sick-bed (kit `places`), a .vox on his checklist | at the bed's mark, with the sleeper |
 | chrism, baptism candle | **not made again**: main's kids lessons brought them the same day (`chrism-jar`, and `held: candle` in `baptism-west`, kit `sacraments`) | `holds: { candle: godfather }` |
 | `bed: single` | option of `family-bedroom`: a narrow bed to stand right beside; marks `anoint`, `bedside-3` | with `sick: true` |
@@ -343,6 +347,24 @@ Checked: every scene at video size and on an upright phone; every walk looked at
 does not see a walk through a thing its walker may touch).
 Doesn't: the child's face barely shows at this size (a white bundle with a bonnet); the anointing is drawn on the
 forehead from the side (a hand from the front hides a voxel face).
+
+## 18. Confirmation (Dec 23): staged, waiting for his approval
+
+![Confirmation: the painting, the chrism, the seal, the East, the Easter Vigil, an adult confirmed](confirmation.jpg)
+
+7:07, 35 sections, five questions. `workshop/courses/grown-ups-3d/04-confirmation/lesson.yml`.
+
+| It shows | With |
+|---|---|
+| a girl of fifteen and her godmother; the bishop in red | `confirmation-church` (kit `pentecost`), `tall-bishop` with the chasuble recolored |
+| Pentecost | the van Orley workshop's painting from his gallery, on the gallery wall |
+| the East: a baby chrismated at once | `chrismation-church`, `water: real`, `baby: { size: 0.42 }` (the kids' child, smaller in tall arms), pose `anoint-child` |
+| a priest confirms an adult at the Easter Vigil | the Baptism lesson's `baptism-light` room and its newly baptized woman |
+| an adult who was never confirmed | the host, with an older sponsor, who walk up at "Every baptized person" |
+
+**Doesn't yet:** "in danger of death, any priest should confirm him" plays over the Easter Vigil picture, not a
+sick-room (the sick-room is kid-size; it gets fitted for the Anointing lesson). I can't hear the voice: the words to
+listen for are in section 15.
 
 ## Earlier: the gallery with a real painting
 

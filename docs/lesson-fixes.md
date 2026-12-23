@@ -76,6 +76,13 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   - The kids lessons' sets are made for his 8-high people: tell them the tall size (`pour:`, `baby:`, `candle:` in kit `sacraments`).
   - A held thing follows its holder into the next scene: `holds: { candle: none }` on the cue that leaves.
   - Nobody at the edge of a shot cut in half: in or out (the lens is about 60° wide).
+- Caught while staging Confirmation (Dec 23, 2026; mine, before he saw it):
+  - A kids-lesson prop beside tall people: look at its size first (the held baby was as big as the godmother's
+    body: `baby: { size }`).
+  - A camera that people walk toward: put it beside their way and cut before they reach it, or a head fills the picture.
+  - An anointing must be seen to touch: the minister square to the person, his right hand on the camera's side
+    (`anoint-child` for a baby in arms). A raised hand a head away reads as a wave.
+  - A true-or-false covered every face on a phone: check each question shot in both sizes (docs/3d-tricks.md).
 - His notes on the Baptism lesson (Dec 23, 2026):
   - "The baby animation switches sides as the mother walks": two of the four walk frames are mirror images, child and
     all. Someone carrying a child now changes only the legs (`tall-styles.js`). Look at a walk frame by frame whenever
