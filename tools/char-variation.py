@@ -87,10 +87,10 @@ def old_man_idle(pose="idle"):
 HAIR, DRESS, BELT, SHOES = "#255359", "#ff9966", "#ff9999", "#ffcccc"
 
 
-def old_woman_idle():
+def old_woman_idle(body="woman-idle"):
     """His woman standing idle (plain hands), with his grandmother's gray head and hair (her file is her praying: its
     hands are in front, so only her head and hair are taken). Each frame's head drops the way the woman's does."""
-    head_b, kids, pal, woman = read("woman-idle")
+    head_b, kids, pal, woman = read(body)
     _, _, _, gm = read("grandmother-idle")
     g1 = max(gm, key=lambda f: max(z for _, _, z, _ in f))
     head = [(x, y, z, c) for x, y, z, c in g1 if y >= 2 and (z >= 4 or c in ("#aaaaaa", "#777777")) and c != INSIDE]
@@ -443,6 +443,12 @@ def jesus_idle():
     """Jesus as the icons show him: his bearded man in a long robe, a red tunic under a blue mantle, a gold belt, and the
     halo behind his head. Skin and hair stay his markers (each lesson picks them)."""
     h, k, p, f = clergy(["#9a2a2a", "#9a2a2a", "#2f5fae", "#2f5fae"], "#c9a640", beard=True)
+    return h, k, p, put_hat(f, "halo")
+
+
+def jesus_walk():
+    """Jesus walking: the same robe, mantle and halo on his walking bearded man."""
+    h, k, p, f = clergy(["#9a2a2a", "#9a2a2a", "#2f5fae", "#2f5fae"], "#c9a640", beard=True, pose="walk")
     return h, k, p, put_hat(f, "halo")
 
 
@@ -2382,7 +2388,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "nun-marker-walk": lambda: nun("#eeeeee", HAIR, DRESS, BELT, pose="walk"),
           "monk-marker-walk": lambda: monk(DRESS, DRESS, BELT, pose="walk"),
           # the mayor visiting Monastery Porter: his man (markers kept, the game dresses him) in a top hat
-          "jesus-idle": jesus_idle, "jesus-bless": lambda: jesus_posed("bless"), "jesus-teach": lambda: jesus_posed("teach", "offer"),
+          "jesus-idle": jesus_idle, "jesus-walk": jesus_walk, "jesus-bless": lambda: jesus_posed("bless"), "jesus-teach": lambda: jesus_posed("teach", "offer"),
           "mayor-idle": lambda: with_hat(lambda: read("man-idle"), "top-hat"),
           "mayor-walk": lambda: with_hat(lambda: read("man-walk"), "top-hat"),
           "joseph-idle": joseph_idle,
@@ -2410,7 +2416,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "child-girl-kneel-forward": lambda: kneel_pray("child-girl", "forward"), "child-girl-kneel-up-front": lambda: kneel_pray("child-girl", "up-front"), "child-girl-kneel-out": lambda: kneel_pray("child-girl", "out"),
           "thief-crucified": lambda: crucified("man-idle"), "thief-beard-crucified": lambda: crucified("man-beard-idle"),
           **{k.replace("-idle", "-writing"): (lambda v=v: monk_writing(*v)) for k, v in MONKS.items()},
-          "old-woman-idle": old_woman_idle,
+          "old-woman-idle": old_woman_idle, "old-woman-walk": lambda: old_woman_idle("woman-walk"),
           "joseph-holding-baby-idle": lambda: holding_baby(joseph_idle, "#3f6b4a"),
           "priest-cassock-idle": lambda: with_hat(lambda: clergy([CASSOCK] * 4, CASSOCK, chest=COLLAR), "biretta-black"),
           "priest-choir-idle": lambda: with_hat(lambda: clergy([CASSOCK, SURPLICE, SURPLICE, SURPLICE], SURPLICE), "biretta-black"),

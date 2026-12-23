@@ -116,6 +116,20 @@ export const LESSON3D_PROPS = {
   "three-candles": { slug: "lesson-three-candles", file: "glory-be.js", needs: ["how-we-live.js"] },
   "three-rings-window": { slug: "lesson-three-rings-window", file: "glory-be.js", needs: ["how-we-live.js"] },
   "glory-bethlehem": { slug: "lesson-glory-bethlehem", file: "glory-be.js", needs: ["how-we-live.js"] },
+  "prayer-rope": { slug: "lesson-prayer-rope", file: "jesus-prayer.js", needs: ["how-we-live.js"] },
+  "date-palm": { slug: "lesson-date-palm", file: "jesus-prayer.js", needs: ["how-we-live.js"] },
+  "wayside-shrine": { slug: "lesson-wayside-shrine", file: "jesus-prayer.js", needs: ["how-we-live.js"] },
+  "bus-shelter": { slug: "lesson-bus-shelter", file: "jesus-prayer.js", needs: ["how-we-live.js"] },
+  "big-rosary": { slug: "lesson-big-rosary", file: "the-rosary.js", needs: ["how-we-live.js"] },
+  "rosary-crucifix": { slug: "lesson-rosary-crucifix", file: "the-rosary.js", needs: ["how-we-live.js"] },
+  "red-roses": { slug: "lesson-red-roses", file: "the-rosary.js", needs: ["how-we-live.js"] },
+  "pancake-stack": { slug: "lesson-pancake-stack", file: "morning-and-night.js", needs: ["how-we-live.js"] },
+  "milk-jug": { slug: "lesson-milk-jug", file: "morning-and-night.js", needs: ["how-we-live.js"] },
+  "song-stand": { slug: "lesson-song-stand", file: "morning-and-night.js", needs: ["how-we-live.js"] },
+  "harbor-lighthouse": { slug: "lesson-harbor-lighthouse", file: "morning-and-night.js", needs: ["how-we-live.js"] },
+  "cozy-bed": { slug: "lesson-cozy-bed", file: "morning-and-night.js", needs: ["how-we-live.js"] },
+  "cozy-bed-tucked": { slug: "lesson-cozy-bed-tucked", file: "morning-and-night.js", needs: ["how-we-live.js"] },
+  "day-night-window": { slug: "lesson-day-night-window", file: "morning-and-night.js", needs: ["how-we-live.js"] },
 };
 
 const ctx = { console };
