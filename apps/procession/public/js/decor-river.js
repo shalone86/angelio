@@ -15,11 +15,14 @@ import { VERGE_X, onlooker, bunting, lantern, streetFree, inStreetZ } from "./de
 import { ROAD_HOUSES, HOUSE_SCALE, housePalette } from "./town-houses.js";
 
 const TL = 48;                 // the tile's length (decor-stages.js TILE_LEN)
-const WY = 0.1;                // the water's patches (0.04 thick, so the surface is at 0.14)
+const SURF = 0.42;             // the water's see-through surface (kit.W); the bed lies under it at BED (kit.Q)
+const BED = 0.1;
+const WY = SURF - 0.04;        // things that float lie just on the surface (WY + 0.06 and up)
 const QX = 38.4;               // the river's near edge (left side, distance from the road's middle)
 const FX = 70;                 // the far embankment's face
 const FB_Y = 3.2;              // the far bank's height
-const WATER = { mid: ["#2475a8", "#2a7db0", "#2170a2"], body: ["#2f8cc2", "#3393c8", "#2b86bb", "#3a9acd"], edge: ["#4aa8d4", "#52aed8", "#44a2cf"], shade: ["#1d628f", "#1f6895"] };
+const BED_C = { sand: ["#c9b07a", "#b89c68", "#d4bc88", "#bea672"], weed: ["#7d8a5c", "#6f7d52", "#86906a"], deep: ["#3e5c5e", "#365258", "#44625f"] };
+const WATER = { mid: ["#1e6299", "#215f96", "#1b5a90"], body: ["#2f86bf", "#2b80b9", "#3389c2", "#2a7fb6"], edge: ["#6bbfe0", "#76c4e2", "#62b6da"], shade: ["#174f7c", "#1a557f"] };
 const STONE = ["#bdb5a4", "#b0a897", "#c7c0af", "#a8a08e", "#b8b09e"];
 const COPE = ["#ddd6c4", "#d4ccb9", "#e4ddcc"];
 const GRASS = ["#5fa14a", "#68ac52", "#579a44", "#6fb257", "#5c9c47"];
@@ -27,20 +30,55 @@ const IRON = "#2f3b4a";
 const ROOFS = [["#b5433b", "#9c3a33"], ["#a0522d", "#8c4626"], ["#3f6f8f", "#365f7a"], ["#6b4a8a", "#5c3f78"], ["#8a5a3a", "#784d31"]];
 const WALLS = ["#f0e6d2", "#f2d9c0", "#e6eef4", "#f0e0e6", "#ece4c4", "#e8d4b8"];
 
-/** Speckled water over a rectangle (x0 < x1, z0 < z1). `deep(x, z)` gives 0 at the banks to 1 in the middle. */
-function water(k, x0, x1, z0, z1, { cw = 2, cd = 2.4, deep = () => 0.5, shadeAt = () => false } = {}) {
-  const nx = Math.max(1, Math.round((x1 - x0) / cw)), nz = Math.max(1, Math.round((z1 - z0) / cd)), w = (x1 - x0) / nx, d = (z1 - z0) / nz;
-  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
-    const x = x0 + (i + 0.5) * w, z = z0 + (j + 0.5) * d, q = deep(x, z) + (k.rnd() - 0.5) * 0.18;
-    const set = shadeAt(x, z) ? WATER.shade : q > 0.72 ? WATER.mid : q < 0.2 ? WATER.edge : WATER.body;
-    k.F(w + 0.02, d + 0.02, x, z, k.pick(set), WY);
+/** Water over a rectangle (x0 < x1, z0 < z1), as the 3D lessons draw it (believe.js, the Jordan): a bed of sand and pebbles at
+ *  the edges and weed and mud further out, seen through a see-through surface that goes from pale at the banks to deep blue in
+ *  the middle, with flecks of light on it. `deep(x, z)`: 0 at the banks to 1 in the middle. `shadeAt`: under a wall, darker. */
+function water(k, x0, x1, z0, z1, { cw = 2, cd = 2.4, deep = () => 0.5, shadeAt = () => false, flecks = true } = {}) {
+  const grid = (cw, cd, f) => { const nx = Math.max(1, Math.round((x1 - x0) / cw)), nz = Math.max(1, Math.round((z1 - z0) / cd)), w = (x1 - x0) / nx, d = (z1 - z0) / nz;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) f(x0 + (i + 0.5) * w, z0 + (j + 0.5) * d, w, d); };
+  grid(cw * 1.5, cd * 1.33, (x, z, w, d) => { // the bed
+    const q = deep(x, z) + (k.rnd() - 0.5) * 0.22;
+    k.Q(w + 0.02, d + 0.02, x, BED, z, k.pick(q < 0.22 ? BED_C.sand : q < 0.5 ? BED_C.weed : BED_C.deep));
+  });
+  for (let i = 0, n = Math.round((x1 - x0) * (z1 - z0) / 60); i < n; i++) { // pebbles and weed on the bed
+    const x = k.R(x0 + 0.5, x1 - 0.5), z = k.R(z0 + 0.5, z1 - 0.5), q = deep(x, z), r = k.R(0.4, 1.1);
+    if (q < 0.35) k.S(r, r * 0.4, r * 0.8, x, BED, z, k.pick(["#9a9488", "#8a8478", "#a8a294", "#7f796d"]));
+    else if (k.rnd() < 0.5) k.S(0.3, k.R(0.15, 0.28) * 1.2, 0.3, x, BED, z, k.pick(["#4f7a3e", "#5c8a44"]));
   }
+  grid(cw, cd, (x, z, w, d) => { // the surface
+    const q = deep(x, z) + (k.rnd() - 0.5) * 0.16;
+    k.W(w + 0.01, d + 0.01, x, SURF, z, k.pick(shadeAt(x, z) ? WATER.shade : q > 0.72 ? WATER.mid : q < 0.2 ? WATER.edge : WATER.body));
+  });
+  if (flecks) for (let i = 0, n = Math.round((x1 - x0) * (z1 - z0) / 80); i < n; i++) { // flecks of sky on it, long along the current
+    const x = k.R(x0 + 1, x1 - 1), z = k.R(z0 + 1, z1 - 1); if (shadeAt(x, z)) continue;
+    k.Q(k.R(0.15, 0.3), k.R(0.8, 2.6), x, SURF + 0.01, z, k.pick(["#bfe6f6", "#a8dcf0", "#d8f2fb"]));
+  }
+}
+
+/** Foam where the water meets a wall along z (at x, the water on the `side` toward +x if 1): broken white edging, some of it moving. */
+function foamEdge(k, x, side, z0, z1, { moving = 2 } = {}) {
+  for (let z = z0 + 0.3; z < z1 - 0.3;) { const L = k.R(0.6, 2.2); if (k.rnd() < 0.75) k.Q(k.R(0.3, 0.7), L, x + side * k.R(0.2, 0.6), SURF + 0.012, z + L / 2, k.pick(["#eaf7fd", "#d6effa", "#f6fcff"])); z += L + k.R(0.2, 1.4); }
+  for (let i = 0; i < moving; i++) { // a fleck of foam that slides along the wall and fades in and out
+    const o = k.BF(0.5, 0.03, 1.2, x + side * 0.9, SURF + 0.02, k.R(z0 + 3, z1 - 3)), ph = k.rnd() * 6, lo = z0 + 1.5, hi = z1 - 1.5;
+    k.anim((t, dt) => { let p = o.position.z + dt * 1.6; if (p > hi) p = lo; o.position.z = p; const s = 0.25 + 0.75 * Math.abs(Math.sin(t * 0.9 + ph)); o.scale.x = 0.5 * s; o.scale.z = 1.2 * s; });
+  }
+}
+
+/** A ripple: a ring of foam that grows from (x, z) and thins out, again and again (four real strips; `r` its widest). */
+function ripple(k, x, z, r = 2.6, { period = 2.6 } = {}) {
+  const g = k.G(x, SURF + 0.02, z), ph = k.rnd() * period, bars = [0, 1, 2, 3].map(() => k.BF(1, 0.03, 0.2, 0, 0, 0, g));
+  const set = (u) => {
+    const R0 = 0.3 + u * r, th = 0.32 * (1 - u) + 0.04;
+    bars.forEach((b, i) => { const along = i < 2, s = i % 2 ? 1 : -1; b.scale.set(along ? th : 2 * R0, 0.03, along ? 2 * R0 : th); b.position.set(along ? s * R0 : 0, 0.015, along ? 0 : s * R0); });
+  };
+  set(0.5);
+  k.anim((t) => set(((t + ph) % period) / period));
 }
 
 /** Glints that drift with the current (real, moving meshes; the tile's ends stay put). `along`: "z" (the river) or "x" (the canal). */
 function glints(k, n, x0, x1, z0, z1, { along = "z", speed = 3, dir = 1 } = {}) {
   for (let i = 0; i < n; i++) {
-    const len = k.R(1.6, 3.4), o = along === "z" ? k.B(0.35, 0.04, len, k.R(x0, x1), WY + 0.06, k.R(z0 + 2, z1 - 2), "#d6f1ff") : k.B(len, 0.04, 0.35, k.R(x0 + 2, x1 - 2), WY + 0.06, k.R(z0, z1), "#d6f1ff");
+    const len = k.R(1.6, 3.4), o = along === "z" ? k.BF(0.35, 0.03, len, k.R(x0, x1), SURF + 0.03, k.R(z0 + 2, z1 - 2)) : k.BF(len, 0.03, 0.35, k.R(x0 + 2, x1 - 2), SURF + 0.03, k.R(z0, z1));
     const lo = (along === "z" ? z0 : x0) + len / 2 + 0.3, hi = (along === "z" ? z1 : x1) - len / 2 - 0.3, ph = k.rnd() * 6, v = speed * k.R(0.7, 1.3);
     k.anim((t, dt) => {
       const key = along === "z" ? "z" : "x";
@@ -158,28 +196,28 @@ function reeds(k, x, y, z, n = 7) {
 
 /** A lily pad (flat) on the water, sometimes with a flower. */
 function lily(k, x, z) {
-  k.F(1.8, 1.8, x, z, k.pick(["#3d8742", "#4a9448"]), WY + 0.06); k.F(0.5, 0.9, x + 0.5, z, "#2f8cc2", WY + 0.07);
+  k.Q(1.8, 1.8, x, SURF + 0.02, z, k.pick(["#3d8742", "#4a9448"])); k.Q(0.5, 0.9, x + 0.5, SURF + 0.03, z, "#2f86bf"); k.Q(0.3, 1.6, x - 0.75, SURF + 0.03, z, "#5aa64e");
   if (k.rnd() < 0.5) { k.S(0.5, 0.35, 0.5, x - 0.2, WY + 0.1, z - 0.2, "#ffd5e8"); k.S(0.25, 0.2, 0.25, x - 0.2, WY + 0.45, z - 0.2, "#ffe27a"); }
 }
 
 /** A rowboat on the water, its length along z: a hull with planks, seats, oars, a darker ring of water round it. */
 function rowboat(k, x, z, { hull = "#a0522d", len = 7 } = {}) {
-  k.F(3.6, len + 1.0, x, z, WATER.shade[0], WY + 0.05);
-  k.S(2.6, 0.9, len, x, WY + 0.08, z, hull); k.S(2.8, 0.3, len - 0.2, x, WY + 0.98, z, "#e3d3a8");
+  for (const s of [-1, 1]) k.Q(0.3, len + 0.6, x + s * 1.55, SURF + 0.012, z, "#e2f4fb"); // the water lapping its sides
+  k.S(2.6, 0.9 + 0.3, len, x, WY - 0.22, z, hull); k.S(2.8, 0.3, len - 0.2, x, WY + 0.98, z, "#e3d3a8");
   k.S(1.8, 0.6, 1.1, x, WY + 0.6, z - len / 2 - 0.5, hull); k.S(1.2, 0.5, 0.8, x, WY + 0.9, z - len / 2 - 1.1, hull); k.S(1.8, 0.6, 0.8, x, WY + 0.6, z + len / 2 + 0.3, hull);
   k.S(2.0, 0.2, len - 1, x, WY + 0.7, z, "#6b3f24"); for (const zz of [-1.4, 1.4]) k.S(2.4, 0.25, 0.8, x, WY + 0.95, z + zz, "#c9a05a");
   for (const s of [-1, 1]) k.S(0.2, 0.2, 4.4, x + s * 1.6, WY + 1.1, z + 0.6, "#c9a05a");
-  for (let i = 0; i < 4; i++) k.S(k.R(0.5, 1.2), 0.04, 0.3, x + k.R(-1.8, 1.8), WY + 0.09, z + len / 2 + 1 + i * 0.5, "#e8f6ff"); // its wake
+  for (let i = 0; i < 4; i++) k.Q(k.R(0.5, 1.2), 0.3, x + k.R(-1.8, 1.8), SURF + 0.012, z + len / 2 + 1 + i * 0.5, "#e8f6ff"); // its wake
 }
 
 /** A sailing barge moored on the river, bobbing a little (a few real meshes in a group). */
 function barge(k, x, z, { hull = "#3f6f8f", sail = "#f4efe2" } = {}) {
-  k.F(4.4, 13, x, z, WATER.shade[1], WY + 0.05);
-  const g = k.G(x, WY + 0.08, z), ph = k.rnd() * 6;
+  for (const s of [-1, 1]) k.Q(0.35, 12.4, x + s * 1.9, SURF + 0.012, z - 0.4, "#e2f4fb");
+  const g = k.G(x, SURF - 0.5, z), ph = k.rnd() * 6;
   k.B(3.4, 1.3, 9, 0, 0, 0, hull, g); k.B(2.4, 1.3, 1.4, 0, 0.2, -5.1, hull, g); k.B(1.2, 1.2, 1.0, 0, 0.5, -6.2, hull, g); k.B(3.0, 1.3, 1.2, 0, 0.1, 5.0, hull, g); // the hull, narrowing to the bow
   k.B(3.6, 0.35, 9.2, 0, 1.3, 0, "#e3d3a8", g); k.B(2.6, 1.6, 2.6, 0, 1.6, 2.8, "#7a4a2a", g); k.B(2.8, 0.3, 2.9, 0, 3.2, 2.8, "#5a3a22", g); // the deck rail and the little cabin
   k.B(0.35, 9, 0.35, 0, 1.6, -1.4, "#5a3a22", g); k.B(0.25, 6.4, 4.4, 0.3, 3.2, -1.4 + 2.4, sail, g);
-  k.anim((t) => { g.position.y = WY + 0.08 + 0.12 * Math.sin(t * 1.4 + ph); g.rotation.z = 0.03 * Math.sin(t * 1.1 + ph); });
+  k.anim((t) => { g.position.y = SURF - 0.5 + 0.12 * Math.sin(t * 1.4 + ph); g.rotation.z = 0.03 * Math.sin(t * 1.1 + ph); });
 }
 
 /** The iron rail along the quay's edge (left side), from z0 to z1, on a low kerb. */
@@ -203,7 +241,24 @@ function farBank(k, z0, z1, { wall = true } = {}) {
 /** The river (left side) from z0 to z1: water from the quay out to the far wall, deeper in the middle, shaded under the far wall. */
 function river(k, z0, z1, { wild = false } = {}) {
   const x0 = -(wild ? FX - 1 : FX), x1 = -QX;
-  water(k, x0, x1, z0, z1, { deep: (x) => 1 - Math.abs((-x - (QX + FX) / 2) / ((FX - QX) / 2)) ** 2, shadeAt: (x) => !wild && -x > FX - 2.2 });
+  water(k, x0, x1, z0, z1, { deep: (x) => 1 - Math.abs((-x - (QX + FX) / 2) / ((FX - QX) / 2)) ** (wild ? 2 : 3.2), shadeAt: (x) => !wild && -x > FX - 2.2 }); // (stone walls drop steeply: the shallows are narrow there)
+  foamEdge(k, -QX, -1, z0, z1, { moving: 1 });   // against the quay
+  if (!wild) {
+    foamEdge(k, -FX, 1, z0, z1, { moving: 1 }); // against the far wall
+    for (let z = z0 + 0.4; z < z1 - 0.4;) { // the far wall's reflection: broken bands of stone and coping color on the water
+      const L = k.R(1.2, 3.2);
+      k.Q(k.R(0.5, 1.1), L, -(FX - 2.4) - k.R(0, 0.6), SURF + 0.011, z + L / 2, k.pick(["#6f8694", "#7d93a0", "#8aa0ab"]));
+      if (k.rnd() < 0.5) k.Q(0.35, L * 0.7, -(FX - 3.4) - k.R(0, 0.5), SURF + 0.011, z + L / 2, "#b8cad2");
+      z += L + k.R(0.4, 1.6);
+    }
+  }
+}
+
+/** Reflections on the water near the far wall, under a house or tree standing over it (z0..z1): soft broken bands of its color. */
+function reflect(k, z0, z1, colors) {
+  for (let x = FX - 4; x > FX - 9; x -= k.R(0.7, 1.2)) for (let z = z0 + k.R(0, 1); z < z1 - 0.5;) {
+    const L = k.R(0.8, 2.6); if (k.rnd() < 0.7) k.Q(k.R(0.25, 0.5), Math.min(L, z1 - z), -x, SURF + 0.011, z + L / 2, k.pick(colors)); z += L + k.R(0.3, 1.5);
+  }
 }
 
 /** The town on the right: two rows of houses (the front row facing the road), with trees. `skip`: [z0, z1] spans kept free. */
@@ -284,6 +339,8 @@ export function riverTown(k, T, { pavers, edgeLines }) {
     river(k, 0, TL); farBank(k, 0, TL);
     farHouses(k, T, [[9, 11], [25, 13], [41, 11]]);
     barge(k, -55, 30);
+    ripple(k, -(QX + 5), CZ, 3.4, { period: 3.2 }); // where the canal's water meets the river's
+    for (const [a, b] of [[1, 23], [25, 47]]) reflect(k, a, b, ["#7d8a92", "#8c8680", "#6e7f88", "#94857c"]);
     // the iron arch over the road, at the canal
     for (const s of [-1, 1]) { k.S(1.3, 17, 1.3, s * VERGE_X, 0, CZ, IRON); k.S(2.0, 1.0, 2.0, s * VERGE_X, 0, CZ, IRON); }
     for (let x = -29; x <= 29; x += 3.6) { const y = 16.2 + 6 * Math.sqrt(Math.max(0, 1 - (x / 31) ** 2)); k.S(3.8, 1.0, 1.0, x, y, CZ, IRON); k.S(0.35, 1.2, 0.35, x, y - 1.2, CZ, "#f0c954"); }
@@ -310,6 +367,12 @@ k.S(7.4, 0.6, 1.8, -69.2, 8.6, 24, "#7a5030"); for (const s of [-1, 1]) k.S(7.4,
       const b = a + Math.PI / 8, r = k.B(0.5, 0.5, 3.6, 0, 0, 0, "#6b4426", wheel); r.position.set(0, Math.sin(b) * 4.25, Math.cos(b) * 4.25); r.rotation.x = -b;
     }
     k.anim((t, dt) => { wheel.rotation.x -= dt * 0.9; });
+    ripple(k, -65.4, 24, 3.6, { period: 1.7 });
+    for (let i = 0; i < 4; i++) { // spray thrown up by the paddles
+      const o = k.BF(0.4, 0.4, 0.4, -65.4 + k.R(-0.8, 0.8), SURF, 24 + k.R(-2, 2)), ph = k.rnd() * 2, z0 = o.position.z;
+      k.anim((t) => { const u = ((t * 0.9 + ph) % 1); o.position.y = SURF + 0.2 + 2.2 * u * (1 - u) * 4 * 0.5; o.position.z = z0 + u * 1.6; o.scale.setScalar(0.5 * (1 - u) + 0.05); });
+    }
+    reflect(k, 13, 35, ["#9a9384", "#8f887a", "#7d6a58"]); for (const [a, b] of [[1, 10], [38, 47]]) reflect(k, a, b, ["#4f7a62", "#5b8466", "#4a725c"]);
     k.S(1.0, 4.4, 1.0, -67.4, 0, 24, "#6b4426"); k.S(1.6, 0.6, 1.0, -66.5, 4.1, 24, "#6b4426"); // the axle's post from the wall
     for (let i = 0; i < 12; i++) k.F(k.R(0.6, 1.6), 0.3, -k.R(62, 68), k.R(19, 30), "#e8f6ff", WY + 0.07); // churned water
     leafy(k, -(FX + 28), FB_Y, 14, 11); leafy(k, -(FX + 30), FB_Y, 34, 10);
@@ -325,6 +388,8 @@ k.S(7.4, 0.6, 1.8, -69.2, 8.6, 24, "#7a5030"); for (const s of [-1, 1]) k.S(7.4,
     river(k, 0, TL); farBank(k, 0, TL);
     farHouses(k, T, [[8, 12], [40, 12]]); if (!hasHis(k)) leafy(k, -(FX + 10), FB_Y, 24, 12);
     barge(k, -58, 9, { hull: "#7a4a2a", sail: "#ffd166" });
+    ripple(k, -(QX + 7.4), 24, 2.6, { period: 3.4 }); ripple(k, -(QX + 3), 21, 1.4, { period: 2.2 });
+    for (const [a, b] of [[1, 23], [25, 47]]) reflect(k, a, b, ["#7d8a92", "#8c8680", "#6e7f88", "#94857c"]);
     for (let i = 0; i < 6; i++) lily(k, -k.R(QX + 3, QX + 10), k.R(32, 46));
     // the church (until his houses load; then two of his houses stand here, and his own church waits at the end of the road)
     if (hasHis(k)) rightTown(k, T, []);
@@ -359,7 +424,13 @@ k.S(7.4, 0.6, 1.8, -69.2, 8.6, 24, "#7a5030"); for (const s of [-1, 1]) k.S(7.4,
     const pm = -(QX + span / 2); // the middle pier, pointed upstream and down
     k.S(3.2, 4.2, BW + 0.4, pm, 0, BZ, "#a8a08e"); for (const s of [-1, 1]) { k.S(2.2, 3.8, 1.4, pm, 0, BZ + s * (BW / 2 + 0.9), "#b0a897"); k.S(1.0, 3.4, 1.2, pm, 0, BZ + s * (BW / 2 + 2.0), "#b8b09e"); }
     k.S(0.4, 4.2, 0.4, pm, top(0.5) + 1.5, BZ + BW / 2 - 0.3, IRON); lantern(k, pm, top(0.5) + 5.7, BZ + BW / 2 - 0.3, "#ffe48f", { size: 1.0, cord: 0.3 });
-    for (let i = 0; i < 6; i++) k.F(k.R(0.6, 1.8), 0.3, pm + k.R(-1.5, 1.5), BZ + BW / 2 + k.R(2.5, 6), "#e8f6ff", WY + 0.07); // the water parting at the pier
+    for (let i = 0; i < 10; i++) { const u = k.R(0, 1); for (const s of [-1, 1]) k.Q(0.3, k.R(0.8, 1.6), pm + s * (1.0 + u * 3.2), SURF + 0.012, BZ + BW / 2 + 2.6 + u * 7, "#e8f6ff"); } // the wake spreading from the pier's point
+    ripple(k, pm, BZ - BW / 2 - 2.6, 2.4, { period: 2.4 });
+    for (let x = QX + 0.8; x < FX - 0.8; x += 1.6) { // the bridge's reflection just downstream: its arches and deck, broken by the current
+      const t = (x - QX + 0.8) / span, y = top(Math.min(1, t)), a = Math.min(arch(Math.min(1, t)), y - 1.0), L = Math.max(0.6, (y - a) * 0.9);
+      if (k.rnd() < 0.85) k.Q(1.3, L, -x - 0.8, SURF + 0.011, BZ + BW / 2 + 0.4 + L / 2, k.pick(["#9aa8ae", "#a6b2b6", "#8c9ba2"]));
+    }
+    for (const [a, b] of [[1, 20], [28, 47]]) reflect(k, a, b, ["#7d8a92", "#8c8680", "#6e7f88", "#94857c"]);
     farHouses(k, T, [[8, 12], [40, 12]]);
     if (!hasHis(k)) { leafy(k, -(FX + 8), FB_Y, 18, 9); leafy(k, -(FX + 8), FB_Y, 31, 10); }
     rowboat(k, -(QX + 22), 40, { hull: "#3f6f8f" });
@@ -377,6 +448,8 @@ k.S(7.4, 0.6, 1.8, -69.2, 8.6, 24, "#7a5030"); for (const s of [-1, 1]) k.S(7.4,
     }
     for (const z of [5, 14, 21, 33, 44]) reeds(k, -(FX - 1.2) + k.R(-0.6, 0.6), 0, z, 8);
     for (let i = 0; i < 9; i++) lily(k, -k.R(FX - 9, FX - 3), k.R(2, 46));
+    for (const z of [14, 33]) ripple(k, -(FX - 2.6), z, 1.8, { period: 3 });
+    for (let i = 0; i < 14; i++) { const z = k.R(1, 47), x = -(FX - 2.2 + Math.sin(z * 0.37) * 1.1) + k.R(-0.8, 0.8), r = k.R(0.5, 1.2); k.S(r, r * 0.55, r * 0.8, x, 0.25, z, k.pick(["#9a9488", "#8a8478", "#a8a294"])); } // stones at the water's edge
     willow(k, -(FX + 3), FB_Y, 27, 1);
     for (let i = 0; i < 18; i++) { const x = -k.R(FX + 6, 140), z = k.R(2, 46); k.S(0.7, 0.6, 0.7, x, FB_Y, z, k.pick(["#ffd24c", "#ffffff", "#e8527a", "#c06ad8"])); } // wild flowers
     for (const [x, z, h] of [[FX + 16, 8, 12], [FX + 22, 40, 13], [FX + 40, 22, 14]]) leafy(k, -x, FB_Y, z, h);

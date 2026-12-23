@@ -51,7 +51,7 @@ const VP = new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrix
 const camPos = cam.position;
 const v = new THREE.Vector3(), nrm = new THREE.Vector3(), nm = new THREE.Matrix3(), col = new THREE.Color();
 
-function tri(p, c) { // p: 3 × [sx, sy, z(ndc), 1/w]; c: [r,g,b]
+function tri(p, c, alpha = 1) { // p: 3 × [sx, sy, z(ndc), 1/w]; c: [r,g,b]; alpha < 1: blended, no depth written
   const minX = Math.max(0, Math.floor(Math.min(p[0][0], p[1][0], p[2][0]))), maxX = Math.min(W - 1, Math.ceil(Math.max(p[0][0], p[1][0], p[2][0])));
   const minY = Math.max(0, Math.floor(Math.min(p[0][1], p[1][1], p[2][1]))), maxY = Math.min(H - 1, Math.ceil(Math.max(p[0][1], p[1][1], p[2][1])));
   const ar = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) - (p[2][0] - p[0][0]) * (p[1][1] - p[0][1]);
@@ -63,9 +63,10 @@ function tri(p, c) { // p: 3 × [sx, sy, z(ndc), 1/w]; c: [r,g,b]
     const w2 = 1 - w0 - w1;
     if (w0 < 0 || w1 < 0 || w2 < 0) continue;
     const z = w0 * p[0][2] + w1 * p[1][2] + w2 * p[2][2];
-    const i = y * W + x; if (z >= depth[i]) continue; depth[i] = z;
+    const i = y * W + x; if (z >= depth[i]) continue; if (alpha >= 1) depth[i] = z;
     const d = 1 / (w0 * p[0][3] + w1 * p[1][3] + w2 * p[2][3]), f = c[3] ? 0 : Math.min(1, Math.max(0, (d - fogN) / (fogF - fogN)));
-    color[i * 3] = c[0] * (1 - f) + fogC.r * f; color[i * 3 + 1] = c[1] * (1 - f) + fogC.g * f; color[i * 3 + 2] = c[2] * (1 - f) + fogC.b * f;
+    const a = alpha, b = 1 - alpha;
+    color[i * 3] = (c[0] * (1 - f) + fogC.r * f) * a + color[i * 3] * b; color[i * 3 + 1] = (c[1] * (1 - f) + fogC.g * f) * a + color[i * 3 + 1] * b; color[i * 3 + 2] = (c[2] * (1 - f) + fogC.b * f) * a + color[i * 3 + 2] * b;
   }
 }
 function clipNear(poly) { // poly: [{w: Vector4, d}]; keep w > near
@@ -77,6 +78,7 @@ function clipNear(poly) { // poly: [{w: Vector4, d}]; keep w > near
   }
   return out;
 }
+const later = []; // see-through faces: drawn after the rest, the furthest first
 scene.traverse((o) => {
   if (!o.isMesh || !o.visible) return;
   let vis = true; for (let q = o; q; q = q.parent) if (!q.visible) vis = false; if (!vis) return;
@@ -93,7 +95,7 @@ scene.traverse((o) => {
     if (lit) {
       const hy = 0.5 + 0.5 * nrm.y, sd = Math.max(0, nrm.dot(sunDir));
       const lr = skyL.r * hy + gndL.r * (1 - hy) + sunL.r * sd, lg = skyL.g * hy + gndL.g * (1 - hy) + sunL.g * sd, lb = skyL.b * hy + gndL.b * (1 - hy) + sunL.b * sd;
-      r *= lr; gg *= lg; b *= lb;
+      r *= lr; gg *= lg; b *= lb; if (m.emissive) { r += m.emissive.r; gg += m.emissive.g; b += m.emissive.b; }
     }
     const poly = ids.map((id) => { v.set(pos.getX(id), pos.getY(id), pos.getZ(id)).applyMatrix4(o.matrixWorld); const d = v.distanceTo(camPos); const c4 = new THREE.Vector4(v.x, v.y, v.z, 1).applyMatrix4(VP); return { c: c4, d }; });
     // back faces off
@@ -101,9 +103,12 @@ scene.traverse((o) => {
     const sp = cl.map(({ c }) => [(c.x / c.w * 0.5 + 0.5) * W, (1 - (c.y / c.w * 0.5 + 0.5)) * H, c.z / c.w, 1 / c.w]); // fog by view depth (three.js: -mvPosition.z), 1/w is what goes straight across the screen
     const area = (sp[1][0] - sp[0][0]) * (sp[2][1] - sp[0][1]) - (sp[2][0] - sp[0][0]) * (sp[1][1] - sp[0][1]);
     if (area > 0 && !twoSided) continue; // screen y is flipped: counter-clockwise faces come out negative
-    for (let k = 1; k + 1 < sp.length; k++) tri([sp[0], sp[k], sp[k + 1]], [Math.min(1, r), Math.min(1, gg), Math.min(1, b), noFog]);
+    for (let k = 1; k + 1 < sp.length; k++) { const t3 = [sp[0], sp[k], sp[k + 1]], c = [Math.min(1, r), Math.min(1, gg), Math.min(1, b), noFog];
+      if (m.transparent && m.opacity < 1) later.push([t3, c, m.opacity, (t3[0][3] + t3[1][3] + t3[2][3])]); else tri(t3, c); }
   }
 });
+
+later.sort((a, b) => a[3] - b[3]); for (const [t3, c, al] of later) tri(t3, c, al); // (1/w small = far)
 
 // PNG (sRGB-ish: three r128 here writes linear colours straight out, so no conversion)
 const raw = Buffer.alloc((W * 3 + 1) * H);
