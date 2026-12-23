@@ -889,6 +889,9 @@ export const CHECKLISTS = [
       { slug: "lesson-date-palm", label: "Date palm", size: [37, 51], download: "lesson3d:lesson-date-palm", note: "The Jesus Prayer: a palm tree with golden dates. Several stand by the gate of Jericho, the city of palm trees." },
       { slug: "lesson-wayside-shrine", label: "Little shrine by the wall", size: [26, 62], download: "lesson3d:lesson-wayside-shrine", note: "The Jesus Prayer: brick and stone with a tiled roof and a niche for an icon, on the terrace of the mountain monastery." },
       { slug: "lesson-bus-shelter", label: "Bus shelter in the snow", size: [44, 47], download: "lesson3d:lesson-bus-shelter", note: "The Jesus Prayer: where a girl prays while she waits for the bus with her grandfather." },
+      { slug: "lesson-big-rosary", label: "Rosary", size: [49, 63], download: "lesson3d:lesson-big-rosary", note: "The Rosary: the crucifix, a big bead, three small ones, a big one, and five decades of ten. In the lesson the beads light up as Sister counts. It is in both of the lesson's pictures too." },
+      { slug: "lesson-rosary-crucifix", label: "Crucifix of the rosary", size: [47, 63], download: "lesson3d:lesson-rosary-crucifix", note: "The Rosary: the crucifix where the Rosary begins, dark wood with golden ends and Jesus in silver." },
+      { slug: "lesson-red-roses", label: "Rose", size: [33, 31], download: "lesson3d:lesson-red-roses", note: "The Rosary: a rose with leaves. Red, pink, and white ones lie around the big rosary on the blue velvet." },
     ],
   },
   {

@@ -104,6 +104,9 @@ export const LESSON3D_PROPS = {
   "date-palm": { slug: "lesson-date-palm", file: "jesus-prayer.js", needs: ["how-we-live.js"] },
   "wayside-shrine": { slug: "lesson-wayside-shrine", file: "jesus-prayer.js", needs: ["how-we-live.js"] },
   "bus-shelter": { slug: "lesson-bus-shelter", file: "jesus-prayer.js", needs: ["how-we-live.js"] },
+  "big-rosary": { slug: "lesson-big-rosary", file: "the-rosary.js", needs: ["how-we-live.js"] },
+  "rosary-crucifix": { slug: "lesson-rosary-crucifix", file: "the-rosary.js", needs: ["how-we-live.js"] },
+  "red-roses": { slug: "lesson-red-roses", file: "the-rosary.js", needs: ["how-we-live.js"] },
 };
 
 const ctx = { console };
