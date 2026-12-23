@@ -1,0 +1,311 @@
+# "How We Celebrate" lesson 24, a 3D click-along (Dec 2026). It cuts away to the empty tomb, the crossing of the Red Sea, the
+# procession of Pascha at night, and the blessing of the Easter baskets.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "What Is Easter (Pascha)?"
+slug: what-is-easter
+status: script
+course: celebrate-3d
+number: 24
+excerpt: >-
+  Jesus is risen! Why Easter is the biggest feast of all, what Pascha means, and why we bless Easter baskets. For kids.
+watch_id: what-is-easter-3d
+seasons: [easter]
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, lent-easter]
+kicker: How We Celebrate · Easter
+voice: { speaker: "qwen:presenter-woman", respell: { Pascha: Paska } }   # the Warm woman: one host for the whole series
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "What Is"
+  title: "Easter?"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: jesus-risen-orans, size: 1.5, pos: [0, 0, 0], face: 0.0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { kit: easter-basket, scale: 1.35, pos: [1.15, 0, 0.35], face: -0.25 }
+    - { kit: easter-egg, scale: 2.1, pos: [-1.05, 0, 0.4], face: 0.3 }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child-girl, figure: child-girl-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8574a", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "Easter", hidden: true }
+  away:
+    garden:
+      set: easter-garden
+      cast:
+        magda-g: { body: woman, figure: mary-magdalene-idle, mark: w1, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+        w-a: { body: woman, figure: woman-veil-idle, mark: w2, recolor: { "#f4efe6": "#6a7a9a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#b07a4a", dress: "#4a5a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        w-b: { body: woman, figure: woman-veil-idle, mark: w3, recolor: { "#f4efe6": "#e0c890" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        angel-g: { body: woman, figure: angel-halo-pray, mark: angel-tomb, look: { hair: "#7a4a24", eyes: "#2a1a10", skin: "#d8a070" } }
+    sea:
+      set: red-sea
+      cast:
+        moses-r: { body: grandfather, figure: moses-idle, mark: moses, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        e1: { body: man-beard, figure: joseph-idle, mark: e1, recolor: { "#b8863b": "#7a5a3a", "#3f6b4a": "#c8a878" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#b07a4a" } }
+        e2: { body: woman, figure: woman-veil-idle, mark: e2, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        e3: { body: child, figure: samuel-idle, mark: e3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#b07a4a" } }
+        e4: { body: child-girl, figure: manna-girl-idle, mark: e4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        e5: { body: woman, figure: woman-veil-idle, mark: e5, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#7a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        e6: { body: man-beard, figure: joseph-idle, mark: e6, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+    pascha:
+      set: easter-church-night
+      cast:
+        priest-p: { body: man-beard, figure: east-priest-idle, mark: priest, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        server-1: { body: child, bob: true, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        server-2: { body: child, bob: true, figure: server-candle-idle, mark: server-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        n1: { body: woman, figure: woman-idle, mark: g1, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a2f3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n2: { body: man-beard, figure: man-beard-idle, mark: g2, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n3: { body: child-girl, figure: child-girl-idle, mark: g3, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        n4: { body: woman, figure: woman-idle, mark: g4, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#b8b2a8", eyes: "#2a1a10", skin: "#e2b085", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n5: { body: man, figure: man-idle, mark: g5, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n6: { body: woman, figure: woman-idle, mark: g6, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n7: { body: child, figure: child-idle, mark: g7, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+        n8: { body: man-beard, figure: man-beard-idle, mark: g8, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+      props:
+        church-n: { kit: open-church, model: church-byzantine, mark: church, lit: true, warm: true }
+        house-1n: { kit: model, model: town-house-cottage, mark: house-l, lit: true, warm: true, colors: { wall: "#e8d8b8", roof: "#a8503a", door: "#3f6b4a" } }
+        house-2n: { kit: model, model: town-house-corner, mark: house-r, lit: true, warm: true, colors: { wall: "#c8d4dc", roof: "#5a5a72", door: "#8a3a3a" } }
+    vigil:
+      set: easter-vigil
+      cast:
+        priest-l: { body: man, figure: priest-mass-orans, mark: priest-v, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        l1: { body: woman, figure: woman-idle, mark: pew-l, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        l2: { body: child, figure: child-idle, mark: pew-l2, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        l3: { body: man-beard, figure: man-beard-idle, mark: pew-r, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    baskets:
+      set: basket-blessing
+      cast:
+        priest-k: { body: man-beard, figure: east-priest-sprinkle, mark: priest-k, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        k1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#6ab0d8", shoes: "#3a2a20" } }
+        k2: { body: woman, figure: woman-idle, mark: k2, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        k3: { body: child, figure: child-idle, mark: k3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f0b632", shoes: "#3a2a20" } }
+        k4: { body: man-beard, figure: man-beard-idle, mark: k4, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        k5: { body: grandmother, figure: grandmother-idle, mark: k5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#c89060", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        k6: { body: man, figure: man-idle, mark: k6, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+      props:
+        church-k: { kit: open-church, model: church-byzantine, mark: church }
+        house-1k: { kit: model, model: town-house-cottage, mark: house-l, colors: { wall: "#e8d8b8", roof: "#a8503a", door: "#3f6b4a" } }
+        house-2k: { kit: model, model: town-house-corner, mark: house-r, colors: { wall: "#c8d4dc", roof: "#5a5a72", door: "#8a3a3a" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  - id: lead-1
+    say: "Happy Easter! Do you know why this is the happiest day? Early on Sunday morning, some women went to the tomb of Jesus. But the stone was rolled away! And an angel said"
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: wave }
+      - { at: Do you know, dad: hands-back, kid: { pose: think, head: up-left } }
+      - { at: Early on, go: garden, camera: women, light: tomb.stone, magda-g: hands-back, w-a: { head: left } }
+
+  - id: quote-1
+    say: "He is not here, for he has been raised just as he said."
+    quote: { cite: "Matthew 28:6", highlight: "he has been raised" }
+    cues:
+      - { at: 0, card: quote, angel-g: { head: left } }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: "Jesus is alive! He was dead, and he rose again, just like he promised. Death could not hold him! That is why the Catechism calls Easter the Feast of feasts. It is even bigger than Christmas!"
+    cues:
+      - { at: 0, camera: inside }
+      - { at: Death could, camera: women, magda-g: pray-standing, w-a: { pose: pray-standing, head: ahead }, w-b: { head: right } }
+      - { at: That is why, go: home, camera: wide, dad: { pose: point, head: ahead }, kid: { pose: hands-back, head: ahead } }
+
+  - id: why
+    say: "Why is Easter the biggest feast of all? Winter is over, Jesus rose from the dead, or we get new shoes?"
+    ask:
+      choose:
+        - { text: "Winter is over", say: "Winter is over" }
+        - { text: "Jesus rose from the dead", say: "Jesus rose from the dead" }
+        - { text: "We get new shoes", say: "we get new shoes" }
+      answer: 2
+      recap: { say: "Why is Easter the biggest feast of all? Winter is over, Jesus rose from the dead, or we get new shoes?", q: "Why is Easter the biggest feast of all?", cues: [{ at: 0, dad: hands-back }, { at: or we get, s1: think }] }
+    cues:
+      - { at: 0, dad: stand, kid: think }
+
+  - id: lead-2
+    say: "Jesus rose from the dead! Easter has another name, too. Many Christians call it Pascha. It means Passover! The Catechism calls Easter"
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Many Christians, dad: { pose: point } }
+      - { at: The Catechism, dad: { pose: think }, kid: hands-back }
+
+  - id: quote-2
+    say: "the Christian Passover"
+    quote: { cite: "Catechism 1170", highlight: "Passover" }
+    cues:
+      - { at: 0, go: sea, camera: wide, card: quote, light: sea.part }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: "Long ago, God's people were slaves in Egypt. On Passover night, God set them free! He opened the sea, and they walked right through to the other side. At Easter, Jesus does something even greater. He sets us free from sin, and brings us through death to new life!"
+    cues:
+      - { at: He opened, camera: path, e3: { head: up-left }, e4: { head: right }, e2: { walk: e2-go }, e1: { walk: e1-go } }
+      - { at: At Easter, go: home, camera: wide, dad: { pose: hands-back, head: left }, kid: { pose: stand, head: ahead } }
+      - { at: He sets us, dad: { pose: point, head: ahead }, kid: hands-back }
+
+  - id: pascha
+    say: "What does the word Pascha mean? Passover, pancakes, or parade?"
+    ask:
+      choose:
+        - { text: "Passover", say: "Passover" }
+        - { text: "Pancakes", say: "pancakes" }
+        - { text: "Parade", say: "parade" }
+      answer: 1
+      recap: { say: "What does the word Pascha mean? Passover, pancakes, or parade?", q: "What does the word Pascha mean?", cues: [{ at: 0, dad: stand }, { at: pancakes, s2: think }] }
+    cues:
+      - { at: 0, dad: pockets, kid: { pose: think } }
+
+  - id: lead-3
+    say: "Passover! So how do we celebrate? We start at night, in the dark, with candles. In a Byzantine church, everyone walks around the church, and stops at the closed doors. Then the priest sings"
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: We start, go: pascha, camera: wide, holds: { candle1: n1, candle2: n2, candle3: n3, candle4: n4, candle5: n5, candle6: n6, candle7: n7, candle8: n8 } }
+      - { at: and stops, camera: doors }
+
+  - id: quote-3
+    say: "Christ is risen from the dead, trampling death by death"
+    quote: { cite: "Christ – Our Pascha 235", highlight: "Christ is risen" }
+    cues:
+      - { at: 0, camera: faces, card: quote, priest-p: { walk: priest-turn } }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: "Then the doors open wide, and everything is bright! People say it again and again. Christ is risen! And everyone answers, Indeed he is risen! Roman Catholics light the tall Easter candle that same holy night, and sing Alleluia!"
+    cues:
+      - { at: 0, camera: wide, light: church-n.doors }
+      - { at: Christ is risen, camera: faces, priest-p: hold-out }
+      - { at: And everyone, n7: { head: left }, n3: { head: right } }
+      - { at: Roman Catholics, go: vigil, camera: candle, holds: { candle-a: l1, candle-b: l2, candle-c: l3 } }
+
+  - id: answer
+    say: "When someone says, Christ is risen, what do we answer? Good night, no, thank you, or indeed he is risen?"
+    ask:
+      choose:
+        - { text: "Good night", say: "Good night" }
+        - { text: "No, thank you", say: "no, thank you" }
+        - { text: "Indeed he is risen!", say: "indeed he is risen" }
+      answer: 3
+      recap: { say: "When someone says, Christ is risen, what do we answer? Good night, no, thank you, or indeed he is risen?", q: "When someone says, Christ is risen, what do we answer?", cues: [{ at: 0, dad: stand }, { at: "no, thank you", kid: think }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }
+
+  - id: lead-4
+    say: "Indeed he is risen! And one day is not enough for a feast this big. The Church keeps Easter for fifty days! The bishops say those days are celebrated"
+    cues:
+      - { at: 0, camera: wide, dad: wave, kid: wave }
+      - { at: And one day, dad: { pose: hands-back, head: left }, kid: stand }
+      - { at: The bishops, dad: { pose: point, head: ahead } }
+
+  - id: quote-4
+    say: "in joy and exultation as one feast day"
+    quote: { cite: "Universal Norms on the Liturgical Year 22", highlight: "one feast day" }
+    cues:
+      - { at: 0, go: baskets, camera: wide, card: quote, light: church-k.doors, k5: { head: left } }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: "Look at all the baskets! Many families bring their Easter food to church, and the priest blesses it. There is sweet bread, and butter, and bright red eggs. An egg looks quiet, like a tomb. But then, crack! Out comes new life! It reminds us that Jesus is alive."
+    cues:
+      - { at: Many families, camera: bless, k1: { head: ahead }, k3: { head: down } }
+      - { at: There is sweet, camera: basket }
+      - { at: An egg looks, light: baskets.egg }
+      - { at: It reminds, camera: bless, k1: wave, k3: { head: ahead } }
+
+  - id: egg
+    say: "What does an Easter egg remind us of? A cold winter, a round ball, or new life in Jesus?"
+    ask:
+      choose:
+        - { text: "A cold winter", say: "A cold winter" }
+        - { text: "A round ball", say: "a round ball" }
+        - { text: "New life in Jesus", say: "new life in Jesus" }
+      answer: 3
+      recap: { say: "What does an Easter egg remind us of? A cold winter, a round ball, or new life in Jesus?", q: "What does an Easter egg remind us of?", cues: [{ at: 0, dad: pockets }, { at: a round ball, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: think, head: ahead } }
+
+  - id: teach
+    say: "New life in Jesus! Now you're the teacher. Your class wants to know what Easter is. Which sentence goes on the board? Jesus is risen from the dead, it is a day to sleep, or it is a contest?"
+    ask:
+      choose:
+        - { text: "Jesus is risen from the dead!", say: "Jesus is risen from the dead" }
+        - { text: "It is a day to sleep.", say: "it is a day to sleep" }
+        - { text: "It is a contest.", say: "it is a contest" }
+      answer: 1
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? The Church celebrates Easter for fifty days."
+        q: "True or false? The Church celebrates Easter for fifty days."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: fifty days, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+
+  - id: taught
+    say: "Your class learned it! You're a great teacher."
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: "Let's remember! Five quick questions."
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: stand, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: "Great remembering! Now go and tell somebody the good news. Christ is risen! See you next time!"
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: Now go, dad: point, kid: hands-back }
+      - { at: Christ is risen, dad: wave, kid: wave }
+
+sources:
+  - { id: matthew, label: The Bible, url: "https://bible.usccb.org/bible/matthew/28" }
+  - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P39.HTM" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+  - { id: usccb, label: "United States Conference of Catholic Bishops: Easter", url: "https://www.usccb.org/prayer-worship/liturgical-year/easter" }
+  - { id: mci, label: "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Pascha", url: "https://mci.archpitt.org/liturgy/Pascha.html" }
+
+claims:
+  - says: Jesus rose from the dead. Easter is the greatest feast of the year.
+    in: [quote-1, explain-1, why]
+    quotes:
+      - { from: matthew, cite: "Matthew 28:6", text: "He is not here, for he has been raised just as he said." }
+      - { from: ccc, cite: CCC 1169, text: "Easter is not simply one feast among others, but the \"Feast of feasts,\"" }
+  - says: Pascha means Passover. God freed his people from Egypt; Jesus frees us from sin and death.
+    in: [lead-2, quote-2, explain-2, pascha]
+    quotes:
+      - { from: mci, cite: Pascha, text: "The word \"Pascha\" is the Greek form of the word \"Passover\"" }
+      - { from: ccc, cite: CCC 1170, text: "Easter, the Christian Passover" }
+      - { from: cop, cite: "Christ – Our Pascha 217", text: "leads the human race in an exodus from slavery to sin" }
+  - says: On the night of Pascha, Byzantine Catholics walk around the church with candles and sing at its doors.
+    in: [lead-3, quote-3, explain-3, answer]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 235", text: "leave the church with lit candles and process three times around the" }
+      - { from: cop, cite: "Christ – Our Pascha 235", text: "the priest opens the doors of the church" }
+  - says: Easter lasts fifty days. Families bring baskets of food to be blessed, and the eggs stand for new life.
+    in: [lead-4, quote-4, explain-4, egg]
+    quotes:
+      - { from: usccb, cite: Universal Norms 22, text: "The fifty days from the Sunday of the Resurrection to Pentecost Sunday are celebrated in joy and exultation as one feast day" }
+      - { from: mci, cite: Pascha, text: "the faithful bring baskets of food to be blessed" }
+      - { from: mci, cite: Pascha, text: "eggs which represent new life" }
+    note: Baskets are blessed in many Latin parishes too, often on Holy Saturday.

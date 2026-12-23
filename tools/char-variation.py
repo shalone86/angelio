@@ -2769,6 +2769,43 @@ def child_orans(body):
 for _n in ("child", "child-girl"):
     MAKERS[f"{_n}-orans"] = lambda _n=_n: child_orans(_n)
 
+def seated_robe(name, up, legs, hem, feet=SKIN):
+    """A robed figure sitting: his feet row becomes a lap, and the robe hangs from it. `up`: how many voxels the lap is off the ground;
+    `legs(x columns)`: [(x, y)] where the robe hangs down; `hem`: the lap's (x, y) cells."""
+    h, k, p, f = MAKERS[name]()
+    out = []
+    for g in f:
+        low = min(z for x, y, z, c in g); robe = next(c for x, y, z, c in g if z == low and c not in (SKIN, INSIDE))
+        v = {(x, y, z + up): c for x, y, z, c in g if z > low}
+        for x, y in hem: v[(x, y, up)] = robe
+        for x, y in legs:
+            for z in range(1, up): v[(x, y, z)] = robe
+            v[(x, y, 0)] = feet
+        lo = min(0, min(q[0] for q in v)); out.append([(x - lo, y, z, c) for (x, y, z), c in v.items()])
+    return h, k, p, out
+
+
+def kneeling_robe(name):
+    """A robed figure kneeling up: one voxel lower, the robe pooled on the floor behind him."""
+    h, k, p, f = MAKERS[name]()
+    out = []
+    for g in f:
+        low = min(z for x, y, z, c in g); robe = next(c for x, y, z, c in g if z == low and c not in (SKIN, INSIDE))
+        v = {(x, y, z - 1): c for x, y, z, c in g if z > low}
+        cols = sorted({x for x, y, z, c in g if z == low})
+        for x in cols:
+            for y in (4, 5): v[(x, y, 0)] = robe
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+# Jesus on the donkey (Palm Sunday): his robe hangs down on both sides of its back. The donkey is `riding-donkey` in how-we-live.js.
+MAKERS["jesus-riding-idle"] = lambda: seated_robe("jesus-idle", 2, [(0, 2), (0, 3), (6, 2), (6, 3)], [(x, y) for x in range(0, 7) for y in (2, 3, 4)])
+MAKERS["jesus-riding-walk"] = lambda: seated_robe("jesus-walk", 2, [(0, 2), (0, 3), (6, 2), (6, 3)], [(x, y) for x in range(0, 7) for y in (2, 3, 4)])
+# Holy Thursday: Peter sits on a stool, Jesus kneels before him to wash his feet
+MAKERS["peter-fisherman-sit"] = lambda: seated_robe("peter-fisherman-idle", 2, [(2, 1), (4, 1)], [(x, y) for x in (2, 3, 4) for y in (1, 2, 3)])
+MAKERS["jesus-kneeling-idle"] = lambda: kneeling_robe("jesus-idle")
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

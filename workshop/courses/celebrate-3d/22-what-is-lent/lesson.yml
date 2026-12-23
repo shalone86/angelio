@@ -1,0 +1,297 @@
+# "How We Celebrate" lesson 22, a 3D click-along (Dec 2026). It cuts away to Jesus in the desert, Ash Wednesday in a Latin
+# church, Forgiveness Sunday in a Byzantine church, a family's Lent at home, and a spring garden.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "What Is Lent?"
+slug: what-is-lent
+status: script
+course: celebrate-3d
+number: 22
+excerpt: >-
+  Forty days with Jesus. Ashes, forgiveness, praying, fasting and sharing: how the West and the East get ready for Easter. For kids.
+watch_id: what-is-lent-3d
+seasons: [lent]
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, lent-easter]
+kicker: How We Celebrate · Lent
+voice: { speaker: "qwen:presenter-woman", respell: { Pascha: Paska } }   # the Warm woman: one host for the whole series
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  title: "What Is Lent?"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: priest-mass-idle, size: 1.5, pos: [-0.8, 0, 0], face: 0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#6b3fa0" } }
+    - { figure: child-girl-idle, size: 1.3, pos: [0.75, 0, 0.1], face: -0.35, ash: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child-girl, figure: child-girl-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#b07a4a", dress: "#e8574a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#4f9a48", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "Lent", hidden: true }
+  away:
+    desert:
+      set: lent-desert
+      cast:
+        jesus-d: { mark: pray-rock, body: man-beard, figure: jesus-idle, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    ash:
+      set: ash-wednesday
+      cast:
+        priest-a: { body: man, figure: priest-mass-idle, mark: priest-c, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#6b3fa0" } }
+        ana: { body: child-girl, figure: child-girl-idle, mark: receiver, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
+        ana2: { body: child-girl, figure: child-girl-idle, mark: receiver, hidden: true, ash: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
+        a1: { body: man-beard, figure: man-beard-idle, mark: next-1, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        a2: { body: woman, figure: woman-idle, mark: next-2, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        a3: { body: woman, figure: old-woman-idle, mark: marked-1, ash: true, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b085", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        a4: { body: child, figure: child-idle, mark: marked-2, ash: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }
+    forgive:
+      set: forgiveness-sunday
+      cast:
+        priest-f: { body: man-beard, figure: east-priest-idle, mark: pair-1l, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        f1: { body: woman, figure: woman-idle, mark: pair-1r, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        f2: { body: man-beard, figure: man-beard-idle, mark: pair-2l, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        f3: { body: child, figure: child-idle, mark: pair-2r, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#f0b632", shoes: "#3a2a20" } }
+        f4: { body: child-girl, figure: child-girl-idle, mark: pair-3l, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#6ab0d8", shoes: "#3a2a20" } }
+        f5: { body: child, figure: child-idle, mark: pair-3r, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+    table:
+      set: lent-table
+      food: [supper-borscht, supper-braided-bread, supper-tomato-soup]
+      cast:
+        dad-t: { body: man-beard, figure: man-beard-idle, mark: dad, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        boy-t: { body: child, figure: child-idle, mark: kid, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        girl-t: { body: child-girl, figure: child-girl-idle, mark: sis, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
+    spring:
+      set: spring-garden
+      cast:
+        gma-s: { body: grandmother, figure: grandmother-idle, mark: digger, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        boy-s: { body: child, figure: child-idle, mark: helper, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  - id: lead-1
+    say: "Do you know the biggest day of the whole year? It's Easter! And a day that big needs lots of getting ready. That is what Lent is for. It started with Jesus. The Bible says"
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
+      - { at: It's Easter, dad: { pose: point } }
+      - { at: And a day, dad: { pose: hands-back }, kid: hands-back }
+      - { at: It started, go: desert, camera: wide, light: desert.sun, jesus-d: { head: ahead } }
+
+  - id: quote-1
+    say: "He fasted for forty days and forty nights"
+    quote: { cite: "Matthew 4:2", highlight: "forty days" }
+    cues:
+      - { at: 0, card: quote, jesus-d: { pose: pray-standing, head: up-left } }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: "To fast means to go without food for a while. Jesus went out to the quiet desert, to be alone with God the Father and pray. So every year, for forty days, we stay close to Jesus. We call it Lent. Byzantine Catholics also call it the Great Fast."
+    cues:
+      - { at: 0, camera: pray, jesus-d: { head: down } }
+      - { at: So every year, go: home, camera: wide, dad: { pose: pockets, head: left }, kid: { pose: think, head: ahead } }
+      - { at: Byzantine, dad: { pose: point, head: ahead }, kid: stand }
+
+  - id: days
+    say: "How many days did Jesus fast in the desert? Four, forty, or four hundred?"
+    ask:
+      choose:
+        - { text: "Four", say: "Four" }
+        - { text: "Forty", say: "forty" }
+        - { text: "Four hundred", say: "four hundred" }
+      answer: 2
+      recap: { say: "How many days did Jesus fast in the desert? Four, forty, or four hundred?", q: "How many days did Jesus fast in the desert?", cues: [{ at: 0, dad: hands-back }, { at: or four hundred, s1: think }] }
+    cues:
+      - { at: 0, dad: stand, kid: think }
+
+  - id: lead-2
+    say: "Forty! So how does Lent begin? Roman Catholics begin on Ash Wednesday. The priest puts a cross of ashes on our foreheads, and he may say"
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Roman Catholics, go: ash, camera: ashes, holds: { ash-dish: priest-a }, priest-a: hold-out, ana: { head: left } }
+
+  - id: quote-2
+    say: "Repent, and believe in the gospel."
+    quote: { cite: "Mark 1:15", highlight: "Repent" }
+    cues:
+      - { at: 0, card: quote, priest-a: { pose: hold-out } }
+      - { at: end, card: none, hide: [ana], show: [ana2] }
+
+  - id: explain-2
+    say: "Repent means, turn back to God. The ashes say, I'm sorry, Lord. Help me start again! Byzantine Catholics begin on a Monday. And the evening before, on Forgiveness Sunday, they bow to each other and say, forgive me! And they answer, God forgives, and I forgive."
+    cues:
+      - { at: 0, priest-a: { pose: hold-out }, ana2: { head: ahead } }
+      - { at: The ashes say, ana2: { pose: pray-standing } }
+      - { at: Byzantine Catholics, go: forgive, camera: bow, f2: { head: ahead } }
+      - { at: they bow, priest-f: { head: down }, f1: { head: down }, f4: { head: down }, f5: { head: down } }
+      - { at: And they answer, priest-f: { head: ahead }, f1: { head: ahead }, f2: { head: down }, f3: { head: ahead }, f4: { head: ahead }, f5: { head: ahead } }
+
+  - id: ashes
+    say: "On Ash Wednesday, what does the priest put on our foreheads? A gold star, a paper hat, or a cross of ashes?"
+    ask:
+      choose:
+        - { text: "A gold star", say: "A gold star" }
+        - { text: "A paper hat", say: "a paper hat" }
+        - { text: "A cross of ashes", say: "a cross of ashes" }
+      answer: 3
+      recap: { say: "On Ash Wednesday, what does the priest put on our foreheads? A gold star, a paper hat, or a cross of ashes?", q: "On Ash Wednesday, what does the priest put on our foreheads?", cues: [{ at: 0, dad: pockets }, { at: a paper hat, kid: think }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: { pose: think, head: ahead }, kid: { pose: hands-back, head: ahead } }
+
+  - id: lead-3
+    say: "A cross of ashes! So what do we do for forty days? The Catechism names three things."
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: So what do, dad: { pose: think, head: left } }
+      - { at: The Catechism, dad: { pose: point, head: ahead }, kid: hands-back }
+
+  - id: quote-3
+    say: "fasting, prayer, and almsgiving"
+    quote: { cite: "Catechism 1434", highlight: "fasting, prayer, and almsgiving" }
+    cues:
+      - { at: 0, go: table, camera: wide, card: quote, dad-t: pray-standing, mom-t: pray-standing, boy-t: { pose: pray-standing, head: down }, girl-t: { pose: pray-standing, head: down } }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: "Look at this family. They pray together a little longer. They are fasting, so there's just soup and bread tonight. And see the box on the table? That's for almsgiving. Alms are gifts for people in need. You can do it too! Give up a treat, say an extra prayer, and share."
+    cues:
+      - { at: They are fasting, dad-t: hands-back, mom-t: { pose: stand, head: ahead }, boy-t: { pose: stand, head: ahead }, girl-t: { pose: stand, head: ahead } }
+      - { at: And see the box, camera: alms, boy-t: { pose: hold-out }, holds: { coin: boy-t } }
+      - { at: Alms are, holds: { coin: none }, light: table.coin, boy-t: { pose: stand } }
+      - { at: You can do, camera: wide, girl-t: wave, dad-t: { head: right } }
+
+  - id: alms
+    say: "What are alms? Gifts for people in need, a kind of soup, or a long nap?"
+    ask:
+      choose:
+        - { text: "Gifts for people in need", say: "Gifts for people in need" }
+        - { text: "A kind of soup", say: "a kind of soup" }
+        - { text: "A long nap", say: "a long nap" }
+      answer: 1
+      recap: { say: "What are alms? Gifts for people in need, a kind of soup, or a long nap?", q: "What are alms?", cues: [{ at: 0, dad: stand }, { at: a long nap, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: think, head: ahead } }
+
+  - id: lead-4
+    say: "Gifts for people in need! So is Lent a sad time? No! An Eastern Catholic catechism shares this old prayer."
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: So is Lent, dad: { pose: think, head: left }, kid: arms-crossed }
+      - { at: An Eastern, dad: { pose: point, head: ahead }, kid: hands-back }
+
+  - id: quote-4
+    say: "Let us set out with joy upon the season of the Fast"
+    quote: { cite: "Christ – Our Pascha 569", highlight: "with joy" }
+    cues:
+      - { at: 0, go: spring, camera: wide, card: quote, light: spring.grow, gma-s: { head: down }, boy-s: { head: down } }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: "With joy! In spring, gardeners pull the weeds and water the ground, and then the flowers bloom. In Lent, God helps us pull out the weeds in our hearts, like being mean or selfish. Then love can grow! And at the end of the road is Easter."
+    cues:
+      - { at: and then the, camera: flowers, light: spring.bloom, boy-s: { head: ahead } }
+      - { at: In Lent, camera: wide, gma-s: { pose: hands-back, head: left } }
+      - { at: Then love, boy-s: { pose: wave }, gma-s: { head: ahead } }
+
+  - id: ready
+    say: "What are we getting ready for in Lent? A snowstorm, Easter, or a race?"
+    ask:
+      choose:
+        - { text: "A snowstorm", say: "A snowstorm" }
+        - { text: "Easter", say: "Easter" }
+        - { text: "A race", say: "a race" }
+      answer: 2
+      recap: { say: "What are we getting ready for in Lent? A snowstorm, Easter, or a race?", q: "What are we getting ready for in Lent?", cues: [{ at: 0, dad: think }, { at: or a race, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }
+
+  - id: teach
+    say: "Easter! Now you're the teacher. Your class wants to know how to keep Lent. Which sentence goes on the board? Stay in bed for forty days, buy lots of toys, or pray, fast, and share with others?"
+    ask:
+      choose:
+        - { text: "Stay in bed for forty days.", say: "Stay in bed for forty days" }
+        - { text: "Buy lots of toys.", say: "buy lots of toys" }
+        - { text: "Pray, fast, and share with others.", say: "pray, fast, and share with others" }
+      answer: 3
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? In Lent, we turn back to God."
+        q: "True or false? In Lent, we turn back to God."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: turn back, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+
+  - id: taught
+    say: "Your class learned it! You're a great teacher."
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: "Let's remember! Five quick questions."
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: stand, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: "Great remembering! What will you do for Jesus this Lent? Tell your family today. See you next time!"
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: What will you, dad: point, kid: think }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: matthew, label: The Bible, url: "https://bible.usccb.org/bible/matthew/4" }
+  - { id: mark, label: The Bible, url: "https://bible.usccb.org/bible/mark/1" }
+  - { id: ccc540, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P1L.HTM" }
+  - { id: ccc1434, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P4B.HTM" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+  - { id: usccb, label: "United States Conference of Catholic Bishops: What is Lent?", url: "https://www.usccb.org/prayer-worship/liturgical-year/lent" }
+  - { id: mci, label: "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): The Great Fast", url: "https://mci.archpitt.org/liturgy/Great_Fast.html" }
+
+claims:
+  - says: Jesus fasted forty days in the desert. Each year the Church spends the forty days of Lent with him.
+    in: [quote-1, explain-1, days]
+    quotes:
+      - { from: matthew, cite: "Matthew 4:2", text: "He fasted for forty days and forty nights" }
+      - { from: ccc540, cite: CCC 540, text: "By the solemn forty days of Lent the Church unites herself each year to the mystery of Jesus in the desert." }
+  - says: The Latin Church begins Lent on Ash Wednesday, with ashes on the forehead.
+    in: [lead-2, quote-2, ashes]
+    quotes:
+      - { from: usccb, cite: USCCB, text: "Lent is a 40 day season of prayer, fasting, and almsgiving that begins on Ash Wednesday" }
+      - { from: mark, cite: "Mark 1:15", text: "Repent, and believe in the gospel." }
+    note: The priest may also say, "Remember that you are dust, and to dust you shall return."
+  - says: The Byzantine Churches begin the Great Fast on a Monday. On the Sunday before, Forgiveness Sunday, everyone asks forgiveness.
+    in: [explain-2]
+    quotes:
+      - { from: mci, cite: The Great Fast, text: "The Great Fast begins on the Monday after Cheesefare or Forgiveness Sunday." }
+      - { from: mci, cite: The Great Fast, text: "followed by a ceremony of mutual forgiveness between priest and people" }
+      - { from: cop, cite: "Christ – Our Pascha 568", text: "Church calls us to take the first step in repentance—mutual forgiveness." }
+  - says: In Lent we fast, pray and give alms.
+    in: [quote-3, explain-3, alms]
+    quotes:
+      - { from: ccc1434, cite: CCC 1434, text: "Scripture and the Fathers insist above all on three forms, fasting, prayer, and almsgiving" }
+      - { from: usccb, cite: USCCB, text: "which means donating money or goods to the poor and performing other acts of charity" }
+    note: How strictly people fast depends on their age and their Church. Children can choose something small.
+  - says: Lent is a joyful road to Easter.
+    in: [quote-4, explain-4, ready]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 569", text: "Let us set out with joy upon the season of the Fast" }
+      - { from: cop, cite: "Christ – Our Pascha 220", text: "Throughout the Fast, the Church liturgically accompanies Christians" }
