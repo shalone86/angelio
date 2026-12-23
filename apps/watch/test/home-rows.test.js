@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { HOME_ROWS, mixCourses, oneRow } from "../public/js/home-rows.js";
+
+const ids = (l) => l.map((x) => x.id), of = (...l) => l.map((id) => ({ id }));
+
+test("the rows that play on one tap come before the ones you click into", () => {
+  const at = (k) => HOME_ROWS.indexOf(k);
+  for (const play of ["lessons", "saints", "songs", "hymns"]) for (const open of ["courses", "albums", "classic"]) assert.ok(at(play) >= 0 && at(play) < at(open), `${play} before ${open}`);
+});
+
+test("the Lessons row has every lesson once, the courses taking turns", () => {
+  const lessons = of("c3", "c2", "c1", "p2", "p1", "loose");
+  const mixed = mixCourses(lessons, [{ id: "c", items: ["c1", "c2", "c3"] }, { id: "p", items: ["p1", "p2"] }]);
+  assert.deepEqual(ids(mixed), ["c3", "p2", "loose", "c2", "p1", "c1"]);
+  assert.deepEqual(ids(mixed).sort(), ids(lessons).sort());
+  assert.deepEqual(mixCourses([], []), []);
+});
+
+test("Advent and the Christmas lessons share one row, nothing twice", () => {
+  assert.deepEqual(ids(oneRow(of("jesse", "nicholas", "christmas"), of("christmas", "vigil"))), ["jesse", "christmas", "nicholas", "vigil"]);
+  assert.deepEqual(ids(oneRow(of("lent"), []), ), ["lent"]);
+});

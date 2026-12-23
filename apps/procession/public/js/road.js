@@ -811,9 +811,23 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       g.add(cat);
       g.userData = { cat, tail };
     } else if (o.kind === "puddle") {
-      const water = block(13.0, 0.18, 10.6, 0, 0.18, 0, mat("#3294ec"), g);
-      const gleam = block(8.0, 0.20, 4.0, -1, 0.20, -0.5, mat("#a8dcff"), g);
-      g.userData = { water, gleam };
+      // A puddle (his note, Dec 23: the water needs a detail upgrade): wet, darker ground round an uneven pool, deeper blue in
+      // the middle, the sky in it, a glint that slides, rings that spread, and a splash when the procession walks into it.
+      // Same size as before (13 x 10.6 at the start: the game spreads it by stretching it across the road).
+      const wet = [[15.2, 11.6, 0, 0], [12.6, 13.2, 0.4, 0], [9.0, 2.0, -4.6, 6.6], [7.0, 1.8, 3.8, -6.4], [2.0, 6.0, 7.8, -1.8], [1.8, 5.0, -7.8, 2.2]]
+        .map(([w, d, x, z], i) => block(w, 0.04, d, x, i < 2 ? 0.24 : 0.22, z, mat("#141a24", { transparent: true, opacity: i < 2 ? 0.34 : 0.22, depthWrite: false }), g)); // (see-through, so any ground looks wet: tarmac, bricks, stone)
+      const pool = [[13.0, 7.6, 0, 0], [10.6, 10.6, 0.3, 0], [11.8, 9.2, -0.2, 0.3], [4.6, 1.6, -3.4, 5.5], [3.6, 1.4, 4.0, -5.6], [1.4, 4.4, 6.9, -1.2], [1.4, 3.6, -6.9, 1.6]]
+        .map(([w, d, x, z]) => block(w, 0.06, d, x, 0.28, z, mat("#4aa6ee"), g));   // its shallow edge, uneven
+      const deep = [[10.6, 5.6, 0, 0], [8.0, 8.0, 0.2, 0.1]].map(([w, d, x, z]) => block(w, 0.06, d, x, 0.30, z, mat("#2a7fd6"), g));
+      const sky = [[5.2, 1.0, -1.2, -1.8], [3.0, 0.8, 1.6, 0.2], [1.6, 0.7, -2.6, 1.6], [2.2, 0.6, 2.8, 2.4]]
+        .map(([w, d, x, z]) => block(w, 0.04, d, x, 0.36, z, mat("#bfe6ff"), g));    // the sky in it
+      const gleam = block(2.4, 0.04, 0.8, -1, 0.40, -0.5, mat("#ffffff"), g);
+      const ripples = [0, 1].map((n) => { const r = new THREE.Group(); r.position.set(n ? 2.4 : -2.2, 0.39, n ? 1.6 : -1.2);
+        r.userData.bars = [0, 1, 2, 3].map(() => block(1, 0.03, 0.2, 0, 0, 0, mat("#d2ebfb"), r)); g.add(r); return r; });
+      const drops = Array.from({ length: 9 }, (_, i) => { const d = block(0.7, 0.7, 0.7, 0, 0, 0, mat(i % 3 ? "#9fd4ff" : "#ffffff"), g); d.visible = false;
+        const a = (i / 9) * Math.PI * 2; d.userData = { dx: Math.cos(a) * (4 + (i % 3) * 1.2), dz: Math.sin(a) * (3.5 + (i % 2) * 1.5), up: 6 + (i % 4) * 1.2 }; return d; });
+      const crown = block(6.0, 0.9, 6.0, 0, 0.3, 0, mat("#cfeeff"), g); crown.visible = false;
+      g.userData = { wet, pool, deep, sky, gleam, ripples, drops, crown, splashT: -1, goneT: 0 };
     } else if (o.kind === "brokenBridge") {
       block(18.8, 0.24, 12.2, 0, 0.19, 0, mat("#1f74b3"), g);
       block(14.5, 0.26, 2.4, 0, 0.21, 0, mat("#69c2f7"), g);
@@ -1065,10 +1079,25 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
         mesh.userData.bulb.material.color.setHex(lit ? 0xffe46b : 0x4d5669);
         mesh.userData.halo.visible = lit;
       } else if (o.kind === "puddle") {
-        const sx = o.halfW / 6.5;
-        mesh.scale.set(sx, o.done ? 0.2 : 1, 1);
-        mesh.visible = !o.done;
-        mesh.userData.gleam.position.z = Math.sin(time * 3 + o.id) * 0.6;
+        const u = mesh.userData, sx = o.halfW / 6.5;
+        // mopped: it dries away in a moment; walked into: it stays under their feet and splashes up
+        if (o.done && !o.miss) u.goneT += dt;
+        if (o.miss && u.splashT < 0) u.splashT = 0;
+        const dry = Math.max(0, 1 - u.goneT / 0.35);
+        mesh.scale.set(sx * (0.6 + 0.4 * dry), 1, 0.6 + 0.4 * dry);
+        mesh.visible = dry > 0;
+        u.gleam.position.set(-1 + Math.sin(time * 1.3 + o.id) * 2.2, 0.42, -0.5 + Math.sin(time * 3 + o.id) * 0.6);
+        u.gleam.scale.x = (2.4 + Math.sin(time * 5 + o.id) * 0.8) / sx; // (it stays a glint while the puddle stretches)
+        u.ripples.forEach((r, n) => { // rings that spread and thin out, one after the other
+          const f = ((time * 0.55 + n * 0.5 + o.id * 0.13) % 1), R0 = 0.4 + f * 2.8, th = 0.22 * (1 - f) + 0.04;
+          r.userData.bars.forEach((b, i) => { const along = i < 2, sg = i % 2 ? 1 : -1; b.scale.set(along ? th / sx : 2 * R0 / sx, 0.03, along ? 2 * R0 : th); b.position.set(along ? sg * R0 / sx : 0, 0, along ? 0 : sg * R0); });
+          r.visible = f < 0.92;
+        });
+        if (u.splashT >= 0) { // the splash: drops thrown up and out, a crown of spray, then the water settles
+          u.splashT += dt; const t = u.splashT % 0.9, k = t / 0.9, show = u.splashT < 2.7;
+          u.drops.forEach((d) => { d.visible = show; d.position.set((d.userData.dx * k) / sx, 0.4 + d.userData.up * 4 * k * (1 - k), d.userData.dz * k); d.scale.set(1 / sx, 1, 1).multiplyScalar(0.95 * (1 - 0.5 * k)); });
+          u.crown.visible = show && k < 0.5; u.crown.scale.set(6 * (0.6 + k * 1.4) / sx, 0.9 * (1 - k * 1.6), 6 * (0.6 + k * 1.4));
+        }
       } else if (o.kind === "brokenBridge" || o.kind === "bossBridge") {
         const planks = mesh.userData.planks;
         const shown = o.done ? planks.length : Math.floor(frac * planks.length);

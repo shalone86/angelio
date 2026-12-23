@@ -19,6 +19,7 @@ import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
+import { HOME_ROWS, mixCourses, oneRow } from "./home-rows.js";
 import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING, SEASONS, seasonLessons } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
@@ -191,13 +192,12 @@ const mountCourseThumbs = (root) => {
   const stops = [...root.querySelectorAll(".course-thumb-canvas")].map((cv) => mountScene(cv, cv.dataset.scene, { still: true }));
   return () => { for (const stop of stops) stop(); };
 };
-const shelf = (emoji, title, blurb, cards, all) => `
+const shelf = (emoji, title, cards, all) => `
   <section class="shelf">
     <div class="shelf-head">
       <h2 class="shelf-title"><span aria-hidden="true">${emoji}</span> ${title}</h2>
       ${all ? `<a class="btn small see-all" href="#/${["classic", "saints"].includes(all) ? all : `all/${all}`}">See all ▸</a>` : ""}
     </div>
-    <p class="muted shelf-blurb">${blurb}</p>
     <div class="shelf-row">${cards}</div>
   </section>`;
 
@@ -241,22 +241,9 @@ function seasonToday() {
   if (!d) { try { d = localStorage.getItem("watch:date"); } catch { /* none */ } }
   return /^\d{4}-\d{2}-\d{2}$/.test(d ?? "") ? d : new Date();
 }
-// Dec 17 to Christmas Eve: "Christmas is coming!", the lessons to know before the feast (his pick, Dec 19, 2026)
-function comingShelf() {
-  if (!christmasComing(seasonToday())) return "";
-  const cards = COMING.lessons.map((id) => LIB.lessons.find((l) => l.id === id)).filter(Boolean)
-    .map((l) => card(`#/lesson/${l.id}`, l, l.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(l.id).stars)}</span>` : ""));
-  if (!cards.length) return "";
-  return `
-  <section class="shelf season-shelf" style="--season:${COMING.color}" data-season="christmas-coming">
-    <div class="season-head">
-      <h2 class="shelf-title"><span aria-hidden="true">${COMING.emoji}</span> ${esc(COMING.label)}</h2>
-      <button class="btn season-say" data-say="${esc(COMING.line)}" aria-label="Hear it read aloud">🔊 Hear it</button>
-    </div>
-    <p class="shelf-blurb season-line">${esc(COMING.line)}</p>
-    <div class="shelf-row">${cards.join("")}</div>
-  </section>`;
-}
+// Dec 17 to Christmas Eve: the lessons to know before the feast (his pick, Dec 19, 2026), in the season's own row since
+// Dec 23, so the page has one season box, not two. Their course page (#/course/christmas-coming) stays.
+const comingLessons = () => christmasComing(seasonToday()) ? COMING.lessons.map((id) => LIB.lessons.find((l) => l.id === id)).filter(Boolean) : [];
 function seasonShelf() {
   const se = seasonOn(seasonToday());
   if (se.id === "ordinary") return "";
@@ -264,13 +251,14 @@ function seasonShelf() {
   const courses = LIB.courses.filter((c) => matchesSeason(c, se.id) && !(anyNew && isClassicCourse(c, LIB.lessons))), albums = LIB.albums.filter((a) => matchesSeason(a, se.id));
   const lessons = seasonMix(storyOrder(newest(inSeason), se.id));   // Christmas: in story order; the classics only while a season has few new ones
   const songs = newest(LIB.songs).filter((x) => matchesSeason(x, se.id));
-  const cards = [
-    ...(se.id === "advent" ? jesseCard() : []),
-    ...courses.map((c) => courseCard(c, true)),
-    ...albums.map((a) => groupCard(`#/album/${a.id}`, a, LIB.songs, "songs")),
-    ...lessons.map((l) => lessonCard(l, true)),
-    ...songs.map((x) => card(`#/song/${x.id}`, x)),
+  const items = [
+    ...(se.id === "advent" ? jesseCard().map((html) => ({ id: "jesse", html })) : []),
+    ...courses.map((c) => ({ id: `course-${c.id}`, html: courseCard(c, true) })),
+    ...albums.map((a) => ({ id: `album-${a.id}`, html: groupCard(`#/album/${a.id}`, a, LIB.songs, "songs") })),
+    ...lessons.map((l) => ({ id: l.id, html: lessonCard(l, true) })),
+    ...songs.map((x) => ({ id: x.id, html: card(`#/song/${x.id}`, x) })),
   ].slice(0, 12);
+  const cards = oneRow(items, comingLessons().map((l) => ({ id: l.id, html: lessonCard(l, true) }))).map((x) => x.html);
   if (!cards.length) return "";
   const line = vary(`season-${se.id}`, se.lines);
   return `
@@ -328,6 +316,14 @@ function wireSearch() {
 
 // Home remembers where you scrolled, so coming back from a video lands where you were.
 const HOME_SCROLL = "watch:homeScroll";
+// A row on the home page. The Lessons row goes on through every lesson, the courses taking turns; the others show their first 12.
+function homeRow(k) {
+  if (k === "saints") return saintsShelf();
+  if (k === "classic") return classicShelf();
+  const L = LISTS[k], cards = k === "lessons" ? homeLessons().map((l) => lessonCard(l)) : L.cards().slice(0, 12);
+  return cards.length ? shelf(L.emoji, L.title, cards.join(""), k) : "";
+}
+const homeLessons = () => { const saints = saintIds(LIB); return mixCourses(newest(split(LIB).lessons).filter((l) => !saints.has(l.id)), split(LIB).courses); };
 function viewHome() {
   // in a church season (Advent, Christmas, Lent…), the lesson and song of the day come from that season's own, when it has some (his ask, Dec 17)
   const se = seasonOn(seasonToday()), inSeason = (list) => { const fit = se ? list.filter((x) => matchesSeason(x, se.id)) : []; return fit.length ? fit : list; };
@@ -352,9 +348,7 @@ function viewHome() {
         <span class="video-title">${esc(hymn.title)}</span><span class="tag">${hymnTag(hymn)}</span></a>` : ""}
     </section>
     ${seasonShelf()}
-    ${comingShelf()}
-    ${Object.entries(LISTS).map(([k, L]) => shelf(L.emoji, L.title, L.blurb, L.cards().slice(0, 12).join(""), k) + (k === "courses" ? saintsShelf() : "")).join("")}
-    ${classicShelf()}
+    ${HOME_ROWS.map(homeRow).join("")}
     ${stickerBook()}
     ${STICKER_WORLD && !S.stickers().length ? `<p class="center"><a class="btn world-link" href="${STICKER_WORLD}">🌍 Play in Sticker World</a></p>` : ""}`;
   app.querySelector("[data-say]")?.addEventListener("click", (e) => speak(e.currentTarget.dataset.say, { force: true }));
@@ -394,7 +388,7 @@ function viewAll(kind) {
 const saintCard = (c, l) => lessonCard(l).replace(`#/lesson/${l.id}`, `#/course/${c.id}/${l.id}`);
 function saintsShelf() {
   const cards = saintGroups(LIB).flatMap((g) => g.lessons.map((l) => saintCard(g.course, l)));
-  return cards.length ? shelf(SAINTS.emoji, SAINTS.title, SAINTS.blurb, cards.slice(0, 12).join(""), "saints") : "";
+  return cards.length ? shelf(SAINTS.emoji, SAINTS.title, cards.slice(0, 12).join(""), "saints") : "";
 }
 function viewSaints() {
   const groups = saintGroups(LIB), n = groups.reduce((sum, g) => sum + g.lessons.length, 0);
@@ -416,7 +410,7 @@ function viewSaints() {
 
 function classicShelf() {
   const { courses, loose } = split(LIB).classic, cards = [...courses.map((c) => courseCard(c)), ...newest(loose).map((l) => lessonCard(l))];
-  return cards.length ? shelf(CLASSIC.emoji, CLASSIC.title, CLASSIC.blurb, cards.slice(0, 12).join(""), "classic") : "";
+  return cards.length ? shelf(CLASSIC.emoji, CLASSIC.title, cards.slice(0, 12).join(""), "classic") : "";
 }
 function viewClassic() {
   const { courses, loose, lessons } = split(LIB).classic;
