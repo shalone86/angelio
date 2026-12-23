@@ -1,0 +1,350 @@
+# "How We Celebrate" lesson 28, a 3D click-along (Dec 2026). It walks through the Divine Liturgy in a Byzantine church, in order: the incense, the Gospel Book, the gifts, the holy table, Holy Communion.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "A Walk Through the Divine Liturgy"
+slug: a-walk-through-the-divine-liturgy
+status: script
+course: celebrate-3d
+number: 28
+excerpt: >-
+  Come along to a Byzantine church! We walk through the whole Divine Liturgy, step by step, from the incense to Let us go forth in peace. For kids.
+watch_id: a-walk-through-the-divine-liturgy-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, icon-screen, church-walk]
+kicker: How We Celebrate · Church
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "A Walk Through"
+  title: "the Divine Liturgy"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: east-priest-phelonion-idle, size: 1.5, pos: [-0.8, 0, 0], face: 0.3, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+    - { figure: child-idle, size: 1.2, pos: [1.1, 0, 0.1], face: -0.3, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ac0", shoes: "#3a2a20" } }
+    - { kit: veiled-chalice, scale: 2.4, pos: [-0.1, 0.0, 0.62] }
+    - { kit: veiled-diskos, scale: 2.0, pos: [0.46, 0.0, 0.75] }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child, figure: child-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ac0", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "The Divine Liturgy", hidden: true }
+  away:
+    smoke:
+      set: liturgy-walk
+      cast:
+        pr-s: { body: man-beard, figure: east-priest-cense, mark: priest-cense, recolor: { "#3399cc": "#d4a436", "#ffff33": "#d4a436", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        s-mom: { body: woman, figure: woman-idle, mark: row1-d, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        s-boy: { body: child, figure: child-idle, mark: row1-c, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ac0", shoes: "#3a2a20" } }
+        s-a: { body: man, figure: man-idle, mark: row1-b, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#6a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        s-b: { body: child-girl, figure: child-girl-idle, mark: row1-a, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8574a", shoes: "#3a2a20" } }
+        s-c: { body: woman, figure: woman-idle, mark: row2-a, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        s-d: { body: man-beard, figure: man-beard-idle, mark: row2-b, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        s-e: { body: woman, figure: old-woman-idle, mark: row2-c, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        s-f: { body: man, figure: old-man-idle, mark: row2-d, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    begin:
+      set: liturgy-walk
+      cast:
+        pr-t: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: at-table, pose: hold-close, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        t-mom: { body: woman, figure: woman-idle, mark: row1-d, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        t-boy: { body: child, figure: child-idle, mark: row1-c, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ac0", shoes: "#3a2a20" } }
+        t-a: { body: man, figure: man-idle, mark: row1-b, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#6a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        t-b: { body: child-girl, figure: child-girl-idle, mark: row1-a, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8574a", shoes: "#3a2a20" } }
+        t-c: { body: woman, figure: woman-idle, mark: row2-a, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        t-d: { body: man-beard, figure: man-beard-idle, mark: row2-b, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        t-e: { body: woman, figure: old-woman-idle, mark: row2-c, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        t-f: { body: man, figure: old-man-idle, mark: row2-d, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    little:
+      set: liturgy-walk
+      cast:
+        pr-l: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: from-priest, pose: hold-close, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        la-l: { body: child, bob: true, figure: server-candle-idle, mark: from-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        lb-l: { body: child, bob: true, figure: server-candle-idle, mark: from-r, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+    word:
+      set: liturgy-walk
+      cast:
+        pr-d: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: door-priest, pose: hold-close, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        d-mom: { body: woman, figure: woman-idle, mark: row1-d, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        d-boy: { body: child, figure: child-idle, mark: row1-c, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ac0", shoes: "#3a2a20" } }
+        d-a: { body: man, figure: man-idle, mark: row1-b, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#6a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        d-b: { body: child-girl, figure: child-girl-idle, mark: row1-a, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8574a", shoes: "#3a2a20" } }
+        d-c: { body: woman, figure: woman-idle, mark: row2-a, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        d-d: { body: man-beard, figure: man-beard-idle, mark: row2-b, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        d-e: { body: woman, figure: old-woman-idle, mark: row2-c, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        d-f: { body: man, figure: old-man-idle, mark: row2-d, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    great:
+      set: liturgy-walk
+      cast:
+        pr-g: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: from-priest, pose: hold-close, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        la-g: { body: child, bob: true, figure: server-candle-idle, mark: from-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        lb-g: { body: child, bob: true, figure: server-candle-idle, mark: from-r, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+    table:
+      set: liturgy-walk
+      gifts: true
+      cast:
+        pr-h: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: at-table, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        h-mom: { body: woman, figure: woman-idle, mark: row1-d, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        h-boy: { body: child, figure: child-idle, mark: row1-c, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ac0", shoes: "#3a2a20" } }
+        h-a: { body: man, figure: man-idle, mark: row1-b, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#6a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        h-b: { body: child-girl, figure: child-girl-idle, mark: row1-a, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8574a", shoes: "#3a2a20" } }
+        h-c: { body: woman, figure: woman-idle, mark: row2-a, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        h-d: { body: man-beard, figure: man-beard-idle, mark: row2-b, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        h-e: { body: woman, figure: old-woman-idle, mark: row2-c, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        h-f: { body: man, figure: old-man-idle, mark: row2-d, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    lift:
+      set: liturgy-walk
+      gifts: lifted
+      cast:
+        pr-u: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: at-table, pose: hold-close, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        u-mom: { body: woman, figure: woman-idle, mark: row1-d, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        u-boy: { body: child, figure: child-idle, mark: row1-c, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ac0", shoes: "#3a2a20" } }
+        u-a: { body: man, figure: man-idle, mark: row1-b, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#6a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        u-b: { body: child-girl, figure: child-girl-idle, mark: row1-a, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8574a", shoes: "#3a2a20" } }
+        u-c: { body: woman, figure: woman-idle, mark: row2-a, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        u-d: { body: man-beard, figure: man-beard-idle, mark: row2-b, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        u-e: { body: woman, figure: old-woman-idle, mark: row2-c, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        u-f: { body: man, figure: old-man-idle, mark: row2-d, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    come:
+      set: communion-east
+      cast:
+        pr-c: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-c, pose: hold-close, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        c-mom: { body: woman, figure: woman-idle, mark: receiver, pose: arms-crossed, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        c-boy: { body: child, figure: child-idle, mark: next-1, pose: arms-crossed, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ac0", shoes: "#3a2a20" } }
+        c-b: { body: child-girl, figure: child-girl-idle, mark: next-2, pose: arms-crossed, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8574a", shoes: "#3a2a20" } }
+        c-d: { body: man-beard, figure: man-beard-idle, mark: next-4, pose: arms-crossed, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        c-c: { body: woman, figure: woman-idle, mark: next-3, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The kingdom
+  - id: lead-1
+    say: >-
+      Come with me to the Divine Liturgy! Byzantine Catholics have the same Jesus and the same Eucharist as at Mass, with other songs and signs. Let's walk through it! First, the sweet smoke of incense goes up, like our prayers. Everybody stands. Then the priest lifts the Gospel Book, and he sings,
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
+      - { at: Byzantine, dad: hands-back }
+      - { at: First, go: smoke, camera: smoke }
+      - { at: Then the priest, go: begin, camera: inside, holds: { gospel: pr-t } }
+
+  - id: quote-1
+    say: >-
+      Blessed be the kingdom of the Father, and of the Son, and of the Holy Spirit, now and for ever and ever.
+    quote: { cite: "Christ – Our Pascha 358", highlight: "Blessed be the kingdom" }
+    cues:
+      - { at: 0, camera: inside, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      And everybody sings, Amen! It means God's kingdom is really here with us. In the Divine Liturgy we sing almost everything. We pray for peace, and for the whole world. And after each prayer, we sing, Lord, have mercy! We make the sign of the cross many times, too.
+    cues:
+      - { at: 0, camera: inside }
+      - { at: In the Divine, go: smoke, camera: liturgy, holds: { gospel: none } }
+      - { at: We make, go: home, camera: wide, dad: { pose: cross-east, head: ahead }, kid: { pose: cross-east, head: ahead } }
+
+  - id: mercy
+    say: "What do we sing after each prayer? Lord, have mercy, happy birthday, or row your boat?"
+    ask:
+      choose:
+        - { text: "Lord, have mercy", say: "Lord, have mercy" }
+        - { text: "Happy birthday", say: "happy birthday" }
+        - { text: "Row your boat", say: "row your boat" }
+      answer: 1
+      recap: { say: "What do we sing after each prayer? Lord, have mercy, happy birthday, or row your boat?", q: "What do we sing after each prayer?", cues: [{ at: 0, dad: stand, kid: think }, { at: or row, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }]
+
+  # 2. The Little Entrance and the Word
+  - id: lead-2
+    say: >-
+      Lord, have mercy! Next comes the Little Entrance. The candles go first. Then the priest carries out the golden Gospel Book. It's like Jesus walking in to teach us! So we bow our heads, and we sing,
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: stand }
+      - { at: Next comes, go: little, camera: carry, holds: { gospel: pr-l }, la-l: { walk: light-l, speed: 0.5 }, lb-l: { walk: light-r, speed: 0.75 }, pr-l: { walk: carrier, speed: 0.45 } }
+
+  - id: quote-2
+    say: >-
+      Come, let us worship and fall down before Christ.
+    quote: { cite: "Christ – Our Pascha 361", highlight: "let us worship" }
+    cues:
+      - { at: 0, camera: carry, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Then we sing with the angels: Holy God, Holy and Mighty, Holy and Immortal, have mercy on us! We listen to a letter from one of the apostles. And then the priest reads the Gospel, the words of Jesus. We bow our heads to listen. After that, he helps us understand what we heard.
+    cues:
+      - { at: 0, go: word, camera: reading, holds: { gospel: pr-d } }
+      - { at: We bow, d-mom: { head: down }, d-boy: { head: down }, d-a: { head: down }, d-b: { head: down }, d-c: { head: down }, d-d: { head: down }, d-e: { head: down }, d-f: { head: down } }
+      - { at: After that, go: home, camera: wide, holds: { gospel: none }, dad: hands-back, kid: { pose: hands-back, head: ahead } }
+
+  - id: book
+    say: "What does the priest carry in the Little Entrance? A ladder, a birthday cake, or the Gospel Book?"
+    ask:
+      choose:
+        - { text: "A ladder", say: "A ladder" }
+        - { text: "A birthday cake", say: "a birthday cake" }
+        - { text: "The Gospel Book", say: "the Gospel Book" }
+      answer: 3
+      recap: { say: "What does the priest carry in the Little Entrance? A ladder, a birthday cake, or the Gospel Book?", q: "What does the priest carry in the Little Entrance?", cues: [{ at: 0, dad: hands-back, kid: stand }, { at: or the Gospel, s1: think }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: stand, head: ahead } }]
+
+  # 3. The Great Entrance and the holy table
+  - id: lead-3
+    say: >-
+      The Gospel Book! Later comes the Great Entrance. Now the priest carries the bread and the wine, covered with beautiful veils. We sing a song about the cherubim. They are angels! The song says, put away all your worries, so that
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: stand }
+      - { at: Later comes, go: great, camera: carry, holds: { gifts: pr-g }, la-g: { walk: light-l, speed: 0.5 }, lb-g: { walk: light-r, speed: 0.75 }, pr-g: { walk: carrier, speed: 0.45 } }
+
+  - id: quote-3
+    say: >-
+      we may receive the King of all
+    quote: { cite: "Christ – Our Pascha 371", highlight: "the King of all" }
+    cues:
+      - { at: 0, camera: carry, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      The King is Jesus! The priest sets the gifts on the holy table. He gives thanks to God the Father. He says the words of Jesus: This is my body. This is my blood. And he asks the Father to send the Holy Spirit. Now the bread and wine are truly Jesus! We bow low, and we worship him.
+    cues:
+      - { at: 0, go: table, camera: inside, holds: { gifts: none } }
+      - { at: We bow, go: home, camera: wide, dad: { pose: pray-standing, head: down }, kid: { pose: pray-standing, head: down } }
+
+  - id: king
+    say: "Who is the King of all? King David, Jesus, or the king of the jungle?"
+    ask:
+      choose:
+        - { text: "King David", say: "King David" }
+        - { text: "Jesus", say: "Jesus" }
+        - { text: "The king of the jungle", say: "the king of the jungle" }
+      answer: 2
+      recap: { say: "Who is the King of all? King David, Jesus, or the king of the jungle?", q: "Who is the King of all?", cues: [{ at: 0, dad: point, kid: hands-back }, { at: or the king, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: { pose: point, head: ahead }, kid: { pose: hands-back, head: ahead } }]
+
+  # 4. Communion, and we go forth
+  - id: lead-4
+    say: >-
+      Jesus! Next, we sing the Our Father. Then the priest lifts up the holy bread, and he calls out,
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: stand }
+      - { at: Next, dad: pray-standing, kid: pray-standing }
+      - { at: Then the priest, go: lift, camera: inside, holds: { lamb: pr-u } }
+
+  - id: quote-4
+    say: >-
+      The holy Things for the holy!
+    quote: { cite: "Christ – Our Pascha 386", highlight: "for the holy" }
+    cues:
+      - { at: 0, camera: inside, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      And we answer, One is holy, one is Lord, Jesus Christ! Then we come up with our arms crossed over our hearts. The priest gives us Holy Communion with a golden spoon. Even babies can receive Jesus! At the end, we say thank you, and we hear, Let us go forth in peace. So we go out, and we do good things for God.
+    cues:
+      - { at: 0, camera: inside }
+      - { at: Then we come, go: come, camera: communion, holds: { chalice: pr-c, lamb: none } }
+      - { at: Even babies, holds: { baby: c-c } }
+      - { at: At the end, go: home, camera: wide, dad: hands-back, kid: { pose: stand, head: ahead } }
+      - { at: So we go, dad: point, kid: wave }
+
+  - id: arms
+    say: "How do we hold our arms when we come up for Holy Communion? In our pockets, up in the air, or crossed over our hearts?"
+    ask:
+      choose:
+        - { text: "In our pockets", say: "In our pockets" }
+        - { text: "Up in the air", say: "up in the air" }
+        - { text: "Crossed over our hearts", say: "crossed over our hearts" }
+      answer: 3
+      recap: { say: "How do we hold our arms when we come up for Holy Communion? In our pockets, up in the air, or crossed over our hearts?", q: "How do we hold our arms when we come up for Holy Communion?", cues: [{ at: 0, dad: think, kid: hands-back }, { at: or crossed, s1: arms-crossed }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }]
+
+  # teach: the child is the teacher
+  - id: teach
+    say: "Crossed over our hearts! Now you're the teacher. Your class wants to know what happens at the Divine Liturgy. Which sentence goes on the board? We welcome Jesus, our King, we watch a puppet show, or we take a test?"
+    ask:
+      choose:
+        - { text: "We welcome Jesus, our King.", say: "We welcome Jesus" }
+        - { text: "We watch a puppet show.", say: "we watch a puppet show" }
+        - { text: "We take a test.", say: "or we take a test" }
+      answer: 1
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? In the Divine Liturgy, nobody ever sings."
+        q: "True or false? In the Divine Liturgy, nobody ever sings."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, dad: think, kid: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: hands-back, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: "Great remembering! This week, sing Lord, have mercy with your family. See you next time!"
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: "This week", dad: point, kid: hands-back }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: ccc-a, label: "Catechism of the Catholic Church (1345-1355)", url: "https://www.vatican.va/archive/ENG0015/__P40.HTM" }
+  - { id: ccc-b, label: "Catechism of the Catholic Church (1382-1401)", url: "https://www.vatican.va/archive/ENG0015/__P42.HTM" }
+  - { id: ccc-c, label: "Catechism of the Catholic Church (1328-1332)", url: "https://www.vatican.va/archive/ENG0015/__P3Y.HTM" }
+  - { id: ccc-d, label: "Catechism of the Catholic Church (1356-1381)", url: "https://www.vatican.va/archive/ENG0015/__P41.HTM" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+
+claims:
+  - says: "The Divine Liturgy begins with incense and the blessing of the kingdom, and we answer the litany with Lord, have mercy."
+    in: [lead-1, quote-1, explain-1, mercy]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 354", text: 'the smoke of the incense signifies our prayers rising to God' }
+      - { from: cop, cite: "Christ – Our Pascha 358", text: 'Blessed be the kingdom of the Father, and of the Son, and of the Holy Spirit, now and for ever and ever.' }
+      - { from: cop, cite: "Christ – Our Pascha 359", text: 'repeated by the faithful as the community’s response to the petitions' }
+  - says: "The Little Entrance with the Gospel Book, the Thrice-Holy Hymn, the Epistle, the Gospel and the homily."
+    in: [lead-2, quote-2, explain-2, book]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 361", text: 'Come, let us worship and fall down before Christ.' }
+      - { from: cop, cite: "Christ – Our Pascha 364", text: 'Holy God, Holy and Mighty, Holy and Immortal, have mercy on us.' }
+      - { from: cop, cite: "Christ – Our Pascha 356", text: 'Christ feeds us first with his Word' }
+  - says: "The Great Entrance, the Cherubic Hymn, and the Anaphora."
+    in: [lead-3, quote-3, explain-3, king]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 371", text: 'we may receive the King of all' }
+      - { from: cop, cite: "Christ – Our Pascha 372", text: 'he transfers the gifts, prepared on the Proskomide' }
+      - { from: cop, cite: "Christ – Our Pascha 377", text: 'This is my Body; this is my Blood' }
+  - says: "The Our Father, the holy Things for the holy, Communion with crossed arms, and we go forth in peace."
+    in: [lead-4, quote-4, explain-4, arms]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 386", text: 'The holy Things for the holy!' }
+      - { from: cop, cite: "Christ – Our Pascha 386", text: 'One is holy, one is Lord, Jesus Christ.' }
+      - { from: cop, cite: "Christ – Our Pascha 389", text: 'hands crossed on their breast' }
+      - { from: cop, cite: "Christ – Our Pascha 391", text: 'Let us go forth in peace.' }
