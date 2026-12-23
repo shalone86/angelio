@@ -149,6 +149,17 @@ test("grade 1 missing digits stay 1st grade size: adding a one-digit number, one
   }
 });
 
+test("grade 1 add three stays 1st grade size: one-digit numbers (and at most one two-digit one), one trade", () => {
+  for (const s of play.filter((x) => x.world === 1 && (x.kind === "add3" || x.kind === "review"))) {
+    for (let seed = 1; seed <= SEEDS; seed++) {
+      for (const it of makeStage(s, seed).filter((x) => x.type === "add3")) {
+        assert.ok(it.nums.filter((n) => n >= 10).length <= 1, `${s.id} seed ${seed}: ${it.nums}`);
+        assert.ok(it.nums.reduce((a, b) => a + b, 0) < 100);
+      }
+    }
+  }
+});
+
 test("check-with-the-opposite problems: the mat sum is the opposite, and wrong claims are the classic slip", () => {
   let wrong = 0, right = 0;
   for (const s of play.filter((x) => x.kind === "check")) {

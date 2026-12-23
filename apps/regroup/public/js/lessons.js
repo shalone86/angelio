@@ -166,6 +166,17 @@ function kindCard(stage, w) {
         voice: "Listen to the story. Do things get put together, so we add? Or do some go away, so we take away? Words like in all and together mean add. Words like left and gave away mean take away. Then we solve it on the mat.",
       };
     case "add3":
+      if (stage.world === 1) return {
+        emoji: w.emoji,
+        title: "Adding three numbers",
+        rule: `Add the <b>ones</b> first, all three numbers. If they make 10 or more, trade 1 ten!`,
+        exampleHtml: `
+          <p class="lesson-problem">${colored(24, 2)} + ${c(0, "7")} + ${c(0, "5")}</p>
+          ${step(`${c(0, "4 + 7 + 5 = 16")} ${name(0)}`)}
+          ${step(`Write 6, and trade <b>1</b> ${c(1, "ten")} ⬅`)}
+          ${step(`${c(1, "2 + 1 = 3")} ✅ 36!`)}`,
+        voice: "Add the ones first, all three numbers. Four plus seven plus five is sixteen. Write six, and trade one ten. Then two plus one is three. The answer is thirty-six!",
+      };
       return {
         emoji: w.emoji,
         title: "Adding three numbers",

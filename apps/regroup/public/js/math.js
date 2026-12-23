@@ -391,7 +391,23 @@ export const STORY_TEMPLATES = STORIES;
 
 // ───────────────────────── adding three numbers ─────────────────────────
 
+/** Grade 1 "Add three" (no blocks): three one-digit numbers that make 10 to 20 (7 + 5 + 8), then a two-digit number and two one-digit ones (24 + 7 + 5). Always one trade. */
+function makeAdd3Grade1(index, rand) {
+  for (let tries = 0; tries < 20000; tries++) {
+    const nums = index < 4
+      ? [randInt(rand, 2, 9), randInt(rand, 2, 9), randInt(rand, 2, 9)]
+      : [randInt(rand, 11, 79), randInt(rand, 2, 9), randInt(rand, 2, 9)];
+    const total = nums[0] + nums[1] + nums[2];
+    if (index < 4 && (total < 10 || total > 20)) continue;
+    const pl = addNPlan(nums, 2);
+    if (pl.overflow || pl.cols[0].carryOut !== 1) continue;
+    return { type: "add3", nums: index < 4 ? shuffle(nums, rand) : nums, places: 2 };
+  }
+  return { type: "add3", nums: [7, 5, 8], places: 2 };
+}
+
 function makeAdd3(stage, index, rand) {
+  if (stage.world === 1) return makeAdd3Grade1(index, rand);
   const P = stage.places;
   const hi = Math.floor((10 ** P - 1) / 3);
   for (let tries = 0; tries < 20000; tries++) {
