@@ -44,6 +44,8 @@ const SET_MODELS = {
     'supper-strawberry-cake', 'supper-fruit-bowl', 'supper-braided-bread', 'supper-berry-pie', 'supper-varenyky', 'dish-hildegard-tea', 'dish-citrus-spritzer', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-bread-basket', 'lesson-prayer-rope', 'lesson-big-rosary', 'lesson-holy-water-font', 'lesson-christ-icon'],
   'believe-party': ['lesson-christ-icon', 'town-house-cottage', 'town-house-corner', 'town-house-twin-chimney', 'town-house-tall', 'garden-butterfly', 'supper-pizza', 'supper-tacos', 'supper-corn', 'supper-braided-bread', 'supper-fruit-bowl', 'lesson-flower-vase', 'dish-citrus-spritzer',
     'lesson-lake-boat', 'lesson-peters-keys', 'lesson-loaves-fish', 'lesson-bread-basket'],
+  'live-party': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall',
+    'supper-borscht', 'supper-tacos', 'supper-varenyky', 'supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'supper-spaghetti', 'supper-corn', 'supper-roast-chicken', 'dish-citrus-spritzer', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-bread-basket'],
   'cloister-class': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'spring-garden': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'mercy-street': ['town-house-cottage', 'town-house-twin-chimney', 'town-house-narrow-box', 'town-house-stacked-annex', 'town-house-corner'],
