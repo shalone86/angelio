@@ -2989,6 +2989,37 @@ def deacon_candle_poses():
 
 MAKERS["deacon-candle-poses"] = deacon_candle_poses
 
+# ---- The Early Church: The Martyrs, Saint Perpetua (Dec 23, 2026) --------------------------------------------------
+def felicity():
+    """Saint Felicity of Carthage, Perpetua's friend: his veiled woman in a plain oat-colored tunic with a rope belt and a soft
+    green veil. Skin and hair stay his markers (each lesson picks them)."""
+    h, k, p, fs = woman_veil()
+    COLORS = {"#f4efe6": "#7fa590", DRESS: "#d9c296", SHOES: "#7a5232", BELT: "#8a5f38"}
+    return h, k, p, [[(x, y, z, COLORS.get(c, c)) for x, y, z, c in f] for f in fs]
+
+
+def perpetua_father():
+    """Perpetua's father, a Roman of Carthage: his bearded man in a white toga with a dark red band across it. Skin and hair stay
+    his markers (gray hair comes from the lesson's look)."""
+    BAND = "#8c2b3a"
+    return clergy(["#efe8d8", "#f6f1e4", "#f6f1e4", "#f6f1e4"], "#e3d9c2", beard=True, chest={(2, 3, 2): BAND, (3, 3, 1): BAND, (4, 3, 0): BAND})
+
+
+def perpetua_poses():
+    """saint-perpetua-idle on his whole pose sheet (the same colors on every frame), so she can point, kneel and sit."""
+    h, k, p, fs = read("woman-poses")
+    out = []
+    for f in fs:
+        top = head_at(f)[0]
+        out.append([(x, y, z, ("#e3b341" if z == top - 1 and y == 2 else "#e6d2a2" if (z >= top - 1 or y >= 5) else "#2b1d14")
+                     if c == HAIR else "#6b3fa0" if c in (DRESS, SHOES) else "#e3b341" if c == BELT else c)
+                    for x, y, z, c in f if c != INSIDE])
+    return h, k, p, out
+
+
+MAKERS.update({"saint-felicity-idle": felicity, "perpetua-father-idle": perpetua_father,
+               "saint-perpetua-poses": perpetua_poses})
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

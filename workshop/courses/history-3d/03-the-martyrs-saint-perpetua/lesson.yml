@@ -1,0 +1,354 @@
+# "The Early Church" lesson 3, a 3D click-along (Dec 2026). Home base is Grandpa's study. It cuts away to Carthage in Africa, a house under
+# guard, a small pool in its courtyard, a dark prison, Perpetua's dream of the golden ladder, the friends in the morning light, a grave
+# of the martyrs, and the altars of East and West. Their deaths are told gently: nothing of them is shown or described.
+# No intro or outro. Computer voice.
+title: "The Martyrs: Saint Perpetua"
+slug: the-martyrs-saint-perpetua
+status: draft
+course: history-3d
+number: 3
+excerpt: >-
+  Martyr means witness. Perpetua was a young mother in Africa who told the truth about Jesus, and she wrote it in her diary. For kids.
+watch_id: history-the-martyrs-3d
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, christmas, after-christmas, life-of-jesus, ascension, pentecost, risen, the-church, how-we-live, mercy, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs]
+kicker: The Early Church · Lesson 3
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  title: "Saint Perpetua"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.45
+  lower: 20
+  hero:
+    - { kit: carthage-window, scale: 1.0, pos: [0, -0.25, -0.9] }
+    - { figure: saint-perpetua-idle, size: 2.1, pos: [-0.5, 0, 0.1], face: 0.25, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+    - { kit: thumb-halo, v: 0.2625, pos: [-0.5, 0, 0.1], face: 0.25 }
+    - { kit: little-pitcher, scale: 1.9, pos: [0.85, 0, 0.35], face: 0.3 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#3f8a5a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", dress: "#e8b030", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#c88a48", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4a6ab0", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Saint Perpetua" }
+
+  away:
+    carthage:
+      set: carthage
+      cast:
+        perpetua: { body: woman, figure: saint-perpetua-idle, poses: { sheet: saint-perpetua-poses }, mark: mother, pose: hold-low, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        felicity: { body: woman, figure: saint-felicity-idle, mark: friend, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        t1: { body: man-beard, figure: joseph-idle, mark: t1, pose: hands-back, recolor: { "#b8863b": "#d8a04a", "#3f6b4a": "#f0e6d0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e" } }
+        t2: { body: woman, figure: woman-veil-idle, mark: t2, recolor: { "#f4efe6": "#d8785a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", dress: "#2f6a8a", belt: "#e2b444", shoes: "#5a4030" } }
+        tk1: { body: child, figure: samuel-idle, mark: k1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        tk2: { body: child-girl, figure: child-girl-idle, mark: k2, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e8b030", shoes: "#5a4030" } }
+    house:
+      set: perpetua-house
+      cast:
+        perpetua-h: { body: woman, figure: saint-perpetua-idle, poses: { sheet: saint-perpetua-poses }, mark: perpetua, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        father: { body: man-beard, figure: perpetua-father-idle, mark: father, pose: hold-out, look: { hair: "#a8a4a0", eyes: "#2a1a10", skin: "#9a6a44" } }
+        felicity-h: { body: woman, figure: saint-felicity-idle, mark: f1, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        revocatus-h: { body: man-beard, figure: joseph-idle, mark: f2, pose: hands-back, recolor: { "#b8863b": "#b8693e", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        guard-1: { body: man, figure: roman-soldier-idle, mark: guard-1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        guard-2: { body: man, figure: roman-soldier-idle, mark: guard-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+    font:
+      set: carthage-font
+      cast:
+        priest-f: { body: man-beard, figure: joseph-idle, mark: b1, pose: hold-out, recolor: { "#b8863b": "#fbf6ea", "#3f6b4a": "#f0e8d6", "#5a3b26": "#c89a4a" }, look: { hair: "#8a847c", eyes: "#2a1a10", skin: "#b07a4a" } }
+        deacon-f: { body: man-beard, figure: joseph-idle, mark: b2, pose: hold-out, recolor: { "#b8863b": "#fbf6ea", "#3f6b4a": "#f0e8d6", "#5a3b26": "#c89a4a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        perpetua-f: { body: woman, figure: saint-perpetua-idle, poses: { sheet: saint-perpetua-poses }, mark: c1, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        felicity-f: { body: woman, figure: saint-felicity-idle, mark: c2, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        revocatus-f: { body: man-beard, figure: joseph-idle, mark: w1, pose: pray-standing, recolor: { "#b8863b": "#b8693e", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        mother-f: { body: woman, figure: woman-veil-idle, mark: w2, pose: pray-standing, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#6a625c", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a7a5a", belt: "#e2b444", shoes: "#5a4030" } }
+        saturninus-f: { body: man, figure: man-idle, mark: w3, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5e3a26", shirt: "#6a7a3a", belt: "#8a3a2a", shoes: "#5a4030" } }
+    prison:
+      set: carthage-prison
+      cast:
+        perpetua-p: { body: woman, figure: saint-perpetua-idle, poses: { sheet: saint-perpetua-poses }, mark: perpetua, pose: sit-long, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        felicity-p: { body: woman, figure: saint-felicity-idle, mark: felicity, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        revocatus-p: { body: man-beard, figure: joseph-idle, mark: f1, pose: hands-back, recolor: { "#b8863b": "#b8693e", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        tertius: { body: man-beard, figure: joseph-idle, mark: d1-in, pose: hold-out, recolor: { "#b8863b": "#fbf6ea", "#3f6b4a": "#f0e8d6", "#5a3b26": "#a8322a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        pomponius: { body: man-beard, figure: joseph-idle, mark: d2-in, pose: hold-out, recolor: { "#b8863b": "#fbf6ea", "#3f6b4a": "#f0e8d6", "#5a3b26": "#a8322a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        gran-p: { body: woman, figure: woman-veil-idle, mark: gran-in, pose: hold-low, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#6a625c", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a7a5a", belt: "#e2b444", shoes: "#5a4030" } }
+    dream:
+      set: ladder-dream
+      cast:
+        perpetua-d: { body: woman, figure: saint-perpetua-idle, poses: { sheet: saint-perpetua-poses }, mark: perpetua, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        shepherd: { body: man-beard, figure: jesus-risen-idle, mark: shepherd, pose: hold-out, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    dawn:
+      set: dawn-court
+      cast:
+        perpetua-m: { body: woman, figure: saint-perpetua-idle, poses: { sheet: saint-perpetua-poses }, mark: f1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        felicity-m: { body: woman, figure: saint-felicity-idle, mark: f2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        revocatus-m: { body: man-beard, figure: joseph-idle, mark: f3, recolor: { "#b8863b": "#b8693e", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        saturus-m: { body: man-beard, figure: joseph-idle, mark: f4, pose: hands-back, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        saturninus-m: { body: man, figure: man-idle, mark: f5, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5e3a26", shirt: "#6a7a3a", belt: "#8a3a2a", shoes: "#5a4030" } }
+        brother-m: { body: man-beard, figure: joseph-idle, mark: f6, pose: hands-back, recolor: { "#b8863b": "#8a4a5a", "#3f6b4a": "#e8dcc0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a3a" } }
+    grave:
+      set: martyrs-grave
+      cast:
+        g1: { body: woman, figure: woman-veil-idle, mark: p1, pose: pray-standing, recolor: { "#f4efe6": "#7a9ab8" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", dress: "#c8885a", belt: "#e2b444", shoes: "#5a4030" } }
+        g2: { body: man-beard, figure: joseph-idle, mark: p2, pose: pray-standing, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#e0d0b0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        g3: { body: man-beard, figure: joseph-idle, mark: p3, pose: pray-standing, recolor: { "#b8863b": "#3f6a8a", "#3f6b4a": "#e8dcc0" }, look: { hair: "#b8b4ac", eyes: "#2a1a10", skin: "#a8703e" } }
+        g4: { body: woman, figure: woman-veil-idle, mark: p4, pose: pray-standing, recolor: { "#f4efe6": "#e8c890" }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a3a3a", belt: "#e2b444", shoes: "#5a4030" } }
+        g5: { body: child, figure: samuel-idle, mark: p5, pose: kneel, poses: { sheet: child-poses }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        g6: { body: child-girl, figure: child-girl-idle, mark: p6, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e2b890", dress: "#5a8a6a", shoes: "#5a4030" } }
+    altars:
+      set: two-holy-tables
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-e, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        priest-w: { body: man, figure: priest-mass-orans, mark: priest-w, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", chasuble: "#b8323a" } }
+        a1: { body: woman, figure: woman-veil-idle, mark: e1, pose: pray-standing, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f6a9a", belt: "#e2b444", shoes: "#3a2a20" } }
+        a2: { body: child, figure: child-idle, mark: e2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e2b890", shirt: "#c84a3a", shoes: "#3a2a20" } }
+        a3: { body: man, figure: man-idle, mark: w1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5e3a26", shirt: "#4a7a5a", belt: "#3a2820", shoes: "#2e2420" } }
+        perpetua-s: { body: woman, figure: saint-perpetua-idle, poses: { sheet: saint-perpetua-poses }, mark: saint-1, hidden: true, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        felicity-s: { body: woman, figure: saint-felicity-idle, mark: saint-2, hidden: true, pose: pray-standing, halo: add, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  # 1. What a martyr is
+  - id: lead-1
+    say: Welcome, dear friends! Long ago, the emperor of Rome made a hard law. Nobody was allowed to become a Christian! But many people loved Jesus more than anything. We call them martyrs. The Catechism says
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Long ago, camera: talk, ease: 4, grandpa: stand }
+      - { at: Nobody was, grandpa: think, kid: stand }
+      - { at: But many, grandpa: hands-back }
+      - { at: The Catechism, grandpa: point }
+
+  - id: quote-1
+    say: Martyrdom is the supreme witness given to the truth of the faith
+    quote: { cite: Catechism 2473, highlight: supreme witness }
+    cues:
+      - { at: 0, card: quote, grandpa: hands-back, kid: think }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Martyr means witness: someone who tells the truth about Jesus, even when it costs everything. About the year two hundred and three,
+      in the sunny city of Carthage, in Africa, there lived a young mother named Perpetua. She was getting ready to be baptized, with her friend Felicity.
+    cues:
+      - { at: 0, grandpa: stand, kid: hands-back }
+      - { at: About the, go: carthage, camera: card, holds: { baby: perpetua } }
+      - { at: there lived, camera: wide, ease: 5 }
+      - { at: with her, perpetua: { head: left }, felicity: { pose: hands-back, head: right } }
+
+  - id: martyr-q
+    say: "What does the word martyr mean? A soldier with a shield, a witness, or a sailor on a boat?"
+    ask:
+      choose:
+        - { text: "A soldier with a shield", say: "A soldier with a shield" }
+        - { text: "A witness", say: "a witness" }
+        - { text: "A sailor on a boat", say: "a sailor on a boat" }
+      answer: 2
+      recap: { say: "What does the word martyr mean? A soldier with a shield, a witness, or a sailor on a boat?", q: "What does the word martyr mean?", cues: [{ at: 0, grandpa: hands-back, kid: think }, { at: a witness, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  # 2. The little pitcher
+  - id: lead-2
+    say: >-
+      Then soldiers came to guard Perpetua and her friends. Her father loved her, and he was afraid. Just say you are not a Christian, he begged.
+      Perpetua pointed to a little pitcher. Can it be called anything else, she asked? No, he said. Then she told him
+    cues:
+      - { at: 0, go: house, camera: wide }
+      - { at: Just say, father: { pose: hold-out, head: ahead } }
+      - { at: Perpetua pointed, perpetua-h: point, light: pitcher.shine }
+      - { at: "No, he", father: hands-back }
+      - { at: Then she, camera: card, ease: 5, perpetua-h: { pose: stand, head: ahead } }
+
+  - id: quote-2
+    say: Neither can I call myself anything else than what I am, a Christian.
+    quote: { cite: "Saint Perpetua's diary", highlight: a Christian }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      A few days later, Perpetua and Felicity were baptized! Perpetua wrote about it all in her diary, and we can still read her words today!
+    cues:
+      - { at: 0, go: font, camera: wide, light: font.pour, holds: { jug1: priest-f, jug2: deacon-f } }
+      - { at: Perpetua wrote, camera: diary, ease: 5, light: font.diary }
+
+  - id: pitcher-q
+    say: "What did Perpetua use to teach her father? A little pitcher, a big drum, or a red kite?"
+    ask:
+      choose:
+        - { text: "A little pitcher", say: "A little pitcher" }
+        - { text: "A big drum", say: "a big drum" }
+        - { text: "A red kite", say: "a red kite" }
+      answer: 1
+      recap: { say: "What did Perpetua use to teach her father? A little pitcher, a big drum, or a red kite?", q: "What did Perpetua use to teach her father?", cues: [{ at: 0, grandpa: think, kid: hands-back }, { at: a big drum, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  # 3. The golden ladder
+  - id: lead-3
+    say: >-
+      After that, soldiers took them to a dark prison, and at first Perpetua was afraid. But two deacons came to help, and she could hold her baby again.
+      One night she had a dream: a golden ladder, reaching all the way up to heaven! Later, she told her brother and a friend
+    cues:
+      - { at: 0, go: prison, camera: wide, holds: { baby: gran-p, lamp: tertius, bread: pomponius }, perpetua-p: { eyes: sad } }
+      - { at: But two, tertius: { walk: d1, speed: 1.5 }, pomponius: { walk: d2, speed: 1.5 }, gran-p: { walk: gran, speed: 1.7 }, light: prison.warm }
+      - { at: and she could, perpetua-p: { pose: hold-low, eyes: normal } }
+      - { at: her baby, holds: { baby: perpetua-p } }
+      - { at: One night, go: dream, camera: wide, light: ladder.shine, perpetua-d: { head: up } }
+      - { at: reaching all, camera: garden, ease: 5 }
+      - { at: Later, go: dawn, camera: card, perpetua-m: hold-low }
+
+  - id: quote-3
+    say: Stand fast in the faith, and love one another
+    quote: { cite: "Saint Perpetua", highlight: love one another }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Perpetua, Felicity, and their friends stayed true to Jesus. They gave each other the kiss of peace, and they gave their lives for him.
+      They trusted the promise of Jesus: he will raise us up on the last day.
+    cues:
+      - { at: 0, camera: wide, ease: 5, light: dawn.light, perpetua-m: stand }
+      - { at: They gave, perpetua-m: { head: left }, felicity-m: { head: right }, revocatus-m: { head: right }, saturus-m: { head: left } }
+      - { at: and they, perpetua-m: { pose: pray-standing, head: ahead }, felicity-m: { pose: pray-standing, head: ahead }, revocatus-m: { pose: pray-standing, head: ahead }, saturus-m: { pose: pray-standing, head: ahead }, saturninus-m: pray-standing, brother-m: pray-standing }
+      - { at: he will, perpetua-m: { head: up }, felicity-m: { head: up } }
+
+  - id: ladder-q
+    say: "What did Perpetua see in her dream? A flying ship, a talking fish, or a golden ladder up to heaven?"
+    ask:
+      choose:
+        - { text: "A flying ship", say: "A flying ship" }
+        - { text: "A talking fish", say: "a talking fish" }
+        - { text: "A golden ladder up to heaven", say: "a golden ladder up to heaven" }
+      answer: 3
+      recap: { say: "What did Perpetua see in her dream? A flying ship, a talking fish, or a golden ladder up to heaven?", q: "What did Perpetua see in her dream?", cues: [{ at: 0, grandpa: stand, kid: stand }, { at: a talking, s2: think, s1: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: stand }
+
+  # 4. The Church remembers
+  - id: lead-4
+    say: >-
+      The Church has never forgotten the martyrs. Christians prayed at their graves, and the Church still does something special for them. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: grave, camera: wide }
+      - { at: An Eastern, go: altars, camera: card }
+
+  - id: quote-4
+    say: Relics of holy martyrs are also mounted into the Holy Table
+    quote: { cite: "Christ – Our Pascha 587", highlight: Relics of holy martyrs }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      The Holy Table is the altar. A relic is something left from a saint, kept with great love. And at Mass, in a very old Roman prayer,
+      the priest can say their names: Felicity, Perpetua! Eastern and Roman Catholics both ask the martyrs to pray for us.
+    cues:
+      - { at: 0, camera: wide, ease: 5 }
+      - { at: A relic, light: tables.relics }
+      - { at: And at, priest-e: { head: right } }
+      - { at: "Felicity,", light: tables.saints, show: [perpetua-s, felicity-s] }
+
+  - id: pray-q
+    say: "True or false? We ask the martyrs to pray for us."
+    ask:
+      q: "True or false? We ask the martyrs to pray for us."
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. Why was Perpetua so brave? Which sentence goes on the board? She was very tall. She loved Jesus. Or, she had a sword?
+    ask:
+      choose:
+        - { text: "She was very tall.", say: "She was very tall" }
+        - { text: "She loved Jesus.", say: "She loved Jesus" }
+        - { text: "She had a sword.", say: "she had a sword" }
+      answer: 2
+      write: board
+      hold: 4
+      then: { kid: reach, s1: hands-back }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: Why was, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: She loved, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: stand, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: >-
+      Great remembering! This week, tell someone, I am a Christian! Or, if you are not baptized yet, tell Jesus that you love him.
+      Saint Perpetua and Saint Felicity, pray for us!
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, pose: stand }, s2: { walk: end-b, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: Saint Perpetua, grandpa: pray-standing, kid: pray-standing, s1: pray-standing, s2: pray-standing }
+
+sources:
+  - { id: passion, label: "The Passion of the Holy Martyrs Perpetua and Felicitas (her diary)", url: "https://www.newadvent.org/fathers/0324.htm" }
+  - { id: ce-perpetua, label: "Catholic Encyclopedia: Saints Felicitas and Perpetua", url: "https://www.newadvent.org/cathen/06029a.htm" }
+  - { id: witness, label: "Catechism of the Catholic Church (martyrs)", url: "https://www.vatican.va/archive/ENG0015/__P8J.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: The emperor made it against the law to become a Christian. A martyr is a witness to Jesus.
+    in: [lead-1, quote-1, explain-1, martyr-q]
+    quotes:
+      - { from: ce-perpetua, cite: "Catholic Encyclopedia, Saints Felicitas and Perpetua", text: "all imperial subjects were forbidden under severe penalties to become Christians" }
+      - { from: witness, cite: CCC 2473, text: "Martyrdom is the supreme witness given to the truth of the faith" }
+    note: The year 203 and Carthage are in the Catholic Encyclopedia. The word martyr is Greek for witness.
+  - says: Under guard, Perpetua told her father, with a little pitcher, that she could be called nothing but a Christian. A few days later the friends were baptized.
+    in: [lead-2, quote-2, explain-2, pitcher-q]
+    quotes:
+      - { from: passion, cite: "Passion of Perpetua, chapter 1", text: "Neither can I call myself anything else than what I am, a Christian" }
+      - { from: passion, cite: "Passion of Perpetua, chapter 1", text: "In that same interval of a few days we were baptized" }
+      - { from: ce-perpetua, cite: "Catholic Encyclopedia, Saints Felicitas and Perpetua", text: "the five catechumens were baptized" }
+    note: The father's words are told in our own words. The pool in the courtyard is imagined; the diary does not say where they were baptized.
+  - says: In prison two deacons helped, and she could keep her baby with her. She dreamed of a golden ladder up to heaven.
+    in: [lead-3, ladder-q]
+    quotes:
+      - { from: passion, cite: "Passion of Perpetua, chapter 1", text: "the blessed deacons who ministered to us" }
+      - { from: passion, cite: "Passion of Perpetua, chapter 1", text: "I obtained for my infant to remain in the dungeon with me" }
+      - { from: passion, cite: "Passion of Perpetua, chapter 1", text: "I saw a golden ladder of marvellous height, reaching up even to heaven" }
+    note: The dream also has a dragon and weapons beside the ladder; these are left out. In the garden she saw a shepherd with white hair; ours is Jesus, the Good Shepherd, as he looks in the other lessons.
+  - says: She told her brother and a friend to stand fast and love one another. The friends gave each other the kiss of peace and gave their lives for Jesus.
+    in: [lead-3, quote-3, explain-3]
+    quotes:
+      - { from: passion, cite: "Passion of Perpetua, chapter 6", text: "Stand fast in the faith, and love one another" }
+      - { from: passion, cite: "Passion of Perpetua, chapter 6", text: "consummate their martyrdom with the kiss of peace" }
+    note: Told gently; nothing of their death is shown. John 6:40 (he will raise us up on the last day), in our own words.
+  - says: Relics of the martyrs are placed in the altar in East and West. The old Roman prayer at Mass can name Felicity and Perpetua. We ask the martyrs to pray for us.
+    in: [lead-4, quote-4, explain-4, pray-q, teach, goodbye]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 587", text: "Relics of holy martyrs are also mounted into the Holy Table" }
+    note: The names are in Eucharistic Prayer I (the Roman Canon), in the list that the priest may shorten. The page of the Canon that we could open does not print the list. The grave with the painted arch is imagined, like the old Christian graves of Rome.
