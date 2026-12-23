@@ -138,6 +138,10 @@ export const LESSON3D_PROPS = {
   "cozy-bed": { slug: "lesson-cozy-bed", file: "morning-and-night.js", needs: ["how-we-live.js"] },
   "cozy-bed-tucked": { slug: "lesson-cozy-bed-tucked", file: "morning-and-night.js", needs: ["how-we-live.js"] },
   "day-night-window": { slug: "lesson-day-night-window", file: "morning-and-night.js", needs: ["how-we-live.js"] },
+  "station-plaque": { slug: "lesson-station-plaque", file: "stations.js", needs: ["how-we-live.js"] },
+  "station-shrine": { slug: "lesson-station-shrine", file: "stations.js", needs: ["how-we-live.js"] },
+  "veronica-veil": { slug: "lesson-veronica-veil", file: "stations.js", needs: ["how-we-live.js"] },
+  "heavy-cross": { slug: "lesson-heavy-cross", file: "stations.js", needs: ["how-we-live.js"] },
 };
 
 const ctx = { console };

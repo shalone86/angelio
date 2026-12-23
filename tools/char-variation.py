@@ -2769,6 +2769,105 @@ def child_orans(body):
 for _n in ("child", "child-girl"):
     MAKERS[f"{_n}-orans"] = lambda _n=_n: child_orans(_n)
 
+# ---- The Stations of the Cross (How We Pray, lesson 10, Dec 23, 2026) ---------------------------------------------
+def way_tall_first(frames):
+    """His idle frames, the standing one first (his files don't keep one order)."""
+    return sorted(frames, key=lambda f: -max(z for _, _, z, c in f if c == "#0066ff"))
+
+
+def carry_side(frames):
+    """Carrying the cross: his left hand is lifted beside his own sleeve (no longer arm: the sleeve and ONE hand), and the beam lies
+    on it, at the shoulder beside his head. The arm stays at one height on every frame (it bears a weight that rests on the ground). The hand is
+    painted #00ff00, so a lesson's `holds:` lays the cross there."""
+    out = []
+    for f in frames:
+        v = {(x, y, z): c for x, y, z, c in f}
+        for k in [k for k, c in v.items() if c == SKIN and k[0] >= 5 and k[2] <= 1]: v.pop(k)          # the hand that hung there
+        assert (5, 3, 2) in v                                             # his own sleeve at the shoulder; the arm never grows
+        v[(6, 3, 2)] = "#00ff00"
+        out.append([(*k, c) for k, c in v.items()])
+    return out
+
+
+def skin_hand(frames):
+    """The same with the hand in his skin color: for a picture without anything held (the poses file keeps the #00ff00 one)."""
+    return [[(x, y, z, SKIN if c == "#00ff00" else c) for x, y, z, c in f] for f in frames]
+
+
+def as_sheet(idle, walk):
+    """A <name>-poses file from idle and walk frames: 0 and 1 stand, 2 and 3 walk; the other places just stand."""
+    h, k, p, twelve = read("woman-poses")
+    a = way_tall_first(idle)
+    return h, k, p, [a[0], a[1], walk[0], walk[1]] + [a[0]] * (len(twelve) - 4)
+
+
+def jesus_robed(pose="idle"):
+    return (jesus_idle() if pose == "idle" else jesus_walk())
+
+
+def simon_cyrene(pose="idle"):
+    """Simon of Cyrene (Mark 15:21), on his way in from the country: his bearded man in a sand and rust work robe with a
+    green sash, dusty feet."""
+    return clergy(["#a8582c", "#d9a552", "#d9a552", "#a8582c"], "#4a7a4a", beard=True, pose=pose)
+
+
+def veronica(pose="idle"):
+    """Saint Veronica of the very old story: his woman in a plum dress with a gold belt, a soft blue-green veil over her hair.
+    The white cloth she holds is a prop (veronica-veil)."""
+    h, k, p, fs = read(f"woman-{pose}")
+    color = {DRESS: "#7a3a6a", SHOES: "#5a3b26", BELT: "#d9a441"}
+    return h, k, p, [[(x, y, z, color.get(c, c)) for x, y, z, c in f if c != INSIDE] for f in veiled(fs, "#5fa39a")]
+
+
+def cloth_out(frames):
+    """Both hands lifted in front of her own sleeves, a cloth between the two hands (a lesson's `holds:` hangs it there)."""
+    out = []
+    for f in frames:
+        v = {(x, y, z): c for x, y, z, c in f}
+        for k in [k for k, c in v.items() if c == SKIN and k[2] <= 1 and k[0] in (1, 5)]: v.pop(k)     # the hands that hung there
+        for x in (1, 5):
+            assert (x, 3, 2) in v
+            v[(x, 2, 2)] = "#00ff00"
+        out.append([(*k, c) for k, c in v.items()])
+    return out
+
+
+def roman_soldier(pose="idle"):
+    """A Roman soldier of Jerusalem: his man, a red tunic, plates of iron on the chest and shoulders, a red cloak down the back,
+    an iron helmet with cheek pieces and a red crest. No weapon in his hands."""
+    h, k, p, fs = read(f"man-{pose}")
+    IRON, IRON2, TUNIC, CLOAK, CREST = "#aeb4bc", "#8d949e", "#b0262c", "#8e1c24", "#d6343a"
+    out = []
+    for f in fs:
+        top, dx = head_at(f)
+        v = {}
+        for x, y, z, c in f:
+            if c == INSIDE: continue
+            if c == HAIR: c = IRON2 if z == top - 1 and y <= 2 else IRON                     # the helmet is where his hair was
+            elif c == SHOES: c = "#6b4226"
+            elif c == SHIRT: c = TUNIC if z <= 1 else IRON2 if z == 2 and x % 2 == 0 else IRON
+            v[(x, y, z)] = c
+        for x in range(2, 5):                                                                # the cloak, from the shoulders down the back
+            for z in range(1, top - 3): v.setdefault((x, 5, z), CLOAK)
+        for y in range(1, 6): v[(3 + dx, y, top + 1)] = CREST                                 # the crest, front to back
+        v[(3 + dx, 5, top)] = CREST
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+MAKERS.update({
+    "jesus-cross-idle": lambda: (lambda m: (*m[:3], skin_hand(carry_side(m[3]))))(jesus_robed()),
+    "jesus-cross-walk": lambda: (lambda m: (*m[:3], skin_hand(carry_side(m[3]))))(jesus_robed("walk")),
+    "jesus-cross-poses": lambda: as_sheet(carry_side(jesus_robed()[3]), carry_side(jesus_robed("walk")[3])),
+    "simon-cyrene-idle": simon_cyrene, "simon-cyrene-walk": lambda: simon_cyrene("walk"),
+    "simon-cyrene-carry-poses": lambda: as_sheet(carry_side(simon_cyrene()[3]), carry_side(simon_cyrene("walk")[3])),
+    "simon-cyrene-carry-idle": lambda: (lambda m: (*m[:3], skin_hand(carry_side(m[3]))))(simon_cyrene()),
+    "simon-cyrene-carry-walk": lambda: (lambda m: (*m[:3], skin_hand(carry_side(m[3]))))(simon_cyrene("walk")),
+    "st-veronica-idle": veronica, "st-veronica-walk": lambda: veronica("walk"),
+    "st-veronica-poses": lambda: as_sheet(cloth_out(veronica()[3]), cloth_out(veronica("walk")[3])),
+    "roman-soldier-idle": roman_soldier, "roman-soldier-walk": lambda: roman_soldier("walk"),
+})
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
