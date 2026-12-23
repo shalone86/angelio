@@ -26,7 +26,7 @@ stage:
   # Sister and her class. `party:` is [beat, what, …] in beats of the song, 192 to the round (the kit's header has the words)
   cast:
     sister: { body: woman, figure: east-nun-idle, mark: host, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" },
-      party: [[0, sway], [16, clap], [32, sway], [64, watch, solo], [120, sway], [150, look], [170, sway]] }
+      party: [[0, sway], [16, clap], [32, sway], [64, clap], [88, sway], [104, clap], [120, sway], [150, look], [170, sway]] }
     k1: { body: child-girl, figure: child-girl-idle, mark: ring-1, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#c0562a", eyes: "#2a1a10", skin: "#f8d8bc", dress: "#3f9a8a", shoes: "#3a2a20" },
       party: [[0, hop], [16, clap], [32, ring, 1], [60, hop, b], [72, watch, solo], [112, step], [128, sway], [148, look], [168, sway]] }
     k2: { body: child, figure: child-idle, mark: ring-2, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8b83a", shoes: "#3a2a20" },
@@ -58,7 +58,7 @@ stage:
     mama: { body: woman, figure: woman-idle, mark: path-1, walks: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#7a4ab0", belt: "#e2b444", shoes: "#3a2a20" }, party: [[0, sway], [8, go, back-2, 0.75, [path-2, gate-in]], [26, step], [48, clap], [80, sway], [96, step], [128, sway], [150, go, path-1, 0.75, [gate-in, path-2]], [170, look]] }
     monk: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: pray-2, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#f0c69a" }, party: [[0, sway], [32, clap], [64, sway], [128, pray, icon], [172, sway]] }
     # a friar carries fresh bread round to everybody
-    friar: { body: man, figure: monk-brown-idle, mark: friar, walks: true, plays: basket, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5636" }, party: [[0, sway], [12, go, lane-l], [26, go, lane-m], [38, go, friar, 0.75, [lane-l]], [58, sway]] }
+    friar: { body: man, figure: monk-brown-idle, mark: friar, walks: true, plays: basket, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#7a5230", "#ff9999": "#8f6a3a", "#d8c7a0": "#a87c48" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5636" }, party: [[0, sway], [12, go, lane-l], [26, go, lane-m], [38, go, friar, 0.75, [lane-l]], [58, sway]] }
   props: {}
 
 sections:

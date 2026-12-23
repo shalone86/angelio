@@ -201,7 +201,7 @@
     const lamb = root.LessonCore.animal?.(THREE, "sheep-a", { size: 0.8 }); if (lamb) { lamb.group.position.set(-5.65, 0, 4.75); lamb.group.rotation.y = 1.0; scene.add(lamb.group); solids.push([-5.65, 4.75, 0.6, 0.6, 0.6]); names.push("the lamb"); }
     if (scene.children?.length) for (const o of scene.children) if (o.isLight) { if (o.isHemisphereLight) { o.color.set("#ffe9dc"); o.groundColor.set("#a88f86"); o.intensity = 0.6; } else if (o.isDirectionalLight) { o.color.set("#ffdcae"); o.intensity = 0.56; } }
     return { ...base, still, solids, solidNames: names, marks: { ...base.marks, ...MARKS },
-      shots: ((S) => (still ? Object.fromEntries(Object.keys(S).map((n) => [n, S.wide])) : S))({ sister: { pos: [0.45, 2.45, 9.1], look: [0.05, 1.1, 2.4] }, wide: { pos: [0.1, 3.3, 12.7], look: [0, 1.55, 1.6] }, music: { pos: [-0.5, 2.75, 9.6], look: [-3.0, 1.1, 2.2] }, table: { pos: [2.2, 2.5, 8.6], look: [2.95, 1.0, 1.9] } }),
+      shots: ((S) => (still ? Object.fromEntries(Object.keys(S).map((n) => [n, S.wide])) : S))({ sister: { pos: [0.45, 2.45, 9.1], look: [0.05, 1.1, 2.4] }, wide: { pos: [0.1, 3.3, 12.7], look: [0, 1.55, 1.6] }, music: { pos: [-1.0, 2.9, 11.2], look: [-2.75, 1.0, 2.2] }, table: { pos: [2.3, 2.75, 10.7], look: [2.75, 0.95, 1.9] } }),
       direct(name, s, tl, t, a) {
         const L = tl.loop, c = a.spec; song = L; beat = mod(((t - L.t0) * L.bpm) / 60, L.beats); a.plan ??= plan(c, a.marks, solids, L.beats);
         dance(s, a.plan, beat, t, L.bpm, c, a, still);
