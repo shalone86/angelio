@@ -1,0 +1,309 @@
+# "How We Celebrate" lesson 16, a 3D click-along (Dec 2026). It cuts away to the crowded house in Capernaum (four friends open the roof),
+# Confession in a Byzantine and in a Latin church, a boy at his bed, and the happy walk home.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "What Is Confession?"
+slug: what-is-confession
+status: draft
+course: celebrate-3d
+number: 16
+excerpt: >-
+  Jesus forgives our sins! Four friends and a hole in the roof, how to go to Confession, and why the priest never tells. For kids.
+watch_id: what-is-confession-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage]
+kicker: How We Celebrate · Sacraments
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "What Is"
+  title: "Confession?"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: east-priest-idle, size: 1.5, pos: [1.05, 0, -0.05], face: -0.4, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: child-idle, size: 1.2, pos: [-1.0, 0, 0.15], face: 0.4, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+    - { kit: christ-icon, scale: 1.25, pos: [0.0, 0.05, -0.3] }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  touch: [[jesus-h, fr2], [fr3, h4]]   # the friends are up on the roof, over the others
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child, figure: child-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e88aa8", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f9a48", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "Confession", hidden: true }
+  away:
+    house:
+      set: capernaum-house
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-bless, mark: jesus, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        lame: { body: man-beard, figure: joseph-asleep, mark: mat, recolor: { "#b8863b": "#8a6a4a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        well: { body: man-beard, figure: joseph-idle, mark: up, hidden: true, recolor: { "#b8863b": "#8a6a4a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        fr1: { body: man-beard, figure: joseph-idle, mark: roof-1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        fr2: { body: man-beard, figure: joseph-idle, mark: roof-2, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        fr3: { body: man-beard, figure: joseph-idle, mark: roof-3, recolor: { "#b8863b": "#8a5a3a", "#3f6b4a": "#b8c8a0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        fr4: { body: man-beard, figure: joseph-idle, mark: roof-4, recolor: { "#b8863b": "#5a6a9a", "#3f6b4a": "#e0c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c68c5a" } }
+        h1: { body: woman, figure: woman-veil-idle, mark: c1, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        h2: { body: man-beard, figure: joseph-idle, mark: c2, recolor: { "#b8863b": "#6a5a8a", "#3f6b4a": "#d0c0a0" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        h3: { body: child, figure: samuel-idle, mark: c3, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
+        h4: { body: man-beard, figure: joseph-idle, mark: c4, recolor: { "#b8863b": "#a86a3a", "#3f6b4a": "#e8d8b0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        h5: { body: woman, figure: woman-veil-idle, mark: c5, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", dress: "#8a6a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        h6: { body: man, figure: john-fisherman-idle, mark: c6, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        h7: { body: woman, figure: naomi-idle, mark: c7, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#d8a878" } }
+        h8: { body: child-girl, figure: manna-girl-idle, mark: c8, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060" } }
+    east:
+      set: stole-confession
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-idle, mark: confessor, poses: { sheet: none }, paint: [[0.5, 1.5, 0.5, "#6a3a9a"], [0.5, 2.5, 0.5, "#6a3a9a"], [0.5, 3.5, 0.5, "#6a3a9a"]], look: { hair: "#4a3020", skin: "#c89060", eyes: "#2a1a10" } }
+        pen-e: { body: child-girl, figure: child-girl-idle, mark: penitent, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#e8a83a", shoes: "#3a2a20" } }
+    west:
+      set: kneeling-confession
+      cast:
+        priest-w: { body: man, figure: priest-idle, mark: confessor, pose: sit, look: { hair: "#5a5a5a", skin: "#e2b085", eyes: "#2a1a10" } }
+        pen-w: { body: man, figure: man-idle, mark: penitent, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    bed:
+      set: sorry-prayer
+      night: true
+      cast:
+        leo-b: { body: child, figure: child-idle, mark: kneel-1, pose: pray, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        mama: { body: woman, figure: woman-idle, mark: stand-by, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Only God forgives sins, and Jesus is God
+  - id: lead-1
+    say: >-
+      One day, Jesus was teaching in a house. It was so full that nobody else could get in! Four friends had a friend who could not walk. So they climbed up, and opened the roof! They let him down on his mat, right in front of Jesus. Jesus said, your sins are forgiven! And he said
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
+      - { at: It was so full, go: house, camera: wide }
+      - { at: So they climbed, camera: roof, fr1: { head: down }, fr3: { head: down }, fr2: { head: down }, fr4: { head: down } }
+      - { at: They let him, camera: wide, light: mat.down, h1: { head: up-right }, h2: { head: up-right }, h3: { head: up-right }, h7: { head: up-left }, h8: { head: up-left }, h6: { head: up-left }, h4: { head: up-left } }
+      - { at: Jesus said, camera: forgive, jesus-h: { head: down } }
+
+  - id: quote-1
+    say: The Son of man has authority on earth to forgive sins.
+    quote: { cite: Catechism 1441, highlight: "authority on earth" }
+    cues:
+      - { at: 0, camera: forgive, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Then Jesus told him to stand up, and he walked home! A sin is something wrong that we choose to do. It hurts our friendship with God, and it hurts other people. Only God can forgive sins. And Jesus, the Son of man, is God! He loves to forgive.
+    cues:
+      - { at: 0, camera: up, light: mat.gone, hide: lame, show: well, holds: { roll: well }, well: { pose: hold-close }, h3: { head: ahead }, h6: { pose: hands-back, head: ahead }, h1: { head: ahead }, h2: { head: ahead }, h4: { head: ahead }, h7: { head: ahead }, h8: { head: ahead } }
+      - { at: A sin, go: home, camera: wide, dad: hands-back, kid: { pose: think, head: ahead } }
+      - { at: Only God, camera: dad, dad: point }
+      - { at: He loves, dad: stand }
+
+  - id: who
+    say: "Who can forgive sins? Only a king, only God, or only a doctor?"
+    ask:
+      choose:
+        - { text: "Only a king", say: "Only a king" }
+        - { text: "Only God", say: "only God" }
+        - { text: "Only a doctor", say: "only a doctor" }
+      answer: 2
+      recap: { say: "Who can forgive sins? Only a king, only God, or only a doctor?", q: "Who can forgive sins?", cues: [{ at: 0, dad: stand, kid: think }, { at: only a doctor, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }]
+
+  # 2. Jesus is there
+  - id: lead-2
+    say: >-
+      Only God! And Jesus shared this gift with his apostles. Today, priests forgive sins in his name. This sacrament is called Confession. In a Byzantine church, the priest tells us that when we confess,
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Today, camera: dad, dad: point }
+      - { at: In a Byzantine, go: east, camera: confession }
+
+  - id: quote-2
+    say: Christ himself, our Saviour, who knows all the hidden secrets of people’s hearts, is invisibly present
+    quote: { cite: Christ – Our Pascha 456, highlight: "invisibly present" }
+    cues:
+      - { at: 0, camera: confession, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      That means Jesus is really there, even though we can't see him! We stand by his icon, and the priest puts his stole over us. In the Roman Catholic Church, we often kneel, and there may be a screen. We talk to the priest, and Jesus forgives us through him.
+    cues:
+      - { at: 0, camera: confession }
+      - { at: We stand by, light: stole.on }
+      - { at: In the Roman, go: west, camera: confession }
+      - { at: We talk, go: home, camera: wide, dad: hands-back, kid: hands-back }
+
+  - id: where
+    say: "Where is Jesus when we go to Confession? Right there with us, far, far away, or asleep in a boat?"
+    ask:
+      choose:
+        - { text: "Right there with us", say: "Right there with us" }
+        - { text: "Far, far away", say: "far, far away" }
+        - { text: "Asleep in a boat", say: "asleep in a boat" }
+      answer: 1
+      recap: { say: "Where is Jesus when we go to Confession? Right there with us, far, far away, or asleep in a boat?", q: "Where is Jesus when we go to Confession?", cues: [{ at: 0, dad: hands-back, kid: stand }, { at: asleep, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: stand, head: ahead } }]
+
+  # 3. How we go
+  - id: lead-3
+    say: >-
+      Right there with us! So how do we get ready? First, we pray, and we think. What did I do wrong? Then we tell God, I'm sorry. Being sorry goes
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: First, go: bed, camera: sorry }
+      - { at: Then we tell, leo-b: { eyes: sad } }
+
+  - id: quote-3
+    say: together with the resolution not to sin again.
+    quote: { cite: Catechism 1451, highlight: "not to sin again" }
+    cues:
+      - { at: 0, camera: sorry, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      That means, we make up our minds to do better. Then we tell our sins to the priest, and we tell the truth. He gives us a penance, like a prayer to say, or something kind to do. And the priest can never tell anyone what we said. Never, ever! It is a secret forever.
+    cues:
+      - { at: 0, go: home, camera: dad, dad: point }
+      - { at: Then we tell, camera: wide, dad: hands-back, kid: hands-back }
+      - { at: He gives, kid: { pose: think } }
+      - { at: And the priest, camera: dad, dad: { pose: arms-crossed } }
+      - { at: It is a secret, dad: stand }
+
+  - id: secret
+    say: "What does the priest do with what we tell him? Tells our friends, writes it in a book, or keeps it secret forever?"
+    ask:
+      choose:
+        - { text: "Tells our friends", say: "Tells our friends" }
+        - { text: "Writes it in a book", say: "writes it in a book" }
+        - { text: "Keeps it secret forever", say: "keeps it secret forever" }
+      answer: 3
+      recap: { say: "What does the priest do with what we tell him? Tells our friends, writes it in a book, or keeps it secret forever?", q: "What does the priest do with what we tell him?", cues: [{ at: 0, dad: point, kid: hands-back }, { at: keeps it, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: point, kid: { pose: hands-back, head: ahead } }]
+
+  # 4. Forgiven
+  - id: lead-4
+    say: >-
+      He keeps it secret forever! Then comes the best part. The priest prays a special prayer over us. In the Roman Catholic Church, he says
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Then comes, camera: dad, dad: point }
+      - { at: In the Roman, go: west, camera: confession, priest-w: { head: down } }
+
+  - id: quote-4
+    say: I absolve you from your sins in the name of the Father, and of the Son and of the Holy Spirit.
+    quote: { cite: Catechism 1449, highlight: "I absolve you from your sins" }
+    cues:
+      - { at: 0, camera: confession, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Absolve means to set free. Our sins are gone! In a Byzantine church, the priest asks God to forgive us, as he forgave King David, and Saint Peter. Now we are close to God again, and we can start fresh. So don't be afraid to go. Jesus is so happy when we come back!
+    cues:
+      - { at: 0, camera: confession }
+      - { at: In a Byzantine, go: east, camera: confession, light: stole.on }
+      - { at: Now we are, go: home, camera: wide, dad: stand, kid: pray-standing }
+      - { at: So don't be, camera: dad, dad: hands-back }
+      - { at: Jesus is so, dad: wave }
+
+  - id: absolve
+    say: "What does the word absolve mean? To fall asleep, to set free, or to sing loudly?"
+    ask:
+      choose:
+        - { text: "To fall asleep", say: "To fall asleep" }
+        - { text: "To set free", say: "to set free" }
+        - { text: "To sing loudly", say: "to sing loudly" }
+      answer: 2
+      recap: { say: "What does the word absolve mean? To fall asleep, to set free, or to sing loudly?", q: "What does the word absolve mean?", cues: [{ at: 0, dad: think, kid: hands-back }, { at: to sing, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }]
+
+  # teach: the child is the teacher
+  - id: teach
+    say: >-
+      To set free! Now you're the teacher. Your class wants to know what happens in Confession. Which sentence goes on the board? In Confession, we hide from God, in Confession, we win a prize, or in Confession, Jesus forgives our sins?
+    ask:
+      choose:
+        - { text: "In Confession, we hide from God.", say: "In Confession, we hide" }
+        - { text: "In Confession, we win a prize.", say: "in Confession, we win" }
+        - { text: "In Confession, Jesus forgives our sins.", say: "in Confession, Jesus" }
+      answer: 3
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? The priest may tell other people our sins."
+        q: "True or false? The priest may tell other people our sins."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: other people, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+      - { at: we win, s2: hands-back }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: hands-back, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: Great remembering! And if you ever feel sorry about something, tell Jesus. He is waiting to forgive you! See you next time!
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: And if, dad: point, kid: hands-back }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: ccc-a, label: "Catechism of the Catholic Church (1440-1449)", url: "https://www.vatican.va/archive/ENG0015/__P4C.HTM" }
+  - { id: ccc-b, label: "Catechism of the Catholic Church (1450-1460)", url: "https://www.vatican.va/archive/ENG0015/__P4D.HTM" }
+  - { id: ccc-c, label: "Catechism of the Catholic Church (1461-1467)", url: "https://www.vatican.va/archive/ENG0015/__P4E.HTM" }
+  - { id: ccc-d, label: "Catechism of the Catholic Church (1468-1470)", url: "https://www.vatican.va/archive/ENG0015/__P4F.HTM" }
+  - { id: ccc-e, label: "Catechism of the Catholic Church (1480-1484)", url: "https://www.vatican.va/archive/ENG0015/__P4H.HTM" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+
+claims:
+  - says: "Only God forgives sins; Jesus forgave the man let down through the roof, and healed him."
+    in: [lead-1, quote-1, explain-1, who]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1441", text: 'Only God forgives sins.' }
+      - { from: ccc-a, cite: "Catechism 1440", text: 'Sin is before all else an offense against God, a rupture of communion with him.' }
+      - { from: cop, cite: "Christ – Our Pascha 462", text: 'To the man presented to Christ by his friends who lowered him through the ceiling' }
+    note: "Mark 2:1-12."
+  - says: "Priests forgive sins in the name of Jesus, who is present in Confession."
+    in: [lead-2, quote-2, explain-2, where]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1441", text: 'he gives this power to men to exercise in his name' }
+      - { from: cop, cite: "Christ – Our Pascha 450", text: 'Every priest continues the apostolic ministry in the Mystery of Repentance' }
+      - { from: cop, cite: "Christ – Our Pascha 456", text: 'is invisibly present, accepting your confession' }
+  - says: "We examine our conscience, are sorry, tell our sins and do a penance. The priest keeps it secret always."
+    in: [lead-3, quote-3, explain-3, secret]
+    quotes:
+      - { from: ccc-b, cite: "Catechism 1451", text: 'together with the resolution not to sin again' }
+      - { from: cop, cite: "Christ – Our Pascha 457", text: 'a prayerful examination of one’s conscience' }
+      - { from: ccc-c, cite: "Catechism 1467", text: 'to keep absolute secrecy regarding the sins that his penitents have confessed to him' }
+  - says: "The priest's prayer of absolution sets us free, in the West and in the East."
+    in: [lead-4, quote-4, explain-4, absolve]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1449", text: 'I absolve you from your sins' }
+      - { from: ccc-e, cite: "Catechism 1481", text: 'forgave David when he confessed his sins, who forgave Peter when he wept bitterly' }
+      - { from: ccc-d, cite: "Catechism 1468", text: "restoring us to God's grace and joining us with him in an intimate friendship" }

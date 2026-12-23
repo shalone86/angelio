@@ -1,0 +1,317 @@
+# "How We Celebrate" lesson 17, a 3D click-along (Dec 2026). It cuts away to the lake where Jesus heals, the apostles with their oil,
+# a priest at a bedside, Holy Anointing in a Byzantine church, and a visit to Grandpa.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "What Is the Anointing of the Sick?"
+slug: what-is-anointing-of-the-sick
+status: draft
+course: celebrate-3d
+number: 17
+excerpt: >-
+  When someone is very sick, Jesus comes to help. Holy oil, prayer and the Gospel Book, in the West and in the East. For kids.
+watch_id: what-is-anointing-of-the-sick-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage]
+kicker: How We Celebrate · Sacraments
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+music: { song: amazing-grace-lofi, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "Anointing of"
+  title: "the Sick"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: old-woman-idle, size: 1.45, pos: [-0.85, 0, 0], face: 0.4, look: { eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+    - { figure: priest-idle, size: 1.5, pos: [0.85, 0, 0], face: -0.4, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085" } }
+    - { kit: oil-stock, scale: 2.1, pos: [0.0, 0.0, 0.45] }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  touch: [[pr, the bed]]   # he reaches over the bed
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child-girl, figure: child-girl-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8574a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "Anointing of the Sick", hidden: true }
+  away:
+    shore:
+      set: healing-shore
+      cast:
+        jesus-s: { body: man-beard, figure: jesus-bless, mark: healer, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        ill-1: { body: man-beard, figure: joseph-asleep, mark: on-mat, recolor: { "#b8863b": "#6a7a8a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        up-1: { body: man-beard, figure: joseph-idle, mark: up-2, hidden: true, recolor: { "#b8863b": "#6a7a8a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        n1: { body: woman, figure: naomi-idle, mark: near-1, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#d8a878" } }
+        n2: { body: man, figure: peter-fisherman-idle, mark: near-2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        n3: { body: woman, figure: woman-veil-idle, mark: near-3, pose: pray-standing, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#8a6a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        n4: { body: child, figure: samuel-idle, mark: near-4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        n5: { body: man, figure: john-fisherman-idle, mark: near-5, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        n6: { body: child-girl, figure: manna-girl-idle, mark: near-6, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060" } }
+    sent:
+      set: healing-shore
+      cast:
+        pet: { body: man, figure: peter-fisherman-idle, mark: anointer, pose: hold-one, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        and-2: { body: man, figure: andrew-fisherman-idle, mark: near-5, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        ill-2: { body: man-beard, figure: joseph-asleep, mark: on-mat, recolor: { "#b8863b": "#a86a3a", "#3f6b4a": "#e8d8b0" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        o1: { body: woman, figure: woman-veil-idle, mark: near-3, pose: pray-standing, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        o2: { body: child-girl, figure: manna-girl-idle, mark: near-4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        o3: { body: man-beard, figure: joseph-idle, mark: near-1, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        o4: { body: child, figure: samuel-idle, mark: near-6, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8b080" } }
+    room:
+      set: anointing-room
+      cast:
+        pr: { body: man, figure: priest-idle, mark: priest-by, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        gpa-r: { body: man, figure: old-man-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
+        mom-r: { body: woman, figure: woman-idle, mark: far-side, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        son-r: { body: child, figure: child-idle, mark: near-2, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e8574a", shoes: "#3a2a20" } }
+    east:
+      set: anointing-east
+      cast:
+        pr-g: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-g, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#5b2a86" } }
+        pr-2: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-2, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#5b2a86" } }
+        gma: { body: woman, figure: old-woman-idle, mark: sick, pose: sit, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        k1: { body: woman, figure: woman-idle, mark: kin-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        k2: { body: child, figure: child-idle, mark: kin-2, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#f0b632", shoes: "#3a2a20" } }
+        k3: { body: man-beard, figure: man-beard-idle, mark: kin-3, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        k5: { body: child-girl, figure: child-girl-idle, mark: kin-5, recolor: { "#3399cc": skin }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e88aa8", shoes: "#3a2a20" } }
+    visit:
+      set: sick-visit
+      cast:
+        gpa: { body: man, figure: old-man-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#e2b085", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
+        mia: { body: child-girl, figure: child-girl-idle, mark: visit, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
+        dad-v: { body: man-beard, figure: man-beard-idle, mark: visit-2, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Jesus heals the sick
+  - id: lead-1
+    say: >-
+      Have you ever been sick? Jesus loves sick people very much. When he went from town to town, people brought him the sick, and he made them well! Then he gave his friends a job to do. He said
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
+      - { at: When he went, go: shore, camera: heal, jesus-s: { head: down } }
+      - { at: and he made, hide: ill-1, show: up-1, n4: wave, n1: pray-standing }
+      - { at: Then he gave, jesus-s: { head: right } }
+
+  - id: quote-1
+    say: Heal the sick!
+    quote: { cite: Catechism 1509, highlight: "Heal the sick" }
+    cues:
+      - { at: 0, camera: heal, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      So the apostles went out, and they anointed many sick people with oil, and healed them. To anoint means to put holy oil on someone. Jesus still helps the sick today! We call this sacrament the Anointing of the Sick.
+    cues:
+      - { at: 0, go: sent, camera: oil, holds: { flask: pet }, pet: { head: down } }
+      - { at: To anoint, go: home, camera: dad, dad: point }
+      - { at: Jesus still, camera: wide, dad: stand, kid: hands-back }
+
+  - id: oil
+    say: "What did the apostles put on the sick? Oil, snow, or paint?"
+    ask:
+      choose:
+        - { text: "Oil", say: "Oil" }
+        - { text: "Snow", say: "snow" }
+        - { text: "Paint", say: "paint" }
+      answer: 1
+      recap: { say: "What did the apostles put on the sick? Oil, snow, or paint?", q: "What did the apostles put on the sick?", cues: [{ at: 0, dad: stand, kid: think }, { at: or paint, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }]
+
+  # 2. Call the priest
+  - id: lead-2
+    say: >-
+      Oil! Later, the apostle Saint James wrote a letter. He asked, is someone sick? Then call the priests of the Church, and
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Later, camera: dad, dad: hands-back }
+      - { at: Then call, dad: point }
+
+  - id: quote-2
+    say: let them pray over him, anointing him with oil in the name of the Lord
+    quote: { cite: Catechism 1510, highlight: "anointing him with oil" }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      So when someone is very sick, we call the doctor, and we call the priest too! He can come to our house, or to the hospital. In the Roman Catholic Church, he lays his hands on the sick person's head. Then he puts holy oil on the forehead, and on the hands, and he prays.
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: hands-back }
+      - { at: He can come, go: room, camera: room }
+      - { at: he lays his, camera: anoint, pr: reach }
+      - { at: Then he puts, pr: hold-one, holds: { oil: pr } }
+      - { at: and he prays, pr: { pose: pray-standing }, holds: { oil: none }, son-r: pray-standing }
+
+  - id: call
+    say: "When someone is very sick, who comes to anoint them? The baker, the mailman, or the priest?"
+    ask:
+      choose:
+        - { text: "The baker", say: "The baker" }
+        - { text: "The mailman", say: "the mailman" }
+        - { text: "The priest", say: "the priest" }
+      answer: 3
+      recap: { say: "When someone is very sick, who comes to anoint them? The baker, the mailman, or the priest?", q: "When someone is very sick, who comes to anoint them?", cues: [{ at: 0, dad: hands-back, kid: stand }, { at: or the priest, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: stand, head: ahead } }]
+
+  # 3. Holy Anointing in the East
+  - id: lead-3
+    say: >-
+      The priest! Eastern Catholics have this sacrament too. They call it Holy Anointing. If they can, many priests come, even seven! An Eastern Catholic catechism says it is for
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: They call, go: east, camera: anointing }
+
+  - id: quote-3
+    say: the healing of soul and body, and for the forgiveness of sins.
+    quote: { cite: Christ – Our Pascha 464, highlight: "healing of soul and body" }
+    cues:
+      - { at: 0, camera: anointing, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      The priest blesses the oil. He reads from the Bible. He anoints the forehead, the eyes, the ears, the lips, the hands, and even the feet! At the end, he puts the Gospel Book on the sick person's head. It is a sign that Jesus himself is placing his hand there.
+    cues:
+      - { at: 0, camera: oil }
+      - { at: He reads, camera: anointing, k3: { head: right } }
+      - { at: He anoints, pr-g: reach }
+      - { at: At the end, camera: gospel, light: gospel.on, pr-g: reach }
+      - { at: It is a sign, k2: pray-standing }
+
+  - id: book
+    say: "The Gospel Book on the sick person's head is a sign of what? A big hat, the hand of Jesus, or a soft pillow?"
+    ask:
+      choose:
+        - { text: "A big hat", say: "A big hat" }
+        - { text: "The hand of Jesus", say: "the hand of Jesus" }
+        - { text: "A soft pillow", say: "a soft pillow" }
+      answer: 2
+      recap: { say: "The Gospel Book on the sick person's head is a sign of what? A big hat, the hand of Jesus, or a soft pillow?", q: "The Gospel Book on the sick person's head is a sign of what?", cues: [{ at: 0, dad: point, kid: hands-back }, { at: a soft, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: point, kid: { pose: hands-back, head: ahead } }]
+
+  # 4. What Jesus gives
+  - id: lead-4
+    say: >-
+      The hand of Jesus! So does everyone get well right away? Sometimes God heals the body. Sometimes he waits. But he always helps us inside. The Catechism says this sacrament gives us
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: So does, camera: dad, dad: think }
+      - { at: But he always, dad: point }
+
+  - id: quote-4
+    say: strengthening, peace and courage
+    quote: { cite: Catechism 1520, highlight: "peace and courage" }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Jesus suffered on the cross, so he knows how it feels to hurt. He stays close to the sick. And when someone is dying, he helps them get ready to go home to God. You can help the sick too! You can visit, bring flowers, and pray for them.
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: hands-back }
+      - { at: And when, camera: dad, dad: hands-back }
+      - { at: You can help, go: visit, camera: visit, holds: { flowers: mia } }
+
+  - id: gives
+    say: "What does Jesus give the sick in this sacrament? Peace and courage, a race car, or a birthday cake?"
+    ask:
+      choose:
+        - { text: "Peace and courage", say: "Peace and courage" }
+        - { text: "A race car", say: "a race car" }
+        - { text: "A birthday cake", say: "a birthday cake" }
+      answer: 1
+      recap: { say: "What does Jesus give the sick in this sacrament? Peace and courage, a race car, or a birthday cake?", q: "What does Jesus give the sick in this sacrament?", cues: [{ at: 0, dad: think, kid: hands-back }, { at: a birthday, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }]
+
+  # teach: the child is the teacher
+  - id: teach
+    say: >-
+      Peace and courage! Now you're the teacher. Your class wants to know about the Anointing of the Sick. Which sentence goes on the board? The oil is for cooking, Jesus helps the sick, or Jesus forgets the sick?
+    ask:
+      choose:
+        - { text: "The oil is for cooking.", say: "The oil is for" }
+        - { text: "Jesus helps the sick.", say: "Jesus helps the sick," }
+        - { text: "Jesus forgets the sick.", say: "or Jesus forgets" }
+      answer: 2
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? The priest can anoint a sick person at home."
+        q: "True or false? The priest can anoint a sick person at home."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: at home, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+      - { at: or Jesus, s2: hands-back }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: hands-back, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: Great remembering! Do you know someone who is sick? Say a prayer for them today! See you next time!
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: Do you know, dad: point, kid: hands-back }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: ccc-a, label: "Catechism of the Catholic Church (1500-1513)", url: "https://www.vatican.va/archive/ENG0015/__P4K.HTM" }
+  - { id: ccc-b, label: "Catechism of the Catholic Church (1514-1516)", url: "https://www.vatican.va/archive/ENG0015/__P4L.HTM" }
+  - { id: ccc-c, label: "Catechism of the Catholic Church (1517-1519)", url: "https://www.vatican.va/archive/ENG0015/__P4M.HTM" }
+  - { id: ccc-d, label: "Catechism of the Catholic Church (1520-1523)", url: "https://www.vatican.va/archive/ENG0015/__P4N.HTM" }
+  - { id: ccc-e, label: "Catechism of the Catholic Church (1526-1532)", url: "https://www.vatican.va/archive/ENG0015/__P4P.HTM" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+
+claims:
+  - says: "Jesus healed the sick and sent the apostles, who anointed the sick with oil."
+    in: [lead-1, quote-1, explain-1, oil]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1503", text: "Christ's compassion toward the sick and his many healings of every kind of infirmity" }
+      - { from: ccc-a, cite: "Catechism 1506", text: 'anointed with oil many that were sick and healed them' }
+    note: "Mark 6:12-13."
+  - says: "Saint James tells the sick to call the priests. In the Roman Rite the forehead and the hands are anointed."
+    in: [lead-2, quote-2, explain-2, call]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1510", text: 'anointing him with oil in the name of the Lord' }
+      - { from: ccc-b, cite: "Catechism 1516", text: 'Only priests (bishops and presbyters) are ministers of the Anointing of the Sick.' }
+      - { from: ccc-c, cite: "Catechism 1519", text: 'lay hands on the sick' }
+      - { from: ccc-c, cite: "Catechism 1517", text: 'whether it takes place in the family home, a hospital or church' }
+      - { from: ccc-e, cite: "Catechism 1531", text: 'the anointing of the forehead and hands of the sick person (in the Roman Rite)' }
+  - says: "In the Byzantine rite: several priests, the blessing of the oil, readings, anointing and the Gospel Book on the head."
+    in: [lead-3, quote-3, explain-3, book]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 468", text: 'the liturgical prescriptions call for seven' }
+      - { from: cop, cite: "Christ – Our Pascha 468", text: 'on the forehead, eyes, nostrils, ears, lips, cheeks, breast, hands, and feet' }
+      - { from: cop, cite: "Christ – Our Pascha 469", text: 'as a sign that Christ the Lord himself places his holy hand on the sick person' }
+  - says: "The sacrament gives strength, peace and courage, and prepares the dying for the last journey."
+    in: [lead-4, quote-4, explain-4, gives]
+    quotes:
+      - { from: ccc-d, cite: "Catechism 1520", text: 'strengthening, peace and courage' }
+      - { from: ccc-d, cite: "Catechism 1520", text: "but also of the body if such is God's will" }
+      - { from: ccc-d, cite: "Catechism 1523", text: 'A preparation for the final journey.' }
