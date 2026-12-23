@@ -28,8 +28,9 @@ thumb:
   cam: [0.0, 0.14, 1.0]
   zoom: 1.3
   hero:
-    - { kit: george-dragon, scale: 0.92, pos: [1.12, 0, -0.25], face: -0.5 }
-    - { figure: saint-george-idle, size: 1.6, pos: [-0.35, 0, 0.2], face: 0.15, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+    - { kit: george-dragon, scale: 0.85, pos: [0.15, 0.1, -0.9], face: -0.35 }
+    - { figure: saint-george-idle, size: 1.6, pos: [-1.2, 0, 0.2], face: 0.2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: esther-idle, size: 1.4, pos: [1.35, 0, 0.2], face: -0.3, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
 stage:
   set: george-camp
   cast:
