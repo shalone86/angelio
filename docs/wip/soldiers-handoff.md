@@ -28,6 +28,16 @@ Read first: `CLAUDE.md`, `docs/character-rules.md` ("What's coming", item 5), `d
 - Props to hold, lay down or lean on a rack: Roman short sword, spear, shields (Roman, round, kite), longsword, lance, bow
   and quiver, axe, dagger, helmets, a standard, a weapon rack. They sit right in the hand and don't cut through bodies.
 
+## Already learned (from Kids Catechism 1, Dec 23)
+- The owner's notes on the Roman soldier in The Stations of the Cross: no crest on the helmet, and nobody is seen being struck.
+  (A centurion's crest is a new question: ask before giving one.)
+- Holding a weapon: it stands one voxel of air beside the head, never across the face; one fist joined to a sleeve; arms never
+  longer than the owner's. See `angel_with()` and `hold_one()` in `tools/char-variation.py` (Michael in believe-3d/04).
+- `deacon-candle-poses` on branch `claude/easter-vigil` (12 frames, one hand held out to the side with a tall thing, also
+  walking): the same arm would suit a spear or a standard.
+- `garden-sword-stone` is a sword already built in code for Garden Givers.
+- Message Kids Catechism 1 before pushing the `core.js` change.
+
 ## Rules
 - The owner's style and detail; finished, no placeholders. For young kids: stand, march, guard; no blood, wounds or killing.
 - Every new figure and prop goes on the Drawings checklist with its `.vox` in the same commit (as in `7ad50c3a`).
