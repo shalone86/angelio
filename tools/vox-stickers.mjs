@@ -367,7 +367,7 @@ export const PARTY_STICKERS = [
   { slug: "party-pray", file: "variations/east-nun-idle", name: "Sister at the Party", look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } },
   { slug: "party-believe", file: "uploads/man-beard-idle", name: "Dad at the Party", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } },
   { slug: "party-live", file: "variations/monk-brown-idle", name: "Brother at the Party", map: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } },
-  { slug: "party-celebrate", file: "uploads/woman-idle", name: "Mom at the Party", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", dress: "#7a4a3a", belt: "#2a2020", shoes: "#2a2020" } },
+  { slug: "party-celebrate", file: "uploads/woman-idle", name: "Mom at the Party", look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } },
 ];
 const CONFETTI = [[7, 14, "#f2b632"], [13, 27, "#e5484d"], [5, 40, "#1d7fe0"], [12, 49, "#1ea55b"], [18, 8, "#7c5cff"], [56, 12, "#e5484d"], [51, 24, "#1ea55b"], [59, 36, "#f2b632"], [52, 47, "#7c5cff"], [46, 6, "#1d7fe0"]]
   .map(([x, y, c], i) => `<rect x="${x - 1.6}" y="${y - 1.6}" width="3.2" height="3.2" rx=".5" fill="${c}" transform="rotate(${(i * 37) % 90} ${x} ${y})"/>`).join("");

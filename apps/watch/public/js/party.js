@@ -5,6 +5,9 @@
 /** By the course's id in the library. `sticker`: won only here, so it is in no app's sticker pool (tools/vox-stickers.mjs PARTY_STICKERS). */
 export const PARTIES = {
   pray: { title: "The How We Pray Party", where: "Sister's garden", sticker: "vox:party-pray" },
+  believe: { title: "The What We Believe Party", where: "the church square", sticker: "vox:party-believe" },
+  live: { title: "The How We Live Party", where: "the friary garden", sticker: "vox:party-live" },
+  celebrate: { title: "The How We Celebrate Party", where: "the family's yard", sticker: "vox:party-celebrate" },
 };
 export const partyFile = (id) => `party/${id}.json`;
 export const partyPicture = (id) => `party/${id}.jpg`;
