@@ -139,7 +139,7 @@ sections:
   - id: quote-2
     say: >-
       Yes, Lord. I have come to believe that you are the Messiah, the Son of God.
-    voices: { "Yes, Lord. I have": martha }
+    voices: { "Yes, Lord": martha, "I have come": martha }
     quote: { cite: "John 11:27", highlight: "the Son of God" }
     cues:
       - { at: 0, card: quote }
@@ -159,7 +159,7 @@ sections:
   # 3. Lazarus, come out!
   - id: lead-4
     say: >-
-      The Son of God! They went to the tomb. Take away the stone! said Jesus. He prayed to his Father. Then he called out in a loud voice, Lazarus, come out! And Lazarus walked out of the tomb. He was alive!
+      The Son of God! They went to the tomb. Jesus said, Take away the stone! He prayed to his Father. Then he called out in a loud voice, Lazarus, come out! And Lazarus walked out of the tomb. He was alive!
     voices: { "Take away": jesus, "Lazarus, come": jesus }
     cues:
       - { at: 0, go: tomb, camera: wide, martha-l: { eyes: sad }, sister-l: { eyes: sad, head: down } }
