@@ -94,9 +94,14 @@ export class Quick extends Runner {
     if (it.op === "add" && bl.row !== "c") {
       const other = bl.row === "a" ? "b" : "a";
       const o = bl.pos < it.lens[other] ? dgt(other) : 0;
-      if (known("c") && known(other) !== false) return `Look at the ${nm} lane: ? + ${o} has to end in ${dgt("c")}. Did a trade come from the right?`;
+      if (known("c") && known(other) !== false) {
+        // The ones lane has nothing on its right, so no trade can come in: say what the lane must make (? + 7 = 11).
+        if (bl.pos === 0) return `Look at the ${nm} lane: ? + ${o} has to end in ${dgt("c")}. What plus ${o} makes ${o + dgt(bl.row)}?`;
+        if (bl.pos >= it.lens[other]) return `Look at the ${nm} lane: ? has to end in ${dgt("c")}. Did a trade come from the right?`;
+        return `Look at the ${nm} lane: ? + ${o} has to end in ${dgt("c")}. Did a trade come from the right?`;
+      }
     }
-    if (bl.row === "c") return `Add up the ${nm} lane. Did a trade come in from the lane on the right?`;
+    if (bl.row === "c") return bl.pos === 0 ? `Add up the ${nm} lane. If it makes 10 or more, a ten trades over and the ones stay here.` : `Add up the ${nm} lane. Did a trade come in from the lane on the right?`;
     return `Look at the ${nm} lane. Think about the trades. Which digit makes it work?`;
   }
 
