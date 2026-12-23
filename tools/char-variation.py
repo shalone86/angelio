@@ -2967,6 +2967,28 @@ def peter_walk():
 MAKERS.update({"paul-idle": paul, "paul-walk": lambda: paul("walk"), "paul-kneel": lambda: paul("kneel"), "paul-teach": paul_teach,
                "paul-writing": paul_writing, "peter-fisherman-walk": peter_walk})
 
+# ---- What Is the Easter Vigil? (Dec 23, 2026) ----------------------------------------------------------------------
+def deacon_candle_poses():
+    """The deacon carrying the tall Easter candle beside him: his one-hand hold arm (both sleeve blocks at the shoulder, one more
+    sleeve and the hand) turned out to the side, so what he holds stands clear of his face, with a block of air beside the head.
+    The hand is painted #00ff00 (a lesson's `holds:` sets the candle there) and keeps its height through the bob and the steps."""
+    def out(frames):
+        made = []
+        for f in frames:
+            v = {(x, y, z): c for x, y, z, c in f}
+            for k in [k for k, c in v.items() if c == SKIN and k[0] >= 5 and k[2] <= 1]: v.pop(k)      # the hand that hung there
+            assert (5, 3, 2) in v                                         # joined to his own sleeve on every frame
+            v[(6, 3, 2)] = v[(5, 3, 2)]; v[(7, 3, 2)] = "#00ff00"
+            made.append([(*k, c) for k, c in v.items()])
+        return made
+    idle = way_tall_first(deacon()[3])
+    h, k, p, fs = as_sheet(idle, out(deacon("walk")[3]))
+    fs[11] = out([idle[0]])[0]
+    return h, k, p, fs
+
+
+MAKERS["deacon-candle-poses"] = deacon_candle_poses
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

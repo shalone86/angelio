@@ -44,7 +44,7 @@ stage:
       set: vigil-yard
       cast:
         pri-y: { body: man, figure: priest-mass-idle, mark: priest-f, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
-        dea-y: { body: man, figure: deacon-idle, mark: deacon-f, pose: hold-close, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        dea-y: { body: man, figure: deacon-idle, poses: { sheet: deacon-candle-poses }, mark: deacon-f, pose: hold-one, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
         jo-y: { body: man-beard, figure: man-beard-idle, mark: from-1, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
         gma-y: { body: woman, figure: old-woman-idle, mark: from-2, pose: hold-low, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         ben-y: { body: child, figure: child-idle, mark: from-3, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }
@@ -56,7 +56,7 @@ stage:
     dark:
       set: vigil-dark
       cast:
-        dea-d: { body: man, figure: deacon-idle, mark: carry, pose: hold-close, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        dea-d: { body: man, figure: deacon-idle, poses: { sheet: deacon-candle-poses }, mark: carry, pose: hold-one, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
         pri-d: { body: man, figure: priest-mass-idle, mark: behind, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
         jo-d: { body: man-beard, figure: man-beard-idle, mark: t1n, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
         ben-d: { body: child, figure: child-idle, mark: t2n, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }

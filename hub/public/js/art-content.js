@@ -1107,6 +1107,7 @@ export const CHECKLISTS = [
       { slug: "east-bishop-liturgy-ordain", label: "Eastern bishop: Divine Liturgy, both hands out to lay on a man's head (Holy Orders)", size: [16, 24], download: "variation:east-bishop-liturgy-ordain" },
       { slug: "east-priest-cassock-idle", label: "Byzantine priest at home: black cassock, gold cross, a beard, bareheaded", size: [16, 24], download: "variation:east-priest-cassock-idle" },
       { slug: "deacon-idle", label: "Deacon in church: white alb, gold stole across the shoulder, hands free", size: [16, 24], download: "variation:deacon-idle" },
+      { slug: "deacon-candle-poses", label: "Deacon carrying the Easter candle beside him: standing, walking, holding (12 frames)", size: [16, 24], download: "variation:deacon-candle-poses" },
       { slug: "cardinal-idle", label: "Cardinal: everyday", size: [16, 24], download: "variation:cardinal-idle" },
       { slug: "cardinal-choir-idle", label: "Cardinal: choir", size: [16, 24], download: "variation:cardinal-choir-idle" },
       { slug: "pope-mass-idle", label: "Pope: Mass", size: [16, 24], download: "variation:pope-mass-idle" },

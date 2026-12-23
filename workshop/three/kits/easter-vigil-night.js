@@ -127,7 +127,7 @@
   };
   PROPS["parish-front"] = function (THREE) {
     const group = new THREE.Group(), { keep } = parish(THREE, group);
-    for (const m of keep) crop(m, (x, y, z) => y > 0.012 && Math.abs(x) < 5.7 && z < -2.75 && z > -12 && !(x < -3.4 && y < 3.2) && !(x > 5.6)); group.children.forEach((m) => { m.position.z += 4; m.castShadow = true; }); return { group };
+    for (const m of keep) crop(m, (x, y, z) => y > 0.012 && Math.abs(x) < 2.86 && z < -2.75 && z > -12 && !(x < -3.4 && y < 3.2) && !(x > 5.6)); group.children.forEach((m) => { m.position.z += 4; m.castShadow = true; }); return { group };
   };
 
   // ───────── home, at night ─────────
@@ -160,11 +160,11 @@
     // moonlight from the left, and the warm light of the fire on faces and stones
     scene.add(new THREE.HemisphereLight("#a8b4f0", "#4a4658", 0.6)); const mo = root.LessonCore.voxels.sun(THREE, scene, "#c8d2ff", 0.3, [-5, 9, 6], [0, 0, -1], 9); mo.shadow.bias = -0.002; mo.shadow.normalBias = 0.03;
     const glow = lamp(THREE, scene, "#ff9c50", 0, X, 1.15, Z + 0.55, 8), wall = lamp(THREE, scene, "#ffa45c", 0, X, 1.9, Z - 1.7, 9);
-    held.great = greatCandle(THREE, scene, 0.0125, [-0.075, -0.02, 0.32]); for (let i = 1; i <= 8; i++) held[`taper-${i}`] = taper(THREE, scene);
+    held.great = greatCandle(THREE, scene, 0.0125, [0, 0, -0.05]); for (let i = 1; i <= 8; i++) held[`taper-${i}`] = taper(THREE, scene);
     const by = [[-1.62, 0.12], [-2.62, -0.1], [-1.95, 1.12], [-2.85, 0.82], [1.85, 0.2], [2.85, -0.05], [1.95, 1.15], [2.75, 0.95]], M = {};
     by.forEach(([x, z], i) => { const fx = x * 1.03 + Math.sign(x) * 0.12, fz = z + 0.55; M[`by-${i + 1}`] = P2(x, z, toward(x, z, X, Z + 0.9)); M[`from-${i + 1}`] = P2(fx, fz, toward(fx, fz, x, z - 0.4)); });
     let on = 0, lit = 0;
-    return { held, marks: { ...base.marks, "priest-f": P2(-0.78, -0.95, 0.3), "deacon-f": P2(1.12, -0.95, -0.2), ...M },
+    return { held, marks: { ...base.marks, "priest-f": P2(1.08, -0.95, -0.3), "deacon-f": P2(-1.0, -0.98, 0.1), ...M },
       solids: [...base.solids, [X, Z, 0.85, 0.85, 0.3]], solidNames: [...base.solidNames, "the fire"],
       shots: { come: { pos: [-0.9, 2.75, 8.3], look: [0.12, 1.5, -1.6] }, fire: { pos: [-0.2, 2.35, 7.1], look: [0.1, 1.1, -1.0] } },
       parts: { "yard.fire": { fade: 1.5, set(v) { on = smooth(v); } }, "yard.great": { fade: 1.0, set(v) { lit = smooth(v); } } },
@@ -178,10 +178,11 @@
   // ───────── the light of Christ comes into the dark church ─────────
   const night = (scene, base, k) => { for (const l of base.windowLights || []) l.intensity *= k; for (const b of base.beams || []) b.visible = false; };
   SETS["vigil-dark"] = function (THREE, scene, opts) {
-    const base = SETS["mass-walk"](THREE, scene, { ...opts, season: "white", night: true }), held = { lumen: greatCandle(THREE, scene, 0.0125, [-0.075, -0.02, 0.32]) }, at0 = [], rows = [["u", 0.18], ["t", 0.42], ["s", 0.68]];
+    const base = SETS["mass-walk"](THREE, scene, { ...opts, season: "white", night: true }), held = { lumen: greatCandle(THREE, scene, 0.0125, [0, 0, -0.05]) }, at0 = [], rows = [["u", 0.18], ["t", 0.42], ["s", 0.68]];
     // the front pews make room, and the middle ones are low benches this night, so that every face shows
     const pew = (o, z0, z1) => { const { x, y, z } = o.position; return o.isMesh && o.geometry.type === "BoxGeometry" && Math.abs(x) > 0.6 && Math.abs(x) < 3.1 && z > z0 && z < z1 && y > 0.05 && y < 0.8; };
     for (const o of [...scene.children]) if (pew(o, -0.1, 0.6) || (pew(o, 0.6, 2.2) && o.position.y > 0.6)) scene.remove(o);
+    for (const o of scene.children) if (pew(o, 0.6, 3.6)) o.position.x += Math.sign(o.position.x) * 0.5;      // a wide aisle: the great candle stands beside the deacon
     const keep = base.solids.map((q, i) => !(base.solidNames[i] === "a pew" && q[1] < 0.8));
     // the candles by the two statues are out until the light of Christ comes; stone pillars, lilies, and a runner up the aisle
     const racks = []; for (const g of scene.children) if (g.isGroup && Math.abs(Math.abs(g.position.x) - 2.6) < 0.01 && Math.abs(g.position.z - 3.9) < 0.01) g.children.forEach((o) => { if (o.isPointLight || (o.isMesh && o.material.color.getHexString() === "ffe26a")) racks.push(o); });
@@ -195,7 +196,7 @@
     const L = [[2.4], [1.0], [-0.5]].map(([z]) => [-1, 1].map((s) => lamp(THREE, scene, "#ffc27a", 0, s * 1.7, 1.55, z - 0.75, 4.2)));
     for (let i = 1; i <= 12; i++) { held[`light-${i}`] = taper(THREE, scene); at0.push(i <= 4 ? 0.7 : i <= 8 ? 0.5 : 0.18); }                                      // rows s, t, u: the light starts at the doors
     let k = 0; const amb = base.room.hemi;
-    return { ...base, solids: base.solids.filter((_, i) => keep[i]), solidNames: base.solidNames.filter((_, i) => keep[i]), held: { ...base.held, ...held }, marks: { ...base.marks, carry: P(-0.26, 3.2, Math.PI), "carry-go": P(-0.3, 0.05, Math.PI), behind: P(0.3, 4.25, Math.PI), "behind-go": P(0.42, 1.2, Math.PI), ...Object.fromEntries([-2.34, -1.4, 1.4, 2.34].flatMap((x, i) => [[`u${i + 1}n`, P(x, 2.3, Math.PI)], [`t${i + 1}n`, P(x, 0.83, Math.PI)]])) },
+    return { ...base, solids: base.solids.filter((_, i) => keep[i]).map((q) => (q[1] > 0.8 && q[1] < 3.6 && Math.abs(q[0]) < 2 ? [q[0] + Math.sign(q[0]) * 0.5, ...q.slice(1)] : q)), solidNames: base.solidNames.filter((_, i) => keep[i]), held: { ...base.held, ...held }, marks: { ...base.marks, carry: P(-0.02, 3.2, Math.PI), "carry-go": P(-0.1, 0.05, Math.PI), behind: P(0.42, 4.25, Math.PI), "behind-go": P(0.52, 1.2, Math.PI), ...Object.fromEntries([-2.38, -1.5, 1.5, 2.38].flatMap((x, i) => [[`u${i + 1}n`, P(x, 2.3, Math.PI)], [`t${i + 1}n`, P(x, 0.83, Math.PI)]])) },
       shots: { ...base.shots, enter: { pos: [0.75, 3.1, -3.75], look: [-0.02, 0.45, 1.5] }, glow: { pos: [0.42, 2.95, -3.75], look: [0.02, 0.4, 1.2] } },
       parts: { ...base.parts, "dark.spread": { fade: 7.5, set(v) { k = v; } } },
       tick(t, idle, since) {
