@@ -80,7 +80,6 @@ sections:
     cues:
       - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
       - { at: It's a church, go: west, camera: wide }
-      - { at: The Catechism, go: home, camera: dad, dad: point }
 
   - id: quote-1
     say: the house of all God's children, open and welcoming.
@@ -165,7 +164,6 @@ sections:
       - { at: 0, camera: adore }
       - { at: Byzantine, go: bow, camera: bow, bw: { pose: hands-back, head: down } }
       - { at: and make, bw: { pose: cross-east, head: down } }
-      - { at: Both of them, go: home, camera: wide, dad: pray-standing, kid: pray-standing }
 
   - id: kneel
     say: "What does it mean to genuflect? To jump up high, to spin around, or to go down on one knee?"
@@ -184,26 +182,23 @@ sections:
       To go down on one knee! Now look around at all the art! Some churches have statues. Byzantine churches have icons, holy pictures of Jesus and his saints. But do we worship a statue, or a picture? No! The Catechism says
     cues:
       - { at: 0, camera: wide, dad: stand, kid: stand }
-      - { at: Some churches, go: west, camera: mary }
+      - { at: Now look, go: west, camera: rack }
       - { at: Byzantine, go: bow, camera: screen }
-      - { at: But do we, go: home, camera: dad, dad: { pose: arms-crossed } }
 
   - id: quote-4
     say: whoever venerates an image venerates the person portrayed in it.
     quote: { cite: Catechism 2132, highlight: "the person portrayed" }
     cues:
-      - { at: 0, card: quote, dad: stand }
+      - { at: 0, card: quote }
       - { at: end, card: none }
 
   - id: explain-4
     say: >-
       To venerate means to show love and honor. It's like a photo of your grandma. When you kiss the photo, you love your grandma, not the paper! So when we light a candle by a statue, or kiss an icon, we are loving the person in it. But we worship only God.
     cues:
-      - { at: 0, camera: dad, dad: hands-back }
+      - { at: 0, go: home, camera: dad, dad: hands-back, gr: { pose: pray-standing, head: down } }
       - { at: It's like, camera: wide, kid: { pose: hold-close } }
-      - { at: So when, go: west, camera: rack }
-      - { at: or kiss, go: east, camera: kiss, gr: { pose: pray-standing, head: down } }
-      - { at: But we, go: home, camera: dad, dad: point }
+      - { at: So when, go: east, camera: kiss }
 
   - id: icon
     say: "When we kiss an icon, who are we loving? The paint, the person in the picture, or the wall?"

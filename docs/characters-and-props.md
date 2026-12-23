@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (703)
+## Characters (704)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -141,9 +141,10 @@ lesson wants it and uses a stand-in until it's made.
 - `east-nun-poses`: Eastern nun: 12 poses (voxel variation; not used yet)
 - `east-nun-walk`: Eastern nun walking (voxel variation; not used yet)
 - `east-priest-blessing`: East priest blessing (pixel art; Lesson: Married Priests (byzantine-rite-for-kids))
+- `east-priest-cassock-idle`: Byzantine priest at home: black cassock, gold cross, a beard, bareheaded (voxel variation; Lesson: Bishops, Priests and Deacons (celebrate-3d))
 - `east-priest-cense`: Eastern priest, censing (his voxel model; Candle Rack, Lesson: The Ten Commandments: Loving God (live-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is Philip's Fast? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Ascension? (believe-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Lesson: What Is the Church? (believe-3d), Lesson: Why Did God Become Man? (believe-3d), Lesson: Why We Go to Mass on Sunday (live-3d), Mass Usher, Sticker World, Voxel Diorama)
 - `east-priest-cross`: East priest cross (pixel art; not used yet)
-- `east-priest-idle`: Eastern priest, standing (pixel art, his voxel model; Bell Tower, Candle Rack, Lesson: Bishops, Priests and Deacons (celebrate-3d), Lesson: Jesus Is Risen! (believe-3d), Lesson: Married Priests (byzantine-rite-for-kids), Lesson: Sin, Sorrow and Forgiveness (live-3d), Lesson: The Sign of the Cross (byzantine-rite-for-kids), Lesson: What Is Advent? (celebrate), Lesson: What Is Confession? (celebrate-3d), Lesson: What Is the Byzantine Rite? (byzantine-rite-for-kids), Lesson: Why Are There Sinners in the Church? (believe-3d), Lesson: Why Did Jesus Die on the Cross? (believe-3d), Mass Usher, Saints Match, Watch & Sing)
+- `east-priest-idle`: Eastern priest, standing (pixel art, his voxel model; Bell Tower, Candle Rack, Lesson: Jesus Is Risen! (believe-3d), Lesson: Married Priests (byzantine-rite-for-kids), Lesson: Sin, Sorrow and Forgiveness (live-3d), Lesson: The Sign of the Cross (byzantine-rite-for-kids), Lesson: What Is Advent? (celebrate), Lesson: What Is Confession? (celebrate-3d), Lesson: What Is the Byzantine Rite? (byzantine-rite-for-kids), Lesson: Why Are There Sinners in the Church? (believe-3d), Lesson: Why Did Jesus Die on the Cross? (believe-3d), Mass Usher, Saints Match, Watch & Sing)
 - `east-priest-look-up`: East priest look up (pixel art; not used yet)
 - `east-priest-phelonion-idle`: Eastern priest in the phelonion, standing (voxel variation, his voxel model; Bell Tower, Candle Rack, Lesson: Bishops, Priests and Deacons (celebrate-3d), Lesson: Confirmation and Chrismation (celebrate-3d), Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d), Lesson: The Our Father (pray-3d), Lesson: What Are Virtues? (live-3d), Lesson: What Happens at Mass and the Divine Liturgy? (celebrate-3d), Lesson: What Is Baptism? (celebrate-3d), Lesson: What Is Heaven? (believe-3d), Lesson: What Is Marriage? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is the Anointing of the Sick? (celebrate-3d), Lesson: What Is the Church? (believe-3d), Lesson: What Is the Eucharist? (celebrate-3d), Lesson: Who Is the Holy Spirit? (believe-3d), Lesson: Why Are There Sinners in the Church? (believe-3d), Mass Usher, Saints Match, Sticker World, Voxel Diorama)
 - `east-priest-phelonion-walk`: Eastern priest in the phelonion, walking (his voxel model; Candle Rack, Mass Usher, Procession!, Voxel Diorama)
@@ -806,7 +807,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (569)
+## Props (571)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -1123,9 +1124,10 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-charcoal-fire`: Charcoal fire with a grill (3D kit name `charcoal-fire`) (built in code; Watch & Sing 3D lessons)
 - `lesson-chrism-jar`: Silver jar of holy chrism (built in code; Lesson: Confirmation and Chrismation (celebrate-3d), Watch & Sing 3D lessons)
 - `lesson-christ-icon`: Icon of Christ (3D kit name `christ-icon`) (built in code; Lesson: Ways to Pray (pray-3d), Lesson: What Is Confession? (celebrate-3d), Watch & Sing 3D lessons)
-- `lesson-communion-chalice`: Eastern chalice with the communion spoon (3D kit name `communion-chalice`) (built in code; Lesson: What Happens at Mass and the Divine Liturgy? (celebrate-3d), Lesson: What Is the Eucharist? (celebrate-3d), Watch & Sing 3D lessons)
+- `lesson-communion-chalice`: Eastern chalice with the communion spoon (3D kit name `communion-chalice`) (built in code; Lesson: What Is the Eucharist? (celebrate-3d), Watch & Sing 3D lessons)
 - `lesson-confession-screen`: Kneeler with a wooden screen (3D kit name `confession-screen`) (built in code; Watch & Sing 3D lessons)
 - `lesson-cypress`: Cypress tree (built in code; Watch & Sing 3D lessons)
+- `lesson-diskos`: Diskos, the Eastern paten, with its star (built in code; Watch & Sing 3D lessons)
 - `lesson-flower-bouquet`: Bouquet of flowers to carry (built in code; Watch & Sing 3D lessons)
 - `lesson-flower-cross`: Cross with flowers (3D kit name `flower-cross`) (built in code; Lesson: Why Did Jesus Die on the Cross? (believe-3d), Watch & Sing 3D lessons)
 - `lesson-flower-knoll`: Little hill with flowers (3D kit name `flower-knoll`) (built in code; Watch & Sing 3D lessons)
@@ -1176,6 +1178,7 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-olive-tree`: Olive tree (built in code; Watch & Sing 3D lessons)
 - `lesson-pentecost-flame`: Flame of Pentecost (3D kit name `pentecost-flame`) (built in code; Lesson: Who Is the Holy Spirit? (believe-3d), Watch & Sing 3D lessons)
 - `lesson-peters-keys`: The keys of Peter (3D kit name `peters-keys`) (built in code; Lesson: Married Priests (byzantine-rite-for-kids), Watch & Sing 3D lessons)
+- `lesson-plain-chalice`: Eastern chalice, no spoon (3D kit name `plain-chalice`) (built in code; Lesson: What Happens at Mass and the Divine Liturgy? (celebrate-3d), Watch & Sing 3D lessons)
 - `lesson-prayer-candles`: Candles in sand (3D kit name `prayer-candles`) (built in code; Lesson: Ways to Pray (pray-3d), Watch & Sing 3D lessons)
 - `lesson-riding-donkey`: Donkey with a riding blanket (3D kit name `riding-donkey`) (built in code; Lesson: The Two Great Commandments (live-3d), Watch & Sing 3D lessons)
 - `lesson-rome-basilica`: Saint Peter's Basilica in Rome (3D kit name `rome-basilica`) (built in code; Watch & Sing 3D lessons)

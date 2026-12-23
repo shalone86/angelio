@@ -22,7 +22,7 @@ thumb:
   hero:
     - { figure: priest-mass-idle, size: 1.5, pos: [-0.95, 0, 0], face: 0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
     - { figure: server-idle, size: 1.2, pos: [1.0, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
-    - { kit: communion-chalice, scale: 3.0, pos: [0.05, 0.0, 0.4] }
+    - { kit: plain-chalice, scale: 3.0, pos: [0.05, 0.0, 0.4] }
 
 images:
   picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
@@ -100,7 +100,6 @@ sections:
       - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
       - { at: It's Sunday, go: mass, camera: people }
       - { at: Byzantine, go: east, camera: carry }
-      - { at: So what, go: home, camera: dad, dad: point }
 
   - id: quote-1
     say: All gather together.
@@ -113,10 +112,8 @@ sections:
     say: >-
       We come together as one big family! We make the sign of the cross, and we sing. The priest leads our prayers. But somebody else is there too. It's Jesus! We can't see him, but he is the one who leads us all to God.
     cues:
-      - { at: 0, camera: wide, dad: stand, kid: hands-back }
-      - { at: We make, dad: cross, kid: stand }
-      - { at: The priest, go: mass, camera: wide }
-      - { at: It's Jesus, go: home, camera: dad, dad: point }
+      - { at: 0, go: mass, camera: people }
+      - { at: But somebody, go: home, camera: dad, dad: point, kid: hands-back }
 
   - id: with
     say: "Who is with us at church, even when we can't see him? A giant, a dragon, or Jesus?"
@@ -171,8 +168,8 @@ sections:
       Stand up and listen! Then comes the second big part. Bread and wine are brought to the altar. In a Byzantine church, the priest carries them out, and we sing like the angels! The Catechism tells us that the bread and wine
     cues:
       - { at: 0, camera: wide, dad: stand, kid: stand }
-      - { at: Bread and wine, go: mass, camera: gifts }
-      - { at: In a Byzantine, go: east, camera: carry, holds: { gospel: none, chalice: pr-c } }
+      - { at: Then comes, go: mass, camera: gifts }
+      - { at: In a Byzantine, go: east, camera: carry, holds: { gospel: none, gifts: pr-c } }
 
   - id: quote-3
     say: will become his body and blood.
@@ -221,7 +218,6 @@ sections:
       Jesus comes to us! Then we say thank you, and the priest blesses us. Do you know what the word Mass means? It comes from an old word for being sent! We don't keep the love of Jesus a secret. We take it home, and to school, and to everyone we meet.
     cues:
       - { at: 0, camera: communion }
-      - { at: Then we say, go: mass, camera: wide }
       - { at: Do you know, go: home, camera: dad, dad: hands-back }
       - { at: We don't keep, camera: wide, dad: stand, kid: hands-back }
       - { at: We take, dad: point, kid: wave }

@@ -2563,6 +2563,7 @@ def deacon(pose="idle"):
 
 
 MAKERS["deacon-idle"] = deacon
+MAKERS["east-priest-cassock-idle"] = lambda: clergy([CASSOCK] * 4, CASSOCK, chest=CROSS, beard=True)   # a Byzantine priest at home, out of his vestments (his note, Dec 23, 2026)
 MAKERS["bishop-mass-ordain"] = lambda: with_hat(lambda: (lambda m: (*m[:3], arms(m[3], "lay", "lay")))(recolor_top("priest-mass-idle", lambda *a: a[3])), "mitre-west")   # both hands on the man he ordains
 MAKERS["east-bishop-liturgy-ordain"] = lambda: with_hat(lambda: (lambda m: (*m[:3], arms(m[3], "lay", "lay")))(recolor_top("east-priest-phelonion-idle", omophorion)), "mitre-east")
 MAKERS.update({f"candle-helper-{k}-light": (lambda k=k: candle_helper(k, "light")) for k in ("girl", "bell", "sacristan")})

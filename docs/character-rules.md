@@ -206,6 +206,7 @@ A staff stands one voxel out from the hand, so it doesn't run into the ear from 
 | `widow-idle` | his woman, gray-brown dress, dark veil, jar of flour |
 | `esther-idle` | his woman, deep rose royal gown, gold belt and shoes, crown (green jewel) |
 | `bishop-mass-ordain`, `east-bishop-liturgy-ordain` | a bishop with both hands out, to lay on the head of the man he ordains |
+| `east-priest-cassock-idle` | a Byzantine priest at home or visiting: black cassock, gold cross, a beard, bareheaded |
 | `deacon-idle` | a deacon in church: white alb, gold stole across the shoulder, hands free (`candle-helper-deacon-idle` holds the candle lighter) |
 | `persian-king-idle` | his bearded man, blue royal robe, crown, gold scepter held out |
 

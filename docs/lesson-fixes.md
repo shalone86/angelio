@@ -200,3 +200,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - The underside of a door beam flickers too when it is level with the wall's edge. `node tools/lesson-flicker-look.cjs <out folder> <lesson id>` finds the flicker a child would see, crooked pieces included; run it with `lesson-flicker-check.cjs` (Mary's house, Dec 22).
 - Everybody in a lesson needs a name of their own, across all its scenes: two scenes that both had `m1` to `m8` stood eight people on one spot. (Dec 23, 2026)
 - Never put code after a `//` comment on the same line: a `scene.add(m)` behind one left the roofs of `mercy-street` without their snow. Look at a picture after every kit edit. (Dec 23, 2026)
+- A priest at home wears his cassock, never his vestments: `east-priest-cassock-idle`, `priest-cassock-idle`. (Dec 23, 2026)
+- Fewer cuts: stay in one place about 5 seconds or more, and keep a quote in the scene it is about, without hopping home and back. (Dec 23, 2026)
+- At the Great Entrance the Byzantine priest carries the chalice and the diskos (the Eastern paten); the spoon is seen only at Holy Communion. (Dec 23, 2026)

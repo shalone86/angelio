@@ -54,6 +54,8 @@ export const LESSON3D_PROPS = {
   "gift-myrrh-jar": { slug: "lesson-gift-myrrh", file: "epiphany.js" },
   "chrism-jar": { slug: "lesson-chrism-jar", file: "sacraments.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js"] },
   "baptism-font": { slug: "lesson-baptism-font", file: "sacraments.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js"] },
+  "plain-chalice": { slug: "lesson-plain-chalice", file: "church-life.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js", "sacraments.js", "healing-and-marriage.js"] },
+  "diskos": { slug: "lesson-diskos", file: "church-life.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js", "sacraments.js", "healing-and-marriage.js"] },
   "stone-water-jar": { slug: "lesson-stone-water-jar", file: "healing-and-marriage.js", needs: ["places-bible.js", "how-we-live.js"] },
   "gospel-book": { slug: "lesson-gospel-book", file: "healing-and-marriage.js", needs: ["places-bible.js", "how-we-live.js"] },
   "oil-flask": { slug: "lesson-oil-flask", file: "healing-and-marriage.js", needs: ["places-bible.js", "how-we-live.js"] },

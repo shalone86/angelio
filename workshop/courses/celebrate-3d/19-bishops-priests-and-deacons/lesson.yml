@@ -90,7 +90,7 @@ stage:
     home-p:
       set: living-room
       cast:
-        fr: { body: man-beard, figure: east-priest-idle, mark: mom, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        fr: { body: man-beard, figure: east-priest-cassock-idle, mark: mom, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
         wife: { body: woman, figure: woman-idle, mark: sofa-r, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         son-f: { body: child, figure: child-idle, mark: leo, recolor: { "#3399cc": skin }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", shirt: "#4f9a48", shoes: "#3a2a20" } }
         baby-f: { body: child-girl, figure: child-girl-idle, mark: sofa-l, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#f0b632", shoes: "#3a2a20" } }
@@ -155,7 +155,7 @@ sections:
 
   - id: explain-2
     say: >-
-      A bishop is like a shepherd. He takes care of many churches, and he wears a tall hat, called a mitre. A priest helps the bishop. He celebrates Mass or the Divine Liturgy, and Jesus forgives our sins through him. And a deacon? The word deacon means servant! He reads the Gospel in church, and he helps people who are poor or sick.
+      A bishop is like a shepherd. He takes care of many churches, and he wears a tall hat, called a mitre. A priest helps the bishop. He celebrates Mass or the Divine Liturgy, and Jesus forgives our sins through him. And a deacon? The word deacon means servant! He reads the Gospel in church, and he helps people who are poor or sick. He brings them warm soup, and a kind word!
     cues:
       - { at: 0, camera: three, bish: wave, prie: { head: left }, deac: { head: left } }
       - { at: A priest, prie: { pose: pray-standing, head: ahead }, bish: { pose: stand, head: right } }

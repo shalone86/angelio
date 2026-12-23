@@ -6,13 +6,14 @@
 //   SETS["church-tour"]     the Latin church for a look around (communion-west). Marks: by-mary, by-mary-2. Shots: lamp, rack.
 //   SETS["mission-hill"]    Jesus sends his apostles (the-church.js `keys-hill`, a little more room). Marks as there.
 //   SETS["gospel-west"]     the Gospel at the ambo (latin-church). Mark: reader. Shot: read.
-//   SETS["entrance-east"]   the processions of the Divine Liturgy, before the icon screen. Held: gospel (the Gospel Book, upright), chalice.
+//   SETS["entrance-east"]   the processions of the Divine Liturgy, before the icon screen. Held: gospel (the Gospel Book, upright), gifts (the chalice
+//                           and the diskos). Props: plain-chalice, diskos.
 //                           Marks: carrier, deacon-e, light-l, light-r. Shot: carry.
 //   SETS["icon-kiss"]       the Byzantine church, someone bowing before the icon on the tetrapod. Marks: kisser, wait-1, wait-2, bower. Shots: screen (the icon screen, over the heads), kiss, bow.
 (function (root) {
   "use strict";
   if (!root.LessonCore.voxels) return;   // load how-we-live before this kit
-  const { SETS, PROPS, Vox } = root.LessonCore, { heldVox, putBack, boxer } = root.LessonCore.voxels;
+  const { SETS, PROPS, Vox } = root.LessonCore, { heldVox, putBack, boxer, asProp } = root.LessonCore.voxels;
   const glow = (THREE, scene, x, y, z, k = 0.42) => { const l = new THREE.PointLight("#fff0dc", k, 7, 1.1); l.position.set(x, y, z); scene.add(l); };
   // the bishop stands one step up, so that his hands come to rest on the head of the man who kneels before him
   const STEP = 0.36, step = (THREE, scene) => { const add = boxer(THREE, scene); add(1.02, 0.17, 1.16, "#a8432f", 0.61, 0.085, -0.34); add(0.86, 0.158, 0.92, "#a8432f", 0.6, 0.249, -0.34); add(0.88, 0.03, 0.94, "#c9a548", 0.6, 0.345, -0.34); };
@@ -48,11 +49,27 @@
     return { ...base, marks: { ...base.marks, reader: { pos: [1.97, P + 0.54, -2.96], face: -0.12 } }, shots: { ...base.shots, read: { pos: [1.55, 2.1, 0.75], look: [1.2, 1.4, -2.8] } } };
   };
 
+  /** The chalice before Holy Communion: the Eastern chalice, no spoon in it yet (his note, Dec 23: the spoon comes at Communion). */
+  const plainChalice = () => { const v = new Vox(); for (const [x, y, z, c] of PROPS["communion-chalice"].vox().m.values()) { const handle = z === -1 && x > 1 && x < 5 && y > 16; if (y < 20 && (!handle || y === 17)) v.set(x, y, z, handle ? "#6a1428" : c); } return v; };
+  /** The diskos, the Eastern paten: a gold plate on a foot, the bread on it under a little gold star that keeps the veil off it. */
+  const diskosVox = () => {
+    const v = new Vox(), G = "#d4a436", D = "#a87c20", L = "#f0c860", R = [4.6, 3.6, 1.8, 1.4, 1.8, 6, 9.2];
+    R.forEach((r, y) => { for (let x = -10; x <= 10; x++) for (let z = -10; z <= 10; z++) if (Math.hypot(x, z) <= r + 0.2) v.set(x, y, z, y === 0 ? D : x + z < -r * 0.7 ? L : G); });
+    for (let x = -10; x <= 10; x++) for (let z = -10; z <= 10; z++) { const d = Math.hypot(x, z); if (d <= 10.2 && d > 8.6) v.set(x, 7, z, x + z < -7 ? L : G); }                      // the rim
+    for (let x = -2; x <= 2; x++) for (let z = -2; z <= 2; z++) for (let y = 7; y <= 10; y++) v.set(x, y, z, y === 10 ? ((x === 0 || z === 0) ? "#a8743f" : "#d9a866") : "#f2dfb8");       // the bread, a cross on its crust
+    for (let i = -7; i <= 7; i++) { const y = 7 + Math.round(8 * Math.sqrt(1 - (i / 7.6) ** 2)); for (let k = Math.abs(i) === 7 ? 7 : y; k <= y; k++) { v.set(i, k, 0, L); v.set(0, k, i, L); } }   // the star: two arches crossed
+    v.box(0, 16, 0, 0, 19, 0, G); v.box(-1, 18, 0, 1, 18, 0, G);
+    return v;
+  };
+  PROPS["plain-chalice"] = asProp(plainChalice, 0.0135); PROPS["diskos"] = asProp(diskosVox, 0.0135);
+  /** Both together, one for each hand. */
+  const giftsVox = () => { const v = new Vox(); for (const [x, y, z, c] of plainChalice().m.values()) v.set(x - 11, y, z, c); for (const [x, y, z, c] of diskosVox().m.values()) v.set(x + 11, y, z, c); return v; };
+
   /** The Gospel Book held up, its gold cover to the people. */
   const uprightGospel = () => { const v = new Vox(); for (const [a, b, c, q] of PROPS["gospel-book"].vox().m.values()) v.set(a, -c, b, q); return v; };
   SETS["entrance-east"] = function (THREE, scene, opts) {
-    const base = SETS["byzantine-church"](THREE, scene, opts), held = { gospel: heldVox(THREE, scene, uprightGospel(), 0.0165), chalice: heldVox(THREE, scene, PROPS["communion-chalice"].vox(), 0.0135) };
-    held.gospel.userData.grip = [0, -0.21, 0.17]; held.chalice.userData.grip = [0, 0, 0]; glow(THREE, scene, 0, 2.2, 2.8);
+    const base = SETS["byzantine-church"](THREE, scene, opts), held = { gospel: heldVox(THREE, scene, uprightGospel(), 0.0165), gifts: heldVox(THREE, scene, giftsVox(), 0.0135) };
+    held.gospel.userData.grip = [0, -0.21, 0.17]; held.gifts.userData.grip = [0, 0, 0.12]; glow(THREE, scene, 0, 2.2, 2.8);
     return { ...base, held: { ...(base.held || {}), ...held },
       marks: { ...base.marks, carrier: { pos: [0, 0, -0.1], face: 0.1 }, "deacon-e": { pos: [1.15, 0, -0.4], face: -0.2 }, "light-l": { pos: [-1.1, 0, -0.35], face: 0.3 }, "light-r": { pos: [2.15, 0, -0.35], face: -0.4 } },
       shots: { ...base.shots, carry: { pos: [0.55, 1.95, 3.45], look: [0.4, 0.95, -0.35] } },
