@@ -128,6 +128,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Every pose bobs, also sitting, kneeling, blessing, a child's and a big-bearded man's: the engine makes the second frame itself (`bobOf` in core.js). It needs the eyes, so hair is never the eye color (Dec 21).
 - Jesus never cries, not on the cross either; everyone else there may (`eyes: sad`). Mary and John at the cross have their hands in prayer: `pray` with `poses: { kneel: mary-pray }` for her, `pray-standing` for a man without a beard (his notes, Dec 21).
 - When the words say someone takes or gives a thing, show it in his hands: `hold-out` with `holds: { bread: jesus }` (his note on "He took bread", Dec 21).
+- `hold-out` is quietly refused when long hair or a veil hangs in front of the shoulders (the woman, the veiled woman): their arms stay down and the thing floats. Use `hold-low` for them, and look closely at the hands.
 - A figure whose idle only moves a flame or a page (`server-candle-idle`) gets `bob: true` on its cast entry (Dec 21).
 - `sit`, `sit-long` and `sit-cross` need a `<body>-poses` sheet: his robed figures (`joseph-idle`, the fishermen) have none and stay standing, so use them behind a table and `man-idle` / `man-beard-idle` where the legs show (the Last Supper, Dec 21).
 - A head cloth with a cord (shepherd) is one piece: it turns and bobs with his head and never swings by itself (Dec 21).
@@ -210,6 +211,12 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Jesus walks with steps: `jesus-walk` (and `old-woman-walk`). `lesson-clip-check` now also finds people standing in rocks, hedges and mangers (the shepherds at Bethlehem, The Rosary, Dec 23).
 - The walls and the little table of a Byzantine church have painted icons too (saints and feasts, `icon-screen.js`). A real picture of an icon (`tetrapod` with an `image:`) always stays. The table's icon fits the scene; `feast: icon-…` on the place chooses another. (Dec 23, 2026)
 - The lintel of the Jerusalem gate flickered (Saint Stephen): its underside was level with the stones above it. After any change to a shared place, run `lesson-flicker-look.cjs` on the lessons that use it. (Dec 23, 2026)
+- Never a double dip: his own idle files already bob, so `bob: true` is only for figures whose frames keep the head still (the engine now skips it otherwise) (his note, Dec 23).
+- A robed figure on a stool uses `low_seat()` (tools/char-variation.py): his sit pose with two foot blocks under the knees, on a stool one voxel high; no extra lap row (his note, Dec 23).
+- The Virgin Mary has no halo at the cross. No sun disk in the desert. A long-haired girl's `wave` from the side looks like a loose voxel: use another pose (his notes, Dec 23).
+- A priest blessing with a sprinkler has water flying each time his arm comes down (`baskets.water`) (his note, Dec 23).
+- A Byzantine priest at church is `east-priest-phelonion-idle` with the lesson 20 recolor; plain `east-priest-idle` glows yellow (Dec 23).
+- An animal that comes by goes from outside the picture to outside the picture (`across: true` in `critters`), never growing in or shrinking out in view; rabbits really hop (crouch, push off, land). Time it to the line about it, above the caption (his notes, Dec 23).
 - Say "the Virgin Mary", never only "Mary", in lines, answers and cards. An exact Bible quote stays as it is; Mary Magdalene and Martha's sister Mary get their full names, so nobody mixes them up (his note, Dec 22).
 - `last-supper` sinks everyone 15 cm, and whoever has no `pose: sit` stands in the floor: use `john-supper` (kits/saints.js) with `pose: sit` for all thirteen (his note, Dec 22).
 - John the Baptist's eyes had no shine: his hair and eyes were the very same color, so the eyes weren't found. `scripts/three.mjs` now sets the eyes one step apart by itself (Saint Andrew, his note, Dec 23).

@@ -170,6 +170,9 @@ frames are matched by the head drop, not by position.
 | `old-man-lying` | his old man lying down the same way (`lying(old_man_idle)`), sick in bed for the anointing. A person in bed is always a `lying()` figure like this one, not `lie: true` on a standing one |
 | `jesus-boy-idle` | his boy in a plain red robe with a gold belt and the halo: Jesus growing up at Nazareth |
 | `peter-`, `andrew-`, `james-`, `john-fisherman-idle` | the four as fishermen, the day Jesus called them: the robes of their saint cards, nothing in their hands (no keys, cross, staff or scroll yet) |
+| `jesus-riding-idle`, `-walk` | Jesus riding: the everyday Jesus, his robe over his lap and down both sides of the donkey. Put him on the mark `rider` of `palm-sunday`; the donkey walks under him |
+| `jesus-kneeling-idle` | Jesus kneeling up, one voxel lower, his robe on the floor behind him (washing the feet) |
+| `peter-fisherman-sit` | Peter the fisherman sitting on a stool, his feet on the floor |
 | `jacob-asleep` | his bearded man in a blue-gray tunic and brown mantle, lying down (`lying()`) |
 | `joseph-coat-idle` | his man in a long coat of many colors, striped on the slant |
 
