@@ -320,7 +320,11 @@ function wireSearch() {
 
 // Home remembers where you scrolled, so coming back from a video lands where you were.
 const HOME_SCROLL = "watch:homeScroll";
+// Two sides, Watch and Sing, each with its own shelves (his ask, Dec 23, 2026: the page was getting long). Remembered for the visit.
+const SIDE_KEY = "watch:side", SING = ["albums", "songs", "hymns"];
+const homeSide = () => { try { return sessionStorage.getItem(SIDE_KEY) === "sing" ? "sing" : "watch"; } catch { return "watch"; } };
 function viewHome() {
+  const side = homeSide();
   // in a church season (Advent, Christmas, Lent…), the lesson and song of the day come from that season's own, when it has some (his ask, Dec 17)
   const se = seasonOn(seasonToday()), inSeason = (list) => { const fit = se ? list.filter((x) => matchesSeason(x, se.id)) : []; return fit.length ? fit : list; };
   const mine = inSeason(LIB.lessons), fresh = mine.filter((l) => !isClassic(l));   // a new lesson when the season has one, else a classic
@@ -335,32 +339,41 @@ function viewHome() {
       <p class="lede">Lessons about the Faith, and songs to sing!</p>
     </section>
     ${searchBar()}
+    <div class="side-tabs">
+      <button class="side-tab" data-side="watch" aria-pressed="${side === "watch"}"><span aria-hidden="true">📺</span> Watch</button>
+      <button class="side-tab" data-side="sing" aria-pressed="${side === "sing"}"><span aria-hidden="true">🎵</span> Sing</button>
+    </div>
     <section class="today">
-      ${lesson ? today(`#/lesson/${lesson.id}`, "📚 Lesson of the day", lesson, lesson.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(lesson.id).stars)}</span>` : "") : ""}
-      ${song ? today(`#/song/${song.id}`, "🎵 Song of the day", song) : ""}
-      ${hymn ? `<a class="today-card hymn-today" href="${hymnHref(hymn)}">
+      ${side === "watch" && lesson ? today(`#/lesson/${lesson.id}`, "📚 Lesson of the day", lesson, lesson.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(lesson.id).stars)}</span>` : "") : ""}
+      ${side === "sing" && song ? today(`#/song/${song.id}`, "🎵 Song of the day", song) : ""}
+      ${side === "sing" && hymn ? `<a class="today-card hymn-today" href="${hymnHref(hymn)}">
         <span class="today-label">🎶 Hymn of the day</span>
         ${hymnThumb(hymn)}
         <span class="video-title">${esc(hymn.title)}</span><span class="tag">${hymnTag(hymn)}</span></a>` : ""}
     </section>
-    ${seasonShelf()}
-    ${comingShelf()}
-    ${Object.entries(LISTS).map(([k, L]) => shelf(L.emoji, L.title, L.blurb, L.cards().slice(0, 12).join(""), k) + (k === "courses" ? saintsShelf() : "")).join("")}
-    ${classicShelf()}
+    ${side === "watch" ? seasonShelf() + comingShelf() : ""}
+    ${Object.entries(LISTS).filter(([k]) => SING.includes(k) === (side === "sing")).map(([k, L]) => shelf(L.emoji, L.title, L.blurb, L.cards().slice(0, 12).join(""), k) + (k === "courses" ? saintsShelf() : "")).join("")}
+    ${side === "watch" ? classicShelf() : ""}
     ${stickerBook()}
     ${STICKER_WORLD && !S.stickers().length ? `<p class="center"><a class="btn world-link" href="${STICKER_WORLD}">🌍 Play in Sticker World</a></p>` : ""}`;
   app.querySelector("[data-say]")?.addEventListener("click", (e) => speak(e.currentTarget.dataset.say, { force: true }));
+  app.querySelectorAll(".side-tab").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.side === side) return;
+    try { sessionStorage.setItem(SIDE_KEY, b.dataset.side); } catch { /* ignore */ }
+    speak(b.dataset.side === "sing" ? "Songs to sing!" : "Lessons to watch!");
+    window.dispatchEvent(new HashChangeEvent("hashchange"));   // draws the home page again, on the other side
+  }));
   // Back to where you were: the page and each shelf's sideways scroll.
   let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(HOME_SCROLL) ?? "null"); } catch { /* none */ }
-  if (saved) requestAnimationFrame(() => {
+  if (saved && (saved.side ?? "watch") === side) requestAnimationFrame(() => {
     app.querySelectorAll(".shelf-row").forEach((r, i) => { r.scrollLeft = saved.rows?.[i] ?? 0; });
     window.scrollTo(0, saved.y ?? 0);
   });
   const stopThumbs = mountCourseThumbs(app), stopSearch = wireSearch();
   return () => {
     stopThumbs(); stopSearch();
-    try { sessionStorage.setItem(HOME_SCROLL, JSON.stringify({ y: window.scrollY, rows: [...app.querySelectorAll(".shelf-row")].map((r) => r.scrollLeft) })); } catch { /* ignore */ }
+    try { sessionStorage.setItem(HOME_SCROLL, JSON.stringify({ side, y: window.scrollY, rows: [...app.querySelectorAll(".shelf-row")].map((r) => r.scrollLeft) })); } catch { /* ignore */ }
   };
 }
 

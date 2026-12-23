@@ -34,8 +34,9 @@ Same for `02-saint-andrew`, `04-saint-james`, `05-saint-martha`, `06-saint-mary-
 
 - **Talk with the other two lesson chats** ("Kids Catechism 1" and "2"). A cloud chat can't message chats on his Mac; a Mac chat can.
   Tell them what is already fixed for everyone (`saints-chat-note.md`, "New on Dec 23"), and ask who is changing `core.js`.
-- **Watch & Sing home page:** asked "light tidy" (two big buttons at the top, Watch and Sing, each showing its own shelves) or "fine as it is",
-  he answered "Let's do 1 and 2". Read here as: tidy lightly, no full redesign, keep the shelves. Show him a picture before it goes live.
+- **Watch & Sing home page:** asked "light tidy" (two big buttons, Watch and Sing, each with its own shelves) or "fine as it is", he
+  answered "Let's do 1 and 2". Read here as: the light tidy, no full redesign. It is built and works (last commit on
+  `claude/ecstatic-carson-ujjk9y`; picture there: `docs/img/watch-sing-tidy.jpg`), and waits for his OK. It needs the next `sw.js` version.
 - **Next three saints:** Lawrence, George, Lucy (group "Brave Martyrs"). A new course folder with `watch: saints-brave-martyrs` and
   `watchTitle: "Saints: Brave Martyrs"` appears in the Saints section by itself.
 

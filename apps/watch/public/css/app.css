@@ -87,6 +87,10 @@ html.click-along-full, html.click-along-full body { overflow: hidden; }
 .why p { margin: 4px 0; font-size: 1.05rem; line-height: 1.5; }
 
 /* Home: today, and "See all" */
+/* The two sides of the home page: Watch and Sing. */
+.side-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.side-tab { min-height: 64px; border: 3px solid #fff; border-radius: 22px; background: #ffffffb3; color: var(--text); font: 800 1.35rem var(--font-display); cursor: pointer; }
+.side-tab[aria-pressed="true"] { background: var(--accent-strong); color: #fff; box-shadow: 0 4px 0 #0003; }
 .today { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
 .today-card { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 20px; text-decoration: none; color: var(--text);
   font-weight: 800; background: linear-gradient(160deg, var(--yellow-soft), var(--surface)); box-shadow: var(--shadow); border: 3px solid var(--yellow); }
@@ -399,10 +403,17 @@ html.s3d-lock, html.s3d-lock body { overflow: hidden; }
 .hymn-thumb b { position: absolute; right: 8px; bottom: 8px; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #d97706; display: grid; place-items: center; font-size: 1.05rem; box-shadow: 0 2px 0 rgb(0 0 0 / .2); }
 /* Hymn of the day: the third card. On a phone it lies across the bottom, short, so the page doesn't grow much. */
 .watch-app .today-card.hymn-today .hymn-thumb { border-radius: 0; }
-@media (min-width: 760px) { .watch-app .today:has(.hymn-today) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 760px) {
+  .watch-app .today { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .watch-app .today-card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 34% 1fr; column-gap: 12px; align-content: center; padding-bottom: 0; }
+  .watch-app .today-card:only-child .thumb { grid-row: 1 / span 3; }
+  .watch-app .today-card:only-child .today-label { align-self: end; }
+  .watch-app .today-card:only-child .video-title { font-size: 1.3rem; }
+}
 @media (max-width: 759px) {
-  .watch-app .today-card.hymn-today { grid-column: 1 / -1; display: grid; grid-template-columns: 42% 1fr; column-gap: 4px; align-content: center; padding-bottom: 0; }
-  .watch-app .today-card.hymn-today .hymn-thumb { grid-row: 1 / span 3; width: 100%; height: 100%; min-height: 96px; aspect-ratio: auto; }
-  .watch-app .today-card.hymn-today .today-label { align-self: end; padding-top: 8px; }
-  .watch-app .today-card.hymn-today .tag { padding-bottom: 8px; }
+  .watch-app .today-card { grid-column: 1 / -1; display: grid; grid-template-columns: 42% 1fr; column-gap: 4px; align-content: center; padding-bottom: 0; }
+  .watch-app .today-card .thumb, .watch-app .today-card .hymn-thumb { grid-row: 1 / span 3; width: 100%; height: 100%; min-height: 96px; aspect-ratio: auto; }
+  .watch-app .today-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .watch-app .today-card .today-label { align-self: end; padding-top: 8px; }
+  .watch-app .today-card .tag { padding-bottom: 8px; }
 }
