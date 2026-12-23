@@ -155,9 +155,9 @@ videos:
   - id: what-is-holy-orders
     title: "Bishops, Priests and Deacons"
     course: celebrate
-    status: todo
+    status: done
     old: [married-priests]
-    note: "Holy Orders; the kids lesson 'Married Priests' (draft) can fold in"
+    note: "sent Dec 23, 2026 (celebrate-3d/19); Holy Orders, married priests included"
     voxels:
       characters:
         - {slug: priest-idle, label: Roman priest, note: "Unmarried Roman priest"}
@@ -170,13 +170,13 @@ videos:
       props:
         - {slug: mitre-crozier, label: Mitre & crozier, note: "Signs of a bishop's shepherd office"}
         - {slug: wedding-crowns, label: Byzantine wedding crowns, note: "Marriage comes first before ordination (shared with Married Priests)"}
-  - {id: what-happens-at-mass, title: "What Happens at Mass and the Divine Liturgy?", course: celebrate, status: todo}
+  - {id: what-happens-at-mass, title: "What Happens at Mass and the Divine Liturgy?", course: celebrate, status: done, note: "sent Dec 23, 2026 (celebrate-3d/20)"}
   - id: why-are-there-statues-and-paintings-in-churches
     title: "Inside a Church"
     course: celebrate
-    status: todo
+    status: done
     replaces: [why-are-there-statues-and-paintings-in-churches, why-do-we-bow-and-kneel]
-    note: "statues, icons, and why we bow and kneel"
+    note: "sent Dec 23, 2026 (celebrate-3d/21, inside-a-church); statues, icons, and why we bow and kneel"
     voxels:
       characters:
         - {slug: child-kneel, label: Child genuflecting, note: "Bending the right knee before the tabernacle (also on Candle Rack checklist)"}
