@@ -139,12 +139,12 @@ sections:
   - id: explain-2
     say: >-
       We call Jesus Lord, and Son of God. Jesus is truly God! Christ means the one God sent to save us.
-      Mercy is God's love that forgives us and helps us. A sinner is someone who does wrong things, and we all do. And God loves us so much!
+      Mercy is God's love that forgives us and helps us. A sinner is a person who does wrong things. We all do, and God loves us so much!
     cues:
       - { at: 0, go: jericho, camera: jesus, jesus: { walk: jesus-front, speed: 60 }, hide: [c2, c3, c5, c6] }
       - { at: Mercy is, go: house, camera: meet, father: { head: right }, son: { head: left } }
       - { at: A sinner, go: home, camera: wide, sister: stand, kid: hands-back }
-      - { at: And God loves, sister: arms-crossed }
+      - { at: and God loves, sister: arms-crossed }
 
   - id: mercy-q
     say: "What is mercy? God's love that forgives us. A sandwich. Or, a tall hat?"
