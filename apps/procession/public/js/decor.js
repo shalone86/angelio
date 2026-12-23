@@ -39,7 +39,7 @@ export function createDecor({ THREE, scene, procGroup = null, stageId = "town", 
     const g = new THREE.Group(); root.add(g); tileGroups.push(g);
     const near = new THREE.Group(), far = new THREE.Group(); g.add(near, far); nearGroups.push(near);
     const k = makeKit({ THREE, group: near, id: `${stageId}:${flairId}:${i}`, track, shared, still: reduced, houses, streets: tileStreets(stageId, i) }); // (houses: his town houses, town-houses.js)
-    const kf = makeKit({ THREE, group: far, id: `${stageId}:${flairId}:${i}:edge`, track, shared, still: reduced, streets: tileStreets(stageId, i) });
+    const kf = makeKit({ THREE, group: far, id: `${stageId}:${flairId}:${i}:edge`, track, shared, still: reduced, houses, streets: tileStreets(stageId, i) });
     const T = { idx: i, night };
     buildStageTile(k, stageId, T, kf);
     spec.road?.(k, T);

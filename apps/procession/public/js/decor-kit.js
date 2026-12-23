@@ -133,10 +133,11 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
    * further along it, and above): not the far side, the side facing away along the road, or the bottoms. `lit`: the windows
    * glow (night). Returns its size on the road: [along x, along z, high]. */
   const placed = []; // (tests: where each town house stands)
-  const townHouse = (h, x, z, { s = 1, pal, lit = false, front = false, y = 0 } = {}) => {
+  const townHouse = (h, x, z, { s = 1, pal, lit = false, front = false, y = 0, away = false, far = false } = {}) => {
     { const a = (front ? h.w : h.d) * s / 2, b = (front ? h.d : h.w) * s / 2; if (inStreet(x - a, x + a, z - b, z + b).length) return [0, 0, 0]; } // (never in a street)
     // its front (+z) turns to face the road (-side x); `front`: it stays facing +z, toward the procession (the church)
-    const side = x < 0 ? -1 : 1, rot = front ? (v) => v : ([a, b, c]) => [-side * c, b, side * a];
+    // `away`: its front faces away from the road (a house on the next street out, its back to the road's houses)
+    const side = x < 0 ? -1 : 1, rot = front ? (v) => v : away ? ([a, b, c]) => [side * c, b, -side * a] : ([a, b, c]) => [-side * c, b, side * a];
     const put = (list, batch, color) => {
       for (const [vx, vy, vz, d, i] of list) {
         const n = rot(FACES[d].n);
@@ -145,8 +146,8 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
         batch.quad(corners, n, color ?? pal[i] ?? "#ff00ff");
       }
     };
-    put(h.faces, sBatch);
-    put(h.panes, lit ? lBatch : gBatch, lit ? "#ffd070" : "#bfe3ff");
+    put(far && h.shell ? h.shell : h.faces, sBatch); // `far`: only its outside (the rooms behind the glass are left out)
+    put(far && h.shellPanes ? h.shellPanes : h.panes, lit ? lBatch : gBatch, lit ? "#ffd070" : "#bfe3ff");
     const along = h.w * s, across = h.d * s, high = h.h * s;
     if (seen) { if (front) note(along, high, across, x, 0, z); else note(across, high, along, x, 0, z); placed.push(seen[seen.length - 1]); }
     return front ? [along, across, high] : [across, along, high];

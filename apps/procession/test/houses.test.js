@@ -53,7 +53,7 @@ test("the houses face the road: their doors are on the side toward it", () => {
   k.group.traverse((o) => {
     if (!o.isMesh || !o.geometry.attributes.normal) return;
     const pos = o.geometry.attributes.position.array, nor = o.geometry.attributes.normal.array;
-    for (let i = 0; i < nor.length; i += 3) if (pos[i] > BEHIND_X && pos[i] < EDGE.from && pos[i + 1] > 0.5 && nor[i] > 0.5) away++; // (his houses: not the plain back row past them, decor-stages.js townEdge)
+    for (let i = 0; i < nor.length; i += 3) if (pos[i] > BEHIND_X && pos[i] < EDGE.fence && pos[i + 1] > 0.5 && nor[i] > 0.5) away++; // (the road's houses: the next street's face away from it, decor-stages.js townEdge)
   });
   assert.equal(away, 0);
   decor.dispose();
