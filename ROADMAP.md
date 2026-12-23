@@ -368,6 +368,9 @@ collection while giving every game "one more run" depth without heavy downloads:
     Lent and Easter; packed away after, back in the same spot next year. Props made in code (`catalog.js` SEASON_PIECES); the nativity
     people appear once he draws them (Drawings: "Voxel Diorama: seasons"). Preview any season: `/games/diorama/?demo&season=easter`.
     ![Each season's props on the Chapel](docs/img/diorama-seasons.png)
+  - **New prizes** (Dec 23, 2026, his ask): a tab next to All with the last 12 things out of a box, newest first. Tap a figure or
+    pose to place it, a world to visit it. Saved as `recent` (`store.js`), joined across a kid's devices (`kit/sync-merge.js`).
+    Older saves: figures only, in the order they were won; a kid who syncs starts from the next box.
 - **Collectible Tiers & Watch & Sing Rewards (Nov 24, 2026):** Learning games award 2D stickers (`art:` / emoji); the 5 arcade games now award 3D voxel stickers (`vox:`, 18 isometric SVGs baked from `art/vox/` via `tools/vox-stickers.mjs` as the genesis of the Voxel Desk). For **Watch & Sing** songs and videos (planned):
   - **Stained-glass medallions (`glass:`):** glowing stained-glass stickers tied to songs and videos.
   - **Video desk icons / figurines:** topic-based collectibles for each video — either designed in MagicaVoxel (`.vox`, serving double duty as both baked 2D Sticker World stickers and real 3D figurines that sit on the **3D Voxel Desk**) or generated as topic SVGs.

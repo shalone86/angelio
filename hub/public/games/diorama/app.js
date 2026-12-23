@@ -5,7 +5,7 @@ import {
   loadBells, saveBells, loadDiorama, saveDiorama, demoDiorama, topWorldTabs, lockedRewards, nextBoxCost, DIORAMA_KEY,
   canOpenBox, openPrizeBox, canOpenStageBox, stageChoices, openStageBox, checkRibbon,
   placePiece, placeOnSpot, stackPiece, giveItem, letGo, movePiece, moveOnto, rotatePiece, removePiece, setPose, setSay, setGlow,
-  getWorldMood, setWorldMood, clearBase, setBase, WORLD_DEFAULT_MOODS,
+  getWorldMood, setWorldMood, clearBase, setBase, WORLD_DEFAULT_MOODS, recentPrizes,
 } from "./store.js";
 import { MOOD_PRESETS, WEATHER_MODES, RENDER_STYLES, formatClock } from "./atmosphere.js";
 import { dropOnto, EMOJI, emojiWord, canTalk, RIBBON_COUNT } from "./rules.js";
@@ -130,6 +130,15 @@ let diorama = DEMO ? save({ ...demoDiorama(bases), season: SEASON }) : loadDiora
 const seasonPieces = () => SEASON_PIECES.filter((p) => p.season === diorama.season && (!p.needsDrawing || p.vox.some((v) => models[v])));
 let category = "all";
 let placingId = null;     // unlocked piece ID armed for tapping tiles
+let placingPose = null;   // the pose the armed piece arrives in (a new pose tapped in New prizes)
+/** Arm a figure for placing (null: stop placing). */
+const arm = (id, pose = null) => { placingId = id; placingPose = id ? pose : null; };
+/** A figure armed from a new pose's card arrives in that pose. */
+function strikePose(uid) {
+  if (!placingPose || !placingId) return;
+  const r = setPose(diorama, diorama.base, uid, placingPose === ownPoseOf(placingId) ? null : placingPose, bases);
+  if (r.ok) diorama = save(r.diorama);
+}
 let selectedUid = null;   // placed item UID currently selected on the board
 let movingUid = null;     // selected UID currently in "move to empty tile" mode
 let thumbs = {};
@@ -193,6 +202,7 @@ const scene = createDioramaScene(stageCanvas, {
       const r = placePiece(diorama, diorama.base, placingId, gx, gz, 0, bases);
       if (r.ok) {
         diorama = save(r.diorama);
+        strikePose(r.item.uid);
         const p = pieceById(placingId);
         (sfx[p?.sound] ?? sfx.pop)();
         selectedUid = r.item.uid;
@@ -266,6 +276,7 @@ function dropOn(targetUid) {
     say(`${bottom.name} is holding the ${top.name}!`);
   } else {
     selectedUid = movingUid ?? r.item.uid;
+    if (!movingUid) strikePose(r.item.uid);
     say(`${top.name} is on the ${bottom.name}!`);
   }
   movingUid = null;
@@ -422,17 +433,59 @@ function renderBoard(popUid = null) {
   syncSelectionUi();
 }
 
+/** A figure on her shelf (the grid shows its picture once the models are in). */
+function pieceCard(p, qty) {
+  const armed = placingId === p.id && !placingPose;
+  const img = thumbs[p.id]
+    ? `<img class="piece-thumb" src="${thumbs[p.id]}" alt="" width="64" height="64">`
+    : `<div class="piece-mystery">🧱</div>`;
+  return `<button type="button" class="piece-card${armed ? " armed" : ""}${p.season ? " seasonal" : ""}" data-piece="${p.id}" data-gp-id="piece-${p.id}" aria-pressed="${armed}">
+      <span class="rarity-dot ${p.rarity}"></span>
+      ${qty ? `<span class="piece-qty">×${qty}</span>` : ""}
+      ${img}
+      <span class="piece-name">${p.name}</span>
+    </button>`;
+}
+
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+/** The figure that shows off a pose: one of hers with that body. */
+const figureFor = (body) => Object.entries(PIECE_POSE).find(([id, [b]]) => b === body && diorama.unlocked.includes(id))?.[0] ?? null;
+
+/** "New prizes": what came out of her last boxes, newest first. A figure or a pose places like any other; a world opens. */
+function recentCards(counts) {
+  const cards = recentPrizes(diorama, bases).map(({ kind, item }) => {
+    if (kind === "piece") return pieceCard(item, counts[item.id] ?? 0);
+    if (kind === "base") {
+      return `<button type="button" class="piece-card" data-visit="${esc(item.id)}" data-gp-id="visit-${esc(item.id)}" data-gp-a-label="Visit" aria-label="Visit ${esc(item.name)}">
+      <div class="piece-mystery" style="${worldSwatch(item)}">${esc(item.emoji)}</div>
+      <span class="piece-name">${esc(item.short ?? item.name)}</span>
+    </button>`;
+    }
+    const { body, pose } = item, id = figureFor(body);
+    if (!id) return "";
+    const armed = placingId === id && placingPose === pose, word = POSE_WORDS[pose] ?? pose;
+    return `<button type="button" class="piece-card${armed ? " armed" : ""}" data-pose-piece="${id}" data-pose="${esc(pose)}" data-gp-id="pose-${esc(body)}-${esc(pose)}" aria-pressed="${armed}">
+      <span class="pose-badge" aria-hidden="true">${POSE_EMOJI[pose] ?? "✨"}</span>
+      ${thumbs[id] ? `<img class="piece-thumb" src="${thumbs[id]}" alt="" width="64" height="64">` : `<div class="piece-mystery">${POSE_EMOJI[pose] ?? "✨"}</div>`}
+      <span class="piece-name">${esc(cap(BODIES[body].name))}: ${esc(word)}</span>
+    </button>`;
+  }).join("");
+  return cards || `<button type="button" class="shelf-empty" data-locked="new" data-gp-id="open-box"><span aria-hidden="true">🎁</span>Open a box and your prize shows up here!</button>`;
+}
+
 function renderShelf() {
   $("#count-pill").textContent = `${diorama.unlocked.length} / ${PIECES.length}`;
   const seasonal = seasonPieces(), sInfo = DIORAMA_SEASONS[diorama.season];
   if (category === "season" && !seasonal.length) category = "all";
-  const cats = seasonal.length && sInfo ? [CATEGORIES[0], { id: "season", label: sInfo.label, emoji: sInfo.emoji }, ...CATEGORIES.slice(1)] : CATEGORIES;
+  const cats = [CATEGORIES[0], { id: "recent", label: "New prizes", emoji: "🎁" }, ...(seasonal.length && sInfo ? [{ id: "season", label: sInfo.label, emoji: sInfo.emoji }] : []), ...CATEGORIES.slice(1)];
   $("#cats").innerHTML = cats.map((c) =>
-    `<button type="button" class="cat-tab" role="tab" data-cat="${c.id}" aria-selected="${category === c.id}">${c.emoji} ${c.label}</button>`
+    `<button type="button" class="cat-tab" role="tab" data-cat="${c.id}" data-gp-id="cat-${c.id}" aria-selected="${category === c.id}">${c.emoji} ${c.label}</button>`
   ).join("");
 
   const counts = {};
   for (const item of currentItems()) counts[item.id] = (counts[item.id] ?? 0) + 1;
+
+  if (category === "recent") { $("#shelf").innerHTML = recentCards(counts); return; }
 
   const unlockedSet = new Set(diorama.unlocked);
   for (const p of seasonal) unlockedSet.add(p.id);
@@ -443,23 +496,13 @@ function renderShelf() {
   $("#shelf").innerHTML = shown.map((p) => {
     const owned = unlockedSet.has(p.id);
     if (!owned) {
-      return `<button type="button" class="piece-card locked" data-locked="${p.id}" aria-label="Mystery figurine — open Prize Box to unlock">
+      return `<button type="button" class="piece-card locked" data-locked="${p.id}" data-gp-id="locked-${p.id}" aria-label="Mystery figurine — open Prize Box to unlock">
         <span class="rarity-dot ${p.rarity}"></span>
         <div class="piece-mystery">🎁</div>
         <span class="piece-name">???</span>
       </button>`;
     }
-    const armed = placingId === p.id;
-    const qty = counts[p.id] ?? 0;
-    const img = thumbs[p.id]
-      ? `<img class="piece-thumb" src="${thumbs[p.id]}" alt="" width="64" height="64">`
-      : `<div class="piece-mystery">🧱</div>`;
-    return `<button type="button" class="piece-card${armed ? " armed" : ""}${p.season ? " seasonal" : ""}" data-piece="${p.id}" aria-pressed="${armed}">
-      <span class="rarity-dot ${p.rarity}"></span>
-      ${qty ? `<span class="piece-qty">×${qty}</span>` : ""}
-      ${img}
-      <span class="piece-name">${p.name}</span>
-    </button>`;
+    return pieceCard(p, counts[p.id] ?? 0);
   }).join("");
 }
 
@@ -566,7 +609,7 @@ function openPrizeModal(forceReveal = null) {
     if (forceReveal.kind === "pose") {
       const { body: who, pose } = forceReveal.pose;
       // Show it on one of her figures with that body, in the new pose.
-      const showId = Object.entries(PIECE_POSE).find(([id, [b]]) => b === who && diorama.unlocked.includes(id))?.[0];
+      const showId = figureFor(who);
       body.innerHTML = `
         <div class="reveal-stage">${showId ? `<canvas id="prize-canvas" width="240" height="220"></canvas>` : `<div class="pose-reveal">${POSE_EMOJI[pose] ?? "✨"}</div>`}</div>
         <span class="rarity-tag special">${POSE_EMOJI[pose] ?? "✨"} NEW POSE!</span>
@@ -594,7 +637,7 @@ function openPrizeModal(forceReveal = null) {
     spot(() => createSpotlight($("#prize-canvas"), p, models));
     $("#place-won").onclick = () => {
       closePrizeModal();
-      placingId = p.id;
+      arm(p.id);
       movingUid = null;
       selectedUid = null;
       renderShelf();
@@ -859,10 +902,16 @@ $("#cats").addEventListener("click", (e) => {
 });
 
 $("#shelf").addEventListener("click", (e) => {
-  const card = e.target.closest("[data-piece]");
+  const world = e.target.closest("[data-visit]");
+  if (world) {
+    closeSheets();
+    switchWorld(world.dataset.visit);
+    return;
+  }
+  const card = e.target.closest("[data-piece], [data-pose-piece]");
   if (card) {
-    const id = card.dataset.piece;
-    placingId = placingId === id ? null : id;
+    const id = card.dataset.piece ?? card.dataset.posePiece, pose = card.dataset.pose ?? null;
+    if (placingId === id && placingPose === pose) arm(null); else arm(id, pose);
     movingUid = null;
     selectedUid = null;
     sfx.pop();
@@ -892,7 +941,7 @@ $("#sel-bar").addEventListener("click", (e) => {
     herdHop(selectedUid);
   } else if (act === "move") {
     movingUid = movingUid === selectedUid ? null : selectedUid;
-    placingId = null;
+    arm(null);
     sfx.pop();
     syncSelectionUi();
   } else if (act === "talk") {
@@ -944,7 +993,7 @@ $("#sel-bar").addEventListener("click", (e) => {
 });
 
 $("#hint-cancel").onclick = () => {
-  placingId = null;
+  arm(null);
   movingUid = null;
   sfx.rotate();
   renderShelf();
@@ -986,12 +1035,20 @@ $("#sound-btn").onclick = toggleSound;
 // On tablets and computers these classes change nothing: the shelf is always out and the drawers never show.
 export const PHONE_QUERY = "(max-width: 599px), (max-height: 499px)";
 const isPhone = () => typeof matchMedia === "function" && matchMedia(PHONE_QUERY).matches;
+/** Only the open drawer is a dialog: the controller (js/gamepad.js) stays inside an open dialog, so a closed one must not be one. */
+function markSheet(which) {
+  for (const [id, el] of [["shelf", $("#shelf-sheet")], ["more", $("#more-sheet")]]) {
+    if (id === which) el.setAttribute("role", "dialog"); else el.removeAttribute("role");
+  }
+}
 function openSheet(which) {
+  markSheet(which);
   document.body.classList.toggle("sheet-open", which === "shelf");
   document.body.classList.toggle("more-open", which === "more");
   sfx.pop();
 }
 function closeSheets() {
+  markSheet(null);
   document.body.classList.remove("sheet-open", "more-open");
 }
 $("#fig-btn").onclick = () => openSheet("shelf");
@@ -1183,7 +1240,7 @@ const tour = createTour({
   },
   onStep: (id) => {
     // Once the friend is down, let go of "placing" so tapping the friend makes them hop.
-    if (id === "hop") { placingId = null; movingUid = null; selectedUid = null; renderShelf(); syncSelectionUi(); }
+    if (id === "hop") { arm(null); movingUid = null; selectedUid = null; renderShelf(); syncSelectionUi(); }
   },
   onDone: () => {
     if (!diorama.tourSeen) diorama = save({ ...diorama, tourSeen: true });
