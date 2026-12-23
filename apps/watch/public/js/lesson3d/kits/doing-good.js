@@ -112,7 +112,7 @@
       const b = root.LessonCore.modelBytes(vox.data), [sx, sy, sz] = vox.size, top = new Map(), S = 0.15, L = fineLayer(S / 2);
       for (let k = 0; k + 3 < b.length; k += 4) { const key = b[k] * 512 + b[k + 1]; if (!((top.get(key) ?? -1) >= b[k + 2])) top.set(key, b[k + 2]); }
       for (const [key, z] of top) { const x = Math.floor(key / 512), y = key % 512; if (z < sz * 0.38) continue; const X = (x - Math.floor(sx / 2)) * 2 - 1, Z = (sy - 1 - y - Math.floor(sy / 2)) * 2 - 1, Y = z * 2 + 2; for (let a = 0; a < 2; a++) for (let c = 0; c < 2; c++) { L.set(X + a, Y, Z + c, pick(SNOW, X + a, 1, Z + c)); if (hash(X + a, i, Z + c) > 0.45) L.set(X + a, Y + 1, Z + c, "#fbfdff"); } }
-      const m = L.mesh(THREE, { mat: { emissive: new THREE.Color("#1a2028") } }); m.position.set(HX[i], 0, HZ);   // on top of the roof, not level with it (that shimmered) scene.add(m);
+      const m = L.mesh(THREE, { mat: { emissive: new THREE.Color("#1a2028") } }); m.position.set(HX[i], 0.003, HZ + 0.005); scene.add(m);   // on top of the roof, not level with it (that shimmered)
     });
     // the ground: trodden snow, a swept brick pavement along the houses, a snow bank at its edge
     const swept = (x, z) => z > -4.35 + 0.06 * Math.sin(x * 3) && z < -3.35 + 0.08 * Math.sin(x * 2.3), lane = (x, z) => z > -2.5 && z < 0.7;

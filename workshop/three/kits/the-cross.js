@@ -36,7 +36,7 @@
     scene.children.filter((o) => o.isMesh && o.position.z === -19).forEach((o) => scene.remove(o));
     const C = ["#75685e", "#6b5e56", "#7f7166", "#655a56"], put = (w, h, d, c, x, y, z, glow) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), glow ? new THREE.MeshBasicMaterial({ color: c, fog: false }) : new THREE.MeshLambertMaterial({ color: c })); m.position.set(x, y, z); scene.add(m); };
     for (let i = 0; i < 26; i++) {
-      const w = 1.0 + hash(i, 21) * 0.9, h = 2.7 + hash(i, 22) * 1.5, x = -2.2 + (i % 13) * 1.35 + (i > 12 ? 0.6 : 0), z = i > 12 ? -14.6 : -13.3 - hash(i, 23) * 0.4, H = h + (i > 12 ? 0.7 : 0);
+      const w = 1.0 + hash(i, 21) * 0.9, h = 2.7 + hash(i, 22) * 1.5, x = -2.2 + (i % 13) * 1.35 + (i > 12 ? 0.6 : 0), z = (i > 12 ? -14.6 : -13.3) - (i % 4) * 0.12,   /* never level with the house beside it: their windows flickered */ H = h + (i > 12 ? 0.7 : 0);
       if (Math.abs(x - 9.2) < 2.6 && i > 12) continue;
       put(w, H, 1.0, C[i % 4], x, H / 2, z); put(w + 0.12, 0.1, 1.12, "#584c4a", x, H + 0.05, z);
       if (i % 5 === 2) { put(w * 0.6, 0.22, 0.6, C[(i + 1) % 4], x, H + 0.21, z); put(w * 0.38, 0.18, 0.4, C[(i + 1) % 4], x, H + 0.4, z); }
