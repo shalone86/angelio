@@ -7,12 +7,12 @@
 //   SETS["jerusalem-way"]    an old stone street in Jerusalem: houses, doors, awnings, a stepped lane under an arch, the Temple far off.
 //                            With `pilgrims: true` it is hundreds of years later: a red cross on the wall, climbing roses.
 //                            Marks: jesus-in, jesus-1, jesus-2, tail-in, tail-1, tail-2 (Simon at the end of the cross), simon-far, mary, john,
-//                            veronica-in, veronica, veronica-show, soldier, mary-2, john-2; p1-in…p5-in, p1…p5 (pilgrims). Shots: wide, card, pilgrims.
+//                            veronica-in, veronica, veronica-show, soldier, mary-2; p1-in…p5-in, p1…p5 (pilgrims). Shots: wide, card, pilgrims.
 //                            Held: cross (it rides on the arm of `jesus-cross`), veil. Parts: way.lift (Simon lifts the end of the cross),
 //                            way.face (the face of Jesus on the cloth).
 //   SETS["stations-hill"]    a green hillside with a winding path and all fourteen stations as small stone shrines, up to a
 //                            chapel with a cross. Marks: friar, h1…h5, up-1, up-2. Shots: wide, card.
-//   SETS["stations-east"]    the Eastern church (the-cross.js) from beside the icon screen. Marks: e0…e4, priest-e. Shot: honor.
+//   SETS["stations-east"]    a bright Eastern church: the icon screen, candles, people round the Cross. Marks: tetrapod, priest-e, e0, e1, e3, e4. Shot: honor.
 //   SETS["stations-easter"]  the Easter garden (risen.js) at sunrise, full of flowers. Marks: risen, near-l, near-r. Shot: risen.
 //   PROPS["station-plaque"] (n: 1 to 14), ["station-shrine"], ["veronica-veil"], ["heavy-cross"]: each with a .vox for his Drawings checklist.
 (function (root) {
@@ -58,6 +58,17 @@
       for (const e of [3, 6]) { rect(bx + e + look, hy + 5, bx + e + look, hy + 6, z + 4, "#2a1a10"); }
       if (beard) { rect(bx + 2, hy + 2, bx + 7, hy + 3, z + 4, hair); rect(bx + 3, hy + 1, bx + 6, hy + 1, z + 3, hair); }
     };
+    /** A holy picture for the icon screen: one standing figure on gold, x 7 to 30. */
+    function icon(who) {
+      rect(7, 0, 30, H - 1, 0, (x, y) => (y < 4 ? pick(["#7a8a4a", "#6e7e42"], x >> 1, y) : pick(["#f2d892", "#eed086", "#f6e0a2"], x >> 1, y >> 1)));
+      const S = { christ: { robe: "#a83030", top: "#a83030", belt: "#2f5fae" }, mary: { robe: "#2f5fae", top: "#7b2333", veil: "#7b2333", beard: false, belt: "#e2b444" }, michael: { robe: "#f0ead8", top: "#b0343c", hair: "#6a3a1e", beard: false }, gabriel: { robe: "#f0ead8", top: "#3a8a6a", hair: "#6a3a1e", beard: false }, john: { robe: "#8a6a3a", top: "#5a7a4a", hair: "#33200f" }, nicholas: { robe: "#f0ead8", top: "#8a3f6a", hair: "#d8d4cc", belt: "#e2b444" }, peter: { robe: "#3a6aa0", top: "#d8a040", hair: "#c8c4bc" }, paul: { robe: "#3a7a5a", top: "#a8443a", hair: "#4a2c18" }, andrew: { robe: "#4a7a4a", top: "#c8a060", hair: "#a8a49c" }, luke: { robe: "#7a5a9a", top: "#c86a4a", hair: "#5a3a1e" } }[who];
+      if (who === "michael" || who === "gabriel") for (const s of [-1, 1]) for (let k = 0; k < 8; k++) rect(s < 0 ? 18 - 5 - (k >> 1) : 18 + 6, 9 + k, s < 0 ? 18 - 5 : 18 + 6 + (k >> 1), 9 + k, 1, k & 1 ? "#f6eed8" : "#e2d4b0");
+      man(18, 2, { ...S, halo: true, h: 28, arms: who === "mary" ? "pray" : "down" });
+      if (who === "mary") { rect(16, 9, 21, 15, 5, "#e8b84a"); rect(16, 15, 21, 20, 5, JH); rect(17, 15, 20, 18, 6, SK); dot(17, 17, 7, "#2a1a10"); dot(20, 17, 7, "#2a1a10"); }
+      if (who === "christ" || who === "nicholas" || who === "paul" || who === "luke") { rect(20, 9, 24, 15, 5, "#c8323a"); rect(21, 10, 23, 14, 6, "#ecc258"); }
+      if (who === "peter") { rect(21, 8, 22, 15, 5, "#8a8a94"); rect(20, 14, 23, 16, 5, "#a4a4ae"); }
+    }
+    if (typeof n === "string") return icon(n);
     const JESUS = { robe: RED, top: BLUE, halo: true };
     const beam = (x0, y0, x1, y1, w, z) => { const L = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.5); for (let i = 0; i <= L; i++) { const x = Math.round(x0 + (x1 - x0) * i / L), y = Math.round(y0 + (y1 - y0) * i / L); for (let a = 0; a < w; a++) for (let b = 0; b < w; b++) dot(x + a, y + b, z, pick(WD, x >> 1, y >> 1, 4)); } };
     /** The cross on a shoulder: the long beam from the ground behind up past him, the short one across it. */
@@ -77,6 +88,9 @@
     if (n === 14) { for (let x = 2; x < 36; x++) for (let y = 3; y < 31; y++) if (Math.hypot((x - 19) / 17, (y - 3) / 27) < 1) dot(x, y, 1, pick(["#a89a84", "#9c8e78", "#b2a48e"], x >> 2, y >> 2, 7)); rect(8, 4, 27, 19, 2, (x, y) => (Math.hypot((x - 17.5) / 10, (y - 4) / 16) < 1 ? "#3a3038" : pick(["#a89a84", "#9c8e78"], x >> 2, y >> 2, 7)));
       rect(9, 5, 26, 7, 3, "#cdbb9a"); rect(10, 8, 25, 11, 4, (x) => (x % 4 === 0 ? "#dcd4c2" : "#f8f4ea")); for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) if (Math.hypot(a, b) < 4.4) dot(11 + a, 12 + b, 3, HALO); rect(9, 9, 13, 13, 5, "#f8f4ea"); for (let a = -7; a <= 7; a++) for (let b = -7; b <= 7; b++) if (Math.hypot(a, b) < 7.5) dot(31 + a, 10 + b, 4, Math.hypot(a, b) > 6 ? "#8a7c66" : "#c4b698"); }
   }
+  /** Station n's number in Roman letters, five blocks high, its middle at x 0. */
+  const LETTER = { I: ["1", "1", "1", "1", "1"], V: ["10001", "10001", "01010", "01010", "00100"], X: ["10001", "01010", "00100", "01010", "10001"] };
+  const numeral = (n, set) => { const txt = [...NUMERAL[n - 1]], w = txt.reduce((a, c) => a + LETTER[c][0].length + 1, -1); let cx = -Math.floor(w / 2); for (const c of txt) { LETTER[c].forEach((row, j) => [...row].forEach((q, i) => { if (q === "1") set(cx + i, 4 - j); })); cx += LETTER[c][0].length + 1; } };
   /** The picture in its frame: carved wood with a gold edge, a round top, a small cross over it, and its number on a plate below.
    *  The middle of the foot is at 0; the back of the frame at z 0. */
   const plaqueVox = (n = 2, plate = true) => {
@@ -91,8 +105,7 @@
     v.box(-1, Y + H + 8, 1, 1, Y + H + 23, 3, mix("#8a5630", 0.08)); v.box(-5, Y + H + 16, 1, 5, Y + H + 18, 3, mix("#8a5630", 0.08)); for (const [x, y] of [[0, 23], [-5, 17], [5, 17]]) v.set(x, Y + H + y, 3, GOLD[2]);
     if (plate) {
       v.box(-11, 0, 0, 11, 8, 2, "#efe6d2"); for (let x = -11; x <= 11; x++) for (const y of [0, 8]) v.set(x, y, 3, GOLD[1]); for (const x of [-11, 11]) for (let y = 0; y <= 8; y++) v.set(x, y, 3, GOLD[1]);
-      const G = { I: ["1", "1", "1", "1", "1"], V: ["101", "101", "101", "101", "010"], X: ["101", "101", "010", "101", "101"] }, txt = [...NUMERAL[n - 1]], w = txt.reduce((a, c) => a + G[c][0].length + 1, -1); let cx = -Math.floor(w / 2);
-      for (const c of txt) { G[c].forEach((row, j) => [...row].forEach((q, i) => { if (q === "1") v.set(cx + i, 6 - j, 3, "#5a2230"); })); cx += G[c][0].length + 1; }
+      numeral(n, (x, y) => v.set(x, y + 2, 3, "#5a2230"));
     }
     return v;
   };
@@ -110,20 +123,22 @@
     for (const [x, z] of [[-11, 7], [-9, 8], [8, 8], [10, 7], [-12, 3], [11, 2]]) { v.set(x, 5, z, LEAF[1]); v.set(x, 6, z, LEAF[0]); v.set(x, 7, z, BLOOM[mod(x * 3 + z, 6)]); }
     return v;
   };
-  const shrinePic = (THREE, scene, n, s, x, y, z, ry) => { put(THREE, scene, shrineVox(), s, x, y, z, ry); const L = fineLayer(s * 0.44); paint(n, (a, b, c, q) => L.set(a - W / 2 - 1, b, c, q)); const m = L.mesh(THREE, { cast: false, mat: { emissive: new THREE.Color("#1c1610") } }), g = new THREE.Group(); m.position.set(0, 23 * s, 2.05 * s); g.add(m); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g); };
+  const shrinePic = (THREE, scene, n, s, x, y, z, ry) => { put(THREE, scene, shrineVox(), s, x, y, z, ry); const L = fineLayer(s * 0.44); paint(n, (a, b, c, q) => L.set(a - W / 2 - 1, b, c, q)); const m = L.mesh(THREE, { cast: false, mat: { emissive: new THREE.Color("#1c1610") } }), g = new THREE.Group(), P = fineLayer(s * 0.62); for (let a = -9; a <= 9; a++) for (let b = 0; b < 11; b++) P.set(a, b, 0, Math.abs(a) === 9 || b === 0 || b === 10 ? GOLD[1] : "#fbf4e2"); numeral(n, (a, b) => P.set(a, b + 3, 1, "#5a2230")); const pm = P.mesh(THREE, { cast: false }); pm.position.set(-0.5 * s, 9.5 * s, 6.1 * s); g.add(pm); m.position.set(0, 23 * s, 2.05 * s); g.add(m); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g); };
   PROPS["station-shrine"] = (THREE, { spec } = {}) => { const group = new THREE.Group(); group.add(shrineVox().mesh(THREE, spec?.size ?? 0.04)); return { group }; }; PROPS["station-shrine"].vox = shrineVox;
 
   // ───────── the heavy cross: two rough beams, notched where they meet, tied with rope ─────────
-  // It lies along z: the top at +z (in front of him), the long end behind. The short beam stands up and down. 0 is where it rests on his arm.
-  const CV = 0.0325, crossVox = () => {
+  // It lies along z: the top at +z (in front of him), the long end behind. The short beam stands across it. 0 is where it rests at his shoulder.
+  const CV = 0.0325, TAIL = 44, TOP = 31, BAR = 20, crossVox = () => {
     const v = new Vox(), wood = (a, b) => (x, y, z) => { const g = hash(Math.floor((a === "z" ? z : y) / 9), a === "z" ? y : z, b); return hash(x, y, z) > 0.965 ? "#4a2e1a" : g > 0.72 ? "#8a5c36" : g > 0.4 ? "#7c5230" : g > 0.15 ? "#704828" : "#664024"; };
-    v.box(-2, -2, -47, 1, 1, 21, wood("z", 1)); v.box(-2, -16, 9, 1, 15, 12, wood("y", 2));
-    for (const z of [-47, 21]) for (let x = -2; x <= 1; x++) for (let y = -2; y <= 1; y++) v.set(x, y, z, (x + y) & 1 ? "#a87a4c" : "#b88a5a"); for (const y of [-16, 15]) for (let x = -2; x <= 1; x++) for (let z = 9; z <= 12; z++) v.set(x, y, z, (x + z) & 1 ? "#a87a4c" : "#b88a5a");
-    for (let k = -4; k <= 5; k++) for (const [s, y0] of [[1, 0], [-1, -1]]) { const y = y0 + s * Math.round(k * 0.9), z = 10 + k; if (Math.abs(k) > 1) for (const x of [-3, 2]) v.set(x, Math.max(-6, Math.min(5, y)), z, (k + 9) & 1 ? "#d8bf88" : "#c4a870"); }
+    v.box(-2, -2, -TAIL, 1, 1, TOP, wood("z", 1)); v.box(-2, -18, BAR, 1, 17, BAR + 3, wood("y", 2));
+    for (const z of [-TAIL, TOP]) for (let x = -2; x <= 1; x++) for (let y = -2; y <= 1; y++) v.set(x, y, z, (x + y) & 1 ? "#a87a4c" : "#b88a5a"); for (const y of [-18, 17]) for (let x = -2; x <= 1; x++) for (let z = BAR; z <= BAR + 3; z++) v.set(x, y, z, (x + z) & 1 ? "#a87a4c" : "#b88a5a");
+    // rope: four neat bands, two turns each, close round the beams on every side of the joint
+    const band = (set) => { for (let a = -3; a <= 2; a++) for (let b = -3; b <= 2; b++) if (a === -3 || a === 2 || b === -3 || b === 2) for (const k of [0, 1]) set(a, b, k, k ? "#cdb27a" : "#dcc690"); };
+    for (const z0 of [BAR - 2, BAR + 4]) band((a, b, k, c) => v.set(a, b, z0 + k, c)); for (const y0 of [-4, 2]) band((a, b, k, c) => v.set(a, y0 + k, BAR + 2 + b, c));
     return v;
   };
-  PROPS["heavy-cross"] = (THREE, { spec } = {}) => { const group = new THREE.Group(), m = crossVox().mesh(THREE, spec?.size ?? CV); if (spec?.up) { m.rotation.x = -Math.PI / 2; m.position.y = 47 * (spec?.size ?? CV); } if (spec?.lean) m.rotation.x = -spec.lean; group.add(m); return { group }; };
-  PROPS["heavy-cross"].vox = () => { const v = new Vox(); for (const [x, y, z, c] of crossVox().m.values()) if (z >= -42) v.set(-y, z + 42, x, c); return v; };
+  PROPS["heavy-cross"] = (THREE, { spec } = {}) => { const group = new THREE.Group(), m = crossVox().mesh(THREE, spec?.size ?? CV); if (spec?.up) { m.rotation.x = -Math.PI / 2; m.position.y = TAIL * (spec?.size ?? CV); } if (spec?.lean) m.rotation.x = -spec.lean; group.add(m); return { group }; };
+  PROPS["heavy-cross"].vox = () => { const v = new Vox(); for (const [x, y, z, c] of crossVox().m.values()) if (z > TOP - 64) v.set(-y, z + 63 - TOP, x, c); return v; };
 
   // ───────── Veronica's veil: a white cloth with folds and a fringe; on it, for `face`, the face of Jesus ─────────
   const veilVox = (face = true) => {
@@ -226,22 +241,22 @@
     scene.add(new THREE.HemisphereLight(later ? "#fff6e4" : "#f2ecea", "#a48a64", later ? 0.72 : 0.7)); const fill = new THREE.PointLight("#fff0d8", 0.3, 12, 1.2); fill.position.set(0, 2.5, 5); scene.add(fill); sun(THREE, scene, later ? "#ffe8b8" : "#ffeccc", later ? 0.62 : 0.5, [-3, 10, 6.4], [0, 0, -0.8], 9);
     const birds = root.LessonCore.critters ? root.LessonCore.critters(THREE, scene, [{ is: "bird-c", from: [7, 3.9, -4], to: [-7, 4.5, -5], first: 3, every: 18 }]) : () => {};
     // ── what is held: the cross lies on his arm, its long end on the ground behind him; the veil hangs between her two hands
-    const none = new THREE.Vector3(0, 0, 0), cross = new THREE.Group(), tilt = new THREE.Group(), cm = crossVox().mesh(THREE, CV); tilt.add(cm); cross.add(tilt); cross.userData.box = none; cross.userData.grip = [-0.09, 0.068 - 0.0, 0]; scene.add(cross);
-    const veil = new THREE.Group(), cloth = veilVox(false).mesh(THREE, 0.0185), holy = veilVox(true).mesh(THREE, 0.0185); for (const m of [cloth, holy]) { m.position.y = -20 * 0.0185; veil.add(m); } veil.userData.box = none; veil.userData.grip = [0, -0.02, 0.1]; scene.add(veil);
-    let lift = 0, seen = 0; const S = 1.5, DOWN = Math.asin(Math.min(1, (0.443 - 0.075) / (47 * CV)));                    // how far it leans when its end is on the ground
-    const jx = 0.866, jz = 0.5, J1 = [-1.55, -0.55], J2 = [0.15, 0.43], face = Math.atan2(jx, jz), tail = ([x, z]) => at(x - jx * S, z - jz * S, face);
+    const none = new THREE.Vector3(0, 0, 0), cross = new THREE.Group(), tilt = new THREE.Group(), cm = crossVox().mesh(THREE, CV); tilt.add(cm); cross.add(tilt); cross.userData.box = none; cross.userData.grip = [0.008, 0.1, 0]; scene.add(cross);
+    const veil = new THREE.Group(), cloth = veilVox(false).mesh(THREE, 0.0185), holy = veilVox(true).mesh(THREE, 0.0185); for (const m of [cloth, holy]) { m.position.y = -20 * 0.0185; veil.add(m); } veil.userData.box = none; veil.userData.grip = [0, -0.02, 0.115]; scene.add(veil);
+    let lift = 0, seen = 0; const S = 1.35, DOWN = Math.asin((0.55 - 0.08) / (TAIL * CV)), UP = Math.asin((0.55 - 0.225) / S);   // how far it leans: its end on the ground, and held by Simon
+    const face = 1.15, jx = Math.sin(face), jz = Math.cos(face), J1 = [-1.75, -0.33], J2 = [J1[0] + jx * 1.65, J1[1] + jz * 1.65], tail = ([x, z]) => at(x - jx * S, z - jz * S, face);
     return {
       held: later ? {} : { cross, veil },
       marks: {
-        "jesus-in": at(J1[0] - jx * 2.6, 0.45, face), "jesus-1": at(...J1, face), "jesus-2": at(...J2, face), "tail-in": at(-6.2, 0.4, 1.3), "tail-1": tail(J1), "tail-2": tail(J2),
-        mary: at(-0.3, -1.05, -1.15), john: at(0.55, -1.45, -0.9), "veronica-in": at(2.15, -1.6, -0.5), veronica: at(1.55, 0.8, -1.1), "veronica-show": at(1.85, 0.75, 0.1), soldier: at(-3.6, -1.5, 0.6), "mary-2": at(3.05, -0.6, -1.05), "john-2": at(1.15, -1.5, -0.45), 
+        "jesus-in": at(-4.4, 0.3, face), "jesus-1": at(...J1, face), "jesus-2": at(...J2, face), "tail-in": at(-6.7, -0.2, 1.3), "tail-1": tail(J1), "tail-2": tail(J2),
+        mary: at(0.1, -1.15, -1.15), john: at(1.15, -1.55, -0.7), "veronica-in": at(2.75, -1.35, -0.5), veronica: at(1.5, 0.98, -1.25), "veronica-show": at(1.75, 0.95, 0.05), soldier: at(-3.6, -1.5, 0.6), "mary-2": at(3.15, -0.35, -1.1), 
         "p1-in": at(-3.0, -0.35, 1.4), "p2-in": at(-4.05, -1.0, 1.4), "p3-in": at(-4.3, 0.15, 1.4), "p4-in": at(-5.3, -0.7, 1.4), "p5-in": at(-5.6, 0.35, 1.4),
         p1: at(1.95, 0.0, 0.4), p2: at(1.0, -0.75, 0.4), p3: at(0.2, 0.5, 0.5), p4: at(-0.85, -0.45, 0.55), p5: at(-1.3, 0.7, 0.6), "p-stay": at(3.1, -0.6, -0.7),
       },
       shots: { wide: { pos: [0.0, 1.75, 5.6], look: [-0.05, 0.95, -1.0] }, card: { pos: [0.55, 1.75, 5.5], look: [0.6, 1.35, -1.0] }, pilgrims: { pos: [0.1, 1.75, 5.5], look: [0.1, 1.28, -1.0] } },
       solids: [], solidNames: [],
       parts: { "way.lift": { fade: 0.6, set(k) { lift = smooth(k); } }, "way.face": { fade: 1.4, set(k) { seen = k; } } },
-      tick(t, idle) { birds(idle); cross.position.set(0, -9, 0); veil.position.set(0, -9, 0); tilt.rotation.x = -DOWN * (1 - lift); cloth.visible = seen < 0.5; holy.visible = seen >= 0.5; },
+      tick(t, idle) { birds(idle); cross.position.set(0, -9, 0); veil.position.set(0, -9, 0); tilt.rotation.x = -(DOWN + (UP - DOWN) * lift); cloth.visible = seen < 0.5; holy.visible = seen >= 0.5; },
     };
   };
 
@@ -279,11 +294,44 @@
     };
   };
 
-  // ───────── the Eastern church of the-cross.js, seen from beside the icon screen: people come to the Cross on its flowers ─────────
-  SETS["stations-east"] = function (THREE, scene, opts) {
-    const base = SETS["cross-church"](THREE, scene, opts);
-    return { ...base, marks: { ...base.marks, e0: at(0.05, 0.2, Math.PI), "priest-e": at(-1.05, -1.75, 1.0), e1: at(-1.35, 0.35, 2.2), e2: at(-2.3, -0.35, 1.9), e3: at(-0.75, 1.35, 2.6), e4: at(0.45, 1.2, 3.0) },
-      shots: { ...base.shots, honor: { pos: [2.75, 1.85, -1.75], look: [-0.55, 0.62, 0.0] } } };
+  // ───────── an Eastern church in the morning: the icon screen, and people round the Cross on its flowers ─────────
+  SETS["stations-east"] = function (THREE, scene) {
+    scene.background = new THREE.Color("#f0e4cc"); const A = fineLayer(0.1), B = fineLayer(0.05), G = fineLayer(0.05), WZ = -2.7, X = 6.4, flames = [];
+    const flame = (x, y, z, s = 1) => { const f = new THREE.Mesh(new THREE.BoxGeometry(0.03 * s, 0.065 * s, 0.03 * s), new THREE.MeshBasicMaterial({ color: "#ffdc88" })); f.position.set(x, y, z); scene.add(f); flames.push(f); };
+    // the floor: cream marble, a ring of green and red stones about the middle, gold lines
+    for (let i = -80; i < 80; i++) for (let k = -30; k < 60; k++) { const d = Math.hypot(i + 0.5, k + 6.5), a = mod(i + k, 12), b = mod(i - k, 12), t = Math.atan2(k + 6.5, i + 0.5); A.set(i, -1, k, d < 26 ? (d > 24.6 || (d > 17.4 && d < 18.6) ? "#cfa24a" : d > 18 ? (Math.floor((t + Math.PI) * 12 / Math.PI) & 1 ? "#4f8468" : "#eee2ca") : pick(["#f2e8d4", "#ece0c8"], i >> 2, k >> 2)) : a === 0 || b === 0 ? "#d8b46a" : (Math.floor((i + k) / 12) + Math.floor((i - k) / 12)) & 1 ? pick(["#b86452", "#b05c4a"], i >> 2, k >> 2) : pick(["#f0e4cc", "#eadcc0"], i >> 2, k >> 2)); }
+    // the back wall over the screen: sky blue with gold stars, two round-topped windows on each side
+    const WIN = [-4.6, -2.75, 2.75, 4.6], win = (x, y, m) => WIN.some((c) => Math.abs(x - c) < 0.4 + m && y > 3.95 - m && (y < 5.0 || Math.hypot(x - c, y - 5.0) < 0.4 + m));
+    for (let i = B.r(-X); i < B.r(X); i++) for (let j = B.r(2.9); j < 118; j++) { const x = (i + 0.5) * 0.05, y = (j + 0.5) * 0.05; if (win(x, y, 0)) { G.set(i, j, B.r(WZ) - 10, mod(i, 5) === 0 || mod(j, 6) === 0 ? "#e8d8b0" : pick(["#fff6da", "#fdeec4", "#fffaf0"], i >> 2, j >> 2)); continue; } const rim = win(x, y, 0.1), u = mod(i + (Math.floor(j / 12) & 1) * 7, 14), w = mod(j, 12), star = Math.abs(u - 7) + Math.abs(w - 6) < 2; for (let k = 0; k < (rim ? 2 : 1); k++) B.set(i, j, B.r(WZ) - 9 + k, rim ? pick(["#f4ead6", "#ecdfc4"], i >> 1, j >> 1) : star ? "#f2cc62" : pick(["#5c8cc4", "#5484bc", "#6494ca"], i >> 2, j >> 2)); }
+    // the icon screen: white and gold, twisted gold columns, a row of great icons, a row of small ones, the Cross on top
+    const Z0 = B.r(WZ), WHITE = ["#f8f1e2", "#f2e9d6", "#fbf6ea"], big = [[-3.75, "nicholas"], [-2.6, "gabriel"], [-1.42, "mary"], [1.42, "christ"], [2.6, "michael"], [3.75, "john"], [-4.9, "peter"], [4.9, "paul"]];
+    const door = (x, y, m = 0) => Math.abs(x) < 0.62 + m && (y < 1.6 || Math.hypot(x, y - 1.6) < 0.62 + m);
+    for (let i = B.r(-X); i < B.r(X); i++) for (let j = 0; j < 58; j++) { const x = (i + 0.5) * 0.05, y = (j + 0.5) * 0.05; if (door(x, y)) continue; const rim = door(x, y, 0.1), foot = j < 8, u = mod(i, 8), panel = j >= 2 && j < 6 && u > 1 && u < 6; for (let k = -2; k <= (rim ? 1 : foot ? 1 : 0); k++) B.set(i, j, Z0 + k, rim ? GOLD[(i + j) & 1] : foot ? (panel && k === 1 ? "#a8404a" : pick(WHITE, i >> 2, j >> 1)) : (j === 8 || j === 41 || j === 42 || j === 56 || j === 57) ? GOLD[i % 3 === 0 ? 1 : 0] : pick(WHITE, i >> 2, j >> 2)); }
+    for (const j of [42, 57]) for (let i = B.r(-X); i < B.r(X); i++) for (let k = 1; k < 4; k++) if (k < 3 || mod(i, 4) < 2) B.set(i, j, Z0 + k, GOLD[(i >> 1) & 1]);
+    for (const x of [-5.5, -4.32, -3.17, -2.02, -0.86, 0.86, 2.02, 3.17, 4.32, 5.5]) for (let j = 8; j < 42; j++) for (let a = -2; a <= 1; a++) for (let c = 1; c <= 3; c++) { const cap = j < 11 || j > 38; if (!cap && (a === -2 || a === 1) && c === 3) continue; B.set(B.r(x) + a, j, Z0 + c, cap ? GOLD[2] : mod(j + a * 2 + c, 6) < 3 ? "#fbf5e6" : GOLD[(j >> 1) & 1]); }
+    // the royal doors: gold leaves with a cross of flowers and four small angels' stars, a red curtain over them
+    for (let i = -13; i < 13; i++) for (let j = 0; j < 45; j++) { const x = (i + 0.5) * 0.05, y = (j + 0.5) * 0.05; if (!door(x, y)) continue; const seam = i === -1 || i === 0, a = Math.abs(i + 0.5), vine = Math.abs(a - 6.5 - Math.sin(j * 0.5) * 2.6) < 0.9, leaf = Math.abs(a - 6.5 + Math.sin(j * 0.5) * 2.6) < 0.9, top = y > 1.62; B.set(i, j, Z0 - 1, top ? pick(["#a8323c", "#9c2c36", "#b43c44"], i >> 1, 1) : seam ? "#9a6a22" : vine ? "#e2b456" : leaf ? "#c4d6ac" : j < 2 || j === 31 ? "#dba93c" : pick(["#faf4e6", "#f5ecd8"], i >> 1, j >> 1)); }
+    for (const [i0, j0, i1, j1] of [[-1, 34, 0, 41], [-3, 38, 2, 39]]) for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) B.set(i, j, Z0, GOLD[2]);
+    // the icons, painted like the stations
+    const pic = (who, size, x, y) => { const L = fineLayer(size); paint(who, (a, b, c, q) => L.set(a - 19, b, c, q)); const m = L.mesh(THREE, { cast: false, mat: { emissive: new THREE.Color("#2a2010") } }); m.position.set(x, y, WZ + 0.052); scene.add(m); const w = 12 * size, h = H * size; for (let i = B.r(x - w - 0.06); i <= B.r(x + w + 0.02); i++) for (let j = B.r(y - 0.06); j <= B.r(y + h + 0.03); j++) { const px = (i + 0.5) * 0.05, py = (j + 0.5) * 0.05; if (px < x - w - size / 2 + 0.025 || px > x + w - size / 2 - 0.025 || py < y + 0.025 || py > y + h - 0.025) B.set(i, j, Z0 + 1, "#c8902e"); } };
+    big.forEach(([x, who]) => pic(who, 0.0365, x + 0.018, 0.58)); ["andrew", "luke", "john", "mary", "christ", "john", "peter", "paul", "andrew", "luke", "nicholas"].forEach((who, i) => pic(who, 0.0148, -4.5 + i * 0.9 + 0.0075, 2.22));
+    for (const [a, y, b, h] of [[-0.05, 2.9, 0.05, 1.0], [-0.3, 3.5, 0.3, 0.1], [-0.15, 3.72, 0.15, 0.08]]) B.box(a, y, WZ, b, y + h, WZ + 0.1, (i, j) => GOLD[(i + j) & 1]); for (let i = -4; i < 4; i++) B.set(i, B.r(3.16) - Math.round(i / 3), Z0, GOLD[0]), B.set(i, B.r(3.16) - Math.round(i / 3), Z0 + 1, GOLD[0]);
+    // red glass lamps on chains between the great icons
+    [-4.32, -3.17, -2.02, 2.02, 3.17, 4.32].forEach((x) => { for (let j = 0; j < 9; j++) B.set(B.r(x), B.r(2.05) - j, Z0 + 5, GOLD[0]); B.box(x - 0.05, 1.5, WZ + 0.2, x + 0.1, 1.6, WZ + 0.35, "#c8303c"); B.box(x - 0.05, 1.45, WZ + 0.2, x + 0.1, 1.5, WZ + 0.35, GOLD[0]); flame(x + 0.025, 1.64, WZ + 0.275); });
+    // two brass stands full of thin candles, and tall white lilies in a vase by each
+    for (const x of [-3.2, 3.2]) { const z = -1.75; B.box(x - 0.05, 0, z - 0.05, x + 0.05, 0.72, z + 0.05, GOLD[1]); B.box(x - 0.2, 0, z - 0.2, x + 0.2, 0.05, z + 0.2, GOLD[0]); B.box(x - 0.3, 0.72, z - 0.2, x + 0.3, 0.8, z + 0.2, (i, j, k) => GOLD[(i + k) & 1]); for (let i = 0; i < 9; i++) { const cx = x - 0.24 + (i % 5) * 0.12, cz = z - 0.08 + Math.floor(i / 5) * 0.16, h = 0.16 + hash(i, 6) * 0.1; const c = new THREE.Mesh(new THREE.BoxGeometry(0.03, h, 0.03), new THREE.MeshLambertMaterial({ color: "#fdf6e0" })); c.position.set(cx, 0.8 + h / 2, cz); scene.add(c); flame(cx, 0.8 + h + 0.03, cz, 0.85); } }
+    // the side walls, cream over a red hem
+    for (const s of [-1, 1]) B.box(s < 0 ? -X : X - 0.05, 0, WZ, s < 0 ? -X + 0.05 : X, 5.9, 3.0, (x, y, z) => (y < 16 ? "#a8404a" : y < 18 ? GOLD[0] : pick(["#f0e4cc", "#eadcc0"], z >> 3, y >> 3)));
+    // a round of deep red carpet under the little table
+    const C = fineLayer(0.05); for (let i = -20; i < 20; i++) for (let k = -15; k < 15; k++) { const d = Math.hypot((i + 0.5) / 20, (k + 0.5) / 15); if (d < 1) C.set(i, 0, k, d > 0.9 ? "#e0b44c" : d > 0.8 ? "#7a2030" : (Math.abs(mod(i, 8) - 3.5) + Math.abs(mod(k, 8) - 3.5) < 2.5) ? "#d8a84a" : "#a02c3a"); } { const m = C.mesh(THREE, { cast: false }); m.scale.y = 0.4; m.position.set(0, 0.002, -0.65); scene.add(m); }
+    const glass = G.mesh(THREE, { cast: false, recv: false }); glass.material = new THREE.MeshBasicMaterial({ vertexColors: true }); scene.add(glass, aside(A.mesh(THREE, { cast: false })), B.mesh(THREE));
+    scene.add(new THREE.HemisphereLight("#fffaf0", "#b8a08a", 0.72)); const fill = new THREE.PointLight("#fff4e2", 0.36, 12, 1.2); fill.position.set(0, 2.6, 4.2); scene.add(fill); sun(THREE, scene, "#fff4dc", 0.45, [2.4, 9.5, 5.5], [0, 0, -0.8], 8);
+    return {
+      marks: { tetrapod: at(0, -0.65, 0), "priest-e": at(-1.0, -1.05, 0.75), e0: at(1.0, -1.05, -0.75), e1: at(-2.75, -0.35, 1.0), e3: at(2.45, -0.35, -1.0), e4: at(-1.6, 0.35, 0.95) },
+      shots: { honor: { pos: [0, 1.65, 5.7], look: [0, 1.05, -1.2] } },
+      solids: [[0, -0.65, 0.6, 0.6, 0.8], [-3.2, -1.75, 0.6, 0.4, 1.0], [3.2, -1.75, 0.6, 0.4, 1.0]], solidNames: ["the little table", "a candle stand", "a candle stand"],
+      tick(t, idle) { flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 9 + i * 1.7) * 0.15; }); },
+    };
   };
 
   // ───────── Easter morning in the garden: risen.js, with the sun coming up and flowers everywhere ─────────
@@ -291,6 +339,7 @@
     const base = SETS["easter-garden"](THREE, scene, opts), B = fineLayer(0.04), P = [1.75, 0.35];
     scene.background = new THREE.Color("#f6c890"); skyPlane(THREE, scene, ["#ffe6a8", "#ffd49a", "#f8bca0", "#d8b4cc", "#a8b8e4"], -2, 16, -24);
     scene.traverse((o) => { if (o.isMesh && !o.isInstancedMesh && o.material?.color && ["9a8e7a", "8e826e"].includes(o.material.color.getHexString())) o.material.color.set("#7c6e60"); });
+    for (const o of scene.children) if (o.isMesh && o.geometry.parameters?.width === 0.02 && o.geometry.parameters.height === 1.3) { o.position.x += o.position.x < 3 ? 0.004 : -0.004; o.position.z -= 0.006; }   // the sides of the tomb door, a hair in from the rock: no flicker
     for (let i = 0; i < 620; i++) { const x = -3.4 + hash(i, 1, 5) * 10, z = -1.5 + hash(i, 2, 5) * 4.6; if (Math.hypot(x - P[0], z - P[1]) < 0.62 || Math.hypot(x - 0.25, z - 0.8) < 0.7 || Math.hypot(x - 3.25, z - 0.75) < 0.7 || (Math.abs(x - 3) < 1.5 && z < -0.9) || (x < 0.6 && z < -0.6)) continue; const h = 0.08 + hash(i, 3) * 0.1; B.box(x, 0, z, x + 0.04, h, z + 0.04, pick(LEAF, i, 1)); if (hash(i, 4) > 0.45) { const c = pick(["#fbf6ee", "#f0a0b8", "#f0d060", "#fbf6ee", "#b07ad0", "#e8574a"], i >> 2, 2); B.box(x - 0.04, h, z, x + 0.08, h + 0.04, z + 0.04, c); B.box(x, h, z - 0.04, x + 0.04, h + 0.04, z + 0.08, c); B.box(x, h + 0.04, z, x + 0.04, h + 0.08, z + 0.04, "#f8d84a"); } }
     scene.add(B.mesh(THREE)); for (const [x, z, s, q] of [[-3.6, -7.6, 0.075, 1], [6.9, -5.0, 0.075, 2], [7.8, -6.0, 0.08, 3]]) put(THREE, scene, cypressVox(q, 54), s, x, 0, z, q);
     return { ...base, marks: { ...base.marks, risen: at(...P, 0.05), "near-l": at(0.25, 0.8, 0.8), "near-r": at(3.25, 0.75, -0.8) }, shots: { ...base.shots, risen: { pos: [1.8, 1.55, 5.3], look: [1.85, 1.05, -0.6] } } };

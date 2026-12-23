@@ -2765,16 +2765,15 @@ def way_tall_first(frames):
 
 
 def carry_side(frames):
-    """Carrying the cross: his left arm goes straight out from the shoulder, the same sleeve and ONE hand, and the beam lies on it
-    beside his head. The arm stays at one height on every frame (it bears a weight that rests on the ground). The hand is
+    """Carrying the cross: his left hand is lifted beside his own sleeve (no longer arm: the sleeve and ONE hand), and the beam lies
+    on it, at the shoulder beside his head. The arm stays at one height on every frame (it bears a weight that rests on the ground). The hand is
     painted #00ff00, so a lesson's `holds:` lays the cross there."""
     out = []
     for f in frames:
         v = {(x, y, z): c for x, y, z, c in f}
         for k in [k for k, c in v.items() if c == SKIN and k[0] >= 5 and k[2] <= 1]: v.pop(k)          # the hand that hung there
-        cloth = v[(5, 3, 2)]
-        v[(6, 3, 2)] = cloth
-        v[(7, 3, 2)] = "#00ff00"
+        assert (5, 3, 2) in v                                             # his own sleeve at the shoulder; the arm never grows
+        v[(6, 3, 2)] = "#00ff00"
         out.append([(*k, c) for k, c in v.items()])
     return out
 
@@ -2810,14 +2809,14 @@ def veronica(pose="idle"):
 
 
 def cloth_out(frames):
-    """Both arms straight out in front, a cloth between the two hands (a lesson's `holds:` hangs it there)."""
+    """Both hands lifted in front of her own sleeves, a cloth between the two hands (a lesson's `holds:` hangs it there)."""
     out = []
     for f in frames:
         v = {(x, y, z): c for x, y, z, c in f}
         for k in [k for k, c in v.items() if c == SKIN and k[2] <= 1 and k[0] in (1, 5)]: v.pop(k)     # the hands that hung there
         for x in (1, 5):
-            v[(x, 2, 2)] = v[(x, 3, 2)]
-            v[(x, 1, 2)] = "#00ff00"
+            assert (x, 3, 2) in v
+            v[(x, 2, 2)] = "#00ff00"
         out.append([(*k, c) for k, c in v.items()])
     return out
 
