@@ -1,6 +1,6 @@
 # "How We Pray" lesson 7, a 3D click-along (Dec 2026). Home base is Sister's garden. It cuts away to the gate of Jericho (Jesus heals the
 # blind man, Luke 18), the merciful father, an Eastern monastery in the mountains with a prayer rope, and three places of today: a walk in
-# the woods, a stormy night, a bus stop. Then the Jesus Prayer is prayed three times, slowly. No intro or outro. Computer voice.
+# the woods, a stormy night. Then the Jesus Prayer is prayed three times, slowly. No intro or outro. Computer voice.
 title: "The Jesus Prayer"
 slug: the-jesus-prayer
 status: draft
@@ -71,12 +71,6 @@ stage:
       cast:
         big: { body: child-girl, figure: child-girl-idle, mark: sofa-l, pose: sit, eyes: sad, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0c050", shoes: "#3a2a20" } }
         small: { body: child, figure: child-idle, mark: sofa-r, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5aa0c8", shoes: "#3a2a20" } }
-    bus:
-      set: mercy-street
-      stop: true
-      cast:
-        gpa: { body: man, figure: old-man-idle, mark: wait-1, pose: pockets, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060", shirt: "#3a6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        lia: { body: child-girl, figure: child-girl-idle, mark: wait-2, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c8508a", shoes: "#3a2a20" } }
 
 sections:
   - id: title
@@ -107,9 +101,9 @@ sections:
     cues:
       - { at: 0, go: jericho, camera: wide }
       - { at: He heard, jesus: { walk: jesus } }
-      - { at: Jesus stopped, camera: jesus-blind, ease: 0.01, hide: [c3, c5, c6], jesus: { head: [0.14, -0.15] } }
+      - { at: Jesus stopped, camera: healing, ease: 5, jesus: { head: [0.14, -0.15] } }
       - { at: The man opened, light: jericho.eyes, blind: { head: up-left } }
-      - { at: saw Jesus, camera: wide, ease: 0.01, show: [c3, c5, c6], blind: { walk: blind-up, pose: pray-standing }, c2: pray-standing, c5: wave, c4: hands-back }
+      - { at: saw Jesus, blind: { walk: blind-up, pose: pray-standing }, c2: pray-standing, c5: wave, c4: hands-back }
 
   - id: call-q
     say: "What did the blind man call out? Good night! Jesus, have mercy on me! or, I want my lunch!"
@@ -143,8 +137,6 @@ sections:
     cues:
       - { at: 0, go: jericho, camera: jesus, jesus: { walk: jesus-front, speed: 60 }, hide: [c2, c3, c5, c6] }
       - { at: Mercy is, go: house, camera: meet, father: { head: right }, son: { head: left } }
-      - { at: A sinner, go: home, camera: wide, sister: stand, kid: hands-back }
-      - { at: and God loves, sister: arms-crossed }
 
   - id: mercy-q
     say: "What is mercy? God's love that forgives us. A sandwich. Or, a tall hat?"
@@ -169,7 +161,7 @@ sections:
     say: The Jesus Prayer is recited on a prayer cord
     quote: { cite: "Christ – Our Pascha 694", highlight: a prayer cord }
     cues:
-      - { at: 0, go: home, camera: talk, card: quote, sister: hands-back, kid: hands-back }
+      - { at: 0, card: quote }
       - { at: end, card: none }
 
   - id: explain-3
@@ -177,10 +169,9 @@ sections:
       A prayer cord is a prayer rope, made of soft wool knots. At every knot, we pray the prayer once more.
       We pray it slowly and quietly, as we breathe in and out. Roman Catholics pray it too!
     cues:
-      - { at: 0, go: mountain, camera: rope }
+      - { at: 0, camera: rope, ease: 2.5 }
       - { at: At every, light: rope.count }
-      - { at: We pray it slowly, camera: wide, ease: 0.01 }
-      - { at: Roman, go: home, camera: wide, sister: stand, kid: pray-standing }
+      - { at: We pray it slowly, camera: wide, ease: 5 }
 
   - id: knot-q
     say: "What do we do at each knot? We tie our shoes, we jump, or we pray the prayer?"
@@ -211,12 +202,10 @@ sections:
   - id: explain-4
     say: >-
       Invocation means calling on Jesus by name. You can pray on a walk. You can pray when you are afraid.
-      You can pray while you are waiting for a bus. Jesus always listens to us!
+      Jesus always listens to us!
     cues:
-      - { at: 0, camera: wide, sister: stand, kid: stand }
-      - { at: You can pray on, go: woods, camera: wide, gran: { walk: near-1, speed: 0.75 }, sam: { walk: near-2, speed: 0.75 } }
+      - { at: 0, go: woods, camera: wide, gran: { walk: near-1, speed: 0.6 }, sam: { walk: near-2, speed: 0.6 } }
       - { at: You can pray when, go: storm, camera: safe, big: { head: right }, small: { head: left } }
-      - { at: You can pray while, go: bus, camera: stop, lia: { pose: pray-standing } }
 
   - id: when-q
     say: "When can we pray the Jesus Prayer? Only on Mondays, any time, or only in the bathtub?"
@@ -257,7 +246,7 @@ sections:
   - id: pray-6
     say: have mercy on me, a sinner.
     pad: 2.2
-    cues: [{ at: 0, go: house, camera: meet, father: { head: right }, son: { head: left } }]
+    cues: [{ at: 0, camera: jesus-near, ease: 6 }]
   - id: pray-7
     say: Lord Jesus Christ, Son of God,
     pad: 2.2

@@ -979,6 +979,7 @@ export const CHECKLISTS = [
     items: [
       { slug: "old-man-idle", label: "Old man (standing)", size: [16, 24], download: "variation:old-man-idle" },
       { slug: "old-woman-idle", label: "Old woman (standing)", size: [16, 24], download: "variation:old-woman-idle" },
+      { slug: "old-woman-walk", label: "Old woman walking", size: [16, 24], download: "variation:old-woman-walk", note: "The Jesus Prayer: the grandmother on the autumn walk." },
       { slug: "nun-orthodox-idle", label: "Nun: Orthodox", size: [16, 24], download: "variation:nun-orthodox-idle" },
       { slug: "nun-brown-idle", label: "Nun: brown", size: [16, 24], download: "variation:nun-brown-idle" },
       { slug: "nun-white-idle", label: "Nun: white", size: [16, 24], download: "variation:nun-white-idle" },
@@ -1055,6 +1056,7 @@ export const CHECKLISTS = [
       { slug: "child-girl-asleep", label: "Girl asleep (lying down)", size: [16, 24], download: "variation:child-girl-asleep" },
       { slug: "mary-asleep", label: "Mary asleep (lying down)", size: [16, 24], download: "variation:mary-asleep" },
       { slug: "jesus-idle", label: "Jesus", size: [16, 24], download: "variation:jesus-idle", note: "The everyday Jesus of the lessons. Risen: the two below. On the cross, bruised: Jesus on the cross." },
+      { slug: "jesus-walk", label: "Jesus walking", size: [16, 24], download: "variation:jesus-walk", note: "The Jesus Prayer: Jesus walks out of the gate of Jericho. The everyday Jesus on your walking bearded man." },
       { slug: "jesus-boy-idle", label: "Jesus as a boy", size: [16, 24], download: "variation:jesus-boy-idle" },
       { slug: "jesus-asleep", label: "Jesus asleep (lying down)", size: [16, 24], download: "variation:jesus-asleep" },
       { slug: "old-man-lying", label: "Grandfather sick in bed (lying down)", size: [16, 24], download: "variation:old-man-lying" },

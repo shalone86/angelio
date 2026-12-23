@@ -34,6 +34,18 @@ const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
       scene.traverse((o) => { if (!o.isMesh || o.isInstancedMesh || o.geometry.type !== "BoxGeometry" || o.material.transparent) return; for (let x = o; x; x = x.parent) if (people.has(x) || x.userData.box) return; const g = o.geometry.parameters; out.push({ o, inv: o.matrixWorld.clone().invert(), s: [g.width / 2, g.height / 2, g.depth / 2], ground: o.getWorldPosition(v).y + g.height / 2 < 0.12 }); });
       boxesOf.set(scene, out); return out;
     };
+    // the scene's own voxels (rocks, hedges, a manger, animals), above the ankles, in a grid: `rocks` below
+    const gridOf = new Map(), key = (x, y, z) => Math.floor(x / 0.3) + "," + Math.floor(y / 0.3) + "," + Math.floor(z / 0.3);
+    const grid = (scene) => {
+      if (gridOf.has(scene)) return gridOf.get(scene);
+      const people = new Set(Object.values(st.cast).map((a) => a.group)), g = new Map();
+      scene.traverse((o) => {
+        if (!o.isInstancedMesh || !o.visible || o.material.transparent || o.count > 60000) return; for (let x = o; x; x = x.parent) if (!x.visible || people.has(x) || x.userData.box) return;
+        o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox, h = (bb.max.x - bb.min.x) / 2; if (h <= 0) return; let name = ""; for (let x = o; x && !name; x = x.parent) name = x.name || "";
+        for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); const m = new THREE.Matrix4().multiplyMatrices(o.matrixWorld, M); v.set(0, 0, 0).applyMatrix4(m); if (v.y < 0.12 || v.y > 1.6 || Math.abs(v.x) > 5 || Math.abs(v.z) > 5) continue; const k = key(v.x, v.y, v.z); (g.get(k) || g.set(k, []).get(k)).push([v.x, v.y, v.z, h * m.getMaxScaleOnAxis(), name]); }
+      });
+      gridOf.set(scene, g); return g;
+    };
     let n = 0;
     const note = (k, t, c) => { const s = P.timeline.sections.find((x) => t >= x.t0 && t < x.t1); const e = (bad[k] ??= { c: 0, at: new Set() }); e.c = Math.max(e.c, c); e.at.add((s?.id ?? "?") + "@" + Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0")); };
     for (const t of times) for (const idle of [t, t + 4.7]) {
@@ -54,6 +66,12 @@ const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
         if (c > 0) note(`staff or raised hand of ${w.k} in his head (${Math.round(deep * 100)}% of a voxel deep)`, t, c);
         let k = 0, hit = ""; for (const a of w.all) for (const b of boxes(st.scene)) { if (b.ground || !b.o.visible) continue; q.set(a.x, a.y, a.z).applyMatrix4(b.inv); if (Math.abs(q.x) < b.s[0] + 0.06 && Math.abs(q.y) < b.s[1] + 0.06 && Math.abs(q.z) < b.s[2] + 0.06) { k++; const p = b.o.getWorldPosition(v); hit = [p.x, p.y, p.z].map((n) => n.toFixed(1)) + " size " + b.s.map((n) => (n * 2).toFixed(2)); break; } }
         if (k) note(`${w.k} in the scenery (${hit})`, t, k);
+        // rocks: his voxels (about 0.15) with a scenery voxel well inside them
+        const g = grid(st.scene); let r = 0, where = "";
+        for (const c of w.all) { if (c.y < 0.12) continue; const X = Math.floor(c.x / 0.3), Y = Math.floor(c.y / 0.3), Z = Math.floor(c.z / 0.3); let f = 0;
+          for (let i = -1; i < 2 && !f; i++) for (let j = -1; j < 2 && !f; j++) for (let l = -1; l < 2 && !f; l++) for (const q of g.get((X + i) + "," + (Y + j) + "," + (Z + l)) || []) if (Math.abs(q[0] - c.x) < 0.06 && Math.abs(q[1] - c.y) < 0.06 && Math.abs(q[2] - c.z) < 0.06) { f = 1; where = q[4] + " " + [q[0], q[1], q[2]].map((e) => e.toFixed(1)); break; }
+          r += f; }
+        if (r) note(`${w.k} in voxels of the scene (near ${where})`, t, r);
       }
     }
     return `${n} people looked at\n` + (Object.entries(bad).map(([k, e]) => `  ${k}: ${e.c} voxels, ${[...e.at].slice(0, 6).join(" ")}`).join("\n") || "  nothing goes through anything");

@@ -118,7 +118,7 @@
     let open = 0, man = null;
     const marks = { blind: at(bx, bz - 0.08, 0.5, 0.03), "blind-up": at(bx - 0.1, bz - 0.1, 0.95, 0.0), "jesus-in": at(GX * 0.75, -3.4, 0), jesus: at(0.05, 0.2, -0.6), "jesus-front": at(0.05, 0.2, 0), c1: at(-1.88, -1.65, 0.3), c2: at(-1.02, -1.75, 0.15), c3: at(2.62, -1.85, -0.35), c4: at(1.38, -0.85, -0.55), c5: at(2.42, 0.0, -0.8), c6: at(3.5, -1.2, -0.7) };
     return {
-      marks, shots: { wide: { pos: [0.1, 1.72, 5.5], look: [0.05, 1.12, -1.0] }, card: { pos: [0.1, 1.7, 5.4], look: [0.1, 1.5, -1.0] }, "jesus-blind": { pos: [-0.95, 1.3, 4.2], look: [-1.05, 0.82, 0.0] }, jesus: { pos: [-0.38, 1.1, 3.35], look: [0.0, 0.84, -0.2] } },
+      marks, shots: { wide: { pos: [0.1, 1.72, 5.5], look: [0.05, 1.12, -1.0] }, card: { pos: [0.1, 1.7, 5.4], look: [0.1, 1.5, -1.0] }, "jesus-blind": { pos: [-0.95, 1.3, 4.2], look: [-1.05, 0.82, 0.0] }, healing: { pos: [-0.05, 1.6, 5.05], look: [-0.08, 1.05, -0.8] }, "jesus-near": { pos: [-0.2, 1.1, 2.9], look: [0.03, 0.86, -0.2] }, jesus: { pos: [-0.38, 1.1, 3.35], look: [0.0, 0.84, -0.2] } },
       solids: [[-4.55, -1.75, 0.6, 0.6, 2]], solidNames: ["the sycamore"],
       parts: { "jericho.eyes": { fade: 0.5, set(k) { open = k; } } },
       tick(t, idle) {

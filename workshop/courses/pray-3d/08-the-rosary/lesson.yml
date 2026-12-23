@@ -23,9 +23,10 @@ thumb:
   cam: [0.0, 0.06, 1.0]
   zoom: 1.35
   hero:
-    - { kit: big-rosary, lay: ring, size: 0.0262, lit: 0.12, pos: [-0.2, -0.45, -0.45] }
-    - { figure: mary-pray, size: 2.9, pos: [0.67, 0.25, 0.05], face: 0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
-    - { kit: thumb-halo, v: 0.36, pos: [1.0, 0.22, 0.05], face: 0 }
+    - { kit: big-rosary, size: 0.0168, lit: 0.12, pos: [0, -0.5, -0.4] }
+    - { figure: child-girl-kneel, size: 2.15, pos: [-2.15, -0.5, 0.1], face: 0.3, recolor: { "#3399cc": skin }, look: { hair: "#c0562a", eyes: "#2a1a10", skin: "#f8d8bc", dress: "#3f9a8a", shoes: "#3a2a20" } }
+    - { figure: child-kneel, size: 2.15, pos: [2.15, -0.5, 0.1], face: -0.3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5636", shirt: "#e8b83a", shoes: "#3a2a20" } }
+
 stage:
   set: sisters-garden
   cast:
