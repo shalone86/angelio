@@ -5,6 +5,7 @@
 // and scrolls them with the road. `T`: { idx (which tile), night }. Rules are in decor-props.js and kept by test/decor.test.js:
 // the tarmac only gets flat patches, the lamps' strip stays empty, overhead things stay 16 or more up.
 import { ROAD_X, VERGE_X, BEHIND_X, OVERHEAD_Y, onlooker, house, houseRow, tree, bunting, lantern, star, boat, flagPole, flowerBox, pole, CLOTH } from "./decor-props.js";
+import { riverTown } from "./decor-river.js";
 
 export const TILE_LEN = 48;
 export const STAGE_DECOR_IDS = ["town", "market", "river", "night", "endless"];
@@ -96,31 +97,8 @@ const BUILDERS = {
     }
   },
 
-  // ── River Crossing: stone slabs, a parapet with piers, the river with boats, iron arches overhead ──
-  river(k, T) {
-    pavers(k, { colors: ["#6a7384", "#707a8a", "#646d7e"], w: 8, d: 4, gap: 0.3, skip: [-10, 10] });
-    edgeLines(k, "#d8e4ee");
-    for (const s of SIDES) {
-      const face = -s;
-      k.S(1.1, 2.4, TILE_LEN, s * 31.2, 0, TILE_LEN / 2, "#cfc7b4"); k.S(1.5, 0.5, TILE_LEN, s * 31.2, 2.4, TILE_LEN / 2, "#e8e1d0"); // parapet (outside the tarmac)
-      for (let z = 4; z < TILE_LEN; z += 8) { k.S(1.7, 3.4, 1.7, s * 31.2, 0, z, "#bfb6a0"); k.S(2.0, 0.5, 2.0, s * 31.2, 3.4, z, "#e8e1d0"); }
-      k.F(5, TILE_LEN, s * 34.5, TILE_LEN / 2, "#b8b0a0", 0.07); // the quay the lamps stand on
-      // the river
-      k.F(70, TILE_LEN + 0.2, s * (37 + 35), TILE_LEN / 2, "#2f9fd0", 0.07);
-      for (let i = 0; i < 9; i++) k.F(k.R(2, 5), 0.3, s * k.R(40, 70), k.R(1, 47), "#cdeefa", 0.12); // glints
-      for (let i = 0; i < 4; i++) { const x = s * k.R(40, 60), z = k.R(3, 45); k.F(2, 2, x, z, "#3d8742", 0.12); k.F(0.6, 0.6, x, z, "#ffd5e8", 0.17); } // lily pads
-      for (let i = 0; i < 6; i++) { const x = s * k.R(37.6, 39), z = k.R(2, 46); k.S(0.3, k.R(2.5, 4), 0.3, x, 0, z, "#6b8f3a"); k.S(0.5, 1.2, 0.5, x, 3, z, "#7a4a2a"); } // reeds
-      if ((T.idx + (s > 0 ? 1 : 0)) % 2 === 0) boat(k, s * k.R(44, 52), 0.05, k.R(10, 38), { hull: k.pick(["#7a4a2a", "#a0522d", "#3f6f8f"]), sail: k.pick(["#f4efe2", "#ffd166", "#e8a0a0"]), len: 9 });
-      else { boat(k, s * k.R(42, 46), 0.05, 12, { len: 7, mast: false, hull: "#c24a3a" }); onlooker(k, s * 44, 12, { face, h: 0.8, wave: true }); }
-      house(k, s * (BEHIND_X + 24), 26 + (T.idx % 3) * 4, { face, w: 12, d: 14, h: 13, wall: "#d9e6f0", roof: "#3f6f8f", lit: T.night });
-      tree(k, s * (BEHIND_X + 18), 8, { h: 11, leaf: "#2f7f5a", leaf2: "#3d9a68" });
-    }
-    if (T.idx % 3 === 0) { // an iron arch over the road, like a bridge
-      for (const s of SIDES) { k.S(1.3, 17, 1.3, s * VERGE_X, 0, 24, "#2f4a66"); k.S(2.0, 1.0, 2.0, s * VERGE_X, 0, 24, "#2f4a66"); }
-      for (let x = -29; x <= 29; x += 3.6) { const y = 16.2 + 6 * Math.sqrt(Math.max(0, 1 - (x / 31) ** 2)); k.S(3.8, 1.0, 1.0, x, y, 24, "#2f4a66"); k.S(0.35, 1.2, 0.35, x, y - 1.2, 24, "#f0c954"); }
-      for (let x = -27; x <= 27; x += 9) lantern(k, x, 16.2 + 6 * Math.sqrt(Math.max(0, 1 - (x / 31) ** 2)) - 0.1, 24, "#ffe48f", { size: 1.2, cord: 0.8 });
-    } else bunting(k, -VERGE_X, VERGE_X, 20, 24, ["#163b6b", "#72d6eb", "#f0c954", "#f4efe2"], { sag: 1.2 });
-  },
+  // ── River Crossing: a river town (decor-river.js): the river on the left with its far bank, the town on the right ──
+  river(k, T) { riverTown(k, T, { pavers, edgeLines }); },
 
   // ── Candlelight Vigil: night, candles at the edge, lit windows, lanterns across, stars far up the road ──
   night(k, T) {

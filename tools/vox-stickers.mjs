@@ -164,6 +164,8 @@ export const PROCESSION_STICKERS = [
   { slug: "procession-tilma", kind: "tilma", name: "Tilma Standard" },
   { slug: "procession-lily-staff", kind: "lily-staff", name: "Lily Staff" },
   { slug: "procession-icon-standard", kind: "icon-standard", name: "Icon Standard" },
+  { slug: "procession-footbridge", kind: "footbridge", name: "Stone Footbridge" },
+  { slug: "procession-water-mill", kind: "water-mill", name: "Water Mill Wheel" },
 ];
 export const MATCH_STICKERS = [
   { slug: "match-lighthouse", kind: "lighthouse", name: "Lighthouse" },
@@ -361,7 +363,25 @@ export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false,
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>${String(name).replace(/&/g, "&amp;")}</title><ellipse cx="32" cy="${footY}" rx="${shadowRx}" ry="3.2" fill="#0f172a" opacity="0.16"/>${body}</svg>\n`;
 }
 
+// Won only at a course's party in Watch & Sing (apps/watch/public/js/party.js): the course's host, in their own colors, with confetti.
+// Never in an app's sticker pool (kit/ui.js VOX_NAMES); the Sticker World knows their names (hub/public/stickers/world.js).
+export const PARTY_STICKERS = [
+  { slug: "party-pray", file: "variations/east-nun-idle", name: "Sister at the Party", look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } },
+  { slug: "party-believe", file: "uploads/man-beard-idle", name: "Dad at the Party", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } },
+  { slug: "party-live", file: "variations/monk-brown-idle", name: "Brother at the Party", map: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } },
+  { slug: "party-celebrate", file: "uploads/woman-idle", name: "Mom at the Party", look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } },
+];
+const CONFETTI = [[7, 14, "#f2b632"], [13, 27, "#e5484d"], [5, 40, "#1d7fe0"], [12, 49, "#1ea55b"], [18, 8, "#7c5cff"], [56, 12, "#e5484d"], [51, 24, "#1ea55b"], [59, 36, "#f2b632"], [52, 47, "#7c5cff"], [46, 6, "#1d7fe0"]]
+  .map(([x, y, c], i) => `<rect x="${x - 1.6}" y="${y - 1.6}" width="3.2" height="3.2" rx=".5" fill="${c}" transform="rotate(${(i * 37) % 90} ${x} ${y})"/>`).join("");
+export const partySticker = (p) => {
+  const file = p.file.startsWith("uploads/") ? join(SRC_DIR, `${p.file.slice(8)}.vox`) : join(ROOT, "hub", "public", "studio", `${p.file}.vox`);
+  return renderVoxSvg(readFileSync(file), p).replace("</title>", `</title>${CONFETTI}`);
+};
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  mkdirSync(OUT_DIR, { recursive: true });
+  for (const p of PARTY_STICKERS) writeFileSync(join(OUT_DIR, `${p.slug}.svg`), partySticker(p), "utf8");
+  if (process.argv.includes("--party")) process.exit(0);   // just these
   mkdirSync(OUT_DIR, { recursive: true });
   for (const item of VOX_MANIFEST) {
     const bytes = readFileSync(join(SRC_DIR, `${item.src}.vox`));

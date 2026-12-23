@@ -1,0 +1,85 @@
+# The party at the end of "How We Live" (Dec 2026). Not a lesson: no questions, no quiz, no cards. Brother says one welcome, then the song goes round and
+# round and everybody shares one long table in his cloister garden, for as long as the child stays (kits/party-live.js).
+# `kind: party` keeps it off the course's shelf: "Approve and send" refuses it. Showing it after the last lesson is the app's job, later.
+title: "The How We Live Party"
+slug: how-we-live-party
+status: draft
+kind: party
+course: live-3d
+excerpt: >-
+  A celebration for children who finished How We Live: Brother, his class and the people they helped share one long table in the cloister garden.
+kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, risen, life-of-jesus, how-we-live, sacraments, church-life, lent-easter, party, party-live]
+kicker: How We Live
+voice:
+  speaker: "qwen:live"
+  speed: 0.9
+# "All Creatures of Our God and King", Saint Francis's own song and the music of every lesson of this course, three times: everybody dances in a long line; then
+# quietly without the drums, for grace and the bread that goes from hand to hand; then the electric piano plays and everybody is up again.
+music:
+  song: all-creatures-blues
+  volume: 0.1
+  lift: 4
+  takes: [{}, { beat: false }, { solo: accent, take: 1 }]
+
+stage:
+  set: live-party
+  # `party:` is [beat, what, …] in beats of the song, 192 to the round (the words: kits/party-pray.js, and the header of kits/party-live.js)
+  # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson
+  cast:
+    friar: { body: man, figure: monk-brown-idle, mark: host, walks: true, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" },
+      party: [[0, sway], [4, chain, 0], [46, clap], [64, cross, latin], [70, pray], [92, look], [96, birds], [124, sway], [136, clap], [152, step], [168, clap], [180, sway]] }
+    # his class, and children of the lessons
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid-home, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e8574a", shoes: "#3a2a20" },
+      party: [[0, hop], [4, chain, 1], [46, clap], [64, cross, latin], [70, pray], [94, look], [112, wave], [126, clap], [136, hop], [152, twirl], [168, hop], [184, sway]] }
+    mia: { body: child, figure: child-idle, mark: mia-home, wheels: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#f0b632", shoes: "#3a2a20" },
+      party: [[0, sway], [4, chain, 2], [46, sway], [50, go, mia-table, 0.7, [mia-lane, mia-turn]], [64, pray], [94, sway], [160, go, mia-home, 0.7, [mia-turn, mia-lane]], [174, sway]] }
+    ben: { body: child, figure: child-idle, mark: ben-home, walks: true, pushes: true, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3a78c2", shoes: "#3a2a20" },
+      party: [[0, hop, b], [4, chain, 3], [46, hop], [64, cross, latin], [70, pray], [94, sit, sit-cross], [128, clap], [140, hop, b], [160, sway], [176, hop, b]] }
+    zoe: { body: child-girl, figure: child-girl-idle, mark: zoe-home, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a8a", shoes: "#3a2a20" },
+      party: [[0, hop, b], [4, chain, 4], [46, hop], [64, cross], [70, pray], [94, sway], [108, look], [128, hop], [144, clap], [160, twirl], [176, sway]] }
+    ana: { body: child-girl, figure: child-girl-idle, mark: ana-home, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#d8609a", shoes: "#3a2a20" },
+      party: [[0, clap], [4, chain, 5], [46, hop], [64, cross, latin], [70, pray], [88, go, ana-take, 0.8], [98, go, ana-give, 0.95, [lane-m, lane-l]], [116, go, ana-home, 0.85, [lane-l, lane-m, lane-r]], [134, sway], [144, hop], [160, clap], [176, hop]] }
+    # Leo and Max wanted the same ball once; now they throw it to each other
+    leo: { stars: 2, body: child, figure: child-idle, mark: toss-l, side: l, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8574a", shoes: "#3a2a20" },
+      party: [[0, hop], [8, toss], [56, clap], [64, cross, latin], [70, pray], [94, sit, sit-cross], [130, hop], [150, toss], [178, hop]] }
+    max: { stars: 2, body: child, figure: child-idle, mark: toss-r, side: r, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" },
+      party: [[0, hop, b], [8, toss], [56, hop], [64, cross], [70, pray], [94, sit], [132, clap], [150, toss], [178, hop, b]] }
+    # behind the table: everybody has a place
+    coldman: { body: man, figure: old-man-idle, mark: t-1, bench: true, poses: { sheet: old-man-poses }, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" },
+      party: [[0, sway], [32, clap], [64, cross, latin], [70, pray], [94, sit], [113, sway], [123, sit], [146, clap], [166, sway]] }
+    mum: { stars: 2, body: woman, figure: woman-idle, mark: t-2, bench: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#3a7a6a", belt: "#4a2c1a", shoes: "#3a2a20" },
+      party: [[0, sway], [16, clap], [40, hop, b], [64, cross, latin], [70, pray], [94, sit], [117, sway], [127, sit], [150, hop, b], [174, sway]] }
+    richman: { stars: 2, body: man-beard, figure: man-beard-idle, mark: t-3, bench: true, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e2b888", shirt: "#6b2f8a", belt: "#e2b444", shoes: "#2a2020" },
+      party: [[0, clap], [24, sway], [48, clap], [64, cross, latin], [70, pray], [94, sit], [121, sway], [134, sit], [154, clap], [180, sway]] }
+    veiled: { stars: 2, body: woman, figure: woman-veil-idle, mark: t-4, bench: true, recolor: { "#f4efe6": "#3f9aa8" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#c0453a", belt: "#e8c25a", shoes: "#5a4030" },
+      party: [[0, clap], [32, sway], [48, clap], [64, cross], [70, pray], [94, sit], [128, sway], [138, sit], [156, clap], [180, sway]] }
+    priest: { stars: 3, body: man-beard, figure: east-priest-cassock-idle, mark: t-5, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" },
+      party: [[0, sway], [16, clap], [40, sway], [64, cross], [70, pray], [94, look], [110, sway], [148, clap], [172, sway]] }
+    papa: { stars: 2, body: man, figure: man-idle, mark: t-6, bench: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e07a3a", belt: "#3a2820", shoes: "#2e2420" },
+      party: [[0, clap], [20, hop], [44, wave], [64, cross, latin], [70, pray], [94, sit], [136, sway], [146, clap], [176, sway]] }
+    # Grandma was sad once. Nia dances with her, and walks her to her chair
+    gran: { stars: 3, body: woman, figure: old-woman-idle, mark: gran-dance, walks: true, chair: true, recolor: { "#3399cc": skin }, look: { hair: "#c8c8c8", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#5a4a8a", belt: "#3a2a4a", shoes: "#3a2a20" },
+      party: [[0, sway], [24, clap], [40, go, chair, 0.42], [56, sit], [66, sit, pray], [92, sit], [156, go, gran-dance, 0.42], [172, sway]] }
+    nia: { stars: 3, body: child-girl, figure: child-girl-idle, mark: nia-dance, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" },
+      party: [[0, hop, b], [24, clap], [43, go, nia-by, 0.5], [56, sway], [64, cross, latin], [70, pray], [92, sway], [120, clap], [156, go, nia-dance, 0.5], [170, hop, b]] }
+    gardener: { stars: 3, body: woman, figure: woman-hat-idle, mark: water, poses: { sheet: woman-hat-poses }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4a7ac0", belt: "#e8c25a", shoes: "#3a2a20" },
+      party: [[0, water]] }
+    # the musicians
+    organist: { body: woman, figure: nun-white-idle, mark: organ, tune: organ, poses: { sheet: nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" }, party: [[0, play], [64, pray], [92, play]] }
+    bassist: { stars: 2, body: man, figure: man-idle, mark: bass, tune: bass, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#f4efe2", belt: "#2f6a4a", shoes: "#3a2a20" }, party: [[0, play], [64, pray], [92, play]] }
+    drummer: { body: man-beard, figure: man-beard-idle, mark: drum, plays: drum, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#d8a03a", belt: "#8a2a2a", shoes: "#2a2020" }, party: [[0, play], [62, sway], [70, pray], [92, sway], [126, play]] }
+  props: {}
+
+sections:
+  - id: welcome
+    say: >-
+      You finished How We Live! We are so happy! Now you can love God, and help your neighbor, every day. Come and celebrate with us!
+    cues:
+      - { at: 0, camera: friar }
+  - id: party
+    loop: { song: all-creatures-blues, bpm: 104, beats: 192 }
+    cues:
+      - { at: 0, camera: wide, ease: 9 }
+      - { at: 30, camera: friar, ease: 9 }
+      - { at: 71, camera: table, ease: 9 }
+      - { at: 95, camera: end, ease: 9 }   # with 3 stars the big surprise, else the host
