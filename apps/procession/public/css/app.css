@@ -151,6 +151,11 @@ body.proc-game .topbar { display: none; }
   background: #2b6cb0; color: #fff; font: 900 1.05rem var(--font-display); cursor: pointer;
 }
 .steer-btn:disabled { opacity: .35; cursor: default; }
+/* with a controller in use (kit/gamepad.js puts gp-on on the page), each steer button shows its bumper */
+.steer-btn { position: relative; }
+.steer-btn .gp-steer { display: none; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); font: 800 10px/1 system-ui, sans-serif; font-style: normal;
+  color: #fff; background: #2b3445; border: 1.5px solid #fff; border-radius: 6px; padding: 2px 4px; pointer-events: none; }
+html.gp-on .steer-btn .gp-steer { display: inline-block; }
 .steer-btn:not(:disabled):active { transform: scale(.94); }
 .lane-dots { display: inline-flex; gap: 5px; align-items: center; font: 800 .86rem var(--font-display); color: #183153; }
 .lane-pill {

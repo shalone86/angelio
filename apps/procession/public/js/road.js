@@ -9,8 +9,9 @@ import { MARCH, frameAt, drawnCycles, idleFps, leanFor } from "./gait.js";
 import { MARCHERS, CREW } from "./crew.js";
 import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, stretchOf, isNight } from "./procession.js";
 import { flairById } from "./flair.js";
-import { crewFit, accessoryBoxes } from "./crew-fit.js";
-import { ROAD_HOUSES, CHURCH, CHURCH_DOOR, HOUSE_SCALE, houseFaces, glassIds, isChurchDoor } from "./town-houses.js";
+import { crewFit, accessoryBoxes, beltY } from "./crew-fit.js";
+import { PAINT, CAR_SHAPES, carBoxes, truckBoxes, instrumentBoxes, hatBoxes, listBoxes, BAND_COLORS } from "./road-props.js";
+import { ROAD_HOUSES, CHURCHES, CHURCH_SCALE, HOUSE_SCALE, houseFaces, glassIds, isChurchDoor, churchGlass } from "./town-houses.js";
 import { createDecor } from "./decor.js";
 import { makeKit } from "./decor-kit.js"; // DECOR HOOK (part B): what each stage and banner brings to the road (decor.js)
 
@@ -32,13 +33,14 @@ export const MODELS = [
   "dog-idle", "dog-walk", "cat-idle", "cat-walk",
   "goose-a", "goose-b", "goose-c", "goose-d", // his geese (Drawings → Procession!: geese); until he draws one, the sculpted goose below
 
-  "procession-pothole", "procession-lamp", "procession-car", "procession-truck",
+  "procession-pothole", "procession-lamp", "procession-car", "procession-town-car", "procession-truck",
   "procession-bridge", "procession-band", "procession-angel",
 ];
 
 /** True when a road obstacle is actually moving (stops idling once a road walker reaches targetX). */
 export function isObstacleWalking(o) {
   if (!o) return false;
+  if (o.exit) return true; // leaving by a side street (procession.js leaveByStreet)
   if (o.kind === "cat") return Math.abs(o.vx ?? 0) > 1;
   if (o.kind === "person" || o.kind === "wanderer" || o.kind === "dog") {
     return o.targetX != null || Math.abs(o.vx ?? 0) > 0.1;
@@ -50,13 +52,13 @@ export const idleSlugFor = (walkSlug) => walkSlug.replace(/-walk$/, "-idle");
 
 /** His town houses (town-houses.js), from the app's own copies in houses/: { name: houseFaces(...) }. Missing ones are left out
  * (the boxy stand-ins stand there instead). */
-export async function loadHouses(names = [...ROAD_HOUSES, CHURCH]) {
+export async function loadHouses(names = [...ROAD_HOUSES, ...Object.keys(CHURCHES)]) {
   const out = {};
   await Promise.all(names.map(async (n) => {
     try {
       const r = await fetch(`houses/${n}.vox`); if (!r.ok) return;
       const bytes = await r.arrayBuffer(), vox = readVox(bytes);
-      const h = houseFaces(vox, { glass: glassIds(bytes), skip: n === CHURCH ? isChurchDoor(vox.palette) : null }); if (h) out[n] = h;
+      const D = CHURCHES[n], h = houseFaces(vox, { glass: D ? churchGlass(n, glassIds(bytes), vox.palette) : glassIds(bytes), skip: D ? isChurchDoor(vox.palette, D) : null }); if (h) out[n] = h;
     } catch { /* the boxy house (or church) stands there */ }
   }));
   return out;
@@ -116,6 +118,34 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     o.position.set(x, y + h / 2, z);
     parent.add(o);
     return o;
+  };
+
+  // His detailed road things (road-props.js): every box of one in a few instanced meshes, solid, glass and lit, so a car is three
+  // draw calls. `paint` turns road-props' PAINT colors into this car's own.
+  const glassMat = new THREE.MeshLambertMaterial({ color: "#bfe3ff", transparent: true, opacity: 0.5, depthWrite: false });
+  const shade = (hex, k) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexString();
+  const propGroup = (build, paint = null, into = new THREE.Group()) => {
+    const boxes = listBoxes(build), o = new THREE.Object3D(), col = new THREE.Color();
+    const swap = paint ? { [PAINT.body]: paint, [PAINT.dark]: shade(paint, 0.78), [PAINT.light]: "#" + new THREE.Color(paint).lerp(new THREE.Color("#ffffff"), 0.3).getHexString() } : {};
+    for (const kind of ["S", "G", "L"]) {
+      const list = boxes.filter((b) => b[7] === kind); if (!list.length) continue;
+      const m = kind === "G" ? glassMat : kind === "L" ? new THREE.MeshBasicMaterial() : new THREE.MeshLambertMaterial();
+      const im = new THREE.InstancedMesh(box, m, list.length);
+      list.forEach(([w, h, d, x, y, z, hex], i) => {
+        o.position.set(x, y + h / 2, z); o.scale.set(w, h, d); o.updateMatrix(); im.setMatrixAt(i, o.matrix);
+        if (kind !== "G") im.setColorAt(i, col.set(swap[hex] ?? hex));
+      });
+      im.renderOrder = kind === "G" ? 2 : 0;
+      into.add(im);
+    }
+    return into;
+  };
+  // His upload with the slug (procession-car, procession-truck) wins: drawn facing +x, made `len` long.
+  const ownProp = (slug, len) => {
+    const m = models[slug] && meshFor(slug, {}); if (!m) return null;
+    const cells = m.userData.cells?.[0] ?? []; const xs = cells.map((c) => c[0]);
+    const long = xs.length ? Math.max(...xs) - Math.min(...xs) + 1 : len;
+    m.scale.setScalar(len / long); showFrame(m, 0); return m;
   };
 
   let haloTex = null;
@@ -179,31 +209,40 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   const churchGroup = new THREE.Group();
   churchGroup.visible = false;
   const churchRoofMat = new THREE.MeshLambertMaterial({ color: "#9c4338" });
-  block(86, 0.24, 38, 0, 0.20, -12, mat("#d8cfb9"), churchGroup); // limestone plaza apron
-  // his own church (town-houses.js CHURCH) when it has loaded, with its gold doors on hinges; else the stand-in of boxes
+  block(120, 0.24, 72, 0, 0.20, -24, mat("#d8cfb9"), churchGroup); // limestone plaza apron (under his big church)
+  // his churches (town-houses.js CHURCHES), one or the other each time the procession nears the end (his wish, Dec 23), with their
+  // gold doors on hinges; else the stand-in of boxes
   let doorPivots = [];
-  const hisChurch = houses?.[CHURCH];
-  if (hisChurch) {
-    const S = HOUSE_SCALE, D = CHURCH_DOOR, sx = hisChurch.w, sy = hisChurch.d;
+  const churchLooks = [];  // [{ name, g, doors }]
+  for (const name of Object.keys(CHURCHES)) {
+    const his = houses?.[name]; if (!his) continue;
+    const D = CHURCHES[name], S = CHURCH_SCALE, sx = his.w, sy = his.d, g = new THREE.Group();
     const fileX = (x) => (x - Math.floor(sx / 2)) * S, fileZ = (y) => (sy - 1 - y - Math.floor(sy / 2)) * S; // a voxel's near corner, from the file's numbers
     const doorFront = fileZ(D.y) + S, z0 = 0.2 - doorFront; // his doors stand where the old ones did (local z 0): the procession walks up to them
-    const churchKit = makeKit({ THREE, group: churchGroup, id: "church" });
-    const Y = 0.44; // (standing on the plaza)
-    churchKit.townHouse(hisChurch, 0, z0, { s: S, pal: hisChurch.palette, lit: false, front: true, y: Y });
-    churchKit.finish();
-    const gold = mat(D.gold), handle = mat("#b8892a"), x0 = fileX(D.x0), x1 = fileX(D.x0 + D.w), half = (x1 - x0) / 2, high = D.h * S, dz = z0 + fileZ(D.y) + S / 2;
-    block(x1 - x0, high, 0.3, (x0 + x1) / 2, Y, dz - S / 2 - 0.2, new THREE.MeshBasicMaterial({ color: "#ffe39a" }), churchGroup); // warm light inside, behind the doors
-    doorPivots = [-1, 1].map((s) => {
+    const kit = makeKit({ THREE, group: g, id: "church-" + name });
+    const Y = 0.44 - D.z0 * S; // (on the plaza, its doorstep at the plaza: anything under the door goes under the ground)
+    kit.townHouse(his, 0, z0, { s: S, pal: his.palette, lit: false, front: true, y: Y });
+    kit.finish();
+    const gold = mat(D.colors[0]), handle = mat("#b8892a"), x0 = fileX(D.x0), x1 = fileX(D.x0 + D.w), half = (x1 - x0) / 2, high = D.h * S, dz = z0 + fileZ(D.y) + S / 2, y0 = Y + D.z0 * S;
+    block(x1 - x0, high, 0.3, (x0 + x1) / 2, y0, dz - S / 2 - 0.2, new THREE.MeshBasicMaterial({ color: "#ffe39a" }), g); // warm light inside, behind the doors
+    const doors = [-1, 1].map((s) => {
       const pv = new THREE.Group();
-      pv.position.set(s < 0 ? x0 : x1, Y, dz);
-      churchGroup.add(pv);
+      pv.position.set(s < 0 ? x0 : x1, y0, dz);
+      g.add(pv);
       block(half, high, S, -s * half / 2, 0, 0, gold, pv);
-      block(S, S, S * 0.8, -s * (half - S * 1.5), 2 * S, S * 0.9, handle, pv); // his handles, one each
+      block(1.0, 1.0, 0.8, -s * (half - S * 1.5), (D.hz - D.z0) * S, S / 2 + 0.4, handle, pv); // his handles, one each
       return { pv, s };
     });
-  } else {
-    buildStandInChurch();
+    g.visible = false; churchGroup.add(g); churchLooks.push({ name, g, doors });
   }
+  if (churchLooks.length) { churchLooks[0].g.visible = true; doorPivots = churchLooks[0].doors; } else buildStandInChurch();
+  /** Puts up one of his churches at random (no change while only one has loaded). */
+  const pickChurch = (rand = Math.random) => {
+    if (churchLooks.length < 2) return churchLooks[0]?.name ?? null;
+    const pick = churchLooks[Math.floor(rand() * churchLooks.length)];
+    for (const c of churchLooks) c.g.visible = c === pick;
+    doorPivots = pick.doors; return pick.name;
+  };
   function buildStandInChurch() {
     block(20, 0.25, 2.2, 0, 0.24, 5.0, mat("#cbc1aa"), churchGroup); // step 1
     block(18, 0.45, 2.0, 0, 0.24, 3.4, mat("#dfd6c0"), churchGroup); // step 2
@@ -251,10 +290,10 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       churchGroup.add(halo);
     }
   }
-  const churchLight = new THREE.PointLight("#ffd075", 0, 48, 1.4);
-  churchLight.position.set(0, 7, 3);
+  const churchLight = new THREE.PointLight("#ffd075", 0, 80, 1.4);
+  churchLight.position.set(0, 14, 6);
   churchGroup.add(churchLight);
-  let churchDoorOpen = 0;
+  let churchDoorOpen = 0, churchNow = churchLooks[0]?.name ?? null;
   scene.add(churchGroup);
 
   // .vox helper (lights held candle tips like apps/candles)
@@ -320,6 +359,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   // Turning: every model turns toward the way it goes through kit/steer.js (the short way round, never a snap). The first time a
   // model is seen it simply faces that way.
   const turned = new WeakSet();
+  /** The turn for a thing that faces +x to face the way it goes (o.vx, o.vz). */
+  const alongX = (o) => Math.atan2(-(o.vz ?? 0), o.vx ?? 1);
   const turnVis = (node, want, dt, rate = 10) => {
     node.rotation.y = turned.has(node) ? turnToward(node.rotation.y, want, dt, rate) : want;
     turned.add(node);
@@ -689,18 +730,11 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       g.add(p.g);
       g.userData = { actor: p };
     } else if (o.kind === "car") {
-      const bodyCol = CAR_COLORS[o.tintIdx % CAR_COLORS.length];
-      block(13.5, 3.2, 8.2, 0, 1.2, 0, mat(bodyCol), g);
-      block(7.5, 2.8, 6.8, -0.5, 4.4, 0, mat("#dceeff"), g);
-      block(7.7, 0.8, 7.0, -0.5, 6.5, 0, mat(bodyCol), g);
-      for (const wx of [-4.2, 4.2]) for (const wz of [-4.0, 4.0]) block(2.8, 2.4, 1.0, wx, 0, wz, mat("#1e2028"), g);
+      const bodyCol = CAR_COLORS[o.tintIdx % CAR_COLORS.length], shape = CAR_SHAPES[(o.id ?? 0) % CAR_SHAPES.length];
+      g.add(ownProp(`procession-${shape}`, 14.5) ?? propGroup((k) => carBoxes(k, shape), bodyCol)); // (his car drawing, or his town-car)
       g.userData = {};
     } else if (o.kind === "truck") {
-      block(15.6, 4.6, 8.8, -1.0, 1.5, 0, mat("#f5f5f8"), g);
-      block(15.6, 1.2, 9.0, -1.0, 4.6, 0, mat("#3874c4"), g);
-      block(5.4, 5.2, 8.4, 6.2, 1.5, 0, mat("#d9403a"), g);
-      block(2.6, 2.2, 7.6, 7.4, 4.0, 0, mat("#bfe3ff"), g);
-      for (const wx of [-5.2, 0.5, 6.4]) for (const wz of [-4.3, 4.3]) block(3.0, 2.8, 1.1, wx, 0, wz, mat("#1c1f24"), g);
+      g.add(ownProp("procession-truck", 15.5) ?? propGroup((k) => truckBoxes(k)));
       g.userData = {};
     } else if (o.kind === "dog") {
       let pup;
@@ -798,15 +832,27 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       }
       g.userData = { planks };
     } else if (o.kind === "bossBand") {
-      const members = [];
-      for (let i = 0; i < 5; i++) {
-        const m = standPerson(BAND_ROBES[i], "#2b1d0e");
-        block(1.2, 2.0, 1.2, 1.6, 2.6, 1.2, mat("#ffd45c"), m); // brass instrument
-        m.position.set(-14 + i * 7, 0, (i % 2) * 1.6);
-        m.scale.setScalar(1.0);
-        g.add(m);
-        members.push(m);
-      }
+      // the marching band (his ask, Dec 23): his people in red coats with white belts and tall hats, a drum major with a mace in
+      // front, then two rows of four: trumpets, trombones, drums, a tuba and cymbals. They march across the road (+x).
+      const members = [], own = models["procession-band"];
+      const BAND = [["mace", 13, 0], ...[["trumpet", "trombone", "snare", "tuba"], ["trumpet", "cymbals", "bass-drum", "trombone"]]
+        .flatMap((row, r) => row.map((kind, i) => [kind, 5 - i * 6.5, r ? -3.2 : 3.2]))];
+      BAND.forEach(([kind, x, z], i) => {
+        const slug = FOLK_SLUGS[(i * 5 + 2) % FOLK_SLUGS.length];
+        const look = { ...randomLook(Math.random), shirt: BAND_COLORS.coat, dress: BAND_COLORS.coat, belt: BAND_COLORS.trim, shoes: "#1b1410" };
+        const p = own ? makePerson(["procession-band"], look, 0.92, null, { march: true }) : makePerson([slug, idleSlugFor(slug)], look, 0.92, null, { march: true });
+        if (!own) {
+          const cells = p.walkMesh.userData.cells ?? [], fit = crewFit(cells), all = cells.flat();
+          const head = all.filter((c) => c[1] > fit.chin), top = head.length ? Math.max(...head.map((c) => c[1])) + 0.5 : 7.5;
+          const hw = head.length ? Math.max(...head.map((c) => Math.abs(c[0]))) + 0.5 : 2, hd = head.length ? Math.max(...head.map((c) => Math.abs(c[2]))) + 0.5 : 2;
+          const f = { chin: fit.chin, top, hw, hd, front: fit.chestFront, belt: beltY(fit.chin) };
+          propGroup((k) => { instrumentBoxes(k, kind, f); hatBoxes(k, f, BAND_COLORS, { major: kind === "mace" }); }, null, p.g);
+        }
+        p.g.rotation.y = Math.PI / 2; // (his people face +z; the band marches toward +x)
+        p.g.position.set(x, 0, z);
+        g.add(p.g);
+        members.push(p);
+      });
       g.userData = { members };
     }
     return g;
@@ -885,6 +931,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
 
     // Show destination parish church when approaching or arriving
     const hasChurch = g.churchZ != null && g.churchZ > -145;
+    if (hasChurch && !churchGroup.visible) churchNow = pickChurch(); // a new one each time the end comes in sight
     churchGroup.visible = hasChurch;
     if (hasChurch) churchGroup.position.set(0, 0, g.churchZ);
     const wantDoor = g.arriving ? 1 : (g.churchZ != null && g.churchZ > -45 ? 0.35 : 0);
@@ -1005,19 +1052,19 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       } else if (o.kind === "person" || o.kind === "wanderer" || o.kind === "dog") {
         const a = mesh.userData.actor;
         const pup = mesh.userData.pup;
-        const facing = o.vx !== 0 ? (o.vx > 0 ? Math.PI / 2 : -Math.PI / 2) : o.targetX != null ? Math.sign(o.targetX - o.x) * (Math.PI / 2) : 0;
+        const facing = o.exit ? Math.atan2(o.vx, o.vz) : o.vx !== 0 ? (o.vx > 0 ? Math.PI / 2 : -Math.PI / 2) : o.targetX != null ? Math.sign(o.targetX - o.x) * (Math.PI / 2) : 0;
         if (a) {
           turnVis(a.g, facing, dt);
           a.animate(dt, isObstacleWalking(o));
         } else if (pup) {
-          turnVis(pup, o.vx < 0 ? Math.PI : 0, dt);
+          turnVis(pup, o.exit ? alongX(o) : o.vx < 0 ? Math.PI : 0, dt);
           pup.position.y = Math.abs(Math.sin(time * 14)) * 0.45;
           if (mesh.userData.wag) mesh.userData.wag.rotation.y = Math.sin(time * 18) * 0.7;
         }
       } else if (o.kind === "goose") {
         const gs = mesh.userData.goose, { head, wingL, wingR } = gs.parts;
         const ph = o.id * 1.7, run = o.done;
-        gs.face.rotation.y = (o.dir ?? 1) < 0 ? Math.PI : 0;
+        if (o.exit) turnVis(gs.face, alongX(o), dt); else gs.face.rotation.y = (o.dir ?? 1) < 0 ? Math.PI : 0;
         // waddle: roll side to side and bob along the way; shooed: hop and hurry
         gs.roll.rotation.x = Math.sin(time * (run ? 24 : 5.2) + ph) * (run ? 0.16 : 0.1);
         gs.roll.position.y = run ? Math.abs(Math.sin(time * 18 + ph)) * 1.1 : Math.abs(Math.sin(time * 5.2 + ph)) * 0.18;
@@ -1027,19 +1074,19 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
         if (head) head.rotation.x = run ? -0.45 : Math.sin(time * 5.2 + ph + 1.2) * 0.13 + frac * 0.2; // neck bob (beak up when shooed)
       } else if (o.kind === "cat" && mesh.userData.actor) {
         const a = mesh.userData.actor;
-        turnVis(a.g, (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? -Math.PI / 2 : Math.PI / 2, dt);
+        turnVis(a.g, o.exit ? Math.atan2(o.vx, o.vz) : (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? -Math.PI / 2 : Math.PI / 2, dt);
         a.animate(dt, isObstacleWalking(o));
       } else if (o.kind === "cat") {
         const { cat, tail } = mesh.userData;
-        turnVis(cat, (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? Math.PI : 0, dt);
+        turnVis(cat, o.exit ? alongX(o) : (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? Math.PI : 0, dt);
         const dashing = Math.abs(o.vx) > 1;
         cat.position.y = dashing ? Math.abs(Math.sin(time * 16)) * 0.45 : 0;
         if (tail) tail.rotation.z = Math.sin(time * (dashing ? 14 : 6) + o.id) * 0.25;
       } else if (o.kind === "bossBand") {
-        const w = Math.sin(time * 12) * 0.14;
-        mesh.userData.members?.forEach((m, i) => { m.position.y = Math.abs(Math.sin(time * 10 + i)) * 0.6; m.rotation.z = w; });
+        mesh.userData.members?.forEach((p) => p.animate(dt, true, time * MARCH)); // all in step
+        turnVis(mesh, o.exit || o.vx < 0 ? alongX(o) : 0, dt); // (it faces +x; turned the way it marches)
       } else if (o.kind === "car" || o.kind === "truck") {
-        mesh.rotation.y = o.done ? (o.vx >= 0 ? 0.15 : -0.15) : 0;
+        if (o.exit) turnVis(mesh, alongX(o), dt); else mesh.rotation.y = 0; // it drives along the road to a side street, then down it
       }
     }
 
@@ -1057,6 +1104,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     pickRoadPoint,
     project,
     flashBellAt,
+    church: () => churchNow, // which of his churches stands at the end now
+    pickChurch: (rand) => (churchNow = pickChurch(rand)),
     dispose() {
       disposed = true;
       decor?.dispose(); // DECOR HOOK (part B)

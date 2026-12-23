@@ -61,7 +61,7 @@ function drawTotals() {
   const files = filesFor(rows, [...ticked]);
   const { bytes, unknown } = sizeOf(files, sizes);
   const vids = files.length ? `the videos you ticked (${unknown ? "about " : ""}${fmtBytes(bytes)})` : "no videos (tick some above)";
-  $("#sizes").textContent = `Every app and game (about 32 MB), the recorded voices and ${vids}.`;
+  $("#sizes").textContent = `Every app and game (about 37 MB), the recorded voices and ${vids}.`;
 }
 
 function drawState() {

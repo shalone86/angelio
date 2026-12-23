@@ -107,7 +107,7 @@ test("each helper and each of the nine marchers is the same person every round (
   assert.equal(new Set(CREW.map((c) => key(c.look))).size, CREW.length, "the five helpers look different");
   assert.equal(new Set(MARCHERS.map((m) => key(m.look))).size, 9, "the nine look different");
   const road = read("js/road.js");
-  assert.equal((road.match(/randomLook\(/g) ?? []).length, 1, "only the wanderers on the road are still random");
+  assert.equal((road.match(/randomLook\(/g) ?? []).length, 2, "only the wanderers and the marching band on the road are still random");
   assert.doesNotMatch(road, /baseLook/);
 });
 

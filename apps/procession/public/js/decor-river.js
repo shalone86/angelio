@@ -11,7 +11,7 @@
 // instead (the far bank is FB_Y up, the quay has a kerb), which is what makes it read as lower than the land.
 // The houses are his town houses (town-houses.js, two to a tile on each bank) once they have loaded; until then box houses stand in.
 // The road's rules (decor-props.js) hold: only flat patches on the tarmac and the lamps' strip, nothing past the tile's ends.
-import { VERGE_X, onlooker, bunting, lantern } from "./decor-props.js";
+import { VERGE_X, onlooker, bunting, lantern, streetFree, inStreetZ } from "./decor-props.js";
 import { ROAD_HOUSES, HOUSE_SCALE, housePalette } from "./town-houses.js";
 
 const TL = 48;                 // the tile's length (decor-stages.js TILE_LEN)
@@ -208,12 +208,17 @@ function river(k, z0, z1, { wild = false } = {}) {
 
 /** The town on the right: two rows of houses (the front row facing the road), with trees. `skip`: [z0, z1] spans kept free. */
 function rightTown(k, T, spots, { back = true, his = [[12, 23.5], [36, 23.5]], taken = [] } = {}) {
-  const shops = ["#d9403a", "#2ba6a4", "#e0a52a", "#3d7a4a"];
+  const shops = ["#d9403a", "#2ba6a4", "#e0a52a", "#3d7a4a"], [lo, hi] = streetFree(k, 1);
+  if (lo > 0 || hi < TL) { // a side street at an end of this tile (streets.js): one of his houses between, nothing in the street
+    his = [[(lo + hi) / 2, Math.min(23.5, hi - lo - 1)]];
+    spots = spots.filter(([z, d]) => z - d / 2 >= lo && z + d / 2 <= hi);
+    taken = [...taken, ...(lo > 0 ? [[0, lo]] : []), ...(hi < TL ? [[hi, TL]] : [])];
+  }
   if (hasHis(k)) { // his town houses, two to a tile, a garden between and trees behind
     const used = his.map(([z, room]) => { const L = hisHouse(k, 39, 0, z, room, { lit: T.night }); return [z - L / 2, z + L / 2]; }).filter(([a, b]) => b > a).concat(taken).sort((p, q) => p[0] - q[0]);
     let from = 0.4;
     for (const [a0, a1] of [...used, [TL - 0.4, TL]]) { if (a0 - from > 1.5) gardenGap(k, from, a0); from = Math.max(from, a1); }
-    if (back) for (const z of [8, 24, 40]) leafy(k, k.R(60, 66), 0, z + k.R(-3, 3), k.R(9, 13));
+    if (back) for (const z of [8, 24, 40]) if (!inStreetZ(k, 1, z, 7.5)) leafy(k, k.R(60, 66), 0, z + k.R(-3, 3), k.R(9, 13));
     return;
   }
   spots.forEach(([z, d, kind]) => {
@@ -227,7 +232,8 @@ function rightTown(k, T, spots, { back = true, his = [[12, 23.5], [36, 23.5]], t
   let from = 0.4;
   for (const [a0, a1] of [...used, [TL - 0.4, TL]]) { if (a0 - from > 1.5) gardenGap(k, from, a0); from = Math.max(from, a1); }
   for (let z = 1.2; z < TL - 0.6; z += 2.4) for (let i = 0; i < 2; i++) k.F(2.2, 2.3, 54.2 + i * 2.2, z, k.pick(["#a8a294", "#9c9688", "#b4ae9f"]), 0.03);
-  if (back) [[10, 13], [36, 13]].forEach(([z, d]) => townHouse(k, 66, 0, z, { face: -1, w: 13, d, h: k.pick([13, 16, 18]), lit: T.night, boxes: false }));
+  if (back) [[10, 13], [36, 13]].map(([z, d]) => (inStreetZ(k, 1, z, d / 2) ? [24, d] : [z, d])).filter((p, i, a) => i === a.findIndex((q) => q[0] === p[0]))
+    .forEach(([z, d]) => townHouse(k, 66, 0, z, { face: -1, w: 13, d, h: k.pick([13, 16, 18]), lit: T.night, boxes: false }));
 }
 
 /** The space between two houses on the right (z0..z1): a low stone wall with a gate and a tree behind, or a flowering hedge. */
@@ -333,7 +339,7 @@ k.S(7.4, 0.6, 1.8, -69.2, 8.6, 24, "#7a5030"); for (const s of [-1, 1]) k.S(7.4,
     for (const s of [-1, 1]) k.S(0.3, 3.2, 1.4, cx + 0.45, 25, cz - 11 + s * 1.6, "#3a2a1c"); // the belfry's openings
     for (let i = 0; i < 6; i++) k.S(7.6 - i * 1.3, 1.4, 7.6 - i * 1.3, cx + 4, 31 + i * 1.4, cz - 11, i % 2 ? "#365f7a" : "#3f6f8f");
     k.S(0.4, 3.2, 0.4, cx + 4, 39.4, cz - 11, "#e0b84c"); k.S(0.4, 0.4, 2.0, cx + 4, 41.2, cz - 11, "#e0b84c"); // the cross
-    leafy(k, 43, 0, 6, 10); leafy(k, 43, 0, 42, 11);
+    for (const [z, h] of [[6, 10], [42, 11]]) if (!inStreetZ(k, 1, z, h * 0.35)) leafy(k, 43, 0, z, h);
     }
     glints(k, 5, -FX + 3, -QX - 2, 0, TL);
   } else if (v === 3) { // ── the footbridge on two arches ──

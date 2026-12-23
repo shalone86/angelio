@@ -180,13 +180,13 @@ function viewPlay(stageId) {
       </div>
       <div class="proc-bottom">
         <div class="steer-bar" aria-label="Steer procession lanes">
-          <button type="button" class="steer-btn" id="steer-l" aria-label="Steer procession left">◀</button>
+          <button type="button" class="steer-btn" id="steer-l" aria-label="Steer procession left">◀<i class="gp-steer" aria-hidden="true">LB</i></button>
           <div class="lane-dots">
             <button type="button" class="lane-pill" data-lane="0" aria-pressed="false">Left</button>
             <button type="button" class="lane-pill" data-lane="1" aria-pressed="true">Mid</button>
             <button type="button" class="lane-pill" data-lane="2" aria-pressed="false">Right</button>
           </div>
-          <button type="button" class="steer-btn" id="steer-r" aria-label="Steer procession right">▶</button>
+          <button type="button" class="steer-btn" id="steer-r" aria-label="Steer procession right">▶<i class="gp-steer" aria-hidden="true">RB</i></button>
         </div>
         <div class="bubble proc-bubble" aria-live="polite"><span class="mascot" aria-hidden="true">🚩</span><p class="say"></p></div>
       </div>
@@ -323,8 +323,10 @@ function viewPlay(stageId) {
     const dx = cur.lx || (cur.right ? 1 : cur.left ? -1 : 0);
     const dz = cur.ly || (cur.down ? 1 : cur.up ? -1 : 0);
     setStick(g, dx, dz, runner);
-    if (cur.lb && !prev.lb) doSteer(-1, true);
-    if (cur.rb && !prev.rb) doSteer(1, true);
+    // the bumpers or the triggers steer the procession a lane left or right (his wish, Dec 23); the ◀ ▶ buttons show LB and RB
+    // while a controller is in use
+    if ((cur.lb && !prev.lb) || (cur.lt && !prev.lt)) doSteer(-1, true);
+    if ((cur.rb && !prev.rb) || (cur.rt && !prev.rt)) doSteer(1, true);
     if ((cur.a && !prev.a) || (cur.x && !prev.x)) {
       const ob = g.obs.filter((o) => !o.done && o.z < FRONT_Z && canFix(runner, o))
         .sort((a, b) => Math.hypot(a.x - runner.x, a.z - runner.z) - Math.hypot(b.x - runner.x, b.z - runner.z))[0];

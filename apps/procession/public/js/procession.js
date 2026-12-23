@@ -1,6 +1,7 @@
 // Pure simulation engine for Procession! (3-lane steering + hazard clearing ahead of the parish).
 // Runs identically in Node tests and the 3D browser road without touching DOM or Three.js.
 
+import { streetSides, nearestStreet, STREET_HALF } from "./streets.js";
 import { crewById } from "./crew.js";
 import { stepAgents, turnToward } from "./kit/steer.js"; // the one walking module (kit/steer.js): helpers walk and turn through it
 
@@ -12,7 +13,7 @@ export const FRONT_Z = 34;
 export const CHURCH_STOP_Z = FRONT_Z - 20;
 // The parish church's solid walls (road.js draws it with its doors at the church's z): 19 to each side of the road's
 // middle, from just in front of the doors (pillars) back 26. The runner can't walk into it; the steps in front are fine.
-export const CHURCH = { halfW: 19, front: 0.7, back: 26 };
+export const CHURCH = { halfW: 41, front: 0.7, back: 50 }; // his church, 2.5 times a house (town-houses.js CHURCH_SCALE)
 export const CREW_R = 2.2;
 /** Where a lone helper starts: beside the column's front corner, not in front of its middle where the cross and banners hid it. */
 export const RUNNER_START_X = 14;
@@ -303,6 +304,26 @@ export function setStick(g, dx, dz, runner = g.crew) {
   runner.target = null;
 }
 
+/** Something that got out of the way leaves by the nearest side street (streets.js): along the road to it, then out down it.
+ * Its side is the one it's nearer (River Crossing: the town's side). `o.exit`: { side, out } (out: it has turned into the street). */
+export function leaveByStreet(g, o) {
+  const sides = streetSides(g.stage?.id);
+  const side = sides.length === 1 ? sides[0] : o.x < 0 ? -1 : o.x > 0 ? 1 : (o.dir ?? (o.id % 2 ? 1 : -1)) < 0 ? -1 : 1;
+  o.exit = { side, out: false };
+  o.slow = 1; o.vx = 0; o.vz = 0; o.targetX = null;
+}
+/** One step of leaving (`step` seconds, after the road has carried it along): o.vx, o.vz say which way it goes (road.js turns it). */
+export function stepLeaving(g, o, step) {
+  const sp = o.moveOut || 14, zs = nearestStreet(g.stage?.id, g.dist || 0, o.z);
+  if (!o.exit.out) {
+    const dz = zs - o.z, m = Math.min(Math.abs(dz), sp * step);
+    o.z += Math.sign(dz) * m; o.vx = 0; o.vz = Math.sign(dz) * sp;
+    if (Math.abs(dz) <= m + 1e-6) o.exit.out = true;
+  } else {
+    o.z = zs; o.x += o.exit.side * sp * step; o.vx = o.exit.side * sp; o.vz = 0;
+  }
+}
+
 function awardFix(g, o, events, by) {
   if (o.done) return;
   if (g.players === 2) { by = by ?? tallySide(o); g.by[by] += 1; } else by = undefined;
@@ -317,13 +338,13 @@ function awardFix(g, o, events, by) {
   events.push({ type: "fixed", o, pts: gained, mult, streak: g.streak, by });
 
   if (o.kind === "goose") {
-    o.vx = (o.dir ?? 1) * o.moveOut; // flaps and hurries off the way it was walking
     const mates = g.obs.filter((m) => m.kind === "goose" && m.flock === o.flock);
     if (mates.every((m) => m.done)) {
       g.score += FLOCK_BONUS;
       events.push({ type: "flockClear", flock: o.flock, pts: FLOCK_BONUS, n: mates.length });
     }
-  } else if (o.moveOut) o.vx = o.x < 0 ? -o.moveOut : o.moveOut;
+  }
+  if (o.moveOut) leaveByStreet(g, o);
   if (g.streak === 10 || g.streak === 25 || g.streak === 50) {
     events.push({ type: "milestone", streak: g.streak, mult });
   }
@@ -593,7 +614,8 @@ export function tick(g, dt) {
       }
     }
 
-    if (o.vx !== 0) {
+    if (o.exit) stepLeaving(g, o, step);
+    else if (o.vx !== 0) {
       o.x += o.vx * step;
       if (!o.done && (MOVING_KINDS.has(o.kind) || o.kind === "bossBand")) {
         const bound = ROAD_HALF - o.halfW;
@@ -669,8 +691,8 @@ export function tick(g, dt) {
   g.lampTimer -= step;
   if (g.lampTimer <= 0 && !g.over && canSpawn) {
     g.lampTimer = isNight(g) ? (4.4 + g.rng() * 1.8) : (3.4 + g.rng() * 2.2);
-    const lx = g.rng() < 0.5 ? -SIDEWALK_X : SIDEWALK_X;
-    spawnOb(g, "lamp", lx, SPAWN_Z);
+    const lx = g.rng() < 0.5 ? -SIDEWALK_X : SIDEWALK_X, sz = nearestStreet(g.stage?.id, g.dist || 0, SPAWN_Z);
+    spawnOb(g, "lamp", lx, Math.abs(sz - SPAWN_Z) < STREET_HALF + 2 ? sz + Math.sign(SPAWN_Z - sz || 1) * (STREET_HALF + 2) : SPAWN_Z); // (never in a side street's mouth)
   }
 
   // Broken bridges

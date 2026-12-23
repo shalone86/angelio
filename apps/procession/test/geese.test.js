@@ -80,7 +80,7 @@ test("each goose has its own meter: the runner shoos only the nearest goose in r
   let fixed = null;
   for (let i = 0; i < 20 && !fixed; i++) fixed = tick(g, 0.05).find((e) => e.type === "fixed");
   assert.ok(fixed && fixed.o === a && a.done, "shooed");
-  assert.ok(Math.abs(a.vx) > 20 && Math.sign(a.vx) === a.dir, "and hurries off the way it was walking");
+  assert.ok(a.exit, "and hurries off by a side street (streets.js), not through the houses");
   assert.ok(!b.done && b.pr === 0 && geese(g).filter((o) => !o.done).length === geese(g).length - 1, "the others still have their full meters");
 });
 
