@@ -24,7 +24,8 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
 ## First three: John, Andrew, Thomas (started Dec 22, 2026)
 
 **Status (Dec 23):** voices are in all six. His notes on John (2), Andrew (3) and Thomas (2) are fixed: see `docs/lesson-fixes.md`. Nothing is sent yet. His notes are in each page's `notes`:
-[John](https://claude.ai/artifact/AAhtRpeLiwWJ1HU4Lt7ZQg), [Andrew](https://claude.ai/artifact/7wdrwsSdW88rKiJgjiaMoP), [Thomas](https://claude.ai/artifact/Jg62WMAJgHcXFzShdSP59r).
+[John](https://claude.ai/artifact/AAhtRpeLiwWJ1HU4Lt7ZQg), [Andrew](https://claude.ai/artifact/7wdrwsSdW88rKiJgjiaMoP), [Thomas](https://claude.ai/artifact/Jg62WMAJgHcXFzShdSP59r),
+[James](https://claude.ai/artifact/TanbM2yv1rZgS4WTK5Xizw), [Martha](https://claude.ai/artifact/DBLap1o2pqpGmNBbw1gMwm), [Mary Magdalene](https://claude.ai/artifact/PEpGwnHc6ibMdK78uUHGpm).
 **Next step:** he reviews all three drafts at once; fix his notes; send each one only after he approves it.
 
 **His picks (Dec 22):** an animated life story told by a narrator, in the saint's own world: no teacher, no classroom.
