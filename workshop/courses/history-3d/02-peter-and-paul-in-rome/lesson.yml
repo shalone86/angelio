@@ -308,7 +308,7 @@ sections:
   - id: goodbye
     say: Great remembering! This week, tell one friend about Jesus, like Peter and Paul. See you next time.
     cues:
-      - { at: 0, camera: end, grandpa: stand, kid: stand, s1: stand, s2: hands-back }
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, pose: stand }, s2: { walk: end-b, pose: hands-back } }
       - { at: This week, grandpa: point, kid: hands-back }
       - { at: See you, grandpa: wave, s1: wave, kid: wave }
 
