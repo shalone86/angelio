@@ -332,7 +332,7 @@ sections:
   - id: goodbye
     say: Dear friends, great remembering! Tonight you can pray, come, Holy Spirit! God bless you. See you next time!
     cues:
-      - { at: 0, camera: end, grandpa: stand, kid: stand, s1: stand, s2: hands-back }
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, pose: stand }, s2: { walk: end-b, pose: hands-back } }
       - { at: Tonight, grandpa: pray-standing, kid: pray-standing }
       - { at: See you, grandpa: wave, s1: wave, kid: wave }
 
