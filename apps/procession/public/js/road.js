@@ -10,6 +10,7 @@ import { MARCHERS, CREW } from "./crew.js";
 import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, CHURCH_HALL, ARRIVE_T, arrivalZ, stretchOf, isNight } from "./procession.js";
 import { flairById } from "./flair.js";
 import { crewFit, accessoryBoxes, beltY } from "./crew-fit.js";
+import { buildGrounds } from "./church-grounds.js";
 import { PAINT, CAR_SHAPES, carBoxes, truckBoxes, instrumentBoxes, hatBoxes, listBoxes, BAND_COLORS } from "./road-props.js";
 import { ROAD_HOUSES, CHURCHES, CHURCH_SCALE, HOUSE_SCALE, houseFaces, glassIds, isChurchDoor, churchGlass } from "./town-houses.js";
 import { createDecor } from "./decor.js";
@@ -209,7 +210,13 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   const churchGroup = new THREE.Group();
   churchGroup.visible = false;
   const churchRoofMat = new THREE.MeshLambertMaterial({ color: "#9c4338" });
-  block(120, 0.24, 72, 0, 0.20, -24, mat("#d8cfb9"), churchGroup); // limestone plaza apron (under his big church)
+  if (!Object.keys(houses ?? {}).length) block(120, 0.24, 72, 0, 0.20, -24, mat("#d8cfb9"), churchGroup); // limestone plaza apron (the stand-in church's)
+  // his church's grounds round it: forecourt, parking lots with cars, lawns, trees, lamps and a wall (church-grounds.js)
+  if (Object.keys(houses ?? {}).length) {
+    const gk = makeKit({ THREE, group: churchGroup, id: "church-grounds" });
+    buildGrounds(gk, { night: false });
+    gk.finish();
+  }
   // his churches (town-houses.js CHURCHES), one or the other each time the procession nears the end (his wish, Dec 23), with their
   // gold doors on hinges; else the stand-in of boxes
   let doorPivots = [];

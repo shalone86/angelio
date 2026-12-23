@@ -435,5 +435,5 @@ export const GROW_PROPS = [
   { need: 569, items: ["vox:saint-john-old"] },   // the Saints lessons (Dec 22, 2026)
   { need: 571, items: ["vox:procession-footbridge", "vox:procession-water-mill"] },   // River Crossing (Dec 23, 2026)
   // Procession!'s cars, truck and band things (Dec 23, 2026), baked from the voxels (tools/vox-stickers.mjs)
-  { need: 573, items: ["vox:procession-car", "vox:procession-town-car", "vox:procession-truck", "vox:procession-band-instruments"] },
+  { need: 573, items: ["vox:procession-car", "vox:procession-town-car", "vox:procession-truck", "vox:procession-band-instruments", "vox:procession-church-lot"] },
 ];

@@ -13,7 +13,7 @@
 // falling petals, the people on the verge (they are characters), and the Pentecost flame streamers.
 
 import { rasterize } from "./garden-props.js";
-import { carBoxes, truckBoxes, bandSetBoxes, GLASS } from "./road-props.js"; // the game's own cars, truck and band things (a copy of apps/procession/public/js/road-props.js)
+import { carBoxes, truckBoxes, bandSetBoxes, groundsCornerBoxes, GLASS } from "./road-props.js"; // the game's own cars, truck and band things (a copy of apps/procession/public/js/road-props.js)
 
 /** A recorder with box calls: S (solid) and L (self-lit) both just become a box here. */
 function recorder() {
@@ -229,6 +229,7 @@ const PROPS = {
   "town-car": { build: (k) => carBoxes(k, "town-car"), ppu: 2 },
   truck: { build: truckBoxes, ppu: 2 },
   "band-instruments": { build: bandSetBoxes, ppu: 3 },
+  "church-lot": { build: groundsCornerBoxes, ppu: 2 }, // a corner of his church's grounds (church-grounds.js)
 };
 export const PROCESSION_KINDS = Object.keys(PROPS);
 

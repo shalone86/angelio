@@ -602,6 +602,10 @@ export const PIECES = [
     vox: ["procession-band-instruments"], blurb: "Trumpet, trombone, drums, tuba, cymbals, the drum major's mace and two tall band hats.", sound: "chime",
   },
   {
+    id: "prop-procession-church-lot", name: "Church Parking Lot", category: "props", rarity: "common", procession: "church-lot", fit: [11, 6],
+    vox: ["procession-church-lot"], blurb: "A corner of the church's parking lot: a parked car, a street lamp and a bench on the lawn.", sound: "pop",
+  },
+  {
     id: "prop-procession-tilma", name: "Tilma Standard", category: "props", rarity: "rare", procession: "tilma", fit: [10, 17],
     vox: ["procession-tilma"], blurb: "A picture with a teal cloak on a gold pole, with golden rays all around.", sound: "chime",
   },

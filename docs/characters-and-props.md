@@ -834,7 +834,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (694)
+## Props (695)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -1418,6 +1418,7 @@ lesson wants it and uses a stand-in until it's made.
 - `procession-bridge`: Bridge plank (not made yet; Procession!)
 - `procession-canopy`: Procession Canopy (built in code; Procession!, Sticker World, Voxel Diorama)
 - `procession-car`: Parked car (built in code; Procession!, Sticker World, Voxel Diorama)
+- `procession-church-lot`: Church grounds: parking lot corner (built in code; Procession!, Sticker World, Voxel Diorama)
 - `procession-feast-flag`: Feast Flag (built in code; Procession!, Sticker World, Voxel Diorama)
 - `procession-flower-carpet`: Flower Carpet (built in code; Procession!, Sticker World, Voxel Diorama)
 - `procession-footbridge`: Stone Footbridge (built in code; Procession!, Sticker World, Voxel Diorama)

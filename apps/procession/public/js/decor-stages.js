@@ -150,11 +150,11 @@ const BUILDERS = {
 };
 
 /** Build one tile of a stage's road into the kit. */
-export function buildStageTile(k, stageId, T, edge = k) {
+export function buildStageTile(k, stageId, T, edge = k, outer = edge) {
   const f = BUILDERS[stageId] ?? BUILDERS.town;
   f(k, T);
   sideStreets(edge, T);
-  townEdge(edge, stageId, T);
+  townEdge(edge, stageId, T, outer);
 }
 
 /** What lies past the road's houses (his notes, Dec 23: "The outer edges of the town just turn into nothing", then "The second
@@ -172,30 +172,30 @@ const EDGE_LOOK = {
   night: { walls: ["#2e3752", "#2a3249", "#333c58"], roofs: ["#1b2240", "#20284a"], field: ["#2d4a3a", "#30503e"], hill: ["#22382c", "#263f31"] },
   endless: { walls: ["#f0e6d2", "#f2d9c0", "#f0e0e6"], roofs: ["#b5433b", "#a0522d", "#6b4a8a"], field: ["#7fb85a", "#8cc265"], hill: ["#5c9c47", "#4f8f3e"] },
 };
-function townEdge(k, stageId, T) {
+function townEdge(k, stageId, T, ko = k) {
   for (const s of streetSides(stageId)) {
     const st = (k.streets ?? []).filter((t) => t.side === s);
     const lo = st.some((t) => t.z0 < 1) ? STREET_HALF + 0.6 : 0.6, hi = st.some((t) => t.z1 > TILE_LEN - 1) ? TILE_LEN - STREET_HALF - 0.6 : TILE_LEN - 0.6;
     const taken = stageId === "river" && T.idx % 5 === 0 ? [[19.4, 30.6]] : []; // (River Crossing's canal runs out under the town there)
-    edgeStrip(k, stageId, s, 0, TILE_LEN, { lo, hi, taken, lit: !!T.night });
+    edgeStrip(k, stageId, s, 0, TILE_LEN, { lo, hi, taken, lit: !!T.night, outer: ko });
     if (taken.length) { // the next street goes over River Crossing's canal on a little stone bridge
       const [l0, l1] = EDGE.lane, [a, b] = taken[0], w = l1 - l0 + 2 * EDGE.walk, xc = s * (l0 + l1) / 2;
-      k.S(w, 0.5, b - a + 1.6, xc, 1.6, (a + b) / 2, "#c9c1ae"); k.F(w - 0.4, b - a + 1.2, xc, (a + b) / 2, "#4e5766", 2.11);
-      for (const e of [-1, 1]) k.S(0.8, 1.2, b - a + 1.6, xc + e * (w / 2 - 0.4), 2.1, (a + b) / 2, "#d4ccb9");
+      ko.S(w, 0.5, b - a + 1.6, xc, 1.6, (a + b) / 2, "#c9c1ae"); ko.F(w - 0.4, b - a + 1.2, xc, (a + b) / 2, "#4e5766", 2.11);
+      for (const e of [-1, 1]) ko.S(0.8, 1.2, b - a + 1.6, xc + e * (w / 2 - 0.4), 2.1, (a + b) / 2, "#d4ccb9");
     }
   }
 }
 /** One side's edge of town (townEdge), along z from z0 to z1: the houses between lo and hi (and out of `taken`), the next street
  * and everything else along all of it. Also used round his church at the end (road.js). */
-export function edgeStrip(k, stageId, s, z0, z1, { lo = z0 + 0.6, hi = z1 - 0.6, taken = [], lit = false } = {}) {
+export function edgeStrip(k, stageId, s, z0, z1, { lo = z0 + 0.6, hi = z1 - 0.6, taken = [], lit = false, outer: ko = k } = {}) {
   const L = EDGE_LOOK[stageId] ?? EDGE_LOOK.town; lit = lit || stageId === "night";
   const tar = lit ? "#3b4559" : "#4e5766", walk = lit ? "#5a6378" : "#cfc6b4", line = lit ? "#9aa6c8" : "#f4efe2", len = z1 - z0, mid = (z0 + z1) / 2;
   const free = (a, b) => a >= lo && b <= hi && !taken.some(([p, q]) => b > p && a < q);
   const segs = (fn) => { let from = z0; for (const [a, b] of [...taken, [z1, z1]]) { if (a - from > 0.2) fn(from, a); from = b; } }; // (the stretches clear of `taken`)
   const his = k.houses ? ROAD_HOUSES.map((n) => k.houses[n]).filter((m) => m && m.w * HOUSE_SCALE <= HOUSE_ROOM) : [];
-  const fence = lit ? "#4a3a2c" : "#a8805a";
+  const fence = lit ? "#4a3a2c" : "#a8805a", kHouses = k;
   // a row of houses along one street: `frontX` the line of their fronts, `away` whether the fronts face away from the road
-  const row = (frontX, away) => {
+  const row = (frontX, away, k = kHouses) => {
     const spots = [], room = hi - lo;
     const n = room > 2 * HOUSE_ROOM - 2 ? 2 : 1;
     for (let i = 0; i < n; i++) spots.push([lo + room * (i + 0.5) / n, Math.min(HOUSE_ROOM, room / n - 1.5)]);
@@ -224,21 +224,21 @@ export function edgeStrip(k, stageId, s, z0, z1, { lo = z0 + 0.6, hi = z1 - 0.6,
   // the next street, a sidewalk on each side and a dashed line down the middle
   const [l0, l1] = EDGE.lane;
   segs((a, b) => {
-    k.street(l1 - l0, b - a, s * (l0 + l1) / 2, (a + b) / 2, tar);
-    for (const [w0, w1] of [[l0 - EDGE.walk, l0], [l1, l1 + EDGE.walk]]) k.street(w1 - w0, b - a, s * (w0 + w1) / 2, (a + b) / 2, walk, 0.22);
-    for (let z = a + 2; z < b - 2; z += 6) k.street(0.35, 2.6, s * (l0 + l1) / 2, z + 1.3, line, 0.2);
+    ko.street(l1 - l0, b - a, s * (l0 + l1) / 2, (a + b) / 2, tar);
+    for (const [w0, w1] of [[l0 - EDGE.walk, l0], [l1, l1 + EDGE.walk]]) ko.street(w1 - w0, b - a, s * (w0 + w1) / 2, (a + b) / 2, walk, 0.22);
+    for (let z = a + 2; z < b - 2; z += 6) ko.street(0.35, 2.6, s * (l0 + l1) / 2, z + 1.3, line, 0.2);
   });
-  row(EDGE.row3, false); // and the houses across it, facing back toward the road
-  segs((a, b) => k.S(0.3, 1.1, b - a, s * EDGE.fence3, 0, (a + b) / 2, fence)); // the end of their yards
+  row(EDGE.row3, false, ko); // and the houses across it, facing back toward the road
+  segs((a, b) => ko.S(0.3, 1.1, b - a, s * EDGE.fence3, 0, (a + b) / 2, fence)); // the end of their yards
   // fields with a hedge between, then hills
   const [f0, f1] = EDGE.fields;
-  k.S(f1 - f0, 0.05, len, s * (f0 + f1) / 2, 0.02, mid, k.pick(L.field));
-  for (let z = z0 + 4; z < z1; z += 8) k.S(f1 - f0 - 2, 0.06, 3.6, s * (f0 + f1) / 2, 0.06, z, k.pick(L.field)); // furrows
-  k.S(1.4, 1.6, len, s * ((f0 + f1) / 2), 0, mid, lit ? "#1f3a2a" : "#4c8a44"); // a hedge between two fields
+  ko.S(f1 - f0, 0.05, len, s * (f0 + f1) / 2, 0.02, mid, ko.pick(L.field));
+  for (let z = z0 + 4; z < z1; z += 8) ko.S(f1 - f0 - 2, 0.06, 3.6, s * (f0 + f1) / 2, 0.06, z, ko.pick(L.field)); // furrows
+  ko.S(1.4, 1.6, len, s * ((f0 + f1) / 2), 0, mid, lit ? "#1f3a2a" : "#4c8a44"); // a hedge between two fields
   for (let z = z0; z < z1 - 1; z += 48) {
-    const n = Math.min(48, z1 - z), hh = k.R(10, 18);
-    k.S(60, hh, n, s * (EDGE.hills + 30), 0, z + n / 2, k.pick(L.hill));
-    k.S(40, hh * 0.6, n * 0.8, s * (EDGE.hills + 30 + k.R(-6, 6)), hh, z + n / 2 + k.R(-n * 0.08, n * 0.08), k.pick(L.hill));
+    const n = Math.min(48, z1 - z), hh = ko.R(10, 18);
+    ko.S(60, hh, n, s * (EDGE.hills + 30), 0, z + n / 2, ko.pick(L.hill));
+    ko.S(40, hh * 0.6, n * 0.8, s * (EDGE.hills + 30 + ko.R(-6, 6)), hh, z + n / 2 + ko.R(-n * 0.08, n * 0.08), ko.pick(L.hill));
   }
 }
 

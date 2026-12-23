@@ -60,6 +60,7 @@ else if (CAM === "row2") { const { nearestStreet } = await import(new URL("js/st
 else if (CAM === "row1") { const { nearestStreet } = await import(new URL("js/streets.js", here)); const zs = nearestStreet(stage, g.dist || 0, -40); cam.position.set(8, 30, zs + 30); cam.lookAt(48, 6, zs - 20); }
 else if (CAM === "church") { cam.position.set(30, 22, (g.churchZ ?? 0) + 46); cam.lookAt(0, 8, g.churchZ ?? 0); }
 cam.aspect = W / H; cam.updateProjectionMatrix(); scene.updateMatrixWorld(true); cam.updateMatrixWorld(true);
+{ let calls = 0, tris = 0; scene.traverse((o) => { if (!o.isMesh) return; for (let q = o; q; q = q.parent) if (!q.visible) return; calls++; const gg = o.geometry; tris += ((gg.index ? gg.index.count : gg.attributes.position.count) / 3) * (o.isInstancedMesh ? o.count : 1); }); console.log("whole scene in view: draw calls", calls, "triangles", tris); }
 console.log("church:", road.church(), "at z", g.churchZ?.toFixed(1), "crew", (g.runners ?? [g.crew]).map((c) => `${c.x.toFixed(1)},${c.z.toFixed(1)}`).join(" "), "over", g.over);
 
 // ── the software renderer ──

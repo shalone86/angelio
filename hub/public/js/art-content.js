@@ -719,6 +719,7 @@ export const CHECKLISTS = [
       { slug: "procession-town-car", label: "Town car", size: [31, 17], download: "procprop:town-car", note: "Shaped after your town-car drawing: a short nose, a tall cabin and a roof rack. Your upload is the second kind of car." },
       { slug: "procession-truck", label: "Bakery delivery truck", size: [32, 17], download: "procprop:truck", note: "A white box with a blue band and a loaf of bread painted on it, a red cab, three axles. Drawn facing right." },
       { slug: "procession-band-instruments", label: "Marching band instruments and hats", size: [53, 34], download: "procprop:band-instruments", note: "Trumpet, trombone, snare drum, bass drum with a gold cross, tuba, cymbals, the drum major's mace, a band hat and the drum major's taller hat. The game fits them to each of your people." },
+      { slug: "procession-church-lot", label: "Church grounds: parking lot corner", size: [44, 22], download: "procprop:church-lot", note: "Procession!'s end: the church's grounds have a paved forecourt, two parking lots with your cars in marked spaces, lawns, trees, flower beds, these lamps and benches, and a low stone wall all round. This is one corner of a lot." },
     ],
   },
   {
