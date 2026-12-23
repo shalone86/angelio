@@ -9,6 +9,7 @@ import { MARCH, frameAt, drawnCycles, idleFps, leanFor } from "./gait.js";
 import { MARCHERS, CREW } from "./crew.js";
 import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, stretchOf, isNight } from "./procession.js";
 import { flairById } from "./flair.js";
+import { crewFit, accessoryBoxes } from "./crew-fit.js";
 import { createDecor } from "./decor.js"; // DECOR HOOK (part B): what each stage and banner brings to the road (decor.js)
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
@@ -229,6 +230,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     const plain = base ? new Set(base.vox.frames.flatMap((_, f) => toScene(base.vox, f).map((c) => c[3]))) : null;
     g.userData.frames = m.vox.frames.map((_, f) => {
       const cells = toScene(m.vox, f).map(([x, y, z, c]) => [x - cx, y, z - cz, c]);
+      (g.userData.cells ??= []).push(cells); // (where his body is on each frame: crew-fit.js fits the flair accessories to it)
       const held = plain ? cells.filter((c) => !plain.has(c[3])) : [];
       const top = held.length ? Math.max(...held.map((c) => c[1])) : -Infinity;
       let tips = held.filter((c) => c[1] === top);
@@ -534,42 +536,29 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   // Blue (a blue shirt and a blue ring on the ground) and one in Red.
   const crewActors = [];
   const crewFlaps = [];
-  const attachCrewAccessory = (targetGroup, cfg) => {
+  // the cape, sash, pennant or lantern, fitted to his model on every frame (crew-fit.js: they used to sit inside the body on
+  // some models and flicker as he walked)
+  const attachCrewAccessory = (targetGroup, cfg, frames = []) => {
     if (!cfg?.accessory) return;
-    if (cfg.accessory === "cape") {
-      block(3.4, 0.52, 0.9, 0, 3.85, -1.55, mat(cfg.accTrim), targetGroup);
+    const fit = crewFit(frames), parts = accessoryBoxes(cfg.accessory, fit);
+    if (!parts) return;
+    const matOf = (k) => (k === "color" ? mat(cfg.accColor) : k === "trim" ? mat(cfg.accTrim) : k === "pole" ? mat("#5c3d22") : k === "frame" ? mat("#3a3e4d")
+      : k === "lamp" ? new THREE.MeshBasicMaterial({ color: cfg.accColor }) : mat(cfg.accTrim));
+    const put = ([w, h, d, x, y, z, k, rz], parent) => { const o = block(w, h, d, x, y, z, matOf(k), parent); if (rz) o.rotation.z = rz; return o; };
+    for (const b of parts.fixed) put(b, targetGroup);
+    if (parts.flap) {
       const pv = new THREE.Group();
-      pv.position.set(0, 4.05, -1.75);
-      block(3.15, 3.1, 0.34, 0, -3.1, 0, mat(cfg.accColor), pv);
-      block(3.2, 0.45, 0.38, 0, -3.18, 0, mat(cfg.accTrim), pv);
+      pv.position.set(...parts.flap.at);
+      for (const b of parts.flap.boxes) put(b, pv);
       targetGroup.add(pv);
-      crewFlaps.push({ mesh: pv, base: 0.16, amp: 0.18, phase: crewActors.length * 1.3 });
-    } else if (cfg.accessory === "sash") {
-      block(4.0, 0.55, 3.3, 0, 2.35, -0.05, mat(cfg.accColor), targetGroup);
-      const diag = block(0.75, 2.8, 3.35, 0, 2.55, -0.08, mat(cfg.accTrim), targetGroup);
-      diag.rotation.z = 0.55;
-      const pv = new THREE.Group();
-      pv.position.set(-1.75, 2.6, -1.75);
-      block(0.55, 2.0, 0.28, 0, -2.0, 0, mat(cfg.accColor), pv);
-      targetGroup.add(pv);
-      crewFlaps.push({ mesh: pv, base: 0.18, amp: 0.2, phase: crewActors.length * 1.1 });
-    } else if (cfg.accessory === "pennant") {
-      block(0.28, 6.2, 0.28, -2.15, 2.5, -1.35, mat("#5c3d22"), targetGroup);
-      const pv = new THREE.Group();
-      pv.position.set(-2.15, 7.6, -1.4);
-      block(2.1, 1.0, 0.22, -1.05, 0, 0, mat(cfg.accColor), pv);
-      block(1.2, 0.42, 0.24, -1.5, -0.1, 0, mat(cfg.accTrim), pv);
-      targetGroup.add(pv);
-      crewFlaps.push({ mesh: pv, axis: "y", base: 0.25, amp: 0.22, phase: crewActors.length * 1.2 });
-    } else if (cfg.accessory === "lantern") {
-      block(3.9, 0.42, 3.25, 0, 2.35, -0.05, mat(cfg.accTrim), targetGroup);
-      block(0.75, 0.95, 0.75, 2.25, 2.05, -0.5, new THREE.MeshBasicMaterial({ color: cfg.accColor }), targetGroup);
-      block(0.85, 0.22, 0.85, 2.25, 1.9, -0.5, mat("#3a3e4d"), targetGroup);
-      block(0.85, 0.22, 0.85, 2.25, 2.95, -0.5, mat("#3a3e4d"), targetGroup);
+      const flap = { cape: { base: 0.16, amp: 0.18, k: 1.3 }, sash: { base: 0.18, amp: 0.2, k: 1.1 }, pennant: { base: 0.25, amp: 0.22, k: 1.2 } }[cfg.accessory];
+      crewFlaps.push({ mesh: pv, ...(parts.flap.axis ? { axis: parts.flap.axis } : {}), base: flap.base, amp: flap.amp, phase: crewActors.length * flap.k });
+    }
+    if (parts.halo) {
       const halo = new THREE.Sprite(new THREE.SpriteMaterial({
         map: getHaloTex(), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.85,
       }));
-      halo.position.set(2.25, 2.5, -0.5);
+      halo.position.set(...parts.halo);
       halo.scale.set(4.5, 4.5, 1);
       targetGroup.add(halo);
     }
@@ -578,7 +567,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     const slugs = info?.id ? [`crew-${info.id}-walk`, info.voxWalk, info.voxIdle, `crew-${info.id}-idle`] : [info.voxWalk, info.voxIdle];
     const actor = makePerson(slugs, look, HELPER_SCALE, vestment);
     actor.g.rotation.y = Math.PI;
-    attachCrewAccessory(actor.g, accCfg);
+    attachCrewAccessory(actor.g, accCfg, [...(actor.walkMesh.userData.cells ?? []), ...(actor.idleMesh.userData.cells ?? [])]);
     scene.add(actor.g);
     // Subtle reach ring around advance crew
     const ring = new THREE.Mesh(
