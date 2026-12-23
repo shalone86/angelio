@@ -515,6 +515,45 @@
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
     }
 
+    // Every candle gives light (his note, Dec 23: "the candles should always glow"): a soft warm glow on each small flame,
+    // whoever made it: a set's flame box, a candle built of voxels, or the candle in a server's hand (`flames`, voxFigure).
+    const wicks = [0, 1, 2].map(() => ({ mats: {} }));
+    const lightCandles = (sc) => {
+      sc.updateMatrixWorld(true);
+      const lit = [], found = [], at = new THREE.Vector3(), M = new THREE.Matrix4(), col = new THREE.Color(), sz = new THREE.Vector3();
+      const warm = (c) => c.r > 0.95 && c.g > 0.52 && c.g < 0.9 && c.b < 0.56;
+      sc.traverse((o) => { if (o.userData.billboard) lit.push(o.getWorldPosition(new THREE.Vector3())); });
+      sc.traverse((o) => {
+        if (o.userData.flames) { for (const f of o.userData.flames) { const s = o.geometry.parameters.width * 1.06, b = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), new THREE.MeshBasicMaterial({ color: "#ff9d3c" })); b.position.set(...f); b.userData.ignoreBounds = true; o.add(b); found.push([o, f, 0.8]); } return; }   // his drawn flame, burning
+        if (!o.isMesh || !o.material?.color) return;
+        if (o.isInstancedMesh) {                                          // a candle in one piece of voxels: its flame voxels, by their color
+          if (!o.instanceColor || o.count > 9000 || o.userData.headPivot) return;
+          const V = o.geometry.parameters?.width ?? 1; if (V > 0.05) return;
+          const spots = [], key = (x, y, z) => [x, y, z].map((q) => Math.round(q / V * 2)).join(), other = new Set(), mine = [];
+          for (let i = 0; i < o.count; i++) { col.fromArray(o.instanceColor.array, i * 3); if (FLAMES.has(col.getHexString())) mine.push(i); }
+          if (!mine.length) return;
+          for (let i = 0; i < o.count; i++) { col.fromArray(o.instanceColor.array, i * 3); if (FLAMES.has(col.getHexString())) continue; o.getMatrixAt(i, M); at.setFromMatrixPosition(M); other.add(key(at.x, at.y, at.z)); }
+          for (const i of mine) { col.fromArray(o.instanceColor.array, i * 3);  o.getMatrixAt(i, M); at.setFromMatrixPosition(M); if ([[V, 0], [-V, 0], [0, V], [0, -V]].some(([a, b]) => other.has(key(at.x + a, at.y, at.z + b)))) continue;   // the middle of a flower
+            const s = spots.find((q) => Math.hypot(q.x - at.x, q.z - at.z) < V * 3.1 && Math.abs(q.y - at.y) < V * 5); if (!s) spots.push(at.clone()); }
+          if (spots.length <= 24) for (const p of spots) found.push([o, p.toArray(), 0.4]);
+          return;
+        }
+        const g = o.geometry.parameters; if (o.geometry.type !== "BoxGeometry" || !g || !warm(o.material.color)) return;
+        const e = o.material.emissive; if (!o.material.isMeshBasicMaterial && !(e && e.r > 0.5)) return;
+        o.getWorldScale(sz); const w = g.width * sz.x, h = g.height * sz.y;
+        if (w <= 0.09 && h <= 0.13 && h > w) found.push([o, [0, 0, 0], clamp(h * 7.5, 0.24, 0.6)]);
+      });
+      found.forEach(([o, p, size], i) => {
+        at.set(...p).applyMatrix4(o.matrixWorld); if (lit.some((q) => q.distanceTo(at) < 0.16)) return;   // this one glows already
+        const W = wicks[i % 3], k = size.toFixed(2), first = !W.mats[k], g = first ? glow("#ffb347", size) : new THREE.Mesh(new THREE.PlaneGeometry(size, size), W.mats[k]);
+        if (first) W.mats[k] = g.material;
+        g.userData.billboard = true; g.userData.ignoreBounds = true; g.userData.candle = true; g.castShadow = false;
+        o.getWorldScale(sz); g.position.set(...p); g.scale.set(1 / sz.x, 1 / sz.y, 1 / sz.z); o.add(g);
+      });
+    };
+    for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) lightCandles(sc);
+    const flicker = (idle) => wicks.forEach((w, i) => { for (const m of Object.values(w.mats)) m.uniforms.amt.value = 0.85 + Math.sin(idle * (7 + i * 1.3) + i * 2.1) * 0.06 + Math.sin(idle * 2.3 + i) * 0.04; });
+
     // the parts a cue can turn on: "wreath.candle1", "window.dawn"
     const parts = {};
     for (const [name, p] of Object.entries(props)) for (const [k, v] of Object.entries(p.parts || {})) parts[`${name}.${k}`] = v;
@@ -617,7 +656,7 @@
     };
     let still = false;
     function update(t, idle = t) {
-      const st = state(t);
+      const st = state(t); flicker(idle);
       // camera: ease from the last shot to this one
       const here = st.place ? away[st.place] : null;
       active = here ? here.scene : scene;
@@ -691,6 +730,10 @@
       }
       for (const [thing, h] of Object.entries(st.holds)) {
         const obj = props[thing]?.group ?? (here ? here.set.held?.[thing] : null) ?? set.held?.[thing];
+        // put down again (`userData.back`): from the hands back to where it lies, the way it came
+        if (obj?.parent && !h.who && obj.userData.back && obj.userData.rest && h.from && cast[h.from]?.hand && (cast[h.from].place ?? null) === (st.place ?? null) && t - h.at < 0.8) {
+          const k = smooth((t - h.at) / 0.8), lay = obj.quaternion.clone(), on = onHand(obj, cast[h.from], tmpA); on.lerp(tmpB.set(...obj.userData.rest), k); obj.quaternion.slerp(lay, k); obj.position.copy(obj.parent.worldToLocal(on)); continue;
+        }
         if (!obj?.parent || !h.who || !cast[h.who]?.hand) continue;
         const lay = obj.quaternion.clone(), on = onHand(obj, cast[h.who], tmpA), k = smooth((t - h.at) / 0.8), way = obj.quaternion.clone();
         if (h.from && cast[h.from]?.hand && k < 1 && cast[h.from].place === cast[h.who].place) { const [up, fwd] = obj.userData.arc || [0.12, 0], s = Math.sin(k * Math.PI); on.lerp(onHand(obj, cast[h.from], tmpB), 1 - k); on.y += s * up; on.z += s * fwd; obj.quaternion.slerp(way, k); }   // `arc`: how it swings from hand to hand, up and toward us. Only between people in the same place: it never flies in from another scene
@@ -945,6 +988,7 @@
   // is his right arm, mirrored for the left. Plane 0 is the body's, 1 the face's (just in front of the chest), -1 behind
   // the back. Kind: s sleeve, h hand. `3`: grown-ups (sleeve, sleeve, hand); `2`: children (sleeve, hand).
   // No hand on hip (he said no), and never a hand on the face: skin on skin disappears, so the thinking hand sits under the chin.
+  const FLAMES = new Set(["ffb347", "ff9a2a", "ffb03a", "ffcf6a"]);        // the flame colors of candles made of voxels (lightCandles)
   const MADE = {
     pockets: { trousers: true, 3: { both: [[-2, 0, 0, "s"], [-2, -1, 0, "s"]] }, 2: { both: [[-2, 0, 0, "s"]] } },   // the hands are in the trousers: not in a dress
     "hands-back": { 3: { both: [[-2, 0, 0, "s"], [-2, -1, -1, "s"], [-1, -2, -1, "h"]] }, 2: { both: [[-2, 0, 0, "s"], [-1, -1, -1, "h"]] } },
@@ -957,7 +1001,11 @@
     "hold-out": { 3: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 0, 2, "h"]] }, 2: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 0, 2, "h"]] } },
     // the same one row lower, for a woman whose hair or veil hangs in front of her shoulders (`hold-out` is refused there)
     "hold-low": { 3: { both: [[-2, 0, 0, "s"], [-2, -1, 0, "s"], [-2, -1, 1, "s"], [-2, -1, 2, "h"]] } },
+    // the same, lifted high for everyone to see (the priest with the Host, then the chalice). From `hold-out` to `hold-high` and back the hands go up and down smoothly
+    "hold-high": { 3: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 1, 2, "s"], [-2, 2, 2, "h"]] } },
   };
+  const HANDS_AT = { "hold-out": 3, "hold-low": 4, "hold-high": 0 };      // rows under his eyes: where the held thing's hands are
+
   // A beard covers the place under the chin (the pose was refused, so a bearded man just stood): his hand is on the beard.
   const BEARD_THINK = { R: [[-2, 0, 0, "s"], [-1, -1, 1, "s"], [-1, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "h"]] };
   // The same for hands joined in prayer: a bearded man's sleeves come in under his beard, his hands just in front (his note, Dec 21).
@@ -1237,6 +1285,8 @@
         mesh.userData.chest = torso.map((c, j) => [j, c]).filter(([j, c]) => c[1] > split.neck - 2 * big && !mine.has(j));
       }
       if (!lie) eyeParts(drawCells, split, mesh);
+      const on = new Map(drawCells.map((c) => [`${c[0]},${c[1]},${c[2]}`, String(c[3]).toLowerCase()])), wick = drawCells.filter((c) => /^#ff(6666|8c00)$/i.test(c[3]) && on.get(`${c[0]},${c[1] - 1},${c[2]}`) === "#ffff33" && !on.has(`${c[0]},${c[1] + 1},${c[2]}`));
+      if (wick.length) mesh.userData.flames = wick.map((c) => [c[0] * V, c[1] * V, c[2] * V]);   // the candle in his hand (server-candle): it glows
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
       if (cen) mesh.userData.censer = [cen[0] * V, (cen[1] + 0.6) * V, cen[2] * V];
@@ -1277,7 +1327,7 @@
     }
     // his made standing poses (MADE), from his stand frame, and from his idle frame too where its arms allow, so a
     // posed person still bobs (he kept his bob, Dec 21), a child too
-    const made = {}, bySheet = poses?.sheet?.[0]?.length, standCells = bySheet ? poses.sheet[0] : frames[0], idleCells = bySheet ? poses.sheet[1] : frames[1];
+    const made = {}, carry = {}, bySheet = poses?.sheet?.[0]?.length, standCells = bySheet ? poses.sheet[0] : frames[0], idleCells = bySheet ? poses.sheet[1] : frames[1];
     if (!lie) for (const id of Object.keys(MADE)) {
       let f = madeFrame(standCells, id, opts.eyes); const beard = (!f && BEARDED[id]) || null;
       if (beard) f = madeFrame(standCells, id, opts.eyes, null, beard);
@@ -1287,12 +1337,12 @@
       if (f && !f1) f1 = bobOf(f, opts.eyes, grownUp(standCells, opts.eyes));   // still nothing: made from the pose itself
       if (f) {
         const m = build(f, 1); made[id] = [m, f1 ? build(f1, 1) : m];
-        if (id === "hold-out" && opts.walks && !opts.angel) { const a = strideOf(f, opts.eyes, -1), b = strideOf(f1 || f, opts.eyes, 1); if (a && b) made["carry"] = [build(a, 1), build(b, 1)]; }   // walking with something in his hands
+        if ((id === "hold-out" || id === "hold-low") && opts.walks && !opts.angel) { const a = strideOf(f, opts.eyes, -1), b = strideOf(f1 || f, opts.eyes, 1); if (a && b) carry[id] = [build(a, 1), build(b, 1)]; }   // walking with something in his hands
         // the thing he holds is between his two hands, and dips with them
-        if (id === "hold-out" || id === "hold-low") [f, f1].forEach((g, i) => { const E = (g || []).filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()); if (E.length) made[id][i].userData.hand = [E.reduce((a, c) => a + c[0], 0) / E.length * V, (Math.max(...E.map((c) => c[1])) - (id === "hold-low" ? 4 : 3)) * V, (Math.max(...E.map((c) => c[2])) + 0.5) * V]; });
+        if (id in HANDS_AT) [f, f1].forEach((g, i) => { const E = (g || []).filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()); if (E.length) made[id][i].userData.hand = [E.reduce((a, c) => a + c[0], 0) / E.length * V, (Math.max(...E.map((c) => c[1])) - HANDS_AT[id]) * V, (Math.max(...E.map((c) => c[2])) + 0.5) * V]; });
       }
     }
-    const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat()])];
+    const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat(), ...Object.values(carry).flat()])];
     let cur = meshes[0], rise = 0, headLean = 0;
     const show = (m) => { all.forEach((x) => { x.visible = false; }); m.visible = true; cur = m; };
     if (lie) {                                                          // lying on his back, head toward -z (back hair squished flush with torso)
@@ -1305,7 +1355,10 @@
     function pose(poseName, k, walk, idle, prev, since = 0, carrying = false) {
       // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
       // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
-      if (walk && carrying && poseName === "hold-out" && made.carry) { const m = Math.floor(walk.phase / Math.PI) % 2; show(made.carry[m]); if (made["hold-out"][m].userData.hand) handSpot.position.set(...made["hold-out"][m].userData.hand); body.position.y = 0; return; }
+      if (walk && carrying && carry[poseName]) { const m = Math.floor(walk.phase / Math.PI) % 2; show(carry[poseName][m]); if (made[poseName][m].userData.hand) handSpot.position.set(...made[poseName][m].userData.hand); body.position.y = 0; return; }
+      if (!walk && (poseName === "hold-high" || prev === "hold-high") && prev !== poseName && since < 1 && made[poseName]?.[0].userData.hand && made[prev]?.[0].userData.hand) {   // lifting it up, or bringing it down
+        const n = Math.floor(idle / 0.6) % 2, u = smooth(since), a = made[prev][n], b = made[poseName][n]; show(u < 0.5 ? a : b); handSpot.position.set(...a.userData.hand).lerp(new THREE.Vector3(...b.userData.hand), u); body.position.y = 0; return;
+      }
       if (!walk && made[poseName]) { show(made[poseName][Math.floor(idle / 0.6) % 2]); if (cur.userData.hand) handSpot.position.set(...cur.userData.hand); body.position.y = 0; return; }
       if (extra.sheet) {
         // the sign of the cross plays once (0.7 s a touch) from its cue, then he stands

@@ -29,7 +29,7 @@ images:
 
 stage:
   set: prayer-corner-day
-  touch: [[i-mom, "a pew"], [i-girl, "a pew"], [i-a, "a pew"], [i-b, "a pew"], [i-c, "a pew"], [i-d, "a pew"], [i-e, "a pew"], [i-f, "a pew"], [i-g, "a pew"], [i-h, "a pew"], [i-i, "a pew"], [i-j, "a pew"], [i-mom, i-girl], [i-a, i-b], [i-c, i-d], [i-e, i-f], [i-i, i-g], [i-h, i-j], [g-mom, "a pew"], [g-girl, "a pew"], [g-a, "a pew"], [g-b, "a pew"], [g-c, "a pew"], [g-d, "a pew"], [g-e, "a pew"], [g-f, "a pew"], [g-g, "a pew"], [g-h, "a pew"], [g-i, "a pew"], [g-j, "a pew"], [g-mom, g-girl], [g-a, g-b], [g-c, g-d], [g-e, g-f], [g-i, g-g], [g-h, g-j], [w-mom, "a pew"], [w-girl, "a pew"], [w-a, "a pew"], [w-b, "a pew"], [w-c, "a pew"], [w-d, "a pew"], [w-e, "a pew"], [w-f, "a pew"], [w-g, "a pew"], [w-h, "a pew"], [w-i, "a pew"], [w-j, "a pew"], [w-mom, w-girl], [w-a, w-b], [w-c, w-d], [w-e, w-f], [w-i, w-g], [w-h, w-j], [b-mom, "a pew"], [b-girl, "a pew"], [b-a, "a pew"], [b-b, "a pew"], [b-c, "a pew"], [b-d, "a pew"], [b-e, "a pew"], [b-f, "a pew"], [b-g, "a pew"], [b-i, "a pew"], [b-mom, b-girl], [b-a, b-b], [b-c, b-d], [b-e, b-f], [b-i, b-g], [a-mom, "a pew"], [a-girl, "a pew"], [a-a, "a pew"], [a-b, "a pew"], [a-c, "a pew"], [a-d, "a pew"], [a-e, "a pew"], [a-f, "a pew"], [a-g, "a pew"], [a-h, "a pew"], [a-i, "a pew"], [a-j, "a pew"], [a-mom, a-girl], [a-a, a-b], [a-c, a-d], [a-e, a-f], [a-i, a-g], [a-h, a-j], [p-mom, "a pew"], [p-girl, "a pew"], [p-a, "a pew"], [p-b, "a pew"], [p-c, "a pew"], [p-d, "a pew"], [p-e, "a pew"], [p-f, "a pew"], [p-g, "a pew"], [p-h, "a pew"], [p-i, "a pew"], [p-j, "a pew"], [p-mom, p-girl], [p-a, p-b], [p-c, p-d], [p-e, p-f], [p-i, p-g], [p-h, p-j], [b-h, "a pew"], [b-j, "a pew"], [re-w, "the ambo"], [de-w, "the ambo"], [re-w, "the credence table"], [de-w, "the credence table"], [pr-w, "the priest's chair"], [pr-a, "the altar"], [pr-a, "the tabernacle"], [pr-a, "the sanctuary lamp"], [pr-up, "the altar"], [pr-up, "the tabernacle"], [pr-up, "the sanctuary lamp"], [pr-p, "the altar"], [pr-p, "the tabernacle"], [pr-p, "the sanctuary lamp"], [ca-a, "the altar"], [cb-a, "the altar"]]
+  touch: [[i-mom, "a pew"], [i-girl, "a pew"], [i-a, "a pew"], [i-b, "a pew"], [i-c, "a pew"], [i-d, "a pew"], [i-e, "a pew"], [i-f, "a pew"], [i-g, "a pew"], [i-h, "a pew"], [i-i, "a pew"], [i-j, "a pew"], [i-mom, i-girl], [i-a, i-b], [i-c, i-d], [i-e, i-f], [i-i, i-g], [i-h, i-j], [g-mom, "a pew"], [g-girl, "a pew"], [g-a, "a pew"], [g-b, "a pew"], [g-c, "a pew"], [g-d, "a pew"], [g-e, "a pew"], [g-f, "a pew"], [g-g, "a pew"], [g-h, "a pew"], [g-i, "a pew"], [g-j, "a pew"], [g-mom, g-girl], [g-a, g-b], [g-c, g-d], [g-e, g-f], [g-i, g-g], [g-h, g-j], [w-mom, "a pew"], [w-girl, "a pew"], [w-a, "a pew"], [w-b, "a pew"], [w-c, "a pew"], [w-d, "a pew"], [w-e, "a pew"], [w-f, "a pew"], [w-g, "a pew"], [w-h, "a pew"], [w-i, "a pew"], [w-j, "a pew"], [w-mom, w-girl], [w-a, w-b], [w-c, w-d], [w-e, w-f], [w-i, w-g], [w-h, w-j], [b-mom, "a pew"], [b-girl, "a pew"], [b-a, "a pew"], [b-b, "a pew"], [b-c, "a pew"], [b-d, "a pew"], [b-e, "a pew"], [b-f, "a pew"], [b-g, "a pew"], [b-i, "a pew"], [b-mom, b-girl], [b-a, b-b], [b-c, b-d], [b-e, b-f], [b-i, b-g], [a-mom, "a pew"], [a-girl, "a pew"], [a-a, "a pew"], [a-b, "a pew"], [a-c, "a pew"], [a-d, "a pew"], [a-e, "a pew"], [a-f, "a pew"], [a-g, "a pew"], [a-h, "a pew"], [a-i, "a pew"], [a-j, "a pew"], [a-mom, a-girl], [a-a, a-b], [a-c, a-d], [a-e, a-f], [a-i, a-g], [a-h, a-j], [p-mom, "a pew"], [p-girl, "a pew"], [p-a, "a pew"], [p-b, "a pew"], [p-c, "a pew"], [p-d, "a pew"], [p-e, "a pew"], [p-f, "a pew"], [p-g, "a pew"], [p-h, "a pew"], [p-i, "a pew"], [p-j, "a pew"], [p-mom, p-girl], [p-a, p-b], [p-c, p-d], [p-e, p-f], [p-i, p-g], [p-h, p-j], [b-h, "a pew"], [b-j, "a pew"], [re-w, "the ambo"], [de-w, "the ambo"], [re-w, "the credence table"], [de-w, "the credence table"], [pr-w, "the priest's chair"], [pr-a, "the altar"], [pr-a, "the tabernacle"], [pr-a, "the sanctuary lamp"], [pr-u, "the altar"], [pr-u, "the tabernacle"], [pr-u, "the sanctuary lamp"], [pr-p, "the altar"], [pr-p, "the tabernacle"], [pr-p, "the sanctuary lamp"], [ca-a, "the altar"], [cb-a, "the altar"], [ca-u, "the altar"], [cb-u, "the altar"]]
   cast:
     dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
     kid: { body: child-girl, figure: child-girl-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
@@ -98,7 +98,7 @@ stage:
       set: mass-walk
       cast:
         pr-b: { body: man, figure: priest-mass-idle, mark: take-priest, pose: hold-out, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
-        b-h: { body: woman, figure: woman-idle, mark: bring-1, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b-h: { body: woman, figure: woman-idle, mark: bring-1, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         b-j: { body: man-beard, figure: man-beard-idle, mark: bring-2, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         b-mom: { body: woman, figure: woman-idle, mark: s1, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         b-girl: { body: child-girl, figure: child-girl-idle, mark: s2, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
@@ -111,11 +111,9 @@ stage:
         b-g: { body: woman, figure: old-woman-idle, mark: u2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         b-i: { body: child, figure: child-idle, mark: u1, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
     altar:
-      set: mass-walk
-      gifts: true
+      set: mass-altar
       cast:
         pr-a: { body: man, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
-        pr-up: { body: man, figure: priest-mass-idle, mark: priest-altar, hidden: true, pose: hold-out, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
         ca-a: { body: child, bob: true, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
         cb-a: { body: child, bob: true, figure: server-candle-idle, mark: server-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
         a-mom: { body: woman, figure: woman-idle, mark: s1-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
@@ -130,9 +128,14 @@ stage:
         a-h: { body: woman, figure: woman-idle, mark: u3-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         a-i: { body: child, figure: child-idle, mark: u1-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
         a-j: { body: man-beard, figure: man-beard-idle, mark: u4-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    raise:
+      set: mass-altar
+      cast:
+        pr-u: { body: man, figure: priest-mass-idle, mark: priest-altar, pose: hold-out, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
+        ca-u: { body: child, bob: true, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        cb-u: { body: child, bob: true, figure: server-candle-idle, mark: server-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
     peace:
-      set: mass-walk
-      gifts: true
+      set: mass-altar
       cast:
         pr-p: { body: man, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
         p-mom: { body: woman, figure: woman-idle, mark: s1, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
@@ -154,7 +157,6 @@ stage:
         c-mom: { body: woman, figure: woman-idle, mark: next-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         c-girl: { body: child-girl, figure: child-girl-idle, mark: receiver, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
         c-b: { body: child, figure: child-idle, mark: next-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
-        c-a: { body: man-beard, figure: man-beard-idle, mark: behind, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
 
 sections:
   - id: title
@@ -248,22 +250,28 @@ sections:
       - { at: Now the second, go: bring, camera: offer, holds: { bread: b-h, wine: b-j }, b-h: { walk: give-1, speed: 0.5 }, b-j: { walk: give-2, speed: 0.5 } }
       - { at: and the priest takes, holds: { bread: pr-b }, b-h: hands-back }
       - { at: We kneel, go: altar, camera: over, holds: { bread: none, wine: none } }
-      - { at: Then he says, camera: up }
+      - { at: Then he says, go: raise, camera: up, holds: { host: pr-u } }
 
   - id: quote-3
     say: >-
       This is my body, which will be given for you; do this in memory of me.
     quote: { cite: "Luke 22:19", highlight: "This is my body" }
     cues:
-      - { at: 0, camera: up, card: quote, hide: pr-a, show: pr-up, holds: { host: pr-up } }
+      - { at: 0, camera: up, card: quote, pr-u: hold-high }
+      - { at: do this, pr-u: hold-out }
+      - { at: in memory, holds: { host: none } }
       - { at: end, card: none }
 
   - id: explain-3
     say: >-
       Then he takes the chalice, and says, This is my blood. Jesus himself is acting, through the priest. It still looks like bread and wine. But now it is really Jesus! And then we all answer with one big word. Amen! That means, yes, I believe it!
     cues:
-      - { at: 0, camera: up }
-      - { at: But now it is, camera: over }
+      - { at: 0, camera: up, holds: { chalice: pr-u } }
+      - { at: This is my blood, pr-u: hold-high }
+      - { at: acting, pr-u: hold-out }
+      - { at: through the priest, holds: { chalice: none } }
+      - { at: It still looks, pr-u: pray-standing }
+      - { at: But now it is, go: altar, camera: over }
       - { at: And then we all, go: home, camera: dad, dad: hands-back }
       - { at: Amen, camera: wide, dad: point, kid: hands-back }
 
@@ -284,9 +292,10 @@ sections:
       The body and blood of Jesus! Now we stand, and pray the Our Father. Then we turn to each other and say, Peace be with you! And the priest shows us Jesus, with the words of Saint John the Baptist.
     cues:
       - { at: 0, go: home, camera: wide, dad: stand, kid: stand }
-      - { at: Now we stand, go: peace, camera: faces, p-mom: pray-standing, p-girl: pray-standing, p-b: pray-standing, p-d: { head: down }, p-h: { head: down } }
+      - { at: Now we stand, go: peace, camera: faces, p-mom: pray-standing, p-girl: pray-standing, p-b: pray-standing }
       - { at: Then we turn, p-mom: { pose: stand, head: left }, p-girl: { pose: wave, head: right }, p-a: { head: left }, p-b: { pose: wave, head: right }, p-c: { head: left }, p-d: { pose: wave, head: right }, p-e: { pose: wave, head: left }, p-f: { head: right }, p-h: { head: left }, p-j: { head: right } }
-      - { at: And the priest, go: altar, camera: up, holds: { host: pr-up } }
+      - { at: And the priest, go: raise, camera: up, pr-u: hold-out, holds: { host: pr-u } }
+      - { at: with the words, pr-u: hold-high }
 
   - id: quote-4
     say: >-

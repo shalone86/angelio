@@ -53,6 +53,7 @@ stage:
         s-f: { body: man, figure: old-man-idle, mark: row2-d, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
     begin:
       set: liturgy-walk
+      book: table
       cast:
         pr-t: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: at-table, pose: hold-close, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
         t-mom: { body: woman, figure: woman-idle, mark: row1-d, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
@@ -257,8 +258,7 @@ sections:
       And we answer, One is holy, one is Lord, Jesus Christ! Then we come up with our arms crossed over our hearts. The priest gives us Holy Communion with a golden spoon. Even babies can receive Jesus! At the end, we say thank you, and we hear, Let us go forth in peace. So we go out, and we do good things for God.
     cues:
       - { at: 0, camera: inside }
-      - { at: Then we come, go: come, camera: communion, holds: { chalice: pr-c, lamb: none } }
-      - { at: Even babies, holds: { baby: c-c } }
+      - { at: Then we come, go: come, camera: communion, holds: { chalice: pr-c, lamb: none, baby: c-c } }
       - { at: At the end, go: home, camera: wide, dad: hands-back, kid: { pose: stand, head: ahead } }
       - { at: So we go, dad: point, kid: wave }
 

@@ -238,3 +238,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A helmet has no crest: in blocks this big one cube on top is a mystery and a wide one is a hat (`roman-soldier`, Stations, Dec 23).
 - `widow-idle` has folded sleeves in another color that read as a box stuck in her. In a crowd use `woman-veil-idle` in plain colors. A veiled woman holds a thing with `hold-low`, not `hold-out` (her veil refuses it and the thing floats; Pentecost, Dec 23).
 - Nobody walks through a bank of grass: come in along the sand. `lesson-clip-check` now says "feet of ... in raised ground"; people standing in water on purpose are listed too (Peter and Paul, Dec 23).
+- Candles always glow, in every lesson (his note, Dec 23). The engine does it (`lightCandles` in core.js): any small flame box, voxel flame or a server's candle gets a warm light. A new candle needs a flame colored `#ffb347` (with `emissive: "#ff9a2a"` if it is a box); then look at it once.
+- At the altar things are lifted, never popped in: the Host goes up and down, then the chalice up and down (set `mass-altar`, `holds:` with poses `hold-out` and `hold-high`), and nobody is swapped in view (Dec 23).
+- Whoever carries something is in a holding pose, also while walking; a woman with long hair uses `hold-low` (Dec 23). A held thing (a baby too) is there from the start of the scene.
+- No unexplained person behind the priest at Communion (Dec 23).

@@ -9,6 +9,7 @@
 //                         Marks: at-table (the priest on the step before the holy table), door-priest (reading the Gospel to us), from-priest,
 //                         from-l, from-r (where a procession starts). Held: gospel, gifts, lamb (the holy bread).
 //                         Shots: inside (from behind the holy table, out through the doors), smoke, reading.
+//   SETS["mass-altar"]    mass-walk at the consecration: held host and chalice that lie on the altar, are lifted up and put down again.
 //   PROPS["bread-bowl"], ["wine-cruet"]: the gifts the family carries up at Mass, each with a .vox for the Drawings checklist.
 (function (root) {
   "use strict";
@@ -47,7 +48,7 @@
     held.host.traverse((o) => { if (o.material?.emissive) o.material.emissive = new THREE.Color("#6a6456"); });
     held.host.userData.grip = [0, 0.19, 0.08]; held.bread.userData.grip = [0, 0.1, 0.2]; held.wine.userData.grip = [0, 0.05, 0.08];
     glow(THREE, scene, 0, 2.5, 2.4, 0.34);
-    const X = [-2.34, -1.4, 1.4, 2.34], rows = {}, R = [["s", -0.54, 0.2], ["t", 0.87, 1.6], ["u", 2.27, 3.0]];
+    const X = [-2.34, -1.4, 1.4, 2.34], rows = {}, R = [["s", -0.54, 0.2], ["t", 0.95, 1.6], ["u", 2.37, 3.0]];
     for (const [r, z, seat] of R) X.forEach((x, i) => { const n = r + (i + 1); rows[n] = at(x, z); rows[n + "-sit"] = at(x, seat - 0.2, Math.PI, 0.53); rows[n + "-kneel"] = at(x, z); });
     return { ...base, solids, held: { ...(base.held || {}), ...held },
       ground: (x, z) => (Math.abs(x) > 3.9 ? 0 : z <= -2.0 ? P + 0.012 : z <= -1.75 ? 0.2 : z <= -1.5 ? 0.1 : 0),     // up the three steps
@@ -56,7 +57,7 @@
         "in-cross": at(0, 1.35), "in-l": at(-0.48, 2.45), "in-r": at(0.48, 2.45), "in-priest": at(0, 3.75),
         "go-cross": at(0, -0.4), "go-l": at(-0.48, 0.7), "go-r": at(0.48, 0.7), "go-priest": at(0, 1.95),
         "greet-priest": at(-1.5, -2.35, 0.25, P + 0.012),
-        "bring-1": at(0.42, 2.0), "bring-2": at(-0.42, 2.45), "give-1": at(0.32, -0.68), "give-2": at(-0.54, -0.28), "take-priest": at(1.2, -1.64, -0.75, 0.1),
+        "bring-1": at(0.42, 2.0), "bring-2": at(-0.38, 2.5), "give-1": at(0.32, -0.68), "give-2": at(-0.55, -0.26), "take-priest": at(1.2, -1.64, -0.75, 0.1),
         reader: { pos: [1.97, P + 0.54, -2.96], face: -0.12 }, "listen-priest": at(-1.5, -2.86, 0.3, P + 0.012) },
       shots: { ...base.shots, procession: { pos: [0.75, 3.15, -3.5], look: [0, 0.45, 1.2] }, greet: { pos: [-0.35, 1.95, 1.2], look: [-0.9, 1.05, -2.6] }, listen: { pos: [-0.4, 3.0, 3.7], look: [0.6, 1.0, -2.2] }, gospel: { pos: [0.95, 2.35, -0.75], look: [1.85, 1.35, -2.9] },
         faces: { pos: [0.1, 3.25, -3.75], look: [-0.12, 0.12, 0.6] }, offer: { pos: [0.0, 2.8, -3.5], look: [0.05, 0.42, -0.15] }, up: { pos: [0.4, 2.0, -0.05], look: [0.4, 1.28, -2.95] }, over: { pos: [0.2, 2.75, 4.4], look: [0, 0.95, -1.9] } },
@@ -65,16 +66,37 @@
   // the priest at the ambo stands on a step, so that he looks over it
   SETS["mass-word"] = function (THREE, scene, opts) { const base = SETS["mass-walk"](THREE, scene, opts), P = base.room.P, add = boxer(THREE, scene); add(0.86, 0.54, 0.6, "#7a4a2a", 1.97, P + 0.27, -2.98); return base; };
 
+  // the altar at the consecration: the host lies on the paten and the chalice stands by it, until the priest lifts them (`holds: { host: … }`,
+  // `holds: { chalice: … }`, pose hold-out, then hold-high) and puts them down again (`none`). He stands a step higher, so his hands clear the altar.
+  SETS["mass-altar"] = function (THREE, scene, opts) {
+    const base = SETS["mass-walk"](THREE, scene, { ...opts, gifts: true }), P = base.room.P, S = 0.015, Y = P + 0.65, Z = -2.6, G = PROPS["chalice-paten"].vox();
+    for (const o of [...scene.children]) if (Math.abs(o.position.x) < 0.02 && Math.abs(o.position.y - Y) < 0.02 && Math.abs(o.position.z - Z) < 0.02) scene.remove(o);   // the set's own, in one piece
+    for (const o of scene.children) if (Math.abs(o.position.x) < 0.02 && Math.abs(o.position.y - P) < 0.02 && Math.abs(o.position.z + 3.73) < 0.02) { o.scale.z = 0.5; o.position.z = -3.86; }   // the tabernacle, flatter: his head was in it
+    const cloth = new Vox(), cup = new Vox();
+    for (const [x, y, z, c] of G.m.values()) { if (x > 2 && y > 0) cup.set(x - 9, y, z, c); else if (y < 3) cloth.set(x, y, z, c); }
+    const cm = cloth.mesh(THREE, S); cm.position.set(0, Y, Z); scene.add(cm);
+    const host = heldVox(THREE, scene, wafer(), 0.0098), chalice = heldVox(THREE, scene, cup, S, [9.5 * S, Y + S, Z + 0.5 * S]);
+    host.traverse((o) => { if (o.material?.emissive) o.material.emissive = new THREE.Color("#2a2620"); });
+    host.userData.home = host.userData.rest = [-7.5 * S, Y + 3 * S + 0.0125, Z + 0.5 * S];
+    for (const g of [host, chalice]) { g.userData.back = true; g.userData.turn = 0; g.userData.arc = [0.06, 0.05]; }
+    host.userData.grip = [0, 0.02, 0.03]; chalice.userData.grip = [0, -0.06, 0.02];
+    const add = boxer(THREE, scene); add(1.2, 0.12, 0.44, "#c8b898", 0, P + 0.34, -3.4);
+    return { ...base, held: { ...base.held, host, chalice }, marks: { ...base.marks, "priest-altar": { pos: [0, P + 0.4, -3.4], face: 0 } },
+      shots: { ...base.shots, side: { pos: [2.1, 1.7, -2.5], look: [0, 1.35, -3.0] } },
+      tick(t, idle, since) { base.tick?.(t, idle, since); putBack({ host, chalice }); host.rotation.x = -Math.PI / 2; } };
+  };
+
   SETS["liturgy-walk"] = function (THREE, scene, opts) {
     const base = SETS["entrance-east"](THREE, scene, opts); glow(THREE, scene, 0, 2.4, -4.0, 0.4);
     const add = boxer(THREE, scene); add(1.3, 0.21, 0.66, "#a8432f", 0, 0.105, -3.44); add(1.1, 0.21, 0.56, "#a8432f", 0, 0.315, -3.44);      // the steps before the holy table
     const lamb = new Vox(); lamb.box(-4, 0, -4, 4, 6, 4, "#f2dfb8"); lamb.box(-4, 7, -4, 4, 7, 4, "#d9a866"); for (let i = -4; i <= 4; i++) { lamb.set(i, 7, 0, "#a8743f"); lamb.set(0, 7, i, "#a8743f"); lamb.set(i, 3, 5, "#a8743f"); lamb.set(0, Math.min(6, i + 4), 5, "#a8743f"); }
+    base.held.gospel.userData.grip = opts?.book === "table" ? [0, -0.05, 0.1] : base.held.gospel.userData.grip;      // held up high over the holy table, never into it
     const bread = heldVox(THREE, scene, lamb, 0.021); bread.userData.grip = [0, 0.09, 0.16];
     if (opts?.gifts) for (const [n, x, z] of [["plain-chalice", 0.3, -4.03], ["diskos", -0.27, -4.05]]) { let g = PROPS[n](THREE, {}).group; if (n === "diskos" && opts.gifts === "lifted") { const v = new Vox(); for (const [a, b, c, q] of PROPS.diskos.vox().m.values()) if (b < 8) v.set(a, b, c, b === 7 && Math.hypot(a, c) <= 6 ? "#d4a436" : q); g = new THREE.Group(); g.add(v.mesh(THREE, 0.0135)); }
       g.position.set(x, 0.85, z); scene.add(g); }
     return { ...base, held: { ...base.held, lamb: bread },
       tick(t, idle, since) { base.tick?.(t, idle, since); putBack({ bread }); },
       marks: { ...base.marks, "at-table": at(0, -3.42, Math.PI, 0.42), "door-priest": at(-0.95, -1.85, 0.12), "from-l": at(-2.9, 0.3, Math.PI), "from-r": at(-1.0, 0.7, Math.PI), "from-priest": at(-2.2, 1.9, Math.PI) },
-      shots: { ...base.shots, inside: { pos: [-1.2, 2.0, -5.65], look: [0.62, 1.12, -3.2] }, smoke: { pos: [0.15, 1.95, 1.9], look: [-0.5, 0.85, -1.5] }, reading: { pos: [0.2, 2.35, 2.9], look: [-0.5, 0.85, -1.8] } } };
+      shots: { ...base.shots, inside: { pos: [-1.2, 2.0, -5.65], look: [0.62, 1.12, -3.2] }, side: { pos: [2.0, 1.7, -4.6], look: [0, 1.2, -3.7] }, smoke: { pos: [0.15, 1.95, 1.9], look: [-0.5, 0.85, -1.5] }, reading: { pos: [0.2, 2.35, 2.9], look: [-0.5, 0.85, -1.8] } } };
   };
 })(typeof window !== "undefined" ? window : globalThis);
