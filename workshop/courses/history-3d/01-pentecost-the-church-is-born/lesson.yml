@@ -111,7 +111,7 @@ stage:
         h4: { body: woman, figure: naomi-idle, mark: s4, pose: pray-standing, recolor: { "#2f3f5a": "#7a4a8a" }, look: { eyes: "#2a1a10", skin: "#8a5a3a" } }
         e1: { body: child, figure: child-idle, mark: e1, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5f3a24", shirt: "#d8c7a0", shoes: "#5a3b26" } }
         e2: { body: child-girl, figure: child-girl-idle, mark: e2, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8b080", dress: "#c86a4a", shoes: "#5a3b26" } }
-        giver: { body: woman, figure: woman-veil-idle, mark: giver, pose: hold-out, recolor: { "#f4efe6": "#6aa0b8" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e2b890", dress: "#d8b070", belt: "#7a4a2a", shoes: "#5a3b26" } }
+        giver: { body: woman, figure: woman-veil-idle, mark: giver, pose: hold-low, recolor: { "#f4efe6": "#6aa0b8" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e2b890", dress: "#d8b070", belt: "#7a4a2a", shoes: "#5a3b26" } }
         poor: { body: woman, figure: woman-veil-idle, mark: poor, pose: hands-back, recolor: { "#f4efe6": "#8a7a68" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", dress: "#6a7a5a", belt: "#4a3a2a", shoes: "#4a3020" } }
         poor-kid: { body: child, figure: samuel-idle, mark: poor-child, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
     world:

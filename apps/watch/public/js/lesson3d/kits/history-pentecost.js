@@ -249,7 +249,7 @@
     const own = (vox, size, grip) => { const g = new THREE.Group(), m = vox.mesh(THREE, size); g.add(m); let y0 = 1e9, y1 = -1e9; for (const k of vox.m.keys()) { const y = +k.split(",")[1]; y0 = Math.min(y0, y); y1 = Math.max(y1, y); } m.position.y = -((y0 + y1 + 1) / 2) * size; const wide = vox.m.size && Math.max(...[...vox.m.keys()].map((k) => Math.abs(+k.split(",")[2]))) * 2 + 1; g.userData.box = new THREE.Vector3(wide * size, (y1 - y0 + 1) * size, wide * size); g.userData.grip = grip; g.position.set(0, -9, 0); scene.add(g); return g; };
     const big = new Vox(); loaf(big, 0, 0, 0, 5, 9);
     return {
-      held: { loaf: own(big, 0.036, [0, 0, 0]), basket: own(basketVox(), 0.026, [0, 0.02, 0.2]) },
+      held: { loaf: own(big, 0.036, [0, 0, 0]), basket: own(basketVox(), 0.026, [0, 0.02, 0.03]) },
       marks: {
         s1: { pos: [-1.0, 0, -1.6], face: 0.2 }, s2: { pos: [0.2, 0, -1.65], face: 0.05 }, s3: { pos: [1.42, 0, -1.65], face: -0.05 }, s4: { pos: [2.65, 0, -1.6], face: -0.2 }, e1: { pos: [-1.3, 0.05, -0.2], face: 0.8 }, e2: { pos: [2.8, 0.05, -0.2], face: -0.8 },
         giver: { pos: [-2.35, 0, -1.25], face: -0.9 }, poor: { pos: [-3.65, 0, -1.6], face: 0.75 }, "poor-child": { pos: [-4.0, 0, -0.75], face: 0.7 },
