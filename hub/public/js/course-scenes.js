@@ -422,6 +422,43 @@ export const SCENES = {
       v.set(25, 20, 23, "#3a2a1e"); v.set(25, 20, 24, "#ffe27a"); v.set(25, 20, 25, "#ffb43a"); v.set(25, 20, 26, "#ff8a1f");
     },
   },
+  live: {
+    label: "How We Live",
+    note: "The two stone tablets of the Ten Commandments, a big heart and a small one (love God, love your neighbor), a basket of bread to share, and a sprout growing.",
+    sky: ["#123f5c", "#6fc3a6"], props: ["commandment tablets", "two hearts", "bread basket", "sprout"],
+    build(v) {
+      plate(v, "#93c26a", { edge: "#5d8a44" });
+      // the two tablets of the Ten Commandments on a stone step, five lines of writing cut into each
+      const stone = tex("#c4bfb0", 0.07), cut = "#6c675b";
+      v.box(6, 20, 2, 25, 24, 2, tex("#9c978a", 0.06)); v.box(7, 21, 3, 24, 23, 3, tex("#aaa598", 0.06));
+      for (const cx of [11, 20]) {
+        for (let x = cx - 3; x <= cx + 3; x++) for (let z = 4; z <= 19; z++) if (z <= 15 || Math.hypot(x - cx, z - 15) <= 3.6) v.box(x, 21, z, x, 22, z, stone);
+        [5, 4, 5, 3, 5].forEach((n, i) => v.box(cx - 2, 21, 15 - i * 2, cx - 3 + n, 21, 15 - i * 2, cut));
+      }
+      // love God, love your neighbor: a big heart and a small one, plump in the middle, a glint on the left lobe
+      const heart = (cx, y, cz, s) => {
+        const R = Math.ceil(s * 1.3), red = tex("#d6252f", 0.07), gx = -Math.round(s * 0.4), gz = Math.round(s * 0.55), inside = (x, z, k) => { const X = x / (s * k), Z = (z + 0.5) / (s * k); return (X * X + Z * Z - 1) ** 3 - X * X * Z ** 3 <= 0; };
+        for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) if (inside(x, z, 1)) {
+          const plump = inside(x, z, 0.7) ? 1 : 0;
+          v.box(cx + x, y - plump, cz + z, cx + x, y + 1 + plump, cz + z, red);
+          if ((x === gx && z === gz) || (s > 3 && x === gx - 1 && z === gz - 1)) v.set(cx + x, y - plump, cz + z, "#f9aaa3");
+        }
+      };
+      v.box(7, 12, 2, 9, 14, 2, tex("#c9a24a", 0.05)); heart(8, 13, 7, 4.3);
+      heart(15, 8, 5, 2.6);
+      // bread to share: a wicker basket with a handle, a white cloth and three loaves
+      const wicker = (x, y, z) => shade("#b9803f", (x + y + z) % 2 ? 1 : 0.84), crust = tex("#d99c4c", 0.08);
+      v.cone(23, 14, 2, 5, 3.2, 4.2, wicker); v.disc(23, 14, 6, 4.4, "#8f5f2b", 3.3); v.disc(23, 14, 6, 3.2, "#f7f2e4");
+      v.ellipsoid(22, 13, 7, 2.4, 1.6, 1.4, crust); v.ellipsoid(25, 15, 7, 1.7, 2.2, 1.3, crust); v.ball(22, 16, 7, 1.5, crust);
+      for (const [x, y, z] of [[21, 13, 8], [23, 13, 8], [25, 14, 8], [25, 16, 8], [22, 16, 8]]) v.set(x, y, z, "#a86a2a");
+      for (let i = 0; i <= 24; i++) { const t = (i / 24) * Math.PI; v.set(23 + Math.cos(t) * 4.3, 14, 6 + Math.sin(t) * 6, "#8f5f2b"); }
+      // a sprout: living the faith is growing
+      v.disc(20, 6, 2, 2.1, tex("#6b4a2e", 0.1)); v.set(20, 6, 3, "#5a3d25");
+      v.line([20, 6, 3], [20, 6, 8], "#4c9a3f");
+      const leaf = tex("#5cb84a", 0.08);
+      v.ellipsoid(18, 6, 9, 1.6, 0.8, 1.1, leaf); v.ellipsoid(22, 6, 8, 1.6, 0.8, 1.1, leaf); v.set(19, 6, 8, "#4c9a3f"); v.set(21, 6, 7, "#4c9a3f"); v.set(20, 6, 9, "#7ed05e");
+    },
+  },
 };
 
 /** The checklist slug of a scene. */
@@ -437,11 +474,11 @@ export const COURSE_SCENE_ITEMS = Object.entries(SCENES).map(([id, s]) => ({
 
 // Which course gets which scene: by its id, else by words in its id and title.
 const BY_ID = { advent: "advent", celebrate: "celebrate", lent: "lent", easter: "easter", prayer: "prayer", angels: "angels", "intro-to-byzantine-rite": "byzantine", "all-about-popes": "popes",
-  "catholic-saints-for-boys": "saints-boys", "catholic-saints-for-girls": "saints-girls", "catholic-comics": "comics", believe: "sacraments" };
+  "catholic-saints-for-boys": "saints-boys", "catholic-saints-for-girls": "saints-girls", "catholic-comics": "comics", believe: "sacraments", live: "live" };
 const WORDS = [[/celebrate|feast|liturgical year/, "celebrate"], [/advent/, "advent"], [/christmas|nativity/, "christmas"], [/lent\b|ash wednesday/, "lent"], [/easter|holy week|resurrection|tomb/, "easter"],
   [/pray|rosary|mary|marian/, "prayer"], [/angel/, "angels"], [/byzantine|eastern|iconostasis|liturgy/, "byzantine"], [/pope|papacy|peter/, "popes"],
   [/saint.*(girl|women|sister)|(girl|women|sister).*saint/, "saints-girls"], [/saint.*(boy|men|brother)|(boy|men|brother).*saint/, "saints-boys"], [/saint/, "saints"],
-  [/comic/, "comics"], [/sacrament|baptism|eucharist|confession|mass\b/, "sacraments"]];
+  [/comic/, "comics"], [/sacrament|baptism|eucharist|confession|mass\b/, "sacraments"], [/how we live|commandment|beatitude|virtue|works of mercy/, "live"]];
 /** The scene id for a course {id, title}, or null (the page then shows the blurred picture of the first lesson). */
 export function sceneIdForCourse(course) {
   if (BY_ID[course?.id]) return BY_ID[course.id];

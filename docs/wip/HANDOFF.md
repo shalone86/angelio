@@ -73,6 +73,7 @@ for his OK; the Latin `priest-poses` isn't drawn yet.
   - **Strict hero sizing rule:** compute `solidBox` over visible solid meshes ONLY (`InstancedMesh` handled via instance matrices, strictly ignoring `userData.billboard` glows and invisible hitboxes), project all 8 corners onto camera right/up, and auto-fit to **~58% of total thumbnail height** (`88%` of the `472px` top hero band, max `62%` of `1280px` width) centered above the title.
   - Configured `thumb:` on `01-who-is-god` (globe + heart), `02-what-is-the-trinity` (Trinity triangle), `01-advent` (Advent wreath), `02-philips-fast` (Philip's Fast wreath), and `04-christmas` (Nativity characters + manger).
   - **How We Celebrate course scene (`course-celebrate`):** approved and added to `course-scenes.js` (festive arch + liturgical bunting, evergreen & star, wreath, gifts, lantern).
+  - **How We Live course scene (`course-live`, Dec 23):** the two tablets of the Ten Commandments, a big heart and a small one, a basket of bread, a sprout. Made because the nightly Studio backup brought the new course into the library and `npm test` wants a scene for every course (a new course needs one, or the next deploy stops at the tests).
 - **Wording:** "immersed" (the theological term) for baptism. Plain spellings "Catechism" and "magi" (no respelling).
 
 ## Voices

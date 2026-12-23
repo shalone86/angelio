@@ -1375,7 +1375,7 @@ lesson wants it and uses a stand-in until it's made.
 - `wake-tap`: Wake tap (built in code; Lesson: The Days After Christmas (celebrate-3d))
 - `water-blessing`: Water blessing (built in code; Lesson: What Is Theophany? (celebrate-3d))
 
-## Places (222)
+## Places (223)
 
 - `a-frame-house`: A frame house (pixel art; not used yet)
 - `apostles-room`: Apostles room (built in code; Lesson: Jesus Is Risen! (believe-3d))
@@ -1412,6 +1412,7 @@ lesson wants it and uses a stand-in until it's made.
 - `course-comics`: Scene: Comics (built in code; Watch & Sing)
 - `course-easter`: Scene: Easter (built in code; Watch & Sing)
 - `course-lent`: Scene: Lent (built in code; Watch & Sing)
+- `course-live`: Scene: How We Live (built in code; Watch & Sing)
 - `course-popes`: Scene: Popes (built in code; Watch & Sing)
 - `course-prayer`: Scene: Prayer (built in code; Watch & Sing)
 - `course-sacraments`: Scene: Sacraments (built in code; Watch & Sing)

@@ -52,10 +52,12 @@ test("his characters in a scene are named by slug, they are on his lists, and a 
 
 test("every course resolves to a scene or the fallback; known courses get theirs", () => {
   const courses = [["advent", "Advent"], ["lent", "Lent"], ["easter", "Easter"], ["prayer", "How to Pray"], ["angels", "Angels"], ["intro-to-byzantine-rite", "Intro to Byzantine Rite"],
-    ["all-about-popes", "All About Popes"], ["catholic-saints-for-boys", "Catholic Saints for Boys"], ["catholic-saints-for-girls", "Catholic Saints for Girls"], ["catholic-comics", "Comics"]];
+    ["all-about-popes", "All About Popes"], ["catholic-saints-for-boys", "Catholic Saints for Boys"], ["catholic-saints-for-girls", "Catholic Saints for Girls"], ["catholic-comics", "Comics"], ["live", "How We Live"]];
   for (const [id, title] of courses) { const s = sceneIdForCourse({ id, title }); assert.ok(s && SCENES[s], id); }
   assert.equal(sceneIdForCourse({ id: "christmas", title: "Christmas" }), "christmas");
   assert.equal(sceneIdForCourse({ id: "the-sacraments", title: "The Sacraments" }), "sacraments");
+  assert.equal(sceneIdForCourse({ id: "live", title: "How We Live" }), "live");
+  assert.equal(sceneIdForCourse({ id: "the-commandments", title: "The Ten Commandments" }), "live");
   assert.equal(sceneIdForCourse({ id: "stuff", title: "Mystery Course" }), null, "no scene: the page shows the blurred first lesson");
   assert.equal(sceneIdForCourse(undefined), null);
   assert.equal(buildScene("nope"), null);
