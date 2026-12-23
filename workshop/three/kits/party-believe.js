@@ -135,9 +135,9 @@
     // the band on its little stage
     piano: at(-6.15, 0.98, 0.95, UP), bass: at(-4.3, 1.0, 0.25, UP), violin: at(-3.55, 1.75, 0.3, UP), glock: at(-4.56, 1.98, 0.3, UP),
     // the grandparents' waltz, before the stage
-    waltz: at(-4.72, 4.5), "waltz-1": at(-5.18, 4.5, 0.5), "waltz-2": at(-4.26, 4.5, -0.1),
+    waltz: at(-4.5, 4.4), "waltz-1": at(-4.96, 4.4, 0.5), "waltz-2": at(-4.04, 4.4, -0.1),
     // behind: the two priests and Sister, by the arch
-    "priest-e": at(-2.5, 0.72, 0.15), "priest-w": at(2.62, 0.95, -0.15), nun: at(1.0, 0.72, -0.05),
+    "priest-e": at(-2.5, 0.72, 0.15), "priest-w": at(3.3, 1.12, -0.2), nun: at(1.0, 0.72, -0.05),
     // the feast table
     feast: at(4.75, 3.05), "table-1": at(4.2, 1.95, -0.1), "table-2": at(5.85, 1.9, -0.3), "table-3": at(6.32, 3.25, -0.8),
     "lane-r": at(3.2, 5.1), "lane-m": at(0.1, 5.25), "lane-l": at(-2.75, 5.1, -0.5), treasures: at(3.85, 0.3), board: at(-1.24, 0.42, 0.1),
@@ -288,7 +288,7 @@
     scene.add(B.mesh(THREE), aside(P.mesh(THREE), 1), aside(F.mesh(THREE), 2));
     scene.add(new THREE.HemisphereLight("#f4faff", "#b8b09a", 0.66)); const fill = new THREE.PointLight("#fff4e0", 0.3, 18, 1.2); fill.position.set(0, 3.4, 6); scene.add(fill);
     { const key = new THREE.DirectionalLight("#fff4d8", 0.6); key.position.set(3.4, 11, 6.4); key.target.position.set(0, 0, 0.4); scene.add(key, key.target); key.castShadow = true; Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 0.5, far: 26 }); }
-    const S = { dad: { pos: [0.05, 2.45, 10.3], look: [0.05, 1.62, 1.6] }, wide: { pos: [0.1, 3.45, 13.9], look: [0, 1.75, 1.4] }, dance: { pos: [0.0, 3.35, 9.95], look: [0, 1.05, 2.7] }, music: { pos: [-1.9, 2.7, 10.8], look: [-3.3, 1.1, 1.8] }, cross: { pos: [2.0, 2.6, 10.6], look: [2.35, 1.15, 1.9] } };
+    const S = { dad: { pos: [0.0, 2.75, 12.2], look: [0.05, 1.6, 1.6] }, wide: { pos: [0.1, 3.45, 13.9], look: [0, 1.75, 1.4] }, dance: { pos: [0.0, 3.35, 9.95], look: [0, 1.05, 2.7] }, music: { pos: [-1.7, 2.8, 11.7], look: [-2.9, 1.15, 1.8] }, cross: { pos: [2.0, 2.6, 10.6], look: [2.35, 1.15, 1.9] } };
     return { marks: MARKS, solids, solidNames: names, still, shots: still ? Object.fromEntries(Object.keys(S).map((n) => [n, S.wide])) : S, direct: D.direct,
       tick(t, idle, _t, cast) {
         const beat = D.beat(), swing = (beat / 3) * Math.PI; D.frame(idle); splash(idle); fly(idle, cast); birds(idle); beasts?.(idle);
