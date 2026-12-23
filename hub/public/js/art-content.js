@@ -877,6 +877,9 @@ export const CHECKLISTS = [
       { slug: "lesson-three-candles", label: "Three candles on one stand", size: [31, 49], download: "lesson3d:lesson-three-candles", note: "The Glory Be: three candles, all the same, that burn close together, a little picture of the Holy Trinity. They are in one of the lesson's pictures too." },
       { slug: "lesson-three-rings-window", label: "Window with three joined rings", size: [63, 63], download: "lesson3d:lesson-three-rings-window", note: "The Glory Be: the round stained-glass window over the three candles. Three golden rings joined together are an old sign of the Holy Trinity." },
       { slug: "lesson-glory-bethlehem", label: "Little town of Bethlehem", size: [64, 27], download: "lesson3d:lesson-glory-bethlehem", note: "The Glory Be: the town on its hill under the angels, in the lesson's picture and behind the shepherds. The file itself is 82 wide and 35 tall." },
+      { slug: "lesson-big-rosary", label: "Rosary", size: [49, 63], download: "lesson3d:lesson-big-rosary", note: "The Rosary: the crucifix, a big bead, three small ones, a big one, and five decades of ten. In the lesson the beads light up as Sister counts. It is in both of the lesson's pictures too." },
+      { slug: "lesson-rosary-crucifix", label: "Crucifix of the rosary", size: [47, 63], download: "lesson3d:lesson-rosary-crucifix", note: "The Rosary: the crucifix where the Rosary begins, dark wood with golden ends and Jesus in silver." },
+      { slug: "lesson-red-roses", label: "Rose", size: [33, 31], download: "lesson3d:lesson-red-roses", note: "The Rosary: a rose with leaves. Red, pink, and white ones lie around the big rosary on the blue velvet." },
     ],
   },
   {

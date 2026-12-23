@@ -92,6 +92,9 @@ export const LESSON3D_PROPS = {
   "three-candles": { slug: "lesson-three-candles", file: "glory-be.js", needs: ["how-we-live.js"] },
   "three-rings-window": { slug: "lesson-three-rings-window", file: "glory-be.js", needs: ["how-we-live.js"] },
   "glory-bethlehem": { slug: "lesson-glory-bethlehem", file: "glory-be.js", needs: ["how-we-live.js"] },
+  "big-rosary": { slug: "lesson-big-rosary", file: "the-rosary.js", needs: ["how-we-live.js"] },
+  "rosary-crucifix": { slug: "lesson-rosary-crucifix", file: "the-rosary.js", needs: ["how-we-live.js"] },
+  "red-roses": { slug: "lesson-red-roses", file: "the-rosary.js", needs: ["how-we-live.js"] },
 };
 
 const ctx = { console };
