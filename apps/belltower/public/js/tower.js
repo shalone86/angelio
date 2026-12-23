@@ -432,7 +432,7 @@ export function mountTower(app, { title, cy, ringer, ringer2 = null, portrait, t
   addEventListener("keydown", onKey); addEventListener("keyup", onKey);
   const GP_BTNS = ["left", "down", "up", "right", "x", "a", "b", "y"];
   const stopGp = registerGamepadHandler((cur, prev) => {
-    if (!bells.length) return false;
+    if (!bells.length || !root.isConnected) return false; // the tower's gone (the finish screen): the controller moves the menu again
     if (bells.length === 1) {
       const hitNow = cur.a || cur.b || cur.x || cur.y;
       const hitPrev = prev.a || prev.b || prev.x || prev.y;
