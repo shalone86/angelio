@@ -1,5 +1,5 @@
 // "The Council of Nicaea and the Creed" (The Early Church, lesson 5, Dec 2026). Loaded last: after how-we-live (its fine-block tools),
-// jesus-prayer (the date palm), peter-paul (the ship, the jars) and church-walk (the two churches). Places and props only: the people are his.
+// jesus-prayer (the date palm), peter-paul (the ship, the jars), constantine-free (the gold on the emperor's robe) and church-walk (the two churches). Places and props only: the people are his.
 //   SETS["alexandria"]     the harbor of Alexandria: a quay of pale stone with a wave pattern, market stalls under striped awnings, palms, a
 //                          ship, the white city over the water and the great lighthouse. Marks: arius, a1…a3 (who listen to him), b1, b2 (two
 //                          friends talking it over), alexander, athanasius. Shots: wide, card.
@@ -264,13 +264,14 @@
     // soft light from the high windows
     const beams = []; for (const [x, z, r] of [[-3.0, -3.6, 0.6], [-3.0, -1.5, 0.6], [-3.0, 0.6, 0.6]]) { const g = new THREE.PlaneGeometry(0.85, 4.4), m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { amt: { value: 0.16 } }, vertexShader: "varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: "uniform float amt; varying vec2 u; void main(){ float e = smoothstep(0.0, 0.5, u.x) * smoothstep(1.0, 0.5, u.x), a = amt * e * u.y; gl_FragColor = vec4(vec3(1.0, 0.92, 0.72) * a, a); }" })); m.position.set(x + 0.55, 2.1, z); m.rotation.z = r; m.userData.ignoreBounds = true; m.renderOrder = 5; scene.add(m); beams.push(m); }
     const pen = new Vox(); for (let k = 0; k < 11; k++) { pen.set(0, k, 0, k < 2 ? "#3a2418" : "#c8a45c"); if (k > 5) pen.set(1, k, 0, "#f8f2e2"); } const held = { pen: heldVox(THREE, scene, pen, 0.02) }; held.pen.userData.grip = [0.27, 0.15, 0.05];
-    let ink = 0;
+    // the emperor's thin gold belt and hem (constantine-free.js, as in lesson 4), put on him once
+    let ink = 0, trim = null; const dress = (cast) => { const a = !trim && cast?.emperor; if (!a?.group || !PROPS["thumb-robe-gold"]) return; trim = PROPS["thumb-robe-gold"](THREE, { spec: { v: a.V || 0.15 } }).group; trim.children[0].position.set(0, 0, 0); a.group.add(trim); };
     return {
       held, marks: { l1: at(-2.1, -0.85, 0.5), l3: at(-1.75, -2.35, 0.3, UP), l4: at(-2.75, -2.35, 0.45, UP), r1: at(1.08, -0.85, -0.35), r2: at(2.12, -0.85, -0.5), r3: at(1.75, -2.35, -0.3, UP), r4: at(2.75, -2.35, -0.45, UP), l5: at(-1.45, -3.5, 0.25, UP * 2), l6: at(-2.2, -3.55, 0.3, UP * 2), l7: at(-2.9, -3.5, 0.4, UP * 2), l8: at(-1.85, -4.55, 0.25, UP * 3), l9: at(-2.65, -4.55, 0.3, UP * 3), r5: at(1.45, -3.5, -0.25, UP * 2), r6: at(2.2, -3.55, -0.3, UP * 2), r7: at(2.9, -3.5, -0.4, UP * 2), r8: at(1.85, -4.55, -0.25, UP * 3), r9: at(2.65, -4.55, -0.3, UP * 3), writer: at(-1.08, 0.42, 0.95), ath: at(-2.62, 0.5, 0.5), emperor: at(2.3, 0.65, -0.5) },
       solids: [[0, -2.05, 1.1, 0.8, 1.5], [DX, DZ, 1.2, 0.55, 0.5], [3.02, 0.15, 0.45, 0.4, 0.9]], solidNames: ["the throne of the Gospels", "the writing desk", "the small chair"],
-      shots: { wide: { pos: [0, 2.5, 7.3], look: [0, 1.3, -1.2] }, card: { pos: [0, 2.6, 8.0], look: [0, 2.0, -1.2] }, write: { pos: [0.1, 1.95, 4.4], look: [0.05, 0.92, -0.6] } },
+      shots: { wide: { pos: [0, 2.5, 7.3], look: [0, 1.3, -1.2] }, card: { pos: [0, 2.7, 8.0], look: [0, 2.42, -1.2] }, write: { pos: [0.1, 1.95, 4.4], look: [0.05, 0.92, -0.6] } },
       parts: { "creed.ink": { fade: 5, set(k) { ink = k; } } },
-      tick(t, idle) { putBack(held); rows.forEach((m, r) => { const k = clamp(ink * ROWS - r); m.visible = k > 0.02; m.scale.x = Math.max(0.02, k); m.position.x = -12 * S * 0.98 * (1 - k); }); lamps.forEach((g, i) => { g.material.uniforms.amt.value = 0.48 + Math.sin(idle * 3 + i * 2) * 0.04; }); beams.forEach((m, i) => { m.material.uniforms.amt.value = 0.15 + Math.sin(idle * 0.5 + i) * 0.03; }); },
+      tick(t, idle, since, cast) { putBack(held); dress(cast); rows.forEach((m, r) => { const k = clamp(ink * ROWS - r); m.visible = k > 0.02; m.scale.x = Math.max(0.02, k); m.position.x = -12 * S * 0.98 * (1 - k); }); lamps.forEach((g, i) => { g.material.uniforms.amt.value = 0.48 + Math.sin(idle * 3 + i * 2) * 0.04; }); beams.forEach((m, i) => { m.material.uniforms.amt.value = 0.15 + Math.sin(idle * 0.5 + i) * 0.03; }); },
     };
   };
 

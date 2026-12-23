@@ -10,7 +10,7 @@ number: 5
 excerpt: >-
   Is Jesus truly God? Long ago, bishops came by ship, by donkey and on foot to say what the Church believes. How we got the Creed, and why we still pray it. For kids.
 watch_id: history-nicaea-3d
-kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, christmas, after-christmas, life-of-jesus, ascension, pentecost, risen, the-church, how-we-live, mercy, sacraments, mary, heaven-home, doing-good, how-we-pray, hail-mary, jesus-prayer, the-rosary, history, peter-paul, nicaea]
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, christmas, after-christmas, life-of-jesus, ascension, pentecost, risen, the-church, how-we-live, mercy, sacraments, mary, heaven-home, doing-good, how-we-pray, hail-mary, jesus-prayer, the-rosary, history, peter-paul, constantine-free, nicaea]
 kicker: The Early Church · Lesson 5
 voice:
   speaker: "qwen:history"
@@ -84,7 +84,7 @@ stage:
         h-r4: { body: man-beard, figure: early-bishop-old-idle, mark: r4, look: { eyes: "#2a1a10", skin: "#d8a878", chasuble: "#3f8a5a" } }
         writer: { body: man, figure: early-bishop-shaven-idle, mark: writer, pose: hold-out, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#8a5a3a" } }
         h-ath: { body: man, figure: athanasius-idle, mark: ath, poses: { bless: athanasius-teach }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
-        emperor: { body: man, figure: man-idle, mark: emperor, recolor: { "#3399cc": skin }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878", shirt: "#6a2a8a", belt: "#e2b444", shoes: "#8a2430" } }   # stands in for `constantine-voxel-idle` of lesson 4
+        emperor: { body: man, figure: constantine-voxel-idle, mark: emperor, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#dba67c" } }
         s-l5: { body: man, figure: early-bishop-shaven-idle, mark: l5, pose: pray-standing, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#d8b080", chasuble: "#6a5aa8" } }
         s-l6: { body: man, figure: early-bishop-shaven-idle, mark: l6, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a36", chasuble: "#8a3a7a" } }
         s-l7: { body: man-beard, figure: early-bishop-idle, mark: l7, pose: think, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8b890", chasuble: "#2f7a50" } }
