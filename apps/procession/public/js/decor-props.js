@@ -7,6 +7,8 @@
 
 export const ROAD_X = 30.2, LAMP_X0 = 33.2, LAMP_X1 = 36.0, CAP_X0 = 32.7, CAP_X1 = 36.3, OVERHEAD_Y = 16, VERGE_X = 31.7, BEHIND_X = 37.2;
 
+import { ROAD_HOUSES, HOUSE_SCALE, housePalette } from "./town-houses.js";
+
 export const SKIN = ["#f1c9a0", "#d9a074", "#a96f4a", "#7a4a2e", "#f6d5b5"];
 export const HAIR = ["#3b2818", "#1d1612", "#7a4a22", "#c9953a", "#d8d0c4", "#8a3b1e"];
 export const CLOTH = ["#d9403a", "#2e6fb5", "#e3a52a", "#3b9a5a", "#7b5ca8", "#e87a9a", "#f4efe2", "#e0742a"];
@@ -32,8 +34,34 @@ export function onlooker(k, x, z, { face = 1, shirt, skin, hair, wave = false, h
   } else { k.S(0.7 * s, 2.0 * s, 0.7 * s, x - face * 1.1 * s, 2.3 * s, z, shirt); k.S(0.7 * s, 2.0 * s, 0.7 * s, x + face * 1.1 * s, 2.3 * s, z, shirt); }
 }
 
-/** A house whose wall faces the road: centre x, depth `d` along z. `face` is -1 for a house on the left of the road (looking +x). */
-export function house(k, x, z, { face = 1, w = 11, d = 12, h = 12, wall = "#f0e6d2", roof = "#b5433b", door = "#7a4a2a", glass = "#bfe3ff", lit = false, boxes = false, chimney = true } = {}) {
+/** A house whose wall faces the road: centre x, depth `d` along z. `face` is -1 for a house on the left of the road (looking +x).
+ * When his town houses are loaded (k.houses: town-houses.js), one of them stands there instead, in the same colors, its front
+ * where this house's road-facing wall would be, no wider along the road than `room`. Returns where its wall facing the road is
+ * (x) and how high it is. */
+export function house(k, x, z, { face = 1, w = 11, d = 12, h = 12, wall = "#f0e6d2", roof = "#b5433b", door = "#7a4a2a", glass = "#bfe3ff", lit = false, boxes = false, chimney = true, room = HOUSE_ROOM } = {}) {
+  const side = x < 0 ? -1 : 1, nearX = side * (Math.abs(x) - w / 2); // the wall nearest the road
+  room = Math.min(room, 2 * Math.min(z + 1, TILE + 1 - z)); // (and inside its tile)
+  const fits = k.houses ? ROAD_HOUSES.map((n) => k.houses[n]).filter((m) => m && m.w * HOUSE_SCALE <= room) : [];
+  if (fits.length) {
+    const m = k.pick(fits), across = m.d * HOUSE_SCALE;
+    const [, , high] = k.townHouse(m, nearX + side * (across / 2 + 0.2), z, { s: HOUSE_SCALE, pal: housePalette(m.palette, { wall, roof, door }), lit });
+    return { wallX: nearX + side * 0.2, h: high * 0.62 };
+  }
+  houseBoxes(k, x, z, { face, w, d, h, wall, roof, door, glass, lit, boxes, chimney });
+  return { wallX: nearX, h };
+}
+/** How wide (along the road) a town house may be: two to a tile (decor-stages.js houseRow). */
+export const HOUSE_ROOM = 23.5;
+const TILE = 48; // (decor-stages.js TILE_LEN: a tile's length along the road)
+/** A row of houses down one side of a tile: his town houses two to a tile (they're his people's size), else the three boxy ones. */
+export function houseRow(k, s, rows, opts) {
+  const town = !!k.houses && ROAD_HOUSES.some((n) => k.houses[n]);
+  const spots = town ? [[12, rows[0][1]], [36, rows[2]?.[1] ?? rows[0][1]]] : rows;
+  return spots.map(([z, h], i) => opts(z, h, i, town));
+}
+
+/** The stand-in house of boxes (until his town houses load). */
+function houseBoxes(k, x, z, { face, w, d, h, wall, roof, door, glass, lit, boxes, chimney }) {
   const fx = x - face * w / 2; // the wall facing the road
   k.S(w, h, d, x, 0, z, wall);
   // gable roof, three steps
