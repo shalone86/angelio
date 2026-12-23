@@ -2801,9 +2801,23 @@ def kneeling_robe(name):
 
 # Jesus on the donkey (Palm Sunday): his robe hangs down on both sides of its back. The donkey is `riding-donkey` in how-we-live.js.
 MAKERS["jesus-riding-idle"] = lambda: seated_robe("jesus-idle", 2, [(0, 2), (0, 3), (6, 2), (6, 3)], [(x, y) for x in range(0, 7) for y in (2, 3, 4)])
-MAKERS["jesus-riding-walk"] = lambda: seated_robe("jesus-walk", 2, [(0, 2), (0, 3), (6, 2), (6, 3)], [(x, y) for x in range(0, 7) for y in (2, 3, 4)])
+MAKERS["jesus-riding-walk"] = MAKERS["jesus-riding-idle"]   # the donkey walks, he sits: no swinging arms (Dec 23)
 # Holy Thursday: Peter sits on a stool, Jesus kneels before him to wash his feet
-MAKERS["peter-fisherman-sit"] = lambda: seated_robe("peter-fisherman-idle", 2, [(2, 1), (4, 1)], [(x, y) for x in (2, 3, 4) for y in (1, 2, 3)])
+def low_seat(name):
+    """A robed figure on a low stool, as his own sit pose has it: the row with the hands is the lap, the knees one voxel forward,
+    and two foot blocks under them (his note, Dec 23: a separate lap row made the body too long)."""
+    h, k, p, f = MAKERS[name]()
+    out = []
+    for g in f:
+        low = min(z for x, y, z, c in g); robe = next(c for x, y, z, c in g if z == low and c not in (SKIN, INSIDE))
+        lap = sorted((x, y) for x, y, z, c in g if z == low); front = min(y for x, y in lap); v = {(x, y, z): c for x, y, z, c in g if z > low}
+        for x, y in lap: v[(x, y, low + 1)] = robe; v[(x, y - 1, low + 1)] = robe
+        for x in (lap[0][0], lap[-1][0]): v[(x, front - 1, low)] = SKIN
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+MAKERS["peter-fisherman-sit"] = lambda: low_seat("peter-fisherman-idle")
 MAKERS["jesus-kneeling-idle"] = lambda: kneeling_robe("jesus-idle")
 
 if __name__ == "__main__":

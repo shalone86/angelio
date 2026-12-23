@@ -55,7 +55,7 @@ stage:
     forgive:
       set: forgiveness-sunday
       cast:
-        priest-f: { body: man-beard, figure: east-priest-idle, mark: pair-1l, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        priest-f: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: pair-1l, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#4a2a5a" } }
         f1: { body: woman, figure: woman-idle, mark: pair-1r, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         f2: { body: man-beard, figure: man-beard-idle, mark: pair-2l, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         f3: { body: child, figure: child-idle, mark: pair-2r, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#f0b632", shoes: "#3a2a20" } }
@@ -169,7 +169,7 @@ sections:
       - { at: They are fasting, dad-t: hands-back, mom-t: { pose: stand, head: ahead }, boy-t: { pose: stand, head: ahead }, girl-t: { pose: stand, head: ahead } }
       - { at: And see the box, camera: alms, boy-t: { pose: hold-out }, holds: { coin: boy-t } }
       - { at: Alms are, holds: { coin: none }, light: table.coin, boy-t: { pose: stand } }
-      - { at: You can do, camera: wide, girl-t: wave, dad-t: { head: right } }
+      - { at: You can do, camera: wide, girl-t: pray-standing, dad-t: { head: right } }
 
   - id: alms
     say: "What are alms? Gifts for people in need, a kind of soup, or a long nap?"

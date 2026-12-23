@@ -56,7 +56,7 @@ stage:
     branches:
       set: palm-church
       cast:
-        priest-b: { body: man-beard, figure: east-priest-idle, mark: priest-turn, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        priest-b: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-turn, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#3f8a48" } }
         b1: { body: child-girl, figure: child-girl-idle, mark: front-l, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
         b2: { body: child, figure: child-idle, mark: front-r, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
         b3: { body: woman, figure: woman-idle, mark: g1, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#7a2f3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
@@ -81,13 +81,13 @@ stage:
       set: good-friday
       cast:
         jesus-c: { body: man-beard, figure: jesus-crucified, mark: cross-jesus, still: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        mary-c: { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        mary-c: { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         john-c: { body: man, figure: john-fisherman-idle, mark: john, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
         magda-c: { body: woman, figure: mary-magdalene-idle, mark: woman-1, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
     shroud:
       set: shroud-church
       cast:
-        priest-s: { body: man-beard, figure: east-priest-idle, mark: priest-s, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        priest-s: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-s, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#4a2a5a" } }
         v1: { body: woman, figure: old-woman-idle, mark: kneeler, pose: kneel, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b085", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         v2: { body: man-beard, figure: man-beard-idle, mark: wait-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
         v3: { body: child-girl, figure: child-girl-idle, mark: wait-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }

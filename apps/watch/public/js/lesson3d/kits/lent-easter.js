@@ -12,7 +12,7 @@
 //   SETS["quiet-tomb"]         the closed tomb at evening. Marks: watch-1, watch-2. Shots: tomb, friends.
 //   SETS["new-fire"]           a Latin churchyard at night. Marks: priest-v, server-v, g1 …. Held: candle1 … candle8. Parts fire.flames, fire.candles. Shots: wide, faces.
 //   SETS["easter-vigil"]       the Latin church at night with the great candle. Marks: priest-v, pew-l, pew-l2, pew-r. Held: candle-a, candle-b, candle-c. Shot: candle.
-//   SETS["basket-blessing"]    the churchyard with Easter baskets on a long table. Marks: priest-k, k1 … k6. Shots: wide, bless, basket. Part baskets.egg.
+//   SETS["basket-blessing"]    the churchyard with Easter baskets on a long table. Marks: priest-k, k1 … k6. Shots: wide, bless, basket. Parts baskets.egg, baskets.water.
 //   SETS["red-sea"]            the sea standing up on both sides of a sandy path. Marks: moses, e1 … e6, e1-go, e2-go. Shots: wide, path. Part sea.part.
 //   PROPS: palm-branch, pussy-willow, alms-box, ash-dish, wash-basin, holy-shroud, paschal-candle, easter-basket, easter-egg, watering-can.
 (function (root) {
@@ -49,7 +49,7 @@
   const ashVox = () => { const v = new Vox(); disc(v, 4, 0, "#b8892a"); disc(v, 6, 1, "#c89a34"); disc(v, 7.3, 2, "#d9ac44", 5.6); disc(v, 7.3, 3, "#eac25c", 6.2); disc(v, 5.7, 2, (x, y, z) => pick(["#4a4644", "#56514e", "#3c3937"], x, y, z)); disc(v, 2.6, 3, (x, y, z) => pick(["#5e5956", "#4e4a47"], x, y, z)); return v; };
   const basinVox = () => { const v = new Vox(), C = mix("#b8683a", 0.06); disc(v, 8, 0, C); disc(v, 11, 1, C); disc(v, 13, 2, C, 9); disc(v, 14, 3, C, 11.6); disc(v, 14.6, 4, C, 12.6); disc(v, 15.3, 5, mix("#cf8450", 0.05), 12.9); disc(v, 12.7, 4, (x, y, z) => (hash(x >> 1, z >> 1) > 0.8 ? "#cdeefa" : pick(["#7cc4e4", "#86cce8", "#72bbdc"], x, 0, z))); disc(v, 11.6, 3, "#5aa4c8"); return v; };
   const towelVox = () => { const v = new Vox(); v.box(-7, 0, -5, 6, 1, 4, mix("#f4efe2", 0.02)); v.box(-7, 2, -5, 6, 3, 3, mix("#fbf8ee", 0.02)); for (const x of [-5, 4]) v.box(x, 0, -5, x, 3, 4, "#7a9ac0"); return v; };
-  const stoolVox = () => { const v = new Vox(), W = mix("#8a5a32", 0.07); v.box(-11, 11, -10, 10, 13, 9, W); for (const x of [-10, 7]) for (const z of [-9, 6]) v.box(x, 0, z, x + 2, 10, z + 2, "#6e4526"); for (const z of [-8, 7]) v.box(-8, 4, z, 7, 5, z, "#7a4e2c"); return v; };
+  const stoolVox = () => { const v = new Vox(), W = mix("#8a5a32", 0.07); v.box(-11, 5, -10, 10, 6, 9, W); for (const x of [-10, 7]) for (const z of [-9, 6]) v.box(x, 0, z, x + 2, 4, z + 2, "#6e4526"); return v; };
   // The shroud (plashchanytsia): Jesus laid out, sewn on deep red cloth with a gold border. Lies flat: x is its length, z its width.
   const shroudVox = () => {
     const v = new Vox(), W = 32, D = 17, RED = ["#7a1626", "#841a2c", "#701222"], put = (x, z, c, y = 1) => v.set(x, y, z, c);
@@ -117,9 +117,7 @@
     rock(-1.25, -1.7, 0.75, 0.9); rock(-0.55, -2.0, 0.45, 0.5); rock(1.9, -2.3, 0.95, 1.25); rock(2.7, -1.6, 0.4, 0.42); rock(-2.9, 0.1, 0.35, 0.34); rock(1.7, 0.9, 0.24, 0.22);
     for (const [x, z, s] of [[-2.2, -0.6, 1], [1.45, -0.5, 0.8], [3.2, 0.2, 1.1], [-3.5, -1.9, 1.2]]) for (let i = 0; i < 16; i++) { const a = hash(i, x * 10, 3) * 6.28, l = (0.2 + hash(i, z * 10, 5) * 0.22) * s; for (let k = 0; k <= 8; k++) { const q = k / 8; L.set(L.r(x + Math.cos(a) * l * q), L.r(l * 1.3 * Math.sin(q * 1.9)), L.r(z + Math.sin(a) * l * q), q > 0.6 && i % 3 === 0 ? "#8a9a5a" : pick(["#7a5a3a", "#6a4c30"], i, k)); } }
     scene.add(L.mesh(THREE));
-    const disk = fineLayer(0.18); for (let x = -7; x <= 7; x++) for (let y = -7; y <= 7; y++) if (Math.hypot(x, y) <= 6.6) disk.set(x, y + 20, 0, Math.hypot(x, y) > 5.4 ? "#ffe9a0" : "#fff6cc");
-    const s = disk.mesh(THREE, { cast: false, recv: false }); s.material = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false }); s.position.set(3.4, 0, -17); scene.add(s);
-    const warm = new THREE.PointLight("#ffd890", 0, 9, 1.2); warm.position.set(1.2, 2.2, 1.4); scene.add(warm); let k = 0; const place = () => { s.position.y = -0.2 + smooth(k) * 2.6; warm.intensity = 0.15 + smooth(k) * 0.45; }; place();
+    const warm = new THREE.PointLight("#ffd890", 0, 9, 1.2); warm.position.set(1.2, 2.2, 1.4); scene.add(warm); let k = 0; const place = () => { warm.intensity = 0.15 + smooth(k) * 0.45; }; place();
     return { ...base, marks: { ...base.marks, "pray-rock": { pos: [0.05, 0, -0.5], face: 0.12 } }, solids: [...(base.solids || []), [-1.25, -1.7, 1.4, 1.2, 0.9], [1.9, -2.3, 1.8, 1.5, 1.2]], solidNames: [...(base.solidNames || []), "a rock", "a rock"],
       shots: { ...base.shots, wide: { pos: [0.4, 1.75, 5.0], look: [0.15, 1.15, -2.0] }, pray: { pos: [0.75, 1.15, 2.5], look: [0.05, 0.72, -0.6] } },
       parts: { ...base.parts, "desert.sun": { fade: 9, set(v) { k = v; place(); } } } };
@@ -241,9 +239,16 @@
     const more = eggVox("#d8453c", "#ffffff"), blue = eggVox("#3f6fb0", "#f4d060"); at(scene, skin(THREE, more, 0.0125), X - 0.6, H, Z + 0.28); at(scene, skin(THREE, blue, 0.0125), X + 0.02, H, Z + 0.1); at(scene, skin(THREE, eggVox("#c8322c", "#ffe48a"), 0.0125), X + 0.12, H, Z + 0.3);
     const marks = { ...base.marks, "priest-k": P(X + 0.33, -0.85, 0), k1: P(-1.75, 0.45, 1.0), k2: P(-2.1, -0.95, 0.6), k3: P(2.05, 0.45, -1.0), k4: P(2.65, -1.0, -0.7), k5: P(-1.0, -0.95, 0.4), k6: P(1.65, -1.0, -0.5) }, feet = ["priest-k", "k1", "k2", "k3", "k4", "k5", "k6"].map((n) => marks[n].pos);
     for (const o of scene.children) { const g = o.geometry?.parameters; if (o.isMesh && g?.width <= 0.12 && g.height <= 0.14 && o.position.y < 0.2 && (feet.some((p) => Math.hypot(o.position.x - p[0], o.position.z - p[2]) < 0.5) || (Math.abs(o.position.x - X) < W + 0.12 && Math.abs(o.position.z - Z) < 0.55))) o.visible = false; }
+    // holy water: each time his arm comes down (his second frame, every 1.2 s) drops fly from the sprinkler over the baskets
+    const wet = new THREE.MeshLambertMaterial({ color: "#7cc4ee", emissive: new THREE.Color("#2a6a98"), transparent: true, opacity: 0.95 }), PK = marks["priest-k"].pos; let blessing = 0;
+    const drops = Array.from({ length: 42 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.036, 0.036), wet); m.scale.setScalar(0.75 + hash(i, 5) * 0.7); m.visible = false; scene.add(m); return m; });
+    const water = (idle) => drops.forEach((m, i) => {
+      const k = ((idle % 1.2) - 0.6 - hash(i, 8) * 0.12) / 0.45, tx = X - 1.05 + hash(i, 1) * 2.1, tz = Z - 0.28 + hash(i, 2) * 0.6, sx = PK[0] - 0.36, sz = PK[2] + 0.5; m.visible = blessing > 0 && blessing < 1 && k > 0 && k < 1; if (!m.visible) return;
+      m.position.set(sx + (tx - sx) * k, 0.62 + (H + 0.08 - 0.62) * k + Math.sin(k * Math.PI) * (0.17 + hash(i, 3) * 0.15), sz + (tz - sz) * k);
+    });
     return { ...base, marks, solids: [...base.solids, [X, Z, W * 2, 0.8, 0.5]], solidNames: [...base.solidNames, "the table"], shots: { ...base.shots, wide: { pos: [0.55, 1.95, 6.6], look: [0.12, 1.5, -2.0] }, bless: { pos: [0.45, 1.9, 4.4], look: [0.14, 0.75, -0.3] }, basket: { pos: [0.5, 1.4, 2.0], look: [0.28, 0.6, 0.0] } },
-      parts: { ...base.parts, "baskets.egg": { fade: 5.2, set(v) { k = v; } } },
-      tick(t, idle, since) { base.tick?.(t, idle, since); const w = k > 0.22 && k < 0.5 ? Math.sin(k * 130) * 0.09 : 0, o = smooth((k - 0.5) / 0.2), u = smooth((k - 0.55) / 0.3); egg.rotation.z = w; hi.position.set(o * 0.17, Math.sin(o * Math.PI) * 0.14 - o * 0.112, o * 0.02); hi.rotation.z = -o * 0.35; chick.visible = o > 0; chick.position.y = 0.015 + u * 0.075 + (u >= 1 ? Math.abs(Math.sin(idle * 3)) * 0.012 : 0); } };
+      parts: { ...base.parts, "baskets.egg": { fade: 5.2, set(v) { k = v; } }, "baskets.water": { fade: 5.4, set(v) { blessing = v; } } },
+      tick(t, idle, since) { base.tick?.(t, idle, since); water(idle); const w = k > 0.22 && k < 0.5 ? Math.sin(k * 130) * 0.09 : 0, o = smooth((k - 0.5) / 0.2), u = smooth((k - 0.55) / 0.3); egg.rotation.z = w; hi.position.set(o * 0.17, Math.sin(o * Math.PI) * 0.14 - o * 0.112, o * 0.02); hi.rotation.z = -o * 0.35; chick.visible = o > 0; chick.position.y = 0.015 + u * 0.075 + (u >= 1 ? Math.abs(Math.sin(idle * 3)) * 0.012 : 0); } };
   };
   SETS["red-sea"] = function (THREE, scene) {
     scene.background = new THREE.Color("#a8d4ec"); scene.fog = new THREE.Fog("#d8e6e4", 16, 44);

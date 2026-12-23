@@ -1069,7 +1069,9 @@
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
     let frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     // `bob: true` on a cast entry: his idle moves (a flame) but the head never dips, so each frame is followed by its bob
-    if (opts.bob) { const g = grownUp(frames[0], opts.eyes); frames = frames.flatMap((f) => [f, bobOf(f, opts.eyes, g) ?? f]); }
+    // (not when his file already dips it: twice sinks him into the floor, his note, Dec 23)
+    const eyeTop = (f) => Math.max(...f.filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()).map((c) => c[1])), dips = frames.length > 1 && frames.some((f) => eyeTop(f) !== eyeTop(frames[0]));
+    if (opts.bob && !dips) { const g = grownUp(frames[0], opts.eyes); frames = frames.flatMap((f) => [f, bobOf(f, opts.eyes, g) ?? f]); }
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
     const tall = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const V = FIG_V * size * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1), geo = new THREE.BoxGeometry(V, V, V), m4 = new THREE.Matrix4(), col = new THREE.Color();

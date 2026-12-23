@@ -66,7 +66,7 @@ stage:
     east:
       set: forgiveness-sunday
       cast:
-        priest-e: { body: man-beard, figure: east-priest-idle, mark: pair-1l, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        priest-e: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: pair-1l, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#d8b04a" } }
         e1p: { body: woman, figure: woman-veil-idle, mark: pair-2l, pose: pray-standing, recolor: { "#f4efe6": "#a83a4a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e2b085", dress: "#6a3a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
         e2p: { body: man-beard, figure: joseph-idle, mark: pair-3r, pose: pray-standing, recolor: { "#b8863b": "#3f6a8a", "#3f6b4a": "#e0d0a8" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
         e3p: { body: child, figure: samuel-idle, mark: pair-1r, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#e2b085" } }

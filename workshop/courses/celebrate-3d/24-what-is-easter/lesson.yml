@@ -60,7 +60,7 @@ stage:
     pascha:
       set: easter-church-night
       cast:
-        priest-p: { body: man-beard, figure: east-priest-idle, mark: priest, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        priest-p: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
         server-1: { body: child, bob: true, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
         server-2: { body: child, bob: true, figure: server-candle-idle, mark: server-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
         n1: { body: woman, figure: woman-idle, mark: g1, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a2f3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
@@ -85,7 +85,7 @@ stage:
     baskets:
       set: basket-blessing
       cast:
-        priest-k: { body: man-beard, figure: east-priest-sprinkle, mark: priest-k, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        priest-k: { body: man-beard, figure: east-priest-sprinkle, recolor: { "#ffff33": "#d4a436" }, mark: priest-k, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
         k1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#6ab0d8", shoes: "#3a2a20" } }
         k2: { body: woman, figure: woman-idle, mark: k2, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         k3: { body: child, figure: child-idle, mark: k3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f0b632", shoes: "#3a2a20" } }
@@ -220,7 +220,7 @@ sections:
   - id: explain-4
     say: "Look at all the baskets! Many families bring their Easter food to church, and the priest blesses it. There is sweet bread, and butter, and bright red eggs. An egg looks quiet, like a tomb. But then, crack! Out comes new life! It reminds us that Jesus is alive."
     cues:
-      - { at: Many families, camera: bless, k1: { head: ahead }, k3: { head: down } }
+      - { at: Many families, camera: bless, light: baskets.water, k1: { head: ahead }, k3: { head: down } }
       - { at: There is sweet, camera: basket }
       - { at: An egg looks, light: baskets.egg }
       - { at: It reminds, camera: bless, k1: wave, k3: { head: ahead } }

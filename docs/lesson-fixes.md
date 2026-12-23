@@ -211,3 +211,8 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Jesus walks with steps: `jesus-walk` (and `old-woman-walk`). `lesson-clip-check` now also finds people standing in rocks, hedges and mangers (the shepherds at Bethlehem, The Rosary, Dec 23).
 - The walls and the little table of a Byzantine church have painted icons too (saints and feasts, `icon-screen.js`). A real picture of an icon (`tetrapod` with an `image:`) always stays. The table's icon fits the scene; `feast: icon-…` on the place chooses another. (Dec 23, 2026)
 - The lintel of the Jerusalem gate flickered (Saint Stephen): its underside was level with the stones above it. After any change to a shared place, run `lesson-flicker-look.cjs` on the lessons that use it. (Dec 23, 2026)
+- Never a double dip: his own idle files already bob, so `bob: true` is only for figures whose frames keep the head still (the engine now skips it otherwise) (his note, Dec 23).
+- A robed figure on a stool uses `low_seat()` (tools/char-variation.py): his sit pose with two foot blocks under the knees, on a stool one voxel high; no extra lap row (his note, Dec 23).
+- Mary has no halo at the cross. No sun disk in the desert. A long-haired girl's `wave` from the side looks like a loose voxel: use another pose (his notes, Dec 23).
+- A priest blessing with a sprinkler has water flying each time his arm comes down (`baskets.water`) (his note, Dec 23).
+- A Byzantine priest at church is `east-priest-phelonion-idle` with the lesson 20 recolor; plain `east-priest-idle` glows yellow (Dec 23).
