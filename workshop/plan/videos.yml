@@ -6,7 +6,7 @@
 #   id        its lesson id in Watch & Sing (a redo keeps the old video's id, so links and stars keep working)
 #   title     what it's called
 #   course    the workshop course it's made in (courses/<course>/)
-#   era       Church history only: which of the four eras it's in (courses: history: eras)
+#   era       Church history only: which of the four era series it's in (courses: history: eras)
 #   replaces  the old Watch & Sing video(s) on the same subject. None are hidden or deleted: they stay in Classic Videos
 #             (his decision, Dec 22, 2026)
 #   old       the old script(s) to start from (plan/old-scripts/<id>.txt), when it isn't the same as `replaces`
@@ -27,15 +27,17 @@ courses:
   history:
     title: "The Church Through the Ages"
     pillar: history
-    # Four eras, each with its own host (computer voice for now, no names yet). His picks, Dec 23, 2026: 2 men and
-    # 2 women, 2 East and 2 West. The modern host is a monk, not a priest, "I'm afraid using a priest sends the message
-    # that this has church authority". The stops stay one list in time order, so a timeline game can still run across
-    # all 27.
+    host: Grandpa   # his pick, Dec 23, 2026: Grandpa, already made in another chat, hosts all four era series
+    # Four eras, each its own series with its own finish line, under Church History (his pick, Dec 23, 2026). Grandpa
+    # tells every one like family history, with one guest per era in his stories (computer voice for now, no names
+    # yet): 2 men and 2 women, 2 East and 2 West. The modern guest is a monk, not a priest, "I'm afraid using a priest
+    # sends the message that this has church authority". The stops stay one list in time order, so a timeline game can
+    # still run across all 27.
     eras:
-      - {id: early, title: "Early Church", stops: "Pentecost to Saint Patrick", host: "A desert mother in Egypt: a hermit near Saint Anthony, calm and wise (woman, East)"}
-      - {id: middle, title: "Middle Ages", stops: "Saint Benedict to Saint Thomas Aquinas", host: "An Irish monk scribe: copies the Gospels by candlelight and walks to teach (man, West)"}
-      - {id: missions, title: "Missions and Reform", stops: "Our Lady of Guadalupe to Saint Kateri", host: "A mission sister in Mexico: teaches children near Tepeyac after Guadalupe (woman, West)"}
-      - {id: modern, title: "Modern", stops: "Saint Thérèse to today", host: "A Greek Catholic monk under communism: keeps the faith in secret, hiding icons and holy books (man, East)"}
+      - {id: early, title: "Early Church", stops: "Pentecost to Saint Patrick", guest: "A desert mother in Egypt: a hermit near Saint Anthony, calm and wise (woman, East)"}
+      - {id: middle, title: "Middle Ages", stops: "Saint Benedict to Saint Thomas Aquinas", guest: "An Irish monk scribe: copies the Gospels by candlelight and walks to teach (man, West)"}
+      - {id: missions, title: "Missions and Reform", stops: "Our Lady of Guadalupe to Saint Kateri", guest: "A mission sister in Mexico: teaches children near Tepeyac after Guadalupe (woman, West)"}
+      - {id: modern, title: "Modern", stops: "Saint Thérèse to today", guest: "A Greek Catholic monk under communism: keeps the faith in secret, hiding icons and holy books (man, East)"}
   # Side series (owner, Dec 16, 2026): beyond the main "whole Catechism" set (about 30 core videos, which stays the
   # heart of it). Made in code (3D lessons), so they cost little to add. East and West each get their own walk-through.
   feasts: {title: "Feasts and Fasts, East and West", pillar: side}
