@@ -1,0 +1,292 @@
+# "How We Celebrate" lesson 21, a 3D click-along (Dec 2026). It cuts away to the door, the altar, the tabernacle and
+# the statue of Mary in a Latin church, and to the icons of a Byzantine church.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "Inside a Church"
+slug: inside-a-church
+status: draft
+course: celebrate-3d
+number: 21
+excerpt: >-
+  Holy water, the altar, the little red lamp, statues and icons: what we see in a church, and why we kneel and bow. For kids.
+watch_id: inside-a-church-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, sign-of-the-cross, church-life]
+kicker: How We Celebrate · Church
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+music: { song: amazing-grace-lofi, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "Inside a"
+  title: "Church"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.05, 0, 0.1], face: 0.4, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e88aa8", shoes: "#3a2a20" } }
+    - { figure: child-idle, size: 1.25, pos: [1.05, 0, 0.1], face: -0.4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+    - { kit: latin-tabernacle, scale: 1.0, pos: [0.0, 0.0, -0.2] }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child-girl, figure: child-girl-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e88aa8", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#5a9ad0", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "Inside a Church", hidden: true }
+  away:
+    door:
+      set: holy-water-door
+      season: green
+      cast:
+        mo: { body: woman, figure: woman-idle, mark: in-l, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        da: { body: man-beard, figure: man-beard-idle, mark: in-r, recolor: { "#3399cc": skin }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#e2b085", shirt: "#7a5a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ki: { body: child, figure: child-idle, mark: in-kid, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+    west:
+      set: church-tour
+      cast:
+        a1: { body: woman, figure: woman-idle, mark: adore-1, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a3a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        a2: { body: child, figure: child-idle, mark: adore-2, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        a3: { body: man, figure: man-idle, mark: adore-3, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e2b888", shirt: "#3a5a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        st1: { body: child-girl, figure: child-girl-idle, mark: by-mary, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
+        st2: { body: man, figure: old-man-idle, mark: by-mary-2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    east:
+      set: icon-kiss
+      props:
+        tet: { kit: tetrapod, mark: tetrapod, image: picture }
+      cast:
+        gr: { body: woman, figure: old-woman-idle, mark: kisser, pose: hands-back, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        bo: { body: child, figure: child-idle, mark: wait-1, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        wo: { body: woman, figure: woman-idle, mark: wait-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    bow:
+      set: icon-kiss
+      cast:
+        bw: { body: man-beard, figure: man-beard-idle, mark: bower, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. God's house
+  - id: lead-1
+    say: >-
+      God is everywhere! But did you know he also has a special house? It's a church! And it isn't only for grown-ups. The Catechism says that the church is
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
+      - { at: It's a church, go: west, camera: wide }
+      - { at: The Catechism, go: home, camera: dad, dad: point }
+
+  - id: quote-1
+    say: the house of all God's children, open and welcoming.
+    quote: { cite: Catechism 1186, highlight: "all God's children" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      So let's go in! In a Roman Catholic church, there is holy water by the door. We dip our fingers in it, and we make the sign of the cross. It helps us remember our Baptism. Then we use quiet voices, because this is a house for praying.
+    cues:
+      - { at: 0, go: door, camera: water }
+      - { at: We dip, da: reach, ki: { head: up-right } }
+      - { at: and we make, mo: cross, da: cross, ki: cross }
+      - { at: Then we use, mo: hands-back, da: stand, ki: pray-standing }
+
+  - id: water
+    say: "What does the holy water help us remember? A trip to the beach, our Baptism, or washing the dishes?"
+    ask:
+      choose:
+        - { text: "A trip to the beach", say: "A trip to the beach" }
+        - { text: "Our Baptism", say: "our Baptism" }
+        - { text: "Washing the dishes", say: "washing the dishes" }
+      answer: 2
+      recap: { say: "What does the holy water help us remember? A trip to the beach, our Baptism, or washing the dishes?", q: "What does the holy water help us remember?", cues: [{ at: 0, dad: stand, kid: think }, { at: or washing, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }]
+
+  # 2. The altar and the tabernacle
+  - id: lead-2
+    say: >-
+      Our Baptism! Now, look up at the front. Do you see the big table? It's called the altar. The Catechism says the altar is
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Do you see, go: west, camera: sanctuary, a1: stand }
+
+  - id: quote-2
+    say: the center of the church
+    quote: { cite: Catechism 1182, highlight: "the center" }
+    cues:
+      - { at: 0, camera: sanctuary, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      At the altar, the bread and wine become the Body and Blood of Jesus. Now look behind it. Do you see the gold box? It's called the tabernacle, and Jesus is there, in the Eucharist! And a little red lamp burns beside it, day and night. It tells everyone, Jesus is here!
+    cues:
+      - { at: 0, camera: altar }
+      - { at: Now look, camera: tabernacle }
+      - { at: And a little red, camera: lamp }
+
+  - id: lamp
+    say: "What does the little red lamp tell us? Jesus is here, it's time for bed, or stop the car?"
+    ask:
+      choose:
+        - { text: "Jesus is here", say: "Jesus is here" }
+        - { text: "It's time for bed", say: "it's time for bed" }
+        - { text: "Stop the car", say: "stop the car" }
+      answer: 1
+      recap: { say: "What does the little red lamp tell us? Jesus is here, it's time for bed, or stop the car?", q: "What does the little red lamp tell us?", cues: [{ at: 0, dad: hands-back, kid: stand }, { at: or stop, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: stand, head: ahead } }]
+
+  # 3. We kneel and bow
+  - id: lead-3
+    say: >-
+      Jesus is here! So we show him our love, even with our knees! The Catechism calls it
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: hands-back }
+      - { at: The Catechism, camera: dad, dad: point }
+
+  - id: quote-3
+    say: genuflecting or bowing deeply as a sign of adoration of the Lord
+    quote: { cite: Catechism 1378, highlight: "adoration of the Lord" }
+    cues:
+      - { at: 0, go: west, camera: adore, card: quote, a1: kneel }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      To genuflect means to go down on one knee. Roman Catholics do it in front of the tabernacle. Byzantine Catholics bow down low, and make the sign of the cross. Both of them are saying, Jesus, you are God, and I love you!
+    cues:
+      - { at: 0, camera: adore }
+      - { at: Byzantine, go: bow, camera: bow, bw: { pose: hands-back, head: down } }
+      - { at: and make, bw: { pose: cross-east, head: down } }
+      - { at: Both of them, go: home, camera: wide, dad: pray-standing, kid: pray-standing }
+
+  - id: kneel
+    say: "What does it mean to genuflect? To jump up high, to spin around, or to go down on one knee?"
+    ask:
+      choose:
+        - { text: "To jump up high", say: "To jump up high" }
+        - { text: "To spin around", say: "to spin around" }
+        - { text: "To go down on one knee", say: "to go down on one knee" }
+      answer: 3
+      recap: { say: "What does it mean to genuflect? To jump up high, to spin around, or to go down on one knee?", q: "What does it mean to genuflect?", cues: [{ at: 0, dad: point, kid: hands-back }, { at: or to go, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: point, kid: { pose: hands-back, head: ahead } }]
+
+  # 4. Statues and icons
+  - id: lead-4
+    say: >-
+      To go down on one knee! Now look around at all the art! Some churches have statues. Byzantine churches have icons, holy pictures of Jesus and his saints. But do we worship a statue, or a picture? No! The Catechism says
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Some churches, go: west, camera: mary }
+      - { at: Byzantine, go: bow, camera: screen }
+      - { at: But do we, go: home, camera: dad, dad: { pose: arms-crossed } }
+
+  - id: quote-4
+    say: whoever venerates an image venerates the person portrayed in it.
+    quote: { cite: Catechism 2132, highlight: "the person portrayed" }
+    cues:
+      - { at: 0, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      To venerate means to show love and honor. It's like a photo of your grandma. When you kiss the photo, you love your grandma, not the paper! So when we light a candle by a statue, or kiss an icon, we are loving the person in it. But we worship only God.
+    cues:
+      - { at: 0, camera: dad, dad: hands-back }
+      - { at: It's like, camera: wide, kid: { pose: hold-close } }
+      - { at: So when, go: west, camera: rack }
+      - { at: or kiss, go: east, camera: kiss, gr: { pose: pray-standing, head: down } }
+      - { at: But we, go: home, camera: dad, dad: point }
+
+  - id: icon
+    say: "When we kiss an icon, who are we loving? The paint, the person in the picture, or the wall?"
+    ask:
+      choose:
+        - { text: "The paint", say: "The paint" }
+        - { text: "The person in the picture", say: "the person in the picture" }
+        - { text: "The wall", say: "the wall" }
+      answer: 2
+      recap: { say: "When we kiss an icon, who are we loving? The paint, the person in the picture, or the wall?", q: "When we kiss an icon, who are we loving?", cues: [{ at: 0, dad: think, kid: hands-back }, { at: or the wall, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }]
+
+  # teach: the child is the teacher
+  - id: teach
+    say: >-
+      The person in the picture! Now you're the teacher. Your class wants to know what a church is. Which sentence goes on the board? A church is God's house, a church is a playground, or a church is a grocery store?
+    ask:
+      choose:
+        - { text: "A church is God's house.", say: "A church is God's" }
+        - { text: "A church is a playground.", say: "a church is a play" }
+        - { text: "A church is a grocery store.", say: "or a church" }
+      answer: 1
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? We worship statues."
+        q: "True or false? We worship statues."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: statues, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+      - { at: or a church, s2: hands-back }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: hands-back, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: Great remembering! Next time you're in church, can you find the little red lamp? Tell Jesus hello! See you next time!
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: Tell Jesus, dad: point, kid: hands-back }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: ccc-a, label: "Catechism of the Catholic Church (1179-1186)", url: "https://www.vatican.va/archive/ENG0015/__P3A.HTM" }
+  - { id: ccc-b, label: "Catechism of the Catholic Church (1356-1381)", url: "https://www.vatican.va/archive/ENG0015/__P41.HTM" }
+  - { id: ccc-c, label: "Catechism of the Catholic Church (2129-2132)", url: "https://www.vatican.va/archive/ENG0015/__P7F.HTM" }
+  - { id: ccc-d, label: "Catechism of the Catholic Church (1145-1162)", url: "https://www.vatican.va/archive/ENG0015/__P38.HTM" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+
+claims:
+  - says: "A church is the house of God and of his children, and holy water reminds us of Baptism."
+    in: [lead-1, quote-1, explain-1, water]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1186", text: "the house of all God's children, open and welcoming." }
+      - { from: ccc-a, cite: "Catechism 1185", text: 'for fostering remembrance of the baptismal promises (holy water font)' }
+  - says: "The altar is the center of the church. Jesus is present in the tabernacle."
+    in: [lead-2, quote-2, explain-2, lamp]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1182", text: 'the center of the church' }
+      - { from: ccc-a, cite: "Catechism 1183", text: 'adoration before the Lord really present in the Blessed Sacrament' }
+    note: "The lamp that burns by the tabernacle: General Instruction of the Roman Missal, 316."
+  - says: "We genuflect or bow deeply to adore the Lord."
+    in: [lead-3, quote-3, explain-3, kneel]
+    quotes:
+      - { from: ccc-b, cite: "Catechism 1378", text: 'genuflecting or bowing deeply as a sign of adoration of the Lord' }
+      - { from: cop, cite: "Christ – Our Pascha 586", text: 'from the waist, the faithful venerate the icon and cross with a kiss' }
+  - says: "We honor the person shown in an image. We worship God alone."
+    in: [lead-4, quote-4, explain-4, icon]
+    quotes:
+      - { from: ccc-c, cite: "Catechism 2132", text: 'whoever venerates an image venerates the person portrayed in it.' }
+      - { from: ccc-c, cite: "Catechism 2132", text: 'not the adoration due to God alone' }
+      - { from: cop, cite: "Christ – Our Pascha 591", text: 'the honour that we render' }

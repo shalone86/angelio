@@ -1974,6 +1974,7 @@ def pray(frames, how):
 ONE_ARM = {  # one arm at a time, as (dx out from the shoulder, dy, dz) for the shoulder sleeve, the lower sleeve and the hand
     "bless": [(0, 0, 0), (1, 0, 0), (1, 0, 1)],          # elbow out, the hand raised beside the head: in front of the face it merged with the cheek (his note)
     "teach": [(0, 0, 0), (1, 0, 0), (1, 0, 1)],          # elbow out, the hand up beside the head (speaking to a crowd)
+    "lay": [(0, 0, 0), (1, -1, 1), (1, -2, 2)],          # the arm up and forward, the hand coming down on somebody's head (an ordination)
     "offer": [(0, 0, 0), (0, -1, 0), (0, -2, 0)],        # the arm held out forward, the hand open
 }
 
@@ -2555,6 +2556,15 @@ def _pray_variant(kind, pose="idle"):
 
 PRAYERS = ("mother", "granny", "nun", "monk", "worker", "traveler")
 MAKERS.update({f"candle-helper-{k}-{pose}": (lambda k=k, pose=pose: candle_helper(k, pose)) for k in HELPERS for pose in ("idle", "walk")})
+def deacon(pose="idle"):
+    """A deacon in church, his hands free: the candle rack's deacon without the lighter (Bishops, Priests and Deacons, Dec 23, 2026)."""
+    h, k, p, fs = clergy([SURPLICE] * 4, "#e0b84a", pose=pose)
+    return h, k, p, _add_prop(fs, lambda f: (lambda top: {(2, 3, top - 1): GOLD, (3, 3, top - 2): GOLD, (4, 3, max(1, top - 3)): GOLD})(head_at(f)[0] - 3))
+
+
+MAKERS["deacon-idle"] = deacon
+MAKERS["bishop-mass-ordain"] = lambda: with_hat(lambda: (lambda m: (*m[:3], arms(m[3], "lay", "lay")))(recolor_top("priest-mass-idle", lambda *a: a[3])), "mitre-west")   # both hands on the man he ordains
+MAKERS["east-bishop-liturgy-ordain"] = lambda: with_hat(lambda: (lambda m: (*m[:3], arms(m[3], "lay", "lay")))(recolor_top("east-priest-phelonion-idle", omophorion)), "mitre-east")
 MAKERS.update({f"candle-helper-{k}-light": (lambda k=k: candle_helper(k, "light")) for k in ("girl", "bell", "sacristan")})
 MAKERS.update({f"pray-{k}-{pose}": (lambda k=k, pose=pose: pray_variant(k, pose)) for k in PRAYERS for pose in ("idle", "walk", "kneel")})
 

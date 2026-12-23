@@ -129,7 +129,7 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
 // Made by tools/lesson3d-sync.mjs from workshop/three/page.html: don't edit here. Loads the lesson file (?src=), then
 // three.js, the engine, the lesson's kits and the player, all from this app (so a saved trip plays it offline).
 (async () => {
-  const KITS = ["advent","after-christmas","ascension","believe","christmas-date","christmas","doing-good","east","epiphany","glory-be","hail-mary","healing-and-marriage","heaven-home","how-we-live","how-we-pray","jesse-tree","latin","life-of-jesus","mary","mercy","midnight-mass","nicholas","our-father","pentecost","philips-fast","places-bible","places-world","places","risen","sacraments","sign-of-the-cross","the-church","the-cross","theophany","three-kings","town","ways-to-pray","what-is-prayer"];
+  const KITS = ["advent","after-christmas","ascension","believe","christmas-date","christmas","church-life","doing-good","east","epiphany","glory-be","hail-mary","healing-and-marriage","heaven-home","how-we-live","how-we-pray","jesse-tree","latin","life-of-jesus","mary","mercy","midnight-mass","nicholas","our-father","pentecost","philips-fast","places-bible","places-world","places","risen","sacraments","sign-of-the-cross","the-church","the-cross","theophany","three-kings","town","ways-to-pray","what-is-prayer"];
   const src = new URLSearchParams(location.search).get("src") || "";
   const fail = (m) => { const d = document.getElementById("err"); d.hidden = false; d.textContent = m; try { parent.postMessage({ three: "error", message: m }, location.origin); } catch (e) {} };
   if (!/^media\/[\w./-]+\.json$/.test(src) || src.includes("..")) return fail("This lesson can't be found.");
