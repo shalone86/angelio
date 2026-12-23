@@ -271,7 +271,6 @@ sections:
       - { at: acting, pr-u: hold-out }
       - { at: through the priest, holds: { chalice: none } }
       - { at: It still looks, pr-u: pray-standing }
-      - { at: But now it is, go: altar, camera: over }
       - { at: And then we all, go: home, camera: dad, dad: hands-back }
       - { at: Amen, camera: wide, dad: point, kid: hands-back }
 

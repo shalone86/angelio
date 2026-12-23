@@ -1492,7 +1492,7 @@ lesson wants it and uses a stand-in until it's made.
 - `wake-tap`: Wake tap (built in code; Lesson: The Days After Christmas (celebrate-3d))
 - `water-blessing`: Water blessing (built in code; Lesson: What Is Theophany? (celebrate-3d))
 
-## Places (325)
+## Places (326)
 
 - `a-frame-house`: A frame house (pixel art; not used yet)
 - `altar-close`: Altar close (built in code; Lesson: The Our Father (pray-3d))
@@ -1673,6 +1673,7 @@ lesson wants it and uses a stand-in until it's made.
 - `mary-heaven`: Mary heaven (built in code; Lesson: Who Is the Virgin Mary? (believe-3d))
 - `mary-home`: Mary home (built in code; Lesson: Who Is the Virgin Mary? (believe-3d))
 - `mary-room`: Mary room (built in code; Lesson: Who Is the Virgin Mary? (believe-3d))
+- `mass-altar`: Mass altar (built in code; Lesson: A Walk Through the Mass (celebrate-3d))
 - `mass-today`: Mass today (built in code; Lesson: The Ten Commandments: Loving God (live-3d), Lesson: Why Did Jesus Die on the Cross? (believe-3d))
 - `mass-walk`: Mass walk (built in code; Lesson: A Walk Through the Mass (celebrate-3d))
 - `mass-word`: Mass word (built in code; Lesson: A Walk Through the Mass (celebrate-3d))

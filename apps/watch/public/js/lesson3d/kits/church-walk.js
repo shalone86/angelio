@@ -76,7 +76,7 @@
     for (const [x, y, z, c] of G.m.values()) { if (x > 2 && y > 0) cup.set(x - 9, y, z, c); else if (y < 3) cloth.set(x, y, z, c); }
     const cm = cloth.mesh(THREE, S); cm.position.set(0, Y, Z); scene.add(cm);
     const host = heldVox(THREE, scene, wafer(), 0.0098), chalice = heldVox(THREE, scene, cup, S, [9.5 * S, Y + S, Z + 0.5 * S]);
-    host.traverse((o) => { if (o.material?.emissive) o.material.emissive = new THREE.Color("#2a2620"); });
+    host.traverse((o) => { if (o.material?.emissive) o.material.emissive = new THREE.Color("#4a463a"); });
     host.userData.home = host.userData.rest = [-7.5 * S, Y + 3 * S + 0.0125, Z + 0.5 * S];
     for (const g of [host, chalice]) { g.userData.back = true; g.userData.turn = 0; g.userData.arc = [0.06, 0.05]; }
     host.userData.grip = [0, 0.02, 0.03]; chalice.userData.grip = [0, -0.06, 0.02];
