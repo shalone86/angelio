@@ -122,7 +122,7 @@ sections:
   # 2. Jesus is there
   - id: lead-2
     say: >-
-      Only God! And Jesus shared this gift with his apostles. Today, priests forgive sins in his name. This sacrament is called Confession. In a Byzantine church, the priest tells us that when we confess,
+      Only God! And Jesus shared this gift with his apostles. Today, Jesus forgives our sins through his priests. This sacrament is called Confession. In a Byzantine church, the priest tells us that when we confess,
     cues:
       - { at: 0, camera: wide, dad: stand, kid: stand }
       - { at: Today, camera: dad, dad: point }
@@ -289,7 +289,7 @@ claims:
       - { from: ccc-a, cite: "Catechism 1440", text: 'Sin is before all else an offense against God, a rupture of communion with him.' }
       - { from: cop, cite: "Christ – Our Pascha 462", text: 'To the man presented to Christ by his friends who lowered him through the ceiling' }
     note: "Mark 2:1-12."
-  - says: "Priests forgive sins in the name of Jesus, who is present in Confession."
+  - says: "Jesus forgives sins through his priests, and he is present in Confession."
     in: [lead-2, quote-2, explain-2, where]
     quotes:
       - { from: ccc-a, cite: "Catechism 1441", text: 'he gives this power to men to exercise in his name' }
