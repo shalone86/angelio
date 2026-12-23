@@ -131,7 +131,7 @@ sections:
       - { at: 0, dad: stand, kid: think }
 
   - id: lead-2
-    say: "Pascha! Now, how old is this feast? Very old! When Saint John the apostle was old, he taught a young man named Polycarp. Later, Bishop Polycarp went to Rome to see the pope. He told the pope that he kept the feast the way it was always"
+    say: "Pascha! Now, how old is this feast? Very old! When Saint John the apostle was old, he taught a young man named Polycarp. Later, Bishop Polycarp went to Rome to see the pope. He told the pope that this holy feast was always"
     cues:
       - { at: 0, camera: wide, dad: stand, kid: stand }
       - { at: Very, dad: { pose: think }, kid: hands-back }
@@ -165,7 +165,7 @@ sections:
       - { at: 0, dad: pockets, kid: { pose: think } }
 
   - id: lead-3
-    say: "Saint John the apostle! So what is Easter really about? It isn't about the spring. It's about something that happened. Jesus died, and he rose again! The Catechism says his Resurrection is"
+    say: "Saint John the apostle! So what is Easter really about? It isn't about the spring. It's about something that happened. Jesus died, and he rose again! The Catechism calls it"
     cues:
       - { at: 0, camera: wide, dad: stand, kid: stand }
       - { at: "It isn't", dad: { pose: hands-back, head: left } }

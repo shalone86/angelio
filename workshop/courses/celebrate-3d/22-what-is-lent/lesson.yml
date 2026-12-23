@@ -217,12 +217,12 @@ sections:
       - { at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }
 
   - id: teach
-    say: "Easter! Now you're the teacher. Your class wants to know how to keep Lent. Which sentence goes on the board? Stay in bed for forty days, buy lots of toys, or pray, fast, and share with others?"
+    say: "Easter! Now you're the teacher. Your class wants to know how to keep Lent. Which sentence goes on the board? Stay in bed for forty days, buy lots of toys, or pray, fast, and share what you have?"
     ask:
       choose:
         - { text: "Stay in bed for forty days.", say: "Stay in bed for forty days" }
         - { text: "Buy lots of toys.", say: "buy lots of toys" }
-        - { text: "Pray, fast, and share with others.", say: "pray, fast, and share with others" }
+        - { text: "Pray, fast, and share what you have.", say: "pray, fast, and share what you have" }
       answer: 3
       write: board
       hold: 4.2

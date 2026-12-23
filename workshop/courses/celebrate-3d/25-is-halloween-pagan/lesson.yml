@@ -190,7 +190,7 @@ sections:
       - { at: end, card: none }
 
   - id: explain-3
-    say: "It's their birthday in heaven! So the day after Halloween is like one big birthday party for all the saints. Some of them are famous. Some of them only God knows. They are alive with Jesus, and they pray for us!"
+    say: "It's their birthday in heaven! So the day after Halloween is like one big birthday party for all the saints. Some of them are famous. Some of them only God knows. They are alive with Jesus, and they are praying for you today!"
     cues:
       - { at: 0, camera: wide }
       - { at: They are alive, camera: pair }
@@ -241,12 +241,12 @@ sections:
       - { at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: think, head: ahead } }
 
   - id: teach
-    say: "Dress up like a saint! Now you're the teacher. Your class wants to know, is Halloween pagan? Which sentence goes on the board? It is a day for ghosts, it is the night before All Saints' Day, or nobody knows what it is?"
+    say: "Dress up like a saint! Now you're the teacher. Your class wants to know, is Halloween pagan? Which sentence goes on the board? It is a day for ghosts, it is the night before All Saints' Day, or nobody really knows?"
     ask:
       choose:
         - { text: "It is a day for ghosts.", say: "It is a day for ghosts" }
         - { text: "It is the night before All Saints' Day!", say: "it is the night before All Saints' Day" }
-        - { text: "Nobody knows what it is.", say: "nobody knows what it is" }
+        - { text: "Nobody really knows.", say: "nobody really knows" }
       answer: 2
       write: board
       hold: 4.2
