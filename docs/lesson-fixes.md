@@ -68,6 +68,14 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   - A wide painting needs its own `w` and `h` on the `painting` prop, or it is squeezed into the tall frame.
   - Props made for his kids' heads (the wedding crowns) need their height and size set for the tall people.
   - A true/false statement in white letters is lost over a bright room: in the missal look it is on a paper slip now.
+- Found staging the third grown-up lesson (Baptism, Dec 23; ours, from looking at every scene, not his notes yet):
+  - Every question gets its own shot (`ask`), checked at 1280 and on a phone: a true or false sits in the middle, so
+    the faces go low in the two corners; a list of answers is at the left, so faces go low or right.
+  - A voxel face shows from the front only: for a touch on the forehead turn her to the camera, the hand from the side.
+  - A candle or a shell in a hand hides the face behind it: move the camera to the other side, or hold it lower and out.
+  - The kids lessons' sets are made for his 8-high people: tell them the tall size (`pour:`, `baby:`, `candle:` in kit `sacraments`).
+  - A held thing follows its holder into the next scene: `holds: { candle: none }` on the cue that leaves.
+  - Nobody at the edge of a shot cut in half: in or out (the lens is about 60° wide).
 - His notes on the Marriage lesson (Dec 22, 2026):
   - "The groom turns his face and his beard disconnects": the lesson named a hair color the model didn't have, so the
     engine didn't know the beard. A tall person's `look` now paints the model itself (skin, hair, eyes), so they always agree.

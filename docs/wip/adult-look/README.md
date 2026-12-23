@@ -39,7 +39,7 @@ lessons that complete The Seven Sacraments have their scripts and five questions
 make the voices"; Baptism shortened at his word; the new models: "Yes, make them")**:
 [Baptism](baptism-script.md), [Confirmation](confirmation-script.md), [the Eucharist](eucharist-script.md),
 [Anointing of the Sick](anointing-script.md), [Holy Orders](orders-script.md). **The voices are made** (Dec 22, his
-Mac; section 15) and **the new models are made** (Dec 23; section 16). **Next: stage and film each lesson for his
+Mac; section 15) and **the new models are made** (Dec 23; section 16). **Next: his approval of Baptism (section 17; the click-along was sent to him Dec 23), then stage Confirmation, the Eucharist, Anointing of the Sick and Holy Orders, one by one.**
 approval, one by one, Baptism first.**
 Before that: the courses site (`docs/wip/courses-revamp.md`). Both videos with the full-screen quotations were made and sent to him Dec 22 (Marriage 7:28, Confession 6:48), and both lessons play on the new site's test address.
 **Before that (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script approved,
@@ -303,7 +303,7 @@ offering is different…"; Anointing: "And when death truly is near?"). Whisper 
 | `tall-deacon` | dalmatic | `size: 0.9302` |
 | `tall-mother` | a baby in a christening gown and bonnet in her arms | poses stand, walk, kneel, sit, `offer` (holds him out over the font) |
 | `tall-sick` | nightshirt, bare feet | `lie: true` on the bed's mark |
-| poses for everyone | `lay` (both hands on a head), `anoint`, `anoint-low` (bent over a bed), `pour` (a shell of water), `elevate` (the Host), `hold`, `hold-one` | `holds: { candle: deacon }` puts a prop in the hand |
+| poses for everyone | `lay` (both hands on a head), `anoint`, `anoint-low` (bent over a bed), `pour` (a shell of water, held up and out), `bow` (deep, over the font), `elevate` (the Host), `hold`, `hold-one` | `holds: { candle: deacon }` puts a prop in the hand |
 | `sick-blanket` | the covers of the sick-bed (kit `places`), a .vox on his checklist | at the bed's mark, with the sleeper |
 | chrism, baptism candle | **not made again**: main's kids lessons brought them the same day (`chrism-jar`, and `held: candle` in `baptism-west`, kit `sacraments`) | `holds: { candle: godfather }` |
 | `bed: single` | option of `family-bedroom`: a narrow bed to stand right beside; marks `anoint`, `bedside-3` | with `sick: true` |
@@ -311,6 +311,25 @@ offering is different…"; Anointing: "And when death truly is near?"). Whisper 
 Doesn't: the mother cannot put the baby down or hand him over (he is part of her model); the sick man's hands stay
 under the covers; a tall person has no left-hand hold drawn (the engine mirrors the right).
 Try-out scene: `tryout/rites-cast.lesson.yml` (`sh tryout/cast-install.sh`, lesson `07-rites-cast`).
+
+## 17. Baptism, staged (Dec 23): waiting for his approval
+
+![The water poured, the chrism, the candle; the Eastern font, a child's Baptism, the bishop and a priest](baptism.jpg)
+
+`workshop/courses/grown-ups-3d/03-baptism` (7:49 with its five questions asked again at the end). Six places, all reused:
+
+| Place | Set | Who |
+|---|---|---|
+| the font, Easter Vigil | `baptism-west` (kids lesson's, with `pour:` aimed at tall people) | a woman baptized (`bow`), the priest (`pour`), her sponsor (the host), a mother and child |
+| a moment later | `baptism-light` | she in white, anointed, given the candle |
+| a child's Baptism | `baptism-west` again (`pour.part: font.child`) | parents, godparents, a deacon; the bishop and a priest for "who can baptize" |
+| the Eastern church | `baptism-east` (`baby: { size: 0.62 }`) | the priest immerses the child |
+| the gallery | `gallery` | Veronese, The Baptism of Christ (his Free Catholic Gallery) |
+| the confessional | `latin-confession` (lesson 1) | "he needs Confession, not a second Baptism" |
+
+Checked: every scene at video size and on an upright phone; nobody walks through anything (`tryout/collide.cjs`: none).
+Doesn't: the child's face barely shows at this size (a white bundle with a bonnet); the anointing is drawn on the
+forehead from the side (a hand from the front hides a voxel face).
 
 ## Earlier: the gallery with a real painting
 

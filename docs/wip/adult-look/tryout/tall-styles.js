@@ -146,9 +146,10 @@
     hold: { arms: { r: { pts: [[0.5, -5.5, 3.5], [-4.5, -5, 8.5]], hand: "grip" }, l: { pts: [[0.5, -5.5, 3.5], [-4.5, -5, 8.5]] } } },
     anoint: { arms: { r: { pts: [[0.5, -3, 6], [-2.5, 5, 11.5]] } } },
     "anoint-low": { lean: 0.4, arms: { r: { pts: [[0, -4.5, 6.5], [-1.5, -7, 13]] } } },   // bent over a bed 0.55 high, the hand just over the forehead of someone lying on it
-    pour: { arms: { r: { pts: [[0.5, -4.5, 6], [-2, -3.5, 12.5]], hand: "shell" } } },
+    pour: { arms: { r: { pts: [[1.5, 2, 5.5], [4, 10.5, 9]], hand: "shell" } } },   // the shell held up and out, over the bowed head of someone beside him
+    bow: { lean: 0.7, dip: 0.18, arms: BOTH(PRAY_ARM), extra: JOINED },                // bowed low from the hips, hands joined (over the font; before a bishop)
     elevate: { arms: BOTH({ pts: [[1, 2, 4], [0.5, 9, 5], [-5, 11.5, 5.5]], hand: "none" }), extra: [[-2, 1, 44, 45, 4, 6, "skin"], [-1, 0, 46, 49, 5, 5, "#fbf9f2"], [-2, 1, 47, 48, 5, 5, "#fbf9f2"]] },   // the arms go up beside the head, so his face shows under the Host
-    offer: { offer: [4.5, -1.5] },
+    offer: { offer: [6, 3] },
   };
   // Carrying a child: the forearms across the front, the child lying on them, his head at her left elbow.
   const CRADLE = (dz = 0, dy = 0) => BOTH({ pts: [[0, -6.5 + dy, 2 + dz * 0.45], [-5.5, -8 + dy, 5.5 + dz]] }), GOWN = "#fbf8f0";
@@ -393,14 +394,17 @@
     }
     const body = M.cells();
     // `lean`: bent forward from the hips (over a sick-bed): every row above the hips goes that much further forward a
-    // row, and the head, kept whole and upright, goes with the neck.
+    // row, and the head, kept whole and upright, goes with the neck. `dip`: a deep bow also comes down (that much a row).
     if (P.lean) {
-      const hip = 20 + up, by = (y) => Math.round(Math.max(0, y - hip) * P.lean), dh = by(HY);
-      for (const c of body) c[2] += by(c[1]);
-      for (const c of H) c[2] += dh;
-      for (const c of shine) c[2] += c[1] >= HY ? dh : by(c[1]);
+      const hip = 20 + up, by = (y) => Math.round(Math.max(0, y - hip) * P.lean), dn = (y) => Math.round(Math.max(0, y - hip) * (P.dip || 0)), dh = by(HY), dd = dn(HY);
+      const moved = new Map();
+      for (const c of body.slice().sort((a, b) => a[1] - b[1])) { const y = c[1] - dn(c[1]), z = c[2] + by(c[1]); moved.set(`${c[0]},${y},${z}`, [c[0], y, z, ...c.slice(3)]); }
+      body.length = 0; body.push(...moved.values());
+      for (const c of H) { c[2] += dh; c[1] -= dd; }
+      for (const c of shine) { const top = c[1] >= HY; c[2] += top ? dh : by(c[1]); c[1] -= top ? dd : dn(c[1]); }
+      return { cells: [...body, ...H], body, head: { cells: H, neck: [0, HY - dd, -0.5 + dh] }, V: 1.2 / 43, shine, nod: P.nod || 0, turn: P.turn || 0, centre: [0, 0] };
     }
-    return { cells: [...body, ...H], body, head: { cells: H, neck: [0, HY, -0.5 + (P.lean ? Math.round((HY - 20 - up) * P.lean) : 0)] }, V: 1.2 / 43, shine, nod: P.nod || 0, turn: P.turn || 0, centre: [0, 0] };
+    return { cells: [...body, ...H], body, head: { cells: H, neck: [0, HY, -0.5] }, V: 1.2 / 43, shine, nod: P.nod || 0, turn: P.turn || 0, centre: [0, 0] };
   }
 
   const BUILD = {

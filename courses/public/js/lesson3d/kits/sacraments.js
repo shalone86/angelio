@@ -4,9 +4,12 @@
 //   SETS["eucharist-supper"] the Last Supper (the-cross.js), everyone sitting on top of his cushion.
 //   SETS["baptism-west"]    Baptism in the Latin church (believe.js `font`). Held: candle (lit from the Easter candle). Extra mark:
 //                           godfather. Extra shot: light (the child in white and the candle), pour. Part `font.pour`: water over his head, three times.
+//                           `pour: { from: [x, y, z], to: [x, y, z], run: angle, part: name }`: where the water runs, for people of
+//                           another size; `part` names the water for a second scene of the same lesson (two scenes can't share a part's name).
 //   SETS["baptism-light"]   the same without the water parts, for a second scene in the same lesson.
 //   SETS["baptism-east"]    the Byzantine church set up for Baptism (pentecost.js `chrismation-church`): the baby sits in the water of the
 //                           font and part `font.dip` immerses him three times. Extra mark: priest-dip (on a step beside the font). Extra shot: dip.
+//                           `baby: { size: 0.6, at: [x, z] }`: a smaller child, where the priest's hands are (for taller people).
 //   SETS["communion-west"]  the Latin church, the first pews cleared for Holy Communion. Held: host. Marks: priest-c, receiver, next-1,
 //                           next-2, behind, adore-1..3 (kneeling before the tabernacle). Shots: communion, adore.
 //   SETS["communion-east"]  the Byzantine church at Holy Communion. Held: chalice (with its gold spoon), baby. Marks: priest-c, receiver,
@@ -98,21 +101,23 @@
   SETS["baptism-west"] = function (THREE, scene, opts) {
     const base = SETS.font(THREE, scene, opts), candle = new THREE.Group(), c = PROPS["hand-candle"](THREE);
     candle.add(c.group); scene.add(candle); c.group.position.set(-0.011, -0.24, -0.011); candle.position.set(0, -9, 0);
-    candle.userData.box = new THREE.Vector3(0.1, 0.5, 0.1); candle.userData.grip = [0.0, 0.06, 0.03];
+    candle.userData.box = new THREE.Vector3(0.1, 0.5, 0.1); candle.userData.grip = opts.candle?.grip || [0.0, 0.06, 0.03];   // `candle: { grip: [out, up, forward] }`: lower and further out for taller people, whose faces it would cover
     // part `font.pour`: the water runs from the priest's hand over the child's head, three times
     const wet = new THREE.MeshLambertMaterial({ color: "#a8e4ff", emissive: new THREE.Color("#4ba4dc"), transparent: true, opacity: 0.85, depthWrite: false }); let pour = 0;
     const drops = Array.from({ length: 46 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.05, 0.034), wet); m.visible = false; m.renderOrder = 3; scene.add(m); return m; });
-    const [HX, HY, HZ] = [0.46, 1.2, -0.36], [CX, CY, CZ] = [0.16, 1.03, -0.16];                                  // from his hand to the crown of the head
+    // from his hand to the crown of the head; `pour: { from, to, run }` on the scene for other people (the grown-up lessons' tall ones: run is the way the water runs off the head)
+    const [HX, HY, HZ] = opts.pour?.from || [0.46, 1.2, -0.36], [CX, CY, CZ] = opts.pour?.to || [0.16, 1.03, -0.16], RUN = opts.pour?.run ?? 0.35;
     const water = (idle) => drops.forEach((m, i) => {
       const third = (pour * 3) % 1, on = pour > 0 && pour < 1 && third < 0.72, k = (idle * 1.1 + i / drops.length) % 1; m.visible = on; if (!on) return;
       const j = (hash(i, 3) - 0.5) * 0.05, l = (hash(i, 7) - 0.5) * 0.34;
       if (k < 0.45) { const q = k / 0.45; m.position.set(HX + (CX - HX) * q + j, HY + (CY - HY) * q * q + Math.sin(q * Math.PI) * 0.05, HZ + (CZ - HZ) * q + j); }
-      else { const q = (k - 0.45) / 0.55, f = 0.35; m.position.set(CX + l * Math.min(1, q * 2.5) + Math.sin(f) * 0.24 * Math.min(1, q * 3), CY + 0.03 - Math.max(0, q - 0.33) * 0.75, CZ + Math.cos(f) * 0.25 * Math.min(1, q * 3)); }
+      else { const q = (k - 0.45) / 0.55, f = RUN; m.position.set(CX + l * Math.min(1, q * 2.5) + Math.sin(f) * 0.24 * Math.min(1, q * 3), CY + 0.03 - Math.max(0, q - 0.33) * 0.75, CZ + Math.cos(f) * 0.25 * Math.min(1, q * 3)); }
     });
     return { ...base, ...clearPews(scene, base), held: { ...base.held, candle },
       marks: { ...base.marks, dad: { pos: [1.75, 0, -0.45], face: -0.6 }, mom: { pos: [-1.3, 0, -0.4], face: 0.6 }, godfather: { pos: [1.0, 0, 0.0], face: -0.35 }, "priest-by": { pos: [1.95, 0, -0.55], face: -0.5 } },
       shots: { ...base.shots, wide: { pos: [0.2, 2.0, 3.5], look: [0.2, 0.75, -0.9] }, pour: { pos: [0.75, 1.75, 1.75], look: [0.2, 0.72, -0.6] }, light: { pos: [0.3, 1.7, 3.1], look: [0.35, 0.72, -0.4] } },
-      parts: { ...base.parts, "font.pour": { fade: 5.4, set(v) { pour = v; } } },
+      // `pour.part`: its own name for the water (and no other part), so a second scene of a lesson can pour too
+      parts: opts.pour?.part ? { [opts.pour.part]: { fade: 5.4, set(v) { pour = v; } } } : { ...base.parts, "font.pour": { fade: 5.4, set(v) { pour = v; } } },
       tick(t, idle, since) { base.tick?.(t, idle, since); water(idle); candle.position.set(0, -9, 0); candle.quaternion.identity(); } };
   };
   /** The same church a moment later, for the candle: without the water parts (two scenes of a lesson can't share a part's name). */
@@ -121,7 +126,8 @@
     const base = SETS["chrismation-church"](THREE, scene, opts), FX = 0, FZ = -0.25; let dip = 0;
     const step = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.2, 0.7), new THREE.MeshLambertMaterial({ color: "#7a4a2a" })); step.position.set(-0.92, 0.1, FZ); step.castShadow = step.receiveShadow = true; scene.add(step);
     const top = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.03, 0.74), new THREE.MeshLambertMaterial({ color: "#9a6238" })); top.position.set(-0.92, 0.214, FZ); top.receiveShadow = true; scene.add(top);
-    const baby = new THREE.Group(); baby.add(bathBabyVox().mesh(THREE, 0.021, { mat: { emissive: new THREE.Color("#2a1c10") } })); scene.add(baby);
+    // `baby: { size, at: [x, z] }`: a smaller child, nearer the priest's hands (the grown-up lessons' tall people)
+    const baby = new THREE.Group(), BS = opts.baby?.size ?? 1, [BX, BZ] = opts.baby?.at || [FX, FZ]; baby.add(bathBabyVox().mesh(THREE, 0.021 * BS, { mat: { emissive: new THREE.Color("#2a1c10") } })); scene.add(baby);
     return { ...base,
       marks: { ...base.marks, "priest-dip": { pos: [-0.86, 0.23, FZ], face: 1.2 }, godma: { pos: [1.06, 0, -0.42], face: -0.75 }, "kin-l": { pos: [-1.75, 0, 0.35], face: 0.5 }, "kin-r": { pos: [1.95, 0, 0.2], face: -0.5 }, "kin-2r": { pos: [2.66, 0, 0.92], face: -0.6 } },
       shots: { ...base.shots, dip: { pos: [0.3, 2.5, 5.0], look: [0.3, 0.82, -0.3] } },
@@ -129,7 +135,7 @@
       tick(t, idle, since) {
         base.tick?.(t, idle, since);
         const k = dip > 0 && dip < 1 ? Math.sin(dip * Math.PI * 3) ** 2 : 0;          // down and up three times
-        baby.position.set(FX, 1.1 - k * 0.16 + Math.sin(idle * 1.7) * 0.004, FZ); baby.rotation.set(0, 0.1 + Math.sin(idle * 0.6) * 0.06, 0);
+        baby.position.set(BX, 1.1 - k * 0.16 * BS + Math.sin(idle * 1.7) * 0.004, BZ); baby.rotation.set(0, 0.1 + Math.sin(idle * 0.6) * 0.06, 0);
       } };
   };
 

@@ -5,11 +5,11 @@
 // (style 2, "double detail"). Written to hub/public/studio/variations/ (on his Drawings checklist, group "Grown-up
 // lessons: the tall people"; his upload with the same slug wins):
 //   tall-<who>-idle.vox    1 frame: standing
-//   tall-<who>-poses.vox   22 frames, his order: 0 stand · 2, 3 walk · 4 kneel (praying) · 5 sit · 7 the right hand
+//   tall-<who>-poses.vox   23 frames, his order: 0 stand · 2, 3 walk · 4 kneel (praying) · 5 sit · 7 the right hand
 //                          raised (`bless`; his `reach` place) · 12 point · 13, 14 the walk's in-between frames ·
 //                          15 praying standing up · 16 both hands laid on a head (`lay`) · 17 the right hand held out
 //                          to anoint a forehead (`anoint`) · 18 the same, down to a sick-bed (`anoint-low`) · 20
-//                          pouring water from a shell (`pour`) · 21 the Host raised (`elevate`). Empty for now: 1 idle
+//                          pouring water from a shell (`pour`) · 21 the Host raised (`elevate`) · 22 a deep bow, hands joined (`bow`). Empty for now: 1 idle
 //                          (a grown-up stands still: the engine sways the head and blinks), 6 wave, 8 peek, 9 the
 //                          wide hold. 10 and 11 are `hold` (both hands) and `hold-one` (the right): each has the
 //                          engine's green hand block, so `holds: { candle: deacon }` puts a prop in the hand.
@@ -46,7 +46,7 @@ const sheet = (who) => {
   const frame = (name, dz = 0) => hostPose(WHO[who], name).cells.map(([x, y, z, c]) => [x + 9, 15 - (z - dz), y, c]);
   const base = { 0: frame("stand"), 2: frame("walk-1"), 3: frame("walk-3"), 4: frame("kneel"), 5: frame("sit", SIT_BACK), 13: frame("walk-2"), 14: frame("walk-4") };
   if (WHO[who].carry) return { ...base, 19: frame("offer") };
-  return { ...base, 7: frame("bless"), 10: frame("hold"), 11: frame("hold-one"), 12: frame("point"), 16: frame("lay"), 17: frame("anoint"), 18: frame("anoint-low"), 20: frame("pour"), 21: frame("elevate"), 15: frame("pray") };
+  return { ...base, 7: frame("bless"), 10: frame("hold"), 11: frame("hold-one"), 12: frame("point"), 16: frame("lay"), 17: frame("anoint"), 18: frame("anoint-low"), 20: frame("pour"), 21: frame("elevate"), 22: frame("bow"), 15: frame("pray") };
 };
 
 /** A .vox with one model a frame and one palette (vox.js reads the models as frames). */
@@ -70,9 +70,13 @@ function writeFrames(size, frames) {
 
 fs.mkdirSync(out, { recursive: true });
 for (const who of ["host", "priest", "woman", "groom", "priest-mass", "priest-east", "bishop", "bishop-east", "deacon", "mother", "sick"]) {
-  const S = sheet(who), files = { [`tall-${who}-idle`]: [S[0]], [`tall-${who}-poses`]: Array.from({ length: 22 }, (_, i) => S[i] || []) };
-  for (const [slug, frames] of Object.entries(files)) {
-    const SIZE_OF = [SIZE[0], SIZE[1], Math.max(SIZE[2], ...frames.flat().map((v) => v[2] + 1))], bytes = writeFrames(SIZE_OF, frames);
+  const S = sheet(who), files = { [`tall-${who}-idle`]: [S[0]], [`tall-${who}-poses`]: Array.from({ length: 23 }, (_, i) => S[i] || []) };
+  for (let [slug, frames] of Object.entries(files)) {
+    // a file with an arm held far out in it (pouring from the shell) is made as much wider as it needs, both sides
+    // alike: the engine turns a file round the middle of its grid
+    const xs = frames.flat().map((v) => v[0]), more = Math.max(0, -Math.min(...xs), Math.max(...xs) - SIZE[0] + 1);
+    if (more) frames = frames.map((f) => f.map(([x, y, z, c]) => [x + more, y, z, c]));
+    const SIZE_OF = [SIZE[0] + 2 * more, SIZE[1], Math.max(SIZE[2], ...frames.flat().map((v) => v[2] + 1))], bytes = writeFrames(SIZE_OF, frames);
     fs.writeFileSync(path.join(out, slug + ".vox"), bytes);
     const back = readVox(bytes);
     console.log(`${slug}.vox  ${SIZE_OF.join(" × ")}  ${back.frames.length} frames: ${back.frames.map((f) => f.voxels.length).join(", ")} voxels  (${Math.round(bytes.length / 1024)} KB)`);

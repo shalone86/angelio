@@ -59,11 +59,11 @@ test("3D cast: a poses file with frames 13 to 15 walks on four frames and can pr
   assert.deepEqual([...his.walk], [2, 3]);
   assert.equal(his["pray-stand"], undefined);                         // the engine shows him standing
   assert.ok("pray-stand" in C.POSES);
-  // 16 to 21: the poses of the other sacraments; a sheet without them keeps his reach frame for `pour` and stands for the rest
-  const rites = C.sheetFrames(Array.from({ length: 22 }, (_, i) => ([0, 7, 16, 17, 18, 19, 20, 21].includes(i) ? one(i) : [])), "#0066ff").ids;
-  assert.deepEqual(["lay", "anoint", "anoint-low", "offer", "pour", "elevate"].map((n) => rites[n][0]), [16, 17, 18, 19, 20, 21]);
+  // 16 to 22: the poses of the other sacraments; a sheet without them keeps his reach frame for `pour` and stands for the rest
+  const rites = C.sheetFrames(Array.from({ length: 23 }, (_, i) => ([0, 7, 16, 17, 18, 19, 20, 21, 22].includes(i) ? one(i) : [])), "#0066ff").ids;
+  assert.deepEqual(["lay", "anoint", "anoint-low", "offer", "pour", "elevate", "bow"].map((n) => rites[n][0]), [16, 17, 18, 19, 20, 21, 22]);
   assert.deepEqual([...his.pour], [7]);
-  for (const n of ["lay", "anoint", "anoint-low", "offer", "elevate"]) { assert.equal(his[n], undefined); assert.ok(n in C.POSES); }
+  for (const n of ["lay", "anoint", "anoint-low", "offer", "elevate", "bow"]) { assert.equal(his[n], undefined); assert.ok(n in C.POSES); }
   // His own pointing frame (12) is what he points with, tall frames or not. (A slip once joined "else, make a pointing
   // pose from his reach" to the line for frame 15: every one of his people then pointed with a made pose, not his own.)
   const pointing = C.sheetFrames(Array.from({ length: 13 }, (_, i) => one(i)), "#0066ff");

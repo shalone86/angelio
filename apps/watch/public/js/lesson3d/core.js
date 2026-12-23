@@ -91,7 +91,7 @@
   // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
   // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
   /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
-  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5, "pray-stand": 1, lay: 1, anoint: 7, "anoint-low": 7, offer: 9, elevate: 1 };
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5, "pray-stand": 1, lay: 1, anoint: 7, "anoint-low": 7, offer: 9, elevate: 1, bow: 4 };
   /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
   const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], bless: [7], pour: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
   const HAND = "#00ff00";                                         // his hand voxel in a hold pose: held things sit on it
@@ -151,7 +151,7 @@
     // 16 to 21, for the other sacraments (Dec 23, 2026): both hands laid on the head of someone kneeling (`lay`); the
     // right hand held out to anoint a forehead (`anoint`; `anoint-low`: of someone lying in bed); a child held out over
     // the font (`offer`); water poured from a shell (`pour`, in place of the reach frame); the Host raised (`elevate`).
-    for (const [name, i] of [["lay", 16], ["anoint", 17], ["anoint-low", 18], ["offer", 19], ["pour", 20], ["elevate", 21]]) if (has(i)) ids[name] = [i];
+    for (const [name, i] of [["lay", 16], ["anoint", 17], ["anoint-low", 18], ["offer", 19], ["pour", 20], ["elevate", 21], ["bow", 22]]) if (has(i)) ids[name] = [i];
     // The sign of the cross (his picks, Dec 20): his stand frame with only the right arm moved, the same sleeves and one
     // hand, never longer. Four frames: forehead (the hand reaches the middle of the face), chest, left shoulder, right
     // shoulder. A child's arm is a sleeve and a hand. Found from his eyes; a body without that arm just stands.
