@@ -1,7 +1,7 @@
 // Saved progress and pure board helpers for the 3D Voxel Diorama & Prize Box.
 // Pure ES module with injectable `store` (localStorage-compatible) so unit tests run cleanly in Node.
 
-import { bellsSpend, deviceId } from "../../js/sync-merge.js";
+import { bellsSpend, deviceId, mergeRecent } from "../../js/sync-merge.js";
 import { GRID, STAGE_BOX_COST, boxCostFor, BASES, PIECES, STARTER_IDS, pieceById, baseById, isLightPiece, isSeasonPiece } from "./catalog.js";
 import { dioramaSeason } from "./seasons.js";
 import { canStack, canHold, emojiWord, canTalk, herdsOf } from "./rules.js";
@@ -56,6 +56,7 @@ export function defaultDiorama(bases = BASES) {
     welcomeClaimed: false,
     opened: 0,
     ...emptyExtras(),
+    recent: {},
     tourSeen: false,
     base: start,
     views: { [start]: 1 },
@@ -124,6 +125,38 @@ function cleanExtras(raw, bases) {
     }
   }
   return out;
+}
+
+// ── New prizes: what came out of a box lately, newest first (the shelf's "🎁 New prizes" tab) ──
+// Saved as `recent`: { "piece:<id>" | "base:<id>" | "pose:<body>/<pose>": <ms it was opened> }, the newest 24 (mergeRecent).
+export const RECENT_SHOWN = 12;
+
+/** `recent` for a save from before Dec 23, 2026, which has no times. Its `unlocked` list is in the order the boxes gave the
+ *  figures, unless a sync sorted it by name: then only what was opened after that sync is still in order. So a long
+ *  by-name start is left out, except in a small collection, where every prize fits in the tab anyway. */
+function recentFromOrder(unlocked) {
+  const won = (Array.isArray(unlocked) ? unlocked : []).filter((id) => pieceById(id) && !STARTER_IDS.includes(id));
+  let sorted = Math.min(1, won.length);
+  while (sorted < won.length && won[sorted] > won[sorted - 1]) sorted++;
+  const inOrder = won.length <= RECENT_SHOWN || sorted <= 3 ? won : won.slice(sorted);
+  return mergeRecent(Object.fromEntries(inOrder.map((id, i) => [`piece:${id}`, i + 1])), null); // 1, 2, 3…: older than any real time
+}
+/** The list with one more prize on top (never under an older one, even if this device's clock is behind). */
+const withRecent = (recent, key, now) => mergeRecent(recent, { [key]: Math.max(now, 1 + Math.max(0, ...Object.values(recent ?? {}))) });
+
+/** The prizes this kid opened last, newest first: [{ kind: "piece" | "base" | "pose", item }], only ones they still own. */
+export function recentPrizes(state, bases = BASES, max = RECENT_SHOWN) {
+  const out = [];
+  for (const key of Object.keys(mergeRecent(state?.recent, null))) {
+    const at = key.indexOf(":"), kind = key.slice(0, at), id = key.slice(at + 1);
+    if (kind === "piece" && pieceById(id) && state.unlocked?.includes(id)) out.push({ kind, item: pieceById(id) });
+    else if (kind === "base" && baseById(id, bases) && state.unlockedBases?.includes(id)) out.push({ kind, item: baseById(id, bases) });
+    else if (kind === "pose") {
+      const [body, pose] = id.split("/");
+      if (BODIES[body] && state.poses?.[body]?.includes(pose)) out.push({ kind, item: { body, pose } });
+    }
+  }
+  return out.slice(0, max);
 }
 
 const validTile = (gx, gz) => Number.isInteger(gx) && Number.isInteger(gz) && gx >= 0 && gx < GRID && gz >= 0 && gz < GRID;
@@ -278,6 +311,7 @@ export function loadDiorama(store = null, bases = BASES, { season = dioramaSeaso
     welcomeClaimed: !!raw.welcomeClaimed,
     opened: clampInt(raw.opened),
     ...cleanExtras(raw, bases),
+    recent: raw.recent && typeof raw.recent === "object" ? mergeRecent(raw.recent, null) : recentFromOrder(raw.unlocked),
     tourSeen: raw.tourSeen === undefined ? !!raw.welcomeClaimed : !!raw.tourSeen,
     base,
     views,
@@ -407,7 +441,7 @@ const nextState = (d, bases, patch) => ({
 });
 
 /** Open a Mystery Box: free (welcome or ribbon) or for bells. The welcome box always gives a figure. */
-export function openPrizeBox(bellsState, dioramaState, rng = Math.random, bases = BASES, { poseRewards = [] } = {}) {
+export function openPrizeBox(bellsState, dioramaState, rng = Math.random, bases = BASES, { poseRewards = [], now = Date.now() } = {}) {
   const check = canOpenBox(bellsState, dioramaState, bases, { poseRewards });
   if (!check.ok) return { ok: false, reason: check.reason, need: check.need };
 
@@ -437,6 +471,7 @@ export function openPrizeBox(bellsState, dioramaState, rng = Math.random, bases 
     const { body, pose } = picked.item;
     d.poses[body] = [...new Set([...(d.poses[body] ?? []), pose])];
   } else if (!d.unlocked.includes(picked.item.id)) d.unlocked.push(picked.item.id);
+  d.recent = withRecent(d.recent, picked.kind === "pose" ? `pose:${picked.item.body}/${picked.item.pose}` : `${picked.kind}:${picked.item.id}`, now);
 
   return {
     ok: true,
@@ -474,7 +509,7 @@ export function stageChoices(dioramaState, bases = BASES, rng = Math.random) {
   return { offer, diorama: { ...dioramaState, stageOffer: offer } };
 }
 
-export function openStageBox(bellsState, dioramaState, baseId, bases = BASES) {
+export function openStageBox(bellsState, dioramaState, baseId, bases = BASES, { now = Date.now() } = {}) {
   const check = canOpenStageBox(bellsState, dioramaState, bases);
   if (!check.ok) return { ok: false, reason: check.reason, need: check.need };
   if (!(dioramaState.stageOffer ?? []).includes(baseId) || !lockedBases(dioramaState, bases).some((b) => b.id === baseId)) {
@@ -483,6 +518,7 @@ export function openStageBox(bellsState, dioramaState, baseId, bases = BASES) {
   const d = nextState(dioramaState, bases, { stageOffer: [] });
   d.stageBoxes += 1;
   d.unlockedBases.push(baseId);
+  d.recent = withRecent(d.recent, `base:${baseId}`, now);
   d.placed[baseId] ??= [];
   return { ok: true, kind: "base", base: baseById(baseId, bases), bells: bellsSpend(bellsState, deviceId(), check.cost), diorama: d };
 }
@@ -832,6 +868,7 @@ export function demoDiorama(bases = BASES) {
     unlockedBases,
     welcomeClaimed: true,
     ...emptyExtras(),
+    recent: { "piece:prop-sheep": 1, "piece:parish-grandma": 2, "base:moon": 3, "piece:prop-dog": 4, "piece:prop-lantern": 5, "base:fuji": 6, "piece:parish-dad": 7 }, // samples for "New prizes"
     tourSeen: true,
     base: unlockedBases[0] ?? "chapel",
     views: { chapel: 5, fuji: 4, moon: 3, islands: 2 },

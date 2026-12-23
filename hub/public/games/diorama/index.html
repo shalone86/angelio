@@ -84,7 +84,7 @@
         <header class="atmos-head">
           <strong>🌤️ Sky, Weather &amp; Style</strong>
           <button type="button" class="atmos-reset" id="atmos-reset">Reset</button>
-          <button type="button" class="atmos-close" id="atmos-close" aria-label="Close">✕</button>
+          <button type="button" class="atmos-close" id="atmos-close" data-close aria-label="Close">✕</button>
         </header>
         <div class="atmos-row">
           <span class="atmos-lbl">Mood</span>
@@ -133,7 +133,7 @@
           <span class="count-pill" id="count-pill">4 / 30</span>
         </div>
         <button type="button" class="clear-btn" id="clear-btn">Clear scene</button>
-        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">✕</button>
+        <button type="button" class="sheet-close" data-close data-close-sheet aria-label="Close">✕</button>
       </div>
       <div class="cat-tabs" id="cats" role="tablist" aria-label="Figurine categories"></div>
       <div class="shelf-grid" id="shelf"></div>
@@ -142,11 +142,11 @@
 
   <!-- Phones only: the drawers' shade and the More drawer (help, sound, view, clear) -->
   <div class="sheet-scrim" id="sheet-scrim" data-close-sheet></div>
-  <section class="more-sheet" id="more-sheet" role="dialog" aria-label="More">
+  <section class="more-sheet" id="more-sheet" aria-label="More">
     <div class="sheet-grab" aria-hidden="true"></div>
     <header class="shelf-head">
       <strong class="shelf-title">More</strong>
-      <button type="button" class="sheet-close" data-close-sheet aria-label="Close">✕</button>
+      <button type="button" class="sheet-close" data-close data-close-sheet aria-label="Close">✕</button>
     </header>
     <div class="more-list">
       <button type="button" data-more="atmos">🌤️ Sky, weather &amp; style</button>
@@ -163,7 +163,7 @@
       <header class="prize-head">
         <strong id="worlds-heading">🌍 Diorama Worlds</strong>
         <span class="prize-stat" id="worlds-modal-count">1 / 14</span>
-        <button type="button" class="prize-close" id="worlds-close" aria-label="Close Worlds">✕</button>
+        <button type="button" class="prize-close" id="worlds-close" data-close aria-label="Close Worlds">✕</button>
       </header>
       <p class="worlds-sub">Pick an unlocked world to decorate, or win new worlds inside the Prize Box!</p>
       <div class="worlds-grid" id="worlds-grid"></div>
@@ -176,7 +176,7 @@
       <header class="prize-head">
         <span class="prize-stat" id="modal-count">4 🧱 · 1 🌍</span>
         <span class="prize-stat gold" id="modal-bells">🔔 0</span>
-        <button type="button" class="prize-close" id="prize-close" aria-label="Close Prize Box">✕</button>
+        <button type="button" class="prize-close" id="prize-close" data-close aria-label="Close Prize Box">✕</button>
       </header>
       <div class="prize-body" id="prize-body"></div>
     </section>
