@@ -951,7 +951,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       let z = -110 + i * 22 + scOff;
       while (z > 66) z -= scSpan;
       sceneries[i].position.z = z;
-      sceneries[i].visible = g.churchZ == null || Math.abs(z - g.churchZ + 12) > 22;
+      sceneries[i].visible = g.stage.id !== "river" && (g.churchZ == null || Math.abs(z - g.churchZ + 12) > 22); // River Crossing brings its own town (decor-river.js): these would stand in its water
     }
 
     // Update procession column + steering bank + church entrance march

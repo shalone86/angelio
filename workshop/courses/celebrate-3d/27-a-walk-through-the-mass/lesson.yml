@@ -1,0 +1,400 @@
+# "How We Celebrate" lesson 27, a 3D click-along (Dec 2026). It walks through Mass in a Latin church, in order: the procession, the readings, the gifts, the altar, Holy Communion.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "A Walk Through the Mass"
+slug: a-walk-through-the-mass
+status: reviewed
+course: celebrate-3d
+number: 27
+excerpt: >-
+  Come along to church! We walk through the whole Mass, step by step, from the first song to Go in peace. For kids.
+watch_id: a-walk-through-the-mass-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, icon-screen, church-walk]
+kicker: How We Celebrate · Church
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "A Walk Through"
+  title: "the Mass"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: priest-mass-idle, size: 1.5, pos: [-0.75, 0, 0], face: 0.3, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
+    - { figure: child-girl-idle, size: 1.2, pos: [1.0, 0, 0.1], face: -0.3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+    - { kit: bread-bowl, scale: 2.2, pos: [-0.12, 0.0, 0.62] }
+    - { kit: wine-cruet, scale: 2.0, pos: [0.42, 0.0, 0.7] }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  touch: [[i-mom, "a pew"], [i-girl, "a pew"], [i-a, "a pew"], [i-b, "a pew"], [i-c, "a pew"], [i-d, "a pew"], [i-e, "a pew"], [i-f, "a pew"], [i-g, "a pew"], [i-h, "a pew"], [i-i, "a pew"], [i-j, "a pew"], [i-mom, i-girl], [i-a, i-b], [i-c, i-d], [i-e, i-f], [i-i, i-g], [i-h, i-j], [g-mom, "a pew"], [g-girl, "a pew"], [g-a, "a pew"], [g-b, "a pew"], [g-c, "a pew"], [g-d, "a pew"], [g-e, "a pew"], [g-f, "a pew"], [g-g, "a pew"], [g-h, "a pew"], [g-i, "a pew"], [g-j, "a pew"], [g-mom, g-girl], [g-a, g-b], [g-c, g-d], [g-e, g-f], [g-i, g-g], [g-h, g-j], [w-mom, "a pew"], [w-girl, "a pew"], [w-a, "a pew"], [w-b, "a pew"], [w-c, "a pew"], [w-d, "a pew"], [w-e, "a pew"], [w-f, "a pew"], [w-g, "a pew"], [w-h, "a pew"], [w-i, "a pew"], [w-j, "a pew"], [w-mom, w-girl], [w-a, w-b], [w-c, w-d], [w-e, w-f], [w-i, w-g], [w-h, w-j], [b-mom, "a pew"], [b-girl, "a pew"], [b-a, "a pew"], [b-b, "a pew"], [b-c, "a pew"], [b-d, "a pew"], [b-e, "a pew"], [b-f, "a pew"], [b-g, "a pew"], [b-i, "a pew"], [b-mom, b-girl], [b-a, b-b], [b-c, b-d], [b-e, b-f], [b-i, b-g], [a-mom, "a pew"], [a-girl, "a pew"], [a-a, "a pew"], [a-b, "a pew"], [a-c, "a pew"], [a-d, "a pew"], [a-e, "a pew"], [a-f, "a pew"], [a-g, "a pew"], [a-h, "a pew"], [a-i, "a pew"], [a-j, "a pew"], [a-mom, a-girl], [a-a, a-b], [a-c, a-d], [a-e, a-f], [a-i, a-g], [a-h, a-j], [p-mom, "a pew"], [p-girl, "a pew"], [p-a, "a pew"], [p-b, "a pew"], [p-c, "a pew"], [p-d, "a pew"], [p-e, "a pew"], [p-f, "a pew"], [p-g, "a pew"], [p-h, "a pew"], [p-i, "a pew"], [p-j, "a pew"], [p-mom, p-girl], [p-a, p-b], [p-c, p-d], [p-e, p-f], [p-i, p-g], [p-h, p-j], [b-h, "a pew"], [b-j, "a pew"], [re-w, "the ambo"], [de-w, "the ambo"], [re-w, "the credence table"], [de-w, "the credence table"], [pr-w, "the priest's chair"], [pr-a, "the altar"], [pr-a, "the tabernacle"], [pr-a, "the sanctuary lamp"], [pr-u, "the altar"], [pr-u, "the tabernacle"], [pr-u, "the sanctuary lamp"], [pr-p, "the altar"], [pr-p, "the tabernacle"], [pr-p, "the sanctuary lamp"], [ca-a, "the altar"], [cb-a, "the altar"], [ca-u, "the altar"], [cb-u, "the altar"]]
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child-girl, figure: child-girl-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#5a9ad0", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "At Mass", hidden: true }
+  away:
+    enter:
+      set: mass-walk
+      gifts: false
+      cast:
+        pr-i: { body: man, figure: priest-mass-idle, mark: in-priest, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
+        cr-i: { body: man, figure: server-cross-idle, mark: in-cross, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        ca-i: { body: child, bob: true, figure: server-candle-idle, mark: in-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        cb-i: { body: child, bob: true, figure: server-candle-idle, mark: in-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        i-mom: { body: woman, figure: woman-idle, mark: s1, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        i-girl: { body: child-girl, figure: child-girl-idle, mark: s2, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        i-a: { body: man-beard, figure: man-beard-idle, mark: s3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        i-b: { body: child, figure: child-idle, mark: s4, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
+        i-c: { body: man, figure: old-man-idle, mark: t1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        i-d: { body: woman, figure: woman-idle, mark: t2, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        i-e: { body: child-girl, figure: child-girl-idle, mark: t3, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a48", shoes: "#3a2a20" } }
+        i-f: { body: man, figure: man-idle, mark: t4, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a5a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        i-g: { body: woman, figure: old-woman-idle, mark: u2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        i-h: { body: woman, figure: woman-idle, mark: u3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        i-i: { body: child, figure: child-idle, mark: u1, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        i-j: { body: man-beard, figure: man-beard-idle, mark: u4, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    greet:
+      set: mass-walk
+      cast:
+        pr-g: { body: man, figure: priest-mass-idle, mark: greet-priest, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
+        g-mom: { body: woman, figure: woman-idle, mark: s1, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g-girl: { body: child-girl, figure: child-girl-idle, mark: s2, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        g-a: { body: man-beard, figure: man-beard-idle, mark: s3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g-b: { body: child, figure: child-idle, mark: s4, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
+        g-c: { body: man, figure: old-man-idle, mark: t1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g-d: { body: woman, figure: woman-idle, mark: t2, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g-e: { body: child-girl, figure: child-girl-idle, mark: t3, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a48", shoes: "#3a2a20" } }
+        g-f: { body: man, figure: man-idle, mark: t4, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a5a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g-g: { body: woman, figure: old-woman-idle, mark: u2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g-h: { body: woman, figure: woman-idle, mark: u3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g-i: { body: child, figure: child-idle, mark: u1, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        g-j: { body: man-beard, figure: man-beard-idle, mark: u4, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    read:
+      set: mass-word
+      cast:
+        re-w: { body: woman, figure: woman-idle, mark: reader, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a5a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        pr-w: { body: man, figure: priest-mass-idle, mark: listen-priest, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
+        de-w: { body: man, figure: deacon-idle, mark: reader, hidden: true, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#e2b085" } }
+        w-mom: { body: woman, figure: woman-idle, mark: s1-sit, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w-girl: { body: child-girl, figure: child-girl-idle, mark: s2-sit, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        w-a: { body: man-beard, figure: man-beard-idle, mark: s3-sit, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w-b: { body: child, figure: child-idle, mark: s4-sit, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
+        w-c: { body: man, figure: old-man-idle, mark: t1-sit, pose: sit, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w-d: { body: woman, figure: woman-idle, mark: t2-sit, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w-e: { body: child-girl, figure: child-girl-idle, mark: t3-sit, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a48", shoes: "#3a2a20" } }
+        w-f: { body: man, figure: man-idle, mark: t4-sit, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a5a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w-g: { body: woman, figure: old-woman-idle, mark: u2-sit, pose: sit, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w-h: { body: woman, figure: woman-idle, mark: u3-sit, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w-i: { body: child, figure: child-idle, mark: u1-sit, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        w-j: { body: man-beard, figure: man-beard-idle, mark: u4-sit, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    bring:
+      set: mass-walk
+      cast:
+        pr-b: { body: man, figure: priest-mass-idle, mark: take-priest, pose: hold-out, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
+        b-h: { body: woman, figure: woman-idle, mark: bring-1, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b-j: { body: man-beard, figure: man-beard-idle, mark: bring-2, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b-mom: { body: woman, figure: woman-idle, mark: s1, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b-girl: { body: child-girl, figure: child-girl-idle, mark: s2, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        b-a: { body: man-beard, figure: man-beard-idle, mark: s3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b-b: { body: child, figure: child-idle, mark: s4, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
+        b-c: { body: man, figure: old-man-idle, mark: t1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b-d: { body: woman, figure: woman-idle, mark: t2, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b-e: { body: child-girl, figure: child-girl-idle, mark: t3, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a48", shoes: "#3a2a20" } }
+        b-f: { body: man, figure: man-idle, mark: t4, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a5a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b-g: { body: woman, figure: old-woman-idle, mark: u2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b-i: { body: child, figure: child-idle, mark: u1, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    altar:
+      set: mass-altar
+      cast:
+        pr-a: { body: man, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
+        ca-a: { body: child, bob: true, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        cb-a: { body: child, bob: true, figure: server-candle-idle, mark: server-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        a-mom: { body: woman, figure: woman-idle, mark: s1-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        a-girl: { body: child-girl, figure: child-girl-idle, mark: s2-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        a-a: { body: man-beard, figure: man-beard-idle, mark: s3-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        a-b: { body: child, figure: child-idle, mark: s4-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
+        a-c: { body: man, figure: old-man-idle, mark: t1-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        a-d: { body: woman, figure: woman-idle, mark: t2-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        a-e: { body: child-girl, figure: child-girl-idle, mark: t3-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a48", shoes: "#3a2a20" } }
+        a-f: { body: man, figure: man-idle, mark: t4-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a5a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        a-g: { body: woman, figure: old-woman-idle, mark: u2-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        a-h: { body: woman, figure: woman-idle, mark: u3-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        a-i: { body: child, figure: child-idle, mark: u1-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        a-j: { body: man-beard, figure: man-beard-idle, mark: u4-kneel, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    raise:
+      set: mass-altar
+      cast:
+        pr-u: { body: man, figure: priest-mass-idle, mark: priest-altar, pose: hold-out, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
+        ca-u: { body: child, bob: true, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        cb-u: { body: child, bob: true, figure: server-candle-idle, mark: server-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
+    peace:
+      set: mass-altar
+      cast:
+        pr-p: { body: man, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
+        p-mom: { body: woman, figure: woman-idle, mark: s1, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p-girl: { body: child-girl, figure: child-girl-idle, mark: s2, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        p-a: { body: man-beard, figure: man-beard-idle, mark: s3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p-b: { body: child, figure: child-idle, mark: s4, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
+        p-c: { body: man, figure: old-man-idle, mark: t1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p-d: { body: woman, figure: woman-idle, mark: t2, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p-e: { body: child-girl, figure: child-girl-idle, mark: t3, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a48", shoes: "#3a2a20" } }
+        p-f: { body: man, figure: man-idle, mark: t4, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a5a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p-g: { body: woman, figure: old-woman-idle, mark: u2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p-h: { body: woman, figure: woman-idle, mark: u3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p-i: { body: child, figure: child-idle, mark: u1, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        p-j: { body: man-beard, figure: man-beard-idle, mark: u4, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    come:
+      set: communion-west
+      cast:
+        pr-c: { body: man, figure: priest-mass-idle, mark: priest-c, pose: hold-out, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
+        c-mom: { body: woman, figure: woman-idle, mark: next-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        c-girl: { body: child-girl, figure: child-girl-idle, mark: receiver, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        c-b: { body: child, figure: child-idle, mark: next-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. We gather
+  - id: lead-1
+    say: >-
+      Come with me to Mass! Let's walk through it together. Here we are in a Roman Catholic church. Everybody stands up, and we sing. Here comes the priest! Why do we come together? Jesus said,
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
+      - { at: Here we are, go: enter, camera: procession }
+      - { at: Everybody stands, cr-i: { walk: go-cross, speed: 0.36 }, ca-i: { walk: go-l, speed: 0.36 }, cb-i: { walk: go-r, speed: 0.36 }, pr-i: { walk: go-priest, speed: 0.36 } }
+
+  - id: quote-1
+    say: >-
+      where two or three are gathered together in my name, there am I in the midst of them.
+    quote: { cite: "Matthew 18:20", highlight: "there am I in the midst of them" }
+    cues:
+      - { at: 0, camera: procession, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      So Jesus is here with us! We make the sign of the cross. The priest says, The Lord be with you. And we answer, And with your spirit! Then we tell God we are sorry, and we ask, Lord, have mercy. On most Sundays we also sing the Gloria, the song of the Christmas angels!
+    cues:
+      - { at: 0, go: greet, camera: faces }
+      - { at: We make the sign, g-mom: { pose: cross, head: ahead }, g-girl: { pose: cross, head: ahead }, g-a: { pose: cross, head: ahead }, g-b: { pose: cross, head: ahead }, g-d: { pose: cross, head: ahead }, g-e: { pose: cross, head: ahead } }
+      - { at: The priest says, camera: greet, ease: 0, pr-g: hold-wide, g-mom: stand, g-girl: stand, g-a: stand, g-b: stand, g-d: stand, g-e: stand }
+      - { at: Then we tell, pr-g: pray-standing, g-mom: pray-standing, g-girl: pray-standing, g-a: { head: down }, g-b: pray-standing, g-d: { head: down }, g-e: { head: down }, g-h: { head: down } }
+      - { at: On most, go: home, camera: wide, dad: hands-back, kid: stand }
+      - { at: the song of, dad: point }
+
+  - id: start
+    say: "What do we do right after the first song? Eat popcorn, make the sign of the cross, or go home?"
+    ask:
+      choose:
+        - { text: "Eat popcorn", say: "Eat popcorn" }
+        - { text: "Make the sign of the cross", say: "make the sign of the cross" }
+        - { text: "Go home", say: "go home" }
+      answer: 2
+      recap: { say: "What do we do right after the first song? Eat popcorn, make the sign of the cross, or go home?", q: "What do we do right after the first song?", cues: [{ at: 0, dad: stand, kid: think }, { at: or go home, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }]
+
+  # 2. The Word
+  - id: lead-2
+    say: >-
+      The sign of the cross! Now we sit down, and we listen. The first reading is often from the Old Testament. Then we sing a psalm. On Sundays there is a second reading too, often from a letter that an apostle wrote. The Catechism says God sets a table for us. It is
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: stand }
+      - { at: Now we sit, go: read, camera: listen }
+      - { at: The Catechism, camera: gospel }
+
+  - id: quote-2
+    say: >-
+      the table both of the Word of God and of the Body of the Lord.
+    quote: { cite: "Catechism 1346", highlight: "the Word of God" }
+    cues:
+      - { at: 0, camera: gospel, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      So first, God feeds us with his Word! Then everybody stands up. It's time for the Gospel! These are the words and the stories of Jesus himself. After that, the priest or the deacon helps us understand. Then we stand and say what we believe, and we pray for people everywhere.
+    cues:
+      - { at: 0, camera: listen }
+      - { at: Then everybody, camera: listen, hide: re-w, show: de-w, w-mom: { pose: stand, walk: s1, speed: 0.9 }, w-girl: { pose: stand, walk: s2, speed: 0.9 }, w-a: { pose: stand, walk: s3, speed: 0.9 }, w-b: { pose: stand, walk: s4, speed: 0.9 }, w-c: { pose: stand, walk: t1, speed: 0.9 }, w-d: { pose: stand, walk: t2, speed: 0.9 }, w-e: { pose: stand, walk: t3, speed: 0.9 }, w-f: { pose: stand, walk: t4, speed: 0.9 }, w-g: { pose: stand, walk: u2, speed: 0.9 }, w-h: { pose: stand, walk: u3, speed: 0.9 }, w-i: { pose: stand, walk: u1, speed: 0.9 }, w-j: { pose: stand, walk: u4, speed: 0.9 } }
+      - { at: These are, camera: gospel }
+      - { at: After that, de-w: point }
+      - { at: Then we stand, go: home, camera: wide, dad: pray-standing, kid: pray-standing }
+
+  - id: stand
+    say: "What do we do when it's time for the Gospel? Stand up, lie down, or jump up and down?"
+    ask:
+      choose:
+        - { text: "Stand up", say: "Stand up" }
+        - { text: "Lie down", say: "lie down" }
+        - { text: "Jump up and down", say: "jump up and down" }
+      answer: 1
+      recap: { say: "What do we do when it's time for the Gospel? Stand up, lie down, or jump up and down?", q: "What do we do when it's time for the Gospel?", cues: [{ at: 0, dad: hands-back, kid: stand }, { at: or jump, s1: think }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: stand, head: ahead } }]
+
+  # 3. The altar
+  - id: lead-3
+    say: >-
+      Stand up! Now the second big part begins. A family brings up the bread and the wine, and the priest takes them to the altar. We kneel down. The priest gives thanks to the Father, and asks him to send the Holy Spirit. Then he says the words of Jesus.
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: stand }
+      - { at: Now the second, go: bring, camera: offer, holds: { bread: b-h, wine: b-j }, b-h: { walk: give-1, speed: 0.5 }, b-j: { walk: give-2, speed: 0.5 } }
+      - { at: and the priest takes, holds: { bread: pr-b }, b-h: hands-back }
+      - { at: We kneel, go: altar, camera: over, holds: { bread: none, wine: none } }
+      - { at: Then he says, go: raise, camera: up, holds: { host: pr-u } }
+
+  - id: quote-3
+    say: >-
+      This is my body, which will be given for you; do this in memory of me.
+    quote: { cite: "Luke 22:19", highlight: "This is my body" }
+    cues:
+      - { at: 0, camera: up, card: quote, pr-u: hold-high }
+      - { at: do this, pr-u: hold-out }
+      - { at: in memory, holds: { host: none } }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Then he takes the chalice, and says, This is my blood. Jesus himself is acting, through the priest. It still looks like bread and wine. But now it is really Jesus! And then we all answer with one big word. Amen! That means, yes, I believe it!
+    cues:
+      - { at: 0, camera: up, holds: { chalice: pr-u } }
+      - { at: This is my blood, pr-u: hold-high }
+      - { at: acting, pr-u: hold-out }
+      - { at: through the priest, holds: { chalice: none } }
+      - { at: It still looks, pr-u: pray-standing }
+      - { at: And then we all, go: home, camera: dad, dad: hands-back }
+      - { at: Amen, camera: wide, dad: point, kid: hands-back }
+
+  - id: become
+    say: "What do the bread and wine become? A birthday cake, orange juice, or the body and blood of Jesus?"
+    ask:
+      choose:
+        - { text: "A birthday cake", say: "A birthday cake" }
+        - { text: "Orange juice", say: "orange juice" }
+        - { text: "The body and blood of Jesus", say: "the body and blood of Jesus" }
+      answer: 3
+      recap: { say: "What do the bread and wine become? A birthday cake, orange juice, or the body and blood of Jesus?", q: "What do the bread and wine become?", cues: [{ at: 0, dad: point, kid: hands-back }, { at: or the body, s1: think }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: point, kid: { pose: hands-back, head: ahead } }]
+
+  # 4. Communion, and we are sent
+  - id: lead-4
+    say: >-
+      The body and blood of Jesus! Now we stand, and pray the Our Father. Then we turn to each other and say, Peace be with you! And the priest shows us Jesus, with the words of Saint John the Baptist.
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: stand }
+      - { at: Now we stand, go: peace, camera: faces, p-mom: pray-standing, p-girl: pray-standing, p-b: pray-standing }
+      - { at: Then we turn, p-mom: { pose: stand, head: left }, p-girl: { pose: wave, head: right }, p-a: { head: left }, p-b: { pose: wave, head: right }, p-c: { head: left }, p-d: { pose: wave, head: right }, p-e: { pose: wave, head: left }, p-f: { head: right }, p-h: { head: left }, p-j: { head: right } }
+      - { at: And the priest, go: raise, camera: up, pr-u: hold-out, holds: { host: pr-u } }
+      - { at: with the words, pr-u: hold-high }
+
+  - id: quote-4
+    say: >-
+      Behold, the Lamb of God, who takes away the sin of the world.
+    quote: { cite: "John 1:29", highlight: "the Lamb of God" }
+    cues:
+      - { at: 0, camera: up, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Then we walk up, one by one, and receive Jesus in Holy Communion. The priest says, The Body of Christ. And we say, Amen! Afterward we are quiet, and we thank him. At the very end the priest blesses us, and tells us, Go in peace! So out we go, to bring the love of Jesus to everybody we meet.
+    cues:
+      - { at: 0, go: come, camera: communion, holds: { host: pr-c } }
+      - { at: Afterward, c-mom: { head: down }, c-girl: { head: down } }
+      - { at: At the very end, go: greet, camera: greet, pr-g: { pose: hold-wide }, g-mom: { pose: stand, head: ahead }, g-girl: { pose: stand, head: ahead }, g-a: { pose: stand, head: ahead }, g-b: { pose: stand, head: ahead }, g-d: { pose: stand, head: ahead }, g-e: { pose: stand, head: ahead }, g-h: { pose: stand, head: ahead } }
+      - { at: So out we go, go: home, camera: wide, dad: point, kid: wave }
+
+  - id: end
+    say: "What do we hear at the very end of Mass? Go in peace, go to bed, or go fish?"
+    ask:
+      choose:
+        - { text: "Go in peace", say: "Go in peace" }
+        - { text: "Go to bed", say: "go to bed" }
+        - { text: "Go fish", say: "go fish" }
+      answer: 1
+      recap: { say: "What do we hear at the very end of Mass? Go in peace, go to bed, or go fish?", q: "What do we hear at the very end of Mass?", cues: [{ at: 0, dad: think, kid: hands-back }, { at: or go fish, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }]
+
+  # teach: the child is the teacher
+  - id: teach
+    say: "Go in peace! Now you're the teacher. Your class wants to know how God feeds us at Mass. Which sentence goes on the board? He feeds us pizza, he feeds us with his Word and his Body, or he feeds us candy?"
+    ask:
+      choose:
+        - { text: "He feeds us pizza.", say: "He feeds us pizza" }
+        - { text: "He feeds us with his Word and his Body.", say: "he feeds us with his Word" }
+        - { text: "He feeds us candy.", say: "or he feeds us candy" }
+      answer: 2
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? The priest at Mass says the words of Jesus."
+        q: "True or false? The priest at Mass says the words of Jesus."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, dad: think, kid: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: hands-back, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: "Great remembering! Next Sunday, see how many parts of the Mass you can name. See you next time!"
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: "Next Sunday", dad: point, kid: hands-back }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: ccc-a, label: "Catechism of the Catholic Church (1345-1355)", url: "https://www.vatican.va/archive/ENG0015/__P40.HTM" }
+  - { id: ccc-b, label: "Catechism of the Catholic Church (1382-1401)", url: "https://www.vatican.va/archive/ENG0015/__P42.HTM" }
+  - { id: ccc-c, label: "Catechism of the Catholic Church (1328-1332)", url: "https://www.vatican.va/archive/ENG0015/__P3Y.HTM" }
+  - { id: ccc-d, label: "Catechism of the Catholic Church (1356-1381)", url: "https://www.vatican.va/archive/ENG0015/__P41.HTM" }
+  - { id: matthew, label: The Bible, url: "https://bible.usccb.org/bible/matthew/18" }
+  - { id: luke, label: The Bible, url: "https://bible.usccb.org/bible/luke/22" }
+  - { id: john, label: The Bible, url: "https://bible.usccb.org/bible/john/1" }
+
+claims:
+  - says: "We gather, and Jesus is with us. We make the sign of the cross, we ask for mercy, and we sing the Gloria."
+    in: [lead-1, quote-1, explain-1, start]
+    quotes:
+      - { from: matthew, cite: "Matthew 18:20", text: 'where two or three are gathered together in my name, there am I in the midst of them.' }
+      - { from: ccc-a, cite: "Catechism 1348", text: 'All gather together.' }
+  - says: "The Liturgy of the Word: we sit for the readings and stand for the Gospel."
+    in: [lead-2, quote-2, explain-2, stand]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1346", text: 'the liturgy of the Word, with readings, homily and general intercessions' }
+      - { from: ccc-a, cite: "Catechism 1346", text: 'the table both of the Word of God and of the Body of the Lord' }
+  - says: "The gifts are brought up, and the bread and wine become the Body and Blood of Christ. Jesus acts through the priest."
+    in: [lead-3, quote-3, explain-3, become]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1350", text: 'the bread and wine are brought to the altar' }
+      - { from: ccc-a, cite: "Catechism 1353", text: 'the Church asks the Father to send his Holy Spirit' }
+      - { from: luke, cite: "Luke 22:19", text: 'This is my body, which will be given for you; do this in memory of me.' }
+  - says: "The Our Father, the sign of peace, Holy Communion, the blessing and the sending."
+    in: [lead-4, quote-4, explain-4, end]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1355", text: 'preceded by the Lord’s prayer and the breaking of the bread' }
+      - { from: john, cite: "John 1:29", text: 'Behold, the Lamb of God, who takes away the sin of the world.' }
+      - { from: ccc-c, cite: "Catechism 1332", text: 'concludes with the sending forth' }
