@@ -104,7 +104,7 @@ stage:
         parents: { pos: [-0.55, 1.5, 0.2], look: [-0.6, 1.15, -1.66] }      # the father and the mother with the child
         godparents: { pos: [0.45, 1.55, 0.3], look: [1.12, 0.98, -1.05] }
         clergy: { pos: [0.2, 1.75, -0.9], look: [1.05, 1.5, -2.12] }        # the bishop and the priest
-        deacon: { pos: [0.9, 1.5, -0.5], look: [0.0, 1.2, -1.6] }           # the deacon, the mother and child beside him
+        deacon: { pos: [0.9, 1.5, -0.5], look: [-0.12, 1.2, -1.6] }           # the deacon, the mother and child beside him
         all: { pos: [0.3, 2.1, 2.9], look: [0.0, 0.9, -1.2] }
         ask: { pos: [0.3, 2.1, 2.9], look: [0.2, 1.72, -1.2] }              # a question: everyone low in the picture, the answers over the sanctuary
       cast:
@@ -113,7 +113,7 @@ stage:
         godfather: { body: man, figure: tall-host-idle, size: 0.9302, mark: gf, look: { skin: "#b9824f", hair: "#14100e" }, recolor: { "#3f6796": "#4a6a4a", "#3b608c": "#456345", "#325278": "#3b553b", "#2f4d70": "#374f37" } }
         godmother: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: gm, look: { skin: "#e8bf98", hair: "#7a3b1e" }, recolor: { "#8a3a48": "#3f5f8a", "#803643": "#3b5880", "#71303b": "#344e71", "#662b36": "#2f4766", "#612932": "#2c4361" } }
         father: { body: man, figure: tall-host-idle, size: 0.9302, mark: fa, look: { skin: "#c99263", hair: "#1c1410" }, recolor: { "#3f6796": "#7a5236", "#3b608c": "#724d32", "#325278": "#61412b", "#2f4d70": "#5b3d28" } }
-        bishop: { body: man, figure: tall-bishop-idle, size: 1.1163, mark: bi, hidden: true, look: { skin: "#e8bf98", hair: "#d8d8dc" } }
+        bishop: { body: man, figure: tall-bishop-idle, size: 1.1163, mark: bi, hidden: true, look: { skin: "#a9703f", hair: "#d8d8dc" } }
         priest-i: { body: man, figure: tall-priest-mass-idle, size: 0.9302, mark: pi, hidden: true, look: { skin: "#d9a877", hair: "#8a8a8e" } }
     # an Eastern Catholic church: the child is immersed three times
     east:
