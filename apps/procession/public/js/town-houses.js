@@ -78,9 +78,20 @@ export function houseFaces(vox, { glass: isGlassIds = [ROLE.glass], skip = null 
   const faces = [], panes = [];
   for (const [x, y, z, i] of solid.values()) DIRS.forEach(([dx, dy, dz], d) => { if (!solid.has(key(x + dx, y + dy, z + dz))) faces.push([x, y, z, d, i]); });
   for (const [x, y, z, i] of glass.values()) DIRS.forEach(([dx, dy, dz], d) => { const n = key(x + dx, y + dy, z + dz); if (!glass.has(n) && !solid.has(n)) panes.push([x, y, z, d, i]); });
-  // the faces seen from outside (nothing, glass included, in front of them out to the edge): a house far off draws only these
-  const all = [...solid.values(), ...glass.values()], lo = [0, 1, 2].map((k) => Math.min(...all.map((c) => c[k]))), hi = [0, 1, 2].map((k) => Math.max(...all.map((c) => c[k])));
-  const outside = ([x, y, z, d]) => { const [dx, dy, dz] = DIRS[d]; for (let p = [x + dx, y + dy, z + dz]; p.every((v, k) => v >= lo[k] && v <= hi[k]); p = [p[0] + dx, p[1] + dy, p[2] + dz]) if (solid.has(key(...p)) || glass.has(key(...p))) return false; return true; };
+  // the faces seen from outside: those that touch the air around the house (a flood from its edges; glass counts as a wall, so
+  // the rooms behind the windows are not outside). A house far off draws only these.
+  const all = [...solid.values(), ...glass.values()], lo = [0, 1, 2].map((k) => Math.min(...all.map((c) => c[k])) - 1), hi = [0, 1, 2].map((k) => Math.max(...all.map((c) => c[k])) + 1);
+  const air = new Set(), todo = [lo.slice()], wall = (p) => solid.has(key(...p)) || glass.has(key(...p));
+  air.add(key(...lo));
+  while (todo.length) {
+    const p = todo.pop();
+    for (const [dx, dy, dz] of DIRS) {
+      const q = [p[0] + dx, p[1] + dy, p[2] + dz], kq = key(...q);
+      if (q.some((v, k) => v < lo[k] || v > hi[k]) || air.has(kq) || wall(q)) continue;
+      air.add(kq); todo.push(q);
+    }
+  }
+  const outside = ([x, y, z, d]) => { const [dx, dy, dz] = DIRS[d]; return air.has(key(x + dx, y + dy, z + dz)); };
   const shell = faces.filter(outside), shellPanes = panes.filter(outside);
   return { faces, panes, shell, shellPanes, w: sx, d: sy, h: sz, palette: vox.palette };
 }

@@ -158,7 +158,9 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
       }
     };
     put(far && h.shell ? h.shell : h.faces, sBatch); // `far`: only its outside (the rooms behind the glass are left out)
-    put(far && h.shellPanes ? h.shellPanes : h.panes, lit ? lBatch : gBatch, lit ? "#ffd070" : "#bfe3ff");
+    // far off, the rooms behind the glass are left out, so its glass is solid there (else you'd see the grass through the house)
+    if (far) put(h.shellPanes ?? h.panes, lit ? lBatch : sBatch, lit ? "#ffd070" : "#8fb2cc");
+    else put(h.panes, lit ? lBatch : gBatch, lit ? "#ffd070" : "#bfe3ff");
     const along = h.w * s, across = h.d * s, high = h.h * s;
     if (seen) { if (front) note(along, high, across, x, 0, z); else note(across, high, along, x, 0, z); placed.push(seen[seen.length - 1]); }
     return front ? [along, across, high] : [across, along, high];

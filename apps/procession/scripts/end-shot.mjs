@@ -56,6 +56,8 @@ if (CAM === "high") { cam.position.set(0, 140, 170); cam.lookAt(0, 0, -20); }
 else if (CAM === "side") { cam.position.set(150, 60, 40); cam.lookAt(0, 8, (g.churchZ ?? 0) - 10); }
 else if (CAM === "corner") { const { nearestStreet } = await import(new URL("js/streets.js", here)); const zs = nearestStreet(stage, g.dist || 0, -30); cam.position.set(45, 55, zs + 55); cam.lookAt(95, 0, zs); }
 else if (CAM === "right") { cam.position.set(40, 70, 60); cam.lookAt(110, 0, -30); }
+else if (CAM === "row2") { const { nearestStreet } = await import(new URL("js/streets.js", here)); const zs = nearestStreet(stage, g.dist || 0, -40); cam.position.set(40, 40, zs + 40); cam.lookAt(92, 6, zs - 20); }
+else if (CAM === "row1") { const { nearestStreet } = await import(new URL("js/streets.js", here)); const zs = nearestStreet(stage, g.dist || 0, -40); cam.position.set(8, 30, zs + 30); cam.lookAt(48, 6, zs - 20); }
 else if (CAM === "church") { cam.position.set(30, 22, (g.churchZ ?? 0) + 46); cam.lookAt(0, 8, g.churchZ ?? 0); }
 cam.aspect = W / H; cam.updateProjectionMatrix(); scene.updateMatrixWorld(true); cam.updateMatrixWorld(true);
 console.log("church:", road.church(), "at z", g.churchZ?.toFixed(1), "crew", (g.runners ?? [g.crew]).map((c) => `${c.x.toFixed(1)},${c.z.toFixed(1)}`).join(" "), "over", g.over);
