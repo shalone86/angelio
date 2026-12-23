@@ -203,6 +203,12 @@
   const LEG2 = { x: [1, 2, 2], y: [2, 1, 2], z: [2, 2, 1] }, FOOT2 = { x: [1, 2, 2], y: [2, 1, 2], z: [2, 2, 1] };
   function hostPose(who, name) {
     const P = HOST_POSES[name]; if (!P) throw new Error("no pose " + name);
+    if (P.mirror && who.carry) {
+      // someone carrying a child: only the legs change sides, the child stays in the same arm (his note, Dec 23, 2026:
+      // "the baby animation switches sides as the mother walks")
+      const Q = HOST_POSES[P.mirror];
+      return buildPose(who, { ...Q, legs: Q.legs && { l: Q.legs.r, r: Q.legs.l }, arms: CRADLE(...(Q.offer || [])), extra: [] });
+    }
     if (P.mirror) {
       const b = hostPose(who, P.mirror); b.body = b.body.map(([x, y, z, c]) => [-1 - x, y, z, c]);
       // what is on one side only stays on its side (his note, Dec 22, 2026: "when tux man is walking, his pocket square switches sides")

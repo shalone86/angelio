@@ -33,13 +33,15 @@ stage:
   smooth: true                 # one skin a person, no grid between the blocks (docs/3d-tricks.md)
   # the Latin church in white, the font before the sanctuary steps, the Easter candle beside it
   set: baptism-west
+  water: real
   pour: { from: [-0.222, 1.355, -1.325], to: [-0.222, 1.225, -1.325], run: 0 }    # from the priest's shell to the crown of her bowed head, and off into the font
   caravaggio: { from: [-2.6, 3.5, 1.2], at: [-0.2, 1.0, -1.4], power: 1.9, angle: 0.62, keep: 0.3, bounce: [0.3, 0.9, -0.6] }   # from the Easter candle's side, on the faces at the font
   marks:
     # she bows over the font from the first sanctuary step (0.1 up), facing the people; the priest beside her, the shell over her head
     cf: { pos: [-0.25, 0.1, -1.66], face: 0 }
     pf: { pos: [0.11, 0.1, -1.557], face: -0.15 }
-    p0: { pos: [0.5, 0.1, -1.62], face: -0.3 }             # the priest waits on the step, clear of her way round the font
+    p0: { pos: [1.05, 0.2, -1.92], face: -0.5 }             # the priest waits on the second step, clear of her way round the font
+    cw: { pos: [0.5, 0.1, -1.64], face: -1.5 }            # her way round the font: up onto the step beside it, then along the step (his note, Dec 23: "the woman walks thru the baptismal font instead of around")
     c0: { pos: [-0.17, 0, 3.3], face: 3.1416 }             # up the aisle, her sponsor beside her
     s0: { pos: [0.17, 0, 3.3], face: 3.1416 }
     c1: { pos: [0.9, 0, -0.4], face: -2.1 }                # before the font
@@ -66,6 +68,7 @@ stage:
     # a moment later: the white garment, the chrism, the candle lit from the Easter candle
     light:
       set: baptism-light
+      water: real
       candle: { grip: [0.45, -0.12, 0.03] }        # held by its lower half and a little out, clear of a tall person's face
       caravaggio: { from: [-2.6, 3.5, 1.2], at: [0.2, 1.0, -0.6], power: 1.9, angle: 0.62, keep: 0.32, bounce: [0.6, 0.9, 0.2] }
       marks:
@@ -88,6 +91,7 @@ stage:
     # a child is baptized: the mother holds him over the font, a deacon pours the water; the bishop and a priest in the sanctuary
     infant:
       set: baptism-west
+      water: real
       pour: { from: [-0.222, 1.355, -1.325], to: [-0.222, 1.16, -1.335], run: 0, part: font.child }
       caravaggio: { from: [-2.6, 3.5, 1.2], at: [-0.2, 1.0, -1.4], power: 1.9, angle: 0.62, keep: 0.32, bounce: [0.3, 0.9, -0.6] }
       marks:
@@ -118,6 +122,7 @@ stage:
     # an Eastern Catholic church: the child is immersed three times
     east:
       set: baptism-east
+      water: real
       baby: { size: 0.62, at: [-0.3, -0.16] }      # the kids lessons' child in the font, smaller beside the tall people
       caravaggio: { from: [-2.9, 3.6, 2.2], at: [0, 1.0, -0.3], power: 1.6, angle: 0.62, keep: 0.34, bounce: [0.4, 0.8, 0.6] }
       shots:
@@ -207,7 +212,8 @@ sections:
   - id: lead-2
     say: To plunge. So how is it done? The Catechism says
     cues:
-      - { at: 0, go: home, camera: all, holds: { candle: none }, cand: { walk: cf, speed: 0.8 } }
+      - { at: 0, go: home, camera: all, holds: { candle: none }, cand: { walk: cw, speed: 1.0 } }
+      - { at: 1.45, cand: { walk: cf, speed: 0.8 } }
 
   - id: quote-2
     say: "Baptism is performed in the most expressive way by triple immersion in the baptismal water. However, from ancient times it has also been able to be conferred by pouring the water three times over the candidate's head."
@@ -231,7 +237,7 @@ sections:
       - { at: The servant of God, light: font.dip, camera: close }
       - { at: Then the newly, go: light, camera: face, holds: { candle: sponsor-l }, priest-l: anoint }
       - { at: clothed in, camera: white, priest-l: { pose: stand, walk: pl2, speed: 0.6 } }
-      - { at: given a candle, camera: candle, neo: hold-one, holds: { candle: neo } }
+      - { at: given a candle, camera: candle, neo: hold-one, holds: { candle: neo }, sponsor-l: stand }       # his hand comes down once she has it (his note, Dec 23)
 
   - id: pour
     say: True or false? Only immersion counts. Pouring water over the head is not a real Baptism.

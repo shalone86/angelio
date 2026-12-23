@@ -314,6 +314,10 @@ Try-out scene: `tryout/rites-cast.lesson.yml` (`sh tryout/cast-install.sh`, less
 
 ## 17. Baptism, staged (Dec 23): waiting for his approval
 
+**His four notes (Dec 23), all done:** the baby stays in one arm as the mother walks; the woman walks round the font
+(up the step beside it), not through it; the water is real-looking (`water: real`: a dark moving surface with glints
+and rings, a thin stream that runs off the head; the picture below); the sponsor's hand comes down once she has the candle.
+
 ![The water poured, the chrism, the candle; the Eastern font, a child's Baptism, the bishop and a priest](baptism.jpg)
 
 `workshop/courses/grown-ups-3d/03-baptism` (7:49 with its five questions asked again at the end). Six places, all reused:
@@ -327,7 +331,8 @@ Try-out scene: `tryout/rites-cast.lesson.yml` (`sh tryout/cast-install.sh`, less
 | the gallery | `gallery` | Veronese, The Baptism of Christ (his Free Catholic Gallery) |
 | the confessional | `latin-confession` (lesson 1) | "he needs Confession, not a second Baptism" |
 
-Checked: every scene at video size and on an upright phone; nobody walks through anything (`tryout/collide.cjs`: none).
+Checked: every scene at video size and on an upright phone; every walk looked at step by step (the clash check
+does not see a walk through a thing its walker may touch).
 Doesn't: the child's face barely shows at this size (a white bundle with a bonnet); the anointing is drawn on the
 forehead from the side (a hand from the front hides a voxel face).
 

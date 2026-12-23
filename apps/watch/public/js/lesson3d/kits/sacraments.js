@@ -104,10 +104,12 @@
     candle.userData.box = new THREE.Vector3(0.1, 0.5, 0.1); candle.userData.grip = opts.candle?.grip || [0.0, 0.06, 0.03];   // `candle: { grip: [out, up, forward] }`: lower and further out for taller people, whose faces it would cover
     // part `font.pour`: the water runs from the priest's hand over the child's head, three times
     const wet = new THREE.MeshLambertMaterial({ color: "#a8e4ff", emissive: new THREE.Color("#4ba4dc"), transparent: true, opacity: 0.85, depthWrite: false }); let pour = 0;
-    const drops = Array.from({ length: 46 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.05, 0.034), wet); m.visible = false; m.renderOrder = 3; scene.add(m); return m; });
+    // `water: real` on the room (the grown-up lessons): a thin clear thread that runs off the head into the font, which rings (core.js `water`)
+    const real = opts.water === "real" && base.water ? root.LessonCore.water.stream(THREE, scene) : null;
+    const drops = real ? [] : Array.from({ length: 46 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.05, 0.034), wet); m.visible = false; m.renderOrder = 3; scene.add(m); return m; });
     // from his hand to the crown of the head; `pour: { from, to, run }` on the scene for other people (the grown-up lessons' tall ones: run is the way the water runs off the head)
     const [HX, HY, HZ] = opts.pour?.from || [0.46, 1.2, -0.36], [CX, CY, CZ] = opts.pour?.to || [0.16, 1.03, -0.16], RUN = opts.pour?.run ?? 0.35;
-    const water = (idle) => drops.forEach((m, i) => {
+    const water = (idle) => real ? (base.water.falls = real.draw(pour > 0 && pour < 1 ? (pour * 3) % 1 : -1, idle, { from: [HX, HY, HZ], to: [CX, CY, CZ], run: RUN, off: opts.pour?.off ?? 0.13, floor: 0.936 })) : drops.forEach((m, i) => {
       const third = (pour * 3) % 1, on = pour > 0 && pour < 1 && third < 0.72, k = (idle * 1.1 + i / drops.length) % 1; m.visible = on; if (!on) return;
       const j = (hash(i, 3) - 0.5) * 0.05, l = (hash(i, 7) - 0.5) * 0.34;
       if (k < 0.45) { const q = k / 0.45; m.position.set(HX + (CX - HX) * q + j, HY + (CY - HY) * q * q + Math.sin(q * Math.PI) * 0.05, HZ + (CZ - HZ) * q + j); }
@@ -118,7 +120,7 @@
       shots: { ...base.shots, wide: { pos: [0.2, 2.0, 3.5], look: [0.2, 0.75, -0.9] }, pour: { pos: [0.75, 1.75, 1.75], look: [0.2, 0.72, -0.6] }, light: { pos: [0.3, 1.7, 3.1], look: [0.35, 0.72, -0.4] } },
       // `pour.part`: its own name for the water (and no other part), so a second scene of a lesson can pour too
       parts: opts.pour?.part ? { [opts.pour.part]: { fade: 5.4, set(v) { pour = v; } } } : { ...base.parts, "font.pour": { fade: 5.4, set(v) { pour = v; } } },
-      tick(t, idle, since) { base.tick?.(t, idle, since); water(idle); candle.position.set(0, -9, 0); candle.quaternion.identity(); } };
+      tick(t, idle, since) { water(idle); base.tick?.(t, idle, since); candle.position.set(0, -9, 0); candle.quaternion.identity(); } };
   };
   /** The same church a moment later, for the candle: without the water parts (two scenes of a lesson can't share a part's name). */
   SETS["baptism-light"] = (THREE, scene, opts) => ({ ...SETS["baptism-west"](THREE, scene, opts), parts: {} });
@@ -133,8 +135,9 @@
       shots: { ...base.shots, dip: { pos: [0.3, 2.5, 5.0], look: [0.3, 0.82, -0.3] } },
       parts: { ...base.parts, "font.dip": { fade: 6, set(v) { dip = v; } } },
       tick(t, idle, since) {
-        base.tick?.(t, idle, since);
         const k = dip > 0 && dip < 1 ? Math.sin(dip * Math.PI * 3) ** 2 : 0;          // down and up three times
+        if (base.water) base.water.falls = dip > 0 && dip < 1 ? [{ x: BX, z: BZ, power: 0.2 + k * 0.5, reach: 0.34, rate: 1.0 }] : [];   // `water: real`: the water rings round him
+        base.tick?.(t, idle, since);
         baby.position.set(BX, 1.1 - k * 0.16 * BS + Math.sin(idle * 1.7) * 0.004, BZ); baby.rotation.set(0, 0.1 + Math.sin(idle * 0.6) * 0.06, 0);
       } };
   };

@@ -191,6 +191,8 @@
     const pool = cyl(0.425, 0.425, 0.012, 0.968, new THREE.MeshLambertMaterial({ color: "#58ace8", emissive: new THREE.Color("#204868"), transparent: true, opacity: 0.78, depthWrite: false }), 20); pool.renderOrder = 2;
     const rip = new THREE.Mesh(new THREE.RingGeometry(0.14, 0.18, 18), new THREE.MeshBasicMaterial({ color: "#eefbff", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
     rip.rotation.x = -Math.PI / 2; rip.position.set(fx, 0.98, fz); rip.renderOrder = 3; scene.add(rip);
+    // `water: real` on the room (the grown-up lessons): a dark, clear, moving surface (core.js `water`)
+    const real = opts.water === "real" ? root.LessonCore.water.surface(THREE, pool, { r: 0.425, top: 0.008 }) : null;
     box(0.05, 0.2, 0.02, GOLD2, fx, 0.72, fz + 0.4, { cast: false }); box(0.14, 0.05, 0.02, GOLD2, fx, 0.75, fz + 0.401, { cast: false });
     const flames = [];
     for (let i = 0; i < 3; i++) { const a = Math.PI / 2 + i * Math.PI * 2 / 3 + Math.PI; const x = fx + Math.cos(a) * 0.47, z = fz + Math.sin(a) * 0.47; box(0.035, 0.26, 0.035, "#fbf6ea", x, 1.09, z); flames.push(flameOf(THREE, box, x, 1.25, z)); }
@@ -209,9 +211,11 @@
       shots: { ...base.shots, font: { pos: [0.3, 1.55, 1.9], look: [0, 0.95, -0.3] }, "font-wide": { pos: [0.5, 2.3, 3.6], look: [0, 0.9, -0.8] }, "font-water": { pos: [0.15, 1.7, 0.75], look: [0, 0.95, -0.25] } },
       solids: [...base.solids, [fx, fz, 0.95, 0.95, 1.0], [-1.35, -1.1, 0.46, 0.36, 0.8]], solidNames: [...base.solidNames, "the font", "the oils' table"],
       parts: { ...(base.parts || {}), "font.water": { fade: 1.4, set(k) { water = k; } } },
+      water: real,                                                            // with `water: real`: its `falls` is where something is dipped (baptism-east sets it)
       tick(t, idle) {
         if (base.tick) base.tick(t, idle);
         flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 10 + i * 2) * 0.18; });
+        if (real) { real.tick(idle); rip.visible = false; return; }
         pool.material.emissiveIntensity = 0.8 + Math.sin(idle * 2.2) * 0.2 + water * 0.8;
         const r = (idle * 0.6) % 1; rip.scale.setScalar(0.6 + r * 2.0); rip.material.opacity = water * (1 - r) * 0.8;
       },

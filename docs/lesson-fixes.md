@@ -76,6 +76,18 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   - The kids lessons' sets are made for his 8-high people: tell them the tall size (`pour:`, `baby:`, `candle:` in kit `sacraments`).
   - A held thing follows its holder into the next scene: `holds: { candle: none }` on the cue that leaves.
   - Nobody at the edge of a shot cut in half: in or out (the lens is about 60° wide).
+- His notes on the Baptism lesson (Dec 23, 2026):
+  - "The baby animation switches sides as the mother walks": two of the four walk frames are mirror images, child and
+    all. Someone carrying a child now changes only the legs (`tall-styles.js`). Look at a walk frame by frame whenever
+    a person has something on one side only (the tux's pocket square was the same mistake).
+  - "The woman walks thru the baptismal font instead of around": her mark was a hand's width from the font, and a
+    walk may always go into the thing its mark stands in, so it went straight through; the pair was on `touch` (she
+    bows over it), which also hid it from the clash check. A walk to a mark beside a thing gets its own way round:
+    a mark to walk to first (`cw`), then a second walk cue. Look at every walk in stills, a few a second.
+  - "Can we get more realistic water": `water: real` beside the room's `set:` (docs/3d-tricks.md). On in every grown-up
+    lesson with a font or a pour.
+  - "The man is still holding his hand out after passing over the candle": whoever hands a thing on goes back to
+    `stand` on the same cue as the `holds:`.
 - His notes on the Marriage lesson (Dec 22, 2026):
   - "The groom turns his face and his beard disconnects": the lesson named a hair color the model didn't have, so the
     engine didn't know the beard. A tall person's `look` now paints the model itself (skin, hair, eyes), so they always agree.

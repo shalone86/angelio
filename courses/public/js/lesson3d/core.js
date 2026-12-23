@@ -2301,5 +2301,99 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, room, resolveAt, SETS, PROPS, Vox, blocks, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, sheetFrames, splitHead, voxFigure, eyeShines, haloLight, hasHalo, HALO };
+  // ───────── water that looks like water (`water: real` beside a room's `set:`) ─────────
+  // His note on the grown-up Baptism (Dec 23, 2026): "can we get more realistic water". The kids' sets draw a font's
+  // water as a flat light-blue disc and a pour as blue cubes, which suits them. A room with `water: real` gets, from
+  // the same sets: a dark, clear surface that takes the room's light and shadows, slow swells that catch the light as
+  // moving glints, and rings spreading from wherever water falls in or a child is dipped; a pour is a thin clear thread
+  // that breaks over the head, runs off it and falls back as drops. Everything is worked out from the clock alone
+  // (nothing is remembered from frame to frame), so a video frame comes out the same whenever it is drawn.
+  const water = { surface: waterSurface, stream: waterStream };
+    /** Make a set's flat pool (an upright cylinder or disc mesh, `r` its radius) a real-looking surface. `top`: how far
+     *  the surface is over the mesh's middle. Returns { falls, tick(idle) }: set `falls` to [{ x, z, power, reach }],
+     *  the places water is falling in (or something is dipped) right now, before each tick. */
+  function waterSurface(THREE, pool, { r, top = 0.008, bright = 1 } = {}) {
+      pool.material = new THREE.MeshStandardMaterial({ color: "#0a3847", roughness: 0.2, metalness: 0.1, emissive: new THREE.Color("#03161b"), transparent: true, opacity: 0.92, depthWrite: false });
+      pool.receiveShadow = true;
+      const U = { time: { value: 0 }, mid: { value: new THREE.Vector2() }, r: { value: r }, bright: { value: bright }, rings: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) } };
+      const sheen = new THREE.Mesh(new THREE.CircleGeometry(r * 0.97, 40), new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: "varying vec3 w; void main() { vec4 p = modelMatrix * vec4(position, 1.0); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }",
+        fragmentShader: `
+          uniform float time, r, bright; uniform vec2 mid; uniform vec4 rings[6]; varying vec3 w;
+          float swell(vec2 p) {
+            float v = sin(dot(p, vec2(9.0, 5.0)) + time * 0.9) * 0.5 + sin(dot(p, vec2(-6.0, 12.0)) - time * 1.2) * 0.45
+              + sin(dot(p, vec2(17.0, -14.0)) + time * 1.7) * 0.2 + sin(dot(p, vec2(-30.0, -9.0)) - time * 2.4) * 0.07;
+            for (int i = 0; i < 6; i++) { float d = length(p - rings[i].xy) - rings[i].z; v += sin(d * 120.0) * exp(-d * d * 1100.0) * rings[i].w; }
+            return v;
+          }
+          void main() {
+            vec2 p = w.xz; float e = 0.003;
+            vec3 n = normalize(vec3((swell(p - vec2(e, 0.0)) - swell(p + vec2(e, 0.0))) * 2.6, 1.0, (swell(p - vec2(0.0, e)) - swell(p + vec2(0.0, e))) * 2.6));
+            vec3 V = normalize(cameraPosition - w);
+            // two lights it mirrors, both high up (the windows behind, the lamp's side): from where a camera stands
+            // only the slope of a swell or a ring turns one to the eye, so the glints are few and they move
+            float s1 = pow(max(dot(n, normalize(normalize(vec3(-0.15, 0.85, -0.5)) + V)), 0.0), 260.0);
+            float s2 = pow(max(dot(n, normalize(normalize(vec3(-0.5, 0.8, 0.35)) + V)), 0.0), 320.0);
+            float graze = pow(1.0 - max(dot(n, V), 0.0), 4.0), far = length(p - mid) / r;
+            float edge = 1.0 - smoothstep(0.86, 1.0, far);
+            vec3 col = vec3(1.0, 0.93, 0.8) * s1 * 0.7 + vec3(1.0, 0.86, 0.66) * s2 * 0.6 + vec3(0.5, 0.64, 0.7) * graze * 0.5
+              + vec3(0.07, 0.12, 0.12) * smoothstep(0.45, 0.95, far);               // shallower at the rim: the stone shows through
+            gl_FragColor = vec4(col * bright * edge, 1.0);
+          }` }));
+      sheen.rotation.x = -Math.PI / 2; sheen.position.y = top; sheen.renderOrder = (pool.renderOrder || 0) + 1; pool.add(sheen);
+      const P = new THREE.Vector3();
+      const me = { falls: [], tick(idle) {
+        U.time.value = idle; pool.getWorldPosition(P); U.mid.value.set(P.x, P.z);
+        let n = 0;
+        for (const f of me.falls || []) for (let j = 0; j < 3 && n < 6; j++, n++) {
+          const k = (idle * (f.rate || 0.8) + j / 3) % 1;
+          U.rings.value[n].set(f.x, f.z, 0.015 + k * (f.reach || 0.3), (f.power ?? 0.5) * (1 - k) * Math.min(1, k * 8));
+        }
+        for (; n < 6; n++) U.rings.value[n].set(0, 0, 0, 0);
+      } };
+      return me;
+  }
+    /** A pour of clear water. `draw(u, idle, o)`: u is how far through one pouring (0 to 1; below 0: none), o = { from,
+     *  to, run, off, floor }: from the hand down to the crown of the head, off the head the way `run` points (an angle,
+     *  as a `face`), `off` meters along, then falling to `floor` (the pool's height). Returns the place it falls in. */
+  function waterStream(THREE, scene, n = 220) {
+      const mat = new THREE.MeshStandardMaterial({ color: "#d5ecf8", roughness: 0.06, metalness: 0, emissive: new THREE.Color("#3f7da3"), emissiveIntensity: 0.4, transparent: true, opacity: 0.52, depthWrite: false });
+      const geo = new THREE.SphereGeometry(1, 7, 5), UP = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3();
+      const drops = Array.from({ length: n }, () => { const m = new THREE.Mesh(geo, mat); m.visible = false; m.renderOrder = 4; scene.add(m); return m; });
+      const R = 6, T = Math.round(n * 0.27), per = Math.floor((n * 0.58) / R), S = per * R;   // the thread; six rivulets off the head; the rest splash
+      const put = (m, a, b, r, long) => {                                           // a drop at b, drawn out along the way it moves (from a)
+        m.visible = true; m.position.set(b[0], b[1], b[2]); m.scale.set(r, r * long, r);
+        d.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); if (d.lengthSq() > 1e-12) m.quaternion.setFromUnitVectors(UP, d.normalize());
+      };
+      return { draw(u, idle, { from, to, run = 0, off = 0.13, floor = 0 }) {
+        const [HX, HY, HZ] = from, [CX, CY, CZ] = to, thread = u >= 0 && u < 0.72, runs = u >= 0.06 && u < 0.92;
+        drops.forEach((m, i) => {
+          if (i < T) {                                                               // falling from the hand: faster and thinner as it goes
+            if (!thread) { m.visible = false; return; }
+            const at = (k) => [HX + (CX - HX) * k + Math.sin(idle * 9 + k * 14) * 0.002, HY + (CY - HY) * k * k, HZ + (CZ - HZ) * k + Math.cos(idle * 7 + k * 11) * 0.002];
+            const k = (idle * 1.9 + i / T) % 1;
+            put(m, at(Math.max(0, k - 0.02)), at(k), 0.008 - k * 0.002, 2.2 + k * 1.6);
+          } else if (i < T + S) {                                                    // six rivulets over the head, off its edge, down into the font as drops
+            if (!runs) { m.visible = false; return; }
+            const j = (i - T) % R, o = Math.floor((i - T) / R);
+            const a = run + (j - (R - 1) / 2) * 0.3 + (hash(j, 3, 1) - 0.5) * 0.12, reach = off * (0.75 + hash(j, 7, 2) * 0.5), sx = Math.sin(a), sz = Math.cos(a);
+            const at = (k) => {
+              if (k < 0.75) { const q = k / 0.75; return [CX + sx * reach * q, CY + 0.012 - q * q * 0.05, CZ + sz * reach * q]; }
+              const q = (k - 0.75) / 0.25, y0 = CY - 0.038;
+              return [CX + sx * (reach + 0.02 * q), y0 - (y0 - floor) * q * q, CZ + sz * (reach + 0.02 * q)];
+            };
+            const k = (idle * 0.55 + o / per + hash(j, 1, 5)) % 1;
+            put(m, at(Math.max(0, k - 0.02)), at(k), k < 0.75 ? 0.004 : 0.0046, k < 0.75 ? 3 : 1.8 + (k - 0.75) * 6);
+          } else {                                                                   // small drops jumping where it lands on the head
+            if (!thread) { m.visible = false; return; }
+            const h = hash(i, 5, 1), g = hash(i, 9, 2), k = (idle * 2.4 + h * 5) % 1, b = g * 6.283, out = 0.015 + k * (0.02 + h * 0.035);
+            m.position.set(CX + Math.cos(b) * out, CY + 0.01 + Math.sin(k * Math.PI) * (0.015 + g * 0.03), CZ + Math.sin(b) * out);
+            m.visible = true; m.scale.setScalar(0.003 + h * 0.002); m.quaternion.identity();
+          }
+        });
+        return runs && floor > 0 ? [{ x: CX + Math.sin(run) * off, z: CZ + Math.cos(run) * off, power: 0.55, reach: 0.26 }] : [];
+      } };
+  }
+
+  root.LessonCore = { compile, buildStage, room, resolveAt, SETS, PROPS, Vox, blocks, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, sheetFrames, splitHead, voxFigure, eyeShines, haloLight, hasHalo, HALO, water };
 })(typeof window !== "undefined" ? window : globalThis);
