@@ -137,6 +137,18 @@ test("missing-digit puzzles have exactly one answer, and it is the true one", ()
   assert.ok(missingSolutions(bad).length > 1);
 });
 
+test("grade 1 missing digits stay 1st grade size: adding a one-digit number, one box", () => {
+  for (const s of play.filter((x) => x.world === 1 && (x.kind === "missing" || x.kind === "review"))) {
+    for (let seed = 1; seed <= SEEDS; seed++) {
+      for (const it of makeStage(s, seed).filter((x) => x.type === "missing")) {
+        assert.equal(it.op, "add", `${s.id} seed ${seed}`);
+        assert.ok(it.rows.b < 10, `${s.id} seed ${seed}: ${JSON.stringify(it.rows)}`);
+        assert.equal(it.blanks.length, 1);
+      }
+    }
+  }
+});
+
 test("check-with-the-opposite problems: the mat sum is the opposite, and wrong claims are the classic slip", () => {
   let wrong = 0, right = 0;
   for (const s of play.filter((x) => x.kind === "check")) {
