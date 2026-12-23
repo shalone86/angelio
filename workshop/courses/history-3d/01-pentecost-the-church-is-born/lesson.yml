@@ -1,0 +1,382 @@
+# "The Church Through the Ages" lesson 1, a 3D click-along (Dec 23, 2026). Home base is Grandpa's study (kits/history.js). It cuts away to the
+# upper room at Pentecost (kits/pentecost.js), and to four places of its own (kits/history-pentecost.js): the steps before the Temple with people
+# from many lands, the pools where about three thousand were baptized, and a house of the first Christians at supper; then to one hill with homes
+# from the whole world (kits/our-father.js). The Holy Spirit is shown only by his signs. The friends look as in "Who Is the Holy Spirit?".
+title: "Pentecost: the Church Is Born"
+slug: pentecost-the-church-is-born
+status: draft
+course: history-3d
+number: 1
+excerpt: >-
+  Jesus' friends prayed and waited. Then the Holy Spirit came, and about three thousand people were baptized in one day! For kids.
+watch_id: history-pentecost-3d
+kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, risen, the-church, life-of-jesus, how-we-live, mercy, mary, the-rosary, doing-good, our-father, history, history-pentecost]
+kicker: The Church Through the Ages · Lesson 1
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  lead: "Pentecost"
+  title: "The Church Is Born"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.85
+  hero:
+    - { figure: peter-fisherman-teach, size: 1.35, pos: [0, 0, 0.45], face: 0, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+    - { kit: pentecost-flame, seed: 0, scale: 1.7, pos: [0, 1.52, 0.45] }
+    - { figure: mary-magdalene-idle, size: 1.2, pos: [-1.3, 0, 0], face: 0.2, recolor: { "#b5443c": "#e0a03a", "#557a4c": "#8a3a5a" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329" } }
+    - { figure: shepherd-idle, size: 1.2, pos: [1.3, 0, 0], face: -0.2, recolor: { "#6b4a2b": "#a8322c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", shirt: "#e8dcc0", shoes: "#5a3b26" } }
+    - { figure: joseph-idle, size: 1.15, pos: [-2.4, 0, -0.3], face: 0.3, recolor: { "#b8863b": "#f0e8d8", "#3f6b4a": "#c8a040" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080" } }
+    - { figure: naomi-idle, size: 1.15, pos: [2.45, 0, -0.3], face: -0.3, recolor: { "#2f3f5a": "#7a4a8a" }, look: { eyes: "#2a1a10", skin: "#e2b890" } }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8a030", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#a8582a", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#c85a8a", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f86c8", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "The Church Is Born" }
+  away:
+    room:
+      set: upper-room-prayer
+      cast:
+        mary: { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        peter: { body: man, figure: peter-fisherman-idle, mark: s9, pose: pray-standing, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew: { body: man, figure: andrew-fisherman-idle, mark: s3, pose: hands-back, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james: { body: man-beard, figure: james-fisherman-idle, mark: s4, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john: { body: man, figure: john-fisherman-idle, mark: s10, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        philip: { body: man-beard, figure: joseph-idle, mark: s2, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart: { body: man-beard, figure: joseph-idle, mark: s5, pose: pray-standing, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew: { body: man-beard, figure: man-beard-idle, mark: s8, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        thomas: { body: man, figure: man-idle, mark: s11, pose: hands-back, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james-2: { body: man-beard, figure: man-beard-idle, mark: s1, pose: think, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        jude: { body: man, figure: man-idle, mark: s6, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        simon: { body: man-beard, figure: man-beard-idle, mark: s12, pose: arms-crossed, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        matthias: { body: man, figure: man-idle, mark: s7, pose: pray-standing, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#b88050", shirt: "#c8a060", belt: "#4a3020", shoes: "#5a4030" } }
+    steps:
+      set: temple-steps
+      cast:
+        peter-q: { body: man, figure: peter-fisherman-idle, poses: { bless: peter-fisherman-teach }, mark: peter, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-q: { body: man, figure: john-fisherman-idle, mark: f1, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        james-q: { body: man-beard, figure: james-fisherman-idle, mark: f2, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        andrew-q: { body: man, figure: andrew-fisherman-idle, mark: f3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        philip-q: { body: man-beard, figure: joseph-idle, mark: f4, pose: arms-crossed, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        n1: { body: woman, figure: mary-magdalene-idle, mark: n1, recolor: { "#b5443c": "#e0a03a", "#557a4c": "#8a3a5a" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5f3a24" } }
+        n2: { body: man-beard, figure: shepherd-idle, mark: n2, pose: think, recolor: { "#6b4a2b": "#a8322c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", shirt: "#e8dcc0", shoes: "#5a3b26" } }
+        n3: { body: woman, figure: woman-veil-idle, mark: n3, recolor: { "#f4efe6": "#6aa0b8" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e2b890", dress: "#d8b070", belt: "#7a4a2a", shoes: "#5a3b26" } }
+        n4: { body: man-beard, figure: joseph-idle, mark: n4, recolor: { "#b8863b": "#f0e8d8", "#3f6b4a": "#c8a040" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#4f3020" } }
+        n5: { body: man-beard, figure: joseph-coat-idle, mark: n5, pose: hands-back, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#b88454" } }
+        n6: { body: woman, figure: ruth-idle, mark: n6, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        n7: { body: man-beard, figure: joseph-idle, mark: n7, pose: arms-crossed, recolor: { "#b8863b": "#4a7a4a", "#3f6b4a": "#e0d0a0" }, look: { hair: "#8a4a22", eyes: "#2a1a10", skin: "#ecc8a4" } }
+        n8: { body: woman, figure: naomi-idle, mark: n8, recolor: { "#2f3f5a": "#7a4a8a" }, look: { eyes: "#2a1a10", skin: "#8a5a3a" } }
+        n9: { body: old-man, figure: abraham-idle, mark: n9, recolor: { "#6b4a2b": "#2f5a8a", "#e0cfa6": "#c8583a" }, look: { hair: "#b8b8b8", eyes: "#2a1a10", skin: "#9a6840" } }
+        n10: { body: man-beard, figure: shepherd-idle, mark: n10, recolor: { "#e6d8b5": "#f6f2e6", "#6b4a2b": "#1c1410" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#7a8a4a", shoes: "#5a3b26" } }
+        n11: { body: woman, figure: woman-veil-idle, mark: n11, recolor: { "#f4efe6": "#c8483a" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8c878", belt: "#2f5a8a", shoes: "#3a2a20" } }
+        n12: { body: man-beard, figure: joseph-idle, mark: n12, recolor: { "#b8863b": "#3a5a9a", "#3f6b4a": "#d8d0c0" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8b080" } }
+        k1: { body: child, figure: samuel-idle, mark: k1, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5f3a24" } }
+        k2: { body: child-girl, figure: child-girl-idle, mark: k2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8b080", dress: "#c86a4a", shoes: "#5a3b26" } }
+    pools:
+      set: baptism-pools
+      cast:
+        peter-b: { body: man, figure: peter-fisherman-idle, mark: b2, pose: bless, poses: { bless: peter-fisherman-teach }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-b: { body: man, figure: john-fisherman-idle, mark: b1, pose: pour, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        andrew-b: { body: man, figure: andrew-fisherman-idle, mark: b3, pose: pour, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        c1: { body: woman, figure: woman-veil-idle, mark: c1, pose: pray-standing, recolor: { "#f4efe6": "#f8f6ee" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5f3a24", dress: "#f8f6ee", belt: "#e8e0cc", shoes: "#5f3a24" } }
+        c2: { body: man-beard, figure: man-beard-idle, mark: c2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#a8703e", shirt: "#f8f6ee", belt: "#f0ead8", shoes: "#f8f6ee" } }
+        c3: { body: man, figure: man-idle, mark: c3, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#8a4a22", eyes: "#2a1a10", skin: "#ecc8a4", shirt: "#f8f6ee", belt: "#f0ead8", shoes: "#f8f6ee" } }
+        w1: { body: man-beard, figure: joseph-idle, mark: w1, pose: hands-back, recolor: { "#b8863b": "#f0e8d8", "#3f6b4a": "#c8a040" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#4f3020" } }
+        w2: { body: woman, figure: ruth-idle, mark: w2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        w3: { body: man-beard, figure: joseph-coat-idle, mark: w3, pose: pray-standing, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#b88454" } }
+        w4: { body: woman, figure: woman-veil-idle, mark: w4, recolor: { "#f4efe6": "#6aa0b8" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e2b890", dress: "#d8b070", belt: "#7a4a2a", shoes: "#5a3b26" } }
+        w5: { body: child, figure: samuel-idle, mark: w5, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5f3a24" } }
+        w6: { body: man-beard, figure: shepherd-idle, mark: w6, recolor: { "#e6d8b5": "#f6f2e6", "#6b4a2b": "#1c1410" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#7a8a4a", shoes: "#5a3b26" } }
+        v1: { body: old-man, figure: abraham-idle, mark: v1, recolor: { "#6b4a2b": "#2f5a8a", "#e0cfa6": "#c8583a" }, look: { hair: "#b8b8b8", eyes: "#2a1a10", skin: "#9a6840" } }
+        v2: { body: woman, figure: mary-magdalene-idle, mark: v2, recolor: { "#b5443c": "#e0a03a", "#557a4c": "#8a3a5a" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329" } }
+        v3: { body: man-beard, figure: joseph-idle, mark: v3, pose: think, recolor: { "#b8863b": "#4a7a4a", "#3f6b4a": "#e0d0a0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080" } }
+        v4: { body: woman, figure: naomi-idle, mark: v4, recolor: { "#2f3f5a": "#7a4a8a" }, look: { eyes: "#2a1a10", skin: "#8a5a3a" } }
+        v5: { body: man-beard, figure: joseph-idle, mark: v5, recolor: { "#b8863b": "#3a5a9a", "#3f6b4a": "#d8d0c0" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8b080" } }
+        j1: { body: woman, figure: woman-veil-idle, mark: j1, pose: pray-standing, recolor: { "#f4efe6": "#f8f6ee" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080", dress: "#f8f6ee", belt: "#e8e0cc", shoes: "#d8b080" } }
+        j2: { body: woman, figure: woman-veil-idle, mark: j2, pose: pray-standing, recolor: { "#f4efe6": "#f8f6ee" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", dress: "#f8f6ee", belt: "#e8e0cc", shoes: "#a8703e" } }
+    house:
+      set: house-supper
+      cast:
+        peter-h: { body: man, figure: peter-fisherman-idle, mark: s2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        h1: { body: woman, figure: ruth-idle, mark: s1, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        h3: { body: man-beard, figure: joseph-idle, mark: s3, pose: pray-standing, recolor: { "#b8863b": "#f0e8d8", "#3f6b4a": "#c8a040" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#4f3020" } }
+        h4: { body: woman, figure: naomi-idle, mark: s4, pose: pray-standing, recolor: { "#2f3f5a": "#7a4a8a" }, look: { eyes: "#2a1a10", skin: "#8a5a3a" } }
+        e1: { body: child, figure: child-idle, mark: e1, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5f3a24", shirt: "#d8c7a0", shoes: "#5a3b26" } }
+        e2: { body: child-girl, figure: child-girl-idle, mark: e2, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8b080", dress: "#c86a4a", shoes: "#5a3b26" } }
+        giver: { body: woman, figure: woman-veil-idle, mark: giver, pose: hold-out, recolor: { "#f4efe6": "#6aa0b8" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e2b890", dress: "#d8b070", belt: "#7a4a2a", shoes: "#5a3b26" } }
+        poor: { body: woman, figure: widow-idle, mark: poor, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
+        poor-kid: { body: child, figure: samuel-idle, mark: poor-child, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
+    world:
+      set: world-hill
+      cast:
+        b1: { body: woman, figure: woman-veil-idle, mark: b1, pose: pray-standing, recolor: { "#f4efe6": "#e8a03a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#a8325a", belt: "#e8c25a", shoes: "#3a2a20" } }
+        b2: { body: man-beard, figure: man-beard-idle, mark: b2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e0902e", belt: "#3a2820", shoes: "#2e2420" } }
+        b3: { body: man-beard, figure: east-priest-phelonion-idle, mark: b3, recolor: { "#3399cc": "#f4f1e8", "#ffff33": "#d4a436" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", chasuble: "#b8323a" } }
+        b4: { body: woman, figure: east-nun-idle, mark: b4, pose: pray-standing, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+        b5: { body: man, figure: priest-mass-orans, mark: b5, recolor: { "#ffff33": "#e0b44a", "#ffff00": "#e0b44a" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", chasuble: "#3f8a50" } }
+        b6: { body: woman, figure: woman-idle, mark: b6, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3f7ab8", belt: "#f0b0c0", shoes: "#2e2420" } }
+        b7: { body: old-man, figure: old-man-idle, mark: b7, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a7a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        f1: { body: child, figure: child-idle, mark: f1, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8574a", shoes: "#3a2a20" } }
+        f2: { body: child-girl, figure: child-girl-idle, mark: f2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#d8a850", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#5a9ad0", shoes: "#3a2a20" } }
+        f3: { body: child-girl, figure: child-girl-idle, mark: f3, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f07a5a", shoes: "#3a2a20" } }
+        f4: { body: child, figure: child-idle, mark: f4, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#f0c83a", shoes: "#3a2a20" } }
+        f5: { body: child-girl, figure: child-girl-idle, mark: f5, recolor: { "#3399cc": skin }, look: { hair: "#8a3f20", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4aa08a", shoes: "#3a2a20" } }
+        f6: { body: child, figure: child-idle, mark: f6, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#7a5ac0", shoes: "#3a2a20" } }
+      props:
+        east-w: { kit: open-church, model: church-byzantine, mark: east }
+        latin-w: { kit: latin-parish, mark: latin }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  # 1. They prayed and waited
+  - id: lead-1
+    say: >-
+      Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem.
+      Jesus had gone up to heaven, and his friends were waiting. About Mary, the Catechism says
+    cues:
+      - { at: 0, camera: talk, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Today we, grandpa: stand }
+      - { at: the story, grandpa: point, kid: stand }
+      - { at: Jesus had, go: room, camera: wide }
+
+  - id: quote-1
+    say: she was present with the Twelve, who with one accord devoted themselves to prayer
+    quote: { cite: Catechism 726, highlight: with one accord }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      They all prayed together with one heart, the apostles and Mary, the mother of Jesus.
+      Jesus had told them to wait in the city, because he would send them the Holy Spirit.
+    cues:
+      - { at: the apostles, john: { head: right }, philip: { head: left } }
+      - { at: Jesus had, john: { head: ahead }, philip: { head: ahead } }
+
+  - id: waiting
+    say: "What did they do while they waited? They went fishing, they prayed together, or they went to sleep?"
+    ask:
+      choose:
+        - { text: "They went fishing", say: "They went fishing" }
+        - { text: "They prayed together", say: "they prayed together" }
+        - { text: "They went to sleep", say: "they went to sleep" }
+      answer: 2
+      recap: { say: "What did the apostles and Mary do while they waited? They fished, they prayed, or they slept?", q: "What did the apostles and Mary do while they waited?", choose: ["They fished", "They prayed", "They slept a long time"], cues: [{ at: 0, grandpa: think, kid: think }, { at: they prayed, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: think }
+
+  # 2. The Holy Spirit came
+  - id: lead-2
+    say: >-
+      They prayed together! Then came the day of Pentecost. A sound like a strong wind filled the house! And flames, like fire,
+      rested on each of them. The Holy Spirit had come! An Eastern Catholic catechism says
+    cues:
+      - { at: 0, grandpa: stand, kid: stand }
+      - { at: Then came, go: room, camera: wide }
+      - { at: strong wind, light: spirit.wind, james-2: { pose: stand, head: up-left }, thomas: { pose: stand, head: up-right }, simon: { pose: stand, head: up-right }, andrew: { pose: stand, head: right }, peter: { head: left }, matthew: { head: up-left }, philip: { head: up-left }, bart: { head: up-right }, jude: { head: up-right } }
+      - { at: And flames, light: spirit.light, mary: { head: ahead }, peter: { head: ahead }, andrew: { pose: pray-standing, head: ahead }, james-2: { pose: pray-standing, head: ahead }, thomas: { pose: pray-standing, head: ahead }, simon: { pose: pray-standing, head: ahead }, philip: { pose: pray-standing, head: ahead }, bart: { head: ahead }, jude: { head: ahead }, matthew: { head: ahead } }
+      - { at: like fire, light: spirit.fire }
+      - { at: The Holy, unlight: spirit.wind }
+
+  - id: quote-2
+    say: The Holy Spirit grants understanding among peoples
+    quote: { cite: "Christ – Our Pascha 262", highlight: understanding }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Look! People from many lands were in Jerusalem. They spoke many languages.
+      The apostles told them the great things God had done. And everyone understood, each in his own language!
+    cues:
+      - { at: 0, go: steps, camera: wide, peter-q: bless }
+      - { at: The apostles, john-q: stand, andrew-q: point, light: nations.hear }
+      - { at: And everyone, n2: stand, n7: stand, n5: { head: left }, n9: { head: right } }
+
+  - id: languages
+    say: "How did the people hear about God? In a secret code, only in Greek, or each in his own language?"
+    ask:
+      choose:
+        - { text: "In a secret code", say: "In a secret code" }
+        - { text: "Only in Greek", say: "only in Greek" }
+        - { text: "Each in his own language", say: "each in his own language" }
+      answer: 3
+      recap: { say: "At Pentecost, how did the people hear about God? In a secret code, only in Greek, or each in his own language?", q: "At Pentecost, how did the people hear about God?", cues: [{ at: 0, grandpa: pockets, kid: hands-back }, { at: each in, s2: think, s1: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: hands-back }
+
+  # 3. Peter, and three thousand people
+  - id: lead-3
+    say: >-
+      Each in his own language! Then Peter told the crowd about Jesus. Jesus died for us, and God raised him up! What should we do, they asked.
+      The Catechism tells us what Peter said.
+    cues:
+      - { at: 0, grandpa: point, kid: stand }
+      - { at: Then Peter, go: steps, camera: wide, unlight: nations.hear, peter-q: bless }
+      - { at: What should, peter-q: stand }
+      - { at: The Catechism, camera: card, ease: 3 }
+
+  - id: quote-3
+    say: Repent, and be baptized every one of you in the name of Jesus Christ
+    quote: { cite: Catechism 1226, highlight: be baptized }
+    cues:
+      - { at: 0, card: quote, peter-q: bless }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      To repent means to be sorry for our sins and turn back to God. That day, about three thousand people were baptized!
+      Jesus washed away their sins, and he made them members of his Church.
+    cues:
+      - { at: 0, peter-q: stand }
+      - { at: That day, go: pools, camera: wide, light: pools.pour }
+      - { at: Jesus washed, camera: near, ease: 5 }
+
+  - id: thousands
+    say: "How many people were baptized that day? About three thousand people, only three people, or about thirty?"
+    ask:
+      choose:
+        - { text: "About three thousand people", say: "About three thousand people" }
+        - { text: "Only three people", say: "only three people" }
+        - { text: "About thirty people", say: "about thirty" }
+      answer: 1
+      recap: { say: "How many people were baptized on the day of Pentecost? About three thousand, about thirty, or only three?", q: "How many people were baptized on the day of Pentecost?", choose: ["About three thousand", "About thirty", "Only three"], cues: [{ at: 0, grandpa: think, kid: arms-crossed }, { at: about thirty, s1: hands-back, s2: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: pockets, kid: think }
+
+  # 4. The Church grew
+  - id: lead-4
+    say: About three thousand! The Church was growing. The new Christians met in their homes. The Catechism says that the disciples
+    cues:
+      - { at: 0, grandpa: stand, kid: stand }
+      - { at: The new, go: house, camera: wide, holds: { loaf: peter-h, basket: giver }, peter-h: hold-out }
+
+  - id: quote-4
+    say: devoted themselves to the apostles' teaching and fellowship, to the breaking of the bread and the prayers
+    quote: { cite: Catechism 949, highlight: the breaking of the bread }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      They called the Eucharist the breaking of the bread. And they shared what they had, so nobody was in need.
+      Then the apostles carried the good news over land and sea. Today the Church is all over the world, East and West!
+    cues:
+      - { at: And they shared, poor-kid: { pose: pray-standing } }
+      - { at: Then the, go: home, camera: map, light: map.lights }
+      - { at: Today the, go: world, camera: near }
+
+  - id: together
+    say: "What did the first Christians do with the things they had? They locked them away, they shared them, or they lost them?"
+    ask:
+      choose:
+        - { text: "They locked them away", say: "They locked them away" }
+        - { text: "They shared them", say: "they shared them" }
+        - { text: "They lost them", say: "they lost them" }
+      answer: 2
+      recap: { say: "What did the first Christians do with their things? They lost them, they shared them, or they locked them away?", choose: ["They lost them", "They shared them", "They locked them away"], answer: 2, q: "What did the first Christians do with their things?", cues: [{ at: 0, grandpa: hands-back, kid: think }, { at: they shared, s2: arms-crossed, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, unlight: map.lights, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      They shared what they had! Now you're the teacher. Which goes on the board? The Church is for one land. The Church began in a castle. Or, the Church is for the whole world?
+    ask:
+      choose:
+        - { text: "The Church is for one land.", say: "The Church is for one land" }
+        - { text: "The Church began in a castle.", say: "The Church began in a castle" }
+        - { text: "The Church is for the whole world.", say: "the Church is for the whole world" }
+      answer: 3
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? The Holy Spirit came at Pentecost."
+        q: "True or false? The Holy Spirit came at Pentecost."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, grandpa: think, kid: hands-back }, { at: The Holy, s1: stand, grandpa: stand, s2: hands-back }]
+      then: { kid: reach, s2: wave }
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: Now you're, kid: { walk: board-side } }
+      - { at: Which goes, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: The Church began, s1: think }
+
+  - id: taught
+    say: Your class learned it! What a good teacher!
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: wave, s2: arms-crossed }
+      - { at: What a, grandpa: point, s1: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: Dear friends, great remembering! Tonight you can pray, come, Holy Spirit! God bless you. See you next time!
+    cues:
+      - { at: 0, camera: end, grandpa: stand, kid: stand, s1: stand, s2: hands-back }
+      - { at: Tonight, grandpa: pray-standing, kid: pray-standing }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: mary, label: "Catechism of the Catholic Church (the Spirit of Christ in the fullness of time)", url: "https://www.vatican.va/archive/ENG0015/__P23.HTM" }
+  - { id: baptism, label: "Catechism of the Catholic Church (Baptism in the Church)", url: "https://www.vatican.va/archive/ENG0015/__P3I.HTM" }
+  - { id: goods, label: "Catechism of the Catholic Church (communion in spiritual goods)", url: "https://www.vatican.va/archive/ENG0015/__P2B.HTM" }
+  - { id: church, label: "Catechism of the Catholic Church (the Church's origin, foundation and mission)", url: "https://www.vatican.va/archive/ENG0015/__P27.HTM" }
+  - { id: eucharist, label: "Catechism of the Catholic Church (what is this sacrament called?)", url: "https://www.vatican.va/archive/ENG0015/__P3Y.HTM" }
+  - { id: catholic, label: "Catechism of the Catholic Church (the Church is catholic)", url: "https://www.vatican.va/archive/ENG0015/__P29.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: After Jesus went up to heaven, the apostles and Mary prayed together and waited for the Holy Spirit, as Jesus had told them.
+    in: [lead-1, quote-1, explain-1, waiting]
+    quotes:
+      - { from: mary, cite: CCC 726, text: 'she was present with the Twelve, who "with one accord devoted themselves to prayer,"' }
+    note: Jesus' words (stay in the city and wait for the promise) are in Luke 24:49 and Acts 1:4-5; the prayer with Mary is in Acts 1:14. Told in our own words.
+  - says: At Pentecost the Holy Spirit came with a sound like wind and tongues like fire, and people from many lands each understood in his own language.
+    in: [lead-2, quote-2, explain-2, languages, teach]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 262, text: "The Holy Spirit grants understanding among peoples" }
+      - { from: cop, cite: Christ – Our Pascha 257, text: "the sound like the rush of a violent wind" }
+      - { from: cop, cite: Christ – Our Pascha 262, text: "And how is it that we hear, each of us, in our own native language?" }
+    note: The story is in Acts 2:1-13, told in our own words.
+  - says: Peter told the crowd about Jesus, who died and whom God raised up. He told them to repent and be baptized. About three thousand people were baptized that day.
+    in: [lead-3, quote-3, explain-3, thousands]
+    quotes:
+      - { from: baptism, cite: CCC 1226 (Acts 2:38), text: "Repent, and be baptized every one of you in the name of Jesus Christ" }
+      - { from: baptism, cite: CCC 1226, text: "From the very day of Pentecost the Church has celebrated and administered holy Baptism." }
+    note: The number is in Acts 2:41. The Bible does not say where they were baptized. The pools of Jerusalem are a common guess, and the lesson's words do not say it.
+  - says: The first Christians kept to the teaching of the apostles, the breaking of the bread and the prayers, and they shared what they had.
+    in: [lead-4, quote-4, explain-4, together]
+    quotes:
+      - { from: goods, cite: CCC 949 (Acts 2:42), text: "devoted themselves to the apostles' teaching and fellowship, to the breaking of the bread and the prayers" }
+      - { from: goods, cite: CCC 952 (Acts 4:32), text: "They had everything in common." }
+      - { from: cop, cite: Christ – Our Pascha 582, text: "At first, Christians gathered for prayer and the breaking of bread in their homes" }
+      - { from: eucharist, cite: CCC 1329, text: "it is this expression that the first Christians will use to designate their Eucharistic assemblies" }
+    note: That nobody was in need is in Acts 4:34.
+  - says: The Church is for the whole world, and it has gone out to the whole world, East and West.
+    in: [explain-4, teach]
+    quotes:
+      - { from: church, cite: CCC 767, text: "the Church was openly displayed to the crowds and the spread of the Gospel among the nations, through preaching, was begun." }
+      - { from: catholic, cite: CCC 831, text: "All men are called to belong to the new People of God." }

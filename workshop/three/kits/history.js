@@ -273,7 +273,7 @@
         kid: { pos: [1.45, 0, 1.9], face: -1.1 }, "class-a": { pos: [1.55, 0, 3.45], face: -2.2 }, "class-b": { pos: [0.6, 0, 3.8], face: -2.6 } },
       shots: { wide: { pos: [1.05, 1.95, 6.4], look: [-0.15, 1.05, 1.0] }, host: { pos: [-1.0, 1.3, 3.95], look: [-0.12, 0.86, 1.35] }, board: { pos: [-2.2, 1.55, 4.0], look: [-0.88, 0.95, 1.1] }, class: { pos: [2.4, 1.65, 5.1], look: [-0.7, 0.8, 1.5] }, end: { pos: [0.7, 2.35, 8.6], look: [0.2, 1.4, 0.8] }, title: { pos: [0.55, 1.75, 6.6], look: [0.25, 1.95, -1.5] },
         talk: { pos: [-0.75, 1.4, 4.6], look: [0.6, 1.02, 1.35] }, answers: { pos: [-1.3, 1.7, 6.6], look: [-0.85, 1.05, 1.2] }, map: { pos: [-1.02, 2.12, 0.75], look: [-1.08, 2.1, -1.9] } },
-      parts: { "map.lights": { fade: 7, set(k) { lit = k; } } },
+      parts: { "map.lights": { fade: 5, set(k) { lit = k; } } },
       solids: [[DX, DZ + 0.35, 1.64, 0.7, 1.2], [-1.07, Z + 0.25, 2.2, 0.5, 1.6], [-3.5, Z + 0.17, 2.4, 0.36, 2.7], [2.67, Z + 0.3, 1.5, 0.55, 1], [4.15, Z + 0.17, 1.1, 0.36, 2.7], [2.02, -0.62, 0.72, 0.72, 1.1], [RX, RZ, 1.05, 1.0, 1.25], [LX, LZ, 0.55, 0.55, 1.9], [-X + 0.35, FZ, 0.9, 1.9, 1.4], [-X + 0.2, -0.62, 0.45, 0.8, 2.2], [X - 0.17, -0.35, 0.36, 2.2, 2.5], [-X + 0.17, 3.4, 0.36, 1.9, 2.5], [2.72, -0.36, 0.42, 0.3, 0.4]],
       solidNames: ["the desk", "the cabinet", "the bookcase", "the little table", "the bookcase", "the globe", "the armchair", "the lamp", "the fireplace", "the tall clock", "the bookcase", "the bookcase", "the pile of books"],
       tick(t, idle) {

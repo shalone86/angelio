@@ -905,6 +905,10 @@ export const CHECKLISTS = [
       { slug: "lesson-tall-clock", label: "Tall clock", size: [21, 63], download: "lesson3d:lesson-tall-clock", note: "The Church Through the Ages: it stands by the fireplace in Grandpa's study, and its pendulum swings." },
       { slug: "lesson-old-ship", label: "Old sailing ship", size: [43, 45], download: "lesson3d:lesson-old-ship", note: "The Church Through the Ages: the model ship under the map, like the ones the apostles sailed on." },
       { slug: "lesson-old-book-stand", label: "Old book on a stand", size: [35, 20], download: "lesson3d:lesson-old-book-stand", note: "The Church Through the Ages: the big open book on Grandpa's desk." },
+      { slug: "lesson-resting-camel", label: "Camel resting with its bags", size: [50, 33], download: "lesson3d:lesson-resting-camel", note: "Pentecost: the Church Is Born: it rests on the Temple steps while its people listen to Peter. A striped blanket and two bags on its back." },
+      { slug: "lesson-bread-basket", label: "Basket of bread and grapes", size: [15, 13], download: "lesson3d:lesson-bread-basket", note: "Pentecost: the Church Is Born: a woman of the first Christians gives it to a poor mother." },
+      { slug: "lesson-clay-lamp", label: "Clay oil lamp", size: [18, 9], download: "lesson3d:lesson-clay-lamp", note: "Pentecost: the Church Is Born: the little lamps of long ago, on the shelves and the table of the first Christians." },
+      { slug: "lesson-house-table", label: "Low table with supper", size: [63, 17], download: "lesson3d:lesson-house-table", note: "Pentecost: the Church Is Born: bread, grapes, olives and cups on a low table, in a house of the first Christians." },
     ],
   },
   {

@@ -120,6 +120,10 @@ export const LESSON3D_PROPS = {
   "tall-clock": { slug: "lesson-tall-clock", file: "history.js", needs: ["how-we-live.js"] },
   "old-ship": { slug: "lesson-old-ship", file: "history.js", needs: ["how-we-live.js"] },
   "old-book-stand": { slug: "lesson-old-book-stand", file: "history.js", needs: ["how-we-live.js"] },
+  "resting-camel": { slug: "lesson-resting-camel", file: "history-pentecost.js", needs: ["how-we-live.js"] },
+  "bread-basket": { slug: "lesson-bread-basket", file: "history-pentecost.js", needs: ["how-we-live.js"] },
+  "clay-lamp": { slug: "lesson-clay-lamp", file: "history-pentecost.js", needs: ["how-we-live.js"] },
+  "house-table": { slug: "lesson-house-table", file: "history-pentecost.js", needs: ["how-we-live.js"] },
 };
 
 const ctx = { console };
