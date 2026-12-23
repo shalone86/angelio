@@ -233,19 +233,21 @@
     addChair(false, 1.15, -5.20, -0.28);
     voxelMural(THREE, scene, 7.6, 3.15, 1.65, -5.88);
     // Icons on ALL walls (side walls: 2 tiers along nave + sanctuary; front wall: flanking & above entrance doors)
-    const addWallIcon = (x, y, z, ry, k, w = 0.8, h = 1.15, sc = 1.45, withCandle = true) => {
+    const painted = root.LessonCore.paintedIcon, SAINT = ["michael", "peter", "catherine", "moses", "basil", "michael", "paul", "olga", "george", "basil"].map((n) => `icon-saint-${n}`), FEAST = ["annunciation", "nativity", "theophany", "crucifixion", "meeting", "transfiguration", "resurrection", "pentecost"].map((n) => `icon-${n}`);
+    const addWallIcon = (icon, x, y, z, ry, k, w = 0.8, h = 1.15, sc = 1.45, withCandle = true) => {
       const wg = new THREE.Group(); wg.position.set(x, y, z); wg.rotation.y = ry; scene.add(wg);
       const wb = boxer(THREE, wg); wb(w, h, 0.06, "#5a341c", 0, 0.55, 0); wb(w * 0.88, h * 0.91, 0.07, "#c9a640", 0, 0.55, 0.01);
-      const m = iconPanel(THREE, k, 9, 13, 0.05); m.scale.setScalar(sc); m.position.set(0, 0.08, 0.05); wg.add(m);
+      if (painted) { const p = painted(THREE, icon, w * 0.84); p.position.set(0, 0.55 - w * 0.84 * 0.65, 0.052); wg.add(p); }                     // painted in full, like the icon screen (his wish, Dec 23)
+      else { const m = iconPanel(THREE, k, 9, 13, 0.05); m.scale.setScalar(sc); m.position.set(0, 0.08, 0.05); wg.add(m); }
       if (withCandle) { wb(0.08, 0.05, 0.08, "#c9a640", 0, -0.1, 0.08); wb(0.03, 0.12, 0.03, "#f2e2b0", 0, -0.02, 0.08, { cast: false }); }
     };
     for (const side of [-1, 1]) {
       const ry = side < 0 ? Math.PI / 2 : -Math.PI / 2;
-      [-4.5, -1.6, 0.2, 2.0, 3.8].forEach((z, idx) => addWallIcon(side * 3.88, 1.15, z, ry, idx + (side > 0 ? 0 : 2), 0.8, 1.15, 1.45, true));
-      [-1.6, 0.2, 2.0, 3.8].forEach((z, idx) => addWallIcon(side * 3.88, 3.35, z, ry, idx + (side > 0 ? 1 : 3), 0.8, 1.15, 1.45, false));
+      [-4.5, -1.6, 0.2, 2.0, 3.8].forEach((z, idx) => addWallIcon(SAINT[idx + (side > 0 ? 5 : 0)], side * 3.88, 1.15, z, ry, idx + (side > 0 ? 0 : 2), 0.8, 1.15, 1.45, true));
+      [-1.6, 0.2, 2.0, 3.8].forEach((z, idx) => addWallIcon(FEAST[idx + (side > 0 ? 4 : 0)], side * 3.88, 3.35, z, ry, idx + (side > 0 ? 1 : 3), 0.8, 1.15, 1.45, false));
     }
-    [-2.55, 2.55].forEach((x, idx) => addWallIcon(x, 1.15, dz - 0.12, Math.PI, idx + 1, 0.9, 1.25, 1.55, true));
-    [-2.2, 0, 2.2].forEach((x, idx) => addWallIcon(x, 3.35, dz - 0.12, Math.PI, idx + 2, 0.8, 1.15, 1.45, false));
+    [-2.55, 2.55].forEach((x, idx) => addWallIcon(["theotokos-icon", "icon-christ-teacher"][idx], x, 1.15, dz - 0.12, Math.PI, idx + 1, 0.9, 1.25, 1.55, true));
+    [-2.2, 0, 2.2].forEach((x, idx) => addWallIcon(["icon-nativity", "icon-resurrection", "icon-pentecost"][idx], x, 3.35, dz - 0.12, Math.PI, idx + 2, 0.8, 1.15, 1.45, false));
 
     box(2.0, 0.35, 0.1, "#d8a840", 0, 1.95, -2.84, { emissive: new THREE.Color("#3a2a08") });
     box(0.08, 0.7, 0.08, "#d8a840", 0, 3.55, -2.9); box(0.42, 0.08, 0.08, "#d8a840", 0, 3.68, -2.9);
@@ -266,7 +268,11 @@
         f.position.set((x + 0.5) * V, 20 * V + 0.025, 4.5 * V); tg.add(f); tetraFlames.push(f);
       }
       const icStand = new THREE.Group(); icStand.position.set(0.01, 16 * V + 0.16, 0); icStand.rotation.x = -0.3; tg.add(icStand);
-      const ic = iconPanel(THREE, 0, 7, 9, 0.036); ic.position.set(0, -0.16, 0); icStand.add(ic);
+      if (painted) {
+        // the painted icon that fits the scene: `feast: icon-…` in the lesson, or the water blessing's, or Saint Nicholas'; the Resurrection on any Sunday
+        const has = (o, re) => re.test(JSON.stringify(o ?? {})), name = opts?.feast ?? (has(opts?.props, /blessing/) ? "icon-theophany" : has(opts?.cast, /nicholas/) ? "icon-saint-nicholas" : has(opts?.cast, /basil/) ? "icon-saint-basil" : "icon-resurrection");
+        const wood = boxer(THREE, icStand); wood(0.3, 0.38, 0.03, "#c9a640", 0, 0.012, 0); wood(0.29, 0.37, 0.012, "#6e4526", 0, 0.012, -0.02); wood(0.05, 0.33, 0.01, "#5a341c", 0, 0.012, -0.03); const p = painted(THREE, name, 0.265); p.position.set(0, -0.162, 0.018); icStand.add(p);
+      } else { const ic = iconPanel(THREE, 0, 7, 9, 0.036); ic.position.set(0, -0.16, 0); icStand.add(ic); }
       const tl = new THREE.PointLight("#ffc27a", 0.45, 2.2, 1.6); tl.position.set(0, 1.1, 0.25); tg.add(tl);
     }
     // a candle stand (a brass tray on a stand) with thin candles, before the icon of Christ

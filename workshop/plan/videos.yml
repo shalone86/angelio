@@ -6,6 +6,7 @@
 #   id        its lesson id in Watch & Sing (a redo keeps the old video's id, so links and stars keep working)
 #   title     what it's called
 #   course    the workshop course it's made in (courses/<course>/)
+#   era       Church history only: which of the four era series it's in (courses: history: eras)
 #   replaces  the old Watch & Sing video(s) on the same subject. None are hidden or deleted: they stay in Classic Videos
 #             (his decision, Dec 22, 2026)
 #   old       the old script(s) to start from (plan/old-scripts/<id>.txt), when it isn't the same as `replaces`
@@ -23,7 +24,20 @@ courses:
   celebrate: {title: "How We Celebrate", pillar: 2}
   live: {title: "How We Live", pillar: 3}   # host: a monk, voice qwen:live (his picks, Dec 21, 2026)
   pray: {title: "How We Pray", pillar: 4}
-  history: {title: "The Church Through the Ages", pillar: history}
+  history:
+    title: "The Church Through the Ages"
+    pillar: history
+    host: Grandpa   # his pick, Dec 23, 2026: Grandpa, already made in another chat, hosts all four era series
+    # Four eras, each its own series with its own finish line, under Church History (his pick, Dec 23, 2026). Grandpa
+    # tells every one like family history, with one guest per era in his stories (computer voice for now, no names
+    # yet): 2 men and 2 women, 2 East and 2 West. The modern guest is a monk, not a priest, "I'm afraid using a priest
+    # sends the message that this has church authority". The stops stay one list in time order, so a timeline game can
+    # still run across all 27.
+    eras:
+      - {id: early, title: "Early Church", stops: "Pentecost to Saint Patrick", guest: "A desert mother in Egypt: a hermit near Saint Anthony, calm and wise (woman, East)"}
+      - {id: middle, title: "Middle Ages", stops: "Saint Benedict to Saint Thomas Aquinas", guest: "An Irish monk scribe: copies the Gospels by candlelight and walks to teach (man, West)"}
+      - {id: missions, title: "Missions and Reform", stops: "Our Lady of Guadalupe to Saint Kateri", guest: "A mission sister in Mexico: teaches children near Tepeyac after Guadalupe (woman, West)"}
+      - {id: modern, title: "Modern", stops: "Saint Thérèse to today", guest: "A Greek Catholic monk under communism: keeps the faith in secret, hiding icons and holy books (man, East)"}
   # Side series (owner, Dec 16, 2026): beyond the main "whole Catechism" set (about 30 core videos, which stays the
   # heart of it). Made in code (3D lessons), so they cost little to add. East and West each get their own walk-through.
   feasts: {title: "Feasts and Fasts, East and West", pillar: side}
@@ -396,16 +410,18 @@ videos:
         - {slug: empty-tomb, label: Stone tomb, note: "Station 14 & optional 15th Resurrection (shared with Jesus Is Risen!)"}
 
   # ── Church history, East and West (each stop short, with its saint or pope) ──
-  - {id: history-pentecost, title: "Pentecost: the Church Is Born", course: history, status: todo}
-  - {id: history-peter-and-paul, title: "Saints Peter and Paul in Rome", course: history, status: todo}
-  - {id: history-the-martyrs, title: "The Martyrs: Saint Perpetua", course: history, status: todo}
-  - {id: history-constantine, title: "Constantine: the Church Set Free", course: history, status: todo, note: "313"}
-  - {id: history-nicaea, title: "The Council of Nicaea and the Creed", course: history, status: todo, note: "325; St Nicholas, St Athanasius"}
-  - {id: history-desert-fathers, title: "The Desert Fathers: Saint Anthony", course: history, status: todo}
-  - {id: history-augustine, title: "Saint Augustine", course: history, status: todo}
+  # · Early Church ·
+  - {id: history-pentecost, title: "Pentecost: the Church Is Born", course: history, era: early, status: todo}
+  - {id: history-peter-and-paul, title: "Saints Peter and Paul in Rome", course: history, era: early, status: todo}
+  - {id: history-the-martyrs, title: "The Martyrs: Saint Perpetua", course: history, era: early, status: todo}
+  - {id: history-constantine, title: "Constantine: the Church Set Free", course: history, era: early, status: todo, note: "313"}
+  - {id: history-nicaea, title: "The Council of Nicaea and the Creed", course: history, era: early, status: todo, note: "325; St Nicholas, St Athanasius"}
+  - {id: history-desert-fathers, title: "The Desert Fathers: Saint Anthony", course: history, era: early, status: todo}
+  - {id: history-augustine, title: "Saint Augustine", course: history, era: early, status: todo}
   - id: history-patrick
     title: "Saint Patrick"
     course: history
+    era: early
     status: todo
     old: [who-is-saint-aidan-of-lindisfarne]
     note: "Aidan's old video can lend Irish monks"
@@ -419,13 +435,15 @@ videos:
         - {slug: shamrock, label: Shamrock, note: "Three-leaf clover teaching the Holy Trinity"}
         - {slug: stone-abbey, label: Stone island monastery, note: "Lindisfarne / Irish stone abbey and church"}
         - {slug: gospel-book, label: Gospel book, note: "Carried by Irish monks on missionary walks (shared across lessons)"}
-  - {id: history-benedict, title: "Saint Benedict and the Monks", course: history, status: todo}
-  - {id: history-hagia-sophia, title: "Hagia Sophia", course: history, status: todo}
-  - {id: history-gregory-the-great, title: "Pope Saint Gregory the Great", course: history, status: todo}
-  - {id: history-cyril-and-methodius, title: "Saints Cyril and Methodius", course: history, status: todo}
+  # · Middle Ages ·
+  - {id: history-benedict, title: "Saint Benedict and the Monks", course: history, era: middle, status: todo}
+  - {id: history-hagia-sophia, title: "Hagia Sophia", course: history, era: middle, status: todo}
+  - {id: history-gregory-the-great, title: "Pope Saint Gregory the Great", course: history, era: middle, status: todo}
+  - {id: history-cyril-and-methodius, title: "Saints Cyril and Methodius", course: history, era: middle, status: todo}
   - id: who-is-vladimir-the-great-a-video-for-catholic-kid
     title: "Saint Vladimir and the Baptism of Kyiv"
     course: history
+    era: middle
     status: todo
     replaces: [who-is-vladimir-the-great-a-video-for-catholic-kid]
     note: "988"
@@ -440,19 +458,22 @@ videos:
         - {slug: baptism-river, label: Dnieper River water, note: "Water ripples for the Baptism of Kyiv (988)"}
         - {slug: church-dome, label: Golden-domed church, note: "Churches Vladimir built in Kyiv (shared with What Is the Byzantine Rite?)"}
         - {slug: charity-basket, label: Food for the poor, note: "Vladimir sharing food and drink with the poor (shared with What Is Lent?)"}
-  - {id: history-east-and-west, title: "East and West Grow Apart", course: history, status: todo, note: "1054, and the Eastern Catholic Churches that returned to union; hedge as the sources do"}
-  - {id: history-francis-and-dominic, title: "Saint Francis and Saint Dominic", course: history, status: todo}
-  - {id: history-thomas-aquinas, title: "Saint Thomas Aquinas", course: history, status: todo}
-  - {id: history-guadalupe, title: "Our Lady of Guadalupe", course: history, status: todo, note: "1531"}
-  - {id: history-trent-and-missions, title: "The Council of Trent and the Missionaries", course: history, status: todo, note: "St Francis Xavier"}
-  - {id: history-union-of-brest, title: "The Union of Brest", course: history, status: todo, note: "1596"}
-  - {id: history-martin-and-rose, title: "Saint Martin de Porres and Saint Rose of Lima", course: history, status: todo}
-  - {id: history-kateri, title: "Saint Kateri Tekakwitha", course: history, status: todo}
-  - {id: history-therese, title: "Saint Thérèse", course: history, status: todo}
-  - {id: history-lourdes-and-fatima, title: "Lourdes and Fátima", course: history, status: todo}
+  - {id: history-east-and-west, title: "East and West Grow Apart", course: history, era: middle, status: todo, note: "1054, and the Eastern Catholic Churches that returned to union; hedge as the sources do"}
+  - {id: history-francis-and-dominic, title: "Saint Francis and Saint Dominic", course: history, era: middle, status: todo}
+  - {id: history-thomas-aquinas, title: "Saint Thomas Aquinas", course: history, era: middle, status: todo}
+  # · Missions and Reform ·
+  - {id: history-guadalupe, title: "Our Lady of Guadalupe", course: history, era: missions, status: todo, note: "1531"}
+  - {id: history-trent-and-missions, title: "The Council of Trent and the Missionaries", course: history, era: missions, status: todo, note: "St Francis Xavier"}
+  - {id: history-union-of-brest, title: "The Union of Brest", course: history, era: missions, status: todo, note: "1596"}
+  - {id: history-martin-and-rose, title: "Saint Martin de Porres and Saint Rose of Lima", course: history, era: missions, status: todo}
+  - {id: history-kateri, title: "Saint Kateri Tekakwitha", course: history, era: missions, status: todo}
+  # · Modern ·
+  - {id: history-therese, title: "Saint Thérèse", course: history, era: modern, status: todo}
+  - {id: history-lourdes-and-fatima, title: "Lourdes and Fátima", course: history, era: modern, status: todo}
   - id: the-story-of-blessed-stepinac
     title: "Martyrs Under Communism"
     course: history
+    era: modern
     status: todo
     replaces: [the-story-of-blessed-stepinac]
     note: "Blessed Stepinac and the Greek Catholic martyrs"
@@ -466,9 +487,9 @@ videos:
         - {slug: cardinal-hat, label: Red cardinal biretta, note: "Named cardinal while under house arrest"}
         - {slug: prison-bars, label: Prison window / bars, note: "Imprisonment and house arrest for the faith"}
         - {slug: cross-stand, label: Cross of fidelity, note: "Standing firm in love and faith (shared across lessons)"}
-  - {id: history-vatican-ii, title: "The Second Vatican Council", course: history, status: todo}
-  - {id: history-john-paul-and-teresa, title: "Saint John Paul II and Saint Teresa of Calcutta", course: history, status: todo}
-  - {id: history-today, title: "Today: One Church in Every Country", course: history, status: todo}
+  - {id: history-vatican-ii, title: "The Second Vatican Council", course: history, era: modern, status: todo}
+  - {id: history-john-paul-and-teresa, title: "Saint John Paul II and Saint Teresa of Calcutta", course: history, era: modern, status: todo}
+  - {id: history-today, title: "Today: One Church in Every Country", course: history, era: modern, status: todo}
 
   # ── Side series: feasts and fasts, East and West (owner, Dec 16, 2026) ──
   - {id: what-is-midnight-mass, title: "What Is Midnight Mass at Christmas?", course: feasts, status: done, note: "Latin: the Mass during the Night (Christmas). Made as a 3D click-along Dec 19, 2026 (celebrate-3d/08-midnight-mass); he approved it the same day."}
