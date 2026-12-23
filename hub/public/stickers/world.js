@@ -69,6 +69,8 @@ const VOX_NAMES = {
   "jesus": "Jesus", "jesus-risen": "Risen Jesus", "jesus-crucified": "Jesus on the Cross", "saint-john-old": "Old Saint John",
   // Mass Usher: the ushers who had only stand-ins (tools/vox-stickers.mjs)
   "usher-woman": "Woman Usher", "usher-young-girl": "Young Girl Usher", "usher-old-woman": "Experienced Woman Usher", "usher-respected-woman": "Respected Woman Usher", "usher-greeter": "Greeter", "usher-sacristan": "Sacristan", "usher-choir": "Choir Member with her Hymnal",
+  // Won only at a course's party in Watch & Sing (tools/vox-stickers.mjs PARTY_STICKERS)
+  "party-pray": "Sister at the Party", "party-believe": "Dad at the Party", "party-live": "Brother at the Party", "party-celebrate": "Mom at the Party",
   // Convent Kitchen: the chefs (tools/vox-stickers.mjs)
   "kitchen-chef-sister": "Sister Teresa with a Spoon", "kitchen-chef-novice": "Brother Lawrence with his Pot", "kitchen-chef-autochop": "St. Euphrosynos the Cook", "kitchen-chef-fastcook": "St. Paschal with his Crook", "kitchen-chef-autoskillet": "St. Lawrence with his Gridiron", "kitchen-chef-automeasure": "St. Hildegard with Herbs", "kitchen-chef-autobake": "St. Zita with Loaf and Keys", "kitchen-chef-autoplate": "St. Martha with her Ladle", "kitchen-chef-patient": "St. Benedict with his Rule", "kitchen-chef-brigid": "St. Brigid of Kildare", "kitchen-chef-elizabeth": "St. Elizabeth of Hungary", "kitchen-chef-honoratus": "St. Honoratus the Baker's Patron", "kitchen-chef-anthony": "St. Anthony with Lily and Bread",
 };

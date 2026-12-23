@@ -8,6 +8,8 @@
 {
   "use strict";
   const LESSON = JSON.parse(document.getElementById("lesson-data").textContent);
+  // a party grows with the stars of its course (his choice, Dec 23, 2026): ?party=1 all lessons watched, 2 or 3: that many stars on every one
+  if (LESSON.sections?.some((s) => s.loop)) { const n = Number(new URLSearchParams(location.search).get("party") || window.PARTY_STARS), S = LESSON.stage; S.stars = n >= 1 && n <= 3 ? Math.floor(n) : 3; S.cast = Object.fromEntries(Object.entries(S.cast).filter(([, c]) => (c.stars || 1) <= S.stars)); }
   const $ = (id) => document.getElementById(id);
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -561,13 +563,25 @@
     }
     voiceBuf = await off.startRendering();
   }
+  // A party (core.js `loop`): the last section goes round and round, and its song with it. `music.takes`: the song played several ways, one after
+  // another ([{}, { solo: accent, take: 1 }, { beat: false }]), as one long loop that starts where the party starts.
+  const LOOP = TL.loop;
+  if (LOOP) document.body.classList.add("party");
+  const intoMusic = () => { const d = musicLoop.duration; return (((t - (LOOP ? LOOP.t0 : 0)) % d) + d) % d; };
+  async function renderMusic(o) {
+    if (!MUSIC.takes) return window.LessonMusic.render(MUSIC.song, o);
+    const parts = []; for (const k of MUSIC.takes) parts.push(await window.LessonMusic.render(MUSIC.song, { ...o, ...k }));
+    const duration = parts.reduce((n, p) => n + p.duration, 0), at = [0]; for (const p of parts) at.push(at[at.length - 1] + p.duration);
+    const channels = [0, 1].map((ch) => { const out = new Float32Array(Math.round(duration * o.sampleRate)); parts.forEach((p, i) => out.set(p.channels[ch].subarray(0, Math.min(p.channels[ch].length, out.length - Math.round(at[i] * o.sampleRate))), Math.round(at[i] * o.sampleRate))); return out; });
+    return { sampleRate: o.sampleRate, channels, duration };
+  }
   const MUSIC = LESSON.music && window.LessonMusic?.SONGS[LESSON.music.song] ? LESSON.music : null;
   const SPEECH = TL.sections.filter((s) => s.words.length).map((s) => [s.words[0][0], s.words[s.words.length - 1][1]]);
   const speaking = (x) => SPEECH.some(([a, b]) => x >= a - 0.4 && x <= b + 0.6);
   const voiceReady = makeVoice().catch(() => null);
   const musicReady = MUSIC
     // the acoustic sample pack (vcsl-pack.js) when it loaded, else the Boba synth; a lesson may pick one with music.engine
-    ? window.LessonMusic.render(MUSIC.song, { sampleRate: 24000, engine: MUSIC.engine ?? (window.VcslPack ? "vcsl" : "boba") })
+    ? renderMusic({ sampleRate: 24000, engine: MUSIC.engine ?? (window.VcslPack ? "vcsl" : "boba") })
         .then((loop) => { musicLoop = loop; if (playing && !mus) { startMusic(); duckMusic(); } return loop; })
         .catch(() => null)
     : Promise.resolve(null);
@@ -620,14 +634,20 @@
     musicLoop.channels.forEach((d, ch) => buf.getChannelData(ch).set(d));
     musGain = actx.createGain(); musGain.gain.setValueAtTime(0, actx.currentTime); musGain.connect(actx.destination);
     mus = actx.createBufferSource(); mus.buffer = buf; mus.loop = true; mus.connect(musGain);
-    mus.start(0, (t % musicLoop.duration));
+    mus.start(0, intoMusic());
   }
   function stopMusic() { if (mus) { try { mus.stop(); } catch (e) {} mus.disconnect(); mus = null; musGain = null; } }
   function duckMusic() {                                                // under the voice while words are spoken, up a little between
     if (!musGain) return;
-    const v = (MUSIC.volume ?? 0.3) * (speaking(t) && !waiting ? 1 : 1.5);
+    const v = (MUSIC.volume ?? 0.3) * (speaking(t) && !waiting ? 1 : MUSIC.lift ?? 1.5);
     musGain.gain.setTargetAtTime(v, actx.currentTime, 0.25);
   }
+  // How much of the lesson was really played (in pieces of 5 seconds, up to the quiz), so Watch & Sing can tell watching from skipping to the
+  // end. Kept on the device, so a lesson watched in two sittings counts too.
+  const PIECE = 5, seenKey = "lesson3d-seen:" + (LESSON.slug || LESSON.id || LESSON.title || ""), pieces = Math.max(1, Math.floor((TL.recapAt ?? TL.duration) / PIECE));
+  let seenSet = new Set(); try { seenSet = new Set((localStorage.getItem(seenKey) || "").split(",").filter(Boolean).map(Number)); } catch (e) {}
+  const see = () => { const k = Math.floor(t / PIECE); if (LOOP || k >= pieces || seenSet.has(k)) return; seenSet.add(k); try { localStorage.setItem(seenKey, [...seenSet].join(",")); } catch (e) {} };
+  const seenPart = () => Math.min(1, [...seenSet].filter((k) => k < pieces).length / pieces);
   const clockNow = () => src ? t0 + (actx.currentTime - at0) : t0 + (performance.now() / 1000 - perf0);
   async function play() {
     if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
@@ -644,6 +664,7 @@
     t = clamp(nt, 0, TL.duration); waiting = null;
     for (const s of STEPS) if (s.autoAt > t) { answered.delete(s.id); wrongs.delete(s.id); firstTry.delete(s.id); }
     if (playing) startAudio(t); ui();
+    if (LOOP && mus) { stopMusic(); startMusic(); }                     // the dancers and the song stay together
   }
   function answer(step, byChild) {
     if (byChild) firstTry.set(step.id, !wrongs.has(step.id));
@@ -797,15 +818,17 @@
       for (const s of STEPS) {
         if (waitsFor(s) && !answered.has(s.id) && t < s.waitAt && nt >= s.waitAt) { nt = s.waitAt; waiting = s; waitStart = now; stopAudio(); ui(); break; }
       }
+      if (LOOP && nt >= LOOP.t1) { const d = LOOP.t1 - LOOP.t0, n = Math.floor((nt - LOOP.t0) / d) * d; nt -= n; t0 -= n; }   // round again: the clock and the music just go on
       if (nt >= TL.duration) {
         nt = TL.duration; playing = false; stopAudio(); if (musGain) musGain.gain.setTargetAtTime(0, actx.currentTime, 0.8); setTimeout(stopMusic, 4000); ui();
         // the end: tell the page around it (Watch & Sing) how many questions the child got right the first time
         if (parent !== window) try {                                   // (just watching: only the quiz at the end counts; skipped, none)
           const mine = STEPS.filter(waitsFor), right = mine.filter((s) => firstTry.get(s.id)).length;
-          parent.postMessage({ three: "end", total: mine.length, right }, location.origin);
+          const seen = seenPart(); if (seen >= 0.8) try { seenSet.clear(); localStorage.removeItem(seenKey); } catch (e) {}
+          parent.postMessage({ three: "end", total: mine.length, right, seen }, location.origin);
         } catch (e) {}
       }
-      t = nt;
+      t = nt; if (parent !== window) see();
     }
     if (quizOn() !== wasQuiz) ui();
     const st = stage.update(t, now);

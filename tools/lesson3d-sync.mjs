@@ -30,7 +30,7 @@ function page(html, kits) {
   const KITS = ${JSON.stringify(kits)};
   const src = new URLSearchParams(location.search).get("src") || "";
   const fail = (m) => { const d = document.getElementById("err"); d.hidden = false; d.textContent = m; try { parent.postMessage({ three: "error", message: m }, location.origin); } catch (e) {} };
-  if (!/^media\\/[\\w./-]+\\.json$/.test(src) || src.includes("..")) return fail("This lesson can't be found.");
+  if (!/^(?:media\\/[\\w./-]+|party\\/[\\w-]+)\\.json$/.test(src) || src.includes("..")) return fail("This lesson can't be found.");
   let b;
   try { const r = await fetch(src); if (!r.ok) throw new Error(r.status); b = await r.json(); }
   catch (e) { return fail(navigator.onLine ? "This lesson couldn't load. Try again in a minute." : "This lesson isn't saved on this device. Connect to the internet to play it."); }

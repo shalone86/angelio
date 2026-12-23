@@ -1,0 +1,37 @@
+// The party at the end of a course (his ask, Dec 23, 2026): when every lesson of the course has been watched, the course's host and
+// friends celebrate, for as long as the child likes. The parties are made in the workshop (workshop/courses/*/party) and come with the
+// app: party/<course>.json and .jpg, from tools/party-files.mjs. Pure functions, tested in test/party.test.js.
+
+/** By the course's id in the library. `sticker`: won only here, so it is in no app's sticker pool (tools/vox-stickers.mjs PARTY_STICKERS). */
+export const PARTIES = {
+  pray: { title: "The How We Pray Party", where: "Sister's garden", sticker: "vox:party-pray" },
+  believe: { title: "The What We Believe Party", where: "the church square", sticker: "vox:party-believe" },
+  live: { title: "The How We Live Party", where: "the friary garden", sticker: "vox:party-live" },
+  celebrate: { title: "The How We Celebrate Party", where: "the family's yard", sticker: "vox:party-celebrate" },
+};
+export const partyFile = (id) => `party/${id}.json`;
+export const partyPicture = (id) => `party/${id}.jpg`;
+/** Where the save remembers it, like a finished level. A party once opened stays open, also when the course gets a new lesson later. */
+export const partyLevel = (id) => `party-${id}`;
+
+/** A lesson counts as watched when most of it was really played, not skipped (`seen`: 0 to 1, from the lesson page; an older page doesn't say). */
+export const ENOUGH = 0.8;
+export const sawIt = (seen) => !Number.isFinite(seen) || seen >= ENOUGH;
+
+/** How big the party is (his choice, Dec 23, 2026: "Grow with stars"): the stars the child has on every lesson of the course, 1 to 3. 1: the host, the class, music
+ *  and cake; 2: more musicians, families and animals; 3: everybody, and a big surprise at the end. `best`: how big it has been, for it never gets smaller. */
+export function partyStars(course, { watched, stars = () => 0, best = 0 }) {
+  const seen = course.items.filter(watched), now = seen.length ? Math.min(...seen.map((id) => stars(id) || 1)) : 1;
+  return Math.max(1, Math.min(3, Math.max(now, Number(best) || 0)));
+}
+/** The setting that remembers it (`best-…` settings keep the higher number when two devices are synced). */
+export const partyBest = (id) => `best-party-${id}`;
+export const GROW = { 1: "Get 2 stars on every lesson, and more friends and animals will come!", 2: "Get 3 stars on every lesson for a big surprise at the end!", 3: "Everybody is here! Watch for the big surprise at the end." };
+
+/** null for a course with no party, else { open, left: the lessons still to watch, total, stars: how big the party is }. */
+export function partyFor(course, { watched, been = false, stars, best }) {
+  if (!course || !Object.prototype.hasOwnProperty.call(PARTIES, course.id) || !course.items?.length) return null;
+  const left = course.items.filter((id) => !watched(id));
+  return { ...PARTIES[course.id], id: course.id, open: been || !left.length, left, total: course.items.length, stars: partyStars(course, { watched, stars, best }) };
+}
+export const leftLine = (n) => n === 1 ? "Just 1 more lesson to watch!" : `${n} more lessons to watch.`;
