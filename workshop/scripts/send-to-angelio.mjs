@@ -57,7 +57,9 @@ try { execFileSync(process.execPath, [path.join(ROOT, 'scripts/check-quotes.mjs'
 catch (e) { throw new Error('Quotation check failed: ' + String(e.stdout || e.stderr || e.message).trim().split('\n').slice(-3).join(' ')); }
 
 console.log('STEP 2/4 Making the thumbnail…');
-const thumb = info.three ? threePoster(arg, dist) : info.kids ? renderKidsThumb(arg) : path.join(dist, 'poster.jpg');
+// `--poster=<file>`: a title card already drawn elsewhere (a cloud chat has no Studio open on his Mac)
+const given = process.argv.find((x) => x.startsWith('--poster='))?.slice(9);
+const thumb = given ? path.resolve(given) : info.three ? threePoster(arg, dist) : info.kids ? renderKidsThumb(arg) : path.join(dist, 'poster.jpg');
 
 /**
  * A 3D lesson's thumbnail: its title card, drawn by the studio's own page (/three?poster=1) in Chrome with no window.
