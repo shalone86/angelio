@@ -113,7 +113,7 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
     m.userData.billboard = true;
     return m;
   };
-  function makeChar(cells, targetHeight) {
+  function makeChar(cells, targetHeight, eyes) {
     const v = new Vox();
     let minY = Infinity, maxY = -Infinity;
     const isHalo = (c) => String(c[3]).toLowerCase() === LessonCore.HALO, halo = LessonCore.hasHalo(cells) ? cells.filter(isHalo) : [];
@@ -128,6 +128,11 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
     const mesh = v.mesh(THREE, V, { shadow: false });
     mesh.position.y = -minY * V;
     g.add(mesh);
+    // the same white shine in the eyes as in the lesson (his note, Dec 22)
+    for (const s of LessonCore.eyeShines(cells, eyes)) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(s.w * V, s.h * V), new THREE.MeshBasicMaterial({ color: "#f4f4f4", polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+      m.position.set((s.x + 0.5) * V, (s.y - minY + 0.5) * V, (s.z + 0.5 + 0.02) * V); g.add(m);
+    }
     return g;
   }
 
@@ -156,7 +161,7 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
       for (const li of [].concat(h.light || [])) built.parts?.[li]?.set(1, 0);
       obj = built.group;
     } else if (h.cells?.length) {
-      obj = makeChar(h.cells, h.size ?? 1.05);
+      obj = makeChar(h.cells, h.size ?? 1.05, h.look?.eyes);
     }
     if (!obj) continue;
     if (h.pos) obj.position.set(...h.pos);

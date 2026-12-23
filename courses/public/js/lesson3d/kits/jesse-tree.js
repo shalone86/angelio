@@ -494,7 +494,7 @@
     const G = 0.25, ground = new Vox();
     for (let x = -40; x <= 40; x++) for (let z = -60; z <= 20; z++) {
       const h = Math.max(0, Math.round(Math.sin(x * 0.11) * 1.5 + Math.sin(z * 0.09 + 1) * 1.5 + (z < -16 ? (-16 - z) * 0.18 : 0)));
-      const near = Math.hypot(x * G, z * G + 1.2) < 3.2;
+      const near = Math.hypot(x * G, z * G + 1.2) < 3.2 || Math.hypot(x * G + 3.3, z * G + 0.5) < 2.3;   // and level under the flock
       const top = near ? 0 : h, c = hash(x, top, z) < 0.5 ? "#7aa84a" : "#6e9a42";
       ground.set(x, top, z, (hash(x, 1, z) < 0.06 ? "#b8a070" : c));
       if (top > 0) ground.set(x, top - 1, z, "#8a7a50");
@@ -528,6 +528,8 @@
         wide: { pos: [0.3, 1.7, 4.4], look: [0, 0.8, -1.4] },
         close: { pos: [-0.1, 1.3, 1.9], look: [0.0, 0.8, -1.2] },
       },
+      solids: [[-2.6, -1.6], [2.8, -2.4], [-3.4, -4.2], [3.8, 0.4]].map(([x, z]) => [x, z, 0.2, 0.2, 1.5]), solidNames: ["an olive tree", "an olive tree", "an olive tree", "an olive tree"],
+      flat: [[0, -1.2, 3.2], [-3.3, -0.5, 2.3]],                              // where the flock may walk
       parts: { "hills.oil": { fade: 2.5, set(v) { oil = v; } } },
       tick(t, idle) {
         beasts(idle);

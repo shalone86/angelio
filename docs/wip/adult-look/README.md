@@ -304,7 +304,8 @@ offering is different…"; Anointing: "And when death truly is near?"). Whisper 
 | `tall-mother` | a baby in a christening gown and bonnet in her arms | poses stand, walk, kneel, sit, `offer` (holds him out over the font) |
 | `tall-sick` | nightshirt, bare feet | `lie: true` on the bed's mark |
 | poses for everyone | `lay` (both hands on a head), `anoint`, `anoint-low` (bent over a bed), `pour` (a shell of water), `elevate` (the Host), `hold`, `hold-one` | `holds: { candle: deacon }` puts a prop in the hand |
-| `baptism-candle`, `holy-oil`, `sick-blanket` | props (kit `places`), each a .vox on his checklist | `kind: sick` makes the oil silver |
+| `sick-blanket` | the covers of the sick-bed (kit `places`), a .vox on his checklist | at the bed's mark, with the sleeper |
+| chrism, baptism candle | **not made again**: main's kids lessons brought them the same day (`chrism-jar`, and `held: candle` in `baptism-west`, kit `sacraments`) | `holds: { candle: godfather }` |
 | `bed: single` | option of `family-bedroom`: a narrow bed to stand right beside; marks `anoint`, `bedside-3` | with `sick: true` |
 
 Doesn't: the mother cannot put the baby down or hand him over (he is part of her model); the sick man's hands stay

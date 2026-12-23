@@ -149,9 +149,9 @@ videos:
         - {slug: catechism-book, label: Catechism book, note: "Solemn teaching on faith and morals"}
 
   # ── Pillar 2: how we celebrate (sacraments, the Liturgy, the church, the year) ──
-  - {id: what-is-baptism, title: "What Is Baptism?", course: celebrate, status: todo}
-  - {id: what-is-confirmation, title: "Confirmation and Chrismation", course: celebrate, status: todo, note: "East: given with Baptism"}
-  - {id: what-is-the-eucharist, title: "What Is the Eucharist?", course: celebrate, status: todo}
+  - {id: what-is-baptism, title: "What Is Baptism?", course: celebrate, status: done, note: "Made as a 3D click-along Dec 22, 2026 (celebrate-3d/13-what-is-baptism), approved and sent Dec 22, 2026."}
+  - {id: what-is-confirmation, title: "Confirmation and Chrismation", course: celebrate, status: done, note: "Made as a 3D click-along Dec 22, 2026 (celebrate-3d/14-confirmation-and-chrismation), approved and sent Dec 22, 2026. East: given with Baptism"}
+  - {id: what-is-the-eucharist, title: "What Is the Eucharist?", course: celebrate, status: done, note: "Made as a 3D click-along Dec 22, 2026 (celebrate-3d/15-what-is-the-eucharist), approved and sent Dec 22, 2026."}
   - {id: what-is-confession, title: "What Is Confession?", course: celebrate, status: todo}
   - {id: what-is-anointing-of-the-sick, title: "Anointing of the Sick", course: celebrate, status: todo}
   - {id: what-is-marriage, title: "What Is Marriage?", course: celebrate, status: todo}

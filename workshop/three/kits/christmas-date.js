@@ -72,7 +72,7 @@
     // the apse: three walls set back, a gold mosaic with a plain cross, and a round arch of darker stones
     for (const [x, z, ry, w] of [[0, -3.95, 0, 1.3], [-0.95, -3.6, 0.7, 1.0], [0.95, -3.6, -0.7, 1.0]]) box(w, 2.6, 0.2, "#c8a24a", x, 1.3, z, { ry, cast: false });
     box(0.14, 0.9, 0.04, "#f4ead0", 0, 1.75, -3.83, { cast: false, glow: "#6a5a30" }); box(0.5, 0.14, 0.04, "#f4ead0", 0, 1.9, -3.829, { cast: false, glow: "#6a5a30" });
-    for (let i = 0; i <= 8; i++) { const a = Math.PI * i / 8; box(0.3, 0.26, 0.36, i % 2 ? DARK : STONE2, Math.cos(a) * 1.05, 2.5 + Math.sin(a) * 0.55 - 0.1, -2.98, { cast: false }); }
+    for (let i = 0; i <= 8; i++) { const a = Math.PI * i / 8; box(0.3, 0.26, i % 2 ? 0.36 : 0.4, i % 2 ? DARK : STONE2, Math.cos(a) * 1.05, 2.5 + Math.sin(a) * 0.55 - 0.1, -2.98, { cast: false }); }   // the stones overlap: every other one stands out a little, or they flicker (his note, Dec 22)
     // round-topped windows high in the back wall, sky behind
     for (const x of [-2.3, 2.3]) { box(0.5, 0.8, 0.05, "#bfe0f6", x, 2.45, -2.83, { cast: false, glow: "#8fb8d8" }); box(0.34, 0.2, 0.05, "#bfe0f6", x, 2.93, -2.829, { cast: false, glow: "#8fb8d8" }); box(0.62, 0.08, 0.1, DARK, x, 2.02, -2.8, { cast: false }); }
     // columns down both sides: base, shaft, capital, and a beam across each row

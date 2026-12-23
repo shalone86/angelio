@@ -1,1252 +1,2234 @@
 {
- "speaker": "qwen:storyteller",
+ "speaker": "qwen:presenter-woman",
  "lines": {
   "lead": {
    "text": "Have you heard someone say Christmas isn't really Jesus' birthday, or that Christians took it from a pagan sun festival? Let's see what history says. First, the Catechism tells us when and where Jesus was born.",
-   "key": "qwen:storyteller|0.9|Have you heard someone say Christmas isn't really Jesus' birthday, or that Christians took it from a pagan sun festival? Let's see what history says. First, the Catechism tells us when and where Jesus was born.",
+   "key": "qwen:presenter-woman|1.0|Have you heard someone say Christmas isn't really Jesus' birthday, or that Christians took it from a pagan sun festival? Let's see what history says. First, the Catechism tells us when and where Jesus was born.",
    "words": [
     [
-     0.757,
-     0.968,
+     0.381,
+     0.577,
      "Have"
     ],
     [
-     0.981,
-     1.133,
+     0.59,
+     0.731,
      "you"
     ],
     [
-     1.142,
-     1.353,
+     0.74,
+     0.936,
      "heard"
     ],
     [
-     1.366,
-     1.752,
+     0.949,
+     1.308,
      "someone"
     ],
     [
-     1.776,
-     1.987,
+     1.331,
+     1.527,
      "say"
     ],
     [
-     2.0,
-     2.444,
+     1.539,
+     1.953,
      "Christmas"
     ],
     [
-     2.472,
-     2.799,
+     1.979,
+     2.284,
      "isn't"
     ],
     [
-     2.82,
-     3.147,
+     2.304,
+     2.609,
      "really"
     ],
     [
-     3.168,
-     3.554,
+     2.628,
+     2.987,
      "Jesus'"
     ],
     [
-     3.578,
-     3.964,
+     3.01,
+     3.369,
      "birthday,"
     ],
     [
-     4.587,
-     4.721,
+     3.919,
+     4.042,
      "or"
     ],
     [
-     4.73,
-     4.915,
+     4.05,
+     4.221,
      "that"
     ],
     [
-     4.927,
-     5.422,
+     4.232,
+     4.686,
      "Christians"
     ],
     [
-     5.454,
-     5.64,
+     4.715,
+     4.885,
      "took"
     ],
     [
-     5.651,
-     5.785,
+     4.896,
+     5.019,
      "it"
     ],
     [
-     5.794,
-     6.031,
+     5.027,
+     5.244,
      "from"
     ],
     [
-     6.046,
-     6.18,
+     5.258,
+     5.381,
      "a"
     ],
     [
-     6.189,
-     6.529,
+     5.389,
+     5.701,
      "pagan"
     ],
     [
-     6.551,
-     6.737,
+     5.721,
+     5.891,
      "sun"
     ],
     [
-     6.748,
-     7.192,
+     5.902,
+     6.309,
      "festival?"
     ],
     [
-     8.678,
-     8.956,
+     7.306,
+     7.544,
      "Let's"
     ],
     [
-     8.974,
-     9.131,
+     7.559,
+     7.693,
      "see"
     ],
     [
-     9.141,
-     9.359,
+     7.702,
+     7.888,
      "what"
     ],
     [
-     9.373,
-     9.833,
+     7.9,
+     8.293,
      "history"
     ],
     [
-     9.863,
-     10.081,
+     8.319,
+     8.505,
      "says."
     ],
     [
-     11.411,
-     11.751,
+     9.235,
+     9.562,
      "First,"
     ],
     [
-     11.93,
-     12.093,
+     9.757,
+     9.906,
      "the"
     ],
     [
-     12.103,
-     12.766,
+     9.915,
+     10.521,
      "Catechism"
     ],
     [
-     12.808,
-     13.095,
+     10.559,
+     10.822,
      "tells"
     ],
     [
-     13.114,
-     13.276,
+     10.839,
+     10.987,
      "us"
     ],
     [
-     13.287,
-     13.512,
+     10.996,
+     11.202,
      "when"
     ],
     [
-     13.526,
-     13.751,
+     11.215,
+     11.421,
      "and"
     ],
     [
-     13.765,
-     13.99,
+     11.434,
+     11.639,
      "where"
     ],
     [
-     14.005,
-     14.417,
+     11.652,
+     12.029,
      "Jesus"
     ],
     [
-     14.443,
-     14.668,
+     12.053,
+     12.259,
      "was"
     ],
     [
-     14.683,
-     14.97,
+     12.272,
+     12.534,
      "born."
     ]
    ],
-   "dur": 15.19
+   "dur": 12.63
   },
   "quote": {
    "text": "born a Jew of a daughter of Israel at Bethlehem at the time of King Herod the Great and the emperor Caesar Augustus",
-   "key": "qwen:storyteller|0.81|born a Jew of a daughter of Israel at Bethlehem at the time of King Herod the Great and the emperor Caesar Augustus",
+   "key": "qwen:presenter-woman|0.9|born a Jew of a daughter of Israel at Bethlehem at the time of King Herod the Great and the emperor Caesar Augustus",
    "words": [
     [
-     0.594,
-     0.935,
+     0.183,
+     0.492,
      "born"
     ],
     [
-     0.956,
-     1.149,
+     0.512,
+     0.687,
      "a"
     ],
     [
-     1.161,
-     1.428,
+     0.698,
+     0.94,
      "Jew"
     ],
     [
-     1.445,
-     1.637,
+     0.955,
+     1.13,
      "of"
     ],
     [
-     1.649,
-     1.842,
+     1.141,
+     1.316,
      "a"
     ],
     [
-     1.854,
-     2.194,
+     1.327,
+     1.636,
      "daughter"
     ],
     [
-     2.216,
-     2.409,
+     1.655,
+     1.83,
      "of"
     ],
     [
-     2.421,
-     2.909,
+     1.841,
+     2.284,
      "Israel"
     ],
     [
-     2.941,
-     3.133,
+     2.313,
+     2.487,
      "at"
     ],
     [
-     3.145,
-     3.782,
+     2.499,
+     3.076,
      "Bethlehem"
     ],
     [
-     3.823,
-     4.015,
+     3.113,
+     3.288,
      "at"
     ],
     [
-     4.027,
-     4.22,
+     3.299,
+     3.474,
      "the"
     ],
     [
-     4.232,
-     4.572,
+     3.485,
+     3.794,
      "time"
     ],
     [
-     4.594,
-     4.787,
+     3.813,
+     3.988,
      "of"
     ],
     [
-     4.799,
-     5.065,
+     3.999,
+     4.241,
      "King"
     ],
     [
-     5.082,
-     5.497,
+     4.256,
+     4.633,
      "Herod"
     ],
     [
-     5.523,
-     5.716,
+     4.657,
+     4.831,
      "the"
     ],
     [
-     5.728,
-     6.143,
+     4.842,
+     5.219,
      "Great"
     ],
     [
-     6.169,
-     6.435,
+     5.243,
+     5.484,
      "and"
     ],
     [
-     6.452,
-     6.645,
+     5.5,
+     5.674,
      "the"
     ],
     [
-     6.657,
-     7.146,
+     5.686,
+     6.129,
      "emperor"
     ],
     [
-     7.177,
-     7.517,
+     6.157,
+     6.466,
      "Caesar"
     ],
     [
-     7.539,
-     8.102,
+     6.486,
+     6.996,
      "Augustus"
     ]
    ],
-   "dur": 8.324
+   "dur": 7.143
   },
   "real": {
    "text": "Some people say Jesus is just a legend, like a fairy tale. But the Gospels put his birth in real history, when King Herod ruled Judea and Caesar Augustus ruled Rome. So Christmas isn't a party for a made-up story. It celebrates the day God's own Son was born as a real baby, in a real town called Bethlehem.",
-   "key": "qwen:storyteller|0.9|Some people say Jesus is just a legend, like a fairy tale. But the Gospels put his birth in real history, when King Herod ruled Judea and Caesar Augustus ruled Rome. So Christmas isn't a party for a made-up story. It celebrates the day God's own Son was born as a real baby, in a real town called Bethlehem.",
+   "key": "qwen:presenter-woman|1.0|Some people say Jesus is just a legend, like a fairy tale. But the Gospels put his birth in real history, when King Herod ruled Judea and Caesar Augustus ruled Rome. So Christmas isn't a party for a made-up story. It celebrates the day God's own Son was born as a real baby, in a real town called Bethlehem.",
    "words": [
     [
-     0.805,
-     1.023,
+     0.265,
+     0.463,
      "Some"
     ],
     [
-     1.037,
-     1.376,
+     0.475,
+     0.784,
      "people"
     ],
     [
-     1.398,
-     1.616,
+     0.803,
+     1.001,
      "say"
     ],
     [
-     1.63,
-     2.03,
+     1.014,
+     1.377,
      "Jesus"
     ],
     [
-     2.055,
-     2.213,
+     1.4,
+     1.543,
      "is"
     ],
     [
-     2.223,
-     2.562,
+     1.553,
+     1.861,
      "just"
     ],
     [
-     2.584,
-     2.741,
+     1.88,
+     2.023,
      "a"
     ],
     [
-     2.751,
-     3.212,
+     2.033,
+     2.451,
      "legend,"
     ],
     [
-     3.709,
-     3.942,
+     2.812,
+     3.052,
      "like"
     ],
     [
-     3.956,
-     4.088,
+     3.067,
+     3.202,
      "a"
     ],
     [
-     4.096,
-     4.329,
+     3.211,
+     3.451,
      "fairy"
     ],
     [
-     4.344,
-     4.577,
+     3.466,
+     3.706,
      "tale."
     ],
     [
-     5.216,
-     5.437,
+     4.771,
+     4.96,
      "But"
     ],
     [
-     5.451,
-     5.611,
+     4.972,
+     5.109,
      "the"
     ],
     [
-     5.621,
-     6.087,
+     5.117,
+     5.517,
      "Gospels"
     ],
     [
-     6.117,
-     6.338,
+     5.542,
+     5.731,
      "put"
     ],
     [
-     6.352,
-     6.573,
+     5.743,
+     5.933,
      "his"
     ],
     [
-     6.587,
-     6.808,
+     5.945,
+     6.134,
      "birth"
     ],
     [
-     6.822,
-     6.982,
+     6.146,
+     6.282,
      "in"
     ],
     [
-     6.992,
-     7.274,
+     6.291,
+     6.533,
      "real"
     ],
     [
-     7.292,
-     7.759,
+     6.548,
+     6.948,
      "history,"
     ],
     [
-     8.24,
-     8.554,
+     7.459,
+     7.689,
      "when"
     ],
     [
-     8.574,
-     8.888,
+     7.703,
+     7.933,
      "King"
     ],
     [
-     8.908,
-     9.397,
+     7.948,
+     8.305,
      "Herod"
     ],
     [
-     9.428,
-     9.829,
+     8.328,
+     8.621,
      "ruled"
     ],
     [
-     9.855,
-     10.431,
+     8.64,
+     9.061,
      "Judea"
     ],
     [
-     10.467,
-     10.781,
+     9.088,
+     9.318,
      "and"
     ],
     [
-     10.801,
-     11.203,
+     9.333,
+     9.626,
      "Caesar"
     ],
     [
-     11.228,
-     11.891,
+     9.645,
+     10.13,
      "Augustus"
     ],
     [
-     11.934,
-     12.335,
+     10.161,
+     10.454,
      "ruled"
     ],
     [
-     12.361,
-     12.762,
+     10.473,
+     10.767,
      "Rome."
     ],
     [
-     14.025,
-     14.22,
+     11.245,
+     11.439,
      "So"
     ],
     [
-     14.233,
-     14.646,
+     11.452,
+     11.862,
      "Christmas"
     ],
     [
-     14.672,
-     14.977,
+     11.888,
+     12.19,
      "isn't"
     ],
     [
-     14.996,
-     15.138,
+     12.21,
+     12.35,
      "a"
     ],
     [
-     15.147,
-     15.451,
+     12.359,
+     12.661,
      "party"
     ],
     [
-     15.471,
-     15.666,
+     12.68,
+     12.875,
      "for"
     ],
     [
-     15.679,
-     15.82,
+     12.887,
+     13.027,
      "a"
     ],
     [
-     15.829,
-     16.188,
+     13.036,
+     13.393,
      "made-up"
     ],
     [
-     16.211,
-     16.515,
+     13.415,
+     13.718,
      "story."
     ],
     [
-     17.637,
-     17.792,
+     14.483,
+     14.638,
      "It"
     ],
     [
-     17.802,
-     18.433,
+     14.648,
+     15.277,
      "celebrates"
     ],
     [
-     18.474,
-     18.628,
+     15.317,
+     15.471,
      "the"
     ],
     [
-     18.638,
-     18.853,
+     15.481,
+     15.694,
      "day"
     ],
     [
-     18.866,
-     19.14,
+     15.708,
+     15.981,
      "God's"
     ],
     [
-     19.158,
-     19.372,
+     15.998,
+     16.212,
      "own"
     ],
     [
-     19.386,
-     19.6,
+     16.226,
+     16.439,
      "Son"
     ],
     [
-     19.614,
-     19.828,
+     16.453,
+     16.666,
      "was"
     ],
     [
-     19.842,
-     20.116,
+     16.68,
+     16.953,
      "born"
     ],
     [
-     20.133,
-     20.288,
+     16.97,
+     17.125,
      "as"
     ],
     [
-     20.298,
-     20.453,
+     17.135,
+     17.289,
      "a"
     ],
     [
-     20.463,
-     20.737,
+     17.299,
+     17.572,
      "real"
     ],
     [
-     20.754,
-     21.088,
+     17.589,
+     17.921,
      "baby,"
     ],
     [
-     21.714,
-     21.854,
+     18.201,
+     18.354,
      "in"
     ],
     [
-     21.863,
-     22.002,
+     18.363,
+     18.517,
      "a"
     ],
     [
-     22.011,
-     22.259,
+     18.526,
+     18.797,
      "real"
     ],
     [
-     22.274,
-     22.522,
+     18.815,
+     19.086,
      "town"
     ],
     [
-     22.537,
-     22.785,
+     19.103,
+     19.374,
      "called"
     ],
     [
-     22.8,
-     23.262,
+     19.391,
+     19.898,
      "Bethlehem."
     ]
    ],
-   "dur": 23.528
+   "dur": 19.99
   },
   "emperor": {
    "text": "So, who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?",
-   "key": "qwen:storyteller|0.9|So, who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?",
+   "key": "qwen:presenter-woman|1.0|So, who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?",
    "words": [
     [
-     0.959,
-     1.279,
+     0.357,
+     0.565,
      "So,"
     ],
     [
-     1.641,
-     1.78,
+     0.579,
+     0.729,
      "who"
     ],
     [
-     1.789,
-     1.981,
+     0.739,
+     0.947,
      "was"
     ],
     [
-     1.993,
-     2.132,
+     0.96,
+     1.111,
      "the"
     ],
     [
-     2.14,
-     2.493,
+     1.121,
+     1.503,
      "Roman"
     ],
     [
-     2.515,
-     2.867,
+     1.527,
+     1.909,
      "emperor"
     ],
     [
-     2.89,
-     3.082,
+     1.934,
+     2.142,
      "when"
     ],
     [
-     3.094,
-     3.446,
+     2.156,
+     2.538,
      "Jesus"
     ],
     [
-     3.469,
-     3.661,
+     2.562,
+     2.771,
      "was"
     ],
     [
-     3.673,
-     3.919,
+     2.784,
+     3.05,
      "born?"
     ],
     [
-     4.761,
-     5.167,
+     4.082,
+     4.464,
      "Caesar"
     ],
     [
-     5.193,
-     5.864,
+     4.489,
+     5.121,
      "Augustus,"
     ],
     [
-     6.133,
-     6.771,
+     5.42,
+     5.989,
      "Aurelian,"
     ],
     [
-     6.914,
-     7.066,
+     6.182,
+     6.34,
      "or"
     ],
     [
-     7.075,
-     7.694,
+     6.35,
+     6.996,
      "Constantine?"
     ]
    ],
-   "dur": 7.827
+   "dur": 7.11
   },
   "emperor-recap": {
    "text": "Who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?",
-   "key": "qwen:storyteller|0.9|Who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?",
+   "key": "qwen:presenter-woman|1.0|Who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?",
    "words": [
     [
-     0.682,
-     0.836,
+     0.279,
+     0.417,
      "Who"
     ],
     [
-     0.846,
-     1.058,
+     0.425,
+     0.616,
      "was"
     ],
     [
-     1.072,
-     1.225,
+     0.628,
+     0.765,
      "the"
     ],
     [
-     1.235,
-     1.625,
+     0.774,
+     1.123,
      "Roman"
     ],
     [
-     1.65,
-     2.039,
+     1.145,
+     1.494,
      "emperor"
     ],
     [
-     2.064,
-     2.276,
+     1.516,
+     1.706,
      "when"
     ],
     [
-     2.29,
-     2.68,
+     1.719,
+     2.067,
      "Jesus"
     ],
     [
-     2.704,
-     2.917,
+     2.09,
+     2.28,
      "was"
     ],
     [
-     2.931,
-     3.202,
+     2.292,
+     2.535,
      "born?"
     ],
     [
-     4.137,
-     4.543,
+     3.522,
+     3.904,
      "Caesar"
     ],
     [
-     4.569,
-     5.24,
+     3.929,
+     4.561,
      "Augustus,"
     ],
     [
-     5.508,
-     6.147,
+     4.86,
+     5.429,
      "Aurelian,"
     ],
     [
-     6.289,
-     6.441,
+     5.622,
+     5.78,
      "or"
     ],
     [
-     6.451,
-     7.07,
+     5.79,
+     6.436,
      "Constantine?"
     ]
    ],
-   "dur": 7.203
+   "dur": 6.55
   },
   "date-lead": {
    "text": "So where did December 25 come from? Saint Augustine, a bishop writing about 1,600 years ago, tells us what Christians believed.",
-   "key": "qwen:storyteller|0.9|So where did December 25 come from? Saint Augustine, a bishop writing about 1,600 years ago, tells us what Christians believed.|{\"December 25\": \"December twenty-fifth\"}",
+   "key": "qwen:presenter-woman|1.0|So where did December 25 come from? Saint Augustine, a bishop writing about 1,600 years ago, tells us what Christians believed.|{\"December 25\": \"December twenty-fifth\"}",
    "words": [
     [
-     0.798,
-     1.005,
+     0.223,
+     0.408,
      "So"
     ],
     [
-     1.018,
-     1.224,
+     0.42,
+     0.604,
      "where"
     ],
     [
-     1.237,
-     1.444,
+     0.616,
+     0.801,
      "did"
     ],
     [
-     1.457,
-     1.892,
+     0.813,
+     1.203,
      "December"
     ],
     [
-     1.92,
-     2.528,
+     1.228,
+     1.772,
      "25"
     ],
     [
-     2.566,
-     2.773,
+     1.807,
+     1.992,
      "come"
     ],
     [
-     2.786,
-     3.05,
+     2.004,
+     2.24,
      "from?"
     ],
     [
-     3.777,
-     4.119,
+     2.718,
+     3.074,
      "Saint"
     ],
     [
-     4.141,
-     4.605,
+     3.097,
+     3.579,
      "Augustine,"
     ],
     [
-     4.635,
-     4.794,
+     3.846,
+     3.975,
      "a"
     ],
     [
-     4.804,
-     5.146,
+     3.983,
+     4.26,
      "bishop"
     ],
     [
-     5.167,
-     5.57,
+     4.278,
+     4.605,
      "writing"
     ],
     [
-     5.596,
-     5.938,
+     4.625,
+     4.903,
      "about"
     ],
     [
-     5.96,
-     7.279,
+     4.92,
+     5.989,
      "1,600"
     ],
     [
-     7.363,
-     7.644,
+     6.058,
+     6.285,
      "years"
     ],
     [
-     7.662,
-     7.943,
+     6.3,
+     6.528,
      "ago,"
     ],
     [
-     7.961,
-     8.242,
+     7.03,
+     7.248,
      "tells"
     ],
     [
-     8.26,
-     8.418,
+     7.262,
+     7.385,
      "us"
     ],
     [
-     8.428,
-     8.648,
+     7.393,
+     7.564,
      "what"
     ],
     [
-     8.662,
-     9.249,
+     7.575,
+     8.029,
      "Christians"
     ],
     [
-     9.286,
-     9.689,
+     8.058,
+     8.371,
      "believed."
     ]
    ],
-   "dur": 10.07
+   "dur": 8.95
   },
   "date-quote": {
    "text": "He is believed to have been conceived on the 25th of March \u2026 But He was born, according to tradition, upon December the 25th.",
-   "key": "qwen:storyteller|0.81|He is believed to have been conceived on the 25th of March \u2026 But He was born, according to tradition, upon December the 25th.",
+   "key": "qwen:presenter-woman|0.9|He is believed to have been conceived on the 25th of March \u2026 But He was born, according to tradition, upon December the 25th.",
    "words": [
     [
-     1.025,
-     1.146,
+     0.603,
+     0.713,
      "He"
     ],
     [
-     1.153,
-     1.274,
+     0.72,
+     0.83,
      "is"
     ],
     [
-     1.282,
-     1.589,
+     0.837,
+     1.117,
      "believed"
     ],
     [
-     1.609,
-     1.73,
+     1.135,
+     1.245,
      "to"
     ],
     [
-     1.738,
-     1.905,
+     1.252,
+     1.404,
      "have"
     ],
     [
-     1.916,
-     2.084,
+     1.414,
+     1.566,
      "been"
     ],
     [
-     2.094,
-     2.448,
+     1.576,
+     1.898,
      "conceived"
     ],
     [
-     2.471,
-     2.592,
+     1.919,
+     2.029,
      "on"
     ],
     [
-     2.6,
-     2.721,
+     2.036,
+     2.146,
      "the"
     ],
     [
-     2.728,
-     3.222,
+     2.153,
+     2.602,
      "25th"
     ],
     [
-     3.254,
-     3.375,
+     2.631,
+     2.741,
      "of"
     ],
     [
-     3.382,
-     3.643,
+     2.748,
+     2.985,
      "March"
     ],
     [
-     3.66,
-     3.734,
+     3.0,
+     3.068,
      "\u2026"
     ],
     [
-     3.739,
-     3.907,
+     3.072,
+     3.225,
      "But"
     ],
     [
-     3.917,
-     4.038,
+     3.234,
+     3.345,
      "He"
     ],
     [
-     4.046,
-     4.214,
+     3.352,
+     3.504,
      "was"
     ],
     [
-     4.224,
-     4.439,
+     3.514,
+     3.709,
      "born,"
     ],
     [
-     5.183,
-     5.554,
+     4.327,
+     4.526,
      "according"
     ],
     [
-     5.578,
-     5.705,
+     4.539,
+     4.607,
      "to"
     ],
     [
-     5.713,
-     6.133,
+     4.611,
+     4.837,
      "tradition,"
     ],
     [
-     6.544,
-     7.028,
+     4.959,
+     5.492,
      "upon"
     ],
     [
-     7.059,
-     7.858,
+     5.526,
+     6.406,
      "December"
     ],
     [
-     7.909,
-     8.182,
+     6.462,
+     6.763,
      "the"
     ],
     [
-     8.199,
-     9.314,
+     6.782,
+     8.01,
      "25th."
     ]
    ],
-   "dur": 9.801
+   "dur": 8.388
   },
   "nine": {
    "text": "Early Christians believed Jesus began to grow inside Mary on March 25, the same date they believed he died on the cross. Babies grow inside their mothers for about nine months.",
-   "key": "qwen:storyteller|0.9|Early Christians believed Jesus began to grow inside Mary on March 25, the same date they believed he died on the cross. Babies grow inside their mothers for about nine months.|{\"March 25\": \"March twenty-fifth\"}",
+   "key": "qwen:presenter-woman|1.0|Early Christians believed Jesus began to grow inside Mary on March 25, the same date they believed he died on the cross. Babies grow inside their mothers for about nine months.|{\"March 25\": \"March twenty-fifth\"}",
    "words": [
     [
-     0.235,
-     0.466,
+     0.58,
+     0.797,
      "Early"
     ],
     [
-     0.481,
-     1.098,
+     0.81,
+     1.386,
      "Christians"
     ],
     [
-     1.137,
-     1.562,
+     1.423,
+     1.819,
      "believed"
     ],
     [
-     1.589,
-     2.013,
+     1.845,
+     2.241,
      "Jesus"
     ],
     [
-     2.04,
-     2.4,
+     2.266,
+     2.602,
      "began"
     ],
     [
-     2.423,
-     2.59,
+     2.624,
+     2.78,
      "to"
     ],
     [
-     2.6,
-     2.896,
+     2.79,
+     3.066,
      "grow"
     ],
     [
-     2.915,
-     3.339,
+     3.083,
+     3.479,
      "inside"
     ],
     [
-     3.366,
-     3.662,
+     3.505,
+     3.781,
      "Mary"
     ],
     [
-     3.681,
-     3.848,
+     3.798,
+     3.954,
      "on"
     ],
     [
-     3.859,
-     4.218,
+     3.964,
+     4.3,
      "March"
     ],
     [
-     4.241,
-     4.923,
+     4.322,
+     4.958,
      "25,"
     ],
     [
-     5.627,
-     5.76,
+     5.646,
+     5.802,
      "the"
     ],
     [
-     5.768,
-     6.002,
+     5.812,
+     6.087,
      "same"
     ],
     [
-     6.017,
-     6.25,
+     6.104,
+     6.38,
      "date"
     ],
     [
-     6.265,
-     6.448,
+     6.397,
+     6.613,
      "they"
     ],
     [
-     6.46,
-     6.795,
+     6.627,
+     7.022,
      "believed"
     ],
     [
-     6.816,
-     6.949,
+     7.047,
+     7.203,
      "he"
     ],
     [
-     6.957,
-     7.191,
+     7.213,
+     7.488,
      "died"
     ],
     [
-     7.206,
-     7.338,
+     7.505,
+     7.661,
      "on"
     ],
     [
-     7.346,
-     7.478,
+     7.671,
+     7.827,
      "the"
     ],
     [
-     7.487,
-     7.72,
+     7.837,
+     8.112,
      "cross."
     ],
     [
-     9.101,
-     9.492,
+     9.479,
+     9.825,
      "Babies"
     ],
     [
-     9.517,
-     9.789,
+     9.847,
+     10.087,
      "grow"
     ],
     [
-     9.807,
-     10.198,
+     10.103,
+     10.448,
      "inside"
     ],
     [
-     10.223,
-     10.436,
+     10.47,
+     10.658,
      "their"
     ],
     [
-     10.45,
-     10.782,
+     10.67,
+     10.963,
      "mothers"
     ],
     [
-     10.803,
-     11.016,
+     10.982,
+     11.17,
      "for"
     ],
     [
-     11.03,
-     11.362,
+     11.182,
+     11.475,
      "about"
     ],
     [
-     11.383,
-     11.655,
+     11.494,
+     11.735,
      "nine"
     ],
     [
-     11.673,
-     12.004,
+     11.75,
+     12.043,
      "months."
     ]
    ],
-   "dur": 12.114
+   "dur": 12.55
   },
   "count": {
    "text": "Let's count nine months from March 25. Tap the calendar!",
-   "key": "qwen:storyteller|0.9|Let's count nine months from March 25. Tap the calendar!|{\"March 25\": \"March twenty-fifth\"}",
+   "key": "qwen:presenter-woman|1.0|Let's count nine months from March 25. Tap the calendar!|{\"March 25\": \"March twenty-fifth\"}",
    "words": [
     [
-     0.879,
-     1.131,
+     0.412,
+     0.623,
      "Let's"
     ],
     [
-     1.147,
-     1.454,
+     0.637,
+     0.894,
      "count"
     ],
     [
-     1.474,
-     1.726,
+     0.91,
+     1.122,
      "nine"
     ],
     [
-     1.742,
-     2.048,
+     1.135,
+     1.392,
      "months"
     ],
     [
-     2.068,
-     2.32,
+     1.409,
+     1.62,
      "from"
     ],
     [
-     2.336,
-     2.643,
+     1.634,
+     1.891,
      "March"
     ],
     [
-     2.662,
-     3.243,
+     1.907,
+     2.395,
      "25."
     ],
     [
-     3.962,
-     4.18,
+     3.271,
+     3.498,
      "Tap"
     ],
     [
-     4.194,
-     4.351,
+     3.512,
+     3.676,
      "the"
     ],
     [
-     4.361,
-     4.822,
+     3.687,
+     4.165,
      "calendar!"
     ]
    ],
-   "dur": 5.092
+   "dur": 4.23
   },
   "count-recap": {
    "text": "How did early Christians get December 25? They counted nine months from March 25, they copied a sun festival, or they picked a day at random?",
-   "key": "qwen:storyteller|0.9|How did early Christians get December 25? They counted nine months from March 25, they copied a sun festival, or they picked a day at random?|{\"December 25\": \"December twenty-fifth\", \"March 25\": \"March twenty-fifth\"}",
+   "key": "qwen:presenter-woman|1.0|How did early Christians get December 25? They counted nine months from March 25, they copied a sun festival, or they picked a day at random?|{\"December 25\": \"December twenty-fifth\", \"March 25\": \"March twenty-fifth\"}",
    "words": [
     [
-     0.238,
-     0.431,
+     0.478,
+     0.657,
      "How"
     ],
     [
-     0.444,
-     0.637,
+     0.668,
+     0.847,
      "did"
     ],
     [
-     0.65,
-     0.843,
+     0.858,
+     1.037,
      "early"
+    ],
+    [
+     1.048,
+     1.524,
+     "Christians"
+    ],
+    [
+     1.555,
+     1.733,
+     "get"
+    ],
+    [
+     1.745,
+     2.122,
+     "December"
+    ],
+    [
+     2.146,
+     2.672,
+     "25?"
+    ],
+    [
+     3.825,
+     3.995,
+     "They"
+    ],
+    [
+     4.006,
+     4.367,
+     "counted"
+    ],
+    [
+     4.39,
+     4.608,
+     "nine"
+    ],
+    [
+     4.622,
+     4.887,
+     "months"
+    ],
+    [
+     4.904,
+     5.122,
+     "from"
+    ],
+    [
+     5.136,
+     5.402,
+     "March"
+    ],
+    [
+     5.419,
+     5.921,
+     "25,"
+    ],
+    [
+     6.58,
+     6.767,
+     "they"
+    ],
+    [
+     6.779,
+     7.069,
+     "copied"
+    ],
+    [
+     7.088,
+     7.223,
+     "a"
+    ],
+    [
+     7.232,
+     7.419,
+     "sun"
+    ],
+    [
+     7.431,
+     7.877,
+     "festival,"
+    ],
+    [
+     8.307,
+     8.437,
+     "or"
+    ],
+    [
+     8.445,
+     8.625,
+     "they"
+    ],
+    [
+     8.636,
+     8.865,
+     "picked"
+    ],
+    [
+     8.88,
+     9.01,
+     "a"
+    ],
+    [
+     9.018,
+     9.197,
+     "day"
+    ],
+    [
+     9.209,
+     9.338,
+     "at"
+    ],
+    [
+     9.347,
+     9.676,
+     "random?"
+    ]
+   ],
+   "dur": 9.83
+  },
+  "counted": {
+   "text": "December 25! And in 2026, a scholar named Tom Schmidt showed that a bishop, Saint Victorinus, wrote down December 25 and said he found it in the writings of a bishop of Jerusalem who died around the year 251. That's before Rome built its temple to the sun god, around 274.",
+   "key": "qwen:presenter-woman|1.0|December 25! And in 2026, a scholar named Tom Schmidt showed that a bishop, Saint Victorinus, wrote down December 25 and said he found it in the writings of a bishop of Jerusalem who died around the year 251. That's before Rome built its temple to the sun god, around 274.|{\"December 25\": \"December twenty-fifth\", \"Victorinus\": \"Vik-tor-eye-nus\"}",
+   "words": [
+    [
+     0.2,
+     0.607,
+     "December"
+    ],
+    [
+     0.633,
+     1.201,
+     "25!"
+    ],
+    [
+     1.828,
+     2.318,
+     "And"
+    ],
+    [
+     2.349,
+     2.703,
+     "in"
+    ],
+    [
+     2.725,
+     5.39,
+     "2026,"
+    ],
+    [
+     6.054,
+     6.142,
+     "a"
+    ],
+    [
+     6.148,
+     6.339,
+     "scholar"
+    ],
+    [
+     6.352,
+     6.543,
+     "named"
+    ],
+    [
+     6.555,
+     6.678,
+     "Tom"
+    ],
+    [
+     6.686,
+     6.843,
+     "Schmidt"
+    ],
+    [
+     6.853,
+     7.01,
+     "showed"
+    ],
+    [
+     7.02,
+     7.143,
+     "that"
+    ],
+    [
+     7.151,
+     7.24,
+     "a"
+    ],
+    [
+     7.246,
+     7.437,
+     "bishop,"
+    ],
+    [
+     7.788,
+     8.252,
+     "Saint"
+    ],
+    [
+     8.282,
+     9.16,
+     "Victorinus,"
+    ],
+    [
+     9.507,
+     9.677,
+     "wrote"
+    ],
+    [
+     9.688,
+     9.857,
+     "down"
+    ],
+    [
+     9.868,
+     10.148,
+     "December"
+    ],
+    [
+     10.166,
+     10.556,
+     "25"
+    ],
+    [
+     10.581,
+     10.714,
+     "and"
+    ],
+    [
+     10.722,
+     10.855,
+     "said"
+    ],
+    [
+     10.863,
+     10.959,
+     "he"
+    ],
+    [
+     10.965,
+     11.172,
+     "found"
+    ],
+    [
+     11.185,
+     11.28,
+     "it"
+    ],
+    [
+     11.287,
+     11.382,
+     "in"
+    ],
+    [
+     11.388,
+     11.484,
+     "the"
+    ],
+    [
+     11.49,
+     11.77,
+     "writings"
+    ],
+    [
+     11.788,
+     11.884,
+     "of"
+    ],
+    [
+     11.89,
+     11.986,
+     "a"
+    ],
+    [
+     11.992,
+     12.198,
+     "bishop"
+    ],
+    [
+     12.211,
+     12.307,
+     "of"
+    ],
+    [
+     12.313,
+     12.704,
+     "Jerusalem"
+    ],
+    [
+     12.729,
+     12.825,
+     "who"
+    ],
+    [
+     12.831,
+     13.0,
+     "died"
+    ],
+    [
+     13.011,
+     13.254,
+     "around"
+    ],
+    [
+     13.27,
+     13.365,
+     "the"
+    ],
+    [
+     13.371,
+     13.504,
+     "year"
+    ],
+    [
+     13.513,
+     14.161,
+     "251."
+    ],
+    [
+     15.139,
+     15.399,
+     "That's"
+    ],
+    [
+     15.416,
+     15.732,
+     "before"
+    ],
+    [
+     15.752,
+     16.011,
+     "Rome"
+    ],
+    [
+     16.028,
+     16.288,
+     "built"
+    ],
+    [
+     16.304,
+     16.507,
+     "its"
+    ],
+    [
+     16.52,
+     16.893,
+     "temple"
+    ],
+    [
+     16.916,
+     17.063,
+     "to"
+    ],
+    [
+     17.073,
+     17.219,
+     "the"
+    ],
+    [
+     17.229,
+     17.432,
+     "sun"
+    ],
+    [
+     17.445,
+     17.648,
+     "god,"
+    ],
+    [
+     17.992,
+     18.346,
+     "around"
+    ],
+    [
+     18.369,
+     19.422,
+     "274."
+    ]
+   ],
+   "dur": 19.59
+  },
+  "light-lead": {
+   "text": "An Eastern Catholic catechism tells us what the feasts of Christmas and Theophany are really about.",
+   "key": "qwen:presenter-woman|1.0|An Eastern Catholic catechism tells us what the feasts of Christmas and Theophany are really about.",
+   "words": [
+    [
+     0.18,
+     0.323,
+     "An"
+    ],
+    [
+     0.333,
+     0.642,
+     "Eastern"
+    ],
+    [
+     0.661,
+     1.025,
+     "Catholic"
+    ],
+    [
+     1.049,
+     1.633,
+     "catechism"
+    ],
+    [
+     1.671,
+     1.924,
+     "tells"
+    ],
+    [
+     1.941,
+     2.084,
+     "us"
+    ],
+    [
+     2.093,
+     2.292,
+     "what"
+    ],
+    [
+     2.305,
+     2.448,
+     "the"
+    ],
+    [
+     2.457,
+     2.766,
+     "feasts"
+    ],
+    [
+     2.786,
+     2.929,
+     "of"
+    ],
+    [
+     2.938,
+     3.358,
+     "Christmas"
+    ],
+    [
+     3.384,
+     3.583,
+     "and"
+    ],
+    [
+     3.596,
+     4.015,
+     "Theophany"
+    ],
+    [
+     4.042,
+     4.185,
+     "are"
+    ],
+    [
+     4.194,
+     4.503,
+     "really"
+    ],
+    [
+     4.523,
+     4.832,
+     "about."
+    ]
+   ],
+   "dur": 5.03
+  },
+  "light-quote": {
+   "text": "Their meaning lies in the manifestation of Christ, the Light that overcomes the darkness of sin.",
+   "key": "qwen:presenter-woman|0.9|Their meaning lies in the manifestation of Christ, the Light that overcomes the darkness of sin.",
+   "words": [
+    [
+     0.21,
+     0.431,
+     "Their"
+    ],
+    [
+     0.445,
+     0.789,
+     "meaning"
+    ],
+    [
+     0.811,
+     1.093,
+     "lies"
+    ],
+    [
+     1.111,
+     1.271,
+     "in"
+    ],
+    [
+     1.281,
+     1.44,
+     "the"
+    ],
+    [
+     1.451,
+     2.285,
+     "manifestation"
+    ],
+    [
+     2.338,
+     2.498,
+     "of"
+    ],
+    [
+     2.508,
+     2.913,
+     "Christ,"
+    ],
+    [
+     3.462,
+     3.631,
+     "the"
+    ],
+    [
+     3.641,
+     3.939,
+     "Light"
+    ],
+    [
+     3.958,
+     4.191,
+     "that"
+    ],
+    [
+     4.206,
+     4.763,
+     "overcomes"
+    ],
+    [
+     4.799,
+     4.967,
+     "the"
+    ],
+    [
+     4.978,
+     5.47,
+     "darkness"
+    ],
+    [
+     5.501,
+     5.67,
+     "of"
+    ],
+    [
+     5.68,
+     5.913,
+     "sin."
+    ]
+   ],
+   "dur": 6.166
+  },
+  "birthday": {
+   "text": "Nobody can prove Jesus was born on exactly December 25, and the Church doesn't need to. If your family has your party on a Saturday instead of your real birthday, it's still your birthday! What matters is that Jesus really was born. East and West celebrate the same baby, on December 25 or, on the old calendar, January 7. A day spent thanking God for Jesus is never wasted.",
+   "key": "qwen:presenter-woman|1.0|Nobody can prove Jesus was born on exactly December 25, and the Church doesn't need to. If your family has your party on a Saturday instead of your real birthday, it's still your birthday! What matters is that Jesus really was born. East and West celebrate the same baby, on December 25 or, on the old calendar, January 7. A day spent thanking God for Jesus is never wasted.|{\"December 25\": \"December twenty-fifth\", \"January 7\": \"January seventh\"}",
+   "words": [
+    [
+     0.433,
+     0.833,
+     "Nobody"
+    ],
+    [
+     0.858,
+     1.048,
+     "can"
+    ],
+    [
+     1.06,
+     1.301,
+     "prove"
+    ],
+    [
+     1.317,
+     1.664,
+     "Jesus"
+    ],
+    [
+     1.686,
+     1.875,
+     "was"
+    ],
+    [
+     1.887,
+     2.129,
+     "born"
+    ],
+    [
+     2.145,
+     2.281,
+     "on"
+    ],
+    [
+     2.29,
+     2.742,
+     "exactly"
+    ],
+    [
+     2.771,
+     3.171,
+     "December"
+    ],
+    [
+     3.196,
+     3.753,
+     "25,"
+    ],
+    [
+     4.315,
+     4.498,
+     "and"
+    ],
+    [
+     4.51,
+     4.642,
+     "the"
+    ],
+    [
+     4.651,
+     4.936,
+     "Church"
+    ],
+    [
+     4.954,
+     5.291,
+     "doesn't"
+    ],
+    [
+     5.312,
+     5.496,
+     "need"
+    ],
+    [
+     5.507,
+     5.64,
+     "to."
+    ],
+    [
+     6.101,
+     6.223,
+     "If"
+    ],
+    [
+     6.23,
+     6.398,
+     "your"
+    ],
+    [
+     6.409,
+     6.717,
+     "family"
+    ],
+    [
+     6.737,
+     6.905,
+     "has"
+    ],
+    [
+     6.916,
+     7.084,
+     "your"
+    ],
+    [
+     7.094,
+     7.356,
+     "party"
+    ],
+    [
+     7.372,
+     7.494,
+     "on"
+    ],
+    [
+     7.501,
+     7.623,
+     "a"
+    ],
+    [
+     7.63,
+     7.985,
+     "Saturday"
+    ],
+    [
+     8.008,
+     8.316,
+     "instead"
+    ],
+    [
+     8.335,
+     8.457,
+     "of"
+    ],
+    [
+     8.464,
+     8.632,
+     "your"
+    ],
+    [
+     8.643,
+     8.858,
+     "real"
+    ],
+    [
+     8.871,
+     9.179,
+     "birthday,"
+    ],
+    [
+     9.587,
+     9.752,
+     "it's"
+    ],
+    [
+     9.762,
+     9.973,
+     "still"
+    ],
+    [
+     9.987,
+     10.152,
+     "your"
+    ],
+    [
+     10.162,
+     10.465,
+     "birthday!"
+    ],
+    [
+     10.951,
+     11.172,
+     "What"
+    ],
+    [
+     11.186,
+     11.53,
+     "matters"
+    ],
+    [
+     11.551,
+     11.711,
+     "is"
+    ],
+    [
+     11.721,
+     11.942,
+     "that"
+    ],
+    [
+     11.956,
+     12.361,
+     "Jesus"
+    ],
+    [
+     12.387,
+     12.731,
+     "really"
+    ],
+    [
+     12.753,
+     12.973,
+     "was"
+    ],
+    [
+     12.988,
+     13.27,
+     "born."
+    ],
+    [
+     14.294,
+     14.511,
+     "East"
+    ],
+    [
+     14.525,
+     14.743,
+     "and"
+    ],
+    [
+     14.757,
+     15.034,
+     "West"
+    ],
+    [
+     15.052,
+     15.632,
+     "celebrate"
+    ],
+    [
+     15.669,
+     15.825,
+     "the"
+    ],
+    [
+     15.835,
+     16.113,
+     "same"
+    ],
+    [
+     16.131,
+     16.469,
+     "baby,"
+    ],
+    [
+     16.948,
+     17.056,
+     "on"
+    ],
+    [
+     17.063,
+     17.378,
+     "December"
+    ],
+    [
+     17.398,
+     17.838,
+     "25"
+    ],
+    [
+     17.866,
+     17.973,
+     "or,"
+    ],
+    [
+     18.532,
+     18.71,
+     "on"
+    ],
+    [
+     18.722,
+     18.9,
+     "the"
+    ],
+    [
+     18.911,
+     19.227,
+     "old"
+    ],
+    [
+     19.247,
+     19.768,
+     "calendar,"
+    ],
+    [
+     20.257,
+     20.773,
+     "January"
+    ],
+    [
+     20.805,
+     21.106,
+     "7."
+    ],
+    [
+     22.111,
+     22.279,
+     "A"
+    ],
+    [
+     22.29,
+     22.523,
+     "day"
+    ],
+    [
+     22.537,
+     22.899,
+     "spent"
+    ],
+    [
+     22.923,
+     23.349,
+     "thanking"
+    ],
+    [
+     23.376,
+     23.609,
+     "God"
+    ],
+    [
+     23.624,
+     23.857,
+     "for"
+    ],
+    [
+     23.871,
+     24.298,
+     "Jesus"
+    ],
+    [
+     24.325,
+     24.493,
+     "is"
+    ],
+    [
+     24.504,
+     24.801,
+     "never"
+    ],
+    [
+     24.82,
+     25.312,
+     "wasted."
+    ]
+   ],
+   "dur": 25.43
+  },
+  "january": {
+   "text": "True or false? Many Eastern Christians celebrate Christmas on January 7.",
+   "key": "qwen:presenter-woman|1.0|True or false? Many Eastern Christians celebrate Christmas on January 7.|{\"January 7\": \"January seventh\"}",
+   "words": [
+    [
+     0.407,
+     0.684,
+     "True"
+    ],
+    [
+     0.701,
+     0.901,
+     "or"
+    ],
+    [
+     0.914,
+     1.267,
+     "false?"
+    ],
+    [
+     1.791,
+     2.039,
+     "Many"
+    ],
+    [
+     2.055,
+     2.356,
+     "Eastern"
+    ],
+    [
+     2.375,
+     2.891,
+     "Christians"
+    ],
+    [
+     2.924,
+     3.44,
+     "celebrate"
+    ],
+    [
+     3.473,
+     3.882,
+     "Christmas"
+    ],
+    [
+     3.908,
+     4.048,
+     "on"
+    ],
+    [
+     4.057,
+     4.573,
+     "January"
+    ],
+    [
+     4.606,
+     4.907,
+     "7."
+    ]
+   ],
+   "dur": 5.35
+  },
+  "january-recap": {
+   "text": "Many Eastern Christians celebrate Christmas on January 7. True or false?",
+   "key": "qwen:presenter-woman|1.0|Many Eastern Christians celebrate Christmas on January 7. True or false?|{\"January 7\": \"January seventh\"}",
+   "words": [
+    [
+     0.271,
+     0.519,
+     "Many"
+    ],
+    [
+     0.535,
+     0.836,
+     "Eastern"
     ],
     [
      0.855,
@@ -1255,1513 +2237,531 @@
     ],
     [
      1.404,
-     1.597,
-     "get"
-    ],
-    [
-     1.61,
-     2.018,
-     "December"
-    ],
-    [
-     2.044,
-     2.614,
-     "25?"
-    ],
-    [
-     3.874,
-     4.066,
-     "They"
-    ],
-    [
-     4.078,
-     4.484,
-     "counted"
-    ],
-    [
-     4.509,
-     4.755,
-     "nine"
-    ],
-    [
-     4.77,
-     5.069,
-     "months"
-    ],
-    [
-     5.088,
-     5.333,
-     "from"
-    ],
-    [
-     5.349,
-     5.647,
-     "March"
-    ],
-    [
-     5.666,
-     6.232,
-     "25,"
-    ],
-    [
-     6.865,
-     7.08,
-     "they"
-    ],
-    [
-     7.094,
-     7.429,
-     "copied"
-    ],
-    [
-     7.451,
-     7.606,
-     "a"
-    ],
-    [
-     7.616,
-     7.832,
-     "sun"
-    ],
-    [
-     7.846,
-     8.361,
-     "festival,"
-    ],
-    [
-     8.767,
-     8.884,
-     "or"
-    ],
-    [
-     8.892,
-     9.055,
-     "they"
-    ],
-    [
-     9.065,
-     9.274,
-     "picked"
-    ],
-    [
-     9.287,
-     9.405,
-     "a"
-    ],
-    [
-     9.413,
-     9.576,
-     "day"
-    ],
-    [
-     9.586,
-     9.704,
-     "at"
-    ],
-    [
-     9.711,
-     10.01,
-     "random?"
-    ]
-   ],
-   "dur": 10.337
-  },
-  "counted": {
-   "text": "December 25! And in 2026, a scholar named Tom Schmidt showed that a bishop, Saint Victorinus, wrote down December 25 and said he found it in the writings of a bishop of Jerusalem who died around the year 251. That's before Rome built its temple to the sun god, around 274.",
-   "key": "qwen:storyteller|0.9|December 25! And in 2026, a scholar named Tom Schmidt showed that a bishop, Saint Victorinus, wrote down December 25 and said he found it in the writings of a bishop of Jerusalem who died around the year 251. That's before Rome built its temple to the sun god, around 274.|{\"December 25\": \"December twenty-fifth\", \"Victorinus\": \"Vik-tor-eye-nus\", \"found it in\": \"found it, in\"}",
-   "words": [
-    [
-     0.483,
-     0.832,
-     "December"
-    ],
-    [
-     0.854,
-     1.34,
-     "25!"
-    ],
-    [
-     2.782,
-     2.968,
-     "And"
-    ],
-    [
-     2.98,
-     3.114,
-     "in"
-    ],
-    [
-     3.123,
-     4.135,
-     "2026,"
-    ],
-    [
-     4.624,
-     5.038,
-     "a"
-    ],
-    [
-     5.065,
-     5.959,
-     "scholar"
-    ],
-    [
-     6.016,
-     6.909,
-     "named"
-    ],
-    [
-     6.966,
-     7.541,
-     "Tom"
-    ],
-    [
-     7.577,
-     8.311,
-     "Schmidt"
-    ],
-    [
-     8.358,
-     9.092,
-     "showed"
-    ],
-    [
-     9.139,
-     9.714,
-     "that"
-    ],
-    [
-     9.75,
-     10.165,
-     "a"
-    ],
-    [
-     10.192,
-     11.085,
-     "bishop,"
-    ],
-    [
-     11.654,
-     11.904,
-     "Saint"
-    ],
-    [
-     11.92,
-     12.394,
-     "Victorinus,"
-    ],
-    [
-     12.906,
-     13.055,
-     "wrote"
-    ],
-    [
-     13.065,
-     13.214,
-     "down"
-    ],
-    [
-     13.224,
-     13.471,
-     "December"
-    ],
-    [
-     13.487,
-     13.831,
-     "25"
-    ],
-    [
-     13.853,
-     13.97,
-     "and"
-    ],
-    [
-     13.978,
-     14.095,
-     "said"
-    ],
-    [
-     14.102,
-     14.187,
-     "he"
-    ],
-    [
-     14.192,
-     14.374,
-     "found"
-    ],
-    [
-     14.386,
-     14.471,
-     "it"
-    ],
-    [
-     14.476,
-     14.56,
-     "in"
-    ],
-    [
-     14.566,
-     14.65,
-     "the"
-    ],
-    [
-     14.656,
-     14.903,
-     "writings"
-    ],
-    [
-     14.919,
-     15.003,
-     "of"
-    ],
-    [
-     15.009,
-     15.093,
-     "a"
-    ],
-    [
-     15.098,
-     15.281,
-     "bishop"
-    ],
-    [
-     15.292,
-     15.377,
-     "of"
-    ],
-    [
-     15.382,
-     15.727,
-     "Jerusalem"
-    ],
-    [
-     15.749,
-     15.833,
-     "who"
-    ],
-    [
-     15.839,
-     15.988,
-     "died"
-    ],
-    [
-     15.998,
-     16.212,
-     "around"
-    ],
-    [
-     16.226,
-     16.31,
-     "the"
-    ],
-    [
-     16.316,
-     16.433,
-     "year"
-    ],
-    [
-     16.44,
-     17.012,
-     "251."
-    ],
-    [
-     17.988,
-     18.264,
-     "That's"
-    ],
-    [
-     18.282,
-     18.618,
-     "before"
-    ],
-    [
-     18.64,
-     18.916,
-     "Rome"
-    ],
-    [
-     18.933,
-     19.21,
-     "built"
-    ],
-    [
-     19.227,
-     19.443,
-     "its"
-    ],
-    [
-     19.457,
-     19.854,
-     "temple"
-    ],
-    [
-     19.879,
-     20.035,
-     "to"
-    ],
-    [
-     20.045,
-     20.201,
-     "the"
-    ],
-    [
-     20.211,
-     20.427,
-     "sun"
-    ],
-    [
-     20.441,
-     20.657,
-     "god,"
-    ],
-    [
-     21.036,
-     21.363,
-     "around"
-    ],
-    [
-     21.384,
-     22.356,
-     "274."
-    ]
-   ],
-   "dur": 22.568
-  },
-  "light-lead": {
-   "text": "An Eastern Catholic catechism tells us what the feasts of Christmas and Theophany are really about.",
-   "key": "qwen:storyteller|0.9|An Eastern Catholic catechism tells us what the feasts of Christmas and Theophany are really about.",
-   "words": [
-    [
-     0.561,
-     0.725,
-     "An"
-    ],
-    [
-     0.736,
-     1.09,
-     "Eastern"
-    ],
-    [
-     1.112,
-     1.53,
-     "Catholic"
-    ],
-    [
-     1.556,
-     2.227,
-     "catechism"
-    ],
-    [
-     2.27,
-     2.561,
-     "tells"
-    ],
-    [
-     2.579,
-     2.744,
-     "us"
-    ],
-    [
-     2.754,
-     2.982,
-     "what"
-    ],
-    [
-     2.996,
-     3.161,
-     "the"
-    ],
-    [
-     3.171,
-     3.526,
-     "feasts"
-    ],
-    [
-     3.548,
-     3.713,
-     "of"
-    ],
-    [
-     3.723,
-     4.204,
-     "Christmas"
-    ],
-    [
-     4.235,
-     4.462,
-     "and"
-    ],
-    [
-     4.477,
-     4.957,
-     "Theophany"
-    ],
-    [
-     4.988,
-     5.153,
-     "are"
-    ],
-    [
-     5.163,
-     5.517,
-     "really"
-    ],
-    [
-     5.54,
-     5.894,
-     "about."
-    ]
-   ],
-   "dur": 6.089
-  },
-  "light-quote": {
-   "text": "Their meaning lies in the manifestation of Christ, the Light that overcomes the darkness of sin.",
-   "key": "qwen:storyteller|0.81|Their meaning lies in the manifestation of Christ, the Light that overcomes the darkness of sin.",
-   "words": [
-    [
-     0.418,
-     0.659,
-     "Their"
-    ],
-    [
-     0.674,
-     1.048,
-     "meaning"
-    ],
-    [
-     1.072,
-     1.38,
-     "lies"
-    ],
-    [
-     1.399,
-     1.573,
-     "in"
-    ],
-    [
-     1.584,
-     1.758,
-     "the"
-    ],
-    [
-     1.769,
-     2.678,
-     "manifestation"
-    ],
-    [
-     2.736,
-     2.909,
-     "of"
-    ],
-    [
-     2.92,
-     3.361,
-     "Christ,"
-    ],
-    [
-     4.024,
-     4.191,
-     "the"
-    ],
-    [
-     4.202,
-     4.498,
-     "Light"
-    ],
-    [
-     4.517,
-     4.749,
-     "that"
-    ],
-    [
-     4.764,
-     5.318,
-     "overcomes"
-    ],
-    [
-     5.353,
-     5.521,
-     "the"
-    ],
-    [
-     5.532,
-     6.021,
-     "darkness"
-    ],
-    [
-     6.052,
-     6.22,
-     "of"
-    ],
-    [
-     6.231,
-     6.463,
-     "sin."
-    ]
-   ],
-   "dur": 6.654
-  },
-  "january": {
-   "text": "True or false? Many Eastern Christians celebrate Christmas on January 7.",
-   "key": "qwen:storyteller|0.9|True or false? Many Eastern Christians celebrate Christmas on January 7.|{\"January 7\": \"January seventh\"}",
-   "words": [
-    [
-     0.302,
-     0.561,
-     "True"
-    ],
-    [
-     0.578,
-     0.765,
-     "or"
-    ],
-    [
-     0.777,
-     1.107,
-     "false?"
-    ],
-    [
-     2.13,
-     2.407,
-     "Many"
-    ],
-    [
-     2.424,
-     2.761,
-     "Eastern"
-    ],
-    [
-     2.783,
-     3.36,
-     "Christians"
-    ],
-    [
-     3.397,
-     3.974,
+     1.92,
      "celebrate"
     ],
     [
-     4.011,
-     4.468,
+     1.953,
+     2.362,
      "Christmas"
     ],
     [
-     4.497,
-     4.653,
+     2.388,
+     2.528,
      "on"
     ],
     [
-     4.663,
-     5.241,
+     2.537,
+     3.053,
      "January"
     ],
     [
-     5.277,
-     5.614,
-     "7."
-    ]
-   ],
-   "dur": 5.892
-  },
-  "january-recap": {
-   "text": "Many Eastern Christians celebrate Christmas on January 7. True or false?",
-   "key": "qwen:storyteller|0.9|Many Eastern Christians celebrate Christmas on January 7. True or false?|{\"January 7\": \"January seventh\"}",
-   "words": [
-    [
-     0.743,
-     1.02,
-     "Many"
-    ],
-    [
-     1.038,
-     1.374,
-     "Eastern"
-    ],
-    [
-     1.396,
-     1.973,
-     "Christians"
-    ],
-    [
-     2.01,
-     2.587,
-     "celebrate"
-    ],
-    [
-     2.624,
-     3.081,
-     "Christmas"
-    ],
-    [
-     3.11,
-     3.267,
-     "on"
-    ],
-    [
-     3.277,
-     3.854,
-     "January"
-    ],
-    [
-     3.891,
-     4.228,
+     3.086,
+     3.387,
      "7."
     ],
     [
-     4.978,
-     5.237,
+     4.407,
+     4.684,
      "True"
     ],
     [
-     5.253,
-     5.44,
+     4.701,
+     4.901,
      "or"
     ],
     [
-     5.452,
-     5.783,
+     4.914,
+     5.267,
      "false?"
     ]
    ],
-   "dur": 5.892
+   "dur": 5.35
   },
   "teach": {
    "text": "Now you're the teacher! Your class wants to know what Christmas is. Which sentence goes on the board? Christmas celebrates the real birth of Jesus, Christmas was copied from a sun festival, or Christmas is a party for a made-up story?",
-   "key": "qwen:storyteller|0.9|Now you're the teacher! Your class wants to know what Christmas is. Which sentence goes on the board? Christmas celebrates the real birth of Jesus, Christmas was copied from a sun festival, or Christmas is a party for a made-up story?",
+   "key": "qwen:presenter-woman|1.0|Now you're the teacher! Your class wants to know what Christmas is. Which sentence goes on the board? Christmas celebrates the real birth of Jesus, Christmas was copied from a sun festival, or Christmas is a party for a made-up story?",
    "words": [
     [
-     0.614,
-     0.857,
+     0.59,
+     0.871,
      "Now"
     ],
     [
-     0.873,
-     1.116,
+     0.889,
+     1.17,
      "you're"
     ],
     [
-     1.132,
-     1.307,
+     1.188,
+     1.391,
      "the"
     ],
     [
-     1.319,
-     1.697,
+     1.404,
+     1.841,
      "teacher!"
     ],
     [
-     2.671,
-     2.887,
+     2.991,
+     3.175,
      "Your"
     ],
     [
-     2.901,
-     3.177,
+     3.186,
+     3.42,
      "class"
     ],
     [
-     3.195,
-     3.53,
+     3.435,
+     3.72,
      "wants"
     ],
     [
-     3.552,
-     3.708,
+     3.738,
+     3.871,
      "to"
     ],
     [
-     3.718,
-     3.934,
+     3.879,
+     4.062,
      "know"
     ],
     [
-     3.948,
-     4.164,
+     4.074,
+     4.257,
      "what"
     ],
     [
-     4.177,
-     4.633,
+     4.269,
+     4.656,
      "Christmas"
     ],
     [
-     4.662,
-     4.818,
+     4.68,
+     4.813,
      "is."
     ],
     [
-     5.961,
-     6.211,
+     5.381,
+     5.609,
      "Which"
     ],
     [
-     6.227,
-     6.641,
+     5.624,
+     6.001,
      "sentence"
     ],
     [
-     6.667,
-     6.918,
+     6.025,
+     6.254,
      "goes"
     ],
     [
-     6.934,
-     7.075,
+     6.268,
+     6.398,
      "on"
     ],
     [
-     7.084,
-     7.226,
+     6.406,
+     6.535,
      "the"
     ],
     [
-     7.235,
-     7.485,
+     6.543,
+     6.772,
      "board?"
     ],
     [
-     8.483,
-     8.996,
+     7.271,
+     7.701,
      "Christmas"
     ],
     [
-     9.029,
-     9.744,
+     7.728,
+     8.328,
      "celebrates"
     ],
     [
-     9.79,
-     9.965,
+     8.366,
+     8.514,
      "the"
     ],
     [
-     9.976,
-     10.287,
+     8.523,
+     8.783,
      "real"
     ],
     [
-     10.307,
-     10.549,
+     8.8,
+     9.003,
      "birth"
     ],
     [
-     10.565,
-     10.74,
+     9.016,
+     9.164,
      "of"
     ],
     [
-     10.752,
-     11.197,
+     9.173,
+     9.546,
      "Jesus,"
     ],
     [
-     11.855,
-     12.308,
+     9.971,
+     10.346,
      "Christmas"
     ],
     [
-     12.337,
-     12.552,
+     10.37,
+     10.548,
      "was"
     ],
     [
-     12.566,
-     12.9,
+     10.56,
+     10.836,
      "copied"
     ],
     [
-     12.921,
-     13.195,
+     10.854,
+     11.081,
      "from"
     ],
     [
-     13.213,
-     13.368,
+     11.096,
+     11.224,
      "a"
     ],
     [
-     13.378,
-     13.593,
+     11.232,
+     11.41,
      "sun"
     ],
     [
-     13.606,
-     14.119,
+     11.422,
+     11.846,
      "festival,"
     ],
     [
-     14.636,
-     14.788,
+     12.197,
+     12.32,
      "or"
     ],
     [
-     14.798,
-     15.242,
+     12.328,
+     12.687,
      "Christmas"
     ],
     [
-     15.27,
-     15.422,
+     12.71,
+     12.833,
      "is"
     ],
     [
-     15.432,
-     15.584,
+     12.841,
+     12.964,
      "a"
     ],
     [
-     15.594,
-     15.921,
+     12.972,
+     13.237,
      "party"
     ],
     [
-     15.942,
-     16.152,
+     13.253,
+     13.424,
      "for"
     ],
     [
-     16.166,
-     16.318,
+     13.434,
+     13.557,
      "a"
     ],
     [
-     16.327,
-     16.713,
+     13.565,
+     13.877,
      "made-up"
     ],
     [
-     16.738,
-     17.065,
+     13.897,
+     14.162,
      "story?"
     ]
    ],
-   "dur": 17.222
+   "dur": 14.31
   },
   "teach-recap": {
    "text": "What does Christmas celebrate? The real birth of Jesus, something copied from a sun festival, or a made-up story?",
-   "key": "qwen:storyteller|0.9|What does Christmas celebrate? The real birth of Jesus, something copied from a sun festival, or a made-up story?",
+   "key": "qwen:presenter-woman|1.0|What does Christmas celebrate? The real birth of Jesus, something copied from a sun festival, or a made-up story?",
    "words": [
     [
-     0.903,
-     1.081,
+     0.599,
+     0.772,
      "What"
     ],
     [
-     1.093,
-     1.271,
+     0.784,
+     0.957,
      "does"
     ],
     [
-     1.282,
-     1.658,
+     0.968,
+     1.333,
      "Christmas"
     ],
     [
-     1.682,
-     2.157,
+     1.357,
+     1.818,
      "celebrate?"
     ],
     [
-     3.04,
-     3.233,
+     2.767,
+     2.93,
      "The"
     ],
     [
-     3.245,
-     3.586,
+     2.94,
+     3.228,
      "real"
     ],
     [
-     3.608,
-     3.875,
+     3.246,
+     3.471,
      "birth"
     ],
     [
-     3.892,
-     4.085,
+     3.485,
+     3.648,
      "of"
     ],
     [
-     4.097,
-     4.587,
+     3.658,
+     4.071,
      "Jesus,"
     ],
     [
-     5.148,
-     5.551,
+     4.51,
+     4.875,
      "something"
     ],
     [
-     5.576,
-     5.918,
+     4.898,
+     5.208,
      "copied"
     ],
     [
-     5.939,
-     6.22,
+     5.228,
+     5.482,
      "from"
     ],
     [
-     6.238,
-     6.396,
+     5.498,
+     5.642,
      "a"
     ],
     [
-     6.407,
-     6.626,
+     5.651,
+     5.85,
      "sun"
     ],
     [
-     6.64,
-     7.164,
+     5.863,
+     6.339,
      "festival,"
     ],
     [
-     7.612,
-     7.751,
+     6.908,
+     7.058,
      "or"
     ],
     [
-     7.76,
-     7.9,
+     7.067,
+     7.217,
      "a"
     ],
     [
-     7.909,
-     8.263,
+     7.226,
+     7.607,
      "made-up"
     ],
     [
-     8.286,
-     8.586,
+     7.631,
+     7.954,
      "story?"
     ]
    ],
-   "dur": 8.706
+   "dur": 8.15
   },
   "taught": {
    "text": "Your class learned it! You're a great teacher.",
-   "key": "qwen:storyteller|0.9|Your class learned it! You're a great teacher.",
+   "key": "qwen:presenter-woman|1.0|Your class learned it! You're a great teacher.",
    "words": [
     [
-     0.682,
-     0.878,
+     0.417,
+     0.644,
      "Your"
     ],
     [
-     0.891,
-     1.141,
+     0.658,
+     0.947,
      "class"
     ],
     [
-     1.157,
-     1.407,
+     0.966,
+     1.255,
      "learned"
     ],
     [
-     1.423,
-     1.565,
+     1.274,
+     1.437,
      "it!"
     ],
     [
-     2.461,
-     2.657,
+     2.252,
+     2.459,
      "You're"
     ],
     [
-     2.67,
-     2.811,
+     2.472,
+     2.62,
      "a"
     ],
     [
-     2.821,
-     3.126,
+     2.63,
+     2.951,
      "great"
     ],
     [
-     3.145,
-     3.45,
+     2.971,
+     3.292,
      "teacher."
     ]
    ],
-   "dur": 3.56
+   "dur": 3.51
   },
   "remember": {
    "text": "Let's remember! Four quick questions.",
-   "key": "qwen:storyteller|0.9|Let's remember! Four quick questions.",
+   "key": "qwen:presenter-woman|1.0|Let's remember! Four quick questions.",
    "words": [
     [
-     0.74,
-     1.056,
+     0.214,
+     0.472,
      "Let's"
     ],
     [
-     1.076,
-     1.597,
+     0.488,
+     0.914,
      "remember!"
     ],
     [
-     2.774,
-     3.008,
+     1.541,
+     1.766,
      "Four"
     ],
     [
-     3.023,
-     3.322,
+     1.78,
+     2.067,
      "quick"
     ],
     [
-     3.341,
-     3.965,
+     2.085,
+     2.684,
      "questions."
     ]
    ],
-   "dur": 4.231
+   "dur": 3.35
   },
   "goodbye": {
    "text": "Great remembering! Now, if someone tells you Christmas is pagan, you know what history says. Merry Christmas!",
-   "key": "qwen:storyteller|0.9|Great remembering! Now, if someone tells you Christmas is pagan, you know what history says. Merry Christmas!",
+   "key": "qwen:presenter-woman|1.0|Great remembering! Now, if someone tells you Christmas is pagan, you know what history says. Merry Christmas!",
    "words": [
     [
-     0.478,
-     0.741,
+     0.415,
+     0.717,
      "Great"
     ],
     [
-     0.758,
-     1.256,
+     0.737,
+     1.309,
      "remembering!"
     ],
     [
-     2.124,
-     2.365,
+     2.289,
+     2.512,
      "Now,"
     ],
     [
-     2.38,
-     2.554,
+     2.526,
+     2.687,
      "if"
     ],
     [
-     2.565,
-     3.006,
+     2.697,
+     3.106,
      "someone"
     ],
     [
-     3.034,
-     3.342,
+     3.132,
+     3.416,
      "tells"
     ],
     [
-     3.361,
-     3.535,
+     3.434,
+     3.595,
      "you"
     ],
     [
-     3.546,
-     4.054,
+     3.605,
+     4.075,
      "Christmas"
     ],
     [
-     4.086,
-     4.26,
+     4.105,
+     4.266,
      "is"
     ],
     [
-     4.271,
-     4.712,
+     4.277,
+     4.685,
      "pagan,"
     ],
     [
-     4.741,
-     4.914,
+     4.711,
+     4.872,
      "you"
     ],
     [
-     4.925,
-     5.166,
+     4.882,
+     5.105,
      "know"
     ],
     [
-     5.181,
-     5.422,
+     5.119,
+     5.341,
      "what"
     ],
     [
-     5.437,
-     5.945,
+     5.356,
+     5.826,
      "history"
     ],
     [
-     5.978,
-     6.218,
+     5.856,
+     6.078,
      "says."
     ],
     [
-     7.176,
-     7.529,
+     6.733,
+     7.041,
      "Merry"
     ],
     [
-     7.552,
-     8.135,
+     7.061,
+     7.571,
      "Christmas!"
     ]
    ],
-   "dur": 8.218
-  },
-  "birthday": {
-   "text": "Nobody can prove Jesus was born on exactly December 25, and the Church doesn't need to. If your family has your party on a Saturday instead of your real birthday, it's still your birthday! What matters is that Jesus really was born. East and West celebrate the same baby, on December 25 or, on the old calendar, January 7. A day spent thanking God for Jesus is never wasted.",
-   "key": "qwen:storyteller|0.9|Nobody can prove Jesus was born on exactly December 25, and the Church doesn't need to. If your family has your party on a Saturday instead of your real birthday, it's still your birthday! What matters is that Jesus really was born. East and West celebrate the same baby, on December 25 or, on the old calendar, January 7. A day spent thanking God for Jesus is never wasted.|{\"December 25\": \"December twenty-fifth\", \"January 7\": \"January seventh\"}",
-   "words": [
-    [
-     0.572,
-     1.032,
-     "Nobody"
-    ],
-    [
-     1.061,
-     1.279,
-     "can"
-    ],
-    [
-     1.293,
-     1.572,
-     "prove"
-    ],
-    [
-     1.59,
-     1.99,
-     "Jesus"
-    ],
-    [
-     2.015,
-     2.233,
-     "was"
-    ],
-    [
-     2.247,
-     2.526,
-     "born"
-    ],
-    [
-     2.544,
-     2.701,
-     "on"
-    ],
-    [
-     2.711,
-     3.233,
-     "exactly"
-    ],
-    [
-     3.266,
-     3.726,
-     "December"
-    ],
-    [
-     3.756,
-     4.398,
-     "25,"
-    ],
-    [
-     5.18,
-     5.385,
-     "and"
-    ],
-    [
-     5.398,
-     5.546,
-     "the"
-    ],
-    [
-     5.556,
-     5.875,
-     "Church"
-    ],
-    [
-     5.895,
-     6.271,
-     "doesn't"
-    ],
-    [
-     6.295,
-     6.5,
-     "need"
-    ],
-    [
-     6.514,
-     6.662,
-     "to."
-    ],
-    [
-     7.756,
-     7.902,
-     "If"
-    ],
-    [
-     7.911,
-     8.113,
-     "your"
-    ],
-    [
-     8.126,
-     8.496,
-     "family"
-    ],
-    [
-     8.52,
-     8.722,
-     "has"
-    ],
-    [
-     8.734,
-     8.936,
-     "your"
-    ],
-    [
-     8.949,
-     9.263,
-     "party"
-    ],
-    [
-     9.283,
-     9.429,
-     "on"
-    ],
-    [
-     9.438,
-     9.584,
-     "a"
-    ],
-    [
-     9.593,
-     10.019,
-     "Saturday"
-    ],
-    [
-     10.046,
-     10.416,
-     "instead"
-    ],
-    [
-     10.44,
-     10.586,
-     "of"
-    ],
-    [
-     10.595,
-     10.797,
-     "your"
-    ],
-    [
-     10.81,
-     11.067,
-     "real"
-    ],
-    [
-     11.084,
-     11.454,
-     "birthday,"
-    ],
-    [
-     11.865,
-     12.029,
-     "it's"
-    ],
-    [
-     12.039,
-     12.248,
-     "still"
-    ],
-    [
-     12.261,
-     12.424,
-     "your"
-    ],
-    [
-     12.435,
-     12.734,
-     "birthday!"
-    ],
-    [
-     14.085,
-     14.332,
-     "What"
-    ],
-    [
-     14.348,
-     14.732,
-     "matters"
-    ],
-    [
-     14.757,
-     14.935,
-     "is"
-    ],
-    [
-     14.947,
-     15.194,
-     "that"
-    ],
-    [
-     15.21,
-     15.663,
-     "Jesus"
-    ],
-    [
-     15.692,
-     16.076,
-     "really"
-    ],
-    [
-     16.101,
-     16.348,
-     "was"
-    ],
-    [
-     16.364,
-     16.68,
-     "born."
-    ],
-    [
-     17.873,
-     18.113,
-     "East"
-    ],
-    [
-     18.128,
-     18.368,
-     "and"
-    ],
-    [
-     18.383,
-     18.689,
-     "West"
-    ],
-    [
-     18.709,
-     19.348,
-     "celebrate"
-    ],
-    [
-     19.389,
-     19.562,
-     "the"
-    ],
-    [
-     19.573,
-     19.88,
-     "same"
-    ],
-    [
-     19.899,
-     20.272,
-     "baby,"
-    ],
-    [
-     20.845,
-     20.968,
-     "on"
-    ],
-    [
-     20.976,
-     21.336,
-     "December"
-    ],
-    [
-     21.359,
-     21.861,
-     "25"
-    ],
-    [
-     21.893,
-     22.016,
-     "or,"
-    ],
-    [
-     22.781,
-     22.838,
-     "on"
-    ],
-    [
-     22.842,
-     22.899,
-     "the"
-    ],
-    [
-     22.903,
-     23.004,
-     "old"
-    ],
-    [
-     23.011,
-     23.178,
-     "calendar,"
-    ],
-    [
-     23.536,
-     24.724,
-     "January"
-    ],
-    [
-     24.8,
-     25.493,
-     "7."
-    ],
-    [
-     26.753,
-     26.92,
-     "A"
-    ],
-    [
-     26.93,
-     27.161,
-     "day"
-    ],
-    [
-     27.176,
-     27.536,
-     "spent"
-    ],
-    [
-     27.559,
-     27.982,
-     "thanking"
-    ],
-    [
-     28.009,
-     28.24,
-     "God"
-    ],
-    [
-     28.255,
-     28.486,
-     "for"
-    ],
-    [
-     28.501,
-     28.924,
-     "Jesus"
-    ],
-    [
-     28.951,
-     29.118,
-     "is"
-    ],
-    [
-     29.129,
-     29.424,
-     "never"
-    ],
-    [
-     29.443,
-     29.931,
-     "wasted."
-    ]
-   ],
-   "dur": 30.052
+   "dur": 7.67
   }
  }
 }

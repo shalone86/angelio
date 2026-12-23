@@ -76,7 +76,7 @@ Check tools: `workshop/three/dev/` (collisions, screenshots, cue times). Phone p
 His poses files (Dec 16): 12 frames per body (three/README.md, docs/diorama-poses.md); the #00FF00 hand voxel is drawn in skin
 and held things sit on it (`holds:` cues, hand to hand); left-hand hold and arm-over-idle are made from his frames.
 Point: he picked A (Dec 16): his reach with only the reaching arm, made in three/core.js `sheetFrames` until he draws frame 12.
-Preview voices (local only; live uses the Cloudflare voice): woman af_bella, man bm_lewis. Vary man/woman teacher.
+Preview voices (local only; live uses the Cloudflare voice): woman af_bella, man bm_lewis. One host per series (Dec 22).
 Phone review pages: `curl "http://localhost:5178/three?download=1&id=celebrate-3d/<lesson>"`, point its three.js script at
 a `three.min.js` beside it, publish both as an artifact.
 
@@ -86,7 +86,7 @@ a `three.min.js` beside it, publish both as an artifact.
 - [ ] Gold sparkle glows show artifacts (hard edges where the glow square cuts through things).
 - [ ] Collision rules (like his games, hub/public/js/steer.js): nobody walks or stands inside people, tables, benches, mangers. Add an automatic check.
 - [ ] Use his walk and prayer poses (he has them) for people walking and standing in scenes.
-- [ ] Vary the teacher: some lessons a man, some a woman, with a matching voice. He wants to hear the voice examples.
+- [x] One host per series (his pick, Dec 19 and 22; it replaces "vary the teacher"): How We Celebrate is always Mom.
 - [ ] True/false questions must show the question on screen, not only say it.
 - [ ] Same-size figures (Mary holding Jesus came out twice the Magi's size).
 

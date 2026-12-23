@@ -46,6 +46,14 @@ export const LESSON3D_PROPS = {
   "flower-vase": { slug: "lesson-flower-vase", file: "doing-good.js" },
   "soup-pot": { slug: "lesson-soup-pot", file: "doing-good.js" },
   "growing-plant": { slug: "lesson-growing-plant", file: "doing-good.js" },
+  "communion-chalice": { slug: "lesson-communion-chalice", file: "sacraments.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js"] },
+  "holy-host": { slug: "lesson-holy-host", file: "sacraments.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js"] },
+  "font-baby": { slug: "lesson-font-baby", file: "sacraments.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js"] },
+  "gift-gold-chest": { slug: "lesson-gift-gold", file: "epiphany.js" },
+  "gift-frankincense": { slug: "lesson-gift-frankincense", file: "epiphany.js" },
+  "gift-myrrh-jar": { slug: "lesson-gift-myrrh", file: "epiphany.js" },
+  "chrism-jar": { slug: "lesson-chrism-jar", file: "sacraments.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js"] },
+  "baptism-font": { slug: "lesson-baptism-font", file: "sacraments.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js"] },
   "soup-bowl": { slug: "lesson-soup-bowl", file: "how-we-live.js" },
   "water-jar": { slug: "lesson-water-jar", file: "how-we-live.js" },
   "temple-lamp": { slug: "lesson-temple-lamp", file: "how-we-live.js" },
@@ -72,8 +80,6 @@ export const LESSON3D_PROPS = {
   "straw-hat": { slug: "lesson-straw-hat", file: "ways-to-pray.js", needs: ["how-we-live.js"] },
   "prayer-candles": { slug: "lesson-prayer-candles", file: "ways-to-pray.js", needs: ["how-we-live.js"] },
   "sick-blanket": { slug: "lesson-sick-blanket", file: "places.js", needs: ["latin.js", "east.js"] },
-  "holy-oil": { slug: "lesson-holy-oil", file: "places.js", needs: ["latin.js", "east.js"] },
-  "baptism-candle": { slug: "lesson-baptism-candle", file: "places.js", needs: ["latin.js", "east.js"] },
 };
 
 const ctx = { console };

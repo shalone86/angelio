@@ -220,6 +220,17 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Someone walking on a hill goes up and down with it: a set with raised ground gives `ground: (x, z) => height`, or his legs sink in (the lost son, Dec 22).
 - An animal in a room is never still: a cat lies down, swishes its tail, looks about and stretches (`restingCat` in kits/doing-good.js) (Dec 22).
 - A thing the teacher talks about stands in front of him, clear of the captions, and low enough that his face shows even when it grows (the sunflower: `short: true`) (Dec 22).
+- How We Celebrate is always taught by Mom, one and the same Mom (voice `qwen:presenter-woman`; copy her cast line from any lesson of the series). One host per series; the old "vary man and woman teachers" is gone (his pick, Dec 22).
+- **Everyone's eyes shine and blink** (his notes, Dec 22): hair must never be the same color as the eyes (`#2a1a10` hair turns the shine off; use `#33200f`). A mother with a baby in her arms has two faces; both get the shine (`eyeParts` in core.js). Check the whole cast of every lesson, not only the ones in his note.
+- **Someone lying on the ground**: long back hair must not hold the body up. Set the mark lower so the back rests on the blanket.
+- **People who leave walk all the way out of the picture**: put the mark well past its edge, and give them time to get there.
+- **No sheer drop at the edge of a place**: look at each set from every camera, also from the side. Ground, hills and sky go all the way round.
+- **Sheep are `flock` or `sheep-flock`** (the walking ones), clear of trees and people. A set lists its trees in `solids`.
+- **One thumbnail background for each series** (his rule, Dec 22; a test checks it): What We Believe blue, How We Live green, How We Pray purple, How We Celebrate red to gold `["#6b1420", "#b8323a", "#ffe2a0"]`. People in thumbnails have eye shine too (`eyeShines` in core.js).
+- **People sit on top of a cushion**, never sunk into it or the floor: use `eucharist-supper` (sacraments.js), not `last-supper` as it is (Dec 22).
+- **Baptism, how it is said**: the water flows over the skin three times, once for each Person of the Trinity, by immersion or by pouring. Pouring is common in the West and immersion in the East; never "often" (Dec 22).
+- **The cup at the Last Supper, how it is said**: Jesus gave them the wine and said, this is my blood; not "he gave them his blood" (Dec 22).
+- **A zoom on the tetrapod shows a real icon**: mount the `tetrapod` prop with an `image:` and use the `icon-close` shot.
 - An arm never grows or shrinks to reach what it holds: his arm keeps its sleeve and one hand voxel, and the thing comes to the hand (King David's harp, his note, Dec 22).
 - A lying figure's face lies too: the top of the head at the pillow, the chin toward the body (the swaddled baby, Dec 22).
 - A drawn hand has a short thumb. To join three fingers, the first two curl down to it; the thumb never stretches up (Dec 22).

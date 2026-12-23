@@ -131,13 +131,14 @@
       town.box(x, base, z, x + w, base + h, z + 3, (a, b, c) => (hash(a, b, c) < 0.5 ? "#4b4560" : "#544d6a"));
       if (hash(i, 5, 4) < 0.7) windows.set(x + 1 + Math.floor(hash(i, 6, 4) * (w - 1)), base + 1 + Math.floor(hash(i, 7, 4) * (h - 2)), z + 4, "#ffcf7a");
     }
-    scene.add(town.mesh(THREE, 0.125, { shadow: false }));
+    const townM = town.mesh(THREE, 0.125, { shadow: false }); townM.position.set(0.013, 0.013, 0.013); scene.add(townM);   // never in one plane with the hill
     scene.add(windows.mesh(THREE, 0.125, { mat: { emissive: new THREE.Color("#ffb347"), fog: false }, shadow: false }));
 
     // the sky: a deep blue that is lighter near the hills, and many small stars
     const skyMat = new THREE.ShaderMaterial({
       uniforms: { glory: { value: 0 } },
-      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      vertexShader: "varying vec2 vUv; void main(){ vec3 p = position + vec3(0.0, 9.0, 5.0); float k = 23.0 / max(0.5, 3.0 - p.z); vUv = vec2(p.z < 2.0 ? (p.x * k - 4.0) / 90.0 + 0.5 : 9.0, uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      side: THREE.BackSide,
       fragmentShader: `uniform float glory; varying vec2 vUv;
         void main(){ vec3 top = vec3(0.02,0.03,0.11), low = vec3(0.10,0.13,0.32);
           vec3 c = mix(low, top, smoothstep(0.0, 0.85, vUv.y));
@@ -145,12 +146,57 @@
           gl_FragColor = vec4(c,1.0); }`,
       depthWrite: false,
     });
-    const sky = new THREE.Mesh(new THREE.PlaneGeometry(90, 34), skyMat);
-    sky.position.set(4, 9, -20); scene.add(sky);
+    const sky = new THREE.Mesh(new THREE.CylinderGeometry(28, 28, 34, 48, 1, true), skyMat);   // all the way round: a flat sky ended in a line at the side
+    sky.position.set(0, 9, 5); scene.add(sky);
     const stars = new Vox();
     for (let i = 0; i < 260; i++) stars.set(Math.floor(hash(i, 1, 2) * 520) - 230, Math.floor(10 + hash(i, 5, 9) * 150), 0, hash(i, 8, 8) < 0.2 ? "#ffe8b0" : "#f2f4ff");
     const starMesh = stars.mesh(THREE, 0.1, { mat: { emissive: new THREE.Color("#e8ecff"), fog: false }, shadow: false });
     starMesh.position.set(0, -1, -19.5); scene.add(starMesh);
+    const sideStars = new Vox();
+    for (let i = 0; i < 260; i++) { const a = (0.85 + hash(i, 11, 2) * 1.5) * (i % 2 ? 1 : -1); sideStars.set(Math.round(Math.sin(a) * 270), Math.floor(20 + hash(i, 15, 9) * 145), Math.round(50 - Math.cos(a) * 270), hash(i, 18, 8) < 0.2 ? "#ffe8b0" : "#f2f4ff"); }
+    scene.add(sideStars.mesh(THREE, 0.1, { mat: { emissive: new THREE.Color("#e8ecff"), fog: false }, shadow: false }));
+
+    // the country round Bethlehem (his note, Dec 22: the ground just dropped off beside the cave): on both sides and
+    // behind, the field goes up into hills in low terraces, with olive and cypress trees, a stone sheepfold, a few
+    // houses with lit windows, and grass and small flowers nearer in. All of it outside the places people stand.
+    const rise = (wx, wz) => { const out = Math.max(Math.abs(wx) - 7.9, (-wz - 7.4) * 0.9, 0); return out <= 0 ? 0 : Math.max(0, Math.round((Math.min(out, 12) * 0.24 + Math.sin(wx * 0.55 + wz * 0.2) * 0.5 * Math.min(1, out / 2.5) + Math.sin(wz * 0.62 + 1.3) * 0.4 * Math.min(1, out / 2.5)) / 0.25)); };
+    const land = new Vox(), LG = 0.25;
+    for (let x = -88; x <= 92; x++) for (let z = -72; z <= 44; z++) {
+      const wx = (x + 0.5) * LG, wz = (z + 0.5) * LG; if (Math.abs(wx) < 7.6 && wz > -7) continue;
+      const h = rise(wx, wz), low = Math.min(rise(wx - LG, wz), rise(wx + LG, wz), rise(wx, wz - LG), rise(wx, wz + LG));
+      const c = hash(x, h, z), edge = h > low;
+      for (let y = Math.max(0, Math.min(low + 1, h)); y <= h; y++) land.set(x, y, z, y === h ? (edge && c < 0.3 ? "#57503f" : c < 0.4 ? "#1f3a24" : c < 0.75 ? "#24432a" : "#1b3320") : c < 0.5 ? "#4a4436" : "#3f3a2e");
+    }
+    const landM = land.mesh(THREE, LG, { shadow: false }); landM.position.y = -LG - 0.012; landM.receiveShadow = true; scene.add(landM);
+    const LEAF = ["#2f4a34", "#38553c", "#2a4230"], CY = ["#1e3a28", "#24442e", "#19301f"], tree = (olive, seed) => {
+      const v = new Vox(), top = olive ? 15 : 26;
+      for (let y = 0; y < (olive ? 8 : 4); y++) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) v.set(a + (olive && y > 4 ? 1 : 0), y, b, y % 3 ? "#4a3a2a" : "#3e3022");
+      shell((x, y, z) => olive ? [[0, 11, 0, 5], [4, 10, 1, 4], [-4, 9, -1, 4], [1, 13, -2, 4]].some(([a, b, c, r]) => (x - a) ** 2 + ((y - b) * 1.35) ** 2 + (z - c) ** 2 < r * r + hash(x + seed, y, z) * 5)
+        : y > 3 && Math.hypot(x - 0.5, z - 0.5) < 3.4 * Math.sin(Math.min(1, (top + 1 - y) / 17) * 1.57) * Math.min(1, (y - 1) / 5) + hash(x + seed, y, z) * 0.7, -9, 9, 4, top + 2, -8, 8, (x, y, z) => pick(olive ? LEAF : CY, x + seed, y, z), v);
+      return v;
+    };
+    const kinds = [tree(true, 1), tree(true, 9), tree(false, 3), tree(false, 17)];
+    for (const [x, z, k, s] of [[-8.6, -2.6, 0, 0.13], [-9.6, 1.4, 2, 0.13], [-10.3, 0.7, 3, 0.115], [-11.2, -4.6, 1, 0.15], [-13.2, -1.0, 2, 0.16], [-14.6, 2.6, 0, 0.16], [-8.9, 4.4, 1, 0.12], [-7.4, -6.8, 3, 0.13], [-12.2, 5.4, 3, 0.14], [-15.6, -6.2, 0, 0.17],
+      [8.7, -3.4, 1, 0.13], [9.9, 0.8, 2, 0.13], [10.5, 1.5, 3, 0.115], [11.6, -2.2, 0, 0.15], [13.4, 3.2, 1, 0.16], [9.0, 4.6, 0, 0.12], [14.8, -5.4, 2, 0.17], [8.3, -7.4, 3, 0.13]]) {
+      const m = kinds[k].mesh(THREE, s, { shadow: false }); m.position.set(x, rise(x, z) * LG - 0.02, z); m.rotation.y = hash(Math.round(x * 9), 4, 4) * 6; scene.add(m);
+    }
+    const fold = new Vox(), roofs = new Vox(), lit = new Vox();               // the sheepfold's round wall, the houses, their windows
+    for (let k = 0; k < 84; k++) { const a = k / 84 * 6.283; if (a > 5.9 || a < 0.35) continue; const x = Math.round(Math.cos(a) * 16), z = Math.round(Math.sin(a) * 13); for (let y = 0; y < 5 + (hash(k, 2, 2) < 0.4 ? 1 : 0); y++) for (const [p, q] of [[0, 0], [1, 0], [0, 1]]) fold.set(x + p, y, z + q, pick(["#6d675e", "#5f5a52", "#78716a", "#555049"], x + p, y, z + q)); }
+    const foldM = fold.mesh(THREE, 0.09, { shadow: false }); foldM.position.set(-9.4, rise(-9.4, -0.9) * LG - 0.12, -0.9); scene.add(foldM);
+    for (const [hx, hz, w, h, d] of [[-54, -27, 9, 8, 7], [-60, -20, 8, 11, 8], [-45, -26, 7, 7, 6], [-66, -6, 9, 7, 8], [55, -18, 9, 8, 7], [64, -10, 8, 10, 7]]) {
+      const y0 = Math.max(0, Math.round((rise(hx * 0.2, hz * 0.2) * LG) / 0.2) - 1), side = hx < 0 ? w : -1;
+      for (let x = 0; x < w; x++) for (let y = 0; y <= h; y++) for (let z = 0; z < d; z++) if (x === 0 || z === 0 || x === w - 1 || z === d - 1 || y === h - 1) if (y < h || x % 2 === 0 || z % 2) roofs.set(hx + x, y0 + y, hz + z, pick(["#4b4560", "#544d6a", "#474058"], x + hx, y, z + hz));
+      for (const [a, b] of [[2, 4], [w - 3, 4]]) for (let y = b; y < b + 2; y++) lit.set(hx + a, y0 + y, hz + d, "#ffcf7a");
+      for (let y = 4; y < 6; y++) lit.set(hx + side, y0 + y, hz + 3, "#ffcf7a");
+    }
+    scene.add(roofs.mesh(THREE, 0.2, { shadow: false }), lit.mesh(THREE, 0.2, { mat: { emissive: new THREE.Color("#ffb347"), fog: false }, shadow: false }));
+    const tufts = new Vox();
+    for (let i = 0; i < 210; i++) {
+      const wx = -7.6 + hash(i, 31, 3) * 15.2, wz = -5.8 + hash(i, 33, 5) * 11.4; if (Math.abs(wx + 0.1) < 4.2 && wz > -5.2 && wz < 1.6) continue; if (Math.abs(wx - 0.2 - wz * 0.15) < 0.75) continue;
+      const x = Math.round(wx / 0.04), z = Math.round(wz / 0.04), n = 2 + Math.floor(hash(i, 7, 7) * 3);
+      for (const [a, b, h] of [[0, 0, n], [1, 0, n - 1], [0, 1, n - 1], [-1, 0, n - 2]]) for (let y = 0; y < h; y++) tufts.set(x + a, y, z + b, y === n - 1 && hash(i, 9, 1) < 0.3 ? pick(["#c8b8d8", "#d8d0a0", "#b8c8e0"], i, 1, 1) : pick(["#2f5a34", "#2a5030", "#376640"], i, y, a));
+    }
+    scene.add(tufts.mesh(THREE, 0.04, { shadow: false }));
 
     // light: moonlight, a soft blue fill, the lantern, a warm glow from the manger (in the manger prop)
     scene.add(new THREE.HemisphereLight("#5a6cb8", "#1c140e", 0.5));
@@ -528,21 +574,34 @@
     };
   };
 
-  // A few sheep (animals may be made by code; each is his to replace): white wool, dark faces and legs.
-  function sheep(THREE, Vox, seed) {
-    const v = new Vox(), wool = (x, y, z) => (hash(x + seed, y, z) < 0.5 ? "#e9e4da" : "#d9d3c7");
-    v.box(-4, 4, -2, 4, 8, 2, wool); v.box(-3, 9, -1, 3, 9, 1, wool);
-    for (const [x, z] of [[-3, -2], [3, -2], [-3, 1], [3, 1]]) v.box(x, 0, z, x, 3, z + 1 > 2 ? z : z, "#2a2522");
-    v.box(5, 6, -1, 7, 9, 1, "#2f2a26"); v.set(5, 9, -2, "#2f2a26"); v.set(5, 9, 2, "#2f2a26"); v.set(7, 8, -1, "#e9e4da");
-    return v.mesh(THREE, 0.035);
-  }
-  PROPS.flock = function (THREE, { Vox }) {
-    const group = new THREE.Group(), list = [];
-    [[0, 0, 0.3], [0.55, -0.35, -0.5], [-0.45, -0.6, 2.6], [0.9, 0.3, 1.9], [0.2, -1.0, 0.9]].forEach(([x, z, r], i) => {
-      const s = sheep(THREE, Vox, i * 7); s.scale.setScalar(2);           // twice the old size: about as tall as his people's waist
-      const g = new THREE.Group(); g.add(s); g.position.set(x * 1.6, 0, z * 1.6); g.rotation.y = r; group.add(g); list.push(g);
+  // The flock: his Woolly Lamb and Fluffy Ewe (core.js ANIMALS), walking a few steps and back, each on its own clock (his
+  // note, Dec 22: no more of the old stiff sheep). Each one's place and way are picked clear of trees, people, the lines
+  // people walk, other props and the other sheep (`near`, from core.js); one with no room isn't drawn.
+  PROPS.flock = function (THREE, { near } = {}) {
+    const LC = root.LessonCore, group = new THREE.Group(), T = 15, R = 0.4, FAR = 0.5, taken = [], cl = (x) => Math.max(0, Math.min(1, x)), sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+    const [px, , pz] = near?.mark?.pos || [0, 0, 0], ry = near?.mark?.face || 0, world = (x, z) => [px + x * Math.cos(ry) + z * Math.sin(ry), pz - x * Math.sin(ry) + z * Math.cos(ry)];
+    const seg = (x, z, [a, b, c, d]) => { const l = (c - a) ** 2 + (d - b) ** 2, k = l ? cl(((x - a) * (c - a) + (z - b) * (d - b)) / l) : 0; return Math.hypot(x - a - k * (c - a), z - b - k * (d - b)); };
+    const clear = (x, z) => (near?.solids || []).every(([sx, sz, w, d]) => Math.hypot(Math.max(0, Math.abs(x - sx) - w / 2), Math.max(0, Math.abs(z - sz) - d / 2)) > R + 0.05)
+      && (near?.lines || []).every((l) => seg(x, z, l) > R + 0.42) && (!near?.flat || near.flat.some(([fx, fz, r]) => Math.hypot(x - fx, z - fz) < r - R)) && taken.every((l) => seg(x, z, l) > R * 2);
+    const list = [];
+    [[0, 0, 0.3], [1.0, -0.75, -0.5], [-0.75, -1.0, 2.6], [1.5, 0.5, 1.9], [0.3, -1.8, 0.9]].forEach(([hx, hz, face], i) => {
+      for (let n = 0; n < 150; n++) {                                    // its own place first, then wider and wider round it
+        const r = 0.13 * Math.sqrt(n) * 1.3, a = n * 2.4, x = hx + Math.cos(a) * r, z = hz + Math.sin(a) * r;
+        for (let k = 0; k < 8; k++) {
+          const f = face + k * Math.PI / 4, way = [0, 0.25, 0.5, 0.75, 1].map((q) => world(x + Math.sin(f) * FAR * q, z + Math.cos(f) * FAR * q));
+          if (!way.every(([wx, wz]) => clear(wx, wz))) continue;
+          taken.push([...way[0], ...way[4]]);
+          const s = LC.animal(THREE, i % 2 ? "sheep-b" : "sheep-a", { size: i % 2 ? 1 : 0.88 }); group.add(s.group); list.push({ s, x, z, f, off: i * 3.7 + 1 }); return;
+        }
+      }
     });
-    return { group, pieces: list, tick(t, idle) { list.forEach((g, i) => { g.children[0].position.y = Math.max(0, Math.sin(idle * 0.8 + i * 1.7)) * 0.01; g.children[0].rotation.z = Math.sin(idle * 0.6 + i) * 0.02; }); } };
+    return { group, pieces: list.map((l) => l.s.group), tick(t, idle) {
+      for (const { s, x, z, f, off } of list) {
+        const k = (idle + off) % T, out = cl((k - 1) / 2.4), turn = sm((k - 6.2) / 1.1), back = cl((k - 7.5) / 2.4), home = sm((k - 13) / 1.1);
+        const at = (sm(out) - sm(back)) * FAR, go = (out > 0 && out < 1) || (back > 0 && back < 1) ? 1 : (turn > 0 && turn < 1) || (home > 0 && home < 1) ? 0.5 : 0;
+        s.group.position.set(x + Math.sin(f) * at, 0, z + Math.cos(f) * at); s.group.rotation.y = f + (turn + home) * Math.PI; s.walk(idle * 8, go);
+      }
+    } };
   };
 
   // The ox and the donkey, by the manger (a tradition from Isaiah 1:3; Luke names only the manger).
