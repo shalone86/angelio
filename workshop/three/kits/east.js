@@ -153,7 +153,7 @@
       box(0.06, 0.06, 0.04, "#2a2420", cx - sx * (DW / 4 - 0.1), 1.25, dz - 0.08, { cast: false });
     }
     box(DW + 0.3, 0.18, 0.28, "#c9a640", 0, DH + 0.09, dz, { cast: false });
-    for (const sx of [-1, 1]) box(0.14, DH, 0.28, "#c9a640", sx * (DW / 2 + 0.07), DH / 2, dz, { cast: false });
+    for (const sx of [-1, 1]) box(0.14, DH, 0.28, "#c9a640", sx * (DW / 2 + 0.063), DH / 2, dz, { cast: false });
     // Exterior step, path, lawn, gabled roof & sunlit dome drum + cupola (looks complete from outside too)
     box(DW + 1.2, 0.12, 0.8, "#c8bca4", 0, 0.06, dz + 0.45, { cast: false });
     box(DW + 0.4, 0.03, 4.5, "#b8ab92", 0, -0.035, dz + 3.0, { cast: false });
@@ -203,10 +203,11 @@
     box(7.8, 0.14, 0.25, "#c9a640", 0, 2.02, -2.9); box(7.8, 0.14, 0.25, "#c9a640", 0, 2.98, -2.9);
     // the columns stand 1 cm proud of the beams: with the same front face the two flickered where they cross (his note, Dec 18)
     for (const x of [-3.7, -2.35, -1.0, 1.0, 2.35, 3.7]) box(0.14, 3.0, 0.27, "#c9a640", x, 1.5, -2.9);
-    [-3.0, -1.65, 1.65, 3.0].forEach((x, i) => {
+    const own = !root.LessonCore.iconScreen; if (!own) root.LessonCore.iconScreen(THREE, scene);   // every icon painted in full (icon-screen.js, his wish, Dec 23); the simple panels only without that kit
+    if (own) [-3.0, -1.65, 1.65, 3.0].forEach((x, i) => {
       const m = iconPanel(THREE, i); m.scale.setScalar(2.2); m.position.set(x, 0.28, ix); scene.add(m);
     });
-    for (let i = 0; i < 7; i++) {
+    if (own) for (let i = 0; i < 7; i++) {
       const m = iconPanel(THREE, i + 1, 7, 9); m.scale.setScalar(1.7); m.position.set(-3.15 + i * 1.05, 2.13, ix); scene.add(m);
     }
     // the royal doors: gold, slightly open toward the altar
@@ -325,6 +326,7 @@
         icons: { pos: [0.2, 1.5, 0.9], look: [0, 1.6, -2.9] },
         icon: { pos: [0.3, 1.75, 0.35], look: [0, 0.95, -1.3] },             // close on the feast's icon on the tetrapod (his note, Dec 19: a zoom is on something)
         celebrant: { pos: [-0.95, 1.7, 0.75], look: [-0.3, 0.85, -2.2] },      // close on whoever stands at mark `priest` (Saint Nicholas the bishop)
+        "icon-close": { pos: [0.3, 1.2, -0.42], look: [0.24, 0.86, -1.3] },     // the icon itself, big in the picture (his note, Dec 22)
         tetrapod: { pos: [0.5, 3.0, 2.2], look: [-0.3, 1.2, -1.5] },  // over the people: the feast's icon on the tetrapod, and the priest censing it
         stand: { pos: [0.6, 1.3, -0.4], look: [1.6, 0.95, -2.0] },
         sanctuary: { pos: [-1.6, 1.65, -3.4], look: [0.7, 1.3, -5.0] },
@@ -383,7 +385,7 @@
     const goldM = new THREE.MeshLambertMaterial({ color: "#d8a840", emissive: new THREE.Color("#3a2808") });
     const back = new THREE.Mesh(new THREE.BoxGeometry(w + 0.05, h + 0.05, 0.03), goldM); back.castShadow = true; stand.add(back);
     const cv = makeCanvas(300, Math.round(300 * h / w)), tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
-    const surf = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex, emissive: new THREE.Color("#555555"), emissiveMap: tex }));
+    const surf = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex, emissive: new THREE.Color("#262626"), emissiveMap: tex }));
     surf.position.z = 0.017; stand.add(surf);
     const l = new THREE.PointLight("#ffc27a", 0.5, 2.2, 1.6); l.position.set(0, 1.25, 0.3); group.add(l);
     let last;

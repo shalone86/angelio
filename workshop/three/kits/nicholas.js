@@ -33,9 +33,10 @@
     box(WW, SILL, 0.2, WALL, WX, SILL / 2, WZ, { recv: false });                                  // under it
     box(WW, H - TOP, 0.2, WALL, WX, (H + TOP) / 2, WZ, { recv: false });                          // over it
     box(WW + 0.16, 0.06, 0.3, "#6e4526", WX, SILL + 0.03, WZ);                   // the sill
-    for (const x of [l - 0.04, r + 0.04]) box(0.08, TOP - SILL + 0.06, 0.26, "#6e4526", x, (SILL + TOP) / 2 + 0.03, WZ);
-    box(WW + 0.16, 0.08, 0.26, "#6e4526", WX, TOP + 0.04, WZ);
-    for (const [x, ry] of [[l - 0.3, 0], [r + 0.3, 0]]) { const s = box(0.5, TOP - SILL, 0.04, "#5a7a5a", x, (SILL + TOP) / 2, WZ + 0.13); s.rotation.y = ry; }   // open shutters
+    // the wood stands 5 mm proud of the wall inside the hole: with the same faces the two flickered (Dec 23)
+    for (const x of [l - 0.035, r + 0.035]) box(0.08, TOP - SILL + 0.06, 0.25, "#6e4526", x, (SILL + TOP) / 2 + 0.03, WZ);
+    box(WW + 0.16, 0.08, 0.26, "#6e4526", WX, TOP + 0.035, WZ);
+    for (const [x, ry] of [[l - 0.335, 0], [r + 0.335, 0]]) { const s = box(0.5, TOP - SILL, 0.04, "#5a7a5a", x, (SILL + TOP) / 2, WZ + 0.13); s.rotation.y = ry; }   // open shutters
     // the walls take no shadows: a light from overhead only stripes them (his note, Dec 19)
     // the side walls
     box(0.2, H, 5.0, WALL2, -3.1, H / 2, 0, { recv: false });

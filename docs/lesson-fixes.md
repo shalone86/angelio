@@ -160,6 +160,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - An animal people ride is big enough for a grown-up to sit on: stand it next to an adult and seat one on it before showing him (`riding-donkey`) (his note, Dec 22).
 - Every building is as detailed as his monastery garden, also one seen for a few seconds: bricks or cut stone, glass one block back with a room behind it, doors as wide as a big head (double doors: two heads) with the knob one block out (`schoolyard`, `temple-court` in kits/how-we-live.js) (his notes, Dec 22).
 - Flicker is two colors in one plane: run `node tools/lesson-flicker-check.cjs <lesson id>` (a Studio open) before showing him a draft. It was ivy level with a column's foot (his note, Dec 22).
+- Never wave off a flicker report because the set is an old, approved one. Eden's river lay level with a grass patch, and he saw it as flickering shadows (his note, Dec 23). Water needs a height above every ground patch.
+- Say who acts: Jesus forgives our sins through his priests (not "priests forgive sins in his name"), and Jesus changed the water into wine (not "the water became wine") (his notes, Dec 23).
+- Two people at the sides of someone seated stand level with or in front of them, so big hair doesn't hide a face (his note, Dec 23).
 - Grass and stones never stick up where people stand (Dec 22).
 - Dinner scenes: `food: kitchen` picks a colorful meal by chance, the same one each time for a lesson (`pickSupper` in hub/public/js/dinner-voxels.js); `food: <word>` picks another, `food: [slug, …]` names the dishes. New dishes go in that file, not in the kitchen game (his note, Dec 22).
 - Things held in front (keys, a lantern) must stay clear of the ground through the whole bob and hand-over, not just in one picture: measure the lowest point across the scene (Dec 22).
@@ -175,6 +178,36 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Someone walking on a hill goes up and down with it: a set with raised ground gives `ground: (x, z) => height`, or his legs sink in (the lost son, Dec 22).
 - An animal in a room is never still: a cat lies down, swishes its tail, looks about and stretches (`restingCat` in kits/doing-good.js) (Dec 22).
 - A thing the teacher talks about stands in front of him, clear of the captions, and low enough that his face shows even when it grows (the sunflower: `short: true`) (Dec 22).
+- How We Celebrate is always taught by Mom, one and the same Mom (voice `qwen:presenter-woman`; copy her cast line from any lesson of the series). One host per series; the old "vary man and woman teachers" is gone (his pick, Dec 22).
+- **Everyone's eyes shine and blink** (his notes, Dec 22): hair must never be the same color as the eyes (`#2a1a10` hair turns the shine off; use `#33200f`). A mother with a baby in her arms has two faces; both get the shine (`eyeParts` in core.js). Check the whole cast of every lesson, not only the ones in his note.
+- **Someone lying on the ground**: long back hair must not hold the body up. Set the mark lower so the back rests on the blanket.
+- **People who leave walk all the way out of the picture**: put the mark well past its edge, and give them time to get there.
+- **No sheer drop at the edge of a place**: look at each set from every camera, also from the side. Ground, hills and sky go all the way round.
+- **Sheep are `flock` or `sheep-flock`** (the walking ones), clear of trees and people. A set lists its trees in `solids`.
+- **One thumbnail background for each series** (his rule, Dec 22; a test checks it): What We Believe blue, How We Live green, How We Pray purple, How We Celebrate red to gold `["#6b1420", "#b8323a", "#ffe2a0"]`. People in thumbnails have eye shine too (`eyeShines` in core.js).
+- **People sit on top of a cushion**, never sunk into it or the floor: use `eucharist-supper` (sacraments.js), not `last-supper` as it is (Dec 22).
+- **Baptism, how it is said**: the water flows over the skin three times, once for each Person of the Trinity, by immersion or by pouring. Pouring is common in the West and immersion in the East; never "often" (Dec 22).
+- **The cup at the Last Supper, how it is said**: Jesus gave them the wine and said, this is my blood; not "he gave them his blood" (Dec 22).
+- **A zoom on the tetrapod shows a real icon**: mount the `tetrapod` prop with an `image:` and use the `icon-close` shot.
+- An arm never grows or shrinks to reach what it holds: his arm keeps its sleeve and one hand voxel, and the thing comes to the hand (King David's harp, his note, Dec 22).
+- A lying figure's face lies too: the top of the head at the pillow, the chin toward the body (the swaddled baby, Dec 22).
+- A drawn hand has a short thumb. To join three fingers, the first two curl down to it; the thumb never stretches up (Dec 22).
+- Small painted faces (icons): the eyes sit close together, one eye's width apart (`theotokos-icon`, Dec 22).
+- The dishes of `food: kitchen` fit the table they are on (`short` in `kitchenSupper`). Look at every edge of a table: nothing hangs in the air (Dec 22).
+- Nobody stands half on a raised path or step: their feet sink in. All on it or all off it (`cross-green`, Dec 22).
+- Leave room for hair, not only for the body: long hair reaches 0.6 to each side of a grown-up's mark (the holy water fonts, Dec 22).
+- Never hide or show someone while the camera is easing: they vanish in plain sight. Leave them there, or cut (`ease: 0.01`) on the same cue (the father in green, The Our Father, Dec 22).
+- The underside of a door beam flickers too when it is level with the wall's edge. `node tools/lesson-flicker-look.cjs <out folder> <lesson id>` finds the flicker a child would see, crooked pieces included; run it with `lesson-flicker-check.cjs` (Mary's house, Dec 22).
+- Everybody in a lesson needs a name of their own, across all its scenes: two scenes that both had `m1` to `m8` stood eight people on one spot. (Dec 23, 2026)
+- Never put code after a `//` comment on the same line: a `scene.add(m)` behind one left the roofs of `mercy-street` without their snow. Look at a picture after every kit edit. (Dec 23, 2026)
+- A priest at home wears his cassock, never his vestments: `east-priest-cassock-idle`, `priest-cassock-idle`. (Dec 23, 2026)
+- Fewer cuts: stay in one place about 5 seconds or more, and keep a quote in the scene it is about, without hopping home and back. (Dec 23, 2026)
+- At the Great Entrance the Byzantine priest carries the chalice and the diskos (the Eastern paten), each under its veil (`veiled-chalice`, `veiled-diskos`); the spoon is seen only at Holy Communion. (Dec 23, 2026)
+- Nobody makes the sign of the cross with the head bowed: a beard comes down over the hand. Head `ahead` for the cross, then bow. The clip check had reported it ("raised hand in his head"); one voxel counts. (Dec 23, 2026)
+- Every Byzantine church has the icon screen painted in full (`icon-screen.js`, loaded by itself with `east` and `mary`): he liked it and wanted it in all the old videos too. (Dec 23, 2026)
+- The window frame in Saint Nicholas' story shimmered: wood and wall shared faces inside the hole. Trim round an opening stands a few mm proud of the wall (`myra-house`). (Dec 23, 2026)
+- **No cuts inside a scene.** One place is one shot: let the camera ease slowly (`ease: 5`) and frame it so nobody has to be hidden. A cut in the same place is only for a jump in time. Give each place about 5 seconds or more, and stay there through the quote instead of hopping home and back (his notes, The Jesus Prayer, Dec 23).
+- Jesus walks with steps: `jesus-walk` (and `old-woman-walk`). `lesson-clip-check` now also finds people standing in rocks, hedges and mangers (the shepherds at Bethlehem, The Rosary, Dec 23).
 - Say "the Virgin Mary", never only "Mary", in lines, answers and cards. An exact Bible quote stays as it is; Mary Magdalene and Martha's sister Mary get their full names, so nobody mixes them up (his note, Dec 22).
 - `last-supper` sinks everyone 15 cm, and whoever has no `pose: sit` stands in the floor: use `john-supper` (kits/saints.js) with `pose: sit` for all thirteen (his note, Dec 22).
 - John the Baptist's eyes had no shine: his hair and eyes were the very same color, so the eyes weren't found. `scripts/three.mjs` now sets the eyes one step apart by itself (Saint Andrew, his note, Dec 23).

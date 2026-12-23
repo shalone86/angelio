@@ -87,10 +87,10 @@ def old_man_idle(pose="idle"):
 HAIR, DRESS, BELT, SHOES = "#255359", "#ff9966", "#ff9999", "#ffcccc"
 
 
-def old_woman_idle():
+def old_woman_idle(body="woman-idle"):
     """His woman standing idle (plain hands), with his grandmother's gray head and hair (her file is her praying: its
     hands are in front, so only her head and hair are taken). Each frame's head drops the way the woman's does."""
-    head_b, kids, pal, woman = read("woman-idle")
+    head_b, kids, pal, woman = read(body)
     _, _, _, gm = read("grandmother-idle")
     g1 = max(gm, key=lambda f: max(z for _, _, z, _ in f))
     head = [(x, y, z, c) for x, y, z, c in g1 if y >= 2 and (z >= 4 or c in ("#aaaaaa", "#777777")) and c != INSIDE]
@@ -443,6 +443,12 @@ def jesus_idle():
     """Jesus as the icons show him: his bearded man in a long robe, a red tunic under a blue mantle, a gold belt, and the
     halo behind his head. Skin and hair stay his markers (each lesson picks them)."""
     h, k, p, f = clergy(["#9a2a2a", "#9a2a2a", "#2f5fae", "#2f5fae"], "#c9a640", beard=True)
+    return h, k, p, put_hat(f, "halo")
+
+
+def jesus_walk():
+    """Jesus walking: the same robe, mantle and halo on his walking bearded man."""
+    h, k, p, f = clergy(["#9a2a2a", "#9a2a2a", "#2f5fae", "#2f5fae"], "#c9a640", beard=True, pose="walk")
     return h, k, p, put_hat(f, "halo")
 
 
@@ -1930,7 +1936,9 @@ def king_david_idle():
     h, k, p, f = with_hat(lambda: clergy(["#5a2a7a", "#5a2a7a", "#6b3a8a", "#6b3a8a"], GOLD, beard=True), "crown-red")
     hx, hy, hz = one_hand(f[0], 1)
     x = hx + 2  # the harp stands at his side, held by the hand: the pillar in front, the sound box behind, strings between
-    grip = [(hx + 1, hy, hz, SKIN)]  # the hand reaches out to it, so his head turns without touching the harp (his note, Dec 21)
+    # his arm keeps its 3 voxels: two of sleeve, then one hand, a voxel higher and out at the harp (his notes, Dec 21 and 22)
+    f = [[v for v in fr if v[:3] not in ((hx, hy, hz), (hx, hy, hz + 1))] for fr in f]
+    grip = [(hx, hy, hz + 1, "#6b3a8a"), (hx + 1, hy, hz + 1, SKIN)]
     wood, string = "#8a5a2e", "#f2efe4"
     harp = [(x, hy - 1, z, wood) for z in range(hz, hz + 5)] + [(x, y, hz + 4, GOLD) for y in (hy, hy + 1)]
     harp += [(x, hy + 2, z, wood) for z in range(hz, hz + 4)] + [(x, hy, hz, wood), (x, hy + 1, hz, wood)]
@@ -1972,6 +1980,7 @@ def pray(frames, how):
 ONE_ARM = {  # one arm at a time, as (dx out from the shoulder, dy, dz) for the shoulder sleeve, the lower sleeve and the hand
     "bless": [(0, 0, 0), (1, 0, 0), (1, 0, 1)],          # elbow out, the hand raised beside the head: in front of the face it merged with the cheek (his note)
     "teach": [(0, 0, 0), (1, 0, 0), (1, 0, 1)],          # elbow out, the hand up beside the head (speaking to a crowd)
+    "lay": [(0, 0, 0), (1, -1, 1), (1, -2, 2)],          # the arm up and forward, the hand coming down on somebody's head (an ordination)
     "offer": [(0, 0, 0), (0, -1, 0), (0, -2, 0)],        # the arm held out forward, the hand open
 }
 
@@ -2379,7 +2388,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "nun-marker-walk": lambda: nun("#eeeeee", HAIR, DRESS, BELT, pose="walk"),
           "monk-marker-walk": lambda: monk(DRESS, DRESS, BELT, pose="walk"),
           # the mayor visiting Monastery Porter: his man (markers kept, the game dresses him) in a top hat
-          "jesus-idle": jesus_idle, "jesus-bless": lambda: jesus_posed("bless"), "jesus-teach": lambda: jesus_posed("teach", "offer"),
+          "jesus-idle": jesus_idle, "jesus-walk": jesus_walk, "jesus-bless": lambda: jesus_posed("bless"), "jesus-teach": lambda: jesus_posed("teach", "offer"),
           "mayor-idle": lambda: with_hat(lambda: read("man-idle"), "top-hat"),
           "mayor-walk": lambda: with_hat(lambda: read("man-walk"), "top-hat"),
           "joseph-idle": joseph_idle,
@@ -2407,7 +2416,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "child-girl-kneel-forward": lambda: kneel_pray("child-girl", "forward"), "child-girl-kneel-up-front": lambda: kneel_pray("child-girl", "up-front"), "child-girl-kneel-out": lambda: kneel_pray("child-girl", "out"),
           "thief-crucified": lambda: crucified("man-idle"), "thief-beard-crucified": lambda: crucified("man-beard-idle"),
           **{k.replace("-idle", "-writing"): (lambda v=v: monk_writing(*v)) for k, v in MONKS.items()},
-          "old-woman-idle": old_woman_idle,
+          "old-woman-idle": old_woman_idle, "old-woman-walk": lambda: old_woman_idle("woman-walk"),
           "joseph-holding-baby-idle": lambda: holding_baby(joseph_idle, "#3f6b4a"),
           "priest-cassock-idle": lambda: with_hat(lambda: clergy([CASSOCK] * 4, CASSOCK, chest=COLLAR), "biretta-black"),
           "priest-choir-idle": lambda: with_hat(lambda: clergy([CASSOCK, SURPLICE, SURPLICE, SURPLICE], SURPLICE), "biretta-black"),
@@ -2553,6 +2562,16 @@ def _pray_variant(kind, pose="idle"):
 
 PRAYERS = ("mother", "granny", "nun", "monk", "worker", "traveler")
 MAKERS.update({f"candle-helper-{k}-{pose}": (lambda k=k, pose=pose: candle_helper(k, pose)) for k in HELPERS for pose in ("idle", "walk")})
+def deacon(pose="idle"):
+    """A deacon in church, his hands free: the candle rack's deacon without the lighter (Bishops, Priests and Deacons, Dec 23, 2026)."""
+    h, k, p, fs = clergy([SURPLICE] * 4, "#e0b84a", pose=pose)
+    return h, k, p, _add_prop(fs, lambda f: (lambda top: {(2, 3, top - 1): GOLD, (3, 3, top - 2): GOLD, (4, 3, max(1, top - 3)): GOLD})(head_at(f)[0] - 3))
+
+
+MAKERS["deacon-idle"] = deacon
+MAKERS["east-priest-cassock-idle"] = lambda: clergy([CASSOCK] * 4, CASSOCK, chest=CROSS, beard=True)   # a Byzantine priest at home, out of his vestments (his note, Dec 23, 2026)
+MAKERS["bishop-mass-ordain"] = lambda: with_hat(lambda: (lambda m: (*m[:3], arms(m[3], "lay", "lay")))(recolor_top("priest-mass-idle", lambda *a: a[3])), "mitre-west")   # both hands on the man he ordains
+MAKERS["east-bishop-liturgy-ordain"] = lambda: with_hat(lambda: (lambda m: (*m[:3], arms(m[3], "lay", "lay")))(recolor_top("east-priest-phelonion-idle", omophorion)), "mitre-east")
 MAKERS.update({f"candle-helper-{k}-light": (lambda k=k: candle_helper(k, "light")) for k in ("girl", "bell", "sacristan")})
 MAKERS.update({f"pray-{k}-{pose}": (lambda k=k, pose=pose: pray_variant(k, pose)) for k in PRAYERS for pose in ("idle", "walk", "kneel")})
 
@@ -2681,6 +2700,85 @@ def saint_john_old(pose="idle"):
 
 
 MAKERS.update({f"saint-john-old-{k}": (lambda k=k: saint_john_old(k)) for k in ("idle", "writing")})
+
+
+def east_nun(pose="idle"):
+    """The Eastern nun (host of How We Pray, his pick, Dec 22, 2026): his all-black nun, her ears showing, with his klobuk (the
+    tall flat-topped monastic hat) added and nothing else changed. Skin and eyes stay his markers. pose: idle, walk, or poses (all
+    12 of his woman's poses)."""
+    VEIL, HABIT = "#111111", "#1c1c22"
+    h, k, p, fs = read(f"woman-{pose}")
+    color = {HAIR: VEIL, DRESS: HABIT, SHOES: HABIT, BELT: VEIL}
+    return h, k, p, put_hat([[(x, y, z, color.get(c, c)) for x, y, z, c in f if c != INSIDE] for f in fs], "klobuk")
+
+
+for _p in ("idle", "walk", "poses"):
+    MAKERS[f"east-nun-{_p}"] = lambda _p=_p: east_nun(_p)
+
+def cross_hold(name):
+    """The sign of the cross one touch at a time (How We Pray, "The Sign of the Cross"): his poses sheet with four frames he does
+    not need there replaced by the engine's own sign of the cross (`cross` in core.js: only the right arm moves, the same sleeves
+    and one hand, but a grown-up's hand reaches the forehead, over the eyes), so a cue can hold each touch while Sister explains it: kneel = forehead, peek = chest, bless = left shoulder,
+    sit = right shoulder (their own left and right). name: man, child, child-girl, east-nun."""
+    h, k, p, fs = read("child-poses" if name == "child" else f"{name}-poses") if name != "east-nun" else east_nun("poses")
+    fs = [list(f) for f in fs]
+    if name == "child":                                                # his boy's poses: a white shirt and black shoes, read as the markers (three.mjs does the same)
+        fs = [[(x, y, z, {"#dddddd": "#ffcc99", "#111111": "#ffcccc"}.get(c, c)) for x, y, z, c in f] for f in fs]
+    base = {(x, y, z): c for x, y, z, c in fs[0]}
+    eyes = [q for q, c in base.items() if c == "#0066ff"]
+    cx, fy, sh = (min(e[0] for e in eyes) + max(e[0] for e in eyes)) // 2, min(e[1] for e in eyes), max(e[2] for e in eyes) - 2
+    arm = []
+    while len(arm) < 3 and (cx - 2, fy + 1, sh - len(arm)) in base:
+        arm.append((cx - 2, fy + 1, sh - len(arm)))
+    sleeve, hand = base[arm[0]], base[arm[-1]]
+    F, B, O = fy, fy + 1, fy - 1                                       # the face's plane, the body's, and one out in front
+    pts = ([[(-1, 1, O), (0, 2, O), (0, 3, O)], [(-2, 0, B), (-1, -1, F), (0, -1, F)], [(-1, 0, F), (0, 0, F), (1, 0, F)], [(-2, 0, B), (-2, -1, B), (-2, 0, F)]]
+           if len(arm) == 3 else [[(-1, 1, O), (0, 2, O)], [(-1, 0, F), (0, 0, F)], [(0, 0, F), (1, 0, F)], [(-2, 0, B), (-2, 0, F)]])
+    for slot, way in zip((4, 8, 7, 5), pts):
+        f = {q: c for q, c in base.items() if q not in arm}
+        for i, (dx, dz, y) in enumerate(way):
+            f[(cx + dx, y, sh + dz)] = hand if i == len(way) - 1 else sleeve
+        fs[slot] = [(*q, c) for q, c in f.items()]
+    return h, k, p, fs
+
+
+for _n in ("man", "child", "child-girl", "east-nun"):
+    MAKERS[f"{_n}-cross-poses"] = lambda _n=_n: cross_hold(_n)
+
+
+def cross_still(name, slot):
+    """One touch of the sign of the cross as a standing figure of its own (for a thumbnail), on both idle frames."""
+    h, k, p, fs = cross_hold(name)
+    idle = east_nun("idle") if name == "east-nun" else read(f"{name}-idle")
+    return idle[0], idle[1], idle[2], [fs[slot]] * len(idle[3])
+
+
+MAKERS["east-nun-cross-shoulder"] = lambda: cross_still("east-nun", 5)   # her right shoulder: the Eastern way
+MAKERS["man-cross-shoulder"] = lambda: cross_still("man", 7)            # his left shoulder: the Roman way
+
+def child_orans(body):
+    """A child standing with his arms straight out (his "orans"; How We Pray, "The Glory Be"): his own standing child, both idle
+    frames, only the arms moved: the sleeve at the shoulder and ONE hand beside it, as on his `child-kneel-out`."""
+    h, k, p, fs = read(f"{body}-idle")
+    out = []
+    for f in fs:
+        v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}
+        eyes = [q for q, c in v.items() if c == "#0066ff"]
+        cx, by, sh = (min(e[0] for e in eyes) + max(e[0] for e in eyes)) // 2, min(e[1] for e in eyes) + 1, max(e[2] for e in eyes) - 2
+        # the cloth his sleeve has on the frame where his arm is whole
+        cloth = next(c for g in fs for x, y, z, c in g if c not in (SKIN, INSIDE) and y == by and x == cx - 2 and z == max(q[2] for q in g if q[3] == "#0066ff") - 2)
+        for s in (-1, 1):
+            for z in range(sh - 2, sh):
+                if v.get((cx + 2 * s, by, z)) == SKIN: v.pop((cx + 2 * s, by, z))
+            v[(cx + 2 * s, by, sh)] = cloth
+            v[(cx + 3 * s, by, sh)] = SKIN
+        out.append([(*q, c) for q, c in v.items()])
+    lo = min(0, min(q[0] for f in out for q in f))
+    return h, k, p, [[(x - lo, y, z, c) for x, y, z, c in f] for f in out]
+
+
+for _n in ("child", "child-girl"):
+    MAKERS[f"{_n}-orans"] = lambda _n=_n: child_orans(_n)
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all

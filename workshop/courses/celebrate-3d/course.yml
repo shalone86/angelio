@@ -5,3 +5,7 @@ watchTitle: How We Celebrate
 style: kids
 # Its course in Watch & Sing (Approve and send to Angelio puts each lesson there).
 watch: celebrate
+# On that shelf the lessons follow their numbers, whichever was sent first (his word, Dec 22, 2026).
+watchOrder: number
+# One host for the whole series (his pick, Dec 22, 2026): Mom, `woman-idle` in the green dress (copy her cast line from any
+# lesson; her cue name is `dad`), voice qwen:presenter-woman (the Warm woman).

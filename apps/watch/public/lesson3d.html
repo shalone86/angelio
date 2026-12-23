@@ -129,7 +129,7 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
 // Made by tools/lesson3d-sync.mjs from workshop/three/page.html: don't edit here. Loads the lesson file (?src=), then
 // three.js, the engine, the lesson's kits and the player, all from this app (so a saved trip plays it offline).
 (async () => {
-  const KITS = ["advent","after-christmas","ascension","believe","christmas-date","christmas","doing-good","east","epiphany","heaven-home","how-we-live","jesse-tree","latin","life-of-jesus","mary","mercy","midnight-mass","nicholas","pentecost","philips-fast","places-bible","places-world","places","risen","saints","the-church","the-cross","theophany","three-kings","town"];
+  const KITS = ["advent","after-christmas","ascension","believe","christmas-date","christmas","church-life","doing-good","east","epiphany","glory-be","hail-mary","healing-and-marriage","heaven-home","how-we-live","how-we-pray","icon-screen","jesse-tree","jesus-prayer","latin","life-of-jesus","mary","mercy","midnight-mass","morning-and-night","nicholas","our-father","pentecost","philips-fast","places-bible","places-world","places","risen","sacraments","saints","sign-of-the-cross","the-church","the-cross","the-rosary","theophany","three-kings","town","ways-to-pray","what-is-prayer"];
   const src = new URLSearchParams(location.search).get("src") || "";
   const fail = (m) => { const d = document.getElementById("err"); d.hidden = false; d.textContent = m; try { parent.postMessage({ three: "error", message: m }, location.origin); } catch (e) {} };
   if (!/^media\/[\w./-]+\.json$/.test(src) || src.includes("..")) return fail("This lesson can't be found.");
@@ -144,7 +144,9 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
     await load("js/lesson3d/boba-synth.js");             // Boba Beats synth & drum engine
     await load("js/lesson3d/vcsl-pack.js");              // the acoustic sample pack (VCSL, CC0) the lesson music plays
     await load("js/lesson3d/music.js");                   // the lesson's music (LessonMusic), under the voice
-    for (const k of (b.kits || []).filter((k) => KITS.includes(k))) await load(`js/lesson3d/kits/${k}.js`);
+    const kits = b.kits || [];
+    if (!kits.includes("icon-screen") && (kits.includes("east") || kits.includes("mary"))) kits.unshift("icon-screen");   // lessons sent before the painted icons get them too
+    for (const k of kits.filter((k) => KITS.includes(k))) await load(`js/lesson3d/kits/${k}.js`);
     await load("js/lesson3d/player.js");
   } catch (e) { fail("This lesson couldn't load. Try again in a minute."); }
 })();

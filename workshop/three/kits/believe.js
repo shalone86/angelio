@@ -679,7 +679,8 @@
   // The supper in the Convent Kitchen's own dishes, down the middle of the long table, with a plate and a cup at each seat.
   function kitchenSupper(THREE, scene, opts, L) {
     const Y = 0.511, put = (slug, x, z, ry, wide) => { const vox = opts.models[slug]; if (!vox) return; const { group } = root.LessonCore.PROPS.model(THREE, { spec: { vox, size: Math.min(0.0172, wide / vox.size[0], 0.36 / vox.size[1]) } }); group.position.set(x, Y, z); group.rotation.y = ry; scene.add(group); };
-    [[-0.75, -0.72, 0.3, 0.36], [-0.34, -0.7, 0.12, 0.42], [0.08, -0.72, -0.1, 0.38], [0.5, -0.7, 0.1, 0.4], [0.84, -0.53, -0.3, 0.27], [0.2, -0.44, 0.15, 0.27]].forEach((at, i) => opts.supper[i] && put(opts.supper[i], ...at));   // side, main, side, fruit or main, bread, dessert
+    const short = L < 2;      // the short table (1.6) has its own places, or the plates hang past its edges (his note, Dec 22)
+    (short ? [[-0.44, -0.66, 0.3, 0.27], [-0.1, -0.74, 0.12, 0.36], null, [0.29, -0.72, 0.1, 0.32], [0.46, -0.41, -0.3, 0.22], [-0.06, -0.41, 0.15, 0.22]] : [[-0.75, -0.72, 0.3, 0.36], [-0.34, -0.7, 0.12, 0.42], [0.08, -0.72, -0.1, 0.38], [0.5, -0.7, 0.1, 0.4], [0.84, -0.53, -0.3, 0.27], [0.2, -0.44, 0.15, 0.27]]).forEach((at, i) => at && opts.supper[i] && put(opts.supper[i], ...at));   // side, main, side, fruit or main, bread, dessert
     // a plate at each seat, each with its own food: red, yellow, brown and only a little green
     const FOODS = [["#c8321f", "#f2cf6e", "#7a4526"], ["#c87a2e", "#f6cf58", "#ee7a24"], ["#fbeebe", "#8a2e74", "#a85a30"], ["#f6c832", "#d8302a", "#fbe39a"], ["#4f9a48", "#c87a2e", "#fbeebe"]];
     let seat = [...opts.supper.join("")].reduce((n, c) => n + c.charCodeAt(0), 0);
@@ -690,9 +691,8 @@
       const m = v.mesh(THREE, 0.0145, { shadow: false }); m.position.set(x, Y, z); scene.add(m);
     };
     const cup = (x, z) => { const v = new Vox(); for (let y = 0; y < 6; y++) for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const r = Math.hypot(a, b); if (r < 2.5 && (r > 1.5 || y < 4)) v.set(a, y, b, y === 3 && r <= 1.5 ? "#8a2a4a" : y === 4 ? "#c8dcea" : "#e6f0f6"); } const m = v.mesh(THREE, 0.0125, { shadow: false }); m.position.set(x, Y, z); scene.add(m); };
-    for (const x of [-1.0, -0.45, 0.45, 0.95]) plate(x, -1.02);
-    plate(-1.02, -0.6); plate(1.04, -0.74); plate(-0.76, -0.42);
-    for (const [x, z] of [[-0.78, -1.03], [-0.22, -1.04], [0.22, -1.04], [0.72, -1.03], [-0.55, -0.4], [1.06, -0.56]]) cup(x, z);
+    for (const [x, z] of short ? [[-0.5, -1.03], [0.5, -1.03], [-0.69, -0.62], [0.69, -0.62]] : [[-1.0, -1.02], [-0.45, -1.02], [0.45, -1.02], [0.95, -1.02], [-1.02, -0.6], [1.04, -0.74], [-0.76, -0.42]]) plate(x, z);
+    for (const [x, z] of short ? [[-0.3, -1.05], [0.3, -1.05], [-0.7, -0.42], [0.7, -0.42]] : [[-0.78, -1.03], [-0.22, -1.04], [0.22, -1.04], [0.72, -1.03], [-0.55, -0.4], [1.06, -0.56]]) cup(x, z);
   }
 
   SETS.family = function (THREE, scene, opts = {}) {
@@ -762,7 +762,7 @@
     return {
       marks: {
         dad: { pos: [-0.55, 0, -1.55], face: 0.2 },
-        mom: { pos: [0.55, 0, -1.72], face: -0.2 },
+        mom: { pos: [0.55, 0, -1.64], face: -0.2 },
         kid: { pos: [-1.34, 0, -0.6], face: 1.4 },     // a step back, behind the chairs
         sis: { pos: [1.4, 0, -0.6], face: -1.4 },
         ...sup.marks,                                    // dad-seat, mom-seat, kid-seat, sis-seat; back-1…, end-l, end-r, front-1… (pose: sit)

@@ -1,0 +1,324 @@
+# "How We Pray" lesson 2, a 3D click-along (Dec 2026). Home base is Sister's garden. It cuts away to the Mount of Olives (Jesus
+# teaches the Our Father), King David's hall, a farmer's village church long ago, a family's prayer corner at night, an Eastern
+# church and a Roman one side by side, and a mountain at night where Jesus prays alone. No intro or outro. Computer voice.
+title: "Ways to Pray"
+slug: ways-to-pray
+status: reviewed
+course: pray-3d
+number: 2
+excerpt: >-
+  We can pray out loud, with prayers and songs. We can pray quietly, with our bodies, alone, and all together. For kids.
+watch_id: ways-to-pray
+kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, life-of-jesus, how-we-live, mercy, mary, how-we-pray, ways-to-pray]
+kicker: How We Pray · Lesson 2
+voice:
+  speaker: "qwen:pray"
+  speed: 0.9
+music:
+  song: all-creatures-blues
+  volume: 0.08
+thumb:
+  bg: ["#3d2470", "#8a4fb0", "#ffe2a0"]
+  title: "Ways to Pray"
+  cam: [0.0, 0.08, 1.0]
+  zoom: 1.2
+  hero:
+    - { kit: christ-icon, scale: 1.9, pos: [0, 0.62, -0.9] }
+    - { kit: prayer-candles, scale: 1.5, pos: [0, 0, 0.25] }
+    - { figure: child-girl-kneel, size: 1.25, pos: [-1.2, 0, 0.35], face: 0.75, look: { hair: "#8a3f20", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0c83a", belt: "#d8a82a", shoes: "#3a2a20" } }
+    - { figure: child-kneel, size: 1.25, pos: [1.2, 0, 0.35], face: -0.75, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3fa08a", shoes: "#3a2a20" } }
+stage:
+  set: sisters-garden
+  cast:
+    sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a3f20", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0c83a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#c8954a", eyes: "#2a1a10", skin: "#e8c090", dress: "#5a8ad0", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Ways to Pray" }
+  away:
+    olives:
+      set: mount-of-olives
+      cast:
+        jesus-o: { body: man-beard, figure: jesus-teach, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        p1: { body: man, figure: peter-fisherman-idle, mark: l1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        p2: { body: man, figure: john-fisherman-idle, mark: r1, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        p3: { body: man, figure: andrew-fisherman-idle, mark: l2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08050" } }
+        p4: { body: man, figure: james-fisherman-idle, mark: r2, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        p5: { body: man-beard, figure: joseph-idle, mark: l3, pose: hands-back, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        p6: { body: man-beard, figure: joseph-idle, mark: r3, pose: arms-crossed, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a87848" } }
+    hall:
+      set: throne-hall
+      cast:
+        david: { body: man-beard, figure: king-david-idle, mark: king, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
+        d1: { body: child, figure: samuel-idle, mark: advisor-l, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        d2: { body: woman, figure: woman-veil-idle, mark: advisor-r, pose: pray-standing, recolor: { "#f4efe6": "#e8e4f0" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", dress: "#3a6a7a", belt: "#4a3020", shoes: "#5a4030" } }
+    chapel:
+      set: farmer-chapel
+      cast:
+        farmer: { body: old-man, figure: old-man-idle, mark: farmer, pose: kneel, poses: { sheet: old-man-poses }, look: { eyes: "#2a1a10", skin: "#d8a070", shirt: "#5a7a9a", belt: "#4a2c1a", shoes: "#5a4030" } }
+        cure: { body: man, figure: priest-cassock-idle, mark: priest, look: { hair: "#d0d0d0", eyes: "#2a1a10", skin: "#f0c69a" } }
+    corner:
+      set: candle-corner
+      cast:
+        boy-c: { body: child, figure: child-idle, mark: child, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#4f9a7a", shoes: "#3a2a20" } }
+    family:
+      set: candle-corner
+      cast:
+        dad-f: { body: man-beard, figure: man-beard-idle, mark: f1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#3a5a9a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        boy-f: { body: child, figure: child-idle, mark: f2, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#4f9a7a", shoes: "#3a2a20" } }
+        girl-f: { body: child-girl, figure: child-girl-idle, mark: f4, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#e88aa8", shoes: "#3a2a20" } }
+        mom-f: { body: woman, figure: woman-idle, mark: f5, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    churches:
+      set: east-west-prayer
+      cast:
+        e1: { body: man-beard, figure: man-beard-idle, mark: e1, recolor: { "#3399cc": skin }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3a6a5a", belt: "#3a2820", shoes: "#2e2420" } }
+        e2: { body: child-girl, figure: child-girl-idle, mark: e2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#a86a30", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a9ad0", shoes: "#3a2a20" } }
+        e4: { body: child, figure: child-idle, mark: e4, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f0b632", shoes: "#3a2a20" } }
+        e5: { body: woman, figure: woman-idle, mark: e5, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#c0485a", belt: "#3a2820", shoes: "#2e2420" } }
+        w1: { body: woman, figure: woman-idle, mark: w1, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#c0702a", belt: "#3a2820", shoes: "#2e2420" } }
+        w1-up: { body: woman, figure: woman-kneel-raised, mark: w1, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#c0702a", belt: "#3a2820", shoes: "#2e2420" } }
+        w2: { body: child, figure: child-idle, mark: w2, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+        w4: { body: child-girl, figure: child-girl-idle, mark: w4, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#5a3418", eyes: "#2a1a10", skin: "#c89060", dress: "#9a6ac0", shoes: "#3a2a20" } }
+        w5: { body: man, figure: man-idle, mark: w5, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#7a3a4a", belt: "#3a2820", shoes: "#2e2420" } }
+    mountain:
+      set: mountain-night
+      cast:
+        jesus-m: { body: man-beard, figure: jesus-idle, mark: jesus, pose: pray-standing, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  # 1. Out loud
+  - id: lead-1
+    say: Hello, everybody! Did you know there are many ways to pray? We can pray out loud. One day, Jesus' friends asked him to teach them to pray. And he did!
+    cues:
+      - { at: 0, camera: talk, card: none, show: [sister, kid, board], sister: wave, kid: hands-back }
+      - { at: Did you, sister: think, kid: think }
+      - { at: One day, go: olives, camera: wide, sister: stand, p3: hands-back, p4: think }
+
+  - id: quote-1
+    say: Jesus teaches a vocal prayer, the Our Father.
+    quote: { cite: Catechism 2701, highlight: "the Our Father" }
+    cues:
+      - { at: 0, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Vocal means with your voice. You can say prayers you know, or use your own words. And you can sing! Long ago, King David sang
+      his prayers to God. We call those songs psalms, and we still sing them today.
+    cues:
+      - { at: 0, go: home, camera: talk, sister: hands-back, kid: stand }
+      - { at: Long ago, go: hall, camera: court }
+      - { at: and we still, go: home, camera: wide, sister: point, kid: hands-back }
+
+  - id: psalm
+    say: "What is a psalm in the Bible? a kind of sandwich, a prayer we can sing, or a big balloon?"
+    ask:
+      choose:
+        - { text: "A kind of sandwich", say: "a kind of sandwich" }
+        - { text: "A prayer we can sing", say: "a prayer we can sing" }
+        - { text: "A big balloon", say: "a big balloon" }
+      answer: 2
+      recap: { say: "What is a psalm in the Bible? a kind of sandwich, a prayer we can sing, or a big balloon?", q: "What is a psalm in the Bible?", cues: [{ at: 0, sister: think, kid: hands-back }, { at: a prayer, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: stand }
+
+  # 2. Quietly
+  - id: lead-2
+    say: A prayer we can sing! We can pray without any words, too. Long ago, a farmer loved to pray in church, close to Jesus in the tabernacle. He told his priest how he prayed. He said
+    cues:
+      - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
+      - { at: Long ago, go: chapel, camera: wide }
+      - { at: He told, cure: { head: left } }
+
+  - id: quote-2
+    say: I look at him and he looks at me.
+    quote: { cite: Catechism 2715, highlight: "he looks at me" }
+    cues:
+      - { at: 0, camera: look, card: quote, hide: [cure] }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      He was just being with Jesus, his friend. You can do this, too. Look at an icon of Jesus, or think about a Bible story, and be very still.
+      Does your mind wander? That's okay. Just come gently back to Jesus.
+    cues:
+      - { at: 0, camera: look }
+      - { at: You can, go: corner, camera: child, boy-c: { head: [-0.12, 0.3] } }
+      - { at: Does your, boy-c: { head: [0.05, -0.35] } }
+      - { at: Just come, boy-c: { head: [-0.12, 0.3] } }
+
+  - id: still
+    say: "How can we pray quietly? stomp our feet, fall asleep, or be still with Jesus?"
+    ask:
+      choose:
+        - { text: "Stomp our feet", say: "stomp our feet" }
+        - { text: "Fall asleep", say: "fall asleep" }
+        - { text: "Be still with Jesus", say: "be still with Jesus" }
+      answer: 3
+      recap: { say: "How can we pray quietly? stomp our feet, fall asleep, or be still with Jesus?", q: "How can we pray quietly?", cues: [{ at: 0, sister: hands-back, kid: think }, { at: or be still, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: stand, kid: think }
+
+  # 3. With our bodies
+  - id: lead-3
+    say: Be still with Jesus! We can pray with our bodies, too. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: We can, sister: pray-standing }
+
+  - id: quote-3
+    say: when we praise God, we stand, and when we confess our sins and ask forgiveness, we kneel.
+    quote: { cite: "Christ – Our Pascha 802", highlight: "we stand" }
+    cues:
+      - { at: 0, go: churches, camera: card, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Standing says, God, you are great! Kneeling says, God, I need you. Eastern Catholics often stand to pray. Roman Catholics stand, too, and they often
+      kneel. Both are beautiful ways to pray. We can also bow, fold our hands, or lift them up.
+    cues:
+      - { at: 0, camera: wide }
+      - { at: Eastern Catholics, camera: east }
+      - { at: Roman Catholics, camera: west, w1: stand, w2: stand, w4: stand, w5: stand }
+      - { at: and they often, w1: kneel, w2: kneel, w4: kneel, w5: kneel }
+      - { at: Both are, camera: wide }
+      - { at: We can also, e1: { head: down }, w5: { head: down } }
+      - { at: fold our, e1: { pose: pray-standing, head: ahead } }
+      - { at: or lift, hide: [w1], show: [w1-up] }
+
+  - id: bodies
+    say: "How can our bodies pray? by kneeling or standing, by taking a nap, or by making silly faces?"
+    ask:
+      choose:
+        - { text: "By kneeling or standing", say: "by kneeling or standing" }
+        - { text: "By taking a nap", say: "by taking a nap" }
+        - { text: "By making silly faces", say: "by making silly faces" }
+      answer: 1
+      recap: { say: "How can our bodies pray? by kneeling or standing, by taking a nap, or by making silly faces?", q: "How can our bodies pray?", cues: [{ at: 0, sister: stand, kid: hands-back }, { at: by taking, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: stand, kid: stand }
+
+  # 4. Alone and together
+  - id: lead-4
+    say: By kneeling or standing! Sometimes we pray alone. Jesus did that, too.
+    cues:
+      - { at: 0, go: home, camera: wide, sister: hands-back, kid: stand }
+      - { at: Jesus did, go: mountain, camera: wide, jesus-m: { head: up } }
+
+  - id: quote-4
+    say: Jesus often draws apart to pray in solitude, on a mountain, preferably at night.
+    quote: { cite: Catechism 2602, highlight: "to pray in solitude" }
+    cues:
+      - { at: 0, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Solitude means being alone. You can find a quiet place at home, and pray to God there. And we pray together, too, with our family, and
+      with everyone at church. Jesus made us a promise. When two or three come together in his name, he is there, too.
+    cues:
+      - { at: 0, camera: near }
+      - { at: You can find, go: corner, camera: child, boy-c: { head: ahead } }
+      - { at: And we pray, go: family, camera: family }
+      - { at: with everyone, go: churches, camera: wide, hide: [w1-up], show: [w1] }
+      - { at: Jesus made, go: home, camera: wide, sister: point, kid: hands-back }
+
+  - id: together
+    say: "Who is with us when we pray together? nobody, Jesus, or a friendly dragon?"
+    ask:
+      choose:
+        - { text: "Nobody", say: "nobody" }
+        - { text: "Jesus", say: "Jesus" }
+        - { text: "A friendly dragon", say: "a friendly dragon" }
+      answer: 2
+      recap: { say: "Who is with us when we pray together? nobody, Jesus, or a friendly dragon?", q: "Who is with us when we pray together?", cues: [{ at: 0, sister: think, kid: stand }, { at: or a friendly dragon, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: stand }
+
+  - id: teach
+    say: >-
+      Jesus is always near! Now you're the teacher. Which sentence goes on the board? Only grown-ups can pray. God only hears loud prayers. Or, we can pray in many ways?
+    ask:
+      choose:
+        - { text: "Only grown-ups can pray.", say: "Only grown-ups can pray" }
+        - { text: "God only hears loud prayers.", say: "God only hears loud prayers" }
+        - { text: "We can pray in many ways.", say: "we can pray in many ways" }
+      answer: 3
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? God hears our quiet prayers."
+        q: "True or false? God hears our quiet prayers."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, sister: hands-back, kid: hands-back }, { at: God hears, s1: hands-back }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], sister: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: Now you're, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, sister: hands-back }
+      - { at: God only, s2: think }
+
+  - id: taught
+    say: Your class learned it! You are a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, sister: stand, s1: arms-crossed, s2: wave }
+      - { at: You are a, sister: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, sister: stand }
+
+  - id: goodbye
+    say: Well done! Today, find a quiet place, and spend some time with Jesus. God bless you. See you next time!
+    cues:
+      - { at: 0, camera: end, sister: stand, kid: stand, s1: stand }
+      - { at: Today, sister: pray-standing, kid: hands-back }
+      - { at: See you, sister: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: vocal, label: "Catechism of the Catholic Church (vocal prayer)", url: "https://www.vatican.va/archive/ENG0015/__P9K.HTM" }
+  - { id: medit, label: "Catechism of the Catholic Church (meditation)", url: "https://www.vatican.va/archive/ENG0015/__P9L.HTM" }
+  - { id: contem, label: "Catechism of the Catholic Church (contemplative prayer)", url: "https://www.vatican.va/archive/ENG0015/__P9M.HTM" }
+  - { id: distract, label: "Catechism of the Catholic Church (distraction in prayer)", url: "https://www.vatican.va/archive/ENG0015/__P9Q.HTM" }
+  - { id: jesus, label: "Catechism of the Catholic Church (Jesus prays)", url: "https://www.vatican.va/archive/ENG0015/__P93.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: We pray out loud, with our voice; Jesus taught the Our Father; psalms are sung prayers.
+    in: [lead-1, quote-1, explain-1, psalm]
+    quotes:
+      - { from: vocal, cite: CCC 2701, text: "Vocal prayer is an essential element of the Christian life." }
+      - { from: vocal, cite: CCC 2701, text: "Jesus teaches a vocal prayer, the Our Father." }
+    note: The disciples' request is Luke 11:1. David as the singer of psalms is the tradition of the Bible and the Church (2 Samuel 23:1).
+  - says: We can pray without words, looking at Jesus with love, with an icon or a Bible story; when the mind wanders we turn back to God.
+    in: [lead-2, quote-2, explain-2, still]
+    quotes:
+      - { from: contem, cite: CCC 2715, text: "I look at him and he looks at me" }
+      - { from: contem, cite: CCC 2715, text: "about his prayer before the tabernacle" }
+      - { from: medit, cite: CCC 2705, text: "holy icons" }
+      - { from: distract, cite: CCC 2729, text: "all that is necessary is to turn back to our heart" }
+    note: The farmer is the peasant of Ars; his priest was Saint John Vianney.
+  - says: We pray with our bodies, standing, kneeling, bowing and with our hands.
+    in: [lead-3, quote-3, explain-3, bodies]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 802, text: "when we praise God, we stand, and when we confess our sins and ask forgiveness, we kneel." }
+      - { from: vocal, cite: CCC 2702, text: "We are body and spirit" }
+    note: Both Churches stand and both kneel; "often" is said on purpose (Easterners also kneel, above all in the Great Fast; Romans stand for much of Mass).
+  - says: We pray alone, as Jesus did, and together; he is there where two or three gather in his name.
+    in: [lead-4, quote-4, explain-4, together]
+    quotes:
+      - { from: jesus, cite: CCC 2602, text: "Jesus often draws apart to pray in solitude, on a mountain, preferably at night." }
+    note: Matthew 14:23, Luke 5:16 and Matthew 18:20, told in our own words.

@@ -38,6 +38,7 @@ function codeModel(slug) {
 }
 // Library models a set places itself (it reads them from `opts.models`).
 const SET_MODELS = {
+  'sisters-garden': ['usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower'],
   'cloister-class': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'mercy-street': ['town-house-cottage', 'town-house-twin-chimney', 'town-house-narrow-box', 'town-house-stacked-annex', 'town-house-corner'],
 };
@@ -344,7 +345,8 @@ export function readChecked(dir) {
 
 /** The kit scripts a lesson needs (three/kits/<name>.js): `kits:` in lesson.yml. */
 export function kitNames(lesson) {
-  return [].concat(lesson.kits ?? []).map(String).filter((k) => /^[a-z0-9-]+$/.test(k));
+  const kits = [].concat(lesson.kits ?? []).map(String).filter((k) => /^[a-z0-9-]+$/.test(k));
+  return !kits.includes('icon-screen') && kits.some((k) => k === 'east' || k === 'mary') ? ['icon-screen', ...kits] : kits;   // the painted icons come with every Byzantine church (his wish, Dec 23, 2026)
 }
 
 /** Parse lesson.yml (for the 3D page and tests). */

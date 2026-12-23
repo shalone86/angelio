@@ -1,0 +1,327 @@
+# "How We Celebrate" lesson 15, a 3D click-along (Dec 2026). It cuts away to the Last Supper, the altar at Mass,
+# Holy Communion in a Latin and in a Byzantine church, and a family before the tabernacle.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "What Is the Eucharist?"
+slug: what-is-the-eucharist
+status: reviewed
+course: celebrate-3d
+number: 15
+excerpt: >-
+  At the Last Supper, Jesus gave us his Body and Blood. What the Eucharist is, Holy Communion in the East and in the West, and how we adore him. For kids.
+watch_id: what-is-the-eucharist-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, sacraments]
+kicker: How We Celebrate · Sacraments
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+music: { song: amazing-grace-lofi, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "What Is the"
+  title: "Eucharist?"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.25
+  hero:
+    - { figure: child-girl-idle, size: 1.2, pos: [-0.95, 0, 0], face: 0.45, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#f4f1e8", shoes: "#3a2a20" } }
+    - { figure: child-idle, size: 1.2, pos: [0.95, 0, 0], face: -0.45, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f4f1e8", shoes: "#3a2a20" } }
+    - { kit: communion-chalice, scale: 1.9, pos: [0.0, 0.0, 0.3] }
+    - { kit: holy-host, scale: 2.3, pos: [0.0, 1.25, 0.3] }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  touch: [[m1, "a pew"], [m2, "a pew"], [m3, "a pew"], [m4, "a pew"], [m5, "a pew"], [m6, "a pew"], [m7, "a pew"], [m8, "a pew"], [priest-m, "the altar"], [priest-m, "the tabernacle"], [priest-m, "the sanctuary lamp"], [server-a, "the altar"], [server-b, "the altar"]]   # standing at their places
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child-girl, figure: child-girl-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#b06ac0", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f0b632", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a78c2", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "The Eucharist", hidden: true }
+  away:
+    supper:
+      set: eucharist-supper
+      cast:
+        jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter: { body: man, figure: peter-fisherman-idle, mark: a3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew: { body: man, figure: andrew-fisherman-idle, mark: a2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james: { body: man-beard, figure: james-fisherman-idle, mark: a5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john: { body: man, figure: john-fisherman-idle, mark: a4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        philip: { body: man-beard, figure: joseph-idle, mark: a1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart: { body: man-beard, figure: joseph-idle, mark: a6, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew: { body: man-beard, figure: man-beard-idle, mark: a7, pose: sit, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        thomas: { body: man, figure: man-idle, mark: a8, pose: sit-long, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james-2: { body: man-beard, figure: man-beard-idle, mark: a9, pose: sit-cross, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        jude: { body: man, figure: man-idle, mark: a10, pose: sit, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        simon: { body: man-beard, figure: man-beard-idle, mark: a11, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        judas: { body: man-beard, figure: man-beard-idle, mark: a12, pose: sit-cross, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    mass:
+      set: one-faith-latin
+      season: green
+      gifts: true
+      cast:
+        priest-m: { body: man, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        server-a: { body: child, bob: true, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        server-b: { body: child, bob: true, figure: server-candle-idle, mark: server-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        m1: { body: woman, figure: woman-idle, mark: pew1-a, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", dress: "#7a2f3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        m2: { body: child-girl, figure: child-girl-idle, mark: pew1-c, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a48", shoes: "#3a2a20" } }
+        m3: { body: child, figure: child-idle, mark: pew1-d, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#f0b632", shoes: "#3a2a20" } }
+        m4: { body: man-beard, figure: man-beard-idle, mark: pew1-f, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#2a2020", shoes: "#2a2020" } }
+        m5: { body: grandmother, figure: grandmother-idle, mark: pew2-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        m6: { body: man, figure: man-idle, mark: pew2-c, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m7: { body: woman, figure: nun-idle, mark: pew2-d, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        m8: { body: woman, figure: woman-idle, mark: pew2-f, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+    west:
+      set: communion-west
+      cast:
+        priest-w: { body: man, figure: priest-mass-idle, mark: priest-c, pose: hold-out, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#3f8a48" } }
+        ana: { body: child-girl, figure: child-girl-idle, mark: receiver, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#fbf8f0", shoes: "#3a2a20" } }
+        q1: { body: child, figure: child-idle, mark: next-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#ffffff", shoes: "#3a2a20" } }
+        q2: { body: woman, figure: woman-idle, mark: next-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        q3: { body: man-beard, figure: man-beard-idle, mark: behind, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    east:
+      set: communion-east
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-c, pose: hold-close, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#4f9a48" } }
+        ma: { body: woman, figure: woman-idle, mark: receiver, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        f1: { body: child-girl, figure: child-girl-idle, mark: next-1, pose: arms-crossed, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#f0b632", shoes: "#3a2a20" } }
+        f2: { body: man, figure: old-man-idle, mark: next-2, pose: arms-crossed, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        f3: { body: man-beard, figure: man-beard-idle, mark: next-3, pose: arms-crossed, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        f4: { body: woman, figure: old-woman-idle, mark: next-4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+    adore:
+      set: communion-west
+      cast:
+        a1: { body: woman, figure: woman-idle, mark: adore-1, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a3a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        a2: { body: child, figure: child-idle, mark: adore-2, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        a3: { body: man, figure: man-idle, mark: adore-3, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e2b888", shirt: "#3a5a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The Last Supper
+  - id: lead-1
+    say: >-
+      Jesus wanted to stay with us always. So the night before he died, he had supper with his apostles. He took bread, and he gave thanks. Then he said
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
+      - { at: So the night, go: supper, camera: wide, andrew: { head: left }, philip: { head: left }, bart: { head: right }, simon: { head: right } }
+      - { at: He took bread, camera: bread, jesus: { pose: hold-out, head: down }, holds: { bread: jesus }, peter: { head: left }, john: { head: right } }
+      - { at: Then he, jesus: { head: ahead } }
+
+  - id: quote-1
+    say: This is my body which is given for you. Do this in remembrance of me.
+    quote: { cite: Catechism 1339, highlight: "This is my body" }
+    cues:
+      - { at: 0, camera: bread, card: quote, holds: { bread: jesus }, jesus: hold-out }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Then he took a cup of wine. He gave it to them and said, this is my blood. And he told the apostles to do this in memory of him. That is what we do at every Mass, and at every Divine Liturgy! This sacrament is called the Eucharist. The word Eucharist means thanksgiving.
+    cues:
+      - { at: 0, camera: wide, jesus: stand, holds: { bread: none } }
+      - { at: And he told, jesus: { pose: bless } }
+      - { at: That is what, go: mass, camera: wide }
+      - { at: This sacrament, go: home, camera: dad, dad: point, kid: hands-back }
+
+  - id: word
+    say: "What does the word Eucharist mean? Good night, thanksgiving, or happy birthday?"
+    ask:
+      choose:
+        - { text: "Good night", say: "Good night" }
+        - { text: "Thanksgiving", say: "thanksgiving" }
+        - { text: "Happy birthday", say: "happy birthday" }
+      answer: 2
+      recap: { say: "What does the word Eucharist mean? Good night, thanksgiving, or happy birthday?", q: "What does the word Eucharist mean?", cues: [{ at: 0, dad: stand, kid: think }, { at: happy birthday, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }]
+
+  # 2. It is really Jesus
+  - id: lead-2
+    say: >-
+      Thanksgiving! At the altar, the priest says the words of Jesus, and he asks for the Holy Spirit. Then God does something wonderful. The Catechism says the bread and wine
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: At the altar, go: mass, camera: wide }
+      - { at: Then God, camera: gifts }
+
+  - id: quote-2
+    say: become Christ's Body and Blood.
+    quote: { cite: Catechism 1333, highlight: "Body and Blood" }
+    cues:
+      - { at: 0, camera: gifts, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      It still looks like bread. It still tastes like bread. But it is not bread anymore. It is really Jesus! It is not pretend, and it is not only a picture of him. How do we know? Jesus told us so, and Jesus always tells the truth.
+    cues:
+      - { at: 0, camera: gifts }
+      - { at: It is really, camera: wide, m2: pray-standing, m4: pray-standing }
+      - { at: It is not pretend, go: home, camera: wide, dad: hands-back, kid: think }
+      - { at: How do we, camera: dad, dad: think }
+      - { at: Jesus told, dad: point }
+
+  - id: become
+    say: "At Mass, what do the bread and wine become? A picture of Jesus, a snack, or the Body and Blood of Jesus?"
+    ask:
+      choose:
+        - { text: "A picture of Jesus", say: "A picture of Jesus" }
+        - { text: "A snack", say: "a snack" }
+        - { text: "The Body and Blood of Jesus", say: "the Body and Blood of Jesus" }
+      answer: 3
+      recap: { say: "At Mass, what do the bread and wine become? A picture of Jesus, a snack, or the Body and Blood of Jesus?", q: "At Mass, what do the bread and wine become?", cues: [{ at: 0, dad: hands-back, kid: stand }, { at: a snack, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: stand, head: ahead } }]
+
+  # 3. Holy Communion
+  - id: lead-3
+    say: >-
+      The Body and Blood of Jesus! When we receive him, we call it Holy Communion. Jesus said
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: When we receive, camera: dad, dad: point }
+
+  - id: quote-3
+    say: He who eats my flesh and drinks my blood abides in me, and I in him.
+    quote: { cite: Catechism 1391, highlight: "abides in me" }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Abides means stays. Jesus comes to live in us! In the Roman Catholic Church, children are about seven years old at their First Communion. The host looks like a small, round, white bread. In Eastern Catholic churches, even babies can receive Communion, on a little gold spoon. It is the same Jesus!
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: hands-back }
+      - { at: In the Roman, go: west, camera: communion, holds: { host: priest-w } }
+      - { at: The host looks, q1: stand }
+      - { at: In Eastern, go: east, camera: communion, holds: { chalice: priest-e, baby: ma } }
+      - { at: It is the same, f4: pray-standing }
+
+  - id: inside
+    say: "What happens in Holy Communion? Jesus comes to live in us, we get a prize, or we fall asleep?"
+    ask:
+      choose:
+        - { text: "Jesus comes to live in us", say: "Jesus comes to live in us" }
+        - { text: "We get a prize", say: "we get a prize" }
+        - { text: "We fall asleep", say: "we fall asleep" }
+      answer: 1
+      recap: { say: "What happens in Holy Communion? Jesus comes to live in us, we get a prize, or we fall asleep?", q: "What happens in Holy Communion?", cues: [{ at: 0, dad: point, kid: hands-back }, { at: we fall, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: point, kid: { pose: hands-back, head: ahead } }]
+
+  # 4. We adore him
+  - id: lead-4
+    say: >-
+      Jesus comes to live in us! So we treat the Eucharist with great love. How? The Catechism tells us.
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: The Catechism, camera: dad, dad: point }
+
+  - id: quote-4
+    say: genuflecting or bowing deeply as a sign of adoration of the Lord
+    quote: { cite: Catechism 1378, highlight: "adoration of the Lord" }
+    cues:
+      - { at: 0, go: adore, camera: adore, card: quote, holds: { host: none } }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      To genuflect means to go down on one knee. Do you see the gold box? It is called the tabernacle, and Jesus is there, in the Eucharist. In Eastern churches, we bow, and make the sign of the cross. Before Communion we get ready, with prayer, and by going without food for a while. And afterward we say, thank you, Jesus!
+    cues:
+      - { at: 0, camera: adore }
+      - { at: Do you see, camera: tabernacle }
+      - { at: In Eastern, go: home, camera: wide, dad: cross-east, kid: { head: down } }
+      - { at: Before Communion, dad: hands-back, kid: { pose: stand, head: ahead } }
+      - { at: And afterward, dad: pray-standing, kid: pray-standing }
+
+  - id: where
+    say: "What do we call the gold box where Jesus is, in the Eucharist? The bell tower, the tabernacle, or the treasure chest?"
+    ask:
+      choose:
+        - { text: "The bell tower", say: "The bell tower" }
+        - { text: "The tabernacle", say: "the tabernacle" }
+        - { text: "The treasure chest", say: "the treasure chest" }
+      answer: 2
+      recap: { say: "What do we call the gold box where Jesus is, in the Eucharist? The bell tower, the tabernacle, or the treasure chest?", q: "What do we call the gold box where Jesus is, in the Eucharist?", cues: [{ at: 0, dad: think, kid: hands-back }, { at: the treasure, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }]
+
+  # teach: the child is the teacher
+  - id: teach
+    say: >-
+      The tabernacle! Now you're the teacher. Your class wants to know what the Eucharist is. Which sentence goes on the board? The Eucharist is really Jesus, the Eucharist is only bread, or the Eucharist is a kind of song?
+    ask:
+      choose:
+        - { text: "The Eucharist is really Jesus.", say: "The Eucharist is really" }
+        - { text: "The Eucharist is only bread.", say: "the Eucharist is only" }
+        - { text: "The Eucharist is a kind of song.", say: "the Eucharist is a kind" }
+      answer: 1
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? The Eucharist is only a picture of Jesus."
+        q: "True or false? The Eucharist is only a picture of Jesus."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: only a, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+      - { at: a kind of, s2: hands-back }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: hands-back, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: Great remembering! Next time you are in church, tell Jesus, thank you for staying with us! See you next time!
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: Next time, dad: point, kid: hands-back }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: ccc-a, label: "Catechism of the Catholic Church (1333-1344)", url: "https://www.vatican.va/archive/ENG0015/__P3Z.HTM" }
+  - { id: ccc-b, label: "Catechism of the Catholic Church (1328-1332)", url: "https://www.vatican.va/archive/ENG0015/__P3Y.HTM" }
+  - { id: ccc-c, label: "Catechism of the Catholic Church (1356-1381)", url: "https://www.vatican.va/archive/ENG0015/__P41.HTM" }
+  - { id: ccc-d, label: "Catechism of the Catholic Church (1382-1401)", url: "https://www.vatican.va/archive/ENG0015/__P42.HTM" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+
+claims:
+  - says: "Jesus gave us the Eucharist at the Last Supper and told the apostles to do the same. The word means thanksgiving."
+    in: [lead-1, quote-1, explain-1, word]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1339", text: 'This is my body which is given for you. Do this in remembrance of me.' }
+      - { from: ccc-a, cite: "Catechism 1339", text: 'This cup which is poured out for you is the New Covenant in my blood.' }
+      - { from: ccc-b, cite: "Catechism 1328", text: 'Eucharist, because it is an action of thanksgiving to God' }
+  - says: "The bread and wine truly become the Body and Blood of Christ."
+    in: [lead-2, quote-2, explain-2, become]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1333", text: "by the words of Christ and the invocation of the Holy Spirit, become Christ's Body and Blood" }
+      - { from: ccc-c, cite: "Catechism 1374", text: 'the whole Christ is truly, really, and substantially contained' }
+      - { from: cop, cite: "Christ – Our Pascha 428", text: 'the Eucharistic bread is no longer ordinary bread but the Body of Christ' }
+  - says: "In Holy Communion Jesus lives in us, in the West and in the East."
+    in: [lead-3, quote-3, explain-3, inside]
+    quotes:
+      - { from: ccc-d, cite: "Catechism 1391", text: 'He who eats my flesh and drinks my blood abides in me, and I in him.' }
+      - { from: cop, cite: "Christ – Our Pascha 431", text: 'our Church offers Communion to the newly baptized' }
+      - { from: cop, cite: "Christ – Our Pascha 646", text: 'with a spoon, the priest gives the faithful the most pure Body and precious Blood of Christ' }
+    note: "In the Latin Church children usually receive First Communion at about age seven, after First Confession. Anyone who knows he has done a grave sin goes to Confession before Communion (Catechism 1385)."
+  - says: "We genuflect or bow deeply, because the Lord is present; we fast before Communion."
+    in: [lead-4, quote-4, explain-4, where]
+    quotes:
+      - { from: ccc-c, cite: "Catechism 1378", text: 'genuflecting or bowing deeply as a sign of adoration of the Lord' }
+      - { from: ccc-d, cite: "Catechism 1387", text: 'the faithful should observe the fast required in their Church' }

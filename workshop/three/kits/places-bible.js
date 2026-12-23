@@ -373,7 +373,7 @@
     scene.background = new THREE.Color("#bfe6ff"); scene.fog = new THREE.Fog("#d8f0ff", 20, 48);
     const box = boxer(THREE, scene), G = ["#6fb850", "#64ac48", "#7ac45a", "#5ea444"];
     box(40, 0.1, 30, G[0], 0, -0.05, -4, { cast: false });
-    for (let i = 0; i < 30; i++) box(1.6 + hash(i, 1) * 2.4, 0.02, 1.2 + hash(i, 2) * 1.8, G[1 + (i % 3)], (hash(i, 3) - 0.5) * 22, 0.004 + i * 0.002, -9 + hash(i, 4) * 12, { cast: false });
+    for (let i = 0; i < 30; i++) box(1.6 + hash(i, 1) * 2.4, 0.02, 1.2 + hash(i, 2) * 1.8, G[1 + (i % 3)], (hash(i, 3) - 0.5) * 22, -0.007 + i * 0.0012, -9 + hash(i, 4) * 12, { cast: false });   // every patch under the river, or the two flicker (his note, Dec 23)
     // far hills, and the river winding across behind the tree
     for (let i = 0; i < 9; i++) box(7, 1.8 + hash(i, 5) * 2.6, 2, i % 2 ? "#7fb86a" : "#6aa85a", -28 + i * 7, 0.8, -17 - hash(i, 6) * 2, { cast: false, recv: false });
     for (let i = 0; i < 12; i++) box(2.6, 0.04, 1.1, "#4aa0e0", -13.5 + i * 2.4, 0.034 + (i % 2) * 0.003, -5.6 + Math.sin(i * 0.9) * 0.7, { cast: false, emissive: new THREE.Color("#0c2a48") });
@@ -391,7 +391,7 @@
     // bushes and flowers everywhere (never bare)
     for (let i = 0; i < 16; i++) { const x = (hash(i, 41) - 0.5) * 17, z = -5 + hash(i, 42) * 7; if (Math.abs(x) < 2.2 && z > -3.4 && z < 1.6) continue; box(0.5 + hash(i, 43) * 0.4, 0.3 + hash(i, 44) * 0.2, 0.5, ["#3f9a3e", "#4aa848"][i % 2], x, 0.18, z); }
     const FL = ["#f25a7a", "#ffd23f", "#ffffff", "#b06ae0", "#ff8a3a"];
-    for (let i = 0; i < 90; i++) { const x = (hash(i, 51) - 0.5) * 18, z = -5 + hash(i, 52) * 8.5; if (Math.abs(x) < 1.7 && z > -1.6 && z < 0.2) continue; box(0.05, 0.14 + hash(i, 53) * 0.1, 0.05, "#3f8a3a", x, 0.08, z, { cast: false }); box(0.11, 0.09, 0.11, FL[i % 5], x, 0.2 + hash(i, 53) * 0.1, z, { cast: false }); }
+    for (let i = 0; i < 90; i++) { const x = (hash(i, 51) - 0.5) * 18, z = -5 + hash(i, 52) * 8.5 + (i % 7) * 0.0031; if (Math.abs(x) < 1.7 && z > -1.6 && z < 0.2) continue; box(0.05, 0.14 + hash(i, 53) * 0.1, 0.05, "#3f8a3a", x, 0.08, z, { cast: false }); box(0.11, 0.09, 0.11, FL[i % 5], x, 0.2 + hash(i, 53) * 0.1, z, { cast: false }); }
     scene.add(new THREE.HemisphereLight("#f4fbff", "#8ac870", 0.9));
     sun(THREE, scene, "#fff6dc", 0.62, [2, 10, 5], [0, 0, -1.5], 10);
     return {

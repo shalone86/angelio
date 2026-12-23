@@ -319,7 +319,7 @@
       box(0.06, 0.06, 0.04, "#2a2420", cx - sx * (DW / 4 - 0.1), 1.3, dz - 0.18, { cast: false });
     }
     box(DW + 0.3, 0.2, 0.3, "#d2c4a8", 0, DH + 0.1, dz - 0.1, { cast: false });
-    for (const sx of [-1, 1]) box(0.15, DH, 0.3, "#d2c4a8", sx * (DW / 2 + 0.075), DH / 2, dz - 0.1, { cast: false });
+    for (const sx of [-1, 1]) box(0.15, DH, 0.3, "#d2c4a8", sx * (DW / 2 + 0.068), DH / 2, dz - 0.1, { cast: false });
     // outside: the step up to the doors, a stone path, grass all round
     box(DW + 1.2, 0.12, 0.8, "#c8bca4", 0, 0.06, dz + 0.4, { cast: false });
     box(DW + 0.4, 0.03, 4, "#b8ab92", 0, -0.035, dz + 2.8, { cast: false });

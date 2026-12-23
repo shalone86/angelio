@@ -469,8 +469,19 @@
 
     // props from the kit
     const props = {};
+    // What a prop that moves by itself (the flock) must keep clear of: the set's furniture, and everyone in that scene:
+    // where they stand, the lines they walk, and the other props. [x1, z1, x2, z2] each, in the scene's own numbers.
+    const nearOf = (S, spec, me) => {
+      const M = S.marks, lines = [], cues = (lesson.sections || []).flatMap((s) => [...(s.cues || []), ...(s.ask?.then ? [].concat(s.ask.then) : [])]);
+      for (const [n, c] of Object.entries(spec.cast || {})) {
+        let at = M[c.mark]?.pos; if (!at) continue; lines.push([at[0], at[2], at[0], at[2]]);
+        for (const q of cues) { const to = q?.[n]?.walk && M[q[n].walk]?.pos; if (to) { lines.push([at[0], at[2], to[0], to[2]]); at = to; } }
+      }
+      for (const [n, c] of Object.entries(spec.props || {})) { const at = n !== me && M[c.mark]?.pos; if (at && at[1] < 1) lines.push([at[0], at[2], at[0], at[2]]); }
+      return { solids: S.solids || [], lines, flat: S.flat, mark: M[(spec.props || {})[me].mark] };
+    };
     for (const [name, p] of Object.entries(lesson.stage.props || {})) {
-      const built = PROPS[p.kit](THREE, { glow, Vox, tint, makeCanvas, spec: p });
+      const built = PROPS[p.kit](THREE, { glow, Vox, tint, makeCanvas, spec: p, near: nearOf(set, lesson.stage, name) });
       const mark = set.marks[p.mark];
       built.group.position.set(...mark.pos);
       built.group.rotation.y = mark.face ?? 0;
@@ -479,7 +490,7 @@
     }
     // props in an away scene (`stage.away.<name>.props`): built there, on that scene's marks
     for (const a of Object.values(away)) for (const [name, p] of Object.entries(a.spec.props || {})) {
-      const built = PROPS[p.kit](THREE, { glow, Vox, tint, makeCanvas, spec: p });
+      const built = PROPS[p.kit](THREE, { glow, Vox, tint, makeCanvas, spec: p, near: a.set.marks[p.mark] && nearOf(a.set, a.spec, name) });
       const mark = a.set.marks[p.mark];
       if (!mark) throw new Error(`No mark "${p.mark}" in the ${a.spec.set} scene (for ${name}).`);
       built.group.position.set(...mark.pos);
@@ -1054,6 +1065,24 @@
     depth.renderOrder = 1.9; light.renderOrder = 2; depth.userData.ignoreBounds = light.userData.ignoreBounds = true;
     g.add(depth, light); return g;
   }
+  /** The white shine in each eye of a still figure (the thumbnails): [{ x, y, z, w, h }] in his voxels, the middle of each
+   *  shine. The highest pair of eyes is his own; a baby in someone's arms, lying on his side, has one block over the other. */
+  function eyeShines(cells, eyes) {
+    const e = String(eyes || "#2a1a10").toLowerCase(), has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`)), out = [], blobs = [];
+    const open = new Map(cells.filter((c) => String(c[3]).toLowerCase() === e && !has.has(`${c[0]},${c[1]},${c[2] + 1}`)).map((c) => [`${c[0]},${c[1]},${c[2]}`, c]));
+    while (open.size) {
+      const todo = [open.values().next().value], b = [];
+      while (todo.length) { const c = todo.pop(), k = `${c[0]},${c[1]},${c[2]}`; if (!open.delete(k)) continue; b.push(c); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = open.get(`${c[0] + dx},${c[1] + dy},${c[2]}`); if (n) todo.push(n); } }
+      const xs = b.map((c) => c[0]), ys = b.map((c) => c[1]), x0 = Math.min(...xs) - 0.5, y0 = Math.min(...ys) - 0.5, w = Math.max(...xs) + 0.5 - x0, h = Math.max(...ys) + 0.5 - y0;
+      if (w <= 2 && h <= 2 && b.length === w * h) blobs.push({ x0, y0, w, h, z: b[0][2] + 0.5 });
+    }
+    const pairs = (ok) => blobs.flatMap((a, i) => blobs.slice(i + 1).filter((b) => a.z === b.z && a.w === b.w && a.h === b.h && ok(a, b)).map((b) => [a, b]));
+    const own = pairs((a, b) => a.y0 === b.y0 && Math.abs(a.x0 - b.x0) > a.w && Math.abs(a.x0 - b.x0) <= 3 * a.w).sort((p, q) => q[0].y0 - p[0].y0)[0];
+    for (const b of own || []) out.push({ x: b.x0 + 0.72 * b.w, y: b.y0 + 0.74 * b.h, z: b.z, w: 0.3 * b.w, h: 0.3 * b.h });
+    const baby = own && pairs((a, b) => a.x0 === b.x0 && Math.abs(a.y0 - b.y0) === 2 * a.h && Math.max(a.y0, b.y0) < own[0].y0 - own[0].h)[0];
+    for (const b of baby || []) out.push({ x: b.x0 + 0.74 * b.w, y: b.y0 + 0.28 * b.h, z: b.z, w: 0.3 * b.w, h: 0.3 * b.h });
+    return out;
+  }
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
     let frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     // `bob: true` on a cast entry: his idle moves (a flame) but the head never dips, so each frame is followed by its bob
@@ -1078,15 +1107,35 @@
       let face = null;
       if (flat) { cells = cells.map(([x, y, z, ...q]) => [x, -z, y, ...q]); face = new THREE.Group(); face.rotation.x = -Math.PI / 2; mesh.add(face); }
       const topAll = Math.max(...cells.map((c) => c[1])), big = tall > 12 ? 2 : 1, low = (c) => String(c[3]).toLowerCase();
-      const ec = cells.filter((c) => low(c) === eyeCol && c[1] > topAll - 7 * big);
+      let ec = cells.filter((c) => low(c) === eyeCol && c[1] > topAll - 7 * big);
+      // A mother with her baby in her arms has two faces (his note, Dec 22: Mary and Jesus had no eye shine). The top
+      // eyes are hers. Eyes well below them, with skin beside them, are the baby's, who lies on his side.
+      const topEye = Math.max(...ec.map((c) => c[1])), baby = flat ? [] : babyEyes(cells, cells.filter((c) => low(c) === eyeCol && c[1] < topEye - 1.5 * big));
+      if (baby.length) {
+        const zf = baby[0][2], bx = baby[0][0], hairCol = String(opts.hair || "").toLowerCase().slice(0, 7), hairOn = (s) => cells.filter((c) => c[2] === zf && low(c).slice(0, 7) === hairCol && Math.sign(c[0] - bx) === s).length;
+        const up = hairOn(1) >= hairOn(-1) ? 1 : -1, turned = (c) => [-up * c[1], up * c[0], ...c.slice(2)], g = new THREE.Group(); g.rotation.z = -up * Math.PI / 2; mesh.add(g);   // his own up is toward his hair
+        const all = split ? split.body : cells;
+        eyeFace(cells.map(turned), baby.map(turned), { host: g, oy: 0, oz: 0, inst: mesh, list: all.map(turned), big: 1 });
+        ec = ec.filter((c) => c[1] >= topEye - 1.5 * big && !has.has(`${c[0]},${c[1]},${c[2] + 1}`));     // hers: only the ones that show
+      }
       if (!ec.length || ec.length > 4 * big * big) return;
+      eyeFace(cells, ec, { host: face || (split ? mesh.userData.headPivot : mesh), oy: split ? split.neck : 0, oz: split ? split.mid : 0, inst: split ? mesh.userData.headPivot.children[0] : mesh, list: split ? split.head : cells, big, flat });
+    }
+    /** The front eyes of a baby lying on his side in someone's arms: two single blocks, one above the other, a block of skin between them. */
+    function babyEyes(cells, low) {
+      if (low.length < 2 || low.length > 8) return [];
+      const zf = Math.max(...low.map((c) => c[2])), e = low.filter((c) => c[2] === zf);
+      if (e.length !== 2 || e[0][0] !== e[1][0] || Math.abs(e[0][1] - e[1][1]) !== 2) return [];
+      return cells.some((c) => c[2] === zf && c[0] === e[0][0] && c[1] === (e[0][1] + e[1][1]) / 2) ? e : [];
+    }
+    function eyeFace(cells, ec, { host, oy, oz, inst, list, big, flat }) {
+      const low = (c) => String(c[3]).toLowerCase();
       const zf = Math.max(...ec.map((c) => c[2])), front = ec.filter((c) => c[2] === zf).sort((a, b) => a[0] - b[0]), groups = [];
       for (const c of front) { const g = groups[groups.length - 1]; if (g && c[0] - g[g.length - 1][0] <= 1) g.push(c); else groups.push([c]); }
       if (groups.length !== 2) return;
       const ymid = front.reduce((a, c) => a + c[1], 0) / front.length, xmid = front.reduce((a, c) => a + c[0], 0) / front.length;
       const near = cells.filter((c) => c[2] === zf && low(c) !== eyeCol && Math.abs(c[1] - ymid) < big).sort((a, b) => Math.abs(a[0] - xmid) - Math.abs(b[0] - xmid))[0];
       const lidCol = new THREE.Color(near ? near[3] : "#e0b080").multiplyScalar(0.86);
-      const host = face || (split ? mesh.userData.headPivot : mesh), oy = split ? split.neck : 0, oz = split ? split.mid : 0;
       for (const g of groups) {
         const xs = g.map((c) => c[0]), ys = g.map((c) => c[1]), x0 = Math.min(...xs) - 0.5, y0 = Math.min(...ys) - 0.5, w = Math.max(...xs) + 0.5 - x0, h = Math.max(...ys) + 0.5 - y0, z = (zf + 0.5 - oz) * V;
         const shine = new THREE.Mesh(plane, flatMat("#d6d6d6", 2, true)); shine.scale.set(0.3 * w * V, 0.3 * h * V, 1); shine.position.set((x0 + 0.72 * w) * V, (y0 + 0.74 * h - oy) * V, z + 0.02 * V);
@@ -1098,8 +1147,8 @@
         const sad = new THREE.Mesh(plane, flatMat(dark, 1)); sad.scale.set(w * V, 0.72 * h * V, 1); sad.position.set((x0 + 0.5 * w) * V, (y0 + 0.46 * h - oy) * V, z + 0.01 * V); sad.rotation.z = -side * 0.32; sad.visible = false;
         const tear = side < 0 ? new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ color: "#8fd0ff", transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })) : null;
         if (tear) { tear.scale.set(0.3 * w * V, 0.42 * h * V, 1); tear.position.set((x0 + 0.5 * w) * V, 0, z + 0.01 * V); tear.visible = false; }
-        const list = split ? split.head : cells, low3 = (c) => `${c[0]},${c[1]},${c[2]}`, keys = new Set(g.map(low3));
-        const eye = { shine, sad, tear, mesh: split ? host.children[0] : mesh, idx: list.map((c, j) => (keys.has(low3(c)) ? j : -1)).filter((j) => j >= 0), dark, skin: near ? near[3] : dark, x0, y0: y0 - oy, w, h, mode: false };
+        const low3 = (c) => `${c[0]},${c[1]},${c[2]}`, keys = new Set(g.map(low3));
+        const eye = { shine, sad, tear, mesh: inst, idx: list.map((c, j) => (keys.has(low3(c)) ? j : -1)).filter((j) => j >= 0), dark, skin: near ? near[3] : dark, x0, y0: y0 - oy, w, h, mode: false };
         for (const o of [shine, lid, sad, tear]) if (o) { o.userData.ignoreBounds = true; host.add(o); }
         if (flat) shine.visible = false; else lids.push(lid);
         eyeList.push(eye);
@@ -1870,7 +1919,7 @@
       furnish.plant(THREE, scene, -1.7, -2.2, { kind: "fern", pot: "#8a6a4a" });
       furnish.photo(THREE, scene, -2.35, 1.72, -2.487, { seed: 1 }); furnish.photo(THREE, scene, -1.88, 1.98, -2.487, { w: 0.22, h: 0.28, seed: 2 });
       // a lesson that hangs its own icon over the table (mark `icon`) needs that wall: Mary stands on the left shelf instead
-      const iconHung = Object.values(opts.props || {}).some((p) => p?.mark === "icon");
+      const iconHung = Object.values(opts.props || {}).some((p) => p?.mark === "icon" || p?.mark === "icon-high");
       const [mx, my] = iconHung ? [-2.0, 1.25] : [0.2, 1.72];
       furnish.shelf(THREE, scene, -2.2, 1.25, -2.495, 1.0, iconHung ? { things: false, books: false } : { seed: 1 });
       furnish.palm(THREE, scene, -0.55, 2.05, -2.494);
@@ -2113,5 +2162,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, voxFigure, haloLight, hasHalo, HALO };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, voxFigure, eyeShines, haloLight, hasHalo, HALO };
 })(typeof window !== "undefined" ? window : globalThis);
