@@ -370,9 +370,9 @@ videos:
         - {slug: simple-meal, label: Bread & cup, note: "St. Cyril: signing the bread we eat and cup we drink (shared with What Is Advent?)"}
         - {slug: holy-water-font, label: Holy water font, note: "Blessing ourselves as we enter church"}
   - {id: the-sign-of-the-cross, title: "The Sign of the Cross, Right to Left", course: pray, status: done, lesson: byzantine-rite-for-kids/04-the-sign-of-the-cross}
-  - {id: the-our-father, title: "The Our Father", course: pray, status: todo, note: "line by line"}
-  - {id: the-hail-mary, title: "The Hail Mary", course: pray, status: todo}
-  - {id: the-glory-be, title: "The Glory Be", course: pray, status: todo}
+  - {id: the-our-father, title: "The Our Father", course: pray, status: done, lesson: pray-3d/04-the-our-father, note: "approved Dec 23, 2026"}
+  - {id: the-hail-mary, title: "The Hail Mary", course: pray, status: done, lesson: pray-3d/05-the-hail-mary, note: "approved Dec 23, 2026"}
+  - {id: the-glory-be, title: "The Glory Be", course: pray, status: done, lesson: pray-3d/06-the-glory-be, note: "approved Dec 23, 2026"}
   - {id: the-jesus-prayer, title: "The Jesus Prayer", course: pray, status: todo}
   - {id: the-rosary, title: "The Rosary", course: pray, status: todo}
   - {id: morning-and-night-prayers, title: "Morning and Night Prayers", course: pray, status: todo}
