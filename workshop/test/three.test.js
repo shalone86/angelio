@@ -433,7 +433,7 @@ test("3D speech check: what Whisper hears against the script, word by word; mark
   assert.deepEqual(differences(sounds("Christ himself, our Saviour, at this hour"), sounds("Christ Himself, our Savior, at this hour.")), []);
   // the voice itself: a "sentence" with nothing to say (the "..." of a shortened quotation) is a pause, never sent to a voice
   const py = fs.readFileSync(path.join(THREE, "voice.py"), "utf8");
-  assert.match(py, /for x in sentences\(t\) if not silent\(x\)/);
+  assert.match(py, /if not silent\(x\):\s+by\.setdefault\(who/);          // whoever talks, the "..." goes to no voice
   assert.match(py, /if silent\(sent\):/);
 });
 

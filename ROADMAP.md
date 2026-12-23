@@ -167,6 +167,12 @@ saints, popes and seasonal extras beyond that are a bonus shelf. Music stays ope
 - **A host for each section, and a "whole Catechism" place (owner, Dec 19, 2026; a note, to work out with him later):**
   - Each section of the Catechism series gets its own host: What We Believe, How We Worship, How We Live, How We Pray,
     and Church History (the five courses in `workshop/plan/videos.yml`). Sometimes the host is a monk or a nun.
+  - Church History is four era series, each with its own finish line, all hosted by Grandpa (his picks, Dec 23, 2026):
+    Early Church (8 stops), Middle Ages (8), Missions and Reform (5), Modern (6). Grandpa tells each like family history,
+    with one guest per era (computer voice, no names yet; 2 men and 2 women, 2 East and 2 West): a desert mother in
+    Egypt, an Irish monk scribe, a mission sister in Mexico after Guadalupe, and a Greek Catholic monk keeping the faith
+    in secret under communism (a monk, not a priest, so it doesn't sound like church authority). The stops stay one
+    list in time order, so the timeline game still runs across all 27. In `workshop/plan/videos.yml`.
   - Watch & Sing gets a new tab for learning the whole Catechism in order. Like Today's Lesson, parents should reach it
     in one tap from the Watch page, and maybe from the home page too.
   - It also gets its own section, like courses: each section of the Catechism is a course of its own.

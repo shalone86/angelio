@@ -1,5 +1,6 @@
 // The icon screen of a Byzantine church with every icon painted in full, block by block, for a lesson that looks at the
 // icons themselves (his note, Dec 23, 2026: "not all the time in all videos, but specifically for this scene").
+//   LessonCore.paintedIcon(THREE, name, w): one of them, for a wall or a stand (the side walls: eight saints and the feasts).
 // He liked them so much that every Byzantine church has them now: SETS["byzantine-church"] (east.js) hangs them itself.
 //   LessonCore.iconScreen(THREE, scene): puts them on the screen. The page loads this kit with `east` and `mary` (kitNames).
 //   Big icons, left to right: Saint Nicholas, the Theotokos, the holy doors, Jesus, Saint John the Baptist.
@@ -15,6 +16,7 @@
   const pick = (a, x, y) => a[Math.floor(hash(x, y, a.length) * a.length)];
   const GOLD = ["#dcae48", "#d6a640", "#e2b652"], LINE = "#ffd75e", EYE = "#1e1410", RED = "#a83a2a", SKIN = "#d8a878";
 
+  const shade = (c, k = 0.74) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
   /** A panel: the carved frame `f` wide, the gold ground, and what is painted on it (x from the left, y from the bottom). */
   const panel = (W, H, f) => {
     const v = new Vox(), P = (x, y, c, z = 1) => { x = Math.round(x); y = Math.round(y); if (x >= f && y >= f && x < W - f && y < H - f) v.set(x - (W >> 1), y, z, c); };
@@ -89,27 +91,27 @@
   // ───────── the big icons: 54 x 70, the size of the Theotokos of mary.js ─────────
   const LETTER = { I: ["###", ".#.", ".#.", ".#.", "###"], C: [".##", "#..", "#..", "#..", ".##"], X: ["#.#", "#.#", ".#.", "#.#", "#.#"] };
   const big = (o) => {
-    const a = panel(54, 70, 4), { P, area, disc } = a, CX = 27, CY = 46;
+    const a = panel(54, 70, 4), skin = o.skin || SKIN, dim = o.skin ? shade(o.skin, 0.82) : "#c08e60", { P, area, disc } = a, CX = 27, CY = 46;
     disc(CX, CY, 17.6, 17.6, "#f6d878", 0, RED);
     if (o.cross) for (let i = -16; i <= 16; i++) for (const k of [-1, 0, 1]) { if (i > 0) P(CX + k, CY + i, "#b8482e", 0); P(CX + i, CY + k, "#b8482e", 0); }
     // the shoulders and the robe, its folds, the cloak over one shoulder
     for (let y = 4; y <= 35; y++) { const half = Math.min(22, y > 31 ? 8 + (35 - y) * 2 : 14 + (32 - y) * 0.55); for (let x = -Math.round(half); x <= half; x++) {
       const over = o.cloak && o.cloakOn(x, y), fold = (x * 2 + y + 90) % 11 === 0 || (x * 2 - y + 120) % 17 === 0, edge = o.cloak && !over && (o.cloakOn(x + 1, y) || o.cloakOn(x - 1, y));
       P(CX + x, y, edge ? LINE : pick(over ? o.cloak : o.robe, (x + 60) >> 1, y >> 1), over ? 2 : 1); if (fold && !edge) P(CX + x, y, over ? o.cloakFold : o.fold, over ? 2 : 1); } }
-    area(CX - 4, 31, CX + 4, 37, "#b98a5c", 2);                                                             // the neck
+    area(CX - 4, 31, CX + 4, 37, dim, 2);                                                             // the neck
     // the hair, the face, the beard: a plain block face, two dark eyes with their shine, no mouth
     if (o.long) for (let y = 28; y <= 47; y++) for (const s of [-1, 1]) area(CX + (s < 0 ? -11 : 8), y, CX + (s < 0 ? -8 : 11), y, (x) => ((x + (y >> 2)) % 3 === 0 ? o.hairDark : o.hair), 2);
     area(CX - 10, 41, CX + 10, 57, (x, y) => (hash(x, y >> 2) < 0.25 ? o.hairDark : o.hair), 2); area(CX - 8, 58, CX + 8, 59, o.hair, 2);
-    area(CX - 8, 38, CX + 8, o.brow ?? 53, SKIN, 3); if (o.brow > 54) area(CX - 5, 56, CX + 5, o.brow, SKIN, 3);
-    area(CX - 8, 38, CX - 8, 52, "#c08e60", 3); area(CX + 8, 38, CX + 8, 52, "#c08e60", 3);
+    area(CX - 8, 38, CX + 8, o.brow ?? 53, skin, 3); if (o.brow > 54) area(CX - 5, 56, CX + 5, o.brow, skin, 3);
+    area(CX - 8, 38, CX - 8, 52, dim, 3); area(CX + 8, 38, CX + 8, 52, dim, 3);
     for (let y = o.beard; y <= 42; y++) { const w = y < 36 ? 8 - (36 - y) * 1.3 : 9; for (let x = -Math.round(w); x <= w; x++) P(CX + x, y, hash(x, y >> 1) < 0.25 ? o.hairDark : o.hair, 3); }
     area(CX - 9, 42, CX - 8, 47, o.hair, 3); area(CX + 8, 42, CX + 9, 47, o.hair, 3);
     for (const s of [-1, 1]) { const x0 = s < 0 ? CX - 5 : CX + 3; area(x0, 45, x0 + 2, 48, EYE, 3); P(x0 + 2, 48, "#ffffff", 3); area(x0, 50, x0 + 2, 50, o.hairDark, 3); }
-    area(CX, 44, CX, 47, "#c08e60", 3);
-    return Object.assign(a, { CX, CY });
+    area(CX, 44, CX, 47, dim, 3);
+    return Object.assign(a, { CX, CY, skin });
   };
-  const hand = ({ area }, x, y, sleeve) => { area(x - 3, y - 7, x + 3, y - 3, sleeve, 3); area(x - 3, y - 3, x + 3, y - 3, LINE, 3); area(x - 2, y - 2, x + 2, y + 2, SKIN, 3); area(x - 2, y + 3, x - 1, y + 8, SKIN, 3); area(x, y + 3, x + 1, y + 7, "#cc9a6a", 3); area(x + 3, y, x + 3, y + 3, SKIN, 3); };   // raised to bless
-  const book = ({ area, P }, x, y) => { area(x, y, x + 12, y + 16, "#a8202c", 3); area(x, y, x + 12, y, LINE, 3); area(x, y + 16, x + 12, y + 16, LINE, 3); area(x, y, x, y + 16, LINE, 3); area(x + 12, y, x + 12, y + 16, LINE, 3); area(x + 6, y + 3, x + 6, y + 13, LINE, 3); area(x + 3, y + 9, x + 9, y + 9, LINE, 3); for (const [i, j] of [[2, 2], [10, 2], [2, 14], [10, 14]]) P(x + i, y + j, "#58ace8", 3); area(x + 13, y + 4, x + 14, y + 7, SKIN, 3); area(x + 2, y - 2, x + 10, y - 1, SKIN, 3); };
+  const hand = ({ area, skin = SKIN }, x, y, sleeve) => { area(x - 3, y - 7, x + 3, y - 3, sleeve, 3); area(x - 3, y - 3, x + 3, y - 3, LINE, 3); area(x - 2, y - 2, x + 2, y + 2, skin, 3); area(x - 2, y + 3, x - 1, y + 8, skin, 3); area(x, y + 3, x + 1, y + 7, shade(skin, 0.9), 3); area(x + 3, y, x + 3, y + 3, skin, 3); };   // raised to bless
+  const book = ({ area, P, skin = SKIN }, x, y) => { area(x, y, x + 12, y + 16, "#a8202c", 3); area(x, y, x + 12, y, LINE, 3); area(x, y + 16, x + 12, y + 16, LINE, 3); area(x, y, x, y + 16, LINE, 3); area(x + 12, y, x + 12, y + 16, LINE, 3); area(x + 6, y + 3, x + 6, y + 13, LINE, 3); area(x + 3, y + 9, x + 9, y + 9, LINE, 3); for (const [i, j] of [[2, 2], [10, 2], [2, 14], [10, 14]]) P(x + i, y + j, "#58ace8", 3); area(x + 13, y + 4, x + 14, y + 7, skin, 3); area(x + 2, y - 2, x + 10, y - 1, skin, 3); };
   const write = ({ P }, word, x0, y0) => [...word].forEach((l, k) => LETTER[l].forEach((r, j) => [...r].forEach((c, i) => { if (c === "#") P(x0 + k * 4 + i, y0 - j, "#8a1c24", 1); })));
 
   const christ = () => { const a = big({ cross: true, long: true, hair: "#4a2c18", hairDark: "#3a2010", beard: 33, robe: ["#8a1c24", "#80181f", "#92222a"], fold: "#661118", cloak: ["#2a4f8f", "#264882", "#2f5698"], cloakFold: "#1c3868", cloakOn: (x, y) => x > 3 + (y - 20) * 0.35 });
@@ -125,6 +127,25 @@
     a.area(8, 5, 9, 58, "#8a5a2e", 2); a.area(4, 51, 13, 52, "#8a5a2e", 2); hand(a, 14, 16, ["#a87a48", "#9a6e3e"]);                                                               // his staff with a cross
     a.area(34, 6, 44, 21, "#fbf6e6", 3); for (let y = 8; y <= 19; y += 3) a.area(36, y, 42, y, "#8a6a4a", 3); a.area(33, 5, 45, 5, "#d8c8a0", 3); a.area(33, 22, 45, 22, "#d8c8a0", 3); a.area(45, 11, 46, 15, SKIN, 3); return a.v; };
 
+  // ───────── the saints on the side walls ─────────
+  const omophorion = (a) => { for (let y = 4; y <= 33; y++) { for (const s of [-1, 1]) if (y > 20) a.area(Math.round(a.CX + s * (y - 19) * 0.8) - 3, y, Math.round(a.CX + s * (y - 19) * 0.8) + 3, y, "#f6f1e4", 2); if (y <= 22) a.area(a.CX - 4, y, a.CX + 3, y, y === 5 || y === 7 ? "#2a1a10" : "#f6f1e4", 2); } for (const [x, y] of [[a.CX - 1, 15], [a.CX - 9, 28], [a.CX + 9, 28]]) { a.area(x, y - 3, x + 1, y + 3, "#2a1a10", 3); a.area(x - 2, y, x + 3, y + 1, "#2a1a10", 3); } };
+  const smallCross = (a, x, y, c = LINE) => { a.area(x, y, x + 1, y + 13, c, 3); a.area(x - 3, y + 8, x + 4, y + 9, c, 3); a.area(x - 2, y - 2, x + 3, y + 2, a.skin, 3); };                       // a martyr's cross, held
+  const crown = (a) => { a.area(a.CX - 9, 56, a.CX + 9, 60, LINE, 3); for (const x of [-9, -4, 0, 4, 9]) a.area(a.CX + x, 61, a.CX + x, 62, LINE, 3); for (const [x, c] of [[-6, "#a8202c"], [0, "#58ace8"], [6, "#a8202c"]]) a.area(a.CX + x, 58, a.CX + x + 1, 59, c, 3); };
+  const over = (x, y) => x > 2 + (y - 20) * 0.35;
+  const SAINTS = {
+    peter: () => { const a = big({ hair: "#b8b2a6", hairDark: "#96907f", beard: 34, robe: ["#2f6a8a", "#296080", "#377596"], fold: "#1e4a64", cloak: ["#c89a30", "#bc8f2a", "#d2a43a"], cloakFold: "#94701e", cloakOn: over }); hand(a, 13, 15, ["#2f6a8a", "#296080"]);
+      for (const k of [0, 5]) { a.area(35 + k, 8, 36 + k, 22, k ? "#cdd3dc" : LINE, 3); a.area(33 + k, 20, 38 + k, 24, k ? "#cdd3dc" : LINE, 3); a.area(35 + k, 21, 36 + k, 23, "#8a6a20", 3); a.area(37 + k, 8, 38 + k, 9, k ? "#cdd3dc" : LINE, 3); a.area(37 + k, 12, 38 + k, 13, k ? "#cdd3dc" : LINE, 3); } a.area(33, 14, 43, 17, a.skin, 3); return a.v; },      // the two keys
+    paul: () => { const a = big({ hair: "#3a2414", hairDark: "#281608", beard: 28, brow: 57, robe: ["#2f5a4a", "#295043", "#376554"], fold: "#1d3c31", cloak: ["#9a2f36", "#8e2930", "#a5383f"], cloakFold: "#6c1d23", cloakOn: over }); hand(a, 13, 15, ["#2f5a4a", "#295043"]); book(a, 32, 7); return a.v; },
+    basil: () => { const a = big({ hair: "#2e1c10", hairDark: "#1e1008", beard: 24, robe: ["#f0e8d4", "#e8dfc8", "#f6efde"], fold: "#cbbf9f" }); omophorion(a); hand(a, 12, 14, ["#f0e8d4", "#e8dfc8"]); book(a, 34, 6); return a.v; },
+    michael: () => { const a = big({ hair: "#7a4a22", hairDark: "#5e3616", long: true, robe: ["#2a4f8f", "#264882", "#2f5698"], fold: "#1c3868", cloak: ["#b8342e", "#aa2d28", "#c43e36"], cloakFold: "#80201c", cloakOn: over });
+      for (const s of [-1, 1]) for (let i = 0; i < 8; i++) { const x = s < 0 ? 13 - i : 41 + i; a.area(x, 12 + i, x, 40 + (i < 5 ? i * 2 : 16 - i * 2), i % 3 === 1 ? "#a8743f" : "#e6cf9a", 1); }
+      a.area(a.CX - 9, 55, a.CX + 9, 56, LINE, 3); a.area(12, 5, 13, 40, "#8a5a2e", 3); a.area(11, 41, 14, 46, "#cdd3dc", 3); a.area(9, 18, 15, 22, a.skin, 3); a.disc(40, 16, 6.4, 6.4, "#58ace8", 3, LINE); a.area(40, 12, 40, 20, LINE, 3); a.area(37, 17, 43, 17, LINE, 3); return a.v; },
+    george: () => { const a = big({ hair: "#6a3f1e", hairDark: "#4e2c12", robe: ["#b8902a", "#aa8424", "#c49c34"], fold: "#856418", cloak: ["#b8342e", "#aa2d28", "#c43e36"], cloakFold: "#80201c", cloakOn: over }); for (let y = 6; y < 30; y += 4) for (let x = -14; x < 2; x += 4) a.area(a.CX + x, y, a.CX + x + 1, y + 1, LINE, 1); a.area(42, 5, 43, 60, "#8a5a2e", 3); a.area(41, 58, 44, 62, "#cdd3dc", 3); a.area(39, 16, 45, 20, a.skin, 3); smallCross(a, 14, 14); return a.v; },
+    catherine: () => { const a = big({ hair: "#3a2010", hairDark: "#28140a", long: true, skin: "#b07a4a", robe: ["#2f7a5a", "#296e50", "#378665"], fold: "#1e533c", cloak: ["#a8342e", "#9a2d28", "#b43e36"], cloakFold: "#74201c", cloakOn: (x, y) => Math.abs(x) > 6 + (30 - y) * 0.25 }); crown(a); smallCross(a, 14, 14); book(a, 32, 7); return a.v; },
+    olga: () => { const a = big({ hair: "#f4efe2", hairDark: "#ddd4be", long: true, robe: ["#2a4f8f", "#264882", "#2f5698"], fold: "#1c3868", cloak: ["#c89a30", "#bc8f2a", "#d2a43a"], cloakFold: "#94701e", cloakOn: (x, y) => Math.abs(x) > 6 + (30 - y) * 0.25 }); crown(a); smallCross(a, 14, 14); a.area(34, 9, 45, 16, "#e8dfc8", 3); a.area(38, 17, 41, 21, "#e8dfc8", 3); a.area(36, 17, 43, 17, "#a8432f", 3); a.area(39, 22, 40, 26, LINE, 3); a.area(38, 24, 41, 24, LINE, 3); a.area(35, 6, 44, 8, a.skin, 3); return a.v; },   // she holds a little church
+    moses: () => { const a = big({ hair: "#e4dfd2", hairDark: "#c2bcac", beard: 33, skin: "#6a4024", robe: ["#5a4632", "#523f2c", "#634e39"], fold: "#3c2d1f", cloak: ["#2c2a30", "#26242a", "#343238"], cloakFold: "#17161a", cloakOn: (x, y) => Math.abs(x) > 5 + (30 - y) * 0.2 }); hand(a, 13, 15, ["#5a4632", "#523f2c"]); a.area(34, 6, 44, 21, "#fbf6e6", 3); for (let y = 8; y <= 19; y += 3) a.area(36, y, 42, y, "#8a6a4a", 3); a.area(33, 5, 45, 5, "#d8c8a0", 3); a.area(33, 22, 45, 22, "#d8c8a0", 3); a.area(45, 11, 46, 15, a.skin, 3); return a.v; },
+  };
+
   // ───────── the feasts: 38 x 50 ─────────
   const LOOK = { jesus: { hair: "#4a2c18", beard: true, long: true, cross: true, robe: ["#8a1c24", "#92222a"], cloak: ["#2a4f8f", "#2f5698"] }, mary: { veil: ["#7b2333", "#822838"], robe: ["#2a4f8f", "#264882"] }, angel: { hair: "#8a5a2a", robe: ["#f4efe2", "#e8dfc8"], cloak: ["#c8a030", "#d8b040"], wings: true } };
   /** A person: feet at y, the head's middle at cx. `h`: how tall the robe is. */
@@ -138,7 +159,6 @@
     if (o.beard) { area(cx - 3, hy - (o.beardLong ? 2 : 1), cx + 2, hy + 1, o.hair, z + 2); }
     for (const x of [cx - 3, cx + 1]) { area(x, hy + 2, x + 1, hy + 3, EYE, z + 2); P(x + 1, hy + 3, "#ffffff", z + 2); }
   };
-  const shade = (c, k = 0.74) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
   const arm = (a, x0, y0, x1, y1, c, z = 3) => { a.line(x0, y0, x1, y1, c, z, 2); a.area(x1, y1, x1 + 1, y1 + 1, SKIN, z); };
   const dove = (a, x, y) => { a.disc(x, y, 4.6, 4.6, "#cfe4fb", 1, "#6aa2e0"); a.area(x - 3, y, x + 3, y, "#ffffff", 2); a.area(x - 1, y - 2, x + 1, y + 2, "#ffffff", 2); };
   const rock = (a, y0, y1, l, r, c = ["#a8875a", "#9c7a4e", "#b49468"]) => { for (let y = y0; y <= y1; y++) for (let x = Math.round(l(y)); x <= r(y); x++) a.P(x, y, (x + y * 2) % 9 === 0 ? shade(c[0]) : pick(c, x >> 1, y >> 1), 1); };
@@ -207,7 +227,7 @@
     a.area(49, 15, 53, 16, "#dba05e", 10); a.area(50, 17, 52, 17, "#e6b070", 10); a.area(59, 15, 61, 15, LINE, 10); a.P(60, 16, LINE, 10); a.area(58, 17, 62, 20, LINE, 10); a.area(59, 20, 61, 20, "#6a1428", 10);
     arm(a, 50, 21, 50, 19, "#8a1c24", 11); arm(a, 60, 23, 59, 22, "#2a4f8f", 11); }, 110);
 
-  const ALL = { "icon-christ-teacher": christ, "icon-saint-nicholas": nicholas, "icon-john-baptist": baptist, ...Object.fromEntries(Object.entries(FEASTS).map(([k, f]) => [`icon-${k}`, f])), "icon-mystical-supper": supper };
+  const ALL = { "icon-christ-teacher": christ, "icon-saint-nicholas": nicholas, "icon-john-baptist": baptist, ...Object.fromEntries(Object.entries(FEASTS).map(([k, f]) => [`icon-${k}`, f])), "icon-mystical-supper": supper, ...Object.fromEntries(Object.entries(SAINTS).map(([k, f]) => [`icon-saint-${k}`, f])) };
   for (const [name, vox] of Object.entries(ALL)) { PROPS[name] = (THREE, { spec } = {}) => { const group = new THREE.Group(); group.add(vox().mesh(THREE, spec?.v ?? 0.02)); return { group }; }; PROPS[name].vox = vox; }
 
   /** One picture made from an icon's blocks: `S` dots for each, light along the top and left edges, shade beside whatever stands higher. */
@@ -216,15 +236,17 @@
   const paintPicture = (THREE, vox, S) => {
     const top = new Map(); let x0 = 1e9, x1 = -1e9, y1 = 0;
     for (const [x, y, z, c] of vox.m.values()) { const k = x * 1000 + y, t = top.get(k); if (!t || t[0] <= z) top.set(k, [z, c]); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-    const W = x1 - x0 + 1, H = y1 + 1, data = new Uint8Array(W * S * H * S * 4), z = (x, y) => top.get(x * 1000 + y)?.[0] ?? -1;
+    const W = x1 - x0 + 1, H = y1 + 1, data = new Uint8Array(W * S * H * S * 4), dots = new Uint8ClampedArray(data.buffer), z = (x, y) => top.get(x * 1000 + y)?.[0] ?? -1;
     for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
-      const t = top.get((x + x0) * 1000 + y); if (!t) continue; const rgb = [1, 3, 5].map((i) => parseInt(t[1].slice(i, i + 2), 16)), up = z(x + x0, y + 1) > t[0], left = z(x + x0 - 1, y) > t[0];
+      const t = top.get((x + x0) * 1000 + y); if (!t) continue; const n = parseInt(t[1].slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, up = z(x + x0, y + 1) > t[0], left = z(x + x0 - 1, y) > t[0];
       for (let i = 0; i < S; i++) for (let j = 0; j < S; j++) {
         let k = 1; if (j === S - 1) k = up ? 0.62 : 1.1; else if (i === 0) k = left ? 0.7 : 1.06; else if (j === 0 || i === S - 1) k = 0.9; else if (up && j >= S - 2) k = 0.8;
-        const o = ((y * S + j) * W * S + x * S + i) * 4; for (let n = 0; n < 3; n++) data[o + n] = Math.min(255, rgb[n] * k); data[o + 3] = 255; } }
+        const o = ((y * S + j) * W * S + x * S + i) * 4; dots[o] = r * k; dots[o + 1] = g * k; dots[o + 2] = b * k; dots[o + 3] = 255; } }
     const tex = new THREE.DataTexture(data, W * S, H * S, THREE.RGBAFormat); tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true; tex.anisotropy = 4; tex.needsUpdate = true;
     return { tex, W, H };
   };
+  /** One painted icon as a flat picture `w` wide, its bottom edge at 0, facing us: for a wall or a stand. */
+  Core.paintedIcon = (THREE, name, w, S = 4) => { const { tex, W, H } = picture(THREE, name, PROPS[name].vox, S), h = w * H / W, m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.16, color: "#f4f0ea" })); m.position.y = h / 2; m.receiveShadow = true; const g = new THREE.Group(); g.add(m); return g; };
   Core.iconScreen = (THREE, scene) => {
     const Z = -2.83, box = (w, h, d, c, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: c })); m.position.set(x, y, z); m.receiveShadow = true; scene.add(m); };
     const hang = (name, draw, w, x, y, S) => { const { tex, W, H } = picture(THREE, name, draw, S), h = w * H / W; box(w, h, 0.05, "#5a341c", x, y + h / 2, Z);
@@ -233,6 +255,6 @@
     box(1.84, 0.8, 0.05, "#6e4526", 0, 2.5, Z - 0.07);
     [[nicholas, -3.025], [PROPS["theotokos-icon"].vox, -1.675], [christ, 1.675], [baptist, 3.025]].forEach(([draw, x]) => hang("big" + x, draw, 1.12, x, 0.36, 6));
     const row = ["annunciation", "nativity", "meeting", "theophany", "transfiguration", "crucifixion", "resurrection", "pentecost"], X = [-3.325, -2.725, -1.975, -1.375, 1.375, 1.975, 2.725, 3.325];
-    row.forEach((k, i) => hang(k, FEASTS[k], 0.57, X[i], 2.125, 8)); hang("supper", supper, 1.65, 0, 2.125, 8);
+    row.forEach((k, i) => hang("icon-" + k, FEASTS[k], 0.57, X[i], 2.125, 8)); hang("supper", supper, 1.65, 0, 2.125, 8);
   };
 })(typeof window !== "undefined" ? window : globalThis);

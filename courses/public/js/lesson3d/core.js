@@ -110,6 +110,21 @@
     for (const c of f) if (c[1] === row && c[2] !== zb && !M.has(key(c[0], row - 1, c[2]))) M.set(key(c[0], row - 1, c[2]), [c[0], row - 1, ...c.slice(2)]);   // an arm in front or behind, a lock of hair
     return [...M.values()];
   }
+  /** A step made from a standing or bobbing frame, the way his own walk models are drawn (joseph-walk): one foot a block
+   *  forward and the other a block back, the hands swinging the other way. side: 1 or -1. Null when his feet aren't found. */
+  function strideOf(f, eyes, side) {
+    const e = String(eyes || "").toLowerCase(), E = e && f ? f.filter((c) => String(c[3]).toLowerCase() === e) : [];
+    if (!E.length || E.length > 4) return null;
+    const X = E.map((c) => c[0]), cX = (Math.min(...X) + Math.max(...X)) / 2, zb = Math.max(...E.map((c) => c[2])) - 1, y0 = Math.min(...f.map((c) => c[1])), key = (x, y, z) => `${x},${y},${z}`;
+    const M = new Map(f.map((c) => [key(c[0], c[1], c[2]), c]));
+    if (!M.has(key(cX - 1, y0, zb)) || !M.has(key(cX + 1, y0, zb)) || M.has(key(cX - 2, y0, zb)) || M.has(key(cX + 2, y0, zb))) return null;
+    const move = (dx, y, dz) => { const c = M.get(key(cX + dx, y, zb)), to = key(cX + dx, y, zb + dz); if (!c || M.has(to)) return; M.delete(key(cX + dx, y, zb)); M.set(to, [c[0], y, zb + dz, ...c.slice(3)]); };
+    for (const s of [-1, 1]) {
+      move(s, y0, s * side);
+      if (!M.has(key(cX + 2 * s, y0 + 2, zb + 1)) && !M.has(key(cX + 3 * s, y0 + 1, zb))) move(2 * s, y0 + 1, -s * side);   // a hand with something in it stays
+    }
+    return [...M.values()];
+  }
   /** Is this a grown-up's body? From his stand frame: eyes to the floor. */
   const grownUp = (f, eyes) => { const e = String(eyes || "").toLowerCase(), E = f.filter((c) => String(c[3]).toLowerCase() === e); return !E.length || Math.max(...E.map((c) => c[1])) - Math.min(...f.map((c) => c[1])) >= 5; };
   function sheetFrames(list, eyes) {
@@ -241,7 +256,7 @@
       // (a quotation that takes the whole picture, `quotes: motion`, stays a moment after its last word: its source comes in then)
       const rest = lesson.quotes === "motion" && s.quote && s.quote.motion !== "off" ? 1.9 : 0.5;
       const dur = A ? spoken + auto + (n - 1) * gap + (A.hold ?? 3) : Math.max(spoken + (s.pad ?? rest), s.hold ?? 0);
-      const sec = { id: s.id, t0: t, t1: t + dur, words, spoken, audio: s.audio, say: s.say, quote: s.quote, src: s, recapOf: s.recapOf };
+      const sec = { id: s.id, t0: t, t1: t + dur, words, spoken, audio: s.audio, say: s.say, quote: s.quote, src: s, recapOf: s.recapOf, speaks: (s.speaks || []).map(([a, b, who, as]) => [t + a, t + b, who, as]) };
       if (s.recap === "all") recapAt = t;
       if (A) {
         const steps = [];
@@ -640,7 +655,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, walks: tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -649,9 +664,9 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, walks: tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
-      cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground };
+      cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
     }
 
     // the parts a cue can turn on: "wreath.candle1", "window.dawn"
@@ -712,14 +727,20 @@
 
     /** Everything that depends on t (and only on t). */
     function state(t) {
-      const st = { t, camFrom: null, camTo: null, camK: 1, shown: {}, on: {}, placed: {}, written: {}, pictures: {}, holds: {}, card: null, section: null, ask: null };
+      const st = { t, camFrom: null, camTo: null, camK: 1, shown: {}, on: {}, placed: {}, written: {}, pictures: {}, holds: {}, card: null, section: null, ask: null, soft: {}, swap: {} };
       let camPrev = null, camCur = null;
       for (const c of tl.cues) {
         if (c.t > t) break;
         if (c.camera) { camPrev = camCur; camCur = c; }
         if (c.go) { st.place = c.go === "home" ? null : c.go; st.placeAt = c.t; }
-        if (c.show) for (const n of [].concat(c.show)) st.shown[n] = c.t;
-        if (c.hide) for (const n of [].concat(c.hide)) st.shown[n] = -c.t;
+        if (c.show) for (const n of [].concat(c.show)) { st.shown[n] = c.t; st.swap[n] = !!c.hide; }
+        // People who leave shrink away, never just vanish (his note, Dec 23). At once only where nobody sees it: a cut, another
+        // place, or a swap (`hide` and `show` in one cue: the same man in another body).
+        if (c.hide) for (const n of [].concat(c.hide)) {
+          const was = st.shown[n], seen = was == null ? !cast[n]?.spec.hidden : was >= 0;
+          if (seen) st.soft[n] = !(c.go || c.show || (c.camera && (c.ease ?? 1.4) < 0.1));
+          if (seen || was == null) st.shown[n] = -c.t;
+        }
         if (c.light) for (const n of [].concat(c.light)) st.on[n] = c.t;          // one part, or a list of them
         // `holds: { bread: kid }`: the thing (a prop, or one a set offers as `held`) stays in that person's hand (his
         // #00FF00 voxel in a hold pose) until `holds: { bread: none }`
@@ -782,16 +803,16 @@
       for (const [name, a] of Object.entries(cast)) {
         const at = st.shown[name];
         let vis = 1;
-        if (a.spec.hidden) vis = at != null && at >= 0 ? clamp((t - at) / 0.45) : 0;
-        else if (at != null && at < 0) vis = 0;
+        if (at != null && at < 0) vis = st.soft[name] ? 1 - clamp((t + at) / 0.6) : 0;
+        else if (a.spec.hidden) vis = at != null ? clamp((t - at) / (st.swap[name] ? 0.45 : 0.7)) : 0;
         a.group.visible = vis > 0;
         const s = actorAt(name, t);
         a.group.position.set(s.pos[0], s.pos[1] ?? 0, s.pos[2]);
         a.group.rotation.order = "YXZ";
         a.group.rotation.y = s.face;
         a.group.rotation.x = s.tilt || 0;
-        a.group.scale.setScalar(vis < 1 ? 0.5 + 0.5 * smooth(vis) : 1);
-        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev, t - s.poseAt);
+        a.group.scale.setScalar(vis >= 1 ? 1 : st.swap[name] && at >= 0 ? 0.5 + 0.5 * smooth(vis) : Math.max(0.02, smooth(vis)));
+        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev, t - s.poseAt, Object.values(st.holds).some((h) => h.who === name));
         const sway = still || a.spec.head === false ? 0 : 1;
         // Standing still (his picks, Dec 21, 2026), all from the clock, each person at his own moment: he breathes
         // (children a little faster); standing, he leans his weight to one side now and then; and, sparingly ("not to
@@ -850,6 +871,12 @@
     function target(key) {
       const [prop, part] = key.split(".");
       return props[prop] && props[prop].hits && props[prop].hits[part];
+    }
+    /** Who on stage now is the one talking: `who` is a name in voice.cast; the same person is `martha` at home and
+     *  `martha-r` on the road. `as`: the name he goes by on stage, if it's another (voice.cast `on_stage`). */
+    function speaker(who, st, as = who) {
+      const here = (n) => (cast[n].place || null) === (st.place || null) && cast[n].group.visible;
+      return Object.keys(cast).find((n) => n === as && here(n)) ?? Object.keys(cast).find((n) => (n.startsWith(`${as}-`) || n.endsWith(`-${as}`)) && here(n)) ?? null;
     }
     /** A point in the scene for the overlay: where to draw a label or a hint ring. */
     function anchor(key) {
@@ -928,7 +955,7 @@
       return [...found.values()];
     }
 
-    return { THREE, get scene() { return active; }, home: scene, away, camera, timeline: tl, update, state, target, anchor, cast, props, glowMats, images, collisions };
+    return { THREE, get scene() { return active; }, home: scene, away, camera, timeline: tl, update, state, target, anchor, speaker, cast, props, glowMats, images, collisions };
   }
 
   // ───────── 4. a stand-in person (until his <body>-poses.vox is loaded) ─────────
@@ -1404,6 +1431,11 @@
       if (fr.length === 1 && k !== "walk" && !lie) { const f = bobOf(fr[0], opts.eyes, grownUp(frames[0], opts.eyes)); if (f) fr.push(f); }
       if (fr.length) extra[k] = fr.map((f) => build(f, 1));
     }
+    // nobody drew him walking: his steps are made from his two standing frames (Jesus slid along, his note, Dec 23)
+    if (opts.walks && !lie && !opts.angel && !extra.sheet && !extra.walk) {
+      const down = frames[1] || bobOf(frames[0], opts.eyes, grownUp(frames[0], opts.eyes)), a = strideOf(frames[0], opts.eyes, -1), b = strideOf(down, opts.eyes, 1);
+      if (a && b) extra.walk = [build(a, 1), build(b, 1)];
+    }
     // his made standing poses (MADE), from his stand frame, and from his idle frame too where its arms allow, so a
     // posed person still bobs (he kept his bob, Dec 21), a child too
     const made = {}, bySheet = poses?.sheet?.[0]?.length, standCells = bySheet ? poses.sheet[0] : frames[0], idleCells = bySheet ? poses.sheet[1] : frames[1];
@@ -1416,8 +1448,9 @@
       if (f && !f1) f1 = bobOf(f, opts.eyes, grownUp(standCells, opts.eyes));   // still nothing: made from the pose itself
       if (f) {
         const m = build(f, 1); made[id] = [m, f1 ? build(f1, 1) : m];
+        if (id === "hold-out" && opts.walks && !opts.angel) { const a = strideOf(f, opts.eyes, -1), b = strideOf(f1 || f, opts.eyes, 1); if (a && b) made["carry"] = [build(a, 1), build(b, 1)]; }   // walking with something in his hands
         // the thing he holds is between his two hands, and dips with them
-        if (id === "hold-out") [f, f1].forEach((g, i) => { const E = (g || []).filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()); if (E.length) made[id][i].userData.hand = [E.reduce((a, c) => a + c[0], 0) / E.length * V, (Math.max(...E.map((c) => c[1])) - 3) * V, (Math.max(...E.map((c) => c[2])) + 0.5) * V]; });
+          if (id === "hold-out") [f, f1].forEach((g, i) => { const E = (g || []).filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()); if (E.length) made[id][i].userData.hand = [E.reduce((a, c) => a + c[0], 0) / E.length * V, (Math.max(...E.map((c) => c[1])) - 3) * V, (Math.max(...E.map((c) => c[2])) + 0.5) * V]; });
       }
     }
     const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat()])];
@@ -1430,9 +1463,10 @@
     const head = new THREE.Object3D(); head.position.y = top * V; group.add(head);
     const handSpot = new THREE.Object3D(); handSpot.userData.V = V; body.add(handSpot);          // his #00FF00 voxel in a hold pose: held things go here
     const S_cross = (n) => sheetIds[n]?.length === 4;
-    function pose(poseName, k, walk, idle, prev, since = 0) {
+    function pose(poseName, k, walk, idle, prev, since = 0, carrying = false) {
       // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
       // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
+      if (walk && carrying && poseName === "hold-out" && made.carry) { const m = Math.floor(walk.phase / Math.PI) % 2; show(made.carry[m]); if (made["hold-out"][m].userData.hand) handSpot.position.set(...made["hold-out"][m].userData.hand); body.position.y = 0; return; }
       if (!walk && made[poseName]) { show(made[poseName][Math.floor(idle / 0.6) % 2]); if (cur.userData.hand) handSpot.position.set(...cur.userData.hand); body.position.y = 0; return; }
       if (extra.sheet) {
         // the sign of the cross plays once (0.7 s a touch) from its cue, then he stands

@@ -2691,6 +2691,17 @@ def bell_saint(kind):
 MAKERS.update({f"saint-{k}-idle": (lambda k=k: bell_saint(k)) for k in ("gregory", "romanos", "agatha")})
 
 
+def saint_john_old(pose="idle"):
+    """Saint John the Apostle as a very old man in Ephesus (Dec 2026, the Saints lessons): the clothes of
+    john-fisherman-idle (green, red cloak) with the grandfather's gray head. `writing`: he sits, hands forward, at a desk."""
+    if pose == "writing": h, k, p, fs = monk_writing("#2f8a4c", None, "#c8262f")
+    else: h, k, p, fs = clergy(["#2f8a4c", "#2f8a4c", "#c8262f", "#c8262f"], "#6b4226")
+    return h, k, p, _with_old_head(fs, beard_col="#d8d5ce")
+
+
+MAKERS.update({f"saint-john-old-{k}": (lambda k=k: saint_john_old(k)) for k in ("idle", "writing")})
+
+
 def east_nun(pose="idle"):
     """The Eastern nun (host of How We Pray, his pick, Dec 22, 2026): his all-black nun, her ears showing, with his klobuk (the
     tall flat-topped monastic hat) added and nothing else changed. Skin and eyes stay his markers. pose: idle, walk, or poses (all

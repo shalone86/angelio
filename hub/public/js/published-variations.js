@@ -2,7 +2,7 @@
 // and served automatically through GET /api/art and GET /api/art/vox when he hasn't uploaded a custom
 // replacement in R2 yet. His own R2 upload with the same slug ALWAYS wins.
 
-export const PUBLISHED_VERSION = "var-2026-12-21a";
+export const PUBLISHED_VERSION = "var-2026-12-22s";
 
 const entries = [
   // Shared marker-colored monastic bases
@@ -46,7 +46,7 @@ const entries = [
   ...["sacristan", "hospitality", "groundskeeper", "choir", "monsignor"].flatMap((c) => [[`crew-${c}-idle`, `crew-${c}-idle`], [`crew-${c}-walk`, `crew-${c}-walk`]]),
   ["bell-ringer-brother-idle", "bell-ringer-brother-idle"],
   ["bell-ringer-sister-idle", "bell-ringer-sister-idle"],
-  ["jesus-idle", "jesus-idle"], ["jesus-risen-orans", "jesus-risen-orans"], ["jesus-crucified", "jesus-crucified"], // (the Voxel Diorama's three; his wish, Dec 21)
+  ["jesus-idle", "jesus-idle"], ["jesus-risen-orans", "jesus-risen-orans"], ["jesus-crucified", "jesus-crucified"], ["saint-john-old-idle", "saint-john-old-idle"], // (the Voxel Diorama's three; his wish, Dec 21)
   ["king-david-idle", "king-david-idle"], // (his harp: a Bell Tower ringer; first made for the Jesse Tree)
 
   // Saints (Convent Kitchen, Bell Tower, and all 36 Saints Match decks)

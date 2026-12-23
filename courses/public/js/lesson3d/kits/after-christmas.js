@@ -52,7 +52,7 @@
     // the wall: two long pieces and the stones over the gate (the gate is a real opening)
     box(5.4, H, 0.7, STONE, -3.6, H / 2, WZ, { recv: false }); box(5.4, H, 0.7, STONE, 3.6, H / 2, WZ, { recv: false });
     box(1.8, H - 2.1, 0.7, STONE2, 0, (H + 2.1) / 2, WZ, { recv: false });
-    box(2.0, 0.16, 0.76, DARK, 0, 2.18, WZ, { recv: false });                               // the lintel
+    box(2.0, 0.16, 0.77, DARK, 0, 2.174, WZ, { recv: false });                               // the lintel
     for (const x of [-0.965, 0.965]) box(0.17, 2.1, 0.76, DARK, x, 1.05, WZ, { recv: false }); // the gate posts, a little into the opening: in one plane with the wall's end they flickered (his note, Dec 22)
     for (let x = -6.0; x <= 6.01; x += 0.6) box(0.34, 0.3, 0.72, STONE2, x, H + 0.15, WZ - 0.001, { recv: false });   // battlements
     for (const x of [-2.2, 2.2]) {                                                          // two towers

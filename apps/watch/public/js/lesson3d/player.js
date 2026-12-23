@@ -480,7 +480,7 @@
       c.globalAlpha = 1;
     }
     // quote card: the words light up as they are read
-    const kq = cardK(st, t, "quote");
+    const kq = cardK(st, t, "quote"); let quoteBox = null;
     const qc = st.card && (st.card.kind ? st.card : st.card.was), qs = (qc && TL.sections.find((s) => s.quote && s.id === qc.from)) || TL.sections.find((s) => s.quote);
     const motion = kq > 0 ? motionOf(qs) : null;
     if (motion) motionQuote(c, o, t, qs, qc, kq, motion, W, H);
@@ -527,7 +527,7 @@
       const pw = Math.min(Math.max(W * 0.42, 370), 500), px = W - pw - 28, py = 26 + (1 - kq) * 10;
       let fs = 26, lines, sp;
       for (fs of [26, 23, 20, 18]) { c.font = `700 ${fs}px ${FONT_T}`; ({ lines, sp } = wrap(c, words, pw - 56)); if (lines.length <= 3) break; }
-      const lh = Math.round(fs * 1.28), ph = 44 + lines.length * lh + 32;
+      const lh = Math.round(fs * 1.28), ph = 44 + lines.length * lh + 32; quoteBox = [px, py + ph];
       c.fillStyle = "rgba(255,246,228,0.95)"; rr(c, px, py, pw, ph, 18); c.fill();
       c.fillStyle = "#e58fb5"; c.fillRect(px, py + 18, 6, ph - 36);
       lines.forEach((line, li) => {
@@ -727,6 +727,22 @@
       const k = (o.now - m.at) / 0.5; if (k > 1) continue;
       c.globalAlpha = 1 - k; c.strokeStyle = "#c7b8d9"; c.lineWidth = 3;
       c.beginPath(); c.arc(m.x, m.y, 12 + k * 26, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
+    }
+    // who is talking (no mouths): a small speech bubble over his head while his words are spoken (his note, Dec 23)
+    for (const [a, b, who, as] of recapOn ? [] : (TL.sections.find((s) => t >= s.t0 && t < s.t1) || {}).speaks || []) {
+      if (t < a - 0.1 || t > b + 0.25) continue;
+      const name = o.stageRef.speaker(who, st, as), v = name && o.stageRef.anchor(name); if (!v) continue;
+      v.y += 0.12; const p = project(cam, v, W, H), front = v.clone().project(cam).z < 1, up = p.y < -20; if (!front || p.x < 0 || p.x > W || p.y > H) continue;   // up: his head is above the picture (on the cross), so the tail points up to him
+      const k = Math.min(smooth((t - a + 0.1) / 0.22), 1 - smooth((t - b) / 0.25)), z1 = clamp(W * 0.05, 48, 60) / 60, z = z1 * k; if (k <= 0) continue;
+      const y = up ? 12 : Math.max(p.y, 62); let x = clamp(p.x, 40, W - 40);
+      if (kq > 0.3 && quoteBox && x + 40 * z1 > quoteBox[0] && y - 60 * z1 < quoteBox[1]) x = quoteBox[0] - 42 * z1;   // never over the quote's words: it steps aside, its tail still reaching for him
+      const lean = clamp((p.x - x) / z1, -44, 44), tail = () => { c.beginPath(); c.moveTo(-10 + lean * 0.4, -16); c.lineTo(lean, 0); c.lineTo(10 + lean * 0.4, -16); c.closePath(); };
+      c.save(); c.translate(x, y); c.scale(z, up ? -z : z);
+      tail(); c.lineJoin = "round"; c.strokeStyle = "#3a2a50"; c.lineWidth = 6; c.stroke();
+      rr(c, -37, -58, 74, 44, 20); c.stroke(); c.fillStyle = "#ffffff"; c.fill();
+      tail(); c.fill();
+      c.fillStyle = "#6b3fa0"; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(-18 + i * 18, -36 - Math.max(0, Math.sin(t * 7 - i * 0.9)) * 6, 5.5, 0, Math.PI * 2); c.fill(); }
+      c.restore();
     }
     // captions, word by word (not during the quote card: it is the text)
     if (o.cc && kq < 0.3 && !(a && a.recapOf)) {                        // (nor during a recap question: it is on screen with its cards)

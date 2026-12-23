@@ -432,4 +432,5 @@ export const GROW_PROPS = [
   { need: 567, items: ["vox:usher-rose-bushes"] },
   // Jesus, three ways (the Voxel Diorama's), baked from the voxels (tools/vox-stickers.mjs)
   { need: 569, items: ["vox:jesus", "vox:jesus-risen", "vox:jesus-crucified"] },
+  { need: 569, items: ["vox:saint-john-old"] },   // the Saints lessons (Dec 22, 2026)
 ];

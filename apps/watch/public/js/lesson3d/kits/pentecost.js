@@ -300,6 +300,9 @@
     const pave = new Vox(), PV = ["#cdbb94", "#c4b189", "#d6c5a0", "#bca97f"];
     for (let x = -72; x < 72; x++) for (let z = -46; z < 62; z++) { const r = Math.floor((z + 60) / 7), sx = x + 200 + (r % 2) * 5 + Math.floor(hash(r, 9) * 4), jt = (z + 60) % 7 === 0 || sx % 10 === 0; pave.set(x, 0, z, jt ? "#a8966e" : hash(x, 3, z) < 0.04 ? "#b4a078" : PV[Math.floor(hash(Math.floor(sx / 10), r) * 4)]); }
     const pm = put(pave, 0.1, 0, -0.1, 0, 0, { shadow: false }); pm.receiveShadow = true;
+    // the city's ground goes on behind and beside the houses, up to the hill: no sky under them (his note, Dec 23)
+    const lots = new Vox(); for (let x = -56; x < 56; x++) for (let z = -52; z < 14; z++) if (z < -10 || Math.abs(x + 0.5) > 17) lots.set(x, 0, z, hash(x >> 1, 7, z >> 1) < 0.12 ? "#a9b083" : PV[Math.floor(hash(x >> 1, 5, z >> 1) * 4)]);
+    put(lots, 0.42, 0, -0.44, 0, 0, { shadow: false }).receiveShadow = true;
     // the house: its door at the top of the steps, the arched windows of the upper room above it
     const B = 0.08, HW = 66, HX = -HW * B / 2, HZ = -3.55, TOP = 0.54;
     put(houseVox(HW, 44, 12, [[27, 7, 12, 19, true, "door"], [8, 28, 8, 11, true], [29, 29, 8, 11, true], [50, 28, 8, 11, true], [6, 9, 8, 8, false, "lattice"], [52, 9, 8, 8, false, "lattice"]], 1), B, HX, 0, HZ);

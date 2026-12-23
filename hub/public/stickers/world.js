@@ -66,7 +66,7 @@ const VOX_NAMES = {
   // Bell Tower: the newest ringers (tools/vox-stickers.mjs)
   "saint-gregory": "St. Gregory the Great", "saint-romanos": "St. Romanos the Melodist", "saint-agatha": "St. Agatha with her Bell", "king-david": "King David with his Harp",
   // Jesus, three ways (tools/vox-stickers.mjs)
-  "jesus": "Jesus", "jesus-risen": "Risen Jesus", "jesus-crucified": "Jesus on the Cross",
+  "jesus": "Jesus", "jesus-risen": "Risen Jesus", "jesus-crucified": "Jesus on the Cross", "saint-john-old": "Old Saint John",
   // Mass Usher: the ushers who had only stand-ins (tools/vox-stickers.mjs)
   "usher-woman": "Woman Usher", "usher-young-girl": "Young Girl Usher", "usher-old-woman": "Experienced Woman Usher", "usher-respected-woman": "Respected Woman Usher", "usher-greeter": "Greeter", "usher-sacristan": "Sacristan", "usher-choir": "Choir Member with her Hymnal",
   // Convent Kitchen: the chefs (tools/vox-stickers.mjs)

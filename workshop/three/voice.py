@@ -13,6 +13,9 @@ lesson's words stay as written. (Kokoro voices look like am_michael, af_bella.)
 A speaker qwen:<name> (his picks, Dec 18: qwen:storyteller at speed 0.9 for a man; storyteller-lively was too much, qwen:presenter-woman for a woman) is
 Qwen3-TTS on his Mac, copied from the clip three/voices/<name>.wav: free and local. three/qwen_say.py makes it, with the
 Python of the Qwen setup in ~/catechism-voices (or $QWEN_TTS_DIR); respell works for it as for Aura.
+More than one person can talk (his wish, Dec 22: the Saints lessons): `voice: { cast: { thomas: { speaker: "qwen:saint-thomas" } } }`
+names the voices, and a section's `voices: { "Unless I see": thomas }` gives those words, to the end of the
+sentence, to Thomas. Everything else is the narrator's. Only for qwen voices.
 Ported from the Advent sample's make_data.py."""
 import io, json, os, re, subprocess, sys, tempfile, urllib.parse, urllib.request, wave
 
@@ -38,6 +41,32 @@ def lines_of(lesson):
         r = (s.get("ask") or {}).get("recap")
         if r and clean(r.get("say")):
             out.append((f"{s['id']}-recap", clean(r["say"]), 1.0))
+    return out
+
+
+def parts_of(lesson, name, text):
+    """[(words, speaker, speed)] for a line, in order: its sentences, cut where somebody starts to talk ("Jesus said, |
+    Come, and you will see."). The narrator says what `voices:` gives to nobody; whoever talks, talks to the sentence's end."""
+    v = lesson.get("voice") or {}
+    host, cast = (v.get("speaker", "am_michael"), float(v.get("speed", 1.0))), v.get("cast") or {}
+    said = {clean(k): who for k, who in next((s.get("voices") or {} for s in lesson["sections"] if str(s["id"]) == name), {}).items()}
+    out, left = [], set(said)
+    for who in said.values():
+        if who not in cast:
+            sys.exit(f"{name}: no voice called {who} in voice.cast")
+    for x in sentences(text):
+        hit = next(((m.start(), k) for k in said for m in [re.search(rf"(?<!\w){re.escape(k)}", x)] if m), None)
+        if hit is None:
+            out.append((x, *host))
+            continue
+        at, k = hit
+        left.discard(k)
+        if x[:at].strip():
+            out.append((x[:at].strip(), *host))
+        c = cast[said[k]]
+        out.append((x[at:], c["speaker"], float(c.get("speed", 1.0))))
+    if left:
+        sys.exit(f"{name}: these words aren't in the line: {sorted(left)}")
     return out
 
 
@@ -151,13 +180,14 @@ def main():
             return {**(dates(text) if qwen else {}), **{w: r for w, r in respell.items() if re.search(rf"\b{re.escape(w)}\b", text, re.I)}}
         return {w: ipa for w, ipa in say_as.items() if re.search(rf"\b{re.escape(w)}\b", text, re.I)}
 
-    def key(text, rate):
-        return f"{speaker}|{speed * rate}|{text}" + (f"|{json.dumps(used(text), sort_keys=True)}" if used(text) else "")
+    def key(text, rate, name=None):
+        who = parts_of(lesson, name, text) if name else []
+        return f"{speaker}|{speed * rate}|{text}" + (f"|{json.dumps(used(text), sort_keys=True)}" if used(text) else "") + (f"|{json.dumps(who)}" if any(w[1:] != (speaker, speed) for w in who) else "")
 
     lines = lines_of(lesson)
     mine = lambda name: any(os.path.exists(os.path.join(here, "audio", f"{name}.{ext}")) for ext in ("wav", "m4a", "webm", "mp4"))
     todo = [(n, t, r) for n, t, r in lines if not mine(n)
-            and not ((old.get(n) or {}).get("key") == key(t, r) and os.path.exists(os.path.join(tts, f"{n}.m4a")))]
+            and not ((old.get(n) or {}).get("key") == key(t, r, n) and os.path.exists(os.path.join(tts, f"{n}.m4a")))]
     keep = {n: old[n] for n, t, r in lines if n in old and (n, t, r) not in todo}   # his recording still wins over these
     print(f"{len(lines)} lines: {sum(1 for n, _, _ in lines if mine(n))} in your voice, {len(keep)} already made, {len(todo)} to make")
 
@@ -173,17 +203,22 @@ def main():
 
     made = {}
     if qwen and todo:   # every sentence in one run, so the model loads once
-        clip = os.path.join(HERE, "voices", speaker[5:] + ".wav")
         py = os.path.join(QWEN, ".venv", "bin", "python")
         if not os.path.exists(py):
             sys.exit(f"The Qwen voice isn't set up on this Mac: {py} is missing.")
-        want = sorted({respelled(x) for _, t, _ in todo for x in sentences(t) if not silent(x)})
-        print(f"Qwen: {len(want)} sentences in {speaker[5:]}'s voice", flush=True)
-        with tempfile.TemporaryDirectory() as d:
-            subprocess.run([py, "-I", os.path.join(HERE, "qwen_say.py"), QWEN, clip, d], input=json.dumps(want), text=True, check=True)
-            for n, x in enumerate(want):
-                with wave.open(os.path.join(d, f"{n}.wav")) as w:
-                    made[x] = (w.getframerate(), w.readframes(w.getnframes()), w.getsampwidth())
+        by = {}                                                   # who says what: one run for each voice
+        for n, t, _ in todo:
+            for x, who, _ in parts_of(lesson, n, t):
+                if not silent(x):
+                    by.setdefault(who, set()).add(respelled(x))
+        for who, want in sorted(by.items()):
+            want = sorted(want)
+            print(f"Qwen: {len(want)} sentences in {who[5:]}'s voice", flush=True)
+            with tempfile.TemporaryDirectory() as d:
+                subprocess.run([py, "-I", os.path.join(HERE, "qwen_say.py"), QWEN, os.path.join(HERE, "voices", who[5:] + ".wav"), d], input=json.dumps(want), text=True, check=True)
+                for n, x in enumerate(want):
+                    with wave.open(os.path.join(d, f"{n}.wav")) as w:
+                        made[(who, x)] = (w.getframerate(), w.readframes(w.getnframes()), w.getsampwidth())
 
     def level(x):
         x = x / max(np.abs(x).max(), 1e-6) * 0.55                 # a steady level (×1.6 below)…
@@ -192,9 +227,9 @@ def main():
             x = np.tanh(x * min(0.099 / max(r, 1e-6), 2.0) * 1.6 / 0.95) * 0.95 / 1.6   # lift it, rounding off the peaks
         return x
 
-    def speak(sent, sp):
+    def speak(sent, sp, who=None):
         if qwen:                                                  # Qwen has no speed: slow it after, pitch kept (atempo)
-            sr, raw, width = made[respelled(sent)]
+            sr, raw, width = made[(who or speaker, respelled(sent))]
             if abs(sp - 1) > 0.01:
                 long = (round(len(raw) // width / sp) + int(sr * 0.06)) * width   # atempo comes out a little late: feed it silence, and keep 60 ms of it, or the last sound loses its end (his notes, Dec 22)
                 raw += bytes(int(sr * 0.2) * width)
@@ -231,11 +266,11 @@ def main():
     for i, (name, text, rate) in enumerate(todo, 1):
         print(f"STEP {i}/{len(todo)} Computer voice: {name}", flush=True)
         parts, words, t = [np.zeros(int(RATE * LEAD), np.float32)], [], LEAD
-        for sent in sentences(text):
+        for sent, who, sp in parts_of(lesson, name, text):
             if silent(sent):                                      # kept as a word in the pause, so the card still shows it
                 words.append([round(max(t - GAP, 0), 3), round(t, 3), sent])
                 continue
-            x, sr = speak(sent, speed * rate)
+            x, sr = speak(sent, sp * rate, who)
             for a, b, w in time_words(sent.split(), x, sr, weight):
                 words.append([round(t + a, 3), round(t + b, 3), w])
             parts += [x.astype(np.float32), np.zeros(int(sr * GAP), np.float32)]
@@ -248,7 +283,7 @@ def main():
             w.writeframes((np.clip(audio * 1.6, -1, 1) * 32767).astype(np.int16).tobytes())
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-c:a", "aac", "-b:a", "48k", os.path.join(tts, f"{name}.m4a")], check=True)
         os.unlink(wav)
-        keep[name] = {"text": text, "key": key(text, rate), "words": words, "dur": round(len(audio) / RATE, 3)}
+        keep[name] = {"text": text, "key": key(text, rate, name), "words": words, "dur": round(len(audio) / RATE, 3)}
         # saved after each line, so a stop halfway keeps what was made
         json.dump({"speaker": speaker, "lines": {**old, **keep}}, open(book_path, "w", encoding="utf-8"), indent=1)
 
