@@ -66,8 +66,7 @@ test("finish: one helper card and one card-back card (no chip lists); Play toget
   assert.ok(/renderUnlockDock\(\{ \.\.\.HELPER_DOCK, S, starsById, compact: true, solo: true \}\)/.test(app));
   assert.ok(/renderUnlockDock\(\{ \.\.\.CARD_DOCK, S, starsById, compact: true, solo: true \}\)/.test(app));
   assert.ok(!app.includes("Pick your Patron Helper") && !app.includes("data-pick-design") && !app.includes("data-pick="));
-  const fn = app.slice(app.indexOf("function addPickRows"), app.indexOf("function viewPlay"));
-  assert.ok(/openUnlockSheet/.test(fn) && /mem = getUnlockState\(S\)/.test(fn) && !/equipItem\(S|S\.setSetting/.test(fn), "per-row picks must not touch the saved state");
+  assert.ok(/pick: shared, key \}/.test(app), "the picks go into `shared` only (the kit's pickers never touch the saved state)");
   assert.ok(/pendingHelper = shared\.helper/.test(app));
 });
 

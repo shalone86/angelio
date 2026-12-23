@@ -26,7 +26,7 @@ import { STAGES, stageById, isOpen } from "./stages.js";
 import { createGate, loadModels, MODELS } from "./gate.js";
 import { GATES, gateById } from "./gates.js";
 import { createRunTracker, equippedItem, equipItem, isItemOpen, getUnlockState, renderUnlockDock, renderUnlockPair, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
-import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, stageChoices } from "./kit/together.js";
+import { togetherChip, wireTogetherChip, openTogetherSetup, playerRows, armTogether, takeTogether, stageChoices } from "./kit/together.js";
 import { playTwo } from "./duo-view.js";
 import { lockPageZoom } from "./kit/no-zoom.js";
 lockPageZoom({ active: () => document.body.classList.contains("porter-game") }); // a pinch during play never zooms the whole page (kit/no-zoom.js)
@@ -114,18 +114,16 @@ function viewHome(menu = false) {
   // "Play together": a small chip, a short setup (a day, and a porter each), then a round for two: two gates side by side (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
-    const mine = myPorter().id, stUnlock = getUnlockState(S);
+    const mine = myPorter().id, both = { blue: pair.blue ?? mine, red: pair.red ?? mine }, shared = { gate: pendingGate ?? myGate().id };
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
       intro: "Blue keeps the left gate, Red keeps the right gate.",
-      characters: [
-        { label: "porter", perPlayer: true, chosen: { blue: pair.blue ?? mine, red: pair.red ?? mine },
-          choices: PORTERS.map((p) => ({ id: p.id, label: `${p.icon} ${PORTER_SHORT[p.id] ?? p.name}`, ...(porterOpen(p, starsFor2) ? {} : { locked: `Get ${p.opens.stars === 3 ? "3" : "2"} stars in ${stageById(p.opens.stage).name} to meet ${p.name}.` }) })) },
-        { label: "Gate Style", chosen: pendingGate ?? myGate().id,
-          choices: GATES.filter((g) => isItemOpen(g, { state: stUnlock, starsById: starsFor2 })).map((g) => ({ id: g.id, label: `${g.icon} ${g.short}` })) }, // only the ones they have: the rest are surprises
+      pickers: [ // picture rows that open the same grids as the home cards
+        ...playerRows({ items: porterItems(), category: "porter", icon: "🙋", kind: "who", S, starsById: starsFor2, preview: previewPorter, pick: both, thing: "porter" }),
+        { items: GATES, category: "gate", label: "Your gate", icon: "🚪", kind: "where", surprise: true, S, starsById: starsFor2, preview: previewGate, pick: shared, key: "gate" },
       ],
       ask: "Each of you has your own gate and your own porter. Ready?",
-      onPlay: (id, _2, [chars, gateId]) => { pair = { ...chars }; pendingGate = gateId; armTogether(); location.hash = `#/play/${id}`; } });
+      onPlay: (id) => { pair = both; pendingGate = shared.gate; armTogether(); location.hash = `#/play/${id}`; } });
   });
   const perk = app.querySelector(".char-perk"); // (the picked porter's blurb: the one-row dock opens the grid of porters, kit/unlocks.js)
   wireUnlockDock(app, { items: porterItems(), category: "porter", label: "Your porter", icon: "🙋", kind: "who", S, starsById: starsFor2, preview: previewPorter,

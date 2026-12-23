@@ -18,13 +18,13 @@ import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { registerGamepadHandler } from "./kit/gamepad.js";
 import { newGame, tick, tapPew, scoot, autoScoot, current, starsFor, sideOfPew, TOGETHER, religious, longestRun } from "./usher.js";
-import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
+import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, playerRows, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
 import { USHERS, usherById, usherItems } from "./ushers.js";
 import { churchItems, previewChurch } from "./styles.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { createNave, loadModels, MODELS } from "./nave.js";
 import { OUTFITS, outfitById } from "./outfits.js";
-import { createRunTracker, equippedItem, equipItem, isItemOpen, getUnlockState, renderUnlockDock, renderUnlockPair, wireUnlockDock, openUnlockSheet, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
+import { createRunTracker, equippedItem, equipItem, isItemOpen, getUnlockState, renderUnlockDock, renderUnlockPair, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
 import { lockPageZoom } from "./kit/no-zoom.js";
 lockPageZoom({ active: () => document.body.classList.contains("usher-game") }); // a pinch during play never zooms the whole page (kit/no-zoom.js)
 
@@ -146,8 +146,11 @@ function viewHome(menu = false) {
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
       ask: "Pick an usher each. Ready?",
+      pickers: [ // an usher each (their rules for their side's pews), and the outfit you both wear
+        ...playerRows({ ...USHER_DOCK, S, starsById, preview: previewUsher, pick: pair0, thing: "usher" }),
+        { ...OUTFIT_DOCK, S, starsById, preview: previewOutfit, pick: pick0, key: "outfit", ask: "Pick the outfit you both wear!" },
+      ],
       onPlay: (id) => { pair = { ...pair0 }; pendingOutfit = pick0.outfit; armTogether(); location.hash = `#/play/${id}`; } });
-    addUsherRows(pair0, pick0);
   });
   speak("Families are coming to Mass! Can you find everyone a seat? Pick a church.");
 }
@@ -157,41 +160,6 @@ let pair = {};
 function myUsher() { const u = usherById(S.settings().usher); return usherIsOpen(u) ? u : USHERS[0]; }
 /** The unlock kit remembers the worn usher too (its card): keep it the same as the game's own setting. */
 const syncUsherPick = () => { const u = myUsher(); if (getUnlockState(S).equipped.usher !== u.id) equipItem(S, "usher", u.id); };
-
-// Play together: each player picks their own usher (their rules for their side's pews), and you wear one outfit. Each row opens the same picture grid
-// as the home cards; each pick lives in its own small in-memory copy of the unlock state, so the saved usher and outfit never change here.
-function addUsherRows(pair, pick) {
-  const sheet = [...document.querySelectorAll(".tg-back .tg-sheet")].pop();
-  if (!sheet) return;
-  const mk = (who, { dock, label, get, set, preview, say: sayIt }) => {
-    const Who = who === "blue" ? "Blue" : who === "red" ? "Red" : "";
-    let mem = getUnlockState(S);
-    mem.equipped[dock.category] = get();
-    const SS = { settings: () => ({ ...S.settings(), unlocks: mem }), setSetting: (k, v) => { if (k === "unlocks") mem = v; } };
-    const row = document.createElement("div");
-    row.className = `tg-who tg-chef-row ${dock.category} ${who}`;
-    const paint = () => {
-      const it = dock.items.find((i) => i.id === get());
-      row.innerHTML = `<span class="tg-who-label ${who === "shared" ? "" : who}">${who === "blue" ? "🔵" : who === "red" ? "🔴" : "👔"} ${esc(label)}</span>
-        <button type="button" class="tg-chef-open ${who}" data-tg-pick="${dock.category}-${who}" aria-haspopup="dialog" aria-label="Change ${esc(label)}, now ${esc(it.name)}">
-          <span class="tg-chef-pic" style="background:${esc(it.swatch ?? "#eee")}" aria-hidden="true"><span class="sw-emoji">${it.icon}</span><img class="sw-img" data-uimg src="${esc(it.img)}" alt=""></span>
-          <b>${esc(it.name)}</b><span class="tg-chef-change">Change ›</span></button>`;
-      row.querySelector("button").addEventListener("click", () => {
-        speak(sayIt);
-        openUnlockSheet({ ...dock, label, S: SS, starsById, preview, onPick: (item) => set(item.id), onClose: paint });
-      });
-    };
-    paint();
-    return row;
-  };
-  const rows = [
-    mk("blue", { dock: USHER_DOCK, label: "Blue's usher", get: () => pair.blue, set: (id) => { pair.blue = id; }, preview: previewUsher, say: "Blue, pick your usher!" }),
-    mk("red", { dock: USHER_DOCK, label: "Red's usher", get: () => pair.red, set: (id) => { pair.red = id; }, preview: previewUsher, say: "Red, pick your usher!" }),
-    mk("shared", { dock: OUTFIT_DOCK, label: "Your outfit", get: () => pick.outfit, set: (id) => { pick.outfit = id; }, preview: previewOutfit, say: "Pick the outfit you both wear!" }),
-  ];
-  const anchor = sheet.querySelector(".tg-who:not(.tg-chef-row)") ?? sheet.querySelector("[data-go]");
-  rows.forEach((r) => anchor.before(r));
-}
 
 // what to say: most lines once a round, never too close together
 function talker(bubble) {

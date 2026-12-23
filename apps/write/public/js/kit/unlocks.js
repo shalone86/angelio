@@ -21,7 +21,7 @@ function escHtml(s) {
 
 /** The picture inside a swatch: the item's emoji, and its `img` (a URL, e.g. the character's baked sticker) drawn over it once it has loaded.
  * If the picture can't load, the emoji simply stays. */
-const swatchInner = (item, emoji = item?.icon || "") => `<span class="sw-emoji">${emoji}</span>${item?.img ? `<img class="sw-img" data-uimg src="${escHtml(item.img)}" alt="" decoding="async">` : ""}`;
+export const swatchInner = (item, emoji = item?.icon || "") => `<span class="sw-emoji">${emoji}</span>${item?.img ? `<img class="sw-img" data-uimg src="${escHtml(item.img)}" alt="" decoding="async">` : ""}`;
 if (typeof document !== "undefined" && !globalThis.__kitUnlockImg) {
   globalThis.__kitUnlockImg = true;
   document.addEventListener("load", (e) => { const t = e.target; if (t?.matches?.("img[data-uimg]")) t.parentElement?.classList.add("has-img"); }, true);

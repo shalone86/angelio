@@ -12,11 +12,11 @@ import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { honk } from "./honk.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { registerGamepadHandler } from "./kit/gamepad.js";
-import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, addPlayTogetherAgain } from "./kit/together.js";
+import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, playerRows, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, addPlayTogetherAgain } from "./kit/together.js";
 import { STAGES, stageById, isOpen, togetherSetupFor } from "./stages.js";
 import { CREW, crewById, crewOpen, crewItems } from "./crew.js";
 import { FLAIR, flairById } from "./flair.js";
-import { getUnlockState, isItemOpen, equippedItem, equipItem, createRunTracker, renderUnlockDock, renderUnlockPair, wireUnlockDock, openUnlockSheet, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
+import { getUnlockState, isItemOpen, equippedItem, equipItem, createRunTracker, renderUnlockDock, renderUnlockPair, wireUnlockDock, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
 import {
   newGame, tick, steerProcession, setTarget, setStick, runnerOf, sideOfOb, canFix,
   starsFor, multiplierOf, KINDS, MOVING_KINDS, isNight, FRONT_Z, SPAWN_Z, ROAD_HALF, LANE_X, spawnFlock, GEESE_INTRO, GEESE_LINES, GEESE_DONE,
@@ -135,48 +135,18 @@ function viewHome(menu = false) {
     // every stage, Endless too (the locked ones show what opens them); each runner has their own helper (a perk helps that runner's side of the road)
     const choices = STAGES.map((st, i) => openChoices.find((c) => c.id === st.id)
       ?? { id: st.id, label: `${st.icon} ${st.endless ? "Endless" : st.name}`, locked: `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.` });
-    const flUnlock = getUnlockState(S);
-    // each player's own helper: a row each (below), opening the same picture grid as the home screen
+    // each player's own helper, and the banner they share: picture rows that open the same grids as the home cards
     const pair = pairCrews ? { ...pairCrews } : { blue: myCrew().id, red: (CREW.find((c) => c.id !== myCrew().id && crewOpen(c, starsById)) ?? myCrew()).id };
+    const shared = { flair: pendingFlair ?? myFlair().id };
     openTogetherSetup({ choices, chosen,
-      characters: [
-        { label: "Banner & Outfit", chosen: pendingFlair ?? myFlair().id,
-          choices: FLAIR.map((fl) => ({ id: fl.id, label: `${fl.icon} ${fl.short}`, ...(isItemOpen(fl, { state: flUnlock, starsById }) ? {} : { locked: fl.goal?.text ?? "Play more to unlock" }) })) },
+      pickers: [
+        ...playerRows({ ...HELPER_DOCK, S, starsById, preview: previewHelper, pick: pair, thing: "helper" }),
+        { ...BANNER_DOCK, S, starsById, preview: previewRoad, pick: shared, key: "flair" },
       ],
-      onPlay: (id, _2, [flairId]) => { pairCrews = { blue: pair.blue, red: pair.red }; pendingFlair = flairId; armTogether(); location.hash = `#/play/${id}`; } });
-    addHelperRows(pair);
+      onPlay: (id) => { pairCrews = { blue: pair.blue, red: pair.red }; pendingFlair = shared.flair; armTogether(); location.hash = `#/play/${id}`; } });
   });
 
   speak("Pick a route in Procession!");
-}
-
-// Play together: one compact row per player (Blue, Red) that opens the same picture grid as the home screen. Each player's pick lives in
-// its own small in-memory copy of the unlock state, so choosing for one never changes the other (or the saved helper).
-function addHelperRows(pair) {
-  const sheet = [...document.querySelectorAll(".tg-back .tg-sheet")].pop();
-  if (!sheet) return;
-  const items = crewItems();
-  const rows = ["blue", "red"].map((who) => {
-    let mem = getUnlockState(S);
-    mem.equipped.crew = pair[who];
-    const SS = { settings: () => ({ ...S.settings(), unlocks: mem }), setSetting: (k, v) => { if (k === "unlocks") mem = v; } };
-    const row = document.createElement("div");
-    row.className = `tg-who tg-chef-row ${who}`;
-    const paint = () => {
-      const ch = items.find((i) => i.id === pair[who]);
-      row.innerHTML = `<span class="tg-who-label ${who}">${who === "blue" ? "🔵 Blue" : "🔴 Red"}: Your helper</span>
-        <button type="button" class="tg-chef-open ${who}" data-tg-helper="${who}" aria-haspopup="dialog" aria-label="Change helper for ${who === "blue" ? "Blue" : "Red"}, now ${esc(ch.name)}">
-          <span class="tg-chef-pic" style="background:${esc(ch.swatch)}" aria-hidden="true"><span class="sw-emoji">${ch.icon}</span><img class="sw-img" data-uimg src="${esc(ch.img)}" alt=""></span>
-          <b>${esc(ch.name)}</b><span class="tg-chef-change">Change ›</span></button>`;
-      row.querySelector("button").addEventListener("click", () =>
-        openUnlockSheet({ items, category: "crew", label: `${who === "blue" ? "Blue" : "Red"}'s helper`, icon: "🕯️", kind: "who", S: SS, starsById, preview: previewHelper,
-          onPick: (item) => { pair[who] = item.id; }, onClose: paint }));
-    };
-    paint();
-    return row;
-  });
-  const anchor = sheet.querySelector(".tg-who:not(.tg-chef-row)") ?? sheet.querySelector("[data-go]");
-  rows.forEach((r) => anchor.before(r));
 }
 
 function viewPlay(stageId) {
