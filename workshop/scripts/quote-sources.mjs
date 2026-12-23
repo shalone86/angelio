@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {ROOT} from './lib.mjs';
+
+const ROOT = path.resolve(import.meta.dirname, '..');   // not from lib.mjs: that needs `yaml`, which GitHub's test run doesn't install
 
 // (the Bible site sets LORD in small capitals, which comes through as "L ORD")
 export const norm = (s) => s.replace(/\bL ORD\b/g, 'LORD').normalize('NFKD').toLowerCase().replace(/[‘’]/g, "'")
