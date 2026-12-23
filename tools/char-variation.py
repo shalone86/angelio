@@ -2728,6 +2728,30 @@ def cross_still(name, slot):
 MAKERS["east-nun-cross-shoulder"] = lambda: cross_still("east-nun", 5)   # her right shoulder: the Eastern way
 MAKERS["man-cross-shoulder"] = lambda: cross_still("man", 7)            # his left shoulder: the Roman way
 
+def child_orans(body):
+    """A child standing with his arms straight out (his "orans"; How We Pray, "The Glory Be"): his own standing child, both idle
+    frames, only the arms moved: the sleeve at the shoulder and ONE hand beside it, as on his `child-kneel-out`."""
+    h, k, p, fs = read(f"{body}-idle")
+    out = []
+    for f in fs:
+        v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}
+        eyes = [q for q, c in v.items() if c == "#0066ff"]
+        cx, by, sh = (min(e[0] for e in eyes) + max(e[0] for e in eyes)) // 2, min(e[1] for e in eyes) + 1, max(e[2] for e in eyes) - 2
+        # the cloth his sleeve has on the frame where his arm is whole
+        cloth = next(c for g in fs for x, y, z, c in g if c not in (SKIN, INSIDE) and y == by and x == cx - 2 and z == max(q[2] for q in g if q[3] == "#0066ff") - 2)
+        for s in (-1, 1):
+            for z in range(sh - 2, sh):
+                if v.get((cx + 2 * s, by, z)) == SKIN: v.pop((cx + 2 * s, by, z))
+            v[(cx + 2 * s, by, sh)] = cloth
+            v[(cx + 3 * s, by, sh)] = SKIN
+        out.append([(*q, c) for q, c in v.items()])
+    lo = min(0, min(q[0] for f in out for q in f))
+    return h, k, p, [[(x - lo, y, z, c) for x, y, z, c in f] for f in out]
+
+
+for _n in ("child", "child-girl"):
+    MAKERS[f"{_n}-orans"] = lambda _n=_n: child_orans(_n)
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

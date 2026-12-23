@@ -190,7 +190,7 @@
     box(l + HX + 0.1, H, 0.3, MUD, (l - HX - 0.1) / 2, H / 2, WZ, { recv: false });
     box(HX + 0.1 - r, H, 0.3, MUD, (r + HX + 0.1) / 2, H / 2, WZ, { recv: false });
     box(DW, H - DT, 0.3, MUD, DX, (H + DT) / 2, WZ, { recv: false });
-    box(DW + 0.5, 0.16, 0.36, DWOOD, DX + 0.03, DT + 0.08, WZ, { recv: false, ry: 0.02 });   // a rough beam over the door
+    box(DW + 0.5, 0.18, 0.36, DWOOD, DX + 0.03, DT + 0.07, WZ, { recv: false, ry: 0.02 });   // a rough beam over the door, a little below the wall's edge (level with it, the two undersides flickered)
     box(0.3, H, 3.8, MUD2, -HX - 0.15, H / 2, -0.1, { recv: false }); box(0.3, H, 3.8, MUD2, HX + 0.15, H / 2, -0.1, { recv: false });
     // field stones showing in the walls, each a different size, standing a little proud of the mud
     for (let i = 0; i < 70; i++) {
@@ -225,7 +225,7 @@
     for (const [x, w, h, c] of [[-1.75, 0.34, 0.1, "#7a7a80"], [-1.3, 0.06, 0.34, DWOOD], [-0.95, 0.2, 0.2, "#8a6a3a"]]) { box(0.04, 0.04, 0.12, DWOOD, x, 1.5, WZ + 0.2, { recv: false }); box(w, h, 0.03, c, x, 1.47 - h / 2, WZ + 0.22, { cast: false, recv: false }); }
     // the clay oven in the corner, with bread on a flat stone; a hand mill; water jars; a basket
     for (let k = 0; k < 4; k++) box(0.62 - k * 0.11, 0.14, 0.62 - k * 0.11, k % 2 ? "#a8704a" : "#9a6442", 1.72, 0.07 + k * 0.14, 1.0);
-    box(0.22, 0.16, 0.05, "#2a1a14", 1.72, 0.12, 0.685, { cast: false }); const emb = box(0.14, 0.05, 0.03, "#e8541a", 1.72, 0.08, 0.675, { cast: false, emissive: new THREE.Color("#ff6a1a") });
+    box(0.22, 0.16, 0.05, "#2a1a14", 1.72, 0.12, 0.685, { cast: false }); const emb = box(0.14, 0.05, 0.03, "#e8541a", 1.72, 0.08, 0.668, { cast: false, emissive: new THREE.Color("#ff6a1a") });
     box(0.4, 0.04, 0.3, "#8a8274", 1.25, 0.02, 1.25, { ry: 0.3 }); box(0.2, 0.05, 0.2, "#c8904a", 1.25, 0.065, 1.25, { ry: 0.3 }); box(0.17, 0.045, 0.17, "#b8803e", 1.26, 0.11, 1.25, { ry: 0.8 });
     box(0.36, 0.1, 0.36, "#8e8478", -1.75, 0.05, 0.95); box(0.3, 0.09, 0.3, "#7e7468", -1.75, 0.145, 0.95, { ry: 0.4 }); box(0.04, 0.12, 0.04, DWOOD, -1.65, 0.25, 0.95);
     box(0.34, 0.5, 0.34, "#a8623a", 1.9, 0.25, -1.55); box(0.22, 0.1, 0.22, "#8a4a2a", 1.9, 0.55, -1.55); box(0.26, 0.36, 0.26, "#b8724a", 1.9, 0.18, -1.1);

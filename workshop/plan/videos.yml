@@ -152,9 +152,9 @@ videos:
   - {id: what-is-baptism, title: "What Is Baptism?", course: celebrate, status: done, note: "Made as a 3D click-along Dec 22, 2026 (celebrate-3d/13-what-is-baptism), approved and sent Dec 22, 2026."}
   - {id: what-is-confirmation, title: "Confirmation and Chrismation", course: celebrate, status: done, note: "Made as a 3D click-along Dec 22, 2026 (celebrate-3d/14-confirmation-and-chrismation), approved and sent Dec 22, 2026. East: given with Baptism"}
   - {id: what-is-the-eucharist, title: "What Is the Eucharist?", course: celebrate, status: done, note: "Made as a 3D click-along Dec 22, 2026 (celebrate-3d/15-what-is-the-eucharist), approved and sent Dec 22, 2026."}
-  - {id: what-is-confession, title: "What Is Confession?", course: celebrate, status: todo}
-  - {id: what-is-anointing-of-the-sick, title: "Anointing of the Sick", course: celebrate, status: todo}
-  - {id: what-is-marriage, title: "What Is Marriage?", course: celebrate, status: todo}
+  - {id: what-is-confession, title: "What Is Confession?", course: celebrate, status: done, note: "Made as a 3D click-along Dec 23, 2026 (celebrate-3d/16-what-is-confession), approved and sent Dec 23, 2026."}
+  - {id: what-is-anointing-of-the-sick, title: "Anointing of the Sick", course: celebrate, status: done, note: "Made as a 3D click-along Dec 23, 2026 (celebrate-3d/17-anointing-of-the-sick), approved and sent Dec 23, 2026."}
+  - {id: what-is-marriage, title: "What Is Marriage?", course: celebrate, status: done, note: "Made as a 3D click-along Dec 23, 2026 (celebrate-3d/18-what-is-marriage), approved and sent Dec 23, 2026."}
   - id: what-is-holy-orders
     title: "Bishops, Priests and Deacons"
     course: celebrate
@@ -373,9 +373,9 @@ videos:
         - {slug: simple-meal, label: Bread & cup, note: "St. Cyril: signing the bread we eat and cup we drink (shared with What Is Advent?)"}
         - {slug: holy-water-font, label: Holy water font, note: "Blessing ourselves as we enter church"}
   - {id: the-sign-of-the-cross, title: "The Sign of the Cross, Right to Left", course: pray, status: done, lesson: byzantine-rite-for-kids/04-the-sign-of-the-cross}
-  - {id: the-our-father, title: "The Our Father", course: pray, status: todo, note: "line by line"}
-  - {id: the-hail-mary, title: "The Hail Mary", course: pray, status: todo}
-  - {id: the-glory-be, title: "The Glory Be", course: pray, status: todo}
+  - {id: the-our-father, title: "The Our Father", course: pray, status: done, lesson: pray-3d/04-the-our-father, note: "approved Dec 23, 2026"}
+  - {id: the-hail-mary, title: "The Hail Mary", course: pray, status: done, lesson: pray-3d/05-the-hail-mary, note: "approved Dec 23, 2026"}
+  - {id: the-glory-be, title: "The Glory Be", course: pray, status: done, lesson: pray-3d/06-the-glory-be, note: "approved Dec 23, 2026"}
   - {id: the-jesus-prayer, title: "The Jesus Prayer", course: pray, status: todo}
   - {id: the-rosary, title: "The Rosary", course: pray, status: todo}
   - {id: morning-and-night-prayers, title: "Morning and Night Prayers", course: pray, status: todo}

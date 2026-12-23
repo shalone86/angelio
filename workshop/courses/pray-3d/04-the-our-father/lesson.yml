@@ -1,0 +1,395 @@
+# "How We Pray" lesson 4, a 3D click-along (Dec 22, 2026). Home base is Sister's garden. It cuts away to the hill by the lake (Jesus
+# teaches the prayer in the Sermon on the Mount, Matthew 6), one hill with homes from four lands and both churches (kits/our-father.js),
+# a street where a child brings a cold man soup, a family's supper, the altar at Mass, two children who quarrel over a toy and make up,
+# and an Eastern and a Roman church side by side. The whole prayer is said slowly in point 4, a phrase at a time, so a child can say it too.
+# God the Father is never drawn: only the people who pray to him.
+title: "The Our Father"
+slug: the-our-father
+status: reviewed
+course: pray-3d
+number: 4
+excerpt: >-
+  The prayer Jesus gave us, line by line: what the words mean, and why we pray them together, East and West. For kids.
+watch_id: the-our-father
+kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, risen, the-church, life-of-jesus, how-we-live, mercy, mary, doing-good, how-we-pray, ways-to-pray, our-father]
+kicker: How We Pray · Lesson 4
+voice:
+  speaker: "qwen:pray"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#3d2470", "#8a4fb0", "#ffe2a0"]
+  title: "The Our Father"
+  cam: [0.0, 0.16, 1.0]
+  zoom: 1.5
+  hero:
+    - { kit: bread-table, scale: 0.95, pos: [0, 0, 0.25] }
+    - { figure: pray-mother-idle, size: 1.6, pos: [-0.68, 0.1, -0.8], face: 0.15, recolor: { "#255359": hair, "#cccc99": skin, "#0066ff": eyes }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+    - { figure: pray-worker-idle, size: 1.6, pos: [0.68, 0.1, -0.8], face: -0.15, recolor: { "#255359": hair, "#cccc99": skin, "#0066ff": eyes }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f7ab8" } }
+    - { figure: child-girl-kneel, size: 1.3, pos: [-1.9, 0, 0.35], face: 0.8, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f07a5a", belt: "#d85a3a", shoes: "#3a2a20" } }
+    - { figure: child-kneel, size: 1.3, pos: [1.9, 0, 0.35], face: -0.8, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+
+stage:
+  set: sisters-garden
+  cast:
+    sister: { body: woman, figure: east-nun-idle, mark: host, hidden: true, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f07a5a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#d8a850", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3a78c2", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a6ac0", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "The Our Father" }
+  away:
+    hill:
+      set: our-father-hill
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-teach, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        h1: { body: man, figure: peter-fisherman-idle, mark: h1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        h2: { body: woman, figure: woman-veil-idle, mark: h2, pose: pray-standing, recolor: { "#f4efe6": "#6a7a9a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080", dress: "#7a3a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        h3: { body: man-beard, figure: joseph-idle, mark: h3, pose: hands-back, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a87848" } }
+        h4: { body: woman, figure: woman-veil-idle, mark: h4, recolor: { "#f4efe6": "#e0c890" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#3a6a7a", belt: "#4a3020", shoes: "#5a4030" } }
+        h5: { body: man, figure: john-fisherman-idle, mark: h5, pose: think, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        k1: { body: child, figure: samuel-idle, mark: k1, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        k2: { body: child-girl, figure: child-girl-idle, mark: k2, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#c8a050", shoes: "#b07a4a" } }
+        k3: { body: child-girl, figure: child-girl-idle, mark: k3, pose: sit-cross, recolor: { "#3399cc": skin }, look: { hair: "#5a3418", eyes: "#2a1a10", skin: "#d8a878", dress: "#8a4a6a", shoes: "#d8a878" } }
+        k4: { body: child, figure: child-idle, mark: k4, pose: sit-long, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#d8c8a0", shoes: "#8a5a3a" } }
+    world:
+      set: world-hill
+      cast:
+        b1: { body: woman, figure: woman-veil-idle, mark: b1, pose: pray-standing, recolor: { "#f4efe6": "#e8a03a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#a8325a", belt: "#e8c25a", shoes: "#3a2a20" } }
+        b2: { body: man-beard, figure: man-beard-idle, mark: b2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e0902e", belt: "#3a2820", shoes: "#2e2420" } }
+        b3: { body: man-beard, figure: east-priest-phelonion-idle, mark: b3, recolor: { "#3399cc": "#f4f1e8", "#ffff33": "#d4a436" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", chasuble: "#b8323a" } }
+        b4: { body: woman, figure: east-nun-idle, mark: b4, pose: pray-standing, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" } }
+        b5: { body: man, figure: priest-mass-orans, mark: b5, recolor: { "#ffff33": "#e0b44a", "#ffff00": "#e0b44a" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", chasuble: "#3f8a50" } }
+        b6: { body: woman, figure: woman-idle, mark: b6, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3f7ab8", belt: "#f0b0c0", shoes: "#2e2420" } }
+        b7: { body: old-man, figure: old-man-idle, mark: b7, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a7a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        f1: { body: child, figure: child-idle, mark: f1, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8574a", shoes: "#3a2a20" } }
+        f2: { body: child-girl, figure: child-girl-idle, mark: f2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#d8a850", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#5a9ad0", shoes: "#3a2a20" } }
+        f3: { body: child-girl, figure: child-girl-idle, mark: f3, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f07a5a", shoes: "#3a2a20" } }
+        f4: { body: child, figure: child-idle, mark: f4, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#f0c83a", shoes: "#3a2a20" } }
+        f5: { body: child-girl, figure: child-girl-idle, mark: f5, recolor: { "#3399cc": skin }, look: { hair: "#8a3f20", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4aa08a", shoes: "#3a2a20" } }
+        f6: { body: child, figure: child-idle, mark: f6, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#7a5ac0", shoes: "#3a2a20" } }
+      props:
+        east-w: { kit: open-church, model: church-byzantine, mark: east }
+        latin-w: { kit: latin-parish, mark: latin }
+    street:
+      set: mercy-street
+      cast:
+        man: { body: man, figure: old-man-idle, mark: man, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ben: { body: child, figure: child-idle, mark: giver, pose: hold-close, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+        cook: { body: man-beard, figure: man-beard-idle, mark: server, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    supper:
+      set: bread-supper
+      food: [supper-corn, supper-braided-bread, supper-borscht, supper-tacos, supper-fruit-bowl]
+      cast:
+        dad-s: { body: man, figure: man-idle, mark: dad, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#c0702a", belt: "#3a2820", shoes: "#2e2420" } }
+        mom-s: { body: woman, figure: woman-idle, mark: mom, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f7a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        boy-s: { body: child, figure: child-idle, mark: kid, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8c03a", shoes: "#3a2a20" } }
+        sis-s: { body: child-girl, figure: child-girl-idle, mark: sis, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#d8506a", shoes: "#3a2a20" } }
+    mass:
+      set: altar-close
+      season: green
+      gifts: true
+      cast:
+        pr: { body: man, figure: priest-mass-orans, mark: priest-altar, recolor: { "#ffff33": "#e0b44a", "#ffff00": "#e0b44a" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#3f7a48" } }
+    yard:
+      set: toy-yard
+      cast:
+        leo: { body: child, figure: child-idle, mark: taker, pose: hold-wide, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f0b632", shoes: "#3a2a20" } }
+        ivy: { body: child-girl, figure: child-girl-idle, mark: owner, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4f9ac0", shoes: "#3a2a20" } }
+    churches:
+      set: our-father-churches
+      cast:
+        e1: { body: man-beard, figure: man-beard-idle, mark: e1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#a86a30", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a4a9a", belt: "#3a2820", shoes: "#2e2420" } }
+        e2: { body: child-girl, figure: child-girl-idle, mark: e2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#a86a30", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e8574a", shoes: "#3a2a20" } }
+        e4: { body: child, figure: child-idle, mark: e4, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#f0c83a", shoes: "#3a2a20" } }
+        e5: { body: woman, figure: woman-idle, mark: e5, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        w1: { body: man, figure: man-idle, mark: w1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#4f8a5a", belt: "#3a2820", shoes: "#2e2420" } }
+        w2: { body: child, figure: child-idle, mark: w2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8782e", shoes: "#3a2a20" } }
+        w4: { body: child-girl, figure: child-girl-idle, mark: w4, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#5a8ad0", shoes: "#3a2a20" } }
+        w5: { body: grandmother, figure: grandmother-idle, mark: w5, look: { eyes: "#2a1a10", skin: "#e8c090", dress: "#a84a3a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  # 1. Jesus gave it to us
+  - id: lead-1
+    say: Welcome, everybody! Today we learn a very special prayer. One day, on a hill by a lake, Jesus taught a big crowd how to pray. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, camera: talk, card: none, show: [sister, kid, board], sister: wave, kid: hands-back }
+      - { at: Today we, sister: stand, kid: stand }
+      - { at: One day, go: hill, camera: wide }
+
+  - id: quote-1
+    say: We call this prayer, which we received and learned from the Lord himself, the Lord's Prayer.
+    quote: { cite: Christ – Our Pascha 675, highlight: "the Lord's Prayer" }
+    cues:
+      - { at: 0, camera: card, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: The Lord is Jesus! We also call this prayer the Our Father, because those are its first words.
+    cues:
+      - { at: 0, go: home, camera: wide, sister: stand, kid: hands-back }
+      - { at: We also, sister: point }
+
+  - id: who
+    say: "Who gave us the Our Father? a talking bird, a friendly mail carrier, or Jesus?"
+    ask:
+      choose:
+        - { text: "A talking bird", say: "a talking bird" }
+        - { text: "A friendly mail carrier", say: "a friendly mail carrier" }
+        - { text: "Jesus", say: "Jesus" }
+      answer: 3
+      recap: { say: "Who gave us the Our Father? a talking bird, a friendly mail carrier, or Jesus?", q: "Who gave us the Our Father?", cues: [{ at: 0, sister: think, kid: hands-back }, { at: Jesus, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
+
+  # 2. First we think of God
+  - id: lead-2
+    say: Jesus did! Now let's look at the words. First, we think of God. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: First, sister: think }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-2
+    say: It is characteristic of love to think first of the one whom we love.
+    quote: { cite: Catechism 2804, highlight: "to think first of the one whom we love" }
+    cues:
+      - { at: 0, card: quote, sister: hands-back }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Our Father. God is our Father, and he loves us. We say our, because we pray as brothers and sisters, all over the world!
+      Hallowed be thy name. Hallowed means holy. God's name is holy! Thy kingdom come. We ask God to be our King! Thy will be done. We ask to do what God wants. He wants us to love.
+    cues:
+      - { at: 0, go: world, camera: wide }
+      - { at: Hallowed be, camera: near, ease: 5 }
+      - { at: Thy will, go: street, camera: give, holds: { soup: ben } }
+      - { at: He wants, man: { pose: pray-standing } }
+      - { at: us to, ben: hands-back }
+
+  - id: hallowed
+    say: "What does hallowed mean? holy, hungry, or as loud as thunder?"
+    ask:
+      choose:
+        - { text: "Holy", say: "holy" }
+        - { text: "Hungry", say: "hungry" }
+        - { text: "As loud as thunder", say: "as loud as thunder" }
+      answer: 1
+      recap: { say: "What does hallowed mean? holy, hungry, or as loud as thunder?", q: "What does hallowed mean?", cues: [{ at: 0, sister: hands-back, kid: think }, { at: or as, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
+
+  # 3. Then we ask for what we need
+  - id: lead-3
+    say: Holy! Next, we ask God for what we need. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-3
+    say: The trust of children who look to their Father for everything is beautiful.
+    quote: { cite: Catechism 2828, highlight: "The trust of children" }
+    cues:
+      - { at: 0, card: quote, sister: hands-back, kid: pray-standing }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Our daily bread is the food we need each day. It is also Jesus, in Holy Communion! Trespasses are the wrong things we do.
+      God forgives us, and we forgive others, too. Then we ask God to help us say no to what is wrong, and to keep us safe from evil.
+    cues:
+      - { at: 0, go: supper, camera: wide }
+      - { at: It is also, go: mass, camera: altar }
+      - { at: Trespasses, go: yard, camera: toy, holds: { truck: leo }, ivy: { eyes: sad } }
+      - { at: God forgives, leo: stand, ivy: { pose: hold-wide, eyes: normal }, holds: { truck: ivy } }
+      - { at: Then we, go: home, camera: talk, sister: stand, kid: hands-back }
+      - { at: and to keep, sister: pray-standing, kid: pray-standing }
+
+  - id: trespasses
+    say: "What are trespasses? big, tall trees, happy songs, or wrong things we do?"
+    ask:
+      choose:
+        - { text: "Big, tall trees", say: "big, tall trees" }
+        - { text: "Happy songs", say: "happy songs" }
+        - { text: "Wrong things we do", say: "wrong things we do" }
+      answer: 3
+      recap: { say: "What are trespasses? big, tall trees, happy songs, or wrong things we do?", q: "What are trespasses?", cues: [{ at: 0, sister: think, kid: stand }, { at: happy, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: stand }
+
+  # 4. We pray it, East and West
+  - id: lead-4
+    say: >-
+      That's right! We pray the Our Father at every Mass, and at every Divine Liturgy. We can pray it at home every day, too. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
+      - { at: We pray, go: churches, camera: west }
+      - { at: and at every, camera: east }
+      - { at: We can, go: home, camera: talk, sister: stand, kid: hands-back }
+      - { at: The Catechism, sister: point }
+
+  - id: quote-4
+    say: The first communities prayed the Lord's Prayer three times a day
+    quote: { cite: Catechism 2767, highlight: "three times a day" }
+    cues:
+      - { at: 0, card: quote, sister: hands-back }
+      - { at: end, card: none }
+
+  - id: ready
+    say: Those were the first Christians! Now, pray it with us, nice and slowly.
+    pad: 1
+    cues:
+      - { at: 0, camera: talk, sister: stand }
+      - { at: Now, go: world, camera: wide, light: world.evening, b7: { head: down }, f1: { head: down } }
+
+  # The whole prayer (Christ – Our Pascha 674), one phrase at a time, with room after each for a child to say it too
+  - id: pray-1
+    say: Our Father, who art in heaven,
+    pad: 1.8
+    cues:
+      - { at: 0, camera: wide }
+
+  - id: pray-2
+    say: hallowed be thy name.
+    pad: 1.8
+    cues:
+      - { at: 0, camera: near, ease: 7 }
+
+  - id: pray-3
+    say: Thy kingdom come.
+    pad: 1.8
+    cues: []
+
+  - id: pray-4
+    say: Thy will be done on earth as it is in heaven.
+    pad: 1.8
+    cues: []
+
+  - id: pray-5
+    say: Give us this day our daily bread,
+    pad: 1.8
+    cues:
+      - { at: 0, go: supper, camera: wide }
+
+  - id: pray-6
+    say: and forgive us our trespasses, as we forgive those who trespass against us.
+    pad: 1.8
+    cues:
+      - { at: 0, go: churches, camera: wide }
+
+  - id: pray-7
+    say: And lead us not into temptation, but deliver us from evil.
+    pad: 1.8
+    cues:
+      - { at: 0, go: world, camera: near }
+
+  - id: pray-8
+    say: Amen.
+    pad: 1.4
+    cues:
+      - { at: 0, camera: wide, ease: 4 }
+
+  - id: when
+    say: "When can we pray the Our Father? only in summer, every day, or only at Christmas?"
+    ask:
+      choose:
+        - { text: "Only in summer", say: "only in summer" }
+        - { text: "Every day", say: "every day" }
+        - { text: "Only at Christmas", say: "only at Christmas" }
+      answer: 2
+      recap: { say: "When can we pray the Our Father? only in summer, every day, or only at Christmas?", q: "When can we pray the Our Father?", cues: [{ at: 0, sister: hands-back, kid: hands-back }, { at: every day, s2: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, sister: hands-back, kid: stand }
+
+  - id: teach
+    say: >-
+      Every day! Now you're the teacher. Which sentence goes on the board? God is our loving Father. God is too busy to listen. Or, God only loves grown-ups?
+    ask:
+      choose:
+        - { text: "God is our loving Father.", say: "God is our loving Father" }
+        - { text: "God is too busy to listen.", say: "God is too busy to listen" }
+        - { text: "God only loves grown-ups.", say: "God only loves grown-ups" }
+      answer: 1
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? We forgive others, as God forgives us."
+        q: "True or false? We forgive others, as God forgives us."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, sister: think, kid: hands-back }, { at: We forgive, s1: hands-back, sister: stand }]
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], sister: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: Now you're, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, sister: hands-back }
+      - { at: God is too, s2: think }
+
+  - id: taught
+    say: Your class learned it! You teach so well.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, sister: stand, s1: arms-crossed, s2: wave }
+      - { at: You teach, sister: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, sister: stand }
+
+  - id: goodbye
+    say: Great remembering! Tonight, pray the Our Father with someone you love. God bless you. See you next time!
+    cues:
+      - { at: 0, camera: end, sister: stand, kid: stand, s1: stand, s2: hands-back }
+      - { at: Tonight, sister: pray-standing, kid: pray-standing }
+      - { at: See you, sister: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: first, label: "Catechism of the Catholic Church (the Lord's Prayer in the Church)", url: "https://www.vatican.va/archive/ENG0015/__P9Z.HTM" }
+  - { id: lords, label: "Catechism of the Catholic Church (the prayer of the Lord)", url: "https://www.vatican.va/archive/ENG0015/__PA0.HTM" }
+  - { id: seven, label: "Catechism of the Catholic Church (the seven petitions)", url: "https://www.vatican.va/archive/ENG0015/__PA6.HTM" }
+  - { id: hallow, label: "Catechism of the Catholic Church (hallowed be thy name)", url: "https://www.vatican.va/archive/ENG0015/__PA7.HTM" }
+  - { id: bread, label: "Catechism of the Catholic Church (give us this day our daily bread)", url: "https://www.vatican.va/archive/ENG0015/__PAA.HTM" }
+  - { id: brief, label: "Catechism of the Catholic Church (the Our Father in brief)", url: "https://www.vatican.va/archive/ENG0015/__PAE.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Jesus himself gave us this prayer, in the Sermon on the Mount, so it is called the Lord's Prayer.
+    in: [lead-1, quote-1, explain-1, who]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 675, text: "We call this prayer, which we received and learned from the Lord himself, the Lord’s Prayer." }
+      - { from: cop, cite: Christ – Our Pascha 675, text: "Located in the Sermon on the Mount" }
+    note: Matthew 5:1 and 6:9-13, told in our own words.
+  - says: First we think of God. He is our Father, we pray as brothers and sisters, his name is holy, and we ask to do what he wants, which is love.
+    in: [lead-2, quote-2, explain-2, hallowed]
+    quotes:
+      - { from: seven, cite: CCC 2804, text: "It is characteristic of love to think first of the one whom we love." }
+      - { from: cop, cite: Christ – Our Pascha 676, text: "we embrace all people in this prayer" }
+      - { from: hallow, cite: CCC 2807, text: "to recognize as holy, to treat in a holy way" }
+      - { from: cop, cite: Christ – Our Pascha 678, text: "He expects us to love one another as the Lord has loved us" }
+  - says: Thy kingdom come asks for God's reign, in our lives today and when Christ comes again.
+    in: [explain-2, pray-3]
+    quotes:
+      - { from: brief, cite: CCC 2859, text: "It also prays for the growth of the Kingdom of God in the" }
+  - says: Then we ask for what we need. Daily bread is our food and the Eucharist; trespasses are the wrong things we do; God forgives us and we forgive; he helps us not to sin and keeps us from evil.
+    in: [lead-3, quote-3, explain-3, trespasses, teach]
+    quotes:
+      - { from: bread, cite: CCC 2828, text: "The trust of children who look to their Father for everything is beautiful." }
+      - { from: cop, cite: Christ – Our Pascha 679, text: "daily bread, necessary for earthly life, and “heavenly” bread, the Eucharist" }
+      - { from: brief, cite: CCC 2863, text: "we are asking God not to allow us to take the path that leads to sin" }
+  - says: The first Christians prayed it three times a day; we pray it at every Mass, at every Divine Liturgy, and at home. The words prayed are the form given in Christ – Our Pascha 674.
+    in: [lead-4, quote-4, ready, when]
+    quotes:
+      - { from: first, cite: CCC 2767, text: "the first communities prayed the Lord's Prayer three times a day" }
+      - { from: cop, cite: Christ – Our Pascha 674, text: "Give us this day our daily bread" }

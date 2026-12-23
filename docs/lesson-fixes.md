@@ -213,6 +213,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - An animal people ride is big enough for a grown-up to sit on: stand it next to an adult and seat one on it before showing him (`riding-donkey`) (his note, Dec 22).
 - Every building is as detailed as his monastery garden, also one seen for a few seconds: bricks or cut stone, glass one block back with a room behind it, doors as wide as a big head (double doors: two heads) with the knob one block out (`schoolyard`, `temple-court` in kits/how-we-live.js) (his notes, Dec 22).
 - Flicker is two colors in one plane: run `node tools/lesson-flicker-check.cjs <lesson id>` (a Studio open) before showing him a draft. It was ivy level with a column's foot (his note, Dec 22).
+- Never wave off a flicker report because the set is an old, approved one. Eden's river lay level with a grass patch, and he saw it as flickering shadows (his note, Dec 23). Water needs a height above every ground patch.
+- Say who acts: Jesus forgives our sins through his priests (not "priests forgive sins in his name"), and Jesus changed the water into wine (not "the water became wine") (his notes, Dec 23).
+- Two people at the sides of someone seated stand level with or in front of them, so big hair doesn't hide a face (his note, Dec 23).
 - Grass and stones never stick up where people stand (Dec 22).
 - Dinner scenes: `food: kitchen` picks a colorful meal by chance, the same one each time for a lesson (`pickSupper` in hub/public/js/dinner-voxels.js); `food: <word>` picks another, `food: [slug, …]` names the dishes. New dishes go in that file, not in the kitchen game (his note, Dec 22).
 - Things held in front (keys, a lantern) must stay clear of the ground through the whole bob and hand-over, not just in one picture: measure the lowest point across the scene (Dec 22).
@@ -246,3 +249,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - The dishes of `food: kitchen` fit the table they are on (`short` in `kitchenSupper`). Look at every edge of a table: nothing hangs in the air (Dec 22).
 - Nobody stands half on a raised path or step: their feet sink in. All on it or all off it (`cross-green`, Dec 22).
 - Leave room for hair, not only for the body: long hair reaches 0.6 to each side of a grown-up's mark (the holy water fonts, Dec 22).
+- Never hide or show someone while the camera is easing: they vanish in plain sight. Leave them there, or cut (`ease: 0.01`) on the same cue (the father in green, The Our Father, Dec 22).
+- The underside of a door beam flickers too when it is level with the wall's edge. `node tools/lesson-flicker-look.cjs <out folder> <lesson id>` finds the flicker a child would see, crooked pieces included; run it with `lesson-flicker-check.cjs` (Mary's house, Dec 22).

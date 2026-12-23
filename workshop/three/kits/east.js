@@ -153,7 +153,7 @@
       box(0.06, 0.06, 0.04, "#2a2420", cx - sx * (DW / 4 - 0.1), 1.25, dz - 0.08, { cast: false });
     }
     box(DW + 0.3, 0.18, 0.28, "#c9a640", 0, DH + 0.09, dz, { cast: false });
-    for (const sx of [-1, 1]) box(0.14, DH, 0.28, "#c9a640", sx * (DW / 2 + 0.07), DH / 2, dz, { cast: false });
+    for (const sx of [-1, 1]) box(0.14, DH, 0.28, "#c9a640", sx * (DW / 2 + 0.063), DH / 2, dz, { cast: false });
     // Exterior step, path, lawn, gabled roof & sunlit dome drum + cupola (looks complete from outside too)
     box(DW + 1.2, 0.12, 0.8, "#c8bca4", 0, 0.06, dz + 0.45, { cast: false });
     box(DW + 0.4, 0.03, 4.5, "#b8ab92", 0, -0.035, dz + 3.0, { cast: false });
