@@ -897,7 +897,7 @@ lesson wants it and uses a stand-in until it's made.
 - `church-byz-taper`: Beeswax taper (built in code; Candle Rack, Voxel Diorama)
 - `church-byz-taper-stand`: Taper stand (not made yet; Candle Rack)
 - `church-byz-tetrapod`: Tetrapod (not made yet; Candle Rack)
-- `church-byzantine`: Byzantine church (yours) (built in code; 3D lessons and games)
+- `church-byzantine`: Byzantine church (yours) (built in code; 3D lessons and games, Procession!)
 - `church-crib`: Christmas crib (built in code; Candle Rack, Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Sticker World, Voxel Diorama)
 - `church-door`: Door (not made yet; Candle Rack)
 - `church-grotto`: Lourdes grotto (built in code; Candle Rack, Sticker World, Voxel Diorama)

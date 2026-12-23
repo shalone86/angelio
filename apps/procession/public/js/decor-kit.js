@@ -116,21 +116,22 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
    * further along it, and above): not the far side, the side facing away along the road, or the bottoms. `lit`: the windows
    * glow (night). Returns its size on the road: [along x, along z, high]. */
   const placed = []; // (tests: where each town house stands)
-  const townHouse = (h, x, z, { s = 1, pal, lit = false } = {}) => {
-    const side = x < 0 ? -1 : 1, rot = ([a, b, c]) => [-side * c, b, side * a]; // its front (+z) turns to face the road (-side x)
+  const townHouse = (h, x, z, { s = 1, pal, lit = false, front = false, y = 0 } = {}) => {
+    // its front (+z) turns to face the road (-side x); `front`: it stays facing +z, toward the procession (the church)
+    const side = x < 0 ? -1 : 1, rot = front ? (v) => v : ([a, b, c]) => [-side * c, b, side * a];
     const put = (list, batch, color) => {
       for (const [vx, vy, vz, d, i] of list) {
         const n = rot(FACES[d].n);
-        if (n[0] === side || n[1] === -1 || n[2] === -1) continue;
-        const corners = FACES[d].c.map(([cx, cy, cz]) => { const [a, b, c] = rot([vx + 0.5 + cx, vy + 0.5 + cy, vz + 0.5 + cz]); return [x + a * s, b * s, z + c * s]; });
+        if ((!front && n[0] === side) || n[1] === -1 || n[2] === -1) continue;
+        const corners = FACES[d].c.map(([cx, cy, cz]) => { const [a, b, c] = rot([vx + 0.5 + cx, vy + 0.5 + cy, vz + 0.5 + cz]); return [x + a * s, y + b * s, z + c * s]; });
         batch.quad(corners, n, color ?? pal[i] ?? "#ff00ff");
       }
     };
     put(h.faces, sBatch);
     put(h.panes, lit ? lBatch : gBatch, lit ? "#ffd070" : "#bfe3ff");
     const along = h.w * s, across = h.d * s, high = h.h * s;
-    if (seen) { note(across, high, along, x, 0, z); placed.push(seen[seen.length - 1]); }
-    return [across, along, high];
+    if (seen) { if (front) note(along, high, across, x, 0, z); else note(across, high, along, x, 0, z); placed.push(seen[seen.length - 1]); }
+    return front ? [along, across, high] : [across, along, high];
   };
   let built = [];
   const finish = () => { built = [...sBatch.build(sh.lit, group), ...lBatch.build(sh.unlit, group), ...nBatch.build(sh.glow, group), ...gBatch.build(sh.glass, group)]; };

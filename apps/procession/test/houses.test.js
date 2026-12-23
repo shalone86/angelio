@@ -5,16 +5,16 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 const { createDecor, STAGE_DECOR_IDS, TILE_LEN, TILES } = await import("../public/js/decor.js");
 const { BEHIND_X } = await import("../public/js/decor-props.js");
-const { ROAD_HOUSES, HOUSE_SCALE, ROLE, houseFaces } = await import("../public/js/town-houses.js");
+const { ROAD_HOUSES, HOUSE_SCALE, ROLE, CHURCH, CHURCH_DOOR, houseFaces, glassIds, isChurchDoor } = await import("../public/js/town-houses.js");
 const { readVox } = await import("../public/js/vox.js");
 
 const THREE = (() => { const m = { exports: {} }; new Function("module", "exports", fs.readFileSync(new URL("../public/vendor/three-r128.min.js", import.meta.url), "utf8"))(m, m.exports); return m.exports; })();
 const mine = (n) => new URL(`../public/houses/${n}.vox`, import.meta.url), hub = (n) => new URL(`../../../hub/public/studio/lesson3d/${n}.vox`, import.meta.url);
-const HOUSES = Object.fromEntries(ROAD_HOUSES.map((n) => [n, houseFaces(readVox(fs.readFileSync(mine(n))))]));
+const HOUSES = Object.fromEntries(ROAD_HOUSES.map((n) => { const b = fs.readFileSync(mine(n)); return [n, houseFaces(readVox(b), { glass: glassIds(b) })]; }));
 
 test("the app's town houses are the hub's (tools/town-houses.mjs makes them there), and the service worker keeps them", () => {
   const sw = fs.readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
-  for (const n of ROAD_HOUSES) {
+  for (const n of [...ROAD_HOUSES, CHURCH]) {
     assert.ok(fs.readFileSync(mine(n)).equals(fs.readFileSync(hub(n))), `houses/${n}.vox drifted from the hub's`);
     assert.ok(sw.includes(`"houses/${n}.vox"`), `sw.js keeps ${n}`);
   }
@@ -67,4 +67,14 @@ test("without the houses (offline, not loaded yet), the boxy ones stand there as
   const scene = new THREE.Scene(), decor = createDecor({ THREE, scene, stageId: "town", track: true });
   assert.equal(decor.quads(), 0);
   decor.dispose();
+});
+
+test("his church ends the procession: its gold doors come out of the model to swing open, and its windows are glass", () => {
+  const b = fs.readFileSync(mine(CHURCH)), vox = readVox(b), skip = isChurchDoor(vox.palette);
+  const door = vox.frames[0].voxels.filter(([x, y, z, i]) => skip(x, y, z, i));
+  assert.equal(door.length, CHURCH_DOOR.w * CHURCH_DOOR.h - 2 + CHURCH_DOOR.handles.length, "the whole door (with a hole behind each handle, as he made it) and its two handles");
+  assert.ok(glassIds(b).length, "his church's glass");
+  const h = houseFaces(vox, { glass: glassIds(b), skip });
+  assert.ok(h.panes.length > 0 && h.faces.length > 1000);
+  assert.ok(CHURCH_DOOR.h * HOUSE_SCALE > 8 * 0.96, "people fit through his doors");
 });

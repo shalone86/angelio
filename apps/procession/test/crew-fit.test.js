@@ -15,7 +15,7 @@ function framesOf(slug) {
   const f = file(slug); if (!f) return null;
   const v = readVox(fs.readFileSync(f)), all = v.frames.flatMap((_, i) => toScene(v, i));
   const mid = (k) => (Math.min(...all.map((c) => c[k])) + Math.max(...all.map((c) => c[k]))) / 2, cx = mid(0), cz = mid(2);
-  return v.frames.map((_, i) => toScene(v, i).map(([x, y, z]) => [x - cx, y, z - cz]));
+  return v.frames.map((_, i) => toScene(v, i).map(([x, y, z, c]) => [x - cx, y, z - cz, c]));
 }
 const touches = (b, c) => { // a box [w, h, d, x, y (bottom), z] and a voxel cell overlap or share a face
   const [w, h, d, x, y, z] = b, e = 0.001;
@@ -50,4 +50,20 @@ test("on every helper model, a cape or pennant hangs clear behind the body and a
 test("with no model yet, the stand-in's fit is used", () => {
   assert.deepEqual(crewFit([]), STANDIN_BODY);
   assert.ok(accessoryBoxes("cape").fixed.length && accessoryBoxes("nothing") === null);
+});
+
+test("the sash's belt and strap stay on the chest, under the chin, on every helper (his photo, Dec 23: the groundskeeper's crossed his face)", () => {
+  let checked = 0;
+  for (const c of CREW) for (const slug of [`crew-${c.id}-walk`, `crew-${c.id}-idle`]) {
+    const frames = framesOf(slug); if (!frames) continue;
+    const fit = crewFit(frames), eyes = frames.flat().filter((q) => ["#0066ff", "#0b346e"].includes(String(q[3]).toLowerCase())).map((q) => q[1]);
+    assert.ok(eyes.length, `${slug} has eyes`);
+    const chin = Math.min(...eyes) - 1.5;
+    for (const kind of ["sash", "lantern"]) for (const b of accessoryBoxes(kind, fit).fixed) {
+      const [, h, , , y, , , rz] = b, reach = rz ? (h * Math.cos(rz) + b[0] * Math.sin(rz)) / 2 + y + h / 2 : y + h;
+      assert.ok(reach <= chin + 0.01, `${slug}: the ${kind} reaches ${reach.toFixed(2)}, the chin is ${chin}`);
+    }
+    checked++;
+  }
+  assert.ok(checked >= 4, `checked ${checked}`);
 });
