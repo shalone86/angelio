@@ -29,7 +29,7 @@ thumb:
     - { figure: saint-john-old-idle, size: 1.5, pos: [0, 0, 0.1], face: 0, look: { hair: "#b8b4ac", eyes: "#2a1a10", skin: "#d8a878" } }
     - { figure: john-fisherman-idle, size: 1.0, pos: [-1.3, 0, -0.1], face: 0.35, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
 stage:
-  set: galilee-day
+  set: saints-shore
   touch: [[old-john, the desk]]   # he sits at it
   cast:
     jesus: { body: man-beard, figure: jesus-idle, mark: caller, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }

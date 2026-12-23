@@ -60,6 +60,21 @@ export function modelVox(slug, dirs = [path.join(import.meta.dirname, '..', '..'
   return { size: f.size, pal: Object.fromEntries(used.map((i) => [i, raw.palette[i]])), glass, data: Buffer.from(f.voxels.flat()).toString('base64') };
 }
 
+const nextTo = (hex) => { const n = parseInt(String(hex).slice(1), 16); return '#' + ((n & 255) < 255 ? n + 1 : n - 1).toString(16).padStart(6, '0'); };
+/** When somebody in the story talks: [[from, to, who, name on stage]], from a section's `voices:` (as voice.py cuts them:
+ *  from those words to the end of the sentence). The player draws a speech bubble over his head. */
+export function speaksOf(sec, words, cast = {}) {
+  const out = [], keys = Object.entries(sec.voices ?? {}).map(([k, who]) => [clean(k).split(' '), who]), W = (words ?? []).map((w) => clean(w[2]));
+  for (let i = 0; i < W.length;) {
+    let end = i; while (end < W.length - 1 && !/[.!?]["'”’)]*$/.test(words[end][2])) end++;
+    for (let j = i; j <= end; j++) {
+      const hit = keys.find(([k]) => k.every((x, n) => (n < k.length - 1 ? W[j + n] === x : W[j + n]?.startsWith(x))));
+      if (hit) { out.push([words[j][0], words[end][1], hit[1], cast?.[hit[1]]?.on_stage ?? hit[1]]); break; }
+    }
+    i = end + 1;
+  }
+  return out;
+}
 export function figureCells(slug, look, dirs = VOX_DIRS) {
   if (!/^[\w-]+$/.test(slug ?? '')) return null;
   const file = dirs.map((d) => path.join(d, `${slug}.vox`)).find((f) => fs.existsSync(f));
@@ -181,6 +196,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
       words = fakeWords(line.text, rate); voice = t ? 'computer-old' : 'none';
     }
     tgt.words = words;
+    if (!line.recap) { const sp = speaksOf(sec, words, L.voice?.cast); if (sp.length) sec.speaks = sp; else delete sec.speaks; }
     if (audio) tgt.audio = audio; else delete tgt.audio;
     delete tgt.dur;
     voices.push({name: line.name, voice});
@@ -189,6 +205,9 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
   // his characters, where the lesson names one (`figure:`): no stand-in for them
   for (const c of [...Object.values(L.stage?.cast ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.cast ?? {}))]) {
     if (!c?.figure) continue;
+    // hair and eyes in the very same color: his eyes couldn't be told from his hair, so no shine, no blink, no head turn
+    // (John the Baptist, his note, Dec 23). The eyes go one step lighter, which nobody can see.
+    if (c.look?.eyes && [c.look.hair, c.look.skin].some((x) => String(x ?? '').toLowerCase() === String(c.look.eyes).toLowerCase())) c.look = {...c.look, eyes: nextTo(c.look.eyes)};
     const cells = (deps.figure ?? figureCells)(c.figure, c.look);
     // `recolor: { "#000011": hair }`: a color of his file painted as another (a look key or a color). His Eastern
     // priest's head-down idle frame has a black cap where the other frame has hair: `recolor: { "#000011": hair }` keeps his hair.
@@ -260,7 +279,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
   // a code-made prop he has drawn himself (his Drawings checklist, "3D lessons: props"; tools/lesson3d-props.mjs): his voxels
   const OWN_PROPS = { tetrapod: 'lesson-tetrapod', 'king-cake': 'lesson-king-cake', 'kings-sweets': 'lesson-kings-sweets',
     'john-scroll': 'lesson-john-scroll', 'andrew-cross': 'lesson-andrew-cross', 'thomas-church': 'lesson-thomas-church',
-    'pilgrim-stone': 'lesson-pilgrim-stone', 'red-egg': 'lesson-red-egg', 'bread-basket': 'lesson-bread-basket' };
+    'pilgrim-stone': 'lesson-pilgrim-stone', 'red-egg': 'lesson-red-egg', 'bread-basket': 'lesson-bread-basket', 'gold-bag': 'lesson-gold-bag' };
   for (const p of [...Object.values(L.stage?.props ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.props ?? {}))]) {
     const slug = OWN_PROPS[p?.kit];
     const cells = slug ? (deps.figure ?? figureCells)(slug, null) : null;

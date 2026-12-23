@@ -82,6 +82,7 @@ stage:
         i3: { body: man-beard, figure: man-beard-idle, mark: i3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#d8c8a0", belt: "#4a3020", shoes: "#5a4030" } }
       props:
         church: { kit: thomas-church, mark: church }
+        gold: { kit: gold-bag, mark: king, hidden: true }
 
 sections:
   - id: title
@@ -195,9 +196,12 @@ sections:
     voices: { "I am building": thomas }
     cues:
       - { at: 0, go: india, camera: wide, hide: [church], i1: hands-back, i3: arms-crossed }
-      - { at: There is even, camera: story, king: hold-out, thomas-i: hands-back }
-      - { at: But Thomas, king: arms-crossed, thomas-i: { walk: give, pose: hold-out }, poor-b: hold-out }
-      - { at: He said, thomas-i: { walk: thomas, pose: point }, king: think }
+      - { at: There is even, camera: story, king: hold-out, show: gold, holds: { gold: king }, thomas-i: { walk: take, pose: hands-back } }
+      - { at: him gold, thomas-i: hold-out, holds: { gold: thomas-i } }                 # the king's gold goes to Thomas
+      - { at: to build, king: arms-crossed }
+      - { at: But Thomas, camera: gold, thomas-i: { walk: give, pose: hold-out }, poor-b: hold-out }
+      - { at: money to, holds: { gold: poor-b }, king: think }                           # and Thomas gives it to the child (his note, Dec 23)
+      - { at: He said, thomas-i: point }
 
   - id: india-q
     say: "Where does the old tradition say Thomas went? The North Pole, India, or the moon?"

@@ -796,7 +796,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (541)
+## Props (542)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -1115,6 +1115,7 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-fruit-dish`: Clay dish of pomegranates and figs (3D kit name `fruit-dish`) (built in code; Watch & Sing 3D lessons)
 - `lesson-fruit-tree`: Fruit tree (built in code; Watch & Sing 3D lessons)
 - `lesson-garden-well`: Garden well with a tiled roof (built in code; Watch & Sing 3D lessons)
+- `lesson-gold-bag`: Bag of gold (built in code; Lesson: Saint Thomas, Who Believed (saints-3d), Watch & Sing 3D lessons)
 - `lesson-greek-temple`: Greek temple (built in code; Watch & Sing 3D lessons)
 - `lesson-growing-plant`: Sunflower that grows in a pot (3D kit name `growing-plant`) (built in code; Lesson: What Are Virtues? (live-3d), Watch & Sing 3D lessons)
 - `lesson-hand-candle`: Easter candle for the hand (3D kit name `hand-candle`) (built in code; Watch & Sing 3D lessons)
@@ -1340,7 +1341,7 @@ lesson wants it and uses a stand-in until it's made.
 - `wake-tap`: Wake tap (built in code; Lesson: The Days After Christmas (celebrate-3d))
 - `water-blessing`: Water blessing (built in code; Lesson: What Is Theophany? (celebrate-3d))
 
-## Places (215)
+## Places (216)
 
 - `a-frame-house`: A frame house (pixel art; not used yet)
 - `andrew-jordan`: Andrew jordan (built in code; Lesson: Saint Andrew, the First-Called (saints-3d))
@@ -1417,7 +1418,7 @@ lesson wants it and uses a stand-in until it's made.
 - `font`: Font (built in code, SVG; Lesson: What Is the Trinity? (believe-3d), Sticker World)
 - `forty-days`: Forty days (built in code; Bell Tower, Lesson: What Is the Ascension? (believe-3d), Watch & Sing)
 - `galilee`: Galilee (built in code; Lesson: Michael, Gabriel and Raphael (believe-3d), Lesson: Why Did God Become Man? (believe-3d))
-- `galilee-day`: Galilee day (built in code; Lesson: Jesus' Life and Miracles (believe-3d), Lesson: Saint Andrew, the First-Called (saints-3d), Lesson: Saint James, the Pilgrims' Friend (saints-3d), Lesson: Saint John, Jesus' Friend (saints-3d), Lesson: Saint Mary Magdalene, Who Told the Apostles (saints-3d))
+- `galilee-day`: Galilee day (built in code; Lesson: Jesus' Life and Miracles (believe-3d))
 - `giving`: Giving (built in code; Lesson: What Is Philip's Fast? (celebrate-3d))
 - `good-friday`: Good friday (built in code; Lesson: Why Did Jesus Die on the Cross? (believe-3d))
 - `heaven`: Heaven (built in code; Lesson: Michael, Gabriel and Raphael (believe-3d), Lesson: What Are Angels? (believe-3d), Lesson: What Is the Ascension? (believe-3d), Lesson: What Is the Church? (believe-3d))
@@ -1538,6 +1539,7 @@ lesson wants it and uses a stand-in until it's made.
 - `roman-street`: Roman street (built in code; not used yet)
 - `rome-square`: Rome square (built in code; Lesson: What Is the Church? (believe-3d))
 - `saints-heaven`: Saints heaven (built in code; Lesson: Why Are There Sinners in the Church? (believe-3d))
+- `saints-shore`: Saints shore (built in code; Lesson: Saint Andrew, the First-Called (saints-3d), Lesson: Saint James, the Pilgrims' Friend (saints-3d), Lesson: Saint John, Jesus' Friend (saints-3d), Lesson: Saint Mary Magdalene, Who Told the Apostles (saints-3d))
 - `santiago`: Santiago (built in code; Lesson: Saint James, the Pilgrims' Friend (saints-3d))
 - `schoolyard`: Schoolyard (built in code; Lesson: The Ten Commandments: Loving Others (live-3d), Lesson: The Two Great Commandments (live-3d), Lesson: What Are Virtues? (live-3d), Lesson: What Are the Beatitudes? (live-3d))
 - `schoolyard-friends`: Schoolyard friends (built in code; Lesson: What Is Heaven? (believe-3d))

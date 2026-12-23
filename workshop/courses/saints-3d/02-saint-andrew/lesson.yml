@@ -44,7 +44,7 @@ stage:
         andrew-b: { body: man, figure: andrew-fisherman-idle, mark: meet-2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
         peter-b: { body: man, figure: peter-fisherman-idle, mark: tell, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
     feed:
-      set: galilee-day
+      set: saints-shore
       cast:
         jesus-f: { body: man-beard, figure: jesus-bless, mark: giver, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         andrew-f: { body: man, figure: andrew-fisherman-idle, mark: helper, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }

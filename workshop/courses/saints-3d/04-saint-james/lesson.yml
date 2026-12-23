@@ -30,7 +30,7 @@ thumb:
     - { figure: saint-james-idle, size: 1.5, pos: [0, 0, 0.1], face: 0, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
     - { kit: pilgrim-stone, scale: 1.0, pos: [-1.3, 0, 0.1], face: 0.3 }
 stage:
-  set: galilee-day
+  set: saints-shore
   cast:
     jesus: { body: man-beard, figure: jesus-idle, mark: caller, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
     peter: { body: man, figure: peter-fisherman-idle, mark: fisher-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }

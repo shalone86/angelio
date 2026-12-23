@@ -7,6 +7,7 @@
 //                          peter-tomb. Shots: race, tomb, ask.
 //   SETS["andrew-jordan"]  the bank of the Jordan. Marks: baptist, andrew, friend, pass-1, pass-2 (Jesus walking by), meet-1, meet-2, tell.
 //                          Shots: bank, meet, ask.
+//   SETS["saints-shore"]   the lake of Galilee (galilee-day) with a real hillside. Marks and shots as there.
 //   SETS["patras"]         the shore at Patras in Greece: a white temple, Andrew's X-shaped cross. Marks: cross, preach, cross-side,
 //                          g1…g6. Shots: wide, cross, ask.
 //   SETS["thomas-road"]    the road to Judea (jericho-road). Marks: r1…r6. Shots: wide, brave, ask.
@@ -24,7 +25,7 @@
 //   SETS["herod-hall"]     King Herod's hall: throne-hall with the king a step out from his throne.
 //   SETS["egg-hall"]       the emperor's hall in Rome (throne-hall). Marks: emperor, mary, guard-l, guard-r, egg (PROPS red-egg). Held: egg;
 //                          part egg.red turns it red (`still: true` for a second scene here: no part). Shots: wide, talk, egg, ask.
-//   PROPS["santiago-cathedral"], ["pilgrim-stone"] (tap shell), ["red-egg"] (tap egg): as .vox on his checklist.
+//   PROPS["santiago-cathedral"], ["pilgrim-stone"] (tap shell), ["red-egg"] (tap egg), ["gold-bag"] (held): as .vox on his checklist.
 //   PROPS["andrew-cross"], ["greek-temple"], ["coconut-palm"], ["thomas-church"], ["john-scroll"]: as .vox on his checklist.
 (function (root) {
   "use strict";
@@ -83,6 +84,15 @@
     for (let k = 0; k <= 15; k++) for (let x = -39 + Math.round(k * 2.6); x <= 39 - Math.round(k * 2.6); x++) for (let z = -26; z <= 26; z++) { const edge = Math.abs(x) >= 37 - k * 2.6; v.set(x, 46 + k, z, edge ? pick(["#c0633a", "#b05530", "#cc7044"], x, z >> 1) : z === 26 && Math.hypot(x, k - 5) < 3.4 ? "#d8b05a" : m(x, k, z)); }
     return v;
   };
+  // a cloth bag of gold, tied, its coins heaped at the mouth and one coin on the front
+  const goldVox = () => {
+    const v = new Vox(), B = ["#8a5a2a", "#7e5024", "#966434"], G = ["#f2c21a", "#ffd84a", "#e0ac10"];
+    for (let y = 0; y <= 9; y++) { const r = y < 2 ? 4.6 : y < 6 ? 5.6 : 5.6 - (y - 5) * 0.75; for (let x = -6; x <= 6; x++) for (let z = -6; z <= 6; z++) if (Math.hypot(x, z) <= r) v.set(x, y, z, y === 9 ? "#d8b46a" : pick(B, x >> 1, y >> 1, z >> 1)); }
+    for (let y = 10; y <= 11; y++) for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) if (Math.hypot(x, z) <= 4.3) v.set(x, y, z, pick(B, x, y, z));
+    for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) { const h = Math.round(3.4 - Math.hypot(x, z) * 0.7 + hash(x, z, 4)); if (Math.hypot(x, z) <= 3.9) for (let y = 11; y < 12 + h; y++) v.set(x, y, z, pick(G, x, y, z)); }
+    for (let x = -2; x <= 2; x++) for (let y = 2; y <= 6; y++) if (Math.hypot(x, y - 4) <= 2.3) v.set(x, y, 6, Math.hypot(x, y - 4) < 1.2 ? "#e0ac10" : "#ffd84a");
+    return v;
+  };
   // a tall coconut palm: a leaning ringed trunk, long drooping leaves, a bunch of coconuts
   const palmVox = (seed = 1) => {
     const v = new Vox(), H = 62, bend = (y) => Math.round(9 * (y / H) ** 1.7);
@@ -126,6 +136,8 @@
     return v;
   };
   PROPS["andrew-cross"] = prop(crossVox, 0.026, { name: "cross", box: [1.5, 2.0, 0.4], at: [0, 1.0, 0.08] }); PROPS["greek-temple"] = prop(templeVox, 0.042); PROPS["coconut-palm"] = prop(() => palmVox(1), 0.055);
+  // the king's gift (the bag of the Saint Nicholas lesson, in small blocks), made to be held: it rests on the hands and goes over in an arc
+  const bag = prop(goldVox, 0.0165); PROPS["gold-bag"] = (THREE, o) => { const p = bag(THREE, o), h = 0.27; Object.assign(p.group.userData, { box: new THREE.Vector3(0.2, h, 0.2), grip: [0, -h / 2, 0], arc: [0.22, 0.12] }); return p; }; PROPS["gold-bag"].vox = goldVox;
   PROPS["thomas-church"] = prop(churchVox, 0.056, { name: "church", box: [3.0, 4.6, 4.0], at: [0, 2.3, 0] }); PROPS["john-scroll"] = prop(scrollVox, 0.0135, { name: "scroll", box: [0.8, 0.3, 0.5], at: [0, 0.1, 0] });
 
   // the cathedral of Saint James in Santiago: two tall towers, the gable between them with his statue, a double stair (0.066 a block)
@@ -208,7 +220,7 @@
       marks: { ...base.marks, scroll: { pos: [X - 0.05, DT + 0.004, Z + 0.04], face: 0 }, writer: { pos: [X, 0.5, SZ], face: 0 }, speaker: { pos: [1.75, 0, -0.75], face: -0.35 },
         l1: { pos: [-2.45, 0, -0.75], face: 0.95 }, l2: { pos: [-3.15, 0, 0.1], face: 1.05 }, l3: { pos: [-1.75, 0, 0.35], face: 0.75 }, l4: { pos: [3.05, 0, -0.45], face: -0.85 }, l5: { pos: [2.35, 0, 0.6], face: -0.75 } },
       solids: [[X, Z, 1.5, 0.62, 0.7], [-3.9, -1.85, 1.0, 0.5, 0.5]], solidNames: ["the desk", "the chest of scrolls"],
-      shots: { ...base.shots, wide: { pos: [0.1, 2.25, 6.2], look: [0.0, 0.85, -0.7] }, desk: { pos: [0.85, 1.75, 1.75], look: [0.25, 0.92, -0.75] }, friends: { pos: [0.5, 1.9, 4.6], look: [0.45, 0.7, -0.3] }, ask: { pos: [0.2, 2.3, 6.2], look: [0.15, 0.0, -0.7] } },
+      shots: { ...base.shots, wide: { pos: [0.1, 2.25, 6.2], look: [0.0, 0.85, -0.7] }, desk: { pos: [1.2, 1.75, 1.75], look: [0.62, 0.95, -0.75] }, friends: { pos: [0.5, 1.9, 4.6], look: [0.45, 0.7, -0.3] }, ask: { pos: [0.2, 2.3, 6.2], look: [0.15, 0.0, -0.7] } },
     };
   };
 
@@ -227,6 +239,82 @@
       shots: { ...base.shots, race: { pos: [-0.4, 1.9, 6.6], look: [-0.5, 0.8, -0.4] }, tomb: { pos: [2.55, 1.6, 4.3], look: [2.5, 0.85, -1.4] }, ask: { pos: [1.4, 1.9, 6.4], look: [1.4, 0.1, -1.0] } } };
   };
 
+  /** Real ground for a shore wrapped round galilee-day (the way beatitude-hill has it): a hill of small blocks that levels out
+   *  under a building (his note, Dec 23: the church and the temple hung over the edge of plain green steps) and falls to the
+   *  water, a stone path, flowers in drifts, rocks, bushes. o: { pad: [x, z, half width, half depth, ry, top], tall: the hill behind,
+   *  flat: [[x, z, radius]] where people stand, path: [[x, z]…], drifts: [[x, z, color]], rocks: [[x, z, size]], bushes: [[x, z, size]],
+   *  grass, high, stone, sand (colors), beach: how far the sand comes in }. Gives { ground(x, z), high }. */
+  // a place shown twice in one lesson is worked out once (its blocks are shared), so the page opens fast
+  const once = new Map(), again = (key, make) => { if (!once.has(key)) once.set(key, make()); return once.get(key); };
+  const putOnce = (THREE, scene, key, make, size, x, y, z, ry = 0) => { const m = again(key, () => shell(make()).mesh(THREE, size)).clone(); m.position.set(x, y, z); m.rotation.y = ry; scene.add(m); return m; };
+  const shoreGround = (THREE, scene, before, o) => {
+    const { fineLayer, aside } = root.LessonCore.voxels;
+    for (const m of scene.children) {                                     // the plain ground, its steps, tufts, trees and rocks make room
+      if (before.has(m) || !m.isMesh) continue; const g = m.geometry.parameters || {}, by = (x, z, q) => Math.hypot(m.position.x - x, m.position.z - z) < q;
+      if (g.height === 0.22 || (g.width === 40 && g.depth <= 16) || (g.width <= 0.071 && g.height < 0.2) || (m.position.z > -5 && m.position.y > 0.05 && [[-6.4, -3.2], [5.6, -2.6], [7.2, 1.2]].some(([x, z]) => by(x, z, 1.7))) || (m.position.y > 0.6 && by(-3.6, -3, 0.6)) || (g.depth === 0.3 && m.position.x < 0)) m.visible = false;
+    }
+    const old = once.get(o.key); if (old) { scene.add(old.ground.clone(), old.bloom.clone()); return old; }
+    const V = 0.1, G = fineLayer(V), F = fineLayer(0.05), soft = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+    const [px, pz, hw, hd, ry, top] = o.pad, C = Math.cos(ry), S = Math.sin(ry), lerp = (a, b, k) => a + (b - a) * k;
+    const off = (x, z) => { const dx = x - px, dz = z - pz, a = Math.abs(dx * C - dz * S) - hw, b = Math.abs(dx * S + dz * C) - hd; return Math.hypot(Math.max(0, a), Math.max(0, b)); };   // how far outside the level place
+    const shore = (z) => soft((z + 6.35) / 1.25);
+    const raw = (x, z) => { const d = off(x, z), hill = d <= 0 ? 0 : o.tall * soft((-x - 7.2) / 5) * soft(d / 2.5) + 0.07 * Math.sin(x * 2.1) * Math.cos(z * 1.7) * soft(d) * soft((-x - 0.6) / 2); return (d <= 0 ? top : top * soft(1 - d / 3.1) * shore(z) + hill * shore(z)); };
+    const lev = (o.flat || []).map(([x, z, r]) => [x, z, r, Math.round(raw(x, z) / V) * V]);
+    const memo = new Map(), high = (i, k) => {                            // the height of one column, in blocks
+      const q = i * 1000 + k; if (memo.has(q)) return memo.get(q);
+      const x = (i + 0.5) * V, z = (k + 0.5) * V; let h = raw(x, z);
+      if (off(x, z) > 0) for (const [fx, fz, r, y] of lev) h = lerp(y, h, soft((Math.hypot(x - fx, z - fz) - r) / 0.45));
+      const n = Math.max(0, Math.round(h / V)); memo.set(q, n); return n;
+    };
+    const tall = (x, z) => high(Math.floor(x / V), Math.floor(z / V)) * V;
+    const onPath = (x, z) => { for (let i = 1; i < (o.path || []).length; i++) { const [a, b] = o.path[i - 1], [c, d] = o.path[i], L = (c - a) ** 2 + (d - b) ** 2, t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (z - b) * (d - b)) / L)); if (Math.hypot(x - a - (c - a) * t, z - b - (d - b) * t) < 0.34 + 0.06 * Math.sin(x * 9 + z * 7)) return true; } return false; };
+    for (let i = -150; i < 150; i++) for (let k = -63; k < 80; k++) {
+      const x = (i + 0.5) * V, z = (k + 0.5) * V, h = high(i, k), beach = z < o.beach + Math.sin(x * 1.3) * 0.22 + Math.sin(x * 3.1) * 0.1 && h < 3, steep = h - Math.min(high(i, k - 1), high(i, k + 1), high(i - 1, k), high(i + 1, k));
+      const c = beach ? pick(o.sand, i >> 1, k >> 1, 5) : onPath(x, z) && hash(i >> 1, k >> 1, 7) > 0.16 ? pick(o.stone, i >> 1, k >> 1, 3) : steep > 1 || (k < -48 && h > 0 && hash(i >> 1, k >> 1, 9) > 0.4) ? pick(o.rock, i >> 1, k >> 1, h) : pick(h > 5 ? o.high : o.grass, i >> 2, k >> 2, h);
+      for (let y = Math.max(-1, h - 4 - steep); y < h; y++) G.set(i, y, k, y < h - 1 && steep > 1 ? pick(o.rock, i >> 1, y, k >> 1) : c); if (!h) G.set(i, -1, k, c);
+    }
+    const clear = (x, z) => off(x, z) <= 0.1 || onPath(x, z) || (o.flat || []).some(([a, b, r]) => Math.hypot(x - a, z - b) < r + 0.12) || z < o.beach + 0.3;
+    const plant = (x, z, t, c) => { const y = tall(x, z); F.box(x, y, z, x + 0.05, y + t, z + 0.05, "#4f8a3a"); if (!c) return; F.box(x - 0.05, y + t, z, x + 0.1, y + t + 0.05, z + 0.05, c); F.box(x, y + t, z - 0.05, x + 0.05, y + t + 0.05, z + 0.1, c); F.box(x, y + t + 0.05, z, x + 0.05, y + t + 0.1, z + 0.05, "#fff0a8"); };
+    (o.drifts || []).forEach(([fx, fz, c], n) => { for (let i = 0; i < 18; i++) { const a = hash(i, n, 1) * 6.28, q = Math.sqrt(hash(i, n, 2)) * 0.8, x = fx + Math.cos(a) * q, z = fz + Math.sin(a) * q * 0.7; if (!clear(x, z)) plant(x, z, 0.1 + hash(i, n, 3) * 0.1, c); } });
+    for (let i = 0; i < 420; i++) { const x = -11 + hash(i, 21) * 21, z = -4.6 + hash(i, 22) * 9; if (!clear(x, z)) { plant(x, z, 0.08 + hash(i, 23) * 0.1); if (i % 2) plant(x + 0.05, z + 0.05, 0.05 + hash(i, 24) * 0.08); } }
+    for (const [x, z, q] of o.rocks || []) F.ball(x, tall(x, z) + q * 0.3, z, q, q * 0.72, q * 0.85, (a, b, c) => pick(o.rock, a >> 1, b >> 1, c >> 1), 0.12);
+    (o.bushes || []).forEach(([x, z, q, bloom], n) => { const y = tall(x, z); for (const [dx, dy, dz, r] of [[0, 0.55, 0, 1], [0.6, 0.35, 0.25, 0.65], [-0.6, 0.4, 0.1, 0.7], [0.1, 0.35, 0.6, 0.6]]) F.ball(x + dx * q, y + dy * q, z + dz * q, q * r * 0.8, q * r * 0.7, q * r * 0.75, (a, b, c) => (bloom && hash(a, b, c + n) > 0.9 ? bloom : pick(["#4f8a3e", "#5c9848", "#447a36", "#68a452"], a, b, c)), 0.25); });
+    const ground = G.mesh(THREE, { cast: false }); ground.position.y = -0.004; const bloom = aside(F.mesh(THREE)); scene.add(ground, bloom);
+    const out = { ground, bloom, tall }; once.set(o.key, out); return out;
+  };
+  /** The same marks, each at the height of the ground there. */
+  const onGround = (marks, tall) => Object.fromEntries(Object.entries(marks).map(([k, m]) => [k, { ...m, pos: [m.pos[0], tall(m.pos[0], m.pos[2]), m.pos[2]] }]));
+
+  /** A range of desert mountains in three rows, each paler and bluer: ridges and gullies in blocks, bands of stone, a lit
+   *  side and a shaded side, bushes at the foot. */
+  const desertRange = (THREE, z0) => {
+    const rows = [
+      { z: z0, d: 12, cell: 0.5, y: -0.3, tall: 2.6, seed: 1, C: ["#c99c66", "#bd8e5a", "#d4aa74", "#b2834f"], pale: 0.08 },
+      { z: z0 - 6, d: 12, cell: 0.75, y: -0.4, tall: 6.2, seed: 4, C: ["#b88560", "#a97654", "#c4936a", "#9c6a4c"], pale: 0.26 },
+      { z: z0 - 15, d: 10, cell: 1.2, y: -0.5, tall: 10.5, seed: 9, C: ["#9a7f8c", "#8f7484", "#a68b94", "#846a7c"], pale: 0.42 }];
+    const list = [], col = new THREE.Color(), haze = new THREE.Color("#c4cfe0");
+    for (const R of rows) {
+      const nx = Math.ceil(30 / R.cell) * 2, H = [];
+      const high = (i, j) => { const x = (i - nx / 2) * R.cell, u = j / (R.d - 1), a = x * (0.5 / R.cell) * 0.42 + R.seed * 1.7;
+        const crest = 0.6 + 0.2 * Math.sin(a * 0.72) + 0.16 * Math.sin(a * 1.63 + 1.1) + 0.1 * Math.sin(a * 3.4 + 2.2) + 0.06 * (hash(i, R.seed) - 0.5);
+        const gully = 1 - 0.34 * Math.abs(Math.sin(a * 2.3 + j * 0.24 + Math.sin(a))) * (1 - u * 0.5);
+        return Math.max(1, Math.round(R.tall * crest * gully * Math.pow(Math.min(1, (j + 0.6) / (R.d * 0.72)), 0.85) / (R.cell * 0.5))); };
+      for (let i = 0; i < nx; i++) { H.push([]); for (let j = 0; j < R.d; j++) H[i].push(high(i, j)); }
+      for (let i = 0; i < nx; i++) for (let j = 0; j < R.d; j++) {
+        const st = R.cell * 0.5, h = H[i][j], front = j ? H[i][j - 1] : 0, x = (i - nx / 2 + 0.5) * R.cell, z = R.z - j * R.cell, lit = (H[i + 1]?.[j] ?? h) - (H[i - 1]?.[j] ?? h);
+        for (let y = Math.min(front, h - 1); y < h; y++) {                 // only the blocks that show from the front
+          const band = (y + R.seed) % 5 === 3 ? 0.88 : (y + R.seed) % 7 === 2 ? 1.08 : 1;
+          col.set(pick(R.C, i >> 1, y, j)).multiplyScalar(band * (lit > 0 ? 0.86 : lit < 0 ? 1.07 : 1)).lerp(haze, R.pale);
+          list.push([x, R.y + (y + 0.5) * st, z, R.cell, st, R.cell, col.getHex()]);
+        }
+        if (R.pale < 0.1 && hash(i, j, 31) > 0.86) { const s = 0.18 + hash(i, j, 32) * 0.22; for (const [a, b, q] of [[0, 0.4, 1], [0.35, 0.3, 0.7], [-0.3, 0.75, 0.6]]) list.push([x + a * s, R.y + h * st + b * s, z + 0.1, s * q, s * q, s * q, col.set(pick(["#7f8a4a", "#8a9452", "#6f7c40"], i, j, b * 10 | 0)).getHex()]); }
+      }
+    }
+    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" }), list.length), d = new THREE.Object3D();
+    list.forEach(([x, y, z, a, b, c, k], i) => { d.position.set(x, y, z); d.scale.set(a, b, c); d.updateMatrix(); m.setMatrixAt(i, d.matrix); m.setColorAt(i, col.setHex(k)); });
+    m.frustumCulled = false; return m;
+  };
+
   // ───────── the bank of the Jordan ─────────
   SETS["andrew-jordan"] = function (THREE, scene, opts) {
     const base = SETS.jordan(THREE, scene, opts), m4 = new THREE.Matrix4();
@@ -236,21 +324,63 @@
       for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); const e = m4.elements; if (e[13] > 0.25 && Math.abs(e[12]) < 5 && e[14] > 0.3) { e[13] -= 0.25; o.setMatrixAt(i, m4); } }
       o.instanceMatrix.needsUpdate = true;
     });
+    // the far side (his note, Dec 23: "needs details, especially the mountain range"): the flat row of hills and the plain palms
+    // make room for a mountain range, reeds along the water, willows, bushes, rocks and coconut-kit palms
+    for (const o of scene.children) { const g = o.geometry?.parameters; if (o.position.z === -18 || (g && ((g.width === 0.2 && g.height === 0.32) || (g.width === 1.1 && g.height === 0.08) || (g.width === 0.05 && g.depth === 0.05)))) o.visible = false; }
+    const { fineLayer, aside, oliveVox } = root.LessonCore.voxels, bank = again("jordan", () => {
+    const F = fineLayer(0.05), G = fineLayer(0.1), edge = (x, s) => (-2 - Math.sin(x * 4 * 0.12) * 2 + s * 6) * 0.25;   // the river's two edges
+    for (let i = 0; i < 150; i++) {                                        // reeds, some with brown heads
+      const far = i % 5 !== 0, x = -8.5 + hash(i, 41) * 17, z = edge(x, far ? -1 : 1) + (far ? -1 : 1) * (0.05 + hash(i, 42) * 0.3); if (!far && Math.abs(x) < 3.6) continue;
+      const t = 0.35 + hash(i, 43) * 0.55, lean = hash(i, 44) > 0.5 ? 0.05 : -0.05; F.box(x, 0, z, x + 0.05, t * 0.6, z + 0.05, pick(["#6a8a3a", "#7a9a44", "#5c7c34"], i, 1, 1)); F.box(x + lean, t * 0.6, z, x + lean + 0.05, t, z + 0.05, "#86a44e"); if (i % 3 === 0) F.box(x + lean, t, z, x + lean + 0.05, t + 0.15, z + 0.05, "#7a5030");
+    }
+    for (let i = 0; i < 46; i++) {                                         // green bushes near the water, dry ones and stones farther back
+      const z = -2.9 - hash(i, 51) * 6.4, x = -10 + hash(i, 52) * 20, q = 0.14 + hash(i, 53) * 0.2; if (hash(i, 54) > 0.42) F.ball(x, q * 0.5, z, q * 1.3, q, q * 1.1, (a, b, c) => pick(z > -5 ? ["#5f8f3e", "#6e9e48", "#528036"] : ["#9a9a56", "#8a8c4a", "#a8a662"], a, b, c), 0.3);
+      else F.ball(x, q * 0.3, z, q * 1.2, q * 0.8, q, (a, b, c) => pick(["#c2a47c", "#b0926a", "#d0b48c"], a >> 1, b >> 1, c >> 1), 0.12);
+    }
+    for (let x = -100; x < 100; x++) for (let k = 0; k < 7; k++) { const X = x * 0.1, z = edge(X, -1) - 0.45 - k * 0.1; if (hash(x >> 1, k, 61) > 0.25 + k * 0.1) G.set(x, 0, Math.round(z * 10), pick(["#7fa048", "#8aac52", "#73943f"], x >> 1, k, 2)); }   // grass along the far edge
+    return [desertRange(THREE, -10.4), aside(F.mesh(THREE)), aside(G.mesh(THREE, { cast: false }), 2)]; });
+    for (const m of bank) { const c = m.clone(); c.frustumCulled = m.frustumCulled; scene.add(c); }
+    [[-5.6, -4.6, 1, 0.05, 0.6], [-6.5, -5.3, 3, 0.042, 2.4], [5.9, -4.9, 2, 0.05, 2.9], [3.6, -6.4, 4, 0.04, 0.2]].forEach(([x, z, n, k, r]) => putOnce(THREE, scene, `palm${n}/${k}`, () => palmVox(n), k, x, 0, z, r));
+    [[-3.3, -5.0, 3, 0.07], [1.9, -5.4, 7, 0.062], [7.6, -4.0, 11, 0.075], [-8.2, -3.6, 5, 0.07]].forEach(([x, z, n, k], i) => { const t = putOnce(THREE, scene, `olive${n}/${k}`, () => oliveVox(n), k, x, 0, z, i * 1.3); t.castShadow = true; });
     return { ...base,
       marks: { ...base.marks, baptist: { pos: [-0.35, 0, 1.75], face: 0.9 }, andrew: { pos: [-1.45, 0, 2.15], face: 1.0 }, friend: { pos: [-2.5, 0, 1.7], face: 0.95 }, "pass-1": { pos: [4.4, 0, 1.75], face: -1.4 }, "pass-2": { pos: [2.0, 0, 1.85], face: -0.95 },
         "meet-2": { pos: [-0.45, 0, 1.85], face: 0.95 }, "meet-1": { pos: [0.72, 0, 2.2], face: 0.85 }, tell: { pos: [0.95, 0, 1.95], face: -0.9 } },
       shots: { ...base.shots, bank: { pos: [0.05, 1.9, 7.2], look: [0.05, 0.85, 1.0] }, meet: { pos: [0.75, 1.55, 5.7], look: [0.75, 0.75, 1.6] }, ask: { pos: [0.3, 2.0, 7.4], look: [0.3, 0.0, 1.0] } } };
   };
 
+  // ───────── the lake of Galilee, for the saints ─────────
+  SETS["saints-shore"] = function (THREE, scene, opts) {
+    const before = new Set(scene.children), base = SETS["galilee-day"](THREE, scene, opts);
+    const spots = Object.entries(base.marks).filter(([k]) => k !== "boat").map(([, m]) => [m.pos[0], m.pos[2], 0.4]);
+    const { tall } = shoreGround(THREE, scene, before, { key: "shore", pad: [-6.6, -2.7, 0.9, 0.6, 0.3, 0.9], tall: 1.9, beach: -4.75, flat: spots,
+      path: [[-9, 1.9], [-6.2, 1.3], [-3.4, 1.45], [-0.6, 1.75], [2.4, 1.6], [5.2, 2.1], [9, 1.7]],
+      drifts: [[-2.6, 0.6, "#e8574a"], [-4.9, 0.4, "#f0d060"], [-1.9, -3.5, "#b07ad0"], [-3.1, -3.7, "#f0a0b8"], [5.6, -0.4, "#e8574a"], [5.3, 1.1, "#fbf6ee"], [0.6, 2.6, "#f0d060"], [3.4, 2.5, "#e8574a"], [-6.9, 0.2, "#fbf6ee"], [6.7, -1.6, "#f0a0b8"], [-1.4, 2.5, "#f08a3c"]],
+      rocks: [[-4.6, -4.2, 0.34], [-4.0, -4.6, 0.22], [-7.8, -4.4, 0.4], [-2.3, 0.0, 0.2], [6.2, 0.4, 0.24], [-5.6, -0.6, 0.26], [4.9, 2.0, 0.2]],
+      bushes: [[-2.5, -3.0, 0.24, "#f0a0b8"], [-5.0, -1.4, 0.3], [-7.6, -1.4, 0.4, "#fbf6ee"], [6.6, -0.6, 0.3], [-3.7, 0.2, 0.2, "#f0d060"]],
+      grass: ["#7cb058", "#74a850", "#84b860", "#6c9e4a"], high: ["#8cbc62", "#84b45a", "#94c46a", "#7cac54"], stone: ["#d8ccb0", "#ccc0a2", "#e0d6bc"], sand: ["#dccb9c", "#d2c08e", "#e4d6ac"], rock: ["#b4ac9a", "#a8a08e", "#c0b8a6", "#9a9282"] });
+    const { oliveVox } = root.LessonCore.voxels;
+    [[-6.6, -2.7, 3], [5.6, -2.6, 7], [7.2, 1.2, 11], [-9.0, -0.4, 5], [-9.8, -3.2, 9]].forEach(([x, z, n], i) => putOnce(THREE, scene, `olive${n}`, () => oliveVox(n), 0.075, x, tall(x, z) - 0.05, z, i * 1.3));
+    return { ...base, ground: tall, ...without(base, -3.2, -2.7), marks: { ...onGround(base.marks, tall), boat: base.marks.boat } };
+  };
+
   // ───────── Patras in Greece ─────────
   SETS.patras = function (THREE, scene, opts) {
-    const base = SETS["galilee-day"](THREE, scene, opts);
-    near(scene, -6.4, -3.2, 1.3, (o) => o.position.y < 0.9 && o.geometry?.parameters?.width > 2); near(scene, -3.6, -2.95, 0.5);   // the olive tree and rocks, where the temple and the cross stand
-    put(THREE, scene, templeVox(), 0.042, -6.3, 0.88, -3.2, 0.32);
-    return { ...base,
+    const before = new Set(scene.children), base = SETS["galilee-day"](THREE, scene, opts), T = [-6.3, -2.95];
+    const marks = { cross: { pos: [-3.45, 0, -3.0], face: 0.3 }, preach: { pos: [-2.65, 0, -1.5], face: 0.9 }, "cross-side": { pos: [-2.12, 0, -2.35], face: 0.35 },
+      g1: { pos: [-1.15, 0, -2.45], face: -0.75 }, g2: { pos: [0.1, 0, -2.1], face: -0.8 }, g3: { pos: [-1.15, 0, -1.2], face: -0.9 }, g4: { pos: [1.15, 0, -1.75], face: -0.8 }, g5: { pos: [0.45, 0, -0.95], face: -0.95 }, g6: { pos: [1.35, 0, -0.65], face: -0.95 } };
+    const { tall } = shoreGround(THREE, scene, before, { key: "patras", pad: [...T, 1.95, 1.4, 0.32, 0.9], tall: 1.7, beach: -4.9, flat: Object.entries(marks).map(([k, m]) => [m.pos[0], m.pos[2], k === "cross" ? 0.6 : 0.42]),
+      path: [[-5.7, -1.4], [-4.7, -0.5], [-3.2, -0.1], [-1.2, 0.35], [1.4, 0.7], [4.5, 1.6], [8, 2.2]],
+      drifts: [[-4.3, 0.7, "#e8574a"], [-7.6, 0.2, "#f0d060"], [-2.2, 1.4, "#fbf6ee"], [-8.7, -1.6, "#b07ad0"], [-4.3, -1.9, "#e8574a"], [0.6, 1.9, "#f0a0b8"], [2.9, -0.2, "#e8574a"], [3.4, 2.2, "#f0d060"], [-6.2, 1.6, "#fbf6ee"], [5.4, 0.1, "#b07ad0"]],
+      rocks: [[-4.15, -3.9, 0.3], [-3.7, -4.4, 0.22], [-8.6, -3.4, 0.42], [-8.9, -0.4, 0.3], [-5.0, 0.9, 0.24], [-7.4, -4.9, 0.4], [-5.6, -5.0, 0.34], [2.6, 1.3, 0.2], [4.9, -1.9, 0.26]],
+      bushes: [[-8.5, -2.4, 0.42], [-4.2, -0.9 + 0.35, 0.2, "#f0a0b8"], [-7.4, -0.7, 0.34, "#fbf6ee"], [-4.75, -4.35, 0.26], [5.8, -0.8, 0.3, "#f0a0b8"]],
+      grass: ["#8fb45e", "#86aa56", "#98bc68", "#7e9e4e"], high: ["#a2b86a", "#96ae60", "#acc074", "#8ca656"], stone: ["#e2d6ba", "#d6c8aa", "#ece2ca"], sand: ["#e0d0a2", "#d8c898", "#e8daae"], rock: ["#c0b8a4", "#b2a994", "#cdc5b2", "#a69d88"] });
+    const { oliveVox, cypressVox } = root.LessonCore.voxels;
+    putOnce(THREE, scene, "temple", templeVox, 0.042, T[0], tall(...T) - 0.03, T[1], 0.32);
+    [[-9.4, -1.2, 3], [-10.2, -3.6, 7], [5.7, -2.7, 5], [7.3, 1.2, 11], [-8.6, 1.4, 9]].forEach(([x, z, n], i) => putOnce(THREE, scene, `olive${n}`, () => oliveVox(n), 0.075, x, tall(x, z) - 0.05, z, i * 1.3));
+    if (cypressVox) [[-8.75, -4.1, 0.05], [-9.4, -2.5, 0.058], [-4.35, -1.35 - 3.35, 0.036]].forEach(([x, z, k], i) => putOnce(THREE, scene, `cypress${i}`, () => cypressVox(i + 2), k, x, tall(x, z) - 0.05, z, i));
+    return { ...base, ground: tall,
       ...without(base, -3.2, -2.7),
-      marks: { ...base.marks, cross: { pos: [-3.55, 0.66, -3.05], face: 0.3 }, preach: { pos: [-2.65, 0.415, -1.5], face: 0.9 }, "cross-side": { pos: [-2.45, 0.44, -2.45], face: 0.35 },
-        g1: { pos: [-1.15, 0.215, -2.45], face: -0.75 }, g2: { pos: [0.1, 0, -2.1], face: -0.8 }, g3: { pos: [-1.15, 0.21, -1.2], face: -0.9 }, g4: { pos: [1.15, 0, -1.75], face: -0.8 }, g5: { pos: [0.45, 0, -0.95], face: -0.95 }, g6: { pos: [1.35, 0, -0.65], face: -0.95 } },
+      marks: onGround({ ...base.marks, ...marks }, tall),
       shots: { ...base.shots, wide: { pos: [-0.35, 2.3, 4.6], look: [-1.2, 1.15, -2.2] }, cross: { pos: [-1.6, 1.9, 1.7], look: [-3.0, 1.35, -2.8] }, ask: { pos: [-1.0, 2.7, 5.9], look: [-1.9, 0.55, -2.6] } } };
   };
 
@@ -273,15 +403,20 @@
 
   // ───────── the coast of India ─────────
   SETS["india-shore"] = function (THREE, scene, opts) {
-    const base = SETS["galilee-day"](THREE, scene, opts), box = boxer(THREE, scene);
-    near(scene, -6.4, -3.2, 1.3, (o) => o.position.y < 0.9 && o.geometry?.parameters?.width > 2); near(scene, 5.6, -2.6, 1.3); near(scene, 7.2, 1.2, 1.3); near(scene, -3.6, -2.95, 0.5);
-    box(40, 0.02, 2.2, "#ecd9a8", 0, 0.008, -4.6, { cast: false });
-    [[-1.75, -4.4, 1, 0.06, 0.4], [6.2, -3.4, 2, 0.06, 2.7], [7.6, -0.6, 3, 0.064, 2.2], [-8.4, 0.4, 4, 0.06, 0.3], [5.0, -5.0, 5, 0.052, 3.4]].forEach(([x, z, s, k, r]) => put(THREE, scene, palmVox(s), k, x, x < -5 ? 0.2 : 0, z, r));
-    return { ...base,
+    const before = new Set(scene.children), base = SETS["galilee-day"](THREE, scene, opts), K = [-5.35, -2.75];
+    const marks = { thomas: { pos: [0.05, 0, -1.75], face: 0.45 }, take: { pos: [0.05, 0, -1.75], face: 1.4 }, give: { pos: [-0.62, 0, -1.1], face: -0.62 }, king: { pos: [0.98, 0, -1.95], face: -1.1 },
+      "poor-1": { pos: [-1.3, 0, -2.0], face: 0.75 }, "poor-2": { pos: [-1.35, 0, -0.75], face: 1.1 }, "poor-3": { pos: [-2.35, 0, -0.85], face: 0.8 }, i1: { pos: [2.1, 0, -1.85], face: -0.7 }, i2: { pos: [3.05, 0, -0.85], face: -0.8 }, i3: { pos: [0.75, 0, -3.0], face: -0.2 } };
+    const { tall } = shoreGround(THREE, scene, before, { key: "india", pad: [...K, 1.75, 2.2, 0.42, 0.7], tall: 1.9, beach: -3.75, flat: Object.values(marks).map((m) => [m.pos[0], m.pos[2], 0.42]),
+      path: [[-4.45, -0.7], [-3.7, 0.0], [-2.3, 0.35], [-0.4, 0.2], [1.6, 0.35], [4.6, 0.9], [8, 1.0]],
+      drifts: [[-3.1, 1.2, "#f08a3c"], [-7.9, 0.4, "#e8574a"], [-5.6, 0.7, "#f0d060"], [-2.9, -2.4, "#f0a0b8"], [-1.2, 1.5, "#f08a3c"], [2.7, 1.4, "#e8574a"], [4.6, -0.4, "#f0d060"], [0.9, 1.8, "#f0a0b8"], [-7.4, 1.8, "#fbf6ee"], [5.9, 1.9, "#f08a3c"]],
+      rocks: [[-8.4, -4.2, 0.4], [-3.0, -3.5, 0.24], [-3.4, -4.7, 0.3], [-4.6, -5.35, 0.3], [-7.2, -5.1, 0.42], [-6.7, 0.5, 0.24], [3.7, 0.4, 0.2], [-2.7, 1.9, 0.22]],
+      bushes: [[-7.7, -0.6, 0.42, "#e8478a"], [-3.15, -1.75, 0.24, "#e8478a"], [-2.9, -3.05, 0.26], [-8.3, -2.2, 0.5], [-6.9, 0.1, 0.24, "#f0d060"], [4.4, -2.2, 0.28, "#e8478a"], [6.6, 0.8, 0.36], [-4.1, 1.7, 0.26, "#f0d060"]],
+      grass: ["#6a9f50", "#629648", "#74a858", "#5a8c42"], high: ["#74a858", "#6a9e4e", "#7eb060", "#629446"], stone: ["#c89a6e", "#ba8a5e", "#d4a87c"], sand: ["#ecd9a8", "#e6d09c", "#f2e2b6"], rock: ["#a07058", "#94644e", "#ac7c62", "#885a46"] });
+    [[-1.75, -4.4, 1, 0.06, 0.4], [6.2, -3.4, 2, 0.06, 2.7], [7.6, -0.6, 3, 0.064, 2.2], [-8.6, 0.6, 4, 0.06, 0.3], [5.0, -5.0, 5, 0.052, 3.4], [-9.2, -3.0, 6, 0.058, 1.2], [-10.4, -1.0, 7, 0.062, 2.0]].forEach(([x, z, s, k, r]) => putOnce(THREE, scene, `palm${s}/${k}`, () => palmVox(s), k, x, tall(x, z) - 0.04, z, r));
+    return { ...base, ground: tall,
       ...without(base, -3.2, -2.7),
-      marks: { ...base.marks, church: { pos: [-5.2, 0.86, -3.1], face: 0.42 }, land: { pos: [1.7, 0, -3.9], face: 0.1 }, thomas: { pos: [0.05, 0, -1.75], face: 0.45 }, give: { pos: [0.05, 0, -1.75], face: -0.65 }, king: { pos: [1.25, 0, -1.95], face: -0.6 },
-        "poor-1": { pos: [-1.2, 0.21, -1.9], face: 0.75 }, "poor-2": { pos: [-1.2, 0.21, -0.85], face: 0.7 }, "poor-3": { pos: [-2.45, 0.41, -0.95], face: 0.8 }, i1: { pos: [2.2, 0, -1.85], face: -0.7 }, i2: { pos: [3.05, 0, -0.85], face: -0.8 }, i3: { pos: [0.75, 0, -3.0], face: -0.2 } },
-      shots: { ...base.shots, wide: { pos: [0.6, 2.3, 5.4], look: [-0.5, 1.65, -2.8] }, story: { pos: [0.45, 1.8, 3.6], look: [0.3, 0.8, -1.5] }, church: { pos: [-1.2, 2.2, 4.6], look: [-3.5, 2.1, -2.9] }, ask: { pos: [0.7, 2.1, 4.8], look: [0.7, 0.15, -1.7] } } };
+      marks: onGround({ ...base.marks, church: { pos: [...[K[0], 0, K[1]]], face: 0.42 }, land: { pos: [1.7, 0, -3.9], face: 0.1 }, ...marks }, tall),
+      shots: { ...base.shots, wide: { pos: [0.6, 2.3, 5.4], look: [-0.5, 1.65, -2.8] }, story: { pos: [0.3, 1.8, 3.4], look: [0.0, 0.75, -1.5] }, gold: { pos: [-0.7, 1.45, 2.2], look: [-0.5, 0.65, -1.4] }, church: { pos: [-1.2, 2.2, 4.6], look: [-3.5, 2.1, -2.9] }, ask: { pos: [0.7, 2.1, 4.8], look: [0.7, 0.15, -1.7] } } };
   };
   // ───────── the mountain of the Transfiguration ─────────
   SETS.tabor = function (THREE, scene, opts) {

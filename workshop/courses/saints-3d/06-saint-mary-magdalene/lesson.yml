@@ -15,7 +15,7 @@ voice:
   speed: 0.95
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
-    magdalene: { speaker: "qwen:mary-magdalene", speed: 0.95 }
+    magdalene: { speaker: "qwen:mary-magdalene", speed: 0.95, on_stage: mary }
     emperor: { speaker: "qwen:emperor", speed: 0.95 }
 music:
   song: holy-god
@@ -30,7 +30,7 @@ thumb:
     - { figure: mary-magdalene-idle, size: 1.5, pos: [0, 0, 0.1], face: 0, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
     - { kit: red-egg, scale: 2.6, pos: [-1.25, 0.1, 0.3] }
 stage:
-  set: galilee-day
+  set: saints-shore
   cast:
     jesus: { body: man-beard, figure: jesus-idle, mark: caller, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
     mary-m: { body: woman, figure: mary-magdalene-idle, mark: fisher-1, poses: { sheet: mary-magdalene-poses }, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }

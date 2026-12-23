@@ -2,7 +2,7 @@
 
 **Status:** first group ("Friends of Jesus") drafted, Dec 22, 2026. He chose the five groups, and to keep the 15 saint lessons in Church history: this
 series uses *different* saints. The saints below are a draft for him to change.
-**Next step:** his notes on John, Andrew and Thomas; voices for the next three (below).
+**Next step:** he looks at John, Andrew and Thomas again, and at James, Martha and Mary Magdalene for the first time.
 
 West, then East, back and forth. \* = no figure of their own found yet: search again, then make one.
 
@@ -23,8 +23,7 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
 
 ## First three: John, Andrew, Thomas (started Dec 22, 2026)
 
-**Status:** all three drafts were given to him with voices. John has 2 notes, both fixed (everyone sits at the supper; "the Virgin Mary"), and
-one line each in Andrew and Thomas was reworded (the voice cut off the end). Those lines need new voices from the Mac, then new pages. Nothing is sent yet. His notes are in each page's `notes`:
+**Status (Dec 23):** voices are in all six. His notes on John (2), Andrew (3) and Thomas (2) are fixed: see `docs/lesson-fixes.md`. Nothing is sent yet. His notes are in each page's `notes`:
 [John](https://claude.ai/artifact/AAhtRpeLiwWJ1HU4Lt7ZQg), [Andrew](https://claude.ai/artifact/7wdrwsSdW88rKiJgjiaMoP), [Thomas](https://claude.ai/artifact/Jg62WMAJgHcXFzShdSP59r).
 **Next step:** he reviews all three drafts at once; fix his notes; send each one only after he approves it.
 

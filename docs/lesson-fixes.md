@@ -177,3 +177,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A thing the teacher talks about stands in front of him, clear of the captions, and low enough that his face shows even when it grows (the sunflower: `short: true`) (Dec 22).
 - Say "the Virgin Mary", never only "Mary", in lines, answers and cards. An exact Bible quote stays as it is; Mary Magdalene and Martha's sister Mary get their full names, so nobody mixes them up (his note, Dec 22).
 - `last-supper` sinks everyone 15 cm, and whoever has no `pose: sit` stands in the floor: use `john-supper` (kits/saints.js) with `pose: sit` for all thirteen (his note, Dec 22).
+- John the Baptist's eyes had no shine: his hair and eyes were the very same color, so the eyes weren't found. `scripts/three.mjs` now sets the eyes one step apart by itself (Saint Andrew, his note, Dec 23).
+- Nobody slides: a person with no walk model of his own takes real steps, made from his standing frames (`strideOf` in core.js); carrying something in `hold-out`, his arms stay out (Jesus by the Jordan, his note, Dec 23).
+- Whoever talks has a small speech bubble over his head while his words are spoken, since nobody has a mouth: it comes by itself from a section's `voices:` (his note, Dec 23, for every saints video).
+- A desert background is a real range of mountains with ridges, bands and bushes, never one flat row of hills (`desertRange` in kits/saints.js; his note, Dec 23).
+- What the story says is handed over is seen going from hand to hand: `holds: { gold: king }`, then `thomas-i`, then `poor-b` (his note, Dec 23).
+- A building stands on level ground that reaches past it on every side, never over the edge of a hill, and the hillside has grass in shades, flowers, rocks, bushes and a path (`shoreGround` in kits/saints.js, for the lake, Patras and India; his note, Dec 23).
