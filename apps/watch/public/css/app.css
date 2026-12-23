@@ -387,6 +387,7 @@ html.s3d-lock, html.s3d-lock body { overflow: hidden; }
 .s3d-badge { position: absolute; top: 8px; left: 8px; z-index: 2; pointer-events: none; font: 800 .78rem var(--font-body); padding: 3px 10px; border-radius: 999px; background: #ffe066; color: #4a3200; box-shadow: 0 2px 0 rgb(0 0 0 / .2); }
 .card-badge { position: absolute; top: 6px; left: 6px; z-index: 1; font: 800 .72rem var(--font-body); padding: 2px 8px; border-radius: 999px; background: #ffe066; color: #4a3200; box-shadow: 0 2px 0 rgb(0 0 0 / .18); }
 .card-badge.classic { background: #e9e3f5; color: #3d2f63; }
+.saints-group { margin: 22px 0 10px; }
 .classic-more { margin: 22px 0 10px; text-align: center; }
 .s3d-switch { display: flex; justify-content: center; }
 .s3d-switch .btn { min-height: 48px; }

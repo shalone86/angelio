@@ -2,7 +2,8 @@ slug: saints-3d
 title: Saints (3D)
 # The Saints series (docs/wip/saints-series.md): animated life stories, East and West, in five story groups.
 style: kids
-watch: saints
+# Each story group is its own shelf with its own finish line, like the Church History eras.
+watch: saints-friends-of-jesus
 watchOrder: number
-watchTitle: Saints
+watchTitle: "Saints: Friends of Jesus"
 emoji: "🌟"
