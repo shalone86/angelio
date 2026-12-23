@@ -3061,6 +3061,41 @@ MAKERS.update({"arius-idle": arius, "arius-teach": lambda: (lambda m: (*m[:3], a
                "athanasius-idle": athanasius, "athanasius-walk": lambda: athanasius("walk"),
                "athanasius-teach": lambda: (lambda m: (*m[:3], arms(m[3], "teach", "offer")))(athanasius())})
 
+
+# ---- Constantine: the Church Set Free (Dec 23, 2026) ---------------------------------------------------------------
+def constantine(pose="idle"):
+    """The Emperor Constantine, after his pixel art `constantine`: his man, shaved and with short hair, in a robe that is purple from the
+    shoulders to the hem, with a small gold clasp for a belt, and a gold band with a red jewel low round his head (his hair shows above it)."""
+    h, k, p, fs = clergy(["#5f2d92", "#6b35a0", "#6b35a0", "#7a42b0"], "#6b35a0", pose=pose)
+    out = []
+    for f in fs:
+        v = {q[:3]: q[3] for q in f}
+        top, dx = head_at(f)
+        for (x, y, z) in list(v):
+            a = x - dx
+            if z == top - 1 and (a in (1, 5) or y in (2, 5)): v[(x, y, z)] = "#c0262d" if (a, y) == (3, 2) else GOLD
+        waist = max(z for (x, y, z), c in v.items() if c == "#6b35a0" and z <= 1)
+        for (x, y, z) in list(v):
+            if x == 3 and z == waist and v[(x, y, z)].startswith("#6b35a0"): v[(x, y, z)] = GOLD
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def constantine_white(pose="idle"):
+    """Constantine at his baptism: the same man without his crown, in the plain white robe of the newly baptized."""
+    return clergy(["#f8f6ee", "#fdfcf8", "#fdfcf8", "#ffffff"], "#efe8d6", pose=pose)
+
+
+def helena_free():
+    """Saint Helena with empty hands (his `saint-helena-idle` without her cross), to stand beside a big Cross."""
+    h, k, p, fs = MAKERS["saint-helena-idle"]()
+    return h, k, p, [[v for v in f if v[3].lower() != "#8a5a30"] for f in fs]
+
+
+MAKERS["saint-helena-free-idle"] = helena_free
+MAKERS.update({"constantine-voxel-idle": constantine, "constantine-voxel-walk": lambda: constantine("walk"),
+               "constantine-white-idle": constantine_white, "constantine-white-walk": lambda: constantine_white("walk")})
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
