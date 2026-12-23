@@ -130,7 +130,7 @@ test("the home screen shows the helper and the banner as two picture cards; a ta
   // finish: one WHO card and the banner card (solo); Play together: a row per player that opens the same grid
   assert.match(src, /renderUnlockDock\(\{ \.\.\.HELPER_DOCK, S, starsById, compact: true, solo: true \}\)/);
   assert.match(src, /renderUnlockDock\(\{ \.\.\.BANNER_DOCK, S, starsById, compact: true, solo: true \}\)/);
-  assert.match(src, /addHelperRows\(pair\)/); assert.match(src, /data-tg-helper/);
+  assert.match(src, /playerRows\(\{ \.\.\.HELPER_DOCK[^)]*pick: pair, thing: \"helper\"/); assert.match(src, /\{ \.\.\.BANNER_DOCK, S, starsById, preview: previewRoad, pick: shared, key: \"flair\" \}/);
   assert.match(src, /pairCrews = \{ blue: pair\.blue, red: pair\.red \}/);
 });
 

@@ -15,14 +15,14 @@ import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js
 import { esc, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { FLOORS, floorById, isOpen, planRun, seeded, ENDLESS, hasBeat, metroKey, metroOn, medleyHymns } from "./floors.js";
 import { RINGERS, ringerById, ringerOpen, ringerItems } from "./ringers.js";
-import { createRunTracker, getUnlockState, equipItem, equippedItem, renderUnlockDock, renderUnlockPair, wireUnlockDock, openUnlockSheet, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal } from "./kit/unlocks.js";
+import { createRunTracker, getUnlockState, equipItem, equippedItem, renderUnlockDock, renderUnlockPair, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal } from "./kit/unlocks.js";
 import { hymnById, notesOf, wordsOf, WAITING } from "./hymns.js";
 import { churchYear, seasonTags, SEASON_CHOICES } from "./church.js";
 import { PAGES, pageById } from "./book.js";
 import { sayNotes } from "./notes.js";
 import { mountSongbook } from "./songbook.js";
 import { starsFor } from "./ring.js";
-import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
+import { togetherChip, wireTogetherChip, openTogetherSetup, playerRows, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
 import { pairSide, pairPlan, pairFloors, pairOpen, pairNeeds, PAIR_SKIP } from "./pair.js";
 import { mountTower } from "./tower.js";
 import { towerFor } from "./belfry.js";
@@ -195,8 +195,8 @@ function viewHome(menu = false) {
     const pair = pairPicks ? { ...pairPicks } : defaultPair(); // Blue: your ringer; Red: the other one who starts open
     openTogetherSetup({ choices: stageChoices(list, (i) => pairOpen(list[i], starsOf), (f) => pairNeeds(f)), chosen: last.id,
       intro: "Blue rings the low bells on the left. Red rings the high bells on the right. The hymn needs you both!", ask: "Ready?",
+      pickers: playerRows({ ...RINGER_DOCK, S, starsById, preview: previewRinger, pick: pair, thing: "ringer" }), // a ringer each (their rules for their side's bells)
       onPlay: (id) => { pairPicks = { blue: pair.blue, red: pair.red }; armTogether(); location.hash = `#/play/${id}`; } });
-    addRingerRows(pair);
   });
   wireUnlockDock(app, { ...RINGER_DOCK, S, starsById, preview: previewRinger, onPick: (item) => S.setSetting("ringer", item.id) });
   wireUnlockDock(app, { ...TOWER_DOCK, S, starsById, preview: previewTower });
@@ -207,38 +207,8 @@ function viewHome(menu = false) {
   hand = pointTo(() => app.querySelector(`.floors a[href="#/play/${go.id}"]`), { host: app.querySelector(".floors"), wait: MENU_WAIT_MS });
 }
 
-// Play together: each player picks their own ringer (their rules for their side's bells). One compact row each (Blue, Red) that opens the same
-// picture grid as the home screen. Each pick lives in its own small in-memory copy of the unlock state: the saved ringer never changes.
 const openRinger = (id) => { const r = ringerById(id); return ringerOpen(r, starsById, amens()) ? r : null; };
 const defaultPair = () => ({ blue: myRinger().id, red: (RINGERS.find((r) => r.id !== myRinger().id && !r.opens) ?? RINGERS[0]).id });
-function addRingerRows(pair) {
-  const sheet = [...document.querySelectorAll(".tg-back .tg-sheet")].pop();
-  if (!sheet) return;
-  const rows = ["blue", "red"].map((who) => {
-    const Who = who === "blue" ? "Blue" : "Red";
-    let mem = getUnlockState(S);
-    mem.equipped.ringer = pair[who];
-    const SS = { settings: () => ({ ...S.settings(), unlocks: mem }), setSetting: (k, v) => { if (k === "unlocks") mem = v; } };
-    const row = document.createElement("div");
-    row.className = `tg-who tg-chef-row ringer ${who}`;
-    const paint = () => {
-      const it = RINGER_DOCK.items.find((i) => i.id === pair[who]);
-      row.innerHTML = `<span class="tg-who-label ${who}">${who === "blue" ? "🔵" : "🔴"} ${Who}'s ringer</span>
-        <button type="button" class="tg-chef-open ${who}" data-tg-pick="ringer-${who}" aria-haspopup="dialog" aria-label="Change ${Who}'s ringer, now ${esc(it.name)}">
-          <span class="tg-chef-pic" style="background:${esc(it.swatch ?? "#eee")}" aria-hidden="true"><span class="sw-emoji">${it.icon}</span><img class="sw-img" data-uimg src="${esc(it.img)}" alt=""></span>
-          <b>${esc(it.name)}</b><span class="tg-chef-change">Change ›</span></button>`;
-      row.querySelector("button").addEventListener("click", () => {
-        speak(`${Who}, pick your ringer!`);
-        openUnlockSheet({ ...RINGER_DOCK, label: `${Who}'s ringer`, S: SS, starsById, preview: previewRinger, onPick: (item) => { pair[who] = item.id; },
-          onClose: () => { paint(); speak(`${Who} rings with ${RINGER_DOCK.items.find((i) => i.id === pair[who]).name}.`); } });
-      });
-    };
-    paint();
-    return row;
-  });
-  const anchor = sheet.querySelector(".tg-who:not(.tg-chef-row)") ?? sheet.querySelector("[data-go]");
-  rows.forEach((r) => anchor.before(r));
-}
 
 function viewPlay(stageId) {
   const daily = stageId === "daily", dateKey = todayKey();

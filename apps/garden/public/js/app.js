@@ -17,7 +17,7 @@ import { createHand, createHints, hintLine, tutorialStepsFor, TUTORIAL_DONE } fr
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { GARDENERS, gardenerById, gardenerOpen, gardenerItems } from "./gardeners.js";
 import { newGame, tick, tapSpot, tapPest, orderReward, multOf, starsFor, timeLeft, sideOfSpot, sideOfPest } from "./garden.js";
-import { PLAYERS, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
+import { PLAYERS, togetherChip, wireTogetherChip, openTogetherSetup, playerRows, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
 import { createPlot, loadModels, MODELS } from "./plot.js";
 import { STYLES, styleById } from "./styles.js";
 import { createRunTracker, equippedItem, isItemOpen, getUnlockState, equipItem, renderUnlockPair, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
@@ -135,15 +135,13 @@ function viewHome(menu = false) {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
     // every stage (the locked ones with what opens them), and a gardener for each player (a perk only helps that player's garden)
     const mine = myGardener(), other = GARDENERS.find((gd) => gd.id !== mine.id && gardenerOpen(gd, starsById) && gd.nun !== mine.nun) ?? GARDENERS[1];
-    const stUnlock = getUnlockState(S);
+    const both = pairGardeners ? { ...pairGardeners } : { blue: mine.id, red: other.id }, shared = { style: pendingStyle ?? myStyle().id };
     openTogetherSetup({ choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id, vertical: innerHeight > innerWidth,
-      characters: [
-        { label: "gardener", perPlayer: true, chosen: pairGardeners ?? { blue: mine.id, red: other.id },
-          choices: GARDENERS.map((gd) => ({ id: gd.id, label: `${gd.icon} ${gd.name}`, ...(gardenerOpen(gd, starsById) ? {} : { locked: `Get 3 stars in ${stageById(gd.opens.stage).name} to meet ${gd.name}.` }) })) },
-        { label: "Garden Style", chosen: pendingStyle ?? myStyle().id,
-          choices: STYLES.filter((st) => isItemOpen(st, { state: stUnlock, starsById })).map((st) => ({ id: st.id, label: `${st.icon} ${st.short}` })) }, // only the ones they have: the rest are surprises
+      pickers: [ // picture rows that open the same grids as the home cards
+        ...playerRows({ items: gardenerItems(), category: "gardener", icon: "🧑‍🌾", kind: "who", S, starsById, preview: previewGardener, pick: both, thing: "gardener" }),
+        { items: STYLES, category: "gardenStyle", label: "Your garden", icon: "🌻", kind: "where", surprise: true, S, starsById, preview: previewGarden, pick: shared, key: "style" },
       ],
-      onPlay: (id, _2, [gd, styleId]) => { pairGardeners = gd; pendingStyle = styleId; armTogether(); location.hash = `#/play/${id}`; } });
+      onPlay: (id) => { pairGardeners = both; pendingStyle = shared.style; armTogether(); location.hash = `#/play/${id}`; } });
   });
   speak("Pick a stage in Garden Givers!");
 }
