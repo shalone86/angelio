@@ -170,7 +170,7 @@
   };
 
   SETS["five-hundred"] = function (THREE, scene, opts) {
-    const base = SETS["beatitude-hill"](THREE, scene, opts), ground = base.ground || (() => 0), groups = [], J = [-1.55, 1.35]; let n = 0;
+    const base = SETS["beatitude-hill"](THREE, scene, opts), ground = base.ground || (() => 0), groups = [], J = [-1.33, 1.47]; let n = 0;
     const kinds = (opts.crowd || []).map((c) => Object.assign(c.frames.slice(0, 2).map((cells) => { const L = fineLayer(1); let ys = 99, xs = 99, xe = -99, zs = 99, ze = -99; for (const [x, y, z] of cells) { ys = Math.min(ys, y); xs = Math.min(xs, x); xe = Math.max(xe, x); zs = Math.min(zs, z); ze = Math.max(ze, z); } for (const [x, y, z, c] of cells) L.set(Math.round(x - xs), Math.round(y - ys), Math.round(z - zs), c); const m = L.mesh(THREE); m.geometry.translate(-(xe - xs + 1) / 2, 0, -(ze - zs + 1) / 2); return m; }), { small: c.small }));
     if (kinds.length) { const spots = []; for (let r = 0; r < 9; r++) for (let i = 0; i < 17; i++) { const x = -3.4 + i * 1.02 + (r % 2) * 0.5 + (hash(i, r, 1) - 0.5) * 0.2, z = -0.9 - r * 0.86 + (hash(i, r, 2) - 0.5) * 0.16; if (Math.hypot(x - J[0], z - J[1]) < 1.9) continue; if (z < -4.0 || x < -0.5) continue; spots.push([x, z]); }
       for (let r = 0; r < 4; r++) for (let i = 0; i < 5; i++) { const x = 2.6 + i * 1.02 + (r % 2) * 0.45, z = -0.1 + r * 0.8; if (x - 1.2 > r * 0.5 + 1) spots.push([x, z]); }

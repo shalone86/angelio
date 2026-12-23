@@ -216,3 +216,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Mary has no halo at the cross. No sun disk in the desert. A long-haired girl's `wave` from the side looks like a loose voxel: use another pose (his notes, Dec 23).
 - A priest blessing with a sprinkler has water flying each time his arm comes down (`baskets.water`) (his note, Dec 23).
 - A Byzantine priest at church is `east-priest-phelonion-idle` with the lesson 20 recolor; plain `east-priest-idle` glows yellow (Dec 23).
+- Say "the Virgin Mary", or "his mother Mary" when speaking of Jesus, never plain "Mary"; exact quotes keep their words (his rule, Dec 23).
