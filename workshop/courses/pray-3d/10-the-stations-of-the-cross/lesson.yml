@@ -21,12 +21,14 @@ music:
 thumb:
   bg: ["#3d2470", "#8a4fb0", "#ffe2a0"]
   title: "The Stations of the Cross"
-  cam: [0.0, 0.06, 1.0]
-  zoom: 1.4
+  cam: [0.0, 0.08, 1.0]
+  zoom: 1.6
+  lower: 26
   hero:
-    - { kit: station-plaque, n: 5, scale: 1.75, pos: [0, -0.1, -0.4] }
-    - { figure: child-girl-kneel, size: 1.3, pos: [-2.0, 0, 0.3], face: 0.4, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#c99468", dress: "#e07a4a", belt: "#c85f34", shoes: "#3a2a20" } }
-    - { figure: child-kneel, size: 1.3, pos: [2.0, 0, 0.3], face: -0.4, recolor: { "#3399cc": skin }, look: { hair: "#1c1410", eyes: "#2a1a10", skin: "#6f4329", shirt: "#3f9ab0", shoes: "#3a2a20" } }
+    # the cross lies at his shoulder as in the lesson: 0.458 out and 0.55 up from the middle of his feet, times his size
+    - { kit: heavy-cross, lean: 0.243, scale: 1.9, pos: [1.17, 1.045, -0.432], face: 1.0 }
+    - { figure: jesus-cross-idle, size: 1.9, pos: [0.7, 0, 0.3], face: 1.0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: simon-cyrene-carry-idle, size: 1.9, pos: [-1.457, 0, -1.086], face: 1.0, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5636" } }
 
 stage:
   set: sisters-garden

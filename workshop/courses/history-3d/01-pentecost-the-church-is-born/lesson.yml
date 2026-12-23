@@ -112,7 +112,7 @@ stage:
         e1: { body: child, figure: child-idle, mark: e1, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5f3a24", shirt: "#d8c7a0", shoes: "#5a3b26" } }
         e2: { body: child-girl, figure: child-girl-idle, mark: e2, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8b080", dress: "#c86a4a", shoes: "#5a3b26" } }
         giver: { body: woman, figure: woman-veil-idle, mark: giver, pose: hold-out, recolor: { "#f4efe6": "#6aa0b8" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e2b890", dress: "#d8b070", belt: "#7a4a2a", shoes: "#5a3b26" } }
-        poor: { body: woman, figure: widow-idle, mark: poor, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
+        poor: { body: woman, figure: woman-veil-idle, mark: poor, pose: hands-back, recolor: { "#f4efe6": "#8a7a68" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", dress: "#6a7a5a", belt: "#4a3a2a", shoes: "#4a3020" } }
         poor-kid: { body: child, figure: samuel-idle, mark: poor-child, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
     world:
       set: world-hill
@@ -144,7 +144,7 @@ sections:
   - id: lead-1
     say: >-
       Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem.
-      Jesus had gone up to heaven, and his friends were waiting. About Mary, the Catechism says
+      Jesus had gone up to heaven, and his friends were waiting. About his mother Mary, the Catechism says
     cues:
       - { at: 0, camera: talk, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: Today we, grandpa: stand }
@@ -160,7 +160,7 @@ sections:
 
   - id: explain-1
     say: >-
-      They all prayed together with one heart, the apostles and Mary, the mother of Jesus.
+      They all prayed together with one heart, the apostles and the Virgin Mary, the mother of Jesus.
       Jesus had told them to wait in the city, because he would send them the Holy Spirit.
     cues:
       - { at: the apostles, john: { head: right }, philip: { head: left } }
@@ -174,7 +174,7 @@ sections:
         - { text: "They prayed together", say: "they prayed together" }
         - { text: "They went to sleep", say: "they went to sleep" }
       answer: 2
-      recap: { say: "What did the apostles and Mary do while they waited? They fished, they prayed, or they slept?", q: "What did the apostles and Mary do while they waited?", choose: ["They fished", "They prayed", "They slept a long time"], cues: [{ at: 0, grandpa: think, kid: think }, { at: they prayed, s1: hands-back }] }
+      recap: { say: "What did the apostles and the Virgin Mary do while they waited? They fished, they prayed, or they slept?", q: "What did the apostles and the Virgin Mary do while they waited?", choose: ["They fished", "They prayed", "They slept a long time"], cues: [{ at: 0, grandpa: think, kid: think }, { at: they prayed, s1: hands-back }] }
     cues:
       - { at: 0, go: home, camera: answers, grandpa: think, kid: think }
 
@@ -349,7 +349,7 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
-  - says: After Jesus went up to heaven, the apostles and Mary prayed together and waited for the Holy Spirit, as Jesus had told them.
+  - says: After Jesus went up to heaven, the apostles and the Virgin Mary prayed together and waited for the Holy Spirit, as Jesus had told them.
     in: [lead-1, quote-1, explain-1, waiting]
     quotes:
       - { from: mary, cite: CCC 726, text: 'she was present with the Twelve, who "with one accord devoted themselves to prayer,"' }

@@ -48,4 +48,7 @@ in `three/models/` (or point `KOKORO_MODELS` at them). Advent, Christmas, Epipha
 - A lesson.yml is the samples' format (`stage:`, `sections:` with `say`, `cues`, `ask`), plus `status`, `course`,
   `number` and `watch_id`. `watch_id: what-is-advent-3d` gives it its own place in Watch & Sing; `replaces:
   what-is-advent` would put it over the old video instead.
+- **Several voices** (Dec 2026): `voice: { speaker: …, cast: { jesus: { speaker: "qwen:jesus", speed: 0.95 } } }`, then in a section
+  `voices: { "Come, and you": jesus }`: from those words to the end of the sentence, Jesus says it. A speech bubble shows over the
+  person on stage with that name (`jesus`, `jesus-b`…); if he goes by another name there, add `on_stage: mary`.
 - Tests: `test/three.test.js` (every 3D lesson opens and plays, edits, voice timing).

@@ -135,7 +135,7 @@
   // ───────── the lake where Jesus called Peter ─────────
   SETS["peter-shore"] = function (THREE, scene, opts) {
     const base = SETS["beatitude-hill"](THREE, scene, opts);
-    return { ...base, marks: { ...base.marks, "jesus-in": at(-2.35, -4.75, 1.4), jesus: at(-0.5, -4.4, 0.75), peter: at(0.55, -4.5, -0.6), andrew: at(1.75, -4.5, -0.55) }, shots: { ...base.shots, call: { pos: [0.85, 1.9, 0.6], look: [0.75, 0.92, -4.9] } } };
+    return { ...base, marks: { ...base.marks, "jesus-in": at(-1.75, -5.5, 1.2), jesus: at(-0.72, -4.8, 0.95), peter: at(0.55, -4.5, -0.6), andrew: at(1.75, -4.5, -0.55) }, shots: { ...base.shots, call: { pos: [0.85, 1.9, 0.6], look: [0.75, 0.92, -4.9] } } };
   };
 
   /** The hill where Jesus gives Peter the keys (the-church.js `keys-hill`), one shot more: both of them whole, the keys above the caption. */

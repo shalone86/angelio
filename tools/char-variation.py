@@ -2691,6 +2691,17 @@ def bell_saint(kind):
 MAKERS.update({f"saint-{k}-idle": (lambda k=k: bell_saint(k)) for k in ("gregory", "romanos", "agatha")})
 
 
+def saint_john_old(pose="idle"):
+    """Saint John the Apostle as a very old man in Ephesus (Dec 2026, the Saints lessons): the clothes of
+    john-fisherman-idle (green, red cloak) with the grandfather's gray head. `writing`: he sits, hands forward, at a desk."""
+    if pose == "writing": h, k, p, fs = monk_writing("#2f8a4c", None, "#c8262f")
+    else: h, k, p, fs = clergy(["#2f8a4c", "#2f8a4c", "#c8262f", "#c8262f"], "#6b4226")
+    return h, k, p, _with_old_head(fs, beard_col="#d8d5ce")
+
+
+MAKERS.update({f"saint-john-old-{k}": (lambda k=k: saint_john_old(k)) for k in ("idle", "writing")})
+
+
 def east_nun(pose="idle"):
     """The Eastern nun (host of How We Pray, his pick, Dec 22, 2026): his all-black nun, her ears showing, with his klobuk (the
     tall flat-topped monastic hat) added and nothing else changed. Skin and eyes stay his markers. pose: idle, walk, or poses (all
@@ -2834,9 +2845,9 @@ def cloth_out(frames):
 
 def roman_soldier(pose="idle"):
     """A Roman soldier of Jerusalem: his man, a red tunic, plates of iron on the chest and shoulders, a red cloak down the back,
-    an iron helmet with cheek pieces and a red crest. No weapon in his hands."""
+    a plain iron helmet with cheek pieces (a crest in blocks this big reads as a stray cube or a hat; his note, Dec 23). No weapon in his hands."""
     h, k, p, fs = read(f"man-{pose}")
-    IRON, IRON2, TUNIC, CLOAK, CREST = "#aeb4bc", "#8d949e", "#b0262c", "#8e1c24", "#d6343a"
+    IRON, IRON2, TUNIC, CLOAK = "#aeb4bc", "#8d949e", "#b0262c", "#8e1c24"
     out = []
     for f in fs:
         top, dx = head_at(f)
@@ -2849,8 +2860,6 @@ def roman_soldier(pose="idle"):
             v[(x, y, z)] = c
         for x in range(2, 5):                                                                # the cloak, from the shoulders down the back
             for z in range(1, top - 3): v.setdefault((x, 5, z), CLOAK)
-        for y in range(1, 6): v[(3 + dx, y, top + 1)] = CREST                                 # the crest, front to back
-        v[(3 + dx, 5, top)] = CREST
         out.append([(*q, c) for q, c in v.items()])
     return h, k, p, out
 

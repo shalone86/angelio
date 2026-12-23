@@ -1,0 +1,256 @@
+# Martha of Bethany, with her sister Mary and her brother Lazarus. The house, the road, the tomb, the supper.
+# An animated life story (his pick, Dec 22, 2026): a narrator tells it and the people speak their own lines; no teacher, no classroom.
+title: Saint Martha, Who Welcomed Jesus
+slug: saint-martha-of-bethany
+status: draft
+course: saints-3d
+number: 5
+excerpt: >-
+  Martha cooked for Jesus, believed in him, and saw him call her brother out of the tomb. For kids.
+watch_id: saint-martha-of-bethany
+kits: [believe, christmas, after-christmas, jesse-tree, places-bible, places-world, east, town, latin, places, the-cross, risen, ascension, pentecost, the-church, life-of-jesus, how-we-live, mercy, mary, heaven-home, doing-good, saints]
+kicker: Friends of Jesus · Saint 5
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+    martha: { speaker: "qwen:saint-martha", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#2a2468", "#7a5ac0", "#ffd9a0"]
+  lead: "Saint"
+  title: "Martha"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-martha-idle, size: 1.5, pos: [0, 0, 0.1], face: 0, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }
+    - { kit: supper-table, scale: 0.8, pos: [-2.0, 0, 0.1] }
+stage:
+  set: bethany-home
+  cast:
+    jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    martha: { body: woman, figure: saint-martha-idle, recolor: { "#d8dce2": none }, mark: martha, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }
+    sister: { body: woman, figure: woman-veil-idle, mark: sister, pose: sit-long, recolor: { "#f4efe6": "#a8c8d0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+  away:
+    road:
+      set: bethany-road
+      cast:
+        martha-r: { body: woman, figure: saint-martha-idle, recolor: { "#d8dce2": none }, mark: door, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }
+        jesus-r: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-r: { body: man, figure: peter-fisherman-idle, mark: p1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-r: { body: man, figure: john-fisherman-idle, mark: p2, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+    tomb:
+      set: bethany-tomb
+      cast:
+        jesus-l: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        martha-l: { body: woman, figure: saint-martha-idle, recolor: { "#d8dce2": none }, mark: martha, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }
+        sister-l: { body: woman, figure: woman-veil-idle, mark: sister, recolor: { "#f4efe6": "#a8c8d0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        lazarus: { body: man, figure: man-idle, mark: lazarus-in, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#f4efe2", belt: "#d8ceb8", shoes: "#d8ceb8" } }
+        john-l: { body: man, figure: john-fisherman-idle, mark: f1, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+    supper:
+      set: bethany-supper
+      cast:
+        jesus-s: { body: man-beard, figure: jesus-idle, mark: jesus, pose: sit, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        lazarus-s: { body: man, figure: man-idle, mark: a4, pose: sit, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a9a5a", belt: "#d8ceb8", shoes: "#d8ceb8" } }
+        sister-s: { body: woman, figure: woman-veil-idle, mark: a5, pose: sit, recolor: { "#f4efe6": "#a8c8d0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        peter-s: { body: man, figure: peter-fisherman-idle, mark: a3, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-s: { body: man, figure: john-fisherman-idle, mark: a2, pose: sit, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        martha-s: { body: woman, figure: saint-martha-idle, recolor: { "#d8dce2": none }, mark: martha, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } }
+      props:
+        serving: { kit: bread-basket, mark: basket }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. A guest comes
+  - id: lead-1
+    say: >-
+      This is Martha. She lived in a village called Bethany with her brother, Lazarus, and her sister, who was named Mary. They were good friends of Jesus. One day, Jesus came to visit! Martha wanted everything to be just right. She cooked and she cleaned, and she hurried here and there. But her sister sat down by Jesus, and listened to him.
+    cues:
+      - { at: 0, camera: wide, card: none, jesus: hold-wide, martha: stand }
+      - { at: Martha wanted, martha: { walk: martha-ask }, jesus: stand }
+      - { at: She cooked, martha: { walk: martha } }
+      - { at: But her, jesus: { head: left }, martha: { head: left } }
+
+  - id: visit-q
+    say: "Who came to visit Martha? A king, Jesus, or a lost sheep?"
+    ask:
+      choose:
+        - { text: "A king", say: "A king" }
+        - { text: "Jesus", say: "Jesus" }
+        - { text: "A lost sheep", say: "a lost sheep" }
+      answer: 2
+      recap: { say: "Who came to visit Martha? A king, Jesus, or a lost sheep?", q: "Who came to visit Martha?" }
+    cues: []
+
+  - id: lead-2
+    say: >-
+      Jesus! Martha was tired, and a little upset. Lord, tell her to help me! Jesus loved Martha. He answered her gently,
+    voices: { "Lord, tell": martha }
+    cues:
+      - { at: 0, martha: { walk: martha-ask } }
+      - { at: Lord tell, martha: { pose: point }, jesus: { head: right } }
+      - { at: Jesus loved, martha: hands-back }
+
+  - id: quote-1
+    say: >-
+      Martha, Martha, you are anxious and worried about many things.
+    voices: { "Martha, Martha": jesus }
+    quote: { cite: "Luke 10:41", highlight: "anxious and worried" }
+    cues:
+      - { at: 0, card: quote, martha: { head: down } }
+      - { at: end, card: none, martha: { head: ahead } }
+
+  - id: explain-1
+    say: >-
+      Martha's work was good. But Jesus was right there! Listening to Jesus comes first. Then we can work with a happy heart.
+    cues:
+      - { at: 0, martha: { head: left } }
+      - { at: Then we, martha: stand }
+
+  - id: first-q
+    say: "What comes first? A clean house, a big supper, or listening to Jesus?"
+    ask:
+      choose:
+        - { text: "A clean house", say: "A clean house" }
+        - { text: "A big supper", say: "a big supper" }
+        - { text: "Listening to Jesus", say: "listening to Jesus" }
+      answer: 3
+      recap: { say: "What comes first? A clean house, a big supper, or listening to Jesus?", q: "What comes first?" }
+    cues: []
+
+  # 2. She believed
+  - id: lead-3
+    say: >-
+      Listening to Jesus! Then one day, Lazarus became very sick, and he died. Martha was so sad. When she heard that Jesus was coming, she went out to meet him. Jesus said, I am the resurrection and the life. And he asked her, Do you believe this? Martha answered,
+    voices: { "I am the resurrection": jesus, "Do you believe": jesus }
+    cues:
+      - { at: 0, go: road, camera: wide, martha-r: { head: down, eyes: sad } }
+      - { at: When she, martha-r: { walk: martha, head: ahead } }
+      - { at: Jesus said, camera: meet, jesus-r: hold-wide }
+      - { at: Martha answered, martha-r: { pose: pray-standing, eyes: normal }, jesus-r: stand }
+
+  - id: quote-2
+    say: >-
+      Yes, Lord. I have come to believe that you are the Messiah, the Son of God.
+    voices: { "Yes, Lord": martha, "I have come": martha }
+    quote: { cite: "John 11:27", highlight: "the Son of God" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: believe-q
+    say: "Who did Martha say Jesus is? The Son of God, a fisherman, or a king of Rome?"
+    ask:
+      choose:
+        - { text: "The Son of God", say: "The Son of God" }
+        - { text: "A fisherman", say: "a fisherman" }
+        - { text: "A king of Rome", say: "a king of Rome" }
+      answer: 1
+      recap: { say: "Who did Martha say Jesus is? The Son of God, a fisherman, or a king of Rome?", q: "Who did Martha say Jesus is?" }
+    cues: []
+
+  # 3. Lazarus, come out!
+  - id: lead-4
+    say: >-
+      The Son of God! They went to the tomb. Jesus said, Take away the stone! He prayed to his Father. Then he called out in a loud voice, Lazarus, come out! And Lazarus walked out of the tomb. He was alive!
+    voices: { "Take away": jesus, "Lazarus, come": jesus }
+    cues:
+      - { at: 0, go: tomb, camera: wide, martha-l: { eyes: sad }, sister-l: { eyes: sad, head: down } }
+      - { at: Take away, jesus-l: { pose: point } }
+      - { at: He prayed, light: tomb.stone, jesus-l: { pose: pray-standing } }
+      - { at: Lazarus come, jesus-l: { pose: hold-wide, head: ahead }, show: lazarus }
+      - { at: And Lazarus, camera: close, lazarus: { walk: lazarus } }
+      - { at: He was, martha-l: { eyes: normal, pose: hold-wide }, sister-l: { eyes: normal, head: ahead, pose: pray-standing }, jesus-l: stand }
+
+  - id: lazarus-q
+    say: "What did Jesus say to Lazarus? Go to sleep, come out, or catch some fish?"
+    ask:
+      choose:
+        - { text: "Go to sleep", say: "Go to sleep" }
+        - { text: "Come out", say: "come out" }
+        - { text: "Catch some fish", say: "catch some fish" }
+      answer: 2
+      recap: { say: "What did Jesus say to Lazarus? Go to sleep, come out, or catch some fish?", q: "What did Jesus say to Lazarus?" }
+    cues: []
+
+  # 4. She served again
+  - id: explain-2
+    say: >-
+      Come out! After that, they made a supper for Jesus. Lazarus sat at the table with him. And what did Martha do? She served the food! She served with love, and she knew who Jesus was. East and West, we ask Saint Martha to help everyone who cooks and cleans and cares for guests.
+    cues:
+      - { at: 0, go: supper, camera: wide, lazarus-s: { head: left } }
+      - { at: And what, martha-s: hold-wide }
+      - { at: East and, martha-s: { head: right } }
+
+  - id: serve-q
+    say: >-
+      Help Martha serve! Tap the basket of bread!
+    ask:
+      tap: serving.bread
+      q: Tap the bread!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "What did Martha do at the supper? She served, she slept, or she sang?"
+        choose: [{ text: She served, say: She served }, { text: She slept, say: she slept }, { text: She sang, say: she sang }]
+        answer: 1
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! In the West, Saint Martha's feast is July 29, with her sister and her brother. In Byzantine churches, it is June 4. How can you help at home today? Saint Martha, pray for us!
+    cues:
+      - { at: 0, camera: wide, martha-s: { head: ahead } }
+      - { at: How can, lazarus-s: { head: right } }
+      - { at: Saint Martha pray, martha-s: wave }
+
+sources:
+  - { id: lk10, label: "The Bible (NABRE): Luke 10", url: "https://bible.usccb.org/bible/luke/10" }
+  - { id: jn11, label: "The Bible (NABRE): John 11", url: "https://bible.usccb.org/bible/john/11" }
+  - { id: jn12, label: "The Bible (NABRE): John 12", url: "https://bible.usccb.org/bible/john/12" }
+  - { id: franciscan, label: "Franciscan Media: Saints Martha, Mary and Lazarus", url: "https://www.franciscanmedia.org/saint-of-the-day/saints-martha-mary-and-lazarus/" }
+  - { id: vnews, label: "Vatican News: Saint of the Day, July 29", url: "https://www.vaticannews.va/en/saints/07/29.html" }
+  - { id: mci, label: "Metropolitan Cantor Institute: Menaion, June 4", url: "https://mci.archpitt.org/menaion/06-04.html" }
+
+claims:
+  - says: Jesus visited Martha; her sister listened while Martha served.
+    in: [lead-1, visit-q, lead-2, quote-1, explain-1, first-q]
+    quotes:
+      - { from: lk10, cite: "Luke 10:38", text: "a woman whose name was Martha welcomed him" }
+      - { from: lk10, cite: "Luke 10:41", text: "Martha, Martha, you are anxious and worried about many things." }
+    note: "Luke 10:38-42; her own line is shortened from verse 40."
+  - says: When Lazarus died, Martha said that Jesus is the Son of God.
+    in: [lead-3, quote-2, believe-q]
+    quotes:
+      - { from: jn11, cite: "John 11:25", text: "I am the resurrection and the life" }
+      - { from: jn11, cite: "John 11:27", text: "Yes, Lord. I have come to believe that you are the Messiah, the Son of God" }
+    note: "John 11:20-27."
+  - says: Jesus called Lazarus out of the tomb.
+    in: [lead-4, lazarus-q]
+    quotes:
+      - { from: jn11, cite: "John 11:43", text: "Lazarus, come out!" }
+    note: "John 11:38-44."
+  - says: Martha served at the supper afterward.
+    in: [explain-2, serve-q]
+    quotes:
+      - { from: jn12, cite: "John 12:2", text: "Martha served, while Lazarus was one of those reclining at table with him" }
+  - says: Her feasts.
+    in: [goodbye]
+    quotes:
+      - { from: franciscan, cite: "Franciscan Media", text: "Saints of the Day for July 29" }
+    note: "June 4 with her sister, as myrrh-bearers: Metropolitan Cantor Institute, Menaion."

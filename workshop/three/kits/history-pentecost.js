@@ -11,7 +11,7 @@
 //                            window with the first stars. Marks: s1..s4 (behind the table, standing), e1, e2 (the ends, sitting), giver,
 //                            poor, poor-child (by the door). Held: loaf, basket. Shot: wide.
 //   SETS["upper-room-prayer"] the upper room of pentecost.js, its wide shot a little higher (room for a quote card).
-//   PROPS["resting-camel"], ["bread-basket"], ["clay-lamp"], ["house-table"]: each has a .vox.
+//   PROPS["resting-camel"], ["grape-basket"], ["clay-lamp"], ["house-table"]: each has a .vox.
 (function (root) {
   "use strict";
   const { SETS, PROPS, Vox, critters } = root.LessonCore;
@@ -79,7 +79,7 @@
     for (const [x, z] of [[-26, 5], [-17, 5], [-4, 5], [4, 5], [17, 5], [26, 5], [-11, -5], [11, -5]]) { v.box(x, 6, z, x + 1, 8, z + 1, "#c27448"); v.box(x, 8, z, x + 1, 8, z + 1, "#7a2436"); }
     return v;
   };
-  PROPS["resting-camel"] = asProp(camelVox, 0.045); PROPS["bread-basket"] = asProp(basketVox, 0.03); PROPS["clay-lamp"] = asProp(lampVox, 0.025); PROPS["house-table"] = asProp(tableVox, 0.05);
+  PROPS["resting-camel"] = asProp(camelVox, 0.045); PROPS["grape-basket"] = asProp(basketVox, 0.03); PROPS["clay-lamp"] = asProp(lampVox, 0.025); PROPS["house-table"] = asProp(tableVox, 0.05);
 
   // ───────── small things the places share ─────────
   const palm = (H = 60, lean = 5) => { const v = new Vox(); let x = 0; for (let y = 0; y < H; y++) { x = Math.round(Math.sin(y / H * 1.5) * lean); const r = y < 4 ? 3 : 2; for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) if (a * a + b * b <= r * r + 0.5) v.set(x + a, y, b, y % 4 === 0 ? "#7a5c36" : pick(["#94744a", "#8a6a40"], a, y, b)); }
@@ -249,7 +249,7 @@
     const own = (vox, size, grip) => { const g = new THREE.Group(), m = vox.mesh(THREE, size); g.add(m); let y0 = 1e9, y1 = -1e9; for (const k of vox.m.keys()) { const y = +k.split(",")[1]; y0 = Math.min(y0, y); y1 = Math.max(y1, y); } m.position.y = -((y0 + y1 + 1) / 2) * size; const wide = vox.m.size && Math.max(...[...vox.m.keys()].map((k) => Math.abs(+k.split(",")[2]))) * 2 + 1; g.userData.box = new THREE.Vector3(wide * size, (y1 - y0 + 1) * size, wide * size); g.userData.grip = grip; g.position.set(0, -9, 0); scene.add(g); return g; };
     const big = new Vox(); loaf(big, 0, 0, 0, 5, 9);
     return {
-      held: { loaf: own(big, 0.036, [0, 0, 0]), basket: own(basketVox(), 0.026, [0, 0.02, 0.1]) },
+      held: { loaf: own(big, 0.036, [0, 0, 0]), basket: own(basketVox(), 0.026, [0, 0.02, 0.2]) },
       marks: {
         s1: { pos: [-1.0, 0, -1.6], face: 0.2 }, s2: { pos: [0.2, 0, -1.65], face: 0.05 }, s3: { pos: [1.42, 0, -1.65], face: -0.05 }, s4: { pos: [2.65, 0, -1.6], face: -0.2 }, e1: { pos: [-1.3, 0.05, -0.2], face: 0.8 }, e2: { pos: [2.8, 0.05, -0.2], face: -0.8 },
         giver: { pos: [-2.35, 0, -1.25], face: -0.9 }, poor: { pos: [-3.65, 0, -1.6], face: 0.75 }, "poor-child": { pos: [-4.0, 0, -0.75], face: 0.7 },

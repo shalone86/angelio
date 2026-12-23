@@ -78,173 +78,6 @@
    ],
    "dur": 6.333
   },
-  "explain-1": {
-   "text": "They all prayed together with one heart, the apostles and Mary, the mother of Jesus. Jesus had told them to wait in the city, because he would send them the Holy Spirit.",
-   "key": "qwen:history|0.9|They all prayed together with one heart, the apostles and Mary, the mother of Jesus. Jesus had told them to wait in the city, because he would send them the Holy Spirit.",
-   "words": [
-    [
-     0.368,
-     0.644,
-     "They"
-    ],
-    [
-     0.661,
-     0.86,
-     "all"
-    ],
-    [
-     0.873,
-     1.301,
-     "prayed"
-    ],
-    [
-     1.329,
-     1.833,
-     "together"
-    ],
-    [
-     1.866,
-     2.141,
-     "with"
-    ],
-    [
-     2.159,
-     2.434,
-     "one"
-    ],
-    [
-     2.452,
-     2.803,
-     "heart,"
-    ],
-    [
-     2.826,
-     3.025,
-     "the"
-    ],
-    [
-     3.037,
-     3.619,
-     "apostles"
-    ],
-    [
-     3.656,
-     3.931,
-     "and"
-    ],
-    [
-     3.949,
-     4.301,
-     "Mary,"
-    ],
-    [
-     4.323,
-     4.522,
-     "the"
-    ],
-    [
-     4.535,
-     4.887,
-     "mother"
-    ],
-    [
-     4.909,
-     5.108,
-     "of"
-    ],
-    [
-     5.121,
-     5.626,
-     "Jesus."
-    ],
-    [
-     6.644,
-     7.018,
-     "Jesus"
-    ],
-    [
-     7.042,
-     7.247,
-     "had"
-    ],
-    [
-     7.26,
-     7.578,
-     "told"
-    ],
-    [
-     7.598,
-     7.802,
-     "them"
-    ],
-    [
-     7.815,
-     7.963,
-     "to"
-    ],
-    [
-     7.972,
-     8.233,
-     "wait"
-    ],
-    [
-     8.25,
-     8.398,
-     "in"
-    ],
-    [
-     8.407,
-     8.555,
-     "the"
-    ],
-    [
-     8.564,
-     8.825,
-     "city,"
-    ],
-    [
-     9.53,
-     9.821,
-     "because"
-    ],
-    [
-     9.84,
-     9.975,
-     "he"
-    ],
-    [
-     9.984,
-     10.171,
-     "would"
-    ],
-    [
-     10.183,
-     10.422,
-     "send"
-    ],
-    [
-     10.437,
-     10.624,
-     "them"
-    ],
-    [
-     10.636,
-     10.771,
-     "the"
-    ],
-    [
-     10.78,
-     11.071,
-     "Holy"
-    ],
-    [
-     11.09,
-     11.433,
-     "Spirit."
-    ]
-   ],
-   "dur": 11.968
-  },
   "waiting": {
    "text": "What did they do while they waited? They went fishing, they prayed together, or they went to sleep?",
    "key": "qwen:history|0.9|What did they do while they waited? They went fishing, they prayed together, or they went to sleep?",
@@ -341,98 +174,6 @@
     ]
    ],
    "dur": 6.723
-  },
-  "waiting-recap": {
-   "text": "What did the apostles and Mary do while they waited? They fished, they prayed, or they slept?",
-   "key": "qwen:history|0.9|What did the apostles and Mary do while they waited? They fished, they prayed, or they slept?",
-   "words": [
-    [
-     0.167,
-     0.375,
-     "What"
-    ],
-    [
-     0.388,
-     0.596,
-     "did"
-    ],
-    [
-     0.61,
-     0.76,
-     "the"
-    ],
-    [
-     0.769,
-     1.208,
-     "apostles"
-    ],
-    [
-     1.236,
-     1.444,
-     "and"
-    ],
-    [
-     1.457,
-     1.723,
-     "Mary"
-    ],
-    [
-     1.74,
-     1.89,
-     "do"
-    ],
-    [
-     1.9,
-     2.165,
-     "while"
-    ],
-    [
-     2.182,
-     2.39,
-     "they"
-    ],
-    [
-     2.403,
-     2.784,
-     "waited?"
-    ],
-    [
-     3.575,
-     3.877,
-     "They"
-    ],
-    [
-     3.896,
-     4.281,
-     "fished,"
-    ],
-    [
-     4.306,
-     4.608,
-     "they"
-    ],
-    [
-     4.627,
-     5.096,
-     "prayed,"
-    ],
-    [
-     5.126,
-     5.344,
-     "or"
-    ],
-    [
-     5.358,
-     5.66,
-     "they"
-    ],
-    [
-     5.679,
-     6.148,
-     "slept?"
-    ]
-   ],
-   "dur": 6.457
   },
   "lead-2": {
    "text": "They prayed together! Then came the day of Pentecost. A sound like a strong wind filled the house! And flames, like fire, rested on each of them. The Holy Spirit had come! An Eastern Catholic catechism says",
@@ -1873,6 +1614,223 @@
    ],
    "dur": 7.124
   },
+  "explain-4": {
+   "text": "They called the Eucharist the breaking of the bread. And they shared what they had, so nobody was in need. Then the apostles carried the good news over land and sea. Today the Church is all over the world, East and West!",
+   "key": "qwen:history|0.9|They called the Eucharist the breaking of the bread. And they shared what they had, so nobody was in need. Then the apostles carried the good news over land and sea. Today the Church is all over the world, East and West!",
+   "words": [
+    [
+     0.181,
+     0.416,
+     "They"
+    ],
+    [
+     0.431,
+     0.73,
+     "called"
+    ],
+    [
+     0.749,
+     0.918,
+     "the"
+    ],
+    [
+     0.929,
+     1.489,
+     "Eucharist"
+    ],
+    [
+     1.525,
+     1.694,
+     "the"
+    ],
+    [
+     1.705,
+     2.199,
+     "breaking"
+    ],
+    [
+     2.231,
+     2.4,
+     "of"
+    ],
+    [
+     2.411,
+     2.58,
+     "the"
+    ],
+    [
+     2.591,
+     2.89,
+     "bread."
+    ],
+    [
+     3.686,
+     3.886,
+     "And"
+    ],
+    [
+     3.899,
+     4.098,
+     "they"
+    ],
+    [
+     4.111,
+     4.366,
+     "shared"
+    ],
+    [
+     4.382,
+     4.582,
+     "what"
+    ],
+    [
+     4.594,
+     4.794,
+     "they"
+    ],
+    [
+     4.806,
+     5.006,
+     "had,"
+    ],
+    [
+     5.806,
+     6.024,
+     "so"
+    ],
+    [
+     6.038,
+     6.5,
+     "nobody"
+    ],
+    [
+     6.529,
+     6.748,
+     "was"
+    ],
+    [
+     6.762,
+     6.92,
+     "in"
+    ],
+    [
+     6.93,
+     7.148,
+     "need."
+    ],
+    [
+     7.727,
+     7.993,
+     "Then"
+    ],
+    [
+     8.01,
+     8.202,
+     "the"
+    ],
+    [
+     8.215,
+     8.777,
+     "apostles"
+    ],
+    [
+     8.812,
+     9.227,
+     "carried"
+    ],
+    [
+     9.253,
+     9.445,
+     "the"
+    ],
+    [
+     9.458,
+     9.724,
+     "good"
+    ],
+    [
+     9.741,
+     10.007,
+     "news"
+    ],
+    [
+     10.024,
+     10.364,
+     "over"
+    ],
+    [
+     10.386,
+     10.726,
+     "land"
+    ],
+    [
+     10.748,
+     11.014,
+     "and"
+    ],
+    [
+     11.031,
+     11.223,
+     "sea."
+    ],
+    [
+     11.95,
+     12.33,
+     "Today"
+    ],
+    [
+     12.354,
+     12.53,
+     "the"
+    ],
+    [
+     12.542,
+     12.921,
+     "Church"
+    ],
+    [
+     12.946,
+     13.122,
+     "is"
+    ],
+    [
+     13.133,
+     13.309,
+     "all"
+    ],
+    [
+     13.321,
+     13.632,
+     "over"
+    ],
+    [
+     13.652,
+     13.829,
+     "the"
+    ],
+    [
+     13.84,
+     14.152,
+     "world,"
+    ],
+    [
+     14.595,
+     14.871,
+     "East"
+    ],
+    [
+     14.888,
+     15.165,
+     "and"
+    ],
+    [
+     15.182,
+     15.535,
+     "West!"
+    ]
+   ],
+   "dur": 15.839
+  },
   "together": {
    "text": "What did the first Christians do with the things they had? They locked them away, they shared them, or they lost them?",
    "key": "qwen:history|0.9|What did the first Christians do with the things they had? They locked them away, they shared them, or they lost them?",
@@ -2405,9 +2363,106 @@
    ],
    "dur": 3.257
   },
+  "goodbye": {
+   "text": "Dear friends, great remembering! Tonight you can pray, come, Holy Spirit! God bless you. See you next time!",
+   "key": "qwen:history|0.9|Dear friends, great remembering! Tonight you can pray, come, Holy Spirit! God bless you. See you next time!",
+   "words": [
+    [
+     0.381,
+     0.638,
+     "Dear"
+    ],
+    [
+     0.654,
+     1.124,
+     "friends,"
+    ],
+    [
+     1.589,
+     1.886,
+     "great"
+    ],
+    [
+     1.905,
+     2.467,
+     "remembering!"
+    ],
+    [
+     3.249,
+     3.868,
+     "Tonight"
+    ],
+    [
+     3.907,
+     4.151,
+     "you"
+    ],
+    [
+     4.166,
+     4.504,
+     "can"
+    ],
+    [
+     4.525,
+     4.956,
+     "pray,"
+    ],
+    [
+     4.984,
+     5.321,
+     "come,"
+    ],
+    [
+     5.342,
+     5.867,
+     "Holy"
+    ],
+    [
+     5.9,
+     6.519,
+     "Spirit!"
+    ],
+    [
+     7.471,
+     7.779,
+     "God"
+    ],
+    [
+     7.798,
+     8.191,
+     "bless"
+    ],
+    [
+     8.216,
+     8.439,
+     "you."
+    ],
+    [
+     9.2,
+     9.378,
+     "See"
+    ],
+    [
+     9.389,
+     9.567,
+     "you"
+    ],
+    [
+     9.578,
+     9.96,
+     "next"
+    ],
+    [
+     9.985,
+     10.299,
+     "time!"
+    ]
+   ],
+   "dur": 10.506
+  },
   "lead-1": {
-   "text": "Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem. Jesus had gone up to heaven, and his friends were waiting. About Mary, the Catechism says",
-   "key": "qwen:history|0.9|Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem. Jesus had gone up to heaven, and his friends were waiting. About Mary, the Catechism says",
+   "text": "Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem. Jesus had gone up to heaven, and his friends were waiting. About his mother Mary, the Catechism says",
+   "key": "qwen:history|0.9|Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem. Jesus had gone up to heaven, and his friends were waiting. About his mother Mary, the Catechism says",
    "words": [
     [
      0.208,
@@ -2560,346 +2615,321 @@
      "waiting."
     ],
     [
-     12.876,
-     13.266,
+     12.921,
+     13.258,
      "About"
     ],
     [
-     13.291,
-     13.612,
+     13.28,
+     13.496,
+     "his"
+    ],
+    [
+     13.51,
+     13.787,
+     "mother"
+    ],
+    [
+     13.804,
+     14.081,
      "Mary,"
     ],
     [
-     13.632,
-     13.813,
+     14.54,
+     14.683,
      "the"
     ],
     [
-     13.825,
-     14.564,
+     14.692,
+     15.276,
      "Catechism"
     ],
     [
-     14.611,
-     14.862,
+     15.313,
+     15.511,
      "says"
     ]
    ],
-   "dur": 15.152
+   "dur": 15.952
   },
-  "explain-4": {
-   "text": "They called the Eucharist the breaking of the bread. And they shared what they had, so nobody was in need. Then the apostles carried the good news over land and sea. Today the Church is all over the world, East and West!",
-   "key": "qwen:history|0.9|They called the Eucharist the breaking of the bread. And they shared what they had, so nobody was in need. Then the apostles carried the good news over land and sea. Today the Church is all over the world, East and West!",
+  "explain-1": {
+   "text": "They all prayed together with one heart, the apostles and the Virgin Mary, the mother of Jesus. Jesus had told them to wait in the city, because he would send them the Holy Spirit.",
+   "key": "qwen:history|0.9|They all prayed together with one heart, the apostles and the Virgin Mary, the mother of Jesus. Jesus had told them to wait in the city, because he would send them the Holy Spirit.",
    "words": [
     [
-     0.181,
-     0.416,
+     0.18,
+     0.411,
      "They"
     ],
     [
-     0.431,
-     0.73,
-     "called"
-    ],
-    [
-     0.749,
-     0.918,
-     "the"
-    ],
-    [
-     0.929,
-     1.489,
-     "Eucharist"
-    ],
-    [
-     1.525,
-     1.694,
-     "the"
-    ],
-    [
-     1.705,
-     2.199,
-     "breaking"
-    ],
-    [
-     2.231,
-     2.4,
-     "of"
-    ],
-    [
-     2.411,
-     2.58,
-     "the"
-    ],
-    [
-     2.591,
-     2.89,
-     "bread."
-    ],
-    [
-     3.686,
-     3.886,
-     "And"
-    ],
-    [
-     3.899,
-     4.098,
-     "they"
-    ],
-    [
-     4.111,
-     4.366,
-     "shared"
-    ],
-    [
-     4.382,
-     4.582,
-     "what"
-    ],
-    [
-     4.594,
-     4.794,
-     "they"
-    ],
-    [
-     4.806,
-     5.006,
-     "had,"
-    ],
-    [
-     5.806,
-     6.024,
-     "so"
-    ],
-    [
-     6.038,
-     6.5,
-     "nobody"
-    ],
-    [
-     6.529,
-     6.748,
-     "was"
-    ],
-    [
-     6.762,
-     6.92,
-     "in"
-    ],
-    [
-     6.93,
-     7.148,
-     "need."
-    ],
-    [
-     7.727,
-     7.993,
-     "Then"
-    ],
-    [
-     8.01,
-     8.202,
-     "the"
-    ],
-    [
-     8.215,
-     8.777,
-     "apostles"
-    ],
-    [
-     8.812,
-     9.227,
-     "carried"
-    ],
-    [
-     9.253,
-     9.445,
-     "the"
-    ],
-    [
-     9.458,
-     9.724,
-     "good"
-    ],
-    [
-     9.741,
-     10.007,
-     "news"
-    ],
-    [
-     10.024,
-     10.364,
-     "over"
-    ],
-    [
-     10.386,
-     10.726,
-     "land"
-    ],
-    [
-     10.748,
-     11.014,
-     "and"
-    ],
-    [
-     11.031,
-     11.223,
-     "sea."
-    ],
-    [
-     11.95,
-     12.33,
-     "Today"
-    ],
-    [
-     12.354,
-     12.53,
-     "the"
-    ],
-    [
-     12.542,
-     12.921,
-     "Church"
-    ],
-    [
-     12.946,
-     13.122,
-     "is"
-    ],
-    [
-     13.133,
-     13.309,
+     0.426,
+     0.593,
      "all"
     ],
     [
-     13.321,
-     13.632,
-     "over"
+     0.604,
+     0.964,
+     "prayed"
     ],
     [
-     13.652,
-     13.829,
+     0.987,
+     1.411,
+     "together"
+    ],
+    [
+     1.438,
+     1.67,
+     "with"
+    ],
+    [
+     1.684,
+     1.916,
+     "one"
+    ],
+    [
+     1.931,
+     2.226,
+     "heart,"
+    ],
+    [
+     2.787,
+     2.947,
      "the"
     ],
     [
-     13.84,
-     14.152,
-     "world,"
+     2.957,
+     3.423,
+     "apostles"
     ],
     [
-     14.595,
-     14.871,
-     "East"
-    ],
-    [
-     14.888,
-     15.165,
+     3.453,
+     3.673,
      "and"
     ],
     [
-     15.182,
-     15.535,
-     "West!"
-    ]
-   ],
-   "dur": 15.839
-  },
-  "goodbye": {
-   "text": "Dear friends, great remembering! Tonight you can pray, come, Holy Spirit! God bless you. See you next time!",
-   "key": "qwen:history|0.9|Dear friends, great remembering! Tonight you can pray, come, Holy Spirit! God bless you. See you next time!",
-   "words": [
-    [
-     0.381,
-     0.638,
-     "Dear"
+     3.687,
+     3.847,
+     "the"
     ],
     [
-     0.654,
-     1.124,
-     "friends,"
+     3.857,
+     4.262,
+     "Virgin"
     ],
     [
-     1.589,
-     1.886,
-     "great"
+     4.287,
+     4.569,
+     "Mary,"
     ],
     [
-     1.905,
-     2.467,
-     "remembering!"
+     5.081,
+     5.246,
+     "the"
     ],
     [
-     3.249,
-     3.868,
-     "Tonight"
+     5.257,
+     5.548,
+     "mother"
     ],
     [
-     3.907,
-     4.151,
-     "you"
+     5.567,
+     5.731,
+     "of"
     ],
     [
-     4.166,
-     4.504,
-     "can"
+     5.742,
+     6.16,
+     "Jesus."
     ],
     [
-     4.525,
-     4.956,
-     "pray,"
+     6.91,
+     7.285,
+     "Jesus"
     ],
     [
-     4.984,
-     5.321,
-     "come,"
+     7.309,
+     7.513,
+     "had"
     ],
     [
-     5.342,
-     5.867,
+     7.526,
+     7.844,
+     "told"
+    ],
+    [
+     7.864,
+     8.069,
+     "them"
+    ],
+    [
+     8.082,
+     8.229,
+     "to"
+    ],
+    [
+     8.239,
+     8.5,
+     "wait"
+    ],
+    [
+     8.517,
+     8.664,
+     "in"
+    ],
+    [
+     8.674,
+     8.821,
+     "the"
+    ],
+    [
+     8.831,
+     9.092,
+     "city,"
+    ],
+    [
+     9.797,
+     10.088,
+     "because"
+    ],
+    [
+     10.107,
+     10.242,
+     "he"
+    ],
+    [
+     10.25,
+     10.437,
+     "would"
+    ],
+    [
+     10.449,
+     10.689,
+     "send"
+    ],
+    [
+     10.704,
+     10.891,
+     "them"
+    ],
+    [
+     10.903,
+     11.038,
+     "the"
+    ],
+    [
+     11.047,
+     11.338,
      "Holy"
     ],
     [
-     5.9,
-     6.519,
-     "Spirit!"
-    ],
-    [
-     7.471,
-     7.779,
-     "God"
-    ],
-    [
-     7.798,
-     8.191,
-     "bless"
-    ],
-    [
-     8.216,
-     8.439,
-     "you."
-    ],
-    [
-     9.2,
-     9.378,
-     "See"
-    ],
-    [
-     9.389,
-     9.567,
-     "you"
-    ],
-    [
-     9.578,
-     9.96,
-     "next"
-    ],
-    [
-     9.985,
-     10.299,
-     "time!"
+     11.356,
+     11.699,
+     "Spirit."
     ]
    ],
-   "dur": 10.506
+   "dur": 12.234
+  },
+  "waiting-recap": {
+   "text": "What did the apostles and the Virgin Mary do while they waited? They fished, they prayed, or they slept?",
+   "key": "qwen:history|0.9|What did the apostles and the Virgin Mary do while they waited? They fished, they prayed, or they slept?",
+   "words": [
+    [
+     0.166,
+     0.376,
+     "What"
+    ],
+    [
+     0.39,
+     0.599,
+     "did"
+    ],
+    [
+     0.613,
+     0.764,
+     "the"
+    ],
+    [
+     0.774,
+     1.217,
+     "apostles"
+    ],
+    [
+     1.245,
+     1.455,
+     "and"
+    ],
+    [
+     1.468,
+     1.619,
+     "the"
+    ],
+    [
+     1.629,
+     2.014,
+     "Virgin"
+    ],
+    [
+     2.038,
+     2.306,
+     "Mary"
+    ],
+    [
+     2.323,
+     2.475,
+     "do"
+    ],
+    [
+     2.484,
+     2.752,
+     "while"
+    ],
+    [
+     2.769,
+     2.979,
+     "they"
+    ],
+    [
+     2.993,
+     3.377,
+     "waited?"
+    ],
+    [
+     4.108,
+     4.41,
+     "They"
+    ],
+    [
+     4.429,
+     4.815,
+     "fished,"
+    ],
+    [
+     4.839,
+     5.141,
+     "they"
+    ],
+    [
+     5.16,
+     5.63,
+     "prayed,"
+    ],
+    [
+     5.66,
+     5.877,
+     "or"
+    ],
+    [
+     5.891,
+     6.193,
+     "they"
+    ],
+    [
+     6.212,
+     6.682,
+     "slept?"
+    ]
+   ],
+   "dur": 6.99
   }
  }
 }

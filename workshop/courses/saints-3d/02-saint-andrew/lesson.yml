@@ -1,0 +1,275 @@
+# The second saint: Andrew the Apostle. The bank of the Jordan, his brother Peter, the boy's loaves and fish, and Patras in Greece.
+# An animated life story (his pick, Dec 22, 2026): a narrator tells it and the people speak their own lines; no teacher, no classroom.
+title: Saint Andrew, the First-Called
+slug: saint-andrew-the-apostle
+status: draft
+course: saints-3d
+number: 2
+excerpt: >-
+  Andrew met Jesus, and he couldn't wait to bring other people to him, starting with his own brother. For kids.
+watch_id: saint-andrew-the-apostle
+kits: [believe, christmas, after-christmas, jesse-tree, places-bible, places-world, east, latin, places, the-cross, risen, ascension, pentecost, life-of-jesus, how-we-live, mary, saints]
+kicker: Friends of Jesus · Saint 2
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+    andrew: { speaker: "qwen:saint-andrew", speed: 0.95 }
+    baptist: { speaker: "qwen:john-baptist", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#2a2468", "#7a5ac0", "#ffd9a0"]
+  lead: "Saint"
+  title: "Andrew"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: andrew-fisherman-idle, size: 1.5, pos: [0, 0, 0.1], face: 0, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+    - { figure: peter-fisherman-idle, size: 1.0, pos: [-1.3, 0, -0.1], face: 0.35, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+stage:
+  set: andrew-jordan
+  cast:
+    baptist: { body: man-beard, figure: john-baptist-idle, mark: baptist, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+    andrew: { body: man, figure: andrew-fisherman-idle, mark: andrew, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+    friend: { body: man-beard, figure: man-beard-idle, mark: friend, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a", shirt: "#5a7a8a", belt: "#4a3020", shoes: "#5a4030" } }
+    jesus: { body: man-beard, figure: jesus-idle, mark: pass-1, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+  away:
+    brother:
+      set: andrew-jordan
+      cast:
+        jesus-b: { body: man-beard, figure: jesus-idle, mark: pass-2, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew-b: { body: man, figure: andrew-fisherman-idle, mark: meet-2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        peter-b: { body: man, figure: peter-fisherman-idle, mark: tell, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+    feed:
+      set: saints-shore
+      cast:
+        jesus-f: { body: man-beard, figure: jesus-bless, mark: giver, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew-f: { body: man, figure: andrew-fisherman-idle, mark: helper, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        boy-f: { body: child, figure: samuel-idle, mark: boy, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
+        f1: { body: woman, figure: woman-veil-idle, mark: sit-1, pose: sit, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        f2: { body: man-beard, figure: man-beard-idle, mark: sit-2, pose: sit-cross, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a", shirt: "#8a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        f3: { body: child-girl, figure: child-girl-idle, mark: sit-3, pose: sit-long, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060", dress: "#a86a3a", shoes: "#5a3b26" } }
+        f4: { body: man-beard, figure: man-beard-idle, mark: sit-4, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#5a7a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        f5: { body: woman, figure: woman-veil-idle, mark: sit-5, pose: sit-long, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        f6: { body: man-beard, figure: man-beard-idle, mark: sit-6, pose: sit-cross, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080", shirt: "#7a8a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        f7: { body: woman, figure: woman-veil-idle, mark: sit-7, pose: sit, recolor: { "#f4efe6": "#4a6a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#b89a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        f8: { body: man-beard, figure: man-beard-idle, mark: sit-8, pose: sit-long, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#9a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        food: { kit: loaves-fish, mark: food }
+    greece:
+      set: patras
+      cast:
+        andrew-g: { body: man, figure: andrew-fisherman-idle, mark: preach, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        g1: { body: man-beard, figure: man-beard-idle, mark: g1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a", shirt: "#8a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        g2: { body: woman, figure: woman-veil-idle, mark: g2, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        g3: { body: child, figure: child-idle, mark: g3, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060", shirt: "#c8843a", shoes: "#5a3b26" } }
+        g4: { body: man-beard, figure: man-beard-idle, mark: g4, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#5a7a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        g5: { body: woman, figure: woman-veil-idle, mark: g5, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        g6: { body: child-girl, figure: child-girl-idle, mark: g6, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080", dress: "#6a9a5a", shoes: "#5a3b26" } }
+      props:
+        xcross: { kit: andrew-cross, mark: cross }
+    after:
+      set: patras
+      cast:
+        saint-a: { body: man-beard, figure: saint-andrew-idle, mark: cross-side, halo: true, look: { hair: "#8a8580", eyes: "#2a1a10", skin: "#c68c5a" } }
+      props:
+        xcross-2: { kit: andrew-cross, mark: cross }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: bank, card: title }
+
+  # 1. He meets Jesus
+  - id: lead-1
+    say: >-
+      This is Andrew. He was a fisherman, but he was looking for someone. God had promised to send a Savior, the Messiah. So Andrew listened to a prophet, John the Baptist. One day, Jesus walked by, and John said,
+    cues:
+      - { at: 0, camera: bank, card: none, andrew: hands-back, friend: arms-crossed, baptist: hold-wide }
+      - { at: God had, andrew: { pose: think } }
+      - { at: One day, jesus: { walk: pass-2 }, baptist: stand }
+
+  - id: quote-1
+    say: >-
+      Behold, the Lamb of God.
+    voices: { "Behold, the": baptist }
+    quote: { cite: "John 1:36", highlight: "Lamb of God" }
+    cues:
+      - { at: 0, card: quote, baptist: point, andrew: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      That means Jesus came to save us. Andrew followed him! He asked, Where are you staying? And Jesus said, Come, and you will see. So Andrew spent the whole day with Jesus.
+    voices: { "Where are you": andrew, "Come, and you": jesus }
+    cues:
+      - { at: Andrew followed, camera: meet, hide: [friend, baptist], andrew: { walk: meet-2 } }
+      - { at: And Jesus said, jesus: hold-out, andrew: hands-back }
+      - { at: So Andrew, jesus: stand }
+
+  - id: come-q
+    say: "What did Jesus say to Andrew? Go home, come and see, or be quiet?"
+    ask:
+      choose:
+        - { text: "Go home", say: "Go home" }
+        - { text: "Come and see", say: "come and see" }
+        - { text: "Be quiet", say: "be quiet" }
+      answer: 2
+      recap: { say: "What did Jesus say to Andrew? Go home, come and see, or be quiet?", q: "What did Jesus say to Andrew?" }
+    cues: []
+
+  # 2. He brings his brother
+  - id: lead-2
+    say: >-
+      Come, and you will see! Andrew was so happy. First, he went to find his own brother, Simon, and he told him,
+    cues:
+      - { at: 0, go: brother, camera: meet, hide: [jesus-b], andrew-b: hands-back }
+      - { at: and he told, andrew-b: hold-wide, peter-b: think }
+
+  - id: quote-2
+    say: >-
+      We have found the Messiah
+    voices: { "We have found": andrew }
+    quote: { cite: "John 1:41", highlight: "the Messiah" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Then he brought his brother to Jesus. And Jesus gave him a new name. Peter! Later, Peter became the leader of the apostles. And it all began because Andrew told his brother.
+    voices: { "Peter!": jesus }
+    cues:
+      - { at: 0, show: jesus-b, andrew-b: point, peter-b: { walk: meet-1, pose: stand } }
+      - { at: And Jesus gave, jesus-b: hold-out, peter-b: hands-back }
+      - { at: And it all, andrew-b: hands-back, jesus-b: stand }
+
+  - id: brother-q
+    say: "Who did Andrew bring to Jesus? His brother, the king, or a sailor?"
+    ask:
+      choose:
+        - { text: "His brother", say: "His brother" }
+        - { text: "The king", say: "the king" }
+        - { text: "A sailor", say: "a sailor" }
+      answer: 1
+      recap: { say: "Who did Andrew bring to Jesus? His brother, the king, or a sailor?", q: "Who did Andrew bring to Jesus?" }
+    cues: []
+
+  # 3. The boy with the loaves
+  - id: explain-3
+    say: >-
+      His brother! Another time, a huge crowd was hungry. Then Andrew saw a boy who had some food with him. He told Jesus, There is a boy here who has five barley loaves and two fish. It wasn't much! But Jesus gave thanks, and he fed them all. Andrew kept bringing people to Jesus.
+    voices: { "There is a boy": andrew }
+    cues:
+      - { at: 0, go: feed, camera: feed, andrew-f: think, boy-f: { head: left } }
+      - { at: Then Andrew, camera: food, andrew-f: point }
+      - { at: But Jesus, camera: feed, light: food.baskets, andrew-f: hold-wide, f3: sit, f5: sit-cross }
+
+  - id: boy-q
+    say: "What did the boy have? A big cake, ten gold coins, or five loaves and two fish?"
+    ask:
+      choose:
+        - { text: "A big cake", say: "A big cake" }
+        - { text: "Ten gold coins", say: "ten gold coins" }
+        - { text: "Five loaves and two fish", say: "five loaves and two fish" }
+      answer: 3
+      recap: { say: "What did the boy have? A big cake, ten gold coins, or five loaves and two fish?", q: "What did the boy have?" }
+    cues: []
+
+  # 4. Greece, and his cross
+  - id: explain-4
+    say: >-
+      Five loaves and two fish! After Jesus rose from the dead, Andrew went far away to tell people about him. An old tradition says he went to Patras, a city in Greece. There, he gave his life for Jesus on a cross. People say his cross was shaped like an X.
+    cues:
+      - { at: 0, go: greece, camera: wide, hide: [xcross], andrew-g: hold-wide, g1: arms-crossed, g2: hands-back, g4: think, g5: { head: left } }
+      - { at: There. he gave, go: after, camera: cross }
+
+  - id: cross-q
+    say: >-
+      Tap Saint Andrew's cross!
+    ask:
+      tap: xcross-2.cross
+      q: Tap Saint Andrew's cross!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "What shape is Saint Andrew's cross? A circle, an X, or a star?"
+        choose: [{ text: A circle, say: A circle }, { text: An X, say: an X }, { text: A star, say: a star }]
+        answer: 2
+    cues:
+      - { at: 0, camera: cross }
+
+  - id: explain-5
+    say: >-
+      In the East, Andrew has a special name. The First-Called! He is the special saint of Constantinople, a great city in the East. And his brother, Peter, is the special saint of Rome. Two brothers, East and West! So we pray that all Christians will be one family.
+    cues:
+      - { at: 0, camera: wide, saint-a: hands-back }
+      - { at: Two brothers, camera: cross, saint-a: hold-wide }
+
+  - id: called-q
+    say: "What does the East call Andrew? The First-Called, the Last One, or the Sleepy One?"
+    ask:
+      choose:
+        - { text: "The First-Called", say: "The First-Called" }
+        - { text: "The Last One", say: "the Last One" }
+        - { text: "The Sleepy One", say: "the Sleepy One" }
+      answer: 1
+      recap: { say: "What does the East call Andrew? The First-Called, the Last One, or the Sleepy One?", q: "What does the East call Andrew?" }
+    cues: []
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! East and West both celebrate Saint Andrew on November 30. Who can you tell about Jesus? Saint Andrew, pray for us!
+    cues:
+      - { at: 0, camera: cross, saint-a: stand }
+      - { at: Who can, saint-a: point }
+      - { at: Saint Andrew, saint-a: wave }
+
+sources:
+  - { id: jn1, label: "The Bible (NABRE): John 1", url: "https://bible.usccb.org/bible/john/1" }
+  - { id: jn6, label: "The Bible (NABRE): John 6", url: "https://bible.usccb.org/bible/john/6" }
+  - { id: b16, label: "Pope Benedict XVI, General Audience on Andrew, the Protoclete", url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2006/documents/hf_ben-xvi_aud_20060614.html" }
+  - { id: cathen, label: "Catholic Encyclopedia: St. Andrew", url: "https://www.newadvent.org/cathen/01471a.htm" }
+  - { id: franciscan, label: "Franciscan Media: Saint Andrew", url: "https://www.franciscanmedia.org/saint-of-the-day/saint-andrew/" }
+
+claims:
+  - says: Andrew heard John the Baptist, followed Jesus and stayed with him that day.
+    in: [lead-1, quote-1, explain-1, come-q]
+    quotes:
+      - { from: jn1, cite: "John 1:36", text: "Behold, the Lamb of God." }
+      - { from: jn1, cite: "John 1:39", text: "Come, and you will see." }
+      - { from: jn1, cite: "John 1:39", text: "they stayed with him that day." }
+    note: "John 1:35-40."
+  - says: He told his brother Simon and brought him to Jesus, who named him Peter.
+    in: [lead-2, quote-2, explain-2, brother-q]
+    quotes:
+      - { from: jn1, cite: "John 1:41", text: "We have found the Messiah" }
+      - { from: jn1, cite: "John 1:42", text: "Then he brought him to Jesus." }
+  - says: He told Jesus about the boy with the loaves and fish.
+    in: [explain-3, boy-q]
+    quotes:
+      - { from: jn6, cite: "John 6:9", text: "There is a boy here who has five barley loaves" }
+    note: "John 6:8-13."
+  - says: A later tradition says he died at Patras on an X-shaped cross.
+    in: [explain-4, cross-q]
+    quotes:
+      - { from: b16, cite: "Benedict XVI, June 14, 2006", text: "A later tradition, as has been mentioned, tells of Andrew's death at Patras" }
+      - { from: b16, cite: "Benedict XVI, June 14, 2006", text: "a diagonal or X-shaped cross" }
+    note: "The Catholic Encyclopedia says the evidence for the X shape is no older than the 1300s, so the lesson says 'People say'."
+  - says: The Byzantine Church calls him the First-Called; Rome and Constantinople honor the two brothers.
+    in: [explain-5, called-q, goodbye]
+    quotes:
+      - { from: b16, cite: "Benedict XVI, June 14, 2006", text: "the first called" }
+      - { from: b16, cite: "Benedict XVI, June 14, 2006", text: "the special reciprocal relations of the See of Rome and of Constantinople" }
+    note: "Feast: November 30 in both."
