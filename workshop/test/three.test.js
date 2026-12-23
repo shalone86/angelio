@@ -93,6 +93,23 @@ test("the 3D kits don't take each other's rooms or props", () => {
   assert.ok(loadCore(KITS).compile);
 });
 
+test("metal shines only in its own colors, and every weapon can be carried", () => {
+  const { METALS, PROPS } = loadCore(["soldiers"]), metal = new Set(Object.keys(METALS));
+  const carried = Object.entries(PROPS).filter(([, p]) => p.gear);
+  assert.ok(carried.length >= 25);
+  for (const [name, p] of carried) {
+    const cells = [...p.vox().m.values()], top = Math.max(...cells.map((c) => c[1]));
+    assert.ok(cells.every((c) => /^#[0-9a-f]{6}$/i.test(c[3])), name);
+    assert.ok(["weapon", "shield"].includes(p.gear.hand) && p.gear.grip >= 0 && p.gear.grip < top * 0.03, `${name}: held where it is`);
+  }
+  // no older character may use a metal color by accident: the shine is only for the soldiers made with it
+  const dir = path.join(ROOT, "../hub/public/studio/variations"), soldiers = /^(roman-(legionary|centurion|officer)|constantine-soldier|martin-soldier|gothic-warrior|byzantine-soldier|rus-warrior|crusader-knight|sultan-guard|plate-knight|joan-armor|spanish-soldier|samurai|winged-hussar|swiss-guard)-/;
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".vox") && !soldiers.test(n))) {
+    const b = fs.readFileSync(path.join(dir, f)), i = b.indexOf("RGBA");
+    if (i > 0) for (let k = 0; k < 255; k++) assert.ok(!metal.has("#" + b.subarray(i + 12 + k * 4, i + 15 + k * 4).toString("hex")), f);
+  }
+});
+
 test("every 3D lesson opens and plays: its words, cues, rooms, marks and props", needsYaml, async () => {
   const { loadLesson } = await import("../scripts/lib.mjs");
   const { playerLesson, readTts, kitNames } = await import("../scripts/three.mjs");

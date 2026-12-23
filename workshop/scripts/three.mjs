@@ -240,6 +240,8 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     const censer = (cl) => { if (cl && /cense/.test(c.figure)) for (const f of Array.isArray(cl[0]?.[0]) ? cl : [cl]) for (const cell of f) if (String(cell[3]).toLowerCase() === '#ccffff') cell[5] = 1; };
     censer(cells);
     recolor(cells);
+    const handSkin = (cl) => { for (const f of Array.isArray(cl?.[0]?.[0]) ? cl : [cl ?? []]) { const skin = c.look?.skin ?? f.find((x) => /^#(cccc99|fad689)$/i.test(String(x[3])))?.[3]; if (skin) for (const x of f) if (String(x[3]).toLowerCase() === '#00ff00') x[4] = skin; } };
+    handSkin(cells);   // an armed soldier's held-out hand
     if (cells) { c.cells = cells; c.standin = false; } else notes.push(`I can't find his character "${c.figure}": a grey stand-in for now.`);
     // his walk and kneel models for the same character (<name>-walk, <name>-kneel), or the ones the lesson names
     const base = c.figure.replace(/-idle$/, '');
@@ -247,7 +249,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     for (const k of ['walk', 'kneel', 'bless']) {
       const slug = c.poses?.[k] ?? `${base}-${k}`;
       const pc = slug && slug !== c.figure ? (deps.figure ?? figureCells)(slug, c.look) : null;
-      if (pc) { recolor(pc); poseCells[k] = pc; }   // the same robe while walking as while standing
+      if (pc) { recolor(pc); handSkin(pc); poseCells[k] = pc; }   // the same robe while walking as while standing
     }
     // his poses file for the body (<body>-poses: 12 frames, three/README.md), else the walk and kneel models above
     const SHEET = { 'east-priest-phelonion': 'east-priest' };

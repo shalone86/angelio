@@ -301,6 +301,53 @@
     return null;
   }
 
+  // ───────── metal: armor and blades that shine (his ask, Dec 23, 2026, after the Silver Foil cards of Saints Match) ─────────
+  // Blocks painted in one of these colors are metal; nothing else ever is, so skin, cloth and leather never shine and no
+  // older lesson changes. Bright bands slide over them as they turn, bob or walk, and each block tips the light a little
+  // differently, like hammered plate. [shine 0…1]; dark iron (mail) shines least.
+  const METALS = { "#c3cbd6": 1, "#a8b2bf": 0.9, "#8a94a2": 0.75, "#6f7885": 0.45, "#cf9752": 0.95, "#ad7b3b": 0.8, "#e9ba42": 1, "#c8992d": 0.85 };
+  const shineOf = (c) => METALS[String(c).toLowerCase().slice(0, 7)] || 0;
+  function metalMat(THREE, params) {
+    const mat = new THREE.MeshLambertMaterial(params);
+    mat.onBeforeCompile = (sh) => {
+      sh.vertexShader = "attribute vec4 metal;\nvarying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.vertexShader.replace("#include <fog_vertex>", `#include <fog_vertex>
+        vMetal = metal; vMetalN = inverseTransformDirection(transformedNormal, viewMatrix);
+        vec4 metalP = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          metalP = instanceMatrix * metalP;
+        #endif
+        vMetalP = (modelMatrix * metalP).xyz;`);
+      sh.fragmentShader = "varying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.fragmentShader.replace("#include <tonemapping_fragment>", `
+        if (vMetal.x > 0.01) {
+          vec3 mN = normalize(normalize(vMetalN) + vMetal.yzw * 0.16), mV = normalize(cameraPosition - vMetalP), mR = reflect(-mV, mN);
+          float mE = mR.x * 1.35 + mR.y * 0.75 + dot(vMetalP, vec3(1.1, 0.8, 0.5));
+          float mBand = smoothstep(-0.35, 0.95, cos(mE * 3.14159));                       // the soft light and dark of a room
+          float mStreak = pow(max(0.0, cos(mE * 2.6 + 0.9)), 18.0);                       // the bright line that slides
+          float mRim = pow(1.0 - max(dot(mN, mV), 0.0), 3.0);
+          vec3 mC = max(diffuseColor.rgb, vec3(0.02)), mLit = gl_FragColor.rgb;
+          float mShade = clamp(dot(mLit, vec3(0.34)) / dot(mC, vec3(0.34)), 0.0, 1.25);    // in shadow it shines less
+          vec3 mTint = mix(vec3(1.0), mC / max(mC.r, max(mC.g, mC.b)), 0.55);
+          vec3 mBase = mix(mLit, mC * mShade, 0.65);                                       // steel stays cool in warm light
+          float mLow = mix(0.5, 0.72, smoothstep(0.2, 0.6, mC.r - mC.b));                // gold and bronze stay warm in the dark bands
+          vec3 mOut = mBase * mix(mLow, 1.03, mBand) + mTint * mShade * (0.42 * mStreak + 0.12 * mRim);
+          mOut = mix(mOut, 1.0 - exp(-mOut * 1.9), 0.45);                                  // bright, but never a flat white
+          gl_FragColor.rgb = mix(mLit, mOut, vMetal.x);
+        }
+        #include <tonemapping_fragment>`);
+    };
+    mat.customProgramCacheKey = () => "angelio-metal";
+    return mat;
+  }
+  /** The metal blocks of one instanced mesh, by their colors in order; the mesh is left alone when it has none. */
+  function shineMetal(THREE, mesh, colors, params = {}) {
+    if (!colors.some(shineOf)) return mesh;
+    const a = new Float32Array(colors.length * 4);
+    colors.forEach((c, i) => { a[i * 4] = shineOf(c); for (let k = 1; k < 4; k++) a[i * 4 + k] = hash(i, k, 7) * 2 - 1; });
+    mesh.geometry = mesh.geometry.clone(); mesh.geometry.setAttribute("metal", new THREE.InstancedBufferAttribute(a, 4));
+    mesh.material = metalMat(THREE, { color: 0xffffff, ...params });
+    return mesh;
+  }
+
   // ───────── 2. the kit: a voxel sculptor ─────────
   class Vox {
     constructor() { this.m = new Map(); }
@@ -319,6 +366,7 @@
       });
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      if (!opts.material) shineMetal(THREE, mesh, list.map((c) => c[3]), opts.mat);
       mesh.castShadow = opts.shadow !== false; mesh.receiveShadow = true;
       return mesh;
     }
@@ -555,6 +603,14 @@
     };
     for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) lightCandles(sc);
     const flicker = (idle) => wicks.forEach((w, i) => { for (const m of Object.values(w.mats)) m.uniforms.amt.value = 0.85 + Math.sin(idle * (7 + i * 1.3) + i * 2.1) * 0.06 + Math.sin(idle * 2.3 + i) * 0.04; });
+
+    // `gear: [roman-spear, roman-scutum]` on a cast entry: what a soldier carries, for as long as the lesson lasts. Each is a
+    // prop with a `gear` ({ hand: "weapon" | "shield", grip: how high up it he holds it }); his figure needs a hand held out
+    // (an `-armed-idle` figure). The weapon stands in his right hand, the shield hangs before his left arm; both ride along.
+    for (const [name, a] of Object.entries(cast)) for (const kit of [].concat(a.spec.gear || [])) {
+      if (!a.wear || !PROPS[kit]?.gear) throw new Error(`${name} can't carry "${kit}": gear is one of ${Object.keys(PROPS).filter((k) => PROPS[k].gear).join(", ")}.`);
+      a.wear(PROPS[kit](THREE, { glow, Vox, tint, makeCanvas, spec: {} }).group, PROPS[kit].gear);
+    }
 
     // the parts a cue can turn on: "wreath.candle1", "window.dawn"
     const parts = {};
@@ -1066,7 +1122,7 @@
       const cover = Object.keys(n).sort((p, q) => n[q] - n[p])[0] || "", skin = new Set();
       for (const e of split.head) if (low(e) === ec) for (const c of split.head) if (c[1] === e[1] - 1 && c[0] === e[0] && c[2] === e[2]) skin.add(low(c));
       const r = parseInt(cover.slice(1, 3), 16), g = parseInt(cover.slice(3, 5), 16), bl = parseInt(cover.slice(5, 7), 16);
-      const none = skin.has(cover) || cover === ec || (r > 180 && g > 130 && bl < 110);
+      const none = skin.has(cover) || cover === ec || !!shineOf(cover) || (r > 180 && g > 130 && bl < 110);
       if (!beardOnly) hc = none ? "" : cover;
       else if (!none && split.head.some((c) => low(c) === cover && c[1] < eyeY)) hc = cover;
     }
@@ -1268,7 +1324,7 @@
         const hm = new THREE.InstancedMesh(geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }), split.head.length), piv = new THREE.Group();
         piv.position.set(0, split.neck * V, split.mid * V);
         split.head.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - split.neck) * V, (z - split.mid) * V); hm.setMatrixAt(j, m4); hm.setColorAt(j, col.set(c)); });
-        split.mesh = hm; hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); if (opts.angel) hm.add(angelDepth(THREE, hm)); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V; piv.userData.wide = split.wide / 2 * V; piv.userData.z = piv.position.z; piv.userData.V = V;
+        if (!opts.angel) shineMetal(THREE, hm, split.head.map((c) => c[3])); split.mesh = hm; hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); if (opts.angel) hm.add(angelDepth(THREE, hm)); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V; piv.userData.wide = split.wide / 2 * V; piv.userData.z = piv.position.z; piv.userData.V = V;
       }
       if (split) {                                                      // what breathes (the two rows under the neck) and what hair may move
         const big = tall > 12 ? 2 : 1, plan = hairPlan(split, opts.hair, big, opts.eyes), hair = plan.some((h) => h.m || h.up) ? plan : [], mine = new Set(hair.filter((h) => !h.head).map((h) => h.j));
@@ -1297,10 +1353,12 @@
       if (wick.length) mesh.userData.flames = wick.map((c) => [c[0] * V, c[1] * V, c[2] * V]);   // the candle in his hand (server-candle): it glows
       const crown = split ? drawCells.filter((c) => String(c[3]).toLowerCase() === "#ffcf6a" && on.get(`${c[0]},${c[1] - 1},${c[2]}`) === "#fffdf2" && !on.has(`${c[0]},${c[1] + 1},${c[2]}`)) : [];
       if (crown.length) split.mesh.userData.flames = crown.map((c) => [c[0] * V, (c[1] - split.neck) * V, (c[2] - split.mid) * V]);   // a crown of candles (saint-lucy) glows and turns with her head
+      { const E = drawCells.filter((c) => String(c[3]).toLowerCase() === eyeCol); if (E.length) mesh.userData.mid = E.reduce((a, c) => a + c[0], 0) / E.length * V; }   // the middle of his face
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
       if (cen) mesh.userData.censer = [cen[0] * V, (cen[1] + 0.6) * V, cen[2] * V];
       torso.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
+      if (!opts.angel) shineMetal(THREE, mesh, torso.map((c) => c[3]));
       for (const h of mesh.userData.hair || []) h.hide();             // the skin draws these
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
       if (opts.angel) mesh.add(angelDepth(THREE, mesh));
@@ -1353,14 +1411,20 @@
       }
     }
     const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat(), ...Object.values(carry).flat()])];
-    let cur = meshes[0], rise = 0, headLean = 0;
-    const show = (m) => { all.forEach((x) => { x.visible = false; }); m.visible = true; cur = m; };
+    let cur = meshes[0], rise = 0, headLean = 0; const worn = [];
+    const show = (m) => { all.forEach((x) => { x.visible = false; }); m.visible = true; cur = m; if (worn.length) carryGear(); };
     if (lie) {                                                          // lying on his back, head toward -z (back hair squished flush with torso)
       body.rotation.x = -Math.PI / 2; body.position.y = (-lieMinZ + 0.5) * V;
     }
     const top = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const head = new THREE.Object3D(); head.position.y = top * V; group.add(head);
     const handSpot = new THREE.Object3D(); handSpot.userData.V = V; body.add(handSpot);          // his #00FF00 voxel in a hold pose: held things go here
+    // `gear` (buildStage): the weapon in the held-out hand, the shield before the other arm. Shown on the frames with that hand only.
+    function wear(thing, { hand = "weapon", grip = 0, half = 0, depth = 0 } = {}) { thing.scale.multiplyScalar(V / FIG_V); thing.userData.gear = { hand, grip, half, depth }; body.add(thing); worn.push(thing); carryGear(); }
+    function carryGear() {
+      const h = cur.userData.hand, mid = cur.userData.mid ?? 0;
+      for (const o of worn) { const g = o.userData.gear, k = V / FIG_V; o.visible = !!h; if (!h) continue; if (g.hand === "shield") o.position.set(mid + Math.sign(mid - h[0]) * (2.6 * V + g.half * k), Math.max(0.02, h[1] - 0.45 * V - g.grip * k), h[2] + 2.05 * V + g.depth * k); else o.position.set(h[0] - Math.sign(mid - h[0]) * 0.32 * V, h[1] - g.grip * k, h[2] + 0.5 * V); }
+    }
     const S_cross = (n) => sheetIds[n]?.length === 4;
     function pose(poseName, k, walk, idle, prev, since = 0, carrying = false) {
       // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
@@ -1460,7 +1524,7 @@
       }
       P.needsUpdate = N.needsUpdate = true;
     }
-    return { group, pose, head, setHead, life, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, standIn: false, label: name, censer, V };
+    return { group, pose, head, setHead, life, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, wear, standIn: false, label: name, censer, V };
   }
 
   // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from
@@ -2260,5 +2324,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal };
 })(typeof window !== "undefined" ? window : globalThis);

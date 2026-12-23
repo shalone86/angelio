@@ -2989,6 +2989,126 @@ def george_soldier(pose="idle"):
 MAKERS.update({"lawrence-deacon-idle": lawrence_deacon, "lawrence-deacon-walk": lambda: lawrence_deacon("walk"),
                "george-soldier-idle": george_soldier, "george-soldier-walk": lambda: george_soldier("walk")})
 
+# ---- Soldiers of many times, for saints and Church history (his ask, Dec 23, 2026) ----------------------------------
+# These colors are METAL in the lessons (METALS in workshop/three/core.js): they shine. Use them for nothing else.
+STEEL, STEEL2, STEEL3, MAIL = "#c3cbd6", "#a8b2bf", "#8a94a2", "#6f7885"
+BRONZE, BRONZE2, GILT, GILT2 = "#cf9752", "#ad7b3b", "#e9ba42", "#c8992d"
+LEATHER2, WOOD2 = "#6b4226", "#8a5f38"
+
+
+def soldier(helmet, armor, legs=LEATHER2, sleeve=None, cloak=None, extra=None, body="man", pose="idle", armed=False):
+    """One soldier: his own man (or woman), standing or walking, dressed for his time.
+    helmet(x, y, dz) and armor(x, y, z): the color of a block of his hair (dz: rows under the crown) or of his shirt; None keeps
+    his own. sleeve: the arms. cloak: down the back. extra(top): more blocks {(x, y, z): color} for a head whose crown is at top.
+    armed: his right hand is held out to the side for a weapon (`gear` in a lesson), with a block of air beside the head."""
+    h, k, p, fs = read(f"{body}-{pose}")
+    out = []
+    for f in fs:
+        top, dx = head_at(f)
+        v = {}
+        for x, y, z, c in f:
+            if c == INSIDE: continue
+            if c == HAIR and body == "woman" and (z < top - 3 or y >= 6 or x < 1 or x > 5): continue       # her hair put up under the armor
+            if c == HAIR: c = helmet(x, y, top - z) or HAIR
+            elif c == SHOES: c = legs
+            elif c == BELT: c = armor(x, y, z) or c
+            elif c in (SHIRT, DRESS): c = (sleeve if sleeve and x in (1, 5) else None) or armor(x, y, z) or c
+            v[(x, y, z)] = c
+        if cloak:
+            for x in range(2, 5):
+                for z in range(1, top - 3): v.setdefault((x, 5, z), cloak)
+        for q, c in (extra(top) if extra else {}).items():
+            if c is None: v.pop(q, None)
+            else: v[q] = c
+        if armed:
+            arm = v.get((1, 3, 2), STEEL2)
+            for q in [q for q, c in v.items() if c == SKIN and q[0] <= 1 and q[2] <= 1]: v.pop(q)     # the hand that hung there
+            v[(0, 3, 2)] = arm; v[(-1, 3, 2)] = "#00ff00"
+        out.append([(x, y, z, c) for (x, y, z), c in v.items()])
+    sx, sy = -min(0, min(x for f in out for x, *_ in f)), -min(0, min(y for f in out for _, y, *_ in f))   # the same shift on every frame
+    return h, k, p, [[(x + sx, y + sy, z, c) for x, y, z, c in f] for f in out]
+
+
+def mail_of(a, b):  # rings, as big as his blocks allow: two tones, one step apart
+    return lambda x, y, z: a if (x + y + z) % 2 else b
+
+
+def hood(col, brow=1):  # a helmet over a hood of mail: helmet on the crown rows, mail around the face
+    return lambda x, y, d: col if d <= brow else (MAIL if (x + y + d) % 2 else STEEL3)
+
+
+def nose(col): return lambda top: {(3, 1, top - 1): col, (3, 1, top - 2): col}
+def point(col, tip=None): return lambda top: {**{(x, y, top + 1): col for x in (2, 3, 4) for y in (3, 4)}, (3, 3, top + 2): tip or col}
+
+
+def surcoat(col, sign=None, under=MAIL):
+    """A cloth coat over mail, with a sign on the chest (block coordinates x, z on the front)."""
+    def a(x, y, z):
+        if z == 0: return under
+        front = y <= 3 and sign and sign.get((x, z))
+        return front or col
+    return a
+
+
+CROSS_ON = lambda c: {(3, 1): c, (3, 2): c, (3, 3): c, (2, 2): c, (4, 2): c}
+
+SOLDIERS = {
+    # Rome: plates of iron over a red tunic; the plain helmet with cheek pieces (his note, Dec 23: no crest)
+    "roman-legionary": dict(helmet=lambda x, y, d: STEEL3 if d == 0 and y == 2 else STEEL2 if d >= 2 else STEEL,
+                            armor=lambda x, y, z: "#b0262c" if z <= 1 else STEEL3 if z == 2 and x % 2 == 0 else STEEL, sleeve=STEEL2),
+    # the centurion: mail with silver medals on straps, a gilt brow on the helmet, a red cloak
+    "roman-centurion": dict(helmet=lambda x, y, d: GILT if d == 0 and y == 2 else STEEL2 if d >= 2 else STEEL,
+                            armor=lambda x, y, z: "#b0262c" if z <= 1 else LEATHER2 if y <= 3 and z == 3 and x == 3 else GILT if y <= 3 and x in (2, 4) and z == 2 else mail_of(STEEL3, STEEL2)(x, y, z),
+                            sleeve="#b0262c", cloak="#8e1c24"),
+    # an officer of the guard: a shaped bronze breastplate, white tunic, dark purple-blue cloak
+    "roman-officer": dict(helmet=lambda x, y, d: GILT if x == 3 and d <= 1 else STEEL3 if d >= 2 else STEEL2,
+                          armor=lambda x, y, z: "#efe9dc" if z <= 1 else GILT if y <= 3 and z == 3 and x == 3 else BRONZE if z == 3 else BRONZE2, sleeve="#efe9dc", cloak="#3a3566"),
+    # Constantine's time: long sleeves, mail, the helmet of two halves joined by a gilt ridge
+    "constantine-soldier": dict(helmet=lambda x, y, d: GILT if d == 0 and (x == 3 or y == 2) else STEEL2 if d >= 2 else STEEL,
+                                armor=lambda x, y, z: "#e9e0cc" if z == 0 else "#7a2f6a" if z == 1 else mail_of(STEEL3, STEEL2)(x, y, z), sleeve="#e9e0cc", cloak="#7a2f6a"),
+    # Martin of Tours as a young horse guard: his white cloak, no helmet
+    "martin-soldier": dict(helmet=lambda x, y, d: None, armor=lambda x, y, z: "#b0503a" if z <= 1 else mail_of(STEEL3, STEEL2)(x, y, z), sleeve="#b0503a", cloak="#f4f1e8",
+                           extra=lambda top: {(1, 4, top - 5): "#f4f1e8", (5, 4, top - 5): "#f4f1e8", (2, 2, top - 4): None}),
+    # the peoples who came into the empire (Goths, Vandals, Franks): mail over wool, long hair and beard, a banded helmet
+    "gothic-warrior": dict(body="man-beard", helmet=lambda x, y, d: (BRONZE2 if x == 3 else STEEL2 if d == 0 and y == 2 else STEEL3) if d <= 1 else None,
+                           armor=lambda x, y, z: "#5a6a3a" if z <= 1 else MAIL if (x + z) % 2 else STEEL3, sleeve="#8a6a3a", cloak="#6b5030", legs="#4a3320"),
+    # Byzantium: gilt scales, a hood of mail, a red cloak
+    "byzantine-soldier": dict(helmet=hood(STEEL), armor=lambda x, y, z: "#a8242e" if z <= 1 else GILT if (x + z) % 2 else GILT2, sleeve="#a8242e", cloak="#a8242e", extra=point(STEEL2, GILT)),
+    # Kyiv in the days of Vladimir: the pointed helmet, mail, a blue tunic
+    "rus-warrior": dict(body="man-beard", helmet=lambda x, y, d: GILT if d == 0 and y == 2 else STEEL if d <= 1 else (MAIL if y >= 3 else None),
+                        armor=lambda x, y, z: "#2f5590" if z <= 1 else mail_of(STEEL3, STEEL2)(x, y, z), sleeve="#2f5590", cloak="#a8242e", extra=point(STEEL2, GILT), legs="#8e2a24"),
+    # a Norman or crusading knight, about 1100-1200: all mail, a helmet with a nose piece, a white coat with a red cross
+    "crusader-knight": dict(helmet=hood(STEEL), armor=surcoat("#f1ede2", CROSS_ON("#c0242e")), sleeve=STEEL3, extra=nose(STEEL2), legs=STEEL3),
+    # the Sultan's guard, whom Francis met in 1219: a pointed helmet in a white turban, gilt scales over green
+    "sultan-guard": dict(body="man-beard", helmet=lambda x, y, d: STEEL if d == 0 else "#f4f1e8" if d == 1 or d == 0 and y == 2 else (MAIL if y >= 3 else None), extra=point(STEEL2, GILT),
+                         armor=lambda x, y, z: "#2f7a55" if z <= 1 else GILT2 if (x + z) % 2 else STEEL2, sleeve="#2f7a55", legs="#7a4a24"),
+    # full plate, about 1450
+    "plate-knight": dict(helmet=lambda x, y, d: STEEL2 if d == 0 and y == 2 or d >= 3 else STEEL, armor=lambda x, y, z: STEEL3 if z == 1 else STEEL2 if z == 2 and x == 3 else STEEL, sleeve=STEEL2, legs=STEEL3),
+    # Joan of Arc in her white (plain steel) armor, her short dark hair bare
+    "joan-armor": dict(body="woman", helmet=lambda x, y, d: None, armor=lambda x, y, z: STEEL3 if z == 0 else "#2f5590" if z == 1 else STEEL2 if z == 2 and x == 3 else STEEL, sleeve=STEEL2, legs=STEEL3),
+    # a Spanish soldier in Mexico, about 1530: a steel breastplate over red, the brimmed iron hat (the crested morion came later)
+    "spanish-soldier": dict(body="man-beard", helmet=lambda x, y, d: STEEL if d <= 1 and not (d == 1 and y <= 2 and 2 <= x <= 4) else STEEL2 if d <= 1 else None,
+                            armor=lambda x, y, z: "#8e2a34" if z == 0 else "#d8a83a" if z == 1 and x % 2 else "#8e2a34" if z == 1 else STEEL, sleeve="#8e2a34", legs="#3a2a20",
+                            extra=lambda top: {**{(x, 1, top - 1): STEEL2 for x in range(1, 6)}, **{(x, y, top - 1): STEEL2 for x in (0, 6) for y in range(2, 6)}, **{(x, 6, top - 1): STEEL2 for x in range(1, 6)}}),
+    # Japan in the days of Francis Xavier: laced plates, a helmet with gilt horns
+    "samurai": dict(helmet=lambda x, y, d: "#2b2f3a" if d == 0 else GILT if d == 1 and y <= 2 and x == 3 else "#2b2f3a" if d == 1 else "#8e2a34" if y >= 3 else None,
+                    armor=lambda x, y, z: "#2b2f3a" if z == 0 else "#8e2a34" if z % 2 else STEEL3, sleeve="#8e2a34",
+                    extra=lambda top: {(1, 1, top): GILT, (1, 1, top + 1): GILT, (2, 1, top - 1): GILT, (4, 1, top - 1): GILT, (5, 1, top): GILT, (5, 1, top + 1): GILT, (3, 1, top - 1): GILT2,
+                                       **{(x, y, top - 2): "#8e2a34" for x in (0, 6) for y in (4, 5)}, **{(x, 6, top - 2): "#8e2a34" for x in range(1, 6)}}),
+    # a Polish winged hussar, about 1600: steel edged with brass, two feathered wings
+    "winged-hussar": dict(helmet=lambda x, y, d: GILT if d == 0 and y == 2 else STEEL if d <= 1 else STEEL2, armor=lambda x, y, z: "#a8242e" if z == 0 else GILT2 if z == 1 else GILT if y <= 3 and x == 3 and z == 3 else STEEL,
+                          sleeve="#a8242e", cloak="#c89a4a", legs="#d8a83a",
+                          extra=lambda top: {**nose(GILT)(top), **{(x, 6, z): "#7a4a24" for x in (1, 5) for z in range(1, top + 2)}, **{(x, 7, z): "#f4f1e8" if z % 2 else "#d8d2c4" for x in (1, 5) for z in range(2, top + 3)},
+                                       **{(x, y, top + 2): "#f4f1e8" if y % 2 else "#d8d2c4" for x in (1, 5) for y in (4, 5, 6)}, **{(x, 3, top + 2): "#f4f1e8" for x in (1, 5)}}),
+    # the Pope's Swiss Guard: blue, yellow and red stripes, white collar, the steel helmet with its red plume
+    "swiss-guard": dict(helmet=lambda x, y, d: STEEL if d <= 1 else None, armor=lambda x, y, z: "#c0242e" if z == 1 and x == 3 else "#e8b030" if x % 2 else "#2a4a9a",
+                        legs="#2a4a9a", sleeve="#e8b030", extra=lambda top: {**{(x, 1, top - 1): STEEL2 for x in range(2, 5)}, **{(x, 6, top - 1): STEEL2 for x in range(2, 5)}, **{(3, y, top + 1): "#c8262f" for y in range(2, 6)}, **{(3, y, top + 2): "#c8262f" for y in (3, 4)}}),
+}
+for _n, _d in SOLDIERS.items():
+    for _pose in ("idle", "walk"):
+        MAKERS[f"{_n}-{_pose}"] = lambda d=_d, q=_pose: soldier(**d, pose=q)
+        MAKERS[f"{_n}-armed-{_pose}"] = lambda d=_d, q=_pose: soldier(**d, pose=q, armed=True)
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

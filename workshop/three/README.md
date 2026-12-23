@@ -52,3 +52,14 @@ in `three/models/` (or point `KOKORO_MODELS` at them). Advent, Christmas, Epipha
   `voices: { "Come, and you": jesus }`: from those words to the end of the sentence, Jesus says it. A speech bubble shows over the
   person on stage with that name (`jesus`, `jesus-b`…); if he goes by another name there, add `on_stage: mary`.
 - Tests: `test/three.test.js` (every 3D lesson opens and plays, edits, voice timing).
+
+## Metal and gear (Dec 23, 2026)
+
+Armor, blades, bronze and gold shine when a block is painted in one of the `METALS` colors of `core.js`: steel `#c3cbd6` `#a8b2bf`
+`#8a94a2`, mail `#6f7885`, bronze `#cf9752` `#ad7b3b`, gold `#e9ba42` `#c8992d`. Use them for metal only. Older figures keep their dull
+iron; to make one shine in a lesson: `recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }`.
+
+A soldier with a weapon: an `-armed-idle` figure plus `gear`, with `soldiers` in `kits`:
+`guard: { body: man, figure: roman-legionary-armed-idle, mark: s1, gear: [roman-spear, roman-shield] }`. The weapon stands in the hand
+held out, the shield hangs beside the other arm, and both walk and bob along. The weapons are listed at the top of `kits/soldiers.js`.
+Weapons are carried or stand still: nobody in a lesson is seen being struck.
