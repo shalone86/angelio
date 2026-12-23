@@ -254,6 +254,7 @@ sections:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: Later another, grandpa: hands-back, kid: hands-back }
       - { at: And Christians, go: west, camera: creed, w2: pray-standing, w4: pray-standing, w7: pray-standing }
+      - { at: says that, camera: card, ease: 1.2 }
 
   - id: quote-4
     say: remains common to all the great Churches of both East and West to this day.
@@ -266,7 +267,7 @@ sections:
     say: >-
       Roman Catholics pray it at Mass on Sundays. Eastern Catholics pray it at the Divine Liturgy. When you say, I believe, you are saying what those bishops said, so long ago!
     cues:
-      - { at: 0, camera: creed, ease: 5 }
+      - { at: 0, camera: creed, ease: 1.2 }
       - { at: Eastern Catholics, go: east, camera: creed, e1: pray-standing, e3: pray-standing, e6: pray-standing }
 
   - id: true-q
@@ -308,7 +309,7 @@ sections:
       - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
 
   - id: goodbye
-    say: "Great remembering! This week, learn the first words of the Creed, I believe in one God, by heart. See you next time!"
+    say: "Great remembering! This week, pray the first words of the Creed: I believe in one God. God bless you! See you next time!"
     cues:
       - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, pose: stand }, s2: { walk: end-b, pose: hands-back } }
       - { at: This week, grandpa: point, kid: hands-back }

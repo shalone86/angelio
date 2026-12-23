@@ -125,11 +125,11 @@
   const waxVox = () => { const v = new Vox(); for (let y = 0; y < 22; y++) for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) { const d = Math.hypot(x, z), r = y < 1 ? 1.5 : y < 2 ? 4.1 : y < 3 ? 2.6 : 1.5; if (d <= r) v.set(x, y, z, y < 3 ? pick(GOLD, x, y, z) : pick(["#f8e8b8", "#f2dea4", "#fdf0c8"], x, y >> 1, z)); } v.set(0, 22, 0, "#4a3020"); return v; };
   const flameVox = () => { const v = new Vox(); [[1.1, "#ff9a2a"], [1.9, "#ffb347"], [2.1, "#ffc850"], [1.7, "#ffd86a"], [1.2, "#ffe48a"], [0.7, "#fff0b0"], [0.4, "#fff8dc"]].forEach(([r, c], y) => { for (let x = -2; x <= 2; x++) for (let z = -2; z <= 2; z++) if (Math.hypot(x, z) <= r) v.set(x, y, z, Math.hypot(x, z) < r - 1 ? "#fff4c0" : c); }); return v; };
   const CV = 0.022;
-  /** A candle in a group: its middle at 0 when held (`mid`), else its foot. burn(k): 0 out, 1 burning. */
-  const candle = (THREE, mid = false, V = 0.022) => {
+  /** A candle in a group: the row `mid` at 0 (where a fist holds it), else its foot. burn(k): 0 out, 1 burning. */
+  const candle = (THREE, mid = 0, V = 0.022) => {
     const g = new THREE.Group(), c = new THREE.Group(); c.add(waxVox().mesh(THREE, V)); const f = flameVox().mesh(THREE, V, { material: new THREE.MeshBasicMaterial({ color: 0xffffff }) }); f.castShadow = false; f.position.y += 22.5 * V; c.add(f);
-    const h = glowDisc(THREE, c, "#ffb95a", 0.62, 0); h.position.set(0, 25 * V, 0.06); if (mid) c.position.y = -7 * V; g.add(c);
-    return { group: g, lean(a) { c.rotation.x = a; }, burn(k, idle, seed = 0) { const q = Math.sin(idle * 7 + seed * 3) * 0.05 + Math.sin(idle * 11.3 + seed) * 0.04, s = smooth(k); f.visible = s > 0.02; f.scale.set((1 - q) * s, (1 + q * 1.5) * s, (1 - q) * s); h.material.uniforms.amt.value = s * (0.8 + q); } };
+    const h = glowDisc(THREE, c, "#ffb95a", 0.62, 0); h.position.set(0, 25 * V, 0.06); c.position.y = -mid * V; g.add(c);
+    return { group: g, lean(a) { g.rotation.z = a; }, burn(k, idle, seed = 0) { const q = Math.sin(idle * 7 + seed * 3) * 0.05 + Math.sin(idle * 11.3 + seed) * 0.04, s = smooth(k); f.visible = s > 0.02; f.scale.set((1 - q) * s, (1 + q * 1.5) * s, (1 - q) * s); h.material.uniforms.amt.value = s * (0.8 + q); } };
   };
   if (asProp) {
     PROPS["pharos-lighthouse"] = asProp(pharosVox, 0.05); PROPS["market-stall"] = asProp(() => stallVox(0), 0.035); PROPS["plane-tree"] = asProp(() => planeVox(1), 0.06); PROPS["gospel-throne"] = asProp(throneVox, 0.028);
@@ -285,28 +285,28 @@
       for (let q = 0; q < depth; q++) B.set(i, j, B.r(BZ) - q - back, c); }
     for (let i = B.r(-HX); i < B.r(HX); i++) for (let k = B.r(BZ - 0.3); k < B.r(3.6); k++) { const x = (i + 0.5) * V, z = (k + 0.5) * V, S = 0.96, cx = Math.floor(x / S + 0.5), cz = Math.floor(z / S + 0.5), u = x - cx * S, w = z - cz * S, d = Math.hypot(u, w), e = Math.max(Math.abs(u), Math.abs(w)); B.set(i, -1, k, e > 0.42 ? "#8a4a3c" : e > 0.38 ? "#e2c070" : d < 0.26 ? pick((cx + cz) & 1 ? ["#6e2a40", "#662438"] : ["#3f7a62", "#397058"], i >> 2, k >> 2) : pick(["#f2e6cc", "#eadcbe"], i >> 2, k >> 2)); }
     for (const s of [-1, 1]) for (let j = 0; j < 70; j++) for (let i = -5; i < 5; i++) for (let k = -5; k < 5; k++) { const d = Math.hypot(i + 0.5, k + 0.5), r = j < 4 ? 5 : j > 60 ? 3.6 + (j - 60) * 0.16 : 3.2; if (d < r) B.set(B.r(s * 3.05) + i, j, B.r(-0.95) + k, j < 4 ? "#f4ead8" : j > 60 ? "#ecc258" : pick(["#5a8a74", "#64967e", "#527e6a"], (i + j) >> 2, (j - k) >> 3)); }
-    // a bench of marble under the arch with the book of the Gospels, a jar of flowers, scrolls
-    B.box(-0.9, 0, BZ + 0.02, 0.9, 0.5, BZ + 0.45, (x, y, z) => (y > 8 ? "#fbf6ea" : pick(MARBLE, x >> 3, y >> 2)));
+    // a bench of marble under the arch, a dark blue cloth with gold hems over it (the two flames show against it) with the book of the Gospels, a jar of flowers, scrolls
+    B.box(-0.9, 0, BZ + 0.02, 0.9, 0.5, BZ + 0.45, (x, y) => (y > 8 ? "#fbf6ea" : y < 1 ? "#e2b444" : y < 2 || y > 7 ? "#c89a34" : pick(["#2a2458", "#262050", "#2e2860"], x >> 1, y >> 1)));
     const sky = skyPlane(THREE, scene, ["#4a5aa0", "#2c3a80", "#1a2460", "#121a4a"], undefined, 0, 6, -4); sky.mesh.scale.x = 0.2; const st = new Vox(); for (let i = 0; i < 130; i++) st.set(Math.floor(Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1 * 280) - 140, Math.floor(Math.abs(Math.sin(i * 78.233 + 4) * 24634.6345) % 1 * 90), 0, i % 5 ? "#cfd8ff" : "#fff6d0"); const sm = st.mesh(THREE, 0.022, { material: new THREE.MeshBasicMaterial({ color: 0xffffff }) }); sm.position.set(0, 1.2, -3.8); scene.add(sm);
     for (const c of WX) { B.box(c - WR - 0.14, W0 - 0.1, BZ - 0.1, c + WR + 0.14, W0, BZ + 0.15, "#f4ead0"); B.box(c - 0.02, W0, BZ - 0.12, c + 0.03, W1 + WR, BZ - 0.07, "#8a5a32"); B.box(c - WR, W1 - 0.05, BZ - 0.12, c + WR, W1, BZ - 0.07, "#8a5a32"); }
     scene.add(B.mesh(THREE, { cast: false })); const book = PROPS["old-book-stand"]?.vox; if (book) put(THREE, scene, book(), 0.0155, 0, 0.5, BZ + 0.26, 0);
     const hemi = new THREE.HemisphereLight("#c8c0e8", "#6a4a3c", 0.52), key = sun(THREE, scene, "#ffe2b0", 0.3, [-1.5, 7, 5], [0, 0, -0.4], 5), l1 = new THREE.PointLight("#ffbe70", 0.7, 7, 1.2), l2 = new THREE.PointLight("#ffbe70", 0, 7, 1.2), fill = new THREE.PointLight("#ffe0b8", 0.3, 9, 1.2); l1.position.set(-0.15, 1.35, 0.75); l2.position.set(0.2, 1.4, 0.8); fill.position.set(0, 2.0, 3.6); scene.add(hemi, l1, l2, fill);
-    const c1 = candle(THREE, true, 0.018), c2 = candle(THREE, true, 0.018), fists = [["left", c1, -1.5], ["right", c2, 1.5]]; scene.add(c1.group, c2.group);
-    // each candle stands in its fist: the hand voxel of whichever of his two frames is drawn now, so it bobs with him (cells: 1.5 to the side, just under the chin, 3.5 forward)
-    const inFist = (cast) => { for (const [mark, c, x] of fists) { const who = cast && Object.values(cast).find((a) => a.marks?.[mark] && a.home === mark); let m = null; who?.group.traverse((o) => { if (o.visible && o.userData.split) m = o; }); if (!m) continue; const U = who.V || 0.15; who.group.updateMatrixWorld(true); m.localToWorld(c.group.position.set(x * U, (m.userData.split.neck - 0.5) * U, 3.5 * U)); c.group.position.y += 0.05; c.group.quaternion.copy(who.group.quaternion); } };
+    const CR = 15, CW = 0.0135, c1 = candle(THREE, CR, CW), c2 = candle(THREE, CR, CW), fists = [["left", c1, 3.8], ["right", c2, -3.8]]; scene.add(c1.group, c2.group);
+    // each candle stands in its fist: the hand voxel of whichever of his two frames is drawn now, so it bobs with him (cells: 3.8 to the side, 1.5 under the chin, so the whole flame stays under the chin line and a voxel and more from the face)
+    const inFist = (cast) => { for (const [mark, c, x] of fists) { const who = cast && Object.values(cast).find((a) => a.marks?.[mark] && a.home === mark); let m = null; who?.group.traverse((o) => { if (o.visible && o.userData.split) m = o; }); if (!m) continue; const U = who.V || 0.15; who.group.updateMatrixWorld(true); m.localToWorld(c.group.position.set(x * U, (m.userData.split.neck - 1.5) * U, 0.5 * U)); } };
    
     let k = 0;
-    return { marks: { left: at(-0.61, 0.1, 1.05), right: at(0.61, 0.1, -1.05) }, solids: [[0, BZ + 0.24, 1.8, 0.45, 0.6]], solidNames: ["the marble bench"],
-      shots: { wide: { pos: [0, 1.5, 4.3], look: [0, 1.0, -0.4] }, near: { pos: [0, 1.4, 3.6], look: [0, 0.95, -0.4] } },
+    return { marks: { left: at(-0.65, 0.1, 0.25), right: at(0.65, 0.1, -0.25) }, solids: [[0, BZ + 0.24, 1.8, 0.45, 0.6]], solidNames: ["the marble bench"],
+      shots: { wide: { pos: [0, 1.35, 3.9], look: [0, 0.82, -0.4] }, near: { pos: [0, 1.12, 2.6], look: [0, 0.66, -0.4] } },
       parts: { "candle.second": { fade: 2.6, set(v) { k = v; } } },
-      tick(t, idle, since, cast) { inFist(cast); const lean = Math.sin(clamp(k) * Math.PI), lit = clamp((k - 0.4) * 4); c1.lean(lean * 0.68); c2.lean(lean * 0.12); c1.burn(1, idle, 1); c2.burn(lit, idle, 2); l1.intensity = 0.7 + Math.sin(idle * 7) * 0.03; l2.intensity = lit * (0.5 + Math.sin(idle * 6.1 + 1) * 0.03); hemi.intensity = 0.52 + lit * 0.12; } };
+      tick(t, idle, since, cast) { inFist(cast); const lean = Math.sin(clamp(k) * Math.PI), lit = clamp((k - 0.4) * 4); c1.lean(-lean * 0.62); c2.lean(lean * 0.68); c1.burn(1, idle, 1); c2.burn(lit, idle, 2); l1.intensity = 0.46 + Math.sin(idle * 7) * 0.03; l2.intensity = lit * (0.26 + Math.sin(idle * 6.1 + 1) * 0.03); hemi.intensity = 0.52 + lit * 0.12; } };
   };
 
   // ───────── the Creed today: a Latin parish and a Byzantine one, standing, seen from the front ─────────
   const at4 = (a, b, za, zb) => ({ a1: at(-a[1], za, Math.PI), a2: at(-a[0], za, Math.PI), a3: at(a[0], za, Math.PI), a4: at(a[1], za, Math.PI), b1: at(-b[1], zb, Math.PI), b2: at(-b[0], zb, Math.PI), b3: at(b[0], zb, Math.PI), b4: at(b[1], zb, Math.PI) });
   SETS["creed-west"] = function (THREE, scene, opts) {
     const base = SETS["communion-west"](THREE, scene, opts), soft = new THREE.PointLight("#ffe4bc", 0.55, 9, 1.1); soft.position.set(0, 2.3, -2.4); scene.add(soft, new THREE.HemisphereLight("#ffe6c0", "#b07a50", 0.1)); for (const x of [-2.4, 2.4]) { const l = new THREE.PointLight("#ffcf8c", 0.55, 5, 1.1); l.position.set(x, 2.3, 3.3); scene.add(l); }
-    return { ...base, marks: { ...base.marks, ...at4([0.95, 2.1], [0.55, 1.55], 0.75, 1.85) }, shots: { ...base.shots, creed: { pos: [0, 2.1, -3.6], look: [0, 0.95, 1.2] }, card: { pos: [0, 2.35, -3.6], look: [0, 1.95, 1.2] } } };
+    return { ...base, marks: { ...base.marks, ...at4([0.95, 2.1], [0.55, 1.55], 0.75, 1.85) }, shots: { ...base.shots, creed: { pos: [0, 2.1, -3.6], look: [0, 0.6, 1.2] }, card: { pos: [0, 2.3, -3.6], look: [0, 1.45, 1.2] } } };
   };
   // his church (east.js) seen from the icon screen toward the doors: painted walls, embroidered cloths over the two big icons, hanging lamps, candles, a carpet
   SETS["creed-east"] = function (THREE, scene, opts) {
@@ -331,7 +331,7 @@
     const RL = ["#c8303a", "#d83c44", "#b82832"], BL = ["#2f6ab4", "#3a78c4", "#285ea4"], glows = [[-1.62, 2.55, 4.7, RL], [1.62, 2.55, 4.7, RL], [-3.1, 2.65, 3.6, BL], [3.1, 2.65, 3.6, BL], [0, 3.0, 4.6, RL]].map((q) => lampAt(...q));
     scene.add(D.mesh(THREE, { cast: false }));
     scene.add(new THREE.HemisphereLight("#fff0d4", "#a87450", 0.24)); for (const [x, y, z, k, d] of [[0, 2.5, -1.6, 0.4, 9], [0, 3.0, 3.9, 0.75, 7], [-2.5, 1.7, 4.4, 0.4, 3.5], [2.5, 1.7, 4.4, 0.4, 3.5]]) { const l = new THREE.PointLight("#ffe2b4", k, d, 1.1); l.position.set(x, y, z); scene.add(l); }
-    return { ...base, marks: { ...base.marks, ...at4([0.98, 2.1], [0.55, 1.6], 1.7, 2.8) }, shots: { ...base.shots, creed: { pos: [0, 2.15, -2.55], look: [0, 1.35, 2.0] } },
+    return { ...base, marks: { ...base.marks, ...at4([0.98, 2.1], [0.55, 1.6], 1.7, 2.8) }, shots: { ...base.shots, creed: { pos: [0, 2.15, -2.55], look: [0, 0.95, 2.0] } },
       tick(...q) { base.tick?.(...q); const idle = q[1]; flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 6 + i * 1.7) * 0.12; }); glows.forEach((g, i) => { g.material.uniforms.amt.value = 0.5 + Math.sin(idle * 3 + i) * 0.05; }); } };
   };
 })(typeof window !== "undefined" ? window : globalThis);
