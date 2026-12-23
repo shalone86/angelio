@@ -108,193 +108,6 @@
    ],
    "dur": 9.439
   },
-  "explain-1": {
-   "text": "Devotion is love that we show. Mary watched Jesus grow up, and she kept it all in her heart. In the Rosary, we remember his life with her. We honor Mary, and we adore only God.",
-   "key": "qwen:pray|0.9|Devotion is love that we show. Mary watched Jesus grow up, and she kept it all in her heart. In the Rosary, we remember his life with her. We honor Mary, and we adore only God.",
-   "words": [
-    [
-     0.282,
-     0.918,
-     "Devotion"
-    ],
-    [
-     0.959,
-     1.151,
-     "is"
-    ],
-    [
-     1.163,
-     1.429,
-     "love"
-    ],
-    [
-     1.446,
-     1.713,
-     "that"
-    ],
-    [
-     1.73,
-     1.922,
-     "we"
-    ],
-    [
-     1.934,
-     2.2,
-     "show."
-    ],
-    [
-     3.022,
-     3.335,
-     "Mary"
-    ],
-    [
-     3.355,
-     3.736,
-     "watched"
-    ],
-    [
-     3.76,
-     4.209,
-     "Jesus"
-    ],
-    [
-     4.237,
-     4.55,
-     "grow"
-    ],
-    [
-     4.57,
-     4.746,
-     "up,"
-    ],
-    [
-     5.245,
-     5.456,
-     "and"
-    ],
-    [
-     5.47,
-     5.622,
-     "she"
-    ],
-    [
-     5.632,
-     5.902,
-     "kept"
-    ],
-    [
-     5.919,
-     6.072,
-     "it"
-    ],
-    [
-     6.081,
-     6.234,
-     "all"
-    ],
-    [
-     6.244,
-     6.396,
-     "in"
-    ],
-    [
-     6.406,
-     6.558,
-     "her"
-    ],
-    [
-     6.568,
-     6.838,
-     "heart."
-    ],
-    [
-     7.627,
-     7.772,
-     "In"
-    ],
-    [
-     7.782,
-     7.927,
-     "the"
-    ],
-    [
-     7.936,
-     8.362,
-     "Rosary,"
-    ],
-    [
-     8.389,
-     8.534,
-     "we"
-    ],
-    [
-     8.543,
-     8.969,
-     "remember"
-    ],
-    [
-     8.996,
-     9.197,
-     "his"
-    ],
-    [
-     9.21,
-     9.467,
-     "life"
-    ],
-    [
-     9.484,
-     9.685,
-     "with"
-    ],
-    [
-     9.698,
-     9.843,
-     "her."
-    ],
-    [
-     10.372,
-     10.627,
-     "We"
-    ],
-    [
-     10.644,
-     10.997,
-     "honor"
-    ],
-    [
-     11.02,
-     11.471,
-     "Mary,"
-    ],
-    [
-     11.898,
-     12.176,
-     "and"
-    ],
-    [
-     12.194,
-     12.395,
-     "we"
-    ],
-    [
-     12.408,
-     12.764,
-     "adore"
-    ],
-    [
-     12.787,
-     13.22,
-     "only"
-    ],
-    [
-     13.248,
-     13.526,
-     "God."
-    ]
-   ],
-   "dur": 14.239
-  },
   "who-q": {
    "text": "Who do we think about when we pray the Rosary? Jesus, a dragon, or a pirate?",
    "key": "qwen:pray|0.9|Who do we think about when we pray the Rosary? Jesus, a dragon, or a pirate?",
@@ -537,8 +350,8 @@
    "dur": 5.592
   },
   "explain-2": {
-   "text": "We start at the cross, with the Sign of the Cross and the Creed. These beads help us get ready. A big bead is for the Our Father. Now count the Hail Marys with me! One, two, three, four, five, six, seven, eight, nine, ten! That is a decade. Then we pray the Glory Be. We go all the way around, five decades!",
-   "key": "qwen:pray|0.9|We start at the cross, with the Sign of the Cross and the Creed. These beads help us get ready. A big bead is for the Our Father. Now count the Hail Marys with me! One, two, three, four, five, six, seven, eight, nine, ten! That is a decade. Then we pray the Glory Be. We go all the way around, five decades!",
+   "text": "We start at the cross, with the Sign of the Cross and the Creed. These beads help us get ready. A big bead is for the Our Father. Now count the Hail Marys with me! One, two, three, four, five, six, seven, eight, nine, ten! That is a decade. Then comes the Glory Be, and we go all the way around, five decades!",
+   "key": "qwen:pray|0.9|We start at the cross, with the Sign of the Cross and the Creed. These beads help us get ready. A big bead is for the Our Father. Now count the Hail Marys with me! One, two, three, four, five, six, seven, eight, nine, ten! That is a decade. Then comes the Glory Be, and we go all the way around, five decades!",
    "words": [
     [
      0.211,
@@ -786,77 +599,77 @@
      "decade."
     ],
     [
-     21.082,
-     21.33,
+     20.952,
+     21.215,
      "Then"
     ],
     [
-     21.345,
-     21.524,
-     "we"
+     21.232,
+     21.568,
+     "comes"
     ],
     [
-     21.535,
-     21.852,
-     "pray"
-    ],
-    [
-     21.872,
-     22.05,
+     21.59,
+     21.78,
      "the"
     ],
     [
-     22.062,
-     22.447,
+     21.792,
+     22.202,
      "Glory"
     ],
     [
-     22.471,
-     22.65,
-     "Be."
+     22.228,
+     22.418,
+     "Be,"
     ],
     [
-     23.286,
-     23.436,
-     "We"
+     22.903,
+     23.11,
+     "and"
     ],
     [
-     23.446,
-     23.654,
+     23.123,
+     23.273,
+     "we"
+    ],
+    [
+     23.283,
+     23.491,
      "go"
     ],
     [
-     23.667,
-     23.818,
+     23.504,
+     23.654,
      "all"
     ],
     [
-     23.827,
-     23.978,
+     23.663,
+     23.813,
      "the"
     ],
     [
-     23.988,
-     24.196,
+     23.823,
+     24.031,
      "way"
     ],
     [
-     24.209,
-     24.591,
+     24.044,
+     24.425,
      "around,"
     ],
     [
-     24.863,
-     25.131,
+     24.794,
+     25.09,
      "five"
     ],
     [
-     25.148,
-     25.592,
+     25.109,
+     25.599,
      "decades!"
     ]
    ],
-   "dur": 25.892
+   "dur": 25.868
   },
   "ten-q": {
    "text": "How many Hail Marys are in one decade? two, a hundred, or ten?",
@@ -1633,8 +1446,8 @@
    "dur": 7.079
   },
   "lead-4": {
-   "text": "That's right! Who can pray the Rosary? An Eastern Catholic catechism calls it",
-   "key": "qwen:pray|0.9|That's right! Who can pray the Rosary? An Eastern Catholic catechism calls it",
+   "text": "That's right! Who can pray it? An Eastern Catholic catechism calls it",
+   "key": "qwen:pray|0.9|That's right! Who can pray it? An Eastern Catholic catechism calls it",
    "words": [
     [
      0.312,
@@ -1647,62 +1460,57 @@
      "right!"
     ],
     [
-     1.703,
-     1.858,
+     1.635,
+     1.804,
      "Who"
     ],
     [
-     1.868,
-     2.083,
+     1.815,
+     2.048,
      "can"
     ],
     [
-     2.096,
-     2.371,
+     2.063,
+     2.362,
      "pray"
     ],
     [
-     2.388,
-     2.543,
-     "the"
+     2.381,
+     2.55,
+     "it?"
     ],
     [
-     2.553,
-     3.007,
-     "Rosary?"
-    ],
-    [
-     3.744,
-     3.914,
+     3.121,
+     3.292,
      "An"
     ],
     [
-     3.925,
-     4.292,
+     3.303,
+     3.67,
      "Eastern"
     ],
     [
-     4.316,
-     4.748,
+     3.693,
+     4.126,
      "Catholic"
     ],
     [
-     4.776,
-     5.471,
+     4.154,
+     4.849,
      "catechism"
     ],
     [
-     5.515,
-     5.817,
+     4.893,
+     5.194,
      "calls"
     ],
     [
-     5.836,
-     6.006,
+     5.214,
+     5.384,
      "it"
     ]
    ],
-   "dur": 6.214
+   "dur": 5.592
   },
   "quote-4": {
    "text": "a pious form of prayer to God, easy and accessible to all.",
@@ -1770,243 +1578,6 @@
     ]
    ],
    "dur": 5.445
-  },
-  "explain-4": {
-   "text": "That means anyone! Children, parents, and grandparents pray it, together or alone. Christians in the West prayed it first, and some Eastern Catholics pray it too. The East has its own beloved prayers to Mary, like the Akathist Hymn. People stand and sing to her, Rejoice!",
-   "key": "qwen:pray|0.9|That means anyone! Children, parents, and grandparents pray it, together or alone. Christians in the West prayed it first, and some Eastern Catholics pray it too. The East has its own beloved prayers to Mary, like the Akathist Hymn. People stand and sing to her, Rejoice!",
-   "words": [
-    [
-     0.234,
-     0.483,
-     "That"
-    ],
-    [
-     0.499,
-     0.817,
-     "means"
-    ],
-    [
-     0.837,
-     1.294,
-     "anyone!"
-    ],
-    [
-     2.325,
-     2.987,
-     "Children,"
-    ],
-    [
-     3.03,
-     3.615,
-     "parents,"
-    ],
-    [
-     3.653,
-     3.93,
-     "and"
-    ],
-    [
-     3.948,
-     4.919,
-     "grandparents"
-    ],
-    [
-     4.981,
-     5.335,
-     "pray"
-    ],
-    [
-     5.358,
-     5.558,
-     "it,"
-    ],
-    [
-     5.571,
-     6.079,
-     "together"
-    ],
-    [
-     6.112,
-     6.312,
-     "or"
-    ],
-    [
-     6.325,
-     6.757,
-     "alone."
-    ],
-    [
-     7.542,
-     7.956,
-     "Christians"
-    ],
-    [
-     7.983,
-     8.095,
-     "in"
-    ],
-    [
-     8.102,
-     8.214,
-     "the"
-    ],
-    [
-     8.221,
-     8.42,
-     "West"
-    ],
-    [
-     8.432,
-     8.674,
-     "prayed"
-    ],
-    [
-     8.689,
-     8.801,
-     "it"
-    ],
-    [
-     8.808,
-     9.007,
-     "first,"
-    ],
-    [
-     9.143,
-     9.436,
-     "and"
-    ],
-    [
-     9.455,
-     9.748,
-     "some"
-    ],
-    [
-     9.767,
-     10.222,
-     "Eastern"
-    ],
-    [
-     10.251,
-     10.87,
-     "Catholics"
-    ],
-    [
-     10.909,
-     11.284,
-     "pray"
-    ],
-    [
-     11.307,
-     11.519,
-     "it"
-    ],
-    [
-     11.532,
-     11.744,
-     "too."
-    ],
-    [
-     12.636,
-     12.817,
-     "The"
-    ],
-    [
-     12.828,
-     13.079,
-     "East"
-    ],
-    [
-     13.095,
-     13.345,
-     "has"
-    ],
-    [
-     13.361,
-     13.612,
-     "its"
-    ],
-    [
-     13.628,
-     13.878,
-     "own"
-    ],
-    [
-     13.894,
-     14.353,
-     "beloved"
-    ],
-    [
-     14.382,
-     14.772,
-     "prayers"
-    ],
-    [
-     14.797,
-     14.978,
-     "to"
-    ],
-    [
-     14.989,
-     15.309,
-     "Mary,"
-    ],
-    [
-     15.443,
-     15.747,
-     "like"
-    ],
-    [
-     15.767,
-     15.938,
-     "the"
-    ],
-    [
-     15.949,
-     16.452,
-     "Akathist"
-    ],
-    [
-     16.484,
-     16.722,
-     "Hymn."
-    ],
-    [
-     17.547,
-     17.909,
-     "People"
-    ],
-    [
-     17.932,
-     18.295,
-     "stand"
-    ],
-    [
-     18.318,
-     18.551,
-     "and"
-    ],
-    [
-     18.566,
-     18.799,
-     "sing"
-    ],
-    [
-     18.814,
-     18.982,
-     "to"
-    ],
-    [
-     18.993,
-     19.161,
-     "her,"
-    ],
-    [
-     19.786,
-     20.434,
-     "Rejoice!"
-    ]
-   ],
-   "dur": 20.752
   },
   "all-q": {
    "text": "Who can pray the Rosary? only kings, only grandmothers, or anyone at all?",
@@ -2548,68 +2119,6 @@
    ],
    "dur": 11.33
   },
-  "teach-recap": {
-   "text": "True or false? We honor Mary, and we adore only God.",
-   "key": "qwen:pray|0.9|True or false? We honor Mary, and we adore only God.",
-   "words": [
-    [
-     0.254,
-     0.492,
-     "True"
-    ],
-    [
-     0.507,
-     0.678,
-     "or"
-    ],
-    [
-     0.689,
-     0.992,
-     "false?"
-    ],
-    [
-     1.612,
-     1.867,
-     "We"
-    ],
-    [
-     1.884,
-     2.237,
-     "honor"
-    ],
-    [
-     2.26,
-     2.711,
-     "Mary,"
-    ],
-    [
-     3.138,
-     3.416,
-     "and"
-    ],
-    [
-     3.434,
-     3.635,
-     "we"
-    ],
-    [
-     3.648,
-     4.004,
-     "adore"
-    ],
-    [
-     4.027,
-     4.46,
-     "only"
-    ],
-    [
-     4.488,
-     4.766,
-     "God."
-    ]
-   ],
-   "dur": 5.479
-  },
   "taught": {
    "text": "Your class learned it! You are a wonderful teacher.",
    "key": "qwen:pray|0.9|Your class learned it! You are a wonderful teacher.",
@@ -2775,6 +2284,596 @@
     ]
    ],
    "dur": 6.659
+  },
+  "quote-1": {
+   "text": "The Church rightly honors the Blessed Virgin with special devotion.",
+   "key": "qwen:pray|0.81|The Church rightly honors the Blessed Virgin with special devotion.",
+   "words": [
+    [
+     0.396,
+     0.583,
+     "The"
+    ],
+    [
+     0.595,
+     0.998,
+     "Church"
+    ],
+    [
+     1.023,
+     1.498,
+     "rightly"
+    ],
+    [
+     1.529,
+     1.86,
+     "honors"
+    ],
+    [
+     1.881,
+     2.068,
+     "the"
+    ],
+    [
+     2.08,
+     2.483,
+     "Blessed"
+    ],
+    [
+     2.509,
+     2.983,
+     "Virgin"
+    ],
+    [
+     3.014,
+     3.273,
+     "with"
+    ],
+    [
+     3.289,
+     3.764,
+     "special"
+    ],
+    [
+     3.795,
+     4.413,
+     "devotion."
+    ]
+   ],
+   "dur": 4.753
+  },
+  "explain-1": {
+   "text": "Devotion is love that we show. Mary watched Jesus grow up, and she kept it all in her heart. In the Rosary, we remember his life with her. We adore God alone, and we honor Mary.",
+   "key": "qwen:pray|0.9|Devotion is love that we show. Mary watched Jesus grow up, and she kept it all in her heart. In the Rosary, we remember his life with her. We adore God alone, and we honor Mary.",
+   "words": [
+    [
+     0.282,
+     0.918,
+     "Devotion"
+    ],
+    [
+     0.959,
+     1.151,
+     "is"
+    ],
+    [
+     1.163,
+     1.429,
+     "love"
+    ],
+    [
+     1.446,
+     1.713,
+     "that"
+    ],
+    [
+     1.73,
+     1.922,
+     "we"
+    ],
+    [
+     1.934,
+     2.2,
+     "show."
+    ],
+    [
+     3.022,
+     3.335,
+     "Mary"
+    ],
+    [
+     3.355,
+     3.736,
+     "watched"
+    ],
+    [
+     3.76,
+     4.209,
+     "Jesus"
+    ],
+    [
+     4.237,
+     4.55,
+     "grow"
+    ],
+    [
+     4.57,
+     4.746,
+     "up,"
+    ],
+    [
+     5.245,
+     5.456,
+     "and"
+    ],
+    [
+     5.47,
+     5.622,
+     "she"
+    ],
+    [
+     5.632,
+     5.902,
+     "kept"
+    ],
+    [
+     5.919,
+     6.072,
+     "it"
+    ],
+    [
+     6.081,
+     6.234,
+     "all"
+    ],
+    [
+     6.244,
+     6.396,
+     "in"
+    ],
+    [
+     6.406,
+     6.558,
+     "her"
+    ],
+    [
+     6.568,
+     6.838,
+     "heart."
+    ],
+    [
+     7.627,
+     7.772,
+     "In"
+    ],
+    [
+     7.782,
+     7.927,
+     "the"
+    ],
+    [
+     7.936,
+     8.362,
+     "Rosary,"
+    ],
+    [
+     8.389,
+     8.534,
+     "we"
+    ],
+    [
+     8.543,
+     8.969,
+     "remember"
+    ],
+    [
+     8.996,
+     9.197,
+     "his"
+    ],
+    [
+     9.21,
+     9.467,
+     "life"
+    ],
+    [
+     9.484,
+     9.685,
+     "with"
+    ],
+    [
+     9.698,
+     9.843,
+     "her."
+    ],
+    [
+     10.373,
+     10.596,
+     "We"
+    ],
+    [
+     10.61,
+     11.006,
+     "adore"
+    ],
+    [
+     11.031,
+     11.34,
+     "God"
+    ],
+    [
+     11.36,
+     11.841,
+     "alone,"
+    ],
+    [
+     12.183,
+     12.481,
+     "and"
+    ],
+    [
+     12.5,
+     12.716,
+     "we"
+    ],
+    [
+     12.73,
+     13.028,
+     "honor"
+    ],
+    [
+     13.047,
+     13.429,
+     "Mary."
+    ]
+   ],
+   "dur": 13.706
+  },
+  "quote-2": {
+   "text": "every decade is measured off by the Our Father",
+   "key": "qwen:pray|0.81|every decade is measured off by the Our Father",
+   "words": [
+    [
+     0.765,
+     1.077,
+     "every"
+    ],
+    [
+     1.097,
+     1.546,
+     "decade"
+    ],
+    [
+     1.574,
+     1.751,
+     "is"
+    ],
+    [
+     1.762,
+     2.143,
+     "measured"
+    ],
+    [
+     2.167,
+     2.344,
+     "off"
+    ],
+    [
+     2.355,
+     2.599,
+     "by"
+    ],
+    [
+     2.615,
+     2.792,
+     "the"
+    ],
+    [
+     2.803,
+     3.048,
+     "Our"
+    ],
+    [
+     3.063,
+     3.376,
+     "Father"
+    ]
+   ],
+   "dur": 3.667
+  },
+  "explain-4": {
+   "text": "Children, parents, and grandparents pray it, together or alone. Christians in the West began this prayer, and some Eastern Catholics also pray it. The East has its own beloved prayers to Mary, like a hymn called the Akathist. People stand and sing, Rejoice, holy Mary!",
+   "key": "qwen:pray|0.9|Children, parents, and grandparents pray it, together or alone. Christians in the West began this prayer, and some Eastern Catholics also pray it. The East has its own beloved prayers to Mary, like a hymn called the Akathist. People stand and sing, Rejoice, holy Mary!",
+   "words": [
+    [
+     0.611,
+     1.274,
+     "Children,"
+    ],
+    [
+     1.316,
+     1.902,
+     "parents,"
+    ],
+    [
+     1.939,
+     2.217,
+     "and"
+    ],
+    [
+     2.234,
+     3.205,
+     "grandparents"
+    ],
+    [
+     3.267,
+     3.622,
+     "pray"
+    ],
+    [
+     3.644,
+     3.845,
+     "it,"
+    ],
+    [
+     3.857,
+     4.366,
+     "together"
+    ],
+    [
+     4.399,
+     4.599,
+     "or"
+    ],
+    [
+     4.612,
+     5.043,
+     "alone."
+    ],
+    [
+     5.83,
+     6.489,
+     "Christians"
+    ],
+    [
+     6.531,
+     6.71,
+     "in"
+    ],
+    [
+     6.721,
+     6.9,
+     "the"
+    ],
+    [
+     6.911,
+     7.227,
+     "West"
+    ],
+    [
+     7.247,
+     7.631,
+     "began"
+    ],
+    [
+     7.656,
+     7.903,
+     "this"
+    ],
+    [
+     7.919,
+     8.235,
+     "prayer,"
+    ],
+    [
+     8.694,
+     8.958,
+     "and"
+    ],
+    [
+     8.974,
+     9.239,
+     "some"
+    ],
+    [
+     9.255,
+     9.666,
+     "Eastern"
+    ],
+    [
+     9.692,
+     10.25,
+     "Catholics"
+    ],
+    [
+     10.285,
+     10.696,
+     "also"
+    ],
+    [
+     10.722,
+     11.06,
+     "pray"
+    ],
+    [
+     11.081,
+     11.272,
+     "it."
+    ],
+    [
+     11.988,
+     12.176,
+     "The"
+    ],
+    [
+     12.188,
+     12.447,
+     "East"
+    ],
+    [
+     12.464,
+     12.724,
+     "has"
+    ],
+    [
+     12.74,
+     13.0,
+     "its"
+    ],
+    [
+     13.017,
+     13.277,
+     "own"
+    ],
+    [
+     13.293,
+     13.77,
+     "beloved"
+    ],
+    [
+     13.8,
+     14.204,
+     "prayers"
+    ],
+    [
+     14.23,
+     14.418,
+     "to"
+    ],
+    [
+     14.43,
+     14.762,
+     "Mary,"
+    ],
+    [
+     14.879,
+     15.196,
+     "like"
+    ],
+    [
+     15.216,
+     15.395,
+     "a"
+    ],
+    [
+     15.407,
+     15.655,
+     "hymn"
+    ],
+    [
+     15.671,
+     15.988,
+     "called"
+    ],
+    [
+     16.008,
+     16.187,
+     "the"
+    ],
+    [
+     16.199,
+     16.722,
+     "Akathist."
+    ],
+    [
+     17.815,
+     18.191,
+     "People"
+    ],
+    [
+     18.215,
+     18.591,
+     "stand"
+    ],
+    [
+     18.615,
+     18.856,
+     "and"
+    ],
+    [
+     18.872,
+     19.113,
+     "sing,"
+    ],
+    [
+     19.655,
+     20.291,
+     "Rejoice,"
+    ],
+    [
+     20.473,
+     20.912,
+     "holy"
+    ],
+    [
+     20.94,
+     21.3,
+     "Mary!"
+    ]
+   ],
+   "dur": 21.528
+  },
+  "teach-recap": {
+   "text": "True or false? We adore God alone, and we honor Mary.",
+   "key": "qwen:pray|0.9|True or false? We adore God alone, and we honor Mary.",
+   "words": [
+    [
+     0.254,
+     0.492,
+     "True"
+    ],
+    [
+     0.507,
+     0.678,
+     "or"
+    ],
+    [
+     0.689,
+     0.992,
+     "false?"
+    ],
+    [
+     1.613,
+     1.836,
+     "We"
+    ],
+    [
+     1.85,
+     2.246,
+     "adore"
+    ],
+    [
+     2.271,
+     2.58,
+     "God"
+    ],
+    [
+     2.6,
+     3.081,
+     "alone,"
+    ],
+    [
+     3.423,
+     3.721,
+     "and"
+    ],
+    [
+     3.74,
+     3.956,
+     "we"
+    ],
+    [
+     3.97,
+     4.268,
+     "honor"
+    ],
+    [
+     4.287,
+     4.669,
+     "Mary."
+    ]
+   ],
+   "dur": 4.946
   }
  }
 }

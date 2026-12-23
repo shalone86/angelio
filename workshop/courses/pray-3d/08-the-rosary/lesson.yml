@@ -119,12 +119,12 @@ sections:
   - id: explain-1
     say: >-
       Devotion is love that we show. Mary watched Jesus grow up, and she kept it all in her heart.
-      In the Rosary, we remember his life with her. We honor Mary, and we adore God alone.
+      In the Rosary, we remember his life with her. We adore God alone, and we honor Mary.
     cues:
       - { at: 0, camera: talk, sister: stand }
       - { at: Mary watched, go: nazareth, camera: home, mary-n: { head: right } }
       - { at: she kept, mary-n: pray-standing }
-      - { at: We honor, go: home, camera: wide, sister: hands-back, kid: hands-back }
+      - { at: We adore, go: home, camera: wide, sister: hands-back, kid: hands-back }
 
   - id: who-q
     say: "Who do we think about when we pray the Rosary? Jesus, a dragon, or a pirate?"
@@ -246,7 +246,7 @@ sections:
     say: >-
       Children, parents, and grandparents pray it, together or alone.
       Christians in the West began this prayer, and some Eastern Catholics also pray it.
-      The East has its own beloved prayers to Mary, like a hymn called the Akathist. People stand and sing to her, Rejoice!
+      The East has its own beloved prayers to Mary, like a hymn called the Akathist. People stand and sing, Rejoice, holy Mary!
     cues:
       - { at: 0, go: evening, camera: wide }
       - { at: together or, camera: close }
@@ -310,8 +310,8 @@ sections:
       write: board
       hold: 4
       recap:
-        say: "True or false? We honor Mary, and we adore God alone."
-        q: "True or false? We honor Mary, and we adore God alone."
+        say: "True or false? We adore God alone, and we honor Mary."
+        q: "True or false? We adore God alone, and we honor Mary."
         choose: ["True", "False"]
         answer: 1
         cues: [{ at: 0, sister: think, kid: hands-back }, { at: God alone, sister: stand, s1: hands-back }]

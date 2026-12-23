@@ -113,7 +113,7 @@
     const nums = Array.from({ length: 10 }, (_, i) => { const m = number(THREE, i + 1, V); m.position.set(22 * V, 4 * V, 0.02); m.visible = false; scene.add(m); return m; }), fives = Array.from({ length: 5 }, (_, i) => { const m = number(THREE, i + 1, V * 1.7); m.position.set(50 * V, -24 * V, 0.02); m.visible = false; scene.add(m); return m; });
     scene.add(new THREE.HemisphereLight("#fff6e8", "#a89078", 0.72)); sun(THREE, scene, "#fff0d2", 0.55, [-4.5, 5, 8], [0, 0, 0], 4.5); const warm = new THREE.PointLight("#ffd9a0", 0.35, 9, 1.2); warm.position.set(-2.4, 1.6, 3); scene.add(warm);
     const h = Array(10).fill(0); let kc = 0, kb = 0, ko = 0, kg = 0, kr = 0; const parts = {
-      "rosary.cross": { fade: 0.6, set(k) { kc = k; } }, "rosary.begin": { fade: 2.2, set(k) { kb = k; } }, "rosary.big": { fade: 0.5, set(k) { ko = k; } }, "rosary.glory": { fade: 0.6, set(k) { kg = k; } }, "rosary.round": { fade: 4.6, set(k) { kr = k; } } };
+      "rosary.cross": { fade: 0.6, set(k) { kc = k; } }, "rosary.begin": { fade: 2.2, set(k) { kb = k; } }, "rosary.big": { fade: 0.5, set(k) { ko = k; } }, "rosary.glory": { fade: 0.6, set(k) { kg = k; } }, "rosary.round": { fade: 2.6, set(k) { kr = k; } } };
     for (let i = 0; i < 10; i++) parts[`rosary.h${i + 1}`] = { fade: 0.3, set(k) { h[i] = k; } };
     return { marks: {}, shots: { all: { pos: [0.1, -0.55, 5.7], look: [0.04, -0.42, 0] }, start: { pos: [-1.95, -0.7, 3.7], look: [-2.05, -0.58, 0] }, decade: { pos: [-0.35, 0.3, 3.05], look: [-0.45, 0.44, 0] } }, parts,
       tick(t, idle) {
