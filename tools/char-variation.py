@@ -3015,11 +3015,11 @@ def prostration(name):
         for x in range(cx - 1, cx + 2):
             for y in ((YC + 1, YC + 2) if not small else (YC + 1,)): f[(x, y, 3)] = HAIR
     for s in (-1, 1):
+        # sleeve against the body, hand right under the sleeve: nothing meets only at a corner (a loose cube on the floor, Dec 23)
         if small: f.pop((cx + 2 * s, YC + 1, 2), None)
+        else: f[(cx + 3 * s, YC + 1, 1)] = sleeve
         f[(cx + 2 * s, YC + 1, 1)] = sleeve
-        out = 3 if not long_hair else 4
-        if small: f[(cx + 3 * s, YC + 1, 0)] = SKIN; f[(cx + 2 * s, YC + 1, 0)] = sleeve; f.pop((cx + 2 * s, YC + 1, 1), None)
-        else: f[(cx + 3 * s, YC + 1, 0)] = sleeve; f[(cx + out * s, YC, 0)] = SKIN
+        f[(cx + (2 if small else 3) * s, YC + 1, 0)] = SKIN
     down = [(*q, OFF if c == EYE else c) for q, c in f.items()]
 
     # 0. a low bow, standing: the same head and back, up on his own feet, his arms hanging down before him
@@ -3050,9 +3050,10 @@ def prostration(name):
         for y in range(kfy + 1 - fwd, kfy + 3):
             for z in range(0 if y > kfy else 1, top): g.setdefault((x, y, z), body)
     for s in (-1, 1):
-        g[(cx + 2 * s, kfy + 1 - fwd, top - 1)] = sleeve
-        if small: g[(cx + 2 * s, kfy - fwd, 0)] = SKIN if top - 1 == 0 else SKIN
-        else: g[(cx + 2 * s, kfy + 1 - fwd, 1)] = sleeve; g[(cx + 2 * s, kfy - fwd, 0)] = SKIN
+        y = kfy + 1 - fwd                                             # the shoulder's row; a grown-up's sleeve reaches one farther, under his jaw
+        for z in range(1, top): g[(cx + 2 * s, y, z)] = sleeve
+        if not small: y -= 1; g[(cx + 2 * s, y, 1)] = sleeve
+        g[(cx + 2 * s, y, 0)] = SKIN                                  # the hand right under the sleeve, never a loose cube on the floor
     lean = [(*q, OFF if c == EYE else c) for q, c in g.items()]
 
     ly = min(0, min(v[1] for v in down + lean + bow)); lx = min(0, min(v[0] for v in down + lean + bow))
