@@ -25,6 +25,7 @@ import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
 import { search, resultLine } from "./search.js";
 import { HYMN_CARDS } from "./hymn-cards.js";
+import { SAINTS, groupTitle, isSaintsCourse, saintGroups, saintIds } from "./saints.js";
 import { CLASSIC, isClassic, isClassicCourse, seasonMix, split } from "./classic.js";
 
 const app = document.getElementById("app");
@@ -71,6 +72,7 @@ const route = createRouter([
   [/^person\/([\w-]+)$/, viewPerson],
   [/^all\/(courses|lessons|albums|songs|hymns)$/, viewAll],
   [/^classic$/, viewClassic],
+  [/^saints$/, viewSaints],
   [/^album\/([\w-]+)$/, (a) => viewSongs(albumById(a)?.items[0], a)],
   [/^album\/([\w-]+)\/([\w-]+)$/, (a, s) => viewSongs(s, a)],
   [/^song\/([\w-]+)$/, (s) => viewSongs(s)],
@@ -185,7 +187,7 @@ const shelf = (emoji, title, blurb, cards, all) => `
   <section class="shelf">
     <div class="shelf-head">
       <h2 class="shelf-title"><span aria-hidden="true">${emoji}</span> ${title}</h2>
-      ${all ? `<a class="btn small see-all" href="#/${all === "classic" ? all : `all/${all}`}">See all ▸</a>` : ""}
+      ${all ? `<a class="btn small see-all" href="#/${["classic", "saints"].includes(all) ? all : `all/${all}`}">See all ▸</a>` : ""}
     </div>
     <p class="muted shelf-blurb">${blurb}</p>
     <div class="shelf-row">${cards}</div>
@@ -210,8 +212,8 @@ function jesseCard() {
 // Every list, as cards: home shelves and the "See all" pages use the same ones.
 const newest = (list) => [...list].reverse();
 const LISTS = {
-  courses: { emoji: "🎓", title: "Courses", blurb: "Lessons in order, one after another.", cards: () => [...jesseCard(), ...split(LIB).courses.map((c) => courseCard(c))] },
-  lessons: { emoji: "📚", title: "Lessons", blurb: "Watch, and try the quiz.", cards: () => newest(split(LIB).lessons).map((l) => lessonCard(l)) },
+  courses: { emoji: "🎓", title: "Courses", blurb: "Lessons in order, one after another.", cards: () => [...jesseCard(), ...split(LIB).courses.filter((c) => !isSaintsCourse(c)).map((c) => courseCard(c))] },
+  lessons: { emoji: "📚", title: "Lessons", blurb: "Watch, and try the quiz.", cards: () => { const saints = saintIds(LIB); return newest(split(LIB).lessons).filter((l) => !saints.has(l.id)).map((l) => lessonCard(l)); } },
   albums: { emoji: "💿", title: "Albums", blurb: "Songs that play one after another.", cards: () => LIB.albums.map((a) => groupCard(`#/album/${a.id}`, a, LIB.songs, "songs")) },
   songs: { emoji: "🎵", title: "Songs", blurb: "Sing and dance!", cards: () => newest(LIB.songs).map((s) => card(`#/song/${s.id}`, s)) },
   hymns: { emoji: "🎶", title: "Hymns", blurb: "Tap one and sing along. The words light up.", cards: () => hymnsInOrder(seasonOn(seasonToday())?.id).map(hymnCard) },
@@ -343,7 +345,7 @@ function viewHome() {
     </section>
     ${seasonShelf()}
     ${comingShelf()}
-    ${Object.entries(LISTS).map(([k, L]) => shelf(L.emoji, L.title, L.blurb, L.cards().slice(0, 12).join(""), k)).join("")}
+    ${Object.entries(LISTS).map(([k, L]) => shelf(L.emoji, L.title, L.blurb, L.cards().slice(0, 12).join(""), k) + (k === "courses" ? saintsShelf() : "")).join("")}
     ${classicShelf()}
     ${stickerBook()}
     ${STICKER_WORLD && !S.stickers().length ? `<p class="center"><a class="btn world-link" href="${STICKER_WORLD}">🌍 Play in Sticker World</a></p>` : ""}`;
@@ -376,6 +378,30 @@ function viewAll(kind) {
     </section>`;
   speak(`All the ${L.title.toLowerCase()}.`);
   return mountCourseThumbs(app);
+}
+
+// ───────── Saints: their life stories, by story group (saints.js) ─────────
+
+// A saint's card opens the story inside its group, so the next saint follows.
+const saintCard = (c, l) => lessonCard(l).replace(`#/lesson/${l.id}`, `#/course/${c.id}/${l.id}`);
+function saintsShelf() {
+  const cards = saintGroups(LIB).flatMap((g) => g.lessons.map((l) => saintCard(g.course, l)));
+  return cards.length ? shelf(SAINTS.emoji, SAINTS.title, SAINTS.blurb, cards.slice(0, 12).join(""), "saints") : "";
+}
+function viewSaints() {
+  const groups = saintGroups(LIB), n = groups.reduce((sum, g) => sum + g.lessons.length, 0);
+  if (!n) { location.hash = "#/"; return; }
+  app.innerHTML = `
+    <section class="watch watch-library">
+      <div class="watch-top"><a class="btn library-back" href="#/"><span aria-hidden="true">←</span> Back</a>
+        <h1 class="watch-title collection-heading">${SAINTS.title}<span class="muted small course-of">${n} ${n === 1 ? "story" : "stories"}</span></h1></div>
+      <p class="muted center">${SAINTS.blurb}</p>
+      ${groups.map(({ course: c, lessons }) => `
+      <div class="shelf-head saints-group"><h2 class="shelf-title"><span aria-hidden="true">${c.emoji}</span> ${esc(groupTitle(c))}</h2>
+        <a class="btn small see-all" href="#/course/${c.id}">In order ▸</a></div>
+      <div class="video-grid">${lessons.map((l) => saintCard(c, l)).join("")}</div>`).join("")}
+    </section>`;
+  speak(`${SAINTS.title}. ${SAINTS.blurb}`);
 }
 
 // ───────── Classic Videos: the first video lessons, by topic, then the ones in no course ─────────
@@ -412,9 +438,10 @@ function viewCourse(id) {
   const sid = sceneIdForCourse(c), scene = sid && SCENES[sid];
   const heroStyle = scene ? ` style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"` : items[0]?.poster ? ` style="--hero:url('${esc(items[0].poster)}')"` : "";
   const seen = items.filter((l) => watched(l.id)).length;
+  const backTo = isClassicCourse(c, LIB.lessons) ? ["#/classic", CLASSIC.title] : isSaintsCourse(c) ? ["#/saints", SAINTS.title] : ["#/", "All courses"];
   app.innerHTML = `
     <section class="watch course-page">
-      <a class="back-pill" href="${isClassicCourse(c, LIB.lessons) ? "#/classic" : "#/"}">← ${isClassicCourse(c, LIB.lessons) ? CLASSIC.title : "All courses"}</a>
+      <a class="back-pill" href="${backTo[0]}">← ${backTo[1]}</a>
       <div class="course-hero${scene ? " has-scene" : ""}"${heroStyle}>
         <div class="course-text">
           <span class="course-emoji" aria-hidden="true">${c.emoji}</span>

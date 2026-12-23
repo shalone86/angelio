@@ -1,0 +1,323 @@
+# "How We Celebrate" lesson 23, a 3D click-along (Dec 2026). It cuts away to Palm Sunday in Jerusalem and at church, the Last
+# Supper (Jesus washes the feet of his apostles), Good Friday, the holy Shroud in a Byzantine church, the closed tomb, and the new fire.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "What Is Holy Week?"
+slug: what-is-holy-week
+status: reviewed
+course: celebrate-3d
+number: 23
+excerpt: >-
+  Palm Sunday, Holy Thursday, Good Friday and Holy Saturday: walk with Jesus through the holiest week of the year. For kids.
+watch_id: what-is-holy-week-3d
+seasons: [holy-week]
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, lent-easter]
+kicker: How We Celebrate · Holy Week
+voice: { speaker: "qwen:presenter-woman", respell: { Pascha: Paska } }   # the Warm woman: one host for the whole series
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "What Is"
+  title: "Holy Week?"
+  cam: [0.0, 0.12, 1.0]
+  zoom: 1.35
+  hero:
+    - { kit: riding-donkey, scale: 1.0, pos: [0, 0, 0], face: -0.75 }
+    - { figure: jesus-riding-idle, size: 1.8, pos: [0, 0.42, 0], face: 0.82, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child, figure: child-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#e8574a", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#f0b632", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "Holy Week", hidden: true }
+  away:
+    palms:
+      set: palm-sunday
+      cast:
+        jesus-p: { body: man-beard, figure: jesus-riding-idle, halo: true, bob: true, mark: rider, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        pl1: { body: man-beard, figure: joseph-idle, mark: l1, pose: hold-out, recolor: { "#b8863b": "#7a5a3a", "#3f6b4a": "#c8a878" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#b07a4a" } }
+        pl2: { body: woman, figure: woman-veil-idle, mark: l2, pose: hold-one, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        pl3: { body: child, figure: samuel-idle, mark: l3, pose: hold-out, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#b07a4a" } }
+        pl4: { body: child-girl, figure: manna-girl-idle, mark: l4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        pl5: { body: woman, figure: woman-veil-idle, mark: l5, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#7a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        pr1: { body: woman, figure: woman-veil-idle, mark: r1, pose: hold-one, recolor: { "#f4efe6": "#e0c890" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#4a5a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        pr2: { body: man-beard, figure: joseph-idle, mark: r2, pose: hold-out, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        pr3: { body: child-girl, figure: manna-girl-idle, mark: r3, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        pr4: { body: child, figure: samuel-idle, mark: r4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        pr5: { body: man-beard, figure: joseph-idle, mark: r5, pose: wave, recolor: { "#b8863b": "#a85a3a", "#3f6b4a": "#e0d0b0" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#b07a4a" } }
+    branches:
+      set: palm-church
+      cast:
+        priest-b: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-turn, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#3f8a48" } }
+        b1: { body: child-girl, figure: child-girl-idle, mark: front-l, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        b2: { body: child, figure: child-idle, mark: front-r, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        b3: { body: woman, figure: woman-idle, mark: g1, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#7a2f3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b4: { body: man-beard, figure: man-beard-idle, mark: g5, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b5: { body: man, figure: old-man-idle, mark: g2, pose: hold-one, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b085", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b6: { body: woman, figure: woman-idle, mark: g6, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+      props:
+        church-b: { kit: open-church, model: church-byzantine, mark: church }
+        house-1b: { kit: model, model: town-house-cottage, mark: house-l, colors: { wall: "#e8d8b8", roof: "#a8503a", door: "#3f6b4a" } }
+        house-2b: { kit: model, model: town-house-corner, mark: house-r, colors: { wall: "#c8d4dc", roof: "#5a5a72", door: "#8a3a3a" } }
+    supper:
+      set: feet-washing
+      cast:
+        jesus-w: { mark: washer, body: man-beard, figure: jesus-kneeling-idle, bob: true, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-w: { body: man, figure: peter-fisherman-sit, bob: true, mark: seat, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-w: { body: man, figure: john-fisherman-idle, mark: by-1, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        james-w: { body: man-beard, figure: james-fisherman-idle, mark: by-2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        andrew-w: { body: man, figure: andrew-fisherman-idle, mark: by-3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        philip-w: { body: man-beard, figure: joseph-idle, mark: by-4, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart-w: { body: man-beard, figure: joseph-idle, mark: by-5, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+    friday:
+      set: good-friday
+      cast:
+        jesus-c: { body: man-beard, figure: jesus-crucified, mark: cross-jesus, still: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-c: { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        john-c: { body: man, figure: john-fisherman-idle, mark: john, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        magda-c: { body: woman, figure: mary-magdalene-idle, mark: woman-1, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+    shroud:
+      set: shroud-church
+      cast:
+        priest-s: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-s, pose: pray-standing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#4a2a5a" } }
+        v1: { body: woman, figure: old-woman-idle, mark: kneeler, pose: kneel, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b085", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        v2: { body: man-beard, figure: man-beard-idle, mark: wait-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        v3: { body: child-girl, figure: child-girl-idle, mark: wait-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        v4: { body: woman, figure: woman-idle, mark: wait-3, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#7a2f3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    tomb:
+      set: quiet-tomb
+      cast:
+        t1: { body: woman, figure: woman-veil-idle, mark: watch-1, pose: pray-standing, recolor: { "#f4efe6": "#6a7a9a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a5a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        t2: { body: woman, figure: mary-magdalene-idle, mark: watch-2, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" } }
+    fire:
+      set: new-fire
+      cast:
+        priest-v: { body: man, figure: priest-mass-idle, mark: priest-v, pose: hold-out, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        server-v: { body: child, bob: true, figure: server-candle-idle, mark: server-v, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        n1: { body: woman, figure: woman-idle, mark: g1, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n2: { body: man-beard, figure: man-beard-idle, mark: g2, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n3: { body: child-girl, figure: child-girl-idle, mark: g3, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
+        n4: { body: man, figure: man-idle, mark: g5, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n5: { body: woman, figure: woman-idle, mark: g6, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n6: { body: child, figure: child-idle, mark: g7, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8574a", shoes: "#3a2a20" } }
+      props:
+        church-v: { kit: latin-parish, mark: church }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  - id: lead-1
+    say: "One week is the holiest week of the whole year. We call it Holy Week. Let's walk through it with Jesus! It starts on Palm Sunday. Listen to the people shout!"
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
+      - { at: Let's walk, dad: point, kid: hands-back }
+      - { at: It starts, go: palms, camera: wide, jesus-p: { walk: rider-go, speed: 0.22 }, holds: { palm-1: pl1, palm-2: pr2, palm-3: pl3, palm-5: pl2, palm-6: pr1 } }
+
+  - id: quote-1
+    say: "Hosanna to the Son of David"
+    quote: { cite: "Matthew 21:9", highlight: "Hosanna" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: "Hosanna means, save us! Jesus rode into Jerusalem on a donkey. The people put their cloaks and branches on the road, just like for a king. Today we carry branches to church. Some are palms. And where it's cold in spring, many Byzantine Catholics carry pussy willows!"
+    cues:
+      - { at: The people put, camera: road }
+      - { at: Today we, go: branches, camera: doors, light: church-b.doors, holds: { palm: b1, willow: b2, branch-1: b3, branch-2: b4, branch-3: b5, branch-4: b6 } }
+      - { at: And where it's, camera: hold, b1: { head: left }, b2: { head: ahead } }
+
+  - id: hosanna
+    say: "What did the people put on the road for Jesus? Cloaks and branches, snow and ice, or toys and books?"
+    ask:
+      choose:
+        - { text: "Cloaks and branches", say: "Cloaks and branches" }
+        - { text: "Snow and ice", say: "snow and ice" }
+        - { text: "Toys and books", say: "toys and books" }
+      answer: 1
+      recap: { say: "What did the people put on the road for Jesus? Cloaks and branches, snow and ice, or toys and books?", q: "What did the people put on the road for Jesus?", cues: [{ at: 0, dad: stand }, { at: snow and ice, kid: think }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }
+
+  - id: lead-2
+    say: "Cloaks and branches! Then comes Holy Thursday. Jesus ate the Last Supper with his apostles. And he did something surprising. He washed their feet! Then he said"
+    cues:
+      - { at: 0, camera: wide, dad: { pose: stand, head: left }, kid: stand }
+      - { at: Jesus ate, go: supper, camera: wide, john-w: { head: left }, james-w: { head: right } }
+      - { at: He washed, camera: wash, jesus-w: { pose: hold-out, head: down }, peter-w: { head: down } }
+
+  - id: quote-2
+    say: "as I have done for you, you should also do."
+    quote: { cite: "John 13:15", highlight: "you should also do" }
+    cues:
+      - { at: 0, card: quote, jesus-w: { head: up } }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: "In those days, washing feet was a servant's job. But Jesus is God, and he did it with love! He wants us to help each other like that. And on that same night, Jesus gave us the Eucharist, his own Body and Blood."
+    cues:
+      - { at: But Jesus is, john-w: { pose: hands-back }, james-w: { pose: think } }
+      - { at: He wants us, jesus-w: { pose: stand, head: ahead }, peter-w: { pose: pray-standing, head: ahead } }
+      - { at: And on that, camera: wide, john-w: { pose: pray-standing }, james-w: { pose: pray-standing }, andrew-w: { head: right } }
+
+  - id: feet
+    say: "What did Jesus wash at the Last Supper? The windows, the dishes, or his apostles' feet?"
+    ask:
+      choose:
+        - { text: "The windows", say: "The windows" }
+        - { text: "The dishes", say: "the dishes" }
+        - { text: "His apostles' feet", say: "his apostles' feet" }
+      answer: 3
+      recap: { say: "What did Jesus wash at the Last Supper? The windows, the dishes, or his apostles' feet?", q: "What did Jesus wash at the Last Supper?", cues: [{ at: 0, dad: think }, { at: the dishes, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: pockets, kid: { pose: think, head: ahead } }
+
+  - id: lead-3
+    say: "His apostles' feet! Next comes Good Friday, the day Jesus died on the cross. His last words were very short."
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Next comes, go: friday, camera: wide, mary-c: { eyes: sad }, john-c: { eyes: sad }, magda-c: { eyes: sad, pose: pray-standing } }
+
+  - id: quote-3
+    say: "It is finished."
+    quote: { cite: "John 19:30", highlight: "finished" }
+    cues:
+      - { at: 0, camera: cross, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: "Jesus finished his work of saving us. He gave his life because he loves us so much. That's why we call this sad day good! At church, Roman Catholics kiss the cross. Byzantine Catholics kiss the holy Shroud, a cloth that shows Jesus laid in the tomb."
+    cues:
+      - { at: He gave, camera: foot }
+      - { at: Byzantine, go: shroud, camera: shroud, v1: { head: down }, v3: { head: down } }
+
+  - id: good
+    say: "Why do we call it Good Friday? Jesus went on a trip, Jesus saved us, or there is no school?"
+    ask:
+      choose:
+        - { text: "Jesus went on a trip", say: "Jesus went on a trip" }
+        - { text: "Jesus saved us", say: "Jesus saved us" }
+        - { text: "There is no school", say: "there is no school" }
+      answer: 2
+      recap: { say: "Why do we call it Good Friday? Jesus went on a trip, Jesus saved us, or there is no school?", q: "Why do we call it Good Friday?", cues: [{ at: 0, dad: stand }, { at: Jesus saved us, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: arms-crossed, head: ahead } }
+
+  - id: lead-4
+    say: "Jesus saved us! After that comes Holy Saturday. The Catechism shares some very old words about it."
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: The Catechism, dad: { pose: point }, kid: hands-back }
+
+  - id: quote-4
+    say: "Today a great silence reigns on earth"
+    quote: { cite: "Catechism 635", highlight: "a great silence" }
+    cues:
+      - { at: 0, go: tomb, camera: tomb, card: quote, t2: { head: down } }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: "Shhh! The stone is shut, and the whole Church is quiet. We wait with Jesus' friends. But when night comes, look! The priest lights a new fire, and a tall Easter candle. The light goes from one candle to the next. Something wonderful is coming!"
+    cues:
+      - { at: We wait, camera: friends, t2: { head: ahead, pose: hands-back } }
+      - { at: But when, go: fire, camera: wide, light: fire.flames, holds: { candle1: n1, candle2: n2, candle3: n3, candle5: n4, candle6: n5, candle7: n6 } }
+      - { at: The light goes, camera: faces, light: fire.candles, n3: { head: right } }
+
+  - id: silence
+    say: "What do we do on Holy Saturday? We wait quietly, we play loud drums, or we forget about Jesus?"
+    ask:
+      choose:
+        - { text: "We wait quietly", say: "We wait quietly" }
+        - { text: "We play loud drums", say: "we play loud drums" }
+        - { text: "We forget about Jesus", say: "we forget about Jesus" }
+      answer: 1
+      recap: { say: "What do we do on Holy Saturday? We wait quietly, we play loud drums, or we forget about Jesus?", q: "What do we do on Holy Saturday?", cues: [{ at: 0, dad: pockets }, { at: we forget, s1: arms-crossed }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }
+
+  - id: teach
+    say: "We wait quietly! Now you're the teacher. Your class wants to know what Holy Week is. Which sentence goes on the board? A week with no church, a walk with Jesus to Easter, or a trip to the beach?"
+    ask:
+      choose:
+        - { text: "A week with no church.", say: "A week with no church" }
+        - { text: "A walk with Jesus to Easter.", say: "a walk with Jesus to Easter" }
+        - { text: "A trip to the beach.", say: "a trip to the beach" }
+      answer: 2
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? Holy Week starts on Christmas."
+        q: "True or false? Holy Week starts on Christmas."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: on Christmas, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+
+  - id: taught
+    say: "Your class learned it! You're a great teacher."
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: "Let's remember! Five quick questions."
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: stand, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: "Great remembering! This Holy Week, do something kind for someone, just like Jesus did. See you next time!"
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: This Holy, dad: point, kid: hands-back }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: matthew, label: The Bible, url: "https://bible.usccb.org/bible/matthew/21" }
+  - { id: john13, label: The Bible, url: "https://bible.usccb.org/bible/john/13" }
+  - { id: john19, label: The Bible, url: "https://bible.usccb.org/bible/john/19" }
+  - { id: ccc635, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P1R.HTM" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+  - { id: palm, label: "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Palm Sunday", url: "https://mci.archpitt.org/liturgy/Palm_Sunday.html" }
+  - { id: week, label: "Metropolitan Cantor Institute: Great and Holy Week", url: "https://mci.archpitt.org/liturgy/Great_Week.html" }
+
+claims:
+  - says: Jesus rode into Jerusalem on a donkey, and the people spread cloaks and branches on the road.
+    in: [quote-1, explain-1, hosanna]
+    quotes:
+      - { from: matthew, cite: "Matthew 21:8", text: "others cut branches from the trees and strewed them on the road" }
+      - { from: matthew, cite: "Matthew 21:9", text: "Hosanna to the Son of David" }
+      - { from: palm, cite: Palm Sunday, text: "branches of pussy-willow came to be used" }
+      - { from: cop, cite: "Christ – Our Pascha 222", text: "the children of Jerusalem, who greeted Christ as King" }
+  - says: At the Last Supper Jesus washed his apostles' feet and gave us the Eucharist.
+    in: [lead-2, quote-2, explain-2, feet]
+    quotes:
+      - { from: john13, cite: "John 13:15", text: "as I have done for you, you should also do" }
+      - { from: john13, cite: "John 13:14", text: "you ought to wash one another’s feet" }
+      - { from: week, cite: Great and Holy Week, text: "one which inaugurates the mystery of the Eucharist" }
+  - says: Jesus died on the cross on Good Friday to save us. Byzantine Catholics venerate the Shroud that day.
+    in: [lead-3, quote-3, explain-3, good]
+    quotes:
+      - { from: john19, cite: "John 19:30", text: "It is finished." }
+      - { from: cop, cite: "Christ – Our Pascha 235", text: "as a sign of Christ’s death" }
+    note: In Ukrainian the Shroud is called the plashchanytsia. Roman Catholics venerate the cross at the Good Friday liturgy.
+  - says: On Holy Saturday the Church keeps watch at the tomb. That night the Easter Vigil begins with the new fire.
+    in: [quote-4, explain-4, silence]
+    quotes:
+      - { from: ccc635, cite: CCC 635, text: "Today a great silence reigns on earth, a great silence and a great stillness." }
+      - { from: week, cite: Great and Holy Week, text: "we remember the time our Lord spent in the tomb" }

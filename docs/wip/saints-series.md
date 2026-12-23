@@ -1,8 +1,7 @@
 # Saints series (plan)
 
-**Status:** first group ("Friends of Jesus") drafted, Dec 22, 2026. He chose the five groups, and to keep the 15 saint lessons in Church history: this
-series uses *different* saints. The saints below are a draft for him to change.
-**Next step:** he looks at John, Andrew and Thomas again, and at James, Martha and Mary Magdalene for the first time.
+**Status (Dec 23, 2026):** the first group, "Friends of Jesus", is approved, all six. Saint Thomas is live, and so is the Saints section.
+**Next step:** `docs/wip/saints-handoff.md` (send the other five, then the next three saints).
 
 West, then East, back and forth. \* = no figure of their own found yet: search again, then make one.
 

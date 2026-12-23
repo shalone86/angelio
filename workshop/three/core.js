@@ -503,7 +503,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -512,7 +512,7 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
     }
@@ -689,10 +689,10 @@
       }
       // glows always face the camera
       scene.traverse((o) => { if (o.userData.billboard) faceCam(o, scene); });
-      if (set.tick) set.tick(t, idle);
+      if (set.tick) set.tick(t, idle, t, cast);
       if (here) {
         here.scene.traverse((o) => { if (o.userData.billboard) faceCam(o, here.scene); });
-        if (here.set.tick) here.set.tick(t, idle, t - st.placeAt);
+        if (here.set.tick) here.set.tick(t, idle, t - st.placeAt, cast);   // `cast`: so a place can follow someone (the donkey under its rider)
       }
       for (const [thing, h] of Object.entries(st.holds)) {
         const obj = props[thing]?.group ?? (here ? here.set.held?.[thing] : null) ?? set.held?.[thing];
@@ -1080,6 +1080,8 @@
   }
   /** The white shine in each eye of a still figure (the thumbnails): [{ x, y, z, w, h }] in his voxels, the middle of each
    *  shine. The highest pair of eyes is his own; a baby in someone's arms, lying on his side, has one block over the other. */
+  /** The cross of ashes: small squares across (x) and up (y) from the middle of the forehead; 1 dark, 0 smudged. */
+  const ASH_V = 0.17, ASH = [[0, 2, 1], [0, 1, 1], [0, 0, 1], [0, -1, 1], [0, -2, 0], [-1, 1, 1], [1, 1, 1], [-2, 1, 0], [2, 1, 1], [1, 0, 0], [-1, -1, 0]];
   function eyeShines(cells, eyes) {
     const e = String(eyes || "#2a1a10").toLowerCase(), has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`)), out = [], blobs = [];
     const open = new Map(cells.filter((c) => String(c[3]).toLowerCase() === e && !has.has(`${c[0]},${c[1]},${c[2] + 1}`)).map((c) => [`${c[0]},${c[1]},${c[2]}`, c]));
@@ -1099,7 +1101,9 @@
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
     let frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     // `bob: true` on a cast entry: his idle moves (a flame) but the head never dips, so each frame is followed by its bob
-    if (opts.bob) { const g = grownUp(frames[0], opts.eyes); frames = frames.flatMap((f) => [f, bobOf(f, opts.eyes, g) ?? f]); }
+    // (not when his file already dips it: twice sinks him into the floor, his note, Dec 23)
+    const eyeTop = (f) => Math.max(...f.filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()).map((c) => c[1])), dips = frames.length > 1 && frames.some((f) => eyeTop(f) !== eyeTop(frames[0]));
+    if (opts.bob && !dips) { const g = grownUp(frames[0], opts.eyes); frames = frames.flatMap((f) => [f, bobOf(f, opts.eyes, g) ?? f]); }
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
     const tall = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const V = FIG_V * size * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1), geo = new THREE.BoxGeometry(V, V, V), m4 = new THREE.Matrix4(), col = new THREE.Color();
@@ -1166,6 +1170,8 @@
         if (flat) shine.visible = false; else lids.push(lid);
         eyeList.push(eye);
       }
+      // Ash Wednesday (`ash: true` on a cast entry): a small smudged cross of ashes on the forehead, over the eyes, riding on the head
+      if (opts.ash) for (const [x, y, k] of ASH) { const m = new THREE.Mesh(plane, flatMat(k ? "#3c3734" : "#5a504a", 2)); m.scale.set(ASH_V * big * V, ASH_V * big * V, 1); m.position.set((xmid + x * ASH_V * big) * V, (ymid + (1 + y * ASH_V) * big - oy) * V, (zf + 0.5 - oz) * V + 0.02 * V); m.userData.ignoreBounds = true; host.add(m); }
     }
     /** The look of the eyes: "sad" (tilted, with a tear running down) or the everyday eye. t moves the tear. */
     function eyes(mode, t) {
@@ -1791,9 +1797,12 @@
     const a = ANIMALS[id], group = new THREE.Group(), body = new THREE.Group(), parts = {}, unitBox = new THREE.BoxGeometry(1, 1, 1);
     const mat = (col, glow) => mats[col + glow] ??= new THREE.MeshLambertMaterial(glow ? { color: col, emissive: col, emissiveIntensity: 0.6 } : { color: col });
     group.add(body); body.scale.setScalar(a.unit * size);
-    for (const [w, h, d, x, y, z, col, glow, part] of a.boxes) {
+    // a rabbit's boxes name no parts: its back feet, front paws and ears are found by where they are
+    const RABBIT = { back: [0, 0.7, -0.5], front: [0, 1.0, 1.1], ears: [0, 4.05, 0.85] };
+    for (const [w, h, d, x, y, z, col, glow, named] of a.boxes) {
       const m = new THREE.Mesh(unitBox, mat(col, glow)); m.scale.set(w, h, d); m.castShadow = a.move !== "fly";
-      const piv = part && a.parts[part];
+      const part = named || (a.move === "hop" ? (y === 0 ? (z < 0 ? "back" : "front") : y >= 4 ? "ears" : null) : null);
+      const piv = part && (a.parts[part] || RABBIT[part]);
       if (piv) {
         if (!parts[part]) { parts[part] = new THREE.Group(); parts[part].position.set(...piv); body.add(parts[part]); }
         m.position.set(x - piv[0], y + h / 2 - piv[1], z - piv[2]); parts[part].add(m);
@@ -1818,7 +1827,7 @@
   };
   // animals:end
   // Each goes from `from` to `to` ([x, y, z]) every `every` seconds, the first time after `first`, then waits out of
-  // sight; keep their lanes clear of the people's marks. is: an id above (cat-a, cat-b, rabbit-a, rabbit-c, bird-b, bird-c).
+  // sight; keep their lanes clear of the people's marks. across: true when both ends are outside the picture (no growing in and out). is: an id above (cat-a, cat-b, rabbit-a, rabbit-c, bird-b, bird-c).
   // Walkers swing their legs and tail, rabbits hop, birds open their wings and flap. Returns tick(idle) for the set's tick.
   function critters(THREE, scene, list) {
     const mats = {};
@@ -1838,21 +1847,31 @@
         if (!c.g.visible) continue;
         const u = k / c.takes, P = c.parts;
         let y = lerp(c.from[1], c.to[1], u);
-        c.g.scale.setScalar(Math.min(1, u * 8 + 0.001, (1 - u) * 8 + 0.001));               // it grows in and out, never a sudden blink
+        c.g.scale.setScalar(c.across ? 1 : Math.min(1, u * 8 + 0.001, (1 - u) * 8 + 0.001));   // it grows in and out, never a sudden blink; `across`: both ends are out of the picture, so it just comes and goes
+        let go = u;
         if (c.move === "fly") {
           y += Math.sin(idle * 1.7) * 0.07;
           const f = Math.sin(idle * 14) * 0.7;                                              // wings out to the sides, beating
           if (P.wingL) { P.wingL.rotation.z = -Math.PI / 2 - f; P.wingL.scale.set(1, 1.7, 1); }
           if (P.wingR) { P.wingR.rotation.z = Math.PI / 2 + f; P.wingR.scale.set(1, 1.7, 1); }
         } else if (c.move === "hop") {
-          const hops = Math.max(1, Math.round(c.dist / 0.45)), h = Math.min(1, ((u * hops) % 1) * 1.5);   // a hop, then a little sit
-          y += Math.sin(h * Math.PI) * 0.16; c.body.rotation.x = -Math.cos(h * Math.PI) * (h < 1 ? 0.25 : 0);
+          // a real hop: crouch, push off with the back legs, stretch out in the air, land on the front paws, gather, rest
+          const hops = Math.max(1, Math.round(c.dist / 0.45)), n = Math.min(hops - 1, Math.floor(u * hops)), q = u * hops - n;
+          const ease = (a, b) => { const k = Math.max(0, Math.min(1, (q - a) / (b - a))); return k * k * (3 - 2 * k); };
+          const air = Math.max(0, Math.min(1, (q - 0.16) / 0.52)), up = Math.sin(air * Math.PI), crouch = ease(0, 0.12) - ease(0.12, 0.24) + 0.8 * (ease(0.62, 0.72) - ease(0.74, 0.92));
+          const pitch = -0.34 * (ease(0.1, 0.26) - ease(0.32, 0.5)) + 0.26 * (ease(0.46, 0.62) - ease(0.68, 0.84)), unit = ANIMALS[c.is].unit * (c.size ?? 1);
+          go = (n + air) / hops;                                                             // it moves only while it is in the air
+          y += up * 0.2 + Math.abs(Math.sin(pitch)) * 1.35 * unit;
+          c.body.rotation.x = pitch; c.body.scale.set(unit * (1 + crouch * 0.05), unit * (1 - crouch * 0.14), unit * (1 + up * 0.08));
+          if (P.back) P.back.rotation.x = 1.0 * (ease(0.14, 0.28) - ease(0.36, 0.6));         // kicked out behind, then swung under
+          if (P.front) P.front.rotation.x = 0.75 * (ease(0.14, 0.28) - ease(0.32, 0.46)) - 0.55 * (ease(0.34, 0.5) - ease(0.6, 0.7));   // tucked, then reaching
+          if (P.ears) P.ears.rotation.x = -0.5 * (ease(0.14, 0.34) - ease(0.56, 0.74)) + 0.16 * (ease(0.64, 0.74) - ease(0.78, 0.95));  // blown back, then a flop
         } else {
           const w = Math.sin(idle * 9); stepLegs(P, w * 0.5);
           if (P.tail) P.tail.rotation.x = -0.15 + Math.sin(idle * 2.3) * 0.2;
           c.body.position.y = Math.abs(w) * 0.008;
         }
-        c.g.position.set(lerp(c.from[0], c.to[0], u), y, lerp(c.from[2], c.to[2], u));
+        c.g.position.set(lerp(c.from[0], c.to[0], go), y, lerp(c.from[2], c.to[2], go));
       }
     };
   }
@@ -2175,5 +2194,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, voxFigure, eyeShines, haloLight, hasHalo, HALO };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO };
 })(typeof window !== "undefined" ? window : globalThis);

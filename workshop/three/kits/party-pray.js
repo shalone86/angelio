@@ -8,7 +8,7 @@
 //     [0, hop]            hops, landing on the beat; [0, hop, b]: on the other beats, so not everybody hops at once
 //     [0, clap] [0, sway] [0, step] [0, twirl] [0, wave] [0, look] (up at the sky) [0, sit] [0, pray] [0, cross] (the Eastern sign of the cross) [0, still]
 //     [0, watch, mark]    turns to that mark and sways, with a clap now and then
-//     [0, go, mark]       walks there on the beat (a third word: how fast, in meters a second)
+//     [0, go, mark]       walks there on the beat (then: how fast, in meters a second; then the marks it goes by: [38, go, friar, 0.75, [lane-l]])
 //     [0, ring, 1]        all round Sister in a ring, once; -1: the other way
 //     [0, play]           plays the instrument he holds (`plays: bandura | drum | tambourine | basket | rope`)
 //   Everyone ends on the mark where they began, so the end of the song meets its beginning. Less motion asked for (prefers-reduced-motion): a still camera, no petals, no hops.
@@ -58,14 +58,14 @@
   const MARKS = {
     host: at(0, 3.15, 0.03), "bell-rope": at(4.95, -3.55, -0.3),
     // the musicians on their rug, and the friends who come close when the bandura plays
-    bandura: at(-3.05, 2.35, 0.3), drum: at(-4.3, 2.1, 0.4), tambourine: at(-5.45, 2.5, 0.6), "sing-1": at(-4.35, 0.95, 0.25), "sing-2": at(-5.72, 1.0, 0.4),
+    bandura: at(-3.05, 2.35, 0.3), drum: at(-4.42, 2.1, 0.4), tambourine: at(-5.45, 2.5, 0.6), "sing-1": at(-4.27, 0.95, 0.25), "sing-2": at(-5.72, 1.0, 0.4),
     solo: at(-2.95, 3.75, 0.25), "hear-1": at(-4.35, 4.25, 1.0), "hear-2": at(-4.75, 3.45, 1.1), "hear-3": at(-2.0, 4.85, -1.1),
     // behind the ring
-    "back-1": at(-2.45, 1.0, 0.2), "back-2": at(-1.55, 0.78, 0.1), "back-3": at(1.2, 0.95, -0.1),
+    "back-1": at(-2.72, 1.22, 0.2), "back-2": at(-1.62, 1.0, 0.1), "back-3": at(1.02, 0.92, -0.1),
     // the feast table, and the prayer table behind it
     "table-1": at(2.72, 3.5, 0.15), "table-2": at(4.6, 1.95, -0.25), "table-3": at(5.72, 1.85, -0.35), "table-4": at(5.55, 4.15, -0.75),
-    "pray-1": at(2.35, 1.35, 1.85), "pray-2": at(3.98, 1.05, -0.6),
-    friar: at(-5.92, 3.45, 0.55), icon: at(3.05, 1.12), "path-1": at(0.85, -2.95, 0), "path-2": at(0.6, -2.1, 0), "gate-in": at(0, 0.3, 0), "lane-l": at(-2.5, 5.05, 0.2), "lane-r": at(2.5, 5.05, -0.2), "lane-m": at(0.1, 5.5, 0),
+    "pray-1": at(2.35, 1.35, 1.85), "pray-2": at(3.8, 1.4, -0.6),
+    friar: at(-5.92, 3.62, 0.55), "round-1": at(-3.3, 4.85), "round-2": at(-2.9, 5.1), icon: at(3.05, 1.12), "path-1": at(0.85, -2.95, 0), "path-2": at(0.6, -2.1, 0), "gate-in": at(0, 0.3, 0), "lane-l": at(-2.5, 5.25, 0.2), "lane-r": at(2.5, 5.05, -0.2), "lane-m": at(0.1, 5.68, 0),
     rug: at(-4.25, 1.95), gate: at(0, 0.12), feast: at(4.55, 3.05), holy: at(3.05, 0.72),
   };
   for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; MARKS[`ring-${i + 1}`] = at(C[0] + Math.cos(a) * RING, C[1] - Math.sin(a) * RING, [-0.4, -0.15, 0.15, 0.4, 0.2, -0.2][i]); }
@@ -75,11 +75,11 @@
   /** One person's plan as pieces of the song: { b0, b1, what, arg, p0, p1, way, len, f }. */
   function plan(c, marks, solids, beats) {
     const list = c.party || [[0, "sway"]], out = []; let pos = marks[c.mark].pos, face = marks[c.mark].face ?? 0;
-    list.forEach(([b0, what, arg, more], i) => {
+    list.forEach(([b0, what, arg, more, via], i) => {
       const b1 = list[i + 1]?.[0] ?? beats, s = { b0, b1, what, arg, more, p0: pos, p1: pos, f: face };
       if (what === "go") {
         const to = marks[arg]; if (!to) throw new Error(`The party: no mark "${arg}".`);
-        s.way = walkWay(pos, to.pos, solids); s.len = s.way.reduce((n, p, k) => n + Math.hypot(p[0] - (k ? s.way[k - 1][0] : pos[0]), p[1] - (k ? s.way[k - 1][1] : pos[2])), 0);
+        s.way = [...(via || []), arg].reduce(([from, way], m) => { if (!marks[m]) throw new Error(`The party: no mark "${m}".`); return [marks[m].pos, [...way, ...walkWay(from, marks[m].pos, solids)]]; }, [pos, []])[1]; s.len = s.way.reduce((n, p, k) => n + Math.hypot(p[0] - (k ? s.way[k - 1][0] : pos[0]), p[1] - (k ? s.way[k - 1][1] : pos[2])), 0);
         s.p1 = pos = to.pos; s.f = face = to.face ?? 0; s.speed = more ?? 0.75;
       } else if ((what === "watch" || what === "pray" || what === "cross") && marks[arg]) s.f = Math.atan2(marks[arg].pos[0] - pos[0], marks[arg].pos[2] - pos[2]);
       out.push(s);
@@ -145,7 +145,7 @@
       vertexShader: "varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); mv.xyz += normalize(-mv.xyz) * 0.25; gl_Position = projectionMatrix * mv; }", fragmentShader: "uniform vec3 color; uniform float amt; varying vec2 vUv; void main(){ float d = length(vUv - 0.5) * 2.0; float a = pow(max(0.0, 1.0 - d), 2.2) * amt; gl_FragColor = vec4(color * a, a); }" });
     const glowAt = (x, y, z, size) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), glowMat); m.position.set(x, y, z); m.userData.billboard = true; m.userData.ignoreBounds = true; scene.add(m); lamps.push(m); return m; };
     // ── the gate, the lanterns and the bunting
-    lib("procession-garland-gate", 0.05, 0, 0, 0.1);
+    lib("procession-garland-gate", 0.05, 0, 0.007, 0.1); for (const x of [-1.3, 1.3]) { solids.push([x, 0.1, 0.5, 0.5, 2.4]); names.push("a post of the gate"); }
     const LS = 0.051; for (const s of [-1, 1]) { lib("procession-lantern-string", LS, s * 3.35, 0, 0.12, 0, { emissive: new THREE.Color("#5a3a10") }); lib("belltower-feast-bunting", 0.05, s * 6.0, 0, 0.3, -s * 0.5); for (let i = 0; i < 7; i++) glowAt(s * 3.35 + (i - 3) * 8 * LS, (30 + Math.abs(i - 3) * 1.4) * LS, 0.16, 0.95); }
     // ── a woven rug for the musicians: red, with a border and diamonds
     const R = fineLayer(0.05); for (let x = 0; x < 68; x++) for (let z = 0; z < 48; z++) { const e = Math.min(x, z, 67 - x, 47 - z), X = mod(x - 34, 16), Z = mod(z - 24, 16), d = Math.abs(X - 8) + Math.abs(Z - 8); if (e === 0 && (x + z) % 2 && (x < 1 || x > 66)) continue;
@@ -171,7 +171,7 @@
     { const S = 0.0125, v = PROPS["prayer-candles"]?.vox?.(), g = PROPS["prayer-candles"]?.(THREE, { spec: { size: S } })?.group; if (g) { g.position.set(hx, ht, hz + 0.14); scene.add(g); const tops = new Map(); for (const [x, y, z] of v.m.values()) if (y > 6) tops.set(`${x},${z}`, Math.max(y, tops.get(`${x},${z}`) || 0)); for (const [at2, y] of tops) { const [x, z] = at2.split(",").map(Number); light(hx + (x + 0.5) * S, ht + (y + 1) * S, hz + 0.14 + (z + 0.5) * S, 0.8); } glowAt(hx, ht + 0.24, hz + 0.16, 0.8); } }
     // two brass candlesticks on the feast table
     for (const x of [fx - 0.24, fx + 0.42]) { const z = fz - 0.3; F.box(x - 0.05, top, z - 0.05, x + 0.05, top + 0.02, z + 0.05, GOLD[1]); F.box(x - 0.015, top + 0.02, z - 0.015, x + 0.015, top + 0.12, z + 0.015, GOLD[0]); F.box(x - 0.035, top + 0.12, z - 0.035, x + 0.035, top + 0.14, z + 0.035, GOLD[2]); F.box(x - 0.02, top + 0.14, z - 0.02, x + 0.02, top + 0.3, z + 0.02, "#f8f0d8"); light(x, top + 0.3, z); glowAt(x, top + 0.33, z, 0.55); }
-    lib("lesson-holy-water-font", 0.02, -1.95, 0, 0.42, 0.2); solids.push([-1.95, 0.42, 0.42, 0.42, 0.65]); names.push("the holy water font");
+    lib("lesson-holy-water-font", 0.02, -2.3, 0, 0.36, 0.2); solids.push([-2.3, 0.36, 0.42, 0.42, 0.65]); names.push("the holy water font");
     // ── petals on the paving: a loose wreath round the ring, a few by the gate
     const G = fineLayer(0.04); for (let i = 0; i < 210; i++) { const a = hash(i, 1) * Math.PI * 2, r = 2.28 + (hash(i, 2) - 0.5) * 0.5, x = i < 150 ? C[0] + Math.cos(a) * r : (hash(i, 3) - 0.5) * 9, z = i < 150 ? C[1] + Math.sin(a) * r : 0.4 + hash(i, 4) * 5.6; G.set(G.r(x), 0, G.r(z), ["#f0a0b8", "#fbf6ee", "#f4c8d4", "#e8748c", "#f0d060"][i % 5]); if (i % 3 === 0) G.set(G.r(x) + 1, 0, G.r(z), ["#f4c8d4", "#fbf6ee"][i % 2]); }
     { const m = G.mesh(THREE, { cast: false }); m.scale.y = 0.2; m.position.y = 0.004; scene.add(m); }
@@ -186,18 +186,19 @@
     const rope = new THREE.Mesh(new THREE.BoxGeometry(0.03, 1, 0.03), new THREE.MeshLambertMaterial({ color: "#e0cfa0" })); rope.castShadow = true; scene.add(rope); let ringer = null; const ra = new THREE.Vector3(), rb = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     // ── the drum before its drummer; what the others hold goes into their hands (`direct` below)
     { const g = PROPS["hand-drum"](THREE).group, m = MARKS.drum; g.position.set(m.pos[0] + Math.sin(m.face) * 0.46, 0.012, m.pos[2] + Math.cos(m.face) * 0.46); scene.add(g); }
-    const HELD = { bandura: ["bandura", [-0.1, 0.02, 0.03], -0.95], tambourine: ["tambourine", [0, 0.2, 0.05], 0], };
+    const HELD = { bandura: ["bandura", [-0.1, 0.02, 0.05], -1.05], tambourine: ["tambourine", [-0.1, 0.19, 0.135], 0], };
     const give = (a, c) => { const g = new THREE.Group(); g.userData.ignoreBounds = true;
-      if (c.plays === "basket") { const b = lib("lesson-bread-basket", 0.02, 0, 0.02, 0.12); if (b) { scene.remove(b); g.add(b); } } else { const [k, p, tilt] = HELD[c.plays], o = PROPS[k](THREE).group; o.position.set(...p); o.rotation.z = tilt; g.add(o); }
+      if (c.plays === "basket") { const b = lib("lesson-bread-basket", 0.02, 0, 0.02, 0.12); if (b) { scene.remove(b); g.add(b); } } else { const [k, p, tilt] = HELD[c.plays], o = PROPS[k](THREE).group; o.position.set(...p); o.rotation.set(k === "bandura" ? 0.3 : 0, 0, tilt); g.add(o); }
       a.hand.add(g); return g; };
     // ── petals in the air: a soft burst on the first beat, then one now and then. One mesh, 56 of them
     const NP = 56, petals = still ? null : new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.012, 0.055), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: new THREE.Color("#40282c") }), NP), M4 = new THREE.Matrix4(), PO = new THREE.Vector3(), QU = new THREE.Quaternion(), EU = new THREE.Euler(), SC = new THREE.Vector3();
     if (petals) { for (let i = 0; i < NP; i++) petals.setColorAt(i, k.set(["#f7a8c0", "#ffffff", "#ffd86a", "#f07a96", "#c8a0f0"][i % 5])); petals.frustumCulled = false; petals.userData.ignoreBounds = true; petals.name = "petals"; scene.add(petals); }
     const fall = (b) => { for (let i = 0; i < NP; i++) { const start = i < 38 ? hash(i, 21) * 7 : 24 + ((i - 38) / (NP - 38)) * 140 + hash(i, 22) * 6, T = 13 + hash(i, 23) * 8, x = mod(b - start, song?.beats || 192), u = x / T, on = u < 1.35 ? 1 : 0, a = i * 2.4, q2 = Math.min(1, u);
       PO.set((hash(i, 24) - 0.5) * 10 + Math.sin(x * 0.5 + a) * 0.35 * (1 - q2 * 0.5), Math.max(0.014, 4.3 - q2 * 4.3), 0.7 + hash(i, 25) * 5 + Math.cos(x * 0.4 + a) * 0.25); const live = u < 1 ? 1 : 0; EU.set(Math.sin(x * 0.7 + a) * 1.1 * live, a + q2 * 3, Math.cos(x * 0.6 + a) * 0.9 * live); SC.setScalar(on * smooth(x / 1.5) * (1 - smooth((u - 1.15) / 0.2)) || 0.0001); petals.setMatrixAt(i, M4.compose(PO, QU.setFromEuler(EU), SC)); } petals.instanceMatrix.needsUpdate = true; };
-    // ── animals: a cat strolls by in front, birds cross the evening sky, a lamb by the musicians nods to the beat
-    const walkers = critters?.(THREE, scene, [{ is: "cat-a", from: [-6.6, 0, 6.15], to: [6.6, 0, 6.15], first: 14, every: 47, speed: 0.55 }, { is: "bird-b", from: [-9, 4.1, -2.5], to: [9, 4.6, -3.2], first: 5, every: 31 }, { is: "bird-c", from: [9, 3.9, -2.8], to: [-9, 4.5, -2.2], first: 7, every: 31 }, { is: "rabbit-a", from: [-5.4, 0, -1.2], to: [-3.1, 0, -1.1], first: 20, every: 38 }]);
-    const lamb = root.LessonCore.animal?.(THREE, "sheep-a", { size: 0.8 }); if (lamb) { lamb.group.position.set(-5.6, 0, 4.35); lamb.group.rotation.y = 1.0; scene.add(lamb.group); solids.push([-5.6, 4.35, 0.6, 0.6, 0.6]); names.push("the lamb"); }
+    // ── animals: a cat strolls by in front, then a rabbit hops the other way; birds cross the evening sky; a lamb by the musicians nods to the beat
+    const walkers = critters?.(THREE, scene, [{ is: "cat-a", from: [-5.85, 0, 6.15], to: [5.85, 0, 6.15], first: 14, every: 47, speed: 0.55, across: true }, { is: "rabbit-a", from: [5.85, 0, 6.3], to: [-5.85, 0, 6.3], first: 39, every: 47, across: true },
+      { is: "bird-b", from: [-14, 4.1, -2.5], to: [14, 4.6, -3.2], first: 5, every: 31, across: true }, { is: "bird-c", from: [14, 3.9, -2.8], to: [-14, 4.5, -2.2], first: 9, every: 43, across: true }]);
+    const lamb = root.LessonCore.animal?.(THREE, "sheep-a", { size: 0.8 }); if (lamb) { lamb.group.position.set(-5.65, 0, 4.75); lamb.group.rotation.y = 1.0; scene.add(lamb.group); solids.push([-5.65, 4.75, 0.6, 0.6, 0.6]); names.push("the lamb"); }
     if (scene.children?.length) for (const o of scene.children) if (o.isLight) { if (o.isHemisphereLight) { o.color.set("#ffe9dc"); o.groundColor.set("#a88f86"); o.intensity = 0.6; } else if (o.isDirectionalLight) { o.color.set("#ffdcae"); o.intensity = 0.56; } }
     return { ...base, still, solids, solidNames: names, marks: { ...base.marks, ...MARKS },
       shots: ((S) => (still ? Object.fromEntries(Object.keys(S).map((n) => [n, S.wide])) : S))({ sister: { pos: [0.45, 2.45, 9.1], look: [0.05, 1.1, 2.4] }, wide: { pos: [0.1, 3.3, 12.7], look: [0, 1.55, 1.6] }, music: { pos: [-0.5, 2.75, 9.6], look: [-3.0, 1.1, 2.2] }, table: { pos: [2.2, 2.5, 8.6], look: [2.95, 1.0, 1.9] } }),

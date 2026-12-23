@@ -51,7 +51,7 @@
     for (const o of scene.children.filter((o) => (is(o, 4.4, 2.4) && Math.abs(o.position.x - tx) < 0.01) || is(o, 1.0, 1.3) || is(o, 0.96, 1.26))) { if (is(o, 0.96, 1.26)) o.visible = false; else scene.remove(o); }
     const ROCK = "#9a8e7a", IN = "#b8a07c";
     for (const s of [-1, 1]) box(1.7, 2.4, 2.0, ROCK, tx + s * 1.35, 1.2, tz - 0.6);
-    box(1.0, 1.1, 2.0, ROCK, tx, 1.85, tz - 0.6); box(1.0, 1.3, 0.3, IN, tx, 0.65, tz - 1.35, { recv: false }); box(1.0, 0.02, 1.7, "#a08a68", tx, 0.012, tz - 0.4, { cast: false });
+    box(1.0, 1.107, 2.0, ROCK, tx, 1.8465, tz - 0.6); box(1.0, 1.3, 0.3, IN, tx, 0.65, tz - 1.35, { recv: false }); box(1.0, 0.02, 1.7, "#a08a68", tx, 0.012, tz - 0.4, { cast: false });
     for (const s of [-1, 1]) box(0.02, 1.3, 1.6, "#a8906c", tx + s * 0.49, 0.65, tz - 0.4, { cast: false });
     box(0.94, 0.32, 0.5, "#cdbb9a", tx, 0.16, tz - 0.94); box(0.94, 0.05, 0.56, "#dccbaa", tx, 0.345, tz - 0.93);
     for (const [x, w, h, c] of [[-0.2, 0.34, 0.08, "#fbf8ee"], [-0.18, 0.28, 0.14, "#f1ecdc"], [0.26, 0.2, 0.1, "#ffffff"]]) box(w, h, 0.24, c, tx + x, 0.37 + h / 2, tz - 0.9 - h * 0.1, { cast: false });
@@ -285,7 +285,7 @@
     // flowers beside it, and round bushes and trees
     for (let i = 0; i < 40; i++) { const s = i & 1 ? 1 : -1, x = 0.15 + s * (1.2 + hash(i, 31) * 0.35), z = -2.3 + hash(i, 32) * 6.2;
       if ([[-1.1, -2.1], [1.4, -2.1], [-1.7, 0.25], [-1.3, 0.05], [-0.9, -0.15], [2.0, 0.25], [1.6, 0.05], [1.2, -0.15]].some(([a, b]) => Math.hypot(x - a, z - b) < 0.5)) continue;   // none where someone stands or walks
-      box(0.06, 0.13, 0.06, night ? "#3f6a4a" : "#4f8a45", x, 0.065, z, { cast: false }); box(0.11, 0.08, 0.11, ["#ffffff", "#f2a0b4", "#ffe07a", "#e8604e"][i % 4], x, 0.16, z, { cast: false }); }
+      box(0.06, 0.13, 0.06, night ? "#3f6a4a" : "#4f8a45", x, 0.065, z, { cast: false }); box(0.11, 0.08, 0.11, ["#ffffff", "#f2a0b4", "#ffe07a", "#e8604e"][i % 4], x, 0.16 + i * 0.0012, z, { cast: false }); }
     const tree = (x, z, s) => { box(0.26 * s, 1.4 * s, 0.26 * s, "#5a4030", x, 0.7 * s, z); for (const [dx, y, dz, k] of [[0, 1.7, 0, 1.4], [-0.5, 1.5, 0.2, 0.9], [0.5, 1.6, -0.1, 1.0], [0.1, 2.3, 0, 0.9]]) box(k * s, k * 0.7 * s, k * s, night ? (y > 2 ? "#3a6248" : "#2f543e") : (y > 2 ? "#6cae54" : "#5c9c48"), x + dx * s, y * s, z + dz * s); };
     tree(-4.4, -4.4, 1.15); tree(4.9, -5.2, 1.3); tree(-9.3, -3.2, 1.0); tree(9.6, -2.6, 1.1);
     if (night) {

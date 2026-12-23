@@ -131,7 +131,7 @@
     box(WW, S0, 0.3, WALL, wx, S0 / 2, WZ, { recv: false }); box(WW, H - S1, 0.3, WALL, wx, (H + S1) / 2, WZ, { recv: false }); box(WW + 0.14, 0.06, 0.36, "#b8ac94", wx, S0 + 0.03, WZ + 0.01, { recv: false });
     box(0.05, S1 - S0, 0.05, "#3a3028", wx, (S0 + S1) / 2, WZ, { cast: false }); if (night) box(0.14, 0.14, 0.04, "#eef0ff", wx + 0.14, 1.9, WZ - 5, { cast: false, recv: false, emissive: new THREE.Color("#eef0ff") });
     box(0.3, H, 4.6, "#c4b8a0", -HX - 0.15, H / 2, 0.2, { recv: false }); box(0.3, H, 4.6, "#c4b8a0", HX + 0.15, H / 2, 0.2, { recv: false });
-    for (let i = 0; i < 40; i++) { const x = -HX + 0.2 + hash(i, 53) * (2 * HX - 0.4), y = 0.1 + hash(i, 54) * (H - 0.3); if (Math.abs(x - wx) < 0.6 && y > S0 - 0.2 && y < S1 + 0.2 || Math.abs(x + 0.9) < 0.45 && y > 1.2 && y < 2.3) continue; box(0.24 + hash(i, 51) * 0.3, 0.14 + hash(i, 52) * 0.12, 0.05, STONE[i % 4], x, y, WZ + 0.16, { cast: false, recv: false }); }
+    for (let i = 0; i < 40; i++) { const x = -HX + 0.2 + hash(i, 53) * (2 * HX - 0.4), y = 0.1 + hash(i, 54) * (H - 0.3); if (Math.abs(x - wx) < 0.6 && y > S0 - 0.2 && y < S1 + 0.2 || Math.abs(x + 0.9) < 0.45 && y > 1.2 && y < 2.3) continue; box(0.24 + hash(i, 51) * 0.3, 0.14 + hash(i, 52) * 0.12, 0.05, STONE[i % 4], x, y, i * 0.0005 - 0.01 + WZ + 0.16, { cast: false, recv: false }); }
     for (let i = 0; i < 4; i++) box(2 * HX, 0.14, 0.16, "#5e3a1e", 0, H - 0.07, -1.5 + i * 0.95, { cast: false, recv: false }); box(2 * HX + 0.3, 0.1, 4.6, "#8a7a5a", 0, H + 0.05, 0.2, { cast: false, recv: false });
     // the plank bed along the left wall, with a straw mattress, a gray blanket and a small pillow
     const bx = -1.75;

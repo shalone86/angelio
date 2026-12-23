@@ -47,7 +47,7 @@
     const glowing = (c) => ({ cast: false, emissive: new THREE.Color(c) });
     // the street: cobbles, and a pavement at the front where the children stand
     box(18, 0.1, 9, "#6a6a72", 0, -0.05, -1.5, { cast: false });
-    for (let i = 0; i < 160; i++) box(0.34, 0.012, 0.22, hash(i, 1) < 0.5 ? "#7a7a84" : "#5e5e68", -8 + hash(i, 2) * 16, 0.006, -5 + hash(i, 3) * 6.4, { cast: false });
+    for (let i = 0; i < 160; i++) box(0.34, 0.012, 0.22, hash(i, 1) < 0.5 ? "#7a7a84" : "#5e5e68", -8 + hash(i, 2) * 16, 0.002 + i * 0.00006, -5 + hash(i, 3) * 6.4, { cast: false });
     box(18, 0.16, 2.0, "#9a948a", 0, 0.08, 2.3, { cast: false });
     // the houses across the street are his (props `{ kit: model }` on marks h1..h5); a dark lane behind them
     box(18, 0.1, 4, "#4a4a54", 0, -0.04, -7.6, { cast: false });
