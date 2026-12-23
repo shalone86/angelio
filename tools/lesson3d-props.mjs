@@ -194,6 +194,7 @@ export const LESSON3D_PROPS = {
   "belief-drawings-two": { slug: "lesson-belief-drawings-two", file: "party-believe.js", needs: ["how-we-live.js", "party.js"] },
   "paper-lantern": { slug: "lesson-paper-lantern", file: "party-pray.js", needs: ["how-we-live.js", "party.js"] },
   "party-balloon": { slug: "lesson-party-balloon", file: "party-believe.js", needs: ["how-we-live.js", "party.js"] },
+  "parish-pony": { slug: "lesson-parish-pony", file: "party-live.js", needs: ["how-we-live.js", "party.js"] },
   "gubbio-wolf": { slug: "lesson-gubbio-wolf", file: "party-live.js", needs: ["how-we-live.js", "party.js"] },
   "wheelchair": { slug: "lesson-wheelchair", file: "party-live.js", needs: ["how-we-live.js", "party.js"] },
   "portative-organ": { slug: "lesson-portative-organ", file: "party-live.js", needs: ["how-we-live.js", "party.js"] },

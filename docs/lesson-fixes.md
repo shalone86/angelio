@@ -8,6 +8,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   first. No generic stand-in when the real one exists (Augustine).
 - Nobody stands or walks inside people or furniture (collide check). Figures are the same size.
 - In a party or a dance nobody goes through anybody, a ribbon pole or a fountain: run `node tools/party-crowd-check.cjs <course>-3d/party <port>` (What We Believe party, Dec 23).
+- A big animal near the camera needs a true shape, but no more detail than the ones beside it: the parade horse was too plain, then too detailed (`parish-pony`, How We Live party, Dec 23).
 - Use his walk and prayer poses.
 - A priest at the altar: on a step so he is seen over it, in his arms-out prayer pose (`priest-mass-orans`, arms at the
   shoulders, one voxel under where `his_pray` puts them), a red missal open on the altar before him.

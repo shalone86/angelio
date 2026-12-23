@@ -834,7 +834,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (685)
+## Props (686)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -1245,7 +1245,7 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-latin-ambo`: Latin church: ambo (3D kit name `latin-ambo`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-bishop-chair`: Latin church: bishop's chair (3D kit name `latin-bishop-chair`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-credence`: Latin church: credence table (3D kit name `latin-credence`) (built in code; Watch & Sing 3D lessons)
-- `lesson-latin-parish`: Latin parish church (3D kit name `latin-parish`) (built in code; Lesson: Pentecost: the Church Is Born (history-3d), Lesson: The Our Father (pray-3d), Lesson: The Sign of the Cross (pray-3d), Lesson: What Is Holy Week? (celebrate-3d), Lesson: What Is the Church? (believe-3d), Lesson: Why Are There Sinners in the Church? (believe-3d), Watch & Sing 3D lessons)
+- `lesson-latin-parish`: Roman Catholic church (Latin parish church) (3D kit name `latin-parish`) (built in code; Lesson: Pentecost: the Church Is Born (history-3d), Lesson: The Our Father (pray-3d), Lesson: The Sign of the Cross (pray-3d), Lesson: What Is Holy Week? (celebrate-3d), Lesson: What Is the Church? (believe-3d), Lesson: Why Are There Sinners in the Church? (believe-3d), Watch & Sing 3D lessons)
 - `lesson-latin-priest-chair`: Latin church: priest's chair (3D kit name `latin-priest-chair`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-sanctuary-lamp`: Latin church: sanctuary lamp (3D kit name `latin-sanctuary-lamp`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-statue-jesus`: Latin church: Jesus statue (built in code; Watch & Sing 3D lessons)
@@ -1272,6 +1272,7 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-palm-branch`: Palm branch (3D kit name `palm-branch`) (built in code; Watch & Sing 3D lessons)
 - `lesson-pancake-stack`: Stack of pancakes (3D kit name `pancake-stack`) (built in code; Watch & Sing 3D lessons)
 - `lesson-paper-lantern`: Paper lantern (3D kit name `paper-lantern`) (built in code; Watch & Sing 3D lessons)
+- `lesson-parish-pony`: Parish pony (3D kit name `parish-pony`) (built in code; Watch & Sing 3D lessons)
 - `lesson-party-balloon`: Balloon (3D kit name `party-balloon`) (built in code; Watch & Sing 3D lessons)
 - `lesson-party-star`: Star singer's star (3D kit name `party-star`) (built in code; Watch & Sing 3D lessons)
 - `lesson-paschal-candle`: Easter candle (Paschal candle) (built in code; Watch & Sing 3D lessons)
