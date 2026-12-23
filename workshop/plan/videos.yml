@@ -373,9 +373,9 @@ videos:
   - {id: the-our-father, title: "The Our Father", course: pray, status: done, lesson: pray-3d/04-the-our-father, note: "approved Dec 23, 2026"}
   - {id: the-hail-mary, title: "The Hail Mary", course: pray, status: done, lesson: pray-3d/05-the-hail-mary, note: "approved Dec 23, 2026"}
   - {id: the-glory-be, title: "The Glory Be", course: pray, status: done, lesson: pray-3d/06-the-glory-be, note: "approved Dec 23, 2026"}
-  - {id: the-jesus-prayer, title: "The Jesus Prayer", course: pray, status: todo}
-  - {id: the-rosary, title: "The Rosary", course: pray, status: todo}
-  - {id: morning-and-night-prayers, title: "Morning and Night Prayers", course: pray, status: todo}
+  - {id: the-jesus-prayer, title: "The Jesus Prayer", course: pray, status: done, lesson: pray-3d/07-the-jesus-prayer, note: "approved Dec 23, 2026"}
+  - {id: the-rosary, title: "The Rosary", course: pray, status: done, lesson: pray-3d/08-the-rosary, note: "approved Dec 23, 2026"}
+  - {id: morning-and-night-prayers, title: "Morning and Night Prayers", course: pray, status: done, lesson: pray-3d/09-morning-and-night-prayers, note: "approved Dec 23, 2026"}
   - id: what-are-the-stations-of-the-cross
     title: "The Stations of the Cross"
     course: pray
