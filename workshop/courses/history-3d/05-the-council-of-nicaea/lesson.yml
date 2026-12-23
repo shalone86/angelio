@@ -1,0 +1,332 @@
+# The Early Church, lesson 5, a 3D click-along (Dec 2026). Home base is Grandpa's study. It cuts away to the harbor of Alexandria, the lake
+# town of Nicaea, the great hall of the council, one candle lighting another, and a Latin and a Byzantine parish praying the Creed today.
+# Arius is a man who was mistaken, not a monster. The bishops say what the Church believes; the emperor only invites and listens.
+# No intro or outro. Computer voice.
+title: "The Council of Nicaea and the Creed"
+slug: the-council-of-nicaea
+status: draft
+course: history-3d
+number: 5
+excerpt: >-
+  Is Jesus truly God? Long ago, bishops came by ship, by donkey and on foot to say what the Church believes. How we got the Creed, and why we still pray it. For kids.
+watch_id: history-nicaea-3d
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, christmas, after-christmas, life-of-jesus, ascension, pentecost, risen, the-church, how-we-live, mercy, sacraments, mary, heaven-home, doing-good, how-we-pray, hail-mary, jesus-prayer, the-rosary, history, peter-paul, nicaea]
+kicker: The Early Church · Lesson 5
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { "not made, of": "not made. Of" }   # a clear pause: without it he said "not made of the same substance", the opposite
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  title: "The Council of Nicaea"
+  cam: [0.0, 0.12, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: gospel-throne, scale: 1.3, pos: [0, -0.1, 0.05] }
+    - { figure: saint-nicholas-idle, size: 1.75, pos: [-1.42, 0, 0], face: 0.4, look: { eyes: "#2a1a10", skin: "#c89060" } }
+    - { kit: thumb-halo, v: 0.21875, pos: [-1.42, 0, 0], face: 0.4 }
+    - { figure: early-bishop-idle, size: 1.75, pos: [1.42, 0, 0], face: -0.4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", chasuble: "#2f6f9a" } }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e07a3a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8b030", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f9a58", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "What We Believe" }
+  away:
+    alexandria:
+      set: alexandria
+      cast:
+        arius: { body: man-beard, figure: arius-idle, mark: arius, poses: { bless: arius-teach }, pose: bless, look: { hair: "#4a4038", eyes: "#2a1a10", skin: "#b8804e" } }
+        l-1: { body: man, figure: man-idle, mark: a1, pose: arms-crossed, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5e3a26", shirt: "#e8e0cc", belt: "#8a3a2a", shoes: "#5a4030" } }
+        l-2: { body: woman, figure: woman-veil-idle, mark: a2, recolor: { "#f4efe6": "#3f8a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#d8a050", belt: "#7a3a2a", shoes: "#5a4030" } }
+        l-3: { body: child, figure: samuel-idle, mark: a3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
+        f-1: { body: man-beard, figure: joseph-idle, mark: b1, recolor: { "#b8863b": "#4a7a5a", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+        f-2: { body: man-beard, figure: joseph-idle, mark: b2, recolor: { "#b8863b": "#8a4a6a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#8a5a36" } }
+        alexander: { body: man-beard, figure: early-bishop-old-idle, mark: alexander, look: { eyes: "#2a1a10", skin: "#a8703e", chasuble: "#7a4a8a" } }
+        athan: { body: man, figure: athanasius-idle, mark: athanasius, poses: { bless: athanasius-teach }, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
+    lake:
+      set: nicaea-lake
+      cast:
+        rider: { body: man-beard, figure: early-bishop-riding-idle, mark: rider-in, look: { eyes: "#2a1a10", skin: "#d8a878", chasuble: "#3f8a5a" } }
+        one: { body: man-beard, figure: early-bishop-idle, mark: one-in, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", chasuble: "#d88a2a" } }
+        two: { body: man, figure: early-bishop-shaven-idle, mark: two-in, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e8b890", chasuble: "#2f6f9a" } }
+        three: { body: man-beard, figure: early-bishop-idle, mark: three-in, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#c89060", chasuble: "#a83a5a" } }
+        nicholas: { body: man-beard, figure: saint-nicholas-idle, mark: nicholas, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        alex: { body: man-beard, figure: early-bishop-old-idle, mark: alex-in, look: { eyes: "#2a1a10", skin: "#a8703e", chasuble: "#7a4a8a" } }
+        ath-n: { body: man, figure: athanasius-idle, mark: ath-in, poses: { bless: athanasius-teach }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
+    hall:
+      set: council-hall
+      cast:
+        h-l1: { body: man-beard, figure: early-bishop-old-idle, mark: l1, look: { eyes: "#2a1a10", skin: "#a8703e", chasuble: "#7a4a8a" } }
+        h-l3: { body: man-beard, figure: early-bishop-idle, mark: l3, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#c89060", chasuble: "#a83a5a" } }
+        h-l4: { body: man-beard, figure: early-bishop-idle, mark: l4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", chasuble: "#d88a2a" } }
+        h-r1: { body: man-beard, figure: saint-nicholas-idle, mark: r3, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        h-r2: { body: man-beard, figure: early-bishop-idle, mark: r2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080", chasuble: "#c8a03a" } }
+        h-r3: { body: man, figure: early-bishop-shaven-idle, mark: r1, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e8b890", chasuble: "#2f6f9a" } }
+        h-r4: { body: man-beard, figure: early-bishop-old-idle, mark: r4, look: { eyes: "#2a1a10", skin: "#d8a878", chasuble: "#3f8a5a" } }
+        writer: { body: man, figure: early-bishop-shaven-idle, mark: writer, pose: hold-out, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#8a5a3a" } }
+        h-ath: { body: man, figure: athanasius-idle, mark: ath, poses: { bless: athanasius-teach }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
+        emperor: { body: man, figure: man-idle, mark: emperor, recolor: { "#3399cc": skin }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878", shirt: "#6a2a8a", belt: "#e2b444", shoes: "#8a2430" } }   # stands in for `constantine-voxel-idle` of lesson 4
+    candles:
+      set: candle-to-candle
+      cast:
+        nic-c: { body: man-beard, figure: saint-nicholas-hands-idle, mark: left, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        ath-c: { body: man, figure: athanasius-idle, mark: right, halo: add, pose: hold-out, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
+    west:
+      set: creed-west
+      season: white
+      cast:
+        w1: { body: woman, figure: woman-idle, mark: a1, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w2: { body: child, figure: child-idle, mark: a2, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#d84a3a", shoes: "#3a2a20" } }
+        w3: { body: child-girl, figure: child-girl-idle, mark: a3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" } }
+        w4: { body: man-beard, figure: man-beard-idle, mark: a4, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5e3a26", shirt: "#4a8a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w5: { body: man, figure: old-man-idle, mark: b1, poses: { sheet: old-man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w6: { body: man, figure: man-idle, mark: b2, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w7: { body: woman, figure: woman-idle, mark: b3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#8a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w8: { body: woman, figure: old-woman-idle, mark: b4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#b07a4a", dress: "#a83a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    east:
+      set: creed-east
+      cast:
+        e1: { body: man, figure: man-idle, mark: a1, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#7a3a5a", belt: "#3a2820", shoes: "#2e2420" } }
+        e2: { body: child-girl, figure: child-girl-idle, mark: a2, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#4a8ac0", shoes: "#3a2a20" } }
+        e3: { body: child, figure: child-idle, mark: a3, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        e4: { body: woman, figure: woman-idle, mark: a4, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c8503a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e5: { body: woman, figure: woman-idle, mark: b1, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#3f8a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e6: { body: man-beard, figure: man-beard-idle, mark: b2, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#d8a030", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e7: { body: man, figure: old-man-idle, mark: b3, poses: { sheet: old-man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#4a6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e8: { body: woman, figure: woman-idle, mark: b4, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#d8609a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  # 1. Who is Jesus?
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! About three hundred years after Jesus rose from the dead, Christians had a big argument.
+      A priest named Arius said that Jesus was not truly God. Was he right? No, he was mistaken! The Catechism says that the Council of Nicaea confessed that the Son of God is
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: About three, camera: talk, grandpa: stand, kid: stand }
+      - { at: Christians had, go: alexandria, camera: wide }
+      - { at: Was he, camera: card, ease: 5, f-1: hold-out }
+      - { at: No he was, f-1: stand, f-2: hands-back }
+
+  - id: quote-1
+    say: begotten, not made, of the same substance ... as the Father
+    quote: { cite: Catechism 465, highlight: "begotten, not made" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Made means created, like the stars, the trees, and you. But nobody made Jesus! He is God the Son. He was always with God the Father.
+    cues:
+      - { at: 0, camera: wide, ease: 5 }
+      - { at: But nobody, athan: bless, alexander: { head: left } }
+      - { at: He was always, alexander: pray-standing }
+
+  - id: who-q
+    say: "Who is Jesus? An angel, God the Son, or only a wise man?"
+    ask:
+      choose:
+        - { text: "An angel", say: "An angel" }
+        - { text: "God the Son", say: "God the Son" }
+        - { text: "Only a wise man", say: "only a wise man" }
+      answer: 2
+      recap: { say: "Who is Jesus? An angel, God the Son, or only a wise man?", q: "Who is Jesus?", cues: [{ at: 0, grandpa: hands-back, kid: hands-back }, { at: only a, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  # 2. The bishops come to Nicaea
+  - id: lead-2
+    say: >-
+      God the Son! In the year three hundred and twenty-five, Emperor Constantine invited the bishops to a city called Nicaea.
+      They came by ship, by donkey, and on foot, from East and West. About three hundred of them! An Eastern Catholic catechism says that saying our faith together, in the Creed, is
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: They came, go: lake, camera: wide, rider: { walk: rider, speed: 1.1 }, one: { walk: one, speed: 0.9 }, two: { walk: two, speed: 0.7 }, three: { walk: three, speed: 0.8 } }
+      - { at: About three, one: hands-back, nicholas: { head: right } }
+      - { at: An Eastern, camera: card, ease: 5, nicholas: { head: ahead } }
+
+  - id: quote-2
+    say: the sign of unity of Christians in faith
+    quote: { cite: "Christ – Our Pascha 5", highlight: unity of Christians }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Some of them had been in prison for Jesus. Christians have long told that Saint Nicholas was there too! And a young deacon came to help his bishop. His name was Athanasius, and he spoke up bravely for the truth.
+    cues:
+      - { at: 0, camera: wide, ease: 5, two: hands-back, one: stand }
+      - { at: And a young, alex: { walk: alex, speed: 1.3 }, ath-n: { walk: ath, speed: 1.3 } }
+      - { at: and he spoke, ath-n: bless, three: think }
+
+  - id: why-q
+    say: "Why did the bishops come to Nicaea? To race donkeys, to build a ship, or to say what the Church believes about Jesus?"
+    ask:
+      choose:
+        - { text: "To race donkeys", say: "To race donkeys" }
+        - { text: "To build a ship", say: "to build a ship" }
+        - { text: "To say what the Church believes about Jesus", say: "to say what the Church believes about Jesus" }
+      answer: 3
+      recap: { say: "Why did the bishops come to Nicaea? To race donkeys, to build a ship, or to say what the Church believes about Jesus?", q: "Why did the bishops come to Nicaea?", cues: [{ at: 0, grandpa: stand, kid: think }, { at: to build, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  # 3. The Creed
+  - id: lead-3
+    say: >-
+      They met in a great hall, with the book of the Gospels. They listened, they talked, and they prayed. Then they wrote down the faith of the Church, in words we call the Creed. It says that Jesus is
+    cues:
+      - { at: 0, go: hall, camera: wide, holds: { pen: writer }, h-l4: hands-back, h-r3: hands-back }
+      - { at: They listened, h-l3: think, h-ath: bless }
+      - { at: they talked, h-r2: hold-out, h-l4: stand }
+      - { at: and they prayed, h-ath: pray-standing, h-l1: pray-standing, h-l3: pray-standing, h-l4: pray-standing, h-r2: pray-standing, h-r3: pray-standing, h-r4: pray-standing, emperor: pray-standing }
+      - { at: Then they wrote, camera: card, ease: 5, light: creed.ink, h-ath: stand, h-l3: stand, h-r3: hands-back, emperor: hands-back }
+
+  - id: quote-3
+    say: Light from Light, true God from true God
+    quote: { cite: "Christ – Our Pascha 3", highlight: true God from true God }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Think of one candle lighting another. The new flame is light, just like the first. It is a picture to help us. The Son is truly God, just like the Father. One God, not two!
+    cues:
+      - { at: 0, go: candles, camera: wide, holds: { flame-1: nic-c, flame-2: ath-c } }
+      - { at: lighting another, light: candle.second }
+      - { at: The new, camera: near, ease: 5 }
+
+  - id: words-q
+    say: "What do we call the words the bishops wrote? The Creed, a recipe, or a treasure map?"
+    ask:
+      choose:
+        - { text: "The Creed", say: "The Creed" }
+        - { text: "A recipe", say: "a recipe" }
+        - { text: "A treasure map with a big red X", say: "a treasure map" }
+      answer: 1
+      recap: { say: "What do we call the words the bishops wrote? The Creed, a recipe, or a treasure map?", q: "What do we call the words the bishops wrote?", cues: [{ at: 0, grandpa: hands-back, kid: stand }, { at: a recipe, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: stand }
+
+  # 4. We still pray it
+  - id: lead-4
+    say: >-
+      The Creed! Later, another council, in Constantinople, finished it. And Christians still pray the Creed today! The Catechism says that it
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Later another, grandpa: hands-back, kid: hands-back }
+      - { at: And Christians, go: west, camera: creed, w2: pray-standing, w4: pray-standing, w7: pray-standing }
+
+  - id: quote-4
+    say: remains common to all the great Churches of both East and West to this day.
+    quote: { cite: Catechism 195, highlight: both East and West }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Roman Catholics pray it at Mass on Sundays. Eastern Catholics pray it at the Divine Liturgy. When you say, I believe, you are saying what those bishops said, so long ago!
+    cues:
+      - { at: 0, camera: creed, ease: 5 }
+      - { at: Eastern Catholics, go: east, camera: creed, e1: pray-standing, e3: pray-standing, e6: pray-standing }
+
+  - id: true-q
+    say: "True or false? The Creed says that Jesus is true God."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. How does the Creed begin? Which sentence goes on the board? I believe in one city. I believe in one God. Or, I believe in one king?
+    ask:
+      choose:
+        - { text: "I believe in one city.", say: "I believe in one city" }
+        - { text: "I believe in one God.", say: "I believe in one God" }
+        - { text: "I believe in one king.", say: "I believe in one king" }
+      answer: 2
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: How does, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: I believe in one God, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, learn the first words of the Creed: I believe in one God. See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, pose: stand }, s2: { walk: end-b, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: council, label: "Catechism of the Catholic Church (true God and true man)", url: "https://www.vatican.va/archive/ENG0015/__P1J.HTM" }
+  - { id: creeds, label: "Catechism of the Catholic Church (the Creeds)", url: "https://www.vatican.va/archive/ENG0015/__P14.HTM" }
+  - { id: ce-nicaea, label: "Catholic Encyclopedia: The First Council of Nicaea", url: "https://www.newadvent.org/cathen/11044a.htm" }
+  - { id: ce-ath, label: "Catholic Encyclopedia: Saint Athanasius", url: "https://www.newadvent.org/cathen/02035a.htm" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Arius, a priest of Alexandria, said that the Son of God was made. The Council of Nicaea confessed that he is begotten, not made.
+    in: [lead-1, quote-1, explain-1, who-q]
+    quotes:
+      - { from: council, cite: CCC 465, text: '"begotten, not made, of the same substance (homoousios) as the Father"' }
+      - { from: council, cite: CCC 465, text: "condemned Arius" }
+      - { from: ce-nicaea, cite: "Catholic Encyclopedia, Nicaea", text: "held in 325 on the occasion of the heresy of Arius" }
+    note: The council was in 325, a little under three hundred years after the Resurrection. "Nobody made Jesus" speaks of him as God the Son; he took flesh from the Virgin Mary.
+  - says: Constantine invited the bishops to Nicaea in 325; about three hundred came, East and West; some had suffered in the persecution; Athanasius came as a young deacon.
+    in: [lead-2, quote-2, explain-2, why-q]
+    quotes:
+      - { from: ce-nicaea, cite: "Catholic Encyclopedia, Nicaea", text: "begged the bishops of every country to come promptly to" }
+      - { from: ce-nicaea, cite: "Catholic Encyclopedia, Nicaea", text: "a member of the council speaks of 300" }
+      - { from: ce-nicaea, cite: "Catholic Encyclopedia, Nicaea", text: "Some had suffered during the last" }
+      - { from: cop, cite: "Christ – Our Pascha 5", text: "The profession of the Symbol of Faith is the prayerful contemplation of the Church, and the sign of unity of Christians in faith" }
+    note: That Saint Nicholas was there is told as tradition. The Catholic Encyclopedia names Nicholas of Myra among the members, but not every old list has him.
+  - says: The bishops wrote down the faith of the Church in the Creed; the emperor did not decide the faith.
+    in: [lead-3, quote-3, explain-3, words-q]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 3", text: "Light from Light, true God from true God" }
+      - { from: ce-nicaea, cite: "Catholic Encyclopedia, Nicaea", text: "the direction of the theological discussions was abandoned, as was fitting, to the ecclesiastical leaders of the council" }
+    note: The candle is only a picture ("Light from Light"), and the lesson says so. The open book of the Gospels on a throne is how the icons show a council.
+  - says: The Council of Constantinople finished the Creed, and East and West still pray it.
+    in: [lead-4, quote-4, explain-4, true-q, teach, goodbye]
+    quotes:
+      - { from: creeds, cite: CCC 195, text: "remains common to all the great Churches of both East and West to this day" }
+      - { from: cop, cite: "Christ – Our Pascha 3", text: "I believe in one God" }

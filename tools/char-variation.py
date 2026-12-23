@@ -2989,6 +2989,62 @@ def deacon_candle_poses():
 
 MAKERS["deacon-candle-poses"] = deacon_candle_poses
 
+# ---- The Early Church: The Council of Nicaea (Dec 23, 2026) ---------------------------------------------------------
+def early_bishop(kind="beard", pose="idle"):
+    """A bishop of the first centuries (the year 325): his man in a white tunic and a long bell-shaped vestment (marker #ffcc66, so each
+    lesson picks the color: `look: { chasuble }`), the bishop's white omophorion on the shoulders and down the front with red crosses,
+    bareheaded (the mitre came centuries later). Skin and hair stay his markers, or the old man's gray head. kind: beard, shaven or old.
+    The arms are plain, so every made pose works. The sleeves are never white: on the low idle frame they would blink."""
+    VEST, BAND, RED = "#ffcc66", SURPLICE, "#a3121c"
+    h, k, p, fs = clergy([SURPLICE, VEST, VEST, VEST], VEST, beard=kind == "beard", pose=pose)
+    if kind == "old": fs = _with_old_head(fs, beard_col="#e8e5de")
+    out = []
+    for f in fs:
+        top = head_at(f)[0] - 3                                      # the head's lowest layer
+        body = [v for v in f if v[2] < top and v[3] in (VEST, SURPLICE)]
+        front = min(v[1] for v in body if v[0] == 3)
+        def c_of(x, y, z, c):
+            if (x, y, z, c) not in body or not 2 <= x <= 4: return c
+            if z == top - 1: return RED if x == 3 and y > front else BAND
+            if y == front and z == top - 2: return RED if x == 3 else BAND
+            return BAND if x == 3 and y == front else c
+        out.append([(x, y, z, c_of(x, y, z, c)) for x, y, z, c in f])
+    return h, k, p, out
+
+
+def arius(pose="idle"):
+    """Arius, a priest of Alexandria: his bearded man in a plain gray-brown robe with a cream mantle. A man like the others."""
+    return clergy(["#6f6252", "#6f6252", "#6f6252", "#d8c8a4"], "#4a3a2a", beard=True, pose=pose)
+
+
+def athanasius(pose="idle"):
+    """Saint Athanasius as a young deacon of Alexandria: his man, no beard yet, a cream tunic, the deacon's long blue and gold stole over
+    one shoulder and down the front. Skin and hair stay his markers."""
+    h, k, p, fs = clergy(["#f0e6cc", "#f0e6cc", "#f0e6cc", "#f0e6cc"], "#c89a4a", pose=pose)
+    out = []
+    for f in fs:
+        top = head_at(f)[0] - 3; v = {(x, y, z): c for x, y, z, c in f}
+        front = min(y for (x, y, z) in v if x == 4 and z < top)
+        for (x, y, z), c in list(v.items()):
+            if x == 4 and z < top and c != SKIN and (y == front or z == top - 1): v[(x, y, z)] = "#e2b444" if z in (0, top - 2) else "#2f5fae"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+for _k, _n in (("beard", "early-bishop"), ("shaven", "early-bishop-shaven"), ("old", "early-bishop-old")):
+    for _p in ("idle", "walk"): MAKERS[f"{_n}-{_p}"] = lambda k=_k, p=_p: early_bishop(k, p)
+def nicholas_free():
+    """His Saint Nicholas with empty hands (the gold left out), so that he can hold a candle."""
+    h, k, p, fs = MAKERS["saint-nicholas-idle"]()
+    return h, k, p, [[v for v in f if v[3] not in ("#f2c94c", "#e0b84a")] for f in fs]
+
+
+MAKERS["saint-nicholas-hands-idle"] = lambda: (lambda m: (*m[:3], arms(m[3], "offer", "offer")))(nicholas_free())   # both hands out in front, for a candle
+MAKERS["early-bishop-riding-idle"] = lambda: seated_robe("early-bishop-old-idle", 2, [(0, 2), (0, 3), (6, 2), (6, 3)], [(x, y) for x in range(0, 7) for y in (2, 3, 4)])
+MAKERS.update({"arius-idle": arius, "arius-teach": lambda: (lambda m: (*m[:3], arms(m[3], "teach", "offer")))(arius()),
+               "athanasius-idle": athanasius, "athanasius-walk": lambda: athanasius("walk"),
+               "athanasius-teach": lambda: (lambda m: (*m[:3], arms(m[3], "teach", "offer")))(athanasius())})
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
