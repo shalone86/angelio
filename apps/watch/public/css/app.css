@@ -406,3 +406,17 @@ html.s3d-lock, html.s3d-lock body { overflow: hidden; }
   .watch-app .today-card.hymn-today .today-label { align-self: end; padding-top: 8px; }
   .watch-app .today-card.hymn-today .tag { padding-bottom: 8px; }
 }
+
+/* The party at the end of a course: its picture, locked (soft and gray) until every lesson has been watched */
+.party-card { position: relative; display: grid; grid-template-columns: minmax(120px, 34%) 1fr; gap: 14px; align-items: center; width: 100%; margin-top: 14px; padding: 10px; border: 3px dashed var(--border); border-radius: 20px;
+  background: var(--surface); color: var(--text); font: inherit; font-weight: 800; text-align: left; text-decoration: none; cursor: pointer; }
+.party-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block; background: var(--blue-soft); }
+.party-card:not(.open) img { filter: grayscale(.85) brightness(.8); }
+.party-card i { position: absolute; left: calc(10px + min(17%, 50%)); top: 50%; transform: translate(-50%, -50%); font-style: normal; font-size: 2rem; }
+.party-card span { display: flex; flex-direction: column; gap: 4px; }
+.party-card b { font-size: 1.15rem; }
+.party-card small { font-weight: 700; font-size: .95rem; }
+.party-card.open { border: 3px solid var(--yellow-dark); background: linear-gradient(160deg, var(--yellow-soft), var(--surface)); box-shadow: var(--shadow); }
+.party-gift { display: grid; justify-items: center; margin-top: 14px; text-align: center; }
+.party-gift[hidden] { display: none; }
+@media (max-width: 430px) { .party-card { grid-template-columns: 1fr; } .party-card i { left: 50%; top: 27%; } }

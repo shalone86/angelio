@@ -640,6 +640,12 @@
     const v = (MUSIC.volume ?? 0.3) * (speaking(t) && !waiting ? 1 : MUSIC.lift ?? 1.5);
     musGain.gain.setTargetAtTime(v, actx.currentTime, 0.25);
   }
+  // How much of the lesson was really played (in pieces of 5 seconds, up to the quiz), so Watch & Sing can tell watching from skipping to the
+  // end. Kept on the device, so a lesson watched in two sittings counts too.
+  const PIECE = 5, seenKey = "lesson3d-seen:" + (LESSON.slug || LESSON.id || LESSON.title || ""), pieces = Math.max(1, Math.floor((TL.recapAt ?? TL.duration) / PIECE));
+  let seenSet = new Set(); try { seenSet = new Set((localStorage.getItem(seenKey) || "").split(",").filter(Boolean).map(Number)); } catch (e) {}
+  const see = () => { const k = Math.floor(t / PIECE); if (LOOP || k >= pieces || seenSet.has(k)) return; seenSet.add(k); try { localStorage.setItem(seenKey, [...seenSet].join(",")); } catch (e) {} };
+  const seenPart = () => Math.min(1, [...seenSet].filter((k) => k < pieces).length / pieces);
   const clockNow = () => src ? t0 + (actx.currentTime - at0) : t0 + (performance.now() / 1000 - perf0);
   async function play() {
     if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
@@ -816,10 +822,11 @@
         // the end: tell the page around it (Watch & Sing) how many questions the child got right the first time
         if (parent !== window) try {                                   // (just watching: only the quiz at the end counts; skipped, none)
           const mine = STEPS.filter(waitsFor), right = mine.filter((s) => firstTry.get(s.id)).length;
-          parent.postMessage({ three: "end", total: mine.length, right }, location.origin);
+          const seen = seenPart(); if (seen >= 0.8) try { seenSet.clear(); localStorage.removeItem(seenKey); } catch (e) {}
+          parent.postMessage({ three: "end", total: mine.length, right, seen }, location.origin);
         } catch (e) {}
       }
-      t = nt;
+      t = nt; if (parent !== window) see();
     }
     if (quizOn() !== wasQuiz) ui();
     const st = stage.update(t, now);

@@ -13,7 +13,7 @@ import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { leadIn, praise, tryAgain } from "./kit/vary.js";
-import { esc, starsHtml, starsFor, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { esc, starsHtml, starsFor, stickerHtml, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { ASK, spoken, answerText } from "./quiz.js";
 import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
@@ -26,6 +26,7 @@ import { backTarget, lengthLabel } from "./nav.js";
 import { search, resultLine } from "./search.js";
 import { HYMN_CARDS } from "./hymn-cards.js";
 import { SAINTS, groupTitle, isSaintsCourse, saintGroups, saintIds } from "./saints.js";
+import { partyFile, partyFor, partyLevel, partyPicture, leftLine, sawIt } from "./party.js";
 import { CLASSIC, isClassic, isClassicCourse, seasonMix, split } from "./classic.js";
 
 const app = document.getElementById("app");
@@ -49,6 +50,12 @@ const personId = (name) => name.toLowerCase().normalize("NFD").replace(/[\u0300-
 const watched = (id) => !!S.settings().watched?.[id];
 const markWatched = (id) => S.setSetting("watched", { ...S.settings().watched, [id]: Date.now() });
 
+const partyOf = (course) => partyFor(course, { watched, been: !!course && S.progress(partyLevel(course.id)).done > 0 });
+/** The last button of a course: its party when every lesson has been watched, else back to the course. */
+const courseEnd = (course) => partyOf(course)?.open ? { href: `#/course/${course.id}/party`, label: "🎉 You finished! Go to the party ▶" }
+  : partyOf(course) ? { href: `#/course/${course.id}`, label: `${course.emoji} Back to ${course.title} ▶` }
+  : { href: `#/course/${course.id}`, label: `${course.emoji} Course done! Back to ${course.title} ▶` };
+
 const ABOUT = `
   <p><b>Watch & Sing</b> has short video lessons about the Faith, some in courses and some with a quiz, and songs and albums
     that play one after another.</p>
@@ -65,6 +72,7 @@ let prevHash = "", hereHash = ""; // the page before this one, for the back pill
 const route = createRouter([
   [/^$/, viewHome],
   [/^course\/([\w-]+)$/, viewCourse],
+  [/^course\/([\w-]+)\/party$/, viewParty],
   [/^course\/([\w-]+)\/([\w-]+)$/, (c, l) => viewLesson(l, c)],
   [/^lesson\/([\w-]+)$/, (l) => viewLesson(l)],
   [/^quiz\/([\w-]+)$/, (l) => viewQuiz(l)],
@@ -438,6 +446,7 @@ function viewCourse(id) {
   const sid = sceneIdForCourse(c), scene = sid && SCENES[sid];
   const heroStyle = scene ? ` style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"` : items[0]?.poster ? ` style="--hero:url('${esc(items[0].poster)}')"` : "";
   const seen = items.filter((l) => watched(l.id)).length;
+  const party = partyOf(c);
   const backTo = isClassicCourse(c, LIB.lessons) ? ["#/classic", CLASSIC.title] : isSaintsCourse(c) ? ["#/saints", SAINTS.title] : ["#/", "All courses"];
   app.innerHTML = `
     <section class="watch course-page">
@@ -459,10 +468,57 @@ function viewCourse(id) {
             <span class="course-name">${esc(l.title)}${l.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(l.id).stars)}</span>` : ""}</span>
           </a></li>`).join("")}
       </ol>
+      ${party ? partyCard(party) : ""}
     </section>`;
+  const shut = app.querySelector("[data-party-shut]");
+  if (shut) shut.onclick = () => { FX.pop(shut, 1.03); speak(`The party opens when you have watched every lesson. ${leftLine(party.left.length)}`, { force: true }); };
   speak(`${c.title}. ${items.length} lessons.`);
   const canvas = scene && app.querySelector(".course-stage canvas");
   return canvas ? mountScene(canvas, sid) : undefined;
+}
+
+// ───────── the party at the end of a course (party.js) ─────────
+
+const partyCard = (p) => p.open
+  ? `<a class="party-card open" href="#/course/${p.id}/party"><img src="${partyPicture(p.id)}" alt="" loading="lazy"><span><b>🎉 ${esc(p.title)}</b><small>You watched every lesson. Come and celebrate!</small></span></a>`
+  : `<button class="party-card" data-party-shut><img src="${partyPicture(p.id)}" alt="" loading="lazy"><i aria-hidden="true">🔒</i><span><b>${esc(p.title)}</b><small>Watch every lesson to open the party. ${leftLine(p.left.length)}</small></span></button>`;
+
+function viewParty(id) {
+  const c = courseById(id), p = partyOf(c);
+  if (!p?.open) { location.hash = c ? `#/course/${c.id}` : "#/"; return; }
+  const first = !S.progress(partyLevel(id)).done;
+  app.innerHTML = `
+    <section class="watch">
+      ${pageHead({ href: `#/course/${id}`, label: `← ${c.title}` }, esc(p.title), "Stay as long as you like!")}
+      <div class="click-along"><iframe src="lesson3d.html?src=${partyFile(id)}" title="${esc(p.title)}" allow="autoplay; fullscreen"></iframe></div>
+      <div class="party-gift"${first ? "" : " hidden"}><button class="btn big primary pulse" data-gift>🎁 Open your party gift</button></div>
+    </section>`;
+  const gift = app.querySelector(".party-gift"), open = app.querySelector("[data-gift]");
+  // the gift: a giant sticker of the host that can only be won here
+  open.onclick = () => {
+    const st = S.finishLevel(partyLevel(id), 3, p.sticker, true);
+    sfx.fanfare(); FX.confetti(60);
+    gift.innerHTML = `<p class="new-sticker big-sticker"><span>${stickerHtml(st.e)}</span><br>Your party sticker!</p>`;
+  };
+  return framed(app.querySelector(".click-along iframe"));
+}
+
+// What the lesson page in a frame says that isn't about the lesson: how tall it is, and full screen (an iPhone has none
+// for a page: the frame covers the whole screen instead). `onEnd`: the lesson played to its end.
+function framed(frame, onEnd = () => {}) {
+  const onMsg = (e) => {
+    if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data || typeof e.data.three !== "string") return;
+    const d = e.data;
+    if (d.three === "full") {
+      const on = !!d.on;
+      frame.parentElement.classList.toggle("full", on);
+      document.documentElement.classList.toggle("click-along-full", on);
+    }
+    if (d.three === "size" && Number.isFinite(d.h)) frame.style.height = `${Math.min(2000, Math.max(200, Math.ceil(d.h)))}px`;
+    if (d.three === "end") onEnd(d);
+  };
+  addEventListener("message", onMsg);
+  return () => { removeEventListener("message", onMsg); document.documentElement.classList.remove("click-along-full"); };
 }
 
 // ───────── a lesson ─────────
@@ -525,30 +581,18 @@ function viewClickAlong(l, course, list, next, back) {
   const frame = app.querySelector(".click-along iframe");
   const words = app.querySelector(".words"), wbtn = app.querySelector("[data-words]");
   if (wbtn) wbtn.onclick = () => { words.hidden = !words.hidden; wbtn.setAttribute("aria-expanded", String(!words.hidden)); };
-  const onMsg = (e) => {
-    if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data || typeof e.data.three !== "string") return;
-    const d = e.data;
-    if (d.three === "full") {   // an iPhone has no full screen for a page: the frame covers the whole screen instead
-      const box = frame.parentElement, on = !!d.on;
-      box.classList.toggle("full", on);
-      document.documentElement.classList.toggle("click-along-full", on);
-    }
-    if (d.three === "size" && Number.isFinite(d.h)) frame.style.height = `${Math.min(2000, Math.max(200, Math.ceil(d.h)))}px`;
-    if (d.three === "end") {
-      markWatched(l.id);
-      const total = Math.max(0, d.total | 0), mistakes = Math.max(0, total - (d.right | 0));
-      const nx = next;
-      showFinish(app, {
-        id: l.id, stars: starsFor(mistakes), mistakes, title: "Lesson done!", done: total ? `${total - mistakes} of ${total} right the first time.` : "",
-        again: course ? `#/course/${course.id}/${l.id}` : `#/lesson/${l.id}`, onAgain: route,
-        next: nx ? { href: `#/course/${course.id}/${nx.id}`, label: `Next lesson: ${nx.title} ▶` }
-          : course ? { href: `#/course/${course.id}`, label: `${course.emoji} Course done! Back to ${course.title} ▶` }
-          : { href: "#/", label: "More videos ▶" },
-      });
-    }
-  };
-  addEventListener("message", onMsg);
-  return () => { removeEventListener("message", onMsg); document.documentElement.classList.remove("click-along-full"); };
+  return framed(frame, (d) => {
+    if (sawIt(d.seen)) markWatched(l.id);                              // skipping to the end isn't watching: no ✓ yet
+    const total = Math.max(0, d.total | 0), mistakes = Math.max(0, total - (d.right | 0));
+    showFinish(app, {
+      id: l.id, stars: starsFor(mistakes), mistakes, title: "Lesson done!", done: total ? `${total - mistakes} of ${total} right the first time.` : "",
+      again: course ? `#/course/${course.id}/${l.id}` : `#/lesson/${l.id}`, onAgain: route,
+      next: course && partyOf(course)?.open && !S.progress(partyLevel(course.id)).done ? courseEnd(course)      // the last lesson watched, in any order
+        : next ? { href: `#/course/${course.id}/${next.id}`, label: `Next lesson: ${next.title} ▶` }
+        : course ? courseEnd(course)
+        : { href: "#/", label: "More videos ▶" },
+    });
+  });
 }
 
 // ───────── the quiz ─────────
@@ -645,7 +689,7 @@ function viewQuiz(id, courseId) {
       id: l.id, stars: starsFor(mistakes), mistakes, title: "Quiz done!", done: `${qs.length} questions.`,
       again: course ? `#/course/${course.id}/${l.id}/quiz` : `#/quiz/${l.id}`, onAgain: route,
       next: nx ? { href: `#/course/${course.id}/${nx.id}`, label: `Next lesson: ${nx.title} ▶` }
-        : course ? { href: `#/course/${course.id}`, label: `${course.emoji} Course done! Back to ${course.title} ▶` }
+        : course ? courseEnd(course)
         : { href: "#/", label: "More videos ▶" },
     });
   })();
