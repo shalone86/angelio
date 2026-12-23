@@ -909,7 +909,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     } else {
       camPlay.pos.set(0, 82 + narrow * 46, 114 + narrow * 44); camPlay.look.set(0, 0, 2 + narrow * 6);
       // at the end the camera rises and steps back so his whole church shows, towers and crosses too
-      camEnd.pos.set(0, 58 + narrow * 44, 156 + narrow * 105); camEnd.look.set(0, 36 + narrow * 6, -8);
+      camEnd.pos.set(0, 64 + narrow * 44, 176 + narrow * 105); camEnd.look.set(0, 40 + narrow * 6, -8);
       placeCam(endCam);
     }
     cam.updateProjectionMatrix();
