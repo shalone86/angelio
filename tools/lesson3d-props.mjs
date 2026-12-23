@@ -72,6 +72,8 @@ export const LESSON3D_PROPS = {
   "dye-bowls": { slug: "lesson-dye-bowls", file: "is-it-pagan.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js", "sacraments.js", "healing-and-marriage.js", "church-life.js", "lent-easter.js"] },
   "bread-bowl": { slug: "lesson-bread-bowl", file: "church-walk.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js", "sacraments.js", "healing-and-marriage.js", "church-life.js", "lent-easter.js"] },
   "wine-cruet": { slug: "lesson-wine-cruet", file: "church-walk.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js", "sacraments.js", "healing-and-marriage.js", "church-life.js", "lent-easter.js"] },
+  "church-chandelier": { slug: "lesson-church-chandelier", file: "easter-vigil-night.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js", "sacraments.js", "healing-and-marriage.js", "church-life.js", "lent-easter.js", "church-walk.js"] },
+  "easter-fire": { slug: "lesson-easter-fire", file: "easter-vigil-night.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "risen.js", "how-we-live.js", "sacraments.js", "healing-and-marriage.js", "church-life.js", "lent-easter.js", "church-walk.js"] },
   "icon-christ-teacher": { slug: "lesson-icon-christ-teacher", file: "icon-screen.js" },
   "icon-saint-nicholas": { slug: "lesson-icon-saint-nicholas", file: "icon-screen.js" },
   "icon-john-baptist": { slug: "lesson-icon-john-baptist", file: "icon-screen.js" },
