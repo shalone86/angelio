@@ -53,7 +53,7 @@ stage:
         mother-g: { body: woman, figure: woman-veil-idle, mark: by, recolor: { "#f4efe6": "#8a6aa0" }, look: { hair: "#6a5a50", eyes: "#2a1a10", skin: "#d0a070", dress: "#5a7a8a", belt: "#c8a050", shoes: "#3a2a20" } }
         boy-g: { body: child, figure: child-idle, mark: n1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#a8764a", shoes: "#5a3b26" } }
         mum-g: { body: woman, figure: woman-veil-idle, mark: n2, recolor: { "#f4efe6": "#7a8a5a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#8a5a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
-        girl-g: { body: child-girl, figure: child-girl-idle, mark: n3, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a", dress: "#6a8a9a", shoes: "#5a3b26" } }
+        girl-g: { body: child-girl, figure: child-girl-idle, mark: n3, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e0b48c", dress: "#6a8a9a", shoes: "#5a3b26" } }
         old-g: { body: old-man, figure: old-man-idle, mark: n4, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
       props:
         gold: { kit: gold-bag, mark: give, hidden: true }
@@ -107,7 +107,7 @@ sections:
   - id: lead-2
     say: >-
       Light! An old story says that Lucy's mother was sick for many years. So they went on a trip together, to the tomb of another saint, named Agatha. Lucy said, Mother, let us pray here. Saint Agatha is with Jesus, and she will pray for us. They prayed and prayed. And Lucy's mother was healed!
-    voices: { "Mother let us": lucy, "Saint Agatha is": lucy }
+    voices: { "Mother, let us": lucy, "Saint Agatha is": lucy }
     cues:
       - { at: 0, go: tomb, camera: wide, mother-t: { eyes: sad }, pilgrim-1: pray, pilgrim-2: pray-standing }
       - { at: So they, lucy-t: { walk: lucy }, mother-t: { walk: mother } }
@@ -130,7 +130,7 @@ sections:
   - id: lead-3
     say: >-
       Lucy's mother was healed! They were so thankful to God. The old story says that Lucy asked, Mother, may I give my riches to the poor? And her mother said yes! So Lucy gave her money to people who had nothing.
-    voices: { "Mother may I": lucy }
+    voices: { "Mother, may I": lucy }
     cues:
       - { at: 0, go: giving, camera: wide, mother-g: hands-back, old-g: hands-back, mum-g: stand }
       - { at: Mother may, lucy-g: { head: right } }

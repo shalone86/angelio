@@ -163,7 +163,7 @@
     for (const [x, z, r] of [[3.75, -3.7, 0.3], [0.55, -3.75, 0.24], [4.4, -3.0, 0.22]]) F.ball(x, r * 0.3, z, r, r * 0.75, r * 0.85, (a, b, c) => pick(["#a8a49a", "#9a968c", "#b6b2a8"], a >> 1, b >> 1, c >> 1), 0.12); scene.add(aside(F.mesh(THREE)));
     const D = [2.05, -2.35], beast = dragon(THREE); beast.group.position.set(D[0], 0, D[1]); beast.group.rotation.y = -0.72; scene.add(beast.group);
     return { ...base, ground: undefined, solids: [...(base.solids || []).filter((q) => q[0] < -1 || q[0] > 5), [D[0], D[1], 1.3, 1.5, 1.6]], solidNames: [...(base.solids || []).map((q, i) => [q, (base.solidNames || [])[i]]).filter(([q]) => q[0] < -1 || q[0] > 5).map(([, n]) => n), "the dragon"],
-      marks: { ...base.marks, "george-in": at(-3.3, 0.6, 1.3), george: at(-0.55, -0.45, 0.75), pony: at(-1.55, -2.0, 0.85), princess: at(3.15, -0.7, -0.55), "princess-lead": at(0.42, -0.95, 0.5), dragon: at(...D, -0.72) },
+      marks: { ...base.marks, "george-in": at(-3.3, 0.6, 1.3), george: at(-0.62, -0.4, 0.75), pony: at(-1.55, -2.0, 0.85), princess: at(3.15, -0.45, -0.55), "princess-lead": at(0.42, -0.6, 0.5), dragon: at(...D, -0.72) },
       parts: { ...base.parts, "dragon.calm": { fade: 1.6, set(k) { calm = k; } }, "dragon.away": { fade: 0.8, set(k) { away = k; } } },
       shots: { ...base.shots, wide: { pos: [0.9, 1.9, 5.0], look: [0.85, 1.2, -1.9] }, dragon: { pos: [0.75, 1.6, 3.7], look: [0.85, 0.9, -1.5] }, ask: { pos: [0.9, 2.1, 5.3], look: [0.85, 0.35, -1.5] } },
       tick(t, idle) { base.tick?.(t, idle); beast.tick(idle, soft(calm)); beast.group.visible = away < 0.99; beast.group.scale.setScalar(Math.max(0.01, 1 - soft(away))); } };
@@ -178,7 +178,7 @@
   SETS["lucy-harbor"] = function (THREE, scene, opts) {
     const base = SETS["paul-harbor"](THREE, scene, opts), g = [-0.3, 0.2];
     return { ...base,
-      marks: { ...base.marks, lucy: at(0.35, 0.25, -0.2), mother: at(-0.65, 0.05, 0.4), give: at(...g, 0.8), by: look(-1.25, -0.15, 0.6, 1.0), s1: look(2.35, -0.55, 0.3, 1.2), s2: look(-2.4, -0.45, 0, 1.2), n1: at(0.65, 0.5, -0.95), n2: at(1.25, -0.4, -0.6), n3: at(1.8, 0.55, -0.8), n4: at(2.45, -0.4, -0.65) },
+      marks: { ...base.marks, lucy: at(0.45, 0.25, -0.2), mother: at(-0.8, 0.0, 0.4), give: at(...g, 0.8), by: at(-1.6, -0.1, 0.5), s1: look(2.35, -0.55, 0.3, 1.2), s2: look(-2.4, -0.45, 0, 1.2), n1: at(0.65, 0.5, -0.95), n2: at(1.25, -0.4, -0.6), n3: at(1.8, 0.55, -0.8), n4: at(2.45, -0.4, -0.65) },
       shots: { ...base.shots, wide: { pos: [0.1, 1.72, 5.6], look: [0.05, 1.2, -1.0] }, lucy: { pos: [0.1, 1.4, 3.7], look: [0.05, 0.85, -0.2] }, ask: { pos: [0.1, 1.95, 6.0], look: [0.05, 0.35, -0.7] } } };
   };
   SETS["agatha-tomb"] = function (THREE, scene) {
@@ -215,7 +215,7 @@
     for (const [x, z, q] of [[-5.0, -4.2, 3], [6.6, -3.6, 7], [-8.6, -3.2, 5], [9.6, -2.6, 9]]) put(THREE, scene, oliveVox(q), 0.075, x, -0.04, z, q); for (const [x, z, s] of [[-2.35, -1.75, 0.02], [2.35, -1.8, 0.022]]) put(THREE, scene, jarVox(), s, x, 0, z, x);
     scene.add(new THREE.HemisphereLight("#f8f8f4", "#b8b088", 0.76)); const fill = new THREE.PointLight("#fff0d8", 0.26, 12, 1.2); fill.position.set(0, 2.2, 3.6); scene.add(fill); sun(THREE, scene, "#fff0cc", 0.56, [-3.2, 9, 5.0], [0, 0, -1.4], 7);
     return {
-      marks: { lucy: at(0.45, -0.75, -0.55), mother: at(-0.5, -0.75, 0.5), "lucy-in": at(4.3, 1.0, -1.9), "mother-in": at(3.5, 1.15, -1.9), "lucy-pray": at(0.45, -0.95, 0.42), "mother-pray": at(-0.45, -0.95, 0.42), v1: at(-1.65, -0.85, 1.25), v2: at(1.85, -1.0, -1.2), v3: look(-2.2, 0.15, -0.2, -1.2) },
+      marks: { lucy: at(0.58, -0.7, -0.5), mother: at(-0.62, -0.75, 0.5), "lucy-in": at(4.6, 1.3, -1.9), "mother-in": at(3.3, 1.35, -1.9), "lucy-pray": at(0.45, -0.95, 0.42), "mother-pray": at(-0.45, -0.95, 0.42), v1: at(-1.9, -0.95, 1.2), v2: at(2.15, -0.95, -1.15), v3: look(-2.2, 0.15, -0.2, -1.2) },
       solids: [[0, Z0, 2 * HX + 0.7, 2 * HZ + 0.75, 1.4], [-2.35, -1.75, 0.4, 0.4, 0.7], [2.35, -1.8, 0.4, 0.4, 0.7]], solidNames: ["the tomb", "a jar", "a jar"],
       shots: { wide: { pos: [0.2, 1.95, 5.6], look: [0.05, 1.5, -2.4] }, tomb: { pos: [0.35, 1.45, 2.7], look: [0.05, 0.85, -1.6] }, ask: { pos: [0.2, 2.05, 5.6], look: [0.05, 0.55, -1.8] } },
       tick(t, idle) { for (const l of lamps) if (l.g) l.g.material.uniforms.amt.value = 0.48 + Math.sin(idle * 6 + l.g.position.x) * 0.06; else l.tick?.(t, idle); smoke.forEach((m, i) => { const k = mod(idle * 0.03 + i / 4, 1); m.position.set(E[0] + 0.4 + k * 5.5, 10.2 + k * 2.6, E[1]); m.scale.setScalar(0.45 + k * 1.1); m.material.opacity = 0.8 * Math.sin(Math.PI * k); }); },
@@ -233,7 +233,7 @@
     for (const o of scene.children.slice(before)) if (o.isMesh && o.position.z < -5) o.visible = false;                 // the summer apple tree
     const glows = [glowDisc(THREE, scene, 0.98, 0.95, -1.4, 0.8, 0.25)];
     return { ...base, parts: {},
-      marks: { ...base.marks, lucia: at(0.2, -0.65, 0.1), "lucia-in": at(2.95, 0.7, -1.2), c1: at(-0.85, -0.6, 0.35), c2: at(1.2, -0.55, -0.3), c3: at(-1.55, -0.35, 0.6), mom: at(2.05, -0.95, -0.5), dad: at(-1.85, -0.75, 0.5), candle: at(-0.35, 0.45, 0) },
+      marks: { ...base.marks, lucia: at(0.24, -0.34, 0.1), "lucia-in": at(2.95, 0.85, -1.2), c1: at(-0.85, -0.6, 0.35), c2: at(1.2, -0.85, -0.3), c3: at(-1.55, -0.35, 0.6), mom: at(2.15, -1.05, -0.5), dad: at(-1.85, -0.75, 0.5), candle: at(-0.35, 0.45, 0) },
       shots: { ...base.shots, wide: { pos: [0.1, 1.75, 4.5], look: [0.0, 1.05, -1.4] }, lucia: { pos: [0.15, 1.5, 3.5], look: [0.12, 0.92, -0.7] }, candle: { pos: [0.0, 1.35, 3.5], look: [0.0, 0.62, 0.1] }, ask: { pos: [0.1, 1.95, 4.7], look: [0, 0.4, -0.9] } },
       tick(t, idle, ...r) { base.tick?.(t, idle, ...r); flakes.forEach((f, i) => { const k = mod(idle * (0.05 + hash(i, 9) * 0.03) + hash(i, 7), 1); f.position.set(wx - 1.2 + hash(i, 8) * 2.4 + Math.sin(idle * 0.6 + i) * 0.06, 2.6 - k * 2.0, WZ - 0.8 - hash(i, 6) * 1.2); }); glows[0].material.uniforms.amt.value = 0.24 + Math.sin(idle * 4) * 0.02; } };
   };

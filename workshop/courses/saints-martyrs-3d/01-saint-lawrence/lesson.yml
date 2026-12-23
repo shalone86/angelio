@@ -38,7 +38,7 @@ stage:
     lawrence: { body: man, figure: lawrence-deacon-idle, mark: lawrence, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
     old-1: { body: old-man, figure: old-man-idle, mark: p2, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
     boy-1: { body: child, figure: child-idle, mark: p1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#a8764a", shoes: "#5a3b26" } }
-    girl-1: { body: child-girl, figure: child-girl-idle, mark: p3, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a", dress: "#8a9a6a", shoes: "#5a3b26" } }
+    girl-1: { body: child-girl, figure: child-girl-idle, mark: p3, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e0b48c", dress: "#8a9a6a", shoes: "#5a3b26" } }
     mum-1: { body: woman, figure: woman-veil-idle, mark: p4, recolor: { "#f4efe6": "#a87a4a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#6a5a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
   props:
     basket: { kit: bread-basket, mark: basket }
@@ -61,11 +61,11 @@ stage:
         boy-2: { body: child, figure: child-idle, mark: r1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#a8764a", shoes: "#5a3b26" } }
         old-2: { body: old-man, figure: old-man-idle, mark: r2, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
         mum-2: { body: woman, figure: woman-veil-idle, mark: r3, recolor: { "#f4efe6": "#a87a4a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#6a5a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
-        girl-2: { body: child-girl, figure: child-girl-idle, mark: r4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a", dress: "#8a9a6a", shoes: "#5a3b26" } }
+        girl-2: { body: child-girl, figure: child-girl-idle, mark: r4, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e0b48c", dress: "#8a9a6a", shoes: "#5a3b26" } }
         man-2: { body: man-beard, figure: man-beard-idle, mark: r5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a7a8a", belt: "#4a3020", shoes: "#5a4030" } }
         gran-2: { body: woman, figure: woman-veil-idle, mark: r6, recolor: { "#f4efe6": "#8a8a92" }, look: { hair: "#b8b4ac", eyes: "#2a1a10", skin: "#d8b080", dress: "#5a4a42", belt: "#3a2a20", shoes: "#3a2a20" } }
         blind-2: { body: man-beard, figure: joseph-idle, mark: r7, recolor: { "#b8863b": "#9a8a6a", "#3f6b4a": "#6a5a4a" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
-        kid-2: { body: child, figure: child-idle, mark: r8, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#c08a4a", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: r8, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8a878", shirt: "#c08a4a", shoes: "#5a3b26" } }
     heaven:
       set: martyrs-heaven
       cast:
@@ -211,7 +211,7 @@ sections:
         choose: ["True", "False"]
         answer: 1
     cues:
-      - { at: 0, go: stage, camera: bread, hide: [gold], lawrence: point, boy-1: stand, old-1: hands-back, mum-1: stand }
+      - { at: 0, go: home, camera: bread, hide: [gold], lawrence: point, boy-1: stand, old-1: hands-back, mum-1: stand }
 
   - id: remember
     say: Let's remember! Five quick questions.

@@ -38,7 +38,7 @@ stage:
     sol-2: { body: man, figure: roman-soldier-idle, mark: s2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
     boy-1: { body: child, figure: child-idle, mark: n1, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#b8864a", shoes: "#5a3b26" } }
     mum-1: { body: woman, figure: woman-veil-idle, mark: n2, hidden: true, recolor: { "#f4efe6": "#7a6a9a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c68c5a", dress: "#8a7a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
-    girl-1: { body: child-girl, figure: child-girl-idle, mark: n3, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#a86a5a", shoes: "#5a3b26" } }
+    girl-1: { body: child-girl, figure: child-girl-idle, mark: n3, hidden: true, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e0b48c", dress: "#a86a5a", shoes: "#5a3b26" } }
     old-1: { body: old-man, figure: old-man-idle, mark: n4, hidden: true, look: { eyes: "#2a1a10", skin: "#d8b080", shirt: "#6a7a6a", belt: "#4a3020", shoes: "#5a4030" } }
   props:
     horse: { kit: parish-pony, mark: pony }
@@ -103,7 +103,7 @@ sections:
     voices: { "I am a": george }
     cues:
       - { at: 0, go: hall, camera: wide, emperor: point }
-      - { at: So what, go: stage, camera: wide, show: [boy-1, mum-1, girl-1, old-1, gold], sol-1: hands-back, sol-2: { pose: think }, mum-1: hands-back, george: { walk: give, pose: hold-out }, holds: { gold: george } }
+      - { at: So what, go: home, camera: wide, show: [boy-1, mum-1, girl-1, old-1, gold], sol-1: hands-back, sol-2: { pose: think }, mum-1: hands-back, george: { walk: give, pose: hold-out }, holds: { gold: george } }
       - { at: he gave, boy-1: hold-out }
       - { at: everything he, holds: { gold: boy-1 } }
       - { at: Then he, go: hall, camera: wide, show: george-a, emperor: arms-crossed, george-a: hands-back }
