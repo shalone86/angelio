@@ -58,7 +58,7 @@ stage:
     mama: { body: woman, figure: woman-idle, mark: path-1, walks: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#7a4ab0", belt: "#e2b444", shoes: "#3a2a20" }, party: [[0, sway], [8, go, back-2, 0.75, [path-2, gate-in]], [26, step], [48, clap], [80, sway], [96, step], [128, sway], [150, go, path-1, 0.75, [gate-in, path-2]], [170, look]] }
     monk: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: pray-2, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#f0c69a" }, party: [[0, sway], [32, clap], [64, sway], [128, pray, icon], [172, sway]] }
     # a friar carries fresh bread round to everybody
-    friar: { body: man, figure: monk-brown-idle, mark: friar, walks: true, plays: basket, poses: { sheet: monk-poses }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5636" }, party: [[0, sway], [12, go, lane-l], [26, go, lane-m], [38, go, friar, 0.75, [lane-l]], [58, sway]] }
+    friar: { body: man, figure: monk-brown-idle, mark: friar, walks: true, plays: basket, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5636" }, party: [[0, sway], [12, go, lane-l], [26, go, lane-m], [38, go, friar, 0.75, [lane-l]], [58, sway]] }
   props: {}
 
 sections:

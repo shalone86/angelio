@@ -65,7 +65,7 @@
     // the feast table, and the prayer table behind it
     "table-1": at(2.72, 3.5, 0.15), "table-2": at(4.6, 1.95, -0.25), "table-3": at(5.72, 1.85, -0.35), "table-4": at(5.55, 4.15, -0.75),
     "pray-1": at(2.35, 1.35, 1.85), "pray-2": at(3.8, 1.4, -0.6),
-    friar: at(-5.92, 3.62, 0.55), "round-1": at(-3.3, 4.85), "round-2": at(-2.9, 5.1), icon: at(3.05, 1.12), "path-1": at(0.85, -2.95, 0), "path-2": at(0.6, -2.1, 0), "gate-in": at(0, 0.3, 0), "lane-l": at(-2.5, 5.25, 0.2), "lane-r": at(2.5, 5.05, -0.2), "lane-m": at(0.1, 5.68, 0),
+    friar: at(-5.76, 3.62, 0.55), "round-1": at(-3.3, 4.85), "round-2": at(-2.9, 5.1), icon: at(3.05, 1.12), "path-1": at(0.85, -2.95, 0), "path-2": at(0.6, -2.1, 0), "gate-in": at(0, 0.3, 0), "lane-l": at(-2.5, 5.25, 0.2), "lane-r": at(2.5, 5.05, -0.2), "lane-m": at(0.1, 5.68, 0),
     rug: at(-4.25, 1.95), gate: at(0, 0.12), feast: at(4.55, 3.05), holy: at(3.05, 0.72),
   };
   for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; MARKS[`ring-${i + 1}`] = at(C[0] + Math.cos(a) * RING, C[1] - Math.sin(a) * RING, [-0.4, -0.15, 0.15, 0.4, 0.2, -0.2][i]); }
@@ -188,7 +188,7 @@
     { const g = PROPS["hand-drum"](THREE).group, m = MARKS.drum; g.position.set(m.pos[0] + Math.sin(m.face) * 0.46, 0.012, m.pos[2] + Math.cos(m.face) * 0.46); scene.add(g); }
     const HELD = { bandura: ["bandura", [-0.1, 0.02, 0.05], -1.05], tambourine: ["tambourine", [-0.1, 0.19, 0.135], 0], };
     const give = (a, c) => { const g = new THREE.Group(); g.userData.ignoreBounds = true;
-      if (c.plays === "basket") { const b = lib("lesson-bread-basket", 0.02, 0, 0.02, 0.12); if (b) { scene.remove(b); g.add(b); } } else { const [k, p, tilt] = HELD[c.plays], o = PROPS[k](THREE).group; o.position.set(...p); o.rotation.set(k === "bandura" ? 0.3 : 0, 0, tilt); g.add(o); }
+      if (c.plays === "basket") { const b = lib("lesson-bread-basket", 0.0255, 0, -0.01, 0.13); if (b) { scene.remove(b); g.add(b); } } else { const [k, p, tilt] = HELD[c.plays], o = PROPS[k](THREE).group; o.position.set(...p); o.rotation.set(k === "bandura" ? 0.3 : 0, 0, tilt); g.add(o); }
       a.hand.add(g); return g; };
     // ── petals in the air: a soft burst on the first beat, then one now and then. One mesh, 56 of them
     const NP = 56, petals = still ? null : new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.012, 0.055), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: new THREE.Color("#40282c") }), NP), M4 = new THREE.Matrix4(), PO = new THREE.Vector3(), QU = new THREE.Quaternion(), EU = new THREE.Euler(), SC = new THREE.Vector3();
