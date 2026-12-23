@@ -207,7 +207,7 @@ export const RINGER_STICKERS = PIECES.filter((p) => ["saint-gregory", "saint-rom
 }));
 
 // Jesus, three ways (the diorama pieces below): the everyday Jesus, risen, on the cross.
-export const JESUS_STICKERS = PIECES.filter((p) => ["jesus", "jesus-risen", "jesus-crucified"].includes(p.id)).map((p) => ({
+export const JESUS_STICKERS = PIECES.filter((p) => ["jesus", "jesus-risen", "saint-john-old", "jesus-crucified"].includes(p.id)).map((p) => ({
   slug: p.id, file: PUBLISHED_VARIATIONS[p.vox[0]], name: p.name, look: p.look,
 }));
 

@@ -1,0 +1,287 @@
+# The first saint: John the Apostle. The lake, the Last Supper, the cross, the race to the tomb, and old John in Ephesus.
+# An animated life story (his pick, Dec 22, 2026): a narrator tells it and the people speak their own lines; no teacher, no classroom.
+title: Saint John, Jesus' Friend
+slug: saint-john-the-apostle
+status: draft
+course: saints-3d
+number: 1
+excerpt: >-
+  John stayed with Jesus at the cross, ran to the empty tomb, and told the whole world that God is love. For kids.
+watch_id: saint-john-the-apostle
+kits: [believe, christmas, after-christmas, jesse-tree, places-bible, places-world, east, latin, places, the-cross, risen, ascension, pentecost, life-of-jesus, how-we-live, mary, saints]
+kicker: Friends of Jesus · Saint 1
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+    john: { speaker: "qwen:saint-john-old", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#2a2468", "#7a5ac0", "#ffd9a0"]
+  lead: "Saint"
+  title: "John"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-john-old-idle, size: 1.5, pos: [0, 0, 0.1], face: 0, look: { hair: "#b8b4ac", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: john-fisherman-idle, size: 1.0, pos: [-1.3, 0, -0.1], face: 0.35, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+stage:
+  set: saints-shore
+  touch: [[old-john, the desk]]   # he sits at it
+  cast:
+    jesus: { body: man-beard, figure: jesus-idle, mark: caller, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    peter: { body: man, figure: peter-fisherman-idle, mark: fisher-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+    andrew: { body: man, figure: andrew-fisherman-idle, mark: fisher-2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+    james: { body: man-beard, figure: james-fisherman-idle, mark: fisher-3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+    john: { body: man, figure: john-fisherman-idle, mark: fisher-4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+  away:
+    supper:
+      set: john-supper
+      cast:
+        jesus-s: { body: man-beard, figure: jesus-idle, mark: jesus, pose: sit, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-s: { body: man, figure: peter-fisherman-idle, mark: a3, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew-s: { body: man, figure: andrew-fisherman-idle, mark: a2, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james-s: { body: man-beard, figure: james-fisherman-idle, mark: a5, pose: sit, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john-s: { body: man, figure: john-fisherman-idle, mark: a4, pose: sit, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        philip-s: { body: man-beard, figure: joseph-idle, mark: a1, pose: sit, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart-s: { body: man-beard, figure: joseph-idle, mark: a6, pose: sit, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew-s: { body: man-beard, figure: man-beard-idle, mark: a7, pose: sit, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        thomas-s: { body: man, figure: man-idle, mark: a8, pose: sit-long, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james-2s: { body: man-beard, figure: man-beard-idle, mark: a9, pose: sit-cross, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        jude-s: { body: man, figure: man-idle, mark: a10, pose: sit, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        simon-s: { body: man-beard, figure: man-beard-idle, mark: a11, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        judas-s: { body: man-beard, figure: man-beard-idle, mark: a12, pose: sit-cross, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    friday:
+      set: mary-cross
+      cast:
+        jesus-x: { body: man-beard, figure: jesus-crucified, mark: cross-jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        thief-l: { body: man, figure: thief-crucified, mark: cross-left, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        thief-r: { body: man-beard, figure: thief-beard-crucified, mark: cross-right, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        mary-x: { body: woman, figure: mary-idle, mark: mary, pose: pray, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        john-x: { body: man, figure: john-fisherman-idle, mark: john, pose: pray-standing, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        w1: { body: woman, figure: woman-veil-idle, mark: woman-1, recolor: { "#f4efe6": "#a8584a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        w2: { body: woman, figure: woman-veil-idle, mark: woman-2, recolor: { "#f4efe6": "#6a7a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#5a6a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    race:
+      set: john-race
+      cast:
+        john-r: { body: man, figure: john-fisherman-idle, mark: far-1, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        peter-r: { body: man, figure: peter-fisherman-idle, mark: far-2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+    ephesus:
+      set: john-ephesus
+      cast:
+        old-john: { body: grandfather, figure: saint-john-old-writing, mark: writer, look: { hair: "#b8b4ac", eyes: "#2a1a10", skin: "#d8a878" } }
+        l1-man: { body: man-beard, figure: man-beard-idle, mark: l1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a", shirt: "#5a7a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        l2-mom: { body: woman, figure: woman-veil-idle, mark: l2, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        l3-boy: { body: child, figure: child-idle, mark: l3, pose: sit-cross, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060", shirt: "#c8843a", shoes: "#5a3b26" } }
+        l4-mom: { body: woman, figure: woman-veil-idle, mark: l4, recolor: { "#f4efe6": "#4a6a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#b89a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        l5-girl: { body: child-girl, figure: child-girl-idle, mark: l5, pose: sit-long, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", dress: "#6a9a5a", shoes: "#5a3b26" } }
+      props:
+        gospel: { kit: john-scroll, mark: scroll }
+    speak:
+      set: john-ephesus
+      cast:
+        john-sp: { body: grandfather, figure: saint-john-old-idle, mark: speaker, look: { hair: "#b8b4ac", eyes: "#2a1a10", skin: "#d8a878" } }
+        m1: { body: man-beard, figure: man-beard-idle, mark: l1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a", shirt: "#5a7a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        m2: { body: woman, figure: woman-veil-idle, mark: l2, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        m3: { body: child, figure: child-idle, mark: l3, pose: sit-cross, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060", shirt: "#c8843a", shoes: "#5a3b26" } }
+        m4: { body: woman, figure: woman-veil-idle, mark: l4, recolor: { "#f4efe6": "#4a6a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#b89a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        m5: { body: child-girl, figure: child-girl-idle, mark: l5, pose: sit-long, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", dress: "#6a9a5a", shoes: "#5a3b26" } }
+      props:
+        gospel-2: { kit: john-scroll, mark: scroll }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Jesus calls him
+  - id: lead-1
+    say: >-
+      This is John. He and his brother James were fishermen. One day, Jesus walked by the lake and called them. They left their boat and went with him! Jesus gave the two brothers a funny nickname. Sons of thunder!
+    voices: { "Sons of thunder": jesus }
+    cues:
+      - { at: 0, camera: call, card: none, jesus: hands-back, james: hands-back, andrew: arms-crossed }
+      - { at: One day, jesus: hold-wide }
+      - { at: They left, james: stand, john: wave }
+      - { at: Jesus gave, jesus: stand, james: { head: left } }
+      - { at: Sons of, jesus: { pose: point }, john: hands-back }
+
+  - id: thunder-q
+    say: "What did Jesus call John and James? Sons of thunder, sons of the sea, or the sleepy brothers?"
+    ask:
+      choose:
+        - { text: "Sons of thunder", say: "Sons of thunder" }
+        - { text: "Sons of the sea", say: "sons of the sea" }
+        - { text: "The sleepy brothers", say: "the sleepy brothers" }
+      answer: 1
+      recap: { say: "What did Jesus call John and James? Sons of thunder, sons of the sea, or the sleepy brothers?", q: "What did Jesus call John and James?" }
+    cues: []
+
+  # 2. He stays at the cross
+  - id: lead-2
+    say: >-
+      Sons of thunder! John became one of Jesus' closest friends. At the Last Supper, he sat right beside him. The next day, Jesus was on the cross. Many of his friends had run away. But John stayed, close to Jesus' mother, the Virgin Mary. Jesus said to him,
+    cues:
+      - { at: 0, go: supper, camera: wide, peter-s: { head: right }, andrew-s: { head: right } }
+      - { at: he sat right, john-s: { head: left }, jesus-s: { head: right } }
+      - { at: The next day, go: friday, camera: wide, john-x: { eyes: sad }, mary-x: { eyes: sad }, w1: { head: down, eyes: sad }, w2: { pose: think, eyes: sad } }
+      - { at: But John, camera: foot }
+
+  - id: quote-1
+    say: >-
+      Behold, your mother.
+    voices: { "Behold, your": jesus }
+    quote: { cite: "John 19:27", highlight: "your mother" }
+    cues:
+      - { at: 0, card: quote, john-x: { head: up } }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      So John took the Virgin Mary into his home, and cared for her like his own mother. Jesus gives her to us, too. She is our mother, and she prays for us.
+    cues:
+      - { at: 0, john-x: { head: left, eyes: normal } }
+
+  - id: mother-q
+    say: "Who did Jesus ask John to care for? Peter, the Virgin Mary, or a little lamb?"
+    ask:
+      choose:
+        - { text: "Peter", say: "Peter" }
+        - { text: "The Virgin Mary", say: "the Virgin Mary" }
+        - { text: "A little lamb", say: "a little lamb" }
+      answer: 2
+      recap: { say: "Who did Jesus ask John to care for? Peter, the Virgin Mary, or a little lamb?", q: "Who did Jesus ask John to care for?" }
+    cues: []
+
+  # 3. The race to the tomb
+  - id: lead-3
+    say: >-
+      The Virgin Mary! On Sunday morning, John heard that the tomb of Jesus was empty. So he and Peter ran to see! John ran faster. He got there first, but he waited for Peter. Then they went in. John looked inside, and he believed. Jesus is risen!
+    cues:
+      - { at: 0, go: race, camera: race, light: tomb.stone }
+      - { at: So he, john-r: { walk: john-tomb }, peter-r: { walk: peter-behind } }
+      - { at: He got, camera: tomb, john-r: { head: down } }
+      - { at: Then they, peter-r: { walk: peter-tomb }, john-r: { walk: john-joy, head: ahead } }
+      - { at: Jesus is, john-r: { pose: hold-wide } }
+
+  - id: race-q
+    say: "Who got to the tomb first? Peter, a soldier, or John?"
+    ask:
+      choose:
+        - { text: "Peter", say: "Peter" }
+        - { text: "A soldier", say: "a soldier" }
+        - { text: "John", say: "John" }
+      answer: 3
+      recap: { say: "Who got to the tomb first? Peter, a soldier, or John?", q: "Who got to the tomb first?" }
+    cues: []
+
+  # 4. Old John in Ephesus
+  - id: lead-4
+    say: >-
+      John! Many years later, he was a very old man, living in a city called Ephesus. The Church tells us that he wrote a Gospel, the story of Jesus. He wrote letters, too. In one of them he says,
+    cues:
+      - { at: 0, go: ephesus, camera: wide, l1-man: hands-back, l4-mom: { pose: stand } }
+      - { at: The Church, camera: desk, old-john: { head: down } }
+      - { at: In one, old-john: { head: ahead } }
+
+  - id: quote-2
+    say: >-
+      God is love.
+    voices: { "God is love": john }
+    quote: { cite: "1 John 4:8", highlight: "love" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: scroll-q
+    say: >-
+      Tap the scroll that John is writing!
+    ask:
+      tap: gospel.scroll
+      q: Tap John's scroll!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "What did John write? A cookbook, a Gospel, or a map?"
+        choose: [{ text: A cookbook, say: A cookbook }, { text: A Gospel, say: a Gospel }, { text: A map, say: a map }]
+        answer: 2
+    cues:
+      - { at: 0, camera: desk, old-john: { head: down } }
+
+  - id: explain-2
+    say: >-
+      An old story says that when John was too weak to say very much, he told his friends the same thing again and again. Little children, love one another! In the East, he is called John the Theologian. That means he helps us know God.
+    voices: { "Little children": john }
+    cues:
+      - { at: 0, go: speak, camera: friends, john-sp: hold-wide, m1: hands-back, m2: { head: right } }
+      - { at: In the East, camera: wide, john-sp: hands-back, m4: { head: left } }
+
+  - id: love-q
+    say: "What did John say again and again? Run faster, love one another, or be quiet?"
+    ask:
+      choose:
+        - { text: "Run faster", say: "Run faster" }
+        - { text: "Love one another", say: "love one another" }
+        - { text: "Be quiet", say: "be quiet" }
+      answer: 2
+      recap: { say: "What did John say again and again? Run faster, love one another, or be quiet?", q: "What did John say again and again?" }
+    cues: []
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! In the West, Saint John's feast is December 27, and in Byzantine churches, September 26. Who can you love today? Saint John, pray for us!
+    cues:
+      - { at: 0, camera: friends, john-sp: stand }
+      - { at: Who can, john-sp: { pose: point }, m1: stand }
+      - { at: Saint John, john-sp: wave }
+
+sources:
+  - { id: mk1, label: "The Bible (NABRE): Mark 1", url: "https://bible.usccb.org/bible/mark/1" }
+  - { id: mk3, label: "The Bible (NABRE): Mark 3", url: "https://bible.usccb.org/bible/mark/3" }
+  - { id: jn13, label: "The Bible (NABRE): John 13", url: "https://bible.usccb.org/bible/john/13" }
+  - { id: jn19, label: "The Bible (NABRE): John 19", url: "https://bible.usccb.org/bible/john/19" }
+  - { id: jn20, label: "The Bible (NABRE): John 20", url: "https://bible.usccb.org/bible/john/20" }
+  - { id: 1jn4, label: "The Bible (NABRE): 1 John 4", url: "https://bible.usccb.org/bible/1john/4" }
+  - { id: b16, label: "Pope Benedict XVI, General Audience on John, son of Zebedee", url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2006/documents/hf_ben-xvi_aud_20060705.html" }
+  - { id: cathen, label: "Catholic Encyclopedia: St. John the Evangelist", url: "https://www.newadvent.org/cathen/08492a.htm" }
+  - { id: mci, label: "Metropolitan Cantor Institute: Menaion, September 26", url: "https://mci.archpitt.org/menaion/09-26.html" }
+
+claims:
+  - says: Jesus called John and his brother James, and named them sons of thunder.
+    in: [lead-1, thunder-q]
+    quotes:
+      - { from: mk3, cite: "Mark 3:17", text: "whom he named Boanerges, that is, sons of thunder" }
+    note: "The call is Mark 1:19-20."
+  - says: At the cross, Jesus gave the Virgin Mary to John, and he took her into his home.
+    in: [lead-2, quote-1, explain-1, mother-q]
+    quotes:
+      - { from: jn19, cite: "John 19:27", text: "Behold, your mother." }
+      - { from: jn19, cite: "John 19:27", text: "the disciple took her into his home." }
+    note: "The beloved disciple is John in the Church's tradition; beside Jesus at supper: John 13:23."
+  - says: John ran faster than Peter, waited, saw and believed.
+    in: [lead-3, race-q]
+    quotes:
+      - { from: jn20, cite: "John 20:4", text: "the other disciple ran faster than Peter and arrived at the tomb first" }
+    note: "John 20:3-8."
+  - says: John lived to a great age at Ephesus and wrote that God is love.
+    in: [lead-4, quote-2, scroll-q]
+    quotes:
+      - { from: 1jn4, cite: "1 John 4:8", text: "God is love." }
+      - { from: b16, cite: "Benedict XVI, July 5, 2006", text: "the city of Ephesus where, according to an ancient tradition, he worked for many years" }
+  - says: Tradition says he kept repeating, Little children, love one another; the East calls him the Theologian.
+    in: [explain-2, love-q, goodbye]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. John the Evangelist", text: "Little children, love one another" }
+      - { from: b16, cite: "Benedict XVI, July 5, 2006", text: "the Oriental Church calls him quite simply" }
+    note: "The saying is from Saint Jerome, so the lesson calls it an old story."

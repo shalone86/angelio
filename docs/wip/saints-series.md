@@ -1,8 +1,8 @@
 # Saints series (plan)
 
-**Status:** plan only (Dec 22, 2026). He chose the five groups, and to keep the 15 saint lessons in Church history: this
-series uses *different* saints. The saints below are a draft for him to change. Not in `workshop/plan/videos.yml` yet.
-**Next step:** he picks the saints; then add them to `videos.yml` and draft the first group.
+**Status:** first group ("Friends of Jesus") drafted, Dec 22, 2026. He chose the five groups, and to keep the 15 saint lessons in Church history: this
+series uses *different* saints. The saints below are a draft for him to change.
+**Next step:** he looks at John, Andrew and Thomas again, and at James, Martha and Mary Magdalene for the first time.
 
 West, then East, back and forth. \* = no figure of their own found yet: search again, then make one.
 
@@ -20,3 +20,42 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
   Thérèse, John Paul II, Teresa of Calcutta. Saint Nicholas has his own lesson.
 - **Stories:** the Franciscan site for ideas and checking, in our own words, plus Eastern sources. Say when it is a legend.
 - **To check first:** how Eastern Catholics keep Sergius and Nerses.
+
+## First three: John, Andrew, Thomas (started Dec 22, 2026)
+
+**Status (Dec 23):** voices are in all six. His notes on John (2), Andrew (3) and Thomas (2) are fixed: see `docs/lesson-fixes.md`. Nothing is sent yet. His notes are in each page's `notes`:
+[John](https://claude.ai/artifact/AAhtRpeLiwWJ1HU4Lt7ZQg), [Andrew](https://claude.ai/artifact/7wdrwsSdW88rKiJgjiaMoP), [Thomas](https://claude.ai/artifact/Jg62WMAJgHcXFzShdSP59r),
+[James](https://claude.ai/artifact/TanbM2yv1rZgS4WTK5Xizw), [Martha](https://claude.ai/artifact/DBLap1o2pqpGmNBbw1gMwm), [Mary Magdalene](https://claude.ai/artifact/PEpGwnHc6ibMdK78uUHGpm).
+**Next step:** he reviews all three drafts at once; fix his notes; send each one only after he approves it.
+
+**His picks (Dec 22):** an animated life story told by a narrator, in the saint's own world: no teacher, no classroom.
+Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for men: `qwen:men-saints` (his pick, Dec 19). The people in the story speak their own lines in their own voices (his wish, Dec 22).
+
+| Saint | Scenes (reused sets) | New |
+|---|---|---|
+| John | called at the lake (`galilee-day`) · beside Jesus at supper (`last-supper`) · "Behold, your mother" (`mary-cross`) · the race to the tomb (`easter-garden`) | old John writing his Gospel in Ephesus |
+| Andrew | "Behold, the Lamb of God" (`jordan`) · "We have found the Messiah" and the boy's loaves (`galilee-day`) | Patras, with his X-shaped cross |
+| Thomas | "Let us also go" (a road) · the locked room, twice (`apostles-room`) | the coast of India |
+
+- **Exact quotes (checked on bible.usccb.org):** John 19:27 "Behold, your mother." · 1 John 4:8 "God is love." · John 1:41
+  "We have found the Messiah" · John 11:16 "Let us also go to die with him." · John 20:28 "My Lord and my God!" · John 20:29.
+- **Say it is tradition, not Scripture:** John's old age in Ephesus and "Little children, love one another" (Saint Jerome),
+  Andrew's X-shaped cross at Patras, Thomas in India.
+- **Same looks as other lessons:** John `john-fisherman-idle`, Andrew `andrew-fisherman-idle`, Thomas `man-idle` with a purple shirt.
+- **Sources he likes for saints (Dec 22):** Catholic Encyclopedia (newadvent.org), usccb.org, Franciscan Media, Vatican News "Saints"
+  (vaticannews.va/en/saints).
+- **Other chats:** the note for them is `docs/wip/saints-chat-note.md`. Kids Catechism 1 and 2 are on his Mac; a cloud chat can't message them, so he passes notes along.
+
+## Next three: James, Martha, Mary Magdalene (drafted Dec 22, 2026)
+
+**Status:** scripts, scenes, questions and sources are done and checked in pictures; quotes match. No voices yet (beeps). He hasn't seen them.
+**Next step:** voices on his Mac (new ones: James, Martha, Mary Magdalene, King Herod, the emperor), then a review page for each.
+
+| Saint | Scenes | Tap | Length |
+|---|---|---|---|
+| James | the nets (`galilee-day`) · Jesus shines on the mountain (`tabor`) · Jerusalem and King Herod (`herod-hall`) · the pilgrims' road (`santiago`) | the shell | 4:08 |
+| Martha | the visit (`bethany-home`) · the road (`bethany-road`) · Lazarus (`bethany-tomb`) · the supper (`bethany-supper`) | the bread | 4:10 |
+| Mary Magdalene | the lake · the cross (`mary-cross`) · the garden (`easter-garden`) · the apostles · the red egg (`egg-hall`) | the egg | 4:05 |
+
+- **Said to be old stories, not Scripture:** James in Spain, the red egg.
+- **Feasts:** James July 25 (West), April 30 (Byzantine) · Martha July 29, June 4 · Mary Magdalene July 22 in both.

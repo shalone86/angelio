@@ -213,8 +213,28 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - The lintel of the Jerusalem gate flickered (Saint Stephen): its underside was level with the stones above it. After any change to a shared place, run `lesson-flicker-look.cjs` on the lessons that use it. (Dec 23, 2026)
 - Never a double dip: his own idle files already bob, so `bob: true` is only for figures whose frames keep the head still (the engine now skips it otherwise) (his note, Dec 23).
 - A robed figure on a stool uses `low_seat()` (tools/char-variation.py): his sit pose with two foot blocks under the knees, on a stool one voxel high; no extra lap row (his note, Dec 23).
-- Mary has no halo at the cross. No sun disk in the desert. A long-haired girl's `wave` from the side looks like a loose voxel: use another pose (his notes, Dec 23).
+- The Virgin Mary has no halo at the cross. No sun disk in the desert. A long-haired girl's `wave` from the side looks like a loose voxel: use another pose (his notes, Dec 23).
 - A priest blessing with a sprinkler has water flying each time his arm comes down (`baskets.water`) (his note, Dec 23).
 - A Byzantine priest at church is `east-priest-phelonion-idle` with the lesson 20 recolor; plain `east-priest-idle` glows yellow (Dec 23).
-- Say "the Virgin Mary", or "his mother Mary" when speaking of Jesus, never plain "Mary"; exact quotes keep their words (his rule, Dec 23).
 - An animal that comes by goes from outside the picture to outside the picture (`across: true` in `critters`), never growing in or shrinking out in view; rabbits really hop (crouch, push off, land). Time it to the line about it, above the caption (his notes, Dec 23).
+- Say "the Virgin Mary", never only "Mary", in lines, answers and cards. An exact Bible quote stays as it is; Mary Magdalene and Martha's sister Mary get their full names, so nobody mixes them up (his note, Dec 22).
+- `last-supper` sinks everyone 15 cm, and whoever has no `pose: sit` stands in the floor: use `john-supper` (kits/saints.js) with `pose: sit` for all thirteen (his note, Dec 22).
+- John the Baptist's eyes had no shine: his hair and eyes were the very same color, so the eyes weren't found. `scripts/three.mjs` now sets the eyes one step apart by itself (Saint Andrew, his note, Dec 23).
+- Nobody slides: a person with no walk model of his own takes real steps, made from his standing frames (`strideOf` in core.js); carrying something in `hold-out`, his arms stay out (Jesus by the Jordan, his note, Dec 23).
+- Whoever talks has a small speech bubble over his head while his words are spoken, since nobody has a mouth: it comes by itself from a section's `voices:` (his note, Dec 23, for every saints video).
+- A desert background is a real range of mountains with ridges, bands and bushes, never one flat row of hills (`desertRange` in kits/saints.js; his note, Dec 23).
+- What the story says is handed over is seen going from hand to hand: `holds: { gold: king }`, then `thomas-i`, then `poor-b` (his note, Dec 23).
+- A building stands on level ground that reaches past it on every side, never over the edge of a hill, and the hillside has grass in shades, flowers, rocks, bushes and a path (`shoreGround` in kits/saints.js, for the lake, Patras and India; his note, Dec 23).
+- People never just vanish or pop in: `hide` shrinks them away and `show` grows them in, by themselves (`core.js`). At once only at a cut, or when one cue hides one body and shows another (Saint Andrew, his note, Dec 23, 2026).
+- Someone from heaven or long ago comes in light: `light: tabor.come` with `show:` (Moses and Elijah, Saint James, Dec 23).
+- A high mountain looks high: rock that drops away on every side, clouds below their feet, fields and a lake far down (`tabor`; Dec 23).
+- Nobody stands in a mound: Jesus' raised rock is narrower than the room between him and the next person (`tabor`, Dec 23).
+- Ground goes on behind and between houses, up to the hills. Sky under a house makes it float (`jerusalem-square`, Dec 23).
+- A path is level with the grass, its stones in the same layer of blocks, so nobody's feet sink in (`santiago`, Dec 23).
+- A saint from the saint pictures may hold his sign (Martha's plate). In a story, leave it off where it makes no sense: `recolor: { "#d8dce2": none }` (Dec 23).
+- Say it the plain way: "for many days", not "for days and days" (Dec 23).
+- Listen for a stray hiss between words ("that ... Jesus' tomb"): the voice stumbles on Jesus' before a t. Say "the tomb of Jesus" (Saint John, Dec 23).
+- Never plain "Mary": "the Virgin Mary", or "his mother Mary" when we speak of Jesus. A quote keeps its own words (Pentecost, Dec 23).
+- A helmet has no crest: in blocks this big one cube on top is a mystery and a wide one is a hat (`roman-soldier`, Stations, Dec 23).
+- `widow-idle` has folded sleeves in another color that read as a box stuck in her. In a crowd use `woman-veil-idle` in plain colors. A veiled woman holds a thing with `hold-low`, not `hold-out` (her veil refuses it and the thing floats; Pentecost, Dec 23).
+- Nobody walks through a bank of grass: come in along the sand. `lesson-clip-check` now says "feet of ... in raised ground"; people standing in water on purpose are listed too (Peter and Paul, Dec 23).

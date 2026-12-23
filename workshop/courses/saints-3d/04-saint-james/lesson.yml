@@ -1,0 +1,260 @@
+# James the Apostle, John's brother. The lake, the mountain of the Transfiguration, Jerusalem, and the pilgrims' road to Santiago.
+# An animated life story (his pick, Dec 22, 2026): a narrator tells it and the people speak their own lines; no teacher, no classroom.
+title: Saint James, the Pilgrims' Friend
+slug: saint-james-the-apostle
+status: draft
+course: saints-3d
+number: 4
+excerpt: >-
+  James left his nets for Jesus, saw him shine on the mountain, and gave his life for him. Pilgrims still walk to his church. For kids.
+watch_id: saint-james-the-apostle
+kits: [believe, christmas, after-christmas, jesse-tree, places-bible, places-world, east, town, latin, places, the-cross, risen, ascension, pentecost, the-church, life-of-jesus, how-we-live, mercy, mary, heaven-home, doing-good, saints]
+kicker: Friends of Jesus · Saint 4
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+    james: { speaker: "qwen:saint-james", speed: 0.95 }
+    herod: { speaker: "qwen:king-herod", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#2a2468", "#7a5ac0", "#ffd9a0"]
+  lead: "Saint"
+  title: "James"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-james-idle, size: 1.5, pos: [0, 0, 0.1], face: 0, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+    - { kit: pilgrim-stone, scale: 1.0, pos: [-1.3, 0, 0.1], face: 0.3 }
+stage:
+  set: saints-shore
+  cast:
+    jesus: { body: man-beard, figure: jesus-idle, mark: caller, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    peter: { body: man, figure: peter-fisherman-idle, mark: fisher-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+    andrew: { body: man, figure: andrew-fisherman-idle, mark: fisher-2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+    james: { body: man-beard, figure: james-fisherman-idle, mark: fisher-3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+    john: { body: man, figure: john-fisherman-idle, mark: fisher-4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+  away:
+    climb:
+      set: tabor
+      cast:
+        jesus-c: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-c: { body: man, figure: peter-fisherman-idle, mark: peter, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        james-c: { body: man-beard, figure: james-fisherman-idle, mark: james, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john-c: { body: man, figure: john-fisherman-idle, mark: john, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+    shine:
+      set: tabor
+      cast:
+        jesus-t: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, glow: "#fff2c0", glowAmount: 0.3, recolor: { "#2f5fae": "#fffdf4", "#9a2a2a": "#fff4d0", "#c9a640": "#ffe9a8" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        moses: { body: man-beard, figure: moses-idle, mark: moses, hidden: true, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+        elijah: { body: man-beard, figure: elijah-idle, mark: elijah, hidden: true, look: { hair: "#a8a29a", eyes: "#2a1a10", skin: "#b07a4a" } }
+        peter-t: { body: man, figure: peter-fisherman-idle, mark: peter, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        james-t: { body: man-beard, figure: james-fisherman-idle, mark: james, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john-t: { body: man, figure: john-fisherman-idle, mark: john, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+    square:
+      set: jerusalem-square
+      cast:
+        james-j: { body: man-beard, figure: james-fisherman-idle, mark: peter, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john-j: { body: man, figure: john-fisherman-idle, mark: a1, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        q1: { body: woman, figure: woman-veil-idle, mark: l1, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        q2: { body: man-beard, figure: man-beard-idle, mark: r1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a", shirt: "#8a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        q3: { body: child, figure: child-idle, mark: l3, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060", shirt: "#c8843a", shoes: "#5a3b26" } }
+        q4: { body: woman, figure: woman-veil-idle, mark: r3, recolor: { "#f4efe6": "#4a6a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#b89a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        q5: { body: man-beard, figure: man-beard-idle, mark: l4, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8b080", shirt: "#7a8a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        q6: { body: child-girl, figure: child-girl-idle, mark: r4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#a86a3a", shoes: "#5a3b26" } }
+    palace:
+      set: herod-hall
+      style: castle
+      color: "#7a2a2a"
+      cast:
+        herod: { body: man-beard, figure: persian-king-idle, mark: king, look: { hair: "#4a3a2a", eyes: "#2a1a10", skin: "#d8b080" } }
+        g1: { body: man-beard, figure: man-beard-idle, mark: guard-l, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#8a2a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        g2: { body: man-beard, figure: man-beard-idle, mark: guard-r, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#8a2a2a", belt: "#4a3020", shoes: "#5a4030" } }
+    camino:
+      set: santiago
+      cast:
+        saint: { body: man-beard, figure: saint-james-idle, mark: james, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        w1: { body: man-beard, figure: man-beard-idle, mark: w1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8b080", shirt: "#4a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        w2: { body: woman, figure: woman-idle, mark: w2, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e2b085", dress: "#c8604a", belt: "#4a3020", shoes: "#4a3020" } }
+        w3: { body: child, figure: child-idle, mark: w3, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#3f6ab0", shoes: "#5a3b26" } }
+        w4: { body: grandfather, figure: old-man-idle, mark: w4, look: { hair: "#c8c4bc", eyes: "#2a1a10", skin: "#d8a878" } }
+      props:
+        marker: { kit: pilgrim-stone, mark: stone }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The nets
+  - id: lead-1
+    say: >-
+      This is James. He was a fisherman, like his brother John. One day they were in their boat, mending their nets, when Jesus came by and called them. James didn't wait! He left the boat, and he followed Jesus.
+    cues:
+      - { at: 0, camera: call, card: none, jesus: hands-back, andrew: arms-crossed, john: hands-back }
+      - { at: when Jesus, jesus: hold-wide }
+      - { at: James didn't, james: wave }
+
+  - id: nets-q
+    say: "What was James doing when Jesus called him? Mending nets, baking bread, or sleeping?"
+    ask:
+      choose:
+        - { text: "Mending nets", say: "Mending nets" }
+        - { text: "Baking bread", say: "baking bread" }
+        - { text: "Sleeping", say: "sleeping" }
+      answer: 1
+      recap: { say: "What was James doing when Jesus called him? Mending nets, baking bread, or sleeping?", q: "What was James doing when Jesus called him?" }
+    cues: []
+
+  # 2. The mountain
+  - id: lead-2
+    say: >-
+      Mending nets! James became one of Jesus' closest friends. One day, Jesus took Peter, James, and John up a high mountain. And there, right in front of them, Jesus changed. His clothes became dazzling white! Two holy men from long ago stood with him, Moses and Elijah. Then a cloud came over them, and God the Father spoke from the cloud.
+    cues:
+      - { at: 0, go: climb, camera: wide }
+      - { at: And there, go: shine, camera: wide, peter-t: { pose: pray-standing }, john-t: { pose: pray-standing } }
+      - { at: Two holy, light: tabor.come, show: [moses, elijah], moses: { head: right }, elijah: { head: left } }
+      - { at: Then a, camera: light, light: ascend.cloud, james-t: { pose: pray-standing } }
+
+  - id: quote-1
+    say: >-
+      This is my beloved Son. Listen to him.
+    quote: { cite: "Mark 9:7", highlight: "my beloved Son" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: shine-q
+    say: "Where did James see Jesus shine? In a boat, on a mountain, or in a cave?"
+    ask:
+      choose:
+        - { text: "In a boat", say: "In a boat" }
+        - { text: "On a mountain", say: "on a mountain" }
+        - { text: "In a cave", say: "in a cave" }
+      answer: 2
+      recap: { say: "Where did James see Jesus shine? In a boat, on a mountain, or in a cave?", q: "Where did James see Jesus shine?" }
+    cues: []
+
+  # 3. The first apostle to give his life
+  - id: lead-3
+    say: >-
+      On a mountain! After Jesus went up to heaven, James told everyone the good news. Jesus is risen! That took courage. King Herod wanted the friends of Jesus to stop. Be quiet! But James would not be quiet about Jesus. So the king had him killed. James was the first of the twelve apostles to give his life for Jesus. That makes him a martyr, and now he is with Jesus in heaven.
+    voices: { "Jesus is risen": james, "Be quiet": herod }
+    cues:
+      - { at: 0, go: square, camera: friends }
+      - { at: Jesus is, james-j: hold-wide }
+      - { at: King Herod, go: palace, camera: throne, herod: arms-crossed }
+      - { at: Be quiet, herod: { pose: point } }
+      - { at: But James, go: square, camera: wide, james-j: hold-wide }
+      - { at: So the, camera: friends, james-j: { pose: pray-standing, head: up }, john-j: { pose: pray-standing, head: down } }
+
+  - id: martyr-q
+    say: "What is a martyr? Someone who catches fish, someone who climbs mountains, or someone who gives his life for Jesus?"
+    ask:
+      choose:
+        - { text: "Someone who catches fish", say: "Someone who catches fish" }
+        - { text: "Someone who climbs mountains", say: "someone who climbs mountains" }
+        - { text: "Someone who gives his life for Jesus", say: "someone who gives his life for Jesus" }
+      answer: 3
+      recap: { say: "What is a martyr? Someone who catches fish, someone who climbs mountains, or someone who gives his life for Jesus?", q: "What is a martyr?" }
+    cues: []
+
+  # 4. The pilgrims' road
+  - id: lead-4
+    say: >-
+      Someone who gives his life for Jesus! Old stories say that James once went all the way to Spain to tell people about Jesus, and that his friends brought his body back there. Today, people walk for many days to pray at his church, in the city of Santiago. They follow a special sign.
+    cues:
+      - { at: 0, go: camino, camera: story, w1: hands-back, w3: { head: right } }
+      - { at: Today people, camera: wide, w1: wave }
+      - { at: They follow, camera: stone }
+
+  - id: shell-q
+    say: >-
+      Tap the shell that shows them the way!
+    ask:
+      tap: marker.shell
+      q: Tap the shell!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "What shows the way to Saint James' church? A shell, a crown, or a fish?"
+        choose: [{ text: A shell, say: A shell }, { text: A crown, say: a crown }, { text: A fish, say: a fish }]
+        answer: 1
+    cues:
+      - { at: 0, camera: stone }
+
+  - id: explain-1
+    say: >-
+      A shell is the sign of Saint James. People who walk there are called pilgrims. A pilgrim is someone who goes on a trip to pray. That's why James has a walking stick and a hat!
+    cues:
+      - { at: 0, camera: story, saint: { head: left } }
+      - { at: That's why, saint: { pose: stand, head: ahead }, w2: { head: left } }
+
+  - id: pilgrim-q
+    say: "What is a pilgrim? Someone on a trip to pray, someone who sells hats, or someone who is lost?"
+    ask:
+      choose:
+        - { text: "Someone on a trip to pray", say: "Someone on a trip to pray" }
+        - { text: "Someone who sells hats", say: "someone who sells hats" }
+        - { text: "Someone who is lost", say: "someone who is lost" }
+      answer: 1
+      recap: { say: "What is a pilgrim? Someone on a trip to pray, someone who sells hats, or someone who is lost?", q: "What is a pilgrim?" }
+    cues: []
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! In the West, Saint James's feast is July 25, and in Byzantine churches, April 30. Who can you tell about Jesus? Saint James, pray for us!
+    cues:
+      - { at: 0, camera: story, saint: stand }
+      - { at: Who can, w1: stand, w3: wave }
+      - { at: Saint James pray, saint: { head: ahead } }
+
+sources:
+  - { id: mk1, label: "The Bible (NABRE): Mark 1", url: "https://bible.usccb.org/bible/mark/1" }
+  - { id: mk9, label: "The Bible (NABRE): Mark 9", url: "https://bible.usccb.org/bible/mark/9" }
+  - { id: ac12, label: "The Bible (NABRE): Acts 12", url: "https://bible.usccb.org/bible/acts/12" }
+  - { id: b16, label: "Pope Benedict XVI, General Audience on James, the Greater", url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2006/documents/hf_ben-xvi_aud_20060621.html" }
+  - { id: cathen, label: "Catholic Encyclopedia: St. James the Greater", url: "https://www.newadvent.org/cathen/08279b.htm" }
+  - { id: franciscan, label: "Franciscan Media: Saint James", url: "https://www.franciscanmedia.org/saint-of-the-day/saint-james/" }
+  - { id: shell, label: "Aleteia: How the scallop shell became a symbol of pilgrimage", url: "https://aleteia.org/2017/07/25/how-the-scallop-shell-became-a-symbol-of-pilgrimage/" }
+  - { id: mci, label: "Metropolitan Cantor Institute: Menaion, April 30", url: "https://mci.archpitt.org/menaion/04-30.html" }
+
+claims:
+  - says: Jesus called James while he was mending nets.
+    in: [lead-1, nets-q]
+    quotes:
+      - { from: mk1, cite: "Mark 1:19", text: "They too were in a boat mending their nets." }
+  - says: James saw the Transfiguration.
+    in: [lead-2, quote-1, shine-q]
+    quotes:
+      - { from: mk9, cite: "Mark 9:3", text: "his clothes became dazzling white" }
+      - { from: mk9, cite: "Mark 9:7", text: "This is my beloved Son. Listen to him." }
+    note: "Mark 9:2-8."
+  - says: James was the first of the Apostles to die for Jesus.
+    in: [lead-3, martyr-q]
+    quotes:
+      - { from: ac12, cite: "Acts 12:2", text: "He had James, the brother of John," }
+      - { from: mci, cite: "Menaion, April 30", text: "he was the first of the Apostles to receive the crown of martyrdom" }
+    note: "What James and Herod say in the lesson is ours, not a quotation."
+  - says: Tradition says he went to Spain and is buried at Santiago; pilgrims walk there and wear a shell.
+    in: [lead-4, shell-q, explain-1, pilgrim-q]
+    quotes:
+      - { from: b16, cite: "Benedict XVI, June 21, 2006", text: "speaks of a visit he made to Spain" }
+      - { from: shell, cite: "Aleteia", text: "It is a symbol that guides pilgrims along the way" }
+    note: "The lesson calls it old stories."
+  - says: His feasts.
+    in: [goodbye]
+    quotes:
+      - { from: franciscan, cite: "Franciscan Media, Saint James", text: "Saint of the Day for July 25" }
+    note: "April 30: Metropolitan Cantor Institute, Menaion."
