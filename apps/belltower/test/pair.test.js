@@ -234,7 +234,7 @@ test("a pair of any two saints ringing well gets stars on every floor, and each 
 
 test("the screen: each player picks a ringer; both ringers stand in play; each side's rules go by the bell", () => {
   const app = src("app.js"), tower = src("tower.js"), play = src("play.js");
-  assert.match(app, /addRingerRows\(pair\)/); assert.match(app, /Who\}'s ringer|\$\{Who\}'s ringer/); assert.match(app, /ringer2:/);
+  assert.match(app, /pickers: playerRows\(\{ \.\.\.RINGER_DOCK[^)]*pick: pair, thing: \"ringer\"/); assert.match(app, /ringer2:/);
   assert.match(app, /loadPortraits\(shown, \{ poses: true \}\)/);
   assert.match(tower, /data-ringer2/); assert.match(tower, /actors\[owners\?\.get\(d\) \?\? "blue"\]/, "a bell's own ringer pulls");
   assert.match(play, /stOf\(d\)/); assert.match(play, /winOf\(d\)/); assert.match(play, /pairScore\(rings\)/); assert.match(play, /shapeGrace\(/);

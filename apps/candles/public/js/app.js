@@ -144,12 +144,11 @@ function viewHome(menu = false) {
   // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
-    const stUnlock = getUnlockState(S);
+    const shared = { rack: pendingRack ?? myRack().id };
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
-      characters: { label: "Rack Style", chosen: pendingRack ?? myRack().id,
-        choices: RACKS.filter((r) => isItemOpen(r, { state: stUnlock, starsById })).map((r) => ({ id: r.id, label: `${r.icon} ${r.short}` })) }, // only the ones they have: the rest are surprises
-      onPlay: (id, _mode, rackId) => { pendingRack = rackId; armTogether(); location.hash = `#/play/${id}`; },
+      pickers: [{ items: RACKS, category: "rack", label: "Your candle rack", icon: "🕯️", kind: "where", surprise: true, S, starsById, preview: previewRack, pick: shared, key: "rack" }], // the same picture grid as the home card
+      onPlay: (id) => { pendingRack = shared.rack; armTogether(); location.hash = `#/play/${id}`; },
     });
   });
   speak(`${season.say} Mass starts soon. Can you get the church ready? Pick a church.`);

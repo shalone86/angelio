@@ -4,7 +4,8 @@
 // Each builder draws ONE tile of the road, TILE_LEN long (z 0..48, kept 1 away from both ends); decor.js lays tiles end to end
 // and scrolls them with the road. `T`: { idx (which tile), night }. Rules are in decor-props.js and kept by test/decor.test.js:
 // the tarmac only gets flat patches, the lamps' strip stays empty, overhead things stay 16 or more up.
-import { ROAD_X, VERGE_X, BEHIND_X, OVERHEAD_Y, onlooker, house, houseRow, tree, bunting, lantern, star, boat, flagPole, flowerBox, pole, CLOTH } from "./decor-props.js";
+import { ROAD_X, VERGE_X, BEHIND_X, OVERHEAD_Y, onlooker, house, houseRow, inStreetZ, tree, bunting, lantern, star, boat, flagPole, flowerBox, pole, CLOTH } from "./decor-props.js";
+import { STREET_HALF } from "./streets.js";
 import { riverTown } from "./decor-river.js";
 
 export const TILE_LEN = 48;
@@ -47,6 +48,7 @@ const BUILDERS = {
     for (const s of SIDES) {
       const face = -s;
       for (let z = 4; z < TILE_LEN - 3; z += 6) {
+        if (inStreetZ(k, s, z, 2.6)) continue; // (a side street there)
         if (k.rnd() < 0.18) { onlooker(k, s * VERGE_X, z, { face, wave: k.rnd() < 0.5 }); continue; }
         k.S(1.4, 1.9, 5.0, s * VERGE_X, 0, z, k.pick(["#3d8742", "#4c9c50", "#3a7a3e"]));
         for (let i = 0; i < 4; i++) k.S(0.6, 0.6, 0.6, s * VERGE_X - face * 0.55, 1.5 + (i % 2) * 0.5, z - 1.9 + i * 1.3, k.pick(["#e8527a", "#ffd24c", "#ffffff", "#c06ad8"]));
@@ -70,6 +72,7 @@ const BUILDERS = {
     for (const s of SIDES) {
       const face = -s;
       for (let z = 4; z < TILE_LEN - 3; z += 5.5) {
+        if (inStreetZ(k, s, z, 1.3)) continue;
         const r = k.rnd();
         if (r < 0.3) { // a crate stack with fruit
           k.S(2.0, 1.4, 2.4, s * VERGE_X, 0, z, "#a8703b"); k.S(1.7, 0.5, 2.1, s * VERGE_X, 1.4, z, k.pick(["#e03c45", "#f0a02c", "#7fbf4a", "#f5d84a"]));
@@ -81,14 +84,18 @@ const BUILDERS = {
       }
       for (let z = 8; z < TILE_LEN - 4; z += 14) { // stalls with awnings, backs to the field, fronts to the road
         const [c1, c2] = awn[Math.floor(k.rnd() * awn.length)], sx = s * (BEHIND_X + 3.2);
+        if (inStreetZ(k, s, z, 4.8)) continue;
         k.S(5, 3.4, 9, sx + s * 1.4, 0, z, "#8a5a2c"); k.S(5.4, 0.4, 9.4, sx + s * 1.4, 3.4, z, "#c9a05a"); // counter
         for (const zz of [-4.2, 4.2]) k.S(0.5, 9, 0.5, sx - s * 1.4 * -1 + face * 2.2, 0, z + zz, "#6b4a2a");
         for (let i = 0; i < 9; i++) for (let st = 0; st < 3; st++) k.S(0.9 + st * 0.0, 0.5, 1.0, sx + face * (2.4 - st * 1.6), 9 - st * 0.9, z - 4.5 + i, i % 2 ? c1 : c2);
         for (let i = 0; i < 5; i++) k.S(1.1, 0.9, 1.1, sx + face * 1.4 - s * 0.8, 3.8, z - 3.4 + i * 1.7, k.pick(["#e03c45", "#f0a02c", "#7fbf4a", "#f5d84a"]));
         k.S(0.5, 3.6, 8.6, sx + s * 5.2, 0, z, "#a8805a");
       }
-      house(k, s * (BEHIND_X + 13), 14, { face, w: 12, d: 14, h: 16, wall: "#f0d9b0", roof: "#a0522d", lit: T.night });
-      house(k, s * (BEHIND_X + 13), 38, { face, w: 12, d: 12, h: 13, wall: "#e8c8b0", roof: "#6b4a8a", lit: T.night });
+      if (inStreetZ(k, s, 14, 7.5) || inStreetZ(k, s, 38, 7.5)) house(k, s * (BEHIND_X + 13), 24, { face, w: 12, d: 14, h: 16, wall: "#f0d9b0", roof: "#a0522d", lit: T.night, room: 33 });
+      else {
+        house(k, s * (BEHIND_X + 13), 14, { face, w: 12, d: 14, h: 16, wall: "#f0d9b0", roof: "#a0522d", lit: T.night });
+        house(k, s * (BEHIND_X + 13), 38, { face, w: 12, d: 12, h: 13, wall: "#e8c8b0", roof: "#6b4a8a", lit: T.night });
+      }
     }
     const cols = ["#e03c45", "#ffd166", "#2ba6a4", "#fff5db", "#e06d24", "#7b5ca8"];
     for (const z of [26]) {
@@ -108,10 +115,11 @@ const BUILDERS = {
     for (const s of SIDES) {
       const face = -s;
       for (let z = 3; z < TILE_LEN - 2; z += 3.4) { // candles in glass jars along the edge
+        if (inStreetZ(k, s, z, 1.3)) continue;
         k.S(0.9, 0.9, 0.9, s * 31.2, 0, z, "#cfd8f0"); k.L(0.45, 0.9, 0.45, s * 31.2, 0.9, z, "#ffd070");
         if (k.rnd() < 0.35) k.F(2.4, 2.4, s * 31.2, z, "#8a7a52", 0.07);
       }
-      for (let z = 6; z < TILE_LEN - 4; z += 11) onlooker(k, s * VERGE_X, z + k.R(-1, 1), { face, shirt: k.pick(["#2c2863", "#4f3a8c", "#223a5a"]), hair: k.pick(["#1d1612", "#3b2818"]) });
+      for (let z = 6; z < TILE_LEN - 4; z += 11) if (!inStreetZ(k, s, z, 2.2)) onlooker(k, s * VERGE_X, z + k.R(-1, 1), { face, shirt: k.pick(["#2c2863", "#4f3a8c", "#223a5a"]), hair: k.pick(["#1d1612", "#3b2818"]) });
       houseRow(k, s, [[8, 13], [24, 11], [40, 14]], (z, h) => house(k, s * (BEHIND_X + 5.5), z, { face, w: 11, d: 12, h, wall: "#2e3752", roof: "#1b2240", lit: true, glass: "#ffd070", boxes: false }));
     }
     for (const x of [-24, -16, -8, 0, 8, 16, 24]) lantern(k, x, 23.2 - 1.2 * (1 - (x / 31) ** 2), 24, k.pick(["#ffd070", "#ffb85c", "#ffe9a0"]), { size: 1.6, cord: 1.6 });
@@ -127,8 +135,8 @@ const BUILDERS = {
     const flagCols = ["#d9403a", "#f0c246", "#2e6fb5", "#3b9a5a", "#ffffff"];
     for (const s of SIDES) {
       const face = -s;
-      for (let z = 2; z < TILE_LEN - 1; z += 2.7) onlooker(k, s * VERGE_X, z + k.R(-0.4, 0.4), { face, wave: k.rnd() < 0.25, h: k.pick([0.9, 0.9, 0.75, 1]) });
-      for (const z of [8, 20, 32, 44]) flagPole(k, s * 32.0, z, 22 + (z % 3), k.pick(flagCols), "#f0c246", { w: 4.2, ch: 2.6, dir: -face });
+      for (let z = 2; z < TILE_LEN - 1; z += 2.7) if (!inStreetZ(k, s, z, 1.6)) onlooker(k, s * VERGE_X, z + k.R(-0.4, 0.4), { face, wave: k.rnd() < 0.25, h: k.pick([0.9, 0.9, 0.75, 1]) });
+      for (const z of [8, 20, 32, 44].map((z) => (inStreetZ(k, s, z, 0.6) ? (z < 24 ? z + 5 : z - 5) : z))) flagPole(k, s * 32.0, z, 22 + (z % 3), k.pick(flagCols), "#f0c246", { w: 4.2, ch: 2.6, dir: -face });
       houseRow(k, s, [[8, 12], [24, 14], [40, 11]], (z, h, i, town) => {
         house(k, s * (BEHIND_X + 5.5), z, { face, w: 11, d: 12, h, wall: k.pick(["#f0e6d2", "#f2d9c0", "#f0e0e6"]), roof: k.pick(["#b5433b", "#a0522d", "#6b4a8a"]), lit: T.night });
         if (!town) k.S(0.3, 8, 3.4, s * (BEHIND_X - 0.1), h - 9.2, z + (i - 1) * 2.6, k.pick(["#d9403a", "#f0c246", "#2e6fb5"])); // a cloth hung down the wall (his town houses keep their own fronts)
@@ -144,6 +152,21 @@ const BUILDERS = {
 export function buildStageTile(k, stageId, T) {
   const f = BUILDERS[stageId] ?? BUILDERS.town;
   f(k, T);
+  sideStreets(k, T);
+}
+
+/** The side streets (streets.js) off the road at this tile's ends: tarmac out past the houses, a white line down each edge, a
+ * dashed line down the middle, and a curb along each side once it is past the lamps. */
+function sideStreets(k, T) {
+  const tar = T.night ? "#3b4559" : "#4e5766", line = T.night ? "#9aa6c8" : "#f4efe2", far = 112;
+  for (const st of k.streets ?? []) {
+    const start = st.z0 < 1, inner = start ? STREET_HALF : TILE_LEN - STREET_HALF, mid = start ? STREET_HALF / 2 : TILE_LEN - STREET_HALF / 2;
+    const x0 = ROAD_X; // (from the tarmac's edge out)
+    k.street(far - x0, STREET_HALF, st.side * (x0 + (far - x0) / 2), mid, tar);
+    k.street(far - x0 - 1, 0.4, st.side * (x0 + 0.5 + (far - x0 - 1) / 2), inner + (start ? -0.6 : 0.6), line, 0.2);
+    for (let x = x0 + 2; x < far - 2; x += 5) k.street(2.6, 0.35, st.side * (x + 1.3), start ? 0.3 : TILE_LEN - 0.3, line, 0.2);
+    k.S(far - 36.4, 0.6, 0.7, st.side * (36.4 + (far - 36.4) / 2), 0, inner + (start ? 0.35 : -0.35), "#d8cfb9");
+  }
 }
 
 /** Stars far up the road for the vigil (they don't scroll; self-lit through the haze). */

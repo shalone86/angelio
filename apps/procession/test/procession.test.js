@@ -237,7 +237,7 @@ test("the runner bumps into the church instead of walking through it, and ends o
   assert.equal(worst, 0, "never inside its walls");
   assert.ok(g.crew.z >= g.churchZ + CHURCH.front + CREW_R - 0.01, "standing in front of the doors at the end");
   // pushed out the nearest way
-  g.churchZ = 0; g.crew.x = 17; g.crew.z = -10; outOfChurch(g); assert.equal(g.crew.x, CHURCH.halfW + CREW_R);
+  g.churchZ = 0; g.crew.x = 38; g.crew.z = -30; outOfChurch(g); assert.equal(g.crew.x, CHURCH.halfW + CREW_R);
   g.crew.x = 2; g.crew.z = -1; outOfChurch(g); assert.equal(g.crew.z, CHURCH.front + CREW_R);
 });
 

@@ -17,7 +17,7 @@
 //   angelio:bells     a per-device ledger l = { <deviceId>: { e: earned, s: spent } }, each counter max'd; balance = Σe − Σs
 //                     (never below 0), so offline devices can't lose or double bells.
 //   angelio:diorama   field by field (mergeDiorama): unlocked pieces/worlds/ribbons/poses unioned, one-way flags either, counters max,
-//                     what the kid built and chose (placed, base, packed…) from the newer side.
+//                     `recent` (what came out of a box, and when) unioned; what the kid built and chose (placed, base, packed…) from the newer side.
 //   readtogether:v1   `done` (passage → day) unioned, the latest day kept; the rest (words, level, size…) from the newer side.
 //   today:v1          `done` (day → tracks) unioned per day; the rest (grade, plans, custom, last) from the newer side.
 //   jessetree:v1      same year: `opened` unioned, `placed` per ornament (newer side first); another year: the newer side whole.
@@ -226,6 +226,15 @@ const maxInt = (x, y) => Math.max(Number.isFinite(x) ? x : 0, Number.isFinite(y)
 /** The newer side's whole object (a time tie falls to the larger text, so merge(a, b) = merge(b, a)). */
 const newerOf = (ta, a, tb, b) => (ta !== tb ? (ta > tb ? a : b) : canon(a) >= canon(b) ? a : b);
 
+/** The diorama's "New prizes" list: { "piece:<id>" | "base:<id>" | "pose:<body>/<pose>": <ms it came out of a box> }. Both lists
+ *  are joined (the later time wins) and only the newest RECENT_KEPT stay, so it can't grow without end. */
+export const RECENT_KEPT = 24;
+export function mergeRecent(a, b) {
+  const all = bare(), out = bare();
+  for (const src of [a, b]) if (isObj(src)) for (const [k, t] of Object.entries(src)) if (/^(piece|base|pose):./.test(k) && Number.isFinite(t)) all[k] = Math.max(all[k] ?? 0, tOf(t));
+  for (const k of Object.keys(all).sort((x, y) => all[y] - all[x] || (x < y ? -1 : 1)).slice(0, RECENT_KEPT)) out[k] = all[k];
+  return out;
+}
 /** angelio:diorama (shape: hub/public/games/diorama/store.js loadDiorama). Never lose a prize: unlocked pieces, worlds
  *  (`unlockedBases`, and `heldBases` for Studio worlds the page didn't know yet), ribbons and poses are unioned; `welcomeClaimed`
  *  and `tourSeen` are true if either is; the box counters and `views` take the larger. What the kid built and chose (placed,
@@ -239,6 +248,7 @@ function mergeDiorama(ta, a, tb, b) {
   const poses = bare();
   for (const body of new Set([...Object.keys(isObj(a.poses) ? a.poses : {}), ...Object.keys(isObj(b.poses) ? b.poses : {})])) poses[body] = sortedUnion(a.poses?.[body], b.poses?.[body]);
   if ("poses" in a || "poses" in b) out.poses = poses;
+  if ("recent" in a || "recent" in b) out.recent = mergeRecent(a.recent, b.recent);
   for (const k of ["welcomeClaimed", "tourSeen"]) if (k in a || k in b) out[k] = a[k] === true || b[k] === true;
   for (const k of ["opened", "stageBoxes", "freeOpened", "version"]) if (k in a || k in b) out[k] = maxInt(a[k], b[k]);
   if (isObj(a.views) || isObj(b.views)) {

@@ -25,7 +25,7 @@ import { HELPERS, HELPER_SHORT, helperById, helperOpen, helperItems, helperLook,
 import { CARD_DESIGNS, designById, designItems } from "./designs.js";
 import { TABLES, tableById, previewBoardSize } from "./tables.js";
 import { mountDecor } from "./decor.js";
-import { createRunTracker, equippedItem, equipItem, isItemOpen, getUnlockState, renderUnlockDock, renderUnlockPair, wireUnlockDock, openUnlockSheet, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal } from "./kit/unlocks.js";
+import { createRunTracker, equippedItem, equipItem, isItemOpen, getUnlockState, renderUnlockDock, renderUnlockPair, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal } from "./kit/unlocks.js";
 import { newGame, tick, flip, skipPeek, useHint, multOf, starsFor, timeLeft, cardById, CALM_WAVES, TOGETHER } from "./match.js";
 import { loadPortraits } from "./portraits.js";
 import { CardStage3D, attachSignThumbs, previewCardBack } from "./card3d.js";
@@ -177,9 +177,9 @@ function viewHome(menu = false) {
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
       intro: "Blue and Red race on two boards!", split: false, ask: "Ready?",
+      pickers: [[HELPER_DOCK, previewHelper, "helper"], [CARD_DOCK, previewDesign, "design"], [TABLE_DOCK, previewTable, "table"]].map(([dock, preview, key]) => ({ ...dock, S, starsById, preview, pick: shared, key })),
       onPlay: (id) => { pendingMode = "race"; pendingHelper = shared.helper; pendingDesign = shared.design; pendingTable = shared.table; armTogether(); location.hash = `#/play/${id}`; },
     });
-    addPickRows(shared);
   });
   wireUnlockDock(app, { ...HELPER_DOCK, S, starsById, preview: previewHelper, onPick: (item) => S.setSetting("helper", item.id) });
   wireUnlockDock(app, { ...TABLE_DOCK, S, starsById, preview: previewTable });
@@ -200,33 +200,6 @@ function viewHome(menu = false) {
     speak(nextPace === "calm" ? "Calm mode! No timer or wind swaps." : "Arcade mode! Race the ninety-second clock.");
   }));
   speak("Pick a stage for Saints Match!");
-}
-
-// Play together: the helper, the card back and the table are one row each that opens the same picture grid as the home screen
-// (the two players share them). Each pick lives in a small in-memory copy of the unlock state: the saved picks never change.
-function addPickRows(shared) {
-  const sheet = [...document.querySelectorAll(".tg-back .tg-sheet")].pop();
-  if (!sheet) return;
-  const rows = [["helper", HELPER_DOCK, previewHelper], ["design", DESIGN_DOCK, previewDesign], ["table", TABLE_DOCK, previewTable]].map(([key, dock, preview]) => {
-    let mem = getUnlockState(S);
-    mem.equipped[dock.category] = shared[key];
-    const SS = { settings: () => ({ ...S.settings(), unlocks: mem }), setSetting: (k, v) => { if (k === "unlocks") mem = v; } };
-    const row = document.createElement("div");
-    row.className = `tg-who tg-chef-row ${key}`;
-    const paint = () => {
-      const it = dock.items.find((i) => i.id === shared[key]);
-      row.innerHTML = `<span class="tg-who-label">${dock.icon} ${esc(dock.label)}</span>
-        <button type="button" class="tg-chef-open" data-tg-pick="${key}" aria-haspopup="dialog" aria-label="Change ${esc(dock.label.toLowerCase())}, now ${esc(it.name)}">
-          <span class="tg-chef-pic" style="background:${esc(it.swatch ?? "#eee")}" aria-hidden="true"><span class="sw-emoji">${it.icon}</span>${it.img ? `<img class="sw-img" data-uimg src="${esc(it.img)}" alt="">` : ""}</span>
-          <b>${esc(it.name)}</b><span class="tg-chef-change">Change ›</span></button>`;
-      row.querySelector("button").addEventListener("click", () =>
-        openUnlockSheet({ ...dock, S: SS, starsById, preview, onPick: (item) => { shared[key] = item.id; }, onClose: paint }));
-    };
-    paint();
-    return row;
-  });
-  const go = sheet.querySelector("[data-go]");
-  rows.forEach((r) => go.before(r));
 }
 
 function viewPlay(stageId) {
