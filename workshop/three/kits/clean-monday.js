@@ -6,7 +6,7 @@
 //                               a table with the food of the Great Fast. Marks: mom-k, bro, sis-k, dad-k. Held: beans (lies on the table), apple.
 //                               Shots: wide, table. 
 //   SETS["fast-prayer"]         the Byzantine church on a weekday of the Great Fast, with room for everyone to bow to the ground.
-//                               Marks: priest-w, w1…w6. Shots: wide, card (room for the quote), bow (from the side).
+//                               Marks: priest-w, w1…w6. Shots: wide, card (room for the quote), bow (from in front of them, by the left wall).
 //   SETS["presanctified"]       the same church in the evening at Holy Communion (sacraments.js `communion-east`), in violet, by candlelight.
 //                               Held: chalice, red-cloth. Marks: cloth-l, line-1…5. Shot: gifts.
 //   PROPS: bean-bowl, olive-bowl, apple-bowl, lent-loaf, scrub-bucket, each with a .vox for the Drawings checklist.
@@ -56,9 +56,37 @@
 
   // ───────── the church in the Great Fast ─────────
   const VIOLET = { "9a1c28": "#4a2a5a", "8a1822": "#543066" };
+  /** A wall of the church made ready: narrow arched windows between the icons, an embroidered cloth over each lower icon, a red
+   *  oil lamp before it. `wall`: left, right or back. Drawn flat (u along the wall, y up, d out from it) and turned to its place. */
+  const dress = (THREE, scene, wall, evening, flames) => {
+    const V = 0.025, L = fineLayer(V), G = fineLayer(V), g = new THREE.Group(), box = boxer(THREE, g), R = (a) => Math.round(a / V);
+    const side = wall !== "back", icons = side ? [-1.6, 0.2, 2.0, 3.8] : [-2.55, 2.55], wins = side ? [-0.7, 1.1, 2.9, 4.75] : [-1.62, 1.62], W = side ? 0.8 : 0.9;
+    if (wall === "left") { g.position.x = -3.9; g.rotation.y = Math.PI / 2; } else if (wall === "right") { g.position.x = 3.9; g.rotation.y = -Math.PI / 2; } else { g.position.z = 5.7; g.rotation.y = Math.PI; }
+    const U = (a) => (wall === "right" ? a : -a);                                                                    // z along the wall, as seen from inside
+    const stitch = (u, y) => { const i = mod(u, 10) - 5, j = y - 5; return y < 1 || y === 10 ? "#a8242c" : Math.abs(i) + Math.abs(j) < 2 ? "#4a2a5a" : Math.abs(i) + Math.abs(j) === 3 || (Math.abs(i) === 4 && Math.abs(j) < 2) ? "#c0303a" : null; };
+    for (const a of icons) {
+      const x = R(U(a)), top = R(1.15 + 1.2), half = R(W / 2) + 3;                                                    // the cloth: over the top, its two ends hanging at the sides
+      for (let u = -half; u <= half; u++) { const q = Math.abs(u), edge = q > half - 5, y1 = top + 2 - Math.round((q / half) ** 2 * 4), y0 = edge ? R(1.42) : y1 - 4; for (let y = y0; y <= y1; y++) for (let d = 0; d < (edge ? 3 : 7); d++) if (edge || d > 4 || y === y1) L.set(x + u, y, d, edge && y - y0 < 12 ? stitch(u + 30, y - y0) || "#fdfaf2" : y === y1 - 3 && !edge ? "#c0303a" : "#fdfaf2"); }
+      const ly = R(0.93); L.box(x * V - 0.02, ly * V + 0.02, 0, x * V + 0.02, ly * V + 0.06, 0.2, GOLD); for (let y = 0; y < 6; y++) for (let m = -3; m <= 3; m++) for (let n = -3; n <= 3; n++) if (Math.hypot(m, n) <= 1.6 + y * 0.32) L.set(x + m, ly + 2 + y, 9 + n, y < 1 ? GOLD2 : y === 5 ? LIGHT : pick(["#c02434", "#b01c2c"], m, y, n));
+      flames.push(box(0.035, 0.075, 0.035, "#ffb347", (x + 0.5) * V, (ly + 9.4) * V, 9.5 * V, { cast: false, emissive: new THREE.Color("#ff9a2a") }));
+    }
+    for (const a of wins) {                                                                                          // a round-topped window in a carved frame, small panes
+      const x = R(U(a)), w = side ? 9 : 8, y0 = R(1.35), y1 = R(2.55);
+      for (let u = -w - 3; u <= w + 3; u++) for (let y = y0 - 3; y <= y1 + w + 3; y++) {
+        const rr = y > y1 ? Math.hypot(u, y - y1) : Math.abs(u), inn = rr <= w && y >= y0; if (rr > w + 3) continue;
+        if (!inn) { L.set(x + u, y, 0, "#a8763c"); L.set(x + u, y, 1, rr > w + 2 || y < y0 - 1 ? LIGHT : "#b98548"); if (y < y0) for (let d = 2; d < 5; d++) L.set(x + u, y, d, "#c99a5a"); continue; }
+        if (u === 0 || mod(y - y0, 11) === 10) { L.set(x + u, y, 0, "#6a4424"); L.set(x + u, y, 1, "#7a5230"); continue; }
+        const k = (y - y0) / (y1 + w - y0), star = evening && k > 0.45 && hash(x + u, y, 4) > 0.985;
+        G.set(x + u, y, 0, star ? "#fff6d0" : evening ? ["#e88a5a", "#c86a72", "#8a5a94", "#5a5098", "#3e4488", "#303a78"][Math.min(5, Math.floor(k * 6))] : ["#fdf0c8", "#e8f2ec", "#cfe9f6", "#b8e0f6", "#a8d6f4", "#9ccef0"][Math.min(5, Math.floor(k * 6))]);
+      }
+    }
+    const pane = G.mesh(THREE, { cast: false }); pane.material = new THREE.MeshBasicMaterial({ vertexColors: true }); g.add(L.mesh(THREE, { cast: false }), pane); g.position.y = 0.002; scene.add(g);
+    if (!side) return; const warm = new THREE.PointLight("#ffc890", evening ? 0.4 : 0.3, 4.5, 1.2); warm.position.set(U(1.1), 1.9, 1.3); g.add(warm);
+  };
+
   /** Violet cloths, the candle stand out of the way, tall candles by the icon screen, and dusk if it is evening. */
-  const lenten = (THREE, scene, base, { evening = false, table = null } = {}) => {
-    const c = new THREE.Color(), away = -5.05;
+  const lenten = (THREE, scene, base, { evening = false, table = null, away = -5.05, tall = [[-1.45, -2.45], [1.45, -2.45]], walls = [] } = {}) => {
+    const c = new THREE.Color();
     scene.traverse((o) => {
       if (o.isInstancedMesh && o.instanceColor) { let hit = false; for (let i = 0; i < o.count; i++) { o.getColorAt(i, c); const to = VIOLET[c.getHexString()]; if (to) { o.setColorAt(i, c.set(to)); hit = true; } } if (hit) { o.instanceColor.needsUpdate = true; if (o.material.emissive) o.material.emissive.set("#0c0612"); if (table) o.parent.position.set(table[0], 0, table[1]); } }
       if (o.isMesh && o.position.x > 1.2 && o.position.x < 2.05 && o.position.z > -2.2 && o.position.z < -1.65 && o.position.y > 0.3 && o.position.y < 1.3) o.position.x += away;
@@ -69,8 +97,8 @@
     });
     const V = 0.025, L = fineLayer(V), flames = [], box = boxer(THREE, scene);
     // tall brass candles on both sides of the royal doors
-    for (const x of [-1.45, 1.45]) {
-      const z = -2.45; L.box(x - 0.15, 0, z - 0.15, x + 0.15, 0.05, z + 0.15, GOLD2); L.box(x - 0.1, 0.05, z - 0.1, x + 0.1, 0.1, z + 0.1, GOLD);
+    for (const [x, z] of tall) {
+      L.box(x - 0.15, 0, z - 0.15, x + 0.15, 0.05, z + 0.15, GOLD2); L.box(x - 0.1, 0.05, z - 0.1, x + 0.1, 0.1, z + 0.1, GOLD);
       for (let y = 4; y < 36; y++) { const r = y % 11 === 5 ? 2.6 : y % 11 === 4 || y % 11 === 6 ? 1.9 : 1.2; for (let a = -3; a <= 2; a++) for (let b = -3; b <= 2; b++) if (Math.hypot(a + 0.5, b + 0.5) <= r) L.set(L.r(x) + a, y, L.r(z) + b, a < -0.5 ? LIGHT : GOLD); }
       for (let a = -5; a <= 4; a++) for (let b = -5; b <= 4; b++) if (Math.hypot(a + 0.5, b + 0.5) <= 4.8) L.set(L.r(x) + a, 36, L.r(z) + b, GOLD);
       for (let y = 37; y < 52; y++) for (let a = -2; a <= 1; a++) for (let b = -2; b <= 1; b++) if (Math.hypot(a + 0.5, b + 0.5) < 2) L.set(L.r(x) + a, y, L.r(z) + b, y % 5 === 0 ? "#eadcae" : "#f6eccc");
@@ -78,32 +106,32 @@
     }
     // violet cloths with a gold hem hanging under the two big icons beside the doors
     for (const x of [-1.675, 1.675]) for (let u = -17; u <= 17; u++) for (let y = 0; y < 13; y++) L.set(L.r(x) + u, 4 + y, L.r(-2.74) + (mod(u, 7) < 3 ? 1 : 0), y < 2 || y === 12 ? GOLD : (Math.abs(u) <= 1 && y > 3 && y < 11) || (Math.abs(u) <= 3 && (y === 7 || y === 8)) ? GOLD : pick(["#4a2a5a", "#543066", "#44264f"], u >> 1, y >> 1));
+    for (const w of walls) dress(THREE, scene, w, evening, flames);
     scene.add(aside(L.mesh(THREE)));
     const glow = new THREE.PointLight(evening ? "#ffc890" : "#fff0dc", evening ? 0.62 : 0.46, 8, 1.1); glow.position.set(0.4, 2.3, 2.4); scene.add(glow);
     base.parts?.["church.candles"]?.set(1);                                    // the thin candles on their stand are lit
     const solids = base.solids.map((q, i) => (i === 0 ? [q[0] + away, ...q.slice(1)] : base.solidNames[i] === "the tetrapod" && table ? [table[0], table[1], ...q.slice(2)] : q));
-    return { solids: [...solids, [-1.45, -2.45, 0.3, 0.3, 1.3], [1.45, -2.45, 0.3, 0.3, 1.3]], solidNames: [...base.solidNames, "a tall candle", "a tall candle"],
+    return { solids: [...solids, ...tall.map(([x, z]) => [x, z, 0.3, 0.3, 1.3])], solidNames: [...base.solidNames, ...tall.map(() => "a tall candle")],
       flicker(idle) { flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 8 + i * 2.1) * 0.16; }); if (evening) glow.intensity = 0.62 + Math.sin(idle * 6) * 0.02; } };
   };
 
   SETS["forgiveness-vespers"] = function (THREE, scene, opts) {
-    const base = SETS["byzantine-church"](THREE, scene, opts), L = lenten(THREE, scene, base, { evening: true, table: [-2.55, -1.75] });
+    const base = SETS["byzantine-church"](THREE, scene, opts), L = lenten(THREE, scene, base, { evening: true, table: [-2.9, -2.2], walls: ["left", "back"] });
     return { ...base, parts: {}, solids: L.solids, solidNames: L.solidNames,
-      marks: { ...base.marks, "priest-v": at(-0.95, -0.55, 0.12),
-        "dad-v": at(-2.35, 1.35), "son-v": at(-1.0, 1.35), "sis-a": at(0.3, 1.35), "sis-b": at(1.45, 1.35),
-        // two by two, turned so that we see both from the side
-        "dad-turn": at(-2.5, 1.1, 1.12), "son-turn": at(-1.32, 1.66, -2.02), "sis-a-turn": at(0.17, 1.25, 1.12), "sis-b-turn": at(1.32, 1.8, -2.02),
-        "back-1": at(-2.5, 3.0), "back-2": at(-1.0, 3.0), "back-3": at(0.6, 3.1), "back-1-turn": at(-2.6, 2.85, 1.12), "back-2-turn": at(-1.15, 3.55, -2.02) },
-      shots: { ...base.shots, enter: { pos: [3.45, 2.9, -2.5], look: [-0.5, 0.75, 1.0] }, card: { pos: [3.5, 3.0, -2.55], look: [-0.86, 1.45, 0.56] }, faces: { pos: [3.2, 2.45, -2.3], look: [-0.62, 0.5, 0.85] } },
+      marks: { ...base.marks, "priest-v": at(-1.75, -0.8, 0.95),
+        "dad-v": at(-2.7, 1.1), "son-v": at(-1.95, 2.0), "sis-a": at(-1.0, 0.75), "sis-b": at(-0.2, 1.65), "back-1": at(-0.5, 2.9), "back-2": at(0.35, 3.2), "back-3": at(-2.4, 3.6),
+        // two by two, each turned a little toward us, so that both faces show
+        "dad-turn": at(-2.7, 1.2, 1.21), "son-turn": at(-1.95, 2.1, -2.93), "sis-a-turn": at(-1.0, 0.85, 1.21), "sis-b-turn": at(-0.2, 1.75, -2.93), "back-1-turn": at(-0.6, 3.0, 1.75), "back-2-turn": at(0.35, 3.3, -2.85) },
+      shots: { ...base.shots, enter: { pos: [3.5, 2.85, -2.5], look: [-0.85, 0.75, 0.75] }, card: { pos: [3.5, 2.3, -2.5], look: [-0.95, 1.33, 0.6] }, faces: { pos: [3.45, 2.65, -2.42], look: [-0.85, 0.62, 0.75] } },
       tick(t, idle, since, cast) { base.tick?.(t, idle, since, cast); L.flicker(idle); } };
   };
 
   SETS["fast-prayer"] = function (THREE, scene, opts) {
-    const base = SETS["byzantine-church"](THREE, scene, opts), L = lenten(THREE, scene, base, { table: [2.95, -2.1] });
+    const base = SETS["byzantine-church"](THREE, scene, opts), L = lenten(THREE, scene, base, { table: [2.6, -2.2], away: 1.85, walls: ["right", "back", "left"] });
     return { ...base, parts: {}, solids: L.solids, solidNames: L.solidNames,
-      marks: { ...base.marks, "priest-w": at(0, -1.5),
-        w1: at(-2.4, 0.4), w2: at(-1.0, 0.4), w3: at(0.4, 0.4), w4: at(1.8, 0.4), w5: at(-1.85, 2.15), w6: at(0.06, 2.05) },
-      shots: { ...base.shots, wide: { pos: [0.75, 3.75, 5.62], look: [-0.1, 0.12, -0.4] }, card: { pos: [0.85, 3.85, 5.65], look: [0.62, 1.12, -0.4] }, bow: { pos: [3.7, 2.95, 3.6], look: [-0.55, 0.22, 0.1] } },
+      marks: { ...base.marks, "priest-w": at(0.45, -0.75),
+        w1: at(2.6, 0.6), w2: at(-1.35, 0.95), w3: at(-0.25, 0.75), w4: at(1.0, 0.75), w5: at(0.4, 2.35), w6: at(1.75, 2.35) },
+      shots: { ...base.shots, wide: { pos: [-3.4, 2.9, 5.2], look: [0.9, 0.45, -1.0] }, card: { pos: [-3.5, 1.95, -2.5], look: [0.5, 1.12, 0.9] }, bow: { pos: [-3.5, 2.2, -2.45], look: [0.35, 0.55, 1.0] } },
       tick(t, idle, since, cast) { base.tick?.(t, idle, since, cast); L.flicker(idle); } };
   };
 
@@ -113,8 +141,8 @@
     const base = SETS["communion-east"](THREE, scene, opts), L = lenten(THREE, scene, base, { evening: true }), held = { "red-cloth": heldVox(THREE, scene, clothVox(), 0.0165) };
     held["red-cloth"].userData.grip = [0, -0.02, 0.09];
     return { ...base, parts: {}, solids: L.solids, solidNames: L.solidNames, held: { ...base.held, ...held },
-      marks: { ...base.marks, "priest-g": at(-1.15, 0.05, 1.05), "cloth-l": at(-0.22, -0.4, 0.35), taker: at(0.62, 0.45, -1.25), "line-1": at(1.62, 0.8, -1.2), "line-2": at(2.45, 0.9, -1.2), "line-3": at(-2.75, 0.35, 1.0), "line-4": at(-2.15, -0.75, 0.8), "line-5": at(1.45, -0.7, -0.8), "line-6": at(2.4, -0.45, -0.9) },
-      shots: { ...base.shots, gifts: { pos: [0.2, 2.4, 5.5], look: [0.14, 1.1, -0.2] } },
+      marks: { ...base.marks, "priest-g": at(-1.15, 0.05, 1.05), "cloth-l": at(-0.22, -0.4, 0.35), taker: at(0.62, 0.45, -1.25), "line-1": at(1.62, 0.8, -1.2), "line-2": at(2.35, 0.7, -1.2), "line-3": at(-2.7, 0.2, 1.0), "line-4": at(-2.4, -0.95, 0.9), "line-5": at(1.45, -0.7, -0.8), "line-6": at(-1.5, 1.15, 1.1) },
+      shots: { ...base.shots, gifts: { pos: [0.2, 2.25, 5.4], look: [0.1, 0.9, -0.2] } },
       tick(t, idle, since, cast) { base.tick?.(t, idle, since, cast); putBack(held); L.flicker(idle); } };
   };
 
@@ -159,9 +187,9 @@
     const held = { beans: heldVox(THREE, scene, beanVox(), 0.0165, [-0.16, TOP + 0.003, -0.42]), apple: heldVox(THREE, scene, oneApple(), 0.0165) }; held.beans.userData.back = true; held.beans.userData.grip = [0, -0.02, 0]; held.apple.userData.grip = [0.04, 0, 0.03];
     scene.add(new THREE.HemisphereLight("#fff8ea", "#c8a888", 0.72)); sun(THREE, scene, "#ffedc8", 0.42, [3.2, 8, 5], [0, 0, -0.8], 5); const day = new THREE.PointLight("#fff0cc", 0.2, 5, 1.2); day.position.set(1.2, 1.9, Z + 0.9); scene.add(day);
     return {
-      held, marks: { "mom-start": at(0.35, -1.95, -0.3), "mom-k": at(-0.1, -1.25, 0), bro: at(1.5, -0.25, -0.35), "sis-k": at(2.3, -0.1, -0.75), "dad-k": at(-1.7, -0.6, 0.8) },
+      held, marks: { "mom-start": at(0.35, -1.95, -0.3), "mom-k": at(-0.1, -1.25, 0), bro: at(1.72, 0.12, -0.35), "sis-k": at(2.52, 0.25, -0.75), "dad-k": at(-1.7, -0.6, 0.8) },
       solids: [[0, -0.3, 2.3, 0.9, 0.56], [-2.87, Z + 0.5, 1.05, 1.0, 1.05], [1.25, Z + 0.23, 2.3, 0.45, 0.85], [2.78, -1.75, 0.45, 0.45, 0.5]], solidNames: ["the table", "the oven", "the sideboard", "the bucket"],
-      shots: { wide: { pos: [0.6, 2.45, 4.5], look: [0.15, 1.02, -1.0] }, table: { pos: [0.6, 2.2, 3.85], look: [0.42, 0.82, -0.7] } },
+      shots: { wide: { pos: [0.6, 2.45, 4.5], look: [0.25, 1.02, -1.0] }, table: { pos: [0.6, 2.2, 3.85], look: [0.56, 0.82, -0.7] } },
       tick(t, idle) { putBack(held); flame.scale.y = 1 + Math.sin(idle * 9) * 0.15; },
     };
   };

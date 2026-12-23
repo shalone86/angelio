@@ -16,13 +16,14 @@ voice: { speaker: "qwen:presenter-woman", respell: { Pascha: Paska, Presanctifie
 music: { song: holy-god, volume: 0.08 }
 thumb:
   bg: ["#6b1420", "#b8323a", "#ffe2a0"]
-  lead: "Clean Monday"
-  title: "and Great Lent"
-  cam: [0.0, 0.32, 1.0]
-  zoom: 1.3
+  lead: "Clean Monday and"
+  title: "Great Lent"
+  cam: [0.0, 0.16, 1.0]
+  zoom: 1.2
   hero:
-    - { figure: man-beard-prostrate, size: 0.95, pos: [-0.8, 0, 0.3], face: 1.35, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
-    - { kit: christ-icon, scale: 1.7, pos: [1.0, 0, -0.1], face: -0.4 }
+    - { figure: child-girl-kneel-up-front, size: 1.35, pos: [-1.0, 0, 0.2], face: 0.6, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4a86b8", shoes: "#3a2a20" } }
+    - { kit: hand-candle, scale: 2.4, pos: [0.12, 0, 0.3], face: 0 }
+    - { kit: christ-icon, scale: 1.9, pos: [1.12, 0, -0.1], face: -0.35 }
 
 images:
   picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
@@ -170,7 +171,7 @@ sections:
     cues:
       - { at: 0, camera: wide, dad: point, kid: stand }
       - { at: On weekdays, go: pray, camera: wide, pr-w: pray-standing, p1: pray-standing, p3: pray-standing, p6: pray-standing }
-      - { at: It starts, camera: card, ease: 5 }
+      - { at: It starts, camera: card, ease: 6 }
 
   - id: quote-3
     say: "Let me see my own sins and not judge my brothers and sisters."
@@ -184,7 +185,7 @@ sections:
   - id: explain-3
     say: "And then, everyone bows all the way down, until their foreheads touch the floor! This is called a prostration. Would you like to try? Make the Sign of the Cross. Kneel down. Bow low. Now stand up again! Even our bodies can say, I'm sorry, Lord. I love you."
     cues:
-      - { at: 0, camera: bow, ease: 5 }
+      - { at: 0, camera: bow, ease: 4 }
       # two prostrations together, step by step; everyone a breath after the priest (seconds, so that each one can be a little later)
       - { at: 0.28, pr-w: kneel }
       - { at: 0.4, p3: kneel }
@@ -313,7 +314,7 @@ sections:
       - { at: end, card: none }
 
   - id: explain-4
-    say: "On Sunday, the bread and wine became the Body and Blood of Jesus. The priest keeps some for the days of fasting. It's called the Liturgy of the Presanctified Gifts. Presanctified means, already made holy. Jesus is our strength! And the road leads all the way to Pascha, to Easter."
+    say: "On Sunday, Jesus changed the bread and wine into his own Body and Blood. The priest keeps some of these Holy Gifts, for the days of fasting. It's called the Liturgy of the Presanctified Gifts. Presanctified means, already made holy. Jesus is our strength! And the road leads all the way to Pascha, to Easter."
     cues:
       - { at: 0, g4: { head: down } }
       - { at: "It's called", g4: { head: ahead }, g6: cross-east }
