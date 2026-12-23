@@ -3039,7 +3039,23 @@ def nicholas_free():
     return h, k, p, [[v for v in f if v[3] not in ("#f2c94c", "#e0b84a")] for f in fs]
 
 
-MAKERS["saint-nicholas-hands-idle"] = lambda: (lambda m: (*m[:3], arms(m[3], "offer", "offer")))(nicholas_free())   # both hands out in front, for a candle
+MAKERS["saint-nicholas-free-idle"] = nicholas_free
+
+
+def candle_fist(made, side):
+    """One arm held out forward, the other hanging: a candle stands in the fist (the lesson's set puts it there). side: -1 his right hand, 1 his left."""
+    h, k, p, fs = made
+    out = []
+    for f in arms(fs, "offer" if side < 0 else None, "offer" if side > 0 else None):
+        v = {(x, y, z): c for x, y, z, c in f}
+        x, y, z = min((q for q in v if v[q] == SKIN), key=lambda q: q[1])      # the fist, one voxel farther out: a voxel of air between the flame and the face
+        v[(x, y, z)] = v[(x, y + 1, z)]; v[(x, y - 1, z)] = SKIN
+        out.append([(a, b + 1, c, d) for (a, b, c), d in v.items()])
+    return h, k, p, out
+
+
+MAKERS["saint-nicholas-candle-idle"] = lambda: candle_fist(nicholas_free(), -1)
+MAKERS["athanasius-candle-idle"] = lambda: candle_fist(athanasius(), 1)
 MAKERS["early-bishop-riding-idle"] = lambda: seated_robe("early-bishop-old-idle", 2, [(0, 2), (0, 3), (6, 2), (6, 3)], [(x, y) for x in range(0, 7) for y in (2, 3, 4)])
 MAKERS.update({"arius-idle": arius, "arius-teach": lambda: (lambda m: (*m[:3], arms(m[3], "teach", "offer")))(arius()),
                "athanasius-idle": athanasius, "athanasius-walk": lambda: athanasius("walk"),

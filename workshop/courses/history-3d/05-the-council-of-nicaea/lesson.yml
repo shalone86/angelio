@@ -27,8 +27,8 @@ thumb:
   lower: 20
   hero:
     - { kit: gospel-throne, scale: 1.3, pos: [0, -0.1, 0.05] }
-    - { figure: saint-nicholas-idle, size: 1.75, pos: [-1.42, 0, 0], face: 0.4, look: { eyes: "#2a1a10", skin: "#c89060" } }
-    - { kit: thumb-halo, v: 0.21875, pos: [-1.42, 0, 0], face: 0.4 }
+    - { figure: saint-nicholas-free-idle, size: 1.75, pos: [-1.42, 0, 0], face: 0.4, look: { eyes: "#2a1a10", skin: "#c89060" } }
+    - { kit: thumb-halo, v: 0.21875, own: [0.95, 5.9, -2.7], pos: [-1.42, 0, 0], face: 0.1 }
     - { figure: early-bishop-idle, size: 1.75, pos: [1.42, 0, 0], face: -0.4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", chasuble: "#2f6f9a" } }
 
 stage:
@@ -59,27 +59,47 @@ stage:
         one: { body: man-beard, figure: early-bishop-idle, mark: one-in, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", chasuble: "#d88a2a" } }
         two: { body: man, figure: early-bishop-shaven-idle, mark: two-in, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e8b890", chasuble: "#2f6f9a" } }
         three: { body: man-beard, figure: early-bishop-idle, mark: three-in, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#c89060", chasuble: "#a83a5a" } }
-        nicholas: { body: man-beard, figure: saint-nicholas-idle, mark: nicholas, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        nicholas: { body: man-beard, figure: saint-nicholas-free-idle, mark: nicholas, look: { eyes: "#2a1a10", skin: "#c89060" } }
         alex: { body: man-beard, figure: early-bishop-old-idle, mark: alex-in, look: { eyes: "#2a1a10", skin: "#a8703e", chasuble: "#7a4a8a" } }
         ath-n: { body: man, figure: athanasius-idle, mark: ath-in, poses: { bless: athanasius-teach }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
+        q-c1: { body: man-beard, figure: early-bishop-idle, mark: c1, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", chasuble: "#2f8a7a" } }
+        q-c2: { body: man-beard, figure: early-bishop-idle, mark: c2, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3a7a9a" } }
+        q-c3: { body: man-beard, figure: early-bishop-old-idle, mark: c3, pose: arms-crossed, look: { eyes: "#2a1a10", skin: "#a8703e", chasuble: "#4a6ab0" } }
+        q-c4: { body: man, figure: early-bishop-shaven-idle, mark: c4, pose: pray-standing, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#d8b080", chasuble: "#6a5aa8" } }
+        q-d1: { body: man, figure: early-bishop-shaven-idle, mark: d1, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a36", chasuble: "#8a3a7a" } }
+        q-d2: { body: man-beard, figure: early-bishop-idle, mark: d2, pose: think, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8b890", chasuble: "#2f7a50" } }
+        q-j1: { body: man-beard, figure: early-bishop-idle, mark: j1, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", chasuble: "#b83a4a" } }
+        q-j2: { body: man-beard, figure: early-bishop-old-idle, mark: j2, look: { eyes: "#2a1a10", skin: "#d8a878", chasuble: "#c85a3a" } }
+        q-e1: { body: man, figure: early-bishop-shaven-idle, mark: e1-in, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#c89060", chasuble: "#d8a83a" } }
+        q-e2: { body: man-beard, figure: early-bishop-idle, mark: e2-in, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", chasuble: "#a8763a" } }
     hall:
       set: council-hall
       cast:
         h-l1: { body: man-beard, figure: early-bishop-old-idle, mark: l1, look: { eyes: "#2a1a10", skin: "#a8703e", chasuble: "#7a4a8a" } }
         h-l3: { body: man-beard, figure: early-bishop-idle, mark: l3, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#c89060", chasuble: "#a83a5a" } }
         h-l4: { body: man-beard, figure: early-bishop-idle, mark: l4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", chasuble: "#d88a2a" } }
-        h-r1: { body: man-beard, figure: saint-nicholas-idle, mark: r3, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        h-r1: { body: man-beard, figure: saint-nicholas-free-idle, mark: r3, look: { eyes: "#2a1a10", skin: "#c89060" } }
         h-r2: { body: man-beard, figure: early-bishop-idle, mark: r2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080", chasuble: "#c8a03a" } }
         h-r3: { body: man, figure: early-bishop-shaven-idle, mark: r1, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e8b890", chasuble: "#2f6f9a" } }
         h-r4: { body: man-beard, figure: early-bishop-old-idle, mark: r4, look: { eyes: "#2a1a10", skin: "#d8a878", chasuble: "#3f8a5a" } }
         writer: { body: man, figure: early-bishop-shaven-idle, mark: writer, pose: hold-out, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#8a5a3a" } }
         h-ath: { body: man, figure: athanasius-idle, mark: ath, poses: { bless: athanasius-teach }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
         emperor: { body: man, figure: man-idle, mark: emperor, recolor: { "#3399cc": skin }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878", shirt: "#6a2a8a", belt: "#e2b444", shoes: "#8a2430" } }   # stands in for `constantine-voxel-idle` of lesson 4
+        s-l5: { body: man, figure: early-bishop-shaven-idle, mark: l5, pose: pray-standing, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#d8b080", chasuble: "#6a5aa8" } }
+        s-l6: { body: man, figure: early-bishop-shaven-idle, mark: l6, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a36", chasuble: "#8a3a7a" } }
+        s-l7: { body: man-beard, figure: early-bishop-idle, mark: l7, pose: think, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8b890", chasuble: "#2f7a50" } }
+        s-l8: { body: man-beard, figure: early-bishop-idle, mark: l8, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", chasuble: "#b83a4a" } }
+        s-l9: { body: man-beard, figure: early-bishop-old-idle, mark: l9, look: { eyes: "#2a1a10", skin: "#d8a878", chasuble: "#c85a3a" } }
+        s-r5: { body: man-beard, figure: early-bishop-old-idle, mark: r5, pose: arms-crossed, look: { eyes: "#2a1a10", skin: "#5e3a26", chasuble: "#e08a4a" } }
+        s-r6: { body: man, figure: early-bishop-shaven-idle, mark: r6, pose: pray-standing, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#c89060", chasuble: "#d8a83a" } }
+        s-r7: { body: man-beard, figure: early-bishop-idle, mark: r7, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", chasuble: "#a8763a" } }
+        s-r8: { body: man-beard, figure: early-bishop-idle, mark: r8, pose: think, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8b080", chasuble: "#5a8a3a" } }
+        s-r9: { body: man-beard, figure: early-bishop-idle, mark: r9, pose: hands-back, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", chasuble: "#2f8a7a" } }
     candles:
       set: candle-to-candle
       cast:
-        nic-c: { body: man-beard, figure: saint-nicholas-hands-idle, mark: left, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" } }
-        ath-c: { body: man, figure: athanasius-idle, mark: right, halo: add, pose: hold-out, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
+        nic-c: { body: man-beard, figure: saint-nicholas-candle-idle, mark: left, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        ath-c: { body: man, figure: athanasius-candle-idle, mark: right, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
     west:
       set: creed-west
       season: white
@@ -114,7 +134,7 @@ sections:
   - id: lead-1
     say: >-
       Welcome, dear friends! About three hundred years after Jesus rose from the dead, Christians had a big argument.
-      A priest named Arius said that Jesus was not truly God. Was he right? No, he was mistaken! The Catechism says that the Council of Nicaea confessed that the Son of God is
+      A priest named Arius said that the Son of God was not truly God. Was he right? No, he was mistaken! The Catechism says that the Council of Nicaea confessed that the Son of God is
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: About three, camera: talk, grandpa: stand, kid: stand }
@@ -131,11 +151,12 @@ sections:
 
   - id: explain-1
     say: >-
-      Made means created, like the stars, the trees, and you. But nobody made Jesus! He is God the Son. He was always with God the Father.
+      Made means created, like the stars, the trees, and you. But nobody made the Son of God! He was always with God the Father. And he became man for us: he is Jesus!
     cues:
       - { at: 0, camera: wide, ease: 5 }
       - { at: But nobody, athan: bless, alexander: { head: left } }
       - { at: He was always, alexander: pray-standing }
+      - { at: And he became, f-1: hands-back, alexander: { head: ahead } }
 
   - id: who-q
     say: "Who is Jesus? An angel, God the Son, or only a wise man?"
@@ -156,7 +177,7 @@ sections:
       They came by ship, by donkey, and on foot, from East and West. About three hundred of them! An Eastern Catholic catechism says that saying our faith together, in the Creed, is
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
-      - { at: They came, go: lake, camera: wide, rider: { walk: rider, speed: 1.1 }, one: { walk: one, speed: 0.9 }, two: { walk: two, speed: 0.7 }, three: { walk: three, speed: 0.8 } }
+      - { at: They came, go: lake, camera: wide, rider: { walk: rider, speed: 1.1 }, one: { walk: one, speed: 0.9 }, two: { walk: two, speed: 0.7 }, three: { walk: three, speed: 0.8 }, q-e1: { walk: e1, speed: 0.6 }, q-e2: { walk: e2, speed: 0.6 } }
       - { at: About three, one: hands-back, nicholas: { head: right } }
       - { at: An Eastern, camera: card, ease: 5, nicholas: { head: ahead } }
 
@@ -190,7 +211,7 @@ sections:
   # 3. The Creed
   - id: lead-3
     say: >-
-      They met in a great hall, with the book of the Gospels. They listened, they talked, and they prayed. Then they wrote down the faith of the Church, in words we call the Creed. It says that Jesus is
+      They met in a great hall, with the book of the Gospels. They listened, they talked, and they prayed together. Then they wrote down the faith of the Church, in words we call the Creed. It says that Jesus is
     cues:
       - { at: 0, go: hall, camera: wide, holds: { pen: writer }, h-l4: hands-back, h-r3: hands-back }
       - { at: They listened, h-l3: think, h-ath: bless }
@@ -209,8 +230,8 @@ sections:
     say: >-
       Think of one candle lighting another. The new flame is light, just like the first. It is a picture to help us. The Son is truly God, just like the Father. One God, not two!
     cues:
-      - { at: 0, go: candles, camera: wide, holds: { flame-1: nic-c, flame-2: ath-c } }
-      - { at: lighting another, light: candle.second }
+      - { at: 0, go: candles, camera: wide }
+      - { at: candle lighting, light: candle.second }
       - { at: The new, camera: near, ease: 5 }
 
   - id: words-q
@@ -258,12 +279,12 @@ sections:
 
   - id: teach
     say: >-
-      Now you're the teacher. How does the Creed begin? Which sentence goes on the board? I believe in one city. I believe in one God. Or, I believe in one king?
+      Now you're the teacher. How does the Creed begin? Which sentence goes on the board? I believe in one king. I believe in one God. Or, I believe in one city?
     ask:
       choose:
-        - { text: "I believe in one city.", say: "I believe in one city" }
-        - { text: "I believe in one God.", say: "I believe in one God" }
         - { text: "I believe in one king.", say: "I believe in one king" }
+        - { text: "I believe in one God.", say: "I believe in one God" }
+        - { text: "I believe in one city.", say: "I believe in one city" }
       answer: 2
       write: board
       hold: 4
@@ -287,7 +308,7 @@ sections:
       - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
 
   - id: goodbye
-    say: "Great remembering! This week, learn the first words of the Creed: I believe in one God. See you next time!"
+    say: "Great remembering! This week, learn the first words of the Creed, I believe in one God, by heart. See you next time!"
     cues:
       - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, pose: stand }, s2: { walk: end-b, pose: hands-back } }
       - { at: This week, grandpa: point, kid: hands-back }
@@ -310,7 +331,7 @@ claims:
       - { from: council, cite: CCC 465, text: '"begotten, not made, of the same substance (homoousios) as the Father"' }
       - { from: council, cite: CCC 465, text: "condemned Arius" }
       - { from: ce-nicaea, cite: "Catholic Encyclopedia, Nicaea", text: "held in 325 on the occasion of the heresy of Arius" }
-    note: The council was in 325, a little under three hundred years after the Resurrection. "Nobody made Jesus" speaks of him as God the Son; he took flesh from the Virgin Mary.
+    note: The council was in 325, a little under three hundred years after the Resurrection. 
   - says: Constantine invited the bishops to Nicaea in 325; about three hundred came, East and West; some had suffered in the persecution; Athanasius came as a young deacon.
     in: [lead-2, quote-2, explain-2, why-q]
     quotes:

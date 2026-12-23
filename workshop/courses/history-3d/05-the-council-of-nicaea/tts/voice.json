@@ -1,404 +1,211 @@
 {
  "speaker": "qwen:history",
  "lines": {
-  "lead-1": {
-   "text": "Welcome, dear friends! About three hundred years after Jesus rose from the dead, Christians had a big argument. A priest named Arius said that Jesus was not truly God. Was he right? No, he was mistaken! The Catechism says that the Council of Nicaea confessed that the Son of God is",
-   "key": "qwen:history|0.9|Welcome, dear friends! About three hundred years after Jesus rose from the dead, Christians had a big argument. A priest named Arius said that Jesus was not truly God. Was he right? No, he was mistaken! The Catechism says that the Council of Nicaea confessed that the Son of God is",
+  "quote-1": {
+   "text": "begotten, not made, of the same substance ... as the Father",
+   "key": "qwen:history|0.81|begotten, not made, of the same substance ... as the Father|{\"not made, of\": \"not made. Of\"}",
    "words": [
     [
-     0.186,
-     0.872,
-     "Welcome,"
+     0.18,
+     0.79,
+     "begotten,"
     ],
     [
-     1.033,
-     1.277,
-     "dear"
-    ],
-    [
-     1.293,
-     1.742,
-     "friends!"
-    ],
-    [
-     2.488,
-     2.817,
-     "About"
-    ],
-    [
-     2.838,
-     3.05,
-     "three"
-    ],
-    [
-     3.064,
-     3.511,
-     "hundred"
-    ],
-    [
-     3.54,
-     3.811,
-     "years"
-    ],
-    [
-     3.828,
-     4.099,
-     "after"
-    ],
-    [
-     4.116,
-     4.504,
-     "Jesus"
-    ],
-    [
-     4.529,
-     4.8,
-     "rose"
-    ],
-    [
-     4.817,
-     5.088,
-     "from"
-    ],
-    [
-     5.105,
-     5.258,
-     "the"
-    ],
-    [
-     5.268,
-     5.48,
-     "dead,"
-    ],
-    [
-     6.125,
-     6.531,
-     "Christians"
-    ],
-    [
-     6.557,
-     6.709,
-     "had"
-    ],
-    [
-     6.719,
-     6.829,
-     "a"
-    ],
-    [
-     6.836,
-     6.988,
-     "big"
-    ],
-    [
-     6.998,
-     7.404,
-     "argument."
-    ],
-    [
-     8.423,
-     8.606,
-     "A"
-    ],
-    [
-     8.617,
-     9.009,
-     "priest"
-    ],
-    [
-     9.034,
-     9.427,
-     "named"
-    ],
-    [
-     9.452,
-     9.844,
-     "Arius"
-    ],
-    [
-     9.869,
-     10.121,
-     "said"
-    ],
-    [
-     10.137,
-     10.39,
-     "that"
-    ],
-    [
-     10.406,
-     10.868,
-     "Jesus"
-    ],
-    [
-     10.898,
-     11.15,
-     "was"
-    ],
-    [
-     11.166,
-     11.418,
+     1.156,
+     1.514,
      "not"
     ],
     [
-     11.434,
-     11.826,
-     "truly"
+     1.537,
+     1.995,
+     "made,"
     ],
     [
-     11.851,
-     12.104,
-     "God."
-    ],
-    [
-     13.04,
-     13.25,
-     "Was"
-    ],
-    [
-     13.263,
-     13.415,
-     "he"
-    ],
-    [
-     13.424,
-     13.692,
-     "right?"
-    ],
-    [
-     14.495,
-     14.761,
-     "No,"
-    ],
-    [
-     14.778,
-     14.97,
-     "he"
-    ],
-    [
-     14.982,
-     15.248,
-     "was"
-    ],
-    [
-     15.265,
-     15.974,
-     "mistaken!"
-    ],
-    [
-     16.753,
-     16.935,
-     "The"
-    ],
-    [
-     16.946,
-     17.687,
-     "Catechism"
-    ],
-    [
-     17.735,
-     17.987,
-     "says"
-    ],
-    [
-     18.003,
-     18.254,
-     "that"
-    ],
-    [
-     18.27,
-     18.452,
-     "the"
-    ],
-    [
-     18.464,
-     18.995,
-     "Council"
-    ],
-    [
-     19.029,
-     19.211,
+     2.305,
+     2.464,
      "of"
     ],
     [
-     19.223,
-     19.614,
-     "Nicaea"
-    ],
-    [
-     19.639,
-     20.171,
-     "confessed"
-    ],
-    [
-     20.205,
-     20.457,
-     "that"
-    ],
-    [
-     20.473,
-     20.655,
+     2.474,
+     2.633,
      "the"
     ],
     [
-     20.666,
-     20.918,
-     "Son"
+     2.643,
+     2.925,
+     "same"
     ],
     [
-     20.934,
-     21.116,
-     "of"
+     2.943,
+     3.469,
+     "substance"
     ],
     [
-     21.128,
-     21.379,
-     "God"
+     3.503,
+     3.601,
+     "..."
     ],
     [
-     21.395,
-     21.577,
-     "is"
+     4.55,
+     4.769,
+     "as"
+    ],
+    [
+     4.783,
+     5.002,
+     "the"
+    ],
+    [
+     5.016,
+     5.402,
+     "Father"
     ]
    ],
-   "dur": 21.754
+   "dur": 5.726
   },
-  "explain-1": {
-   "text": "Made means created, like the stars, the trees, and you. But nobody made Jesus! He is God the Son. He was always with God the Father.",
-   "key": "qwen:history|0.9|Made means created, like the stars, the trees, and you. But nobody made Jesus! He is God the Son. He was always with God the Father.",
+  "who-q": {
+   "text": "Who is Jesus? An angel, God the Son, or only a wise man?",
+   "key": "qwen:history|0.9|Who is Jesus? An angel, God the Son, or only a wise man?",
    "words": [
     [
-     0.208,
-     0.641,
-     "Made"
+     0.402,
+     0.59,
+     "Who"
     ],
     [
-     0.668,
-     1.102,
-     "means"
-    ],
-    [
-     1.129,
-     1.939,
-     "created,"
-    ],
-    [
-     1.991,
-     2.424,
-     "like"
-    ],
-    [
-     2.451,
-     2.696,
-     "the"
-    ],
-    [
-     2.712,
-     3.239,
-     "stars,"
-    ],
-    [
-     3.273,
-     3.518,
-     "the"
-    ],
-    [
-     3.533,
-     3.967,
-     "trees,"
-    ],
-    [
-     3.994,
-     4.333,
-     "and"
-    ],
-    [
-     4.355,
-     4.6,
-     "you."
-    ],
-    [
-     5.389,
-     5.627,
-     "But"
-    ],
-    [
-     5.642,
-     6.145,
-     "nobody"
-    ],
-    [
-     6.177,
-     6.481,
-     "made"
-    ],
-    [
-     6.5,
-     6.936,
-     "Jesus!"
-    ],
-    [
-     7.993,
-     8.204,
-     "He"
-    ],
-    [
-     8.217,
-     8.427,
+     0.602,
+     0.791,
      "is"
     ],
     [
-     8.441,
-     8.732,
+     0.803,
+     1.282,
+     "Jesus?"
+    ],
+    [
+     1.825,
+     2.046,
+     "An"
+    ],
+    [
+     2.06,
+     2.707,
+     "angel,"
+    ],
+    [
+     2.748,
+     3.055,
      "God"
     ],
     [
-     8.75,
-     8.961,
+     3.074,
+     3.295,
      "the"
     ],
     [
-     8.974,
-     9.265,
-     "Son."
+     3.31,
+     3.616,
+     "Son,"
     ],
     [
-     9.93,
-     10.104,
-     "He"
+     3.636,
+     3.857,
+     "or"
     ],
     [
-     10.115,
-     10.356,
-     "was"
+     3.871,
+     4.348,
+     "only"
     ],
     [
-     10.371,
-     10.813,
-     "always"
+     4.378,
+     4.599,
+     "a"
     ],
     [
-     10.841,
-     11.082,
-     "with"
+     4.613,
+     5.005,
+     "wise"
     ],
     [
-     11.097,
-     11.338,
-     "God"
-    ],
-    [
-     11.354,
-     11.528,
-     "the"
-    ],
-    [
-     11.539,
-     11.847,
-     "Father."
+     5.03,
+     5.336,
+     "man?"
     ]
    ],
-   "dur": 12.106
+   "dur": 5.746
+  },
+  "who-q-recap": {
+   "text": "Who is Jesus? An angel, God the Son, or only a wise man?",
+   "key": "qwen:history|0.9|Who is Jesus? An angel, God the Son, or only a wise man?",
+   "words": [
+    [
+     0.402,
+     0.59,
+     "Who"
+    ],
+    [
+     0.602,
+     0.791,
+     "is"
+    ],
+    [
+     0.803,
+     1.282,
+     "Jesus?"
+    ],
+    [
+     1.825,
+     2.046,
+     "An"
+    ],
+    [
+     2.06,
+     2.707,
+     "angel,"
+    ],
+    [
+     2.748,
+     3.055,
+     "God"
+    ],
+    [
+     3.074,
+     3.295,
+     "the"
+    ],
+    [
+     3.31,
+     3.616,
+     "Son,"
+    ],
+    [
+     3.636,
+     3.857,
+     "or"
+    ],
+    [
+     3.871,
+     4.348,
+     "only"
+    ],
+    [
+     4.378,
+     4.599,
+     "a"
+    ],
+    [
+     4.613,
+     5.005,
+     "wise"
+    ],
+    [
+     5.03,
+     5.336,
+     "man?"
+    ]
+   ],
+   "dur": 5.746
   },
   "lead-2": {
    "text": "God the Son! In the year three hundred and twenty-five, Emperor Constantine invited the bishops to a city called Nicaea. They came by ship, by donkey, and on foot, from East and West. About three hundred of them! An Eastern Catholic catechism says that saying our faith together, in the Creed, is",
@@ -2075,215 +1882,458 @@
    ],
    "dur": 3.523
   },
-  "quote-1": {
-   "text": "begotten, not made, of the same substance ... as the Father",
-   "key": "qwen:history|0.81|begotten, not made, of the same substance ... as the Father|{\"not made, of\": \"not made. Of\"}",
+  "lead-1": {
+   "text": "Welcome, dear friends! About three hundred years after Jesus rose from the dead, Christians had a big argument. A priest named Arius said that the Son of God was not truly God. Was he right? No, he was mistaken! The Catechism says that the Council of Nicaea confessed that the Son of God is",
+   "key": "qwen:history|0.9|Welcome, dear friends! About three hundred years after Jesus rose from the dead, Christians had a big argument. A priest named Arius said that the Son of God was not truly God. Was he right? No, he was mistaken! The Catechism says that the Council of Nicaea confessed that the Son of God is",
    "words": [
     [
-     0.18,
-     0.79,
-     "begotten,"
+     0.186,
+     0.872,
+     "Welcome,"
     ],
     [
-     1.156,
-     1.514,
-     "not"
+     1.033,
+     1.277,
+     "dear"
     ],
     [
-     1.537,
-     1.995,
-     "made,"
+     1.293,
+     1.742,
+     "friends!"
     ],
     [
-     2.305,
-     2.464,
+     2.488,
+     2.817,
+     "About"
+    ],
+    [
+     2.838,
+     3.05,
+     "three"
+    ],
+    [
+     3.064,
+     3.511,
+     "hundred"
+    ],
+    [
+     3.54,
+     3.811,
+     "years"
+    ],
+    [
+     3.828,
+     4.099,
+     "after"
+    ],
+    [
+     4.116,
+     4.504,
+     "Jesus"
+    ],
+    [
+     4.529,
+     4.8,
+     "rose"
+    ],
+    [
+     4.817,
+     5.088,
+     "from"
+    ],
+    [
+     5.105,
+     5.258,
+     "the"
+    ],
+    [
+     5.268,
+     5.48,
+     "dead,"
+    ],
+    [
+     6.125,
+     6.531,
+     "Christians"
+    ],
+    [
+     6.557,
+     6.709,
+     "had"
+    ],
+    [
+     6.719,
+     6.829,
+     "a"
+    ],
+    [
+     6.836,
+     6.988,
+     "big"
+    ],
+    [
+     6.998,
+     7.404,
+     "argument."
+    ],
+    [
+     8.424,
+     8.602,
+     "A"
+    ],
+    [
+     8.613,
+     8.997,
+     "priest"
+    ],
+    [
+     9.021,
+     9.404,
+     "named"
+    ],
+    [
+     9.429,
+     9.812,
+     "Arius"
+    ],
+    [
+     9.837,
+     10.083,
+     "said"
+    ],
+    [
+     10.099,
+     10.345,
+     "that"
+    ],
+    [
+     10.361,
+     10.539,
+     "the"
+    ],
+    [
+     10.55,
+     10.797,
+     "Son"
+    ],
+    [
+     10.813,
+     10.991,
      "of"
     ],
     [
-     2.474,
-     2.633,
-     "the"
-    ],
-    [
-     2.643,
-     2.925,
-     "same"
-    ],
-    [
-     2.943,
-     3.469,
-     "substance"
-    ],
-    [
-     3.503,
-     3.601,
-     "..."
-    ],
-    [
-     4.55,
-     4.769,
-     "as"
-    ],
-    [
-     4.783,
-     5.002,
-     "the"
-    ],
-    [
-     5.016,
-     5.402,
-     "Father"
-    ]
-   ],
-   "dur": 5.726
-  },
-  "who-q": {
-   "text": "Who is Jesus? An angel, God the Son, or only a wise man?",
-   "key": "qwen:history|0.9|Who is Jesus? An angel, God the Son, or only a wise man?",
-   "words": [
-    [
-     0.402,
-     0.59,
-     "Who"
-    ],
-    [
-     0.602,
-     0.791,
-     "is"
-    ],
-    [
-     0.803,
-     1.282,
-     "Jesus?"
-    ],
-    [
-     1.825,
-     2.046,
-     "An"
-    ],
-    [
-     2.06,
-     2.707,
-     "angel,"
-    ],
-    [
-     2.748,
-     3.055,
+     11.002,
+     11.248,
      "God"
     ],
     [
-     3.074,
-     3.295,
+     11.264,
+     11.511,
+     "was"
+    ],
+    [
+     11.526,
+     11.773,
+     "not"
+    ],
+    [
+     11.789,
+     12.172,
+     "truly"
+    ],
+    [
+     12.196,
+     12.443,
+     "God."
+    ],
+    [
+     13.04,
+     13.25,
+     "Was"
+    ],
+    [
+     13.263,
+     13.415,
+     "he"
+    ],
+    [
+     13.424,
+     13.692,
+     "right?"
+    ],
+    [
+     14.495,
+     14.761,
+     "No,"
+    ],
+    [
+     14.778,
+     14.97,
+     "he"
+    ],
+    [
+     14.982,
+     15.248,
+     "was"
+    ],
+    [
+     15.265,
+     15.974,
+     "mistaken!"
+    ],
+    [
+     16.753,
+     16.935,
+     "The"
+    ],
+    [
+     16.946,
+     17.687,
+     "Catechism"
+    ],
+    [
+     17.735,
+     17.987,
+     "says"
+    ],
+    [
+     18.003,
+     18.254,
+     "that"
+    ],
+    [
+     18.27,
+     18.452,
      "the"
     ],
     [
-     3.31,
-     3.616,
-     "Son,"
+     18.464,
+     18.995,
+     "Council"
     ],
     [
-     3.636,
-     3.857,
-     "or"
+     19.029,
+     19.211,
+     "of"
     ],
     [
-     3.871,
-     4.348,
-     "only"
+     19.223,
+     19.614,
+     "Nicaea"
     ],
     [
-     4.378,
-     4.599,
-     "a"
+     19.639,
+     20.171,
+     "confessed"
     ],
     [
-     4.613,
-     5.005,
-     "wise"
+     20.205,
+     20.457,
+     "that"
     ],
     [
-     5.03,
-     5.336,
-     "man?"
-    ]
-   ],
-   "dur": 5.746
-  },
-  "who-q-recap": {
-   "text": "Who is Jesus? An angel, God the Son, or only a wise man?",
-   "key": "qwen:history|0.9|Who is Jesus? An angel, God the Son, or only a wise man?",
-   "words": [
-    [
-     0.402,
-     0.59,
-     "Who"
+     20.473,
+     20.655,
+     "the"
     ],
     [
-     0.602,
-     0.791,
-     "is"
+     20.666,
+     20.918,
+     "Son"
     ],
     [
-     0.803,
-     1.282,
-     "Jesus?"
+     20.934,
+     21.116,
+     "of"
     ],
     [
-     1.825,
-     2.046,
-     "An"
-    ],
-    [
-     2.06,
-     2.707,
-     "angel,"
-    ],
-    [
-     2.748,
-     3.055,
+     21.128,
+     21.379,
      "God"
     ],
     [
-     3.074,
-     3.295,
+     21.395,
+     21.577,
+     "is"
+    ]
+   ],
+   "dur": 21.754
+  },
+  "explain-1": {
+   "text": "Made means created, like the stars, the trees, and you. But nobody made the Son of God! He was always with God the Father. And he became man for us: he is Jesus!",
+   "key": "qwen:history|0.9|Made means created, like the stars, the trees, and you. But nobody made the Son of God! He was always with God the Father. And he became man for us: he is Jesus!",
+   "words": [
+    [
+     0.208,
+     0.641,
+     "Made"
+    ],
+    [
+     0.668,
+     1.102,
+     "means"
+    ],
+    [
+     1.129,
+     1.939,
+     "created,"
+    ],
+    [
+     1.991,
+     2.424,
+     "like"
+    ],
+    [
+     2.451,
+     2.696,
      "the"
     ],
     [
-     3.31,
-     3.616,
-     "Son,"
+     2.712,
+     3.239,
+     "stars,"
     ],
     [
-     3.636,
-     3.857,
-     "or"
+     3.273,
+     3.518,
+     "the"
     ],
     [
-     3.871,
-     4.348,
-     "only"
+     3.533,
+     3.967,
+     "trees,"
     ],
     [
-     4.378,
-     4.599,
-     "a"
+     3.994,
+     4.333,
+     "and"
     ],
     [
-     4.613,
-     5.005,
-     "wise"
+     4.355,
+     4.6,
+     "you."
     ],
     [
-     5.03,
-     5.336,
-     "man?"
+     5.454,
+     5.661,
+     "But"
+    ],
+    [
+     5.675,
+     6.113,
+     "nobody"
+    ],
+    [
+     6.141,
+     6.406,
+     "made"
+    ],
+    [
+     6.423,
+     6.573,
+     "the"
+    ],
+    [
+     6.583,
+     6.79,
+     "Son"
+    ],
+    [
+     6.803,
+     6.953,
+     "of"
+    ],
+    [
+     6.963,
+     7.17,
+     "God!"
+    ],
+    [
+     7.861,
+     8.035,
+     "He"
+    ],
+    [
+     8.046,
+     8.287,
+     "was"
+    ],
+    [
+     8.302,
+     8.744,
+     "always"
+    ],
+    [
+     8.772,
+     9.013,
+     "with"
+    ],
+    [
+     9.028,
+     9.269,
+     "God"
+    ],
+    [
+     9.285,
+     9.459,
+     "the"
+    ],
+    [
+     9.47,
+     9.778,
+     "Father."
+    ],
+    [
+     10.379,
+     10.607,
+     "And"
+    ],
+    [
+     10.622,
+     10.786,
+     "he"
+    ],
+    [
+     10.797,
+     11.215,
+     "became"
+    ],
+    [
+     11.242,
+     11.47,
+     "man"
+    ],
+    [
+     11.485,
+     11.713,
+     "for"
+    ],
+    [
+     11.728,
+     11.892,
+     "us:"
+    ],
+    [
+     12.561,
+     12.783,
+     "he"
+    ],
+    [
+     12.798,
+     13.02,
+     "is"
+    ],
+    [
+     13.034,
+     13.598,
+     "Jesus!"
     ]
    ],
-   "dur": 5.746
+   "dur": 13.706
   },
   "lead-3": {
-   "text": "They met in a great hall, with the book of the Gospels. They listened, they talked, and they prayed. Then they wrote down the faith of the Church, in words we call the Creed. It says that Jesus is",
-   "key": "qwen:history|0.9|They met in a great hall, with the book of the Gospels. They listened, they talked, and they prayed. Then they wrote down the faith of the Church, in words we call the Creed. It says that Jesus is",
+   "text": "They met in a great hall, with the book of the Gospels. They listened, they talked, and they prayed together. Then they wrote down the faith of the Church, in words we call the Creed. It says that Jesus is",
+   "key": "qwen:history|0.9|They met in a great hall, with the book of the Gospels. They listened, they talked, and they prayed together. Then they wrote down the faith of the Church, in words we call the Creed. It says that Jesus is",
    "words": [
     [
      0.392,
@@ -2346,146 +2396,151 @@
      "Gospels."
     ],
     [
-     3.784,
-     4.004,
+     3.798,
+     4.03,
      "They"
     ],
     [
-     4.018,
-     4.422,
+     4.044,
+     4.469,
      "listened,"
     ],
     [
-     5.07,
-     5.34,
+     4.988,
+     5.245,
      "they"
     ],
     [
-     5.358,
-     5.704,
+     5.261,
+     5.589,
      "talked,"
     ],
     [
-     6.296,
-     6.471,
+     6.119,
+     6.31,
      "and"
     ],
     [
-     6.483,
-     6.658,
+     6.323,
+     6.515,
      "they"
     ],
     [
-     6.669,
-     6.941,
-     "prayed."
+     6.527,
+     6.825,
+     "prayed"
     ],
     [
-     7.557,
-     7.772,
+     6.844,
+     7.196,
+     "together."
+    ],
+    [
+     7.823,
+     8.039,
      "Then"
     ],
     [
-     7.786,
-     8.001,
+     8.052,
+     8.268,
      "they"
     ],
     [
-     8.015,
-     8.29,
+     8.281,
+     8.556,
      "wrote"
     ],
     [
-     8.307,
-     8.582,
+     8.574,
+     8.849,
      "down"
     ],
     [
-     8.6,
-     8.755,
+     8.866,
+     9.022,
      "the"
     ],
     [
-     8.765,
-     9.04,
+     9.032,
+     9.307,
      "faith"
     ],
     [
-     9.058,
-     9.213,
+     9.324,
+     9.48,
      "of"
     ],
     [
-     9.223,
-     9.378,
+     9.49,
+     9.645,
      "the"
     ],
     [
-     9.388,
-     9.723,
+     9.655,
+     9.99,
      "Church,"
     ],
     [
-     9.744,
-     9.9,
+     10.011,
+     10.166,
      "in"
     ],
     [
-     9.91,
-     10.185,
+     10.176,
+     10.451,
      "words"
     ],
     [
-     10.202,
-     10.358,
+     10.469,
+     10.624,
      "we"
     ],
     [
-     10.368,
-     10.583,
+     10.634,
+     10.849,
      "call"
     ],
     [
-     10.597,
-     10.752,
+     10.863,
+     11.019,
      "the"
     ],
     [
-     10.762,
-     11.037,
+     11.029,
+     11.304,
      "Creed."
     ],
     [
-     11.923,
-     12.105,
+     12.19,
+     12.371,
      "It"
     ],
     [
-     12.116,
-     12.368,
+     12.383,
+     12.635,
      "says"
     ],
     [
-     12.384,
-     12.635,
+     12.651,
+     12.902,
      "that"
     ],
     [
-     12.651,
-     13.113,
+     12.918,
+     13.379,
      "Jesus"
     ],
     [
-     13.142,
-     13.324,
+     13.409,
+     13.59,
      "is"
     ]
    ],
-   "dur": 13.439
+   "dur": 13.706
   },
   "teach": {
-   "text": "Now you're the teacher. How does the Creed begin? Which sentence goes on the board? I believe in one city. I believe in one God. Or, I believe in one king?",
-   "key": "qwen:history|0.9|Now you're the teacher. How does the Creed begin? Which sentence goes on the board? I believe in one city. I believe in one God. Or, I believe in one king?",
+   "text": "Now you're the teacher. How does the Creed begin? Which sentence goes on the board? I believe in one king. I believe in one God. Or, I believe in one city?",
+   "key": "qwen:history|0.9|Now you're the teacher. How does the Creed begin? Which sentence goes on the board? I believe in one king. I believe in one God. Or, I believe in one city?",
    "words": [
     [
      0.168,
@@ -2563,91 +2618,91 @@
      "board?"
     ],
     [
-     7.076,
+     7.08,
+     7.253,
+     "I"
+    ],
+    [
      7.264,
-     "I"
-    ],
-    [
-     7.276,
-     7.681,
+     7.635,
      "believe"
     ],
     [
-     7.707,
-     7.896,
+     7.659,
+     7.831,
      "in"
     ],
     [
-     7.908,
-     8.168,
+     7.842,
+     8.081,
      "one"
     ],
     [
-     8.185,
-     8.518,
-     "city."
+     8.096,
+     8.334,
+     "king."
     ],
     [
-     9.331,
-     9.52,
+     9.065,
+     9.254,
      "I"
     ],
     [
-     9.533,
-     9.94,
+     9.266,
+     9.673,
      "believe"
     ],
     [
-     9.966,
-     10.155,
+     9.699,
+     9.888,
      "in"
     ],
     [
-     10.167,
-     10.428,
+     9.9,
+     10.162,
      "one"
     ],
     [
-     10.445,
-     10.707,
+     10.178,
+     10.44,
      "God."
     ],
     [
-     11.345,
-     11.526,
+     11.083,
+     11.28,
      "Or,"
     ],
     [
-     11.538,
-     11.718,
+     11.292,
+     11.489,
      "I"
     ],
     [
-     11.73,
-     12.119,
+     11.502,
+     11.926,
      "believe"
     ],
     [
-     12.144,
-     12.325,
+     11.953,
+     12.149,
      "in"
     ],
     [
-     12.337,
-     12.587,
+     12.162,
+     12.435,
      "one"
     ],
     [
-     12.603,
-     12.853,
-     "king?"
+     12.452,
+     12.8,
+     "city?"
     ]
    ],
-   "dur": 13.31
+   "dur": 13.221
   },
   "goodbye": {
-   "text": "Great remembering! This week, learn the first words of the Creed: I believe in one God. See you next time!",
-   "key": "qwen:history|0.9|Great remembering! This week, learn the first words of the Creed: I believe in one God. See you next time!",
+   "text": "Great remembering! This week, learn the first words of the Creed, I believe in one God, by heart. See you next time!",
+   "key": "qwen:history|0.9|Great remembering! This week, learn the first words of the Creed, I believe in one God, by heart. See you next time!",
    "words": [
     [
      0.235,
@@ -2660,97 +2715,107 @@
      "remembering!"
     ],
     [
-     1.953,
-     2.437,
+     1.941,
+     2.259,
      "This"
     ],
     [
-     2.468,
-     2.953,
+     2.279,
+     2.597,
      "week,"
     ],
     [
-     3.13,
-     3.308,
+     2.617,
+     2.935,
      "learn"
     ],
     [
-     3.319,
-     3.448,
+     2.955,
+     3.184,
      "the"
     ],
     [
-     3.456,
-     3.683,
+     3.199,
+     3.605,
      "first"
     ],
     [
-     3.698,
-     3.925,
+     3.631,
+     4.037,
      "words"
     ],
     [
-     3.94,
-     4.068,
+     4.063,
+     4.292,
      "of"
     ],
     [
-     4.076,
-     4.205,
+     4.307,
+     4.536,
      "the"
     ],
     [
-     4.213,
-     4.44,
-     "Creed:"
+     4.551,
+     4.957,
+     "Creed,"
     ],
     [
-     4.999,
-     5.19,
+     4.983,
+     5.212,
      "I"
     ],
     [
-     5.202,
-     5.614,
+     5.227,
+     5.721,
      "believe"
     ],
     [
-     5.64,
-     5.831,
+     5.753,
+     5.982,
      "in"
     ],
     [
-     5.843,
-     6.108,
+     5.997,
+     6.315,
      "one"
     ],
     [
-     6.125,
-     6.389,
-     "God."
+     6.335,
+     6.652,
+     "God,"
     ],
     [
-     6.954,
-     7.131,
+     6.673,
+     6.99,
+     "by"
+    ],
+    [
+     7.011,
+     7.417,
+     "heart."
+    ],
+    [
+     8.02,
+     8.198,
      "See"
     ],
     [
-     7.142,
-     7.32,
+     8.209,
+     8.387,
      "you"
     ],
     [
-     7.331,
-     7.714,
+     8.398,
+     8.78,
      "next"
     ],
     [
-     7.738,
-     8.052,
+     8.805,
+     9.119,
      "time!"
     ]
    ],
-   "dur": 8.259
+   "dur": 9.326
   }
  }
 }
