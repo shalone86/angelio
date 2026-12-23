@@ -13,6 +13,7 @@ Each `<name>.wav` is the clip a lesson's voice is copied from (`voice: { speaker
 | Male saints | `qwen:men-saints` | a deep narrator |
 | Female saints | `qwen:women-saints` | a mellow grandmother |
 | People in the Saints stories | `qwen:jesus`, `saint-john-old`, `john-baptist`, `saint-andrew`, `saint-thomas`, `saint-peter` | new, Dec 22: he hears them in the first three drafts |
+| More people in the Saints stories | `qwen:saint-james`, `saint-martha`, `mary-magdalene`, `king-herod`, `emperor` | new, Dec 23: he hears them in the James, Martha and Mary Magdalene drafts |
 
 More than one person can talk in a lesson (`voice.cast` and a section's `voices:`; top of `three/voice.py`). His wish, Dec 22.
 
