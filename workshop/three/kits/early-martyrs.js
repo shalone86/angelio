@@ -15,8 +15,8 @@
 //   SETS["martyrs-grave"]    an underground chapel with a painted arch over the grave, lit by clay lamps. Marks: p1..p5. Shot: wide.
 //   SETS["two-holy-tables"]  ways-to-pray.js `east-west-prayer` with the icon screen opened to the Holy Table, and a golden relic box in each
 //                            altar. Marks: priest-e, priest-w, e1, w1 (who pray), saint-1, saint-2 (up in the round of light). Shots: card, wide. Parts tables.relics, tables.saints.
-//   PROPS["little-pitcher"], ["golden-ladder"], ["relic-box"], ["perpetua-diary"], ["round-harbor"]: each with a .vox for his Drawings
-//   checklist. PROPS["carthage-window"], ["ladder-sky"] are for the thumbnails.
+//   PROPS["little-pitcher"], ["golden-ladder"], ["relic-box"], ["perpetua-diary"], ["round-harbor"], ["perpetua-baby"]: each with a .vox for his Drawings
+//   checklist. PROPS["carthage-window"], ["ladder-sky"], ["round-halo"] are for the thumbnails.
 (function (root) {
   "use strict";
   const { SETS, PROPS, Vox, critters, animal } = root.LessonCore;
@@ -139,6 +139,9 @@
     for (const s of [-1, 1]) cloudVox(L, s * 0.95, 3.0, 0.2, 0.36); group.add(L.mesh(THREE)); put(THREE, group, ladderVox(12), 0.045, 0, 0.1, 0.22, 0, { mat: { emissive: new THREE.Color("#5a4210") } }); return { group };
   };
 
+  /** A round gold disc of small blocks with a bright rim, a saint's halo in the lesson's picture (`thumb-halo`, all light, looks like a square on this sky). `at`: its middle, `r`: its size. */
+  PROPS["round-halo"] = function (THREE, { spec } = {}) { const group = new THREE.Group(), L = fineLayer(0.04), R = spec?.r ?? 1.0, n = Math.ceil(R / 0.04); for (let x = -n; x < n; x++) for (let y = -n; y < n; y++) { const d = Math.hypot(x + 0.5, y + 0.5) * 0.04; if (d < R) L.set(x, y + 400, 0, d > R - 0.09 ? "#e0a030" : d > R - 0.14 ? "#fff0b0" : pick(["#ffd75e", "#ffdc70", "#fcd052"], x >> 2, y >> 2)); } const m = L.mesh(THREE, { cast: false, mat: { emissive: new THREE.Color("#3a2a08") } }); m.position.set(...(spec?.at ?? [0, 0, 0])); m.position.y -= 16; group.add(m); return { group }; };
+
   // ───────── shared pieces of the city ─────────
   const palmVox = (q) => PROPS["date-palm"].vox(q), amphora = () => PROPS.amphora.vox();
   /** A white house of Carthage: a flat roof with an edge (some have a small dome), blue shutters, a door. */
@@ -157,7 +160,10 @@
   const column = (B, x, z, y0, y1, r = 0.17, tone = "#f4ecd8") => { const X = B.r(x), Z = B.r(z), Y0 = B.r(y0), Y1 = B.r(y1), R = r / B.V; for (let y = Y0; y < Y1; y++) { const b = y - Y0, t = Y1 - 1 - y, rr = b < 2 || t < 2 ? R + 2 : b < 4 || t < 5 ? R + 1 : R; for (let a = -8; a <= 8; a++) for (let c = -8; c <= 8; c++) { const d = b < 2 || t < 2 ? Math.max(Math.abs(a), Math.abs(c)) : Math.hypot(a, c); if (d <= rr) B.set(X + a, y, Z + c, t === 5 || b === 4 ? "#d8a840" : b < 4 || t < 5 ? "#e8dcc0" : mod(Math.round(Math.atan2(c, a) * 3), 2) ? tone : mix(tone, 0.05)(a, y >> 2, c)); } } };
   /** A row of round roof tiles, falling toward +z. */
   const tiles = (A, x0, x1, y, z, n) => { for (let k = 0; k < n; k++) A.box(x0, y - k * 0.08, z + k * 0.1, x1, y + 0.1 - k * 0.08, z + 0.12 + k * 0.1, (x, b) => (mod(x, 3) === 0 ? "#9c4a2c" : pick(ROOF, x, k >> 1))); };
-  const babyHeld = (THREE, scene) => { const g = heldVox(THREE, scene, { mesh: (T, size) => { const m = PROPS["swaddled-baby"].vox().mesh(T, size, { mat: { emissive: new T.Color("#2c2a26") } }); m.rotation.z = -0.12; return m; } }, 0.021); g.userData.grip = [0, 0.05, 0.05]; return g; };
+  // the baby of Saint Perpetua: his swaddled baby with brown skin near hers and black hair. In the arms he lies on his back, his face up and a little toward us
+  const brownBabyVox = () => { const v = PROPS["swaddled-baby"].vox(), to = { "#f2c9a4": "#9a6844", "#8a5a34": "#1a1210", "#efb096": "#b06a4a" }, out = new Vox(); for (const [x, y, z, c] of v.m.values()) out.set(x, y, z, to[c] || c); return out; };
+  PROPS["perpetua-baby"] = asProp(brownBabyVox, 0.0235);
+  const babyHeld = (THREE, scene) => { const g = heldVox(THREE, scene, { mesh: (T, size) => { const m = brownBabyVox().mesh(T, size, { mat: { emissive: new T.Color("#1c1a16") } }); m.rotation.set(-1.0, 0, -0.1); return m; } }, 0.019); const turn = new THREE.Group(); turn.add(g.children[0]); g.add(turn); g.userData.turnBaby = (k) => { turn.rotation.y = k * 1.1; turn.position.z = k * 0.2; }; g.userData.grip = [0, 0.004, 0.0]; g.userData.arc = [0.1, 0.12]; return g; };
 
   // ───────── Carthage: the terrace over the round harbor ─────────
   SETS.carthage = function (THREE, scene) {
@@ -196,7 +202,7 @@
     return {
       marks: { mother: m(-0.6, 0.55), friend: m(0.75, 0.5), t1: m(-2.0, -0.55), t2: m(2.1, -0.6), k1: m(-1.95, 1.05), k2: m(2.05, 1.0) }, held,
       solids: [[-3.35, -1.2, 0.5, 0.5, 0.6], [3.3, -1.2, 0.5, 0.5, 0.6], [3.75, -0.95, 0.4, 0.4, 3], [4.3, 0.3, 0.6, 0.7, 0.8]], solidNames: ["the pot", "the pot on the right", "the palm", "the jars"],
-      shots: { wide: { pos: [0, 2.75, 6.6], look: [0.05, 1.02, -1.2] }, card: { pos: [0, 2.8, 6.9], look: [0.05, 1.3, -1.2] } },
+      shots: { wide: { pos: [0, 2.75, 6.6], look: [0.05, 0.8, -1.2] }, card: { pos: [0, 2.8, 6.9], look: [0.05, 0.92, -1.2] } },
       tick(t, idle) { water.tick(idle); birds(idle); fleet.forEach((g, i) => { g.position.y = WY + Math.sin(idle * 0.9 + i * 2) * 0.02; g.rotation.z = Math.sin(idle * 0.7 + i) * 0.02; }); putBack(held); },
     };
   };
@@ -261,11 +267,11 @@
     [[-6.8, -9.2, 2.4, 3.2], [-3.6, -10.4, 2.0, 4.0], [0.8, -9.8, 2.6, 3.4], [4.4, -10.6, 2.2, 4.3], [7.4, -9.4, 2.4, 3.3]].forEach(([x, z, w, h], i) => whiteHouse(C, x, 1.4, z, w, h - 0.6, 1.6, i + 1)); for (const [x, z, q] of [[-5.0, -8.2, 1], [3.2, -8.6, 4], [0.0, -8.0, 6]]) put(THREE, scene, palmVox(q), 0.085, x, 0, z, q, { cast: false });
     // pots with small orange trees; a stone bench at the right with white cloths, and the diary
     for (const s of [-1, 1]) { const x = s * 3.35, z = -1.75; B.ball(x, 0.18, z, 0.24, 0.2, 0.24, (a, b, c) => pick(CLAY, a >> 1, b, c >> 1)); put(THREE, scene, treeVox(s + 3, "#f0902a"), 0.036, x, 0.26, z, s); }
-    const DX = 3.32, DZ = 1.3; B.box(DX - 0.62, 0, DZ - 0.3, DX + 0.62, 0.36, DZ + 0.3, (x, y, z) => (y === 6 ? "#fbf6ea" : (Math.abs(x - B.r(DX)) > 7) ? pick(["#e8dcc0", "#f0e6cf"], x >> 1, y >> 1) : "#c8b48c")); const page = put(THREE, scene, diaryVox(), 0.0165, DX - 0.02, 0.353, DZ, 0.12); page.receiveShadow = false; const dg = glowDisc(THREE, scene, "#ffe09a", 0.75, 0); dg.position.set(DX, 0.5, DZ - 0.32);
+    const DX = 3.32, DZ = 1.3; B.box(DX - 0.62, 0, DZ - 0.3, DX + 0.62, 0.36, DZ + 0.3, (x, y, z) => (y === 6 ? "#fbf6ea" : (Math.abs(x - B.r(DX)) > 7) ? pick(["#e8dcc0", "#f0e6cf"], x >> 1, y >> 1) : "#c8b48c")); const page = put(THREE, scene, diaryVox(), 0.0195, DX - 0.02, 0.353, DZ, 0.12); page.receiveShadow = false; const dg = glowDisc(THREE, scene, "#ffe09a", 0.75, 0); dg.position.set(DX, 0.5, DZ - 0.32);
     for (let k = 0; k < 3; k++) B.box(-3.7, k * 0.1, 1.05, -3.0, k * 0.1 + 0.1, 1.55, k % 2 ? "#ffffff" : "#ece6d6");
-    for (const s of [-1, 1]) B.box(s * 1.2 - 0.5, 0, -1.65, s * 1.2 + 0.5, 0.2, -1.05, (x, y, z) => (y === 3 ? "#fbf6ea" : mod(x, 5) === 0 ? "#d8a840" : "#f0e6cf"));   // a marble step for each of the two who baptize
+    for (const c of [-1.0, 1.1]) B.box(c - 0.5, 0, -1.65, c + 0.5, 0.2, -1.05, (x, y, z) => (y === 3 ? "#fbf6ea" : mod(x, 5) === 0 ? "#d8a840" : "#f0e6cf"));   // a marble step for each of the two who baptize
     // the water
-    const RING = [[-1.2, -0.52], [1.2, -0.52]], water = new THREE.Mesh(new THREE.PlaneGeometry(2 * X - 0.02, ZF - ZB - 0.02), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, who: { value: RING.map(([a, b]) => new THREE.Vector2(a, b)) } },
+    const RING = [[-1.0, -0.52], [1.1, -0.52]], water = new THREE.Mesh(new THREE.PlaneGeometry(2 * X - 0.02, ZF - ZB - 0.02), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, who: { value: RING.map(([a, b]) => new THREE.Vector2(a, b)) } },
       vertexShader: "varying vec2 p; void main(){ vec4 w = modelMatrix * vec4(position,1.0); p = w.xz; gl_Position = projectionMatrix * viewMatrix * w; }",
       fragmentShader: `uniform float t; uniform vec2 who[2]; varying vec2 p;
         void main(){ vec2 q = (floor(p / 0.05) + 0.5) * 0.05; float w = sin(q.x * 5.0 + t * 0.9 + sin(q.y * 4.0 - t * 0.7)) + sin(q.y * 7.0 - t * 1.1 + sin(q.x * 3.0 + t * 0.5) * 1.6);
@@ -278,13 +284,13 @@
     const birds = critters ? critters(THREE, scene, [{ is: "bird-c", from: [7, 4.4, -5.5], to: [-7, 5.0, -6], first: 2, every: 14 }]) : () => {};
     const held = { jug1: heldVox(THREE, scene, pitcherVox(), 0.0125), jug2: heldVox(THREE, scene, pitcherVox(), 0.0125) }; for (const g of [held.jug1, held.jug2]) { g.children[0].rotation.x = 0.9; g.userData.grip = [0, 0.05, 0.0]; }
     return {
-      marks: { b1: at(-1.2, -1.32, 0, 0.2), c1: at(-1.2, -0.52, 0.12, -0.59), b2: at(1.2, -1.32, 0, 0.2), c2: at(1.2, -0.52, -0.12, -0.59), w1: at(-2.5, -1.95, 0.4), w2: at(0, -2.0, 0), w3: at(2.5, -1.95, -0.4) }, held,
+      marks: { b1: at(-1.0, -1.32, 0, 0.2), c1: at(-1.0, -0.52, 0.12, -0.59), b2: at(1.1, -1.32, 0, 0.2), c2: at(1.1, -0.52, -0.12, -0.59), w1: at(-2.5, -1.95, 0.4), w2: at(0, -2.0, 0), w3: at(2.5, -1.95, -0.4) }, held,
       solids: [[DX, DZ, 1.3, 0.65, 0.4], [-3.35, 1.3, 0.75, 0.55, 0.35], [-3.35, -1.75, 0.5, 0.5, 1.2], [3.35, -1.75, 0.5, 0.5, 1.2]], solidNames: ["the bench", "the cloths", "the orange tree", "the orange tree on the right"],
-      shots: { wide: { pos: [0, 2.45, 6.2], look: [0, 0.72, -0.8] }, diary: { pos: [2.5, 1.75, 4.6], look: [2.3, 0.45, 0.0] } },
+      shots: { wide: { pos: [0, 2.45, 6.2], look: [0, 0.72, -0.8] }, diary: { pos: [1.75, 2.25, 5.4], look: [1.5, 0.5, -0.2] } },
       parts: { "font.pour": { fade: 0.5, set(v) { pour = v; } }, "font.diary": { fade: 1.2, set(v) { dk = smooth(v); } } },
       tick(t, idle) {
         water.material.uniforms.t.value = idle; birds(idle); dg.material.uniforms.amt.value = dk * (0.6 + Math.sin(idle * 2) * 0.06);
-        drops.forEach((m, j) => { m.visible = pour > 0.02; const [hx, hz] = m.userData.at; for (let i = 0; i < N; i++) { const u = mod(idle * 0.9 + i / N, 1), a = hash(i, j) * 6.283, top = 0.84, head = 0.62, fall = u < 0.4; let x, y, z; if (fall) { const k = u / 0.4; x = hx + (hash(i, j, 3) - 0.5) * 0.12; y = top - k * k * (top - head); z = hz + 0.05 + (hash(i, j, 4) - 0.5) * 0.12; } else { const k = (u - 0.4) / 0.6, r = 0.1 + Math.min(1, k * 2.4) * 0.36; x = hx + Math.cos(a) * r; z = hz + 0.05 + Math.sin(a) * r; y = head - Math.max(0, k - 0.3) * 1.25; } M4.makeTranslation(x, Math.max(WL, y), z); m.setMatrixAt(i, M4); } m.instanceMatrix.needsUpdate = true; }); putBack(held);
+        drops.forEach((m, j) => { m.visible = pour > 0.02; const [hx, hz] = m.userData.at; for (let i = 0; i < N; i++) { const u = mod(idle * 0.9 + i / N, 1), a = 3.0 + hash(i, j) * 3.42, top = 0.78, head = 0.62, fall = u < 0.4; let x, y, z; if (fall) { const k = u / 0.4; x = hx + (hash(i, j, 3) - 0.5) * 0.12; y = top - k * k * (top - head); z = hz - 0.2 * (1 - k) + (hash(i, j, 4) - 0.5) * 0.12; } else { const k = (u - 0.4) / 0.6, r = 0.1 + Math.min(1, k * 2.4) * 0.42; x = hx + Math.cos(a) * r; z = hz + Math.sin(a) * r; y = head - Math.max(0, k - 0.3) * 1.25; } M4.makeTranslation(x, Math.max(WL, y), z); m.setMatrixAt(i, M4); } m.instanceMatrix.needsUpdate = true; }); putBack(held);
       },
     };
   };
@@ -312,11 +318,12 @@
     const bread = heldVox(THREE, scene, PROPS["grape-basket"] ? PROPS["grape-basket"].vox() : pitcherVox(), 0.02), lamp = new THREE.Group(), lt = oilLamp(THREE, lamp, -0.07, -0.06, 0, 0, 0.0145); lamp.userData.box = new THREE.Vector3(0.24, 0.12, 0.2); lamp.userData.home = [0, -9, 0]; lamp.position.set(0, -9, 0); scene.add(lamp);
     const held = { baby: babyHeld(THREE, scene), bread, lamp }; let k = 0;
     return {
-      marks: { perpetua: at(-0.62, 0.5, 0.25), felicity: at(-1.85, 0.0, 0.5), f1: at(-2.75, -0.55, 0.6), "d1-in": at(4.7, -0.7, -1.5), d1: at(1.62, -0.55, -0.6), "d2-in": at(5.7, 0.0, -1.5), d2: at(2.65, -0.1, -0.7), "gran-in": at(4.1, 0.7, -1.5), gran: at(0.55, 0.62, -0.95) }, held,
+      marks: { perpetua: at(-0.62, 0.5, 0.25), felicity: at(-1.85, 0.0, 0.5), f1: at(-2.75, -0.55, 0.6), "d1-in": at(4.7, -0.7, -1.5), d1: at(1.62, -0.55, -0.6), "d2-in": at(5.7, 0.0, -1.5), d2: at(2.65, -0.1, -0.7), "gran-in": at(4.1, 0.7, -1.5), gran: at(0.6, 0.55, -0.5) }, held,
       solids: [[-3.2, 0.35, 0.4, 0.4, 0.4]], solidNames: ["the jug"],
       shots: { wide: { pos: [0.1, 1.8, 5.6], look: [0, 0.86, -0.4] } },
       parts: { "prison.warm": { fade: 2.2, set(v) { k = smooth(v); } } },
-      tick(t, idle) { niche(idle, 0.5 + k * 0.5); lt(idle); warm.intensity = k * (0.72 + Math.sin(idle * 7) * 0.02); hemi.intensity = 0.72 + k * 0.16; hemi.color.set("#a8b4dc").lerp(new THREE.Color("#f4dcc0"), k); putBack(held); },
+      tick(t, idle, since, cast) { const gy = cast?.["gran-p"]?.group.rotation.y ?? 0; held.baby.userData.turnBaby(smooth((Math.abs(gy) - 0.55) / 0.8));   // while she walks, the baby lies along her arms, his head in front: seen from the side
+        niche(idle, 0.5 + k * 0.5); lt(idle); warm.intensity = k * (0.72 + Math.sin(idle * 7) * 0.02); hemi.intensity = 0.72 + k * 0.16; hemi.color.set("#a8b4dc").lerp(new THREE.Color("#f4dcc0"), k); putBack(held); },
     };
   };
 
@@ -417,6 +424,9 @@
     // the round apse behind the Holy Table: gold with a painted Mother of God, a border of many colors
     for (let x = B.r(EX - 1.6); x < B.r(EX + 1.6); x++) for (let y = 3; y < 82; y++) { const X = (x + 0.5) * 0.05 - EX, Y = (y + 0.5) * 0.05, d = Y < 2.45 ? Math.abs(X) : Math.hypot(X, Y - 2.45); if (d > 1.5) continue; const a = Y < 2.45 ? y : Math.floor(Math.atan2(Y - 2.45, X) * 26); for (let q = 0; q < (d > 1.28 ? 3 : 1); q++) B.set(x, y, B.r(WZ) + q, d > 1.45 || (d > 1.28 && d < 1.33) ? "#e2b444" : d > 1.28 ? ["#a83a3a", "#2f6a5a", "#f0e0b0", "#2f56a0"][mod(a >> 1, 4)] : y < 22 ? "#7a2430" : y < 24 ? "#e2b444" : pick(["#e8c25a", "#e0b84e", "#f0cc68", "#dcb048"], x, y)); }
     const icon = PROPS["theotokos-icon"](THREE, { spec: { v: 0.021 } }).group; icon.position.set(EX, 1.72, WZ + 0.06); scene.add(icon);
+    // the walls go on higher than in ways-to-pray.js, so the camera can look up and the quote has room over both altars
+    const upSky = (x, y) => (mod(x + (Math.floor(y / 9) % 2) * 6, 12) === 5 && mod(y, 9) === 4 ? "#f0c860" : pick(["#2f4a86", "#2c457e", "#334f8e"], x >> 1, y >> 1)), upStone = ashlar(["#d8ccb4", "#d0c4aa", "#e0d6c0", "#ccbfa4"], "x", 7, 16), upSide = ashlar(["#ccc0a8", "#c4b89e", "#d4cab4", "#c0b398"], "z", 7, 16);
+    for (let y = 94; y < 154; y++) { for (let x = -102; x < 102; x++) B.set(x, y, -61, x < 0 ? upSky(x, y) : upStone(x, y, 1)); for (let z = -60; z < 92; z++) { B.set(-103, y, z, upSky(z, y)); B.set(102, y, z, upSide(0, y, z)); } for (let x = -9; x < 9; x++) for (let z = -9; z < 9; z++) if (y < 98 ? Math.max(Math.abs(x + 0.5), Math.abs(z + 0.5)) < 9 : Math.max(Math.abs(x + 0.5), Math.abs(z + 0.5)) < 5) B.set(x, y, B.r(WZ + 0.55) + z, y < 98 ? "#e2b444" : upStone(x, y, 1)); }
     // the Holy Table: square, dressed in red and gold cloth, on it the Gospel book, the seven lamps and a blessing cross
     const TZ = WZ + 0.95, TT = 1.02; B.box(EX - 0.62, 0.15, TZ - 0.42, EX + 0.62, TT, TZ + 0.42, (x, y, z) => { const u = x - B.r(EX), e = y < 5 || y > 18, c = Math.abs(u + 0.5) < 1.2 || (Math.abs(y - 12) < 1.2 && Math.abs(u + 0.5) < 5); return e ? ((x + z) & 1 ? "#e2b444" : "#f0cc68") : c && z >= B.r(TZ + 0.42) - 1 ? "#f0cc68" : mod(u + y, 8) === 0 || mod(u - y, 8) === 0 ? "#b84a44" : "#9a2a34"; }); P.box(EX - 0.66, TT, TZ - 0.45, EX + 0.66, TT + 0.03, TZ + 0.45, (x, y, z) => (Math.abs(x - P.r(EX)) > 20 ? "#f0cc68" : "#fbf6ea"));
     P.box(EX - 0.17, TT + 0.03, TZ - 0.05, EX + 0.17, TT + 0.48, TZ + 0.05, (x, y) => { const u = Math.abs(x - P.r(EX) + 0.5), h = y - P.r(TT + 0.03); return u > 4.6 || h < 1 || h > 13 ? "#fbe08a" : u < 1 || (h > 7 && h < 10) ? "#c02c38" : "#e2b444"; });
@@ -430,7 +440,7 @@
     return {
       ...base, marks: { "priest-e": at(-3.62, -1.75, 0.95), "priest-w": at(1.12, -1.62, 0.7), e1: at(-3.95, -0.75, 1.0), e2: at(-1.25, -0.75, -0.7), w1: at(3.75, -0.8, -1.0), "saint-1": at(-0.42, -0.9, 0.12, FY), "saint-2": at(0.42, -0.9, -0.12, FY) },
       solids: [[EX, TZ, 1.3, 0.9, 1.1], [RX, WZ + 0.65, 2.1, 0.7, 1.1], [0, WZ + 0.55, 0.8, 0.8, 4]], solidNames: ["the Holy Table", "the altar", "the pillar"],
-      shots: { card: { pos: [0, 2.0, 6.9], look: [0, 1.6, -2.0] }, wide: { pos: [0, 2.0, 6.6], look: [0, 1.5, -2.0] } },
+      shots: { card: { pos: [0, 2.2, 8.4], look: [0, 3.3, -2.0] }, wide: { pos: [0, 2.0, 6.6], look: [0, 1.5, -2.0] } },
       parts: { "tables.relics": { fade: 1.6, set(v) { a = smooth(v); } }, "tables.saints": { fade: 1.2, set(v) { s = smooth(v); } } },
       tick(t, idle, since) { base.tick(t, idle, since); small.forEach(([, g], i) => { g.material.uniforms.amt.value = a * (0.62 + Math.sin(idle * 1.8 + i) * 0.08); }); round.visible = s > 0.01; round.scale.setScalar(Math.max(0.01, s)); rg.material.uniforms.amt.value = s * 0.5; lamp.intensity = s * 0.4; },
     };

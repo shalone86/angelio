@@ -3017,7 +3017,14 @@ def perpetua_poses():
     return h, k, p, out
 
 
-MAKERS.update({"saint-felicity-idle": felicity, "perpetua-father-idle": perpetua_father,
+def perpetua_point():
+    """Saint Perpetua standing, one hand out to her side, pointing at the pitcher in the lesson's picture (sleeve and one hand)."""
+    h, k, p, idle = read("woman-idle")
+    f = [v for v in perpetua_poses()[3][1] if v[:3] != (5, 3, 1)] + [(5, 3, 1, "#6b3fa0"), (6, 3, 1, "#cccc99")]
+    return h, k, p, [f] * len(idle)
+
+
+MAKERS.update({"saint-perpetua-point": perpetua_point, "saint-felicity-idle": felicity, "perpetua-father-idle": perpetua_father,
                "saint-perpetua-poses": perpetua_poses})
 
 if __name__ == "__main__":

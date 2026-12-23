@@ -192,6 +192,7 @@ export const LESSON3D_PROPS = {
   "golden-ladder": { slug: "lesson-golden-ladder", file: "early-martyrs.js", needs: ["how-we-live.js"] },
   "relic-box": { slug: "lesson-relic-box", file: "early-martyrs.js", needs: ["how-we-live.js"] },
   "perpetua-diary": { slug: "lesson-perpetua-diary", file: "early-martyrs.js", needs: ["how-we-live.js"] },
+  "perpetua-baby": { slug: "lesson-perpetua-baby", file: "early-martyrs.js", needs: ["places-bible.js", "east.js", "latin.js", "places.js", "ascension.js", "pentecost.js", "how-we-live.js"] },
   "round-harbor": { slug: "lesson-round-harbor", file: "early-martyrs.js", needs: ["how-we-live.js"] },
   "resting-camel": { slug: "lesson-resting-camel", file: "history-pentecost.js", needs: ["how-we-live.js"] },
   "grape-basket": { slug: "lesson-grape-basket", file: "history-pentecost.js", needs: ["how-we-live.js"] },
