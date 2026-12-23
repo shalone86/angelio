@@ -45,6 +45,7 @@ if (!arg) throw new Error('usage: node scripts/send-to-angelio.mjs <course>/<les
 if (!KEY) throw new Error('No ANGELIO_ADMIN_KEY in .env yet: type the Studio admin key there (ANGELIO_ADMIN_KEY=…).');
 const dir = lessonDir(arg);
 const info = loadLesson(dir);
+if (info.lesson.kind === 'party') throw new Error('This is a course party, not a lesson: it is never sent as one.');
 if (info.lesson.status !== 'reviewed') throw new Error('Not approved yet (status: reviewed).');
 const dist = outDir(info.id);
 // A 3D lesson goes as its click-along (the studio writes click-along.json when he approves); others as their video.
