@@ -1,0 +1,323 @@
+# "How We Celebrate" lesson 19, a 3D click-along (Dec 2026). It cuts away to Jesus with his apostles, an ordination in a
+# Latin church and in a Byzantine church, a deacon serving soup, and the home of a married Eastern priest.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "Bishops, Priests and Deacons"
+slug: what-is-holy-orders
+status: reviewed
+course: celebrate-3d
+number: 19
+excerpt: >-
+  Jesus chose his apostles, and the Church still has bishops, priests and deacons today. Hands, prayer, and a call from God. For kids.
+watch_id: what-is-holy-orders-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life]
+kicker: How We Celebrate · Sacraments
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+music: { song: praise-bright, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "Bishops, Priests"
+  title: "and Deacons"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: bishop-mass-idle, size: 2.0, pos: [0.0, 0, -0.2], face: 0, look: { hair: "#6a6a6a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+    - { figure: east-priest-phelonion-idle, size: 1.35, pos: [-1.15, 0, 0.1], face: 0.35, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+    - { figure: deacon-idle, size: 1.35, pos: [1.15, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  touch: [[bish-w, ord-w], [bish-e, ord-e]]   # his hands are on the head of the man he ordains
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child-girl, figure: child-girl-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#4f9a48", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "Holy Orders", hidden: true }
+  away:
+    hill:
+      set: mission-hill
+      cast:
+        jesus-k: { body: man-beard, figure: jesus-idle, mark: jesus, halo: add, look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" } }
+        peter-k: { body: man, figure: peter-fisherman-idle, mark: peter, look: { hair: "#5a3a1e", skin: "#c89060", eyes: "#2a1a10" } }
+        andrew-k: { body: man, figure: andrew-fisherman-idle, mark: p2, pose: hands-back, look: { hair: "#5a3a1e", skin: "#c68c5a", eyes: "#2a1a10" } }
+        james-k: { body: man-beard, figure: james-fisherman-idle, mark: p5, look: { hair: "#1a1210", skin: "#b07a4a", eyes: "#2a1a10" } }
+        john-k: { body: man, figure: john-fisherman-idle, mark: p3, look: { hair: "#5a3018", skin: "#d8a878", eyes: "#2a1a10" } }
+        philip-k: { body: man-beard, figure: joseph-idle, mark: p1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", skin: "#b08a5a", eyes: "#2a1a10" } }
+        bart-k: { body: man-beard, figure: joseph-idle, mark: p6, pose: hands-back, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", skin: "#d8b080", eyes: "#2a1a10" } }
+        matthew-k: { body: man-beard, figure: joseph-idle, mark: p4, recolor: { "#b8863b": "#8a6a2a", "#3f6b4a": "#6a3a2a" }, look: { hair: "#33200f", skin: "#c89060", eyes: "#2a1a10" } }
+        thomas-k: { body: man, figure: man-idle, mark: p7, pose: arms-crossed, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james2-k: { body: man-beard, figure: joseph-idle, mark: p8, recolor: { "#b8863b": "#a85a3a", "#3f6b4a": "#e0d0b0" }, look: { hair: "#4a3020", skin: "#c68c5a", eyes: "#2a1a10" } }
+        jude-k: { body: man-beard, figure: joseph-idle, mark: p9, recolor: { "#b8863b": "#4a6a3a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", skin: "#c89060", eyes: "#2a1a10" } }
+        simon-k: { body: man-beard, figure: joseph-idle, mark: p10, pose: hands-back, recolor: { "#b8863b": "#3f5a8a", "#3f6b4a": "#c8b48a" }, look: { hair: "#5a3a1e", skin: "#a8703e", eyes: "#2a1a10" } }
+        judas-k: { body: man, figure: man-idle, mark: p11, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#7a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    three:
+      set: ordination-west
+      step: none
+      cast:
+        bish: { body: man, figure: bishop-mass-idle, mark: three-l, look: { hair: "#6a6a6a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        prie: { body: man, figure: priest-mass-idle, mark: three-m, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        deac: { body: man, figure: deacon-idle, mark: three-r, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+    soup:
+      set: mercy-street
+      cast:
+        man: { body: man, figure: old-man-idle, mark: man, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a7a5e", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ana: { body: child-girl, figure: child-girl-idle, mark: helper, pose: hold-close, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e8574a", shoes: "#3a2a20" } }
+        cook: { body: man, figure: deacon-idle, mark: server, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090" } }
+    west:
+      set: ordination-west
+      cast:
+        bish-w: { body: man, figure: bishop-mass-ordain, mark: bishop-o, look: { hair: "#6a6a6a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        ord-w: { body: man, figure: man-idle, mark: ordinand, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f4f1e8", belt: "#e4dcc8", shoes: "#3a2a20" } }
+        pr-w: { body: man, figure: priest-mass-idle, mark: priest-o, pose: pray-standing, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", chasuble: "#f4f1e8" } }
+        de-w: { body: man, figure: deacon-idle, mark: deacon-o, pose: hands-back, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090" } }
+        k1: { body: woman, figure: woman-idle, mark: kin-l, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        k2: { body: man, figure: old-man-idle, mark: kin-l2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    east:
+      set: ordination-east
+      cast:
+        bish-e: { body: man-beard, figure: east-bishop-liturgy-ordain, size: 1.7, mark: bishop-o, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060" } }
+        ord-e: { body: man-beard, figure: man-beard-idle, mark: ordinand, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", shirt: "#f4f1e8", belt: "#e4dcc8", shoes: "#3a2a20" } }
+        pr-e: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-o, pose: hands-back, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        de-e: { body: man, figure: deacon-idle, mark: deacon-o, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        e1: { body: woman, figure: woman-idle, mark: kin-l, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e2: { body: child-girl, figure: child-girl-idle, mark: kin-l2, recolor: { "#3399cc": skin }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", dress: "#e88aa8", shoes: "#3a2a20" } }
+    home-p:
+      set: living-room
+      cast:
+        fr: { body: man-beard, figure: east-priest-cassock-idle, mark: mom, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        wife: { body: woman, figure: woman-idle, mark: sofa-r, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        son-f: { body: child, figure: child-idle, mark: leo, recolor: { "#3399cc": skin }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        baby-f: { body: child-girl, figure: child-girl-idle, mark: sofa-l, pose: sit, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#f0b632", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The apostles
+  - id: lead-1
+    say: >-
+      Jesus had many friends. He chose twelve of them to be his apostles, and he gave them a very big job. Go, and teach everyone! And that's just what they did. Long ago, Saint Clement wrote
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
+      - { at: He chose twelve, go: hill, camera: wide }
+      - { at: Go, camera: gift, jesus-k: { head: right } }
+      - { at: Long ago, go: home, camera: dad, dad: point }
+
+  - id: quote-1
+    say: The apostles have preached the Gospel to us from Jesus Christ
+    quote: { cite: Christ – Our Pascha 490, highlight: "The apostles" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      But who would do the job after the apostles? They chose new leaders. They laid their hands on them, and they prayed. Then those leaders chose more leaders, all the way to today! This sacrament is called Holy Orders.
+    cues:
+      - { at: 0, camera: wide, dad: hands-back, kid: { pose: think, head: ahead } }
+      - { at: They laid, camera: dad, dad: reach }
+      - { at: Then those, camera: wide, dad: stand, kid: stand }
+      - { at: This sacrament, camera: dad, dad: point }
+
+  - id: who
+    say: "Who did Jesus choose to teach everyone? The kings, the apostles, or the soldiers?"
+    ask:
+      choose:
+        - { text: "The kings", say: "The kings" }
+        - { text: "The apostles", say: "the apostles" }
+        - { text: "The soldiers", say: "the soldiers" }
+      answer: 2
+      recap: { say: "Who did Jesus choose to teach everyone? The kings, the apostles, or the soldiers?", q: "Who did Jesus choose to teach everyone?", cues: [{ at: 0, dad: stand, kid: think }, { at: or the soldiers, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }]
+
+  # 2. Bishops, priests, deacons
+  - id: lead-2
+    say: >-
+      The apostles! Today there are three kinds of holy ministers. The Catechism says that from long, long ago, they have been called
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Today, go: three, camera: three }
+
+  - id: quote-2
+    say: bishops, priests, and deacons.
+    quote: { cite: Catechism 1554, highlight: "bishops, priests, and deacons" }
+    cues:
+      - { at: 0, camera: three, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      A bishop is like a shepherd. He takes care of many churches, and he wears a tall hat, called a mitre. A priest helps the bishop. He celebrates Mass or the Divine Liturgy, and Jesus forgives our sins through him. And a deacon? The word deacon means servant! He reads the Gospel in church, and he helps people who are poor or sick. He brings them warm soup, and a kind word!
+    cues:
+      - { at: 0, camera: three, bish: wave, prie: { head: left }, deac: { head: left } }
+      - { at: A priest, prie: { pose: pray-standing, head: ahead }, bish: { pose: stand, head: right } }
+      - { at: And a deacon, deac: { pose: wave, head: ahead }, prie: { pose: stand, head: right } }
+      - { at: and he helps, go: soup, camera: wide }
+
+  - id: deacon
+    say: "What does the word deacon mean? Servant, singer, or soldier?"
+    ask:
+      choose:
+        - { text: "Servant", say: "Servant" }
+        - { text: "Singer", say: "singer" }
+        - { text: "Soldier", say: "soldier" }
+      answer: 1
+      recap: { say: "What does the word deacon mean? Servant, singer, or soldier?", q: "What does the word deacon mean?", cues: [{ at: 0, dad: hands-back, kid: stand }, { at: or soldier, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: stand, head: ahead } }]
+
+  # 3. The laying on of hands
+  - id: lead-3
+    say: >-
+      Servant! So how does a man become a deacon, or a priest, or a bishop? It happens in church, and only a bishop can do it. The Catechism says the most important part is a prayer, and
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: hands-back }
+      - { at: It happens, go: west, camera: hands }
+
+  - id: quote-3
+    say: the bishop's imposition of hands on the head
+    quote: { cite: Catechism 1573, highlight: "hands on the head" }
+    cues:
+      - { at: 0, camera: hands, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      That means, the bishop puts his hands on the man's head. He asks God to send the Holy Spirit. In a Byzantine church, the people call out, Axios! That is a Greek word. It means, worthy! And Holy Orders lasts forever. It is given only once.
+    cues:
+      - { at: 0, camera: hands }
+      - { at: In a Byzantine, go: east, camera: hands }
+      - { at: That is a Greek, e2: wave, e1: wave, de-e: wave }
+      - { at: And Holy, go: home, camera: dad, dad: point }
+
+  - id: hands
+    say: "What does the bishop put on the man's head? A pillow, a bird, or his hands?"
+    ask:
+      choose:
+        - { text: "A pillow", say: "A pillow" }
+        - { text: "A bird", say: "a bird" }
+        - { text: "His hands", say: "his hands" }
+      answer: 3
+      recap: { say: "What does the bishop put on the man's head? A pillow, a bird, or his hands?", q: "What does the bishop put on the man's head?", cues: [{ at: 0, dad: point, kid: hands-back }, { at: or his, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: point, kid: { pose: hands-back, head: ahead } }]
+
+  # 4. Called by God
+  - id: lead-4
+    say: >-
+      That's right, his hands! But a man can't just pick this job, like picking a snack. The Catechism says
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: The Catechism, camera: dad, dad: point }
+
+  - id: quote-4
+    say: he is called to it by God.
+    quote: { cite: Catechism 1578, highlight: "called to it by God" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      God calls him, quietly, in his heart. And the Church helps him listen. Most Roman Catholic priests don't get married. They give their whole life to God and his people. In Eastern Catholic churches, a married man can become a priest. So some priests have a wife and children at home! And all of them are called to serve, just like Jesus.
+    cues:
+      - { at: 0, camera: dad, dad: hold-close }
+      - { at: Most Roman, go: three, camera: three, bish: { pose: stand, head: ahead }, deac: { pose: hands-back, head: ahead }, prie: { pose: pray-standing, head: ahead } }
+      - { at: In Eastern, go: home-p, camera: wide }
+      - { at: And all, go: home, camera: wide, dad: stand, kid: hands-back }
+
+  - id: calls
+    say: "Who calls a man to be a priest? His cat, the mailman, or God?"
+    ask:
+      choose:
+        - { text: "His cat", say: "His cat" }
+        - { text: "The mailman", say: "the mailman" }
+        - { text: "God", say: "God" }
+      answer: 3
+      recap: { say: "Who calls a man to be a priest? His cat, the mailman, or God?", q: "Who calls a man to be a priest?", cues: [{ at: 0, dad: think, kid: hands-back }, { at: or God, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }]
+
+  # teach: the child is the teacher
+  - id: teach
+    say: >-
+      God! Now you're the teacher. Your class wants to know what a priest does. Which sentence goes on the board? A priest rules a castle, a priest serves God's people, or a priest flies a plane?
+    ask:
+      choose:
+        - { text: "A priest rules a castle.", say: "A priest rules" }
+        - { text: "A priest serves God's people.", say: "a priest serves" }
+        - { text: "A priest flies a plane.", say: "or a priest flies" }
+      answer: 2
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? Some Eastern Catholic priests are married."
+        q: "True or false? Some Eastern Catholic priests are married."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: are married, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+      - { at: or a priest, s2: hands-back }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: hands-back, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: Great remembering! Do you know a priest, or a deacon? Say a prayer for him tonight! See you next time!
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: Say a, dad: point, kid: hands-back }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: ccc-a, label: "Catechism of the Catholic Church (1536)", url: "https://www.vatican.va/archive/ENG0015/__P4R.HTM" }
+  - { id: ccc-b, label: "Catechism of the Catholic Church (1554-1571)", url: "https://www.vatican.va/archive/ENG0015/__P4U.HTM" }
+  - { id: ccc-c, label: "Catechism of the Catholic Church (1572-1574)", url: "https://www.vatican.va/archive/ENG0015/__P4V.HTM" }
+  - { id: ccc-d, label: "Catechism of the Catholic Church (1577-1580)", url: "https://www.vatican.va/archive/ENG0015/__P4X.HTM" }
+  - { id: ccc-e, label: "Catechism of the Catholic Church (1581-1589)", url: "https://www.vatican.va/archive/ENG0015/__P4Y.HTM" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+
+claims:
+  - says: "Jesus gave his mission to the apostles, and they handed it on by the laying on of hands."
+    in: [lead-1, quote-1, explain-1, who]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1536", text: 'the mission entrusted by Christ to his apostles continues to be exercised in the Church until the end of time' }
+      - { from: cop, cite: "Christ – Our Pascha 490", text: 'bears witness to Apostolic Succession' }
+    note: "Matthew 28:19-20; Acts 14:23; 1 Timothy 5:22."
+  - says: "There are three degrees: bishops, priests and deacons."
+    in: [lead-2, quote-2, explain-2, deacon]
+    quotes:
+      - { from: ccc-b, cite: "Catechism 1554", text: 'bishops, priests, and deacons.' }
+      - { from: ccc-b, cite: "Catechism 1570", text: 'servant of all' }
+      - { from: cop, cite: "Christ – Our Pascha 490", text: 'while deacons (from the Greek, meaning servants) were appointed' }
+  - says: "The bishop lays his hands on the man and prays for the Holy Spirit. It is given once."
+    in: [lead-3, quote-3, explain-3, hands]
+    quotes:
+      - { from: ccc-c, cite: "Catechism 1573", text: "the bishop's imposition of hands on the head" }
+      - { from: cop, cite: "Christ – Our Pascha 494", text: 'By the repeated acclamation Axios! (in Greek, meaning worthy)' }
+      - { from: ccc-e, cite: "Catechism 1582", text: 'cannot be repeated or conferred temporarily' }
+  - says: "God calls men to Holy Orders. In the East married men can be ordained deacons and priests."
+    in: [lead-4, quote-4, explain-4, calls]
+    quotes:
+      - { from: ccc-d, cite: "Catechism 1578", text: 'he is called to it by God.' }
+      - { from: ccc-d, cite: "Catechism 1579", text: 'are normally chosen from among men of faith who live a celibate life' }
+      - { from: ccc-d, cite: "Catechism 1580", text: 'married men can be ordained as deacons and priests' }
+    note: "A man is married before he is ordained, not after (Catechism 1580). Bishops are unmarried in the East and the West."

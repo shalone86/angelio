@@ -198,5 +198,15 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Leave room for hair, not only for the body: long hair reaches 0.6 to each side of a grown-up's mark (the holy water fonts, Dec 22).
 - Never hide or show someone while the camera is easing: they vanish in plain sight. Leave them there, or cut (`ease: 0.01`) on the same cue (the father in green, The Our Father, Dec 22).
 - The underside of a door beam flickers too when it is level with the wall's edge. `node tools/lesson-flicker-look.cjs <out folder> <lesson id>` finds the flicker a child would see, crooked pieces included; run it with `lesson-flicker-check.cjs` (Mary's house, Dec 22).
+- Everybody in a lesson needs a name of their own, across all its scenes: two scenes that both had `m1` to `m8` stood eight people on one spot. (Dec 23, 2026)
+- Never put code after a `//` comment on the same line: a `scene.add(m)` behind one left the roofs of `mercy-street` without their snow. Look at a picture after every kit edit. (Dec 23, 2026)
+- A priest at home wears his cassock, never his vestments: `east-priest-cassock-idle`, `priest-cassock-idle`. (Dec 23, 2026)
+- Fewer cuts: stay in one place about 5 seconds or more, and keep a quote in the scene it is about, without hopping home and back. (Dec 23, 2026)
+- At the Great Entrance the Byzantine priest carries the chalice and the diskos (the Eastern paten), each under its veil (`veiled-chalice`, `veiled-diskos`); the spoon is seen only at Holy Communion. (Dec 23, 2026)
+- Nobody makes the sign of the cross with the head bowed: a beard comes down over the hand. Head `ahead` for the cross, then bow. The clip check had reported it ("raised hand in his head"); one voxel counts. (Dec 23, 2026)
+- Every Byzantine church has the icon screen painted in full (`icon-screen.js`, loaded by itself with `east` and `mary`): he liked it and wanted it in all the old videos too. (Dec 23, 2026)
+- The window frame in Saint Nicholas' story shimmered: wood and wall shared faces inside the hole. Trim round an opening stands a few mm proud of the wall (`myra-house`). (Dec 23, 2026)
 - **No cuts inside a scene.** One place is one shot: let the camera ease slowly (`ease: 5`) and frame it so nobody has to be hidden. A cut in the same place is only for a jump in time. Give each place about 5 seconds or more, and stay there through the quote instead of hopping home and back (his notes, The Jesus Prayer, Dec 23).
 - Jesus walks with steps: `jesus-walk` (and `old-woman-walk`). `lesson-clip-check` now also finds people standing in rocks, hedges and mangers (the shepherds at Bethlehem, The Rosary, Dec 23).
+- The walls and the little table of a Byzantine church have painted icons too (saints and feasts, `icon-screen.js`). A real picture of an icon (`tetrapod` with an `image:`) always stays. The table's icon fits the scene; `feast: icon-…` on the place chooses another. (Dec 23, 2026)
+- The lintel of the Jerusalem gate flickered (Saint Stephen): its underside was level with the stones above it. After any change to a shared place, run `lesson-flicker-look.cjs` on the lessons that use it. (Dec 23, 2026)

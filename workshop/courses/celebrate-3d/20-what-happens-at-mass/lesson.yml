@@ -1,0 +1,310 @@
+# "How We Celebrate" lesson 20, a 3D click-along (Dec 2026). It cuts away to Mass in a Latin church and the
+# Divine Liturgy in a Byzantine church: the Gospel, the gifts, and Holy Communion.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "What Happens at Mass and the Divine Liturgy?"
+slug: what-happens-at-mass
+status: reviewed
+course: celebrate-3d
+number: 20
+excerpt: >-
+  We come together, we listen, we bring our gifts, and Jesus comes to us. Mass and the Divine Liturgy, step by step. For kids.
+watch_id: what-happens-at-mass-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life]
+kicker: How We Celebrate · Church
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "What Happens at"
+  title: "Mass?"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: priest-mass-idle, size: 1.5, pos: [-0.95, 0, 0], face: 0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
+    - { figure: server-idle, size: 1.2, pos: [1.0, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+    - { kit: plain-chalice, scale: 3.0, pos: [0.05, 0.0, 0.4] }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  touch: [[m1, "a pew"], [m2, "a pew"], [m3, "a pew"], [m4, "a pew"], [m5, "a pew"], [m6, "a pew"], [m7, "a pew"], [m8, "a pew"], [n1, "a pew"], [n2, "a pew"], [n3, "a pew"], [n4, "a pew"], [n5, "a pew"], [n6, "a pew"], [n7, "a pew"], [n8, "a pew"], [m3, m4], [m5, m6], [n3, n4], [n5, n6], [priest-m, "the altar"], [priest-m, "the tabernacle"], [priest-m, "the sanctuary lamp"], [server-a, "the altar"], [server-b, "the altar"], [priest-n, "the bishop's chair"], [priest-n, "the priest's chair"], [deac-m, "the credence table"]]   # the people stand in the pews, the priests are at the altar and the chair
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child, figure: child-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8574a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#5a9ad0", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#f0b632", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "Mass", hidden: true }
+  away:
+    mass:
+      set: one-faith-latin
+      season: green
+      gifts: true
+      cast:
+        priest-m: { body: man, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
+        server-a: { body: child, bob: true, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        server-b: { body: child, bob: true, figure: server-candle-idle, mark: server-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        m1: { body: man-beard, figure: man-beard-idle, mark: pew1-b, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m2: { body: child, figure: child-idle, mark: pew1-c, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
+        m3: { body: child-girl, figure: child-girl-idle, mark: pew1-d, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        m4: { body: woman, figure: woman-idle, mark: pew1-e, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m5: { body: woman, figure: woman-idle, mark: pew2-b, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m6: { body: child-girl, figure: child-girl-idle, mark: pew2-c, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a48", shoes: "#3a2a20" } }
+        m7: { body: man, figure: old-man-idle, mark: pew2-d, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        m8: { body: man-beard, figure: man-beard-idle, mark: pew2-e, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    word:
+      set: gospel-west
+      season: green
+      cast:
+        deac-m: { body: man, figure: deacon-idle, mark: reader, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090" } }
+        priest-n: { body: man, figure: priest-mass-idle, mark: priest-chair, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#3f8a48" } }
+        n1: { body: man-beard, figure: man-beard-idle, mark: pew1-b, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n2: { body: child, figure: child-idle, mark: pew1-c, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", shoes: "#3a2a20" } }
+        n3: { body: child-girl, figure: child-girl-idle, mark: pew1-d, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        n4: { body: woman, figure: woman-idle, mark: pew1-e, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n5: { body: woman, figure: woman-idle, mark: pew2-b, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n6: { body: child-girl, figure: child-girl-idle, mark: pew2-c, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a48", shoes: "#3a2a20" } }
+        n7: { body: man, figure: old-man-idle, mark: pew2-d, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n8: { body: man-beard, figure: man-beard-idle, mark: pew2-e, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    east:
+      set: entrance-east
+      cast:
+        pr-c: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: carrier, pose: hold-close, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        de-c: { body: man, figure: deacon-idle, mark: deacon-e, pose: hands-back, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e2b085" } }
+        li-l: { body: child, bob: true, figure: server-candle-idle, mark: light-l, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        li-r: { body: child, bob: true, figure: server-candle-idle, mark: light-r, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+    come:
+      set: communion-west
+      cast:
+        priest-w: { body: man, figure: priest-mass-idle, mark: priest-c, pose: hold-out, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#3f8a48" } }
+        ana: { body: child-girl, figure: child-girl-idle, mark: receiver, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#fbf8f0", shoes: "#3a2a20" } }
+        q1: { body: child, figure: child-idle, mark: next-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#ffffff", shoes: "#3a2a20" } }
+        q2: { body: woman, figure: woman-idle, mark: next-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        q3: { body: man-beard, figure: man-beard-idle, mark: behind, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. We come together
+  - id: lead-1
+    say: >-
+      Ding dong! Do you hear the church bells? It's Sunday, and people are coming to church. Roman Catholics call it the Mass. Byzantine Catholics call it the Divine Liturgy. So what happens first? The Catechism says
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
+      - { at: It's Sunday, go: mass, camera: people }
+      - { at: Byzantine, go: east, camera: carry }
+
+  - id: quote-1
+    say: All gather together.
+    quote: { cite: Catechism 1348, highlight: "All gather together" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      We come together as one big family! We make the sign of the cross, and we sing. The priest leads our prayers. But somebody else is there too. It's Jesus! We can't see him, but he is the one who leads us all to God.
+    cues:
+      - { at: 0, go: mass, camera: people }
+      - { at: But somebody, go: home, camera: dad, dad: point, kid: hands-back }
+
+  - id: with
+    say: "Who is with us at church, even when we can't see him? A giant, a dragon, or Jesus?"
+    ask:
+      choose:
+        - { text: "A giant", say: "A giant" }
+        - { text: "A dragon", say: "a dragon" }
+        - { text: "Jesus", say: "Jesus" }
+      answer: 3
+      recap: { say: "Who is with us at church, even when we can't see him? A giant, a dragon, or Jesus?", q: "Who is with us at church, even when we can't see him?", cues: [{ at: 0, dad: stand, kid: think }, { at: or Jesus, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }]
+
+  # 2. We listen
+  - id: lead-2
+    say: >-
+      Jesus! Now comes the first big part. We listen! We hear God's word from the Bible. Then comes the Gospel, the good news about Jesus. In a Byzantine church, the priest carries the Gospel Book out for everyone to see. And we hear
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: We hear, go: word, camera: read }
+      - { at: In a Byzantine, go: east, camera: carry, holds: { gospel: pr-c } }
+
+  - id: quote-2
+    say: Wisdom! Stand aright!
+    quote: { cite: Christ – Our Pascha 361, highlight: "Stand aright" }
+    cues:
+      - { at: 0, camera: carry, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      That means, stand up tall, and listen! In the Roman Catholic Church, we stand up for the Gospel too. The deacon or the priest reads it. He helps us understand it. And we pray for people all over the world.
+    cues:
+      - { at: 0, camera: carry }
+      - { at: In the Roman, go: word, camera: read }
+      - { at: He helps, deac-m: point }
+      - { at: And we pray, go: home, camera: wide, dad: pray-standing, kid: pray-standing }
+
+  - id: gospel
+    say: "What do we do when we hear the Gospel? Stand up and listen, take a nap, or eat a sandwich?"
+    ask:
+      choose:
+        - { text: "Stand up and listen", say: "Stand up and listen" }
+        - { text: "Take a nap", say: "take a nap" }
+        - { text: "Eat a sandwich", say: "eat a sandwich" }
+      answer: 1
+      recap: { say: "What do we do when we hear the Gospel? Stand up and listen, take a nap, or eat a sandwich?", q: "What do we do when we hear the Gospel?", cues: [{ at: 0, dad: hands-back, kid: stand }, { at: or eat, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: stand, head: ahead } }]
+
+  # 3. The gifts
+  - id: lead-3
+    say: >-
+      Stand up and listen! Then comes the second big part. Bread and wine are brought to the altar. In a Byzantine church, the priest carries them out, and we sing like the angels! The Catechism tells us that the bread and wine
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Then comes, go: mass, camera: gifts }
+      - { at: In a Byzantine, go: east, camera: carry, holds: { gospel: none, gifts: pr-c } }
+
+  - id: quote-3
+    say: will become his body and blood.
+    quote: { cite: Catechism 1350, highlight: "his body and blood" }
+    cues:
+      - { at: 0, camera: carry, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      The priest says the words of Jesus. This is my body. This is my blood. And he asks the Father to send the Holy Spirit. Now it is not bread and wine anymore. It is Jesus! This is the greatest moment of all, so we are very quiet, and we pray.
+    cues:
+      - { at: 0, go: mass, camera: gifts }
+      - { at: Now it, camera: sanctuary }
+      - { at: This is the greatest, go: home, camera: wide, dad: pray-standing, kid: pray-standing }
+
+  - id: gifts
+    say: "What is brought to the altar? Cake and juice, bread and wine, or soup and crackers?"
+    ask:
+      choose:
+        - { text: "Cake and juice", say: "Cake and juice" }
+        - { text: "Bread and wine", say: "bread and wine" }
+        - { text: "Soup and crackers", say: "soup and crackers" }
+      answer: 2
+      recap: { say: "What is brought to the altar? Cake and juice, bread and wine, or soup and crackers?", q: "What is brought to the altar?", cues: [{ at: 0, dad: point, kid: hands-back }, { at: or soup, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: point, kid: { pose: hands-back, head: ahead } }]
+
+  # 4. Communion, and we are sent
+  - id: lead-4
+    say: >-
+      Bread and wine! Next, we pray the Our Father together. Then it is time for Holy Communion. The Catechism says
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Next, dad: pray-standing, kid: pray-standing }
+      - { at: Then it, go: come, camera: communion, holds: { host: priest-w } }
+
+  - id: quote-4
+    say: To receive communion is to receive Christ himself
+    quote: { cite: Catechism 1382, highlight: "Christ himself" }
+    cues:
+      - { at: 0, camera: communion, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Jesus comes to us! Then we say thank you, and the priest blesses us. Do you know what the word Mass means? It comes from an old word for being sent! We don't keep the love of Jesus a secret. We take it home, and to school, and to everyone we meet.
+    cues:
+      - { at: 0, camera: communion }
+      - { at: Do you know, go: home, camera: dad, dad: hands-back }
+      - { at: We don't keep, camera: wide, dad: stand, kid: hands-back }
+      - { at: We take, dad: point, kid: wave }
+
+  - id: sent
+    say: "The word Mass comes from an old word for what? Being sent, a big hat, or lunch?"
+    ask:
+      choose:
+        - { text: "Being sent", say: "Being sent" }
+        - { text: "A big hat", say: "a big hat" }
+        - { text: "Lunch", say: "lunch" }
+      answer: 1
+      recap: { say: "The word Mass comes from an old word for what? Being sent, a big hat, or lunch?", q: "The word Mass comes from an old word for what?", cues: [{ at: 0, dad: think, kid: hands-back }, { at: or lunch, s1: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }]
+
+  # teach: the child is the teacher
+  - id: teach
+    say: >-
+      Being sent! Now you're the teacher. Your class wants to know why we go to Mass. Which sentence goes on the board? We go to watch a movie, we go to buy a snack, or we go to meet Jesus?
+    ask:
+      choose:
+        - { text: "We go to watch a movie.", say: "We go to watch" }
+        - { text: "We go to buy a snack.", say: "we go to buy" }
+        - { text: "We go to meet Jesus.", say: "or we go to meet" }
+      answer: 3
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? We keep the love of Jesus a secret."
+        q: "True or false? We keep the love of Jesus a secret."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: a secret, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+      - { at: we go to buy, s2: hands-back }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: hands-back, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: Great remembering! Next Sunday, listen very carefully to the Gospel, and tell your family what you heard! See you next time!
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: Next Sunday, dad: point, kid: hands-back }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: ccc-a, label: "Catechism of the Catholic Church (1345-1355)", url: "https://www.vatican.va/archive/ENG0015/__P40.HTM" }
+  - { id: ccc-b, label: "Catechism of the Catholic Church (1382-1401)", url: "https://www.vatican.va/archive/ENG0015/__P42.HTM" }
+  - { id: ccc-c, label: "Catechism of the Catholic Church (1328-1332)", url: "https://www.vatican.va/archive/ENG0015/__P3Y.HTM" }
+  - { id: ccc-d, label: "Catechism of the Catholic Church (1356-1381)", url: "https://www.vatican.va/archive/ENG0015/__P41.HTM" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+
+claims:
+  - says: "We come together, and Christ himself is the one who leads the celebration."
+    in: [lead-1, quote-1, explain-1, with]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1348", text: 'All gather together.' }
+      - { from: ccc-a, cite: "Catechism 1348", text: 'it is he himself who presides invisibly over every Eucharistic celebration' }
+  - says: "The Liturgy of the Word: readings, the Gospel, the homily and the intercessions."
+    in: [lead-2, quote-2, explain-2, gospel]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1346", text: 'the liturgy of the Word, with readings, homily and general intercessions' }
+      - { from: cop, cite: "Christ – Our Pascha 361", text: 'the deacon calls us to direct our attention to the Word of God.' }
+    note: "In a parish with no deacon the priest says these words, and he carries the Gospel Book."
+  - says: "Bread and wine are brought to the altar and become the Body and Blood of Christ."
+    in: [lead-3, quote-3, explain-3, gifts]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 1350", text: 'the bread and wine are brought to the altar' }
+      - { from: ccc-a, cite: "Catechism 1353", text: 'the Church asks the Father to send his Holy Spirit' }
+      - { from: cop, cite: "Christ – Our Pascha 372", text: 'he transfers the gifts, prepared on the Proskomide' }
+  - says: "In Communion we receive Christ himself, and we are sent out."
+    in: [lead-4, quote-4, explain-4, sent]
+    quotes:
+      - { from: ccc-b, cite: "Catechism 1382", text: 'To receive communion is to receive Christ himself' }
+      - { from: ccc-c, cite: "Catechism 1332", text: 'concludes with the sending forth' }
+    note: "Missa, from the Latin word for sending."
