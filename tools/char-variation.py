@@ -2989,6 +2989,36 @@ def deacon_candle_poses():
 
 MAKERS["deacon-candle-poses"] = deacon_candle_poses
 
+
+# ---- Constantine: the Church Set Free (Dec 23, 2026) ---------------------------------------------------------------
+def diadem(f):
+    """The emperor's gold band round his short hair, a ring one voxel high with a red jewel in front: the hair shows inside it."""
+    top, dx = head_at(f)
+    return {(x + dx, y, top): "#c0262d" if (x, y) == (3, 2) else GOLD for x in range(1, 6) for y in range(2, 6) if x in (1, 5) or y in (2, 5)}
+
+
+def constantine(pose="idle"):
+    """The Emperor Constantine, after his pixel art `constantine`: his man, shaved and with short hair, in a long purple robe with
+    a gold hem and belt, and the gold band on his head. Skin and hair stay his markers."""
+    h, k, p, fs = clergy(["#d8a838", "#6b35a0", "#6b35a0", "#7a42b0"], GOLD, pose=pose)
+    return h, k, p, [[(*q, c) for q, c in ({v[:3]: v[3] for v in f} | diadem(f)).items()] for f in fs]
+
+
+def constantine_white(pose="idle"):
+    """Constantine at his baptism: the same man without his crown, in the plain white robe of the newly baptized."""
+    return clergy(["#e6e2d6", "#f8f6ee", "#f8f6ee", "#fdfcf8"], "#ddd6c4", pose=pose)
+
+
+def helena_free():
+    """Saint Helena with empty hands (his `saint-helena-idle` without her cross), to stand beside a big Cross."""
+    h, k, p, fs = MAKERS["saint-helena-idle"]()
+    return h, k, p, [[v for v in f if v[3].lower() != "#8a5a30"] for f in fs]
+
+
+MAKERS["saint-helena-free-idle"] = helena_free
+MAKERS.update({"constantine-voxel-idle": constantine, "constantine-voxel-walk": lambda: constantine("walk"),
+               "constantine-white-idle": constantine_white, "constantine-white-walk": lambda: constantine_white("walk")})
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
