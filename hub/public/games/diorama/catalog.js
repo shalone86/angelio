@@ -578,6 +578,22 @@ export const PIECES = [
     vox: ["procession-flower-carpet"], blurb: "A carpet made of flower petals, with a golden cross in the middle.", sound: "pop",
   },
   {
+    id: "prop-procession-car", name: "Parked Car", category: "props", rarity: "common", procession: "car", fit: [10, 5],
+    vox: ["procession-car"], blurb: "A little red car with a long hood, big windows and shiny bumpers.", sound: "pop",
+  },
+  {
+    id: "prop-procession-town-car", name: "Town Car", category: "props", rarity: "common", procession: "town-car", fit: [10, 6],
+    vox: ["procession-town-car"], blurb: "A tall boxy car with a roof rack, for driving round town.", sound: "pop",
+  },
+  {
+    id: "prop-procession-truck", name: "Bakery Truck", category: "props", rarity: "rare", procession: "truck", fit: [11, 6],
+    vox: ["procession-truck"], blurb: "A delivery truck with a loaf of bread painted on its side.", sound: "chime",
+  },
+  {
+    id: "prop-procession-band-instruments", name: "Marching Band Instruments", category: "props", rarity: "rare", procession: "band-instruments", fit: [14, 4],
+    vox: ["procession-band-instruments"], blurb: "Trumpet, trombone, drums, tuba, cymbals, the drum major's mace and two tall band hats.", sound: "chime",
+  },
+  {
     id: "prop-procession-tilma", name: "Tilma Standard", category: "props", rarity: "rare", procession: "tilma", fit: [10, 17],
     vox: ["procession-tilma"], blurb: "A picture with a teal cloak on a gold pole, with golden rays all around.", sound: "chime",
   },

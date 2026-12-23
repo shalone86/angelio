@@ -619,10 +619,8 @@ export const CHECKLISTS = [
     items: [
       { slug: "procession-pothole", label: "Road pothole", size: [16, 8], note: "Dark dip on the street." },
       { slug: "procession-lamp", label: "Street lamp", size: [8, 16], note: "Lights up at dusk and night." },
-      { slug: "procession-car", label: "Parked car", size: [16, 16], note: "Side-view sedan." },
-      { slug: "procession-truck", label: "Delivery truck", size: [24, 16], note: "Big boxy van across one lane." },
       { slug: "procession-bridge", label: "Bridge plank", size: [16, 16], note: "Wooden plank spanning broken & washed-out bridges." },
-      { slug: "procession-band", label: "Marching band player", size: [8, 8], note: "Brass horn or drum marcher." },
+      { slug: "procession-band", label: "Marching band player", size: [16, 24], note: "The band is your people in red coats, white belts and tall hats, carrying the instruments below; a drum major with a mace leads. Your upload (walk frames, with its own instrument) marches in every place instead." },
       { slug: "procession-angel", label: "Guardian angel", size: [8, 8], note: "Swoops in for the Guardian Angel upgrade." },
     ],
   },
@@ -715,6 +713,10 @@ export const CHECKLISTS = [
       { slug: "procession-tilma", label: "Tilma Standard", size: [36, 64], download: "procprop:tilma", note: "A framed picture with a teal cloak and pink robe on a gold pole, ringed with golden rays (Roses of Guadalupe)." },
       { slug: "procession-lily-staff", label: "Lily Staff", size: [21, 53], download: "procprop:lily-staff", note: "A tall staff topped with five white lilies and a blue ribbon, on a mound (St. Joseph the Worker)." },
       { slug: "procession-icon-standard", label: "Icon Standard", size: [16, 56], download: "procprop:icon-standard", note: "A gold-framed icon with a purple field, a halo and a red robe on a pole with two red tassels (Byzantine Imperial)." },
+      { slug: "procession-car", label: "Parked car", size: [31, 14], download: "procprop:car", note: "Shaped after your car drawing: a long hood, big windows, seats and a steering wheel inside, bumpers, lights and plates. Drawn facing right; the game paints each car its own color (the red ones). Your upload is every car on the road." },
+      { slug: "procession-town-car", label: "Town car", size: [31, 17], download: "procprop:town-car", note: "Shaped after your town-car drawing: a short nose, a tall cabin and a roof rack. Your upload is the second kind of car." },
+      { slug: "procession-truck", label: "Bakery delivery truck", size: [32, 17], download: "procprop:truck", note: "A white box with a blue band and a loaf of bread painted on it, a red cab, three axles. Drawn facing right." },
+      { slug: "procession-band-instruments", label: "Marching band instruments and hats", size: [53, 34], download: "procprop:band-instruments", note: "Trumpet, trombone, snare drum, bass drum with a gold cross, tuba, cymbals, the drum major's mace, a band hat and the drum major's taller hat. The game fits them to each of your people." },
     ],
   },
   {

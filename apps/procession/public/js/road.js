@@ -9,7 +9,8 @@ import { MARCH, frameAt, drawnCycles, idleFps, leanFor } from "./gait.js";
 import { MARCHERS, CREW } from "./crew.js";
 import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, stretchOf, isNight } from "./procession.js";
 import { flairById } from "./flair.js";
-import { crewFit, accessoryBoxes } from "./crew-fit.js";
+import { crewFit, accessoryBoxes, beltY } from "./crew-fit.js";
+import { PAINT, CAR_SHAPES, carBoxes, truckBoxes, instrumentBoxes, hatBoxes, listBoxes, BAND_COLORS } from "./road-props.js";
 import { ROAD_HOUSES, CHURCHES, HOUSE_SCALE, houseFaces, glassIds, isChurchDoor, churchGlass } from "./town-houses.js";
 import { createDecor } from "./decor.js";
 import { makeKit } from "./decor-kit.js"; // DECOR HOOK (part B): what each stage and banner brings to the road (decor.js)
@@ -32,7 +33,7 @@ export const MODELS = [
   "dog-idle", "dog-walk", "cat-idle", "cat-walk",
   "goose-a", "goose-b", "goose-c", "goose-d", // his geese (Drawings → Procession!: geese); until he draws one, the sculpted goose below
 
-  "procession-pothole", "procession-lamp", "procession-car", "procession-truck",
+  "procession-pothole", "procession-lamp", "procession-car", "procession-town-car", "procession-truck",
   "procession-bridge", "procession-band", "procession-angel",
 ];
 
@@ -116,6 +117,34 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     o.position.set(x, y + h / 2, z);
     parent.add(o);
     return o;
+  };
+
+  // His detailed road things (road-props.js): every box of one in a few instanced meshes, solid, glass and lit, so a car is three
+  // draw calls. `paint` turns road-props' PAINT colors into this car's own.
+  const glassMat = new THREE.MeshLambertMaterial({ color: "#bfe3ff", transparent: true, opacity: 0.5, depthWrite: false });
+  const shade = (hex, k) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexString();
+  const propGroup = (build, paint = null, into = new THREE.Group()) => {
+    const boxes = listBoxes(build), o = new THREE.Object3D(), col = new THREE.Color();
+    const swap = paint ? { [PAINT.body]: paint, [PAINT.dark]: shade(paint, 0.78), [PAINT.light]: "#" + new THREE.Color(paint).lerp(new THREE.Color("#ffffff"), 0.3).getHexString() } : {};
+    for (const kind of ["S", "G", "L"]) {
+      const list = boxes.filter((b) => b[7] === kind); if (!list.length) continue;
+      const m = kind === "G" ? glassMat : kind === "L" ? new THREE.MeshBasicMaterial() : new THREE.MeshLambertMaterial();
+      const im = new THREE.InstancedMesh(box, m, list.length);
+      list.forEach(([w, h, d, x, y, z, hex], i) => {
+        o.position.set(x, y + h / 2, z); o.scale.set(w, h, d); o.updateMatrix(); im.setMatrixAt(i, o.matrix);
+        if (kind !== "G") im.setColorAt(i, col.set(swap[hex] ?? hex));
+      });
+      im.renderOrder = kind === "G" ? 2 : 0;
+      into.add(im);
+    }
+    return into;
+  };
+  // His upload with the slug (procession-car, procession-truck) wins: drawn facing +x, made `len` long.
+  const ownProp = (slug, len) => {
+    const m = models[slug] && meshFor(slug, {}); if (!m) return null;
+    const cells = m.userData.cells?.[0] ?? []; const xs = cells.map((c) => c[0]);
+    const long = xs.length ? Math.max(...xs) - Math.min(...xs) + 1 : len;
+    m.scale.setScalar(len / long); showFrame(m, 0); return m;
   };
 
   let haloTex = null;
@@ -698,18 +727,11 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       g.add(p.g);
       g.userData = { actor: p };
     } else if (o.kind === "car") {
-      const bodyCol = CAR_COLORS[o.tintIdx % CAR_COLORS.length];
-      block(13.5, 3.2, 8.2, 0, 1.2, 0, mat(bodyCol), g);
-      block(7.5, 2.8, 6.8, -0.5, 4.4, 0, mat("#dceeff"), g);
-      block(7.7, 0.8, 7.0, -0.5, 6.5, 0, mat(bodyCol), g);
-      for (const wx of [-4.2, 4.2]) for (const wz of [-4.0, 4.0]) block(2.8, 2.4, 1.0, wx, 0, wz, mat("#1e2028"), g);
+      const bodyCol = CAR_COLORS[o.tintIdx % CAR_COLORS.length], shape = CAR_SHAPES[(o.id ?? 0) % CAR_SHAPES.length];
+      g.add(ownProp(`procession-${shape}`, 14.5) ?? propGroup((k) => carBoxes(k, shape), bodyCol)); // (his car drawing, or his town-car)
       g.userData = {};
     } else if (o.kind === "truck") {
-      block(15.6, 4.6, 8.8, -1.0, 1.5, 0, mat("#f5f5f8"), g);
-      block(15.6, 1.2, 9.0, -1.0, 4.6, 0, mat("#3874c4"), g);
-      block(5.4, 5.2, 8.4, 6.2, 1.5, 0, mat("#d9403a"), g);
-      block(2.6, 2.2, 7.6, 7.4, 4.0, 0, mat("#bfe3ff"), g);
-      for (const wx of [-5.2, 0.5, 6.4]) for (const wz of [-4.3, 4.3]) block(3.0, 2.8, 1.1, wx, 0, wz, mat("#1c1f24"), g);
+      g.add(ownProp("procession-truck", 15.5) ?? propGroup((k) => truckBoxes(k)));
       g.userData = {};
     } else if (o.kind === "dog") {
       let pup;
@@ -807,15 +829,27 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       }
       g.userData = { planks };
     } else if (o.kind === "bossBand") {
-      const members = [];
-      for (let i = 0; i < 5; i++) {
-        const m = standPerson(BAND_ROBES[i], "#2b1d0e");
-        block(1.2, 2.0, 1.2, 1.6, 2.6, 1.2, mat("#ffd45c"), m); // brass instrument
-        m.position.set(-14 + i * 7, 0, (i % 2) * 1.6);
-        m.scale.setScalar(1.0);
-        g.add(m);
-        members.push(m);
-      }
+      // the marching band (his ask, Dec 23): his people in red coats with white belts and tall hats, a drum major with a mace in
+      // front, then two rows of four: trumpets, trombones, drums, a tuba and cymbals. They march across the road (+x).
+      const members = [], own = models["procession-band"];
+      const BAND = [["mace", 13, 0], ...[["trumpet", "trombone", "snare", "tuba"], ["trumpet", "cymbals", "bass-drum", "trombone"]]
+        .flatMap((row, r) => row.map((kind, i) => [kind, 5 - i * 6.5, r ? -3.2 : 3.2]))];
+      BAND.forEach(([kind, x, z], i) => {
+        const slug = FOLK_SLUGS[(i * 5 + 2) % FOLK_SLUGS.length];
+        const look = { ...randomLook(Math.random), shirt: BAND_COLORS.coat, dress: BAND_COLORS.coat, belt: BAND_COLORS.trim, shoes: "#1b1410" };
+        const p = own ? makePerson(["procession-band"], look, 0.92, null, { march: true }) : makePerson([slug, idleSlugFor(slug)], look, 0.92, null, { march: true });
+        if (!own) {
+          const cells = p.walkMesh.userData.cells ?? [], fit = crewFit(cells), all = cells.flat();
+          const head = all.filter((c) => c[1] > fit.chin), top = head.length ? Math.max(...head.map((c) => c[1])) + 0.5 : 7.5;
+          const hw = head.length ? Math.max(...head.map((c) => Math.abs(c[0]))) + 0.5 : 2, hd = head.length ? Math.max(...head.map((c) => Math.abs(c[2]))) + 0.5 : 2;
+          const f = { chin: fit.chin, top, hw, hd, front: fit.chestFront, belt: beltY(fit.chin) };
+          propGroup((k) => { instrumentBoxes(k, kind, f); hatBoxes(k, f, BAND_COLORS, { major: kind === "mace" }); }, null, p.g);
+        }
+        p.g.rotation.y = Math.PI / 2; // (his people face +z; the band marches toward +x)
+        p.g.position.set(x, 0, z);
+        g.add(p.g);
+        members.push(p);
+      });
       g.userData = { members };
     }
     return g;
@@ -1046,8 +1080,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
         cat.position.y = dashing ? Math.abs(Math.sin(time * 16)) * 0.45 : 0;
         if (tail) tail.rotation.z = Math.sin(time * (dashing ? 14 : 6) + o.id) * 0.25;
       } else if (o.kind === "bossBand") {
-        const w = Math.sin(time * 12) * 0.14;
-        mesh.userData.members?.forEach((m, i) => { m.position.y = Math.abs(Math.sin(time * 10 + i)) * 0.6; m.rotation.z = w; });
+        mesh.userData.members?.forEach((p) => p.animate(dt, true, time * MARCH)); // all in step
       } else if (o.kind === "car" || o.kind === "truck") {
         mesh.rotation.y = o.done ? (o.vx >= 0 ? 0.15 : -0.15) : 0;
       }
