@@ -8,10 +8,13 @@ import { makeKit, sharedParts, disposeShared } from "./decor-kit.js";
 import { buildStageTile, buildSky, TILE_LEN, STAGE_DECOR_IDS } from "./decor-stages.js";
 import { BANNER_DECOR, FX_MAX } from "./decor-banners.js";
 import { adventWeek } from "./season.js";
+import { tileStreets, TOP as STREET_TOP, SPAN as STREET_SPAN } from "./streets.js";
 
 export { TILE_LEN, STAGE_DECOR_IDS, BANNER_DECOR };
+/** How far his (big) church reaches back from its doors: the tiles there are hidden too. */
+export const CHURCH_DEEP = 54;
 export const TILES = 5;                                  // 5 x 48: from z +76 down to the haze
-const SPAN = TILES * TILE_LEN, TOP = -170;               // tile i sits at TOP + ((i * 48 + dist) mod SPAN)
+const SPAN = TILES * TILE_LEN, TOP = -170; // (the same as streets.js, where the side streets are worked out)               // tile i sits at TOP + ((i * 48 + dist) mod SPAN)
 export const FOG = { near: 175, far: 330 };               // the haze starts further away, so the roadside stays crisp up the road
 
 const FX_KINDS = { // size (x, y, z), fall (units/s, negative falls), sway, spin
@@ -33,7 +36,7 @@ export function createDecor({ THREE, scene, procGroup = null, stageId = "town", 
   const spec = BANNER_DECOR[flairId] ?? BANNER_DECOR.classic;
   for (let i = 0; i < tiles; i++) {
     const g = new THREE.Group(); root.add(g); tileGroups.push(g);
-    const k = makeKit({ THREE, group: g, id: `${stageId}:${flairId}:${i}`, track, shared, still: reduced, houses }); // (houses: his town houses, town-houses.js)
+    const k = makeKit({ THREE, group: g, id: `${stageId}:${flairId}:${i}`, track, shared, still: reduced, houses, streets: tileStreets(stageId, i) }); // (houses: his town houses, town-houses.js)
     const T = { idx: i, night };
     buildStageTile(k, stageId, T);
     spec.road?.(k, T);
@@ -74,7 +77,7 @@ export function createDecor({ THREE, scene, procGroup = null, stageId = "town", 
     for (let i = 0; i < tileGroups.length; i++) {
       const z = TOP + ((i * TILE_LEN + off) % SPAN);
       tileGroups[i].position.z = z;
-      tileGroups[i].visible = churchZ == null || z + TILE_LEN < churchZ - 31 || z > churchZ + 9;
+      tileGroups[i].visible = churchZ == null || z + TILE_LEN < churchZ - CHURCH_DEEP || z > churchZ + 9;
       kits[i].update(time, dt);
     }
     procKit?.update(time, dt);

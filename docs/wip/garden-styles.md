@@ -22,7 +22,7 @@ Once he approves a prop or animal on the Drawings checklist, add it to the Voxel
 | Life reacts to shooing | `decor.startle()` (from `plot.shoo`) |
 | Night Vigil: each style lights up | `decor.js` `if (night)` in every style |
 | Christmas and Easter open in season | `season` on the style, `inSeason` in `kit/unlocks.js`. Christmas: Dec 6 to Jan 6. Easter: Easter Sunday to Pentecost, Western or Eastern date. Not marked earned: it closes again after. |
-| Locked styles are a surprise | `surprise: true` (kit dock, grid, finish pick): a question mark, how to earn it still shows. Play together lists only the open ones. |
+| Locked styles are a surprise | `surprise: true` (kit dock, grid, finish pick): a question mark, how to earn it still shows. Play together opens the same grid (Dec 23). |
 | Menu one row; goals fine | as built |
 
 **Drawings checklist:** group "Garden Givers: garden styles", one item per style, two downloads (scenery, hat on his monk):

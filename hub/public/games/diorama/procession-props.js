@@ -13,12 +13,13 @@
 // falling petals, the people on the verge (they are characters), and the Pentecost flame streamers.
 
 import { rasterize } from "./garden-props.js";
+import { carBoxes, truckBoxes, bandSetBoxes, GLASS } from "./road-props.js"; // the game's own cars, truck and band things (a copy of apps/procession/public/js/road-props.js)
 
 /** A recorder with box calls: S (solid) and L (self-lit) both just become a box here. */
 function recorder() {
   const boxes = [];
   const box = (w, h, d, x, y, z, hex) => { boxes.push([w, h, d, x, y, z, hex]); };
-  return { boxes, S: box, L: box };
+  return { boxes, S: box, L: box, G: (w, h, d, x, y, z) => box(w, h, d, x, y, z, GLASS) };
 }
 
 const GOLD = "#d4a637", WOOD = "#7a5230", STONE = "#e8e1d0";
@@ -224,6 +225,10 @@ const PROPS = {
   "icon-standard": { build: iconStandard },
   footbridge: { build: footbridge, ppu: 3 },
   "water-mill": { build: waterMill, ppu: 3 },
+  car: { build: (k) => carBoxes(k, "car"), ppu: 2 }, // the parked cars and the bakery truck as the game draws them (road-props.js)
+  "town-car": { build: (k) => carBoxes(k, "town-car"), ppu: 2 },
+  truck: { build: truckBoxes, ppu: 2 },
+  "band-instruments": { build: bandSetBoxes, ppu: 3 },
 };
 export const PROCESSION_KINDS = Object.keys(PROPS);
 

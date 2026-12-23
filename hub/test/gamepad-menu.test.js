@@ -245,6 +245,32 @@ test("in a game's picker the highlight starts on what you're wearing, the pop-up
   assert.equal(focused(page), fresh);
 });
 
+test("Play together: closing a picker grid opened from the setup sheet goes back to that row, not to Play", async () => {
+  const page = pickerPage();
+  const { press, frame } = await setup(page);
+  globalThis.location.hash = "#/menu";
+  const tgBack = new El("div", { class: "tg-back" }, box(0, 0, 1000, 900));
+  const tg = new El("div", { class: "tg-sheet", role: "dialog" }, box(200, 100, 460, 700));
+  const row = new El("button", { class: "tg-pick-open", "data-tg-pick": "flair" }, box(220, 300, 400, 56));
+  const go = new El("button", { class: "tg-go btn primary", "data-go": "" }, box(220, 400, 400, 56));
+  tg.append(row, go); tgBack.append(tg);
+  press(B.A); // wake: the highlight shows
+  page.body.append(tgBack); frame();
+  press(B.UP); press(B.UP);
+  assert.equal(focused(page), row);
+  page.body.append(page.sheetBack); frame();
+  assert.equal(focused(page), page.tiles[1]);
+  page.sheetBack.remove(); frame(); // closed with ✕ or B
+  assert.equal(focused(page), row);
+  // and with the "see it in the game" pop-up on top: both close at once
+  page.body.append(page.sheetBack); frame();
+  page.body.append(page.peekBack); frame();
+  assert.equal(focused(page), page.good);
+  page.peekBack.remove(); page.sheetBack.remove(); frame();
+  assert.equal(focused(page), row);
+  tgBack.remove(); frame();
+});
+
 test("B closes a picker with its ✕, and a pop-up with no ✕ by its backdrop", async () => {
   const page = pickerPage();
   const { press, frame } = await setup(page);

@@ -12,13 +12,26 @@ export const ROLE = { trim: 1, roofA: 2, wallA: 3, ridge: 4, doorA: 8, glass: 9,
 /** One voxel of a house in road units: his people walk the road about 7.7 tall (8 voxels), and his doors are 9 voxels tall,
  * so a door stays taller than a person. */
 export const HOUSE_SCALE = 0.9;
-/** His own church (hub/public/studio/lesson3d/church-byzantine.vox), where the procession ends. Its gold doors (as the 3D lesson
- * Jesus Is Risen! finds them: risen.js) come out of the model, so the game can swing them open: file voxels and the doorway. */
+/** The churches where the procession ends, one or the other each round (his wish, Dec 23: "sometimes the Byzantine church and
+ * sometimes the Roman one"): his own Byzantine church, and the Latin parish church the 3D lesson What Is the Church? stands
+ * beside it (both in hub/public/studio/lesson3d). Their gold doors come out of the model so the game can swing them open:
+ * in the file's own numbers, the door's first column x0, its width w, its layer y (from the front), its bottom z0 and height
+ * h, its colors, and the handles before it (layer y - 1, row hz, columns hx). `glass`: its glass color, where the file marks none. */
+export const CHURCHES = {
+  "church-byzantine": { x0: 15, w: 8, y: 2, z0: 0, h: 9, colors: ["#f0c85a"], hz: 2, hx: [17, 20] }, // (as Jesus Is Risen! finds them: risen.js)
+  "lesson-latin-parish": { x0: 16, w: 9, y: 3, z0: 1, h: 8, colors: ["#f0c85a", "#d2a53c"], hz: 4, hx: [19, 21], glass: "#c7d7ff" }, // (the-church.js parishVox)
+};
+/** How big a church voxel is on the road: 2.5 times a house's (his note, Dec 23: "The church building needs to be about 2 to 3 x
+ * bigger"). Both churches are 36 voxels wide, so about 81 across: the road and the houses on both sides. */
+export const CHURCH_SCALE = 2.25;
 export const CHURCH = "church-byzantine";
-export const CHURCH_DOOR = { x0: 15, w: 8, y: 2, h: 9, gold: "#f0c85a", handles: [17, 20] };
-export const isChurchDoor = (palette) => (x, y, z, i) =>
-  (y === CHURCH_DOOR.y && z < CHURCH_DOOR.h && x >= CHURCH_DOOR.x0 && x < CHURCH_DOOR.x0 + CHURCH_DOOR.w && String(palette[i]).toLowerCase() === CHURCH_DOOR.gold)
-  || (y === CHURCH_DOOR.y - 1 && z === 2 && CHURCH_DOOR.handles.includes(x));
+export const CHURCH_DOOR = CHURCHES[CHURCH];
+/** Which of a church's voxels are its doors (and their handles), to leave out of its model. */
+export const isChurchDoor = (palette, D = CHURCH_DOOR) => (x, y, z, i) =>
+  (y === D.y && z >= D.z0 && z < D.z0 + D.h && x >= D.x0 && x < D.x0 + D.w && D.colors.includes(String(palette[i]).toLowerCase()))
+  || (y === D.y - 1 && z === D.hz && D.hx.includes(x));
+/** A church's glass: what its file marks as glass, else the palette numbers of its glass color. */
+export const churchGlass = (name, ids, palette) => (ids.length ? ids : palette.map((c, i) => (String(c).toLowerCase() === CHURCHES[name]?.glass ? i : -1)).filter((i) => i >= 0));
 // the six directions, in decor-kit.js's face order (+x, -x, +y, -y, +z, -z)
 export const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 

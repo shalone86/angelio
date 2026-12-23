@@ -5,7 +5,7 @@
 // (an app's icon, the Watch library…). The Studio, the recording pages and the API go straight to the network.
 // ASSETS is written by `node tools/offline-assets.mjs` (it follows each page's files); bump VERSION when files change.
 
-const VERSION = "v116";
+const VERSION = "v119";
 const SHELL = `hub-shell-${VERSION}`;
 importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
 
@@ -85,10 +85,11 @@ const ASSETS = [
   "/stickers/vox/porter-jogger.svg", "/stickers/vox/porter-juggler.svg", "/stickers/vox/porter-novice.svg", "/stickers/vox/porter-peddler.svg",
   "/stickers/vox/porter-photo.svg", "/stickers/vox/porter-pizza.svg", "/stickers/vox/porter-repair.svg", "/stickers/vox/porter-room.svg",
   "/stickers/vox/porter-slip.svg", "/stickers/vox/porter-tourist.svg", "/stickers/vox/porter-vacuum.svg", "/stickers/vox/priest-bless.svg",
-  "/stickers/vox/priest-idle.svg", "/stickers/vox/priest-mass-idle.svg", "/stickers/vox/procession-canopy.svg", "/stickers/vox/procession-feast-flag.svg",
-  "/stickers/vox/procession-flower-carpet.svg", "/stickers/vox/procession-footbridge.svg", "/stickers/vox/procession-garland-gate.svg", "/stickers/vox/procession-icon-standard.svg",
-  "/stickers/vox/procession-iron-arch.svg", "/stickers/vox/procession-lantern-string.svg", "/stickers/vox/procession-lily-staff.svg", "/stickers/vox/procession-luminarias.svg",
-  "/stickers/vox/procession-market-crates.svg", "/stickers/vox/procession-market-stall.svg", "/stickers/vox/procession-mary-float.svg", "/stickers/vox/procession-tilma.svg",
+  "/stickers/vox/priest-idle.svg", "/stickers/vox/priest-mass-idle.svg", "/stickers/vox/procession-band-instruments.svg", "/stickers/vox/procession-canopy.svg",
+  "/stickers/vox/procession-car.svg", "/stickers/vox/procession-feast-flag.svg", "/stickers/vox/procession-flower-carpet.svg", "/stickers/vox/procession-footbridge.svg",
+  "/stickers/vox/procession-garland-gate.svg", "/stickers/vox/procession-icon-standard.svg", "/stickers/vox/procession-iron-arch.svg", "/stickers/vox/procession-lantern-string.svg",
+  "/stickers/vox/procession-lily-staff.svg", "/stickers/vox/procession-luminarias.svg", "/stickers/vox/procession-market-crates.svg", "/stickers/vox/procession-market-stall.svg",
+  "/stickers/vox/procession-mary-float.svg", "/stickers/vox/procession-tilma.svg", "/stickers/vox/procession-town-car.svg", "/stickers/vox/procession-truck.svg",
   "/stickers/vox/procession-water-mill.svg", "/stickers/vox/saint-agatha.svg", "/stickers/vox/saint-gregory.svg", "/stickers/vox/saint-john-old.svg",
   "/stickers/vox/saint-romanos.svg", "/stickers/vox/server-candle-idle.svg", "/stickers/vox/server-cross-idle.svg", "/stickers/vox/server-light.svg",
   "/stickers/vox/usher-adoration-candles.svg", "/stickers/vox/usher-choir.svg", "/stickers/vox/usher-feast-banner-poles.svg", "/stickers/vox/usher-flower-pots.svg",

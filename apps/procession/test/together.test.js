@@ -139,7 +139,7 @@ test("two players: 3 stars within reach of a pair (a quick pair always; one fix 
 });
 test("the setup offers every stage (Endless too) and a helper row for each player; the end screen shows the shared score and Play together again", () => {
   const src = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
-  assert.match(src, /STAGES\.map\(\(st, i\) => openChoices/); assert.match(src, /addHelperRows\(pair\)/); assert.match(src, /const pair = pairCrews/); assert.match(src, /crewItems\(\)/);
+  assert.match(src, /STAGES\.map\(\(st, i\) => openChoices/); assert.match(src, /playerRows\(\{ \.\.\.HELPER_DOCK/); assert.match(src, /const pair = pairCrews/); assert.match(src, /crewItems\(\)/);
   assert.match(src, /addPlayTogetherAgain\(app/); assert.match(src, /score: g\.score, stars/); assert.match(src, /const crews = two \? \{ blue: pickCrew\("blue"\), red: pickCrew\("red"\) \}/);
 });
 

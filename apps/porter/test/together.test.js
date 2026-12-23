@@ -99,7 +99,7 @@ test("every porter can play each side of every timed stage and beat an idle pair
 });
 
 test("the setup offers every stage and a porter for each player; end screen: score, counts, Play together again", () => {
-  assert.match(src, /stageChoices\(STAGES/); assert.match(src, /perPlayer: true/); assert.match(src, /choices: PORTERS\.map/);
+  assert.match(src, /stageChoices\(STAGES/); assert.match(src, /playerRows\(\{ items: porterItems\(\)[^;]*pick: both, thing: "porter"/); assert.match(src, /category: "gate"[^}]*preview: previewGate, pick: shared, key: "gate"/);
   assert.match(src, /takeTogether\(\)/); assert.match(src, /togetherChip\(\)/); assert.match(src, /!daily && takeTogether/);
   assert.match(duoSrc, /addPlayTogetherAgain\(app/); assert.match(duoSrc, /score, stars/); assert.match(duoSrc, /togetherSummaryHtml\(tally/);
   const all = stageChoices(STAGES, (i) => i === 0, () => "locked");
