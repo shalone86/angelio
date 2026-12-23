@@ -86,7 +86,20 @@ export const LESSON3D_PROPS = {
   "heaven-gate": { slug: "lesson-heaven-gate", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
   "heaven-city": { slug: "lesson-heaven-city", file: "heaven-home.js", needs: ["places-bible.js", "places-world.js", "christmas.js", "east.js", "town.js", "advent.js", "how-we-live.js"] },
   "straw-hat": { slug: "lesson-straw-hat", file: "ways-to-pray.js", needs: ["how-we-live.js"] },
+  "adobe-house": { slug: "lesson-adobe-house", file: "our-father.js", needs: ["how-we-live.js"] },
+  "thatched-cottage": { slug: "lesson-thatched-cottage", file: "our-father.js", needs: ["how-we-live.js"] },
+  "round-hut": { slug: "lesson-round-hut", file: "our-father.js", needs: ["how-we-live.js"] },
+  "tiled-hanok": { slug: "lesson-tiled-hanok", file: "our-father.js", needs: ["how-we-live.js"] },
+  "braided-loaf": { slug: "lesson-braided-loaf", file: "our-father.js", needs: ["how-we-live.js"] },
+  "bread-table": { slug: "lesson-bread-table", file: "our-father.js", needs: ["how-we-live.js"] },
+  "flower-knoll": { slug: "lesson-flower-knoll", file: "our-father.js", needs: ["how-we-live.js"] },
   "prayer-candles": { slug: "lesson-prayer-candles", file: "ways-to-pray.js", needs: ["how-we-live.js"] },
+  "lily-pot": { slug: "lesson-lily-pot", file: "hail-mary.js", needs: ["how-we-live.js"] },
+  "almond-tree": { slug: "lesson-almond-tree", file: "hail-mary.js", needs: ["how-we-live.js"] },
+  "baby-linens": { slug: "lesson-baby-linens", file: "hail-mary.js", needs: ["how-we-live.js"] },
+  "three-candles": { slug: "lesson-three-candles", file: "glory-be.js", needs: ["how-we-live.js"] },
+  "three-rings-window": { slug: "lesson-three-rings-window", file: "glory-be.js", needs: ["how-we-live.js"] },
+  "glory-bethlehem": { slug: "lesson-glory-bethlehem", file: "glory-be.js", needs: ["how-we-live.js"] },
 };
 
 const ctx = { console };
