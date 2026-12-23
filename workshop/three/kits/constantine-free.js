@@ -1,7 +1,7 @@
 // "Constantine: the Church Set Free" (The Early Church, lesson 4, Dec 2026). Loaded last: after how-we-live (its fine-block tools),
 // history-pentecost and peter-paul (the temple, the umbrella pine, the icon of the apostles). Places and props only: the people are his.
 //   SETS["milvian-camp"]     evening on a hill above the Tiber: tents, a campfire, the river with its bridge, Rome far off in the last light.
-//                            Marks: emperor, g1, g2, g3 (his men), sign. Shots: wide, card, banner. Part camp.cross: the Cross of light opens
+//                            Marks: emperor, g1, g2 (his men), sign. Shots: wide, card, banner. Part camp.cross: the Cross of light opens
 //                            above the sun. Part camp.sign: the gold sign of Christ (X and P) comes on the banner.
 //   SETS["freedom-square"]   a sunny Roman square: a prison of dark stone, a church with its door open, houses, garlands, flowers.
 //                            Marks: in-1, in-2, in-3 (inside the gate), out-1, out-2, out-3, son (hugs out-1), wife (beside out-2), kid-1, kid-2,
@@ -112,7 +112,15 @@
     line(-2, 20, 0, 17, 60, 0, "#d8bc84", 0); v.box(16, 58, -1, 20, 62, 2, "#6e4628"); line(17, 60, 0, -34, 4, 0, "#d8bc84", 0);
     return v;
   };
+  /** The thin gold of the emperor's robe, finer than his blocks: a narrow belt and a gold edge at the hem. V: the size of one of his blocks. */
+  const goldTrim = (THREE, V = 0.15) => {
+    const group = new THREE.Group(), gold = new THREE.MeshLambertMaterial({ color: "#e2b444" }), band = (y, h) => { const m = new THREE.Mesh(new THREE.BoxGeometry(V * 3.1, V * h, V * 1.2), gold); m.position.set(-V * 0.5, V * y, V * 0.5); group.add(m); return m; };
+    return { group, hem: band(0.14, 0.24), belt: band(1.42, 0.26) };
+  };
+  /** Puts it on `who` in a place (a set's tick is given the cast). While he walks the hem moves with his legs, so only the belt shows. */
+  const trimFor = (THREE, who, marks) => { let t = null; const spots = Object.values(marks); return (cast) => { const a = cast?.[who]; if (!a?.group) return; if (!t) { t = goldTrim(THREE, a.hand?.userData.V ?? 0.15); a.group.add(t.group); } const p = a.group.position; t.hem.visible = spots.some((m) => Math.hypot(m.pos[0] - p.x, m.pos[2] - p.z) < 0.004); }; };
   if (asProp) {
+    PROPS["thumb-robe-gold"] = (THREE, { spec } = {}) => { const v = spec?.v ?? 0.15, { group: g } = goldTrim(THREE, v), group = new THREE.Group(); g.position.set(v / 2, 0, v / 2); group.add(g); return { group }; };   // for the thumbnail (its blocks sit half a block over)
     PROPS["chi-rho-banner"] = asProp(() => bannerVox(), 0.0235); PROPS["camp-tent"] = asProp(() => tentVox(), 0.045); PROPS["found-cross"] = asProp(() => crossVox(), 0.036); PROPS["builders-crane"] = asProp(craneVox, 0.06);
     const P = (THREE, { spec } = {}) => { const group = new THREE.Group(), m = lightVox().mesh(THREE, spec?.size ?? 0.08, { material: new THREE.MeshBasicMaterial({ color: 0xffffff }) }); m.castShadow = false; group.add(m); return { group }; }; P.vox = lightVox; PROPS["light-cross"] = P;
     // for the thumbnail: the Cross of light with its rays, `size` as above
@@ -164,18 +172,20 @@
     const signGlow = glowDisc(THREE, scene, "#ffd878", 1.0, 0, SX, (BY + 25) * 0.0235, SZ + 0.2); for (let a = 0; a < 7; a++) { const q = a / 7 * 6.283; B.ball(SX + Math.cos(q) * 0.13, 0.05, SZ + Math.sin(q) * 0.13, 0.08, 0.09, 0.08, pick(["#a89c90", "#94887c", "#b8aca0"], a, 2)); }
     clouds(THREE, scene, [[-17, 9.4, -33.5, 1.1], [14, 8.2, -33.5, 1.0], [22, 11.4, -33, 0.9], [-9, 5.2, -34, 0.7]], ["#ffd8b8", "#fcc4a4", "#f4b0a4"], "#9a6a70");
     // ── the sun low over the city, and the Cross of light above it
-    const CX = -4.9, CY = 7.0, sunny = glowDisc(THREE, scene, "#ffe2a0", 7, 0.95, CX, 1.6, -31.13); void sunny; glowDisc(THREE, scene, "#fff8e0", 1.9, 1.6, CX, 1.6, -31.08);
+    const CX = -6.0, CY = 7.0, sunny = glowDisc(THREE, scene, "#ffe2a0", 7, 0.95, CX, 1.6, -31.13); void sunny; glowDisc(THREE, scene, "#fff8e0", 1.9, 1.6, CX, 1.6, -31.08);
     const beam = rays(THREE, scene, { x: CX, y: CY + 0.8, z: -31.4, len: 8.5, n: 16, width: 0.8, around: true, color: "#ffeab0" }), halo = glowDisc(THREE, scene, "#fff0c0", 7.5, 0, CX, CY + 0.6, -31.2), cross = lightVox().mesh(THREE, 0.2, { material: new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false, transparent: true }) }); cross.castShadow = false; cross.position.set(CX, CY, -30.8); cross.userData.ignoreBounds = true; scene.add(cross);
     for (let x = 30; x < 72; x++) for (let z = 0; z < 40; z++) for (let y = -4; y < 0; y++) B.del(x, y, z); for (let x = -50; x < -20; x++) for (let z = -20; z < 10; z++) for (let y = -4; y < 0; y++) B.del(x, y, z);
     scene.add(aside(A.mesh(THREE)), B.mesh(THREE), far.mesh(THREE, { cast: false }), aside(city.mesh(THREE, { cast: false }), 9));
     const hemi = new THREE.HemisphereLight("#ffe8dc", "#a08468", 0.76); scene.add(hemi); const fill = new THREE.PointLight("#ffe0c0", 0.4, 12, 1.2); fill.position.set(0, 2.4, 4.8); scene.add(fill); sun(THREE, scene, "#ffd0a0", 0.5, [-4.0, 9, 5.5], [0, 0, -0.8], 8);
     const lamp = new THREE.PointLight("#fff0c0", 0, 14, 1); lamp.position.set(-1.6, 3.6, 0.8); scene.add(lamp); let k1 = 0, k2 = 0;
+    const trim = trimFor(THREE, "con-camp", { a: at(0.35, 0.15, 0), b: at(-0.75, 0.05, 0) });
     return {
-      marks: { emperor: at(0.35, 0.15, -1.15), g1: at(1.55, -0.65, -0.9), g2: at(2.6, -0.75, -0.75), g3: at(-3.0, 0.1, 0.75), sign: at(-0.75, 0.05, -0.55) },
+      marks: { emperor: at(0.35, 0.15, -1.15), g1: at(1.55, -0.65, -0.9), g2: at(2.6, -0.75, -0.75), sign: at(-0.75, 0.05, -0.55) },
       solids: [[SX, SZ, 0.4, 0.4, 2], [FX, FZ, 0.8, 0.8, 0.5], [3.35, 1.3, 0.6, 0.6, 0.3]], solidNames: ["the banner", "the campfire", "the firewood"],
-      shots: { wide: { pos: [0, 1.55, 6.2], look: [0, 1.62, -1.0] }, card: { pos: [-0.15, 1.6, 6.3], look: [-0.1, 1.62, -1.0] }, banner: { pos: [-0.42, 1.5, 5.1], look: [-0.46, 1.4, -0.6] } },
+      shots: { wide: { pos: [0, 1.55, 6.2], look: [0, 1.62, -1.0] }, card: { pos: [0.2, 1.6, 6.3], look: [0.25, 1.62, -1.0] }, banner: { pos: [-0.1, 1.5, 5.1], look: [-0.14, 1.4, -0.6] } },
       parts: { "camp.cross": { fade: 1.8, set(k) { k1 = smooth(k); } }, "camp.sign": { fade: 1.2, set(k) { k2 = smooth(k); } } },
-      tick(t, idle) {
+      tick(t, idle, dt, cast) {
+        trim(cast);
         fire.forEach((f) => f(idle)); warm.intensity = 0.8 + Math.sin(idle * 9) * 0.08 + Math.sin(idle * 13.7) * 0.06; flag.rotation.y = 0.12 + Math.sin(idle * 0.9) * 0.025;
         cross.visible = k1 > 0.01; cross.material.opacity = k1; cross.scale.setScalar(0.85 + k1 * 0.15); beam.set(k1 * 1.5, idle); halo.material.uniforms.amt.value = k1 * (0.85 + Math.sin(idle * 1.1) * 0.07); lamp.intensity = k1 * 0.4;
         sign.visible = k2 > 0.01; sign.position.z = (1 - k2) * -0.06; signGlow.material.uniforms.amt.value = k2 * (1 - k2) * 3.2 + k2 * 0.22;
@@ -261,8 +271,8 @@
     for (const [x, h] of [[-3.3, 46], [-2.15, 46], [-1.0, 46], [0.15, 30], [1.3, 16]]) column(x, -3.75, h); for (const [x, h] of [[-3.0, 46], [1.5, 22]]) column(x, -5.6, h);
     C.box(-3.7, 2.6, -3.95, -0.7, 2.8, -3.5, (x, y) => (y & 1 ? "#e8d8b4" : mod(x, 4) ? "#f4e8cc" : "#d8926a"));                                  // the first beam lies on three columns
     // the scaffold: poles tied with rope, floors of planks, a ladder
-    const WD = ["#a87444", "#9c683c", "#b48050"]; for (const x of [0.55, 1.75, 2.75]) for (const z of [-4.5, -3.15]) { B.box(x - 0.04, 0, z - 0.04, x + 0.04, 3.1, z + 0.04, (a, y) => (mod(y, 24) === 18 ? "#dcc48c" : pick(WD, a, y >> 3))); } for (const y of [0.95, 2.0]) { B.box(0.4, y, -4.55, 2.9, y + 0.05, -3.05, (x, a, z) => (mod(z, 5) === 0 ? "#7a5030" : pick(WD, x >> 4, z >> 2))); for (const z of [-4.5, -3.15]) B.box(0.35, y - 0.06, z - 0.04, 2.95, y - 0.0, z + 0.04, "#8a5a34"); }
-    for (const s of [0, 0.36]) for (let k = 0; k < 44; k++) B.box(2.95 + s, k * 0.05, -2.75 - k * 0.016, 3.0 + s, k * 0.05 + 0.05, -2.7 - k * 0.016, "#8a5a34"); for (let k = 0; k < 9; k++) B.box(2.95, 0.15 + k * 0.23, -2.78 - k * 0.07, 3.35, 0.2 + k * 0.23, -2.72 - k * 0.07, "#b48050");
+    const WD = ["#a87444", "#9c683c", "#b48050"]; for (const x of [0.55, 1.75, 2.75]) for (const z of [-4.5, -3.15]) { B.box(x - 0.04, 0, z - 0.04, x + 0.04, 3.6, z + 0.04, (a, y) => (mod(y, 24) === 18 ? "#dcc48c" : pick(WD, a, y >> 3))); } for (const y of [0.95, 2.45]) { B.box(0.4, y, -4.55, 2.9, y + 0.05, -3.05, (x, a, z) => (mod(z, 5) === 0 ? "#7a5030" : pick(WD, x >> 4, z >> 2))); for (const z of [-4.5, -3.15]) B.box(0.35, y - 0.06, z - 0.04, 2.95, y - 0.0, z + 0.04, "#8a5a34"); }
+    for (const s of [0, 0.36]) for (let k = 0; k < 54; k++) B.box(2.95 + s, k * 0.05, -2.75 - k * 0.016, 3.0 + s, k * 0.05 + 0.05, -2.7 - k * 0.016, "#8a5a34"); for (let k = 0; k < 11; k++) B.box(2.95, 0.15 + k * 0.23, -2.78 - k * 0.07, 3.35, 0.2 + k * 0.23, -2.72 - k * 0.07, "#b48050");
     // the crane with its stone, and heaps of cut blocks, bricks, a basket, a trough of mortar
     const KX = -4.95, KZ = -3.3, KS = 0.062; put(THREE, scene, craneVox(), KS, KX + 0.013, 0.008, KZ + 0.017, 0); const load = new THREE.Group(), HL = fineLayer(0.05), hang = 58 * KS; HL.box(-0.24, -0.4, -0.2, 0.24, 0, 0.2, (x, y, z) => ashlar(LM, "x", 20, 30)(x + 3, y + 3, z)); for (const s of [-1, 1]) for (let k = 0; k < 6; k++) HL.box(s * (0.2 - k * 0.035), k * 0.05, -0.02, s * (0.2 - k * 0.035) + 0.04, k * 0.05 + 0.05, 0.02, "#d8bc84"); const block = HL.mesh(THREE), rope = new THREE.Mesh(new THREE.BoxGeometry(0.035, 1, 0.035), new THREE.MeshLambertMaterial({ color: "#d8bc84" })); load.add(block, rope); load.position.set(KX + 18.5 * KS, hang, KZ + 0.03); scene.add(load);
     const cut = (x, z, w, h, d, y = 0) => B.box(x - w / 2, y, z - d / 2, x + w / 2, y + h, z + d / 2, (a, b, c) => { const e = [a - B.r(x - w / 2), b - B.r(y), c - B.r(z - d / 2)].filter((q) => q === 0).length; return e > 1 ? "#dcc8a0" : pick(LM, a >> 3, b >> 2, c >> 3); }); cut(-3.35, -1.95, 0.6, 0.35, 0.4); cut(-3.0, -1.85, 0.05, 0.05, 0.05); cut(-3.95, -1.75, 0.55, 0.35, 0.4); cut(-3.62, -1.85, 0.6, 0.35, 0.4, 0.35); cut(4.3, -2.6, 0.65, 0.35, 0.45); cut(4.9, -2.3, 0.5, 0.3, 0.4);
@@ -276,7 +286,7 @@
     clouds(THREE, scene, [[-14, 11.4, -33, 1.0], [3, 12.8, -33, 1.0], [18, 11.2, -32.5, 1.0]]); scene.add(aside(A.mesh(THREE)), B.mesh(THREE), aside(C.mesh(THREE), 3), far.mesh(THREE, { cast: false }), T.mesh(THREE, { cast: false }));
     scene.add(new THREE.HemisphereLight("#fbf6ea", "#ccb484", 0.78)); const fill = new THREE.PointLight("#fff0d8", 0.28, 12, 1.2); fill.position.set(0, 2.4, 4.8); scene.add(fill); sun(THREE, scene, "#fff0cc", 0.58, [-3.4, 10, 6], [0, 0, -1.8], 9);
     // bread for the poor: a basket of loaves, held or on the ground beside her
-    const basket = new THREE.Group(); root.LessonCore.fine?.put(THREE, basket, "basket-bread", 0, 0, 0, { size: 0.026 }); const box = new THREE.Box3().setFromObject(basket), size = box.getSize(new THREE.Vector3()); basket.children.forEach((c) => { c.position.y -= (box.min.y + box.max.y) / 2; }); basket.userData.box = new THREE.Vector3(size.x, size.y, size.z); basket.userData.grip = [0, 0, 0.15]; basket.userData.arc = [0.06, 0.06]; basket.position.set(0, -9, 0); scene.add(basket);
+    const basket = new THREE.Group(); root.LessonCore.fine?.put(THREE, basket, "basket-bread", 0, 0, 0, { size: 0.026 }); const box = new THREE.Box3().setFromObject(basket), size = box.getSize(new THREE.Vector3()); basket.children.forEach((c) => { c.position.y -= (box.min.y + box.max.y) / 2; }); basket.userData.box = new THREE.Vector3(size.x, size.y, size.z); basket.userData.grip = [0, 0, 0.15]; basket.userData.arc = [0.1, 0.26]; basket.position.set(0, -9, 0); scene.add(basket);
     const birds = critters ? critters(THREE, scene, [{ is: "bird-c", from: [8, 4.4, -6], to: [-8, 5.0, -7], first: 2, every: 16 }]) : () => {};
     return {
       held: { bread: basket },
@@ -326,9 +336,9 @@
   SETS["emperor-font"] = function (THREE, scene) {
     scene.background = new THREE.Color("#3a2c34"); scene.fog = null;
     const V = 0.05, B = fineLayer(V), G = fineLayer(V), Z = -2.7, X = 5.6, H = 4.6, PX = 0.35, PZ = -0.05, RX = 1.95, RZ = 1.15, WATER = -0.08, MX = -0.72;
-    const inPool = (x, z) => Math.hypot((x - PX) / RX, (z - PZ) / RZ), depth = (x, z) => { const d = inPool(x, z); return d >= 1 ? 0 : x > PX + 0.55 ? -0.05 * Math.ceil(clamp((PX + RX - x) / 1.4) * 3.999) : -0.2; };   // steps on the right side
+    const inPool = (x, z) => Math.hypot((x - PX) / RX, (z - PZ) / RZ), depth = (x, z) => { const d = inPool(x, z); return d >= 1 ? 0 : x > PX + RX - 0.8 ? -0.1 * Math.ceil(clamp((PX + RX - x) / 0.8) * 2.999) : -0.3; };   // steps on the right side
     // the floor: marble, a border of waves round the pool, squares with fish and stars
-    for (let i = -112; i < 112; i++) for (let k = -54; k < 92; k++) { const x = (i + 0.5) * V, z = (k + 0.5) * V, d = inPool(x, z), a = Math.atan2((z - PZ) / RZ, (x - PX) / RX); if (d < 1) { const y = Math.round(depth(x, z) / V); G.set(i, y - 1, k, mod(i >> 1, 4) < 2 === mod(k >> 1, 4) < 2 ? "#7cc4c8" : "#92d0d0"); for (let q = y; q < 0; q++) if (inPool(x + V, z) >= 1 || inPool(x - V, z) >= 1 || inPool(x, z + V) >= 1 || inPool(x, z - V) >= 1 || (x > PX + 0.5 && depth(x + V, z) > y * V + 0.01)) G.set(i, q, k, "#e8f0ea"); continue; }
+    for (let i = -112; i < 112; i++) for (let k = -54; k < 92; k++) { const x = (i + 0.5) * V, z = (k + 0.5) * V, d = inPool(x, z), a = Math.atan2((z - PZ) / RZ, (x - PX) / RX); if (d < 1) { const y = Math.round(depth(x, z) / V); G.set(i, y - 1, k, mod(i >> 1, 4) < 2 === mod(k >> 1, 4) < 2 ? "#7cc4c8" : "#92d0d0"); for (let q = y; q < 0; q++) if (inPool(x + V, z) >= 1 || inPool(x - V, z) >= 1 || inPool(x, z + V) >= 1 || inPool(x, z - V) >= 1 || (x > PX + RX - 0.9 && depth(x + V, z) > y * V + 0.01)) G.set(i, q, k, "#e8f0ea"); continue; }
       const wave = d < 1.27 && d >= 1.12 && Math.sin(a * 26 + (d - 1.12) * 20) > 0.1, u = mod(i, 26) - 13, w = mod(k, 26) - 13, tile = (Math.floor(i / 26) + Math.floor(k / 26)) & 1, fish = Math.hypot(u / 7, w / 3) < 1 || (u > 5 && u < 10 && Math.abs(w) <= u - 5), star = Math.abs(u) + Math.abs(w) < 8 && (Math.abs(u) < 2 || Math.abs(w) < 2 || Math.abs(Math.abs(u) - Math.abs(w)) < 1);
       B.set(i, -1, k, d < 1.05 ? "#f6f0e2" : d < 1.12 ? "#8a3a3a" : d < 1.27 ? (wave ? "#3f7a9a" : "#f0e4cc") : d < 1.33 ? "#8a3a3a" : u === -13 || w === -13 || u === 12 || w === 12 ? "#a85a4a" : tile ? (fish ? (u === -4 && w === -1 ? "#2a2a30" : w === 0 ? "#e8904a" : "#d8703a") : mix("#e8dcc4", 0.02)(i >> 1, 0, k >> 1)) : star ? "#d8a838" : mix("#b8ccc0", 0.025)(i >> 1, 0, k >> 1)); }
     for (let i = B.r(PX - RX) - 3; i < B.r(PX + RX) + 3; i++) for (let k = B.r(PZ - RZ) - 3; k < B.r(PZ + RZ) + 3; k++) { const x = (i + 0.5) * V, z = (k + 0.5) * V, d = inPool(x, z); if (d >= 1 && d < 1.06 && !(x > PX + 1.35)) B.set(i, 0, k, pick(["#fbf6ea", "#f2ead8"], i >> 2, k >> 2)); }   // a low lip, open at the steps
@@ -345,6 +355,7 @@
     // the side walls, and tall columns of red stone with gold heads that carry arches
     for (const s of [-1, 1]) for (let k = B.r(Z); k < 78; k++) for (let j = 0; j < H / V; j++) B.set(s > 0 ? B.r(X) : B.r(-X) - 1, j, k, j < 36 ? slab(k + 200, j) : j < 39 ? "#f6ecd4" : gold(k, j)); B.box(-X, H, Z - 0.8, X, H + 0.1, 2.5, (x, y, z) => (mod(x, 24) < 2 || mod(z, 24) < 2 ? "#e2b444" : "#7a4a34"));
     for (const x of [-4.7, -2.35, 2.35, 4.7]) { const z = Z + 0.62; for (let j = 0; j < 68; j++) { const base = j < 7, cap = j > 58, r = base ? 5.2 - (j > 3 ? 1 : 0) : cap ? 3.4 + (j - 58) * 0.28 : 3.3; for (let a = -7; a <= 7; a++) for (let c = -7; c <= 7; c++) if ((j < 3 || j > 65 ? Math.max(Math.abs(a), Math.abs(c)) : Math.hypot(a, c)) <= r) B.set(B.r(x) + a, j, B.r(z) + c, base ? "#f6f0e2" : cap ? (mod(a + j, 3) ? "#e2b444" : "#c8942c") : j === 7 || j === 58 ? "#e2b444" : Math.sin(a * 1.3 + j * 0.33) + Math.sin(c + j * 0.21) > 1.1 ? "#a85a5a" : mix("#8a3a40", 0.05)(a, j >> 1, c)); } }
+    B.box(0.2, 0, -2.3, 2.15, 0.2, -1.5, (x, y, z) => (y === 3 ? "#e2b444" : mod(x, 13) === 0 ? "#dccfb4" : mix("#f6f0e2", 0.02)(x >> 2, y, z >> 2)));   // a low step for the people who watch
     // a marble bench on the right where the robe and the crown will lie, a table with a jug and white cloths on the left
     const NX = 3.35, NZ = -0.75; B.box(NX - 0.62, 0, NZ - 0.22, NX - 0.42, 0.4, NZ + 0.22, "#e8dcc4"); B.box(NX + 0.42, 0, NZ - 0.22, NX + 0.62, 0.4, NZ + 0.22, "#e8dcc4"); B.box(NX - 0.75, 0.4, NZ - 0.28, NX + 0.75, 0.5, NZ + 0.28, (x, y, z) => mix("#f6f0e2", 0.025)(x >> 2, y, z >> 2));
     const robe = new THREE.Group(), R = fineLayer(0.025); R.box(-0.5, 0, -0.24, 0.3, 0.1, 0.24, (x, y, z) => (y > 2 && mod(x, 11) === 3 ? "#5a2a86" : pick(["#6b35a0", "#633098", "#733ca8"], x >> 2, y, z >> 2))); R.box(-0.45, 0.1, -0.2, 0.25, 0.175, 0.2, (x, y, z) => pick(["#6b35a0", "#733ca8"], x >> 2, y, z >> 2)); R.box(-0.5, -0.26, 0.24, 0.3, 0.1, 0.275, (x, y) => (y < -7 ? pick(GOLD, x, y) : mod(x, 9) === 2 ? "#5a2a86" : "#6b35a0")); R.box(-0.14, -0.26, 0.275, -0.05, 0.1, 0.3, pick(GOLD, 1)); for (let a = 0; a < 60; a++) { const q = a / 60 * 6.283; for (let y = 0; y < 5; y++) R.set(R.r(-0.1 + Math.cos(q) * 0.15), 7 + y, R.r(Math.sin(q) * 0.15), y === 2 && a % 10 === 0 ? "#c0262d" : pick(GOLD, a >> 2, y)); } robe.add(R.mesh(THREE)); robe.position.set(NX, 0.5, NZ); scene.add(robe);
@@ -355,16 +366,18 @@
     // the water, light that dances on it
     const water = new THREE.Mesh(new THREE.CircleGeometry(1, 72), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, me: { value: new THREE.Vector2(MX, PZ) } }, vertexShader: "varying vec2 p; void main(){ vec4 w = modelMatrix * vec4(position,1.0); p = w.xz; gl_Position = projectionMatrix * viewMatrix * w; }",
       fragmentShader: `uniform float t; uniform vec2 me; varying vec2 p; void main(){ vec2 q = (floor(p / 0.05) + 0.5) * 0.05; float w = sin(q.x * 5.0 + t * 0.9 + sin(q.y * 4.0 - t * 0.7)) + sin(q.y * 7.0 - t * 1.1 + sin(q.x * 3.0 + t * 0.5) * 1.6); float d = length((q - me) * vec2(1.0, 1.25)), r = smoothstep(0.35, 0.9, sin(d * 15.0 - t * 2.4)) * smoothstep(1.2, 0.4, d);
-        vec3 c = mix(vec3(0.20, 0.56, 0.70), vec3(0.38, 0.76, 0.84), smoothstep(-1.6, 1.6, w)); c = mix(c, vec3(0.94, 0.98, 0.92), clamp(step(1.62, w) * 0.6 + r * 0.5, 0.0, 0.85)); gl_FragColor = vec4(c, 0.66); }` })); water.rotation.x = -Math.PI / 2; water.scale.set(RX, RZ, 1); water.position.set(PX, WATER, PZ); water.renderOrder = 2; scene.add(water);
-    const drops = pouring(THREE, scene, MX, PZ, 1.36, 1.06, WATER), beam = rays(THREE, scene, { x: MX, y: 5.0, z: -1.2, len: 5.4, spread: 0.3, n: 7, color: "#ffeab8" }), glory = glowDisc(THREE, scene, "#ffe8b0", 1.9, 0, MX, 0.9, PZ - 0.75);
+        vec3 c = mix(vec3(0.20, 0.56, 0.70), vec3(0.38, 0.76, 0.84), smoothstep(-1.6, 1.6, w)); c = mix(c, vec3(0.94, 0.98, 0.92), clamp(step(1.62, w) * 0.6 + r * 0.5, 0.0, 0.85)); gl_FragColor = vec4(c, 0.8); }` })); water.rotation.x = -Math.PI / 2; water.scale.set(RX, RZ, 1); water.position.set(PX, WATER, PZ); water.renderOrder = 2; scene.add(water);
+    const bright = new THREE.PointLight("#fffaf0", 0.42, 5, 1.1); bright.position.set(0.6, 1.5, 2.2); scene.add(bright);
+    const drops = pouring(THREE, scene, MX, PZ, 1.26, 0.96, WATER), beam = rays(THREE, scene, { x: MX, y: 5.0, z: -1.2, len: 5.4, spread: 0.3, n: 7, color: "#ffeab8" }), glory = glowDisc(THREE, scene, "#ffe8b0", 1.9, 0, MX, 0.9, PZ - 0.75);
     scene.add(aside(B.mesh(THREE)), G.mesh(THREE)); scene.add(new THREE.HemisphereLight("#fff2dc", "#b89478", 0.92)); const fill = new THREE.PointLight("#ffe4bc", 0.45, 11, 1.2); fill.position.set(0.2, 2.3, 4.2); scene.add(fill); sun(THREE, scene, "#fff0d0", 0.4, [-2.6, 9, 5.2], [0, 0, -0.6], 7); let k1 = 0, k2 = 0;
+    const trim = trimFor(THREE, "con-font", { a: at(2.72, 0.2, 0) });
     return {
       ground: (x, z) => depth(x, z),
-      marks: { emperor: at(2.72, 0.2, -0.5), pool: at(MX, PZ, 0.0, -0.2), bishop: at(-1.78, PZ - 0.05, 1.3), w1: at(-2.95, 0.0, 0.8), w2: at(0.55, -1.75, -0.3), w3: at(1.4, -1.65, -0.45), w4: at(3.95, 0.35, -0.75) },
+      marks: { emperor: at(2.72, 0.2, -0.5), pool: at(MX, PZ, 0.0, -0.3), bishop: at(-1.78, PZ - 0.05, 1.3), w1: at(-2.95, 0.0, 0.8), w2: at(0.75, -1.85, -0.3, 0.2), w3: at(1.6, -1.85, -0.45, 0.2), w4: at(3.95, 0.35, -0.75) },
       solids: [[NX, NZ, 1.5, 0.6, 0.6], [TX, TZ, 1.0, 0.6, 0.8]], solidNames: ["the bench", "the little table"],
       shots: { wide: { pos: [0.1, 1.85, 5.7], look: [0.1, 1.15, -0.8] }, card: { pos: [0.15, 1.8, 5.5], look: [0.25, 1.22, -0.8] } },
       parts: { "font.robe": { fade: 0.5, set(k) { k1 = k; } }, "font.pour": { fade: 1, set(k) { k2 = smooth(k); } } },
-      tick(t, idle) { flames.forEach((f) => f(idle)); water.material.uniforms.t.value = idle; robe.visible = k1 > 0.01; robe.scale.setScalar(0.4 + 0.6 * smooth(k1)); drops(k2, idle); beam.set(0.25 + k2 * 0.9, idle); glory.material.uniforms.amt.value = k2 * (0.35 + Math.sin(idle * 1.3) * 0.04); },
+      tick(t, idle, dt, cast) { trim(cast); flames.forEach((f) => f(idle)); water.material.uniforms.t.value = idle; robe.visible = k1 > 0.01; robe.scale.setScalar(0.4 + 0.6 * smooth(k1)); drops(k2, idle); beam.set(0.25 + k2 * 0.9, idle); glory.material.uniforms.amt.value = k2 * (0.35 + Math.sin(idle * 1.3) * 0.04); },
     };
   };
 
@@ -375,6 +388,7 @@
     const S = 0.0365, Z = -0.62, v = crossVox(66, 17); for (const [k, [x, y, z, c]] of v.m) { const tip = y > 63 || Math.abs(x + 0.5) > 14.8 || y < 3, edge = Math.abs(x + 0.5) > 2 && y < 42; if (tip) v.set(x, y, z, pick(GOLD, x, y, z)); void k; void edge; void c; }
     const m = put(THREE, scene, v, S, 0, 0.16, Z, 0, { mat: { emissive: new THREE.Color("#2a1608") } }); void m; const B = fineLayer(0.05); B.box(-0.35, 0.15, Z - 0.2, 0.35, 0.25, Z + 0.25, (x, y, z) => pick(["#f6ecd4", "#ecdfc2"], x >> 1, y, z >> 1)); scene.add(aside(B.mesh(THREE), 2));
     const glory = glowDisc(THREE, scene, "#ffe8a8", 1.5, 0.5, 0, 0.16 + 45 * S, Z - 0.3);
-    return { ...base, marks: { constantine: at(-0.6, -0.5, 0.8, 0.15), helena: at(0.6, -0.5, -0.8, 0.15) }, solids: [[0, Z, 0.3, 0.3, 2]], solidNames: ["the Cross"], tick(t, idle, ...r) { base.tick(t, idle, ...r); glory.material.uniforms.amt.value = 0.5 + Math.sin(idle * 1.2) * 0.05; } };
+    const trim = trimFor(THREE, "con-icon", { a: at(-0.6, -0.5, 0) });
+    return { ...base, marks: { constantine: at(-0.6, -0.5, 0.8, 0.15), helena: at(0.6, -0.5, -0.8, 0.15) }, solids: [[0, Z, 0.3, 0.3, 2]], solidNames: ["the Cross"], tick(t, idle, dt, cast) { base.tick(t, idle, dt, cast); trim(cast); glory.material.uniforms.amt.value = 0.5 + Math.sin(idle * 1.2) * 0.05; } };
   };
 })(typeof window !== "undefined" ? window : globalThis);

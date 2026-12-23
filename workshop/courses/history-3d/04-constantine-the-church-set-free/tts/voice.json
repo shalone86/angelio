@@ -1476,42 +1476,162 @@
    ],
    "dur": 19.419
   },
-  "quote-3": {
-   "text": "Hail, O Cross, our only hope.",
-   "key": "qwen:history|0.81|Hail, O Cross, our only hope.",
+  "explain-3": {
+   "text": "Only hope means that Jesus saved us on the Cross, and we trust in him. Helena also gave bread to the poor, and she was kind to everyone she met.",
+   "key": "qwen:history|0.9|Only hope means that Jesus saved us on the Cross, and we trust in him. Helena also gave bread to the poor, and she was kind to everyone she met.",
    "words": [
     [
-     0.219,
-     0.68,
-     "Hail,"
+     0.439,
+     0.785,
+     "Only"
     ],
     [
-     0.71,
-     0.97,
-     "O"
+     0.807,
+     1.091,
+     "hope"
     ],
     [
-     0.987,
-     1.448,
+     1.109,
+     1.394,
+     "means"
+    ],
+    [
+     1.412,
+     1.635,
+     "that"
+    ],
+    [
+     1.649,
+     2.057,
+     "Jesus"
+    ],
+    [
+     2.083,
+     2.429,
+     "saved"
+    ],
+    [
+     2.451,
+     2.612,
+     "us"
+    ],
+    [
+     2.622,
+     2.783,
+     "on"
+    ],
+    [
+     2.793,
+     2.954,
+     "the"
+    ],
+    [
+     2.964,
+     3.249,
      "Cross,"
     ],
     [
-     1.477,
-     1.838,
-     "our"
+     3.267,
+     3.489,
+     "and"
     ],
     [
-     1.861,
-     2.422,
-     "only"
+     3.503,
+     3.664,
+     "we"
     ],
     [
-     2.458,
-     2.919,
-     "hope."
+     3.674,
+     4.021,
+     "trust"
+    ],
+    [
+     4.043,
+     4.204,
+     "in"
+    ],
+    [
+     4.214,
+     4.436,
+     "him."
+    ],
+    [
+     5.144,
+     5.629,
+     "Helena"
+    ],
+    [
+     5.66,
+     6.072,
+     "also"
+    ],
+    [
+     6.098,
+     6.437,
+     "gave"
+    ],
+    [
+     6.458,
+     6.797,
+     "bread"
+    ],
+    [
+     6.818,
+     7.009,
+     "to"
+    ],
+    [
+     7.022,
+     7.213,
+     "the"
+    ],
+    [
+     7.225,
+     7.49,
+     "poor,"
+    ],
+    [
+     8.032,
+     8.217,
+     "and"
+    ],
+    [
+     8.229,
+     8.362,
+     "she"
+    ],
+    [
+     8.371,
+     8.555,
+     "was"
+    ],
+    [
+     8.567,
+     8.854,
+     "kind"
+    ],
+    [
+     8.873,
+     9.006,
+     "to"
+    ],
+    [
+     9.015,
+     9.405,
+     "everyone"
+    ],
+    [
+     9.429,
+     9.563,
+     "she"
+    ],
+    [
+     9.571,
+     9.756,
+     "met."
     ]
    ],
-   "dur": 3.766
+   "dur": 10.279
   },
   "helena-q": {
    "text": "Who was Saint Helena? Constantine's mother, the captain of a ship, or a baker from Rome?",
@@ -2615,162 +2735,42 @@
    ],
    "dur": 9.592
   },
-  "explain-3": {
-   "text": "Only hope means that Jesus saved us on the Cross, and we trust in him. Helena also gave bread to the poor, and she was kind to everyone she met.",
-   "key": "qwen:history|0.9|Only hope means that Jesus saved us on the Cross, and we trust in him. Helena also gave bread to the poor, and she was kind to everyone she met.",
+  "quote-3": {
+   "text": "Hail, O Cross, our only hope.",
+   "key": "qwen:history|0.81|Hail, O Cross, our only hope.|{\"Hail, O Cross\": \"Hail... Oh, Cross\"}",
    "words": [
     [
-     0.439,
-     0.785,
-     "Only"
+     0.221,
+     0.667,
+     "Hail,"
     ],
     [
-     0.807,
-     1.091,
-     "hope"
+     0.696,
+     0.948,
+     "O"
     ],
     [
-     1.109,
-     1.394,
-     "means"
-    ],
-    [
-     1.412,
-     1.635,
-     "that"
-    ],
-    [
-     1.649,
-     2.057,
-     "Jesus"
-    ],
-    [
-     2.083,
-     2.429,
-     "saved"
-    ],
-    [
-     2.451,
-     2.612,
-     "us"
-    ],
-    [
-     2.622,
-     2.783,
-     "on"
-    ],
-    [
-     2.793,
-     2.954,
-     "the"
-    ],
-    [
-     2.964,
-     3.249,
+     0.964,
+     1.41,
      "Cross,"
     ],
     [
-     3.267,
-     3.489,
-     "and"
+     1.438,
+     1.787,
+     "our"
     ],
     [
-     3.503,
-     3.664,
-     "we"
+     1.81,
+     2.353,
+     "only"
     ],
     [
-     3.674,
-     4.021,
-     "trust"
-    ],
-    [
-     4.043,
-     4.204,
-     "in"
-    ],
-    [
-     4.214,
-     4.436,
-     "him."
-    ],
-    [
-     5.144,
-     5.629,
-     "Helena"
-    ],
-    [
-     5.66,
-     6.072,
-     "also"
-    ],
-    [
-     6.098,
-     6.437,
-     "gave"
-    ],
-    [
-     6.458,
-     6.797,
-     "bread"
-    ],
-    [
-     6.818,
-     7.009,
-     "to"
-    ],
-    [
-     7.022,
-     7.213,
-     "the"
-    ],
-    [
-     7.225,
-     7.49,
-     "poor,"
-    ],
-    [
-     8.032,
-     8.217,
-     "and"
-    ],
-    [
-     8.229,
-     8.362,
-     "she"
-    ],
-    [
-     8.371,
-     8.555,
-     "was"
-    ],
-    [
-     8.567,
-     8.854,
-     "kind"
-    ],
-    [
-     8.873,
-     9.006,
-     "to"
-    ],
-    [
-     9.015,
-     9.405,
-     "everyone"
-    ],
-    [
-     9.429,
-     9.563,
-     "she"
-    ],
-    [
-     9.571,
-     9.756,
-     "met."
+     2.387,
+     2.833,
+     "hope."
     ]
    ],
-   "dur": 10.279
+   "dur": 3.074
   }
  }
 }
