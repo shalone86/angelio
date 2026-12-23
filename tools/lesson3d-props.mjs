@@ -184,6 +184,11 @@ export const LESSON3D_PROPS = {
   bandura: { slug: "lesson-bandura", file: "party-pray.js", needs: ["how-we-live.js"] },
   "hand-drum": { slug: "lesson-hand-drum", file: "party-pray.js", needs: ["how-we-live.js"] },
   tambourine: { slug: "lesson-tambourine", file: "party-pray.js", needs: ["how-we-live.js"] },
+  "wheelchair": { slug: "lesson-wheelchair", file: "party-live.js", needs: ["how-we-live.js", "party.js"] },
+  "portative-organ": { slug: "lesson-portative-organ", file: "party-live.js", needs: ["how-we-live.js", "party.js"] },
+  "upright-bass": { slug: "lesson-upright-bass", file: "party-live.js", needs: ["how-we-live.js", "party.js"] },
+  "francis-statue": { slug: "lesson-francis-statue", file: "party-live.js", needs: ["how-we-live.js", "party.js"] },
+  "flower-swag": { slug: "lesson-flower-swag", file: "party-live.js", needs: ["how-we-live.js", "party.js"] },
   "house-table": { slug: "lesson-house-table", file: "history-pentecost.js", needs: ["how-we-live.js"] },
 };
 
