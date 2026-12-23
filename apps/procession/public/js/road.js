@@ -10,6 +10,7 @@ import { MARCHERS, CREW } from "./crew.js";
 import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, stretchOf, isNight } from "./procession.js";
 import { flairById } from "./flair.js";
 import { crewFit, accessoryBoxes } from "./crew-fit.js";
+import { ROAD_HOUSES, houseFaces } from "./town-houses.js";
 import { createDecor } from "./decor.js"; // DECOR HOOK (part B): what each stage and banner brings to the road (decor.js)
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
@@ -46,6 +47,16 @@ export function isObstacleWalking(o) {
 
 export const idleSlugFor = (walkSlug) => walkSlug.replace(/-walk$/, "-idle");
 
+/** His town houses (town-houses.js), from the app's own copies in houses/: { name: houseFaces(...) }. Missing ones are left out
+ * (the boxy stand-ins stand there instead). */
+export async function loadHouses(names = ROAD_HOUSES) {
+  const out = {};
+  await Promise.all(names.map(async (n) => {
+    try { const r = await fetch(`houses/${n}.vox`); if (r.ok) { const h = houseFaces(readVox(await r.arrayBuffer())); if (h) out[n] = h; } } catch { /* the boxy house stands there */ }
+  }));
+  return out;
+}
+
 export async function loadModels(names = MODELS) {
   const out = {};
   let list = {};
@@ -66,7 +77,7 @@ const BAND_ROBES = ["#c8262f", "#e3b341", "#2e5fa8", "#e3b341", "#c8262f"];
 const FOLK_SLUGS = ["child-walk", "child-girl-walk", "man-walk", "woman-walk", "grandfather-walk", "grandmother-walk"];
 
 // `closeUp`: a picture of the helper alone, standing on the road facing you (the home screen's helper card; like Convent Kitchen's chef close-up).
-export function createRoad(canvas, { models = {}, crewInfo, crews, together = false, flairId = "classic", closeUp = false }) {
+export function createRoad(canvas, { models = {}, crewInfo, crews, together = false, flairId = "classic", closeUp = false, houses = null }) {
   const THREE = window.THREE;
   const fl = flairById(flairId).scene;
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -144,8 +155,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     const side = i % 2 === 0 ? -1 : 1;
     const g = new THREE.Group();
     g.position.set(side * (47 + (i % 3) * 4), 0, -110 + i * 22);
-    if (i % 3 === 0) {
-      // Little voxel house
+    if (i % 3 === 0 && !Object.keys(houses ?? {}).length) {
+      // Little voxel house (until his town houses load: then the roadside's own rows of his houses are the houses, and this is a tree)
       block(10, 7.5, 9, 0, 0, 0, mat("#f0e6d2"), g);
       block(11, 2.5, 10, 0, 7.5, 0, mat("#b5433b"), g);
       block(2.2, 2.2, 0.4, -side * 2, 3.2, 4.6, mat("#f8d774"), g);
@@ -837,7 +848,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     churchRoofMat.color.setHex(night ? 0x5c353a : 0x9c4338);
 
     // ── DECOR HOOK (part B): the stage's roadside and the banner's things, built on the first frame (it knows the stage), scrolled with the road ──
-    if (!decor) decor = createDecor({ THREE, scene, procGroup, stageId: g.stage.id, flairId, night: !!g.stage.night, reduced: typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches });
+    if (!decor) decor = createDecor({ THREE, scene, procGroup, stageId: g.stage.id, flairId, night: !!g.stage.night, houses, reduced: typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches });
     decor.update(time, dt, g.dist || 0, g.churchZ ?? null);
     // ── end DECOR HOOK ──
 

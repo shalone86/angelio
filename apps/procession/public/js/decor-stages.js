@@ -4,7 +4,7 @@
 // Each builder draws ONE tile of the road, TILE_LEN long (z 0..48, kept 1 away from both ends); decor.js lays tiles end to end
 // and scrolls them with the road. `T`: { idx (which tile), night }. Rules are in decor-props.js and kept by test/decor.test.js:
 // the tarmac only gets flat patches, the lamps' strip stays empty, overhead things stay 16 or more up.
-import { ROAD_X, VERGE_X, BEHIND_X, OVERHEAD_Y, onlooker, house, tree, bunting, lantern, star, boat, flagPole, flowerBox, pole, CLOTH } from "./decor-props.js";
+import { ROAD_X, VERGE_X, BEHIND_X, OVERHEAD_Y, onlooker, house, houseRow, tree, bunting, lantern, star, boat, flagPole, flowerBox, pole, CLOTH } from "./decor-props.js";
 
 export const TILE_LEN = 48;
 export const STAGE_DECOR_IDS = ["town", "market", "river", "night", "endless"];
@@ -50,9 +50,9 @@ const BUILDERS = {
         k.S(1.4, 1.9, 5.0, s * VERGE_X, 0, z, k.pick(["#3d8742", "#4c9c50", "#3a7a3e"]));
         for (let i = 0; i < 4; i++) k.S(0.6, 0.6, 0.6, s * VERGE_X - face * 0.55, 1.5 + (i % 2) * 0.5, z - 1.9 + i * 1.3, k.pick(["#e8527a", "#ffd24c", "#ffffff", "#c06ad8"]));
       }
-      [[8, 12], [24, 14], [40, 11]].forEach(([z, h], i) => {
+      houseRow(k, s, [[8, 12], [24, 14], [40, 11]], (z, h, i, town) => {
         const wall = k.pick(["#f0e6d2", "#f2d9c0", "#d9e6f0", "#f0e0e6", "#e8e8c8"]), d = 11 + (i % 2) * 2;
-        if (i === 1 && k.rnd() < 0.5) { tree(k, s * (BEHIND_X + 3), z, { h: 12 }); tree(k, s * (BEHIND_X + 5), z + 8, { h: 9 }); return; }
+        if (!town && i === 1 && k.rnd() < 0.5) { tree(k, s * (BEHIND_X + 3), z, { h: 12 }); tree(k, s * (BEHIND_X + 5), z + 8, { h: 9 }); return; }
         house(k, s * (BEHIND_X + 5.5), z, { face, w: 11, d, h, wall, roof: k.pick(["#b5433b", "#a0522d", "#6b4a8a", "#3f6f8f"]), lit: T.night, boxes: true });
       });
     }
@@ -134,7 +134,7 @@ const BUILDERS = {
         if (k.rnd() < 0.35) k.F(2.4, 2.4, s * 31.2, z, "#8a7a52", 0.07);
       }
       for (let z = 6; z < TILE_LEN - 4; z += 11) onlooker(k, s * VERGE_X, z + k.R(-1, 1), { face, shirt: k.pick(["#2c2863", "#4f3a8c", "#223a5a"]), hair: k.pick(["#1d1612", "#3b2818"]) });
-      [[8, 13], [24, 11], [40, 14]].forEach(([z, h]) => house(k, s * (BEHIND_X + 5.5), z, { face, w: 11, d: 12, h, wall: "#2e3752", roof: "#1b2240", lit: true, glass: "#ffd070", boxes: false }));
+      houseRow(k, s, [[8, 13], [24, 11], [40, 14]], (z, h) => house(k, s * (BEHIND_X + 5.5), z, { face, w: 11, d: 12, h, wall: "#2e3752", roof: "#1b2240", lit: true, glass: "#ffd070", boxes: false }));
     }
     for (const x of [-24, -16, -8, 0, 8, 16, 24]) lantern(k, x, 23.2 - 1.2 * (1 - (x / 31) ** 2), 24, k.pick(["#ffd070", "#ffb85c", "#ffe9a0"]), { size: 1.6, cord: 1.6 });
     for (const s of SIDES) k.S(0.4, 23.4, 0.4, s * VERGE_X, 0, 24, "#5a4a3a");
@@ -151,9 +151,9 @@ const BUILDERS = {
       const face = -s;
       for (let z = 2; z < TILE_LEN - 1; z += 2.7) onlooker(k, s * VERGE_X, z + k.R(-0.4, 0.4), { face, wave: k.rnd() < 0.25, h: k.pick([0.9, 0.9, 0.75, 1]) });
       for (const z of [8, 20, 32, 44]) flagPole(k, s * 32.0, z, 22 + (z % 3), k.pick(flagCols), "#f0c246", { w: 4.2, ch: 2.6, dir: -face });
-      [[8, 12], [24, 14], [40, 11]].forEach(([z, h], i) => {
+      houseRow(k, s, [[8, 12], [24, 14], [40, 11]], (z, h, i, town) => {
         house(k, s * (BEHIND_X + 5.5), z, { face, w: 11, d: 12, h, wall: k.pick(["#f0e6d2", "#f2d9c0", "#f0e0e6"]), roof: k.pick(["#b5433b", "#a0522d", "#6b4a8a"]), lit: T.night });
-        k.S(0.3, 8, 3.4, s * (BEHIND_X - 0.1), h - 9.2, z + (i - 1) * 2.6, k.pick(["#d9403a", "#f0c246", "#2e6fb5"])); // a cloth hung down the wall
+        if (!town) k.S(0.3, 8, 3.4, s * (BEHIND_X - 0.1), h - 9.2, z + (i - 1) * 2.6, k.pick(["#d9403a", "#f0c246", "#2e6fb5"])); // a cloth hung down the wall (his town houses keep their own fronts)
       });
     }
     for (const z of [38]) { // streamers across
