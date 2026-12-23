@@ -1,8 +1,9 @@
 # Saints series (plan)
 
-**Status:** first group ("Friends of Jesus") drafted, Dec 22, 2026. He chose the five groups, and to keep the 15 saint lessons in Church history: this
-series uses *different* saints. The saints below are a draft for him to change.
-**Next step:** he looks at John, Andrew and Thomas again, and at James, Martha and Mary Magdalene for the first time.
+**Status (Dec 23, 2026):** the first group, "Friends of Jesus", is approved, all six ("All these videos are approved"). Saint Thomas is
+live; the other five are being sent. Watch & Sing's Saints section is built on `claude/ecstatic-carson-ujjk9y`, waiting for his OK.
+**Next step:** check all six are live, put the section on main, then draft the next three (Brave Martyrs). `saints-3d/send-parts/` (the packed
+lessons) can be deleted once all six are live.
 
 West, then East, back and forth. \* = no figure of their own found yet: search again, then make one.
 
