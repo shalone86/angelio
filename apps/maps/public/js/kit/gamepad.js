@@ -43,35 +43,64 @@ export function mapStandardButtons(pad) {
   };
 }
 
+const R = (c) => c.rect ?? c;
+const mid = (r) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+/** Two boxes are on one row when they overlap up and down by at least half of the shorter one. */
+export function sameRow(a, b) {
+  const overlap = Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top);
+  return overlap >= Math.min(a.height, b.height) * 0.5;
+}
+
 /**
- * Pick the best directional focus target from `candidates: [{ id?, rect }]`.
- * Prefers elements strictly in the requested direction (`up`/`down`/`left`/`right`) with small
- * perpendicular offset; returns `null` if nothing lies in that half-plane (caller can wrap).
+ * The stop that `dir` (`up`/`down`/`left`/`right`) moves to from `curRect`, from `candidates: [{ id?, rect }]`, the way a
+ * TV menu does it (his note, Dec 23: up and down should go to the very next row, with no skips or jumps):
+ * up/down go to the nearest row above or below, then the item in it closest across; left/right stay on the same row
+ * and go to the next item along. Returns `null` when nothing is that way (moveFocus then goes on in reading order).
  */
 export function pickSpatialTarget(curRect, candidates, dir) {
   if (!candidates?.length) return null;
   if (!curRect) return candidates[0];
-  const cx = curRect.left + curRect.width / 2;
-  const cy = curRect.top + curRect.height / 2;
-  let best = null;
-  let bestScore = Infinity;
-  for (const c of candidates) {
-    const r = c.rect ?? c;
-    const tx = r.left + r.width / 2;
-    const ty = r.top + r.height / 2;
-    const dx = tx - cx;
-    const dy = ty - cy;
-    let primary = 0;
-    let cross = 0;
-    if (dir === "left") { primary = -dx; cross = Math.abs(dy); }
-    else if (dir === "right") { primary = dx; cross = Math.abs(dy); }
-    else if (dir === "up") { primary = -dy; cross = Math.abs(dx); }
-    else if (dir === "down") { primary = dy; cross = Math.abs(dx); }
+  const c = mid(curRect);
+  if (dir === "up" || dir === "down") {
+    const down = dir === "down";
+    const ahead = candidates.filter((x) => { const r = R(x); return !sameRow(r, curRect) && (down ? mid(r).y > c.y + 4 : mid(r).y < c.y - 4); });
+    if (!ahead.length) return null;
+    // the nearest row: the box whose near edge is closest, and everything on its row
+    const edge = (r) => (down ? r.top - (curRect.top + curRect.height) : curRect.top - (r.top + r.height));
+    const first = ahead.reduce((a, b) => (edge(R(b)) < edge(R(a)) ? b : a));
+    const row = ahead.filter((x) => sameRow(R(x), R(first)));
+    // across: overlapping the current box beats any distance; then the closest middles
+    const across = (r) => Math.max(0, Math.max(r.left, curRect.left) - Math.min(r.left + r.width, curRect.left + curRect.width)) * 1000 + Math.abs(mid(r).x - c.x);
+    return row.reduce((a, b) => (across(R(b)) < across(R(a)) ? b : a));
+  }
+  const right = dir === "right";
+  const along = candidates.filter((x) => { const r = R(x); return sameRow(r, curRect) && (right ? mid(r).x > c.x + 4 : mid(r).x < c.x - 4); });
+  if (!along.length) return null;
+  const gap = (r) => (right ? r.left - (curRect.left + curRect.width) : curRect.left - (r.left + r.width)) + Math.abs(mid(r).y - c.y) * 0.25;
+  return along.reduce((a, b) => (gap(R(b)) < gap(R(a)) ? b : a));
+}
+
+/** The older loose pick, kept for games' play screens that lean on it (Garden Givers' scattered spots): any stop that way. */
+function pickLoose(curRect, candidates, dir) {
+  const c = mid(curRect);
+  let best = null, bestScore = Infinity;
+  for (const x of candidates) {
+    const t = mid(R(x)), dx = t.x - c.x, dy = t.y - c.y;
+    const [primary, cross] = dir === "left" ? [-dx, Math.abs(dy)] : dir === "right" ? [dx, Math.abs(dy)] : dir === "up" ? [-dy, Math.abs(dx)] : [dy, Math.abs(dx)];
     if (primary <= 4) continue;
     const score = primary + cross * 2.1;
-    if (score < bestScore) { bestScore = score; best = c; }
+    if (score < bestScore) { bestScore = score; best = x; }
   }
   return best;
+}
+
+/** Every stop in reading order: row by row from the top, left to right in each row. */
+export function readingOrder(candidates) {
+  return [...candidates].sort((a, b) => {
+    const ra = R(a), rb = R(b);
+    if (sameRow(ra, rb)) return ra.left - rb.left;
+    return mid(ra).y - mid(rb).y;
+  });
 }
 
 /** The button hints for the bar at the bottom: [{ btn, label }] from what each button would do now (null = nothing). */
@@ -95,11 +124,13 @@ export function stepSection(count, cur, dir) {
 let inited = false;
 let rafId = 0;
 let focusedEl = null;
+let lastMove = null; // { from, to, dir }: the last step, so the opposite step goes straight back
 let gpActive = false; // a controller is being used (set by its input, cleared by a tap or click)
 const handlers = []; // [{ fn, passive }]
 const prevByPad = new Map();
 const holdState = new Map(); // key -> { until }
-const inGame = () => handlers.some((h) => !h.passive);
+// A game's own controls are on unless a pop-up is open over it (the loop doesn't call the game's handler then either).
+const inGame = () => handlers.some((h) => !h.passive) && !activeModal();
 
 function injectStyle() {
   if (typeof document === "undefined" || document.getElementById("angelio-gp-style")) return;
@@ -186,7 +217,12 @@ function setFocus(el) {
 function activeModal() {
   if (typeof document === "undefined") return null;
   const els = [...document.querySelectorAll('[role="dialog"]:not([hidden]), .modal:not([hidden]), .together-modal:not([hidden]), .lesson-card:not([hidden]), #worlds-modal:not([hidden]), #prize-modal:not([hidden])')];
-  return els.find((el) => el.offsetParent !== null || getComputedStyle(el).position === "fixed") ?? null;
+  // the newest one on top wins: a style pop-up opened from the picker sheet takes the controller, not the sheet under it
+  for (let i = els.length - 1; i >= 0; i--) {
+    const el = els[i];
+    if (el.offsetParent !== null || getComputedStyle(el).position === "fixed") return el;
+  }
+  return null;
 }
 
 const FOCUS_SEL = [
@@ -198,6 +234,7 @@ const FOCUS_SEL = [
   ".choice-card:not(:disabled)",
   ".tile:not(:disabled)",
   "[data-gp-tile]",
+  ".stage.card.locked", // a locked stage is a stop too (it says what opens it), so up and down never skip over one
   ".card-btn:not(:disabled)",
   ".bead-item",
   "[data-pest]",
@@ -259,12 +296,13 @@ function clickFirst(selectors) {
   return el ? activateElement(el) : false;
 }
 
-const BACK = ["[data-close]", ".modal-close", ".jesse-close", "[data-back]", ".qkey-back", 'a[href="#/menu"]', 'a[href="#/"]', ".back-btn", ".exit-btn",
+const BACK = ["[data-close]", "[data-unlock-close]", "[data-no]", ".modal-close", ".jesse-close", "[data-back]", ".qkey-back", 'a[href="#/menu"]', 'a[href="#/"]', ".back-btn", ".exit-btn",
   // the hub's pages: their home link is "back" (the Games home marks its own with data-gp-no-back)
   '.jt-back:not([data-gp-no-back])', 'a.home[href="/"]:not([data-gp-no-back])', '.section-feather[href="/"]:not([data-gp-no-back])'];
 const HEAR = ["[data-read]", "[data-hear]", "[data-say]", ".hear-sound", ".hear-big", ".hear-card", ".tile-say"];
 const HINT = ["[data-hint]", ".hint-btn", "[data-find-pair]", "#jesse-hang", "[data-intro-again]"];
-const START = ["[data-meet-play]", "[data-check]", "[data-next]", "[data-start]", "#jesse-open", ".btn.primary"];
+const START = ["[data-meet-play]", "[data-check]", "[data-next]", "[data-start]", "[data-go]", "#jesse-open", ".btn.primary"];
+const CHOSEN = ['[aria-pressed="true"]', ".picked", '[aria-selected="true"]', '[aria-current="page"]'];
 
 function sections() {
   if (activeModal()) return [];
@@ -274,13 +312,19 @@ function sections() {
 /** Where the highlight goes when it first shows on a page: where it was last time, then the page's pick, then its main button. */
 function preferredStop(items) {
   if (!items.length) return null;
+  const modal = activeModal();
   let saved = "";
-  try { saved = sessionStorage.getItem(memoryKey()) ?? ""; } catch { /* private mode */ }
+  if (!modal) try { saved = sessionStorage.getItem(memoryKey()) ?? ""; } catch { /* private mode */ }
   const byKey = saved && items.find((x) => keyOf(x.el) === saved);
   if (byKey) return byKey.el;
   const pick = items.find((x) => x.el.matches("[data-gp-autofocus]"));
   if (pick) return pick.el;
   for (const s of START) { const hit = items.find((x) => x.el.matches(s)); if (hit) return hit.el; }
+  if (modal) { // a pop-up: the one already chosen (the character you're wearing), else its first button that isn't ✕
+    for (const s of CHOSEN) { const hit = items.find((x) => x.el.matches(s)); if (hit) return hit.el; }
+    const notClose = items.find((x) => !BACK.some((b) => x.el.matches(b)));
+    return (notClose ?? items[0]).el;
+  }
   const inMain = items.find((x) => x.el.closest("main, #app") && !x.el.closest("header, nav"));
   return (inMain ?? items[0]).el;
 }
@@ -299,13 +343,24 @@ function moveFocus(dir, now) {
     return;
   }
   const curRect = focusedEl.getBoundingClientRect();
-  let hit = pickSpatialTarget(curRect, items, dir);
-  if (!hit) {
-    // Wrap gracefully along the directional edge when at a boundary
-    if (dir === "down" || dir === "right") hit = items[0];
-    else hit = items[items.length - 1];
+  const others = items.filter((x) => x.el !== focusedEl);
+  if (inGame()) { // a game's play screen moves as it always has (wrapping at the edges)
+    const hit = pickLoose(curRect, others, dir) ?? (dir === "down" || dir === "right" ? items[0] : items[items.length - 1]);
+    if (hit?.el) setFocus(hit.el);
+    return;
   }
-  if (hit?.el) setFocus(hit.el);
+  // straight back the way you came lands where you were (down from a stage, then up, is that same stage)
+  const opposite = { up: "down", down: "up", left: "right", right: "left" }[dir];
+  let hit = lastMove && lastMove.dir === opposite && lastMove.to === focusedEl ? others.find((x) => x.el === lastMove.from) : null;
+  if (hit && !(dir === "up" || dir === "down" ? !sameRow(hit.rect, curRect) : sameRow(hit.rect, curRect))) hit = null;
+  hit ??= pickSpatialTarget(curRect, others, dir);
+  if (!hit && (dir === "left" || dir === "right")) {
+    // the end of a row: on to the next item in reading order (the start of the next row), never a jump across the page
+    const order = readingOrder(items);
+    const at = order.findIndex((x) => x.el === focusedEl);
+    hit = order[at + (dir === "right" ? 1 : -1)] ?? null;
+  }
+  if (hit?.el) { lastMove = { from: focusedEl, to: hit.el, dir }; setFocus(hit.el); }
 }
 
 function clearHold(dir) { holdState.delete(dir); }
@@ -326,7 +381,37 @@ function jumpSection(dir, items) {
   }
 }
 
+// Closing a pop-up puts the highlight back on what opened it (the "Change" card under a picker, say), like a TV menu.
+// The opener is often redrawn while the pop-up is up, so it is found again by its data-* attributes.
+let modalSeen = null;
+const returnTo = []; // [{ modal, el, loc }]
+const attrSel = (e) => [...(e?.attributes ?? [])].filter((a) => a.name.startsWith("data-") && !a.name.startsWith("data-gp-label"))
+  .map((a) => `[${a.name}="${String(a.value).replace(/["\\]/g, "\\$&")}"]`).join("");
+function locatorOf(el) {
+  const self = attrSel(el);
+  if (!self) return null;
+  let anc = el.parentElement;
+  for (let n = 0; anc && n < 6; n++, anc = anc.parentElement) { const a = attrSel(anc); if (a) return { self, anc: a }; }
+  return { self, anc: "" };
+}
+const gone = (m) => !m.isConnected || Boolean(m.closest?.("[hidden]"));
+function trackModal() {
+  const m = activeModal();
+  if (m === modalSeen) return;
+  if (m && focusedEl && !m.contains(focusedEl) && !returnTo.some((r) => r.modal === m)) returnTo.push({ modal: m, el: focusedEl, loc: locatorOf(focusedEl) });
+  let back = null;
+  while (returnTo.length && gone(returnTo[returnTo.length - 1].modal)) back = returnTo.pop();
+  modalSeen = m;
+  if (!back || !gpActive) return;
+  const scope = m ?? document;
+  const stops = getFocusables().map((x) => x.el);
+  let el = back.el?.isConnected && stops.includes(back.el) ? back.el : null;
+  if (!el && back.loc) el = stops.find((c) => c.matches(back.loc.self) && (!back.loc.anc || c.closest(back.loc.anc)) && scope.contains(c)) ?? null;
+  if (el) setFocus(el);
+}
+
 function handleUniversal(cur, prev, now) {
+  trackModal();
   const items = getFocusables();
   if (focusedEl && !items.some((x) => x.el === focusedEl)) setFocus(null);
   // A menu just appeared (or the page changed) while the controller is in use: show where you are.
@@ -345,7 +430,11 @@ function handleUniversal(cur, prev, now) {
       else if (items[0]) { setFocus(items[0].el); activateElement(items[0].el); }
     } else activateElement(focusedEl);
   }
-  if (cur.b && !prev.b) clickFirst(BACK);
+  if (cur.b && !prev.b && !clickFirst(BACK)) {
+    // a pop-up with no ✕ (the "Looks good!" peek, Play together): B taps its dark backdrop, which closes it like a tap outside
+    const m = activeModal(), bd = m?.parentElement;
+    if (bd && bd !== document.body && getComputedStyle(bd).position === "fixed") activateElement(bd);
+  }
   if (cur.x && !prev.x) { const own = tilePart(focusedEl, "data-gp-x"); if (own) activateElement(own); else clickFirst(HEAR); }
   if (cur.y && !prev.y) { const own = tilePart(focusedEl, "data-gp-y"); if (own) activateElement(own); else clickFirst(HINT); }
   if (cur.start && !prev.start) clickFirst(START);

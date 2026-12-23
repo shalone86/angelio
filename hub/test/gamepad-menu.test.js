@@ -36,6 +36,9 @@ class El {
     };
   }
   get dataset() { const d = {}; for (const [k, v] of Object.entries(this.attrs)) if (k.startsWith("data-")) d[k.slice(5).replace(/-(\w)/g, (_, c) => c.toUpperCase())] = v; return d; }
+  get attributes() { return Object.entries(this.attrs).map(([name, value]) => ({ name, value })); }
+  get isConnected() { let p = this; while (p.parentElement) p = p.parentElement; return p === globalThis.document?.body; }
+  remove() { if (this.parentElement) { this.parentElement.children = this.parentElement.children.filter((c) => c !== this); this.parentElement = null; } }
   get id() { return this.attrs.id ?? ""; }
   set id(v) { this.attrs.id = v; }
   get disabled() { return "disabled" in this.attrs; }
@@ -104,9 +107,10 @@ async function setup(page) {
     querySelector: (s) => document.querySelectorAll(s)[0] ?? null,
     getElementById: (id) => [...page.body.all()].find((e) => e.id === id) ?? null,
     createElement: (t) => new El(t),
+    contains: (el) => page.body.contains(el),
   };
   Object.defineProperty(globalThis, "navigator", { value: { getGamepads: () => (shown ? [pad] : []) }, configurable: true });
-  globalThis.getComputedStyle = () => ({ visibility: "visible", pointerEvents: "auto", position: "static" });
+  globalThis.getComputedStyle = (el) => ({ visibility: "visible", pointerEvents: "auto", position: /-back\b/.test(el?.attrs?.class ?? "") ? "fixed" : "static" });
   globalThis.sessionStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
   globalThis.location = { pathname: "/games/", hash: "" };
   globalThis.innerHeight = 800; globalThis.innerWidth = 1000;
@@ -194,4 +198,63 @@ test("while a game's own controls are registered, the hint bar stays away and th
   assert.equal(got, 1); // the press that woke the controller isn't a press
   assert.ok(!hints() || hints().hidden);
   stop();
+});
+
+// A character picker like the arcade games' (kit/unlocks.js): a "Change" card opens a sheet of tiles; picking one opens a
+// "Looks good!" pop-up on top; closing both puts the highlight back on the card, which the game has redrawn meanwhile.
+function pickerPage() {
+  const body = new El("body", {}, box(0, 0, 1000, 2000));
+  const app = new El("div", { id: "app" }, box(0, 0, 1000, 900));
+  const play = new El("a", { class: "btn primary", href: "#/play" }, box(20, 20, 200, 60));
+  const dock = new El("section", { "data-unlock-dock": "who" }, box(20, 120, 300, 200));
+  const open = () => new El("button", { "data-unlock-open": "" }, box(30, 130, 280, 180));
+  dock.append(open());
+  app.append(play, dock);
+  body.append(app);
+  const sheetBack = new El("div", { class: "unlock-sheet-back" }, box(0, 0, 1000, 900));
+  const sheet = new El("div", { class: "unlock-sheet", role: "dialog" }, box(200, 100, 560, 600));
+  const x = new El("button", { class: "unlock-sheet-x", "data-unlock-close": "" }, box(700, 110, 40, 40));
+  const tiles = ["a", "b", "c"].map((id, i) => new El("button", { class: `unlock-tile${i === 1 ? " picked" : ""}`, "data-unlock-pick": id, "aria-pressed": String(i === 1) }, box(220 + i * 120, 200, 100, 100)));
+  sheet.append(x, ...tiles); sheetBack.append(sheet);
+  const peekBack = new El("div", { class: "style-peek-back" }, box(0, 0, 1000, 900));
+  const peek = new El("div", { class: "style-peek", role: "dialog" }, box(300, 200, 400, 400));
+  const good = new El("button", { class: "btn primary" }, box(350, 520, 300, 50));
+  peek.append(good); peekBack.append(peek);
+  return { body, play, dock, open, sheetBack, sheet, x, tiles, peekBack, peek, good };
+}
+
+test("in a game's picker the highlight starts on what you're wearing, the pop-up on top takes the controller, and closing goes back to the card", async () => {
+  const page = pickerPage();
+  const { press, frame } = await setup(page);
+  globalThis.location.hash = "#/menu";
+  press(B.A); // wake: the highlight shows
+  press(B.DOWN);
+  assert.equal(focused(page).getAttribute("data-unlock-open"), "");
+  // A opens the sheet (here: the game appends it)
+  page.body.append(page.sheetBack); frame();
+  assert.equal(focused(page), page.tiles[1], "the tile you're wearing");
+  // picking opens the peek on top of the sheet: the controller moves there, not the sheet underneath
+  page.body.append(page.peekBack); frame();
+  assert.equal(focused(page), page.good);
+  press(B.RIGHT);
+  assert.equal(focused(page), page.good, "nothing under the pop-up can take the highlight");
+  // both close and the game redraws its card: the highlight lands on the new card
+  page.peekBack.remove(); page.sheetBack.remove();
+  page.dock.children = []; const fresh = page.open(); page.dock.append(fresh);
+  frame();
+  assert.equal(focused(page), fresh);
+});
+
+test("B closes a picker with its ✕, and a pop-up with no ✕ by its backdrop", async () => {
+  const page = pickerPage();
+  const { press, frame } = await setup(page);
+  let backdropClicks = 0;
+  page.peekBack.click = () => { backdropClicks++; };
+  press(B.A);
+  page.body.append(page.sheetBack); frame();
+  press(B.B);
+  assert.equal(page.x.clicks, 1);
+  page.body.append(page.peekBack); frame();
+  press(B.B);
+  assert.equal(backdropClicks, 1);
 });
