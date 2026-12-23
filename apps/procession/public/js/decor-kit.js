@@ -35,6 +35,15 @@ function makeBatch(THREE) {
       }
       cur.n++;
     },
+    /** One square face (a face of his town houses): four corners, its normal, its color. */
+    quad(corners, n, hex) {
+      if (!cur || cur.n > 2600 || cur.pos.length > 3 * 64000) { cur = fresh(); parts.push(cur); }
+      col.set(hex);
+      const o = cur.pos.length / 3;
+      for (const p of corners) { cur.pos.push(p[0], p[1], p[2]); cur.nor.push(n[0], n[1], n[2]); cur.rgb.push(col.r, col.g, col.b); }
+      cur.idx.push(o, o + 1, o + 2, o, o + 2, o + 3);
+      cur.quads = (cur.quads ?? 0) + 1;
+    },
     build(material, parent) {
       const made = [];
       for (const p of parts) {
@@ -48,6 +57,7 @@ function makeBatch(THREE) {
       return made;
     },
     boxes: () => parts.reduce((s, p) => s + p.n, 0),
+    quads: () => parts.reduce((s, p) => s + (p.quads ?? 0), 0),
   };
 }
 
@@ -58,19 +68,20 @@ export function sharedParts(THREE) {
     lit: new THREE.MeshLambertMaterial({ vertexColors: true }),
     unlit: new THREE.MeshBasicMaterial({ vertexColors: true }),
     glow: new THREE.MeshBasicMaterial({ vertexColors: true, fog: false }), // far lights that stay bright through the haze (stars, the moon)
+    glass: new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide }), // his houses' windows: glass is always glass
     mats: new Map(),
   };
 }
-export function disposeShared(sh) { sh.box.dispose(); sh.lit.dispose(); sh.unlit.dispose(); sh.glow.dispose(); for (const m of sh.mats.values()) m.dispose(); sh.mats.clear(); }
+export function disposeShared(sh) { sh.box.dispose(); sh.lit.dispose(); sh.unlit.dispose(); sh.glow.dispose(); sh.glass.dispose(); for (const m of sh.mats.values()) m.dispose(); sh.mats.clear(); }
 
 /**
  * A toolbox for one piece of decor. `group` is a group in the scene. `track`: remember every block (the tests ask where they are).
  * `still`: reduced motion, so nothing is registered to move (the shapes still stand there).
  */
-export function makeKit({ THREE, group, id, track = false, shared = null, still = false }) {
+export function makeKit({ THREE, group, id, track = false, shared = null, still = false, houses = null }) {
   const sh = shared ?? sharedParts(THREE), own = !shared;
   const rnd = seeded(id), anims = [], box = sh.box;
-  const sBatch = makeBatch(THREE), lBatch = makeBatch(THREE), nBatch = makeBatch(THREE);
+  const sBatch = makeBatch(THREE), lBatch = makeBatch(THREE), nBatch = makeBatch(THREE), gBatch = makeBatch(THREE);
   const seen = track ? [] : null; // [x0, x1, y0, y1, z0, z1] of every still block (tests; the real, moving meshes are measured in the scene)
   const note = (w, h, d, x, y, z) => seen.push([x - w / 2, x + w / 2, y, y + h, z - d / 2, z + d / 2]);
   /** A lit block (w, h, d), its bottom-centre at x, y, z. */
@@ -100,13 +111,36 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
     return o;
   };
   const update = (t, dt) => { for (let i = 0; i < anims.length; i++) anims[i](t, dt); };
+  /** One of his town houses (town-houses.js houseFaces), its front toward the road, its middle at x, z on the ground, a voxel
+   * `s` road units, in the colors `pal`. Only the faces the road's camera can see are drawn (it is always nearer the road and
+   * further along it, and above): not the far side, the side facing away along the road, or the bottoms. `lit`: the windows
+   * glow (night). Returns its size on the road: [along x, along z, high]. */
+  const placed = []; // (tests: where each town house stands)
+  const townHouse = (h, x, z, { s = 1, pal, lit = false, front = false, y = 0 } = {}) => {
+    // its front (+z) turns to face the road (-side x); `front`: it stays facing +z, toward the procession (the church)
+    const side = x < 0 ? -1 : 1, rot = front ? (v) => v : ([a, b, c]) => [-side * c, b, side * a];
+    const put = (list, batch, color) => {
+      for (const [vx, vy, vz, d, i] of list) {
+        const n = rot(FACES[d].n);
+        if ((!front && n[0] === side) || n[1] === -1 || n[2] === -1) continue;
+        const corners = FACES[d].c.map(([cx, cy, cz]) => { const [a, b, c] = rot([vx + 0.5 + cx, vy + 0.5 + cy, vz + 0.5 + cz]); return [x + a * s, y + b * s, z + c * s]; });
+        batch.quad(corners, n, color ?? pal[i] ?? "#ff00ff");
+      }
+    };
+    put(h.faces, sBatch);
+    put(h.panes, lit ? lBatch : gBatch, lit ? "#ffd070" : "#bfe3ff");
+    const along = h.w * s, across = h.d * s, high = h.h * s;
+    if (seen) { if (front) note(along, high, across, x, 0, z); else note(across, high, along, x, 0, z); placed.push(seen[seen.length - 1]); }
+    return front ? [along, across, high] : [across, along, high];
+  };
   let built = [];
-  const finish = () => { built = [...sBatch.build(sh.lit, group), ...lBatch.build(sh.unlit, group), ...nBatch.build(sh.glow, group)]; };
+  const finish = () => { built = [...sBatch.build(sh.lit, group), ...lBatch.build(sh.unlit, group), ...nBatch.build(sh.glow, group), ...gBatch.build(sh.glass, group)]; };
   /** Free what this kit made (its merged geometry; and the shared parts too when it made them itself). */
   const dispose = () => {
     for (const m of built) m.geometry.dispose();
     built = []; anims.length = 0;
     if (own) disposeShared(sh);
   };
-  return { THREE, group, seen, rnd, R, pick, anims, anim, S, L, N, F, B, BL, G, flame, mat, basic, box, update, finish, dispose, boxes: () => sBatch.boxes() + lBatch.boxes() + nBatch.boxes() };
+  return { THREE, group, seen, rnd, R, pick, anims, anim, S, L, N, F, B, BL, G, flame, mat, basic, box, update, finish, dispose, houses, townHouse, placed,
+    boxes: () => sBatch.boxes() + lBatch.boxes() + nBatch.boxes(), quads: () => sBatch.quads() + lBatch.quads() + gBatch.quads() };
 }
