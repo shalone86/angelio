@@ -3,6 +3,7 @@
 //     lib(slug, size, x, y, z, turn, mat)   a model from the library (its slug must be listed for the set in scripts/three.mjs)
 //     cloth(x, z, w, d, h)   a table with an embroidered cloth (gives its height)      light(x, y, z, size)   a little flame      glowAt(x, y, z, size)   a soft glow
 //     direct(...)            hand it on as the set's `direct`: everybody dances by their `party:` list          frame(idle)   call it in the set's tick: petals, flames, glows
+//     petals: false   (an option) no petals: the set has its own weather
 //     beat()   where the song is, in beats      ringer()   who holds the bell rope (`plays: rope`), if anybody
 //   How people move: `party:` on a cast entry, see party-pray.js. The ring goes round the mark `host`.
 //   A song in three (a waltz): `meter: 3` on the mark `host`. Then hops land, hands clap and steps begin on the first beat of each bar. Also (party-believe.js):
@@ -113,7 +114,7 @@
     s.pos = pos; s.face = face;
   }
 
-  function dress(THREE, scene, opts, base, { marks, still = false, solids = [], names = [], held = {} }) {
+  function dress(THREE, scene, opts, base, { marks, still = false, solids = [], names = [], held = {}, petals: falling = true }) {
     let beat = 0, song = null, ringer = null; const k = new THREE.Color(); 
     const made = new Map(), lib = (slug, size, x, y, z, ry = 0, mat = null) => {
       const vox = opts.models?.[slug]; if (!vox?.data) return null; const key = slug + (mat ? "*" : "");
@@ -134,7 +135,7 @@
     const give = (a, c) => { const g = new THREE.Group(); g.userData.ignoreBounds = true;
       if (c.plays === "basket") { const b = lib("lesson-bread-basket", 0.0255, 0, -0.01, 0.13); if (b) { scene.remove(b); g.add(b); } } else { const [k, p, tilt] = HELD[c.plays], o = (typeof k === "function" ? k() : PROPS[k](THREE).group); o.position.set(...p); o.rotation.set(k === "bandura" ? 0.3 : 0, 0, tilt); g.add(o); }
       a.hand.add(g); return g; };
-    const NP = 56, petals = still ? null : new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.012, 0.055), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: new THREE.Color("#40282c") }), NP), M4 = new THREE.Matrix4(), PO = new THREE.Vector3(), QU = new THREE.Quaternion(), EU = new THREE.Euler(), SC = new THREE.Vector3();
+    const NP = 56, petals = still || !falling ? null : new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.012, 0.055), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: new THREE.Color("#40282c") }), NP), M4 = new THREE.Matrix4(), PO = new THREE.Vector3(), QU = new THREE.Quaternion(), EU = new THREE.Euler(), SC = new THREE.Vector3();
     if (petals) { for (let i = 0; i < NP; i++) petals.setColorAt(i, k.set(["#f7a8c0", "#ffffff", "#ffd86a", "#f07a96", "#c8a0f0"][i % 5])); petals.frustumCulled = false; petals.userData.ignoreBounds = true; petals.name = "petals"; scene.add(petals); }
     const fall = (b) => { for (let i = 0; i < NP; i++) { const start = i < 38 ? hash(i, 21) * 7 : 24 + ((i - 38) / (NP - 38)) * 140 + hash(i, 22) * 6, T = 13 + hash(i, 23) * 8, x = mod(b - start, song?.beats || 192), u = x / T, on = u < 1.35 ? 1 : 0, a = i * 2.4, q2 = Math.min(1, u);
       PO.set((hash(i, 24) - 0.5) * 10 + Math.sin(x * 0.5 + a) * 0.35 * (1 - q2 * 0.5), Math.max(0.014, 4.3 - q2 * 4.3), 0.7 + hash(i, 25) * 5 + Math.cos(x * 0.4 + a) * 0.25); const live = u < 1 ? 1 : 0; EU.set(Math.sin(x * 0.7 + a) * 1.1 * live, a + q2 * 3, Math.cos(x * 0.6 + a) * 0.9 * live); SC.setScalar(on * smooth(x / 1.5) * (1 - smooth((u - 1.15) / 0.2)) || 0.0001); petals.setMatrixAt(i, M4.compose(PO, QU.setFromEuler(EU), SC)); } petals.instanceMatrix.needsUpdate = true; };
