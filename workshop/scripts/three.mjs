@@ -42,6 +42,8 @@ const SET_MODELS = {
   'sisters-garden': ['usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower'],
   'sisters-party': ['usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'procession-garland-gate', 'procession-lantern-string', 'belltower-feast-bunting',
     'supper-strawberry-cake', 'supper-fruit-bowl', 'supper-braided-bread', 'supper-berry-pie', 'supper-varenyky', 'dish-hildegard-tea', 'dish-citrus-spritzer', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-bread-basket', 'lesson-prayer-rope', 'lesson-big-rosary', 'lesson-holy-water-font', 'lesson-christ-icon'],
+  'believe-party': ['lesson-christ-icon', 'town-house-cottage', 'town-house-corner', 'town-house-twin-chimney', 'town-house-tall', 'garden-butterfly', 'supper-pizza', 'supper-tacos', 'supper-corn', 'supper-braided-bread', 'supper-fruit-bowl', 'lesson-flower-vase', 'dish-citrus-spritzer',
+    'lesson-lake-boat', 'lesson-peters-keys', 'lesson-loaves-fish', 'lesson-bread-basket'],
   'cloister-class': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'spring-garden': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'mercy-street': ['town-house-cottage', 'town-house-twin-chimney', 'town-house-narrow-box', 'town-house-stacked-annex', 'town-house-corner'],
