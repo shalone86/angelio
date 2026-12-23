@@ -3,17 +3,23 @@
 // of the usher, and the outfit pictures (tools/char-tiles.mjs) bake the very same boxes, so a picture can't drift from play.
 // Pure: no THREE, no DOM (apps/usher/test/ushers.test.js checks the pictures against it).
 
+/** His eye marker colors (looks.js recolors them): the head is found from the eyes, so a hat on top doesn't count. */
+export const EYE_MARKERS = ["#0066ff", "#0b346e"];
 /** Where things sit on one frame of his person (cells: [x, y, z, color] as meshFor centers them; his heads are 4 voxels tall):
  * the top of the head, the shoulder line S, the chest (front, width), the yoke just under the head, the back, the head. */
 export function fitOf(cells) {
   if (!cells?.length) return null;
   const span = (list, k) => { const v = list.map((c) => c[k]); return [Math.min(...v) - 0.5, Math.max(...v) + 0.5]; };
-  const top = Math.max(...cells.map((c) => c[1])) + 0.5, S = top - 4;
+  // the top of the head: two rows above his eye marker (a hat he wears, like the respected woman's Sunday hat, sits above
+  // it and isn't head: counting it put the shoulders at her eyes, so a collar crossed her face; his photo, Dec 23)
+  const eyes = cells.filter((c) => EYE_MARKERS.includes(String(c[3]).toLowerCase())).map((c) => c[1]);
+  const highest = Math.max(...cells.map((c) => c[1])) + 0.5;
+  const top = eyes.length ? Math.min(highest, Math.max(...eyes) + 2.5) : highest, S = top - 4;
   const pick = (f) => { const l = cells.filter(f); return l.length ? l : cells; };
   const chest = pick((c) => c[1] > S - 2 && c[1] < S - 1), yoke = pick((c) => c[1] > S - 1 && c[1] < S);
-  const body = pick((c) => c[1] < S), head = pick((c) => c[1] > S);
+  const body = pick((c) => c[1] < S), head = pick((c) => c[1] > S && c[1] < top);
   const [x0, x1] = span(chest, 0), [z0, z1] = span(chest, 2), [yx0, yx1] = span(yoke, 0), [yzb, yzf] = span(yoke, 2);
-  const [hx0, hx1] = span(head, 0), [hzb, hzf] = span(head, 2), crown = pick((c) => c[1] > top - 2.5);
+  const [hx0, hx1] = span(head, 0), [hzb, hzf] = span(head, 2), crown = pick((c) => c[1] > top - 2.5 && c[1] < top);
   const [cx0, cx1] = span(crown, 0), [czb, czf] = span(crown, 2);
   return { cxc: (cx0 + cx1) / 2, chw: (cx1 - cx0) / 2, czc: (czb + czf) / 2, cd: czf - czb, top, S, xc: (x0 + x1) / 2, hw: (x1 - x0) / 2, zf: z1, zc: (z0 + z1) / 2, back: span(body, 2)[0],
     yxc: (yx0 + yx1) / 2, yhw: (yx1 - yx0) / 2, yzf, yzb, hxc: (hx0 + hx1) / 2, hhw: (hx1 - hx0) / 2, hzf, hzb };
