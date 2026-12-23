@@ -5,6 +5,7 @@
 //                           Marks: jesus, mat, up (where he stands afterward), out, roof-1..4, c1..c8. Held: roll (the rolled-up mat). Shots: wide, roof, forgive, up.
 //   SETS["healing-shore"]   the lake shore (life-of-jesus.js `galilee-day`) with mats for the sick. Marks: healer, helper-2, on-mat, near-1..6.
 //                           Held: flask (a clay flask of oil). Shots: heal, oil.
+//   SETS["kneeling-absolution"] kneeling-confession (mercy.js) with the people to the left. Shot: absolve.
 //   SETS["sorry-prayer"]    bedtime-prayer (how-we-live.js) from higher up. Shot: sorry.
 //   SETS["anointing-room"]  the family bedroom ready for the priest, with the oil in his hand. Held: oil, flowers. Marks: priest-by, near-bed. Shot: anoint.
 //   SETS["anointing-east"]  the Byzantine church set up for Holy Anointing: a table with a bowl of wheat, candles and the oil lamp,
@@ -151,7 +152,7 @@
     const fill = new THREE.PointLight("#ffe8c0", 0.55, 9, 1.2); fill.position.set(0, 1.7, 2.8); scene.add(fill);
     return { marks, held,
       solids: [[-3.4, -1.9, 0.6, 0.6, 0.8], [3.4, -1.8, 0.6, 0.6, 0.8], [3.35, -0.95, 0.4, 0.4, 0.3]], solidNames: ["a jar", "a jar", "the bread basket"],
-      shots: { wide: { pos: [0.1, 2.75, 7.9], look: [0, 1.78, -0.6] }, roof: { pos: [0.25, 4.9, 3.3], look: [0, 2.75, -0.6] }, forgive: { pos: [0.5, 1.7, 3.4], look: [-0.35, 0.62, -0.5] }, up: { pos: [0.3, 1.7, 4.4], look: [0.0, 0.78, -0.4] } },
+      shots: { wide: { pos: [0.1, 2.75, 7.9], look: [0, 1.78, -0.6] }, roof: { pos: [0.25, 4.9, 3.3], look: [0, 2.75, -0.6] }, forgive: { pos: [0.5, 1.7, 3.4], look: [-0.35, 0.62, -0.5] }, "forgive-card": { pos: [0.6, 1.9, 4.1], look: [0.25, 1.25, -0.5] }, up: { pos: [0.3, 1.7, 4.4], look: [0.0, 0.78, -0.4] } },
       parts: { "mat.down": { fade: 5, set(k) { down = k; place(); } }, "mat.gone": { fade: 0.2, set(k) { gone = k; place(); } } },
       tick() { putBack(held); } };
   };
@@ -168,6 +169,9 @@
       shots: { ...base.shots, heal: { pos: [2.1, 2.1, 2.9], look: [2.1, 0.62, -2.1] }, oil: { pos: [2.6, 1.55, 1.1], look: [2.2, 0.55, -2.0] } },
       tick(t, idle, since) { base.tick?.(t, idle, since); putBack(held); } };
   };
+
+  // the kneeling confession, with room at the top right for a quote card
+  SETS["kneeling-absolution"] = function (THREE, scene, opts) { const base = SETS["kneeling-confession"](THREE, scene, opts); return { ...base, shots: { ...base.shots, absolve: { pos: [1.75, 1.45, 2.7], look: [2.0, 0.75, -0.9] } } }; };
 
   // a child at his bed, seen from high enough that the bed does not hide his face
   SETS["sorry-prayer"] = function (THREE, scene, opts) { const base = SETS["bedtime-prayer"](THREE, scene, opts); return { ...base, shots: { ...base.shots, sorry: { pos: [-1.75, 2.35, 0.75], look: [0.35, 0.55, -0.85] } } }; };
@@ -209,7 +213,7 @@
     const fill = new THREE.PointLight("#fff0dc", 0.4, 6, 1.1); fill.position.set(0, 2.0, 1.6); scene.add(fill);
     return { ...base, held: { ...(base.held || {}), ...held }, marks: { ...base.marks, bride: { pos: [-0.56, 0, -0.62], face: 0.62 }, groom: { pos: [0.56, 0, -0.62], face: -0.62 },
         ...Object.fromEntries([1, 2].flatMap((r) => ["b", "c", "d", "e"].map((k, i) => [`pew${r}-${k}`, { pos: [[-1.75, -0.85, 0.85, 1.75][i], 0, r * 1.1 - 0.315], face: Math.PI }]))) },
-      shots: { ...base.shots, promise: { pos: [0.05, 1.75, 1.95], look: [0, 0.92, -1.0] } },
+      shots: { ...base.shots, promise: { pos: [0.3, 2.15, 2.0], look: [0.62, 0.95, -0.9] } },
       tick(t, idle, since) { base.tick?.(t, idle, since); putBack(held); } };
   };
 

@@ -1359,7 +1359,7 @@ lesson wants it and uses a stand-in until it's made.
 - `wake-tap`: Wake tap (built in code; Lesson: The Days After Christmas (celebrate-3d))
 - `water-blessing`: Water blessing (built in code; Lesson: What Is Theophany? (celebrate-3d))
 
-## Places (229)
+## Places (230)
 
 - `a-frame-house`: A frame house (pixel art; not used yet)
 - `anointing-east`: Anointing east (built in code; Lesson: What Is the Anointing of the Sick? (celebrate-3d))
@@ -1476,7 +1476,8 @@ lesson wants it and uses a stand-in until it's made.
 - `kings-corner`: Kings corner (built in code; Lesson: How We Celebrate Three Kings Day (celebrate-3d))
 - `kings-street`: Kings street (built in code; Lesson: How We Celebrate Three Kings Day (celebrate-3d))
 - `kings-street-day`: Kings street day (built in code; Lesson: How We Celebrate Three Kings Day (celebrate-3d))
-- `kneeling-confession`: Kneeling confession (built in code; Lesson: Sin, Sorrow and Forgiveness (live-3d), Lesson: What Is Confession? (celebrate-3d), Lesson: Why Are There Sinners in the Church? (believe-3d))
+- `kneeling-absolution`: Kneeling absolution (built in code; Lesson: What Is Confession? (celebrate-3d))
+- `kneeling-confession`: Kneeling confession (built in code; Lesson: Sin, Sorrow and Forgiveness (live-3d), Lesson: Why Are There Sinners in the Church? (believe-3d))
 - `lake-breakfast`: Lake breakfast (built in code; Lesson: Why Are There Sinners in the Church? (believe-3d))
 - `lake-prayer`: Lake prayer (built in code; Lesson: What Is Prayer? (pray-3d))
 - `last-supper`: Last supper (built in code; Lesson: Why Did Jesus Die on the Cross? (believe-3d))

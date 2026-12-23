@@ -64,7 +64,7 @@ stage:
         priest-e: { body: man-beard, figure: east-priest-idle, mark: confessor, poses: { sheet: none }, paint: [[0.5, 1.5, 0.5, "#6a3a9a"], [0.5, 2.5, 0.5, "#6a3a9a"], [0.5, 3.5, 0.5, "#6a3a9a"]], look: { hair: "#4a3020", skin: "#c89060", eyes: "#2a1a10" } }
         pen-e: { body: child-girl, figure: child-girl-idle, mark: penitent, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#e8a83a", shoes: "#3a2a20" } }
     west:
-      set: kneeling-confession
+      set: kneeling-absolution
       cast:
         priest-w: { body: man, figure: priest-idle, mark: confessor, pose: sit, look: { hair: "#5a5a5a", skin: "#e2b085", eyes: "#2a1a10" } }
         pen-w: { body: man, figure: man-idle, mark: penitent, pose: kneel, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
@@ -96,7 +96,7 @@ sections:
     say: The Son of man has authority on earth to forgive sins.
     quote: { cite: Catechism 1441, highlight: "authority on earth" }
     cues:
-      - { at: 0, camera: forgive, card: quote }
+      - { at: 0, camera: forgive-card, card: quote }
       - { at: end, card: none }
 
   - id: explain-1
@@ -205,7 +205,7 @@ sections:
     say: I absolve you from your sins in the name of the Father, and of the Son and of the Holy Spirit.
     quote: { cite: Catechism 1449, highlight: "I absolve you from your sins" }
     cues:
-      - { at: 0, camera: confession, card: quote }
+      - { at: 0, camera: absolve, card: quote }
       - { at: end, card: none }
 
   - id: explain-4
