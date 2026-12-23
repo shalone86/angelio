@@ -2868,6 +2868,43 @@ MAKERS.update({
     "roman-soldier-idle": roman_soldier, "roman-soldier-walk": lambda: roman_soldier("walk"),
 })
 
+
+# ---- The Church Through the Ages: Saints Peter and Paul (Dec 23, 2026) ---------------------------------------------
+PAUL = (["#2a3a5a", "#2a3a5a", "#b8222a", "#b8222a"], "#4a2c1a")  # the robe and mantle of his saint card (saints_match_extra)
+
+
+def paul(pose="idle"):
+    """Paul on his journeys: the same man and colors as saint-paul-idle, with empty hands (no book, no sword) and no halo.
+    Skin and hair stay his markers. pose: idle, walk or kneel."""
+    return clergy(*PAUL, beard=True, pose=pose)
+
+
+def paul_teach():
+    """Paul telling people about Jesus: one hand up beside him, the other held out, like peter-fisherman-teach."""
+    h, k, p, f = paul()
+    return h, k, p, arms(f, "teach", "offer")
+
+
+def paul_writing():
+    """Paul sitting with his hands forward, writing a letter: monk_writing() in Paul's colors, the mantle over the shoulders.
+    (The engine makes the second frame, so he bobs a little over the page.)"""
+    h, k, p, fs = monk_writing("#2a3a5a", None, "#4a2c1a", BEARD=True)
+    out = []
+    for f in fs:
+        eye = max(z for _, _, z, c in f if c == "#0066ff")
+        out.append([(x, y, z, PAUL[0][3] if c == PAUL[0][0] and eye - 3 <= z <= eye - 2 else c) for x, y, z, c in f])
+    return h, k, p, out
+
+
+def peter_walk():
+    """Peter the fisherman walking: the same robe on his walking body, under the old man's head and beard."""
+    h, k, p, fs = clergy(["#2a4f8f", "#2a4f8f", "#e3b341", "#e3b341"], "#6b4226", pose="walk")
+    return h, k, p, _with_old_head(fs, beard_col="#e8e5de")
+
+
+MAKERS.update({"paul-idle": paul, "paul-walk": lambda: paul("walk"), "paul-kneel": lambda: paul("kneel"), "paul-teach": paul_teach,
+               "paul-writing": paul_writing, "peter-fisherman-walk": peter_walk})
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

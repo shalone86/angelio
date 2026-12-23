@@ -1,0 +1,13 @@
+slug: history-3d
+title: The Church Through the Ages (3D)
+# The 3D click-along lessons for "The Church Through the Ages" (three/README.md). The host is Grandpa, an Eastern Catholic layman, with the
+# qwen:history voice, a wise grandfather (his picks, Dec 2026); home base is his study (kits: [history], set grandpas-study). His cast line,
+# to copy word for word, is at the top of three/kits/history.js.
+style: kids
+# Its course in Watch & Sing (Approve and send to Angelio puts each lesson there).
+watch: history
+# On that shelf the lessons follow their numbers, whichever was sent first.
+watchOrder: number
+# Its name and emoji there (shown on the course's shelf card)
+watchTitle: The Church Through the Ages
+emoji: "⛪"
