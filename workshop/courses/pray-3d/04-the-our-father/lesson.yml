@@ -22,15 +22,15 @@ music:
 thumb:
   bg: ["#3d2470", "#8a4fb0", "#ffe2a0"]
   title: "The Our Father"
-  cam: [0.0, 0.08, 1.0]
+  cam: [0.0, 0.16, 1.0]
   zoom: 1.5
   hero:
-    - { kit: flower-knoll, pos: [0, 0, -0.7] }
-    - { figure: jesus-teach, size: 1.8, pos: [0, 0.66, -0.6], face: 0, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-    - { figure: child-girl-idle, size: 1.3, pos: [-2.7, 0, 0.0], face: 0.5, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f07a5a", belt: "#d85a3a", shoes: "#3a2a20" } }
-    - { figure: child-idle, size: 1.3, pos: [2.7, 0, 0.0], face: -0.35, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#f0c83a", shoes: "#3a2a20" } }
-    - { figure: child-idle, size: 1.3, pos: [-1.3, 0, 0.7], face: 0.45, recolor: { "#3399cc": skin }, look: { hair: "#d8a850", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3a78c2", shoes: "#3a2a20" } }
-    - { figure: child-girl-idle, size: 1.3, pos: [1.3, 0, 0.7], face: -0.45, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a6ac0", belt: "#6a4aa0", shoes: "#3a2a20" } }
+    - { kit: bread-table, scale: 0.95, pos: [0, 0, 0.25] }
+    - { figure: pray-mother-idle, size: 1.6, pos: [-0.68, 0.1, -0.8], face: 0.15, recolor: { "#255359": hair, "#cccc99": skin, "#0066ff": eyes }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+    - { figure: pray-worker-idle, size: 1.6, pos: [0.68, 0.1, -0.8], face: -0.15, recolor: { "#255359": hair, "#cccc99": skin, "#0066ff": eyes }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f7ab8" } }
+    - { figure: child-girl-kneel, size: 1.3, pos: [-1.9, 0, 0.35], face: 0.8, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f07a5a", belt: "#d85a3a", shoes: "#3a2a20" } }
+    - { figure: child-kneel, size: 1.3, pos: [1.9, 0, 0.35], face: -0.8, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+
 stage:
   set: sisters-garden
   cast:
@@ -232,7 +232,7 @@ sections:
     cues:
       - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
       - { at: We pray, go: churches, camera: west }
-      - { at: and at every, camera: east, hide: [w1] }
+      - { at: and at every, camera: east }
       - { at: We can, go: home, camera: talk, sister: stand, kid: hands-back }
       - { at: The Catechism, sister: point }
 
@@ -283,7 +283,7 @@ sections:
     say: and forgive us our trespasses, as we forgive those who trespass against us.
     pad: 1.8
     cues:
-      - { at: 0, go: churches, camera: wide, show: [w1] }
+      - { at: 0, go: churches, camera: wide }
 
   - id: pray-7
     say: And lead us not into temptation, but deliver us from evil.

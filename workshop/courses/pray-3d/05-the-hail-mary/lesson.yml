@@ -186,7 +186,7 @@ sections:
     cues:
       - { at: 0, go: corner, camera: ask, girl-c: { head: [0.16, 0.2] }, mom-c: { head: [-0.14, -0.15] } }
       - { at: In the same, go: heaven, camera: all, light: garden.glory }
-      - { at: Mary prays, camera: mary, hide: [perpetua-g, bakhita-g, chrysostom-g, john-paul-g] }
+      - { at: Mary prays, camera: mary, ease: 0.01, hide: [perpetua-g, bakhita-g, chrysostom-g, john-paul-g] }
 
   - id: pray-q
     say: "What does our mother Mary do for us? She prays for us, she bakes cookies, or she forgets us?"

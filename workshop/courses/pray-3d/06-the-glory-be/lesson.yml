@@ -235,7 +235,7 @@ sections:
     pad: 0.4
     cues:
       - { at: 0, camera: wide }
-      - { at: "First", camera: west, hide: [up-1, up-2, up-3, up-4] }
+      - { at: "First", camera: west, ease: 0.01, hide: [up-1, up-2, up-3, up-4] }
 
   - id: west-1
     say: Glory be to the Father,
