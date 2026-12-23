@@ -26,18 +26,18 @@ stage:
   # `party:` is [beat, what, …] in beats of the song, 192 to the round (the words: kits/party-pray.js, and the header of kits/party-live.js)
   cast:
     friar: { body: man, figure: monk-brown-idle, mark: host, walks: true, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#4a3122", "#ff9999": "#8f6a3a", "#d8c7a0": "#8f6a3a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" },
-      party: [[0, sway], [4, line, 0], [46, clap], [64, cross, latin], [70, pray], [92, look], [96, birds], [124, sway], [136, clap], [152, step], [168, clap], [180, sway]] }
+      party: [[0, sway], [4, chain, 0], [46, clap], [64, cross, latin], [70, pray], [92, look], [96, birds], [124, sway], [136, clap], [152, step], [168, clap], [180, sway]] }
     # his class, and children of the lessons
     kid: { body: child-girl, figure: child-girl-idle, mark: kid-home, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#e8574a", shoes: "#3a2a20" },
-      party: [[0, hop], [4, line, 1], [46, clap], [64, cross, latin], [70, pray], [94, look], [112, wave], [126, clap], [136, hop], [152, twirl], [168, hop], [184, sway]] }
+      party: [[0, hop], [4, chain, 1], [46, clap], [64, cross, latin], [70, pray], [94, look], [112, wave], [126, clap], [136, hop], [152, twirl], [168, hop], [184, sway]] }
     mia: { body: child, figure: child-idle, mark: mia-home, wheels: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#f0b632", shoes: "#3a2a20" },
-      party: [[0, sway], [4, line, 2], [46, sway], [50, go, mia-table, 0.7, [mia-lane, mia-turn]], [64, pray], [94, sway], [160, go, mia-home, 0.7, [mia-turn, mia-lane]], [174, sway]] }
+      party: [[0, sway], [4, chain, 2], [46, sway], [50, go, mia-table, 0.7, [mia-lane, mia-turn]], [64, pray], [94, sway], [160, go, mia-home, 0.7, [mia-turn, mia-lane]], [174, sway]] }
     ben: { body: child, figure: child-idle, mark: ben-home, walks: true, pushes: true, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3a78c2", shoes: "#3a2a20" },
-      party: [[0, hop, b], [4, line, 3], [46, hop], [64, cross, latin], [70, pray], [94, sit, sit-cross], [128, clap], [140, hop, b], [160, sway], [176, hop, b]] }
+      party: [[0, hop, b], [4, chain, 3], [46, hop], [64, cross, latin], [70, pray], [94, sit, sit-cross], [128, clap], [140, hop, b], [160, sway], [176, hop, b]] }
     zoe: { body: child-girl, figure: child-girl-idle, mark: zoe-home, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a8a", shoes: "#3a2a20" },
-      party: [[0, hop, b], [4, line, 4], [46, hop], [64, cross], [70, pray], [94, sway], [108, look], [128, hop], [144, clap], [160, twirl], [176, sway]] }
+      party: [[0, hop, b], [4, chain, 4], [46, hop], [64, cross], [70, pray], [94, sway], [108, look], [128, hop], [144, clap], [160, twirl], [176, sway]] }
     ana: { body: child-girl, figure: child-girl-idle, mark: ana-home, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#d8609a", shoes: "#3a2a20" },
-      party: [[0, clap], [4, line, 5], [46, hop], [64, cross, latin], [70, pray], [88, go, ana-take, 0.8], [98, go, ana-give, 0.95, [lane-m, lane-l]], [116, go, ana-home, 0.85, [lane-l, lane-m, lane-r]], [134, sway], [144, hop], [160, clap], [176, hop]] }
+      party: [[0, clap], [4, chain, 5], [46, hop], [64, cross, latin], [70, pray], [88, go, ana-take, 0.8], [98, go, ana-give, 0.95, [lane-m, lane-l]], [116, go, ana-home, 0.85, [lane-l, lane-m, lane-r]], [134, sway], [144, hop], [160, clap], [176, hop]] }
     # Leo and Max wanted the same ball once; now they throw it to each other
     leo: { body: child, figure: child-idle, mark: toss-l, side: l, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8574a", shoes: "#3a2a20" },
       party: [[0, hop], [8, toss], [56, clap], [64, cross, latin], [70, pray], [94, sit, sit-cross], [130, hop], [150, toss], [178, hop]] }

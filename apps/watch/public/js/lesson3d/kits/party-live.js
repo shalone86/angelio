@@ -3,7 +3,7 @@
 //   SETS["live-party"]    the cloister of how-we-live.js on a golden afternoon: one long table with a flower garland, food from many lands, and an empty place kept for whoever
 //                           comes; Saint Francis in stone with his birds; two olive trees; swags of leaves and flowers. Marks: see MARKS. Shots: friar, wide, table.
 //   More words for `party:` in this set, all of them small kindnesses or games on the beat:
-//     [0, line, 1]        in the long dance, twice round a long ring before the table; the number is the place in RING below
+//     [0, chain, 1]        in the long dance, twice round a long ring before the table; the number is the place in RING below
 //     [0, sit]            sits down on the bench behind him (`bench: true`), or on the chair he stands at (`chair: true`)
 //     [0, toss]           throws the ball to the other one who tosses, and catches it (Leo and Max share it now)
 //     [0, water]          waters the flowers
@@ -162,7 +162,7 @@
     const direct = (name, s, tl, t, a) => {
       const c = a.spec; D.direct(name, s, tl, t, a); who[name] = a;
       const b = D.beat(), P = a.plan, sec = 60 / tl.loop.bpm; let i = P.length - 1; while (i > 0 && b < P[i].b0) i--; const g = P[i], x = b - g.b0, left = g.b1 - b, was = P[(i + P.length - 1) % P.length];
-      if (g.what === "line") {
+      if (g.what === "chain") {
         const p = inLine(g.arg, x, left), p2 = inLine(g.arg, Math.min(x + 0.4, g.b1 - g.b0), Math.max(0, left - 0.4)), p0 = inLine(g.arg, Math.max(0, x - 0.4), left + 0.4), kin = smooth(x / 3.5), kout = smooth(left / 2.5), w = kin * kout;
         const way = Math.atan2(p2[0] - p0[0], p2[1] - p0[1]); s.pos[0] = lerp(g.p0[0], p[0], w); s.pos[2] = lerp(g.p0[2], p[1], w); s.pos[1] = 0;
         s.face = turnTo(turnTo(was.f, way, smooth(x / 3)), g.f, smooth(1 - left / 3)); if (x > 0.3 && left > 0.3) s.walk = { phase: b * Math.PI }; if (c.pushes && w > 0.6) { s.pose = "hold-out"; s.carrying = true; } }
