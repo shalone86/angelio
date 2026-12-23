@@ -12,7 +12,7 @@ export const FRONT_Z = 34;
 export const CHURCH_STOP_Z = FRONT_Z - 20;
 // The parish church's solid walls (road.js draws it with its doors at the church's z): 19 to each side of the road's
 // middle, from just in front of the doors (pillars) back 26. The runner can't walk into it; the steps in front are fine.
-export const CHURCH = { halfW: 19, front: 0.7, back: 26 };
+export const CHURCH = { halfW: 41, front: 0.7, back: 50 }; // his church, 2.5 times a house (town-houses.js CHURCH_SCALE)
 export const CREW_R = 2.2;
 /** Where a lone helper starts: beside the column's front corner, not in front of its middle where the cross and banners hid it. */
 export const RUNNER_START_X = 14;

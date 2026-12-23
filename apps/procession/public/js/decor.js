@@ -10,6 +10,8 @@ import { BANNER_DECOR, FX_MAX } from "./decor-banners.js";
 import { adventWeek } from "./season.js";
 
 export { TILE_LEN, STAGE_DECOR_IDS, BANNER_DECOR };
+/** How far his (big) church reaches back from its doors: the tiles there are hidden too. */
+export const CHURCH_DEEP = 54;
 export const TILES = 5;                                  // 5 x 48: from z +76 down to the haze
 const SPAN = TILES * TILE_LEN, TOP = -170;               // tile i sits at TOP + ((i * 48 + dist) mod SPAN)
 export const FOG = { near: 175, far: 330 };               // the haze starts further away, so the roadside stays crisp up the road
@@ -74,7 +76,7 @@ export function createDecor({ THREE, scene, procGroup = null, stageId = "town", 
     for (let i = 0; i < tileGroups.length; i++) {
       const z = TOP + ((i * TILE_LEN + off) % SPAN);
       tileGroups[i].position.z = z;
-      tileGroups[i].visible = churchZ == null || z + TILE_LEN < churchZ - 31 || z > churchZ + 9;
+      tileGroups[i].visible = churchZ == null || z + TILE_LEN < churchZ - CHURCH_DEEP || z > churchZ + 9;
       kits[i].update(time, dt);
     }
     procKit?.update(time, dt);

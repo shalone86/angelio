@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 const { createDecor, STAGE_DECOR_IDS, TILE_LEN, TILES } = await import("../public/js/decor.js");
 const { BEHIND_X } = await import("../public/js/decor-props.js");
-const { ROAD_HOUSES, HOUSE_SCALE, ROLE, CHURCHES, houseFaces, glassIds, isChurchDoor, churchGlass } = await import("../public/js/town-houses.js");
+const { ROAD_HOUSES, HOUSE_SCALE, ROLE, CHURCHES, CHURCH_SCALE, houseFaces, glassIds, isChurchDoor, churchGlass } = await import("../public/js/town-houses.js");
 const { readVox } = await import("../public/js/vox.js");
 
 const THREE = (() => { const m = { exports: {} }; new Function("module", "exports", fs.readFileSync(new URL("../public/vendor/three-r128.min.js", import.meta.url), "utf8"))(m, m.exports); return m.exports; })();
@@ -81,7 +81,7 @@ test("his churches end the procession: their gold doors come out of the model to
     const glass = churchGlass(n, glassIds(b), vox.palette); assert.ok(glass.length, `${n}'s glass`);
     const h = houseFaces(vox, { glass, skip });
     assert.ok(h.panes.length > 0 && h.faces.length > 1000);
-    assert.ok(D.h * (D.s ?? HOUSE_SCALE) > 8 * 0.96, `people fit through the ${n} doors`);
+    assert.ok(D.h * CHURCH_SCALE > 2 * 8 * 0.96, `people fit through the ${n} doors, twice over`);
   }
 });
 

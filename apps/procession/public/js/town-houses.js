@@ -19,8 +19,11 @@ export const HOUSE_SCALE = 0.9;
  * h, its colors, and the handles before it (layer y - 1, row hz, columns hx). `glass`: its glass color, where the file marks none. */
 export const CHURCHES = {
   "church-byzantine": { x0: 15, w: 8, y: 2, z0: 0, h: 9, colors: ["#f0c85a"], hz: 2, hx: [17, 20] }, // (as Jesus Is Risen! finds them: risen.js)
-  "lesson-latin-parish": { s: 1, x0: 16, w: 9, y: 3, z0: 1, h: 8, colors: ["#f0c85a", "#d2a53c"], hz: 4, hx: [19, 21], glass: "#c7d7ff" }, // (the-church.js parishVox)
+  "lesson-latin-parish": { x0: 16, w: 9, y: 3, z0: 1, h: 8, colors: ["#f0c85a", "#d2a53c"], hz: 4, hx: [19, 21], glass: "#c7d7ff" }, // (the-church.js parishVox)
 };
+/** How big a church voxel is on the road: 2.5 times a house's (his note, Dec 23: "The church building needs to be about 2 to 3 x
+ * bigger"). Both churches are 36 voxels wide, so about 81 across: the road and the houses on both sides. */
+export const CHURCH_SCALE = 2.25;
 export const CHURCH = "church-byzantine";
 export const CHURCH_DOOR = CHURCHES[CHURCH];
 /** Which of a church's voxels are its doors (and their handles), to leave out of its model. */

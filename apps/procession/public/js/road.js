@@ -10,7 +10,7 @@ import { MARCHERS, CREW } from "./crew.js";
 import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, stretchOf, isNight } from "./procession.js";
 import { flairById } from "./flair.js";
 import { crewFit, accessoryBoxes } from "./crew-fit.js";
-import { ROAD_HOUSES, CHURCHES, HOUSE_SCALE, houseFaces, glassIds, isChurchDoor, churchGlass } from "./town-houses.js";
+import { ROAD_HOUSES, CHURCHES, CHURCH_SCALE, HOUSE_SCALE, houseFaces, glassIds, isChurchDoor, churchGlass } from "./town-houses.js";
 import { createDecor } from "./decor.js";
 import { makeKit } from "./decor-kit.js"; // DECOR HOOK (part B): what each stage and banner brings to the road (decor.js)
 
@@ -179,18 +179,18 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   const churchGroup = new THREE.Group();
   churchGroup.visible = false;
   const churchRoofMat = new THREE.MeshLambertMaterial({ color: "#9c4338" });
-  block(86, 0.24, 38, 0, 0.20, -12, mat("#d8cfb9"), churchGroup); // limestone plaza apron
+  block(120, 0.24, 72, 0, 0.20, -24, mat("#d8cfb9"), churchGroup); // limestone plaza apron (under his big church)
   // his churches (town-houses.js CHURCHES), one or the other each time the procession nears the end (his wish, Dec 23), with their
   // gold doors on hinges; else the stand-in of boxes
   let doorPivots = [];
   const churchLooks = [];  // [{ name, g, doors }]
   for (const name of Object.keys(CHURCHES)) {
     const his = houses?.[name]; if (!his) continue;
-    const D = CHURCHES[name], S = D.s ?? HOUSE_SCALE, sx = his.w, sy = his.d, g = new THREE.Group();
+    const D = CHURCHES[name], S = CHURCH_SCALE, sx = his.w, sy = his.d, g = new THREE.Group();
     const fileX = (x) => (x - Math.floor(sx / 2)) * S, fileZ = (y) => (sy - 1 - y - Math.floor(sy / 2)) * S; // a voxel's near corner, from the file's numbers
     const doorFront = fileZ(D.y) + S, z0 = 0.2 - doorFront; // his doors stand where the old ones did (local z 0): the procession walks up to them
     const kit = makeKit({ THREE, group: g, id: "church-" + name });
-    const Y = 0.44; // (standing on the plaza)
+    const Y = 0.44 - D.z0 * S; // (on the plaza, its doorstep at the plaza: anything under the door goes under the ground)
     kit.townHouse(his, 0, z0, { s: S, pal: his.palette, lit: false, front: true, y: Y });
     kit.finish();
     const gold = mat(D.colors[0]), handle = mat("#b8892a"), x0 = fileX(D.x0), x1 = fileX(D.x0 + D.w), half = (x1 - x0) / 2, high = D.h * S, dz = z0 + fileZ(D.y) + S / 2, y0 = Y + D.z0 * S;
@@ -200,7 +200,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       pv.position.set(s < 0 ? x0 : x1, y0, dz);
       g.add(pv);
       block(half, high, S, -s * half / 2, 0, 0, gold, pv);
-      block(S, S, S * 0.8, -s * (half - S * 1.5), (D.hz - D.z0) * S, S * 0.9, handle, pv); // his handles, one each
+      block(1.0, 1.0, 0.8, -s * (half - S * 1.5), (D.hz - D.z0) * S, S / 2 + 0.4, handle, pv); // his handles, one each
       return { pv, s };
     });
     g.visible = false; churchGroup.add(g); churchLooks.push({ name, g, doors });
@@ -260,8 +260,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       churchGroup.add(halo);
     }
   }
-  const churchLight = new THREE.PointLight("#ffd075", 0, 48, 1.4);
-  churchLight.position.set(0, 7, 3);
+  const churchLight = new THREE.PointLight("#ffd075", 0, 80, 1.4);
+  churchLight.position.set(0, 14, 6);
   churchGroup.add(churchLight);
   let churchDoorOpen = 0, churchNow = churchLooks[0]?.name ?? null;
   scene.add(churchGroup);
