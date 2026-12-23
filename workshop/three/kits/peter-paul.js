@@ -4,7 +4,8 @@
 //   SETS["peter-keys"]       the-church.js `keys-hill` with one shot more (card).
 //   SETS["peters-square"]    the-church.js `rome-square` with one shot more (card).
 //   SETS["damascus-road"]    the road to Damascus (Acts 9:1-19): golden fields, orchards and palms, the white city with its gate, snowy Mount
-//                            Hermon. Marks: paul-in, paul, with-in-1, with-in-2, with-1, with-2 (the men who traveled with him), risen (in the
+//                            Hermon. Marks: paul-in, paul, with-in-1, with-in-2, with-1, with-2 (the men who traveled with him), helper-in, helper
+//                            (Ananias, who comes from the city; he starts outside the picture), risen (in the
 //                            light). Shots: wide, card. Part damascus.light: the land grows dim and the light from heaven shines down.
 //                            Part damascus.blind: the eyes of the man at the mark `paul` are shut.
 //   SETS["paul-harbor"]      a harbor of the Mediterranean: a stone quay, a Roman trading ship, a town on the hill across the bay with a temple
@@ -179,7 +180,7 @@
     const cloud = fineLayer(0.05); for (const [x, y, z, r] of [[0, 0, 0, 0.4], [-0.42, -0.04, 0.02, 0.28], [0.44, -0.03, 0.0, 0.3], [-0.2, 0.0, 0.24, 0.26], [0.24, 0.0, 0.24, 0.25], [0.74, -0.06, 0, 0.18], [-0.7, -0.07, 0.02, 0.18]]) cloud.ball(RX + x, RY - 0.27 + y, RZ + z, r, r * 0.42, r * 0.7, (a, b, c) => pick(["#ffffff", "#fff8ea", "#fdf2dc"], a >> 1, b >> 1, c >> 1), 0.12);
     const puff = cloud.mesh(THREE, { cast: false, recv: false, mat: { emissive: new THREE.Color("#8a7a58"), transparent: true, opacity: 0.94 } }); scene.add(puff);
     const birds = critters ? critters(THREE, scene, [{ is: "bird-c", from: [-8, 3.9, -6], to: [8, 4.6, -7], first: 1, every: 24 }]) : () => {};
-    let light = 0, blind = 0, man = null; const marks = { "paul-in": at(-4.9, 0.32, 1.5), paul: at(-0.85, 0.32, 0.85), "with-in-1": at(-6.3, -0.35, 1.5), "with-in-2": at(-7.5, 0.1, 1.5), "with-1": at(-2.05, -0.95, 0.7), "with-2": at(-3.0, -0.65, 0.85), risen: at(RX, RZ, -0.38, RY) };
+    let light = 0, blind = 0, man = null; const marks = { "paul-in": at(-4.9, 0.32, 1.5), paul: at(-0.85, 0.32, 0.85), "with-in-1": at(-6.3, -0.35, 1.5), "with-in-2": at(-7.5, 0.1, 1.5), "with-1": at(-2.05, -0.95, 0.7), "with-2": at(-3.0, -0.65, 0.85), "helper-in": at(5.6, 0.3, -1.5), helper: at(0.27, 0.36, -0.95), risen: at(RX, RZ, -0.38, RY) };
     return {
       marks, solids: [[-4.9, -2.9, 0.5, 0.5, 2]], solidNames: ["the olive tree"],
       shots: { wide: { pos: [-0.1, 1.72, 5.9], look: [-0.1, 1.28, -1.0] }, card: { pos: [-0.1, 1.72, 6.1], look: [0.0, 1.5, -1.0] } },
