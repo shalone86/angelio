@@ -1,0 +1,407 @@
+# "How We Celebrate" lesson 30, a 3D click-along (Dec 2026). It cuts away to Forgiveness Vespers, a clean kitchen on Clean Monday,
+# a weekday service with the Prayer of Saint Ephrem and its prostrations, and the Liturgy of the Presanctified Gifts.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "Clean Monday and Great Lent"
+slug: clean-monday-and-great-lent
+status: draft
+course: celebrate-3d
+number: 30
+excerpt: >-
+  How Byzantine Catholics begin the Great Fast: forgiving each other, Clean Monday, and a deep bow to the ground. For kids.
+watch_id: clean-monday-and-great-lent-3d
+seasons: [lent]
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, lent-easter, icon-screen, clean-monday]
+kicker: How We Celebrate · Lent
+voice: { speaker: "qwen:presenter-woman", respell: { Pascha: Paska, Presanctified: Pre-sanctified } }   # the Warm woman: one host for the whole series
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "Clean Monday"
+  title: "and Great Lent"
+  cam: [0.0, 0.32, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: man-beard-prostrate, size: 0.95, pos: [-0.8, 0, 0.3], face: 1.35, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    - { kit: christ-icon, scale: 1.7, pos: [1.0, 0, -0.1], face: -0.4 }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child, figure: child-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#6a4a9a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f8a7a", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#f0a032", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "The Great Fast", hidden: true }
+  away:
+    vespers:
+      set: forgiveness-vespers
+      cast:
+        pr-v: { body: man-beard, figure: east-priest-phelonion-idle, poses: { sheet: east-priest-prostrate-poses }, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-v, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#4a2a5a" } }
+        v-dad: { body: man-beard, figure: man-beard-idle, poses: { sheet: man-beard-prostrate-poses }, mark: dad-v, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        v-son: { body: child, figure: child-idle, poses: { sheet: child-prostrate-poses }, mark: son-v, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8a030", shoes: "#3a2a20" } }
+        v-sis1: { body: child-girl, figure: child-girl-idle, poses: { sheet: child-girl-prostrate-poses }, mark: sis-a, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4a86b8", shoes: "#3a2a20" } }
+        v-sis2: { body: child-girl, figure: child-girl-idle, poses: { sheet: child-girl-prostrate-poses }, mark: sis-b, recolor: { "#3399cc": skin }, look: { hair: "#a85a2c", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c84a6a", shoes: "#3a2a20" } }
+        v-man: { body: man, figure: man-idle, poses: { sheet: man-prostrate-poses }, mark: back-1, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#8a3a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        v-mom: { body: woman, figure: woman-idle, poses: { sheet: woman-prostrate-poses }, mark: back-2, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#6a7a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        v-gran: { body: grandmother, figure: grandmother-idle, mark: back-3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#c89060", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    kitchen:
+      set: clean-kitchen
+      cast:
+        k-mom: { body: woman, figure: woman-idle, mark: mom-start, pose: hold-wide, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f7a9a", belt: "#f4ead0", shoes: "#3a2a20" } }
+        k-dad: { body: man, figure: man-idle, mark: dad-k, recolor: { "#3399cc": skin }, look: { hair: "#6a3a1c", eyes: "#2a1a10", skin: "#e2b085", shirt: "#c8683a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        k-bro: { body: child, figure: child-idle, mark: bro, pose: hold-left, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f8ac0", shoes: "#3a2a20" } }
+        k-sis: { body: child-girl, figure: child-girl-idle, mark: sis-k, recolor: { "#3399cc": skin }, look: { hair: "#a85a2c", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e8b83a", shoes: "#3a2a20" } }
+    pray:
+      set: fast-prayer
+      cast:
+        pr-w: { body: man-beard, figure: east-priest-phelonion-idle, poses: { sheet: east-priest-prostrate-poses }, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-w, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#4a2a5a" } }
+        p1: { body: woman, figure: woman-idle, poses: { sheet: woman-prostrate-poses }, mark: w1, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a6a2a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p2: { body: man, figure: man-idle, poses: { sheet: man-prostrate-poses }, mark: w5, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f8a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p3: { body: child-girl, figure: child-girl-idle, poses: { sheet: child-girl-prostrate-poses }, mark: w3, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e8574a", shoes: "#3a2a20" } }
+        p4: { body: man-beard, figure: man-beard-idle, poses: { sheet: man-beard-prostrate-poses }, mark: w4, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p6: { body: child, figure: child-idle, poses: { sheet: child-prostrate-poses }, mark: w2, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#f0b632", shoes: "#3a2a20" } }
+        p7: { body: woman, figure: woman-idle, poses: { sheet: woman-prostrate-poses }, mark: w6, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e2b085", dress: "#3f7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    gifts:
+      set: presanctified
+      cast:
+        pr-g: { body: man-beard, figure: east-priest-phelonion-idle, pose: hold-close, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-g, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#4a2a5a" } }
+        g-cloth: { body: child, figure: child-idle, pose: hold-wide, mark: cloth-l, recolor: { "#3399cc": skin }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#d4b04a", shoes: "#3a2a20" } }
+        g1: { body: man-beard, figure: man-beard-idle, pose: arms-crossed, mark: taker, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g2: { body: child-girl, figure: child-girl-idle, pose: arms-crossed, mark: line-1, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#e8574a", shoes: "#3a2a20" } }
+        g3: { body: woman, figure: woman-idle, pose: arms-crossed, mark: line-2, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#c8883a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g4: { body: man, figure: man-idle, pose: pray-standing, mark: line-3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#5a7a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g5: { body: man, figure: old-man-idle, pose: arms-crossed, mark: line-4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g6: { body: woman, figure: woman-idle, pose: pray-standing, mark: line-5, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4a6a9a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g7: { body: child, figure: child-idle, pose: arms-crossed, mark: line-6, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Forgiveness
+  - id: lead-1
+    say: "Roman Catholics begin Lent with ashes. So how do Byzantine Catholics begin? With forgiveness! It's Sunday evening, and everyone comes to church for Vespers, the evening prayer. An Eastern Catholic catechism calls this"
+    cues:
+      - { at: 0, camera: dad, card: none, dad: wave, kid: wave }
+      - { at: So how do, dad: hands-back, kid: { pose: think, head: up-left } }
+      - { at: "It's Sunday", go: vespers, camera: enter, pr-v: pray-standing, v-dad: cross-east, v-gran: cross-east }
+      - { at: Vespers, v-man: cross-east, v-sis2: cross-east }
+      - { at: An Eastern, camera: card, ease: 4, pr-v: stand, v-dad: stand, v-gran: stand, v-man: stand, v-sis2: stand }
+
+  - id: quote-1
+    say: "the first step in repentance—mutual forgiveness."
+    quote: { cite: "Christ – Our Pascha 568", highlight: "mutual forgiveness" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: "Mutual means we do it for each other. Look, even the priest bows down and asks for forgiveness! Then moms and dads, brothers and sisters. Forgive me, a sinner! God forgives, and I forgive."
+    cues:
+      - { at: 0, camera: faces, ease: 5 }
+      - { at: even the priest, pr-v: sit }
+      - { at: Then moms, pr-v: stand, v-dad: { walk: dad-turn }, v-son: { walk: son-turn }, v-sis1: { walk: sis-a-turn }, v-sis2: { walk: sis-b-turn }, v-man: { walk: back-1-turn }, v-mom: { walk: back-2-turn }, v-gran: { pose: pray-standing, head: ahead } }
+      - { at: Forgive me, v-dad: sit, v-sis1: sit, v-man: sit }
+      - { at: God forgives, v-dad: stand, v-sis1: stand, v-man: stand, v-son: sit, v-sis2: sit, v-mom: sit }
+      - { at: and I forgive, v-son: stand, v-sis2: stand, v-mom: stand }
+
+  - id: begin
+    say: "How does the Great Fast begin? With a race, by forgiving each other, or with a big cake?"
+    ask:
+      choose:
+        - { text: "With a race", say: "With a race" }
+        - { text: "By forgiving each other", say: "by forgiving each other" }
+        - { text: "With a big cake", say: "with a big cake" }
+      answer: 2
+      recap: { say: "How does the Great Fast begin? With a race, by forgiving each other, or with a big cake?", q: "How does the Great Fast begin?", cues: [{ at: 0, dad: hands-back, kid: think }, { at: or with, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }
+
+  # 2. Clean Monday
+  - id: lead-2
+    say: "By forgiving each other! The next morning is Clean Monday, the first day of the Great Fast. The cheese and the eggs are all finished. The kitchen is clean. But the Church wants our hearts to be clean too. True fasting means"
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: The next morning, go: kitchen, camera: wide, holds: { beans: k-mom, apple: k-bro }, k-mom: { walk: mom-k, pose: hold-wide }, k-dad: hands-back }
+      - { at: The cheese, k-mom: stand, holds: { beans: none } }
+      - { at: The kitchen, k-dad: { head: right }, k-sis: { head: left } }
+      - { at: But the Church, k-mom: hands-back, k-dad: { pose: stand, head: ahead } }
+
+  - id: quote-2
+    say: "to put away all evil, to control the tongue, to resist anger."
+    quote: { cite: "Christ – Our Pascha 569", highlight: "to control the tongue" }
+    cues:
+      - { at: 0, card: quote, k-sis: { pose: point, head: ahead } }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: "To control the tongue means, no mean words! So Byzantine Catholics put away meat and cheese. And they put away meanness, too. That is the hardest fast of all, and God helps us."
+    cues:
+      - { at: 0, camera: table, ease: 5, k-bro: { head: left }, k-sis: stand }
+      - { at: no mean words, k-bro: { head: down } }
+      - { at: So Byzantine, k-mom: point }
+      - { at: And they put, k-bro: { head: right }, k-mom: stand }
+      - { at: meanness, k-sis: hold-one, holds: { apple: k-sis } }
+      - { at: That is, k-bro: { pose: wave, head: ahead }, k-dad: wave }
+
+  - id: away
+    say: "What else do we put away in the Great Fast? Mean words, our toothbrush, or our socks?"
+    ask:
+      choose:
+        - { text: "Mean words", say: "Mean words" }
+        - { text: "Our toothbrush", say: "our toothbrush" }
+        - { text: "Our socks", say: "our socks" }
+      answer: 1
+      recap: { say: "What else do we put away in the Great Fast? Mean words, our toothbrush, or our socks?", q: "What else do we put away in the Great Fast?", cues: [{ at: 0, dad: think, kid: hands-back }, { at: or our socks, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }
+
+  # 3. A deep bow
+  - id: lead-3
+    say: "Mean words! Now watch what happens in church. On weekdays in the Great Fast, everyone prays a very old prayer, called the Prayer of Saint Ephrem. It starts, O Lord and Master of my life! And it ends"
+    cues:
+      - { at: 0, camera: wide, dad: point, kid: stand }
+      - { at: On weekdays, go: pray, camera: wide, pr-w: pray-standing, p1: pray-standing, p3: pray-standing, p6: pray-standing }
+      - { at: It starts, camera: card, ease: 5 }
+
+  - id: quote-3
+    say: "Let me see my own sins and not judge my brothers and sisters."
+    quote: { cite: "Prayer of Saint Ephrem", highlight: "see my own sins" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 1.11, pr-w: cross-east, p3: cross-east, p4: cross-east }
+      - { at: 1.36, p1: cross-east, p2: cross-east, p6: cross-east, p7: cross-east }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: "And then, everyone bows all the way down, until their foreheads touch the floor! This is called a prostration. Would you like to try? Make the Sign of the Cross. Kneel down. Bow low. Now stand up again! Even our bodies can say, I'm sorry, Lord. I love you."
+    cues:
+      - { at: 0, camera: bow, ease: 5 }
+      # two prostrations together, step by step; everyone a breath after the priest (seconds, so that each one can be a little later)
+      - { at: 0.28, pr-w: kneel }
+      - { at: 0.4, p3: kneel }
+      - { at: 0.46, p4: kneel }
+      - { at: 0.5, p1: kneel }
+      - { at: 0.54, p7: kneel }
+      - { at: 0.58, p2: kneel }
+      - { at: 0.62, p6: kneel }
+      - { at: 1.48, pr-w: bless }
+      - { at: 1.6, p3: bless }
+      - { at: 1.66, p4: bless }
+      - { at: 1.7, p1: bless }
+      - { at: 1.74, p7: bless }
+      - { at: 1.78, p2: bless }
+      - { at: 1.82, p6: bless }
+      - { at: 2.33, pr-w: peek }
+      - { at: 2.45, p3: peek }
+      - { at: 2.51, p4: peek }
+      - { at: 2.55, p1: peek }
+      - { at: 2.59, p7: peek }
+      - { at: 2.63, p2: peek }
+      - { at: 2.67, p6: peek }
+      - { at: 5.34, pr-w: bless }
+      - { at: 5.46, p3: bless }
+      - { at: 5.52, p4: bless }
+      - { at: 5.56, p1: bless }
+      - { at: 5.6, p7: bless }
+      - { at: 5.64, p2: bless }
+      - { at: 5.68, p6: bless }
+      - { at: 6.09, pr-w: kneel }
+      - { at: 6.21, p3: kneel }
+      - { at: 6.27, p4: kneel }
+      - { at: 6.31, p1: kneel }
+      - { at: 6.35, p7: kneel }
+      - { at: 6.39, p2: kneel }
+      - { at: 6.43, p6: kneel }
+      - { at: 6.89, pr-w: stand }
+      - { at: 7.01, p3: stand }
+      - { at: 7.07, p4: stand }
+      - { at: 7.11, p1: stand }
+      - { at: 7.15, p7: stand }
+      - { at: 7.19, p2: stand }
+      - { at: 7.23, p6: stand }
+      - { at: 7.96, pr-w: cross-east }
+      - { at: 8.08, p3: cross-east }
+      - { at: 8.14, p4: cross-east }
+      - { at: 8.18, p1: cross-east }
+      - { at: 8.22, p7: cross-east }
+      - { at: 8.26, p2: cross-east }
+      - { at: 8.3, p6: cross-east }
+      - { at: 10.71, pr-w: kneel }
+      - { at: 10.83, p3: kneel }
+      - { at: 10.89, p4: kneel }
+      - { at: 10.93, p1: kneel }
+      - { at: 10.97, p7: kneel }
+      - { at: 11.01, p2: kneel }
+      - { at: 11.05, p6: kneel }
+      - { at: 11.52, pr-w: bless }
+      - { at: 11.64, p3: bless }
+      - { at: 11.7, p4: bless }
+      - { at: 11.74, p1: bless }
+      - { at: 11.78, p7: bless }
+      - { at: 11.82, p2: bless }
+      - { at: 11.86, p6: bless }
+      - { at: 12.27, pr-w: peek }
+      - { at: 12.39, p3: peek }
+      - { at: 12.45, p4: peek }
+      - { at: 12.49, p1: peek }
+      - { at: 12.53, p7: peek }
+      - { at: 12.57, p2: peek }
+      - { at: 12.61, p6: peek }
+      - { at: 13.63, pr-w: bless }
+      - { at: 13.75, p3: bless }
+      - { at: 13.81, p4: bless }
+      - { at: 13.85, p1: bless }
+      - { at: 13.89, p7: bless }
+      - { at: 13.93, p2: bless }
+      - { at: 13.97, p6: bless }
+      - { at: 14.33, pr-w: kneel }
+      - { at: 14.45, p3: kneel }
+      - { at: 14.51, p4: kneel }
+      - { at: 14.55, p1: kneel }
+      - { at: 14.59, p7: kneel }
+      - { at: 14.63, p2: kneel }
+      - { at: 14.67, p6: kneel }
+      - { at: 15.08, pr-w: stand }
+      - { at: 15.2, p3: stand }
+      - { at: 15.26, p4: stand }
+      - { at: 15.3, p1: stand }
+      - { at: 15.34, p7: stand }
+      - { at: 15.38, p2: stand }
+      - { at: 15.42, p6: stand }
+      - { at: 16.1, pr-w: pray-standing }
+      - { at: 16.22, p3: pray-standing }
+      - { at: 16.28, p4: pray-standing }
+      - { at: 16.32, p1: pray-standing }
+      - { at: 16.36, p7: pray-standing }
+      - { at: 16.4, p2: pray-standing }
+      - { at: 16.44, p6: pray-standing }
+
+  - id: bow
+    say: "What is a prostration? A kind of soup, a long song, or a deep bow to the ground?"
+    ask:
+      choose:
+        - { text: "A kind of soup", say: "A kind of soup" }
+        - { text: "A long song", say: "a long song" }
+        - { text: "A deep bow to the ground", say: "a deep bow to the ground" }
+      answer: 3
+      recap: { say: "What is a prostration? A kind of soup, a long song, or a deep bow to the ground?", q: "What is a prostration?", cues: [{ at: 0, dad: stand, kid: think }, { at: or a deep, s1: stand }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: think }
+
+  # 4. Food for the road
+  - id: lead-4
+    say: "A deep bow to the ground! The Great Fast is a long road, and Jesus gives us food for it. On many Wednesday and Friday evenings, Byzantine Catholics come to Holy Communion. They receive"
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: The Great Fast, dad: point, kid: hands-back }
+      - { at: On many, go: gifts, camera: gifts, holds: { chalice: pr-g, red-cloth: g-cloth } }
+
+  - id: quote-4
+    say: "the Holy Gifts that were consecrated the previous Sunday."
+    quote: { cite: "Christ – Our Pascha 394", highlight: "the Holy Gifts" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: "On Sunday, the bread and wine became the Body and Blood of Jesus. The priest keeps some for the days of fasting. It's called the Liturgy of the Presanctified Gifts. Presanctified means, already made holy. Jesus is our strength! And the road leads all the way to Pascha, to Easter."
+    cues:
+      - { at: 0, g4: { head: down } }
+      - { at: "It's called", g4: { head: ahead }, g6: cross-east }
+      - { at: Presanctified means, g6: pray-standing }
+      - { at: Jesus is our, g4: cross-east }
+      - { at: And the road, g4: arms-crossed, g6: arms-crossed }
+
+  - id: road
+    say: "Where does the road of the Great Fast lead? To a castle, to Pascha, or to the moon?"
+    ask:
+      choose:
+        - { text: "To a castle", say: "To a castle" }
+        - { text: "To Pascha", say: "to Pascha" }
+        - { text: "To the moon", say: "to the moon" }
+      answer: 2
+      recap: { say: "Where does the road of the Great Fast lead? To a castle, to Pascha, or to the moon?", q: "Where does the road of the Great Fast lead?", cues: [{ at: 0, dad: hands-back, kid: stand }, { at: or to the, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: hands-back, kid: think }
+
+  - id: teach
+    say: "To Pascha! Now you're the teacher. Your class asks, what do we do in the Great Fast? We stay home and sleep, we forget to pray, or we forgive, fast, and pray?"
+    ask:
+      choose:
+        - { text: "We stay home and sleep.", say: "We stay home and sleep" }
+        - { text: "We forget to pray.", say: "we forget to pray" }
+        - { text: "We forgive, fast, and pray!", say: "we forgive, fast, and pray" }
+      answer: 3
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? For Byzantine Catholics, the Great Fast begins on a Monday."
+        q: "True or false? For Byzantine Catholics, the Great Fast begins on a Monday."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: on a Monday, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: We stay, camera: board, s1: think, kid: { head: up } }
+
+  - id: taught
+    say: "Your class learned it! You're a great teacher."
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: wave }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: "Let's remember! Five quick questions."
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: stand, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: "Great remembering! Is there someone you can forgive today? God forgives, and you can too. See you next time!"
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: Is there, dad: point, kid: think }
+      - { at: God forgives, dad: stand, kid: hands-back }
+      - { at: See you, dad: wave, kid: wave }
+
+sources:
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+  - { id: mci, label: "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): The Great Fast", url: "https://mci.archpitt.org/liturgy/Great_Fast.html" }
+
+claims:
+  - says: Byzantine Catholics begin the Great Fast by asking each other for forgiveness, priest and people, at Vespers on Sunday evening.
+    in: [lead-1, quote-1, explain-1, begin]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 568", text: "Church calls us to take the first step in repentance—mutual forgiveness." }
+      - { from: mci, cite: The Great Fast, text: "ceremony of mutual forgiveness between priest and people" }
+    note: The words people say to each other, and how low they bow, differ from parish to parish.
+  - says: The Great Fast begins on Clean Monday, a strict fast day. True fasting is also putting away evil, mean words and anger.
+    in: [lead-2, quote-2, explain-2, away, teach]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 569", text: "to put away all evil, to control the tongue, to resist anger" }
+      - { from: mci, cite: The Great Fast, text: "a day of exceptionally strict fasting" }
+    note: The quoted words are Saint Basil the Great's. How much a family gives up differs, and children are not told to go without food.
+  - says: On weekdays of the Great Fast the Prayer of Saint Ephrem is prayed with prostrations, deep bows to the ground.
+    in: [lead-3, quote-3, explain-3, bow]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha, Prayer of Saint Ephrem", text: "O Lord and Master of my life!" }
+      - { from: cop, cite: "Christ – Our Pascha, Prayer of Saint Ephrem", text: "Let me see my own sins and not judge my brothers and sisters" }
+      - { from: cop, cite: "Christ – Our Pascha, Prayer of Saint Ephrem", text: "During the Great Fast we recite this penitential prayer with prostrations" }
+      - { from: mci, cite: The Great Fast, text: "recited by the clergy and faithful at the weekday services in the Church's fasts" }
+  - says: On Wednesday and Friday evenings the faithful may receive Holy Communion consecrated the Sunday before, at the Liturgy of the Presanctified Gifts.
+    in: [lead-4, quote-4, explain-4, road]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 394", text: "the faithful partake of the Holy Gifts that were consecrated the previous Sunday" }
+      - { from: cop, cite: "Christ – Our Pascha 394", text: "It is customary to celebrate the Liturgy of the Presanctified Gifts on the Wednesdays and Fridays" }
+    note: Not every parish has it on both days, so the lesson says "many".
