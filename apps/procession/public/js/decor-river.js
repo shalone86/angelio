@@ -9,8 +9,10 @@
 // Water is low flat patches in speckled blues (darker in the middle, lighter at the edges) with glints that drift downstream
 // (toward the procession, +z). Nothing is dug down: road.js's grass is solid at y 0, so the water lies on it and the banks rise
 // instead (the far bank is FB_Y up, the quay has a kerb), which is what makes it read as lower than the land.
+// The houses are his town houses (town-houses.js, two to a tile on each bank) once they have loaded; until then box houses stand in.
 // The road's rules (decor-props.js) hold: only flat patches on the tarmac and the lamps' strip, nothing past the tile's ends.
 import { VERGE_X, onlooker, bunting, lantern } from "./decor-props.js";
+import { ROAD_HOUSES, HOUSE_SCALE, housePalette } from "./town-houses.js";
 
 const TL = 48;                 // the tile's length (decor-stages.js TILE_LEN)
 const WY = 0.1;                // the water's patches (0.04 thick, so the surface is at 0.14)
@@ -109,6 +111,22 @@ function townHouse(k, x, y, z, { face = 1, w = 12, d = 12, h = 13, wall, roof, t
   k.S(1.6, rows * 1.05 + 2.2, 1.6, x - face * w * 0.18, y + 1 + h, cz, "#8a4a3a"); k.S(2.0, 0.4, 2.0, x - face * w * 0.18, y + 1 + h + rows * 1.05 + 2.2, cz, "#6b3a2e");
 }
 
+/** Are his town houses here (loaded)? */
+const hasHis = (k) => !!k.houses && ROAD_HOUSES.some((n) => k.houses[n]);
+/** One of his town houses, its front (door) at frontX toward the road, standing on y, its middle at z along the road, no longer
+ *  along the road than `room`. Colors from the stage's lists. Gives how long it is along the road (0 if none fits). */
+function hisHouse(k, frontX, y, z, room, { wall, roof, door, lit = false } = {}) {
+  const side = frontX < 0 ? -1 : 1, fits = ROAD_HOUSES.map((n) => k.houses[n]).filter((m) => m && m.w * HOUSE_SCALE <= Math.min(room, 2 * Math.min(z + 1, TL + 1 - z)));
+  if (!fits.length) return 0;
+  const m = k.pick(fits), pal = housePalette(m.palette, { wall: wall ?? k.pick(WALLS), roof: (roof ?? k.pick(ROOFS))[0], door: door ?? k.pick(["#6b3f24", "#3f6f8f", "#8a3b2a", "#3d7a4a"]) });
+  return k.townHouse(m, frontX + side * (m.d * HOUSE_SCALE / 2), z, { s: HOUSE_SCALE, pal, lit, y })[1];
+}
+/** The far bank's houses: his (`his`: [[z, room, colors]]) or, until they load, box ones (`boxes`: [[z, d, colors]]). */
+function farHouses(k, T, boxes, his = [[12, 23.5], [36, 23.5]]) {
+  if (hasHis(k)) for (const [z, room, o] of his) hisHouse(k, -(FX + 8), FB_Y, z, room, { lit: T.night, ...o });
+  else for (const [z, d, o] of boxes) townHouse(k, -(FX + 14), FB_Y, z, { face: 1, w: 12, d, h: k.pick([12, 13, 14, 15]), lit: T.night, ...o });
+}
+
 /** A round leafy tree: a trunk and a crown of several blocks in three greens. */
 function leafy(k, x, y, z, h = 10) {
   k.S(1.3, h * 0.5, 1.3, x, y, z, "#6b4426"); k.S(0.6, h * 0.3, 0.6, x + 0.5, y, z + 0.4, "#7a5030");
@@ -189,8 +207,15 @@ function river(k, z0, z1, { wild = false } = {}) {
 }
 
 /** The town on the right: two rows of houses (the front row facing the road), with trees. `skip`: [z0, z1] spans kept free. */
-function rightTown(k, T, spots, { back = true } = {}) {
+function rightTown(k, T, spots, { back = true, his = [[12, 23.5], [36, 23.5]], taken = [] } = {}) {
   const shops = ["#d9403a", "#2ba6a4", "#e0a52a", "#3d7a4a"];
+  if (hasHis(k)) { // his town houses, two to a tile, a garden between and trees behind
+    const used = his.map(([z, room]) => { const L = hisHouse(k, 39, 0, z, room, { lit: T.night }); return [z - L / 2, z + L / 2]; }).filter(([a, b]) => b > a).concat(taken).sort((p, q) => p[0] - q[0]);
+    let from = 0.4;
+    for (const [a0, a1] of [...used, [TL - 0.4, TL]]) { if (a0 - from > 1.5) gardenGap(k, from, a0); from = Math.max(from, a1); }
+    if (back) for (const z of [8, 24, 40]) leafy(k, k.R(60, 66), 0, z + k.R(-3, 3), k.R(9, 13));
+    return;
+  }
   spots.forEach(([z, d, kind]) => {
     if (kind === "tree") { leafy(k, 43, 0, z, k.R(9, 11)); if (k.rnd() < 0.6) leafy(k, 49, 0, z + k.R(-3, 3), k.R(8, 10)); return; }
     const h = k.pick([12, 13, 14, 15]);
@@ -233,35 +258,41 @@ export function riverTown(k, T, { pavers, edgeLines }) {
   let mid = false;
 
   if (v === 0) { // ── the canal under the road ──
-    const C0 = 17, C1 = 31;
+    const C0 = 20.6, C1 = 29.4, CZ = (C0 + C1) / 2; // (narrow enough for one of his houses on each side of it)
     for (const s of [-1, 1]) for (const z of [C0, C1]) { k.S(1.4, 2.6, 1.6, s * 37.2, 0, z, "#c9c1ae"); k.S(1.8, 0.5, 2.0, s * 37.2, 2.6, z, k.pick(COPE)); } // the bridge's end posts
     for (const s of [-1, 1]) { k.S(1.0, 2.2, C1 - C0 - 1.6, s * 37.2, 0, (C0 + C1) / 2, "#d4ccb9"); k.S(1.3, 0.4, C1 - C0 - 1.6, s * 37.2, 2.2, (C0 + C1) / 2, "#e4ddcc"); } // the parapets
     // the canal on the right, between stone walls, out to the far houses; a little plank bridge over it further in
-    water(k, 37.8, 120, C0 + 1.2, C1 - 1.2, { cw: 2.4, cd: 2.3, deep: (x, z) => 1 - Math.abs((z - 24) / 5.6) ** 2, shadeAt: (x, z) => z < C0 + 2.4 });
+    water(k, 37.8, 120, C0 + 1.2, C1 - 1.2, { cw: 2.4, cd: 2.3, deep: (x, z) => 1 - Math.abs((z - CZ) / ((C1 - C0) / 2 - 1.2)) ** 2, shadeAt: (x, z) => z < C0 + 2.4 });
     for (const [z, f] of [[C0, 1], [C1, -1]]) { k.S(120 - 38.4, 1.4, 1.2, (38.4 + 120) / 2, 0, z + f * 0.6, k.pick(STONE)); k.S(120 - 38.4, 0.35, 1.5, (38.4 + 120) / 2, 1.4, z + f * 0.6, k.pick(COPE)); }
     for (let x = 41; x < 118; x += 2.4) for (const z of [C0, C1]) k.S(0.2, 1.3, 0.2, x, 1.75, z + (z === C0 ? 0.6 : -0.6), IRON);
-    for (let x = 72; x < 80; x += 1.1) k.S(1.0, 0.4, C1 - C0, x, 1.5, 24, k.pick(["#a8703b", "#9a6434", "#b47a42"])); // the plank bridge
+    for (let x = 72; x < 80; x += 1.1) k.S(1.0, 0.4, C1 - C0, x, 1.5, CZ, k.pick(["#a8703b", "#9a6434", "#b47a42"])); // the plank bridge
     for (const z of [C0 + 0.4, C1 - 0.4]) k.S(8.4, 0.3, 0.3, 76, 3.0, z, "#6b4a2a");
-    rowboat(k, 96, 24.5, { hull: "#3f8f6a", len: 6 });
+    rowboat(k, 96, CZ, { hull: "#3f8f6a", len: 6 });
     glints(k, 3, 40, 118, C0 + 2, C1 - 2, { along: "x", dir: -1, speed: 2.4 });
-    rightTown(k, T, [[8, 12, "shop"], [40, 12, "house"]], { back: false });
-    townHouse(k, 66, 0, 8, { face: -1, w: 13, d: 12, h: 16, lit: T.night, boxes: false }); townHouse(k, 66, 0, 40, { face: -1, w: 13, d: 12, h: 13, lit: T.night, boxes: false });
+    rightTown(k, T, [[8, 12, "shop"], [40, 12, "house"]], { back: false, his: [[C0 / 2, C0 - 0.6], [(C1 + TL) / 2, TL - C1 - 0.4]], taken: [[C0 - 0.6, C1 + 0.6]] });
+    if (!hasHis(k)) { townHouse(k, 66, 0, 8, { face: -1, w: 13, d: 12, h: 16, lit: T.night, boxes: false }); townHouse(k, 66, 0, 40, { face: -1, w: 13, d: 12, h: 13, lit: T.night, boxes: false }); }
+    else for (const z of [8, 40]) leafy(k, k.R(62, 68), 0, z, k.R(9, 12));
     // on the left the canal pours into the river: lighter, stirred water at the mouth
     quayRail(k, 0.5, C0 - 0.6); quayRail(k, C1 + 0.6, TL - 0.5);
     for (let i = 0; i < 10; i++) k.F(k.R(0.6, 1.6), 0.3, -k.R(QX + 0.5, QX + 9), k.R(C0 + 2, C1 - 2), "#e8f6ff", WY + 0.07);
     river(k, 0, TL); farBank(k, 0, TL);
-    [[9, 11], [25, 13], [41, 11]].forEach(([z, d]) => townHouse(k, -(FX + 14), FB_Y, z, { face: 1, w: 12, d, h: k.pick([12, 14, 15]), lit: T.night }));
+    farHouses(k, T, [[9, 11], [25, 13], [41, 11]]);
     barge(k, -55, 30);
     // the iron arch over the road, at the canal
-    for (const s of [-1, 1]) { k.S(1.3, 17, 1.3, s * VERGE_X, 0, 24, IRON); k.S(2.0, 1.0, 2.0, s * VERGE_X, 0, 24, IRON); }
-    for (let x = -29; x <= 29; x += 3.6) { const y = 16.2 + 6 * Math.sqrt(Math.max(0, 1 - (x / 31) ** 2)); k.S(3.8, 1.0, 1.0, x, y, 24, IRON); k.S(0.35, 1.2, 0.35, x, y - 1.2, 24, "#f0c954"); }
-    for (let x = -27; x <= 27; x += 9) lantern(k, x, 16.2 + 6 * Math.sqrt(Math.max(0, 1 - (x / 31) ** 2)) - 0.1, 24, "#ffe48f", { size: 1.2, cord: 0.8 });
+    for (const s of [-1, 1]) { k.S(1.3, 17, 1.3, s * VERGE_X, 0, CZ, IRON); k.S(2.0, 1.0, 2.0, s * VERGE_X, 0, CZ, IRON); }
+    for (let x = -29; x <= 29; x += 3.6) { const y = 16.2 + 6 * Math.sqrt(Math.max(0, 1 - (x / 31) ** 2)); k.S(3.8, 1.0, 1.0, x, y, CZ, IRON); k.S(0.35, 1.2, 0.35, x, y - 1.2, CZ, "#f0c954"); }
+    for (let x = -27; x <= 27; x += 9) lantern(k, x, 16.2 + 6 * Math.sqrt(Math.max(0, 1 - (x / 31) ** 2)) - 0.1, CZ, "#ffe48f", { size: 1.2, cord: 0.8 });
     mid = true;
   } else if (v === 1) { // ── the water mill ──
     quayRail(k, 0.5, TL - 0.5);
     river(k, 0, TL); farBank(k, 0, TL);
-    townHouse(k, -(FX + 9), FB_Y, 24, { face: 1, w: 13, d: 15, h: 13, wall: "#d8ccb0", roof: ["#7a4a2a", "#6b4026"], lit: T.night, boxes: false }); // the mill house, stone
-    for (const [z, d] of [[6, 10], [42, 10]]) townHouse(k, -(FX + 14), FB_Y, z, { face: 1, w: 12, d, h: k.pick([12, 14]), lit: T.night });
+    if (hasHis(k)) { // the mill house is one of his, in stone colors, right at the water; trees either side
+      hisHouse(k, -(FX + 2.9), FB_Y, 24, 23.5, { wall: "#d8ccb0", roof: ["#7a4a2a", "#6b4026"], lit: T.night });
+      for (const z of [5, 43]) leafy(k, -(FX + 12), FB_Y, z, k.R(9, 11));
+    } else {
+      townHouse(k, -(FX + 9), FB_Y, 24, { face: 1, w: 13, d: 15, h: 13, wall: "#d8ccb0", roof: ["#7a4a2a", "#6b4026"], lit: T.night, boxes: false }); // the mill house, stone
+      for (const [z, d] of [[6, 10], [42, 10]]) townHouse(k, -(FX + 14), FB_Y, z, { face: 1, w: 12, d, h: k.pick([12, 14]), lit: T.night });
+    }
     // the flume over the wheel and the wheel itself, turning in the river
 k.S(7.4, 0.6, 1.8, -69.2, 8.6, 24, "#7a5030"); for (const s of [-1, 1]) k.S(7.4, 0.9, 0.3, -69.2, 9.2, 24 + s * 0.8, "#6b4426"); for (const x of [-71.2, -67.6]) k.S(0.5, 8.6 - FB_Y, 0.5, x, FB_Y, 24, "#6b4426"); // the flume on its legs
     k.S(1.2, 0.3, 1.4, -66.6, 8.3, 24, "#9fd6f2"); k.S(1.0, 0.8, 1.2, -66.3, 7.6, 24, "#cdeefa");
@@ -286,10 +317,12 @@ k.S(7.4, 0.6, 1.8, -69.2, 8.6, 24, "#7a5030"); for (const s of [-1, 1]) k.S(7.4,
     for (const z of [21, 27]) { k.S(0.8, 1.0, 0.8, -(QX + 4.8), 0.65, z, IRON); k.S(1.0, 0.3, 1.0, -(QX + 4.8), 1.65, z, IRON); } // bollards
     rowboat(k, -(QX + 7.4), 24, { hull: "#c24a3a" }); k.S(2.2, 0.12, 0.12, -(QX + 5.9), 1.3, 21.4, "#d8c8a0"); // its rope
     river(k, 0, TL); farBank(k, 0, TL);
-    [[8, 12], [24, 12], [40, 12]].forEach(([z, d], i) => (i === 1 ? leafy(k, -(FX + 10), FB_Y, z, 12) : townHouse(k, -(FX + 14), FB_Y, z, { face: 1, w: 12, d, h: k.pick([13, 15]), lit: T.night })));
+    farHouses(k, T, [[8, 12], [40, 12]]); if (!hasHis(k)) leafy(k, -(FX + 10), FB_Y, 24, 12);
     barge(k, -58, 9, { hull: "#7a4a2a", sail: "#ffd166" });
     for (let i = 0; i < 6; i++) lily(k, -k.R(QX + 3, QX + 10), k.R(32, 46));
-    // the church: a nave with its door to the road, a bell tower with a pointed roof
+    // the church (until his houses load; then two of his houses stand here, and his own church waits at the end of the road)
+    if (hasHis(k)) rightTown(k, T, []);
+    else {
     const cx = 52, cz = 24;
     k.S(20, 1.0, 18, cx, 0, cz, "#9a9384"); k.S(18, 15, 16, cx, 1, cz, "#efe6d2");
     for (let i = 0; i < 5; i++) k.S(19.4 - i * 3.6, 1.2, 17, cx, 16 + i * 1.2, cz, i % 2 ? "#9c3a33" : "#b5433b");
@@ -301,6 +334,7 @@ k.S(7.4, 0.6, 1.8, -69.2, 8.6, 24, "#7a5030"); for (const s of [-1, 1]) k.S(7.4,
     for (let i = 0; i < 6; i++) k.S(7.6 - i * 1.3, 1.4, 7.6 - i * 1.3, cx + 4, 31 + i * 1.4, cz - 11, i % 2 ? "#365f7a" : "#3f6f8f");
     k.S(0.4, 3.2, 0.4, cx + 4, 39.4, cz - 11, "#e0b84c"); k.S(0.4, 0.4, 2.0, cx + 4, 41.2, cz - 11, "#e0b84c"); // the cross
     leafy(k, 43, 0, 6, 10); leafy(k, 43, 0, 42, 11);
+    }
     glints(k, 5, -FX + 3, -QX - 2, 0, TL);
   } else if (v === 3) { // ── the footbridge on two arches ──
     const BZ = 24, BW = 6, span = FX - QX;
@@ -320,8 +354,8 @@ k.S(7.4, 0.6, 1.8, -69.2, 8.6, 24, "#7a5030"); for (const s of [-1, 1]) k.S(7.4,
     k.S(3.2, 4.2, BW + 0.4, pm, 0, BZ, "#a8a08e"); for (const s of [-1, 1]) { k.S(2.2, 3.8, 1.4, pm, 0, BZ + s * (BW / 2 + 0.9), "#b0a897"); k.S(1.0, 3.4, 1.2, pm, 0, BZ + s * (BW / 2 + 2.0), "#b8b09e"); }
     k.S(0.4, 4.2, 0.4, pm, top(0.5) + 1.5, BZ + BW / 2 - 0.3, IRON); lantern(k, pm, top(0.5) + 5.7, BZ + BW / 2 - 0.3, "#ffe48f", { size: 1.0, cord: 0.3 });
     for (let i = 0; i < 6; i++) k.F(k.R(0.6, 1.8), 0.3, pm + k.R(-1.5, 1.5), BZ + BW / 2 + k.R(2.5, 6), "#e8f6ff", WY + 0.07); // the water parting at the pier
-    [[8, 12], [40, 12]].forEach(([z, d]) => townHouse(k, -(FX + 14), FB_Y, z, { face: 1, w: 12, d, h: k.pick([12, 14, 16]), lit: T.night }));
-    leafy(k, -(FX + 8), FB_Y, 18, 9); leafy(k, -(FX + 8), FB_Y, 31, 10);
+    farHouses(k, T, [[8, 12], [40, 12]]);
+    if (!hasHis(k)) { leafy(k, -(FX + 8), FB_Y, 18, 9); leafy(k, -(FX + 8), FB_Y, 31, 10); }
     rowboat(k, -(QX + 22), 40, { hull: "#3f6f8f" });
     rightTown(k, T, [[8, 12, "house"], [24, 12, "house"], [40, 12, "tree"]]);
     glints(k, 5, -FX + 3, -QX - 2, 0, TL);
@@ -340,7 +374,7 @@ k.S(7.4, 0.6, 1.8, -69.2, 8.6, 24, "#7a5030"); for (const s of [-1, 1]) k.S(7.4,
     willow(k, -(FX + 3), FB_Y, 27, 1);
     for (let i = 0; i < 18; i++) { const x = -k.R(FX + 6, 140), z = k.R(2, 46); k.S(0.7, 0.6, 0.7, x, FB_Y, z, k.pick(["#ffd24c", "#ffffff", "#e8527a", "#c06ad8"])); } // wild flowers
     for (const [x, z, h] of [[FX + 16, 8, 12], [FX + 22, 40, 13], [FX + 40, 22, 14]]) leafy(k, -x, FB_Y, z, h);
-    townHouse(k, -(FX + 34), FB_Y, 40, { face: 1, w: 12, d: 11, h: 12, lit: T.night }); // a cottage in the meadow
+    if (!(hasHis(k) && hisHouse(k, -(FX + 28), FB_Y, 37.5, 21, { lit: T.night }))) townHouse(k, -(FX + 34), FB_Y, 40, { face: 1, w: 12, d: 11, h: 12, lit: T.night }); // a cottage in the meadow
     barge(k, -54, 16, { hull: "#a0522d", sail: "#e8a0a0" });
     rightTown(k, T, [[8, 12, "house"], [24, 12, "shop"], [40, 12, "house"]]);
     glints(k, 5, -FX + 6, -QX - 2, 0, TL);

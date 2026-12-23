@@ -9,6 +9,10 @@ const here = new URL("../public/", import.meta.url);
 const THREE = (() => { const m = { exports: {} }; new Function("module", "exports", fs.readFileSync(new URL("vendor/three-r128.min.js", here), "utf8"))(m, m.exports); return m.exports; })();
 globalThis.THREE = THREE;
 const { createDecor } = await import(new URL("js/decor.js", here));
+const { ROAD_HOUSES, houseFaces, glassIds } = await import(new URL("js/town-houses.js", here));
+const { readVox } = await import(new URL("js/vox.js", here));
+// his town houses, as road.js loadHouses reads them (leave them out with NO_HOUSES=1 to see the box stand-ins)
+const houses = process.env.NO_HOUSES ? null : Object.fromEntries(ROAD_HOUSES.map((n) => { const b = fs.readFileSync(new URL(`houses/${n}.vox`, here)); return [n, houseFaces(readVox(b), { glass: glassIds(b) })]; }));
 
 const [stage = "river", out = `/tmp/road-${stage}.png`, W0 = "960", H0 = "540", D0 = "0", CAM = "play"] = process.argv.slice(2);
 const W = +W0, H = +H0;
@@ -22,7 +26,7 @@ block(360, 1.0, 320, 0, -1.0, -30, night ? "#2d4a3a" : "#68ac52");
 block(86, 0.36, 260, 0, -0.30, -24, "#cfc6b4");
 block(60, 0.18, 260, 0, 0, -24, night ? "#3b4559" : "#4e5766");
 for (let z = -112; z <= 64; z += 18) for (const x of [-10, 10]) { const o = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: "#ffe169" })); o.scale.set(1.2, 0.08, 7.5); o.position.set(x, 0.23, z); scene.add(o); }
-const decor = createDecor({ THREE, scene, stageId: stage, flairId: "classic", night });
+const decor = createDecor({ THREE, scene, stageId: stage, flairId: "classic", night, houses });
 decor.update(1.2, 0.016, +D0);
 
 const cam = new THREE.PerspectiveCamera(42, W / H, 1, 420);
@@ -77,7 +81,8 @@ scene.traverse((o) => {
   if (!o.isMesh || !o.visible) return;
   let vis = true; for (let q = o; q; q = q.parent) if (!q.visible) vis = false; if (!vis) return;
   const g = o.geometry, pos = g.attributes.position, nor = g.attributes.normal, vc = g.attributes.color, idx = g.index;
-  const m = o.material, lit = m.isMeshLambertMaterial, base = m.color ?? C("#ffffff"), noFog = m.fog === false;
+  const m = o.material, lit = m.isMeshLambertMaterial; const twoSided = m.side === THREE.DoubleSide;
+  const base = m.color ?? C("#ffffff"), noFog = m.fog === false;
   nm.getNormalMatrix(o.matrixWorld);
   const n = idx ? idx.count : pos.count;
   for (let t = 0; t < n; t += 3) {
@@ -95,7 +100,7 @@ scene.traverse((o) => {
     const cl = clipNear(poly); if (cl.length < 3) continue;
     const sp = cl.map(({ c }) => [(c.x / c.w * 0.5 + 0.5) * W, (1 - (c.y / c.w * 0.5 + 0.5)) * H, c.z / c.w, 1 / c.w]); // fog by view depth (three.js: -mvPosition.z), 1/w is what goes straight across the screen
     const area = (sp[1][0] - sp[0][0]) * (sp[2][1] - sp[0][1]) - (sp[2][0] - sp[0][0]) * (sp[1][1] - sp[0][1]);
-    if (area > 0) continue; // screen y is flipped: counter-clockwise faces come out negative
+    if (area > 0 && !twoSided) continue; // screen y is flipped: counter-clockwise faces come out negative
     for (let k = 1; k + 1 < sp.length; k++) tri([sp[0], sp[k], sp[k + 1]], [Math.min(1, r), Math.min(1, gg), Math.min(1, b), noFog]);
   }
 });

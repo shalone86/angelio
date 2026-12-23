@@ -1,0 +1,80 @@
+// His town houses beside the road (his note, Dec 23: "we should put the new houses into procession instead of the stand-in boxy
+// houses"): the app's copies match the hub's, they stand past the lamps on every stage, face the road, fit their tile, and stay cheap.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+const { createDecor, STAGE_DECOR_IDS, TILE_LEN, TILES } = await import("../public/js/decor.js");
+const { BEHIND_X } = await import("../public/js/decor-props.js");
+const { ROAD_HOUSES, HOUSE_SCALE, ROLE, CHURCH, CHURCH_DOOR, houseFaces, glassIds, isChurchDoor } = await import("../public/js/town-houses.js");
+const { readVox } = await import("../public/js/vox.js");
+
+const THREE = (() => { const m = { exports: {} }; new Function("module", "exports", fs.readFileSync(new URL("../public/vendor/three-r128.min.js", import.meta.url), "utf8"))(m, m.exports); return m.exports; })();
+const mine = (n) => new URL(`../public/houses/${n}.vox`, import.meta.url), hub = (n) => new URL(`../../../hub/public/studio/lesson3d/${n}.vox`, import.meta.url);
+const HOUSES = Object.fromEntries(ROAD_HOUSES.map((n) => { const b = fs.readFileSync(mine(n)); return [n, houseFaces(readVox(b), { glass: glassIds(b) })]; }));
+
+test("the app's town houses are the hub's (tools/town-houses.mjs makes them there), and the service worker keeps them", () => {
+  const sw = fs.readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
+  for (const n of [...ROAD_HOUSES, CHURCH]) {
+    assert.ok(fs.readFileSync(mine(n)).equals(fs.readFileSync(hub(n))), `houses/${n}.vox drifted from the hub's`);
+    assert.ok(sw.includes(`"houses/${n}.vox"`), `sw.js keeps ${n}`);
+  }
+});
+
+test("a door is taller than his people (8 voxels, at about 0.96 on the road), and two houses fit a tile", () => {
+  for (const [n, h] of Object.entries(HOUSES)) {
+    const door = h.faces.filter((f) => f[4] === ROLE.doorA || f[4] === ROLE.doorB).map((f) => f[1]);
+    assert.ok(door.length, `${n} has a door`);
+    assert.ok((Math.max(...door) + 1) * HOUSE_SCALE > 8 * 0.96, `${n}'s door is ${((Math.max(...door) + 1) * HOUSE_SCALE).toFixed(1)} high`);
+    assert.ok(h.w * HOUSE_SCALE <= 23.5, `${n} is ${(h.w * HOUSE_SCALE).toFixed(1)} along the road`);
+  }
+});
+
+for (const stage of STAGE_DECOR_IDS) {
+  test(`stage ${stage}: his town houses stand past the lamps, inside their tiles, and stay cheap`, () => {
+    const scene = new THREE.Scene(), decor = createDecor({ THREE, scene, stageId: stage, track: true, houses: HOUSES });
+    assert.ok(decor.quads() / TILES < 14000, `${stage}: ${(decor.quads() / TILES) | 0} house faces a tile`);
+    const placed = decor.kits.flatMap((k) => k.placed);
+    if (/town|night|endless|market|river/.test(stage)) assert.ok(placed.length, `${stage} has houses`);
+    for (const b of placed) {
+      assert.ok(Math.min(Math.abs(b[0]), Math.abs(b[1])) >= BEHIND_X - 0.01, `${stage}: a house stands in front of the houses' line (${b.map((v) => v.toFixed(1))})`);
+      assert.ok(b[4] >= -1.01 && b[5] <= TILE_LEN + 1.01, `${stage}: a house leaves its tile (${b.map((v) => v.toFixed(1))})`);
+    }
+    decor.dispose();
+  });
+}
+
+test("the houses face the road: their doors are on the side toward it", () => {
+  const scene = new THREE.Scene(), decor = createDecor({ THREE, scene, stageId: "town", track: true, houses: HOUSES });
+  const k = decor.kits[0], n = k.quads();
+  assert.ok(n > 1000, `the town's first tile has ${n} house faces`);
+  // on a house right of the road, nothing faces away from the road (+x): the camera never sees it
+  let away = 0;
+  k.group.traverse((o) => {
+    if (!o.isMesh || !o.geometry.attributes.normal) return;
+    const pos = o.geometry.attributes.position.array, nor = o.geometry.attributes.normal.array;
+    for (let i = 0; i < nor.length; i += 3) if (pos[i] > BEHIND_X && nor[i] > 0.5) away++;
+  });
+  assert.equal(away, 0);
+  decor.dispose();
+  // and each house's door is in its front half (decor-kit.js turns the front, +z, toward the road)
+  for (const [n, h] of Object.entries(HOUSES)) {
+    const door = h.faces.filter((f) => f[4] === ROLE.doorA || f[4] === ROLE.doorB);
+    assert.ok(door.every((f) => f[2] > 0), `${n}'s door is at its front`);
+  }
+});
+
+test("without the houses (offline, not loaded yet), the boxy ones stand there as before", () => {
+  const scene = new THREE.Scene(), decor = createDecor({ THREE, scene, stageId: "town", track: true });
+  assert.equal(decor.quads(), 0);
+  decor.dispose();
+});
+
+test("his church ends the procession: its gold doors come out of the model to swing open, and its windows are glass", () => {
+  const b = fs.readFileSync(mine(CHURCH)), vox = readVox(b), skip = isChurchDoor(vox.palette);
+  const door = vox.frames[0].voxels.filter(([x, y, z, i]) => skip(x, y, z, i));
+  assert.equal(door.length, CHURCH_DOOR.w * CHURCH_DOOR.h - 2 + CHURCH_DOOR.handles.length, "the whole door (with a hole behind each handle, as he made it) and its two handles");
+  assert.ok(glassIds(b).length, "his church's glass");
+  const h = houseFaces(vox, { glass: glassIds(b), skip });
+  assert.ok(h.panes.length > 0 && h.faces.length > 1000);
+  assert.ok(CHURCH_DOOR.h * HOUSE_SCALE > 8 * 0.96, "people fit through his doors");
+});
