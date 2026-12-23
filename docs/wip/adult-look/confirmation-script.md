@@ -27,7 +27,7 @@ It began with the apostles. When Samaria received the word of God, Peter and Joh
 
 *Back in the church: the vessel of chrism on its table.*
 
-Pentecost. Very early, an anointing with perfumed oil was added to the laying on of hands. The oil is called chrism. The Catechism says
+Pentecost. Very early, an anointing with perfumed oil was added to the laying on of hands. The oil is called chrism. The Catechism says:
 
 > This anointing highlights the name "Christian," which means "anointed" and derives from that of Christ himself whom God "anointed with the Holy Spirit."
 > — [Catechism 1289](https://www.vatican.va/archive/ENG0015/__P3Q.HTM)
@@ -46,7 +46,7 @@ Anointed. And what does the anointing give? The Catechism lists five things. The
 > It gives us a special strength of the Holy Spirit to spread and defend the faith by word and action as true witnesses of Christ, to confess the name of Christ boldly, and never to be ashamed of the Cross.
 > — [Catechism 1303](https://www.vatican.va/archive/ENG0015/__P3S.HTM)
 
-The other four: it roots us more deeply as children of God, unites us more firmly to Christ, increases the gifts of the Holy Spirit in us, and makes our bond with the Church more perfect. And like Baptism, which it completes, Confirmation is given only once. It too leaves a mark on the soul that cannot be removed.
+The other four. It roots us more deeply as children of God, unites us more firmly to Christ, increases the gifts of the Holy Spirit in us, and makes our bond with the Church more perfect. And like Baptism, which it completes, Confirmation is given only once. It too leaves a mark on the soul that cannot be removed.
 
 **Question 3.** True or false? Confirmation can be received a second time, to renew it.
 - True

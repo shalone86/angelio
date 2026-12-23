@@ -38,9 +38,9 @@ made again.
 lessons that complete The Seven Sacraments have their scripts and five questions each, **passed by him Dec 22 ("All good,
 make the voices"; Baptism shortened at his word; the new models: "Yes, make them")**:
 [Baptism](baptism-script.md), [Confirmation](confirmation-script.md), [the Eucharist](eucharist-script.md),
-[Anointing of the Sick](anointing-script.md), [Holy Orders](orders-script.md). Next: the voices (his Mac, all in one
-sitting), the new models, then each lesson staged and filmed for his approval, one by one. New models they would need: a bishop, a deacon's
-vestments, a baby and a sick person in the tall style; the vessels of chrism and of the oil of the sick; a baptismal candle.
+[Anointing of the Sick](anointing-script.md), [Holy Orders](orders-script.md). **The voices are made** (Dec 22, his
+Mac; section 15) and **the new models are made** (Dec 23; section 16). **Next: stage and film each lesson for his
+approval, one by one, Baptism first.**
 Before that: the courses site (`docs/wip/courses-revamp.md`). Both videos with the full-screen quotations were made and sent to him Dec 22 (Marriage 7:28, Confession 6:48), and both lessons play on the new site's test address.
 **Before that (his answer Dec 22: "I want to do A B and C"):** A, the marriage lesson: **script approved,
 voice made** (section 10); now his approval of the lesson (the click-along artifact, and the MP4). B, the player's buttons in the missal look: **done**, section 8. C, onto
@@ -275,6 +275,41 @@ person is one skin, not blocks that can each move. The videos already on the sit
 made again would get the soft shadows.
 **Checked:** all 32 kids' 3D lessons come out of the merged engine the same as from main, frame for frame (12 moments
 each, cards and quiz lists included); How We Live 6 to 8 again after main was brought in a second time. Pull request #68.
+
+## 15. The voices of the five lessons (Dec 22, his Mac, Qwen storyteller)
+
+Speech: Baptism 6:42, Confirmation 6:02, the Eucharist 6:29, Anointing 5:54, Holy Orders 6:22. Whisper read each
+line back; what it did not hear word for word, **for his ear when he watches**:
+
+| Lesson | Listen for |
+|---|---|
+| Confirmation | "chrism" and "Chrismation" (heard "chrysm", "Christmation"). Two lines were made again with clearer stops (`lead-2`, `explain-3`): the words are the same. |
+| The Eucharist | `lead-6` ends "...the Catechism says, we" before the quotation "break the one bread"; "At the Last Supper" at the start of `lead-2` (the sound is there, Whisper missed it). |
+| Anointing | "Viaticum" (heard "Veaticum"); "if such is God's will"; the question on sins "was forgiven" (heard "is"). |
+| Holy Orders | "ordinand" (heard "ordnance and"); "Curé of Ars" (heard "curate of ours"); "Axios". |
+
+Qwen kept its best take of five sentences whose ending still measured short after ten tries (Baptism: "By Baptism
+all sins are forgiven…", "Is Baptism lost then?", "Must it be done again?"; the Eucharist: "Only the manner of
+offering is different…"; Anointing: "And when death truly is near?"). Whisper heard their words.
+
+## 16. The people and things of the other sacraments (Dec 23)
+
+![The bishop, the deacon, the Eastern bishop, the mother and child; the priest anointing the sick man](rites-cast.jpg)
+
+| New | What it is | In a lesson |
+|---|---|---|
+| `tall-bishop` | mitre, white and gold chasuble | `size: 1.1163` (the mitre makes the file 51 high) |
+| `tall-bishop-east` | crown, sakkos, omophorion | `size: 1.1163` |
+| `tall-deacon` | dalmatic | `size: 0.9302` |
+| `tall-mother` | a baby in a christening gown and bonnet in her arms | poses stand, walk, kneel, sit, `offer` (holds him out over the font) |
+| `tall-sick` | nightshirt, bare feet | `lie: true` on the bed's mark |
+| poses for everyone | `lay` (both hands on a head), `anoint`, `anoint-low` (bent over a bed), `pour` (a shell of water), `elevate` (the Host), `hold`, `hold-one` | `holds: { candle: deacon }` puts a prop in the hand |
+| `baptism-candle`, `holy-oil`, `sick-blanket` | props (kit `places`), each a .vox on his checklist | `kind: sick` makes the oil silver |
+| `bed: single` | option of `family-bedroom`: a narrow bed to stand right beside; marks `anoint`, `bedside-3` | with `sick: true` |
+
+Doesn't: the mother cannot put the baby down or hand him over (he is part of her model); the sick man's hands stay
+under the covers; a tall person has no left-hand hold drawn (the engine mirrors the right).
+Try-out scene: `tryout/rites-cast.lesson.yml` (`sh tryout/cast-install.sh`, lesson `07-rites-cast`).
 
 ## Earlier: the gallery with a real painting
 

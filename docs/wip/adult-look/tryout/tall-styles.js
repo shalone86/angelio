@@ -72,6 +72,18 @@
     "priest-mass": { head: "man", hair: "#77777c", skin: C.skin, outfit: "chasuble", main: "#f1ede4", vest: "#e6d5a0", trim: "#b98a2e", shoe: "#101014" },
     // Byzantine: a white sticharion, the epitrachelion down the front, gold cuffs, and a gold phelonion: short in front, long behind.
     "priest-east": { head: "man-beard", hair: C.hair, skin: C.skin, outfit: "phelonion", main: "#f1ede4", vest: "#d2a53c", trim: "#8f2a2a", stole: "#e3c66a", shoe: "#101014" },
+    // The people of the other sacraments (Dec 23, 2026; his word on making them: "Yes, make them"), after his own small
+    // ones (bishop-mass-idle: a white mitre with a gold band and middle; east-bishop-liturgy-idle: a gold crown).
+    // A bishop: the vested priest's alb and chasuble, and a mitre (`hat`: part of the head, so it turns with it).
+    bishop: { head: "man", hair: "#77777c", skin: C.skin, outfit: "chasuble", main: "#f1ede4", vest: "#e6d5a0", trim: "#b98a2e", shoe: "#101014", hat: "mitre" },
+    // An Eastern bishop: sticharion, a gold sakkos with wide sleeves, the white omophorion with its crosses, the crown.
+    "bishop-east": { head: "man-beard", hair: "#77777c", skin: C.skin, outfit: "sakkos", main: "#f1ede4", vest: "#d2a53c", trim: "#8f2a2a", stole: "#f6f2e8", shoe: "#101014", hat: "crown" },
+    // A deacon: an alb and a dalmatic (a tunic with sleeves, two stripes down it and bars across).
+    deacon: { head: "man", hair: C.hair, skin: C.skin, outfit: "dalmatic", main: "#f1ede4", vest: "#e6d5a0", trim: "#b98a2e", shoe: "#101014" },
+    // A mother (or godmother) with a baby in a long white gown in her arms (`carry`): she carries him in every pose.
+    mother: { head: "woman", hair: "#4a2a16", skin: "#f0c69a", outfit: "dress", main: "#3f6a7c", shoe: "#3a2018", carry: "baby" },
+    // Someone sick in bed: a long nightshirt, bare feet (the lesson lays him down: `lie: true`).
+    sick: { head: "man", hair: "#77777c", skin: C.skin, outfit: "nightshirt", main: "#e9e6dc", shoe: C.skin },
   };
   const GOLD = "#c79a3e", SQUARE = "#f2eee5";          // SQUARE: the pocket square, its own white so it can be found
 
@@ -125,7 +137,21 @@
     "point-up": { arms: { r: { from: [0, -1.5, -1], pts: [[0, 5, 11.5]], hand: "point" } } },
     pray: { arms: BOTH(PRAY_ARM), extra: JOINED, nod: 0.18 },
     bless: { arms: { r: { pts: [[0.5, -5.5, 3.5], [-0.5, 2, 6.5]], hand: "open" } } },   // the right hand raised, open (a blessing; absolution)
+    // The other sacraments (Dec 23, 2026): both hands laid on the head of someone kneeling in front (ordination); the
+    // right hand held out to anoint a forehead (`anoint-low`: of someone lying in bed); pouring the water of Baptism
+    // from a shell; the Host raised in both hands; and, for someone who carries a child, holding him out over the font.
+    lay: { arms: BOTH({ pts: [[0, -2.5, 6], [-4, 1.5, 11]], hand: "flat" }) },
+    // holding a thing (the engine's `hold`, `hold-one`): the forearm out at the waist, a fist; both hands together for `hold`
+    "hold-one": { arms: { r: { pts: [[0.5, -5.5, 3.5], [-0.5, -5, 8.5]], hand: "grip" } } },
+    hold: { arms: { r: { pts: [[0.5, -5.5, 3.5], [-4.5, -5, 8.5]], hand: "grip" }, l: { pts: [[0.5, -5.5, 3.5], [-4.5, -5, 8.5]] } } },
+    anoint: { arms: { r: { pts: [[0.5, -3, 6], [-2.5, 5, 11.5]] } } },
+    "anoint-low": { lean: 0.4, arms: { r: { pts: [[0, -4.5, 6.5], [-1.5, -7, 13]] } } },   // bent over a bed 0.55 high, the hand just over the forehead of someone lying on it
+    pour: { arms: { r: { pts: [[0.5, -4.5, 6], [-2, -3.5, 12.5]], hand: "shell" } } },
+    elevate: { arms: BOTH({ pts: [[1, 2, 4], [0.5, 9, 5], [-5, 11.5, 5.5]], hand: "none" }), extra: [[-2, 1, 44, 45, 4, 6, "skin"], [-1, 0, 46, 49, 5, 5, "#fbf9f2"], [-2, 1, 47, 48, 5, 5, "#fbf9f2"]] },   // the arms go up beside the head, so his face shows under the Host
+    offer: { offer: [4.5, -1.5] },
   };
+  // Carrying a child: the forearms across the front, the child lying on them, his head at her left elbow.
+  const CRADLE = (dz = 0, dy = 0) => BOTH({ pts: [[0, -6.5 + dy, 2 + dz * 0.45], [-5.5, -8 + dy, 5.5 + dz]] }), GOWN = "#fbf8f0";
   // What an outfit changes in the rig. sx: the shoulder, blocks from the middle; sleeveK: the sleeve's shade; sleeve: how
   // far down the arm it goes (none: to the hand); shoe: [wide, back, front]; skirt: how far down the legs the robe or
   // skirt goes, in blocks from the hip (a cassock: all the way); thin: bare legs two blocks thick below the hem.
@@ -138,6 +164,40 @@
     // covers the body; cape: how far down the arm it lies (to the elbow)
     chasuble: { sx: 7, sleeveK: 0.92, shoe: [4, -2, 3], skirt: 99, cape: 7.5, vest: { front: 9, back: 7, side: 26 } },
     phelonion: { sx: 7, sleeveK: 0.92, shoe: [4, -2, 3], skirt: 99, cape: 7.5, cuff: "#d2a53c", vest: { front: 23, back: 6, side: 25 } },
+    // a closed tunic over the robe, a block proud of it all the way round (`tunic`): a deacon's dalmatic to the knee,
+    // a bishop's sakkos to the shin; capeTrim: a band at the end of its sleeve
+    dalmatic: { sx: 7, sleeveK: 0.92, shoe: [4, -2, 3], skirt: 99, cape: 10.5, capeTrim: true, tunic: true, vest: { front: 13 } },
+    sakkos: { sx: 7, sleeveK: 0.92, shoe: [4, -2, 3], skirt: 99, cape: 10.5, capeTrim: true, cuff: "#d2a53c", tunic: true, vest: { front: 7 } },
+    nightshirt: { sx: 7, sleeveK: 0.96, shoe: [4, -2, 3], skirt: 99 },
+  };
+  // What is worn on the head: blocks from the chin row up ([x, rows above the chin, z, color]); the head's top row goes
+  // under it. At most 8 rows above the head (16 in all), or the engine no longer finds the eyes (core.js splitHead).
+  const HATS = {
+    // a Latin mitre: a gold band, two white shields (front and back) with a gold middle and gold edges, the cleft
+    // between them, two short lappets behind
+    mitre() {
+      const T = model(), W = "#f2efe4", G = "#c79a3e", half = [5, 5, 5, 5, 4, 3, 2, 1];
+      T.box(-5, 4, 8, 10, -2, 1, W); for (const x of [-5, 4]) T.box(x, x, 10, 10, -2, 1, null);
+      half.forEach((h, i) => { for (const z of [2, 3, -3, -4]) for (let x = -h; x <= h - 1; x++) T.set(x, 8 + i, z, x === -1 || x === 0 || (i >= 4 && (x === -h || x === h - 1)) ? G : W); });
+      T.box(-5, 4, 6, 7, -4, 3, G);
+      for (const x of [-1, 0]) T.set(x, 7, 3, "#8f2a2a");
+      for (const x0 of [-3, 1]) for (let y = 0; y <= 5; y++) for (const x of [x0, x0 + 1]) T.set(x, y, -5, y < 2 ? G : W);
+      return T.cells().filter((c) => c[3]);
+    },
+    // an Eastern bishop's crown: a gold band, a rounded gold body set with stones, a little cross on top
+    crown() {
+      const T = model(), G = "#d2a53c", D = "#a97c26";
+      T.box(-5, 4, 8, 8, -4, 3, G); T.box(-6, 5, 9, 11, -5, 4, G); T.box(-5, 4, 12, 12, -4, 3, G); T.box(-3, 2, 13, 13, -3, 2, G);
+      for (const x of [-6, 5]) for (const z of [-5, 4]) for (let y = 9; y <= 11; y++) T.del(x, y, z);
+      for (const x of [-3, 2]) for (const z of [-3, 2]) T.del(x, 13, z);
+      T.box(-5, 4, 6, 7, -4, 3, D);
+      for (const [x, z] of [[-1, 4], [0, 4], [-1, -5], [0, -5]]) T.set(x, 10, z, "#8f2a2a");            // a red stone in front and behind
+      for (const [x, z] of [[-6, -1], [-6, 0], [5, -1], [5, 0]]) T.set(x, 10, z, "#2f5fae");            // a blue one on each side
+      for (const [x, z] of [[-4, 4], [3, 4], [-4, -5], [3, -5], [-6, -3], [-6, 2], [5, -3], [5, 2]]) T.set(x, 10, z, "#f6f2e8");   // pearls between
+      for (let x = -5; x <= 4; x += 2) for (const z of [3, -4]) T.set(x, 7, z, "#f6f2e8");
+      T.box(-1, 0, 14, 15, -1, 0, "#f6f2e8");
+      return T.cells();
+    },
   };
   const LEG2 = { x: [1, 2, 2], y: [2, 1, 2], z: [2, 2, 1] }, FOOT2 = { x: [1, 2, 2], y: [2, 1, 2], z: [2, 2, 1] };
   function hostPose(who, name) {
@@ -149,6 +209,9 @@
       if (sq.length) { const at = new Map(b.body.map((v) => [v[0] + "," + v[1] + "," + v[2], v])); for (const v of sq) { const o = at.get(-1 - v[0] + "," + v[1] + "," + v[2]); v[3] = o ? o[3] : who.main; if (o) o[3] = SQUARE; } }
       b.cells = [...b.body, ...b.head.cells]; return b;
     }
+    return buildPose(who, who.carry ? { ...P, arms: CRADLE(...(P.offer || [])), extra: [] } : P);
+  }
+  function buildPose(who, P) {
     const O = OUTFITS[who.outfit], M = model(), up = P.up || 0, m = who.main, sleeve = mul(m, O.sleeveK), shine = [], HY = 35 + up;
     const sole = O.sole ? mul(who.shoe, 0.6) : who.shoe, robe = O.skirt != null, dress = who.outfit === "dress";
     const outOf = (L) => (dress ? 0 : L?.out || 0), hips = Math.max(outOf(P.legs?.r), outOf(P.legs?.l));
@@ -170,7 +233,7 @@
       M.box(-2, 1, 33 + up, 33 + up, 1, 1, BOW);
       for (const x of [3, 4]) M.set(x, 30 + up, 1, SQUARE);
       for (const x of [-1, 0]) M.set(x, 26 + up, 1, SATIN);                                        // the button
-    } else if (who.outfit === "cassock" || O.vest) {
+    } else if (who.outfit === "cassock" || who.outfit === "nightshirt" || O.vest) {
       M.box(-6, 5, 27 + up, 34 + up, -2, 1, m); M.box(-5, 4, 21 + up, 26 + up, -2, 1, m); M.box(-5 - hips, 4 + hips, 17 + up, 20 + up, -2, 1, m);
       for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, 34 + up, z);
     } else {
@@ -233,6 +296,36 @@
       const V = who.vest, TR = who.trim, top = 34 + up, low = up < -2 || P.lap, fz = new Map(), bz = new Map();
       for (const [x, y, z] of M.cells()) if (x >= -6 && x <= 5) { if (!(fz.get(y) >= z)) fz.set(y, z); if (!(bz.get(y) <= z)) bz.set(y, z); }
       const front = (x, y) => { for (let z = 14; z >= -14; z--) if (M.get(x, y, z)?.[3] === m) return z; return null; };
+      if (O.tunic) {
+        // A closed tunic, a block proud of the robe all the way round and following it at every height, so it swings
+        // with a stride: straight sides, no waist. Kneeling it reaches down the thighs; seated it ends at the hips.
+        const sak = who.outfit === "sakkos", y0 = P.lap ? 19 + up : Math.max(O.vest.front + up, 4), W = who.stole, mod = (n, k) => ((n % k) + k) % k;
+        M.box(-5, 4, top, top, -2, 1, V);
+        for (let y = top; y >= y0; y--) {
+          const k = y - y0, yr = y - up, hw = Math.min(6, 5 + top - y), zf = Math.max(2, (fz.get(y) ?? 1) + 1), zb = Math.min(-3, (bz.get(y) ?? -2) - 1);
+          for (let x = -hw; x <= hw - 1; x++) for (let z = zb; z <= zf; z++) {
+            const face = z === zf || z === zb, wall = x === -hw || x === hw - 1; if (!face && !wall) continue;
+            const a = Math.abs(x + 0.5), u = face ? x : z;
+            // a sakkos: little red flowers all over, a red hem two rows deep. A dalmatic: two stripes down it, front and
+            // back, with a bar across them at the chest and near the hem; a hem all round.
+            const deco = k === 0 || (sak ? k === 1 || (mod(u, 4) === 1 && mod(yr, 4) === 1) || (mod(u, 4) === 3 && mod(yr, 4) === 3) : face && (a === 3.5 || ((yr === 29 || k === 3) && a < 3.5)));
+            M.set(x, y, z, deco ? TR : V);
+          }
+        }
+        if (sak && !P.lap) {
+          // the omophorion: a wide white band over both shoulders, meeting in a V on the chest and hanging down the
+          // middle, in front and behind, with crosses on it; it lies a block proud of the sakkos
+          for (const s of [1, -1]) for (let y = top; y >= Math.max(y0 + 4, 13 + up); y--) {
+            const yr = y - up, d = yr - 28, hw = Math.min(6, 5 + top - y), z = (s > 0 ? Math.max(2, (fz.get(y) ?? 1) + 1) : Math.min(-3, (bz.get(y) ?? -2) - 1)) + s;
+            for (let x = -hw; x <= hw - 1; x++) {
+              const a = Math.abs(x + 0.5); if (!(d >= 1 ? a >= d - 1.5 && a <= d + 0.5 : a < 2)) continue;
+              const r = mod(yr, 6);
+              M.set(x, y, z, d < 1 && yr > 15 && (r === 3 || (a < 1 && (r === 2 || r === 4))) ? TR : yr <= 14 ? GOLD : W);
+            }
+          }
+          for (let x = -5; x <= 4; x++) for (let z = -2; z <= 1; z++) if (Math.abs(x + 0.5) >= 2) M.set(x, top + 1, z, W);
+        }
+      } else {
       if (who.outfit === "phelonion" && !low) {
         // the epitrachelion: one wide band down the middle of the front, little crosses on it, a fringe at the foot
         for (let y = O.vest.front + up; y >= 4; y--) for (let x = -2; x <= 1; x++) {
@@ -260,15 +353,19 @@
         panel(1, O.vest.front, (a, yr, k, hw) => k === 0 || (k === 1 && a > hw - 1));
         panel(-1, O.vest.back, (a, yr, k) => k <= 1 || (a < 1 && yr >= 21 && yr <= 31) || (a < 3 && yr >= 27 && yr <= 28));
       }
+      }
     }
     for (const s of [-1, 1]) side(s, (T) => {                                                       // an arm
       const A = P.arms?.[s < 0 ? "r" : "l"] || {}, S = [O.sx, 33.5 + up, -0.5], rel = ([dx, dy, dz]) => [S[0] + dx, S[1] + dy, S[2] + dz];
       const pts = [rel(A.from || [0, 0, 0]), ...(A.pts || [[0, -7, 0], [0, -14, 0]]).map(rel)];
       let len = 0; for (let i = 0; i + 1 < pts.length; i++) len += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1], pts[i + 1][2] - pts[i][2]);
-      const cut = O.sleeve ?? len - (A.hand === "none" ? 0 : 2.5);                                    // where the sleeve ends
-      limb(T, pts, ARM, (d) => (d > cut ? who.skin : O.cape != null && d <= O.cape ? who.vest : d > cut - 1 && (O.sleeve || A.cuff !== false) ? O.cuff || mul(sleeve, 0.8) : sleeve));
+      const cut = O.sleeve ?? len - (A.hand === "none" || A.hand === "flat" ? 0 : 2.5);                                    // where the sleeve ends
+      limb(T, pts, ARM, (d) => (d > cut ? who.skin : O.cape != null && d <= O.cape ? (O.capeTrim && d > O.cape - 1.2 ? who.trim : who.vest) : d > cut - 1 && (O.sleeve || A.cuff !== false) ? O.cuff || mul(sleeve, 0.8) : sleeve));
       if (!A.from) for (let z = -2; z <= 0; z++) T.del(O.sx, 33 + up, z);                           // the rounded shoulder
       if (A.hand === "open") { const b = pts[pts.length - 1]; T.box(Math.round(b[0] - 1), Math.round(b[0]), Math.round(b[1]), Math.round(b[1]) + 1, Math.round(b[2] - 1), Math.round(b[2]), who.skin); }   // fingers: the hand two blocks taller
+      if (A.hand === "shell") { const b = pts[pts.length - 1].map(Math.round); T.box(b[0] - 2, b[0], b[1] + 1, b[1] + 1, b[2] - 1, b[2] + 2, "#d9dfe6"); T.box(b[0] - 1, b[0] - 1, b[1] + 1, b[1] + 1, b[2], b[2] + 1, "#a9d3ec"); }   // a baptismal shell in the hand, water in it
+      if (A.hand === "grip") { const b = pts[pts.length - 1].map(Math.round); T.set(b[0], b[1], b[2], "#00ff00"); }   // the engine's hand block: what he holds sits on it (a candle, the oil)
+      if (A.hand === "flat") { const b = pts[pts.length - 1].map(Math.round); T.box(b[0] - 2, b[0], b[1] - 1, b[1] - 1, b[2], b[2] + 3, who.skin); }   // palm down, the fingers forward (laid on a head)
       if (A.hand === "point") {                                                                     // the first finger, straight on from the top of the fist
         const a = pts[pts.length - 2], b = pts[pts.length - 1], n = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), u = [0, 1, 2].map((j) => (b[j] - a[j]) / n);
         for (let k = 0.6; k <= 2.6; k += 0.5) T.set(Math.round(b[0] - 1 + u[0] * k), Math.round(b[1] + 0.5 + u[1] * k), Math.round(b[2] - 0.5 + u[2] * k), who.skin);
@@ -281,8 +378,29 @@
       for (let i = 0; i < 8; i++) H.push([2 * x - 1 + (i & 1), HY + 2 * y + ((i >> 1) & 1), 2 * z + ((i >> 2) & 1), c]);
       if (k === "E" && z === 1) shine.push([2 * x - 1, HY + 2 * y, 3, 2]);
     }
+    if (who.hat) { for (let i = H.length - 1; i >= 0; i--) if (H[i][1] >= HY + 6) H.splice(i, 1); for (const [x, y, z, c] of HATS[who.hat]()) H.push([x, HY + y, z, c]); }
+    if (who.carry) {
+      // The child: a face of her skin with closed eyes in a white bonnet, at her left elbow; a body in a long white
+      // gown that hangs down past his feet. He stays below her chin row, clear of her hair, so her head turns alone.
+      const [dz = 0, dy = 0] = P.offer || [], cy = 29.3 + up + dy, cz = 4.8 + dz, T = model(), lace = "#e6e0d0";
+      T.ell(-0.5, cy, cz, 5.2, 2.3, 2.3, GOWN);
+      T.box(-5, -2, Math.round(cy) - 8, Math.round(cy), Math.round(cz) - 1, Math.round(cz) + 1, GOWN);
+      for (let x = -5; x <= -2; x++) for (let z = Math.round(cz) - 1; z <= Math.round(cz) + 1; z++) { T.set(x, Math.round(cy) - 8, z, lace); if ((x + z) % 2 === 0) T.del(x, Math.round(cy) - 8, z); else T.set(x, Math.round(cy) - 7, z, lace); }
+      // a white christening bonnet round the little face (a dark head of hair read as her fist)
+      T.ell(4.6, cy + 0.3, cz, 2.7, 2.7, 2.7, (x, y, z) => (z < cz + 0.4 || y >= cy + 1.9 || y < cy - 1.6 || x >= 7 || x <= 1 ? (z >= cz + 0.4 || (y >= cy + 1.9 && z >= cz - 0.6) ? lace : GOWN) : who.skin));
+      for (const x of [3, 5]) { const z = T.front(x, Math.round(cy)); if (z != null) T.set(x, Math.round(cy), z, mul(who.skin, 0.6)); }
+      for (const [x, y, z, c] of T.cells()) M.set(x, y, z, c);
+    }
     const body = M.cells();
-    return { cells: [...body, ...H], body, head: { cells: H, neck: [0, HY, -0.5] }, V: 1.2 / 43, shine, nod: P.nod || 0, turn: P.turn || 0, centre: [0, 0] };
+    // `lean`: bent forward from the hips (over a sick-bed): every row above the hips goes that much further forward a
+    // row, and the head, kept whole and upright, goes with the neck.
+    if (P.lean) {
+      const hip = 20 + up, by = (y) => Math.round(Math.max(0, y - hip) * P.lean), dh = by(HY);
+      for (const c of body) c[2] += by(c[1]);
+      for (const c of H) c[2] += dh;
+      for (const c of shine) c[2] += c[1] >= HY ? dh : by(c[1]);
+    }
+    return { cells: [...body, ...H], body, head: { cells: H, neck: [0, HY, -0.5 + (P.lean ? Math.round((HY - 20 - up) * P.lean) : 0)] }, V: 1.2 / 43, shine, nod: P.nod || 0, turn: P.turn || 0, centre: [0, 0] };
   }
 
   const BUILD = {

@@ -1,0 +1,75 @@
+# TRY-OUT ONLY, not a lesson (docs/wip/adult-look/): the people of the other sacraments as real cast (tools/tall-cast.mjs),
+# to see them in the engine before a lesson uses them: the bishop and the deacon (an ordination), the Eastern bishop,
+# the priest raising the Host, the mother with the baby, the sick man lying in his bedroom scene. No voice.
+title: Rites cast
+slug: adult-mock-rites-cast
+status: draft
+course: adult-mock
+number: 7
+kits: [gallery, adult-mock, latin, east, places, places-world, believe, tall-styles]
+kicker: Try-out
+stage:
+  smooth: true
+  set: latin-wedding
+  caravaggio: { from: [-1.6, 3.9, -3.5], at: [0.1, 0.85, -0.9], power: 1.9, angle: 0.6, keep: 0.3, bounce: [0.3, 0.9, 0.3] }
+  marks:
+    bish: { pos: [0, 0, -1.55], face: 0 }
+    ord: { pos: [0, 0, -1.2], face: 3.1416 }
+    dea: { pos: [-0.75, 0, -1.3], face: 0.4 }
+    eb: { pos: [0.8, 0, -1.3], face: -0.4 }
+    pr: { pos: [1.5, 0, -1.2], face: -0.5 }
+    mo: { pos: [-1.5, 0, -1.1], face: 0.5 }
+    things: { pos: [-0.4, 0.02, -0.5], face: 0 }
+    things2: { pos: [0.4, 0.02, -0.5], face: 0 }
+    things3: { pos: [0.0, 0.02, -0.4], face: 0 }
+  shots:
+    all: { pos: [0.0, 1.9, 1.6], look: [0, 0.85, -1.4] }
+    near: { pos: [-0.9, 1.5, 0.1], look: [0.05, 0.85, -1.4] }
+    side: { pos: [-2.2, 1.3, -1.35], look: [0, 0.8, -1.35] }
+  props:
+    candle: { kit: baptism-candle, mark: things }
+    oil: { kit: holy-oil, mark: things2 }
+    oil2: { kit: holy-oil, mark: things3, kind: sick }
+  cast:
+    bishop: { body: man, figure: tall-bishop-idle, size: 1.1163, mark: bish, look: { eyes: "#2a1a10", hair: "#c9c9cc", skin: "#c68c5a" } }
+    ordinand: { body: man, figure: tall-deacon-idle, size: 0.9302, mark: ord, pose: kneel, look: { eyes: "#2a1a10", hair: "#14100e", skin: "#8a5a36" } }
+    deacon: { body: man, figure: tall-deacon-idle, size: 0.9302, mark: dea, look: { eyes: "#2a1a10", hair: "#5a3018" } }
+    ebishop: { body: man, figure: tall-bishop-east-idle, size: 1.1163, mark: eb, look: { eyes: "#2a1a10", hair: "#77777c" } }
+    priest: { body: man, figure: tall-priest-mass-idle, size: 0.9302, mark: pr, look: { eyes: "#2a1a10", hair: "#77777c" } }
+    mother: { body: woman, figure: tall-mother-idle, size: 0.9302, mark: mo, look: { eyes: "#2a1a10", hair: "#14100e", skin: "#a8744a" } }
+  away:
+    sickroom:
+      set: family-bedroom
+      sick: true
+      bed: single
+      color: "#8a7a66"
+      caravaggio: { from: [-2.6, 3.0, 0.4], at: [-0.6, 0.75, -1.9], power: 1.9, angle: 0.62, keep: 0.3, bounce: [0.2, 0.8, -1.2] }
+      shots:
+        anoint: { pos: [-1.0, 1.35, -0.55], look: [-0.7, 0.78, -2.1] }
+        over: { pos: [-2.0, 1.7, -0.7], look: [-0.7, 0.7, -1.9] }
+        room: { pos: [0.9, 1.9, 1.5], look: [-0.6, 0.7, -1.6] }
+      touch: [[priest-s, the bed], [priest-s, the little table], [son, the bed], [wife, the bed], [wife, the nightstand]]
+      props:
+        blanket: { kit: sick-blanket, mark: bed }
+      cast:
+        sick: { body: man, figure: tall-sick-idle, size: 0.9302, mark: bed, lie: true, look: { eyes: "#2a1a10", hair: "#c9c9cc" } }
+        priest-s: { body: man, figure: tall-priest-idle, size: 0.9302, mark: anoint, look: { eyes: "#2a1a10", hair: "#77777c" } }
+        wife: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: bedside-2, look: { eyes: "#2a1a10", hair: "#8a8a8e" } }
+        son: { body: man, figure: tall-host-idle, size: 0.9302, mark: bedside-3, look: { eyes: "#2a1a10", hair: "#2e1c10" } }
+sections:
+  - id: church
+    hold: 12
+    cues:
+      - { at: 0, camera: all, card: none }
+      - { at: 1, bishop: { pose: lay }, priest: { pose: elevate }, mother: { pose: offer } }
+      - { at: 3, camera: near }
+      - { at: 5, camera: side }
+      - { at: 7, camera: all, bishop: { pose: anoint, head: left }, ebishop: { head: right }, deacon: { head: left }, priest: { pose: pour } }
+      - { at: 9, bishop: { pose: stand, head: right }, ebishop: { pose: bless }, deacon: { pose: hold-one }, priest: { pose: hold }, holds: { candle: deacon, oil: priest } }
+  - id: sickroom
+    hold: 8
+    cues:
+      - { at: 0, go: sickroom, camera: room, card: none }
+      - { at: 2, camera: anoint, priest-s: { pose: anoint-low } }
+      - { at: 4, camera: over }
+      - { at: 6, camera: room, priest-s: { pose: anoint-low, head: left } }

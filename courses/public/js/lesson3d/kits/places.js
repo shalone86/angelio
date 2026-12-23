@@ -15,6 +15,10 @@
 //                               groom, wed-priest, crowns. Shots: crowning, couple. Put PROPS["east-crowns"] at mark
 //                               `crowns`: tap `crowns`; part `lift` raises them over the couple's heads.
 // (Baptism in the Latin church is already SETS.font, in believe.js.)
+//   PROPS["holy-oil"]           a little vessel of holy oil on its dish (`kind: chrism` gold, `kind: sick` silver); can be held.
+//   PROPS["baptism-candle"]     the baptismal candle, lit (`lit: false`: unlit until part `flame` is lit); can be held.
+//   PROPS["sick-blanket"]       the covers of a sick-bed over someone lying in it (`lie: true`): at the same mark as
+//                               the sleeper (SETS["family-bedroom"] with `bed: single`). As a .vox on his Drawings checklist.
 // People who stand right at a piece touch it on purpose: list them in the lesson's `touch:` (the king and the throne,
 // the priest in the confessional, the couple and their kneelers, the priest and the altar).
 //
@@ -27,6 +31,83 @@
 (function (root) {
   "use strict";
   const { SETS, PROPS } = root.LessonCore;
+
+  // The covers of a sick-bed, over someone lying in it (`lie: true`): put it at the same mark as the sleeper (the set's
+  // `bed`), with the same face. From the chest down to the foot of the bed: a wool blanket that rises over the body and
+  // the feet and hangs over both sides, a white sheet turned down at the top. Made for the tall people (1.2 long, one
+  // block 1.2 / 43) in SETS["family-bedroom"] with `bed: single`; another bed: `half` (blocks from the middle to the
+  // bed's edge, 16) and `foot` (blocks from the feet to the bed's end, 16); `colors: [wool, band]`.
+  // On his Drawings checklist (lesson-sick-blanket).
+  const blanketVox = (wool = "#7a2b2e", band = "#c9a35a", half = 16, foot = 16) => {
+    const v = new root.LessonCore.Vox(), SHEET = "#f4f0e6", W2 = "#74282b", W3 = "#802f30", HANG = 5, Z0 = -29;
+    // the sleeper under it, in blocks: [half width, first row, last row, how high he lies]: chest and arms, legs, toes
+    const BODY = [[8, -34, -20, 4], [6, -19, -3, 4], [5, -2, -1, 6]];
+    const inBody = (x, y, z) => BODY.some(([w, z0, z1, h]) => Math.abs(x + 0.5) <= w && z >= z0 && z <= z1 && y < h);
+    // how high the covers lie: over him and one block round him, then falling away like cloth to the flat of the bed
+    // (steeply at the sides of the feet, gently down the bed: a soft ridge, not a little pyramid)
+    const top = (x, z) => Math.max(0, Math.round(Math.max(...BODY.map(([w, z0, z1, h], i) => h - Math.hypot(Math.max(0, Math.abs(x + 0.5) - w - 1) * (i === 2 ? 2 : 1), Math.max(0, z0 - 1 - z, z - z1 - 1))))));
+    for (let z = Z0; z <= foot; z++) for (let x = -half; x < half; x++) {
+      const side = x === -half || x === half - 1, t = side ? 0 : top(x, z), fold = z <= Z0 + 3;
+      const h = ((x * 7 + z * 13) % 5 + 5) % 5, c = fold ? SHEET : (z >= foot - 6 && z <= foot - 5) || z === foot - 2 ? band : h === 0 ? W2 : h === 3 ? W3 : wool;
+      for (let y = side ? -HANG : 0; y <= t; y++) if (!inBody(x, y, z)) v.set(x, y, z, y === -HANG ? band : c);
+      if (fold && !side) v.set(x, t + 1, z, z === Z0 + 3 ? "#e4dfd2" : SHEET);   // the sheet lies doubled over the blanket's edge
+    }
+    return v;
+  };
+  PROPS["sick-blanket"] = function (THREE, { spec = {} } = {}) {
+    const group = new THREE.Group(), c = spec.colors || [];
+    group.add(blanketVox(c[0], c[1], spec.half, spec.foot).mesh(THREE, spec.size ?? 1.2 / 43));
+    return { group };
+  };
+  PROPS["sick-blanket"].vox = () => blanketVox();
+
+  // A vessel of holy oil: a little silver stock with a domed lid and a cross, a gold band round it, on its dish.
+  // `kind: chrism` (default; gold), `kind: sick` (silver, the oil of the sick). It can be held (`holds: { oil: priest }`).
+  // On his Drawings checklist (lesson-holy-oil).
+  const oilVox = (kind = "chrism") => {
+    const v = new root.LessonCore.Vox(), gold = kind !== "sick", M = gold ? "#d2a84a" : "#cfd5dc", B = gold ? "#f0e6c8" : "#c9a24a", X = gold ? "#8a2a2a" : "#7a5a1e";
+    const shade = (c, x, z, r) => { const k = 0.82 + 0.26 * Math.max(0, (-x + z) / (r * 1.5)); const n = parseInt(c.slice(1), 16); return "#" + [n >> 16, (n >> 8) & 255, n & 255].map((u) => Math.min(255, Math.round(u * k)).toString(16).padStart(2, "0")).join(""); };
+    const disc = (y, r, c, hollow) => { for (let x = -8; x <= 8; x++) for (let z = -8; z <= 8; z++) { const d = Math.hypot(x, z); if (d <= r + 0.25 && !(hollow && d < r - 1.3)) v.set(x, y, z, shade(typeof c === "function" ? c(x, z) : c, x, z, r)); } };
+    disc(0, 6.4, (x, z) => (Math.hypot(x, z) > 5.2 ? B : M)); disc(1, 6.4, B, true);                 // the dish and its rim
+    disc(1, 3.6, M); for (let y = 2; y <= 9; y++) disc(y, 3.2, y === 5 || y === 6 ? B : M);          // the foot, the body with its band
+    for (const [x, y] of [[0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [-1, 6], [1, 6]]) v.set(x, y, 3, X);   // a cross on the front
+    disc(10, 3.6, B); disc(11, 3.0, M); disc(12, 2.2, M); disc(13, 1.2, M);                          // the shoulder ring and the lid
+    for (let y = 14; y <= 17; y++) v.set(0, y, 0, B); v.set(-1, 16, 0, B); v.set(1, 16, 0, B);       // the cross on the lid
+    return v;
+  };
+  PROPS["holy-oil"] = function (THREE, { spec = {} } = {}) {
+    const group = new THREE.Group(), V = spec.size ?? 0.009;
+    const m = oilVox(spec.kind).mesh(THREE, V, { mat: { emissive: new THREE.Color("#2a2210") } }); m.position.set(-V / 2, 0, -V / 2); group.add(m);
+    group.userData.grip = [0, -0.012, 0.02];
+    return { group };
+  };
+  PROPS["holy-oil"].vox = () => oilVox();
+
+  // The baptismal candle: a tall white candle with gold bands and a red cross, lit (its flame flickers and glows).
+  // It can be held (`holds: { candle: godfather }`): the fist goes round its lower end. `lit: false`: not lit yet.
+  // On his Drawings checklist (lesson-baptism-candle).
+  const baptismCandleVox = () => {
+    const v = new root.LessonCore.Vox(), W = "#f7f2e6", W2 = "#e9e2d0", G = "#c9a24a", R = "#a8262e";
+    for (let y = 0; y <= 23; y++) for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) v.set(x, y, z, y === 3 || y === 15 ? G : x === -1 || z === -1 ? W2 : W);
+    for (const [x, y] of [[0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [-1, 10], [1, 10]]) v.set(x, y, 1, R);   // the cross
+    for (const [x, z] of [[-1, 1], [1, -1], [1, 1], [-1, -1]]) v.m.delete(`${x},23,${z}`);              // the top, melted round
+    v.set(0, 24, 0, "#3a2a1a");
+    return v;
+  };
+  const candleFlame = () => { const v = new root.LessonCore.Vox(); for (const [x, y, z, c] of [[0, 0, 0, "#ff9a2a"], [-1, 0, 0, "#ffb347"], [1, 0, 0, "#ffb347"], [0, 0, -1, "#ffb347"], [0, 0, 1, "#ffb347"], [0, 1, 0, "#ffc860"], [0, 2, 0, "#ffe08a"], [0, 3, 0, "#fff6d0"]]) v.set(x, y, z, c); return v; };
+  PROPS["baptism-candle"] = function (THREE, { glow, spec = {} } = {}) {
+    const group = new THREE.Group(), V = spec.size ?? 0.012, lit = spec.lit !== false;
+    const m = baptismCandleVox().mesh(THREE, V, { mat: { emissive: new THREE.Color("#3a3020") } }); m.position.set(-V / 2, 0, -V / 2); group.add(m);
+    const f = candleFlame().mesh(THREE, V, { material: new THREE.MeshBasicMaterial({ color: 0xffffff }) }); f.position.set(-V / 2, 25 * V, -V / 2); f.castShadow = false; group.add(f);
+    const halo = glow ? glow("#ffb95e", 0.5) : null; if (halo) { halo.position.set(0, 26.5 * V, 0); group.add(halo); }
+    const light = new THREE.PointLight("#ffc070", 0, 2.2, 1.6); light.position.set(0, 27 * V, 0); group.add(light);
+    group.userData.grip = [0, -7 * V, 0.01];                              // the fist round its lower end
+    let on = lit ? 1 : 0;
+    const show = (idle = 0) => { f.visible = on > 0.02; f.scale.set(1, on * (1 + Math.sin(idle * 11) * 0.12), 1); if (halo) { halo.visible = on > 0.02; halo.material.uniforms.amt.value = on * (0.8 + Math.sin(idle * 7.3) * 0.08); } light.intensity = on * 0.5; };
+    show(0);
+    return { group, tick(t, idle) { show(idle); }, parts: { flame: { fade: 0.8, set(k) { on = lit ? 1 : k; } } } };
+  };
+  PROPS["baptism-candle"].vox = () => { const v = baptismCandleVox(); for (const [x, y, z, c] of candleFlame().m.values()) v.set(x, y + 25, z, c); return v; };
   const hash = (i, j) => (((Math.imul(i + 11, 73856093) ^ Math.imul(j + 7, 19349663)) >>> 0) % 1000) / 1000;
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };

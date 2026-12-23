@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- TRY-OUT ONLY: the host's poses side by side under one warm light, to judge them fast (no studio needed).
-     ?poses=stand,kneel  ?view=front|quarter|side|back|left  ?gap=0.8  ?light=flat  ?walk=0..1 (one walker, for the walk film) -->
+     ?poses=stand,kneel (or stand@bishop,lay@bishop: who each one is)  ?who=priest  ?view=front|quarter|side|back|left  ?gap=0.8  ?light=flat  ?walk=0..1 (one walker, for the walk film) -->
 <meta charset="utf-8"><title>Host poses</title>
 <style>html,body{margin:0;background:#0a0706}canvas{display:block}</style>
 <canvas id="c"></canvas>
@@ -37,7 +37,7 @@ else {
 const face = +(q.get("face") || 0), faces = (q.get("faces") || "").split(",").filter(Boolean).map(Number);   // faces=0,-0.8,…: one turn per figure (a turnaround)
 const walk = q.get("walk");                                              // walk=k: one walker, k blocks of a step along (the walk film)
 names.forEach((n, i) => {
-  const [pose] = n.split("@"), g = LessonCore.PROPS.tall(THREE, { spec: { style: "double", pose, who: q.get("who") || "host" } }).group;
+  const [pose, who] = n.split("@"), g = LessonCore.PROPS.tall(THREE, { spec: { style: "double", pose, who: who || q.get("who") || "host" } }).group;   // stand@bishop: that person
   g.position.set(walk != null ? +walk : -span / 2 + i * gap, 0, walk != null ? 0.2 : 0); g.rotation.y = faces.length ? faces[i % faces.length] : face; scene.add(g);
   if (pose === "sit") {                                                   // the gallery bench: a top 0.33 high on two legs
     const mat = new THREE.MeshLambertMaterial({ color: "#3a261a" }), add = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); };
