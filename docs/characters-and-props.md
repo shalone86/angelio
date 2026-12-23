@@ -834,7 +834,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (653)
+## Props (655)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -1382,6 +1382,7 @@ lesson wants it and uses a stand-in until it's made.
 - `procession-car`: Parked car (not made yet; Procession!)
 - `procession-feast-flag`: Feast Flag (built in code; Procession!, Sticker World, Voxel Diorama)
 - `procession-flower-carpet`: Flower Carpet (built in code; Procession!, Sticker World, Voxel Diorama)
+- `procession-footbridge`: Stone Footbridge (built in code; Procession!, Sticker World, Voxel Diorama)
 - `procession-garland-gate`: Garland Gate (built in code; Procession!, Sticker World, Voxel Diorama)
 - `procession-icon-standard`: Icon Standard (built in code; Procession!, Sticker World, Voxel Diorama)
 - `procession-iron-arch`: Bridge Arch (built in code; Procession!, Sticker World, Voxel Diorama)
@@ -1395,6 +1396,7 @@ lesson wants it and uses a stand-in until it's made.
 - `procession-pothole`: Road pothole (not made yet; Procession!)
 - `procession-tilma`: Tilma Standard (built in code; Procession!, Sticker World, Voxel Diorama)
 - `procession-truck`: Delivery truck (not made yet; Procession!)
+- `procession-water-mill`: Water Mill Wheel (built in code; Procession!, Sticker World, Voxel Diorama)
 - `prop-banner-frank`: Prop banner frank (pixel art; not used yet)
 - `prop-banner-umayyad`: Prop banner umayyad (pixel art; not used yet)
 - `prop-tent`: Prop tent (pixel art; not used yet)

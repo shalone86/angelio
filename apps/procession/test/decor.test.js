@@ -130,5 +130,5 @@ test("road.js has one clearly-marked decor hook (build, update, dispose) and sw.
   assert.match(road, /import \{ createDecor \} from "\.\/decor\.js"/);
   assert.match(road, /decor\.update\(/); assert.match(road, /decor\?\.dispose\(\)/);
   const sw = fs.readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
-  for (const f of ["decor.js", "decor-kit.js", "decor-props.js", "decor-stages.js", "decor-banners.js", "season.js", "flair-img.js"]) assert.ok(sw.includes(`"js/${f}"`), `sw.js is missing js/${f}`);
+  for (const f of ["decor.js", "decor-kit.js", "decor-props.js", "decor-stages.js", "decor-river.js", "decor-banners.js", "season.js", "flair-img.js"]) assert.ok(sw.includes(`"js/${f}"`), `sw.js is missing js/${f}`);
 });

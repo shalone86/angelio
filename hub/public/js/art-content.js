@@ -715,6 +715,8 @@ export const CHECKLISTS = [
       { slug: "procession-tilma", label: "Tilma Standard", size: [36, 64], download: "procprop:tilma", note: "A framed picture with a teal cloak and pink robe on a gold pole, ringed with golden rays (Roses of Guadalupe)." },
       { slug: "procession-lily-staff", label: "Lily Staff", size: [21, 53], download: "procprop:lily-staff", note: "A tall staff topped with five white lilies and a blue ribbon, on a mound (St. Joseph the Worker)." },
       { slug: "procession-icon-standard", label: "Icon Standard", size: [16, 56], download: "procprop:icon-standard", note: "A gold-framed icon with a purple field, a halo and a red robe on a pole with two red tassels (Byzantine Imperial)." },
+      { slug: "procession-footbridge", label: "Stone Footbridge", size: [60, 18], download: "procprop:footbridge", note: "A stone footbridge on two arches over a strip of river, with a pointed pier in the middle and a lamp on its rail (River Crossing)." },
+      { slug: "procession-water-mill", label: "Water Mill Wheel", size: [48, 36], download: "procprop:water-mill", note: "A wooden mill wheel with paddles against a stone wall, a flume pouring water onto it and foam on the river (River Crossing; the wheel turns in the game)." },
     ],
   },
   {
