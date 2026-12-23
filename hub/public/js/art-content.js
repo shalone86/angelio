@@ -899,6 +899,12 @@ export const CHECKLISTS = [
       { slug: "lesson-cozy-bed", label: "Bed with a quilt of waves", size: [44, 23], download: "lesson3d:lesson-cozy-bed", note: "Morning and Night Prayers: the boy's bed, with a shell carved in the headboard." },
       { slug: "lesson-cozy-bed-tucked", label: "Bed with somebody tucked in", size: [44, 23], download: "lesson3d:lesson-cozy-bed-tucked", note: "Morning and Night Prayers: the same bed with the quilt over the one who sleeps, in one of the lesson's two pictures." },
       { slug: "lesson-day-night-window", label: "Window of night and morning", size: [63, 61], download: "lesson3d:lesson-day-night-window", note: "Morning and Night Prayers: the moon on one side and the sunrise on the other, in one of the lesson's two pictures." },
+      { slug: "lesson-old-sea-map", label: "Old map of the Mediterranean", size: [64, 38], download: "lesson3d:lesson-old-sea-map", note: "The Church Through the Ages: it hangs on the wall of Grandpa's study. The red dots are the cities of the first Christians, and in the lessons golden lights go on over them." },
+      { slug: "lesson-study-globe", label: "Globe on a wooden stand", size: [29, 44], download: "lesson3d:lesson-study-globe", note: "The Church Through the Ages: the old globe in Grandpa's study, in a brass ring." },
+      { slug: "lesson-study-armchair", label: "Grandpa's armchair", size: [34, 46], download: "lesson3d:lesson-study-armchair", note: "The Church Through the Ages: green velvet with buttons and a knitted blanket. The cat rests in it." },
+      { slug: "lesson-tall-clock", label: "Tall clock", size: [21, 63], download: "lesson3d:lesson-tall-clock", note: "The Church Through the Ages: it stands by the fireplace in Grandpa's study, and its pendulum swings." },
+      { slug: "lesson-old-ship", label: "Old sailing ship", size: [43, 45], download: "lesson3d:lesson-old-ship", note: "The Church Through the Ages: the model ship under the map, like the ones the apostles sailed on." },
+      { slug: "lesson-old-book-stand", label: "Old book on a stand", size: [35, 20], download: "lesson3d:lesson-old-book-stand", note: "The Church Through the Ages: the big open book on Grandpa's desk." },
     ],
   },
   {
