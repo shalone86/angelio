@@ -266,7 +266,7 @@
     return { ...base,
       marks: { ...base.marks, "ep": at(-2.72, -0.7, 0.5), "e-1": at(-4.62, -0.55, 0.6), "e-2": at(-3.32, 0.75, 0.4), "e-3": at(-0.95, -0.45, -0.5), wp: at(2.72, -0.7, -0.5), "w-1": at(4.62, -0.55, -0.6), "w-2": at(3.32, 0.75, -0.4), "w-3": at(0.95, -0.45, 0.5) },
       solids: [...base.solids, [-1.9, -0.45, 0.6, 0.45, 0.9], [1.9, -0.45, 0.6, 0.45, 0.9]], solidNames: [...base.solidNames, "a song book", "a song book"],
-      shots: { ...base.shots, wide: { pos: [0, 2.1, 7.9], look: [0, 1.3, -2.0] }, card: { pos: [0, 2.2, 7.6], look: [0, 1.9, -2.0] }, east: { pos: [-2.4, 1.65, 4.6], look: [-2.55, 0.85, -1.2] }, west: { pos: [2.4, 1.65, 4.6], look: [2.55, 0.85, -1.2] } },
+      shots: { ...base.shots, wide: { pos: [0, 2.2, 8.9], look: [0, 1.3, -2.0] }, card: { pos: [0, 2.2, 7.6], look: [0, 1.9, -2.0] }, east: { pos: [-2.4, 1.65, 4.6], look: [-2.55, 0.85, -1.2] }, west: { pos: [2.4, 1.65, 4.6], look: [2.55, 0.85, -1.2] } },
       tick(t, idle, since) { base.tick?.(t, idle, since); flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 8 + i * 1.9) * 0.14; }); lamps.forEach((l, i) => { l.intensity = 0.72 + Math.sin(idle * 6.3 + i * 2) * 0.025; }); smoke.forEach(({ s, x, z, i, b }) => { const k = mod(idle * 0.13 + i / 12 + b * 0.4, 1); s.position.set(x + Math.sin(k * 6 + i) * 0.1 * k, 0.5 + k * 2.3, z); s.scale.setScalar(0.16 + k * 0.62); s.material.opacity = 0.42 * Math.sin(Math.PI * Math.min(1, k * 1.15 + 0.06)) * (1 - k * 0.5); }); },
     };
   };
