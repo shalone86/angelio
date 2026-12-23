@@ -202,4 +202,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Never put code after a `//` comment on the same line: a `scene.add(m)` behind one left the roofs of `mercy-street` without their snow. Look at a picture after every kit edit. (Dec 23, 2026)
 - A priest at home wears his cassock, never his vestments: `east-priest-cassock-idle`, `priest-cassock-idle`. (Dec 23, 2026)
 - Fewer cuts: stay in one place about 5 seconds or more, and keep a quote in the scene it is about, without hopping home and back. (Dec 23, 2026)
-- At the Great Entrance the Byzantine priest carries the chalice and the diskos (the Eastern paten); the spoon is seen only at Holy Communion. (Dec 23, 2026)
+- At the Great Entrance the Byzantine priest carries the chalice and the diskos (the Eastern paten), each under its veil (`veiled-chalice`, `veiled-diskos`); the spoon is seen only at Holy Communion. (Dec 23, 2026)
+- Nobody makes the sign of the cross with the head bowed: a beard comes down over the hand. Head `ahead` for the cross, then bow. The clip check had reported it ("raised hand in his head"); one voxel counts. (Dec 23, 2026)
+- Every Byzantine church has the icon screen painted in full (`icon-screen.js`, loaded by itself with `east` and `mary`): he liked it and wanted it in all the old videos too. (Dec 23, 2026)
+- The window frame in Saint Nicholas' story shimmered: wood and wall shared faces inside the hole. Trim round an opening stands a few mm proud of the wall (`myra-house`). (Dec 23, 2026)

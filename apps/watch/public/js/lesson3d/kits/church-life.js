@@ -7,7 +7,7 @@
 //   SETS["mission-hill"]    Jesus sends his apostles (the-church.js `keys-hill`, a little more room). Marks as there.
 //   SETS["gospel-west"]     the Gospel at the ambo (latin-church). Mark: reader. Shot: read.
 //   SETS["entrance-east"]   the processions of the Divine Liturgy, before the icon screen. Held: gospel (the Gospel Book, upright), gifts (the chalice
-//                           and the diskos). Props: plain-chalice, diskos.
+//                           and the diskos, veiled). Props: plain-chalice, diskos, veiled-chalice, veiled-diskos.
 //                           Marks: carrier, deacon-e, light-l, light-r. Shot: carry.
 //   SETS["icon-kiss"]       the Byzantine church, someone bowing before the icon on the tetrapod. Marks: kisser, wait-1, wait-2, bower. Shots: screen (the icon screen, over the heads), kiss, bow.
 (function (root) {
@@ -62,13 +62,26 @@
     return v;
   };
   PROPS["plain-chalice"] = asProp(plainChalice, 0.0135); PROPS["diskos"] = asProp(diskosVox, 0.0135);
+  // Their veils, as at the Great Entrance (his wish, Dec 23): a square of red cloth with a gold hem and cross over each, its
+  // corners hanging lowest, the gold foot showing below. `R(y)`: how wide it is there; `lid`: how high it lies over what is under it.
+  const veil = (v, lid, side, wide, hem, front) => {
+    const C = ["#9a1f2e", "#931c2a", "#a32433"], F = "#741421", G = "#f0c860", at = (x, z) => { const t = Math.atan2(z, x), corner = Math.abs(Math.sin(2 * t)); return [hem - Math.round(corner * 4), side + corner * wide, Math.cos(8 * t)]; };
+    for (let x = -15; x <= 15; x++) for (let z = -15; z <= 15; z++) { const d = Math.hypot(x, z), [low, out, fold] = at(x, z), top = Math.round(lid(d));
+      if (d <= side) { v.set(x, top, z, (Math.abs(x) <= 0 && Math.abs(z) <= 5) || (z === 0 && Math.abs(x) <= 4) ? G : C[Math.floor(hash3(x, top, z) * 3)]); for (let y = Math.round(lid(d + 1)) + 1; y < top; y++) v.set(x, y, z, C[1]); }
+      for (let y = low; y <= Math.round(lid(side)); y++) { const r = side + (out - side) * (lid(side) - y) / (lid(side) - low + 1) + 0.4; if (d <= r + 0.5 && d > r - 0.8) v.set(x, y, z, y === low ? G : front && z > 0 && ((x === 0 && y > low + 1 && y < lid(side) - 1) || (y === low + 5 && Math.abs(x) <= 2)) ? G : fold > 0.55 ? F : C[Math.floor(hash3(x, y, z) * 3)]); } }
+    return v;
+  };
+  const hash3 = (x, y, z) => (((Math.imul(x + 51, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 53, 83492791)) >>> 0) % 1000) / 1000;
+  const veiledChalice = () => veil(plainChalice(), () => 20, 7, 2.4, 11, true);
+  const veiledDiskos = () => { const v = new Vox(); for (const [x, y, z, c] of diskosVox().m.values()) if (y < 8) v.set(x, y, z, c); return veil(v, (d) => 8 + 9 * Math.sqrt(Math.max(0, 1 - (d / 11.4) ** 2)), 10.6, 1.2, 7); };
+  PROPS["veiled-chalice"] = asProp(veiledChalice, 0.0135); PROPS["veiled-diskos"] = asProp(veiledDiskos, 0.0135);
   /** Both together, one for each hand. */
-  const giftsVox = () => { const v = new Vox(); for (const [x, y, z, c] of plainChalice().m.values()) v.set(x - 11, y, z, c); for (const [x, y, z, c] of diskosVox().m.values()) v.set(x + 11, y, z, c); return v; };
+  const giftsVox = () => { const v = new Vox(); for (const [x, y, z, c] of veiledChalice().m.values()) v.set(x - 11, y, z, c); for (const [x, y, z, c] of veiledDiskos().m.values()) v.set(x + 11, y, z, c); return v; };
 
   /** The Gospel Book held up, its gold cover to the people. */
   const uprightGospel = () => { const v = new Vox(); for (const [a, b, c, q] of PROPS["gospel-book"].vox().m.values()) v.set(a, -c, b, q); return v; };
   SETS["entrance-east"] = function (THREE, scene, opts) {
-    const base = SETS["byzantine-church"](THREE, scene, opts), held = { gospel: heldVox(THREE, scene, uprightGospel(), 0.0165), gifts: heldVox(THREE, scene, giftsVox(), 0.0135) };
+    const base = SETS["byzantine-church"](THREE, scene, opts), held = { gospel: heldVox(THREE, scene, uprightGospel(), 0.0165), gifts: heldVox(THREE, scene, giftsVox(), 0.0116) };
     held.gospel.userData.grip = [0, -0.21, 0.17]; held.gifts.userData.grip = [0, 0, 0.12]; glow(THREE, scene, 0, 2.2, 2.8);
     return { ...base, held: { ...(base.held || {}), ...held },
       marks: { ...base.marks, carrier: { pos: [0, 0, -0.1], face: 0.1 }, "deacon-e": { pos: [1.15, 0, -0.4], face: -0.2 }, "light-l": { pos: [-1.1, 0, -0.35], face: 0.3 }, "light-r": { pos: [2.15, 0, -0.35], face: -0.4 } },
@@ -77,9 +90,13 @@
   };
 
   SETS["icon-kiss"] = function (THREE, scene, opts) {
-    const base = SETS["byzantine-church"](THREE, scene, opts); glow(THREE, scene, 0, 2.2, 1.6, 0.36);
-    return { ...base,
+    const full = root.LessonCore.iconScreen, base = SETS["byzantine-church"](THREE, scene, opts); glow(THREE, scene, 0, 2.2, 1.6, 0.36);
+    if (full) {
+      // the candle stand moves against the wall, so that it hides none of them
+      for (const o of scene.children) if (o.isMesh && o.position.x > 1.2 && o.position.x < 2.05 && o.position.z > -2.2 && o.position.z < -1.65 && o.position.y > 0.3 && o.position.y < 1.3) o.position.x += 1.85;
+    }
+    return { ...base, solids: base.solids.map((b, i) => (full && i === 0 ? [b[0] + 1.85, ...b.slice(1)] : b)),
       marks: { ...base.marks, kisser: { pos: [0.98, 0, -1.2], face: -1.2 }, "wait-1": { pos: [1.95, 0, -0.75], face: -1.0 }, "wait-2": { pos: [-1.35, 0, -0.95], face: 0.9 }, bower: { pos: [0.2, 0, -0.1], face: 0.5 } },
-      shots: { ...base.shots, screen: { pos: [0, 2.35, 2.4], look: [0, 2.42, -3] }, kiss: { pos: [0.45, 1.75, 1.9], look: [0.35, 0.85, -1.3] }, bow: { pos: [0.6, 1.7, 2.6], look: [0.2, 0.6, -0.6] } } };
+      shots: { ...base.shots, screen: { pos: [0, 1.2, 3.55], look: [0, 1.42, -3] }, kiss: { pos: [0.45, 1.75, 1.9], look: [0.35, 0.85, -1.3] }, bow: { pos: [0.6, 1.7, 2.6], look: [0.2, 0.6, -0.6] } } };
   };
 })(typeof window !== "undefined" ? window : globalThis);

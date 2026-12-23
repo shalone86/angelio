@@ -9,7 +9,7 @@ number: 21
 excerpt: >-
   Holy water, the altar, the little red lamp, statues and icons: what we see in a church, and why we kneel and bow. For kids.
 watch_id: inside-a-church-3d
-kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, sign-of-the-cross, church-life]
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, sign-of-the-cross, icon-screen, church-life]
 kicker: How We Celebrate · Church
 voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
 music: { song: amazing-grace-lofi, volume: 0.08 }
@@ -62,8 +62,15 @@ stage:
         gr: { body: woman, figure: old-woman-idle, mark: kisser, pose: hands-back, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
         bo: { body: child, figure: child-idle, mark: wait-1, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#4f9a48", shoes: "#3a2a20" } }
         wo: { body: woman, figure: woman-idle, mark: wait-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    icons:
+      set: icon-kiss
+      props:
+        tet2: { kit: tetrapod, mark: tetrapod, image: picture }
+      cast: {}
     bow:
       set: icon-kiss
+      props:
+        tet3: { kit: tetrapod, mark: tetrapod, image: picture }
       cast:
         bw: { body: man-beard, figure: man-beard-idle, mark: bower, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
 
@@ -163,7 +170,9 @@ sections:
     cues:
       - { at: 0, camera: adore }
       - { at: Byzantine, go: bow, camera: bow, bw: { pose: hands-back, head: down } }
-      - { at: and make, bw: { pose: cross-east, head: down } }
+      - { at: and make, bw: { pose: hands-back, head: ahead } }
+      - { at: the sign, bw: { pose: cross-east, head: ahead } }
+      - { at: Jesus, bw: { pose: hands-back, head: down } }
 
   - id: kneel
     say: "What does it mean to genuflect? To jump up high, to spin around, or to go down on one knee?"
@@ -183,7 +192,7 @@ sections:
     cues:
       - { at: 0, camera: wide, dad: stand, kid: stand }
       - { at: Now look, go: west, camera: rack }
-      - { at: Byzantine, go: bow, camera: screen }
+      - { at: Byzantine, go: icons, camera: screen }
 
   - id: quote-4
     say: whoever venerates an image venerates the person portrayed in it.
