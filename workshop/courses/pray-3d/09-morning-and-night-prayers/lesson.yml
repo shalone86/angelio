@@ -133,7 +133,7 @@ sections:
   - id: explain-2
     say: >-
       Before we eat, we thank God for our food, and we ask God to bless it.
-      And when we play, we can say, thank you, God, for my friends!
+      And when we play, we can say, thank you, God, for all my friends!
     cues:
       - { at: 0, go: breakfast, camera: wide }
       - { at: and we ask, camera: near, ease: 4 }
@@ -176,14 +176,14 @@ sections:
       - { at: And God gives, camera: rest, ease: 0.01, light: bed.tucked, hide: [boy-k, dad-k], show: [sleepy, angel] }
 
   - id: night
-    say: "What can we tell God at bedtime? good morning, thank you and I'm sorry, or nothing at all?"
+    say: "When night comes, what can we tell God? good morning, thank you and I'm sorry, or nothing at all?"
     ask:
       choose:
         - { text: "Good morning", say: "good morning" }
         - { text: "Thank you, and I'm sorry", say: "thank you and I'm sorry" }
         - { text: "Nothing at all", say: "nothing at all" }
       answer: 2
-      recap: { say: "What can we tell God at bedtime? good morning, thank you and I'm sorry, or nothing at all?", q: "What can we tell God at bedtime?", cues: [{ at: 0, sister: think, kid: stand }, { at: thank you, s1: think }] }
+      recap: { say: "When night comes, what can we tell God? good morning, thank you and I'm sorry, or nothing at all?", q: "When night comes, what can we tell God?", cues: [{ at: 0, sister: think, kid: stand }, { at: thank you, s1: think }] }
     cues:
       - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
 
@@ -262,11 +262,11 @@ sections:
     pad: 1.7
 
   - id: ready-psalm
-    say: Here is a psalm from the Bible. The Lord sustains me means, the Lord takes care of me.
+    say: Here is a psalm from the Bible. It says, the Lord sustains me. That means, the Lord takes care of us!
     pad: 0.5
     cues:
       - { at: 0, go: home, camera: talk, hide: [boy-k, dad-k], sister: point, kid: stand }
-      - { at: the Lord takes, sister: pray-standing, kid: pray-standing }
+      - { at: That means, sister: pray-standing, kid: pray-standing }
 
   - id: psalm-1
     say: I lie down and sleep;

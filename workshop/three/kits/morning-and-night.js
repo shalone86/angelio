@@ -199,7 +199,7 @@
     return {
       marks: { wake: at(0.62, -0.95, -0.12), kneel: at(-0.42, -0.62, -0.7), papa: at(0.72, -0.98, -0.62), bed: at(BX + 0.8, BZ + 0.56, Math.PI / 2, 0.55), angel: at(-0.3, -1.72, -0.55) },
       solids: [[BX + 1.07, BZ + 0.56, 2.15, 1.15, 0.6], [TX, TZ, 0.6, 0.5, 0.55], [DX + DW / 2, DZ + 0.23, DW, 0.46, 0.95]], solidNames: ["the bed", "the little table", "the chest of drawers"],
-      shots: { wide: { pos: [0.75, 1.75, 3.3], look: [-0.15, 0.82, -1.3] }, sun: { pos: [0.15, 1.5, 2.3], look: [0.45, 0.8, -1.2] }, pray: { pos: [-0.45, 1.45, 2.4], look: [-0.05, 0.62, -1.0] }, rest: { pos: [-1.0, 2.3, 2.35], look: [-1.12, 0.92, -1.7] }, card: { pos: [0.75, 1.9, 4.0], look: [-0.2, 1.35, -1.3] } },
+      shots: { wide: { pos: [0.75, 1.75, 3.3], look: [-0.15, 0.82, -1.3] }, sun: { pos: [0.15, 1.5, 2.3], look: [0.45, 0.8, -1.2] }, pray: { pos: [-0.45, 1.45, 2.4], look: [-0.05, 0.42, -1.0] }, rest: { pos: [-1.0, 2.3, 2.35], look: [-1.12, 0.92, -1.7] }, card: { pos: [0.75, 1.9, 4.0], look: [-0.2, 1.35, -1.3] } },
       parts: { "harbor.dawn": { fade: 6, set(k) { d = k; } }, "bed.tucked": { fade: 0.01, set(k) { tucked.visible = k > 0.5; flat.visible = k <= 0.5; } } },
       tick(t, idle) { const k = smooth(d), n = 1 - smooth(d / 0.6); view(d, idle); hemi.color.lerpColors(HS[0], HS[1], k); hemi.groundColor.lerpColors(HG[0], HG[1], k); hemi.intensity = 0.6 + 0.2 * k; key.color.lerpColors(KC[0], KC[1], k); key.intensity = 0.24 + 0.26 * k; warm.intensity = 0.95 * n * (1 + Math.sin(idle * 5) * 0.012); fill.color.lerpColors(FC[0], FC[1], k); moon.color.lerpColors(MC[0], MC[1], k); moon.intensity = 0.4 + 0.45 * k; shade.material.emissiveIntensity = 0.1 + 0.9 * n; halo.material.uniforms.amt.value = 0.5 * n; patch(0.34 * smooth((d - 0.35) / 0.5)); },
     };
@@ -235,7 +235,7 @@
     return {
       marks: { papa: at(-1.0, -1.56, 0.12), tot: at(0.0, -1.5, 0, 0.3), mama: at(1.08, -1.6, -0.15), boy: at(-1.78, -0.55, 1.0), sis: at(1.82, -0.55, -1.0) },
       solids: [[0, TZ, TW * 2, TD * 2, TY], [0.85, Z + 0.3, 4.8, 0.6, 0.92], [-2.05, Z + 0.3, 1.0, 0.6, 0.92]], solidNames: ["the table", "the counter", "the stove"],
-      shots: { wide: { pos: [0.15, 1.75, 3.5], look: [0, 0.92, -1.0] }, near: { pos: [0.1, 1.6, 2.5], look: [0, 0.82, -1.0] } },
+      shots: { wide: { pos: [0.15, 1.75, 3.5], look: [0, 0.92, -1.0] }, near: { pos: [0.05, 1.6, 2.95], look: [0, 0.82, -1.0] } },
       tick(t, idle) { view(0.86, idle); patch(0.3); puff.forEach((m, i) => { const k = mod(idle * 0.35 + i / 4, 1); m.position.set(kettle[0] + 0.3 + Math.sin(k * 5 + i) * 0.03, 1.24 + k * 0.55, kettle[2]); m.scale.setScalar(0.6 + k * 1.7); m.material.opacity = 0.42 * Math.sin(k * Math.PI); }); },
     };
   };

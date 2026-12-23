@@ -646,8 +646,8 @@
    "dur": 3.667
   },
   "explain-2": {
-   "text": "Before we eat, we thank God for our food, and we ask God to bless it. And when we play, we can say, thank you, God, for my friends!",
-   "key": "qwen:pray|0.9|Before we eat, we thank God for our food, and we ask God to bless it. And when we play, we can say, thank you, God, for my friends!",
+   "text": "Before we eat, we thank God for our food, and we ask God to bless it. And when we play, we can say, thank you, God, for all my friends!",
+   "key": "qwen:pray|0.9|Before we eat, we thank God for our food, and we ask God to bless it. And when we play, we can say, thank you, God, for all my friends!",
    "words": [
     [
      0.293,
@@ -730,72 +730,77 @@
      "it."
     ],
     [
-     5.937,
-     6.252,
+     5.945,
+     6.239,
      "And"
     ],
     [
-     6.272,
-     6.586,
+     6.258,
+     6.552,
      "when"
     ],
     [
-     6.606,
-     6.833,
+     6.57,
+     6.783,
      "we"
     ],
     [
-     6.848,
-     7.249,
+     6.796,
+     7.172,
      "play,"
     ],
     [
-     7.275,
-     7.502,
+     7.196,
+     7.408,
      "we"
     ],
     [
-     7.516,
-     7.831,
+     7.422,
+     7.716,
      "can"
     ],
     [
-     7.851,
-     8.165,
+     7.734,
+     8.028,
      "say,"
     ],
     [
-     8.185,
-     8.587,
+     8.047,
+     8.423,
      "thank"
     ],
     [
-     8.612,
-     8.84,
+     8.447,
+     8.659,
      "you,"
     ],
     [
-     8.854,
-     9.168,
+     8.673,
+     8.967,
      "God,"
     ],
     [
-     9.188,
-     9.503,
+     8.985,
+     9.279,
      "for"
     ],
     [
-     9.523,
-     9.837,
+     9.298,
+     9.51,
+     "all"
+    ],
+    [
+     9.524,
+     9.818,
      "my"
     ],
     [
-     9.857,
-     10.434,
+     9.837,
+     10.376,
      "friends!"
     ]
    ],
-   "dur": 10.723
+   "dur": 10.634
   },
   "meals": {
    "text": "What do we do before we eat? thank God for the food, sing to the spoons, or run away?",
@@ -1363,198 +1368,208 @@
    "dur": 15.597
   },
   "night": {
-   "text": "What can we tell God at bedtime? good morning, thank you and I'm sorry, or nothing at all?",
-   "key": "qwen:pray|0.9|What can we tell God at bedtime? good morning, thank you and I'm sorry, or nothing at all?",
+   "text": "When night comes, what can we tell God? good morning, thank you and I'm sorry, or nothing at all?",
+   "key": "qwen:pray|0.9|When night comes, what can we tell God? good morning, thank you and I'm sorry, or nothing at all?",
    "words": [
     [
-     0.213,
-     0.414,
-     "What"
+     0.18,
+     0.413,
+     "When"
     ],
     [
-     0.427,
-     0.628,
+     0.428,
+     0.725,
+     "night"
+    ],
+    [
+     0.744,
+     1.041,
+     "comes,"
+    ],
+    [
+     1.204,
+     1.395,
+     "what"
+    ],
+    [
+     1.407,
+     1.599,
      "can"
     ],
     [
-     0.641,
-     0.786,
+     1.611,
+     1.749,
      "we"
     ],
     [
-     0.795,
-     0.996,
+     1.758,
+     1.95,
      "tell"
     ],
     [
-     1.009,
-     1.21,
-     "God"
+     1.962,
+     2.154,
+     "God?"
     ],
     [
-     1.223,
-     1.368,
-     "at"
-    ],
-    [
-     1.377,
-     1.801,
-     "bedtime?"
-    ],
-    [
-     2.491,
-     2.734,
+     2.847,
+     3.089,
      "good"
     ],
     [
-     2.749,
-     3.193,
+     3.105,
+     3.549,
      "morning,"
     ],
     [
-     3.221,
-     3.531,
+     3.577,
+     3.886,
      "thank"
     ],
     [
-     3.551,
-     3.725,
+     3.906,
+     4.081,
      "you"
     ],
     [
-     3.737,
-     3.979,
+     4.092,
+     4.334,
      "and"
     ],
     [
-     3.994,
-     4.236,
+     4.35,
+     4.592,
      "I'm"
     ],
     [
-     4.252,
-     4.561,
+     4.607,
+     4.917,
      "sorry,"
     ],
     [
-     4.581,
-     4.756,
+     4.937,
+     5.111,
      "or"
     ],
     [
-     4.767,
-     5.144,
+     5.123,
+     5.499,
      "nothing"
     ],
     [
-     5.168,
-     5.343,
+     5.523,
+     5.698,
      "at"
     ],
     [
-     5.354,
-     5.529,
+     5.709,
+     5.884,
      "all?"
     ]
    ],
-   "dur": 5.746
+   "dur": 6.101
   },
   "night-recap": {
-   "text": "What can we tell God at bedtime? good morning, thank you and I'm sorry, or nothing at all?",
-   "key": "qwen:pray|0.9|What can we tell God at bedtime? good morning, thank you and I'm sorry, or nothing at all?",
+   "text": "When night comes, what can we tell God? good morning, thank you and I'm sorry, or nothing at all?",
+   "key": "qwen:pray|0.9|When night comes, what can we tell God? good morning, thank you and I'm sorry, or nothing at all?",
    "words": [
     [
-     0.213,
-     0.414,
-     "What"
+     0.18,
+     0.413,
+     "When"
     ],
     [
-     0.427,
-     0.628,
+     0.428,
+     0.725,
+     "night"
+    ],
+    [
+     0.744,
+     1.041,
+     "comes,"
+    ],
+    [
+     1.204,
+     1.395,
+     "what"
+    ],
+    [
+     1.407,
+     1.599,
      "can"
     ],
     [
-     0.641,
-     0.786,
+     1.611,
+     1.749,
      "we"
     ],
     [
-     0.795,
-     0.996,
+     1.758,
+     1.95,
      "tell"
     ],
     [
-     1.009,
-     1.21,
-     "God"
+     1.962,
+     2.154,
+     "God?"
     ],
     [
-     1.223,
-     1.368,
-     "at"
-    ],
-    [
-     1.377,
-     1.801,
-     "bedtime?"
-    ],
-    [
-     2.491,
-     2.734,
+     2.847,
+     3.089,
      "good"
     ],
     [
-     2.749,
-     3.193,
+     3.105,
+     3.549,
      "morning,"
     ],
     [
-     3.221,
-     3.531,
+     3.577,
+     3.886,
      "thank"
     ],
     [
-     3.551,
-     3.725,
+     3.906,
+     4.081,
      "you"
     ],
     [
-     3.737,
-     3.979,
+     4.092,
+     4.334,
      "and"
     ],
     [
-     3.994,
-     4.236,
+     4.35,
+     4.592,
      "I'm"
     ],
     [
-     4.252,
-     4.561,
+     4.607,
+     4.917,
      "sorry,"
     ],
     [
-     4.581,
-     4.756,
+     4.937,
+     5.111,
      "or"
     ],
     [
-     4.767,
-     5.144,
+     5.123,
+     5.499,
      "nothing"
     ],
     [
-     5.168,
-     5.343,
+     5.523,
+     5.698,
      "at"
     ],
     [
-     5.354,
-     5.529,
+     5.709,
+     5.884,
      "all?"
     ]
    ],
-   "dur": 5.746
+   "dur": 6.101
   },
   "lead-4": {
    "text": "Yes! And the whole Church prays every morning and evening, too. The Catechism says",
@@ -1918,8 +1933,8 @@
    "dur": 16.372
   },
   "church": {
-   "text": "Who prays every morning and evening? only the birds, the moon, or the whole Church?",
-   "key": "qwen:pray|0.9|Who prays every morning and evening? only the birds, the moon, or the whole Church?",
+   "text": "Who prays every morning and evening? only the birds in the trees, the moon, or the whole Church?",
+   "key": "qwen:pray|0.9|Who prays every morning and evening? only the birds in the trees, the moon, or the whole Church?",
    "words": [
     [
      0.352,
@@ -1952,201 +1967,241 @@
      "evening?"
     ],
     [
-     3.351,
-     3.724,
+     3.451,
+     3.872,
      "only"
     ],
     [
-     3.747,
-     3.92,
+     3.899,
+     4.095,
      "the"
     ],
     [
-     3.932,
-     4.238,
-     "birds,"
+     4.107,
+     4.453,
+     "birds"
     ],
     [
-     4.485,
-     4.686,
-     "the"
-    ],
-    [
-     4.699,
-     4.978,
-     "moon,"
-    ],
-    [
-     5.386,
-     5.54,
-     "or"
-    ],
-    [
-     5.55,
-     5.704,
-     "the"
-    ],
-    [
-     5.714,
-     5.986,
-     "whole"
-    ],
-    [
-     6.004,
-     6.336,
-     "Church?"
-    ]
-   ],
-   "dur": 6.546
-  },
-  "church-recap": {
-   "text": "Who prays every morning and evening? only the birds, the moon, or the whole Church?",
-   "key": "qwen:pray|0.9|Who prays every morning and evening? only the birds, the moon, or the whole Church?",
-   "words": [
-    [
-     0.352,
-     0.537,
-     "Who"
-    ],
-    [
-     0.548,
-     0.945,
-     "prays"
-    ],
-    [
-     0.97,
-     1.296,
-     "every"
-    ],
-    [
-     1.317,
-     1.784,
-     "morning"
-    ],
-    [
-     1.814,
-     2.069,
-     "and"
-    ],
-    [
-     2.086,
-     2.482,
-     "evening?"
-    ],
-    [
-     3.351,
-     3.724,
-     "only"
-    ],
-    [
-     3.747,
-     3.92,
-     "the"
-    ],
-    [
-     3.932,
-     4.238,
-     "birds,"
-    ],
-    [
-     4.485,
-     4.686,
-     "the"
-    ],
-    [
-     4.699,
-     4.978,
-     "moon,"
-    ],
-    [
-     5.386,
-     5.54,
-     "or"
-    ],
-    [
-     5.55,
-     5.704,
-     "the"
-    ],
-    [
-     5.714,
-     5.986,
-     "whole"
-    ],
-    [
-     6.004,
-     6.336,
-     "Church?"
-    ]
-   ],
-   "dur": 6.546
-  },
-  "ready": {
-   "text": "Now, pray it with us, in our own words. In the morning!",
-   "key": "qwen:pray|0.9|Now, pray it with us, in our own words. In the morning!",
-   "words": [
-    [
-     0.181,
-     0.419,
-     "Now,"
-    ],
-    [
-     0.434,
-     0.738,
-     "pray"
-    ],
-    [
-     0.757,
-     0.929,
-     "it"
-    ],
-    [
-     0.94,
-     1.178,
-     "with"
-    ],
-    [
-     1.193,
-     1.365,
-     "us,"
-    ],
-    [
-     1.376,
-     1.548,
+     4.475,
+     4.671,
      "in"
     ],
     [
-     1.559,
-     1.797,
-     "our"
-    ],
-    [
-     1.812,
-     2.05,
-     "own"
-    ],
-    [
-     2.065,
-     2.369,
-     "words."
-    ],
-    [
-     3.481,
-     3.633,
-     "In"
-    ],
-    [
-     3.643,
-     3.795,
+     4.684,
+     4.879,
      "the"
     ],
     [
-     3.805,
-     4.192,
-     "morning!"
+     4.892,
+     5.238,
+     "trees,"
+    ],
+    [
+     5.26,
+     5.456,
+     "the"
+    ],
+    [
+     5.468,
+     5.739,
+     "moon,"
+    ],
+    [
+     5.756,
+     5.952,
+     "or"
+    ],
+    [
+     5.965,
+     6.16,
+     "the"
+    ],
+    [
+     6.173,
+     6.519,
+     "whole"
+    ],
+    [
+     6.541,
+     6.963,
+     "Church?"
     ]
    ],
-   "dur": 4.412
+   "dur": 7.257
+  },
+  "church-recap": {
+   "text": "Who prays every morning and evening? only the birds in the trees, the moon, or the whole Church?",
+   "key": "qwen:pray|0.9|Who prays every morning and evening? only the birds in the trees, the moon, or the whole Church?",
+   "words": [
+    [
+     0.352,
+     0.537,
+     "Who"
+    ],
+    [
+     0.548,
+     0.945,
+     "prays"
+    ],
+    [
+     0.97,
+     1.296,
+     "every"
+    ],
+    [
+     1.317,
+     1.784,
+     "morning"
+    ],
+    [
+     1.814,
+     2.069,
+     "and"
+    ],
+    [
+     2.086,
+     2.482,
+     "evening?"
+    ],
+    [
+     3.451,
+     3.872,
+     "only"
+    ],
+    [
+     3.899,
+     4.095,
+     "the"
+    ],
+    [
+     4.107,
+     4.453,
+     "birds"
+    ],
+    [
+     4.475,
+     4.671,
+     "in"
+    ],
+    [
+     4.684,
+     4.879,
+     "the"
+    ],
+    [
+     4.892,
+     5.238,
+     "trees,"
+    ],
+    [
+     5.26,
+     5.456,
+     "the"
+    ],
+    [
+     5.468,
+     5.739,
+     "moon,"
+    ],
+    [
+     5.756,
+     5.952,
+     "or"
+    ],
+    [
+     5.965,
+     6.16,
+     "the"
+    ],
+    [
+     6.173,
+     6.519,
+     "whole"
+    ],
+    [
+     6.541,
+     6.963,
+     "Church?"
+    ]
+   ],
+   "dur": 7.257
+  },
+  "ready": {
+   "text": "Now, pray it with us! First, a little morning prayer, in our own words.",
+   "key": "qwen:pray|0.9|Now, pray it with us! First, a little morning prayer, in our own words.",
+   "words": [
+    [
+     0.284,
+     0.477,
+     "Now,"
+    ],
+    [
+     0.589,
+     0.885,
+     "pray"
+    ],
+    [
+     0.904,
+     1.071,
+     "it"
+    ],
+    [
+     1.081,
+     1.313,
+     "with"
+    ],
+    [
+     1.328,
+     1.495,
+     "us!"
+    ],
+    [
+     2.096,
+     2.407,
+     "First,"
+    ],
+    [
+     2.427,
+     2.603,
+     "a"
+    ],
+    [
+     2.614,
+     2.993,
+     "little"
+    ],
+    [
+     3.018,
+     3.464,
+     "morning"
+    ],
+    [
+     3.493,
+     3.804,
+     "prayer,"
+    ],
+    [
+     3.824,
+     4.0,
+     "in"
+    ],
+    [
+     4.011,
+     4.255,
+     "our"
+    ],
+    [
+     4.271,
+     4.515,
+     "own"
+    ],
+    [
+     4.53,
+     4.841,
+     "words."
+    ]
+   ],
+   "dur": 5.034
   },
   "morning-1": {
    "text": "Thank you, God, for this new day.",
@@ -2233,31 +2288,66 @@
    "dur": 3.879
   },
   "ready-night": {
-   "text": "And now, at night.",
-   "key": "qwen:pray|0.9|And now, at night.",
+   "text": "And now, a little night prayer, in our own words, too.",
+   "key": "qwen:pray|0.9|And now, a little night prayer, in our own words, too.",
    "words": [
     [
-     0.193,
-     0.47,
+     0.189,
+     0.405,
      "And"
     ],
     [
-     0.487,
-     0.764,
+     0.419,
+     0.636,
      "now,"
     ],
     [
-     0.782,
-     0.982,
-     "at"
+     0.649,
+     0.806,
+     "a"
     ],
     [
-     0.995,
-     1.349,
-     "night."
+     0.816,
+     1.152,
+     "little"
+    ],
+    [
+     1.174,
+     1.45,
+     "night"
+    ],
+    [
+     1.468,
+     1.745,
+     "prayer,"
+    ],
+    [
+     1.762,
+     1.919,
+     "in"
+    ],
+    [
+     1.929,
+     2.145,
+     "our"
+    ],
+    [
+     2.159,
+     2.375,
+     "own"
+    ],
+    [
+     2.389,
+     2.666,
+     "words,"
+    ],
+    [
+     2.683,
+     2.84,
+     "too."
     ]
    ],
-   "dur": 1.899
+   "dur": 2.966
   },
   "night-1": {
    "text": "Thank you, God, for today.",
@@ -2379,88 +2469,6 @@
     ]
    ],
    "dur": 3.968
-  },
-  "ready-psalm": {
-   "text": "And here is a psalm from the Bible. God takes care of us all night!",
-   "key": "qwen:pray|0.9|And here is a psalm from the Bible. God takes care of us all night!",
-   "words": [
-    [
-     0.189,
-     0.386,
-     "And"
-    ],
-    [
-     0.399,
-     0.596,
-     "here"
-    ],
-    [
-     0.608,
-     0.751,
-     "is"
-    ],
-    [
-     0.76,
-     0.902,
-     "a"
-    ],
-    [
-     0.911,
-     1.109,
-     "psalm"
-    ],
-    [
-     1.121,
-     1.373,
-     "from"
-    ],
-    [
-     1.389,
-     1.532,
-     "the"
-    ],
-    [
-     1.541,
-     1.902,
-     "Bible."
-    ],
-    [
-     2.415,
-     2.649,
-     "God"
-    ],
-    [
-     2.664,
-     3.028,
-     "takes"
-    ],
-    [
-     3.051,
-     3.285,
-     "care"
-    ],
-    [
-     3.3,
-     3.469,
-     "of"
-    ],
-    [
-     3.48,
-     3.648,
-     "us"
-    ],
-    [
-     3.659,
-     3.828,
-     "all"
-    ],
-    [
-     3.839,
-     4.138,
-     "night!"
-    ]
-   ],
-   "dur": 4.679
   },
   "psalm-1": {
    "text": "I lie down and sleep;",
@@ -2736,8 +2744,8 @@
    "dur": 4.946
   },
   "taught": {
-   "text": "Your class learned it! Good teaching!",
-   "key": "qwen:pray|0.9|Your class learned it! Good teaching!",
+   "text": "Your class learned it! What a good teacher!",
+   "key": "qwen:pray|0.9|Your class learned it! What a good teacher!",
    "words": [
     [
      0.166,
@@ -2760,17 +2768,27 @@
      "it!"
     ],
     [
-     2.062,
-     2.328,
-     "Good"
+     1.963,
+     2.185,
+     "What"
     ],
     [
-     2.345,
-     2.832,
-     "teaching!"
+     2.199,
+     2.358,
+     "a"
+    ],
+    [
+     2.369,
+     2.59,
+     "good"
+    ],
+    [
+     2.604,
+     2.948,
+     "teacher!"
     ]
    ],
-   "dur": 2.99
+   "dur": 3.168
   },
   "remember": {
    "text": "Let's remember! Five quick questions.",
@@ -2805,8 +2823,8 @@
    "dur": 3.257
   },
   "goodbye": {
-   "text": "Great remembering! Tonight, thank God for one good thing. God bless you. See you next time!",
-   "key": "qwen:pray|0.9|Great remembering! Tonight, thank God for one good thing. God bless you. See you next time!",
+   "text": "Great remembering! Tonight, before you sleep, thank God for one good thing. God bless you. See you next time!",
+   "key": "qwen:pray|0.9|Great remembering! Tonight, before you sleep, thank God for one good thing. God bless you. See you next time!",
    "words": [
     [
      0.252,
@@ -2819,77 +2837,204 @@
      "remembering!"
     ],
     [
-     2.178,
-     2.649,
+     2.179,
+     2.698,
      "Tonight,"
     ],
     [
-     2.907,
-     3.21,
-     "thank"
+     3.071,
+     3.473,
+     "before"
     ],
     [
-     3.229,
-     3.465,
-     "God"
-    ],
-    [
-     3.48,
-     3.717,
-     "for"
-    ],
-    [
-     3.732,
-     3.968,
-     "one"
-    ],
-    [
-     3.983,
-     4.22,
-     "good"
-    ],
-    [
-     4.235,
-     4.471,
-     "thing."
-    ],
-    [
-     5.224,
-     5.536,
-     "God"
-    ],
-    [
-     5.556,
-     5.955,
-     "bless"
-    ],
-    [
-     5.981,
-     6.206,
-     "you."
-    ],
-    [
-     7.251,
-     7.382,
-     "See"
-    ],
-    [
-     7.39,
-     7.521,
+     3.498,
+     3.685,
      "you"
     ],
     [
-     7.53,
-     7.812,
+     3.697,
+     4.027,
+     "sleep,"
+    ],
+    [
+     4.353,
+     4.636,
+     "thank"
+    ],
+    [
+     4.654,
+     4.875,
+     "God"
+    ],
+    [
+     4.889,
+     5.111,
+     "for"
+    ],
+    [
+     5.125,
+     5.346,
+     "one"
+    ],
+    [
+     5.36,
+     5.581,
+     "good"
+    ],
+    [
+     5.596,
+     5.817,
+     "thing."
+    ],
+    [
+     6.468,
+     6.78,
+     "God"
+    ],
+    [
+     6.8,
+     7.2,
+     "bless"
+    ],
+    [
+     7.225,
+     7.451,
+     "you."
+    ],
+    [
+     8.495,
+     8.626,
+     "See"
+    ],
+    [
+     8.635,
+     8.766,
+     "you"
+    ],
+    [
+     8.774,
+     9.056,
      "next"
     ],
     [
-     7.83,
-     8.062,
+     9.074,
+     9.306,
      "time!"
     ]
    ],
-   "dur": 8.372
+   "dur": 9.617
+  },
+  "ready-psalm": {
+   "text": "Here is a psalm from the Bible. It says, the Lord sustains me. That means, the Lord takes care of us!",
+   "key": "qwen:pray|0.9|Here is a psalm from the Bible. It says, the Lord sustains me. That means, the Lord takes care of us!",
+   "words": [
+    [
+     0.231,
+     0.428,
+     "Here"
+    ],
+    [
+     0.441,
+     0.583,
+     "is"
+    ],
+    [
+     0.592,
+     0.734,
+     "a"
+    ],
+    [
+     0.744,
+     0.941,
+     "psalm"
+    ],
+    [
+     0.953,
+     1.205,
+     "from"
+    ],
+    [
+     1.221,
+     1.363,
+     "the"
+    ],
+    [
+     1.372,
+     1.733,
+     "Bible."
+    ],
+    [
+     2.83,
+     3.09,
+     "It"
+    ],
+    [
+     3.106,
+     3.465,
+     "says,"
+    ],
+    [
+     3.988,
+     4.163,
+     "the"
+    ],
+    [
+     4.174,
+     4.485,
+     "Lord"
+    ],
+    [
+     4.505,
+     5.086,
+     "sustains"
+    ],
+    [
+     5.123,
+     5.299,
+     "me."
+    ],
+    [
+     6.047,
+     6.277,
+     "That"
+    ],
+    [
+     6.292,
+     6.586,
+     "means,"
+    ],
+    [
+     6.887,
+     7.032,
+     "the"
+    ],
+    [
+     7.042,
+     7.3,
+     "Lord"
+    ],
+    [
+     7.316,
+     7.63,
+     "takes"
+    ],
+    [
+     7.65,
+     7.852,
+     "care"
+    ],
+    [
+     7.865,
+     8.01,
+     "of"
+    ],
+    [
+     8.02,
+     8.165,
+     "us!"
+    ]
+   ],
+   "dur": 8.437
   }
  }
 }
