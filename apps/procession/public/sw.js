@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v80";
+const VERSION = "v81";
 const APP = "procession";
 const SHELL = `${APP}-shell-${VERSION}`;
 const RUNTIME = `${APP}-runtime-v1`;
@@ -10,7 +10,7 @@ importScripts("js/kit/sw-offline.js"); // trip downloads and the offline fallbac
 const ASSETS = [
   "./", "index.html", "manifest.webmanifest", "icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png",
   "css/base.css", "css/app.css", "js/app.js", "js/procession.js", "js/stages.js", "js/crew.js", "js/flair.js",
-  "js/road.js", "js/crew-fit.js", "js/town-houses.js", "houses/town-house-cottage.vox", "houses/town-house-narrow-box.vox", "houses/town-house-twin-chimney.vox", "houses/town-house-stacked-annex.vox", "houses/town-house-tall.vox", "houses/church-byzantine.vox", "js/honk.js", "js/animals.js", "js/critters.js", "js/vox.js", "js/looks.js", "js/gait.js", "vendor/three-r128.min.js",
+  "js/road.js", "js/crew-fit.js", "js/town-houses.js", "houses/town-house-cottage.vox", "houses/town-house-narrow-box.vox", "houses/town-house-twin-chimney.vox", "houses/town-house-stacked-annex.vox", "houses/town-house-tall.vox", "houses/church-byzantine.vox", "houses/lesson-latin-parish.vox", "js/honk.js", "js/animals.js", "js/critters.js", "js/vox.js", "js/looks.js", "js/gait.js", "vendor/three-r128.min.js",
   "img/chars/sacristan.svg", "img/chars/hospitality.svg", "img/chars/groundskeeper.svg", "img/chars/choir.svg", "img/chars/monsignor.svg",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/walk.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/together.js", "js/kit/point.js", "js/kit/playfirst.js", "js/kit/unlocks.js", "js/kit/steer.js",

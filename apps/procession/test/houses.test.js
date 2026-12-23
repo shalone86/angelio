@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 const { createDecor, STAGE_DECOR_IDS, TILE_LEN, TILES } = await import("../public/js/decor.js");
 const { BEHIND_X } = await import("../public/js/decor-props.js");
-const { ROAD_HOUSES, HOUSE_SCALE, ROLE, CHURCH, CHURCH_DOOR, houseFaces, glassIds, isChurchDoor } = await import("../public/js/town-houses.js");
+const { ROAD_HOUSES, HOUSE_SCALE, ROLE, CHURCHES, houseFaces, glassIds, isChurchDoor, churchGlass } = await import("../public/js/town-houses.js");
 const { readVox } = await import("../public/js/vox.js");
 
 const THREE = (() => { const m = { exports: {} }; new Function("module", "exports", fs.readFileSync(new URL("../public/vendor/three-r128.min.js", import.meta.url), "utf8"))(m, m.exports); return m.exports; })();
@@ -14,7 +14,7 @@ const HOUSES = Object.fromEntries(ROAD_HOUSES.map((n) => { const b = fs.readFile
 
 test("the app's town houses are the hub's (tools/town-houses.mjs makes them there), and the service worker keeps them", () => {
   const sw = fs.readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
-  for (const n of [...ROAD_HOUSES, CHURCH]) {
+  for (const n of [...ROAD_HOUSES, ...Object.keys(CHURCHES)]) {
     assert.ok(fs.readFileSync(mine(n)).equals(fs.readFileSync(hub(n))), `houses/${n}.vox drifted from the hub's`);
     assert.ok(sw.includes(`"houses/${n}.vox"`), `sw.js keeps ${n}`);
   }
@@ -69,12 +69,24 @@ test("without the houses (offline, not loaded yet), the boxy ones stand there as
   decor.dispose();
 });
 
-test("his church ends the procession: its gold doors come out of the model to swing open, and its windows are glass", () => {
-  const b = fs.readFileSync(mine(CHURCH)), vox = readVox(b), skip = isChurchDoor(vox.palette);
-  const door = vox.frames[0].voxels.filter(([x, y, z, i]) => skip(x, y, z, i));
-  assert.equal(door.length, CHURCH_DOOR.w * CHURCH_DOOR.h - 2 + CHURCH_DOOR.handles.length, "the whole door (with a hole behind each handle, as he made it) and its two handles");
-  assert.ok(glassIds(b).length, "his church's glass");
-  const h = houseFaces(vox, { glass: glassIds(b), skip });
-  assert.ok(h.panes.length > 0 && h.faces.length > 1000);
-  assert.ok(CHURCH_DOOR.h * HOUSE_SCALE > 8 * 0.96, "people fit through his doors");
+test("his churches end the procession: their gold doors come out of the model to swing open, and their windows are glass", () => {
+  assert.deepEqual(Object.keys(CHURCHES), ["church-byzantine", "lesson-latin-parish"], "the Byzantine one and the Roman one");
+  for (const [n, D] of Object.entries(CHURCHES)) {
+    const b = fs.readFileSync(mine(n)), vox = readVox(b), skip = isChurchDoor(vox.palette, D);
+    const door = vox.frames[0].voxels.filter(([x, y, z, i]) => skip(x, y, z, i)), leaves = door.filter(([, y]) => y === D.y);
+    assert.equal(door.length - leaves.length, D.hx.length, `${n}: its two handles`);
+    assert.ok(leaves.length >= D.w * D.h - 2, `${n}: the whole door (his Byzantine one has a hole behind each handle)`);
+    assert.equal(Math.min(...leaves.map((v) => v[0])), D.x0, `${n}: the door's left edge`); assert.equal(Math.max(...leaves.map((v) => v[0])), D.x0 + D.w - 1, `${n}: its right edge`);
+    assert.equal(Math.max(...leaves.map((v) => v[2])), D.z0 + D.h - 1, `${n}: its top`);
+    const glass = churchGlass(n, glassIds(b), vox.palette); assert.ok(glass.length, `${n}'s glass`);
+    const h = houseFaces(vox, { glass, skip });
+    assert.ok(h.panes.length > 0 && h.faces.length > 1000);
+    assert.ok(D.h * (D.s ?? HOUSE_SCALE) > 8 * 0.96, `people fit through the ${n} doors`);
+  }
+});
+
+test("each time the end comes in sight, one of his churches stands there, picked at random", () => {
+  const road = fs.readFileSync(new URL("../public/js/road.js", import.meta.url), "utf8");
+  assert.match(road, /if \(hasChurch && !churchGroup\.visible\) churchNow = pickChurch\(\)/);
+  assert.match(road, /for \(const name of Object\.keys\(CHURCHES\)\)/);
 });
