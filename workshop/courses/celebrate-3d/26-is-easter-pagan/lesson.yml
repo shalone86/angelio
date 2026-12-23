@@ -216,7 +216,7 @@ sections:
     say: "In Lent, Christians long ago did not eat eggs. So at Easter, out came the eggs, all bright and red! The eggs and the bunnies are fun, but they are extras. If there were no eggs at all, it would still be Easter, because Jesus is alive!"
     cues:
       - { at: 0, camera: eggs, light: eggs.dip, p1: { head: down } }
-      - { at: The eggs and, camera: wide, p4: hands-back }
+      - { at: The eggs and, camera: bunnies, light: bunnies.hop, p4: hands-back }
       - { at: because Jesus, p1: { pose: stand, head: ahead }, p2: wave, p4: wave }
 
   - id: about

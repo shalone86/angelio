@@ -217,3 +217,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A priest blessing with a sprinkler has water flying each time his arm comes down (`baskets.water`) (his note, Dec 23).
 - A Byzantine priest at church is `east-priest-phelonion-idle` with the lesson 20 recolor; plain `east-priest-idle` glows yellow (Dec 23).
 - Say "the Virgin Mary", or "his mother Mary" when speaking of Jesus, never plain "Mary"; exact quotes keep their words (his rule, Dec 23).
+- An animal that comes by goes from outside the picture to outside the picture (`across: true` in `critters`), never growing in or shrinking out in view; rabbits really hop (crouch, push off, land). Time it to the line about it, above the caption (his notes, Dec 23).

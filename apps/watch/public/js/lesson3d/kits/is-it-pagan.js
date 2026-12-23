@@ -7,7 +7,7 @@
 //   SETS["saints-chapel"]  a chapel in old Rome with a gold wall of saints. Marks: pope-c, by-1 … by-6. Shots: wide, wall. Part chapel.light.
 //   SETS["roman-house"]    a painted room in Rome where a pope meets a guest. Marks: host-r, guest-r, seat-1 … seat-3. Shots: wide, talk.
 //   SETS["five-hundred"]   the hill by the lake (how-we-live.js) with a very big crowd (`crowd`: scripts/three.mjs SET_CROWDS). Shots: many, near.
-//   SETS["egg-garden"]     the cloister garden with a table for coloring eggs, and two rabbits. Marks: e-1 … e-5. Shots: wide, eggs. Part eggs.dip.
+//   SETS["egg-garden"]     the cloister garden with a table for coloring eggs, and two rabbits. Marks: e-1 … e-5. Shots: wide, eggs, bunnies. Parts eggs.dip, bunnies.hop.
 //   PROPS: carved-pumpkin, soul-cakes, treat-bowl, dye-bowls.
 (function (root) {
   "use strict";
@@ -187,9 +187,10 @@
     [["#c8322c", "#f4d060", -0.95, 0.2], ["#d8453c", null, -0.78, 0.04], ["#3f6fb0", "#ffffff", -0.98, -0.02], ["#e8b030", "#c8322c", 0.78, 0.18], ["#c8322c", "#ffffff", 0.95, 0.04], ["#f6eedc", null, 0.72, -0.06], ["#f6eedc", null, 0.92, -0.18]].forEach(([a, b, x, z], i) => at(scene, skin(THREE, eggVox(a, b), 0.0125), X + x, H, Z + z, i));
     // one white egg goes down into the red, and comes up red
     const white = skin(THREE, eggVox("#f6eedc"), 0.0125), red = skin(THREE, eggVox("#c8322c", "#f4d060"), 0.0125), egg = new THREE.Group(); egg.add(white, red); scene.add(egg); let k = 0;
-    if (root.LessonCore.critters) var hop = root.LessonCore.critters(THREE, scene, [{ is: "rabbit-a", from: [-1.75, 0, 3.0], to: [-0.35, 0, 3.12], first: 0.4, every: 4.6, speed: 0.42 }, { is: "rabbit-c", from: [2.2, 0, 3.15], to: [0.75, 0, 3.05], first: 2.0, every: 5.2, speed: 0.4 }]);
+    // the two rabbits hop right across, from out of the picture to out of the picture, when part bunnies.hop is lit
+    const HOP = 10, hop = root.LessonCore.critters(THREE, scene, [{ is: "rabbit-a", from: [-3.6, 0, 3.15], to: [3.6, 0, 3.15], across: true, first: -0.9, every: 99, speed: 0.86 }, { is: "rabbit-c", from: [3.6, 0, 2.78], to: [-3.6, 0, 2.78], across: true, first: -0.2, every: 99, speed: 0.82 }]); let hopped = 0;
     return { ...base, marks: { ...base.marks, "e-1": P(-1.68, 1.75, 0.7), "e-2": P(-0.62, 1.12, 0.2), "e-3": P(0.55, 1.12, -0.15), "e-4": P(1.62, 2.2, -0.75), "e-5": P(2.32, 1.42, -0.65) }, solids: [...(base.solids || []), [X, Z, W * 2, 0.76, 0.5]], solidNames: [...(base.solidNames || []), "the table"],
-      shots: { ...base.shots, wide: { pos: [0.4, 2.0, 6.5], look: [0.05, 0.72, 1.4] }, eggs: { pos: [0.3, 1.45, 4.2], look: [0.02, 0.58, 1.8] } }, parts: { ...base.parts, "eggs.dip": { fade: 4.5, set(v) { k = v; } } },
-      tick(t, idle, since, cast) { base.tick?.(t, idle, since, cast); (hop?.tick ?? hop)?.(t, idle, since); const d = smooth(k * 2.6) - smooth((k - 0.62) * 2.6), over = smooth(k * 4); egg.position.set(X - 0.36 + (1 - over) * 0.0, H + 0.2 - d * 0.16, Z + 0.12); white.visible = k < 0.5; red.visible = !white.visible; } };
+      shots: { ...base.shots, wide: { pos: [0.4, 2.0, 6.5], look: [0.05, 0.72, 1.4] }, eggs: { pos: [0.3, 1.45, 4.2], look: [0.02, 0.58, 1.8] }, bunnies: { pos: [0.3, 1.75, 6.5], look: [0.05, 0.32, 1.9] } }, parts: { ...base.parts, "eggs.dip": { fade: 4.5, set(v) { k = v; } }, "bunnies.hop": { fade: HOP, set(v) { hopped = v; } } },
+      tick(t, idle, since, cast) { base.tick?.(t, idle, since, cast); hop(hopped > 0 && hopped < 1 ? hopped * HOP : -9); const d = smooth(k * 2.6) - smooth((k - 0.62) * 2.6), over = smooth(k * 4); egg.position.set(X - 0.36 + (1 - over) * 0.0, H + 0.2 - d * 0.16, Z + 0.12); white.visible = k < 0.5; red.visible = !white.visible; } };
   };
 })(typeof window !== "undefined" ? window : globalThis);
