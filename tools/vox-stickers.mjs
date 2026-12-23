@@ -164,6 +164,8 @@ export const PROCESSION_STICKERS = [
   { slug: "procession-tilma", kind: "tilma", name: "Tilma Standard" },
   { slug: "procession-lily-staff", kind: "lily-staff", name: "Lily Staff" },
   { slug: "procession-icon-standard", kind: "icon-standard", name: "Icon Standard" },
+  { slug: "procession-footbridge", kind: "footbridge", name: "Stone Footbridge" },
+  { slug: "procession-water-mill", kind: "water-mill", name: "Water Mill Wheel" },
 ];
 export const MATCH_STICKERS = [
   { slug: "match-lighthouse", kind: "lighthouse", name: "Lighthouse" },

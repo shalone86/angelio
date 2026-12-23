@@ -554,6 +554,14 @@ export const PIECES = [
     vox: ["procession-iron-arch"], blurb: "A bridge with an iron arch and three warm lanterns hanging from it.", sound: "chime",
   },
   {
+    id: "prop-procession-footbridge", name: "Stone Footbridge", category: "props", rarity: "special", procession: "footbridge", fit: [16, 7],
+    vox: ["procession-footbridge"], blurb: "A stone footbridge on two arches over the river, with a little lamp.", sound: "chime",
+  },
+  {
+    id: "prop-procession-water-mill", name: "Water Mill Wheel", category: "props", rarity: "special", procession: "water-mill", fit: [12, 10],
+    vox: ["procession-water-mill"], blurb: "A wooden mill wheel by a stone wall, water pouring onto its paddles.", sound: "pop",
+  },
+  {
     id: "prop-procession-lantern-string", name: "Lantern String", category: "props", rarity: "special", procession: "lantern-string", fit: [16, 13],
     vox: ["procession-lantern-string"], blurb: "Seven glowing lanterns on a cord between two tall posts.", sound: "chime",
   },
