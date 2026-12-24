@@ -280,3 +280,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A gold block in the middle of a robe or stole must not change rows between the two breathing frames, or it seems to jump; keep gold to the hem or a full belt (his note, Dec 23).
 - A beard is one color: a strap, fur or trim on the robe never recolors the beard hanging over it (`desert_father`, Saint Anthony, his note, Dec 24).
 - A prayer rope hangs from joined hands: whoever has one keeps `pray-standing` the whole scene. In `rope-monastery` the ropes hang by themselves at m1 to m4, so no `cross-east` or `stand` there (his note, Dec 24).
+- **Angry people:** `eyes: angry` on a cue (`empress-e: { pose: point, eyes: angry }`): the eyes tilt down to the middle under dark brows, and the face turns red; `eyes: normal` lets it go again (his note, Dec 24).
+- **Clothes that change color with the bob:** his two idle frames show the shoulders at different depths, so a bishop's shoulders are one color all over (no red crosses there). Made arm poses take the sleeve from the stand frame (his note, Dec 24).
+- **No hyphens in a respelling:** "Kris-uh-stum" was said in three separate pieces. One plain word ("Krisostom"), tried in two sentences and heard back by the speech check, sounds like a name (his note, Dec 24).

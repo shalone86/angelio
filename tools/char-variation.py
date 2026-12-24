@@ -1372,7 +1372,8 @@ def saint_variant(kind):
         h, k, p, fs = nun("#eeeeee", "#111111", "#1c1c22", "#d8c7a0")
         return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#f5ebd0", (0, 2, 2): "#2b2d42", (0, 3, 1): "#f5ebd0", (0, 3, 2): "#f5ebd0"})
     if kind == "chrysostom":  # an early Father: bare head, no black cap (his note, Dec 2026)
-        h, k, p, fs = recolor_top("east-priest-phelonion-idle", omophorion)
+        # all white on the shoulders: his idle frames show them at different depths, so red crosses there blinked (his note, Dec 24)
+        h, k, p, fs = recolor_top("east-priest-phelonion-idle", lambda x, y, z, c, top: SURPLICE if c in ("#ffcc66", "#ffff33", "#000011") and z == top - 1 else omophorion(x, y, z, c, top))
         return h, k, p, bare_head([[(x, y, z, "#e3b341" if c in ("#ffcc66", "#ffff33") else c) for x, y, z, c in f] for f in fs])
     if kind == "benedict":
         h, k, p, fs = monk("#1c1c22", "#1c1c22", "#111111")

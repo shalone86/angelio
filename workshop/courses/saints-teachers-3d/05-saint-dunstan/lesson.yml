@@ -14,7 +14,7 @@ kicker: Teachers, Monks and Missionaries · Saint 5
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Dunstan: Dun-stun, Glastonbury: Glass-tun-berry, Canterbury: Can-ter-berry }
+  respell: { Glastonbury: Glastunberry }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     king: { speaker: "qwen:saint-james", speed: 1.0 }
     dunstan: { speaker: "qwen:saint-lawrence", speed: 0.95 }

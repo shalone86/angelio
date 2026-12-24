@@ -14,7 +14,7 @@ kicker: Teachers, Monks and Missionaries · Saint 6
 voice:
   speaker: "qwen:women-saints"
   speed: 0.95
-  respell: { Kyiv: Keev, Vladimir: Vlad-ih-meer }
+  respell: { Kyiv: Keev }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     olga: { speaker: "qwen:saint-martha", speed: 0.92 }
     son: { speaker: "qwen:saint-james", speed: 1.0 }

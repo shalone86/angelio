@@ -13,7 +13,7 @@ kicker: Teachers, Monks and Missionaries · Saint 4
 voice:
   speaker: "qwen:women-saints"
   speed: 0.95
-  respell: { Chrysostom: Kris-uh-stum, Antioch: Ann-tee-ock, Anthusa: Ann-thoo-sah }
+  respell: { Chrysostom: Krisostom, Anthusa: Anthoosa }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     john: { speaker: "qwen:saint-andrew", speed: 0.92 }
     empress: { speaker: "qwen:mary-magdalene", speed: 1.0 }
@@ -171,7 +171,7 @@ sections:
     cues:
       - { at: 0, go: palace, camera: wide, emperor-e: hands-back, empress-e: arms-crossed }
       - { at: John said, camera: near, john-e: hold-out }
-      - { at: And that made, empress-e: point }
+      - { at: And that made, empress-e: { pose: point, eyes: angry } }
       - { at: So the emperor, camera: wide, empress-e: arms-crossed, john-e: pray-standing, emperor-e: point }
 
   - id: road
