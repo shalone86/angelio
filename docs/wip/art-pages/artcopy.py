@@ -17,6 +17,14 @@ swap('js/kit/front-look.js', [('x.pic ?? `pics/${x.id}.webp`', 'x.pic ?? A(`pics
 swap('js/things.js', [('src="things/${file}.webp"', 'src="${A(`things/${file}.webp`)}"'), ('new Image().src = `things/${n}.webp`', 'new Image().src = A(`things/${n}.webp`)')])
 if app == 'doubles': swap('js/app.js', [(f'"pics/tool-{t}.webp"', f'A("pics/tool-{t}.webp")') for t in ('sense', 'mat', 'copy')])
 if app == 'fractions': swap('js/app.js', [('"pics/tool-sense.webp"', 'A("pics/tool-sense.webp")')])
+SAID = SRC + 'said/'  # the hosts' recordings: one said-<host>.js a host, fetched when its grade opens
+if os.path.isdir(SAID):
+    swap('js/host-voice.js', [('new URL(`../said/${who}/${id}.m4a?v=${HOST_VERSION}`, import.meta.url).href', 'saidPack(who).then((f) => f[id])'), ('/** Who reads from now on', """const packs = {};
+const saidPack = (who) => (packs[who] ??= new Promise((ok, no) => { const s = document.createElement("script"); s.src = `said-${who}.js`; s.onload = () => ok(window.SAID[who]); s.onerror = no; document.head.append(s); }));
+/** Who reads from now on"""), ('setHostLines(who ?', 'if (who) saidPack(who); setHostLines(who ?')])
+    swap('js/kit/tts.js', [('await playThrough(p.clip, rate)', 'await playThrough(await p.clip, rate)')])
+    for who in sorted(os.listdir(SAID)):
+        if os.path.isdir(SAID + who): open(f'{out}/said-{who}.js', 'w').write('(window.SAID=window.SAID||{})[' + json.dumps(who) + ']=' + json.dumps({f[:-4]: b(f'{SAID}{who}/{f}', 'audio/mp4') for f in sorted(os.listdir(SAID + who)) if f.endswith('.m4a')}) + ';')
 r = subprocess.run(['/Users/shalone/quickstart/node_modules/.bin/esbuild', W + 'js/app.js', '--bundle', '--format=esm', '--charset=utf8', f'--outfile={out}/app.js'], capture_output=True, text=True); assert r.returncode == 0, r.stderr
 js = open(f'{out}/app.js').read(); os.remove(f'{out}/app.js')
 P = 'hub/public/stickers/pics/'; F = {'hub': b(PRE + 'ext/hub.svg', 'image/svg+xml')}
@@ -24,7 +32,7 @@ F.update({f'pics/{f[:-5]}': b(P + f, 'image/webp') for f in os.listdir(P) if f.e
 F.update({f'{d}/{f}': b(f'{SRC}{d}/{f}', 'image/webp') for d in ('pics', 'things') for f in os.listdir(SRC + d) if f.endswith('.webp')})
 open(f'{out}/pictures.js', 'w').write('window.FILES=' + json.dumps(F) + ';window.A=(p)=>FILES[p]||"";')
 fonts = re.sub(r'url\(([\w-]+\.woff2)\)', lambda m: f"url({b(PRE + 'ext/' + m[1], 'font/woff2')})", open(PRE + 'ext/fonts.css').read())
-h = open(SRC + 'index.html').read(); title = {'fractions': 'Fraction Feast: try the new pictures', 'maps': 'Maps & Grids: try the new pictures', 'measure': 'Measure: try the new pictures', 'doubles': 'Doubles: try the new pictures'}[app].replace('&', '&amp;')
+h = open(SRC + 'index.html').read(); new = 'voices' if os.path.isdir(SAID) else 'pictures'; title = {'fractions': 'Fraction Feast: try the new pictures', 'maps': 'Maps & Grids: try the new pictures', 'measure': 'Measure: try the new pictures', 'doubles': 'Doubles: try the new pictures'}[app].replace('pictures', new).replace('&', '&amp;')
 h = re.sub(r'<title>.*?</title>', lambda m: f'<title>{title}</title>\n  <meta name="claude:search" content="A playable test copy of a kids\' {app} learning app with voxel pictures in its lessons instead of emoji, and a Notes button.">', h, count=1)
 h = re.sub(r'\n  <link rel="(?:icon|apple-touch-icon|manifest|preload)"[^\n]*', '', h)
 h = h.replace('<link rel="stylesheet" href="https://angelio.org/fonts/fonts.css">', f'<style>{fonts}</style>')
