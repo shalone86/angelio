@@ -7,12 +7,15 @@
 //  - tally helpers and `togetherSummary`: "Together you lit 26 candles! Blue 14 · Red 12" with a varied cheer
 //  - `togetherChip` (a small "👥 Play together" chip for the start screen) and `openTogetherSetup` (the short setup
 //    sheet: "Blue plays the left side, Red plays the right side. Ready?", read aloud, with a picture of the split)
+//  - `pickers` on that sheet: characters AND scenery, one picture row each ("Change ›") that opens the same picture grid as the
+//    home cards (`playerRows` makes Blue's and Red's). Never a list of text buttons (his note, Dec 23)
 //  - `armTogether` / `takeTogether`: a one-shot hand-off, so every new round starts solo again (nothing is remembered)
 //  - `togetherCounters`: the small blue and red counters for the top of the game
 // Its own styles are added once (no CSS file to copy into each app).
 import { esc } from "./ui.js";
 import { speak } from "./tts.js";
 import { vary } from "./vary.js";
+import { equippedItem, getUnlockState, openUnlockSheet, swatchInner } from "./unlocks.js";
 
 export const PLAYERS = {
   blue: { id: "blue", name: "Blue", side: "left", hex: "#2f7de1", soft: "#cfe2fb", dot: "🔵" },
@@ -123,8 +126,12 @@ function style() {
 .tg-who-label { font-weight: 900; font-size: .9rem; }
 .tg-who-label.blue { color: ${PLAYERS.blue.hex}; } .tg-who-label.red { color: ${PLAYERS.red.hex}; }
 .tg-stages button[data-lock] { opacity: .6; border-style: dashed; }
-.tg-stages button.blue[aria-pressed="true"] { border-color: ${PLAYERS.blue.hex}; background: ${PLAYERS.blue.soft}; }
-.tg-stages button.red[aria-pressed="true"] { border-color: ${PLAYERS.red.hex}; background: ${PLAYERS.red.soft}; }
+.tg-pick-open { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 10px; border-radius: 16px; border: 2px solid #cfd6e4; background: #fff; font: inherit; font-weight: 800; font-size: 1rem; color: inherit; cursor: pointer; text-align: left; }
+.tg-pick-open.blue { border-color: ${PLAYERS.blue.hex}; background: #eaf2fd; } .tg-pick-open.red { border-color: ${PLAYERS.red.hex}; background: #fdeceb; }
+.tg-pick-pic { position: relative; flex: none; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; font-size: 1.5rem; }
+.tg-pick-pic .sw-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.tg-pick-open b { flex: 1; min-width: 0; }
+.tg-pick-change { font-size: .85rem; color: #6b5d48; white-space: nowrap; }
 .tg-sum-cheer { font-weight: 800; color: #8a5a00; }
 .pop.blue { color: #d6e8ff; text-shadow: 0 2px 0 #12408a, 0 0 8px ${PLAYERS.blue.hex}; }
 .pop.red { color: #ffe0dd; text-shadow: 0 2px 0 #8a1812, 0 0 8px ${PLAYERS.red.hex}; }
@@ -139,13 +146,43 @@ export function togetherChip() {
 }
 export function wireTogetherChip(root, onTap) { root.querySelector("[data-together]")?.addEventListener("click", onTap); }
 
+/** Blue's and Red's rows for something each player picks (their own helper): one `pickers` entry for each, labelled "Blue's helper" and
+ * "Red's helper". `row`: as in `pickers`, with `thing` ("helper") instead of `label`, and `pick` = {blue, red}. */
+export const playerRows = ({ thing, ...row }) => SIDES.map((who) => ({ ...row, player: who, key: who, label: `${PLAYERS[who].name}'s ${thing}`, ask: `${PLAYERS[who].name}, pick your ${thing}!` }));
+
+/** One picture row on the setup sheet: what's picked now and "Change ›", which opens the same picture grid as the home card (kit/unlocks.js:
+ * locked ones say how to earn them, a tap shows it in the game). The pick goes into `pick[key]` only: it lives in its own small copy of the
+ * unlock state, so the saved pick, and the other player's, never change here. */
+function pickerRow({ items, category, label, icon, player, pick, key, S, starsById, preview, surprise, kind, ask }) {
+  let mem = getUnlockState(S);
+  mem.equipped[category] = pick[key];
+  const SS = { settings: () => ({ ...S.settings(), unlocks: mem }), setSetting: (k, v) => { if (k === "unlocks") mem = v; } };
+  pick[key] = equippedItem(SS, items, category, { starsById })?.id ?? pick[key]; // (one that has closed again, like a season's banner, gives way to an open one)
+  const row = document.createElement("div");
+  row.className = "tg-who tg-pick-row";
+  row.innerHTML = `<span class="tg-who-label ${player ?? ""}">${player ? PLAYERS[player].dot : esc(icon ?? "🎨")} ${esc(label)}</span>
+      <button type="button" class="tg-pick-open ${player ?? ""}" data-tg-pick="${esc(category)}${player ? `-${player}` : ""}" aria-haspopup="dialog"></button>`;
+  const btn = row.querySelector("button");
+  const paint = () => { // (only the inside is redrawn, so a controller's highlight or the keyboard's focus stays on the row)
+    const it = items.find((i) => i.id === pick[key]) ?? items[0];
+    btn.setAttribute("aria-label", `Change ${label}, now ${it.name}`);
+    btn.innerHTML = `<span class="tg-pick-pic" style="background:${esc(it.swatch ?? "#eee")}" aria-hidden="true">${swatchInner(it)}</span><b>${esc(it.name)}</b><span class="tg-pick-change">Change ›</span>`;
+  };
+  btn.addEventListener("click", () => {
+    speak(ask ?? `Pick ${label.toLowerCase()} together!`);
+    openUnlockSheet({ items, category, label, icon, kind, surprise, S: SS, starsById, preview, onPick: (item) => { pick[key] = item.id; }, onClose: paint });
+  });
+  paint();
+  return row;
+}
+
 /** The setup sheet: the split picture, one line read aloud, an optional row of choices (`choices: [{id, label, locked?}]`, `chosen`;
  * a `locked` one shows 🔒 and says why when tapped, like solo), optionally a second row (`second: {label, choices, chosen}`, e.g. take
- * turns or race), optionally the game's characters (`characters: {label, choices, chosen, perPlayer}`: with `perPlayer` a row for
- * Blue and one for Red, `chosen` is `{blue, red}`; else one shared row; an array of such sets gives several, e.g. a helper and a card design), `intro`/`split: false` for a game that isn't played
- * by sides, and Play. Calls `onPlay(choiceId, secondChoiceId, chars)` (`chars`: `{blue, red}` or the shared id, or an array of those for an array of sets); "Not now" just
- * closes. Returns a close function. */
-export function openTogetherSetup({ choices = [], chosen, onPlay, ask = "Ready?", second, characters, intro, split = true, vertical = false } = {}) {
+ * turns or race), optionally `pickers`: the characters and the scenery, a picture row each (pickerRow above): the home card's dock
+ * ({items, category, label, icon, kind, surprise}) plus {S, starsById, preview, pick, key} (`pick[key]` holds the picked id) and, for one player's own, `player`
+ * (playerRows makes both). `intro`/`split: false` for a game that isn't played by sides, and Play. Calls `onPlay(choiceId, secondChoiceId)`;
+ * "Not now" just closes. Returns a close function. */
+export function openTogetherSetup({ choices = [], chosen, onPlay, ask = "Ready?", second, pickers = [], intro, split = true, vertical = false } = {}) {
   style();
   const back = document.createElement("div");
   back.className = "tg-back";
@@ -153,23 +190,18 @@ export function openTogetherSetup({ choices = [], chosen, onPlay, ask = "Ready?"
   const text = `${intro ?? `Blue plays the ${a} side, Red plays the ${b} side.`} ${ask}`;
   const firstOpen = (list) => list?.find((c) => !c.locked)?.id;
   let pick = chosen ?? firstOpen(choices), pick2 = second?.chosen ?? firstOpen(second?.choices);
-  // the game's characters: one set (a row for each player when `perPlayer`, else one shared row), or an array of sets (e.g. a helper and a card design)
-  const sets = [].concat(characters ?? []).filter((c) => c.choices?.length > 1);
-  const state = sets.map((c) => (c.perPlayer ? { blue: c.chosen?.blue ?? firstOpen(c.choices), red: c.chosen?.red ?? firstOpen(c.choices) } : { shared: c.chosen ?? firstOpen(c.choices) }));
-  const btn = (c, attr, on, cls = "") => `<button type="button" class="${cls}" ${attr}="${esc(c.id)}"${c.locked ? ` data-lock="${esc(c.locked)}"` : ""} aria-pressed="${on}">${c.locked ? "🔒 " : ""}${esc(c.label)}</button>`;
-  const charRow = (set, k, who) => `<div class="tg-who"><span class="tg-who-label ${who === "shared" ? "" : who}">${who === "shared" ? esc(set.label ?? "Who plays?") : `${PLAYERS[who].dot} ${PLAYERS[who].name}${set.label ? `: ${esc(set.label)}` : ""}`}</span>
-      <div class="tg-stages" role="group" aria-label="${esc(set.label ?? "Pick a helper")}${who === "shared" ? "" : ` for ${PLAYERS[who].name}`}">${set.choices.map((c) => btn(c, `data-ch-${k}-${who}`, c.id === state[k][who], who === "shared" ? "" : who)).join("")}</div></div>`;
-  const charHtml = sets.map((set, k) => (set.perPlayer ? SIDES.map((w) => charRow(set, k, w)).join("") : charRow(set, k, "shared"))).join("");
+  const btn = (c, attr, on) => `<button type="button" ${attr}="${esc(c.id)}"${c.locked ? ` data-lock="${esc(c.locked)}"` : ""} aria-pressed="${on}">${c.locked ? "🔒 " : ""}${esc(c.label)}</button>`;
   back.innerHTML = `<div class="tg-sheet" role="dialog" aria-modal="true" aria-label="Play together">
       <h2>👥 Play together</h2>
       ${split ? `<div class="tg-split${vertical ? " v" : ""}" aria-hidden="true"><div class="blue"><span><span class="big">🔵</span>Blue${vertical ? " " : "<br>"}${a} side</span></div><div class="red"><span><span class="big">🔴</span>Red${vertical ? " " : "<br>"}${b} side</span></div></div>` : ""}
       <p>${intro ? `${esc(intro)}<br>` : `Blue plays the <b>${a}</b> side.<br>Red plays the <b>${b}</b> side.<br>`}${esc(ask)}</p>
       ${choices.length > 1 ? `<div class="tg-stages" role="group" aria-label="Pick a place">${choices.map((c) => btn(c, "data-c", c.id === pick)).join("")}</div>` : ""}
       ${second?.choices?.length > 1 ? `<div class="tg-stages" role="group" aria-label="${esc(second.label ?? "How to play")}">${second.choices.map((c) => btn(c, "data-c2", c.id === pick2)).join("")}</div>` : ""}
-      ${charHtml}
       <button type="button" class="tg-go" data-go>▶ Play</button>
       <button type="button" class="tg-no" data-no>Not now</button>
     </div>`;
+  const go = back.querySelector("[data-go]");
+  for (const p of pickers) go.before(pickerRow(p));
   document.body.append(back);
   const close = () => back.remove();
   back.addEventListener("click", (e) => { if (e.target === back) close(); });
@@ -180,9 +212,8 @@ export function openTogetherSetup({ choices = [], chosen, onPlay, ask = "Ready?"
   }));
   wire("data-c", (v) => { pick = v; });
   wire("data-c2", (v) => { pick2 = v; });
-  sets.forEach((set, k) => { for (const who of set.perPlayer ? SIDES : ["shared"]) wire(`data-ch-${k}-${who}`, (v) => { state[k][who] = v; }); });
   back.querySelector("[data-no]").addEventListener("click", close);
-  back.querySelector("[data-go]").addEventListener("click", () => { close(); const out = sets.map((set, k) => (set.perPlayer ? { blue: state[k].blue, red: state[k].red } : state[k].shared)); onPlay?.(pick, pick2, Array.isArray(characters) ? out : out[0]); });
+  go.addEventListener("click", () => { close(); onPlay?.(pick, pick2); });
   speak(text);
   return close;
 }

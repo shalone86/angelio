@@ -20,7 +20,7 @@ const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
     const voxels = (g, root, keep = () => true) => {
       const out = [];
       g.traverse((o) => {
-        if (!o.isInstancedMesh || !shown(o, root) || !keep(o)) return;
+        if (!o.isInstancedMesh || o.userData.ignoreBounds || !shown(o, root) || !keep(o)) return;
         o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox, h = (bb.max.x - bb.min.x) / 2; if (h <= 0) return;
         for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); const m = new THREE.Matrix4().multiplyMatrices(o.matrixWorld, M); v.set(0, 0, 0).applyMatrix4(m); out.push({ x: v.x, y: v.y, z: v.z, inv: m.invert(), h }); }
       });

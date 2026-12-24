@@ -8,10 +8,15 @@ import { makeKit, sharedParts, disposeShared } from "./decor-kit.js";
 import { buildStageTile, buildSky, TILE_LEN, STAGE_DECOR_IDS } from "./decor-stages.js";
 import { BANNER_DECOR, FX_MAX } from "./decor-banners.js";
 import { adventWeek } from "./season.js";
+import { tileStreets, TOP as STREET_TOP, SPAN as STREET_SPAN } from "./streets.js";
 
 export { TILE_LEN, STAGE_DECOR_IDS, BANNER_DECOR };
+/** How far his (big) church reaches back from its doors: the tiles there are hidden too. */
+export const CHURCH_DEEP = 94; // (and its grounds: church-grounds.js GROUNDS.back)
+/** How far its grounds reach toward the procession: the tiles there are hidden too. */
+export const CHURCH_FRONT = 42;
 export const TILES = 5;                                  // 5 x 48: from z +76 down to the haze
-const SPAN = TILES * TILE_LEN, TOP = -170;               // tile i sits at TOP + ((i * 48 + dist) mod SPAN)
+const SPAN = TILES * TILE_LEN, TOP = -170; // (the same as streets.js, where the side streets are worked out)               // tile i sits at TOP + ((i * 48 + dist) mod SPAN)
 export const FOG = { near: 175, far: 330 };               // the haze starts further away, so the roadside stays crisp up the road
 
 const FX_KINDS = { // size (x, y, z), fall (units/s, negative falls), sway, spin
@@ -27,17 +32,21 @@ const AREA = { x: [-30, 30], z: [-60, 56], y: [0, 34] };
  * @param {object} o THREE, scene, procGroup (the procession's group: carried things go in it), stageId, flairId, night,
  *   reduced (prefers-reduced-motion), track (the tests ask where every block is), week (Advent week 1-4, else by today's date)
  */
-export function createDecor({ THREE, scene, procGroup = null, stageId = "town", flairId = "classic", night = false, reduced = false, track = false, week = null, tiles = TILES }) {
+export function createDecor({ THREE, scene, procGroup = null, stageId = "town", flairId = "classic", night = false, reduced = false, track = false, week = null, tiles = TILES, houses = null }) {
   const root = new THREE.Group(); root.name = "decor"; scene.add(root);
-  const shared = sharedParts(THREE), kits = [], tileGroups = [];
+  const shared = sharedParts(THREE), kits = [], tileGroups = [], nearGroups = [], kitTile = [];
   const spec = BANNER_DECOR[flairId] ?? BANNER_DECOR.classic;
   for (let i = 0; i < tiles; i++) {
+    // a tile is two groups: near the road (hidden where his church stands at the end) and the edge of town (always there)
     const g = new THREE.Group(); root.add(g); tileGroups.push(g);
-    const k = makeKit({ THREE, group: g, id: `${stageId}:${flairId}:${i}`, track, shared, still: reduced });
+    const near = new THREE.Group(), far = new THREE.Group(), outer = new THREE.Group(); g.add(near, far, outer); nearGroups.push(near, far);
+    const k = makeKit({ THREE, group: near, id: `${stageId}:${flairId}:${i}`, track, shared, still: reduced, houses, streets: tileStreets(stageId, i) }); // (houses: his town houses, town-houses.js)
+    const kf = makeKit({ THREE, group: far, id: `${stageId}:${flairId}:${i}:edge`, track, shared, still: reduced, houses, streets: tileStreets(stageId, i) });
+    const ko = makeKit({ THREE, group: outer, id: `${stageId}:${flairId}:${i}:outer`, track, shared, still: reduced, houses, streets: tileStreets(stageId, i) });
     const T = { idx: i, night };
-    buildStageTile(k, stageId, T);
+    buildStageTile(k, stageId, T, kf, ko);
     spec.road?.(k, T);
-    k.finish(); kits.push(k);
+    for (const kk of [k, kf, ko]) { kk.finish(); kits.push(kk); kitTile.push(i); }
   }
   const skyGroup = new THREE.Group(); root.add(skyGroup);
   const skyKit = makeKit({ THREE, group: skyGroup, id: `sky:${stageId}`, track, shared, still: true });
@@ -74,9 +83,9 @@ export function createDecor({ THREE, scene, procGroup = null, stageId = "town", 
     for (let i = 0; i < tileGroups.length; i++) {
       const z = TOP + ((i * TILE_LEN + off) % SPAN);
       tileGroups[i].position.z = z;
-      tileGroups[i].visible = churchZ == null || z + TILE_LEN < churchZ - 31 || z > churchZ + 9;
-      kits[i].update(time, dt);
+      nearGroups[2 * i].visible = nearGroups[2 * i + 1].visible = churchZ == null || z + TILE_LEN < churchZ - CHURCH_DEEP || z > churchZ + CHURCH_FRONT;
     }
+    for (const k of kits) k.update(time, dt);
     procKit?.update(time, dt);
     if (fx && dt > 0) {
       const { mesh, kind, P, o } = fx;
@@ -109,5 +118,6 @@ export function createDecor({ THREE, scene, procGroup = null, stageId = "town", 
     if (fog && oldFog) { fog.near = oldFog.near; fog.far = oldFog.far; }
   }
   const boxes = () => skyKit.boxes() + kits.reduce((s, k) => s + k.boxes(), 0) + (procKit?.boxes() ?? 0);
-  return { root, kits, skyKit, procKit, update, dispose, boxes, bounds, fx, spec, tiles: tileGroups };
+  const quads = () => kits.reduce((s, k) => s + k.quads(), 0); // (his town houses' faces)
+  return { root, kits, kitTile, skyKit, procKit, update, dispose, boxes, quads, bounds, fx, spec, tiles: tileGroups, near: nearGroups };
 }

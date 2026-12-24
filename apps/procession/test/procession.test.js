@@ -199,7 +199,7 @@ test("timed stages end at the parish church while Endless never spawns a finish 
   tick(g, 0.05);
   assert.ok(Math.abs((g.churchZ - z1) - (g.dist - d1)) < 0.01, "church approaches 1:1 with road scroll");
 
-  // Crossing stage length starts church arrival finale and ends with win after 2.2s
+  // Crossing stage length starts church arrival finale and ends with win once the column is inside (ARRIVE_T)
   g.elapsed = g.stage.length - 0.02;
   const evArrive = tick(g, 0.05);
   assert.equal(g.arriving, true);
@@ -208,7 +208,7 @@ test("timed stages end at the parish church while Endless never spawns a finish 
   assert.ok(evArrive.some((e) => e.type === "church"));
 
   let endEv = null;
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < Math.ceil(ARRIVE_T / 0.05) + 4; i++) {
     const ev = tick(g, 0.05);
     endEv ??= ev.find((e) => e.type === "end");
   }
@@ -221,7 +221,7 @@ test("timed stages end at the parish church while Endless never spawns a finish 
   assert.equal(gEnd.arriving, false);
 });
 
-import { CHURCH, CREW_R, outOfChurch } from "../public/js/procession.js";
+import { CHURCH, CREW_R, outOfChurch, ARRIVE_T, HELPER_END_X, CHURCH_HALL, arrivalZ } from "../public/js/procession.js";
 test("the runner bumps into the church instead of walking through it, and ends on the steps in front of the doors", () => {
   const g = newGame(stageById("town"), { rng: () => 0.5 });
   const inside = () => g.churchZ != null && Math.abs(g.crew.x) < CHURCH.halfW && g.crew.z < g.churchZ + CHURCH.front && g.crew.z > g.churchZ - CHURCH.back;
@@ -237,7 +237,7 @@ test("the runner bumps into the church instead of walking through it, and ends o
   assert.equal(worst, 0, "never inside its walls");
   assert.ok(g.crew.z >= g.churchZ + CHURCH.front + CREW_R - 0.01, "standing in front of the doors at the end");
   // pushed out the nearest way
-  g.churchZ = 0; g.crew.x = 17; g.crew.z = -10; outOfChurch(g); assert.equal(g.crew.x, CHURCH.halfW + CREW_R);
+  g.churchZ = 0; g.crew.x = 38; g.crew.z = -30; outOfChurch(g); assert.equal(g.crew.x, CHURCH.halfW + CREW_R);
   g.crew.x = 2; g.crew.z = -1; outOfChurch(g); assert.equal(g.crew.z, CHURCH.front + CREW_R);
 });
 

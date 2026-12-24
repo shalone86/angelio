@@ -554,6 +554,14 @@ export const PIECES = [
     vox: ["procession-iron-arch"], blurb: "A bridge with an iron arch and three warm lanterns hanging from it.", sound: "chime",
   },
   {
+    id: "prop-procession-footbridge", name: "Stone Footbridge", category: "props", rarity: "special", procession: "footbridge", fit: [16, 7],
+    vox: ["procession-footbridge"], blurb: "A stone footbridge on two arches over the river, with a little lamp.", sound: "chime",
+  },
+  {
+    id: "prop-procession-water-mill", name: "Water Mill Wheel", category: "props", rarity: "special", procession: "water-mill", fit: [12, 10],
+    vox: ["procession-water-mill"], blurb: "A wooden mill wheel by a stone wall, water pouring onto its paddles.", sound: "pop",
+  },
+  {
     id: "prop-procession-lantern-string", name: "Lantern String", category: "props", rarity: "special", procession: "lantern-string", fit: [16, 13],
     vox: ["procession-lantern-string"], blurb: "Seven glowing lanterns on a cord between two tall posts.", sound: "chime",
   },
@@ -576,6 +584,26 @@ export const PIECES = [
   {
     id: "prop-procession-flower-carpet", name: "Flower Carpet", category: "props", rarity: "special", procession: "flower-carpet", fit: [14, 1],
     vox: ["procession-flower-carpet"], blurb: "A carpet made of flower petals, with a golden cross in the middle.", sound: "pop",
+  },
+  {
+    id: "prop-procession-car", name: "Parked Car", category: "props", rarity: "common", procession: "car", fit: [10, 5],
+    vox: ["procession-car"], blurb: "A little red car with a long hood, big windows and shiny bumpers.", sound: "pop",
+  },
+  {
+    id: "prop-procession-town-car", name: "Town Car", category: "props", rarity: "common", procession: "town-car", fit: [10, 6],
+    vox: ["procession-town-car"], blurb: "A tall boxy car with a roof rack, for driving round town.", sound: "pop",
+  },
+  {
+    id: "prop-procession-truck", name: "Bakery Truck", category: "props", rarity: "rare", procession: "truck", fit: [11, 6],
+    vox: ["procession-truck"], blurb: "A delivery truck with a loaf of bread painted on its side.", sound: "chime",
+  },
+  {
+    id: "prop-procession-band-instruments", name: "Marching Band Instruments", category: "props", rarity: "rare", procession: "band-instruments", fit: [14, 4],
+    vox: ["procession-band-instruments"], blurb: "Trumpet, trombone, drums, tuba, cymbals, the drum major's mace and two tall band hats.", sound: "chime",
+  },
+  {
+    id: "prop-procession-church-lot", name: "Church Parking Lot", category: "props", rarity: "common", procession: "church-lot", fit: [11, 6],
+    vox: ["procession-church-lot"], blurb: "A corner of the church's parking lot: a parked car, a street lamp and a bench on the lawn.", sound: "pop",
   },
   {
     id: "prop-procession-tilma", name: "Tilma Standard", category: "props", rarity: "rare", procession: "tilma", fit: [10, 17],

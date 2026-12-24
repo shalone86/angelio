@@ -107,7 +107,7 @@ test("each helper and each of the nine marchers is the same person every round (
   assert.equal(new Set(CREW.map((c) => key(c.look))).size, CREW.length, "the five helpers look different");
   assert.equal(new Set(MARCHERS.map((m) => key(m.look))).size, 9, "the nine look different");
   const road = read("js/road.js");
-  assert.equal((road.match(/randomLook\(/g) ?? []).length, 1, "only the wanderers on the road are still random");
+  assert.equal((road.match(/randomLook\(/g) ?? []).length, 2, "only the wanderers and the marching band on the road are still random");
   assert.doesNotMatch(road, /baseLook/);
 });
 
@@ -130,7 +130,7 @@ test("the home screen shows the helper and the banner as two picture cards; a ta
   // finish: one WHO card and the banner card (solo); Play together: a row per player that opens the same grid
   assert.match(src, /renderUnlockDock\(\{ \.\.\.HELPER_DOCK, S, starsById, compact: true, solo: true \}\)/);
   assert.match(src, /renderUnlockDock\(\{ \.\.\.BANNER_DOCK, S, starsById, compact: true, solo: true \}\)/);
-  assert.match(src, /addHelperRows\(pair\)/); assert.match(src, /data-tg-helper/);
+  assert.match(src, /playerRows\(\{ \.\.\.HELPER_DOCK[^)]*pick: pair, thing: \"helper\"/); assert.match(src, /\{ \.\.\.BANNER_DOCK, S, starsById, preview: previewRoad, pick: shared, key: \"flair\" \}/);
   assert.match(src, /pairCrews = \{ blue: pair\.blue, red: pair\.red \}/);
 });
 

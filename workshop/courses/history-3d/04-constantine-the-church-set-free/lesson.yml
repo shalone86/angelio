@@ -1,0 +1,351 @@
+# "The Early Church" lesson 4, a 3D click-along (Dec 2026). Home base is Grandpa's study. It cuts away to Constantine's camp above the Tiber
+# at evening (the Cross of light over the sun), a sunny square where the prison doors open, the Mount of Olives where Helena builds a church,
+# the cave where Christians have long told that she found the Cross, the baptistery where Constantine is baptized, and the icon of the two with
+# the Cross. No battle is shown. No intro or outro. Computer voice.
+title: "Constantine: the Church Set Free"
+slug: constantine-the-church-set-free
+status: reviewed
+course: history-3d
+number: 4
+excerpt: >-
+  An emperor saw a Cross of light in the sky, and soon Christians were free! Meet Constantine and his mother, Saint Helena. For kids.
+watch_id: history-constantine-3d
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, christmas, after-christmas, life-of-jesus, ascension, pentecost, risen, the-church, how-we-live, mercy, mary, heaven-home, doing-good, how-we-pray, hail-mary, jesus-prayer, the-rosary, history, peter-paul, constantine-free]
+kicker: The Early Church · Lesson 4
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { "Hail, O Cross": "Hail... Oh, Cross" }   # heard as "halo" when the words run together; the card stays word for word
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  lead: "Constantine and Helena"
+  title: "The Church Set Free"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.5
+  lower: 20
+  hero:
+    - { kit: icon-arch, scale: 1.12, pos: [0, -0.25, -0.9] }
+    - { kit: found-cross, size: 0.0485, pos: [0, 0.0, 0.05] }
+    - { figure: constantine-voxel-idle, size: 1.7, pos: [-0.93, 0, 0.2], face: 0.3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#dba67c" } }
+    - { kit: thumb-halo, v: 0.2125, pos: [-0.93, 0, 0.2], face: 0.3 }
+    - { kit: thumb-robe-gold, v: 0.2429, pos: [-0.93, 0, 0.2], face: 0.3 }
+    - { figure: saint-helena-free-idle, size: 1.7, pos: [0.93, 0, 0.2], face: 0.0, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e2b48c" } }
+    - { kit: thumb-halo, v: 0.2125, pos: [0.93, 0, 0.2], face: 0.0 }
+
+stage:
+  set: study-new-city
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a4aa0", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5e3a26", dress: "#e8a030", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f9a6a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Free to Pray" }
+  away:
+    camp:
+      set: milvian-camp
+      cast:
+        con-camp: { body: man, figure: constantine-voxel-idle, recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }, mark: emperor, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#dba67c" } }
+        g1: { body: man, figure: roman-soldier-idle, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, mark: g1, pose: hands-back, look: { eyes: "#2a1a10", skin: "#a8703e" } }
+        g2: { body: man, figure: roman-soldier-idle, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, mark: g2, look: { eyes: "#2a1a10", skin: "#6f4329" } }
+    square:
+      set: freedom-square
+      touch: [[papa, son], [p2, wife]]
+      cast:
+        papa: { body: man-beard, figure: joseph-idle, mark: in-1, recolor: { "#b8863b": "#a89880", "#3f6b4a": "#8a7a64" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+        son: { body: man, figure: john-fisherman-idle, mark: son, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        p2: { body: man, figure: man-idle, mark: in-2, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#e8b890", shirt: "#b8a888", belt: "#6a5a48", shoes: "#5a4030" } }
+        p3: { body: old-man, figure: abraham-idle, mark: in-3, recolor: { "#6b4a2b": "#8a7a64", "#e0cfa6": "#b8a888" }, look: { hair: "#c8c4bc", eyes: "#2a1a10", skin: "#6f4329" } }
+        wife: { body: woman, figure: woman-veil-idle, mark: wife, recolor: { "#f4efe6": "#e8a0b0" }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c85a6a", belt: "#e2b444", shoes: "#5a4030" } }
+        kid-1: { body: child, figure: samuel-idle, mark: kid-1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+        kid-2: { body: child-girl, figure: child-girl-idle, mark: kid-2, recolor: { "#3399cc": skin }, look: { hair: "#a8582a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f9ab0", shoes: "#5a4030" } }
+        m1: { body: woman, figure: woman-veil-idle, mark: walk-1, recolor: { "#f4efe6": "#6a9a5a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8d4a0", belt: "#3f6a4a", shoes: "#5a4030" } }
+        m2: { body: man-beard, figure: joseph-idle, mark: walk-2, pose: hands-back, recolor: { "#b8863b": "#3f7a9a", "#3f6b4a": "#f0e6d0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+        m3: { body: woman, figure: woman-veil-idle, mark: look, recolor: { "#f4efe6": "#8a5aa0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080", dress: "#e0b860", belt: "#8a3a2a", shoes: "#5a4030" } }
+    build:
+      set: helena-church
+      cast:
+        hel-b: { body: woman, figure: saint-helena-free-idle, recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }, mark: helena-in, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e2b48c" } }
+        chief: { body: man-beard, figure: joseph-idle, mark: builder, recolor: { "#b8863b": "#c8683a", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e" } }
+        b1: { body: man, figure: man-idle, mark: b1, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8c878", belt: "#6a4a30", shoes: "#5a4030" } }
+        b2: { body: man, figure: man-idle, mark: b2, pose: arms-crossed, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", shirt: "#7a9a6a", belt: "#6a4a30", shoes: "#5a4030" } }
+        poor-w: { body: woman, figure: woman-veil-idle, mark: poor, recolor: { "#f4efe6": "#a89880" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", dress: "#7a8a6a", belt: "#5a4a3a", shoes: "#5a4030" } }
+        poor-k: { body: child, figure: samuel-idle, mark: poor-kid, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
+        poor-m: { body: old-man, figure: abraham-idle, mark: poor-man, pose: hands-back, recolor: { "#6b4a2b": "#7a6a58", "#e0cfa6": "#a89878" }, look: { hair: "#c8c4bc", eyes: "#2a1a10", skin: "#8a5a36" } }
+    cave:
+      set: found-cross
+      cast:
+        hel-f: { body: woman, figure: saint-helena-free-idle, recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }, mark: helena, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e2b48c" } }
+        d1: { body: man, figure: man-idle, mark: d1, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", shirt: "#7a9a6a", belt: "#6a4a30", shoes: "#5a4030" } }
+        d2: { body: man-beard, figure: joseph-idle, mark: d2, recolor: { "#b8863b": "#c8683a", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e" } }
+        d3: { body: man, figure: man-idle, mark: bishop, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8c878", belt: "#6a4a30", shoes: "#5a4030" } }
+    font:
+      set: emperor-font
+      cast:
+        con-font: { body: man, figure: constantine-voxel-idle, recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }, mark: emperor, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#dba67c" } }
+        con-white: { body: man, figure: constantine-white-idle, mark: emperor, hidden: true, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#dba67c" } }
+        old-bishop: { body: man-beard, figure: saint-chrysostom-idle, mark: bishop, look: { hair: "#c8c4bc", eyes: "#2a1a10", skin: "#b07a4a" } }
+        v1: { body: woman, figure: woman-veil-idle, mark: w2, pose: pray-standing, recolor: { "#f4efe6": "#7ab0c8" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#3f6a9a", belt: "#e2b444", shoes: "#5a4030" } }
+        v2: { body: man, figure: man-idle, mark: w3, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8dcc0", belt: "#8a3a2a", shoes: "#5a4030" } }
+    icon:
+      set: cross-icon
+      cast:
+        con-icon: { body: man, figure: constantine-voxel-idle, recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }, mark: constantine, pose: hold-out, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#dba67c" } }
+        hel-icon: { body: woman, figure: saint-helena-free-idle, recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }, mark: helena, pose: hold-low, halo: add, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e2b48c" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  # 1. The Cross of light
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! For almost three hundred years, it was often dangerous to be a Christian. Then came an emperor named Constantine.
+      In the year three hundred and twelve, before a great battle, he looked up at the sky. He told a friend that he saw the Cross, made of light! An Eastern Catholic catechism says
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: For almost, camera: talk, grandpa: hands-back, kid: stand }
+      - { at: Then came, grandpa: point, kid: think }
+      - { at: In the year, go: camp, camera: wide }
+      - { at: he looked up, con-camp: { head: [-0.08, 0.1] } }
+      - { at: He told, light: camp.cross, con-camp: { pose: hold-out }, g1: { head: [-0.1, -0.3] }, g2: { head: [-0.1, -0.3] } }
+      - { at: An Eastern, camera: card, ease: 5 }
+
+  - id: quote-1
+    say: with the sign of the holy Cross on his army's banners, the Emperor Constantine defeated his enemies
+    quote: { cite: "Christ – Our Pascha 642", highlight: the sign of the holy Cross }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      So Constantine put the sign of Christ on his banners. These two Greek letters begin the name of Christ. Constantine won, and he thanked the God of the Christians.
+    cues:
+      - { at: 0, camera: banner, ease: 4, con-camp: { walk: sign, pose: stand } }
+      - { at: the sign, light: camp.sign }
+      - { at: These two, con-camp: { head: left } }
+      - { at: Constantine won, con-camp: { pose: pray-standing, head: ahead }, g2: pray-standing }
+
+  - id: cross-q
+    say: "What did Constantine see in the sky? A big red kite, the Cross made of light, or a dragon?"
+    ask:
+      choose:
+        - { text: "A big red kite", say: "A big red kite" }
+        - { text: "The Cross made of light", say: "the Cross made of light" }
+        - { text: "A dragon", say: "a dragon" }
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  # 2. Free!
+  - id: lead-2
+    say: >-
+      Yes, the Cross! The next year, in the city of Milan, Constantine and another emperor made a new law. Christians were free!
+      Today the Church teaches that everyone should be free to follow his conscience. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: The next, grandpa: hands-back, kid: hands-back }
+      - { at: Christians were, grandpa: point }
+      - { at: Today the, grandpa: stand, kid: think }
+
+  - id: quote-2
+    say: Nobody may be forced to act against his convictions
+    quote: { cite: Catechism 2106, highlight: Nobody may be forced }
+    cues:
+      - { at: 0, card: quote, grandpa: hands-back, kid: stand }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Convictions are what you truly believe in your heart. So the prison doors opened! Families hugged. And now Christians could pray together in the daylight.
+    cues:
+      - { at: So the, go: square, camera: wide, light: square.gate, papa: { walk: out-1, speed: 1.5 }, p2: { walk: out-2, speed: 1.5 }, p3: { walk: out-3, speed: 1.4 } }
+      - { at: Families, light: square.petals, papa: hold-out, son: hold-out, p2: hold-out, wife: hold-low, kid-1: wave, kid-2: pray-standing }
+      - { at: And now, camera: card, ease: 6, m1: { walk: door-0, speed: 1.6 }, m3: pray-standing }
+      - { at: together, m1: { walk: door-1, speed: 1.6 } }
+      - { at: in the daylight, m2: { walk: door-2, speed: 1.25 } }
+
+  - id: law-q
+    say: "What did the new law do? It closed all the roads, it made candy free, or it made Christians free?"
+    ask:
+      choose:
+        - { text: "It closed all the roads", say: "It closed all the roads" }
+        - { text: "It made candy free", say: "it made candy free" }
+        - { text: "It made Christians free", say: "it made Christians free" }
+      answer: 3
+      recap: { say: "What did the new law do? It closed all the roads, it made candy free, or it made Christians free?", q: "What did the new law do?", cues: [{ at: 0, grandpa: hands-back, kid: hands-back }, { at: it made candy, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  # 3. Saint Helena
+  - id: lead-3
+    say: >-
+      Constantine's mother was Saint Helena. She was quite old, but she traveled all the way to the Holy Land! She built churches where Jesus was born, and where he went up to heaven.
+      Christians have long told that she also found the Cross of Jesus. The Church sings
+    cues:
+      - { at: 0, go: build, camera: wide, hel-b: { walk: helena, speed: 0.8 } }
+      - { at: She built, chief: hands-back }
+      - { at: Christians have, go: cave, camera: wide, hel-f: pray-standing, d1: hands-back, hel-b: hold-low }
+      - { at: found the, light: found.light, d2: pray-standing, d3: pray-standing }
+      - { at: The Church, camera: card, ease: 5 }
+
+  - id: quote-3
+    say: Hail, O Cross, our only hope.
+    quote: { cite: Catechism 617, highlight: our only hope }
+    cues:
+      - { at: 0, card: quote, d1: pray-standing }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Only hope means that Jesus saved us on the Cross, and we trust in him. Helena also gave bread to the poor, and she was kind to everyone she met.
+    cues:
+      - { at: Helena also, go: build, camera: give, hel-b: hold-low, holds: { bread: hel-b } }
+      - { at: and she was kind, holds: { bread: poor-w }, poor-w: hold-low, poor-k: wave }
+
+  - id: helena-q
+    say: "Who was Saint Helena? Constantine's mother, the captain of a ship, or a baker from Rome?"
+    ask:
+      choose:
+        - { text: "Constantine's mother", say: "Constantine's mother" }
+        - { text: "The captain of a ship", say: "the captain of a ship" }
+        - { text: "A baker from Rome", say: "a baker from Rome" }
+      answer: 1
+      recap: { say: "Who was Saint Helena? Constantine's mother, the captain of a ship, or a baker from Rome?", q: "Who was Saint Helena?", cues: [{ at: 0, grandpa: stand, kid: think }, { at: or a baker, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: stand }
+
+  # 4. The white robe
+  - id: lead-4
+    say: >-
+      His mother! Constantine also built a great new city, Constantinople. He did not do everything right.
+      But near the end of his life, he took off his purple robe, put on a white one, and was baptized! The Catechism says
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: hands-back }
+      - { at: Constantine also, camera: map, ease: 3, light: map.city }
+      - { at: But near, go: font, camera: wide }
+      - { at: put on, hide: con-font, show: con-white, light: font.robe }
+      - { at: "one, and", con-white: { walk: pool, speed: 1.6 } }
+      - { at: The Catechism, light: font.pour, con-white: pray-standing, old-bishop: hold-out, camera: card, ease: 5 }
+
+  - id: quote-4
+    say: Holy Baptism is the basis of the whole Christian life
+    quote: { cite: Catechism 1213, highlight: the basis }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Basis means what everything else is built on. Eastern Catholics honor Constantine and Helena together as saints, on May twenty-first. In their icon, they hold up the Cross between them!
+    cues:
+      - { at: Eastern, go: icon, camera: wide }
+
+  - id: baptized-q
+    say: "True or false? Constantine was baptized when he was a baby."
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, unlight: map.city, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. Constantine gave Christians freedom. What can we do with it? Which sentence goes on the board? We can hide. We can pray and help others. Or, we can forget?
+    ask:
+      choose:
+        - { text: "We can hide.", say: "We can hide" }
+        - { text: "We can pray and help others.", say: "We can pray and help others" }
+        - { text: "We can forget.", say: "we can forget" }
+      answer: 2
+      write: board
+      hold: 4
+      recap:
+        say: "True or false? Constantine was baptized near the end of his life."
+        q: "True or false? Constantine was baptized near the end of his life."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, grandpa: think, kid: hands-back }, { at: near the, grandpa: stand, s1: hands-back }]
+      then: { kid: reach, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: stand, s2: hands-back }
+      - { at: What can, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: We can pray, s1: think }
+
+  - id: taught
+    say: The whole class learned it! Thank you, dear teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: hands-back, s2: arms-crossed }
+      - { at: Thank you, grandpa: point, s1: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: Well remembered! This Sunday, when you walk into church, say, thank you, Jesus, that we are free to pray! See you next time.
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: thank you, grandpa: pray-standing, kid: pray-standing }
+      - { at: See you, grandpa: wave, kid: stand, s2: wave }
+
+sources:
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+  - { id: freedom, label: "Catechism of the Catholic Church (the social duty of religion and religious freedom)", url: "https://www.vatican.va/archive/ENG0015/__P7D.HTM" }
+  - { id: cross, label: "Catechism of the Catholic Church (Christ offered himself for our sins)", url: "https://www.vatican.va/archive/ENG0015/__P1O.HTM" }
+  - { id: baptism, label: "Catechism of the Catholic Church (the sacrament of Baptism)", url: "https://www.vatican.va/archive/ENG0015/__P3G.HTM" }
+  - { id: ce-constantine, label: "Catholic Encyclopedia: Constantine the Great", url: "https://www.newadvent.org/cathen/04295c.htm" }
+  - { id: ce-helena, label: "Catholic Encyclopedia: St. Helena", url: "https://www.newadvent.org/cathen/07202b.htm" }
+  - { id: eusebius, label: "Eusebius: Life of Constantine, Book I", url: "https://www.newadvent.org/fathers/25021.htm" }
+  - { id: byz, label: "Metropolitan Cantor Institute, Byzantine Catholic Archeparchy of Pittsburgh: May", url: "https://mci.archpitt.org/liturgy/May.html" }
+
+claims:
+  - says: Before the battle of the year 312 Constantine saw the Cross in light in the sky, put the sign of Christ on his banner, won, and thanked the God of the Christians.
+    in: [lead-1, quote-1, explain-1, cross-q]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 642", text: "with the sign of the holy Cross on his army's banners, the Emperor Constantine defeated his enemies" }
+      - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "A monogram combining the first letters, X and P, of the name of Christ" }
+      - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "a brilliant light in which he believed he descried the cross or the monogram of Christ" }
+      - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "Of his gratitude to the God of the Christians the victor immediately gave convincing proof" }
+      - { from: eusebius, cite: "Eusebius, Life of Constantine I, 28", text: "the victorious emperor himself long afterwards declared it to the writer of this history" }
+      - { from: eusebius, cite: "Eusebius, Life of Constantine I, 28", text: "the trophy of a cross of light in the heavens, above the sun" }
+    note: Two writers of his own time tell it a little differently. Eusebius says that Constantine told him about it himself, a cross of light above the sun; Lactantius tells it as a dream. So the line says "He told a friend that he saw". The battle (the Milvian Bridge, October 28, 312) is not shown.
+  - says: The next year, in Milan, Constantine and the emperor Licinius made a law that let Christians, and everyone, be free to follow their religion. Christians came out of the prisons.
+    in: [lead-2, quote-2, explain-2, law-q, teach]
+    quotes:
+      - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "Therefore they had decided to grant Christians and all others freedom in the exercise of religion." }
+      - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "The imprisoned Christians were released from the prisons and mines" }
+      - { from: freedom, cite: CCC 2106, text: "Nobody may be forced to act against his convictions" }
+    note: The law did not make Christianity the only religion; that came later. The square is a Roman town, not one certain city.
+  - says: Saint Helena, Constantine's mother, went to the Holy Land when she was old, built churches at Bethlehem and on the Mount of Olives, and cared for the poor. Christians have long told that she found the Cross.
+    in: [lead-3, quote-3, explain-3, helena-q]
+    quotes:
+      - { from: ce-helena, cite: "Catholic Encyclopedia, St. Helena", text: "Despite her advanced age she undertook a journey to Palestine" }
+      - { from: ce-helena, cite: "Catholic Encyclopedia, St. Helena", text: "one was raised in Bethlehem near the Grotto of the Nativity, the other on the Mount of the Ascension, near Jerusalem" }
+      - { from: ce-helena, cite: "Catholic Encyclopedia, St. Helena", text: "The poor and destitute were the special objects of her charity." }
+      - { from: cross, cite: CCC 617, text: "Hail, O Cross, our only hope." }
+    note: The finding of the Cross is an old tradition, first written down by Rufinus about the year 400; the line says "Christians have long told".
+  - says: Constantine built Constantinople. Near the end of his life he laid aside the purple and was baptized in a white robe.
+    in: [lead-4, quote-4, explain-4, baptized-q, teach]
+    quotes:
+      - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "Laying aside the purple, the emperor, in the white robe of a neophyte" }
+      - { from: baptism, cite: CCC 1213, text: "Holy Baptism is the basis of the whole Christian life" }
+    note: He died in May 337, near Nicomedia, soon after a bishop baptized him.
+  - says: Eastern Catholics honor Constantine and Helena together as saints, on May 21.
+    in: [explain-4]
+    quotes:
+      - { from: byz, cite: "Byzantine Catholic Archeparchy of Pittsburgh", text: "the holy emperor Constantine and his mother Helen, equals to the apostles (May 21)" }
+    note: The Byzantine calendar. Churches that follow the older calendar keep it on the day that others call June 3. In the Roman calendar Saint Helena's day is August 18.

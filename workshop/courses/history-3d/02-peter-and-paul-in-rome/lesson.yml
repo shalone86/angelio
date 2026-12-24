@@ -170,7 +170,7 @@ sections:
       - { at: After that, unlight: damascus.light, light: damascus.blind, hide: risen, paul: { head: ahead } }
       - { at: Three days, ananias: { walk: helper, speed: 1.3 } }
       - { at: to help him, ananias: hold-out }
-      - { at: Paul could see, unlight: damascus.blind, paul: { pose: stand } }
+      - { at: Paul could see, unlight: damascus.blind, paul: { pose: stand, heal: true } }
       - { at: and he was, camera: card, ease: 5, paul: pray-standing }
 
   - id: quote-2

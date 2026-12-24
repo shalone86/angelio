@@ -1,0 +1,269 @@
+# Brave Martyrs 4: Paraskevi (Paraskeve, Parasceva) of Rome. Her parents' house, the road, the emperor's hall, heaven, her icon today.
+# An animated life story like saints-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# What only the old story of her life tells is called an old story.
+title: Saint Paraskevi, Who Loved Her Enemy
+slug: saint-paraskevi-of-rome
+status: reviewed
+course: saints-martyrs-3d
+number: 4
+excerpt: >-
+  She gave everything to the poor and told everyone about Jesus. And when her enemy was hurt, she prayed for him! For kids.
+watch_id: saint-paraskevi-of-rome
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, party, party-live, soldiers, saints, brave-martyrs]
+kicker: Brave Martyrs · Saint 4
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  respell: { Paraskevi: Parra-skeh-vee, "Paraskevi's": Parra-skeh-vees }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    paraskevi: { speaker: "qwen:saint-martha", speed: 0.95 }
+    emperor: { speaker: "qwen:roman-ruler", speed: 1.0 }
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a1a3a", "#c8543a", "#ffd9a0"]
+  lead: "Saint"
+  title: "Paraskevi"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-paraskevi-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.2, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a8a8a", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#d8a03a", shoes: "#5a3b26" } }
+stage:
+  set: paraskevi-home
+  cast:
+    father: { body: man-beard, figure: joseph-idle, mark: father, recolor: { "#b8863b": "#d8c8a0", "#3f6b4a": "#8a2f3a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b98050" } }
+    mother: { body: woman, figure: woman-veil-idle, mark: mother, recolor: { "#f4efe6": "#c8a24a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a78", belt: "#3a2a20", shoes: "#3a2a20" } }
+  away:
+    road:
+      set: paraskevi-road
+      cast:
+        paraskevi-r: { body: woman, figure: saint-paraskevi-idle, mark: in, recolor: { "#b87a3d": none, "#ffb838": none }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        old-r: { body: old-man, figure: old-man-idle, mark: n2, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        boy-r: { body: child, figure: child-idle, mark: n1, recolor: { "#3399cc": "#a8703e" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#a8764a", shoes: "#5a3b26" } }
+        girl-r: { body: child-girl, figure: child-girl-idle, mark: n3, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e0b48c", dress: "#8a9a6a", shoes: "#5a3b26" } }
+        mum-r: { body: woman, figure: woman-veil-idle, mark: n4, recolor: { "#f4efe6": "#a87a4a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#6a5a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        man-r: { body: man-beard, figure: joseph-idle, mark: l1, recolor: { "#b8863b": "#5a7a8a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        aunt-r: { body: woman, figure: woman-veil-idle, mark: l2, recolor: { "#f4efe6": "#d8c8a0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#8a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+      props:
+        gold: { kit: gold-bag, mark: para, hidden: true }
+    hall:
+      set: paraskevi-hall
+      cast:
+        paraskevi-e: { body: woman, figure: saint-paraskevi-idle, mark: visitor, recolor: { "#b87a3d": none, "#ffb838": none }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        emperor-e: { body: man, figure: roman-emperor-idle, mark: ruler, look: { hair: "#4a4038", eyes: "#2a1a10", skin: "#d8b08a" } }
+        guard-e1: { body: man, figure: roman-legionary-armed-idle, mark: guard-1, gear: [roman-spear, roman-shield], look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        guard-e2: { body: man, figure: roman-legionary-armed-idle, mark: guard-2, gear: [roman-spear, roman-shield], look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        paraskevi-h: { body: woman, figure: saint-paraskevi-idle, mark: martyr, halo: add, recolor: { "#b87a3d": none, "#ffb838": none }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        lucy-h: { body: woman, figure: saint-lucy-idle, mark: h1, pose: pray-standing, halo: add, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+        peter-h: { body: old-man, figure: saint-peter-idle, mark: h3, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" } }
+    church:
+      set: icon-corner
+      feast: icon-saint-paraskevi
+      cast:
+        kid-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a7ab8", shoes: "#5a3b26" } }
+        kid-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#c8503a", shoes: "#5a3b26" } }
+        mom-c: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#3f8a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-c: { body: man, figure: man-idle, mark: dad, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", shirt: "#7a3a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        gran-c: { body: old-man, figure: old-man-idle, mark: gran, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#4a6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+      props:
+        lamp: { kit: icon-lamp, mark: lamp }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. A girl named Friday
+  - id: lead-1
+    say: >-
+      Long ago, near Rome, there lived a mother and father who loved Jesus. An old story says that they prayed for a child for many years. And at last, God gave them a baby girl! She was born on a Friday. So they named her Paraskevi. That is the Greek word for Friday!
+    cues:
+      - { at: 0, camera: wide, card: none, father: hands-back }
+      - { at: they prayed for, father: pray-standing, mother: pray-standing }
+      - { at: And at last, camera: near, father: { pose: stand, head: left }, mother: hold-low, holds: { baby: mother } }
+      - { at: So they named, father: hands-back }
+
+  - id: name-q
+    say: "What does the name Paraskevi mean? Friday, flower, or star?"
+    ask:
+      choose:
+        - { text: "Friday", say: "Friday" }
+        - { text: "Flower", say: "flower" }
+        - { text: "Star", say: "star" }
+      answer: 1
+      recap: { say: "What does the name Paraskevi mean? Friday, flower, or star?", q: "What does the name Paraskevi mean?" }
+    cues: []
+
+  # 2. She gave everything away
+  - id: lead-2
+    say: >-
+      Friday! The old story says that when Paraskevi grew up, her mother and father died. She gave everything she had to the poor. Then she went from town to town, and she told people about Jesus. She said, Come and hear! Jesus loves you!
+    voices: { "Come and hear": paraskevi, "Jesus loves": paraskevi }
+    cues:
+      - { at: 0, go: road, camera: wide, old-r: hands-back, man-r: arms-crossed, aunt-r: stand, paraskevi-r: { walk: para } }
+      - { at: She gave, camera: near, show: gold, paraskevi-r: { walk: give, pose: hold-low }, holds: { gold: paraskevi-r }, boy-r: hold-out }
+      - { at: had to the poor, holds: { gold: boy-r } }
+      - { at: Then she went, camera: wide, paraskevi-r: { walk: para, pose: stand } }
+      - { at: Come and, paraskevi-r: hold-wide, man-r: hands-back }
+
+  - id: poor-q
+    say: "What did Paraskevi do with everything she had? She sold it to a king, she hid it under her bed, or she gave it to the poor?"
+    ask:
+      choose:
+        - { text: "She sold it to a king", say: "She sold it to a king" }
+        - { text: "She hid it under her bed", say: "she hid it under her bed" }
+        - { text: "She gave it to the poor", say: "she gave it to the poor" }
+      answer: 3
+      recap: { say: "What did Paraskevi do with everything she had? She sold it to a king, she hid it under her bed, or she gave it to the poor?", q: "What did Paraskevi do with everything she had?" }
+    cues: []
+
+  # 3. Her enemy
+  - id: lead-3
+    say: >-
+      She gave it to the poor! But in those days, the emperor was against the Christians. He said, Stop talking about Jesus! And Paraskevi said, I will never stop! So the emperor tried to hurt her. But the old story says that the emperor was the one who got hurt. His face was burned, and he asked her for help. Would you help him? Paraskevi did! She prayed for him, and God healed him.
+    voices: { "Stop talking": emperor, "I will never": paraskevi }
+    cues:
+      - { at: 0, go: hall, camera: wide, paraskevi-e: hands-back, emperor-e: arms-crossed }
+      - { at: He said, camera: talk, emperor-e: point }
+      - { at: And Paraskevi said, emperor-e: arms-crossed, paraskevi-e: hold-wide }
+      - { at: So the emperor, paraskevi-e: hands-back }
+      - { at: His face, emperor-e: { pose: stand, eyes: sad, burned: true } }
+      - { at: Would you, paraskevi-e: { walk: near } }
+      - { at: She prayed for, paraskevi-e: pray-standing }
+      - { at: and God healed, emperor-e: { heal: true, eyes: normal } }
+
+  - id: enemy-q
+    say: "What did Paraskevi do when the emperor was hurt? She laughed at him, she prayed for him, or she ran away?"
+    ask:
+      choose:
+        - { text: "She laughed at him", say: "She laughed at him" }
+        - { text: "She prayed for him", say: "she prayed for him" }
+        - { text: "She ran away", say: "she ran away" }
+      answer: 2
+      recap: { say: "What did Paraskevi do when the emperor was hurt? She laughed at him, she prayed for him, or she ran away?", q: "What did Paraskevi do when the emperor was hurt?" }
+    cues: []
+
+  # 4. Love your enemies
+  - id: lead-4
+    say: >-
+      She prayed for him! Then the emperor let her go, and she went on telling people about Jesus. Later, another ruler had her killed. Someone who dies for Jesus is called a martyr. Now Paraskevi is with Jesus in heaven. And Jesus tells us,
+    cues:
+      - { at: 0, paraskevi-e: hands-back, emperor-e: think }
+      - { at: Someone who, go: heaven, camera: wide, paraskevi-h: pray }
+
+  - id: quote-1
+    say: >-
+      Love your enemies, and pray for those who persecute you.
+    voices: { "Love your": jesus }
+    quote: { cite: "Matthew 5:44", highlight: "Love your enemies" }
+    cues:
+      - { at: 0, camera: card, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      To persecute someone means to be very cruel to them. If someone is cruel to you, tell a grown-up you trust. And you can pray for them, too. Jesus will help you!
+    cues:
+      - { at: 0, camera: card, paraskevi-h: stand }
+
+  - id: love-q
+    say: "Whom does Jesus tell us to love? Only our friends, only our family, or even our enemies?"
+    ask:
+      choose:
+        - { text: "Only our friends", say: "Only our friends" }
+        - { text: "Only our family", say: "only our family" }
+        - { text: "Even our enemies", say: "even our enemies" }
+      answer: 3
+      recap: { say: "Whom does Jesus tell us to love? Only our friends, only our family, or even our enemies?", q: "Whom does Jesus tell us to love?" }
+    cues: []
+
+  - id: icon
+    say: >-
+      Even our enemies! Today, in a Byzantine church, you may see an icon of Saint Paraskevi. She holds a cross, the sign of a martyr. And many people ask her to pray for them when their eyes are sick.
+    cues:
+      - { at: 0, go: church, camera: wide, dad-c: hands-back, mom-c: stand, gran-c: hands-back, kid-1: hands-back }
+      - { at: She holds, camera: icon }
+      - { at: And many, camera: wide, mom-c: pray-standing }
+
+  - id: lamp-q
+    say: >-
+      Tap the lamp by her icon!
+    ask:
+      tap: lamp.flame
+      q: Tap the lamp by her icon!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? We can pray for someone who is mean to us."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: lamp }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! In Byzantine churches, Saint Paraskevi's feast is July 26. Was anyone mean to you today? You can say a little prayer for them. Saint Paraskevi, pray for us!
+    cues:
+      - { at: 0, camera: wide, mom-c: stand, kid-1: stand }
+      - { at: You can say, kid-2: pray-standing, kid-1: pray-standing }
+      - { at: Saint Paraskevi pray, kid-1: wave, dad-c: wave, kid-2: stand }
+
+sources:
+  - { id: mt5, label: "New American Bible (vatican.va): Matthew 5", url: "https://www.vatican.va/archive/ENG0839/__PVE.HTM" }
+  - { id: mci, label: "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Menaion, July 26", url: "https://mci.archpitt.org/menaion/07-26.html" }
+  - { id: oca, label: "Lives of the Saints (oca.org): Martyr Paraskevi of Rome", url: "https://www.oca.org/saints/lives/2021/07/26/102096-martyr-paraskev-of-rome" }
+  - { id: vmc, label: "VMC Monastery (Canada): Life of Saint Paraskevi", url: "https://www.monasterevmc.org/blogs/wp-import-2/life-of-saint-paraskevi" }
+
+claims:
+  - says: "She was born near Rome to Christian parents, and her name is the Greek word for Friday."
+    in: [lead-1, name-q]
+    quotes:
+      - { from: mci, cite: "Menaion, July 26", text: "Born in Rome to Christian parents" }
+      - { from: vmc, cite: "Life of Saint Paraskevi", text: "they named her Paraskevi, the Greek word for Friday" }
+    note: "Her parents' long prayer for a child is only in the old story, so the lesson calls it that."
+  - says: "She gave everything to the poor and told people about Jesus."
+    in: [lead-2, poor-q]
+    quotes:
+      - { from: mci, cite: "Menaion, July 26", text: "she gave away all her goods to the poor" }
+      - { from: oca, cite: "Martyr Paraskevi of Rome", text: "Traveling from one place to another to preach the Gospel" }
+    note: "What Paraskevi and the emperor say is a short version of the old story, so it is not on a quote card. She was also a nun (the monastic habit), which the lesson leaves out."
+  - says: "The old story says she prayed for the emperor who hurt her, and he was healed."
+    in: [lead-3, enemy-q, lamp-q]
+    quotes:
+      - { from: oca, cite: "Martyr Paraskevi of Rome", text: "The emperor began to ask her for help, and the holy martyr healed him." }
+    note: "The old story has a pot of boiling oil; the lesson only says that his face was burned."
+  - says: "She died a martyr."
+    in: [lead-4]
+    quotes:
+      - { from: mci, cite: "Menaion, July 26", text: "She was denounced to the emperor" }
+    note: "The old lives differ about which ruler had her killed, so the lesson says another ruler."
+  - says: "Jesus tells us to love our enemies."
+    in: [quote-1, explain-4, love-q]
+    quotes:
+      - { from: mt5, cite: "Matthew 5:44", text: "love your enemies, and pray for those who persecute you" }
+  - says: "People ask her to pray for them when their eyes are sick."
+    in: [icon]
+    quotes:
+      - { from: oca, cite: "Martyr Paraskevi of Rome", text: "the blind received sight" }
+  - says: "Her feast is July 26 in Byzantine churches."
+    in: [goodbye]
+    quotes:
+      - { from: mci, cite: "Menaion, July 26", text: "The holy venerable martyr Paraskevia" }

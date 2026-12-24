@@ -12,8 +12,8 @@ import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
-import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { GRADES, STAGES, nextStage, stageById, PER_STAGE, makeStage, fractionWords, mixedWords, parseFrac, starsFor } from "./fractions.js";
+import { esc, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { GRADES, STAGES, stageById, PER_STAGE, makeStage, fractionWords, parseFrac, starsFor } from "./fractions.js";
 import { LESSONS } from "./lessons.js";
 import { voiceOf } from "./words.js";
 import { shapeSvg, barSvg, fracHtml } from "./draw.js";
@@ -21,12 +21,13 @@ import { makeAsks } from "./asks.js";
 import { watchFit } from "./fit.js";
 import { viewSenseList, viewSense } from "./senseview.js";
 
-import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 
 const route = createRouter([
-  [/^$/, () => { viewHome(); mountKeepGoing(app, "fractions", todayMod, S.settings().lastGrade); }],
+  [/^$/, () => viewHome()],
+  [/^t\/([\w-]+)$/, viewHome],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^sense$/, () => viewSenseList(app)],
   [/^sense\/([\w-]+)$/, (id) => viewSense(app, id)],
@@ -62,41 +63,14 @@ function tell(bubble, text, extraVoice = "") {
 
 // ───────── home ─────────
 
-function viewHome() {
-  const next = nextStage((id) => S.progress(id).done);
-  app.innerHTML = `
-    <section class="hero">
-      <h1 class="title">Fraction Feast</h1>
-      <p class="lede">Cut it, share it, shade it, name it!</p>
-      <a class="btn big primary play-btn" href="#/play/${next.id}">▶ Play</a>
-      <div class="row center sense-link">
-        <a class="btn small" href="#/sense">⚡ Fraction Sense</a>
-      </div>
-      <nav class="grade-jump" aria-label="Jump to a grade">
-        ${GRADES.map((g) => `<button type="button" class="grade-chip" data-grade="${g.n}">${g.emoji} Grade ${g.n}</button>`).join("")}
-      </nav>
-    </section>
-    ${GRADES.map((g) => `
-      <section class="grade" id="grade-${g.n}">
-        <h2 class="grade-title"><span aria-hidden="true">${g.emoji}</span> Grade ${g.n}: ${esc(g.title)}</h2>
-        <p class="muted grade-blurb">${esc(g.blurb)}</p>
-        <div class="level-grid">
-          ${STAGES.filter((s) => s.grade === g.n).map((s) => `
-            <a class="level-card${s.id === next.id ? " next" : ""}" href="#/play/${s.id}">
-              <span class="emoji">${s.emoji}</span>${esc(s.title)}${starsHtml(S.progress(s.id).stars)}
-            </a>`).join("")}
-        </div>
-      </section>`).join("")}
-    ${stickerBook()}`;
-  app.querySelectorAll("[data-grade]").forEach((btn) => {
-    btn.onclick = () => {
-      S.setSetting("lastGrade", Number(btn.dataset.grade));
-      document.getElementById(`grade-${btn.dataset.grade}`)?.scrollIntoView({ behavior: "smooth" });
-    };
-  });
-  // Back on Home: open at the grade they were last on (after the router's scroll to the top).
-  const lastG = Number(S.settings().lastGrade || 0);
-  if (lastG > 1) setTimeout(() => document.getElementById(`grade-${lastG}`)?.scrollIntoView({ behavior: "auto", block: "start" }), 0);
+function viewHome(grade) {
+  const card = (s) => ({ id: s.id, title: s.title, stars: S.progress(s.id).stars });
+  front(app, {
+    id: "fractions", title: "Fraction Feast", line: "Cut it, share it, shade it, name it!", ask: "Pick your grade",
+    topics: GRADES.map((g) => ({ id: String(g.n), title: `Grade ${g.n}`, blurb: `${g.title}. ${g.blurb}`, items: STAGES.filter((s) => s.grade === g.n).map(card) })),
+    tools: [{ href: "#/sense", title: "Fraction Sense", sub: "Quick questions", pic: "pics/tool-sense.webp" }],
+    stickers: stickerBook(), today: [todayMod, S.settings().lastGrade], pick: (g) => S.setSetting("lastGrade", Number(g)),
+  }, grade);
 }
 
 // ───────── play ─────────

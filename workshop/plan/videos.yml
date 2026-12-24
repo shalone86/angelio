@@ -213,9 +213,9 @@ videos:
   - id: what-is-lent
     title: "What Is Lent?"
     course: celebrate
-    status: todo
+    status: done
     replaces: [what-is-lent, what-is-ash-wednesday, what-is-laetare-sunday, what-is-passiontide, why-veil-statues]
-    note: "and the Great Fast"
+    note: "sent Dec 23, 2026 (celebrate-3d/22); and the Great Fast"
     voxels:
       characters:
         - {slug: priest-mass-idle, label: Priest in chasuble, note: "Pink works for Laetare Sunday; optional priest-mass-purple for purple weeks"}
@@ -230,8 +230,9 @@ videos:
   - id: what-is-holy-week
     title: "What Is Holy Week?"
     course: celebrate
-    status: todo
+    status: done
     replaces: [what-is-holy-week, what-is-palm-sunday, what-is-holy-saturday]
+    note: "sent Dec 23, 2026 (celebrate-3d/23)"
     voxels:
       characters:
         - {slug: jesus-idle, label: Jesus, note: "Entering Jerusalem, washing feet, and carrying the cross (shared across lessons)"}
@@ -248,8 +249,9 @@ videos:
   - id: what-does-pascha-mean
     title: "What Is Easter (Pascha)?"
     course: celebrate
-    status: todo
+    status: done
     replaces: [what-does-pascha-mean, what-day-is-easter, what-are-easter-traditions, what-is-eastertide]
+    note: "sent Dec 23, 2026 (celebrate-3d/24)"
     voxels:
       characters:
         - {slug: jesus-risen, label: Risen Jesus, note: "Christ is risen! Indeed He is risen! (shared with Jesus Is Risen!)"}
@@ -267,10 +269,10 @@ videos:
   - {id: is-christmas-really-jesus-birthday, title: "Is Christmas Really Jesus' Birthday?", course: celebrate, status: done,
      lesson: celebrate/03-is-christmas-really-jesus-birthday,
      note: "Made as a 3D click-along Dec 15, 2026 (celebrate-3d/07-is-christmas-really-jesus-birthday), approved and sent Dec 19, 2026. The starter script (celebrate/03) keeps the background notes"}
-  - {id: is-halloween-pagan, title: "Is Halloween Pagan?", course: celebrate, status: todo, lesson: celebrate/04-is-halloween-pagan,
-     note: "Made as a 3D click-along Dec 23, 2026 (celebrate-3d/25-is-halloween-pagan), waiting for review: All Hallows' Eve, Gregory III's November 1, a saint's birthday in heaven, soul cakes. The outline keeps the background notes"}
-  - {id: is-easter-pagan, title: "Is Easter Pagan?", course: celebrate, status: todo, lesson: celebrate/05-is-easter-pagan,
-     note: "Made as a 3D click-along Dec 23, 2026 (celebrate-3d/26-is-easter-pagan), waiting for review: Pascha means Passover, Polycarp and Anicetus, a real event with 500 people, red eggs. The outline keeps the background notes"}
+  - {id: is-halloween-pagan, title: "Is Halloween Pagan?", course: celebrate, status: done, lesson: celebrate/04-is-halloween-pagan,
+     note: "sent Dec 23, 2026 (celebrate-3d/25-is-halloween-pagan): All Hallows' Eve, Gregory III's November 1, a saint's birthday in heaven, soul cakes. The outline keeps the background notes"}
+  - {id: is-easter-pagan, title: "Is Easter Pagan?", course: celebrate, status: done, lesson: celebrate/05-is-easter-pagan,
+     note: "sent Dec 23, 2026 (celebrate-3d/26-is-easter-pagan): Pascha means Passover, Polycarp and Anicetus, a real event with 500 people, red eggs. The outline keeps the background notes"}
 
   # ── Pillar 3: how we live ──
   - id: what-is-the-golden-rule-moral-lesson
@@ -415,9 +417,9 @@ videos:
   # · Early Church ·
   - {id: history-pentecost, title: "Pentecost: the Church Is Born", course: history, era: early, status: done, lesson: history-3d/01-pentecost-the-church-is-born, note: "approved Dec 23, 2026"}
   - {id: history-peter-and-paul, title: "Saints Peter and Paul in Rome", course: history, era: early, status: done, lesson: history-3d/02-peter-and-paul-in-rome, note: "approved Dec 23, 2026"}
-  - {id: history-the-martyrs, title: "The Martyrs: Saint Perpetua", course: history, era: early, status: todo}
-  - {id: history-constantine, title: "Constantine: the Church Set Free", course: history, era: early, status: todo, note: "313"}
-  - {id: history-nicaea, title: "The Council of Nicaea and the Creed", course: history, era: early, status: todo, note: "325; St Nicholas, St Athanasius"}
+  - {id: history-the-martyrs, title: "The Martyrs: Saint Perpetua", course: history, era: early, status: done, lesson: history-3d/03-the-martyrs-saint-perpetua, note: "approved Dec 23, 2026"}
+  - {id: history-constantine, title: "Constantine: the Church Set Free", course: history, era: early, status: done, lesson: history-3d/04-constantine-the-church-set-free, note: "313; approved Dec 23, 2026"}
+  - {id: history-nicaea, title: "The Council of Nicaea and the Creed", course: history, era: early, status: done, lesson: history-3d/05-the-council-of-nicaea, note: "approved Dec 23, 2026; 325; St Nicholas, St Athanasius"}
   - {id: history-desert-fathers, title: "The Desert Fathers: Saint Anthony", course: history, era: early, status: todo}
   - {id: history-augustine, title: "Saint Augustine", course: history, era: early, status: todo}
   - id: history-patrick
@@ -499,12 +501,12 @@ videos:
   - {id: who-is-saint-nicholas, title: "Who Is Saint Nicholas?", course: feasts, status: done, note: "Made as a 3D click-along Dec 19, 2026 (celebrate-3d/10-saint-nicholas), approved and sent Dec 19. His pick, Dec 19, 2026: for the Christmas section. Dec 6; the bishop of Myra, and where Santa Claus comes from. Dec 21: the shoes left out for him added (his note); voice for its two changed lines made on his Mac and sent again Dec 21."}
   - {id: the-days-after-christmas, title: "The Days After Christmas", course: feasts, status: done, note: "Made as a 3D click-along Dec 19, 2026 (celebrate-3d/11-the-days-after-christmas), approved and sent Dec 19. His pick, Dec 19, 2026: one video with all the feast days following Christmas (Saint Stephen, Holy Innocents, Holy Family, Mary Mother of God / Saint Basil and the Circumcision on Jan 1), East and West. For the Christmas section."}
   - {id: how-we-celebrate-three-kings-day, title: "How We Celebrate Three Kings Day", course: feasts, status: done, note: "Made as a 3D click-along Dec 21, 2026 (celebrate-3d/12-three-kings-day), computer voice made; approved and sent to Watch & Sing Dec 21, 2026. His picks, Dec 21: its own short video for the Christmas section; all four customs (the shoes with hay and water for the camels, the kings' parade with sweets, the king cake with the baby Jesus inside, the star singers), Latin customs only (Theophany has its own lesson). Host: the woman teacher, voice qwen:presenter-woman. Its own kit: three/kits/three-kings.js. Dec 21 rework after his review: the street is his own houses (art/vox/town-house-*, from his Procession set), the chalk goes over his house's door, the shoes are the Saint Nicholas shoes with Garden Givers' hay bale and presents, the star is the Bethlehem star on a pole; the king cake and sweets are voxels on his Drawings checklist; the right answers are read in different places."}
-  - {id: what-is-the-easter-vigil, title: "What Is the Easter Vigil?", course: feasts, status: todo, note: "Latin: the Easter Vigil in the night (fire, Paschal candle, Exsultet, readings, baptisms). East: the Paschal procession and Matins at midnight."}
-  - {id: what-is-ash-wednesday, title: "What Is Ash Wednesday?", course: feasts, status: todo, note: "Specific to the Latin Church: say so. The Byzantine Lent starts on Clean Monday (its own video)."}
-  - {id: what-is-clean-monday-and-great-lent, title: "Clean Monday and Great Lent", course: feasts, status: todo, note: "Byzantine: Forgiveness Vespers, Clean Monday, the Great Fast; on Lenten weekdays the services have prostrations and bows (the Prayer of St. Ephrem). Uses the byzantine-church set."}
+  - {id: what-is-the-easter-vigil, title: "What Is the Easter Vigil?", course: feasts, status: done, note: "Made as a 3D click-along Dec 23, 2026 (celebrate-3d/31-what-is-the-easter-vigil), reviewed the same day. Latin: the Easter Vigil in the night (fire, Paschal candle, Exsultet, readings, baptisms). East: the Paschal procession and Matins at midnight. Owner, Dec 23, 2026: next after the course parties; some overlap is fine, the season sections need it."}
+  - {id: what-is-ash-wednesday, title: "What Is Ash Wednesday?", course: feasts, status: done, note: "Made as a 3D click-along Dec 23, 2026 (celebrate-3d/29-what-is-ash-wednesday), reviewed the same day. Specific to the Latin Church: say so. The Byzantine Lent starts on Clean Monday (its own video). Owner, Dec 23, 2026: next after the course parties; some overlap is fine, the season sections need it."}
+  - {id: what-is-clean-monday-and-great-lent, title: "Clean Monday and Great Lent", course: feasts, status: done, note: "Approved Dec 23, 2026: celebrate-3d/30-clean-monday-and-great-lent. Byzantine: Forgiveness Vespers, Clean Monday, the Great Fast; on Lenten weekdays the services have prostrations and bows (the Prayer of St. Ephrem). Uses the byzantine-church set. Owner, Dec 23, 2026: next after the course parties; some overlap is fine, the season sections need it."}
   # ── Side series: walk-throughs (owner, Dec 16, 2026): one service, step by step, in its church ──
-  - {id: walk-through-divine-liturgy, title: "A Walk Through the Divine Liturgy", course: liturgy-walk, status: todo, note: "Byzantine church set (east.js): may split into several short videos."}
-  - {id: walk-through-the-mass, title: "A Walk Through the Mass", course: mass-walk, status: todo, note: "The Latin church set, updated first (sanctuary three steps up: altar, tabernacle with the red lamp, chairs, ambo, credence table): may split into several short videos."}
+  - {id: walk-through-divine-liturgy, title: "A Walk Through the Divine Liturgy", course: liturgy-walk, status: done, note: "Sent Dec 23, 2026 (celebrate-3d/28-a-walk-through-the-divine-liturgy). Byzantine church set (east.js): may split into several short videos."}
+  - {id: walk-through-the-mass, title: "A Walk Through the Mass", course: mass-walk, status: done, note: "Sent Dec 23, 2026 (celebrate-3d/27-a-walk-through-the-mass). The Latin church set, updated first (sanctuary three steps up: altar, tabernacle with the red lamp, chairs, ambo, credence table): may split into several short videos."}
   # ── Saints: animated life stories, East and West (owner, Dec 22, 2026; docs/wip/saints-series.md) ──
   - {id: saint-john-the-apostle, title: "Saint John, Jesus' Friend", course: saints, status: done, note: "Approved Dec 23, 2026. 3D click-along, saints-3d/01-saint-john; draft for his review Dec 22, 2026."}
   - {id: saint-andrew-the-apostle, title: "Saint Andrew, the First-Called", course: saints, status: done, note: "Approved Dec 23, 2026. 3D click-along, saints-3d/02-saint-andrew; draft for his review Dec 22, 2026."}
@@ -512,6 +514,12 @@ videos:
   - {id: saint-james-the-apostle, title: "Saint James, the Pilgrims' Friend", course: saints, status: done, note: "Approved Dec 23, 2026. 3D click-along, saints-3d/04-saint-james; draft with voices Dec 23, 2026, for his review."}
   - {id: saint-martha-of-bethany, title: "Saint Martha, Who Welcomed Jesus", course: saints, status: done, note: "Approved Dec 23, 2026. 3D click-along, saints-3d/05-saint-martha; draft with voices Dec 23, 2026, for his review."}
   - {id: saint-mary-magdalene, title: "Saint Mary Magdalene, Who Told the Apostles", course: saints, status: done, note: "Approved Dec 23, 2026. 3D click-along, saints-3d/06-saint-mary-magdalene; draft with voices Dec 23, 2026, for his review."}
+  - {id: saint-lawrence-of-rome, title: "Saint Lawrence and the Treasure", course: saints, status: script, note: "Draft for his review Dec 23, 2026: 3D click-along, saints-martyrs-3d/01-saint-lawrence (shelf Saints: Brave Martyrs)."}
+  - {id: saint-george-the-martyr, title: "Saint George the Brave", course: saints, status: script, note: "Draft for his review Dec 23, 2026: 3D click-along, saints-martyrs-3d/02-saint-george (shelf Saints: Brave Martyrs)."}
+  - {id: saint-lucy-of-syracuse, title: "Saint Lucy, a Light for Jesus", course: saints, status: script, note: "Draft for his review Dec 23, 2026: 3D click-along, saints-martyrs-3d/03-saint-lucy (shelf Saints: Brave Martyrs)."}
+  - {id: saint-paraskevi-of-rome, title: "Saint Paraskevi, Who Loved Her Enemy", course: saints, status: script, note: "Draft for his review Dec 23, 2026: 3D click-along, saints-martyrs-3d/04-saint-paraskevi (shelf Saints: Brave Martyrs)."}
+  - {id: saint-cecilia-of-rome, title: "Saint Cecilia, Who Sang to God", course: saints, status: script, note: "Draft for his review Dec 23, 2026: 3D click-along, saints-martyrs-3d/05-saint-cecilia (shelf Saints: Brave Martyrs)."}
+  - {id: saint-ignatius-of-antioch, title: "Saint Ignatius and the Seven Letters", course: saints, status: script, note: "Draft for his review Dec 23, 2026: 3D click-along, saints-martyrs-3d/06-saint-ignatius (shelf Saints: Brave Martyrs)."}
 
 # The bonus shelf: old videos that stay up as they are (saints, popes, comics). Not part of the stopping point; redo any
 # of them only if he wants to.

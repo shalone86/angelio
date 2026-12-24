@@ -82,17 +82,20 @@ export function skinOf(cells) {
   geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); geo.setIndex(index);
   return geo;
 }
-/** A halo is light, not blocks: see-through, brightest by the head and fainter toward the edge. Its depth goes first, so
- *  only its front shows. */
+/** A halo is light, not blocks: "Shining gold", his pick in the halo workshop (Dec 23), the same as in the lessons
+ *  (haloLight in workshop/three/core.js). Its depth goes first, so only its front shows. */
+const haloClock = { value: 0 };
 function haloLight(cells) {
   const THREE = T(), g = new THREE.Group(), geo = skinOf(cells), xs = cells.map((c) => c[0]), ys = cells.map((c) => c[1]);
   const mid = (a) => (Math.min(...a) + Math.max(...a)) / 2, r = (Math.max(...xs) - Math.min(...xs) + 1) / 2;
   const depth = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 }));
   const light = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-    uniforms: { mid: { value: new THREE.Vector2(mid(xs), mid(ys)) }, r: { value: r } }, transparent: true, depthWrite: false, premultipliedAlpha: true,
-    vertexShader: "varying vec3 vP; varying vec3 vN; void main(){ vP = position; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-    fragmentShader: "uniform vec2 mid; uniform float r; varying vec3 vP; varying vec3 vN; void main(){ float d = clamp(length(vP.xy - mid) / (r * 1.15), 0.0, 1.0); float k = mix(0.78, 0.3, smoothstep(0.35, 1.0, d)) * (abs(vN.z) > 0.5 ? 1.0 : 0.8); vec3 c = mix(vec3(1.0, 0.95, 0.68), vec3(1.0, 0.82, 0.36), d); gl_FragColor = vec4(c * k, k * 0.72); }",
+    uniforms: { mid: { value: new THREE.Vector2(mid(xs), mid(ys)) }, r: { value: r }, t: haloClock }, transparent: true, depthWrite: false, premultipliedAlpha: true,
+    vertexShader: "varying vec3 vP; varying vec3 vN; varying float vT; void main(){ vP = position; vN = normal; vec4 w = modelMatrix * vec4(position,1.0); vec3 n = normalize(mat3(modelMatrix) * vec3(0.0,0.0,1.0)), v = normalize(cameraPosition - w.xyz); vT = n.x * 1.45 + n.y * 1.15 + (v.x + v.y) * 0.35; gl_Position = projectionMatrix * viewMatrix * w; }",
+    fragmentShader: "uniform vec2 mid; uniform float r, t; varying vec3 vP; varying vec3 vN; varying float vT; void main(){ vec2 p = (vP.xy - mid) / r; float d = clamp(length(p) / 1.15, 0.0, 1.0), k = mix(0.78, 0.3, smoothstep(0.35, 1.0, d)) * (abs(vN.z) > 0.5 ? 1.0 : 0.8), e = (p.x + p.y * 0.7) * 2.2 + vT * 3.0 + t * 0.9, s = pow(max(0.0, cos(e)), 10.0), b = smoothstep(-0.5, 1.0, cos(e * 0.5 + 0.6)); vec3 c = mix(vec3(0.96, 0.66, 0.2), vec3(1.0, 0.9, 0.52), b) + vec3(1.0, 0.96, 0.82) * s * 0.75; k = min(1.3, k * (1.1 + 0.25 * s)); gl_FragColor = vec4(c * k, min(1.0, k * 0.98)); }",
   }));
+  // the bright band slides with time: each drawn frame moves the clock
+  light.onBeforeRender = () => { haloClock.value = performance.now() / 1000; };
   depth.renderOrder = 1.9; light.renderOrder = 2; g.add(depth, light);
   return g;
 }

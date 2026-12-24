@@ -17,7 +17,7 @@ import { CHEFS, chefById, chefOpen, chefItems, houseOf, introFor } from "./chefs
 import { STYLES, styleById } from "./styles.js";
 import {
   getUnlockState, isItemOpen, equippedItem, equipItem, createRunTracker,
-  renderUnlockDock, renderUnlockPair, wireUnlockDock, openUnlockSheet, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts,
+  renderUnlockDock, renderUnlockPair, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts,
 } from "./kit/unlocks.js";
 import {
   newGame, tick, tapIngredient, tapStation, measureAdd, measureDump, measurePour,
@@ -25,7 +25,7 @@ import {
 } from "./kitchen.js";
 import { createKitchenScene, loadModels, MODELS } from "./scene.js";
 import { playSfx } from "./sfx.js";
-import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, stageChoices } from "./kit/together.js";
+import { togetherChip, wireTogetherChip, openTogetherSetup, playerRows, armTogether, takeTogether, stageChoices } from "./kit/together.js";
 import { viewPlayTogether } from "./coop-view.js";
 import { lockPageZoom } from "./kit/no-zoom.js";
 lockPageZoom({ active: () => document.body.classList.contains("kitchen-game") }); // a pinch during play never zooms the whole page (kit/no-zoom.js)
@@ -221,59 +221,26 @@ function viewHome(menu = false, silent = false) {
     const last = STAGES.find((x, i) => x.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
     const open = CHEFS.filter((c) => chefOpen(c, starsById));
     const second = open.find((c) => c.id !== cur.id) ?? cur;
-    const stUnlock = getUnlockState(S);
-    const pair = { blue: cur.id, red: second.id };
+    const pair = { blue: cur.id, red: second.id }, shared = { style: pendingStyle ?? myStyle().id };
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (x, i) => `Get two stars in ${(x.after ? stageById(x.after) : STAGES[i - 1]).name} to open ${x.name}.`),
       chosen: last.id,
-      characters: [
-        {
-          label: "Your kitchen", chosen: pendingStyle ?? myStyle().id,
-          choices: STYLES.map((s) => ({ id: s.id, label: `${s.icon} ${s.short}`, ...(isItemOpen(s, { state: stUnlock, starsById }) ? {} : { locked: s.goal?.text ?? "Play more to unlock" }) })),
-        },
+      pickers: [ // a chef each, and the kitchen they share: picture rows that open the same grids as the home cards
+        ...playerRows({ items: chefItems(), category: "chef", icon: "🥄", kind: "who", S, starsById, preview: previewChef, pick: pair, thing: "chef" }),
+        { items: STYLES, category: "kitchenStyle", label: "Your kitchen", icon: "🍳", kind: "where", surprise: true, S, starsById, preview: previewKitchen, pick: shared, key: "style" },
       ],
-      onPlay: (id, _2, [styleId]) => {
+      onPlay: (id) => {
         lastPair = { blue: chefById(pair.blue), red: chefById(pair.red) };
-        pendingStyle = styleId;
+        pendingStyle = shared.style;
         armTogether();
         const to = `#/play/${id}`, same = location.hash === to;
         location.hash = to;
         if (same) route();
       },
     });
-    addChefRows(pair);
   });
 
   if (!silent) sayQueued("Pick a stage in Convent Kitchen!");
-}
-
-// Play together: one compact row per player (Blue, Red) that opens the same picture grid as the home screen. Each player's pick
-// lives in its own small in-memory copy of the unlock state, so choosing for one never changes the other (or the saved chef).
-function addChefRows(pair) {
-  const sheet = [...document.querySelectorAll(".tg-back .tg-sheet")].pop();
-  if (!sheet) return;
-  const items = chefItems();
-  const rows = ["blue", "red"].map((who) => {
-    let mem = getUnlockState(S);
-    mem.equipped.chef = pair[who];
-    const SS = { settings: () => ({ ...S.settings(), unlocks: mem }), setSetting: (k, v) => { if (k === "unlocks") mem = v; } };
-    const row = document.createElement("div");
-    row.className = `tg-who tg-chef-row ${who}`;
-    const paint = () => {
-      const ch = items.find((i) => i.id === pair[who]);
-      row.innerHTML = `<span class="tg-who-label ${who}">${who === "blue" ? "🔵 Blue" : "🔴 Red"}: Your chef</span>
-        <button type="button" class="tg-chef-open ${who}" data-tg-chef="${who}" aria-haspopup="dialog" aria-label="Change chef for ${who === "blue" ? "Blue" : "Red"}, now ${esc(ch.name)}">
-          <span class="tg-chef-pic" style="background:${esc(ch.swatch)}" aria-hidden="true"><span class="sw-emoji">${ch.icon}</span><img class="sw-img" data-uimg src="${esc(ch.img)}" alt=""></span>
-          <b>${esc(ch.name)}</b><span class="tg-chef-change">Change ›</span></button>`;
-      row.querySelector("button").addEventListener("click", () =>
-        openUnlockSheet({ items, category: "chef", label: `${who === "blue" ? "Blue" : "Red"}'s chef`, icon: "🥄", kind: "who", S: SS, starsById, preview: previewChef,
-          onPick: (item) => { pair[who] = item.id; }, onClose: paint }));
-    };
-    paint();
-    return row;
-  });
-  const anchor = sheet.querySelector(".tg-who:not(.tg-chef-row)") ?? sheet.querySelector("[data-go]");
-  rows.forEach((r) => anchor.before(r));
 }
 
 function viewPlay(stageId) {
@@ -671,6 +638,7 @@ function viewPlay(stageId) {
     if (ended || !alive) return;
     ended = true;
     cancelAnimationFrame(raf);
+    stopGp(); stopGp = () => {}; // the finish screen is a menu: the controller moves its highlight again
     coach.stop();
     idleHand?.stop();
     idleHand = null;

@@ -7,9 +7,14 @@ import { pickVariant, roadScale } from "./critters.js";
 import { turnToward } from "./kit/steer.js"; // the one walking module: every turn goes through it (no snapping, no spinning)
 import { MARCH, frameAt, drawnCycles, idleFps, leanFor } from "./gait.js";
 import { MARCHERS, CREW } from "./crew.js";
-import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, stretchOf, isNight } from "./procession.js";
+import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, CHURCH_HALL, ARRIVE_T, arrivalZ, stretchOf, isNight } from "./procession.js";
 import { flairById } from "./flair.js";
-import { createDecor } from "./decor.js"; // DECOR HOOK (part B): what each stage and banner brings to the road (decor.js)
+import { crewFit, accessoryBoxes, beltY } from "./crew-fit.js";
+import { buildGrounds } from "./church-grounds.js";
+import { PAINT, CAR_SHAPES, carBoxes, truckBoxes, instrumentBoxes, hatBoxes, listBoxes, BAND_COLORS } from "./road-props.js";
+import { ROAD_HOUSES, CHURCHES, CHURCH_SCALE, HOUSE_SCALE, houseFaces, glassIds, isChurchDoor, churchGlass } from "./town-houses.js";
+import { createDecor } from "./decor.js";
+import { makeKit } from "./decor-kit.js"; // DECOR HOOK (part B): what each stage and banner brings to the road (decor.js)
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 
@@ -29,13 +34,14 @@ export const MODELS = [
   "dog-idle", "dog-walk", "cat-idle", "cat-walk",
   "goose-a", "goose-b", "goose-c", "goose-d", // his geese (Drawings → Procession!: geese); until he draws one, the sculpted goose below
 
-  "procession-pothole", "procession-lamp", "procession-car", "procession-truck",
+  "procession-pothole", "procession-lamp", "procession-car", "procession-town-car", "procession-truck",
   "procession-bridge", "procession-band", "procession-angel",
 ];
 
 /** True when a road obstacle is actually moving (stops idling once a road walker reaches targetX). */
 export function isObstacleWalking(o) {
   if (!o) return false;
+  if (o.exit) return true; // leaving by a side street (procession.js leaveByStreet)
   if (o.kind === "cat") return Math.abs(o.vx ?? 0) > 1;
   if (o.kind === "person" || o.kind === "wanderer" || o.kind === "dog") {
     return o.targetX != null || Math.abs(o.vx ?? 0) > 0.1;
@@ -44,6 +50,20 @@ export function isObstacleWalking(o) {
 }
 
 export const idleSlugFor = (walkSlug) => walkSlug.replace(/-walk$/, "-idle");
+
+/** His town houses (town-houses.js), from the app's own copies in houses/: { name: houseFaces(...) }. Missing ones are left out
+ * (the boxy stand-ins stand there instead). */
+export async function loadHouses(names = [...ROAD_HOUSES, ...Object.keys(CHURCHES)]) {
+  const out = {};
+  await Promise.all(names.map(async (n) => {
+    try {
+      const r = await fetch(`houses/${n}.vox`); if (!r.ok) return;
+      const bytes = await r.arrayBuffer(), vox = readVox(bytes);
+      const D = CHURCHES[n], h = houseFaces(vox, { glass: D ? churchGlass(n, glassIds(bytes), vox.palette) : glassIds(bytes), skip: D ? isChurchDoor(vox.palette, D) : null }); if (h) out[n] = h;
+    } catch { /* the boxy house (or church) stands there */ }
+  }));
+  return out;
+}
 
 export async function loadModels(names = MODELS) {
   const out = {};
@@ -65,7 +85,7 @@ const BAND_ROBES = ["#c8262f", "#e3b341", "#2e5fa8", "#e3b341", "#c8262f"];
 const FOLK_SLUGS = ["child-walk", "child-girl-walk", "man-walk", "woman-walk", "grandfather-walk", "grandmother-walk"];
 
 // `closeUp`: a picture of the helper alone, standing on the road facing you (the home screen's helper card; like Convent Kitchen's chef close-up).
-export function createRoad(canvas, { models = {}, crewInfo, crews, together = false, flairId = "classic", closeUp = false }) {
+export function createRoad(canvas, { models = {}, crewInfo, crews, together = false, flairId = "classic", closeUp = false, houses = null }) {
   const THREE = window.THREE;
   const fl = flairById(flairId).scene;
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -99,6 +119,34 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     o.position.set(x, y + h / 2, z);
     parent.add(o);
     return o;
+  };
+
+  // His detailed road things (road-props.js): every box of one in a few instanced meshes, solid, glass and lit, so a car is three
+  // draw calls. `paint` turns road-props' PAINT colors into this car's own.
+  const glassMat = new THREE.MeshLambertMaterial({ color: "#bfe3ff", transparent: true, opacity: 0.5, depthWrite: false });
+  const shade = (hex, k) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexString();
+  const propGroup = (build, paint = null, into = new THREE.Group()) => {
+    const boxes = listBoxes(build), o = new THREE.Object3D(), col = new THREE.Color();
+    const swap = paint ? { [PAINT.body]: paint, [PAINT.dark]: shade(paint, 0.78), [PAINT.light]: "#" + new THREE.Color(paint).lerp(new THREE.Color("#ffffff"), 0.3).getHexString() } : {};
+    for (const kind of ["S", "G", "L"]) {
+      const list = boxes.filter((b) => b[7] === kind); if (!list.length) continue;
+      const m = kind === "G" ? glassMat : kind === "L" ? new THREE.MeshBasicMaterial() : new THREE.MeshLambertMaterial();
+      const im = new THREE.InstancedMesh(box, m, list.length);
+      list.forEach(([w, h, d, x, y, z, hex], i) => {
+        o.position.set(x, y + h / 2, z); o.scale.set(w, h, d); o.updateMatrix(); im.setMatrixAt(i, o.matrix);
+        if (kind !== "G") im.setColorAt(i, col.set(swap[hex] ?? hex));
+      });
+      im.renderOrder = kind === "G" ? 2 : 0;
+      into.add(im);
+    }
+    return into;
+  };
+  // His upload with the slug (procession-car, procession-truck) wins: drawn facing +x, made `len` long.
+  const ownProp = (slug, len) => {
+    const m = models[slug] && meshFor(slug, {}); if (!m) return null;
+    const cells = m.userData.cells?.[0] ?? []; const xs = cells.map((c) => c[0]);
+    const long = xs.length ? Math.max(...xs) - Math.min(...xs) + 1 : len;
+    m.scale.setScalar(len / long); showFrame(m, 0); return m;
   };
 
   let haloTex = null;
@@ -143,8 +191,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     const side = i % 2 === 0 ? -1 : 1;
     const g = new THREE.Group();
     g.position.set(side * (47 + (i % 3) * 4), 0, -110 + i * 22);
-    if (i % 3 === 0) {
-      // Little voxel house
+    if (i % 3 === 0 && !Object.keys(houses ?? {}).length) {
+      // Little voxel house (until his town houses load: then the roadside's own rows of his houses are the houses, and this is a tree)
       block(10, 7.5, 9, 0, 0, 0, mat("#f0e6d2"), g);
       block(11, 2.5, 10, 0, 7.5, 0, mat("#b5433b"), g);
       block(2.2, 2.2, 0.4, -side * 2, 3.2, 4.6, mat("#f8d774"), g);
@@ -162,56 +210,108 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   const churchGroup = new THREE.Group();
   churchGroup.visible = false;
   const churchRoofMat = new THREE.MeshLambertMaterial({ color: "#9c4338" });
-  block(86, 0.24, 38, 0, 0.20, -12, mat("#d8cfb9"), churchGroup); // limestone plaza apron
-  block(20, 0.25, 2.2, 0, 0.24, 5.0, mat("#cbc1aa"), churchGroup); // step 1
-  block(18, 0.45, 2.0, 0, 0.24, 3.4, mat("#dfd6c0"), churchGroup); // step 2
-  block(16, 0.65, 2.0, 0, 0.24, 1.8, mat("#ebe3cf"), churchGroup); // threshold step
-  block(38, 17, 26, 0, 0.6, -13, mat("#efe6d2"), churchGroup);      // stone nave
-  block(40, 2.4, 28, 0, 17.6, -13, churchRoofMat, churchGroup);   // roof eaves
-  block(30, 2.6, 26, 0, 20.0, -13, churchRoofMat, churchGroup);   // upper gable
-  block(14, 14, 13, 0, 17.0, -4.5, mat("#f2ead8"), churchGroup);  // bell tower
-  block(15.2, 2.2, 14.2, 0, 31.0, -4.5, churchRoofMat, churchGroup); // tower crown
-  block(10.5, 2.8, 9.5, 0, 33.2, -4.5, churchRoofMat, churchGroup);
-  block(6.0, 3.0, 5.5, 0, 36.0, -4.5, churchRoofMat, churchGroup);
-  block(1.1, 7.0, 1.1, 0, 39.0, -4.5, mat("#f0c040"), churchGroup); // gold cross
-  block(4.6, 1.1, 1.1, 0, 43.2, -4.5, mat("#f0c040"), churchGroup);
-  // Warm rose window & belfry arch glow
-  block(6.2, 6.2, 0.5, 0, 10.6, 0.1, mat("#7a5c32"), churchGroup);
-  const roseCols = ["#f5c242", "#e0483e", "#3d82d6", "#f5c242"];
-  for (let i = 0; i < 4; i++) {
-    block(2.1, 2.1, 0.55, (i % 2 ? 1.2 : -1.2), 11.4 + Math.floor(i / 2) * 2.4, 0.2,
-      new THREE.MeshBasicMaterial({ color: roseCols[i] }), churchGroup);
+  if (!Object.keys(houses ?? {}).length) block(120, 0.24, 72, 0, 0.20, -24, mat("#d8cfb9"), churchGroup); // limestone plaza apron (the stand-in church's)
+  // his church's grounds round it: forecourt, parking lots with cars, lawns, trees, lamps and a wall (church-grounds.js)
+  if (Object.keys(houses ?? {}).length) {
+    const gk = makeKit({ THREE, group: churchGroup, id: "church-grounds" });
+    buildGrounds(gk, { night: false });
+    gk.finish();
   }
-  block(5.4, 6.2, 0.5, 0, 22.0, 2.1, new THREE.MeshBasicMaterial({ color: "#ffe184" }), churchGroup);
-  // Warm golden doorway interior + two hinged church doors + wall lanterns
-  block(8.2, 8.8, 0.6, 0, 0.8, -0.9, new THREE.MeshBasicMaterial({ color: "#ffe39a" }), churchGroup);
-  block(1.4, 9.6, 1.2, -4.8, 0.6, 0.1, mat("#c9bda4"), churchGroup);
-  block(1.4, 9.6, 1.2, 4.8, 0.6, 0.1, mat("#c9bda4"), churchGroup);
-  block(11.4, 1.4, 1.4, 0, 9.8, 0.1, mat("#c9bda4"), churchGroup);
-  const doorPivots = [-1, 1].map((s) => {
-    const pv = new THREE.Group();
-    pv.position.set(s * 4.2, 0.8, 0.05);
-    churchGroup.add(pv);
-    block(4.2, 9.0, 0.7, -s * 2.1, 0, 0, mat("#6e411f"), pv);
-    block(3.4, 0.5, 0.9, -s * 2.1, 2.2, 0, mat("#3b2616"), pv);
-    block(3.4, 0.5, 0.9, -s * 2.1, 6.4, 0, mat("#3b2616"), pv);
-    block(0.55, 1.1, 0.95, -s * 0.6, 4.2, 0, mat("#e0b03b"), pv);
-    return { pv, s };
-  });
-  for (const sx of [-6.6, 6.6]) {
-    block(1.2, 1.6, 1.2, sx, 7.0, 0.8, mat("#2e333f"), churchGroup);
-    block(0.8, 0.9, 0.8, sx, 7.35, 0.8, new THREE.MeshBasicMaterial({ color: "#ffd570" }), churchGroup);
-    const halo = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: getHaloTex(), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.9,
-    }));
-    halo.position.set(sx, 7.9, 1.1);
-    halo.scale.set(6.5, 6.5, 1);
-    churchGroup.add(halo);
+  // his churches (town-houses.js CHURCHES), one or the other each time the procession nears the end (his wish, Dec 23), with their
+  // gold doors on hinges; else the stand-in of boxes
+  let doorPivots = [];
+  const churchLooks = [];  // [{ name, g, doors }]
+  for (const name of Object.keys(CHURCHES)) {
+    const his = houses?.[name]; if (!his) continue;
+    const D = CHURCHES[name], S = CHURCH_SCALE, sx = his.w, sy = his.d, g = new THREE.Group();
+    const fileX = (x) => (x - Math.floor(sx / 2)) * S, fileZ = (y) => (sy - 1 - y - Math.floor(sy / 2)) * S; // a voxel's near corner, from the file's numbers
+    const doorFront = fileZ(D.y0) + S, z0 = 0.2 - doorFront; // his doors stand where the old ones did (local z 0): the procession walks up to them
+    const kit = makeKit({ THREE, group: g, id: "church-" + name });
+    const Y = 0.44 - D.z0 * S; // (on the plaza, its doorstep at the plaza: anything under the door goes under the ground)
+    kit.townHouse(his, 0, z0, { s: S, pal: his.palette, lit: false, front: true, y: Y });
+    kit.finish();
+    const x0 = fileX(D.x0), x1 = fileX(D.x0 + D.w), half = (x1 - x0) / 2, high = D.h * S, y0 = Y + D.z0 * S;
+    const back = z0 + fileZ(D.y1), thick = doorFront - fileZ(D.y1) - 0.2; // the doors' back face (their hinges) and how thick they are
+    // inside the doors: a hall the procession walks into, its floor, walls and ceiling dim and its far end warm with candlelight
+    const IN = CHURCH_HALL, wall = mat("#4a3c34"), floor = mat("#7a5232"), glow = new THREE.MeshBasicMaterial({ color: "#ffd98a" });
+    block(x1 - x0, 0.3, IN, (x0 + x1) / 2, y0 - 0.1, back - IN / 2, floor, g);
+    for (const sx of [x0 - 0.4, x1 + 0.4]) block(0.8, high + 1, IN, sx, y0 - 0.1, back - IN / 2, wall, g);
+    block(x1 - x0 + 1.6, 0.6, IN, (x0 + x1) / 2, y0 + high, back - IN / 2, wall, g);
+    block(x1 - x0, high, 0.4, (x0 + x1) / 2, y0, back - IN, glow, g); // the far end, lit
+    for (const cx of [x0 + half * 0.5, x1 - half * 0.5]) { block(0.6, 3.2, 0.6, cx, y0, back - IN + 1.4, mat("#c9a040"), g); block(0.5, 0.9, 0.5, cx, y0 + 3.2, back - IN + 1.4, glow, g); } // two candlesticks
+    // his gold doors, on hinges at their back corners: they swing in (road.js sync), out of the helpers' way beside the door
+    const gold = mat(D.colors[0]), seam = mat(D.colors[1] ?? "#d2a53c"), handle = mat("#b8892a");
+    const doors = [-1, 1].map((s) => {
+      const pv = new THREE.Group();
+      pv.position.set(s < 0 ? x0 : x1, y0, back);
+      g.add(pv);
+      block(half, high, thick, -s * half / 2, 0, thick / 2, gold, pv);
+      for (let k = 1; k < 4; k++) block(0.25, high - 1.2, 0.2, -s * (half * k) / 4, 0.6, thick + 0.1, seam, pv); // its planks
+      for (const yy of [high * 0.22, high * 0.72]) block(half - 0.8, 0.4, 0.2, -s * half / 2, yy, thick + 0.1, seam, pv); // and bands
+      block(0.9, 1.6, 0.6, -s * (half - 1.4), high * 0.45, thick + 0.3, handle, pv); // his handles, one each
+      return { pv, s: -s };
+    });
+    g.visible = false; churchGroup.add(g); churchLooks.push({ name, g, doors });
   }
-  const churchLight = new THREE.PointLight("#ffd075", 0, 48, 1.4);
-  churchLight.position.set(0, 7, 3);
+  if (churchLooks.length) { churchLooks[0].g.visible = true; doorPivots = churchLooks[0].doors; } else buildStandInChurch();
+  /** Puts up one of his churches at random (no change while only one has loaded). */
+  const pickChurch = (rand = Math.random) => {
+    if (churchLooks.length < 2) return churchLooks[0]?.name ?? null;
+    const pick = churchLooks[Math.floor(rand() * churchLooks.length)];
+    for (const c of churchLooks) c.g.visible = c === pick;
+    doorPivots = pick.doors; return pick.name;
+  };
+  function buildStandInChurch() {
+    block(20, 0.25, 2.2, 0, 0.24, 5.0, mat("#cbc1aa"), churchGroup); // step 1
+    block(18, 0.45, 2.0, 0, 0.24, 3.4, mat("#dfd6c0"), churchGroup); // step 2
+    block(16, 0.65, 2.0, 0, 0.24, 1.8, mat("#ebe3cf"), churchGroup); // threshold step
+    block(38, 17, 26, 0, 0.6, -13, mat("#efe6d2"), churchGroup);      // stone nave
+    block(40, 2.4, 28, 0, 17.6, -13, churchRoofMat, churchGroup);   // roof eaves
+    block(30, 2.6, 26, 0, 20.0, -13, churchRoofMat, churchGroup);   // upper gable
+    block(14, 14, 13, 0, 17.0, -4.5, mat("#f2ead8"), churchGroup);  // bell tower
+    block(15.2, 2.2, 14.2, 0, 31.0, -4.5, churchRoofMat, churchGroup); // tower crown
+    block(10.5, 2.8, 9.5, 0, 33.2, -4.5, churchRoofMat, churchGroup);
+    block(6.0, 3.0, 5.5, 0, 36.0, -4.5, churchRoofMat, churchGroup);
+    block(1.1, 7.0, 1.1, 0, 39.0, -4.5, mat("#f0c040"), churchGroup); // gold cross
+    block(4.6, 1.1, 1.1, 0, 43.2, -4.5, mat("#f0c040"), churchGroup);
+    // Warm rose window & belfry arch glow
+    block(6.2, 6.2, 0.5, 0, 10.6, 0.1, mat("#7a5c32"), churchGroup);
+    const roseCols = ["#f5c242", "#e0483e", "#3d82d6", "#f5c242"];
+    for (let i = 0; i < 4; i++) {
+      block(2.1, 2.1, 0.55, (i % 2 ? 1.2 : -1.2), 11.4 + Math.floor(i / 2) * 2.4, 0.2,
+        new THREE.MeshBasicMaterial({ color: roseCols[i] }), churchGroup);
+    }
+    block(5.4, 6.2, 0.5, 0, 22.0, 2.1, new THREE.MeshBasicMaterial({ color: "#ffe184" }), churchGroup);
+    // Warm golden doorway interior + two hinged church doors + wall lanterns
+    block(8.2, 8.8, 0.6, 0, 0.8, -0.9, new THREE.MeshBasicMaterial({ color: "#ffe39a" }), churchGroup);
+    block(1.4, 9.6, 1.2, -4.8, 0.6, 0.1, mat("#c9bda4"), churchGroup);
+    block(1.4, 9.6, 1.2, 4.8, 0.6, 0.1, mat("#c9bda4"), churchGroup);
+    block(11.4, 1.4, 1.4, 0, 9.8, 0.1, mat("#c9bda4"), churchGroup);
+    doorPivots = [-1, 1].map((s) => {
+      const pv = new THREE.Group();
+      pv.position.set(s * 4.2, 0.8, 0.05);
+      churchGroup.add(pv);
+      block(4.2, 9.0, 0.7, -s * 2.1, 0, 0, mat("#6e411f"), pv);
+      block(3.4, 0.5, 0.9, -s * 2.1, 2.2, 0, mat("#3b2616"), pv);
+      block(3.4, 0.5, 0.9, -s * 2.1, 6.4, 0, mat("#3b2616"), pv);
+      block(0.55, 1.1, 0.95, -s * 0.6, 4.2, 0, mat("#e0b03b"), pv);
+      return { pv, s };
+    });
+    for (const sx of [-6.6, 6.6]) {
+      block(1.2, 1.6, 1.2, sx, 7.0, 0.8, mat("#2e333f"), churchGroup);
+      block(0.8, 0.9, 0.8, sx, 7.35, 0.8, new THREE.MeshBasicMaterial({ color: "#ffd570" }), churchGroup);
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: getHaloTex(), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.9,
+      }));
+      halo.position.set(sx, 7.9, 1.1);
+      halo.scale.set(6.5, 6.5, 1);
+      churchGroup.add(halo);
+    }
+  }
+  const churchLight = new THREE.PointLight("#ffd075", 0, 80, 1.4);
+  churchLight.position.set(0, 14, 6);
   churchGroup.add(churchLight);
-  let churchDoorOpen = 0;
+  let churchDoorOpen = 0, churchNow = churchLooks[0]?.name ?? null;
   scene.add(churchGroup);
 
   // .vox helper (lights held candle tips like apps/candles)
@@ -229,6 +329,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     const plain = base ? new Set(base.vox.frames.flatMap((_, f) => toScene(base.vox, f).map((c) => c[3]))) : null;
     g.userData.frames = m.vox.frames.map((_, f) => {
       const cells = toScene(m.vox, f).map(([x, y, z, c]) => [x - cx, y, z - cz, c]);
+      (g.userData.cells ??= []).push(cells); // (where his body is on each frame: crew-fit.js fits the flair accessories to it)
       const held = plain ? cells.filter((c) => !plain.has(c[3])) : [];
       const top = held.length ? Math.max(...held.map((c) => c[1])) : -Infinity;
       let tips = held.filter((c) => c[1] === top);
@@ -276,6 +377,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   // Turning: every model turns toward the way it goes through kit/steer.js (the short way round, never a snap). The first time a
   // model is seen it simply faces that way.
   const turned = new WeakSet();
+  /** The turn for a thing that faces +x to face the way it goes (o.vx, o.vz). */
+  const alongX = (o) => Math.atan2(-(o.vz ?? 0), o.vx ?? 1);
   const turnVis = (node, want, dt, rate = 10) => {
     node.rotation.y = turned.has(node) ? turnToward(node.rotation.y, want, dt, rate) : want;
     turned.add(node);
@@ -523,7 +626,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   for (const m of MARCHERS) {
     const look = m.server ? { ...m.look, shirt: fl.serverShirt || "#c8262f" } : m.look;
     const p = makePerson(m.slugs, look, 0.96, m.priest ? (fl.vestment || SEASON_VESTMENT) : null, { march: true });
-    p.baseZ = m.z;
+    p.baseZ = m.z; p.baseX = m.x;
     p.g.position.set(m.x, 0, m.z);
     p.g.rotation.y = Math.PI; // face forward (-Z) up the road
     procGroup.add(p.g);
@@ -534,42 +637,29 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   // Blue (a blue shirt and a blue ring on the ground) and one in Red.
   const crewActors = [];
   const crewFlaps = [];
-  const attachCrewAccessory = (targetGroup, cfg) => {
+  // the cape, sash, pennant or lantern, fitted to his model on every frame (crew-fit.js: they used to sit inside the body on
+  // some models and flicker as he walked)
+  const attachCrewAccessory = (targetGroup, cfg, frames = []) => {
     if (!cfg?.accessory) return;
-    if (cfg.accessory === "cape") {
-      block(3.4, 0.52, 0.9, 0, 3.85, -1.55, mat(cfg.accTrim), targetGroup);
+    const fit = crewFit(frames), parts = accessoryBoxes(cfg.accessory, fit);
+    if (!parts) return;
+    const matOf = (k) => (k === "color" ? mat(cfg.accColor) : k === "trim" ? mat(cfg.accTrim) : k === "pole" ? mat("#5c3d22") : k === "frame" ? mat("#3a3e4d")
+      : k === "lamp" ? new THREE.MeshBasicMaterial({ color: cfg.accColor }) : mat(cfg.accTrim));
+    const put = ([w, h, d, x, y, z, k, rz], parent) => { const o = block(w, h, d, x, y, z, matOf(k), parent); if (rz) o.rotation.z = rz; return o; };
+    for (const b of parts.fixed) put(b, targetGroup);
+    if (parts.flap) {
       const pv = new THREE.Group();
-      pv.position.set(0, 4.05, -1.75);
-      block(3.15, 3.1, 0.34, 0, -3.1, 0, mat(cfg.accColor), pv);
-      block(3.2, 0.45, 0.38, 0, -3.18, 0, mat(cfg.accTrim), pv);
+      pv.position.set(...parts.flap.at);
+      for (const b of parts.flap.boxes) put(b, pv);
       targetGroup.add(pv);
-      crewFlaps.push({ mesh: pv, base: 0.16, amp: 0.18, phase: crewActors.length * 1.3 });
-    } else if (cfg.accessory === "sash") {
-      block(4.0, 0.55, 3.3, 0, 2.35, -0.05, mat(cfg.accColor), targetGroup);
-      const diag = block(0.75, 2.8, 3.35, 0, 2.55, -0.08, mat(cfg.accTrim), targetGroup);
-      diag.rotation.z = 0.55;
-      const pv = new THREE.Group();
-      pv.position.set(-1.75, 2.6, -1.75);
-      block(0.55, 2.0, 0.28, 0, -2.0, 0, mat(cfg.accColor), pv);
-      targetGroup.add(pv);
-      crewFlaps.push({ mesh: pv, base: 0.18, amp: 0.2, phase: crewActors.length * 1.1 });
-    } else if (cfg.accessory === "pennant") {
-      block(0.28, 6.2, 0.28, -2.15, 2.5, -1.35, mat("#5c3d22"), targetGroup);
-      const pv = new THREE.Group();
-      pv.position.set(-2.15, 7.6, -1.4);
-      block(2.1, 1.0, 0.22, -1.05, 0, 0, mat(cfg.accColor), pv);
-      block(1.2, 0.42, 0.24, -1.5, -0.1, 0, mat(cfg.accTrim), pv);
-      targetGroup.add(pv);
-      crewFlaps.push({ mesh: pv, axis: "y", base: 0.25, amp: 0.22, phase: crewActors.length * 1.2 });
-    } else if (cfg.accessory === "lantern") {
-      block(3.9, 0.42, 3.25, 0, 2.35, -0.05, mat(cfg.accTrim), targetGroup);
-      block(0.75, 0.95, 0.75, 2.25, 2.05, -0.5, new THREE.MeshBasicMaterial({ color: cfg.accColor }), targetGroup);
-      block(0.85, 0.22, 0.85, 2.25, 1.9, -0.5, mat("#3a3e4d"), targetGroup);
-      block(0.85, 0.22, 0.85, 2.25, 2.95, -0.5, mat("#3a3e4d"), targetGroup);
+      const flap = { cape: { base: 0.16, amp: 0.18, k: 1.3 }, sash: { base: 0.18, amp: 0.2, k: 1.1 }, pennant: { base: 0.25, amp: 0.22, k: 1.2 } }[cfg.accessory];
+      crewFlaps.push({ mesh: pv, ...(parts.flap.axis ? { axis: parts.flap.axis } : {}), base: flap.base, amp: flap.amp, phase: crewActors.length * flap.k });
+    }
+    if (parts.halo) {
       const halo = new THREE.Sprite(new THREE.SpriteMaterial({
         map: getHaloTex(), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.85,
       }));
-      halo.position.set(2.25, 2.5, -0.5);
+      halo.position.set(...parts.halo);
       halo.scale.set(4.5, 4.5, 1);
       targetGroup.add(halo);
     }
@@ -578,7 +668,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     const slugs = info?.id ? [`crew-${info.id}-walk`, info.voxWalk, info.voxIdle, `crew-${info.id}-idle`] : [info.voxWalk, info.voxIdle];
     const actor = makePerson(slugs, look, HELPER_SCALE, vestment);
     actor.g.rotation.y = Math.PI;
-    attachCrewAccessory(actor.g, accCfg);
+    attachCrewAccessory(actor.g, accCfg, [...(actor.walkMesh.userData.cells ?? []), ...(actor.idleMesh.userData.cells ?? [])]);
     scene.add(actor.g);
     // Subtle reach ring around advance crew
     const ring = new THREE.Mesh(
@@ -658,18 +748,11 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       g.add(p.g);
       g.userData = { actor: p };
     } else if (o.kind === "car") {
-      const bodyCol = CAR_COLORS[o.tintIdx % CAR_COLORS.length];
-      block(13.5, 3.2, 8.2, 0, 1.2, 0, mat(bodyCol), g);
-      block(7.5, 2.8, 6.8, -0.5, 4.4, 0, mat("#dceeff"), g);
-      block(7.7, 0.8, 7.0, -0.5, 6.5, 0, mat(bodyCol), g);
-      for (const wx of [-4.2, 4.2]) for (const wz of [-4.0, 4.0]) block(2.8, 2.4, 1.0, wx, 0, wz, mat("#1e2028"), g);
+      const bodyCol = CAR_COLORS[o.tintIdx % CAR_COLORS.length], shape = CAR_SHAPES[(o.id ?? 0) % CAR_SHAPES.length];
+      g.add(ownProp(`procession-${shape}`, 14.5) ?? propGroup((k) => carBoxes(k, shape), bodyCol)); // (his car drawing, or his town-car)
       g.userData = {};
     } else if (o.kind === "truck") {
-      block(15.6, 4.6, 8.8, -1.0, 1.5, 0, mat("#f5f5f8"), g);
-      block(15.6, 1.2, 9.0, -1.0, 4.6, 0, mat("#3874c4"), g);
-      block(5.4, 5.2, 8.4, 6.2, 1.5, 0, mat("#d9403a"), g);
-      block(2.6, 2.2, 7.6, 7.4, 4.0, 0, mat("#bfe3ff"), g);
-      for (const wx of [-5.2, 0.5, 6.4]) for (const wz of [-4.3, 4.3]) block(3.0, 2.8, 1.1, wx, 0, wz, mat("#1c1f24"), g);
+      g.add(ownProp("procession-truck", 15.5) ?? propGroup((k) => truckBoxes(k)));
       g.userData = {};
     } else if (o.kind === "dog") {
       let pup;
@@ -735,9 +818,23 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       g.add(cat);
       g.userData = { cat, tail };
     } else if (o.kind === "puddle") {
-      const water = block(13.0, 0.18, 10.6, 0, 0.18, 0, mat("#3294ec"), g);
-      const gleam = block(8.0, 0.20, 4.0, -1, 0.20, -0.5, mat("#a8dcff"), g);
-      g.userData = { water, gleam };
+      // A puddle (his note, Dec 23: the water needs a detail upgrade): wet, darker ground round an uneven pool, deeper blue in
+      // the middle, the sky in it, a glint that slides, rings that spread, and a splash when the procession walks into it.
+      // Same size as before (13 x 10.6 at the start: the game spreads it by stretching it across the road).
+      const wet = [[15.2, 11.6, 0, 0], [12.6, 13.2, 0.4, 0], [9.0, 2.0, -4.6, 6.6], [7.0, 1.8, 3.8, -6.4], [2.0, 6.0, 7.8, -1.8], [1.8, 5.0, -7.8, 2.2]]
+        .map(([w, d, x, z], i) => block(w, 0.04, d, x, i < 2 ? 0.24 : 0.22, z, mat("#141a24", { transparent: true, opacity: i < 2 ? 0.34 : 0.22, depthWrite: false }), g)); // (see-through, so any ground looks wet: tarmac, bricks, stone)
+      const pool = [[13.0, 7.6, 0, 0], [10.6, 10.6, 0.3, 0], [11.8, 9.2, -0.2, 0.3], [4.6, 1.6, -3.4, 5.5], [3.6, 1.4, 4.0, -5.6], [1.4, 4.4, 6.9, -1.2], [1.4, 3.6, -6.9, 1.6]]
+        .map(([w, d, x, z]) => block(w, 0.06, d, x, 0.28, z, mat("#4aa6ee"), g));   // its shallow edge, uneven
+      const deep = [[10.6, 5.6, 0, 0], [8.0, 8.0, 0.2, 0.1]].map(([w, d, x, z]) => block(w, 0.06, d, x, 0.30, z, mat("#2a7fd6"), g));
+      const sky = [[5.2, 1.0, -1.2, -1.8], [3.0, 0.8, 1.6, 0.2], [1.6, 0.7, -2.6, 1.6], [2.2, 0.6, 2.8, 2.4]]
+        .map(([w, d, x, z]) => block(w, 0.04, d, x, 0.36, z, mat("#bfe6ff"), g));    // the sky in it
+      const gleam = block(2.4, 0.04, 0.8, -1, 0.40, -0.5, mat("#ffffff"), g);
+      const ripples = [0, 1].map((n) => { const r = new THREE.Group(); r.position.set(n ? 2.4 : -2.2, 0.39, n ? 1.6 : -1.2);
+        r.userData.bars = [0, 1, 2, 3].map(() => block(1, 0.03, 0.2, 0, 0, 0, mat("#d2ebfb"), r)); g.add(r); return r; });
+      const drops = Array.from({ length: 9 }, (_, i) => { const d = block(0.7, 0.7, 0.7, 0, 0, 0, mat(i % 3 ? "#9fd4ff" : "#ffffff"), g); d.visible = false;
+        const a = (i / 9) * Math.PI * 2; d.userData = { dx: Math.cos(a) * (4 + (i % 3) * 1.2), dz: Math.sin(a) * (3.5 + (i % 2) * 1.5), up: 6 + (i % 4) * 1.2 }; return d; });
+      const crown = block(6.0, 0.9, 6.0, 0, 0.3, 0, mat("#cfeeff"), g); crown.visible = false;
+      g.userData = { wet, pool, deep, sky, gleam, ripples, drops, crown, splashT: -1, goneT: 0 };
     } else if (o.kind === "brokenBridge") {
       block(18.8, 0.24, 12.2, 0, 0.19, 0, mat("#1f74b3"), g);
       block(14.5, 0.26, 2.4, 0, 0.21, 0, mat("#69c2f7"), g);
@@ -767,15 +864,27 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       }
       g.userData = { planks };
     } else if (o.kind === "bossBand") {
-      const members = [];
-      for (let i = 0; i < 5; i++) {
-        const m = standPerson(BAND_ROBES[i], "#2b1d0e");
-        block(1.2, 2.0, 1.2, 1.6, 2.6, 1.2, mat("#ffd45c"), m); // brass instrument
-        m.position.set(-14 + i * 7, 0, (i % 2) * 1.6);
-        m.scale.setScalar(1.0);
-        g.add(m);
-        members.push(m);
-      }
+      // the marching band (his ask, Dec 23): his people in red coats with white belts and tall hats, a drum major with a mace in
+      // front, then two rows of four: trumpets, trombones, drums, a tuba and cymbals. They march across the road (+x).
+      const members = [], own = models["procession-band"];
+      const BAND = [["mace", 13, 0], ...[["trumpet", "trombone", "snare", "tuba"], ["trumpet", "cymbals", "bass-drum", "trombone"]]
+        .flatMap((row, r) => row.map((kind, i) => [kind, 5 - i * 6.5, r ? -3.2 : 3.2]))];
+      BAND.forEach(([kind, x, z], i) => {
+        const slug = FOLK_SLUGS[(i * 5 + 2) % FOLK_SLUGS.length];
+        const look = { ...randomLook(Math.random), shirt: BAND_COLORS.coat, dress: BAND_COLORS.coat, belt: BAND_COLORS.trim, shoes: "#1b1410" };
+        const p = own ? makePerson(["procession-band"], look, 0.92, null, { march: true }) : makePerson([slug, idleSlugFor(slug)], look, 0.92, null, { march: true });
+        if (!own) {
+          const cells = p.walkMesh.userData.cells ?? [], fit = crewFit(cells), all = cells.flat();
+          const head = all.filter((c) => c[1] > fit.chin), top = head.length ? Math.max(...head.map((c) => c[1])) + 0.5 : 7.5;
+          const hw = head.length ? Math.max(...head.map((c) => Math.abs(c[0]))) + 0.5 : 2, hd = head.length ? Math.max(...head.map((c) => Math.abs(c[2]))) + 0.5 : 2;
+          const f = { chin: fit.chin, top, hw, hd, front: fit.chestFront, belt: beltY(fit.chin) };
+          propGroup((k) => { instrumentBoxes(k, kind, f); hatBoxes(k, f, BAND_COLORS, { major: kind === "mace" }); }, null, p.g);
+        }
+        p.g.rotation.y = Math.PI / 2; // (his people face +z; the band marches toward +x)
+        p.g.position.set(x, 0, z);
+        g.add(p.g);
+        members.push(p);
+      });
       g.userData = { members };
     }
     return g;
@@ -784,6 +893,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   let decor = null; // DECOR HOOK (part B)
   let time = 0, disposed = false, marchT = 0, prevProcX = LANE_X[1], slideNow = 0;
 
+  const camPlay = { pos: new THREE.Vector3(), look: new THREE.Vector3() }, camEnd = { pos: new THREE.Vector3(), look: new THREE.Vector3() }, camLook = new THREE.Vector3();
+  let endCam = 0; // 0 the play camera, 1 the ending's (the whole church)
   function resize() {
     const w = canvas.clientWidth || innerWidth;
     const h = canvas.clientHeight || innerHeight;
@@ -796,10 +907,16 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       cam.position.set(0, 10 + narrow * 3, 40 + narrow * 12);
       cam.lookAt(0, 5.5, 0);
     } else {
-      cam.position.set(0, 82 + narrow * 46, 114 + narrow * 44);
-      cam.lookAt(0, 0, 2 + narrow * 6);
+      camPlay.pos.set(0, 82 + narrow * 46, 114 + narrow * 44); camPlay.look.set(0, 0, 2 + narrow * 6);
+      // at the end the camera rises and steps back so his whole church shows, towers and crosses too
+      camEnd.pos.set(0, 64 + narrow * 44, 176 + narrow * 105); camEnd.look.set(0, 40 + narrow * 6, -8);
+      placeCam(endCam);
     }
     cam.updateProjectionMatrix();
+  }
+  function placeCam(k) {
+    cam.position.lerpVectors(camPlay.pos, camEnd.pos, k);
+    camLook.lerpVectors(camPlay.look, camEnd.look, k); cam.lookAt(camLook);
   }
   resize();
 
@@ -848,12 +965,13 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     churchRoofMat.color.setHex(night ? 0x5c353a : 0x9c4338);
 
     // ── DECOR HOOK (part B): the stage's roadside and the banner's things, built on the first frame (it knows the stage), scrolled with the road ──
-    if (!decor) decor = createDecor({ THREE, scene, procGroup, stageId: g.stage.id, flairId, night: !!g.stage.night, reduced: typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches });
+    if (!decor) decor = createDecor({ THREE, scene, procGroup, stageId: g.stage.id, flairId, night: !!g.stage.night, houses, reduced: typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches });
     decor.update(time, dt, g.dist || 0, g.churchZ ?? null);
     // ── end DECOR HOOK ──
 
     // Show destination parish church when approaching or arriving
     const hasChurch = g.churchZ != null && g.churchZ > -145;
+    if (hasChurch && !churchGroup.visible) churchNow = pickChurch(); // a new one each time the end comes in sight
     churchGroup.visible = hasChurch;
     if (hasChurch) churchGroup.position.set(0, 0, g.churchZ);
     const wantDoor = g.arriving ? 1 : (g.churchZ != null && g.churchZ > -45 ? 0.35 : 0);
@@ -876,11 +994,14 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       let z = -110 + i * 22 + scOff;
       while (z > 66) z -= scSpan;
       sceneries[i].position.z = z;
-      sceneries[i].visible = g.churchZ == null || Math.abs(z - g.churchZ + 12) > 22;
+      sceneries[i].visible = !Object.keys(houses ?? {}).length && g.stage.id !== "river" && (g.churchZ == null || Math.abs(z - g.churchZ + 12) > 22); // only until his houses load (then the roadside has its own trees, and these would stand in the side streets); River Crossing brings its own town (decor-river.js): these would stand in its water
     }
 
     // Update procession column + steering bank + church entrance march
-    const procZ = g.arriving ? FRONT_Z - Math.min(1, g.arriveT / 2.0) * (FRONT_Z - CHURCH_STOP_Z) : FRONT_Z;
+    const procZ = g.arriving ? arrivalZ(g.arriveT) : FRONT_Z;
+    if (!closeUp) { const want = g.arriving ? Math.min(1, g.arriveT / 1.8) : 0, k = want * want * (3 - 2 * want); if (k !== endCam) { endCam = k; placeCam(k); } }
+    // at the end the column narrows to go through the doors, two by two, and each one is gone once well inside (the hall is dim)
+    const narrowAt = (z) => (g.arriving ? Math.max(0.5, Math.min(1, (z - CHURCH_STOP_Z) / 10)) : 1), goneAt = CHURCH_STOP_Z - CHURCH_HALL + 4;
     procGroup.position.set(g.procX, 0, procZ);
     const lean = (LANE_X[g.procLane] - g.procX) * 0.014;
     procGroup.rotation.z = g.wobble > 0 ? Math.sin(time * 28) * 0.08 : -lean;
@@ -893,11 +1014,13 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     const wantYaw = Math.PI - leanFor(slideNow), beat = marchT * MARCH;
     if (walkingProc) marchT += dt;
     for (const pm of procMembers) {
-      pm.g.visible = !g.arriving || procZ + pm.baseZ >= CHURCH_STOP_Z - 1.5;
+      pm.g.visible = !g.arriving || procZ + pm.baseZ >= goneAt;
+      pm.g.position.x = pm.baseX * narrowAt(procZ + pm.baseZ);
       pm.g.rotation.y = turnToward(pm.g.rotation.y, wantYaw, dt, 7);
       pm.animate(dt, walkingProc, beat);
     }
-    bannerGroup.visible = !g.arriving || procZ + 4.6 >= CHURCH_STOP_Z - 1.5;
+    bannerGroup.visible = !g.arriving || procZ + 4.6 >= goneAt;
+    bannerGroup.scale.x = narrowAt(procZ + 4.6);
     for (const f of bannerFlaps) {
       f.mesh.rotation[f.axis || "x"] = f.base + Math.sin(time * (walkingProc ? 4.8 : 2.2) + f.phase) * f.amp;
     }
@@ -963,10 +1086,25 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
         mesh.userData.bulb.material.color.setHex(lit ? 0xffe46b : 0x4d5669);
         mesh.userData.halo.visible = lit;
       } else if (o.kind === "puddle") {
-        const sx = o.halfW / 6.5;
-        mesh.scale.set(sx, o.done ? 0.2 : 1, 1);
-        mesh.visible = !o.done;
-        mesh.userData.gleam.position.z = Math.sin(time * 3 + o.id) * 0.6;
+        const u = mesh.userData, sx = o.halfW / 6.5;
+        // mopped: it dries away in a moment; walked into: it stays under their feet and splashes up
+        if (o.done && !o.miss) u.goneT += dt;
+        if (o.miss && u.splashT < 0) u.splashT = 0;
+        const dry = Math.max(0, 1 - u.goneT / 0.35);
+        mesh.scale.set(sx * (0.6 + 0.4 * dry), 1, 0.6 + 0.4 * dry);
+        mesh.visible = dry > 0;
+        u.gleam.position.set(-1 + Math.sin(time * 1.3 + o.id) * 2.2, 0.42, -0.5 + Math.sin(time * 3 + o.id) * 0.6);
+        u.gleam.scale.x = (2.4 + Math.sin(time * 5 + o.id) * 0.8) / sx; // (it stays a glint while the puddle stretches)
+        u.ripples.forEach((r, n) => { // rings that spread and thin out, one after the other
+          const f = ((time * 0.55 + n * 0.5 + o.id * 0.13) % 1), R0 = 0.4 + f * 2.8, th = 0.22 * (1 - f) + 0.04;
+          r.userData.bars.forEach((b, i) => { const along = i < 2, sg = i % 2 ? 1 : -1; b.scale.set(along ? th / sx : 2 * R0 / sx, 0.03, along ? 2 * R0 : th); b.position.set(along ? sg * R0 / sx : 0, 0, along ? 0 : sg * R0); });
+          r.visible = f < 0.92;
+        });
+        if (u.splashT >= 0) { // the splash: drops thrown up and out, a crown of spray, then the water settles
+          u.splashT += dt; const t = u.splashT % 0.9, k = t / 0.9, show = u.splashT < 2.7;
+          u.drops.forEach((d) => { d.visible = show; d.position.set((d.userData.dx * k) / sx, 0.4 + d.userData.up * 4 * k * (1 - k), d.userData.dz * k); d.scale.set(1 / sx, 1, 1).multiplyScalar(0.95 * (1 - 0.5 * k)); });
+          u.crown.visible = show && k < 0.5; u.crown.scale.set(6 * (0.6 + k * 1.4) / sx, 0.9 * (1 - k * 1.6), 6 * (0.6 + k * 1.4));
+        }
       } else if (o.kind === "brokenBridge" || o.kind === "bossBridge") {
         const planks = mesh.userData.planks;
         const shown = o.done ? planks.length : Math.floor(frac * planks.length);
@@ -974,19 +1112,19 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       } else if (o.kind === "person" || o.kind === "wanderer" || o.kind === "dog") {
         const a = mesh.userData.actor;
         const pup = mesh.userData.pup;
-        const facing = o.vx !== 0 ? (o.vx > 0 ? Math.PI / 2 : -Math.PI / 2) : o.targetX != null ? Math.sign(o.targetX - o.x) * (Math.PI / 2) : 0;
+        const facing = o.exit ? Math.atan2(o.vx, o.vz) : o.vx !== 0 ? (o.vx > 0 ? Math.PI / 2 : -Math.PI / 2) : o.targetX != null ? Math.sign(o.targetX - o.x) * (Math.PI / 2) : 0;
         if (a) {
           turnVis(a.g, facing, dt);
           a.animate(dt, isObstacleWalking(o));
         } else if (pup) {
-          turnVis(pup, o.vx < 0 ? Math.PI : 0, dt);
+          turnVis(pup, o.exit ? alongX(o) : o.vx < 0 ? Math.PI : 0, dt);
           pup.position.y = Math.abs(Math.sin(time * 14)) * 0.45;
           if (mesh.userData.wag) mesh.userData.wag.rotation.y = Math.sin(time * 18) * 0.7;
         }
       } else if (o.kind === "goose") {
         const gs = mesh.userData.goose, { head, wingL, wingR } = gs.parts;
         const ph = o.id * 1.7, run = o.done;
-        gs.face.rotation.y = (o.dir ?? 1) < 0 ? Math.PI : 0;
+        if (o.exit) turnVis(gs.face, alongX(o), dt); else gs.face.rotation.y = (o.dir ?? 1) < 0 ? Math.PI : 0;
         // waddle: roll side to side and bob along the way; shooed: hop and hurry
         gs.roll.rotation.x = Math.sin(time * (run ? 24 : 5.2) + ph) * (run ? 0.16 : 0.1);
         gs.roll.position.y = run ? Math.abs(Math.sin(time * 18 + ph)) * 1.1 : Math.abs(Math.sin(time * 5.2 + ph)) * 0.18;
@@ -996,19 +1134,19 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
         if (head) head.rotation.x = run ? -0.45 : Math.sin(time * 5.2 + ph + 1.2) * 0.13 + frac * 0.2; // neck bob (beak up when shooed)
       } else if (o.kind === "cat" && mesh.userData.actor) {
         const a = mesh.userData.actor;
-        turnVis(a.g, (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? -Math.PI / 2 : Math.PI / 2, dt);
+        turnVis(a.g, o.exit ? Math.atan2(o.vx, o.vz) : (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? -Math.PI / 2 : Math.PI / 2, dt);
         a.animate(dt, isObstacleWalking(o));
       } else if (o.kind === "cat") {
         const { cat, tail } = mesh.userData;
-        turnVis(cat, (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? Math.PI : 0, dt);
+        turnVis(cat, o.exit ? alongX(o) : (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? Math.PI : 0, dt);
         const dashing = Math.abs(o.vx) > 1;
         cat.position.y = dashing ? Math.abs(Math.sin(time * 16)) * 0.45 : 0;
         if (tail) tail.rotation.z = Math.sin(time * (dashing ? 14 : 6) + o.id) * 0.25;
       } else if (o.kind === "bossBand") {
-        const w = Math.sin(time * 12) * 0.14;
-        mesh.userData.members?.forEach((m, i) => { m.position.y = Math.abs(Math.sin(time * 10 + i)) * 0.6; m.rotation.z = w; });
+        mesh.userData.members?.forEach((p) => p.animate(dt, true, time * MARCH)); // all in step
+        turnVis(mesh, o.exit || o.vx < 0 ? alongX(o) : 0, dt); // (it faces +x; turned the way it marches)
       } else if (o.kind === "car" || o.kind === "truck") {
-        mesh.rotation.y = o.done ? (o.vx >= 0 ? 0.15 : -0.15) : 0;
+        if (o.exit) turnVis(mesh, alongX(o), dt); else mesh.rotation.y = 0; // it drives along the road to a side street, then down it
       }
     }
 
@@ -1026,6 +1164,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     pickRoadPoint,
     project,
     flashBellAt,
+    church: () => churchNow, // which of his churches stands at the end now
+    pickChurch: (rand) => (churchNow = pickChurch(rand)),
     dispose() {
       disposed = true;
       decor?.dispose(); // DECOR HOOK (part B)

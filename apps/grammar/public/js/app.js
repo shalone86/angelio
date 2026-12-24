@@ -12,16 +12,9 @@ import { createRouter } from "./kit/router.js";
 import { stop } from "./kit/tts.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
-import {
-  esc,
-  starsHtml,
-  stickerBook,
-  viewGrownups,
-  installClickSounds,
-  wireVoiceToggle,
-} from "./kit/ui.js";
+import { stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 
-import { WORLDS, STAGES, PARTS_OF_SPEECH, stageById, montessoriSvg, lessonIntroFor } from "./grammar.js";
+import { WORLDS, STAGES, stageById, lessonIntroFor } from "./grammar.js";
 import { AGAIN_BUTTON, wireAgain } from "./kit/lesson.js";
 import { Game } from "./game.js";
 import { viewWatch } from "./watch.js";
@@ -29,12 +22,13 @@ import { viewMat } from "./mat.js";
 import { viewSense, viewSenseList } from "./senseview.js";
 import { viewCopy } from "./copy.js";
 
-import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 
 const route = createRouter([
-  [/^$/, () => { viewHome(); mountKeepGoing(app, "grammar", todayMod); }],
+  [/^$/, () => viewHome()],
+  [/^t\/([\w-]+)$/, viewHome],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^watch\/([\w-]+)$/, (id) => viewWatch(app, id, { onPlay: () => (location.hash = `#/play/${id}`) })],
   [/^mat$/, () => viewMat(app)],
@@ -67,79 +61,18 @@ const route = createRouter([
   },
 });
 
-function nextStage() {
-  return STAGES.find((s) => !S.progress(s.id).done)
-    ?? STAGES.find((s) => S.progress(s.id).stars < 3)
-    ?? STAGES[0];
-}
-
-function viewHome() {
-  const next = nextStage();
-
-  app.innerHTML = `
-    <section class="hero">
-      <h1 class="title" aria-label="Grammar!">
-        <span style="color:var(--m-verb)">G</span><span style="color:var(--m-adjective)">r</span><span style="color:var(--m-noun)">a</span><span style="color:var(--m-adverb)">m</span><span style="color:var(--m-pronoun)">m</span><span style="color:var(--m-preposition)">a</span><span style="color:var(--m-conjunction)">r</span><span style="color:var(--accent)">!</span>
-      </h1>
-      <p class="lede">Capitals, finger spaces, ending marks, and Montessori grammar for young writers!</p>
-      <a class="btn big primary play-btn pulse" href="#/play/${next.id}">▶ Play</a>
-      <p class="muted small">${next.emoji} ${esc(next.title)}</p>
-      <nav class="grade-jump" aria-label="Jump to a grade">
-        ${WORLDS.map((w) => `<button type="button" class="grade-chip" data-grade="${w.n}">${w.emoji} Grade ${w.n}</button>`).join("")}
-      </nav>
-      <div class="row center tools-row">
-        <a class="btn small" href="#/sense">⚡ Grammar Sense</a>
-        <a class="btn small" href="#/mat">📐 Montessori Mat</a>
-        <a class="btn small" href="#/copy">📝 Show & Copy</a>
-      </div>
-    </section>
-
-    <!-- Montessori Symbol Legend -->
-    <div class="legend-bar" aria-label="Montessori grammar colors">
-      ${Object.keys(PARTS_OF_SPEECH).map((k) => {
-        const p = PARTS_OF_SPEECH[k];
-        return `<span class="legend-chip" title="${p.desc}">${montessoriSvg(k, 18)} <span>${p.name}</span></span>`;
-      }).join("")}
-    </div>
-
-    <!-- Curriculum Worlds -->
-    ${WORLDS.map((w) => `
-      <section class="world-section" id="grade-${w.n}">
-        <div class="world-header">
-          <span class="world-emoji" aria-hidden="true">${w.emoji}</span>
-          <div>
-            <h2>${esc(w.title)}</h2>
-            <p class="muted small">${esc(w.blurb)}</p>
-          </div>
-        </div>
-        <div class="stage-grid">
-          ${STAGES.filter((s) => s.world === w.n).map((s) => {
-            const pr = S.progress(s.id);
-            return `
-              <div class="stage-card${pr.done ? " done" : ""}${s.id === next.id ? " next" : ""}">
-                <a class="stage-main" href="#/play/${s.id}">
-                  <span class="stage-emoji">${s.emoji}</span>
-                  <b>${esc(s.title)}</b>
-                  ${starsHtml(pr.stars)}
-                </a>
-                <a class="stage-watch" href="#/watch/${s.id}" aria-label="Watch how: ${esc(s.title)}">🎬 Watch how</a>
-              </div>`;
-          }).join("")}
-        </div>
-      </section>
-    `).join("")}
-
-    ${stickerBook()}`;
-  app.querySelectorAll("[data-grade]").forEach((b) => {
-    b.onclick = () => {
-      S.setSetting("lastWorld", Number(b.dataset.grade));
-      document.getElementById(`grade-${b.dataset.grade}`)?.scrollIntoView({ behavior: "smooth" });
-    };
-  });
-  const lastW = Number(S.settings().lastWorld || 0);
-  if (lastW > 1) {
-    setTimeout(() => document.getElementById(`grade-${lastW}`)?.scrollIntoView({ behavior: "auto", block: "start" }), 0);
-  }
+function viewHome(grade) {
+  const card = (s) => ({ id: s.id, title: s.title, stars: S.progress(s.id).stars, watch: true });
+  front(app, {
+    id: "grammar", title: "Grammar!", line: "Capitals, finger spaces, end marks, and Montessori grammar!", ask: "Pick your grade",
+    topics: WORLDS.map((w) => ({ id: String(w.n), title: `Grade ${w.n}`, blurb: `${w.title.replace(/^Grade \d: /, "")}. ${w.blurb}`, items: STAGES.filter((s) => s.world === w.n).map(card) })),
+    tools: [
+      { href: "#/sense", title: "Grammar Sense", sub: "Quick questions", pic: "pics/tool-sense.webp" },
+      { href: "#/mat", title: "Montessori Mat", sub: "Shapes and colors", pic: "pics/tool-mat.webp" },
+      { href: "#/copy", title: "Show & Copy", sub: "For grown-ups", pic: "pics/tool-copy.webp" },
+    ],
+    stickers: stickerBook(), today: [todayMod], pick: (g) => S.setSetting("lastWorld", Number(g)),
+  }, grade);
 }
 
 function viewPlay(id) {

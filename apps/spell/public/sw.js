@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v62";
+const VERSION = "v66";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "spelling";
@@ -16,6 +16,16 @@ const ASSETS = [
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
   "js/today.js", "js/kit/sw-offline.js",
+  "js/kit/front.js", "js/kit/front-look.js",
+  // The front page's pictures (tools/front-pics).
+  "pics/g1-blends-end.webp", "pics/g1-blends-start.webp", "pics/g1-ck-ll.webp", "pics/g1-ing-ed.webp", "pics/g1-s-es.webp", "pics/g1-sh-ch-th.webp",
+  "pics/g1-short-ai.webp", "pics/g1-short-oue.webp", "pics/g2-ai-ay.webp", "pics/g2-bossy-r.webp", "pics/g2-ee-ea.webp", "pics/g2-igh-y.webp",
+  "pics/g2-magic-e.webp", "pics/g2-oa-ow.webp", "pics/g2-oi-ou.webp", "pics/g2-tch-dge.webp", "pics/g2-y-ee.webp", "pics/g3-abc.webp",
+  "pics/g3-double.webp", "pics/g3-drop-e.webp", "pics/g3-endings.webp", "pics/g3-f-ves.webp", "pics/g3-silent.webp", "pics/g3-y-to-i.webp",
+  "pics/g4-au-aw.webp", "pics/g4-meet-guide.webp", "pics/g4-meet-homophones.webp", "pics/g4-meet-prefix.webp", "pics/g4-oo-ew.webp",
+  "pics/g4-ph-gh.webp", "pics/g4-soft-cg.webp", "pics/g4-suffix.webp", "pics/g5-able-ible.webp", "pics/g5-double.webp", "pics/g5-guide.webp",
+  "pics/g5-homophones.webp", "pics/g5-ie-ei.webp", "pics/g5-meet-roots.webp", "pics/g5-silent.webp", "pics/g5-sion-tion.webp", "pics/hero.webp",
+  "pics/tool-words.webp", "pics/topic-3.webp", "pics/topic-4.webp", "pics/topic-5.webp", "pics/topic-6.webp", "pics/topic-7.webp",
 ];
 
 self.addEventListener("install", (e) => {

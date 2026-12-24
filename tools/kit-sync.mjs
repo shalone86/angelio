@@ -17,7 +17,12 @@ export const EXTRA_COPIES = [["kit/kids.js", "hub/public/js/kids.js"], ["kit/kid
 // "remove the chiptune sample kit to save space in the download. But keep it in the repo"). The games' music is off.
 // To bring the music back: take a file off this list, run kit-sync, and add it to the games' sw.js ASSETS again.
 export const REPO_ONLY = ["arcade-music.js", "game-music.js"];
-export const KIT_FILES = fs.readdirSync("kit").filter((f) => f.endsWith(".js") && !REPO_ONLY.includes(f));
+/** Files only the learning apps carry (the games have their own front pages). Doubles to Write, and PreK Math. */
+export const LEARNING_ONLY = ["front.js", "front-look.js"];
+export const LEARNING_APPS = ["snap", "regroup", "doubles", "fractions", "maps", "measure", "grammar", "letters", "read", "spell", "write"].map((a) => `apps/${a}`);
+export const KIT_FILES = fs.readdirSync("kit").filter((f) => f.endsWith(".js") && !REPO_ONLY.includes(f) && !LEARNING_ONLY.includes(f));
+for (const f of LEARNING_ONLY) for (const a of LEARNING_APPS) EXTRA_COPIES.push([`kit/${f}`, `${a}/public/js/kit/${f}`]);
+EXTRA_COPIES.push(["kit/front-look.js", "apps/articulate/public/js/front-look.js"]);
 if (process.argv[1]?.endsWith("kit-sync.mjs")) {
   let changed = 0;
   for (const d of KIT_APPS) {

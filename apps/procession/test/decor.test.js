@@ -17,6 +17,7 @@ const build = (stageId, flairId, o = {}) => {
 };
 const count = (o) => { let meshes = 0, lights = 0; o.traverse((c) => { if (c.isMesh) meshes++; if (c.isLight) lights++; }); return { meshes, lights }; };
 const flat = (b) => b[3] - b[2] <= 0.1;
+const tileZ = (k) => k.group.position.z + (k.group.parent?.position.z ?? 0); // (a tile is two groups: near the road and the edge of town)
 /** Bounds [x0, x1, y0, y1, z0, z1] of the real (moving) meshes, in the parent group's coordinates, at the moment. */
 function realBounds(group, root) {
   const out = [], bb = new THREE.Box3(); root.updateMatrixWorld(true);
@@ -52,7 +53,7 @@ for (const stage of STAGE_DECOR_IDS) {
     assert.ok(decor.boxes() / TILES < 1900, `${stage}: ${(decor.boxes() / TILES) | 0} blocks a tile`);
     for (const k of decor.kits) { checkRoadRules(stage, k.seen); assert.ok(k.anims.length < 40, `${stage}: ${k.anims.length} moving things in a tile`); }
     decor.update(1, 0.016, 0);
-    for (const k of decor.kits) checkRoadRules(`${stage} (moving)`, realBounds(k.group, scene).map((b) => [b[0], b[1], b[2], b[3], b[4] - k.group.position.z, b[5] - k.group.position.z]));
+    for (const k of decor.kits) checkRoadRules(`${stage} (moving)`, realBounds(k.group, scene).map((b) => [b[0], b[1], b[2], b[3], b[4] - tileZ(k), b[5] - tileZ(k)]));
     // each tile is its own (same stage, different details), and the road scrolls: the tiles come back round
     const zs = decor.tiles.map((t) => t.position.z); decor.update(2, 0.016, 10);
     assert.ok(decor.tiles.every((t, i) => Math.abs(t.position.z - zs[i] - 10) < 1e-6 || t.position.z < zs[i]), "tiles scroll with the road");
@@ -130,5 +131,5 @@ test("road.js has one clearly-marked decor hook (build, update, dispose) and sw.
   assert.match(road, /import \{ createDecor \} from "\.\/decor\.js"/);
   assert.match(road, /decor\.update\(/); assert.match(road, /decor\?\.dispose\(\)/);
   const sw = fs.readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
-  for (const f of ["decor.js", "decor-kit.js", "decor-props.js", "decor-stages.js", "decor-banners.js", "season.js", "flair-img.js"]) assert.ok(sw.includes(`"js/${f}"`), `sw.js is missing js/${f}`);
+  for (const f of ["decor.js", "decor-kit.js", "decor-props.js", "decor-stages.js", "decor-river.js", "decor-banners.js", "season.js", "flair-img.js"]) assert.ok(sw.includes(`"js/${f}"`), `sw.js is missing js/${f}`);
 });

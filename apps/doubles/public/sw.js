@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v79-doubles";
+const VERSION = "v83-doubles";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "doubles";
@@ -16,6 +16,18 @@ const ASSETS = [
   "js/kit/index.js", "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
   "js/kit/vary.js", "js/kit/lesson.js", "js/kit/point.js", "js/today.js", "js/kit/sw-offline.js",
+  "js/kit/front.js", "js/kit/front-look.js",
+  // The front page's pictures (tools/front-pics).
+  "pics/g1-big-doubles.webp", "pics/g1-double-detective.webp", "pics/g1-fair-halves.webp", "pics/g1-mirror-doubles.webp", "pics/g1-near-doubles.webp",
+  "pics/g1-skip-count.webp", "pics/g2-array-builder.webp", "pics/g2-double-double.webp", "pics/g2-equal-groups.webp", "pics/g2-meet-zero-one.webp",
+  "pics/g2-skip-count.webp", "pics/g2-ten-and-five.webp", "pics/g2-threes.webp", "pics/g3-all-tables.webp", "pics/g3-eights.webp",
+  "pics/g3-elevens-twelves.webp", "pics/g3-fact-family.webp", "pics/g3-fair-share.webp", "pics/g3-group-division.webp", "pics/g3-master-mix.webp",
+  "pics/g3-missing-factor.webp", "pics/g3-nines.webp", "pics/g3-sevens.webp", "pics/g3-sixes.webp", "pics/g4-all-stars.webp",
+  "pics/g4-area-hundreds.webp", "pics/g4-area-two.webp", "pics/g4-factor-pairs.webp", "pics/g4-leftover-stories.webp", "pics/g4-meet-area.webp",
+  "pics/g4-meet-remainders.webp", "pics/g4-share-tens.webp", "pics/g4-times-tens.webp", "pics/g5-champion.webp", "pics/g5-decimal-doubles.webp",
+  "pics/g5-meet-order.webp", "pics/g5-meet-stacked.webp", "pics/g5-powers-of-ten.webp", "pics/g5-tenths-groups.webp", "pics/g5-two-digit-divisors.webp",
+  "pics/g5-words-to-math.webp", "pics/hero.webp", "pics/tool-copy.webp", "pics/tool-mat.webp", "pics/tool-sense.webp", "pics/topic-1.webp",
+  "pics/topic-2.webp", "pics/topic-3.webp", "pics/topic-4.webp", "pics/topic-5.webp",
 ];
 
 self.addEventListener("install", (e) => {

@@ -1,0 +1,9 @@
+import { hero } from "../hero.mjs";
+export default {
+  hero: hero({ kids: ["boy2", "girl"], things: [["tall-clock", 0, -0.1, 1.95, 0], ["toy-truck", -2.45, 0.4, 0.8, 32], ["horse-c", 2.6, -0.1, 1.35, -35], ["ruler(6)", 0, 0.85, 0.24, 0], ["coin(25)", -0.75, 0.7, 0.36, 12], ["coin(10)", 0.8, 0.7, 0.32, -12]] }),
+  "topic-1": "clock(3,0) coin(5)", "topic-2": "ruler(6) ^toy-truck", "topic-3": "clock(4,20,blue) milk-jug", "topic-4": "bars(2,5,3,4) bill(5)",
+  "k1-compare": "horse-c cat", "k1-coins-intro": "coin(1) coin(5) coin(10)", "k1-coins-count": "3*coin(1) gold-bag", "k1-clock-intro": "tall-clock clock(12,0)", "k1-clock-half": "clock(2,30,blue)", "k1-calendar-tally": "calendar(12)",
+  "g2-ruler-intro": "ruler(6)", "g2-ruler-measure": "ruler(6) ^fish", "g2-coins-dollar": "4*coin(25) = bill(1)", "g2-clock-5min": "clock(7,25,green)", "g2-graphs": "bars(3,5,2,4)", "g2-units-intro": "ruler(3) boy horse-c", "g2-estimate-unit": "ruler(4) sailboat :?/purple",
+  "g3-exact-intro": "clock(10,8,purple)", "g3-elapsed-time": "clock(3,0) → clock(3,45,blue)", "g3-money-change": "bill(5) coin(25) coin(10)", "g3-quarter-lineplot": "ruler(3) plot(1,3,2,1)", "g3-bar-graphs": "bars(5,3,4)", "g3-liquid-mass-intro": "milk-jug pumpkins", "g3-pour-weigh": "little-pitcher flour-sack", "g3-perimeter-intro": "shape(rectangle,blue) grid(3,5,green)", "g3-perimeter-area": "grid(4,6,green)",
+  "g4-convert-intro": "ruler(3) = '3 ft'/blue", "g4-convert-units": "milk-jug = 4*little-pitcher@.5", "g4-schedules": "bus-shelter clock(8,15)", "g4-bar-problems": "bars(2,4,6,3)", "g5-budget-change": "market-stall bill(20)", "g5-frac-bridge": "pie(4,1) + pie(4,2,blue)", "g5-frac-lineplot": "plot(2,4,1,3)", "g4-mode": "3*shape(star,gold) party-balloon", "g4-median": "block(blue,1) block(blue,2) block(red,3) block(blue,4) block(blue,5)", "g5-mean": "3*soul-cakes", "g5-data-mix": "bars(2,3,3,5) plot(1,2,3,1)",
+};

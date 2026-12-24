@@ -1,0 +1,73 @@
+# The party at the end of "Sacraments and the Mass" (Dec 2026; it was the party of all of How We Celebrate until his split, Dec 23, 2026): the whole Church year in one yard, on a starry evening before the family's home. Not a lesson: no
+# questions, no quiz, no cards. Mom says one welcome, then the song goes round and round and everybody dances for as long as the child stays (kits/party-celebrate.js).
+# `kind: party` keeps it off the course's shelf: "Approve and send" refuses it. Showing it after the last lesson is the app's job, later.
+title: "The Sacraments and the Mass Party"
+slug: sacraments-and-the-mass-party
+status: draft
+kind: party
+course: celebrate-3d
+excerpt: >-
+  A celebration for children who finished Sacraments and the Mass: Mom, her family and friends sing and dance under the stars, with every feast of the year around them.
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, lent-easter, is-it-pagan, nicholas, epiphany, three-kings, midnight-mass, philips-fast, party, party-celebrate]
+kicker: Sacraments and the Mass
+voice:
+  speaker: "qwen:presenter-woman"
+# "Holy, Holy, Holy" (sung at every Mass and every Divine Liturgy, in every season), three times: everybody dances, then a piano plays over it, then quietly
+# without the drums, while the light of the Easter candle goes from hand to hand.
+music:
+  song: holy-hiphop
+  volume: 0.1
+  lift: 4
+  takes: [{}, { solo: accent, take: 1 }, { beat: false }]
+
+stage:
+  set: celebrate-party
+  # `party:` is [beat, what, …] in beats of the song, 64 to the round, 192 in all (kits/party.js has the words; `candle` and `pair` are in kits/party-celebrate.js)
+  # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson
+  cast:
+    host: { body: woman, figure: woman-idle, mark: host, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" },
+      party: [[0, sway], [16, clap], [32, sway], [64, clap], [84, wave], [92, sway], [108, clap], [124, sway], [130, candle], [184, sway]] }
+    # the children's ring
+    k1: { body: child-girl, figure: child-girl-idle, mark: ring-1, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" },
+      party: [[0, hop], [16, clap], [28, ring, 1], [56, hop, b], [76, twirl], [96, clap], [112, hop], [122, sway], [132, candle], [184, hop]] }
+    k2: { body: child, figure: child-idle, mark: ring-2, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" },
+      party: [[0, hop, b], [16, hop], [28, ring, 1], [56, clap], [72, hop], [96, step], [120, sway], [133, candle], [184, hop, b]] }
+    k3: { body: child-girl, figure: child-girl-idle, mark: ring-3, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8574a", shoes: "#3a2a20" },
+      party: [[0, clap], [16, hop], [28, ring, 1], [56, hop], [80, twirl], [96, clap], [120, sway], [133, candle], [184, clap]] }
+    k4: { body: child, figure: child-idle, mark: ring-4, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", shirt: "#3f78c2", shoes: "#3a2a20" },
+      party: [[0, hop], [16, step], [28, ring, 1], [56, hop, b], [80, clap], [96, hop], [120, sway], [132, candle], [184, hop]] }
+    k5: { body: child-girl, figure: child-girl-idle, mark: ring-5, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#c0562a", eyes: "#2a1a10", skin: "#f8d8bc", dress: "#3f9a8a", shoes: "#2a2020" },
+      party: [[0, hop, b], [16, clap], [28, ring, 1], [56, clap], [72, step], [96, twirl], [112, hop], [122, sway], [131, candle], [184, hop, b]] }
+    k6: { body: child, figure: child-idle, mark: ring-6, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8903a", shoes: "#3a2a20" },
+      party: [[0, clap], [16, hop, b], [28, ring, 1], [56, step], [80, clap], [96, hop, b], [120, sway], [131, candle], [184, clap]] }
+    # the band, before the Christmas tree
+    grandpa: { body: old-man, figure: old-man-idle, mark: accordion, plays: accordion, poses: { sheet: old-man-poses }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a7a4a", belt: "#4a2c1a", shoes: "#3a2a20" }, party: [[0, play]] }
+    drummer: { body: man, figure: man-idle, mark: drum, plays: drum, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8b83a", belt: "#2f6a4a", shoes: "#2a2020" }, party: [[0, play], [128, candle], [184, play]] }
+    bells: { stars: 2, body: child-girl, figure: child-girl-idle, mark: bells, plays: hand-bell, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c99468", dress: "#7a4ab0", shoes: "#3a2a20" }, party: [[0, play]] }
+    # a star singer goes round with the star, as on Three Kings' Day
+    star: { stars: 3, body: child, figure: magi-young-idle, size: 0.66, mark: star, walks: true, plays: star, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8f1d2c" }, party: [[0, sway], [18, go, star-far, 0.75, [lane-l, lane-m, lane-r]], [52, sway], [122, go, star, 0.75, [lane-r, lane-m, lane-l]], [156, sway]] }
+    bride: { stars: 3, body: woman, figure: woman-veil-idle, mark: bride, walks: true, recolor: { "#f4efe6": "#ffffff" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#ffffff", belt: "#e8d8a8", shoes: "#f0e8d8" }, party: [[0, sway], [16, pair, groom], [32, sway], [48, pair, groom], [64, sway], [96, pair, groom], [112, sway], [131, candle], [184, sway]] }
+    groom: { stars: 3, body: man-beard, figure: man-beard-idle, mark: groom, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#2a2f4a", belt: "#e8d8a8", shoes: "#1c1a20" }, party: [[0, sway], [16, pair, bride], [32, clap], [48, pair, bride], [64, sway], [96, pair, bride], [112, clap], [128, candle], [184, sway]] }
+    # the Easter side
+    dad: { stars: 2, body: man, figure: man-idle, mark: dad, plays: baby, poses: { sheet: man-poses }, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c98f60", shirt: "#2f8a8a", belt: "#3a2820", shoes: "#2e2420" }, party: [[0, sway], [128, look], [184, sway]] }
+    grandma: { stars: 2, body: grandmother, figure: grandmother-veil-idle, mark: grandma, poses: { sheet: grandmother-veil-poses }, look: { eyes: "#2a1a10", skin: "#e8c090", dress: "#4a5a8a", belt: "#3a2a4a", shoes: "#3a2a20" }, party: [[0, sway], [16, clap], [32, sway], [64, clap], [88, sway], [128, cross], [138, pray], [180, sway]] }
+    priest: { stars: 3, body: man-beard, figure: east-priest-cassock-idle, mark: priest, look: { hair: "#5a4a40", eyes: "#2a1a10", skin: "#e8c0a0" }, party: [[0, sway], [32, clap], [60, sway], [128, candle], [184, sway]] }
+    aunt: { stars: 2, body: woman, figure: woman-idle, mark: table-1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#d8609a", belt: "#4a2c1a", shoes: "#3a2a20" }, party: [[0, clap], [24, sway], [64, clap], [96, wave], [106, sway], [132, candle], [184, clap]] }
+    friend: { stars: 2, body: woman, figure: woman-idle, mark: table-2, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e8b83a", belt: "#8a2a2a", shoes: "#3a2a20" }, party: [[0, sway], [16, clap], [40, sway], [64, clap], [96, sway], [133, candle], [184, sway]] }
+    white: { stars: 2, body: child-girl, figure: child-girl-idle, mark: white, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#ffffff", shoes: "#f4f0e8" }, party: [[0, hop], [24, clap], [56, hop, b], [80, twirl], [96, clap], [120, sway], [132, candle], [184, hop]] }
+  props: {}
+
+sections:
+  - id: welcome
+    say: >-
+      You finished Sacraments and the Mass! We are so happy! Jesus is with you at every Mass, all year long. Come and celebrate with us!
+    cues:
+      - { at: 0, camera: host }
+  - id: party
+    loop: { song: holy-hiphop, bpm: 92, beats: 192 }
+    cues:
+      - { at: 0, camera: wide, ease: 9 }
+      - { at: 25, camera: winter, ease: 9 }
+      - { at: 52, camera: spring, ease: 9 }
+      - { at: 80, camera: night, ease: 9 }
+      - { at: 108, camera: end, ease: 9 }   # with 3 stars the big surprise, else the host

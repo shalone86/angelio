@@ -20,6 +20,13 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
 - **Stories:** the Franciscan site for ideas and checking, in our own words, plus Eastern sources. Say when it is a legend.
 - **To check first:** how Eastern Catholics keep Sergius and Nerses.
 
+## Brave Martyrs, second three: Paraskevi, Cecilia, Ignatius (drafts, Dec 23, 2026)
+
+**Status:** approved Dec 24, going live (Watch v173, hub v126). Lessons 1 to 3 (live) got real halos in heaven in the files: send them again with these, on his OK.
+[Paraskevi](https://claude.ai/artifact/ARH9GhbhEVc4DT8UCKfrzi), [Cecilia](https://claude.ai/artifact/JSbaAMejx9LtGnDwbKBnXg), [Ignatius](https://claude.ai/artifact/PzFqPaeaYuc4xkhPJEJbk3).
+Lessons: `workshop/courses/saints-martyrs-3d/04…06`. New places wrap old ones in `kits/brave-martyrs.js`; new props: icon lamp, flower crown,
+golden notes, wheat sheaf, icon of Saint Paraskevi. **Next step:** fix his notes; send each one only after he approves it.
+
 ## First three: John, Andrew, Thomas (started Dec 22, 2026)
 
 **Status (Dec 23):** voices are in all six. His notes on John (2), Andrew (3) and Thomas (2) are fixed: see `docs/lesson-fixes.md`. Nothing is sent yet. His notes are in each page's `notes`:

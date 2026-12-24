@@ -37,6 +37,25 @@ export function inLessonOrder(items, numbers) {
 }
 
 /**
+ * One workshop course as several Watch & Sing courses (`shelves:` in course.yml, each with its lesson numbers): every lesson of it that is in the
+ * library goes to its own shelf, in number order, and leaves the others. The shelves stand together, in the order of course.yml, where the first of them
+ * was. What has no number here (an old video) stays where it is. Doing it again changes nothing. Changes `lib`; gives the number of lessons moved.
+ */
+export function shelve(lib, shelves, numbers) {
+  const home = new Map(shelves.flatMap((s) => s.lessons.map((n) => [n, s.watch]))), ids = shelves.map((s) => s.watch), lost = Object.keys(numbers).filter((id) => lib.lessons.some((l) => l.id === id) && !home.has(numbers[id]));
+  if (lost.length) throw new Error(`No shelf for ${lost.map((id) => `lesson ${numbers[id]} (${id})`).join(', ')}: add its number to \`shelves:\` in course.yml.`);
+  const found = lib.courses.findIndex((c) => ids.includes(c.id)), at = found < 0 ? lib.courses.length : found;
+  const own = shelves.map((s) => { const c = lib.courses.find((x) => x.id === s.watch) ?? {id: s.watch, emoji: '📘', items: []}; return Object.assign(c, {title: s.title}, s.emoji ? {emoji: s.emoji} : {}); });
+  const shelved = new Set(ids.flatMap((id) => lib.courses.find((c) => c.id === id)?.items ?? []).filter((id) => id in numbers));
+  let moved = 0;
+  for (const c of own) c.items = c.items.filter((id) => !(id in numbers) || home.get(numbers[id]) === c.id || (moved++, false));
+  for (const id of shelved) { const c = own.find((x) => x.id === home.get(numbers[id])); if (!c.items.includes(id)) c.items.push(id); }
+  for (const c of own) c.items = inLessonOrder(c.items, numbers);
+  lib.courses = lib.courses.filter((c) => !ids.includes(c.id)); lib.courses.splice(at, 0, ...own.filter((c) => c.items.length));
+  return moved;
+}
+
+/**
  * A 3D lesson is about to take an old video's id: the video stays in Watch & Sing's Classic Videos as `<id>-classic`,
  * and the courses it was in (not the new lesson's own) keep showing the video. Changes `lib`; nothing to do → false.
  */

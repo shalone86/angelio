@@ -5,7 +5,7 @@
 // Strategy: network first for the app (so updates show up right away),
 // falling back to the cache when offline; cache first for fonts and voice clips.
 
-const VERSION = "v43";
+const VERSION = "v46";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "articulate";
@@ -23,6 +23,12 @@ const ASSETS = [
   "js/data/homophones.js", "js/data/word-sentences.js", "js/data/languages.js", "js/data/l1-focus.js",
   "js/data/dense-sentences.js", "js/data/conversations.js",
   "js/sw-offline.js",
+  "js/front-look.js",
+  "pics/affricate.webp", "pics/bossy-r.webp", "pics/chart.webp", "pics/checkup.webp", "pics/consonants.webp", "pics/digraphs.webp", "pics/focus.webp",
+  "pics/fricative.webp", "pics/hero.webp", "pics/homophones.webp", "pics/learn.webp", "pics/liquid.webp", "pics/magic-e.webp", "pics/nasal.webp",
+  "pics/pairs.webp", "pics/plosive.webp", "pics/progress.webp", "pics/r-vowels.webp", "pics/review.webp", "pics/sentences.webp", "pics/silent.webp",
+  "pics/talk.webp",
+  "pics/trigraphs.webp", "pics/voicing.webp", "pics/vowel-teams.webp", "pics/vowels.webp",
 ];
 
 self.addEventListener("install", (e) => {

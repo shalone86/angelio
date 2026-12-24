@@ -4,7 +4,10 @@
 // Each builder draws ONE tile of the road, TILE_LEN long (z 0..48, kept 1 away from both ends); decor.js lays tiles end to end
 // and scrolls them with the road. `T`: { idx (which tile), night }. Rules are in decor-props.js and kept by test/decor.test.js:
 // the tarmac only gets flat patches, the lamps' strip stays empty, overhead things stay 16 or more up.
-import { ROAD_X, VERGE_X, BEHIND_X, OVERHEAD_Y, onlooker, house, tree, bunting, lantern, star, boat, flagPole, flowerBox, pole, CLOTH } from "./decor-props.js";
+import { ROAD_X, VERGE_X, BEHIND_X, OVERHEAD_Y, onlooker, house, houseRow, inStreetZ, HOUSE_ROOM, tree, bunting, lantern, star, boat, flagPole, flowerBox, pole, CLOTH } from "./decor-props.js";
+import { STREET_HALF, streetSides } from "./streets.js";
+import { ROAD_HOUSES, HOUSE_SCALE, housePalette } from "./town-houses.js";
+import { riverTown } from "./decor-river.js";
 
 export const TILE_LEN = 48;
 export const STAGE_DECOR_IDS = ["town", "market", "river", "night", "endless"];
@@ -46,13 +49,14 @@ const BUILDERS = {
     for (const s of SIDES) {
       const face = -s;
       for (let z = 4; z < TILE_LEN - 3; z += 6) {
+        if (inStreetZ(k, s, z, 2.6)) continue; // (a side street there)
         if (k.rnd() < 0.18) { onlooker(k, s * VERGE_X, z, { face, wave: k.rnd() < 0.5 }); continue; }
         k.S(1.4, 1.9, 5.0, s * VERGE_X, 0, z, k.pick(["#3d8742", "#4c9c50", "#3a7a3e"]));
         for (let i = 0; i < 4; i++) k.S(0.6, 0.6, 0.6, s * VERGE_X - face * 0.55, 1.5 + (i % 2) * 0.5, z - 1.9 + i * 1.3, k.pick(["#e8527a", "#ffd24c", "#ffffff", "#c06ad8"]));
       }
-      [[8, 12], [24, 14], [40, 11]].forEach(([z, h], i) => {
+      houseRow(k, s, [[8, 12], [24, 14], [40, 11]], (z, h, i, town) => {
         const wall = k.pick(["#f0e6d2", "#f2d9c0", "#d9e6f0", "#f0e0e6", "#e8e8c8"]), d = 11 + (i % 2) * 2;
-        if (i === 1 && k.rnd() < 0.5) { tree(k, s * (BEHIND_X + 3), z, { h: 12 }); tree(k, s * (BEHIND_X + 5), z + 8, { h: 9 }); return; }
+        if (!town && i === 1 && k.rnd() < 0.5) { tree(k, s * (BEHIND_X + 3), z, { h: 12 }); tree(k, s * (BEHIND_X + 5), z + 8, { h: 9 }); return; }
         house(k, s * (BEHIND_X + 5.5), z, { face, w: 11, d, h, wall, roof: k.pick(["#b5433b", "#a0522d", "#6b4a8a", "#3f6f8f"]), lit: T.night, boxes: true });
       });
     }
@@ -69,6 +73,7 @@ const BUILDERS = {
     for (const s of SIDES) {
       const face = -s;
       for (let z = 4; z < TILE_LEN - 3; z += 5.5) {
+        if (inStreetZ(k, s, z, 1.3)) continue;
         const r = k.rnd();
         if (r < 0.3) { // a crate stack with fruit
           k.S(2.0, 1.4, 2.4, s * VERGE_X, 0, z, "#a8703b"); k.S(1.7, 0.5, 2.1, s * VERGE_X, 1.4, z, k.pick(["#e03c45", "#f0a02c", "#7fbf4a", "#f5d84a"]));
@@ -80,14 +85,18 @@ const BUILDERS = {
       }
       for (let z = 8; z < TILE_LEN - 4; z += 14) { // stalls with awnings, backs to the field, fronts to the road
         const [c1, c2] = awn[Math.floor(k.rnd() * awn.length)], sx = s * (BEHIND_X + 3.2);
+        if (inStreetZ(k, s, z, 4.8)) continue;
         k.S(5, 3.4, 9, sx + s * 1.4, 0, z, "#8a5a2c"); k.S(5.4, 0.4, 9.4, sx + s * 1.4, 3.4, z, "#c9a05a"); // counter
         for (const zz of [-4.2, 4.2]) k.S(0.5, 9, 0.5, sx - s * 1.4 * -1 + face * 2.2, 0, z + zz, "#6b4a2a");
         for (let i = 0; i < 9; i++) for (let st = 0; st < 3; st++) k.S(0.9 + st * 0.0, 0.5, 1.0, sx + face * (2.4 - st * 1.6), 9 - st * 0.9, z - 4.5 + i, i % 2 ? c1 : c2);
         for (let i = 0; i < 5; i++) k.S(1.1, 0.9, 1.1, sx + face * 1.4 - s * 0.8, 3.8, z - 3.4 + i * 1.7, k.pick(["#e03c45", "#f0a02c", "#7fbf4a", "#f5d84a"]));
         k.S(0.5, 3.6, 8.6, sx + s * 5.2, 0, z, "#a8805a");
       }
-      house(k, s * (BEHIND_X + 13), 14, { face, w: 12, d: 14, h: 16, wall: "#f0d9b0", roof: "#a0522d", lit: T.night });
-      house(k, s * (BEHIND_X + 13), 38, { face, w: 12, d: 12, h: 13, wall: "#e8c8b0", roof: "#6b4a8a", lit: T.night });
+      if (inStreetZ(k, s, 14, 7.5) || inStreetZ(k, s, 38, 7.5)) house(k, s * (BEHIND_X + 13), 24, { face, w: 12, d: 14, h: 16, wall: "#f0d9b0", roof: "#a0522d", lit: T.night, room: 33 });
+      else {
+        house(k, s * (BEHIND_X + 13), 14, { face, w: 12, d: 14, h: 16, wall: "#f0d9b0", roof: "#a0522d", lit: T.night });
+        house(k, s * (BEHIND_X + 13), 38, { face, w: 12, d: 12, h: 13, wall: "#e8c8b0", roof: "#6b4a8a", lit: T.night });
+      }
     }
     const cols = ["#e03c45", "#ffd166", "#2ba6a4", "#fff5db", "#e06d24", "#7b5ca8"];
     for (const z of [26]) {
@@ -96,31 +105,8 @@ const BUILDERS = {
     }
   },
 
-  // ── River Crossing: stone slabs, a parapet with piers, the river with boats, iron arches overhead ──
-  river(k, T) {
-    pavers(k, { colors: ["#6a7384", "#707a8a", "#646d7e"], w: 8, d: 4, gap: 0.3, skip: [-10, 10] });
-    edgeLines(k, "#d8e4ee");
-    for (const s of SIDES) {
-      const face = -s;
-      k.S(1.1, 2.4, TILE_LEN, s * 31.2, 0, TILE_LEN / 2, "#cfc7b4"); k.S(1.5, 0.5, TILE_LEN, s * 31.2, 2.4, TILE_LEN / 2, "#e8e1d0"); // parapet (outside the tarmac)
-      for (let z = 4; z < TILE_LEN; z += 8) { k.S(1.7, 3.4, 1.7, s * 31.2, 0, z, "#bfb6a0"); k.S(2.0, 0.5, 2.0, s * 31.2, 3.4, z, "#e8e1d0"); }
-      k.F(5, TILE_LEN, s * 34.5, TILE_LEN / 2, "#b8b0a0", 0.07); // the quay the lamps stand on
-      // the river
-      k.F(70, TILE_LEN + 0.2, s * (37 + 35), TILE_LEN / 2, "#2f9fd0", 0.07);
-      for (let i = 0; i < 9; i++) k.F(k.R(2, 5), 0.3, s * k.R(40, 70), k.R(1, 47), "#cdeefa", 0.12); // glints
-      for (let i = 0; i < 4; i++) { const x = s * k.R(40, 60), z = k.R(3, 45); k.F(2, 2, x, z, "#3d8742", 0.12); k.F(0.6, 0.6, x, z, "#ffd5e8", 0.17); } // lily pads
-      for (let i = 0; i < 6; i++) { const x = s * k.R(37.6, 39), z = k.R(2, 46); k.S(0.3, k.R(2.5, 4), 0.3, x, 0, z, "#6b8f3a"); k.S(0.5, 1.2, 0.5, x, 3, z, "#7a4a2a"); } // reeds
-      if ((T.idx + (s > 0 ? 1 : 0)) % 2 === 0) boat(k, s * k.R(44, 52), 0.05, k.R(10, 38), { hull: k.pick(["#7a4a2a", "#a0522d", "#3f6f8f"]), sail: k.pick(["#f4efe2", "#ffd166", "#e8a0a0"]), len: 9 });
-      else { boat(k, s * k.R(42, 46), 0.05, 12, { len: 7, mast: false, hull: "#c24a3a" }); onlooker(k, s * 44, 12, { face, h: 0.8, wave: true }); }
-      house(k, s * (BEHIND_X + 24), 26 + (T.idx % 3) * 4, { face, w: 12, d: 14, h: 13, wall: "#d9e6f0", roof: "#3f6f8f", lit: T.night });
-      tree(k, s * (BEHIND_X + 18), 8, { h: 11, leaf: "#2f7f5a", leaf2: "#3d9a68" });
-    }
-    if (T.idx % 3 === 0) { // an iron arch over the road, like a bridge
-      for (const s of SIDES) { k.S(1.3, 17, 1.3, s * VERGE_X, 0, 24, "#2f4a66"); k.S(2.0, 1.0, 2.0, s * VERGE_X, 0, 24, "#2f4a66"); }
-      for (let x = -29; x <= 29; x += 3.6) { const y = 16.2 + 6 * Math.sqrt(Math.max(0, 1 - (x / 31) ** 2)); k.S(3.8, 1.0, 1.0, x, y, 24, "#2f4a66"); k.S(0.35, 1.2, 0.35, x, y - 1.2, 24, "#f0c954"); }
-      for (let x = -27; x <= 27; x += 9) lantern(k, x, 16.2 + 6 * Math.sqrt(Math.max(0, 1 - (x / 31) ** 2)) - 0.1, 24, "#ffe48f", { size: 1.2, cord: 0.8 });
-    } else bunting(k, -VERGE_X, VERGE_X, 20, 24, ["#163b6b", "#72d6eb", "#f0c954", "#f4efe2"], { sag: 1.2 });
-  },
+  // ── River Crossing: a river town (decor-river.js): the river on the left with its far bank, the town on the right ──
+  river(k, T) { riverTown(k, T, { pavers, edgeLines }); },
 
   // ── Candlelight Vigil: night, candles at the edge, lit windows, lanterns across, stars far up the road ──
   night(k, T) {
@@ -130,11 +116,12 @@ const BUILDERS = {
     for (const s of SIDES) {
       const face = -s;
       for (let z = 3; z < TILE_LEN - 2; z += 3.4) { // candles in glass jars along the edge
+        if (inStreetZ(k, s, z, 1.3)) continue;
         k.S(0.9, 0.9, 0.9, s * 31.2, 0, z, "#cfd8f0"); k.L(0.45, 0.9, 0.45, s * 31.2, 0.9, z, "#ffd070");
         if (k.rnd() < 0.35) k.F(2.4, 2.4, s * 31.2, z, "#8a7a52", 0.07);
       }
-      for (let z = 6; z < TILE_LEN - 4; z += 11) onlooker(k, s * VERGE_X, z + k.R(-1, 1), { face, shirt: k.pick(["#2c2863", "#4f3a8c", "#223a5a"]), hair: k.pick(["#1d1612", "#3b2818"]) });
-      [[8, 13], [24, 11], [40, 14]].forEach(([z, h]) => house(k, s * (BEHIND_X + 5.5), z, { face, w: 11, d: 12, h, wall: "#2e3752", roof: "#1b2240", lit: true, glass: "#ffd070", boxes: false }));
+      for (let z = 6; z < TILE_LEN - 4; z += 11) if (!inStreetZ(k, s, z, 2.2)) onlooker(k, s * VERGE_X, z + k.R(-1, 1), { face, shirt: k.pick(["#2c2863", "#4f3a8c", "#223a5a"]), hair: k.pick(["#1d1612", "#3b2818"]) });
+      houseRow(k, s, [[8, 13], [24, 11], [40, 14]], (z, h) => house(k, s * (BEHIND_X + 5.5), z, { face, w: 11, d: 12, h, wall: "#2e3752", roof: "#1b2240", lit: true, glass: "#ffd070", boxes: false }));
     }
     for (const x of [-24, -16, -8, 0, 8, 16, 24]) lantern(k, x, 23.2 - 1.2 * (1 - (x / 31) ** 2), 24, k.pick(["#ffd070", "#ffb85c", "#ffe9a0"]), { size: 1.6, cord: 1.6 });
     for (const s of SIDES) k.S(0.4, 23.4, 0.4, s * VERGE_X, 0, 24, "#5a4a3a");
@@ -149,11 +136,11 @@ const BUILDERS = {
     const flagCols = ["#d9403a", "#f0c246", "#2e6fb5", "#3b9a5a", "#ffffff"];
     for (const s of SIDES) {
       const face = -s;
-      for (let z = 2; z < TILE_LEN - 1; z += 2.7) onlooker(k, s * VERGE_X, z + k.R(-0.4, 0.4), { face, wave: k.rnd() < 0.25, h: k.pick([0.9, 0.9, 0.75, 1]) });
-      for (const z of [8, 20, 32, 44]) flagPole(k, s * 32.0, z, 22 + (z % 3), k.pick(flagCols), "#f0c246", { w: 4.2, ch: 2.6, dir: -face });
-      [[8, 12], [24, 14], [40, 11]].forEach(([z, h], i) => {
+      for (let z = 2; z < TILE_LEN - 1; z += 2.7) if (!inStreetZ(k, s, z, 1.6)) onlooker(k, s * VERGE_X, z + k.R(-0.4, 0.4), { face, wave: k.rnd() < 0.25, h: k.pick([0.9, 0.9, 0.75, 1]) });
+      for (const z of [8, 20, 32, 44].map((z) => (inStreetZ(k, s, z, 0.6) ? (z < 24 ? z + 5 : z - 5) : z))) flagPole(k, s * 32.0, z, 22 + (z % 3), k.pick(flagCols), "#f0c246", { w: 4.2, ch: 2.6, dir: -face });
+      houseRow(k, s, [[8, 12], [24, 14], [40, 11]], (z, h, i, town) => {
         house(k, s * (BEHIND_X + 5.5), z, { face, w: 11, d: 12, h, wall: k.pick(["#f0e6d2", "#f2d9c0", "#f0e0e6"]), roof: k.pick(["#b5433b", "#a0522d", "#6b4a8a"]), lit: T.night });
-        k.S(0.3, 8, 3.4, s * (BEHIND_X - 0.1), h - 9.2, z + (i - 1) * 2.6, k.pick(["#d9403a", "#f0c246", "#2e6fb5"])); // a cloth hung down the wall
+        if (!town) k.S(0.3, 8, 3.4, s * (BEHIND_X - 0.1), h - 9.2, z + (i - 1) * 2.6, k.pick(["#d9403a", "#f0c246", "#2e6fb5"])); // a cloth hung down the wall (his town houses keep their own fronts)
       });
     }
     for (const z of [38]) { // streamers across
@@ -163,9 +150,110 @@ const BUILDERS = {
 };
 
 /** Build one tile of a stage's road into the kit. */
-export function buildStageTile(k, stageId, T) {
+export function buildStageTile(k, stageId, T, edge = k, outer = edge) {
   const f = BUILDERS[stageId] ?? BUILDERS.town;
   f(k, T);
+  sideStreets(edge, T);
+  townEdge(edge, stageId, T, outer);
+}
+
+/** What lies past the road's houses (his notes, Dec 23: "The outer edges of the town just turn into nothing", then "The second
+ * row of low voxel houses are way too close to the first. The street design should make sense like a normal neighborhood ...
+ * use all the same houses that I designed"): the town goes on like a neighborhood. On each side, going out from the road:
+ *   the road's houses (decor-stages builders) and their back yards, a fence, the back yards of the next street's houses,
+ *   those houses facing the next street (their fronts away from the road), its sidewalks, the next street (the side streets
+ *   meet it at corners), the houses across it facing back toward the road, their yards, then fields and hills far off.
+ * x is the distance from the road's middle. */
+export const EDGE = { fence: 72, row2: 104, lane: [107, 117], row3: 121, fence3: 154, fields: [158, 200], hills: 206, walk: 3 };
+const EDGE_LOOK = {
+  town: { walls: ["#efe4cf", "#e8d2b8", "#dfe6ea", "#ecdcdf"], roofs: ["#b5433b", "#a0522d", "#6b4a8a", "#3f6f8f"], field: ["#7fb85a", "#8cc265", "#74ad52"], hill: ["#5c9c47", "#4f8f3e", "#69a852"] },
+  market: { walls: ["#f0d9b0", "#e8c8b0", "#f2e2c0"], roofs: ["#a0522d", "#8a4a2a", "#b5433b"], field: ["#d9c26a", "#c9b15a", "#8cc265"], hill: ["#7aa84e", "#6b9a44", "#8ab45a"] },
+  river: { walls: ["#f0e6d2", "#f2d9c0", "#e6eef4", "#e8d4b8"], roofs: ["#b5433b", "#3f6f8f", "#8a5a3a"], field: ["#7fb85a", "#74ad52"], hill: ["#5c9c47", "#69a852"] },
+  night: { walls: ["#2e3752", "#2a3249", "#333c58"], roofs: ["#1b2240", "#20284a"], field: ["#2d4a3a", "#30503e"], hill: ["#22382c", "#263f31"] },
+  endless: { walls: ["#f0e6d2", "#f2d9c0", "#f0e0e6"], roofs: ["#b5433b", "#a0522d", "#6b4a8a"], field: ["#7fb85a", "#8cc265"], hill: ["#5c9c47", "#4f8f3e"] },
+};
+function townEdge(k, stageId, T, ko = k) {
+  for (const s of streetSides(stageId)) {
+    const st = (k.streets ?? []).filter((t) => t.side === s);
+    const lo = st.some((t) => t.z0 < 1) ? STREET_HALF + 0.6 : 0.6, hi = st.some((t) => t.z1 > TILE_LEN - 1) ? TILE_LEN - STREET_HALF - 0.6 : TILE_LEN - 0.6;
+    const taken = stageId === "river" && T.idx % 5 === 0 ? [[19.4, 30.6]] : []; // (River Crossing's canal runs out under the town there)
+    edgeStrip(k, stageId, s, 0, TILE_LEN, { lo, hi, taken, lit: !!T.night, outer: ko });
+    if (taken.length) { // the next street goes over River Crossing's canal on a little stone bridge
+      const [l0, l1] = EDGE.lane, [a, b] = taken[0], w = l1 - l0 + 2 * EDGE.walk, xc = s * (l0 + l1) / 2;
+      ko.S(w, 0.5, b - a + 1.6, xc, 1.6, (a + b) / 2, "#c9c1ae"); ko.F(w - 0.4, b - a + 1.2, xc, (a + b) / 2, "#4e5766", 2.11);
+      for (const e of [-1, 1]) ko.S(0.8, 1.2, b - a + 1.6, xc + e * (w / 2 - 0.4), 2.1, (a + b) / 2, "#d4ccb9");
+    }
+  }
+}
+/** One side's edge of town (townEdge), along z from z0 to z1: the houses between lo and hi (and out of `taken`), the next street
+ * and everything else along all of it. Also used round his church at the end (road.js). */
+export function edgeStrip(k, stageId, s, z0, z1, { lo = z0 + 0.6, hi = z1 - 0.6, taken = [], lit = false, outer: ko = k } = {}) {
+  const L = EDGE_LOOK[stageId] ?? EDGE_LOOK.town; lit = lit || stageId === "night";
+  const tar = lit ? "#3b4559" : "#4e5766", walk = lit ? "#5a6378" : "#cfc6b4", line = lit ? "#9aa6c8" : "#f4efe2", len = z1 - z0, mid = (z0 + z1) / 2;
+  const free = (a, b) => a >= lo && b <= hi && !taken.some(([p, q]) => b > p && a < q);
+  const segs = (fn) => { let from = z0; for (const [a, b] of [...taken, [z1, z1]]) { if (a - from > 0.2) fn(from, a); from = b; } }; // (the stretches clear of `taken`)
+  const his = k.houses ? ROAD_HOUSES.map((n) => k.houses[n]).filter((m) => m && m.w * HOUSE_SCALE <= HOUSE_ROOM) : [];
+  const fence = lit ? "#4a3a2c" : "#a8805a", kHouses = k;
+  // a row of houses along one street: `frontX` the line of their fronts, `away` whether the fronts face away from the road
+  const row = (frontX, away, k = kHouses) => {
+    const spots = [], room = hi - lo;
+    const n = room > 2 * HOUSE_ROOM - 2 ? 2 : 1;
+    for (let i = 0; i < n; i++) spots.push([lo + room * (i + 0.5) / n, Math.min(HOUSE_ROOM, room / n - 1.5)]);
+    for (const [z, rm] of spots) {
+      if (!free(z - rm / 2, z + rm / 2)) continue;
+      const wall = k.pick(L.walls), roof = k.pick(L.roofs);
+      const fits = his.filter((m) => m.w * HOUSE_SCALE <= rm);
+      if (fits.length) {
+        const m = k.pick(fits), across = m.d * HOUSE_SCALE, x = s * (frontX + (away ? -1 : 1) * across / 2);
+        k.townHouse(m, x, z, { s: HOUSE_SCALE, pal: housePalette(m.palette, { wall, roof, door: k.pick(["#6b3f24", "#3f6f8f", "#8a3b2a", "#3d7a4a"]) }), lit, away, far: true }); // (far off: its outside only)
+      } else { // (until his houses load: a plain one)
+        const d = Math.min(rm, 13), w = 11, h = k.R(8, 12), x = s * (frontX + (away ? -1 : 1) * w / 2), face = away ? s : -s, fx = x + face * w / 2;
+        k.S(w, h, d, x, 0, z, wall); k.S(w + 1.0, 1.2, d + 1.0, x, h, z, roof); k.S(w * 0.6, 1.2, d + 1.0, x, h + 1.2, z, roof);
+        k.S(0.4, 3.6, 2.2, fx + face * 0.15, 0, z, "#6b3f24");
+        for (const wz of [-d * 0.3, d * 0.3]) (lit ? k.L : k.S)(0.4, 2.0, 2.0, fx + face * 0.15, h * 0.55, z + wz, lit ? "#ffd070" : "#bfe3ff");
+      }
+    }
+  };
+  // the back yards: a fence between them, with a post every few steps, and a tree in some
+  segs((a, b) => { k.S(0.3, 1.1, b - a, s * EDGE.fence, 0, (a + b) / 2, fence); for (let z = a + 0.5; z < b; z += 4) k.S(0.5, 1.5, 0.5, s * EDGE.fence, 0, z, fence); });
+  for (let z = lo + 4; z < hi - 4; z += k.R(10, 15)) if (free(z - 3, z + 3) && k.rnd() < 0.6) {
+    const x = s * k.R(EDGE.fence - 6, EDGE.fence - 3), h = k.R(7, 10);
+    k.S(1.2, h * 0.45, 1.2, x, 0, z, lit ? "#3a2a1c" : "#6b4426"); k.S(h * 0.55, h * 0.45, h * 0.55, x, h * 0.4, z, lit ? "#1f3a2a" : k.pick(["#3d8742", "#4c9c50", "#3a7a3e"]));
+  }
+  row(EDGE.row2, true); // the next street's houses, their backs to ours
+  // the next street, a sidewalk on each side and a dashed line down the middle
+  const [l0, l1] = EDGE.lane;
+  segs((a, b) => {
+    ko.street(l1 - l0, b - a, s * (l0 + l1) / 2, (a + b) / 2, tar);
+    for (const [w0, w1] of [[l0 - EDGE.walk, l0], [l1, l1 + EDGE.walk]]) ko.street(w1 - w0, b - a, s * (w0 + w1) / 2, (a + b) / 2, walk, 0.22);
+    for (let z = a + 2; z < b - 2; z += 6) ko.street(0.35, 2.6, s * (l0 + l1) / 2, z + 1.3, line, 0.2);
+  });
+  row(EDGE.row3, false, ko); // and the houses across it, facing back toward the road
+  segs((a, b) => ko.S(0.3, 1.1, b - a, s * EDGE.fence3, 0, (a + b) / 2, fence)); // the end of their yards
+  // fields with a hedge between, then hills
+  const [f0, f1] = EDGE.fields;
+  ko.S(f1 - f0, 0.05, len, s * (f0 + f1) / 2, 0.02, mid, ko.pick(L.field));
+  for (let z = z0 + 4; z < z1; z += 8) ko.S(f1 - f0 - 2, 0.06, 3.6, s * (f0 + f1) / 2, 0.06, z, ko.pick(L.field)); // furrows
+  ko.S(1.4, 1.6, len, s * ((f0 + f1) / 2), 0, mid, lit ? "#1f3a2a" : "#4c8a44"); // a hedge between two fields
+  for (let z = z0; z < z1 - 1; z += 48) {
+    const n = Math.min(48, z1 - z), hh = ko.R(10, 18);
+    ko.S(60, hh, n, s * (EDGE.hills + 30), 0, z + n / 2, ko.pick(L.hill));
+    ko.S(40, hh * 0.6, n * 0.8, s * (EDGE.hills + 30 + ko.R(-6, 6)), hh, z + n / 2 + ko.R(-n * 0.08, n * 0.08), ko.pick(L.hill));
+  }
+}
+
+/** The side streets (streets.js) off the road at this tile's ends: tarmac out past the houses, a white line down each edge, a
+ * dashed line down the middle, and a curb along each side once it is past the lamps. */
+function sideStreets(k, T) {
+  const tar = T.night ? "#3b4559" : "#4e5766", line = T.night ? "#9aa6c8" : "#f4efe2", far = EDGE.lane[0] + 0.5; // (to the next street: townEdge)
+  for (const st of k.streets ?? []) {
+    const start = st.z0 < 1, inner = start ? STREET_HALF : TILE_LEN - STREET_HALF, mid = start ? STREET_HALF / 2 : TILE_LEN - STREET_HALF / 2;
+    const x0 = ROAD_X; // (from the tarmac's edge out)
+    k.street(far - x0, STREET_HALF, st.side * (x0 + (far - x0) / 2), mid, tar);
+    k.street(far - x0 - 1, 0.4, st.side * (x0 + 0.5 + (far - x0 - 1) / 2), inner + (start ? -0.6 : 0.6), line, 0.2);
+    for (let x = x0 + 2; x < far - 2; x += 5) k.street(2.6, 0.35, st.side * (x + 1.3), start ? 0.3 : TILE_LEN - 0.3, line, 0.2);
+    k.S(far - 36.4, 0.6, 0.7, st.side * (36.4 + (far - 36.4) / 2), 0, inner + (start ? 0.35 : -0.35), "#d8cfb9");
+  }
 }
 
 /** Stars far up the road for the vigil (they don't scroll; self-lit through the haze). */

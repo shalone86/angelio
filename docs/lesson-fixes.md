@@ -7,6 +7,12 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Only his characters: search `docs/characters-and-props.md` and run `node tools/cast-check.mjs <course>/<lesson>`
   first. No generic stand-in when the real one exists (Augustine).
 - Nobody stands or walks inside people or furniture (collide check). Figures are the same size.
+- In a party or a dance nobody goes through anybody, a ribbon pole or a fountain: run `node tools/party-crowd-check.cjs <course>-3d/party <port>` (What We Believe party, Dec 23).
+- About 12 lessons to a course, so a child reaches the party (How We Celebrate had 31 and became three, Dec 23): `shelves:` in `course.yml`; a new lesson needs its number there.
+- Somebody dressed as an angel for a play is solid: `angel: false` (the angel look is see-through).
+- A big animal near the camera needs a true shape, but no more detail than the ones beside it: the parade horse was too plain, then too detailed (`parish-pony`, How We Live party, Dec 23).
+- Clothes keep the same blocks on both idle frames: a gold edge that sits on another row in frame two jumps up and down (the emperor in Saint George, Dec 23).
+- Candles and fires are living flames with a glow, never a still yellow block (Saint George, Dec 23): `three/README.md`, "Every candle burns".
 - Use his walk and prayer poses.
 - A priest at the altar: on a step so he is seen over it, in his arms-out prayer pose (`priest-mass-orans`, arms at the
   shoulders, one voxel under where `his_pray` puts them), a red missal open on the altar before him.
@@ -238,3 +244,36 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A helmet has no crest: in blocks this big one cube on top is a mystery and a wide one is a hat (`roman-soldier`, Stations, Dec 23).
 - `widow-idle` has folded sleeves in another color that read as a box stuck in her. In a crowd use `woman-veil-idle` in plain colors. A veiled woman holds a thing with `hold-low`, not `hold-out` (her veil refuses it and the thing floats; Pentecost, Dec 23).
 - Nobody walks through a bank of grass: come in along the sand. `lesson-clip-check` now says "feet of ... in raised ground"; people standing in water on purpose are listed too (Peter and Paul, Dec 23).
+- Candles always glow, in every lesson (his note, Dec 23). The engine does it (`lightCandles` in core.js): any small flame box, voxel flame or a server's candle gets a warm light. A new candle needs a flame colored `#ffb347` (with `emissive: "#ff9a2a"` if it is a box); then look at it once.
+- At the altar things are lifted, never popped in: the Host goes up and down, then the chalice up and down (set `mass-altar`, `holds:` with poses `hold-out` and `hold-high`), and nobody is swapped in view (Dec 23).
+- Whoever carries something is in a holding pose, also while walking; a woman with long hair uses `hold-low` (Dec 23). A held thing (a baby too) is there from the start of the scene.
+- No unexplained person behind the priest at Communion (Dec 23).
+- A priest's raised arms keep his robe's color on both frames; gold shoulder trim never makes them blink (`sleeve` in `madeFrame`, core.js) (Dec 23).
+- When somebody is healed, it must be seen: `heal: true` on that person's cue (light rises around them; `workshop/three/README.md`, "Somebody is healed"). His note, Dec 23.
+- A face that was hurt or burned looks hurt: `burned: true` turns it red until `heal: true` (`workshop/three/README.md`). His note, Dec 24.
+- **Everybody in heaven has a halo, always.** `halo: true` only lights a halo that is already drawn in the figure; for anybody else write `halo: add`, then look at the picture. His note, Dec 24.
+- A name is said the same way every time. Try the plain spelling first: a respelling with hyphens ("Ig-nay-shus") came out as "eye-gnatius", "ig-natius" and "eye-gee-natius" in one lesson. Listen to every line that has the name. His notes, Dec 24.
+- A quote with "..." in it is spoken in two pieces: give both of them to the same voice in `voices:`. His note, Dec 24.
+- A picture on a wall is in the middle of its panel, and the panels are the same to the left and right of the door. His notes, Dec 24.
+- No `head: left` or `head: right` for somebody with long hair at the sides: it goes through the arms. Nobody stands inside a table, and a crown stays above the hair at the top of the bob too. His notes, Dec 24.
+- Look at the `ask` camera with the question on it: in one church it stood inside the wall, and the screen was brown. His note, Dec 24.
+- The two idle frames of a figure have the same colors: Paraskevi's veil was red in one and hair in the other. His note, Dec 24.
+- A martyr's death is said plainly: "So the ruler had him killed. Someone who dies for Jesus is called a martyr." Not only "gave his life": he almost missed that Lawrence died (Dec 23).
+- Tears only at a moment the words make sad: the poor cried while the words said only that the ruler was angry (Dec 23).
+- A thing somebody holds stays in the hands: before a pose changes (`stand`), take the thing away or keep `hold-out` (Lucy's money bag floated, Dec 23).
+- Rulers of Rome wear a gold laurel wreath and a purple toga (`roman-ruler-idle`, bearded `roman-emperor-idle`), not a plain colored shirt (Dec 23).
+- Crowns shine like metal too, not only armor: `recolor: { "#e0b84a": "#e9ba42" }` (his note to Kids Catechism 1, Dec 23).
+- The voice reads "a deep bow" like an archer's bow. The bow of the body rhymes with "cow": respell it for the voice, and check how it sounds, since speech recognition writes "bow" for both (his note, Dec 23).
+- Every soldier's iron shines: `recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }` on `roman-soldier` (his note, Dec 23).
+- A priest beside an altar stands clear of it with his arms out, about 0.6 from its edge (his note, Dec 23).
+- A martyr's death is said plainly ("had them killed"), and nothing of it is shown (Dec 23).
+- Two women with long hair never stand side by side in a row: put a man between, or 1.2 apart, so their hair can't cross (his note, Dec 23).
+- A robe has the same color at the neck as below it on both frames, or a stray block blinks when he breathes in (his note, Dec 23).
+- A fire pit burns with `livingFire`, not cone flames (his note, Dec 23).
+- Crowns shine like the armor: `recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }` on a crowned figure; a thumbnail keeps the plain bright gold (his note, Dec 23).
+- Nobody walks through anybody: check the straight line from mark to mark against everyone standing near it, about 0.8 clear (his note, Dec 23).
+- Two people who walk to the same door go one behind the other, never side by side: run `tools/lesson-people-check.cjs`, which finds anybody going through anybody at any moment (his note, Dec 23).
+- Halos are "Shining gold", his pick in the halo workshop: see-through light with a bright band that slides over the gold (`haloLight` in core.js, and the hub's copy in jesse-play.js) (Dec 23).
+- A bow from the waist is one smooth back: no blocks standing up at the hips. His eyes keep their white shine in every pose, also leaning down with the hands on the floor (`*-prostrate-poses`, Clean Monday, his notes, Dec 23).
+- In a bow or a prostration the camera stands in front and to the side, so faces show; hands on the floor are joined to their sleeves (Clean Monday, Dec 23).
+- A gold block in the middle of a robe or stole must not change rows between the two breathing frames, or it seems to jump; keep gold to the hem or a full belt (his note, Dec 23).

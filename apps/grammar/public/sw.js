@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v93-grammar";
+const VERSION = "v97-grammar";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "grammar";
@@ -16,6 +16,24 @@ const ASSETS = [
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/point.js", "js/kit/lesson.js",
   "js/today.js", "js/kit/sw-offline.js",
+  "js/kit/front.js", "js/kit/front-look.js",
+  // The front page's pictures (tools/front-pics).
+  "pics/g1-a-an.webp", "pics/g1-cap-names.webp", "pics/g1-cap-start.webp", "pics/g1-end-marks.webp", "pics/g1-i-me.webp", "pics/g1-mix.webp",
+  "pics/g1-montessori-adj.webp", "pics/g1-montessori-colors.webp", "pics/g1-montessori-nouns.webp", "pics/g1-montessori-verbs.webp",
+  "pics/g1-order-simple.webp", "pics/g1-plurals.webp", "pics/g1-spacing.webp", "pics/g2-abbrev-meet.webp", "pics/g2-commands-meet.webp",
+  "pics/g2-commas-dates.webp", "pics/g2-commas-series.webp", "pics/g2-complete-sentence.webp", "pics/g2-contractions.webp", "pics/g2-has-have.webp",
+  "pics/g2-irregular-intro.webp", "pics/g2-irregular-plurals.webp", "pics/g2-is-are.webp", "pics/g2-mix.webp", "pics/g2-montessori-adverbs.webp",
+  "pics/g2-montessori-colors.webp", "pics/g2-montessori-pronouns.webp", "pics/g2-order-medium.webp", "pics/g2-past-verbs.webp",
+  "pics/g2-proof-mark.webp", "pics/g2-proof-meet.webp", "pics/g2-proper-nouns.webp", "pics/g2-see-run.webp", "pics/g2-sentence-kinds.webp",
+  "pics/g3-abbrev-write.webp", "pics/g3-commas-address.webp", "pics/g3-commas-intro.webp", "pics/g3-comparatives.webp", "pics/g3-linking-meet.webp",
+  "pics/g3-linking-pick.webp", "pics/g3-mix.webp", "pics/g3-montessori-analysis.webp", "pics/g3-montessori-colors.webp",
+  "pics/g3-montessori-conjunctions.webp", "pics/g3-montessori-prepositions.webp", "pics/g3-order-complex.webp", "pics/g3-possessives.webp",
+  "pics/g3-proof-mark.webp", "pics/g3-proof-meet.webp", "pics/g3-proof-mix.webp", "pics/g3-quotations.webp", "pics/g3-subject-verb.webp",
+  "pics/g4-adj-adv.webp", "pics/g4-compound.webp", "pics/g4-homophones.webp", "pics/g4-mix.webp", "pics/g4-prepositional.webp",
+  "pics/g4-progressive-intro.webp", "pics/g4-relative.webp", "pics/g4-run-ons.webp", "pics/g4-subject-intro.webp", "pics/g5-commas.webp",
+  "pics/g5-complex.webp", "pics/g5-correlative.webp", "pics/g5-mix.webp", "pics/g5-perfect-intro.webp", "pics/g5-reflexive.webp",
+  "pics/g5-tense-shift.webp", "pics/g5-titles.webp", "pics/hero.webp", "pics/tool-copy.webp", "pics/tool-mat.webp", "pics/tool-sense.webp",
+  "pics/topic-1.webp", "pics/topic-2.webp", "pics/topic-3.webp", "pics/topic-4.webp", "pics/topic-5.webp",
 ];
 
 self.addEventListener("install", (e) => {

@@ -1,0 +1,263 @@
+# Brave Martyrs 3: Lucy of Syracuse. The harbor, Saint Agatha's tomb, the harbor again, heaven, and a December morning today.
+# An animated life story like saints-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# Her family, the pilgrimage and her gifts are an old story and are called that. No story about her eyes. The crown of candles is a much
+# later custom, so only the girl of that custom (saint-lucy-idle) and the thumbnail wear it.
+title: Saint Lucy, a Light for Jesus
+slug: saint-lucy-of-syracuse
+status: reviewed
+course: saints-martyrs-3d
+number: 3
+excerpt: >-
+  Lucy gave her riches to the poor, and she shines like a light for Jesus. For kids.
+watch_id: saint-lucy-of-syracuse
+kits: [believe, christmas, after-christmas, jesse-tree, places-bible, places-world, east, town, latin, places, the-cross, risen, ascension, pentecost, the-church, life-of-jesus, how-we-live, mercy, mary, heaven-home, doing-good, jesus-prayer, history, peter-paul, saints, brave-martyrs]
+kicker: Brave Martyrs · Saint 3
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    lucy: { speaker: "qwen:mary-magdalene", speed: 0.95 }
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a1a3a", "#c8543a", "#ffd9a0"]
+  lead: "Saint"
+  title: "Lucy"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-lucy-idle, size: 1.75, pos: [0, 0, 0.1], recolor: { "#ffd23a": "#ffcf6a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.2, 0, 0.1], face: 0.35, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f4f1e8", shoes: "#5a3b26" } }
+    - { figure: child-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#f4f1e8", shoes: "#5a3b26" } }
+stage:
+  set: lucy-harbor
+  cast:
+    lucy: { body: woman, figure: woman-veil-idle, mark: lucy, recolor: { "#f4efe6": "#f6e2b4" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#f4f1e8", belt: "#b8566e", shoes: "#3a2a20" } }
+    mother: { body: woman, figure: woman-veil-idle, mark: mother, recolor: { "#f4efe6": "#8a6aa0" }, look: { hair: "#6a5a50", eyes: "#2a1a10", skin: "#d0a070", dress: "#5a7a8a", belt: "#c8a050", shoes: "#3a2a20" } }
+    sailor: { body: man-beard, figure: man-beard-idle, mark: s2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+    trader: { body: man-beard, figure: joseph-idle, mark: s1, recolor: { "#b8863b": "#b8703a", "#3f6b4a": "#8a3a2a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+  away:
+    tomb:
+      set: agatha-tomb
+      cast:
+        lucy-t: { body: woman, figure: woman-veil-idle, mark: lucy-in, recolor: { "#f4efe6": "#f6e2b4" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#f4f1e8", belt: "#b8566e", shoes: "#3a2a20" } }
+        mother-t: { body: woman, figure: woman-veil-idle, mark: mother-in, recolor: { "#f4efe6": "#8a6aa0" }, look: { hair: "#6a5a50", eyes: "#2a1a10", skin: "#d0a070", dress: "#5a7a8a", belt: "#c8a050", shoes: "#3a2a20" } }
+        pilgrim-1: { body: woman, figure: woman-veil-idle, mark: v1, recolor: { "#f4efe6": "#c8846a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#7a6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        pilgrim-2: { body: old-man, figure: old-man-idle, mark: v2, look: { eyes: "#2a1a10", skin: "#d8b080", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+    giving:
+      set: lucy-harbor
+      cast:
+        lucy-g: { body: woman, figure: woman-veil-idle, mark: give, recolor: { "#f4efe6": "#f6e2b4" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#f4f1e8", belt: "#b8566e", shoes: "#3a2a20" } }
+        mother-g: { body: woman, figure: woman-veil-idle, mark: by, recolor: { "#f4efe6": "#8a6aa0" }, look: { hair: "#6a5a50", eyes: "#2a1a10", skin: "#d0a070", dress: "#5a7a8a", belt: "#c8a050", shoes: "#3a2a20" } }
+        boy-g: { body: child, figure: child-idle, mark: n1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#a8764a", shoes: "#5a3b26" } }
+        mum-g: { body: woman, figure: woman-veil-idle, mark: n2, recolor: { "#f4efe6": "#7a8a5a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#8a5a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        girl-g: { body: child-girl, figure: child-girl-idle, mark: n3, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e0b48c", dress: "#6a8a9a", shoes: "#5a3b26" } }
+        old-g: { body: old-man, figure: old-man-idle, mark: n4, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        gold: { kit: gold-bag, mark: give, hidden: true }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        lucy-h: { body: woman, figure: woman-veil-idle, mark: martyr, halo: add, recolor: { "#f4efe6": "#f6e2b4" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#f4f1e8", belt: "#b8566e", shoes: "#3a2a20" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        peter-h: { body: old-man, figure: saint-peter-idle, mark: h1, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        agnes-h: { body: woman, figure: saint-agnes-idle, mark: h3, halo: add, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+    december:
+      set: lucia-morning
+      cast:
+        lucia: { body: woman, figure: saint-lucy-idle, mark: lucia-in, bob: true, recolor: { "#ffd23a": "#ffcf6a" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e0b48c" } }
+        kid-1: { body: child-girl, figure: child-girl-idle, mark: c1, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f4f1e8", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: c2, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#f4f1e8", shoes: "#5a3b26" } }
+        dad: { body: man, figure: man-idle, mark: dad, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#7a3a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        mom: { body: woman, figure: woman-idle, mark: mom, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e0b48c", dress: "#4a6a8a", belt: "#3a4a6a", shoes: "#4a3020" } }
+      props:
+        light: { kit: light-candle, mark: candle }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Lucy of Syracuse
+  - id: lead-1
+    say: >-
+      On the island of Sicily, there is a city by the sea, called Syracuse. Long ago, a young woman named Lucy lived there. Lucy loved Jesus with all her heart. And do you know something nice about her name? It comes from a word that means light!
+    cues:
+      - { at: 0, camera: wide, card: none, sailor: arms-crossed, trader: hands-back, mother: hands-back }
+      - { at: Lucy loved, camera: lucy, lucy: pray }
+      - { at: It comes, lucy: stand, mother: { head: left } }
+
+  - id: name-q
+    say: "What does the word in Lucy's name mean? Water, light, or flower?"
+    ask:
+      choose:
+        - { text: "Water", say: "Water" }
+        - { text: "Light", say: "light" }
+        - { text: "Flower", say: "flower" }
+      answer: 2
+      recap: { say: "What does the word in Lucy's name mean? Water, light, or flower?", q: "What does the word in Lucy's name mean?" }
+    cues: []
+
+  # 2. Saint Agatha's tomb
+  - id: lead-2
+    say: >-
+      Light! An old story says that Lucy's mother was sick for many years. So they went on a trip together, to the tomb of another saint, named Agatha. Lucy said, Mother, let us pray here. Saint Agatha is with Jesus, and she will pray for us. They prayed and prayed. And Lucy's mother was healed!
+    voices: { "Mother, let us": lucy, "Saint Agatha is": lucy }
+    cues:
+      - { at: 0, go: tomb, camera: wide, mother-t: { eyes: sad }, pilgrim-1: pray, pilgrim-2: pray-standing }
+      - { at: So they, lucy-t: { walk: lucy }, mother-t: { walk: mother } }
+      - { at: Lucy said, camera: tomb, lucy-t: hold-low }
+      - { at: They prayed, lucy-t: pray, mother-t: pray }
+      - { at: And Lucy's mother, mother-t: { heal: true, pose: stand, eyes: normal }, lucy-t: stand }
+
+  - id: tomb-q
+    say: "What happened at Saint Agatha's tomb? They found gold, they got lost, or Lucy's mother was healed?"
+    ask:
+      choose:
+        - { text: "They found gold", say: "They found gold" }
+        - { text: "They got lost", say: "they got lost" }
+        - { text: "Lucy's mother was healed", say: "Lucy's mother was healed" }
+      answer: 3
+      recap: { say: "What happened at Saint Agatha's tomb? They found gold, they got lost, or Lucy's mother was healed?", q: "What happened at Saint Agatha's tomb?" }
+    cues: []
+
+  # 3. She gave her riches away
+  - id: lead-3
+    say: >-
+      Lucy's mother was healed! They were so thankful to God. The old story says that Lucy asked, Mother, may I give my riches to the poor? And her mother said yes! So Lucy gave her money to people who had nothing.
+    voices: { "Mother, may I": lucy }
+    cues:
+      - { at: 0, go: giving, camera: wide, mother-g: hands-back, old-g: hands-back, mum-g: stand }
+      - { at: Mother may, lucy-g: { head: right } }
+      - { at: And her, camera: lucy, show: gold, lucy-g: { pose: hold-low, head: ahead }, holds: { gold: lucy-g } }
+      - { at: her money, boy-g: hold-out }
+      - { at: money to, holds: { gold: boy-g } }
+
+  - id: riches-q
+    say: "What did Lucy do with her riches? She gave them to the poor, she hid them, or she threw them in the sea?"
+    ask:
+      choose:
+        - { text: "She gave them to the poor", say: "She gave them to the poor" }
+        - { text: "She hid them", say: "she hid them" }
+        - { text: "She threw them in the sea", say: "she threw them in the sea" }
+      answer: 1
+      recap: { say: "What did Lucy do with her riches? She gave them to the poor, she hid them, or she threw them in the sea?", q: "What did Lucy do with her riches?" }
+    cues: []
+
+  # 4. The light of the world
+  - id: lead-4
+    say: >-
+      She gave them to the poor! But in those days, the rulers were against the Christians. Lucy would not stop loving Jesus. So about the year 304, they had her killed. Someone who dies for Jesus is called a martyr. Now Lucy is with Jesus in heaven. He told his friends,
+    cues:
+      - { at: 0, camera: wide, lucy-g: hands-back, boy-g: hold-out, girl-g: stand }
+      - { at: Someone who, go: heaven, camera: wide, lucy-h: pray }
+
+  - id: quote-1
+    say: >-
+      You are the light of the world.
+    voices: { "You are": jesus }
+    quote: { cite: "Matthew 5:14", highlight: "light" }
+    cues:
+      - { at: 0, camera: card, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      When we love God, and when we share, his light shines in us! Lucy was a light like that.
+    cues:
+      - { at: 0, camera: card, lucy-h: stand }
+
+  - id: light-q
+    say: "What did Jesus say we are? The top of the mountain, the light of the world, or the king of the sea?"
+    ask:
+      choose:
+        - { text: "The top of the mountain", say: "The top of the mountain" }
+        - { text: "The light of the world", say: "the light of the world" }
+        - { text: "The king of the sea", say: "the king of the sea" }
+      answer: 2
+      recap: { say: "What did Jesus say we are? The top of the mountain, the light of the world, or the king of the sea?", q: "What did Jesus say we are?" }
+    cues: []
+
+  - id: custom
+    say: >-
+      The light of the world! Much later, people in Sweden began a beautiful custom for Saint Lucy's day. On a dark December morning, a girl comes in, all in white, with a crown of candles. She brings light to everyone!
+    cues:
+      - { at: 0, go: december, camera: wide, kid-1: hands-back, dad: arms-crossed, mom: hands-back }
+      - { at: On a dark, lucia: { walk: lucia } }
+      - { at: She brings, camera: lucia, kid-1: stand }
+
+  - id: candle-q
+    say: >-
+      Tap the candle!
+    ask:
+      tap: light.flame
+      q: Tap the candle!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? When we love God and share, his light shines in us."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: candle, kid-2: hands-back }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! In Byzantine churches and in the Latin Church, Saint Lucy's feast is December 13. Today, you can bring light to someone, too. Saint Lucy, pray for us!
+    cues:
+      - { at: 0, camera: wide, dad: hands-back, kid-2: stand, mom: stand }
+      - { at: Saint Lucy pray, kid-1: wave, kid-2: wave, mom: wave }
+
+sources:
+  - { id: mt5, label: "New American Bible (vatican.va): Matthew 5", url: "https://www.vatican.va/archive/ENG0839/__PVE.HTM" }
+  - { id: cathen, label: "Catholic Encyclopedia: St. Lucy", url: "https://www.newadvent.org/cathen/09414a.htm" }
+  - { id: vnews, label: "Vatican News: St. Lucy, Virgin and Martyr of Syracuse", url: "https://www.vaticannews.va/en/saints/12/13/st--lucy--virgin-and-martyr-of--syracuse.html" }
+  - { id: bose, label: "Monastery of Bose: Ecumenical Martyrology, December 13", url: "https://www.monasterodibose.it/en/prayer/ecumenical-martyrology/938-december/1355-december-13" }
+  - { id: nordiska, label: "Nordiska museet: Lucia", url: "https://www.nordiskamuseet.se/en/traditions-celebrations/lucia/" }
+
+claims:
+  - says: Lucy lived in Syracuse in Sicily, and her name shares its root with the word light.
+    in: [lead-1, name-q]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Lucy", text: "A virgin and martyr of Syracuse in Sicily" }
+      - { from: bose, cite: "Monastery of Bose, December 13", text: "her Latin name has the same root as the word" }
+  - says: The old story says her mother was healed at Saint Agatha's tomb.
+    in: [lead-2, tomb-q]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Lucy", text: "Eutychia was therefore persuaded to make a pilgrimage to Catania" }
+      - { from: vnews, cite: "Vatican News, St. Lucy", text: "Lucy prayed for her mother" }
+    note: "What Lucy says here is a short version of the old story, so it is not on a quote card."
+  - says: The old story says she gave her riches to the poor.
+    in: [lead-3, riches-q]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Lucy", text: "persuaded her mother to allow her to distribute a great part of her riches among the poor" }
+  - says: She died a martyr about the year 304.
+    in: [lead-4]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Lucy", text: "the place and time of her death can hardly be questioned" }
+      - { from: bose, cite: "Monastery of Bose, December 13", text: "Lucy of Syracuse (d. 304) martyr" }
+    note: "The Catholic Encyclopedia has 303, Bose and Vatican News 304, so the lesson says about."
+  - says: Jesus calls his friends the light of the world.
+    in: [quote-1, explain-4, light-q]
+    quotes:
+      - { from: mt5, cite: "Matthew 5:14", text: "You are the light of the world." }
+  - says: The girl in white with a crown of candles is a much later Swedish custom.
+    in: [custom]
+    quotes:
+      - { from: nordiska, cite: "Nordiska museet, Lucia", text: "a white-clad figure wearing a crown of candles" }
+  - says: Her feast is December 13 in Byzantine churches and in the Latin Church.
+    in: [goodbye]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Lucy", text: "whose feast is celebrated by Latins and Greeks alike on 13 December" }

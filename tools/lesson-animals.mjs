@@ -50,6 +50,9 @@ export function lessonAnimals() {
     // his sheep from the Diorama and Monastery Porter (his note on the lost sheep, Dec 21: use the good one, let it walk)
     "sheep-a": of(A("sheep-a"), walker(earsOut(A("sheep-a")), { hip: 1.75, tailFrom: -2.2 }), "walk", 0.115),
     "sheep-b": of(A("sheep-b"), walker(A("sheep-b"), { hip: 1.7, tailFrom: -2.2 }), "walk", 0.115),
+    // the creatures who come to Brother's party
+    ...Object.fromEntries([["goat-c", 0.115, 1.6], ["cow-b", 0.14, 1.8], ["dog-b", 0.1, 1.6], ["pig-a", 0.1, 1.2]].map(([id, unit, hip]) => [id, of(A(id), walker(A(id), { hip, tailFrom: -2.3 }), "walk", unit)])),
+    ...Object.fromEntries([["duck-c", 0.085], ["duck-b", 0.085], ["goose-b", 0.1], ["chicken-b", 0.085]].map(([id, unit]) => [id, of(A(id), plain(A(id)), "walk", unit)])),
     "rabbit-a": of(A("rabbit-a"), plain(A("rabbit-a")), "hop", 0.07),
     "rabbit-c": of(A("rabbit-c"), plain(A("rabbit-c")), "hop", 0.07),
     "bird-b": of(G("bird-b"), bird(G("bird-b")), "fly", 0.085),

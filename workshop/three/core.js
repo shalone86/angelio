@@ -232,6 +232,7 @@
 
   function compile(lesson) {
     const sections = [], cues = [], asks = [];
+    let loop = null;                                                   // a party (`loop: { song, bpm, beats }` on the last section): it plays round and round, on the beat
     const castNames = [...Object.keys((lesson.stage && lesson.stage.cast) || {}),
       ...Object.values((lesson.stage && lesson.stage.away) || {}).flatMap((a) => Object.keys(a.cast || {}))];
     let t = 0, recapAt = null;
@@ -243,7 +244,8 @@
       const kind = !A ? null : A.tap ? "tap" : A.build ? "build" : A.write ? "teach" : "choose";
       const n = kind === "build" ? A.build.length : kind === "tap" && Array.isArray(A.tap) ? A.tap.length : 1;   // tap: [a, b, b]: several taps, one after another
       const auto = A ? A.auto ?? 1.5 : 0, gap = A ? A.gap ?? 1.2 : 0;
-      const dur = A ? spoken + auto + (n - 1) * gap + (A.hold ?? 3) : Math.max(spoken + (s.pad ?? 0.5), s.hold ?? 0);
+      const dur = s.loop ? s.loop.beats * 60 / s.loop.bpm : A ? spoken + auto + (n - 1) * gap + (A.hold ?? 3) : Math.max(spoken + (s.pad ?? 0.5), s.hold ?? 0);
+      if (s.loop) loop = { ...s.loop, t0: t, t1: t + dur };
       const sec = { id: s.id, t0: t, t1: t + dur, words, spoken, audio: s.audio, say: s.say, quote: s.quote, src: s, recapOf: s.recapOf, speaks: (s.speaks || []).map(([a, b, who, as]) => [t + a, t + b, who, as]) };
       if (s.recap === "all") recapAt = t;
       if (A) {
@@ -278,7 +280,7 @@
       if (p && !(p in POSES) && !(p in MADE)) throw new Error(`"${name}: ${p}" in section "${c.from}": the poses are ${[...Object.keys(POSES), ...Object.keys(MADE)].join(", ")}.`);   // the made standing poses are cues too (they were refused here)
     }
     cues.sort((a, b) => a.t - b.t);
-    return { lesson, sections, cues, asks, duration: t, recapAt };
+    return { lesson, sections, cues, asks, duration: t, recapAt, loop };
   }
 
   /** `at:` is seconds into the section, "end", or a phrase from the voice (its first word's time). */
@@ -299,6 +301,53 @@
     return null;
   }
 
+  // ───────── metal: armor and blades that shine (his ask, Dec 23, 2026, after the Silver Foil cards of Saints Match) ─────────
+  // Blocks painted in one of these colors are metal; nothing else ever is, so skin, cloth and leather never shine and no
+  // older lesson changes. Bright bands slide over them as they turn, bob or walk, and each block tips the light a little
+  // differently, like hammered plate. [shine 0…1]; dark iron (mail) shines least.
+  const METALS = { "#c3cbd6": 1, "#a8b2bf": 0.9, "#8a94a2": 0.75, "#6f7885": 0.45, "#cf9752": 0.95, "#ad7b3b": 0.8, "#e9ba42": 1, "#c8992d": 0.85 };
+  const shineOf = (c) => METALS[String(c).toLowerCase().slice(0, 7)] || 0;
+  function metalMat(THREE, params) {
+    const mat = new THREE.MeshLambertMaterial(params);
+    mat.onBeforeCompile = (sh) => {
+      sh.vertexShader = "attribute vec4 metal;\nvarying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.vertexShader.replace("#include <fog_vertex>", `#include <fog_vertex>
+        vMetal = metal; vMetalN = inverseTransformDirection(transformedNormal, viewMatrix);
+        vec4 metalP = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          metalP = instanceMatrix * metalP;
+        #endif
+        vMetalP = (modelMatrix * metalP).xyz;`);
+      sh.fragmentShader = "varying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.fragmentShader.replace("#include <tonemapping_fragment>", `
+        if (vMetal.x > 0.01) {
+          vec3 mN = normalize(normalize(vMetalN) + vMetal.yzw * 0.16), mV = normalize(cameraPosition - vMetalP), mR = reflect(-mV, mN);
+          float mE = mR.x * 1.35 + mR.y * 0.75 + dot(vMetalP, vec3(1.1, 0.8, 0.5));
+          float mBand = smoothstep(-0.35, 0.95, cos(mE * 3.14159));                       // the soft light and dark of a room
+          float mStreak = pow(max(0.0, cos(mE * 2.6 + 0.9)), 18.0);                       // the bright line that slides
+          float mRim = pow(1.0 - max(dot(mN, mV), 0.0), 3.0);
+          vec3 mC = max(diffuseColor.rgb, vec3(0.02)), mLit = gl_FragColor.rgb;
+          float mShade = clamp(dot(mLit, vec3(0.34)) / dot(mC, vec3(0.34)), 0.0, 1.25);    // in shadow it shines less
+          vec3 mTint = mix(vec3(1.0), mC / max(mC.r, max(mC.g, mC.b)), 0.55);
+          vec3 mBase = mix(mLit, mC * mShade, 0.65);                                       // steel stays cool in warm light
+          float mLow = mix(0.5, 0.72, smoothstep(0.2, 0.6, mC.r - mC.b));                // gold and bronze stay warm in the dark bands
+          vec3 mOut = mBase * mix(mLow, 1.03, mBand) + mTint * mShade * (0.42 * mStreak + 0.12 * mRim);
+          mOut = mix(mOut, 1.0 - exp(-mOut * 1.9), 0.45);                                  // bright, but never a flat white
+          gl_FragColor.rgb = mix(mLit, mOut, vMetal.x);
+        }
+        #include <tonemapping_fragment>`);
+    };
+    mat.customProgramCacheKey = () => "angelio-metal";
+    return mat;
+  }
+  /** The metal blocks of one instanced mesh, by their colors in order; the mesh is left alone when it has none. */
+  function shineMetal(THREE, mesh, colors, params = {}) {
+    if (!colors.some(shineOf)) return mesh;
+    const a = new Float32Array(colors.length * 4);
+    colors.forEach((c, i) => { a[i * 4] = shineOf(c); for (let k = 1; k < 4; k++) a[i * 4 + k] = hash(i, k, 7) * 2 - 1; });
+    mesh.geometry = mesh.geometry.clone(); mesh.geometry.setAttribute("metal", new THREE.InstancedBufferAttribute(a, 4));
+    mesh.material = metalMat(THREE, { color: 0xffffff, ...params });
+    return mesh;
+  }
+
   // ───────── 2. the kit: a voxel sculptor ─────────
   class Vox {
     constructor() { this.m = new Map(); }
@@ -317,6 +366,7 @@
       });
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      if (!opts.material) shineMetal(THREE, mesh, list.map((c) => c[3]), opts.mat);
       mesh.castShadow = opts.shadow !== false; mesh.receiveShadow = true;
       return mesh;
     }
@@ -501,7 +551,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, walks: tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -510,9 +560,102 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, walks: tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
+    }
+
+    // Every candle gives light (his note, Dec 23: "the candles should always glow"): a soft warm glow on each small flame,
+    // whoever made it: a set's flame box, a candle built of voxels, or the candle in a server's hand (`flames`, voxFigure).
+    const wicks = [0, 1, 2].map(() => ({ mats: {} }));
+    // And every flame is alive (his note, Dec 23: "quasi-realistic flames on these candles with a glow fx", for all videos): the still
+    // flame block is taken away, and a flame made of tiny blocks of light burns in its place: blue at the wick, white-hot inside, orange
+    // at the edge, its tip leaning and leaping. Nothing to write in a kit: a flame box or flame voxels become this by themselves.
+    const fires = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => flameMat(THREE, i * 1.7, i < 5 ? 1 : 0)),   // the last five: wood and coals, no blue at the foot
+      unseen = new THREE.MeshBasicMaterial({ visible: false }), burning = [];
+    const kindle = (o, bottom, high, n) => {                             // bottom: where the wick is, in o's own space; high: how tall, in meters
+      const f = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), fires[n % 5 + (o.userData.flame ? 5 : 0)]), sz = o.getWorldScale(new THREE.Vector3());
+      f.position.set(...bottom); f.scale.set(high * 0.72 / sz.x, high / sz.y, 1 / sz.z);
+      f.userData.billboard = true; f.userData.ignoreBounds = true; f.userData.fire = true; f.castShadow = false; f.renderOrder = 2; o.add(f); burning.push(f); return f;
+    };
+    const lightCandles = (sc) => {
+      sc.updateMatrixWorld(true);
+      const lit = [], found = [], kindles = [], one = new THREE.Box3(), at = new THREE.Vector3(), M = new THREE.Matrix4(), col = new THREE.Color(), sz = new THREE.Vector3();
+      const warm = (c) => c.r > 0.95 && (c.g > 0.52 && c.g < 0.9 && c.b < 0.56 || /^ffe(2a0|6a8)$/.test(c.getHexString()));
+      sc.traverse((o) => { if (o.userData.billboard) lit.push(o.getWorldPosition(new THREE.Vector3())); });
+      sc.traverse((o) => {
+        if (o.userData.flames) {   // a candle in a server's hand, a crown of candles: its flame block becomes warm wax, and the flame burns on top of it
+          const V = o.geometry.parameters.width, s = V * 1.06, k = o.getWorldScale(sz).y;
+          for (const f of o.userData.flames) {
+            const b = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), new THREE.MeshBasicMaterial({ color: "#ffdf9e" })); b.position.set(...f); b.userData.ignoreBounds = true; o.add(b);
+            const top = [f[0], f[1] + V * 0.5, f[2]]; kindles.push([o, top, V * 1.7 * k]); found.push([o, [f[0], f[1] + V, f[2]], 0.8]);
+          } return; }   // his drawn flame, burning
+        if (!o.isMesh || !o.material?.color) return;
+        // a small flame made of voxels of light, whoever made it: warm, all of it, and taller than it is wide
+        if (o.material.isMeshBasicMaterial && !o.userData.billboard && o.geometry.type !== "PlaneGeometry" && !o.userData.stayFlame) {
+          const c = o.instanceColor || (o.material.vertexColors && o.geometry.attributes.color);
+          if (c && c.count <= 6000) {
+            let B = new THREE.Box3(); o.geometry.computeBoundingBox();
+            if (o.isInstancedMesh) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); B.union(one.copy(o.geometry.boundingBox).applyMatrix4(M)); } else B = o.geometry.boundingBox;
+            const k = o.getWorldScale(sz).y, w = (B.max.x - B.min.x) * sz.x, h = (B.max.y - B.min.y) * k; let all = h > 0.02 && h < 0.2 && w < 0.14 && h > w * 0.9;
+            for (let i = 0; all && i < c.count; i++) all = c.getX(i) > 0.9 && c.getY(i) > 0.4 && c.getZ(i) < c.getX(i) && c.getX(i) >= c.getY(i);
+            if (all) { kindles.push([o, [(B.min.x + B.max.x) / 2, B.min.y, (B.min.z + B.max.z) / 2], h * 1.35, true]); found.push([o, [(B.min.x + B.max.x) / 2, (B.min.y + B.max.y) / 2, (B.min.z + B.max.z) / 2], clamp(h * 6, 0.24, 0.6)]); return; }
+          }
+        }
+        if (o.isInstancedMesh) {                                          // a candle in one piece of voxels: its flame voxels, by their color
+          if (!o.instanceColor || o.count > 9000 || o.userData.headPivot) return;
+          const V = o.geometry.parameters?.width ?? 1; if (V > 0.05) return;
+          const spots = [], key = (x, y, z) => [x, y, z].map((q) => Math.round(q / V * 2)).join(), other = new Set(), mine = [];
+          for (let i = 0; i < o.count; i++) { col.fromArray(o.instanceColor.array, i * 3); if (FLAMES.has(col.getHexString())) mine.push(i); }
+          if (!mine.length) return;
+          for (let i = 0; i < o.count; i++) { col.fromArray(o.instanceColor.array, i * 3); if (FLAMES.has(col.getHexString())) continue; o.getMatrixAt(i, M); at.setFromMatrixPosition(M); other.add(key(at.x, at.y, at.z)); }
+          for (const i of mine) { col.fromArray(o.instanceColor.array, i * 3);  o.getMatrixAt(i, M); at.setFromMatrixPosition(M); if ([[V, 0], [-V, 0], [0, V], [0, -V]].some(([a, b]) => other.has(key(at.x + a, at.y, at.z + b)))) continue;   // the middle of a flower
+            const s = spots.find((q) => Math.hypot(q.x - at.x, q.z - at.z) < V * 3.1 && Math.abs(q.y - at.y) < V * 5); if (!s) { spots.push(at.clone()); at.is = [i]; spots[spots.length - 1].is = [i]; spots[spots.length - 1].lo = spots[spots.length - 1].hi = at.y; } else { s.is.push(i); s.lo = Math.min(s.lo, at.y); s.hi = Math.max(s.hi, at.y); } }
+          if (spots.length <= 24) for (const p of spots) {
+            found.push([o, p.toArray(), 0.4]);
+            const k = o.getWorldScale(sz).y; kindles.push([o, [p.x, p.lo - V / 2, p.z], Math.max((p.hi - p.lo + V) * 1.75, V * 3.4) * k]);
+            for (const i of p.is) { o.getMatrixAt(i, M); at.setFromMatrixPosition(M); o.setMatrixAt(i, M.makeScale(0, 0, 0).setPosition(at)); } o.instanceMatrix.needsUpdate = true;
+          }
+          return;
+        }
+        if (o.userData.flame) { o.geometry.computeBoundingBox(); const B = o.geometry.boundingBox; kindles.push([o, [0, B.min.y, 0], o.userData.flame, true]); if (o.userData.flame > 0.35) found.push([o, [0, 0.08, 0], o.userData.flame * 2.4]); return; }   // a kit says how tall its flame is (a fire bowl)
+        const g = o.geometry.parameters; if (o.geometry.type !== "BoxGeometry" || !g || !warm(o.material.color)) return;
+        const e = o.material.emissive; if (!o.material.isMeshBasicMaterial && !(e && e.r > 0.5)) return;
+        o.getWorldScale(sz); const w = g.width * sz.x, h = g.height * sz.y;
+        if (h > w && (w <= 0.09 && h <= 0.13 || w <= 0.13 && h <= 0.21 && o.material.color.getHexString() === "ffb347")) { found.push([o, [0, 0, 0], clamp(h * 7.5, 0.24, 0.6)]); kindles.push([o, [0, -g.height / 2, 0], h * 1.9, true]); }
+      });
+      // one flame to a wick: a flame drawn as two or three boxes, one inside the other, becomes a single tall one
+      const spotOf = ([o, p]) => new THREE.Vector3(...p).applyMatrix4(o.matrixWorld), lone = [];
+      for (const k of kindles.sort((a, b) => b[2] - a[2])) {
+        const w = spotOf(k), near = lone.find((q) => Math.hypot(q.w.x - w.x, q.w.z - w.z) < 0.022 && Math.abs(q.w.y - w.y) < 0.09);
+        if (near) { if (k[3]) k[0].material = unseen; } else lone.push({ w, k });
+      }
+      lone.map((q) => q.k).forEach(([o, p, high, box], i) => { const f = kindle(o, p, high, i); if (box) { f.userData.was = o.material; o.material = unseen; } });
+      found.forEach(([o, p, size], i) => {
+        at.set(...p).applyMatrix4(o.matrixWorld); if (lit.some((q) => q.distanceTo(at) < 0.16)) return;   // this one glows already
+        const W = wicks[i % 3], k = size.toFixed(2), first = !W.mats[k], g = first ? glow("#ffb347", size) : new THREE.Mesh(new THREE.PlaneGeometry(size, size), W.mats[k]);
+        if (first) W.mats[k] = g.material;
+        g.userData.billboard = true; g.userData.ignoreBounds = true; g.userData.candle = true; g.castShadow = false;
+        o.getWorldScale(sz); g.position.set(...p); g.scale.set(1 / sz.x, 1 / sz.y, 1 / sz.z); o.add(g);
+      });
+    };
+    for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) lightCandles(sc);
+    const flicker = (idle) => { for (const m of fires) m.uniforms.t.value = idle; for (const f of burning) { const m = f.userData.was; if (m) f.visible = m.visible !== false && !(m.transparent && m.opacity < 0.05); } wicks.forEach((w, i) => { for (const m of Object.values(w.mats)) m.uniforms.amt.value = 0.85 + Math.sin(idle * (7 + i * 1.3) + i * 2.1) * 0.06 + Math.sin(idle * 2.3 + i) * 0.04; }); };
+
+    // `gear: [roman-spear, roman-scutum]` on a cast entry: what a soldier carries, for as long as the lesson lasts. Each is a
+    // prop with a `gear` ({ hand: "weapon" | "shield", grip: how high up it he holds it }); his figure needs a hand held out
+    // (an `-armed-idle` figure). The weapon stands in his right hand, the shield hangs before his left arm; both ride along.
+    for (const [name, a] of Object.entries(cast)) for (const kit of [].concat(a.spec.gear || [])) {
+      if (!a.wear || !PROPS[kit]?.gear) throw new Error(`${name} can't carry "${kit}": gear is one of ${Object.keys(PROPS).filter((k) => PROPS[k].gear).join(", ")}.`);
+      a.wear(PROPS[kit](THREE, { glow, Vox, tint, makeCanvas, spec: {} }).group, PROPS[kit].gear);
+    }
+
+    // `gear: [roman-spear, roman-scutum]` on a cast entry: what a soldier carries, for as long as the lesson lasts. Each is a
+    // prop with a `gear` ({ hand: "weapon" | "shield", grip: how high up it he holds it }); his figure needs a hand held out
+    // (an `-armed-idle` figure). The weapon stands in his right hand, the shield hangs before his left arm; both ride along.
+    for (const [name, a] of Object.entries(cast)) for (const kit of [].concat(a.spec.gear || [])) {
+      if (!a.wear || !PROPS[kit]?.gear) throw new Error(`${name} can't carry "${kit}": gear is one of ${Object.keys(PROPS).filter((k) => PROPS[k].gear).join(", ")}.`);
+      a.wear(PROPS[kit](THREE, { glow, Vox, tint, makeCanvas, spec: {} }).group, PROPS[kit].gear);
     }
 
     // the parts a cue can turn on: "wreath.candle1", "window.dawn"
@@ -535,7 +678,7 @@
       const a = cast[name];
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
-      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || "normal";
+      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || "normal", healAt = null, burnAt = null;
       let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
       for (const c of tl.cues) {
         if (c.t > t) break;
@@ -545,6 +688,8 @@
         if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
         if (v.eyes != null) eyeLook = v.eyes;                            // `eyes: sad` (a tear runs down), `eyes: normal`
+        if (v.burned) burnAt = c.t;                                      // `burned: true`: his face turns red, until he is healed
+        if (v.heal) healAt = c.t;                                        // `heal: true`: he is healed now (healing)
         if (v.head != null) { const k = smooth((c.t - headAt) / 0.5); headFrom = [lerp(headFrom[0], head[0], k), lerp(headFrom[1], head[1], k)]; head = HEADS[v.head] ?? (Array.isArray(v.head) ? v.head : [0, 0]); headAt = c.t; }
         else if (v.walk && (head[0] || head[1])) { headFrom = head; head = [0, 0]; headAt = c.t; }     // walking: eyes front again
         else if (v.walk && tilt !== 0) { tiltFrom = tilt; tilt = 0; tiltAt = c.t; }
@@ -568,7 +713,7 @@
         }
       }
       const hk = smooth((t - headAt) / 0.5);
-      return { pos, face, pose, prev, poseAt, walk, eyes: eyeLook, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
+      return { pos, face, pose, prev, poseAt, walk, eyes: eyeLook, healAt, red: burnAt == null ? 0 : smooth(clamp((t - burnAt) / 0.8)) * (healAt >= burnAt && healAt != null ? 1 - smooth(clamp((t - healAt - 0.6) / 1.6)) : 1), tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
     }
 
     /** Everything that depends on t (and only on t). */
@@ -617,7 +762,7 @@
     };
     let still = false;
     function update(t, idle = t) {
-      const st = state(t);
+      const st = state(t); flicker(idle);
       // camera: ease from the last shot to this one
       const here = st.place ? away[st.place] : null;
       active = here ? here.scene : scene;
@@ -625,7 +770,8 @@
       camera.position.copy(tmpA.fromArray(A.pos).lerp(tmpB.fromArray(B.pos), k));
       const look = tmpA.fromArray(A.look).lerp(tmpB.fromArray(B.look), k);
       // a slow drift so held shots breathe (a pure function of t)
-      camera.position.x += Math.sin(t * 0.21) * 0.03; camera.position.y += Math.sin(t * 0.17) * 0.015;
+      const drift = set.still ? 0 : tl.loop ? idle : t;                 // (a party: by the clock that never jumps back; `still`: a child who asked for less motion)
+      camera.position.x += Math.sin(drift * 0.21) * 0.03; camera.position.y += Math.sin(drift * 0.17) * 0.015;
       camera.lookAt(look);
       // props appearing (a little pop) or hidden, pieces placed, the board written, pictures shown
       for (const [name, p] of Object.entries(props)) {
@@ -653,12 +799,14 @@
         else if (a.spec.hidden) vis = at != null ? clamp((t - at) / (st.swap[name] ? 0.45 : 0.7)) : 0;
         a.group.visible = vis > 0;
         const s = actorAt(name, t);
+        if (tl.loop && set.direct) set.direct(name, s, tl, t, a);          // a party: the set says where everybody is and how they dance (kits/party-pray.js)
         a.group.position.set(s.pos[0], s.pos[1] ?? 0, s.pos[2]);
         a.group.rotation.order = "YXZ";
         a.group.rotation.y = s.face;
         a.group.rotation.x = s.tilt || 0;
+        if (tl.loop) a.group.rotation.z = s.roll || 0;                     // swaying from side to side
         a.group.scale.setScalar(vis >= 1 ? 1 : st.swap[name] && at >= 0 ? 0.5 + 0.5 * smooth(vis) : Math.max(0.02, smooth(vis)));
-        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev, t - s.poseAt, Object.values(st.holds).some((h) => h.who === name));
+        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, s.clock ?? idle, s.prev, t - s.poseAt, s.carrying || Object.values(st.holds).some((h) => h.who === name));
         const sway = still || a.spec.head === false ? 0 : 1;
         // Standing still (his picks, Dec 21, 2026), all from the clock, each person at his own moment: he breathes
         // (children a little faster); standing, he leans his weight to one side now and then; and, sparingly ("not to
@@ -679,7 +827,9 @@
         if (a.setHead) a.setHead(s.head[0] + glance[0] + thinkK * THINK_HEAD[0] + sway * Math.sin(idle * 0.5 + id) * 0.03, s.head[1] + glance[1] + thinkK * THINK_HEAD[1] + sway * Math.sin(idle * 0.31 + id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
         // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
         if (a.eyes) a.eyes(s.eyes, idle);
+        if (a.redden) a.redden(s.red);
         if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
+        if (s.healAt != null || a.healing) (a.healing ??= healing(THREE, a, glow)).tick(s.healAt == null ? -1 : t - s.healAt);
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
       // glows always face the camera
@@ -691,9 +841,13 @@
       }
       for (const [thing, h] of Object.entries(st.holds)) {
         const obj = props[thing]?.group ?? (here ? here.set.held?.[thing] : null) ?? set.held?.[thing];
+        // put down again (`userData.back`): from the hands back to where it lies, the way it came
+        if (obj?.parent && !h.who && obj.userData.back && obj.userData.rest && h.from && cast[h.from]?.hand && (cast[h.from].place ?? null) === (st.place ?? null) && t - h.at < 0.8) {
+          const k = smooth((t - h.at) / 0.8), lay = obj.quaternion.clone(), on = onHand(obj, cast[h.from], tmpA); on.lerp(tmpB.set(...obj.userData.rest), k); obj.quaternion.slerp(lay, k); obj.position.copy(obj.parent.worldToLocal(on)); continue;
+        }
         if (!obj?.parent || !h.who || !cast[h.who]?.hand) continue;
         const lay = obj.quaternion.clone(), on = onHand(obj, cast[h.who], tmpA), k = smooth((t - h.at) / 0.8), way = obj.quaternion.clone();
-        if (h.from && cast[h.from]?.hand && k < 1) { const [up, fwd] = obj.userData.arc || [0.12, 0], s = Math.sin(k * Math.PI); on.lerp(onHand(obj, cast[h.from], tmpB), 1 - k); on.y += s * up; on.z += s * fwd; obj.quaternion.slerp(way, k); }   // `arc`: how it swings from hand to hand, up and toward us
+        if (h.from && cast[h.from]?.hand && k < 1 && cast[h.from].place === cast[h.who].place) { const [up, fwd] = obj.userData.arc || [0.12, 0], s = Math.sin(k * Math.PI); on.lerp(onHand(obj, cast[h.from], tmpB), 1 - k); on.y += s * up; on.z += s * fwd; obj.quaternion.slerp(way, k); }   // `arc`: how it swings from hand to hand, up and toward us. Only between people in the same place: it never flies in from another scene
         if (!h.from && obj.userData.rest && k < 1) { on.lerp(tmpB.set(...obj.userData.rest), 1 - k); if (obj.userData.arc) { const s = Math.sin(k * Math.PI); on.y += s * obj.userData.arc[0]; on.z += s * obj.userData.arc[1]; } if (obj.userData.turn != null) obj.quaternion.copy(lay).slerp(way, k); }   // picked up from where it lies
         obj.position.copy(obj.parent.worldToLocal(on));
       }
@@ -798,7 +952,7 @@
       return [...found.values()];
     }
 
-    return { THREE, get scene() { return active; }, home: scene, away, camera, timeline: tl, update, state, target, anchor, speaker, cast, props, glowMats, images, collisions };
+    return { THREE, burning, get scene() { return active; }, home: scene, away, camera, timeline: tl, update, state, target, anchor, speaker, cast, props, glowMats, images, collisions };
   }
 
   // ───────── 4. a stand-in person (until his <body>-poses.vox is loaded) ─────────
@@ -945,6 +1099,7 @@
   // is his right arm, mirrored for the left. Plane 0 is the body's, 1 the face's (just in front of the chest), -1 behind
   // the back. Kind: s sleeve, h hand. `3`: grown-ups (sleeve, sleeve, hand); `2`: children (sleeve, hand).
   // No hand on hip (he said no), and never a hand on the face: skin on skin disappears, so the thinking hand sits under the chin.
+  const FLAMES = new Set(["ffb347", "ff9a2a", "ffb03a", "ffcf6a"]);        // the flame colors of candles made of voxels (lightCandles)
   const MADE = {
     pockets: { trousers: true, 3: { both: [[-2, 0, 0, "s"], [-2, -1, 0, "s"]] }, 2: { both: [[-2, 0, 0, "s"]] } },   // the hands are in the trousers: not in a dress
     "hands-back": { 3: { both: [[-2, 0, 0, "s"], [-2, -1, -1, "s"], [-1, -2, -1, "h"]] }, 2: { both: [[-2, 0, 0, "s"], [-1, -1, -1, "h"]] } },
@@ -957,7 +1112,11 @@
     "hold-out": { 3: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 0, 2, "h"]] }, 2: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 0, 2, "h"]] } },
     // the same one row lower, for a woman whose hair or veil hangs in front of her shoulders (`hold-out` is refused there)
     "hold-low": { 3: { both: [[-2, 0, 0, "s"], [-2, -1, 0, "s"], [-2, -1, 1, "s"], [-2, -1, 2, "h"]] } },
+    // the same, lifted high for everyone to see (the priest with the Host, then the chalice). From `hold-out` to `hold-high` and back the hands go up and down smoothly
+    "hold-high": { 3: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 1, 2, "s"], [-2, 2, 2, "h"]] } },
   };
+  const HANDS_AT = { "hold-out": 3, "hold-low": 4, "hold-high": 0 };      // rows under his eyes: where the held thing's hands are
+
   // A beard covers the place under the chin (the pose was refused, so a bearded man just stood): his hand is on the beard.
   const BEARD_THINK = { R: [[-2, 0, 0, "s"], [-1, -1, 1, "s"], [-1, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "h"]] };
   // The same for hands joined in prayer: a bearded man's sleeves come in under his beard, his hands just in front (his note, Dec 21).
@@ -984,10 +1143,13 @@
     if (P.trousers && M.has(key(cX, Math.min(...cells.map((c) => c[1])), zb))) return null;
     const sides = spec.both ? [[-1, spec.both], [1, spec.both.map(([dx, ...r]) => [-dx, ...r])]] : [[-1, spec.R], [1, spec.L]].filter((x) => x[1]);
     for (const [s] of sides) for (const c of arms[s]) M.delete(key(c[0], c[1], c[2]));
+    // the sleeve is the robe's color, the one right above his hand: the gold trim on the Mass priest's shoulder, seen on one
+    // frame only, made his arms blink green and gold (his note, Dec 23). A bare forearm keeps the sleeve above it.
+    const sleeve = {}; for (const s of [-1, 1]) sleeve[s] = last === 2 && low(arms[s][1]) !== low(arms[s][2]) ? arms[s][1] : arms[s][0];
     for (const [s, pts] of sides) for (const [dx, dy, pl, kind] of pts) {
       const x = cX + dx, y = sh + dy, z = zb + pl, k = key(x, y, z);
       if (M.has(k)) return null;
-      M.set(k, [x, y, z, ...(kind === "h" ? arms[s][last] : arms[s][0]).slice(3)]);
+      M.set(k, [x, y, z, ...(kind === "h" ? arms[s][last] : sleeve[s]).slice(3)]);
     }
     return [...M.values()];
   }
@@ -1010,7 +1172,7 @@
       const cover = Object.keys(n).sort((p, q) => n[q] - n[p])[0] || "", skin = new Set();
       for (const e of split.head) if (low(e) === ec) for (const c of split.head) if (c[1] === e[1] - 1 && c[0] === e[0] && c[2] === e[2]) skin.add(low(c));
       const r = parseInt(cover.slice(1, 3), 16), g = parseInt(cover.slice(3, 5), 16), bl = parseInt(cover.slice(5, 7), 16);
-      const none = skin.has(cover) || cover === ec || (r > 180 && g > 130 && bl < 110);
+      const none = skin.has(cover) || cover === ec || !!shineOf(cover) || (r > 180 && g > 130 && bl < 110);
       if (!beardOnly) hc = none ? "" : cover;
       else if (!none && split.head.some((c) => low(c) === cover && c[1] < eyeY)) hc = cover;
     }
@@ -1059,16 +1221,18 @@
   // His halo: 37 blocks of this gold behind a head (Mary's 3 gold blocks are her trim, and a held baby's 24 are blanket or trim).
   const HALO = "#ffd75e", hasHalo = (cells) => cells.filter((c) => String(c[3]).toLowerCase() === HALO).length >= 30;
   /** A halo is light, not a block: see-through, its own light (no shade on it), brightest by the head and fainter toward
-   *  the edge. One skin, and its depth goes first, so no walls show inside. Lessons and thumbnails both draw it with this. */
+   *  the edge. One skin, and its depth goes first, so no walls show inside. Lessons and thumbnails both draw it with this.
+   *  "Shining gold", his pick in the halo workshop (Dec 23): a bright band slides over the gold with time and as the head turns. */
+  const haloClock = { value: 0 };
   function haloLight(THREE, cells, V) {
     const geo = skinOf(THREE, cells, V).geo, g = new THREE.Group(), xs = cells.map((c) => c[0]), ys = cells.map((c) => c[1]);
     const mid = (a) => (Math.min(...a) + Math.max(...a)) / 2 * V, r = (Math.max(...xs) - Math.min(...xs) + 1) / 2 * V;
     const depth = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 }));
     const light = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-      uniforms: { mid: { value: new THREE.Vector2(mid(xs), mid(ys)) }, r: { value: r } }, transparent: true, depthWrite: false, premultipliedAlpha: true,
-      vertexShader: "varying vec3 vP; varying vec3 vN; void main(){ vP = position; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-      // adds light and covers only a little, so what is behind it shows through
-      fragmentShader: "uniform vec2 mid; uniform float r; varying vec3 vP; varying vec3 vN; void main(){ float d = clamp(length(vP.xy - mid) / (r * 1.15), 0.0, 1.0); float k = mix(0.78, 0.3, smoothstep(0.35, 1.0, d)) * (abs(vN.z) > 0.5 ? 1.0 : 0.8); vec3 c = mix(vec3(1.0, 0.95, 0.68), vec3(1.0, 0.82, 0.36), d); gl_FragColor = vec4(c * k, k * 0.72); }",
+      uniforms: { mid: { value: new THREE.Vector2(mid(xs), mid(ys)) }, r: { value: r }, t: haloClock }, transparent: true, depthWrite: false, premultipliedAlpha: true,
+      vertexShader: "varying vec3 vP; varying vec3 vN; varying float vT; void main(){ vP = position; vN = normal; vec4 w = modelMatrix * vec4(position,1.0); vec3 n = normalize(mat3(modelMatrix) * vec3(0.0,0.0,1.0)), v = normalize(cameraPosition - w.xyz); vT = n.x * 1.45 + n.y * 1.15 + (v.x + v.y) * 0.35; gl_Position = projectionMatrix * viewMatrix * w; }",
+      // adds light and covers it like gold, but fades toward the edge, so what is behind it still shows through
+      fragmentShader: "uniform vec2 mid; uniform float r, t; varying vec3 vP; varying vec3 vN; varying float vT; void main(){ vec2 p = (vP.xy - mid) / r; float d = clamp(length(p) / 1.15, 0.0, 1.0), k = mix(0.78, 0.3, smoothstep(0.35, 1.0, d)) * (abs(vN.z) > 0.5 ? 1.0 : 0.8), e = (p.x + p.y * 0.7) * 2.2 + vT * 3.0 + t * 0.9, s = pow(max(0.0, cos(e)), 10.0), b = smoothstep(-0.5, 1.0, cos(e * 0.5 + 0.6)); vec3 c = mix(vec3(0.96, 0.66, 0.2), vec3(1.0, 0.9, 0.52), b) + vec3(1.0, 0.96, 0.82) * s * 0.75; k = min(1.3, k * (1.1 + 0.25 * s)); gl_FragColor = vec4(c * k, min(1.0, k * 0.98)); }",
     }));
     depth.renderOrder = 1.9; light.renderOrder = 2; depth.userData.ignoreBounds = light.userData.ignoreBounds = true;
     g.add(depth, light); return g;
@@ -1182,6 +1346,15 @@
         if (e.tear) { e.tear.visible = sadNow; if (sadNow) { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
       }
     }
+    // His face turns red and back (his note, Dec 24: the emperor's burned face): k 0 (his own skin) to 1 (red). Only the head's skin.
+    const faces = [], RED = new THREE.Color("#d8261c"), own = new THREE.Color(opts.skin || "#e0b080"), now = new THREE.Color(); let redNow = 0;
+    function redden(k) {
+      if (k <= 0 && !redNow) return;
+      redNow = k > 0 ? k : 0; now.copy(own).lerp(RED, 0.72 * redNow);
+      for (const f of faces) { for (const j of f.idx) f.mesh.setColorAt(j, now); f.mesh.instanceColor.needsUpdate = true; }
+      for (const e of eyeList) if (e.mode) { for (const j of e.idx) e.mesh.setColorAt(j, now); e.mesh.instanceColor.needsUpdate = true; }
+      for (const l of lids) l.material.color.copy(now).multiplyScalar(0.86);
+    }
     /** Blink: k 0 (open) to 1 (shut); the lid comes down from the top of the eye and covers the shine. */
     function blink(k) { for (const e of eyeList) if (e.mode) e.sad.visible = k < 0.5; for (const l of lids) { const u = l.userData; l.visible = k > 0.02; if (l.visible) { l.scale.set(u.w, u.h * k, 1); l.position.y = u.top - u.h * k / 2; } } }
     const build = (f0, i) => {
@@ -1211,8 +1384,9 @@
       if (split) {
         const hm = new THREE.InstancedMesh(geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }), split.head.length), piv = new THREE.Group();
         piv.position.set(0, split.neck * V, split.mid * V);
+        if (opts.skin) { const idx = split.head.flatMap((c, j) => (String(c[3]).toLowerCase() === String(opts.skin).toLowerCase() ? [j] : [])); if (idx.length) faces.push({ mesh: hm, idx }); }
         split.head.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - split.neck) * V, (z - split.mid) * V); hm.setMatrixAt(j, m4); hm.setColorAt(j, col.set(c)); });
-        split.mesh = hm; hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); if (opts.angel) hm.add(angelDepth(THREE, hm)); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V; piv.userData.wide = split.wide / 2 * V; piv.userData.z = piv.position.z; piv.userData.V = V;
+        if (!opts.angel) shineMetal(THREE, hm, split.head.map((c) => c[3])); split.mesh = hm; hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); if (opts.angel) hm.add(angelDepth(THREE, hm)); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V; piv.userData.wide = split.wide / 2 * V; piv.userData.z = piv.position.z; piv.userData.V = V;
       }
       if (split) {                                                      // what breathes (the two rows under the neck) and what hair may move
         const big = tall > 12 ? 2 : 1, plan = hairPlan(split, opts.hair, big, opts.eyes), hair = plan.some((h) => h.m || h.up) ? plan : [], mine = new Set(hair.filter((h) => !h.head).map((h) => h.j));
@@ -1237,10 +1411,16 @@
         mesh.userData.chest = torso.map((c, j) => [j, c]).filter(([j, c]) => c[1] > split.neck - 2 * big && !mine.has(j));
       }
       if (!lie) eyeParts(drawCells, split, mesh);
+      const on = new Map(drawCells.map((c) => [`${c[0]},${c[1]},${c[2]}`, String(c[3]).toLowerCase()])), wick = drawCells.filter((c) => /^#ff(6666|8c00)$/i.test(c[3]) && on.get(`${c[0]},${c[1] - 1},${c[2]}`) === "#ffff33" && !on.has(`${c[0]},${c[1] + 1},${c[2]}`));
+      if (wick.length) mesh.userData.flames = wick.map((c) => [c[0] * V, c[1] * V, c[2] * V]);   // the candle in his hand (server-candle): it glows
+      const crown = split ? drawCells.filter((c) => String(c[3]).toLowerCase() === "#ffcf6a" && on.get(`${c[0]},${c[1] - 1},${c[2]}`) === "#fffdf2" && !on.has(`${c[0]},${c[1] + 1},${c[2]}`)) : [];
+      if (crown.length) split.mesh.userData.flames = crown.map((c) => [c[0] * V, (c[1] - split.neck) * V, (c[2] - split.mid) * V]);   // a crown of candles (saint-lucy) glows and turns with her head
+      { const E = drawCells.filter((c) => String(c[3]).toLowerCase() === eyeCol); if (E.length) mesh.userData.mid = E.reduce((a, c) => a + c[0], 0) / E.length * V; }   // the middle of his face
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
       if (cen) mesh.userData.censer = [cen[0] * V, (cen[1] + 0.6) * V, cen[2] * V];
       torso.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
+      if (!opts.angel) shineMetal(THREE, mesh, torso.map((c) => c[3]));
       for (const h of mesh.userData.hair || []) h.hide();             // the skin draws these
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
       if (opts.angel) mesh.add(angelDepth(THREE, mesh));
@@ -1277,7 +1457,7 @@
     }
     // his made standing poses (MADE), from his stand frame, and from his idle frame too where its arms allow, so a
     // posed person still bobs (he kept his bob, Dec 21), a child too
-    const made = {}, bySheet = poses?.sheet?.[0]?.length, standCells = bySheet ? poses.sheet[0] : frames[0], idleCells = bySheet ? poses.sheet[1] : frames[1];
+    const made = {}, carry = {}, bySheet = poses?.sheet?.[0]?.length, standCells = bySheet ? poses.sheet[0] : frames[0], idleCells = bySheet ? poses.sheet[1] : frames[1];
     if (!lie) for (const id of Object.keys(MADE)) {
       let f = madeFrame(standCells, id, opts.eyes); const beard = (!f && BEARDED[id]) || null;
       if (beard) f = madeFrame(standCells, id, opts.eyes, null, beard);
@@ -1287,25 +1467,35 @@
       if (f && !f1) f1 = bobOf(f, opts.eyes, grownUp(standCells, opts.eyes));   // still nothing: made from the pose itself
       if (f) {
         const m = build(f, 1); made[id] = [m, f1 ? build(f1, 1) : m];
-        if (id === "hold-out" && opts.walks && !opts.angel) { const a = strideOf(f, opts.eyes, -1), b = strideOf(f1 || f, opts.eyes, 1); if (a && b) made["carry"] = [build(a, 1), build(b, 1)]; }   // walking with something in his hands
+        if ((id === "hold-out" || id === "hold-low") && opts.walks && !opts.angel) { const a = strideOf(f, opts.eyes, -1), b = strideOf(f1 || f, opts.eyes, 1); if (a && b) carry[id] = [build(a, 1), build(b, 1)]; }   // walking with something in his hands
         // the thing he holds is between his two hands, and dips with them
-        if (id === "hold-out" || id === "hold-low") [f, f1].forEach((g, i) => { const E = (g || []).filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()); if (E.length) made[id][i].userData.hand = [E.reduce((a, c) => a + c[0], 0) / E.length * V, (Math.max(...E.map((c) => c[1])) - (id === "hold-low" ? 4 : 3)) * V, (Math.max(...E.map((c) => c[2])) + 0.5) * V]; });
+        if (id in HANDS_AT) [f, f1].forEach((g, i) => { const E = (g || []).filter((c) => String(c[3]).toLowerCase() === String(opts.eyes).toLowerCase()); if (E.length) made[id][i].userData.hand = [E.reduce((a, c) => a + c[0], 0) / E.length * V, (Math.max(...E.map((c) => c[1])) - HANDS_AT[id]) * V, (Math.max(...E.map((c) => c[2])) + 0.5) * V]; });
       }
     }
-    const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat()])];
-    let cur = meshes[0], rise = 0, headLean = 0;
-    const show = (m) => { all.forEach((x) => { x.visible = false; }); m.visible = true; cur = m; };
+    const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat(), ...Object.values(carry).flat()])];
+    let cur = meshes[0], rise = 0, headLean = 0; const worn = [];
+    const show = (m) => { all.forEach((x) => { x.visible = false; }); m.visible = true; cur = m; if (worn.length) carryGear(); };
     if (lie) {                                                          // lying on his back, head toward -z (back hair squished flush with torso)
       body.rotation.x = -Math.PI / 2; body.position.y = (-lieMinZ + 0.5) * V;
     }
     const top = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const head = new THREE.Object3D(); head.position.y = top * V; group.add(head);
     const handSpot = new THREE.Object3D(); handSpot.userData.V = V; body.add(handSpot);          // his #00FF00 voxel in a hold pose: held things go here
+    // `gear` (buildStage): the weapon in the held-out hand, the shield before the other arm. Shown on the frames with that hand only.
+    function wear(thing, { hand = "weapon", grip = 0, half = 0, depth = 0 } = {}) { thing.scale.multiplyScalar(V / FIG_V); thing.userData.gear = { hand, grip, half, depth }; body.add(thing); worn.push(thing); carryGear(); }
+    function carryGear() {
+      const h = cur.userData.hand, mid = cur.userData.mid ?? 0;
+      for (const o of worn) { const g = o.userData.gear, k = V / FIG_V; o.visible = !!h; if (!h) continue; if (g.hand === "shield") o.position.set(mid + Math.sign(mid - h[0]) * (2.6 * V + g.half * k), Math.max(0.02, h[1] - 0.45 * V - g.grip * k), h[2] + 2.05 * V + g.depth * k); else o.position.set(h[0] - Math.sign(mid - h[0]) * 0.32 * V, h[1] - g.grip * k, h[2] + 0.5 * V); }
+    }
     const S_cross = (n) => sheetIds[n]?.length === 4;
     function pose(poseName, k, walk, idle, prev, since = 0, carrying = false) {
+      haloClock.value = idle || 0;
       // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
       // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
-      if (walk && carrying && poseName === "hold-out" && made.carry) { const m = Math.floor(walk.phase / Math.PI) % 2; show(made.carry[m]); if (made["hold-out"][m].userData.hand) handSpot.position.set(...made["hold-out"][m].userData.hand); body.position.y = 0; return; }
+      if (walk && carrying && carry[poseName]) { const m = Math.floor(walk.phase / Math.PI) % 2; show(carry[poseName][m]); if (made[poseName][m].userData.hand) handSpot.position.set(...made[poseName][m].userData.hand); body.position.y = 0; return; }
+      if (!walk && (poseName === "hold-high" || prev === "hold-high") && prev !== poseName && since < 1 && made[poseName]?.[0].userData.hand && made[prev]?.[0].userData.hand) {   // lifting it up, or bringing it down
+        const n = Math.floor(idle / 0.6) % 2, u = smooth(since), a = made[prev][n], b = made[poseName][n]; show(u < 0.5 ? a : b); handSpot.position.set(...a.userData.hand).lerp(new THREE.Vector3(...b.userData.hand), u); body.position.y = 0; return;
+      }
       if (!walk && made[poseName]) { show(made[poseName][Math.floor(idle / 0.6) % 2]); if (cur.userData.hand) handSpot.position.set(...cur.userData.hand); body.position.y = 0; return; }
       if (extra.sheet) {
         // the sign of the cross plays once (0.7 s a touch) from its cue, then he stands
@@ -1397,7 +1587,7 @@
       }
       P.needsUpdate = N.needsUpdate = true;
     }
-    return { group, pose, head, setHead, life, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, standIn: false, label: name, censer, V };
+    return { group, pose, head, setHead, life, redden: opts.skin ? redden : null, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, wear, standIn: false, label: name, censer, V };
   }
 
   // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from
@@ -1425,6 +1615,76 @@
           const k = (0.55 + life * 0.8) * u; s.scale.set(k, k, 1);
           s.material.opacity = 0.85 * Math.max(0, 1 - life / LIFE);
         }
+      },
+    };
+  }
+
+  /** One living candle flame, on a plane that faces the camera (lightCandles). Drawn on a grid, so it is made of small blocks like everything else. */
+  const flameMat = (THREE, ph, wick = 1) => new THREE.ShaderMaterial({
+    uniforms: { t: { value: 0 }, ph: { value: ph }, wick: { value: wick } }, transparent: true, depthWrite: false,
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); mv.z += 0.02; gl_Position = projectionMatrix * mv; }",
+    fragmentShader: `uniform float t, ph, wick; varying vec2 vUv;
+      void main(){
+        vec2 g = vec2(15.0, 24.0), p = (floor(vUv * g) + 0.5) / g; float y = p.y, T = t + ph * 3.0;
+        float top = 0.86 + 0.09 * sin(T * 5.3) + 0.05 * sin(T * 11.7 + 1.0);
+        float lean = (sin(T * 2.1 - y * 2.5) * 0.22 + sin(T * 6.7 - y * 6.0) * 0.1) * y * y;
+        float x = (p.x - 0.5) * 2.0 - lean, u = clamp(y / top, 0.0, 1.0);
+        float w = 0.66 * (0.62 + 0.38 * smoothstep(0.0, 0.3, u)) * pow(1.0 - u * u, 0.9) * (1.0 - 0.28 * u);
+        float d = abs(x) / max(w, 0.001); if (d > 1.0 || y > top) discard;
+        float heat = (1.0 - d * d) * (1.0 - 0.55 * u);
+        vec3 c = mix(vec3(0.98, 0.42, 0.08), vec3(1.0, 0.70, 0.16), smoothstep(0.05, 0.35, heat));
+        c = mix(c, vec3(1.0, 0.90, 0.48), smoothstep(0.35, 0.62, heat)); c = mix(c, vec3(1.0, 0.98, 0.86), smoothstep(0.62, 0.85, heat));
+        c = mix(c, mix(vec3(0.30, 0.45, 0.95), c, smoothstep(0.02, 0.16, u + (1.0 - d) * 0.06)), wick);
+        gl_FragColor = vec4(c, 0.96);
+      }` });
+
+  /** Somebody is healed (his ask, Dec 23, 2026: "we need a healing fx"): `mother: { heal: true }` on a cue. Small gold and white
+   *  blocks of light rise around the person in a slow spiral, a warm glow comes up behind, and the person shines softly for a
+   *  moment; after HEAL_FOR seconds nothing is left. It fits anybody (grown-up, child, lying down): it is measured from the figure.
+   *  The light comes on by itself, from above: no wand, no beam from anybody's hand (God heals). */
+  const HEAL_FOR = 4.4;
+  function healing(THREE, a, glow) {
+    const N = 46, m4 = new THREE.Matrix4(), rot = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), pos = new THREE.Vector3(), size = new THREE.Vector3();
+    // the figure's own size, whatever way it stands or lies
+    const keep = [a.group.position.clone(), a.group.quaternion.clone(), a.group.scale.clone()];
+    a.group.position.set(0, 0, 0); a.group.quaternion.identity(); a.group.scale.setScalar(1); a.group.updateMatrixWorld(true);
+    const box = new THREE.Box3(), one = new THREE.Box3(), lit = [];
+    a.group.traverse((o) => {
+      if (!o.isMesh || o.userData.billboard || !o.material?.isMeshLambertMaterial) return;
+      if (!lit.some((l) => l.m === o.material)) lit.push({ m: o.material, color: o.material.emissive.clone(), k: o.material.emissiveIntensity });
+      let shown = true; for (let p = o; p && p !== a.group; p = p.parent) shown &&= p.visible;
+      if (!shown || !o.isInstancedMesh) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); box.union(one.copy(o.geometry.boundingBox).applyMatrix4(m4).applyMatrix4(o.matrixWorld)); }
+    });
+    a.group.position.copy(keep[0]); a.group.quaternion.copy(keep[1]); a.group.scale.copy(keep[2]); a.group.updateMatrixWorld(true);
+    if (box.isEmpty()) box.set(new THREE.Vector3(-0.2, 0, -0.2), new THREE.Vector3(0.2, 0.5, 0.2));
+    const mid = box.getCenter(new THREE.Vector3()), dim = box.getSize(new THREE.Vector3()), H = dim.y, rx = dim.x / 2 + 0.05, rz = dim.z / 2 + 0.05, V = a.V || 0.05;
+    const bits = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff }), N), col = new THREE.Color();
+    for (let i = 0; i < N; i++) bits.setColorAt(i, col.set(["#ffd34d", "#fff6d8", "#ffe28a", "#ffffff"][i % 4]));
+    bits.frustumCulled = false; bits.userData.ignoreBounds = true; bits.castShadow = false;
+    const halo = glow("#ffe9a8", Math.max(H, dim.x) * 2.8); halo.position.set(mid.x, mid.y, mid.z); halo.userData.ignoreBounds = true;
+    halo.material.blending = THREE.NormalBlending; halo.material.fragmentShader = halo.material.fragmentShader.replace("2.2)*amt", "0.9)*amt").replace("vec4(color*a, a)", "vec4(color, min(a, 0.85))");   // it must show in full daylight too
+    halo.material.uniforms.push.value = -rz * 1.5;                                        // behind the person, never over the face
+    a.group.add(bits, halo);
+    const warm = new THREE.Color("#ffd98a");
+    let was = false;
+    return {
+      tick(s) {
+        const on = s >= 0 && s < HEAL_FOR; bits.visible = halo.visible = on;
+        if (!on) { if (was) for (const l of lit) { l.m.emissive.copy(l.color); l.m.emissiveIntensity = l.k; } was = false; return; }
+        was = true;
+        const k = smooth(clamp(s / 0.9)) * smooth(clamp((HEAL_FOR - s) / 1.6));
+        halo.material.uniforms.amt.value = 1.25 * k;
+        for (const l of lit) { l.m.emissive.copy(l.color).multiplyScalar(l.k).lerp(warm, 0.14 * k); l.m.emissiveIntensity = 1; }
+        for (let i = 0; i < N; i++) {
+          const born = (i / N) * (HEAL_FOR - 1.9), p = clamp((s - born) / 1.9), turn = i * 2.4 + p * 2.6, big = i % 3 ? 0.5 : 0.8;
+          pos.set(mid.x + Math.cos(turn) * rx * (1.12 - 0.3 * p), box.min.y + p * (H + 5 * V), mid.z + Math.sin(turn) * rz * (1.12 - 0.3 * p));
+          const y = (pos.y - box.min.y) / H;
+          size.setScalar(Math.max(1e-4, V * big * Math.sin(Math.PI * p) ** 0.6 * (1 - 0.85 * smooth(Math.sin(turn) * 1.6) * smooth((y - 0.3) * 8) * smooth((1.05 - y) * 8))));   // tiny in front of the face, never a block over the eyes
+          bits.setMatrixAt(i, m4.compose(pos, rot.setFromAxisAngle(up, turn), size));
+        }
+        bits.instanceMatrix.needsUpdate = true;
       },
     };
   }
@@ -1815,6 +2075,14 @@
     "cat-b": {"name":"Tuxedo Cat","move":"walk","unit":0.085,"boxes":[[0.55,0.95,0.55,-0.68,0.45,-1.45,"#32353d",0,"leg0"],[0.61,0.45,0.61,-0.68,0,-1.45,"#f4f2ec",0,"leg0"],[0.55,0.95,0.55,-0.68,0.45,1.3,"#32353d",0,"leg1"],[0.61,0.45,0.61,-0.68,0,1.3,"#f4f2ec",0,"leg1"],[0.55,0.95,0.55,0.68,0.45,-1.45,"#32353d",0,"leg2"],[0.61,0.45,0.61,0.68,0,-1.45,"#f4f2ec",0,"leg2"],[0.55,0.95,0.55,0.68,0.45,1.3,"#32353d",0,"leg3"],[0.61,0.45,0.61,0.68,0,1.3,"#f4f2ec",0,"leg3"],[2.05,1.95,3.9,0,1.4,0,"#32353d",0,null],[1.6,1.5,1.1,0,1.55,1.5,"#f8f6f0",0,null],[2.15,1.95,2.05,0,2.7,1.7,"#32353d",0,null],[1.35,0.95,0.55,0,2.7,2.7,"#f8f6f0",0,null],[0.45,0.32,0.22,0,3.28,2.98,"#eb889c",0,null],[0.6,0.95,0.55,-0.72,4.45,1.5,"#32353d",0,null],[0.6,0.95,0.55,0.72,4.45,1.5,"#32353d",0,null],[0.55,2.3,0.55,0,2.5,-2.1,"#32353d",0,"tail"],[0.6,0.7,0.6,0,4.5,-2.4,"#f8f6f0",0,"tail"],[0.42,0.48,0.25,-0.56,3.7,2.72,"#9ff06b",1,null],[0.42,0.48,0.25,0.56,3.7,2.72,"#9ff06b",1,null]],"parts":{"leg0":[-0.68,1.4,-1.45],"leg1":[-0.68,1.4,1.3],"leg2":[0.68,1.4,-1.45],"leg3":[0.68,1.4,1.3],"tail":[0,2.5,-2.1]}},
     "sheep-a": {"name":"Woolly Lamb","move":"walk","unit":0.115,"boxes":[[0.65,1.25,0.65,-1.15,0.45,-1.5,"#363840",0,"leg0"],[0.71,0.45,0.71,-1.15,0,-1.5,"#1e1f24",0,"leg0"],[0.65,1.25,0.65,-1.15,0.45,1.4,"#363840",0,"leg1"],[0.71,0.45,0.71,-1.15,0,1.4,"#1e1f24",0,"leg1"],[0.65,1.25,0.65,1.15,0.45,-1.5,"#363840",0,"leg2"],[0.71,0.45,0.71,1.15,0,-1.5,"#1e1f24",0,"leg2"],[0.65,1.25,0.65,1.15,0.45,1.4,"#363840",0,"leg3"],[0.71,0.45,0.71,1.15,0,1.4,"#1e1f24",0,"leg3"],[3.6,2.9,4.6,0,1.7,0,"#f5f1e6",0,null],[3.9,2.2,3.8,0,2,0,"#fffaf0",0,null],[2.2,1.2,2.2,0,4.3,1.6,"#fffaf0",0,null],[2.1,2,1.9,0,2.9,2.2,"#363840",0,null],[1.4,1.1,0.9,0,2.9,3.1,"#4c4e59",0,null],[1.1,0.65,0.55,-1.45,3.8,2,"#363840",0,null],[1.1,0.65,0.55,1.45,3.8,2,"#363840",0,null],[1.2,1.2,0.9,0,3.2,-2.5,"#fffaf0",0,"tail"],[0.64,0.58,0.18,-0.62,3.81,3.11,"#fffaf2",0,null],[0.36,0.44,0.25,-0.62,3.85,3.16,"#14151a",0,null],[0.64,0.58,0.18,0.62,3.81,3.11,"#fffaf2",0,null],[0.36,0.44,0.25,0.62,3.85,3.16,"#14151a",0,null]],"parts":{"leg0":[-1.15,1.75,-1.5],"leg1":[-1.15,1.75,1.4],"leg2":[1.15,1.75,-1.5],"leg3":[1.15,1.75,1.4],"tail":[0,3.2,-2.5]}},
     "sheep-b": {"name":"Fluffy Ewe","move":"walk","unit":0.115,"boxes":[[0.7,1.25,0.7,-1.2,0.4,-1.55,"#3a3634",0,"leg0"],[0.76,0.4,0.76,-1.2,0,-1.55,"#242120",0,"leg0"],[0.7,1.25,0.7,-1.2,0.4,1.45,"#3a3634",0,"leg1"],[0.76,0.4,0.76,-1.2,0,1.45,"#242120",0,"leg1"],[0.7,1.25,0.7,1.2,0.4,-1.55,"#3a3634",0,"leg2"],[0.76,0.4,0.76,1.2,0,-1.55,"#242120",0,"leg2"],[0.7,1.25,0.7,1.2,0.4,1.45,"#3a3634",0,"leg3"],[0.76,0.4,0.76,1.2,0,1.45,"#242120",0,"leg3"],[3.8,3,4.6,0,1.65,0,"#fbf6eb",0,null],[4.3,2.1,3.5,0,2.1,-0.1,"#f2eadb",0,null],[3,0.7,3.4,0,4.5,-0.2,"#fffdf8",0,null],[2.3,2.2,2,0,3,2.25,"#3a3634",0,null],[1.8,0.9,1.4,0,4.9,2,"#fffdf8",0,null],[0.55,1.1,0.65,-1.25,3.2,2,"#3a3634",0,null],[0.55,1.1,0.65,1.25,3.2,2,"#3a3634",0,null],[1.3,1.3,1,0,3,-2.6,"#fbf6eb",0,"tail"],[0.64,0.58,0.18,-0.68,3.91,3.2,"#fffaf2",0,null],[0.36,0.44,0.25,-0.68,3.95,3.25,"#19191c",0,null],[0.64,0.58,0.18,0.68,3.91,3.2,"#fffaf2",0,null],[0.36,0.44,0.25,0.68,3.95,3.25,"#19191c",0,null]],"parts":{"leg0":[-1.2,1.7,-1.55],"leg1":[-1.2,1.7,1.45],"leg2":[1.2,1.7,-1.55],"leg3":[1.2,1.7,1.45],"tail":[0,3,-2.6]}},
+    "goat-c": {"name":"Bell Goat","move":"walk","unit":0.115,"boxes":[[0.65,1.55,0.65,-0.95,0.55,-1.7,"#423a35",0,"leg0"],[0.71,0.55,0.71,-0.95,0,-1.7,"#241e1a",0,"leg0"],[0.65,1.55,0.65,-0.95,0.55,1.65,"#423a35",0,"leg1"],[0.71,0.55,0.71,-0.95,0,1.65,"#241e1a",0,"leg1"],[0.65,1.55,0.65,0.95,0.55,-1.7,"#423a35",0,"leg2"],[0.71,0.55,0.71,0.95,0,-1.7,"#241e1a",0,"leg2"],[0.65,1.55,0.65,0.95,0.55,1.65,"#423a35",0,"leg3"],[0.71,0.55,0.71,0.95,0,1.65,"#241e1a",0,"leg3"],[2.6,2.5,4.5,0,2.1,0,"#ede8de",0,null],[2.7,2.1,1.9,0,2.6,1.35,"#423a35",0,null],[1.9,2.5,1.5,0,3.6,1.9,"#423a35",0,null],[2.1,2.2,2,0,5.3,2.3,"#ede8de",0,null],[1.5,0.45,2.05,0,6.2,2.35,"#423a35",0,null],[1.3,1.2,1.2,0,5.1,3.5,"#e0d6c6",0,null],[0.55,1.5,0.6,0,3.7,3.4,"#241e1a",0,null],[0.75,0.65,0.6,0,4.1,2.9,"#d4a634",0,null],[0.45,2,0.45,-0.65,7.2,2,"#756a5e",0,null],[0.9,0.5,0.4,-1.35,6.4,1.95,"#423a35",0,null],[0.45,2,0.45,0.65,7.2,2,"#756a5e",0,null],[0.9,0.5,0.4,1.35,6.4,1.95,"#423a35",0,null],[0.55,1.2,0.8,0,4.3,-2.4,"#423a35",0,"tail"],[0.66,0.56,0.18,-0.7,6.16,3.23,"#fffaf2",0,null],[0.38,0.42,0.25,-0.7,6.2,3.28,"#231e1b",0,null],[0.66,0.56,0.18,0.7,6.16,3.23,"#fffaf2",0,null],[0.38,0.42,0.25,0.7,6.2,3.28,"#231e1b",0,null]],"parts":{"leg0":[-0.95,1.6,-1.7],"leg1":[-0.95,1.6,1.65],"leg2":[0.95,1.6,-1.7],"leg3":[0.95,1.6,1.65],"tail":[0,4.3,-2.4]}},
+    "cow-b": {"name":"Jersey Cow","move":"walk","unit":0.14,"boxes":[[0.88,2,0.88,-1.45,0.6,-2.5,"#d88a4a",0,"leg0"],[0.94,0.6,0.94,-1.45,0,-2.5,"#3a271a",0,"leg0"],[0.88,2,0.88,-1.45,0.6,2.2,"#d88a4a",0,"leg1"],[0.94,0.6,0.94,-1.45,0,2.2,"#3a271a",0,"leg1"],[0.88,2,0.88,1.45,0.6,-2.5,"#d88a4a",0,"leg2"],[0.94,0.6,0.94,1.45,0,-2.5,"#3a271a",0,"leg2"],[0.88,2,0.88,1.45,0.6,2.2,"#d88a4a",0,"leg3"],[0.94,0.6,0.94,1.45,0,2.2,"#3a271a",0,"leg3"],[4.3,3.8,7.2,0,2.6,0,"#d88a4a",0,null],[4.4,1.9,2.4,0,3.5,0.3,"#fbf7ee",0,null],[2.8,2.7,1.8,0,3.8,2.9,"#c47536",0,null],[3,3,2.7,0,4.6,4.2,"#d88a4a",0,null],[2.3,1.6,1.5,0,4.4,5.6,"#f3d5bd",0,null],[0.95,0.75,0.7,0,3.4,3.9,"#e3b341",0,null],[0.5,1.1,0.5,-1,7.4,4,"#f0e5d1",0,null],[1.1,0.65,0.6,-1.8,6.5,3.8,"#8c5024",0,null],[0.5,1.1,0.5,1,7.4,4,"#f0e5d1",0,null],[1.1,0.65,0.6,1.8,6.5,3.8,"#8c5024",0,null],[0.45,2.4,0.45,0,3.5,-3.7,"#d88a4a",0,"tail"],[0.65,0.85,0.65,0,2.9,-3.9,"#4a2c16",0,"tail"],[0.76,0.66,0.18,-0.9,6.06,5.5,"#fffaf2",0,null],[0.48,0.52,0.25,-0.9,6.1,5.55,"#241911",0,null],[0.76,0.66,0.18,0.9,6.06,5.5,"#fffaf2",0,null],[0.48,0.52,0.25,0.9,6.1,5.55,"#241911",0,null]],"parts":{"leg0":[-1.45,1.8,-2.5],"leg1":[-1.45,1.8,2.2],"leg2":[1.45,1.8,-2.5],"leg3":[1.45,1.8,2.2],"tail":[0,3.5,-3.7]}},
+    "dog-b": {"name":"Shepherd Dog","move":"walk","unit":0.1,"boxes":[[0.68,1.5,0.68,-0.9,0.5,-1.7,"#d8a45e",0,"leg0"],[0.74,0.5,0.74,-0.9,0,-1.7,"#f7ecd7",0,"leg0"],[0.68,1.5,0.68,-0.9,0.5,1.5,"#d8a45e",0,"leg1"],[0.74,0.5,0.74,-0.9,0,1.5,"#f7ecd7",0,"leg1"],[0.68,1.5,0.68,0.9,0.5,-1.7,"#d8a45e",0,"leg2"],[0.74,0.5,0.74,0.9,0,-1.7,"#f7ecd7",0,"leg2"],[0.68,1.5,0.68,0.9,0.5,1.5,"#d8a45e",0,"leg3"],[0.74,0.5,0.74,0.9,0,1.5,"#f7ecd7",0,"leg3"],[2.6,2.5,4.8,0,2,0,"#e3b26f",0,null],[2.4,1.7,1.8,0,2.7,1.8,"#fbf3e3",0,null],[2.4,2.3,2.3,0,3.8,2,"#e3b26f",0,null],[1.5,1.2,1.4,0,3.8,3.3,"#4c382a",0,null],[0.7,0.5,0.4,0,4.5,3.9,"#241d19",0,null],[2.5,0.45,1.8,0,2.9,1.8,"#c83838",0,null],[0.55,1.2,0.6,-0.85,5.9,1.7,"#7d4f28",0,null],[0.55,1.2,0.6,0.85,5.9,1.7,"#7d4f28",0,null],[0.75,1.7,1.2,0,3.4,-2.7,"#c9924d",0,"tail"],[0.7,0.6,0.18,-0.68,5.06,3.11,"#fffaf2",0,null],[0.42,0.46,0.25,-0.68,5.1,3.16,"#231c18",0,null],[0.7,0.6,0.18,0.68,5.06,3.11,"#fffaf2",0,null],[0.42,0.46,0.25,0.68,5.1,3.16,"#231c18",0,null]],"parts":{"leg0":[-0.9,1.6,-1.7],"leg1":[-0.9,1.6,1.5],"leg2":[0.9,1.6,-1.7],"leg3":[0.9,1.6,1.5],"tail":[0,3.4,-2.7]}},
+    "pig-a": {"name":"Rosy Piglet","move":"walk","unit":0.1,"boxes":[[0.72,0.93,0.72,-1.1,0.42,-1.5,"#f29fb2",0,"leg0"],[0.78,0.42,0.78,-1.1,0,-1.5,"#6e4c44",0,"leg0"],[0.72,0.93,0.72,-1.1,0.42,1.4,"#f29fb2",0,"leg1"],[0.78,0.42,0.78,-1.1,0,1.4,"#6e4c44",0,"leg1"],[0.72,0.93,0.72,1.1,0.42,-1.5,"#f29fb2",0,"leg2"],[0.78,0.42,0.78,1.1,0,-1.5,"#6e4c44",0,"leg2"],[0.72,0.93,0.72,1.1,0.42,1.4,"#f29fb2",0,"leg3"],[0.78,0.42,0.78,1.1,0,1.4,"#6e4c44",0,"leg3"],[3.5,2.9,5,0,1.35,0,"#f6adc0",0,null],[3,2.6,2.2,0,1.85,2.3,"#f8b8c8",0,null],[1.75,1.25,1,0,2.15,3.4,"#eb7f99",0,null],[0.32,0.42,0.25,-0.42,2.6,3.85,"#9c3e55",0,null],[0.7,1,0.55,-1.1,4.1,2.1,"#eb7f99",0,null],[0.32,0.42,0.25,0.42,2.6,3.85,"#9c3e55",0,null],[0.7,1,0.55,1.1,4.1,2.1,"#eb7f99",0,null],[0.45,0.95,0.45,0,3.1,-2.7,"#eb7f99",0,"tail"],[0.65,0.45,0.45,0.35,3.85,-2.9,"#eb7f99",0,"tail"],[0.68,0.62,0.18,-0.88,3.26,3.35,"#fffaf2",0,null],[0.4,0.48,0.25,-0.88,3.3,3.4,"#231f20",0,null],[0.68,0.62,0.18,0.88,3.26,3.35,"#fffaf2",0,null],[0.4,0.48,0.25,0.88,3.3,3.4,"#231f20",0,null]],"parts":{"leg0":[-1.1,1.2,-1.5],"leg1":[-1.1,1.2,1.4],"leg2":[1.1,1.2,-1.5],"leg3":[1.1,1.2,1.4],"tail":[0,3.1,-2.7]}},
+    "duck-c": {"name":"Mallard Drake","move":"walk","unit":0.085,"boxes":[[0.36,1.05,0.36,-0.65,0.24,0,"#e87e22",0,null],[1.1,0.25,1.25,-0.65,0,0.35,"#e87e22",0,null],[0.42,1.2,2.4,-1.45,1.6,-0.1,"#3d62a8",0,null],[0.36,1.05,0.36,0.65,0.24,0,"#e87e22",0,null],[1.1,0.25,1.25,0.65,0,0.35,"#e87e22",0,null],[0.42,1.2,2.4,1.45,1.6,-0.1,"#3d62a8",0,null],[2.6,1.95,3.8,0,1.2,0,"#9c948c",0,null],[2.1,1.4,1.6,0,1.95,1.2,"#753f28",0,null],[1.78,0.45,1.5,0,3.1,1.45,"#f7f4ec",0,null],[1.9,1.8,1.8,0,3.5,1.55,"#1f6e3f",0,null],[1.4,0.45,1.2,0,3.75,2.75,"#f0c22e",0,null],[0.9,0.8,0.9,0,2.6,-2.1,"#2f2f35",0,null],[0.54,0.52,0.18,-0.92,4.36,1.9,"#fffaf2",0,null],[0.26,0.38,0.25,-0.92,4.4,1.95,"#191a1d",0,null],[0.54,0.52,0.18,0.92,4.36,1.9,"#fffaf2",0,null],[0.26,0.38,0.25,0.92,4.4,1.95,"#191a1d",0,null]],"parts":{}},
+    "duck-b": {"name":"Sunny Duckling","move":"walk","unit":0.085,"boxes":[[0.36,1.05,0.36,-0.65,0.24,0,"#e87820",0,null],[1.1,0.25,1.25,-0.65,0,0.35,"#e87820",0,null],[0.42,1.25,2.5,-1.45,1.65,-0.1,"#f2dc72",0,null],[0.36,1.05,0.36,0.65,0.24,0,"#e87820",0,null],[1.1,0.25,1.25,0.65,0,0.35,"#e87820",0,null],[0.42,1.25,2.5,1.45,1.65,-0.1,"#f2dc72",0,null],[2.6,2,3.9,0,1.2,0,"#fff29c",0,null],[1.9,1.8,1.85,0,3.2,1.55,"#fff29c",0,null],[1.5,0.48,1.2,0,3.45,2.8,"#f07e22",0,null],[1.2,0.85,0.9,0,2.45,-2.1,"#fff29c",0,null],[0.28,0.4,0.25,-0.92,4.1,1.95,"#1b1c20",0,null],[0.28,0.4,0.25,0.92,4.1,1.95,"#1b1c20",0,null]],"parts":{}},
+    "goose-b": {"name":"White Farm Goose","move":"walk","unit":0.1,"boxes":[[0.42,1,0.42,-0.75,0.25,-0.1,"#ee8a22",0,null],[1.3,0.25,1.5,-0.75,0,0.35,"#ee8a22",0,null],[0.42,1,0.42,0.75,0.25,-0.1,"#ee8a22",0,null],[1.3,0.25,1.5,0.75,0,0.35,"#ee8a22",0,null],[2.9,2,4.4,0,1.25,0,"#f6f3ec",0,null],[2.96,0.8,3.2,0,1.25,0.3,"#fffdf8",0,null],[2.5,1.9,1.3,0,1.9,2,"#f6f3ec",0,null],[0.5,1.8,3.4,-1.6,1.5,-0.3,"#e3ded1",0,null],[0.54,0.45,3.3,-1.62,1.45,-0.3,"#fbf8f1",0,null],[0.5,1.8,3.4,1.6,1.5,-0.3,"#e3ded1",0,null],[0.54,0.45,3.3,1.62,1.45,-0.3,"#fbf8f1",0,null],[1.5,0.9,1.5,0,2.5,-2.5,"#e3ded1",0,null],[1.6,0.5,0.45,0,2.3,-3,"#fffdf8",0,null],[1.1,1.7,1.1,0,2.9,2.2,"#f6f3ec",0,null],[1,1.4,1,0,4.5,2.55,"#f6f3ec",0,null],[1.5,1.3,1.7,0,5.5,3,"#f6f3ec",0,null],[0.95,0.5,1.4,0,5.7,4.25,"#f39a1f",0,null],[0.7,0.5,0.6,0,6.2,3.7,"#e8801a",0,null],[0.3,0.45,0.45,-0.78,6.1,3.45,"#16161a",0,null],[0.3,0.45,0.45,0.78,6.1,3.45,"#16161a",0,null]],"parts":{}},
+    "chicken-b": {"name":"Red Hen","move":"walk","unit":0.085,"boxes":[[0.38,1.35,0.38,-0.65,0.25,0.1,"#df9822",0,null],[0.9,0.28,1.1,-0.65,0,0.35,"#df9822",0,null],[0.45,1.55,2.2,-1.5,2,-0.1,"#a85624",0,null],[0.38,1.35,0.38,0.65,0.25,0.1,"#df9822",0,null],[0.9,0.28,1.1,0.65,0,0.35,"#df9822",0,null],[0.45,1.55,2.2,1.5,2,-0.1,"#a85624",0,null],[2.7,2.35,3.3,0,1.55,0,"#c87138",0,null],[1.8,1.8,1.75,0,3.25,1,"#d47e42",0,null],[0.48,0.85,1.25,0,4.95,0.95,"#cf2924",0,null],[0.65,0.5,0.85,0,3.65,2.1,"#f5be32",0,null],[0.45,0.65,0.45,0,3,1.9,"#cf2924",0,null],[0.85,1.9,1.25,0,2.9,-1.8,"#2c4c3b",0,null],[0.25,0.38,0.25,-0.88,4.2,1.4,"#1e1f24",0,null],[0.25,0.38,0.25,0.88,4.2,1.4,"#1e1f24",0,null]],"parts":{}},
     "rabbit-a": {"name":"Cottontail Bunny","move":"hop","unit":0.07,"boxes":[[0.65,0.45,1.55,-0.85,0,-0.45,"#c4bbb0",0,null],[0.55,1.1,0.55,-0.65,0,1.1,"#c4bbb0",0,null],[0.55,2.2,0.5,-0.62,4,0.85,"#dcd5c8",0,null],[0.28,1.55,0.18,-0.62,4.15,1.05,"#f2b0bf",0,null],[0.65,0.45,1.55,0.85,0,-0.45,"#c4bbb0",0,null],[0.55,1.1,0.55,0.65,0,1.1,"#c4bbb0",0,null],[0.55,2.2,0.5,0.62,4,0.85,"#dcd5c8",0,null],[0.28,1.55,0.18,0.62,4.15,1.05,"#f2b0bf",0,null],[2.5,2.25,3.4,0,0.45,-0.1,"#dcd5c8",0,null],[2.2,1.95,2,0,2.15,1.15,"#dcd5c8",0,null],[0.6,0.42,0.25,0,2.75,2.18,"#f08ea6",0,null],[0.95,0.95,0.95,0,0.9,-1.9,"#ffffff",0,null],[0.66,0.58,0.18,-0.72,3.21,2.1,"#fffaf2",0,null],[0.38,0.44,0.25,-0.72,3.25,2.15,"#231e1f",0,null],[0.66,0.58,0.18,0.72,3.21,2.1,"#fffaf2",0,null],[0.38,0.44,0.25,0.72,3.25,2.15,"#231e1f",0,null]],"parts":{}},
     "rabbit-c": {"name":"Dutch Bunny","move":"hop","unit":0.07,"boxes":[[0.65,0.45,1.5,-0.85,0,-0.5,"#34353c",0,null],[0.55,1.3,0.55,-0.65,0,1.1,"#f7f5f0",0,null],[0.52,2.2,0.48,-0.6,4.15,0.9,"#34353c",0,null],[0.65,0.45,1.5,0.85,0,-0.5,"#34353c",0,null],[0.55,1.3,0.55,0.65,0,1.1,"#f7f5f0",0,null],[0.52,2.2,0.48,0.6,4.15,0.9,"#34353c",0,null],[2.5,2.3,3.4,0,0.6,-0.1,"#34353c",0,null],[2.58,2.35,1.45,0,0.6,0.9,"#f7f5f0",0,null],[2.2,1.95,2,0,2.3,1.2,"#34353c",0,null],[0.7,1.4,0.3,0,2.75,2.2,"#f7f5f0",0,null],[0.55,0.38,0.25,0,2.85,2.3,"#f08ea6",0,null],[0.95,0.95,0.95,0,1.05,-1.9,"#ffffff",0,null],[0.66,0.58,0.18,-0.72,3.31,2.13,"#fffaf2",0,null],[0.38,0.44,0.25,-0.72,3.35,2.18,"#1e1f24",0,null],[0.66,0.58,0.18,0.72,3.31,2.13,"#fffaf2",0,null],[0.38,0.44,0.25,0.72,3.35,2.18,"#1e1f24",0,null]],"parts":{}},
     "bird-b": {"name":"Orchard Blue Jay","move":"fly","unit":0.085,"boxes":[[0.24,0.75,0.24,-0.4,0.1,0,"#363a45",0,"legs"],[0.55,0.18,0.65,-0.4,0,0.15,"#363a45",0,"legs"],[0.24,0.75,0.24,0.4,0.1,0,"#363a45",0,"legs"],[0.55,0.18,0.65,0.4,0,0.15,"#363a45",0,"legs"],[1.55,1.25,2.1,0,0.85,0,"#f2efe8",0,null],[1.6,0.65,2.1,0,1.55,-0.05,"#3678c4",0,null],[0.32,0.85,1.75,-0.9,1.2,-0.1,"#2a60a6",0,"wingL"],[0.32,0.85,1.75,0.9,1.2,-0.1,"#2a60a6",0,"wingR"],[1.18,1,1.15,0,1.9,0.9,"#3678c4",0,null],[1.24,0.3,1.2,0,1.95,0.85,"#23262e",0,null],[0.6,0.55,0.65,0,2.85,0.7,"#478ee0",0,null],[0.45,0.35,0.8,0,2.2,1.7,"#2a2d36",0,null],[0.85,0.45,1.35,0,1.55,-1.5,"#3678c4",0,null],[0.2,0.24,0.22,-0.52,2.5,1.1,"#16171c",0,null],[0.2,0.24,0.22,0.52,2.5,1.1,"#16171c",0,null]],"parts":{"wingL":[-0.74,2.05,-0.1],"wingR":[0.74,2.05,-0.1],"legs":[0,0.9,0]}},
@@ -2189,5 +2457,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal };
 })(typeof window !== "undefined" ? window : globalThis);

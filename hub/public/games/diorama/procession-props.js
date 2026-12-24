@@ -1,6 +1,6 @@
 // Procession!'s road things for the diorama and the stickers (pure, no DOM): the market stall, the crates and barrel, the garland gate,
 // the iron bridge arch, the lantern string, the feast flag, the canopy on four poles, Mary's float, the luminarias, the flower carpet,
-// the tilma, St. Joseph's lily staff and the icon standard.
+// the tilma, St. Joseph's lily staff, the icon standard, and River Crossing's footbridge and water mill.
 // THE SHAPES ARE MADE BY HAND to look like what lines the road and what the banners carry (apps/procession/public/js/decor-stages.js,
 // decor-banners.js): the same colors, but free-standing, bigger, and without the swaying. If the game's look changes, change it here too.
 // Same recipe as match-props.js: boxes (bottom at y, centered on x and z, +z toward the viewer) become voxels by `rasterize`;
@@ -13,12 +13,13 @@
 // falling petals, the people on the verge (they are characters), and the Pentecost flame streamers.
 
 import { rasterize } from "./garden-props.js";
+import { carBoxes, truckBoxes, bandSetBoxes, groundsCornerBoxes, GLASS } from "./road-props.js"; // the game's own cars, truck and band things (a copy of apps/procession/public/js/road-props.js)
 
 /** A recorder with box calls: S (solid) and L (self-lit) both just become a box here. */
 function recorder() {
   const boxes = [];
   const box = (w, h, d, x, y, z, hex) => { boxes.push([w, h, d, x, y, z, hex]); };
-  return { boxes, S: box, L: box };
+  return { boxes, S: box, L: box, G: (w, h, d, x, y, z) => box(w, h, d, x, y, z, GLASS) };
 }
 
 const GOLD = "#d4a637", WOOD = "#7a5230", STONE = "#e8e1d0";
@@ -178,6 +179,36 @@ function iconStandard(k) {
   for (const s of [-1, 1]) { k.S(0.15, 1.4, 0.15, s * 1.6, h - 1.4, 0, "#f5c946"); k.S(0.6, 0.8, 0.6, s * 1.6, h - 2.2, 0, "#b8294a"); }
 }
 
+// footbridge: a stone footbridge on two arches over a strip of river, a pointed pier in the middle, a lamp on it (River Crossing)
+function footbridge(k) {
+  const STONES = ["#bdb5a4", "#b0a897", "#c7c0af", "#a8a08e"], WATERS = ["#2f8cc2", "#3393c8", "#2b86bb", "#2475a8"];
+  for (let i = 0; i < 9; i++) for (let j = 0; j < 3; j++) k.S(2.0, 0.3, 2.0, -8 + i * 2.0, 0, -2 + j * 2.0, WATERS[(i * 3 + j * 5) % 4]); // the river under it
+  for (const s of [-1, 1]) { k.S(2.4, 1.9, 6.4, s * 9.8, 0, 0, "#64a650"); k.S(1.0, 1.9, 6.0, s * 8.4, 0, 0, STONES[1]); } // the banks
+  const top = (x) => 1.9 + 1.3 * Math.sin(Math.PI * (x + 8) / 16), arch = (x) => { const u = (Math.abs(x) - 1) / 6.6; return u < 0 || u > 1 ? 99 : 0.3 + 1.5 * Math.sin(Math.PI * u); };
+  for (let i = 0; i < 20; i++) {
+    const x = -7.6 + i * 0.8, y = top(x), a = Math.min(arch(x), y - 0.6);
+    k.S(0.8, 0.6, 3.4, x, y - 0.6, 0, STONES[i % 4]); k.S(0.8, 0.1, 2.4, x, y, 0, "#d1c9b6");
+    if (a < y - 0.62) k.S(0.8, y - 0.6 - a, 3.2, x, a, 0, STONES[(i + 2) % 4]);
+    for (const s of [-1, 1]) { k.S(0.8, 0.7, 0.4, x, y, s * 1.5, STONES[(i + 1) % 4]); k.S(0.8, 0.2, 0.5, x, y + 0.7, s * 1.5, "#e4ddcc"); }
+  }
+  k.S(2.0, 2.6, 3.6, 0, 0.3, 0, "#a8a08e"); for (const s of [-1, 1]) { k.S(1.4, 2.4, 0.8, 0, 0.3, s * 2.2, "#b0a897"); k.S(0.7, 2.2, 0.6, 0, 0.3, s * 2.8, "#b8b09e"); } // the pier and its points
+  k.S(0.25, 2.4, 0.25, 0, top(0) + 0.9, 1.5, "#2f3b4a"); k.S(0.7, 0.2, 0.7, 0, top(0) + 3.3, 1.5, "#2f3b4a"); k.L(0.55, 0.7, 0.55, 0, top(0) + 3.5, 1.5, "#ffe48f"); k.S(0.7, 0.2, 0.7, 0, top(0) + 4.2, 1.5, "#2f3b4a");
+}
+
+// water-mill: a mill wheel with paddles turning beside a stone wall, the wooden flume pouring water onto it, river below (River Crossing)
+function waterMill(k) {
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) k.S(2.0, 0.3, 2.0, -5 + i * 2.0, 0, 1 + j * 2.0, ["#2f8cc2", "#3393c8", "#2b86bb"][(i + j) % 3]);
+  for (let c = 0; c < 6; c++) for (let i = 0; i < 4; i++) k.S(2.9, 1.0, 1.6, -4.5 + i * 3 + (c % 2) * 1.4 - 0.7, c * 1.0, -1.0, ["#bdb5a4", "#b0a897", "#c7c0af", "#a8a08e"][(c + i) % 4]); // the stone wall behind
+  k.S(12.4, 0.4, 2.0, 0, 6.0, -1.0, "#ddd6c4");
+  const R = 3.4, cy = 3.6;
+  k.S(1.0, 1.0, 2.6, 0, cy - 0.5, 0.6, "#5a3a22"); // the hub on its axle
+  for (let i = 0; i < 24; i++) { const a = (i * Math.PI) / 12; k.S(0.9, 0.9, 0.7, Math.cos(a) * R, cy + Math.sin(a) * R - 0.45, 0.8, "#6b4426"); } // the rim
+  for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4; for (let r = 0.8; r < R; r += 0.6) k.S(0.4, 0.4, 0.35, Math.cos(a) * r, cy + Math.sin(a) * r - 0.2, 0.8, "#7a5030"); k.S(0.8, 0.8, 1.4, Math.cos(a) * (R + 0.6), cy + Math.sin(a) * (R + 0.6) - 0.4, 0.8, "#8a5a32"); } // spokes and paddles
+  k.S(1.4, 0.4, 4.6, 0, 7.6, -0.8, "#7a5030"); for (const s of [-1, 1]) k.S(0.2, 0.6, 4.6, s * 0.7, 8.0, -0.8, "#6b4426"); k.S(0.5, 1.6, 0.5, 0, 6.4, -2.6, "#6b4426"); // the flume
+  k.S(0.9, 0.5, 0.7, 0, 7.2, 1.6, "#9fd6f2"); k.S(0.7, 0.6, 0.6, 0.5, 6.6, 1.8, "#cdeefa");
+  for (const [x, z] of [[1.6, 2.6], [-1.8, 2.8], [2.6, 3.4]]) k.S(0.9, 0.2, 0.5, x, 0.3, z, "#e8f6ff"); // foam
+}
+
 const PROPS = {
   "market-stall": { build: marketStall, ppu: 3 },
   "market-crates": { build: marketCrates },
@@ -192,6 +223,13 @@ const PROPS = {
   tilma: { build: tilma },
   "lily-staff": { build: lilyStaff },
   "icon-standard": { build: iconStandard },
+  footbridge: { build: footbridge, ppu: 3 },
+  "water-mill": { build: waterMill, ppu: 3 },
+  car: { build: (k) => carBoxes(k, "car"), ppu: 2 }, // the parked cars and the bakery truck as the game draws them (road-props.js)
+  "town-car": { build: (k) => carBoxes(k, "town-car"), ppu: 2 },
+  truck: { build: truckBoxes, ppu: 2 },
+  "band-instruments": { build: bandSetBoxes, ppu: 3 },
+  "church-lot": { build: groundsCornerBoxes, ppu: 2 }, // a corner of his church's grounds (church-grounds.js)
 };
 export const PROCESSION_KINDS = Object.keys(PROPS);
 

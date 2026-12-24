@@ -13,6 +13,7 @@ import {pickSupper} from '../../hub/public/js/dinner-voxels.js';
 import {gardenVox} from '../../hub/public/games/diorama/garden-props.js';
 import {usherVox} from '../../hub/public/games/diorama/usher-props.js';
 import {belltowerVox} from '../../hub/public/games/diorama/belltower-props.js';
+import {processionVox} from '../../hub/public/games/diorama/procession-props.js';
 
 const r3 = (x) => Math.round(x * 1000) / 1000;
 
@@ -27,7 +28,7 @@ const shade = (hex, k) => '#' + [1, 3, 5].map((i) => Math.max(0, Math.min(255, M
 
 // The library's things that are drawn in code and have no file: the Convent Kitchen's dishes and food (dish-…, food-…),
 // and the diorama's garden, church and bell tower things (garden-…, usher-…, belltower-…).
-const CODE_MODELS = [['garden-', gardenVox], ['usher-', usherVox], ['belltower-', belltowerVox]];
+const CODE_MODELS = [['garden-', gardenVox], ['usher-', usherVox], ['belltower-', belltowerVox], ['procession-', processionVox]];
 function codeModel(slug) {
   const food = FOOD_CATALOG.find((f) => f.slug === slug), hit = CODE_MODELS.find(([p]) => slug.startsWith(p));
   const m = food ? buildFood(food.id) : hit ? hit[1](slug.slice(hit[0].length)) : null;
@@ -39,6 +40,15 @@ function codeModel(slug) {
 // Library models a set places itself (it reads them from `opts.models`).
 const SET_MODELS = {
   'sisters-garden': ['usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower'],
+  'sisters-party': ['usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'procession-garland-gate', 'procession-lantern-string', 'belltower-feast-bunting',
+    'supper-strawberry-cake', 'supper-fruit-bowl', 'supper-braided-bread', 'supper-berry-pie', 'supper-varenyky', 'dish-hildegard-tea', 'dish-citrus-spritzer', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-bread-basket', 'lesson-prayer-rope', 'lesson-big-rosary', 'lesson-holy-water-font', 'lesson-christ-icon'],
+  'believe-party': ['lesson-christ-icon', 'town-house-cottage', 'town-house-corner', 'town-house-twin-chimney', 'town-house-tall', 'garden-butterfly', 'supper-pizza', 'supper-tacos', 'supper-corn', 'supper-braided-bread', 'supper-fruit-bowl', 'lesson-flower-vase', 'dish-citrus-spritzer',
+    'lesson-lake-boat', 'lesson-peters-keys', 'lesson-loaves-fish', 'lesson-bread-basket'],
+  'live-party': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall',
+    'supper-borscht', 'supper-tacos', 'supper-varenyky', 'supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'supper-spaghetti', 'supper-corn', 'supper-roast-chicken', 'dish-citrus-spritzer', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-bread-basket'],
+  'celebrate-party': ['town-house-corner', 'diorama-nativity-mary', 'diorama-nativity-joseph', 'diorama-nativity-baby-jesus', 'diorama-nativity-shepherd', 'diorama-nativity-wise-man'],
+  'celebrate-party:christmas': ['garden-snowman', 'garden-present', 'lesson-king-cake', 'supper-berry-pie', 'supper-braided-bread', 'lesson-soul-cakes'],   // more, for a yard in one season
+  'celebrate-party:easter': ['lesson-blossom-cross', 'garden-chick', 'garden-butterfly', 'lesson-party-balloon'],
   'cloister-class': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'spring-garden': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'mercy-street': ['town-house-cottage', 'town-house-twin-chimney', 'town-house-narrow-box', 'town-house-stacked-annex', 'town-house-corner'],
@@ -232,6 +242,8 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     const censer = (cl) => { if (cl && /cense/.test(c.figure)) for (const f of Array.isArray(cl[0]?.[0]) ? cl : [cl]) for (const cell of f) if (String(cell[3]).toLowerCase() === '#ccffff') cell[5] = 1; };
     censer(cells);
     recolor(cells);
+    const handSkin = (cl) => { for (const f of Array.isArray(cl?.[0]?.[0]) ? cl : [cl ?? []]) { const skin = c.look?.skin ?? f.find((x) => /^#(cccc99|fad689)$/i.test(String(x[3])))?.[3]; if (skin) for (const x of f) if (String(x[3]).toLowerCase() === '#00ff00') x[4] = skin; } };
+    handSkin(cells);   // an armed soldier's held-out hand
     if (cells) { c.cells = cells; c.standin = false; } else notes.push(`I can't find his character "${c.figure}": a grey stand-in for now.`);
     // his walk and kneel models for the same character (<name>-walk, <name>-kneel), or the ones the lesson names
     const base = c.figure.replace(/-idle$/, '');
@@ -239,7 +251,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     for (const k of ['walk', 'kneel', 'bless']) {
       const slug = c.poses?.[k] ?? `${base}-${k}`;
       const pc = slug && slug !== c.figure ? (deps.figure ?? figureCells)(slug, c.look) : null;
-      if (pc) { recolor(pc); poseCells[k] = pc; }   // the same robe while walking as while standing
+      if (pc) { recolor(pc); handSkin(pc); poseCells[k] = pc; }   // the same robe while walking as while standing
     }
     // his poses file for the body (<body>-poses: 12 frames, three/README.md), else the walk and kneel models above
     const SHEET = { 'east-priest-phelonion': 'east-priest' };
@@ -306,7 +318,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
   }
   // the library models a set places itself: the garden's shrine and roses; `food: kitchen`: a supper picked by chance from the kitchen's and dinner-voxels.js's dishes (the same one each time for a lesson); `food: <word>` picks another, `food: [slug, …]` names six
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
-    const want = sp ? SET_MODELS[sp.set] ?? (sp.food ? (sp.supper = Array.isArray(sp.food) ? sp.food : pickSupper(sp.food === 'kitchen' ? lesson.title : sp.food)) : null) : null;
+    const want = sp ? (SET_MODELS[sp.set] && [...SET_MODELS[sp.set], ...(SET_MODELS[`${sp.set}:${sp.season}`] ?? [])]) ?? (sp.food ? (sp.supper = Array.isArray(sp.food) ? sp.food : pickSupper(sp.food === 'kitchen' ? lesson.title : sp.food)) : null) : null;
     if (want) sp.models = Object.fromEntries(want.map((s) => [s, (deps.model ?? modelVox)(s)]).filter(([, m]) => m));
   }
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {

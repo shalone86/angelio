@@ -1,0 +1,77 @@
+# The party at the end of "How We Pray" (Dec 2026): his Music Town idea as a course celebration. Not a lesson: no questions, no quiz, no cards. Sister says
+# one welcome, then the song goes round and round and everybody dances in her garden for as long as the child stays (kits/party-pray.js).
+# `kind: party` keeps it off the course's shelf: "Approve and send" refuses it. Showing it after the last lesson is the app's job, later.
+title: "The How We Pray Party"
+slug: how-we-pray-party
+status: draft
+kind: party
+course: pray-3d
+excerpt: >-
+  A celebration for children who finished How We Pray: Sister, her class and families from many lands sing and dance in the garden.
+kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, risen, life-of-jesus, how-we-live, mercy, mary, doing-good, how-we-pray, ways-to-pray, sign-of-the-cross, jesus-prayer, the-rosary, party, party-pray]
+kicker: How We Pray
+voice:
+  speaker: "qwen:pray"
+  speed: 0.9
+# Beethoven's "Joyful, Joyful, We Adore Thee", three times: everybody sings, then the bandura plays, then quietly without the drums. The welcome
+# is spoken over the end of the quiet part, so the party starts on the first beat of the song.
+music:
+  song: joyful-bossa
+  volume: 0.1
+  lift: 4
+  takes: [{}, { solo: accent, take: 1 }, { beat: false }]
+
+stage:
+  set: sisters-party
+  # Sister and her class. `party:` is [beat, what, …] in beats of the song, 192 to the round (the kit's header has the words)
+  # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson
+  cast:
+    sister: { body: woman, figure: east-nun-idle, mark: host, poses: { sheet: east-nun-poses }, look: { hair: "#111111", eyes: "#2a1a10", skin: "#8a5636" },
+      party: [[0, sway], [16, clap], [32, sway], [64, clap], [88, sway], [104, clap], [120, sway], [150, look], [170, sway]] }
+    k1: { body: child-girl, figure: child-girl-idle, mark: ring-1, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#c0562a", eyes: "#2a1a10", skin: "#f8d8bc", dress: "#3f9a8a", shoes: "#3a2a20" },
+      party: [[0, hop], [16, clap], [32, ring, 1], [60, hop, b], [72, watch, solo], [112, step], [128, sway], [148, look], [168, sway]] }
+    k2: { body: child, figure: child-idle, mark: ring-2, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8b83a", shoes: "#3a2a20" },
+      party: [[0, hop, b], [16, hop], [32, ring, 1], [60, clap], [72, watch, solo], [112, twirl], [128, sway], [168, sway]] }
+    k3: { body: child-girl, figure: child-girl-idle, mark: ring-3, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#d8609a", shoes: "#3a2a20" },
+      party: [[0, clap], [16, hop], [32, ring, 1], [60, hop], [72, watch, solo], [104, twirl], [120, step], [128, sway], [152, look], [170, sway]] }
+    k4: { body: child, figure: child-idle, mark: ring-4, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#e0b858", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3f78c2", shoes: "#3a2a20" },
+      party: [[0, hop], [16, step], [32, ring, 1], [60, hop, b], [66, go, hear-2, 0.75, [round-1]], [84, watch, solo], [126, go, ring-4, 0.75, [round-1]], [144, sway]] }
+    k5: { body: child-girl, figure: child-girl-idle, mark: ring-5, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c99468", dress: "#f0b632", shoes: "#2a2020" }, bow: "#c0262d",
+      party: [[0, hop, b], [16, clap], [32, ring, 1], [60, hop], [70, go, hear-1, 0.75, [round-2]], [86, watch, solo], [120, go, ring-5, 0.75, [round-2]], [136, sit, sit-cross], [168, sway]] }
+    k6: { body: child, figure: child-idle, mark: ring-6, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", shirt: "#e8574a", shoes: "#3a2a20" },
+      party: [[0, clap], [16, hop, b], [32, ring, 1], [60, step], [80, hop], [104, clap], [128, sit, sit-cross], [168, sway]] }
+    # the musicians
+    bandurist: { body: man, figure: man-idle, mark: bandura, walks: true, poses: { sheet: man-poses }, plays: bandura, recolor: { "#3399cc": skin }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#f4efe2", belt: "#b8322c", shoes: "#5a3020" }, party: [[0, play], [60, go, solo], [68, play], [122, go, bandura], [130, play]] }
+    drummer: { body: man-beard, figure: man-beard-idle, mark: drum, plays: drum, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8903a", belt: "#2f6a4a", shoes: "#2a2020" }, party: [[0, play]] }
+    tamb: { stars: 2, body: woman, figure: woman-idle, mark: tambourine, plays: tambourine, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a", dress: "#c0386a", belt: "#e2b444", shoes: "#3a2a20" }, party: [[0, play]] }
+    choir-1: { stars: 2, body: woman, figure: usher-choir-idle, mark: sing-1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c090" }, party: [[0, sway], [128, look], [160, sway]] }
+    choir-2: { stars: 2, body: child-girl, figure: visitor-choir-idle, mark: sing-2, look: { hair: "#e0b858", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#d92b3a" }, party: [[0, sway], [32, clap], [64, sway]] }
+    ringer: { stars: 2, body: woman, figure: bell-ringer-sister-idle, mark: bell-rope, look: { hair: "#111111", eyes: "#2a1a10", skin: "#f0c69a" }, plays: rope, party: [[0, play]] }
+    # families and friends
+    grandma: { stars: 3, body: grandmother, figure: grandmother-veil-idle, mark: table-1, walks: true, poses: { sheet: grandmother-veil-poses }, look: { eyes: "#2a1a10", skin: "#e8c090", dress: "#4a5a8a", belt: "#3a2a4a", shoes: "#3a2a20" },
+      party: [[0, clap], [32, sway], [64, clap], [96, sway], [110, go, pray-1, 0.55], [122, cross, icon], [130, pray, icon], [168, go, table-1, 0.55], [180, sway]] }
+    dad: { stars: 2, body: man, figure: man-idle, mark: table-2, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c98f60", shirt: "#2f8a8a", belt: "#3a2820", shoes: "#2e2420" }, party: [[0, sway], [16, clap], [64, hop], [104, clap], [128, look], [168, sway]] }
+    mom: { stars: 2, body: woman, figure: woman-hat-idle, mark: table-3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8b83a", belt: "#4a2c1a", shoes: "#3a2a20" }, party: [[0, clap], [48, sway], [96, wave], [112, clap], [128, sway]] }
+    boy: { stars: 2, body: child, figure: child-idle, mark: table-4, walks: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329", shirt: "#7a4ab0", shoes: "#3a2a20" }, party: [[0, hop], [32, wave], [44, clap], [80, hop, b], [128, sway], [150, look], [170, sway]] }
+    grandpa: { stars: 3, body: old-man, figure: old-man-idle, mark: back-1, poses: { sheet: old-man-poses }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a7a4a", belt: "#4a2c1a", shoes: "#3a2a20" }, party: [[0, clap], [32, sway], [66, watch, solo], [122, sway]] }
+    papa: { stars: 2, body: man-beard, figure: man-beard-idle, mark: back-3, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", shirt: "#b8322c", belt: "#3a2820", shoes: "#2e2420" }, party: [[0, step, b], [32, clap], [64, sway], [96, hop], [128, sway]] }
+    # a mother and her girl come down the path from the chapel, dance, and go back to pray
+    mama: { stars: 3, body: woman, figure: woman-idle, mark: path-1, walks: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#7a4ab0", belt: "#e2b444", shoes: "#3a2a20" }, party: [[0, sway], [8, go, back-2, 0.75, [path-2, gate-in, gate-out]], [26, step], [48, clap], [80, sway], [96, step], [128, sway], [150, go, path-1, 0.75, [gate-out, gate-in, path-2]], [170, look]] }
+    monk: { stars: 3, body: man-beard, figure: monk-orthodox-skufia-idle, mark: pray-2, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#f0c69a" }, party: [[0, sway], [32, clap], [64, sway], [128, pray, icon], [172, sway]] }
+    # a friar carries fresh bread round to everybody
+    friar: { stars: 3, body: man, figure: monk-brown-idle, mark: friar, walks: true, plays: basket, poses: { sheet: monk-poses }, recolor: { "#ff9966": "#7a5230", "#ff9999": "#8f6a3a", "#d8c7a0": "#a87c48" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5636" }, party: [[0, sway], [12, go, lane-l], [26, go, lane-m], [38, go, friar, 0.75, [lane-l]], [58, sway]] }
+  props: {}
+
+sections:
+  - id: welcome
+    say: >-
+      You finished How We Pray! We are so happy! Now you can pray every day, with your family. Come and celebrate with us!
+    cues:
+      - { at: 0, camera: sister }
+  - id: party
+    loop: { song: joyful-bossa, bpm: 118, beats: 192 }
+    cues:
+      - { at: 0, camera: wide, ease: 9 }
+      - { at: 25, camera: music, ease: 9 }
+      - { at: 52, camera: table, ease: 9 }
+      - { at: 78, camera: end, ease: 9 }   # with 3 stars the big surprise, else the host

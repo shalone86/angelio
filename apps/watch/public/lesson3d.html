@@ -53,6 +53,8 @@ body.full{height:100vh;height:100dvh;padding:8px;display:flex;flex-direction:col
 body.full #stage{flex:none;width:min(100%,calc((100vh - var(--barh,64px) - 16px) * 16 / 9));width:min(100%,calc((100dvh - var(--barh,64px) - 16px) * 16 / 9));margin-inline:auto}
 body.full .bar{flex:none;width:100%}
 body.poster{padding:0;overflow:hidden}body.poster #stage{border-radius:0;box-shadow:none}body.poster .bar,body.poster #chips,body.poster #bigplay,body.poster #waitbar{display:none!important}
+/* a party (no questions, no end): only Play and full screen */
+body.party .seg,body.party .track,body.party #time,body.party #tags,body.party #chips{display:none!important}
 body.export .not-export,body.export .preview-only,body.preview .export-only,body.app .preview-only,body.app .export-only,[hidden]{display:none!important}
 </style>
 </head>
@@ -129,10 +131,10 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
 // Made by tools/lesson3d-sync.mjs from workshop/three/page.html: don't edit here. Loads the lesson file (?src=), then
 // three.js, the engine, the lesson's kits and the player, all from this app (so a saved trip plays it offline).
 (async () => {
-  const KITS = ["advent","after-christmas","ascension","believe","christmas-date","christmas","church-life","doing-good","east","epiphany","glory-be","hail-mary","healing-and-marriage","heaven-home","history-pentecost","history","how-we-live","how-we-pray","icon-screen","is-it-pagan","jesse-tree","jesus-prayer","latin","lent-easter","life-of-jesus","mary","mercy","midnight-mass","morning-and-night","nicholas","our-father","pentecost","peter-paul","philips-fast","places-bible","places-world","places","risen","sacraments","saints","sign-of-the-cross","stations","the-church","the-cross","the-rosary","theophany","three-kings","town","ways-to-pray","what-is-prayer"];
+  const KITS = ["advent","after-christmas","ascension","ash-wednesday","believe","brave-martyrs","christmas-date","christmas","church-life","church-walk","clean-monday","constantine-free","doing-good","early-martyrs","east","easter-vigil-night","epiphany","glory-be","hail-mary","healing-and-marriage","heaven-home","history-pentecost","history","how-we-live","how-we-pray","icon-screen","is-it-pagan","jesse-tree","jesus-prayer","latin","lent-easter","life-of-jesus","mary","mercy","midnight-mass","morning-and-night","nicaea","nicholas","our-father","party-believe","party-celebrate","party-live","party-pray","party","pentecost","peter-paul","philips-fast","places-bible","places-world","places","risen","sacraments","saints","sign-of-the-cross","soldiers","stations","the-church","the-cross","the-rosary","theophany","three-kings","town","ways-to-pray","what-is-prayer"];
   const src = new URLSearchParams(location.search).get("src") || "";
   const fail = (m) => { const d = document.getElementById("err"); d.hidden = false; d.textContent = m; try { parent.postMessage({ three: "error", message: m }, location.origin); } catch (e) {} };
-  if (!/^media\/[\w./-]+\.json$/.test(src) || src.includes("..")) return fail("This lesson can't be found.");
+  if (!/^(?:media\/[\w./-]+|party\/[\w-]+)\.json$/.test(src) || src.includes("..")) return fail("This lesson can't be found.");
   let b;
   try { const r = await fetch(src); if (!r.ok) throw new Error(r.status); b = await r.json(); }
   catch (e) { return fail(navigator.onLine ? "This lesson couldn't load. Try again in a minute." : "This lesson isn't saved on this device. Connect to the internet to play it."); }

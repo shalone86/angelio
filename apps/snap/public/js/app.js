@@ -13,7 +13,7 @@ import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { vary, leadIn, praise } from "./kit/vary.js";
-import { esc, pick, starsHtml, starsFor, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { pick, starsFor, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { LEVELS, PER_LEVEL, makeLevel, choicesFor, sentence } from "./problems.js";
 import { PREK_LEVELS, TOPICS, makePrekLevel } from "./prek.js";
 import { TWENTY_LEVELS } from "./twenty.js";
@@ -23,14 +23,17 @@ import { runPrekQuestion, prekLessonFor } from "./prek-view.js";
 const ALL = [...LEVELS.map((l) => ({ ...l, topic: "numbers" })), ...PREK_LEVELS.filter((l) => l.topic !== "estimate"), ...TWENTY_LEVELS, ...PREK_LEVELS.filter((l) => l.topic === "estimate")];
 const levelById = (id) => ALL.find((l) => l.id === id);
 
-import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import { pic, hostPic, withPic, loadThings } from "./things.js";
+import { plainIcons } from "./icons.js";
+import { front } from "./kit/front.js"; // the front page every learning app shares
 import * as todayMod from "./today.js";
 setVoiceGrade("PreK", { app: true }); // PreK Math: the voice is never auto-muted
 const app = document.getElementById("app");
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const route = createRouter([
-  [/^$/, () => { viewHome(); mountKeepGoing(app, "snap", todayMod); }],
+  [/^$/, () => viewHome()],
+  [/^t\/([\w-]+)$/, viewHome],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^free$/, viewFree],
   [/^grownups$/, () => viewGrownups(app, {
@@ -89,41 +92,20 @@ LESSONS.mix = {
   exampleHtml: `${LESSONS.join.exampleHtml}${LESSONS.split.exampleHtml}`,
   voice: "Listen carefully! Sometimes you snap groups together and count them all. Sometimes you take some away and count what's left. The plus sign means and. The minus sign means take away.",
 };
-const introFor = (level) => LESSONS[level.type];
+const introFor = (level) => withPic(LESSONS[level.type], "numbers");
 
 // ───────────────────────── home ─────────────────────────
 
-function nextLevel() {
-  return ALL.find((l) => !S.progress(l.id).done) ?? ALL.find((l) => S.progress(l.id).stars < 3) ?? ALL[0];
-}
-
-function viewHome() {
-  const next = nextLevel();
-  app.innerHTML = `
-    <section class="hero">
-      <h1 class="title" aria-label="PreK Math"><span class="cb">PreK</span> <span class="cy">Math</span></h1>
-      <div class="hero-blocks" aria-hidden="true">${blocksHtml(3, "a")}<span class="snap-plus">+</span>${blocksHtml(2, "b")}</div>
-      <p class="lede">Count and snap blocks, then shapes, colors, patterns, and more or fewer!</p>
-      <a class="btn big primary play-btn" href="#/play/${next.id}">▶ Play</a>
-      <p class="muted small">${next.emoji} ${esc(next.title)}</p>
-      <nav class="grade-jump" aria-label="Jump to a topic">${TOPICS.map((t) => `<button type="button" class="grade-chip" data-topic="${t.id}">${t.emoji} ${esc(t.title)}</button>`).join("")}</nav>
-    </section>
-    ${TOPICS.map((t) => `
-      <section class="grade" id="topic-${t.id}">
-        <h2 class="grade-title"><span aria-hidden="true">${t.emoji}</span> ${esc(t.title)}</h2>
-        <p class="muted grade-blurb">${esc(t.blurb)}</p>
-        <div class="level-grid">
-          ${ALL.filter((l) => l.topic === t.id).map((l) => `<a class="level-card${l.id === next.id ? " next" : ""}" href="#/play/${l.id}"><span class="emoji">${l.emoji}</span>${esc(l.title)}${starsHtml(S.progress(l.id).stars)}</a>`).join("")}
-          ${t.id === "numbers" ? `<a class="level-card free" href="#/free"><span class="emoji">🧱</span>Free play</a>` : ""}
-        </div>
-      </section>`).join("")}
-    ${stickerBook()}`;
-  app.querySelectorAll("[data-topic]").forEach((b) => b.onclick = () => {
-    S.setSetting("lastTopic", b.dataset.topic);
-    document.getElementById(`topic-${b.dataset.topic}`)?.scrollIntoView({ behavior: "smooth" });
-  });
-  const last = S.settings().lastTopic;
-  if (last && last !== "numbers") setTimeout(() => document.getElementById(`topic-${last}`)?.scrollIntoView({ behavior: "auto" }), 0);
+function viewHome(topic) {
+  const card = (l) => ({ id: l.id, title: l.title, stars: S.progress(l.id).stars });
+  front(app, {
+    id: "snap", title: "PreK Math", line: "Count, build, sort and play!", noun: "game",
+    topics: [
+      ...TOPICS.map((t) => ({ id: t.id, title: t.title, blurb: t.blurb, items: ALL.filter((l) => l.topic === t.id).map(card) })),
+      { id: "free", title: "Free play", sub: "Just build", href: "#/free", items: [] },
+    ],
+    stickers: stickerBook(), today: [todayMod],
+  }, topic);
 }
 
 // ───────────────────────── a level ─────────────────────────
@@ -131,6 +113,7 @@ function viewHome() {
 function viewPlay(id) {
   const level = levelById(id);
   if (!level) { location.hash = "#/"; return; }
+  loadThings();
   document.body.classList.add("in-game");
   app.innerHTML = `
     <section class="play">
@@ -140,7 +123,7 @@ function viewPlay(id) {
         ${AGAIN_BUTTON}
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
-      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">🐻</span><p class="say"></p>
+      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${hostPic(level.topic)}</span><p class="say"></p>
         <button class="icon-btn replay" aria-label="Say it again">🔁</button></div>
       <div class="stage max${level.max}"></div>
     </section>
@@ -181,7 +164,7 @@ function viewPlay(id) {
     showFinish(app, {
       id: level.id, stars: starsFor(mistakes), mistakes, title: pick(prek ? ["You did it!", "Super job!", "Wonderful!", "Wow!"] : ["You did it!", "Super snapping!", "Great counting!", "Wow!"]),
       done: `${PER_LEVEL} done.`, again: `#/play/${level.id}`, onAgain: route,
-      next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.emoji} ${nx.title} ▶` } : null,
+      next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.title} ▶` } : null,
     });
   })();
   return () => { alive = false; };
@@ -384,14 +367,14 @@ function viewFree() {
         ${frameHtml(10)}
         <p class="sentence"></p>
       </div>
-      <div class="row center"><button class="btn big primary" data-snap>🧲 Snap!</button><a class="btn big" href="#/">🏠 Done</a></div>
+      <div class="row center"><button class="btn big primary" data-snap>${pic("🧲")} Snap!</button><a class="btn big" href="#/">🏠 Done</a></div>
     </section>`;
   const $ = (s) => app.querySelector(s);
   const paint = () => {
     $(".pa").innerHTML = snapped ? "" : blocksHtml(a, "a");
     $(".pb").innerHTML = snapped ? "" : blocksHtml(b, "b");
     if (!snapped) $(".frame").querySelectorAll(".cell").forEach((c) => { c.innerHTML = ""; });
-    $("[data-snap]").textContent = snapped ? "✂️ Split!" : "🧲 Snap!";
+    $("[data-snap]").innerHTML = snapped ? `${pic("✂️")} Split!` : `${pic("🧲")} Snap!`;
     app.querySelectorAll("[data-add]").forEach((x) => { x.disabled = snapped || a + b >= 10; });
     app.querySelectorAll("[data-sub]").forEach((x) => { x.disabled = snapped || (x.dataset.sub === "a" ? a : b) <= 0; });
     $(".sentence").innerHTML = snapped ? `<b class="cb">${a}</b> + <b class="cy">${b}</b> = <b>${a + b}</b>` : "";
@@ -409,7 +392,7 @@ function viewFree() {
         snapped = true;
         speak(`${a} and ${b} make ${a + b}!`);
         $(".sentence").innerHTML = `<b class="cb">${a}</b> + <b class="cy">${b}</b> = <b>${a + b}</b>`;
-        $("[data-snap]").textContent = "✂️ Split!";
+        $("[data-snap]").innerHTML = `${pic("✂️")} Split!`;
         app.querySelectorAll("[data-add],[data-sub]").forEach((x) => { x.disabled = true; });
       } else {
         const blocks = [...$(".frame").querySelectorAll(".blk")];
@@ -460,3 +443,4 @@ if (location.protocol === "https:") {
     if (now && now !== mine && onHome) location.reload();
   });
 }
+plainIcons();
