@@ -51,6 +51,7 @@ const SET_MODELS = {
   'celebrate-party:christmas': ['garden-snowman', 'garden-present', 'lesson-king-cake', 'supper-berry-pie', 'supper-braided-bread', 'lesson-soul-cakes'],   // more, for a yard in one season
   'celebrate-party:easter': ['lesson-blossom-cross', 'garden-chick', 'garden-butterfly', 'lesson-party-balloon'],
   'cloister-class': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
+  'dunstan-school': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'spring-garden': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'mercy-street': ['town-house-cottage', 'town-house-twin-chimney', 'town-house-narrow-box', 'town-house-stacked-annex', 'town-house-corner'],
 };

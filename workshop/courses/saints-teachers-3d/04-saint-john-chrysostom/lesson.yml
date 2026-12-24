@@ -1,0 +1,285 @@
+# Teachers, Monks and Missionaries 4: John Chrysostom. His mother's house in Antioch, the golden church, the hospital over the sea, the empress, the long road, heaven, an icon corner today.
+# An animated life story like saints-martyrs-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+title: Saint John of the Golden Mouth
+slug: saint-john-chrysostom
+status: draft
+course: saints-teachers-3d
+number: 4
+excerpt: >-
+  His words about God were as beautiful as gold! Meet the bishop who built a hospital for the poor. For kids.
+watch_id: saint-john-chrysostom
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2]
+kicker: Teachers, Monks and Missionaries · Saint 4
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  respell: { Chrysostom: Kris-uh-stum, Antioch: Ann-tee-ock, Anthusa: Ann-thoo-sah }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    john: { speaker: "qwen:saint-andrew", speed: 0.92 }
+    empress: { speaker: "qwen:mary-magdalene", speed: 1.0 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1f5a5a", "#5aa87a", "#e8f2b8"]
+  lead: "Saint"
+  title: "John Chrysostom"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-chrysostom-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#e0a83a", shoes: "#5a3b26" } }
+    - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#c8503a", shoes: "#5a3b26" } }
+stage:
+  set: john-house
+  cast:
+    john: { body: child, figure: child-idle, mark: john, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab8", shoes: "#5a3b26" } }
+    anthusa: { body: woman, figure: woman-veil-idle, mark: mother, recolor: { "#f4efe6": "#5a86b0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#c86a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    sister: { body: child-girl, figure: child-girl-idle, mark: sister, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#5a9a6a", shoes: "#5a3b26" } }
+  away:
+    church:
+      set: golden-church
+      cast:
+        john-p: { body: man-beard, figure: saint-chrysostom-idle, mark: john, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+        l-1: { body: man-beard, figure: joseph-idle, mark: l1, recolor: { "#b8863b": "#7a4a8a", "#3f6b4a": "#c8a050" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b98050" } }
+        l-2: { body: woman, figure: woman-veil-idle, mark: l2, recolor: { "#f4efe6": "#d8a05a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#3f7a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        l-3: { body: man, figure: man-idle, mark: l3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#b85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        l-4: { body: woman, figure: woman-idle, mark: l4, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", dress: "#4a6a9a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        l-5: { body: child, figure: child-idle, mark: l5, recolor: { "#3399cc": "#c89060" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#d8a03a", shoes: "#5a3b26" } }
+        l-6: { body: child-girl, figure: child-girl-idle, mark: l6, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#c8506a", shoes: "#5a3b26" } }
+    hospital:
+      set: john-hospital
+      cast:
+        john-s: { body: man-beard, figure: saint-chrysostom-idle, mark: john, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+        sick-1: { body: man, figure: old-man-lying, mark: bed-1, eyes: sad, look: { hair: "#d8d0c4", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a6a4a", belt: "#4a2c1a", shoes: "#8a6a4a" } }
+        sick-2: { body: child, figure: child-asleep, mark: bed-2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#5a7a6a", shoes: "#5a7a6a" } }
+        nurse: { body: woman, figure: woman-veil-idle, mark: nurse, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a7a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        grand: { body: child, figure: child-idle, mark: n1, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#c8803a", shoes: "#5a3b26" } }
+        wife: { body: woman, figure: woman-veil-idle, mark: n3, recolor: { "#f4efe6": "#c87a5a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#8a5a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    palace:
+      set: empress-hall
+      cast:
+        john-e: { body: man-beard, figure: saint-chrysostom-idle, mark: john, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+        emperor-e: { body: man, figure: roman-emperor-idle, mark: emperor, look: { hair: "#4a4038", eyes: "#2a1a10", skin: "#d8b08a" } }
+        empress-e: { body: woman, figure: saint-helena-free-idle, mark: empress, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        guard-1: { body: man, figure: byzantine-soldier-idle, mark: g1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        guard-2: { body: man, figure: byzantine-soldier-idle, mark: g2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        widow: { body: woman, figure: woman-veil-idle, mark: l1, eyes: sad, recolor: { "#f4efe6": "#4a4a5a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#5a5a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    road:
+      set: exile-road
+      cast:
+        john-x: { body: man-beard, figure: saint-chrysostom-idle, mark: john-in, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+        sol-1: { body: man, figure: byzantine-soldier-idle, mark: s1-in, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        sol-2: { body: man, figure: byzantine-soldier-idle, mark: s2-in, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        john-h: { body: man-beard, figure: saint-chrysostom-idle, mark: martyr, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        macrina-h: { body: woman, figure: macrina-plain-idle, mark: h1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#b98050" } }
+        martin-h: { body: man-beard, figure: early-bishop-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#b8322e" } }
+    today:
+      set: icon-corner
+      feast: icon-saint-chrysostom
+      cast:
+        kid-1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#e0a83a", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#c8503a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3f8a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        gran-t: { body: old-man, figure: old-man-idle, mark: gran, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#7a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        lamp: { kit: icon-lamp, mark: lamp }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. A mother and her son
+  - id: lead-1
+    say: >-
+      Long ago, in the city of Antioch, there lived a boy named John. His father died when John was only a baby. But his mother, Anthusa, loved him very much. She taught John to love God. And she sent him to the best schools in the city!
+    cues:
+      - { at: 0, camera: wide, card: none, anthusa: hands-back }
+      - { at: But his mother, camera: near, anthusa: hold-out, john: hands-back }
+      - { at: She taught John, john: pray-standing, anthusa: pray-standing }
+      - { at: And she sent, anthusa: stand, holds: { scroll: john }, john: hold-out }
+
+  - id: mother-q
+    say: "Who taught John to love God? The emperor, his mother, or a soldier?"
+    ask:
+      choose:
+        - { text: "The emperor", say: "The emperor" }
+        - { text: "His mother", say: "his mother" }
+        - { text: "A soldier", say: "a soldier" }
+      answer: 2
+      recap: { say: "Who taught John to love God? The emperor, his mother, or a soldier?", q: "Who taught John to love God?" }
+    cues: []
+
+  # 2. The golden mouth
+  - id: lead-2
+    say: >-
+      His mother! When John grew up, he became a priest. And oh, how he could speak! When John talked about God, everyone wanted to listen. Sometimes the people even clapped, right in church! So John got a special name: Chrysostom. That is a Greek word, and it means golden mouth. Was his mouth really made of gold? No! It means that his words were as beautiful as gold.
+    cues:
+      - { at: 0, go: church, camera: wide, l-1: hands-back, l-3: hands-back }
+      - { at: And oh, camera: near, john-p: hold-wide }
+      - { at: Sometimes the, camera: wide, l-1: hold-out, l-2: hold-out, l-5: hold-wide, l-6: hold-wide, john-p: stand }
+      - { at: So John got, camera: near, l-1: stand, l-2: stand }
+      - { at: No It means, john-p: hold-out }
+
+  - id: name-q
+    say: "What does the name Chrysostom mean? Golden mouth, big boat, or tall tower?"
+    ask:
+      choose:
+        - { text: "Golden mouth", say: "Golden mouth" }
+        - { text: "Big boat", say: "big boat" }
+        - { text: "Tall tower", say: "tall tower" }
+      answer: 1
+      recap: { say: "What does the name Chrysostom mean? Golden mouth, big boat, or tall tower?", q: "What does the name Chrysostom mean?" }
+    cues: []
+
+  # 3. The hospital
+  - id: lead-3
+    say: >-
+      Golden mouth! Then John became the bishop of a great city by the sea. It was called Constantinople. The bishop there had a lot of money. He could live like a rich man! But John lived a simple life, and he saved the money. Do you know what he did with it? He built a big hospital, for people who were sick!
+    cues:
+      - { at: 0, go: hospital, camera: wide, grand: stand, wife: hands-back }
+      - { at: The bishop there, camera: near, john-s: hold-wide }
+      - { at: But John lived, john-s: hands-back }
+      - { at: Do you know, camera: wide, john-s: hold-low, holds: { bowl: john-s } }
+      - { at: He built, nurse: hold-out, grand: pray-standing }
+
+  - id: hospital-q
+    say: "What did John build with the money that he saved? A palace, a ship, or a hospital?"
+    ask:
+      choose:
+        - { text: "A palace", say: "A palace" }
+        - { text: "A ship", say: "a ship" }
+        - { text: "A hospital", say: "a hospital" }
+      answer: 3
+      recap: { say: "What did John build with the money that he saved? A palace, a ship, or a hospital?", q: "What did John build with the money that he saved?" }
+    cues: []
+
+  # 4. The empress
+  - id: lead-4
+    say: >-
+      A hospital! John always told the truth, even to the empress. One day, the empress wanted to take the land of a poor widow. John said, Please, be fair to her! And that made the empress very angry. So the emperor sent John far, far away from home.
+    voices: { "Please": john }
+    cues:
+      - { at: 0, go: palace, camera: wide, emperor-e: hands-back, empress-e: arms-crossed }
+      - { at: John said, camera: near, john-e: hold-out }
+      - { at: And that made, empress-e: point }
+      - { at: So the emperor, camera: wide, empress-e: arms-crossed, john-e: pray-standing, emperor-e: point }
+
+  - id: road
+    say: >-
+      Soldiers made him walk and walk, in the hot sun and in the cold rain. But John did not stop loving his people. He wrote them letters, more than two hundred! John grew very tired, and very sick. But do you know what he said, at the very end of his life?
+    cues:
+      - { at: 0, go: road, camera: wide, sol-1: { walk: s1 }, sol-2: { walk: s2 }, john-x: { walk: john } }
+      - { at: But John did, camera: near, john-x: hold-low }
+      - { at: John grew, john-x: { pose: stand, eyes: closed } }
+      - { at: But do you know, john-x: { eyes: normal, pose: pray-standing } }
+
+  - id: quote-1
+    say: >-
+      Glory be to God for all things!
+    voices: { "Glory": john }
+    quote: { cite: "Saint John Chrysostom", highlight: "for all things" }
+    cues:
+      - { at: 0, card: quote, john-x: hold-wide }
+      - { at: end, card: none }
+
+  - id: last-q
+    say: "What did John say at the end of his life? Give me gold!, glory be to God for all things!, or i am so angry!?"
+    ask:
+      choose:
+        - { text: "Give me gold!", say: "Give me gold!" }
+        - { text: "Glory be to God for all things!", say: "glory be to God for all things!" }
+        - { text: "I am so angry!", say: "i am so angry!" }
+      answer: 2
+      recap: { say: "What did John say at the end of his life? Give me gold!, glory be to God for all things!, or i am so angry!?", q: "What did John say at the end of his life?" }
+    cues: []
+
+  # 5. Heaven, and today
+  - id: heaven
+    say: >-
+      Even when life was hard, John thanked God. Now Saint John is with Jesus in heaven. And today, in many Eastern churches, the Divine Liturgy has his name! It is called the Divine Liturgy of Saint John Chrysostom.
+    cues:
+      - { at: 0, go: heaven, camera: wide, john-h: pray }
+      - { at: And today, go: today, camera: wide, kid-1: pray-standing, kid-2: pray-standing, gran-t: pray-standing, mom-t: hands-back }
+      - { at: It is called, camera: icon }
+
+  - id: lamp-tap
+    say: >-
+      Tap the little lamp to light it!
+    ask:
+      tap: lamp.flame
+      q: Tap the little lamp to light it!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? A Divine Liturgy is named after Saint John Chrysostom."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: lamp }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! In the East, Saint John's feast is November 13. In the West, it is September 13. When you have a good day, or even a hard day, you can pray his words: Glory be to God for all things! Saint John Chrysostom, pray for us!
+    cues:
+      - { at: 0, camera: wide, mom-t: stand }
+      - { at: When you have, gran-t: hold-wide }
+      - { at: Glory be, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: Saint John Chrysostom pray, kid-1: wave, kid-2: wave, dad-t: wave, gran-t: stand }
+
+sources:
+  - { id: ce, label: "Catholic Encyclopedia: St. John Chrysostom", url: "https://www.newadvent.org/cathen/08452b.htm" }
+  - { id: b1, label: "Pope Benedict XVI: General Audience, September 19, 2007", url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2007/documents/hf_ben-xvi_aud_20070919.html" }
+  - { id: b2, label: "Pope Benedict XVI: General Audience, September 26, 2007", url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2007/documents/hf_ben-xvi_aud_20070926.html" }
+  - { id: oca, label: "OCA: Saint John Chrysostom", url: "https://www.oca.org/saints/lives/2026/11/13/103292-saint-john-chrysostom-archbishop-of-constantinople" }
+  - { id: mci, label: "Metropolitan Cantor Institute: The Divine Liturgy", url: "https://mci.archpitt.org/liturgy/Divine_Liturgy.html" }
+
+claims:
+  - says: "His father died when he was a baby, and his mother Anthusa brought him up to love God."
+    in: [lead-1, mother-q]
+    quotes:
+      - { from: ce, cite: "St. John Chrysostom", text: "She not only instructed her son in piety" }
+  - says: "People clapped in church, and his name means golden mouth."
+    in: [lead-2, name-q]
+    quotes:
+      - { from: ce, cite: "St. John Chrysostom", text: "frequently applauded him in the church" }
+      - { from: b1, cite: "September 19, 2007", text: "because of his eloquence" }
+  - says: "He built a hospital with the money he saved."
+    in: [lead-3, hospital-q]
+    quotes:
+      - { from: ce, cite: "St. John Chrysostom", text: "in his first year he had built a great hospital with the money he had saved in his household" }
+  - says: "He spoke up for a poor widow, and the empress was angry."
+    in: [lead-4]
+    quotes:
+      - { from: ce, cite: "St. John Chrysostom", text: "the empress herself committed an injustice in depriving a widow of her vineyard" }
+    note: "His words to the empress here are ours. There were other quarrels, and bishops against him, too; the lesson tells only this one."
+  - says: "Soldiers led him far away, and he wrote many letters."
+    in: [road]
+    quotes:
+      - { from: ce, cite: "St. John Chrysostom", text: "He was forced to make long marches" }
+      - { from: ce, cite: "St. John Chrysostom", text: "were all written during his exile" }
+  - says: "His last words."
+    in: [quote-1, last-q, goodbye]
+    quotes:
+      - { from: b2, cite: "September 26, 2007", text: "Glory be to God for all things" }
+  - says: "A Divine Liturgy has his name."
+    in: [heaven, lamp-tap]
+    quotes:
+      - { from: mci, cite: "The Divine Liturgy", text: "The Divine Liturgy of Saint John Chrysostom" }
+    note: "How much of it he wrote himself is not certain, so the lesson says only that it has his name."

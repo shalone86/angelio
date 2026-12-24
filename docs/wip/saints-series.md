@@ -35,6 +35,16 @@ The home row stays one long row in order. The Saints page has three sections, ea
 - **Stories:** the Franciscan site for ideas and checking, in our own words, plus Eastern sources. Say when it is a legend.
 - **To check first:** how Eastern Catholics keep Sergius and Nerses.
 
+## Teachers, Monks and Missionaries, second three: John Chrysostom, Dunstan, Olga (drafts, Dec 24, 2026)
+
+**Status:** drafts for his review, voiced; nothing sent. Lessons: `workshop/courses/saints-teachers-3d/04…06`.
+New places and things are in `kits/teachers-monks-2.js`: a hospital over the Bosphorus, Dunstan's tiny workshop, the king's cliff (his horse goes with him),
+Kyiv on its hill, the river under the town; harp, anvil, bell to tap, crown, log house, wooden church, log wall, river boat, bay horse. New icon: Saint John Chrysostom.
+**Said as we know it:** what the king and the empress say is ours. Olga was fierce before her baptism (said gently); where she was baptized is not certain, so no place is named.
+Dunstan's devil and tongs are a late legend, left out. The Divine Liturgy "has John's name": how much he wrote is not certain.
+**Names:** Kyiv and Vladimir (as our English church books and the figures say); in Ukrainian, Olha and Volodymyr. His to choose.
+**Next step:** his notes; then the six Knights, Friars and Queens and the party.
+
 ## Teachers, Monks and Missionaries, first three: Brigid, Macrina, Martin (started Dec 24, 2026)
 
 **Status:** Brigid is live (Dec 24, Watch v179, hub v129). Macrina and Martin are approved and live too (Watch v180, hub v131).
@@ -44,7 +54,7 @@ Amiens in the snow, huts by the Loire, a lantern walk); the others wrap old ones
 Only November 11 is said for Martin: the Eastern calendars we could read do not agree on one day.
 **His note on both:** people lying down need the eye shine; someone asleep shows eyelids.
 The home page's Saints row shows every saint, in order (his word, Dec 24).
-**Next step:** John Chrysostom, Dunstan and Olga.
+**Next step:** see above.
 
 ## Brave Martyrs, second three: Paraskevi, Cecilia, Ignatius (live Dec 24, 2026)
 
