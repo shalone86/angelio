@@ -152,10 +152,10 @@ sections:
   # 4. The light of the world
   - id: lead-4
     say: >-
-      She gave them to the poor! But in those days, the rulers were against the Christians. Lucy would not stop loving Jesus, and about the year 304, she gave her life for him. She is a martyr, and now she is with Jesus. He told his friends,
+      She gave them to the poor! But in those days, the rulers were against the Christians. Lucy would not stop loving Jesus. So about the year 304, they had her killed. Someone who dies for Jesus is called a martyr. Now Lucy is with Jesus in heaven. He told his friends,
     cues:
-      - { at: 0, camera: wide, lucy-g: hands-back, boy-g: stand, girl-g: stand }
-      - { at: Lucy would, go: heaven, camera: wide, lucy-h: pray }
+      - { at: 0, camera: wide, lucy-g: hands-back, boy-g: hold-out, girl-g: stand }
+      - { at: Someone who, go: heaven, camera: wide, lucy-h: pray }
 
   - id: quote-1
     say: >-

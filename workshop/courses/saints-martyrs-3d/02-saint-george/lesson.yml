@@ -34,9 +34,9 @@ thumb:
 stage:
   set: george-camp
   cast:
-    george: { body: man, figure: george-soldier-idle, mark: george, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
-    sol-1: { body: man, figure: roman-soldier-idle, mark: s1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
-    sol-2: { body: man, figure: roman-soldier-idle, mark: s2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+    george: { body: man, figure: george-soldier-idle, mark: george, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+    sol-1: { body: man, figure: roman-soldier-idle, mark: s1, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+    sol-2: { body: man, figure: roman-soldier-idle, mark: s2, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
     boy-1: { body: child, figure: child-idle, mark: n1, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#b8864a", shoes: "#5a3b26" } }
     mum-1: { body: woman, figure: woman-veil-idle, mark: n2, hidden: true, recolor: { "#f4efe6": "#7a6a9a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c68c5a", dress: "#8a7a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
     girl-1: { body: child-girl, figure: child-girl-idle, mark: n3, hidden: true, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e0b48c", dress: "#a86a5a", shoes: "#5a3b26" } }
@@ -49,15 +49,15 @@ stage:
       set: treasure-hall
       color: "#8a1f2c"
       cast:
-        george-a: { body: man, figure: george-soldier-idle, mark: visitor, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
-        emperor: { body: man-beard, figure: man-beard-idle, mark: ruler, look: { hair: "#4a4038", eyes: "#2a1a10", skin: "#d8b08a", shirt: "#6a2a7a", belt: "#e0b84a", shoes: "#8a2430" } }
-        guard-1: { body: man, figure: roman-soldier-idle, mark: guard-1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
-        guard-2: { body: man, figure: roman-soldier-idle, mark: guard-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        george-a: { body: man, figure: george-soldier-idle, mark: visitor, hidden: true, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        emperor: { body: man-beard, figure: roman-emperor-idle, mark: ruler, look: { hair: "#4a4038", eyes: "#2a1a10", skin: "#d8b08a" } }
+        guard-1: { body: man, figure: roman-soldier-idle, mark: guard-1, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        guard-2: { body: man, figure: roman-soldier-idle, mark: guard-2, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a3a" } }
     heaven:
       set: martyrs-heaven
       cast:
         jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        george-h: { body: man, figure: george-soldier-idle, mark: martyr, halo: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        george-h: { body: man, figure: george-soldier-idle, mark: martyr, halo: true, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
         peter-h: { body: old-man, figure: saint-peter-idle, mark: h1, halo: true, look: { eyes: "#2a1a10", skin: "#c89060" } }
@@ -65,7 +65,7 @@ stage:
     legend:
       set: dragon-lake
       cast:
-        george-l: { body: man, figure: saint-george-idle, poses: { sheet: saint-george-cross-poses }, mark: george-in, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        george-l: { body: man, figure: saint-george-idle, poses: { sheet: saint-george-cross-poses }, mark: george-in, hidden: true, recolor: { "#9ea6b2": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
         princess: { body: woman, figure: esther-idle, mark: princess, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
       props:
         dragon: { kit: dragon-spot, mark: dragon }
@@ -124,7 +124,7 @@ sections:
   # 3. A martyr
   - id: lead-3
     say: >-
-      Everything he had! The emperor was angry. But George would not stop loving Jesus, and he gave his life for him. Someone who does that is called a martyr. And Jesus made a promise to all who are brave for him.
+      Everything he had! The emperor was angry. But George would not stop loving Jesus. So the emperor had him killed. Someone who dies for Jesus is called a martyr. Now George is with Jesus in heaven. And Jesus made a promise to all who are brave for him.
     cues:
       - { at: 0, camera: talk, emperor: point, george-a: hands-back }
       - { at: Someone who, go: heaven, camera: wide, george-h: pray-standing }
@@ -145,14 +145,14 @@ sections:
       - { at: 0, camera: card, george-h: hands-back }
 
   - id: martyr-q
-    say: "What do we call someone who gives their life for Jesus? A dragon, a martyr, or a king?"
+    say: "What do we call someone who dies for Jesus? A dragon, a martyr, or a king?"
     ask:
       choose:
         - { text: "A dragon", say: "A dragon" }
         - { text: "A martyr", say: "a martyr" }
         - { text: "A king", say: "a king" }
       answer: 2
-      recap: { say: "What do we call someone who gives their life for Jesus? A dragon, a martyr, or a king?", q: "What do we call someone who gives their life for Jesus?" }
+      recap: { say: "What do we call someone who dies for Jesus? A dragon, a martyr, or a king?", q: "What do we call someone who dies for Jesus?" }
     cues: []
 
   # 4. The legend of the dragon

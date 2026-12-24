@@ -1,7 +1,13 @@
 # Soldiers, metal armor and weapons: handoff
 
-**Status:** not started. For its own chat, in its own worktree and branch cut from `claude/how-we-celebrate`
-(that branch has the Saint Lawrence, George and Lucy drafts, not yet on main).
+**Status:** built on `claude/soldiers-and-weapons` (Dec 23, 2026), the owner approved the look ("Weapons and soldiers look great", Dec 23); not on main yet.
+- The shine: `METALS` and `shineMetal` in `workshop/three/core.js`. How to use it and `gear`: the end of `workshop/three/README.md`.
+- 16 soldiers (`SOLDIERS` in `tools/char-variation.py`), each standing, walking, and with a hand held out for a weapon.
+- 33 weapons, shields and helmets: `workshop/three/kits/soldiers.js`. All are on the Drawings checklist.
+- To ask him: does a centurion get a crest (none now, his note on helmets)? Should George, and the older Roman soldiers, get the shine?
+- Less sure history: the curved sword is not for the Sultan's guard of 1219 (not confirmed, he carries a spear); the Sultan's guard's own
+  outfit is a best guess from mail and scale armor of the time.
+- Before pushing: Kids Catechism 1's clear, main merged in, new versions in `apps/watch/public/sw.js` and `hub/public/sw.js`.
 
 **The owner's ask (Dec 23, 2026):** "Since we'll have a lot of soldiers in upcoming videos, we should work on a metallic
 sheen for their armor. I have a descent metal fx in the saint match game for a metal deck of cards. Also, we'll need swords

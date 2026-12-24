@@ -177,6 +177,22 @@ frames are matched by the head drop, not by position.
 | `joseph-coat-idle` | his man in a long coat of many colors, striped on the slant |
 | `lawrence-deacon-idle`, `-walk` | Saint Lawrence in his own time: a long white tunic with two dark red stripes. `saint-lawrence-idle` (red vestment, gridiron) is his later picture |
 | `george-soldier-idle`, `-walk` | Saint George in his own time: Roman armor and a red cloak, no helmet. `saint-george-idle` (red cross on white) is for the legend of the dragon |
+| `roman-legionary-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Roman legionary: iron plates over a red tunic, plain helmet with cheek pieces. For lessons from Jesus' time to about the year 250 |
+| `roman-centurion-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Roman centurion: mail with medals, a gold brow on the helmet, a red cloak, no crest. For the centurions of the Gospel and Acts |
+| `roman-officer-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Roman officer: a bronze breastplate over white, a dark blue cloak. For governors' and emperors' officers (Sebastian, Eustace) |
+| `constantine-soldier-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Constantine's soldier: mail, long sleeves, purple cloak, a helmet with a gold ridge. For the 300s: Constantine, Helena, Nicaea |
+| `martin-soldier-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Saint Martin as a soldier: mail and his white cloak, no helmet. For the story of the cloak |
+| `gothic-warrior-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Goth or Vandal warrior: mail over wool, a beard and a banded helmet. For the 400s: Augustine, Leo |
+| `byzantine-soldier-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Byzantine soldier: gold scales, a hood of mail, a pointed helmet, a red cloak. For Constantinople |
+| `rus-warrior-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Warrior of Kyiv: a pointed helmet, mail over blue, a red cloak. For Olga and Vladimir |
+| `crusader-knight-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Crusading knight: mail, a helmet with a nose piece, a white coat with a red cross. For about 1100 to 1220 (Francis, Louis) |
+| `sultan-guard-idle`, `-walk`, `-armed-idle`, `-armed-walk` | The Sultan's guard: a pointed helmet in a white turban, scales over green. For Saint Francis and the Sultan, 1219 |
+| `plate-knight-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Knight in full plate: steel from head to foot. For the 1400s (Joan's captains) |
+| `joan-armor-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Saint Joan of Arc in armor: plain shining steel, blue at the waist, her short hair bare |
+| `spanish-soldier-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Spanish soldier: a steel breastplate over red, a brimmed iron hat. For Guadalupe, 1531 |
+| `samurai-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Samurai: dark and red laced plates, gold horns on the helmet. For Francis Xavier and the martyrs of Japan |
+| `winged-hussar-idle`, `-walk`, `-armed-idle`, `-armed-walk` | Polish winged hussar: steel with brass, two feathered wings. For Poland about 1600 |
+| `swiss-guard-idle`, `-walk`, `-armed-idle`, `-armed-walk` | The Pope's Swiss Guard: blue, yellow and red stripes, a steel helmet with a red plume. For lessons with a pope |
 
 Looking up (his idea): the scenes tip only the head back, in code, so any of his characters can look up.
 

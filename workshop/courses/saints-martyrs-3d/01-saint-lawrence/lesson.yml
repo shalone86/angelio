@@ -16,8 +16,8 @@ voice:
   speaker: "qwen:men-saints"
   speed: 0.95
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
-    lawrence: { speaker: "qwen:saint-james", speed: 0.95 }
-    ruler: { speaker: "qwen:emperor", speed: 0.95 }
+    lawrence: { speaker: "qwen:saint-lawrence", speed: 1.0 }
+    ruler: { speaker: "qwen:roman-ruler", speed: 1.0 }
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
 music:
   song: holy-god
@@ -48,16 +48,16 @@ stage:
       set: treasure-hall
       cast:
         lawrence-a: { body: man, figure: lawrence-deacon-idle, mark: visitor, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        ruler-a: { body: man, figure: man-idle, mark: ruler, look: { hair: "#4a4038", eyes: "#2a1a10", skin: "#d8b08a", shirt: "#7a2a6a", belt: "#e0b84a", shoes: "#6a3a1e" } }
-        guard-a1: { body: man, figure: roman-soldier-idle, mark: guard-1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
-        guard-a2: { body: man, figure: roman-soldier-idle, mark: guard-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+        ruler-a: { body: man, figure: roman-ruler-idle, mark: ruler, look: { hair: "#4a4038", eyes: "#2a1a10", skin: "#d8b08a" } }
+        guard-a1: { body: man, figure: roman-soldier-idle, mark: guard-1, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        guard-a2: { body: man, figure: roman-soldier-idle, mark: guard-2, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
     treasure:
       set: treasure-hall
       cast:
         lawrence-b: { body: man, figure: lawrence-deacon-idle, mark: visitor, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        ruler-b: { body: man, figure: man-idle, mark: ruler, look: { hair: "#4a4038", eyes: "#2a1a10", skin: "#d8b08a", shirt: "#7a2a6a", belt: "#e0b84a", shoes: "#6a3a1e" } }
-        guard-b1: { body: man, figure: roman-soldier-idle, mark: guard-1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
-        guard-b2: { body: man, figure: roman-soldier-idle, mark: guard-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+        ruler-b: { body: man, figure: roman-ruler-idle, mark: ruler, look: { hair: "#4a4038", eyes: "#2a1a10", skin: "#d8b08a" } }
+        guard-b1: { body: man, figure: roman-soldier-idle, mark: guard-1, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        guard-b2: { body: man, figure: roman-soldier-idle, mark: guard-2, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
         boy-2: { body: child, figure: child-idle, mark: r1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#a8764a", shoes: "#5a3b26" } }
         old-2: { body: old-man, figure: old-man-idle, mark: r2, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
         mum-2: { body: woman, figure: woman-veil-idle, mark: r3, recolor: { "#f4efe6": "#a87a4a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#6a5a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
@@ -166,10 +166,10 @@ sections:
   # 4. He gave his life
   - id: lead-4
     say: >-
-      The poor! The ruler was angry. But Lawrence would not stop loving Jesus, and he gave his life for him. It was August 10, in the year 258. Someone who gives their life for Jesus is called a martyr. Now Lawrence is with Jesus, who once said,
+      The poor! The ruler was angry. But Lawrence would not stop loving Jesus. So the ruler had him killed. It was August 10, in the year 258. Someone who dies for Jesus is called a martyr. Now Lawrence is with Jesus in heaven. And Jesus once said,
     cues:
-      - { at: 0, ruler-b: arms-crossed, lawrence-b: hands-back, boy-2: { eyes: sad }, mum-2: { eyes: sad }, girl-2: { eyes: sad }, old-2: { eyes: sad } }
-      - { at: It was, go: heaven, camera: wide, lawrence-h: pray-standing }
+      - { at: 0, ruler-b: arms-crossed, lawrence-b: hands-back }
+      - { at: Someone who dies, go: heaven, camera: wide, lawrence-h: pray-standing }
 
   - id: quote-2
     say: >-
