@@ -289,3 +289,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **A veil under a crown turns with her head** like hair does. Still, someone with a long veil who talks to a person beside her turns her whole body (a mark of its own, `olga-talk`), not only her head (his note, Dec 24).
 - **What someone says is in his voice; "he said" is the narrator's.** `voices:` gives the whole sentence to him, so put "he said," before the words: "and said, No!" (his note, Dec 24).
 - **"Tap the lamp to light it": the lamp is dark before the tap** (`dark: true` on the icon-lamp, `then: { light: lamp.burn }` on the tap) (his note, Dec 24).
+- **A real bell, not "ding, ding"**: `ring: true` on any cue shakes a little hand bell (`ring: 5` for more swings) (his note, Dec 24).
+- **Someone who writes and faces us writes for himself**: the book is turned to him, so his lines go from his left to his right and away from its top, which is nearest us (his note, Dec 24).
+- **A line with no full stop can stop dead on its last word** ("the wisdom of God"): `respell` its last words with a period (his note, Dec 24).
+- **"Byzantine" is said "B-eye-zentine"**: `respell: { Byzantine: Byezentine }` (his note, Dec 24).
+- **The same room twice needs another view**: the same camera with other people in it looks like a jump. Come in close, then ease out (his note, Dec 24).
+- **A sleeve is one color from shoulder to hand**, or it changes color when he breathes (his note, Dec 24).

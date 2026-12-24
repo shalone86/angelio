@@ -13,7 +13,7 @@ kicker: The Middle Ages · Lesson 3
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Presanctified: Preesanktified }
+  respell: { Byzantine: Byezentine, Presanctified: Preesanktified }
 music:
   song: holy-god
   volume: 0.08
@@ -145,7 +145,8 @@ sections:
       - { at: This is, go: rich, camera: wide, serv-1: hands-back }
       - { at: He wore, guest-1: think, serv-2: wave }
       - { at: But Gregory, greg-r: pray-standing, guest-1: stand, serv-2: stand }
-      - { at: So he gave, go: bread, camera: wide, holds: { loaf: greg-b }, poor-c: reach, monk-b1: hands-back }
+      - { at: So he gave, go: bread, camera: table, holds: { loaf: greg-b }, poor-c: reach, monk-b1: hands-back }
+      - { at: turned his, camera: wide, ease: 4.5 }
       - { at: and became, poor-3: wave, monk-b2: pray-standing }
       - { at: Later, camera: card, ease: 5, poor-3: stand, poor-c: stand }
 

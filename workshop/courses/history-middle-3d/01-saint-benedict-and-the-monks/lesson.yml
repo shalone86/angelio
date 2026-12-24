@@ -101,7 +101,7 @@ sections:
 
   - id: lead-1
     say: >-
-      Welcome, dear friends! About fifteen hundred years ago, there was a young man named Benedict. He went to school in the big city of Rome. But many people there were forgetting God. So he left, and he lived alone in a mountain cave, to pray. How did he eat? A kind monk named Romanus let down bread on a long rope, with a little bell! Ding, ding, dinner, Benedict! Later, Benedict wrote,
+      Welcome, dear friends! About fifteen hundred years ago, there was a young man named Benedict. He went to school in the big city of Rome. But many people there were forgetting God. So he left, and he lived alone in a mountain cave, to pray. How did he eat? A kind monk named Romanus let down bread on a long rope, with a little bell! The bell rang, and Benedict knew it was time to eat! Later, Benedict wrote,
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: About fifteen, camera: talk, grandpa: stand, kid: stand }
@@ -109,7 +109,8 @@ sections:
       - { at: So he left, benedict-r: { walk: paul-in, speed: 1.1 } }
       - { at: he lived, go: cave, camera: wide, romanus: hold-low }
       - { at: A kind monk, light: cave.bread }
-      - { at: Ding, camera: card, ease: 4.5, benedict-c: { walk: take, speed: 1.1, pose: stand } }
+      - { at: bell The, ring: true }
+      - { at: The bell rang, camera: card, ease: 4.5, benedict-c: { walk: take, speed: 1.1, pose: stand } }
       - { at: Later Benedict, holds: { loaf: benedict-c }, benedict-c: hold-out }
 
   - id: quote-1
@@ -133,6 +134,8 @@ sections:
         - { text: "A lion roared", say: "a lion roared" }
         - { text: "He got a phone call", say: "he got a phone call" }
       answer: 1
+      sound: none
+      then: { ring: true }
       recap: { say: "How did Benedict know it was time to eat? A bell rang, a lion roared, or he got a phone call?", q: "How did Benedict know it was time to eat?", cues: [{ at: 0, grandpa: hands-back, kid: hands-back }, { at: he got, s2: think }] }
     cues:
       - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }

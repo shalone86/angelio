@@ -3544,7 +3544,7 @@ MAKERS["king-riding-idle"] = king_riding
 # Every crown is metal (his ask, Dec 24, 2026: "all crowns in all videos should have the armor shine"): the gold on these
 # heads becomes the gold of METALS in core.js, which shines. Belts and trim keep their cloth gold.
 CROWNED = ("constantine-voxel", "esther", "king-david", "king-david-staff", "king-riding", "kitchen-chef-elizabeth", "magi-bearded", "magi-old",
-           "magi-young", "persian-king", "saint-helena", "saint-helena-free", "saint-olga", "saint-vladimir", "solomon")
+           "magi-young", "persian-king", "saint-helena", "saint-helena-free", "saint-olga", "saint-vladimir", "solomon", "king-ethelbert", "queen-bertha")
 
 
 def metal_crown(frames):
@@ -3646,11 +3646,12 @@ def kent_queen():
 
 def gregory_prefect(pose):
     """Gregory before he was a monk: a silk tunic, a wine-red toga, and a wide collar of shining gold with a red and a blue stone, right under
-    his chin on every frame (the lesson says "silk and shiny jewels", and no jewel could be seen: a note, Dec 24)."""
-    h, k, p, fs = roman_ruler("man", pose, tunic="#f4ecd8", toga="#8a2a5a", wreath=False)
+    his chin on every frame (the lesson says "silk and shiny jewels", and no jewel could be seen: a note, Dec 24). Both sleeves are the silk of
+    his robe and the collar stops at his chest: a cream sleeve turned gold at every breath (his note, Dec 24)."""
+    h, k, p, fs = roman_ruler("man", pose, tunic="#8a2a5a", toga="#8a2a5a", edge="#8a2a5a", wreath=False)
     def collar(f):
         row = head_at(f)[0] - 4; front = min(y for x, y, z, c in f if z == row and c not in (SKIN, INSIDE))
-        return [(x, y, z, {2: "#c8202c", 4: "#1f5fc0"}.get(x, "#e0b84a") if z == row and y == front and 1 <= x <= 5 else c) for x, y, z, c in f]
+        return [(x, y, z, {2: "#c8202c", 4: "#1f5fc0"}.get(x, "#e0b84a") if z == row and y == front and 2 <= x <= 4 else c) for x, y, z, c in f]
     return h, k, p, [collar(f) for f in fs]
 
 

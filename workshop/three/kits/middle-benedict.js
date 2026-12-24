@@ -243,7 +243,11 @@
     F.box(-TW / 2, TY - 0.075, TZ - TD / 2, TW / 2, TY, TZ + TD / 2, (a, b, c) => pick(["#a8703e", "#9c6636", "#b47a48", "#a26a3a"], a >> 5, 1, c >> 3)); for (const a of [-1.25, 1.15]) for (const b of [-0.38, 0.28]) F.box(a, 0, TZ + b, a + 0.1, TY - 0.075, TZ + b + 0.1, (x, y) => pick(WOOD, x >> 1, y >> 3)); F.box(-1.2, 0.18, TZ - 0.05, 1.2, 0.25, TZ + 0.05, WOOD[1]);
     F.box(-TW / 2, TY - 0.14, TZ + TD / 2 - 0.05, TW / 2, TY - 0.075, TZ + TD / 2 - 0.0251, (a, b) => (mod(a, 12) === 6 ? "#c89a3c" : pick(WOOD, a >> 4, b)));
     // the great Bible, turned so that he can read it: the camera looks at it from the front, over its top
-    const S = 0.0185, page = (w) => { const g = new THREE.Group(), m = skin(THREE, bibleVox(w), S); m.rotation.x = 0.0; g.add(m); g.position.set(0, TY + 0.003, TZ + 0.02); scene.add(g); return g; }, STEPS = 16, pages = []; for (let i = 0; i <= STEPS; i++) pages.push(page(0.06 + (i / STEPS) * 0.8));
+    const S = 0.0185, page = (w) => { const g = new THREE.Group(), m = skin(THREE, bibleVox(w), S); m.rotation.x = 0.0; g.add(m); g.position.set(0, TY + 0.003, TZ + 0.02); scene.add(g); return g; }, book = page(0.49);
+    book.rotation.y = Math.PI;                                          // its top is away from him, its first page at his left hand: he reads and writes it, not we (his note, Dec 24)
+    // the lines he writes now, in the order he writes them: left to right, top to bottom, on his right-hand page
+    const ROWS = 6, letters = [], topAt = (x) => 3 + Math.round(2.4 * Math.sin(Math.min(1, (x / 30) * 1.15) * 2.7));
+    for (let r = 0; r < ROWS; r++) for (let n = 0; n < 11; n++) { const x = 17 + n; if (hash(x, r, 1) < 0.2) { letters.push(null); continue; } const v = new Vox(); v.set(x, topAt(x), -14 + r * 2, "#4a3524"); const m = skin(THREE, v, S); m.position.y += 0.002; m.visible = false; book.add(m); letters.push(m); }
     // pots of color, a knife, feathers in a cup
     const pot = (x, z, c) => { for (let y = 0; y < 5; y++) { const r = y < 1 ? 2.2 : 3; for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) { const d = Math.hypot(a, b); if (d <= r && (d > r - 1.2 || y < 5)) F.set(F.r(x) + a, F.r(TY) + y, F.r(z) + b, d <= r - 1.2 ? c : y === 2 ? c : pick(["#e8dcc0", "#dccfae"], a, y)); } } };
     pot(-0.78, 0.78, "#2f5aa8"); pot(-0.98, 0.62, "#c8362c"); pot(-0.8, 0.4, "#3f8a48"); pot(0.8, 0.8, "#f0c040"); pot(0.76, 0.42, "#2a2018"); for (let y = 0; y < 7; y++) for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) if (Math.hypot(a, b) < 3.2) F.set(F.r(1.0) + a, F.r(TY) + y, F.r(0.26) + b, pick(["#5a7a8a", "#6a8a9a"], a, y)); for (const [a, l, c] of [[-1, 16, "#f8f4ea"], [1, 18, "#d8ccb0"], [0, 14, "#8a7a68"]]) for (let y = 0; y < l; y++) for (let w = 0; w <= (y > 5 ? 2 : 0); w++) F.set(F.r(1.0) + a * (1 + (y >> 3)) + w, F.r(TY) + 6 + y, F.r(0.26) + a, w === 1 ? "#e8dcc4" : c);
@@ -255,7 +259,9 @@
     return { held, marks: { scribe: at(0, PZ, 0, SH), helper: at(1.8, 0.3, -0.42), reader: at(-1.75, -0.35, 0.45) }, solids: [[0, TZ, TW, TD, 0.66], [2.38, -0.72, 0.8, 0.5, 0.5]], solidNames: ["the desk", "the chest"],
       shots: { wide: { pos: [0.1, 1.95, 4.35], look: [0.05, 1.05, -0.3] }, card: { pos: [0.15, 1.95, 4.35], look: [0.2, 1.2, -0.3] } },
       parts: { "scribe.write": { fade: 11, set(v) { k0 = v; } } },
-      tick(t, idle) { putBack(held); const n = Math.round(k0 * STEPS); pages.forEach((g, i) => (g.visible = i === n)); const w = 0.06 + k0 * 0.8, row = w * 30, r = Math.floor(row) % 15, col = row >= 15 ? 17 : 4, u = (idle * 0.45) % 1; quill.position.set((col + u * 10) * S, TY + 0.115 + Math.abs(Math.sin(idle * 8)) * 0.008, TZ + 0.02 + (-14 + r * 2) * S + Math.sin(idle * 7) * 0.004); } };
+      tick(t, idle) { putBack(held); const w = Math.min(k0, 0.999) * ROWS, r = Math.floor(w), q = w - r, u = Math.min(1, q / 0.86), back = Math.max(0, (q - 0.86) / 0.14), n = r * 11 + Math.floor(u * 11);
+        letters.forEach((m, i) => { if (m) m.visible = i < n; });          // at the end of a line he lifts the feather and goes back to the start of the next
+        const x = 17 + u * 11 * (1 - back), z = -14 + (r + back) * 2; quill.position.set(-x * S, TY + 0.115 + Math.sin(back * Math.PI) * 0.05 + (back ? 0 : Math.abs(Math.sin(idle * 8)) * 0.006), TZ + 0.02 - z * S); } };
   };
 
   // ───────── the door and the guest room ─────────

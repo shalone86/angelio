@@ -120,7 +120,7 @@
     const marks = !monks ? { greg: at(0.0, 0.1, 0.1), r1: at(-1.35, -0.35, 0.6), r2: at(1.3, -0.3, -0.6), r3: at(2.35, 0.25, -0.75), r4: at(-2.45, 0.2, 0.75) }
       : quiet ? { greg: at(0.0, -0.35, 0.1), c1: at(-1.65, 0.0, 0.8), c2: at(1.65, 0.0, -0.8), c3: at(-2.9, 0.35, 0.9), c4: at(2.9, 0.35, -0.9), c5: at(-0.92, -1.35, 0.25), c6: at(0.92, -1.35, -0.25) }
       : { greg: at(0.95, 0.15, -0.85), child: at(-0.05, 0.4, 0.9), m1: at(1.95, -0.55, -0.45), m2: at(-2.75, 0.1, 0.6), p1: at(-2.45, -1.75, 0.2), p2: at(-1.4, -1.75, 0.1), p3: at(-0.3, -1.75, 0.1), p4: at(2.75, 0.35, -0.8) };
-    return { held, marks, solids, solidNames, shots: { wide: quiet ? { pos: [0.05, 1.95, 6.3], look: [0.05, 1.2, -1.4] } : { pos: [0.15, 1.95, 5.7], look: [0.15, 1.2, -1.4] }, card: { pos: [0.15, 1.95, 6.2], look: [0.15, 1.65, -1.4] } },
+    return { held, marks, solids, solidNames, shots: { wide: quiet ? { pos: [0.05, 1.95, 6.3], look: [0.05, 1.2, -1.4] } : { pos: [0.15, 1.95, 5.7], look: [0.15, 1.2, -1.4] }, table: { pos: [0.3, 1.5, 3.5], look: [0.02, 0.9, -0.5] }, card: { pos: [0.15, 1.95, 6.2], look: [0.15, 1.65, -1.4] } },
       tick(t, idle) { for (let i = 0; i < N; i++) { const u = (idle * 0.7 + i / N) % 1, a = i * 2.4; M.setPosition(Math.cos(a) * u * 0.55, 0.72 + Math.sin(u * Math.PI) * 0.3 - u * u * 0.75, -2.55 + Math.sin(a) * u * 0.4); drops.setMatrixAt(i, M); } drops.instanceMatrix.needsUpdate = true; if (bell) bell.rotation.z = Math.sin(idle * 1.3) * 0.05; puffs.forEach((p) => p(idle)); birds(idle); putBack(held); } };
   };
 
