@@ -148,3 +148,18 @@ test("each note shows its own part of the word: a dash when the word goes on, a 
     for (const e of tr.events) if (e.d != null && e.wordIdx >= 0 && tr.words[e.line][e.wordIdx].to !== Infinity) assert.ok(e.syl, `${h.id}: a note without its syllable`);
   }
 });
+
+test("the tones song names each tone over its first line, and nothing else has headings", () => {
+  const h = singableHymns().find((x) => x.id === "god-is-the-lord-tones");
+  const tr = buildTrack(h, 0.78, "cu");
+  assert.deepEqual(tr.labels.filter(Boolean), ["Tone 2", "Tone 4", "Tone 5", "Tone 7", "Tone 8"]);
+  tr.labels.forEach((l, i) => assert.equal(!!l, i % 2 === 0, `line ${i}`));
+  assert.ok(buildTrack(singableHymns().find((x) => x.id === "joyful"), 0.78).labels.every((l) => l === ""));
+});
+
+test("the Liturgy, Catholic and spiritual shelves: the songs he asked for are here (Dec 24, 2026)", () => {
+  const ids = singableHymns().map((h) => h.id);
+  for (const id of ["our-father-tone", "god-is-the-lord-tones", "come-let-us-worship", "holy-lord-of-sabaoth", "we-praise-thee", "blessed-be-the-name", "many-years",
+    "holy-god", "hail-holy-queen", "faith-of-our-fathers", "go-tell-it", "were-you-there", "lord-i-want", "jacobs-ladder", "amazing-grace"]) assert.ok(ids.includes(id), id);
+  assert.equal(singableHymns().filter((h) => h.spiritual).length, 4);
+});

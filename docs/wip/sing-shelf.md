@@ -15,6 +15,29 @@
 - **Cards are a made copy:** after changing a hymn in `apps/belltower/public/js/hymns.js`, run `node tools/hymn-cards.mjs`
   (`npm test` fails until you do). The local pictures show an empty Jesse Tree card: only the local stand-in.
 
+## 15 new songs (his ask, Dec 24, 2026): on branch `claude/zen-newton-8qjmg8`, not live
+
+| Divine Liturgy (1906 Prostopinije) | Catholic | Spirituals and gospel |
+|---|---|---|
+| Our Father on a reciting tone, God Is the Lord (tones 2, 4, 5, 7, 8), O Come Let Us Worship, Holy Holy Holy Lord of Sabaoth, We Praise Thee, Blessed Be the Name, Many Years | Holy God We Praise Thy Name, Hail Holy Queen, Faith of Our Fathers | Go Tell It, Were You There, Lord I Want to Be a Christian, Jacob's Ladder, Amazing Grace |
+
+- **Sources** are in the comment above each song in `hymns.js`; all public domain, read from the printed page.
+- **Doesn't have:** tones 1, 3 and 6 (they need sharps or naturals the bells don't have; so does "Let my prayer arise"); the
+  Epistle reader's own tone (no printed public-domain source found yet; he could record it); Immaculate Mary (no pre-1931 source with its
+  usual English found); Blessed Assurance (one sharp); Balm in Gilead (in Gospel Pearls, 1921, no. 158: not read yet).
+- **Ask him to check by ear:** the English fitted to Eastern notes (repeated notes added or dropped), and the Slavonic spelling.
+
+## His Catechism songs as sing-alongs (idea, Dec 24, 2026: nothing built)
+
+His wish: one short song per Catechism lesson, 1 verse and 1 chorus, call and echo only, so catechists sing it before class.
+The plan of 32 songs is in ROADMAP.md ("Catechism Music Series"). Words from his recordings (speech-to-text) and lead sheets:
+
+| Already call and echo: trim to 1 verse + chorus | Set to a nursery tune (notes known): needs shorter, echoed words |
+|---|---|
+| Who are the Saints, Jesus Teaches God is Love, God Created It All, Sign of the Cross, Jesus Wants Us to Forgive, Jesus is Lord, Who is Jesus Christ ("Glory to Jesus!" answers), Blessings | Eucharist (Baa Baa Black Sheep), Baptism (Mary Had a Little Lamb), Body of Christ (Head, Shoulders), Priest Indeed (If You're Happy), I Love to Pray (Apples and Bananas), We Hope to Go to Heaven (A Tisket A Tasket), When We Go to Mass (Mulberry Bush) |
+
+The words are his: never write them. To build: "You sing / We sing" turns on the ribbon, and a way to type a song in the Studio.
+
 ## Five looks for the notes
 
 One button in the sing-along steps through them and remembers the last:
