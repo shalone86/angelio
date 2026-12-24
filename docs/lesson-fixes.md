@@ -249,3 +249,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Two women with long hair never stand side by side in a row: put a man between, or 1.2 apart, so their hair can't cross (his note, Dec 23).
 - A robe has the same color at the neck as below it on both frames, or a stray block blinks when he breathes in (his note, Dec 23).
 - A fire pit burns with `livingFire`, not cone flames (his note, Dec 23).
+- Crowns shine like the armor: `recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }` on a crowned figure; a thumbnail keeps the plain bright gold (his note, Dec 23).
+- Nobody walks through anybody: check the straight line from mark to mark against everyone standing near it, about 0.8 clear (his note, Dec 23).

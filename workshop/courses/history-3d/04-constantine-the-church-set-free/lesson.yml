@@ -48,7 +48,7 @@ stage:
     camp:
       set: milvian-camp
       cast:
-        con-camp: { body: man, figure: constantine-voxel-idle, mark: emperor, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#dba67c" } }
+        con-camp: { body: man, figure: constantine-voxel-idle, recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }, mark: emperor, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#dba67c" } }
         g1: { body: man, figure: roman-soldier-idle, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, mark: g1, pose: hands-back, look: { eyes: "#2a1a10", skin: "#a8703e" } }
         g2: { body: man, figure: roman-soldier-idle, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, mark: g2, look: { eyes: "#2a1a10", skin: "#6f4329" } }
     square:
@@ -68,7 +68,7 @@ stage:
     build:
       set: helena-church
       cast:
-        hel-b: { body: woman, figure: saint-helena-free-idle, mark: helena-in, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e2b48c" } }
+        hel-b: { body: woman, figure: saint-helena-free-idle, recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }, mark: helena-in, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e2b48c" } }
         chief: { body: man-beard, figure: joseph-idle, mark: builder, recolor: { "#b8863b": "#c8683a", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e" } }
         b1: { body: man, figure: man-idle, mark: b1, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8c878", belt: "#6a4a30", shoes: "#5a4030" } }
         b2: { body: man, figure: man-idle, mark: b2, pose: arms-crossed, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", shirt: "#7a9a6a", belt: "#6a4a30", shoes: "#5a4030" } }
@@ -78,14 +78,14 @@ stage:
     cave:
       set: found-cross
       cast:
-        hel-f: { body: woman, figure: saint-helena-free-idle, mark: helena, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e2b48c" } }
+        hel-f: { body: woman, figure: saint-helena-free-idle, recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }, mark: helena, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e2b48c" } }
         d1: { body: man, figure: man-idle, mark: d1, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", shirt: "#7a9a6a", belt: "#6a4a30", shoes: "#5a4030" } }
         d2: { body: man-beard, figure: joseph-idle, mark: d2, recolor: { "#b8863b": "#c8683a", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e" } }
         d3: { body: man, figure: man-idle, mark: bishop, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8c878", belt: "#6a4a30", shoes: "#5a4030" } }
     font:
       set: emperor-font
       cast:
-        con-font: { body: man, figure: constantine-voxel-idle, mark: emperor, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#dba67c" } }
+        con-font: { body: man, figure: constantine-voxel-idle, recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }, mark: emperor, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#dba67c" } }
         con-white: { body: man, figure: constantine-white-idle, mark: emperor, hidden: true, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#dba67c" } }
         old-bishop: { body: man-beard, figure: saint-chrysostom-idle, mark: bishop, look: { hair: "#c8c4bc", eyes: "#2a1a10", skin: "#b07a4a" } }
         v1: { body: woman, figure: woman-veil-idle, mark: w2, pose: pray-standing, recolor: { "#f4efe6": "#7ab0c8" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#3f6a9a", belt: "#e2b444", shoes: "#5a4030" } }
@@ -93,8 +93,8 @@ stage:
     icon:
       set: cross-icon
       cast:
-        con-icon: { body: man, figure: constantine-voxel-idle, mark: constantine, pose: hold-out, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#dba67c" } }
-        hel-icon: { body: woman, figure: saint-helena-free-idle, mark: helena, pose: hold-low, halo: add, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e2b48c" } }
+        con-icon: { body: man, figure: constantine-voxel-idle, recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }, mark: constantine, pose: hold-out, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#dba67c" } }
+        hel-icon: { body: woman, figure: saint-helena-free-idle, recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }, mark: helena, pose: hold-low, halo: add, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e2b48c" } }
 
 sections:
   - id: title
