@@ -167,7 +167,7 @@ test("the Liturgy, Catholic and spiritual shelves: the songs he asked for are he
 
 test("a Catechism song is call and echo all the way: every leader line is sung back, word for word", () => {
   const songs = singableHymns().filter((h) => h.catechism);
-  assert.deepEqual(songs.map((h) => h.id), ["who-are-the-saints", "sign-of-the-cross"]);
+  assert.deepEqual(songs.map((h) => h.id), ["who-are-the-saints", "sign-of-the-cross", "god-created-it-all"]);
   for (const h of songs) {
     const tr = buildTrack(h, 1);
     // An early word borrows its half beat from the line before, so each turn still adds up to whole bars.

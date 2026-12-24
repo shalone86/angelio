@@ -321,5 +321,12 @@ export const HYMN_CARDS = [
    ["#2a9fd6", 62, 6, 43],
    ["#2a9fd6", 70, 14, 43],
    ["#2a9fd6", 86, 6, 43]]
+ },
+ { "id": "god-created-it-all", "title": "God Created It All", "kind": "catechism", "seasons": [], "slavonic": false, "first": "God created us", "notes": [
+   ["#2a9fd6", 6, 7.8, 56],
+   ["#4b5fd1", 15.8, 7.8, 49],
+   ["#e5484d", 25.6, 7.8, 35],
+   ["#4b5fd1", 35.3, 17.6, 49],
+   ["#f2c230", 54.9, 37.1, 21]]
  }
 ];
