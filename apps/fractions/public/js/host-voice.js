@@ -22,10 +22,31 @@ export function hostPieces(who, sentence) {
 /** Who reads from now on: a grade's animal, or the usual voice (no grade). */
 export function hostReads(grade) { const who = HOSTS[grade]; setHostLines(who ? (s) => hostPieces(who, s) : null); }
 
-/** A lesson has a set of question rounds, all recorded, that take turns: 1, 2 … count, then 1 again. This is the next one. */
-export function nextRound(id, count) {
-  const key = `angelio:round:${id}`;
-  let n = 1;
-  try { n = (Number(localStorage.getItem(key)) || 0) % count + 1; localStorage.setItem(key, n); } catch { n = 1 + Math.floor(Math.random() * count); /* storage blocked */ }
-  return n;
+/**
+ * A lesson's questions, fresh each time but all recorded: make(1) … make(count) are its rounds, and each question comes from any of them
+ * (the first from round 3, the second from round 1 …), so four rounds of eight questions give thousands of lessons. A question's place goes
+ * through all its rounds before one comes again, and no lesson asks the same thing twice when it can help it.
+ */
+export function mixRounds(id, count, make) {
+  if (globalThis.__angelioRound) return make(globalThis.__angelioRound); // tools/host-voices/collect-app.cjs plays one round at a time
+  const key = `angelio:rounds:${id}`, rounds = Array.from({ length: count }, (_, i) => make(i + 1)), what = (q) => JSON.stringify([q.say ?? q.prompt ?? q.q, q.answer]);
+  let saved = {}, best = null;
+  try { saved = JSON.parse(localStorage.getItem(key)) ?? {}; } catch { /* storage blocked, or never played */ }
+  for (let t = 0; t < 40 && best?.twice !== 0; t++) {
+    const asked = new Set(), used = {};
+    const out = rounds[0].map((_, slot) => {
+      const order = rounds.map((_, r) => [Math.random(), r]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+      let gone = Array.isArray(saved[slot]) ? saved[slot] : [];
+      if (gone.length >= count) gone = gone.slice(-1); // all seen: start again, but not with the last one
+      const fresh = order.filter((r) => !gone.includes(r)), isNew = (r) => !asked.has(what(rounds[r][slot]));
+      const r = fresh.find(isNew) ?? order.find(isNew) ?? fresh[0] ?? order[0];
+      used[slot] = [...gone.filter((x) => x !== r), r];
+      asked.add(what(rounds[r][slot]));
+      return rounds[r][slot];
+    });
+    const twice = out.length - asked.size;
+    if (!best || twice < best.twice) best = { out, used, twice };
+  }
+  try { localStorage.setItem(key, JSON.stringify(best.used)); } catch { /* storage blocked */ }
+  return best.out;
 }

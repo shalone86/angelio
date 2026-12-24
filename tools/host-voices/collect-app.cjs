@@ -34,7 +34,7 @@ const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURICom
     while (Date.now() < end) {
       const [grade, hash, id, n] = plays[next++ % plays.length];
       let at = "open"; try {
-      await inTime((async () => { await p.goto("about:blank"); await p.goto(`${base}?r=${next}`); await p.evaluate(([h, i, k]) => { localStorage.setItem(`angelio:round:${i}`, k); location.hash = h; }, [hash, id, n]); })(), 8000); done++; at = "play";
+      await inTime((async () => { await p.goto("about:blank"); await p.goto(`${base}?r=${next}`); await p.evaluate(([h, i, k]) => { window.__angelioRound = k + 1; location.hash = h; }, [hash, id, n]); })(), 8000); done++; at = "play";
       const ok = await inTime(p.evaluate((watch) => new Promise((res) => {
         const T = Date.now(); let steps = 0;
         const step = () => {

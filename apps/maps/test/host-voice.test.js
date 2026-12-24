@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { hostKey, hostPieces, nextRound } from "../public/js/host-voice.js";
+import { hostKey, hostPieces, mixRounds } from "../public/js/host-voice.js";
 import { HOST_LINES } from "../public/js/host-lines.js";
 import { HOSTS } from "../public/js/things.js";
 import { LEVELS as LESSONS, makeLevel as make, ROUNDS } from "../public/js/maps.js";
@@ -31,8 +31,18 @@ test("each host has recorded every question and hint of its rounds, and the prai
   for (const who of Object.values(HOSTS)) for (const t of [...LEAD_INS, ...PRAISE, ...TRY_AGAIN]) for (const s of lines(t)) if (!hostPieces(who, s)) missing.push(`${who}: ${s}`);
   assert.deepEqual(missing, []);
 });
-test("the rounds take turns, then come around again", () => {
+test("a lesson mixes its rounds: every place goes through all of them, nothing is asked twice, and all of it is recorded", () => {
   const saved = {}; globalThis.localStorage = { getItem: (k) => saved[k] ?? null, setItem: (k, v) => { saved[k] = String(v); } };
-  assert.deepEqual([1, 2, 3, 4].map(() => nextRound("x", 3)), [1, 2, 3, 1]);
+  const what = (q) => JSON.stringify([q.say ?? q.prompt, q.answer]);
+  for (const l of LESSONS) {
+    const K = roundsFor(l), rounds = Array.from({ length: K }, (_, i) => make(l, i + 1)), plays = Array.from({ length: K * 3 }, () => mixRounds(l.id, K, (n) => make(l, n)));
+    const twice = (qs) => qs.length - new Set(qs.map(what)).size, worst = Math.max(...rounds.map(twice));
+    for (const qs of plays) {
+      assert.equal(qs.length, rounds[0].length);
+      qs.forEach((q, i) => assert.ok(rounds.some((r) => JSON.stringify(r[i]) === JSON.stringify(q)), l.id));
+      assert.ok(twice(qs) <= worst, `${l.id} asks the same thing twice`);
+    }
+    if (l === LESSONS[0]) assert.ok(new Set(plays.map((qs) => qs.map(what).join())).size > K, "more lessons than rounds");
+  }
   delete globalThis.localStorage;
 });

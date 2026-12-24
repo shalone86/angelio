@@ -19,7 +19,7 @@ import { shapeSvg, linesSvg, angleSvg, compassSvg, coordPlaneSvg, volumeSvg, pat
 import { mountAnimatedDemo, viewWatch } from "./watch.js";
 
 import { loadThings, hostPic } from "./things.js";
-import { hostReads, nextRound } from "./host-voice.js";
+import { hostReads, mixRounds } from "./host-voice.js";
 import { plainIcons } from "./icons.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
@@ -319,7 +319,7 @@ function viewPlay(id, { skipIntro = false } = {}) {
       if (!alive) return;
     }
     again.on(); // from the first question on (and on "Play again", which skips the intro)
-    const qs = makeLevel(level, nextRound(level.id, ROUNDS));
+    const qs = mixRounds(level.id, ROUNDS, (n) => makeLevel(level, n));
     for (let k = 0; k < qs.length && alive; k++) {
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));
       const q = (current = qs[k]), before = mistakes;

@@ -11,7 +11,7 @@ import { praise, tryAgain, leadIn } from "./kit/vary.js";
 import * as S from "./kit/store.js";
 import { fracHtml } from "./draw.js";
 import { hostPic } from "./things.js";
-import { hostReads, nextRound } from "./host-voice.js";
+import { hostReads, mixRounds } from "./host-voice.js";
 import { watchFit } from "./fit.js";
 import { fractionWords } from "./fractions.js";
 
@@ -66,7 +66,7 @@ export function viewSense(app, levelId) {
   app.querySelector("[data-read]").onclick = () => current && speak(readText(current), { force: true });
   app.querySelector("[data-hint]").onclick = () => current && tell(`💡 ${current.hint || "Think about the equal parts."}`);
 
-  const questions = makeFractionSenseRound(level.grade, nextRound(`sense-${level.id}`, SENSE_ROUNDS));
+  const questions = mixRounds(`sense-${level.id}`, SENSE_ROUNDS, (n) => makeFractionSenseRound(level.grade, n));
   let mistakes = 0, alive = true;
 
   (async () => {

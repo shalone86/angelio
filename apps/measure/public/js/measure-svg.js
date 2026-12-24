@@ -512,7 +512,9 @@ export function chartSvg({
       <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="16" fill="#fffdf7" stroke="#d7e6f7" stroke-width="2"/>
       <text x="${W / 2}" y="24" text-anchor="middle" font-size="14" font-weight="900" fill="#135ea9">${esc(title)}</text>
       ${body}
-      <text x="${W / 2}" y="${H - 12}" text-anchor="middle" font-size="12" font-weight="800" fill="#d96a00">Key: 1 ${icon} = ${scale} ${esc(unit || "items")}</text>
+      <text x="${W / 2 - 34}" y="${H - 12}" text-anchor="end" font-size="12" font-weight="800" fill="#d96a00">Key: 1</text>
+      <text x="${W / 2 - 22}" y="${H - 11}" text-anchor="middle" font-size="14">${icon}</text>
+      <text x="${W / 2 - 9}" y="${H - 12}" font-size="12" font-weight="800" fill="#d96a00">= ${scale} ${esc(unit || "items")}</text>
     </svg>`;
   }
 

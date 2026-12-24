@@ -1,3 +1,4 @@
+// Copied to js/icons.js in the learning apps listed in tools/kit-sync.mjs (PICTURE_APPS): change kit/icons.js, then npm run kit-sync.
 // Our own pictures and plain icons in place of emoji, swapped as they appear, before the screen is painted (PreK Math's
 // js/icons.js, plus the pictures). In a question or a card an emoji becomes its voxel picture (things.js); on a button it
 // becomes a plain icon in the style of the front pages (kit/front-look.js ICON).
@@ -38,18 +39,51 @@ export const ICONS = {
   "➖": svg('<path d="M5 12h14"/>'),
   "📐": svg('<path d="M5 4v15.500h15.500zM9 13.500v2.500h2.500"/>'),
   "🌀": svg('<circle cx="12" cy="12" r="8.500"/><path d="M12 12l4-5"/>'),
+  "⏸": svg('<path d="M8 5v14M16 5v14" stroke-width="4"/>'),
+  "↻": svg('<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.800 3.200v4.300h-4.300"/>'),
+  "↺": svg('<path d="M4.500 12a7.500 7.500 0 1 0 2.300-5.400M4.200 3.200v4.300h4.300"/>'),
+  "↩": svg('<path d="M9 5L4 10l5 5M4.500 10H15a5 5 0 0 1 0 10h-3"/>'),
+  "🗑": svg('<path d="M4.500 6.500h15M9.500 6V4h5v2M6.500 6.500l1 13.500h9l1-13.500M10.300 10.500v6M13.700 10.500v6"/>'),
+  "❓": svg('<path d="M8.500 9a3.600 3.600 0 1 1 5.300 3.200c-1.300.7-1.800 1.400-1.800 2.800M12 19v.2"/>'),
+  "🤔": svg('<path d="M8.500 9a3.600 3.600 0 1 1 5.300 3.200c-1.300.7-1.800 1.400-1.800 2.800M12 19v.2"/>'),
+  "✏": svg('<path d="M4 20l1.200-5L16 4.200l3.800 3.800L9 18.800zM13.500 6.700l3.800 3.800"/>'),
+  "🎮": svg('<rect x="3" y="7.500" width="18" height="10.500" rx="5"/><path d="M8 10.500v4M6 12.500h4M15.500 11.500v.1M17.500 14v.1"/>'),
+  "🔗": svg('<path d="M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.700-5.700l-1.500 1.500M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.700 5.700l1.500-1.500"/>'),
+  "🧽": svg('<path d="M4.500 15.500l8-9.500a2 2 0 0 1 2.900-.200l4 3.500a2 2 0 0 1 .200 2.900L13 19.500H8zM9 10.500l6.500 5.700M4 20.500h16"/>'),
+  "📌": svg('<path d="M9 4h6l-1 6 3 3.500H7L10 10zM12 13.500V20"/>'),
+  "✂": svg('<circle cx="6.500" cy="7" r="2.500"/><circle cx="6.500" cy="17" r="2.500"/><path d="M8.700 8.300L20 16M8.700 15.700L20 8"/>'),
   "⚡": svg('<path d="M13 3L5.500 13.500H12L11 21l7.500-10.500H12z" fill="currentColor"/>'),
 };
 const bare = (e) => e.replace(/\ufe0f/g, "");
 const PICS = Object.fromEntries(Object.entries(THING_PICS).map(([e, file]) => [bare(e), thing(file)]));
 const FIND = new RegExp(`(${[...new Set([...Object.keys(PICS), ...Object.keys(ICONS)])].join("|")})\\ufe0f?`, "u");
 
-const BUTTONS = "button,.btn,.icon-btn,.lesson-example-label,.watch-title,.title", CHOICE = ".key-item,.map-cell,.choice";
+const BUTTONS = "button,.btn,.icon-btn,.lesson-example-label,.watch-title,.title", CHOICE = ".key-item,.map-cell,.choice,[data-pics]";
 /** The icons for the emoji in a piece of text, as a list of strings (words) and svg strings. */
 export const parts = (text) => text.split(FIND).filter(Boolean);
 
+/** A picture drawn inside a chart or a scale: an svg <text> that is only emoji becomes the pictures, in the same place and size. */
+const ONLY = new RegExp(`^(?:\\s*(?:${Object.keys(PICS).join("|")})\\ufe0f?)+\\s*$`, "u");
+const FIRST = new RegExp(`^\\s*(${Object.keys(PICS).join("|")})\\ufe0f?\\s+(?=\\S)`, "u");
+function swapSvg(text) {
+  const lead = text.textContent.match(FIRST);
+  if (lead && !ONLY.test(text.textContent) && !text.children.length) { // a picture, then words: the words move over for it
+    text.textContent = text.textContent.slice(lead[0].length);
+    const size = parseFloat(text.getAttribute("font-size") ?? 16) * 1.3, gap = size * 1.15, x = parseFloat(text.getAttribute("x") ?? 0), y = parseFloat(text.getAttribute("y") ?? 0), mid = text.getAttribute("text-anchor") === "middle";
+    const left = mid ? x - (text.getComputedTextLength() + gap) / 2 : x;
+    text.setAttribute("x", mid ? x + gap / 2 : x + gap);
+    const im = document.createElementNS("http://www.w3.org/2000/svg", "image");
+    for (const [k, v] of Object.entries({ href: PICS[lead[1]].match(/src="([^"]+)"/)[1], x: left, y: y - size * 0.8, width: size, height: size })) im.setAttribute(k, v);
+    return text.before(im);
+  }
+  if (!ONLY.test(text.textContent)) return;
+  const files = parts(text.textContent).filter((p) => PICS[p]).map((p) => PICS[p].match(/src="([^"]+)"/)[1]), n = (a, d) => parseFloat(text.getAttribute(a) ?? d);
+  const size = n("font-size", 16) * 1.25, step = size * 1.08, wide = step * files.length, x = n("x", 0) - (text.getAttribute("text-anchor") === "middle" ? wide / 2 : 0), y = n("y", 0) - size * 0.84;
+  text.replaceWith(...files.map((f, i) => { const im = document.createElementNS("http://www.w3.org/2000/svg", "image"); for (const [k, v] of Object.entries({ href: f, x: x + i * step + (step - size) / 2, y, width: size, height: size })) im.setAttribute(k, v); return im; }));
+}
 function swap(node) {
   if (node.nodeType === 3) {
+    if (node.parentElement?.localName === "text") return swapSvg(node.parentElement);
     if (!node.parentElement || !FIND.test(node.data) || node.parentElement.closest("script,style,textarea,title,svg,.sticker,.pt-hand")) return;
     const up = node.parentElement, button = up.closest(BUTTONS) && !up.closest(CHOICE), art = (p) => (button ? ICONS[p] ?? PICS[p] : PICS[p] ?? ICONS[p]);
     const t = document.createElement("template");

@@ -22,7 +22,7 @@ import { watchFit } from "./fit.js";
 import { viewSenseList, viewSense } from "./senseview.js";
 
 import { loadThings, thing, hostPic, withHost } from "./things.js";
-import { hostReads, nextRound } from "./host-voice.js";
+import { hostReads, mixRounds } from "./host-voice.js";
 import { plainIcons } from "./icons.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
@@ -123,7 +123,7 @@ function viewPlay(id) {
     await showLesson(board, card);
     if (!alive) return;
     again.on();
-    const qs = makeStage(stage, nextRound(stage.id, roundsFor(stage)));
+    const qs = mixRounds(stage.id, roundsFor(stage), (n) => makeStage(stage, n));
     for (let k = 0; k < qs.length && alive; k++) {
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));
       const q = (current = qs[k]), before = mistakes, hintsBefore = hints;

@@ -67,6 +67,12 @@ Read `CLAUDE.md` first. Ask before every push to main; no pull requests unless h
 
 ## Fractions and Maps hosts (Dec 24, 2026)
 He chose the voices: Fractions 1 chick (A), 2 fox (A), 3 owl (A), 4 eagle (B), 5 lion (B); Maps K-1 duck (A), 2 horse (B), 3 giraffe (A), 4-5 beaver (B). Clips: `tools/host-voices/refs/`.
-Each lesson has set rounds that take turns, so every line can be recorded: Fractions 8 (grades 1-3) or 4 (grades 4-5), Fraction Sense 4, Maps 6. Add rounds: raise the number, collect, record again (only new lines).
+Each lesson has set rounds, so every line can be recorded, and mixes its questions from all of them (`mixRounds`; he wants neither endless recordings nor a predictable app): Fractions 8 (grades 1-3) or 4 (grades 4-5), Fraction Sense 4, Maps 6. Add rounds: raise the number, collect, record again (only new lines).
 Steps: `collect-app.cjs <app>` (lines), `record-app.py <app> <folder>` (Mac voice, about 4 s a line), `node tools/host-voice.mjs <folder> <app>` (small clips), then test, a private page for him, and ask before going live.
 **Status:** hosts are in both apps on this branch; recording. The host-voice tests fail until the clips are in.
+
+## Measure and Doubles pictures (2026-12-24, on the branch, not live)
+Every emoji in both apps' lessons is now a voxel picture or a plain icon (`js/things.js`, `js/icons.js`); 19 new pieces are in
+`tools/front-pics/lesson-things.mjs` and on the Drawings checklist. `icons.js` is now one shared file, `kit/icons.js`, copied to
+Fractions, Maps, Measure and Doubles (`PICTURE_APPS` in `tools/kit-sync.mjs`); it also swaps emoji drawn inside a chart or a scale.
+Sticker prizes stay emoji. Next: Shalone looks at the private pages, then hosts, then voices. Nothing goes to main without his yes.

@@ -113,7 +113,7 @@ export const STAGES = [
     id: "g1-near-doubles",
     world: 1,
     title: "Near-Doubles (Double + 1)",
-    emoji: "✨",
+    emoji: "➕",
     mode: "near-double",
     blurb: "Use a double you know plus 1 extra golden bead to solve neighbor facts!",
   },
