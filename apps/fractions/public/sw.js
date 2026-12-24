@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v89";
+const VERSION = "v90";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "fractions";
@@ -17,6 +17,15 @@ const ASSETS = [
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
   "js/today.js", "js/kit/sw-offline.js",
+  "js/kit/front.js", "js/kit/front-look.js",
+  // The front page's pictures (tools/front-pics).
+  "pics/g1-fair.webp", "pics/g1-halves-fourths.webp", "pics/g1-review.webp", "pics/g2-parts.webp", "pics/g2-review.webp", "pics/g2-shade.webp",
+  "pics/g3-compare.webp", "pics/g3-equal.webp", "pics/g3-line.webp", "pics/g3-meet.webp", "pics/g3-name.webp", "pics/g3-review.webp",
+  "pics/g3-whole.webp", "pics/g4-addsub.webp", "pics/g4-compare.webp", "pics/g4-decimals.webp", "pics/g4-decompose.webp", "pics/g4-equiv.webp",
+  "pics/g4-halves-dec.webp", "pics/g4-mixed.webp", "pics/g4-mixedop.webp", "pics/g4-review.webp", "pics/g4-tenths.webp", "pics/g4-times.webp",
+  "pics/g5-addunlike.webp", "pics/g5-division.webp", "pics/g5-divunit.webp", "pics/g5-divwhole.webp", "pics/g5-ofset.webp", "pics/g5-percent.webp",
+  "pics/g5-review.webp", "pics/g5-subunlike.webp", "pics/g5-timesfrac.webp", "pics/g5-words.webp", "pics/hero.webp", "pics/tool-sense.webp",
+  "pics/topic-1.webp", "pics/topic-2.webp", "pics/topic-3.webp", "pics/topic-4.webp", "pics/topic-5.webp",
 ];
 
 self.addEventListener("install", (e) => {

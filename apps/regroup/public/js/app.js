@@ -2,14 +2,14 @@
 // 1 ten breaks into 10 ones (it moves right). Plain ES modules, no build step (same setup as
 // the articulation and Hablar apps).
 
-import { PLACES, INT_PLACES, DEC_PLACES, WORLDS, STAGES, WATCH_KINDS, stageById, stagesOfWorld, makeStage, itemKey, countOf, exampleFor, zeroExampleFor, hasZeroDemo, starsFor } from "./math.js";
+import { INT_PLACES, WORLDS, STAGES, WATCH_KINDS, stageById, stagesOfWorld, makeStage, itemKey, countOf, exampleFor, zeroExampleFor, hasZeroDemo, starsFor } from "./math.js";
 import { Game } from "./game.js";
 import { Quick } from "./quick.js";
 import { Meet } from "./meet.js";
 import { viewMat } from "./mat.js";
 import * as B from "./board.js";
 import { speak, stop, clearAutoMute, browserVoices, preload, whenQuiet } from "./kit/tts.js";
-import { wireVoiceToggle } from "./kit/ui.js";
+import { stickerBook, wireVoiceToggle } from "./kit/ui.js";
 import { health } from "./kit/api.js";
 import { sfx } from "./kit/sound.js";
 import * as S from "./kit/store.js";
@@ -20,14 +20,14 @@ import { introFor } from "./lessons.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { SENSE_LEVELS, SENSE_GRADES, words, placeClass, placeInfo } from "./sense.js";
 import { viewShow } from "./show.js";
-import { EST_LEVELS, estLevel, estForGrade } from "./estimate.js";
+import { estLevel, estForGrade } from "./estimate.js";
 import { viewEstimate, viewEstWatch } from "./estview.js";
 import { jingleOnce } from "./kit/jingle.js";
 import { vary } from "./kit/vary.js";
 import { STICKER_WORLD } from "./kit/stickers.js";
 import { todayNext, todayAdvance, todayMarkDone } from "./kit/today.js";
 
-import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -52,18 +52,12 @@ const stickerHtml = (e) => (String(e).startsWith("art:")
 const starsHtml = (n) => `<span class="stars" aria-label="${n} of 3 stars">${"★".repeat(n)}<span class="off">${"★".repeat(3 - n)}</span></span>`;
 const placeChips = (places, PL = INT_PLACES) => PL.slice(0, places).reverse().map((p, k) => `<span class="chipmini c${places - 1 - k}">${p.letter}</span>`).join("");
 
-/** The stage the big Play button opens: first unfinished, then the first without 3 stars. */
-function nextStage() {
-  return STAGES.find((s) => !S.progress(s.id).done)
-    ?? STAGES.find((s) => S.progress(s.id).stars < 3)
-    ?? STAGES[0];
-}
-
 // ───────────────────────── router ─────────────────────────
 
 let cleanup = null;
 const routes = [
-  [/^$/, () => { viewHome(); mountKeepGoing(app, "regroup", todayMod, S.settings().lastGrade); }],
+  [/^$/, () => viewHome()],
+  [/^t\/([\w-]+)$/, viewHome],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^watch\/([\w-]+)$/, viewWatch],
   [/^mat(?:\/(\d))?$/, (n) => viewMat(app, Number(n ?? 2))],
@@ -99,82 +93,22 @@ window.addEventListener("hashchange", route);
 
 // ───────────────────────── home ─────────────────────────
 
-function viewHome() {
-  const next = nextStage();
-  const nw = WORLDS[next.world - 1];
-  const stickers = S.stickers();
-  const stageCard = (s) => {
-    const pr = S.progress(s.id);
-    return `<div class="stage-card${pr.done ? " done" : ""}${s.id === next.id ? " next" : ""}">
-              <a class="stage-main" href="#/play/${s.id}"><span class="stage-emoji">${s.emoji}</span><b>${esc(s.label)}</b>${starsHtml(pr.stars)}</a>
-              ${WATCH_KINDS.includes(s.kind) ? `<a class="stage-watch" href="#/watch/${s.id}" aria-label="Watch how: ${esc(s.label)}">🎬 Watch how</a>` : ""}
-            </div>`;
-  };
-  app.innerHTML = `
-    <section class="hero">
-      <h1 class="title" aria-label="Regroup!"><span class="c3">R</span><span class="c2">e</span><span class="c1">g</span><span class="c0">r</span><span class="c3">o</span><span class="c2">u</span><span class="c1">p</span><span class="c0">!</span></h1>
-      <p class="lede">Trade <b class="c0">10 ones</b> for <b class="c1">1 ten</b>. It moves <b>left</b> ⬅<br>Break <b class="c1">1 ten</b> into <b class="c0">10 ones</b>. It moves <b>right</b> ➡</p>
-      <a class="btn big primary play-btn" href="#/play/${next.id}">▶ Play</a>
-      <p class="muted small">${nw.emoji} ${esc(nw.title)} · ${next.emoji} ${esc(next.label)}</p>
-      <nav class="grade-jump" aria-label="Jump to a grade">
-        ${WORLDS.map((w) => `<button type="button" class="grade-chip" data-grade="${w.n}">${w.emoji} Grade ${w.n}</button>`).join("")}
-      </nav>
-    </section>
-
-    <div class="legend" aria-label="Place value colors">
-      ${PLACES.slice().reverse().map((p, k) => `<div class="legend-i c${3 - k}"><span class="pc pc-${3 - k} mini"></span><b>${p.Name}</b></div>`).join("")}
-    </div>
-
-    ${WORLDS.map((w) => `
-      <section class="world w${w.n}" id="grade-${w.n}">
-        <div class="world-head">
-          <span class="world-emoji" aria-hidden="true">${w.emoji}</span>
-          <div><h2>${placeChips(w.dec ? w.places : w.places, w.dec ? DEC_PLACES : INT_PLACES)} Grade ${w.n}: ${esc(w.title)}</h2><p class="muted small">${esc(w.blurb)}</p></div>
-        </div>
-        <div class="stage-grid">
-          ${stagesOfWorld(w.n).map(stageCard).join("")}
-          ${estCards(w.n, next)}
-        </div>
-      </section>`).join("")}
-
-    ${senseSection()}
-
-    <div class="row gap-md wrap mt-3">
-      <a class="mat-card" href="#/mat/2" style="flex: 1 1 240px; margin-top: 0;">
-        <span class="mat-icon" aria-hidden="true"><span class="pc pc-1 mini"></span><span class="pc pc-0 mini"></span><span class="pc pc-0 mini"></span></span>
-        <span><b>Play Mat</b><br><span class="muted small">Build numbers with blocks. Bundle and break them yourself.</span></span>
-      </a>
-      <a class="mat-card" href="#/show" style="flex: 1 1 240px; margin-top: 0;">
-        <span class="mat-icon" aria-hidden="true" style="font-size: 1.8rem; display: flex; align-items: center; justify-content: center;">🔢</span>
-        <span><b>Big Number Board</b><br><span class="muted small">Type any number to show standard, expanded & word forms big.</span></span>
-      </a>
-    </div>
-
-    <section class="sticker-book">
-      <h2>My stickers <small>${S.solved()} problems solved</small></h2>
-      ${stickers.length ? `<div class="stickers">${stickers.map((s) => `<span class="${s.big ? "big" : "mini"}">${stickerHtml(s.e)}</span>`).join("")}</div>
-        <a class="btn world-link" href="${STICKER_WORLD}">🌍 Play in Sticker World</a>` : `<p class="muted small">Finish a level to get your first sticker! No mistakes makes it a giant one.</p>`}
-    </section>`;
-  app.querySelectorAll("[data-grade]").forEach((btn) => {
-    btn.onclick = () => {
-      S.setSetting("lastGrade", Number(btn.dataset.grade));
-      document.getElementById(`grade-${btn.dataset.grade}`)?.scrollIntoView({ behavior: "smooth" });
-    };
-  });
-  // Back on Home: open at the grade they were last on (after the router's scroll to the top).
-  const lastG = Number(S.settings().lastGrade || 0);
-  if (lastG > 1) setTimeout(() => document.getElementById(`grade-${lastG}`)?.scrollIntoView({ behavior: "auto", block: "start" }), 0);
-}
-
-/** The estimation cards that belong at a grade (Rounding, Estimate…): same look as a stage card, with Watch how. */
-function estCards(grade, next) {
-  return estForGrade(grade).map((L) => {
-    const pr = S.progress(L.id);
-    return `<div class="stage-card est-stage-card${pr.done ? " done" : ""}">
-      <a class="stage-main" href="#/play/${L.id}"><span class="stage-emoji">${L.emoji}</span><b>${esc(L.label)}</b>${starsHtml(pr.stars)}</a>
-      <a class="stage-watch" href="#/watch/${L.id}" aria-label="Watch how: ${esc(L.title)}">🎬 Watch how</a>
-    </div>`;
-  }).join("");
+function viewHome(grade) {
+  const card = (s) => ({ id: s.id, title: s.label, stars: S.progress(s.id).stars, watch: WATCH_KINDS.includes(s.kind) });
+  const est = (L) => ({ id: L.id, title: L.label, stars: S.progress(L.id).stars, watch: true });
+  const sense = (L) => ({ id: L.id, title: L.title, stars: S.progress(L.id).stars, href: `#/sense/${L.id}` });
+  front(app, {
+    id: "regroup", title: "Regroup!", line: "Trade 10 ones for 1 ten, or break 1 ten into 10 ones!", ask: "Pick your grade",
+    topics: [
+      ...WORLDS.map((w) => ({ id: String(w.n), title: `Grade ${w.n}`, blurb: `${w.title}. ${w.blurb}`, items: [...stagesOfWorld(w.n).map(card), ...estForGrade(w.n).map(est)] })),
+      { id: "sense", title: "Number Sense", blurb: "Numbers, words, blocks and places. What number is in the tens place?", groups: SENSE_GRADES.map((g) => ({ title: `Grade ${g}`, items: SENSE_LEVELS.filter((L) => L.grade === g).map(sense) })) },
+    ],
+    tools: [
+      { href: "#/mat/2", title: "Play Mat", sub: "Build numbers with blocks", pic: "pics/tool-mat.webp" },
+      { href: "#/show", title: "Big Number Board", sub: "Type any number", pic: "pics/tool-show.webp" },
+    ],
+    stickers: stickerBook(), today: [todayMod, S.settings().lastGrade], pick: (g) => Number(g) && S.setSetting("lastGrade", Number(g)),
+  }, grade);
 }
 
 function finishEst(level, mistakes, next) {

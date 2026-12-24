@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v62";
+const VERSION = "v63";
 const APP = "measure";
 const SHELL = `${APP}-shell-${VERSION}`;
 const RUNTIME = `${APP}-runtime-v1`;
@@ -14,6 +14,16 @@ const ASSETS = [
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
   "js/today.js", "js/kit/sw-offline.js",
+  "js/kit/front.js", "js/kit/front-look.js",
+  // The front page's pictures (tools/front-pics).
+  "pics/g2-clock-5min.webp", "pics/g2-coins-dollar.webp", "pics/g2-estimate-unit.webp", "pics/g2-graphs.webp", "pics/g2-ruler-intro.webp",
+  "pics/g2-ruler-measure.webp", "pics/g2-units-intro.webp", "pics/g3-bar-graphs.webp", "pics/g3-elapsed-time.webp", "pics/g3-exact-intro.webp",
+  "pics/g3-liquid-mass-intro.webp", "pics/g3-money-change.webp", "pics/g3-perimeter-area.webp", "pics/g3-perimeter-intro.webp",
+  "pics/g3-pour-weigh.webp", "pics/g3-quarter-lineplot.webp", "pics/g4-bar-problems.webp", "pics/g4-convert-intro.webp", "pics/g4-convert-units.webp",
+  "pics/g4-median.webp", "pics/g4-mode.webp", "pics/g4-schedules.webp", "pics/g5-budget-change.webp", "pics/g5-data-mix.webp",
+  "pics/g5-frac-bridge.webp", "pics/g5-frac-lineplot.webp", "pics/g5-mean.webp", "pics/hero.webp", "pics/k1-calendar-tally.webp",
+  "pics/k1-clock-half.webp", "pics/k1-clock-intro.webp", "pics/k1-coins-count.webp", "pics/k1-coins-intro.webp", "pics/k1-compare.webp",
+  "pics/topic-1.webp", "pics/topic-2.webp", "pics/topic-3.webp", "pics/topic-4.webp",
 ];
 
 self.addEventListener("install", (e) => {

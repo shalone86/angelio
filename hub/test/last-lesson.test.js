@@ -121,12 +121,13 @@ test("nothing remembered, no card for it, or already gone elsewhere: the app's o
   assert.deepEqual(p.calls, [], "they tapped a lesson before the jump");
 });
 
-test("every learning app's Home calls mountKeepGoing and has a card the jump can find", () => {
+test("every learning app's front page has Keep going, comes back to the topic a lesson was opened from, and jumps to its card", () => {
   for (const app of Object.keys(TODAY_APPS)) {
-    const js = fs.readFileSync(new URL(`../../apps/${app}/public/js/app.js`, import.meta.url), "utf8");
-    assert.match(js, /mountKeepGoing\(/, `${app}: Home calls mountKeepGoing`);
-    assert.ok(/href="#\/play\/\$\{/.test(js) || /"data-lesson": *st\.id/.test(js), `${app}: lesson cards link to #/play/<id> or carry data-lesson`);
-    const kit = fs.readFileSync(new URL(`../../apps/${app}/public/js/kit/today.js`, import.meta.url), "utf8");
-    assert.match(kit, /showLastLesson\(root, appId, opts\)/, `${app}: its kit copy has the jump`);
+    const read = (f) => fs.readFileSync(new URL(`../../apps/${app}/public/js/${f}`, import.meta.url), "utf8");
+    assert.match(read("app.js"), /\bfront\((app|appEl), \{/, `${app}: Home is the shared front page`);
+    assert.match(read("app.js"), /today: \[todayMod/, `${app}: with Keep going`);
+    assert.match(read("kit/front.js"), /mountKeepGoing\(root, o\.id/);
+    assert.match(read("kit/front.js"), /if \(from\) showLastLesson\(root, o\.id\)/, `${app}: its topic page has the jump`);
+    assert.match(read("kit/today.js"), /showLastLesson\(root, appId, opts\)/, `${app}: its kit copy has the jump`);
   }
 });

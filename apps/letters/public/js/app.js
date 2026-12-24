@@ -12,20 +12,21 @@ import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
-import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { esc, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { GRADES, STAGES, stageById, PER_STAGE, makeStage, LETTERS, soundSay, starsFor, rebuildStages } from "./reading.js";
 import { LESSONS, buildPatternLessons } from "./lessons.js";
 import { applyPatterns, onFresh } from "./content.js";
 import { patternById, chunks, focusIndexes, patternWord, writtenParts, tilesSpell } from "./phonics.js";
 import { snd } from "./letter-sounds.js";
 
-import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 setVoiceGrade("PreK", { app: true }); // Letter Lane is PreK and K: the voice is never auto-muted
 const app = document.getElementById("app");
 
 const route = createRouter([
-  [/^$/, () => { viewHome(); mountKeepGoing(app, "letters", todayMod, S.settings().lastGrade); }],
+  [/^$/, () => viewHome()],
+  [/^t\/([\w-]+)$/, viewHome],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^grownups$/, () => { viewGrownups(app, { about: ABOUT }); addSoundVoiceSetting(app); }],
 ], {
@@ -49,41 +50,15 @@ const ABOUT = `
 
 // ───────── home ─────────
 
-function viewHome() {
-  // "Meet …" word lessons came later: anyone already past the lesson they sit before isn't sent back to them.
-  const next = STAGES.find((s) => !S.progress(s.id).done && !(s.type === "sight" && S.progress(s.before).done)) ?? STAGES[0];
-  app.innerHTML = `
-    <section class="hero">
-      <h1 class="title">Letter Lane</h1>
-      <p class="lede">Letters, sounds, rhymes, and your very first words!</p>
-      <a class="btn big primary play-btn" href="#/play/${next.id}">▶ Play</a>
-      <nav class="grade-jump" aria-label="Jump to a grade">
-        ${GRADES.map((g) => `<button type="button" class="grade-chip" data-grade="${g.n}">${g.emoji} ${esc(g.title)}</button>`).join("")}
-      </nav>
-    </section>
-    ${GRADES.map((g) => `
-      <section class="grade" id="grade-${g.n}">
-        <h2 class="grade-title"><span aria-hidden="true">${g.emoji}</span> ${esc(g.title)}</h2>
-        <p class="muted grade-blurb">${esc(g.blurb)}</p>
-        ${[1, 2].map((lv) => `
-        <h3 class="level-title">Level ${lv}<span>${esc(g.levels?.[lv - 1] ?? "")}</span></h3>
-        <div class="level-grid">
-          ${STAGES.filter((s) => s.grade === g.n && s.level === lv).map((s) => `
-            <a class="level-card${s.id === next.id ? " next" : ""}" href="#/play/${s.id}">
-              <span class="emoji">${s.emoji}</span>${esc(s.title)}${starsHtml(S.progress(s.id).stars)}
-            </a>`).join("")}
-        </div>`).join("")}
-      </section>`).join("")}
-    ${stickerBook()}`;
-  app.querySelectorAll("[data-grade]").forEach((btn) => {
-    btn.onclick = () => {
-      S.setSetting("lastGrade", Number(btn.dataset.grade));
-      document.getElementById(`grade-${btn.dataset.grade}`)?.scrollIntoView({ behavior: "smooth" });
-    };
-  });
-  const lastG = Number(S.settings().lastGrade || 0);
-  if (lastG > 1) setTimeout(() => document.getElementById(`grade-${lastG}`)?.scrollIntoView({ behavior: "auto", block: "start" }), 0);
+function viewHome(grade) {
+  const card = (s) => ({ id: s.id, title: s.title, stars: S.progress(s.id).stars });
+  front(app, {
+    id: "letters", title: "Letter Lane", line: "Letters, sounds, rhymes, and your very first words!", ask: "Pick your grade",
+    topics: GRADES.map((g) => ({ id: String(g.n), title: g.title, blurb: g.blurb, groups: [1, 2].map((lv) => ({ title: `Level ${lv}`, note: g.levels?.[lv - 1], items: STAGES.filter((s) => s.grade === g.n && s.level === lv).map(card) })).filter((x) => x.items.length) })),
+    stickers: stickerBook(), today: [todayMod, S.settings().lastGrade], pick: (g) => S.setSetting("lastGrade", Number(g)),
+  }, grade);
 }
+
 
 // ───────── play ─────────
 

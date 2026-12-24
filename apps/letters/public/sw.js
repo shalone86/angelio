@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v86";
+const VERSION = "v87";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "letters";
@@ -16,6 +16,15 @@ const ASSETS = [
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
   "js/today.js", "js/kit/sw-offline.js",
+  "js/kit/front.js", "js/kit/front-look.js",
+  // The front page's pictures (tools/front-pics).
+  "pics/hero.webp", "pics/k-big-little.webp", "pics/k-blend.webp", "pics/k-build.webp", "pics/k-ck.webp", "pics/k-compound.webp", "pics/k-floss.webp",
+  "pics/k-heart-for-ate-two.webp", "pics/k-heart-has-to.webp", "pics/k-heart-have-fast.webp", "pics/k-heart-is-i.webp", "pics/k-heart-my-quack.webp",
+  "pics/k-heart-see-on.webp", "pics/k-middle-sounds.webp", "pics/k-plural-s.webp", "pics/k-sentences.webp", "pics/k-sh-ch-th.webp",
+  "pics/k-short-a.webp", "pics/k-short-e.webp", "pics/k-short-i.webp", "pics/k-short-o.webp", "pics/k-short-u.webp", "pics/k-sight.webp",
+  "pics/k-swap.webp", "pics/k-vowels.webp", "pics/k-wh-qu.webp", "pics/p-b-d.webp", "pics/p-beats.webp", "pics/p-first-sounds.webp",
+  "pics/p-last-sounds.webp", "pics/p-letters-1.webp", "pics/p-letters-2.webp", "pics/p-letters-3.webp", "pics/p-letters-4.webp", "pics/p-p-q.webp",
+  "pics/p-rhymes.webp", "pics/topic-1.webp", "pics/topic-2.webp",
 ];
 
 self.addEventListener("install", (e) => {

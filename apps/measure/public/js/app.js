@@ -3,10 +3,7 @@ import * as S from "./kit/store.js";
 import { createRouter } from "./kit/router.js";
 import { speak as speakRaw, stop, isVoiceActive, setVoiceGrade } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
-import {
-  esc, starsHtml, nextButton, markDot, showFinish, stickerBook,
-  viewGrownups, installClickSounds, wireVoiceToggle,
-} from "./kit/ui.js";
+import { esc, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { leadIn, praise, tryAgain } from "./kit/vary.js";
 import { jingleOnce } from "./kit/jingle.js";
@@ -31,7 +28,7 @@ installClickSounds();
 keepDockVisible();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
-import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 
 // Everything spoken says its units in full ("+5m" is "plus 5 minutes", not "5 meters").
@@ -75,41 +72,14 @@ function showMsg(bubble, htmlText, spokenText, { doSpeak = true, force = false }
 
 // ───────── home & grown-ups ─────────
 
-function viewHome() {
+function viewHome(grade) {
   activeRun++;
-  document.body.classList.remove("in-game");
-  const nextLvl = LEVELS.find((l) => S.progress(l.id).stars < 3) || LEVELS[0];
-
-  app.innerHTML = `
-    <section class="hero">
-      <h1 class="title" aria-label="Measurement, Time &amp; Money"><span>📏</span> Measure <span>&amp;</span> Time <span>🪙</span></h1>
-      <p class="lede">Compare lengths, count coins and dollars, tell time on clocks, pour liquids, read charts, convert units, and build fractional line plots.</p>
-      <a class="btn big primary pulse play-btn" href="#/play/${esc(nextLvl.id)}">▶ Play ${esc(nextLvl.emoji)} ${esc(nextLvl.title)}</a>
-    </section>
-    ${GRADES.map((g) => {
-      const items = LEVELS.filter((l) => l.grade === g.n);
-      return `
-        <section class="grade-sec">
-          <h2>${esc(g.emoji)} ${esc(g.title)} <small>${esc(g.blurb)}</small></h2>
-          <div class="stage-grid">
-            ${items.map((l) => {
-              const p = S.progress(l.id);
-              const isNext = l.id === nextLvl.id;
-              return `
-                <article class="stage-card${isNext ? " next" : ""}">
-                  <a class="stage-main" href="#/play/${esc(l.id)}">
-                    ${l.introCards ? `<span class="intro-pill">✨ Intro</span>` : ""}
-                    <span class="stage-emoji">${esc(l.emoji)}</span>
-                    <span class="stage-title">${esc(l.title)}</span>
-                    <span class="stage-meta">${p.stars ? starsHtml(p.stars) : `<span class="muted small">Set ${l.level}</span>`}</span>
-                  </a>
-                  <a class="watch-bar" href="#/watch/${esc(l.id)}">🎬 Watch how</a>
-                </article>`;
-            }).join("")}
-          </div>
-        </section>`;
-    }).join("")}
-    ${stickerBook()}`;
+  const card = (s) => ({ id: s.id, title: s.title, stars: S.progress(s.id).stars, watch: true, intro: Boolean(s.introCards) });
+  front(app, {
+    id: "measure", title: "Measure & Time", line: "Lengths, coins, clocks, charts and more!", ask: "Pick your grade",
+    topics: GRADES.map((g) => ({ id: String(g.n), title: g.title, blurb: g.blurb, groups: [1, 2, 3].map((lv) => ({ title: `Level ${lv}`, note: g.levels?.[lv - 1], items: LEVELS.filter((s) => s.grade === g.n && s.level === lv).map(card) })).filter((x) => x.items.length) })),
+    stickers: stickerBook(), today: [todayMod],
+  }, grade);
 }
 
 function viewGrownupsPage() {
@@ -1048,7 +1018,8 @@ async function play(id, { skipIntro = false, replay = false } = {}) {
 
 const route = createRouter(
   [
-    [/^$/, () => { viewHome(); mountKeepGoing(app, "measure", todayMod); }],
+    [/^$/, () => viewHome()],
+    [/^t\/([\w-]+)$/, viewHome],
     [/^play\/([\w-]+)(?:\/(go))?$/, (id, go) => play(id, { skipIntro: go === "go" })],
     [/^watch\/([\w-]+)$/, (id) => viewWatch(app, id)],
     [/^grownups$/, () => viewGrownupsPage()],

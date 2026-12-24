@@ -1,0 +1,9 @@
+import { hero } from "../hero.mjs";
+export default {
+  hero: hero({ kids: ["girl", "boy2"], things: [["signpost", 0, 0.1, 1.75, 0], ["cottage", -2.65, -0.1, 1.35, 24], ["latin-parish", 2.65, -0.25, 2, -24], ["shape(star,gold)", -0.6, 0.8, 0.45, 20], ["shape(hexagon,blue)", 0.65, 0.82, 0.42, -16]] }),
+  "topic-1": "signpost cottage", "topic-2": "old-sea-map signpost", "topic-3": "angle(45) angle(90,red)", "topic-4": "plane(1,2,3,4) cubes(2,3,2,green)@3.5",
+  "k1-position": "cat house-table", "k1-step-path": "boy 3*shape(circle,gold)@.4 cottage", "k1-sides-corners": "shape(triangle,gold) shape(square,blue)", "k1-symmetry-yesno": "butterfly mirror(heart)", "k1-find-landmark": "latin-parish cottage car",
+  "g2-grid-address": "plane(2,3) 'B3'/red", "g2-compass": "old-ship 'N'/red", "g2-map-key": "old-sea-map ruler(6)", "g2-polygons-intro": "shape(triangle,gold) shape(pentagon,blue) shape(hexagon,red)", "g2-polygons": "shape(pentagon,purple) :?/orange", "g2-mirror-grid": "mirror(star,gold)", "g2-chance-intro": "spinner(1,1) coin(25)",
+  "g3-lines-intro": "lines(ray)", "g3-lines": "lines(parallel) lines(cross,red)", "g3-angles-intro": "angle(90,red)", "g3-angles": "angle(40) angle(90,red) angle(130,green)", "g3-quadrilaterals-intro": "shape(square,blue) shape(trapezoid,green)", "g3-quadrilaterals": "shape(rhombus,red) shape(rectangle,gold) shape(trapezoid,purple)", "g3-symmetry-intro": "mirror(heart)", "g3-symmetry-lines": "butterfly mirror(star,gold)", "g3-chance-compare": "spinner(1,3) spinner(3,1)",
+  "g4-coord-intro": "plane(2,3)", "g4-coord-read": "plane(4,1) '4,1'/red", "g4-coord-plot": "plane(1,1,2,3,4,2) pencil()", "g4-angles-intro": "angle(60)", "g4-measure-angles": "angle(120,green) '120'/green", "g5-volume-intro": "cubes(1,1,1,gold) → cubes(2,2,2)", "g5-volume": "cubes(4,3,2)", "g4-chance-fraction": "spinner(3,5) '3/8'/red",
+};

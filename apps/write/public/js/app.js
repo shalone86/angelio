@@ -16,15 +16,16 @@ import { markTyped, markFreeWrite, editMarks, isSpot } from "./writing-marks.js"
 import { isIntro } from "./kit/today.js";
 import { sentenceHtml, trayHtml, spotOf } from "./proof.js"; // Grammar!'s proofreading marks (exact copy, test/proof-copy.test.js)
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
-import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { GRADES, LEVELS, PER_LEVEL, itemsPerLevel, levelById, makeLevel, starsFor, QWERTY_ROWS, normalizeSpaces, nextGuidedKey, detectMissedMark, detectMissedFreeMark, checkTypedSentence, evaluateChecklist, checkFreeWrite, passageLines, todoParts, todoVoice } from "./writing.js";
+import { esc, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { GRADES, LEVELS, itemsPerLevel, levelById, makeLevel, starsFor, QWERTY_ROWS, normalizeSpaces, nextGuidedKey, detectMissedMark, detectMissedFreeMark, checkTypedSentence, evaluateChecklist, checkFreeWrite, passageLines, todoParts, todoVoice } from "./writing.js";
 
-import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 
 const route = createRouter([
-  [/^$/, () => { viewHome(); mountKeepGoing(app, "write", todayMod, S.settings().lastGrade); }],
+  [/^$/, () => viewHome()],
+  [/^t\/([\w-]+)$/, viewHome],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^grownups$/, () => {
     viewGrownups(app, { about: ABOUT });
@@ -64,42 +65,13 @@ const ABOUT = `
 
 // ───────── home ─────────
 
-function viewHome() {
-  const next = LEVELS.find((l) => !S.progress(l.id).done) ?? LEVELS[0];
-  app.innerHTML = `
-    <section class="hero">
-      <h1 class="title">Writing Skills</h1>
-      <p class="lede">From strong sentences to clear paragraphs, friendly letters, and real keyboard writing!</p>
-      <a class="btn big primary play-btn" href="#/play/${next.id}">▶ Play</a>
-      <nav class="grade-jump" aria-label="Jump to a grade">
-        ${GRADES.map((g) => `<button type="button" class="grade-chip" data-grade="${g.n}">${g.emoji} ${esc(g.title)}</button>`).join("")}
-      </nav>
-    </section>
-    ${GRADES.map((g) => {
-      const lvs = [1, 2].map((lv) => ({ lv, list: LEVELS.filter((s) => s.grade === g.n && s.level === lv) })).filter((x) => x.list.length);
-      return `
-      <section class="grade" id="grade-${g.n}">
-        <h2 class="grade-title"><span aria-hidden="true">${g.emoji}</span> ${esc(g.title)}</h2>
-        <p class="muted grade-blurb">${esc(g.blurb)}</p>
-        ${lvs.map(({ lv, list }) => `
-        ${lvs.length > 1 ? `<h3 class="level-title">Level ${lv}<span>${esc(g.levels[lv - 1] ?? "")}</span></h3>` : ""}
-        <div class="level-grid">
-          ${list.map((s) => `
-            <a class="level-card${s.id === next.id ? " next" : ""}" href="#/play/${s.id}">
-              <span class="emoji">${s.emoji}</span>${esc(s.title)}${s.writeLevel ? `<span class="write-pill">⌨️ Write</span>` : ""}${starsHtml(S.progress(s.id).stars)}
-            </a>`).join("")}
-        </div>`).join("")}
-      </section>`;
-    }).join("")}
-    ${stickerBook()}`;
-  app.querySelectorAll("[data-grade]").forEach((btn) => {
-    btn.onclick = () => {
-      S.setSetting("lastGrade", Number(btn.dataset.grade));
-      document.getElementById(`grade-${btn.dataset.grade}`)?.scrollIntoView({ behavior: "smooth" });
-    };
-  });
-  const lastG = Number(S.settings().lastGrade || 0);
-  if (lastG > 1) setTimeout(() => document.getElementById(`grade-${lastG}`)?.scrollIntoView({ behavior: "auto", block: "start" }), 0);
+function viewHome(grade) {
+  const card = (s) => ({ id: s.id, title: s.title, stars: S.progress(s.id).stars });
+  front(app, {
+    id: "write", title: "Writing Skills", line: "Strong sentences, clear paragraphs, friendly letters and real typing!", ask: "Pick your grade",
+    topics: GRADES.map((g) => ({ id: String(g.n), title: g.title, blurb: g.blurb, groups: [1, 2].map((lv) => ({ title: `Level ${lv}`, note: g.levels?.[lv - 1], items: LEVELS.filter((s) => s.grade === g.n && s.level === lv).map(card) })).filter((x) => x.items.length) })),
+    stickers: stickerBook(), today: [todayMod, S.settings().lastGrade], pick: (g) => S.setSetting("lastGrade", Number(g)),
+  }, grade);
 }
 
 // ───────── play ─────────
