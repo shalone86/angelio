@@ -3476,6 +3476,30 @@ MAKERS.update({
     "macrina-lying": lambda: lying(macrina_plain),
 })
 
+# ---- The Early Church: Saint Anthony, Saint Augustine, Saint Patrick (Dec 24, 2026) ---------------------------------
+def desert_father(pose="idle"):
+    """A hermit of the Egyptian desert (Saint Anthony): his bearded man in a brown tunic, a leather belt, a strip of goatskin over one shoulder. Skin and hair stay his markers."""
+    h, k, p, fs = clergy(["#8a6a44"] * 4, "#4a3222", beard=True, pose=pose)
+    out = []
+    for f in fs:
+        top = head_at(f)[0] - 3; v = {(x, y, z): c for x, y, z, c in f}
+        for (x, y, z), c in list(v.items()):   # only the tunic: his beard hangs in front of it and stays one color
+            if x == 4 and z == top - 1 and c == "#8a6a44": v[(x, y, z)] = "#73563a"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def desert_mother(pose="idle"):
+    """A desert mother: his woman with a veil, in undyed linen."""
+    h, k, p, fs = MAKERS["woman-veil-" + pose]() if "woman-veil-" + pose in MAKERS else read("woman-veil-" + pose)
+    return h, k, p, [[(x, y, z, "#c8a878" if c.lower() == "#f4efe6" else c) for x, y, z, c in f] for f in fs]
+
+
+MAKERS["man-beard-asleep"] = lambda: lying(lambda: read("man-beard-idle"))     # his bearded man in bed (Saint Patrick's dream)
+for _p in ("idle", "walk"):
+    MAKERS["desert-anthony-" + _p] = lambda p=_p: desert_father(p)
+    MAKERS["desert-mother-" + _p] = lambda p=_p: desert_mother(p)
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
