@@ -13,20 +13,21 @@ kicker: The Middle Ages · Lesson 3
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Presanctified: Preesanctified }   # the plain spelling came out as "precinctified"
+  respell: { Presanctified: Preesanktified }
 music:
   song: holy-god
   volume: 0.08
 thumb:
   bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
-  title: "Pope Saint Gregory the Great"
+  lead: "Pope Saint Gregory"
+  title: "The Great"
   cam: [0.0, 0.06, 1.0]
   zoom: 1.45
   lower: 20
   hero:
     - { kit: apse-window, scale: 1.0, pos: [0, -0.25, -0.9] }
     - { figure: saint-gregory-plain-idle, size: 1.9, pos: [-0.65, 0, 0.1], face: 0.25, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
-    - { kit: round-halo, at: [0, 0, 0], r: 0.95, pos: [-0.5, 1.45, -0.6] }
+    - { kit: thumb-halo, v: 0.2375, pos: [-0.65, 0, 0.1], face: 0.1 }
     - { figure: monk-black-idle, size: 1.4, pos: [0.65, 0, 0.35], face: -0.2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
     - { figure: samuel-idle, size: 1.15, pos: [1.55, 0, 0.4], face: -0.35, recolor: { "#d9c7a0": "#f0e8d4", "#3a5fa0": "#c8503a" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
     - { kit: gold-note, scale: 2.0, pos: [0.42, 1.62, 0.2] }
@@ -45,7 +46,7 @@ stage:
     rich:
       set: gregory-house
       cast:
-        greg-r: { body: man, figure: gregory-prefect-idle, mark: greg, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
+        greg-r: { body: man, figure: gregory-prefect-idle, mark: greg, recolor: { "#e0b84a": "#e9ba42" }, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
         serv-1: { body: man, figure: man-idle, mark: r1, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", shirt: "#4f8a6a", belt: "#e2b444", shoes: "#5a4030" } }
         serv-2: { body: child, figure: samuel-idle, mark: r2, recolor: { "#d9c7a0": "#e8dcc0", "#3a5fa0": "#c8553a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
         guest-1: { body: man-beard, figure: joseph-idle, mark: r3, recolor: { "#b8863b": "#3f6a9a", "#3f6b4a": "#f0e6d0" }, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#e2b888" } }
@@ -116,7 +117,6 @@ stage:
         angle-3: { body: child, figure: samuel-idle, mark: b3, eyes: sad, size: 1.04, recolor: { "#d9c7a0": "#b8c0b0", "#3a5fa0": "#4a6a8a" }, look: { hair: "#dcb458", eyes: "#2a1a10", skin: "#f6d2b0" } }
         trader: { body: man-beard, figure: joseph-idle, mark: seller, recolor: { "#b8863b": "#7a3a5a", "#3f6b4a": "#d8a040" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
         shop-1: { body: woman, figure: woman-veil-idle, mark: w1, recolor: { "#f4efe6": "#e8c890" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a36", dress: "#3f7a6a", belt: "#4a3a2a", shoes: "#5a4030" } }
-        shop-2: { body: man, figure: man-idle, mark: w2, recolor: { "#3399cc": skin }, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#e2b888", shirt: "#4a6a9a", belt: "#5a3020", shoes: "#5a4030" } }
         shop-3: { body: man-beard, figure: joseph-idle, mark: w3, recolor: { "#b8863b": "#4f8a5a", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
     kent:
       set: kent-shore
@@ -251,14 +251,14 @@ sections:
       Beautiful old singing! People have long told this story. One day at the market, Gregory saw some boys with yellow hair. They had been taken far from home, and people were selling them. That was very wrong, and Gregory was sad. He asked, Where are they from? They are Angles, somebody said. Angles? They look like angels! Do they know about Jesus? No, they didn't. Gregory never forgot them. When he was pope, he sent another Augustine, a monk, and about forty others, all the way to England! They walked to meet the king, singing, and carrying a silver cross. They told everybody about Jesus, because Jesus said,
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
-      - { at: One day, go: market, camera: wide, holds: { chalice: none, red-cloth: none }, greg-m: { walk: greg, speed: 0.8, pose: stand }, trader: hands-back }
+      - { at: One day, go: market, camera: wide, holds: { chalice: none, red-cloth: none }, greg-m: { walk: greg, speed: 0.6, pose: stand }, trader: hands-back }
       - { at: That was, greg-m: { eyes: sad }, shop-1: pray-standing }
       - { at: He asked, greg-m: { pose: think } }
       - { at: They are Angles, trader: point, greg-m: stand }
       - { at: Do they know, trader: stand, greg-m: { eyes: normal, pose: reach } }
       - { at: Gregory never, greg-m: pray-standing }
       - { at: When he was pope, go: kent, camera: wide, holds: { silver-cross: cross-m, christ-board: austin } }
-      - { at: he sent another, cross-m: { walk: m1, speed: 0.62, pose: hold-one }, austin: { walk: m2, speed: 0.62, pose: hold-out }, walk-3: { walk: m3, speed: 0.62, pose: pray-standing }, walk-4: { walk: m4, speed: 0.62, pose: pray-standing }, walk-5: { walk: m5, speed: 0.62, pose: pray-standing } }
+      - { at: a monk, cross-m: { walk: m1, speed: 0.95, pose: hold-one }, austin: { walk: m2, speed: 0.95, pose: hold-out }, walk-3: { walk: m3, speed: 0.95, pose: pray-standing }, walk-4: { walk: m4, speed: 0.95, pose: pray-standing }, walk-5: { walk: m5, speed: 0.95, pose: pray-standing } }
       - { at: They told, camera: card, ease: 6, kent-1: hands-back, kent-2: wave }
 
   - id: quote-4

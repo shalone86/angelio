@@ -3531,7 +3531,17 @@ def kent_queen():
     return h, k, p, put_hat([[(x, y, z, "#a8486a" if c == DRESS else GOLD if c == BELT else "#7a2f4c" if c == SHOES else c) for x, y, z, c in f] for f in fs], "crown-blue")
 
 
-for _p in ("idle", "walk"): MAKERS["gregory-prefect-" + _p] = lambda p=_p: roman_ruler("man", p, tunic="#f4ecd8", toga="#8a2a5a", wreath=False)
+def gregory_prefect(pose):
+    """Gregory before he was a monk: a silk tunic, a wine-red toga, and a wide collar of shining gold with a red and a blue stone, right under
+    his chin on every frame (the lesson says "silk and shiny jewels", and no jewel could be seen: a note, Dec 24)."""
+    h, k, p, fs = roman_ruler("man", pose, tunic="#f4ecd8", toga="#8a2a5a", wreath=False)
+    def collar(f):
+        row = head_at(f)[0] - 4; front = min(y for x, y, z, c in f if z == row and c not in (SKIN, INSIDE))
+        return [(x, y, z, {2: "#c8202c", 4: "#1f5fc0"}.get(x, "#e0b84a") if z == row and y == front and 1 <= x <= 5 else c) for x, y, z, c in f]
+    return h, k, p, [collar(f) for f in fs]
+
+
+for _p in ("idle", "walk"): MAKERS["gregory-prefect-" + _p] = lambda p=_p: gregory_prefect(p)
 MAKERS.update({"monk-cross-poses": monk_cross_poses, "king-ethelbert-idle": kent_king, "queen-bertha-idle": kent_queen})
 def pope_plain():
     """His Saint Gregory without the chant scroll beside his hand, and with a light gray for the white, which glares in bright light."""
