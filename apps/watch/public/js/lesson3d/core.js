@@ -1171,16 +1171,18 @@
   // His halo: 37 blocks of this gold behind a head (Mary's 3 gold blocks are her trim, and a held baby's 24 are blanket or trim).
   const HALO = "#ffd75e", hasHalo = (cells) => cells.filter((c) => String(c[3]).toLowerCase() === HALO).length >= 30;
   /** A halo is light, not a block: see-through, its own light (no shade on it), brightest by the head and fainter toward
-   *  the edge. One skin, and its depth goes first, so no walls show inside. Lessons and thumbnails both draw it with this. */
+   *  the edge. One skin, and its depth goes first, so no walls show inside. Lessons and thumbnails both draw it with this.
+   *  "Shining gold", his pick in the halo workshop (Dec 23): a bright band slides over the gold with time and as the head turns. */
+  const haloClock = { value: 0 };
   function haloLight(THREE, cells, V) {
     const geo = skinOf(THREE, cells, V).geo, g = new THREE.Group(), xs = cells.map((c) => c[0]), ys = cells.map((c) => c[1]);
     const mid = (a) => (Math.min(...a) + Math.max(...a)) / 2 * V, r = (Math.max(...xs) - Math.min(...xs) + 1) / 2 * V;
     const depth = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 }));
     const light = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-      uniforms: { mid: { value: new THREE.Vector2(mid(xs), mid(ys)) }, r: { value: r } }, transparent: true, depthWrite: false, premultipliedAlpha: true,
-      vertexShader: "varying vec3 vP; varying vec3 vN; void main(){ vP = position; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-      // adds light and covers only a little, so what is behind it shows through
-      fragmentShader: "uniform vec2 mid; uniform float r; varying vec3 vP; varying vec3 vN; void main(){ float d = clamp(length(vP.xy - mid) / (r * 1.15), 0.0, 1.0); float k = mix(0.78, 0.3, smoothstep(0.35, 1.0, d)) * (abs(vN.z) > 0.5 ? 1.0 : 0.8); vec3 c = mix(vec3(1.0, 0.95, 0.68), vec3(1.0, 0.82, 0.36), d); gl_FragColor = vec4(c * k, k * 0.72); }",
+      uniforms: { mid: { value: new THREE.Vector2(mid(xs), mid(ys)) }, r: { value: r }, t: haloClock }, transparent: true, depthWrite: false, premultipliedAlpha: true,
+      vertexShader: "varying vec3 vP; varying vec3 vN; varying float vT; void main(){ vP = position; vN = normal; vec4 w = modelMatrix * vec4(position,1.0); vec3 n = normalize(mat3(modelMatrix) * vec3(0.0,0.0,1.0)), v = normalize(cameraPosition - w.xyz); vT = n.x * 1.45 + n.y * 1.15 + (v.x + v.y) * 0.35; gl_Position = projectionMatrix * viewMatrix * w; }",
+      // adds light and covers it like gold, but fades toward the edge, so what is behind it still shows through
+      fragmentShader: "uniform vec2 mid; uniform float r, t; varying vec3 vP; varying vec3 vN; varying float vT; void main(){ vec2 p = (vP.xy - mid) / r; float d = clamp(length(p) / 1.15, 0.0, 1.0), k = mix(0.78, 0.3, smoothstep(0.35, 1.0, d)) * (abs(vN.z) > 0.5 ? 1.0 : 0.8), e = (p.x + p.y * 0.7) * 2.2 + vT * 3.0 + t * 0.9, s = pow(max(0.0, cos(e)), 10.0), b = smoothstep(-0.5, 1.0, cos(e * 0.5 + 0.6)); vec3 c = mix(vec3(0.96, 0.66, 0.2), vec3(1.0, 0.9, 0.52), b) + vec3(1.0, 0.96, 0.82) * s * 0.75; k = min(1.3, k * (1.1 + 0.25 * s)); gl_FragColor = vec4(c * k, min(1.0, k * 0.98)); }",
     }));
     depth.renderOrder = 1.9; light.renderOrder = 2; depth.userData.ignoreBounds = light.userData.ignoreBounds = true;
     g.add(depth, light); return g;
@@ -1427,6 +1429,7 @@
     }
     const S_cross = (n) => sheetIds[n]?.length === 4;
     function pose(poseName, k, walk, idle, prev, since = 0, carrying = false) {
+      haloClock.value = idle || 0;
       // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
       // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
       if (walk && carrying && carry[poseName]) { const m = Math.floor(walk.phase / Math.PI) % 2; show(carry[poseName][m]); if (made[poseName][m].userData.hand) handSpot.position.set(...made[poseName][m].userData.hand); body.position.y = 0; return; }

@@ -249,3 +249,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A fire pit burns with `livingFire`, not cone flames (his note, Dec 23).
 - Crowns shine like the armor: `recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }` on a crowned figure; a thumbnail keeps the plain bright gold (his note, Dec 23).
 - Nobody walks through anybody: check the straight line from mark to mark against everyone standing near it, about 0.8 clear (his note, Dec 23).
+- Two people who walk to the same door go one behind the other, never side by side: run `tools/lesson-people-check.cjs`, which finds anybody going through anybody at any moment (his note, Dec 23).
+- Halos are "Shining gold", his pick in the halo workshop: see-through light with a bright band that slides over the gold (`haloLight` in core.js, and the hub's copy in jesse-play.js) (Dec 23).

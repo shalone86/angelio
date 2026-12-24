@@ -264,7 +264,7 @@
     const N = 90, petals = new THREE.InstancedMesh(new THREE.BoxGeometry(0.055, 0.02, 0.055), new THREE.MeshBasicMaterial({ color: 0xffffff }), N), M = new THREE.Matrix4(), E = new THREE.Euler(), Q = new THREE.Quaternion(), S1 = new THREE.Vector3(), P1 = new THREE.Vector3(), col = new THREE.Color(); petals.userData.ignoreBounds = true; petals.frustumCulled = false; for (let i = 0; i < N; i++) petals.setColorAt(i, col.set(["#f07a8a", "#fbf0e0", "#f6c84a", "#e8574a", "#f0a0b8"][i % 5])); scene.add(petals);
     const birds = critters ? critters(THREE, scene, [{ is: "bird-c", from: [-8, 4.6, -6], to: [8, 5.0, -7], first: 2, every: 14 }]) : () => {}; let open = 0, fly = 0;
     return {
-      marks: { "in-1": at(-3.0, -3.3, 0), "in-2": at(-3.3, -4.0, 0), "in-3": at(-2.72, -4.55, 0), "out-1": at(-1.18, 0.35, 1.2), son: at(-0.41, 0.35, -1.2), "out-2": at(-2.28, 0.2, -0.55), wife: at(-3.05, 0.2, 0.95), "out-3": at(0.66, -0.75, -0.2), "kid-1": at(0.12, 1.0, -0.7), "kid-2": at(1.05, 1.05, -0.7), "walk-1": at(1.3, 0.1, 0.4), "walk-2": at(2.35, 0.55, -0.5), "walk-3": at(0.75, -1.2, -0.45), "door-1": at(HX - 0.02, -4.9, Math.PI), "door-2": at(HX + 0.1, -4.2, Math.PI), "door-3": at(2.95, -1.2, 2.4), look: at(3.35, 0.1, -0.7) },
+      marks: { "in-1": at(-3.0, -3.3, 0), "in-2": at(-3.3, -4.0, 0), "in-3": at(-2.72, -4.55, 0), "out-1": at(-1.18, 0.35, 1.2), son: at(-0.41, 0.35, -1.2), "out-2": at(-2.28, 0.2, -0.55), wife: at(-3.24, 0.2, 1.1), "out-3": at(0.2, -1.0, -0.1), "kid-1": at(0.12, 1.0, -0.7), "kid-2": at(1.05, 1.05, -0.7), "walk-1": at(1.05, -0.35, 0.3), "walk-2": at(2.05, 0.35, -0.3), "door-0": at(3.3, -2.0, 2.6), "walk-3": at(0.75, -1.2, -0.45), "door-1": at(HX, -5.4, Math.PI), "door-2": at(HX, -4.0, Math.PI), "door-3": at(2.95, -1.2, 2.4), look: at(2.98, 0.95, -0.6) },
       solids: [[HX - 1.45, HZ + 0.75, 0.4, 0.4, 2.4], [HX + 1.45, HZ + 0.75, 0.4, 0.4, 2.4], [-1.75, -2.0, 0.5, 0.5, 0.5], [-4.3, -2.0, 0.5, 0.5, 0.5]], solidNames: ["the left column", "the right column", "the flower pot", "the flower pot by the gate"],
       shots: { wide: { pos: [0.05, 1.8, 6.4], look: [0.05, 1.38, -1.0] }, card: { pos: [-0.1, 1.75, 6.5], look: [-0.1, 1.5, -1.0] } },
       parts: { "square.gate": { fade: 1.4, set(k) { open = smooth(k); } }, "square.petals": { fade: 1.5, set(k) { fly = k; } } },
@@ -392,7 +392,7 @@
     const trim = trimFor(THREE, "con-font", { a: at(2.72, 0.2, 0) });
     return {
       ground: (x, z) => depth(x, z),
-      marks: { emperor: at(2.72, 0.2, -0.5), pool: at(MX, PZ, 0.0, -0.3), bishop: at(-1.78, PZ - 0.05, 1.3), w1: at(-2.95, 0.0, 0.8), w2: at(0.75, -1.85, -0.3, 0.2), w3: at(1.6, -1.85, -0.45, 0.2), w4: at(3.95, 0.35, -0.75) },
+      marks: { emperor: at(2.72, 0.2, -0.5), pool: at(MX, PZ, 0.0, -0.3), bishop: at(-1.78, PZ - 0.05, 1.3), w1: at(-2.95, 0.0, 0.8), w2: at(0.68, -1.85, -0.3, 0.2), w3: at(1.72, -1.85, -0.45, 0.2), w4: at(3.95, 0.35, -0.75) },
       solids: [[NX, NZ, 1.5, 0.6, 0.6], [TX, TZ, 1.0, 0.6, 0.8]], solidNames: ["the bench", "the little table"],
       shots: { wide: { pos: [0.1, 1.85, 5.7], look: [0.1, 1.15, -0.8] }, card: { pos: [0.15, 1.8, 5.5], look: [0.25, 1.22, -0.8] } },
       parts: { "font.robe": { fade: 0.5, set(k) { k1 = k; } }, "font.pour": { fade: 1, set(k) { k2 = smooth(k); } } },
