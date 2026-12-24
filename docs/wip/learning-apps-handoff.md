@@ -4,6 +4,8 @@ The branch is **`claude/voices-stickers`** (pushed, main merged in, **not live**
 `git fetch origin && git worktree add <folder> -b claude/learning-apps origin/claude/voices-stickers`.
 Another chat makes the lessons (history); it finishes the last three voice recordings and pushes them to this branch, then leaves it to you.
 
+**Update, Dec 24:** all seven PreK Math voices are recorded and tested. He has a private page to listen to: `docs/wip/prek-voice-page/`. Work continues on `claude/learning-apps`.
+
 ## The goal
 The learning apps look and sound like the lessons: his voxel characters and pieces in place of emojis and flat drawings, and a
 different animal host with its own recorded voice in each topic. The front pages of all 12 apps are done and live, and so is
