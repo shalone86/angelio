@@ -102,6 +102,6 @@ Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for 
 - **Said to be old stories, not Scripture:** James in Spain, the red egg.
 - **Feasts:** James July 25 (West), April 30 (Byzantine) · Martha July 29, June 4 · Mary Magdalene July 22 in both.
 
-**Review pages (private, waiting for his notes):** John Chrysostom https://claude.ai/artifact/HCoPjpUjgxNrbx3gfWrdSj · Dunstan https://claude.ai/artifact/VjNJPH845iVNtqBfaaf3H3 · Olga https://claude.ai/artifact/4e3CcyMpqyw7f3Fg4b2Xzn · The Friends and Martyrs Party https://claude.ai/artifact/FDPvr3PtN3LfqyQmPWUCE1. Nothing here is on main or sent. Next free: Watch v182; hub v133 is offered to Learning update first.
+**Review pages (private, waiting for his notes):** John Chrysostom https://claude.ai/artifact/HCoPjpUjgxNrbx3gfWrdSj · Dunstan https://claude.ai/artifact/VjNJPH845iVNtqBfaaf3H3 · Olga https://claude.ai/artifact/4e3CcyMpqyw7f3Fg4b2Xzn · The Friends and Martyrs Party https://claude.ai/artifact/FDPvr3PtN3LfqyQmPWUCE1. The party went live Dec 24 (862e9b74, Watch v182, hub v133). The three lessons are on main as drafts, not sent to the library.
 
 **Party songs (his preference, passed on by Kids Catechism 1, Dec 24):** every course party gets a new song, not one the lessons already use. Friends and Martyrs: `when-the-saints` (only used there). Teachers and Knights, and Saints of the Whole World: each needs its own new song. Taken: The Church's One Foundation (Early Church party).
