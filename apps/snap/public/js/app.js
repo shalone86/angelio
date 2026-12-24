@@ -13,7 +13,7 @@ import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { vary, leadIn, praise } from "./kit/vary.js";
-import { esc, pick, starsHtml, starsFor, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { pick, starsFor, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { LEVELS, PER_LEVEL, makeLevel, choicesFor, sentence } from "./problems.js";
 import { PREK_LEVELS, TOPICS, makePrekLevel } from "./prek.js";
 import { TWENTY_LEVELS } from "./twenty.js";
@@ -23,14 +23,15 @@ import { runPrekQuestion, prekLessonFor } from "./prek-view.js";
 const ALL = [...LEVELS.map((l) => ({ ...l, topic: "numbers" })), ...PREK_LEVELS.filter((l) => l.topic !== "estimate"), ...TWENTY_LEVELS, ...PREK_LEVELS.filter((l) => l.topic === "estimate")];
 const levelById = (id) => ALL.find((l) => l.id === id);
 
-import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import { front } from "./kit/front.js"; // the front page every learning app shares
 import * as todayMod from "./today.js";
 setVoiceGrade("PreK", { app: true }); // PreK Math: the voice is never auto-muted
 const app = document.getElementById("app");
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const route = createRouter([
-  [/^$/, () => { viewHome(); mountKeepGoing(app, "snap", todayMod); }],
+  [/^$/, () => viewHome()],
+  [/^t\/([\w-]+)$/, viewHome],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^free$/, viewFree],
   [/^grownups$/, () => viewGrownups(app, {
@@ -93,37 +94,16 @@ const introFor = (level) => LESSONS[level.type];
 
 // ───────────────────────── home ─────────────────────────
 
-function nextLevel() {
-  return ALL.find((l) => !S.progress(l.id).done) ?? ALL.find((l) => S.progress(l.id).stars < 3) ?? ALL[0];
-}
-
-function viewHome() {
-  const next = nextLevel();
-  app.innerHTML = `
-    <section class="hero">
-      <h1 class="title" aria-label="PreK Math"><span class="cb">PreK</span> <span class="cy">Math</span></h1>
-      <div class="hero-blocks" aria-hidden="true">${blocksHtml(3, "a")}<span class="snap-plus">+</span>${blocksHtml(2, "b")}</div>
-      <p class="lede">Count and snap blocks, then shapes, colors, patterns, and more or fewer!</p>
-      <a class="btn big primary play-btn" href="#/play/${next.id}">▶ Play</a>
-      <p class="muted small">${next.emoji} ${esc(next.title)}</p>
-      <nav class="grade-jump" aria-label="Jump to a topic">${TOPICS.map((t) => `<button type="button" class="grade-chip" data-topic="${t.id}">${t.emoji} ${esc(t.title)}</button>`).join("")}</nav>
-    </section>
-    ${TOPICS.map((t) => `
-      <section class="grade" id="topic-${t.id}">
-        <h2 class="grade-title"><span aria-hidden="true">${t.emoji}</span> ${esc(t.title)}</h2>
-        <p class="muted grade-blurb">${esc(t.blurb)}</p>
-        <div class="level-grid">
-          ${ALL.filter((l) => l.topic === t.id).map((l) => `<a class="level-card${l.id === next.id ? " next" : ""}" href="#/play/${l.id}"><span class="emoji">${l.emoji}</span>${esc(l.title)}${starsHtml(S.progress(l.id).stars)}</a>`).join("")}
-          ${t.id === "numbers" ? `<a class="level-card free" href="#/free"><span class="emoji">🧱</span>Free play</a>` : ""}
-        </div>
-      </section>`).join("")}
-    ${stickerBook()}`;
-  app.querySelectorAll("[data-topic]").forEach((b) => b.onclick = () => {
-    S.setSetting("lastTopic", b.dataset.topic);
-    document.getElementById(`topic-${b.dataset.topic}`)?.scrollIntoView({ behavior: "smooth" });
-  });
-  const last = S.settings().lastTopic;
-  if (last && last !== "numbers") setTimeout(() => document.getElementById(`topic-${last}`)?.scrollIntoView({ behavior: "auto" }), 0);
+function viewHome(topic) {
+  const card = (l) => ({ id: l.id, title: l.title, stars: S.progress(l.id).stars });
+  front(app, {
+    id: "snap", title: "PreK Math", line: "Count, build, sort and play!", noun: "game",
+    topics: [
+      ...TOPICS.map((t) => ({ id: t.id, title: t.title, blurb: t.blurb, items: ALL.filter((l) => l.topic === t.id).map(card) })),
+      { id: "free", title: "Free play", sub: "Just build", href: "#/free", items: [] },
+    ],
+    stickers: stickerBook(), today: [todayMod],
+  }, topic);
 }
 
 // ───────────────────────── a level ─────────────────────────

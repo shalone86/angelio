@@ -316,6 +316,7 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .lesson-row:has(> .world-banner:not([hidden]) ~ .world-banner:not([hidden]) ~ .world-banner:not([hidden])) { max-width: none; }
 .lesson-row > .world-banner { flex: 1 1 240px; min-width: 0; margin: 0; max-width: none; container-type: inline-size; flex-wrap: wrap; align-content: center; row-gap: 4px; }
 .lesson-row > [hidden] { display: none; }
+.lesson-row > .world-banner > .wb-em { flex: none; }
 .wb-text { flex: 1 1 0; min-width: 0; text-wrap: pretty; }
 @container (max-width: 310px) {
   .lesson-row > .world-banner > .wb-em { order: 1; }
@@ -336,7 +337,8 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .xmas-banner[data-season="easter"]:active { box-shadow: 0 4px 0 #ecc96a; }
 @media (prefers-color-scheme: dark) { .xmas-banner, .xmas-banner[data-season] { background: linear-gradient(135deg, #40201f, #3a3213); box-shadow: 0 8px 0 #0b1526; }
   .xmas-banner:is([data-season="lent"], [data-season="holyweek"]) { background: linear-gradient(135deg, #2b2440, #3a3213); } }
-@media (max-width: 640px) { .lesson-row { flex-direction: column; } .lesson-row > .world-banner { flex: none; } } /* stacked: each card as tall as its words */
+/* Stacked on a phone, each card as tall as its words. A grid, not a flex column: there Chrome measured each card as if its words had no width, and made it five times too tall. */
+@media (max-width: 640px) { .lesson-row { display: grid; grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-color-scheme: dark) { .jesse-banner { background: linear-gradient(135deg, #2b2440, #3a3213); box-shadow: 0 8px 0 #0b1526; } }
 /* The Jesse Tree (Advent and Christmas only): an olive tree with the day's prize box at its foot (js/jesse-home.js) */
 .jesse { position: relative; background: linear-gradient(#f7efe0, #fffaf0); box-shadow: 0 8px 0 #e3cfa8; }

@@ -12,16 +12,17 @@ import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
-import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { esc, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { GRADES, LEVELS, MINE, levelById, makeLevel, PER_LEVEL, starsFor, wordOf, focusIndexes, letterNames, parseMyWords, LETTER_SOUNDS, soundIdsFor, soundSpeak, QWERTY_ROWS, usesQwerty, splitSentence } from "./spelling.js";
 
-import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 const myWords = () => parseMyWords(S.settings().myWords);
 
 const route = createRouter([
-  [/^$/, () => { viewHome(); mountKeepGoing(app, "spell", todayMod, S.settings().lastGrade); }],
+  [/^$/, () => viewHome()],
+  [/^t\/([\w-]+)$/, viewHome],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^words$/, viewWords],
   [/^grownups$/, () => {
@@ -61,46 +62,18 @@ const ABOUT = `
 
 // ───────── home ─────────
 
-function viewHome() {
+function viewHome(grade) {
   const mine = myWords();
-  const next = LEVELS.find((s) => !S.progress(s.id).done) ?? LEVELS[0];
-  app.innerHTML = `
-    <section class="hero">
-      <h1 class="title">Spelling</h1>
-      <p class="lede">Hear a word, then spell it, letter by letter!</p>
-      <a class="btn big primary play-btn" href="#/play/${next.id}">▶ Play</a>
-      <div class="my-words-card">
-        ${mine.length
-          ? `<a class="level-card mine" href="#/play/${MINE.id}"><span class="emoji">${MINE.emoji}</span>My Words <span class="muted small">(${mine.length})</span>${starsHtml(S.progress(MINE.id).stars)}</a>
-             <a class="btn small" href="#/words">Change my words</a>`
-          : `<a class="btn" href="#/words">✏️ Add this week's spelling words</a>`}
-      </div>
-      <nav class="grade-jump" aria-label="Jump to a grade">
-        ${GRADES.map((g) => `<button type="button" class="grade-chip" data-grade="${g.n}">${g.emoji} ${esc(g.title)}</button>`).join("")}
-      </nav>
-    </section>
-    ${GRADES.map((g) => `
-      <section class="grade" id="grade-${g.n}">
-        <h2 class="grade-title"><span aria-hidden="true">${g.emoji}</span> ${esc(g.title)}</h2>
-        <p class="muted grade-blurb">${esc(g.blurb)}</p>
-        ${[1, 2].map((lv) => `
-        <h3 class="level-title">Level ${lv}<span>${esc(g.levels[lv - 1])}</span></h3>
-        <div class="level-grid">
-          ${LEVELS.filter((s) => s.grade === g.n && s.level === lv).map((s) => `
-            <a class="level-card${s.id === next.id ? " next" : ""}" href="#/play/${s.id}">
-              <span class="emoji">${s.emoji}</span>${esc(s.title)}${starsHtml(S.progress(s.id).stars)}
-            </a>`).join("")}
-        </div>`).join("")}
-      </section>`).join("")}
-    ${stickerBook()}`;
-  app.querySelectorAll("[data-grade]").forEach((btn) => {
-    btn.onclick = () => {
-      S.setSetting("lastGrade", Number(btn.dataset.grade));
-      document.getElementById(`grade-${btn.dataset.grade}`)?.scrollIntoView({ behavior: "smooth" });
-    };
-  });
-  const lastG = Number(S.settings().lastGrade || 0);
-  if (lastG > 3) setTimeout(() => document.getElementById(`grade-${lastG}`)?.scrollIntoView({ behavior: "auto", block: "start" }), 0);
+  const card = (s) => ({ id: s.id, title: s.title, stars: S.progress(s.id).stars });
+  front(app, {
+    id: "spell", title: "Spelling", line: "Hear a word, then spell it, letter by letter!", ask: "Pick your grade",
+    topics: GRADES.map((g) => ({ id: String(g.n), title: g.title, blurb: g.blurb, groups: [1, 2].map((lv) => ({ title: `Level ${lv}`, note: g.levels?.[lv - 1], items: LEVELS.filter((s) => s.grade === g.n && s.level === lv).map(card) })).filter((x) => x.items.length) })),
+    tools: [
+      ...(mine.length ? [{ href: `#/play/${MINE.id}`, title: "My Words", sub: `${mine.length} words`, stars: S.progress(MINE.id).stars, pic: "pics/tool-words.webp" }] : []),
+      { href: "#/words", title: mine.length ? "Change my words" : "Add my words", sub: "This week's list from school", pic: "pics/tool-words.webp" },
+    ],
+    stickers: stickerBook(), today: [todayMod, S.settings().lastGrade], pick: (g) => S.setSetting("lastGrade", Number(g)),
+  }, grade);
 }
 
 // ───────── My Words (for grown-ups: this week's list from school) ─────────

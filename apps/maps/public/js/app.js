@@ -13,17 +13,18 @@ import { keepDockVisible } from "./kit/dock.js";
 import { pointTo } from "./kit/point.js";
 import { AGAIN_BUTTON, BACK_LABEL, wireAgain } from "./kit/lesson.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
-import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { esc, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, stepPos, checkMirrorGrid } from "./maps.js";
 import { shapeSvg, linesSvg, angleSvg, compassSvg, coordPlaneSvg, volumeSvg, pathOverlaySvg, chanceVisual, spinnerSvg, barGraphSvg, tallyHtml, wheelAngleFor, cap1 } from "./maps-svg.js";
 import { mountAnimatedDemo, viewWatch } from "./watch.js";
 
-import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 
 const route = createRouter([
-  [/^$/, () => { viewHome(); mountKeepGoing(app, "maps", todayMod, S.settings().lastGrade); }],
+  [/^$/, () => viewHome()],
+  [/^t\/([\w-]+)$/, viewHome],
   [/^play\/([\w-]+)(?:\/(go))?$/, (id, go) => viewPlay(id, { skipIntro: Boolean(go) })],
   [/^watch\/([\w-]+)$/, (id) => viewWatch(app, id)],
   [/^grownups$/, () => viewGrownups(app, { about: ABOUT })],
@@ -51,51 +52,13 @@ const ABOUT = `
 
 // ───────── home ─────────
 
-function viewHome() {
-  const next = LEVELS.find((l) => !S.progress(l.id).done) ?? LEVELS[0];
-  app.innerHTML = `
-    <section class="hero">
-      <h1 class="title">Maps &amp; Grids</h1>
-      <p class="lede">Maps, compasses, shapes, symmetry, angles, coordinates, and 3D cubes!</p>
-      <a class="btn big primary play-btn" href="#/play/${next.id}">▶ Play</a>
-      <nav class="grade-jump" aria-label="Jump to a grade">
-        ${GRADES.map((g) => `<button type="button" class="grade-chip" data-grade="${g.n}">${g.emoji} ${esc(g.title)}</button>`).join("")}
-      </nav>
-    </section>
-    ${GRADES.map((g) => {
-      const lvs = [1, 2, 3].map((lv) => ({ lv, list: LEVELS.filter((s) => s.grade === g.n && s.level === lv) })).filter((x) => x.list.length);
-      return `
-      <section class="grade" id="grade-${g.n}">
-        <h2 class="grade-title"><span aria-hidden="true">${g.emoji}</span> ${esc(g.title)}</h2>
-        <p class="muted grade-blurb">${esc(g.blurb)}</p>
-        ${lvs.map(({ lv, list }) => `
-        ${lvs.length > 1 ? `<h3 class="level-title">Level ${lv}<span>${esc(g.levels[lv - 1] ?? "")}</span></h3>` : ""}
-        <div class="level-grid">
-          ${list.map((s) => {
-            const pr = S.progress(s.id);
-            return `
-            <div class="stage-card${pr.done ? " done" : ""}${s.id === next.id ? " next" : ""}">
-              <a class="stage-main" href="#/play/${s.id}">
-                ${s.introCards ? `<span class="intro-pill">✨ Intro</span>` : ""}
-                <span class="emoji">${s.emoji}</span>
-                <b>${esc(s.title)}</b>
-                ${starsHtml(pr.stars)}
-              </a>
-              <a class="stage-watch" href="#/watch/${s.id}" aria-label="Watch how: ${esc(s.title)}">🎬 Watch how</a>
-            </div>`;
-          }).join("")}
-        </div>`).join("")}
-      </section>`;
-    }).join("")}
-    ${stickerBook()}`;
-  app.querySelectorAll("[data-grade]").forEach((btn) => {
-    btn.onclick = () => {
-      S.setSetting("lastGrade", Number(btn.dataset.grade));
-      document.getElementById(`grade-${btn.dataset.grade}`)?.scrollIntoView({ behavior: "smooth" });
-    };
-  });
-  const lastG = Number(S.settings().lastGrade || 0);
-  if (lastG > 1) setTimeout(() => document.getElementById(`grade-${lastG}`)?.scrollIntoView({ behavior: "auto", block: "start" }), 0);
+function viewHome(grade) {
+  const card = (s) => ({ id: s.id, title: s.title, stars: S.progress(s.id).stars, watch: true, intro: Boolean(s.introCards) });
+  front(app, {
+    id: "maps", title: "Maps & Grids", line: "Maps, shapes, symmetry, angles and 3D cubes!", ask: "Pick your grade",
+    topics: GRADES.map((g) => ({ id: String(g.n), title: g.title, blurb: g.blurb, groups: [1, 2, 3].map((lv) => ({ title: `Level ${lv}`, note: g.levels?.[lv - 1], items: LEVELS.filter((s) => s.grade === g.n && s.level === lv).map(card) })).filter((x) => x.items.length) })),
+    stickers: stickerBook(), today: [todayMod, S.settings().lastGrade], pick: (g) => S.setSetting("lastGrade", Number(g)),
+  }, grade);
 }
 
 // ───────── shared visual & audio helpers ─────────

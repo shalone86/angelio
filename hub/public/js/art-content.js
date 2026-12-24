@@ -1036,6 +1036,28 @@ export const CHECKLISTS = [
     ],
   },
   {
+    id: "learning-pieces", title: "Learning apps: pieces", game: "Learning apps",
+    note: "The pieces in the learning apps' front page pictures. Code made them so one piece can show any number, letter or color (tools/front-pics/shapes.mjs); each file here is one example. The people, animals and food in those pictures are ones you already have.",
+    items: [
+      { slug: "learn-snap-blocks", label: "Snap blocks (3)", size: [8, 26], download: "lesson3d:learn-snap-blocks", note: "Counting blocks that snap together. One color per stack; two colors when two amounts are joined." },
+      { slug: "learn-ten-rod", label: "Ten rod", size: [8, 60], download: "lesson3d:learn-ten-rod", note: "Ten little cubes in a rod: one ten. The gold cube beside it is one." },
+      { slug: "learn-hundred-flat", label: "Hundred flat", size: [60, 60], download: "lesson3d:learn-hundred-flat", note: "Ten ten rods side by side: one hundred." },
+      { slug: "learn-circle", label: "Shape: circle", size: [24, 24], download: "lesson3d:learn-circle", note: "The plain shapes (square, triangle, rectangle, hexagon and more) are all cut like this one, with a lighter rim." },
+      { slug: "learn-star", label: "Shape: star", size: [22, 21], download: "lesson3d:learn-star", note: "Marks a review lesson." },
+      { slug: "learn-moon", label: "Shape: moon", size: [22, 24], download: "lesson3d:learn-moon", note: "For night, igh and opposites." },
+      { slug: "learn-pie", label: "Fraction pie", size: [34, 34], download: "lesson3d:learn-pie", note: "Any number of slices, any number colored." },
+      { slug: "learn-letter-tile", label: "Letter tile", size: [18, 22], download: "lesson3d:learn-letter-tile", note: "Any letters, numbers or words, in every color." },
+      { slug: "learn-clock", label: "Clock", size: [44, 44], download: "lesson3d:learn-clock", note: "Shows any time." },
+      { slug: "learn-ruler", label: "Ruler", size: [55, 12], download: "lesson3d:learn-ruler", note: "Six inches." },
+      { slug: "learn-bar-graph", label: "Bar graph", size: [34, 26], download: "lesson3d:learn-bar-graph", note: "Any heights." },
+      { slug: "learn-coin", label: "Coin", size: [30, 30], download: "lesson3d:learn-coin", note: "1, 5, 10 or 25 cents, with the number on it." },
+      { slug: "learn-bill", label: "Dollar bill", size: [46, 22], download: "lesson3d:learn-bill", note: "A plain play-money bill." },
+      { slug: "learn-page", label: "Written page", size: [30, 38], download: "lesson3d:learn-page", note: "Lines for words; a red line is the one to fix." },
+      { slug: "learn-pencil", label: "Pencil", size: [8, 34], download: "lesson3d:learn-pencil", note: "Beside every writing lesson." },
+      { slug: "learn-bubble", label: "Speech bubble", size: [44, 30], download: "lesson3d:learn-bubble", note: "Holds a short word." },
+    ],
+  },
+  {
     id: "town-houses", title: "Town houses", game: "3D lessons and games",
     note: "Houses for any street, in the style of the one you finished. Made by tools/town-houses.mjs; a lesson places one with { kit: model, model: town-house-cottage } and can give it any colors (the windows stay glass).",
     items: [
