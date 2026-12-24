@@ -1,0 +1,270 @@
+# Teachers, Monks and Missionaries 1: Brigid of Kildare. The dairy, the great oak, the bed of a chieftain, heaven, a family making her crosses today.
+# An animated life story like saints-martyrs-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# Her old lives are full of stories: the butter and the cross of rushes are called old stories.
+title: Saint Brigid, Who Gave Everything Away
+slug: saint-brigid-of-kildare
+status: draft
+course: saints-teachers-3d
+number: 1
+excerpt: >-
+  She made butter, and she gave it all to the poor! Meet the saint who wove a cross from green rushes. For kids.
+watch_id: saint-brigid-of-kildare
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks]
+kicker: Teachers, Monks and Missionaries · Saint 1
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    brigid: { speaker: "qwen:saint-martha", speed: 0.95 }
+    chief: { speaker: "qwen:saint-john-old", speed: 0.95 }
+    cook: { speaker: "qwen:mary-magdalene", speed: 0.98 }
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1f5a5a", "#5aa87a", "#e8f2b8"]
+  lead: "Saint"
+  title: "Brigid"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-brigid-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.2, 0, 0.1], face: 0.35, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#c8503a", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#e8b83a", shoes: "#5a3b26" } }
+stage:
+  set: irish-dairy
+  cast:
+    brigid: { body: woman, figure: woman-idle, mark: brigid-churn, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#4f8a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    cook: { body: woman, figure: woman-veil-idle, mark: cook, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#7a5a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    old-d: { body: old-man, figure: old-man-idle, mark: in-2, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#7a6a5a", belt: "#4a3020", shoes: "#5a4030" } }
+    boy-d: { body: child, figure: child-idle, mark: in-1, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#8a7a5a", shoes: "#5a3b26" } }
+    mum-d: { body: woman, figure: woman-veil-idle, mark: in-3, recolor: { "#f4efe6": "#a87a5a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#8a5a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+  away:
+    oak:
+      set: kildare-oak
+      cast:
+        brigid-o: { body: woman, figure: saint-brigid-idle, mark: brigid, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae" } }
+        sis-1: { body: woman, figure: woman-veil-idle, mark: s1, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#d8d0c0", belt: "#3a2a20", shoes: "#3a2a20" } }
+        sis-2: { body: woman, figure: woman-veil-idle, mark: s2, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#c8d0c0", belt: "#3a2a20", shoes: "#3a2a20" } }
+        sis-3: { body: woman, figure: woman-veil-idle, mark: s3, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", dress: "#d8c8a8", belt: "#3a2a20", shoes: "#3a2a20" } }
+        monk-1: { body: man, figure: monk-brown-idle, mark: s4, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        boy-o: { body: child, figure: child-idle, mark: s5, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#5a7a9a", shoes: "#5a3b26" } }
+        girl-o: { body: child-girl, figure: child-girl-idle, mark: s6, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c8603a", shoes: "#5a3b26" } }
+    chief:
+      set: chief-bed
+      cast:
+        brigid-c: { body: woman, figure: saint-brigid-idle, mark: brigid, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae" } }
+        chief: { body: man, figure: old-man-lying, mark: bed, eyes: sad, look: { eyes: "#2a1a10", skin: "#f0c69a", shirt: "#8a3a34", belt: "#4a2c1a", shoes: "#8a3a34" } }
+        friend-c: { body: man-beard, figure: man-beard-idle, mark: friend, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        brigid-h: { body: woman, figure: saint-brigid-idle, mark: martyr, halo: add, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        patrick-h: { body: man-beard, figure: saint-patrick-idle, mark: h1, halo: add, look: { hair: "#e4dfd2", eyes: "#2a1a10", skin: "#f0c69a" } }
+        lucy-h: { body: woman, figure: saint-lucy-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+    today:
+      set: rush-table
+      cast:
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#3f7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        kid-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#a8703e" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", shirt: "#4a7ab8", shoes: "#5a3b26" } }
+        kid-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", dress: "#d8609a", shoes: "#5a3b26" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#7a3a5a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        cross: { kit: rush-cross-spot, mark: cross }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The butter
+  - id: lead-1
+    say: >-
+      Long ago, in the green hills of Ireland, there lived a girl named Brigid. She worked in the dairy, and she made the butter. An old story says that she made twelve little pieces of butter, for the twelve apostles. And in the middle, she put one big piece!
+    cues:
+      - { at: 0, camera: wide, card: none, brigid: hold-out, cook: hands-back }
+      - { at: An old story, camera: near, brigid: stand }
+      - { at: And in the middle, brigid: hold-wide }
+
+  - id: butter-q
+    say: "Who was the big piece of butter for? The king, a cat, or Jesus?"
+    ask:
+      choose:
+        - { text: "The king", say: "The king" }
+        - { text: "A cat", say: "a cat" }
+        - { text: "Jesus", say: "Jesus" }
+      answer: 3
+      recap: { say: "Who was the big piece of butter for? The king, a cat, or Jesus?", q: "Who was the big piece of butter for?" }
+    cues: []
+
+  # 2. She gave it to the poor
+  - id: lead-2
+    say: >-
+      For Jesus! Then poor people came to the door, and Brigid gave the butter to them. A worker asked her, Why don't you save some butter? And Brigid said, How could I keep from Jesus his own food? You see, Brigid remembered what Jesus said:
+    voices: { "Why don't": cook, "How could": brigid }
+    cues:
+      - { at: 0, camera: wide, cook: hands-back, brigid: { walk: give }, old-d: { walk: n2 }, boy-d: { walk: n1 }, mum-d: { walk: n3 } }
+      - { at: Brigid gave, camera: near, brigid: hold-low, holds: { butter: brigid }, boy-d: hold-out }
+      - { at: butter to them, holds: { butter: boy-d }, brigid: stand }
+      - { at: A worker, camera: wide, brigid: stand, cook: hold-wide }
+      - { at: And Brigid said, cook: hands-back, brigid: hold-wide }
+      - { at: You see, brigid: stand }
+
+  - id: quote-1
+    say: >-
+      For I was hungry and you gave me food.
+    voices: { "For I": jesus }
+    quote: { cite: "Matthew 25:35", highlight: "you gave me food" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      When we give food to someone who is hungry, it's like giving it to Jesus!
+    cues:
+      - { at: 0, camera: near, brigid: pray-standing }
+
+  - id: gave-q
+    say: "What did Brigid do with the butter? She gave it to the poor, she sold it at the market, or she hid it in a tree?"
+    ask:
+      choose:
+        - { text: "She gave it to the poor", say: "She gave it to the poor" }
+        - { text: "She sold it at the market", say: "she sold it at the market" }
+        - { text: "She hid it in a tree", say: "she hid it in a tree" }
+      answer: 1
+      recap: { say: "What did Brigid do with the butter? She gave it to the poor, she sold it at the market, or she hid it in a tree?", q: "What did Brigid do with the butter?" }
+    cues: []
+
+  # 3. The church of the oak
+  - id: lead-3
+    say: >-
+      She gave it to the poor! When Brigid grew up, she gave her whole life to God, and she became a nun. By a big oak tree, she built a home where women could pray and work together. She called it Kildare. That means the church of the oak! Monks came there, too. They made beautiful books, and people came there to learn.
+    cues:
+      - { at: 0, go: oak, camera: wide, brigid-o: pray-standing, sis-1: hands-back, sis-3: hands-back, monk-1: hands-back }
+      - { at: By a big oak, brigid-o: hold-wide }
+      - { at: She called it, camera: near, brigid-o: stand }
+      - { at: Monks came, camera: wide, sis-2: pray-standing }
+
+  - id: oak-q
+    say: "What does the name Kildare mean? The house of butter, the church of the oak, or the castle by the sea?"
+    ask:
+      choose:
+        - { text: "The house of butter", say: "The house of butter" }
+        - { text: "The church of the oak", say: "the church of the oak" }
+        - { text: "The castle by the sea", say: "the castle by the sea" }
+      answer: 2
+      recap: { say: "What does the name Kildare mean? The house of butter, the church of the oak, or the castle by the sea?", q: "What does the name Kildare mean?" }
+    cues: []
+
+  # 4. The cross of rushes
+  - id: lead-4
+    say: >-
+      The church of the oak! Here's one more old story. Brigid went to see a chieftain who was very sick. He didn't know Jesus yet. Now, his floor was covered with rushes. Rushes are long, green plants, like grass. Brigid picked some up, and she began to weave them. What are you making? he asked. And Brigid said, A cross! And she told him how Jesus died on the cross, because he loves us. The chieftain believed in Jesus, and he was baptized!
+    voices: { "What are you": chief, "A cross": brigid }
+    cues:
+      - { at: 0, go: chief, camera: wide, brigid-c: hands-back, friend-c: hands-back }
+      - { at: Now his floor, brigid-c: { pose: hold-out, head: down } }
+      - { at: Brigid picked, camera: cross, brigid-c: hold-low, holds: { rushes: brigid-c } }
+      - { at: And Brigid said, holds: { rushes: none, rush-cross: brigid-c } }
+      - { at: And she told, chief: { eyes: normal } }
+      - { at: The chieftain believed, camera: wide, friend-c: pray-standing }
+
+  - id: cross-q
+    say: "What did Brigid make from the rushes? A cross, a basket, or a hat?"
+    ask:
+      choose:
+        - { text: "A cross", say: "A cross" }
+        - { text: "A basket", say: "a basket" }
+        - { text: "A hat", say: "a hat" }
+      answer: 1
+      recap: { say: "What did Brigid make from the rushes? A cross, a basket, or a hat?", q: "What did Brigid make from the rushes?" }
+    cues: []
+
+  # 5. Heaven, and today
+  - id: heaven
+    say: >-
+      A cross! Now Saint Brigid is with Jesus in heaven. And today, families in Ireland still make crosses like hers, and they put them by the door.
+    cues:
+      - { at: 0, go: heaven, camera: wide, brigid-h: pray }
+      - { at: And today, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, holds: { rushes: kid-1, rush-cross: kid-2 }, kid-1: hold-low, kid-2: hold-low }
+
+  - id: cross-tap
+    say: >-
+      Tap Saint Brigid's cross!
+    ask:
+      tap: cross.cross
+      q: Tap Saint Brigid's cross!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? When we feed someone who is hungry, we feed Jesus."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: table }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Brigid's feast is February 1. Do you know someone who needs food? You can ask your family to help you share some. Saint Brigid, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, holds: { rushes: none, rush-cross: none } }
+      - { at: You can ask, mom-t: hold-low }
+      - { at: Saint Brigid pray, kid-1: wave, dad-t: wave, mom-t: stand }
+
+sources:
+  - { id: mt25, label: "New American Bible (vatican.va): Matthew 25", url: "https://www.vatican.va/archive/ENG0839/__PVY.HTM" }
+  - { id: ce, label: "Catholic Encyclopedia: St. Brigid of Ireland", url: "https://www.newadvent.org/cathen/02784b.htm" }
+  - { id: celt, label: "Bethu Brigte, the Old Irish life of Brigid (University College Cork)", url: "https://celt.ucc.ie/published/T201002.html" }
+  - { id: al, label: "Aleteia: The spiritual meaning behind St. Brigid's cross", url: "https://aleteia.org/2019/02/01/the-spiritual-meaning-behind-st-brigids-cross/" }
+
+claims:
+  - says: "She made twelve portions of butter for the apostles and a bigger one for Jesus."
+    in: [lead-1, butter-q]
+    quotes:
+      - { from: celt, cite: "Bethu Brigte 12", text: "I have heard that there were twelve apostles with the Lord, and he himself the thirteenth." }
+    note: "It is only in the old story, so the lesson calls it that."
+  - says: "She gave the butter to the poor, because she would not keep it from Christ."
+    in: [lead-2, gave-q]
+    quotes:
+      - { from: celt, cite: "Bethu Brigte 12", text: "to deprive Christ of his own food" }
+    note: "What the worker and Brigid say is a short version of the old story, so it is not on a quote card."
+  - says: "Jesus tells us that food for the hungry is food for him."
+    in: [quote-1, explain-2, cross-tap]
+    quotes:
+      - { from: mt25, cite: "Matthew 25:35", text: "For I was hungry and you gave me food" }
+  - says: "She became a nun and began the convent of Kildare, the church of the oak, by a large oak tree."
+    in: [lead-3, oak-q]
+    quotes:
+      - { from: ce, cite: "St. Brigid of Ireland", text: "under a large oak tree she erected her subsequently famous Convent of Cill-Dara, that is, \"the church of the oak\"" }
+  - says: "Monks came too, and beautiful books were made there."
+    in: [lead-3]
+    quotes:
+      - { from: ce, cite: "St. Brigid of Ireland", text: "She founded two monastic institutions, one for men, and the other for women" }
+      - { from: ce, cite: "St. Brigid of Ireland", text: "she also founded a school of art, including metal work and illumination" }
+  - says: "She wove a cross of rushes beside a sick chieftain, and he was baptized."
+    in: [lead-4, cross-q]
+    quotes:
+      - { from: al, cite: "St. Brigid's cross", text: "Brigid picked up a few rushes that were spread on the floor and began to weave a cross." }
+      - { from: al, cite: "St. Brigid's cross", text: "He subsequently converted to the Christian faith and was baptized before he died." }
+    note: "A later story, so the lesson calls it an old story."
+  - says: "Families in Ireland still make her cross and put it by the door."
+    in: [heaven]
+    quotes:
+      - { from: al, cite: "St. Brigid's cross", text: "placed the cross on their doorways" }
+  - says: "Her feast is February 1."
+    in: [goodbye]
+    quotes:
+      - { from: ce, cite: "St. Brigid of Ireland", text: "d. 1 February, 525, at Kildare" }

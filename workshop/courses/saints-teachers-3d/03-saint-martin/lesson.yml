@@ -1,0 +1,303 @@
+# Teachers, Monks and Missionaries 3: Martin of Tours. The soldiers' camp, the gate of Amiens in the snow, the dream, his baptism, the huts by the river, heaven, the lanterns today.
+# An animated life story like saints-martyrs-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# Everything about him comes from the Life of Saint Martin, by Sulpitius Severus, who knew him.
+title: Saint Martin and the Cloak
+slug: saint-martin-of-tours
+status: draft
+course: saints-teachers-3d
+number: 3
+excerpt: >-
+  On a snowy day, a soldier cut his cloak in two to help a poor man. And that night, he saw Jesus! For kids.
+watch_id: saint-martin-of-tours
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks]
+kicker: Teachers, Monks and Missionaries · Saint 3
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    beggar: { speaker: "qwen:saint-andrew", speed: 0.95 }
+    tours: { speaker: "qwen:saint-thomas", speed: 1.0 }
+    martin: { speaker: "qwen:saint-lawrence", speed: 0.95 }
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1f5a5a", "#5aa87a", "#e8f2b8"]
+  lead: "Saint"
+  title: "Martin"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: martin-cloak-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#5a3a20", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.2, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a7ab8", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#d8a03a", shoes: "#5a3b26" } }
+stage:
+  set: martin-camp
+  cast:
+    martin: { body: man, figure: martin-cloak-idle, mark: martin, look: { hair: "#5a3a20", eyes: "#2a1a10", skin: "#d8a878" } }
+    helper: { body: man, figure: man-idle, mark: helper, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a8a5a", belt: "#4a3020", shoes: "#6a4228" } }
+    s1: { body: man, figure: roman-legionary-idle, mark: s1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b98050" } }
+    s2: { body: man, figure: roman-legionary-idle, mark: s2, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+    s3: { body: man, figure: roman-legionary-idle, mark: s3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+  away:
+    gate:
+      set: amiens-gate
+      cast:
+        martin-g: { body: man, figure: martin-cloak-idle, mark: martin-in, look: { hair: "#5a3a20", eyes: "#2a1a10", skin: "#d8a878" } }
+        martin-half: { body: man, figure: martin-cloak-half-idle, mark: martin, hidden: true, instant: true, look: { hair: "#5a3a20", eyes: "#2a1a10", skin: "#d8a878" } }
+        beggar: { body: man-beard, figure: man-beard-idle, mark: beggar, look: { hair: "#5a4a3a", eyes: "#2a1a10", skin: "#d8b090", shirt: "#9a8a70", belt: "#4a3020", shoes: "#5a4030" } }
+        beggar-warm: { body: man-beard, figure: beggar-cloak-idle, mark: beggar, hidden: true, instant: true, look: { hair: "#5a4a3a", eyes: "#2a1a10", skin: "#d8b090", shirt: "#9a8a70", belt: "#4a3020", shoes: "#5a4030" } }
+        man-g: { body: man, figure: man-idle, mark: w1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#6a4a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        lady-g: { body: woman, figure: woman-veil-idle, mark: w2, recolor: { "#f4efe6": "#5a7a9a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#8a4a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        rich-g: { body: man-beard, figure: joseph-idle, mark: w3, recolor: { "#b8863b": "#3a6a5a", "#3f6b4a": "#c8a050" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b98050" } }
+        old-g: { body: old-man, figure: old-man-idle, mark: w4, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    dream:
+      set: martin-dream
+      cast:
+        martin-d: { body: man, figure: martin-asleep, mark: bed, look: { hair: "#5a3a20", eyes: "#2a1a10", skin: "#d8a878" } }
+        jesus-d: { body: man-beard, figure: jesus-cloak-idle, halo: true, mark: jesus, hidden: true, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        angel-d1: { body: man, figure: angel-halo-pray, mark: a1, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-d2: { body: man, figure: angel-halo-pray, mark: a2, hidden: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+    font:
+      set: martin-font
+      cast:
+        martin-f: { body: man, figure: constantine-white-idle, mark: c1, look: { hair: "#5a3a20", eyes: "#2a1a10", skin: "#d8a878" } }
+        bishop-f: { body: man-beard, figure: early-bishop-idle, mark: b1, look: { hair: "#5a4a3a", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#3f7a5a" } }
+        w-f1: { body: man, figure: man-idle, mark: w1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b98050", shirt: "#8a5a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        w-f2: { body: woman, figure: woman-veil-idle, mark: w3, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#4a6a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    river:
+      set: loire-huts
+      cast:
+        martin-m: { body: man, figure: monk-brown-idle, mark: martin, look: { hair: "#5a3a20", eyes: "#2a1a10", skin: "#d8a878" } }
+        mk-1: { body: man, figure: monk-brown-idle, mark: m1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        mk-2: { body: man, figure: monk-brown-idle, mark: m2, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        t1: { body: man-beard, figure: man-beard-idle, mark: in-1, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        t2: { body: woman, figure: woman-veil-idle, mark: in-2, recolor: { "#f4efe6": "#c87a4a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#6a5a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        t3: { body: child, figure: child-idle, mark: in-3, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#c8803a", shoes: "#5a3b26" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        martin-h: { body: man-beard, figure: early-bishop-idle, mark: martyr, halo: add, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#b8322e" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        brigid-h: { body: woman, figure: saint-brigid-idle, mark: h1, pose: pray-standing, halo: add, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae" } }
+        macrina-h: { body: woman, figure: macrina-plain-idle, mark: h3, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#b98050" } }
+    lane:
+      set: lantern-lane
+      cast:
+        k-1: { body: child, figure: child-idle, mark: k1-in, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a7ab8", shoes: "#5a3b26" } }
+        k-2: { body: child-girl, figure: child-girl-idle, mark: k2-in, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c8503a", shoes: "#5a3b26" } }
+        k-3: { body: child, figure: child-idle, mark: k3-in, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#5a9a5a", shoes: "#5a3b26" } }
+        k-4: { body: child-girl, figure: child-girl-idle, mark: k4, recolor: { "#3399cc": "#a8703e" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#8a5ab8", shoes: "#5a3b26" } }
+        mom-l: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", dress: "#3f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-l: { body: man, figure: man-idle, mark: dad, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#8a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        lantern: { kit: martin-lantern, mark: lantern }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The soldier who cleaned boots
+  - id: lead-1
+    say: >-
+      Long ago, there was a boy named Martin. His mother and father did not know Jesus. But when Martin was ten years old, he went to the church, and he asked to become a Christian! Later, he had to be a soldier. Martin had a servant to help him. But do you know what Martin did? He cleaned his servant's boots! He was kind to everybody.
+    cues:
+      - { at: 0, camera: wide, card: none, martin: hands-back, s1: arms-crossed, s3: hands-back }
+      - { at: Martin had a, helper: hands-back }
+      - { at: He cleaned, camera: near, martin: hold-low, holds: { boot: martin }, helper: hold-wide }
+      - { at: He was kind, holds: { boot: none }, martin: stand, helper: stand }
+
+  - id: boots-q
+    say: "Whose boots did Martin clean? The emperor's, his servant's, or his horse's?"
+    ask:
+      choose:
+        - { text: "The emperor's", say: "The emperor's" }
+        - { text: "His servant's", say: "his servant's" }
+        - { text: "His horse's", say: "his horse's" }
+      answer: 2
+      recap: { say: "Whose boots did Martin clean? The emperor's, his servant's, or his horse's?", q: "Whose boots did Martin clean?" }
+    cues: []
+
+  # 2. The gate in the snow
+  - id: lead-2
+    say: >-
+      His servant's! One winter day, it was very, very cold. Martin came to the gate of a city called Amiens, in France. A poor man was there, and he had no warm clothes. Please, help me! he said. But everyone walked right past him. Then Martin stopped. He had already given away all that he could. He had only his cloak. So he took his sword, and he cut his cloak in two! He gave half to the poor man, and he kept half for himself. Some people laughed. But others wished that they had helped, too.
+    voices: { "Please": beggar }
+    cues:
+      - { at: 0, go: gate, camera: wide, beggar: { eyes: sad }, man-g: stand, rich-g: arms-crossed, lady-g: hands-back }
+      - { at: Martin came to, martin-g: { walk: martin } }
+      - { at: Please help, beggar: { pose: hold-out, eyes: sad } }
+      - { at: But everyone, man-g: { walk: w1-in } }
+      - { at: Then Martin stopped, camera: near, martin-g: think }
+      - { at: So he took, martin-g: hold-out, holds: { sword: martin-g } }
+      - { at: cut his cloak, hide: martin-g, show: martin-half, holds: { sword: none, cloak: martin-half }, martin-half: hold-low }
+      - { at: He gave half, holds: { cloak: beggar } }
+      - { at: and he kept, hide: beggar, show: beggar-warm, holds: { cloak: none }, martin-half: stand }
+      - { at: Some people, camera: wide, rich-g: point, beggar-warm: hold-wide }
+      - { at: But others, lady-g: think, rich-g: stand, beggar-warm: pray-standing }
+
+  - id: cloak-q
+    say: "What did Martin do with his cloak? He sold it, he lost it in the snow, or he cut it in two?"
+    ask:
+      choose:
+        - { text: "He sold it", say: "He sold it" }
+        - { text: "He lost it in the snow", say: "he lost it in the snow" }
+        - { text: "He cut it in two", say: "he cut it in two" }
+      answer: 3
+      recap: { say: "What did Martin do with his cloak? He sold it, he lost it in the snow, or he cut it in two?", q: "What did Martin do with his cloak?" }
+    cues: []
+
+  # 3. The dream
+  - id: lead-3
+    say: >-
+      He cut it in two! That night, Martin had a dream. He saw Jesus, with many angels. And Jesus was wearing the half of the cloak that Martin gave away! He told the angels that it was a gift from Martin. Do you know why? Because Jesus said:
+    cues:
+      - { at: 0, go: dream, camera: wide }
+      - { at: He saw Jesus, camera: dream, show: [jesus-d, angel-d1, angel-d2], light: dream.come }
+      - { at: And Jesus was, jesus-d: hold-wide }
+
+  - id: quote-1
+    say: >-
+      Whatever you did for one of these least brothers of mine, you did for me.
+    voices: { "Whatever": jesus }
+    quote: { cite: "Matthew 25:40", highlight: "you did for me" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Martin gave his cloak to a poor man. But he was really giving it to Jesus!
+    cues:
+      - { at: 0, camera: dream, jesus-d: stand }
+      - { at: But he was, jesus-d: hold-wide }
+
+  - id: dream-q
+    say: "In the dream, who was wearing the half of the cloak? Jesus, the emperor, or a shepherd?"
+    ask:
+      choose:
+        - { text: "Jesus", say: "Jesus" }
+        - { text: "The emperor", say: "the emperor" }
+        - { text: "A shepherd", say: "a shepherd" }
+      answer: 1
+      recap: { say: "In the dream, who was wearing the half of the cloak? Jesus, the emperor, or a shepherd?", q: "In the dream, who was wearing the half of the cloak?" }
+    cues: []
+
+  # 4. The bishop
+  - id: lead-4
+    say: >-
+      Jesus! So Martin hurried to be baptized. After a while, he told the emperor, I am the soldier of Christ. He stopped being a soldier, and he became a monk. He lived in a quiet place, and he prayed. But the people of the city of Tours loved him. They said, Be our bishop! Martin did not want to be important. But they made him their bishop anyway! And even as a bishop, he lived in a little wooden hut.
+    voices: { "I am the": martin, "Be our": tours }
+    cues:
+      - { at: 0, go: font, camera: near, bishop-f: hold-out }
+      - { at: he told the emperor, martin-f: hold-wide, bishop-f: stand }
+      - { at: He stopped being, go: river, camera: wide, martin-m: pray-standing, mk-1: hands-back, mk-2: pray-standing }
+      - { at: But the people, martin-m: stand, t1: { walk: t1 }, t2: { walk: t2 }, t3: { walk: t3 } }
+      - { at: They said, camera: near, t1: hold-wide, t2: hold-out }
+      - { at: Martin did not, martin-m: think }
+      - { at: But they made, martin-m: hold-wide, t1: stand, t2: stand }
+      - { at: And even as, camera: wide, martin-m: hands-back }
+
+  - id: bishop-q
+    say: "What did the people of Tours want Martin to be? Their king, their bishop, or their baker?"
+    ask:
+      choose:
+        - { text: "Their king", say: "Their king" }
+        - { text: "Their bishop", say: "their bishop" }
+        - { text: "Their baker", say: "their baker" }
+      answer: 2
+      recap: { say: "What did the people of Tours want Martin to be? Their king, their bishop, or their baker?", q: "What did the people of Tours want Martin to be?" }
+    cues: []
+
+  # 5. Heaven, and the lanterns
+  - id: heaven
+    say: >-
+      Their bishop! Now Saint Martin is with Jesus in heaven. And today, on his feast, children in many places walk in the dark with bright lanterns, and they sing!
+    cues:
+      - { at: 0, go: heaven, camera: wide, martin-h: pray }
+      - { at: And today, go: lane, camera: wide, holds: { lantern-1: k-1, lantern-2: k-2, lantern-3: k-3 }, k-1: { walk: k1, pose: hold-out }, k-2: { walk: k2, pose: hold-out }, k-3: { walk: k3, pose: hold-out }, mom-l: hands-back, dad-l: hands-back }
+
+  - id: lantern-tap
+    say: >-
+      Tap Saint Martin's lantern!
+    ask:
+      tap: lantern.light
+      q: Tap Saint Martin's lantern!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? When we help someone who is cold, we help Jesus."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: lantern }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Martin's feast is November 11. Do you have a coat that is too small for you? You can give it to someone who is cold. Saint Martin, pray for us!
+    cues:
+      - { at: 0, camera: wide }
+      - { at: You can give, mom-l: hold-wide }
+      - { at: Saint Martin pray, k-4: wave, dad-l: wave, mom-l: stand }
+
+sources:
+  - { id: sev, label: "Sulpitius Severus: On the Life of St. Martin", url: "https://www.newadvent.org/fathers/3501.htm" }
+  - { id: ce, label: "Catholic Encyclopedia: St. Martin of Tours", url: "https://www.newadvent.org/cathen/09732b.htm" }
+  - { id: b16, label: "Pope Benedict XVI: Angelus, November 11, 2007", url: "https://www.vatican.va/content/benedict-xvi/en/angelus/2007/documents/hf_ben-xvi_ang_20071111.html" }
+  - { id: mt25, label: "New American Bible (vatican.va): Matthew 25", url: "https://www.vatican.va/archive/ENG0839/__PVY.HTM" }
+  - { id: ka, label: "Kaiserslautern American: Lantern processions honor St. Martin", url: "https://www.kaiserslauternamerican.com/lantern-processions-honor-st-martin-2/" }
+
+claims:
+  - says: "His parents were not Christians, and at ten he asked to become one."
+    in: [lead-1]
+    quotes:
+      - { from: sev, cite: "Life of St. Martin, 2", text: "when he was of the age of ten years, he betook himself, against the wish of his parents, to the Church" }
+  - says: "He cleaned his servant's boots."
+    in: [lead-1, boots-q]
+    quotes:
+      - { from: sev, cite: "Life of St. Martin, 2", text: "boots and cleaned them with his own hand" }
+  - says: "At the gate of Amiens he cut his cloak in two for a poor man."
+    in: [lead-2, cloak-q]
+    quotes:
+      - { from: sev, cite: "Life of St. Martin, 3", text: "he divided his cloak into two equal parts, and gave one part to the poor man" }
+    note: "The poor man asked everybody for help in the old book too; his words here are ours. A guard wore a white cloak; it is red here, as in most pictures of him, so the children can see it cut."
+  - says: "In a dream he saw Jesus wearing the half of the cloak."
+    in: [lead-3, dream-q]
+    quotes:
+      - { from: sev, cite: "Life of St. Martin, 3", text: "Martin, who is still but a catechumen, clothed" }
+      - { from: b16, cite: "Angelus, November 11, 2007", text: "Jesus appeared to him that night in a dream" }
+  - says: "What we do for people in need, we do for Jesus."
+    in: [quote-1, explain-3, lantern-tap]
+    quotes:
+      - { from: mt25, cite: "Matthew 25:40", text: "whatever you did for one of these least brothers of mine, you did for me" }
+  - says: "He was baptized, left the army and became a monk."
+    in: [lead-4]
+    quotes:
+      - { from: sev, cite: "Life of St. Martin, 3", text: "he hastened to receive baptism" }
+      - { from: sev, cite: "Life of St. Martin, 4", text: "I am the soldier of Christ" }
+  - says: "The people of Tours made him their bishop, and he lived in a wooden hut."
+    in: [lead-4, bishop-q]
+    quotes:
+      - { from: sev, cite: "Life of St. Martin, 9", text: "Martin was most worthy of the episcopate" }
+      - { from: sev, cite: "Life of St. Martin, 10", text: "Here, then, he possessed a cell constructed of wood." }
+    note: "They brought him to the city by a trick (a man said that his wife was ill); the lesson leaves the trick out."
+  - says: "Children carry lanterns on his feast."
+    in: [heaven]
+    quotes:
+      - { from: ka, cite: "Lantern processions honor St. Martin", text: "children walk in processions carrying self-made lanterns and singing" }
+  - says: "His feast is November 11."
+    in: [goodbye]
+    quotes:
+      - { from: b16, cite: "Angelus, November 11, 2007", text: "Today, 11 November, the Church remembers St Martin" }

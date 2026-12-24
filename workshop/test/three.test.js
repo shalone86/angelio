@@ -103,7 +103,7 @@ test("metal shines only in its own colors, and every weapon can be carried", () 
     assert.ok(["weapon", "shield"].includes(p.gear.hand) && p.gear.grip >= 0 && p.gear.grip < top * 0.03, `${name}: held where it is`);
   }
   // no older character may use a metal color by accident: the shine is only for the soldiers made with it (and the gold laurel wreath of Rome's rulers)
-  const dir = path.join(ROOT, "../hub/public/studio/variations"), soldiers = /^(roman-(legionary|centurion|officer|ruler|emperor)|constantine-soldier|martin-soldier|gothic-warrior|byzantine-soldier|rus-warrior|crusader-knight|sultan-guard|plate-knight|joan-armor|spanish-soldier|samurai|winged-hussar|swiss-guard)-/;
+  const dir = path.join(ROOT, "../hub/public/studio/variations"), soldiers = /^martin-asleep|^(roman-(legionary|centurion|officer|ruler|emperor)|constantine-soldier|martin-(soldier|cloak(-half)?)|gothic-warrior|byzantine-soldier|rus-warrior|crusader-knight|sultan-guard|plate-knight|joan-armor|spanish-soldier|samurai|winged-hussar|swiss-guard)-/;
   for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".vox") && !soldiers.test(n))) {
     const b = fs.readFileSync(path.join(dir, f)), i = b.indexOf("RGBA");
     if (i > 0) for (let k = 0; k < 255; k++) assert.ok(!metal.has("#" + b.subarray(i + 12 + k * 4, i + 15 + k * 4).toString("hex")), f);
