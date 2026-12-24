@@ -15,6 +15,7 @@ import { processionVox } from "../../hub/public/games/diorama/procession-props.j
 import { belltowerVox } from "../../hub/public/games/diorama/belltower-props.js";
 import { usherVox } from "../../hub/public/games/diorama/usher-props.js";
 import { carryVox } from "../../hub/public/js/carry-props.js";
+import { THINGS } from "./things.mjs";
 import { buildFood } from "../../hub/public/js/food-voxels.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -23,6 +24,7 @@ const from = (v) => v && v.voxels.map(([x, y, z, c]) => [x - v.size[0] / 2 + 0.5
 const attempt = (fn, k) => { try { return from(fn(k)); } catch { return null; } };
 const PEOPLE = {
   boy: ["child-idle", { hair: "#2e1d12", eyes: "#2a1a10", skin: "#a8703e", shirt: "#2f7fd8", belt: "#4a2c1a", shoes: "#4a2c1a" }],
+  "boy-think": ["child-think", { hair: "#c98a3c", eyes: "#2a1a10", skin: "#f3cfa4", shirt: "#3fa35a", belt: "#4a2c1a", shoes: "#4a2c1a" }],
   girl: ["child-girl-idle", { hair: "#a8582a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e0524a", belt: "#ffd9a0", shoes: "#6b3a24" }],
   boy2: ["child-idle", { hair: "#c98a3c", eyes: "#2a1a10", skin: "#f3cfa4", shirt: "#3fa35a", belt: "#4a2c1a", shoes: "#4a2c1a" }],
   girl2: ["child-girl-idle", { hair: "#23160f", eyes: "#2a1a10", skin: "#8a5a34", dress: "#ffc93c", belt: "#ffffff", shoes: "#6b3a24" }],
@@ -35,6 +37,7 @@ export function piece(name) {
   const file = ["lesson-", "supper-", "town-house-", ""].map((p) => path.join(L3, `${p}${name}.vox`)).find((f) => fs.existsSync(f));
   const animal = [...ANIMAL_VARIANTS, ...GARDEN_CRITTERS].find((a) => a.id === name || a.id === `${name}-a` || a.id === `${name}-b`);
   if (PEOPLE[name]) out = figureCells(...PEOPLE[name])[0].filter((v) => v[3] !== "#3399cc");
+  else if (THINGS[name]) out = THINGS[name]();
   else if (animal) out = from(rasterize(animal.boxes, VOX_SCALE[animal.kind] ?? 3));
   else if (gardenVox(name)) out = from(gardenVox(name));
   else if (file) out = toScene(readVox(fs.readFileSync(file)));
