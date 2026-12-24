@@ -270,5 +270,14 @@ export const tent = () => {
   return g.cells();
 };
 
+/** A bumblebee that still reads when it's small: yellow first, two stripes, blue wings. (The garden's bee is made to be seen from above.) */
+export const bumblebee = () => boxes([
+  [3.2, 3.0, 4.4, 0, 0.75, -0.6, "#ffc93c"], [2.6, 3.5, 3.8, 0, 0.5, -0.6, "#ffc93c"], [2.6, 0.25, 3.8, 0, 3.75, -0.6, "#ffdc7a"],
+  ...[-0.4, -2.2].flatMap((z) => [[3.25, 3.05, 0.8, 0, 0.72, z, "#33241c"], [2.65, 3.6, 0.8, 0, 0.45, z, "#33241c"]]), [0.75, 0.75, 0.75, 0, 1.75, -3.1, "#33241c"],
+  [2.75, 2.5, 1.75, 0, 1.1, 2.3, "#ffd75e"], ...pair((s) => [[0.25, 1.0, 0.25, s * 0.75, 3.5, 2.6, "#33241c"], [0.5, 0.5, 0.5, s * 0.75, 4.4, 2.75, "#33241c"]]),
+  ...pair((s) => [[1.75, 0.35, 2.0, s * 1.6, 3.9, -0.6, "#bfe3fa"], [1.25, 0.35, 2.4, s * 2.6, 4.3, -0.8, "#d6eefc"], [0.5, 0.25, 0.25, s * 0.85, 1.6, 3.15, "#f59a8a"]]),
+  [0.75, 0.25, 0.25, 0, 1.6, 3.15, "#5a341c"], ...eye(0.8, 2.1, 3.15),
+], 4);
+
 /** By the name a picture's scene line uses. The thinking boy is a pose of his own child (child-think.vox), not a thing. */
-export const THINGS = { bear, elephant, jar, door, scissors, window: windowPane, tv, magnet, scale, palette, "puzzle-piece": puzzle, "soccer-ball": ball, kite, target, rainbow, apple, cookie, "pizza-slice": pizzaSlice, "plain-egg": egg, flower, "pointed-tent": tent };
+export const THINGS = { bear, elephant, jar, door, scissors, window: windowPane, tv, magnet, scale, palette, "puzzle-piece": puzzle, "soccer-ball": ball, kite, target, rainbow, apple, cookie, "pizza-slice": pizzaSlice, "plain-egg": egg, flower, "pointed-tent": tent, bumblebee };

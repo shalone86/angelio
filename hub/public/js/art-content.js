@@ -1114,6 +1114,7 @@ export const CHECKLISTS = [
       { slug: "learn-plain-egg", label: "Plain egg", size: [25, 33], download: "lesson3d:learn-plain-egg", note: "Learning app questions: An oval to find." },
       { slug: "learn-flower", label: "Pink flower", size: [33, 52], download: "lesson3d:learn-flower", note: "Learning app questions: One flower, for counting." },
       { slug: "learn-pointed-tent", label: "Pointed tent", size: [48, 46], download: "lesson3d:learn-pointed-tent", note: "Learning app questions: A triangle to find. Your camp tent has straight walls." },
+      { slug: "learn-bumblebee", label: "Bumblebee", size: [26, 18], download: "lesson3d:learn-bumblebee", note: "Learning app questions: bees to count. Your garden bee is made to be seen from above." },
     ],
   },
   {

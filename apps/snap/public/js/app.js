@@ -23,6 +23,7 @@ import { runPrekQuestion, prekLessonFor } from "./prek-view.js";
 const ALL = [...LEVELS.map((l) => ({ ...l, topic: "numbers" })), ...PREK_LEVELS.filter((l) => l.topic !== "estimate"), ...TWENTY_LEVELS, ...PREK_LEVELS.filter((l) => l.topic === "estimate")];
 const levelById = (id) => ALL.find((l) => l.id === id);
 
+import { pic, withPic, loadThings } from "./things.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares
 import * as todayMod from "./today.js";
 setVoiceGrade("PreK", { app: true }); // PreK Math: the voice is never auto-muted
@@ -90,7 +91,7 @@ LESSONS.mix = {
   exampleHtml: `${LESSONS.join.exampleHtml}${LESSONS.split.exampleHtml}`,
   voice: "Listen carefully! Sometimes you snap groups together and count them all. Sometimes you take some away and count what's left. The plus sign means and. The minus sign means take away.",
 };
-const introFor = (level) => LESSONS[level.type];
+const introFor = (level) => withPic(LESSONS[level.type]);
 
 // ───────────────────────── home ─────────────────────────
 
@@ -111,6 +112,7 @@ function viewHome(topic) {
 function viewPlay(id) {
   const level = levelById(id);
   if (!level) { location.hash = "#/"; return; }
+  loadThings();
   document.body.classList.add("in-game");
   app.innerHTML = `
     <section class="play">
@@ -120,7 +122,7 @@ function viewPlay(id) {
         ${AGAIN_BUTTON}
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
-      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">🐻</span><p class="say"></p>
+      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${pic("🐻")}</span><p class="say"></p>
         <button class="icon-btn replay" aria-label="Say it again">🔁</button></div>
       <div class="stage max${level.max}"></div>
     </section>
@@ -161,7 +163,7 @@ function viewPlay(id) {
     showFinish(app, {
       id: level.id, stars: starsFor(mistakes), mistakes, title: pick(prek ? ["You did it!", "Super job!", "Wonderful!", "Wow!"] : ["You did it!", "Super snapping!", "Great counting!", "Wow!"]),
       done: `${PER_LEVEL} done.`, again: `#/play/${level.id}`, onAgain: route,
-      next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.emoji} ${nx.title} ▶` } : null,
+      next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.title} ▶` } : null,
     });
   })();
   return () => { alive = false; };
@@ -364,14 +366,14 @@ function viewFree() {
         ${frameHtml(10)}
         <p class="sentence"></p>
       </div>
-      <div class="row center"><button class="btn big primary" data-snap>🧲 Snap!</button><a class="btn big" href="#/">🏠 Done</a></div>
+      <div class="row center"><button class="btn big primary" data-snap>${pic("🧲")} Snap!</button><a class="btn big" href="#/">🏠 Done</a></div>
     </section>`;
   const $ = (s) => app.querySelector(s);
   const paint = () => {
     $(".pa").innerHTML = snapped ? "" : blocksHtml(a, "a");
     $(".pb").innerHTML = snapped ? "" : blocksHtml(b, "b");
     if (!snapped) $(".frame").querySelectorAll(".cell").forEach((c) => { c.innerHTML = ""; });
-    $("[data-snap]").textContent = snapped ? "✂️ Split!" : "🧲 Snap!";
+    $("[data-snap]").innerHTML = snapped ? `${pic("✂️")} Split!` : `${pic("🧲")} Snap!`;
     app.querySelectorAll("[data-add]").forEach((x) => { x.disabled = snapped || a + b >= 10; });
     app.querySelectorAll("[data-sub]").forEach((x) => { x.disabled = snapped || (x.dataset.sub === "a" ? a : b) <= 0; });
     $(".sentence").innerHTML = snapped ? `<b class="cb">${a}</b> + <b class="cy">${b}</b> = <b>${a + b}</b>` : "";
@@ -389,7 +391,7 @@ function viewFree() {
         snapped = true;
         speak(`${a} and ${b} make ${a + b}!`);
         $(".sentence").innerHTML = `<b class="cb">${a}</b> + <b class="cy">${b}</b> = <b>${a + b}</b>`;
-        $("[data-snap]").textContent = "✂️ Split!";
+        $("[data-snap]").innerHTML = `${pic("✂️")} Split!`;
         app.querySelectorAll("[data-add],[data-sub]").forEach((x) => { x.disabled = true; });
       } else {
         const blocks = [...$(".frame").querySelectorAll(".blk")];

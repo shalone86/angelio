@@ -15,6 +15,7 @@ import { processionVox } from "../../hub/public/games/diorama/procession-props.j
 import { belltowerVox } from "../../hub/public/games/diorama/belltower-props.js";
 import { usherVox } from "../../hub/public/games/diorama/usher-props.js";
 import { carryVox } from "../../hub/public/js/carry-props.js";
+import { itemVox } from "../../hub/public/games/diorama/items.js";
 import { THINGS } from "./things.mjs";
 import { buildFood } from "../../hub/public/js/food-voxels.js";
 
@@ -42,7 +43,7 @@ export function piece(name) {
   else if (gardenVox(name)) out = from(gardenVox(name));
   else if (file) out = toScene(readVox(fs.readFileSync(file)));
   else {
-    for (const fn of [belfryVox, churchVox, kitchenVox, matchVox, processionVox, belltowerVox, usherVox, carryVox]) if ((out = attempt(fn, name))) break;
+    for (const fn of [belfryVox, churchVox, kitchenVox, matchVox, processionVox, belltowerVox, usherVox, carryVox, itemVox]) if ((out = attempt(fn, name))) break;
     if (!out) try { out = from(buildFood(name)); } catch { /* not a dish */ }
   }
   if (!out?.length) throw new Error(`front-pics: nothing called "${name}" in the library`);

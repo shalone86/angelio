@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v89";
+const VERSION = "v90";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "snap";
@@ -15,7 +15,7 @@ const ASSETS = [
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js",
   "js/today.js", "js/kit/sw-offline.js",
-  "js/kit/front.js", "js/kit/front-look.js",
+  "js/kit/front.js", "js/kit/front-look.js", "js/things.js",
   // The front page's pictures (tools/front-pics).
   "pics/about-1.webp", "pics/about-2.webp", "pics/about-3.webp", "pics/bridge-20.webp", "pics/colors-1.webp", "pics/count-10.webp", "pics/count-5.webp",
   "pics/hero.webp", "pics/make-10.webp", "pics/mix-10.webp", "pics/more-fewer.webp", "pics/more-same.webp", "pics/odd-one.webp", "pics/pattern-ab.webp",
@@ -24,6 +24,14 @@ const ASSETS = [
   "pics/teens-count.webp", "pics/teens-match.webp", "pics/teens-ten.webp", "pics/topic-colors.webp", "pics/topic-compare.webp",
   "pics/topic-estimate.webp", "pics/topic-free.webp", "pics/topic-numbers.webp", "pics/topic-patterns.webp", "pics/topic-shapes.webp",
   "pics/topic-twenty.webp",
+  // The pictures inside the questions (js/things.js).
+  "things/apple.webp", "things/ball.webp", "things/basket.webp", "things/bear.webp", "things/bee.webp", "things/bridge.webp", "things/car.webp",
+  "things/chick.webp", "things/clock.webp", "things/cookie.webp", "things/door.webp", "things/duck.webp", "things/egg.webp", "things/elephant.webp",
+  "things/equals.webp", "things/fish.webp", "things/flower.webp", "things/gift.webp", "things/heart.webp", "things/jar.webp", "things/kite.webp",
+  "things/magnet.webp", "things/mix.webp", "things/numbers.webp", "things/palette.webp", "things/pattern.webp", "things/pattern-long.webp",
+  "things/pizza.webp", "things/puzzle.webp", "things/rainbow.webp", "things/scale.webp", "things/scissors.webp", "things/shapes.webp",
+  "things/star.webp", "things/target.webp", "things/ten.webp", "things/tent.webp", "things/think.webp", "things/tree.webp", "things/tv.webp",
+  "things/window.webp",
 ];
 
 self.addEventListener("install", (e) => {
