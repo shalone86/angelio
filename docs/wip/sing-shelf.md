@@ -31,7 +31,7 @@
 
 **Status:** "Who Are the Saints?", "The Sign of the Cross" and "God Created It All" are live. "Jesus Teaches God Is Love"
 is built on branch `claude/zen-newton-8qjmg8`, not live.
-**Next step:** he listens to it and says if the last line is "And on these days" or "feast days"; then it goes live, then the next song.
+**Next step:** he says some notes are wrong in it: find out which line and fix it before it goes live. Then stop: he wants to try these with his kids before the next song.
 
 ![Who Are the Saints? as call and echo](../img/songbook-call-and-echo.png)
 

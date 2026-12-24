@@ -988,7 +988,7 @@ export const HYMNS = [
       { label: "Verse", n: "la:.5 la:.5 ti:.5 la:.5 do':2", to: "la:.5 la:.5 ti:.5 la:.5 do':1.5", w: "When we go to church" },
       { n: "la:.5 la:1 sol:1 mi:1.5", to: "la:.5 la:1 sol:1 mi:2", w: "We wor- ship God" },
       { n: "la:.5 la:.5 ti:.5 la:.5 do':1 la:1", w: "Go to church on Sun- day" },
-      { n: "la:.5 la:.5 sol:1 mi:2", w: "And on these days" },
+      { n: "la:.5 la:.5 sol:1 mi:2", w: "And on feast days" },
     ]),
   },
 ];
