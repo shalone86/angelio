@@ -1,13 +1,15 @@
-"""The page to choose hosts' voices from: python3 docs/wip/art-pages/hostpage.py <voices folder from design.py> <out folder>
+"""The page to choose hosts' voices from: python3 docs/wip/art-pages/hostpage.py <voices folder from design.py> <out folder> [fractions-maps or measure-doubles]
 <voices>/wav/<host>-<a|b>/<n>.wav and <voices>/pics/<host>.webp. Picks and notes are saved in the page's database (picks, notes)."""
 import ast, base64, json, os, re, subprocess, sys
 V, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True)
-src = open('tools/host-voices/design.py').read(); i = src.index('WHO = {'); WHO = ast.literal_eval(src[i + 6:src.index('\n}\n', i) + 2])
-HOSTS = [('Fraction Feast', [('chick', 'Chick', 'Grade 1'), ('fox', 'Fox', 'Grade 2'), ('owl', 'Owl', 'Grade 3'), ('eagle', 'Eagle', 'Grade 4'), ('lion', 'Lion', 'Grade 5')]),
-         ('Maps & Grids', [('duck', 'Duck', 'Grades K–1'), ('horse', 'Horse', '2nd Grade'), ('giraffe', 'Giraffe', '3rd Grade'), ('beaver', 'Beaver', 'Grades 4–5')])]
+SETS = {'fractions-maps': ('Fractions and Maps', [('Fraction Feast', [('chick', 'Chick', 'Grade 1'), ('fox', 'Fox', 'Grade 2'), ('owl', 'Owl', 'Grade 3'), ('eagle', 'Eagle', 'Grade 4'), ('lion', 'Lion', 'Grade 5')]),
+          ('Maps & Grids', [('duck', 'Duck', 'Grades K–1'), ('horse', 'Horse', '2nd Grade'), ('giraffe', 'Giraffe', '3rd Grade'), ('beaver', 'Beaver', 'Grades 4–5')])]),
+        'measure-doubles': ('Measure and Doubles', [('Measure & Time', [('mouse', 'Mouse', 'Grades K–1'), ('donkey', 'Donkey', '2nd Grade'), ('goose', 'Goose', '3rd Grade'), ('pig', 'Pig', 'Grades 4–5')]),
+          ('Doubles!', [('frog', 'Frog', 'Grade 1'), ('dog', 'Dog', 'Grade 2'), ('cow', 'Cow', 'Grade 3'), ('goat', 'Goat', 'Grade 4'), ('octopus', 'Octopus', 'Grade 5')])])}
+NAMES, HOSTS = SETS[sys.argv[3] if len(sys.argv) > 3 else 'fractions-maps']; ALL = [h[0] for _, L in HOSTS for h in L]
 b = lambda data, t: f'data:{t};base64,' + base64.b64encode(data).decode()
 def mp3(p): return subprocess.run(['/opt/homebrew/bin/ffmpeg', '-v', 'error', '-i', p, '-af', 'loudnorm=I=-17:TP=-1.5:LRA=11', '-ar', '24000', '-ac', '1', '-b:a', '64k', '-f', 'mp3', '-'], capture_output=True, check=True).stdout
-audio = {f'{k}-{t}-{n}': b(mp3(f'{V}/wav/{k}-{t}/{n}.wav'), 'audio/mpeg') for k in WHO for t in 'ab' for n in range(3)}
+audio = {f'{k}-{t}-{n}': b(mp3(f'{V}/wav/{k}-{t}/{n}.wav'), 'audio/mpeg') for k in ALL for t in 'ab' for n in range(3)}
 open(f'{out}/voices.js', 'w').write('window.VOICES=' + json.dumps(audio) + ';')
 pic = lambda k: b(open(f'{V}/pics/{k}.webp', 'rb').read(), 'image/webp')
 card = lambda k, name, grade: f'''<article data-host="{k}"><img src="{pic(k)}" alt=""><div><h3>{name}</h3><p>{grade}</p></div>
@@ -17,7 +19,7 @@ card = lambda k, name, grade: f'''<article data-host="{k}"><img src="{pic(k)}" a
 body = ''.join(f'<h2>{t.replace("&", "&amp;")}</h2><section>{"".join(card(*h) for h in L)}</section>' for t, L in HOSTS)
 P = 'docs/wip/prek-voice-page/copy/ext/'; fonts = re.sub(r'url\(([\w-]+\.woff2)\)', lambda m: f"url({b(open(P + m[1], 'rb').read(), 'font/woff2')})", open(P + 'fonts.css').read())
 open(f'{out}/index.html', 'w').write(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Choose the hosts: Fractions and Maps</title><meta name="claude:search" content="A page to hear two sample voices for each of nine voxel animal hosts for a fractions app and a maps app, choose one for each, and leave a note.">
+<title>Choose the hosts: {NAMES}</title><meta name="claude:search" content="A page to hear two sample voices for each of nine voxel animal hosts for two math apps, choose one for each, and leave a note.">
 <style>{fonts}
 *{{box-sizing:border-box}}body{{margin:0;background:#8fcbff;color:#183153;font:600 17px/1.4 Nunito,sans-serif;color-scheme:light}}main{{max-width:1080px;margin:auto;padding:24px 16px 60px}}
 h1,h2,h3{{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}}h1{{font-size:34px}}h2{{font-size:26px;margin:28px 0 12px}}h3{{font-size:24px}}p{{margin:4px 0}}
