@@ -6,4 +6,6 @@ style: kids
 watch: saints-friends-of-jesus
 watchOrder: number
 watchTitle: "Saints: Friends of Jesus"
+# party/ belongs to a section of the Saints page, two story groups together (apps/watch/public/js/saints.js SECTIONS)
+partyFor: saints-friends-and-martyrs
 emoji: "🌟"

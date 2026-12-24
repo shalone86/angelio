@@ -10,6 +10,7 @@ export const PARTIES = {
   "advent-christmas": { title: "The Christmas Party", where: "the family's yard, in the snow", sticker: "vox:party-christmas" },   // How We Celebrate became three courses (his word, Dec 23, 2026)
   celebrate: { title: "The Sacraments and the Mass Party", where: "the family's yard", sticker: "vox:party-celebrate" },
   "lent-easter": { title: "The Easter Party", where: "the family's yard, on Easter morning", sticker: "vox:party-easter" },
+  "saints-friends-and-martyrs": { title: "The Friends and Martyrs Party", where: "the garden of heaven", sticker: "vox:party-saints" },   // a section of the Saints page, two story groups (saints.js SECTIONS)
 };
 export const partyFile = (id) => `party/${id}.json`;
 export const partyPicture = (id) => `party/${id}.jpg`;

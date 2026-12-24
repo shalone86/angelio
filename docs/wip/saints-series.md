@@ -11,7 +11,22 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
 | Brave Martyrs | to 313 | Lawrence ↔ George · Lucy ↔ Paraskevi · Cecilia ↔ Ignatius of Antioch |
 | Teachers, Monks and Missionaries | 313–1054 | Brigid ↔ Macrina · Martin of Tours\* ↔ John Chrysostom · Dunstan ↔ Olga |
 | Knights, Friars and Queens | 1054–1599 | Clare ↔ Theodosius of the Kyiv Caves\* · Elizabeth of Hungary ↔ Nerses the Gracious\* · Joan of Arc ↔ Sergius of Radonezh\* |
-| Saints of the Whole World | 1600–today | Maximilian Kolbe ↔ Josaphat\* · Josephine Bakhita ↔ Mariam Baouardy\* · Carlo Acutis ↔ Charbel\* |
+| Saints of the Whole World | 1600–today | Maximilian Kolbe ↔ Josaphat\* · Josephine Bakhita ↔ Mariam Baouardy\* · Carlo Acutis ↔ Charbel\* · Charles Lwanga\* ↔ Alphonsa\* · Elizabeth Ann Seton\* ↔ Rafqa\* · Gianna Molla\* ↔ Ignatius Maloyan\* |
+
+## Three sections, three dance parties (his OK, Dec 24, 2026)
+
+The home row stays one long row in order. The Saints page has three sections, each with its party at the end (`apps/watch/public/js/saints.js` SECTIONS).
+
+| Section | Groups | Party |
+|---|---|---|
+| Friends and Martyrs (12) | Friends of Jesus + Brave Martyrs | draft for his review: [The Friends and Martyrs Party](https://claude.ai/artifact/FDPvr3PtN3LfqyQmPWUCE1), `workshop/courses/saints-3d/party`, `kits/party-saints.js` |
+| Teachers and Knights (12) | Teachers, Monks and Missionaries + Knights, Friars and Queens | after 9 more saints |
+| Saints of the Whole World (12) | 1600 to today | after all 12 |
+
+**The six more modern saints** (to make that section twelve: 6 men and 6 women, 6 West and 6 East). None has a figure yet. Facts of the first three are not checked yet.
+- Charles Lwanga (Uganda, layman) · Elizabeth Ann Seton (United States, wife, mother, then sister) · Gianna Molla (Italy, mother and doctor)
+- Alphonsa (India, Syro-Malabar, canonized 2008, July 28) · Rafqa (Lebanon, Maronite, canonized 2001, March 23) · Ignatius Maloyan (Armenian Catholic bishop and martyr, canonized Oct 19, 2025)
+- Others we could take: Lorenzo Ruiz, Andrew Kim Taegon, José Gregorio Hernández, Peter To Rot.
 
 - **Bible saints** belong to East and West alike; there the pairs only show where each is specially loved.
 - **Already in Church history, so not here:** Peter, Paul, Perpetua, Anthony of the Desert, Augustine, Patrick, Benedict,

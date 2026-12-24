@@ -1,0 +1,79 @@
+# The party of the first two groups of saints, "Friends of Jesus" and "Brave Martyrs" (his words, Dec 24, 2026: a dance party after 10 or 15 videos). Not a lesson: no
+# questions, no quiz, no cards. In the garden of heaven Saint Martha says one welcome, then the song goes round and round and all twelve saints sing, play and dance, for as
+# long as the child stays (kits/party-saints.js). Everybody here is in heaven, so everybody has a halo, and there are no children from the lessons.
+title: "The Friends and Martyrs Party"
+slug: friends-and-martyrs-party
+status: draft
+kind: party
+course: saints-3d
+excerpt: >-
+  A celebration for children who watched the first twelve saints: they all sing, play and dance in the garden of heaven.
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party-pray, soldiers, saints, brave-martyrs, party, party-live, party-saints]
+kicker: Saints
+voice:
+  speaker: "qwen:saint-martha"
+  speed: 0.95
+# "When the Saints Go Marching In", three times: everybody dances in a ring; then the organ sings while the crowns come down; then quietly without the drums
+music:
+  song: when-the-saints
+  volume: 0.1
+  lift: 4
+  takes: [{}, { solo: accent, take: 1 }, { take: 2 }]
+
+stage:
+  set: saints-party
+  # `party:` is [beat, what, …] in beats of the song, 64 to the round, 192 in all (the words: kits/party-pray.js, kits/party.js and the header of kits/party-saints.js)
+  # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson
+  cast:
+    martha: { body: woman, figure: saint-martha-idle, mark: host, saint: true, walks: true, halo: add, recolor: { "#d8dce2": none }, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" },
+      party: [[0, sway], [16, clap], [32, sway], [60, clap], [80, twirl], [92, look], [116, clap], [140, sway], [160, clap], [180, sway]] }
+    # six of the saints dance round her in a ring
+    john: { body: man, figure: john-fisherman-idle, mark: ring-1, saint: true, walks: true, halo: add, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" },
+      party: [[0, hop], [16, clap], [32, ring, 1], [60, hop, b], [76, twirl], [92, look], [112, clap], [128, ring, -1], [160, hop], [180, sway]] }
+    lucy: { body: woman, figure: saint-lucy-idle, mark: ring-2, saint: true, walks: true, halo: add, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" },
+      party: [[0, sway], [16, clap], [32, ring, 1], [60, step], [76, clap], [92, look], [112, sway], [128, ring, -1], [160, clap], [180, sway]] }
+    thomas: { body: man, figure: man-idle, mark: ring-3, saint: true, walks: true, halo: add, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" },
+      party: [[0, hop, b], [16, clap], [32, ring, 1], [60, hop], [76, clap], [92, look], [112, hop, b], [128, ring, -1], [160, clap], [180, sway]] }
+    magdalene: { body: woman, figure: mary-magdalene-idle, mark: ring-4, saint: true, walks: true, halo: add, poses: { sheet: mary-magdalene-poses }, look: { hair: "#6a2e1a", eyes: "#2a1a10", skin: "#d8a878" },
+      party: [[0, sway], [16, clap], [32, ring, 1], [60, clap], [76, twirl], [92, look], [112, clap], [128, ring, -1], [160, sway], [180, sway]] }
+    george: { body: man, figure: george-soldier-idle, mark: ring-5, saint: true, walks: true, halo: add, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" },
+      party: [[0, hop, b], [16, clap], [32, ring, 1], [60, hop, b], [76, clap], [92, look], [112, step], [128, ring, -1], [160, hop, b], [180, sway]] }
+    paraskevi: { body: woman, figure: saint-paraskevi-idle, mark: ring-6, saint: true, walks: true, halo: add, recolor: { "#b87a3d": none, "#ffb838": none }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" },
+      party: [[0, clap], [16, sway], [32, ring, 1], [60, step, b], [76, clap], [92, look], [112, sway], [128, ring, -1], [160, clap], [180, sway]] }
+    # the musicians: Cecilia at the organ, Andrew on the drum, James with a tambourine
+    cecilia: { body: woman, figure: saint-cecilia-idle, mark: organ, tune: organ, saint: true, halo: add, recolor: { "#f0c040": none, "#fff5c8": none }, look: { eyes: "#2a1a10", skin: "#e8c0a0" }, party: [[0, play]] }
+    andrew: { body: man, figure: andrew-fisherman-idle, mark: drum, plays: drum, saint: true, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" }, party: [[0, play]] }
+    james: { body: man-beard, figure: james-fisherman-idle, mark: tambourine, plays: tambourine, saint: true, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" }, party: [[0, play]] }
+    # at the feast table: Lawrence, who fed the poor, carries the bread round
+    lawrence: { body: man, figure: lawrence-deacon-idle, mark: table-3, plays: basket, saint: true, walks: true, halo: add, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" },
+      party: [[0, sway], [14, go, lane-f, 0.7, [lane-t]], [40, sway], [70, go, table-3, 0.7, [lane-t]], [92, look], [116, sway]] }
+    ignatius: { body: man-beard, figure: saint-ignatius-idle, mark: table-1, saint: true, halo: add, look: { hair: "#8a8278", eyes: "#2a1a10", skin: "#c08a58" },
+      party: [[0, sway], [24, clap], [48, sway], [92, look], [116, clap], [150, sway]] }
+    # on the first step: Jesus and his mother
+    jesus: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" }, party: [[0, sway], [40, clap], [64, sway], [92, look], [120, sway], [150, clap], [174, sway]] }
+    mary: { body: woman, figure: mary-idle, halo: add, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" }, party: [[0, sway], [52, clap], [76, sway], [92, look], [120, sway], [158, clap], [180, sway]] }
+    # with 2 stars: King David and his harp, Martha's brother, Cecilia's husband, two angels
+    david: { stars: 2, body: man-beard, figure: king-david-idle, mark: harp, tune: harp, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" }, party: [[0, play]] }
+    lazarus: { stars: 2, body: man, figure: man-idle, mark: table-2, halo: add, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a9a5a", belt: "#d8ceb8", shoes: "#5a4030" }, party: [[0, clap], [20, hop], [48, sway], [70, clap], [92, look], [112, hop], [140, clap], [170, sway]] }
+    valerian: { stars: 2, body: man, figure: man-idle, mark: by-lion, halo: add, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#f4efe2", belt: "#a83a3a", shoes: "#5a4030" }, party: [[0, sway], [24, clap], [48, hop, b], [72, sway], [92, look], [112, sway], [150, clap], [176, sway]] }
+    angel-1: { stars: 2, body: man, figure: angel-halo-idle, mark: step-l1, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" }, party: [[0, sway], [92, look], [112, sway]] }
+    angel-2: { stars: 2, body: man, figure: angel-halo-idle, mark: step-r1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a3a" }, party: [[0, sway], [92, look], [112, sway]] }
+    # with 3 stars: more of the family of the saints
+    peter: { stars: 3, body: old-man, figure: saint-peter-idle, mark: step-l2, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" }, party: [[0, sway], [28, clap], [52, sway], [92, look], [116, clap], [140, sway]] }
+    agnes: { stars: 3, body: woman, figure: saint-agnes-idle, mark: step-r2, halo: add, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" }, party: [[0, sway], [92, look], [112, sway]] }
+  props: {}
+
+sections:
+  - id: welcome
+    say: >-
+      You did it! You met twelve of us, the friends and the martyrs, and we are so happy! Every one of us loved Jesus. You can love him, too! Come and celebrate with us!
+    cues:
+      - { at: 0, camera: host }
+  - id: party
+    loop: { song: when-the-saints, bpm: 112, beats: 192 }
+    cues:
+      - { at: 0, camera: wide, ease: 9 }
+      - { at: 12, camera: music, ease: 8 }
+      - { at: 23, camera: things, ease: 7 }
+      - { at: 33, camera: table, ease: 7 }
+      - { at: 43, camera: end, ease: 7 }   # with 3 stars the big surprise, else the host
