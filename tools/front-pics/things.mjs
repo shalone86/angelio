@@ -2,7 +2,7 @@
 // Each returns [x, y(up), z(front), color] cells, no side longer than 64.
 import { rasterize } from "../../hub/public/games/diorama/garden-props.js";
 
-class Grid {
+export class Grid {
   m = new Map();
   put(x, y, z, c) { const k = `${Math.round(x)},${Math.round(y)},${Math.round(z)}`; if (c) this.m.set(k, c); else this.m.delete(k); return this; }
   box(x0, y0, z0, w, h, d, c) { for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) for (let z = 0; z < d; z++) this.put(x0 + x, y0 + y, z0 + z, typeof c === "function" ? c(x, y, z) : c); return this; }
@@ -12,9 +12,9 @@ class Grid {
   cells() { const has = (x, y, z) => this.m.has(`${x},${y},${z}`); return [...this.m].map(([k, c]) => [...k.split(",").map(Number), c]).filter(([x, y, z]) => !(has(x - 1, y, z) && has(x + 1, y, z) && has(x, y - 1, z) && has(x, y + 1, z) && has(x, y, z - 1) && has(x, y, z + 1))); }
 }
 const seg = (px, py, ax, ay, bx, by) => { const t = Math.max(0, Math.min(1, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2))); return Math.hypot(px - ax - t * (bx - ax), py - ay - t * (by - ay)); };
-const boxes = (list, ppu) => { const v = rasterize(list, ppu); return v.voxels.map(([x, y, z, c]) => [x - v.size[0] / 2 + 0.5, z + 0.5, -(y - v.size[1] / 2 + 0.5), c]); };
-const pair = (f) => [-1, 1].flatMap(f);
-const eye = (x, y, z) => pair((s) => [[0.75, 0.75, 0.25, s * x, y, z, "#1d1e24"], [0.25, 0.25, 0.25, s * x + 0.25, y + 0.5, z + 0.05, "#ffffff"]]);
+export const boxes = (list, ppu) => { const v = rasterize(list, ppu); return v.voxels.map(([x, y, z, c]) => [x - v.size[0] / 2 + 0.5, z + 0.5, -(y - v.size[1] / 2 + 0.5), c]); };
+export const pair = (f) => [-1, 1].flatMap(f);
+export const eye = (x, y, z) => pair((s) => [[0.75, 0.75, 0.25, s * x, y, z, "#1d1e24"], [0.25, 0.25, 0.25, s * x + 0.25, y + 0.5, z + 0.05, "#ffffff"]]);
 
 export const bear = () => boxes([
   ...pair((s) => [[1.0, 1.6, 1.1, s * 1.0, 0, 1.4, "#7a4a28"], [1.0, 1.6, 1.1, s * 1.0, 0, -1.6, "#7a4a28"], [1.1, 0.5, 1.3, s * 1.0, 0, 1.5, "#5a341c"], [1.1, 0.5, 1.2, s * 1.0, 0, -1.6, "#5a341c"]]),

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Ambo with the Bible</title>
+<path d="M24 56h16l-3-22H27z" fill="#a8743f" stroke="#6b4423" stroke-width="2" stroke-linejoin="round"/>
+<path d="M32 38v13M28 42h8" stroke="#f2d27a" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="17" y="55" width="30" height="6" rx="1.5" fill="#8a5a2b" stroke="#6b4423" stroke-width="2"/>
+<path d="M10 30L54 22V30L10 38Z" fill="#c08a52" stroke="#6b4423" stroke-width="2" stroke-linejoin="round"/>
+<path d="M14 28l17-4-1-9-17 4zM33 23.6l17-4-1-9-17 4z" fill="#fff" stroke="#8a96a3" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M17 21l10-2.4M17 24l10-2.4M36 16.6l10-2.4M36 19.6l10-2.4" stroke="#c9cfd8" stroke-width="1.2"/>
+<path d="M32 24v12" stroke="#e5343f" stroke-width="2"/>
+</svg>

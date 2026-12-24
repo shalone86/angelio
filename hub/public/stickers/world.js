@@ -3,6 +3,7 @@
 // tray to put it away. More stickers open more playsets and more things to add.
 
 import { SCENES, PROPS } from "./scenes.js";
+import { stickerPic } from "../js/sticker-pics.js";
 import { loadStickers, pointsFor, loadWorld, saveWorld, markNew } from "./data.js";
 import { jingleOnce, playJingle } from "../js/jingle.js";
 import { initGamepad } from "/js/gamepad.js";
@@ -78,7 +79,8 @@ const VOX_NAMES = {
 const art = (e) => {
   const s = String(e ?? "");
   if (s.startsWith("art:") && ART_NAMES[s.slice(4)]) return `<img class="art-sticker" src="art/${s.slice(4)}.svg" alt="${ART_NAMES[s.slice(4)]}" draggable="false">`;
-  if (s.startsWith("vox:") && VOX_NAMES[s.slice(4)]) return `<img class="art-sticker" src="vox/${s.slice(4)}.svg" alt="${VOX_NAMES[s.slice(4)]}" draggable="false">`;
+const pic = stickerPic(s);
+  if (pic) return `<img class="art-sticker" src="pics/${pic}.webp" alt="${VOX_NAMES[pic] ?? s}" loading="lazy" draggable="false">`;
   return s.replace(/[<>&"]/g, "");
 };
 const stickers = loadStickers();
@@ -168,9 +170,9 @@ function render() {
         const open = SCENES.filter(unlocked), locked = SCENES.filter((x) => !unlocked(x));
         const shown = [...open, ...locked.slice(0, 3)];
         return shown.map((s) => `<button class="set${s.id === scene.id ? " on" : ""}${unlocked(s) ? "" : " locked"}" data-set="${s.id}" style="--c:${s.color}">
-        <span class="em">${unlocked(s) ? s.emoji : "🔒"}</span><span>${s.name}</span>
+        <span class="em">${unlocked(s) ? art(s.emoji) : "🔒"}</span><span>${s.name}</span>
         ${unlocked(s) ? "" : `<small>${s.need - points} more ⭐</small>`}</button>`).join("")
-          + (locked.length > 3 ? `<span class="set more-sets" aria-label="${locked.length - 3} more playsets to discover"><span class="em">🎁</span><span>+${locked.length - 3} more</span><small>keep learning!</small></span>` : "");
+          + (locked.length > 3 ? `<span class="set more-sets" aria-label="${locked.length - 3} more playsets to discover"><span class="em">${art("🎁")}</span><span>+${locked.length - 3} more</span><small>keep learning!</small></span>` : "");
       })()}
     </nav>
     <div class="stage">
@@ -404,7 +406,7 @@ function openLid(withSound) {
   const lid = document.createElement("div");
   lid.className = "lid";
   lid.style.setProperty("--c", scene.color);
-  lid.innerHTML = `<span>${scene.emoji}</span><b>${scene.name}</b>`;
+  lid.innerHTML = `<span>${art(scene.emoji)}</span><b>${scene.name}</b>`;
   sceneEl.append(lid);
   if (withSound) playJingle("stickers");
   requestAnimationFrame(() => setTimeout(() => lid.classList.add("open"), 120));

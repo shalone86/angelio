@@ -291,6 +291,11 @@ export const hasLine = (text) => Boolean(lineClip(text));
  * as Mom's or Dad's recording of the whole sound-out when there is one (angelio.org/admin/sounds, "Sound-outs"). */
 export const soundOutLine = (parts) => parts.join(" · ");
 export const SOUND_OUT_GAP = 450;
+// A lesson's own host can read it (PreK Math's bear, cat and others, recorded ahead): fn(sentence) → [{ clip, text } | { pause }] or null.
+// Only while the family hasn't picked someone else to read; a line the host doesn't have is read as always.
+let hostLines = null;
+export function setHostLines(fn) { hostLines = fn; }
+const hostSays = (sentence) => (hostLines && chosenVoice() === "f" ? hostLines(sentence) : null);
 /** fn(sound) → URL of a recording of that sound, or null. */
 export function setClips(fn) { clipFor = fn; }
 const MARK = /\{\{([^}]+)\}\}/g;
@@ -311,6 +316,8 @@ function pieces(text) {
   const out = [];
   for (const sentence of splitSentences(String(text))) {
     if (!sentence.trim()) continue;
+    const host = hostSays(sentence);
+    if (host) { out.push(...host); continue; }
     const rec = lineClip(sentence) || lineClip(sentence.replace(/\.$/, "")); // the voice may have added the full stop
     if (rec) out.push({ clip: rec, text: unmark(sentence) }); else out.push(...piecesOf(sentence));
   }
@@ -356,7 +363,7 @@ function markedPieces(text) {
 
 async function playPieces(text, rate, id, server) {
   const list = pieces(text);
-  const whole = player && (lineClip(text) || lineClip(text.replace(/\.$/, ""))); // the whole thing, recorded in one go
+  const whole = player && !hostLines && (lineClip(text) || lineClip(text.replace(/\.$/, ""))); // the whole thing, recorded in one go
   if (whole) { try { await playThrough(whole, rate); return; } catch { /* fall back to the pieces */ } }
   const voice = settings().voice;
   const urls = list.map((p) => (p.clip || p.pause || !server ? null : serverUrl(p.text, voice)));
@@ -398,12 +405,16 @@ function cleanText(text) {
   return clean;
 }
 
+/** With a host reading: load just the pieces that will be played (recordings, and the voice for the rest). */
+const loadPieces = (texts) => Promise.all(texts.flatMap(pieces).map((p) => (p.clip ? fetch(p.clip) : p.text ? serverUrl(p.text, settings().voice) : null))).catch(() => {});
+
 /** Load these lines now (numbers a board will count, for example), so saying them later is instant. */
 export function warmUp(texts) {
   if (!player) return;
   const voice = settings().voice;
   useServer().then((ok) => {
     if (!ok) return;
+    if (hostLines) return loadPieces([...new Set(texts.map(cleanText).filter(Boolean))]);
     for (const t of new Set(texts.map(cleanText).filter(Boolean))) serverUrl(t, voice).catch(() => {});
   }).catch(() => {});
 }
@@ -416,7 +427,7 @@ export function preload(texts) {
     while (queue.length && failures < 3) {
       const text = queue.shift();
       if (!isVoiceActive() || !(await useServer())) return;
-      try { await serverUrl(text, settings().voice); } catch { failures++; }
+      try { if (hostLines) await loadPieces([text]); else await serverUrl(text, settings().voice); } catch { failures++; }
     }
   };
   setTimeout(() => { for (let i = 0; i < 3; i++) worker(); }, 1500);

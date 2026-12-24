@@ -29,8 +29,8 @@
 
 ## His Catechism songs as sing-alongs (Dec 24, 2026)
 
-**Status:** the first one, "Who Are the Saints?" (his pick), is live. "Sign of the Cross" is next (his pick).
-**Next step:** Sign of the Cross, then the next song in the left column.
+**Status:** "Who Are the Saints?", "The Sign of the Cross" and "God Created It All" are live. "Jesus Teaches God Is Love" is next (his pick).
+**Next step:** build it on branch `claude/zen-newton-8qjmg8`, he listens, then it goes live.
 
 ![Who Are the Saints? as call and echo](../img/songbook-call-and-echo.png)
 
@@ -38,6 +38,7 @@
 - **Doesn't yet:** let him type a song in the Studio (it is in `hymns.js`, made with `turns()`), or start from its lesson's page.
 - **How the notes were found:** his voice was separated from the recording, then its pitch was compared note by note with
   what we wrote: 86 of 90 land within a half step (octaves aside). Three of the other four are the first or last note of a line.
+  The Sign of the Cross: 104 of 108. God Created It All: 124 of 136 (10 more are just past a half step).
 
 His wish: one short song per Catechism lesson, 1 verse and 1 chorus, call and echo only, so catechists sing it before class.
 The plan of 32 songs is in ROADMAP.md ("Catechism Music Series"). Words from his recordings (speech-to-text) and lead sheets:

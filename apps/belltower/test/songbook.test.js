@@ -1,3 +1,4 @@
+import { parseLine } from "../public/js/notes.js";
 // Songbook tests: lyrical hymns filtered cleanly and monotonic beat-aligned note timelines.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -166,11 +167,13 @@ test("the Liturgy, Catholic and spiritual shelves: the songs he asked for are he
 
 test("a Catechism song is call and echo all the way: every leader line is sung back, word for word", () => {
   const songs = singableHymns().filter((h) => h.catechism);
-  assert.ok(songs.some((h) => h.id === "who-are-the-saints"));
+  assert.deepEqual(songs.map((h) => h.id), ["who-are-the-saints", "sign-of-the-cross", "god-created-it-all"]);
   for (const h of songs) {
     const tr = buildTrack(h, 1);
+    // An early word borrows its half beat from the line before, so each turn still adds up to whole bars.
+    assert.equal(h.lines.flatMap((l) => parseLine(l.n)).reduce((a, n) => a + n.beats, 0) % 4, 0, h.id);
     assert.equal(tr.verses, 1, h.id);
-    assert.deepEqual(tr.labels.filter(Boolean), ["Chorus", "Verse"], h.id);
+    assert.deepEqual(tr.labels.filter(Boolean).sort(), ["Chorus", "Verse"], h.id);
     assert.equal(h.lines.length % 2, 0, h.id);
     for (let i = 0; i < h.lines.length; i += 2) {
       assert.deepEqual([tr.turns[i], tr.turns[i + 1]], ["call", "echo"], `${h.id} line ${i}`);

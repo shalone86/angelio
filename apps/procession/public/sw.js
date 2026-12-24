@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v89";
+const VERSION = "v90";
 const APP = "procession";
 const SHELL = `${APP}-shell-${VERSION}`;
 const RUNTIME = `${APP}-runtime-v1`;
@@ -13,7 +13,7 @@ const ASSETS = [
   "js/road.js", "js/crew-fit.js", "js/town-houses.js", "js/road-props.js", "js/church-grounds.js", "houses/town-house-cottage.vox", "houses/town-house-narrow-box.vox", "houses/town-house-twin-chimney.vox", "houses/town-house-stacked-annex.vox", "houses/town-house-tall.vox", "houses/church-byzantine-big.vox", "houses/lesson-latin-parish-big.vox", "js/honk.js", "js/animals.js", "js/critters.js", "js/vox.js", "js/looks.js", "js/gait.js", "vendor/three-r128.min.js",
   "img/chars/sacristan.svg", "img/chars/hospitality.svg", "img/chars/groundskeeper.svg", "img/chars/choir.svg", "img/chars/monsignor.svg",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
-  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/walk.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/together.js", "js/kit/point.js", "js/kit/playfirst.js", "js/kit/unlocks.js", "js/kit/steer.js",
+  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/walk.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/together.js", "js/kit/point.js", "js/kit/playfirst.js", "js/kit/unlocks.js", "js/kit/steer.js",
   "js/decor.js", "js/streets.js", "js/decor-kit.js", "js/decor-props.js", "js/decor-stages.js", "js/decor-river.js", "js/decor-banners.js", "js/season.js", "js/flair-img.js",
   "js/kit/sw-offline.js", "js/kit/no-zoom.js",
 ];

@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v66";
+const VERSION = "v69";
 const APP = "belltower";
 const SHELL = `${APP}-shell-${VERSION}`;
 const RUNTIME = `${APP}-runtime-v1`;
@@ -14,7 +14,7 @@ const ASSETS = [
   "js/portraits.js", "js/vox.js", "js/looks.js", "js/belfry.js", "js/props.js", "vendor/three-r128.min.js",
   "js/styles.js", "js/tower-styles.js", "js/tower-dress.js", "js/bell-styles.js", "js/style-img.js", "js/style-preview.js", "js/style-season.js",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
-  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/playfirst.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/together.js", "js/kit/unlocks.js",
+  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/playfirst.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/together.js", "js/kit/unlocks.js",
   "img/chars/brother.svg", "img/chars/sister.svg", "img/chars/cecilia.svg", "img/chars/dunstan.svg", "img/chars/chrysostom.svg", "img/chars/benedict.svg", "img/chars/clare.svg", "img/chars/hildegard.svg", "img/chars/gregory.svg", "img/chars/romanos.svg", "img/chars/agatha.svg", "img/chars/david.svg",
   "js/kit/sw-offline.js", "js/kit/no-zoom.js",
 ];

@@ -21,7 +21,7 @@ test("finding a page's files: tags, imports, CSS urls; not links to other pages 
 
 test("the hub's worker saves exactly the hub pages' files (run `node tools/offline-assets.mjs` after changing a page)", () => {
   assert.deepEqual(HUB, hubAssets());
-  for (const p of ["/", "/today/", "/kids/", "/stickers/", "/trip/", "/js/trip.js", "/js/sw-offline.js", "/fonts/fonts.css", "/stickers/vox/priest-idle.svg"]) assert.ok(HUB.includes(p), p);
+  for (const p of ["/", "/today/", "/kids/", "/stickers/", "/trip/", "/js/trip.js", "/js/sw-offline.js", "/fonts/fonts.css", "/stickers/pics/priest-idle.webp"]) assert.ok(HUB.includes(p), p);
   assert.ok(!HUB.some((p) => /^\/(studio|admin|voice|speech|games)\//.test(p)), "never the Studio, the recorders or the Games page");
 });
 
@@ -62,14 +62,14 @@ test("the hub's worker stays out of the Studio, the recorders and the API", () =
   assert.match(hubSw, /if \(url\.origin !== location\.origin\) return;/);
 });
 
-test("the trip page's 'about 44 MB' for the apps is still about right", () => {
+test("the trip page's 'about 35 MB' for the apps is still about right", () => {
   let bytes = 0;
   const size = (f) => { try { return fs.statSync(f).size; } catch { try { return fs.statSync(`${f}.html`).size; } catch { return 0; } } };
   for (const a of APPS) for (const p of appAssets[a]) if (p.startsWith(`/${a}/`)) bytes += size(`apps/${a}/public/${p.slice(a.length + 2)}${p.endsWith("/") ? "index.html" : ""}`);
   for (const p of [...HUB, ...GAMES]) bytes += size(`hub/public${p}${p.endsWith("/") ? "index.html" : ""}`);
   const mb = bytes / 1e6;
-  assert.ok(mb > 39 && mb < 49, `the apps are about ${mb.toFixed(1)} MB: update "about 44 MB" in hub/public/trip/`);
-  assert.ok(fs.readFileSync("hub/public/trip/index.html", "utf8").includes("about 44 MB"));
+  assert.ok(mb > 30 && mb < 40, `the apps are about ${mb.toFixed(1)} MB: update "about 35 MB" in hub/public/trip/`);
+  assert.ok(fs.readFileSync("hub/public/trip/index.html", "utf8").includes("about 35 MB"));
 });
 
 test("the parents section links to the trip page", () => {
