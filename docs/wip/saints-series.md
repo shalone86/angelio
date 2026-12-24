@@ -22,13 +22,14 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
 
 ## Teachers, Monks and Missionaries, first three: Brigid, Macrina, Martin (started Dec 24, 2026)
 
-**Status:** Brigid is approved (Dec 24) and going live with Watch v179, hub v129. Macrina and Martin have his notes and wait for his yes (their lesson files come with them).
+**Status:** Brigid is live (Dec 24, Watch v179, hub v129). Macrina and Martin are approved and live too (Watch v180, hub v131).
 [Brigid](https://claude.ai/artifact/NnHKNRN4R1oQueodEAnEGy), [Macrina](https://claude.ai/artifact/AAc1TmEgmwVoEdedQbA9BX), [Martin](https://claude.ai/artifact/8cPTKdnT8AFrDbtBgTTRwZ).
 Lessons: `workshop/courses/saints-teachers-3d/01…03`. New places are in `kits/teachers-monks.js` (Irish fields, the oak of Kildare, a chieftain's bed, the gate of
 Amiens in the snow, huts by the Loire, a lantern walk); the others wrap old ones. The butter and the cross of rushes are told as old stories.
 Only November 11 is said for Martin: the Eastern calendars we could read do not agree on one day.
 **His note on both:** people lying down need the eye shine; someone asleep shows eyelids.
-**Next step:** eye shine for lying people in core.js, new pages, his yes. Then John Chrysostom, Dunstan and Olga.
+The home page's Saints row shows every saint, in order (his word, Dec 24).
+**Next step:** John Chrysostom, Dunstan and Olga.
 
 ## Brave Martyrs, second three: Paraskevi, Cecilia, Ignatius (live Dec 24, 2026)
 
