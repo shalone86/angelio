@@ -1,5 +1,8 @@
 # Saints: handoff to a chat on his Mac
 
+> **Dec 24, 2026:** the How We Celebrate chat (branch `claude/how-we-celebrate`) took over the Saints. Brave Martyrs 1 to 3 (Lawrence, George,
+> Lucy) are approved and go to Watch & Sing with this push. Next saints: ask that chat before starting one, so nobody makes it twice.
+
 **Status (Dec 23, 2026):** all six "Friends of Jesus" are approved. **Saint Thomas is live.** John, Andrew, James, Martha and Mary
 Magdalene are **not live yet**. The Saints section of Watch & Sing is live.
 **Next step:** send those five (below), then his other two asks, then the next three saints.
