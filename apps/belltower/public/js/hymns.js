@@ -942,6 +942,22 @@ export const HYMNS = [
       { n: "do':.25 do':.25 do':.5 do':.5 la:.5 sol:.5 mi:1.5", to: "do':.25 do':.25 do':.5 do':.5 la:.5 sol:.5 mi:2", w: "The- o- do- ra was a queen" },
     ]),
   },
+  {
+    // His own song, words exactly as he sings them. The notes were worked out from his recording (the song on Watch & Sing):
+    // C major, 120 beats a minute, two bars a line. Each "We" comes in half a beat early, so the line before it is cut short.
+    // On the recording the "i" of the last "Trinity" is la from the leader and sol in the echo; here both sing la, so the
+    // kids copy just what they heard.
+    id: "sign-of-the-cross", title: "The Sign of the Cross", tune: "THE SIGN OF THE CROSS",
+    credit: "Words and music: Shalone Cason.", bpm: 120, seasons: null, songbook: true, catechism: true,
+    lines: turns([
+      { label: "Verse", n: "sol:1 sol:.5 la:.5 sol:1.5 sol:.5 sol:1 sol:.5 la:.5 sol:1 mi:1", to: "sol:1 sol:.5 la:.5 sol:1.5 sol:.5 sol:1 sol:.5 la:.5 sol:1 mi:.5", w: "Why do we make the sign of the cross? _" },
+      { n: "mi:.5 fa:1 mi:1 re:1 do:1 re:1 do:1 sol:1 sol:.5", to: "mi:.5 fa:1 mi:1 re:1 do:1 re:1 do:1 sol:1 sol:1", w: "We make it be- cause God is ho- ly." },
+      { n: "sol:1 sol:.5 la:.5 sol:1.5 sol:.5 sol:1 sol:.5 la:.5 sol:1 mi:1", to: "sol:1 sol:.5 la:.5 sol:1.5 sol:.5 sol:1 sol:.5 la:.5 sol:1 mi:.5", w: "Why do we make the sign of the cross? _" },
+      { n: "mi:.5 fa:1 mi:1 re:1 do:1 re:1 do:1 sol:.5 sol:.5 sol:.5", to: "mi:.5 fa:1 mi:1 re:1 do:1 re:1 do:1 sol:.5 sol:.5 sol:1", w: "We make it be- cause God's a trin- i- ty." },
+      { label: "Chorus", n: "fa:1 mi:1 re:1 do:1 re:1 do:1 re:1 sol,:1", w: "Fa- ther, Son, and Ho- ly Spir- it," },
+      { n: "fa:1 mi:1 re:1 do:1 re:1 la:1 sol:2", w: "That's the Ho- ly Trin- i- ty." },
+    ]),
+  },
 ];
 
 // Tunes from the plan that wait for a note-for-note check against a printed source before they ring here.

@@ -215,8 +215,9 @@ export function mountSongbook(app, hymnId = "") {
     const pct = 54 - (pos - 3) * 4.2;
     return Math.max(14, Math.min(72, pct));
   };
-  // How fast the ribbon glides. A call-and-echo song is quick, so its notes sit farther apart or the words would overlap.
-  const pxPerSec = () => (track.turns.some(Boolean) ? 190 / track.beatSec : 115);
+  // How fast the ribbon glides. A call-and-echo song is quick, so its notes sit far enough apart for its longest words.
+  const perBeat = Math.min(190, Math.max(...track.events.map((e) => (e.syl.length * 12.5 + 14) / e.beats)));
+  const pxPerSec = () => (track.turns.some(Boolean) ? Math.max(115, perBeat / track.beatSec) : 115);
 
   app.innerHTML = `
     <section class="sing-stage">

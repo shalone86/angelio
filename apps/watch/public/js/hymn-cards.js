@@ -312,5 +312,14 @@ export const HYMN_CARDS = [
    ["#f08a24", 39, 9, 36.8],
    ["#e5484d", 50, 9, 43.8],
    ["#e5484d", 61, 31, 43.8]]
+ },
+ { "id": "sign-of-the-cross", "title": "The Sign of the Cross", "kind": "catechism", "seasons": [], "slavonic": false, "first": "Why do we make the sign of the cross?", "notes": [
+   ["#2a9fd6", 6, 14, 43],
+   ["#2a9fd6", 22, 6, 43],
+   ["#4b5fd1", 30, 6, 36],
+   ["#2a9fd6", 38, 22, 43],
+   ["#2a9fd6", 62, 6, 43],
+   ["#2a9fd6", 70, 14, 43],
+   ["#2a9fd6", 86, 6, 43]]
  }
 ];
