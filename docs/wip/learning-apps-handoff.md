@@ -1,0 +1,61 @@
+# Handoff: the learning apps' new look and voices (Dec 24, 2026)
+
+The branch is **`claude/voices-stickers`** (pushed, main merged in, **not live**). Start your own worktree and branch from it:
+`git fetch origin && git worktree add <folder> -b claude/learning-apps origin/claude/voices-stickers`.
+Another chat makes the lessons (history); it finishes the last three voice recordings and pushes them to this branch, then leaves it to you.
+
+## The goal
+The learning apps look and sound like the lessons: his voxel characters and pieces in place of emojis and flat drawings, and a
+different animal host with its own recorded voice in each topic. The front pages of all 12 apps are done and live, and so is
+PreK Math's art. **Articulation keeps its art: he said it doesn't need it.**
+
+## Where things stand
+| Piece | State |
+|---|---|
+| PreK Math art (`apps/snap`) | Live |
+| Sticker World and reward stickers as voxel pictures | On this branch. He tried the private page and said "Sticker world looks good" |
+| Sticker World's backdrops | He asked if they should be redone; his kids love them. The advice was to leave them. He hasn't decided |
+| PreK Math's seven animal voices | On this branch: bear, cat, bunny, songbird recorded; sheep, elephant, squirrel still recording on Dec 24. He has only heard three sample lines of each voice, not whole lessons |
+| Art in the other 10 apps | Not started, and he hasn't said go. Rough number of drawings: Fractions 16, Maps 17, Measure 29, Doubles 33, Grammar 37, Regroup 41; Letters, Read, Spell and Write up to about 180 each, mostly shared words |
+| Voices in the other apps | Not started. He wants them recorded so the site doesn't lean on Cloudflare |
+
+## Next steps
+1. When the last three voices are on the branch, `node --test apps/snap/test/*.test.js` passes (until then `host-voice.test.js` fails: it wants all seven).
+2. Make him a private playable copy of PreK Math with the voices, and let him listen.
+3. Ask before pushing to main. This release touches every app. Versions on the branch: hub v128, Watch v175, Belltower v66, the
+   other kit apps one up. The lessons chat ("kids catechism 2") also plans hub v128 for its next push: message it first; whoever is second takes the next number.
+4. Then the art, small apps first, one batch at a time for him to look over.
+
+## What he decided
+- Hosts: numbers bear, shapes cat, colors bunny (voice B), patterns songbird, compare elephant, to 20 sheep, estimate squirrel (voice A). No note on a voice means keep it. The first bunny and squirrel were too high, "like a tape sped up".
+- His own letter and phonics recordings stay. Break-apart sounds stay in Cloudflare's voice; record any missing ones from Cloudflare.
+- Simple icons and voxel blocks. Baskets are the color that goes in them. Right answers no longer show emojis.
+- Every human character has the white eye shine, in stickers too.
+- Earned stickers are never lost: saves keep the emoji, only its picture changes.
+- Reuse his props first. Anything new is drawn at his level of detail, 64 voxels a side at most, goes on the Drawings checklist with a .vox, and he sees it.
+- He reviews on a phone: short plain messages, private playable pages with a notes box, not mp4 or localhost. He does UI and graphic design.
+
+## How it works
+- **Pictures in questions:** `tools/front-pics/question-list.mjs` (what to draw), `questions.mjs` (draws `apps/<app>/public/things/*.webp`), the app's `js/things.js` (which emoji each replaces). PreK Math is the model to copy. Words are props by short name from `library.mjs`, or pieces in `shapes.mjs`, `things.mjs`, `stickers.mjs`, `world-things.mjs`. Many of the reading apps' words are already in the last two.
+- **Stickers:** `sticker-list.mjs` (emoji to drawing), `sticker-pics.mjs` (draws them, writes `kit/sticker-pics.js`). Don't name a file `…draw.mjs`: it sets off `draw.mjs` and redraws every front page.
+- The drawing tools need `PLAYWRIGHT=/Users/shalone/quickstart/node_modules/playwright`.
+- **New pieces:** `node tools/front-pics/vox.mjs`, a row in `hub/public/js/art-content.js`, `node tools/asset-list.mjs`.
+- **Voices:** `tools/host-voices/collect.cjs` plays the lessons and lists what is said (`lines.json`); `record.py <folder>` records only missing lines on the Mac, copying `refs/<host>.wav`; `node tools/host-voice.mjs <folder>` makes the small files in `apps/snap/public/said/` and `js/host-lines.js`. `js/host-voice.js` picks the host. Patterns are joined from single words. A line with no recording falls back to the usual voice, and if the family picked its own voice, that one reads.
+- Recording takes 1 to 6 seconds a line and is slower while the other chat is voicing. About 1,240 lines come to roughly 10 MB, loaded a line at a time; a trip download saves them all.
+- **Kit changes:** `node tools/kit-sync.mjs`, then each app's `sw.js` version and ASSETS. **Hub changes:** `node tools/offline-assets.mjs`, then the hub's version.
+
+## Checked, and not
+- Merged branch: not yet tested as a whole. Before the merge, every hub and app test passed except the ones waiting for the voice files. Belltower's tests stalled once when the Mac was overloaded and passed when run file by file.
+- Sticker World was looked at in phone, sideways and tablet sizes in Chrome. Nothing was tried on a real phone.
+- The four finished voices were checked for odd lengths, not listened to. Private copies played bear lines correctly.
+- The hub's tests must also pass in a clean `git archive` copy with no `node_modules`; that is how GitHub runs them.
+
+## Private pages (his)
+- Sticker World: https://claude.ai/artifact/W6YkGmep3mqbMwEvPtQWyw
+- PreK Math copy (art only, no new voices yet): https://claude.ai/artifact/CjBWodBuGYxJ7CSZXvLnvg
+- Meet the hosts: https://claude.ai/artifact/9enbNA8PdUqxF6P3hKqDG8
+- The scripts that build these are `prekcopy.py` (already takes the voices) and `stickcopy.py` in `/private/tmp/claude-501/s/549049928371/scratchpad/work/emo`, a temporary folder: copy it if you want them.
+
+## House rules
+Read `CLAUDE.md` first. Ask before every push to main; no pull requests unless he asks. Don't touch `/Users/shalone/angelio`,
+`angelio-nicholas`, `angelio-sing`, `angelio-game-fixes` or `saints-voices`: other chats work there. Trade new props and preferences with the lessons chats.

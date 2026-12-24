@@ -2,6 +2,7 @@
 // PreK Math's animals' recordings: takes the Mac voice's WAVs (one folder an animal: <line id>.wav and lines.json, { id: words })
 // and makes the app's small files. Quiet at both ends is cut, every line is as loud as the next, and a line that changed gets a new version.
 //   node tools/host-voice.mjs <folder of recordings>
+// An animal or a line that isn't in the folder keeps the recording it has.
 // Writes apps/snap/public/said/<animal>/<id>.m4a and apps/snap/public/js/host-lines.js. Needs ffmpeg.
 import fs from "node:fs";
 import path from "node:path";
@@ -9,8 +10,9 @@ import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { promisify } from "node:util";
 import { hostId } from "../apps/snap/public/js/host-voice.js";
+import { HOST_LINES } from "../apps/snap/public/js/host-lines.js";
 
-const run = promisify(execFile), from = process.argv[2], app = path.join(import.meta.dirname, "../apps/snap/public"), lists = {}, hash = createHash("sha1");
+const run = promisify(execFile), from = process.argv[2], app = path.join(import.meta.dirname, "../apps/snap/public"), lists = { ...HOST_LINES }, hash = createHash("sha1");
 const CUT = "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.09,areverse";
 let bytes = 0;
 for (const who of fs.readdirSync(from).filter((d) => fs.existsSync(path.join(from, d, "lines.json"))).sort()) {
@@ -22,7 +24,7 @@ for (const who of fs.readdirSync(from).filter((d) => fs.existsSync(path.join(fro
     for (let j; (j = jobs.shift());) await run("ffmpeg", ["-v", "error", "-y", "-i", j[1], "-af", `${CUT},loudnorm=I=-17:TP=-1.5:LRA=11`, "-ar", "24000", "-ac", "1", "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", path.join(out, `${j[0]}.m4a`)]);
   }));
   for (const [id, wav] of [...ids].sort()) { hash.update(id).update(fs.readFileSync(wav)); bytes += fs.statSync(path.join(out, `${id}.m4a`)).size; }
-  lists[who] = [...ids.keys()].map((x) => x.slice(5)).sort().join(" ");
+  lists[who] = fs.readdirSync(out).filter((f) => f.endsWith(".m4a")).map((f) => f.slice(5, -4)).sort().join(" ");
   console.log(who, ids.size, "lines");
 }
 fs.writeFileSync(path.join(app, "js/host-lines.js"), `// Made by tools/host-voice.mjs: the lines each animal has recorded (ids of hostKey, js/host-voice.js). Don't edit by hand.\nexport const HOST_VERSION = "${hash.digest("hex").slice(0, 8)}";\nexport const HOST_LINES = ${JSON.stringify(lists, null, 1)};\n`);
