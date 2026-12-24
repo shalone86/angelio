@@ -1,6 +1,6 @@
 # "The Early Church" lesson 3, a 3D click-along (Dec 2026). Home base is Grandpa's study. It cuts away to Carthage in Africa, a house under
 # guard, a small pool in its courtyard, a dark prison, Perpetua's dream of the golden ladder, the friends in the morning light, a grave
-# of the martyrs, and the altars of East and West. Their deaths are told gently: nothing of them is shown or described.
+# of the martyrs, and the altars of East and West. Their death is said plainly (the governor had them killed); nothing of it is shown.
 # No intro or outro. Computer voice.
 title: "The Martyrs: Saint Perpetua"
 slug: the-martyrs-saint-perpetua
@@ -219,12 +219,12 @@ sections:
 
   - id: explain-3
     say: >-
-      Perpetua, Felicity, and their friends stayed true to Jesus. They gave each other the kiss of peace, and they gave their lives for him.
-      They trusted the promise of Jesus: he will raise us up on the last day.
+      Perpetua, Felicity, and their friends stayed true to Jesus. They gave each other the kiss of peace. The Roman governor had them killed,
+      because they would not stop following Jesus. They trusted his promise: he will raise us up on the last day.
     cues:
-      - { at: 0, camera: wide, ease: 5, light: dawn.light, perpetua-m: stand }
+      - { at: 0, camera: wide, ease: 5, light: dawn.light, perpetua-m: stand, brother-m: { pose: stand, walk: f6-out, speed: 0.9 } }
       - { at: They gave, perpetua-m: { head: left }, felicity-m: { head: right }, revocatus-m: { head: right }, saturus-m: { head: left } }
-      - { at: and they, perpetua-m: { pose: pray-standing, head: ahead }, felicity-m: { pose: pray-standing, head: ahead }, revocatus-m: { pose: pray-standing, head: ahead }, saturus-m: { pose: pray-standing, head: ahead }, saturninus-m: pray-standing, brother-m: pray-standing }
+      - { at: The Roman, perpetua-m: { pose: pray-standing, head: ahead }, felicity-m: { pose: pray-standing, head: ahead }, revocatus-m: { pose: pray-standing, head: ahead }, saturus-m: { pose: pray-standing, head: ahead }, saturninus-m: pray-standing }
       - { at: he will, perpetua-m: { head: up }, felicity-m: { head: up } }
 
   - id: ladder-q
@@ -342,12 +342,13 @@ claims:
       - { from: passion, cite: "Passion of Perpetua, chapter 1", text: "I obtained for my infant to remain in the dungeon with me" }
       - { from: passion, cite: "Passion of Perpetua, chapter 1", text: "I saw a golden ladder of marvellous height, reaching up even to heaven" }
     note: The dream also has a dragon and weapons beside the ladder; these are left out. In the garden she saw a shepherd with white hair; ours is Jesus, the Good Shepherd, as he looks in the other lessons.
-  - says: She told her brother and a friend to stand fast and love one another. The friends gave each other the kiss of peace and gave their lives for Jesus.
+  - says: She told her brother and a friend to stand fast and love one another. The friends gave each other the kiss of peace. The Roman governor had them killed because they would not stop following Jesus.
     in: [lead-3, quote-3, explain-3]
     quotes:
       - { from: passion, cite: "Passion of Perpetua, chapter 6", text: "Stand fast in the faith, and love one another" }
       - { from: passion, cite: "Passion of Perpetua, chapter 6", text: "consummate their martyrdom with the kiss of peace" }
-    note: Told gently; nothing of their death is shown. John 6:40 (he will raise us up on the last day), in our own words.
+      - { from: passion, cite: "Passion of Perpetua, chapter 2", text: "The procurator then delivers judgment on all of us, and condemns us" }
+    note: The governor is Hilarianus, the procurator, who held the power of life and death in place of the proconsul who had died. They had refused to offer sacrifice and said they were Christians. Their death is said plainly and nothing of it is shown. Her brother was not killed with them, so he leaves before those words. John 6:40 (he will raise us up on the last day), in our own words.
   - says: Relics of the martyrs are placed in the altar in East and West. The old Roman prayer at Mass can name Felicity and Perpetua. We ask the martyrs to pray for us.
     in: [lead-4, quote-4, explain-4, pray-q, teach, goodbye]
     quotes:

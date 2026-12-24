@@ -11,7 +11,7 @@
 //                            d2 (the deacons), gran-in, gran. Held: baby, bread, lamp. Shot: wide. Part prison.warm (the lamp comes).
 //   SETS["ladder-dream"]     the dream: stars, and a golden ladder up to a garden on the clouds. Marks: perpetua, shepherd (up in the
 //                            garden). Shots: wide, garden. Part ladder.shine.
-//   SETS["dawn-court"]       a court with arches over the sea at sunrise. Marks: f1..f5. Shots: card, wide. Part dawn.light.
+//   SETS["dawn-court"]       a court with arches over the sea at sunrise. Marks: f1..f6, f6-out. Shots: card, wide. Part dawn.light.
 //   SETS["martyrs-grave"]    an underground chapel with a painted arch over the grave, lit by clay lamps. Marks: p1..p5. Shot: wide.
 //   SETS["two-holy-tables"]  ways-to-pray.js `east-west-prayer` with the icon screen opened to the Holy Table, and a golden relic box in each
 //                            altar. Marks: priest-e, priest-w, e1, w1 (who pray), saint-1, saint-2 (up in the round of light). Shots: card, wide. Parts tables.relics, tables.saints.
@@ -374,7 +374,7 @@
     const disc = new THREE.Mesh(new THREE.CircleGeometry(1.7, 40), new THREE.MeshBasicMaterial({ color: "#fff4c8", fog: false })); disc.position.set(0, -0.6, -31.6); disc.userData.ignoreBounds = true; scene.add(disc); const halo = glowDisc(THREE, scene, "#ffd88a", 11, 0.5), beam = rays(THREE, scene, { x: 0, y: 0.6, z: -31.2, len: 20, spread: 1.15, n: 11, color: "#ffe2a0", up: true });
     scene.add(aside(B.mesh(THREE)), A.mesh(THREE), (() => { const m = far.mesh(THREE, { cast: false }); m.position.y = WY - 0.7; return m; })()); const hemi = new THREE.HemisphereLight("#ffe8d8", "#b89480", 0.72); scene.add(hemi); const fill = new THREE.PointLight("#ffe4c4", 0.55, 12, 1.1); fill.position.set(0, 2.4, 4.6); scene.add(fill); const key = sun(THREE, scene, "#ffe0b0", 0.42, [2.0, 10, 5], [0, 0, -0.6], 8), birds = critters ? critters(THREE, scene, [{ is: "bird-c", from: [-9, 3.0, -9], to: [9, 4.4, -10], first: 3, every: 12 }]) : () => {}; let k = 0;
     return {
-      marks: { f1: at(-0.62, 0.25, 0.15), f2: at(0.62, 0.25, -0.15), f3: at(-1.95, -0.25, 0.25), f4: at(1.95, -0.25, -0.25), f5: at(-3.15, -0.7, 0.35), f6: at(3.15, -0.7, -0.35) },
+      marks: { f1: at(-0.62, 0.25, 0.15), f2: at(0.62, 0.25, -0.15), f3: at(-1.95, -0.25, 0.25), f4: at(1.95, -0.25, -0.25), f5: at(-3.15, -0.7, 0.35), f6: at(3.15, -0.7, -0.35), "f6-out": at(5.5, -0.75, 1.5) },
       solids: [[-4.6, -1.9, 0.6, 0.6, 0.9], [4.6, -1.9, 0.6, 0.6, 0.9]], solidNames: ["the lavender", "the lavender on the right"],
       shots: { card: { pos: [0, 1.7, 6.0], look: [0, 1.42, -1.0] }, wide: { pos: [0, 1.7, 5.6], look: [0, 1.25, -1.0] } },
       parts: { "dawn.light": { fade: 6, set(v) { k = smooth(v); } } },
