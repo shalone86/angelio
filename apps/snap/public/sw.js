@@ -25,7 +25,8 @@ const ASSETS = [
   "pics/topic-estimate.webp", "pics/topic-free.webp", "pics/topic-numbers.webp", "pics/topic-patterns.webp", "pics/topic-shapes.webp",
   "pics/topic-twenty.webp",
   // The pictures inside the questions (js/things.js).
-  "things/apple.webp", "things/ball.webp", "things/basket.webp", "things/bee.webp", "things/block-blue.webp", "things/block-yellow.webp",
+  "things/apple.webp", "things/ball.webp", "things/basket.webp", "things/basket-blue.webp", "things/basket-green.webp", "things/basket-orange.webp",
+  "things/basket-purple.webp", "things/basket-red.webp", "things/basket-yellow.webp", "things/bee.webp", "things/block-blue.webp", "things/block-yellow.webp",
   "things/bridge.webp", "things/car.webp", "things/chick.webp", "things/circle-blue.webp", "things/circle-green.webp", "things/circle-orange.webp",
   "things/circle-purple.webp", "things/circle-red.webp", "things/circle-yellow.webp", "things/clock.webp", "things/cookie.webp", "things/diamond-blue.webp",
   "things/diamond-green.webp", "things/diamond-orange.webp", "things/diamond-purple.webp", "things/diamond-red.webp", "things/diamond-yellow.webp", "things/door.webp",

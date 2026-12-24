@@ -12,6 +12,8 @@ export const QUESTIONS = {
       .map((c) => [`${s}-${c}`, `shape(${s},${c === "yellow" ? "gold" : c})~0`]))),
     // longer and shorter: the picture's width goes with the length, so they're equally thick
     ...Object.fromEntries([["pencil", "long-pencil"], ["snake", "long-snake"]].flatMap(([n, f]) => [[100, 80], [60, 48], [35, 28]].map(([p, L]) => [`${n}-${p}`, [`${f}(${L})@0.15~0`, Math.round(5.6 * p), 72]]))),
+    // sorting by color: each basket is the color that goes in it
+    ...Object.fromEntries(["red", "blue", "yellow", "green", "orange", "purple"].map((c) => [`basket-${c}`, `color-basket(${c === "yellow" ? "gold" : c})~-24`])),
     // the hosts: one for each topic
     "host-numbers": "bear~-24", "host-shapes": "cat~-28", "host-colors": "rabbit~-28", "host-patterns": "songbird~-28", "host-compare": "elephant~-28", "host-twenty": "sheep~-28", "host-estimate": "squirrel~-28",
     "block-blue": "block(blue,1)", "block-yellow": "block(gold,1)",

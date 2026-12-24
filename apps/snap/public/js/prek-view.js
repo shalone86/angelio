@@ -1,7 +1,7 @@
 // The PreK math screens (prek.js makes the questions): drawn shapes, tap to answer, sort into baskets,
 // patterns, more / fewer, sizes. Everything is said out loud; a miss gets a hint, two misses show the answer.
 
-import { pic, shapePic, longPic, withPic } from "./things.js";
+import { pic, basketPic, shapePic, longPic, withPic } from "./things.js";
 import { speak } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
@@ -29,7 +29,7 @@ export const PREK_LESSONS = {
     exampleHtml: row(...["red", "blue", "yellow", "green", "orange", "purple"].map((c) => ({ shape: "circle", color: c }))),
     voice: "Let's find colors! Red, blue, yellow, green, orange, and purple. Listen for the color, and tap it!" },
   sort: { emoji: "🧺", title: "Sorting", rule: "<b>Sort</b> means put things that go together in the same basket. Look at each one, then tap its basket!",
-    exampleHtml: `<div class="lesson-row prek-row">${shapePic({ shape: "circle", color: "red" })}${shapePic({ shape: "square", color: "red" })}<span class="lesson-focus big-emoji">${pic("🧺")}</span>${shapePic({ shape: "circle", color: "blue" })}<span class="lesson-focus big-emoji">${pic("🧺")}</span></div>`,
+    exampleHtml: `<div class="lesson-row prek-row">${shapePic({ shape: "circle", color: "red" })}${shapePic({ shape: "square", color: "red" })}<span class="lesson-focus big-emoji">${basketPic("red")}</span>${shapePic({ shape: "circle", color: "blue" })}<span class="lesson-focus big-emoji">${basketPic("blue")}</span></div>`,
     voice: "Sorting means putting things that go together in the same basket. Look at each one. Is it red, or blue? Then tap its basket!" },
   odd: { emoji: "🤔", title: "Which one doesn't belong?", rule: "Three are <b>the same</b>. One is <b>different</b>: a different color, a different shape, or a different size. Find it!",
     exampleHtml: row({ shape: "circle", color: "blue" }, { shape: "circle", color: "blue" }, { shape: "circle", color: "red" }, { shape: "circle", color: "blue" }),
@@ -224,7 +224,7 @@ function sortQuestion(q, ctx) {
   stage.innerHTML = `<div class="to-sort">${q.items.map((it, i) => `<span class="pat sortee" data-n="${i}">${shapePic(it)}</span>`).join("")}</div>`;
   dock.innerHTML = `<div class="baskets">${q.baskets.map((b, i) => `<button class="basket" data-b="${i}" aria-label="${b.label} basket">
       <span class="basket-label">${field === "color" ? `<b style="color:${COLORS[b.color]}">${b.label}</b>` : `<span class="mini">${shapePic({ shape: b.shape, color: "blue" })}</span>${b.label}`}</span>
-      <span class="pile"></span><span class="basket-emoji" aria-hidden="true">${pic("🧺")}</span></button>`).join("")}</div>`;
+      <span class="pile"></span><span class="basket-emoji" aria-hidden="true">${basketPic(field === "color" && b.color)}</span></button>`).join("")}</div>`;
   say(bubble, `${opener(ctx)}${q.say}`);
   const pieces = [...stage.querySelectorAll(".sortee")], baskets = [...dock.querySelectorAll(".basket")];
   let n = 0, missedThis = false, busy = false; // busy: a piece is still flying to its basket
