@@ -1,15 +1,15 @@
-# The party at the end of "How We Celebrate" (Dec 2026): the whole Church year in one yard, on a starry evening before the family's home. Not a lesson: no
+# The party at the end of "Sacraments and the Mass" (Dec 2026; it was the party of all of How We Celebrate until his split, Dec 23, 2026): the whole Church year in one yard, on a starry evening before the family's home. Not a lesson: no
 # questions, no quiz, no cards. Mom says one welcome, then the song goes round and round and everybody dances for as long as the child stays (kits/party-celebrate.js).
 # `kind: party` keeps it off the course's shelf: "Approve and send" refuses it. Showing it after the last lesson is the app's job, later.
-title: "The How We Celebrate Party"
-slug: how-we-celebrate-party
+title: "The Sacraments and the Mass Party"
+slug: sacraments-and-the-mass-party
 status: draft
 kind: party
 course: celebrate-3d
 excerpt: >-
-  A celebration for children who finished How We Celebrate: Mom, her family and friends sing and dance under the stars, with every feast of the year around them.
+  A celebration for children who finished Sacraments and the Mass: Mom, her family and friends sing and dance under the stars, with every feast of the year around them.
 kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, lent-easter, is-it-pagan, nicholas, epiphany, three-kings, midnight-mass, philips-fast, party, party-celebrate]
-kicker: How We Celebrate
+kicker: Sacraments and the Mass
 voice:
   speaker: "qwen:presenter-woman"
 # "Holy, Holy, Holy" (sung at every Mass and every Divine Liturgy, in every season), three times: everybody dances, then a piano plays over it, then quietly
@@ -60,7 +60,7 @@ stage:
 sections:
   - id: welcome
     say: >-
-      You finished How We Celebrate! We are so happy! Now you can celebrate every feast with your family, all year long. Come and celebrate with us!
+      You finished Sacraments and the Mass! We are so happy! Jesus is with you at every Mass, all year long. Come and celebrate with us!
     cues:
       - { at: 0, camera: host }
   - id: party

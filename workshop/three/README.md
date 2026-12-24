@@ -52,3 +52,26 @@ in `three/models/` (or point `KOKORO_MODELS` at them). Advent, Christmas, Epipha
   `voices: { "Come, and you": jesus }`: from those words to the end of the sentence, Jesus says it. A speech bubble shows over the
   person on stage with that name (`jesus`, `jesus-b`…); if he goes by another name there, add `on_stage: mary`.
 - Tests: `test/three.test.js` (every 3D lesson opens and plays, edits, voice timing).
+
+## Every candle burns (Dec 23, 2026)
+
+A small warm flame box, or a small flame made of voxels, becomes a living flame with a soft glow by itself (`lightCandles` in `core.js`):
+nothing to write in a kit. For a fire bowl or campfire, put `mesh.userData.flame = 0.42` on two or three flame boxes (how tall each burns,
+in meters) over a bed of coals. `mesh.userData.stayFlame = true` keeps a flame as it is drawn.
+
+## Somebody is healed (Dec 23, 2026)
+
+`{ at: "And Lucy's mother", mother: { heal: true, pose: stand, eyes: normal } }`: gold and white blocks of light rise around that person
+for about 4 seconds, with a warm glow behind. **Use it every time somebody is healed in a lesson** (his ask), at the word that says so,
+with nobody walking in front and no cut for 4 seconds. The light comes by itself: God heals, so never a beam from a saint's hand.
+
+## Metal and gear (Dec 23, 2026)
+
+Armor, blades, bronze and gold shine when a block is painted in one of the `METALS` colors of `core.js`: steel `#c3cbd6` `#a8b2bf`
+`#8a94a2`, mail `#6f7885`, bronze `#cf9752` `#ad7b3b`, gold `#e9ba42` `#c8992d`. Use them for metal only. Older figures keep their dull
+iron; to make one shine in a lesson: `recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }`.
+
+A soldier with a weapon: an `-armed-idle` figure plus `gear`, with `soldiers` in `kits`:
+`guard: { body: man, figure: roman-legionary-armed-idle, mark: s1, gear: [roman-spear, roman-shield] }`. The weapon stands in the hand
+held out, the shield hangs beside the other arm, and both walk and bob along. The weapons are listed at the top of `kits/soldiers.js`.
+Weapons are carried or stand still: nobody in a lesson is seen being struck.

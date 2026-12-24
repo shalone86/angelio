@@ -568,14 +568,40 @@
     // Every candle gives light (his note, Dec 23: "the candles should always glow"): a soft warm glow on each small flame,
     // whoever made it: a set's flame box, a candle built of voxels, or the candle in a server's hand (`flames`, voxFigure).
     const wicks = [0, 1, 2].map(() => ({ mats: {} }));
+    // And every flame is alive (his note, Dec 23: "quasi-realistic flames on these candles with a glow fx", for all videos): the still
+    // flame block is taken away, and a flame made of tiny blocks of light burns in its place: blue at the wick, white-hot inside, orange
+    // at the edge, its tip leaning and leaping. Nothing to write in a kit: a flame box or flame voxels become this by themselves.
+    const fires = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => flameMat(THREE, i * 1.7, i < 5 ? 1 : 0)),   // the last five: wood and coals, no blue at the foot
+      unseen = new THREE.MeshBasicMaterial({ visible: false }), burning = [];
+    const kindle = (o, bottom, high, n) => {                             // bottom: where the wick is, in o's own space; high: how tall, in meters
+      const f = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), fires[n % 5 + (o.userData.flame ? 5 : 0)]), sz = o.getWorldScale(new THREE.Vector3());
+      f.position.set(...bottom); f.scale.set(high * 0.72 / sz.x, high / sz.y, 1 / sz.z);
+      f.userData.billboard = true; f.userData.ignoreBounds = true; f.userData.fire = true; f.castShadow = false; f.renderOrder = 2; o.add(f); burning.push(f); return f;
+    };
     const lightCandles = (sc) => {
       sc.updateMatrixWorld(true);
-      const lit = [], found = [], at = new THREE.Vector3(), M = new THREE.Matrix4(), col = new THREE.Color(), sz = new THREE.Vector3();
-      const warm = (c) => c.r > 0.95 && c.g > 0.52 && c.g < 0.9 && c.b < 0.56;
+      const lit = [], found = [], kindles = [], one = new THREE.Box3(), at = new THREE.Vector3(), M = new THREE.Matrix4(), col = new THREE.Color(), sz = new THREE.Vector3();
+      const warm = (c) => c.r > 0.95 && (c.g > 0.52 && c.g < 0.9 && c.b < 0.56 || /^ffe(2a0|6a8)$/.test(c.getHexString()));
       sc.traverse((o) => { if (o.userData.billboard) lit.push(o.getWorldPosition(new THREE.Vector3())); });
       sc.traverse((o) => {
-        if (o.userData.flames) { for (const f of o.userData.flames) { const s = o.geometry.parameters.width * 1.06, b = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), new THREE.MeshBasicMaterial({ color: "#ff9d3c" })); b.position.set(...f); b.userData.ignoreBounds = true; o.add(b); found.push([o, f, 0.8]); } return; }   // his drawn flame, burning
+        if (o.userData.flames) {   // a candle in a server's hand, a crown of candles: its flame block becomes warm wax, and the flame burns on top of it
+          const V = o.geometry.parameters.width, s = V * 1.06, k = o.getWorldScale(sz).y;
+          for (const f of o.userData.flames) {
+            const b = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), new THREE.MeshBasicMaterial({ color: "#ffdf9e" })); b.position.set(...f); b.userData.ignoreBounds = true; o.add(b);
+            const top = [f[0], f[1] + V * 0.5, f[2]]; kindles.push([o, top, V * 1.7 * k]); found.push([o, [f[0], f[1] + V, f[2]], 0.8]);
+          } return; }   // his drawn flame, burning
         if (!o.isMesh || !o.material?.color) return;
+        // a small flame made of voxels of light, whoever made it: warm, all of it, and taller than it is wide
+        if (o.material.isMeshBasicMaterial && !o.userData.billboard && o.geometry.type !== "PlaneGeometry" && !o.userData.stayFlame) {
+          const c = o.instanceColor || (o.material.vertexColors && o.geometry.attributes.color);
+          if (c && c.count <= 6000) {
+            let B = new THREE.Box3(); o.geometry.computeBoundingBox();
+            if (o.isInstancedMesh) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); B.union(one.copy(o.geometry.boundingBox).applyMatrix4(M)); } else B = o.geometry.boundingBox;
+            const k = o.getWorldScale(sz).y, w = (B.max.x - B.min.x) * sz.x, h = (B.max.y - B.min.y) * k; let all = h > 0.02 && h < 0.2 && w < 0.14 && h > w * 0.9;
+            for (let i = 0; all && i < c.count; i++) all = c.getX(i) > 0.9 && c.getY(i) > 0.4 && c.getZ(i) < c.getX(i) && c.getX(i) >= c.getY(i);
+            if (all) { kindles.push([o, [(B.min.x + B.max.x) / 2, B.min.y, (B.min.z + B.max.z) / 2], h * 1.35, true]); found.push([o, [(B.min.x + B.max.x) / 2, (B.min.y + B.max.y) / 2, (B.min.z + B.max.z) / 2], clamp(h * 6, 0.24, 0.6)]); return; }
+          }
+        }
         if (o.isInstancedMesh) {                                          // a candle in one piece of voxels: its flame voxels, by their color
           if (!o.instanceColor || o.count > 9000 || o.userData.headPivot) return;
           const V = o.geometry.parameters?.width ?? 1; if (V > 0.05) return;
@@ -584,15 +610,27 @@
           if (!mine.length) return;
           for (let i = 0; i < o.count; i++) { col.fromArray(o.instanceColor.array, i * 3); if (FLAMES.has(col.getHexString())) continue; o.getMatrixAt(i, M); at.setFromMatrixPosition(M); other.add(key(at.x, at.y, at.z)); }
           for (const i of mine) { col.fromArray(o.instanceColor.array, i * 3);  o.getMatrixAt(i, M); at.setFromMatrixPosition(M); if ([[V, 0], [-V, 0], [0, V], [0, -V]].some(([a, b]) => other.has(key(at.x + a, at.y, at.z + b)))) continue;   // the middle of a flower
-            const s = spots.find((q) => Math.hypot(q.x - at.x, q.z - at.z) < V * 3.1 && Math.abs(q.y - at.y) < V * 5); if (!s) spots.push(at.clone()); }
-          if (spots.length <= 24) for (const p of spots) found.push([o, p.toArray(), 0.4]);
+            const s = spots.find((q) => Math.hypot(q.x - at.x, q.z - at.z) < V * 3.1 && Math.abs(q.y - at.y) < V * 5); if (!s) { spots.push(at.clone()); at.is = [i]; spots[spots.length - 1].is = [i]; spots[spots.length - 1].lo = spots[spots.length - 1].hi = at.y; } else { s.is.push(i); s.lo = Math.min(s.lo, at.y); s.hi = Math.max(s.hi, at.y); } }
+          if (spots.length <= 24) for (const p of spots) {
+            found.push([o, p.toArray(), 0.4]);
+            const k = o.getWorldScale(sz).y; kindles.push([o, [p.x, p.lo - V / 2, p.z], Math.max((p.hi - p.lo + V) * 1.75, V * 3.4) * k]);
+            for (const i of p.is) { o.getMatrixAt(i, M); at.setFromMatrixPosition(M); o.setMatrixAt(i, M.makeScale(0, 0, 0).setPosition(at)); } o.instanceMatrix.needsUpdate = true;
+          }
           return;
         }
+        if (o.userData.flame) { o.geometry.computeBoundingBox(); const B = o.geometry.boundingBox; kindles.push([o, [0, B.min.y, 0], o.userData.flame, true]); if (o.userData.flame > 0.35) found.push([o, [0, 0.08, 0], o.userData.flame * 2.4]); return; }   // a kit says how tall its flame is (a fire bowl)
         const g = o.geometry.parameters; if (o.geometry.type !== "BoxGeometry" || !g || !warm(o.material.color)) return;
         const e = o.material.emissive; if (!o.material.isMeshBasicMaterial && !(e && e.r > 0.5)) return;
         o.getWorldScale(sz); const w = g.width * sz.x, h = g.height * sz.y;
-        if (w <= 0.09 && h <= 0.13 && h > w) found.push([o, [0, 0, 0], clamp(h * 7.5, 0.24, 0.6)]);
+        if (h > w && (w <= 0.09 && h <= 0.13 || w <= 0.13 && h <= 0.21 && o.material.color.getHexString() === "ffb347")) { found.push([o, [0, 0, 0], clamp(h * 7.5, 0.24, 0.6)]); kindles.push([o, [0, -g.height / 2, 0], h * 1.9, true]); }
       });
+      // one flame to a wick: a flame drawn as two or three boxes, one inside the other, becomes a single tall one
+      const spotOf = ([o, p]) => new THREE.Vector3(...p).applyMatrix4(o.matrixWorld), lone = [];
+      for (const k of kindles.sort((a, b) => b[2] - a[2])) {
+        const w = spotOf(k), near = lone.find((q) => Math.hypot(q.w.x - w.x, q.w.z - w.z) < 0.022 && Math.abs(q.w.y - w.y) < 0.09);
+        if (near) { if (k[3]) k[0].material = unseen; } else lone.push({ w, k });
+      }
+      lone.map((q) => q.k).forEach(([o, p, high, box], i) => { const f = kindle(o, p, high, i); if (box) { f.userData.was = o.material; o.material = unseen; } });
       found.forEach(([o, p, size], i) => {
         at.set(...p).applyMatrix4(o.matrixWorld); if (lit.some((q) => q.distanceTo(at) < 0.16)) return;   // this one glows already
         const W = wicks[i % 3], k = size.toFixed(2), first = !W.mats[k], g = first ? glow("#ffb347", size) : new THREE.Mesh(new THREE.PlaneGeometry(size, size), W.mats[k]);
@@ -602,7 +640,15 @@
       });
     };
     for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) lightCandles(sc);
-    const flicker = (idle) => wicks.forEach((w, i) => { for (const m of Object.values(w.mats)) m.uniforms.amt.value = 0.85 + Math.sin(idle * (7 + i * 1.3) + i * 2.1) * 0.06 + Math.sin(idle * 2.3 + i) * 0.04; });
+    const flicker = (idle) => { for (const m of fires) m.uniforms.t.value = idle; for (const f of burning) { const m = f.userData.was; if (m) f.visible = m.visible !== false && !(m.transparent && m.opacity < 0.05); } wicks.forEach((w, i) => { for (const m of Object.values(w.mats)) m.uniforms.amt.value = 0.85 + Math.sin(idle * (7 + i * 1.3) + i * 2.1) * 0.06 + Math.sin(idle * 2.3 + i) * 0.04; }); };
+
+    // `gear: [roman-spear, roman-scutum]` on a cast entry: what a soldier carries, for as long as the lesson lasts. Each is a
+    // prop with a `gear` ({ hand: "weapon" | "shield", grip: how high up it he holds it }); his figure needs a hand held out
+    // (an `-armed-idle` figure). The weapon stands in his right hand, the shield hangs before his left arm; both ride along.
+    for (const [name, a] of Object.entries(cast)) for (const kit of [].concat(a.spec.gear || [])) {
+      if (!a.wear || !PROPS[kit]?.gear) throw new Error(`${name} can't carry "${kit}": gear is one of ${Object.keys(PROPS).filter((k) => PROPS[k].gear).join(", ")}.`);
+      a.wear(PROPS[kit](THREE, { glow, Vox, tint, makeCanvas, spec: {} }).group, PROPS[kit].gear);
+    }
 
     // `gear: [roman-spear, roman-scutum]` on a cast entry: what a soldier carries, for as long as the lesson lasts. Each is a
     // prop with a `gear` ({ hand: "weapon" | "shield", grip: how high up it he holds it }); his figure needs a hand held out
@@ -632,7 +678,7 @@
       const a = cast[name];
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
-      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || "normal";
+      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || "normal", healAt = null;
       let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
       for (const c of tl.cues) {
         if (c.t > t) break;
@@ -642,6 +688,7 @@
         if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
         if (v.eyes != null) eyeLook = v.eyes;                            // `eyes: sad` (a tear runs down), `eyes: normal`
+        if (v.heal) healAt = c.t;                                        // `heal: true`: he is healed now (healing)
         if (v.head != null) { const k = smooth((c.t - headAt) / 0.5); headFrom = [lerp(headFrom[0], head[0], k), lerp(headFrom[1], head[1], k)]; head = HEADS[v.head] ?? (Array.isArray(v.head) ? v.head : [0, 0]); headAt = c.t; }
         else if (v.walk && (head[0] || head[1])) { headFrom = head; head = [0, 0]; headAt = c.t; }     // walking: eyes front again
         else if (v.walk && tilt !== 0) { tiltFrom = tilt; tilt = 0; tiltAt = c.t; }
@@ -665,7 +712,7 @@
         }
       }
       const hk = smooth((t - headAt) / 0.5);
-      return { pos, face, pose, prev, poseAt, walk, eyes: eyeLook, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
+      return { pos, face, pose, prev, poseAt, walk, eyes: eyeLook, healAt, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
     }
 
     /** Everything that depends on t (and only on t). */
@@ -780,6 +827,7 @@
         // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
         if (a.eyes) a.eyes(s.eyes, idle);
         if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
+        if (s.healAt != null || a.healing) (a.healing ??= healing(THREE, a, glow)).tick(s.healAt == null ? -1 : t - s.healAt);
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
       // glows always face the camera
@@ -902,7 +950,7 @@
       return [...found.values()];
     }
 
-    return { THREE, get scene() { return active; }, home: scene, away, camera, timeline: tl, update, state, target, anchor, speaker, cast, props, glowMats, images, collisions };
+    return { THREE, burning, get scene() { return active; }, home: scene, away, camera, timeline: tl, update, state, target, anchor, speaker, cast, props, glowMats, images, collisions };
   }
 
   // ───────── 4. a stand-in person (until his <body>-poses.vox is loaded) ─────────
@@ -1555,6 +1603,76 @@
           const k = (0.55 + life * 0.8) * u; s.scale.set(k, k, 1);
           s.material.opacity = 0.85 * Math.max(0, 1 - life / LIFE);
         }
+      },
+    };
+  }
+
+  /** One living candle flame, on a plane that faces the camera (lightCandles). Drawn on a grid, so it is made of small blocks like everything else. */
+  const flameMat = (THREE, ph, wick = 1) => new THREE.ShaderMaterial({
+    uniforms: { t: { value: 0 }, ph: { value: ph }, wick: { value: wick } }, transparent: true, depthWrite: false,
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); mv.z += 0.02; gl_Position = projectionMatrix * mv; }",
+    fragmentShader: `uniform float t, ph, wick; varying vec2 vUv;
+      void main(){
+        vec2 g = vec2(15.0, 24.0), p = (floor(vUv * g) + 0.5) / g; float y = p.y, T = t + ph * 3.0;
+        float top = 0.86 + 0.09 * sin(T * 5.3) + 0.05 * sin(T * 11.7 + 1.0);
+        float lean = (sin(T * 2.1 - y * 2.5) * 0.22 + sin(T * 6.7 - y * 6.0) * 0.1) * y * y;
+        float x = (p.x - 0.5) * 2.0 - lean, u = clamp(y / top, 0.0, 1.0);
+        float w = 0.66 * (0.62 + 0.38 * smoothstep(0.0, 0.3, u)) * pow(1.0 - u * u, 0.9) * (1.0 - 0.28 * u);
+        float d = abs(x) / max(w, 0.001); if (d > 1.0 || y > top) discard;
+        float heat = (1.0 - d * d) * (1.0 - 0.55 * u);
+        vec3 c = mix(vec3(0.98, 0.42, 0.08), vec3(1.0, 0.70, 0.16), smoothstep(0.05, 0.35, heat));
+        c = mix(c, vec3(1.0, 0.90, 0.48), smoothstep(0.35, 0.62, heat)); c = mix(c, vec3(1.0, 0.98, 0.86), smoothstep(0.62, 0.85, heat));
+        c = mix(c, mix(vec3(0.30, 0.45, 0.95), c, smoothstep(0.02, 0.16, u + (1.0 - d) * 0.06)), wick);
+        gl_FragColor = vec4(c, 0.96);
+      }` });
+
+  /** Somebody is healed (his ask, Dec 23, 2026: "we need a healing fx"): `mother: { heal: true }` on a cue. Small gold and white
+   *  blocks of light rise around the person in a slow spiral, a warm glow comes up behind, and the person shines softly for a
+   *  moment; after HEAL_FOR seconds nothing is left. It fits anybody (grown-up, child, lying down): it is measured from the figure.
+   *  The light comes on by itself, from above: no wand, no beam from anybody's hand (God heals). */
+  const HEAL_FOR = 4.4;
+  function healing(THREE, a, glow) {
+    const N = 46, m4 = new THREE.Matrix4(), rot = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), pos = new THREE.Vector3(), size = new THREE.Vector3();
+    // the figure's own size, whatever way it stands or lies
+    const keep = [a.group.position.clone(), a.group.quaternion.clone(), a.group.scale.clone()];
+    a.group.position.set(0, 0, 0); a.group.quaternion.identity(); a.group.scale.setScalar(1); a.group.updateMatrixWorld(true);
+    const box = new THREE.Box3(), one = new THREE.Box3(), lit = [];
+    a.group.traverse((o) => {
+      if (!o.isMesh || o.userData.billboard || !o.material?.isMeshLambertMaterial) return;
+      if (!lit.some((l) => l.m === o.material)) lit.push({ m: o.material, color: o.material.emissive.clone(), k: o.material.emissiveIntensity });
+      let shown = true; for (let p = o; p && p !== a.group; p = p.parent) shown &&= p.visible;
+      if (!shown || !o.isInstancedMesh) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); box.union(one.copy(o.geometry.boundingBox).applyMatrix4(m4).applyMatrix4(o.matrixWorld)); }
+    });
+    a.group.position.copy(keep[0]); a.group.quaternion.copy(keep[1]); a.group.scale.copy(keep[2]); a.group.updateMatrixWorld(true);
+    if (box.isEmpty()) box.set(new THREE.Vector3(-0.2, 0, -0.2), new THREE.Vector3(0.2, 0.5, 0.2));
+    const mid = box.getCenter(new THREE.Vector3()), dim = box.getSize(new THREE.Vector3()), H = dim.y, rx = dim.x / 2 + 0.05, rz = dim.z / 2 + 0.05, V = a.V || 0.05;
+    const bits = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff }), N), col = new THREE.Color();
+    for (let i = 0; i < N; i++) bits.setColorAt(i, col.set(["#ffd34d", "#fff6d8", "#ffe28a", "#ffffff"][i % 4]));
+    bits.frustumCulled = false; bits.userData.ignoreBounds = true; bits.castShadow = false;
+    const halo = glow("#ffe9a8", Math.max(H, dim.x) * 2.8); halo.position.set(mid.x, mid.y, mid.z); halo.userData.ignoreBounds = true;
+    halo.material.blending = THREE.NormalBlending; halo.material.fragmentShader = halo.material.fragmentShader.replace("2.2)*amt", "0.9)*amt").replace("vec4(color*a, a)", "vec4(color, min(a, 0.85))");   // it must show in full daylight too
+    halo.material.uniforms.push.value = -rz * 1.5;                                        // behind the person, never over the face
+    a.group.add(bits, halo);
+    const warm = new THREE.Color("#ffd98a");
+    let was = false;
+    return {
+      tick(s) {
+        const on = s >= 0 && s < HEAL_FOR; bits.visible = halo.visible = on;
+        if (!on) { if (was) for (const l of lit) { l.m.emissive.copy(l.color); l.m.emissiveIntensity = l.k; } was = false; return; }
+        was = true;
+        const k = smooth(clamp(s / 0.9)) * smooth(clamp((HEAL_FOR - s) / 1.6));
+        halo.material.uniforms.amt.value = 1.25 * k;
+        for (const l of lit) { l.m.emissive.copy(l.color).multiplyScalar(l.k).lerp(warm, 0.14 * k); l.m.emissiveIntensity = 1; }
+        for (let i = 0; i < N; i++) {
+          const born = (i / N) * (HEAL_FOR - 1.9), p = clamp((s - born) / 1.9), turn = i * 2.4 + p * 2.6, big = i % 3 ? 0.5 : 0.8;
+          pos.set(mid.x + Math.cos(turn) * rx * (1.12 - 0.3 * p), box.min.y + p * (H + 5 * V), mid.z + Math.sin(turn) * rz * (1.12 - 0.3 * p));
+          const y = (pos.y - box.min.y) / H;
+          size.setScalar(Math.max(1e-4, V * big * Math.sin(Math.PI * p) ** 0.6 * (1 - 0.85 * smooth(Math.sin(turn) * 1.6) * smooth((y - 0.3) * 8) * smooth((1.05 - y) * 8))));   // tiny in front of the face, never a block over the eyes
+          bits.setMatrixAt(i, m4.compose(pos, rot.setFromAxisAngle(up, turn), size));
+        }
+        bits.instanceMatrix.needsUpdate = true;
       },
     };
   }

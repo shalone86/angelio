@@ -93,6 +93,23 @@ test("the 3D kits don't take each other's rooms or props", () => {
   assert.ok(loadCore(KITS).compile);
 });
 
+test("metal shines only in its own colors, and every weapon can be carried", () => {
+  const { METALS, PROPS } = loadCore(["soldiers"]), metal = new Set(Object.keys(METALS));
+  const carried = Object.entries(PROPS).filter(([, p]) => p.gear);
+  assert.ok(carried.length >= 25);
+  for (const [name, p] of carried) {
+    const cells = [...p.vox().m.values()], top = Math.max(...cells.map((c) => c[1]));
+    assert.ok(cells.every((c) => /^#[0-9a-f]{6}$/i.test(c[3])), name);
+    assert.ok(["weapon", "shield"].includes(p.gear.hand) && p.gear.grip >= 0 && p.gear.grip < top * 0.03, `${name}: held where it is`);
+  }
+  // no older character may use a metal color by accident: the shine is only for the soldiers made with it (and the gold laurel wreath of Rome's rulers)
+  const dir = path.join(ROOT, "../hub/public/studio/variations"), soldiers = /^(roman-(legionary|centurion|officer|ruler|emperor)|constantine-soldier|martin-soldier|gothic-warrior|byzantine-soldier|rus-warrior|crusader-knight|sultan-guard|plate-knight|joan-armor|spanish-soldier|samurai|winged-hussar|swiss-guard)-/;
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".vox") && !soldiers.test(n))) {
+    const b = fs.readFileSync(path.join(dir, f)), i = b.indexOf("RGBA");
+    if (i > 0) for (let k = 0; k < 255; k++) assert.ok(!metal.has("#" + b.subarray(i + 12 + k * 4, i + 15 + k * 4).toString("hex")), f);
+  }
+});
+
 test("every 3D lesson opens and plays: its words, cues, rooms, marks and props", needsYaml, async () => {
   const { loadLesson } = await import("../scripts/lib.mjs");
   const { playerLesson, readTts, kitNames } = await import("../scripts/three.mjs");
@@ -261,5 +278,15 @@ test("every course party: its loop is a whole number of the song's rounds, every
     let was = at(lp.beats - 0.02);
     for (let b = 0; b < lp.beats; b += 0.02) { const s = at(b), d = Math.hypot(s.pos[0] - was.pos[0], s.pos[1] - was.pos[1], s.pos[2] - was.pos[2]); assert.ok(d < 0.03, `${name} jumps ${d.toFixed(3)} m at beat ${b.toFixed(2)}`); assert.ok(Math.abs(Math.sin((s.face - was.face) / 2)) < 0.06, `${name} turns too fast at beat ${b.toFixed(2)}`); was = s; }
   }
+  }
+});
+
+test("every lesson of a course with shelves stands on one shelf, and each shelf has its party", () => {
+  const root = path.join(ROOT, "courses");
+  for (const c of fs.readdirSync(root)) {
+    const f = path.join(root, c, "course.yml"); if (!fs.existsSync(f)) continue; const shelves = [...fs.readFileSync(f, "utf8").matchAll(/^ {2}- \{ watch: .*?(?:party: ([\w-]+), )?lessons: \[([\d, ]+)\] \}$/gm)].map((m) => ({ party: m[1], lessons: m[2].split(",").map(Number) })); if (!shelves.length) continue;
+    const all = shelves.flatMap((s) => s.lessons); assert.equal(new Set(all).size, all.length);
+    for (const d of fs.readdirSync(path.join(root, c))) { const y = path.join(root, c, d, "lesson.yml"), n = fs.existsSync(y) && fs.readFileSync(y, "utf8").match(/^number: *(\d+)/m)?.[1]; if (n) assert.ok(all.includes(Number(n)), `${c}/${d}: add ${n} to shelves in course.yml`); }
+    for (const s of shelves) if (s.party) assert.match(fs.readFileSync(path.join(root, c, s.party, "lesson.yml"), "utf8"), /^kind: party$/m);
   }
 });

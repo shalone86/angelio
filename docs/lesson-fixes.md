@@ -8,7 +8,11 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   first. No generic stand-in when the real one exists (Augustine).
 - Nobody stands or walks inside people or furniture (collide check). Figures are the same size.
 - In a party or a dance nobody goes through anybody, a ribbon pole or a fountain: run `node tools/party-crowd-check.cjs <course>-3d/party <port>` (What We Believe party, Dec 23).
+- About 12 lessons to a course, so a child reaches the party (How We Celebrate had 31 and became three, Dec 23): `shelves:` in `course.yml`; a new lesson needs its number there.
+- Somebody dressed as an angel for a play is solid: `angel: false` (the angel look is see-through).
 - A big animal near the camera needs a true shape, but no more detail than the ones beside it: the parade horse was too plain, then too detailed (`parish-pony`, How We Live party, Dec 23).
+- Clothes keep the same blocks on both idle frames: a gold edge that sits on another row in frame two jumps up and down (the emperor in Saint George, Dec 23).
+- Candles and fires are living flames with a glow, never a still yellow block (Saint George, Dec 23): `three/README.md`, "Every candle burns".
 - Use his walk and prayer poses.
 - A priest at the altar: on a step so he is seen over it, in his arms-out prayer pose (`priest-mass-orans`, arms at the
   shoulders, one voxel under where `his_pray` puts them), a red missal open on the altar before him.
@@ -245,6 +249,12 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Whoever carries something is in a holding pose, also while walking; a woman with long hair uses `hold-low` (Dec 23). A held thing (a baby too) is there from the start of the scene.
 - No unexplained person behind the priest at Communion (Dec 23).
 - A priest's raised arms keep his robe's color on both frames; gold shoulder trim never makes them blink (`sleeve` in `madeFrame`, core.js) (Dec 23).
+- When somebody is healed, it must be seen: `heal: true` on that person's cue (light rises around them; `workshop/three/README.md`, "Somebody is healed"). His note, Dec 23.
+- A martyr's death is said plainly: "So the ruler had him killed. Someone who dies for Jesus is called a martyr." Not only "gave his life": he almost missed that Lawrence died (Dec 23).
+- Tears only at a moment the words make sad: the poor cried while the words said only that the ruler was angry (Dec 23).
+- A thing somebody holds stays in the hands: before a pose changes (`stand`), take the thing away or keep `hold-out` (Lucy's money bag floated, Dec 23).
+- Rulers of Rome wear a gold laurel wreath and a purple toga (`roman-ruler-idle`, bearded `roman-emperor-idle`), not a plain colored shirt (Dec 23).
+- Crowns shine like metal too, not only armor: `recolor: { "#e0b84a": "#e9ba42" }` (his note to Kids Catechism 1, Dec 23).
 - The voice reads "a deep bow" like an archer's bow. The bow of the body rhymes with "cow": respell it for the voice, and check how it sounds, since speech recognition writes "bow" for both (his note, Dec 23).
 - Every soldier's iron shines: `recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }` on `roman-soldier` (his note, Dec 23).
 - A priest beside an altar stands clear of it with his arms out, about 0.6 from its edge (his note, Dec 23).
