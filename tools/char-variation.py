@@ -3500,6 +3500,46 @@ for _p in ("idle", "walk"):
     MAKERS["desert-anthony-" + _p] = lambda p=_p: desert_father(p)
     MAKERS["desert-mother-" + _p] = lambda p=_p: desert_mother(p)
 
+# ---- Hagia Sophia (Dec 24, 2026) -------------------------------------------------------------------------------------
+def justinian(pose="idle"):
+    """The Emperor Justinian: a long wine-purple robe, a darker cloak down his back with a gold clasp at the shoulder, and a crown of
+    shining gold (GILT, metal in the lessons) with pearls and a red jewel, low round his head; his dark hair shows above it."""
+    h, k, p, fs = constantine(pose)
+    robe = {"#5f2d92": "#6a2450", "#6b35a0": "#7c2c5c", "#7a42b0": "#8a3868"}
+    out = []
+    for f in fs:
+        top, dx = head_at(f)
+        v = {}
+        for x, y, z, c in f:
+            c = robe.get(c.lower(), c); a = x - dx
+            if z == top - 1 and (a in (1, 5) or y in (2, 5)) and c in (GOLD, "#c0262d"):
+                c = "#c0262d" if (a, y) == (3, 2) else GILT if (a + y) % 2 else GILT2
+            v[(x, y, z)] = c
+        for (x, y, z) in list(v):
+            a = x - dx
+            if (a, y) in ((1, 4), (5, 4)) and z == top - 1: v[(x, y, z)] = "#f4f0e6"          # a pearl over each ear
+        for a in (1, 3, 5): v[(a + dx, 2, top)] = GILT                                        # and three points of gold in front
+        body = [q for q in v if q[2] < top - 3]
+        back = max(y for x, y, z in body)
+        for (x, y, z) in body:
+            if y == back and v[(x, y, z)] in robe.values(): v[(x, y, z)] = "#46163a"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def kyiv_envoy(pose="idle"):
+    """A man sent from Kyiv: his bearded man in a long-sleeved coat with a band down the front, a cloak, and a round hat rimmed with fur."""
+    fur, coat, trim = "#8a5f3c", "#a8432f", "#e8c878"
+    return soldier(helmet=lambda x, y, d: "#3f6a8a" if d == 0 else fur if d == 1 else None,
+                   armor=lambda x, y, z: fur if z == 0 else trim if x == 3 and y <= 2 else coat, sleeve=coat,
+                   cloak="#3f6a4a", legs="#5a3b26", body="man-beard", pose=pose)
+
+
+for _p in ("idle", "walk"):
+    MAKERS["justinian-" + _p] = lambda p=_p: justinian(p)
+    MAKERS["kyiv-envoy-" + _p] = lambda p=_p: kyiv_envoy(p)
+
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
