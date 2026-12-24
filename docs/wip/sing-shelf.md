@@ -29,8 +29,8 @@
 
 ## His Catechism songs as sing-alongs (Dec 24, 2026)
 
-**Status:** the first one, "Who Are the Saints?" (his pick), is built on branch `claude/zen-newton-8qjmg8`, not live.
-**Next step:** he listens and checks the notes and "Theodora"; then put it live, then the next song in the left column.
+**Status:** the first one, "Who Are the Saints?" (his pick), is live. "Sign of the Cross" is next (his pick).
+**Next step:** Sign of the Cross, then the next song in the left column.
 
 ![Who Are the Saints? as call and echo](../img/songbook-call-and-echo.png)
 
