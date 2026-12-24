@@ -159,6 +159,28 @@
         { m: "G4 3", c: "G 3" },
       ],
     },
+    "holy-god-feast": {
+      title: "Holy God, We Praise Thy Name", style: "Bright Waltz", vibe: "Festive 108 BPM · kalimba + music box + rim & shaker in three",
+      bpm: 108, beats: 3, key: "G", lead: "kalimba", accent: "musicBox", keys: "epiano", bass: "bassGuitar", drums: "bossa3", reverb: "room", swing: 0,
+      bars: [
+        { m: "G4 2, G4 1", c: "G 3" },
+        { m: "G4 1, F#4 1, G4 1", c: "G 2, D7 1" },
+        { m: "A4 2, A4 1", c: "D7 3" },
+        { m: "G4 3", c: "G 3" },
+        { m: "B4 2, B4 1", c: "G 3" },
+        { m: "B4 1, A4 1, G4 1", c: "G 2, Em 1" },
+        { m: "C5 2, B4 1", c: "C 2, G 1" },
+        { m: "A4 3", c: "D 3" },
+        { m: "A4 2, B4 1", c: "D7 3" },
+        { m: "C5 2, A4 1", c: "D7 3" },
+        { m: "B4 2, C5 1", c: "G 2, C 1" },
+        { m: "D5 3", c: "G 3" },
+        { m: "B4 2, C5 1", c: "G 2, C 1" },
+        { m: "D5 1, C5 1, B4 1", c: "G 3" },
+        { m: "A4 2, A4 1", c: "D7 3" },
+        { m: "G4 3", c: "G 3" },
+      ],
+    },
 
     // ── New varied-style hymn grooves for auditioning ──
     "joyful-bossa": {
