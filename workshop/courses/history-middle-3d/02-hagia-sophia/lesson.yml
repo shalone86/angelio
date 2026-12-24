@@ -1,0 +1,329 @@
+# The Middle Ages, lesson 2 (Dec 2026). Home base is Grandpa's study. It cuts away to the building place of Hagia Sophia, the church at sunset
+# over the water, the great church inside (then and about the year 987), a Byzantine church today, the church today and its old mosaics. Computer voices.
+title: "Hagia Sophia"
+slug: hagia-sophia
+status: draft
+course: history-middle-3d
+number: 2
+excerpt: >-
+  A golden dome that seemed to float on light, and visitors who didn't know if they were in heaven or on earth. The story of the great church of Holy Wisdom. For kids.
+watch_id: history-hagia-sophia-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, middle-sophia]
+kicker: The Middle Ages · Lesson 2
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Kyiv: Keev, does Hagia: does Hahgya, came to Hagia: came to Hahgya }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  title: "Hagia Sophia"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.12
+  lower: 20
+  hero:
+    - { kit: sophia-golden, scale: 1.0, pos: [0, 0, 0] }
+    - { figure: kyiv-envoy-idle, size: 0.52, pos: [-0.52, 0, -0.1], face: 0.35, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a" } }
+    - { figure: woman-veil-idle, size: 0.5, pos: [0.52, 0, -0.1], face: -0.35, recolor: { "#f4efe6": "#d8a050" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#3f6a8a", belt: "#3a2a20", shoes: "#5a4030" } }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#d8973a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", shirt: "#3f7ab0", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#5a9a58", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Heaven on Earth" }
+  away:
+    build:
+      set: sophia-build
+      cast:
+        emperor: { body: man, figure: justinian-idle, mark: emperor, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" } }
+        anthemius: { body: man-beard, figure: joseph-idle, mark: plan-1, recolor: { "#b8863b": "#3f7a8a", "#3f6b4a": "#d8c8a0" }, look: { eyes: "#2a1a10", hair: "#6a5a4a", skin: "#c89060" } }
+        isidore: { body: man-beard, figure: joseph-idle, mark: plan-2, recolor: { "#b8863b": "#c8783a", "#3f6b4a": "#c8b890" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
+        mason-1: { body: man, figure: man-idle, mark: w3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", shirt: "#d8a040", belt: "#5a3020", shoes: "#5a4030" } }
+        mason-2: { body: man-beard, figure: man-beard-idle, mark: w4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" } }
+        mason-3: { body: man, figure: man-idle, mark: w2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e", shirt: "#a8503a", belt: "#3a2a20", shoes: "#5a4030" } }
+    crew:
+      set: sophia-build
+      work: true
+      cast:
+        pull-1: { body: man-beard, figure: man-beard-idle, mark: pull-a, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#c8783a", belt: "#5a3020", shoes: "#5a4030" } }
+        pull-2: { body: man, figure: man-idle, mark: pull-b, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#4f8a6a", belt: "#5a3020", shoes: "#5a4030" } }
+        pole-1: { body: man, figure: man-idle, mark: pole-a, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e", shirt: "#5a4a8a", belt: "#5a3020", shoes: "#5a4030" } }
+        pole-2: { body: man-beard, figure: man-beard-idle, mark: pole-b, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a", shirt: "#d8a040", belt: "#5a3020", shoes: "#5a4030" } }
+        mason-4: { body: man-beard, figure: man-beard-idle, mark: w5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", shirt: "#a8503a", belt: "#5a3020", shoes: "#5a4030" } }
+        mason-5: { body: man, figure: man-idle, mark: w3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", shirt: "#d8a040", belt: "#5a3020", shoes: "#5a4030" } }
+        mason-6: { body: man-beard, figure: man-beard-idle, mark: w4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" } }
+    sunset:
+      set: sophia-outside
+      cast:
+        emperor-o: { body: man, figure: justinian-idle, mark: p3, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" } }
+        town-1: { body: man-beard, figure: joseph-idle, mark: p1, recolor: { "#b8863b": "#5a7a4a", "#3f6b4a": "#d8c8a0" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        town-2: { body: woman, figure: woman-veil-idle, mark: p2, recolor: { "#f4efe6": "#d8a050" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#8a4a5a", belt: "#3a2a20", shoes: "#5a4030" } }
+        town-3: { body: child, figure: samuel-idle, mark: p4, recolor: { "#d9c7a0": "#4f8a9a", "#3a5fa0": "#e8c050" }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+    inside:
+      set: sophia-inside
+      cast:
+        emperor-i: { body: man, figure: justinian-idle, mark: in-r, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" } }
+        bishop-i: { body: man-beard, figure: early-bishop-old-idle, mark: in-l, recolor: { "#f4f1e8": "#a4aab4", "#e8e5de": "#989ea8" }, look: { eyes: "#2a1a10", hair: "#b8b0a4", skin: "#e2b890", chasuble: "#3f7a6a" } }
+        sing-1: { body: woman, figure: woman-veil-idle, mark: b1, recolor: { "#f4efe6": "#c8783a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#3f6a8a", belt: "#3a2a20", shoes: "#5a4030" } }
+        sing-2: { body: man-beard, figure: joseph-idle, mark: b2, recolor: { "#b8863b": "#8a3a4a", "#3f6b4a": "#d8c090" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        sing-3: { body: child, figure: samuel-idle, mark: b4, recolor: { "#d9c7a0": "#d8a040", "#3a5fa0": "#3f7a5a" }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        sing-4: { body: woman, figure: naomi-idle, mark: b5, recolor: { "#2f3f5a": "#5a4a8a" }, look: { eyes: "#2a1a10", skin: "#a8703e" } }
+    liturgy:
+      set: sophia-inside
+      later: true
+      cast:
+        priest-l: { body: man-beard, figure: east-priest-cense, mark: priest, recolor: { "#3399cc": "#8a2f4a", "#ffff33": "#d4a436", "#ccffff": "#ff8a2a" }, look: { hair: "#33200f", skin: "#c89060", chasuble: "#8a2f4a", eyes: "#2a1a10" } }
+        cand-1: { body: child, figure: server-candle-left-idle, mark: cand-l, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#1a1210", skin: "#a8703e", eyes: "#2a1a10" } }
+        cand-2: { body: child, figure: server-candle-right-idle, mark: cand-r, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#5a3018", skin: "#e0b48c", eyes: "#2a1a10" } }
+        pray-1: { body: man-beard, figure: joseph-idle, mark: p-r1, pose: pray-standing, recolor: { "#b8863b": "#3f7a8a", "#3f6b4a": "#d8c8a0" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        pray-2: { body: woman, figure: woman-veil-idle, mark: p-r2, pose: pray-standing, recolor: { "#f4efe6": "#d8a050" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#5a7a4a", belt: "#3a2a20", shoes: "#5a4030" } }
+        envoy-1: { body: man-beard, figure: kyiv-envoy-idle, mark: v-in, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a" } }
+        envoy-2: { body: man-beard, figure: kyiv-envoy-idle, mark: v-in2, recolor: { "#a8432f": "#3f5f8a", "#3f6a4a": "#8a3a3a", "#3f6a8a": "#a8432f" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        envoy-3: { body: man-beard, figure: kyiv-envoy-idle, mark: v-in3, recolor: { "#a8432f": "#d8a040", "#3f6a4a": "#5a4a8a", "#3f6a8a": "#3f6a4a" }, look: { eyes: "#2a1a10", hair: "#b89058", skin: "#f0c69a" } }
+    parish:
+      set: sophia-parish
+      cast:
+        priest-p: { body: man-beard, figure: east-priest-cense, mark: priest-cense, recolor: { "#3399cc": "#4f9a48", "#ffff33": "#d4a436", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", skin: "#e0b48c", chasuble: "#4f9a48", eyes: "#2a1a10" } }
+        srv-1: { body: child, figure: server-candle-left-idle, mark: server-l, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#1a1210", skin: "#8a5a3a", eyes: "#2a1a10" } }
+        srv-2: { body: child, figure: server-candle-right-idle, mark: server-r, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#8a4a24", skin: "#f0c69a", eyes: "#2a1a10" } }
+        par-1: { body: man, figure: man-idle, mark: side-l, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", shirt: "#3a6a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        par-3: { body: woman, figure: woman-idle, mark: side-r, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a3a6a", belt: "#3a2820", shoes: "#2e2420" } }
+    today:
+      set: sophia-outside
+      today: true
+      cast:
+        trip-1: { body: man, figure: man-idle, mark: p1, recolor: { "#3399cc": skin }, look: { hair: "#8a5a30", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8503a", belt: "#3a2820", shoes: "#2e2420" } }
+        trip-2: { body: woman, figure: woman-idle, mark: p4, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#3f7a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        trip-3: { body: child, figure: child-idle, mark: p3, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8a030", shoes: "#3a2a20" } }
+    mosaics:
+      set: sophia-mosaic
+      cast:
+        look-1: { body: man-beard, figure: man-beard-idle, mark: m1, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#c8783a", belt: "#3a2820", shoes: "#2e2420" } }
+        look-2: { body: child-girl, figure: child-girl-idle, mark: m3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#4f9a94", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Today we're going to Constantinople, the great city of the East. Fifteen hundred years ago, the emperor there was Justinian. The big church of the city had burned down. So Justinian said, Let's build a new one, the most beautiful church in the world! They named it Hagia Sophia. That's Greek for Holy Wisdom. And do you know who the Wisdom of God is? The Bible says it is
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Today we're, camera: talk, grandpa: stand, kid: stand }
+      - { at: Fifteen hundred, go: build, camera: wide, anthemius: hands-back, isidore: think, mason-3: hands-back }
+      - { at: So Justinian, emperor: hold-out }
+      - { at: They named, emperor: stand, isidore: stand }
+      - { at: And do you, camera: card, ease: 5 }
+
+  - id: quote-1
+    say: "Christ the power of God and the wisdom of God"
+    quote: { cite: "1 Corinthians 1:24", highlight: "Christ" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Holy Wisdom is Jesus! So the great church was named for him.
+    cues:
+      - { at: 0, camera: wide, ease: 5, emperor: point }
+
+  - id: name-q
+    say: "What does Hagia Sophia mean? Big Building, Sunny City, or Holy Wisdom?"
+    ask:
+      choose:
+        - { text: "Big Building", say: "Big Building" }
+        - { text: "Sunny City", say: "Sunny City" }
+        - { text: "Holy Wisdom", say: "Holy Wisdom" }
+      answer: 3
+      recap: { say: "What does Hagia Sophia mean? Big Building, Sunny City, or Holy Wisdom?", q: "What does Hagia Sophia mean?", cues: [{ at: 0, grandpa: hands-back, kid: hands-back }, { at: Sunny City, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      Holy Wisdom! Thousands of builders came to help. They brought green stone, white stone, and purple stone from far away. And on top, they put a giant dome, round like the sky, with forty windows all around it. In less than six years, it was done! Two days after Christmas, everybody came in, singing. The sun shone through the windows, and the dome looked like it was floating on light! The Church teaches that holy art
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Thousands of, go: crew, camera: crew, pull-1: { walk: pull-a2, speed: 0.12 }, pull-2: { walk: pull-b2, speed: 0.12 }, pole-1: { walk: pole-a2, speed: 0.12 }, pole-2: { walk: pole-b2, speed: 0.12 }, mason-4: hands-back }
+      - { at: And on top, go: sunset, camera: windows, town-1: hands-back }
+      - { at: In less than, camera: wide, ease: 4, emperor-o: hold-out, town-3: wave }
+      - { at: Two days, go: inside, camera: wide, bishop-i: { walk: a3, pose: stand, speed: 1.2 }, emperor-i: { walk: a4, pose: stand, speed: 1.2 } }
+      - { at: The sun, camera: dome, ease: 7, light: sophia.sun }
+
+  - id: quote-2
+    say: "draws man to adoration, to prayer, and to the love of God"
+    quote: { cite: "Catechism 2502", highlight: "to prayer" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Beautiful churches help us look up, and think of God, and pray.
+    cues:
+      - { at: 0, camera: above, ease: 5, sing-1: pray-standing, sing-2: pray-standing }
+
+  - id: dome-q
+    say: "What was all around the dome? Forty windows, forty ladders, or forty birds?"
+    ask:
+      choose:
+        - { text: "Forty windows", say: "Forty windows" }
+        - { text: "Forty ladders", say: "forty ladders" }
+        - { text: "Forty birds", say: "forty birds" }
+      answer: 1
+      recap: { say: "What was all around the dome? Forty windows, forty ladders, or forty birds?", q: "What was all around the dome?", cues: [{ at: 0, grandpa: stand, kid: think }, { at: forty birds, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: lead-3
+    say: >-
+      Forty windows! But the best part was what happened inside. The Divine Liturgy! Candles, incense, singing, and Jesus himself, in Holy Communion. About a thousand years ago, Prince Vladimir of Kyiv sent some men to see how other people pray to God. When they came to Hagia Sophia, they were so amazed! They went home and said,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: But the best, go: liturgy, camera: liturgy, light: sophia.sun }
+      - { at: About a thousand, camera: visitors, ease: 5 }
+      - { at: Prince Vladimir, envoy-2: { walk: v2, pose: stand, speed: 1.3 } }
+      - { at: sent some, envoy-1: { walk: v1, pose: stand } }
+      - { at: to see, envoy-3: { walk: v3, pose: stand } }
+      - { at: When they came, envoy-1: { head: up }, envoy-3: { head: up } }
+      - { at: they were so, envoy-2: hold-out }
+
+  - id: quote-3
+    say: "we did not know whether we were in heaven or on earth."
+    quote: { cite: "Christ – Our Pascha 610", highlight: "in heaven or on earth" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      That's why Byzantine churches today have a dome too, and gold, and icons. At church, heaven comes close to us!
+    cues:
+      - { at: 0, go: parish, camera: dome }
+      - { at: dome too, camera: icons, ease: 4 }
+
+  - id: heaven-q
+    say: "What did the men from Kyiv say? Too dark, like heaven on earth, or smells like soup?"
+    ask:
+      choose:
+        - { text: "Too dark", say: "Too dark" }
+        - { text: "Like heaven on earth", say: "like heaven on earth" }
+        - { text: "Smells like soup", say: "smells like soup" }
+      answer: 2
+      recap: { say: "What did the men from Kyiv say? Too dark, like heaven on earth, or smells like soup?", q: "What did the men from Kyiv say?", cues: [{ at: 0, grandpa: hands-back, kid: stand }, { at: smells like, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: stand }
+
+  - id: lead-4
+    say: >-
+      Like heaven on earth! Hagia Sophia is still standing today, in Istanbul. It isn't a church any more. For a long time, it has mostly been a mosque, where Muslims pray. But up on the walls, there are still old pictures made of tiny gold stones, of Jesus, and of his Mother, the Virgin Mary. But God has another temple, and nobody needs stones to build it. Saint Paul wrote,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Hagia Sophia is, go: today, camera: wide, trip-2: hands-back }
+      - { at: For a long, trip-3: wave }
+      - { at: But up on, go: mosaics, camera: wide, look-1: hands-back }
+      - { at: of Jesus, camera: near, ease: 5 }
+      - { at: But God, go: home, camera: talk, grandpa: point, kid: think }
+
+  - id: quote-4
+    say: "Do you not know that you are God's temple and that God's Spirit dwells in you?"
+    quote: { cite: "1 Corinthians 3:16", highlight: "you are God's temple" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      That means you! God lives in his people. So be kind, and pray, and let the light in, like forty windows!
+    cues:
+      - { at: 0, camera: talk, grandpa: hold-out, kid: stand }
+      - { at: So be kind, grandpa: stand, kid: hands-back }
+
+  - id: true-q
+    say: "True or false? God lives in his people."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn from Hagia Sophia? Which sentence goes on the board? Domes are for birds. Church shows us heaven. Or, church is for naps?
+    ask:
+      choose:
+        - { text: "Domes are for birds.", say: "Domes are for birds" }
+        - { text: "Church shows us heaven.", say: "Church shows us heaven" }
+        - { text: "Church is for naps.", say: "church is for naps" }
+      answer: 2
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Church shows, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, look around your church, and find the most beautiful thing. Then say thank you to God for it. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: cor1, label: "1 Corinthians 1", url: "https://bible.usccb.org/bible/1corinthians/1" }
+  - { id: art, label: "Catechism of the Catholic Church (truth, beauty, and sacred art)", url: "https://www.vatican.va/archive/ENG0015/__P8N.HTM" }
+  - { id: just, label: "Catholic Encyclopedia: Justinian I", url: "https://www.newadvent.org/cathen/08578b.htm" }
+  - { id: wiki, label: "Wikipedia: Hagia Sophia (background)", url: "https://en.wikipedia.org/wiki/Hagia_Sophia", reference: true }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: "The emperor Justinian built Hagia Sophia, which means Holy Wisdom, in Constantinople; Christ is the wisdom of God."
+    in: [lead-1, quote-1, explain-1, name-q]
+    quotes:
+      - { from: just, cite: "Catholic Encyclopedia, Justinian I", text: "great church of the Holy Wisdom" }
+      - { from: cor1, cite: "1 Corinthians 1:24", text: "Christ the power of God and the wisdom of God" }
+    note: "The earlier church burned down in 532. The words of the emperor are our own short way to tell what he wanted."
+  - says: "It was built in less than six years and consecrated on December 27, 537; the dome has forty windows and looks as if it floats on light."
+    in: [lead-2, quote-2, explain-2, dome-q]
+    quotes:
+      - { from: just, cite: "Catholic Encyclopedia, Justinian I", text: "consecrated on 27 December, 537" }
+      - { from: art, cite: "CCC 2502", text: "draws man to adoration, to prayer, and to the love of God" }
+    note: "Begun in February 532. The forty windows, the thousands of builders and the colors of the marble: Wikipedia, Hagia Sophia."
+  - says: "The men sent by Prince Vladimir (Volodymyr) of Kyiv said they did not know whether they were in heaven or on earth."
+    in: [lead-3, quote-3, explain-3, heaven-q, teach, goodbye]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 610", text: "we did not know whether we were in heaven or on earth." }
+  - says: "It is a mosque today and its old mosaics can still be seen; God's people are his temple."
+    in: [lead-4, quote-4, explain-4, true-q]
+    quotes:
+      - { from: cop, cite: "1 Corinthians 3:16, in Christ – Our Pascha", text: "Do you not know that you are God's temple and that God's Spirit dwells in you?" }
+    note: "A mosque from 1453, a museum from 1935, a mosque again since 2020 (Wikipedia, Hagia Sophia)."
