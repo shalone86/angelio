@@ -84,7 +84,7 @@ stage:
         h-r4: { body: man-beard, figure: early-bishop-old-idle, mark: r4, look: { eyes: "#2a1a10", skin: "#d8a878", chasuble: "#3f8a5a" } }
         writer: { body: man, figure: early-bishop-shaven-idle, mark: writer, pose: hold-out, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#8a5a3a" } }
         h-ath: { body: man, figure: athanasius-idle, mark: ath, poses: { bless: athanasius-teach }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
-        emperor: { body: man, figure: constantine-voxel-idle, mark: emperor, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#dba67c" } }
+        emperor: { body: man, figure: constantine-voxel-idle, recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }, mark: emperor, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#dba67c" } }
         s-l5: { body: man, figure: early-bishop-shaven-idle, mark: l5, pose: pray-standing, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#d8b080", chasuble: "#6a5aa8" } }
         s-l6: { body: man, figure: early-bishop-shaven-idle, mark: l6, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a36", chasuble: "#8a3a7a" } }
         s-l7: { body: man-beard, figure: early-bishop-idle, mark: l7, pose: think, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8b890", chasuble: "#2f7a50" } }
