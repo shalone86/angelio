@@ -226,7 +226,7 @@
 
 /* Responsive portrait & mobile */
 @media (max-width: 680px) {
-  .anim-lesson { grid-template-columns: 1fr; }
+  .anim-lesson { grid-template-columns: minmax(0, 1fr); }
   .svg-pick-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
@@ -241,7 +241,7 @@
 @media (orientation: landscape) and (max-height: 520px) {
   body.in-game main { padding-right: 312px; }
   .play-top, .bubble, .dock { width: 300px; }
-  .anim-lesson { grid-template-columns: 1fr 1fr; }
+  .anim-lesson { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .svg-pick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .choice-audio-wrap { width: 100%; }
   .choice-audio-wrap .choice-card { flex: 1; font-size: 1.05rem; min-height: 46px; }
@@ -338,3 +338,13 @@
 /* 📖 the intro again, over a question (kit/lesson.js): "Back to my question ▶" under the lesson, the whole width. */
 [data-again-dock] { margin-top: 10px; }
 .anim-info > [data-again-dock] { grid-column: 1 / -1; }
+
+/* Our own pictures and plain icons (js/things.js, js/icons.js), sized like the emoji they stand for. */
+/* a plain icon on a button (js/icons.js) */
+.ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; flex: none; }
+.icon-btn .ico { width: 1.4em; height: 1.4em; }
+.thing { width: 1.12em; height: 1.12em; object-fit: contain; vertical-align: -0.2em; display: inline-block; pointer-events: none; }
+.mascot .thing { width: 1.5em; height: 1.5em; margin: -0.25em -0.1em; }
+.lesson-emoji .thing { width: 1.5em; height: 1.5em; }
+.btn .thing { width: 1.4em; height: 1.4em; vertical-align: -0.35em; }
+.explorer-title .thing, .lesson-kicker .thing { width: 1.5em; height: 1.5em; vertical-align: -0.4em; }

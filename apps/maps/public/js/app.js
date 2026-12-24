@@ -14,11 +14,12 @@ import { pointTo } from "./kit/point.js";
 import { AGAIN_BUTTON, BACK_LABEL, wireAgain } from "./kit/lesson.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, stepPos, checkMirrorGrid } from "./maps.js";
+import { GRADES, LEVELS, PER_LEVEL, ROUNDS, levelById, makeLevel, starsFor, stepPos, checkMirrorGrid } from "./maps.js";
 import { shapeSvg, linesSvg, angleSvg, compassSvg, coordPlaneSvg, volumeSvg, pathOverlaySvg, chanceVisual, spinnerSvg, barGraphSvg, tallyHtml, wheelAngleFor, cap1 } from "./maps-svg.js";
 import { mountAnimatedDemo, viewWatch } from "./watch.js";
 
-import { loadThings } from "./things.js";
+import { loadThings, hostPic } from "./things.js";
+import { hostReads, mixRounds } from "./host-voice.js";
 import { plainIcons } from "./icons.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
@@ -32,7 +33,7 @@ const route = createRouter([
   [/^watch\/([\w-]+)$/, (id) => viewWatch(app, id)],
   [/^grownups$/, () => viewGrownups(app, { about: ABOUT })],
 ], {
-  before() { stop({ count: false }); FX.clearFx(); document.body.classList.remove("in-game"); },
+  before() { stop({ count: false }); hostReads(null); FX.clearFx(); document.body.classList.remove("in-game"); },
 });
 
 const ABOUT = `
@@ -104,7 +105,7 @@ function showAnimatedLesson(board, dock, bubble, level, ctx, { again = false, on
   board.innerHTML = `
     <div class="lesson-card anim-lesson" role="dialog" aria-label="How it works">
       <div class="lesson-head">
-        <span class="lesson-emoji" aria-hidden="true">${level.emoji}</span>
+        <span class="lesson-emoji" aria-hidden="true">${hostPic(level.grade)}</span>
         <div class="lesson-titles">
           <div class="lesson-kicker">Watch How It Works</div>
           <h2 class="lesson-title">${esc(level.title)}</h2>
@@ -161,7 +162,7 @@ function showMontessoriExplorer(board, dock, bubble, level, ctx, { again = false
     board.innerHTML = `
       <div class="explorer-card${again ? " card" : ""}" role="dialog" aria-label="Explore ${esc(level.title)}">
         <div class="lesson-head">
-          <span class="lesson-emoji" aria-hidden="true">${level.emoji}</span>
+          <span class="lesson-emoji" aria-hidden="true">${hostPic(level.grade)}</span>
           <div class="lesson-titles">
             <div class="lesson-kicker">Explore First · Tap Every Card</div>
             <h2 class="lesson-title">${esc(level.title)}</h2>
@@ -272,6 +273,7 @@ function viewPlay(id, { skipIntro = false } = {}) {
   S.setSetting("lastGrade", level.grade);
   setVoiceGrade(level.grade <= 1 ? "K" : String(level.grade)); // Grades K-1: the voice is never auto-muted
   loadThings();
+  hostReads(level.grade); // this grade's animal reads
   document.body.classList.add("in-game");
   app.innerHTML = `
     <section class="play">
@@ -283,7 +285,7 @@ function viewPlay(id, { skipIntro = false } = {}) {
         <button class="icon-btn" data-hint title="Hint" aria-label="Hint">💡</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
-      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${level.emoji}</span><p class="say"></p></div>
+      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${hostPic(level.grade)}</span><p class="say"></p></div>
       <div class="card board"></div>
     </section>
     <div class="dock"></div>`;
@@ -317,7 +319,7 @@ function viewPlay(id, { skipIntro = false } = {}) {
       if (!alive) return;
     }
     again.on(); // from the first question on (and on "Play again", which skips the intro)
-    const qs = makeLevel(level);
+    const qs = mixRounds(level.id, ROUNDS, (n) => makeLevel(level, n));
     for (let k = 0; k < qs.length && alive; k++) {
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));
       const q = (current = qs[k]), before = mistakes;

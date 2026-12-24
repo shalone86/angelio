@@ -28,6 +28,8 @@ installClickSounds();
 keepDockVisible();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
+import { loadThings } from "./things.js";
+import { plainIcons } from "./icons.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 
@@ -35,6 +37,7 @@ import * as todayMod from "./today.js";
 const speak = (text, opts) => speakRaw(forVoice(text), opts);
 
 const app = document.getElementById("app");
+plainIcons(); // our pictures and icons in place of emoji
 let activeRun = 0;
 
 document.addEventListener("pointerdown", () => jingleOnce("measure", () => S.settings().sounds), { once: true });
