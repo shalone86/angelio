@@ -20,8 +20,6 @@ export const mixedWords = (w, k, n) => (k === 0 ? numWord(w) : w === 0 ? fractio
  */
 export const voiceOf = (text) => String(text)
   .replace(/\?\/(\d+)/g, (_, b) => `how many ${fractionWords(2, +b).replace(/^\S+ /, "")}`)
-  .replace(/(\d+)\/\?/g, (_, a) => `${numWord(+a)} over what`)
-  .replace(/ is ([<=>])(?=[.!])/g, (_, c) => ({ "<": " is less than", "=": " is equals", ">": " is more than" })[c]) // "The answer is <."
   .replace(/= \?(?=$|[\s.,!?])/g, "equals what")
   .replace(/(\d+) (\d+)\/(\d+)/g, (_, w, a, b) => mixedWords(+w, +a, +b)) // 2 1/4 → "two and one fourth"
   .replace(/(\d+)\/(\d+)/g, (_, a, b) => fractionWords(+a, +b))

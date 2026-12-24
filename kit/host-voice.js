@@ -30,23 +30,20 @@ export function hostReads(grade) { const who = HOSTS[grade]; setHostLines(who ? 
 export function mixRounds(id, count, make) {
   if (globalThis.__angelioRound) return make(globalThis.__angelioRound); // tools/host-voices/collect-app.cjs plays one round at a time
   const key = `angelio:rounds:${id}`, rounds = Array.from({ length: count }, (_, i) => make(i + 1)), what = (q) => JSON.stringify([q.say ?? q.prompt ?? q.q, q.answer]);
-  let saved = {}, best = null;
+  let saved = {};
   try { saved = JSON.parse(localStorage.getItem(key)) ?? {}; } catch { /* storage blocked, or never played */ }
-  for (let t = 0; t < 40 && best?.twice !== 0; t++) {
-    const asked = new Set(), used = {};
-    const out = rounds[0].map((_, slot) => {
-      const order = rounds.map((_, r) => [Math.random(), r]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-      let gone = Array.isArray(saved[slot]) ? saved[slot] : [];
-      if (gone.length >= count) gone = gone.slice(-1); // all seen: start again, but not with the last one
-      const fresh = order.filter((r) => !gone.includes(r)), isNew = (r) => !asked.has(what(rounds[r][slot]));
-      const r = fresh.find(isNew) ?? order.find(isNew) ?? fresh[0] ?? order[0];
-      used[slot] = [...gone.filter((x) => x !== r), r];
-      asked.add(what(rounds[r][slot]));
-      return rounds[r][slot];
-    });
-    const twice = out.length - asked.size;
-    if (!best || twice < best.twice) best = { out, used, twice };
-  }
-  try { localStorage.setItem(key, JSON.stringify(best.used)); } catch { /* storage blocked */ }
-  return best.out;
+  const slots = rounds[0].map((_, slot) => {
+    const order = rounds.map((_, r) => [Math.random(), r]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    let gone = Array.isArray(saved[slot]) ? saved[slot] : [];
+    if (gone.length >= count) gone = gone.slice(-1); // all seen: start again, but not with the last one
+    return { gone, order: [...order.filter((r) => !gone.includes(r)), ...order.filter((r) => gone.includes(r))] }; // new ones first
+  });
+  // Each place takes its first choice that nobody has asked; if all of its are taken, a place that has another choice moves over.
+  const by = new Map(), pick = [];
+  const take = (slot, tried) => slots[slot].order.some((r) => !by.has(what(rounds[r][slot])) && set(slot, r))
+    || slots[slot].order.some((r) => { const q = what(rounds[r][slot]); return !tried.has(q) && take(by.get(q), tried.add(q)) && set(slot, r); });
+  const set = (slot, r) => { by.set(what(rounds[r][slot]), slot); pick[slot] = r; return true; };
+  slots.forEach((_, slot) => { if (!take(slot, new Set())) pick[slot] = slots[slot].order[0]; });
+  try { localStorage.setItem(key, JSON.stringify(Object.fromEntries(slots.map(({ gone }, slot) => [slot, [...gone.filter((x) => x !== pick[slot]), pick[slot]]])))); } catch { /* storage blocked */ }
+  return pick.map((r, slot) => rounds[r][slot]);
 }

@@ -9,12 +9,7 @@ export const THING_PICS = {
 };
 /** A picture file as HTML, sized by font-size like the emoji it stands for. */
 export const thing = (file) => `<img class="thing" src="things/${file}.webp" alt="" width="256" height="256" draggable="false">`;
-/** Who hosts each grade: its picture and its recorded voice (host-voice.js). */
-export const HOSTS = { 1: "chick", 2: "fox", 3: "owl", 4: "eagle", 5: "lion" };
-/** A "How it works" card: the grade's host tells it, and its picture sits in the example's corner. */
-export const withHost = (card, grade) => card && { ...card, emoji: hostPic(grade), exampleHtml: `<span class="card-pic" aria-hidden="true">${card.emoji}</span>${card.exampleHtml ?? ""}` };
-export const hostPic = (grade) => thing(`host-${HOSTS[grade] ?? HOSTS[1]}`);
 /** Every picture file in things/. */
-export const FILES = [...new Set([...Object.values(THING_PICS), ...["brownies"], ...Object.values(HOSTS).map((h) => `host-${h}`)])];
+export const FILES = [...new Set([...Object.values(THING_PICS), ...["brownies"]])];
 /** Fetch them all early, so none pops in late in the middle of a question. */
 export function loadThings() { for (const n of FILES) new Image().src = `things/${n}.webp`; }

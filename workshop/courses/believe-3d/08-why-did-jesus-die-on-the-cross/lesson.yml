@@ -153,10 +153,10 @@ sections:
     say: >-
       Sin is when we choose to do something wrong. It pulls us away from God, and we could not fix that by
       ourselves. So Jesus, who never did anything wrong, took our sins on himself. He was nailed to a cross.
-      Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not angry. He prayed,
+      The Virgin Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not angry. He prayed,
       Father, forgive them! Then he gave his life for us. We remember that day on Good Friday.
     cues:
-      - { at: "Mary, his mother", camera: foot }
+      - { at: "The Virgin Mary, his mother", camera: foot }
       - { at: And Jesus was, camera: cross }
       - { at: We remember, camera: wide }
 

@@ -410,7 +410,7 @@ export const PIECES = [
     vox: ["garden-easter-egg"], blurb: "A painted egg for Easter morning.", sound: "pop",
   },
   {
-    id: "prop-garden-mary-shrine", name: "Mary's Shrine", category: "props", rarity: "rare", garden: "mary-shrine", fit: [8, 11],
+    id: "prop-garden-mary-shrine", name: "The Virgin Mary's Shrine", category: "props", rarity: "rare", garden: "mary-shrine", fit: [8, 11],
     vox: ["garden-mary-shrine"], blurb: "A little shrine with a blue niche and two candles for Our Lady.", sound: "chime",
   },
   {
@@ -460,7 +460,7 @@ export const PIECES = [
     vox: ["church-crib"], blurb: "A little stable with the manger, an ox and a lamb, and a star over the roof.", sound: "chime",
   },
   {
-    id: "prop-church-mary", name: "Statue of Mary", category: "props", rarity: "special", church: "mary", fit: [5, 12],
+    id: "prop-church-mary", name: "Statue of the Virgin Mary", category: "props", rarity: "special", church: "mary", fit: [5, 12],
     vox: ["church-roman-mary"], blurb: "A white statue of Our Lady in a blue mantle, on a stone pedestal.", sound: "chime",
   },
   {
@@ -574,8 +574,8 @@ export const PIECES = [
     vox: ["procession-canopy"], blurb: "A cream and gold canopy on four poles, to carry over something precious.", sound: "chime",
   },
   {
-    id: "prop-procession-mary-float", name: "Mary's Float", category: "props", rarity: "rare", procession: "mary-float", fit: [9, 10],
-    vox: ["procession-mary-float"], blurb: "A flowery float carrying a statue of Mary in blue, with a crown of flowers and stars.", sound: "chime",
+    id: "prop-procession-mary-float", name: "The Virgin Mary's Float", category: "props", rarity: "rare", procession: "mary-float", fit: [9, 10],
+    vox: ["procession-mary-float"], blurb: "A flowery float carrying a statue of the Virgin Mary in blue, with a crown of flowers and stars.", sound: "chime",
   },
   {
     id: "prop-procession-luminarias", name: "Luminarias", category: "props", rarity: "common", procession: "luminarias", fit: [12, 4],
@@ -695,7 +695,7 @@ export const PIECES = [
   },
   {
     id: "prop-usher-rose-bushes", name: "Rose Bushes", category: "props", rarity: "common", usher: "rose-bushes", fit: [12, 8],
-    vox: ["usher-rose-bushes"], blurb: "Pink and red roses in tubs with blue ribbons, for Mary's month.", sound: "pop",
+    vox: ["usher-rose-bushes"], blurb: "Pink and red roses in tubs with blue ribbons, for the Virgin Mary's month.", sound: "pop",
   },
 
   // ── Garden, Nature & Animals (6) ──
@@ -1231,8 +1231,8 @@ export const SEASON_PIECES = [
   S("christmas", "manger", "Manger", "manger", [8, 6], "A wooden manger full of straw, a bed for baby Jesus."),
   S("christmas", "bethlehem-star", "Star of Bethlehem", "bethlehem-star", [7, 10], "The bright star that led the Wise Men to Jesus."),
   S("christmas", "christmas-tree", "Christmas Tree", "christmas-tree", [8, 13], "A little tree with a gold star on top. Merry Christmas!"),
-  who("christmas", "nativity-mary", "Mary", "Mary, the mother of Jesus."),
-  who("christmas", "nativity-joseph", "Saint Joseph", "Joseph, who took care of Mary and Jesus."),
+  who("christmas", "nativity-mary", "The Virgin Mary", "The Virgin Mary, the Mother of Jesus."),
+  who("christmas", "nativity-joseph", "Saint Joseph", "Joseph, who took care of the Virgin Mary and Jesus."),
   who("christmas", "nativity-baby-jesus", "Baby Jesus", "Jesus is born! Put Him in the manger."),
   who("christmas", "nativity-shepherd", "Shepherd", "A shepherd who came to see the baby."),
   who("christmas", "nativity-angel", "Angel", "Glory to God in the highest!"),

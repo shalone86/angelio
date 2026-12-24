@@ -10,8 +10,6 @@ import { speak } from "./kit/tts.js";
 import { praise, tryAgain, leadIn } from "./kit/vary.js";
 import * as S from "./kit/store.js";
 import { fracHtml } from "./draw.js";
-import { hostPic } from "./things.js";
-import { hostReads, mixRounds } from "./host-voice.js";
 import { watchFit } from "./fit.js";
 import { fractionWords } from "./fractions.js";
 
@@ -19,7 +17,6 @@ import { fractionWords } from "./fractions.js";
 const fmt = (text) => esc(text).replace(/(\d+)\/(\d+)/g, (_, a, b) => fracHtml(+a, +b));
 /** "1/2" → "one half" for the voice. */
 const voiceOf = (text) => String(text).replace(/(\d+)\/(\d+)/g, (_, a, b) => fractionWords(+a, +b)).replace(/(\d+)\s*%/g, "$1 percent");
-const SENSE_ROUNDS = 4;
 const isFrac = (c) => /^\d+\/\d+$/.test(c);
 
 export function viewSenseList(app) {
@@ -38,7 +35,6 @@ export function viewSenseList(app) {
 export function viewSense(app, levelId) {
   const level = SENSE_LEVELS.find((l) => l.id === levelId) || SENSE_LEVELS[0];
   document.body.classList.add("in-game");
-  hostReads(level.grade);
   app.innerHTML = `
     <section class="play">
       <div class="play-top">
@@ -48,7 +44,7 @@ export function viewSense(app, levelId) {
         <button class="icon-btn" data-hint title="Hint" aria-label="Hint">💡</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
-      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${hostPic(level.grade)}</span><p class="say"></p></div>
+      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${level.emoji}</span><p class="say"></p></div>
       <div class="card board sense-board"></div>
     </section>
     <div class="dock"></div>`;
@@ -66,7 +62,7 @@ export function viewSense(app, levelId) {
   app.querySelector("[data-read]").onclick = () => current && speak(readText(current), { force: true });
   app.querySelector("[data-hint]").onclick = () => current && tell(`💡 ${current.hint || "Think about the equal parts."}`);
 
-  const questions = mixRounds(`sense-${level.id}`, SENSE_ROUNDS, (n) => makeFractionSenseRound(level.grade, n));
+  const questions = makeFractionSenseRound(level.grade, Date.now() & 0xffff);
   let mistakes = 0, alive = true;
 
   (async () => {

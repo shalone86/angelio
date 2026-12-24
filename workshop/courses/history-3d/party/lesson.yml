@@ -1,0 +1,93 @@
+# The party at the end of "The Early Church" (Dec 2026), like the others (pray-3d/party). Not a lesson: no questions, no quiz, no cards. Grandpa says one welcome,
+# then the song goes round and round on the harbor of Alexandria for as long as the child stays (kits/party.js, kits/party-history.js).
+# `kind: party` keeps it off the course's shelf: "Approve and send" refuses it.
+title: "The Early Church Party"
+slug: early-church-party
+status: draft
+kind: party
+course: history-3d
+excerpt: >-
+  A celebration for children who finished The Early Church: Grandpa, the class and people from all eight lessons sing and dance by the sea in the evening sun.
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, party-history]
+kicker: The Early Church
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+# "The Church's One Foundation", three times: everybody, then the music box alone and quiet for the prayer, then the whole band as the ships come in.
+music:
+  song: one-foundation-swing
+  volume: 0.1
+  lift: 4
+  takes: [{}, { solo: accent, beat: false }, { take: 2 }]
+
+stage:
+  set: harbor-party
+  # `party:` is [beat, what, …] in beats of the song: 64 to the round, 192 in all, four to the bar (the words are in kits/party-pray.js and kits/party.js).
+  # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson. No saints here: these are the people round them.
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" },
+      party: [[0, clap], [20, sway], [36, wave], [48, clap], [72, sway], [96, pray], [112, look], [120, clap], [140, wave], [152, sway], [176, clap]] }
+    # the class: the inner ring
+    kid: { body: child, figure: child-idle, mark: in-1, walks: true, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8574a", shoes: "#3a2a20" },
+      party: [[0, hop], [24, clap], [48, ring, 1], [96, pray], [105, go, take, 0.8, [gap-f, gap-g]], [120, look], [124, go, in-1, 0.8, [gap-g, gap-f]], [140, watch, sea-r], [164, wave], [176, hop]] }
+    s1: { body: child-girl, figure: child-girl-idle, mark: in-2, walks: true, poses: { sheet: child-girl-poses }, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#d8609a", shoes: "#3a2a20" },
+      party: [[0, clap], [20, twirl], [36, hop], [48, ring, 1], [96, pray], [108, twirl], [128, hop, b], [140, watch, sea-r], [164, wave], [176, clap]] }
+    s2: { body: child, figure: child-idle, mark: in-3, walks: true, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#d8782e", shoes: "#3a2a20" },
+      party: [[0, hop, b], [24, step], [48, ring, 1], [96, pray], [108, step], [128, hop], [140, watch, sea-l], [160, wave], [176, hop, b]] }
+    s3: { body: child-girl, figure: child-girl-idle, mark: in-4, walks: true, poses: { sheet: child-girl-poses }, recolor: { "#3399cc": skin }, look: { hair: "#c88a48", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#3f8a5a", shoes: "#3a2a20" },
+      party: [[0, sway], [12, hop], [48, ring, 1], [96, pray], [105, go, hear, 0.8], [116, watch, lyre], [125, go, in-4, 0.8], [140, watch, sea-l], [164, wave], [176, hop]] }
+    # the outer ring: people the children met in the eight lessons
+    # from the crowd at Pentecost, from a Roman house church, from Carthage
+    pilgrim: { body: man-beard, figure: joseph-idle, mark: out-1, walks: true, recolor: { "#b8863b": "#b8863b", "#3f6b4a": "#7a3a5a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#b07a4a" },
+      party: [[0, clap], [24, step], [48, ring, -1], [96, pray], [108, sway], [128, clap], [140, watch, sea-r], [164, sway]] }
+    roman: { body: woman, figure: woman-veil-idle, mark: out-3, walks: true, recolor: { "#f4efe6": "#e8c890" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8b080", dress: "#4a6fa0", belt: "#e2b444", shoes: "#5a4030" },
+      party: [[0, sway], [24, clap], [48, ring, -1], [96, pray], [108, step], [128, clap], [140, watch, sea-r], [164, sway]] }
+    carthage: { stars: 2, body: man-beard, figure: joseph-idle, mark: out-5, walks: true, recolor: { "#b8863b": "#c8603a", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" },
+      party: [[0, step], [24, clap], [48, ring, -1], [96, pray], [108, sway], [128, clap], [140, watch, sea-l], [164, sway]] }
+    # from Egypt, from Alexandria, from the ship to Ireland, an Irish mother, a mother from Georgia
+    egypt: { stars: 2, body: woman, figure: woman-veil-idle, mark: out-2, walks: true, recolor: { "#f4efe6": "#3f8a8a" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#e8dcc0", belt: "#7a3a2a", shoes: "#5a4030" },
+      party: [[0, clap], [24, sway], [48, ring, -1], [96, pray], [108, step], [128, clap], [140, watch, sea-r], [164, sway]] }
+    alexandria: { body: man, figure: man-idle, mark: out-6, walks: true, poses: { sheet: man-poses }, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#7a3a5a", belt: "#3a2820", shoes: "#2e2420" },
+      party: [[0, sway], [24, clap], [48, ring, -1], [96, pray], [108, clap], [128, clap], [140, watch, sea-l], [164, sway]] }
+    sailor: { stars: 3, body: man-beard, figure: man-beard-idle, mark: out-4, walks: true, poses: { sheet: man-beard-poses }, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" },
+      party: [[0, hop], [24, clap], [48, ring, -1], [96, pray], [108, step, b], [128, clap], [140, watch, sea-r], [164, sway]] }
+    irish: { stars: 3, body: woman, figure: woman-veil-idle, mark: out-7, walks: true, recolor: { "#f4efe6": "#d8c8a8" }, look: { eyes: "#2a1a10", hair: "#c86a34", skin: "#f2cfae", dress: "#7a4a6a", belt: "#3a2a20", shoes: "#3a2a20" },
+      party: [[0, sway], [24, clap], [48, ring, -1], [96, pray], [108, step], [128, clap], [140, watch, sea-l], [164, sway]] }
+    georgia: { body: woman, figure: woman-veil-idle, mark: out-8, walks: true, recolor: { "#f4efe6": "#f4efe6" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", dress: "#3f7a5a", belt: "#3a2a20", shoes: "#3a2a20" },
+      party: [[0, step], [24, sway], [48, ring, -1], [96, pray], [108, clap], [128, clap], [140, watch, sea-l], [164, sway]] }
+    # the band: a singer from Milan with his lyre, an Irish drummer, a woman from Carthage
+    lyre-man: { body: man, figure: man-idle, mark: lyre, plays: lyre, hold: hold-close, poses: { sheet: man-poses }, recolor: { "#3399cc": skin }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e8b890", shirt: "#f4efe2", belt: "#c23a2c", shoes: "#5a4030" },
+      party: [[0, play]] }
+    drummer: { body: man-beard, figure: man-beard-idle, mark: drum, plays: drum, taps: true, poses: { sheet: man-beard-poses }, recolor: { "#3399cc": skin }, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a7a5a", belt: "#4a3020", shoes: "#5a4030" },
+      party: [[0, play]] }
+    tambourine: { stars: 2, body: woman, figure: woman-idle, mark: tambourine, plays: tambourine, holdAt: [-0.17, 0.19, 0.17], poses: { sheet: woman-poses }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329", dress: "#c8603a", belt: "#e2b444", shoes: "#3a2a20" },
+      party: [[0, play]] }
+    # behind the band: one of Constantine's soldiers, a monk from the desert
+    soldier: { stars: 2, body: man, figure: roman-soldier-idle, mark: soldier, walks: true, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { eyes: "#2a1a10", skin: "#a8703e" },
+      party: [[0, sway], [24, clap], [48, watch, host], [96, pray], [108, sway], [128, clap], [140, watch, sea-l], [164, sway]] }
+    monk: { stars: 3, body: man-beard, figure: desert-anthony-idle, mark: monk, walks: true, look: { eyes: "#2a1a10", hair: "#8a8a8a", skin: "#5e3a26" },
+      party: [[0, sway], [36, look], [48, watch, host], [96, pray], [112, sway], [140, look], [164, sway]] }
+    # by the tables: a bishop on his way home from Nicaea, a grandfather, a sister of the desert, a boy from Hippo
+    bishop: { stars: 2, body: man, figure: early-bishop-shaven-idle, mark: bishop, walks: true, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e8b890", chasuble: "#2f6f9a" },
+      party: [[0, sway], [48, watch, host], [96, pray], [112, sway], [140, look], [164, sway]] }
+    elder: { stars: 3, body: old-man, figure: abraham-idle, mark: elder, look: { eyes: "#2a1a10", skin: "#c89060" },
+      party: [[0, sway], [48, watch, host], [96, pray], [108, sway], [140, look], [164, sway]] }
+    nun: { stars: 2, body: woman, figure: desert-mother-idle, mark: nun, walks: true, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5638", dress: "#c8a878", belt: "#5a3b26", shoes: "#5a3b26" },
+      party: [[0, sway], [24, clap], [48, watch, host], [96, pray], [108, sway], [140, look], [164, sway]] }
+    boy: { body: child, figure: samuel-idle, mark: boy, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#8a5a36" },
+      party: [[0, hop], [32, sway], [48, watch, host], [96, pray], [108, hop, b], [140, look], [164, hop]] }
+
+sections:
+  - id: welcome
+    say: >-
+      You finished The Early Church! We are so happy! Now you can tell your family about the first Christians. Come and celebrate with us!
+    cues:
+      - { at: 0, camera: grandpa }
+  - id: party
+    loop: { song: one-foundation-swing, bpm: 108, beats: 192 }
+    cues:
+      - { at: 0, camera: wide, ease: 9 }
+      - { at: 27, camera: music, ease: 9 }
+      - { at: 45, camera: table, ease: 9 }
+      - { at: 63, camera: end, ease: 10 }   # with 3 stars the evening and the ships, else Grandpa
+      - { at: 97, camera: grandpa, ease: 8.5 }   # back to him, the ships behind: the next round starts here, without a jump

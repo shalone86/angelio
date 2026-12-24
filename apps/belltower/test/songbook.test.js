@@ -2,7 +2,7 @@ import { parseLine } from "../public/js/notes.js";
 // Songbook tests: lyrical hymns filtered cleanly and monotonic beat-aligned note timelines.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { singableHymns, buildTrack, noteWords, HOLD, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS, looksFor, bookShift, KEYS, ledgersAt } from "../public/js/songbook.js";
+import { singableHymns, buildTrack, noteWords, HOLD, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS, looksFor, bookShift, KEYS, ledgersAt, shelvesFor, shelfOf } from "../public/js/songbook.js";
 import { languagesOf } from "../public/js/hymns.js";
 
 test("singableHymns includes lyrical hymns and excludes wordless chimes", () => {
@@ -181,4 +181,16 @@ test("a Catechism song is call and echo all the way: every leader line is sung b
     }
   }
   assert.ok(buildTrack(singableHymns().find((x) => x.id === "joyful"), 1).turns.every((t) => t === ""));
+});
+
+test("the Songbook's sections: every song in exactly one, Christmas carols first in Advent and Christmas (Dec 24, 2026)", () => {
+  for (const id of ["advent", "christmas", "lent", "holy-week", "easter", "pentecost", "ordinary"]) {
+    const got = shelvesFor(id).flatMap((s) => s.hymns.map((h) => h.id));
+    assert.deepEqual([...got].sort(), singableHymns().map((h) => h.id).sort(), id);
+  }
+  for (const id of ["advent", "christmas"]) assert.equal(shelvesFor(id)[0].id, "christmas");
+  assert.equal(shelvesFor("easter")[0].id, "easter");
+  assert.equal(shelvesFor("ordinary")[0].id, "echo");
+  const carols = singableHymns().filter((h) => shelfOf(h) === "christmas").map((h) => h.id);
+  for (const id of ["hark-herald", "adeste", "gloria-in-excelsis", "silent-night", "angels-heard", "joy-world"]) assert.ok(carols.includes(id), id);
 });
