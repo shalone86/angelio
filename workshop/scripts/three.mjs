@@ -47,6 +47,8 @@ const SET_MODELS = {
   'live-party': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall',
     'supper-borscht', 'supper-tacos', 'supper-varenyky', 'supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'supper-spaghetti', 'supper-corn', 'supper-roast-chicken', 'dish-citrus-spritzer', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-bread-basket'],
   'celebrate-party': ['town-house-corner', 'diorama-nativity-mary', 'diorama-nativity-joseph', 'diorama-nativity-baby-jesus', 'diorama-nativity-shepherd', 'diorama-nativity-wise-man'],
+  'celebrate-party:christmas': ['garden-snowman', 'garden-present', 'lesson-king-cake', 'supper-berry-pie', 'supper-braided-bread', 'lesson-soul-cakes'],   // more, for a yard in one season
+  'celebrate-party:easter': ['lesson-blossom-cross', 'garden-chick', 'garden-butterfly', 'lesson-party-balloon'],
   'cloister-class': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'spring-garden': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'mercy-street': ['town-house-cottage', 'town-house-twin-chimney', 'town-house-narrow-box', 'town-house-stacked-annex', 'town-house-corner'],
@@ -316,7 +318,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
   }
   // the library models a set places itself: the garden's shrine and roses; `food: kitchen`: a supper picked by chance from the kitchen's and dinner-voxels.js's dishes (the same one each time for a lesson); `food: <word>` picks another, `food: [slug, …]` names six
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
-    const want = sp ? SET_MODELS[sp.set] ?? (sp.food ? (sp.supper = Array.isArray(sp.food) ? sp.food : pickSupper(sp.food === 'kitchen' ? lesson.title : sp.food)) : null) : null;
+    const want = sp ? (SET_MODELS[sp.set] && [...SET_MODELS[sp.set], ...(SET_MODELS[`${sp.set}:${sp.season}`] ?? [])]) ?? (sp.food ? (sp.supper = Array.isArray(sp.food) ? sp.food : pickSupper(sp.food === 'kitchen' ? lesson.title : sp.food)) : null) : null;
     if (want) sp.models = Object.fromEntries(want.map((s) => [s, (deps.model ?? modelVox)(s)]).filter(([, m]) => m));
   }
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {

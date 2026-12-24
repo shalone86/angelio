@@ -5,7 +5,7 @@
 // (an app's icon, the Watch library…). The Studio, the recording pages and the API go straight to the network.
 // ASSETS is written by `node tools/offline-assets.mjs` (it follows each page's files); bump VERSION when files change.
 
-const VERSION = "v122";
+const VERSION = "v123";
 const SHELL = `hub-shell-${VERSION}`;
 importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
 
@@ -78,7 +78,7 @@ const ASSETS = [
   "/stickers/vox/match-ashes-bowl.svg", "/stickers/vox/match-corn.svg", "/stickers/vox/match-egg-basket.svg", "/stickers/vox/match-icon-lamp.svg",
   "/stickers/vox/match-lighthouse.svg", "/stickers/vox/match-pilgrim-staff.svg", "/stickers/vox/match-pumpkins.svg", "/stickers/vox/match-quill-inkwell.svg",
   "/stickers/vox/match-sailboat.svg", "/stickers/vox/match-signpost.svg", "/stickers/vox/match-turtle.svg", "/stickers/vox/party-believe.svg",
-  "/stickers/vox/party-celebrate.svg", "/stickers/vox/party-live.svg", "/stickers/vox/party-pray.svg", "/stickers/vox/porter-ball.svg",
+  "/stickers/vox/party-celebrate.svg", "/stickers/vox/party-christmas.svg", "/stickers/vox/party-easter.svg", "/stickers/vox/party-live.svg", "/stickers/vox/party-pray.svg", "/stickers/vox/porter-ball.svg",
   "/stickers/vox/porter-bell.svg", "/stickers/vox/porter-book.svg", "/stickers/vox/porter-bread.svg", "/stickers/vox/porter-candle-box.svg",
   "/stickers/vox/porter-cat.svg", "/stickers/vox/porter-choir.svg", "/stickers/vox/porter-clown.svg", "/stickers/vox/porter-cold.svg",
   "/stickers/vox/porter-delivery.svg", "/stickers/vox/porter-family.svg", "/stickers/vox/porter-flour-sack.svg", "/stickers/vox/porter-hurt.svg",

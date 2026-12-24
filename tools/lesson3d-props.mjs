@@ -276,6 +276,7 @@ export const LESSON3D_PROPS = {
   "accordion": { slug: "lesson-accordion", file: "party-celebrate.js", needs: ["how-we-live.js"] },
   "hand-bell": { slug: "lesson-hand-bell", file: "party-celebrate.js", needs: ["how-we-live.js"] },
   "party-star": { slug: "lesson-party-star", file: "party-celebrate.js", needs: ["how-we-live.js"] },
+  "easter-tomb": { slug: "lesson-easter-tomb", file: "party-celebrate.js", needs: ["how-we-live.js"] },
   "ribbon-pole": { slug: "lesson-ribbon-pole", file: "party-celebrate.js", needs: ["how-we-live.js"] },
   "season-cross": { slug: "lesson-season-cross", file: "party-celebrate.js", needs: ["how-we-live.js"] },
   "christmas-crib": { slug: "lesson-christmas-crib", file: "party-celebrate.js", needs: ["how-we-live.js"] },

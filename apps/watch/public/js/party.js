@@ -7,7 +7,9 @@ export const PARTIES = {
   pray: { title: "The How We Pray Party", where: "Sister's garden", sticker: "vox:party-pray" },
   believe: { title: "The What We Believe Party", where: "the church square", sticker: "vox:party-believe" },
   live: { title: "The How We Live Party", where: "the friary garden", sticker: "vox:party-live" },
-  celebrate: { title: "The How We Celebrate Party", where: "the family's yard", sticker: "vox:party-celebrate" },
+  "advent-christmas": { title: "The Christmas Party", where: "the family's yard, in the snow", sticker: "vox:party-christmas" },   // How We Celebrate became three courses (his word, Dec 23, 2026)
+  celebrate: { title: "The Sacraments and the Mass Party", where: "the family's yard", sticker: "vox:party-celebrate" },
+  "lent-easter": { title: "The Easter Party", where: "the family's yard, on Easter morning", sticker: "vox:party-easter" },
 };
 export const partyFile = (id) => `party/${id}.json`;
 export const partyPicture = (id) => `party/${id}.jpg`;

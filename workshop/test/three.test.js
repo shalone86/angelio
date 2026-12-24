@@ -280,3 +280,13 @@ test("every course party: its loop is a whole number of the song's rounds, every
   }
   }
 });
+
+test("every lesson of a course with shelves stands on one shelf, and each shelf has its party", () => {
+  const root = path.join(ROOT, "courses");
+  for (const c of fs.readdirSync(root)) {
+    const f = path.join(root, c, "course.yml"); if (!fs.existsSync(f)) continue; const shelves = [...fs.readFileSync(f, "utf8").matchAll(/^ {2}- \{ watch: .*?(?:party: ([\w-]+), )?lessons: \[([\d, ]+)\] \}$/gm)].map((m) => ({ party: m[1], lessons: m[2].split(",").map(Number) })); if (!shelves.length) continue;
+    const all = shelves.flatMap((s) => s.lessons); assert.equal(new Set(all).size, all.length);
+    for (const d of fs.readdirSync(path.join(root, c))) { const y = path.join(root, c, d, "lesson.yml"), n = fs.existsSync(y) && fs.readFileSync(y, "utf8").match(/^number: *(\d+)/m)?.[1]; if (n) assert.ok(all.includes(Number(n)), `${c}/${d}: add ${n} to shelves in course.yml`); }
+    for (const s of shelves) if (s.party) assert.match(fs.readFileSync(path.join(root, c, s.party, "lesson.yml"), "utf8"), /^kind: party$/m);
+  }
+});

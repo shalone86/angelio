@@ -5,6 +5,13 @@ watchTitle: How We Celebrate
 style: kids
 # Its course in Watch & Sing (Approve and send to Angelio puts each lesson there).
 watch: celebrate
+# Three courses in Watch & Sing instead of one (his word, Dec 23, 2026: 29 lessons were too many to reach the party). By lesson number; the folders stay here.
+# A NEW LESSON NEEDS ITS NUMBER HERE, or sending it stops and says so. Each course has its own party: `party:` (tools/party-files.mjs, apps/watch/public/js/party.js).
+# `celebrate` keeps its id, so a child who already opened that party keeps it.
+shelves:
+  - { watch: advent-christmas, title: Advent and Christmas, emoji: "🎄", party: party-christmas, lessons: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+  - { watch: celebrate, title: Sacraments and the Mass, emoji: "🕊️", party: party, lessons: [13, 14, 15, 16, 17, 18, 19, 20, 21, 27, 28] }
+  - { watch: lent-easter, title: Lent and Easter, emoji: "🌅", party: party-easter, lessons: [22, 23, 24, 25, 26, 29, 30, 31] }
 # On that shelf the lessons follow their numbers, whichever was sent first (his word, Dec 22, 2026).
 watchOrder: number
 # One host for the whole series (his pick, Dec 22, 2026): Mom, `woman-idle` in the green dress (copy her cast line from any

@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { inLessonOrder, keepClassic, watchQuiz, watchLesson } from "../scripts/watch-lesson.mjs";
+import { inLessonOrder, keepClassic, shelve, watchQuiz, watchLesson } from "../scripts/watch-lesson.mjs";
 import { validateLibrary } from "../../hub/public/js/watch-content.js";
 
 test("the .vox reader is the same as Angelio's (scripts/vox.mjs is a copy of hub/public/js/vox.js)", () => {
@@ -44,6 +44,15 @@ test("a numbered course keeps its lessons in number order in Watch & Sing", () =
   assert.deepEqual(inLessonOrder(["three", "old video", "one"], { one: 1, two: 2, three: 3 }), ["one", "old video", "three"]);
 });
 
+test("one workshop course stands as several courses in Watch & Sing, and no lesson is lost", () => {
+  const shelves = [{ watch: "x", title: "X", emoji: "1", lessons: [1, 2] }, { watch: "c", title: "C", lessons: [3] }, { watch: "z", title: "Z", lessons: [4] }], numbers = { a: 1, b: 2, d: 3, e: 4 };
+  const lib = { lessons: ["a", "b", "d", "e", "old"].map((id) => ({ id })), courses: [{ id: "first", items: ["a"] }, { id: "c", title: "All", emoji: "9", items: ["b", "a", "old", "e", "d"] }, { id: "last", items: [] }] };
+  assert.equal(shelve(lib, shelves, numbers), 3);
+  assert.deepEqual(lib.courses.map((c) => [c.id, c.items]), [["first", ["a"]], ["x", ["a", "b"]], ["c", ["old", "d"]], ["z", ["e"]], ["last", []]]);
+  assert.equal(lib.courses[2].title, "C"); assert.equal(lib.courses[2].emoji, "9", "its own emoji stays");
+  const once = JSON.stringify(lib); assert.equal(shelve(lib, shelves, numbers), 0); assert.equal(JSON.stringify(lib), once, "again changes nothing");
+  lib.lessons.push({ id: "new" }); assert.throws(() => shelve(lib, shelves, { ...numbers, new: 5 }), /No shelf for lesson 5/);
+});
 test('a voxel picture\'s look swaps only his marker colors', () => {
   const art = {kind: 'voxel', fps: 4, size: [1, 1, 1], palette: [null, '#255359', '#FAD689', '#0b346e', '#ff77a8', '#24936e'], frames: []};
   const out = withLook(art, {hair: '#1b1410', skin: '#B97F55', chasuble: '#6b3fa0'});

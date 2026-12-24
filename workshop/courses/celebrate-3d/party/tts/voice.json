@@ -2,141 +2,136 @@
  "speaker": "qwen:presenter-woman",
  "lines": {
   "welcome": {
-   "text": "You finished How We Celebrate! We are so happy! Now you can celebrate every feast with your family, all year long. Come and celebrate with us!",
-   "key": "qwen:presenter-woman|1.0|You finished How We Celebrate! We are so happy! Now you can celebrate every feast with your family, all year long. Come and celebrate with us!",
+   "text": "You finished Sacraments and the Mass! We are so happy! Jesus is with you at every Mass, all year long. Come and celebrate with us!",
+   "key": "qwen:presenter-woman|1.0|You finished Sacraments and the Mass! We are so happy! Jesus is with you at every Mass, all year long. Come and celebrate with us!",
    "words": [
     [
-     0.487,
-     0.63,
+     0.352,
+     0.5,
      "You"
     ],
     [
-     0.64,
-     1.003,
+     0.509,
+     0.882,
      "finished"
     ],
     [
-     1.026,
-     1.224,
-     "How"
+     0.906,
+     1.506,
+     "Sacraments"
     ],
     [
-     1.236,
-     1.379,
-     "We"
-    ],
-    [
-     1.389,
-     1.917,
-     "Celebrate!"
-    ],
-    [
-     2.706,
-     2.876,
-     "We"
-    ],
-    [
-     2.887,
-     3.057,
-     "are"
-    ],
-    [
-     3.068,
-     3.304,
-     "so"
-    ],
-    [
-     3.319,
-     3.621,
-     "happy!"
-    ],
-    [
-     4.607,
-     4.793,
-     "Now"
-    ],
-    [
-     4.804,
-     4.938,
-     "you"
-    ],
-    [
-     4.947,
-     5.132,
-     "can"
-    ],
-    [
-     5.144,
-     5.638,
-     "celebrate"
-    ],
-    [
-     5.669,
-     5.906,
-     "every"
-    ],
-    [
-     5.921,
-     6.158,
-     "feast"
-    ],
-    [
-     6.173,
-     6.358,
-     "with"
-    ],
-    [
-     6.37,
-     6.555,
-     "your"
-    ],
-    [
-     6.567,
-     6.907,
-     "family,"
-    ],
-    [
-     7.362,
-     7.559,
-     "all"
-    ],
-    [
-     7.571,
-     7.844,
-     "year"
-    ],
-    [
-     7.861,
-     8.134,
-     "long."
-    ],
-    [
-     9.416,
-     9.635,
-     "Come"
-    ],
-    [
-     9.649,
-     9.868,
+     1.544,
+     1.748,
      "and"
     ],
     [
-     9.882,
-     10.466,
-     "celebrate"
+     1.761,
+     1.908,
+     "the"
     ],
     [
-     10.504,
-     10.723,
+     1.918,
+     2.121,
+     "Mass!"
+    ],
+    [
+     2.786,
+     2.956,
+     "We"
+    ],
+    [
+     2.967,
+     3.137,
+     "are"
+    ],
+    [
+     3.148,
+     3.384,
+     "so"
+    ],
+    [
+     3.399,
+     3.701,
+     "happy!"
+    ],
+    [
+     4.643,
+     5.061,
+     "Jesus"
+    ],
+    [
+     5.087,
+     5.252,
+     "is"
+    ],
+    [
+     5.262,
+     5.49,
      "with"
     ],
     [
-     10.737,
-     10.895,
+     5.505,
+     5.67,
+     "you"
+    ],
+    [
+     5.68,
+     5.845,
+     "at"
+    ],
+    [
+     5.855,
+     6.147,
+     "every"
+    ],
+    [
+     6.165,
+     6.393,
+     "Mass,"
+    ],
+    [
+     6.573,
+     6.775,
+     "all"
+    ],
+    [
+     6.788,
+     7.068,
+     "year"
+    ],
+    [
+     7.086,
+     7.366,
+     "long."
+    ],
+    [
+     8.296,
+     8.515,
+     "Come"
+    ],
+    [
+     8.529,
+     8.748,
+     "and"
+    ],
+    [
+     8.762,
+     9.346,
+     "celebrate"
+    ],
+    [
+     9.384,
+     9.603,
+     "with"
+    ],
+    [
+     9.617,
+     9.775,
      "us!"
     ]
    ],
-   "dur": 10.95
+   "dur": 9.83
   }
  }
 }
