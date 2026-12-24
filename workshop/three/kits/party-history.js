@@ -4,7 +4,7 @@
 //                         Paul), a palm branch (the martyrs), the Chi-Rho (Constantine), an open book (Nicaea), a basket (Saint Anthony), a burning heart (Saint Augustine), a shamrock (Saint Patrick).
 //                         On one table the feast, on the other things the children met in the lessons. Grandpa stands in the middle of two rings that turn opposite ways.
 //                         Three stars: night falls, the great lighthouse shines, little lamps float on the water, and eight ships sail in with the same eight signs on their sails.
-//                         Marks: MARKS below. Shots: grandpa, wide, music, table, end (one calm drift, no cuts). The song is in three (`meter: 3`).
+//                         Marks: MARKS below. Shots: grandpa, wide, music, table, end (one calm drift, no cuts).
 //   How people move (`party:`): the words are in party-pray.js and party.js.
 //   PROPS.lyre, ["sign-banner"] (the first of the eight), ["sign-ship"], ["water-lamp"]: each with a .vox for his Drawings checklist.
 (function (root) {
@@ -59,7 +59,7 @@
   // ───────── where everybody is ─────────
   const C = [0, 2.7], IN = 1.16, OUT = 2.45, ring = (r, deg, face) => { const a = deg * Math.PI / 180; return at(C[0] + Math.cos(a) * r, C[1] + 0.05 - Math.sin(a) * r, face); };
   const MARKS = {
-    host: { ...at(0, 2.7, 0.03), meter: 3 },
+    host: at(0, 2.7, 0.03),
     "in-1": ring(IN, -22, -0.35), "in-2": ring(IN, 38, -0.2), "in-3": ring(IN, 142, 0.2), "in-4": ring(IN, 202, 0.35),
     "out-1": ring(OUT, -18, -0.5), "out-2": ring(OUT, 14, -0.4), "out-3": ring(OUT, 44, -0.25), "out-4": ring(OUT, 74, -0.1), "out-5": ring(OUT, 106, 0.1), "out-6": ring(OUT, 136, 0.25), "out-7": ring(OUT, 166, 0.4), "out-8": ring(OUT, 198, 0.5),
     lyre: at(-3.62, 3.8, 0.4), drum: at(-4.82, 2.8, 0.45), tambourine: at(-5.6, 3.85, 0.65), soldier: at(-3.55, 1.15, 0.3), monk: at(-5.65, 1.75, 0.45),
@@ -141,7 +141,7 @@
     return { ...base, far: 90, still, solids, solidNames: names, marks: { ...base.marks, ...MARKS },
       shots: ((S) => (still ? Object.fromEntries(Object.keys(S).map((m) => [m, S.wide])) : S))({ grandpa: { pos: [0.08, 2.35, 8.55], look: [0.02, 1.1, 2.3] }, wide: { pos: [0.05, 3.6, 15.1], look: [0, 1.75, 1.2] }, music: { pos: [-1.5, 2.9, 11.6], look: [-2.75, 1.25, 2.2] }, table: { pos: [1.9, 2.95, 11.6], look: [2.75, 1.25, 2.0] }, end: stars > 2 ? { pos: [0.05, 3.45, 14.9], look: [0.05, 2.05, 0.6] } : { pos: [0.08, 2.35, 8.55], look: [0.02, 1.1, 2.3] } }),
       direct: D.direct,
-      tick(t, idle) { const b = D.beat(); D.frame(idle); base.tick?.(t, idle); if (dock) dock.position.y = WY + Math.sin(idle * 0.8) * 0.03; if (walkers) walkers(idle); flags.forEach((g, i) => { g.rotation.x = Math.sin(idle * 0.9 + i * 0.8) * 0.05; g.rotation.z = Math.sin((b / 6) * Math.PI * 2 + i) * 0.018; }); evening(idle); },
+      tick(t, idle) { const b = D.beat(); D.frame(idle); base.tick?.(t, idle); if (dock) dock.position.y = WY + Math.sin(idle * 0.8) * 0.03; if (walkers) walkers(idle); flags.forEach((g, i) => { g.rotation.x = Math.sin(idle * 0.9 + i * 0.8) * 0.05; g.rotation.z = Math.sin((b / 8) * Math.PI * 2 + i) * 0.018; }); evening(idle); },
     };
   };
 })(typeof window !== "undefined" ? window : globalThis);
