@@ -1,4 +1,4 @@
-// Every voxel sticker as one small picture, 256 px, no shadow: hub/public/stickers/pics/<slug>.webp
+// Every voxel sticker as one small picture, 256 px, no shadow, filling the square like an emoji does: hub/public/stickers/pics/<slug>.webp
 //   - the emoji stickers' drawings (sticker-list.mjs)
 //   - the voxel stickers (tools/vox-stickers.mjs), people with a white shine in each eye
 // Run: PLAYWRIGHT=<path> node tools/front-pics/sticker-pics.mjs [slug …]   (about 7 KB each; the old SVGs were about 55 KB)
@@ -69,7 +69,7 @@ if (process.argv[1]?.endsWith("sticker-pics.mjs")) {
   const b = await chromium.launch({ channel: "chrome", args: ["--use-angle=metal"] }); let bytes = 0, bad = 0;
   await Promise.all([0, 1, 2].map(async (k) => {
     const p = await b.newPage(); await p.goto(`file://${path.join(HERE, "draw.html")}`);
-    for (let i = k; i < list.length; i += 3) { const [slug, make] = list[i]; try { const u = await p.evaluate((x) => window.draw(x, 256, 256), make()), buf = Buffer.from(u.split(",")[1], "base64"); fs.writeFileSync(path.join(out, `${slug}.webp`), buf); bytes += buf.length; } catch (e) { bad++; console.log(`not drawn: ${slug}: ${e.message.split("\n")[0]}`); } }
+    for (let i = k; i < list.length; i += 3) { const [slug, make] = list[i]; try { const u = await p.evaluate((x) => window.draw(x, 256, 256), { ...make(), fit: 1.88 }), buf = Buffer.from(u.split(",")[1], "base64"); fs.writeFileSync(path.join(out, `${slug}.webp`), buf); bytes += buf.length; } catch (e) { bad++; console.log(`not drawn: ${slug}: ${e.message.split("\n")[0]}`); } }
   }));
   await b.close(); console.log(`${list.length - bad} stickers, ${Math.round(bytes / 1024)} KB`); if (bad) process.exitCode = 1;
 }
