@@ -279,3 +279,13 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A gold block in the middle of a robe or stole must not change rows between the two breathing frames, or it seems to jump; keep gold to the hem or a full belt (his note, Dec 23).
 - A beard is one color: a strap, fur or trim on the robe never recolors the beard hanging over it (`desert_father`, Saint Anthony, his note, Dec 24).
 - A prayer rope hangs from joined hands: whoever has one keeps `pray-standing` the whole scene. In `rope-monastery` the ropes hang by themselves at m1 to m4, so no `cross-east` or `stand` there (his note, Dec 24).
+- **Angry people:** `eyes: angry` on a cue (`empress-e: { pose: point, eyes: angry }`): the eyes tilt down to the middle under dark brows, and the face turns red; `eyes: normal` lets it go again (his note, Dec 24).
+- **Clothes that change color with the bob:** his two idle frames show the shoulders at different depths, so a bishop's shoulders are one color all over (no red crosses there). Made arm poses take the sleeve from the stand frame (his note, Dec 24).
+- **No hyphens in a respelling:** "Kris-uh-stum" was said in three separate pieces. One plain word ("Krisostom"), tried in two sentences and heard back by the speech check, sounds like a name (his note, Dec 24).
+- **Crowns are metal:** every crown shines like the armor. The gold of a crown is `#e9ba42` / `#c8992d` (METALS in `core.js`); a new crowned figure goes in `CROWNED` in `tools/char-variation.py`, which does it (his note, Dec 24).
+- **Riding a horse:** his own sitting pose on the animal's back, no legs down the sides, the same size as when he stands (`king-riding-idle`, `rides: true` on the cast so he keeps sitting while he moves) (his note, Dec 24).
+- **A bell rings when you tap it:** `sound: bell` on the tap (a church bell instead of the chime), and `then: { light: bell.ring }` swings it (his note, Dec 24).
+- **White clothes in a bright place** (a font, a sunny shore) blow out and lose their edges: use a light gray (`#a4aab4`), which the light turns white (his note, Dec 24).
+- **A veil under a crown turns with her head** like hair does. Still, someone with a long veil who talks to a person beside her turns her whole body (a mark of its own, `olga-talk`), not only her head (his note, Dec 24).
+- **What someone says is in his voice; "he said" is the narrator's.** `voices:` gives the whole sentence to him, so put "he said," before the words: "and said, No!" (his note, Dec 24).
+- **"Tap the lamp to light it": the lamp is dark before the tap** (`dark: true` on the icon-lamp, `then: { light: lamp.burn }` on the tap) (his note, Dec 24).

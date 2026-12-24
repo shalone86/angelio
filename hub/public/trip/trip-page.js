@@ -3,7 +3,7 @@
 // service worker saves its own files when it's installed here, and kit/sw-offline.js plays the saved videos back.
 import {
   CACHES, SAVE_KEY, workers, versionOf, staleWorkers, watchRows, defaultTicks, filesFor, sizeOf, fmtBytes, rowLine,
-  storageLine, DATA_URLS, artUrls, voiceUrls, hostUrls, whenLine, mediaKey, IDLE_MS, WORKER_MS, idleTimer, withTimeout,
+  storageLine, DATA_URLS, artUrls, voiceUrls, hostUrls, HOST_APPS, whenLine, mediaKey, IDLE_MS, WORKER_MS, idleTimer, withTimeout,
 } from "/js/trip.js";
 
 const $ = (s) => document.querySelector(s);
@@ -194,7 +194,7 @@ async function downloadNow() {
     }
     try { await data.put("/watch/data/sizes.json", new Response(JSON.stringify(sizes), { headers: { "content-type": "application/json" } })); } catch { /* fine */ }
     const haveVoice = new Set((await voice.keys()).map((r) => new URL(r.url).pathname + new URL(r.url).search));
-    const hosts = await import("/snap/js/host-lines.js").then((h) => hostUrls(h.HOST_LINES, h.HOST_VERSION)).catch(() => []);
+    const hosts = (await Promise.all(HOST_APPS.map((a) => import(`/${a}/js/host-lines.js`).then((h) => hostUrls(h.HOST_LINES, h.HOST_VERSION, a)).catch(() => [])))).flat();
     const voices = [...voiceUrls(clips?.clips, get("angelio:voice") || "f", code), ...hosts].filter((u) => !haveVoice.has(u));
     const models = artUrls(art);
     const small = [...models.map((u) => [data, u]), ...voices.map((u) => [voice, u])];

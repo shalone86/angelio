@@ -35,3 +35,10 @@ test("fractions and maps: every lesson, thing and map picture has a drawing", as
   const look = (v, id) => { if (Array.isArray(v)) v.forEach((x) => look(x, id)); else if (v && typeof v === "object") { if (typeof v.e === "string") assert.ok(m.has(bare(v.e)), `${id}: ${v.e}`); Object.values(v).forEach((x) => look(x, id)); } };
   for (const l of M.LEVELS) { assert.ok(m.has(bare(l.emoji)), l.id); for (let i = 0; i < 20; i++) for (const q of M.makeLevel(l)) { look(q, l.id); if (q.hero) assert.ok(m.has(bare(q.hero)), `${l.id}: ${q.hero}`); } }
 });
+test("measure and doubles: every lesson's picture, and every one a question names, has a drawing", async () => {
+  const bare = (e) => e.replace(/\ufe0f/g, ""), text = (f) => fs.readFileSync(at(f), "utf8");
+  for (const [app, files] of [["measure", ["measure.js"]], ["doubles", ["doubles.js", "upper.js", "tables.js"]]]) {
+    const { THING_PICS } = await import(at(`${app}/public/js/things.js`)), have = new Set(Object.keys(THING_PICS).map(bare));
+    for (const f of files) for (const m of text(`${app}/public/js/${f}`).matchAll(/\b(?:emoji|icon|e): ?"([^"]+)"/g)) for (const { segment } of new Intl.Segmenter().segment(m[1])) assert.ok(have.has(bare(segment)), `${f}: ${m[1]}`);
+  }
+});

@@ -1702,9 +1702,14 @@ export const LEVELS = [
 
 export const levelById = (id) => LEVELS.find((l) => l.id === id);
 
+/** "a Octagon" → "an Octagon", in everything a question says (the names are filled in by the makers above). */
+const AN = /\b([Aa]) (?=(?:octagon|orange|obtuse|acute|equilateral|isosceles|angle|impossible|unlikely|even|odd|axis|edge|oval)\b)/gi;
+const anWords = (q) => Object.fromEntries(Object.entries(q).map(([k, v]) => [k, typeof v === "string" && ["say", "prompt", "hint", "why", "explain"].includes(k) ? v.replace(AN, "$1n ") : v]));
+/** How many rounds a level has, all recorded by its host, before they come around again. */
+export const ROUNDS = 6;
 export function makeLevel(level, seed = Date.now()) {
   const rand = seeded(seed);
-  return level.gen(rand).slice(0, PER_LEVEL);
+  return level.gen(rand).slice(0, PER_LEVEL).map(anWords);
 }
 
 // 3 stars only with no mistakes (matches the giant sticker); any mistake: mini sticker.

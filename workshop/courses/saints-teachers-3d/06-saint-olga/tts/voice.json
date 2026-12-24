@@ -543,8 +543,8 @@
    "dur": 7.748
   },
   "lead-2": {
-   "text": "Her son was too young! Now, some people in Kyiv were Christians. Olga saw how they lived, and she wanted to know their God. So she listened to a bishop teach about Jesus. An old book says that she listened like a sponge that soaks up water! And Princess Olga was baptized. She was given a new name, too: Helen, like the great Saint Helen!",
-   "key": "qwen:women-saints|0.95|Her son was too young! Now, some people in Kyiv were Christians. Olga saw how they lived, and she wanted to know their God. So she listened to a bishop teach about Jesus. An old book says that she listened like a sponge that soaks up water! And Princess Olga was baptized. She was given a new name, too: Helen, like the great Saint Helen!|{\"Kyiv\": \"Keev\"}",
+   "text": "Her son was too young! Now, some people in Kyiv were Christians. Olga saw how they lived, and she wanted to know their God. So she listened to a bishop teach about Jesus. An old book says that she listened like a sponge that soaks up water! And Princess Olga was baptized. She was given a new name, too... Helen! Like the great Saint Helen!",
+   "key": "qwen:women-saints|0.95|Her son was too young! Now, some people in Kyiv were Christians. Olga saw how they lived, and she wanted to know their God. So she listened to a bishop teach about Jesus. An old book says that she listened like a sponge that soaks up water! And Princess Olga was baptized. She was given a new name, too... Helen! Like the great Saint Helen!|{\"Kyiv\": \"Keev\"}",
    "words": [
     [
      0.661,
@@ -807,72 +807,72 @@
      "baptized."
     ],
     [
-     23.327,
-     23.509,
+     23.272,
+     23.432,
      "She"
     ],
     [
-     23.521,
-     23.773,
+     23.443,
+     23.665,
      "was"
     ],
     [
-     23.789,
-     24.18,
+     23.679,
+     24.025,
      "given"
     ],
     [
-     24.205,
-     24.387,
+     24.047,
+     24.207,
      "a"
     ],
     [
-     24.398,
-     24.58,
+     24.218,
+     24.378,
      "new"
     ],
     [
-     24.592,
-     24.913,
+     24.388,
+     24.672,
      "name,"
     ],
     [
-     24.934,
-     25.116,
-     "too:"
+     24.781,
+     25.174,
+     "too..."
     ],
     [
-     25.127,
-     25.519,
-     "Helen,"
+     26.012,
+     26.486,
+     "Helen!"
     ],
     [
-     25.544,
-     25.865,
-     "like"
+     27.285,
+     27.578,
+     "Like"
     ],
     [
-     25.886,
-     26.068,
+     27.597,
+     27.763,
      "the"
     ],
     [
-     26.079,
-     26.471,
+     27.773,
+     28.13,
      "great"
     ],
     [
-     26.496,
-     26.887,
+     28.153,
+     28.509,
      "Saint"
     ],
     [
-     26.912,
-     27.304,
+     28.532,
+     28.889,
      "Helen!"
     ]
    ],
-   "dur": 27.5
+   "dur": 29.018
   },
   "helen-q": {
    "text": "What was Olga's new name when she was baptized? Lucy, grace, or helen?",
@@ -1017,303 +1017,6 @@
     ]
    ],
    "dur": 6.653
-  },
-  "lead-3": {
-   "text": "Helen! Olga was the first ruler of her land to become a Christian! She was so happy. She said to her son, Come and know Jesus, too! But her son shook his head. No, he said. That made Olga sad. But she did not stop loving him. And she did not stop praying for her people. She said,",
-   "key": "qwen:women-saints|0.95|Helen! Olga was the first ruler of her land to become a Christian! She was so happy. She said to her son, Come and know Jesus, too! But her son shook his head. No, he said. That made Olga sad. But she did not stop loving him. And she did not stop praying for her people. She said,|[[\"Helen!\", \"qwen:women-saints\", 0.95], [\"Olga was the first ruler of her land to become a Christian!\", \"qwen:women-saints\", 0.95], [\"She was so happy.\", \"qwen:women-saints\", 0.95], [\"She said to her son,\", \"qwen:women-saints\", 0.95], [\"Come and know Jesus, too!\", \"qwen:saint-martha\", 0.92], [\"But her son shook his head.\", \"qwen:women-saints\", 0.95], [\"No, he said.\", \"qwen:saint-james\", 1.0], [\"That made Olga sad.\", \"qwen:women-saints\", 0.95], [\"But she did not stop loving him.\", \"qwen:women-saints\", 0.95], [\"And she did not stop praying for her people.\", \"qwen:women-saints\", 0.95], [\"She said,\", \"qwen:women-saints\", 0.95]]",
-   "words": [
-    [
-     0.278,
-     0.753,
-     "Helen!"
-    ],
-    [
-     1.753,
-     2.023,
-     "Olga"
-    ],
-    [
-     2.041,
-     2.252,
-     "was"
-    ],
-    [
-     2.266,
-     2.419,
-     "the"
-    ],
-    [
-     2.429,
-     2.699,
-     "first"
-    ],
-    [
-     2.716,
-     2.987,
-     "ruler"
-    ],
-    [
-     3.004,
-     3.157,
-     "of"
-    ],
-    [
-     3.167,
-     3.32,
-     "her"
-    ],
-    [
-     3.329,
-     3.6,
-     "land"
-    ],
-    [
-     3.617,
-     3.77,
-     "to"
-    ],
-    [
-     3.78,
-     4.109,
-     "become"
-    ],
-    [
-     4.13,
-     4.283,
-     "a"
-    ],
-    [
-     4.293,
-     4.799,
-     "Christian!"
-    ],
-    [
-     5.429,
-     5.666,
-     "She"
-    ],
-    [
-     5.681,
-     6.009,
-     "was"
-    ],
-    [
-     6.03,
-     6.358,
-     "so"
-    ],
-    [
-     6.379,
-     6.799,
-     "happy."
-    ],
-    [
-     7.965,
-     8.155,
-     "She"
-    ],
-    [
-     8.167,
-     8.429,
-     "said"
-    ],
-    [
-     8.446,
-     8.635,
-     "to"
-    ],
-    [
-     8.647,
-     8.837,
-     "her"
-    ],
-    [
-     8.849,
-     9.111,
-     "son,"
-    ],
-    [
-     10.166,
-     10.477,
-     "Come"
-    ],
-    [
-     10.497,
-     10.808,
-     "and"
-    ],
-    [
-     10.828,
-     11.139,
-     "know"
-    ],
-    [
-     11.158,
-     11.729,
-     "Jesus,"
-    ],
-    [
-     11.765,
-     11.99,
-     "too!"
-    ],
-    [
-     13.124,
-     13.35,
-     "But"
-    ],
-    [
-     13.364,
-     13.527,
-     "her"
-    ],
-    [
-     13.537,
-     13.763,
-     "son"
-    ],
-    [
-     13.777,
-     14.002,
-     "shook"
-    ],
-    [
-     14.017,
-     14.242,
-     "his"
-    ],
-    [
-     14.256,
-     14.482,
-     "head."
-    ],
-    [
-     15.339,
-     15.764,
-     "No,"
-    ],
-    [
-     15.791,
-     16.098,
-     "he"
-    ],
-    [
-     16.117,
-     16.543,
-     "said."
-    ],
-    [
-     17.363,
-     17.645,
-     "That"
-    ],
-    [
-     17.663,
-     18.023,
-     "made"
-    ],
-    [
-     18.046,
-     18.406,
-     "Olga"
-    ],
-    [
-     18.429,
-     18.711,
-     "sad."
-    ],
-    [
-     19.755,
-     19.994,
-     "But"
-    ],
-    [
-     20.009,
-     20.181,
-     "she"
-    ],
-    [
-     20.192,
-     20.43,
-     "did"
-    ],
-    [
-     20.446,
-     20.684,
-     "not"
-    ],
-    [
-     20.699,
-     21.004,
-     "stop"
-    ],
-    [
-     21.023,
-     21.394,
-     "loving"
-    ],
-    [
-     21.418,
-     21.656,
-     "him."
-    ],
-    [
-     22.642,
-     22.848,
-     "And"
-    ],
-    [
-     22.861,
-     23.009,
-     "she"
-    ],
-    [
-     23.018,
-     23.224,
-     "did"
-    ],
-    [
-     23.237,
-     23.442,
-     "not"
-    ],
-    [
-     23.455,
-     23.717,
-     "stop"
-    ],
-    [
-     23.734,
-     24.11,
-     "praying"
-    ],
-    [
-     24.134,
-     24.339,
-     "for"
-    ],
-    [
-     24.352,
-     24.501,
-     "her"
-    ],
-    [
-     24.51,
-     24.829,
-     "people."
-    ],
-    [
-     25.65,
-     25.873,
-     "She"
-    ],
-    [
-     25.887,
-     26.196,
-     "said,"
-    ]
-   ],
-   "dur": 26.588
   },
   "quote-1": {
    "text": "God's will be done!",
@@ -1670,7 +1373,7 @@
   },
   "lead-4": {
    "text": "She kept on praying! When Olga died, most of her people still did not know Jesus. But God did not forget her prayers. Olga had a grandson, named Vladimir. He grew up, and he became the prince. And he was baptized, too! Then Vladimir called his people to the river. And so many of them were baptized, all together! God answered Olga's prayer.",
-   "key": "qwen:women-saints|0.95|She kept on praying! When Olga died, most of her people still did not know Jesus. But God did not forget her prayers. Olga had a grandson, named Vladimir. He grew up, and he became the prince. And he was baptized, too! Then Vladimir called his people to the river. And so many of them were baptized, all together! God answered Olga's prayer.|{\"Vladimir\": \"Vlad-ih-meer\"}",
+   "key": "qwen:women-saints|0.95|She kept on praying! When Olga died, most of her people still did not know Jesus. But God did not forget her prayers. Olga had a grandson, named Vladimir. He grew up, and he became the prince. And he was baptized, too! Then Vladimir called his people to the river. And so many of them were baptized, all together! God answered Olga's prayer.",
    "words": [
     [
      0.574,
@@ -1788,211 +1491,211 @@
      "prayers."
     ],
     [
-     10.295,
-     10.602,
+     10.193,
+     10.513,
      "Olga"
     ],
     [
-     10.621,
-     10.861,
+     10.533,
+     10.784,
      "had"
     ],
     [
-     10.876,
-     11.049,
+     10.8,
+     10.981,
      "a"
     ],
     [
-     11.06,
-     11.632,
+     10.992,
+     11.591,
      "grandson,"
     ],
     [
-     11.996,
-     12.593,
+     12.005,
+     12.426,
      "named"
     ],
     [
-     12.631,
-     13.549,
+     12.453,
+     13.099,
      "Vladimir."
     ],
     [
-     14.637,
-     14.805,
+     14.216,
+     14.384,
      "He"
     ],
     [
-     14.815,
-     15.048,
+     14.394,
+     14.627,
      "grew"
     ],
     [
-     15.062,
-     15.23,
+     14.641,
+     14.809,
      "up,"
     ],
     [
-     15.599,
-     15.833,
+     15.178,
+     15.412,
      "and"
     ],
     [
-     15.848,
-     16.017,
+     15.427,
+     15.596,
      "he"
     ],
     [
-     16.028,
-     16.457,
+     15.606,
+     16.036,
      "became"
     ],
     [
-     16.484,
-     16.653,
+     16.063,
+     16.232,
      "the"
     ],
     [
-     16.664,
-     17.028,
+     16.243,
+     16.607,
      "prince."
     ],
     [
-     18.03,
-     18.264,
+     17.608,
+     17.843,
      "And"
     ],
     [
-     18.279,
-     18.448,
+     17.858,
+     18.027,
      "he"
     ],
     [
-     18.459,
-     18.694,
+     18.038,
+     18.273,
      "was"
     ],
     [
-     18.709,
-     19.269,
+     18.288,
+     18.848,
      "baptized,"
     ],
     [
-     19.305,
-     19.474,
+     18.884,
+     19.053,
      "too!"
     ],
     [
-     20.628,
-     20.897,
+     20.281,
+     20.503,
      "Then"
     ],
     [
-     20.915,
-     21.558,
+     20.518,
+     21.048,
      "Vladimir"
     ],
     [
-     21.599,
-     21.944,
+     21.082,
+     21.365,
      "called"
     ],
     [
-     21.966,
-     22.235,
+     21.383,
+     21.605,
      "his"
     ],
     [
-     22.252,
-     22.671,
+     21.62,
+     21.965,
      "people"
     ],
     [
-     22.698,
-     22.893,
+     21.987,
+     22.147,
      "to"
     ],
     [
-     22.905,
-     23.1,
+     22.158,
+     22.318,
      "the"
     ],
     [
-     23.112,
-     23.456,
+     22.328,
+     22.612,
      "river."
     ],
     [
-     24.735,
-     24.98,
+     24.145,
+     24.39,
      "And"
     ],
     [
-     24.996,
-     25.241,
+     24.406,
+     24.651,
      "so"
     ],
     [
-     25.256,
-     25.57,
+     24.667,
+     24.98,
      "many"
     ],
     [
-     25.59,
-     25.767,
+     25.0,
+     25.177,
      "of"
     ],
     [
-     25.778,
-     26.023,
+     25.188,
+     25.433,
      "them"
     ],
     [
-     26.039,
-     26.216,
+     25.449,
+     25.626,
      "were"
     ],
     [
-     26.227,
-     26.812,
+     25.637,
+     26.223,
      "baptized,"
     ],
     [
-     27.004,
-     27.251,
+     26.414,
+     26.661,
      "all"
     ],
     [
-     27.266,
-     27.893,
+     26.677,
+     27.303,
      "together!"
     ],
     [
-     29.34,
-     29.636,
+     28.75,
+     29.047,
      "God"
     ],
     [
-     29.655,
-     30.116,
+     29.065,
+     29.526,
      "answered"
     ],
     [
-     30.145,
-     30.606,
+     29.555,
+     30.016,
      "Olga's"
     ],
     [
-     30.635,
-     31.013,
+     30.045,
+     30.424,
      "prayer."
     ]
    ],
-   "dur": 31.208
+   "dur": 30.618
   },
   "grandson-q": {
    "text": "Who called the people to the river to be baptized? A fisherman, olga's grandson, Vladimir, or the king of England?",
-   "key": "qwen:women-saints|0.95|Who called the people to the river to be baptized? A fisherman, olga's grandson, Vladimir, or the king of England?|{\"Vladimir\": \"Vlad-ih-meer\"}",
+   "key": "qwen:women-saints|0.95|Who called the people to the river to be baptized? A fisherman, olga's grandson, Vladimir, or the king of England?",
    "words": [
     [
      0.252,
@@ -2045,61 +1748,61 @@
      "baptized?"
     ],
     [
-     3.434,
-     3.663,
+     3.349,
+     3.568,
      "A"
     ],
     [
-     3.677,
-     4.345,
+     3.582,
+     4.223,
      "fisherman,"
     ],
     [
-     4.387,
-     4.879,
+     4.264,
+     4.736,
      "olga's"
     ],
     [
-     4.91,
-     5.665,
+     4.767,
+     5.492,
      "grandson,"
     ],
     [
-     5.714,
-     6.469,
+     5.538,
+     6.264,
      "Vladimir,"
     ],
     [
-     6.517,
-     6.745,
+     6.31,
+     6.529,
      "or"
     ],
     [
-     6.76,
-     6.988,
+     6.543,
+     6.762,
      "the"
     ],
     [
-     7.003,
-     7.319,
+     6.776,
+     7.08,
      "king"
     ],
     [
-     7.339,
-     7.567,
+     7.099,
+     7.319,
      "of"
     ],
     [
-     7.582,
-     8.249,
+     7.333,
+     7.974,
      "England?"
     ]
    ],
-   "dur": 8.59
+   "dur": 8.253
   },
   "grandson-q-recap": {
    "text": "Who called the people to the river to be baptized? A fisherman, olga's grandson, Vladimir, or the king of England?",
-   "key": "qwen:women-saints|0.95|Who called the people to the river to be baptized? A fisherman, olga's grandson, Vladimir, or the king of England?|{\"Vladimir\": \"Vlad-ih-meer\"}",
+   "key": "qwen:women-saints|0.95|Who called the people to the river to be baptized? A fisherman, olga's grandson, Vladimir, or the king of England?",
    "words": [
     [
      0.252,
@@ -2152,61 +1855,61 @@
      "baptized?"
     ],
     [
-     3.434,
-     3.663,
+     3.349,
+     3.568,
      "A"
     ],
     [
-     3.677,
-     4.345,
+     3.582,
+     4.223,
      "fisherman,"
     ],
     [
-     4.387,
-     4.879,
+     4.264,
+     4.736,
      "olga's"
     ],
     [
-     4.91,
-     5.665,
+     4.767,
+     5.492,
      "grandson,"
     ],
     [
-     5.714,
-     6.469,
+     5.538,
+     6.264,
      "Vladimir,"
     ],
     [
-     6.517,
-     6.745,
+     6.31,
+     6.529,
      "or"
     ],
     [
-     6.76,
-     6.988,
+     6.543,
+     6.762,
      "the"
     ],
     [
-     7.003,
-     7.319,
+     6.776,
+     7.08,
      "king"
     ],
     [
-     7.339,
-     7.567,
+     7.099,
+     7.319,
      "of"
     ],
     [
-     7.582,
-     8.249,
+     7.333,
+     7.974,
      "England?"
     ]
    ],
-   "dur": 8.59
+   "dur": 8.253
   },
   "heaven": {
    "text": "Olga's grandson! Now Saint Olga is with Jesus in heaven. And Saint Vladimir is there, too! Today, many families have an icon of Saint Olga, and they ask her to pray for them.",
-   "key": "qwen:women-saints|0.95|Olga's grandson! Now Saint Olga is with Jesus in heaven. And Saint Vladimir is there, too! Today, many families have an icon of Saint Olga, and they ask her to pray for them.|{\"Vladimir\": \"Vlad-ih-meer\"}",
+   "key": "qwen:women-saints|0.95|Olga's grandson! Now Saint Olga is with Jesus in heaven. And Saint Vladimir is there, too! Today, many families have an icon of Saint Olga, and they ask her to pray for them.",
    "words": [
     [
      0.377,
@@ -2259,122 +1962,122 @@
      "heaven."
     ],
     [
-     6.107,
-     6.181,
+     5.949,
+     6.151,
      "And"
     ],
     [
-     6.186,
-     6.301,
+     6.164,
+     6.479,
      "Saint"
     ],
     [
-     6.308,
-     6.485,
+     6.499,
+     6.983,
      "Vladimir"
     ],
     [
-     6.496,
-     6.55,
+     7.014,
+     7.16,
      "is"
     ],
     [
-     6.553,
-     6.627,
+     7.169,
+     7.372,
      "there,"
     ],
     [
-     6.726,
-     8.242,
+     7.491,
+     7.868,
      "too!"
     ],
     [
-     9.353,
-     10.048,
+     8.932,
+     9.627,
      "Today,"
     ],
     [
-     10.182,
-     10.427,
+     9.761,
+     10.006,
      "many"
     ],
     [
-     10.443,
-     10.847,
+     10.022,
+     10.426,
      "families"
     ],
     [
-     10.873,
-     11.065,
+     10.452,
+     10.644,
      "have"
     ],
     [
-     11.077,
-     11.215,
+     10.656,
+     10.794,
      "an"
     ],
     [
-     11.224,
-     11.522,
+     10.803,
+     11.101,
      "icon"
     ],
     [
-     11.541,
-     11.68,
+     11.12,
+     11.259,
      "of"
     ],
     [
-     11.689,
-     11.987,
+     11.268,
+     11.566,
      "Saint"
     ],
     [
-     12.006,
-     12.251,
+     11.585,
+     11.83,
      "Olga,"
     ],
     [
-     12.759,
-     12.939,
+     12.338,
+     12.518,
      "and"
     ],
     [
-     12.95,
-     13.13,
+     12.529,
+     12.709,
      "they"
     ],
     [
-     13.141,
-     13.321,
+     12.72,
+     12.9,
      "ask"
     ],
     [
-     13.333,
-     13.463,
+     12.912,
+     13.042,
      "her"
     ],
     [
-     13.471,
-     13.601,
+     13.05,
+     13.18,
      "to"
     ],
     [
-     13.609,
-     13.839,
+     13.188,
+     13.418,
      "pray"
     ],
     [
-     13.854,
-     14.034,
+     13.433,
+     13.613,
      "for"
     ],
     [
-     14.045,
-     14.225,
+     13.624,
+     13.804,
      "them."
     ]
    ],
-   "dur": 14.487
+   "dur": 14.066
   },
   "lamp-tap": {
    "text": "Tap the little lamp to light it!",
@@ -2673,6 +2376,303 @@
     ]
    ],
    "dur": 15.541
+  },
+  "lead-3": {
+   "text": "Helen! Olga was the first ruler of her land to become a Christian! She was so happy. She said to her son, Come and know Jesus, too! But her son shook his head, and said, No! That made Olga sad. But she did not stop loving him. And she did not stop praying for her people. She said,",
+   "key": "qwen:women-saints|0.95|Helen! Olga was the first ruler of her land to become a Christian! She was so happy. She said to her son, Come and know Jesus, too! But her son shook his head, and said, No! That made Olga sad. But she did not stop loving him. And she did not stop praying for her people. She said,|[[\"Helen!\", \"qwen:women-saints\", 0.95], [\"Olga was the first ruler of her land to become a Christian!\", \"qwen:women-saints\", 0.95], [\"She was so happy.\", \"qwen:women-saints\", 0.95], [\"She said to her son,\", \"qwen:women-saints\", 0.95], [\"Come and know Jesus, too!\", \"qwen:saint-martha\", 0.92], [\"But her son shook his head, and said,\", \"qwen:women-saints\", 0.95], [\"No!\", \"qwen:saint-james\", 1.0], [\"That made Olga sad.\", \"qwen:women-saints\", 0.95], [\"But she did not stop loving him.\", \"qwen:women-saints\", 0.95], [\"And she did not stop praying for her people.\", \"qwen:women-saints\", 0.95], [\"She said,\", \"qwen:women-saints\", 0.95]]",
+   "words": [
+    [
+     0.278,
+     0.753,
+     "Helen!"
+    ],
+    [
+     1.753,
+     2.023,
+     "Olga"
+    ],
+    [
+     2.041,
+     2.252,
+     "was"
+    ],
+    [
+     2.266,
+     2.419,
+     "the"
+    ],
+    [
+     2.429,
+     2.699,
+     "first"
+    ],
+    [
+     2.716,
+     2.987,
+     "ruler"
+    ],
+    [
+     3.004,
+     3.157,
+     "of"
+    ],
+    [
+     3.167,
+     3.32,
+     "her"
+    ],
+    [
+     3.329,
+     3.6,
+     "land"
+    ],
+    [
+     3.617,
+     3.77,
+     "to"
+    ],
+    [
+     3.78,
+     4.109,
+     "become"
+    ],
+    [
+     4.13,
+     4.283,
+     "a"
+    ],
+    [
+     4.293,
+     4.799,
+     "Christian!"
+    ],
+    [
+     5.429,
+     5.666,
+     "She"
+    ],
+    [
+     5.681,
+     6.009,
+     "was"
+    ],
+    [
+     6.03,
+     6.358,
+     "so"
+    ],
+    [
+     6.379,
+     6.799,
+     "happy."
+    ],
+    [
+     7.965,
+     8.155,
+     "She"
+    ],
+    [
+     8.167,
+     8.429,
+     "said"
+    ],
+    [
+     8.446,
+     8.635,
+     "to"
+    ],
+    [
+     8.647,
+     8.837,
+     "her"
+    ],
+    [
+     8.849,
+     9.111,
+     "son,"
+    ],
+    [
+     10.166,
+     10.477,
+     "Come"
+    ],
+    [
+     10.497,
+     10.808,
+     "and"
+    ],
+    [
+     10.828,
+     11.139,
+     "know"
+    ],
+    [
+     11.158,
+     11.729,
+     "Jesus,"
+    ],
+    [
+     11.765,
+     11.99,
+     "too!"
+    ],
+    [
+     12.797,
+     13.02,
+     "But"
+    ],
+    [
+     13.034,
+     13.195,
+     "her"
+    ],
+    [
+     13.205,
+     13.428,
+     "son"
+    ],
+    [
+     13.442,
+     13.665,
+     "shook"
+    ],
+    [
+     13.679,
+     13.902,
+     "his"
+    ],
+    [
+     13.916,
+     14.139,
+     "head,"
+    ],
+    [
+     14.248,
+     14.441,
+     "and"
+    ],
+    [
+     14.454,
+     14.648,
+     "said,"
+    ],
+    [
+     15.646,
+     16.341,
+     "No!"
+    ],
+    [
+     17.216,
+     17.498,
+     "That"
+    ],
+    [
+     17.516,
+     17.876,
+     "made"
+    ],
+    [
+     17.899,
+     18.259,
+     "Olga"
+    ],
+    [
+     18.282,
+     18.563,
+     "sad."
+    ],
+    [
+     19.608,
+     19.846,
+     "But"
+    ],
+    [
+     19.862,
+     20.034,
+     "she"
+    ],
+    [
+     20.045,
+     20.283,
+     "did"
+    ],
+    [
+     20.298,
+     20.537,
+     "not"
+    ],
+    [
+     20.552,
+     20.856,
+     "stop"
+    ],
+    [
+     20.876,
+     21.247,
+     "loving"
+    ],
+    [
+     21.27,
+     21.509,
+     "him."
+    ],
+    [
+     22.495,
+     22.7,
+     "And"
+    ],
+    [
+     22.713,
+     22.862,
+     "she"
+    ],
+    [
+     22.871,
+     23.076,
+     "did"
+    ],
+    [
+     23.089,
+     23.295,
+     "not"
+    ],
+    [
+     23.308,
+     23.57,
+     "stop"
+    ],
+    [
+     23.587,
+     23.963,
+     "praying"
+    ],
+    [
+     23.987,
+     24.192,
+     "for"
+    ],
+    [
+     24.205,
+     24.353,
+     "her"
+    ],
+    [
+     24.363,
+     24.682,
+     "people."
+    ],
+    [
+     25.502,
+     25.725,
+     "She"
+    ],
+    [
+     25.74,
+     26.049,
+     "said,"
+    ]
+   ],
+   "dur": 26.441
   }
  }
 }

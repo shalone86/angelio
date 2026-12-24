@@ -16,12 +16,18 @@ export const EXTRA_COPIES = [["kit/kids.js", "hub/public/js/kids.js"], ["kit/kid
 // Kept in kit/ (the master) but not copied into the apps, so they aren't in any app's download (Dec 18, his word:
 // "remove the chiptune sample kit to save space in the download. But keep it in the repo"). The games' music is off.
 // To bring the music back: take a file off this list, run kit-sync, and add it to the games' sw.js ASSETS again.
-export const REPO_ONLY = ["arcade-music.js", "game-music.js"];
+export const REPO_ONLY = ["arcade-music.js", "game-music.js", "host-voice.js", "icons.js"];
 /** Files only the learning apps carry (the games have their own front pages). Doubles to Write, and PreK Math. */
 export const LEARNING_ONLY = ["front.js", "front-look.js"];
 export const LEARNING_APPS = ["snap", "regroup", "doubles", "fractions", "maps", "measure", "grammar", "letters", "read", "spell", "write"].map((a) => `apps/${a}`);
+/** Learning apps whose animals read (kit/host-voice.js), one a grade. */
+export const HOST_APPS = ["maps"];
 export const KIT_FILES = fs.readdirSync("kit").filter((f) => f.endsWith(".js") && !REPO_ONLY.includes(f) && !LEARNING_ONLY.includes(f));
 for (const f of LEARNING_ONLY) for (const a of LEARNING_APPS) EXTRA_COPIES.push([`kit/${f}`, `${a}/public/js/kit/${f}`]);
+/** Learning apps with our pictures in place of emoji (kit/icons.js with the app's own js/things.js). PreK Math has an older one of its own. */
+export const PICTURE_APPS = ["maps", "measure", "doubles"];
+for (const a of PICTURE_APPS) EXTRA_COPIES.push(["kit/icons.js", `apps/${a}/public/js/icons.js`]);
+for (const a of HOST_APPS) EXTRA_COPIES.push(["kit/host-voice.js", `apps/${a}/public/js/host-voice.js`]);
 EXTRA_COPIES.push(["kit/front-look.js", "apps/articulate/public/js/front-look.js"]);
 if (process.argv[1]?.endsWith("kit-sync.mjs")) {
   let changed = 0;

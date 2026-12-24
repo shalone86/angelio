@@ -5,7 +5,7 @@ The branch is **`claude/voices-stickers`** (pushed, main merged in, **not live**
 Another chat makes the lessons (history); it finishes the last three voice recordings and pushes them to this branch, then leaves it to you.
 
 **Update, Dec 24:** PreK Math's seven voices (he said they sound good) and the Sticker World pictures are **live** (main 1fa168da, hub v128). Work continues on `claude/learning-apps`.
-Fractions and Maps have their pictures there, not live, waiting for him to look: https://claude.ai/artifact/PcmnxUg5ZUacYuQ3tbezAT (Fractions) and
+Fractions and Maps have their pictures too, live since Dec 24 (main 1048356a, hub v130). His private copies: https://claude.ai/artifact/PcmnxUg5ZUacYuQ3tbezAT (Fractions) and
 https://claude.ai/artifact/8TxpmFpw61Qg7pQ9xqfjyu (Maps). How: `docs/wip/art-pages/README.md`. The next small ones are Measure (29) and Doubles (33). The tables below are from before this.
 
 ## The goal
@@ -64,3 +64,15 @@ PreK Math's art. **Articulation keeps its art: he said it doesn't need it.**
 ## House rules
 Read `CLAUDE.md` first. Ask before every push to main; no pull requests unless he asks. Don't touch `/Users/shalone/angelio`,
 `angelio-nicholas`, `angelio-sing`, `angelio-game-fixes` or `saints-voices`: other chats work there. Trade new props and preferences with the lessons chats.
+
+## Fractions and Maps hosts (Dec 24, 2026)
+He chose the voices: Fractions 1 chick (A), 2 fox (A), 3 owl (A), 4 eagle (B), 5 lion (B); Maps K-1 duck (A), 2 horse (B), 3 giraffe (A), 4-5 beaver (B). Clips: `tools/host-voices/refs/`.
+Each lesson has set rounds, so every line can be recorded, and mixes its questions from all of them (`mixRounds`; he wants neither endless recordings nor a predictable app): Fractions 8 (grades 1-3) or 4 (grades 4-5), Fraction Sense 4, Maps 6. Add rounds: raise the number, collect, record again (only new lines).
+Steps: `collect-app.cjs <app>` (lines), `record-app.py <app> <folder>` (Mac voice, about 4 s a line), `node tools/host-voice.mjs <folder> <app>` (small clips), then test, a private page for him, and ask before going live.
+**Status:** hosts are in both apps on this branch; recording. The host-voice tests fail until the clips are in.
+
+## Measure and Doubles pictures (2026-12-24, on the branch, not live)
+Every emoji in both apps' lessons is now a voxel picture or a plain icon (`js/things.js`, `js/icons.js`); 19 new pieces are in
+`tools/front-pics/lesson-things.mjs` and on the Drawings checklist. `icons.js` is now one shared file, `kit/icons.js`, copied to
+Fractions, Maps, Measure and Doubles (`PICTURE_APPS` in `tools/kit-sync.mjs`); it also swaps emoji drawn inside a chart or a scale.
+Sticker prizes stay emoji. Next: Shalone looks at the private pages, then hosts, then voices. Nothing goes to main without his yes.
