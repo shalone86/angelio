@@ -6,18 +6,9 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { scene } from "./draw.mjs";
+import { QUESTIONS } from "./question-list.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "../..");
-/** name: the picture in draw.mjs's one-line words. */
-export const QUESTIONS = {
-  snap: {
-    bear: "bear~-30", elephant: "elephant~-30", jar: "jar", door: "door~-10", window: "window~-8", tv: "tv~-8", kite: "kite~-6", ball: "soccer-ball", scissors: "scissors~-8", magnet: "magnet~-14",
-    scale: "scale~-10", palette: "palette~-8", puzzle: "puzzle-piece~-14", target: "target~-16", rainbow: "rainbow~-8", think: "boy-think bubble(?)", apple: "apple", flower: "flower~-10", cookie: "cookie~-12",
-    pizza: "pizza-slice~-8", egg: "plain-egg", tent: "pointed-tent~-5", clock: "clock(3,0)", gift: "present~-4", star: "shape(star,gold)", heart: "shape(heart,red)", duck: "duck", fish: "fish", car: "car",
-    bee: "bumblebee~-35", tree: "fruit-tree", chick: "chick", basket: "basket", bridge: "footbridge", shapes: "shape(rhombus,blue)", ten: '"10"/blue', numbers: '"123"/blue', equals: '"="/green',
-    mix: "block(green,3) block(purple,2)", pattern: "block(red,1) block(blue,1) block(red,1)", "pattern-long": "block(red,1) block(blue,1) block(blue,1) block(red,1)",
-  },
-};
 if (process.argv[1]?.endsWith("questions.mjs")) {
   const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? "playwright");
   const b = await chromium.launch({ channel: "chrome", args: ["--use-angle=metal"] }), p = await b.newPage();

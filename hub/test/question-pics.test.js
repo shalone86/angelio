@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { QUESTIONS } from "../../tools/front-pics/questions.mjs";
+import { QUESTIONS } from "../../tools/front-pics/question-list.mjs";
 
 const at = (p) => new URL(`../../apps/${p}`, import.meta.url);
 for (const app of Object.keys(QUESTIONS)) test(`${app}: every question picture is drawn, used and kept offline`, async () => {
