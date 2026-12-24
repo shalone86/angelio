@@ -167,7 +167,9 @@ sections:
     cues:
       - { at: So the, go: square, camera: wide, light: square.gate, papa: { walk: out-1, speed: 1.5 }, p2: { walk: out-2, speed: 1.5 }, p3: { walk: out-3, speed: 1.4 } }
       - { at: Families, light: square.petals, papa: hold-out, son: hold-out, p2: hold-out, wife: hold-low, kid-1: wave, kid-2: pray-standing }
-      - { at: And now, camera: card, ease: 6, m1: { walk: door-1, speed: 1.2 }, m2: { walk: door-2, speed: 1.2 }, m3: pray-standing }
+      - { at: And now, camera: card, ease: 6, m1: { walk: door-0, speed: 1.6 }, m3: pray-standing }
+      - { at: together, m1: { walk: door-1, speed: 1.6 } }
+      - { at: in the daylight, m2: { walk: door-2, speed: 1.25 } }
 
   - id: law-q
     say: "What did the new law do? It closed all the roads, it made candy free, or it made Christians free?"
@@ -292,7 +294,8 @@ sections:
   - id: goodbye
     say: Well remembered! This Sunday, when you walk into church, say, thank you, Jesus, that we are free to pray! See you next time.
     cues:
-      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, pose: stand }, s2: { walk: end-b, pose: hands-back } }
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
       - { at: thank you, grandpa: pray-standing, kid: pray-standing }
       - { at: See you, grandpa: wave, kid: stand, s2: wave }
 
