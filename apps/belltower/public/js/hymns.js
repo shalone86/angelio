@@ -14,10 +14,16 @@
 // lang: the language of lines and verses when it isn't English ("cu" for a song sung only in its own language).
 // carol: a Christmas carol (an Eastern one shows as a carol in the Songbook, not as chant).
 // spiritual: an African American spiritual (its own tag in the Songbook).
+// catechism: one of his Catechism songs, sung call and echo (his words and tune, not public domain; made with turns() below).
+// turn on a line: "call" (the leader sings, an octave lower) or "echo" (the kids sing it back). Every call has its echo.
 // label on a line: a small heading over it in the words ("Tone 4").
 // The bells ring verse 1 only; the Songbook sings every verse, in the language picked.
 // songbook: true means the Songbook sings it; of the tower's rounds, only The Carillon rings it, in season.
 import { parseLine } from "./notes.js";
+
+/** A call-and-echo song: every line sung by the leader, then sung back by the kids. `to` is the echo's own notes, when
+ *  they aren't the same (a breath before the next line comes in early). */
+const turns = (lines) => lines.flatMap(({ n, w, to = n, label }) => [{ n, w, turn: "call", ...(label ? { label } : {}) }, { n: to, w, turn: "echo" }]);
 
 export const HYMNS = [
   {
@@ -917,6 +923,24 @@ export const HYMNS = [
         "Than when we'd _ first be- gun.",
       ],
     ],
+  },
+  // ---- His Catechism songs, call and echo: one chorus and one verse (docs/wip/sing-shelf.md) ----
+  {
+    // His own song, words exactly as he sings them. The notes were worked out from his recording (the song on Watch & Sing):
+    // C major, 89 beats a minute, one bar a line, the leader an octave under the echo. The chorus is its first eight lines;
+    // the verse is the four saints in the middle. Two notes slide on the recording and are written as la and sol.
+    id: "who-are-the-saints", title: "Who Are the Saints?", tune: "WHO ARE THE SAINTS",
+    credit: "Words and music: Shalone Cason.", bpm: 89, seasons: null, songbook: true, catechism: true,
+    lines: turns([
+      { label: "Chorus", n: "do':1.5 re':.5 do':.5 do':1.5", w: "Who are the saints?" },
+      { n: "do':.5 do':.5 do':.5 la:.5 sol:.5 mi:.5 mi:1", w: "Saints are bap- tized peo- _ ple" },
+      { n: "do':.5 do':.5 do':.5 re':.5 mi':2", w: "Saints love Je- sus Christ" },
+      { n: "do':.5 do':.5 do':.5 la:.5 mi:.5 mi:1.5", w: "We should be like the saints" },
+      { label: "Verse", n: "do':.5 do':.5 re':.5 do':.5 do':1 do':1", w: "Pe- ter was the first pope" },
+      { n: "do':.5 do':.5 la:.5 sol:.5 sol:2", w: "Nich- olas gave _ gifts" },
+      { n: "do':.5 do':.5 re':.5 mi':.5 mi':2", to: "do':.5 do':.5 re':.5 mi':.5 mi':1.5", w: "Mar- y was a nun" },
+      { n: "do':.25 do':.25 do':.5 do':.5 la:.5 sol:.5 mi:1.5", to: "do':.25 do':.25 do':.5 do':.5 la:.5 sol:.5 mi:2", w: "The- o- do- ra was a queen" },
+    ]),
   },
 ];
 

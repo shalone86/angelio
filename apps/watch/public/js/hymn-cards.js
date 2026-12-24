@@ -306,5 +306,11 @@ export const HYMN_CARDS = [
    ["#f2c230", 45.1, 17.6, 30],
    ["#f08a24", 64.7, 7.8, 37],
    ["#e5484d", 74.4, 17.6, 44]]
+ },
+ { "id": "who-are-the-saints", "title": "Who Are the Saints?", "kind": "catechism", "seasons": [], "slavonic": false, "first": "Who are the saints?", "notes": [
+   ["#e5484d", 6, 31, 43.8],
+   ["#f08a24", 39, 9, 36.8],
+   ["#e5484d", 50, 9, 43.8],
+   ["#e5484d", 61, 31, 43.8]]
  }
 ];
