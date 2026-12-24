@@ -25,3 +25,11 @@ export function oneRow(season, coming) {
   const seen = new Set();
   return takeTurns([season, coming]).filter((x) => !seen.has(x.id) && seen.add(x.id));
 }
+
+/** The season's box ("It's Advent!") on the home page. Advent's comes down at midnight as December 24 begins (his word, Dec 24, 2026);
+ *  the Christmas box goes up on the 25th. day: a Date (its local day) or "YYYY-MM-DD". */
+export function showSeasonBox(seasonId, day) {
+  if (seasonId === "ordinary") return false;
+  const md = day instanceof Date ? `${day.getMonth() + 1}-${day.getDate()}` : String(day).slice(5);
+  return !(seasonId === "advent" && md === "12-24");
+}
