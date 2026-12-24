@@ -377,6 +377,7 @@ export const PARTY_STICKERS = [
   { slug: "party-celebrate", file: "uploads/woman-idle", name: "Mom at the Party", look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } },
   { slug: "party-christmas", file: "variations/magi-young-idle", name: "Star Singer at the Party", look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8f1d2c" } },
   { slug: "party-easter", file: "uploads/child-girl-idle", name: "Girl in White at the Party", map: { "#3399cc": "#d8a878" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#ffffff", shoes: "#f4f0e8" } },
+  { slug: "party-saints", file: "variations/saint-martha-idle", name: "Saint Martha at the Party", look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } },
 ];
 const CONFETTI = [[7, 14, "#f2b632"], [13, 27, "#e5484d"], [5, 40, "#1d7fe0"], [12, 49, "#1ea55b"], [18, 8, "#7c5cff"], [56, 12, "#e5484d"], [51, 24, "#1ea55b"], [59, 36, "#f2b632"], [52, 47, "#7c5cff"], [46, 6, "#1d7fe0"]]
   .map(([x, y, c], i) => `<rect x="${x - 1.6}" y="${y - 1.6}" width="3.2" height="3.2" rx=".5" fill="${c}" transform="rotate(${(i * 37) % 90} ${x} ${y})"/>`).join("");

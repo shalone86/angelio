@@ -60,7 +60,7 @@ stage:
       party: [[0, play]] }
     drummer: { body: man-beard, figure: man-beard-idle, mark: drum, plays: drum, taps: true, poses: { sheet: man-beard-poses }, recolor: { "#3399cc": skin }, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a7a5a", belt: "#4a3020", shoes: "#5a4030" },
       party: [[0, play]] }
-    tambourine: { stars: 2, body: woman, figure: woman-idle, mark: tambourine, plays: tambourine, poses: { sheet: woman-poses }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329", dress: "#c8603a", belt: "#e2b444", shoes: "#3a2a20" },
+    tambourine: { stars: 2, body: woman, figure: woman-idle, mark: tambourine, plays: tambourine, holdAt: [-0.17, 0.19, 0.17], poses: { sheet: woman-poses }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#6f4329", dress: "#c8603a", belt: "#e2b444", shoes: "#3a2a20" },
       party: [[0, play]] }
     # behind the band: one of Constantine's soldiers, a monk from the desert
     soldier: { stars: 2, body: man, figure: roman-soldier-idle, mark: soldier, walks: true, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, look: { eyes: "#2a1a10", skin: "#a8703e" },

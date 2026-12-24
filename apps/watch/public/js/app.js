@@ -26,7 +26,7 @@ import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
 import { search, resultLine } from "./search.js";
 import { HYMN_CARDS } from "./hymn-cards.js";
-import { SAINTS, groupTitle, isSaintsCourse, saintGroups, saintIds } from "./saints.js";
+import { SAINTS, groupTitle, isSaintsCourse, saintIds, saintSection, saintSections } from "./saints.js";
 import { GROW, partyBest, partyFile, partyFor, partyLevel, partyPicture, leftLine, sawIt } from "./party.js";
 import { CLASSIC, isClassic, isClassicCourse, seasonMix, split } from "./classic.js";
 
@@ -44,7 +44,7 @@ const seasonCourse = (id) => {
   const items = c ? c.items.filter((i) => lessonById(i)) : [];
   return items.length ? { id, ...c, items } : undefined;
 };
-const courseById = (id) => LIB.courses.find((c) => c.id === id) ?? seasonCourse(id);
+const courseById = (id) => (/^saints-/.test(id) ? saintSection(LIB, id) : null) ?? LIB.courses.find((c) => c.id === id) ?? seasonCourse(id);   // a story group of the Saints is part of its section
 const albumById = (id) => LIB.albums.find((a) => a.id === id);
 const personById = (id) => LIB.people?.find((p) => p.id === id);
 const personId = (name) => name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -387,22 +387,25 @@ function viewAll(kind) {
 // A saint's card opens the story inside its group, so the next saint follows.
 const saintCard = (c, l) => lessonCard(l).replace(`#/lesson/${l.id}`, `#/course/${c.id}/${l.id}`);
 function saintsShelf() {
-  const cards = saintGroups(LIB).flatMap((g) => g.lessons.map((l) => saintCard(g.course, l)));
+  const cards = saintSections(LIB).flatMap((s) => s.lessons.map((l) => saintCard(s, l)));
   return cards.length ? shelf(SAINTS.emoji, SAINTS.title, cards.join(""), "saints") : "";   // every saint, in order (his word, Dec 24, 2026): children pick from this row
 }
 function viewSaints() {
-  const groups = saintGroups(LIB), n = groups.reduce((sum, g) => sum + g.lessons.length, 0);
+  const sections = saintSections(LIB), n = sections.reduce((sum, s) => sum + s.lessons.length, 0);
   if (!n) { location.hash = "#/"; return; }
   app.innerHTML = `
     <section class="watch watch-library">
       <div class="watch-top"><a class="btn library-back" href="#/"><span aria-hidden="true">←</span> Back</a>
         <h1 class="watch-title collection-heading">${SAINTS.title}<span class="muted small course-of">${n} ${n === 1 ? "story" : "stories"}</span></h1></div>
       <p class="muted center">${SAINTS.blurb}</p>
-      ${groups.map(({ course: c, lessons }) => `
-      <div class="shelf-head saints-group"><h2 class="shelf-title"><span aria-hidden="true">${c.emoji}</span> ${esc(groupTitle(c))}</h2>
-        <a class="btn small see-all" href="#/course/${c.id}">In order ▸</a></div>
-      <div class="video-grid">${lessons.map((l) => saintCard(c, l)).join("")}</div>`).join("")}
+      ${sections.map((s) => { const party = partyOf(s); return `
+      <div class="shelf-head saints-group"><h2 class="shelf-title"><span aria-hidden="true">${s.emoji}</span> ${esc(s.title)}</h2>
+        <a class="btn small see-all" href="#/course/${s.id}">In order ▸</a></div>
+      ${s.groups.map((g) => `${s.groups.length > 1 ? `<h3 class="saints-story-group">${esc(groupTitle(g.course))}</h3>` : ""}
+      <div class="video-grid">${g.lessons.map((l) => saintCard(s, l)).join("")}</div>`).join("")}
+      ${party ? partyCard(party) : ""}`; }).join("")}
     </section>`;
+  wireParties();
   speak(`${SAINTS.title}. ${SAINTS.blurb}`);
 }
 
@@ -464,8 +467,7 @@ function viewCourse(id) {
       </ol>
       ${party ? partyCard(party) : ""}
     </section>`;
-  const shut = app.querySelector("[data-party-shut]");
-  if (shut) shut.onclick = () => { FX.pop(shut, 1.03); speak(`The party opens when you have watched every lesson. ${leftLine(party.left.length)}`, { force: true }); };
+  wireParties();
   speak(`${c.title}. ${items.length} lessons.`);
   const canvas = scene && app.querySelector(".course-stage canvas");
   return canvas ? mountScene(canvas, sid) : undefined;
@@ -475,10 +477,13 @@ function viewCourse(id) {
 
 const partyCard = (p) => p.open
   ? `<a class="party-card open" href="#/course/${p.id}/party"><img src="${partyPicture(p.id)}" alt="" loading="lazy"><span><b>🎉 ${esc(p.title)}</b><em>${starsHtml(p.stars)}</em><small>${GROW[p.stars]}</small></span></a>`
-  : `<button class="party-card" data-party-shut><img src="${partyPicture(p.id)}" alt="" loading="lazy"><i aria-hidden="true">🔒</i><span><b>${esc(p.title)}</b><small>Watch every lesson to open the party. ${leftLine(p.left.length)}</small></span></button>`;
+  : `<button class="party-card" data-party-shut="${p.left.length}"><img src="${partyPicture(p.id)}" alt="" loading="lazy"><i aria-hidden="true">🔒</i><span><b>${esc(p.title)}</b><small>Watch every lesson to open the party. ${leftLine(p.left.length)}</small></span></button>`;
+/** A party that is still closed says how many lessons are left. */
+const wireParties = () => { for (const shut of app.querySelectorAll("[data-party-shut]")) shut.onclick = () => { FX.pop(shut, 1.03); speak(`The party opens when you have watched every lesson. ${leftLine(Number(shut.dataset.partyShut))}`, { force: true }); }; };
 
 function viewParty(id) {
   const c = courseById(id), p = partyOf(c);
+  if (c && c.id !== id) { location.hash = `#/course/${c.id}/party`; return; }
   if (!p?.open) { location.hash = c ? `#/course/${c.id}` : "#/"; return; }
   const first = !S.progress(partyLevel(id)).done;
   if (p.stars > (S.settings()[partyBest(id)] || 0)) S.setSetting(partyBest(id), p.stars);   // a party that has grown stays that big
