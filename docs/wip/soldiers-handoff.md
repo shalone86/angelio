@@ -1,6 +1,6 @@
 # Soldiers, metal armor and weapons: handoff
 
-**Status:** built on `claude/soldiers-and-weapons` (Dec 23, 2026), waiting for the owner's review; not on main yet.
+**Status:** built on `claude/soldiers-and-weapons` (Dec 23, 2026), the owner approved the look ("Weapons and soldiers look great", Dec 23); not on main yet.
 - The shine: `METALS` and `shineMetal` in `workshop/three/core.js`. How to use it and `gear`: the end of `workshop/three/README.md`.
 - 16 soldiers (`SOLDIERS` in `tools/char-variation.py`), each standing, walking, and with a hand held out for a weapon.
 - 33 weapons, shields and helmets: `workshop/three/kits/soldiers.js`. All are on the Drawings checklist.
