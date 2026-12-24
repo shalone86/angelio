@@ -99,7 +99,7 @@ sections:
     cues:
       - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
       - { at: When he went, go: shore, camera: heal, jesus-s: { head: down } }
-      - { at: and he made, hide: ill-1, show: up-1, n4: wave, n1: pray-standing }
+      - { at: and he made, hide: ill-1, show: up-1, up-1: { heal: true }, n4: wave, n1: pray-standing }
       - { at: Then he gave, jesus-s: { head: right } }
 
   - id: quote-1

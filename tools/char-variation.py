@@ -3139,6 +3139,7 @@ def roman_ruler(body="man", pose="idle", tunic="#f1ede2", toga="#6a2478", edge="
                 return GILT if (x + y) % 2 else GILT2
             if c == tunic:
                 if y >= 4: return toga
+                if body == "man-beard": return tunic if x == 1 else toga         # under a beard only one gold block showed, and it jumped (his note, Dec 23)
                 return tunic if x == 1 or x + d < 3 else edge if x + d == 3 else toga
             return edge if c == toga and z == 1 else c
         out.append([(x, y, z, paint(x, y, z, c)) for x, y, z, c in f])

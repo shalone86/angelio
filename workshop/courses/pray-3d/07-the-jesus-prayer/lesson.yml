@@ -102,7 +102,7 @@ sections:
       - { at: 0, go: jericho, camera: wide }
       - { at: He heard, jesus: { walk: jesus } }
       - { at: Jesus stopped, camera: healing, ease: 5, jesus: { head: [0.14, -0.15] } }
-      - { at: The man opened, light: jericho.eyes, blind: { head: up-left } }
+      - { at: The man opened, light: jericho.eyes, blind: { head: up-left, heal: true } }
       - { at: saw Jesus, blind: { walk: blind-up, pose: pray-standing }, c2: pray-standing, c5: wave, c4: hands-back }
 
   - id: call-q

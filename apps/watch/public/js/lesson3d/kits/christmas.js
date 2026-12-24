@@ -563,13 +563,13 @@
     const f1 = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.12), new THREE.MeshBasicMaterial({ color: "#e8541a" })); f1.position.y = 0.06;
     const f2 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 0.08), new THREE.MeshBasicMaterial({ color: "#ff9a2a" })); f2.position.y = 0.14;
     const f3 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.07, 0.04), new THREE.MeshBasicMaterial({ color: "#ffe08a" })); f3.position.y = 0.22;
-    flame.add(f1, f2, f3);
+    flame.add(f1, f2, f3); f2.position.set(-0.07, 0.05, -0.02); f3.position.set(0.07, 0.035, 0.02); f1.userData.flame = 0.42; f2.userData.flame = 0.29; f3.userData.flame = 0.32;   // three flames of light (lightCandles in core.js; his note, Dec 23)
     const h = glow("#ff9a3a", 1.1); h.position.y = 0.25; group.add(h);
     const light = new THREE.PointLight("#ff9a4a", 1.2, 4.5, 1.6); light.position.y = 0.5; group.add(light);
     return {
       group, tick(t, idle) {
         const f = 1 + Math.sin(idle * 11) * 0.12 + Math.sin(idle * 17.3) * 0.08;
-        flame.scale.set(1, f, 1); f1.rotation.y = idle * 2; light.intensity = 1.2 * f; h.material.uniforms.amt.value = 0.75 * f;
+        flame.scale.set(1, f, 1); light.intensity = 1.2 * f; h.material.uniforms.amt.value = 0.75 * f;
       },
     };
   };

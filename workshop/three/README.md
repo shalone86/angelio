@@ -53,6 +53,12 @@ in `three/models/` (or point `KOKORO_MODELS` at them). Advent, Christmas, Epipha
   person on stage with that name (`jesus`, `jesus-b`…); if he goes by another name there, add `on_stage: mary`.
 - Tests: `test/three.test.js` (every 3D lesson opens and plays, edits, voice timing).
 
+## Every candle burns (Dec 23, 2026)
+
+A small warm flame box, or a small flame made of voxels, becomes a living flame with a soft glow by itself (`lightCandles` in `core.js`):
+nothing to write in a kit. For a fire bowl or campfire, put `mesh.userData.flame = 0.42` on two or three flame boxes (how tall each burns,
+in meters) over a bed of coals. `mesh.userData.stayFlame = true` keeps a flame as it is drawn.
+
 ## Somebody is healed (Dec 23, 2026)
 
 `{ at: "And Lucy's mother", mother: { heal: true, pose: stand, eyes: normal } }`: gold and white blocks of light rise around that person

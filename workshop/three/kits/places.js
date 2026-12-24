@@ -322,7 +322,10 @@
     for (const sx of [-1, 1]) {
       const x = sx * 2.0, z = -2.75;
       box(0.08, 0.9, 0.08, "#3a3430", x, 0.45, z); box(0.3, 0.05, 0.3, "#3a3430", x, 0.025, z); box(0.34, 0.12, 0.34, "#4a423c", x, 0.96, z);
-      const f1 = box(0.2, 0.16, 0.2, "#e8541a", x, 1.08, z, { cast: false, emissive: new THREE.Color("#ff6a1a") }), f2 = box(0.1, 0.2, 0.1, "#ffb347", x, 1.2, z, { cast: false, emissive: new THREE.Color("#ff9a2a") });
+      // a rim, coals in it, and three flames of light (lightCandles in core.js; his note, Dec 23)
+      for (const [dx, dz, w, d] of [[0, 0.15, 0.34, 0.04], [0, -0.15, 0.34, 0.04], [0.15, 0, 0.04, 0.26], [-0.15, 0, 0.04, 0.26]]) box(w, 0.05, d, "#5a5048", x + dx, 1.045, z + dz, { cast: false });
+      for (let i = 0; i < 9; i++) box(0.075, 0.05 + (i % 3) * 0.012, 0.075, ["#8a2c14", "#e8541a", "#5a2418", "#ff7a26"][(i * 5) % 4], x + (i % 3 - 1) * 0.082, 1.045, z + (Math.floor(i / 3) - 1) * 0.082, { cast: false, emissive: new THREE.Color(["#5a1408", "#ff5a14", "#2a0a04", "#ff6a1a"][(i * 5) % 4]) });
+      const tongues = [[0, 0.03, 0.42], [-0.07, -0.03, 0.29], [0.075, -0.02, 0.32]].map(([dx, dz, h]) => { const f = box(0.1, 0.2, 0.1, "#ffb347", x + dx, 1.15, z + dz, { cast: false }); f.userData.flame = h; return f; }), [f1, f2] = tongues;
       const l = new THREE.PointLight("#ff9a4a", 0.9, 6, 1.5); l.position.set(x, 1.6, z + 0.3); scene.add(l); fires.push([f1, f2, l]);
     }
     // a council: benches down both sides, facing the middle
@@ -357,7 +360,7 @@
         council: { pos: [0.2, 3.4, 5.4], look: [0, 0.8, -1.2] },
       },
       tick(t, idle) {
-        fires.forEach(([f1, f2, l], i) => { const f = 1 + Math.sin(idle * 11 + i * 2) * 0.14 + Math.sin(idle * 17.3 + i) * 0.08; f2.scale.y = f; f1.rotation.y = idle * 1.5; l.intensity = 0.9 * f; });
+        fires.forEach(([f1, f2, l], i) => { const f = 1 + Math.sin(idle * 11 + i * 2) * 0.14 + Math.sin(idle * 17.3 + i) * 0.08; f2.scale.y = f; l.intensity = 0.9 * f; });
         banners.forEach((b, i) => { b.rotation.x = Math.sin(idle * 0.7 + i) * 0.012; });
       },
     };
