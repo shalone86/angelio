@@ -15,7 +15,7 @@ PreK Math's art. **Articulation keeps its art: he said it doesn't need it.**
 | PreK Math art (`apps/snap`) | Live |
 | Sticker World and reward stickers as voxel pictures | On this branch. He tried the private page and said "Sticker world looks good" |
 | Sticker World's backdrops | He asked if they should be redone; his kids love them. The advice was to leave them. He hasn't decided |
-| PreK Math's seven animal voices | On this branch: bear, cat, bunny, songbird recorded; sheep, elephant, squirrel still recording on Dec 24. He has only heard three sample lines of each voice, not whole lessons |
+| PreK Math's seven animal voices | On this branch: all seven recorded (5.6 MB for the last three). He has only heard three sample lines of each voice, not whole lessons |
 | Art in the other 10 apps | Not started, and he hasn't said go. Rough number of drawings: Fractions 16, Maps 17, Measure 29, Doubles 33, Grammar 37, Regroup 41; Letters, Read, Spell and Write up to about 180 each, mostly shared words |
 | Voices in the other apps | Not started. He wants them recorded so the site doesn't lean on Cloudflare |
 
