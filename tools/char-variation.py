@@ -2989,6 +2989,116 @@ def deacon_candle_poses():
 
 MAKERS["deacon-candle-poses"] = deacon_candle_poses
 
+
+# ---- Clean Monday and Great Lent: the prostration (Dec 23, 2026) ---------------------------------------------------
+def prostration(name):
+    """A deep bow to the ground (How We Celebrate, "Clean Monday and Great Lent"): his poses sheet with frames he does not
+    need there replaced, so a cue can take him down and up again step by step: `kneel` is his own kneel frame, `bless` =
+    on his knees with his hands on the floor, `peek` = his forehead on the floor, `sit` = a low bow
+    from the waist, standing. Nothing is redrawn: his standing head, face and hair and his
+    body's back are turned over as they are, his lower legs are those of his kneel frame, each arm is his sleeves and ONE hand voxel.
+    In the two frames where he looks at the floor his eyes are dark brown, not the marker: nobody sees them, and the engine leaves him
+    still (its bob would push him through the floor)."""
+    if name == "man-beard": h, k, p, fs = man_beard_poses()
+    else: h, k, p, fs = read(f"{name}-poses")
+    if name == "child":                                                # a white shirt and black shoes, read as the markers (as in cross_hold)
+        fs = [[(x, y, z, {"#dddddd": "#ffcc99", "#111111": "#ffcccc"}.get(c, c)) for x, y, z, c in f] for f in fs]
+    fs = [[v for v in f if v[3] != INSIDE] for f in fs]
+    EYE, OFF, st, kn = "#0066ff", "#2b1a10", {v[:3]: v[3] for v in fs[0]}, {v[:3]: v[3] for v in fs[4]}
+    eyes = [q for q, c in st.items() if c == EYE]
+    cx, fy, chin = (min(e[0] for e in eyes) + max(e[0] for e in eyes)) // 2, min(e[1] for e in eyes), max(e[2] for e in eyes) - 1
+    kchin = max(q[2] for q, c in kn.items() if c == EYE) - 1
+    small = chin < 4                                                   # a child: a sleeve and a hand, one row less in the body
+    long_hair = (cx - 3, fy, chin) in st
+    hem = {"woman": DRESS, "child-girl": DRESS}.get(name)
+    sleeve = st[(cx - 2, fy + 1, chin - 1)]
+    robe = name == "east-priest"
+    legs = {q: c for q, c in kn.items() if q[2] == 0 and q[1] >= fy + 2 and c != HAIR}   # knees and feet stay where they are
+    back = max(q[1] for q in legs)
+    YC = back - (3 if small else 5)                                    # the chin's row; the crown is three farther
+
+    # 1. forehead on the floor: the whole man turned over, face down
+    f = {}
+    for (x, y, z), c in st.items():
+        r = z - chin
+        if r >= 0: f[(x, YC - r, y - fy)] = c                          # the head
+        elif c == HAIR: continue                                       # locks and tail: below
+        elif abs(x - cx) == 2 and r < -1: continue                     # his arms
+        elif r >= -(2 if small else 3): f[(x, YC - r, y - fy)] = hem if hem and c != SKIN else c      # the back (a belt seen from the side was one lone dark block)
+    for q, c in legs.items(): f[q] = c
+    hips = YC + (2 if small else 3)
+    body = hem or st.get((cx, fy + 1, chin - 2)) or sleeve
+    if robe: body = "#ffcc66"
+    for x in range(cx - 1, cx + 2):
+        for z in range(0, 3): f.setdefault((x, hips, z), body)
+        if not small:
+            f.setdefault((x, hips + 1, 1), body); f.setdefault((x, hips + 1, 2), body); f.setdefault((x, hips - 1, 2), body)
+        else: f.setdefault((x, hips + 1, 1), body)
+        f.setdefault((x, YC + 1, 2), body if not robe else "#ffcc66")
+    if long_hair:                                                      # her tail lies down on her back
+        for x in range(cx - 1, cx + 2):
+            for y in ((YC + 1, YC + 2) if not small else (YC + 1,)): f[(x, y, 2)] = HAIR      # level with her back, no bump (his note, Dec 23)
+    for s in (-1, 1):
+        # sleeve against the body, hand right under the sleeve: nothing meets only at a corner (a loose cube on the floor, Dec 23)
+        if small: f.pop((cx + 2 * s, YC + 1, 2), None)
+        else: f[(cx + 3 * s, YC + 1, 1)] = sleeve
+        f[(cx + 2 * s, YC + 1, 1)] = sleeve
+        f[(cx + (2 if small else 3) * s, YC + 1, 0)] = SKIN
+    down = [(*q, OFF if c == EYE else c) for q, c in f.items()]
+
+    # 0. a low bow, standing: the same head and back, up on his own feet, his arms hanging down before him
+    up, feet, bow = (1 if small else 2), {q[:2]: c for q, c in st.items() if q[2] == 0}, {}
+    for (x, y, z), c in f.items():
+        if (x, y, z) in legs or (z == 0 and y > YC) or (z <= 1 and y > YC and abs(x - cx) > 1) or (abs(x - cx) > 2 and y >= YC): continue
+        bow[(x, y, z + up)] = c
+    fz = min(y for _, y in feet)
+    for (x, y), c in feet.items():
+        bow[(x, y - fz + hips - 1, 0)] = c
+        for z in range(1, up + 1): bow.setdefault((x, y - fz + hips - 1, z), body)
+    for x in range(cx - 1, cx + 2):
+        for z in range(up, up + 2): bow.setdefault((x, hips, z), body); bow.setdefault((x, hips - 1, z), body)
+    for s in (-1, 1):
+        for z in range(up, up + 2): bow[(cx + 2 * s, YC + 1, z)] = sleeve
+        bow[(cx + 2 * s, YC + 1, up - 1)] = SKIN
+    shift = min(y for _, y in feet) - min(q[1] for q in bow if q[2] == 0)              # his feet do not move
+    bow = [(x, y + shift, z, OFF if c == EYE else c) for (x, y, z), c in bow.items()]
+
+    # 2. on the way: still on his knees, leaning over, both hands on the floor, his face to us
+    g = dict(legs)
+    kfy = min(q[1] for q, c in kn.items() if c == EYE)
+    fwd = 1 if small else 2
+    beard = name in ("man-beard", "east-priest")
+    for (x, y, z), c in kn.items():
+        if z >= kchin or (c == HAIR and z == kchin - 1 and (y > kfy or (beard and abs(x - cx) < 2))): g[(x, y - fwd, z)] = c
+    top = kchin                                                        # the chin's height
+    for x in range(cx - 1, cx + 2):
+        for y in range(kfy + 1 - fwd, kfy + 3):
+            for z in range(0 if y > kfy else 1, top): g.setdefault((x, y, z), body)
+    # The eyes keep the marker here, so they shine and blink, and the engine bobs him: it takes out one row (z 1) and lowers what is
+    # above it. So each arm stands straight down from the shoulder: sleeves, then the hand on the floor, and one sleeve goes in with the bob.
+    for s in (-1, 1):
+        y = kfy + 1 - fwd                                             # the shoulder's row
+        for z in range(1, top): g[(cx + 2 * s, y, z)] = sleeve
+        if small: g[(cx + 2 * s, y + 1, 1)] = sleeve                  # a child has one row of sleeve: this one stays beside the hand when he bobs
+        g[(cx + 2 * s, y, 0)] = SKIN                                  # the hand right under the sleeve, never a loose cube on the floor
+    lean = [(*q, c) for q, c in g.items()]
+
+    ly = min(0, min(v[1] for v in down + lean + bow)); lx = min(0, min(v[0] for v in down + lean + bow))
+    out = [list(q) for q in fs]
+    out[5], out[7], out[8] = bow, lean, down
+    return h, k, p, [[(x - lx, y - ly, z, c) for x, y, z, c in q] for q in out]
+
+
+def prostrate_still(name):
+    """His forehead on the floor as a figure of its own (a thumbnail, the checklist)."""
+    h, k, p, fs = prostration(name)
+    return h, k, p, [fs[8]] * len(fs)
+
+
+for _n in ("man", "man-beard", "woman", "child", "child-girl", "east-priest"):
+    MAKERS[f"{_n}-prostrate-poses"] = lambda _n=_n: prostration(_n)
+    MAKERS[f"{_n}-prostrate"] = lambda _n=_n: prostrate_still(_n)
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
