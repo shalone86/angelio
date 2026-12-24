@@ -247,14 +247,12 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Whoever carries something is in a holding pose, also while walking; a woman with long hair uses `hold-low` (Dec 23). A held thing (a baby too) is there from the start of the scene.
 - No unexplained person behind the priest at Communion (Dec 23).
 - A priest's raised arms keep his robe's color on both frames; gold shoulder trim never makes them blink (`sleeve` in `madeFrame`, core.js) (Dec 23).
-<<<<<<< HEAD
 - When somebody is healed, it must be seen: `heal: true` on that person's cue (light rises around them; `workshop/three/README.md`, "Somebody is healed"). His note, Dec 23.
 - A martyr's death is said plainly: "So the ruler had him killed. Someone who dies for Jesus is called a martyr." Not only "gave his life": he almost missed that Lawrence died (Dec 23).
 - Tears only at a moment the words make sad: the poor cried while the words said only that the ruler was angry (Dec 23).
 - A thing somebody holds stays in the hands: before a pose changes (`stand`), take the thing away or keep `hold-out` (Lucy's money bag floated, Dec 23).
 - Rulers of Rome wear a gold laurel wreath and a purple toga (`roman-ruler-idle`, bearded `roman-emperor-idle`), not a plain colored shirt (Dec 23).
 - Crowns shine like metal too, not only armor: `recolor: { "#e0b84a": "#e9ba42" }` (his note to Kids Catechism 1, Dec 23).
-=======
 - The voice reads "a deep bow" like an archer's bow. The bow of the body rhymes with "cow": respell it for the voice, and check how it sounds, since speech recognition writes "bow" for both (his note, Dec 23).
 - Every soldier's iron shines: `recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }` on `roman-soldier` (his note, Dec 23).
 - A priest beside an altar stands clear of it with his arms out, about 0.6 from its edge (his note, Dec 23).
@@ -269,4 +267,3 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A bow from the waist is one smooth back: no blocks standing up at the hips. His eyes keep their white shine in every pose, also leaning down with the hands on the floor (`*-prostrate-poses`, Clean Monday, his notes, Dec 23).
 - In a bow or a prostration the camera stands in front and to the side, so faces show; hands on the floor are joined to their sleeves (Clean Monday, Dec 23).
 - A gold block in the middle of a robe or stole must not change rows between the two breathing frames, or it seems to jump; keep gold to the hem or a full belt (his note, Dec 23).
->>>>>>> origin/main
