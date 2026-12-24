@@ -306,7 +306,7 @@
   const at4 = (a, b, za, zb) => ({ a1: at(-a[1], za, Math.PI), a2: at(-a[0], za, Math.PI), a3: at(a[0], za, Math.PI), a4: at(a[1], za, Math.PI), b1: at(-b[1], zb, Math.PI), b2: at(-b[0], zb, Math.PI), b3: at(b[0], zb, Math.PI), b4: at(b[1], zb, Math.PI) });
   SETS["creed-west"] = function (THREE, scene, opts) {
     const base = SETS["communion-west"](THREE, scene, opts), soft = new THREE.PointLight("#ffe4bc", 0.55, 9, 1.1); soft.position.set(0, 2.3, -2.4); scene.add(soft, new THREE.HemisphereLight("#ffe6c0", "#b07a50", 0.1)); for (const x of [-2.4, 2.4]) { const l = new THREE.PointLight("#ffcf8c", 0.55, 5, 1.1); l.position.set(x, 2.3, 3.3); scene.add(l); }
-    return { ...base, marks: { ...base.marks, ...at4([0.95, 2.1], [0.55, 1.55], 0.75, 1.85) }, shots: { ...base.shots, creed: { pos: [0, 2.1, -3.6], look: [0, 0.6, 1.2] }, card: { pos: [0, 2.3, -3.6], look: [0, 1.45, 1.2] } } };
+    return { ...base, marks: { ...base.marks, ...at4([0.95, 2.1], [0.55, 1.7], 0.75, 1.85) }, shots: { ...base.shots, creed: { pos: [0, 2.1, -3.6], look: [0, 0.6, 1.2] }, card: { pos: [0, 2.3, -3.6], look: [0, 1.45, 1.2] } } };
   };
   // his church (east.js) seen from the icon screen toward the doors: painted walls, embroidered cloths over the two big icons, hanging lamps, candles, a carpet
   SETS["creed-east"] = function (THREE, scene, opts) {

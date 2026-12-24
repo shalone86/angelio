@@ -108,9 +108,9 @@ stage:
         w2: { body: child, figure: child-idle, mark: a2, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#d84a3a", shoes: "#3a2a20" } }
         w3: { body: child-girl, figure: child-girl-idle, mark: a3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" } }
         w4: { body: man-beard, figure: man-beard-idle, mark: a4, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5e3a26", shirt: "#4a8a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        w5: { body: man, figure: old-man-idle, mark: b1, poses: { sheet: old-man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        w6: { body: man, figure: man-idle, mark: b2, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        w7: { body: woman, figure: woman-idle, mark: b3, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#8a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w5: { body: man, figure: old-man-idle, mark: b3, poses: { sheet: old-man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w6: { body: man, figure: man-idle, mark: b1, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w7: { body: woman, figure: woman-idle, mark: b2, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#8a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
         w8: { body: woman, figure: old-woman-idle, mark: b4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#b07a4a", dress: "#a83a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
     east:
       set: creed-east

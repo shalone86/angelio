@@ -3013,8 +3013,8 @@ def early_bishop(kind="beard", pose="idle"):
 
 
 def arius(pose="idle"):
-    """Arius, a priest of Alexandria: his bearded man in a plain gray-brown robe with a cream mantle. A man like the others."""
-    return clergy(["#6f6252", "#6f6252", "#6f6252", "#d8c8a4"], "#4a3a2a", beard=True, pose=pose)
+    """Arius, a priest of Alexandria: his bearded man in a plain gray-brown robe. A man like the others. (One color to the neck: a cream collar showed only when he breathed in.)"""
+    return clergy(["#6f6252", "#6f6252", "#6f6252", "#6f6252"], "#4a3a2a", beard=True, pose=pose)
 
 
 def athanasius(pose="idle"):
