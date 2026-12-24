@@ -825,6 +825,288 @@
    ],
    "dur": 5.681
   },
+  "explain-2": {
+   "text": "Jesus lifted up his hands and blessed his friends. And while he was blessing them, he went up! Up, up, up, until a cloud covered him, and they could not see him. We call this the Ascension. Ascension means that Jesus went up into heaven. He is still a real man, and he is God.",
+   "key": "qwen:storyteller|0.9|Jesus lifted up his hands and blessed his friends. And while he was blessing them, he went up! Up, up, up, until a cloud covered him, and they could not see him. We call this the Ascension. Ascension means that Jesus went up into heaven. He is still a real man, and he is God.",
+   "words": [
+    [
+     0.748,
+     1.124,
+     "Jesus"
+    ],
+    [
+     1.148,
+     1.524,
+     "lifted"
+    ],
+    [
+     1.548,
+     1.696,
+     "up"
+    ],
+    [
+     1.705,
+     1.911,
+     "his"
+    ],
+    [
+     1.924,
+     2.243,
+     "hands"
+    ],
+    [
+     2.263,
+     2.468,
+     "and"
+    ],
+    [
+     2.481,
+     2.8,
+     "blessed"
+    ],
+    [
+     2.821,
+     3.026,
+     "his"
+    ],
+    [
+     3.039,
+     3.415,
+     "friends."
+    ],
+    [
+     4.286,
+     4.475,
+     "And"
+    ],
+    [
+     4.487,
+     4.728,
+     "while"
+    ],
+    [
+     4.744,
+     4.88,
+     "he"
+    ],
+    [
+     4.889,
+     5.078,
+     "was"
+    ],
+    [
+     5.09,
+     5.436,
+     "blessing"
+    ],
+    [
+     5.458,
+     5.647,
+     "them,"
+    ],
+    [
+     6.058,
+     6.177,
+     "he"
+    ],
+    [
+     6.185,
+     6.396,
+     "went"
+    ],
+    [
+     6.41,
+     6.529,
+     "up!"
+    ],
+    [
+     7.54,
+     7.766,
+     "Up,"
+    ],
+    [
+     7.944,
+     8.171,
+     "up,"
+    ],
+    [
+     8.513,
+     8.815,
+     "up,"
+    ],
+    [
+     9.285,
+     9.619,
+     "until"
+    ],
+    [
+     9.641,
+     9.796,
+     "a"
+    ],
+    [
+     9.806,
+     10.141,
+     "cloud"
+    ],
+    [
+     10.162,
+     10.497,
+     "covered"
+    ],
+    [
+     10.518,
+     10.733,
+     "him,"
+    ],
+    [
+     11.191,
+     11.365,
+     "and"
+    ],
+    [
+     11.376,
+     11.551,
+     "they"
+    ],
+    [
+     11.562,
+     11.736,
+     "could"
+    ],
+    [
+     11.747,
+     11.921,
+     "not"
+    ],
+    [
+     11.932,
+     12.058,
+     "see"
+    ],
+    [
+     12.066,
+     12.24,
+     "him."
+    ],
+    [
+     12.923,
+     13.09,
+     "We"
+    ],
+    [
+     13.101,
+     13.333,
+     "call"
+    ],
+    [
+     13.348,
+     13.58,
+     "this"
+    ],
+    [
+     13.595,
+     13.762,
+     "the"
+    ],
+    [
+     13.773,
+     14.263,
+     "Ascension."
+    ],
+    [
+     14.974,
+     15.444,
+     "Ascension"
+    ],
+    [
+     15.474,
+     15.758,
+     "means"
+    ],
+    [
+     15.777,
+     15.999,
+     "that"
+    ],
+    [
+     16.013,
+     16.422,
+     "Jesus"
+    ],
+    [
+     16.448,
+     16.732,
+     "went"
+    ],
+    [
+     16.75,
+     16.911,
+     "up"
+    ],
+    [
+     16.921,
+     17.206,
+     "into"
+    ],
+    [
+     17.224,
+     17.57,
+     "heaven."
+    ],
+    [
+     18.606,
+     18.754,
+     "He"
+    ],
+    [
+     18.763,
+     18.911,
+     "is"
+    ],
+    [
+     18.92,
+     19.181,
+     "still"
+    ],
+    [
+     19.198,
+     19.346,
+     "a"
+    ],
+    [
+     19.355,
+     19.616,
+     "real"
+    ],
+    [
+     19.633,
+     19.837,
+     "man,"
+    ],
+    [
+     20.203,
+     20.361,
+     "and"
+    ],
+    [
+     20.371,
+     20.486,
+     "he"
+    ],
+    [
+     20.493,
+     20.608,
+     "is"
+    ],
+    [
+     20.615,
+     20.774,
+     "God."
+    ]
+   ],
+   "dur": 21.128
+  },
   "doing": {
    "text": "What was Jesus doing when he went up to heaven? Hiding from his friends, sleeping, or blessing his friends?",
    "key": "qwen:storyteller|0.9|What was Jesus doing when he went up to heaven? Hiding from his friends, sleeping, or blessing his friends?",
@@ -1232,183 +1514,6 @@
     ]
    ],
    "dur": 5.902
-  },
-  "explain-3": {
-   "text": "Jesus will come back! Nobody knows the day, but everyone will see him. So his friends went home full of joy. They prayed together with Mary, his mother, and waited for the Holy Spirit.",
-   "key": "qwen:storyteller|0.9|Jesus will come back! Nobody knows the day, but everyone will see him. So his friends went home full of joy. They prayed together with Mary, his mother, and waited for the Holy Spirit.",
-   "words": [
-    [
-     0.55,
-     0.932,
-     "Jesus"
-    ],
-    [
-     0.957,
-     1.165,
-     "will"
-    ],
-    [
-     1.179,
-     1.387,
-     "come"
-    ],
-    [
-     1.4,
-     1.609,
-     "back!"
-    ],
-    [
-     2.26,
-     2.742,
-     "Nobody"
-    ],
-    [
-     2.772,
-     3.064,
-     "knows"
-    ],
-    [
-     3.082,
-     3.247,
-     "the"
-    ],
-    [
-     3.257,
-     3.485,
-     "day,"
-    ],
-    [
-     4.14,
-     4.356,
-     "but"
-    ],
-    [
-     4.37,
-     4.828,
-     "everyone"
-    ],
-    [
-     4.857,
-     5.074,
-     "will"
-    ],
-    [
-     5.087,
-     5.244,
-     "see"
-    ],
-    [
-     5.254,
-     5.47,
-     "him."
-    ],
-    [
-     6.687,
-     6.913,
-     "So"
-    ],
-    [
-     6.927,
-     7.153,
-     "his"
-    ],
-    [
-     7.168,
-     7.582,
-     "friends"
-    ],
-    [
-     7.608,
-     7.897,
-     "went"
-    ],
-    [
-     7.915,
-     8.204,
-     "home"
-    ],
-    [
-     8.223,
-     8.449,
-     "full"
-    ],
-    [
-     8.463,
-     8.626,
-     "of"
-    ],
-    [
-     8.637,
-     8.925,
-     "joy."
-    ],
-    [
-     10.032,
-     10.249,
-     "They"
-    ],
-    [
-     10.263,
-     10.6,
-     "prayed"
-    ],
-    [
-     10.621,
-     11.019,
-     "together"
-    ],
-    [
-     11.044,
-     11.261,
-     "with"
-    ],
-    [
-     11.274,
-     11.551,
-     "Mary,"
-    ],
-    [
-     12.017,
-     12.252,
-     "his"
-    ],
-    [
-     12.267,
-     12.567,
-     "mother,"
-    ],
-    [
-     12.935,
-     13.11,
-     "and"
-    ],
-    [
-     13.122,
-     13.443,
-     "waited"
-    ],
-    [
-     13.464,
-     13.639,
-     "for"
-    ],
-    [
-     13.65,
-     13.777,
-     "the"
-    ],
-    [
-     13.785,
-     14.057,
-     "Holy"
-    ],
-    [
-     14.075,
-     14.396,
-     "Spirit."
-    ]
-   ],
-   "dur": 14.621
   },
   "promise": {
    "text": "What did the angels promise? Jesus will come again, it will rain tomorrow, or the angels will stay for supper?",
@@ -2814,287 +2919,192 @@
    ],
    "dur": 10.301
   },
-  "explain-2": {
-   "text": "Jesus lifted up his hands and blessed his friends. And while he was blessing them, he went up! Up, up, up, until a cloud covered him, and they could not see him. We call this the Ascension. Ascension means that Jesus went up into heaven. He is still a real man, and he is God.",
-   "key": "qwen:storyteller|0.9|Jesus lifted up his hands and blessed his friends. And while he was blessing them, he went up! Up, up, up, until a cloud covered him, and they could not see him. We call this the Ascension. Ascension means that Jesus went up into heaven. He is still a real man, and he is God.",
+  "explain-3": {
+   "text": "Jesus will come back! Nobody knows the day, but everyone will see him. So his friends went home full of joy. They prayed together with the Virgin Mary, his mother, and waited for the Holy Spirit.",
+   "key": "qwen:storyteller|0.9|Jesus will come back! Nobody knows the day, but everyone will see him. So his friends went home full of joy. They prayed together with the Virgin Mary, his mother, and waited for the Holy Spirit.",
    "words": [
     [
-     0.748,
-     1.124,
+     0.55,
+     0.932,
      "Jesus"
     ],
     [
-     1.148,
-     1.524,
-     "lifted"
+     0.957,
+     1.165,
+     "will"
     ],
     [
-     1.548,
-     1.696,
-     "up"
+     1.178,
+     1.387,
+     "come"
     ],
     [
-     1.705,
-     1.911,
-     "his"
+     1.4,
+     1.609,
+     "back!"
     ],
     [
-     1.924,
-     2.243,
-     "hands"
+     2.32,
+     2.802,
+     "Nobody"
     ],
     [
-     2.263,
-     2.468,
-     "and"
+     2.832,
+     3.124,
+     "knows"
     ],
     [
-     2.481,
-     2.8,
-     "blessed"
-    ],
-    [
-     2.821,
-     3.026,
-     "his"
-    ],
-    [
-     3.039,
-     3.415,
-     "friends."
-    ],
-    [
-     4.286,
-     4.475,
-     "And"
-    ],
-    [
-     4.487,
-     4.728,
-     "while"
-    ],
-    [
-     4.744,
-     4.88,
-     "he"
-    ],
-    [
-     4.889,
-     5.078,
-     "was"
-    ],
-    [
-     5.09,
-     5.436,
-     "blessing"
-    ],
-    [
-     5.458,
-     5.647,
-     "them,"
-    ],
-    [
-     6.058,
-     6.177,
-     "he"
-    ],
-    [
-     6.185,
-     6.396,
-     "went"
-    ],
-    [
-     6.41,
-     6.529,
-     "up!"
-    ],
-    [
-     7.54,
-     7.766,
-     "Up,"
-    ],
-    [
-     7.944,
-     8.171,
-     "up,"
-    ],
-    [
-     8.513,
-     8.815,
-     "up,"
-    ],
-    [
-     9.285,
-     9.619,
-     "until"
-    ],
-    [
-     9.641,
-     9.796,
-     "a"
-    ],
-    [
-     9.806,
-     10.141,
-     "cloud"
-    ],
-    [
-     10.162,
-     10.497,
-     "covered"
-    ],
-    [
-     10.518,
-     10.733,
-     "him,"
-    ],
-    [
-     11.191,
-     11.365,
-     "and"
-    ],
-    [
-     11.376,
-     11.551,
-     "they"
-    ],
-    [
-     11.562,
-     11.736,
-     "could"
-    ],
-    [
-     11.747,
-     11.921,
-     "not"
-    ],
-    [
-     11.932,
-     12.058,
-     "see"
-    ],
-    [
-     12.066,
-     12.24,
-     "him."
-    ],
-    [
-     12.923,
-     13.09,
-     "We"
-    ],
-    [
-     13.101,
-     13.333,
-     "call"
-    ],
-    [
-     13.348,
-     13.58,
-     "this"
-    ],
-    [
-     13.595,
-     13.762,
+     3.142,
+     3.307,
      "the"
     ],
     [
-     13.773,
-     14.263,
-     "Ascension."
+     3.317,
+     3.545,
+     "day,"
     ],
     [
-     14.974,
-     15.444,
-     "Ascension"
+     4.2,
+     4.416,
+     "but"
     ],
     [
-     15.474,
-     15.758,
-     "means"
+     4.43,
+     4.888,
+     "everyone"
     ],
     [
-     15.777,
-     15.999,
-     "that"
+     4.917,
+     5.134,
+     "will"
     ],
     [
-     16.013,
-     16.422,
-     "Jesus"
+     5.147,
+     5.304,
+     "see"
     ],
     [
-     16.448,
-     16.732,
+     5.314,
+     5.531,
+     "him."
+    ],
+    [
+     6.807,
+     7.033,
+     "So"
+    ],
+    [
+     7.047,
+     7.273,
+     "his"
+    ],
+    [
+     7.287,
+     7.702,
+     "friends"
+    ],
+    [
+     7.728,
+     8.017,
      "went"
     ],
     [
-     16.75,
-     16.911,
-     "up"
+     8.035,
+     8.324,
+     "home"
     ],
     [
-     16.921,
-     17.206,
-     "into"
+     8.343,
+     8.569,
+     "full"
     ],
     [
-     17.224,
-     17.57,
-     "heaven."
+     8.583,
+     8.746,
+     "of"
     ],
     [
-     18.606,
-     18.754,
-     "He"
+     8.757,
+     9.046,
+     "joy."
     ],
     [
-     18.763,
-     18.911,
-     "is"
+     10.215,
+     10.43,
+     "They"
     ],
     [
-     18.92,
-     19.181,
-     "still"
+     10.443,
+     10.778,
+     "prayed"
     ],
     [
-     19.198,
-     19.346,
-     "a"
+     10.799,
+     11.194,
+     "together"
     ],
     [
-     19.355,
-     19.616,
-     "real"
+     11.219,
+     11.434,
+     "with"
     ],
     [
-     19.633,
-     19.837,
-     "man,"
+     11.448,
+     11.603,
+     "the"
     ],
     [
-     20.203,
-     20.361,
+     11.613,
+     12.008,
+     "Virgin"
+    ],
+    [
+     12.033,
+     12.308,
+     "Mary,"
+    ],
+    [
+     12.595,
+     12.827,
+     "his"
+    ],
+    [
+     12.842,
+     13.138,
+     "mother,"
+    ],
+    [
+     13.576,
+     13.747,
      "and"
     ],
     [
-     20.371,
-     20.486,
-     "he"
+     13.757,
+     14.07,
+     "waited"
     ],
     [
-     20.493,
-     20.608,
-     "is"
+     14.09,
+     14.26,
+     "for"
     ],
     [
-     20.615,
-     20.774,
-     "God."
+     14.271,
+     14.394,
+     "the"
+    ],
+    [
+     14.402,
+     14.667,
+     "Holy"
+    ],
+    [
+     14.684,
+     14.996,
+     "Spirit."
     ]
    ],
-   "dur": 21.128
+   "dur": 15.306
   }
  }
 }
