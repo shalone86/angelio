@@ -1,18 +1,18 @@
 #!/usr/bin/env node
-// PreK Math's animals' recordings: takes the Mac voice's WAVs (one folder an animal: <line id>.wav and lines.json, { id: words })
+// The learning apps' animals' recordings (PreK Math, Fraction Feast, Maps): takes the Mac voice's WAVs (one folder an animal: <line id>.wav and lines.json, { id: words })
 // and makes the app's small files. Quiet at both ends is cut, every line is as loud as the next, and a line that changed gets a new version.
-//   node tools/host-voice.mjs <folder of recordings>
+//   node tools/host-voice.mjs <folder of recordings> [app: snap, fractions or maps]
 // An animal or a line that isn't in the folder keeps the recording it has.
-// Writes apps/snap/public/said/<animal>/<id>.m4a and apps/snap/public/js/host-lines.js. Needs ffmpeg.
+// Writes apps/<app>/public/said/<animal>/<id>.m4a and apps/<app>/public/js/host-lines.js. Needs ffmpeg.
 import fs from "node:fs";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { promisify } from "node:util";
-import { hostId } from "../apps/snap/public/js/host-voice.js";
-import { HOST_LINES } from "../apps/snap/public/js/host-lines.js";
 
-const run = promisify(execFile), from = process.argv[2], app = path.join(import.meta.dirname, "../apps/snap/public"), lists = { ...HOST_LINES }, hash = createHash("sha1");
+const run = promisify(execFile), from = process.argv[2], app = path.join(import.meta.dirname, `../apps/${process.argv[3] ?? "snap"}/public`);
+const { hostId } = await import(`${app}/js/host-voice.js`), { HOST_LINES } = await import(`${app}/js/host-lines.js`);
+const lists = { ...HOST_LINES }, hash = createHash("sha1");
 const CUT = "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.09,areverse";
 let bytes = 0;
 for (const who of fs.readdirSync(from).filter((d) => fs.existsSync(path.join(from, d, "lines.json"))).sort()) {

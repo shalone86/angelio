@@ -145,8 +145,10 @@ export function artUrls(art) {
   return Object.keys(v).sort().map((slug) => `/api/art/vox?slug=${encodeURIComponent(slug)}&v=${encodeURIComponent(v[slug]?.saved ?? "")}`);
 }
 
-/** PreK Math's animals' recordings (apps/snap/public/js/host-lines.js: { animal: "id id …" } and their version). */
-export const hostUrls = (lines = {}, version = "") => Object.entries(lines).flatMap(([who, ids]) => ids.split(" ").filter(Boolean).map((id) => `/snap/said/${who}/line-${id}.m4a?v=${version}`));
+/** Learning apps whose animals read their own lessons. */
+export const HOST_APPS = ["snap", "fractions", "maps"];
+/** One app's animals' recordings (apps/<app>/public/js/host-lines.js: { animal: "id id …" } and their version). */
+export const hostUrls = (lines = {}, version = "", app = "snap") => Object.entries(lines).flatMap(([who, ids]) => ids.split(" ").filter(Boolean).map((id) => `/${app}/said/${who}/line-${id}.m4a?v=${version}`));
 
 /**
  * Every recorded line a game might play, at the address the games ask for it (kit/tts.js, the reading apps' clips.js):

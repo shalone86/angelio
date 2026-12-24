@@ -64,3 +64,9 @@ PreK Math's art. **Articulation keeps its art: he said it doesn't need it.**
 ## House rules
 Read `CLAUDE.md` first. Ask before every push to main; no pull requests unless he asks. Don't touch `/Users/shalone/angelio`,
 `angelio-nicholas`, `angelio-sing`, `angelio-game-fixes` or `saints-voices`: other chats work there. Trade new props and preferences with the lessons chats.
+
+## Fractions and Maps hosts (Dec 24, 2026)
+He chose the voices: Fractions 1 chick (A), 2 fox (A), 3 owl (A), 4 eagle (B), 5 lion (B); Maps K-1 duck (A), 2 horse (B), 3 giraffe (A), 4-5 beaver (B). Clips: `tools/host-voices/refs/`.
+Each lesson has set rounds that take turns, so every line can be recorded: Fractions 8 (grades 1-3) or 4 (grades 4-5), Fraction Sense 4, Maps 6. Add rounds: raise the number, collect, record again (only new lines).
+Steps: `collect-app.cjs <app>` (lines), `record-app.py <app> <folder>` (Mac voice, about 4 s a line), `node tools/host-voice.mjs <folder> <app>` (small clips), then test, a private page for him, and ask before going live.
+**Status:** hosts are in both apps on this branch; recording. The host-voice tests fail until the clips are in.

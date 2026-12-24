@@ -290,3 +290,5 @@ b.top { color: var(--frac-top); } b.bottom { color: var(--frac-bottom); }
 .thing-name .thing { width: 2.1em; height: 2.1em; vertical-align: -0.7em; margin-right: 2px; }
 .level-card .emoji .thing { width: 1.4em; height: 1.4em; }
 .demo-sym .thing { width: 1.6em; height: 1.6em; }
+.lesson-example { position: relative; }
+.card-pic { position: absolute; top: 6px; right: 8px; font-size: 1.6rem; line-height: 1; }
