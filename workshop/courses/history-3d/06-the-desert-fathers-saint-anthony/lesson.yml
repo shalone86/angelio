@@ -223,7 +223,7 @@ sections:
     cues:
       - { at: 0, camera: wide, ease: 4 }
       - { at: There are, go: west, camera: wide, bene-1: pray-standing, bene-2: hands-back }
-      - { at: and in the East, go: east, camera: wide, e-monk: cross-east, e-nun: pray-standing }
+      - { at: and in the East, go: east, camera: wide, e-monk: pray-standing, e-nun: pray-standing }
 
   - id: true-q
     say: "True or false? You can talk to God while you work and while you play."

@@ -3483,9 +3483,8 @@ def desert_father(pose="idle"):
     out = []
     for f in fs:
         top = head_at(f)[0] - 3; v = {(x, y, z): c for x, y, z, c in f}
-        front = min(y for (x, y, z) in v if x == 4 and z < top)
-        for (x, y, z), c in list(v.items()):
-            if x == 4 and z < top and c != SKIN and z > 0 and (y == front or z == top - 1): v[(x, y, z)] = "#73563a"
+        for (x, y, z), c in list(v.items()):   # only the tunic: his beard hangs in front of it and stays one color
+            if x == 4 and z == top - 1 and c == "#8a6a44": v[(x, y, z)] = "#73563a"
         out.append([(*q, c) for q, c in v.items()])
     return h, k, p, out
 
