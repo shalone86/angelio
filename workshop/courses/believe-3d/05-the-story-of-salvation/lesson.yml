@@ -224,7 +224,7 @@ sections:
   # 5. Jesus, the promised Savior
   - id: lead-5
     say: >-
-      Bethlehem! And at last, the Virgin Mary had a baby, and the angel gave him a name. The Catechism says
+      Bethlehem! And at last, Mary had a baby, and the angel gave him a name. The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: stand }
 
