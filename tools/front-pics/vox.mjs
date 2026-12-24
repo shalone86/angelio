@@ -11,7 +11,7 @@ export const PIECES = {
   "learn-circle": () => S.slab("circle", "red"), "learn-star": () => S.slab("star", "gold"), "learn-moon": () => S.slab("moon", "gold"),
   "learn-pie": () => S.pie(4, 3, "red"), "learn-letter-tile": () => S.tiles("A", "red"), "learn-clock": () => S.clock(3, 0),
   "learn-ruler": () => S.ruler(6), "learn-bar-graph": () => S.bars(3, 5, 2, 4), "learn-coin": () => S.coin(10), "learn-bill": () => S.bill(1),
-  "learn-page": () => S.page(5), "learn-pencil": () => S.pencil("gold"), "learn-bubble": () => S.bubble("Hi!"),
+  "learn-page": () => S.page(5), "learn-pencil": () => S.pencil("gold"), "learn-snake": () => S.longSnake(48), "learn-bubble": () => S.bubble("Hi!"),
   ...Object.fromEntries(Object.entries(THINGS).map(([name, make]) => [`learn-${name}`, make])),
 };
 /** A piece in MagicaVoxel's axes (x right, y away from you, z up): { size, voxels }. */

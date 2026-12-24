@@ -23,7 +23,7 @@ import { runPrekQuestion, prekLessonFor } from "./prek-view.js";
 const ALL = [...LEVELS.map((l) => ({ ...l, topic: "numbers" })), ...PREK_LEVELS.filter((l) => l.topic !== "estimate"), ...TWENTY_LEVELS, ...PREK_LEVELS.filter((l) => l.topic === "estimate")];
 const levelById = (id) => ALL.find((l) => l.id === id);
 
-import { pic, withPic, loadThings } from "./things.js";
+import { pic, hostPic, withPic, loadThings } from "./things.js";
 import { plainIcons } from "./icons.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares
 import * as todayMod from "./today.js";
@@ -92,7 +92,7 @@ LESSONS.mix = {
   exampleHtml: `${LESSONS.join.exampleHtml}${LESSONS.split.exampleHtml}`,
   voice: "Listen carefully! Sometimes you snap groups together and count them all. Sometimes you take some away and count what's left. The plus sign means and. The minus sign means take away.",
 };
-const introFor = (level) => withPic(LESSONS[level.type]);
+const introFor = (level) => withPic(LESSONS[level.type], "numbers");
 
 // ───────────────────────── home ─────────────────────────
 
@@ -123,7 +123,7 @@ function viewPlay(id) {
         ${AGAIN_BUTTON}
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
-      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${pic("🐻")}</span><p class="say"></p>
+      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${hostPic(level.topic)}</span><p class="say"></p>
         <button class="icon-btn replay" aria-label="Say it again">🔁</button></div>
       <div class="stage max${level.max}"></div>
     </section>

@@ -132,7 +132,7 @@
   .hero { padding-top: 8px; }
   /* three answers in one row, so the first never slides up under the top bar */
   .shape-choices { gap: 6px; flex-wrap: wrap; }
-  .dock .shape-card, .dock .shape-card.named { width: 74px; padding: 6px 2px; } .dock .shape-card:not(.named) { height: 74px; padding: 8px; } .dock .shape-card.named span { font-size: .84rem; }
+  .dock .shape-card, .dock .shape-card.named { width: 74px; padding: 6px 2px; } .dock .shape-card:not(.named), .dock .shape-choices.four .shape-card { width: 74px; height: 74px; padding: 8px; } .dock .basket-label { font-size: .9rem; gap: 3px; } .dock .shape-card.named span { font-size: .84rem; }
 }
 
 /* Topics on the home page (Numbers, Shapes, Colors & sorting, Patterns, More or fewer) */
@@ -150,7 +150,7 @@
 /* PreK math screens (prek-view.js) */
 .stage.prek { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 180px; padding: 10px; }
 .prek-ask { font-weight: 800; font-size: clamp(1.6rem, 7vw, 2.4rem); line-height: 1.2; text-align: center; }
-.shp { width: 100%; height: 100%; display: block; }
+.shp { width: 100%; height: 100%; display: block; object-fit: contain; }
 .shape-choices { gap: 12px; }
 .shape-card { width: clamp(84px, 24vw, 130px); height: clamp(84px, 24vw, 130px); padding: 10px; display: grid; place-items: center; }
 .shape-card.named { height: auto; gap: 4px; }
@@ -200,7 +200,9 @@
 .size-card { border-radius: 20px; border: 3px solid var(--border); background: var(--surface); cursor: pointer; padding: 8px 12px; line-height: 1; min-width: 80px; min-height: 80px;
   display: flex; align-items: flex-end; justify-content: center; font: inherit; }
 .size-card.long { justify-content: flex-start; align-items: center; min-height: 60px; }
-.size-card.long svg { height: 40px; }
+.long-pic { display: block; height: auto; }
+.lesson-example { position: relative; }
+.card-pic { position: absolute; top: 6px; right: 8px; font-size: 1.6rem; line-height: 1; }
 
 /* ── About how many? ── */
 .jar { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 4px 6px; width: 100%; max-width: 360px; margin: 0 auto; padding: 14px 10px;

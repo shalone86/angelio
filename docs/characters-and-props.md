@@ -945,7 +945,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (811)
+## Props (812)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -1285,6 +1285,7 @@ lesson wants it and uses a stand-in until it's made.
 - `learn-ruler`: Ruler (built in code; Learning apps)
 - `learn-scale`: Balance scale (built in code; Learning apps)
 - `learn-scissors`: Scissors (built in code; Learning apps)
+- `learn-snake`: Snake, lying straight (built in code; Learning apps)
 - `learn-snap-blocks`: Snap blocks (3) (built in code; Learning apps)
 - `learn-soccer-ball`: Soccer ball (built in code; Learning apps)
 - `learn-star`: Shape: star (built in code; Learning apps)

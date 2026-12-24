@@ -20,7 +20,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(H
 const val = (s) => s === "" ? undefined : /^-?[\d.]+$/.test(s) ? Number(s) : s;
 const FN = {
   block: (t, n) => Sh.block(t, n), row: (t, n) => Sh.lay(Sh.block(t, n)), pie: Sh.pie, parts: Sh.parts, cubes: Sh.cubes, clock: Sh.clock, ruler: Sh.ruler, bars: Sh.bars, coin: Sh.coin, bill: Sh.bill,
-  shape: (k, t) => Sh.slab(k, t), grid: (r, c, t = "blue", k = 0, t2 = "gold") => Sh.grid(r, c, (_, x) => (k && x >= k ? t2 : t)), page: (n, hot, t) => Sh.page(n, { hot: hot == null ? [] : [hot], t }), pencil: Sh.pencil, bubble: Sh.bubble,
+  shape: (k, t) => Sh.slab(k, t), grid: (r, c, t = "blue", k = 0, t2 = "gold") => Sh.grid(r, c, (_, x) => (k && x >= k ? t2 : t)), page: (n, hot, t) => Sh.page(n, { hot: hot == null ? [] : [hot], t }), pencil: Sh.pencil, "long-pencil": Sh.longPencil, "long-snake": Sh.longSnake, bubble: Sh.bubble,
   // drawings on a card
   angle: (deg, t = "blue") => { const a = deg / 57.2958, x = deg > 90 ? 0 : -0.6; return Sh.card([[x, -0.45, 0.7, -0.45, "#183153"], [x, -0.45, x + Math.cos(a) * 1.1, -0.45 + Math.sin(a) * 1.1, "#183153"], [x, -0.45, x, -0.45, "#e0453c", 0.11]], { t }); },
   lines: (k, t = "blue") => Sh.card({ cross: [[-0.7, -0.6, 0.7, 0.6, "#e0453c"], [-0.7, 0.6, 0.7, -0.6, "#1d7fe0"]], parallel: [[-0.7, 0.3, 0.7, 0.3, "#e0453c"], [-0.7, -0.3, 0.7, -0.3, "#1d7fe0"]], ray: [[-0.6, -0.4, 0.6, 0.4, "#1d7fe0"], [-0.6, -0.4, -0.6, -0.4, "#e0453c", 0.13], [0.6, 0.4, 0.25, 0.42, "#1d7fe0"], [0.6, 0.4, 0.48, 0.08, "#1d7fe0"]] }[k], { t }),
