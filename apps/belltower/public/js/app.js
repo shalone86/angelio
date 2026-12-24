@@ -52,8 +52,8 @@ const route = createRouter([
   [/^$/, () => viewHome()],
   [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z-]+))?$/, viewPlay],
-  [/^songs$/, () => mountSongbook(app)],
-  [/^songs\/([a-z0-9-]+)$/, (id) => mountSongbook(app, id)],
+  [/^songs$/, () => mountSongbook(app, "", season().id)],
+  [/^songs\/([a-z0-9-]+)$/, (id) => mountSongbook(app, id, season().id)],
   [/^book$/, viewBook],
   [/^grownups$/, viewGrown],
 ], { before() { voice.clear(); stopHand(); stop(); FX.clearFx(); document.body.classList.remove("in-game", "bell-game"); } });

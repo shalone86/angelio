@@ -61,7 +61,7 @@ export const CARD_DESIGNS = [
     say: "Little Flower cards! A pink rose on every card.",
   },
   {
-    id: "marian", name: "Marian Blue", short: "Mary", icon: "💙",
+    id: "marian", name: "Marian Blue", short: "Marian", icon: "💙",
     swatch: "radial-gradient(circle at 50% 45%, #4c8be6, #173a86)",
     goal: { title: "Blue Mantle", text: "Match 60 pairs", stat: "matches", target: 60 },
     blurb: "Deep blue with a golden M and a ring of twinkling stars.",
@@ -89,11 +89,11 @@ export const CARD_DESIGNS = [
     say: "Sacred Heart cards! Golden rays shine from the heart.",
   },
   {
-    id: "maryheart", name: "Immaculate Heart of Mary", short: "Mary's Heart", icon: "💗",
+    id: "maryheart", name: "Immaculate Heart", short: "Immaculate", icon: "💗",
     swatch: "radial-gradient(circle at 50% 45%, #4f93ec, #143786)",
-    goal: { title: "Heart Like Mary's", text: "Make 30 Feast Rush matches", stat: "rushMatches", target: 30 },
-    blurb: "Mary's heart ringed with roses and pierced by a sword, on blue with golden rays.",
-    say: "Immaculate Heart cards! Roses round Mary's heart, with golden rays.",
+    goal: { title: "Heart Like Our Mother's", text: "Make 30 Feast Rush matches", stat: "rushMatches", target: 30 },
+    blurb: "The Virgin Mary's heart ringed with roses and pierced by a sword, on blue with golden rays.",
+    say: "Immaculate Heart cards! Roses round the Virgin Mary's heart, with golden rays.",
   },
   {
     id: "chirho", name: "Chi-Rho", short: "Chi-Rho", icon: "✝️",
@@ -135,7 +135,7 @@ export const CARD_DESIGNS = [
     swatch: "radial-gradient(circle at 50% 45%, #243f94 30%, #f8f1dc 32%, #eadcb4)",
     goal: { title: "Royal Lily", text: "Match 200 pairs", stat: "matches", target: 200 },
     blurb: "A royal blue lily on cream, with little gold lilies all round.",
-    say: "Fleur-de-lis cards! A royal blue lily, the lily of Mary.",
+    say: "Fleur-de-lis cards! A royal blue lily, the lily of the Virgin Mary.",
   },
   {
     id: "jerusalem", name: "Jerusalem Cross", short: "Pilgrim", icon: "✠",

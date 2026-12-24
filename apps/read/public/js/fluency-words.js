@@ -27,7 +27,7 @@ export const MAX_LEVEL = LEVELS.length;
 export const HEARTS = {
   1: "a I the to of is his has was as you are for or he she we me be no go so do my said and have put they one two who what Jesus Mary Joseph Amen Christ Christmas angel",
   2: "your her here there where were come some by very friend little want give live many any",
-  3: "love once only other another people would could should again because water walk talk their eyes own over before after",
+  3: "Virgin love once only other another people would could should again because water walk talk their eyes own over before after",
   4: "Lord Easter heart read gone been does goes done every",
   5: "priest prayer about through thought though enough laugh whole choir",
   6: "altar Advent Christmas Easter early earth school sure picture people's",

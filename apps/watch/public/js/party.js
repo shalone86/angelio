@@ -8,6 +8,7 @@ export const PARTIES = {
   believe: { title: "The What We Believe Party", where: "the church square", sticker: "vox:party-believe" },
   live: { title: "The How We Live Party", where: "the friary garden", sticker: "vox:party-live" },
   "advent-christmas": { title: "The Christmas Party", where: "the family's yard, in the snow", sticker: "vox:party-christmas" },   // How We Celebrate became three courses (his word, Dec 23, 2026)
+  "early-church": { title: "The Early Church Party", where: "the harbor of Alexandria", sticker: "vox:party-early-church" },
   celebrate: { title: "The Sacraments and the Mass Party", where: "the family's yard", sticker: "vox:party-celebrate" },
   "lent-easter": { title: "The Easter Party", where: "the family's yard, on Easter morning", sticker: "vox:party-easter" },
   "saints-friends-and-martyrs": { title: "The Friends and Martyrs Party", where: "the garden of heaven", sticker: "vox:party-saints" },   // a section of the Saints page, two story groups (saints.js SECTIONS)

@@ -129,7 +129,7 @@ sections:
 
   - id: nine
     say: >-
-      Early Christians believed Jesus began to grow inside Mary on March 25, the same date they believed he died on the
+      Early Christians believed Jesus began to grow inside the Virgin Mary on March 25, the same date they believed he died on the
       cross. Babies grow inside their mothers for about nine months.
     cues:
       - { at: 0, go: home, camera: wreath, kid: { walk: table-front } }

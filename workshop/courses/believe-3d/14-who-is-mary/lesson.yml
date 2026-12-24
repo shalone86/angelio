@@ -8,7 +8,7 @@ status: reviewed
 course: believe-3d
 number: 14
 excerpt: >-
-  Mary said yes to God, and she became the mother of Jesus. She is the Mother of God, she is our mother, too, and she prays for us in heaven. For kids.
+  The Virgin Mary said yes to God, and she became the mother of Jesus. She is the Mother of God, she is our mother, too, and she prays for us in heaven. For kids.
 watch_id: who-is-mary
 kits: [believe, christmas, after-christmas, places-bible, places-world, east, latin, places, the-cross, ascension, pentecost, how-we-live, mary]
 kicker: What We Believe · Lesson 14
@@ -38,7 +38,7 @@ stage:
     s1:  { body: child, figure: child-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8a030", shoes: "#3a2a20" } }
     s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#5a3418", eyes: "#2a1a10", skin: "#e8c090", dress: "#9a5ab0", shoes: "#3a2a20" } }
   props:
-    board: { kit: chalkboard, mark: board, title: "Mary" }
+    board: { kit: chalkboard, mark: board, title: "The Virgin Mary" }
     globe: { kit: globe, mark: table }
   away:
     nazareth:
@@ -111,7 +111,7 @@ sections:
 
   # 1. Mary said yes
   - id: lead-1
-    say: Who is the Virgin Mary? She is the mother of Jesus! Long ago, she lived in a little town called Nazareth. One day, God sent the angel Gabriel to Mary. The Catechism says
+    say: Who is the Virgin Mary? She is the mother of Jesus! Long ago, she lived in a little town called Nazareth. One day, God sent the angel Gabriel to her. The Catechism says
     cues:
       - { at: 0, camera: host, card: none, dad: wave, kid: hands-back }
       - { at: She is the, dad: stand }
@@ -127,21 +127,21 @@ sections:
 
   - id: explain-1
     say: >-
-      Gabriel told her, You will have a baby boy, and you will name him Jesus. He is the Son of God! Mary loved God,
+      Gabriel told her, You will have a baby boy, and you will name him Jesus. He is the Son of God! The Virgin Mary loved God,
       and she trusted him. She said yes to God! And by the power of the Holy Spirit, baby Jesus began to grow inside her.
     cues:
       - { at: 0, camera: yes, mary-n: { head: right } }
       - { at: She said yes, mary-n: { pose: pray, head: ahead } }
 
   - id: yes-q
-    say: "What did Mary say to God? No, yes, or maybe later?"
+    say: "What did the Virgin Mary say to God? No, yes, or maybe later?"
     ask:
       choose:
         - { text: "No", say: "No" }
         - { text: "Yes", say: "yes" }
         - { text: "Maybe later", say: "maybe later" }
       answer: 2
-      recap: { say: "What did Mary say to God? No, yes, or maybe later?", q: "What did Mary say to God?", cues: [{ at: 0, dad: think, kid: think }, { at: maybe later, s1: hands-back }] }
+      recap: { say: "What did the Virgin Mary say to God? No, yes, or maybe later?", q: "What did the Virgin Mary say to God?", cues: [{ at: 0, dad: think, kid: think }, { at: maybe later, s1: hands-back }] }
     cues: [{ at: 0, camera: ask }]
 
   # 2. The Mother of God
@@ -160,29 +160,29 @@ sections:
 
   - id: explain-2
     say: >-
-      God was always there! Mary did not make him. But God the Son became a real baby, and Mary is his real mother. So we call her
+      God was always there! The Virgin Mary did not make him. But God the Son became a real baby, and she is his real mother. So we call her
       the Mother of God. Eastern Catholics also call her Theotokos. That is Greek for, the one who gave birth to God.
     cues:
       - { at: 0, camera: mother }
       - { at: Eastern Catholics, go: honor, camera: icon }
 
   - id: why
-    say: "Why do we call Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?"
+    say: "Why do we call the Virgin Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?"
     ask:
       choose:
         - { text: "Because Jesus is God", say: "Because Jesus is God" }
         - { text: "Because she made the stars", say: "because she made the stars" }
         - { text: "Because she lived in a castle", say: "because she lived in a castle" }
       answer: 1
-      recap: { say: "Why do we call Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?", q: "Why do we call Mary the Mother of God?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: she made, s2: think }] }
+      recap: { say: "Why do we call the Virgin Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?", q: "Why do we call the Virgin Mary the Mother of God?", cues: [{ at: 0, dad: pockets, kid: arms-crossed }, { at: she made, s2: think }] }
     cues: [{ at: 0, camera: ask-icon }]
 
   # 3. Our mother
   - id: lead-3
-    say: Because Jesus is God! And Mary is our mother, too! The Catechism says
+    say: Because Jesus is God! And the Virgin Mary is our mother, too! The Catechism says
     cues:
       - { at: 0, go: home, camera: host, dad: stand, kid: pockets }
-      - { at: And Mary is, dad: point, kid: hands-back }
+      - { at: And the Virgin Mary is, dad: point, kid: hands-back }
 
   - id: quote-3
     say: Mary is Mother of God and our mother
@@ -193,8 +193,8 @@ sections:
 
   - id: explain-3
     say: >-
-      When Jesus was on the cross, Mary stood close to him. She was very sad, but she did not leave him. Jesus gave her to his friend John,
-      to be his mother. And he gave her to all of us, too! After Jesus went up to heaven, Mary prayed with his friends, and the
+      When Jesus was on the cross, the Virgin Mary stood close to him. She was very sad, but she did not leave him. Jesus gave her to his friend John,
+      to be his mother. And he gave her to all of us, too! After Jesus went up to heaven, she prayed with his friends, and the
       Holy Spirit came.
     cues:
       - { at: 0, go: friday, camera: wide, jesus-x: { head: down }, mary-x: { eyes: sad, head: up-left }, john-x: { eyes: sad, head: up-right }, w1: { pose: kneel, eyes: sad }, w2: { eyes: sad, head: down } }
@@ -203,19 +203,19 @@ sections:
       - { at: with his friends, light: spirit.fire }
 
   - id: ours
-    say: "Who is Mary for us? Only a statue, a stranger, or our mother?"
+    say: "Who is the Virgin Mary for us? Only a statue, a stranger, or our mother?"
     ask:
       choose:
         - { text: "Only a statue", say: "Only a statue" }
         - { text: "A stranger", say: "a stranger" }
         - { text: "Our mother", say: "our mother" }
       answer: 3
-      recap: { say: "Who is Mary for us? Only a statue, a stranger, or our mother?", q: "Who is Mary for us?", cues: [{ at: 0, dad: stand, kid: hands-back }, { at: a stranger, s1: think }] }
+      recap: { say: "Who is the Virgin Mary for us? Only a statue, a stranger, or our mother?", q: "Who is the Virgin Mary for us?", cues: [{ at: 0, dad: stand, kid: hands-back }, { at: a stranger, s1: think }] }
     cues: [{ at: 0, camera: ask }]
 
   # 4. Mary in heaven
   - id: lead-4
-    say: Our mother! And at the end of her life on earth, God took Mary to heaven. An Eastern Catholic catechism says
+    say: Our mother! And at the end of her life on earth, God took the Virgin Mary to heaven. An Eastern Catholic catechism says
     cues:
       - { at: 0, go: home, camera: host, dad: hands-back, kid: stand }
       - { at: And at the end, dad: stand, kid: hands-back }
@@ -231,8 +231,8 @@ sections:
   - id: explain-4
     say: >-
       God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means
-      falling asleep. Roman Catholics call it the Assumption. Now Mary is with Jesus, and she prays for us. We worship only God. But we love Mary, and we
-      honor her with icons and with statues. And we ask her, Mary, please pray for us!
+      falling asleep. Roman Catholics call it the Assumption. Now the Virgin Mary is with Jesus, and she prays for us. We worship only God. But we love the Virgin Mary, and we
+      honor her with icons and with statues. And we ask her, Mother of Jesus, please pray for us!
     cues:
       - { at: 0, camera: together }
       - { at: We worship, go: home, camera: host, dad: point, kid: hands-back }
@@ -241,25 +241,25 @@ sections:
       - { at: And we ask, camera: wide }
 
   - id: ask-q
-    say: "What do we ask Mary to do? Pray for us, clean our room, or make it snow?"
+    say: "What do we ask the Virgin Mary to do? Pray for us, clean our room, or make it snow?"
     ask:
       choose:
         - { text: "Pray for us", say: "Pray for us" }
         - { text: "Clean our room", say: "clean our room" }
         - { text: "Make it snow", say: "make it snow" }
       answer: 1
-      recap: { say: "What do we ask Mary to do? Pray for us, clean our room, or make it snow?", q: "What do we ask Mary to do?", cues: [{ at: 0, dad: hands-back, kid: think }, { at: clean our, s2: arms-crossed }] }
+      recap: { say: "What do we ask the Virgin Mary to do? Pray for us, clean our room, or make it snow?", q: "What do we ask the Virgin Mary to do?", cues: [{ at: 0, dad: hands-back, kid: think }, { at: clean our, s2: arms-crossed }] }
     cues: [{ at: 0, camera: ask }]
 
   - id: teach
     say: >-
-      Now you're the teacher! Who is Mary? Which sentence goes on the board?
-      Mary is one of the angels. Mary is the Mother of God, and our mother. Or, Mary lived on the moon?
+      Now you're the teacher! Who is the Virgin Mary? Which sentence goes on the board?
+      She is one of the angels. She is the Mother of God, and our mother. Or, she lived on the moon?
     ask:
       choose:
-        - { text: Mary is one of the angels., say: Mary is one of the angels }
-        - { text: "Mary is the Mother of God, and our mother.", say: "Mary is the Mother of God, and our mother" }
-        - { text: Mary lived on the moon., say: Mary lived on the moon }
+        - { text: She is one of the angels., say: She is one of the angels }
+        - { text: "She is the Mother of God, and our mother.", say: "She is the Mother of God, and our mother" }
+        - { text: She lived on the moon., say: she lived on the moon }
       answer: 2
       write: board
       hold: 4
@@ -272,7 +272,7 @@ sections:
       then: { kid: reach, s1: wave }
     cues:
       - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
-      - { at: Who is Mary, kid: { walk: board-side } }
+      - { at: Who is the Virgin Mary, kid: { walk: board-side } }
       - { at: Which sentence, camera: board, kid: { head: up }, dad: hands-back }
       - { at: one of the angels, s2: think }
 
@@ -289,7 +289,7 @@ sections:
       - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, dad: stand }
 
   - id: goodbye
-    say: Great remembering! You can talk to Mary every day. Holy Mary, Mother of God, pray for us! See you next time.
+    say: Great remembering! You can talk to the Virgin Mary every day. Holy Mary, Mother of God, pray for us! See you next time.
     cues:
       - { at: 0, camera: end, dad: stand, kid: stand, s1: stand }
       - { at: You can talk, dad: point }
@@ -306,21 +306,21 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
-  - says: God chose Mary; the angel Gabriel told her she would have a son, Jesus, the Son of God, by the power of the Holy Spirit; she said yes.
+  - says: God chose the Virgin Mary; the angel Gabriel told her she would have a son, Jesus, the Son of God, by the power of the Holy Spirit; she said yes.
     in: [lead-1, quote-1, explain-1, yes-q]
     quotes:
       - { from: ccc, cite: CCC 508, text: "God chose the Virgin Mary to be the mother of his Son." }
       - { from: ccc, cite: CCC 494, text: "giving her consent to God's word, Mary becomes the mother of Jesus." }
       - { from: cop, cite: Christ – Our Pascha 184, text: "he announced to her that she would become the mother of the Son of God" }
     note: Luke 1:26-38, told in our own words.
-  - says: Mary is the Mother of God because Jesus, her son, is God. The Greek title is Theotokos.
+  - says: The Virgin Mary is the Mother of God because Jesus, her son, is God. The Greek title is Theotokos.
     in: [lead-2, quote-2, explain-2, why, teach]
     quotes:
       - { from: ccc, cite: CCC 509, text: 'Mary is truly "Mother of God" since she is the mother of the eternal Son of God made man, who is God himself.' }
       - { from: ccc, cite: CCC 495, text: 'Mary is truly "Mother of God" (Theotokos).' }
       - { from: cop, cite: Christ – Our Pascha 187, text: "it was the eternal Son of God who was born in the flesh from the Virgin Mary and became human." }
     note: Christ – Our Pascha 187 gives Theotokos as "the God-Bearing One"; "the one who gave birth to God" says the same for a child.
-  - says: Mary stood by the cross, where Jesus gave her to John as his mother and to us; she prayed with the apostles for the Holy Spirit.
+  - says: The Virgin Mary stood by the cross, where Jesus gave her to John as his mother and to us; she prayed with the apostles for the Holy Spirit.
     in: [lead-3, quote-3, explain-3, ours]
     quotes:
       - { from: pray, cite: CCC 2677, text: "Because she gives us Jesus, her son, Mary is Mother of God and our mother" }
@@ -333,7 +333,7 @@ claims:
       - { from: cop, cite: Christ – Our Pascha 576, text: "In the Dormition, the Mother of God was bodily taken up to heaven." }
       - { from: mother, cite: CCC 974, text: "when the course of her earthly life was completed, was taken up body and soul into the glory of heaven" }
       - { from: cop, cite: Christ – Our Pascha 313, text: "it is appropriately called the Dormition (Falling-Asleep)." }
-  - says: We worship only God. We love and honor Mary, with icons and statues, and we ask her to pray for us.
+  - says: We worship only God. We love and honor the Virgin Mary, with icons and statues, and we ask her to pray for us.
     in: [explain-4, ask-q, teach, goodbye]
     quotes:
       - { from: mother, cite: CCC 971, text: "differs essentially from the adoration which is given to the incarnate Word and equally to the Father and the Holy Spirit" }

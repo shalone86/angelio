@@ -7,7 +7,7 @@ status: reviewed
 course: pray-3d
 number: 8
 excerpt: >-
-  How the beads of the Rosary work, what the mysteries are, and how families pray it with Mary and think about the life of Jesus. For kids.
+  How the beads of the Rosary work, what the mysteries are, and how families pray it with the Virgin Mary and think about the life of Jesus. For kids.
 watch_id: the-rosary
 kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, risen, life-of-jesus, how-we-live, mercy, mary, doing-good, how-we-pray, hail-mary, the-rosary]
 kicker: How We Pray · Lesson 8
@@ -103,7 +103,7 @@ sections:
 
   # 1. With Mary, we think about Jesus
   - id: lead-1
-    say: Hello, dear friends! Today we learn a prayer on beads, the Rosary! We pray it with Mary. The Catechism says
+    say: Hello, dear friends! Today we learn a prayer on beads, the Rosary! We pray it with the Virgin Mary. The Catechism says
     cues:
       - { at: 0, camera: wide, card: none, show: [sister, kid, board], sister: wave, kid: hands-back }
       - { at: Today we, sister: stand }
@@ -119,11 +119,11 @@ sections:
 
   - id: explain-1
     say: >-
-      Devotion is love that we show. Mary watched Jesus grow up, and she kept it all in her heart.
-      In the Rosary, we remember his life with her. We adore God alone, and we honor Mary.
+      Devotion is love that we show. The Virgin Mary watched Jesus grow up, and she kept it all in her heart.
+      In the Rosary, we remember his life with her. We adore God alone, and we honor her.
     cues:
       - { at: 0, camera: talk, sister: stand }
-      - { at: Mary watched, go: nazareth, camera: home, mary-n: { head: right } }
+      - { at: the Virgin Mary watched, go: nazareth, camera: home, mary-n: { head: right } }
       - { at: she kept, mary-n: pray-standing }
       - { at: We adore, go: home, camera: wide, sister: hands-back, kid: hands-back }
 
@@ -191,7 +191,7 @@ sections:
 
   # 3. The mysteries
   - id: lead-3
-    say: Ten! With each decade, we think about a mystery, a moment in the life of Jesus and Mary. The Catechism says
+    say: Ten! With each decade, we think about a mystery, a moment in the life of Jesus and the Virgin Mary. The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
       - { at: we think, camera: talk, sister: think }
@@ -206,7 +206,7 @@ sections:
 
   - id: explain-3
     say: >-
-      To meditate is to think quietly with God. In a joyful mystery, Mary holds her newborn son, Jesus.
+      To meditate is to think quietly with God. In a joyful mystery, the Virgin Mary holds her newborn son, Jesus.
       In a luminous mystery, full of light, John baptizes Jesus in the river.
       In a sorrowful mystery, Jesus gives his life for us on the cross, because he loves us.
       And in a glorious mystery, Jesus rises from the dead!
@@ -218,14 +218,14 @@ sections:
       - { at: And in, go: easter, camera: mystery, light: tomb.stone }
 
   - id: mystery-q
-    say: "What are the mysteries? secret codes, moments with Jesus and Mary, or magic tricks?"
+    say: "What are the mysteries? secret codes, moments with Jesus and the Virgin Mary, or magic tricks?"
     ask:
       choose:
         - { text: "Secret codes", say: "secret codes" }
-        - { text: "Moments with Jesus and Mary", say: "moments with Jesus and Mary" }
+        - { text: "Moments with Jesus and the Virgin Mary", say: "moments with Jesus and the Virgin Mary" }
         - { text: "Magic tricks", say: "magic tricks" }
       answer: 2
-      recap: { say: "What are the mysteries? secret codes, moments with Jesus and Mary, or magic tricks?", q: "What are the mysteries?", cues: [{ at: 0, sister: stand, kid: think }, { at: moments, s1: stand, s2: hands-back }] }
+      recap: { say: "What are the mysteries? secret codes, moments with Jesus and the Virgin Mary, or magic tricks?", q: "What are the mysteries?", cues: [{ at: 0, sister: stand, kid: think }, { at: moments, s1: stand, s2: hands-back }] }
     cues:
       - { at: 0, go: home, camera: answers, sister: hands-back, kid: think }
 
@@ -247,7 +247,7 @@ sections:
     say: >-
       Children, parents, and grandparents pray it, together or alone.
       Christians in the West began this prayer, and some Eastern Catholics also pray it.
-      The East has its own beloved prayers to Mary, like a hymn called the Akathist. People stand and sing, Rejoice, holy Mary!
+      The East has its own beloved prayers to the Virgin Mary, like a hymn called the Akathist. People stand and sing to her, Rejoice!
     cues:
       - { at: 0, go: evening, camera: wide }
       - { at: together or, camera: close }
@@ -301,18 +301,18 @@ sections:
 
   - id: teach
     say: >-
-      Now you're the teacher. Which sentence goes on the board? The Rosary is a necklace. The Rosary is a prayer with Mary. Or, the Rosary is a game?
+      Now you're the teacher. Which sentence goes on the board? The Rosary is a necklace. The Rosary is a prayer with the Virgin Mary. Or, the Rosary is a game?
     ask:
       choose:
         - { text: "The Rosary is a necklace.", say: "The Rosary is a necklace" }
-        - { text: "The Rosary is a prayer with Mary.", say: "The Rosary is a prayer with Mary" }
+        - { text: "The Rosary is a prayer with the Virgin Mary.", say: "The Rosary is a prayer with the Virgin Mary" }
         - { text: "The Rosary is a game.", say: "the Rosary is a game" }
       answer: 2
       write: board
       hold: 4
       recap:
-        say: "True or false? We adore God alone, and we honor Mary."
-        q: "True or false? We adore God alone, and we honor Mary."
+        say: "True or false? We adore God alone, and we honor the Virgin Mary."
+        q: "True or false? We adore God alone, and we honor the Virgin Mary."
         choose: ["True", "False"]
         answer: 1
         cues: [{ at: 0, sister: think, kid: hands-back }, { at: God alone, sister: stand, s1: hands-back }]
@@ -352,7 +352,7 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
-  - says: The Rosary is a prayer to God with Mary, remembering Jesus' life. We honor Mary; we adore God alone.
+  - says: The Rosary is a prayer to God with the Virgin Mary, remembering Jesus' life. We honor the Virgin Mary; we adore God alone.
     in: [lead-1, quote-1, explain-1, who-q, teach]
     quotes:
       - { from: mary, cite: CCC 971, text: 'The Church rightly honors "the Blessed Virgin with special devotion.' }
@@ -365,13 +365,13 @@ claims:
     quotes:
       - { from: cop, cite: Christ – Our Pascha 695, text: "every decade is measured off by the “Our Father” and by appropriate meditations on the life of our Lord Jesus Christ" }
     note: The Creed on the crucifix, one Our Father, three Hail Marys and a Glory Be come before the first decade (the usual way in the West); told simply as "the Creed" and "get ready".
-  - says: The mysteries are moments in the life of Jesus and Mary; joyful, luminous, sorrowful and glorious.
+  - says: The mysteries are moments in the life of Jesus and the Virgin Mary; joyful, luminous, sorrowful and glorious.
     in: [lead-3, quote-3, explain-3, mystery-q]
     quotes:
       - { from: meditation, cite: CCC 2708, text: "Christian prayer tries above all to meditate on the mysteries of Christ, as in lectio divina or the rosary." }
       - { from: cop, cite: Christ – Our Pascha 695, text: "five more Luminous Mysteries" }
     note: The third joyful, first luminous, fifth sorrowful and first glorious mysteries, told in our own words.
-  - says: Anyone can pray it. It grew in the West; some Eastern Catholics pray it too; the East has its own prayers to Mary, like the Akathist Hymn, sung standing.
+  - says: Anyone can pray it. It grew in the West; some Eastern Catholics pray it too; the East has its own prayers to the Virgin Mary, like the Akathist Hymn, sung standing.
     in: [lead-4, quote-4, explain-4, all-q]
     quotes:
       - { from: cop, cite: Christ – Our Pascha 695, text: "pious form of prayer to God, easy and accessible to all." }

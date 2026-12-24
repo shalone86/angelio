@@ -600,10 +600,10 @@
     ]
   },
   "l7-star": {
-    "text": "101f7d328263ce",
+    "text": "08b645adf8bcb2",
     "quiz": [
       {
-        "q": "Where were Mary and Joseph going?",
+        "q": "Where were the Virgin Mary and Joseph going?",
         "choices": [
           "To Nazareth",
           "To Egypt",
@@ -625,7 +625,7 @@
       {
         "q": "What happened after Jesus was born?",
         "choices": [
-          "Mary rode a donkey",
+          "The Virgin Mary rode a donkey",
           "Shepherds came to visit",
           "They found a full inn"
         ],
@@ -633,7 +633,7 @@
         "skill": "sequence"
       },
       {
-        "q": "What did Mary ride on?",
+        "q": "What did the Virgin Mary ride on?",
         "choices": [
           "A camel",
           "A horse",
