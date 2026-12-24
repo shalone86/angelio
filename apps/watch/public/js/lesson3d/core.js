@@ -678,7 +678,7 @@
       const a = cast[name];
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
-      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || "normal", healAt = null, burnAt = null;
+      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || (/-asleep$/.test(a.spec.figure || "") ? "closed" : "normal"), healAt = null, burnAt = null;
       let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
       for (const c of tl.cues) {
         if (c.t > t) break;
@@ -687,7 +687,7 @@
         if (typeof v === "string") { prev = pose; pose = v; poseAt = c.t; continue; }
         if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
-        if (v.eyes != null) eyeLook = v.eyes;                            // `eyes: sad` (a tear runs down), `eyes: normal`
+        if (v.eyes != null) eyeLook = v.eyes;                            // `eyes: sad` (a tear runs down), `eyes: closed` (asleep: the lids stay down), `eyes: normal`
         if (v.burned) burnAt = c.t;                                      // `burned: true`: his face turns red, until he is healed
         if (v.heal) healAt = c.t;                                        // `heal: true`: he is healed now (healing)
         if (v.head != null) { const k = smooth((c.t - headAt) / 0.5); headFrom = [lerp(headFrom[0], head[0], k), lerp(headFrom[1], head[1], k)]; head = HEADS[v.head] ?? (Array.isArray(v.head) ? v.head : [0, 0]); headAt = c.t; }
@@ -828,7 +828,7 @@
         // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
         if (a.eyes) a.eyes(s.eyes, idle);
         if (a.redden) a.redden(s.red);
-        if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
+        if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still || s.eyes === "closed" ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
         if (s.healAt != null || a.healing) (a.healing ??= healing(THREE, a, glow)).tick(s.healAt == null ? -1 : t - s.healAt);
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
@@ -1274,12 +1274,19 @@
     // voxel, just in front of the eye, riding on the head. Flat planes with a depth nudge, so no edge shows and nothing flickers.
     const lids = [], eyeList = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
     const flatMat = (c, n, basic) => new THREE[basic ? "MeshBasicMaterial" : "MeshLambertMaterial"]({ color: c, polygonOffset: true, polygonOffsetFactor: -2 * n, polygonOffsetUnits: -2 * n });
+    /** He lies on his back: two eyes with nothing above them and his forehead (or chin) in front of them. */
+    function facesUp(cells) {
+      const at = new Map(cells.map((c) => [`${c[0]},${c[1]},${c[2]}`, String(c[3]).toLowerCase()])), E = eyeCol ? cells.filter((c) => String(c[3]).toLowerCase() === eyeCol) : [];
+      const up = E.filter((c) => !at.has(`${c[0]},${c[1] + 1},${c[2]}`)), front = (c) => at.get(`${c[0]},${c[1]},${c[2] + 1}`);
+      return up.length === 2 && up.every((c) => front(c) && front(c) !== eyeCol);   // somebody standing has his eyes in front (a hollow head has eye blocks behind them)
+    }
     function eyeParts(cells, split, mesh) {
       if (!eyeCol) return;
       // his lying figures (joseph-asleep) look straight up: the eyes are on top, so the crying face goes there, turned
-      // to lie with him (his note, Dec 22). Only that: a sleeper keeps his plain eyes.
-      const has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`)), E0 = cells.filter((c) => String(c[3]).toLowerCase() === eyeCol), up = E0.filter((c) => !has.has(`${c[0]},${c[1] + 1},${c[2]}`));
-      const flat = !split && up.length === 2 && up.every((c) => has.has(`${c[0]},${c[1]},${c[2] + 1}`));
+      // to lie with him (his note, Dec 22). They shine and blink like everybody's; a sleeper (`eyes: closed`, or any
+      // `-asleep` figure not told otherwise) keeps his lids down (his notes, Dec 24).
+      const has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`));
+      const flat = !split && facesUp(cells);
       let face = null;
       if (flat) { cells = cells.map(([x, y, z, ...q]) => [x, -z, y, ...q]); face = new THREE.Group(); face.rotation.x = -Math.PI / 2; mesh.add(face); }
       const topAll = Math.max(...cells.map((c) => c[1])), big = tall > 12 ? 2 : 1, low = (c) => String(c[3]).toLowerCase();
@@ -1326,7 +1333,7 @@
         const low3 = (c) => `${c[0]},${c[1]},${c[2]}`, keys = new Set(g.map(low3));
         const eye = { shine, sad, tear, mesh: inst, idx: list.map((c, j) => (keys.has(low3(c)) ? j : -1)).filter((j) => j >= 0), dark, skin: near ? near[3] : dark, x0, y0: y0 - oy, w, h, mode: false };
         for (const o of [shine, lid, sad, tear]) if (o) { o.userData.ignoreBounds = true; host.add(o); }
-        if (flat) shine.visible = false; else lids.push(lid);
+        lids.push(lid);
         eyeList.push(eye);
       }
       // Ash Wednesday (`ash: true` on a cast entry): a small smudged cross of ashes on the forehead, over the eyes, riding on the head
@@ -1335,9 +1342,11 @@
     /** The look of the eyes: "sad" (tilted, with a tear running down) or the everyday eye. t moves the tear. */
     function eyes(mode, t) {
       for (const e of eyeList) {
-        const sadNow = mode === "sad";
+        // asleep: the block itself is the lid (the lid's color all the way round), so no dark edge shows from the side
+        const sadNow = mode === "sad", shut = mode === "closed";
+        if (!!e.shut !== shut) { e.shut = shut; e.shine.visible = !shut; if (e.mode === sadNow) { shut ? col.set(e.skin).multiplyScalar(0.86) : col.set(e.dark); for (const j of e.idx) e.mesh.setColorAt(j, col); if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true; } }
         if (e.mode !== sadNow) {
-          e.mode = sadNow; col.set(sadNow ? e.skin : e.dark);
+          e.mode = sadNow; col.set(sadNow || shut ? e.skin : e.dark); if (shut) col.multiplyScalar(0.86);
           for (const j of e.idx) e.mesh.setColorAt(j, col);
           if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true;
           e.sad.visible = sadNow;
@@ -1378,7 +1387,7 @@
       // The head turns on its own (his trick from the Jesse scenes, docs/3d-tricks.md): everything above the neck that is
       // joined to his eyes (hair, a hat, a beard's top row), never a staff beside it. Found in each frame, so a bowed or
       // seated frame turns its own head. No eyes found (or a lying figure): the head stays part of the body.
-      const split = lie ? null : splitHead(drawCells, opts.eyes, tall > 12 ? 2 : 1, opts.hair);
+      const split = lie || facesUp(drawCells) ? null : splitHead(drawCells, opts.eyes, tall > 12 ? 2 : 1, opts.hair);
       const torso = split ? split.body : drawCells;
       const mesh = new THREE.InstancedMesh(geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }), torso.length);
       if (split) {

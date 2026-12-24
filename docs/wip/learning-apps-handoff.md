@@ -4,7 +4,9 @@ The branch is **`claude/voices-stickers`** (pushed, main merged in, **not live**
 `git fetch origin && git worktree add <folder> -b claude/learning-apps origin/claude/voices-stickers`.
 Another chat makes the lessons (history); it finishes the last three voice recordings and pushes them to this branch, then leaves it to you.
 
-**Update, Dec 24:** all seven PreK Math voices are recorded and tested. He has a private page to listen to: `docs/wip/prek-voice-page/`. Work continues on `claude/learning-apps`.
+**Update, Dec 24:** PreK Math's seven voices (he said they sound good) and the Sticker World pictures are **live** (main 1fa168da, hub v128). Work continues on `claude/learning-apps`.
+Fractions and Maps have their pictures there, not live, waiting for him to look: https://claude.ai/artifact/PcmnxUg5ZUacYuQ3tbezAT (Fractions) and
+https://claude.ai/artifact/8TxpmFpw61Qg7pQ9xqfjyu (Maps). How: `docs/wip/art-pages/README.md`. The next small ones are Measure (29) and Doubles (33). The tables below are from before this.
 
 ## The goal
 The learning apps look and sound like the lessons: his voxel characters and pieces in place of emojis and flat drawings, and a

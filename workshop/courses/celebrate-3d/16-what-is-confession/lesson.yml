@@ -44,7 +44,7 @@ stage:
       set: capernaum-house
       cast:
         jesus-h: { body: man-beard, figure: jesus-bless, mark: jesus, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        lame: { body: man-beard, figure: joseph-asleep, mark: mat, recolor: { "#b8863b": "#8a6a4a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        lame: { body: man-beard, figure: joseph-asleep, eyes: normal, mark: mat, recolor: { "#b8863b": "#8a6a4a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         well: { body: man-beard, figure: joseph-idle, mark: up, hidden: true, recolor: { "#b8863b": "#8a6a4a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         fr1: { body: man-beard, figure: joseph-idle, mark: roof-1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
         fr2: { body: man-beard, figure: joseph-idle, mark: roof-2, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }

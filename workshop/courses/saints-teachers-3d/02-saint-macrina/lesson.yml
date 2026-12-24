@@ -1,0 +1,278 @@
+# Teachers, Monks and Missionaries 2: Macrina the Younger. Her parents' house, the monastery, the last evening, heaven, her icon today.
+# An animated life story like saints-martyrs-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# Nearly everything comes from the Life of Saint Macrina, which her brother Gregory wrote about the year 380.
+title: Saint Macrina, the Big Sister
+slug: saint-macrina-the-younger
+status: reviewed
+course: saints-teachers-3d
+number: 2
+excerpt: >-
+  She was the oldest in a big family, and she taught her brothers to love God. They became saints, too! For kids.
+watch_id: saint-macrina-the-younger
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks]
+kicker: Teachers, Monks and Missionaries · Saint 2
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  respell: { Macrina: Makreena, "Macrina's": Makreenas }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    macrina: { speaker: "qwen:mary-magdalene", speed: 0.93 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1f5a5a", "#5aa87a", "#e8f2b8"]
+  lead: "Saint"
+  title: "Macrina"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: macrina-plain-idle, size: 1.75, pos: [0, 0, 0.1], look: { eyes: "#2a1a10", skin: "#b98050" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.2, 0, 0.1], face: 0.35, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b98050", shirt: "#c8803a", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#5a8ab8", shoes: "#5a3b26" } }
+stage:
+  set: macrina-house
+  cast:
+    macrina: { body: woman, figure: woman-veil-idle, mark: macrina, recolor: { "#f4efe6": "#d8c8a8" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b98050", dress: "#3f6a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    mother: { body: woman, figure: woman-veil-idle, mark: mother, recolor: { "#f4efe6": "#a8485a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b98050", dress: "#6a2f4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    kid-a: { body: child, figure: child-idle, mark: c1, recolor: { "#3399cc": "#b98050" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b98050", shirt: "#5a8a6a", shoes: "#5a3b26" } }
+    kid-b: { body: child-girl, figure: child-girl-idle, mark: c2, recolor: { "#3399cc": "#b98050" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b98050", dress: "#c8803a", shoes: "#5a3b26" } }
+    kid-c: { body: child-girl, figure: child-girl-idle, mark: c3, recolor: { "#3399cc": "#a8703e" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8703e", dress: "#8a5a9a", shoes: "#5a3b26" } }
+    kid-d: { body: child, figure: child-idle, mark: c4, recolor: { "#3399cc": "#b98050" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b98050", shirt: "#c8a050", shoes: "#5a3b26" } }
+    kid-e: { body: child-girl, figure: child-girl-idle, mark: c6, recolor: { "#3399cc": "#c89060" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a8a8a", shoes: "#5a3b26" } }
+    peter: { body: child, figure: child-idle, mark: peter, hidden: true, recolor: { "#3399cc": "#b98050" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b98050", shirt: "#c8503a", shoes: "#5a3b26" } }
+    basil: { body: man-beard, figure: joseph-idle, mark: basil-in, recolor: { "#b8863b": "#e8dcc0", "#3f6b4a": "#8a2f3a" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b98050" } }
+  away:
+    monastery:
+      set: macrina-monastery
+      cast:
+        macrina-m: { body: woman, figure: macrina-plain-idle, mark: macrina, look: { eyes: "#2a1a10", skin: "#b98050" } }
+        mother-m: { body: woman, figure: woman-veil-idle, mark: mother, recolor: { "#f4efe6": "#2a2a30" }, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#b98050", dress: "#4a4038", belt: "#3a2a20", shoes: "#3a2a20" } }
+        sis-1: { body: woman, figure: woman-veil-idle, mark: s1, recolor: { "#f4efe6": "#2a2a30" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#3a3438", belt: "#3a2a20", shoes: "#3a2a20" } }
+        sis-2: { body: woman, figure: woman-veil-idle, mark: s2, recolor: { "#f4efe6": "#2a2a30" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#4a4038", belt: "#3a2a20", shoes: "#3a2a20" } }
+        peter-m: { body: man-beard, figure: man-beard-idle, mark: peter, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b98050", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        boy-m: { body: child, figure: child-idle, mark: in-1, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#8a7a5a", shoes: "#5a3b26" } }
+        old-m: { body: old-man, figure: old-man-idle, mark: in-2, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#7a6a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        mum-m: { body: woman, figure: woman-veil-idle, mark: in-3, recolor: { "#f4efe6": "#a87a5a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#6a7a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        man-m: { body: man, figure: man-idle, mark: in-4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    evening:
+      set: macrina-evening
+      cast:
+        macrina-v: { body: woman, figure: macrina-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#b98050" } }
+        gregory: { body: man-beard, figure: early-bishop-idle, mark: gregory, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c08a58", chasuble: "#8a6a3a" } }
+        sis-v: { body: woman, figure: woman-veil-idle, mark: sister, recolor: { "#f4efe6": "#2a2a30" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#3a3438", belt: "#3a2a20", shoes: "#3a2a20" } }
+        sis-w: { body: woman, figure: woman-veil-idle, mark: sister-2, recolor: { "#f4efe6": "#2a2a30" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#4a4038", belt: "#3a2a20", shoes: "#3a2a20" } }
+      props:
+        lamp: { kit: icon-lamp, mark: lamp, hidden: true }
+    heaven:
+      set: macrina-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        macrina-h: { body: woman, figure: macrina-plain-idle, mark: martyr, halo: add, look: { eyes: "#2a1a10", skin: "#b98050" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        basil-h: { body: man-beard, figure: early-bishop-idle, mark: b1, halo: add, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b98050", chasuble: "#d8b04a" } }
+        gregory-h: { body: man-beard, figure: early-bishop-idle, mark: b2, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c08a58", chasuble: "#8a6a3a" } }
+        peter-h: { body: man-beard, figure: early-bishop-idle, mark: b3, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c08a58", chasuble: "#4a7a9a" } }
+    church:
+      set: icon-corner
+      feast: icon-saint-macrina
+      cast:
+        kid-1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#5a8ab8", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#c8803a", shoes: "#5a3b26" } }
+        mom-c: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#a8703e" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#7a3a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-c: { body: man, figure: man-idle, mark: dad, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#3f6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        gran-c: { body: old-man, figure: old-man-idle, mark: gran, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#4a6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The oldest
+  - id: lead-1
+    say: >-
+      Long ago, in a land that we call Turkey today, there lived a girl named Macrina. She came from a big family! Macrina had many brothers and sisters, and she was the oldest. Then one more baby was born. His name was Peter. But their father died at that same time. So Macrina helped her mother, and she took care of baby Peter.
+    cues:
+      - { at: 0, camera: wide, card: none, macrina: hands-back, kid-c: hands-back, kid-a: wave }
+      - { at: Macrina had, kid-a: stand }
+      - { at: Then one more, camera: near, mother: hold-low, holds: { baby: mother } }
+      - { at: But their father, mother: { pose: hold-low, eyes: sad } }
+      - { at: So Macrina helped, holds: { baby: macrina }, macrina: hold-low, mother: { pose: stand, eyes: normal } }
+
+  - id: oldest-q
+    say: "Macrina had many brothers and sisters. Which one was she? The oldest, the youngest, or the middle one?"
+    ask:
+      choose:
+        - { text: "The oldest", say: "The oldest" }
+        - { text: "The youngest", say: "the youngest" }
+        - { text: "The middle one", say: "the middle one" }
+      answer: 1
+      recap: { say: "Macrina had many brothers and sisters. Which one was she? The oldest, the youngest, or the middle one?", q: "Macrina had many brothers and sisters. Which one was she?" }
+    cues: []
+
+  # 2. She taught her brothers
+  - id: lead-2
+    say: >-
+      The oldest! When Peter was bigger, Macrina taught him all about God. Then her brother Basil came home from a famous school. He was very proud. He thought that he was better than everybody else! But Macrina talked with him about God. And Basil changed! He gave up being famous. He gave away his riches, and he worked hard with his hands. Today, we call him Saint Basil the Great.
+    cues:
+      - { at: 0, camera: wide, show: peter, macrina: { walk: macrina-teach, pose: hold-low }, mother: { walk: mother-back }, holds: { baby: none, scroll: macrina } }
+      - { at: Then her brother, basil: { walk: basil } }
+      - { at: He was very proud, basil: arms-crossed, kid-a: { head: left } }
+      - { at: But Macrina talked, camera: near, macrina: hold-wide, holds: { scroll: none } }
+      - { at: And Basil changed, basil: pray-standing, macrina: stand }
+      - { at: Today we call, camera: wide, basil: hold-wide }
+
+  - id: taught-q
+    say: "What did Macrina teach her little brother Peter? How to fight, how to sail a ship, or all about God?"
+    ask:
+      choose:
+        - { text: "How to fight", say: "How to fight" }
+        - { text: "How to sail a ship", say: "how to sail a ship" }
+        - { text: "All about God", say: "all about God" }
+      answer: 3
+      recap: { say: "What did Macrina teach her little brother Peter? How to fight, how to sail a ship, or all about God?", q: "What did Macrina teach her little brother Peter?" }
+    cues: []
+
+  # 3. All of them sisters
+  - id: lead-3
+    say: >-
+      All about God! Then Macrina and her mother gave up their rich life, and they made their home a monastery. They used to have servants. But Macrina said, You are our sisters now! So they all ate the same food, and they prayed and worked together. Then came a time when there was no food in the land. Hungry people came to them, and Peter helped to feed them all. So many people came that it looked like a city!
+    voices: { "You are our": macrina }
+    cues:
+      - { at: 0, go: monastery, camera: wide, macrina-m: hands-back, mother-m: hands-back, sis-2: hands-back, peter-m: hands-back }
+      - { at: But Macrina said, macrina-m: hold-wide, sis-1: { head: left } }
+      - { at: So they all, macrina-m: pray-standing, sis-1: pray-standing, mother-m: pray-standing }
+      - { at: Then came a time, macrina-m: stand, sis-1: stand, mother-m: stand, boy-m: { walk: n1 }, old-m: { walk: n2 }, mum-m: { walk: n3 }, man-m: { walk: n4 } }
+      - { at: and Peter helped, camera: near, macrina-m: hold-low, holds: { loaf: macrina-m, loaf-2: peter-m }, peter-m: hold-low, boy-m: hold-out }
+      - { at: feed them all, holds: { loaf: boy-m } }
+      - { at: So many people, camera: wide, macrina-m: stand }
+
+  - id: sisters-q
+    say: "What did Macrina call her servants? Her sisters, her soldiers, or her queens?"
+    ask:
+      choose:
+        - { text: "Her sisters", say: "Her sisters" }
+        - { text: "Her soldiers", say: "her soldiers" }
+        - { text: "Her queens", say: "her queens" }
+      answer: 1
+      recap: { say: "What did Macrina call her servants? Her sisters, her soldiers, or her queens?", q: "What did Macrina call her servants?" }
+    cues: []
+
+  # 4. The lamp in the evening
+  - id: lead-4
+    say: >-
+      Her sisters! Many years later, Macrina became very sick. Her brother Gregory came to see her. He was a bishop now. Gregory was sad, but Macrina was not afraid. She talked to Jesus, and she said,
+    cues:
+      - { at: 0, go: evening, camera: wide, gregory: hands-back, sis-v: pray-standing, sis-w: hands-back }
+      - { at: Gregory was sad, camera: near, gregory: { pose: stand, eyes: sad } }
+
+  - id: quote-1
+    say: >-
+      Thou, O Lord, hast freed us from the fear of death.
+    voices: { "Thou": macrina }
+    quote: { cite: "Saint Macrina's prayer", highlight: "freed us" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      That means, Lord, we don't have to be afraid to die. Jesus died for us, and he rose again! Then evening came, and someone brought in a lamp. Macrina looked at the light, and she said her evening prayer. And she went home to God.
+    cues:
+      - { at: 0, camera: near, gregory: { pose: hands-back, eyes: normal } }
+      - { at: Then evening, camera: wide, show: lamp }
+      - { at: and she said, gregory: pray-standing, sis-w: pray-standing }
+      - { at: And she went home, macrina-v: { eyes: closed } }
+
+  - id: lamp-tap
+    say: >-
+      Tap Macrina's lamp!
+    ask:
+      tap: lamp.flame
+      q: Tap Macrina's lamp!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Macrina was afraid to die."
+        choose: ["True", "False"]
+        answer: 2
+    cues:
+      - { at: 0, camera: lamp }
+
+  - id: brave-q
+    say: "Why was Macrina not afraid? She was very strong, Jesus rose again, or she had a sword?"
+    ask:
+      choose:
+        - { text: "She was very strong", say: "She was very strong" }
+        - { text: "Jesus rose again", say: "Jesus rose again" }
+        - { text: "She had a sword", say: "she had a sword" }
+      answer: 2
+      recap: { say: "Why was Macrina not afraid? She was very strong, Jesus rose again, or she had a sword?", q: "Why was Macrina not afraid?" }
+    cues: []
+
+  # 5. A family of saints
+  - id: heaven
+    say: >-
+      Jesus rose again! Now Macrina is with Jesus in heaven. And look! Her brothers Basil, Gregory and Peter are saints, too. What a family!
+    cues:
+      - { at: 0, go: heaven, camera: wide, macrina-h: pray }
+      - { at: And look, macrina-h: hold-wide, basil-h: pray-standing, gregory-h: pray-standing, peter-h: pray-standing }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! In the Byzantine and the Latin Church, Saint Macrina's feast is July 19. Do you have a little brother, a little sister, or a friend? You can teach them a prayer! Saint Macrina, pray for us!
+    cues:
+      - { at: 0, go: church, camera: wide, mom-c: hands-back, dad-c: hands-back, gran-c: hands-back }
+      - { at: You can teach, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: Saint Macrina pray, kid-1: wave, dad-c: wave, kid-2: stand }
+
+sources:
+  - { id: life, label: "Saint Gregory of Nyssa: Life of Saint Macrina", url: "https://www.tertullian.org/fathers/gregory_macrina_1_life.htm" }
+  - { id: lo, label: "Loyola Press: Saint Macrina", url: "https://www.loyolapress.com/catholic-resources/saints/saints-stories-for-all-ages/saint-macrina" }
+  - { id: mci, label: "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Menaion, July 19", url: "https://mci.archpitt.org/menaion/07-19.html" }
+
+claims:
+  - says: "She was the oldest child of a big family."
+    in: [lead-1, oldest-q]
+    quotes:
+      - { from: lo, cite: "Saint Macrina", text: "As the eldest child, Macrina exercised a formative influence on her more famous brothers" }
+    note: "Gregory writes of nine children in one place and calls Peter the tenth in another, so the lesson says only: a big family."
+  - says: "Her father died when Peter was born, and she raised Peter."
+    in: [lead-1, lead-2, taught-q]
+    quotes:
+      - { from: life, cite: "Life of Saint Macrina", text: "as he entered this life his father passed away from it" }
+      - { from: life, cite: "Life of Saint Macrina", text: "father, teacher, tutor, mother, giver of all good advice" }
+  - says: "Basil came home proud, and she led him to give up fame and riches."
+    in: [lead-2]
+    quotes:
+      - { from: life, cite: "Life of Saint Macrina", text: "He was puffed up beyond measure with the pride of oratory" }
+      - { from: life, cite: "Life of Saint Macrina", text: "he forsook the glories of this world" }
+    note: "Basil came home before Peter was grown; the order of the two is not certain, so the lesson does not give years."
+  - says: "In their monastery the servants became sisters."
+    in: [lead-3, sisters-q]
+    quotes:
+      - { from: life, cite: "Life of Saint Macrina", text: "as if they were sisters and belonged to the same rank as herself" }
+    note: "You are our sisters now is a short way to say it, so it is not on a quote card."
+  - says: "Hungry people came to them, and Peter fed them."
+    in: [lead-3]
+    quotes:
+      - { from: life, cite: "Life of Saint Macrina", text: "the desert seemed a city by reason of the number of visitors" }
+  - says: "She prayed without fear of death, and died in the evening after the lamp was brought in."
+    in: [lead-4, quote-1, explain-4, lamp-tap, brave-q]
+    quotes:
+      - { from: life, cite: "Life of Saint Macrina", text: "Thou, O Lord, hast freed us from the fear of death." }
+      - { from: life, cite: "Life of Saint Macrina", text: "Meanwhile evening had come and a lamp" }
+  - says: "Her brothers Basil, Gregory and Peter are saints, and her feast is July 19."
+    in: [heaven, goodbye]
+    quotes:
+      - { from: mci, cite: "Menaion, July 19", text: "sister of Basil the Great, Gregory of Nyssa and Peter of Sebaste" }
+    note: "The Roman Martyrology names her on July 19, too."

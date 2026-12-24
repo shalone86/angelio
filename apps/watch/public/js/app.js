@@ -388,7 +388,7 @@ function viewAll(kind) {
 const saintCard = (c, l) => lessonCard(l).replace(`#/lesson/${l.id}`, `#/course/${c.id}/${l.id}`);
 function saintsShelf() {
   const cards = saintGroups(LIB).flatMap((g) => g.lessons.map((l) => saintCard(g.course, l)));
-  return cards.length ? shelf(SAINTS.emoji, SAINTS.title, cards.slice(0, 12).join(""), "saints") : "";
+  return cards.length ? shelf(SAINTS.emoji, SAINTS.title, cards.join(""), "saints") : "";   // every saint, in order (his word, Dec 24, 2026): children pick from this row
 }
 function viewSaints() {
   const groups = saintGroups(LIB), n = groups.reduce((sum, g) => sum + g.lessons.length, 0);

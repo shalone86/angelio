@@ -18,9 +18,12 @@ import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, stepPos, che
 import { shapeSvg, linesSvg, angleSvg, compassSvg, coordPlaneSvg, volumeSvg, pathOverlaySvg, chanceVisual, spinnerSvg, barGraphSvg, tallyHtml, wheelAngleFor, cap1 } from "./maps-svg.js";
 import { mountAnimatedDemo, viewWatch } from "./watch.js";
 
+import { loadThings } from "./things.js";
+import { plainIcons } from "./icons.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 const app = document.getElementById("app");
+plainIcons(); // our pictures and icons in place of emoji
 
 const route = createRouter([
   [/^$/, () => viewHome()],
@@ -268,6 +271,7 @@ function viewPlay(id, { skipIntro = false } = {}) {
   if (!level) { location.hash = "#/"; return; }
   S.setSetting("lastGrade", level.grade);
   setVoiceGrade(level.grade <= 1 ? "K" : String(level.grade)); // Grades K-1: the voice is never auto-muted
+  loadThings();
   document.body.classList.add("in-game");
   app.innerHTML = `
     <section class="play">
@@ -330,7 +334,7 @@ function viewPlay(id, { skipIntro = false } = {}) {
       id: level.id, stars: starsFor(mistakes), mistakes,
       title: vary("finish", ["Great mapping!", "Super job!", "Sharp eyes!", "Way to go!"]),
       done: `${PER_LEVEL} done.`, again: `#/play/${level.id}`, onAgain: route,
-      next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.emoji} ${nx.title} ▶` } : null,
+      next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.title} ▶` } : null,
     });
   })();
   return () => { alive = false; document.body.classList.remove("in-game"); cleanups.splice(0).forEach((fn) => fn()); };

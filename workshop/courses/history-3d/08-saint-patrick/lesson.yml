@@ -3,7 +3,7 @@
 # night, and Saint Nina in Georgia, in the East. Computer voices.
 title: "Saint Patrick"
 slug: saint-patrick
-status: draft
+status: reviewed
 course: history-3d
 number: 8
 excerpt: >-
@@ -27,9 +27,10 @@ thumb:
   lower: 20
   hero:
     - { kit: ireland-window, scale: 1.0, pos: [0, -0.25, -0.9] }
-    - { figure: saint-patrick-idle, size: 1.7, pos: [-0.6, 0, 0.1], face: 0.3, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
-    - { kit: thumb-halo, v: 0.2125, pos: [-0.6, 0, 0.1], face: 0.1 }
-    - { kit: shamrock, scale: 2.3, pos: [0.95, 0.15, 0.35], face: -0.12 }
+    - { kit: shamrock, scale: 2.0, pos: [0, 1.6, -0.5] }
+    - { figure: saint-patrick-idle, size: 1.6, pos: [0, 0, 0.35], look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: child-girl-idle, size: 1.15, pos: [-1.2, 0, 0.4], face: 0.35, recolor: { "#3399cc": skin }, look: { hair: "#c8622a", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#3f7a5a", shoes: "#3a2a20" } }
+    - { figure: child-idle, size: 1.15, pos: [1.2, 0, 0.4], face: -0.35, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a6a9a", shoes: "#3a2a20" } }
 
 stage:
   set: grandpas-study

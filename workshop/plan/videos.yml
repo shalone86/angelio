@@ -420,13 +420,13 @@ videos:
   - {id: history-the-martyrs, title: "The Martyrs: Saint Perpetua", course: history, era: early, status: done, lesson: history-3d/03-the-martyrs-saint-perpetua, note: "approved Dec 23, 2026"}
   - {id: history-constantine, title: "Constantine: the Church Set Free", course: history, era: early, status: done, lesson: history-3d/04-constantine-the-church-set-free, note: "313; approved Dec 23, 2026"}
   - {id: history-nicaea, title: "The Council of Nicaea and the Creed", course: history, era: early, status: done, lesson: history-3d/05-the-council-of-nicaea, note: "approved Dec 23, 2026; 325; St Nicholas, St Athanasius"}
-  - {id: history-desert-fathers, title: "The Desert Fathers: Saint Anthony", course: history, era: early, status: draft, lesson: history-3d/06-the-desert-fathers-saint-anthony}
-  - {id: history-augustine, title: "Saint Augustine", course: history, era: early, status: draft, lesson: history-3d/07-saint-augustine}
+  - {id: history-desert-fathers, title: "The Desert Fathers: Saint Anthony", course: history, era: early, status: done, lesson: history-3d/06-the-desert-fathers-saint-anthony, note: "approved Dec 24, 2026"}
+  - {id: history-augustine, title: "Saint Augustine", course: history, era: early, status: done, lesson: history-3d/07-saint-augustine, note: "approved Dec 24, 2026"}
   - id: history-patrick
     title: "Saint Patrick"
     course: history
     era: early
-    status: draft
+    status: done
     lesson: history-3d/08-saint-patrick
     old: [who-is-saint-aidan-of-lindisfarne]
     note: "Aidan's old video can lend Irish monks"

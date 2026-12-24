@@ -89,7 +89,7 @@ export const THINGS = {
   ],
   rect: [
     { name: "chocolate bar", emoji: "🍫" }, { name: "garden", emoji: "🌻" }, { name: "sandwich", emoji: "🥪" },
-    { name: "tray of brownies", emoji: "🍫" }, { name: "sheet cake for the church supper", emoji: "🍰" },
+    { name: "tray of brownies", emoji: "🍫", pic: "brownies" }, { name: "sheet cake for the church supper", emoji: "🎂" },
   ],
   bar: [
     { name: "loaf of bread", emoji: "🍞" }, { name: "ribbon", emoji: "🎀" }, { name: "granola bar", emoji: "🥨" },

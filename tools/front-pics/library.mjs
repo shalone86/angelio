@@ -19,6 +19,7 @@ import { itemVox } from "../../hub/public/games/diorama/items.js";
 import { THINGS } from "./things.mjs";
 import { STICKER_THINGS } from "./stickers.mjs";
 import { WORLD_THINGS } from "./world-things.mjs";
+import { LESSON_THINGS } from "./lesson-things.mjs";
 import { buildFood } from "../../hub/public/js/food-voxels.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -48,6 +49,7 @@ export function piece(name) {
   else if (THINGS[name]) out = THINGS[name]();
   else if (STICKER_THINGS[name]) out = STICKER_THINGS[name]();
   else if (WORLD_THINGS[name]) out = WORLD_THINGS[name]();
+  else if (LESSON_THINGS[name]) out = LESSON_THINGS[name]();
   else if (STUDIO[name]) out = figureCells(...STUDIO[name])[0].filter((v) => v[3] !== "#3399cc");
   else if (animal) out = from(rasterize(animal.boxes, VOX_SCALE[animal.kind] ?? 3));
   else if (gardenVox(name)) out = from(gardenVox(name));
