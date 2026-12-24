@@ -452,7 +452,7 @@ function viewCourse(id) {
   // The hero: a little voxel scene of props for the course (his own model or characters replace mine, see
   // course-scenes.js); a course with no scene gets the blurred picture of its first lesson.
   const sid = sceneIdForCourse(c), scene = sid && SCENES[sid];
-  const heroStyle = scene ? ` style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"` : items[0]?.poster ? ` style="--hero:url('${esc(items[0].poster)}')"` : "";
+  const heroStyle = scene ? ` style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"` : items[0]?.poster ? ` style="--hero:url('${esc(new URL(items[0].poster, document.baseURI).href)}')"` : "";
   const seen = items.filter((l) => watched(l.id)).length;
   const party = partyOf(c);
   const backTo = isClassicCourse(c, LIB.lessons) ? ["#/classic", CLASSIC.title] : isSaintsCourse(c) ? ["#/saints", SAINTS.title] : ["#/", "All courses"];
