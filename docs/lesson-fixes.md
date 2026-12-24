@@ -245,3 +245,8 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Whoever carries something is in a holding pose, also while walking; a woman with long hair uses `hold-low` (Dec 23). A held thing (a baby too) is there from the start of the scene.
 - No unexplained person behind the priest at Communion (Dec 23).
 - A priest's raised arms keep his robe's color on both frames; gold shoulder trim never makes them blink (`sleeve` in `madeFrame`, core.js) (Dec 23).
+- When somebody is healed, it must be seen: `heal: true` on that person's cue (light rises around them; `workshop/three/README.md`, "Somebody is healed"). His note, Dec 23.
+- A martyr's death is said plainly: "So the ruler had him killed. Someone who dies for Jesus is called a martyr." Not only "gave his life": he almost missed that Lawrence died (Dec 23).
+- Tears only at a moment the words make sad: the poor cried while the words said only that the ruler was angry (Dec 23).
+- A thing somebody holds stays in the hands: before a pose changes (`stand`), take the thing away or keep `hold-out` (Lucy's money bag floated, Dec 23).
+- Rulers of Rome wear a gold laurel wreath and a purple toga (`roman-ruler-idle`, bearded `roman-emperor-idle`), not a plain colored shirt (Dec 23).

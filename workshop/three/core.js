@@ -632,7 +632,7 @@
       const a = cast[name];
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
-      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || "normal";
+      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || "normal", healAt = null;
       let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
       for (const c of tl.cues) {
         if (c.t > t) break;
@@ -642,6 +642,7 @@
         if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
         if (v.eyes != null) eyeLook = v.eyes;                            // `eyes: sad` (a tear runs down), `eyes: normal`
+        if (v.heal) healAt = c.t;                                        // `heal: true`: he is healed now (healing)
         if (v.head != null) { const k = smooth((c.t - headAt) / 0.5); headFrom = [lerp(headFrom[0], head[0], k), lerp(headFrom[1], head[1], k)]; head = HEADS[v.head] ?? (Array.isArray(v.head) ? v.head : [0, 0]); headAt = c.t; }
         else if (v.walk && (head[0] || head[1])) { headFrom = head; head = [0, 0]; headAt = c.t; }     // walking: eyes front again
         else if (v.walk && tilt !== 0) { tiltFrom = tilt; tilt = 0; tiltAt = c.t; }
@@ -665,7 +666,7 @@
         }
       }
       const hk = smooth((t - headAt) / 0.5);
-      return { pos, face, pose, prev, poseAt, walk, eyes: eyeLook, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
+      return { pos, face, pose, prev, poseAt, walk, eyes: eyeLook, healAt, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
     }
 
     /** Everything that depends on t (and only on t). */
@@ -780,6 +781,7 @@
         // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
         if (a.eyes) a.eyes(s.eyes, idle);
         if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
+        if (s.healAt != null || a.healing) (a.healing ??= healing(THREE, a, glow)).tick(s.healAt == null ? -1 : t - s.healAt);
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
       // glows always face the camera
@@ -1552,6 +1554,57 @@
           const k = (0.55 + life * 0.8) * u; s.scale.set(k, k, 1);
           s.material.opacity = 0.85 * Math.max(0, 1 - life / LIFE);
         }
+      },
+    };
+  }
+
+  /** Somebody is healed (his ask, Dec 23, 2026: "we need a healing fx"): `mother: { heal: true }` on a cue. Small gold and white
+   *  blocks of light rise around the person in a slow spiral, a warm glow comes up behind, and the person shines softly for a
+   *  moment; after HEAL_FOR seconds nothing is left. It fits anybody (grown-up, child, lying down): it is measured from the figure.
+   *  The light comes on by itself, from above: no wand, no beam from anybody's hand (God heals). */
+  const HEAL_FOR = 4.4;
+  function healing(THREE, a, glow) {
+    const N = 46, m4 = new THREE.Matrix4(), rot = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), pos = new THREE.Vector3(), size = new THREE.Vector3();
+    // the figure's own size, whatever way it stands or lies
+    const keep = [a.group.position.clone(), a.group.quaternion.clone(), a.group.scale.clone()];
+    a.group.position.set(0, 0, 0); a.group.quaternion.identity(); a.group.scale.setScalar(1); a.group.updateMatrixWorld(true);
+    const box = new THREE.Box3(), one = new THREE.Box3(), lit = [];
+    a.group.traverse((o) => {
+      if (!o.isMesh || o.userData.billboard || !o.material?.isMeshLambertMaterial) return;
+      if (!lit.some((l) => l.m === o.material)) lit.push({ m: o.material, color: o.material.emissive.clone(), k: o.material.emissiveIntensity });
+      let shown = true; for (let p = o; p && p !== a.group; p = p.parent) shown &&= p.visible;
+      if (!shown || !o.isInstancedMesh) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); box.union(one.copy(o.geometry.boundingBox).applyMatrix4(m4).applyMatrix4(o.matrixWorld)); }
+    });
+    a.group.position.copy(keep[0]); a.group.quaternion.copy(keep[1]); a.group.scale.copy(keep[2]); a.group.updateMatrixWorld(true);
+    if (box.isEmpty()) box.set(new THREE.Vector3(-0.2, 0, -0.2), new THREE.Vector3(0.2, 0.5, 0.2));
+    const mid = box.getCenter(new THREE.Vector3()), dim = box.getSize(new THREE.Vector3()), H = dim.y, rx = dim.x / 2 + 0.05, rz = dim.z / 2 + 0.05, V = a.V || 0.05;
+    const bits = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff }), N), col = new THREE.Color();
+    for (let i = 0; i < N; i++) bits.setColorAt(i, col.set(["#ffd34d", "#fff6d8", "#ffe28a", "#ffffff"][i % 4]));
+    bits.frustumCulled = false; bits.userData.ignoreBounds = true; bits.castShadow = false;
+    const halo = glow("#ffe9a8", Math.max(H, dim.x) * 2.8); halo.position.set(mid.x, mid.y, mid.z); halo.userData.ignoreBounds = true;
+    halo.material.blending = THREE.NormalBlending; halo.material.fragmentShader = halo.material.fragmentShader.replace("2.2)*amt", "0.9)*amt").replace("vec4(color*a, a)", "vec4(color, min(a, 0.85))");   // it must show in full daylight too
+    halo.material.uniforms.push.value = -rz * 1.5;                                        // behind the person, never over the face
+    a.group.add(bits, halo);
+    const warm = new THREE.Color("#ffd98a");
+    let was = false;
+    return {
+      tick(s) {
+        const on = s >= 0 && s < HEAL_FOR; bits.visible = halo.visible = on;
+        if (!on) { if (was) for (const l of lit) { l.m.emissive.copy(l.color); l.m.emissiveIntensity = l.k; } was = false; return; }
+        was = true;
+        const k = smooth(clamp(s / 0.9)) * smooth(clamp((HEAL_FOR - s) / 1.6));
+        halo.material.uniforms.amt.value = 1.25 * k;
+        for (const l of lit) { l.m.emissive.copy(l.color).multiplyScalar(l.k).lerp(warm, 0.14 * k); l.m.emissiveIntensity = 1; }
+        for (let i = 0; i < N; i++) {
+          const born = (i / N) * (HEAL_FOR - 1.9), p = clamp((s - born) / 1.9), turn = i * 2.4 + p * 2.6, big = i % 3 ? 0.5 : 0.8;
+          pos.set(mid.x + Math.cos(turn) * rx * (1.12 - 0.3 * p), box.min.y + p * (H + 5 * V), mid.z + Math.sin(turn) * rz * (1.12 - 0.3 * p));
+          const y = (pos.y - box.min.y) / H;
+          size.setScalar(Math.max(1e-4, V * big * Math.sin(Math.PI * p) ** 0.6 * (1 - 0.85 * smooth(Math.sin(turn) * 1.6) * smooth((y - 0.3) * 8) * smooth((1.05 - y) * 8))));   // tiny in front of the face, never a block over the eyes
+          bits.setMatrixAt(i, m4.compose(pos, rot.setFromAxisAngle(up, turn), size));
+        }
+        bits.instanceMatrix.needsUpdate = true;
       },
     };
   }

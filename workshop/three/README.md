@@ -53,6 +53,12 @@ in `three/models/` (or point `KOKORO_MODELS` at them). Advent, Christmas, Epipha
   person on stage with that name (`jesus`, `jesus-b`…); if he goes by another name there, add `on_stage: mary`.
 - Tests: `test/three.test.js` (every 3D lesson opens and plays, edits, voice timing).
 
+## Somebody is healed (Dec 23, 2026)
+
+`{ at: "And Lucy's mother", mother: { heal: true, pose: stand, eyes: normal } }`: gold and white blocks of light rise around that person
+for about 4 seconds, with a warm glow behind. **Use it every time somebody is healed in a lesson** (his ask), at the word that says so,
+with nobody walking in front and no cut for 4 seconds. The light comes by itself: God heals, so never a beam from a saint's hand.
+
 ## Metal and gear (Dec 23, 2026)
 
 Armor, blades, bronze and gold shine when a block is painted in one of the `METALS` colors of `core.js`: steel `#c3cbd6` `#a8b2bf`

@@ -113,7 +113,7 @@ sections:
       - { at: So they, lucy-t: { walk: lucy }, mother-t: { walk: mother } }
       - { at: Lucy said, camera: tomb, lucy-t: hold-low }
       - { at: They prayed, lucy-t: pray, mother-t: pray }
-      - { at: And Lucy's mother, mother-t: { pose: stand, eyes: normal }, lucy-t: stand }
+      - { at: And Lucy's mother, mother-t: { heal: true, pose: stand, eyes: normal }, lucy-t: stand }
 
   - id: tomb-q
     say: "What happened at Saint Agatha's tomb? They found gold, they got lost, or Lucy's mother was healed?"
