@@ -144,7 +144,7 @@ sections:
 
   - id: explain-2
     say: >-
-      Sometimes the devil tried to scare him away. But Anthony made the Sign of the Cross, and he trusted in Jesus. And look! The shadows got smaller, and smaller, and the morning came.
+      Sometimes the devil tried to frighten him. But Anthony made the Sign of the Cross, and he trusted in Jesus. And look! The shadows got smaller, and smaller, and the morning came.
     cues:
       - { at: 0, camera: wide, ease: 5, light: fort.shadows, anthony-f: stand }
       - { at: But Anthony, anthony-f: cross-east }
@@ -186,7 +186,7 @@ sections:
     cues:
       - { at: 0, camera: wide, ease: 5, anthony-c: stand }
       - { at: When the wild, camera: garden, ease: 3, anthony-c: { pose: hold-out, head: right } }
-      - { at: and they went, light: garden.go }
+      - { at: he spoke, light: garden.go }
       - { at: He wove, camera: wide, ease: 4, anthony-c: { pose: hands-back, head: ahead } }
       - { at: and he gave, holds: { basket: guest }, mother-d: stand, guest: hold-low }
 

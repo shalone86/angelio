@@ -132,7 +132,8 @@ sections:
     voices: { "Look, your ship is ready!": dream }
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
-      - { at: So he walked, go: shore, camera: wide, pat-run: { walk: run, speed: 1.0 }, sailor: wave }
+      - { at: Look, go: shore, camera: wide, sailor: stand }
+      - { at: So he walked, pat-run: { walk: run, speed: 1.0 }, sailor: wave }
       - { at: But then he, go: dream, camera: dream }
       - { at: The people of, light: dream.come, show: [call-m, call-g, call-w], call-m: hold-out, call-w: hold-out }
 
@@ -203,7 +204,7 @@ sections:
 
   - id: lead-4
     say: >-
-      One God! People tell how Patrick lit a great fire on a hill, in the dark, on the night before Easter. Christ is risen! And he baptized thousands of people. Far away in the East, there was a woman who had been a captive, too. Her name was Saint Nina, and she brought the faith to the land of Georgia. Jesus tells his Church,
+      One God! People tell how Patrick lit a great fire on a hill, in the dark, on the night before Easter. They sang that Christ is risen! And he baptized thousands of people. Far away in the East, there was a woman who had been a captive, too. Her name was Saint Nina, and she brought the faith to the land of Georgia. Jesus tells his Church,
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: People tell, go: fire, camera: wide, pat-fire: stand }

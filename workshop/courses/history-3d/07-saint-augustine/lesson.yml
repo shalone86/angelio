@@ -218,7 +218,7 @@ sections:
 
   - id: explain-4
     say: >-
-      Repentance means that we are sorry for our sins. Conversion means that we turn back to God. We do that in Confession, too. And Jesus forgives us, and he is so glad to have us back!
+      Repentance means that we are sorry for our sins. Conversion means turning back to God, with all our heart. We do that in Confession, too. And Jesus forgives us, and he is so glad to have us back!
     cues:
       - { at: 0, camera: wide, ease: 5 }
       - { at: We do that, go: sorry, camera: confession, light: stole.on }
