@@ -3425,6 +3425,57 @@ MAKERS["saint-helena-free-idle"] = helena_free
 MAKERS.update({"constantine-voxel-idle": constantine, "constantine-voxel-walk": lambda: constantine("walk"),
                "constantine-white-idle": constantine_white, "constantine-white-walk": lambda: constantine_white("walk")})
 
+# ───────── Brigid, Macrina and Martin of Tours (saints-teachers-3d, Dec 24, 2026) ─────────
+CLOAK_RED, CLOAK_EDGE = "#b8322e", "#8e2422"
+
+
+def cloaked(maker, half=None, base=None):
+    """A soldier's red cloak over anybody: down the back, over both shoulders, and down outside the arms, so it is seen from the
+    front too. half: "left" or "right" (the side of the picture) keeps only that side: what is left when Martin cut his cloak in two."""
+    h, k, p, fs = maker()
+    out = []
+    for f in fs:
+        v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}
+        for q in [q for q, c in v.items() if c == "#f4f1e8" and base]: v.pop(q)                      # the white cloak makes room
+        top, dx = head_at(f)
+        sh = max(z for (x, y, z), c in v.items() if c in ("#b0503a", SHIRT, DRESS, "#2f5fae"))         # the row of his shoulders
+        put = {}
+        for x in range(0, 7):
+            for z in range(0, sh + 1):
+                col = CLOAK_EDGE if z == 0 else CLOAK_RED
+                if 1 <= x <= 5: put[(x + dx, 5, z)] = col
+                elif z <= sh - (0 if half else 0):
+                    for y in (3, 4): put[(x + dx, y, z)] = col
+        for (x, y, z), c in put.items():
+            if half == "left" and x - dx > 3 or half == "right" and x - dx < 3: continue
+            if half and z == 0 and (x - dx) in (2, 3, 4): c = CLOAK_EDGE
+            v.setdefault((x, y, z), c)
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def saint_brigid():
+    """Saint Brigid of Kildare as a nun: her figure from the Convent Kitchen (white veil, green mantle) with empty hands."""
+    h, k, p, fs = MAKERS["kitchen-chef-brigid-idle"]()
+    return h, k, p, [[v for v in f if v[3].lower() not in ("#d9a65a", "#e8b838")] for f in fs]
+
+
+def macrina_plain():
+    h, k, p, fs = MAKERS["saint-macrina-idle"]()
+    return h, k, p, [[v for v in f if v[3].lower() not in ("#e3b341", "#c8262f")] for f in fs]
+
+
+MAKERS.update({
+    "saint-brigid-idle": saint_brigid,
+    "martin-cloak-idle": lambda: cloaked(MAKERS["martin-soldier-idle"], base=True),
+    "martin-cloak-half-idle": lambda: cloaked(MAKERS["martin-soldier-idle"], "left", base=True),
+    "beggar-cloak-idle": lambda: cloaked(lambda: read("man-beard-idle"), "right"),
+    "jesus-cloak-idle": lambda: cloaked(MAKERS["jesus-idle"], "right"),
+    "martin-asleep": lambda: lying(MAKERS["martin-soldier-idle"]),
+    "macrina-plain-idle": macrina_plain,
+    "macrina-lying": lambda: lying(macrina_plain),
+})
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

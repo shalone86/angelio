@@ -791,12 +791,12 @@
       }
       // parts switched on (candles, dawn light…), each with its own fade
       for (const [key, part] of Object.entries(parts)) part.set(st.on[key] != null ? clamp((t - st.on[key]) / (part.fade ?? 0.5)) : 0, idle);
-      // people: hidden ones pop in when shown
+      // people: hidden ones pop in when shown (`instant: true`: a swap of bodies in one place, with no growing: a man whose cloak was just cut)
       for (const [name, a] of Object.entries(cast)) {
         const at = st.shown[name];
         let vis = 1;
         if (at != null && at < 0) vis = st.soft[name] ? 1 - clamp((t + at) / 0.6) : 0;
-        else if (a.spec.hidden) vis = at != null ? clamp((t - at) / (st.swap[name] ? 0.45 : 0.7)) : 0;
+        else if (a.spec.hidden) vis = at == null ? 0 : a.spec.instant && st.swap[name] && at >= 0 ? 1 : clamp((t - at) / (st.swap[name] ? 0.45 : 0.7));
         a.group.visible = vis > 0;
         const s = actorAt(name, t);
         if (tl.loop && set.direct) set.direct(name, s, tl, t, a);          // a party: the set says where everybody is and how they dance (kits/party-pray.js)
