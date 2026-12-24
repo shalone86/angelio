@@ -3500,6 +3500,32 @@ for _p in ("idle", "walk"):
     MAKERS["desert-anthony-" + _p] = lambda p=_p: desert_father(p)
     MAKERS["desert-mother-" + _p] = lambda p=_p: desert_mother(p)
 
+# ---- The Middle Ages: Saint Benedict and Saint Scholastica (Dec 24, 2026) ---------------------------------------
+def benedict_plain():
+    """Saint Benedict from the saint pictures (black habit, white beard) without the little book."""
+    h, k, p, fs = MAKERS["saint-benedict-idle"]()
+    return h, k, p, [[v for v in f if v[3].lower() not in ("#6b3a24", "#f5ebd0")] for f in fs]
+
+
+def scholastica(dove=True):
+    """Saint Scholastica: his Benedictine nun (white coif, black veil, black habit). In her picture she has her sign, a white dove, at her side."""
+    h, k, p, fs = nun("#eeeeee", "#111111", "#1c1c22", "#111111")
+    if dove:
+        fs = _add_prop(fs, lambda f: {(0, 2, 1): "#fdfdf8", (0, 2, 2): "#fdfdf8", (0, 3, 1): "#e4e8ee", (0, 1, 2): "#f0a030"})
+    return h, k, p, fs
+
+
+MAKERS.update({
+    "saint-benedict-young-idle": lambda: clergy(["#e0d0aa"] * 4, "#6a4428"),            # a student in a plain wool tunic
+    "saint-benedict-plain-idle": benedict_plain,
+    "saint-scholastica-idle": scholastica,
+    "saint-scholastica-plain-idle": lambda: scholastica(False),
+})
+MAKERS["saint-benedict-sit"] = lambda: low_seat("saint-benedict-plain-idle")            # at the table with his sister
+MAKERS["saint-scholastica-sit"] = lambda: low_seat("saint-scholastica-plain-idle")
+MAKERS["traveler-sit"] = lambda: low_seat("joseph-idle")                                # a guest on a stool, his feet are washed
+MAKERS["monk-black-kneeling-idle"] = lambda: kneeling_robe("monk-black-idle")           # the monk who washes them
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
