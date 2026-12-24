@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (735)
+## Characters (736)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -543,6 +543,7 @@ lesson wants it and uses a stand-in until it's made.
 - `saint-dunstan-idle`: St. Dunstan (voxel variation; Bell Tower)
 - `saint-euphrosynos-idle`: St. Euphrosynos (voxel variation; Convent Kitchen)
 - `saint-francis-idle`: St. Francis of Assisi (voxel variation; Lesson: Is Halloween Pagan? (celebrate-3d), Lesson: What Is Heaven? (believe-3d), Saints Match, Watch & Sing)
+- `saint-george-cross-poses`: Saint George of the legend, sign of the cross (voxel variation; not used yet)
 - `saint-george-idle`: St. George (voxel variation; Lesson: Is Halloween Pagan? (celebrate-3d), Lesson: Saint George the Brave (saints-martyrs-3d), Saints Match, Watch & Sing)
 - `saint-gregory`: St. Gregory the Great (not made yet; Bell Tower, Sticker World, Voxel Diorama)
 - `saint-gregory-idle`: St. Gregory the Great (voxel variation; Bell Tower, Voxel Diorama)

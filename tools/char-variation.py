@@ -2989,6 +2989,23 @@ def george_soldier(pose="idle"):
 MAKERS.update({"lawrence-deacon-idle": lawrence_deacon, "lawrence-deacon-walk": lambda: lawrence_deacon("walk"),
                "george-soldier-idle": george_soldier, "george-soldier-walk": lambda: george_soldier("walk")})
 
+def saint_george_cross():
+    """Saint George of the legend as a poses sheet, so he can make the sign of the cross (`cross`; before, he only stood there):
+    his small shield is on his left arm, and his right hand is free."""
+    idle = MAKERS["saint-george-idle"]()[3]
+    shield = lambda x, y, z: x == 0 and y <= 2 and z <= 3
+    free = [[(6 - x if shield(x, y, z) else x, y, z, c) for x, y, z, c in f] for f in idle]
+    a = way_tall_first(free)[0]
+    dx = min(x for x, _, _, c in a if c == HAIR) - min(x for x, _, _, c in read("man-poses")[3][0] if c == HAIR)
+    at = {(x, y, z): c for x, y, z, c in a}
+    walk = [[(x + dx, y, z, "#9ea6b0" if c == SHOES else at.get((x + dx, y, z), "#f4f1e8") if c in (SHIRT, BELT) else c)
+             for x, y, z, c in read("man-poses")[3][i] if c != INSIDE] + [(x, y, z, c) for x, y, z, c in a if y <= 2 and x >= 6 and z <= 3] for i in (2, 3)]
+    shoe = next(c for x, y, z, c in a if z == 0)
+    return as_sheet(free, [[(x, y, z, shoe if c == "#9ea6b0" else c) for x, y, z, c in f] for f in walk])
+
+
+MAKERS["saint-george-cross-poses"] = saint_george_cross
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

@@ -1186,6 +1186,7 @@ export const CHECKLISTS = [
       { slug: "lawrence-deacon-walk", label: "Lawrence, deacon of Rome, walking", size: [16, 24], download: "variation:lawrence-deacon-walk", note: "Saint Lawrence: the walking frames." },
       { slug: "george-soldier-idle", label: "George the Roman soldier", size: [16, 24], download: "variation:george-soldier-idle", note: "Saint George: iron plates, red tunic and red cloak, no helmet. Your Saint George with the red cross is in the legend of the dragon." },
       { slug: "george-soldier-walk", label: "George the Roman soldier, walking", size: [16, 24], download: "variation:george-soldier-walk", note: "Saint George: the walking frames." },
+      { slug: "saint-george-cross-poses", label: "Saint George of the legend, sign of the cross", size: [16, 24], download: "variation:saint-george-cross-poses", note: "Saint George: your Saint George with the red cross, his shield on his left arm, so his right hand can make the sign of the cross before the dragon." },
       { slug: "jesus-boy-idle", label: "Jesus as a boy", size: [16, 24], download: "variation:jesus-boy-idle" },
       { slug: "jesus-asleep", label: "Jesus asleep (lying down)", size: [16, 24], download: "variation:jesus-asleep" },
       { slug: "old-man-lying", label: "Grandfather sick in bed (lying down)", size: [16, 24], download: "variation:old-man-lying" },
