@@ -311,7 +311,8 @@ sections:
   - id: goodbye
     say: "Great remembering! This week, pray the first words of the Creed: I believe in one God. God bless you! See you next time!"
     cues:
-      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, pose: stand }, s2: { walk: end-b, pose: hands-back } }
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
       - { at: This week, grandpa: point, kid: hands-back }
       - { at: See you, grandpa: wave, s1: wave, kid: wave }
 
