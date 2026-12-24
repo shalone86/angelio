@@ -77,3 +77,4 @@ sections:
       - { at: 23, camera: things, ease: 7 }
       - { at: 33, camera: table, ease: 7 }
       - { at: 43, camera: end, ease: 7 }   # with 3 stars the big surprise, else the host
+      - { at: 94.5, camera: host, ease: 8 }   # back where the song starts, so the camera does not jump when it starts over

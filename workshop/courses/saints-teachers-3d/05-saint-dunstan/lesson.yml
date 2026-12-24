@@ -127,9 +127,8 @@ sections:
       - { at: Some people, camera: near, lord-1: point }
       - { at: and the king sent, edmund: point, dunstan-c: { eyes: sad } }
       - { at: That was not, camera: wide, dunstan-c: { walk: out } }
-      - { at: Then one day, go: cliff, camera: wide }
-      - { at: He rode fast, rider: { walk: rider, speed: 0.5 } }
-      - { at: He could not, hunter-1: { walk: man-1, speed: 1.1 }, hunter-2: { walk: man-2, speed: 1.1 } }
+      - { at: Then one day, go: cliff, camera: wide, rider: { walk: rider, speed: 0.296 } }
+      - { at: Then the king remembered, hunter-1: { walk: man-1, speed: 0.95 }, hunter-2: { walk: man-2, speed: 0.95 } }
       - { at: And the horse, camera: near }
 
   - id: cliff-q
