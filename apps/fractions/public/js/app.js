@@ -21,9 +21,12 @@ import { makeAsks } from "./asks.js";
 import { watchFit } from "./fit.js";
 import { viewSenseList, viewSense } from "./senseview.js";
 
+import { loadThings, thing } from "./things.js";
+import { plainIcons } from "./icons.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 const app = document.getElementById("app");
+plainIcons(); // our pictures and icons in place of emoji
 
 const route = createRouter([
   [/^$/, () => viewHome()],
@@ -79,6 +82,7 @@ function viewPlay(id) {
   const stage = stageById(id);
   if (!stage) { location.hash = "#/"; return; }
   S.setSetting("lastGrade", stage.grade); // Home opens at this grade next time
+  loadThings();
   document.body.classList.add("in-game");
   app.innerHTML = `
     <section class="play">
@@ -133,7 +137,7 @@ function viewPlay(id) {
       id: stage.id, stars: starsFor(mistakes, hints), mistakes, title: vary("finish", ["You did it!", "What a feast!", "Fraction champion!", "Wonderful work!"]),
       done: `${PER_STAGE} done.`,
       again: `#/play/${stage.id}`, onAgain: route,
-      next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.emoji} ${nx.title} ▶` } : null,
+      next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.title} ▶` } : null,
     });
   })();
   return () => { alive = false; unfit(); };
@@ -179,7 +183,7 @@ function choose(ctx, q, labelHtml, { onPick, hint, explainWrong, answerText } = 
   });
 }
 
-const thingLine = (q) => `<div class="thing-name"><span aria-hidden="true">${q.thing.emoji}</span> ${esc(q.thing.name)}</div>`;
+const thingLine = (q) => `<div class="thing-name"><span aria-hidden="true">${q.thing.pic ? thing(q.thing.pic) : q.thing.emoji}</span> ${esc(q.thing.name)}</div>`;
 
 const ASK = {
   // Grade 1: is it cut into fair shares?
