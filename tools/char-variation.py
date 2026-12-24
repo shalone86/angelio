@@ -3126,7 +3126,7 @@ for _n, _d in SOLDIERS.items():
         MAKERS[f"{_n}-{_pose}"] = lambda d=_d, q=_pose: soldier(**d, pose=q)
         MAKERS[f"{_n}-armed-{_pose}"] = lambda d=_d, q=_pose: soldier(**d, pose=q, armed=True)
 
-def roman_ruler(body="man", pose="idle", tunic="#f1ede2", toga="#6a2478", edge="#d9a441"):
+def roman_ruler(body="man", pose="idle", tunic="#f1ede2", toga="#6a2478", edge="#d9a441", wreath=True):
     """A ruler or emperor of Rome (his note, Dec 23, 2026: "more regal, like Roman times"): a wreath of gold laurel leaves, a white
     tunic, and a purple toga edged in gold that goes from his left shoulder across the chest and hangs down his back."""
     h, k, p, fs = soldier(lambda x, y, d: None, lambda x, y, z: tunic, legs="#7a2430", sleeve=tunic, cloak=toga, body=body, pose=pose)
@@ -3135,7 +3135,7 @@ def roman_ruler(body="man", pose="idle", tunic="#f1ede2", toga="#6a2478", edge="
         top = head_at(f)[0]
         def paint(x, y, z, c):
             d = top - 4 - z                                               # rows under the shoulders
-            if z == top - 1 and (c == HAIR and (x in (1, 5) or y == 5) or c == SKIN and y == 2 and x in (2, 4)):   # open over the brow
+            if wreath and z == top - 1 and (c == HAIR and (x in (1, 5) or y == 5) or c == SKIN and y == 2 and x in (2, 4)):   # open over the brow
                 return GILT if (x + y) % 2 else GILT2
             if c == tunic:
                 if y >= 4: return toga
@@ -3499,6 +3499,50 @@ MAKERS["man-beard-asleep"] = lambda: lying(lambda: read("man-beard-idle"))     #
 for _p in ("idle", "walk"):
     MAKERS["desert-anthony-" + _p] = lambda p=_p: desert_father(p)
     MAKERS["desert-mother-" + _p] = lambda p=_p: desert_mother(p)
+
+# ---- The Middle Ages: Pope Saint Gregory the Great (Dec 24, 2026) ---------------------------------------------------
+def monk_cross_poses():
+    """A black monk carrying a tall cross beside him, as the deacon carries the Easter candle: the arm out to the side on every frame, so the pole
+    stands clear of his face; the hand is painted #00ff00 (a lesson's `holds:` sets the cross there)."""
+    R = ("#1c1c22", "#1c1c22", "#111111")
+    def out(frames):
+        made = []
+        for f in frames:
+            v = {(x, y, z): c for x, y, z, c in f}
+            for k in [k for k, c in v.items() if c == SKIN and k[0] >= 5 and k[2] <= 1]: v.pop(k)      # the hand that hung there
+            assert (5, 3, 2) in v
+            v[(6, 3, 2)] = v[(5, 3, 2)]; v[(7, 3, 2)] = "#00ff00"
+            made.append([(*k, c) for k, c in v.items()])
+        return made
+    idle = way_tall_first(monk(*R)[3])
+    h, k, p, fs = as_sheet(idle, out(monk(*R, pose="walk")[3]))
+    fs[11] = out([idle[0]])[0]
+    return h, k, p, fs
+
+
+def kent_king():
+    """Ethelbert, king of Kent: his bearded man in a green robe with a red mantle edge, a gold belt and crown."""
+    return with_hat(lambda: clergy(["#2f6a4a", "#2f6a4a", "#3a7c58", "#8a2f34"], GOLD, beard=True), "crown-red")
+
+
+def kent_queen():
+    """Bertha, queen of Kent, a Christian from the land of the Franks: his veiled woman in a rose robe, with a crown."""
+    h, k, p, fs = woman_veil("idle")
+    return h, k, p, put_hat([[(x, y, z, "#a8486a" if c == DRESS else GOLD if c == BELT else "#7a2f4c" if c == SHOES else c) for x, y, z, c in f] for f in fs], "crown-blue")
+
+
+for _p in ("idle", "walk"): MAKERS["gregory-prefect-" + _p] = lambda p=_p: roman_ruler("man", p, tunic="#f4ecd8", toga="#8a2a5a", wreath=False)
+MAKERS.update({"monk-cross-poses": monk_cross_poses, "king-ethelbert-idle": kent_king, "queen-bertha-idle": kent_queen})
+def pope_plain():
+    """His Saint Gregory without the chant scroll beside his hand, and with a light gray for the white, which glares in bright light."""
+    h, k, p, fs = read(os.path.join("..", "..", "hub", "public", "studio", "variations", "saint-gregory-idle"))
+    white = {"#f4f1e8": "#ccced2", "#f7f5ee": "#d2d4d8"}
+    return h, k, p, [[(x, y, z, white.get(c, c)) for x, y, z, c in f if c not in ("#efe3c2", "#2b2416", "#7a5230")] for f in fs]
+
+
+MAKERS["saint-gregory-plain-idle"] = pope_plain
+MAKERS["king-ethelbert-sit"] = lambda: low_seat("king-ethelbert-idle")
+MAKERS["queen-bertha-sit"] = lambda: low_seat("queen-bertha-idle")
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
