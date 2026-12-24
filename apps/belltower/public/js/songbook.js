@@ -3,6 +3,7 @@
 // It sings every verse (hymns.js versesOf), in English or another language the hymn comes in.
 import { HYMNS, notesOf, wordsOf, syllables, versesOf, languagesOf, LANG_NAMES } from "./hymns.js";
 import { colorOf, nameOf, staffPos } from "./notes.js";
+import { churchYear } from "./church.js";
 import * as A from "./audio.js";
 import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS } from "./sung.js";
 
@@ -76,6 +77,27 @@ const hasWords = (h) => !!h.lines?.length && (h.lines.some((l) => l.w) || h.line
 /** Every hymn that has words kids can sing along with (a short part is left out when the whole hymn is here too). */
 export const singableHymns = () => HYMNS.filter((h) => hasWords(h)
   && !(h.part && HYMNS.some((o) => o !== h && !o.part && o.title === h.title && hasWords(o))));
+
+/** The Songbook's sections, in order; the season's own comes first (shelvesFor). Christmas carols come up all through Advent. */
+export const SHELVES = [
+  { id: "christmas", title: "🎄 Christmas Carols", first: ["advent", "christmas"] },
+  { id: "advent", title: "🕯️ Advent", first: ["advent"] },
+  { id: "lent", title: "✝️ Lent and Holy Week", first: ["lent", "holy-week"] },
+  { id: "easter", title: "🌅 Easter and Pentecost", first: ["easter", "pentecost"] },
+  { id: "echo", title: "🗣️ Sing and Echo" },
+  { id: "hymns", title: "⛪ Hymns" },
+  { id: "eastern", title: "🎶 Divine Liturgy and Eastern Chant" },
+  { id: "spiritual", title: "🙌 Spirituals" },
+];
+const SHELF_OF_SEASON = { christmas: "christmas", advent: "advent", lent: "lent", "holy-week": "lent", easter: "easter", pascha: "easter", pentecost: "easter" };
+/** The one section a hymn sits in. */
+export const shelfOf = (h) => h.shelf ?? (h.catechism ? "echo" : SHELF_OF_SEASON[h.seasons?.[0]] ?? (h.eastern ? "eastern" : h.spiritual ? "spiritual" : "hymns"));
+/** The sections with their hymns, for a church season (church.js churchYear id): the season's first, empty ones left out. */
+export function shelvesFor(seasonId, list = singableHymns()) {
+  const now = (s) => !!s.first?.includes(seasonId);
+  return [...SHELVES.filter(now), ...SHELVES.filter((s) => !s.first), ...SHELVES.filter((s) => s.first && !now(s))]
+    .map((s) => ({ ...s, hymns: list.filter((h) => shelfOf(h) === s.id) })).filter((s) => s.hymns.length);
+}
 
 /** Beats of quiet between two verses. */
 export const VERSE_GAP = 2;
@@ -164,15 +186,11 @@ const SEASON_TAG = {
 };
 
 /** Render either the Songbook shelf (#/songs) or the interactive Sing-Along view (#/songs/:id). Returns cleanup(). */
-export function mountSongbook(app, hymnId = "") {
+export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
   const list = singableHymns();
   if (!hymnId) {
-    app.innerHTML = `
-      <section class="songbook">
-        <h1>🎵 The Bell Songbook</h1>
-        <p class="muted">Pick any hymn to sing along — notes and words glide across with no timer and no score.</p>
-        <div class="songbook-grid">
-          ${list.map((h) => {
+    const shelves = shelvesFor(seasonId, list);
+    const songCard = (h) => {
             const firstLine = wordsOf(h.lines.find((l) => l.w) ?? {}).map((w) => w.text).join(" ");
             const tag = h.catechism ? "🗣️ Sing and echo" : h.carol ? "⭐ Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : h.spiritual ? "🙌 Spiritual" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
             return `<a class="song-card card" href="#/songs/${h.id}">
@@ -181,10 +199,17 @@ export function mountSongbook(app, hymnId = "") {
               <span class="muted small song-preview">${esc(firstLine)}…</span>
               <span class="daily-cta">Sing along →</span>
             </a>`;
-          }).join("")}
-        </div>
+    };
+    app.innerHTML = `
+      <section class="songbook">
+        <h1>🎵 The Bell Songbook</h1>
+        <p class="muted">Pick any hymn to sing along — notes and words glide across with no timer and no score.</p>
+        <div class="songbook-jump">${shelves.map((s) => `<button type="button" class="sing-pill" data-jump="${s.id}">${s.title}</button>`).join("")}</div>
+        ${shelves.map((s) => `<h2 class="songbook-shelf" id="shelf-${s.id}">${s.title}</h2>
+        <div class="songbook-grid">${s.hymns.map(songCard).join("")}</div>`).join("")}
         <p class="center">${fromWatch() ? `<a class="btn" href="${WATCH}">◀ Back to Watch &amp; Sing</a>` : `<a class="btn" href="#/menu">🏠 Back to the tower</a>`}</p>
       </section>`;
+    app.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => app.querySelector(`#shelf-${b.dataset.jump}`)?.scrollIntoView({ behavior: "smooth", block: "start" })));
     return () => {};
   }
 

@@ -16,6 +16,7 @@
 // spiritual: an African American spiritual (its own tag in the Songbook).
 // catechism: one of his Catechism songs, sung call and echo (his words and tune, not public domain; made with turns() below).
 // turn on a line: "call" (the leader sings, an octave lower) or "echo" (the kids sing it back). Every call has its echo.
+// shelf: the Songbook section it sits in, when its season doesn't say (Joy to the World rings all year).
 // label on a line: a small heading over it in the words ("Tone 4").
 // The bells ring verse 1 only; the Songbook sings every verse, in the language picked.
 // songbook: true means the Songbook sings it; of the tower's rounds, only The Carillon rings it, in season.
@@ -92,14 +93,6 @@ export const HYMNS = [
       { n: "mi mi fa sol sol fa mi re do do re mi re:1.5 do:.5 do:2", w: "Hearts un- fold like flowers be- fore Thee, Op'- ning to the sun a- bove." },
       { n: "re re mi do re mi:.5 fa:.5 mi do re mi:.5 fa:.5 mi re do re sol,:2", w: "Melt the clouds of sin and _ sad- ness; Drive the _ dark of doubt a- way;" },
       { n: "mi mi fa sol sol fa mi re do do re mi re:1.5 do:.5 do:2", w: "Giv- er of im- mor- tal glad- ness, Fill us with the light of day!" },
-    ],
-  },
-  {
-    id: "joy-world", title: "Joy to the World", tune: "ANTIOCH", credit: "Words: Isaac Watts, 1719. Tune: arranged by Lowell Mason, 1839.",
-    bpm: 150, seasons: null, part: "The first two lines",
-    lines: [
-      { n: "do':2 ti:1.5 la:.5 sol:3 fa mi:2 re:2 do:3", w: "Joy to the world! the Lord is come;" },
-      { n: "sol la:3 la ti:3 ti do':4", w: "Let earth re- ceive her King;" },
     ],
   },
   {
@@ -359,6 +352,64 @@ export const HYMNS = [
         "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- o _",
         "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- _ o. _",
       ],
+    ],
+  },
+  {
+    // The refrain of "Angels We Have Heard on High" on its own card, so it is found by the name people know it by.
+    // The same notes and source as that hymn (St. Basil's Hymnal, 1918, hymn 154).
+    id: "gloria-in-excelsis", key: "F", title: "Gloria in Excelsis Deo", tune: "GLORIA",
+    credit: "The refrain of Angels We Have Heard on High. Tune: old French melody, as in St. Basil's Hymnal, 1918.",
+    bpm: 92, seasons: ["christmas"], songbook: true,
+    lines: [
+      {
+        n: "sol:2 la:.5 sol:.5 fa:.5 mi:.5 fa:2 sol:.5 fa:.5 mi:.5 re:.5 mi:2 fa:.5 mi:.5 re:.5 do:.5 re:1.5 sol,:.5 sol,:2 do re mi fa mi:2 re -",
+        w: "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- o _",
+      },
+      {
+        n: "sol:2 la:.5 sol:.5 fa:.5 mi:.5 fa:2 sol:.5 fa:.5 mi:.5 re:.5 mi:2 fa:.5 mi:.5 re:.5 do:.5 re:1.5 sol,:.5 sol,:2 do re mi fa mi:2 re:2 do:2 -:2",
+        w: "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- _ o. _",
+      },
+    ],
+  },
+  {
+    // MENDELSSOHN read note for note from the soprano of the Open Hymnal's public-domain score (F major, so do is F).
+    // Words: verse 1 and "Hail the heav'nly Prince of Peace", the last verse in the hymnals that print three.
+    id: "hark-herald", key: "F", title: "Hark! the Herald Angels Sing", tune: "MENDELSSOHN",
+    credit: "Words: Charles Wesley, 1739, alt. Tune: Felix Mendelssohn, 1840, set by William H. Cummings, 1857.",
+    bpm: 104, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "sol, do do:1.5 ti,:.5 do mi mi re", w: "Hark! the her- ald an- gels sing, _" },
+      { n: "sol sol sol:1.5 fa:.5 mi re mi:2", w: "\"Glo- ry to the new- born King;" },
+      { n: "sol, do do:1.5 ti,:.5 do mi mi re", w: "Peace on earth, and mer- cy mild, _" },
+      { n: "sol re re:1.5 ti,:.5 ti, la, sol,:2", w: "God and sin- ners rec- on- ciled!\"" },
+      { n: "sol sol sol do fa mi mi re", w: "Joy- ful, all ye na- tions rise, _" },
+      { n: "sol sol sol do fa mi mi re", w: "Join the tri- umph of the skies; _" },
+      { n: "la la la sol fa mi fa:2", w: "With th'an- gel- ic host pro- claim," },
+      { n: "re mi:.5 fa:.5 sol:1.5 do:.5 do re mi:2", w: "\"Christ is _ born in Beth- le- hem!\"" },
+      { n: "la:1.5 la:.5 la sol fa mi fa:2", w: "Hark! the her- ald an- gels sing," },
+      { n: "re mi:.5 fa:.5 sol:1.5 do:.5 do re do:2", w: "\"Glo- ry _ to the new- born King!\"" },
+    ],
+    verses: [
+      [
+        "Hail the heav'n- ly Prince of Peace! _",
+        "Hail the Sun of Right- eous- ness!",
+        "Light and life to all He brings, _",
+        "Ris'n with heal- ing in His wings.",
+        "Mild He lays His glo- ry by, _",
+        "Born that man no more may die, _",
+        "Born to raise the sons of earth,",
+        "Born to _ give them sec- ond birth.",
+        "Hark! the her- ald an- gels sing,",
+        "\"Glo- ry _ to the new- born King!\"",
+      ],
+    ],
+  },
+  {
+    id: "joy-world", title: "Joy to the World", tune: "ANTIOCH", credit: "Words: Isaac Watts, 1719. Tune: arranged by Lowell Mason, 1839.",
+    bpm: 150, seasons: null, shelf: "christmas", part: "The first two lines",
+    lines: [
+      { n: "do':2 ti:1.5 la:.5 sol:3 fa mi:2 re:2 do:3", w: "Joy to the world! the Lord is come;" },
+      { n: "sol la:3 la ti:3 ti do':4", w: "Let earth re- ceive her King;" },
     ],
   },
   {
@@ -972,6 +1023,28 @@ export const HYMNS = [
       { n: "sol,:.5 la,:.5 sol,:.5 mi:1.5 mi:.5 mi:1 mi:.5 sol:.5 mi:.5 re:.5 re:.5 do:1", w: "He made the cats, the dogs, and the an- i- mals _" },
       { label: "Chorus", n: "sol,:.5 la,:.5 do:.5 la,:.5 sol,:.5 mi:2 -:3.5", w: "God cre- a- ted it all _" },
       { n: "sol,:.5 la,:.5 do:.5 mi:1 mi:.5 mi:1 mi:.5 fa:.5 sol:.5 mi:.5 re:.5 do:1.5", w: "And we should take care of His _ cre- a- tion _" },
+    ]),
+  },
+];
+
+// Songs still being worked on: nothing shows or rings them. Move one into HYMNS when he says it's right.
+// "Jesus Teaches God Is Love": he says some of its notes are wrong (Dec 24, 2026); which line is still to ask.
+export const DRAFTS = [
+  {
+    // His own song, words exactly as he sings them. The notes were worked out from his recording (the song on Watch & Sing):
+    // A major, 90 beats a minute, one bar a line. "That", "Into" and "We" come in early, so the line before them is cut short.
+    // On the recording all of this is sung twice; the first two lines, which also end the song, begin the chorus.
+    id: "jesus-teaches-god-is-love", title: "Jesus Teaches God Is Love", tune: "JESUS TEACHES GOD IS LOVE",
+    credit: "Words and music: Shalone Cason.", bpm: 90, seasons: null, songbook: true, catechism: true,
+    lines: turns([
+      { label: "Chorus", n: "mi:.5 mi:.5 sol:.75 sol:.75 la:1.5", to: "mi:.5 mi:.5 sol:.75 sol:.75 la:1", w: "Je- sus teach- es us" },
+      { n: "la:.5 la:1.5 sol:.5 mi:.5 ti,:1", to: "la:.5 la:1.5 sol:.5 mi:.5 ti,:1.5", w: "That God is love _" },
+      { n: "mi:.5 mi:.5 sol:1.5 la:1.5", to: "mi:.5 mi:.5 sol:1.5 la:.5", w: "Je- sus brings us" },
+      { n: "la:.5 la:.5 la:1 la:.5 sol:.5 mi:1", to: "la:.5 la:.5 la:1 la:.5 sol:.5 mi:2", w: "In- to God's fam- i- ly" },
+      { label: "Verse", n: "la:.5 la:.5 ti:.5 la:.5 do':2", to: "la:.5 la:.5 ti:.5 la:.5 do':1.5", w: "When we go to church" },
+      { n: "la:.5 la:1 sol:1 mi:1.5", to: "la:.5 la:1 sol:1 mi:2", w: "We wor- ship God" },
+      { n: "la:.5 la:.5 ti:.5 la:.5 do':1 la:1", w: "Go to church on Sun- day" },
+      { n: "la:.5 la:.5 sol:1 mi:2", w: "And on feast days" },
     ]),
   },
 ];
