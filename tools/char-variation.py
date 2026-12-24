@@ -3540,6 +3540,26 @@ for _p in ("idle", "walk"):
     MAKERS["kyiv-envoy-" + _p] = lambda p=_p: kyiv_envoy(p)
 
 
+def server_candle_beside(side=1):
+    """The altar server with his tall candle held out beside him: his fist at the end of the sleeve, a voxel of air between the
+    candle and his face. side: 1 his left hand (right in the picture), -1 the other."""
+    h, k, p, fs = read("server-idle")
+    out = []
+    for f in fs:
+        v = {(x + 2, y, z): c for x, y, z, c in f}
+        arm, hand, at = (7, 8, 9) if side > 0 else (3, 2, 1)
+        for q in [q for q, c in v.items() if q[0] == arm and q[2] <= 1 and c == SKIN]: v[q] = "#dddddd"     # the hand that hung there is a sleeve now
+        v[(hand, 3, 1)] = "#dddddd"; v[(hand, 2, 1)] = SKIN
+        for z in range(0, 6): v[(at, 2, z)] = "#ffff33"
+        v[(at, 2, 6)] = "#ff6666"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+MAKERS["server-candle-left-idle"] = lambda: server_candle_beside(-1)
+MAKERS["server-candle-right-idle"] = lambda: server_candle_beside(1)
+
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

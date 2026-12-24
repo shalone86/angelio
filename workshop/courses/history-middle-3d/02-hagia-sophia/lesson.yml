@@ -13,7 +13,7 @@ kicker: The Middle Ages · Lesson 2
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Kyiv: Keev }
+  respell: { Kyiv: Keev, does Hagia: does Hahgya, came to Hagia: came to Hahgya }
 music:
   song: holy-god
   volume: 0.08
@@ -47,6 +47,17 @@ stage:
         mason-1: { body: man, figure: man-idle, mark: w3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", shirt: "#d8a040", belt: "#5a3020", shoes: "#5a4030" } }
         mason-2: { body: man-beard, figure: man-beard-idle, mark: w4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" } }
         mason-3: { body: man, figure: man-idle, mark: w2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e", shirt: "#a8503a", belt: "#3a2a20", shoes: "#5a4030" } }
+    crew:
+      set: sophia-build
+      work: true
+      cast:
+        pull-1: { body: man-beard, figure: man-beard-idle, mark: pull-a, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#c8783a", belt: "#5a3020", shoes: "#5a4030" } }
+        pull-2: { body: man, figure: man-idle, mark: pull-b, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#4f8a6a", belt: "#5a3020", shoes: "#5a4030" } }
+        pole-1: { body: man, figure: man-idle, mark: pole-a, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e", shirt: "#5a4a8a", belt: "#5a3020", shoes: "#5a4030" } }
+        pole-2: { body: man-beard, figure: man-beard-idle, mark: pole-b, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a", shirt: "#d8a040", belt: "#5a3020", shoes: "#5a4030" } }
+        mason-4: { body: man-beard, figure: man-beard-idle, mark: w5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", shirt: "#a8503a", belt: "#5a3020", shoes: "#5a4030" } }
+        mason-5: { body: man, figure: man-idle, mark: w3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", shirt: "#d8a040", belt: "#5a3020", shoes: "#5a4030" } }
+        mason-6: { body: man-beard, figure: man-beard-idle, mark: w4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" } }
     sunset:
       set: sophia-outside
       cast:
@@ -68,8 +79,8 @@ stage:
       later: true
       cast:
         priest-l: { body: man-beard, figure: east-priest-cense, mark: priest, recolor: { "#3399cc": "#8a2f4a", "#ffff33": "#d4a436", "#ccffff": "#ff8a2a" }, look: { hair: "#33200f", skin: "#c89060", chasuble: "#8a2f4a", eyes: "#2a1a10" } }
-        cand-1: { body: child, figure: server-candle-idle, mark: cand-l, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#1a1210", skin: "#a8703e", eyes: "#2a1a10" } }
-        cand-2: { body: child, figure: server-candle-idle, mark: cand-r, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#5a3018", skin: "#e0b48c", eyes: "#2a1a10" } }
+        cand-1: { body: child, figure: server-candle-left-idle, mark: cand-l, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#1a1210", skin: "#a8703e", eyes: "#2a1a10" } }
+        cand-2: { body: child, figure: server-candle-right-idle, mark: cand-r, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#5a3018", skin: "#e0b48c", eyes: "#2a1a10" } }
         pray-1: { body: man-beard, figure: joseph-idle, mark: p-r1, pose: pray-standing, recolor: { "#b8863b": "#3f7a8a", "#3f6b4a": "#d8c8a0" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
         pray-2: { body: woman, figure: woman-veil-idle, mark: p-r2, pose: pray-standing, recolor: { "#f4efe6": "#d8a050" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#5a7a4a", belt: "#3a2a20", shoes: "#5a4030" } }
         envoy-1: { body: man-beard, figure: kyiv-envoy-idle, mark: v-in, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a" } }
@@ -79,12 +90,10 @@ stage:
       set: sophia-parish
       cast:
         priest-p: { body: man-beard, figure: east-priest-cense, mark: priest-cense, recolor: { "#3399cc": "#4f9a48", "#ffff33": "#d4a436", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", skin: "#e0b48c", chasuble: "#4f9a48", eyes: "#2a1a10" } }
-        srv-1: { body: child, figure: server-candle-idle, mark: server-l, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#1a1210", skin: "#8a5a3a", eyes: "#2a1a10" } }
-        srv-2: { body: child, figure: server-candle-idle, mark: server-r, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#8a4a24", skin: "#f0c69a", eyes: "#2a1a10" } }
-        par-1: { body: man, figure: man-idle, mark: row1-a, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", shirt: "#3a6a8a", belt: "#3a2820", shoes: "#2e2420" } }
-        par-2: { body: child-girl, figure: child-girl-idle, mark: row1-b, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", dress: "#d8973a", shoes: "#3a2a20" } }
-        par-3: { body: woman, figure: woman-idle, mark: row1-c, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a3a6a", belt: "#3a2820", shoes: "#2e2420" } }
-        par-4: { body: grandfather, figure: grandfather-idle, mark: row1-d, look: { skin: "#e8c0a0", shirt: "#5a7a5a", belt: "#4a2c1a", shoes: "#3a2a20", eyes: "#2a1a10" } }
+        srv-1: { body: child, figure: server-candle-left-idle, mark: server-l, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#1a1210", skin: "#8a5a3a", eyes: "#2a1a10" } }
+        srv-2: { body: child, figure: server-candle-right-idle, mark: server-r, bob: true, recolor: { "#dddddd": "#a4aab4" }, look: { hair: "#8a4a24", skin: "#f0c69a", eyes: "#2a1a10" } }
+        par-1: { body: man, figure: man-idle, mark: side-l, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", shirt: "#3a6a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        par-3: { body: woman, figure: woman-idle, mark: side-r, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a3a6a", belt: "#3a2820", shoes: "#2e2420" } }
     today:
       set: sophia-outside
       today: true
@@ -145,10 +154,10 @@ sections:
       Holy Wisdom! Thousands of builders came to help. They brought green stone, white stone, and purple stone from far away. And on top, they put a giant dome, round like the sky, with forty windows all around it. In less than six years, it was done! Two days after Christmas, everybody came in, singing. The sun shone through the windows, and the dome looked like it was floating on light! The Church teaches that holy art
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
-      - { at: Thousands of, go: build, camera: work, emperor: stand, anthemius: point, isidore: hands-back }
-      - { at: And on top, go: sunset, camera: wide, town-1: hands-back }
-      - { at: In less than, emperor-o: hold-out, town-3: wave }
-      - { at: Two days, go: inside, camera: wide, bishop-i: { walk: a3, pose: stand }, emperor-i: { walk: a4, pose: stand } }
+      - { at: Thousands of, go: crew, camera: crew, pull-1: { walk: pull-a2, speed: 0.12 }, pull-2: { walk: pull-b2, speed: 0.12 }, pole-1: { walk: pole-a2, speed: 0.12 }, pole-2: { walk: pole-b2, speed: 0.12 }, mason-4: hands-back }
+      - { at: And on top, go: sunset, camera: windows, town-1: hands-back }
+      - { at: In less than, camera: wide, ease: 4, emperor-o: hold-out, town-3: wave }
+      - { at: Two days, go: inside, camera: wide, bishop-i: { walk: a3, pose: stand, speed: 1.2 }, emperor-i: { walk: a4, pose: stand, speed: 1.2 } }
       - { at: The sun, camera: dome, ease: 7, light: sophia.sun }
 
   - id: quote-2
@@ -162,7 +171,7 @@ sections:
     say: >-
       Beautiful churches help us look up, and think of God, and pray.
     cues:
-      - { at: 0, camera: wide, ease: 4, sing-1: pray-standing, sing-2: pray-standing }
+      - { at: 0, camera: above, ease: 5, sing-1: pray-standing, sing-2: pray-standing }
 
   - id: dome-q
     say: "What was all around the dome? Forty windows, forty ladders, or forty birds?"
@@ -183,7 +192,9 @@ sections:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: But the best, go: liturgy, camera: liturgy, light: sophia.sun }
       - { at: About a thousand, camera: visitors, ease: 5 }
-      - { at: Prince Vladimir, envoy-1: { walk: v1, pose: stand }, envoy-2: { walk: v2, pose: stand }, envoy-3: { walk: v3, pose: stand } }
+      - { at: Prince Vladimir, envoy-2: { walk: v2, pose: stand, speed: 1.3 } }
+      - { at: sent some, envoy-1: { walk: v1, pose: stand } }
+      - { at: to see, envoy-3: { walk: v3, pose: stand } }
       - { at: When they came, envoy-1: { head: up }, envoy-3: { head: up } }
       - { at: they were so, envoy-2: hold-out }
 
@@ -199,7 +210,7 @@ sections:
       That's why Byzantine churches today have a dome too, and gold, and icons. At church, heaven comes close to us!
     cues:
       - { at: 0, go: parish, camera: dome }
-      - { at: and icons, camera: liturgy, ease: 5 }
+      - { at: dome too, camera: icons, ease: 4 }
 
   - id: heaven-q
     say: "What did the men from Kyiv say? Too dark, like heaven on earth, or smells like soup?"
