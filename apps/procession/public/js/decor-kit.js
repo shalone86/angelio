@@ -69,10 +69,12 @@ export function sharedParts(THREE) {
     unlit: new THREE.MeshBasicMaterial({ vertexColors: true }),
     glow: new THREE.MeshBasicMaterial({ vertexColors: true, fog: false }), // far lights that stay bright through the haze (stars, the moon)
     glass: new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide }), // his houses' windows: glass is always glass
+    water: new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: 0.82, depthWrite: false, emissive: new THREE.Color("#06182a") }), // a river's surface: the bed shows through (decor-river.js)
+    foam: new THREE.MeshBasicMaterial({ color: "#f2fbff", transparent: true, opacity: 0.72, depthWrite: false }), // ripples, glints, spray
     mats: new Map(),
   };
 }
-export function disposeShared(sh) { sh.box.dispose(); sh.lit.dispose(); sh.unlit.dispose(); sh.glow.dispose(); sh.glass.dispose(); for (const m of sh.mats.values()) m.dispose(); sh.mats.clear(); }
+export function disposeShared(sh) { sh.box.dispose(); sh.lit.dispose(); sh.unlit.dispose(); sh.glow.dispose(); sh.glass.dispose(); sh.water.dispose(); sh.foam.dispose(); for (const m of sh.mats.values()) m.dispose(); sh.mats.clear(); }
 
 /**
  * A toolbox for one piece of decor. `group` is a group in the scene. `track`: remember every block (the tests ask where they are).
@@ -81,13 +83,13 @@ export function disposeShared(sh) { sh.box.dispose(); sh.lit.dispose(); sh.unlit
 export function makeKit({ THREE, group, id, track = false, shared = null, still = false, houses = null, streets = [] }) {
   const sh = shared ?? sharedParts(THREE), own = !shared;
   const rnd = seeded(id), anims = [], box = sh.box;
-  const sBatch = makeBatch(THREE), lBatch = makeBatch(THREE), nBatch = makeBatch(THREE), gBatch = makeBatch(THREE);
+  const sBatch = makeBatch(THREE), lBatch = makeBatch(THREE), nBatch = makeBatch(THREE), gBatch = makeBatch(THREE), wBatch = makeBatch(THREE);
   const seen = track ? [] : null; // [x0, x1, y0, y1, z0, z1] of every still block (tests; the real, moving meshes are measured in the scene)
   const note = (w, h, d, x, y, z) => seen.push([x - w / 2, x + w / 2, y, y + h, z - d / 2, z + d / 2]);
   // the side streets (streets.js tileStreets): nothing beside the road stands in one. A long thing (a curb, a wall) is cut short at
   // the street; anything smaller in it is left out.
-  const STREET_X = 30.2;
-  const inStreet = (x0, x1, z0, z1) => streets.filter((st) => (st.side < 0 ? x0 < -STREET_X - 1e-6 && x1 <= 0 : x1 > STREET_X + 1e-6 && x0 >= 0) && (st.side < 0 ? x1 : x0) * st.side >= STREET_X - 1e-6 && z1 > st.z0 && z0 < st.z1);
+  const STREET_X = 30.2, STREET_END = 113; // (streets.js: from the tarmac's edge out to the back lane)
+  const inStreet = (x0, x1, z0, z1) => streets.filter((st) => (st.side < 0 ? x0 < -STREET_X - 1e-6 && x1 <= 0 && x1 > -STREET_END : x1 > STREET_X + 1e-6 && x0 >= 0 && x0 < STREET_END) && (st.side < 0 ? x1 : x0) * st.side >= STREET_X - 1e-6 && z1 > st.z0 && z0 < st.z1);
   const pieces = (w, h, d, x, y, z, add) => {
     const hit = inStreet(x - w / 2, x + w / 2, z - d / 2, z + d / 2);
     if (!hit.length) return add(w, h, d, x, y, z);
@@ -107,6 +109,15 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
   const street = (w, d, x, z, hex, y = 0.19) => { if (seen) note(w, 0.04, d, x, y, z); sBatch.add(w, 0.04, d, x, y, z, hex); };
   /** A thin flat patch on the road (a paver, a petal pattern, a stripe): lies on the tarmac, 0.04 high. Never taller, so it can never hide a hazard. */
   const F = (w, d, x, z, hex, y = 0.18) => S(w, 0.04, d, x, y, z, hex);
+  /** The top face alone of a flat patch (w across x, d along z) at height y: two triangles where F draws twelve. `batch`: sBatch
+   *  (lit, like F) or wBatch (the water's see-through surface, W). For ground nobody sees the sides of: river beds, water. */
+  const top = (batch) => (w, d, x, y, z, hex) => pieces(w, 0.04, d, x, y, z, (w, h, d, x, y, z) => {
+    if (seen) note(w, 0.04, d, x, y, z);
+    batch.quad(FACES[2].c.map(([a, , c]) => [x + a * w, y, z + c * d]), [0, 1, 0], hex);
+  });
+  const Q = top(sBatch), W = top(wBatch);
+  /** A real block of foam (see-through white, shared material): ripples, glints, spray. */
+  const BF = (w, h, d, x, y, z, parent = group) => { const o = new THREE.Mesh(box, sh.foam); o.scale.set(w, h, d); o.position.set(x, y + h / 2, z); where(parent, x, z).add(o); return o; };
   const mat = (hex) => { if (!sh.mats.has(hex)) sh.mats.set(hex, new THREE.MeshLambertMaterial({ color: hex })); return sh.mats.get(hex); };
   const basic = (hex) => { const k = "b" + hex; if (!sh.mats.has(k)) sh.mats.set(k, new THREE.MeshBasicMaterial({ color: hex })); return sh.mats.get(k); };
   /** A real (movable) lit block inside `parent`. */
@@ -133,10 +144,11 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
    * further along it, and above): not the far side, the side facing away along the road, or the bottoms. `lit`: the windows
    * glow (night). Returns its size on the road: [along x, along z, high]. */
   const placed = []; // (tests: where each town house stands)
-  const townHouse = (h, x, z, { s = 1, pal, lit = false, front = false, y = 0 } = {}) => {
+  const townHouse = (h, x, z, { s = 1, pal, lit = false, front = false, y = 0, away = false, far = false } = {}) => {
     { const a = (front ? h.w : h.d) * s / 2, b = (front ? h.d : h.w) * s / 2; if (inStreet(x - a, x + a, z - b, z + b).length) return [0, 0, 0]; } // (never in a street)
     // its front (+z) turns to face the road (-side x); `front`: it stays facing +z, toward the procession (the church)
-    const side = x < 0 ? -1 : 1, rot = front ? (v) => v : ([a, b, c]) => [-side * c, b, side * a];
+    // `away`: its front faces away from the road (a house on the next street out, its back to the road's houses)
+    const side = x < 0 ? -1 : 1, rot = front ? (v) => v : away ? ([a, b, c]) => [side * c, b, -side * a] : ([a, b, c]) => [-side * c, b, side * a];
     const put = (list, batch, color) => {
       for (const [vx, vy, vz, d, i] of list) {
         const n = rot(FACES[d].n);
@@ -145,20 +157,22 @@ export function makeKit({ THREE, group, id, track = false, shared = null, still 
         batch.quad(corners, n, color ?? pal[i] ?? "#ff00ff");
       }
     };
-    put(h.faces, sBatch);
-    put(h.panes, lit ? lBatch : gBatch, lit ? "#ffd070" : "#bfe3ff");
+    put(far && h.shell ? h.shell : h.faces, sBatch); // `far`: only its outside (the rooms behind the glass are left out)
+    // far off, the rooms behind the glass are left out, so its glass is solid there (else you'd see the grass through the house)
+    if (far) put(h.shellPanes ?? h.panes, lit ? lBatch : sBatch, lit ? "#ffd070" : "#8fb2cc");
+    else put(h.panes, lit ? lBatch : gBatch, lit ? "#ffd070" : "#bfe3ff");
     const along = h.w * s, across = h.d * s, high = h.h * s;
     if (seen) { if (front) note(along, high, across, x, 0, z); else note(across, high, along, x, 0, z); placed.push(seen[seen.length - 1]); }
     return front ? [along, across, high] : [across, along, high];
   };
   let built = [];
-  const finish = () => { built = [...sBatch.build(sh.lit, group), ...lBatch.build(sh.unlit, group), ...nBatch.build(sh.glow, group), ...gBatch.build(sh.glass, group)]; };
+  const finish = () => { built = [...sBatch.build(sh.lit, group), ...lBatch.build(sh.unlit, group), ...nBatch.build(sh.glow, group), ...gBatch.build(sh.glass, group), ...wBatch.build(sh.water, group)]; };
   /** Free what this kit made (its merged geometry; and the shared parts too when it made them itself). */
   const dispose = () => {
     for (const m of built) m.geometry.dispose();
     built = []; anims.length = 0;
     if (own) disposeShared(sh);
   };
-  return { THREE, group, seen, rnd, R, pick, anims, anim, S, L, N, F, B, BL, G, flame, street, streets, mat, basic, box, update, finish, dispose, houses, townHouse, placed,
-    boxes: () => sBatch.boxes() + lBatch.boxes() + nBatch.boxes(), quads: () => sBatch.quads() + lBatch.quads() + gBatch.quads() };
+  return { THREE, group, seen, rnd, R, pick, anims, anim, S, L, N, F, Q, W, BF, water: sh.water, B, BL, G, flame, street, streets, mat, basic, box, update, finish, dispose, houses, townHouse, placed,
+    boxes: () => sBatch.boxes() + lBatch.boxes() + nBatch.boxes(), quads: () => sBatch.quads() + lBatch.quads() + gBatch.quads() + wBatch.quads() };
 }

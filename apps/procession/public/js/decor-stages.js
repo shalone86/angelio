@@ -4,8 +4,9 @@
 // Each builder draws ONE tile of the road, TILE_LEN long (z 0..48, kept 1 away from both ends); decor.js lays tiles end to end
 // and scrolls them with the road. `T`: { idx (which tile), night }. Rules are in decor-props.js and kept by test/decor.test.js:
 // the tarmac only gets flat patches, the lamps' strip stays empty, overhead things stay 16 or more up.
-import { ROAD_X, VERGE_X, BEHIND_X, OVERHEAD_Y, onlooker, house, houseRow, inStreetZ, tree, bunting, lantern, star, boat, flagPole, flowerBox, pole, CLOTH } from "./decor-props.js";
-import { STREET_HALF } from "./streets.js";
+import { ROAD_X, VERGE_X, BEHIND_X, OVERHEAD_Y, onlooker, house, houseRow, inStreetZ, HOUSE_ROOM, tree, bunting, lantern, star, boat, flagPole, flowerBox, pole, CLOTH } from "./decor-props.js";
+import { STREET_HALF, streetSides } from "./streets.js";
+import { ROAD_HOUSES, HOUSE_SCALE, housePalette } from "./town-houses.js";
 import { riverTown } from "./decor-river.js";
 
 export const TILE_LEN = 48;
@@ -149,16 +150,102 @@ const BUILDERS = {
 };
 
 /** Build one tile of a stage's road into the kit. */
-export function buildStageTile(k, stageId, T) {
+export function buildStageTile(k, stageId, T, edge = k, outer = edge) {
   const f = BUILDERS[stageId] ?? BUILDERS.town;
   f(k, T);
-  sideStreets(k, T);
+  sideStreets(edge, T);
+  townEdge(edge, stageId, T, outer);
+}
+
+/** What lies past the road's houses (his notes, Dec 23: "The outer edges of the town just turn into nothing", then "The second
+ * row of low voxel houses are way too close to the first. The street design should make sense like a normal neighborhood ...
+ * use all the same houses that I designed"): the town goes on like a neighborhood. On each side, going out from the road:
+ *   the road's houses (decor-stages builders) and their back yards, a fence, the back yards of the next street's houses,
+ *   those houses facing the next street (their fronts away from the road), its sidewalks, the next street (the side streets
+ *   meet it at corners), the houses across it facing back toward the road, their yards, then fields and hills far off.
+ * x is the distance from the road's middle. */
+export const EDGE = { fence: 72, row2: 104, lane: [107, 117], row3: 121, fence3: 154, fields: [158, 200], hills: 206, walk: 3 };
+const EDGE_LOOK = {
+  town: { walls: ["#efe4cf", "#e8d2b8", "#dfe6ea", "#ecdcdf"], roofs: ["#b5433b", "#a0522d", "#6b4a8a", "#3f6f8f"], field: ["#7fb85a", "#8cc265", "#74ad52"], hill: ["#5c9c47", "#4f8f3e", "#69a852"] },
+  market: { walls: ["#f0d9b0", "#e8c8b0", "#f2e2c0"], roofs: ["#a0522d", "#8a4a2a", "#b5433b"], field: ["#d9c26a", "#c9b15a", "#8cc265"], hill: ["#7aa84e", "#6b9a44", "#8ab45a"] },
+  river: { walls: ["#f0e6d2", "#f2d9c0", "#e6eef4", "#e8d4b8"], roofs: ["#b5433b", "#3f6f8f", "#8a5a3a"], field: ["#7fb85a", "#74ad52"], hill: ["#5c9c47", "#69a852"] },
+  night: { walls: ["#2e3752", "#2a3249", "#333c58"], roofs: ["#1b2240", "#20284a"], field: ["#2d4a3a", "#30503e"], hill: ["#22382c", "#263f31"] },
+  endless: { walls: ["#f0e6d2", "#f2d9c0", "#f0e0e6"], roofs: ["#b5433b", "#a0522d", "#6b4a8a"], field: ["#7fb85a", "#8cc265"], hill: ["#5c9c47", "#4f8f3e"] },
+};
+function townEdge(k, stageId, T, ko = k) {
+  for (const s of streetSides(stageId)) {
+    const st = (k.streets ?? []).filter((t) => t.side === s);
+    const lo = st.some((t) => t.z0 < 1) ? STREET_HALF + 0.6 : 0.6, hi = st.some((t) => t.z1 > TILE_LEN - 1) ? TILE_LEN - STREET_HALF - 0.6 : TILE_LEN - 0.6;
+    const taken = stageId === "river" && T.idx % 5 === 0 ? [[19.4, 30.6]] : []; // (River Crossing's canal runs out under the town there)
+    edgeStrip(k, stageId, s, 0, TILE_LEN, { lo, hi, taken, lit: !!T.night, outer: ko });
+    if (taken.length) { // the next street goes over River Crossing's canal on a little stone bridge
+      const [l0, l1] = EDGE.lane, [a, b] = taken[0], w = l1 - l0 + 2 * EDGE.walk, xc = s * (l0 + l1) / 2;
+      ko.S(w, 0.5, b - a + 1.6, xc, 1.6, (a + b) / 2, "#c9c1ae"); ko.F(w - 0.4, b - a + 1.2, xc, (a + b) / 2, "#4e5766", 2.11);
+      for (const e of [-1, 1]) ko.S(0.8, 1.2, b - a + 1.6, xc + e * (w / 2 - 0.4), 2.1, (a + b) / 2, "#d4ccb9");
+    }
+  }
+}
+/** One side's edge of town (townEdge), along z from z0 to z1: the houses between lo and hi (and out of `taken`), the next street
+ * and everything else along all of it. Also used round his church at the end (road.js). */
+export function edgeStrip(k, stageId, s, z0, z1, { lo = z0 + 0.6, hi = z1 - 0.6, taken = [], lit = false, outer: ko = k } = {}) {
+  const L = EDGE_LOOK[stageId] ?? EDGE_LOOK.town; lit = lit || stageId === "night";
+  const tar = lit ? "#3b4559" : "#4e5766", walk = lit ? "#5a6378" : "#cfc6b4", line = lit ? "#9aa6c8" : "#f4efe2", len = z1 - z0, mid = (z0 + z1) / 2;
+  const free = (a, b) => a >= lo && b <= hi && !taken.some(([p, q]) => b > p && a < q);
+  const segs = (fn) => { let from = z0; for (const [a, b] of [...taken, [z1, z1]]) { if (a - from > 0.2) fn(from, a); from = b; } }; // (the stretches clear of `taken`)
+  const his = k.houses ? ROAD_HOUSES.map((n) => k.houses[n]).filter((m) => m && m.w * HOUSE_SCALE <= HOUSE_ROOM) : [];
+  const fence = lit ? "#4a3a2c" : "#a8805a", kHouses = k;
+  // a row of houses along one street: `frontX` the line of their fronts, `away` whether the fronts face away from the road
+  const row = (frontX, away, k = kHouses) => {
+    const spots = [], room = hi - lo;
+    const n = room > 2 * HOUSE_ROOM - 2 ? 2 : 1;
+    for (let i = 0; i < n; i++) spots.push([lo + room * (i + 0.5) / n, Math.min(HOUSE_ROOM, room / n - 1.5)]);
+    for (const [z, rm] of spots) {
+      if (!free(z - rm / 2, z + rm / 2)) continue;
+      const wall = k.pick(L.walls), roof = k.pick(L.roofs);
+      const fits = his.filter((m) => m.w * HOUSE_SCALE <= rm);
+      if (fits.length) {
+        const m = k.pick(fits), across = m.d * HOUSE_SCALE, x = s * (frontX + (away ? -1 : 1) * across / 2);
+        k.townHouse(m, x, z, { s: HOUSE_SCALE, pal: housePalette(m.palette, { wall, roof, door: k.pick(["#6b3f24", "#3f6f8f", "#8a3b2a", "#3d7a4a"]) }), lit, away, far: true }); // (far off: its outside only)
+      } else { // (until his houses load: a plain one)
+        const d = Math.min(rm, 13), w = 11, h = k.R(8, 12), x = s * (frontX + (away ? -1 : 1) * w / 2), face = away ? s : -s, fx = x + face * w / 2;
+        k.S(w, h, d, x, 0, z, wall); k.S(w + 1.0, 1.2, d + 1.0, x, h, z, roof); k.S(w * 0.6, 1.2, d + 1.0, x, h + 1.2, z, roof);
+        k.S(0.4, 3.6, 2.2, fx + face * 0.15, 0, z, "#6b3f24");
+        for (const wz of [-d * 0.3, d * 0.3]) (lit ? k.L : k.S)(0.4, 2.0, 2.0, fx + face * 0.15, h * 0.55, z + wz, lit ? "#ffd070" : "#bfe3ff");
+      }
+    }
+  };
+  // the back yards: a fence between them, with a post every few steps, and a tree in some
+  segs((a, b) => { k.S(0.3, 1.1, b - a, s * EDGE.fence, 0, (a + b) / 2, fence); for (let z = a + 0.5; z < b; z += 4) k.S(0.5, 1.5, 0.5, s * EDGE.fence, 0, z, fence); });
+  for (let z = lo + 4; z < hi - 4; z += k.R(10, 15)) if (free(z - 3, z + 3) && k.rnd() < 0.6) {
+    const x = s * k.R(EDGE.fence - 6, EDGE.fence - 3), h = k.R(7, 10);
+    k.S(1.2, h * 0.45, 1.2, x, 0, z, lit ? "#3a2a1c" : "#6b4426"); k.S(h * 0.55, h * 0.45, h * 0.55, x, h * 0.4, z, lit ? "#1f3a2a" : k.pick(["#3d8742", "#4c9c50", "#3a7a3e"]));
+  }
+  row(EDGE.row2, true); // the next street's houses, their backs to ours
+  // the next street, a sidewalk on each side and a dashed line down the middle
+  const [l0, l1] = EDGE.lane;
+  segs((a, b) => {
+    ko.street(l1 - l0, b - a, s * (l0 + l1) / 2, (a + b) / 2, tar);
+    for (const [w0, w1] of [[l0 - EDGE.walk, l0], [l1, l1 + EDGE.walk]]) ko.street(w1 - w0, b - a, s * (w0 + w1) / 2, (a + b) / 2, walk, 0.22);
+    for (let z = a + 2; z < b - 2; z += 6) ko.street(0.35, 2.6, s * (l0 + l1) / 2, z + 1.3, line, 0.2);
+  });
+  row(EDGE.row3, false, ko); // and the houses across it, facing back toward the road
+  segs((a, b) => ko.S(0.3, 1.1, b - a, s * EDGE.fence3, 0, (a + b) / 2, fence)); // the end of their yards
+  // fields with a hedge between, then hills
+  const [f0, f1] = EDGE.fields;
+  ko.S(f1 - f0, 0.05, len, s * (f0 + f1) / 2, 0.02, mid, ko.pick(L.field));
+  for (let z = z0 + 4; z < z1; z += 8) ko.S(f1 - f0 - 2, 0.06, 3.6, s * (f0 + f1) / 2, 0.06, z, ko.pick(L.field)); // furrows
+  ko.S(1.4, 1.6, len, s * ((f0 + f1) / 2), 0, mid, lit ? "#1f3a2a" : "#4c8a44"); // a hedge between two fields
+  for (let z = z0; z < z1 - 1; z += 48) {
+    const n = Math.min(48, z1 - z), hh = ko.R(10, 18);
+    ko.S(60, hh, n, s * (EDGE.hills + 30), 0, z + n / 2, ko.pick(L.hill));
+    ko.S(40, hh * 0.6, n * 0.8, s * (EDGE.hills + 30 + ko.R(-6, 6)), hh, z + n / 2 + ko.R(-n * 0.08, n * 0.08), ko.pick(L.hill));
+  }
 }
 
 /** The side streets (streets.js) off the road at this tile's ends: tarmac out past the houses, a white line down each edge, a
  * dashed line down the middle, and a curb along each side once it is past the lamps. */
 function sideStreets(k, T) {
-  const tar = T.night ? "#3b4559" : "#4e5766", line = T.night ? "#9aa6c8" : "#f4efe2", far = 112;
+  const tar = T.night ? "#3b4559" : "#4e5766", line = T.night ? "#9aa6c8" : "#f4efe2", far = EDGE.lane[0] + 0.5; // (to the next street: townEdge)
   for (const st of k.streets ?? []) {
     const start = st.z0 < 1, inner = start ? STREET_HALF : TILE_LEN - STREET_HALF, mid = start ? STREET_HALF / 2 : TILE_LEN - STREET_HALF / 2;
     const x0 = ROAD_X; // (from the tarmac's edge out)

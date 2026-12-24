@@ -59,6 +59,7 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **Frost on the ground** | Little white flakes over the ground that keep spreading as the scene plays (`grow: true`): manna in the morning. | `effect()` frost |
 | **Pillar of cloud** | A tall column of soft puffs, slowly turning. | `effect()` pillar |
 | **Bigger fire** | `size` stretches the fire effect wider and taller (the burning bush). | `effect()` fire |
+| **A living wood fire** | Small blocks rise in five tongues and shrink, white-hot to red, with breathing coals and sparks. | `livingFire` in `constantine-free.js` |
 | **Little cube swarms** | Fish leaping, birds, quail, sparkles, angels' light going up and down: many small glowing cubes, each on its own path. | `swarm()` / `effect()` in `jesse-play.js` |
 | **Camera moves** | push, orbit, rise, pan, tilt (looks up at the sky, ground stays in view), ladder. | `storyCamera()` in `jesse-play.js` |
 | **Close view for a moment (games)** | The game camera glides to a named view that fits a few key points (the iconostasis doors and front pews at the Liturgy entrance), then back to the whole room. Screen labels (📌, counters) hide while it moves. | `look("front" \| "full")`, `VIEWS`, `fit()` in `apps/usher/public/js/nave.js` |
@@ -142,3 +143,5 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **A party that grows with the stars** | `?party=1\|2\|3` drops cast entries whose `stars:` is higher; the set reads `opts.stars` for its animals (2) and its surprise (3). `D.since(beat)` runs a surprise over the join of the song. | `player.js`, `kits/party.js` |
 | **A crowd that never clips** | Every person is filled with 4 cm points and compared with everybody and the scenery each half second of the song. Boxes and block centers miss a head going through a head. | `tools/party-crowd-check.cjs` |
 | **Hundreds of lanterns, balloons, sparks** | One model drawn many times in one call (`D.many(mesh, n)`, then `place(i, …)` each frame): 60 fps with 2,000 sparks. | `kits/party.js` |
+| **A bow to the ground, step by step** | A poses sheet with frames he does not need replaced: `kneel`, `bless` (hands on the floor), `peek` (forehead down), `sit` (a low standing bow). Cast entry `poses: { sheet: man-prostrate-poses }`; cue each person a breath after the priest. | `prostration` in `tools/char-variation.py`, set `fast-prayer` in `kits/clean-monday.js` |
+| **A halo of shining gold** | See-through light with a bright band that slides over it with time and as the head turns; the edge fades. | `haloLight` in `workshop/three/core.js`; try others on `workshop/three/dev/halo-workshop/` |

@@ -3149,6 +3149,282 @@ def roman_ruler(body="man", pose="idle", tunic="#f1ede2", toga="#6a2478", edge="
 for _n, _b in (("roman-ruler", "man"), ("roman-emperor", "man-beard")):
     for _p in ("idle", "walk"): MAKERS[f"{_n}-{_p}"] = lambda _b=_b, _p=_p: roman_ruler(_b, _p)
 
+# ---- What Is the Easter Vigil? (Dec 23, 2026) ----------------------------------------------------------------------
+def deacon_candle_poses():
+    """The deacon carrying the tall Easter candle beside him: his one-hand hold arm (both sleeve blocks at the shoulder, one more
+    sleeve and the hand) turned out to the side, so what he holds stands clear of his face, with a block of air beside the head.
+    The hand is painted #00ff00 (a lesson's `holds:` sets the candle there) and keeps its height through the bob and the steps."""
+    def out(frames):
+        made = []
+        for f in frames:
+            v = {(x, y, z): c for x, y, z, c in f}
+            for k in [k for k, c in v.items() if c == SKIN and k[0] >= 5 and k[2] <= 1]: v.pop(k)      # the hand that hung there
+            assert (5, 3, 2) in v                                         # joined to his own sleeve on every frame
+            v[(6, 3, 2)] = v[(5, 3, 2)]; v[(7, 3, 2)] = "#00ff00"
+            made.append([(*k, c) for k, c in v.items()])
+        return made
+    idle = way_tall_first(deacon()[3])
+    h, k, p, fs = as_sheet(idle, out(deacon("walk")[3]))
+    fs[11] = out([idle[0]])[0]
+    return h, k, p, fs
+
+
+MAKERS["deacon-candle-poses"] = deacon_candle_poses
+
+
+# ---- Clean Monday and Great Lent: the prostration (Dec 23, 2026) ---------------------------------------------------
+def prostration(name):
+    """A deep bow to the ground (How We Celebrate, "Clean Monday and Great Lent"): his poses sheet with frames he does not
+    need there replaced, so a cue can take him down and up again step by step: `kneel` is his own kneel frame, `bless` =
+    on his knees with his hands on the floor, `peek` = his forehead on the floor, `sit` = a low bow
+    from the waist, standing. Nothing is redrawn: his standing head, face and hair and his
+    body's back are turned over as they are, his lower legs are those of his kneel frame, each arm is his sleeves and ONE hand voxel.
+    In the two frames where he looks at the floor his eyes are dark brown, not the marker: nobody sees them, and the engine leaves him
+    still (its bob would push him through the floor)."""
+    if name == "man-beard": h, k, p, fs = man_beard_poses()
+    else: h, k, p, fs = read(f"{name}-poses")
+    if name == "child":                                                # a white shirt and black shoes, read as the markers (as in cross_hold)
+        fs = [[(x, y, z, {"#dddddd": "#ffcc99", "#111111": "#ffcccc"}.get(c, c)) for x, y, z, c in f] for f in fs]
+    fs = [[v for v in f if v[3] != INSIDE] for f in fs]
+    EYE, OFF, st, kn = "#0066ff", "#2b1a10", {v[:3]: v[3] for v in fs[0]}, {v[:3]: v[3] for v in fs[4]}
+    eyes = [q for q, c in st.items() if c == EYE]
+    cx, fy, chin = (min(e[0] for e in eyes) + max(e[0] for e in eyes)) // 2, min(e[1] for e in eyes), max(e[2] for e in eyes) - 1
+    kchin = max(q[2] for q, c in kn.items() if c == EYE) - 1
+    small = chin < 4                                                   # a child: a sleeve and a hand, one row less in the body
+    long_hair = (cx - 3, fy, chin) in st
+    hem = {"woman": DRESS, "child-girl": DRESS}.get(name)
+    sleeve = st[(cx - 2, fy + 1, chin - 1)]
+    robe = name == "east-priest"
+    legs = {q: c for q, c in kn.items() if q[2] == 0 and q[1] >= fy + 2 and c != HAIR}   # knees and feet stay where they are
+    back = max(q[1] for q in legs)
+    YC = back - (3 if small else 5)                                    # the chin's row; the crown is three farther
+
+    # 1. forehead on the floor: the whole man turned over, face down
+    f = {}
+    for (x, y, z), c in st.items():
+        r = z - chin
+        if r >= 0: f[(x, YC - r, y - fy)] = c                          # the head
+        elif c == HAIR: continue                                       # locks and tail: below
+        elif abs(x - cx) == 2 and r < -1: continue                     # his arms
+        elif r >= -(2 if small else 3): f[(x, YC - r, y - fy)] = hem if hem and c != SKIN else c      # the back (a belt seen from the side was one lone dark block)
+    for q, c in legs.items(): f[q] = c
+    hips = YC + (2 if small else 3)
+    body = hem or st.get((cx, fy + 1, chin - 2)) or sleeve
+    if robe: body = "#ffcc66"
+    for x in range(cx - 1, cx + 2):
+        for z in range(0, 3): f.setdefault((x, hips, z), body)
+        if not small:
+            f.setdefault((x, hips + 1, 1), body); f.setdefault((x, hips + 1, 2), body); f.setdefault((x, hips - 1, 2), body)
+        else: f.setdefault((x, hips + 1, 1), body)
+        f.setdefault((x, YC + 1, 2), body if not robe else "#ffcc66")
+    if long_hair:                                                      # her tail lies down on her back
+        for x in range(cx - 1, cx + 2):
+            for y in ((YC + 1, YC + 2) if not small else (YC + 1,)): f[(x, y, 2)] = HAIR      # level with her back, no bump (his note, Dec 23)
+    for s in (-1, 1):
+        # sleeve against the body, hand right under the sleeve: nothing meets only at a corner (a loose cube on the floor, Dec 23)
+        if small: f.pop((cx + 2 * s, YC + 1, 2), None)
+        else: f[(cx + 3 * s, YC + 1, 1)] = sleeve
+        f[(cx + 2 * s, YC + 1, 1)] = sleeve
+        f[(cx + (2 if small else 3) * s, YC + 1, 0)] = SKIN
+    down = [(*q, OFF if c == EYE else c) for q, c in f.items()]
+
+    # 0. a low bow, standing: the same head and back, up on his own feet, his arms hanging down before him
+    up, feet, bow = (1 if small else 2), {q[:2]: c for q, c in st.items() if q[2] == 0}, {}
+    for (x, y, z), c in f.items():
+        if (x, y, z) in legs or (z == 0 and y > YC) or (z <= 1 and y > YC and abs(x - cx) > 1) or (abs(x - cx) > 2 and y >= YC): continue
+        bow[(x, y, z + up)] = c
+    fz = min(y for _, y in feet)
+    for (x, y), c in feet.items():
+        bow[(x, y - fz + hips - 1, 0)] = c
+        for z in range(1, up + 1): bow.setdefault((x, y - fz + hips - 1, z), body)
+    for x in range(cx - 1, cx + 2):
+        for z in range(up, up + 2): bow.setdefault((x, hips, z), body); bow.setdefault((x, hips - 1, z), body)
+    for s in (-1, 1):
+        for z in range(up, up + 2): bow[(cx + 2 * s, YC + 1, z)] = sleeve
+        bow[(cx + 2 * s, YC + 1, up - 1)] = SKIN
+    shift = min(y for _, y in feet) - min(q[1] for q in bow if q[2] == 0)              # his feet do not move
+    bow = [(x, y + shift, z, OFF if c == EYE else c) for (x, y, z), c in bow.items()]
+
+    # 2. on the way: still on his knees, leaning over, both hands on the floor, his face to us
+    g = dict(legs)
+    kfy = min(q[1] for q, c in kn.items() if c == EYE)
+    fwd = 1 if small else 2
+    beard = name in ("man-beard", "east-priest")
+    for (x, y, z), c in kn.items():
+        if z >= kchin or (c == HAIR and z == kchin - 1 and (y > kfy or (beard and abs(x - cx) < 2))): g[(x, y - fwd, z)] = c
+    top = kchin                                                        # the chin's height
+    for x in range(cx - 1, cx + 2):
+        for y in range(kfy + 1 - fwd, kfy + 3):
+            for z in range(0 if y > kfy else 1, top): g.setdefault((x, y, z), body)
+    # The eyes keep the marker here, so they shine and blink, and the engine bobs him: it takes out one row (z 1) and lowers what is
+    # above it. So each arm stands straight down from the shoulder: sleeves, then the hand on the floor, and one sleeve goes in with the bob.
+    for s in (-1, 1):
+        y = kfy + 1 - fwd                                             # the shoulder's row
+        for z in range(1, top): g[(cx + 2 * s, y, z)] = sleeve
+        if small: g[(cx + 2 * s, y + 1, 1)] = sleeve                  # a child has one row of sleeve: this one stays beside the hand when he bobs
+        g[(cx + 2 * s, y, 0)] = SKIN                                  # the hand right under the sleeve, never a loose cube on the floor
+    lean = [(*q, c) for q, c in g.items()]
+
+    ly = min(0, min(v[1] for v in down + lean + bow)); lx = min(0, min(v[0] for v in down + lean + bow))
+    out = [list(q) for q in fs]
+    out[5], out[7], out[8] = bow, lean, down
+    return h, k, p, [[(x - lx, y - ly, z, c) for x, y, z, c in q] for q in out]
+
+
+def prostrate_still(name):
+    """His forehead on the floor as a figure of its own (a thumbnail, the checklist)."""
+    h, k, p, fs = prostration(name)
+    return h, k, p, [fs[8]] * len(fs)
+
+
+for _n in ("man", "man-beard", "woman", "child", "child-girl", "east-priest"):
+    MAKERS[f"{_n}-prostrate-poses"] = lambda _n=_n: prostration(_n)
+    MAKERS[f"{_n}-prostrate"] = lambda _n=_n: prostrate_still(_n)
+
+
+# ---- The Early Church: The Martyrs, Saint Perpetua (Dec 23, 2026) --------------------------------------------------
+def felicity():
+    """Saint Felicity of Carthage, Perpetua's friend: his veiled woman in a plain oat-colored tunic with a rope belt and a soft
+    green veil. Skin and hair stay his markers (each lesson picks them)."""
+    h, k, p, fs = woman_veil()
+    COLORS = {"#f4efe6": "#7fa590", DRESS: "#d9c296", SHOES: "#7a5232", BELT: "#8a5f38"}
+    return h, k, p, [[(x, y, z, COLORS.get(c, c)) for x, y, z, c in f] for f in fs]
+
+
+def perpetua_father():
+    """Perpetua's father, a Roman of Carthage: his bearded man in a white toga with a dark red band across it. Skin and hair stay
+    his markers (gray hair comes from the lesson's look)."""
+    BAND = "#8c2b3a"
+    return clergy(["#efe8d8", "#f6f1e4", "#f6f1e4", "#f6f1e4"], "#e3d9c2", beard=True, chest={(2, 3, 2): BAND, (3, 3, 1): BAND, (4, 3, 0): BAND})
+
+
+def perpetua_poses():
+    """saint-perpetua-idle on his whole pose sheet (the same colors on every frame), so she can point, kneel and sit."""
+    h, k, p, fs = read("woman-poses")
+    out = []
+    for f in fs:
+        top = head_at(f)[0]
+        out.append([(x, y, z, ("#e3b341" if z == top - 1 and y == 2 else "#e6d2a2" if (z >= top - 1 or y >= 5) else "#2b1d14")
+                     if c == HAIR else "#6b3fa0" if c in (DRESS, SHOES) else "#e3b341" if c == BELT else c)
+                    for x, y, z, c in f if c != INSIDE])
+    return h, k, p, out
+
+
+def perpetua_point():
+    """Saint Perpetua standing, one hand out to her side, pointing at the pitcher in the lesson's picture (sleeve and one hand)."""
+    h, k, p, idle = read("woman-idle")
+    f = [v for v in perpetua_poses()[3][1] if v[:3] != (5, 3, 1)] + [(5, 3, 1, "#6b3fa0"), (6, 3, 1, "#cccc99")]
+    return h, k, p, [f] * len(idle)
+
+
+MAKERS.update({"saint-perpetua-point": perpetua_point, "saint-felicity-idle": felicity, "perpetua-father-idle": perpetua_father,
+               "saint-perpetua-poses": perpetua_poses})
+
+
+# ---- The Early Church: The Council of Nicaea (Dec 23, 2026) ---------------------------------------------------------
+def early_bishop(kind="beard", pose="idle"):
+    """A bishop of the first centuries (the year 325): his man in a white tunic and a long bell-shaped vestment (marker #ffcc66, so each
+    lesson picks the color: `look: { chasuble }`), the bishop's white omophorion on the shoulders and down the front with red crosses,
+    bareheaded (the mitre came centuries later). Skin and hair stay his markers, or the old man's gray head. kind: beard, shaven or old.
+    The arms are plain, so every made pose works. The sleeves are never white: on the low idle frame they would blink."""
+    VEST, BAND, RED = "#ffcc66", SURPLICE, "#a3121c"
+    h, k, p, fs = clergy([SURPLICE, VEST, VEST, VEST], VEST, beard=kind == "beard", pose=pose)
+    if kind == "old": fs = _with_old_head(fs, beard_col="#e8e5de")
+    out = []
+    for f in fs:
+        top = head_at(f)[0] - 3                                      # the head's lowest layer
+        body = [v for v in f if v[2] < top and v[3] in (VEST, SURPLICE)]
+        front = min(v[1] for v in body if v[0] == 3)
+        def c_of(x, y, z, c):
+            if (x, y, z, c) not in body or not 2 <= x <= 4: return c
+            if z == top - 1: return RED if x == 3 and y > front else BAND
+            if y == front and z == top - 2: return RED if x == 3 else BAND
+            return BAND if x == 3 and y == front else c
+        out.append([(x, y, z, c_of(x, y, z, c)) for x, y, z, c in f])
+    return h, k, p, out
+
+
+def arius(pose="idle"):
+    """Arius, a priest of Alexandria: his bearded man in a plain gray-brown robe. A man like the others. (One color to the neck: a cream collar showed only when he breathed in.)"""
+    return clergy(["#6f6252", "#6f6252", "#6f6252", "#6f6252"], "#4a3a2a", beard=True, pose=pose)
+
+
+def athanasius(pose="idle"):
+    """Saint Athanasius as a young deacon of Alexandria: his man, no beard yet, a cream tunic, the deacon's long blue and gold stole over
+    one shoulder and down the front. Skin and hair stay his markers."""
+    h, k, p, fs = clergy(["#f0e6cc", "#f0e6cc", "#f0e6cc", "#f0e6cc"], "#c89a4a", pose=pose)
+    out = []
+    for f in fs:
+        top = head_at(f)[0] - 3; v = {(x, y, z): c for x, y, z, c in f}
+        front = min(y for (x, y, z) in v if x == 4 and z < top)
+        for (x, y, z), c in list(v.items()):
+            if x == 4 and z < top and c != SKIN and (y == front or z == top - 1): v[(x, y, z)] = "#e2b444" if z == 0 else "#2f5fae"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+for _k, _n in (("beard", "early-bishop"), ("shaven", "early-bishop-shaven"), ("old", "early-bishop-old")):
+    for _p in ("idle", "walk"): MAKERS[f"{_n}-{_p}"] = lambda k=_k, p=_p: early_bishop(k, p)
+def nicholas_free():
+    """His Saint Nicholas with empty hands (the gold left out), so that he can hold a candle."""
+    h, k, p, fs = MAKERS["saint-nicholas-idle"]()
+    return h, k, p, [[v for v in f if v[3] not in ("#f2c94c", "#e0b84a")] for f in fs]
+
+
+MAKERS["saint-nicholas-free-idle"] = nicholas_free
+
+
+ONE_ARM["candle"] = [(0, 0, 0), (0, 0, -1), (1, 0, -1)]     # the sleeve down, the fist out beside him with nothing over it: a candle in it burns under the chin line, away from the face
+
+
+def candle_fist(made, side):
+    """One arm holding a candle beside him, the other hanging (his arm's own 3 voxels, never longer). The lesson's set puts the candle in the fist. side: -1 his right hand, 1 his left."""
+    h, k, p, fs = made
+    return h, k, p, arms(fs, "candle" if side < 0 else None, "candle" if side > 0 else None)
+
+
+MAKERS["saint-nicholas-candle-idle"] = lambda: candle_fist(nicholas_free(), 1)
+MAKERS["athanasius-candle-idle"] = lambda: candle_fist(athanasius(), -1)
+MAKERS["early-bishop-riding-idle"] = lambda: seated_robe("early-bishop-old-idle", 2, [(0, 2), (0, 3), (6, 2), (6, 3)], [(x, y) for x in range(0, 7) for y in (2, 3, 4)])
+MAKERS.update({"arius-idle": arius, "arius-teach": lambda: (lambda m: (*m[:3], arms(m[3], "teach", "offer")))(arius()),
+               "athanasius-idle": athanasius, "athanasius-walk": lambda: athanasius("walk"),
+               "athanasius-teach": lambda: (lambda m: (*m[:3], arms(m[3], "teach", "offer")))(athanasius())})
+
+
+# ---- Constantine: the Church Set Free (Dec 23, 2026) ---------------------------------------------------------------
+def constantine(pose="idle"):
+    """The Emperor Constantine, after his pixel art `constantine`: his man, shaved and with short hair, in a robe that is purple from the
+    shoulders to the hem, with a small gold clasp for a belt, and a gold band with a red jewel low round his head (his hair shows above it)."""
+    h, k, p, fs = clergy(["#5f2d92", "#6b35a0", "#6b35a0", "#7a42b0"], "#6b35a0", pose=pose)
+    out = []
+    for f in fs:
+        v = {q[:3]: q[3] for q in f}
+        top, dx = head_at(f)
+        for (x, y, z) in list(v):
+            a = x - dx
+            if z == top - 1 and (a in (1, 5) or y in (2, 5)): v[(x, y, z)] = "#c0262d" if (a, y) == (3, 2) else GOLD
+        waist = max(z for (x, y, z), c in v.items() if c == "#6b35a0" and z <= 1)
+        for (x, y, z) in list(v):
+            if x == 3 and z == waist and v[(x, y, z)].startswith("#6b35a0"): v[(x, y, z)] = GOLD
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def constantine_white(pose="idle"):
+    """Constantine at his baptism: the same man without his crown, in the plain white robe of the newly baptized."""
+    return clergy(["#f8f6ee", "#fdfcf8", "#fdfcf8", "#ffffff"], "#efe8d6", pose=pose)
+
+
+def helena_free():
+    """Saint Helena with empty hands (his `saint-helena-idle` without her cross), to stand beside a big Cross."""
+    h, k, p, fs = MAKERS["saint-helena-idle"]()
+    return h, k, p, [[v for v in f if v[3].lower() != "#8a5a30"] for f in fs]
+
+
+MAKERS["saint-helena-free-idle"] = helena_free
+MAKERS.update({"constantine-voxel-idle": constantine, "constantine-voxel-walk": lambda: constantine("walk"),
+               "constantine-white-idle": constantine_white, "constantine-white-walk": lambda: constantine_white("walk")})
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

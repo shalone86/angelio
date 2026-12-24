@@ -1,0 +1,355 @@
+# "How We Celebrate" lesson 29, a 3D click-along (Dec 2026). It cuts away to a churchyard where last year's palms are burned, the ashes given
+# in a nave with the Stations, Adam in Eden, the icon of the Resurrection, a schoolyard, the church steps after Mass, and a Byzantine family's icon corner.
+# The prayer corner is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "What Is Ash Wednesday?"
+slug: what-is-ash-wednesday
+status: reviewed
+course: celebrate-3d
+number: 29
+excerpt: >-
+  Why do people wear a gray cross on their foreheads? Where the ashes come from, what they tell us, and how Lent begins. For kids.
+watch_id: what-is-ash-wednesday-3d
+seasons: [lent]
+kits: [christmas, believe, places-bible, places-world, jesse-tree, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mary, mercy, sacraments, healing-and-marriage, church-life, lent-easter, what-is-prayer, stations, ash-wednesday]
+kicker: How We Celebrate · Lent
+voice: { speaker: "qwen:presenter-woman", respell: { Pascha: Paska } }   # the Warm woman: one host for the whole series
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "What Is"
+  title: "Ash Wednesday?"
+  cam: [0.0, 0.12, 1.0]
+  zoom: 1.28
+  hero:
+    - { figure: child-idle, size: 1.8, pos: [-0.75, 0, 0], face: 0.2, ash: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a070", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+    - { kit: ash-dish, scale: 4.2, pos: [0.85, 0.0, 0.5] }
+    - { kit: dry-palm, scale: 2.4, pos: [0.62, 0.0, -0.45], face: 0.15 }
+    - { kit: dry-palm, scale: 2.1, pos: [1.35, 0.0, -0.4], face: -0.25 }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner-day
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child-girl, figure: child-girl-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#1a1214", eyes: "#2a1a10", skin: "#dcb488", dress: "#8a5ac0", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#f0b632", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4f9a48", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "Ash Wednesday", hidden: true }
+  away:
+    yard:
+      set: palm-ashes
+      cast:
+        y-priest: { body: man, figure: priest-cassock-idle, mark: priest, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        y-girl: { body: child-girl, figure: child-girl-idle, mark: girl, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#e8574a", shoes: "#3a2a20" } }
+        y-boy: { body: child, figure: child-idle, mark: boy, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#3f8a9a", shoes: "#3a2a20" } }
+        y-mom: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        y-dad: { body: man-beard, figure: man-beard-idle, mark: dad, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#8a5a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        y-gran: { body: woman, figure: old-woman-idle, mark: gran, pose: hold-one, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#c89060", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        y-old: { body: man, figure: old-man-idle, mark: old, pose: hands-back, poses: { sheet: old-man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        y-teen: { body: child, figure: child-idle, mark: teen, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8c030", shoes: "#3a2a20" } }
+    nave:
+      set: ash-nave
+      cast:
+        n-priest: { body: man, figure: priest-mass-idle, mark: priest-n, pose: hold-out, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#e2b888", chasuble: "#6b3fa0" } }
+        n-now: { body: child, figure: child-idle, mark: now, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        n-now2: { body: child, figure: child-idle, mark: now, hidden: true, ash: true, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        n-w1: { body: man, figure: old-man-idle, mark: wait-1, poses: { sheet: old-man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n-w2: { body: woman, figure: woman-idle, mark: wait-2, recolor: { "#3399cc": skin }, look: { hair: "#a86a34", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n-w3: { body: man-beard, figure: man-beard-idle, mark: wait-3, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#c8923a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n-d1: { body: woman, figure: woman-idle, mark: done-1, ash: true, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n-d2: { body: man, figure: man-idle, mark: done-2, ash: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8d8b0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        n-d3: { body: child-girl, figure: child-girl-idle, mark: done-3, ash: true, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#e87a9a", shoes: "#3a2a20" } }
+    eden:
+      set: eden-dawn
+      cast:
+        e-adam: { body: man, figure: adam-idle, mark: adam, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
+    risen:
+      set: resurrection-icon
+      cast:
+        jesus-i: { body: man-beard, figure: jesus-risen-orans, mark: risen, glow: "#fff2c0", glowAmount: 0.05, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        r-adam: { body: man, figure: adam-idle, mark: adam, pose: hold-out, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
+        r-eve: { body: woman, figure: eve-idle, mark: eve, pose: hold-wide, poses: { sheet: woman-poses }, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c68c5a", dress: "#b98b5a", belt: "#7a5532", shoes: "#c68c5a" } }
+        r-david: { body: man-beard, figure: king-david-idle, mark: l1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        r-solomon: { body: man-beard, figure: solomon-idle, mark: l2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        r-baptist: { body: man-beard, figure: john-baptist-idle, mark: l3, pose: hands-back, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#b07a4a" } }
+        r-moses: { body: grandfather, figure: moses-idle, mark: r1, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        r-isaiah: { body: man-beard, figure: isaiah-idle, mark: r2, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#c68c5a" } }
+        r-abraham: { body: grandfather, figure: abraham-idle, mark: r3, look: { eyes: "#2a1a10", skin: "#b88a5a" } }
+    school:
+      set: tower-yard
+      cast:
+        c-boy: { body: child, figure: child-idle, mark: boy-away, ash: true, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+        c-girl: { body: child-girl, figure: child-girl-idle, mark: builder, ash: true, eyes: sad, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#f0b632", shoes: "#3a2a20" } }
+        c-p1: { body: child, figure: child-idle, mark: pal-1, ash: true, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        c-p2: { body: child-girl, figure: child-girl-idle, mark: pal-2, ash: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#e87a9a", shoes: "#3a2a20" } }
+    steps:
+      set: ash-steps
+      cast:
+        t-nana: { body: woman, figure: old-woman-idle, mark: s1, ash: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        t-boy: { body: child, figure: child-idle, mark: s7, ash: true, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }
+        t-dad: { body: man, figure: man-idle, mark: s5, ash: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8e0d0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        t-work: { body: man-beard, figure: man-beard-idle, mark: s8, ash: true, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#e8a030", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        t-girl: { body: child-girl, figure: child-girl-idle, mark: s2, ash: true, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#5a9ad0", shoes: "#3a2a20" } }
+        t-mom: { body: woman, figure: woman-idle, mark: s4, ash: true, recolor: { "#3399cc": skin }, look: { hair: "#a86a34", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        t-old: { body: man, figure: old-man-idle, mark: s6, ash: true, poses: { sheet: old-man-poses }, pose: hands-back, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c090", shirt: "#7a3a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        t-aunt: { body: woman, figure: woman-idle, mark: s3, ash: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#a83a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    corner:
+      set: family-corner
+      cast:
+        b-pa: { body: man-beard, figure: man-beard-idle, mark: pa, recolor: { "#3399cc": skin }, look: { hair: "#6a3a1c", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b-ma: { body: woman, figure: woman-idle, mark: ma, recolor: { "#3399cc": skin }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        b-dau: { body: child-girl, figure: child-girl-idle, mark: dau, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", dress: "#6ab0d8", shoes: "#3a2a20" } }
+        b-son: { body: child, figure: child-idle, mark: son, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#f0b632", shoes: "#3a2a20" } }
+        b-gran: { body: woman, figure: old-woman-idle, mark: gran, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#f0c69a", dress: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The ashes
+  - id: lead-1
+    say: "Have you ever seen people with gray crosses on their foreheads? Those weren't smudges! It was Ash Wednesday, the first day of Lent for Roman Catholics, the Latin Church. So where do we get the ashes? An old Catholic encyclopedia says they are made"
+    cues:
+      - { at: 0, camera: dad, card: none, dad: think, kid: { head: up-left } }
+      - { at: Those weren't, camera: wide, dad: { pose: point, head: ahead }, kid: think }
+      - { at: the first day, dad: hands-back, kid: { pose: stand, head: ahead } }
+      - { at: So where do we, dad: { pose: think } }
+      - { at: An old Catholic, go: yard, camera: card, holds: { dry-1: y-girl, dry-2: y-boy, dry-3: y-dad, dry-4: y-gran, dry-5: y-teen } }
+
+  - id: quote-1
+    say: "by burning the remains of the palms"
+    quote: { cite: "Catholic Encyclopedia, Ash Wednesday", highlight: "the palms" }
+    cues:
+      - { at: 0, card: quote, y-mom: { head: left } }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: "Do you remember Palm Sunday, when we carry palms for Jesus? Many families keep them at home all year. Before Lent, they bring the old, dry palms back. They are burned, until all we have is soft gray ash."
+    pad: 2
+    cues:
+      - { at: 0, camera: wide, ease: 4 }
+      - { at: Many families, y-old: think, y-mom: { pose: hands-back, head: ahead } }
+      - { at: Before Lent, y-priest: hold-out, holds: { dry-1: y-priest }, y-girl: stand }
+      - { at: They are burned, light: ashes.fire, camera: bowl, ease: 5, holds: { dry-1: none }, y-priest: hands-back }
+      - { at: soft gray, light: ashes.ash }
+
+  - id: ashes
+    say: "What are the ashes made of? A birthday cake, old palms, or a rainy cloud?"
+    ask:
+      choose:
+        - { text: "A birthday cake", say: "A birthday cake" }
+        - { text: "Old palms", say: "old palms" }
+        - { text: "A rainy cloud", say: "a rainy cloud" }
+      answer: 2
+      recap: { say: "What are the ashes made of? A birthday cake, old palms, or a rainy cloud?", q: "What are the ashes made of?", cues: [{ at: 0, dad: hands-back }, { at: or a rainy, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: { pose: stand, head: ahead }, kid: { pose: think, head: ahead } }
+
+  # 2. Dust that God loves
+  - id: lead-2
+    say: "Old palms! At church, the priest draws a cross of ashes on each forehead. He may say, Remember that you are dust, and to dust you shall return. Dust? Is that all we are? No! Pope Francis said"
+    cues:
+      - { at: 0, camera: wide, dad: point, kid: stand }
+      - { at: At church, go: nave, camera: wide, holds: { ash-dish: n-priest }, n-w1: { head: left } }
+      - { at: Remember that, hide: [n-now], show: [n-now2] }
+      - { at: "Dust?", n-now2: { head: left } }
+      - { at: Pope Francis, camera: card, ease: 3 }
+
+  - id: quote-2
+    say: "we are dust loved by God"
+    quote: { cite: "Pope Francis, Ash Wednesday 2020", highlight: "loved by God" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: "Long ago, God made Adam from the dust of the ground, and gave him the breath of life. Our life is a gift from God! One day, our bodies will die. But we don't have to be afraid. Jesus promises to raise us up."
+    cues:
+      - { at: 0, go: eden, camera: wide, light: eden.breath }
+      - { at: from the dust, show: e-adam }
+      - { at: the breath of life, camera: near, ease: 5, e-adam: { head: up } }
+      - { at: Our life, e-adam: { head: up-left, pose: hold-out } }
+      - { at: One day, go: risen, camera: wide, light: icon.light, r-solomon: { head: right }, r-isaiah: { head: left } }
+
+  - id: life
+    say: "Who gave us the gift of life? God, a robot, or the wind?"
+    ask:
+      choose:
+        - { text: "God", say: "God" }
+        - { text: "A robot", say: "a robot" }
+        - { text: "The wind outside", say: "the wind" }
+      answer: 1
+      recap: { say: "Who gave us the gift of life? God, a robot, or the wind?", q: "Who gave us the gift of life?", cues: [{ at: 0, dad: pockets }, { at: or the wind, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: think, head: ahead } }
+
+  # 3. The change inside
+  - id: lead-3
+    say: "God! So is it enough just to wear the ashes? The Catechism says that Jesus wants something more. He wants"
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: So is it, dad: { pose: think, head: left } }
+      - { at: The Catechism, dad: { pose: point, head: ahead }, kid: hands-back }
+
+  - id: quote-3
+    say: "the conversion of the heart"
+    quote: { cite: "Catechism 1430", highlight: "the heart" }
+    cues:
+      - { at: 0, go: school, camera: card, card: quote, holds: { block: c-boy } }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: "Conversion means turning around, back to God. The ashes are on the outside. The change is on the inside! We say sorry. We help. We pray. And on this day, grown-ups fast. They eat just one full meal, with no meat."
+    cues:
+      - { at: 0, camera: wide, ease: 4 }
+      - { at: turning around, c-boy: { walk: boy-by, speed: 0.55 }, c-girl: { head: ahead } }
+      - { at: The change, c-boy: { head: down } }
+      - { at: We say sorry, holds: { block: c-girl }, c-girl: { pose: hold-low, eyes: normal }, c-boy: { pose: stand, head: ahead } }
+      - { at: We help, light: tower.build, holds: { block: none }, c-girl: stand }
+      - { at: We pray, c-p2: pray-standing, c-boy: pray-standing, c-girl: pray-standing }
+      - { at: this day, go: home, camera: wide, dad: { pose: hands-back, head: ahead }, kid: { pose: stand, head: ahead } }
+
+  - id: heart
+    say: "What does Jesus want to change most? Our shoes, our haircut, or our hearts?"
+    ask:
+      choose:
+        - { text: "Our shoes", say: "Our shoes" }
+        - { text: "Our haircut", say: "our haircut" }
+        - { text: "Our hearts", say: "our hearts" }
+      answer: 3
+      recap: { say: "What does Jesus want to change most? Our shoes, our haircut, or our hearts?", q: "What does Jesus want to change most?", cues: [{ at: 0, dad: stand }, { at: our haircut, kid: think }] }
+    cues:
+      - { at: 0, dad: pockets, kid: think }
+
+  # 4. Starting again
+  - id: lead-4
+    say: "Our hearts! That sounds hard. But we don't do it alone. The Catechism says"
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: But we don't, dad: { pose: point } }
+      - { at: The Catechism, go: steps, camera: card, holds: { school-bag: t-boy, tool-box: t-work, lunch-bag: t-girl } }
+
+  - id: quote-4
+    say: "God gives us the strength to begin anew."
+    quote: { cite: "Catechism 1432", highlight: "to begin anew" }
+    cues:
+      - { at: 0, card: quote, t-nana: { head: left } }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: "Begin anew means start again! So people go to work and to school, still wearing their crosses. It isn't for showing off. It quietly says, I belong to Jesus, and I am starting again. Byzantine Catholics start again too, but without ashes. Their Lent begins on a Monday. It's called Clean Monday!"
+    cues:
+      - { at: 0, camera: wide, ease: 4 }
+      - { at: So people go, t-work: { walk: off-r, speed: 0.75 }, t-boy: { walk: off-l, speed: 0.75 } }
+      - { at: and to school, t-dad: { walk: off-l2, speed: 0.75 } }
+      - { at: It isn't, t-aunt: { head: right }, t-mom: hands-back }
+      - { at: I belong, t-nana: pray-standing, t-girl: { head: up-left } }
+      - { at: Byzantine, go: corner, camera: wide }
+      - { at: start again too, b-pa: { pose: cross-east, head: ahead }, b-ma: cross-east, b-dau: cross-east, b-gran: cross-east }
+      - { at: Their Lent, b-pa: { pose: stand, head: down }, b-ma: { pose: stand, head: down }, b-dau: { pose: pray-standing, head: down }, b-son: { head: down }, b-gran: { pose: pray-standing, head: down } }
+
+  - id: monday
+    say: "True or false? Byzantine Catholics begin Lent with ashes."
+    ask:
+      choose:
+        - { text: "True", say: "True" }
+        - { text: "False", say: "false" }
+      answer: 2
+      recap: { say: "True or false? Byzantine Catholics begin Lent with ashes.", q: "True or false? Byzantine Catholics begin Lent with ashes.", cues: [{ at: 0, dad: think, kid: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }
+
+  - id: teach
+    say: "False! They start with Clean Monday. Now you're the teacher. Your class wants to know what Ash Wednesday tells us. Which sentence goes on the board? It's time to buy new hats, it's time to come back to God, or it's time to go to sleep?"
+    ask:
+      choose:
+        - { text: "It's time to buy new hats.", say: "It's time to buy new hats" }
+        - { text: "It's time to come back to God.", say: "it's time to come back to God" }
+        - { text: "It's time to go to sleep.", say: "it's time to go to sleep" }
+      answer: 2
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? God helps us to start again."
+        q: "True or false? God helps us to start again."
+        choose: ["True", "False"]
+        answer: 1
+        cues: [{ at: 0, dad: stand, kid: hands-back }, { at: start again, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: wave }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back, s2: sit }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+
+  - id: taught
+    say: "Your class learned it! You're a great teacher."
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: sit }
+      - { at: "You're a great", s1: wave }
+
+  - id: remember
+    say: "Let's remember! Five quick questions."
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: rug }, dad: stand, s1: stand, s2: sit }
+
+  - id: goodbye
+    say: "Great remembering! What would you like to start again with God? Tell him today. He loves you! See you next time!"
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: What would, dad: point, kid: think }
+      - { at: He loves, dad: wave, kid: wave }
+
+sources:
+  - { id: ence, label: "Catholic Encyclopedia: Ash Wednesday", url: "https://www.newadvent.org/cathen/01775b.htm" }
+  - { id: francis, label: "Pope Francis: Homily for Ash Wednesday, 2020", url: "https://www.vatican.va/content/francesco/en/homilies/2020/documents/papa-francesco_20200226_omelia-ceneri.html" }
+  - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P4A.HTM" }
+  - { id: piety, label: "Directory on Popular Piety and the Liturgy", url: "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html" }
+  - { id: usccb, label: "United States Conference of Catholic Bishops: What is Lent?", url: "https://www.usccb.org/prayer-worship/liturgical-year/lent" }
+  - { id: mci, label: "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): The Great Fast", url: "https://mci.archpitt.org/liturgy/Great_Fast.html" }
+
+claims:
+  - says: Ash Wednesday is the first day of Lent in the Latin Church. The ashes come from the palms of the Palm Sunday before.
+    in: [lead-1, quote-1, explain-1, ashes]
+    quotes:
+      - { from: piety, cite: Directory on Popular Piety 125, text: "In the Roman Rite, the beginning of the forty days of penance is marked with the austere symbol of ashes" }
+      - { from: ence, cite: "Catholic Encyclopedia, Ash Wednesday", text: "The ashes used in this ceremony are made by burning the remains of the palms blessed on the Palm Sunday of the previous year." }
+  - says: The priest marks each forehead with a cross of ashes and may say, Remember that you are dust, and to dust you shall return.
+    in: [lead-2, quote-2]
+    quotes:
+      - { from: ence, cite: "Catholic Encyclopedia, Ash Wednesday", text: "marks the forehead" }
+      - { from: francis, cite: "Pope Francis, Ash Wednesday 2020", text: "it reminds us that we are dust and to dust we shall return" }
+      - { from: francis, cite: "Pope Francis, Ash Wednesday 2020", text: "Yet we are dust loved by God" }
+    note: The other form is, "Repent, and believe in the Gospel" (lesson 22 uses it). In some places a deacon or another minister gives the ashes too.
+  - says: God made Adam from the dust of the ground and gave him the breath of life. Jesus will raise us up.
+    in: [explain-2, life]
+    quotes:
+      - { from: francis, cite: "Pope Francis, Ash Wednesday 2020", text: "to breathe into it the breath of life" }
+    note: Told in our own words from Genesis 2:7 and John 6:40.
+  - says: The ashes are an outward sign. Jesus wants our hearts to turn back to God.
+    in: [lead-3, quote-3, explain-3, heart]
+    quotes:
+      - { from: ccc, cite: CCC 1430, text: "the conversion of the heart, interior conversion" }
+      - { from: ccc, cite: CCC 1431, text: "a return, a conversion to God with all our heart" }
+  - says: Grown-ups fast on Ash Wednesday, one full meal and no meat.
+    in: [explain-3]
+    quotes:
+      - { from: usccb, cite: USCCB, text: "Ash Wednesday and Good Friday are obligatory days of fasting and abstinence for Catholics." }
+    note: In the Latin Church adults from 18 until 59 eat one full meal, and two smaller ones that together are less than a full meal are allowed. No meat from age 14. Children are not asked to go without food.
+  - says: God gives us the strength to start again.
+    in: [lead-4, quote-4, explain-4]
+    quotes:
+      - { from: ccc, cite: CCC 1432, text: "God gives us the strength to begin anew." }
+  - says: Byzantine Catholics begin the Great Fast on Clean Monday, without ashes.
+    in: [explain-4, monday, teach]
+    quotes:
+      - { from: mci, cite: The Great Fast, text: "The Great Fast begins on Monday of the seventh week before Pascha" }
+      - { from: mci, cite: The Great Fast, text: "The first day of the Fast, called Clean or Pure Monday" }
+    note: Ashes belong to the Roman Rite (Directory on Popular Piety 125). Some Eastern Catholic parishes near Latin ones have taken up the custom.

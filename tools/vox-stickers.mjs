@@ -170,6 +170,7 @@ export const PROCESSION_STICKERS = [
   { slug: "procession-town-car", kind: "town-car", name: "Town Car" },
   { slug: "procession-truck", kind: "truck", name: "Bakery Truck" },
   { slug: "procession-band-instruments", kind: "band-instruments", name: "Marching Band Instruments" },
+  { slug: "procession-church-lot", kind: "church-lot", name: "Church Parking Lot" },
 ];
 export const MATCH_STICKERS = [
   { slug: "match-lighthouse", kind: "lighthouse", name: "Lighthouse" },

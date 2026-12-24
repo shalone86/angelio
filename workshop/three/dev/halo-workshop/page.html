@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Halo workshop</title>
+<meta name="claude:search" content="A workshop for comparing nine glowing halo effects on 3D voxel saints, side by side: today's glow, a rainbow holographic shimmer, shining gold, rays, mosaic and more. Tap one to see it large, turn the figure, change the place, strength and speed, then save a pick or a note.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e4a52;--deep:#093940;--ink:#fdf8ea;--soft:#c3dedc;--pop:#ffe08a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:34px;line-height:1.05;margin:0 0 6px;font-weight:600}h2{font-size:24px;margin:32px 0 10px;font-weight:600}p{margin:0 0 14px;color:var(--soft);max-width:62ch}
+canvas{display:block;width:100%;border-radius:16px;background:var(--deep)}
+.top{display:grid;gap:18px}#big{aspect-ratio:4/3;touch-action:pan-y;cursor:grab}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:inherit;font-weight:500;color:var(--ink);background:#1a626b;border:0;border-radius:22px;min-height:44px;padding:8px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--pop);color:#3a2a08}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:var(--pop);color:#3a2a08}
+#name{font-size:26px;font-weight:600;margin:0;color:var(--ink)}
+label{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px;min-height:44px}input[type=range]{width:100%;accent-color:var(--pop);height:32px}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--deep);border:2px solid #2d7680;border-radius:14px;padding:10px 12px;min-height:76px;margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{padding:0 0 10px;border-radius:18px;background:var(--deep);text-align:center;overflow:hidden}.tile canvas{border-radius:0;aspect-ratio:1;margin-bottom:8px}.tile[aria-pressed=true]{background:var(--pop)}
+#saved{list-style:none;padding:0;margin:0}#saved li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2d7680;overflow-wrap:anywhere}
+#msg{min-height:26px;color:var(--pop);margin:6px 0 0}
+@media(min-width:840px){.top{grid-template-columns:1.25fr 1fr;align-items:start}.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile canvas{aspect-ratio:4/3}}
+</style></head><body><main>
+<h1>Halo workshop</h1><p>Tap a halo below to see it here. Drag the picture to turn the head: the shimmer moves with it.</p>
+<div class="top"><canvas id="big" aria-label="The chosen halo, large"></canvas>
+<div><p id="name"></p><p id="about"></p>
+<div class="row" id="who"></div><div class="row" id="where"></div>
+<label for="amt">Strength<input id="amt" type="range" min="0.4" max="1.6" step="0.05" value="1"></label>
+<label for="spd">Speed<input id="spd" type="range" min="0" max="2.5" step="0.1" value="1"></label>
+<textarea id="note" aria-label="A note" placeholder="A note, if you like"></textarea>
+<div class="row"><button class="go" id="pick">Pick this halo</button><button id="save">Save note only</button></div><p id="msg" role="status"></p></div></div>
+<h2>All nine, side by side</h2><div class="grid" id="grid"></div>
+<h2>Your picks and notes</h2><ul id="saved"><li>Nothing saved yet.</li></ul>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>/*CORE*/</script>
+<script>{
+const FIG=/*CELLS*/;
+const $=(i)=>document.getElementById(i), still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// each effect: gets d (0 middle, 1 edge), p (-1…1 across), q (in blocks), tilt (how it is turned), k (today's softness), gold
+const HALOS=[
+["glow","Today's glow","The halo in every lesson now: soft, see-through gold light.",""],
+["holo","Holographic","The rainbow shimmer of the Holographic cards in Saints Match, with their little glints.","float ph=p.x*.78+p.y*.58+tilt*1.3+t*.1; vec3 pr=rainbow(ph); col=mix(gold,pr*1.05+gold*.18,.8); float r1=h21(floor(q*3.)); float g=pow(max(0.,sin(r1*24.+tilt*6.5+t*1.6)),14.)*step(.55,r1); col+=(pr*.5+.6)*g; k*=1.08;"],
+["goldholo","Golden holographic","Mostly gold, with only a hint of rainbow sliding over it.","float ph=p.x*.5+p.y*.4+tilt*1.2+t*.09; vec3 pr=rainbow(ph); float b=pow(.5+.5*sin(ph*6.28+1.),2.); col=mix(gold,gold*(.6+pr*.75)+pr*.22,.3+.45*b); float r1=h21(floor(q*3.)); col+=vec3(1.,.95,.8)*pow(max(0.,sin(r1*24.+tilt*6.5+t*1.4)),18.)*step(.6,r1)*.7; k*=1.08; cover=.92;"],
+["shine","Shining gold","The metal shine of the soldiers' armor, but still made of light.","float e=(p.x+p.y*.7)*2.2+tilt*3.+t*.9; float s=pow(max(0.,cos(e)),10.); float b=smoothstep(-.5,1.,cos(e*.5+.6)); col=mix(vec3(.96,.66,.2),vec3(1.,.9,.52),b)+vec3(1.,.96,.82)*s*.75; k*=1.1+.25*s; cover=.98;"],
+["rays","Rays of light","Slow rays reach out past the edge of the halo.","float a=atan(p.y,p.x); float s=pow(.5+.5*cos(a*12.+t*.35),3.); col=gold+vec3(1.,.95,.75)*s*.35; k*=.85+.4*s;"],
+["ripple","Rings of light","Gentle rings of light move outward from the head.","float w=pow(.5+.5*cos(length(p)*11.-t*1.8),4.); col=gold+vec3(1.,.96,.78)*w*.4; k*=.8+.5*w;"],
+["stars","Twinkling stars","Small stars come and go in the gold.","vec2 c=floor(q*2.); float r1=h21(c); vec2 f=abs(fract(q*2.)-.5); float tw=pow(max(0.,sin(t*1.3+r1*40.)),8.)*step(.5,r1); float st=step(min(f.x,f.y),.13)*step(max(f.x,f.y),.42); col=gold+vec3(1.,1.,.92)*tw*st*1.1; k*=.95+.5*tw*st;"],
+["mosaic","Gold mosaic","Little gold tiles like the walls of an old church. Each one catches the light in turn.","vec2 c=floor(q*3.); vec2 f=fract(q*3.); float r1=h21(c),r2=h21(c+7.3); float edge=step(.1,f.x)*step(.1,f.y); float g=pow(max(0.,cos(tilt*5.+t*.8+r1*6.28)),6.); col=mix(vec3(.94,.66,.2),vec3(1.,.88,.5),r2)+vec3(1.,.95,.75)*g*.6; col*=mix(.72,1.,edge); k*=1.2; cover=.98;"],
+["pearl","Pearl","Soft pink, sky blue and gold drift through it, like a seashell.","float n=sin(p.x*3.1+t*.4+sin(p.y*2.7-t*.3)*1.4)+sin(p.y*3.6-t*.35+tilt*2.); vec3 a=vec3(1.,.78,.84),b=vec3(.72,.88,1.); col=mix(gold,mix(a,b,.5+.5*sin(n*1.7)),.62)+.04; k*=1.1; cover=.92;"]];
+const VS="varying vec3 vP;varying vec3 vN;varying float vT;void main(){vP=position;vN=normal;vec4 w=modelMatrix*vec4(position,1.);vec3 n=normalize(mat3(modelMatrix)*vec3(0.,0.,1.));vec3 v=normalize(cameraPosition-w.xyz);vT=n.x*1.45+n.y*1.15+(v.x+v.y)*.35;gl_Position=projectionMatrix*viewMatrix*w;}";
+const mats=HALOS.map(([,,,fx])=>new THREE.ShaderMaterial({uniforms:{mid:{value:new THREE.Vector2()},r:{value:1},V:{value:1},t:{value:0},amt:{value:1}},transparent:true,depthWrite:false,premultipliedAlpha:true,vertexShader:VS,fragmentShader:`uniform vec2 mid;uniform float r,V,t,amt;varying vec3 vP;varying vec3 vN;varying float vT;
+vec3 rainbow(float x){return .52+.48*cos(6.28318*(x+vec3(0.,.33,.67)));}
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+void main(){vec2 p=(vP.xy-mid)/r,q=(vP.xy-mid)/V+20.5;float cover=.72,tilt=vT,d=clamp(length(p)/1.15,0.,1.);
+float k=mix(.78,.3,smoothstep(.35,1.,d))*(abs(vN.z)>.5?1.:.8);vec3 gold=mix(vec3(1.,.95,.68),vec3(1.,.82,.36),d),col=gold;${fx}
+k=clamp(k*amt,0.,1.3);gl_FragColor=vec4(col*k,min(1.,k*cover));}`}));
+const rayMat=new THREE.ShaderMaterial({uniforms:{t:{value:0},amt:{value:1}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:"varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"uniform float t,amt;varying vec2 u;void main(){float d=length(u),a=atan(u.y,u.x),s=pow(.5+.5*cos(a*12.+t*.35),4.)*(.75+.25*sin(a*5.-t*.5));float k=s*smoothstep(1.,.35,d)*.55*amt;gl_FragColor=vec4(vec3(1.,.88,.5)*k,k);}"});
+const glow=(color,size)=>new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShaderMaterial({uniforms:{color:{value:new THREE.Color(color)},amt:{value:1},push:{value:0}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:"varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:"uniform vec3 color;uniform float amt;varying vec2 u;void main(){float a=pow(max(0.,1.-length(u-.5)*2.),2.2)*amt;gl_FragColor=vec4(color*a,a);}"}));
+// the places, painted in blocks
+const PLACES={day:["Sunny day",(x,w,h)=>{const s=w/64,b=(c,a,y,m,n)=>{x.fillStyle=c;x.fillRect(a*s,y*s,m*s,n*s)};for(let y=0;y<48;y++)b(`hsl(${200-y*.2} 72% ${56+y*.6}%)`,0,y,64,1.1);b("#fff",6,9,14,3);b("#fff",9,6,7,3);b("#fff",44,14,13,3);b("#fff",47,11,6,3);b("#7fb069",0,34,64,14);b("#6ea058",0,32,18,3);b("#6ea058",40,31,24,4);b("#ecd9a8",0,41,64,7)}],
+church:["In church",(x,w,h)=>{const s=w/64;for(let y=0;y<48;y+=4)for(let a=-4;a<64;a+=8){x.fillStyle=["#8a7a66","#94846e","#80715e"][(a*3+y*5+9)%3>>0]||"#8a7a66";x.fillRect((a+(y/4%2)*4)*s,y*s,7.7*s,3.7*s)}for(const c of [10,54])for(let y=4;y<30;y++)for(let a=-5;a<5;a++){if(y<9&&Math.hypot(a+.5,y-9)>5)continue;x.fillStyle=Math.abs(a+.5)>4||y>28?"#4a3c30":["#c8303a","#2f5fae","#e2b444","#3f8a6a"][(a*a+y*3+c)%4];x.fillRect((c+a)*s,y*s,s*1.05,s*1.05)}x.fillStyle="#6b2a30";x.fillRect(0,41*s,w,7*s)}],
+night:["At night",(x,w,h)=>{const s=w/64;for(let y=0;y<48;y++){x.fillStyle=`hsl(${232-y*.3} 52% ${11+y*.35}%)`;x.fillRect(0,y*s,w,s*1.1)}for(let i=0;i<46;i++){x.fillStyle=i%5?"#cfd8ff":"#fff2b8";x.fillRect((i*37%64)*s,(i*23%30)*s,s*.6,s*.6)}x.fillStyle="#22304f";x.fillRect(0,37*s,w,11*s);x.fillStyle="#2c3c4e";x.fillRect(0,42*s,w,6*s)}],
+heaven:["Bright clouds",(x,w,h)=>{const s=w/64;for(let y=0;y<48;y++){x.fillStyle=`hsl(${42-y*.2} 90% ${84+y*.2}%)`;x.fillRect(0,y*s,w,s*1.1)}for(let i=0;i<14;i++){x.fillStyle=i%2?"#fff":"#fdf3df";x.fillRect((i*23%60-6)*s,(26+i*7%18)*s,(14+i%4*3)*s,4*s)}}]};
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,30),tex={};
+for(const k in PLACES){const c=document.createElement("canvas");c.width=512;c.height=384;PLACES[k][1](c.getContext("2d"),512,384);tex[k]=new THREE.CanvasTexture(c);tex[k].magFilter=THREE.NearestFilter}
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(6.4,4.8),new THREE.MeshBasicMaterial({map:tex.day}));wall.position.set(0,.95,-2.6);scene.add(wall);
+const hemi=new THREE.HemisphereLight("#fff4e0","#8a7a70",.75),sun=new THREE.DirectionalLight("#fff0d4",.6);sun.position.set(2,4,5);scene.add(hemi,sun);
+const {voxFigure}=LessonCore,turn=new THREE.Group();scene.add(turn);const figs={};
+for(const k in FIG){const f=voxFigure(THREE,FIG[k].cells,k,1,false,{},{halo:true,glow,eyes:FIG[k].look.eyes,hair:FIG[k].look.hair}),hs=[];
+ f.group.traverse((o)=>{if(o.isMesh&&o.material.uniforms&&o.material.uniforms.mid)hs.push(o)});
+ for(const o of hs){o.userData.u=o.material.uniforms;const u=o.userData.u,rp=new THREE.Mesh(new THREE.PlaneGeometry(1,1),rayMat);o.geometry.computeBoundingBox();rp.scale.setScalar(u.r.value*3.9);rp.position.set(u.mid.value.x,u.mid.value.y,o.geometry.boundingBox.min.z-.02);rp.renderOrder=1;rp.visible=false;o.parent.add(rp);o.userData.rays=rp}
+ figs[k]={f,hs};f.group.visible=false;const ex=FIG[k].cells[0].filter((c)=>c[3]===FIG[k].look.eyes).map((c)=>c[0]);f.group.position.x=-(Math.min(...ex)+Math.max(...ex))/2*(f.V||.15);turn.add(f.group)}
+const st={halo:1,who:"jesus",where:"day",yaw:0,drag:0,t:0};
+const gl=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}),dpr=Math.min(2,devicePixelRatio||1);gl.setPixelRatio(1);
+function draw(cv,i,big,time){const w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const s=gl.getSize(new THREE.Vector2());if(s.x!==w||s.y!==h)gl.setSize(w,h,false);
+ const F=figs[st.who];for(const k in figs)figs[k].f.group.visible=k===st.who;const m=mats[i],amt=+$("amt").value;
+ for(const o of F.hs){const u=o.userData.u;o.material=m;m.uniforms.mid.value.copy(u.mid.value);m.uniforms.r.value=u.r.value;m.uniforms.V.value=u.r.value/3.5;m.uniforms.t.value=time;m.uniforms.amt.value=amt;o.userData.rays.visible=HALOS[i][0]==="rays"}
+ rayMat.uniforms.t.value=time;rayMat.uniforms.amt.value=amt;
+ turn.rotation.y=(big?st.yaw:0)+Math.sin(time*.55)*.3;wall.material.map=tex[st.where];const n=st.where==="night";hemi.intensity=n?.42:.75;sun.intensity=n?.25:.6;
+ cam.aspect=w/h;cam.position.set(0,LOOK+.1,big?3.15:3.3);cam.lookAt(0,LOOK,0);cam.updateProjectionMatrix();gl.render(scene,cam);cv.getContext("2d").drawImage(gl.domElement,0,0,w,h)}
+const LOOK=.9;
+const grid=$("grid"),tiles=HALOS.map(([id,name],i)=>{const b=document.createElement("button"),c=document.createElement("canvas"),s=document.createElement("span");b.className="tile";s.textContent=name;b.append(c,s);b.onclick=()=>{st.halo=i;ui();if(innerWidth<840)$("big").scrollIntoView({behavior:still?"auto":"smooth",block:"center"})};grid.append(b);return{b,c,on:false}});
+const io=new IntersectionObserver((es)=>{for(const e of es){const x=tiles.find((q)=>q.c===e.target);if(x)x.on=e.isIntersecting;else bigOn=e.isIntersecting}});let bigOn=true;tiles.forEach((x)=>io.observe(x.c));io.observe($("big"));
+const row=(el,items,key)=>{for(const [k,n] of items){const b=document.createElement("button");b.textContent=n;b.dataset.k=k;b.onclick=()=>{st[key]=k;ui()};$(el).append(b)}};
+row("who",[["jesus","Jesus"],["mary","The Virgin Mary"],["perpetua","Saint Perpetua"]],"who");row("where",Object.entries(PLACES).map(([k,v])=>[k,v[0]]),"where");
+function ui(){$("name").textContent=HALOS[st.halo][1];$("about").textContent=HALOS[st.halo][2];tiles.forEach((x,i)=>x.b.setAttribute("aria-pressed",i===st.halo));for(const k of["who","where"])for(const b of $(k).children)b.setAttribute("aria-pressed",b.dataset.k===st[k]);dirty=true}
+let dirty=true,last=0,n=0,down=null;$("big").onpointerdown=(e)=>{down=[e.clientX,st.yaw];$("big").setPointerCapture(e.pointerId)};$("big").onpointermove=(e)=>{if(down){st.yaw=Math.max(-1.1,Math.min(1.1,down[1]+(e.clientX-down[0])*.008));dirty=true}};$("big").onpointerup=$("big").onpointercancel=()=>{down=null};
+if(still)$("spd").value=0;$("amt").oninput=()=>{dirty=true};addEventListener("resize",()=>{dirty=true});
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);if(now-last<30)return;last=now;const sp=+$("spd").value;if(!sp&&!dirty)return;st.t+=dt*sp;n++;
+ try{figs[st.who].f.pose("stand",1,null,st.t)}catch(e){}
+ if(bigOn||dirty)draw($("big"),st.halo,true,st.t);tiles.forEach((x,i)=>{if(dirty||(x.on&&(i+n)%3===0))draw(x.c,i,false,st.t)});dirty=false}
+ui();requestAnimationFrame(frame);window.HALO_ST=st;
+let db=null;const msg=$("msg");
+function put(kind){const v=$("note").value.trim();if(kind==="note"&&!v){msg.textContent="Type a note first.";return}if(!db){msg.textContent="This can't be saved in this view. Open the page signed in.";return}msg.textContent="Saving…";
+ db.doc("notes/n"+Date.now()).set({kind,halo:HALOS[st.halo][0],name:HALOS[st.halo][1],text:v,strength:+$("amt").value,speed:+$("spd").value,who:st.who,place:st.where,at:Date.now()}).then(()=>{$("note").value="";msg.textContent=kind==="pick"?"Picked. Claude can read it now.":"Saved. Claude can read it now."},()=>{msg.textContent="Could not save. Try again."})}
+$("pick").onclick=()=>put("pick");$("save").onclick=()=>put("note");
+if(window.claude&&claude.use)claude.use("db").then((d)=>{db=d;if(!d)return;d.collection("notes").onSnapshot((s)=>{const ul=$("saved");ul.textContent="";const rows=s.docs.map((x)=>({id:x.id,d:x.data()||{}})).sort((a,b)=>(b.d.at||0)-(a.d.at||0));if(!rows.length){const li=document.createElement("li");li.textContent="Nothing saved yet.";ul.append(li)}
+ for(const r of rows){const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("button");a.textContent=(r.d.kind==="pick"?"Picked: ":"Note on ")+(r.d.name||"")+(r.d.text?". "+r.d.text:"");b.textContent="Delete";b.onclick=()=>db.doc("notes/"+r.id).delete().catch(()=>{msg.textContent="Could not delete."});li.append(a,b);ul.append(li)}},()=>{})}).catch(()=>{});
+}</script></body></html>

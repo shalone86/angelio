@@ -1,0 +1,357 @@
+# "How We Celebrate" lesson 31, a 3D click-along (Dec 2026): the Easter Vigil. It cuts away to the new fire in a Latin churchyard, the dark church,
+# the creation of the world, the Red Sea, the Gloria, a Baptism, Holy Communion, and Pascha at a Byzantine church (the walk round it, and the bright church inside).
+# The prayer corner at night is home base and Mom is the host, as in every lesson of the series. No intro or outro. Computer voice.
+title: "What Is the Easter Vigil?"
+slug: what-is-the-easter-vigil
+status: reviewed
+course: celebrate-3d
+number: 31
+excerpt: >-
+  It's the holiest night of the year! A new fire in the dark, the story of how God saves us, Baptism, and the light of the risen Jesus. For kids.
+watch_id: what-is-the-easter-vigil-3d
+seasons: [easter]
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, icon-screen, church-walk, lent-easter, mary, hail-mary, party, party-celebrate, stations, ash-wednesday, easter-vigil-night]
+kicker: How We Celebrate · Easter
+voice: { speaker: "qwen:presenter-woman", respell: { Pascha: Paska } }   # the Warm woman: one host for the whole series
+music: { song: holy-god, volume: 0.08 }
+thumb:
+  bg: ["#6b1420", "#b8323a", "#ffe2a0"]
+  lead: "What Is the"
+  title: "Easter Vigil?"
+  cam: [0.0, 0.1, 1.0]
+  zoom: 1.4
+  hero:
+    - { kit: easter-candle-stand, scale: 1.25, pos: [0.72, 0, 0] }
+    - { figure: child-girl-idle, size: 1.3, pos: [-0.55, 0, 0.1], face: 0.45, recolor: { "#3399cc": skin }, look: { hair: "#9a4a22", eyes: "#2a1a10", skin: "#f4cda6", dress: "#f7f4ec", belt: "#e8b83a", shoes: "#3a2a20" } }
+    - { kit: hand-candle, scale: 1.4, pos: [-0.03, 0.07, 0.72] }
+
+images:
+  picture: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: vigil-corner
+  cast:
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }   # Mom teaches the whole series (the cue name is dad)
+    kid: { body: child-girl, figure: child-girl-idle, mark: rug, recolor: { "#3399cc": skin }, look: { hair: "#9a4a22", eyes: "#2a1a10", skin: "#f4cda6", dress: "#3f8fa8", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8b83a", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#6a3c20", eyes: "#2a1a10", skin: "#c89060", dress: "#e8574a", shoes: "#3a2a20" } }
+  props:
+    vase: { kit: flower-vase, mark: table }
+    icon: { kit: picture-frame, mark: icon, image: picture }
+    board: { kit: chalkboard, mark: board, title: "The Vigil", hidden: true }
+  away:
+    yard:
+      set: vigil-yard
+      cast:
+        pri-y: { body: man, figure: priest-mass-idle, mark: priest-f, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        dea-y: { body: man, figure: deacon-idle, poses: { sheet: deacon-candle-poses }, mark: deacon-f, pose: hold-one, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        jo-y: { body: man-beard, figure: man-beard-idle, mark: from-1, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gma-y: { body: woman, figure: old-woman-idle, mark: from-2, pose: hold-low, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ben-y: { body: child, figure: child-idle, mark: from-3, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }
+        ana-y: { body: woman, figure: woman-idle, mark: from-4, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        tom-y: { body: man-beard, figure: man-beard-idle, mark: from-5, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        eva-y: { body: woman, figure: woman-idle, mark: from-6, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        max-y: { body: child, figure: child-idle, mark: from-7, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#c83a3a", shoes: "#3a2a20" } }
+        mia-y: { body: child-girl, figure: child-girl-idle, mark: from-8, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5aa0", shoes: "#3a2a20" } }
+    dark:
+      set: vigil-dark
+      cast:
+        dea-d: { body: man, figure: deacon-idle, poses: { sheet: deacon-candle-poses }, mark: carry, pose: hold-one, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        pri-d: { body: man, figure: priest-mass-idle, mark: behind, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        jo-d: { body: man-beard, figure: man-beard-idle, mark: t1n, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ben-d: { body: child, figure: child-idle, mark: t2n, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }
+        mia-d: { body: child-girl, figure: child-girl-idle, mark: t3n, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5aa0", shoes: "#3a2a20" } }
+        eva-d: { body: woman, figure: woman-idle, mark: t4n, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gpa-d: { body: man, figure: old-man-idle, mark: u1n, pose: hold-out, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ana-d: { body: woman, figure: woman-idle, mark: u2n, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        max-d: { body: child, figure: child-idle, mark: u3n, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#c83a3a", shoes: "#3a2a20" } }
+        kim-d: { body: woman, figure: woman-idle, mark: u4n, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a5a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    make:
+      set: vigil-creation
+      cast: {}
+    sea:
+      set: vigil-sea
+      cast:
+        moses-r: { body: grandfather, figure: moses-idle, mark: walk-1, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        r1: { body: man-beard, figure: joseph-idle, mark: walk-2, recolor: { "#b8863b": "#7a5a3a", "#3f6b4a": "#c8a878" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#b07a4a" } }
+        r2: { body: woman, figure: woman-veil-idle, mark: walk-3, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        r3: { body: child, figure: samuel-idle, mark: walk-4, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#b07a4a" } }
+        r4: { body: woman, figure: woman-veil-idle, mark: walk-5, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#7a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        r5: { body: man-beard, figure: joseph-idle, mark: walk-6, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        r6: { body: woman, figure: woman-veil-idle, mark: walk-7, recolor: { "#f4efe6": "#4a7a5a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#c89a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    gloria:
+      set: vigil-gloria
+      cast:
+        ora-g: { body: man, figure: priest-mass-orans, mark: altar-near, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        sv1-g: { body: child, figure: server-idle, mark: ring-l, pose: hold-one, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        sv2-g: { body: child, figure: server-idle, mark: ring-r, pose: hold-one, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090" } }
+        leo-g: { body: child, figure: child-idle, mark: sing-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        mia-g: { body: child-girl, figure: child-girl-idle, mark: sing-5, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5aa0", shoes: "#3a2a20" } }
+        tom-g: { body: man-beard, figure: man-beard-idle, mark: sing-1, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        eva-g: { body: woman, figure: woman-idle, mark: sing-3, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        kim-g: { body: woman, figure: woman-idle, mark: sing-4, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a5a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        sam-g: { body: man, figure: man-idle, mark: sing-6, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    font:
+      set: vigil-font
+      cast:
+        pri-f: { body: man, figure: priest-mass-idle, mark: priest, pose: hold-out, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        kit-f: { body: child, figure: child-idle, mark: kid, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#b08a48", eyes: "#2a1a10", skin: "#ecc4a0", shirt: "#f7f4ec", shoes: "#3a2a20" } }
+        bev-f: { body: woman, figure: woman-idle, mark: next, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#b08a48", eyes: "#2a1a10", skin: "#ecc4a0", dress: "#f7f4ec", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        zoe-f: { body: woman, figure: woman-idle, mark: fam-1, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#b8703a", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#c88a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        lia-f: { body: child-girl, figure: child-girl-idle, mark: fam-3, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+        tom-f: { body: man-beard, figure: man-beard-idle, mark: fam-4, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ben-f: { body: child, figure: child-idle, mark: fam-5, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }
+        gma-f: { body: woman, figure: old-woman-idle, mark: fam-6, pose: hold-low, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    table:
+      set: vigil-communion
+      cast:
+        pri-c: { body: man, figure: priest-mass-idle, mark: priest-c, pose: hold-out, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", chasuble: "#f4f1e8" } }
+        kit-c: { body: child, figure: child-idle, mark: receiver, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#b08a48", eyes: "#2a1a10", skin: "#ecc4a0", shirt: "#f7f4ec", shoes: "#3a2a20" } }
+        bev-c: { body: woman, figure: woman-idle, mark: next-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#b08a48", eyes: "#2a1a10", skin: "#ecc4a0", dress: "#f7f4ec", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        tom-c: { body: man-beard, figure: man-beard-idle, mark: next-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    round:
+      set: pascha-walk
+      cast:
+        byz-w: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest-w, pose: hold-close, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        sam-w: { body: man, figure: man-idle, mark: w1, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        kim-w: { body: woman, figure: woman-idle, mark: w2, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a5a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gma-w: { body: woman, figure: old-woman-idle, mark: w3, pose: hold-low, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        leo-w: { body: child, figure: child-idle, mark: w4, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        jo-w: { body: man-beard, figure: man-beard-idle, mark: w5, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ben-w: { body: child, figure: child-idle, mark: w6, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }
+        ana-w: { body: woman, figure: woman-idle, mark: w7, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+      props:
+        church-p: { kit: open-church, model: church-byzantine, mark: church, warm: true }
+        house-1p: { kit: model, model: town-house-cottage, mark: house-l, lit: true, warm: true, colors: { wall: "#e8d8b8", roof: "#a8503a", door: "#3f6b4a" } }
+        house-2p: { kit: model, model: town-house-corner, mark: house-r, lit: true, warm: true, colors: { wall: "#c8d4dc", roof: "#5a5a72", door: "#8a3a3a" } }
+    bright:
+      set: pascha-bright
+      cast:
+        byz-b: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest-b, pose: hold-close, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        ana-b: { body: woman, figure: woman-idle, mark: in1, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        jo-b: { body: man-beard, figure: man-beard-idle, mark: in2, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        ben-b: { body: child, figure: child-idle, mark: in3, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8782e", shoes: "#3a2a20" } }
+        gma-b: { body: woman, figure: old-woman-idle, mark: in4, pose: hold-low, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a4a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        kim-b: { body: woman, figure: woman-idle, mark: in5, pose: hold-low, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3a5a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        sam-b: { body: man, figure: man-idle, mark: in6, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#5a6a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        leo-b: { body: child, figure: child-idle, mark: in7, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        tom-b: { body: man-beard, figure: man-beard-idle, mark: in8, pose: hold-out, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The new fire, and the light of Christ
+  - id: lead-1
+    say: "It's the night before Easter, and it's dark outside. But these families are not in bed. They're going to church, for the holiest night of the whole year! At the Easter Vigil, the Church sings an old, joyful song. It says"
+    cues:
+      - { at: 0, camera: dad, card: none, light: yard.fire, dad: hands-back, kid: { head: up-left } }
+      - { at: and it's dark, dad: point }
+      - { at: But these, go: yard, camera: come, holds: { great: dea-y, taper-1: jo-y, taper-2: gma-y, taper-3: ben-y, taper-4: ana-y, taper-5: tom-y, taper-6: eva-y, taper-7: max-y }, jo-y: { walk: by-1, speed: 0.85 }, gma-y: { walk: by-2, speed: 0.85 }, ben-y: { walk: by-3, speed: 0.85 }, ana-y: { walk: by-4, speed: 0.85 }, tom-y: { walk: by-5, speed: 0.85 }, eva-y: { walk: by-6, speed: 0.85 }, max-y: { walk: by-7, speed: 0.85 }, mia-y: { walk: by-8, speed: 0.85 } }
+      - { at: At the Easter, camera: fire, ease: 5 }
+
+  - id: quote-1
+    say: "O truly blessed Night"
+    quote: { cite: "Catechism 647", highlight: "blessed Night" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: "A vigil means staying awake to keep watch. Look! The priest blesses a new fire, and lights the great Easter candle. They carry it into the dark church and sing, The light of Christ! One candle lights another, until the whole church glows."
+    cues:
+      - { at: Look, pri-y: bless, ben-y: { head: right }, max-y: { head: left } }
+      - { at: and lights, pri-y: hold-out, light: yard.great }
+      - { at: They carry, go: dark, camera: enter, light: dark.spread, holds: { lumen: dea-d, light-5: jo-d, light-6: ben-d, light-7: mia-d, light-8: eva-d, light-9: gpa-d, light-10: ana-d, light-11: max-d, light-12: kim-d }, dea-d: { walk: carry-go, speed: 0.5 }, pri-d: { walk: behind-go, speed: 0.5 } }
+      - { at: One candle, camera: glow, ease: 5 }
+
+  - id: watch
+    say: "What does a vigil mean? Eating a big lunch, going on a trip, or staying awake to keep watch?"
+    ask:
+      choose:
+        - { text: "Eating a big lunch", say: "Eating a big lunch" }
+        - { text: "Going on a trip", say: "going on a trip" }
+        - { text: "Staying awake to keep watch", say: "staying awake to keep watch" }
+      answer: 3
+      recap: { say: "What does a vigil mean? Eating a big lunch, going on a trip, or staying awake to keep watch?", q: "What does a vigil mean?", cues: [{ at: 0, dad: hands-back }, { at: going on a trip, s1: think }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: stand, kid: { pose: think, head: ahead } }]
+
+  # 2. The long story of God's love
+  - id: lead-2
+    say: "Staying awake to keep watch! Now everyone sits down and listens. The Bible tells the long story of God's love for us. Where does the story start? The Catechism says that the readings"
+    cues:
+      - { at: 0, camera: wide, dad: wave, kid: stand }
+      - { at: Now everyone, dad: hands-back, kid: { pose: sit, head: up-left } }
+      - { at: Where does, dad: think }
+      - { at: The Catechism, dad: point, light: creation.light }
+
+  - id: quote-2
+    say: "begin with the creation account"
+    quote: { cite: "Catechism 281", highlight: "creation" }
+    cues:
+      - { at: 0, go: make, camera: begin, card: quote, light: [creation.bang, creation.earth] }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: "The creation account is the story of how God made the world! Then we hear how God opened the sea, and set his people free. Story after story, God keeps his promises. Then the bells ring, and everyone sings Glory to God! And at last comes the best news of all. Jesus is risen!"
+    cues:
+      - { at: 0, camera: alive, ease: 5, light: creation.life }
+      - { at: the world, light: sea.part }
+      - { at: Then we hear, go: sea, camera: high, moses-r: { walk: go-1, speed: 0.75 }, r1: { walk: go-2, speed: 0.75 }, r2: { walk: go-3, speed: 0.75 }, r3: { walk: go-4, speed: 0.75 }, r4: { walk: go-5, speed: 0.75 }, r5: { walk: go-6, speed: 0.75 }, r6: { walk: go-7, speed: 0.75 } }
+      - { at: Story after, camera: near, ease: 5 }
+      - { at: Then the bells, go: gloria, camera: sing, light: vigil.lights, holds: { bell-1: sv1-g, bell-2: sv2-g } }
+      - { at: And at last, camera: joy, ease: 5 }
+
+  - id: first
+    say: "Which story comes first at the Easter Vigil? How God made the world, a lost puppy, or a pirate ship?"
+    ask:
+      choose:
+        - { text: "How God made the world", say: "How God made the world" }
+        - { text: "A lost puppy", say: "a lost puppy" }
+        - { text: "A pirate ship", say: "a pirate ship" }
+      answer: 1
+      recap: { say: "Which story comes first at the Easter Vigil? How God made the world, a lost puppy, or a pirate ship?", q: "Which story comes first at the Easter Vigil?", cues: [{ at: 0, dad: think }, { at: or a pirate, s2: hands-back }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: think, head: ahead } }]
+
+  # 3. Baptism, and our promises
+  - id: lead-3
+    say: "How God made the world! Then something wonderful happens. People come to be baptized! And all of us who are already baptized hold our candles, for what the Catechism calls"
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: stand }
+      - { at: Then something, go: font, camera: font, light: font.pour, holds: { vow-1: zoe-f, vow-3: lia-f, vow-4: tom-f, vow-5: ben-f, vow-6: gma-f } }
+      - { at: And all of us, light: font.vows }
+
+  - id: quote-3
+    say: "the renewal of baptismal promises"
+    quote: { cite: "Catechism 1254", highlight: "baptismal promises" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: "To renew means to make new again. We say no to sin, and yes to God the Father, the Son, and the Holy Spirit. I do believe! Then, at Holy Communion, Jesus gives us his own Body and Blood. What a night!"
+    cues:
+      - { at: 0, camera: vows, ease: 5, lia-f: { head: right }, gma-f: { head: right } }
+      - { at: We say no, lia-f: { head: ahead }, gma-f: { head: ahead } }
+      - { at: "Then, at Holy", go: table, camera: receive, holds: { host: pri-c } }
+
+  - id: renew
+    say: "What do we renew at the Easter Vigil? Our library books, our baptismal promises, or our bicycles?"
+    ask:
+      choose:
+        - { text: "Our library books", say: "Our library books" }
+        - { text: "Our baptismal promises", say: "our baptismal promises" }
+        - { text: "Our bicycles", say: "our bicycles" }
+      answer: 2
+      recap: { say: "What do we renew at the Easter Vigil? Our library books, our baptismal promises, or our bicycles?", q: "What do we renew at the Easter Vigil?", cues: [{ at: 0, dad: stand, kid: think }, { at: or our bicycles, s1: arms-crossed }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: think, kid: { pose: hands-back, head: ahead } }]
+
+  # 4. Pascha in the East
+  - id: lead-4
+    say: "Our baptismal promises! Byzantine Catholics go to church that night, too. The church is dark. Everyone takes a candle, walks around the church, and stops at the closed doors. The priest knocks with his cross, and the doors open! They sing"
+    cues:
+      - { at: 0, camera: wide, dad: wave, kid: wave }
+      - { at: Byzantine Catholics, go: round, camera: round, holds: { hc: byz-w, pw1: sam-w, pw2: kim-w, pw3: gma-w, pw4: leo-w, pw5: jo-w, pw6: ben-w, pw7: ana-w }, byz-w: { walk: priest-door, speed: 0.95 }, sam-w: { walk: go1, speed: 0.88 }, kim-w: { walk: go2, speed: 0.88 }, gma-w: { walk: go3, speed: 0.88 }, leo-w: { walk: go4, speed: 0.88 }, jo-w: { walk: go5, speed: 0.88 }, ben-w: { walk: go6, speed: 0.88 }, ana-w: { walk: go7, speed: 0.88 } }
+      - { at: and stops, camera: doors, ease: 4 }
+      - { at: The priest knocks, byz-w: hold-high }
+      - { at: with his cross, byz-w: hold-close }
+      - { at: and the doors, light: [church-p.doors, church-p.glow, round.flood], byz-w: { pose: hold-close, walk: priest-out, speed: 0.5 } }
+
+  - id: quote-4
+    say: "This is the day of Resurrection! Let us be illumined by the feast!"
+    quote: { cite: "Christ – Our Pascha 235", highlight: "Let us be illumined" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: "Illumined means filled with light. Christ is risen! Indeed he is risen! In the East and in the West, it's the same good news. Jesus is alive, and his light is stronger than the dark."
+    cues:
+      - { at: 0, go: bright, camera: enter, holds: { hcb: byz-b, pb1: ana-b, pb2: jo-b, pb3: ben-b, pb4: gma-b, pb5: kim-b, pb6: sam-b, pb7: leo-b, pb8: tom-b }, ana-b: { walk: at1, speed: 0.8 }, jo-b: { walk: at2, speed: 0.8 }, ben-b: { walk: at3, speed: 0.8 }, gma-b: { walk: at4, speed: 0.8 }, kim-b: { walk: at5, speed: 0.8 }, sam-b: { walk: at6, speed: 0.8 }, leo-b: { walk: at7, speed: 0.8 }, tom-b: { walk: at8, speed: 0.8 } }
+      - { at: Christ is risen, camera: bright, ease: 5 }
+
+  - id: light
+    say: "True or false? At the Easter Vigil, we wait in the dark for the light of Christ."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+      recap: { say: "True or false? At the Easter Vigil, we wait in the dark for the light of Christ.", q: "True or false? At the Easter Vigil, we wait in the dark for the light of Christ.", cues: [{ at: 0, dad: pockets }, { at: for the light, s2: stand }] }
+    cues: [{ at: 0, go: home, camera: wide, dad: hands-back, kid: { pose: think, head: ahead } }]
+
+  - id: teach
+    say: "It's true! Now you're the teacher. Your class wants to know, what is the Easter Vigil? Which sentence goes on the board? A night to watch cartoons, a night when church is closed, or the night we wait for the risen Jesus?"
+    ask:
+      choose:
+        - { text: "A night to watch cartoons.", say: "A night to watch cartoons" }
+        - { text: "A night when church is closed.", say: "a night when church is closed" }
+        - { text: "The night we wait for the risen Jesus.", say: "the night we wait for the risen Jesus" }
+      answer: 3
+      write: board
+      hold: 4.2
+      recap:
+        say: "True or false? The Easter Vigil is at lunchtime."
+        q: "True or false? The Easter Vigil is at lunchtime."
+        choose: ["True", "False"]
+        answer: 2
+        cues: [{ at: 0, dad: think, kid: hands-back }, { at: at lunchtime, s2: hands-back }]
+      then: { kid: reach, s1: wave, s2: stand }
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand, kid: { walk: board-side } }
+      - { at: Your class, camera: class, show: [board, s1, s2], kid: { pose: stand, head: ahead }, s1: hands-back }
+      - { at: Which sentence, camera: board, s1: think, kid: { head: up } }
+
+  - id: taught
+    say: "Your class learned it! You're a great teacher."
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, s1: arms-crossed, s2: hands-back }
+      - { at: "You're a great", s2: stand, s1: wave }
+
+  - id: remember
+    say: "Let's remember! Five quick questions."
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: by-board }, dad: stand, s1: { walk: recall-a }, s2: sit }
+
+  - id: goodbye
+    say: "Great remembering! Tonight, when it gets dark, light a candle with a grown-up and say, Christ is risen! See you next time!"
+    cues:
+      - { at: 0, camera: end, dad: stand, kid: { pose: stand, head: ahead }, s1: stand }
+      - { at: Tonight, dad: point, kid: hands-back }
+      - { at: Christ is risen, dad: wave, kid: wave }
+
+sources:
+  - { id: ccc-a, label: "Catechism of the Catholic Church (647)", url: "https://www.vatican.va/archive/ENG0015/__P1S.HTM" }
+  - { id: ccc-b, label: "Catechism of the Catholic Church (281)", url: "https://www.vatican.va/archive/ENG0015/__P19.HTM" }
+  - { id: ccc-c, label: "Catechism of the Catholic Church (1254)", url: "https://www.vatican.va/archive/ENG0015/__P3K.HTM" }
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", file: sources-local/ugcc-catechism.txt, url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf" }
+  - { id: mci, label: "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Pascha", url: "https://mci.archpitt.org/liturgy/Pascha.html" }
+  - { id: ency, label: "Catholic Encyclopedia: Holy Saturday", url: "https://www.newadvent.org/cathen/07424a.htm" }
+  - { id: bells, label: "The Vatican: the bells of Saint Peter's Basilica", url: "https://www.vatican.va/content/vatican/en/ra/campane.html" }
+
+claims:
+  - says: "On the night before Easter the Church keeps the Easter Vigil: a new fire, the Easter candle, and its light passed from candle to candle."
+    in: [lead-1, quote-1, explain-1, watch, light]
+    quotes:
+      - { from: ccc-a, cite: "Catechism 647", text: "O truly blessed Night" }
+      - { from: ency, cite: "Holy Saturday", text: "This vigil opened with the blessing of the new fire, the lighting of lamps and candles and of the paschal candle" }
+  - says: "The readings begin with the creation of the world. The crossing of the sea (Exodus 14, told in our own words) is read too. At the Gloria the bells ring."
+    in: [lead-2, quote-2, explain-2, first]
+    quotes:
+      - { from: ccc-b, cite: "Catechism 281", text: "begin with the creation account" }
+      - { from: bells, cite: "The bells of Saint Peter's", text: "the singing of the Gloria during the Easter Vigil" }
+  - says: "People are baptized at the Vigil, and the baptized renew the promises of their Baptism."
+    in: [lead-3, quote-3, explain-3, renew]
+    quotes:
+      - { from: ccc-c, cite: "Catechism 1254", text: "the Church celebrates each year at the Easter Vigil the renewal of baptismal promises" }
+      - { from: ency, cite: "Holy Saturday", text: "The vigil of Easter was especially devoted to the baptism of catechumens" }
+  - says: "Byzantine Catholics walk around the church with candles, the priest opens the doors with his hand cross, and they go into the bright church singing."
+    in: [lead-4, quote-4, explain-4]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 235", text: "leave the church with lit candles and process three times around the" }
+      - { from: cop, cite: "Christ – Our Pascha 235", text: "knocking with his hand-cross" }
+      - { from: cop, cite: "Christ – Our Pascha 235", text: "This is the day of Resurrection! Let us be illumined by the feast!" }
+      - { from: mci, cite: Pascha, text: "a procession makes its way from the darkened church to the church's front doors" }
+      - { from: mci, cite: Pascha, text: "The faithful enter the church, now brilliantly lit" }
+    note: Byzantine Catholics also keep a vigil on Holy Saturday (Vespers with the Liturgy of Saint Basil, with many readings). This lesson shows Paschal Matins, in the night.

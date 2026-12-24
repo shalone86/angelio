@@ -13,7 +13,16 @@ export const FRONT_Z = 34;
 export const CHURCH_STOP_Z = FRONT_Z - 20;
 // The parish church's solid walls (road.js draws it with its doors at the church's z): 19 to each side of the road's
 // middle, from just in front of the doors (pillars) back 26. The runner can't walk into it; the steps in front are fine.
-export const CHURCH = { halfW: 41, front: 0.7, back: 50 }; // his church, 2.5 times a house (town-houses.js CHURCH_SCALE)
+export const CHURCH = { halfW: 41, front: 0.7, back: 50 }; // his big churches (town-houses.js CHURCHES), 90 voxels across
+/** The hall inside the church doors (road.js draws it): the column walks this far in. */
+export const CHURCH_HALL = 16;
+/** How long the ending takes: the column walks up the road, narrows to fit the doors and goes in (his note, Dec 23: the players
+ * clipped through the church at the end). */
+export const ARRIVE_T = 3.4;
+/** Where the front of the column is, `t` seconds into the ending: from FRONT_Z to CHURCH_HALL - 2 inside the doors. */
+export const arrivalZ = (t) => { const k = Math.min(1, t / (ARRIVE_T - 0.4)); return FRONT_Z - (k * (2 - k)) * (FRONT_Z - (CHURCH_STOP_Z - CHURCH_HALL + 2)); };
+/** Where each helper waits at the end: beside the doors, out of the column's way (blue on the left, red or one helper on the right). */
+export const HELPER_END_X = 15;
 export const CREW_R = 2.2;
 /** Where a lone helper starts: beside the column's front corner, not in front of its middle where the cross and banners hid it. */
 export const RUNNER_START_X = 14;
@@ -478,7 +487,7 @@ export function tick(g, dt) {
     g.procX = Math.abs(pdx) <= maxProcStep ? LANE_X[1] : g.procX + Math.sign(pdx) * maxProcStep;
     const plans = [];
     for (const c of g.runners) {
-      const dx = (c.side === "blue" ? -4 : c.side === "red" ? 4 : 0) - c.x;
+      const dx = (c.side === "blue" ? -HELPER_END_X : HELPER_END_X) - c.x;
       const dz = CHURCH_STOP_Z + CHURCH.front + CREW_R + 1 - c.z; // on the steps in front of the doors
       const d = Math.hypot(dx, dz);
       if (d > 1) {
@@ -487,13 +496,13 @@ export function tick(g, dt) {
         c.dir = Math.atan2(dx, dz);
       } else {
         c.moving = false;
-        c.dir = Math.PI;
+        c.dir = Math.atan2(-c.x, 0.6); // turned toward the doors and the column going in
       }
     }
     walkRunners(g, step, plans);
     for (const c of g.runners) { outOfChurch(g, c); }
     turnRunners(g, step);
-    if (g.arriveT >= 2.2) {
+    if (g.arriveT >= ARRIVE_T) {
       g.over = true;
       g.won = g.candles > 0;
       events.push({ type: "end", won: g.won, score: g.score, reason: "finish" });
