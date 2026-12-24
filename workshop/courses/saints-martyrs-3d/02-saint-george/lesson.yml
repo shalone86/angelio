@@ -66,7 +66,7 @@ stage:
       set: dragon-lake
       cast:
         george-l: { body: man, figure: saint-george-idle, poses: { sheet: saint-george-cross-poses }, mark: george-in, hidden: true, recolor: { "#9ea6b2": "#a8b2bf" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
-        princess: { body: woman, figure: esther-idle, mark: princess, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        princess: { body: woman, figure: esther-idle, mark: princess, recolor: { "#e0b84a": "#e9ba42" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
       props:
         dragon: { kit: dragon-spot, mark: dragon }
         pony: { kit: parish-pony, mark: pony }

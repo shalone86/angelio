@@ -250,3 +250,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Tears only at a moment the words make sad: the poor cried while the words said only that the ruler was angry (Dec 23).
 - A thing somebody holds stays in the hands: before a pose changes (`stand`), take the thing away or keep `hold-out` (Lucy's money bag floated, Dec 23).
 - Rulers of Rome wear a gold laurel wreath and a purple toga (`roman-ruler-idle`, bearded `roman-emperor-idle`), not a plain colored shirt (Dec 23).
+- Crowns shine like metal too, not only armor: `recolor: { "#e0b84a": "#e9ba42" }` (his note to Kids Catechism 1, Dec 23).
