@@ -29,9 +29,8 @@
 
 ## His Catechism songs as sing-alongs (Dec 24, 2026)
 
-**Status:** "Who Are the Saints?" and "The Sign of the Cross" are live. "God Created It All" is built on
-branch `claude/zen-newton-8qjmg8`, not live.
-**Next step:** he listens to it, then it goes live, then the next song in the left column.
+**Status:** "Who Are the Saints?", "The Sign of the Cross" and "God Created It All" are live. "Jesus Teaches God Is Love" is next (his pick).
+**Next step:** build it on branch `claude/zen-newton-8qjmg8`, he listens, then it goes live.
 
 ![Who Are the Saints? as call and echo](../img/songbook-call-and-echo.png)
 
