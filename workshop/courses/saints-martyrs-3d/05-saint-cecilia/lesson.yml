@@ -1,0 +1,264 @@
+# Brave Martyrs 5: Cecilia of Rome. A house in Rome, her wedding, Valerian's baptism, the crowns of flowers, heaven, the choir today.
+# An animated life story like saints-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# Cecilia, Valerian and Tiburtius were real martyrs; the rest is in the old story of the fifth century, and the lesson says so.
+title: Saint Cecilia, Who Sang to God
+slug: saint-cecilia-of-rome
+status: draft
+course: saints-martyrs-3d
+number: 5
+excerpt: >-
+  At her wedding, Cecilia sang to God in her heart. Meet the patron saint of music! For kids.
+watch_id: saint-cecilia-of-rome
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, party, party-live, soldiers, saints, brave-martyrs]
+kicker: Brave Martyrs · Saint 5
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    cecilia: { speaker: "qwen:mary-magdalene", speed: 0.95 }
+    valerian: { speaker: "qwen:saint-lawrence", speed: 1.0 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a1a3a", "#c8543a", "#ffd9a0"]
+  lead: "Saint"
+  title: "Cecilia"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-cecilia-idle, size: 1.75, pos: [0, 0, 0.1], look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.2, 0, 0.1], face: 0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4f9a48", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8b83a", shoes: "#5a3b26" } }
+stage:
+  set: cecilia-house
+  cast:
+    cecilia: { body: woman, figure: saint-cecilia-idle, mark: cecilia, recolor: { "#f0c040": none, "#fff5c8": none }, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+    father: { body: man-beard, figure: joseph-idle, mark: valerian, recolor: { "#b8863b": "#e8dcc0", "#3f6b4a": "#8a2f3a" }, look: { hair: "#6a625c", eyes: "#2a1a10", skin: "#d8a878" } }
+    angel: { body: man, figure: angel-halo-pray, mark: angel, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+    valerian: { body: man, figure: lawrence-deacon-idle, mark: valerian-in, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+  away:
+    wedding:
+      set: cecilia-wedding
+      cast:
+        cecilia-w: { body: woman, figure: saint-cecilia-idle, mark: cecilia, recolor: { "#f0c040": none, "#fff5c8": none }, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        valerian-w: { body: man, figure: lawrence-deacon-idle, mark: groom, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        band-1: { body: man-beard, figure: joseph-idle, mark: band-1, pose: hold-low, recolor: { "#b8863b": "#2f7a6a", "#3f6b4a": "#d8a040" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b98050" } }
+        band-2: { body: man-beard, figure: joseph-idle, mark: band-2, pose: hold-low, recolor: { "#b8863b": "#a8542e", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        g1: { body: woman, figure: woman-veil-idle, mark: g1, recolor: { "#f4efe6": "#c86a4a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#7a4a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        g2: { body: man-beard, figure: joseph-idle, mark: g2, recolor: { "#b8863b": "#e8dcc0", "#3f6b4a": "#8a2f3a" }, look: { hair: "#6a625c", eyes: "#2a1a10", skin: "#d8a878" } }
+        g3: { body: child-girl, figure: child-girl-idle, mark: g3, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", dress: "#e8b83a", shoes: "#5a3b26" } }
+        g4: { body: woman, figure: woman-veil-idle, mark: g4, recolor: { "#f4efe6": "#6aa0b8" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#d8b070", belt: "#3a2a20", shoes: "#3a2a20" } }
+        g5: { body: child, figure: child-idle, mark: g5, recolor: { "#3399cc": "#a8703e" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#5a8a5a", shoes: "#5a3b26" } }
+    font:
+      set: cecilia-font
+      cast:
+        pope: { body: man-beard, figure: early-bishop-old-idle, mark: b1, look: { eyes: "#2a1a10", skin: "#d8a878", chasuble: "#e0b84a" } }
+        valerian-b: { body: man, figure: lawrence-deacon-idle, mark: c1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        w1-b: { body: man-beard, figure: joseph-idle, mark: w1, recolor: { "#b8863b": "#5a7a8a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        w2-b: { body: woman, figure: woman-veil-idle, mark: w2, recolor: { "#f4efe6": "#d8c8a0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#8a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        w3-b: { body: old-man, figure: old-man-idle, mark: w3, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        cecilia-h: { body: woman, figure: saint-cecilia-idle, mark: martyr, halo: add, recolor: { "#f0c040": none, "#fff5c8": none }, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        valerian-h: { body: man, figure: lawrence-deacon-idle, mark: h1, pose: pray-standing, halo: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        lucy-h: { body: woman, figure: saint-lucy-idle, mark: h3, pose: pray-standing, halo: true, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+    choir:
+      set: choir-church
+      cast:
+        player: { body: woman, figure: woman-idle, mark: organist, pose: hold-out, recolor: { "#3399cc": "#a8703e" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#3f6a9a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        c1: { body: child-girl, figure: child-girl-idle, mark: c1, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8b83a", shoes: "#5a3b26" } }
+        c2: { body: child, figure: child-idle, mark: c2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#5a3b26" } }
+        c3: { body: child-girl, figure: child-girl-idle, mark: c3, recolor: { "#3399cc": "#e8c090" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#d8609a", shoes: "#5a3b26" } }
+        c4: { body: man, figure: man-idle, mark: c4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#7a3a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        c5: { body: woman, figure: woman-idle, mark: c5, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#3f8a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        c6: { body: old-man, figure: old-man-idle, mark: c6, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        organ: { kit: choir-organ, mark: organ }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. A girl in Rome
+  - id: lead-1
+    say: >-
+      Long ago, in the city of Rome, there lived a young woman named Cecilia. Her family was rich and important. An old story says that Cecilia had loved Jesus ever since she was little. She promised her whole heart to him!
+    cues:
+      - { at: 0, camera: wide, card: none, father: arms-crossed, cecilia: hands-back }
+      - { at: An old story, cecilia: pray-standing }
+      - { at: She promised, camera: crowns, father: hands-back }
+
+  - id: rome-q
+    say: "Where did Cecilia live? On a ship, in Rome, or in the desert?"
+    ask:
+      choose:
+        - { text: "On a ship", say: "On a ship" }
+        - { text: "In Rome", say: "in Rome" }
+        - { text: "In the desert", say: "in the desert" }
+      answer: 2
+      recap: { say: "Where did Cecilia live? On a ship, in Rome, or in the desert?", q: "Where did Cecilia live?" }
+    cues: []
+
+  # 2. The song in her heart
+  - id: lead-2
+    say: >-
+      In Rome! Her parents chose a husband for her, and there was a big wedding. The musicians played, and everybody was happy. But Cecilia was singing a different song. The old story says that she sang in her heart, to God! It's just like the Bible says,
+    cues:
+      - { at: 0, go: wedding, camera: wide, holds: { tambourine: band-1, hand-drum: band-2 }, valerian-w: hands-back, g2: hands-back, g1: stand, g4: arms-crossed }
+      - { at: But Cecilia, camera: song, cecilia-w: pray-standing }
+      - { at: she sang in, light: song.heart }
+
+  - id: quote-1
+    say: >-
+      singing and playing to the Lord in your hearts.
+    quote: { cite: "Ephesians 5:19", highlight: "in your hearts" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      You can do that, too. You can sing to God out loud. Or you can sing quietly in your heart, and God hears every word!
+    cues:
+      - { at: 0, cecilia-w: stand, g3: { head: left } }
+
+  - id: heart-q
+    say: "Where did Cecilia sing to God at her wedding? On the roof, in a boat, or in her heart?"
+    ask:
+      choose:
+        - { text: "On the roof", say: "On the roof" }
+        - { text: "In a boat", say: "in a boat" }
+        - { text: "In her heart", say: "in her heart" }
+      answer: 3
+      recap: { say: "Where did Cecilia sing to God at her wedding? On the roof, in a boat, or in her heart?", q: "Where did Cecilia sing to God at her wedding?" }
+    cues: []
+
+  # 3. The crowns of flowers
+  - id: lead-3
+    say: >-
+      In her heart! Her husband was named Valerian, and he didn't know Jesus yet. Cecilia told him, An angel of God watches over me. And Valerian said, I want to see the angel! So he went to Pope Urban, and he was baptized. And when Valerian came home, he saw the angel! The old story says that the angel gave them two crowns, made of roses and lilies.
+    voices: { "An angel of": cecilia, "I want to see": valerian }
+    cues:
+      - { at: 0, go: wedding, camera: song, cecilia-w: { head: right }, valerian-w: hands-back }
+      - { at: And Valerian said, valerian-w: hold-wide, cecilia-w: stand }
+      - { at: So he went, go: font, camera: near, valerian-b: pray-standing, pope: hold-out, holds: { jug1: pope } }
+      - { at: and he was, light: font.pour }
+      - { at: And when Valerian, go: home, camera: wide, hide: father, valerian: { walk: valerian }, cecilia: hands-back }
+      - { at: he saw, show: angel, valerian: hands-back }
+      - { at: The old story, camera: crowns, valerian: pray-standing, cecilia: pray-standing }
+      - { at: the angel gave, light: crowns.come }
+
+  - id: crown-q
+    say: "What did the angel give to Cecilia and Valerian? Two crowns of flowers, two bags of gold, or two white horses?"
+    ask:
+      choose:
+        - { text: "Two crowns of flowers", say: "Two crowns of flowers" }
+        - { text: "Two bags of gold", say: "two bags of gold" }
+        - { text: "Two white horses", say: "two white horses" }
+      answer: 1
+      recap: { say: "What did the angel give to Cecilia and Valerian? Two crowns of flowers, two bags of gold, or two white horses?", q: "What did the angel give to Cecilia and Valerian?" }
+    cues: []
+
+  # 4. Her house became a church
+  - id: lead-4
+    say: >-
+      Crowns of flowers! Cecilia and Valerian helped the poor. But the rulers were against the Christians. They had Valerian killed, and later they had Cecilia killed, too. Someone who dies for Jesus is called a martyr. Now they are with Jesus in heaven. The old story says that Cecilia gave her house to be a church. And today, there is still a church of Saint Cecilia in Rome!
+    cues:
+      - { at: 0, cecilia: stand, valerian: hands-back }
+      - { at: Someone who, go: heaven, camera: wide, cecilia-h: pray }
+      - { at: The old story, cecilia-h: stand, camera: card }
+
+  - id: house-q
+    say: "What did Cecilia's house become? A church, a shop, or a school?"
+    ask:
+      choose:
+        - { text: "A church", say: "A church" }
+        - { text: "A shop", say: "a shop" }
+        - { text: "A school", say: "a school" }
+      answer: 1
+      recap: { say: "What did Cecilia's house become? A church, a shop, or a school?", q: "What did Cecilia's house become?" }
+    cues: []
+
+  - id: music
+    say: >-
+      A church! And because Cecilia sang to God in her heart, she is the patron saint of music. That means that singers and musicians ask her to pray for them. When we sing in church, we sing to God, just like Cecilia!
+    cues:
+      - { at: 0, go: choir, camera: wide, c4: hands-back, c6: hands-back }
+      - { at: That means, camera: organ, light: choir.notes }
+      - { at: When we sing, camera: wide, c1: hold-wide, c5: hands-back }
+
+  - id: organ-q
+    say: >-
+      Tap the organ!
+    ask:
+      tap: organ.organ
+      q: Tap the organ!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Saint Cecilia is the patron saint of music."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: organ, c1: stand }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Cecilia's feast is November 22. Today, you can sing a song to God, out loud or in your heart. Saint Cecilia, pray for us!
+    cues:
+      - { at: 0, camera: wide, c2: hands-back }
+      - { at: Saint Cecilia pray, c1: wave, c2: wave, c3: wave, c5: wave }
+
+sources:
+  - { id: eph5, label: "New American Bible (vatican.va): Ephesians 5", url: "https://www.vatican.va/archive/ENG0839/__P10C.HTM" }
+  - { id: cathen, label: "Catholic Encyclopedia: St. Cecilia", url: "https://www.newadvent.org/cathen/03471b.htm" }
+  - { id: vnews, label: "Vatican News: St. Cecilia, Virgin and Martyr", url: "https://www.vaticannews.va/en/saints/11/22/st--cecilia--virgin-and-martyr-in-the-cemitery-of--callistus.html" }
+  - { id: oca, label: "Lives of the Saints (oca.org): November 22", url: "https://www.oca.org/saints/lives/2021/11/22" }
+
+claims:
+  - says: "Cecilia was a young woman of an important family in Rome, and a Christian from childhood."
+    in: [lead-1, rome-q]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Cecilia", text: "a virgin of a senatorial family and a Christian from her infancy" }
+  - says: "The old story says she sang to God in her heart at her wedding."
+    in: [lead-2, heart-q]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Cecilia", text: "while the musicians played at her nuptials she sang in her heart to God only" }
+  - says: "The Bible speaks of singing to the Lord in our hearts."
+    in: [quote-1, explain-2]
+    quotes:
+      - { from: eph5, cite: "Ephesians 5:19", text: "singing and playing to the Lord in your hearts" }
+  - says: "The old story of Valerian, Pope Urban, the angel and the crowns of roses and lilies."
+    in: [lead-3, crown-q]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Cecilia", text: "An angel then appeared to the two and crowned them with roses and lilies." }
+    note: "What Cecilia and Valerian say is a short version of the old story, so it is not on a quote card."
+  - says: "They died as martyrs, and there is a church of Saint Cecilia in Rome."
+    in: [lead-4, house-q]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Cecilia", text: "The existence of the aforesaid martyrs" }
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Cecilia", text: "she arranged that her house should be preserved as a place of worship" }
+      - { from: vnews, cite: "Vatican News, St. Cecilia", text: "the Basilica named after her" }
+  - says: "She is the patron saint of music."
+    in: [music, organ-q]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Cecilia", text: "her veneration as patroness of church music" }
+  - says: "Her feast is November 22."
+    in: [goodbye]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Cecilia", text: "The feast of the saint mentioned under 22 November" }
+      - { from: oca, cite: "Lives of the Saints, November 22", text: "Virgin Martyr Cecilia and the Holy Martyrs Valerian" }

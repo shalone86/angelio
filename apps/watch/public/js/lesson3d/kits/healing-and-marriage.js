@@ -230,7 +230,7 @@
   };
 
   // ───────── the wedding at Cana ─────────
-  SETS["cana-wedding"] = function (THREE, scene) {
+  SETS["cana-wedding"] = function (THREE, scene, opts) {
     scene.background = new THREE.Color("#9fcdf0"); scene.fog = new THREE.Fog("#dfe8ee", 22, 60);
     const A = fineLayer(0.05), Z = -3.9, box = boxer(THREE, scene); country(THREE, scene);
     // the courtyard: worn paving, a ring of darker stone in the middle
@@ -265,7 +265,7 @@
     put(THREE, scene, oliveVox(5), 0.085, -5.9, 0, -0.9, 0.4); put(THREE, scene, oliveVox(8), 0.075, 6.0, 0, -0.7, 1.4); for (const [x, s, h] of [[-4.6, 3, 62], [-6.1, 4, 54], [4.9, 6, 66], [6.0, 7, 56]]) put(THREE, scene, cypressVox(s, h), 0.085, x, 0, Z - 1.5, 0);
     for (const [x, z] of [[-2.95, -3.5], [0.3, -3.5], [3.0, -3.45]]) { box(0.3, 0.26, 0.3, "#b8683c", x, 0.13, z); box(0.34, 0.05, 0.34, "#a05a34", x, 0.27, z); for (let i = 0; i < 26; i++) box(0.05, 0.05, 0.05, i % 2 ? pick(LEAF, i, 3) : pick(["#e8574a", "#f0a0b8", "#ffffff", "#f0d060"], i, 9), x + (hash(i, 1) - 0.5) * 0.32, 0.32 + hash(i, 2) * 0.24, z + (hash(i, 3) - 0.5) * 0.32, { cast: false }); }
     // the six stone jars, with what is in them
-    const JARS = [[2.0, -0.45], [2.85, -0.5], [3.7, -0.4], [2.35, 0.35], [3.2, 0.32], [4.05, 0.4]], stone = stoneJarVox(), BLUE = new THREE.Color("#58ace8"), RED = new THREE.Color("#5e0c22");
+    const JARS = opts?.jars === false ? [] : [[2.0, -0.45], [2.85, -0.5], [3.7, -0.4], [2.35, 0.35], [3.2, 0.32], [4.05, 0.4]], stone = stoneJarVox(), BLUE = new THREE.Color("#58ace8"), RED = new THREE.Color("#5e0c22");
     const tops = JARS.map(([x, z], i) => { put(THREE, scene, stone, 0.03, x, 0, z, i * 0.9); const lining = new THREE.Mesh(new THREE.CylinderGeometry(0.312, 0.3, 0.42, 20, 1, true), new THREE.MeshLambertMaterial({ color: "#cfc5aa", side: THREE.DoubleSide })); lining.position.set(x + 0.015, 0.48, z + 0.015); scene.add(lining); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.02, 20), new THREE.MeshLambertMaterial({ color: BLUE.clone(), emissive: new THREE.Color("#0c2438") })); m.position.set(x + 0.015, 0.29, z + 0.015); scene.add(m); return m; });
     let fillK = 0, wine = 0;
     const held = { pitcher: heldVox(THREE, scene, flaskVox(), 0.024), cup: heldVox(THREE, scene, fine.model("cup"), 0.02) }; held.pitcher.userData.grip = [0, -0.02, 0]; held.cup.userData.grip = [0, 0, 0];

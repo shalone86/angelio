@@ -1,4 +1,4 @@
-// The Saints lessons "Brave Martyrs" (saints-martyrs-3d, Dec 2026): Lawrence, George and Lucy. Loaded last: after how-we-live (its fine-block
+// The Saints lessons "Brave Martyrs" (saints-martyrs-3d, Dec 2026): Lawrence, George, Lucy, Paraskevi, Cecilia and Ignatius. Loaded last: after how-we-live (its fine-block
 // tools), places, life-of-jesus, doing-good, heaven-home, peter-paul, party-live (the pony) and saints, whose places it wraps.
 //   SETS["lawrence-rome"]  the street of old-rome. Marks: lawrence, pope, basket (PROPS bread-basket), p1…p5 (people who are poor). Shots: wide, ask, bread.
 //   SETS["treasure-hall"]  a Roman hall (throne-hall): the ruler stands before his throne. Marks: ruler, visitor, visitor-in, show-poor (visitor, turned to the crowd), guard-1, guard-2, r1…r8 (a crowd
@@ -13,6 +13,19 @@
 //   SETS["agatha-tomb"]    Saint Agatha's tomb at Catania, under a stone roof on columns; Mount Etna with snow and smoke far behind. Marks: lucy, mother, lucy-in,
 //                          mother-in, v1…v3. Shots: wide, tomb, ask.
 //   SETS["lucia-morning"]  a living room before dawn in December, snow outside. Marks: lucia, lucia-in, c1…c3, mom, dad, candle (PROPS light-candle). Shots: wide, lucia, ask.
+//   SETS["paraskevi-home"]  her parents' house (perpetua-house). Marks: father, mother. Held: baby. Shots: wide, ask.
+//   SETS["paraskevi-road"]  before a town by a lake (nicaea-lake without the donkey). Marks: in, para, give, n1…n4, l1, l2. Shots: wide, near, ask.
+//   SETS["paraskevi-hall"]  treasure-hall with room for her to step close to the emperor. Marks: ruler, visitor, near, guard-1, guard-2. Shots: wide, talk, ask.
+//   SETS["icon-corner"]     the Byzantine church, close to the icon on the little table. Option feast: icon-…. Marks: k1, k2, mom, dad, gran, lamp.
+//                           Shots: wide, icon, lamp, ask.
+//   SETS["cecilia-wedding"] the wedding court of Cana without its stone jars. Marks: cecilia, groom, band-1, band-2, g1…g5. Held: tambourine, hand-drum. Part song.heart: a small gold light
+//                           over Cecilia's heart, and golden notes rise from it. Shots: wide, song, ask.
+//   SETS["cecilia-house"]   roman-house. Marks: cecilia, valerian, valerian-in, angel. Part crowns.come: two crowns of roses and lilies come down in light. Shots: wide, crowns, ask.
+//   SETS["cecilia-font"]    carthage-font with a shot for a question. SETS["choir-church"]: the Latin church (communion-west) with a little organ. Marks: organist, organ, c1…c6.
+//                           Part choir.notes: golden notes rise from the organ. Shots: wide, organ, ask.
+//   SETS["antioch-supper"]  house-supper. SETS["ignatius-harbor"]: paul-harbor. Marks: ignatius, s1, s2, f1…f3. SETS["ignatius-letter"]: paul-letter, tap PROPS["letter-spot"]
+//                           (letter.letter). SETS["ignatius-rome"]: old-rome. Marks: ignatius, s1, s2, r1…r5. Held: wheat, loaf. SETS["ignatius-ephesus"]: john-ephesus.
+//   PROPS["icon-lamp"] (tap flame), ["flower-crown"], ["wheat-sheaf"], ["gold-note"], ["choir-organ"] (tap organ), ["letter-spot"].
 //   PROPS["george-dragon"], ["dragon-spot"], ["roman-tent"], ["agatha-sarcophagus"], ["light-candle"] (tap flame).
 (function (root) {
   "use strict";
@@ -236,5 +249,116 @@
       marks: { ...base.marks, lucia: at(0.24, -0.34, 0.1), "lucia-in": at(2.95, 0.85, -1.2), c1: at(-0.85, -0.6, 0.35), c2: at(1.2, -0.85, -0.3), c3: at(-1.55, -0.35, 0.6), mom: at(2.15, -1.05, -0.5), dad: at(-1.85, -0.75, 0.5), candle: at(-0.35, 0.45, 0) },
       shots: { ...base.shots, wide: { pos: [0.1, 1.75, 4.5], look: [0.0, 1.05, -1.4] }, lucia: { pos: [0.15, 1.5, 3.5], look: [0.12, 0.92, -0.7] }, candle: { pos: [0.0, 1.35, 3.5], look: [0.0, 0.62, 0.1] }, ask: { pos: [0.1, 1.95, 4.7], look: [0, 0.4, -0.9] } },
       tick(t, idle, ...r) { base.tick?.(t, idle, ...r); flakes.forEach((f, i) => { const k = mod(idle * (0.05 + hash(i, 9) * 0.03) + hash(i, 7), 1); f.position.set(wx - 1.2 + hash(i, 8) * 2.4 + Math.sin(idle * 0.6 + i) * 0.06, 2.6 - k * 2.0, WZ - 0.8 - hash(i, 6) * 1.2); }); glows[0].material.uniforms.amt.value = 0.24 + Math.sin(idle * 4) * 0.02; } };
+  };
+
+  // ───────── Paraskevi: her parents' house, the road, the emperor's hall, her icon ─────────
+  const askShot = (pos, look) => ({ pos, look });
+  SETS["paraskevi-home"] = function (THREE, scene, opts) {
+    const base = SETS["perpetua-house"](THREE, scene, opts), { putBack } = root.LessonCore.voxels, baby = new THREE.Group(), m = PROPS["swaddled-baby"].vox().mesh(THREE, 0.025); m.material = m.material.clone(); m.material.color.set("#cfc8bc");
+    m.rotation.z = -0.2; m.position.set(-0.15, 0.17, 0.29); baby.add(m); baby.position.set(0, -9, 0); baby.userData.home = [0, -9, 0]; baby.userData.box = new THREE.Vector3(0.8, 0.3, 0.26); baby.userData.grip = [0, -0.06, 0.02]; scene.add(baby);
+    return { ...base, marks: { ...base.marks, father: at(-0.6, 0.78, 0.35), mother: at(0.6, 0.8, -0.2) }, held: { ...base.held, baby },
+      shots: { ...base.shots, wide: { pos: [0, 1.7, 5.5], look: [0, 0.98, -0.2] }, near: { pos: [0.1, 1.55, 4.75], look: [0.02, 0.72, 0.3] }, ask: askShot([0, 1.95, 5.9], [0, 0.3, -0.2]) },
+      tick(t, idle, ...r) { base.tick?.(t, idle, ...r); putBack({ baby }); } };
+  };
+  SETS["paraskevi-road"] = function (THREE, scene, opts) {
+    const base = SETS["nicaea-lake"](THREE, scene, { ...opts, donkey: false }), P = [-0.35, 0.25];   // (the bishop's donkey stays at home)
+    return { ...base, ground: undefined, marks: { ...base.marks, in: at(-4.9, 1.1, 1.45), para: at(...P, 0.35), give: at(...P, 0.85), n1: at(0.75, 0.5, -0.95), n2: at(1.35, -0.5, -0.6), n3: at(1.95, 0.5, -0.85), n4: at(2.65, -0.45, -0.7), l1: at(-1.4, -0.85, 0.6), l2: at(-2.5, -0.55, 0.85) },
+      shots: { ...base.shots, wide: { pos: [0.1, 1.85, 5.9], look: [0.1, 1.22, -1.0] }, near: { pos: [0.3, 1.5, 4.1], look: [0.35, 0.82, -0.2] }, ask: askShot([0.1, 2.0, 6.1], [0.1, 0.35, -0.8]) } };
+  };
+  SETS["paraskevi-hall"] = function (THREE, scene, opts) {
+    const base = SETS["treasure-hall"](THREE, scene, opts), R = base.marks.ruler.pos;
+    return { ...base, marks: { ...base.marks, visitor: at(-0.55, -0.2, 0.7), "guard-1": at(-2.0, -1.6, 0.3), "guard-2": at(2.3, -1.6, -0.35), near: at(R[0] - 1.12, R[2] + 0.3, 0.72) },
+      shots: { ...base.shots, wide: { pos: [0.25, 1.85, 5.4], look: [0.2, 1.3, -1.6] }, talk: { pos: [0.55, 1.45, 3.7], look: [0.62, 0.88, -0.6] }, ask: askShot([0.3, 2.0, 5.6], [0.3, 0.35, -0.7]) } };
+  };
+  // a lamp that burns before an icon: a red glass with oil on a brass stand with three feet
+  const iconLampVox = (part = "all") => {
+    const v = new Vox(), b = (x, y, z) => pick(BRASS, x, y, z), ring = (y, r, c, r0 = -1) => { for (let x = -9; x <= 9; x++) for (let z = -9; z <= 9; z++) { const d = Math.hypot(x, z); if (d <= r && d > r0) v.set(x, y, z, typeof c === "function" ? c(x, y, z) : c); } };
+    if (part !== "flame") {
+      for (let k = 0; k < 3; k++) { const a = k * 2.094 + 0.52; for (let i = 0; i <= 8; i++) for (const q of [0, 1]) v.set(Math.round(Math.cos(a) * (1 + i)), Math.max(0, 6 - i) + q, Math.round(Math.sin(a) * (1 + i)), b); }
+      for (let y = 5; y <= 44; y++) ring(y, y % 13 === 6 ? 2.9 : y % 13 === 5 || y % 13 === 7 ? 2.2 : 1.3, b);
+      [[45, 2.4], [46, 4.2], [47, 5.6]].forEach(([y, r]) => ring(y, r, b));
+      [[48, 4.6], [49, 5.4], [50, 5.9], [51, 6.1], [52, 6.1], [53, 5.9]].forEach(([y, r]) => ring(y, r, (x, _, z) => (x < -2 && z > 2 ? "#f08a7a" : pick(["#c42a30", "#b42228", "#d0363a"], x, y, z)), y > 49 ? r - 1.6 : -1));
+      ring(54, 6.3, b, 4.4); ring(52, 4.4, "#e8b84a");
+    }
+    if (part !== "body") for (const [y, r, c] of [[53, 1.2, "#ff9a2a"], [54, 1.6, "#ffb347"], [55, 1.6, "#ffc860"], [56, 1.1, "#ffe08a"], [57, 0.6, "#fff2b0"], [58, 0.6, "#fff2b0"]]) ring(y, r, c);
+    return v;
+  };
+  PROPS["icon-lamp"] = function (THREE, { spec } = {}) {
+    const u = spec?.size ?? 0.0165, group = new THREE.Group(), fl = new Vox(); group.add(skin(THREE, iconLampVox("body"), u)); for (const [x, y, z, c] of iconLampVox("flame").m.values()) fl.set(x, y - 53, z, c);
+    const f = skin(THREE, fl, u, { cast: false, recv: false }); f.material = new THREE.MeshBasicMaterial({ vertexColors: true }); f.position.y = 53 * u; group.add(f); const g = glowDisc(THREE, group, 0, 55 * u, 0.12, 0.44, 0.6);
+    return { group, ...spot(THREE, group, "flame", [0.44, 1.15, 0.44], [0, 0.6, 0]), tick(t, idle) { f.scale.set(1, 1 + Math.sin(idle * 7) * 0.1, 1); g.material.uniforms.amt.value = 0.58 + Math.sin(idle * 5) * 0.06; } };
+  };
+  PROPS["icon-lamp"].vox = () => iconLampVox();
+  SETS["icon-corner"] = function (THREE, scene, opts) {
+    const base = SETS["byzantine-church"](THREE, scene, opts), warm = new THREE.PointLight("#ffe6c4", 0.22, 7, 1.1); warm.position.set(0.2, 2.2, 1.6); scene.add(warm);
+    return { ...base, marks: { ...base.marks, lamp: at(0.72, -0.95, 0), k1: at(-1.0, -0.5, 0.5), k2: at(1.5, -0.45, -0.5), mom: at(-1.85, -0.95, 0.5), dad: at(2.45, -0.95, -0.5), gran: at(-2.85, -0.45, 0.65) },
+      shots: { ...base.shots, wide: { pos: [0.1, 1.85, 4.3], look: [0.05, 1.2, -1.6] }, icon: { pos: [0.12, 1.3, 0.2], look: [0.05, 0.88, -1.3] }, lamp: { pos: [0.55, 1.4, 2.2], look: [0.45, 0.72, -1.0] }, ask: askShot([0.1, 2.0, 4.6], [0.05, 0.35, -1.1]) } };
+  };
+
+  // ───────── Cecilia: golden notes, the wedding, the crowns of flowers, the choir ─────────
+  const NOTE = (two) => { const v = new Vox(), G = "#f2c84a", H = "#ffe28a", head = (cx) => { for (let x = -2; x <= 2; x++) for (let y = -1; y <= 2; y++) if (!((x === -2 || x === 2) && (y === -1 || y === 2))) for (const z of [0, 1]) v.set(cx + x, y, z, y > 0 && x < 1 ? H : G); }; head(0); for (let y = 2; y <= 12; y++) for (const z of [0, 1]) v.set(2, y, z, G); if (two) { head(8); for (let y = 2; y <= 12; y++) for (const z of [0, 1]) v.set(10, y, z, G); for (let x = 2; x <= 10; x++) for (const y of [11, 12]) for (const z of [0, 1]) v.set(x, y, z, H); } else for (const [x, y] of [[3, 11], [4, 10], [5, 9], [5, 8], [3, 12], [4, 11]]) for (const z of [0, 1]) v.set(x, y, z, H); return v; };
+  PROPS["gold-note"] = asProp ? asProp(() => NOTE(true), 0.02) : () => {}; PROPS["gold-note"].vox = () => NOTE(true);
+  /** Notes that rise from a point and fade away. tick(idle, k): k 0 to 1 is how much song there is. */
+  const notes = (THREE, scene, [x, y, z], n = 7, wide = 0.55, high = 1.15, u = 0.0145) => {
+    const list = Array.from({ length: n }, (_, i) => { const m = skin(THREE, NOTE(i % 3 === 0), u, { cast: false, recv: false }); m.material = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }); m.userData.ignoreBounds = true; m.visible = false; scene.add(m); return m; });
+    return (idle, k) => list.forEach((m, i) => { const q = mod(idle * 0.17 + i / n, 1), s = i % 2 ? 1 : -1; m.visible = k > 0.02; m.material.opacity = k * Math.min(1, q * 5) * Math.min(1, (1 - q) * 3.2); m.position.set(x + s * (0.16 + wide * q * (0.45 + hash(i, 3) * 0.55)) + Math.sin(idle * 1.3 + i * 2) * 0.05, y + q * high, z + 0.12 + hash(i, 5) * 0.12); m.rotation.z = Math.sin(idle * 1.1 + i) * 0.16; });
+  };
+  SETS["cecilia-wedding"] = function (THREE, scene, opts) {
+    const base = SETS["cana-wedding"](THREE, scene, { ...opts, jars: false }), C = [-0.05, 0.02]; let k = 0;
+    const g = glowDisc(THREE, scene, C[0], 0.62, C[1] + 0.42, 0.42, 0), fly = notes(THREE, scene, [C[0], 1.0, C[1] + 0.3], 8, 0.75, 1.0);
+    const { heldVox, putBack } = root.LessonCore.voxels, held = { tambourine: heldVox(THREE, scene, PROPS.tambourine.vox(), 0.0165), "hand-drum": heldVox(THREE, scene, PROPS["hand-drum"].vox(), 0.0185) }; held.tambourine.userData.grip = [0, 0.02, 0.05]; held["hand-drum"].userData.grip = [0, -0.1, 0.05];
+    return { ...base, held: { ...base.held, ...held }, parts: { "song.heart": { fade: 1.6, set(v) { k = soft(v); } } },
+      marks: { ...base.marks, cecilia: at(...C, 0), groom: at(-1.35, -0.4, 0.4), "band-1": at(2.1, -0.25, -0.55), "band-2": at(3.35, 0.1, -0.7), g1: at(-2.75, -0.55, 0.65), g2: at(-3.75, 0.0, 0.75), g3: at(1.25, -1.6, -0.35), g4: at(2.75, -1.08, -0.6), g5: at(-2.35, 0.55, 0.85) },
+      shots: { ...base.shots, wide: { pos: [0.1, 2.0, 6.0], look: [0.05, 1.15, -1.1] }, song: { pos: [0.1, 1.55, 3.9], look: [0.05, 1.0, -0.2] }, ask: askShot([0.1, 2.15, 6.2], [0.05, 0.4, -0.9]) },
+      tick(t, idle, ...r) { base.tick?.(t, idle, ...r); putBack(held); fly(idle, k); held.tambourine.children[0].rotation.z = Math.sin(idle * 9) * 0.14; g.material.uniforms.amt.value = k * (0.6 + Math.sin(idle * 2.6) * 0.14); } };
+  };
+  // a crown of red roses and white lilies on a ring of green leaves
+  const flowerCrownVox = () => { const v = new Vox(), R = 13; for (let i = 0; i < 80; i++) { const a = i / 80 * 6.2832; for (const [r, y] of [[R, 0], [R - 1, 0], [R, 1], [R + 1, hash(i, 2) > 0.5 ? 1 : 0]]) v.set(Math.round(Math.cos(a) * r), y, Math.round(Math.sin(a) * r), pick(["#4f8a3c", "#5f9c48", "#437a34"], i, r, y)); }
+    for (let i = 0; i < 12; i++) { const a = i / 12 * 6.2832, x = Math.round(Math.cos(a) * R), z = Math.round(Math.sin(a) * R); if (i % 2) { for (const [p, y, q] of [[0, 2, 0], [1, 2, 0], [-1, 2, 0], [0, 2, 1], [0, 2, -1], [1, 1, 1], [-1, 1, -1], [1, 1, -1], [-1, 1, 1]]) v.set(x + p, y, z + q, pick(["#d8323a", "#c4262e", "#e2464a"], p, y, q)); v.set(x, 3, z, "#e86a6a"); } else { for (const [p, y, q] of [[0, 1, 0], [1, 2, 0], [-1, 2, 0], [0, 2, 1], [0, 2, -1], [2, 3, 0], [-2, 3, 0], [0, 3, 2], [0, 3, -2]]) v.set(x + p, y, z + q, "#fdfbf4"); v.set(x, 2, z, "#f4d25a"); v.set(x, 3, z, "#f0b83a"); } } return v; };
+  PROPS["flower-crown"] = asProp ? asProp(flowerCrownVox, 0.0205) : () => {}; PROPS["flower-crown"].vox = flowerCrownVox;
+  SETS["cecilia-house"] = function (THREE, scene, opts) {
+    const base = SETS["roman-house"](THREE, scene, opts), A = [[-0.72, 0.15], [0.78, 0.15]]; let k = 0;
+    const crowns = A.map(([x, z]) => { const g = new THREE.Group(); g.add(skin(THREE, flowerCrownVox(), 0.0205)); g.position.set(x, 3, z); g.userData.ignoreBounds = true; g.visible = false; scene.add(g); return g; }), glow = A.map(([x, z]) => glowDisc(THREE, scene, x, 1.5, z - 0.3, 0.75, 0));
+    scene.fog = null;   // (its garden is lit by day, not by the classroom's dark fog)
+    return { ...base, parts: { ...base.parts, "crowns.come": { fade: 3.2, set(v) { k = soft(v); } } },
+      marks: { ...base.marks, cecilia: at(...A[0], 0.35), valerian: at(...A[1], -0.35), "valerian-in": at(3.9, 0.6, -1.4), angel: at(0.03, -1.3, 0) },
+      shots: { ...base.shots, wide: { pos: [0.1, 1.75, 5.1], look: [0.05, 1.12, -0.9] }, crowns: { pos: [0.05, 1.6, 4.0], look: [0.03, 1.02, -0.3] }, ask: askShot([0.1, 1.95, 5.3], [0.05, 0.32, -0.6]) },
+      tick(t, idle, ...r) { base.tick?.(t, idle, ...r); crowns.forEach((g, i) => { g.visible = k > 0.01; g.position.y = 1.27 + (1 - k) * 1.4 + Math.sin(idle * 1.3 + i) * 0.018; g.rotation.set(0.24, idle * 0.25 + i, 0); g.scale.setScalar(0.25 + 0.75 * k); glow[i].position.y = g.position.y; glow[i].material.uniforms.amt.value = 0.42 * Math.sin(Math.PI * Math.min(1, k * 0.86)) + 0.2 * k; }); } };
+  };
+  SETS["cecilia-font"] = function (THREE, scene, opts) {   // only one person is baptized here, so the water pours in one place
+    const base = SETS["carthage-font"](THREE, scene, opts), second = scene.children.find((o) => o.isInstancedMesh && o.userData.at?.[0] > 0);
+    return { ...base, marks: { ...base.marks, b1: at(-1.4, -1.3, 0.5, 0.2) }, tick(t, idle, ...r) { base.tick?.(t, idle, ...r); if (second) second.visible = false; }, shots: { ...base.shots, near: { pos: [-0.45, 2.0, 4.4], look: [-0.45, 0.62, -0.9] }, ask: askShot([0, 2.5, 6.3], [0, 0.1, -0.8]) } };
+  };
+  PROPS["choir-organ"] = (THREE) => { const group = new THREE.Group(), o = PROPS["portative-organ"](THREE).group; o.rotation.y = Math.PI; group.add(o); return { group, ...spot(THREE, group, "organ", [0.75, 0.85, 0.5], [0, 0.42, 0]) }; };
+  SETS["choir-church"] = function (THREE, scene, opts) {
+    const base = SETS["communion-west"](THREE, scene, opts), O = [-1.55, 0.35]; let k = 0; const fly = notes(THREE, scene, [O[0], 0.85, O[1]], 8, 0.7, 1.15, 0.016), warm = new THREE.PointLight("#ffe8c8", 0.12, 7, 1.1); warm.position.set(0.2, 2.3, 3.0); scene.add(warm);
+    return { ...base, parts: { ...base.parts, "choir.notes": { fade: 1.2, set(v) { k = soft(v); } } },
+      marks: { ...base.marks, organ: at(...O, 0.18), organist: at(O[0] - 0.11, O[1] - 0.7, 0.18), c1: at(-0.15, 0.1, -0.1), c2: at(0.75, 0.1, -0.15), c3: at(1.65, 0.05, -0.25), c4: at(0.3, -0.85, -0.05), c5: at(1.42, -0.95, -0.15), c6: at(2.45, -0.5, -0.35) },
+      shots: { ...base.shots, wide: { pos: [0.1, 1.85, 5.0], look: [0.05, 1.15, -1.2] }, organ: { pos: [-0.6, 1.5, 3.8], look: [-0.7, 0.85, 0.0] }, ask: askShot([0.1, 2.0, 5.2], [0.05, 0.35, -0.7]) },
+      tick(t, idle, ...r) { base.tick?.(t, idle, ...r); fly(idle, k); } };
+  };
+
+  // ───────── Ignatius: with old John, in Antioch, at the harbor, the letters, Rome ─────────
+  SETS["ignatius-ephesus"] = function (THREE, scene, opts) { const base = SETS["john-ephesus"](THREE, scene, opts); scene.fog = null; return { ...base, marks: { ...base.marks, john: at(-0.75, 0.2, 0.7), young: at(0.7, 0.5, -0.7), f1: at(2.0, -0.2, -0.7), f2: at(-2.05, 0.1, 0.8) }, shots: { ...base.shots, wide: { pos: [0.1, 1.9, 5.4], look: [0.05, 1.05, -0.8] } } }; };
+  SETS["antioch-supper"] = function (THREE, scene, opts) { const base = SETS["house-supper"](THREE, scene, opts); return { ...base, shots: { ...base.shots, near: { pos: [0.4, 1.95, 4.3], look: [0.35, 0.95, -1.1] }, ask: askShot([-0.42, 2.45, 6.1], [-0.42, 0.5, -0.8]) } }; };
+  SETS["ignatius-harbor"] = function (THREE, scene, opts) {
+    const base = SETS["paul-harbor"](THREE, scene, opts);
+    return { ...base, marks: { ...base.marks, ignatius: at(0.05, 0.3, 0), "ignatius-in": at(5.3, 0.25, -1.4), s1: at(-1.32, -0.6, 0.15), "s1-in": at(4.0, -0.6, -1.4), s2: at(1.3, -0.45, -0.15), "s2-in": at(6.6, -0.45, -1.4), f1: at(-2.25, 0.3, 0.95), f2: at(-3.1, -0.35, 0.95), f3: at(-2.45, -1.4, 0.7) },
+      shots: { ...base.shots, wide: { pos: [-0.35, 1.75, 5.7], look: [-0.4, 1.22, -1.0] }, ask: askShot([-0.35, 1.95, 6.0], [-0.4, 0.35, -0.7]) } };
+  };
+  PROPS["letter-spot"] = (THREE) => { const group = new THREE.Group(); return { group, ...spot(THREE, group, "letter", [1.0, 0.3, 0.6], [0, 0.05, 0]) }; };
+  SETS["ignatius-letter"] = function (THREE, scene, opts) {
+    const base = SETS["paul-letter"](THREE, scene, opts), [TX, TZ, , , TH] = base.solids[0];
+    return { ...base, marks: { ...base.marks, writer: base.marks.paul, letter: at(TX, TZ, 0, TH) }, shots: { ...base.shots, wide: { pos: [0.12, 1.7, 4.2], look: [0.02, 0.98, -0.4] }, card: { pos: [0.12, 1.75, 4.5], look: [0.02, 1.18, -0.4] }, ask: askShot([0.12, 1.95, 4.6], [0.02, 0.3, -0.3]) } };
+  };
+  // a sheaf of ripe wheat, tied with a cord
+  const wheatVox = () => { const v = new Vox(), S = ["#d8a840", "#cc9a34", "#e2b650"], K = ["#eac468", "#dcae48", "#f2d284"]; for (let i = 0; i < 34; i++) { const a = i * 2.4, r = Math.sqrt(i / 34) * 3.4, dx = Math.cos(a) * r, dz = Math.sin(a) * r, h = 22 + Math.floor(hash(i, 4) * 6); for (let y = 0; y <= h + 6; y++) { const t = (y - 10) / 16, w = 0.75 + t * t * (y > 10 ? 1.25 : 0.7), x = Math.round(dx * w), z = Math.round(dz * w); if (y <= h) v.set(x, y, z, pick(S, i, y >> 2)); else { v.set(x, y, z, pick(K, i, y)); if (y < h + 6) { v.set(x + (y & 1 ? 1 : -1), y, z, pick(K, i, y, 2)); } } } } for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) if (Math.hypot(x, z) <= 3.6) for (const y of [9, 10, 11]) v.set(x, y, z, y === 10 ? "#a8432f" : "#8a5a2e"); return v; };
+  PROPS["wheat-sheaf"] = asProp ? asProp(wheatVox, 0.02) : () => {}; PROPS["wheat-sheaf"].vox = wheatVox;
+  SETS["ignatius-rome"] = function (THREE, scene, opts) {
+    const base = SETS["old-rome"](THREE, scene, opts), { heldVox, putBack } = root.LessonCore.voxels, held = { wheat: heldVox(THREE, scene, wheatVox(), 0.0145) }; held.wheat.userData.grip = [0, -0.2, 0.04];
+    return { ...base, held: { ...base.held, ...held },
+      marks: { ...base.marks, ignatius: at(0.0, 0.3, 0), "s1": at(-2.75, -0.95, 0.35), "s2": at(2.75, -0.95, -0.35), r1: at(-1.15, -0.2, 0.7), r2: at(1.15, -0.2, -0.7), r3: at(-2.05, 0.35, 0.95), r4: at(2.05, 0.35, -0.95), r5: at(0.75, -1.25, -0.3) },
+      shots: { ...base.shots, wide: { pos: [0, 1.75, 5.8], look: [0, 1.22, -1.0] }, card: { pos: [0, 1.8, 5.4], look: [0, 1.4, -0.8] }, ask: askShot([0, 1.95, 6.0], [0, 0.35, -0.7]) },
+      tick(t, idle, ...r) { base.tick?.(t, idle, ...r); putBack(held); } };
   };
 })(typeof window !== "undefined" ? window : globalThis);

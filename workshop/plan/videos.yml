@@ -517,6 +517,9 @@ videos:
   - {id: saint-lawrence-of-rome, title: "Saint Lawrence and the Treasure", course: saints, status: script, note: "Draft for his review Dec 23, 2026: 3D click-along, saints-martyrs-3d/01-saint-lawrence (shelf Saints: Brave Martyrs)."}
   - {id: saint-george-the-martyr, title: "Saint George the Brave", course: saints, status: script, note: "Draft for his review Dec 23, 2026: 3D click-along, saints-martyrs-3d/02-saint-george (shelf Saints: Brave Martyrs)."}
   - {id: saint-lucy-of-syracuse, title: "Saint Lucy, a Light for Jesus", course: saints, status: script, note: "Draft for his review Dec 23, 2026: 3D click-along, saints-martyrs-3d/03-saint-lucy (shelf Saints: Brave Martyrs)."}
+  - {id: saint-paraskevi-of-rome, title: "Saint Paraskevi, Who Loved Her Enemy", course: saints, status: script, note: "Draft for his review Dec 23, 2026: 3D click-along, saints-martyrs-3d/04-saint-paraskevi (shelf Saints: Brave Martyrs)."}
+  - {id: saint-cecilia-of-rome, title: "Saint Cecilia, Who Sang to God", course: saints, status: script, note: "Draft for his review Dec 23, 2026: 3D click-along, saints-martyrs-3d/05-saint-cecilia (shelf Saints: Brave Martyrs)."}
+  - {id: saint-ignatius-of-antioch, title: "Saint Ignatius and the Seven Letters", course: saints, status: script, note: "Draft for his review Dec 23, 2026: 3D click-along, saints-martyrs-3d/06-saint-ignatius (shelf Saints: Brave Martyrs)."}
 
 # The bonus shelf: old videos that stay up as they are (saints, popes, comics). Not part of the stopping point; redo any
 # of them only if he wants to.
