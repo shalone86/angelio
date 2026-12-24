@@ -51,7 +51,7 @@ stage:
         sleeper: { body: man-beard, figure: joseph-asleep, mark: sleeper, hidden: true, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
         joseph:  { body: man-beard, figure: joseph-idle, mark: joseph-up, hidden: true, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
         mary-z:  { body: woman, figure: mary-asleep, mark: mary-z, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }   # his note, Dec 19: Mary sleeps too
-        baby-z:  { body: child, figure: baby-lying-idle, mark: baby-z, size: 0.55, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+        baby-z:  { body: child, figure: baby-lying-idle, eyes: closed, mark: baby-z, size: 0.55, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
         mary:    { body: woman, figure: mary-holding-baby-idle, mark: mary, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         angel:   { body: man, figure: angel-halo-idle, mark: angel, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
       props:

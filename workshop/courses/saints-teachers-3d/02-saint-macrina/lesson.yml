@@ -184,6 +184,7 @@ sections:
       - { at: 0, camera: near, gregory: { pose: hands-back, eyes: normal } }
       - { at: Then evening, camera: wide, show: lamp }
       - { at: and she said, gregory: pray-standing, sis-w: pray-standing }
+      - { at: And she went home, macrina-v: { eyes: closed } }
 
   - id: lamp-tap
     say: >-
