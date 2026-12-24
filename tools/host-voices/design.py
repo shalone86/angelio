@@ -18,6 +18,16 @@ WHO = {
  "beaver": ("A cheerful builder, a sturdy man's voice, medium pitch, busy and upbeat.", "A kindly older man's voice, a grandfather in his workshop, warm and patient.", ["First go across, then go up.", "Count the cubes in one layer.", "Three times two times two is twelve cubes."]),
 }
 T = "Hello, friend! I am so happy you came to play with me today. Let's look at something fun together, and you can tell me what you see."
+MEN = {"lion-a": 150, "horse-b": 165, "eagle-b": 165, "duck-b": 175, "beaver-a": 165}  # these takes came out too high for a man: try more seeds until the middle pitch (Hz) is at or under this
+def pitch(a, sr):
+    import numpy as np
+    o, n = [], sr // 25
+    for i in range(0, len(a) - n * 2, n):
+        w = a[i:i + n * 2] - a[i:i + n * 2].mean()
+        if np.sqrt((w ** 2).mean()) < .02: continue
+        c = np.correlate(w, w, "full")[len(w) - 1:]; lo, hi = sr // 450, sr // 70; k = lo + int(np.argmax(c[lo:hi]))
+        if c[k] > .45 * c[0]: o.append(sr / k)
+    return float(np.median(o)) if o else 999
 def busy(): return subprocess.run(["pgrep", "-f", "qwen_say.py"], capture_output=True).returncode == 0
 t0 = time.time(); os.makedirs(f"{OUT}/refs", exist_ok=True)
 for _ in range(40):
@@ -30,8 +40,13 @@ if todo:
     from mlx_audio.tts import load
     m = load("mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-bf16")
     for k, t in todo:
-        mx.random.seed(700 + list(WHO).index(k) * 2 + "ab".index(t)); res = list(m.generate_voice_design(text=T, language="English", instruct=WHO[k]["ab".index(t)] + END))
-        a = np.concatenate([np.array(r.audio).reshape(-1) for r in res]); audio_write(f"{OUT}/refs/{k}-{t}.wav", a, res[0].sample_rate); open(f"{OUT}/refs/{k}-{t}.txt", "w").write(T + "\n")
+        best = None
+        for more in range(6 if f"{k}-{t}" in MEN else 1):
+            mx.random.seed(700 + list(WHO).index(k) * 2 + "ab".index(t) + more * 100); res = list(m.generate_voice_design(text=T, language="English", instruct=WHO[k]["ab".index(t)] + END))
+            x = np.concatenate([np.array(r.audio).reshape(-1) for r in res]); hz = pitch(x, res[0].sample_rate)
+            if best is None or hz < best[0]: best = (hz, x, more)
+            if hz <= MEN.get(f"{k}-{t}", 999): break
+        hz, a, more = best; audio_write(f"{OUT}/refs/{k}-{t}.wav", a, res[0].sample_rate); open(f"{OUT}/refs/{k}-{t}.txt", "w").write(T + "\n"); print("seed", more, "pitch", round(hz), end=" ")
         print("designed", k, t, round(len(a) / res[0].sample_rate, 1), "s long,", round(time.time() - t0), "s", flush=True)
     del m
 for k in WHO:
