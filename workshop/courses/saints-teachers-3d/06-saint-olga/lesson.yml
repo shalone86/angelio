@@ -54,8 +54,8 @@ stage:
     later:
       set: kyiv-hill
       cast:
-        olga-2: { body: woman, figure: saint-olga-idle, mark: olga, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
-        son-2: { body: man, figure: rus-warrior-idle, mark: son, face: -0.7, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        olga-2: { body: woman, figure: saint-olga-idle, mark: olga-talk, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        son-2: { body: man, figure: rus-warrior-idle, mark: son-talk, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
         town-3: { body: man-beard, figure: man-beard-idle, mark: p3, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#7a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
         town-4: { body: woman, figure: woman-veil-idle, mark: p4, recolor: { "#f4efe6": "#8ab0c8" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
     river:
@@ -88,7 +88,7 @@ stage:
         dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#4a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
         gran-t: { body: old-man, figure: old-man-idle, mark: gran, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#5a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
       props:
-        lamp: { kit: icon-lamp, mark: lamp }
+        lamp: { kit: icon-lamp, mark: lamp, dark: true }
 
 sections:
   - id: title
@@ -144,13 +144,13 @@ sections:
   # 3. Her son says no
   - id: lead-3
     say: >-
-      Helen! Olga was the first ruler of her land to become a Christian! She was so happy. She said to her son, Come and know Jesus, too! But her son shook his head. No, he said. That made Olga sad. But she did not stop loving him. And she did not stop praying for her people. She said,
+      Helen! Olga was the first ruler of her land to become a Christian! She was so happy. She said to her son, Come and know Jesus, too! But her son shook his head, and said, No! That made Olga sad. But she did not stop loving him. And she did not stop praying for her people. She said,
     voices: { "Come and know": olga, "No": son }
     cues:
       - { at: 0, go: later, camera: wide, olga-2: hands-back }
-      - { at: She said to, camera: near, olga-2: { pose: hold-out, head: right } }
-      - { at: No he said, son-2: arms-crossed }
-      - { at: That made, olga-2: { pose: stand, eyes: sad, head: none } }
+      - { at: She said to, camera: near, olga-2: hold-out }
+      - { at: But her son shook, son-2: arms-crossed }
+      - { at: That made, olga-2: { pose: stand, eyes: sad } }
       - { at: And she did, olga-2: { pose: pray-standing, eyes: normal } }
 
   - id: quote-1
@@ -215,6 +215,7 @@ sections:
       Tap the little lamp to light it!
     ask:
       tap: lamp.flame
+      then: { light: lamp.burn }
       q: Tap the little lamp to light it!
       hint: 4
       auto: 1.6

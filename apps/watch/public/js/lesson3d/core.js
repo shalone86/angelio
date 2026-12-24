@@ -1173,7 +1173,9 @@
     if (!hc || beardOnly || !split.head.some((c) => low(c) === hc)) {
       const top = Math.max(...split.head.map((c) => c[1])), n = {}, ec = String(eyeCol || "").toLowerCase();
       for (const c of split.head) if (c[1] === top) n[low(c)] = (n[low(c)] || 0) + 1;
-      const cover = Object.keys(n).sort((p, q) => n[q] - n[p])[0] || "", skin = new Set();
+      let cover = Object.keys(n).sort((p, q) => n[q] - n[p])[0] || ""; const skin = new Set();
+      // a gold crown on a veil: the veil under it is what moves, or its ends stay behind when she turns her head (Olga: his note, Dec 24)
+      if (cover === "#e9ba42") { const m = {}; for (const c of split.head) if (c[1] < top && c[1] > eyeY && !shineOf(low(c))) m[low(c)] = (m[low(c)] || 0) + 1; const v = Object.keys(m).sort((p, q) => m[q] - m[p])[0]; if (v && split.head.some((c) => low(c) === v && c[1] < eyeY)) cover = v; }
       for (const e of split.head) if (low(e) === ec) for (const c of split.head) if (c[1] === e[1] - 1 && c[0] === e[0] && c[2] === e[2]) skin.add(low(c));
       const r = parseInt(cover.slice(1, 3), 16), g = parseInt(cover.slice(3, 5), 16), bl = parseInt(cover.slice(5, 7), 16);
       const none = skin.has(cover) || cover === ec || !!shineOf(cover) || (r > 180 && g > 130 && bl < 110);

@@ -285,9 +285,9 @@
     return v;
   };
   PROPS["icon-lamp"] = function (THREE, { spec } = {}) {
-    const u = spec?.size ?? 0.0165, group = new THREE.Group(), fl = new Vox(); group.add(skin(THREE, iconLampVox("body"), u)); for (const [x, y, z, c] of iconLampVox("flame").m.values()) fl.set(x, y - 53, z, c);
+    let lit = spec?.dark ? 0 : 1; const u = spec?.size ?? 0.0165, group = new THREE.Group(), fl = new Vox(); group.add(skin(THREE, iconLampVox("body"), u)); for (const [x, y, z, c] of iconLampVox("flame").m.values()) fl.set(x, y - 53, z, c);
     const f = skin(THREE, fl, u, { cast: false, recv: false }); f.material = new THREE.MeshBasicMaterial({ vertexColors: true }); f.position.y = 53 * u; group.add(f); const g = glowDisc(THREE, group, 0, 55 * u, 0.12, 0.44, 0.6);
-    return { group, ...spot(THREE, group, "flame", [0.44, 1.15, 0.44], [0, 0.6, 0]), tick(t, idle) { f.scale.set(1, 1 + Math.sin(idle * 7) * 0.1, 1); g.material.uniforms.amt.value = 0.58 + Math.sin(idle * 5) * 0.06; } };
+    return { group, ...spot(THREE, group, "flame", [0.44, 1.15, 0.44], [0, 0.6, 0]), parts: { burn: { fade: 0.7, set(k) { lit = spec?.dark ? k : 1; } } }, tick(t, idle) { f.visible = lit > 0.01; f.scale.set(lit, lit * (1 + Math.sin(idle * 7) * 0.1), lit); g.visible = lit > 0.01; g.material.uniforms.amt.value = lit * (0.58 + Math.sin(idle * 5) * 0.06); } };   // `dark: true`: not lit until its part `burn` (his note, Dec 24)
   };
   PROPS["icon-lamp"].vox = () => iconLampVox();
   SETS["icon-corner"] = function (THREE, scene, opts) {
