@@ -128,7 +128,7 @@ sections:
 
   - id: explain-1
     say: >-
-      Jesus grew up in a little town called Nazareth, with Mary and Joseph. Obedient means he listened to them
+      Jesus grew up in a little town called Nazareth, with the Virgin Mary and Joseph. Obedient means he listened to them
       and did what they asked. He prayed with his family, and he learned to work with his hands. So when you
       help at home, you are being like Jesus!
     cues:
@@ -312,7 +312,7 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
-  - says: Jesus grew up in Nazareth, obeyed Mary and Joseph, and worked with his hands.
+  - says: Jesus grew up in Nazareth, obeyed the Virgin Mary and Joseph, and worked with his hands.
     in: [lead-1, quote-1, explain-1]
     quotes:
       - { from: life, cite: CCC 531, text: "Jesus was \"obedient\" to his parents" }

@@ -145,7 +145,7 @@ sections:
 
   # 2. Pentecost
   - id: lead-2
-    say: He is God! After Jesus went up to heaven, his friends waited and prayed with Mary, his mother. Then came the day of Pentecost! The Catechism says
+    say: He is God! After Jesus went up to heaven, his friends waited and prayed with the Virgin Mary, his mother. Then came the day of Pentecost! The Catechism says
     cues:
       - { at: 0, go: room, camera: wide }
       - { at: waited and, john: { head: right }, philip: { head: left } }

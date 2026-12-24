@@ -14,7 +14,7 @@ lockPageZoom(); // a pinch never zooms the whole page (kit/no-zoom.js)
 
 const $ = (s, el = document) => el.querySelector(s);
 // Stickers are emoji, or our own drawings ("art:mary") / voxel characters ("vox:priest-bless"), sized like emoji.
-const ART_NAMES = { mary: "Mary", "baby-jesus": "Baby Jesus", "sacred-heart": "Sacred Heart", chalice: "Chalice", monstrance: "Monstrance", bible: "Holy Bible", lily: "Lily",
+const ART_NAMES = { mary: "The Virgin Mary", "baby-jesus": "Baby Jesus", "sacred-heart": "Sacred Heart", chalice: "Chalice", monstrance: "Monstrance", bible: "Holy Bible", lily: "Lily",
   "st-joseph": "St. Joseph", "st-francis": "St. Francis", "guardian-angel": "Guardian angel", "holy-family": "The Holy Family", rosary: "Rosary", "agnus-dei": "Lamb of God", "advent-wreath": "Advent wreath", "loaves-fishes": "Loaves and fishes",
   altar: "Altar", tabernacle: "Tabernacle", ambo: "Ambo", font: "Baptismal font", "paschal-candle": "Easter candle", censer: "Censer" };
 const VOX_NAMES = {
@@ -41,12 +41,12 @@ const VOX_NAMES = {
   "garden-beehive": "Straw Beehive", "garden-bee": "Honey Bee", "garden-butterfly": "Butterfly", "garden-songbird": "Red Songbird",
   "garden-sunflower": "Sunflower", "garden-rose-arch": "Rose Arch", "garden-fountain": "Garden Fountain", "garden-birdhouse": "Bird House",
   "garden-bird-table": "Bird Table", "garden-hay-bale": "Hay Bale", "garden-hen-house": "Hen House", "garden-chick": "Yellow Chick",
-  "garden-frog": "Pond Frog", "garden-easter-egg": "Easter Egg", "garden-mary-shrine": "Mary's Shrine", "garden-sword-stone": "Sword in the Stone",
+  "garden-frog": "Pond Frog", "garden-easter-egg": "Easter Egg", "garden-mary-shrine": "The Virgin Mary's Shrine", "garden-sword-stone": "Sword in the Stone",
   "garden-practice-knight": "Practice Knight", "garden-windmill": "Windmill", "garden-scarecrow": "Scarecrow", "garden-wheat-sheaf": "Wheat Sheaf",
   "garden-mushroom": "Red Mushroom", "garden-snail": "Garden Snail", "garden-snowman": "Snowman", "garden-present": "Present",
   "garden-hourglass": "Hourglass",
   // Candle Rack's church decor (tools/vox-stickers.mjs)
-  "church-crib": "Christmas Crib", "church-roman-mary": "Statue of Mary", "church-grotto": "Lourdes Grotto",
+  "church-crib": "Christmas Crib", "church-roman-mary": "Statue of the Virgin Mary", "church-grotto": "Lourdes Grotto",
   // Convent Kitchen's kitchen things (tools/vox-stickers.mjs)
   "kitchen-hearth": "Brick Hearth", "kitchen-dome-oven": "Dome Oven", "kitchen-hanging-pots": "Pot Rack", "kitchen-gingerbread-house": "Gingerbread House", "kitchen-joseph-table": "St. Joseph's Table",
   // Mass Porter's carried props (tools/vox-stickers.mjs)
@@ -60,7 +60,7 @@ const VOX_NAMES = {
   "match-lighthouse": "Lighthouse", "match-sailboat": "Sailboat", "match-icon-lamp": "Icon Lamp", "match-quill-inkwell": "Quill and Inkwell", "match-pilgrim-staff": "Pilgrim's Staff", "match-signpost": "Signpost", "match-turtle": "Turtle", "match-corn": "Corn Stalks", "match-pumpkins": "Pumpkins", "match-egg-basket": "Egg Basket", "match-ashes-bowl": "Bowl of Ashes",
   // Procession!'s road things (tools/vox-stickers.mjs)
   "procession-car": "Parked Car", "procession-town-car": "Town Car", "procession-truck": "Bakery Truck", "procession-band-instruments": "Marching Band Instruments", "procession-church-lot": "Church Parking Lot",
-  "procession-market-stall": "Market Stall", "procession-market-crates": "Market Crates", "procession-garland-gate": "Garland Gate", "procession-iron-arch": "Bridge Arch", "procession-lantern-string": "Lantern String", "procession-feast-flag": "Feast Flag", "procession-canopy": "Procession Canopy", "procession-mary-float": "Mary's Float", "procession-luminarias": "Luminarias", "procession-flower-carpet": "Flower Carpet", "procession-tilma": "Tilma Standard", "procession-lily-staff": "Lily Staff", "procession-icon-standard": "Icon Standard", "procession-footbridge": "Stone Footbridge", "procession-water-mill": "Water Mill Wheel",
+  "procession-market-stall": "Market Stall", "procession-market-crates": "Market Crates", "procession-garland-gate": "Garland Gate", "procession-iron-arch": "Bridge Arch", "procession-lantern-string": "Lantern String", "procession-feast-flag": "Feast Flag", "procession-canopy": "Procession Canopy", "procession-mary-float": "The Virgin Mary's Float", "procession-luminarias": "Luminarias", "procession-flower-carpet": "Flower Carpet", "procession-tilma": "Tilma Standard", "procession-lily-staff": "Lily Staff", "procession-icon-standard": "Icon Standard", "procession-footbridge": "Stone Footbridge", "procession-water-mill": "Water Mill Wheel",
   // Bell Tower's tower things (tools/vox-stickers.mjs)
   "belltower-feast-bunting": "Feast Bunting", "belltower-seaside-anchor": "Seaside Anchor", "belltower-mission-cactus": "Mission Cactus", "belltower-ivy-wall": "Ivy and Roses Wall", "belltower-marian-banners": "Marian Banners", "belltower-painted-bells": "Painted Flower Bells", "belltower-christmas-bells": "Christmas Bells", "belltower-eastern-bells": "Eastern Bells", "belltower-copper-bells": "Old Copper Bells",
   // Mass Usher's church things (tools/vox-stickers.mjs)
@@ -72,7 +72,7 @@ const VOX_NAMES = {
   // Mass Usher: the ushers who had only stand-ins (tools/vox-stickers.mjs)
   "usher-woman": "Woman Usher", "usher-young-girl": "Young Girl Usher", "usher-old-woman": "Experienced Woman Usher", "usher-respected-woman": "Respected Woman Usher", "usher-greeter": "Greeter", "usher-sacristan": "Sacristan", "usher-choir": "Choir Member with her Hymnal",
   // Won only at a course's party in Watch & Sing (tools/vox-stickers.mjs PARTY_STICKERS)
-  "party-pray": "Sister at the Party", "party-believe": "Dad at the Party", "party-live": "Brother at the Party", "party-celebrate": "Mom at the Party", "party-christmas": "Star Singer at the Party", "party-easter": "Girl in White at the Party", "party-saints": "Saint Martha at the Party",
+  "party-pray": "Sister at the Party", "party-believe": "Dad at the Party", "party-live": "Brother at the Party", "party-early-church": "Grandpa at the Party", "party-celebrate": "Mom at the Party", "party-christmas": "Star Singer at the Party", "party-easter": "Girl in White at the Party", "party-saints": "Saint Martha at the Party",
   // Convent Kitchen: the chefs (tools/vox-stickers.mjs)
   "kitchen-chef-sister": "Sister Teresa with a Spoon", "kitchen-chef-novice": "Brother Lawrence with his Pot", "kitchen-chef-autochop": "St. Euphrosynos the Cook", "kitchen-chef-fastcook": "St. Paschal with his Crook", "kitchen-chef-autoskillet": "St. Lawrence with his Gridiron", "kitchen-chef-automeasure": "St. Hildegard with Herbs", "kitchen-chef-autobake": "St. Zita with Loaf and Keys", "kitchen-chef-autoplate": "St. Martha with her Ladle", "kitchen-chef-patient": "St. Benedict with his Rule", "kitchen-chef-brigid": "St. Brigid of Kildare", "kitchen-chef-elizabeth": "St. Elizabeth of Hungary", "kitchen-chef-honoratus": "St. Honoratus the Baker's Patron", "kitchen-chef-anthony": "St. Anthony with Lily and Bread",
 };

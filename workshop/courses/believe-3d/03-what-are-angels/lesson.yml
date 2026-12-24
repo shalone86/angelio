@@ -120,21 +120,21 @@ sections:
 
   - id: explain-2
     say: >-
-      One day God sent the angel Gabriel to a town called Nazareth, to a young woman named Mary. Gabriel told
-      her that she would be the Mother of Jesus, the Son of God. And Mary said yes!
+      One day God sent the angel Gabriel to a town called Nazareth, to the Virgin Mary. Gabriel told
+      her that she would be the Mother of Jesus, the Son of God. And she said yes!
     cues:
       - { at: Gabriel told her, mary: { head: right } }
-      - { at: And Mary said yes, camera: yes, mary: pray }
+      - { at: And she said yes, camera: yes, mary: pray }
 
   - id: who
-    say: Which angel brought God's message to Mary? Gabriel, Michael, or Raphael?
+    say: Which angel brought God's message to the Virgin Mary? Gabriel, Michael, or Raphael?
     ask:
       choose:
         - { text: Gabriel, say: Gabriel }
         - { text: Michael, say: Michael }
         - { text: Raphael, say: Raphael }
       answer: 1
-      recap: { say: "Which angel brought God's message to Mary? Gabriel, Michael, or Raphael?", q: "Which angel brought God's message to Mary?" }
+      recap: { say: "Which angel brought God's message to the Virgin Mary? Gabriel, Michael, or Raphael?", q: "Which angel brought God's message to the Virgin Mary?" }
     cues:
       - { at: 0, go: home, camera: wide }
 
@@ -267,7 +267,7 @@ claims:
     quotes:
       - { from: ccc, cite: CCC 329, text: "With their whole beings the angels are servants and messengers of God." }
       - { from: ccc, cite: CCC 330, text: "As purely spiritual creatures angels have intelligence and will: they are personal and immortal creatures" }
-  - says: Angels bring God's messages; Gabriel was sent to Mary.
+  - says: Angels bring God's messages; Gabriel was sent to the Virgin Mary.
     in: [lead-2, quote-2, explain-2, who]
     quotes:
       - { from: cop, cite: Christ – Our Pascha 117, text: "angels manifest the presence of God in the world" }

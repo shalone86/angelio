@@ -493,6 +493,7 @@
     scene.fog = new THREE.Fog("#120c1e", 7, 14);
     const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
     const set = SETS[lesson.stage.set](THREE, scene, lesson.stage);
+    if (set.far) camera.far = set.far;   // a wide view over the sea or a plain: how far the camera sees
     // Away scenes (`stage.away: { creation: { set: creation } }`): whole other places the lesson cuts to with a cue
     // `go: creation`, and back with `go: home`. Each is its own scene with its own camera shots and parts.
     const away = {};

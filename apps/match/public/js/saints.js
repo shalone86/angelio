@@ -37,7 +37,7 @@ export const SAINTS = [
   {
     id: "john", slug: "saint-john", name: "St. John", short: "John", stage: "apostles", sex: "m",
     symbol: "🦅", symbolLabel: "Eagle", clue: "Gospel Eagle",
-    blurb: "John wrote the fourth Gospel and cared for Mary.",
+    blurb: "John wrote the fourth Gospel and cared for the Virgin Mary.",
     cardBg: "#eef7e6", fallbacks: ["server-idle", "man-walk"],
     look: robe("#2f8a4c", "#8a3b1e", "#f6d7b8", { dress: "#c8262f" }),
     note: "Youthful face, green tunic and red cloak, holding a scroll.",
@@ -221,7 +221,7 @@ export const SAINTS = [
   {
     id: "kolbe", slug: "saint-kolbe", name: "St. Maximilian Kolbe", short: "Kolbe", stage: "modern", sex: "m",
     symbol: "📻", symbolLabel: "Radio", clue: "City of Radio",
-    blurb: "Kolbe built a radio station to share Mary's love, then gave his life for a friend.",
+    blurb: "Kolbe built a radio station to share the Virgin Mary's love, then gave his life for a friend.",
     cardBg: "#eceef2", fallbacks: ["monk-idle", "priest-idle"],
     look: robe("#3a3a40", "#4a2c1a", "#efc6a0", { belt: "#f4efe2" }),
     note: "Black Franciscan habit and round glasses.",

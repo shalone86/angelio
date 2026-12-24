@@ -171,8 +171,8 @@ export const RACKS = [
     icon: "🌸",
     swatch: "linear-gradient(145deg, #bcd0f0 0%, #f4a6c0 58%, #ffffff 100%)",
     goal: { title: "Row Starter", text: "Complete 8 candle chains", stat: "chains", target: 8 },
-    blurb: "Mary crowned with spring flowers, blue and white banners and petals drifting down.",
-    say: "May Crowning! Flowers for Mary.",
+    blurb: "The Virgin Mary crowned with spring flowers, blue and white banners and petals drifting down.",
+    say: "May Crowning! Flowers for the Virgin Mary.",
   },
   {
     id: "lent",
@@ -227,8 +227,8 @@ export const RACKS = [
     icon: "💧",
     swatch: "linear-gradient(145deg, #8a8d88 0%, #6aa8e8 58%, #ffffff 100%)",
     goal: { title: "Spring of Light", text: "Make 90 Just-in-Time saves", stat: "jit", target: 90 },
-    blurb: "A rock grotto with Mary, a little spring, blue and white, and lilies.",
-    say: "Lourdes Grotto! A little spring and Mary in the rocks.",
+    blurb: "A rock grotto with the Virgin Mary, a little spring, blue and white, and lilies.",
+    say: "Lourdes Grotto! A little spring and the Virgin Mary in the rocks.",
   },
   {
     id: "souls",

@@ -247,14 +247,14 @@ export const STYLES = [
     say: "Easter Morning! Tulips, painted eggs and a little lamb.",
   },
   {
-    id: "mary", category: "gardenStyle", name: "Mary's Garden", short: "Mary's Garden", icon: "💙",
+    id: "mary", category: "gardenStyle", name: "The Virgin Mary's Garden", short: "Marian Garden", icon: "💙",
     outfit: { robe: "#3f6fc0", apron: "#ffffff", trim: "#8ec5f8", hat: "#ffffff" },
     day: { grass: "#6cb060", dirt: "#d8ccb4", stone: "#ebe4d6", stoneDk: "#d0c6b2", bedWood: "#806046", planter: "#d8d0c0", awningA: "#ffffff", awningB: "#3f6fc0" },
     night: { grass: "#233632", dirt: "#625c50", stone: "#7c7770", stoneDk: "#635e58", bedWood: "#5a4433", planter: "#6e6a62", awningA: "#d8d8de", awningB: "#2d4f8c" },
     swatch: "linear-gradient(145deg, #ffffff 0%, #4f86d8 56%, #f5c22c 100%)",
     goal: { title: "Whole Garden", text: "Earn 2★ on every stage", check: ({ starsById }) => ALL_STAGES.every((id) => (starsById?.(id) ?? 0) >= 2), progress: ({ starsById }) => ({ cur: ALL_STAGES.filter((id) => (starsById?.(id) ?? 0) >= 2).length, max: ALL_STAGES.length }) },
-    blurb: "A little shrine of Mary on the wall with two candles, blue and white flowers, marigolds and a dove.",
-    say: "Mary's Garden! Blue and white flowers, and marigolds, which are Mary's gold.",
+    blurb: "A little shrine of the Virgin Mary on the wall with two candles, blue and white flowers, marigolds and a dove.",
+    say: "The Virgin Mary's Garden! Blue and white flowers, and marigolds, which are named after her.",
   },
   {
     id: "christmas", category: "gardenStyle", season: christmasSeason, // open to everyone from St. Nicholas Day to Epiphany

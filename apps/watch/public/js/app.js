@@ -19,7 +19,7 @@ import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
-import { HOME_ROWS, mixCourses, oneRow } from "./home-rows.js";
+import { HOME_ROWS, mixCourses, oneRow, showSeasonBox } from "./home-rows.js";
 import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING, SEASONS, seasonLessons } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
@@ -180,9 +180,11 @@ const hymnCard = (h) => `
     <span class="video-title">${esc(h.title)}</span>
     <span class="tag">${hymnTag(h)}</span>
   </a>`;
-/** The hymns for a season's shelves: the season's own first, then the all-year ones, then the rest. */
-const hymnsInOrder = (seasonId, list = HYMN_CARDS) => [
-  ...list.filter((h) => h.seasons.includes(seasonId)), ...list.filter((h) => !h.seasons.length), ...list.filter((h) => h.seasons.length && !h.seasons.includes(seasonId))];
+/** Christmas carols have their own row, from the first day of Advent through the Christmas season. */
+const carolTime = () => ["advent", "christmas"].includes(seasonOn(seasonToday())?.id);
+/** The hymns for the Hymns row: the season's own first, then his call-and-echo songs, then the all-year ones, then the rest. */
+const hymnsInOrder = (seasonId, all = HYMN_CARDS, list = all.filter((h) => h.kind !== "catechism")) => [
+  ...list.filter((h) => h.seasons.includes(seasonId)), ...all.filter((h) => h.kind === "catechism"), ...list.filter((h) => !h.seasons.length), ...list.filter((h) => h.seasons.length && !h.seasons.includes(seasonId))];
 /** The hymns a "Hymn of the day" is picked from: the season's own, or the all-year ones when it has none (never a Catechism song). */
 const hymnsOfSeason = (seasonId, list = HYMN_CARDS.filter((h) => h.kind !== "catechism")) => {
   const fit = list.filter((h) => h.seasons.includes(seasonId));
@@ -246,7 +248,7 @@ function seasonToday() {
 const comingLessons = () => christmasComing(seasonToday()) ? COMING.lessons.map((id) => LIB.lessons.find((l) => l.id === id)).filter(Boolean) : [];
 function seasonShelf() {
   const se = seasonOn(seasonToday());
-  if (se.id === "ordinary") return "";
+  if (!showSeasonBox(se.id, seasonToday())) return "";
   const inSeason = LIB.lessons.filter((l) => matchesSeason(l, se.id)), anyNew = inSeason.some((l) => !isClassic(l));
   const courses = LIB.courses.filter((c) => matchesSeason(c, se.id) && !(anyNew && isClassicCourse(c, LIB.lessons))), albums = LIB.albums.filter((a) => matchesSeason(a, se.id));
   const lessons = seasonMix(storyOrder(newest(inSeason), se.id));   // Christmas: in story order; the classics only while a season has few new ones
@@ -348,6 +350,7 @@ function viewHome() {
         <span class="video-title">${esc(hymn.title)}</span><span class="tag">${hymnTag(hymn)}</span></a>` : ""}
     </section>
     ${seasonShelf()}
+    ${carolTime() ? shelf("🎄", "Christmas carols", HYMN_CARDS.filter((h) => h.shelf === "christmas").map(hymnCard).join(""), "hymns") : ""}
     ${HOME_ROWS.map(homeRow).join("")}
     ${stickerBook()}
     ${STICKER_WORLD && !S.stickers().length ? `<p class="center"><a class="btn world-link" href="${STICKER_WORLD}">🌍 Play in Sticker World</a></p>` : ""}`;
@@ -368,6 +371,14 @@ function viewHome() {
 
 // ───────── "See all": every course, lesson, album or song on one page ─────────
 
+// The hymns page in sections, like Bell Tower's Songbook: Christmas carols first in Advent and Christmas.
+const HYMN_SHELVES = [["christmas", "🎄 Christmas carols"], ["advent", "🕯️ Advent"], ["lent", "✝️ Lent and Holy Week"], ["easter", "🌅 Easter and Pentecost"], ["echo", "🗣️ Sing and echo"], ["hymns", "⛪ Hymns"], ["eastern", "🎶 Divine Liturgy and Eastern chant"], ["spiritual", "🙌 Spirituals"]];
+function hymnSections() {
+  const se = seasonOn(seasonToday())?.id, now = ([id]) => (id === "christmas" ? carolTime() : id === (se === "holyweek" ? "lent" : se));
+  const seasonal = HYMN_SHELVES.slice(0, 4);
+  return [...seasonal.filter(now), ...HYMN_SHELVES.slice(4), ...seasonal.filter((s) => !now(s))]
+    .map(([id, title]) => ({ title, cards: HYMN_CARDS.filter((h) => h.shelf === id).map(hymnCard) })).filter((s) => s.cards.length);
+}
 function viewAll(kind) {
   const L = LISTS[kind];
   if (!L) { location.hash = "#/"; return; }
@@ -376,7 +387,7 @@ function viewAll(kind) {
     <section class="watch watch-library">
       <div class="watch-top"><a class="btn library-back" href="#/"><span aria-hidden="true">←</span> Back</a>
         <h1 class="watch-title collection-heading">All ${L.title.toLowerCase()}<span class="muted small course-of">${cards.length} ${L.title.toLowerCase()}</span></h1></div>
-      <div class="video-grid">${cards.join("")}</div>
+      ${kind === "hymns" ? hymnSections().map((s) => `<h2 class="shelf-title">${s.title}</h2><div class="video-grid">${s.cards.join("")}</div>`).join("") : `<div class="video-grid">${cards.join("")}</div>`}
     </section>`;
   speak(`All the ${L.title.toLowerCase()}.`);
   return mountCourseThumbs(app);

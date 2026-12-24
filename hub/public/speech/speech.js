@@ -19,7 +19,7 @@ const WHO = [["kid", "🧒 A child"], ["grown-up", "🧑 A grown-up"]];
 const SETS = {
   short: ["🐱 Short words", "cat bit bot sun cup map nap pig dog bed hen fox"],
   long: ["🐰 Longer words", "rabbit picnic rainbow pumpkin turtle basket kitten robot dragon apple"],
-  church: ["⛪ Church words", "Jesus Mary Amen holy grace candle angel prayer church Bible"],
+  church: ["⛪ Church words", "Jesus, Virgin Mary, Amen, holy, grace, candle, angel, prayer, church, Bible"],
   own: ["✏️ My own word", ""],
 };
 let model = store.get("speech:model") || MODELS[0][0], who = store.get("speech:who") || "kid", set = "short";
@@ -35,7 +35,7 @@ function pills(el, items, current, onPick) {
 function menus() {
   pills($("models"), MODELS, model, (m) => { if (m === model) return; model = m; store.set("speech:model", m); asr = null; $("mic").disabled = true; $("load").disabled = false; $("answer").textContent = "Get ready first (step 1)."; menus(); });
   pills($("who"), WHO, who, (w) => { who = w; store.set("speech:who", w); menus(); });
-  pills($("sets"), Object.entries(SETS).map(([k, [label]]) => [k, label]), set, (s) => { set = s; $("own").hidden = s !== "own"; if (s !== "own") useList(SETS[s][1].split(" ")); menus(); });
+  pills($("sets"), Object.entries(SETS).map(([k, [label]]) => [k, label]), set, (s) => { set = s; $("own").hidden = s !== "own"; if (s !== "own") useList(SETS[s][1].split(SETS[s][1].includes(",") ? ", " : " ")); menus(); });
 }
 function useList(words) { list = words; at = 0; show(); }
 function show() {

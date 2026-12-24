@@ -100,7 +100,7 @@ export const LEVELS_45 = [
       ["eight", "8️⃣", "A spider has eight legs."], ["ate", "🍽️", "I ate all my lunch."], ["sail", "⛵", "The boat has a white sail."],
       ["sale", "🏷️", "The bikes are on sale."], ["tail", "🐕", "The dog wags its tail."], ["tale", "📖", "Grandpa told us a tale."],
       ["sea", "🌊", "Fish swim in the sea."], ["see", "👀", "I can see the moon."], ["sun", "☀️", "The sun is hot today."],
-      ["son", "👦", "Mary held her son."], ["hole", "🕳️", "The dog dug a hole."], ["whole", "🍕", "We ate the whole pizza."],
+      ["son", "👦", "The Virgin Mary held her son."], ["hole", "🕳️", "The dog dug a hole."], ["whole", "🍕", "We ate the whole pizza."],
       ["write", "✍️", "Write your name here."], ["right", "👉", "Turn right at the corner."], ["blue", "🔵", "The sky is blue."],
       ["blew", "🌬️", "The wind blew hard."], ["bear", "🐻", "The bear sleeps all winter."], ["bare", "🦶", "I walked in bare feet."],
       ["meat", "🥩", "We had meat for dinner."], ["meet", "🤝", "Nice to meet you!"], ["week", "📅", "A week has seven days."],

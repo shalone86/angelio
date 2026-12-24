@@ -25,7 +25,7 @@ export const TRY = {
   "esther": ["Act", "Hold a royal court. One person is the king on a \"throne\" holding a wooden spoon for a golden scepter. Everyone else takes turns coming to ask for something kind. The king holds out the scepter to welcome each one."],
   "prophecy": ["Draw", "Make a name poster for Jesus. Each person picks one of his names, Wonderful Counselor, Mighty God, Everlasting Father, or Prince of Peace, and draws a picture to go with it."],
   "zechariah": ["Play", "Silent Zechariah: for the next five minutes, nobody can talk. Try to act out \"His name is John!\" and other messages with only your hands and faces."],
-  "gabriel": ["Act", "Make a living picture: freeze like a painting of the angel visiting Mary. Take turns being Gabriel and Mary, and whisper the angel's words: \"Do not be afraid.\""],
+  "gabriel": ["Act", "Make a living picture: freeze like a painting of the angel visiting the Virgin Mary. Take turns being Gabriel and the Virgin Mary, and whisper the angel's words: \"Do not be afraid.\""],
   "mary": ["Sing", "Pray a Hail Mary as call and response, the way families have prayed the Rosary for centuries: the leader says the first half, and everyone answers with the second half."],
   "elizabeth": ["Move", "Baby John leaped for joy! Have someone hum, clap, or play a tune while everyone does a joy dance. When the music stops, freeze!"],
   "john-baptist": ["Sing", "Call and response: the leader calls \"Prepare the way of the Lord!\" and everyone answers \"Make his paths straight!\" Then work together to clear a path through the messiest room in the house."],

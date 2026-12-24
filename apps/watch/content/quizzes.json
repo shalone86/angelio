@@ -129,7 +129,7 @@
    },
    {
     "type": "choice",
-    "q": "In an icon of Mary, she points us to Jesus.",
+    "q": "In an icon of the Virgin Mary, she points us to Jesus.",
     "choices": [
      "True",
      "False"
@@ -467,7 +467,7 @@
     "type": "choice",
     "q": "Who should sacred art show?",
     "choices": [
-     "Jesus, Mary or the saints",
+     "Jesus, the Virgin Mary or the saints",
      "Famous kings",
      "Anything at all"
     ],
@@ -547,7 +547,7 @@
       "Bow the head"
      ]
     ],
-    "why": "In the video: we genuflect when we pass the tabernacle, and bow our heads at the name of Jesus, Mary, and the Trinity."
+    "why": "In the video: we genuflect when we pass the tabernacle, and bow our heads at the name of Jesus, the Virgin Mary, and the Trinity."
    }
   ]
  },
@@ -1557,7 +1557,7 @@
      ],
      [
       "Gabriel",
-      "Told Mary about Jesus"
+      "Told the Virgin Mary about Jesus"
      ],
      [
       "Raphael",
@@ -1633,14 +1633,14 @@
    },
    {
     "type": "choice",
-    "q": "Which angel told Mary she would have baby Jesus?",
+    "q": "Which angel told the Virgin Mary she would have baby Jesus?",
     "choices": [
      "Gabriel",
      "Michael",
      "Raphael"
     ],
     "answer": 0,
-    "why": "In the video: the angel Gabriel told Mary she would have a baby who would be the Savior of the world."
+    "why": "In the video: the angel Gabriel told the Virgin Mary she would have a baby who would be the Savior of the world."
    }
   ]
  },
@@ -1878,12 +1878,12 @@
     "type": "choice",
     "q": "Who is in a nativity scene?",
     "choices": [
-     "Mary, Joseph and baby Jesus",
+     "The Virgin Mary, Joseph and baby Jesus",
      "Noah and the ark",
      "Moses and Pharaoh"
     ],
     "answer": 0,
-    "why": "In the video: it includes Mary, Joseph and the baby Jesus, the shepherds, the wise men and animals."
+    "why": "In the video: it includes the Virgin Mary, Joseph and the baby Jesus, the shepherds, the wise men and animals."
    },
    {
     "type": "blank",

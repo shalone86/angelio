@@ -144,12 +144,12 @@ sections:
   # 2. The wedding at Cana
   - id: lead-2
     say: >-
-      God! One day, Jesus and his mother Mary went to a wedding, in a town called Cana. But the wine ran out! Mary told Jesus. He asked the servants to fill six big stone jars with water. And Jesus changed the water into wine! It was his first miracle. A Byzantine wedding prayer says Jesus went there to show
+      God! One day, Jesus and his mother, the Virgin Mary, went to a wedding, in a town called Cana. But the wine ran out! She told Jesus. He asked the servants to fill six big stone jars with water. And Jesus changed the water into wine! It was his first miracle. A Byzantine wedding prayer says Jesus went there to show
     cues:
       - { at: 0, camera: wide, dad: stand, kid: stand }
       - { at: One day, go: cana, camera: wide }
       - { at: But the wine, camera: couple, bride-c: { head: down }, groom-c: { head: left } }
-      - { at: Mary told, camera: ask, mary-c: { head: right }, jesus-c: { head: left } }
+      - { at: She told, camera: ask, mary-c: { head: right }, jesus-c: { head: left } }
       - { at: He asked, camera: jars, holds: { pitcher: sv1 }, light: jars.fill }
       - { at: And Jesus changed, light: jars.wine, jesus-c: { head: down } }
       - { at: It was his, camera: taste, holds: { pitcher: none, cup: stew }, stew: { head: down }, sv1: stand }
