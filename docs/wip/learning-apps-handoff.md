@@ -5,7 +5,7 @@ The branch is **`claude/voices-stickers`** (pushed, main merged in, **not live**
 Another chat makes the lessons (history); it finishes the last three voice recordings and pushes them to this branch, then leaves it to you.
 
 **Update, Dec 24:** PreK Math's seven voices (he said they sound good) and the Sticker World pictures are **live** (main 1fa168da, hub v128). Work continues on `claude/learning-apps`.
-Fractions and Maps have their pictures there, not live, waiting for him to look: https://claude.ai/artifact/PcmnxUg5ZUacYuQ3tbezAT (Fractions) and
+Fractions and Maps have their pictures too, live since Dec 24 (main 1048356a, hub v130). His private copies: https://claude.ai/artifact/PcmnxUg5ZUacYuQ3tbezAT (Fractions) and
 https://claude.ai/artifact/8TxpmFpw61Qg7pQ9xqfjyu (Maps). How: `docs/wip/art-pages/README.md`. The next small ones are Measure (29) and Doubles (33). The tables below are from before this.
 
 ## The goal
