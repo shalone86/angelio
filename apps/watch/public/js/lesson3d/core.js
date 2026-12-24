@@ -1276,8 +1276,9 @@
     const flatMat = (c, n, basic) => new THREE[basic ? "MeshBasicMaterial" : "MeshLambertMaterial"]({ color: c, polygonOffset: true, polygonOffsetFactor: -2 * n, polygonOffsetUnits: -2 * n });
     /** He lies on his back: two eyes with nothing above them and his forehead (or chin) in front of them. */
     function facesUp(cells) {
-      const has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`)), up = eyeCol ? cells.filter((c) => String(c[3]).toLowerCase() === eyeCol && !has.has(`${c[0]},${c[1] + 1},${c[2]}`)) : [];
-      return up.length === 2 && up.every((c) => has.has(`${c[0]},${c[1]},${c[2] + 1}`));
+      const at = new Map(cells.map((c) => [`${c[0]},${c[1]},${c[2]}`, String(c[3]).toLowerCase()])), E = eyeCol ? cells.filter((c) => String(c[3]).toLowerCase() === eyeCol) : [];
+      const up = E.filter((c) => !at.has(`${c[0]},${c[1] + 1},${c[2]}`)), front = (c) => at.get(`${c[0]},${c[1]},${c[2] + 1}`);
+      return up.length === 2 && up.every((c) => front(c) && front(c) !== eyeCol);   // somebody standing has his eyes in front (a hollow head has eye blocks behind them)
     }
     function eyeParts(cells, split, mesh) {
       if (!eyeCol) return;
