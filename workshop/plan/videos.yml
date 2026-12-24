@@ -418,7 +418,7 @@ videos:
   - {id: history-pentecost, title: "Pentecost: the Church Is Born", course: history, era: early, status: done, lesson: history-3d/01-pentecost-the-church-is-born, note: "approved Dec 23, 2026"}
   - {id: history-peter-and-paul, title: "Saints Peter and Paul in Rome", course: history, era: early, status: done, lesson: history-3d/02-peter-and-paul-in-rome, note: "approved Dec 23, 2026"}
   - {id: history-the-martyrs, title: "The Martyrs: Saint Perpetua", course: history, era: early, status: done, lesson: history-3d/03-the-martyrs-saint-perpetua, note: "approved Dec 23, 2026"}
-  - {id: history-constantine, title: "Constantine: the Church Set Free", course: history, era: early, status: script, lesson: history-3d/04-constantine-the-church-set-free, note: "313; draft with his notes fixed, waits for his last look (Dec 23, 2026)"}
+  - {id: history-constantine, title: "Constantine: the Church Set Free", course: history, era: early, status: done, lesson: history-3d/04-constantine-the-church-set-free, note: "313; approved Dec 23, 2026"}
   - {id: history-nicaea, title: "The Council of Nicaea and the Creed", course: history, era: early, status: done, lesson: history-3d/05-the-council-of-nicaea, note: "approved Dec 23, 2026; 325; St Nicholas, St Athanasius"}
   - {id: history-desert-fathers, title: "The Desert Fathers: Saint Anthony", course: history, era: early, status: todo}
   - {id: history-augustine, title: "Saint Augustine", course: history, era: early, status: todo}
