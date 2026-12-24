@@ -308,7 +308,8 @@ sections:
       Great remembering! This week, tell someone, I am a Christian! Or, if you are not baptized yet, tell Jesus that you love him.
       Saint Perpetua and Saint Felicity, pray for us!
     cues:
-      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, pose: stand }, s2: { walk: end-b, pose: hands-back } }
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
       - { at: This week, grandpa: point, kid: hands-back }
       - { at: Saint Perpetua, grandpa: pray-standing, kid: pray-standing, s1: pray-standing, s2: pray-standing }
 
