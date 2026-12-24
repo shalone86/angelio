@@ -145,7 +145,7 @@ sections:
     say: >-
       He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled
       away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her
-      name. Mary! And she knew. It was Jesus! So Mary Magdalene hurried to tell the apostles, I have seen the Lord!
+      name. Mary! And she knew. It was Jesus! So Mary hurried to tell the apostles, I have seen the Lord!
     cues:
       - { at: Some women, w-b: { head: left } }
       - { at: But the big, mary-m: think, w-b: { head: ahead } }
@@ -154,7 +154,7 @@ sections:
       - { at: Then a man, show: jesus-g, mary-m: { head: ahead } }
       - { at: And she knew, mary-m: { walk: mary-turn, eyes: normal, pose: stand } }
       - { at: It was Jesus, mary-m: { pose: pray-standing, head: ahead } }
-      - { at: So Mary Magdalene hurried, go: news, camera: news, mary-n: { walk: mary-in }, peter-n: { pose: stand, eyes: sad }, john-n: { pose: arms-crossed, head: right }, andrew-n: { pose: think }, james-n: { head: down }, philip-n: { pose: hands-back }, bart-n: { head: right } }
+      - { at: So Mary hurried, go: news, camera: news, mary-n: { walk: mary-in }, peter-n: { pose: stand, eyes: sad }, john-n: { pose: arms-crossed, head: right }, andrew-n: { pose: think }, james-n: { head: down }, philip-n: { pose: hands-back }, bart-n: { head: right } }
       - { at: I have seen, mary-n: wave, peter-n: { eyes: normal, pose: think }, john-n: { pose: stand, head: ahead }, james-n: { head: ahead } }
 
   - id: messengers
