@@ -59,6 +59,7 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **Frost on the ground** | Little white flakes over the ground that keep spreading as the scene plays (`grow: true`): manna in the morning. | `effect()` frost |
 | **Pillar of cloud** | A tall column of soft puffs, slowly turning. | `effect()` pillar |
 | **Bigger fire** | `size` stretches the fire effect wider and taller (the burning bush). | `effect()` fire |
+| **A living wood fire** | Small blocks rise in five tongues and shrink, white-hot to red, with breathing coals and sparks. | `livingFire` in `constantine-free.js` |
 | **Little cube swarms** | Fish leaping, birds, quail, sparkles, angels' light going up and down: many small glowing cubes, each on its own path. | `swarm()` / `effect()` in `jesse-play.js` |
 | **Camera moves** | push, orbit, rise, pan, tilt (looks up at the sky, ground stays in view), ladder. | `storyCamera()` in `jesse-play.js` |
 | **Close view for a moment (games)** | The game camera glides to a named view that fits a few key points (the iconostasis doors and front pews at the Liturgy entrance), then back to the whole room. Screen labels (📌, counters) hide while it moves. | `look("front" \| "full")`, `VIEWS`, `fit()` in `apps/usher/public/js/nave.js` |

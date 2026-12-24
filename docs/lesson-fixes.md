@@ -248,3 +248,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - The voice reads "a deep bow" like an archer's bow. The bow of the body rhymes with "cow": respell it for the voice, and check how it sounds, since speech recognition writes "bow" for both (his note, Dec 23).
 - Two women with long hair never stand side by side in a row: put a man between, or 1.2 apart, so their hair can't cross (his note, Dec 23).
 - A robe has the same color at the neck as below it on both frames, or a stray block blinks when he breathes in (his note, Dec 23).
+- A fire pit burns with `livingFire`, not cone flames (his note, Dec 23).
