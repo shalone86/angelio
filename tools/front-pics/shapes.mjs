@@ -19,7 +19,7 @@ const TEST = {
   pentagon: (x, y) => poly(5, x, y), hexagon: (x, y) => poly(6, x, y), rhombus: (x, y) => Math.abs(x) + Math.abs(y) < 1,
   trapezoid: (x, y) => y > -0.7 && y < 0.7 && Math.abs(x) < 0.78 - y * 0.32, rectangle: (x, y) => Math.abs(y) < 0.6, right: (x, y) => x < -y,
   crescent: (x, y) => x * x + y * y < 1 && (x - 0) ** 2 + (y - 0.62) ** 2 > 0.75, moon: (x, y) => x * x + y * y < 1 && (x - 0.55) ** 2 + (y - 0.22) ** 2 > 0.62, sock: (x, y) => (x > -0.5 && x < 0.2 && y > -0.3) || (x > -0.5 && x < 0.85 && y <= -0.3 && y > -0.95 && (x < 0.2 || y < -0.35)),
-  bar: (x, y) => Math.abs(y) < 0.3,
+  bar: (x, y) => Math.abs(y) < 0.3, oval: (x, y) => x * x + (y / 0.66) ** 2 < 1, diamond: (x, y) => Math.abs(x) / 0.84 + Math.abs(y) < 1,
 };
 const poly = (n, x, y) => { const a = Math.atan2(x, y), s = 6.28318 / n, k = ((a + s / 2) % s + s) % s - s / 2; return Math.hypot(x, y) * Math.cos(k) < Math.cos(s / 2); };
 /** A flat standing piece: kind from TEST, painted with a lighter rim. fill(x, y) may give a face color of its own. */
@@ -119,5 +119,24 @@ export const bill = (v = 1) => { const o = [], W = 46, H = 22, txt = "$" + v; fo
 export const page = (n = 5, { hot = [], t = "blue", indent = false } = {}) => { const o = [], W = 30, H = 38; for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) for (let z = 0; z < 2; z++) { const line = Math.floor((H - 5 - y) / 6), r = (H - 5 - y) % 6, on = z && r < 2 && y < H - 4 && line >= 0 && line < n && x > (indent && !line ? 8 : 3) && x < (line === n - 1 ? 18 : W - 4) && x % 7 !== 3; o.push([x, y, z, on ? (hot.includes(line) ? T[t][0] : "#7c8794") : x === 0 || y === 0 || x === W - 1 || y === H - 1 ? "#cdbf9f" : "#fffaf0"]); } return o; };
 /** A pencil standing on its point. */
 export const pencil = (t = "gold") => { const o = [], [a, b, d] = T[t]; for (let y = 0; y < 34; y++) { const r = y < 2 ? 0.6 : y < 7 ? 0.6 + (y - 1) * 0.42 : 3; for (let x = -3; x < 4; x++) for (let z = -3; z < 4; z++) if (Math.hypot(x, z) <= r + 0.2) o.push([x, y, z, y < 2 ? INK : y < 7 ? "#efcf9c" : y > 30 ? "#f08bb0" : y > 28 ? "#b9c4cf" : x < -1 ? b : x > 1 ? d : a]); } return o; };
+/** A pencil lying down, L cubes long, point on the left: every length is just as thick, so a longer one really is longer. */
+export function longPencil(L, t = "gold") {
+  const o = [], [a, b, d] = T[t];
+  for (let x = 0; x < L; x++) { const r = x < 7 ? 0.7 + x * 0.42 : 3.4; for (let y = -3; y < 4; y++) for (let z = -3; z < 4; z++) if (Math.hypot(y, z) <= r) o.push([x, y + 3, z, x < 2 ? "#3a4654" : x < 7 ? "#f4d9b0" : x >= L - 4 ? "#f08bb0" : x >= L - 6 ? "#b9c4cf" : y > 1 ? b : y < -1 ? d : a]); }
+  return o;
+}
+/** A snake lying straight, L cubes long, head on the right, as thick at every length. */
+export function longSnake(L, t = "green") {
+  const o = [], [a, b, d] = T[t];
+  for (let x = 0; x < L; x++) {
+    const head = x >= L - 9, r = head ? (x >= L - 2 ? 2.7 : 3.7) : Math.min(2.6, 1 + x * 0.25), w = head ? 0 : Math.round(Math.sin(x / 2.6) * 1.2 * Math.min(1, (L - 9 - x) / 5));
+    for (let y = -4; y < 5; y++) for (let z = -4; z < 5; z++) if (Math.hypot(y, z) <= r) {
+      const eye = x >= L - 5 && x < L - 3 && y >= 1 && y < 3 && z >= 2;
+      o.push([x, y + 4 + (head ? 0 : w), z, eye ? (x === L - 4 && y === 1 ? "#183153" : "#ffffff") : !head && x % 8 < 2 ? "#ffc93c" : y > 1 ? b : y < -1 ? d : a]);
+    }
+  }
+  for (let x = 0; x < 3; x++) o.push([L + x, 3, 0, "#e0453c"]);
+  return o;
+}
 /** A speech bubble with text in it. */
 export const bubble = (text = "…", t = "blue") => { const chars = [...text], M = 2, w = Math.max(22, chars.length * 6 * M + 8), h = 24, o = []; const inside = (x, y) => { const rx = Math.min(x, w - 1 - x), ry = Math.min(y, h - 1 - y); return rx >= 0 && ry >= 0 && !(rx + ry < 4); }; for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) if (inside(x, y)) for (let z = 0; z < 3; z++) { const rim = !inside(x - 1, y) || !inside(x + 1, y) || !inside(x, y - 1) || !inside(x, y + 1), px = Math.floor((x - (w - chars.length * 12 + 2) / 2) / 2), py = Math.floor((h - 1 - y - 5) / 2), i = Math.floor(px / 6), lx = px - i * 6; o.push([x, y + 7, z, rim ? T[t][0] : z === 2 && chars[i] && chars[i] !== "…" && lx >= 0 && lx < 5 && py >= 0 && py < 7 && lit(chars[i], lx, py) ? INK : z === 2 && text === "…" && y > 9 && y < 14 && [5, 10, 15].some((k) => x > k && x < k + 4) ? INK : "#ffffff"]); } for (let y = 0; y < 7; y++) for (let x = 5; x < 5 + y; x++) for (let z = 0; z < 3; z++) o.push([x, y, z, x === 5 || x === 4 + y ? T[t][0] : "#ffffff"]); return o; };

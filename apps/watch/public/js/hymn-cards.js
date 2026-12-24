@@ -176,5 +176,157 @@ export const HYMN_CARDS = [
    ["#f08a24", 64.7, 7.8, 29],
    ["#f08a24", 74.4, 7.8, 29],
    ["#f08a24", 84.2, 7.8, 29]]
+ },
+ { "id": "our-father-tone", "title": "Our Father (reciting tone)", "kind": "eastern", "seasons": [], "slavonic": true, "first": "Our Father,", "notes": [
+   ["#e5484d", 6, 5.3, 51.8],
+   ["#f08a24", 13.3, 5.3, 44.8],
+   ["#f2c230", 20.7, 27.3, 37.8],
+   ["#f2c230", 50, 12.7, 37.8],
+   ["#f2c230", 64.7, 27.3, 37.8]]
+ },
+ { "id": "god-is-the-lord-tones", "title": "God Is the Lord, in Five Tones (Boh Hospoď)", "kind": "eastern", "seasons": [], "slavonic": false, "first": "Boh Hospoď i javisja nam,", "notes": [
+   ["#f2c230", 6, 12.7, 50],
+   ["#3fae5a", 20.7, 27.3, 43],
+   ["#2a9fd6", 50, 12.7, 36],
+   ["#2a9fd6", 64.7, 5.3, 36],
+   ["#3fae5a", 72, 5.3, 43],
+   ["#f2c230", 79.3, 5.3, 50],
+   ["#2a9fd6", 86.7, 5.3, 36]]
+ },
+ { "id": "come-let-us-worship", "title": "O Come, Let Us Worship", "kind": "eastern", "seasons": [], "slavonic": true, "first": "O come, let us worship and fall down before Christ.", "notes": [
+   ["#2a9fd6", 6, 6.8, 38],
+   ["#3fae5a", 14.8, 6.8, 45],
+   ["#f2c230", 23.6, 6.8, 52],
+   ["#3fae5a", 32.4, 6.8, 45],
+   ["#2a9fd6", 41.2, 15.6, 38],
+   ["#2a9fd6", 58.8, 15.6, 38],
+   ["#2a9fd6", 76.4, 15.6, 38]]
+ },
+ { "id": "holy-lord-of-sabaoth", "title": "Holy, Holy, Holy, Lord of Sabaoth", "kind": "eastern", "seasons": [], "slavonic": true, "first": "Holy, Holy,", "notes": [
+   ["#e5484d", 6, 15.6, 45],
+   ["#9b4fd1", 23.6, 6.8, 52],
+   ["#e5484d", 32.4, 6.8, 45],
+   ["#f08a24", 41.2, 15.6, 38],
+   ["#f2c230", 58.8, 6.8, 31],
+   ["#f08a24", 67.6, 6.8, 38],
+   ["#e5484d", 76.4, 15.6, 45]]
+ },
+ { "id": "we-praise-thee", "title": "We Praise Thee", "kind": "eastern", "seasons": [], "slavonic": true, "first": "We praise thee,", "notes": [
+   ["#e5484d", 6, 15.6, 47.3],
+   ["#e5484d", 23.6, 15.6, 47.3],
+   ["#f08a24", 41.2, 15.6, 40.3],
+   ["#f2c230", 58.8, 33.2, 33.3]]
+ },
+ { "id": "blessed-be-the-name", "title": "Blessed Be the Name of the Lord", "kind": "eastern", "seasons": [], "slavonic": true, "first": "Blessed be the Name of the Lord,", "notes": [
+   ["#e5484d", 6, 17.6, 60],
+   ["#f08a24", 25.6, 17.6, 53],
+   ["#f2c230", 45.1, 7.8, 46],
+   ["#3fae5a", 54.9, 7.8, 39],
+   ["#2a9fd6", 64.7, 7.8, 32],
+   ["#2a9fd6", 74.4, 7.8, 32],
+   ["#2a9fd6", 84.2, 7.8, 32]]
+ },
+ { "id": "many-years", "title": "Many Years (Mnohaja Lita)", "kind": "eastern", "seasons": [], "slavonic": false, "first": "Na mnohaja lita,", "notes": [
+   ["#f2c230", 6, 16.9, 51],
+   ["#3fae5a", 24.9, 4.3, 44],
+   ["#2a9fd6", 31.1, 10.6, 37],
+   ["#4b5fd1", 43.7, 10.6, 30],
+   ["#2a9fd6", 56.3, 23.1, 37],
+   ["#3fae5a", 81.4, 4.3, 44],
+   ["#f2c230", 87.7, 4.3, 51]]
+ },
+ { "id": "holy-god", "title": "Holy God, We Praise Thy Name", "kind": "hymn", "seasons": [], "slavonic": false, "first": "Holy God, we praise Thy Name,", "notes": [
+   ["#e5484d", 6, 20, 44],
+   ["#e5484d", 28, 9, 44],
+   ["#e5484d", 39, 9, 44],
+   ["#9b4fd1", 50, 9, 51],
+   ["#e5484d", 61, 9, 44],
+   ["#f08a24", 72, 9, 37],
+   ["#f2c230", 83, 9, 30]]
+ },
+ { "id": "hail-holy-queen", "title": "Hail, Holy Queen, Enthroned Above", "kind": "hymn", "seasons": [], "slavonic": false, "first": "Hail, holy Queen, enthron'd above,", "notes": [
+   ["#f2c230", 6, 4.8, 54],
+   ["#3fae5a", 12.8, 4.8, 47],
+   ["#2a9fd6", 19.5, 11.5, 40],
+   ["#2a9fd6", 33.1, 11.5, 40],
+   ["#2a9fd6", 46.6, 11.5, 40],
+   ["#4b5fd1", 60.2, 11.5, 33],
+   ["#2a9fd6", 73.7, 18.3, 40]]
+ },
+ { "id": "faith-of-our-fathers", "title": "Faith of Our Fathers", "kind": "hymn", "seasons": [], "slavonic": false, "first": "Faith of our fathers, living still,", "notes": [
+   ["#f2c230", 6, 10.6, 31],
+   ["#f08a24", 18.6, 10.6, 38],
+   ["#e5484d", 31.1, 10.6, 45],
+   ["#e5484d", 43.7, 10.6, 45],
+   ["#9b4fd1", 56.3, 10.6, 52],
+   ["#e5484d", 68.9, 10.6, 45],
+   ["#f08a24", 81.4, 10.6, 38]]
+ },
+ { "id": "go-tell-it", "title": "Go Tell It on the Mountain", "kind": "spiritual", "seasons": ["christmas"], "slavonic": false, "first": "When I was a seeker I sought both night and day,", "notes": [
+   ["#f2c230", 6, 9, 49],
+   ["#2a9fd6", 17, 9, 35],
+   ["#2a9fd6", 28, 9, 35],
+   ["#4b5fd1", 39, 9, 28],
+   ["#2a9fd6", 50, 9, 35],
+   ["#f2c230", 61, 20, 49],
+   ["#e5484d", 83, 9, 63]]
+ },
+ { "id": "were-you-there", "title": "Were You There?", "kind": "spiritual", "seasons": ["lent", "holyweek"], "slavonic": false, "first": "Were you there when they crucified my Lord?", "notes": [
+   ["#2a9fd6", 6, 9, 67],
+   ["#e5484d", 17, 9, 46],
+   ["#f2c230", 28, 20, 32],
+   ["#f2c230", 50, 9, 32],
+   ["#f2c230", 61, 9, 32],
+   ["#f08a24", 72, 9, 39],
+   ["#e5484d", 83, 9, 46]]
+ },
+ { "id": "lord-i-want", "title": "Lord, I Want to Be a Christian", "kind": "spiritual", "seasons": [], "slavonic": false, "first": "Lord, I want to be a Christian in-a my heart,", "notes": [
+   ["#e5484d", 6, 10.6, 53],
+   ["#e5484d", 18.6, 10.6, 53],
+   ["#f2c230", 31.1, 16.9, 39],
+   ["#f2c230", 50, 4.3, 39],
+   ["#2a9fd6", 56.3, 10.6, 25],
+   ["#f2c230", 68.9, 10.6, 39],
+   ["#f08a24", 81.4, 10.6, 46]]
+ },
+ { "id": "jacobs-ladder", "title": "We Are Climbing Jacob's Ladder", "kind": "spiritual", "seasons": [], "slavonic": false, "first": "We are climbing Jacob's ladder,", "notes": [
+   ["#f2c230", 6, 4.8, 48],
+   ["#f2c230", 12.8, 18.3, 48],
+   ["#f2c230", 33.1, 4.8, 48],
+   ["#f2c230", 39.8, 18.3, 48],
+   ["#2a9fd6", 60.2, 4.8, 34],
+   ["#2a9fd6", 66.9, 18.3, 34],
+   ["#2a9fd6", 87.2, 4.8, 34]]
+ },
+ { "id": "amazing-grace", "title": "Amazing Grace", "kind": "hymn", "seasons": [], "slavonic": false, "first": "Amazing grace! how sweet the sound", "notes": [
+   ["#2a9fd6", 6, 7.8, 65],
+   ["#e5484d", 15.8, 17.6, 44],
+   ["#f2c230", 35.3, 2.9, 30],
+   ["#e5484d", 40.2, 2.9, 44],
+   ["#f2c230", 45.1, 17.6, 30],
+   ["#f08a24", 64.7, 7.8, 37],
+   ["#e5484d", 74.4, 17.6, 44]]
+ },
+ { "id": "who-are-the-saints", "title": "Who Are the Saints?", "kind": "catechism", "seasons": [], "slavonic": false, "first": "Who are the saints?", "notes": [
+   ["#e5484d", 6, 31, 43.8],
+   ["#f08a24", 39, 9, 36.8],
+   ["#e5484d", 50, 9, 43.8],
+   ["#e5484d", 61, 31, 43.8]]
+ },
+ { "id": "sign-of-the-cross", "title": "The Sign of the Cross", "kind": "catechism", "seasons": [], "slavonic": false, "first": "Why do we make the sign of the cross?", "notes": [
+   ["#2a9fd6", 6, 14, 43],
+   ["#2a9fd6", 22, 6, 43],
+   ["#4b5fd1", 30, 6, 36],
+   ["#2a9fd6", 38, 22, 43],
+   ["#2a9fd6", 62, 6, 43],
+   ["#2a9fd6", 70, 14, 43],
+   ["#2a9fd6", 86, 6, 43]]
+ },
+ { "id": "god-created-it-all", "title": "God Created It All", "kind": "catechism", "seasons": [], "slavonic": false, "first": "God created us", "notes": [
+   ["#2a9fd6", 6, 7.8, 56],
+   ["#4b5fd1", 15.8, 7.8, 49],
+   ["#e5484d", 25.6, 7.8, 35],
+   ["#4b5fd1", 35.3, 17.6, 49],
+   ["#f2c230", 54.9, 37.1, 21]]
  }
 ];

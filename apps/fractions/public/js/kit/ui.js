@@ -1,6 +1,7 @@
 // Shared screens and bits: escaping, stars, the "Next" button, the finish screen with stickers,
 // the grown-ups settings card, and a click sound for every button.
 
+import { stickerPic } from "./sticker-pics.js";
 import * as S from "./store.js";
 import { speak, stop, resetCutoffs, clearAutoMute, isVoiceActive, voiceTurnedOnByKid, browserVoices, whenQuiet, chooseVoice, chosenVoice, familyVoices } from "./tts.js";
 import { health } from "./api.js";
@@ -28,7 +29,7 @@ export const STICKERS = ["🦄", "🚀", "🦖", "🌈", "🐙", "🎈", "🦋",
   "art:mary", "art:baby-jesus", "art:sacred-heart", "art:chalice", "art:monstrance", "art:bible", "art:lily",
   "art:st-joseph", "art:st-francis", "art:guardian-angel", "art:holy-family", "art:rosary", "art:agnus-dei", "art:advent-wreath", "art:loaves-fishes"];
 
-/** A sticker as HTML: an emoji, or one of our drawings ("art:mary") or voxel stickers ("vox:priest-bless"). Sized by font-size, like emoji. */
+/** A sticker as HTML: the voxel picture of an emoji or a voxel sticker ("vox:priest-bless"), or one of our drawings ("art:mary"). Sized by font-size, like emoji. */
 const ART = { mary: "Mary", "baby-jesus": "Baby Jesus", "sacred-heart": "Sacred Heart", chalice: "Chalice", monstrance: "Monstrance", bible: "Holy Bible", lily: "Lily",
   "st-joseph": "St. Joseph", "st-francis": "St. Francis", "guardian-angel": "Guardian angel", "holy-family": "The Holy Family", rosary: "Rosary", "agnus-dei": "Lamb of God", "advent-wreath": "Advent wreath", "loaves-fishes": "Loaves and fishes" };
 export const VOX_NAMES = {
@@ -54,7 +55,8 @@ export const VOX_STICKERS = Object.keys(VOX_NAMES).map((k) => `vox:${k}`);
 export const stickerHtml = (e) => {
   const s = String(e ?? "");
   if (s.startsWith("art:")) return `<img class="art-sticker" src="https://angelio.org/stickers/art/${esc(s.slice(4))}.svg" alt="${esc(ART[s.slice(4)] ?? "sticker")}" draggable="false">`;
-  if (s.startsWith("vox:")) return `<img class="art-sticker" src="https://angelio.org/stickers/vox/${esc(s.slice(4))}.svg" alt="${esc(VOX_NAMES[s.slice(4)] ?? "voxel sticker")}" draggable="false">`;
+const pic = stickerPic(s); // if the picture can't load, the emoji itself shows
+  if (pic) return `<img class="art-sticker" src="https://angelio.org/stickers/pics/${esc(pic)}.webp" alt="${esc(VOX_NAMES[pic] ?? s)}" draggable="false">`;
   return esc(s);
 };
 

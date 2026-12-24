@@ -23,7 +23,9 @@ import { runPrekQuestion, prekLessonFor } from "./prek-view.js";
 const ALL = [...LEVELS.map((l) => ({ ...l, topic: "numbers" })), ...PREK_LEVELS.filter((l) => l.topic !== "estimate"), ...TWENTY_LEVELS, ...PREK_LEVELS.filter((l) => l.topic === "estimate")];
 const levelById = (id) => ALL.find((l) => l.id === id);
 
-import { pic, withPic, loadThings } from "./things.js";
+import { pic, hostPic, withPic, loadThings } from "./things.js";
+import { hostReads } from "./host-voice.js";
+import { plainIcons } from "./icons.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares
 import * as todayMod from "./today.js";
 setVoiceGrade("PreK", { app: true }); // PreK Math: the voice is never auto-muted
@@ -91,11 +93,12 @@ LESSONS.mix = {
   exampleHtml: `${LESSONS.join.exampleHtml}${LESSONS.split.exampleHtml}`,
   voice: "Listen carefully! Sometimes you snap groups together and count them all. Sometimes you take some away and count what's left. The plus sign means and. The minus sign means take away.",
 };
-const introFor = (level) => withPic(LESSONS[level.type]);
+const introFor = (level) => withPic(LESSONS[level.type], "numbers");
 
 // ───────────────────────── home ─────────────────────────
 
 function viewHome(topic) {
+  hostReads(null);
   const card = (l) => ({ id: l.id, title: l.title, stars: S.progress(l.id).stars });
   front(app, {
     id: "snap", title: "PreK Math", line: "Count, build, sort and play!", noun: "game",
@@ -122,7 +125,7 @@ function viewPlay(id) {
         ${AGAIN_BUTTON}
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
-      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${pic("🐻")}</span><p class="say"></p>
+      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${hostPic(level.topic)}</span><p class="say"></p>
         <button class="icon-btn replay" aria-label="Say it again">🔁</button></div>
       <div class="stage max${level.max}"></div>
     </section>
@@ -131,6 +134,7 @@ function viewPlay(id) {
   const bubble = app.querySelector(".bubble"), dock = app.querySelector(".dock"), stage = app.querySelector(".stage");
   bubble.querySelector(".replay").onclick = () => speak(bubble.lastSaid, { force: true });
   let alive = true, mistakes = 0;
+  hostReads(level.topic);
   const prek = level.topic !== "numbers";
   if (prek) S.setSetting("lastTopic", level.topic); // Home opens at this topic next time
   const problems = prek ? makePrekLevel(level, Date.now(), PER_LEVEL) : makeLevel(level, Date.now());
@@ -442,3 +446,4 @@ if (location.protocol === "https:") {
     if (now && now !== mine && onHome) location.reload();
   });
 }
+plainIcons();

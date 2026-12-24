@@ -20,7 +20,7 @@ export function hymnCards() {
     const notes = ns.map((n) => { const w = (n.beats / total) * 88, at = x; x += w; return [colorOf(n.d), r1(6 + at), r1(w - 2), r1(Math.max(8, Math.min(74, 42 - (staffPos(n.d) - mid) * 7)))]; });
     const first = wordsOf(h.lines.find((l) => l.w || l.t) ?? {}).map((w) => w.text).join(" ");
     return {
-      id: h.id, title: h.title, kind: h.eastern ? "eastern" : h.carol ? "carol" : "hymn",
+      id: h.id, title: h.title, kind: h.catechism ? "catechism" : h.eastern ? "eastern" : h.carol ? "carol" : h.spiritual ? "spiritual" : "hymn",
       seasons: [...new Set((h.seasons ?? []).map((s) => SEASON[s] ?? s))], slavonic: !!h.langs?.cu, first, notes,
     };
   });

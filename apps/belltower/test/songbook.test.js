@@ -1,3 +1,4 @@
+import { parseLine } from "../public/js/notes.js";
 // Songbook tests: lyrical hymns filtered cleanly and monotonic beat-aligned note timelines.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -147,4 +148,37 @@ test("each note shows its own part of the word: a dash when the word goes on, a 
     const tr = buildTrack(h, 0.78);
     for (const e of tr.events) if (e.d != null && e.wordIdx >= 0 && tr.words[e.line][e.wordIdx].to !== Infinity) assert.ok(e.syl, `${h.id}: a note without its syllable`);
   }
+});
+
+test("the tones song names each tone over its first line, and nothing else has headings", () => {
+  const h = singableHymns().find((x) => x.id === "god-is-the-lord-tones");
+  const tr = buildTrack(h, 0.78, "cu");
+  assert.deepEqual(tr.labels.filter(Boolean), ["Tone 2", "Tone 4", "Tone 5", "Tone 7", "Tone 8"]);
+  tr.labels.forEach((l, i) => assert.equal(!!l, i % 2 === 0, `line ${i}`));
+  assert.ok(buildTrack(singableHymns().find((x) => x.id === "joyful"), 0.78).labels.every((l) => l === ""));
+});
+
+test("the Liturgy, Catholic and spiritual shelves: the songs he asked for are here (Dec 24, 2026)", () => {
+  const ids = singableHymns().map((h) => h.id);
+  for (const id of ["our-father-tone", "god-is-the-lord-tones", "come-let-us-worship", "holy-lord-of-sabaoth", "we-praise-thee", "blessed-be-the-name", "many-years",
+    "holy-god", "hail-holy-queen", "faith-of-our-fathers", "go-tell-it", "were-you-there", "lord-i-want", "jacobs-ladder", "amazing-grace"]) assert.ok(ids.includes(id), id);
+  assert.equal(singableHymns().filter((h) => h.spiritual).length, 4);
+});
+
+test("a Catechism song is call and echo all the way: every leader line is sung back, word for word", () => {
+  const songs = singableHymns().filter((h) => h.catechism);
+  assert.deepEqual(songs.map((h) => h.id), ["who-are-the-saints", "sign-of-the-cross", "god-created-it-all"]);
+  for (const h of songs) {
+    const tr = buildTrack(h, 1);
+    // An early word borrows its half beat from the line before, so each turn still adds up to whole bars.
+    assert.equal(h.lines.flatMap((l) => parseLine(l.n)).reduce((a, n) => a + n.beats, 0) % 4, 0, h.id);
+    assert.equal(tr.verses, 1, h.id);
+    assert.deepEqual(tr.labels.filter(Boolean).sort(), ["Chorus", "Verse"], h.id);
+    assert.equal(h.lines.length % 2, 0, h.id);
+    for (let i = 0; i < h.lines.length; i += 2) {
+      assert.deepEqual([tr.turns[i], tr.turns[i + 1]], ["call", "echo"], `${h.id} line ${i}`);
+      assert.equal(h.lines[i].w, h.lines[i + 1].w, `${h.id} line ${i}`);
+    }
+  }
+  assert.ok(buildTrack(singableHymns().find((x) => x.id === "joyful"), 1).turns.every((t) => t === ""));
 });

@@ -167,7 +167,7 @@ const groupCard = (href, g, list, noun, badge = "", old = false) => {
 // Hymns to sing along with (Bell Tower's Songbook; the cards are made by tools/hymn-cards.mjs). A hymn has no picture,
 // so its card shows its first notes in the bell colors. Tapping one opens the sing-along, with a way back here.
 const HYMN_SKY = { advent: ["#3a2f6b", "#6a55a8"], christmas: ["#1e2a5a", "#3b4a8c"], lent: ["#4b2a63", "#7a4a8f"], easter: ["#b8860b", "#f0c95a"] };
-const HYMN_KIND = { eastern: "🎶 Eastern chant", carol: "⭐ Carol", hymn: "⛪ Hymn" };
+const HYMN_KIND = { catechism: "🗣️ Sing and echo", eastern: "🎶 Eastern chant", carol: "⭐ Carol", spiritual: "🙌 Spiritual", hymn: "⛪ Hymn" };
 const hymnHref = (h) => `/belltower/?from=watch#/songs/${h.id}`;
 const hymnThumb = (h) => {
   const sky = HYMN_SKY[h.seasons[0]] ?? (h.kind === "eastern" ? ["#7a1f2b", "#c9973a"] : ["#2f6f8f", "#8fc7d9"]);
@@ -183,8 +183,8 @@ const hymnCard = (h) => `
 /** The hymns for a season's shelves: the season's own first, then the all-year ones, then the rest. */
 const hymnsInOrder = (seasonId, list = HYMN_CARDS) => [
   ...list.filter((h) => h.seasons.includes(seasonId)), ...list.filter((h) => !h.seasons.length), ...list.filter((h) => h.seasons.length && !h.seasons.includes(seasonId))];
-/** The hymns a "Hymn of the day" is picked from: the season's own, or the all-year ones when it has none. */
-const hymnsOfSeason = (seasonId, list = HYMN_CARDS) => {
+/** The hymns a "Hymn of the day" is picked from: the season's own, or the all-year ones when it has none (never a Catechism song). */
+const hymnsOfSeason = (seasonId, list = HYMN_CARDS.filter((h) => h.kind !== "catechism")) => {
   const fit = list.filter((h) => h.seasons.includes(seasonId));
   return fit.length ? fit : list.filter((h) => !h.seasons.length);
 };

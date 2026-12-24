@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Baptismal font</title>
+<path d="M32 4l-9 11a11 6 0 0 0 18 0z" fill="#ffe3c2" stroke="#c98a5a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M32 6l-5 11M32 6v12M32 6l5 11" stroke="#c98a5a" stroke-width="1"/>
+<path d="M30 19q-2 3 0 4 2-1 0-4zM36 20q-2 3 0 4 2-1 0-4z" fill="#7cc8f0"/>
+<path d="M9 28h46c0 10-10 16-23 16S9 38 9 28z" fill="#d9d4c7" stroke="#8a8f99" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="32" cy="28" rx="23" ry="5" fill="#7cc8f0" stroke="#8a8f99" stroke-width="2"/>
+<path d="M20 28q6 2 12 0" stroke="#d6f2ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M26 44h12l2 11H24z" fill="#cfc9bb" stroke="#8a8f99" stroke-width="2" stroke-linejoin="round"/>
+<rect x="15" y="55" width="34" height="6" rx="2" fill="#bfb8a8" stroke="#8a8f99" stroke-width="2"/>
+</svg>

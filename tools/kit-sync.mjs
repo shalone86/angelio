@@ -10,7 +10,7 @@ export const EXTRA_COPIES = [["kit/kids.js", "hub/public/js/kids.js"], ["kit/kid
   ["kit/sw-offline.js", "hub/public/js/sw-offline.js"], ["kit/sw-offline.js", "apps/articulate/public/js/sw-offline.js"],
   ["kit/emoji-fallback.js", "hub/public/js/emoji-fallback.js"], ["kit/emoji-fallback.js", "apps/articulate/public/js/emoji-fallback.js"],
   ["kit/gamepad.js", "hub/public/js/gamepad.js"], ["kit/gamepad.js", "apps/articulate/public/js/gamepad.js"],
-  ["kit/stickers.js", "hub/public/js/stickers.js"],
+  ["kit/stickers.js", "hub/public/js/stickers.js"], ["kit/sticker-pics.js", "hub/public/js/sticker-pics.js"],
   ["kit/no-zoom.js", "hub/public/js/no-zoom.js"], // the diorama and Sticker World keep the page from zooming the same way // the hub's diorama prices Prize Boxes with the same rules
   ["kit/arcade-music.js", "workshop/three/arcade-music.js"]]; // the games' chant music; the workshop's music tests use the same file
 // Kept in kit/ (the master) but not copied into the apps, so they aren't in any app's download (Dec 18, his word:
