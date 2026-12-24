@@ -438,7 +438,7 @@
     round.add(D.mesh(THREE, { cast: false, mat: { emissive: new THREE.Color("#141c34") } })); round.position.set(0, 2.55, -1.42); cloudVox(cl, 0, 0, 0.45, 0.62); cloudVox(cl, 0.0, -0.05, 0.62, 0.5); const puff = cl.mesh(THREE, { cast: false, mat: { emissive: new THREE.Color("#24221e") } }); puff.position.set(0.013, -RY - 0.268, 0.017); round.add(puff); scene.add(round); const rg = glowDisc(THREE, scene, "#ffe2a0", 2.5, 0); rg.position.set(0, 2.55, -1.5);
     scene.add(aside(B.mesh(THREE)), P.mesh(THREE)); const lamp = new THREE.PointLight("#ffe8c0", 0, 5, 1.1); lamp.position.set(0, 2.9, 0.9); scene.add(lamp); const table = new THREE.PointLight("#ffd8a0", 0.45, 4, 1.2); table.position.set(EX, 1.9, -0.8); scene.add(table); let a = 0, s = 0; const FY = 2.55 - RY;
     return {
-      ...base, marks: { "priest-e": at(-3.62, -1.75, 0.95), "priest-w": at(1.12, -1.62, 0.7), e1: at(-3.95, -0.75, 1.0), e2: at(-1.25, -0.75, -0.7), w1: at(3.75, -0.8, -1.0), "saint-1": at(-0.42, -0.9, 0.12, FY), "saint-2": at(0.42, -0.9, -0.12, FY) },
+      ...base, marks: { "priest-e": at(-3.88, -1.4, 0.95), "priest-w": at(1.14, -1.2, 0.7), e1: at(-1.32, -1.15, -0.7), e2: at(-0.45, -0.4, -0.5), w1: at(3.75, -0.8, -1.0), "saint-1": at(-0.56, -0.9, 0.12, FY), "saint-2": at(0.56, -0.9, -0.12, FY) },
       solids: [[EX, TZ, 1.3, 0.9, 1.1], [RX, WZ + 0.65, 2.1, 0.7, 1.1], [0, WZ + 0.55, 0.8, 0.8, 4]], solidNames: ["the Holy Table", "the altar", "the pillar"],
       shots: { card: { pos: [0, 2.2, 8.4], look: [0, 3.3, -2.0] }, wide: { pos: [0, 2.0, 6.6], look: [0, 1.5, -2.0] } },
       parts: { "tables.relics": { fade: 1.6, set(v) { a = smooth(v); } }, "tables.saints": { fade: 1.2, set(v) { s = smooth(v); } } },

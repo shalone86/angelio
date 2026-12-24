@@ -57,8 +57,8 @@ stage:
         father: { body: man-beard, figure: perpetua-father-idle, mark: father, pose: hold-out, look: { hair: "#a8a4a0", eyes: "#2a1a10", skin: "#9a6a44" } }
         felicity-h: { body: woman, figure: saint-felicity-idle, mark: f1, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
         revocatus-h: { body: man-beard, figure: joseph-idle, mark: f2, pose: hands-back, recolor: { "#b8863b": "#b8693e", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
-        guard-1: { body: man, figure: roman-soldier-idle, mark: guard-1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
-        guard-2: { body: man, figure: roman-soldier-idle, mark: guard-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        guard-1: { body: man, figure: roman-soldier-idle, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, mark: guard-1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        guard-2: { body: man, figure: roman-soldier-idle, recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }, mark: guard-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
     font:
       set: carthage-font
       cast:
