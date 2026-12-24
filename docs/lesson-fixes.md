@@ -246,3 +246,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - No unexplained person behind the priest at Communion (Dec 23).
 - A priest's raised arms keep his robe's color on both frames; gold shoulder trim never makes them blink (`sleeve` in `madeFrame`, core.js) (Dec 23).
 - The voice reads "a deep bow" like an archer's bow. The bow of the body rhymes with "cow": respell it for the voice, and check how it sounds, since speech recognition writes "bow" for both (his note, Dec 23).
+- A fire pit burns with `livingFire`, not cone flames (his note, Dec 23).
