@@ -12,7 +12,7 @@
 //     [b, cross, mark, west]   the Roman sign of the cross (without `west`: the Eastern one)
 //     [b, line, way, back]     once round the closed way `marks[way].way` (a list of [x, z], evenly spaced), `back` meters behind its start: a line of children
 //     [b, waltz, mark, turns]  two friends, hand in hand, turn round that mark (each starts on his own side of it)
-//   On a cast entry: `taps: true` plays with both hands up and down (a piano, a glockenspiel); `hold: hold-close` is how the thing in `plays` is held.
+//   On a cast entry: `taps: true` plays with both hands up and down (a piano, a glockenspiel); `hold: hold-close` is how the thing in `plays` is held, `holdAt: [x, y, z]` where it is from his hands (a figure with no drawn `hold-one` needs `hold: hold-out`, or his arms hang down).
 //   How many stars: a cast entry with `stars: 2` comes when the child has 2 stars on every lesson, `stars: 3` with 3 on every one (three/player.js, `?party=1|2|3`);
 //   the set gets `opts.stars`, and brings its animals from 2 and its big surprise at 3.
 (function (root) {
@@ -137,7 +137,7 @@
     const flames = [], fire = new THREE.MeshBasicMaterial({ color: "#ffd98a" }), light = (x, y, z, k = 1) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.022 * k, 0.05 * k, 0.022 * k), fire); m.position.set(x, y + 0.026 * k, z); m.userData.ignoreBounds = true; scene.add(m); flames.push(m); };
     const HELD = { bandura: ["bandura", [-0.1, 0.02, 0.05], -1.05], tambourine: ["tambourine", [-0.1, 0.19, 0.135], 0], ...held };   // `held`: more things to hold, { flute: ["flute", [x, y, z], tilt] }
     const give = (a, c) => { const g = new THREE.Group(); g.userData.ignoreBounds = true;
-      if (c.plays === "basket") { const b = lib("lesson-bread-basket", 0.0255, 0, -0.01, 0.13); if (b) { scene.remove(b); g.add(b); } } else { const [k, p, tilt] = HELD[c.plays], o = (typeof k === "function" ? k() : PROPS[k](THREE).group); o.position.set(...p); o.rotation.set(k === "bandura" ? 0.3 : 0, 0, tilt); g.add(o); }
+      if (c.plays === "basket") { const b = lib("lesson-bread-basket", 0.0255, 0, -0.01, 0.13); if (b) { scene.remove(b); g.add(b); } } else { const [k, p, tilt] = HELD[c.plays], o = (typeof k === "function" ? k() : PROPS[k](THREE).group); o.position.set(...(c.holdAt || p)); g.userData.shakes = o; o.rotation.set(k === "bandura" ? 0.3 : 0, 0, tilt); g.add(o); }
       a.hand.add(g); return g; };
     const NP = 56, petals = still || !falling ? null : new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.012, 0.055), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: new THREE.Color("#40282c") }), NP), M4 = new THREE.Matrix4(), PO = new THREE.Vector3(), QU = new THREE.Quaternion(), EU = new THREE.Euler(), SC = new THREE.Vector3();
     if (petals) { for (let i = 0; i < NP; i++) petals.setColorAt(i, k.set(["#f7a8c0", "#ffffff", "#ffd86a", "#f07a96", "#c8a0f0"][i % 5])); petals.frustumCulled = false; petals.userData.ignoreBounds = true; petals.name = "petals"; scene.add(petals); }
@@ -146,7 +146,7 @@
     const direct = (name, s, tl, t, a) => {
         const L = tl.loop, c = a.spec; song = L; before = t < L.t0; if (before) been.clear(); beat = mod(((t - L.t0) * L.bpm) / 60, L.beats); a.plan ??= plan(c, a.marks, solids, L.beats);
         dance(s, a.plan, beat, t, L.bpm, c, a, still);
-        if (c.plays === "rope") ringer = a; else if (c.plays && (c.plays === "basket" || HELD[c.plays])) { a.inst ??= give(a, c); if (c.plays === "tambourine") a.inst.rotation.set(0, Math.sin(beat * Math.PI * 2) * 0.16, 0); }
+        if (c.plays === "rope") ringer = a; else if (c.plays && (c.plays === "basket" || HELD[c.plays])) { a.inst ??= give(a, c); if (c.plays === "tambourine") a.inst.userData.shakes.rotation.set(0, Math.sin(beat * Math.PI * 2) * 0.3, Math.sin(beat * Math.PI * 2) * 0.12); }   // round its own middle: turned round his hand it went into the body (his note, Dec 24)
     };
     const frame = (idle) => {
       if (petals) fall(beat);

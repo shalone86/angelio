@@ -187,3 +187,9 @@ test("offline, a file is found in any cache, and an older model by its slug", as
   assert.equal(await off.saved(req("/api/art/vox?slug=cow&v=1")), undefined);
   assert.equal(await off.saved(req("/api/clips?x=1")), undefined, "the API keeps its query");
 });
+
+test("a trip saves PreK Math's animals' voices at the addresses the app asks for", async () => {
+  const { hostUrls } = await import("../public/js/trip.js"), { HOST_LINES, HOST_VERSION } = await import("../../apps/snap/public/js/host-lines.js"), { hostPieces } = await import("../../apps/snap/public/js/host-voice.js");
+  const clip = new URL(hostPieces("bear", "Great job!")[0].clip), all = hostUrls(HOST_LINES, HOST_VERSION);
+  assert.ok(all.includes(`/snap${clip.pathname.slice(clip.pathname.indexOf("/said/"))}${clip.search}`));
+});

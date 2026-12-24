@@ -316,6 +316,8 @@ body.bell-game .topbar { display: none; }
 /* The Songbook & Sing-Along view */
 .songbook { max-width: 880px; margin: 0 auto; }
 .songbook h1 { margin: 8px 0 2px; }
+.songbook-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.songbook-shelf { margin: 18px 0 0; font-size: 1.35rem; scroll-margin-top: 70px; }
 .songbook-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 12px 0 18px; }
 .song-card { display: flex; flex-direction: column; gap: 5px; text-decoration: none; color: var(--text); padding: 12px 14px; }
 .song-tag { font-size: .78rem; font-weight: 800; color: var(--muted); }

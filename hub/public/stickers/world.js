@@ -3,6 +3,7 @@
 // tray to put it away. More stickers open more playsets and more things to add.
 
 import { SCENES, PROPS } from "./scenes.js";
+import { stickerPic } from "../js/sticker-pics.js";
 import { loadStickers, pointsFor, loadWorld, saveWorld, markNew } from "./data.js";
 import { jingleOnce, playJingle } from "../js/jingle.js";
 import { initGamepad } from "/js/gamepad.js";
@@ -71,14 +72,15 @@ const VOX_NAMES = {
   // Mass Usher: the ushers who had only stand-ins (tools/vox-stickers.mjs)
   "usher-woman": "Woman Usher", "usher-young-girl": "Young Girl Usher", "usher-old-woman": "Experienced Woman Usher", "usher-respected-woman": "Respected Woman Usher", "usher-greeter": "Greeter", "usher-sacristan": "Sacristan", "usher-choir": "Choir Member with her Hymnal",
   // Won only at a course's party in Watch & Sing (tools/vox-stickers.mjs PARTY_STICKERS)
-  "party-pray": "Sister at the Party", "party-believe": "Dad at the Party", "party-live": "Brother at the Party", "party-celebrate": "Mom at the Party", "party-christmas": "Star Singer at the Party", "party-easter": "Girl in White at the Party",
+  "party-pray": "Sister at the Party", "party-believe": "Dad at the Party", "party-live": "Brother at the Party", "party-celebrate": "Mom at the Party", "party-christmas": "Star Singer at the Party", "party-easter": "Girl in White at the Party", "party-saints": "Saint Martha at the Party",
   // Convent Kitchen: the chefs (tools/vox-stickers.mjs)
   "kitchen-chef-sister": "Sister Teresa with a Spoon", "kitchen-chef-novice": "Brother Lawrence with his Pot", "kitchen-chef-autochop": "St. Euphrosynos the Cook", "kitchen-chef-fastcook": "St. Paschal with his Crook", "kitchen-chef-autoskillet": "St. Lawrence with his Gridiron", "kitchen-chef-automeasure": "St. Hildegard with Herbs", "kitchen-chef-autobake": "St. Zita with Loaf and Keys", "kitchen-chef-autoplate": "St. Martha with her Ladle", "kitchen-chef-patient": "St. Benedict with his Rule", "kitchen-chef-brigid": "St. Brigid of Kildare", "kitchen-chef-elizabeth": "St. Elizabeth of Hungary", "kitchen-chef-honoratus": "St. Honoratus the Baker's Patron", "kitchen-chef-anthony": "St. Anthony with Lily and Bread",
 };
 const art = (e) => {
   const s = String(e ?? "");
   if (s.startsWith("art:") && ART_NAMES[s.slice(4)]) return `<img class="art-sticker" src="art/${s.slice(4)}.svg" alt="${ART_NAMES[s.slice(4)]}" draggable="false">`;
-  if (s.startsWith("vox:") && VOX_NAMES[s.slice(4)]) return `<img class="art-sticker" src="vox/${s.slice(4)}.svg" alt="${VOX_NAMES[s.slice(4)]}" draggable="false">`;
+const pic = stickerPic(s);
+  if (pic) return `<img class="art-sticker" src="pics/${pic}.webp" alt="${VOX_NAMES[pic] ?? s}" loading="lazy" draggable="false">`;
   return s.replace(/[<>&"]/g, "");
 };
 const stickers = loadStickers();
@@ -168,9 +170,9 @@ function render() {
         const open = SCENES.filter(unlocked), locked = SCENES.filter((x) => !unlocked(x));
         const shown = [...open, ...locked.slice(0, 3)];
         return shown.map((s) => `<button class="set${s.id === scene.id ? " on" : ""}${unlocked(s) ? "" : " locked"}" data-set="${s.id}" style="--c:${s.color}">
-        <span class="em">${unlocked(s) ? s.emoji : "🔒"}</span><span>${s.name}</span>
+        <span class="em">${unlocked(s) ? art(s.emoji) : "🔒"}</span><span>${s.name}</span>
         ${unlocked(s) ? "" : `<small>${s.need - points} more ⭐</small>`}</button>`).join("")
-          + (locked.length > 3 ? `<span class="set more-sets" aria-label="${locked.length - 3} more playsets to discover"><span class="em">🎁</span><span>+${locked.length - 3} more</span><small>keep learning!</small></span>` : "");
+          + (locked.length > 3 ? `<span class="set more-sets" aria-label="${locked.length - 3} more playsets to discover"><span class="em">${art("🎁")}</span><span>+${locked.length - 3} more</span><small>keep learning!</small></span>` : "");
       })()}
     </nav>
     <div class="stage">
@@ -404,7 +406,7 @@ function openLid(withSound) {
   const lid = document.createElement("div");
   lid.className = "lid";
   lid.style.setProperty("--c", scene.color);
-  lid.innerHTML = `<span>${scene.emoji}</span><b>${scene.name}</b>`;
+  lid.innerHTML = `<span>${art(scene.emoji)}</span><b>${scene.name}</b>`;
   sceneEl.append(lid);
   if (withSound) playJingle("stickers");
   requestAnimationFrame(() => setTimeout(() => lid.classList.add("open"), 120));

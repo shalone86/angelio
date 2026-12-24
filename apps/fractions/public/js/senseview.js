@@ -109,7 +109,7 @@ export function viewSense(app, levelId) {
     showFinish(app, {
       id: `sense-${level.id}`, stars: starsFor(mistakes), mistakes, title: "Fraction Sense!",
       done: `${questions.length} questions done.`, again: `#/sense/${level.id}`, onAgain: () => viewSense(app, level.id),
-      next: nx ? { href: `#/sense/${nx.id}`, label: `Next: ${nx.emoji} ${nx.title} ▶` } : { href: "#/", label: "🏠 Fraction Feast" },
+      next: nx ? { href: `#/sense/${nx.id}`, label: `Next: ${nx.title} ▶` } : { href: "#/", label: "🏠 Fraction Feast" },
     });
   })();
   return () => { alive = false; unfit(); };

@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v60";
+const VERSION = "v62";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "maps";
@@ -14,7 +14,7 @@ const ASSETS = [
   "css/base.css", "css/app.css", "js/app.js",
   "js/maps.js", "js/maps-svg.js", "js/watch.js",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
-  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
+  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
   "js/today.js", "js/kit/sw-offline.js",
   "js/kit/front.js", "js/kit/front-look.js",
   // The front page's pictures (tools/front-pics).
@@ -25,6 +25,15 @@ const ASSETS = [
   "pics/g4-coord-read.webp", "pics/g4-measure-angles.webp", "pics/g5-volume-intro.webp", "pics/g5-volume.webp", "pics/hero.webp",
   "pics/k1-find-landmark.webp", "pics/k1-position.webp", "pics/k1-sides-corners.webp", "pics/k1-step-path.webp", "pics/k1-symmetry-yesno.webp",
   "pics/topic-1.webp", "pics/topic-2.webp", "pics/topic-3.webp", "pics/topic-4.webp",
+  // The pictures inside the questions (js/things.js).
+  "js/things.js", "js/icons.js",
+  "things/angle.webp", "things/apple.webp", "things/balloon.webp", "things/bee.webp", "things/bone.webp", "things/books.webp",
+  "things/bakery.webp", "things/butterfly.webp", "things/carrot.webp", "things/cat.webp", "things/church.webp", "things/compass.webp",
+  "things/cubes.webp", "things/dice.webp", "things/dog.webp", "things/fish.webp", "things/flower.webp", "things/footprints.webp",
+  "things/frog.webp", "things/home.webp", "things/magnifying-glass.webp", "things/map.webp", "things/marble.webp", "things/mirror.webp",
+  "things/octagon.webp", "things/owl.webp", "things/palette.webp", "things/pentagon.webp", "things/pin.webp", "things/rabbit.webp",
+  "things/rhombus.webp", "things/ruler.webp", "things/school.webp", "things/sparkles.webp", "things/spinner.webp", "things/star.webp",
+  "things/strawberry.webp", "things/target.webp", "things/tree.webp", "things/ray.webp", "things/trapezoid.webp", "things/protractor.webp", "things/turtle.webp",
 ];
 
 self.addEventListener("install", (e) => {

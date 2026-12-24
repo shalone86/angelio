@@ -351,7 +351,7 @@ test("app.js finish() scope, TDZ initialization order, picker wiring, 2-helper c
 test("voxel sticker rendering, byStars stickerBook count, and Option A homes across all 5 arcade games", () => {
   assert.ok(VOX_STICKERS.length >= 16);
   const voxHtml = stickerHtml("vox:priest-bless");
-  assert.ok(voxHtml.includes(`<img class="art-sticker" src="https://angelio.org/stickers/vox/priest-bless.svg"`));
+  assert.ok(voxHtml.includes(`<img class="art-sticker" src="https://angelio.org/stickers/pics/priest-bless.webp"`));
   assert.ok(voxHtml.includes(`alt="Father Blessing"`));
 
   const book = stickerBook({ byStars: true });

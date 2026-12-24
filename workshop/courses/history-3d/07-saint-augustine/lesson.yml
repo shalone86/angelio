@@ -1,0 +1,306 @@
+# The Early Church, lesson 7 (Dec 2026). Home base is Grandpa's study. It cuts away to the pear tree at night, Saint Monica at prayer, the church of
+# Milan, the garden with the fig tree (one child sings), the font, his desk in Hippo, and Confession today. Computer voices.
+title: "Saint Augustine"
+slug: saint-augustine
+status: reviewed
+course: history-3d
+number: 7
+excerpt: >-
+  A night of stolen pears, a mother who never stopped praying, and a child singing in a garden. How Saint Augustine's restless heart came home to God. For kids.
+watch_id: history-augustine-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints]
+kicker: The Early Church · Lesson 7
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    child: { speaker: "qwen:mary-magdalene", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  title: "Saint Augustine"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.45
+  lower: 20
+  hero:
+    - { kit: carthage-window, scale: 1.0, pos: [0, -0.25, -0.9] }
+    - { figure: early-bishop-idle, size: 1.9, pos: [-0.6, 0, 0.1], face: 0.3, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", chasuble: "#8a4a3a" } }
+    - { kit: thumb-halo, v: 0.2375, pos: [-0.6, 0, 0.1], face: 0.1 }
+    - { kit: burning-heart, scale: 2.0, pos: [0.98, 0.35, 0.35], face: -0.15 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", shirt: "#c8503a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#4f9a94", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#7a5aa8", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Our Hearts" }
+  away:
+    orchard:
+      set: pear-orchard
+      cast:
+        aug-boy: { body: child, figure: samuel-idle, mark: boy-1, recolor: { "#d9c7a0": "#c8503a", "#3a5fa0": "#e8c050" }, size: 0.92, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e" } }
+        pal-1: { body: child, figure: samuel-idle, mark: boy-2, recolor: { "#d9c7a0": "#4f8a6a", "#3a5fa0": "#e8dcc0" }, size: 0.92, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        pal-2: { body: child, figure: samuel-idle, mark: boy-3, recolor: { "#d9c7a0": "#d8b070", "#3a5fa0": "#8a3a5a" }, size: 0.88, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060" } }
+    prayer:
+      set: monica-room
+      cast:
+        monica: { body: woman, figure: woman-veil-idle, mark: pray, recolor: { "#f4efe6": "#efe2c4" }, pose: pray-standing, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e", dress: "#3f5a7a", belt: "#2a3a50", shoes: "#5a4030" } }
+    milan:
+      set: council-hall
+      cast:
+        ambrose: { body: man-beard, figure: early-bishop-old-idle, mark: ath, look: { eyes: "#2a1a10", hair: "#b8b0a4", skin: "#e2b890", chasuble: "#8a3a5a" } }
+        aug-m: { body: man-beard, figure: joseph-idle, mark: l1, recolor: { "#b8863b": "#5a4a8a", "#3f6b4a": "#e8dcc0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e" } }
+        list-1: { body: woman, figure: woman-veil-idle, mark: l3, recolor: { "#f4efe6": "#c8783a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#3f7a5a", belt: "#3a2a20", shoes: "#5a4030" } }
+        list-2: { body: man-beard, figure: joseph-idle, mark: l4, recolor: { "#b8863b": "#3f7a8a", "#3f6b4a": "#d8c8a0" }, look: { eyes: "#2a1a10", hair: "#8a7a6a", skin: "#e2b888" } }
+        list-3: { body: child, figure: samuel-idle, mark: r1, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        list-4: { body: woman, figure: naomi-idle, mark: r3, recolor: { "#2f3f5a": "#8a4a5a" }, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        list-5: { body: man, figure: man-idle, mark: r4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#5e3a26", shirt: "#d8a040", belt: "#5a3020", shoes: "#5a4030" } }
+    garden:
+      set: fig-garden
+      cast:
+        aug-g: { body: man-beard, figure: joseph-idle, mark: weep, recolor: { "#b8863b": "#5a4a8a", "#3f6b4a": "#e8dcc0" }, eyes: sad, pose: think, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e" } }
+        singer: { body: child-girl, figure: child-girl-idle, mark: window, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#e8a030", shoes: "#5a4030" } }
+    font:
+      set: cecilia-font
+      cast:
+        ambrose-f: { body: man-beard, figure: early-bishop-old-idle, mark: b1, look: { eyes: "#2a1a10", hair: "#b8b0a4", skin: "#e2b890", chasuble: "#f0e6d0" } }
+        aug-f: { body: man-beard, figure: joseph-idle, mark: c1, recolor: { "#b8863b": "#f6f1e4", "#3f6b4a": "#f6f1e4", "#5a3b26": "#e8dcc0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e" } }
+        monica-f: { body: woman, figure: woman-veil-idle, mark: w1, recolor: { "#f4efe6": "#efe2c4" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e", dress: "#3f5a7a", belt: "#2a3a50", shoes: "#5a4030" } }
+        list-f: { body: man-beard, figure: joseph-idle, mark: w3, recolor: { "#b8863b": "#3f7a8a", "#3f6b4a": "#d8c8a0" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+    hippo:
+      set: hippo-study
+      cast:
+        aug-b: { body: man-beard, figure: early-bishop-idle, mark: friend, look: { eyes: "#2a1a10", chasuble: "#8a4a3a", hair: "#33200f", skin: "#a8703e" } }
+        scribe: { body: man, figure: early-bishop-shaven-idle, mark: friend-2, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", chasuble: "#c8a878" } }
+    sorry:
+      set: stole-confession
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-idle, mark: confessor, poses: { sheet: none }, paint: [[0.5, 1.5, 0.5, "#6a3a9a"], [0.5, 2.5, 0.5, "#6a3a9a"], [0.5, 3.5, 0.5, "#6a3a9a"]], look: { hair: "#4a3020", skin: "#c89060", eyes: "#2a1a10" } }
+        pen-e: { body: child, figure: child-idle, mark: penitent, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", shirt: "#d86a3a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! In North Africa, there lived a clever boy named Augustine. One night, he and his friends took lots of pears from somebody else's tree. They weren't even hungry! They threw the pears to the pigs. It was wrong, and it did not make him happy. When he grew up, Augustine told God about it. He said,
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: In North, camera: talk, grandpa: stand, kid: stand }
+      - { at: One night, go: orchard, camera: wide, aug-boy: reach, pal-2: { head: left } }
+      - { at: They weren't, holds: { pear: pal-1 }, pal-1: hold-out, aug-boy: stand }
+      - { at: They threw, light: pears.throw, holds: { pear: none }, pal-1: stand }
+      - { at: It was wrong, camera: card, ease: 5, aug-boy: { walk: boy-1-turn, speed: 0.4, pose: hands-back }, pal-2: hands-back }
+
+  - id: quote-1
+    say: "you have made us for yourself, and our heart is restless until it rests in you."
+    quote: { cite: "Catechism 30", highlight: "our heart is restless" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Restless means it can't settle down. Augustine looked for happiness in games, in clever books, and in being famous. But nothing was enough. His heart was made for God!
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: think }
+      - { at: Augustine looked, grandpa: hands-back, kid: hands-back }
+      - { at: His heart, grandpa: point, kid: stand }
+
+  - id: heart-q
+    say: "Why was Augustine's heart restless? It was made for God, it wanted more pears, or it needed a nap?"
+    ask:
+      choose:
+        - { text: "It was made for God", say: "It was made for God" }
+        - { text: "It wanted more pears", say: "it wanted more pears" }
+        - { text: "It needed a nap", say: "it needed a nap" }
+      answer: 1
+      recap: { say: "Why was Augustine's heart restless? It was made for God, it wanted more pears, or it needed a nap?", q: "Why was Augustine's heart restless?", cues: [{ at: 0, grandpa: hands-back, kid: hands-back }, { at: it needed, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      It was made for God! Augustine's mother was Saint Monica. She loved Jesus, and she prayed for her son every day, for years and years. Sometimes she cried. But she never gave up. And God never gives up, either! The Catechism says that
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Augustine's mother, go: prayer, camera: wide }
+      - { at: Sometimes she, monica: { eyes: sad } }
+      - { at: But she never, monica: { eyes: normal } }
+      - { at: And God, camera: card, ease: 5 }
+
+  - id: quote-2
+    say: "God never ceases to draw man to himself."
+    quote: { cite: "Catechism 27", highlight: "never ceases" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Not with a crayon! Here, to draw means to pull somebody close, with love. In the city of Milan, Augustine went to hear a wise bishop named Saint Ambrose. And little by little, he saw that what his mother believed was true.
+    cues:
+      - { at: 0, camera: wide, ease: 5 }
+      - { at: In the city, go: milan, camera: wide, ambrose: hold-out, list-2: hands-back }
+      - { at: And little, camera: card, ease: 6, aug-m: think }
+
+  - id: monica-q
+    say: "What did Saint Monica do for her son? She forgot about him, she sent him a pig, or she prayed for him every day?"
+    ask:
+      choose:
+        - { text: "She forgot about him", say: "She forgot about him" }
+        - { text: "She sent him a pig", say: "she sent him a pig" }
+        - { text: "She prayed for him every day", say: "she prayed for him every day" }
+      answer: 3
+      recap: { say: "What did Saint Monica do for her son? She forgot about him, she sent him a pig, or she prayed for him every day?", q: "What did Saint Monica do for her son?", cues: [{ at: 0, grandpa: stand, kid: think }, { at: she sent, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: lead-3
+    say: >-
+      She prayed for him every day! Then one day, Augustine stood under a fig tree in a garden, and he cried. He wanted to live for God, but it was so hard to change! Suddenly, he heard a child singing. Take up and read! Take up and read! So he picked up the letters of Saint Paul, and he read,
+    voices: { "Take up and read!": child }
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Then one day, go: garden, camera: wide }
+      - { at: Suddenly, aug-g: { pose: stand, eyes: normal, head: left }, camera: singer, ease: 4 }
+      - { at: So he picked, camera: wide, ease: 4, holds: { book: aug-g }, aug-g: { pose: hold-low, head: ahead } }
+
+  - id: quote-3
+    say: "put on the Lord Jesus Christ"
+    quote: { cite: "Romans 13:14", highlight: "put on" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      That means to live close to Jesus, and to live like him. And light came into Augustine's heart! At Easter, Saint Ambrose baptized him. How happy his mother was!
+    cues:
+      - { at: 0, camera: wide, ease: 5, light: garden.light }
+      - { at: At Easter, go: font, camera: near, light: font.pour, monica-f: pray-standing }
+      - { at: How happy, monica-f: stand, list-f: hands-back }
+
+  - id: sing-q
+    say: "What did the child sing? Climb up and jump, take up and read, or wake up and eat?"
+    ask:
+      choose:
+        - { text: "Climb up and jump", say: "Climb up and jump" }
+        - { text: "Take up and read", say: "take up and read" }
+        - { text: "Wake up and eat", say: "wake up and eat" }
+      answer: 2
+      recap: { say: "What did the child sing? Climb up and jump, take up and read, or wake up and eat?", q: "What did the child sing?", cues: [{ at: 0, grandpa: hands-back, kid: stand }, { at: wake up, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: stand }
+
+  - id: lead-4
+    say: >-
+      Take up and read! Later, Augustine became the bishop of a city called Hippo. He wrote many books. In one of them, the Confessions, he told how God had never given up on him. People still read it today. An Eastern Catholic catechism says that in it, one learns
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Later Augustine, go: hippo, camera: wide, holds: { pen: aug-b }, aug-b: hold-out, scribe: hands-back }
+      - { at: People still, camera: card, ease: 6 }
+
+  - id: quote-4
+    say: "the experience of repentance and conversion"
+    quote: { cite: "Christ – Our Pascha 665", highlight: "repentance and conversion" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Repentance means that we are sorry for our sins. Conversion means turning back to God, with all our heart. We do that in Confession, too. And Jesus forgives us, and he is so glad to have us back!
+    cues:
+      - { at: 0, camera: wide, ease: 5 }
+      - { at: We do that, go: sorry, camera: confession, light: stole.on }
+
+  - id: true-q
+    say: "True or false? When we sin, God stops loving us."
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did Augustine learn? Which sentence goes on the board? Our hearts rest in pears. Our hearts rest in toys. Or, our hearts rest in God?
+    ask:
+      choose:
+        - { text: "Our hearts rest in pears.", say: "Our hearts rest in pears" }
+        - { text: "Our hearts rest in toys.", say: "Our hearts rest in toys" }
+        - { text: "Our hearts rest in God.", say: "our hearts rest in God" }
+      answer: 3
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Our hearts rest in toys, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, pray every day for somebody you love, just like Saint Monica. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: desire, label: "Catechism of the Catholic Church (the desire for God)", url: "https://www.vatican.va/archive/ENG0015/__P9.HTM" }
+  - { id: conf2, label: "Saint Augustine, Confessions, book 2", url: "https://www.newadvent.org/fathers/110102.htm" }
+  - { id: conf8, label: "Saint Augustine, Confessions, book 8", url: "https://www.newadvent.org/fathers/110108.htm" }
+  - { id: ce, label: "Catholic Encyclopedia: Life of Saint Augustine", url: "https://www.newadvent.org/cathen/02084a.htm" }
+  - { id: monica, label: "Catholic Encyclopedia: Saint Monica", url: "https://www.newadvent.org/cathen/10482a.htm" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: "As a boy Augustine took pears with his friends at night and threw them to the pigs; our hearts are made for God."
+    in: [lead-1, quote-1, explain-1, heart-q, teach]
+    quotes:
+      - { from: desire, cite: "CCC 30", text: "you have made us for yourself, and our heart is restless until it rests in you." }
+      - { from: conf2, cite: "Confessions 2.4", text: "carried away great loads, not to eat ourselves, but to fling to the very swine" }
+    note: "Augustine says they only tasted some."
+  - says: "Saint Monica prayed for him for years; in Milan he heard Saint Ambrose."
+    in: [lead-2, quote-2, explain-2, monica-q, goodbye]
+    quotes:
+      - { from: desire, cite: "CCC 27", text: "God never ceases to draw man to himself" }
+      - { from: monica, cite: "Catholic Encyclopedia, Saint Monica", text: "Ambrose" }
+  - says: "In a garden he heard a child sing Take up and read, read Saint Paul, and was baptized by Ambrose at Easter."
+    in: [lead-3, quote-3, explain-3, sing-q]
+    quotes:
+      - { from: conf8, cite: "Confessions 8.12", text: "Take up and read; take up and read" }
+      - { from: conf8, cite: "Confessions 8.12", text: "put on the Lord Jesus Christ" }
+      - { from: ce, cite: "Catholic Encyclopedia, Saint Augustine", text: "being baptized by Ambrose on Easter Day" }
+    note: "He was baptized in 387. His mother was still living."
+  - says: "He became bishop of Hippo and wrote the Confessions; God never stops calling us back."
+    in: [lead-4, quote-4, explain-4, true-q]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 665", text: "the experience of repentance and conversion" }
+      - { from: desire, cite: "CCC 30", text: "He never ceases to call every man to seek him" }

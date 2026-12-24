@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v114";
+const VERSION = "v115";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "candles";
@@ -13,7 +13,7 @@ const ASSETS = [
   "./", "index.html", "manifest.webmanifest", "icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png",
   "css/base.css", "css/app.css", "js/app.js", "js/game.js", "js/stages.js", "js/racks.js", "js/helpers.js", "js/looks.js", "js/kit/steer.js", "js/season.js", "js/church.js", "js/bow.js", "js/church-kit.js", "js/decor.js", "js/decor-kit.js", "js/decor-props.js", "js/rack-shapes.js", "js/start.js", "js/vox.js", "vendor/three-r128.min.js",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
-  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/unlocks.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/walk.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/together.js", "js/kit/playfirst.js",
+  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/unlocks.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/walk.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/together.js", "js/kit/playfirst.js",
   "js/kit/sw-offline.js", "js/kit/no-zoom.js",
   "img/chars/bell.svg", "img/chars/deacon.svg", "img/chars/girl.svg", "img/chars/grandmother.svg", "img/chars/old.svg", "img/chars/sacristan.svg", "img/chars/server.svg", "img/chars/sister.svg",  // (the characters on the home cards: tools/char-tiles.mjs)
 ];

@@ -73,6 +73,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Small props (food, fish, baskets, a boat) are designed big, with many small blocks, and shrunk down: use `LessonCore.fine.put` (places-bible.js), never a few plain boxes. (Dec 20)
 - Someone at a desk sits on the stool with his hands forward (a `…-writing` figure). Table and desk legs are evenly spaced. (Dec 20)
 - A lying figure is only his front: everything behind the chest is deleted so it lies flat; nothing is moved forward or added (`lying()`; his pick, Dec 20) Use a `lying()` figure (`joseph-asleep`, `old-man-lying`...) with no `lie: true`; `lie: true` on a standing figure squashes the back into the chest instead (his reminder, Dec 21). Check that the whole head rests on the bed or the deck.
+- **People lying down have the eye shine and blink like everybody; someone asleep has his lids down** (his notes, Dec 24). `*-asleep` figures start asleep; put `eyes: normal` on one who is awake (the lame man, a sick child), and `eyes: closed` on any other sleeper (the Child at night). A cue can change it: `macrina-v: { eyes: closed }`.
 - Every eye has the white shine and blinks (the engine does it): no eyebrows, no smiling-eye arch, no moving pupil (his picks, Dec 20).
 - Kneeling with other arms (forward, up in front, raised, out): use a `<body>-kneel-<pose>` figure, never a standing prayer pose on the floor. A child's arms are a sleeve and a hand (Dec 20).
 - The sign of the cross is a cue (`cross`, or `cross-east` in a Byzantine church), never a wave or a reach standing in for it (Dec 20).
@@ -277,3 +278,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A bow from the waist is one smooth back: no blocks standing up at the hips. His eyes keep their white shine in every pose, also leaning down with the hands on the floor (`*-prostrate-poses`, Clean Monday, his notes, Dec 23).
 - In a bow or a prostration the camera stands in front and to the side, so faces show; hands on the floor are joined to their sleeves (Clean Monday, Dec 23).
 - A gold block in the middle of a robe or stole must not change rows between the two breathing frames, or it seems to jump; keep gold to the hem or a full belt (his note, Dec 23).
+- A beard is one color: a strap, fur or trim on the robe never recolors the beard hanging over it (`desert_father`, Saint Anthony, his note, Dec 24).
+- A prayer rope hangs from joined hands: whoever has one keeps `pray-standing` the whole scene. In `rope-monastery` the ropes hang by themselves at m1 to m4, so no `cross-east` or `stand` there (his note, Dec 24).

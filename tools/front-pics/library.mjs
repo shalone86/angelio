@@ -17,6 +17,9 @@ import { usherVox } from "../../hub/public/games/diorama/usher-props.js";
 import { carryVox } from "../../hub/public/js/carry-props.js";
 import { itemVox } from "../../hub/public/games/diorama/items.js";
 import { THINGS } from "./things.mjs";
+import { STICKER_THINGS } from "./stickers.mjs";
+import { WORLD_THINGS } from "./world-things.mjs";
+import { LESSON_THINGS } from "./lesson-things.mjs";
 import { buildFood } from "../../hub/public/js/food-voxels.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -31,6 +34,11 @@ const PEOPLE = {
   girl2: ["child-girl-idle", { hair: "#23160f", eyes: "#2a1a10", skin: "#8a5a34", dress: "#ffc93c", belt: "#ffffff", shoes: "#6b3a24" }],
   grandpa: ["grandfather-idle", { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" }],
 };
+/** People from the Studio's variations, for stickers. */
+const STUDIO = {
+  angel: ["angel-halo-idle", { hair: "#8a5a2e", eyes: "#2a1a10", skin: "#e9bb92" }],
+  "angel-pray": ["angel-halo-pray", { hair: "#8a5a2e", eyes: "#2a1a10", skin: "#e9bb92" }],
+};
 const cache = new Map();
 export function piece(name) {
   if (cache.has(name)) return cache.get(name);
@@ -39,6 +47,10 @@ export function piece(name) {
   const animal = [...ANIMAL_VARIANTS, ...GARDEN_CRITTERS].find((a) => a.id === name || a.id === `${name}-a` || a.id === `${name}-b`);
   if (PEOPLE[name]) out = figureCells(...PEOPLE[name])[0].filter((v) => v[3] !== "#3399cc");
   else if (THINGS[name]) out = THINGS[name]();
+  else if (STICKER_THINGS[name]) out = STICKER_THINGS[name]();
+  else if (WORLD_THINGS[name]) out = WORLD_THINGS[name]();
+  else if (LESSON_THINGS[name]) out = LESSON_THINGS[name]();
+  else if (STUDIO[name]) out = figureCells(...STUDIO[name])[0].filter((v) => v[3] !== "#3399cc");
   else if (animal) out = from(rasterize(animal.boxes, VOX_SCALE[animal.kind] ?? 3));
   else if (gardenVox(name)) out = from(gardenVox(name));
   else if (file) out = toScene(readVox(fs.readFileSync(file)));

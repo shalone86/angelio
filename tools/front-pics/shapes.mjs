@@ -16,7 +16,7 @@ const TEST = {
   circle: (x, y) => x * x + y * y < 1, square: () => true, triangle: (x, y) => Math.abs(x) < (1 - y) / 2 + 0.03,
   star: (x, y) => { const r = Math.hypot(x, y + 0.05), a = Math.atan2(x, y + 0.05), k = ((a * 5 / 6.2832) % 1 + 1) % 1, m = Math.abs(k > 0.5 ? k - 1 : k) * 2; return r < 1.02 - m * 0.58; },
   heart: (x, y) => { const X = x * 1.18, Y = y * 1.15 + 0.12; return (X * X + Y * Y - 1) ** 3 - X * X * Y * Y * Y < 0; },
-  pentagon: (x, y) => poly(5, x, y), hexagon: (x, y) => poly(6, x, y), rhombus: (x, y) => Math.abs(x) + Math.abs(y) < 1,
+  pentagon: (x, y) => poly(5, x, y), hexagon: (x, y) => poly(6, x, y), octagon: (x, y) => poly(8, x, y), rhombus: (x, y) => Math.abs(x) + Math.abs(y) < 1,
   trapezoid: (x, y) => y > -0.7 && y < 0.7 && Math.abs(x) < 0.78 - y * 0.32, rectangle: (x, y) => Math.abs(y) < 0.6, right: (x, y) => x < -y,
   crescent: (x, y) => x * x + y * y < 1 && (x - 0) ** 2 + (y - 0.62) ** 2 > 0.75, moon: (x, y) => x * x + y * y < 1 && (x - 0.55) ** 2 + (y - 0.22) ** 2 > 0.62, sock: (x, y) => (x > -0.5 && x < 0.2 && y > -0.3) || (x > -0.5 && x < 0.85 && y <= -0.3 && y > -0.95 && (x < 0.2 || y < -0.35)),
   bar: (x, y) => Math.abs(y) < 0.3, oval: (x, y) => x * x + (y / 0.66) ** 2 < 1, diamond: (x, y) => Math.abs(x) / 0.84 + Math.abs(y) < 1,

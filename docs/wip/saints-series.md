@@ -11,7 +11,22 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
 | Brave Martyrs | to 313 | Lawrence ↔ George · Lucy ↔ Paraskevi · Cecilia ↔ Ignatius of Antioch |
 | Teachers, Monks and Missionaries | 313–1054 | Brigid ↔ Macrina · Martin of Tours\* ↔ John Chrysostom · Dunstan ↔ Olga |
 | Knights, Friars and Queens | 1054–1599 | Clare ↔ Theodosius of the Kyiv Caves\* · Elizabeth of Hungary ↔ Nerses the Gracious\* · Joan of Arc ↔ Sergius of Radonezh\* |
-| Saints of the Whole World | 1600–today | Maximilian Kolbe ↔ Josaphat\* · Josephine Bakhita ↔ Mariam Baouardy\* · Carlo Acutis ↔ Charbel\* |
+| Saints of the Whole World | 1600–today | Maximilian Kolbe ↔ Josaphat\* · Josephine Bakhita ↔ Mariam Baouardy\* · Carlo Acutis ↔ Charbel\* · Charles Lwanga\* ↔ Alphonsa\* · Elizabeth Ann Seton\* ↔ Rafqa\* · Gianna Molla\* ↔ Ignatius Maloyan\* |
+
+## Three sections, three dance parties (his OK, Dec 24, 2026)
+
+The home row stays one long row in order. The Saints page has three sections, each with its party at the end (`apps/watch/public/js/saints.js` SECTIONS).
+
+| Section | Groups | Party |
+|---|---|---|
+| Friends and Martyrs (12) | Friends of Jesus + Brave Martyrs | draft for his review: [The Friends and Martyrs Party](https://claude.ai/artifact/FDPvr3PtN3LfqyQmPWUCE1), `workshop/courses/saints-3d/party`, `kits/party-saints.js` |
+| Teachers and Knights (12) | Teachers, Monks and Missionaries + Knights, Friars and Queens | after 9 more saints |
+| Saints of the Whole World (12) | 1600 to today | after all 12 |
+
+**The six more modern saints** (to make that section twelve: 6 men and 6 women, 6 West and 6 East). None has a figure yet. Facts of the first three are not checked yet.
+- Charles Lwanga (Uganda, layman) · Elizabeth Ann Seton (United States, wife, mother, then sister) · Gianna Molla (Italy, mother and doctor)
+- Alphonsa (India, Syro-Malabar, canonized 2008, July 28) · Rafqa (Lebanon, Maronite, canonized 2001, March 23) · Ignatius Maloyan (Armenian Catholic bishop and martyr, canonized Oct 19, 2025)
+- Others we could take: Lorenzo Ruiz, Andrew Kim Taegon, José Gregorio Hernández, Peter To Rot.
 
 - **Bible saints** belong to East and West alike; there the pairs only show where each is specially loved.
 - **Already in Church history, so not here:** Peter, Paul, Perpetua, Anthony of the Desert, Augustine, Patrick, Benedict,
@@ -20,12 +35,33 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
 - **Stories:** the Franciscan site for ideas and checking, in our own words, plus Eastern sources. Say when it is a legend.
 - **To check first:** how Eastern Catholics keep Sergius and Nerses.
 
-## Brave Martyrs, second three: Paraskevi, Cecilia, Ignatius (drafts, Dec 23, 2026)
+## Teachers, Monks and Missionaries, second three: John Chrysostom, Dunstan, Olga (drafts, Dec 24, 2026)
 
-**Status:** approved Dec 24, going live (Watch v173, hub v126). Lessons 1 to 3 (live) got real halos in heaven in the files: send them again with these, on his OK.
+**Status:** drafts for his review, voiced; nothing sent. Lessons: `workshop/courses/saints-teachers-3d/04…06`.
+New places and things are in `kits/teachers-monks-2.js`: a hospital over the Bosphorus, Dunstan's tiny workshop, the king's cliff (his horse goes with him),
+Kyiv on its hill, the river under the town; harp, anvil, bell to tap, crown, log house, wooden church, log wall, river boat, bay horse. New icon: Saint John Chrysostom.
+**Said as we know it:** what the king and the empress say is ours. Olga was fierce before her baptism (said gently); where she was baptized is not certain, so no place is named.
+Dunstan's devil and tongs are a late legend, left out. The Divine Liturgy "has John's name": how much he wrote is not certain.
+**Names:** Kyiv and Vladimir (as our English church books and the figures say); in Ukrainian, Olha and Volodymyr. His to choose.
+**Next step:** his notes; then the six Knights, Friars and Queens and the party.
+
+## Teachers, Monks and Missionaries, first three: Brigid, Macrina, Martin (started Dec 24, 2026)
+
+**Status:** Brigid is live (Dec 24, Watch v179, hub v129). Macrina and Martin are approved and live too (Watch v180, hub v131).
+[Brigid](https://claude.ai/artifact/NnHKNRN4R1oQueodEAnEGy), [Macrina](https://claude.ai/artifact/AAc1TmEgmwVoEdedQbA9BX), [Martin](https://claude.ai/artifact/8cPTKdnT8AFrDbtBgTTRwZ).
+Lessons: `workshop/courses/saints-teachers-3d/01…03`. New places are in `kits/teachers-monks.js` (Irish fields, the oak of Kildare, a chieftain's bed, the gate of
+Amiens in the snow, huts by the Loire, a lantern walk); the others wrap old ones. The butter and the cross of rushes are told as old stories.
+Only November 11 is said for Martin: the Eastern calendars we could read do not agree on one day.
+**His note on both:** people lying down need the eye shine; someone asleep shows eyelids.
+The home page's Saints row shows every saint, in order (his word, Dec 24).
+**Next step:** see above.
+
+## Brave Martyrs, second three: Paraskevi, Cecilia, Ignatius (live Dec 24, 2026)
+
+**Status:** approved and live Dec 24 (Watch v173, hub v126). Lessons 1 to 3 were sent again with halos in heaven (Dec 24).
 [Paraskevi](https://claude.ai/artifact/ARH9GhbhEVc4DT8UCKfrzi), [Cecilia](https://claude.ai/artifact/JSbaAMejx9LtGnDwbKBnXg), [Ignatius](https://claude.ai/artifact/PzFqPaeaYuc4xkhPJEJbk3).
 Lessons: `workshop/courses/saints-martyrs-3d/04…06`. New places wrap old ones in `kits/brave-martyrs.js`; new props: icon lamp, flower crown,
-golden notes, wheat sheaf, icon of Saint Paraskevi. **Next step:** fix his notes; send each one only after he approves it.
+golden notes, wheat sheaf, icon of Saint Paraskevi. **Next step:** the next lessons of this shelf.
 
 ## First three: John, Andrew, Thomas (started Dec 22, 2026)
 
@@ -65,3 +101,7 @@ Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for 
 
 - **Said to be old stories, not Scripture:** James in Spain, the red egg.
 - **Feasts:** James July 25 (West), April 30 (Byzantine) · Martha July 29, June 4 · Mary Magdalene July 22 in both.
+
+**Review pages (private, waiting for his notes):** John Chrysostom https://claude.ai/artifact/HCoPjpUjgxNrbx3gfWrdSj · Dunstan https://claude.ai/artifact/VjNJPH845iVNtqBfaaf3H3 · Olga https://claude.ai/artifact/4e3CcyMpqyw7f3Fg4b2Xzn · The Friends and Martyrs Party https://claude.ai/artifact/FDPvr3PtN3LfqyQmPWUCE1. Nothing here is on main or sent. Next free: Watch v182; hub v133 is offered to Learning update first.
+
+**Party songs (his preference, passed on by Kids Catechism 1, Dec 24):** every course party gets a new song, not one the lessons already use. Friends and Martyrs: `when-the-saints` (only used there). Teachers and Knights, and Saints of the Whole World: each needs its own new song. Taken: The Church's One Foundation (Early Church party).

@@ -15,6 +15,16 @@
 - **Cards are a made copy:** after changing a hymn in `apps/belltower/public/js/hymns.js`, run `node tools/hymn-cards.mjs`
   (`npm test` fails until you do). The local pictures show an empty Jesse Tree card: only the local stand-in.
 
+## Sections, and Christmas carols (his ask, Dec 24, 2026)
+
+![The Songbook in sections, and the carols on Watch & Sing](../img/songbook-sections.png)
+
+- **Why:** he couldn't find his Catechism songs: they were live, but last in a list of 39.
+- **Does:** the Songbook and Watch & Sing's "All hymns" page are in sections (`shelfOf` in `songbook.js`), the season's first. Christmas
+  Carols lead all through Advent and Christmas, with their own row on Watch & Sing's home page then. The Hymns row shows his call-and-echo songs early.
+- **New:** Hark! the Herald Angels Sing (verses 1 and 3), and Gloria in Excelsis Deo (the refrain of Angels We Have Heard, on its own card).
+- **Doesn't have:** the rest of Joy to the World (only its first two lines are here).
+
 ## 15 new songs (his ask, Dec 24, 2026): live
 
 | Divine Liturgy (1906 Prostopinije) | Catholic | Spirituals and gospel |
@@ -29,9 +39,9 @@
 
 ## His Catechism songs as sing-alongs (Dec 24, 2026)
 
-**Status:** "Who Are the Saints?", "The Sign of the Cross" and "God Created It All" are live. "Jesus Teaches God Is Love"
-is built on branch `claude/zen-newton-8qjmg8`, not live.
-**Next step:** he says some notes are wrong in it: find out which line and fix it before it goes live. Then stop: he wants to try these with his kids before the next song.
+**Status:** "Who Are the Saints?", "The Sign of the Cross" and "God Created It All" are live. "Jesus Teaches God Is Love" is off the
+site (`DRAFTS` in `hymns.js`): he says some notes are wrong and had no time to say which (Dec 24).
+**Next step:** when he's ready, ask which line sounds off and fix it. No new song until he has tried these with his kids.
 
 ![Who Are the Saints? as call and echo](../img/songbook-call-and-echo.png)
 

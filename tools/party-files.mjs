@@ -11,9 +11,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), O
 const { PARTIES } = await import("../apps/watch/public/js/party.js");
 const { kitNames } = await import("../workshop/scripts/three.mjs");
 const only = process.argv.slice(2);
-// where each party is made: a course that is one of several `shelves:` says so in its course.yml, else <course>-3d/party
+// where each party is made: a course that is one of several `shelves:` says so in its course.yml, `partyFor:` names a section made of several courses, else <course>-3d/party
 const YAML = createRequire(path.join(ROOT, "workshop/package.json"))("yaml"), COURSES = path.join(ROOT, "workshop/courses"), MADE = {};
-for (const c of fs.readdirSync(COURSES)) { const f = path.join(COURSES, c, "course.yml"); if (fs.existsSync(f)) for (const s of YAML.parse(fs.readFileSync(f, "utf8"))?.shelves ?? []) if (s.party) MADE[s.watch] = `${c}/${s.party}`; }
+for (const c of fs.readdirSync(COURSES)) { const f = path.join(COURSES, c, "course.yml"); if (!fs.existsSync(f)) continue; const y = YAML.parse(fs.readFileSync(f, "utf8")); for (const s of y?.shelves ?? []) if (s.party) MADE[s.watch] = `${c}/${s.party}`; if (y?.partyFor) MADE[y.partyFor] = `${c}/party`; }
 fs.mkdirSync(OUT, { recursive: true });
 for (const id of Object.keys(PARTIES)) {
   if (only.length && !only.includes(id)) continue;

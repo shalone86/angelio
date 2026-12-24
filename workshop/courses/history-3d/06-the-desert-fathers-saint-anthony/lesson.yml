@@ -1,0 +1,308 @@
+# The Early Church, lesson 6 (Dec 2026). Home base is Grandpa's study. It cuts away to Anthony's village on the Nile, the old fort at night, the
+# desert full of hermits, an evening when he is very old, and monks and nuns of today, West and East. The guest is a desert mother who speaks one line.
+# The devil is never drawn: only shadows, and they shrink as the light grows. Computer voices.
+title: "The Desert Fathers: Saint Anthony"
+slug: the-desert-fathers-saint-anthony
+status: reviewed
+course: history-3d
+number: 6
+excerpt: >-
+  He gave everything to the poor and went into the desert to pray. Then so many people followed him! Meet Saint Anthony and a desert mother. For kids.
+watch_id: history-desert-fathers-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints]
+kicker: The Early Church · Lesson 6
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    desertmother: { speaker: "qwen:saint-martha", speed: 0.88 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  lead: "The Desert Fathers"
+  title: "Saint Anthony"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.45
+  lower: 20
+  hero:
+    - { kit: desert-window, scale: 1.0, pos: [0, -0.25, -0.9] }
+    - { figure: desert-anthony-idle, size: 1.9, pos: [-0.55, 0, 0.1], face: 0.3, look: { hair: "#ece6da", eyes: "#2a1a10", skin: "#a8703e" } }
+    - { kit: thumb-halo, v: 0.2375, pos: [-0.55, 0, 0.1], face: 0.1 }
+    - { kit: palm-basket, scale: 1.7, pos: [1.0, 0, 0.35], face: 0.3 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#c85a8a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f8a9a", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", dress: "#e8b030", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "A Life of Prayer" }
+  away:
+    village:
+      set: nile-village
+      cast:
+        anthony: { body: man, figure: athanasius-idle, mark: anthony-in, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
+        sister: { body: child-girl, figure: child-girl-idle, mark: sister, recolor: { "#3399cc": "#a8703e" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", dress: "#d86a4a", shoes: "#5a4030" } }
+        lady-1: { body: woman, figure: woman-veil-idle, mark: lady-1, recolor: { "#f4efe6": "#3f8a8a" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#e8dcc0", belt: "#7a3a2a", shoes: "#5a4030" } }
+        lady-2: { body: woman, figure: woman-veil-idle, mark: lady-2, recolor: { "#f4efe6": "#c8783a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#b8804e", dress: "#7a4a6a", belt: "#3a2a20", shoes: "#5a4030" } }
+        poor-1: { body: man-beard, figure: joseph-idle, mark: p1, recolor: { "#b8863b": "#8a7a5a", "#3f6b4a": "#b8a888" }, look: { eyes: "#2a1a10", hair: "#8a7a6a", skin: "#8a5a36" } }
+        poor-2: { body: child, figure: samuel-idle, mark: p2, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        poor-3: { body: woman, figure: naomi-idle, mark: p3, recolor: { "#2f3f5a": "#6a5a7a" }, look: { eyes: "#2a1a10", skin: "#a8703e" } }
+        farmer: { body: man-beard, figure: shepherd-idle, mark: p4, recolor: { "#6b4a2b": "#4a7a5a" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", shirt: "#e8dcc0", shoes: "#5a3b26" } }
+    fort:
+      set: desert-fort
+      cast:
+        anthony-f: { body: man-beard, figure: desert-anthony-idle, mark: pray, pose: pray-standing, look: { eyes: "#2a1a10", hair: "#3a2a1c", skin: "#a8703e" } }
+    cells:
+      set: desert-cells
+      cast:
+        anthony-c: { body: man-beard, figure: desert-anthony-idle, mark: anthony-in, look: { eyes: "#2a1a10", hair: "#3a2a1c", skin: "#a8703e" } }
+        mother-d: { body: woman, figure: desert-mother-idle, mark: mother, look: { eyes: "#2a1a10", hair: "#b8b0a4", skin: "#8a5a36", dress: "#a88458", belt: "#5a3b26", shoes: "#5a3b26" } }
+        monk-a: { body: man-beard, figure: desert-anthony-idle, mark: m1, recolor: { "#8a6a44": "#6a4a30", "#73563a": "#5a3e28" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#5e3a26" } }
+        monk-b: { body: man-beard, figure: desert-anthony-idle, mark: m2, recolor: { "#8a6a44": "#c8a878", "#73563a": "#b09060" }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060" } }
+        nun-d: { body: woman, figure: desert-mother-idle, mark: n1, recolor: { "#c8a878": "#8a6a4a" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", dress: "#c8a878", belt: "#5a3b26", shoes: "#5a3b26" } }
+        guest: { body: man-beard, figure: joseph-idle, mark: guest-in, recolor: { "#b8863b": "#3f7a8a", "#3f6b4a": "#e8dcc0" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        guest-kid: { body: child, figure: samuel-idle, mark: guest-kid-in, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#b07a4a" } }
+    evening:
+      set: desert-evening
+      cast:
+        anthony-o: { body: man-beard, figure: desert-anthony-idle, mark: anthony, look: { eyes: "#2a1a10", hair: "#ece6da", skin: "#a8703e" } }
+        athan-w: { body: man, figure: athanasius-idle, mark: writer, poses: { bless: athanasius-teach }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        young-1: { body: man-beard, figure: desert-anthony-idle, mark: y1, recolor: { "#8a6a44": "#6a4a30", "#73563a": "#5a3e28" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#5e3a26" } }
+        young-2: { body: woman, figure: desert-mother-idle, mark: y2, recolor: { "#c8a878": "#8a6a4a" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", dress: "#c8a878", belt: "#5a3b26", shoes: "#5a3b26" } }
+    west:
+      set: cloister-class
+      cast:
+        bene-1: { body: man, figure: monk-black-idle, mark: host, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e8c0a0" } }
+        bene-2: { body: woman, figure: nun-idle, mark: kid, look: { eyes: "#2a1a10", skin: "#6f4329" } }
+    east:
+      set: rope-monastery
+      cast:
+        e-monk: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m2, look: { eyes: "#2a1a10", hair: "#8a7a6a", skin: "#c89060" } }
+        e-nun: { body: woman, figure: east-nun-idle, mark: m3, look: { eyes: "#2a1a10", skin: "#a8703e" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Long ago in Egypt, there lived a young man named Anthony. His parents had died, and he took care of his little sister. One day he went to church, and he heard the words of Jesus in the Gospel:
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Long ago, camera: talk, grandpa: stand, kid: stand }
+      - { at: there lived, go: village, camera: wide, poor-1: hands-back }
+      - { at: One day, anthony: { walk: church, speed: 0.9, pose: hands-back } }
+
+  - id: quote-1
+    say: "give to the poor; and come follow Me"
+    quote: { cite: "Matthew 19:21", highlight: "give to the poor" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Anthony felt that Jesus was talking to him! So he gave his land to his neighbors. He sold his things, and he gave the money to the poor. And good women who loved God took care of his sister.
+    cues:
+      - { at: 0, camera: wide, ease: 5, anthony: { walk: give, speed: 1.1, pose: hold-low }, holds: { purse: anthony } }
+      - { at: he gave the money, holds: { purse: poor-1 }, anthony: stand, poor-1: hold-low, poor-3: pray-standing }
+      - { at: And good, camera: sister, ease: 4, sister: { walk: sister-by, speed: 0.6 }, lady-1: hold-out }
+
+  - id: give-q
+    say: "What did Anthony do with his things? He hid them in a cave, he gave them to the poor, or he put them on a ship?"
+    ask:
+      choose:
+        - { text: "He hid them in a cave", say: "He hid them in a cave" }
+        - { text: "He gave them to the poor", say: "he gave them to the poor" }
+        - { text: "He put them on a ship", say: "he put them on a ship" }
+      answer: 2
+      recap: { say: "What did Anthony do with his things? He hid them in a cave, he gave them to the poor, or he put them on a ship?", q: "What did Anthony do with his things?", cues: [{ at: 0, grandpa: hands-back, kid: hands-back }, { at: he put, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      He gave them to the poor! Then Anthony went out into the desert. He lived in an old, empty fort, all alone with God, for almost twenty years. Somebody who lives alone to pray is called a hermit. The Catechism says that hermits
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Then Anthony, go: fort, camera: wide }
+      - { at: Somebody, camera: card, ease: 5 }
+
+  - id: quote-2
+    say: "devote their life to the praise of God and salvation of the world"
+    quote: { cite: "Catechism 920", highlight: "praise of God" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Sometimes the devil tried to frighten him. But Anthony made the Sign of the Cross, and he trusted in Jesus. And look! The shadows got smaller, and smaller, and the morning came.
+    cues:
+      - { at: 0, camera: wide, ease: 5, light: fort.shadows, anthony-f: stand }
+      - { at: But Anthony, anthony-f: cross-east }
+      - { at: And look, light: fort.dawn, anthony-f: { pose: pray-standing } }
+
+  - id: hermit-q
+    say: "What is a hermit? A sailor on a big ship, a king with a crown, or somebody who lives alone to pray?"
+    ask:
+      choose:
+        - { text: "A sailor on a big ship", say: "A sailor on a big ship" }
+        - { text: "A king with a crown", say: "a king with a crown" }
+        - { text: "Somebody who lives alone to pray", say: "somebody who lives alone to pray" }
+      answer: 3
+      recap: { say: "What is a hermit? A sailor on a big ship, a king with a crown, or somebody who lives alone to pray?", q: "What is a hermit?", cues: [{ at: 0, grandpa: stand, kid: think }, { at: a king, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: lead-3
+    say: >-
+      Somebody who lives alone to pray! After a while, many people wanted to live like Anthony. They came, and they came, until the desert was full of people praying! We call them the desert fathers and the desert mothers. Listen to this desert mother. We pray, and we work with our hands. I weave baskets. And when a visitor is hungry, I share my bread. An Eastern Catholic catechism says that Saint Paul calls us to
+    voices: { "We pray, and we work with our hands.": desertmother, "I weave baskets.": desertmother, "And when a visitor is hungry, I share my bread.": desertmother }
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: After a while, go: cells, camera: wide, holds: { basket: mother-d }, mother-d: hold-low, monk-b: pray-standing, anthony-c: { walk: anthony, speed: 0.9, pose: hands-back } }
+      - { at: Listen to, camera: mother, ease: 4 }
+      - { at: And when a visitor, guest: { walk: guest, speed: 1.2 }, guest-kid: { walk: guest-kid, speed: 1.2 } }
+      - { at: An Eastern, camera: card, ease: 5 }
+
+  - id: quote-3
+    say: "pray without ceasing"
+    quote: { cite: "Christ – Our Pascha 668", highlight: "pray without ceasing" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      That means to pray always. Anthony prayed while he worked in his garden. When the wild animals ate his plants, he spoke to them gently, and they went away! He wove baskets too, and he gave them to his visitors.
+    cues:
+      - { at: 0, camera: wide, ease: 5, anthony-c: stand }
+      - { at: When the wild, camera: garden, ease: 3, anthony-c: { pose: hold-out, head: right } }
+      - { at: he spoke, light: garden.go }
+      - { at: He wove, camera: wide, ease: 4, anthony-c: { pose: hands-back, head: ahead } }
+      - { at: and he gave, holds: { basket: guest }, mother-d: stand, guest: hold-low }
+
+  - id: basket-q
+    say: "What did Anthony give to his visitors? Baskets, golden crowns, or a pet crocodile?"
+    ask:
+      choose:
+        - { text: "Baskets", say: "Baskets" }
+        - { text: "Golden crowns", say: "golden crowns" }
+        - { text: "A pet crocodile", say: "a pet crocodile" }
+      answer: 1
+      recap: { say: "What did Anthony give to his visitors? Baskets, golden crowns, or a pet crocodile?", q: "What did Anthony give to his visitors?", cues: [{ at: 0, grandpa: hands-back, kid: stand }, { at: golden, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: stand }
+
+  - id: lead-4
+    say: >-
+      Baskets! Anthony lived to be a hundred and five years old! Saint Athanasius wrote down the story of his life, and people far away read it. Many of them became monks and nuns, in the East and in the West. The Catechism says that the quiet life of a hermit is
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Anthony lived, go: evening, camera: wide, holds: { basket: none, scroll: athan-w }, athan-w: hold-low, young-1: hands-back }
+      - { at: Many of, camera: card, ease: 6 }
+
+  - id: quote-4
+    say: "a silent preaching of the Lord"
+    quote: { cite: "Catechism 921", highlight: "silent preaching" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Without a word, they show us how much God loves us! There are still monks and nuns today, in the West, and in the East. They pray for the whole world. They pray for you!
+    cues:
+      - { at: 0, camera: wide, ease: 4 }
+      - { at: There are, go: west, camera: wide, bene-1: pray-standing, bene-2: hands-back }
+      - { at: and in the East, go: east, camera: wide, e-monk: pray-standing, e-nun: pray-standing }
+
+  - id: true-q
+    say: "True or false? You can talk to God while you work and while you play."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did Anthony learn? Which sentence goes on the board? Pray only on your birthday. Pray all day long. Or, never, ever pray?
+    ask:
+      choose:
+        - { text: "Pray only on your birthday.", say: "Pray only on your birthday" }
+        - { text: "Pray all day long.", say: "Pray all day long" }
+        - { text: "Never, ever pray.", say: "never, ever pray" }
+      answer: 2
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Pray all day, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, find a quiet place, and spend one minute there with God. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: ccc, label: "Catechism of the Catholic Church (the eremitic life)", url: "https://www.vatican.va/archive/ENG0015/__P2A.HTM" }
+  - { id: life, label: "Saint Athanasius, Life of Saint Anthony", url: "https://www.newadvent.org/fathers/2811.htm" }
+  - { id: ce, label: "Catholic Encyclopedia: Saint Anthony", url: "https://www.newadvent.org/cathen/01553d.htm" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: "Anthony heard the Gospel in church, gave his land to his neighbors and his money to the poor, and his sister was cared for by holy women."
+    in: [lead-1, quote-1, explain-1, give-q]
+    quotes:
+      - { from: life, cite: "Life of Saint Anthony 2", text: "give to the poor; and come follow Me" }
+      - { from: life, cite: "Life of Saint Anthony 2", text: "gave the possessions of his forefathers to the villagers" }
+      - { from: life, cite: "Life of Saint Anthony 3", text: "committed his sister to known and faithful virgins" }
+  - says: "He lived alone in an old fort for almost twenty years, and signed himself with the Cross against the devil."
+    in: [lead-2, quote-2, explain-2, hermit-q]
+    quotes:
+      - { from: ccc, cite: "CCC 920", text: "devote their life to the praise of God and salvation of the world" }
+      - { from: life, cite: "Life of Saint Anthony 14", text: "for nearly twenty years he continued training himself in solitude" }
+      - { from: life, cite: "Life of Saint Anthony 35", text: "greatly fear the sign of the Lord's Cross" }
+    note: "The devil is not drawn. Only shadows are, and they shrink as the light grows."
+  - says: "Many came to live like him; he prayed, worked in a garden and wove baskets for his visitors."
+    in: [lead-3, quote-3, explain-3, basket-q, true-q, teach, goodbye]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 668", text: "pray without ceasing" }
+      - { from: life, cite: "Life of Saint Anthony 14", text: "the desert was colonised by monks" }
+      - { from: life, cite: "Life of Saint Anthony 53", text: "he used to weave baskets, which he gave to those who came" }
+    note: "The desert mother stands for the women hermits of Egypt (ammas). Her words are ours."
+  - says: "He lived to be a hundred and five, and a hermit's life preaches without words."
+    in: [lead-4, quote-4, explain-4]
+    quotes:
+      - { from: ccc, cite: "CCC 921", text: "a silent preaching of the Lord" }
+      - { from: life, cite: "Life of Saint Anthony 89", text: "I am near a hundred and five years old" }

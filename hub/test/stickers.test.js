@@ -3,8 +3,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { loadStickers, loadWorld, saveWorld, pointsFor, normalize, markNew, SHARED } from "../public/stickers/data.js";
 import { SCENES, PROPS } from "../public/stickers/scenes.js";
-import { VOX_STICKERS, VOX_NAMES, stickerBook } from "../../kit/ui.js";
+import { STICKERS, stickerHtml, VOX_STICKERS, VOX_NAMES, stickerBook } from "../../kit/ui.js";
 import { bellsForRound, awardBells, prizeBoxStatus, mysteryBoxCost, STAGE_BOX_COST, bonusBells, DIORAMA_KEY } from "../../kit/stickers.js";
+import { stickerPic } from "../../kit/sticker-pics.js";
+import { EMOJI_STICKERS } from "../../tools/front-pics/sticker-list.mjs";
 
 const fakeStore = (init = {}) => { const m = { ...init }; return { m, getItem: (k) => m[k] ?? null, setItem: (k, v) => { m[k] = String(v); } }; };
 
@@ -38,7 +40,7 @@ test("every voxel sticker in kit/ui.js has a baked SVG and Sticker World mapping
   assert.ok(VOX_STICKERS.length >= 16);
   const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
   assert.match(worldSrc, /VOX_NAMES\s*=/);
-  assert.match(worldSrc, /startsWith\("vox:"\)/);
+  assert.match(worldSrc, /stickerPic\(s\)/);
   for (const v of VOX_STICKERS) {
     assert.ok(v.startsWith("vox:"), `${v} starts with vox:`);
     const slug = v.slice(4);
@@ -348,4 +350,18 @@ test("blocked storage (even naming localStorage throws) doesn't break Sticker Wo
   } finally {
     if (had) Object.defineProperty(globalThis, "localStorage", had); else delete globalThis.localStorage;
   }
+});
+
+test("every sticker, thing to add and playset icon has its voxel picture, none is still an emoji", () => {
+  const file = (e) => new URL(`../public/stickers/pics/${stickerPic(e)}.webp`, import.meta.url);
+  const all = [...STICKERS, ...VOX_STICKERS, ...PROPS.flatMap((p) => p.items), ...SCENES.map((s) => s.emoji)].filter((e) => !e.startsWith("art:"));
+  for (const e of all) { assert.ok(stickerPic(e), `${e} has a picture (tools/front-pics/sticker-list.mjs)`); assert.ok(fs.existsSync(file(e)), `${e}: ${stickerPic(e)}.webp is drawn (node tools/front-pics/sticker-pics.mjs)`); }
+  for (const [e, { slug }] of Object.entries(EMOJI_STICKERS)) assert.equal(stickerPic(e), slug, "kit/sticker-pics.js is up to date");
+});
+test("a sticker saved long ago as an emoji shows its picture, and an unknown one stays as it is", () => {
+  assert.match(stickerHtml("🕊️"), /pics\/dove\.webp/);
+  assert.match(stickerHtml("🕊"), /pics\/dove\.webp/);
+  assert.match(stickerHtml("vox:priest-bless"), /pics\/priest-bless\.webp/);
+  assert.match(stickerHtml("art:mary"), /art\/mary\.svg/);
+  assert.equal(stickerHtml("🪞"), "🪞");
 });

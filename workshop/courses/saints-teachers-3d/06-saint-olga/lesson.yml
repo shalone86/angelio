@@ -1,0 +1,276 @@
+# Teachers, Monks and Missionaries 6: Olga of Kyiv. The town over the river, her baptism, her son who said no, her grandson and the baptism of the people in the river, heaven, an icon corner today.
+# An animated life story like saints-martyrs-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# Before her baptism she was fierce to her enemies: the lesson says so gently. Where she was baptized is not certain, so no place is named.
+title: Saint Olga, the Princess Who Prayed
+slug: saint-olga-of-kyiv
+status: draft
+course: saints-teachers-3d
+number: 6
+excerpt: >-
+  Princess Olga asked God to help all her people. And God answered her prayer in a wonderful way! For kids.
+watch_id: saint-olga-of-kyiv
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2]
+kicker: Teachers, Monks and Missionaries · Saint 6
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  respell: { Kyiv: Keev, Vladimir: Vlad-ih-meer }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    olga: { speaker: "qwen:saint-martha", speed: 0.92 }
+    son: { speaker: "qwen:saint-james", speed: 1.0 }
+    vladimir: { speaker: "qwen:saint-andrew", speed: 1.0 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1f5a5a", "#5aa87a", "#e8f2b8"]
+  lead: "Saint"
+  title: "Olga"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-olga-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8503a", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#4a8ab8", shoes: "#5a3b26" } }
+stage:
+  set: kyiv-hill
+  cast:
+    olga: { body: woman, figure: saint-olga-idle, mark: olga, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+    little-son: { body: child, figure: child-idle, mark: son, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8503a", shoes: "#5a3b26" } }
+    war-1: { body: man, figure: rus-warrior-idle, mark: w1, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+    war-2: { body: man, figure: rus-warrior-idle, mark: w2, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0" } }
+    town-1: { body: man-beard, figure: man-beard-idle, mark: p3, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a7a9a", belt: "#4a3020", shoes: "#5a4030" } }
+    town-2: { body: woman, figure: woman-veil-idle, mark: p4, recolor: { "#f4efe6": "#d8a05a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a84a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+  away:
+    font:
+      set: olga-font
+      cast:
+        olga-w: { body: woman, figure: woman-veil-idle, mark: listen, recolor: { "#f4efe6": "#fbf8f0" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f8f4ea", belt: "#e8dcc0", shoes: "#e8dcc0" } }
+        bishop-f: { body: man-beard, figure: early-bishop-idle, mark: bishop, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#d8b24a" } }
+        w-1: { body: woman, figure: woman-veil-idle, mark: w1, recolor: { "#f4efe6": "#7a5a9a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#4a7a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        w-2: { body: man-beard, figure: joseph-idle, mark: w2, recolor: { "#b8863b": "#8a3a4a", "#3f6b4a": "#c8a050" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        w-3: { body: man, figure: man-idle, mark: w3, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a7a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        w-4: { body: woman, figure: woman-veil-idle, mark: w4, recolor: { "#f4efe6": "#c86a5a" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4a5a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    later:
+      set: kyiv-hill
+      cast:
+        olga-2: { body: woman, figure: saint-olga-idle, mark: olga, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        son-2: { body: man, figure: rus-warrior-idle, mark: son, face: -0.7, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        town-3: { body: man-beard, figure: man-beard-idle, mark: p3, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#7a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        town-4: { body: woman, figure: woman-veil-idle, mark: p4, recolor: { "#f4efe6": "#8ab0c8" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    river:
+      set: kyiv-river
+      cast:
+        vladimir-r: { body: man-beard, figure: saint-vladimir-idle, mark: vladimir, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        priest-r: { body: man-beard, figure: early-bishop-idle, mark: priest, look: { hair: "#5a4a3a", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#3f7a9a" } }
+        guard-r: { body: man, figure: rus-warrior-idle, mark: g1, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        r-1: { body: man-beard, figure: man-beard-idle, mark: c1, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#f4efe2", belt: "#4a3020", shoes: "#5a4030" } }
+        r-2: { body: woman, figure: woman-veil-idle, mark: c2, recolor: { "#f4efe6": "#fbf8f0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#f4efe2", belt: "#3a2a20", shoes: "#3a2a20" } }
+        r-3: { body: child, figure: child-idle, mark: c3, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#f4efe2", shoes: "#5a3b26" } }
+        r-4: { body: woman, figure: woman-idle, mark: c4, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f2cfae", dress: "#f4efe2", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        r-5: { body: man, figure: man-idle, mark: c5, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#f4efe2", belt: "#4a3020", shoes: "#5a4030" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        olga-h: { body: woman, figure: saint-olga-idle, mark: martyr, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        vladimir-h: { body: man-beard, figure: saint-vladimir-idle, mark: h1, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        macrina-h: { body: woman, figure: macrina-plain-idle, mark: h3, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#b98050" } }
+    today:
+      set: icon-corner
+      feast: icon-saint-olga
+      cast:
+        kid-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8503a", shoes: "#5a3b26" } }
+        kid-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#a8703e" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", dress: "#4a8ab8", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#4a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        gran-t: { body: old-man, figure: old-man-idle, mark: gran, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#5a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        lamp: { kit: icon-lamp, mark: lamp }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The princess of Kyiv
+  - id: lead-1
+    say: >-
+      Long ago, in the city of Kyiv, high above a great river, there lived a princess named Olga. When her husband died, their son was only a little boy. He was too young to rule! So Olga ruled the whole land for him. Olga was strong, and she was smart. But she could be hard and fierce, too. She did not know Jesus yet.
+    cues:
+      - { at: 0, camera: wide, card: none, war-1: hands-back, war-2: hands-back }
+      - { at: When her husband, camera: near, olga: { head: right }, little-son: { head: left } }
+      - { at: So Olga ruled, camera: wide, olga: hold-wide }
+      - { at: But she could, camera: near, olga: arms-crossed }
+      - { at: She did not, olga: think }
+
+  - id: rule-q
+    say: "Why did Olga rule the land? Her son was too young, she won a race, or she found a crown?"
+    ask:
+      choose:
+        - { text: "Her son was too young", say: "Her son was too young" }
+        - { text: "She won a race", say: "she won a race" }
+        - { text: "She found a crown", say: "she found a crown" }
+      answer: 1
+      recap: { say: "Why did Olga rule the land? Her son was too young, she won a race, or she found a crown?", q: "Why did Olga rule the land?" }
+    cues: []
+
+  # 2. Her baptism
+  - id: lead-2
+    say: >-
+      Her son was too young! Now, some people in Kyiv were Christians. Olga saw how they lived, and she wanted to know their God. So she listened to a bishop teach about Jesus. An old book says that she listened like a sponge that soaks up water! And Princess Olga was baptized. She was given a new name, too: Helen, like the great Saint Helen!
+    cues:
+      - { at: 0, go: font, camera: wide, w-1: hands-back, w-3: hands-back }
+      - { at: So she listened, bishop-f: hold-out, olga-w: hands-back }
+      - { at: An old book, olga-w: think }
+      - { at: And Princess Olga, camera: near, olga-w: { walk: pool, speed: 1.3 } }
+      - { at: She was given, bishop-f: bless, olga-w: pray-standing }
+      - { at: Helen like the great, camera: wide, bishop-f: hold-wide, w-1: pray-standing, w-4: pray-standing }
+
+  - id: helen-q
+    say: "What was Olga's new name when she was baptized? Lucy, grace, or helen?"
+    ask:
+      choose:
+        - { text: "Lucy", say: "Lucy" }
+        - { text: "Grace", say: "grace" }
+        - { text: "Helen", say: "helen" }
+      answer: 3
+      recap: { say: "What was Olga's new name when she was baptized? Lucy, grace, or helen?", q: "What was Olga's new name when she was baptized?" }
+    cues: []
+
+  # 3. Her son says no
+  - id: lead-3
+    say: >-
+      Helen! Olga was the first ruler of her land to become a Christian! She was so happy. She said to her son, Come and know Jesus, too! But her son shook his head. No, he said. That made Olga sad. But she did not stop loving him. And she did not stop praying for her people. She said,
+    voices: { "Come and know": olga, "No": son }
+    cues:
+      - { at: 0, go: later, camera: wide, olga-2: hands-back }
+      - { at: She said to, camera: near, olga-2: { pose: hold-out, head: right } }
+      - { at: No he said, son-2: arms-crossed }
+      - { at: That made, olga-2: { pose: stand, eyes: sad, head: none } }
+      - { at: And she did, olga-2: { pose: pray-standing, eyes: normal } }
+
+  - id: quote-1
+    say: >-
+      God's will be done!
+    voices: { "God": olga }
+    quote: { cite: "Saint Olga", highlight: "will be done" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      She asked God to turn the hearts of all her people to him, just as he had turned hers.
+    cues:
+      - { at: 0, camera: near, olga-2: pray-standing }
+
+  - id: pray-q
+    say: "What did Olga do when her son said no? She kept on praying, she ran away, or she built a wall?"
+    ask:
+      choose:
+        - { text: "She kept on praying", say: "She kept on praying" }
+        - { text: "She ran away", say: "she ran away" }
+        - { text: "She built a wall", say: "she built a wall" }
+      answer: 1
+      recap: { say: "What did Olga do when her son said no? She kept on praying, she ran away, or she built a wall?", q: "What did Olga do when her son said no?" }
+    cues: []
+
+  # 4. The river
+  - id: lead-4
+    say: >-
+      She kept on praying! When Olga died, most of her people still did not know Jesus. But God did not forget her prayers. Olga had a grandson, named Vladimir. He grew up, and he became the prince. And he was baptized, too! Then Vladimir called his people to the river. And so many of them were baptized, all together! God answered Olga's prayer.
+    cues:
+      - { at: 0, go: river, camera: wide, guard-r: hands-back, r-1: stand }
+      - { at: Olga had a, camera: near }
+      - { at: Then Vladimir, camera: wide, vladimir-r: hold-wide, r-1: { walk: r1, speed: 0.8 }, r-2: { walk: r2, speed: 0.7 }, r-3: { walk: r3, speed: 0.95 }, r-4: { walk: r4, speed: 0.7 }, r-5: { walk: r5, speed: 0.5 } }
+      - { at: all together, priest-r: bless, r-1: pray-standing, r-2: pray-standing, r-3: hold-wide, r-4: pray-standing, r-5: pray-standing }
+      - { at: God answered, vladimir-r: pray-standing }
+
+  - id: grandson-q
+    say: "Who called the people to the river to be baptized? A fisherman, olga's grandson, Vladimir, or the king of England?"
+    ask:
+      choose:
+        - { text: "A fisherman", say: "A fisherman" }
+        - { text: "Olga's grandson, Vladimir", say: "olga's grandson, Vladimir" }
+        - { text: "The king of England", say: "the king of England" }
+      answer: 2
+      recap: { say: "Who called the people to the river to be baptized? A fisherman, olga's grandson, Vladimir, or the king of England?", q: "Who called the people to the river to be baptized?" }
+    cues: []
+
+  # 5. Heaven, and today
+  - id: heaven
+    say: >-
+      Olga's grandson! Now Saint Olga is with Jesus in heaven. And Saint Vladimir is there, too! Today, many families have an icon of Saint Olga, and they ask her to pray for them.
+    cues:
+      - { at: 0, go: heaven, camera: wide, olga-h: pray }
+      - { at: Today many, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, gran-t: pray-standing }
+      - { at: and they ask, camera: icon }
+
+  - id: lamp-tap
+    say: >-
+      Tap the little lamp to light it!
+    ask:
+      tap: lamp.flame
+      q: Tap the little lamp to light it!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? God forgot about Olga's prayers."
+        choose: ["True", "False"]
+        answer: 2
+    cues:
+      - { at: 0, camera: lamp }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Olga's feast is July 11. Is there someone you love who does not know Jesus yet? You can pray for them every day, just like Olga. Saint Olga, pray for us!
+    cues:
+      - { at: 0, camera: wide, mom-t: stand }
+      - { at: You can pray, kid-1: pray-standing, kid-2: pray-standing, mom-t: pray-standing }
+      - { at: Saint Olga pray, kid-1: wave, kid-2: wave, dad-t: wave, mom-t: stand }
+
+sources:
+  - { id: ieu, label: "Internet Encyclopedia of Ukraine: Olha, Princess", url: "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CO%5CL%5COlhaPrincess.htm" }
+  - { id: oca, label: "OCA: Blessed Great Princess Olga (in Holy Baptism Helen)", url: "https://www.oca.org/saints/all-lives/2026/07/11" }
+  - { id: vol, label: "Internet Encyclopedia of Ukraine: Volodymyr the Great", url: "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CV%5CO%5CVolodymyrtheGreat.htm" }
+  - { id: mci, label: "Metropolitan Cantor Institute: Menaion, July 11", url: "https://mci.archpitt.org/menaion/07-11.html" }
+
+claims:
+  - says: "She ruled for her little son after her husband died."
+    in: [lead-1, rule-q]
+    quotes:
+      - { from: oca, cite: "Princess Olga", text: "The burden of government fell upon the widow of Igor" }
+    note: "She took a terrible revenge on the people who killed her husband. The lesson says only that she could be hard and fierce, before she knew Jesus."
+  - says: "She was the first ruler of her land to become a Christian, and she was baptized Helen."
+    in: [lead-2, helen-q, lead-3]
+    quotes:
+      - { from: ieu, cite: "Olha, Princess", text: "was the first Kyivan Rus’ ruler to become a Christian" }
+      - { from: oca, cite: "Princess Olga", text: "like a sponge absorbing water" }
+      - { from: oca, cite: "Princess Olga", text: "she was given the name Helen" }
+    note: "Books do not agree if she was baptized in Constantinople or in Kyiv, so the lesson names no place."
+  - says: "She asked her son to become a Christian, and he said no."
+    in: [lead-3, pray-q]
+    quotes:
+      - { from: ieu, cite: "Olha, Princess", text: "to become a Christian, but he remained a pagan" }
+    note: "Their words here are ours."
+  - says: "Her prayer for her people."
+    in: [quote-1, explain-3]
+    quotes:
+      - { from: oca, cite: "Princess Olga", text: "God’s will be done! If it pleases God to have mercy upon my native" }
+  - says: "Her grandson Vladimir had the people of Kyiv baptized in the river."
+    in: [lead-4, grandson-q, lamp-tap]
+    quotes:
+      - { from: vol, cite: "Volodymyr the Great", text: "The mass baptism of the citizens of Kyiv took place on 1 August 988" }
+      - { from: mci, cite: "July 11", text: "She was the grandmother of St. Vladimir" }
+    note: "In Ukrainian the names are Olha and Volodymyr; the lesson says Olga and Vladimir, as our church books in English do."

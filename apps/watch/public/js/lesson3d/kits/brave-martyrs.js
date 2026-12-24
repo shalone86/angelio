@@ -148,6 +148,7 @@
   };
 
   // ───────── George: the camp, and the lake of the legend ─────────
+  if (asProp) PROPS["roman-standard"] = asProp(standardVox, 0.034);
   SETS["george-camp"] = function (THREE, scene, opts) {
     const base = SETS["damascus-road"](THREE, scene, opts), g = [-0.35, 0.2];
     [[-3.15, -2.35, 0.55], [3.35, -2.5, -0.5]].forEach(([x, z, r]) => put(THREE, scene, tentVox(), 0.062, x, 0.002, z, r)); put(THREE, scene, standardVox(), 0.034, -1.5, 0, -2.35, 0.15);

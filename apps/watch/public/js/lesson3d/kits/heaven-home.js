@@ -189,7 +189,7 @@
   };
 
   /** The garden. `mid`: what runs down its middle ("river", "path" or "hill"); `dz` moves it all away from us; `keep(x, z)`: nothing grows there. */
-  function garden(THREE, scene, { mid = "river", dz = 0, keep = () => false, steps = [] } = {}) {
+  function garden(THREE, scene, { mid = "river", dz = 0, keep = () => false, steps = [], south = 62 } = {}) {
     scene.background = new THREE.Color("#9fd0f0"); scene.fog = new THREE.Fog("#e6eede", 20, 70); skyDome(THREE, scene);
     const W = new THREE.Group(); W.position.z = dz; scene.add(W);
     const A = layer(0.1), P = layer(0.04), far = layer(0.4), river = mid === "river";
@@ -197,7 +197,7 @@
     const wet = (x, z, m = 0) => river && Math.abs(x - cx(z)) < hw(z) + m, path = (x, z) => mid === "path" && Math.abs(x) < 0.85 + Math.sin(z * 0.8) * 0.05;
     const GR = ["#78b852", "#70b04c", "#82c05a", "#6aa848"], PAVE = ["#ecd9a4", "#e4cd92", "#f2e2b6", "#dcc488"];
     const top = (x, z) => { let h = 0; for (const [x0, x1, z0, z1, y] of steps) if (x >= x0 && x < x1 && z >= z0 && z < z1) h = Math.max(h, y); return h; };
-    for (let i = -90; i < 90; i++) for (let k = -165; k < 62; k++) {
+    for (let i = -90; i < 90; i++) for (let k = -165; k < south; k++) {
       const x = (i + 0.5) * 0.1, z = (k + 0.5) * 0.1; if (wet(x, z)) continue;
       const h = Math.round(top(x, z) * 10), bank = wet(x, z, 0.14);
       for (let y = h - 1; y >= (bank ? -3 : h ? -1 : -1); y--) A.set(i, y, k, y < h - 1 || (bank && y < -1) ? (h ? pick(["#d8c49a", "#ccb88c", "#e2d0aa"], i >> 2, y >> 1, k >> 2) : "#8a7a54") : path(x, z) ? ((k + ((i >> 2) % 2) * 2) % 4 === 0 || i % 4 === 0 ? "#cdb47a" : pick(PAVE, i >> 2, (k + ((i >> 2) % 2) * 2) >> 2)) : pick(GR, i >> 2, 3, k >> 2));
@@ -272,9 +272,9 @@
   };
 
   // ───────── the family of the saints, on a hill in the garden ─────────
-  SETS["heaven-saints"] = function (THREE, scene) {
+  SETS["heaven-saints"] = function (THREE, scene, opts = {}) {   // `lawn`: open grass in front of the steps, for a dance (kits/party-saints.js)
     const Y1 = 0.55, Y2 = 1.2, steps = [[-4.7, 4.7, -1.75, -0.55, Y1], [-4.9, 4.9, -3.3, -1.75, Y2]];
-    const g = garden(THREE, scene, { mid: "hill", steps, keep: (x, z) => Math.abs(x) < 5 && z > -3.9 && z < 1.5 });
+    const g = garden(THREE, scene, { mid: "hill", steps, south: opts.lawn ? 92 : 62, keep: (x, z) => (Math.abs(x) < 5 && z > -3.9 && z < 1.5) || (!!opts.lawn && Math.abs(x) < 6.9 && z > 0.4) });
     // a tall hedge of roses close behind them, so every halo is seen against its dark leaves
     const H = layer(0.07), GRN = ["#2c5a30", "#264f2b", "#336638", "#2f5f34"];
     for (let i = -70; i < 70; i++) for (let y = 0; y < 42; y++) { const x = (i + 0.5) * 0.07, h = 38 + Math.sin(x * 2.1) * 1.8 - Math.max(0, Math.abs(x) - 3.6) * 7; if (y > h) continue; const d = Math.floor(hash(i, y, 1) * 2.4); for (let k = -3; k < d; k++) H.set(i, y, k, pick(GRN, i, y, k)); if (hash(i >> 1, y >> 1, 4) > 0.93 && y > 4) H.set(i, y, d, pick(["#f28ab0", "#e8574a", "#fbf6ee", "#f4c93a"], i >> 1, y >> 1, 5)); }
