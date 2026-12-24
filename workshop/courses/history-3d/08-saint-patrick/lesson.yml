@@ -1,0 +1,310 @@
+# The Early Church, lesson 8, the last of the shelf (Dec 2026). Home base is Grandpa's study. It cuts away to the hill with the sheep in the snow, the
+# ship, the dream, the oak where he teaches with a shamrock (told as a story people tell, and a leaf is only a picture), the Easter fire on a hill at
+# night, and Saint Nina in Georgia, in the East. Computer voices.
+title: "Saint Patrick"
+slug: saint-patrick
+status: draft
+course: history-3d
+number: 8
+excerpt: >-
+  Carried away over the sea when he was about sixteen, Patrick prayed in the snow with his sheep. Then he went back to the land that had made him a slave. Why? For kids.
+watch_id: history-patrick-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints]
+kicker: The Early Church · Lesson 8
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    dream: { speaker: "qwen:men-saints", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  title: "Saint Patrick"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.45
+  lower: 20
+  hero:
+    - { kit: ireland-window, scale: 1.0, pos: [0, -0.25, -0.9] }
+    - { figure: saint-patrick-idle, size: 1.7, pos: [-0.6, 0, 0.1], face: 0.3, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { kit: thumb-halo, v: 0.2125, pos: [-0.6, 0, 0.1], face: 0.1 }
+    - { kit: shamrock, scale: 2.3, pos: [0.95, 0.15, 0.35], face: -0.12 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#d8609a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#d8782e", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#c88a48", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#3f8a5a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "The Holy Trinity" }
+  away:
+    sheep:
+      set: patrick-hill
+      cast:
+        pat-boy: { body: man, figure: man-idle, mark: shepherd, recolor: { "#3399cc": skin }, size: 0.9, pose: arms-crossed, look: { eyes: "#2a1a10", shirt: "#a89878", belt: "#5a4030", shoes: "#5a4030", hair: "#8a4a24", skin: "#f0c69a" } }
+    shore:
+      set: irish-shore
+      cast:
+        pat-run: { body: man, figure: man-idle, mark: run-in, recolor: { "#3399cc": skin }, size: 0.95, look: { eyes: "#2a1a10", shirt: "#a89878", belt: "#5a4030", shoes: "#5a4030", hair: "#8a4a24", skin: "#f0c69a" } }
+        sailor: { body: man-beard, figure: man-beard-idle, mark: sailor, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+    dream:
+      set: patrick-dream
+      cast:
+        pat-bed: { body: man-beard, figure: man-beard-asleep, mark: bed, look: { eyes: "#2a1a10", shirt: "#5a7a6a", belt: "#4a2c1a", shoes: "#5a7a6a", hair: "#8a4a24", skin: "#f0c69a" } }
+        call-m: { body: man-beard, figure: man-beard-idle, mark: a1, recolor: { "#3399cc": skin }, hidden: true, glow: "#ffe6b0", glowAmount: 0.12, look: { eyes: "#2a1a10", hair: "#a8502a", skin: "#f0c69a", shirt: "#4a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        call-g: { body: child-girl, figure: child-girl-idle, mark: jesus, recolor: { "#3399cc": skin }, hidden: true, glow: "#ffe6b0", glowAmount: 0.12, look: { eyes: "#2a1a10", hair: "#c86a34", skin: "#f2cfae", dress: "#c8603a", shoes: "#5a3b26" } }
+        call-w: { body: woman, figure: woman-veil-idle, mark: a2, recolor: { "#f4efe6": "#d8c8a8" }, hidden: true, glow: "#ffe6b0", glowAmount: 0.12, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e8c0a0", dress: "#7a5a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    oak:
+      set: patrick-oak
+      cast:
+        patrick: { body: man-beard, figure: saint-patrick-idle, mark: patrick, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        oak-1: { body: child-girl, figure: child-girl-idle, mark: s1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c86a34", skin: "#f2cfae", dress: "#c8603a", shoes: "#5a3b26" } }
+        oak-2: { body: child, figure: child-idle, mark: s2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", shirt: "#5a7a9a", shoes: "#5a3b26" } }
+        oak-3: { body: woman, figure: woman-veil-idle, mark: s3, recolor: { "#f4efe6": "#d8c8a8" }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", dress: "#4a7a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        oak-4: { body: man-beard, figure: man-beard-idle, mark: s4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#a8502a", skin: "#f0c69a", shirt: "#8a4a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        oak-5: { body: man-beard, figure: man-beard-idle, mark: s5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#e4dfd2", skin: "#e8c0a0", shirt: "#6a6a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        oak-6: { body: woman, figure: woman-veil-idle, mark: s6, recolor: { "#f4efe6": "#d8c8a8" }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f2cfae", dress: "#c89a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    fire:
+      set: slane-night
+      cast:
+        pat-fire: { body: man-beard, figure: saint-patrick-idle, mark: patrick, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        monk-s: { body: man, figure: monk-brown-idle, mark: monk, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" } }
+        sl-1: { body: man-beard, figure: man-beard-idle, mark: f1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        sl-2: { body: woman, figure: woman-veil-idle, mark: f2, recolor: { "#f4efe6": "#d8c8a8" }, look: { eyes: "#2a1a10", hair: "#c86a34", skin: "#f2cfae", dress: "#7a4a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        sl-3: { body: child, figure: child-idle, mark: f3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#a8502a", skin: "#f0c69a", shirt: "#c8903a", shoes: "#5a3b26" } }
+        sl-4: { body: child-girl, figure: child-girl-idle, mark: f4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e8c0a0", dress: "#3f7a6a", shoes: "#5a3b26" } }
+    georgia:
+      set: nina-georgia
+      cast:
+        nina: { body: woman, figure: woman-veil-idle, mark: nina, recolor: { "#f4efe6": "#f4efe6" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#4a6aa0", belt: "#c8a040", shoes: "#5a4030" } }
+        geo-1: { body: child, figure: child-idle, mark: g1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#d8a878", shirt: "#8a3a3a", shoes: "#5a3b26" } }
+        geo-2: { body: woman, figure: woman-veil-idle, mark: g2, recolor: { "#f4efe6": "#d8c8a8" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", dress: "#3f7a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        geo-3: { body: man-beard, figure: man-beard-idle, mark: g3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! When Patrick was about sixteen years old, robbers carried him away over the sea, to Ireland. They made him a slave! He was all alone, taking care of sheep, in the rain and the snow. But he remembered God. Patrick wrote,
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: When Patrick, camera: talk, grandpa: stand, kid: stand }
+      - { at: He was all, go: sheep, camera: wide, pat-boy: arms-crossed }
+      - { at: But he remembered, camera: card, ease: 5, pat-boy: pray-standing }
+
+  - id: quote-1
+    say: "in one day I would pray up to one hundred times"
+    quote: { cite: "The Confession of Saint Patrick, 16", highlight: "one hundred times" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      A hundred times a day! In the woods, and on the mountain, before the sun came up. And he wrote that the love of God grew in him, more and more.
+    cues:
+      - { at: 0, camera: wide, ease: 5 }
+      - { at: before the sun, light: hill.morning }
+      - { at: And he wrote, pat-boy: stand }
+
+  - id: sheep-q
+    say: "What did Patrick do while he took care of the sheep? He built a castle, he learned to fly, or he prayed?"
+    ask:
+      choose:
+        - { text: "He built a castle", say: "He built a castle" }
+        - { text: "He learned to fly", say: "he learned to fly" }
+        - { text: "He prayed", say: "he prayed" }
+      answer: 3
+      recap: { say: "What did Patrick do while he took care of the sheep? He built a castle, he learned to fly, or he prayed?", q: "What did Patrick do while he took care of the sheep?", cues: [{ at: 0, grandpa: hands-back, kid: hands-back }, { at: he learned, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      He prayed! After six years, he heard a voice in his sleep. Look, your ship is ready! So he walked two hundred miles to the sea, and at last, he came home to his family. But then he had another dream. The people of Ireland were calling him!
+    voices: { "Look, your ship is ready!": dream }
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Look, go: shore, camera: wide, sailor: stand }
+      - { at: So he walked, pat-run: { walk: run, speed: 1.0 }, sailor: wave }
+      - { at: But then he, go: dream, camera: dream }
+      - { at: The people of, light: dream.come, show: [call-m, call-g, call-w], call-m: hold-out, call-w: hold-out }
+
+  - id: quote-2
+    say: "We beg you, holy boy, to come and walk again among us."
+    quote: { cite: "The Confession of Saint Patrick, 23", highlight: "walk again among us" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      These were the people who had made him a slave! But Patrick forgave them. He became a priest, and then a bishop. And he went back, to tell them about Jesus.
+    cues:
+      - { at: 0, camera: dream, ease: 4 }
+      - { at: He became, go: home, camera: talk, grandpa: stand, kid: hands-back }
+      - { at: And he went, grandpa: hold-out, kid: stand }
+
+  - id: back-q
+    say: "Why did Patrick go back to Ireland? To tell the people about Jesus, to find a pot of gold, or to get his sheep?"
+    ask:
+      choose:
+        - { text: "To tell the people about Jesus", say: "To tell the people about Jesus" }
+        - { text: "To find a pot of gold", say: "to find a pot of gold" }
+        - { text: "To get his sheep", say: "to get his sheep" }
+      answer: 1
+      recap: { say: "Why did Patrick go back to Ireland? To tell the people about Jesus, to find a pot of gold, or to get his sheep?", q: "Why did Patrick go back to Ireland?", cues: [{ at: 0, grandpa: stand, kid: think }, { at: to find, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: lead-3
+    say: >-
+      To tell the people about Jesus! There is an old story that Patrick picked a little green plant, called a shamrock. One stem, and three leaves! It helped him talk about the Holy Trinity: the Father, the Son, and the Holy Spirit. The Catechism says,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: There is an, go: oak, camera: wide, oak-4: hands-back }
+      - { at: One stem, camera: near, ease: 3, light: shamrock.big }
+      - { at: the Father, light: shamrock.one }
+      - { at: the Son, light: shamrock.two }
+      - { at: and the Holy, light: shamrock.three }
+
+  - id: quote-3
+    say: "We do not confess three Gods, but one God in three persons"
+    quote: { cite: "Catechism 253", highlight: "one God in three persons" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      The shamrock is only a little picture. One leaf is just a piece of the plant. But the Father is truly God, the Son is truly God, and the Holy Spirit is truly God. One God!
+    cues:
+      - { at: 0, camera: wide, ease: 5 }
+      - { at: But the Father, oak-1: hands-back, oak-5: pray-standing }
+      - { at: One God, oak-2: pray-standing, oak-3: pray-standing }
+
+  - id: one-q
+    say: "How many Gods are there? Three, one, or a hundred?"
+    ask:
+      choose:
+        - { text: "Three", say: "Three" }
+        - { text: "One", say: "one" }
+        - { text: "A hundred", say: "a hundred" }
+      answer: 2
+      recap: { say: "How many Gods are there? Three, one, or a hundred?", q: "How many Gods are there?", cues: [{ at: 0, grandpa: hands-back, kid: stand }, { at: or a, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: stand }
+
+  - id: lead-4
+    say: >-
+      One God! People tell how Patrick lit a great fire on a hill, in the dark, on the night before Easter. They sang that Christ is risen! And he baptized thousands of people. Far away in the East, there was a woman who had been a captive, too. Her name was Saint Nina, and she brought the faith to the land of Georgia. Jesus tells his Church,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: People tell, go: fire, camera: wide, pat-fire: stand }
+      - { at: on the night, light: slane.fire, monk-s: pray-standing }
+      - { at: And he baptized, sl-2: pray-standing, sl-3: hands-back }
+      - { at: Far away, go: georgia, camera: wide, holds: { vine-cross: nina }, nina: hold-low }
+      - { at: Jesus tells, camera: card, ease: 4 }
+
+  - id: quote-4
+    say: "Go therefore and make disciples of all nations"
+    quote: { cite: "Catechism 849", highlight: "all nations" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Patrick and Nina went to lands far away. But you can start at home! You can be kind, you can forgive, and you can tell a friend about Jesus.
+    cues:
+      - { at: 0, camera: wide, ease: 5, geo-1: hands-back }
+      - { at: But you can, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: you can forgive, grandpa: point, kid: hands-back }
+
+  - id: true-q
+    say: "True or false? You can tell a friend about Jesus, too."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did Patrick teach? Which sentence goes on the board? One sheep in three boats. One God in three Persons. Or, one king in three castles?
+    ask:
+      choose:
+        - { text: "One sheep in three boats.", say: "One sheep in three boats" }
+        - { text: "One God in three Persons.", say: "One God in three Persons" }
+        - { text: "One king in three castles.", say: "one king in three castles" }
+      answer: 2
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: One God, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! You finished The Early Church! This week, tell somebody one thing you love about Jesus. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: confessio, label: "The Confession of Saint Patrick", url: "https://www.confessio.ie/etexts/confessio_english" }
+  - { id: ce, label: "Catholic Encyclopedia: Saint Patrick", url: "https://www.newadvent.org/cathen/11554a.htm" }
+  - { id: trinity, label: "Catechism of the Catholic Church (the Holy Trinity)", url: "https://www.vatican.va/archive/ENG0015/__P17.HTM" }
+  - { id: mission, label: "Catechism of the Catholic Church (mission)", url: "https://www.vatican.va/archive/ENG0015/__P29.HTM" }
+  - { id: georgia, label: "Pope Francis, homily in Tbilisi, Georgia, October 1, 2016", url: "https://www.vatican.va/content/francesco/en/homilies/2016/documents/papa-francesco_20161001_omelia-georgia.html" }
+  - { id: nina, label: "Orthodox Church in America: Saint Nino, Enlightener of Georgia", url: "https://www.oca.org/saints/lives/2003/01/14/100191-saint-nino-nina-equal-of-the-apostles-enlightener-of-georgia" }
+
+claims:
+  - says: "Patrick was taken to Ireland as a slave at about sixteen, kept sheep, and prayed a hundred times a day."
+    in: [lead-1, quote-1, explain-1, sheep-q]
+    quotes:
+      - { from: confessio, cite: "Confession 16", text: "in one day I would pray up to one hundred times" }
+      - { from: confessio, cite: "Confession 16", text: "in snow and ice and rain" }
+      - { from: ce, cite: "Catholic Encyclopedia, Saint Patrick", text: "In his sixteenth year, Patrick was carried off into captivity" }
+  - says: "After six years he was told in his sleep that his ship was ready; later he dreamed the Irish were calling him, and he went back as a bishop."
+    in: [lead-2, quote-2, explain-2, back-q]
+    quotes:
+      - { from: confessio, cite: "Confession 17", text: "your ship is ready" }
+      - { from: confessio, cite: "Confession 23", text: "We beg you, holy boy, to come and walk again among us." }
+  - says: "There is one God in three Persons. The shamrock is told as a story, and only as a picture."
+    in: [lead-3, quote-3, explain-3, one-q, teach]
+    quotes:
+      - { from: trinity, cite: "CCC 253", text: "We do not confess three Gods, but one God in three persons" }
+      - { from: ce, cite: "Catholic Encyclopedia, Saint Patrick", text: "is said to have plucked a shamrock" }
+    note: "The lesson says that a leaf is only a piece of the plant, but each Person is truly God."
+  - says: "The Easter fire on the hill of Slane is told by his old lives; he baptized thousands. Saint Nina brought the faith to Georgia."
+    in: [lead-4, quote-4, explain-4, true-q, goodbye]
+    quotes:
+      - { from: ce, cite: "Catholic Encyclopedia, Saint Patrick", text: "on the summit of the hill kindled the Paschal fire" }
+      - { from: confessio, cite: "Confession 50", text: "I baptised so many thousands of people" }
+      - { from: mission, cite: "CCC 849", text: "Go therefore and make disciples of all nations" }
+      - { from: georgia, cite: "Pope Francis in Tbilisi", text: "this land of Saint Nino" }
+    note: "Nina is also called Nino. That she was a captive is how the oldest account tells it."

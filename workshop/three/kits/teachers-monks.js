@@ -120,6 +120,7 @@
     return { tick(t, idle) { clouds.forEach((m, i) => { m.position.x = m.userData.x + Math.sin(idle * 0.03 + i * 2) * 1.6; }); } };
   };
   const cowAt = (THREE, scene, id, x, z, face, size = 1) => { const c = animal(THREE, id, { size }); c.group.position.set(x, 0, z); c.group.rotation.y = face; scene.add(c.group); return (idle, i = 0) => { if (c.parts.tail) c.parts.tail.rotation.set(0, 0, Math.sin(idle * 1.5 + i) * 0.22); c.body.scale.y = c.body.scale.x * (1 + Math.sin(idle * 1.3 + i) * 0.008); }; };
+  root.LessonCore.ireland = { eire, cowAt };   // for the other kits (history-saints.js)
   SETS["irish-dairy"] = function (THREE, scene) {
     const T = [-1.0, -0.95], land = eire(THREE, scene, { path: (x, z) => Math.abs(z - (-2.2 + Math.max(0, x + 3.6) * 0.62)) * (x > -4 ? 0.85 : 9), keep: [[-3.7, -2.9, 2.2], [3.3, -2.45, 1.3], [T[0], T[1], 0.9]] });
     put(THREE, scene, houseVox(), 0.055, -3.75, 0, -2.95, 0.55); put(THREE, scene, churnVox(), 0.0165, 0.98, 0, -0.62); put(THREE, scene, butterTableVox(), 0.022, T[0], 0, T[1], 0.06); put(THREE, scene, treeVox(4, "#6fa244"), 0.085, 5.7, 0, -3.6, 0.4);
