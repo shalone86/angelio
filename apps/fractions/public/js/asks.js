@@ -2,6 +2,7 @@
 // enter (type the numbers on a keypad), place / readline (number line), buildeq (shade to match) and order (tap in order).
 // app.js passes in its helpers (tell, right, wrong, choose…) so these share the same look, sounds and mistake counting.
 
+import { thing } from "./things.js";
 import { shapeSvg, barSvg, fracHtml } from "./draw.js";
 import { visualHtml } from "./visuals.js";
 import { fieldIds, checkEntry, typeKey } from "./entry.js";
@@ -13,7 +14,7 @@ const SYM_WORD = { "<": "is less than", "=": "equals", ">": "is more than" };
 
 export function makeAsks(h) {
   const { tell, right, wrong, choose, fmt, voiceOf, esc, sfx, FX } = h;
-  const thingLine = (q) => `<div class="thing-name"><span aria-hidden="true">${q.thing.emoji}</span> ${esc(q.thing.name)}</div>`;
+  const thingLine = (q) => `<div class="thing-name"><span aria-hidden="true">${q.thing.pic ? thing(q.thing.pic) : q.thing.emoji}</span> ${esc(q.thing.name)}</div>`;
 
   /** Tap parts, then Check: shared by "shade it" and "build the equal fraction". */
   async function tapShade(ctx, { board, parts, expected, describe, wrap, reveal }) {
