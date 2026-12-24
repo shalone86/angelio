@@ -3176,7 +3176,7 @@ def athanasius(pose="idle"):
         top = head_at(f)[0] - 3; v = {(x, y, z): c for x, y, z, c in f}
         front = min(y for (x, y, z) in v if x == 4 and z < top)
         for (x, y, z), c in list(v.items()):
-            if x == 4 and z < top and c != SKIN and (y == front or z == top - 1): v[(x, y, z)] = "#e2b444" if z in (0, top - 2) else "#2f5fae"
+            if x == 4 and z < top and c != SKIN and (y == front or z == top - 1): v[(x, y, z)] = "#e2b444" if z == 0 else "#2f5fae"
         out.append([(*q, c) for q, c in v.items()])
     return h, k, p, out
 

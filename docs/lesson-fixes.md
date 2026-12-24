@@ -258,3 +258,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Halos are "Shining gold", his pick in the halo workshop: see-through light with a bright band that slides over the gold (`haloLight` in core.js, and the hub's copy in jesse-play.js) (Dec 23).
 - A bow from the waist is one smooth back: no blocks standing up at the hips. His eyes keep their white shine in every pose, also leaning down with the hands on the floor (`*-prostrate-poses`, Clean Monday, his notes, Dec 23).
 - In a bow or a prostration the camera stands in front and to the side, so faces show; hands on the floor are joined to their sleeves (Clean Monday, Dec 23).
+- A gold block in the middle of a robe or stole must not change rows between the two breathing frames, or it seems to jump; keep gold to the hem or a full belt (his note, Dec 23).
