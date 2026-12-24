@@ -306,5 +306,27 @@ export const HYMN_CARDS = [
    ["#f2c230", 45.1, 17.6, 30],
    ["#f08a24", 64.7, 7.8, 37],
    ["#e5484d", 74.4, 17.6, 44]]
+ },
+ { "id": "who-are-the-saints", "title": "Who Are the Saints?", "kind": "catechism", "seasons": [], "slavonic": false, "first": "Who are the saints?", "notes": [
+   ["#e5484d", 6, 31, 43.8],
+   ["#f08a24", 39, 9, 36.8],
+   ["#e5484d", 50, 9, 43.8],
+   ["#e5484d", 61, 31, 43.8]]
+ },
+ { "id": "sign-of-the-cross", "title": "The Sign of the Cross", "kind": "catechism", "seasons": [], "slavonic": false, "first": "Why do we make the sign of the cross?", "notes": [
+   ["#2a9fd6", 6, 14, 43],
+   ["#2a9fd6", 22, 6, 43],
+   ["#4b5fd1", 30, 6, 36],
+   ["#2a9fd6", 38, 22, 43],
+   ["#2a9fd6", 62, 6, 43],
+   ["#2a9fd6", 70, 14, 43],
+   ["#2a9fd6", 86, 6, 43]]
+ },
+ { "id": "god-created-it-all", "title": "God Created It All", "kind": "catechism", "seasons": [], "slavonic": false, "first": "God created us", "notes": [
+   ["#2a9fd6", 6, 7.8, 56],
+   ["#4b5fd1", 15.8, 7.8, 49],
+   ["#e5484d", 25.6, 7.8, 35],
+   ["#4b5fd1", 35.3, 17.6, 49],
+   ["#f2c230", 54.9, 37.1, 21]]
  }
 ];

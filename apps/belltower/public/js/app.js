@@ -454,7 +454,7 @@ function viewBook() {
 function viewGrown() {
   viewGrownups(app, { about: `<p><b>Bell Tower</b> is a rhythm game played on church bells. Kids climb a tower floor by floor:
     first they copy the bells (like Simon Says), then ring them on the beat as lights slide down the ropes, then read the notes
-    off a staff, first in color and then in plain black. Every tune is a real hymn from an old hymnal (public domain), and along the
+    off a staff, first in color and then in plain black. Every tune they ring is a real hymn from an old hymnal (public domain), and along the
     way the bells get their names (do, re, mi) the way Brother Guido named them a thousand years ago. One-line facts are read aloud
     once and kept in the Bell Ringer's Book.</p>
     <p>Nothing is collected; progress stays on this device.</p>

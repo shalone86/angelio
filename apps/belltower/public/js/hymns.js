@@ -14,10 +14,16 @@
 // lang: the language of lines and verses when it isn't English ("cu" for a song sung only in its own language).
 // carol: a Christmas carol (an Eastern one shows as a carol in the Songbook, not as chant).
 // spiritual: an African American spiritual (its own tag in the Songbook).
+// catechism: one of his Catechism songs, sung call and echo (his words and tune, not public domain; made with turns() below).
+// turn on a line: "call" (the leader sings, an octave lower) or "echo" (the kids sing it back). Every call has its echo.
 // label on a line: a small heading over it in the words ("Tone 4").
 // The bells ring verse 1 only; the Songbook sings every verse, in the language picked.
 // songbook: true means the Songbook sings it; of the tower's rounds, only The Carillon rings it, in season.
 import { parseLine } from "./notes.js";
+
+/** A call-and-echo song: every line sung by the leader, then sung back by the kids. `to` is the echo's own notes, when
+ *  they aren't the same (a breath before the next line comes in early). */
+const turns = (lines) => lines.flatMap(({ n, w, to = n, label }) => [{ n, w, turn: "call", ...(label ? { label } : {}) }, { n: to, w, turn: "echo" }]);
 
 export const HYMNS = [
   {
@@ -917,6 +923,56 @@ export const HYMNS = [
         "Than when we'd _ first be- gun.",
       ],
     ],
+  },
+  // ---- His Catechism songs, call and echo: one chorus and one verse (docs/wip/sing-shelf.md) ----
+  {
+    // His own song, words exactly as he sings them. The notes were worked out from his recording (the song on Watch & Sing):
+    // C major, 89 beats a minute, one bar a line, the leader an octave under the echo. The chorus is its first eight lines;
+    // the verse is the four saints in the middle. Two notes slide on the recording and are written as la and sol.
+    id: "who-are-the-saints", title: "Who Are the Saints?", tune: "WHO ARE THE SAINTS",
+    credit: "Words and music: Shalone Cason.", bpm: 89, seasons: null, songbook: true, catechism: true,
+    lines: turns([
+      { label: "Chorus", n: "do':1.5 re':.5 do':.5 do':1.5", w: "Who are the saints?" },
+      { n: "do':.5 do':.5 do':.5 la:.5 sol:.5 mi:.5 mi:1", w: "Saints are bap- tized peo- _ ple" },
+      { n: "do':.5 do':.5 do':.5 re':.5 mi':2", w: "Saints love Je- sus Christ" },
+      { n: "do':.5 do':.5 do':.5 la:.5 mi:.5 mi:1.5", w: "We should be like the saints" },
+      { label: "Verse", n: "do':.5 do':.5 re':.5 do':.5 do':1 do':1", w: "Pe- ter was the first pope" },
+      { n: "do':.5 do':.5 la:.5 sol:.5 sol:2", w: "Nich- olas gave _ gifts" },
+      { n: "do':.5 do':.5 re':.5 mi':.5 mi':2", to: "do':.5 do':.5 re':.5 mi':.5 mi':1.5", w: "Mar- y was a nun" },
+      { n: "do':.25 do':.25 do':.5 do':.5 la:.5 sol:.5 mi:1.5", to: "do':.25 do':.25 do':.5 do':.5 la:.5 sol:.5 mi:2", w: "The- o- do- ra was a queen" },
+    ]),
+  },
+  {
+    // His own song, words exactly as he sings them. The notes were worked out from his recording (the song on Watch & Sing):
+    // C major, 120 beats a minute, two bars a line. Each "We" comes in half a beat early, so the line before it is cut short.
+    // On the recording the "i" of the last "Trinity" is la from the leader and sol in the echo; here both sing la, so the
+    // kids copy just what they heard.
+    id: "sign-of-the-cross", title: "The Sign of the Cross", tune: "THE SIGN OF THE CROSS",
+    credit: "Words and music: Shalone Cason.", bpm: 120, seasons: null, songbook: true, catechism: true,
+    lines: turns([
+      { label: "Verse", n: "sol:1 sol:.5 la:.5 sol:1.5 sol:.5 sol:1 sol:.5 la:.5 sol:1 mi:1", to: "sol:1 sol:.5 la:.5 sol:1.5 sol:.5 sol:1 sol:.5 la:.5 sol:1 mi:.5", w: "Why do we make the sign of the cross? _" },
+      { n: "mi:.5 fa:1 mi:1 re:1 do:1 re:1 do:1 sol:1 sol:.5", to: "mi:.5 fa:1 mi:1 re:1 do:1 re:1 do:1 sol:1 sol:1", w: "We make it be- cause God is ho- ly." },
+      { n: "sol:1 sol:.5 la:.5 sol:1.5 sol:.5 sol:1 sol:.5 la:.5 sol:1 mi:1", to: "sol:1 sol:.5 la:.5 sol:1.5 sol:.5 sol:1 sol:.5 la:.5 sol:1 mi:.5", w: "Why do we make the sign of the cross? _" },
+      { n: "mi:.5 fa:1 mi:1 re:1 do:1 re:1 do:1 sol:.5 sol:.5 sol:.5", to: "mi:.5 fa:1 mi:1 re:1 do:1 re:1 do:1 sol:.5 sol:.5 sol:1", w: "We make it be- cause God's a trin- i- ty." },
+      { label: "Chorus", n: "fa:1 mi:1 re:1 do:1 re:1 do:1 re:1 sol,:1", w: "Fa- ther, Son, and Ho- ly Spir- it," },
+      { n: "fa:1 mi:1 re:1 do:1 re:1 la:1 sol:2", w: "That's the Ho- ly Trin- i- ty." },
+    ]),
+  },
+  {
+    // His own song, words exactly as he sings them. The notes were worked out from his recording (the song on Watch & Sing):
+    // F sharp major, 120 beats a minute, two bars a line. The verse is everything before the first "God created it all".
+    id: "god-created-it-all", title: "God Created It All", tune: "GOD CREATED IT ALL",
+    credit: "Words and music: Shalone Cason.", bpm: 120, seasons: null, songbook: true, catechism: true,
+    lines: turns([
+      { label: "Verse", n: "sol,:.5 la,:.5 do:.5 la,:1 mi:2 -:3.5", w: "God cre- a- ted us _" },
+      { n: "sol,:.5 la,:.5 do:.5 sol,:.5 mi:1 mi:1 mi:.5 fa:.5 sol:.5 mi:.5 re:2", w: "He made us to live with Him _ for- ev- er" },
+      { n: "sol,:.5 la,:.5 do:.5 la,:.5 sol,:.5 mi:2 -:3.5", w: "God cre- a- ted the sun _" },
+      { n: "sol,:.5 la,:.5 sol,:.5 mi:1.5 mi:.5 mi:1 fa:.5 sol:.5 mi:.5 re:2", w: "He made the moon, the stars, and the clouds _" },
+      { n: "sol,:.5 la,:.5 do:.5 la,:.5 sol,:.5 mi:2 -:3.5", w: "God cre- a- ted the birds _" },
+      { n: "sol,:.5 la,:.5 sol,:.5 mi:1.5 mi:.5 mi:1 mi:.5 sol:.5 mi:.5 re:.5 re:.5 do:1", w: "He made the cats, the dogs, and the an- i- mals _" },
+      { label: "Chorus", n: "sol,:.5 la,:.5 do:.5 la,:.5 sol,:.5 mi:2 -:3.5", w: "God cre- a- ted it all _" },
+      { n: "sol,:.5 la,:.5 do:.5 mi:1 mi:.5 mi:1 mi:.5 fa:.5 sol:.5 mi:.5 re:.5 do:1.5", w: "And we should take care of His _ cre- a- tion _" },
+    ]),
   },
 ];
 
