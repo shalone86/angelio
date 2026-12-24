@@ -249,3 +249,8 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Every soldier's iron shines: `recolor: { "#aeb4bc": "#c3cbd6", "#8d949e": "#a8b2bf" }` on `roman-soldier` (his note, Dec 23).
 - A priest beside an altar stands clear of it with his arms out, about 0.6 from its edge (his note, Dec 23).
 - A martyr's death is said plainly ("had them killed"), and nothing of it is shown (Dec 23).
+- Two women with long hair never stand side by side in a row: put a man between, or 1.2 apart, so their hair can't cross (his note, Dec 23).
+- A robe has the same color at the neck as below it on both frames, or a stray block blinks when he breathes in (his note, Dec 23).
+- A fire pit burns with `livingFire`, not cone flames (his note, Dec 23).
+- Crowns shine like the armor: `recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }` on a crowned figure; a thumbnail keeps the plain bright gold (his note, Dec 23).
+- Nobody walks through anybody: check the straight line from mark to mark against everyone standing near it, about 0.8 clear (his note, Dec 23).
