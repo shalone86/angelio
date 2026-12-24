@@ -1,0 +1,20 @@
+// Which drawing stands for each emoji in Sticker World and the apps' rewards: "emoji slug line|…", the line as in draw.mjs.
+// Kids' saves keep the emoji itself, so a sticker earned years ago just gets the new picture.
+const LINES = `🦄 unicorn unicorn~-35|🚀 rocket|🦖 trex trex~-35|🌈 rainbow|🐙 octopus octopus~-10|🎈 balloon party-balloon|🦋 butterfly|🐢 turtle|🌟 bright-star shape(star,gold)|⭐ star shape(star,gold)|🐝 bee bumblebee~-35|🦕 longneck longneck~-40
+🐼 panda panda~-28|🐬 dolphin dolphin~-12|🐶 dog|🐱 cat|🐴 horse horse-c|🐑 sheep|🐸 frog|🦉 owl owl~-18|🐞 ladybug bug|🦊 fox fox~-32|🐻 bear bear~-28|🐧 penguin penguin~-18|🐳 whale whale~-40|🦒 giraffe giraffe~-35|🐘 elephant elephant~-28|🐰 rabbit
+🦆 duck|🚂 train train~-45|🚁 helicopter helicopter~-35|⛵ sailboat|🚒 fire-truck fire-truck~-45|🚜 tractor tractor~-45|🎠 carousel|🏰 castle castle~-22|🏡 house town-house-cottage|⛪ church latin-parish|🌳 tree fruit-tree|🌻 sunflower|🍄 mushroom|🌷 tulips tulips~-8
+⛲ fountain|🧸 teddy-bear teddy-bear~-20|🪁 kite kite|🍩 donut donut~-18|🍦 ice-cream|🍉 watermelon watermelon~-14|🕊 dove white-dove|👼 angel angel~-14|🐟 fish|✝ cross cross~-20|📿 rosary big-rosary|🕯 candle lit-candle|🙏 praying angel-pray~-24
+🍞 bread braided-loaf|🍇 grapes grapes~-10|🔔 bell hand-bell|🌹 rose red-roses|🐂 ox cow-b|🫏 donkey riding-donkey|🏅 medal medal~-14|🎖 medal medal~-14|🏆 trophy trophy
+🏠 cottage thatched-cottage|🚗 car|🌙 moon shape(moon,gold)|🎄 christmas-tree|👑 crown wedding-crown|🐄 cow cow-b|🐔 chicken|🌾 wheat wheat-sheaf|🎃 pumpkin carved-pumpkin|⛄ snowman|🏛 temple greek-temple|🐪 camel resting-camel|🐫 camel resting-camel|🌵 cactus mission-cactus
+🌍 globe study-globe|💰 gold-bag|🗺 map old-sea-map|🎁 present|🥛 milk milk-jug|🪔 oil-lamp|🍯 honey|🏺 jar amphora|🪙 coin coin(1)|🧀 cheese|🐐 goat|⛺ tent camp-tent|🎒 school-bag|🐣 chick|🐇 brown-rabbit rabbit-b|🔥 fire easter-fire|🌽 corn|🥧 pie berry-pie
+☁ cloud|🌲 pine-tree|🪨 rock|🛝 slide slide~-50|🚲 bike bike~-18|🐚 shell shell~-18|🐉 dragon dragon~-35|🌸 blossom blossom~-18|🦌 deer deer~-35|🍂 autumn-leaf autumn-leaf~-18|🍁 maple-leaf maple-leaf~-18|🍎 apple|🧺 basket|❄ snowflake snowflake~-18
+🛷 sled sled~-45|🧣 scarf scarf~-18|🛶 canoe canoe~-50|🐒 monkey monkey~-20|🐍 snake long-snake(48)|🌕 full-moon shape(circle,gold)|🌋 volcano|🥚 egg plain-egg|🦭 seal seal~-35|🧊 ice-cube|🦓 zebra zebra~-40|🦁 lion lion~-28|🏴‍☠️ pirate-flag pirate-flag~-18
+✨ sparkles sparkles~-18|🎶 music music~-18|🧦 socks socks~-18|🍪 cookie|🧤 mittens mittens~-14|🦀 crab crab~-12|🎣 fishing-rod fishing-rod~-18|🌿 herb herb~-18|🪴 potted-plant|🥕 carrot|🥖 long-loaf lent-loaf|🍐 pear|🍋 lemon|🦅 eagle eagle~-14|🥾 boots boots~-18
+🧭 compass compass~-14|🪵 log|🌼 flower|🚌 bus bus~-45|🍓 strawberry|🪀 yo-yo yo-yo~-30|🧩 puzzle-piece|🎪 circus-tent|🦦 otter otter~-18|🦫 beaver beaver~-25|🍃 leaves leaves~-14|🌤 sun-cloud sun-cloud~-14|🪶 feather feather~-14|🏔 snowy-mountain snowy-mountain~-12|💎 gem
+🎡 ferris-wheel|🛸 ufo|🐿 squirrel squirrel~-35|🐖 pig|🦜 parrot parrot~-18|🌴 palm-tree date-palm|🦂 scorpion scorpion~-30|🏜 desert dunes~-14|🧑‍🚀 astronaut astronaut~-18|🛰 satellite satellite~-14|🐻‍❄️ polar-bear polar-bear~-28|⚓ anchor seaside-anchor|🏮 paper-lantern|🫖 teapot teapot~-10
+🪣 bucket|🌠 shooting-star shooting-star~-14|🗝 key key~-14|🦢 swan swan~-45|🚑 ambulance ambulance~-45|🚦 traffic-light|📜 scroll scroll~-14|🫒 olives olives~-14|🦩 flamingo flamingo~-45|🎺 trumpet trumpet~-14|🪂 parachute|🛩 airplane airplane~-35|🎐 wind-chime|☦ three-bar-cross hand-cross
+🛐 chapel latin-parish|🦚 peacock peacock~-14|💫 dizzy-star dizzy-star~-14
+🏖 beach|🐠 clown-fish clown-fish~20|☀ sun sun~-14|🐺 wolf wolf~-32|🪐 planet|💜 purple-heart shape(heart,purple)|⛰ snowy-mountain snowy-mountain~-12|🌅 sunrise sunrise~-14|🚉 train train~-45|💧 drop|💦 drop`;
+/** "🐶" without its picture/text mark, so both ways of writing an emoji find their drawing. */
+export const bare = (e) => String(e).replace(/\ufe0f/g, "");
+export const EMOJI_STICKERS = Object.fromEntries(LINES.split(/[|\n]/).map((l) => { const [e, slug, line = slug] = l.trim().split(" "); return [bare(e), { slug, line, e }]; }));

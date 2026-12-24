@@ -3,7 +3,7 @@
 // service worker saves its own files when it's installed here, and kit/sw-offline.js plays the saved videos back.
 import {
   CACHES, SAVE_KEY, workers, versionOf, staleWorkers, watchRows, defaultTicks, filesFor, sizeOf, fmtBytes, rowLine,
-  storageLine, DATA_URLS, artUrls, voiceUrls, whenLine, mediaKey, IDLE_MS, WORKER_MS, idleTimer, withTimeout,
+  storageLine, DATA_URLS, artUrls, voiceUrls, hostUrls, whenLine, mediaKey, IDLE_MS, WORKER_MS, idleTimer, withTimeout,
 } from "/js/trip.js";
 
 const $ = (s) => document.querySelector(s);
@@ -61,7 +61,7 @@ function drawTotals() {
   const files = filesFor(rows, [...ticked]);
   const { bytes, unknown } = sizeOf(files, sizes);
   const vids = files.length ? `the videos you ticked (${unknown ? "about " : ""}${fmtBytes(bytes)})` : "no videos (tick some above)";
-  $("#sizes").textContent = `Every app and game (about 44 MB), the recorded voices and ${vids}.`;
+  $("#sizes").textContent = `Every app and game (about 35 MB), the recorded voices and ${vids}.`;
 }
 
 function drawState() {
@@ -194,7 +194,8 @@ async function downloadNow() {
     }
     try { await data.put("/watch/data/sizes.json", new Response(JSON.stringify(sizes), { headers: { "content-type": "application/json" } })); } catch { /* fine */ }
     const haveVoice = new Set((await voice.keys()).map((r) => new URL(r.url).pathname + new URL(r.url).search));
-    const voices = voiceUrls(clips?.clips, get("angelio:voice") || "f", code).filter((u) => !haveVoice.has(u));
+    const hosts = await import("/snap/js/host-lines.js").then((h) => hostUrls(h.HOST_LINES, h.HOST_VERSION)).catch(() => []);
+    const voices = [...voiceUrls(clips?.clips, get("angelio:voice") || "f", code), ...hosts].filter((u) => !haveVoice.has(u));
     const models = artUrls(art);
     const small = [...models.map((u) => [data, u]), ...voices.map((u) => [voice, u])];
     let m = 0;

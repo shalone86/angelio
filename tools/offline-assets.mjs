@@ -84,7 +84,7 @@ export function swAssets(swText, base = "/") {
 // to rewrite the hub worker's ASSETS (and bump its VERSION).
 export const HUB_PAGES = ["/", "/today/", "/today/build/", "/jesse-tree/", "/kids/", "/stickers/", "/math/", "/reading/", "/read-together/", "/trip/", "/privacy", "/terms"];
 // Pictures the pages build in code (not in their HTML): every sticker in Sticker World, and the kid faces' looks.
-export const HUB_FOLDERS = ["/stickers/art/", "/stickers/vox/", "/faces/"];
+export const HUB_FOLDERS = ["/stickers/art/", "/stickers/pics/", "/faces/"];
 // Loaded on demand from code with a computed name, or from a dialog (the Skill Search and its look), and the workers' shared part.
 export const HUB_EXTRA = ["/js/skill-search.js", "/css/skill-search.css", "/js/today.js", "/js/sw-offline.js", "/data/fluency.json", "/data/fluency-quiz.json"];
 

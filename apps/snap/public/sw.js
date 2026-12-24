@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v91";
+const VERSION = "v92";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "snap";
@@ -13,9 +13,9 @@ const ASSETS = [
   "./", "index.html", "manifest.webmanifest", "icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png",
   "css/base.css", "css/app.css", "js/app.js", "js/problems.js", "js/prek.js", "js/prek-view.js", "js/twenty.js", "js/twenty-view.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
-  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js",
+  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js",
   "js/today.js", "js/kit/sw-offline.js",
-  "js/kit/front.js", "js/kit/front-look.js", "js/things.js", "js/icons.js",
+  "js/kit/front.js", "js/kit/front-look.js", "js/things.js", "js/icons.js", "js/host-voice.js", "js/host-lines.js",
   // The front page's pictures (tools/front-pics).
   "pics/about-1.webp", "pics/about-2.webp", "pics/about-3.webp", "pics/bridge-20.webp", "pics/colors-1.webp", "pics/count-10.webp", "pics/count-5.webp",
   "pics/hero.webp", "pics/make-10.webp", "pics/mix-10.webp", "pics/more-fewer.webp", "pics/more-same.webp", "pics/odd-one.webp", "pics/pattern-ab.webp",
@@ -80,6 +80,7 @@ self.addEventListener("fetch", (e) => {
   const trip = self.angelioOffline.handle(req); // saved for a trip: Watch videos, recorded voices, shared data
   if (trip) return e.respondWith(trip);
   if (url.origin === location.origin && url.pathname.endsWith("/api/tts")) return e.respondWith(cacheFirst(req));
+  if (url.origin === location.origin && url.pathname.includes("/said/")) return e.respondWith(caches.match(req).then((hit) => hit ?? cacheFirst(req)).catch(async () => (await self.angelioOffline.saved(req)) ?? Response.error())); // the animals' recordings: kept once heard, or saved by a trip
   if (url.origin === location.origin && url.pathname.includes("/api/")) return;
   if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) return e.respondWith(cacheFirst(req));
   if (url.origin === location.origin) e.respondWith(networkFirst(req));
