@@ -250,6 +250,14 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - No unexplained person behind the priest at Communion (Dec 23).
 - A priest's raised arms keep his robe's color on both frames; gold shoulder trim never makes them blink (`sleeve` in `madeFrame`, core.js) (Dec 23).
 - When somebody is healed, it must be seen: `heal: true` on that person's cue (light rises around them; `workshop/three/README.md`, "Somebody is healed"). His note, Dec 23.
+- A face that was hurt or burned looks hurt: `burned: true` turns it red until `heal: true` (`workshop/three/README.md`). His note, Dec 24.
+- **Everybody in heaven has a halo, always.** `halo: true` only lights a halo that is already drawn in the figure; for anybody else write `halo: add`, then look at the picture. His note, Dec 24.
+- A name is said the same way every time. Try the plain spelling first: a respelling with hyphens ("Ig-nay-shus") came out as "eye-gnatius", "ig-natius" and "eye-gee-natius" in one lesson. Listen to every line that has the name. His notes, Dec 24.
+- A quote with "..." in it is spoken in two pieces: give both of them to the same voice in `voices:`. His note, Dec 24.
+- A picture on a wall is in the middle of its panel, and the panels are the same to the left and right of the door. His notes, Dec 24.
+- No `head: left` or `head: right` for somebody with long hair at the sides: it goes through the arms. Nobody stands inside a table, and a crown stays above the hair at the top of the bob too. His notes, Dec 24.
+- Look at the `ask` camera with the question on it: in one church it stood inside the wall, and the screen was brown. His note, Dec 24.
+- The two idle frames of a figure have the same colors: Paraskevi's veil was red in one and hair in the other. His note, Dec 24.
 - A martyr's death is said plainly: "So the ruler had him killed. Someone who dies for Jesus is called a martyr." Not only "gave his life": he almost missed that Lawrence died (Dec 23).
 - Tears only at a moment the words make sad: the poor cried while the words said only that the ruler was angry (Dec 23).
 - A thing somebody holds stays in the hands: before a pose changes (`stand`), take the thing away or keep `hold-out` (Lucy's money bag floated, Dec 23).

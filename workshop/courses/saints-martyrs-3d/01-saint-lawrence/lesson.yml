@@ -70,11 +70,11 @@ stage:
       set: martyrs-heaven
       cast:
         jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        lawrence-h: { body: man, figure: lawrence-deacon-idle, mark: martyr, halo: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        lawrence-h: { body: man, figure: lawrence-deacon-idle, mark: martyr, halo: add, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        peter-h: { body: old-man, figure: saint-peter-idle, mark: h1, halo: true, look: { eyes: "#2a1a10", skin: "#c89060" } }
-        agnes-h: { body: woman, figure: saint-agnes-idle, mark: h3, halo: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        peter-h: { body: old-man, figure: saint-peter-idle, mark: h1, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        agnes-h: { body: woman, figure: saint-agnes-idle, mark: h3, halo: add, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
 
 sections:
   - id: title

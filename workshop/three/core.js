@@ -551,7 +551,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -560,7 +560,7 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
     }
@@ -678,7 +678,7 @@
       const a = cast[name];
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
-      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || "normal", healAt = null;
+      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || "normal", healAt = null, burnAt = null;
       let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
       for (const c of tl.cues) {
         if (c.t > t) break;
@@ -688,6 +688,7 @@
         if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
         if (v.eyes != null) eyeLook = v.eyes;                            // `eyes: sad` (a tear runs down), `eyes: normal`
+        if (v.burned) burnAt = c.t;                                      // `burned: true`: his face turns red, until he is healed
         if (v.heal) healAt = c.t;                                        // `heal: true`: he is healed now (healing)
         if (v.head != null) { const k = smooth((c.t - headAt) / 0.5); headFrom = [lerp(headFrom[0], head[0], k), lerp(headFrom[1], head[1], k)]; head = HEADS[v.head] ?? (Array.isArray(v.head) ? v.head : [0, 0]); headAt = c.t; }
         else if (v.walk && (head[0] || head[1])) { headFrom = head; head = [0, 0]; headAt = c.t; }     // walking: eyes front again
@@ -712,7 +713,7 @@
         }
       }
       const hk = smooth((t - headAt) / 0.5);
-      return { pos, face, pose, prev, poseAt, walk, eyes: eyeLook, healAt, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
+      return { pos, face, pose, prev, poseAt, walk, eyes: eyeLook, healAt, red: burnAt == null ? 0 : smooth(clamp((t - burnAt) / 0.8)) * (healAt >= burnAt && healAt != null ? 1 - smooth(clamp((t - healAt - 0.6) / 1.6)) : 1), tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
     }
 
     /** Everything that depends on t (and only on t). */
@@ -826,6 +827,7 @@
         if (a.setHead) a.setHead(s.head[0] + glance[0] + thinkK * THINK_HEAD[0] + sway * Math.sin(idle * 0.5 + id) * 0.03, s.head[1] + glance[1] + thinkK * THINK_HEAD[1] + sway * Math.sin(idle * 0.31 + id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
         // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
         if (a.eyes) a.eyes(s.eyes, idle);
+        if (a.redden) a.redden(s.red);
         if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
         if (s.healAt != null || a.healing) (a.healing ??= healing(THREE, a, glow)).tick(s.healAt == null ? -1 : t - s.healAt);
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
@@ -1344,6 +1346,15 @@
         if (e.tear) { e.tear.visible = sadNow; if (sadNow) { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
       }
     }
+    // His face turns red and back (his note, Dec 24: the emperor's burned face): k 0 (his own skin) to 1 (red). Only the head's skin.
+    const faces = [], RED = new THREE.Color("#d8261c"), own = new THREE.Color(opts.skin || "#e0b080"), now = new THREE.Color(); let redNow = 0;
+    function redden(k) {
+      if (k <= 0 && !redNow) return;
+      redNow = k > 0 ? k : 0; now.copy(own).lerp(RED, 0.72 * redNow);
+      for (const f of faces) { for (const j of f.idx) f.mesh.setColorAt(j, now); f.mesh.instanceColor.needsUpdate = true; }
+      for (const e of eyeList) if (e.mode) { for (const j of e.idx) e.mesh.setColorAt(j, now); e.mesh.instanceColor.needsUpdate = true; }
+      for (const l of lids) l.material.color.copy(now).multiplyScalar(0.86);
+    }
     /** Blink: k 0 (open) to 1 (shut); the lid comes down from the top of the eye and covers the shine. */
     function blink(k) { for (const e of eyeList) if (e.mode) e.sad.visible = k < 0.5; for (const l of lids) { const u = l.userData; l.visible = k > 0.02; if (l.visible) { l.scale.set(u.w, u.h * k, 1); l.position.y = u.top - u.h * k / 2; } } }
     const build = (f0, i) => {
@@ -1373,6 +1384,7 @@
       if (split) {
         const hm = new THREE.InstancedMesh(geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }), split.head.length), piv = new THREE.Group();
         piv.position.set(0, split.neck * V, split.mid * V);
+        if (opts.skin) { const idx = split.head.flatMap((c, j) => (String(c[3]).toLowerCase() === String(opts.skin).toLowerCase() ? [j] : [])); if (idx.length) faces.push({ mesh: hm, idx }); }
         split.head.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - split.neck) * V, (z - split.mid) * V); hm.setMatrixAt(j, m4); hm.setColorAt(j, col.set(c)); });
         if (!opts.angel) shineMetal(THREE, hm, split.head.map((c) => c[3])); split.mesh = hm; hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); if (opts.angel) hm.add(angelDepth(THREE, hm)); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V; piv.userData.wide = split.wide / 2 * V; piv.userData.z = piv.position.z; piv.userData.V = V;
       }
@@ -1575,7 +1587,7 @@
       }
       P.needsUpdate = N.needsUpdate = true;
     }
-    return { group, pose, head, setHead, life, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, wear, standIn: false, label: name, censer, V };
+    return { group, pose, head, setHead, life, redden: opts.skin ? redden : null, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, wear, standIn: false, label: name, censer, V };
   }
 
   // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from

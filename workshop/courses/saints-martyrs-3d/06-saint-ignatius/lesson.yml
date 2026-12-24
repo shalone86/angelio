@@ -1,0 +1,302 @@
+# Brave Martyrs 6: Ignatius, bishop of Antioch. Old John's house, the supper at Antioch, the harbor, the letters, Rome, heaven, the Creed today.
+# An animated life story like saints-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# He wears a plain old bishop's cloak in the story; the red vestments of his icon are for heaven and the thumbnail.
+title: Saint Ignatius and the Seven Letters
+slug: saint-ignatius-of-antioch
+status: reviewed
+course: saints-martyrs-3d
+number: 6
+excerpt: >-
+  On the way to Rome, a brave bishop wrote seven letters, and we still have them today! For kids.
+watch_id: saint-ignatius-of-antioch
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, party, party-live, soldiers, saints, brave-martyrs]
+kicker: Brave Martyrs · Saint 6
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    ignatius: { speaker: "qwen:saint-john-old", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a1a3a", "#c8543a", "#ffd9a0"]
+  lead: "Saint"
+  title: "Ignatius"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-ignatius-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#8a8278", eyes: "#2a1a10", skin: "#c08a58" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.2, 0, 0.1], face: 0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e", shirt: "#3f7ab0", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.2, 0, 0.1], face: -0.35, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#4f9a6a", shoes: "#5a3b26" } }
+stage:
+  set: ignatius-ephesus
+  cast:
+    john-e: { body: grandfather, figure: saint-john-old-idle, mark: john, look: { hair: "#b8b4ac", eyes: "#2a1a10", skin: "#d8a878" } }
+    young-e: { body: man-beard, figure: man-beard-idle, mark: young, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c08a58", shirt: "#a8342e", belt: "#4a3020", shoes: "#5a4030" } }
+    mum-e: { body: woman, figure: woman-veil-idle, mark: f1, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    boy-e: { body: child, figure: child-idle, mark: f2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060", shirt: "#c8843a", shoes: "#5a3b26" } }
+  away:
+    antioch:
+      set: antioch-supper
+      cast:
+        ignatius-a: { body: man-beard, figure: early-bishop-old-idle, mark: s2, pose: pray-standing, look: { eyes: "#2a1a10", skin: "#c08a58", chasuble: "#a8342e" } }
+        h1-a: { body: woman, figure: woman-veil-idle, mark: s1, recolor: { "#f4efe6": "#6aa0b8" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e2b890", dress: "#d8b070", belt: "#3a2a20", shoes: "#3a2a20" } }
+        h3-a: { body: man-beard, figure: joseph-idle, mark: s3, recolor: { "#b8863b": "#f0e8d8", "#3f6b4a": "#c8a040" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#4f3020" } }
+        h4-a: { body: woman, figure: woman-veil-idle, mark: s4, recolor: { "#f4efe6": "#7a4a8a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#5a7a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        e1-a: { body: child, figure: child-idle, mark: e1, pose: sit, recolor: { "#3399cc": "#5f3a24" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5f3a24", shirt: "#d8c7a0", shoes: "#5a3b26" } }
+        e2-a: { body: child-girl, figure: child-girl-idle, mark: e2, pose: sit, recolor: { "#3399cc": "#d8b080" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8b080", dress: "#c86a4a", shoes: "#5a3b26" } }
+    harbor:
+      set: ignatius-harbor
+      cast:
+        ignatius-s: { body: man-beard, figure: early-bishop-old-idle, mark: ignatius-in, look: { eyes: "#2a1a10", skin: "#c08a58", chasuble: "#a8342e" } }
+        soldier-1: { body: man, figure: roman-legionary-armed-idle, mark: s1-in, gear: [roman-spear, roman-shield], look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        soldier-2: { body: man, figure: roman-legionary-armed-idle, mark: s2-in, gear: [roman-spear, roman-shield], look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+        f1-s: { body: woman, figure: woman-veil-idle, mark: f1, recolor: { "#f4efe6": "#c86a4a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a6a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        f2-s: { body: old-man, figure: old-man-idle, mark: f2, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        f3-s: { body: man-beard, figure: joseph-idle, mark: f3, recolor: { "#b8863b": "#6a8a5a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+    desk:
+      set: ignatius-letter
+      cast:
+        ignatius-d: { body: grandfather, figure: saint-john-old-writing, mark: writer, bob: true, recolor: { "#2f8a4c": "#8a2a26", "#c8262f": "#a8342e" }, look: { hair: "#8a8278", eyes: "#2a1a10", skin: "#c08a58" } }
+        friend-d: { body: man-beard, figure: man-beard-idle, mark: friend, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b98050", shirt: "#5a7a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        soldier-d: { body: man, figure: roman-legionary-armed-idle, mark: friend-2, gear: [roman-spear, roman-shield], look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+      props:
+        letter: { kit: letter-spot, mark: letter }
+    rome:
+      set: ignatius-rome
+      cast:
+        ignatius-r: { body: man-beard, figure: early-bishop-old-idle, mark: ignatius, look: { eyes: "#2a1a10", skin: "#c08a58", chasuble: "#a8342e" } }
+        soldier-r1: { body: man, figure: roman-legionary-armed-idle, mark: s1, gear: [roman-spear, roman-shield], look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        soldier-r2: { body: man, figure: roman-legionary-armed-idle, mark: s2, gear: [roman-spear, roman-shield], look: { hair: "#33200f", eyes: "#2a1a10", skin: "#a8703e" } }
+        m1-r: { body: man-beard, figure: man-beard-idle, mark: r1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b98050", shirt: "#5a7a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        w1-r: { body: woman, figure: woman-veil-idle, mark: r2, recolor: { "#f4efe6": "#d8c8a0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#8a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        k1-r: { body: child-girl, figure: child-girl-idle, mark: r3, recolor: { "#3399cc": "#a8703e" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", dress: "#8a9a6a", shoes: "#5a3b26" } }
+        o1-r: { body: old-man, figure: old-man-idle, mark: r4, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        ignatius-h: { body: man-beard, figure: saint-ignatius-idle, mark: martyr, halo: add, look: { hair: "#8a8278", eyes: "#2a1a10", skin: "#c08a58" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        peter-h: { body: old-man, figure: saint-peter-idle, mark: h1, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        john-h: { body: grandfather, figure: saint-john-old-idle, mark: h3, halo: add, pose: pray-standing, look: { hair: "#b8b4ac", eyes: "#2a1a10", skin: "#d8a878" } }
+    creed:
+      set: creed-west
+      cast:
+        p1: { body: man, figure: man-idle, mark: a1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#7a3a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        p2: { body: child-girl, figure: child-girl-idle, mark: a2, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#4a8ac0", shoes: "#5a3b26" } }
+        p3: { body: child, figure: child-idle, mark: a3, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#5a3b26" } }
+        p4: { body: woman, figure: woman-idle, mark: a4, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#c8503a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p5: { body: woman, figure: woman-idle, mark: b1, recolor: { "#3399cc": "#e8c090" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#3f8a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p6: { body: man-beard, figure: man-beard-idle, mark: b2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#d8a030", belt: "#4a3020", shoes: "#5a4030" } }
+        p7: { body: old-man, figure: old-man-idle, mark: b3, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        p8: { body: woman, figure: woman-idle, mark: b4, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#d8609a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. He listened to Saint John
+  - id: lead-1
+    say: >-
+      Ignatius lived a very long time ago, when some of Jesus' own friends were still alive. When he was young, he listened to one of them. It was the apostle John! John told him all about Jesus. Later, Ignatius became the bishop of a big city named Antioch. That is where the friends of Jesus were first called Christians!
+    cues:
+      - { at: 0, camera: wide, card: none, mum-e: stand, boy-e: hands-back, john-e: hold-wide }
+      - { at: When he was, young-e: hands-back, john-e: stand }
+      - { at: John told, john-e: point }
+      - { at: Later Ignatius, go: antioch, camera: near }
+      - { at: That is where, ignatius-a: hold-wide, h3-a: hands-back }
+
+  - id: john-q
+    say: "Which apostle did Ignatius listen to? Saint John, Saint Thomas, or Saint Andrew?"
+    ask:
+      choose:
+        - { text: "Saint John", say: "Saint John" }
+        - { text: "Saint Thomas", say: "Saint Thomas" }
+        - { text: "Saint Andrew", say: "Saint Andrew" }
+      answer: 1
+      recap: { say: "Which apostle did Ignatius listen to? Saint John, Saint Thomas, or Saint Andrew?", q: "Which apostle did Ignatius listen to?" }
+    cues: []
+
+  # 2. The long trip to Rome
+  - id: lead-2
+    say: >-
+      Saint John! But in those days, the emperor was against the Christians. His soldiers took Ignatius away, all the way to Rome. It was a long, hard trip, over land and over sea. But in many towns, Christians came to meet him. And he told them, Stay close to Jesus, and stay close to each other!
+    voices: { "Stay close": ignatius }
+    cues:
+      - { at: 0, go: harbor, camera: wide, f1-s: { eyes: sad }, f2-s: hands-back, f3-s: { eyes: sad } }
+      - { at: His soldiers, ignatius-s: { walk: ignatius }, soldier-1: { walk: s1 }, soldier-2: { walk: s2 } }
+      - { at: But in many, f1-s: { pose: pray-standing, eyes: normal }, f3-s: { eyes: normal } }
+      - { at: And he told, ignatius-s: hold-wide }
+
+  - id: rome-q
+    say: "Where did the soldiers take Ignatius? To the desert, to Egypt, or to Rome?"
+    ask:
+      choose:
+        - { text: "To the desert", say: "To the desert" }
+        - { text: "To Egypt", say: "to Egypt" }
+        - { text: "To Rome", say: "to Rome" }
+      answer: 3
+      recap: { say: "Where did the soldiers take Ignatius? To the desert, to Egypt, or to Rome?", q: "Where did the soldiers take Ignatius?" }
+    cues: []
+
+  # 3. The letters
+  - id: lead-3
+    say: >-
+      To Rome! On the way, Ignatius wrote seven letters. Six were for Christians in different cities, and one was for his friend, Bishop Polycarp. And we still have them today!
+    cues:
+      - { at: 0, go: desk, camera: wide, friend-d: hands-back }
+      - { at: And we still, light: letter.ink, friend-d: { head: right } }
+
+  - id: seven-q
+    say: "How many letters did Ignatius write on the way? Two, seven, or one hundred?"
+    ask:
+      choose:
+        - { text: "Two", say: "Two" }
+        - { text: "Seven", say: "seven" }
+        - { text: "One hundred", say: "one hundred" }
+      answer: 2
+      recap: { say: "How many letters did Ignatius write on the way? Two, seven, or one hundred?", q: "How many letters did Ignatius write on the way?" }
+    cues: []
+
+  - id: lead-3b
+    say: >-
+      Seven! And in one of his letters, he wrote,
+    cues:
+      - { at: 0, camera: wide }
+
+  - id: quote-1
+    say: >-
+      wherever Jesus Christ is, there is the Catholic Church.
+    voices: { "wherever Jesus": ignatius }
+    quote: { cite: "Saint Ignatius, Letter to the Smyrnaeans, 8", highlight: "the Catholic Church" }
+    cues:
+      - { at: 0, camera: card, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Those are very special words. In all the old writings we have, he is the first one to say Catholic Church! Catholic means for everyone, everywhere.
+    cues:
+      - { at: 0, camera: wide, friend-d: think }
+      - { at: Catholic means, friend-d: stand }
+
+  - id: letter-q
+    say: >-
+      Tap the letter!
+    ask:
+      tap: letter.letter
+      q: Tap the letter!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Catholic means for everyone, everywhere."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: letter }
+
+  # 4. The wheat of God
+  - id: lead-4
+    say: >-
+      At last, they came to Rome. His friends there wanted to save him. But Ignatius wasn't afraid to die for Jesus. He had written to them,
+    cues:
+      - { at: 0, go: rome, camera: wide, m1-r: hands-back, o1-r: arms-crossed, w1-r: { eyes: sad } }
+      - { at: But Ignatius, ignatius-r: { pose: hold-out }, holds: { wheat: ignatius-r } }
+
+  - id: quote-2
+    say: >-
+      I am the wheat of God, ... that I may be found the pure bread of Christ.
+    voices: { "I am the": ignatius, "that I may": ignatius }
+    quote: { cite: "Saint Ignatius, Letter to the Romans, 4", highlight: "the wheat of God" }
+    cues:
+      - { at: 0, camera: card, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Wheat gives up everything to become bread. And Ignatius wanted to give everything to Jesus! In Rome, he was killed by wild animals. Someone who dies for Jesus is called a martyr. Now Ignatius is with Jesus in heaven.
+    cues:
+      - { at: 0, camera: wide }
+      - { at: Someone who, go: heaven, camera: wide, ignatius-h: pray-standing }
+
+  - id: wheat-q
+    say: "What did Ignatius say he was? The wheat of God, the king of Rome, or the light of the city?"
+    ask:
+      choose:
+        - { text: "The wheat of God", say: "The wheat of God" }
+        - { text: "The king of Rome", say: "the king of Rome" }
+        - { text: "The light of the city", say: "the light of the city" }
+      answer: 1
+      recap: { say: "What did Ignatius say he was? The wheat of God, the king of Rome, or the light of the city?", q: "What did Ignatius say he was?" }
+    cues: []
+
+  - id: creed
+    say: >-
+      The wheat of God! Every Sunday at Mass, we stand up and say the Creed. We say that we believe in one, holy, catholic and apostolic Church. Catholic! That is the word Ignatius wrote, so long ago.
+    cues:
+      - { at: 0, go: creed, camera: creed, p1: hands-back, p6: hands-back, p5: pray-standing, p7: pray-standing }
+      - { at: Catholic That, p2: pray-standing }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: creed }
+
+  - id: goodbye
+    say: >-
+      Great remembering! In the Latin Church, the feast of Saint Ignatius is October 17. In Byzantine churches, it is December 20. Today, you can write a letter to someone, and tell them that Jesus loves them. Saint Ignatius, pray for us!
+    cues:
+      - { at: 0, camera: creed, p1: stand, p5: stand, p7: hands-back }
+      - { at: Saint Ignatius pray, p2: wave, p3: wave, p4: wave }
+
+sources:
+  - { id: smyr, label: "Saint Ignatius: Letter to the Smyrnaeans (newadvent.org)", url: "https://www.newadvent.org/fathers/0109.htm" }
+  - { id: rom, label: "Saint Ignatius: Letter to the Romans (newadvent.org)", url: "https://www.newadvent.org/fathers/0107.htm" }
+  - { id: b16, label: "Pope Benedict XVI: Saint Ignatius of Antioch (March 14, 2007)", url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2007/documents/hf_ben-xvi_aud_20070314.html" }
+  - { id: cathen, label: "Catholic Encyclopedia: St. Ignatius of Antioch", url: "https://www.newadvent.org/cathen/07644a.htm" }
+  - { id: mci, label: "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Menaion, December 20", url: "https://mci.archpitt.org/menaion/12-20.html" }
+  - { id: cc, label: "Catholic Culture: October 17, Saint Ignatius of Antioch", url: "https://www.catholicculture.org/culture/liturgicalyear/calendar/day.cfm?date=2025-10-17" }
+
+claims:
+  - says: "He listened to the apostle John and became bishop of Antioch, where the disciples were first called Christians."
+    in: [lead-1, john-q]
+    quotes:
+      - { from: mci, cite: "Menaion, December 20", text: "a bishop and a disciple of St. John the Apostle" }
+      - { from: b16, cite: "Benedict XVI, March 14, 2007", text: "it was there that the disciples were" }
+  - says: "Soldiers took him to Rome, by land and sea, and Christians met him on the way."
+    in: [lead-2, rome-q]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Ignatius", text: "the emperor ordered him to be put in chains and taken to Rome" }
+      - { from: rom, cite: "Letter to the Romans, 5", text: "by land and sea" }
+    note: "What Ignatius says here sums up his letters (unity and love), so it is not on a quote card."
+  - says: "He wrote seven letters on the way: six to churches and one to Polycarp."
+    in: [lead-3, seven-q]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Ignatius", text: "the seven letters written by Ignatius" }
+  - says: "He is the first we know of to write Catholic Church, and catholic means universal."
+    in: [quote-1, explain-3, letter-q]
+    quotes:
+      - { from: smyr, cite: "Letter to the Smyrnaeans, 8", text: "wherever Jesus Christ is, there is the Catholic Church" }
+      - { from: b16, cite: "Benedict XVI, March 14, 2007", text: "the first person in Christian literature to attribute to the Church the adjective" }
+  - says: "He called himself the wheat of God."
+    in: [lead-4, quote-2, wheat-q]
+    quotes:
+      - { from: rom, cite: "Letter to the Romans, 4", text: "I am the wheat of God" }
+      - { from: rom, cite: "Letter to the Romans, 4", text: "that I may be found the pure bread of Christ" }
+    note: "The quote leaves out the middle (let me be ground by the teeth of the wild beasts), marked with three dots, so it is gentle enough for small children."
+  - says: "He died a martyr in Rome."
+    in: [explain-4]
+    quotes:
+      - { from: b16, cite: "Benedict XVI, March 14, 2007", text: "where he was thrown to fierce wild animals" }
+  - says: "His feast is October 17 in the Latin Church and December 20 in Byzantine churches."
+    in: [goodbye]
+    quotes:
+      - { from: cc, cite: "Catholic Culture, October 17", text: "Memorial of Saint Ignatius of Antioch, Bishop and Martyr" }
+      - { from: mci, cite: "Menaion, December 20", text: "The holy martyr Ignatius the God-bearer" }

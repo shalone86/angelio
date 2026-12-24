@@ -208,13 +208,13 @@
   };
 
   // ───────── the house under guard: a painted room, and the little pitcher ─────────
-  SETS["perpetua-house"] = function (THREE, scene) {
+  SETS["perpetua-house"] = function (THREE, scene, opts = {}) {   // `table: [x, z]`: the round table with the pitcher stands there (else in the middle, at the front)
     scene.background = new THREE.Color("#9ad4f2"); scene.fog = new THREE.Fog("#dcecee", 20, 50); skyPlane(THREE, scene, ["#e8f2ea", "#bce2f2", "#86c8ee", "#64b4e8"], undefined, -3, 11, -22);
     const V = 0.05, B = fineLayer(V), F = fineLayer(V), G = fineLayer(0.1), P = fineLayer(0.03), WZ = -2.2, W = 4.1, H = 3.25, OX = 1.85, OH = 2.55;
     const RED = ["#a83a2e", "#a03428", "#b04234"], OC = ["#e0ac50", "#d8a246", "#e6b45c"], BLK = ["#2e3a40", "#364248"];
     // the walls: a dark foot, panels of red and ochre with fine white lines, a painted frieze of leaves on top
     const paint = (u, y) => { const p = mod(u, 44), inP = p > 4 && p < 40 && y > 15 && y < 50, line = inP && (p === 6 || p === 38 || y === 17 || y === 48); if (y < 11) return pick(BLK, u >> 3, y >> 2); if (y < 13) return "#f0e4cc"; if (y > 53) { const q = mod(u, 10); return y === 54 || y === 64 ? "#f0e4cc" : Math.abs(y - 59 - Math.sin(u * 0.32) * 2.2) < 0.8 ? "#4a7a44" : (q === 3 || q === 4) && Math.abs(y - 59) < 4 && Math.abs(y - 59) > 1 ? "#6a9a54" : q === 8 && Math.abs(y - 59) < 1.5 ? "#c8443a" : "#f6e6bc"; } return line ? "#f8ecd4" : inP ? pick(mod(Math.floor(u / 44), 2) ? RED : OC, u >> 3, y >> 3) : pick(mod(Math.floor(u / 44), 2) ? OC : RED, u >> 3, y >> 3, 2); };
-    for (let x = -82; x < 82; x++) for (let y = 0; y < 65; y++) { const X = (x + 0.5) * V, Y = (y + 0.5) * V; if (Math.abs(X) < OX && Y < OH) continue; const rim = Math.abs(X) < OX + 0.14 && Y < OH + 0.14; for (let q = 0; q < (rim ? 5 : 4); q++) B.set(x, y, B.r(WZ) - (rim ? 4 : 4) + q, rim ? "#f4ead2" : paint(x + 82, y)); }
+    for (let x = -82; x < 82; x++) for (let y = 0; y < 65; y++) { const X = (x + 0.5) * V, Y = (y + 0.5) * V; if (Math.abs(X) < OX && Y < OH) continue; const rim = Math.abs(X) < OX + 0.14 && Y < OH + 0.14; for (let q = 0; q < (rim ? 5 : 4); q++) B.set(x, y, B.r(WZ) - (rim ? 4 : 4) + q, rim ? "#f4ead2" : paint(x < 0 ? x + 82 : 81 - x, y)); }   // the right wall is the left one in a mirror, so a picture is in the middle of its panel on both sides
     for (const s of [-1, 1]) for (let z = B.r(WZ); z < 60; z++) for (let y = 0; y < 65; y++) B.set(s > 0 ? 82 : -83, y, z, paint(z + 90, y));
     // small painted pictures: a bird with a branch at the left, a bowl of fruit at the right
     const pic = (cx, cy, rows, pal) => rows.forEach((r, j) => [...r].forEach((c, i) => { if (pal[c]) B.set(cx + i - (r.length >> 1), cy - j, B.r(WZ), pal[c]); }));
@@ -235,7 +235,7 @@
     B.box(-4.05, 0.3, -0.9, -3.3, 0.4, 1.3, mix("#8a5a34", 0.06)); for (const z of [-0.85, 1.2]) for (const x of [-4.0, -3.4]) B.box(x, 0, z, x + 0.1, 0.3, z + 0.1, "#d8a840"); B.box(-4.05, 0.4, -0.85, -3.32, 0.52, 1.25, (x, y, z) => (mod(z, 12) < 2 ? "#f0e0b8" : pick(["#2f6a7a", "#2a6070"], x >> 1, z >> 1))); B.box(-4.05, 0.52, -0.85, -3.45, 0.78, -0.55, "#d8603a"); B.box(-4.05, 0.4, -0.95, -3.35, 0.95, -0.85, mix("#8a5a34", 0.06));
     B.box(3.35, 0, 0.1, 4.05, 0.5, 1.1, (x, y, z) => (y === 9 || mod(z, 9) === 0 ? "#5a3820" : pick(["#8a5a34", "#94643c"], y >> 1, z >> 2))); B.box(3.31, 0.26, 0.55, 3.35, 0.36, 0.66, "#e2b444"); put(THREE, scene, amphora(), 0.036, 3.72, 0, -0.55, 0.4);
     B.box(3.7, 0.5, 0.35, 3.74, 0.52, 0.4, "#a8743e");
-    const TX = 0, TZ = 0.75, TT = 0.52; for (let x = P.r(TX - 0.36); x < P.r(TX + 0.36); x++) for (let z = P.r(TZ - 0.36); z < P.r(TZ + 0.36); z++) { const d = Math.hypot((x + 0.5) * 0.03 - TX, (z + 0.5) * 0.03 - TZ); if (d < 0.35) for (let q = 1; q < 3; q++) P.set(x, P.r(TT) - q, z, d > 0.31 ? "#d8a840" : d > 0.2 && d < 0.23 ? "#d8a840" : pick(["#8a4e2a", "#7e4624", "#965832"], x >> 2, z >> 1)); }
+    const [TX, TZ] = opts.table || [0, 0.75], TT = 0.52; for (let x = P.r(TX - 0.36); x < P.r(TX + 0.36); x++) for (let z = P.r(TZ - 0.36); z < P.r(TZ + 0.36); z++) { const d = Math.hypot((x + 0.5) * 0.03 - TX, (z + 0.5) * 0.03 - TZ); if (d < 0.35) for (let q = 1; q < 3; q++) P.set(x, P.r(TT) - q, z, d > 0.31 ? "#d8a840" : d > 0.2 && d < 0.23 ? "#d8a840" : pick(["#8a4e2a", "#7e4624", "#965832"], x >> 2, z >> 1)); }
     for (let k = 0; k < 3; k++) { const a = k * 2.094 + 0.52; for (let y = 0; y < 15; y++) { const r = 0.12 + Math.abs(y - 8) * 0.012; P.box(TX + Math.cos(a) * r - 0.03, y * 0.03, TZ + Math.sin(a) * r - 0.03, TX + Math.cos(a) * r + 0.03, y * 0.03 + 0.03, TZ + Math.sin(a) * r + 0.03, y === 0 || y === 13 ? "#e2b444" : "#b8863a"); } }
     const jug = put(THREE, scene, pitcherVox(), 0.0165, TX, TT, TZ, 0.5), shine = glowDisc(THREE, scene, "#ffd880", 0.62, 0); shine.position.set(TX, TT + 0.2, TZ - 0.24);
     scene.add(aside(B.mesh(THREE)), F.mesh(THREE), P.mesh(THREE), G.mesh(THREE, { cast: false }));
