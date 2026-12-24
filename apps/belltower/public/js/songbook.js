@@ -31,6 +31,8 @@ export const looksFor = (hymn) => LOOKS.filter((l) => l.id !== "book" || !!KEYS[
 export const KEYS = {
   C: { step: 0, semi: 0, sharps: [], flats: [] },
   D: { step: 1, semi: 2, sharps: [8, 5], flats: [] },
+  Eb: { step: 2, semi: 3, sharps: [], flats: [4, 7, 3] },
+  E: { step: 2, semi: 4, sharps: [8, 5, 9, 6], flats: [] },
   F: { step: 3, semi: 5, sharps: [], flats: [4] },
   G: { step: 4, semi: 7, sharps: [8], flats: [] },
   Bb: { step: 6, semi: 10, sharps: [], flats: [4, 7] },
@@ -136,7 +138,8 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
     });
     t += dur;
   }
-  return { events, words, verses: verses.length, perVerse, totalSec: t, beatSec };
+  const labels = lines.map((l) => l.label ?? ""); // small headings over a line ("Tone 4")
+  return { events, words, labels, verses: verses.length, perVerse, totalSec: t, beatSec };
 }
 
 /** Where one line of the track starts and ends (seconds), for "repeat a line"; null when the line has no notes. */
@@ -166,7 +169,7 @@ export function mountSongbook(app, hymnId = "") {
         <div class="songbook-grid">
           ${list.map((h) => {
             const firstLine = wordsOf(h.lines.find((l) => l.w) ?? {}).map((w) => w.text).join(" ");
-            const tag = h.carol ? "⭐ Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
+            const tag = h.carol ? "⭐ Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : h.spiritual ? "🙌 Spiritual" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
             return `<a class="song-card card" href="#/songs/${h.id}">
               <span class="song-tag">${tag}</span>
               <b>${esc(h.title)}</b>
@@ -269,7 +272,8 @@ export function mountSongbook(app, hymnId = "") {
       ${many ? `<p class="sing-vnum">Verse ${v + 1}</p>` : ""}
       ${track.words.slice(v * track.perVerse, (v + 1) * track.perVerse).map((line, i) => {
         const li = v * track.perVerse + i;
-        return `<p role="button" tabindex="0" data-line="${li}" aria-pressed="false">${line.map((w, wi) => `<span data-lw="${li}-${wi}">${esc(w.text)}</span>`).join(" ")}</p>`;
+        const label = track.labels[li] ? `<p class="sing-vnum">${esc(track.labels[li])}</p>` : "";
+        return `${label}<p role="button" tabindex="0" data-line="${li}" aria-pressed="false">${line.map((w, wi) => `<span data-lw="${li}-${wi}">${esc(w.text)}</span>`).join(" ")}</p>`;
       }).join("")}
     </div>`).join("");
     lyricSpans = [...lyricsEl.querySelectorAll("[data-lw]")];
