@@ -5,6 +5,7 @@ export const THING_PICS = {
   "⚖️": "scale", "🎨": "palette", "🧩": "puzzle", "🎯": "target", "🌈": "rainbow", "🤔": "think", "🍎": "apple", "🌸": "flower", "🍪": "cookie", "🍕": "pizza",
   "🥚": "egg", "⛺": "tent", "🕰️": "clock", "🎁": "gift", "⭐": "star", "❤️": "heart", "🦆": "duck", "🐟": "fish", "🚗": "car", "🐝": "bee", "🌲": "tree",
   "🐣": "chick", "🧺": "basket", "🌉": "bridge", "🔷": "shapes", "🔟": "ten", "🔢": "numbers", "🟰": "equals", "🔀": "mix", "🔁": "pattern", "🎶": "pattern-long",
+  "🟦": "block-blue", "🟨": "block-yellow", // the snap blocks to count (.blk in css/app.css)
 };
 /** The picture as HTML, sized by font-size like the emoji it stands for. */
 export const pic = (emoji) => (THING_PICS[emoji] ? `<img class="thing" src="things/${THING_PICS[emoji]}.webp" alt="" width="256" height="256" draggable="false">` : emoji);

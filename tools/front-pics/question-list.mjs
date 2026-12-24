@@ -7,5 +7,6 @@ export const QUESTIONS = {
     pizza: "pizza-slice~-8", egg: "plain-egg", tent: "pointed-tent~-5", clock: "clock(3,0)", gift: "present~-4", star: "shape(star,gold)", heart: "shape(heart,red)", duck: "duck", fish: "fish", car: "car",
     bee: "bumblebee~-35", tree: "fruit-tree", chick: "chick", basket: "basket", bridge: "footbridge", shapes: "shape(rhombus,blue)", ten: '"10"/blue', numbers: '"123"/blue', equals: '"="/green',
     mix: "block(green,3) block(purple,2)", pattern: "block(red,1) block(blue,1) block(red,1)", "pattern-long": "block(red,1) block(blue,1) block(blue,1) block(red,1)",
+    "block-blue": "block(blue,1)", "block-yellow": "block(gold,1)",
   },
 };

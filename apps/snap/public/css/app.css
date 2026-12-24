@@ -5,19 +5,14 @@
 .title { font-size: clamp(2.8rem, 13vw, 4.2rem); }
 .hero-blocks { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 4px 0 10px; }
 
-/* a block: big, friendly, with a little face */
-.blk {
-  --s: 46px;
-  position: relative; display: inline-block; width: var(--s); height: var(--s); border-radius: 12px; flex: none;
-  box-shadow: inset -4px -4px 0 rgb(0 0 0 / .18), inset 3px 3px 0 rgb(255 255 255 / .35);
-  background:
-    radial-gradient(circle at 34% 40%, #2b2340 0 7%, transparent 8%),
-    radial-gradient(circle at 66% 40%, #2b2340 0 7%, transparent 8%),
-    radial-gradient(ellipse 22% 12% at 50% 66%, transparent 55%, #2b2340 60% 75%, transparent 80%),
-    var(--bc);
-}
-.blk.a { --bc: var(--blue); }
-.blk.b { --bc: var(--yellow); }
+/* a snap block: his voxel toy block, the same one as on the front page */
+.blk { --s: 46px; position: relative; display: inline-block; width: var(--s); height: var(--s); flex: none; background: center / contain no-repeat; }
+.blk.a { background-image: url("../things/block-blue.webp"); }
+.blk.b { background-image: url("../things/block-yellow.webp"); }
+/* a plain icon on a button (js/icons.js) */
+.ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; flex: none; }
+.icon-btn .ico { width: 1.4em; height: 1.4em; }
+.lesson-example-label .ico { color: var(--accent); }
 .blk.counted::after {
   content: attr(data-n); position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; border-radius: 50%;
   display: grid; place-items: center; background: var(--accent); color: #fff; font: 800 .95rem var(--font-display);

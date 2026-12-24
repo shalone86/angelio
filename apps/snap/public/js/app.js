@@ -24,6 +24,7 @@ const ALL = [...LEVELS.map((l) => ({ ...l, topic: "numbers" })), ...PREK_LEVELS.
 const levelById = (id) => ALL.find((l) => l.id === id);
 
 import { pic, withPic, loadThings } from "./things.js";
+import { plainIcons } from "./icons.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares
 import * as todayMod from "./today.js";
 setVoiceGrade("PreK", { app: true }); // PreK Math: the voice is never auto-muted
@@ -442,3 +443,4 @@ if (location.protocol === "https:") {
     if (now && now !== mine && onHome) location.reload();
   });
 }
+plainIcons();
