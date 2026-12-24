@@ -65,8 +65,8 @@ stage:
         cecilia-h: { body: woman, figure: saint-cecilia-idle, mark: martyr, halo: add, recolor: { "#f0c040": none, "#fff5c8": none }, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        valerian-h: { body: man, figure: lawrence-deacon-idle, mark: h1, pose: pray-standing, halo: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
-        lucy-h: { body: woman, figure: saint-lucy-idle, mark: h3, pose: pray-standing, halo: true, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+        valerian-h: { body: man, figure: lawrence-deacon-idle, mark: h1, pose: pray-standing, halo: add, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        lucy-h: { body: woman, figure: saint-lucy-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
     choir:
       set: choir-church
       cast:
@@ -127,7 +127,7 @@ sections:
     say: >-
       You can do that, too. You can sing to God out loud. Or you can sing quietly in your heart, and God hears every word!
     cues:
-      - { at: 0, cecilia-w: stand, g3: { head: left } }
+      - { at: 0, cecilia-w: stand }
 
   - id: heart-q
     say: "Where did Cecilia sing to God at her wedding? On the roof, in a boat, or in her heart?"
@@ -146,7 +146,7 @@ sections:
       In her heart! Her husband was named Valerian, and he didn't know Jesus yet. Cecilia told him, An angel of God watches over me. And Valerian said, I want to see the angel! So he went to Pope Urban, and he was baptized. And when Valerian came home, he saw the angel! The old story says that the angel gave them two crowns, made of roses and lilies.
     voices: { "An angel of": cecilia, "I want to see": valerian }
     cues:
-      - { at: 0, go: wedding, camera: song, cecilia-w: { head: right }, valerian-w: hands-back }
+      - { at: 0, go: wedding, camera: song, cecilia-w: stand, valerian-w: hands-back }
       - { at: And Valerian said, valerian-w: hold-wide, cecilia-w: stand }
       - { at: So he went, go: font, camera: near, valerian-b: pray-standing, pope: hold-out, holds: { jug1: pope } }
       - { at: and he was, light: font.pour }

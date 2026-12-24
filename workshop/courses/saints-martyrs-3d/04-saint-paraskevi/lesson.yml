@@ -64,8 +64,8 @@ stage:
         paraskevi-h: { body: woman, figure: saint-paraskevi-idle, mark: martyr, halo: add, recolor: { "#b87a3d": none, "#ffb838": none }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        lucy-h: { body: woman, figure: saint-lucy-idle, mark: h1, pose: pray-standing, halo: true, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
-        peter-h: { body: old-man, figure: saint-peter-idle, mark: h3, halo: true, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        lucy-h: { body: woman, figure: saint-lucy-idle, mark: h1, pose: pray-standing, halo: add, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+        peter-h: { body: old-man, figure: saint-peter-idle, mark: h3, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" } }
     church:
       set: icon-corner
       feast: icon-saint-paraskevi
@@ -138,10 +138,10 @@ sections:
       - { at: He said, camera: talk, emperor-e: point }
       - { at: And Paraskevi said, emperor-e: arms-crossed, paraskevi-e: hold-wide }
       - { at: So the emperor, paraskevi-e: hands-back }
-      - { at: His face, emperor-e: { pose: stand, head: down, eyes: sad } }
+      - { at: His face, emperor-e: { pose: stand, eyes: sad, burned: true } }
       - { at: Would you, paraskevi-e: { walk: near } }
       - { at: She prayed for, paraskevi-e: pray-standing }
-      - { at: and God healed, emperor-e: { heal: true, head: ahead, eyes: normal } }
+      - { at: and God healed, emperor-e: { heal: true, eyes: normal } }
 
   - id: enemy-q
     say: "What did Paraskevi do when the emperor was hurt? She laughed at him, she prayed for him, or she ran away?"
@@ -194,7 +194,7 @@ sections:
     cues:
       - { at: 0, go: church, camera: wide, dad-c: hands-back, mom-c: stand, gran-c: hands-back, kid-1: hands-back }
       - { at: She holds, camera: icon }
-      - { at: And many, camera: wide, kid-2: { head: right }, mom-c: pray-standing }
+      - { at: And many, camera: wide, mom-c: pray-standing }
 
   - id: lamp-q
     say: >-

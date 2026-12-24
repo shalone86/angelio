@@ -254,7 +254,7 @@
   // ───────── Paraskevi: her parents' house, the road, the emperor's hall, her icon ─────────
   const askShot = (pos, look) => ({ pos, look });
   SETS["paraskevi-home"] = function (THREE, scene, opts) {
-    const base = SETS["perpetua-house"](THREE, scene, opts), { putBack } = root.LessonCore.voxels, baby = new THREE.Group(), m = PROPS["swaddled-baby"].vox().mesh(THREE, 0.025); m.material = m.material.clone(); m.material.color.set("#cfc8bc");
+    const base = SETS["perpetua-house"](THREE, scene, { ...opts, table: [-2.15, -1.2] }), { putBack } = root.LessonCore.voxels, baby = new THREE.Group(), m = PROPS["swaddled-baby"].vox().mesh(THREE, 0.025); m.material = m.material.clone(); m.material.color.set("#cfc8bc");
     m.rotation.z = -0.2; m.position.set(-0.15, 0.17, 0.29); baby.add(m); baby.position.set(0, -9, 0); baby.userData.home = [0, -9, 0]; baby.userData.box = new THREE.Vector3(0.8, 0.3, 0.26); baby.userData.grip = [0, -0.06, 0.02]; scene.add(baby);
     return { ...base, marks: { ...base.marks, father: at(-0.6, 0.78, 0.35), mother: at(0.6, 0.8, -0.2) }, held: { ...base.held, baby },
       shots: { ...base.shots, wide: { pos: [0, 1.7, 5.5], look: [0, 0.98, -0.2] }, near: { pos: [0.1, 1.55, 4.75], look: [0.02, 0.72, 0.3] }, ask: askShot([0, 1.95, 5.9], [0, 0.3, -0.2]) },
@@ -323,7 +323,7 @@
     return { ...base, parts: { ...base.parts, "crowns.come": { fade: 3.2, set(v) { k = soft(v); } } },
       marks: { ...base.marks, cecilia: at(...A[0], 0.35), valerian: at(...A[1], -0.35), "valerian-in": at(3.9, 0.6, -1.4), angel: at(0.03, -1.3, 0) },
       shots: { ...base.shots, wide: { pos: [0.1, 1.75, 5.1], look: [0.05, 1.12, -0.9] }, crowns: { pos: [0.05, 1.6, 4.0], look: [0.03, 1.02, -0.3] }, ask: askShot([0.1, 1.95, 5.3], [0.05, 0.32, -0.6]) },
-      tick(t, idle, ...r) { base.tick?.(t, idle, ...r); crowns.forEach((g, i) => { g.visible = k > 0.01; g.position.y = 1.27 + (1 - k) * 1.4 + Math.sin(idle * 1.3 + i) * 0.018; g.rotation.set(0.24, idle * 0.25 + i, 0); g.scale.setScalar(0.25 + 0.75 * k); glow[i].position.y = g.position.y; glow[i].material.uniforms.amt.value = 0.42 * Math.sin(Math.PI * Math.min(1, k * 0.86)) + 0.2 * k; }); } };
+      tick(t, idle, ...r) { base.tick?.(t, idle, ...r); crowns.forEach((g, i) => { g.visible = k > 0.01; g.position.y = 1.34 + (1 - k) * 1.4 + Math.sin(idle * 1.3 + i) * 0.018; g.rotation.set(0.12, idle * 0.25 + i, 0); g.scale.setScalar(0.25 + 0.75 * k); glow[i].position.y = g.position.y; glow[i].material.uniforms.amt.value = 0.42 * Math.sin(Math.PI * Math.min(1, k * 0.86)) + 0.2 * k; }); } };
   };
   SETS["cecilia-font"] = function (THREE, scene, opts) {   // only one person is baptized here, so the water pours in one place
     const base = SETS["carthage-font"](THREE, scene, opts), second = scene.children.find((o) => o.isInstancedMesh && o.userData.at?.[0] > 0);
@@ -334,7 +334,7 @@
     const base = SETS["communion-west"](THREE, scene, opts), O = [-1.55, 0.35]; let k = 0; const fly = notes(THREE, scene, [O[0], 0.85, O[1]], 8, 0.7, 1.15, 0.016), warm = new THREE.PointLight("#ffe8c8", 0.12, 7, 1.1); warm.position.set(0.2, 2.3, 3.0); scene.add(warm);
     return { ...base, parts: { ...base.parts, "choir.notes": { fade: 1.2, set(v) { k = soft(v); } } },
       marks: { ...base.marks, organ: at(...O, 0.18), organist: at(O[0] - 0.11, O[1] - 0.7, 0.18), c1: at(-0.15, 0.1, -0.1), c2: at(0.75, 0.1, -0.15), c3: at(1.65, 0.05, -0.25), c4: at(0.3, -0.85, -0.05), c5: at(1.42, -0.95, -0.15), c6: at(2.45, -0.5, -0.35) },
-      shots: { ...base.shots, wide: { pos: [0.1, 1.85, 5.0], look: [0.05, 1.15, -1.2] }, organ: { pos: [-0.6, 1.5, 3.8], look: [-0.7, 0.85, 0.0] }, ask: askShot([0.1, 2.0, 5.2], [0.05, 0.35, -0.7]) },
+      shots: { ...base.shots, wide: { pos: [0.1, 1.85, 5.0], look: [0.05, 1.15, -1.2] }, organ: { pos: [-0.6, 1.5, 3.8], look: [-0.7, 0.85, 0.0] }, ask: askShot([0.1, 1.95, 4.75], [0.05, 0.35, -0.7]) },
       tick(t, idle, ...r) { base.tick?.(t, idle, ...r); fly(idle, k); } };
   };
 

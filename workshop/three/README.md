@@ -65,6 +65,9 @@ in meters) over a bed of coals. `mesh.userData.stayFlame = true` keeps a flame a
 for about 4 seconds, with a warm glow behind. **Use it every time somebody is healed in a lesson** (his ask), at the word that says so,
 with nobody walking in front and no cut for 4 seconds. The light comes by itself: God heals, so never a beam from a saint's hand.
 
+`emperor: { burned: true, eyes: sad }` turns the skin of his face red (his note, Dec 24, 2026); his `heal: true` takes the red away again.
+The cast entry needs its `look: { skin }`.
+
 ## Metal and gear (Dec 23, 2026)
 
 Armor, blades, bronze and gold shine when a block is painted in one of the `METALS` colors of `core.js`: steel `#c3cbd6` `#a8b2bf`

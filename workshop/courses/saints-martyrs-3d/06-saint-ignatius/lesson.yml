@@ -14,7 +14,6 @@ kicker: Brave Martyrs · Saint 6
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Antioch: An-tee-ock, Ignatius: Ig-nay-shus, "Ignatius'": Ig-nay-shus-is }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     ignatius: { speaker: "qwen:saint-john-old", speed: 0.95 }
 music:
@@ -81,7 +80,7 @@ stage:
         ignatius-h: { body: man-beard, figure: saint-ignatius-idle, mark: martyr, halo: add, look: { hair: "#8a8278", eyes: "#2a1a10", skin: "#c08a58" } }
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        peter-h: { body: old-man, figure: saint-peter-idle, mark: h1, halo: true, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        peter-h: { body: old-man, figure: saint-peter-idle, mark: h1, halo: add, look: { eyes: "#2a1a10", skin: "#c89060" } }
         john-h: { body: grandfather, figure: saint-john-old-idle, mark: h3, halo: add, pose: pray-standing, look: { hair: "#b8b4ac", eyes: "#2a1a10", skin: "#d8a878" } }
     creed:
       set: creed-west
@@ -213,7 +212,7 @@ sections:
   - id: quote-2
     say: >-
       I am the wheat of God, ... that I may be found the pure bread of Christ.
-    voices: { "I am the": ignatius }
+    voices: { "I am the": ignatius, "that I may": ignatius }
     quote: { cite: "Saint Ignatius, Letter to the Romans, 4", highlight: "the wheat of God" }
     cues:
       - { at: 0, camera: card, card: quote }
