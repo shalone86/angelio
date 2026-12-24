@@ -166,7 +166,7 @@ sections:
 
   # 2. One family with the saints
   - id: lead-2
-    say: Being with God! And who is in heaven with Jesus? All the saints, the angels, and the Virgin Mary! They are still our family! The Catechism says
+    say: Being with God! And who is in heaven with Jesus? All the saints, the angels, and Mary! They are still our family! The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: { pose: stand, head: ahead }, kid: { pose: pockets, head: ahead } }
       - { at: And who is, dad: think, kid: think }
