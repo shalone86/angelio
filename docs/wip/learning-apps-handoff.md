@@ -45,7 +45,8 @@ PreK Math's art. **Articulation keeps its art: he said it doesn't need it.**
 - **Kit changes:** `node tools/kit-sync.mjs`, then each app's `sw.js` version and ASSETS. **Hub changes:** `node tools/offline-assets.mjs`, then the hub's version.
 
 ## Checked, and not
-- Merged branch: not yet tested as a whole. Before the merge, every hub and app test passed except the ones waiting for the voice files. Belltower's tests stalled once when the Mac was overloaded and passed when run file by file.
+- After merging main: the hub's 546 tests, Watch, Regroup and Belltower pass. PreK Math has one failure, waiting for the last three voices. The other apps passed before the merge, which only touched Belltower and Watch.
+- `apps/belltower/test/pull.test.js` stalled twice when many test sets ran at once. Alone, and with Belltower's whole set, it passes, on main too.
 - Sticker World was looked at in phone, sideways and tablet sizes in Chrome. Nothing was tried on a real phone.
 - The four finished voices were checked for odd lengths, not listened to. Private copies played bear lines correctly.
 - The hub's tests must also pass in a clean `git archive` copy with no `node_modules`; that is how GitHub runs them.
