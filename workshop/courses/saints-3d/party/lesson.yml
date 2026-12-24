@@ -43,7 +43,7 @@ stage:
     # the musicians: Cecilia at the organ, Andrew on the drum, James with a tambourine
     cecilia: { body: woman, figure: saint-cecilia-idle, mark: organ, tune: organ, saint: true, halo: add, recolor: { "#f0c040": none, "#fff5c8": none }, look: { eyes: "#2a1a10", skin: "#e8c0a0" }, party: [[0, play]] }
     andrew: { body: man, figure: andrew-fisherman-idle, mark: drum, plays: drum, saint: true, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" }, party: [[0, play]] }
-    james: { body: man-beard, figure: james-fisherman-idle, mark: tambourine, plays: tambourine, saint: true, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" }, party: [[0, play]] }
+    james: { body: man-beard, figure: james-fisherman-idle, mark: tambourine, plays: tambourine, hold: hold-out, holdAt: [-0.42, 0.35, 0.2], saint: true, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" }, party: [[0, play]] }
     # at the feast table: Lawrence, who fed the poor, carries the bread round
     lawrence: { body: man, figure: lawrence-deacon-idle, mark: table-3, plays: basket, saint: true, walks: true, halo: add, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" },
       party: [[0, sway], [14, go, lane-f, 0.7, [lane-t]], [40, sway], [70, go, table-3, 0.7, [lane-t]], [92, look], [116, sway]] }
