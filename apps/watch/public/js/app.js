@@ -19,7 +19,7 @@ import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
-import { HOME_ROWS, mixCourses, oneRow } from "./home-rows.js";
+import { HOME_ROWS, mixCourses, oneRow, showSeasonBox } from "./home-rows.js";
 import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING, SEASONS, seasonLessons } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
@@ -248,7 +248,7 @@ function seasonToday() {
 const comingLessons = () => christmasComing(seasonToday()) ? COMING.lessons.map((id) => LIB.lessons.find((l) => l.id === id)).filter(Boolean) : [];
 function seasonShelf() {
   const se = seasonOn(seasonToday());
-  if (se.id === "ordinary") return "";
+  if (!showSeasonBox(se.id, seasonToday())) return "";
   const inSeason = LIB.lessons.filter((l) => matchesSeason(l, se.id)), anyNew = inSeason.some((l) => !isClassic(l));
   const courses = LIB.courses.filter((c) => matchesSeason(c, se.id) && !(anyNew && isClassicCourse(c, LIB.lessons))), albums = LIB.albums.filter((a) => matchesSeason(a, se.id));
   const lessons = seasonMix(storyOrder(newest(inSeason), se.id));   // Christmas: in story order; the classics only while a season has few new ones

@@ -4,6 +4,7 @@
 //   node scripts/virgin-mary.mjs voices    makes the lines again whose words changed (the lessons' own Qwen voices)
 //   node scripts/virgin-mary.mjs send      once he has listened: sends the lessons to Watch & Sing again, one at a time (the Lesson
 //                                          Studio must be running), then fixes the old videos' quiz questions there
+//   node scripts/virgin-mary.mjs quizzes   only the old videos' quiz questions in Watch & Sing (no lesson is sent)
 // Safe to stop and run again: what is done is skipped. "send" stops if a lesson still has an old voice or isn't approved.
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -68,7 +69,23 @@ async function studioApi(p, opts = {}) {
 }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
+/** Watch & Sing's live library, read or saved (the Studio keeps every older version). */
+async function watch(q = '', opts = {}) {
+  const KEY = process.env.ANGELIO_ADMIN_KEY;
+  if (!KEY) throw new Error('No ANGELIO_ADMIN_KEY in .env yet (he types it there himself).');
+  const r = await fetch(`${SITE}/api/admin/studio/watch${q}`, {...opts, headers: {'x-admin-key': KEY, 'content-type': 'application/json'}});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`Angelio said: ${j.error || r.status}`);
+  return j;
+}
+async function sendQuizzes() {
+  const cur = await watch(), n = fixQuizzes(cur.library);
+  if (n) await watch(`?base=${encodeURIComponent(cur.version)}&note=${encodeURIComponent('The Virgin Mary in the old quizzes')}`, {method: 'POST', body: JSON.stringify(cur.library)});
+  console.log(`Old quizzes: ${n} changed.`);
+}
+
 async function main(what) {
+  if (what === 'quizzes') return sendQuizzes();
   if (what === 'voices') {
     for (const id of LESSONS) {
       if (!oldVoices(id).length) continue;
@@ -81,14 +98,6 @@ async function main(what) {
   console.log(`${old.reduce((n, [, l]) => n + l.length, 0)} lines in ${old.length} lessons still need their voice.`);
   if (what !== 'send') return;
   if (old.length) throw new Error('Make the voices first: node scripts/virgin-mary.mjs voices');
-  const KEY = process.env.ANGELIO_ADMIN_KEY;
-  if (!KEY) throw new Error('No ANGELIO_ADMIN_KEY in .env yet (he types it there himself).');
-  const watch = async (q = '', opts = {}) => {
-    const r = await fetch(`${SITE}/api/admin/studio/watch${q}`, {...opts, headers: {'x-admin-key': KEY, 'content-type': 'application/json'}});
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(`Angelio said: ${j.error || r.status}`);
-    return j;
-  };
   for (const id of LESSONS) {
     const info = loadLesson(lessonDir(id)), made = watchLesson(info, {});
     if (info.lesson.status !== 'reviewed') throw new Error(`${id} isn't approved (status: reviewed).`);
@@ -105,8 +114,6 @@ async function main(what) {
       break;
     }
   }
-  const cur = await watch(), n = fixQuizzes(cur.library);
-  if (n) await watch(`?base=${encodeURIComponent(cur.version)}&note=${encodeURIComponent('The Virgin Mary in the old quizzes')}`, {method: 'POST', body: JSON.stringify(cur.library)});
-  console.log(`Old quizzes: ${n} changed. All done.`);
+  await sendQuizzes();
 }
 if (process.argv[1] === new URL(import.meta.url).pathname) await main(process.argv[2]);
