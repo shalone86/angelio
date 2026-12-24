@@ -745,7 +745,7 @@
      "type": "choice",
      "q": "Who should sacred art show?",
      "choices": [
-      "Jesus, Mary or the saints",
+      "Jesus, the Virgin Mary or the saints",
       "Famous kings",
       "Anything at all"
      ],
@@ -835,7 +835,7 @@
        "Bow the head"
       ]
      ],
-     "why": "In the video: we genuflect when we pass the tabernacle, and bow our heads at the name of Jesus, Mary, and the Trinity."
+     "why": "In the video: we genuflect when we pass the tabernacle, and bow our heads at the name of Jesus, the Virgin Mary, and the Trinity."
     }
    ],
    "transcript": null,
@@ -2131,7 +2131,7 @@
       ],
       [
        "Gabriel",
-       "Told Mary about Jesus"
+       "Told the Virgin Mary about Jesus"
       ],
       [
        "Raphael",
@@ -2239,7 +2239,7 @@
     },
     {
      "type": "choice",
-     "q": "True or false? Gabriel told Mary that she would be the Mother of Jesus.",
+     "q": "True or false? Gabriel told the Virgin Mary that she would be the Mother of Jesus.",
      "choices": [
       "True",
       "False"
@@ -2258,7 +2258,7 @@
     "What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?",
     "Who is like God! Next, meet Gabriel. Gabriel is God's messenger. The Catechism says",
     "“The angel Gabriel announced the birth of the Precursor and that of Jesus himself.” (Catechism 332)",
-    "Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Then God sent Gabriel to Mary, to tell her that she would be the Mother of Jesus. And Mary said yes! It was the best news ever.",
+    "Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Then God sent Gabriel to the Virgin Mary, to tell her that she would be the Mother of Jesus. And she said yes! It was the best news ever.",
     "What is Gabriel's special job? Bringing God's messages, guarding a castle, or counting the stars?",
     "Bringing God's messages! And now, meet Raphael. His name means, God has healed. The Catholic Encyclopedia says",
     "“He was sent by the Lord to heal him of his blindness.” (Catholic Encyclopedia, St. Raphael)",
@@ -2327,14 +2327,14 @@
     },
     {
      "type": "choice",
-     "q": "Which angel told Mary she would have baby Jesus?",
+     "q": "Which angel told the Virgin Mary she would have baby Jesus?",
      "choices": [
       "Gabriel",
       "Michael",
       "Raphael"
      ],
      "answer": 0,
-     "why": "In the video: the angel Gabriel told Mary she would have a baby who would be the Savior of the world."
+     "why": "In the video: the angel Gabriel told the Virgin Mary she would have a baby who would be the Savior of the world."
     }
    ],
    "transcript": null,
@@ -2364,14 +2364,14 @@
     },
     {
      "type": "choice",
-     "q": "Which angel brought God's message to Mary? Gabriel, Michael, or Raphael?",
+     "q": "Which angel brought God's message to the Virgin Mary? Gabriel, Michael, or Raphael?",
      "choices": [
       "Gabriel",
       "Michael",
       "Raphael"
      ],
      "answer": 0,
-     "why": "Angels bring God's messages; Gabriel was sent to Mary."
+     "why": "Angels bring God's messages; Gabriel was sent to the Virgin Mary."
     },
     {
      "type": "choice",
@@ -2402,8 +2402,8 @@
     "So what are angels? God's servants and messengers, little gods, or people with wings?",
     "God's servants and messengers! The word angel even means messenger. An Eastern Catholic catechism says",
     "“Angels manifest the presence of God in the world, announcing to human beings the will of God.” (Christ – Our Pascha 117)",
-    "One day God sent the angel Gabriel to a town called Nazareth, to a young woman named Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And Mary said yes!",
-    "Which angel brought God's message to Mary? Gabriel, Michael, or Raphael?",
+    "One day God sent the angel Gabriel to a town called Nazareth, to the Virgin Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And she said yes!",
+    "Which angel brought God's message to the Virgin Mary? Gabriel, Michael, or Raphael?",
     "Gabriel! But the angels' favorite thing to do is to praise God. The Catechism says",
     "“In her liturgy, the Church joins with the angels to adore the thrice-holy God.” (Catechism 335)",
     "In heaven the angels stand around God and sing, Holy, holy, holy! The angels closest to him are called seraphim and cherubim. When we go to church, we sing Holy, holy, holy too. We are singing together with the angels!",
@@ -2734,12 +2734,12 @@
      "type": "choice",
      "q": "Who is in a nativity scene?",
      "choices": [
-      "Mary, Joseph and baby Jesus",
+      "The Virgin Mary, Joseph and baby Jesus",
       "Noah and the ark",
       "Moses and Pharaoh"
      ],
      "answer": 0,
-     "why": "In the video: it includes Mary, Joseph and the baby Jesus, the shepherds, the wise men and animals."
+     "why": "In the video: it includes the Virgin Mary, Joseph and the baby Jesus, the shepherds, the wise men and animals."
     },
     {
      "type": "blank",
@@ -4104,7 +4104,7 @@
     },
     {
      "type": "choice",
-     "q": "In an icon of Mary, she points us to Jesus.",
+     "q": "In an icon of the Virgin Mary, she points us to Jesus.",
      "choices": [
       "True",
       "False"
@@ -4874,7 +4874,7 @@
     "“The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world.” (Catechism 528)",
     "Manifestation means showing. On the Epiphany, God shows the whole world who Jesus is!",
     "When Jesus was born in Bethlehem, wise men called magi came from the east. They said, we saw his star rise, and we have come to worship him! The star went ahead of them, until it stopped over the place where the child was.",
-    "They went inside and saw the child with Mary his mother. They bowed down low and worshiped him. Then they opened their treasures and gave him gifts.",
+    "They went inside and saw the child with the Virgin Mary, his mother. They bowed down low and worshiped him. Then they opened their treasures and gave him gifts.",
     "So, what led the wise men to Jesus? A star, a map, or an angel?",
     "A star! The Bible doesn't say how many wise men there were. They brought three gifts, so we usually show three, and old stories call them Caspar, Melchior, and Balthasar. Long before, the prophet Isaiah said that kings would come to God's light, and people would come bringing gold and frankincense. That's why we call them the three kings!",
     "The wise men weren't from Israel. They came from the east, from other nations. So the Epiphany shows that Jesus came to save everyone in the whole world!",
@@ -4985,7 +4985,7 @@
     "Let's hang the first four, in story order! Creation came first. Then Noah's ark, then Abraham and the stars, then King David's harp.",
     "Creation, Noah, Abraham, King David! Your family can hang one each day of Advent: Jacob, Moses, Ruth, Isaiah, John the Baptist, and many more.",
     "And who goes at the very top? Jesus! Tap the top of the tree to hang his ornament.",
-    "There he is! Jesus, born in Bethlehem. Mary and Joseph kneel beside the manger, and the star shines over him. He is the new branch from Jesse's stump. The whole story leads to him.",
+    "There he is! Jesus, born in Bethlehem. The Virgin Mary and Joseph kneel beside the manger, and the star shines over him. He is the new branch from Jesse's stump. The whole story leads to him.",
     "In the East, Byzantine Catholics get ready for Christmas with a fast. Near the end of it come two Sundays for Jesus' family. First, the Sunday of the Holy Forefathers: Jesus' ancestors. Then the Sunday before Christmas, when we hear his family tree from Saint Matthew. Jesse is in it!",
     "In the West, the Church prays the O Antiphons at evening prayer, from December seventeenth to the twenty-third. On December nineteenth it prays: O Root of Jesse's stem, sign of God's love for all his people: come to save us without delay!",
     "Now you're the teacher! Your class wants to know what a Jesse Tree is. Which sentence goes on the board? It tells God's story, from Creation to Jesus. It holds the Easter eggs. Or, it's a tree that Jesse planted.",
@@ -5094,7 +5094,7 @@
     "So, who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?",
     "So where did December 25 come from? Saint Augustine, a bishop writing about 1,600 years ago, tells us what Christians believed.",
     "“He is believed to have been conceived on the 25th of March … But He was born, according to tradition, upon December the 25th.” (Saint Augustine, On the Trinity 4.5)",
-    "Early Christians believed Jesus began to grow inside Mary on March 25, the same date they believed he died on the cross. Babies grow inside their mothers for about nine months.",
+    "Early Christians believed Jesus began to grow inside the Virgin Mary on March 25, the same date they believed he died on the cross. Babies grow inside their mothers for about nine months.",
     "Let's count nine months from March 25. Tap the calendar!",
     "December 25! And in 2026, a scholar named Tom Schmidt showed that a bishop, Saint Victorinus, wrote down December 25 and said he found it in the writings of a bishop of Jerusalem who died around the year 251. That's before Rome built its temple to the sun god, around 274.",
     "An Eastern Catholic catechism tells us what the feasts of Christmas and Theophany are really about.",
@@ -5517,13 +5517,13 @@
     },
     {
      "type": "choice",
-     "q": "True or false? Jesus obeyed Mary and Joseph.",
+     "q": "True or false? Jesus obeyed the Virgin Mary and Joseph.",
      "choices": [
       "True",
       "False"
      ],
      "answer": 0,
-     "why": "The Latin Church celebrates the Holy Family on the Sunday after Christmas. At Nazareth, Jesus obeyed Mary and Joseph."
+     "why": "The Latin Church celebrates the Holy Family on the Sunday after Christmas. At Nazareth, Jesus obeyed the Virgin Mary and Joseph."
     },
     {
      "type": "choice",
@@ -5547,10 +5547,10 @@
     "“Rise, take the child and his mother, flee to Egypt.” (Matthew 2:13)",
     "Joseph is still asleep! Tap the angel to wake him up.",
     "Joseph got up that very night, and the Holy Family escaped to Egypt. But Herod hurt the little children of Bethlehem. We call them the Holy Innocents. Now they live with God in heaven. The Church remembers them on December twenty-eighth in the West, and December twenty-ninth in the East.",
-    "Later, the Holy Family came home to Nazareth. On the Sunday after Christmas, Latin Catholics celebrate the Holy Family: Jesus, Mary, and Joseph.",
+    "Later, the Holy Family came home to Nazareth. On the Sunday after Christmas, Latin Catholics celebrate the Holy Family: Jesus, the Virgin Mary, and Joseph.",
     "“He went down with them and came to Nazareth, and was obedient to them.” (Luke 2:51)",
-    "Jesus is God, and he still obeyed his mother and Saint Joseph! True or false? Jesus obeyed Mary and Joseph.",
-    "True! Then comes January first, the eighth day of Christmas. Latin Catholics celebrate Mary, the Mother of God. Jesus is God, so Mary is truly God's mother! Byzantine Catholics give her special praise on the day after Christmas.",
+    "Jesus is God, and he still obeyed his mother and Saint Joseph! True or false? Jesus obeyed the Virgin Mary and Joseph.",
+    "True! Then comes January first, the eighth day of Christmas. Latin Catholics celebrate the Virgin Mary, the Mother of God. Jesus is God, so she is truly God's mother! Byzantine Catholics give her special praise on the day after Christmas.",
     "And on January first, Byzantine Catholics remember the day the baby was named Jesus. They also celebrate Saint Basil the Great, a holy bishop who cared for the poor and the sick.",
     "Now you're the teacher! Your class asks what happens after Christmas Day. Which sentence goes on the board? The Church keeps celebrating with saints and feasts, Christmas is over after one day, or nothing happens until Easter?",
     "Your class learned it! You're a great teacher.",
@@ -5678,7 +5678,7 @@
     "“Through the prophets, God forms his people in the hope of salvation.” (Catechism 64)",
     "God made a promise to King David. One day, a king from your family will rule forever. Then the prophets, like Isaiah, told the people more. The Savior will be born in Bethlehem. A virgin will be his mother. He will be called Emmanuel, which means God is with us.",
     "Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?",
-    "Bethlehem! And at last, Mary had a baby, and the angel gave him a name. The Catechism says",
+    "Bethlehem! And at last, the Virgin Mary had a baby, and the angel gave him a name. The Catechism says",
     "“Jesus means in Hebrew: God saves.” (Catechism 430)",
     "Jesus is the Savior God promised to Adam and Eve. He is the blessing for all nations that God promised to Abraham. He is the king from David's family who rules forever. Jesus died on the cross and rose again to save us from sin and death. God kept every promise!",
     "Now you're the teacher! Your class wants to know how the big story ends. Which sentence goes on the board? God promised a Savior, and Jesus is the Savior. God forgot his promise. Or, the story has no ending?",
@@ -5891,7 +5891,7 @@
     "What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
     "Love one another! And reason number four is the biggest surprise of all. The Catechism says",
     "“The Word became flesh to make us partakers of the divine nature.” (Catechism 460)",
-    "Partakers means people who share. God the Son shared our life, so that we could share his life! He became a child of Mary, so that we could become children of God. That starts at our baptism, and it grows every time we pray and receive Holy Communion. God wants us to live with him forever.",
+    "Partakers means people who share. God the Son shared our life, so that we could share his life! He became a child of the Virgin Mary, so that we could become children of God. That starts at our baptism, and it grows every time we pray and receive Holy Communion. God wants us to live with him forever.",
     "Now you're the teacher! Your class asks, why did God become man? Which sentence goes on the board? God became man because he was bored. God never became man. Or, God became man to save us and make us his children?",
     "Your class learned it! God became man to save us and make us his children. You're a great teacher.",
     "Let's remember! Four quick questions.",
@@ -5962,7 +5962,7 @@
    "transcript": [
     "God the Son became man. First, he was a child, just like you. The Catechism says",
     "“Jesus was \"obedient\" to his parents.” (Catechism 531)",
-    "Jesus grew up in a little town called Nazareth, with Mary and Joseph. Obedient means he listened to them and did what they asked. He prayed with his family, and he learned to work with his hands. So when you help at home, you are being like Jesus!",
+    "Jesus grew up in a little town called Nazareth, with the Virgin Mary and Joseph. Obedient means he listened to them and did what they asked. He prayed with his family, and he learned to work with his hands. So when you help at home, you are being like Jesus!",
     "When Jesus grew up, John baptized him in the Jordan River, and he began to teach. An Eastern Catholic catechism says",
     "“Christ called twelve apostles (meaning those who are sent).” (Christ – Our Pascha 294)",
     "Peter and his brother Andrew were fishermen. One day Jesus came walking by the lake. He told them, follow me, and you will fish for people! He meant they would help people know God and love him. They left their nets right away and went with him.",
@@ -6053,7 +6053,7 @@
     "Freely means nobody forced him. He chose it. On the night before he died, Jesus ate supper with his apostles. He knew what was going to happen, but he did not run away. He took bread, blessed it, and gave it to them. He said, this is my body, which is given for you.",
     "Jesus did this because he loves us. But what did we need saving from? The Catechism says",
     "“Christ died for our sins.” (Catechism 619)",
-    "Sin is when we choose to do something wrong. It pulls us away from God, and we could not fix that by ourselves. So Jesus, who never did anything wrong, took our sins on himself. He was nailed to a cross. Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not angry. He prayed, Father, forgive them! Then he gave his life for us. We remember that day on Good Friday.",
+    "Sin is when we choose to do something wrong. It pulls us away from God, and we could not fix that by ourselves. So Jesus, who never did anything wrong, took our sins on himself. He was nailed to a cross. The Virgin Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not angry. He prayed, Father, forgive them! Then he gave his life for us. We remember that day on Good Friday.",
     "What did Jesus pray on the cross? Father, punish them, nothing at all, or Father, forgive them?",
     "Father, forgive them! Did Jesus die only for the people who were there that day? No! The Catechism says",
     "“He knew and loved us all when he offered his life.” (Catechism 616)",
@@ -6122,7 +6122,7 @@
       "The angels will stay for supper"
      ],
      "answer": 0,
-     "why": "The angels promised he will come again; the apostles went home with joy and prayed with Mary, waiting for the Holy Spirit."
+     "why": "The angels promised he will come again; the apostles went home with joy and prayed with the Virgin Mary, waiting for the Holy Spirit."
     },
     {
      "type": "choice",
@@ -6157,7 +6157,7 @@
     "What was Jesus doing when he went up to heaven? Hiding from his friends, sleeping, or blessing his friends?",
     "Blessing his friends! They kept looking up at the sky. And all at once, two angels were standing there! The angels said",
     "“This Jesus ... will come in the same way as you saw him go into heaven” (Christ – Our Pascha 238)",
-    "Jesus will come back! Nobody knows the day, but everyone will see him. So his friends went home full of joy. They prayed together with Mary, his mother, and waited for the Holy Spirit.",
+    "Jesus will come back! Nobody knows the day, but everyone will see him. So his friends went home full of joy. They prayed together with the Virgin Mary, his mother, and waited for the Holy Spirit.",
     "What did the angels promise? Jesus will come again, it will rain tomorrow, or the angels will stay for supper?",
     "Jesus will come again! But why did he go up to heaven? He went first, to show us the way. The Catechism says",
     "“we ... may live in the hope of one day being with him for ever.” (Catechism 666)",
@@ -6248,7 +6248,7 @@
    "transcript": [
     "Have you ever been so sad, and then so happy you wanted to shout? Jesus died on a Friday, and his friends laid him in a tomb. Then came Sunday morning. The Catechism says",
     "“Why do you seek the living among the dead? He is not here, but has risen.” (Catechism 640)",
-    "He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her name. Mary! And she knew. It was Jesus! So Mary hurried to tell the apostles, I have seen the Lord!",
+    "He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her name. Mary! And she knew. It was Jesus! So Mary Magdalene hurried to tell the apostles, I have seen the Lord!",
     "Who told the apostles first? A king, some soldiers, or the women?",
     "The women! But was it only a dream? No! The Catechism says",
     "“The mystery of Christ's resurrection is a real event” (Catechism 639)",
@@ -6345,7 +6345,7 @@
     "“the Holy Spirit is one of the persons of the Holy Trinity” (Catechism 685)",
     "The Father is God. The Son is God. And the Holy Spirit is God. One God in three Persons! He gives us signs that we can see. When Jesus was baptized in the river Jordan, the Holy Spirit came down like a dove.",
     "Who is the Holy Spirit? A star, a king, or God?",
-    "He is God! After Jesus went up to heaven, his friends waited and prayed with Mary, his mother. Then came the day of Pentecost! The Catechism says",
+    "He is God! After Jesus went up to heaven, his friends waited and prayed with the Virgin Mary, his mother. Then came the day of Pentecost! The Catechism says",
     "“the Holy Spirit rests on the disciples on the morning of Pentecost and fills them with himself” (Catechism 696)",
     "First came a sound from heaven, like a strong wind! It filled the whole house. Then they saw what looked like flames of fire. One came to rest over each of them. It was a sign. The Holy Spirit had come!",
     "What did they see over each one? Flames like fire, snowflakes, or butterflies?",
@@ -6731,7 +6731,7 @@
       "Yell at them"
      ],
      "answer": 1,
-     "why": "The fourth commandment, to honor our parents; Jesus obeyed Mary and Joseph."
+     "why": "The fourth commandment, to honor our parents; Jesus obeyed the Virgin Mary and Joseph."
     },
     {
      "type": "choice",
@@ -6780,7 +6780,7 @@
    "transcript": [
     "Welcome back to our garden! Last time, we learned three commandments about loving God. Today, we learn the other seven. They teach us to love other people. Number four says",
     "“Honour your father and your mother.” (Christ – Our Pascha 735)",
-    "To honor your parents means to love them, listen to them, and thank them. When Jesus was a boy, he obeyed Mary and Joseph. You can do that, too! Listen, help at home, and say thank you.",
+    "To honor your parents means to love them, listen to them, and thank them. When Jesus was a boy, he obeyed the Virgin Mary and Joseph. You can do that, too! Listen, help at home, and say thank you.",
     "How can we honor our parents? hide from them, listen and help, or yell at them?",
     "Listen and help! Number five says, you shall not kill. That is because every person's life is a gift. The Catechism says",
     "“Life and physical health are precious gifts entrusted to us by God.” (Catechism 2288)",
@@ -7144,47 +7144,47 @@
    "quiz": [
     {
      "type": "choice",
-     "q": "What did Mary say to God? No, yes, or maybe later?",
+     "q": "What did the Virgin Mary say to God? No, yes, or maybe later?",
      "choices": [
       "No",
       "Yes",
       "Maybe later"
      ],
      "answer": 1,
-     "why": "God chose Mary; the angel Gabriel told her she would have a son, Jesus, the Son of God, by the power of the Holy Spirit; she said yes."
+     "why": "God chose the Virgin Mary; the angel Gabriel told her she would have a son, Jesus, the Son of God, by the power of the Holy Spirit; she said yes."
     },
     {
      "type": "choice",
-     "q": "Why do we call Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?",
+     "q": "Why do we call the Virgin Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?",
      "choices": [
       "Because Jesus is God",
       "Because she made the stars",
       "Because she lived in a castle"
      ],
      "answer": 0,
-     "why": "Mary is the Mother of God because Jesus, her son, is God. The Greek title is Theotokos."
+     "why": "The Virgin Mary is the Mother of God because Jesus, her son, is God. The Greek title is Theotokos."
     },
     {
      "type": "choice",
-     "q": "Who is Mary for us? Only a statue, a stranger, or our mother?",
+     "q": "Who is the Virgin Mary for us? Only a statue, a stranger, or our mother?",
      "choices": [
       "Only a statue",
       "A stranger",
       "Our mother"
      ],
      "answer": 2,
-     "why": "Mary stood by the cross, where Jesus gave her to John as his mother and to us; she prayed with the apostles for the Holy Spirit."
+     "why": "The Virgin Mary stood by the cross, where Jesus gave her to John as his mother and to us; she prayed with the apostles for the Holy Spirit."
     },
     {
      "type": "choice",
-     "q": "What do we ask Mary to do? Pray for us, clean our room, or make it snow?",
+     "q": "What do we ask the Virgin Mary to do? Pray for us, clean our room, or make it snow?",
      "choices": [
       "Pray for us",
       "Clean our room",
       "Make it snow"
      ],
      "answer": 0,
-     "why": "We worship only God. We love and honor Mary, with icons and statues, and we ask her to pray for us."
+     "why": "We worship only God. We love and honor the Virgin Mary, with icons and statues, and we ask her to pray for us."
     },
     {
      "type": "choice",
@@ -7194,30 +7194,30 @@
       "False"
      ],
      "answer": 0,
-     "why": "Mary is the Mother of God because Jesus, her son, is God. The Greek title is Theotokos."
+     "why": "The Virgin Mary is the Mother of God because Jesus, her son, is God. The Greek title is Theotokos."
     }
    ],
    "transcript": [
-    "Who is the Virgin Mary? She is the mother of Jesus! Long ago, she lived in a little town called Nazareth. One day, God sent the angel Gabriel to Mary. The Catechism says",
+    "Who is the Virgin Mary? She is the mother of Jesus! Long ago, she lived in a little town called Nazareth. One day, God sent the angel Gabriel to her. The Catechism says",
     "“God chose the Virgin Mary to be the mother of his Son.” (Catechism 508)",
-    "Gabriel told her, You will have a baby boy, and you will name him Jesus. He is the Son of God! Mary loved God, and she trusted him. She said yes to God! And by the power of the Holy Spirit, baby Jesus began to grow inside her.",
-    "What did Mary say to God? No, yes, or maybe later?",
+    "Gabriel told her, You will have a baby boy, and you will name him Jesus. He is the Son of God! The Virgin Mary loved God, and she trusted him. She said yes to God! And by the power of the Holy Spirit, baby Jesus began to grow inside her.",
+    "What did the Virgin Mary say to God? No, yes, or maybe later?",
     "She said yes to God! Then Jesus was born in Bethlehem. And who is Jesus? He is God! So the Catechism says",
     "“Mary is truly Mother of God” (Catechism 509)",
-    "God was always there! Mary did not make him. But God the Son became a real baby, and Mary is his real mother. So we call her the Mother of God. Eastern Catholics also call her Theotokos. That is Greek for, the one who gave birth to God.",
-    "Why do we call Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?",
-    "Because Jesus is God! And Mary is our mother, too! The Catechism says",
+    "God was always there! The Virgin Mary did not make him. But God the Son became a real baby, and she is his real mother. So we call her the Mother of God. Eastern Catholics also call her Theotokos. That is Greek for, the one who gave birth to God.",
+    "Why do we call the Virgin Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?",
+    "Because Jesus is God! And the Virgin Mary is our mother, too! The Catechism says",
     "“Mary is Mother of God and our mother” (Catechism 2677)",
-    "When Jesus was on the cross, Mary stood close to him. She was very sad, but she did not leave him. Jesus gave her to his friend John, to be his mother. And he gave her to all of us, too! After Jesus went up to heaven, Mary prayed with his friends, and the Holy Spirit came.",
-    "Who is Mary for us? Only a statue, a stranger, or our mother?",
-    "Our mother! And at the end of her life on earth, God took Mary to heaven. An Eastern Catholic catechism says",
+    "When Jesus was on the cross, the Virgin Mary stood close to him. She was very sad, but she did not leave him. Jesus gave her to his friend John, to be his mother. And he gave her to all of us, too! After Jesus went up to heaven, she prayed with his friends, and the Holy Spirit came.",
+    "Who is the Virgin Mary for us? Only a statue, a stranger, or our mother?",
+    "Our mother! And at the end of her life on earth, God took the Virgin Mary to heaven. An Eastern Catholic catechism says",
     "“In the Dormition, the Mother of God was bodily taken up to heaven.” (Christ – Our Pascha 576)",
-    "God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means falling asleep. Roman Catholics call it the Assumption. Now Mary is with Jesus, and she prays for us. We worship only God. But we love Mary, and we honor her with icons and with statues. And we ask her, Mary, please pray for us!",
-    "What do we ask Mary to do? Pray for us, clean our room, or make it snow?",
-    "Now you're the teacher! Who is Mary? Which sentence goes on the board? Mary is one of the angels. Mary is the Mother of God, and our mother. Or, Mary lived on the moon?",
+    "God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means falling asleep. Roman Catholics call it the Assumption. Now the Virgin Mary is with Jesus, and she prays for us. We worship only God. But we love the Virgin Mary, and we honor her with icons and with statues. And we ask her, Mother of Jesus, please pray for us!",
+    "What do we ask the Virgin Mary to do? Pray for us, clean our room, or make it snow?",
+    "Now you're the teacher! Who is the Virgin Mary? Which sentence goes on the board? She is one of the angels. She is the Mother of God, and our mother. Or, she lived on the moon?",
     "Your class learned it! You're a great teacher.",
     "Let's remember! Five quick questions.",
-    "Great remembering! You can talk to Mary every day. Holy Mary, Mother of God, pray for us! See you next time."
+    "Great remembering! You can talk to the Virgin Mary every day. Holy Mary, Mother of God, pray for us! See you next time."
    ],
    "sources": [
     {
@@ -7305,7 +7305,7 @@
     "“To live in heaven is to be with Christ.” (Catechism 1025)",
     "Heaven is being with God, the Father, the Son, and the Holy Spirit. It is full of love and joy! Nobody is sick there, and nobody is lonely. It is better than anyone can imagine!",
     "What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
-    "Being with God! And who is in heaven with Jesus? All the saints, the angels, and Mary! They are still our family! The Catechism says",
+    "Being with God! And who is in heaven with Jesus? All the saints, the angels, and the Virgin Mary! They are still our family! The Catechism says",
     "“all of us … form one family in Christ” (Catechism 959)",
     "The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And you can ask them to pray for you. Saint Nicholas, pray for us! Saint Lucy, pray for us!",
     "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?",
@@ -8153,7 +8153,7 @@
    "transcript": [
     "Here are two big words. Confirmation! And Chrismation! They are two names for one sacrament. And what a gift it is! The Catechism calls it",
     "“the full outpouring of the Holy Spirit as once granted to the apostles on the day of Pentecost” (Catechism 1302)",
-    "Do you remember Pentecost? The apostles were praying with Mary. Then the Holy Spirit came, with a sound like wind, and with flames like fire! He filled them, and he made them brave. That same Holy Spirit is given to us.",
+    "Do you remember Pentecost? The apostles were praying with the Virgin Mary. Then the Holy Spirit came, with a sound like wind, and with flames like fire! He filled them, and he made them brave. That same Holy Spirit is given to us.",
     "Who is given to us in Confirmation? The angel Gabriel, Saint Nicholas, or the Holy Spirit?",
     "The Holy Spirit! And here is how. We are anointed. That means holy oil is put on us, in the shape of a cross. This holy oil is called chrism, and it smells wonderful! In an Eastern church, the priest says",
     "“The seal of the gift of the Holy Spirit” (Christ – Our Pascha 430)",
@@ -8437,65 +8437,65 @@
     },
     {
      "type": "choice",
-     "q": "Who is the blessed fruit of Mary's womb? King David, the prophet Moses, or her child, Jesus?",
+     "q": "Who is the blessed fruit of the Virgin Mary's womb? King David, the prophet Moses, or her child, Jesus?",
      "choices": [
       "King David",
       "The prophet Moses",
       "Her child, Jesus"
      ],
      "answer": 2,
-     "why": "The next words are Elizabeth's; her baby leaped for joy; the fruit of Mary's womb is Jesus."
+     "why": "The next words are Elizabeth's; her baby leaped for joy; the fruit of the Virgin Mary's womb is Jesus."
     },
     {
      "type": "choice",
-     "q": "What does our mother Mary do for us? She prays for us, she bakes cookies, or she forgets us?",
+     "q": "What does the Virgin Mary do for us? She prays for us, she bakes cookies, or she forgets us?",
      "choices": [
       "She prays for us",
       "She bakes cookies",
       "She forgets us"
      ],
      "answer": 0,
-     "why": "We ask Mary, our mother, to pray for us, now and at the end of our life. We honor her; we adore only God."
+     "why": "We ask the Virgin Mary, our mother, to pray for us, now and at the end of our life. We honor her; we adore only God."
     },
     {
      "type": "choice",
-     "q": "How do Eastern Catholics begin this prayer to Mary? Good night, Rejoice, or Happy birthday?",
+     "q": "How do Eastern Catholics begin this prayer to the Virgin Mary? Good night, Rejoice, or Happy birthday?",
      "choices": [
       "Good night",
       "Rejoice, Mother of God",
       "Happy birthday"
      ],
      "answer": 1,
-     "why": "Eastern Catholics begin with Rejoice; both greet Mary with the angel's words. Some pray it on the Rosary."
+     "why": "Eastern Catholics begin with Rejoice; both greet the Virgin Mary with the angel's words. Some pray it on the Rosary."
     },
     {
      "type": "choice",
-     "q": "True or false? We love Mary, and we adore only God.",
+     "q": "True or false? We love the Virgin Mary, and we adore only God.",
      "choices": [
       "True",
       "False"
      ],
      "answer": 0,
-     "why": "We ask Mary, our mother, to pray for us, now and at the end of our life. We honor her; we adore only God."
+     "why": "We ask the Virgin Mary, our mother, to pray for us, now and at the end of our life. We honor her; we adore only God."
     }
    ],
    "transcript": [
     "Welcome, dear friends! Today we learn a prayer people love all over the world, the Hail Mary! How does it begin? The Catechism says",
     "“the greeting of the angel Gabriel opens this prayer” (Catechism 2676)",
-    "God sent the angel Gabriel to Mary, in the town of Nazareth. Hail is an old word for hello, a hello full of joy! And full of grace means that God filled Mary with his life and his love.",
+    "God sent the angel Gabriel to the Virgin Mary, in the town of Nazareth. Hail is an old word for hello, a hello full of joy! And full of grace means that God filled her with his life and his love.",
     "Who said the first words of the Hail Mary? a king, the angel Gabriel, or a shepherd?",
-    "The angel Gabriel! Then Mary went to the hills, to visit her cousin Elizabeth. The Catechism says",
+    "The angel Gabriel! Then the Virgin Mary went to the hills, to visit her cousin Elizabeth. The Catechism says",
     "“After the angel's greeting, we make Elizabeth's greeting our own.” (Catechism 2676)",
-    "Both of them had a baby growing inside! When Mary said hello, Elizabeth's baby leaped for joy! And Elizabeth said, You are blessed, and your child is blessed! The prayer calls Jesus the fruit of thy womb. A womb is where a baby grows inside its mother.",
-    "Who is the blessed fruit of Mary's womb? King David, the prophet Moses, or her child, Jesus?",
-    "Her child, Jesus! Then we ask Mary to pray for us. The Catechism says",
+    "Both of them had a baby growing inside! When the Virgin Mary said hello, Elizabeth's baby leaped for joy! And Elizabeth said, You are blessed, and your child is blessed! The prayer calls Jesus the fruit of thy womb. A womb is where a baby grows inside its mother.",
+    "Who is the blessed fruit of the Virgin Mary's womb? King David, the prophet Moses, or her child, Jesus?",
+    "Her child, Jesus! Then we ask the Virgin Mary to pray for us. The Catechism says",
     "“she prays for us as she prayed for herself” (Catechism 2677)",
-    "Do you ever ask your mom to pray for you? In the same way, we ask Mary. She is our mother in heaven, close to Jesus. We love her, and we honor her. But we adore only God. Mary prays to God for us every day, even on the last day of our life.",
-    "What does our mother Mary do for us? She prays for us, she bakes cookies, or she forgets us?",
+    "Do you ever ask your mom to pray for you? In the same way, we ask the Virgin Mary. She is our mother in heaven, close to Jesus. We love her, and we honor her. But we adore only God. She prays to God for us every day, even on the last day of our life.",
+    "What does the Virgin Mary do for us? She prays for us, she bakes cookies, or she forgets us?",
     "She prays for us! Roman Catholics say, Hail Mary, and Eastern Catholics say, Rejoice! An Eastern Catholic catechism says",
     "“Rejoice, Mother of God, Virgin Mary, full of grace, the Lord is with you.” (Christ – Our Pascha, Prayers)",
-    "Both ways, we greet Mary as the angel did. Many people pray this prayer on the beads of the Rosary, too.",
-    "How do Eastern Catholics begin this prayer to Mary? Good night, Rejoice, or Happy birthday?",
+    "Both ways, we greet the Virgin Mary as the angel did. Many people pray this prayer on the beads of the Rosary, too.",
+    "How do Eastern Catholics begin this prayer to the Virgin Mary? Good night, Rejoice, or Happy birthday?",
     "Rejoice! Now let's pray the whole Hail Mary, slowly. Pray it with us!",
     "Hail Mary, full of grace, the Lord is with thee.",
     "Blessed art thou among women,",
@@ -8504,7 +8504,7 @@
     "pray for us sinners.",
     "now and at the hour of our death.",
     "Amen.",
-    "Now you're the teacher. What is the Hail Mary? Which sentence goes on the board? It is a song about a bunny. It is a story about a boat. Or, it asks Mary to pray for us?",
+    "Now you're the teacher. What is the Hail Mary? Which sentence goes on the board? It is a song about a bunny. It is a story about a boat. Or, it asks the Virgin Mary to pray for us?",
     "Your class learned it! You're a great teacher.",
     "Let's remember! Four quick questions.",
     "Great remembering! Tonight, pray the Hail Mary with someone you love. See you next time."
@@ -8928,7 +8928,7 @@
     "“It is not good that the man should be alone.” (Catechism 1605)",
     "So God made a woman, called Eve. They were the very first husband and wife! God himself made marriage. A man and a woman give themselves to each other, and they promise to love each other for their whole lives. It is very good!",
     "Who made marriage? A king, a baker, or God?",
-    "God! One day, Jesus and his mother Mary went to a wedding, in a town called Cana. But the wine ran out! Mary told Jesus. He asked the servants to fill six big stone jars with water. And Jesus changed the water into wine! It was his first miracle. A Byzantine wedding prayer says Jesus went there to show",
+    "God! One day, Jesus and his mother, the Virgin Mary, went to a wedding, in a town called Cana. But the wine ran out! She told Jesus. He asked the servants to fill six big stone jars with water. And Jesus changed the water into wine! It was his first miracle. A Byzantine wedding prayer says Jesus went there to show",
     "“how precious marriage is.” (Christ – Our Pascha 474)",
     "Precious means worth very, very much. And Jesus made marriage a sacrament. That means he gives the husband and wife his own help, called grace, so they can love each other the way he loves us.",
     "What did Jesus do at the wedding in Cana? He turned water into wine, He baked a cake, or He built a boat?",
@@ -9101,7 +9101,7 @@
       "A pirate"
      ],
      "answer": 0,
-     "why": "The Rosary is a prayer to God with Mary, remembering Jesus' life. We honor Mary; we adore God alone."
+     "why": "The Rosary is a prayer to God with the Virgin Mary, remembering Jesus' life. We honor the Virgin Mary; we adore God alone."
     },
     {
      "type": "choice",
@@ -9116,14 +9116,14 @@
     },
     {
      "type": "choice",
-     "q": "What are the mysteries? secret codes, moments with Jesus and Mary, or magic tricks?",
+     "q": "What are the mysteries? secret codes, moments with Jesus and the Virgin Mary, or magic tricks?",
      "choices": [
       "Secret codes",
-      "Moments with Jesus and Mary",
+      "Moments with Jesus and the Virgin Mary",
       "Magic tricks"
      ],
      "answer": 1,
-     "why": "The mysteries are moments in the life of Jesus and Mary; joyful, luminous, sorrowful and glorious."
+     "why": "The mysteries are moments in the life of Jesus and the Virgin Mary; joyful, luminous, sorrowful and glorious."
     },
     {
      "type": "choice",
@@ -9134,35 +9134,35 @@
       "Anyone at all"
      ],
      "answer": 2,
-     "why": "Anyone can pray it. It grew in the West; some Eastern Catholics pray it too; the East has its own prayers to Mary, like the Akathist Hymn, sung standing."
+     "why": "Anyone can pray it. It grew in the West; some Eastern Catholics pray it too; the East has its own prayers to the Virgin Mary, like the Akathist Hymn, sung standing."
     },
     {
      "type": "choice",
-     "q": "True or false? We adore God alone, and we honor Mary.",
+     "q": "True or false? We adore God alone, and we honor the Virgin Mary.",
      "choices": [
       "True",
       "False"
      ],
      "answer": 0,
-     "why": "The Rosary is a prayer to God with Mary, remembering Jesus' life. We honor Mary; we adore God alone."
+     "why": "The Rosary is a prayer to God with the Virgin Mary, remembering Jesus' life. We honor the Virgin Mary; we adore God alone."
     }
    ],
    "transcript": [
-    "Hello, dear friends! Today we learn a prayer on beads, the Rosary! We pray it with Mary. The Catechism says",
+    "Hello, dear friends! Today we learn a prayer on beads, the Rosary! We pray it with the Virgin Mary. The Catechism says",
     "“The Church rightly honors the Blessed Virgin with special devotion.” (Catechism 971)",
-    "Devotion is love that we show. Mary watched Jesus grow up, and she kept it all in her heart. In the Rosary, we remember his life with her. We adore God alone, and we honor Mary.",
+    "Devotion is love that we show. The Virgin Mary watched Jesus grow up, and she kept it all in her heart. In the Rosary, we remember his life with her. We adore God alone, and we honor her.",
     "Who do we think about when we pray the Rosary? Jesus, a dragon, or a pirate?",
     "Jesus! Now, how do the beads work? An Eastern Catholic catechism says",
     "“every decade is measured off by the Our Father” (Christ – Our Pascha 695)",
     "We start at the cross, with the Sign of the Cross and the Creed. These beads help us get ready. A big bead is for the Our Father. Now count the Hail Marys with me! One, two, three, four, five, six, seven, eight, nine, ten! That is a decade. Then comes the Glory Be, and we go all the way around, five decades!",
     "How many Hail Marys are in one decade? two, a hundred, or ten?",
-    "Ten! With each decade, we think about a mystery, a moment in the life of Jesus and Mary. The Catechism says",
+    "Ten! With each decade, we think about a mystery, a moment in the life of Jesus and the Virgin Mary. The Catechism says",
     "“Christian prayer tries above all to meditate on the mysteries of Christ” (Catechism 2708)",
-    "To meditate is to think quietly with God. In a joyful mystery, Mary holds her newborn son, Jesus. In a luminous mystery, full of light, John baptizes Jesus in the river. In a sorrowful mystery, Jesus gives his life for us on the cross, because he loves us. And in a glorious mystery, Jesus rises from the dead!",
-    "What are the mysteries? secret codes, moments with Jesus and Mary, or magic tricks?",
+    "To meditate is to think quietly with God. In a joyful mystery, the Virgin Mary holds her newborn son, Jesus. In a luminous mystery, full of light, John baptizes Jesus in the river. In a sorrowful mystery, Jesus gives his life for us on the cross, because he loves us. And in a glorious mystery, Jesus rises from the dead!",
+    "What are the mysteries? secret codes, moments with Jesus and the Virgin Mary, or magic tricks?",
     "That's right! Who can pray it? An Eastern Catholic catechism calls it",
     "“a pious form of prayer to God, easy and accessible to all.” (Christ – Our Pascha 695)",
-    "Children, parents, and grandparents pray it, together or alone. Christians in the West began this prayer, and some Eastern Catholics also pray it. The East has its own beloved prayers to Mary, like a hymn called the Akathist. People stand and sing, Rejoice, holy Mary!",
+    "Children, parents, and grandparents pray it, together or alone. Christians in the West began this prayer, and some Eastern Catholics also pray it. The East has its own beloved prayers to the Virgin Mary, like a hymn called the Akathist. People stand and sing to her, Rejoice!",
     "Who can pray the Rosary? only kings, only grandmothers, or anyone at all?",
     "Now let's pray one Hail Mary, slowly. Pray it with us!",
     "Hail Mary, full of grace, the Lord is with thee.",
@@ -9172,7 +9172,7 @@
     "pray for us sinners.",
     "now and at the hour of our death.",
     "Amen.",
-    "Now you're the teacher. Which sentence goes on the board? The Rosary is a necklace. The Rosary is a prayer with Mary. Or, the Rosary is a game?",
+    "Now you're the teacher. Which sentence goes on the board? The Rosary is a necklace. The Rosary is a prayer with the Virgin Mary. Or, the Rosary is a game?",
     "Your class learned it! You are a wonderful teacher.",
     "Let's remember! Four quick questions.",
     "Great remembering! Tonight, you can pray a decade with your family. See you next time!"
@@ -9802,7 +9802,7 @@
     "Why did people make the stations close to home? Jerusalem was far away, they lost a sheep, or it was raining?",
     "Yes! And who helped Jesus on the way? The Catechism says",
     "“Christ invites his disciples to follow him by taking up their cross” (Catechism 1506)",
-    "Look, Jesus carries his cross. His Mother, Mary, comes to meet him. She stays close to him. Then Simon of Cyrene comes, and he carries the cross with Jesus. The Bible tells us about Simon. And here is Veronica! She wipes the face of Jesus with her veil. She is not in the Bible. Christians have told her story for a very long time.",
+    "Look, Jesus carries his cross. His Mother, the Virgin Mary, comes to meet him. She stays close to him. Then Simon of Cyrene comes, and he carries the cross with Jesus. The Bible tells us about Simon. And here is Veronica! She wipes the face of Jesus with her veil. She is not in the Bible. Christians have told her story for a very long time.",
     "Who carried the cross with Jesus? Goliath, a king, or Simon of Cyrene?",
     "Simon! So why do we pray the Stations? An Eastern Catholic catechism says",
     "“The Cross is the sign of Christ's victory over sin and death, the manifestation of God's love for us.” (Christ – Our Pascha 641)",
@@ -9908,7 +9908,7 @@
     }
    ],
    "transcript": [
-    "Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem. Jesus had gone up to heaven, and his friends were waiting. About his mother Mary, the Catechism says",
+    "Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem. Jesus had gone up to heaven, and his friends were waiting. About his mother, the Virgin Mary, the Catechism says",
     "“she was present with the Twelve, who with one accord devoted themselves to prayer” (Catechism 726)",
     "They all prayed together with one heart, the apostles and the Virgin Mary, the mother of Jesus. Jesus had told them to wait in the city, because he would send them the Holy Spirit.",
     "What did they do while they waited? They went fishing, they prayed together, or they went to sleep?",

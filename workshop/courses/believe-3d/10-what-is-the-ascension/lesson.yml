@@ -192,7 +192,7 @@ sections:
   - id: explain-3
     say: >-
       Jesus will come back! Nobody knows the day, but everyone will see him. So his friends went home full of joy. They
-      prayed together with Mary, his mother, and waited for the Holy Spirit.
+      prayed together with the Virgin Mary, his mother, and waited for the Holy Spirit.
     cues:
       - { at: So his friends, camera: angels, peter-h: hands-back, philip-h: { pose: stand, head: right }, james-h: stand }
       - { at: They prayed, peter-h: pray-standing, philip-h: { pose: pray-standing, head: down }, james-h: pray-standing, mary-h: { pose: pray, head: down } }
@@ -309,7 +309,7 @@ claims:
       - { from: cop, cite: Christ – Our Pascha 236, text: "blessing them, he withdrew from them and was carried up into heaven." }
       - { from: brief, cite: CCC 665, text: "Christ's Ascension marks the definitive entrance of Jesus' humanity into God's heavenly domain" }
     note: The Mount of Olives and the cloud are Acts 1:9-12; Luke 24:50 says "as far as Bethany", on the same hill.
-  - says: The angels promised he will come again; the apostles went home with joy and prayed with Mary, waiting for the Holy Spirit.
+  - says: The angels promised he will come again; the apostles went home with joy and prayed with the Virgin Mary, waiting for the Holy Spirit.
     in: [lead-3, quote-3, explain-3, promise]
     quotes:
       - { from: cop, cite: Christ – Our Pascha 238, text: "will come in the same way as you saw him go into heaven" }

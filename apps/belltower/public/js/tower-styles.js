@@ -251,7 +251,7 @@ export const TOWER_STYLES = [
   {
     id: "christmas", category: "towerStyle", name: "Christmas", short: "Christmas", icon: "🎄", goal: { title: "Christmas Ringer", text: "Finish 15 hymns", stat: "hymns", target: 15 },
     season: christmasSeason, swatch: "linear-gradient(145deg, #b3262e 0%, #2f8a4c 52%, #f0c246 100%)",
-    blurb: "A gold star over the tower, green garlands with red bows, a snowy roof and the crib with Mary, Joseph and the Baby at the door. Opens by itself from St. Nicholas Day to Epiphany.",
+    blurb: "A gold star over the tower, green garlands with red bows, a snowy roof and the crib with the Virgin Mary, Joseph and the Baby at the door. Opens by itself from St. Nicholas Day to Epiphany.",
     say: "Christmas! A star over the tower and the crib at the door.",
     pal: { wallC: ["#d8d0c0", 0.2], roof: ["#9a2a30", 0.8], ground: "#e8eef0", trees: "#2f8a4c", town: { roofs: ["#b3262e", "#2f6b3a", "#c8453a"] } },
     sky: sky("linear-gradient(#1d3a6a,#4a6aa8 60%,#c8d4ec)", dots(71, 24, "rgb(255 255 255 / .95)", 2.6, { top: 0, bottom: 75 }), { eastern: "linear-gradient(#1d2a6a,#5a4a98 45%,#c8789a 80%,#f2b894)" }),

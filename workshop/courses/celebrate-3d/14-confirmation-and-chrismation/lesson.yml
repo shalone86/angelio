@@ -105,7 +105,7 @@ sections:
 
   - id: explain-1
     say: >-
-      Do you remember Pentecost? The apostles were praying with Mary. Then the Holy Spirit came, with a sound like wind, and with flames like fire! He filled them, and he made them brave. That same Holy Spirit is given to us.
+      Do you remember Pentecost? The apostles were praying with the Virgin Mary. Then the Holy Spirit came, with a sound like wind, and with flames like fire! He filled them, and he made them brave. That same Holy Spirit is given to us.
     cues:
       - { at: 0, go: room, camera: wide }
       - { at: Then the Holy, light: spirit.wind, andrew: { head: right }, thomas: { pose: stand, head: up-right }, matthew: { head: up-left } }

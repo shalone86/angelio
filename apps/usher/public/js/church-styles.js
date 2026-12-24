@@ -32,8 +32,8 @@ export const CHURCH_STYLES = [
     tile: { wall: "#ecd8b0", extra: (T) => T.sheaf(20, 26) + T.sheaf(76, 26) + T.pumpkin(28, 41) + T.pumpkin(68, 41, 2.6, "#d86a1a") + T.pumpkin(16, 86, 4.4) + T.pumpkin(80, 88, 3.4, "#d86a1a") + [[40, 6], [58, 12], [30, 18], [72, 8]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.7" fill="${["#e8832a", "#c8262f", "#e8c85a"][i % 3]}"/>`).join("") + T.banner(48, 3, 6, 12, "#9a472a", "#e8c85a", "x") },
   },
   {
-    id: "marian", name: "Marian Blue", short: "Marian", icon: "🌹", goal: { title: "Mary's Month", text: "Earn 2 stars on Divine Liturgy", stage: "liturgy", stars: 2 },
-    swatch: sw("#4fa8ee", "#ffffff", "#d83b5c"), blurb: "Bright sky blue and white: Mary's statue with roses at her feet, blue banners with white stars, white and blue bows on the pews.", say: "Marian Blue! Sky blue and white, with roses for Mary.",
+    id: "marian", name: "Marian Blue", short: "Marian", icon: "🌹", goal: { title: "The Virgin Mary's Month", text: "Earn 2 stars on Divine Liturgy", stage: "liturgy", stars: 2 },
+    swatch: sw("#4fa8ee", "#ffffff", "#d83b5c"), blurb: "Bright sky blue and white: the Virgin Mary's statue with roses at her feet, blue banners with white stars, white and blue bows on the pews.", say: "Marian Blue! Sky blue and white, with roses for the Virgin Mary.",
     tile: { wall: "#d6ebfc", floor: ["#e8f2fb", "#cfe3f4"], rug: "#4fa8ee", glass: ["#4fa8ee", "#ffffff"], extra: (T) => T.banner(10, 4, 9, 22, "#4fa8ee", "#fff", "star") + T.banner(86, 4, 9, 22, "#4fa8ee", "#fff", "star") + [[26, 8], [70, 6], [40, 14], [58, 12]].map(([x, y]) => C(x, y, 1.1, "#fff")).join("") + mary(23, 41) + mary(73, 41) + T.flowers(12, 41, ["#d83b5c", "#f4a6c0", "#fff"], 7, 5) + T.flowers(84, 41, ["#d83b5c", "#f4a6c0", "#fff"], 7, 5) + T.flowers(18, 88, ["#d83b5c", "#f4a6c0", "#fff"], 8, 6) + T.flowers(78, 88, ["#d83b5c", "#f4a6c0", "#fff"], 8, 6) + T.bow(36, 58, "#4fa8ee", "#fff") + T.bow(60, 58, "#fff", "#4fa8ee") + T.bow(30, 74, "#fff", "#4fa8ee") + T.bow(66, 74, "#4fa8ee", "#fff") },
   },
   {

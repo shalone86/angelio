@@ -77,7 +77,7 @@ videos:
         - {slug: st-michael-idle, label: Saint Michael, note: "Armor, wings, shield and sword, defender against Satan (shared with What Are Angels?)"}
         - {slug: st-gabriel-idle, label: Saint Gabriel, note: "White/gold robe, wings, holding a lily or scroll as God's messenger"}
         - {slug: st-raphael-idle, label: Saint Raphael, note: "Traveler's cloak, wings, walking staff, healer and guide to Tobias"}
-        - {slug: mary-idle, label: Mary, note: "At the Annunciation when Gabriel visits (shared with What Is Christmas?)"}
+        - {slug: mary-idle, label: The Virgin Mary, note: "At the Annunciation when Gabriel visits (shared with What Is Christmas?)"}
         - {slug: tobias-walk, label: Young Tobias, note: "Boy traveler walking alongside Saint Raphael"}
       props:
         - {slug: dragon-serpent, label: Dragon, note: "Defeated by Saint Michael (shared with What Are Angels?)"}
@@ -199,7 +199,7 @@ videos:
         - {slug: priest-mass-idle, label: Priest at Mass, note: "Bowing at the name of Jesus and the Trinity"}
       props:
         - {slug: church-roman-tabernacle, label: Tabernacle, note: "Where Jesus is present in the Eucharist; we genuflect here (also on Candle Rack checklist)"}
-        - {slug: church-roman-mary, label: Mary statue, note: "Example of sacred statues in churches (also on Candle Rack checklist)"}
+        - {slug: church-roman-mary, label: Statue of the Virgin Mary, note: "Example of sacred statues in churches (also on Candle Rack checklist)"}
         - {slug: church-roman-crucifix, label: Crucifix, note: "Reminder of Christ's sacrifice (also on Candle Rack checklist)"}
         - {slug: icon-frame, label: Icon / sacred painting, note: "Lifts our minds to heaven (shared with Inside a Byzantine Church)"}
         - {slug: church-sanctuary-lamp, label: Sanctuary lamp, note: "Red lamp showing Jesus is in the tabernacle (also on Candle Rack checklist)"}
@@ -402,7 +402,7 @@ videos:
     voxels:
       characters:
         - {slug: jesus-cross, label: Jesus carrying the cross, note: "Walking the Via Dolorosa (Stations 2–9)"}
-        - {slug: mary-idle, label: Mary, note: "Station 4: Jesus meets his mother (shared with What Is Christmas?)"}
+        - {slug: mary-idle, label: The Virgin Mary, note: "Station 4: Jesus meets his mother (shared with What Is Christmas?)"}
         - {slug: simon-cyrene-walk, label: Simon of Cyrene, note: "Station 5: helping Jesus carry the cross"}
         - {slug: st-veronica-idle, label: Saint Veronica, note: "Station 6: wiping the face of Jesus with a cloth"}
         - {slug: roman-soldier-idle, label: Roman soldier, note: "Stations 1, 10 & 11 (shared with Jesus Is Risen!)"}

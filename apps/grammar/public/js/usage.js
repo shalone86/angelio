@@ -11,7 +11,7 @@ const AN = ["An", "A"], an = ["an", "a"];
 export const BANK_A_AN = [
   item("I ate _____ apple at lunch.", "an", an, vowel("apple")),
   item("We saw _____ dog at the park.", "a", an, conson("dog")),
-  item("_____ angel told Mary the good news.", "An", AN, vowel("angel")),
+  item("_____ angel told the Virgin Mary the good news.", "An", AN, vowel("angel")),
   item("Mom packed _____ orange for me.", "an", an, vowel("orange")),
   item("There is _____ owl in the tall tree.", "an", an, vowel("owl")),
   item("Ben has _____ red kite.", "a", an, conson("red")),

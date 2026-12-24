@@ -7,7 +7,7 @@ status: reviewed
 course: pray-3d
 number: 5
 excerpt: >-
-  Where the words of the Hail Mary come from, what they mean, and how we ask Mary to pray for us. Then we pray it together, slowly. For kids.
+  Where the words of the Hail Mary come from, what they mean, and how we ask the Virgin Mary to pray for us. Then we pray it together, slowly. For kids.
 watch_id: the-hail-mary
 kits: [believe, places-bible, places-world, christmas, after-christmas, latin, the-cross, east, town, places, ascension, pentecost, life-of-jesus, how-we-live, mercy, mary, heaven-home, how-we-pray, what-is-prayer, hail-mary]
 kicker: How We Pray · Lesson 5
@@ -109,8 +109,8 @@ sections:
 
   - id: explain-1
     say: >-
-      God sent the angel Gabriel to Mary, in the town of Nazareth. Hail is an old word for hello, a hello full of joy!
-      And full of grace means that God filled Mary with his life and his love.
+      God sent the angel Gabriel to the Virgin Mary, in the town of Nazareth. Hail is an old word for hello, a hello full of joy!
+      And full of grace means that God filled her with his life and his love.
     cues:
       - { at: 0, go: nazareth, camera: wide, mary-n: { head: right } }
       - { at: Hail is, camera: greet }
@@ -130,10 +130,10 @@ sections:
 
   # 2. Elizabeth's words
   - id: lead-2
-    say: The angel Gabriel! Then Mary went to the hills, to visit her cousin Elizabeth. The Catechism says
+    say: The angel Gabriel! Then the Virgin Mary went to the hills, to visit her cousin Elizabeth. The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, sister: stand, kid: stand }
-      - { at: Then Mary, go: hills, camera: wide, mary-v: { walk: mary } }
+      - { at: Then the Virgin, go: hills, camera: wide, mary-v: { walk: mary } }
 
   - id: quote-2
     say: After the angel's greeting, we make Elizabeth's greeting our own.
@@ -144,7 +144,7 @@ sections:
 
   - id: explain-2
     say: >-
-      Both of them had a baby growing inside! When Mary said hello, Elizabeth's baby leaped for joy! And Elizabeth said, You are blessed, and your child is blessed!
+      Both of them had a baby growing inside! When the Virgin Mary said hello, Elizabeth's baby leaped for joy! And Elizabeth said, You are blessed, and your child is blessed!
       The prayer calls Jesus the fruit of thy womb. A womb is where a baby grows inside its mother.
     cues:
       - { at: 0, camera: wide, zechariah: hands-back }
@@ -154,20 +154,20 @@ sections:
       - { at: A womb, sister: point }
 
   - id: fruit-q
-    say: "Who is the blessed fruit of Mary's womb? King David, the prophet Moses, or her child, Jesus?"
+    say: "Who is the blessed fruit of the Virgin Mary's womb? King David, the prophet Moses, or her child, Jesus?"
     ask:
       choose:
         - { text: "King David", say: "King David" }
         - { text: "The prophet Moses", say: "the prophet Moses" }
         - { text: "Her child, Jesus", say: "her child, Jesus" }
       answer: 3
-      recap: { say: "Who is the blessed fruit of Mary's womb? King David, the prophet Moses, or her child, Jesus?", q: "Who is the blessed fruit of Mary's womb?", cues: [{ at: 0, sister: hands-back, kid: hands-back }, { at: the prophet, s2: think }] }
+      recap: { say: "Who is the blessed fruit of the Virgin Mary's womb? King David, the prophet Moses, or her child, Jesus?", q: "Who is the blessed fruit of the Virgin Mary's womb?", cues: [{ at: 0, sister: hands-back, kid: hands-back }, { at: the prophet, s2: think }] }
     cues:
       - { at: 0, go: home, camera: answers, sister: hands-back, kid: stand }
 
   # 3. We ask Mary to pray for us
   - id: lead-3
-    say: Her child, Jesus! Then we ask Mary to pray for us. The Catechism says
+    say: Her child, Jesus! Then we ask the Virgin Mary to pray for us. The Catechism says
     cues:
       - { at: 0, go: home, camera: talk, sister: stand, kid: stand }
       - { at: The Catechism, sister: point }
@@ -181,22 +181,22 @@ sections:
 
   - id: explain-3
     say: >-
-      Do you ever ask your mom to pray for you? In the same way, we ask Mary. She is our mother in heaven, close to Jesus. We love her, and we honor her.
-      But we adore only God. Mary prays to God for us every day, even on the last day of our life.
+      Do you ever ask your mom to pray for you? In the same way, we ask the Virgin Mary. She is our mother in heaven, close to Jesus. We love her, and we honor her.
+      But we adore only God. She prays to God for us every day, even on the last day of our life.
     cues:
       - { at: 0, go: corner, camera: ask, girl-c: { head: [0.16, 0.2] }, mom-c: { head: [-0.14, -0.15] } }
       - { at: In the same, go: heaven, camera: all, light: garden.glory }
-      - { at: Mary prays, camera: mary, ease: 0.01, hide: [perpetua-g, bakhita-g, chrysostom-g, john-paul-g] }
+      - { at: She prays to God, camera: mary, ease: 0.01, hide: [perpetua-g, bakhita-g, chrysostom-g, john-paul-g] }
 
   - id: pray-q
-    say: "What does our mother Mary do for us? She prays for us, she bakes cookies, or she forgets us?"
+    say: "What does the Virgin Mary do for us? She prays for us, she bakes cookies, or she forgets us?"
     ask:
       choose:
         - { text: "She prays for us", say: "She prays for us" }
         - { text: "She bakes cookies", say: "she bakes cookies" }
         - { text: "She forgets us", say: "she forgets us" }
       answer: 1
-      recap: { say: "What does our mother Mary do for us? She prays for us, she bakes cookies, or she forgets us?", q: "What does our mother Mary do for us?", cues: [{ at: 0, sister: stand, kid: think }, { at: she bakes, s1: think }] }
+      recap: { say: "What does the Virgin Mary do for us? She prays for us, she bakes cookies, or she forgets us?", q: "What does the Virgin Mary do for us?", cues: [{ at: 0, sister: stand, kid: think }, { at: she bakes, s1: think }] }
     cues:
       - { at: 0, go: home, camera: answers, sister: stand, kid: hands-back }
 
@@ -216,12 +216,12 @@ sections:
       - { at: end, card: none }
 
   - id: explain-4
-    say: Both ways, we greet Mary as the angel did. Many people pray this prayer on the beads of the Rosary, too.
+    say: Both ways, we greet the Virgin Mary as the angel did. Many people pray this prayer on the beads of the Rosary, too.
     cues:
       - { at: 0, go: honor, camera: people }
 
   - id: rejoice-q
-    say: "How do Eastern Catholics begin this prayer to Mary? Good night, Rejoice, or Happy birthday?"
+    say: "How do Eastern Catholics begin this prayer to the Virgin Mary? Good night, Rejoice, or Happy birthday?"
     ask:
       choose:
         - { text: "Good night", say: "Good night" }
@@ -269,18 +269,18 @@ sections:
 
   - id: teach
     say: >-
-      Now you're the teacher. What is the Hail Mary? Which sentence goes on the board? It is a song about a bunny. It is a story about a boat. Or, it asks Mary to pray for us?
+      Now you're the teacher. What is the Hail Mary? Which sentence goes on the board? It is a song about a bunny. It is a story about a boat. Or, it asks the Virgin Mary to pray for us?
     ask:
       choose:
         - { text: "It is a song about a bunny.", say: "It is a song about a bunny" }
         - { text: "It is a story about a boat.", say: "It is a story about a boat" }
-        - { text: "It asks Mary to pray for us.", say: "it asks Mary to pray for us" }
+        - { text: "It asks the Virgin Mary to pray for us.", say: "it asks the Virgin Mary to pray for us" }
       answer: 3
       write: board
       hold: 4
       recap:
-        say: "True or false? We love Mary, and we adore only God."
-        q: "True or false? We love Mary, and we adore only God."
+        say: "True or false? We love the Virgin Mary, and we adore only God."
+        q: "True or false? We love the Virgin Mary, and we adore only God."
         choose: ["True", "False"]
         answer: 1
         cues: [{ at: 0, sister: think, kid: hands-back }, { at: only God, sister: stand, s1: hands-back }]
@@ -325,20 +325,20 @@ claims:
       - { from: hail, cite: CCC 2676, text: "the greeting of the angel Gabriel opens this prayer." }
       - { from: hail, cite: CCC 2676, text: "the grace with which she is filled is the presence of him who is the source of all grace." }
     note: Luke 1:26-28, told in our own words.
-  - says: The next words are Elizabeth's; her baby leaped for joy; the fruit of Mary's womb is Jesus.
+  - says: The next words are Elizabeth's; her baby leaped for joy; the fruit of the Virgin Mary's womb is Jesus.
     in: [lead-2, quote-2, explain-2, fruit-q, pray-2, pray-3]
     quotes:
       - { from: hail, cite: CCC 2676, text: "After the angel's greeting, we make Elizabeth's greeting our own." }
       - { from: hail, cite: CCC 2676, text: 'Jesus, the "fruit of thy womb."' }
     note: Luke 1:39-45, told in our own words. Luke calls Elizabeth Mary's kinswoman; "cousin" is the customary word.
-  - says: We ask Mary, our mother, to pray for us, now and at the end of our life. We honor her; we adore only God.
+  - says: We ask the Virgin Mary, our mother, to pray for us, now and at the end of our life. We honor her; we adore only God.
     in: [lead-3, quote-3, explain-3, pray-q, pray-4, pray-5, pray-6, teach]
     quotes:
       - { from: hail, cite: CCC 2677, text: "Mary is Mother of God and our mother" }
       - { from: hail, cite: CCC 2677, text: "she prays for us as she prayed for herself" }
       - { from: hail, cite: CCC 2677, text: "May she welcome us as our mother at the hour of our passing" }
       - { from: mother, cite: CCC 971, text: "differs essentially from the adoration which is given to the incarnate Word and equally to the Father and the Holy Spirit" }
-  - says: Eastern Catholics begin with Rejoice; both greet Mary with the angel's words. Some pray it on the Rosary.
+  - says: Eastern Catholics begin with Rejoice; both greet the Virgin Mary with the angel's words. Some pray it on the Rosary.
     in: [lead-4, quote-4, explain-4, rejoice-q]
     quotes:
       - { from: cop, cite: "Christ – Our Pascha, Prayers to the Most Holy Mother of God", text: "Rejoice, Mother of God, Virgin Mary, full of grace, the Lord is with you." }
