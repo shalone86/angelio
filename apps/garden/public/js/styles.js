@@ -247,7 +247,7 @@ export const STYLES = [
     say: "Easter Morning! Tulips, painted eggs and a little lamb.",
   },
   {
-    id: "mary", category: "gardenStyle", name: "The Virgin Mary's Garden", short: "Virgin Mary's Garden", icon: "💙",
+    id: "mary", category: "gardenStyle", name: "The Virgin Mary's Garden", short: "Marian Garden", icon: "💙",
     outfit: { robe: "#3f6fc0", apron: "#ffffff", trim: "#8ec5f8", hat: "#ffffff" },
     day: { grass: "#6cb060", dirt: "#d8ccb4", stone: "#ebe4d6", stoneDk: "#d0c6b2", bedWood: "#806046", planter: "#d8d0c0", awningA: "#ffffff", awningB: "#3f6fc0" },
     night: { grass: "#233632", dirt: "#625c50", stone: "#7c7770", stoneDk: "#635e58", bedWood: "#5a4433", planter: "#6e6a62", awningA: "#d8d8de", awningB: "#2d4f8c" },
