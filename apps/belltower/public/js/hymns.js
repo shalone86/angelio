@@ -974,6 +974,23 @@ export const HYMNS = [
       { n: "sol,:.5 la,:.5 do:.5 mi:1 mi:.5 mi:1 mi:.5 fa:.5 sol:.5 mi:.5 re:.5 do:1.5", w: "And we should take care of His _ cre- a- tion _" },
     ]),
   },
+  {
+    // His own song, words exactly as he sings them. The notes were worked out from his recording (the song on Watch & Sing):
+    // A major, 90 beats a minute, one bar a line. "That", "Into" and "We" come in early, so the line before them is cut short.
+    // On the recording all of this is sung twice; the first two lines, which also end the song, begin the chorus.
+    id: "jesus-teaches-god-is-love", title: "Jesus Teaches God Is Love", tune: "JESUS TEACHES GOD IS LOVE",
+    credit: "Words and music: Shalone Cason.", bpm: 90, seasons: null, songbook: true, catechism: true,
+    lines: turns([
+      { label: "Chorus", n: "mi:.5 mi:.5 sol:.75 sol:.75 la:1.5", to: "mi:.5 mi:.5 sol:.75 sol:.75 la:1", w: "Je- sus teach- es us" },
+      { n: "la:.5 la:1.5 sol:.5 mi:.5 ti,:1", to: "la:.5 la:1.5 sol:.5 mi:.5 ti,:1.5", w: "That God is love _" },
+      { n: "mi:.5 mi:.5 sol:1.5 la:1.5", to: "mi:.5 mi:.5 sol:1.5 la:.5", w: "Je- sus brings us" },
+      { n: "la:.5 la:.5 la:1 la:.5 sol:.5 mi:1", to: "la:.5 la:.5 la:1 la:.5 sol:.5 mi:2", w: "In- to God's fam- i- ly" },
+      { label: "Verse", n: "la:.5 la:.5 ti:.5 la:.5 do':2", to: "la:.5 la:.5 ti:.5 la:.5 do':1.5", w: "When we go to church" },
+      { n: "la:.5 la:1 sol:1 mi:1.5", to: "la:.5 la:1 sol:1 mi:2", w: "We wor- ship God" },
+      { n: "la:.5 la:.5 ti:.5 la:.5 do':1 la:1", w: "Go to church on Sun- day" },
+      { n: "la:.5 la:.5 sol:1 mi:2", w: "And on these days" },
+    ]),
+  },
 ];
 
 // Tunes from the plan that wait for a note-for-note check against a printed source before they ring here.

@@ -328,5 +328,12 @@ export const HYMN_CARDS = [
    ["#e5484d", 25.6, 7.8, 35],
    ["#4b5fd1", 35.3, 17.6, 49],
    ["#f2c230", 54.9, 37.1, 21]]
+ },
+ { "id": "jesus-teaches-god-is-love", "title": "Jesus Teaches God Is Love", "kind": "catechism", "seasons": [], "slavonic": false, "first": "Jesus teaches us", "notes": [
+   ["#f2c230", 6, 9, 51.8],
+   ["#f2c230", 17, 9, 51.8],
+   ["#2a9fd6", 28, 14.5, 37.8],
+   ["#2a9fd6", 44.5, 14.5, 37.8],
+   ["#4b5fd1", 61, 31, 30.8]]
  }
 ];
