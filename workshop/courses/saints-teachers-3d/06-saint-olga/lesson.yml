@@ -35,7 +35,7 @@ thumb:
 stage:
   set: kyiv-hill
   cast:
-    olga: { body: woman, figure: saint-olga-idle, mark: olga, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+    olga: { body: woman, figure: saint-olga-idle, head: false, mark: olga-home, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
     little-son: { body: child, figure: child-idle, mark: son, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8503a", shoes: "#5a3b26" } }
     war-1: { body: man, figure: rus-warrior-idle, mark: w1, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
     war-2: { body: man, figure: rus-warrior-idle, mark: w2, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0" } }
@@ -54,7 +54,7 @@ stage:
     later:
       set: kyiv-hill
       cast:
-        olga-2: { body: woman, figure: saint-olga-idle, mark: olga-talk, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        olga-2: { body: woman, figure: saint-olga-idle, head: false, mark: olga-talk, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
         son-2: { body: man, figure: rus-warrior-idle, mark: son-talk, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
         town-3: { body: man-beard, figure: man-beard-idle, mark: p3, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#7a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
         town-4: { body: woman, figure: woman-veil-idle, mark: p4, recolor: { "#f4efe6": "#8ab0c8" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
@@ -73,7 +73,7 @@ stage:
       set: martyrs-heaven
       cast:
         jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        olga-h: { body: woman, figure: saint-olga-idle, mark: martyr, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        olga-h: { body: woman, figure: saint-olga-idle, head: false, mark: martyr, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
         vladimir-h: { body: man-beard, figure: saint-vladimir-idle, mark: h1, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
@@ -102,10 +102,10 @@ sections:
       Long ago, in the city of Kyiv, high above a great river, there lived a princess named Olga. When her husband died, their son was only a little boy. He was too young to rule! So Olga ruled the whole land for him. Olga was strong, and she was smart. But she could be hard and fierce, too. She did not know Jesus yet.
     cues:
       - { at: 0, camera: wide, card: none, war-1: hands-back, war-2: hands-back }
-      - { at: When her husband, camera: near, olga: { head: right }, little-son: { head: left } }
+      - { at: When her husband, camera: near, little-son: { head: left } }
       - { at: So Olga ruled, camera: wide, olga: hold-wide }
-      - { at: But she could, camera: near, olga: arms-crossed }
-      - { at: She did not, olga: think }
+      - { at: But she could, camera: near, olga: hands-back }
+      - { at: She did not, olga: stand }
 
   - id: rule-q
     say: "Why did Olga rule the land? Her son was too young, she won a race, or she found a crown?"
