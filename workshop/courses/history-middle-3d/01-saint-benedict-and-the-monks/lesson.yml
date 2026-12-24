@@ -49,7 +49,6 @@ stage:
         benedict-r: { body: man, figure: saint-benedict-young-idle, mark: peter, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" } }
         rome-1: { body: man-beard, figure: joseph-idle, mark: r1, recolor: { "#b8863b": "#8a3a5a", "#3f6b4a": "#e8dcc0" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
         rome-2: { body: woman, figure: woman-veil-idle, mark: r2, recolor: { "#f4efe6": "#e0a040" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#3f7a8a", belt: "#e2b444", shoes: "#5a4030" } }
-        rome-3: { body: man, figure: athanasius-idle, mark: r3, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#e8c0a0" } }
         rome-4: { body: woman, figure: woman-veil-idle, mark: r4, recolor: { "#f4efe6": "#c85a6a" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#e8dcc0", belt: "#7a3a2a", shoes: "#5a4030" } }
     cave:
       set: benedict-cave
@@ -106,12 +105,12 @@ sections:
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: About fifteen, camera: talk, grandpa: stand, kid: stand }
-      - { at: He went to school, go: rome, camera: wide, benedict-r: hands-back, rome-3: arms-crossed, rome-1: hands-back }
+      - { at: He went to school, go: rome, camera: wide, benedict-r: hands-back, rome-1: hands-back }
       - { at: So he left, benedict-r: { walk: paul-in, speed: 1.1 } }
-      - { at: he lived, go: cave, camera: wide, romanus: hold-out }
+      - { at: he lived, go: cave, camera: wide, romanus: hold-low }
       - { at: A kind monk, light: cave.bread }
-      - { at: Ding, benedict-c: { walk: take, speed: 1.1, pose: hold-out } }
-      - { at: Later Benedict, camera: card, ease: 5, holds: { loaf: benedict-c } }
+      - { at: Ding, camera: card, ease: 4.5, benedict-c: { walk: take, speed: 1.1, pose: stand } }
+      - { at: Later Benedict, holds: { loaf: benedict-c }, benedict-c: hold-out }
 
   - id: quote-1
     say: "incline the ear of your heart."
