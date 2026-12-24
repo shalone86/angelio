@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (856)
+## Characters (857)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -334,7 +334,7 @@ lesson wants it and uses a stand-in until it's made.
 - `jesus-crucified`: Jesus on the cross (bruised) (voxel variation; Lesson: Saint John, Jesus' Friend (saints-3d), Lesson: Saint Mary Magdalene, Who Told the Apostles (saints-3d), Lesson: The Rosary (pray-3d), Lesson: The Stations of the Cross (pray-3d), Lesson: What Is Holy Week? (celebrate-3d), Lesson: Who Is the Virgin Mary? (believe-3d), Lesson: Why Did Jesus Die on the Cross? (believe-3d), Sticker World, Voxel Diorama)
 - `jesus-idle`: Jesus (voxel variation; Lesson: Bishops, Priests and Deacons (celebrate-3d), Lesson: Jesus' Life and Miracles (believe-3d), Lesson: Saint Andrew, the First-Called (saints-3d), Lesson: Saint James, the Pilgrims' Friend (saints-3d), Lesson: Saint John, Jesus' Friend (saints-3d), Lesson: Saint Martha, Who Welcomed Jesus (saints-3d), Lesson: Saint Mary Magdalene, Who Told the Apostles (saints-3d), Lesson: Saint Thomas, Who Believed (saints-3d), Lesson: Saints Peter and Paul in Rome (history-3d), Lesson: The Jesus Prayer (pray-3d), Lesson: The Rosary (pray-3d), Lesson: The Sign of the Cross (pray-3d), Lesson: The Two Great Commandments (live-3d), Lesson: Ways to Pray (pray-3d), Lesson: What Are the Works of Mercy? (live-3d), Lesson: What Is Advent? (celebrate), Lesson: What Is Christmas? (celebrate), Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Lent? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is the Church? (believe-3d), Lesson: What Is the Eucharist? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d), Lesson: Who Is the Holy Spirit? (believe-3d), Lesson: Why Are There Sinners in the Church? (believe-3d), Lesson: Why Did Jesus Die on the Cross? (believe-3d), Voxel Diorama)
 - `jesus-kneeling-idle`: Jesus kneeling (washing feet) (voxel variation; Lesson: What Is Holy Week? (celebrate-3d))
-- `jesus-riding-idle`: Jesus riding (Palm Sunday) (voxel variation; Lesson: Saint Dunstan, Who Made the Bells (saints-teachers-3d), Lesson: What Is Holy Week? (celebrate-3d))
+- `jesus-riding-idle`: Jesus riding (Palm Sunday) (voxel variation; Lesson: What Is Holy Week? (celebrate-3d))
 - `jesus-riding-walk`: Jesus riding, moving (voxel variation; not used yet)
 - `jesus-risen`: Risen Jesus (not made yet; Sticker World, Voxel Diorama)
 - `jesus-risen-idle`: Jesus risen (all white) (voxel variation; Lesson: Jesus Is Risen! (believe-3d), Lesson: Saint Brigid, Who Gave Everything Away (saints-teachers-3d), Lesson: Saint Cecilia, Who Sang to God (saints-martyrs-3d), Lesson: Saint Dunstan, Who Made the Bells (saints-teachers-3d), Lesson: Saint George the Brave (saints-martyrs-3d), Lesson: Saint Ignatius and the Seven Letters (saints-martyrs-3d), Lesson: Saint John of the Golden Mouth (saints-teachers-3d), Lesson: Saint Lawrence and the Treasure (saints-martyrs-3d), Lesson: Saint Lucy, a Light for Jesus (saints-martyrs-3d), Lesson: Saint Macrina, the Big Sister (saints-teachers-3d), Lesson: Saint Martin and the Cloak (saints-teachers-3d), Lesson: Saint Mary Magdalene, Who Told the Apostles (saints-3d), Lesson: Saint Olga, the Princess Who Prayed (saints-teachers-3d), Lesson: Saint Paraskevi, Who Loved Her Enemy (saints-martyrs-3d), Lesson: Saint Thomas, Who Believed (saints-3d), Lesson: Saints Peter and Paul in Rome (history-3d), Lesson: The Friends and Martyrs Party (saints-3d), Lesson: The Martyrs: Saint Perpetua (history-3d), Lesson: What Is the Ascension? (believe-3d), Lesson: Why Are There Sinners in the Church? (believe-3d), Watch & Sing)
@@ -358,6 +358,7 @@ lesson wants it and uses a stand-in until it's made.
 - `king-david`: King David with his Harp (not made yet; Bell Tower, Jesse Tree (home page, Advent), Sticker World, Voxel Diorama, angelio.org (jesse-tree/index.html))
 - `king-david-idle`: King David with his harp (voxel variation; Lesson: Jesus Is Risen! (believe-3d), Lesson: The Friends and Martyrs Party (saints-3d), Lesson: Ways to Pray (pray-3d), Lesson: What Is Ash Wednesday? (celebrate-3d), Voxel Diorama, Watch & Sing)
 - `king-david-staff-idle`: King David with his staff (voxel variation; Lesson: Saint Dunstan, Who Made the Bells (saints-teachers-3d), Lesson: The Story of Salvation, from Adam to Jesus (believe-3d))
+- `king-riding-idle`: King riding idle (voxel variation; Lesson: Saint Dunstan, Who Made the Bells (saints-teachers-3d))
 - `kitchen-chef-anthony`: St. Anthony with Lily and Bread (not made yet; Sticker World, Voxel Diorama)
 - `kitchen-chef-autobake`: St. Zita with Loaf and Keys (not made yet; Sticker World, Voxel Diorama)
 - `kitchen-chef-autochop`: St. Euphrosynos the Cook (not made yet; Sticker World, Voxel Diorama)

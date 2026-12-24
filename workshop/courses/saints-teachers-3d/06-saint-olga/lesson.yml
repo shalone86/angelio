@@ -45,7 +45,7 @@ stage:
     font:
       set: olga-font
       cast:
-        olga-w: { body: woman, figure: woman-veil-idle, mark: listen, recolor: { "#f4efe6": "#fbf8f0" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f8f4ea", belt: "#e8dcc0", shoes: "#e8dcc0" } }
+        olga-w: { body: woman, figure: woman-veil-idle, mark: listen, recolor: { "#f4efe6": "#aeb4bc" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89c74", dress: "#a4aab4", belt: "#8a8c90", shoes: "#8a8c90" } }
         bishop-f: { body: man-beard, figure: early-bishop-idle, mark: bishop, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#d8b24a" } }
         w-1: { body: woman, figure: woman-veil-idle, mark: w1, recolor: { "#f4efe6": "#7a5a9a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#4a7a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
         w-2: { body: man-beard, figure: joseph-idle, mark: w2, recolor: { "#b8863b": "#8a3a4a", "#3f6b4a": "#c8a050" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
@@ -121,7 +121,7 @@ sections:
   # 2. Her baptism
   - id: lead-2
     say: >-
-      Her son was too young! Now, some people in Kyiv were Christians. Olga saw how they lived, and she wanted to know their God. So she listened to a bishop teach about Jesus. An old book says that she listened like a sponge that soaks up water! And Princess Olga was baptized. She was given a new name, too: Helen, like the great Saint Helen!
+      Her son was too young! Now, some people in Kyiv were Christians. Olga saw how they lived, and she wanted to know their God. So she listened to a bishop teach about Jesus. An old book says that she listened like a sponge that soaks up water! And Princess Olga was baptized. She was given a new name, too... Helen! Like the great Saint Helen!
     cues:
       - { at: 0, go: font, camera: wide, w-1: hands-back, w-3: hands-back }
       - { at: So she listened, bishop-f: hold-out, olga-w: hands-back }

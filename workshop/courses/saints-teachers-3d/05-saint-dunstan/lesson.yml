@@ -46,7 +46,7 @@ stage:
     cliff:
       set: kings-cliff
       cast:
-        rider: { body: man-beard, figure: jesus-riding-idle, mark: rider-in, recolor: { "#ffd75e": none, "#2f5fae": "#6b3a8a", "#9a2a2a": "#5a2a7a" }, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        rider: { body: man-beard, figure: king-riding-idle, mark: rider-in, rides: true, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
         hunter-1: { body: man, figure: man-idle, mark: man-1-in, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
         hunter-2: { body: man-beard, figure: man-beard-idle, mark: man-2-in, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#7a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
     school:
@@ -63,7 +63,7 @@ stage:
       set: king-crowning
       cast:
         dunstan-k: { body: man, figure: saint-dunstan-idle, mark: dunstan, recolor: { "#ffd75e": none }, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#f0c69a" } }
-        edgar-0: { body: man-beard, figure: king-david-staff-idle, mark: king, instant: true, recolor: { "#e0b84a": none, "#a3121c": none }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+        edgar-0: { body: man-beard, figure: king-david-staff-idle, mark: king, instant: true, recolor: { "#e9ba42": none, "#a3121c": none }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
         edgar: { body: man-beard, figure: king-david-staff-idle, mark: king, hidden: true, instant: true, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
         m-2: { body: man, figure: monk-brown-idle, mark: w1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0" } }
         lady-k: { body: woman, figure: woman-veil-idle, mark: w2, recolor: { "#f4efe6": "#6a8a5a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a84a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
@@ -207,10 +207,12 @@ sections:
       Tap the bell to ring it!
     ask:
       tap: bell.bell
+      sound: bell
+      then: { light: bell.ring }
       q: Tap the bell to ring it!
       hint: 4
       auto: 1.6
-      hold: 2.4
+      hold: 4.4
       recap:
         say: "True or false? Dunstan stopped making things when he became important."
         choose: ["True", "False"]

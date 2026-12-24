@@ -264,7 +264,7 @@
         const a = { ...A, kind, section: s.id, steps, waitAt: steps[0].waitAt, autoAt: steps[n - 1].autoAt, choices, tray,
           recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q || askLine(s.say) };
         sec.ask = a; asks.push(a);
-        if (A.sound !== "none") steps.forEach((st) => cues.push({ chime: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
+        if (A.sound !== "none") steps.forEach((st) => cues.push({ [A.sound === "bell" ? "toll" : "chime"]: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
         if (kind === "build") A.build.forEach((b, i) => cues.push({ place: b.slot, t: steps[i].autoAt, from: s.id }));
         if (kind === "tap" && A.each) A.each.forEach((e, i) => e && steps[i] && cues.push({ ...e, t: steps[i].autoAt, from: s.id }));   // what each tap does
         if (kind === "teach") cues.push({ write: A.write, text: choices.find((c) => c.right).text, t: a.autoAt, from: s.id });
@@ -806,7 +806,7 @@
         a.group.rotation.x = s.tilt || 0;
         if (tl.loop) a.group.rotation.z = s.roll || 0;                     // swaying from side to side
         a.group.scale.setScalar(vis >= 1 ? 1 : st.swap[name] && at >= 0 ? 0.5 + 0.5 * smooth(vis) : Math.max(0.02, smooth(vis)));
-        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, s.clock ?? idle, s.prev, t - s.poseAt, s.carrying || Object.values(st.holds).some((h) => h.who === name));
+        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), a.spec.rides ? null : s.walk, s.clock ?? idle, s.prev, t - s.poseAt, s.carrying || Object.values(st.holds).some((h) => h.who === name));
         const sway = still || a.spec.head === false ? 0 : 1;
         // Standing still (his picks, Dec 21, 2026), all from the clock, each person at his own moment: he breathes
         // (children a little faster); standing, he leans his weight to one side now and then; and, sparingly ("not to

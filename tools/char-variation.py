@@ -3501,10 +3501,42 @@ for _p in ("idle", "walk"):
     MAKERS["desert-anthony-" + _p] = lambda p=_p: desert_father(p)
     MAKERS["desert-mother-" + _p] = lambda p=_p: desert_mother(p)
 
+def king_riding():
+    """A king on his horse (Saint Dunstan's King Edmund): his bearded man in his own sitting pose, a purple robe
+    and his Magi crown. No legs down the sides (his note, Dec 24). The second frame is the bob: the head a block lower."""
+    fs = man_beard_poses()[3]
+    h, k, p, _ = read("man-beard-idle")                                     # (the two-frame file)
+    f = [(x, y, z, {SHIRT: "#6b3a8a", SHOES: "#5a2a7a"}.get(c, c)) for x, y, z, c in fs[5] if c != INSIDE]
+    f = put_hat([f], "crown-red")[0]
+    chin = head_at(f)[0] - 3
+    low = {(x, y, z): c for x, y, z, c in f if z < chin}
+    low.update({(x, y, z - 1): c for x, y, z, c in f if z >= chin})
+    return h, k, p, [f, [(*q, c) for q, c in low.items()]]
+
+
+MAKERS["king-riding-idle"] = king_riding
+
+# Every crown is metal (his ask, Dec 24, 2026: "all crowns in all videos should have the armor shine"): the gold on these
+# heads becomes the gold of METALS in core.js, which shines. Belts and trim keep their cloth gold.
+CROWNED = ("constantine-voxel", "esther", "king-david", "king-david-staff", "king-riding", "kitchen-chef-elizabeth", "magi-bearded", "magi-old",
+           "magi-young", "persian-king", "saint-helena", "saint-helena-free", "saint-olga", "saint-vladimir", "solomon")
+
+
+def metal_crown(frames):
+    """The gold in the three rows from the top of the head (his eyes sit 2 under the crown of hair) becomes shining gold."""
+    out = []
+    for f in frames:
+        top = head_at(f)[0]
+        out.append([(x, y, z, "#e9ba42" if z >= top - 1 and str(c).lower() in ("#e0b84a", "#e3b341") else c) for x, y, z, c in f])
+    return out
+
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
-        write(path, *MAKERS[name]())
+        made = list(MAKERS[name]())
+        if name.rsplit("-", 1)[0] in CROWNED: made[3] = metal_crown(made[3])
+        write(path, *made)
         print(path)
     if not sys.argv[1:]:
         for hat in HATS:

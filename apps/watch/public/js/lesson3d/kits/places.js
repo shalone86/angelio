@@ -234,7 +234,7 @@
   // The two wedding crowns. At mark `crowns` (the tray). Tap `crowns`; part `lift` carries them over the couple's heads.
   PROPS["east-crowns"] = function (THREE, { glow }) {
     const group = new THREE.Group();
-    const gold = new THREE.MeshPhongMaterial({ color: GOLD, emissive: "#5a3e06", shininess: 80 }), red = new THREE.MeshLambertMaterial({ color: "#a8202c" });
+    const gold = new THREE.MeshPhongMaterial({ color: "#e9ba42", emissive: "#4a3206", specular: "#fff0b8", shininess: 60 }), red = new THREE.MeshLambertMaterial({ color: "#a8202c" });
     const crown = (i) => {
       const g = new THREE.Group(), R = 0.15;
       for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, k % 2 ? 0.1 : 0.14, 0.035), gold); m.position.set(Math.cos(a) * R, k % 2 ? 0.05 : 0.07, Math.sin(a) * R); m.rotation.y = -a + Math.PI / 2; m.castShadow = true; g.add(m); }
