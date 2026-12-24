@@ -22,7 +22,7 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
 
 ## Brave Martyrs, second three: Paraskevi, Cecilia, Ignatius (drafts, Dec 23, 2026)
 
-**Status:** approved Dec 24, going live (Watch v173, hub v126). Lessons 1 to 3 (live) got real halos in heaven in the files: send them again with these, on his OK.
+**Status:** approved and live Dec 24 (Watch v173, hub v126). Lessons 1 to 3 were sent again with halos in heaven (Dec 24).
 [Paraskevi](https://claude.ai/artifact/ARH9GhbhEVc4DT8UCKfrzi), [Cecilia](https://claude.ai/artifact/JSbaAMejx9LtGnDwbKBnXg), [Ignatius](https://claude.ai/artifact/PzFqPaeaYuc4xkhPJEJbk3).
 Lessons: `workshop/courses/saints-martyrs-3d/04…06`. New places wrap old ones in `kits/brave-martyrs.js`; new props: icon lamp, flower crown,
 golden notes, wheat sheaf, icon of Saint Paraskevi. **Next step:** fix his notes; send each one only after he approves it.
