@@ -247,3 +247,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A priest's raised arms keep his robe's color on both frames; gold shoulder trim never makes them blink (`sleeve` in `madeFrame`, core.js) (Dec 23).
 - The voice reads "a deep bow" like an archer's bow. The bow of the body rhymes with "cow": respell it for the voice, and check how it sounds, since speech recognition writes "bow" for both (his note, Dec 23).
 - A fire pit burns with `livingFire`, not cone flames (his note, Dec 23).
+- Crowns shine like the armor: `recolor: { "#e0b84a": "#e9ba42", "#e3b341": "#c8992d" }` on a crowned figure; a thumbnail keeps the plain bright gold (his note, Dec 23).
+- Nobody walks through anybody: check the straight line from mark to mark against everyone standing near it, about 0.8 clear (his note, Dec 23).
