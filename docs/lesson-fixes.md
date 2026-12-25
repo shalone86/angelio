@@ -302,9 +302,13 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **"Byzantine" is said "biz-en-teen"**, never "B-eye-zentine": if a voice says it wrong, `respell: { Byzantine: Bizenteen }` (his note, Dec 24).
 - **The same room twice needs another view**: the same camera with other people in it looks like a jump. Come in close, then ease out (his note, Dec 24).
 - **A sleeve is one color from shoulder to hand**, or it changes color when he breathes (his note, Dec 24).
+- **A hollow prop that falls over shows its open underside**: give it a foot (a thin disc) before it tips (Dec 25).
+- **A short last sentence that asks a question often stops dead** ("only one lung is enough?"): after two failed rounds, reword it; more takes don't help (Dec 25).
+- **When the sound check hears another word ("oble" for "able"), believe it**: respell it with a word that sounds the same (`able: Abel`) and record again; never pass it as a mishearing (his note, Dec 25).
 - **"…, too." at the end of a line leaves an odd gap** before "too": write it another way ("with them"). A spoken list with commas also gets gaps; "a castle or on a ship or in a cave" flows (his note, Dec 25).
 - **If the recorder says an ending is cut off, change the words**, don't take the least bad one: a short last word ("ride!", "angry?") is the usual cause (his note, Dec 25).
 - **A thing laid down needs its own clear floor**: a crown is 5 voxels wide, so measure it against the pedestal (his note, Dec 25).
+- **Clothes never change while somebody stands still**: only the head dips, half a block (his pick in the idle workshop, Dec 25; `show()` in core.js, with a test). A prop that follows a head goes down 0.075 on the same 0.6 s beat; one in the hands stays still.
 - Dec 25, 2026 (Nerses, Joan, Sergius), his notes: mountains must have depth. A ridge drawn as one sheet looks 2D; use real peaks (`mountains` in kits/knights-friars-2.js).
 - No hyphens in `respell`: the voice says each piece by itself ("Or-lay-on"). Write one word: `Orlayon`, `Ehdessa`. "Read" at the start of a sentence can come out as "red": `respell: { Read: Reed }`.
 - A saint who was not a martyr and died of old age: say that they died when they got old, before "is with Jesus in heaven".

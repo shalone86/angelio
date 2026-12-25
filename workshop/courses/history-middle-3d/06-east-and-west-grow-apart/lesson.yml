@@ -1,0 +1,329 @@
+# The Middle Ages, lesson 6 (Dec 2026). Home base is Grandpa's study. It cuts away to a Latin and a Byzantine parish, Hagia Sophia in 1054 (the letter on the altar), the Last
+# Supper, the pope's hall with bishops of the East, and the Mount of Olives in 1964. Both sides were to blame, and nobody alive today is (Catechism 817, 818). Computer voices.
+title: "East and West Grow Apart"
+slug: east-and-west-grow-apart
+status: draft
+course: history-middle-3d
+number: 6
+excerpt: >-
+  The Church has two lungs, the East and the West. How they grew apart, what Jesus prayed for, and how they are learning to be one again. For kids.
+watch_id: history-east-and-west-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, middle-sophia, middle-gregory, middle-slavs]
+kicker: The Middle Ages · Lesson 6
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Byzantine: Bizenteen, Athenagoras: Athenagorus, Hagia: Hahgya }
+  cast:
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  lead: "East and West"
+  title: "Grow Apart"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: olives-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: pope-idle, size: 1.75, pos: [-0.8, 0, 0.1], face: 0.5, look: { hair: "#6a625a", eyes: "#2a1a10", skin: "#e0b48c" } }
+    - { figure: monk-orthodox-klobuk-idle, size: 1.75, pos: [0.8, 0, 0.1], face: -0.5, look: { hair: "#c8c6c2", eyes: "#2a1a10", skin: "#d8a878" } }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", shirt: "#d8973a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#7a4a8a", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060", shirt: "#3f8a7a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Two Lungs" }
+  away:
+    west:
+      set: creed-west
+      season: white
+      cast:
+        w1: { body: woman, figure: woman-idle, mark: a1, recolor: { "#3399cc": skin }, look: { hair: "#4a2a1a", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w2: { body: child, figure: child-idle, mark: a2, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#d84a3a", shoes: "#3a2a20" } }
+        w3: { body: child-girl, figure: child-girl-idle, mark: a3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f0b632", shoes: "#3a2a20" } }
+        w4: { body: man-beard, figure: man-beard-idle, mark: a4, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#5e3a26", shirt: "#4a8a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w5: { body: man, figure: old-man-idle, mark: b3, poses: { sheet: old-man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w6: { body: man, figure: man-idle, mark: b1, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#e8782e", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w7: { body: woman, figure: woman-idle, mark: b2, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#8a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        w8: { body: woman, figure: old-woman-idle, mark: b4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#b07a4a", dress: "#a83a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    east:
+      set: creed-east
+      cast:
+        e1: { body: man, figure: man-idle, mark: a1, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#7a3a5a", belt: "#3a2820", shoes: "#2e2420" } }
+        e2: { body: child-girl, figure: child-girl-idle, mark: a2, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#4a8ac0", shoes: "#3a2a20" } }
+        e3: { body: child, figure: child-idle, mark: a3, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        e4: { body: woman, figure: woman-idle, mark: a4, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c8503a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e5: { body: woman, figure: woman-idle, mark: b1, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#3f8a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e6: { body: man-beard, figure: man-beard-idle, mark: b2, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#d8a030", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e7: { body: man, figure: old-man-idle, mark: b3, poses: { sheet: old-man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#4a6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        e8: { body: woman, figure: woman-idle, mark: b4, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#d8609a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    letter:
+      set: sophia-letter
+      cast:
+        cardinal: { body: man-beard, figure: early-bishop-idle, mark: card-in, recolor: { "#f4f1e8": "#a4aab4" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", chasuble: "#a8222c" } }
+        helper: { body: man, figure: early-bishop-shaven-idle, mark: help-in, recolor: { "#f4f1e8": "#a4aab4" }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", chasuble: "#5a6a8a" } }
+        patriarch: { body: man-beard, figure: east-bishop-idle, mark: patr, look: { eyes: "#2a1a10", hair: "#a8a49c", skin: "#d8a878" } }
+        priest-1: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: pr1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060" } }
+        fk-1: { body: woman, figure: woman-veil-idle, mark: fk1, recolor: { "#f4efe6": "#d8a050" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#5a7a4a", belt: "#3a2a20", shoes: "#5a4030" } }
+    supper:
+      set: john-supper
+      cast:
+        jesus-s: { body: man-beard, figure: jesus-idle, mark: jesus, pose: sit, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        peter-s: { body: man, figure: peter-fisherman-idle, mark: a3, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        andrew-s: { body: man, figure: andrew-fisherman-idle, mark: a2, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james-s: { body: man-beard, figure: james-fisherman-idle, mark: a5, pose: sit, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        john-s: { body: man, figure: john-fisherman-idle, mark: a4, pose: sit, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        philip-s: { body: man-beard, figure: joseph-idle, mark: a1, pose: sit, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart-s: { body: man-beard, figure: joseph-idle, mark: a6, pose: sit, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew-s: { body: man-beard, figure: man-beard-idle, mark: a7, pose: sit, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a2a", belt: "#4a3020", shoes: "#5a4030" } }
+        thomas-s: { body: man, figure: man-idle, mark: a8, pose: sit-long, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        james-2s: { body: man-beard, figure: man-beard-idle, mark: a9, pose: sit-cross, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        jude-s: { body: man, figure: man-idle, mark: a10, pose: sit, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        simon-s: { body: man-beard, figure: man-beard-idle, mark: a11, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#3f5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        judas-s: { body: man-beard, figure: man-beard-idle, mark: a12, pose: sit-cross, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8b080", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    home-again:
+      set: reunion-hall
+      cast:
+        pope-h: { body: man-beard, figure: pope-idle, mark: pope, look: { eyes: "#2a1a10", hair: "#b8b0a4", skin: "#e0b48c" } }
+        eb-1: { body: man-beard, figure: east-bishop-idle, mark: eb1, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+        eb-2: { body: man-beard, figure: east-bishop-idle, mark: eb2, look: { eyes: "#2a1a10", hair: "#a8a49c", skin: "#c89060" } }
+        ep-1: { body: man-beard, figure: east-priest-phelonion-idle, mark: ep1, recolor: { "#3399cc": "#8a2f4a", "#ffff33": "#d4a436" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e", chasuble: "#8a2f4a" } }
+        cd-1: { body: man, figure: cardinal-idle, mark: cd1, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+        cd-2: { body: man, figure: cardinal-idle, mark: cd2, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#8a5a36" } }
+    olives:
+      set: olives-1964
+      cast:
+        paul: { body: man, figure: pope-idle, mark: paul, look: { eyes: "#2a1a10", hair: "#4a4038", skin: "#e0b48c" } }
+        athen: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: athen, look: { eyes: "#2a1a10", hair: "#c8c6c2", skin: "#d8a878" } }
+        ob-1: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: o1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060" } }
+        ob-2: { body: man, figure: bishop-idle, mark: o2, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a" } }
+        ob-3: { body: man, figure: man-idle, mark: o3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", shirt: "#5a6a7a", belt: "#5a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Take a big breath with me. In, and out! You breathe with two lungs. And guess what? The Church has two lungs, too! In the West, people prayed in Latin. In the East, people prayed in Greek, and in many other languages. They had different songs, and different churches. But they were all one Church! Pope Saint John Paul loved to say that
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Take a big, camera: talk, grandpa: hold-wide, kid: hands-back }
+      - { at: You breathe, grandpa: point, kid: think }
+      - { at: In the West, go: west, camera: creed, w1: pray-standing, w4: pray-standing }
+      - { at: In the East, go: east, camera: creed, e1: cross-east, e4: cross-east, e6: cross-east }
+      - { at: Pope Saint, e1: hands-back, e4: hands-back }
+
+  - id: quote-1
+    say: "the Church must breathe with her two lungs!"
+    quote: { cite: "Ut Unum Sint 54", highlight: "two lungs" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      The East and the West. The Church needs both!
+    cues:
+      - { at: 0, camera: creed, ease: 4 }
+
+  - id: lungs-q
+    say: "What are the two lungs of the Church? Up and down, East and West, or salt and pepper?"
+    ask:
+      choose:
+        - { text: "Up and down", say: "Up and down" }
+        - { text: "East and West", say: "East and West" }
+        - { text: "Salt and pepper", say: "salt and pepper" }
+      answer: 2
+      recap: { say: "What are the two lungs of the Church? Up and down, East and West, or salt and pepper?", q: "What are the two lungs of the Church?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      East and West! But slowly, they grew apart. They lived far away from each other. They spoke different languages. They got angry, and they stopped listening. Then, in the year one thousand fifty four, a cardinal from Rome walked into Hagia Sophia. He put an angry letter on the altar! It said that the patriarch, the great bishop of that city, was put out of the Church. And the patriarch wrote an angry letter back. So whose fault was it? The Catechism says that
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: They got angry, grandpa: arms-crossed, kid: { eyes: sad } }
+      - { at: Then in the, go: letter, camera: wide, holds: { letter: cardinal }, cardinal: { walk: card-mid, speed: 0.9, pose: hold-out }, helper: { walk: help-mid, speed: 0.9, pose: stand }, patriarch: hands-back }
+      - { at: He put an, cardinal: { walk: card, speed: 0.9, pose: hold-out } }
+      - { at: on the altar, holds: { letter: none }, cardinal: stand }
+      - { at: And the patriarch, patriarch: { pose: arms-crossed, eyes: angry }, cardinal: { walk: card-mid, speed: 0.9, pose: arms-crossed, eyes: angry } }
+      - { at: So whose, camera: card, ease: 4 }
+
+  - id: quote-2
+    say: "often enough, men of both sides were to blame."
+    quote: { cite: "Catechism 817", highlight: "both sides" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Both sides! After that, they drifted farther and farther apart. It was like a big family that stops talking. And that is very sad.
+    cues:
+      - { at: 0, camera: wide, ease: 4, patriarch: { pose: stand, eyes: sad }, cardinal: { eyes: sad }, priest-1: { eyes: sad } }
+
+  - id: apart-q
+    say: "Why did East and West grow apart? They stopped listening, they lost their shoes, or they ran out of candles?"
+    ask:
+      choose:
+        - { text: "They stopped listening", say: "They stopped listening" }
+        - { text: "They lost their shoes", say: "they lost their shoes" }
+        - { text: "They ran out of candles", say: "they ran out of candles" }
+      answer: 1
+      recap: { say: "Why did East and West grow apart? They stopped listening, they lost their shoes, or they ran out of candles?", q: "Why did East and West grow apart?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: { pose: hands-back }, kid: { pose: think, eyes: normal } }
+
+  - id: lead-3
+    say: >-
+      They stopped listening! But that's not what Jesus wants. On the night before he died, Jesus was at supper with his apostles. He looked at his friends, and he prayed for them. And he prayed for us, too! Do you know what he asked his Father for?
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: On the night, go: supper, camera: wide, peter-s: { head: right }, andrew-s: { head: right } }
+      - { at: And he prayed for us, jesus-s: { head: up } }
+
+  - id: quote-3
+    say: "That they may all be one."
+    voices: { "That they": jesus }
+    quote: { cite: "John 17:21", highlight: "all be one" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      One family! So whenever we make peace, we help that prayer come true.
+    cues:
+      - { at: 0, camera: wide, jesus-s: { head: ahead } }
+
+  - id: pray-q
+    say: "What did Jesus pray for? That we may all be rich, that we may all be tall, or that we may all be one?"
+    ask:
+      choose:
+        - { text: "That we may all be rich", say: "That we may all be rich" }
+        - { text: "That we may all be tall", say: "that we may all be tall" }
+        - { text: "That we may all be one", say: "that we may all be one" }
+      answer: 3
+      recap: { say: "What did Jesus pray for? That we may all be rich, that we may all be tall, or that we may all be one?", q: "What did Jesus pray for?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-4
+    say: >-
+      That we may all be one! And little by little, people began to listen again. Some whole Churches of the East came back together with the pope. And they kept their own Liturgy, their icons, and their songs! We call them Eastern Catholics. Then, in nineteen sixty four, Pope Saint Paul the Sixth met Patriarch Athenagoras, on the Mount of Olives. They hugged like brothers! The next year, they both took back those old angry letters. They said that God
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Some whole, go: home-again, camera: wide, eb-1: hands-back, pope-h: hold-out }
+      - { at: We call them, ep-1: hands-back, pope-h: bless }
+      - { at: Then in, go: olives, camera: wide, ob-1: hands-back, ob-2: hands-back }
+      - { at: They hugged, paul: { walk: paul-hug, pose: hold-out, speed: 1.0 }, athen: { walk: athen-hug, pose: hold-out, speed: 1.0 } }
+      - { at: They said that, camera: card, ease: 4 }
+
+  - id: quote-4
+    say: "is prompt to pardon us when we pardon each other"
+    quote: { cite: "Pope Paul VI and Patriarch Athenagoras, 1965", highlight: "when we pardon each other" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      We're not all together yet. But we and the Orthodox are brothers and sisters. And every day, we pray to be one!
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: But we and, grandpa: hold-out, kid: hands-back }
+
+  - id: true-q
+    say: "True or false? Eastern Catholics kept their own Liturgy and icons."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn about East and West? Which sentence goes on the board? Never talk to your brother. Jesus wants us to be one. Or, we need just one lung?
+    ask:
+      choose:
+        - { text: "Never talk to your brother.", say: "Never talk to your brother" }
+        - { text: "Jesus wants us to be one.", say: "Jesus wants us to be one" }
+        - { text: "We need just one lung.", say: "we need just one lung" }
+      answer: 2
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Jesus wants, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, make peace with somebody. And pray for all Christians, East and West, to be one! God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: uus, label: "Pope Saint John Paul II: Ut Unum Sint", url: "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_25051995_ut-unum-sint.html" }
+  - { id: ccc, label: "Catechism of the Catholic Church (wounds to unity)", url: "https://www.vatican.va/archive/ENG0015/__P29.HTM" }
+  - { id: joint, label: "Joint Catholic-Orthodox Declaration, December 7, 1965", url: "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html" }
+  - { id: oe, label: "Second Vatican Council: Orientalium Ecclesiarum", url: "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decree_19641121_orientalium-ecclesiarum_en.html" }
+  - { id: ce, label: "Catholic Encyclopedia: Eastern Schism", url: "https://www.newadvent.org/cathen/13535a.htm" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: "The Church has two lungs, the East and the West, with different languages and ways of praying."
+    in: [lead-1, quote-1, explain-1, lungs-q]
+    quotes:
+      - { from: uus, cite: "Ut Unum Sint 54", text: "the Church must breathe with her two lungs!" }
+      - { from: ce, cite: "Catholic Encyclopedia, Eastern Schism", text: "used different rites and spoke different languages" }
+  - says: "East and West slowly grew apart. In 1054 the pope's legates put a letter of excommunication on the altar of Hagia Sophia, and the patriarch answered with his own. People of both sides were to blame."
+    in: [lead-2, quote-2, explain-2, apart-q]
+    quotes:
+      - { from: ce, cite: "Catholic Encyclopedia, Eastern Schism", text: "The first cause of all was the gradual estrangement of East and West." }
+      - { from: ccc, cite: "CCC 817", text: "often enough, men of both sides were to blame." }
+      - { from: joint, cite: "Joint Declaration 3", text: "They had directed their censures against the persons concerned and not the Churches." }
+    note: "The cardinal was Humbert, the patriarch Michael Cerularius. 1054 did not split the Churches in one day: they went on growing apart (the sack of Constantinople in 1204 hurt most)."
+  - says: "Jesus prayed that we may all be one."
+    in: [lead-3, quote-3, explain-3, pray-q, teach, goodbye]
+    quotes:
+      - { from: ccc, cite: "John 17:21, in the Catechism 820", text: "That they may all be one." }
+  - says: "Some Eastern Churches are in full communion with the pope and keep their own Liturgy; in 1964 Pope Paul VI and Patriarch Athenagoras met, and in 1965 they took back the sentences of 1054."
+    in: [lead-4, quote-4, explain-4, true-q]
+    quotes:
+      - { from: cop, cite: "Christ – Our Pascha 307", text: "reconfirmed her communion with the Church of Rome" }
+      - { from: oe, cite: "Orientalium Ecclesiarum 2", text: "each individual Church or Rite should retain its traditions whole and entire" }
+      - { from: joint, cite: "Joint Declaration 4", text: "remove both from memory and from the midst of the Church the sentences of excommunication" }
+      - { from: joint, cite: "Joint Declaration 5", text: "is prompt to pardon us when we pardon each other" }
+      - { from: ccc, cite: "CCC 818", text: "with respect and affection as brothers" }
+    note: "Among them: the Ukrainian Church (Brest, 1596, a lesson of its own later), the Ruthenian (1646), the Melkite and the Romanian. The Maronites say they never left. The hug on January 5, 1964 on the Mount of Olives: news pictures of that day."

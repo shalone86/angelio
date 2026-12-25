@@ -204,7 +204,7 @@
       parts: { ...(base.parts || {}), "gospel.on": { fade: 1.8, set(k) { on = smooth(k); } } },
       solids: [...(base.solids || []), [TX, TZ, 0.78, 0.58, 1.1]], solidNames: [...(base.solidNames || []), "the oil table"],
       shots: { ...base.shots, anointing: { pos: [0.1, 2.15, 4.6], look: [0, 0.78, 0.0] }, gospel: { pos: [0.5, 2.35, 3.3], look: [0.05, 0.98, 0.2] }, oil: { pos: [-1.5, 1.6, 2.0], look: [-1.75, 0.85, 0.3] } },
-      tick(t, idle, since) { base.tick?.(t, idle, since); const p = on, q = 1 - p; book.position.set((TX + 0.12) * q + SX * p, 0.735 * q + (BOOKY - (Math.floor(idle / 0.6) % 2) * 0.153) * p + Math.sin(p * Math.PI) * 0.35, (TZ + 0.42) * q + (SZ + 0.02) * p); book.rotation.y = -0.15 * p; book.visible = on > 0; flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 9 + i * 1.7) * 0.2; }); } };
+      tick(t, idle, since) { base.tick?.(t, idle, since); const p = on, q = 1 - p; book.position.set((TX + 0.12) * q + SX * p, 0.735 * q + (BOOKY - (Math.floor(idle / 0.6) % 2) * 0.0765) * p + Math.sin(p * Math.PI) * 0.35, (TZ + 0.42) * q + (SZ + 0.02) * p); book.rotation.y = -0.15 * p; book.visible = on > 0; flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 9 + i * 1.7) * 0.2; }); } };
   };
 
   // ───────── the two weddings today: the couple where we can see their faces ─────────
@@ -225,7 +225,7 @@
     return { ...base, marks: { ...base.marks, bride: { pos: [-0.66, 0, -0.45], face: Math.PI - 0.15 }, groom: { pos: [0.66, 0, -0.45], face: Math.PI + 0.1 } },
       shots: { ...base.shots, faces: { pos: [2.0, 1.85, -2.75], look: [-0.15, 0.95, -0.35] }, crowned: { pos: [0.75, 1.75, -2.6], look: [0.05, 1.0, -0.3] } },
       parts: { ...(base.parts || {}), "crown.on": { fade: 2.4, set(k) { on = k; } } },
-      tick(t, idle, since) { base.tick?.(t, idle, since); const low = (Math.floor(idle / 0.6) % 2) * 0.15;
+      tick(t, idle, since) { base.tick?.(t, idle, since); const low = (Math.floor(idle / 0.6) % 2) * 0.075;
         crowns.forEach((g, i) => { const p = smooth(on * 1.25 - i * 0.25), x0 = TABLE[0] + (i ? 0.12 : -0.12), y1 = 1.225 - low; g.position.set(x0 + (AT[i][0] - x0) * p, TABLE[1] + (y1 - TABLE[1]) * p + Math.sin(p * Math.PI) * 0.45, TABLE[2] + (AT[i][1] - TABLE[2]) * p); g.scale.setScalar(0.4 + 0.6 * p); }); } };
   };
 
