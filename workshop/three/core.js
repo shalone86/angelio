@@ -552,7 +552,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up") }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -561,7 +561,7 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up") }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
     }
@@ -869,14 +869,15 @@
       a.group.getWorldQuaternion(cG); gold.scale.set(1.05, 1.12, 1.06).multiplyScalar(a.group.scale.x * (from === "none" && !on ? Math.max(0.02, smooth(u / 0.4)) : 1));
       const spot = (w, out) => {
         const p = w === "off" || w === "none" ? a : cast[w], m = Array.isArray(w) ? { pos: w } : a.marks?.[w];
-        if (p?.hand) { p.group.updateMatrixWorld(true); p.hand.getWorldPosition(out); return out.add(cC.set(0, V * 0.3, V * 1.9).applyQuaternion(p.group.getWorldQuaternion(new THREE.Quaternion()))); }
+        if (p?.hand) { p.group.updateMatrixWorld(true); p.hand.getWorldPosition(out); return out.add(cC.set(0, V * 0.3, V * (p === a ? 1.9 : 2.7)).applyQuaternion(p.group.getWorldQuaternion(new THREE.Quaternion()))); }
         return m ? out.set(...m.pos) : out.copy(cA);
       };
+      const facing = (w) => (!cast[w] && a.marks?.[w]?.face != null ? new THREE.Quaternion().setFromEuler(new THREE.Euler(0, a.marks[w].face, 0)) : cG.clone());   // laid down: turned the way its mark faces
       if (on && was) gold.position.copy(cA);
       else if (on || was) {                                              // between his head and somewhere else: straight up first (or down last), and in front of his face in between
         const go = on ? 1 - smooth(u / 0.9) : smooth((u - 1.15) / 0.95), lift = on ? 1 - smooth((u - 0.85) / 0.35) : smooth((u - 0.5) / 0.65), arc = Math.sin(go * Math.PI);
         spot(on ? from : now, cB); cA.y += lift * V * 1.6; gold.position.lerpVectors(cA, cB, go).add(cC.set(0, arc * V * (on ? 2.6 : 1), arc * V * 3).applyQuaternion(cG)); cQ.slerp(cG, go);
-      } else { const go = smooth(u / 0.9); spot(now, cB); spot(from === "none" ? now : from, cA); gold.position.lerpVectors(cA, cB, go); gold.position.y += Math.sin(go * Math.PI) * V * 1.2; cQ.copy(cG); }
+      } else { const go = smooth(u / 0.9); spot(now, cB); spot(from === "none" ? now : from, cA); gold.position.lerpVectors(cA, cB, go); gold.position.y += Math.sin(go * Math.PI) * V * 1.2; cQ.copy(facing(from === "none" ? now : from)).slerp(facing(now), go); }
       gold.quaternion.copy(cQ); if (gold.parent) gold.parent.worldToLocal(gold.position);
     }
 
@@ -1156,7 +1157,7 @@
     "hold-low": { 3: { both: [[-2, 0, 0, "s"], [-2, -1, 0, "s"], [-2, -1, 1, "s"], [-2, -1, 2, "h"]] }, 2: { both: [[-2, 0, 0, "s"], [-2, -1, 0, "s"], [-2, -1, 1, "h"]] } },
     // the same, lifted high for everyone to see (the priest with the Host, then the chalice). From `hold-out` to `hold-high` and back the hands go up and down smoothly
     "hold-high": { 3: { both: [[-2, 0, 0, "s"], [-2, 0, 1, "s"], [-2, 1, 2, "s"], [-2, 2, 2, "h"]] } },
-    // both arms up at his sides, only for somebody who takes a crown off (`crown:`). His rule (Dec 25): a limb never gets longer than its own blocks
+    // both arms up at his sides: somebody who takes a crown off (`crown:`), or who is amazed (`pose: hands-up, eyes: wide`; his note, Dec 25). His rule (Dec 25): a limb never gets longer than its own blocks
     "hands-up": { 3: { both: [[-2, 0, 0, "s"], [-3, 0, 0, "s"], [-3, 1, 0, "h"]] } },
   };
   const HANDS_AT = { "hold-out": 3, "hold-low": 4, "hold-high": 0 };      // rows under his eyes: where the held thing's hands are
@@ -1166,6 +1167,7 @@
   // The same for hands joined in prayer: a bearded man's sleeves come in under his beard, his hands just in front (his note, Dec 21).
   const BEARD_PRAY = { R: [[-2, 0, 0, "s"], [-1, -1, 1, "s"], [0, -1, 2, "h"]], L: [[2, 0, 0, "s"], [1, -1, 1, "s"]] };
   const BEARDED = { think: BEARD_THINK, "pray-standing": BEARD_PRAY, "hands-up": { both: [[-2, 0, 0, "s"], [-3, 0, 0, "s"], [-4, 1, 0, "h"]] } };   // hands-up: past long hair
+  const UP_FRONT = { both: [[-2, 0, 0, "s"], [-3, 0, 1, "s"], [-3, 1, 1, "h"]] };
   // A child's idle frame has only the hand left of his arm: the same pose one row lower, its sleeve color from the stand frame.
   const CHILD_IDLE = { pockets: MADE.pockets[2], "hands-back": { both: [[-2, 0, 0, "s"], [-1, 0, -1, "h"]] }, "arms-crossed": MADE["arms-crossed"][2], think: MADE.think[2] };
   const THINK_HEAD = [-0.1, 0.3];                                       // thinking: the head tips up and turns a little
@@ -1395,11 +1397,13 @@
         const side = groups.indexOf(g) ? 1 : -1, dark = g[0][3];
         const sad = new THREE.Mesh(plane, flatMat(dark, 1)); sad.scale.set(w * V, 0.72 * h * V, 1); sad.position.set((x0 + 0.5 * w) * V, (y0 + 0.46 * h - oy) * V, z + 0.01 * V); sad.rotation.z = -side * 0.32; sad.visible = false;
         const brow = new THREE.Mesh(plane, flatMat(new THREE.Color(opts.hair || dark).multiplyScalar(0.55), 2)); brow.scale.set(1.25 * w * V, 0.26 * h * V, 1); brow.position.set((x0 + 0.5 * w) * V, (y0 + 1.02 * h - oy) * V, z + 0.025 * V); brow.rotation.z = side * 0.4; brow.visible = false;
+        // amazed (`eyes: wide`, his note, Dec 25): the eye a little taller, with a big shine
+        const wide = new THREE.Mesh(plane, flatMat(dark, 1)); wide.scale.set(1.06 * w * V, 1.4 * h * V, 1); wide.position.set((x0 + 0.5 * w) * V, (y0 + 0.7 * h - oy) * V, z + 0.01 * V); wide.visible = false;
         const tear = side < 0 ? new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ color: "#8fd0ff", transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })) : null;
         if (tear) { tear.scale.set(0.3 * w * V, 0.42 * h * V, 1); tear.position.set((x0 + 0.5 * w) * V, 0, z + 0.01 * V); tear.visible = false; }
         const low3 = (c) => `${c[0]},${c[1]},${c[2]}`, keys = new Set(g.map(low3));
-        const eye = { shine, sad, brow, tilt: side * 0.32, tear, mesh: inst, idx: list.map((c, j) => (keys.has(low3(c)) ? j : -1)).filter((j) => j >= 0), dark, skin: near ? near[3] : dark, x0, y0: y0 - oy, w, h, mode: false };
-        for (const o of [shine, lid, sad, brow, tear]) if (o) { o.userData.ignoreBounds = true; host.add(o); }
+        const eye = { shine, sad, wide, brow, tilt: side * 0.32, tear, mesh: inst, idx: list.map((c, j) => (keys.has(low3(c)) ? j : -1)).filter((j) => j >= 0), dark, skin: near ? near[3] : dark, x0, y0: y0 - oy, w, h, mode: false };
+        for (const o of [shine, lid, sad, wide, brow, tear]) if (o) { o.userData.ignoreBounds = true; host.add(o); }
         lids.push(lid);
         eyeList.push(eye);
       }
@@ -1420,6 +1424,8 @@
           e.sad.visible = sadNow;
           const k = sadNow ? 0.24 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.x = (e.x0 + 0.72 * e.w) * V; e.shine.position.y = (e.y0 + (sadNow ? 0.6 : 0.74) * e.h) * V;
         }
+        const big = mode === "wide";
+        if (!!e.big !== big) { e.big = big; e.wide.visible = big; const k = big ? 0.42 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.y = (e.y0 + (big ? 1.02 : 0.74) * e.h) * V; }
         if (e.tear) { e.tear.visible = sadNow && !mad; if (sadNow && !mad) { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
       }
     }
@@ -1433,7 +1439,7 @@
       for (const l of lids) l.material.color.copy(now).multiplyScalar(0.86);
     }
     /** Blink: k 0 (open) to 1 (shut); the lid comes down from the top of the eye and covers the shine. */
-    function blink(k) { for (const e of eyeList) if (e.mode) e.sad.visible = k < 0.5; for (const l of lids) { const u = l.userData; l.visible = k > 0.02; if (l.visible) { l.scale.set(u.w, u.h * k, 1); l.position.y = u.top - u.h * k / 2; } } }
+    function blink(k) { for (const e of eyeList) if (e.big) { e.wide.visible = k < 0.3; e.shine.visible = k < 0.3; } for (const e of eyeList) if (e.mode) e.sad.visible = k < 0.5; for (const l of lids) { const u = l.userData; l.visible = k > 0.02; if (l.visible) { l.scale.set(u.w, u.h * k, 1); l.position.y = u.top - u.h * k / 2; } } }
     const build = (f0, i) => {
       // his #00FF00 voxel is the hand: drawn in the skin color three.mjs gives it (c[4]), else the nearest other voxel's
       const isHand = (c) => String(c[3]).toLowerCase() === HAND, hand = f0.filter(isHand), rest = f0.filter((c) => !isHand(c));
@@ -1536,9 +1542,10 @@
     // posed person still bobs (he kept his bob, Dec 21), a child too
     const made = {}, carry = {}, bySheet = poses?.sheet?.[0]?.length, standCells = bySheet ? poses.sheet[0] : frames[0], idleCells = bySheet ? poses.sheet[1] : frames[1];
     if (!lie) for (const id of Object.keys(MADE)) {
-      if (id === "hands-up" && !opts.crown) continue;
-      let f = madeFrame(standCells, id, opts.eyes); const beard = (!f && BEARDED[id]) || null;
+      if (id === "hands-up" && !opts.crown && !opts.up) continue;
+      let f = madeFrame(standCells, id, opts.eyes); let beard = (!f && BEARDED[id]) || null;
       if (beard) f = madeFrame(standCells, id, opts.eyes, null, beard);
+      if (!f && beard && id === "hands-up") f = madeFrame(standCells, id, opts.eyes, null, (beard = UP_FRONT));   // long hair at both shoulders: up in front of it
       // his idle frame drops a beard onto the arms: then they go one row lower, as on the stand frame
       let f1 = null; if (f && idleCells?.length) for (const use of [beard || (id === "think" && grownUp(standCells, opts.eyes) ? MADE[id][3] : null), MADE[id][3], BEARDED[id]]) if ((f1 = madeFrame(idleCells, id, opts.eyes, standCells, use))) break;
       if (beard && !f1) f = null;                                       // something in front of him on the idle frame (a jar): he keeps standing and bobbing

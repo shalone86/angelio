@@ -1,0 +1,333 @@
+# Knights, Friars and Queens 5: Joan of Arc. Her village and Saint Michael's voice, the king who hid, her banner at Orleans, the crowning at Reims, her cell, heaven, a church today.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# The battle is only told as "the city was free". Her death is told gently, with no fire: she looked at the cross and said the Name of Jesus.
+title: Saint Joan of Arc and the Hidden King
+slug: saint-joan-of-arc
+status: draft
+course: saints-knights-3d
+number: 5
+excerpt: >-
+  She was a girl from a little village, and God gave her a very big job! For kids.
+watch_id: saint-joan-of-arc
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2]
+kicker: Knights, Friars and Queens · Saint 5
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  respell: { Orleans: Orlayon, Reims: Ranss }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    joan: { speaker: "qwen:saint-martha", speed: 0.95 }
+    michael: { speaker: "qwen:saint-thomas", speed: 0.9 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1f3f86", "#5a9ad8", "#ffe9b0"]
+  lead: "Saint"
+  title: "Joan of Arc"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: joan-armor-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e0a83a", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c8503a", shoes: "#5a3b26" } }
+stage:
+  set: domremy
+  cast:
+    joan-v: { body: woman, figure: woman-idle, mark: joan, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#b8403a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    mother: { body: woman, figure: woman-veil-idle, mark: mother, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4a6a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    father: { body: man-beard, figure: man-beard-idle, mark: father, look: { hair: "#6a4424", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#7a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    poor-1: { body: old-man, figure: old-man-idle, mark: poor, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#8a7a6a", belt: "#4a3020", shoes: "#5a4030" } }
+    michael-v: { body: woman, figure: st-michael-idle, mark: michael, hidden: true, instant: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085" } }
+  away:
+    hall:
+      set: chinon-hall
+      cast:
+        joan-c: { body: woman, figure: woman-idle, mark: joan-in, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#b8403a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        king-c: { body: man, figure: man-idle, mark: king, look: { hair: "#6a4424", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        fake: { body: man-beard, figure: king-ethelbert-idle, mark: throne, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        lord-1: { body: man-beard, figure: man-beard-idle, mark: l1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#7a3a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        lady-1: { body: woman, figure: woman-veil-idle, mark: l2, recolor: { "#f4efe6": "#c8a05a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f6a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        lord-2: { body: man, figure: man-idle, mark: l3, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#4a5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        lady-2: { body: woman, figure: woman-veil-idle, mark: l4, recolor: { "#f4efe6": "#d8a0a8" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#6a4a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    city:
+      set: orleans
+      cast:
+        joan-o: { body: woman, figure: joan-armor-idle, mark: joan, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a" } }
+        kn-1: { body: man, figure: crusader-knight-idle, mark: s1, recolor: { "#c0242e": "#2f5a9a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        kn-2: { body: man, figure: crusader-knight-idle, mark: s2, recolor: { "#c0242e": "#2f5a9a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        kn-3: { body: man, figure: crusader-knight-idle, mark: s3, recolor: { "#c0242e": "#2f5a9a" }, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        kn-4: { body: man, figure: crusader-knight-idle, mark: s4, recolor: { "#c0242e": "#2f5a9a" }, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#c89060" } }
+        kn-5: { body: man, figure: crusader-knight-idle, mark: s5, recolor: { "#c0242e": "#2f5a9a" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        kn-6: { body: man, figure: crusader-knight-idle, mark: s6, recolor: { "#c0242e": "#2f5a9a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+      props:
+        banner: { kit: joan-standard, mark: standard }
+    crowning:
+      set: reims-crowning
+      cast:
+        bishop-r: { body: man, figure: bishop-mass-idle, mark: dunstan, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        king-r: { body: man-beard, figure: king-ethelbert-idle, mark: king, crown: none, look: { hair: "#6a4424", eyes: "#2a1a10", skin: "#f0c69a" } }
+        joan-r: { body: woman, figure: joan-armor-idle, mark: joan, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a" } }
+        lord-r: { body: man-beard, figure: man-beard-idle, mark: w1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#7a3a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        lady-r: { body: woman, figure: woman-veil-idle, mark: w2, recolor: { "#f4efe6": "#c8a05a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f6a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        lord-s: { body: man, figure: man-idle, mark: w3, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#4a5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+    cell:
+      set: rouen-cell
+      cast:
+        joan-p: { body: woman, figure: woman-idle, mark: joan, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#b8403a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        friar: { body: man, figure: monk-brown-idle, mark: friar-in, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        joan-h: { body: woman, figure: joan-armor-idle, mark: martyr, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        michael-h: { body: woman, figure: st-michael-idle, mark: h1, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085" } }
+        cath-h: { body: woman, figure: saint-catherine-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#2a180c", eyes: "#2a1a10", skin: "#b07a4a" } }
+    today:
+      set: joan-today
+      cast:
+        kid-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e0a83a", shoes: "#5a3b26" } }
+        kid-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c8503a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#4a7a9a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a7a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        gran-t: { body: old-man, figure: old-man-idle, mark: gran, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#7a5a6a", belt: "#4a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The girl from the village
+  - id: lead-1
+    say: >-
+      Long ago, in a little village in France, there lived a girl named Joan. She could not read or write. But she was very good at sewing and spinning! She loved to pray, and she loved to help the poor.
+    cues:
+      - { at: 0, camera: wide, card: none, mother: hands-back, father: hands-back }
+      - { at: But she was, camera: near, joan-v: hold-low }
+      - { at: She loved to, joan-v: pray-standing }
+      - { at: and she loved, camera: wide, joan-v: hold-out, poor-1: hold-wide }
+
+  - id: village-q
+    say: "What was Joan very good at? Sewing and spinning, fishing in the sea, or racing horses?"
+    ask:
+      choose:
+        - { text: "Sewing and spinning", say: "Sewing and spinning" }
+        - { text: "Fishing in the sea", say: "fishing in the sea" }
+        - { text: "Racing horses", say: "racing horses" }
+      answer: 1
+      recap: { say: "What was Joan very good at? Sewing and spinning, fishing in the sea, or racing horses?", q: "What was Joan very good at?" }
+    cues: []
+
+  # 2. The voice
+  - id: lead-2
+    say: >-
+      Sewing and spinning! There was a long war in France, and people were sad. And one day, when Joan was thirteen, she saw a bright light. She heard the voice of Saint Michael, the angel! He told her that God wanted her to help the king, and save her people. But Joan said,
+    cues:
+      - { at: 0, camera: wide, joan-v: stand, mother: stand, father: { walk: father-out, speed: 2.4 }, poor-1: { walk: poor-out, speed: 2.4 } }
+      - { at: And one day, mother: { walk: mother-out, speed: 2.4 }, joan-v: stand }
+      - { at: she saw a, light: voice.light, joan-v: { walk: joan-look, speed: 0.5 } }
+      - { at: She heard the, camera: near, show: michael-v }
+      - { at: He told her, joan-v: pray-standing }
+      - { at: But Joan said, joan-v: hold-wide }
+
+  - id: quote-1
+    say: >-
+      I am a poor girl; I do not know how to ride or fight.
+    voices: { "I am": joan }
+    quote: { cite: "The Catholic Encyclopedia", highlight: "a poor girl" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: quote-2
+    say: >-
+      It is God who commands it.
+    voices: { "It is": michael }
+    quote: { cite: "The Catholic Encyclopedia", highlight: "God who commands it" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none, joan-v: pray-standing }
+
+  - id: voice-q
+    say: "Who came to speak to Joan? A lost traveler, Saint Michael the angel, or the queen of France?"
+    ask:
+      choose:
+        - { text: "A lost traveler", say: "A lost traveler" }
+        - { text: "Saint Michael the angel", say: "Saint Michael the angel" }
+        - { text: "The queen of France", say: "the queen of France" }
+      answer: 2
+      recap: { say: "Who came to speak to Joan? A lost traveler, Saint Michael the angel, or the queen of France?", q: "Who came to speak to Joan?" }
+    cues: []
+
+  # 3. The hidden king
+  - id: lead-3
+    say: >-
+      Saint Michael the angel! So Joan said yes to God. She went on a long journey to find the king. Now, the king wanted to test her. So he took off his crown, and he hid with his people! Another man stood by the throne. But Joan walked right past him. She went straight to the real king, and she bowed. She had never seen him before!
+    cues:
+      - { at: 0, camera: near }
+      - { at: She went on, go: hall, camera: wide, lord-1: hands-back, lord-2: arms-crossed, lady-1: stand, lady-2: hands-back }
+      - { at: Now the king, camera: near, king-c: hands-back }
+      - { at: Another man stood, camera: wide, fake: hold-wide }
+      - { at: But Joan walked, joan-c: { walk: joan, speed: 1.7 }, fake: stand }
+      - { at: She went straight, camera: near, joan-c: { walk: joan-king, speed: 1.0 } }
+      - { at: and she bowed, joan-c: kneel, king-c: hold-wide }
+      - { at: She had never, camera: wide, lord-1: hold-wide, lord-2: hold-wide, lady-1: hold-wide, lady-2: hold-wide }
+
+  - id: king-q
+    say: "What did the king do to test Joan? He asked her to sing, he gave her a horse, or he hid with his people?"
+    ask:
+      choose:
+        - { text: "He asked her to sing", say: "He asked her to sing" }
+        - { text: "He gave her a horse", say: "he gave her a horse" }
+        - { text: "He hid with his people", say: "he hid with his people" }
+      answer: 3
+      recap: { say: "What did the king do to test Joan? He asked her to sing, he gave her a horse, or he hid with his people?", q: "What did the king do to test Joan?" }
+    cues: []
+
+  # 4. The banner
+  - id: lead-4
+    say: >-
+      He hid with his people! The king believed her. Joan put on shining armor, and she rode with the soldiers to a city named Orleans. She told them all to pray. And she carried a big white banner. She put two holy names on it!
+    cues:
+      - { at: 0, go: hall, camera: wide, joan-c: stand, king-c: stand }
+      - { at: Joan put on, go: city, camera: wide, kn-1: hands-back, kn-3: hands-back, kn-6: hands-back }
+      - { at: She told them, camera: near, joan-o: pray-standing, kn-1: pray-standing, kn-2: pray-standing, kn-3: pray-standing, kn-4: pray-standing, kn-5: pray-standing, kn-6: pray-standing }
+      - { at: And she carried, camera: wide, joan-o: hold-wide, kn-1: stand, kn-2: stand, kn-3: stand, kn-4: stand, kn-5: stand, kn-6: stand }
+
+  - id: banner-tap
+    say: >-
+      Tap the banner to open it!
+    ask:
+      tap: banner.flag
+      q: Tap the banner to open it!
+      hint: 4
+      then: { light: banner.open }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Her banner had the names of Jesus and the Virgin Mary."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: flag, joan-o: stand }
+
+  - id: explain-4
+    say: >-
+      Jesus and Maria! Maria is the Virgin Mary. Soon the city was free! Then Joan took the king to a great church in Reims. And he was crowned, with Joan standing near him.
+    cues:
+      - { at: 0, camera: flag }
+      - { at: Soon the city, camera: wide, joan-o: pray, kn-1: hold-wide, kn-2: wave, kn-3: hold-wide, kn-4: wave, kn-5: wave, kn-6: hold-wide }
+      - { at: Then Joan took, go: crowning, camera: wide, joan-r: hands-back, king-r: { crown: none } }
+      - { at: And he was, camera: near, bishop-r: hold-out, king-r: { crown: bishop-r } }
+      - { at: with Joan standing, camera: wide, king-r: { crown: on }, joan-r: pray-standing, lord-r: hold-wide, lady-r: hold-wide, lord-s: hold-wide }
+
+  # 5. God first
+  - id: lead-5
+    say: >-
+      But the war was not over. Joan was caught, and she was put in prison. The judges were not fair to her. But Joan loved God most of all. She said,
+    cues:
+      - { at: 0, go: cell, camera: wide, joan-p: { eyes: sad } }
+      - { at: The judges were, camera: near }
+      - { at: But Joan loved, joan-p: { pose: pray-standing, eyes: normal } }
+
+  - id: quote-3
+    say: >-
+      We must serve God first.
+    voices: { "We must": joan }
+    quote: { cite: "Saint Joan of Arc", highlight: "serve God first" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-5
+    say: >-
+      Joan was only nineteen when she died. A priest held up a cross for her to see. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!
+    cues:
+      - { at: 0, camera: wide, friar: { walk: friar, speed: 2.2 } }
+      - { at: A priest held, camera: near, holds: { cross: friar }, friar: hold-out }
+      - { at: She looked at, joan-p: pray-standing }
+      - { at: Years later the, camera: wide }
+
+  - id: first-q
+    say: "Who did Joan say we must serve first? The king, god, or the soldiers?"
+    ask:
+      choose:
+        - { text: "The king", say: "The king" }
+        - { text: "God", say: "god" }
+        - { text: "The soldiers", say: "the soldiers" }
+      answer: 2
+      recap: { say: "Who did Joan say we must serve first? The king, god, or the soldiers?", q: "Who did Joan say we must serve first?" }
+    cues: []
+
+  # 6. Heaven, and today
+  - id: heaven
+    say: >-
+      God! And now, Saint Joan is with Jesus in heaven. Saint Michael and Saint Catherine are there! Today, many churches have a statue of Saint Joan, with her banner.
+    cues:
+      - { at: 0, go: heaven, camera: wide, joan-h: pray }
+      - { at: Today many churches, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: with her banner, dad-t: point, kid-1: stand, kid-2: hold-wide }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Joan's feast is May 30. Joan said yes to God, and you can say yes to God today! Say your prayers. Tell the truth. Be brave! Saint Joan, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, gran-t: stand, dad-t: hands-back }
+      - { at: and you can, mom-t: hold-wide }
+      - { at: Say your prayers, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: Be brave, kid-1: hold-wide, kid-2: hands-back }
+      - { at: Saint Joan pray, kid-1: wave, kid-2: wave, dad-t: wave, mom-t: stand }
+
+sources:
+  - { id: ce, label: "The Catholic Encyclopedia: St. Joan of Arc", url: "https://www.newadvent.org/cathen/08409c.htm" }
+  - { id: b16, label: "Pope Benedict XVI, General Audience, January 26, 2011: Saint Joan of Arc", url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2011/documents/hf_ben-xvi_aud_20110126.html" }
+
+claims:
+  - says: "She could not read or write, but she was good at sewing and spinning."
+    in: [lead-1, village-q]
+    quotes:
+      - { from: ce, cite: "St. Joan of Arc", text: "She never learned to read or write but was skilled in sewing and spinning" }
+      - { from: ce, cite: "St. Joan of Arc", text: "a singularly pious child" }
+  - says: "At thirteen she heard a voice and saw a light; it was Saint Michael."
+    in: [lead-2, quote-1, quote-2, voice-q]
+    quotes:
+      - { from: ce, cite: "St. Joan of Arc", text: "It was at the age of thirteen and a half" }
+      - { from: ce, cite: "St. Joan of Arc", text: "a blaze of light accompanied it" }
+      - { from: ce, cite: "St. Joan of Arc", text: "I am a poor girl; I do not know how to ride or fight." }
+      - { from: ce, cite: "St. Joan of Arc", text: "It is God who commands it." }
+    note: "Her answer came later, at sixteen or seventeen, and the book says only that the voices replied; the lesson puts both together and lets Saint Michael speak."
+  - says: "The king hid among his people, and she knew him at once."
+    in: [lead-3, king-q]
+    quotes:
+      - { from: ce, cite: "St. Joan of Arc", text: "the king had disguised himself, but she at once saluted him without hesitation amidst a group of attendants" }
+  - says: "Her banner had the names of Jesus and the Virgin Mary."
+    in: [lead-4, banner-tap, explain-4]
+    quotes:
+      - { from: ce, cite: "St. Joan of Arc", text: "a standard bearing the words Jesus, Maria" }
+  - says: "The city was free, and the king was crowned at Reims with Joan near him."
+    in: [explain-4]
+    quotes:
+      - { from: ce, cite: "St. Joan of Arc", text: "the siege raised" }
+      - { from: ce, cite: "St. Joan of Arc", text: "Charles VII was solemnly crowned, the Maid standing by with her standard" }
+  - says: "We must serve God first."
+    in: [quote-3, first-q]
+    quotes:
+      - { from: b16, cite: "January 26, 2011", text: "We must serve God first" }
+  - says: "She died looking at the cross and saying the Name of Jesus; later the Church said the judgment was wrong."
+    in: [explain-5]
+    quotes:
+      - { from: b16, cite: "January 26, 2011", text: "her gaze fixed upon the Crucified Jesus and crying out several times the Name of Jesus" }
+      - { from: b16, cite: "January 26, 2011", text: "ended with a solemn sentence that declared the condemnation null and void" }
+  - says: "She is a saint; her feast is May 30."
+    in: [heaven, goodbye]
+    quotes:
+      - { from: b16, cite: "January 26, 2011", text: "canonized by Benedict XV in 1920" }
