@@ -1,0 +1,274 @@
+# Knights, Friars and Queens 4: Nerses the Gracious. The Red Monastery, his window over the river (a riddle, then the sun comes up), the sick outside Edessa, heaven, an Armenian church today.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# The riddle is ours, made in his way: the texts of his own riddles were not found in English. The lesson says so ("a riddle like his").
+title: Saint Nerses and the Riddle
+slug: saint-nerses-the-gracious
+status: draft
+course: saints-knights-3d
+number: 4
+excerpt: >-
+  He wrote riddles for children and songs for the sunrise. Can you guess the riddle? For kids.
+watch_id: saint-nerses-the-gracious
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2]
+kicker: Knights, Friars and Queens · Saint 4
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  respell: { Nerses: Nair-sess, Edessa: Eh-dessa }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    nerses: { speaker: "qwen:saint-peter", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1f3f86", "#5a9ad8", "#ffe9b0"]
+  lead: "Saint"
+  title: "Nerses"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-nerses-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#4a3424", eyes: "#2a1a10", skin: "#cf9a68" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#cf9a68", dress: "#c8503a", shoes: "#5a3b26" } }
+    - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#e0a83a", shoes: "#5a3b26" } }
+stage:
+  set: red-monastery
+  cast:
+    ners-b: { body: child, figure: child-idle, mark: nerses, recolor: { "#3399cc": "#cf9a68" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#cf9a68", shirt: "#3f7a9a", shoes: "#5a3b26" } }
+    greg-b: { body: child, figure: child-idle, mark: brother, recolor: { "#3399cc": "#cf9a68" }, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#cf9a68", shirt: "#a8603a", shoes: "#5a3b26" } }
+    teach: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: teacher, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#d8a878" } }
+    mk-1: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+    mk-2: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m2, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#d8a878" } }
+  away:
+    room:
+      set: hromkla-room
+      cast:
+        ners-r: { body: man-beard, figure: saint-nerses-idle, mark: nerses, look: { hair: "#4a3424", eyes: "#2a1a10", skin: "#cf9a68" } }
+        kid-a: { body: child-girl, figure: child-girl-idle, mark: c1, recolor: { "#3399cc": "#cf9a68" }, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#cf9a68", dress: "#c8503a", shoes: "#5a3b26" } }
+        kid-b: { body: child, figure: child-idle, mark: c2, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#e0a83a", shoes: "#5a3b26" } }
+        mom-a: { body: woman, figure: woman-veil-idle, mark: c3, recolor: { "#f4efe6": "#e8dcc0" }, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#cf9a68", dress: "#7a3a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+      props:
+        view: { kit: dawn-window, mark: window }
+    gate:
+      set: edessa-gate
+      cast:
+        sick-1: { body: man, figure: old-man-lying, mark: bed-1, eyes: sad, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a7a5a", belt: "#4a2c1a", shoes: "#8a7a5a" } }
+        sick-2: { body: man, figure: man-beard-asleep, mark: bed-2, eyes: sad, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a7a5a", belt: "#4a2c1a", shoes: "#6a7a5a" } }
+        well-1: { body: old-man, figure: old-man-idle, mark: up-1, hidden: true, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        well-2: { body: man-beard, figure: man-beard-idle, mark: up-2, hidden: true, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        reader: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: reader-in, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        help-1: { body: man, figure: man-idle, mark: h1-in, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#cf9a68", shirt: "#a8503a", belt: "#4a3020", shoes: "#5a4030" } }
+        help-2: { body: woman, figure: woman-veil-idle, mark: h2-in, recolor: { "#f4efe6": "#5a8aa0" }, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#e0b48c", dress: "#4a6a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        town-a: { body: man-beard, figure: man-beard-idle, mark: n1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#7a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        town-b: { body: woman, figure: woman-veil-idle, mark: n2, recolor: { "#f4efe6": "#c8a05a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#cf9a68", dress: "#8a4a3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        ners-h: { body: man-beard, figure: saint-nerses-idle, mark: martyr, halo: add, look: { hair: "#4a3424", eyes: "#2a1a10", skin: "#cf9a68" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        greg-h: { body: man-beard, figure: east-bishop-idle, mark: h1, pose: pray-standing, halo: add, look: { hair: "#d8d2c6", eyes: "#2a1a10", skin: "#cf9a68" } }
+        theo-h: { body: man-beard, figure: saint-theodosius-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#7a5a3a", eyes: "#2a1a10", skin: "#e8c0a0" } }
+    today:
+      set: red-monastery
+      today: true
+      cast:
+        kid-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#cf9a68" }, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#cf9a68", shirt: "#3f7a9a", shoes: "#5a3b26" } }
+        kid-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#e0a83a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#cf9a68" }, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#cf9a68", dress: "#8a3a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#5a7a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        gran-t: { body: old-man, figure: old-man-idle, mark: gran, look: { eyes: "#2a1a10", skin: "#cf9a68", shirt: "#6a5a7a", belt: "#4a3020", shoes: "#5a4030" } }
+        priest-t: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: priest, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The Red Monastery
+  - id: lead-1
+    say: >-
+      Long ago, there lived an Armenian boy named Nerses. When Nerses was still young, his father died. So he and his big brother Gregory went to live with the monks, high in the mountains. It was called the Red Monastery! The monks taught the two boys to read, and to sing, and to pray.
+    cues:
+      - { at: 0, camera: wide, card: none, teach: hands-back, mk-1: stand, mk-2: hands-back }
+      - { at: When Nerses was, camera: near, ners-b: { eyes: sad }, greg-b: { eyes: sad } }
+      - { at: So he and, camera: wide, ners-b: { eyes: normal }, greg-b: { eyes: normal }, teach: hold-wide }
+      - { at: It was called, mk-1: hold-wide }
+      - { at: The monks taught, camera: near, teach: hold-out, ners-b: pray-standing, greg-b: hands-back }
+
+  - id: home-q
+    say: "Where did Nerses grow up? In a big ship, in a monastery, or in a bakery?"
+    ask:
+      choose:
+        - { text: "In a big ship", say: "In a big ship" }
+        - { text: "In a monastery", say: "in a monastery" }
+        - { text: "In a bakery", say: "in a bakery" }
+      answer: 2
+      recap: { say: "Where did Nerses grow up? In a big ship, in a monastery, or in a bakery?", q: "Where did Nerses grow up?" }
+    cues: []
+
+  # 2. The gracious one
+  - id: lead-2
+    say: >-
+      In a monastery! Nerses grew up, and he became the leader of the whole Armenian Church. He lived high above a great river. Some Christians were angry with each other, and Nerses wrote letters to help them make peace. His words were so gentle and kind that people called him Nerses the Gracious!
+    cues:
+      - { at: 0, go: room, camera: wide, ners-r: hands-back, mom-a: hands-back }
+      - { at: He lived high, camera: river }
+      - { at: Some Christians were, camera: near, ners-r: { walk: desk, speed: 0.5 } }
+      - { at: His words were, camera: wide, ners-r: { walk: nerses, speed: 0.6 }, mom-a: hold-wide }
+
+  - id: name-q
+    say: "What did people call him? Nerses the Strong, nerses the Fast, or nerses the Gracious?"
+    ask:
+      choose:
+        - { text: "Nerses the Strong", say: "Nerses the Strong" }
+        - { text: "Nerses the Fast", say: "Nerses the Fast" }
+        - { text: "Nerses the Gracious", say: "Nerses the Gracious" }
+      answer: 3
+      recap: { say: "What did people call him? Nerses the Strong, nerses the Fast, or nerses the Gracious?", q: "What did people call him?" }
+    cues: []
+
+  # 3. The riddle
+  - id: lead-3
+    say: >-
+      Nerses the Gracious! And do you know what else he wrote? Riddles, for children! Here is a riddle like his. Listen! I have no feet, but I climb over the mountain. I have no mouth, but I wake up the whole world. What am I?
+    voices: { "I have no feet": nerses, "I have no mouth": nerses, "What am I": nerses }
+    cues:
+      - { at: 0, camera: wide, kid-a: hands-back, kid-b: stand, ners-r: stand }
+      - { at: Riddles for children, camera: near, ners-r: hold-wide, kid-a: hold-wide, kid-b: hold-wide }
+      - { at: Listen, camera: wide, ners-r: point, kid-a: stand, kid-b: stand }
+      - { at: I have no mouth, ners-r: hold-wide }
+      - { at: What am I, kid-a: hands-back, kid-b: hands-back }
+
+  - id: sun-tap
+    say: >-
+      Tap the window to find the answer!
+    ask:
+      tap: view.window
+      q: Tap the window to find the answer!
+      hint: 4
+      then: { light: room.dawn }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? The answer to the riddle was the sun."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: window }
+
+  - id: explain-3
+    say: >-
+      It's the sun! Every morning, the sun made Nerses think of Jesus. So he wrote a song to sing at sunrise.
+    cues:
+      - { at: 0, camera: wide, kid-a: hold-wide, kid-b: hold-wide, ners-r: stand }
+      - { at: So he wrote, camera: near, ners-r: pray, kid-a: pray-standing, kid-b: pray-standing }
+
+  - id: quote-1
+    say: >-
+      O Day-spring, Sun of righteousness, shine forth with light for me!
+    voices: { "O Day-spring": nerses }
+    quote: { cite: "Saint Nerses, Morning Song", highlight: "shine forth with light" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  # 4. The sick of Edessa
+  - id: lead-4
+    say: >-
+      Then one day, Nerses heard sad news. In the city of Edessa, many people were sick. The others put them outside the city, all alone! They thought God was punishing them. But Nerses wrote them a letter. He said that God was not punishing the sick. He said, do not stay away from them. Take care of them!
+    cues:
+      - { at: 0, go: gate, camera: wide, town-a: arms-crossed, town-b: stand }
+      - { at: The others put, camera: near }
+      - { at: They thought God, camera: wide }
+      - { at: But Nerses wrote, reader: { walk: reader, speed: 2.2 } }
+      - { at: He said that, camera: near, holds: { scroll: reader }, reader: hold-out, town-a: stand }
+      - { at: Take care of, town-a: hands-back, town-b: pray-standing }
+
+  - id: explain-4
+    say: >-
+      So the people went out to the sick. They brought them food, and they took good care of them. And soon, the sickness was gone!
+    cues:
+      - { at: 0, camera: wide, holds: { scroll: none }, reader: hands-back, town-a: { walk: h1, speed: 1.0 }, town-b: { walk: h2, speed: 1.0 } }
+      - { at: They brought them, holds: { bowl: town-a, bowl-2: town-b }, town-a: hold-out, town-b: hold-out, help-1: { walk: g1, speed: 1.6 }, help-2: { walk: g2, speed: 1.6 } }
+      - { at: And soon the, camera: near, hide: [sick-1, sick-2], show: [well-1, well-2], well-1: hold-wide, well-2: hold-wide, holds: { bowl: none, bowl-2: none }, town-a: hands-back, town-b: pray-standing, help-1: hold-wide, help-2: pray-standing }
+
+  - id: sick-q
+    say: "What did Nerses tell the people to do? Take care of the sick, stay far away, or move to a new city?"
+    ask:
+      choose:
+        - { text: "Take care of the sick", say: "Take care of the sick" }
+        - { text: "Stay far away", say: "stay far away" }
+        - { text: "Move to a new city", say: "move to a new city" }
+      answer: 1
+      recap: { say: "What did Nerses tell the people to do? Take care of the sick, stay far away, or move to a new city?", q: "What did Nerses tell the people to do?" }
+    cues: []
+
+  # 5. Heaven, and today
+  - id: heaven
+    say: >-
+      Take care of the sick! Nerses also wrote a prayer with twenty-four little parts. That's one for every hour of the day! And now, Saint Nerses is with Jesus in heaven. Armenian Christians still pray his prayer, and they still sing his songs. And in the year 2026, Pope Leo added his name to the big list of saints for the whole Church!
+    cues:
+      - { at: 0, camera: wide, reader: hold-out }
+      - { at: And now Saint, go: heaven, camera: wide, ners-h: pray }
+      - { at: Armenian Christians still, go: today, camera: wide, priest-t: hands-back, mom-t: pray-standing, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: And in the, camera: near, priest-t: hold-wide, kid-1: stand, kid-2: hold-wide }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Nerses's feast is August 13. Tomorrow, when the sun comes up, say good morning to Jesus! And can you make up a riddle of your own? Saint Nerses, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, gran-t: stand, priest-t: stand }
+      - { at: Tomorrow when the, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: And can you, kid-1: hands-back, kid-2: hold-wide, mom-t: hold-wide }
+      - { at: Saint Nerses pray, kid-1: wave, kid-2: wave, dad-t: wave, mom-t: stand }
+
+sources:
+  - { id: wn, label: "Wikipedia: Nerses IV the Gracious", url: "https://en.wikipedia.org/wiki/Nerses_IV_the_Gracious" }
+  - { id: alp, label: "Armenian Legends and Poems (Project Gutenberg): Armenia, its epics, folk-songs, and mediaeval poetry", url: "https://gutenberg.org/files/54036/old/54036-h/54036-h.htm" }
+  - { id: cu, label: "Dicastery for Promoting Christian Unity: Inclusion of Nerses the Gracious in the Roman Martyrology", url: "https://www.christianunity.va/content/unitacristiani/en/news/2026/2026-05-18-inclusion-Nerses-the-Gracious-in-roman-martyrology.html" }
+  - { id: hye, label: "Morning Song, in Alice Stone Blackwell's English", url: "https://hyeforum.com/topic/5387-st-nerses-shnorhali/" }
+
+claims:
+  - says: "His father died, and he and his brother Gregory went to the Red Monastery in the mountains."
+    in: [lead-1, home-q]
+    quotes:
+      - { from: wn, cite: "Early life", text: "After the early death of his father, Nerses and his older brother Gregory were placed under the guardianship of their maternal granduncle" }
+      - { from: wn, cite: "Early life", text: "who placed them in the Karmir Vank (Red Monastery)" }
+  - says: "He led the Armenian Church, and he was called the Gracious."
+    in: [lead-2, name-q]
+    quotes:
+      - { from: cu, cite: "May 18, 2026", text: "Catholicos of Armenia from 1166 to 1173" }
+      - { from: cu, cite: "May 18, 2026", text: "he received the title" }
+    note: "He led the Armenian Church, which was not then in full communion with Rome; the lesson says only that he worked for peace between Christians."
+  - says: "He wrote riddles, and verses for children."
+    in: [lead-3, sun-tap]
+    quotes:
+      - { from: alp, cite: "Mediaeval poetry", text: "Nerses also wrote verses for children, and riddles" }
+    note: "The riddle about the sun is ours, made like his."
+  - says: "His morning song."
+    in: [explain-3, quote-1]
+    quotes:
+      - { from: hye, cite: "Morning Song", text: "O Day-spring, Sun of righteousness, shine forth with light for me" }
+  - says: "The sick of Edessa were put outside the city, and he told the people to care for them."
+    in: [lead-4, explain-4, sick-q]
+    quotes:
+      - { from: alp, cite: "Mediaeval poetry", text: "sufferers from the disease were taken out of the town and segregated" }
+      - { from: alp, cite: "Mediaeval poetry", text: "the disease was not sent from Heaven as a punishment and people should not avoid the sick" }
+      - { from: alp, cite: "Mediaeval poetry", text: "they nursed the patients and in a short time the pestilence was stayed" }
+  - says: "A prayer in twenty-four parts."
+    in: [heaven]
+    quotes:
+      - { from: alp, cite: "Mediaeval poetry", text: "One of his prayers is divided into twenty-four verses, according to the twenty-four hours" }
+  - says: "Pope Leo added him to the Roman Martyrology; his feast is August 13."
+    in: [heaven, goodbye]
+    quotes:
+      - { from: cu, cite: "May 18, 2026", text: "the Holy Father announced the inclusion of Saint Nerses the Gracious in the Roman Martyrology" }
+      - { from: wn, cite: "Feast", text: "which holds his feast on 13 August" }

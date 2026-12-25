@@ -1,0 +1,280 @@
+# Knights, Friars and Queens 6: Sergius of Radonezh. The field with the oak, his home, the forest and the bear, the spring, heaven, an icon corner today.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# Everything comes from the Life his own monk Epiphanius wrote. The battle and the princes are left out.
+title: Saint Sergius and the Hungry Bear
+slug: saint-sergius-of-radonezh
+status: draft
+course: saints-knights-3d
+number: 6
+excerpt: >-
+  He lived alone in the deep forest, and a big bear came to visit! For kids.
+watch_id: saint-sergius-of-radonezh
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2]
+kicker: Knights, Friars and Queens · Saint 6
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  respell: { Radonezh: Rah-doe-nezh }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    sergius: { speaker: "qwen:saint-andrew", speed: 0.92 }
+    elder: { speaker: "qwen:saint-john-old", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1f3f86", "#5a9ad8", "#ffe9b0"]
+  lead: "Saint"
+  title: "Sergius"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-sergius-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#8a5a34", eyes: "#2a1a10", skin: "#ecc4a0" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#8a5a34", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e0a83a", shoes: "#5a3b26" } }
+    - { kit: brown-bear, pos: [1.5, 0, 0], face: -0.55, scale: 1.25 }
+stage:
+  set: radonezh-field
+  cast:
+    bart: { body: child, figure: child-idle, mark: boy-in, recolor: { "#3399cc": "#ecc4a0" }, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#ecc4a0", shirt: "#b8503a", shoes: "#5a3b26" } }
+    elder-f: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: elder, look: { hair: "#d8d2c6", eyes: "#2a1a10", skin: "#e0b48c" } }
+  away:
+    house:
+      set: radonezh-field
+      cast:
+        bart-h: { body: child, figure: child-idle, mark: boy-home, recolor: { "#3399cc": "#ecc4a0" }, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#ecc4a0", shirt: "#b8503a", shoes: "#5a3b26" } }
+        elder-h: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: elder-home, look: { hair: "#d8d2c6", eyes: "#2a1a10", skin: "#e0b48c" } }
+        mom-h: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#8a5a34", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4a7a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        dad-h: { body: man-beard, figure: man-beard-idle, mark: dad, look: { hair: "#8a5a34", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#7a5a3a", belt: "#4a3020", shoes: "#5a4030" } }
+    forest:
+      set: radonezh-forest
+      cast:
+        serg-f: { body: man-beard, figure: saint-sergius-idle, mark: sergius, look: { hair: "#8a5a34", eyes: "#2a1a10", skin: "#ecc4a0" } }
+        steph: { body: man-beard, figure: man-beard-idle, mark: brother, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        loaf: { kit: forest-bread, mark: bread, hidden: true }
+    spring:
+      set: radonezh-forest
+      monks: true
+      cast:
+        serg-s: { body: man-beard, figure: saint-sergius-idle, mark: sergius, look: { hair: "#8a5a34", eyes: "#2a1a10", skin: "#ecc4a0" } }
+        mk-1: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+        mk-2: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m2, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        mk-3: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m3, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        mk-4: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#c89060" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        serg-h: { body: man-beard, figure: saint-sergius-idle, mark: martyr, halo: add, look: { hair: "#8a5a34", eyes: "#2a1a10", skin: "#ecc4a0" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        anthony-h: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: h1, pose: pray-standing, halo: add, look: { hair: "#d8d2c6", eyes: "#2a1a10", skin: "#e0b48c" } }
+        theo-h: { body: man-beard, figure: saint-theodosius-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#7a5a3a", eyes: "#2a1a10", skin: "#e8c0a0" } }
+    today:
+      set: icon-corner
+      feast: icon-saint-sergius
+      cast:
+        kid-1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a5a34", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e0a83a", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#c8503a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a4a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        gran-t: { body: old-man, figure: old-man-idle, mark: gran, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a7a6a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        lamp: { kit: icon-lamp, mark: lamp }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The boy who could not read
+  - id: lead-1
+    say: >-
+      Long ago, there lived a boy named Bartholomew. His brothers learned to read. But Bartholomew just could not do it! He tried, and he tried. He prayed, and he asked God to help him. Then one day, his father sent him out to look for a lost horse. And under a big oak tree, he met an old monk, who was praying.
+    cues:
+      - { at: 0, camera: wide, card: none, elder-f: pray-standing, bart: { walk: boy, speed: 1.0 } }
+      - { at: He tried and, bart: { eyes: sad } }
+      - { at: He prayed and, camera: near, bart: pray-standing }
+      - { at: Then one day, camera: wide, bart: { pose: stand, eyes: normal } }
+      - { at: And under a, camera: near, bart: hands-back }
+
+  - id: oak-q
+    say: "What was the old monk doing under the tree? Sleeping, eating apples, or praying?"
+    ask:
+      choose:
+        - { text: "Sleeping", say: "Sleeping" }
+        - { text: "Eating apples", say: "eating apples" }
+        - { text: "Praying", say: "praying" }
+      answer: 3
+      recap: { say: "What was the old monk doing under the tree? Sleeping, eating apples, or praying?", q: "What was the old monk doing under the tree?" }
+    cues: []
+
+  # 2. The blessed bread
+  - id: lead-2
+    say: >-
+      Praying! The boy waited until the monk was done. Then he said, Please pray for me, so that I can read! The old monk prayed for him. He gave him a little piece of blessed bread. Then they went home together, and the monk gave him a holy book. And Bartholomew could read! His mother and father were amazed.
+    cues:
+      - { at: 0, camera: near, elder-f: stand }
+      - { at: Then he said, bart: hold-wide }
+      - { at: The old monk prayed, elder-f: bless, bart: pray-standing }
+      - { at: He gave him, holds: { bread: elder-f }, elder-f: hold-out, bart: hold-out }
+      - { at: Then they went, holds: { bread: none }, go: house, camera: home, elder-h: stand, mom-h: hands-back, dad-h: hands-back }
+      - { at: and the monk gave, holds: { book: elder-h }, elder-h: hold-out, bart-h: hold-out }
+      - { at: And Bartholomew could, holds: { book: bart-h }, elder-h: stand }
+      - { at: His mother and, mom-h: hold-wide, dad-h: hold-wide }
+
+  - id: read-q
+    say: "What could Bartholomew do after the monk prayed for him? Fly like a bird, read the holy book, or lift the oak tree?"
+    ask:
+      choose:
+        - { text: "Fly like a bird", say: "Fly like a bird" }
+        - { text: "Read the holy book", say: "read the holy book" }
+        - { text: "Lift the oak tree", say: "lift the oak tree" }
+      answer: 2
+      recap: { say: "What could Bartholomew do after the monk prayed for him? Fly like a bird, read the holy book, or lift the oak tree?", q: "What could Bartholomew do after the monk prayed for him?" }
+    cues: []
+
+  # 3. The forest
+  - id: lead-3
+    say: >-
+      Read the holy book! When Bartholomew grew up, he and his brother went deep into the forest. They built a little hut, and a little wooden church. They named it for the Holy Trinity, the Father, and the Son, and the Holy Spirit! But it was cold there, and it was hard. So his brother went away. Bartholomew stayed, all alone with God. He became a monk, and he got a new name, Sergius.
+    cues:
+      - { at: 0, holds: { book: none }, go: forest, camera: wide, serg-f: hold-wide, steph: hands-back }
+      - { at: They named it, camera: near, serg-f: pray-standing, steph: pray-standing }
+      - { at: But it was, camera: wide, steph: arms-crossed, serg-f: stand }
+      - { at: So his brother, steph: { walk: brother-out, speed: 1.8 }, serg-f: wave }
+      - { at: Bartholomew stayed all, serg-f: stand }
+      - { at: He became a, camera: near, serg-f: pray }
+
+  # 4. The bear
+  - id: lead-4
+    say: >-
+      But he was not all alone! One day, a big bear came out of the trees. Sergius was not afraid. He saw that the bear was just hungry. So he put a piece of bread on an old tree stump. After that, the bear came back, again and again! Some days, Sergius had only one piece of bread left. Do you know who got it?
+    cues:
+      - { at: 0, camera: wide, serg-f: stand }
+      - { at: One day a, light: woods.bear }
+      - { at: Sergius was not, serg-f: hands-back }
+      - { at: So he put, camera: near, show: loaf, serg-f: hold-out }
+      - { at: After that the, camera: wide, serg-f: hold-wide }
+      - { at: Some days Sergius, camera: near, serg-f: hold-low }
+      - { at: Do you know, serg-f: hands-back }
+
+  - id: bread-tap
+    say: >-
+      Tap the bread to give it to the bear!
+    ask:
+      tap: loaf.bread
+      q: Tap the bread to give it to the bear!
+      hint: 4
+      then: { light: [loaf.eaten, woods.eat] }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Sergius gave his last bread to the bear."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: ask, serg-f: hold-out }
+
+  # 5. The spring
+  - id: lead-5
+    say: >-
+      The bear got it! Then other monks came to live with Sergius. He did not want to be the boss. He wanted to help! He baked their bread. He sewed their clothes. He carried their water, up from far away. So one day, Sergius prayed and prayed for water. And right there, a spring came bubbling up!
+    cues:
+      - { at: 0, camera: near, serg-f: hold-wide }
+      - { at: Then other monks, go: spring, camera: wide, mk-1: hands-back, mk-2: stand, mk-3: hands-back, mk-4: stand }
+      - { at: He baked their, camera: near, holds: { bread: serg-s }, serg-s: hold-low }
+      - { at: He sewed their, holds: { bread: none }, serg-s: hold-out }
+      - { at: He carried their, holds: { bucket: serg-s }, serg-s: hold-low }
+      - { at: So one day, camera: wide, holds: { bucket: none }, serg-s: pray-standing }
+      - { at: And right there, camera: near, light: spring.flow, mk-1: hold-wide, mk-2: hold-wide, mk-3: hold-wide, mk-4: hold-wide }
+
+  - id: explain-5
+    say: >-
+      People began to call it Sergius's spring. But Sergius did not like that! He said,
+    cues:
+      - { at: 0, camera: wide, serg-s: stand, mk-1: stand, mk-3: hands-back }
+      - { at: But Sergius did, camera: near, serg-s: hold-wide }
+
+  - id: quote-1
+    say: >-
+      I did not give this water; God gave it.
+    voices: { "I did not": sergius }
+    quote: { cite: "The Life of Saint Sergius", highlight: "God gave it" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none, serg-s: pray-standing }
+
+  - id: water-q
+    say: "Who did Sergius say gave the water? God, the bear, or the king?"
+    ask:
+      choose:
+        - { text: "God", say: "God" }
+        - { text: "The bear", say: "the bear" }
+        - { text: "The king", say: "the king" }
+      answer: 1
+      recap: { say: "Who did Sergius say gave the water? God, the bear, or the king?", q: "Who did Sergius say gave the water?" }
+    cues: []
+
+  # 6. Heaven, and today
+  - id: heaven
+    say: >-
+      God! And now, Saint Sergius is with Jesus in heaven. Saint Anthony and Saint Theodosius of the caves are there! Today, people in the East and in the West ask him to pray for them. And many families ask him to help their children learn.
+    cues:
+      - { at: 0, go: heaven, camera: wide, serg-h: pray }
+      - { at: Today people in, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Sergius's feast is September 25. Is something hard for you to learn? Do not give up! Keep trying, and ask God to help you. And you can share your food, just like Saint Sergius! Saint Sergius, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, gran-t: stand }
+      - { at: Do not give, mom-t: hold-wide, kid-1: hands-back }
+      - { at: Keep trying and, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: And you can, kid-1: hold-out, kid-2: hold-out }
+      - { at: Saint Sergius pray, kid-1: wave, kid-2: wave, dad-t: wave, mom-t: stand }
+
+sources:
+  - { id: life, label: "The Life of Saint Sergius, by his monk Epiphanius (University of Oregon)", url: "https://pages.uoregon.edu/kimball/sergii.htm" }
+  - { id: oca, label: "OCA: Venerable Sergius of Radonezh", url: "https://www.oca.org/saints/lives/2025/09/25/102725-venerable-sergius-of-radonezh-the-wonderworker" }
+  - { id: ci, label: "Catholic Ireland: Saint Sergius of Radonezh", url: "https://catholicireland.net/?p=19876" }
+
+claims:
+  - says: "He could not learn to read; he was sent to find a lost foal and met an old monk praying under an oak."
+    in: [lead-1, oak-q]
+    quotes:
+      - { from: life, cite: "His youth", text: "One day his father sent him to seek for a lost foal" }
+      - { from: life, cite: "His youth", text: "This stranger was standing beneath an oak tree, praying devoutly" }
+  - says: "The monk gave him blessed bread, and he could read."
+    in: [lead-2, read-q]
+    quotes:
+      - { from: oca, cite: "Venerable Sergius", text: "gave Bartholomew a piece of prosphora" }
+      - { from: oca, cite: "Venerable Sergius", text: "for the understanding of Holy Scripture" }
+  - says: "He and his brother built a hut and a chapel of the Trinity in the forest, and his brother left."
+    in: [lead-3]
+    quotes:
+      - { from: life, cite: "In the forest", text: "First they built a hut, and then constructed a small chapel" }
+      - { from: oca, cite: "Venerable Sergius", text: "in the name of the Most Holy Trinity" }
+      - { from: oca, cite: "Venerable Sergius", text: "Stephen left his brother" }
+  - says: "The bear came for bread on a stump, and he gave it his only slice."
+    in: [lead-4, bread-tap]
+    quotes:
+      - { from: life, cite: "In the forest", text: "a bear used to come to the holy man" }
+      - { from: life, cite: "In the forest", text: "placed it on a log or stump" }
+      - { from: life, cite: "In the forest", text: "although there was but one slice of bread, the saint gave it to the bear" }
+  - says: "He baked, sewed and carried water for the monks, and a spring came when he prayed."
+    in: [lead-5, explain-5, quote-1, water-q]
+    quotes:
+      - { from: life, cite: "The monks", text: "baked the bread and cooked the food, cut out shoes and clothing and stitched them" }
+      - { from: life, cite: "The spring", text: "I did not give this water; God gave it to us unworthy men." }
+    note: "The quote is the first part of his sentence."
+  - says: "His feast is September 25, and Catholics keep it."
+    in: [heaven, goodbye]
+    quotes:
+      - { from: ci, cite: "September 25", text: "He was brought into the Roman Catholic Church Calendar in 1940" }
