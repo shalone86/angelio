@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hair and veil workshop</title>
+<meta name="claude:search" content="A workshop for comparing ways the ends of long hair and veils can follow the head, on 3D voxel women. Turn the head, look from the side or back, then save a pick or a note.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e4a52;--deep:#093940;--ink:#fdf8ea;--soft:#c3dedc;--pop:#ffe08a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:34px;line-height:1.05;margin:0 0 6px;font-weight:600}h2{font-size:24px;margin:32px 0 10px;font-weight:600}p{margin:0 0 14px;color:var(--soft);max-width:62ch}
+canvas{display:block;width:100%;border-radius:16px;background:var(--deep)}
+.top{display:grid;gap:18px}#big{aspect-ratio:4/3;touch-action:pan-y;cursor:grab}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:inherit;font-weight:500;color:var(--ink);background:#1a626b;border:0;border-radius:22px;min-height:44px;padding:8px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--pop);color:#3a2a08}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:var(--pop);color:#3a2a08}
+#name{font-size:26px;font-weight:600;margin:0;color:var(--ink)}
+label{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px;min-height:44px}input[type=range]{width:100%;accent-color:var(--pop);height:32px}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--deep);border:2px solid #2d7680;border-radius:14px;padding:10px 12px;min-height:76px;margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{padding:0 0 10px;border-radius:18px;background:var(--deep);text-align:center;overflow:hidden}.tile canvas{border-radius:0;aspect-ratio:1;margin-bottom:8px}.tile[aria-pressed=true]{background:var(--pop)}
+#saved{list-style:none;padding:0;margin:0}#saved li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2d7680;overflow-wrap:anywhere}
+#msg{min-height:26px;color:var(--pop);margin:6px 0 0}
+@media(min-width:840px){.top{grid-template-columns:1.25fr 1fr;align-items:start}.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:620px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style></head><body><main>
+<h1>Hair and veil workshop</h1><p>Watch the ends by the shoulders and down the back when the head moves. Tap one to see it here. Drag the picture to turn the person.</p>
+<div class="top"><canvas id="big" aria-label="The chosen way, large"></canvas>
+<div><p id="name"></p><p id="about"></p>
+<div class="row" id="who"></div><div class="row" id="act"></div><div class="row" id="view"></div>
+<textarea id="note" aria-label="A note" placeholder="A note, if you like"></textarea>
+<div class="row"><button class="go" id="pick">Pick this one</button><button id="save">Save note only</button></div><p id="msg" role="status"></p></div></div>
+<h2>Side by side</h2><div class="grid" id="grid"></div>
+<h2>Your picks and notes</h2><ul id="saved"><li>Nothing saved yet.</li></ul>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>/*CORE*/</script>
+<script>{
+const DATA=/*DATA*/null, $=(i)=>document.getElementById(i), still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const WAYS=[
+["now","0. Today","The problem: the head turns, but the ends stay on the body."],
+["with","1. Moves with the head","The ends stay square blocks, one piece with the head. They dip a little into the shoulders on a big turn."],
+["rest","2. Rests on the shoulders","Moves with the head, and bends to lie on the shoulders and back, never into them."],
+["swing","3. Soft swing","Like 2, but the ends follow a moment later and settle softly."],
+["body","4. Shoulders turn too","Like 2, and the whole body turns a little with the head."]];
+const {voxFigure,ends}=LessonCore,figs={};
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,40);scene.background=new THREE.Color("#a9d8e6");
+const floor=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,.12,48),new THREE.MeshLambertMaterial({color:"#c9a878"}));floor.position.y=-.06;scene.add(floor);
+scene.add(new THREE.HemisphereLight("#fff4e0","#8a7a70",.78));const sun=new THREE.DirectionalLight("#fff0d4",.62);sun.position.set(2,4,5);scene.add(sun);
+const turn=new THREE.Group();scene.add(turn);
+WAYS.forEach((w,i)=>{ends.way=i;for(const k in DATA.people){const P=DATA.people[k],f=voxFigure(THREE,P.cells.map((a)=>a.map((c)=>c.slice())),k+i,1,false,{},{eyes:P.look.eyes,hair:P.look.hair}),E=P.cells[0].filter((c)=>c[3]===P.look.eyes).map((c)=>c[0]);f.group.visible=false;f.mid=(Math.min(...E)+Math.max(...E))/2*f.V;const g=new THREE.Group();f.group.position.x=-f.mid;g.add(f.group);turn.add(g);f.hold=g;(figs[k]??=[])[i]=f}});
+const MOVES={turn:["Looks around",(t)=>{const p=t%6,s=(a,b)=>{const x=Math.min(1,Math.max(0,(p-a)/(b-a)));return x*x*(3-2*x)};return[0,.5*(s(.4,.9)-2*s(2.2,3)+s(4.6,5.2))]}],nod:["Nods",(t)=>{const p=t%5,s=(a,b)=>{const x=Math.min(1,Math.max(0,(p-a)/(b-a)));return x*x*(3-2*x)};return[.3*(s(.4,.9)-s(1.9,2.4))-.38*(s(2.6,3.1)-s(4.2,4.7)),0]}],left:["Stays turned",()=>[0,.5]],down:["Head bowed",()=>[.3,.0]]};
+const VIEWS={front:["Front",0,.22],side:["Side",1.2,.22],back:["Back",2.75,.32]};
+const st={way:1,who:"nun",view:"front",move:"turn",yaw:0,t:0};
+const gl=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}),dpr=Math.min(2,devicePixelRatio||1);gl.setPixelRatio(1);
+function draw(cv,i,big){const w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const s=gl.getSize(new THREE.Vector2());if(s.x!==w||s.y!==h)gl.setSize(w,h,false);
+ for(const k in figs)for(const f of figs[k])f.group.visible=false;const f=figs[st.who][i];f.group.visible=true;ends.way=i;
+ let[rx,ry]=MOVES[st.move][1](st.t);f.hold.rotation.y=0;if(i===4){f.hold.rotation.y=ry*.4;ry*=.6}
+ f.pose("stand",1,null,st.t);f.life(st.t,1,0);f.setHead(rx,ry);
+ const [,y0,el]=VIEWS[st.view];turn.rotation.y=y0+st.yaw;const L=.66,R=3.1;cam.aspect=w/h;cam.position.set(0,L+Math.sin(el)*R,Math.cos(el)*R);cam.lookAt(0,L,0);cam.updateProjectionMatrix();gl.render(scene,cam);cv.getContext("2d").drawImage(gl.domElement,0,0,w,h)}
+const grid=$("grid"),tiles=WAYS.map(([id,name],i)=>{const b=document.createElement("button"),c=document.createElement("canvas"),s=document.createElement("span");b.className="tile";s.textContent=name;b.append(c,s);b.onclick=()=>{st.way=i;ui();if(innerWidth<840)$("big").scrollIntoView({behavior:still?"auto":"smooth",block:"center"})};grid.append(b);return{b,c,on:false}});
+let bigOn=true;const io=new IntersectionObserver((es)=>{for(const e of es){const x=tiles.find((q)=>q.c===e.target);if(x)x.on=e.isIntersecting;else bigOn=e.isIntersecting}});tiles.forEach((x)=>io.observe(x.c));io.observe($("big"));
+const btn=(el,k,n,fn)=>{const b=document.createElement("button");b.textContent=n;b.dataset.k=k;b.onclick=()=>{fn();ui()};$(el).append(b)};
+for(const k in DATA.people)btn("who",k,DATA.people[k].name,()=>{st.who=k});for(const k in MOVES)btn("act",k,MOVES[k][0],()=>{st.move=k;st.t=0});for(const k in VIEWS)btn("view",k,VIEWS[k][0],()=>{st.view=k;st.yaw=0});
+let dirty=true,last=0,n=0,down=null;
+function ui(){$("name").textContent=WAYS[st.way][1];$("about").textContent=WAYS[st.way][2];tiles.forEach((x,i)=>x.b.setAttribute("aria-pressed",i===st.way));for(const [el,k] of[["who","who"],["act","move"],["view","view"]])for(const b of $(el).children)b.setAttribute("aria-pressed",b.dataset.k===st[k]);dirty=true}
+$("big").onpointerdown=(e)=>{down=[e.clientX,st.yaw];$("big").setPointerCapture(e.pointerId)};$("big").onpointermove=(e)=>{if(down){st.yaw=down[1]+(e.clientX-down[0])*.012;dirty=true}};$("big").onpointerup=$("big").onpointercancel=()=>{down=null};addEventListener("resize",()=>{dirty=true});
+function frame(now){requestAnimationFrame(frame);if(now-last<30)return;const dt=Math.min(.1,(now-last)/1000);last=now;if(window.ENDS_STOP)return;st.t+=dt*(still?.35:1);n++;
+ if(bigOn||dirty)draw($("big"),st.way,true);tiles.forEach((x,i)=>{if(dirty||(x.on&&(i+n)%2===0))draw(x.c,i,false)});dirty=false}
+ui();requestAnimationFrame(frame);window.ENDS={st,draw,figs};
+let db=null;const msg=$("msg");
+function put(kind){const v=$("note").value.trim();if(kind==="note"&&!v){msg.textContent="Type a note first.";return}if(!db){msg.textContent="This can't be saved in this view. Open the page signed in.";return}msg.textContent="Saving…";
+ db.doc("notes/n"+Date.now()).set({kind,way:WAYS[st.way][0],name:WAYS[st.way][1],text:v,who:st.who,view:st.view,move:st.move,at:Date.now()}).then(()=>{$("note").value="";msg.textContent=kind==="pick"?"Picked. Claude can read it now.":"Saved. Claude can read it now."},()=>{msg.textContent="Could not save. Try again."})}
+$("pick").onclick=()=>put("pick");$("save").onclick=()=>put("note");
+if(window.claude&&claude.use)claude.use("db").then((d)=>{db=d;if(!d)return;d.collection("notes").onSnapshot((s)=>{const ul=$("saved");ul.textContent="";const rows=s.docs.map((x)=>({id:x.id,d:x.data()||{}})).sort((a,b)=>(b.d.at||0)-(a.d.at||0));if(!rows.length){const li=document.createElement("li");li.textContent="Nothing saved yet.";ul.append(li)}
+ for(const r of rows){const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("button");a.textContent=(r.d.kind==="pick"?"Picked: ":"Note on ")+(r.d.name||"")+(r.d.text?". "+r.d.text:"");b.textContent="Delete";b.onclick=()=>db.doc("notes/"+r.id).delete().catch(()=>{msg.textContent="Could not delete."});li.append(a,b);ul.append(li)}},()=>{})}).catch(()=>{});
+}</script></body></html>

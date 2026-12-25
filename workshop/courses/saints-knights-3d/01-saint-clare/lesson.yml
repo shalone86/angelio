@@ -1,0 +1,284 @@
+# Knights, Friars and Queens 1: Clare of Assisi. The square in Assisi, the little church in the woods at night, the sisters' garden, the window and the soldiers, heaven, a church today.
+# An animated life story like saints-teachers-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# Whose soldiers they were is left out. The books say she held a covered cup or a monstrance: the lesson says the Blessed Sacrament.
+title: Saint Clare and the Light in the Window
+slug: saint-clare-of-assisi
+status: draft
+course: saints-knights-3d
+number: 1
+excerpt: >-
+  She gave up her fine dresses to follow Jesus. And one night, she faced an army with Jesus in her hands! For kids.
+watch_id: saint-clare-of-assisi
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars]
+kicker: Knights, Friars and Queens · Saint 1
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  respell: { Assisi: Asseezee }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    clare: { speaker: "qwen:saint-martha", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1f3f86", "#5a9ad8", "#ffe9b0"]
+  lead: "Saint"
+  title: "Clare"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-clare-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#c89a4a", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.62, 0, 0.1], face: 0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#c8503a", shoes: "#5a3b26" } }
+    - { figure: child-idle, size: 1.25, pos: [1.62, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e0a83a", shoes: "#5a3b26" } }
+stage:
+  set: assisi-square
+  cast:
+    francis: { body: man, figure: saint-francis-idle, mark: francis, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+    clare: { body: woman, figure: woman-idle, mark: clare, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#c89a4a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a3a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    t-1: { body: man, figure: man-idle, mark: c1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#5a7a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    t-2: { body: woman, figure: woman-veil-idle, mark: c2, recolor: { "#f4efe6": "#e8c878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", dress: "#3f6a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    t-3: { body: old-man, figure: old-man-idle, mark: c3, look: { eyes: "#2a1a10", skin: "#e0b48c", shirt: "#7a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    t-4: { body: child, figure: child-idle, mark: c4, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#c8803a", shoes: "#5a3b26" } }
+  away:
+    woods:
+      set: portiuncula
+      cast:
+        clare-r: { body: woman, figure: woman-idle, mark: clare-in, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#c89a4a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a3a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        clare-n: { body: woman, figure: nun-brown-idle, head: false, mark: clare, hidden: true, instant: true, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        francis-w: { body: man, figure: saint-francis-idle, mark: francis, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+        friar-1: { body: man, figure: monk-brown-idle, mark: f1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        friar-2: { body: man, figure: monk-brown-idle, mark: f2, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+    garden:
+      set: damiano-garden
+      cast:
+        clare-g: { body: woman, figure: nun-brown-idle, head: false, mark: clare, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        agnes-g: { body: woman, figure: nun-brown-idle, mark: agnes, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        mother-g: { body: woman, figure: nun-brown-idle, mark: mother, look: { eyes: "#2a1a10", skin: "#d8a878" } }
+        sis-3: { body: woman, figure: nun-brown-idle, mark: s1, look: { eyes: "#2a1a10", skin: "#a8703e" } }
+        sis-4: { body: woman, figure: nun-brown-idle, mark: s2, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
+        sis-5: { body: woman, figure: nun-brown-idle, mark: s3, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+    night:
+      set: damiano-night
+      cast:
+        clare-w: { body: woman, figure: nun-brown-idle, head: false, mark: clare-back, instant: true, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        sis-1: { body: woman, figure: nun-brown-idle, mark: sis-1, look: { eyes: "#2a1a10", skin: "#a8703e" } }
+        sis-2: { body: woman, figure: nun-brown-idle, mark: sis-2, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        sol-1: { body: man, figure: plate-knight-idle, mark: g1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        sol-2: { body: man, figure: plate-knight-idle, mark: g2, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        sol-3: { body: man, figure: plate-knight-idle, mark: g3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+        sol-4: { body: man, figure: plate-knight-idle, mark: g4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+      props:
+        window: { kit: night-window, mark: light }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        clare-h: { body: woman, figure: nun-brown-idle, head: false, mark: martyr, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        francis-h: { body: man, figure: saint-francis-idle, mark: h1, pose: pray-standing, halo: add, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+        agnes-h: { body: woman, figure: nun-brown-idle, mark: h3, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+    today:
+      set: clare-today
+      season: white
+      cast:
+        kid-1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#c8503a", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e0a83a", shoes: "#5a3b26" } }
+        nun-t: { body: woman, figure: nun-brown-idle, mark: nun, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3f8a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#4a5a8a", belt: "#4a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The girl from the big house
+  - id: lead-1
+    say: >-
+      Long ago, in a town called Assisi, there lived a girl named Clare. Her family was rich. She lived in a big house, and she wore beautiful dresses! But more than anything, Clare loved God. One day, she heard a poor man talk about Jesus. His name was Francis. He had given away everything he had. And he was so full of joy! Clare wanted to follow Jesus like that, too.
+    cues:
+      - { at: 0, camera: wide, card: none, clare: stand, t-1: hands-back, t-2: hands-back }
+      - { at: But more than, camera: near, clare: pray-standing }
+      - { at: One day, francis: hold-wide }
+      - { at: He had given, francis: hold-out, clare: hands-back }
+      - { at: Clare wanted to, camera: wide, clare: pray-standing, francis: stand }
+
+  - id: francis-q
+    say: "Who told Clare about Jesus? A king, francis, or a sailor?"
+    ask:
+      choose:
+        - { text: "A king", say: "A king" }
+        - { text: "Francis", say: "francis" }
+        - { text: "A sailor", say: "a sailor" }
+      answer: 2
+      recap: { say: "Who told Clare about Jesus? A king, francis, or a sailor?", q: "Who told Clare about Jesus?" }
+    cues: []
+
+  # 2. The night of Palm Sunday
+  - id: lead-2
+    say: >-
+      Francis! When Clare was eighteen years old, she made a big choice. On the night of Palm Sunday, she left her fine house, and she went to a little church in the woods. Francis and his brothers were waiting for her, with bright torches in their hands. Francis cut off her long hair. And Clare gave up her beautiful dress, and put on a plain, rough one. Now her whole life was for Jesus!
+    cues:
+      - { at: 0, go: woods, camera: wide, holds: { torch: friar-1, torch-2: friar-2 }, friar-1: hold-out, friar-2: hold-out, francis-w: hands-back }
+      - { at: On the night, clare-r: { walk: clare, speed: 0.75 } }
+      - { at: Francis cut off, camera: near, clare-r: pray-standing, francis-w: hold-out }
+      - { at: And Clare gave, light: vow, francis-w: stand }
+      - { at: and put on, hide: clare-r, show: clare-n, clare-n: stand }
+      - { at: Now her whole, camera: wide, clare-n: pray-standing, francis-w: bless }
+
+  - id: dress-q
+    say: "What did Clare put on, after her beautiful dress? A plain, rough dress, a golden crown, or a soldier's coat?"
+    ask:
+      choose:
+        - { text: "A plain, rough dress", say: "A plain, rough dress" }
+        - { text: "A golden crown", say: "a golden crown" }
+        - { text: "A soldier's coat", say: "a soldier's coat" }
+      answer: 1
+      recap: { say: "What did Clare put on, after her beautiful dress? A plain, rough dress, a golden crown, or a soldier's coat?", q: "What did Clare put on, after her beautiful dress?" }
+    cues: []
+
+  # 3. The sisters
+  - id: lead-3
+    say: >-
+      A plain, rough dress! Soon Clare's own sister, Agnes, came to live like her. Then more and more came. Even their mother came! They lived beside a little church, called San Damiano. They owned almost nothing. But they had each other, and they had Jesus. Clare was their leader. And when a sister was sick, Clare took care of her herself! She wrote letters, too. She wrote to a friend that Jesus is like a mirror.
+    cues:
+      - { at: 0, go: garden, camera: wide, agnes-g: hands-back, sis-3: hands-back, sis-4: pray-standing, sis-5: stand }
+      - { at: Even their mother, camera: near, mother-g: hold-wide, clare-g: hold-low }
+      - { at: They owned almost, camera: wide, clare-g: hands-back, mother-g: stand }
+      - { at: But they had, clare-g: pray-standing, agnes-g: pray-standing, sis-3: pray-standing }
+      - { at: And when a, camera: near, clare-g: hold-low, agnes-g: stand }
+      - { at: She wrote letters, clare-g: stand }
+
+  - id: quote-1
+    say: >-
+      Look into this mirror every day.
+    voices: { "Look": clare }
+    quote: { cite: "Saint Clare", highlight: "every day" }
+    cues:
+      - { at: 0, card: quote, clare-g: hold-low }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      When we look at Jesus every day, we learn to love the way he loves.
+    cues:
+      - { at: 0, camera: near, clare-g: pray-standing }
+
+  - id: mirror-q
+    say: "Who did Clare say is like a mirror? The moon, a friend, or Jesus?"
+    ask:
+      choose:
+        - { text: "The moon", say: "The moon" }
+        - { text: "A friend", say: "a friend" }
+        - { text: "Jesus", say: "Jesus" }
+      answer: 3
+      recap: { say: "Who did Clare say is like a mirror? The moon, a friend, or Jesus?", q: "Who did Clare say is like a mirror?" }
+    cues: []
+
+  # 4. The light in the window
+  - id: lead-4
+    say: >-
+      Jesus! Then one night, an army came. Soldiers climbed over the wall, and put their ladders up to the house! The sisters were so afraid. Clare was very sick that night. But she got up out of bed, and she prayed. Then she took the Blessed Sacrament. That is Jesus himself! And she held him up, high at the open window.
+    cues:
+      - { at: 0, go: night, camera: wide, sis-1: hands-back, sis-2: hands-back, sol-3: arms-crossed, sol-4: hands-back, sol-1: point, sol-2: point }
+      - { at: The sisters were, camera: window, sis-1: { pose: pray-standing, eyes: sad }, sis-2: { pose: pray-standing, eyes: sad }, clare-w: { eyes: sad } }
+      - { at: But she got, clare-w: { pose: pray-standing, eyes: normal } }
+      - { at: Then she took, holds: { monstrance: clare-w }, clare-w: { walk: clare, speed: 0.5, pose: hold-low } }
+      - { at: And she held, camera: wide, clare-w: hold-low }
+
+  - id: window-tap
+    say: >-
+      Tap the window, and see what the soldiers saw!
+    ask:
+      tap: window.light
+      q: Tap the window, and see what the soldiers saw!
+      hint: 4
+      then: { light: window.shine }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Clare ran away when the soldiers came."
+        choose: ["True", "False"]
+        answer: 2
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: explain-4
+    say: >-
+      The soldiers had to turn their eyes away, as if a bright light shone at them! They jumped down, and they ran. And all the sisters were safe.
+    cues:
+      - { at: 0, camera: wide, sol-1: { pose: hold-high, eyes: closed }, sol-2: { pose: hold-high, eyes: closed }, sol-3: { pose: hold-high, eyes: closed }, sol-4: { pose: hold-high, eyes: closed } }
+      - { at: They jumped down, sol-1: { walk: g1-out, speed: 1.9, eyes: normal }, sol-2: { walk: g2-out, speed: 1.9, eyes: normal }, sol-3: { walk: g3-out, speed: 2.0, eyes: normal }, sol-4: { walk: g4-out, speed: 2.0, eyes: normal } }
+      - { at: And all the, camera: window, sis-1: { pose: hold-wide, eyes: normal }, sis-2: { pose: hold-wide, eyes: normal } }
+
+  - id: sacrament-q
+    say: "What did Clare hold up at the window? A sword, the Blessed Sacrament, or a big drum?"
+    ask:
+      choose:
+        - { text: "A sword", say: "A sword" }
+        - { text: "The Blessed Sacrament", say: "the Blessed Sacrament" }
+        - { text: "A big drum", say: "a big drum" }
+      answer: 2
+      recap: { say: "What did Clare hold up at the window? A sword, the Blessed Sacrament, or a big drum?", q: "What did Clare hold up at the window?" }
+    cues: []
+
+  # 5. Heaven, and today
+  - id: heaven
+    say: >-
+      The Blessed Sacrament! Now Saint Clare is with Jesus in heaven. And Saint Francis is there, too! Today, there are sisters who still live the way that Clare did. They are called the Poor Clares. And in every Catholic church, Jesus is there in the Blessed Sacrament, waiting for you.
+    cues:
+      - { at: 0, go: heaven, camera: wide, clare-h: pray }
+      - { at: Today there are, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, nun-t: pray-standing }
+      - { at: And in every, kid-1: pray-standing, kid-2: pray-standing, mom-t: pray-standing, dad-t: pray-standing }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Clare's feast is August 11. The next time you go to church, look for the little red lamp. Then kneel down, and tell Jesus that you love him. Saint Clare, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, mom-t: stand, dad-t: stand }
+      - { at: Then kneel down, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: Saint Clare pray, kid-1: wave, kid-2: wave, nun-t: wave, dad-t: wave }
+
+sources:
+  - { id: b16, label: "Pope Benedict XVI: General Audience, September 15, 2010", url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100915.html" }
+  - { id: ce, label: "Catholic Encyclopedia: St. Clare of Assisi", url: "https://www.newadvent.org/cathen/04004a.htm" }
+
+claims:
+  - says: "Her family was rich, and she heard Francis when she was eighteen."
+    in: [lead-1, francis-q, lead-2]
+    quotes:
+      - { from: b16, cite: "September 15, 2010", text: "Clare belonged to a wealthy, aristocratic family" }
+      - { from: ce, cite: "St. Clare of Assisi", text: "She was eighteen years of age when St. Francis came to preach the Lenten course in the church of San Giorgio at Assisi" }
+    note: "He preached in a church; the lesson shows them talking in the square."
+  - says: "On the evening of Palm Sunday Francis cut her hair, while his brothers held torches."
+    in: [lead-2, dress-q]
+    quotes:
+      - { from: b16, cite: "September 15, 2010", text: "while his companions lit torches, Francis cut off" }
+      - { from: b16, cite: "September 15, 2010", text: "she put on a rough penitential habit" }
+    note: "She ran away against the wishes of her family; the lesson says that she made a big choice, and tells no child to run away."
+  - says: "Her sister Agnes and her mother joined her, and she cared for the sick sisters herself."
+    in: [lead-3]
+    quotes:
+      - { from: ce, cite: "St. Clare of Assisi", text: "Clare was joined by her younger sister Agnes" }
+      - { from: ce, cite: "St. Clare of Assisi", text: "her mother Ortolana" }
+      - { from: b16, cite: "September 15, 2010", text: "she wanted to serve the sick sisters herself" }
+  - says: "Jesus is the mirror in her letter to Agnes of Prague."
+    in: [lead-3, quote-1, explain-3, mirror-q]
+    quotes:
+      - { from: b16, cite: "September 15, 2010", text: "Look into this mirror every day" }
+      - { from: b16, cite: "September 15, 2010", text: "that mirror of the perfection of every virtue which is the Lord himself" }
+  - says: "She held up the Blessed Sacrament at the window, and the soldiers fled."
+    in: [lead-4, window-tap, explain-4, sacrament-q]
+    quotes:
+      - { from: ce, cite: "St. Clare of Assisi", text: "scaled the walls of San Damiano by night" }
+      - { from: ce, cite: "St. Clare of Assisi", text: "as she raised the Blessed Sacrament on high" }
+      - { from: ce, cite: "St. Clare of Assisi", text: "fell backward as if dazzled, and the others who were ready to follow them took flight" }
+      - { from: b16, cite: "September 15, 2010", text: "Simply by showing to them the Most Blessed Sacrament" }

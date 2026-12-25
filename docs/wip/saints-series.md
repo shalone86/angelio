@@ -19,8 +19,8 @@ The home row stays one long row in order. The Saints page has three sections, ea
 
 | Section | Groups | Party |
 |---|---|---|
-| Friends and Martyrs (12) | Friends of Jesus + Brave Martyrs | draft for his review: [The Friends and Martyrs Party](https://claude.ai/artifact/FDPvr3PtN3LfqyQmPWUCE1), `workshop/courses/saints-3d/party`, `kits/party-saints.js` |
-| Teachers and Knights (12) | Teachers, Monks and Missionaries + Knights, Friars and Queens | after 9 more saints |
+| Friends and Martyrs (12) | Friends of Jesus + Brave Martyrs | live: `workshop/courses/saints-3d/party`, `kits/party-saints.js` |
+| Teachers and Knights (12) | Teachers, Monks and Missionaries + Knights, Friars and Queens | after 6 more saints |
 | Saints of the Whole World (12) | 1600 to today | after all 12 |
 
 **The six more modern saints** (to make that section twelve: 6 men and 6 women, 6 West and 6 East). None has a figure yet. Facts of the first three are not checked yet.
@@ -35,9 +35,21 @@ The home row stays one long row in order. The Saints page has three sections, ea
 - **Stories:** the Franciscan site for ideas and checking, in our own words, plus Eastern sources. Say when it is a legend.
 - **To check first:** how Eastern Catholics keep Sergius and Nerses.
 
-## Teachers, Monks and Missionaries, second three: John Chrysostom, Dunstan, Olga (drafts, Dec 24, 2026)
+## Knights, Friars and Queens, first three: Clare, Theodosius of the Kyiv Caves, Elizabeth of Hungary (started Dec 24, 2026)
 
-**Status:** drafts for his review, voiced; nothing sent. Lessons: `workshop/courses/saints-teachers-3d/04…06`.
+**Status:** drafts, waiting for his notes; nothing sent. Course `saints-knights-3d`, shelf color blue over gold.
+
+**New:** kit `knights-friars` (sets `assisi-square`, `portiuncula`, `damiano-garden`, `damiano-night`, `clare-today`, `kyiv-cave`, `caves-yard` with `feast: true`, `kyiv-road`, `wartburg-road`, `elizabeth-church`, `elizabeth-hospital`, `elizabeth-today`; props `assisi-house`, `rus-cart`, `wood-pile`, `hand-mill`, `flour-sack`, `wartburg-castle`, `night-window`, `apron-roses`, `feast-bread`, `gold-monstrance`), figure `saint-theodosius-idle`, icon `icon-saint-theodosius`, `pews: false` for `farmer-chapel` and `latin-church`, `hold-low` for short sleeves.
+
+**Said as we know it:** whose soldiers came to San Damiano is left out, and what held the Blessed Sacrament is shown as a monstrance (the books differ). The driver's words to Theodosius are ours, made short from the book; his hard mother is left out. The roses are told as an old story.
+
+**Review pages:** Clare https://claude.ai/artifact/92LJ8mbB3VE8GqGCvfAbE8 · Theodosius https://claude.ai/artifact/Egme4FuSUQ75TDeXB32TZG · Elizabeth https://claude.ai/artifact/Skzr6nxefhYdBEVX3pauYs
+
+**Next step:** his notes; then Nerses, Joan of Arc and Sergius, and the Teachers and Knights party.
+
+## Teachers, Monks and Missionaries, second three: John Chrysostom, Dunstan, Olga
+
+**Status:** all three approved and live (Dec 24, 2026). Lessons: `workshop/courses/saints-teachers-3d/04…06`. Next: Clare, Theodosius of the Kyiv Caves, Elizabeth of Hungary.
 New places and things are in `kits/teachers-monks-2.js`: a hospital over the Bosphorus, Dunstan's tiny workshop, the king's cliff (his horse goes with him),
 Kyiv on its hill, the river under the town; harp, anvil, bell to tap, crown, log house, wooden church, log wall, river boat, bay horse. New icon: Saint John Chrysostom.
 **Said as we know it:** what the king and the empress say is ours. Olga was fierce before her baptism (said gently); where she was baptized is not certain, so no place is named.
