@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v94";
+const VERSION = "v95";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "fractions";
@@ -16,7 +16,7 @@ const ASSETS = [
   "js/draw.js", "js/fit.js", "js/lessons.js", "js/lessons45.js", "js/sense.js", "js/senseview.js",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
-  "js/today.js", "js/kit/sw-offline.js",
+  "js/today.js", "js/host-voice.js", "js/host-lines.js", "things/host-chick.webp", "things/host-fox.webp", "things/host-owl.webp", "things/host-eagle.webp", "things/host-lion.webp", "js/kit/sw-offline.js",
   "js/kit/front.js", "js/kit/front-look.js",
   // The front page's pictures (tools/front-pics).
   "pics/g1-fair.webp", "pics/g1-halves-fourths.webp", "pics/g1-review.webp", "pics/g2-parts.webp", "pics/g2-review.webp", "pics/g2-shade.webp",
@@ -70,6 +70,7 @@ self.addEventListener("fetch", (e) => {
   const trip = self.angelioOffline.handle(req); // saved for a trip: Watch videos, recorded voices, shared data
   if (trip) return e.respondWith(trip);
   if (url.origin === location.origin && url.pathname.endsWith("/api/tts")) return e.respondWith(cacheFirst(req));
+  if (url.origin === location.origin && url.pathname.includes("/said/")) return e.respondWith(caches.match(req).then((hit) => hit ?? cacheFirst(req)).catch(async () => (await self.angelioOffline.saved(req)) ?? Response.error())); // the animals' recordings: kept once heard, or saved by a trip
   if (url.origin === location.origin && url.pathname.includes("/api/")) return;
   if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) return e.respondWith(cacheFirst(req));
   if (url.origin === location.origin) e.respondWith(networkFirst(req));

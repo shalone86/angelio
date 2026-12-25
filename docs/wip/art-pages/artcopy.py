@@ -17,14 +17,17 @@ swap('js/kit/front-look.js', [('x.pic ?? `pics/${x.id}.webp`', 'x.pic ?? A(`pics
 swap('js/things.js', [('src="things/${file}.webp"', 'src="${A(`things/${file}.webp`)}"'), ('new Image().src = `things/${n}.webp`', 'new Image().src = A(`things/${n}.webp`)')])
 if app == 'doubles': swap('js/app.js', [(f'"pics/tool-{t}.webp"', f'A("pics/tool-{t}.webp")') for t in ('sense', 'mat', 'copy')])
 if app == 'fractions': swap('js/app.js', [('"pics/tool-sense.webp"', 'A("pics/tool-sense.webp")')])
-SAID = SRC + 'said/'  # the hosts' recordings: one said-<host>.js a host, fetched when its grade opens
+SAID = SRC + 'said/'  # the hosts' recordings: one said-<host>.js a host, fetched as its lines come up
 if os.path.isdir(SAID):
-    swap('js/host-voice.js', [('new URL(`../said/${who}/${id}.m4a?v=${HOST_VERSION}`, import.meta.url).href', 'saidPack(who).then((f) => f[id])'), ('/** Who reads from now on', """const packs = {};
-const saidPack = (who) => (packs[who] ??= new Promise((ok, no) => { const s = document.createElement("script"); s.src = `said-${who}.js`; s.onload = () => ok(window.SAID[who]); s.onerror = no; document.head.append(s); }));
-/** Who reads from now on"""), ('setHostLines(who ?', 'if (who) saidPack(who); setHostLines(who ?')])
+    swap('js/host-voice.js', [('new URL(`../said/${who}/${id}.m4a?v=${HOST_VERSION}`, import.meta.url).href', 'saidPack(who, id).then((f) => f[id])'), ('/** Who reads from now on', """const packs = {};
+const saidPack = (who, id) => (packs[`${who}-${id.charCodeAt(id.length - 1) % 16}`] ??= new Promise((ok, no) => { const s = document.createElement("script"); const k = `${who}-${id.charCodeAt(id.length - 1) % 16}`; s.src = `said-${k}.js`; s.onload = () => ok(window.SAID[k]); s.onerror = no; document.head.append(s); }));
+/** Who reads from now on""")])
     swap('js/kit/tts.js', [('await playThrough(p.clip, rate)', 'await playThrough(await p.clip, rate)')])
     for who in sorted(os.listdir(SAID)):
-        if os.path.isdir(SAID + who): open(f'{out}/said-{who}.js', 'w').write('(window.SAID=window.SAID||{})[' + json.dumps(who) + ']=' + json.dumps({f[:-4]: b(f'{SAID}{who}/{f}', 'audio/mp4') for f in sorted(os.listdir(SAID + who)) if f.endswith('.m4a')}) + ';')
+        parts = {}  # sixteen small files a host, by the id's last letter, so a phone fetches only what it plays
+        for f in sorted(os.listdir(SAID + who)) if os.path.isdir(SAID + who) else []:
+            if f.endswith('.m4a'): parts.setdefault(ord(f[-5]) % 16, {})[f[:-4]] = b(f'{SAID}{who}/{f}', 'audio/mp4')
+        for n, d in parts.items(): open(f'{out}/said-{who}-{n}.js', 'w').write('(window.SAID=window.SAID||{})[' + json.dumps(f'{who}-{n}') + ']=' + json.dumps(d) + ';')
 r = subprocess.run(['/Users/shalone/quickstart/node_modules/.bin/esbuild', W + 'js/app.js', '--bundle', '--format=esm', '--charset=utf8', f'--outfile={out}/app.js'], capture_output=True, text=True); assert r.returncode == 0, r.stderr
 js = open(f'{out}/app.js').read(); os.remove(f'{out}/app.js')
 P = 'hub/public/stickers/pics/'; F = {'hub': b(PRE + 'ext/hub.svg', 'image/svg+xml')}
