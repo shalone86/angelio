@@ -269,7 +269,7 @@ sections:
     cues:
       - { at: 0, go: heaven, camera: wide, joan-h: pray }
       - { at: Today many churches, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
-      - { at: with her banner, dad-t: point, kid-1: stand, kid-2: hold-wide }
+      - { at: with her banner, camera: statue, dad-t: point, kid-1: stand, kid-2: hold-wide }
 
   - id: remember
     say: Let's remember! Five quick questions.
