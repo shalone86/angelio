@@ -125,6 +125,19 @@
     }
     return [...M.values()];
   }
+  /** How high his eyes are on a frame, and the top block of each of its columns. */
+  function bobInfo(f, eyes) {
+    const e = String(eyes || "").toLowerCase(), E = e ? f.filter((c) => String(c[3]).toLowerCase() === e) : [], tops = new Map(); if (!E.length) return null;
+    for (const c of f) { const k = `${c[0]},${c[2]}`; if (!(tops.get(k) >= c[1])) tops.set(k, c[1]); }
+    return { eye: Math.max(...E.map((c) => c[1])), tops };
+  }
+  /** Does the second frame only go down (his bob), or does an arm or a censer move in it too? From the tops of the two frames' columns. */
+  function onlyBobs(a, b, big) {
+    let off = 0, far = 0;                                                // one block drawn a row lower (a hand in a beard) is still only a bob
+    for (const [k, y] of a.tops) { const v = b.tops.get(k); if (v == null) off++; else if (Math.abs(v - y) > 2.6 * big) return false; else if (Math.abs(v - y) > 1.6 * big) far++; }
+    for (const k of b.tops.keys()) if (!a.tops.has(k)) off++;
+    return off <= 8 * big * big && far <= 2 * big * big;
+  }
   /** Is this a grown-up's body? From his stand frame: eyes to the floor. */
   const grownUp = (f, eyes) => { const e = String(eyes || "").toLowerCase(), E = f.filter((c) => String(c[3]).toLowerCase() === e); return !E.length || Math.max(...E.map((c) => c[1])) - Math.min(...f.map((c) => c[1])) >= 5; };
   function sheetFrames(list, eyes) {
@@ -1489,6 +1502,7 @@
         mesh.userData.chest = torso.map((c, j) => [j, c]).filter(([j, c]) => c[1] > split.neck - 2 * big && !mine.has(j));
       }
       if (!lie) eyeParts(drawCells, split, mesh);
+      if (!lie) mesh.userData.bob = bobInfo(drawCells, opts.eyes);
       const on = new Map(drawCells.map((c) => [`${c[0]},${c[1]},${c[2]}`, String(c[3]).toLowerCase()])), wick = drawCells.filter((c) => /^#ff(6666|8c00)$/i.test(c[3]) && on.get(`${c[0]},${c[1] - 1},${c[2]}`) === "#ffff33" && !on.has(`${c[0]},${c[1] + 1},${c[2]}`));
       if (wick.length) mesh.userData.flames = wick.map((c) => [c[0] * V, c[1] * V, c[2] * V]);   // the candle in his hand (server-candle): it glows
       const crown = split ? drawCells.filter((c) => String(c[3]).toLowerCase() === "#ffcf6a" && on.get(`${c[0]},${c[1] - 1},${c[2]}`) === "#fffdf2" && !on.has(`${c[0]},${c[1] + 1},${c[2]}`)) : [];
@@ -1503,7 +1517,7 @@
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
       if (opts.angel) mesh.add(angelDepth(THREE, mesh));
       if (haloCells.length && bodyCells.length) {
-        mesh.add(haloLight(THREE, haloCells, V));
+        mesh.add(mesh.userData.halo = haloLight(THREE, haloCells, V));
         if (!haloGlowAdded) {
           haloGlowAdded = true;
           const center = [0, 1, 2].map((k) => haloCells.reduce((s, c) => s + c[k], 0) / haloCells.length * V);
@@ -1553,7 +1567,17 @@
     }
     const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat(), ...Object.values(carry).flat()])];
     let cur = meshes[0], rise = 0, headLean = 0; const worn = [];
-    const show = (m) => { all.forEach((x) => { x.visible = false; }); m.visible = true; cur = m; if (worn.length) carryGear(); };
+    // Only the head dips (his pick in the idle workshop, Dec 25): his second idle frame leaves out a row of the body, so a robe with a pattern changed with
+    // every bob. Now the first frame stays, clothes, arms and held things too, and the head with its beard goes down half a block. A second frame that
+    // really moves something (a censer, a sprinkler) is still played as he drew it.
+    const BIG = tall > 12 ? 2 : 1, DIP = 0.5 * BIG; let dip = 0;
+    const pairUp = (list) => {
+      const L = (list || []).filter((m) => m?.userData.bob && m.userData.headPivot), hi = Math.max(...L.map((m) => m.userData.bob.eye));
+      L.forEach((m, i) => { if (m.userData.bob.eye >= hi - 0.1 || m.userData.up) return; const u = L.slice(0, i).reverse().concat(L).find((q) => q.userData.bob.eye >= hi - 0.1); if (u && onlyBobs(u.userData.bob, m.userData.bob, BIG)) m.userData.up = u; });
+    };
+    if (!lie) { [meshes, extra.kneel, extra.bless, ...Object.values(made)].forEach(pairUp); if (extra.sheet) for (const [k, v] of Object.entries(sheetIds)) if (k !== "walk" && !/^cross/.test(k)) pairUp(v.map((i) => extra.sheet[i])); }
+    const still1 = (m) => m.userData.up || m;
+    const show = (m0) => { const m = still1(m0); dip = m === m0 ? 0 : 1; all.forEach((x) => { x.visible = false; }); m.visible = true; cur = m; if (worn.length) carryGear(); };
     if (lie) {                                                          // lying on his back, head toward -z (back hair squished flush with torso)
       body.rotation.x = -Math.PI / 2; body.position.y = (-lieMinZ + 0.5) * V;
     }
@@ -1573,7 +1597,7 @@
       // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
       if (walk && carrying && carry[poseName]) { const m = Math.floor(walk.phase / Math.PI) % 2; show(carry[poseName][m]); if (made[poseName][m].userData.hand) handSpot.position.set(...made[poseName][m].userData.hand); body.position.y = 0; return; }
       if (!walk && (poseName === "hold-high" || prev === "hold-high") && prev !== poseName && since < 1 && made[poseName]?.[0].userData.hand && made[prev]?.[0].userData.hand) {   // lifting it up, or bringing it down
-        const n = Math.floor(idle / 0.6) % 2, u = smooth(since), a = made[prev][n], b = made[poseName][n]; show(u < 0.5 ? a : b); handSpot.position.set(...a.userData.hand).lerp(new THREE.Vector3(...b.userData.hand), u); body.position.y = 0; return;
+        const n = Math.floor(idle / 0.6) % 2, u = smooth(since), a = made[prev][n], b = made[poseName][n]; show(u < 0.5 ? a : b); handSpot.position.set(...still1(a).userData.hand).lerp(new THREE.Vector3(...still1(b).userData.hand), u); body.position.y = 0; return;
       }
       if (!walk && made[poseName]) { show(made[poseName][Math.floor(idle / 0.6) % 2]); if (cur.userData.hand) handSpot.position.set(...cur.userData.hand); body.position.y = 0; return; }
       if (extra.sheet) {
@@ -1583,7 +1607,7 @@
         const k = walk ? Math.floor(walk.phase / Math.PI) % ids.length : Math.floor(idle / 0.6) % ids.length;
         const m = extra.sheet[ids[k]] ?? extra.sheet[0] ?? meshes[0];
         show(m);
-        if (m.userData.hand) handSpot.position.set(...m.userData.hand);
+        if (cur.userData.hand) handSpot.position.set(...cur.userData.hand);
         if (!lie) body.position.y = 0;
         return;
       }
@@ -1601,14 +1625,14 @@
     const cens = meshes.map((m) => m.userData.censer).filter(Boolean);
     const censer = cens.length ? new THREE.Vector3(...[0, 1, 2].map((k) => cens.reduce((a, c) => a + c[k], 0) / cens.length)) : null;
     /** Turn only the head: rx tips it (minus looks up, plus bows), ry turns it (plus is to his own left). */
-    function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, headLean); p.position.y = p.userData.y + rise + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); p.position.z = p.userData.z + beardRoom(p.userData, ry); } } drape(cur); }
+    function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, headLean); p.position.y = p.userData.y + rise - dip * DIP * V + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); p.position.z = p.userData.z + beardRoom(p.userData, ry); } } const h = cur.userData.halo; if (h && cur.userData.headPivot) h.position.y = (h.userData.y0 ??= h.position.y) - dip * DIP * V; drape(cur); }
     /** A turned beard swings its far corner back into the shirt, which then showed through it (his note, Dec 21): the head comes forward just enough. */
     function beardRoom({ lift, wide, V: v }, ry) {
       if (!wide) return 0;
       const s = Math.abs(Math.sin(ry)), c = Math.cos(ry), d = lift - v, x = Math.min(2.5 * v, (wide + d * s) / c);   // d: the shirt's front; x: how far out it still lies behind the beard
       return Math.min(v, Math.max(0, x * s + d * c - lift + 0.12 * v) / c);
     }
-    // Standing still, alive (his picks, Dec 21, 2026; on top of his bob, which he kept): he breathes (the chest rows grow a part of a block and the head
+    // Standing still, alive (his picks, Dec 21, 2026, on top of the dip of his head): he breathes (the chest rows grow a part of a block and the head
     // rides up), leans his weight a little (the head stays level), and his hair trails on two springs: `swing` moves
     // the loose parts (a tail, shoulder locks) when he walks, stops or kneels; `bounce` lifts the top and flares them
     // when his head drops. The hair is one skin (skinOf), so it bends and never comes apart. No block changes place at rest. Call after pose() and before setHead().
@@ -1618,16 +1642,17 @@
       const m = cur, u = m.userData;
       if (lie || !u.split) return;
       const r = BREATH * breath, deep = BREATH_DEEP * breath;
-      if (u.chest.length && (r || u.breathed)) {
-        for (const [j, c] of u.chest) { hv.set(c[0] * V, (u.waist + (c[1] - u.waist) * (1 + r)) * V, c[2] * V); one.set(1 + r / 3, 1 + r, 1 + deep); m.setMatrixAt(j, m4.compose(hv, q0, one)); }
-        m.instanceMatrix.needsUpdate = true; u.breathed = r > 0;
+      if (dip && !u.under) { const H = new Set(u.split.head.map((c) => `${c[0]},${c[1] - 1},${c[2]}`)); u.under = new Set(u.chest.filter(([, c]) => H.has(`${c[0]},${c[1]},${c[2]}`)).map(([j]) => j)); }   // the blocks his chin and beard come down on make room
+      if (u.chest.length && (r || u.breathed || dip || u.dipped)) {
+        for (const [j, c] of u.chest) { const d = dip && u.under.has(j) ? Math.min(DIP, 0.999) : 0; hv.set(c[0] * V, (u.waist + (c[1] - d / 2 - u.waist) * (1 + r)) * V, c[2] * V); one.set(1 + r / 3, (1 + r) * (1 - d), 1 + deep); m.setMatrixAt(j, m4.compose(hv, q0, one)); }
+        m.instanceMatrix.needsUpdate = true; u.breathed = r > 0; u.dipped = dip > 0;
       }
       rise = 2 * (tall > 12 ? 2 : 1) * r * V; headLean = -lean * LEAN;
       body.rotation.z = lean * LEAN; body.position.x = -lean * LEAN * 0.3 * V * 8;
       if (!u.hair.length) return;
       // the springs: a weight tied to the back of his head; how far it trails (in blocks, as his body sees it) moves the hair
       const Vw = V * Math.max(0.05, group.scale.x), dt = hs.t == null ? 0 : clock - hs.t; hs.t = clock;
-      m.updateWorldMatrix(true, false); anchor.set(0, (u.split.neck + 1.5) * V, (u.split.mid - 2) * V).applyMatrix4(m.matrixWorld); m.getWorldQuaternion(hq).invert();
+      m.updateWorldMatrix(true, false); anchor.set(0, (u.split.neck + 1.5 - dip * DIP) * V, (u.split.mid - 2) * V).applyMatrix4(m.matrixWorld); m.getWorldQuaternion(hq).invert();
       const a = [anchor.x, anchor.y, anchor.z], fresh = !hs.p1 || !(dt > 0) || dt > 0.25, tr = [];
       for (const [P, Vl, k, c] of SPRINGS) {
         if (fresh) { hs[P] = a.slice(); hs[Vl] = [0, 0, 0]; }
@@ -2548,5 +2573,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal };
 })(typeof window !== "undefined" ? window : globalThis);

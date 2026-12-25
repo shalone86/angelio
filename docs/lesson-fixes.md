@@ -308,3 +308,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **"…, too." at the end of a line leaves an odd gap** before "too": write it another way ("with them"). A spoken list with commas also gets gaps; "a castle or on a ship or in a cave" flows (his note, Dec 25).
 - **If the recorder says an ending is cut off, change the words**, don't take the least bad one: a short last word ("ride!", "angry?") is the usual cause (his note, Dec 25).
 - **A thing laid down needs its own clear floor**: a crown is 5 voxels wide, so measure it against the pedestal (his note, Dec 25).
+- **Clothes never change while somebody stands still**: only the head dips, half a block (his pick in the idle workshop, Dec 25; `show()` in core.js, with a test). A prop that follows a head goes down 0.075 on the same 0.6 s beat; one in the hands stays still.

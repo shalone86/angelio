@@ -225,7 +225,7 @@
     return { ...base, marks: { ...base.marks, bride: { pos: [-0.66, 0, -0.45], face: Math.PI - 0.15 }, groom: { pos: [0.66, 0, -0.45], face: Math.PI + 0.1 } },
       shots: { ...base.shots, faces: { pos: [2.0, 1.85, -2.75], look: [-0.15, 0.95, -0.35] }, crowned: { pos: [0.75, 1.75, -2.6], look: [0.05, 1.0, -0.3] } },
       parts: { ...(base.parts || {}), "crown.on": { fade: 2.4, set(k) { on = k; } } },
-      tick(t, idle, since) { base.tick?.(t, idle, since); const low = (Math.floor(idle / 0.6) % 2) * 0.15;
+      tick(t, idle, since) { base.tick?.(t, idle, since); const low = (Math.floor(idle / 0.6) % 2) * 0.075;
         crowns.forEach((g, i) => { const p = smooth(on * 1.25 - i * 0.25), x0 = TABLE[0] + (i ? 0.12 : -0.12), y1 = 1.225 - low; g.position.set(x0 + (AT[i][0] - x0) * p, TABLE[1] + (y1 - TABLE[1]) * p + Math.sin(p * Math.PI) * 0.45, TABLE[2] + (AT[i][1] - TABLE[2]) * p); g.scale.setScalar(0.4 + 0.6 * p); }); } };
   };
 
