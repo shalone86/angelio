@@ -22,6 +22,8 @@ export const QUESTIONS = {
     pizza: "pizza-slice~-8", pie: "berry-pie", balloon: "party-balloon", bread: "braided-loaf~-60", palette: "palette~-8", "cake-slice": "cake-slice~-14", numbers: '"123"/blue', ruler: "ruler(4)", equals: '"="/green', donut: "donut~-18", scale: "scale~-10",
     times: '"×"/purple', plus: '"+"/green', minus: '"-"/red', divide: '"÷"/blue', puzzle: "puzzle-piece~-14", again: "pie(4,1) pie(4,1)", hundred: '"100"/blue', milk: "milk-jug", loaf: "lent-loaf", squares: "grid(4,4,green,3,white)", cookie: "cookie~-12",
     chocolate: "chocolate-bar~-14", smoothie: "smoothie~-10", book: "open-book~-14", pancakes: "pancake-stack", cake: "strawberry-cake", sunflower: "sunflower", sandwich: "sandwich", brownies: "brownies", ribbon: "ribbon~-10", granola: "granola-bar~-18", scissors: "scissors~-8",
+    // the hosts: one for each grade
+    "host-chick": "chick~-28", "host-fox": "fox~-32", "host-owl": "owl~-18", "host-eagle": "eagle~-14", "host-lion": "lion~-28",
   },
   maps: {
     church: "latin-parish", school: "town-house-long ^hand-bell@.35", tree: "fruit-tree", books: "book-stack~-20", home: "cottage", bakery: "bread-basket", dog: "dog~-28", cat: "cat-b~-28", rabbit: "rabbit", frog: "frog", turtle: "turtle", bee: "bumblebee~-35", apple: "apple",

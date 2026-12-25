@@ -1,6 +1,6 @@
 """Designs new host voices with Qwen on the Mac, two takes each (a and b), then reads real lines from the app, for the owner to choose from.
-Run: ~/catechism-voices/.venv/bin/python tools/host-voices/design.py <out folder>. Safe to run again: only what's missing. A chosen take goes in refs/<host>.wav."""
-import json, os, subprocess, sys, time
+Run: ~/catechism-voices/.venv/bin/python tools/host-voices/design.py <out folder> [host,host]. Safe to run again: only what's missing. A chosen take goes in refs/<host>.wav."""
+import json, os, shutil, subprocess, sys, time
 HERE, HOME = os.path.dirname(os.path.abspath(__file__)), os.path.expanduser("~/catechism-voices"); SHOP = os.path.join(HERE, "../../workshop/three"); OUT = sys.argv[1]
 os.environ["HF_HOME"] = HOME + "/hf"; os.environ["PATH"] = "/opt/homebrew/bin:" + os.environ["PATH"]
 END = " For a children's math game. Natural pitch, never squeaky or sped up. Very clear words, neutral American accent, friendly and never scary."
@@ -17,6 +17,22 @@ WHO = {
  "giraffe": ("An elegant, gentle woman's voice, medium low, smooth and graceful.", "A curious, friendly woman's voice, clear and medium pitch, a little amused.", ["A right angle is a square corner.", "Is it bigger or smaller than a square corner?", "Opposite sides match."]),
  "beaver": ("A cheerful builder, a sturdy man's voice, medium pitch, busy and upbeat.", "A kindly older man's voice, a grandfather in his workshop, warm and patient.", ["First go across, then go up.", "Count the cubes in one layer.", "Three times two times two is twelve cubes."]),
 }
+# Voices he already chose, for new animals (his rule: a voice may come back in another app, never twice in one app; no animal hosts two apps; men and women equal).
+# Animal: (voice A, voice B, lines). Within an app all of A and B are different, so any choice keeps the rule. Women: cat elephant sheep squirrel-a chick owl duck giraffe; men: the rest.
+REUSE = {
+ # Measure & Time, by grade
+ "mouse": ("cat", "chick", ["Which one is longer?", "Line them up at the same start.", "The watermelon is heavier, so its side goes down."]),
+ "donkey": ("beaver", "lion", ["Start at zero, and read the number at the end.", "A quarter is twenty-five cents.", "The minute hand is on the three, so it is quarter past."]),
+ "goose": ("duck", "sheep", ["Perimeter is the distance all the way around.", "The movie starts at two fifteen and ends at three.", "Count the squares inside to find the area."]),
+ "pig": ("bear", "songbird", ["There are twelve inches in one foot.", "Put the numbers in order, then find the middle one.", "You pay five dollars. How much change do you get?"]),
+ # Doubles, by grade
+ "frog": ("rabbit-b", "fox", ["Four and four make eight.", "Share them equally into two baskets.", "Double it, then add one more."]),
+ "dog": ("squirrel-a", "chick", ["Three groups of four make twelve.", "Count by fives with me.", "Good work, you found it!"]),
+ "cow": ("elephant", "sheep", ["Share twelve onto three plates.", "Double, double, and double again.", "How many are on each plate?"]),
+ "goat": ("horse", "eagle", ["Forty-four children make teams of six.", "How many are left over?", "Break the big number into tens and ones."]),
+ "octopus": ("owl", "giraffe", ["Multiply first, then add.", "Ten tenths make one whole.", "Six boxes of eight is forty-eight."]),
+}
+ONLY = sys.argv[2].split(",") if len(sys.argv) > 2 else list(WHO)  # design.py <out folder> mouse,donkey: just these
 T = "Hello, friend! I am so happy you came to play with me today. Let's look at something fun together, and you can tell me what you see."
 MEN = {"lion-a": 150, "horse-b": 165, "eagle-b": 165, "duck-b": 175, "beaver-a": 165}  # these takes came out too high for a man: try more seeds until the middle pitch (Hz) is at or under this
 def pitch(a, sr):
@@ -33,7 +49,7 @@ t0 = time.time(); os.makedirs(f"{OUT}/refs", exist_ok=True)
 for _ in range(40):
     if not busy(): break
     time.sleep(3)
-todo = [(k, t) for k in WHO for t in "ab" if not os.path.exists(f"{OUT}/refs/{k}-{t}.wav")]
+todo = [(k, t) for k in ONLY if k in WHO for t in "ab" if not os.path.exists(f"{OUT}/refs/{k}-{t}.wav")]
 if todo:
     import mlx.core as mx, numpy as np
     from mlx_audio.audio_io import write as audio_write
@@ -49,10 +65,13 @@ if todo:
         hz, a, more = best; audio_write(f"{OUT}/refs/{k}-{t}.wav", a, res[0].sample_rate); open(f"{OUT}/refs/{k}-{t}.txt", "w").write(T + "\n"); print("seed", more, "pitch", round(hz), end=" ")
         print("designed", k, t, round(len(a) / res[0].sample_rate, 1), "s long,", round(time.time() - t0), "s", flush=True)
     del m
-for k in WHO:
+for k in ONLY:
+    if k in REUSE:
+        for t, voice in zip("ab", REUSE[k]):
+            for ext in ("wav", "txt"): shutil.copy(f"{HERE}/refs/{voice}.{ext}", f"{OUT}/refs/{k}-{t}.{ext}")
     for t in "ab":
         d = f"{OUT}/wav/{k}-{t}"; os.makedirs(d, exist_ok=True)
         if all(os.path.exists(f"{d}/{n}.wav") for n in range(3)): continue
-        r = subprocess.run([sys.executable, "-I", f"{SHOP}/qwen_say.py", HOME, f"{OUT}/refs/{k}-{t}.wav", d], input=json.dumps(WHO[k][2]), text=True, capture_output=True)
+        r = subprocess.run([sys.executable, "-I", f"{SHOP}/qwen_say.py", HOME, f"{OUT}/refs/{k}-{t}.wav", d], input=json.dumps((WHO.get(k) or REUSE[k])[2]), text=True, capture_output=True)
         print("spoke" if not r.returncode else "FAILED " + r.stderr[-300:], k, t, round(time.time() - t0), "s", flush=True)
 print("ALL DONE", flush=True)

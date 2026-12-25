@@ -1,0 +1,49 @@
+// A learning app's animals read their own lessons, each its own grade: recordings made ahead on the Mac (tools/host-voice.mjs)
+// in said/<animal>/<id>.m4a. A line with no recording is read by the usual voice, so a new line never goes silent.
+// Copied to js/host-voice.js in the apps that have hosts (tools/kit-sync.mjs HOST_APPS; PreK Math has its own, by topic).
+import { lineId, setHostLines } from "./kit/tts.js";
+import { HOST_LINES, HOST_VERSION } from "./host-lines.js";
+import { HOSTS } from "./things.js";
+
+const LONE = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+/** The words alone, so "Great job!" and "great job." are one recording, a counted "3" is "three", and a 💡 in front doesn't matter. */
+export const hostKey = (text) => {
+  const t = String(text ?? "").toLowerCase().replace(/\s?°/g, " degrees").replace(/[\p{So}\ufe0f\u200d]/gu, " ").replace(/\s+/g, " ").trim().replace(/[.!?…:,\s]+$/, "");
+  return LONE[t] ?? t;
+};
+export const hostId = (text) => lineId(hostKey(text));
+
+const HAVE = Object.fromEntries(Object.entries(HOST_LINES).map(([k, v]) => [k, new Set(v.split(" "))]));
+/** What an animal plays for a sentence: its recording, or null if it has none. */
+export function hostPieces(who, sentence) {
+  const id = hostId(sentence);
+  return HAVE[who]?.has(id.slice(5)) ? [{ clip: new URL(`../said/${who}/${id}.m4a?v=${HOST_VERSION}`, import.meta.url).href, text: sentence }] : null;
+}
+/** Who reads from now on: a grade's animal, or the usual voice (no grade). */
+export function hostReads(grade) { const who = HOSTS[grade]; setHostLines(who ? (s) => hostPieces(who, s) : null); }
+
+/**
+ * A lesson's questions, fresh each time but all recorded: make(1) … make(count) are its rounds, and each question comes from any of them
+ * (the first from round 3, the second from round 1 …), so four rounds of eight questions give thousands of lessons. A question's place goes
+ * through all its rounds before one comes again, and no lesson asks the same thing twice when it can help it.
+ */
+export function mixRounds(id, count, make) {
+  if (globalThis.__angelioRound) return make(globalThis.__angelioRound); // tools/host-voices/collect-app.cjs plays one round at a time
+  const key = `angelio:rounds:${id}`, rounds = Array.from({ length: count }, (_, i) => make(i + 1)), what = (q) => JSON.stringify([q.say ?? q.prompt ?? q.q, q.answer]);
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key)) ?? {}; } catch { /* storage blocked, or never played */ }
+  const slots = rounds[0].map((_, slot) => {
+    const order = rounds.map((_, r) => [Math.random(), r]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    let gone = Array.isArray(saved[slot]) ? saved[slot] : [];
+    if (gone.length >= count) gone = gone.slice(-1); // all seen: start again, but not with the last one
+    return { gone, order: [...order.filter((r) => !gone.includes(r)), ...order.filter((r) => gone.includes(r))] }; // new ones first
+  });
+  // Each place takes its first choice that nobody has asked; if all of its are taken, a place that has another choice moves over.
+  const by = new Map(), pick = [];
+  const take = (slot, tried) => slots[slot].order.some((r) => !by.has(what(rounds[r][slot])) && set(slot, r))
+    || slots[slot].order.some((r) => { const q = what(rounds[r][slot]); return !tried.has(q) && take(by.get(q), tried.add(q)) && set(slot, r); });
+  const set = (slot, r) => { by.set(what(rounds[r][slot]), slot); pick[slot] = r; return true; };
+  slots.forEach((_, slot) => { if (!take(slot, new Set())) pick[slot] = slots[slot].order[0]; });
+  try { localStorage.setItem(key, JSON.stringify(Object.fromEntries(slots.map(({ gone }, slot) => [slot, [...gone.filter((x) => x !== pick[slot]), pick[slot]]])))); } catch { /* storage blocked */ }
+  return pick.map((r, slot) => rounds[r][slot]);
+}

@@ -11,6 +11,10 @@ def num(n):
 def parts(n, many): return ("halves" if n == 2 else PART[n] + "s") if many else PART[n]
 def spoken(t):
     t = t.replace("…", ".").replace("&", " and ").replace("—", ", ").replace(" – ", ", ")
+    t = re.sub(r"equals \?%\.?", "equals what percent?", t); t = re.sub(r"÷ \?\.?", "÷ what?", t)      # the blank to fill in
+    t = t.replace("0.0_", "0.0, then one more number").replace("top/bottom", "top and bottom").replace("left/right", "left and right")
+    t = t.replace("is it is less than, is more than, or equals", "is it less than, more than, or equal").replace("is it is more than, is less than, or equals", "is it more than, less than, or equal")
+    t = t.replace("Is it is less than, is more than, or equals", "Is it less than, more than, or equal").replace("Is it is more than, is less than, or equals", "Is it more than, less than, or equal").replace("The answer is equals", "They are equal")
     t = re.sub(r"\(\s*\)", "", t)                                                       # the picture in brackets
     t = re.sub(r"\((\d+), ?(\d+)\)", r"\1, \2", t)                                    # (3, 2): an address on the grid
     t = re.sub(r"\(([^)]*)\)", r", \1,", t)
@@ -38,5 +42,5 @@ def lid(t):
 if __name__ == "__main__":
     for a, b in {"4 + 2 equals 6, and the pieces stay 5ths: six fifths.": "Four plus two equals six, and the pieces stay fifths: six fifths.", "Half of 5 is 2.5.": "Half of five is two point five.",
                  "Count by the bigger one: 5, 10, 15…": "Count by the bigger one: five, ten, fifteen.", "The Church is at C2": "The Church is at C two.", "Go to (3, 2)!": "Go to three, two!", "3/8 of 120": "Three eighths of one hundred twenty.",
-                 "1 + 3 = 4 blocks!": "One plus three equals four blocks!", "1/2": "One half.", "You found the School ( ).": "You found the School."}.items(): assert spoken(a) == b, (a, spoken(a), b)
+                 "1 + 3 = 4 blocks!": "One plus three equals four blocks!", "one fifth equals ?%.": "One fifth equals what percent?", "one eighth means 1 ÷ ?.": "One eighth means one divided by what?", "1/2": "One half.", "You found the School ( ).": "You found the School."}.items(): assert spoken(a) == b, (a, spoken(a), b)
     print("spoken: ok")
