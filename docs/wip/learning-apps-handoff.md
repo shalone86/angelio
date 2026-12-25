@@ -77,20 +77,20 @@ Every emoji in both apps' lessons is now a voxel picture or a plain icon (`js/th
 Fractions, Maps, Measure and Doubles (`PICTURE_APPS` in `tools/kit-sync.mjs`); it also swaps emoji drawn inside a chart or a scale.
 Sticker prizes stay emoji. The pictures are live (main 6de67791, hub v137).
 
-## Measure and Doubles hosts (Dec 24, 2026, on the branch, not live)
+## Measure and Doubles hosts (Dec 24, 2026, live with hub v144)
 His picks. Measure: K-1 mouse (chick's voice), 2 donkey (beaver), 3 goose (duck), 4-5 pig (songbird). Doubles: 1 frog (rabbit B), 2 dog (squirrel A), 3 cow (elephant), 4 goat (eagle), 5 octopus (giraffe).
 His rules: no host twice, equal men and women, a voice may come back in another app but never twice in one app.
 Measure has 6 set rounds a lesson. Doubles deals from fixed banks, all recorded; only its two big review stages keep to 10 set rounds (`SET_ROUNDS` in `doubles.js`).
 Two Measure hints no longer read out a wrong clock time or tray total (still on screen): each would need its own recording. The free tools and the front pages keep the usual voice.
-**Status:** all recorded (6,247 lines), heard back by a speech checker, on the branch, waiting for his OK on the private pages. Day names in graphs (Mon, Tue) are said in full. **Fractions' voices** are live (hub v140); he said they are good.
+**Status:** all recorded (6,247 lines), heard back by a speech checker, he said they look good (Dec 25), going live with hub v144. Day names in graphs (Mon, Tue) are said in full. **Fractions' voices** are live (hub v140); he said they are good.
 
-## Grammar pictures (Dec 24, 2026, on the branch, not live)
+## Grammar pictures (OK'd Dec 25, 2026, live with hub v144)
 Every emoji in the lessons is a voxel picture or a plain icon: `apps/grammar/public/js/things.js` (79 pictures), 9 new pieces (envelope, mailbox, hourglass, road barrier,
 ear, name tag, theater masks, chain links, pointing hand) in `tools/front-pics/lesson-things.mjs` and on the Drawings checklist. Lessons named ▲, ● or 💬 get their picture from
 `lessonPic`, since those marks are also used in sentences and on buttons. The Montessori shapes in the sentences are as they were. Next: he looks at the private page, then hosts, then voices.
 Shalone said to work on the next app while Measure and Doubles record. After Grammar: Regroup.
 
-## Regroup pictures (Dec 24, 2026, on the branch, not live)
+## Regroup pictures (OK'd Dec 25, 2026, live with hub v144)
 Every emoji in the lessons is a voxel picture or a plain icon (`apps/regroup/public/js/things.js`, 30 pictures). No new pieces: all from his library (rabbit for the kangaroo on the
 number line, `< >` tiles for the crocodile, boots for the shoe, a puzzle piece for the detective). A wrong answer on the rounding number line no longer slides off the card.
 Next: he looks at the private page, then hosts, then voices. Sticker prizes stay emoji.
