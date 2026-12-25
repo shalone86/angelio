@@ -95,7 +95,7 @@ if (process.argv[1]?.endsWith("icons.mjs")) {
     if (args.length && !args.includes(name)) continue;
     let u; try { u = await p.evaluate(lay, [scenes(put), bg, 1]); } catch (e) { console.log(`not drawn: ${name}: ${e.message.split("\n")[0]}`); process.exitCode = 1; continue; }
     seen.push([name, u]); if (sheet) continue;
-    const dir = path.join(ROOT, at(name)), wide = await p.evaluate(lay, [scenes(put), bg, 0.8]), svg = (w, r) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="r"><rect width="64" height="64" rx="${r}"/></clipPath></defs><image width="64" height="64" clip-path="url(#r)" href="${w}"/></svg>\n`;
+    const dir = path.join(ROOT, at(name)), wide = await p.evaluate(lay, [scenes(put), bg, 0.8]), svg = (w, r) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><clipPath id="r"><rect width="64" height="64" rx="${r}"/></clipPath></defs><rect width="64" height="64" rx="${r}" fill="${bg[0]}"/><image width="64" height="64" clip-path="url(#r)" href="${w}"/></svg>\n`;
     fs.writeFileSync(path.join(dir, "icon.svg"), svg(await p.evaluate(webp, [u, 256]), 16));
     if (fs.existsSync(path.join(dir, "icon-maskable.svg"))) fs.writeFileSync(path.join(dir, "icon-maskable.svg"), svg(await p.evaluate(webp, [wide, 256]), 0));
     const png = path.join(dir, "icons");
