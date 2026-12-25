@@ -281,7 +281,7 @@ export function makeMeaningQuestion(stage, k, rand) {
 export const roundOrder = (stage, rand) => shuffle(MEANING[stage.id].rows.map((_, i) => i), rand);
 
 // ───────── the "Meet …" cards ─────────
-const pair = (a, b, mid = "↔") => `<div class="lesson-pair"><span class="lesson-focus abc">${a}</span><span class="lesson-focus">${mid}</span><span class="lesson-focus abc">${b}</span></div>`;
+const pair = (a, b, mid = "⇄") => `<div class="lesson-pair"><span class="lesson-focus abc">${a}</span><span class="lesson-focus">${mid}</span><span class="lesson-focus abc">${b}</span></div>`;
 const lines = (rows) => `<div class="lesson-meaning">${rows.map(([a, b]) => `<p class="lesson-focus"><b>${a}</b> ${b}</p>`).join("")}</div>`;
 export const MEANING_CARDS = {
   "g1-opposites": {

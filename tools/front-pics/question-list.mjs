@@ -1,4 +1,5 @@
 // What questions.mjs draws. On its own, so the hub's test can read it without the drawing tool's packages.
+import { WORD_QUESTIONS } from "./word-pics.mjs";
 /** name: the picture in draw.mjs's one-line words. */
 export const QUESTIONS = {
   snap: {
@@ -53,4 +54,5 @@ export const QUESTIONS = {
     // the hosts: one for each grade
     "host-frog": "frog~-28", "host-dog": "dog~-28", "host-cow": "cow~-28", "host-goat": "goat~-28", "host-octopus": "octopus",
   },
+  ...WORD_QUESTIONS, // Letters, Read, Spell and Write: word-pics.txt
 };

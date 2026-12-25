@@ -21,6 +21,10 @@ import { GRADES, LEVELS, itemsPerLevel, levelById, makeLevel, starsFor, QWERTY_R
 
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
+import { loadThings } from "./things.js";
+import { plainIcons } from "./icons.js";
+plainIcons(); // our pictures and icons in place of emoji
+loadThings();
 const app = document.getElementById("app");
 
 const route = createRouter([

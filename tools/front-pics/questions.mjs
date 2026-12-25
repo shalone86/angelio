@@ -22,17 +22,19 @@ if (process.argv[1]?.endsWith("questions.mjs")) {
   const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? "playwright");
   const b = await chromium.launch({ channel: "chrome", args: ["--use-angle=metal"] }), p = await b.newPage();
   await p.goto(`file://${path.join(HERE, "draw.html")}`);
+  const done = new Map();
   for (const app of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(QUESTIONS)) {
     const out = path.join(ROOT, `apps/${app}/public/things`); fs.mkdirSync(out, { recursive: true });
     let bytes = 0;
     for (const [name, spec] of Object.entries(QUESTIONS[app])) {
-      const [line, w = 256, h = 256] = [].concat(spec);
+      const [line, w = 256, h = 256] = [].concat(spec), key = JSON.stringify(spec);
+      if (done.has(key)) { fs.writeFileSync(path.join(out, `${name}.webp`), done.get(key)); bytes += done.get(key).length; continue; } // drawn for another app already
       try {
         const u = await p.evaluate(([x, w, h]) => window.draw(x, w, h), [{ ...scene(line), shadow: false }, w, h]), buf = Buffer.from((Array.isArray(spec) ? await p.evaluate(trim, u) : u).split(",")[1], "base64");
-        fs.writeFileSync(path.join(out, `${name}.webp`), buf); bytes += buf.length;
+        fs.writeFileSync(path.join(out, `${name}.webp`), buf); done.set(key, buf); bytes += buf.length;
       } catch (e) { console.log(`not drawn: ${name}: ${e.message.split("\n")[0]}`); process.exitCode = 1; }
     }
     console.log(`${app}: ${Object.keys(QUESTIONS[app]).length} pictures, ${Math.round(bytes / 1024)} KB`);
   }
-  await b.close();
+  await Promise.race([b.close(), new Promise((r) => setTimeout(r, 3000))]); process.exit(); // Chrome sometimes never answers close()
 }

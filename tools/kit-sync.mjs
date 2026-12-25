@@ -25,7 +25,7 @@ export const HOST_APPS = ["fractions", "maps", "measure", "doubles", "grammar", 
 export const KIT_FILES = fs.readdirSync("kit").filter((f) => f.endsWith(".js") && !REPO_ONLY.includes(f) && !LEARNING_ONLY.includes(f));
 for (const f of LEARNING_ONLY) for (const a of LEARNING_APPS) EXTRA_COPIES.push([`kit/${f}`, `${a}/public/js/kit/${f}`]);
 /** Learning apps with our pictures in place of emoji (kit/icons.js with the app's own js/things.js). PreK Math has an older one of its own. */
-export const PICTURE_APPS = ["fractions", "maps", "measure", "doubles", "grammar", "regroup"];
+export const PICTURE_APPS = ["fractions", "maps", "measure", "doubles", "grammar", "regroup", "letters", "read", "spell", "write"];
 for (const a of PICTURE_APPS) EXTRA_COPIES.push(["kit/icons.js", `apps/${a}/public/js/icons.js`]);
 for (const a of HOST_APPS) EXTRA_COPIES.push(["kit/host-voice.js", `apps/${a}/public/js/host-voice.js`]);
 EXTRA_COPIES.push(["kit/front-look.js", "apps/articulate/public/js/front-look.js"]);

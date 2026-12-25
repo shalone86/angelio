@@ -29,14 +29,14 @@ export function addSoundVoiceSetting(app) {
   row.className = "set";
   row.innerHTML = `<span><b>Letter sounds</b><br><span class="muted small">Recorded by a real person, because the robot voice can't say lone sounds well.
     ${n.f + n.m ? `Mom recorded ${n.f}, Dad ${n.m}.` : "None recorded yet."}</span></span>
-    <select data-k="soundVoice"><option value="f">👩 Mom's voice</option><option value="m">👨 Dad's voice</option></select>`;
+    <select data-k="soundVoice"><option value="f">Mom's voice</option><option value="m">Dad's voice</option></select>`;
   card.insertBefore(row, card.querySelector(".set:nth-of-type(4)") ?? null);
   const sel = row.querySelector("select");
   sel.value = pickVoice() === "m" ? "m" : "f";
   sel.onchange = () => { S.setSetting("soundVoice", sel.value); try { localStorage.setItem("angelio:voice", sel.value); } catch { /* ignore */ } };
 }
 
-/** Home-page picker: "Who says the sounds? 👩 Mom · 👨 Dad". Tapping one picks it and plays a sample in that voice. */
+/** Home-page picker: "Who says the sounds? Mom · Dad". Tapping one picks it and plays a sample in that voice. */
 export function voicePickerHtml() {
   const v = pickVoice() === "m" ? "m" : "f";
   return `<div class="voice-pick" role="group" aria-label="Who says the sounds?">

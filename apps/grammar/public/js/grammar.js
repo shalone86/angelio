@@ -2063,7 +2063,7 @@ function buildStage(s, seed, avoidKeys) {
 
     case "proof-meet": {
       const sh = pickRotating(meetPool(s.marks), seed, avoidKeys);
-      return sh.map((e, idx) => meetQuestion(s, e, idx));
+      return sh.map((e, idx) => meetQuestion(s, e, idx, fixedOrder));
     }
 
     case "more-pick":

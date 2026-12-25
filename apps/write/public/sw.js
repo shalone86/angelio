@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v70";
+const VERSION = "v71";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "writing";
@@ -17,6 +17,32 @@ const ASSETS = [
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
   "js/today.js", "js/kit/sw-offline.js",
   "js/kit/front.js", "js/kit/front-look.js",
+  // The lessons' pictures (tools/front-pics/word-pics.mjs writes this list).
+  "js/things.js", "js/icons.js",
+  "things/airplane.webp", "things/apple.webp", "things/autumn-leaf.webp", "things/baby.webp", "things/ball.webp", "things/balloon.webp", "things/banana.webp", "things/basket.webp",
+  "things/bat.webp", "things/bathtub.webp", "things/beach.webp", "things/bear.webp", "things/beaver.webp", "things/bed.webp", "things/bee.webp", "things/bell.webp",
+  "things/bike.webp", "things/bird.webp", "things/book.webp", "things/books.webp", "things/boots.webp", "things/bowl.webp", "things/bread.webp", "things/bricks.webp",
+  "things/bridge.webp", "things/broom.webp", "things/bubble.webp", "things/build.webp", "things/bus.webp", "things/butterfly.webp", "things/cactus.webp", "things/cake.webp",
+  "things/cake-slice.webp", "things/calendar.webp", "things/camp.webp", "things/can.webp", "things/candle.webp", "things/cap.webp", "things/carrot.webp", "things/castle.webp",
+  "things/cat.webp", "things/caterpillar.webp", "things/chain-links.webp", "things/christmas-tree.webp", "things/church.webp", "things/clapping.webp", "things/cloud.webp", "things/coat.webp",
+  "things/cold.webp", "things/cookie.webp", "things/couch.webp", "things/crab.webp", "things/crown.webp", "things/cup.webp", "things/dinosaur.webp", "things/dish.webp",
+  "things/dog.webp", "things/drop.webp", "things/duck.webp", "things/eagle.webp", "things/envelope.webp", "things/fire.webp", "things/fire-truck.webp", "things/fish.webp",
+  "things/fishing-rod.webp", "things/flag.webp", "things/fox.webp", "things/friends.webp", "things/frog.webp", "things/girl.webp", "things/globe.webp", "things/helicopter.webp",
+  "things/helmet.webp", "things/home.webp", "things/keyboard.webp", "things/kite.webp", "things/kitten.webp", "things/lemon.webp", "things/light-bulb.webp", "things/lion.webp",
+  "things/list.webp", "things/loaf.webp", "things/love-letter.webp", "things/magnet.webp", "things/magnifying-glass.webp", "things/mailbox.webp", "things/map-pin.webp", "things/me.webp",
+  "things/medal.webp", "things/microphone.webp", "things/mittens.webp", "things/monkey.webp", "things/moon.webp", "things/mountain.webp", "things/movie.webp", "things/music.webp",
+  "things/nest.webp", "things/night.webp", "things/no-sign.webp", "things/owl.webp", "things/page.webp", "things/palette.webp", "things/pan.webp", "things/paws.webp",
+  "things/pencil.webp", "things/penguin.webp", "things/piano.webp", "things/picture.webp", "things/pig.webp", "things/pizza.webp", "things/planet.webp", "things/pot.webp",
+  "things/praying.webp", "things/present.webp", "things/puzzle.webp", "things/question.webp", "things/rabbit.webp", "things/rain.webp", "things/rainbow.webp", "things/recycle.webp",
+  "things/road.webp", "things/rocket.webp", "things/rosary.webp", "things/ruler.webp", "things/running.webp", "things/safety-pin.webp", "things/sailboat.webp", "things/sandwich.webp",
+  "things/scale.webp", "things/school.webp", "things/scissors.webp", "things/shamrock.webp", "things/shining-star.webp", "things/sleeping.webp", "things/slide.webp", "things/smiling.webp",
+  "things/snowflake.webp", "things/snowman.webp", "things/soap.webp", "things/socks.webp", "things/song.webp", "things/sparkles.webp", "things/sprout.webp", "things/star.webp",
+  "things/stop-sign.webp", "things/storm.webp", "things/strawberry.webp", "things/sun.webp", "things/sun-cloud.webp", "things/sunflower.webp", "things/sunrise.webp", "things/swimmer.webp",
+  "things/talking.webp", "things/target.webp", "things/teddy-bear.webp", "things/temple.webp", "things/tent.webp", "things/think.webp", "things/tomato.webp", "things/tools.webp",
+  "things/tooth.webp", "things/top-hat.webp", "things/train.webp", "things/tree.webp", "things/trophy.webp", "things/turtle.webp", "things/umbrella.webp", "things/vase.webp",
+  "things/violin.webp", "things/volcano.webp", "things/walking.webp", "things/warning.webp", "things/watermelon.webp", "things/wave.webp", "things/whale.webp", "things/wolf.webp",
+  "things/writing.webp",
+  // (end of the lessons' pictures)
   // The front page's pictures (tools/front-pics).
   "pics/g1-build.webp", "pics/g1-complete.webp", "pics/g1-describe.webp", "pics/g1-finish.webp", "pics/g1-letter-parts.webp",
   "pics/g1-picture-story.webp", "pics/g1-type-sentence.webp", "pics/g1-type-words.webp", "pics/g2-bme.webp", "pics/g2-combine-type.webp",
