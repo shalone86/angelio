@@ -3,7 +3,7 @@
 # Before her baptism she was fierce to her enemies: the lesson says so gently. Where she was baptized is not certain, so no place is named.
 title: Saint Olga, the Princess Who Prayed
 slug: saint-olga-of-kyiv
-status: draft
+status: reviewed
 course: saints-teachers-3d
 number: 6
 excerpt: >-
@@ -14,7 +14,7 @@ kicker: Teachers, Monks and Missionaries · Saint 6
 voice:
   speaker: "qwen:women-saints"
   speed: 0.95
-  respell: { Kyiv: Keev, Vladimir: Vlad-ih-meer }
+  respell: { Kyiv: Keev }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     olga: { speaker: "qwen:saint-martha", speed: 0.92 }
     son: { speaker: "qwen:saint-james", speed: 1.0 }
@@ -35,7 +35,7 @@ thumb:
 stage:
   set: kyiv-hill
   cast:
-    olga: { body: woman, figure: saint-olga-idle, mark: olga, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+    olga: { body: woman, figure: saint-olga-idle, head: false, mark: olga-home, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
     little-son: { body: child, figure: child-idle, mark: son, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8503a", shoes: "#5a3b26" } }
     war-1: { body: man, figure: rus-warrior-idle, mark: w1, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
     war-2: { body: man, figure: rus-warrior-idle, mark: w2, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0" } }
@@ -45,7 +45,7 @@ stage:
     font:
       set: olga-font
       cast:
-        olga-w: { body: woman, figure: woman-veil-idle, mark: listen, recolor: { "#f4efe6": "#fbf8f0" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f8f4ea", belt: "#e8dcc0", shoes: "#e8dcc0" } }
+        olga-w: { body: woman, figure: woman-veil-idle, mark: listen, recolor: { "#f4efe6": "#aeb4bc" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89c74", dress: "#a4aab4", belt: "#8a8c90", shoes: "#8a8c90" } }
         bishop-f: { body: man-beard, figure: early-bishop-idle, mark: bishop, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#d8b24a" } }
         w-1: { body: woman, figure: woman-veil-idle, mark: w1, recolor: { "#f4efe6": "#7a5a9a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#4a7a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
         w-2: { body: man-beard, figure: joseph-idle, mark: w2, recolor: { "#b8863b": "#8a3a4a", "#3f6b4a": "#c8a050" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
@@ -54,8 +54,8 @@ stage:
     later:
       set: kyiv-hill
       cast:
-        olga-2: { body: woman, figure: saint-olga-idle, mark: olga, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
-        son-2: { body: man, figure: rus-warrior-idle, mark: son, face: -0.7, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        olga-2: { body: woman, figure: saint-olga-idle, head: false, mark: olga-talk, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        son-2: { body: man, figure: rus-warrior-idle, mark: son-talk, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
         town-3: { body: man-beard, figure: man-beard-idle, mark: p3, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#7a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
         town-4: { body: woman, figure: woman-veil-idle, mark: p4, recolor: { "#f4efe6": "#8ab0c8" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
     river:
@@ -73,7 +73,7 @@ stage:
       set: martyrs-heaven
       cast:
         jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        olga-h: { body: woman, figure: saint-olga-idle, mark: martyr, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        olga-h: { body: woman, figure: saint-olga-idle, head: false, mark: martyr, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
         vladimir-h: { body: man-beard, figure: saint-vladimir-idle, mark: h1, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
@@ -88,7 +88,7 @@ stage:
         dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#4a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
         gran-t: { body: old-man, figure: old-man-idle, mark: gran, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#5a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
       props:
-        lamp: { kit: icon-lamp, mark: lamp }
+        lamp: { kit: icon-lamp, mark: lamp, dark: true }
 
 sections:
   - id: title
@@ -102,10 +102,10 @@ sections:
       Long ago, in the city of Kyiv, high above a great river, there lived a princess named Olga. When her husband died, their son was only a little boy. He was too young to rule! So Olga ruled the whole land for him. Olga was strong, and she was smart. But she could be hard and fierce, too. She did not know Jesus yet.
     cues:
       - { at: 0, camera: wide, card: none, war-1: hands-back, war-2: hands-back }
-      - { at: When her husband, camera: near, olga: { head: right }, little-son: { head: left } }
+      - { at: When her husband, camera: near, little-son: { head: left } }
       - { at: So Olga ruled, camera: wide, olga: hold-wide }
-      - { at: But she could, camera: near, olga: arms-crossed }
-      - { at: She did not, olga: think }
+      - { at: But she could, camera: near, olga: hands-back }
+      - { at: She did not, olga: stand }
 
   - id: rule-q
     say: "Why did Olga rule the land? Her son was too young, she won a race, or she found a crown?"
@@ -121,7 +121,7 @@ sections:
   # 2. Her baptism
   - id: lead-2
     say: >-
-      Her son was too young! Now, some people in Kyiv were Christians. Olga saw how they lived, and she wanted to know their God. So she listened to a bishop teach about Jesus. An old book says that she listened like a sponge that soaks up water! And Princess Olga was baptized. She was given a new name, too: Helen, like the great Saint Helen!
+      Her son was too young! Now, some people in Kyiv were Christians. Olga saw how they lived, and she wanted to know their God. So she listened to a bishop teach about Jesus. An old book says that she listened like a sponge that soaks up water! And Princess Olga was baptized. She was given a new name, too... Helen! Like the great Saint Helen!
     cues:
       - { at: 0, go: font, camera: wide, w-1: hands-back, w-3: hands-back }
       - { at: So she listened, bishop-f: hold-out, olga-w: hands-back }
@@ -144,13 +144,13 @@ sections:
   # 3. Her son says no
   - id: lead-3
     say: >-
-      Helen! Olga was the first ruler of her land to become a Christian! She was so happy. She said to her son, Come and know Jesus, too! But her son shook his head. No, he said. That made Olga sad. But she did not stop loving him. And she did not stop praying for her people. She said,
+      Helen! Olga was the first ruler of her land to become a Christian! She was so happy. She said to her son, Come and know Jesus, too! But her son shook his head, and said, No! That made Olga sad. But she did not stop loving him. And she did not stop praying for her people. She said,
     voices: { "Come and know": olga, "No": son }
     cues:
       - { at: 0, go: later, camera: wide, olga-2: hands-back }
-      - { at: She said to, camera: near, olga-2: { pose: hold-out, head: right } }
-      - { at: No he said, son-2: arms-crossed }
-      - { at: That made, olga-2: { pose: stand, eyes: sad, head: none } }
+      - { at: She said to, camera: near, olga-2: hold-out }
+      - { at: But her son shook, son-2: arms-crossed }
+      - { at: That made, olga-2: { pose: stand, eyes: sad } }
       - { at: And she did, olga-2: { pose: pray-standing, eyes: normal } }
 
   - id: quote-1
@@ -215,6 +215,7 @@ sections:
       Tap the little lamp to light it!
     ask:
       tap: lamp.flame
+      then: { light: lamp.burn }
       q: Tap the little lamp to light it!
       hint: 4
       auto: 1.6
