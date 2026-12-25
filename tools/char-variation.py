@@ -1617,6 +1617,19 @@ def saints_match_extra(kind):
         h, k, p, fs = with_hat(lambda: monk("#4a3a2e", None, "#c8b48a", True), "skufia")
         patch = {(2, 0): "#8a7050", (4, 0): "#6a5a72", (2, 1): "#8a7050"}
         return h, k, p, [[(x, y, z, patch.get((x, z), c) if c == "#4a3a2e" and y <= 3 else c) for x, y, z, c in f] for f in fs]
+    if kind == "nerses":  # St. Nerses the Gracious: the tall pointed black hood of Armenian monks and bishops, a wine-red robe, a gold cross
+        h, k, p, fs = with_hat(lambda: clergy(["#7a2438"] * 4, "#e3b341", chest={(3, 3, 1): GOLD}, beard=True), "klobuk")
+        out = []
+        for f in fs:
+            top = max(z for _, _, z, _ in f)
+            ys = sorted({y for x, y, z, _ in f if z == top}); mid = ys[len(ys) // 2]
+            xs = sorted({x for x, y, z, _ in f if z == top}); cx = xs[len(xs) // 2]
+            out.append(f + [(cx + dx, mid + dy, top + 1, "#0e0e10") for dx in (-1, 0, 1) for dy in (-1, 0, 1)] + [(cx, mid, top + 2, "#0e0e10")])
+        return h, k, p, out
+    if kind == "sergius":  # St. Sergius of Radonezh: a plain brown robe with patches, a dark green stole of the great habit, bareheaded in the woods
+        h, k, p, fs = monk("#6a5236", "#4a3a28", "#3a2c1e", True)
+        stole = {(3, 0), (3, 1), (3, 2), (3, 3)}
+        return h, k, p, [[(x, y, z, ("#2f4a3a" if (x, z) in stole else "#8a7050" if (x, z) == (5, 0) else c) if c == "#6a5236" and y <= 3 else c) for x, y, z, c in f] for f in fs]
     if kind == "macrina":
         h, k, p, fs = nun("#1c1c22", "#1c1c22", "#1c1c22", "#111111")
         return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#e3b341", (0, 2, 2): "#e3b341", (0, 1, 1): "#c8262f"})
@@ -2381,7 +2394,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"saint-{k}-idle": (lambda k=k: saints_match_extra(k)) for k in (
               "peter", "paul", "andrew", "john", "james", "thomas",
               "augustine", "clement", "ignatius", "perpetua", "agnes", "helena",
-              "nicholas", "vladimir", "olga", "macrina", "paraskevi", "theodosius",
+              "nicholas", "vladimir", "olga", "macrina", "paraskevi", "theodosius", "nerses", "sergius",
               "francis", "patrick", "joan", "catherine",
               "john-paul-ii", "kolbe", "therese", "teresa-calcutta", "bakhita",
               "george", "kateri")},

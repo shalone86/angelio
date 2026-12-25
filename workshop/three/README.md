@@ -66,6 +66,8 @@ for about 4 seconds, with a warm glow behind. **Use it every time somebody is he
 with nobody walking in front and no cut for 4 seconds. The light comes by itself: God heals, so never a beam from a saint's hand.
 
 `emperor: { burned: true, eyes: sad }` turns the skin of his face red (his note, Dec 24, 2026); his `heal: true` takes the red away again.
+
+`{ at: "His mother and", mother: { pose: hands-up, eyes: wide } }`: amazed, both hands up and the eyes a little taller with a big shine (his note, Dec 25, 2026). `eyes: normal` and another pose end it.
 The cast entry needs its `look: { skin }`.
 
 ## Metal and gear (Dec 23, 2026)

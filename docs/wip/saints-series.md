@@ -35,6 +35,21 @@ The home row stays one long row in order. The Saints page has three sections, ea
 - **Stories:** the Franciscan site for ideas and checking, in our own words, plus Eastern sources. Say when it is a legend.
 - **To check first:** how Eastern Catholics keep Sergius and Nerses.
 
+## Knights, Friars and Queens, second three: Nerses the Gracious, Joan of Arc, Sergius of Radonezh (started Dec 25, 2026)
+
+**Status:** Nerses and Sergius approved Dec 25, 2026. Joan of Arc is still a draft (his note: her statue needs more detail). They finish Teachers and Knights; next is that party (with its own new song), then Saints of the Whole World.
+Lessons: `workshop/courses/saints-knights-3d/04…06`. Kit: `workshop/three/kits/knights-friars-2.js`.
+
+| Saint | Scenes | Tap |
+|---|---|---|
+| Nerses | the Red Monastery (`red-monastery`) · his window over the river (`hromkla-room`) · the sick outside Edessa (`edessa-gate`) · heaven · the church today | the window: the sun comes up |
+| Joan of Arc | her village (`domremy`) · the hidden king (`chinon-hall`) · Orleans (`orleans`) · the crowning (`reims-crowning`) · her cell (`rouen-cell`) · heaven · a church today (`joan-today`) | her banner opens |
+| Sergius | the oak and his home (`radonezh-field`) · the forest and the bear, then the spring (`radonezh-forest`, `monks: true`) · heaven · an icon corner | the bread: the bear eats it |
+
+**Said as we know it:** the riddle about the sun is ours, made like his (no English text of his own riddles was found; the lesson says "a riddle like his"). Nerses led the Armenian Church, which was not then in full communion with Rome; the lesson says only that he worked for peace between Christians. Joan's answer to the voices came some years after the first one; the lesson puts them together. Her death is told gently, with no fire. For Sergius, the battle and the princes are left out. The oak, the bread, the bear and the spring are all in the Life his own monk Epiphanius wrote.
+
+**Review pages (private):** Nerses `6067eef2-67b6-4067-b307-8fe76e80e5fc` · Joan of Arc `9492b9c5-1a4e-465b-8c1d-5d95a3343216` · Sergius `0de8c3bc-c6bd-4c16-b5ac-dd6090c53bca`
+
 ## Knights, Friars and Queens, first three: Clare, Theodosius of the Kyiv Caves, Elizabeth of Hungary (started Dec 24, 2026)
 
 **Status (Dec 25):** drafts; his notes are fixed and he approved all three; sent to Watch & Sing Dec 25. Course `saints-knights-3d`, shelf color blue over gold.
