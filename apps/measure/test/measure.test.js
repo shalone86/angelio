@@ -401,7 +401,7 @@ test("the voice says units in full: \"+5m\" is plus 5 minutes, never 5 meters", 
     "Clue: 1 L = 1,000 mL": "Clue: 1 liter = 1,000 milliliters",
     "Clue: 16 oz = 1 lb": "Clue: 16 ounces = 1 pound",
     "4 qt = 1 gal": "4 quarts = 1 gallon",
-    "Is 7:30 in the morning a.m. or p.m.?": "Is 7:30 in the morning a.m. or p.m.?",
+    "Is 7:30 in the morning a.m. or p.m.?": "Is 7:30 in the morning AM or PM?",
     "We need to make 14¢ in the tray.": "We need to make 14¢ in the tray.",
     "The time is 3:05!": "The time is 3:05!",
   };

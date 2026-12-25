@@ -64,6 +64,8 @@ const unitFor = (n, key, sq = false) => {
 /** "Tap +5m 3 times" → "Tap plus 5 minutes 3 times"; "1 m = 100 cm" → "1 meter = 100 centimeters". */
 export function forVoice(text) {
   return String(text ?? "")
+    // "7:30 a.m. or p.m.?" is one sentence, so the dots go; a sentence that ends in it keeps one
+    .replace(/\b([ap])\.m\.(?=\s+(?:[A-Z]|$)|$)/g, (_, x) => `${x.toUpperCase()}M.`).replace(/\b([ap])\.m\./g, (_, x) => `${x.toUpperCase()}M`)
     // the clock's step buttons: "+5m", "−30m", "+1 hr", "+5 min"
     .replace(/([+−])\s?(\d+)\s?(m|min|mins|hr|hrs)\b/g, (_, sign, n, u) =>
       `${sign === "+" ? "plus" : "minus"} ${unitFor(n, u === "m" ? "min" : u)}`)

@@ -69,10 +69,17 @@ Read `CLAUDE.md` first. Ask before every push to main; no pull requests unless h
 He chose the voices: Fractions 1 chick (A), 2 fox (A), 3 owl (A), 4 eagle (B), 5 lion (B); Maps K-1 duck (A), 2 horse (B), 3 giraffe (A), 4-5 beaver (B). Clips: `tools/host-voices/refs/`.
 Each lesson has set rounds, so every line can be recorded, and mixes its questions from all of them (`mixRounds`; he wants neither endless recordings nor a predictable app): Fractions 8 (grades 1-3) or 4 (grades 4-5), Fraction Sense 4, Maps 6. Add rounds: raise the number, collect, record again (only new lines).
 Steps: `collect-app.cjs <app>` (lines), `record-app.py <app> <folder>` (Mac voice, about 4 s a line), `node tools/host-voice.mjs <folder> <app>` (small clips), then test, a private page for him, and ask before going live.
-**Status:** hosts are in both apps on this branch; recording. The host-voice tests fail until the clips are in.
+**Status:** Maps is live. Fractions is recorded, on this branch only.
 
 ## Measure and Doubles pictures (2026-12-24, on the branch, not live)
 Every emoji in both apps' lessons is now a voxel picture or a plain icon (`js/things.js`, `js/icons.js`); 19 new pieces are in
 `tools/front-pics/lesson-things.mjs` and on the Drawings checklist. `icons.js` is now one shared file, `kit/icons.js`, copied to
 Fractions, Maps, Measure and Doubles (`PICTURE_APPS` in `tools/kit-sync.mjs`); it also swaps emoji drawn inside a chart or a scale.
-Sticker prizes stay emoji. Next: Shalone looks at the private pages, then hosts, then voices. Nothing goes to main without his yes.
+Sticker prizes stay emoji. The pictures are live (main 6de67791, hub v137).
+
+## Measure and Doubles hosts (Dec 24, 2026, on the branch, not live)
+His picks. Measure: K-1 mouse (chick's voice), 2 donkey (beaver), 3 goose (duck), 4-5 pig (songbird). Doubles: 1 frog (rabbit B), 2 dog (squirrel A), 3 cow (elephant), 4 goat (eagle), 5 octopus (giraffe).
+His rules: no host twice, equal men and women, a voice may come back in another app but never twice in one app.
+Measure has 6 set rounds a lesson. Doubles deals from fixed banks, all recorded; only its two big review stages keep to 10 set rounds (`SET_ROUNDS` in `doubles.js`).
+Two Measure hints no longer read out a wrong clock time or tray total (still on screen): each would need its own recording. The free tools and the front pages keep the usual voice.
+**Status:** recording, about 6,250 lines. `host-voice.test.js` in both apps fails until the clips are in. **Fractions' voices** are recorded and on his private page; he hasn't said they can go live yet.

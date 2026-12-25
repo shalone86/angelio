@@ -12,6 +12,8 @@ import {
   finishCard,
   makeSenseRound,
 } from "./kit/index.js";
+import { hostPic } from "./things.js";
+import { hostReads } from "./host-voice.js";
 
 const FOLLOWUP_LEADS = [
   "Let's try this one!",
@@ -25,6 +27,7 @@ export function renderSense(mount) {
 
   function startGrade(g) {
     grade = g;
+    hostReads(grade);
     mount.innerHTML = "";
     const stageKey = `sense-g${grade}`;
     const seen = S.seenQuestions(stageKey);
@@ -81,7 +84,7 @@ export function renderSense(mount) {
 
       const q = questions[k];
       promptCard.innerHTML = `
-        <div class="prompt-mode">🧠 Grade ${grade} Number Sense — Question ${k + 1} of ${questions.length}</div>
+        <div class="prompt-mode">${hostPic(grade)} Grade ${grade} Number Sense — Question ${k + 1} of ${questions.length}</div>
         <div class="prompt-instruction">${q.prompt}</div>
       `;
 

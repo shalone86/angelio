@@ -553,6 +553,8 @@ function normalizeQ(q) {
 /**
  * Generates 5 problems for any stage, rotating away from recently seen keys.
  */
+/** Stages that review many others would need hundreds more recorded lines: these keep to set rounds, which a lesson mixes (host-voice.js mixRounds). */
+export const SET_ROUNDS = { "g3-all-tables": 10, "g3-master-mix": 10 };
 export function makeStage(stage, seed = 1, avoidKeys = []) {
   const s = typeof stage === "string" ? stageById(stage) : stage;
   if (!s) return [];

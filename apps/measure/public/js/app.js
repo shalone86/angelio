@@ -8,7 +8,7 @@ import { keepDockVisible } from "./kit/dock.js";
 import { leadIn, praise, tryAgain } from "./kit/vary.js";
 import { jingleOnce } from "./kit/jingle.js";
 import {
-  PER_LEVEL, GRADES, LEVELS, levelById, makeLevel, starsFor,
+  PER_LEVEL, GRADES, LEVELS, levelById, ROUNDS, makeLevel, starsFor,
   formatTime, formatMoney, checkMoney, plural, wantsScratch, SKIP_WARN, warnBeforeSkip, pickHand, turnHand, snapClock, lockClock, clockButtons,
 } from "./measure.js";
 import { mountScratchpad } from "./kit/scratch.js";
@@ -28,7 +28,8 @@ installClickSounds();
 keepDockVisible();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
-import { loadThings } from "./things.js";
+import { loadThings, hostPic } from "./things.js";
+import { hostReads, mixRounds } from "./host-voice.js";
 import { plainIcons } from "./icons.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
@@ -105,14 +106,14 @@ function showMontessoriExplorer(stage, dock, bubble, level, isAlive, { again = f
     const cards = level.introCards;
     const seen = new Set();
     if (again) speak(level.say);
-    else showMsg(bubble, `<b>${esc(level.emoji)} ${esc(level.title)}</b> — tap every card to explore!`, level.say, { doSpeak: isVoiceActive() });
+    else showMsg(bubble, `<b>${esc(level.title)}</b> — tap every card to explore!`, level.say, { doSpeak: isVoiceActive() });
 
     stage.innerHTML = `
       <div class="card explorer-card">
         <div class="explorer-head">
           <div>
             <div class="lesson-kicker">✨ Hands-on Intro</div>
-            <h2 class="explorer-title">${esc(level.emoji)} ${esc(level.title)}</h2>
+            <h2 class="explorer-title">${hostPic(level.grade)} ${esc(level.title)}</h2>
           </div>
           ${again ? "" : `<a class="btn small" href="#/watch/${esc(level.id)}">🎬 Watch how</a>`}
         </div>
@@ -171,14 +172,14 @@ function showMontessoriExplorer(stage, dock, bubble, level, isAlive, { again = f
 
 function showAnimatedLesson(stage, dock, bubble, level, isAlive, seen, { again = false, onClose } = {}) {
   return new Promise((resolve) => {
-    if (!again) showMsg(bubble, `<b>${esc(level.emoji)} ${esc(level.title)}</b> — watch how it works first!`, level.say, { doSpeak: false });
+    if (!again) showMsg(bubble, `<b>${esc(level.title)}</b> — watch how it works first!`, level.say, { doSpeak: false });
 
     stage.innerHTML = `
       <div class="card anim-lesson">
         <div class="anim-info">
           <div class="anim-head">
             <div class="lesson-kicker">${esc(level.emoji)} Quick Lesson</div>
-            <h2 class="lesson-title">${esc(level.title)}</h2>
+            <h2 class="lesson-title">${hostPic(level.grade)} ${esc(level.title)}</h2>
           </div>
           <p class="lesson-rule">${level.teach}</p>
           ${level.example || ""}
@@ -673,8 +674,8 @@ async function askSetClock(stage, dock, bubble, q, ctx) {
         const now = only === "hour" ? `Right now the short red hand is on ${hm.hour}.`
           : only === "minute" ? `Right now the long blue hand shows ${step >= 30 ? (hm.minute === 0 ? "o'clock" : "half past") : `${hm.minute} minutes`}.`
           : `Right now the clock shows ${got}.`;
-        const msg = `${now} ${q.hint}`;
-        showMsg(bubble, esc(msg), msg, { doSpeak: isVoiceActive() });
+        const msg = `${now} ${q.hint}`; // the whole time is shown but not said: any wrong time would need its own recording
+        showMsg(bubble, esc(msg), only ? msg : `Not quite yet! ${q.hint}`, { doSpeak: isVoiceActive() });
       }
     };
   });
@@ -756,7 +757,7 @@ async function askBuildMoney(stage, dock, bubble, q, ctx) {
         helped = true;
         const rel = res.diff > 0 ? "Need a little more!" : "Too much — remove or clear some!";
         const msg = `Your tray totals ${formatMoney(res.total)}. ${rel} ${q.hint}`;
-        showMsg(bubble, esc(msg), msg, { doSpeak: isVoiceActive() });
+        showMsg(bubble, esc(msg), `${rel} ${q.hint}`, { doSpeak: isVoiceActive() });
       }
     };
   });
@@ -902,6 +903,7 @@ async function play(id, { skipIntro = false, replay = false } = {}) {
   const token = ++activeRun;
   const isAlive = () => token === activeRun;
   const level = levelById(id) || LEVELS[0];
+  hostReads(level.grade); // this grade's animal reads
   setVoiceGrade(level.grade <= 1 ? "K" : String(level.grade)); // Grades K-1: the voice is never auto-muted
 
   document.body.classList.add("in-game");
@@ -917,7 +919,7 @@ async function play(id, { skipIntro = false, replay = false } = {}) {
         <button type="button" class="icon-btn toggle" data-voice aria-label="Read aloud">🔊</button>
       </div>
       <div class="bubble">
-        <span class="mascot" aria-hidden="true">🧭</span>
+        <span class="mascot" aria-hidden="true">${hostPic(level.grade)}</span>
         <p class="say"></p>
       </div>
       <div class="stage-wrap" data-stagewrap><div class="stage" data-stage></div></div>
@@ -963,7 +965,7 @@ async function play(id, { skipIntro = false, replay = false } = {}) {
   }
   again.on(); // from the first question on (and on "Play again", which skips the intro)
 
-  const questions = makeLevel(level);
+  const questions = mixRounds(level.id, ROUNDS, (n) => makeLevel(level, n));
   let totalMistakes = 0;
 
   for (let i = 0; i < questions.length; i++) {
@@ -1027,6 +1029,6 @@ const route = createRouter(
     [/^watch\/([\w-]+)$/, (id) => viewWatch(app, id)],
     [/^grownups$/, () => viewGrownupsPage()],
   ],
-  { before: () => { activeRun++; stop({ count: false }); } }
+  { before: () => { activeRun++; stop({ count: false }); hostReads(null); } }
 );
 route();

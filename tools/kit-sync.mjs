@@ -21,7 +21,7 @@ export const REPO_ONLY = ["arcade-music.js", "game-music.js", "host-voice.js", "
 export const LEARNING_ONLY = ["front.js", "front-look.js"];
 export const LEARNING_APPS = ["snap", "regroup", "doubles", "fractions", "maps", "measure", "grammar", "letters", "read", "spell", "write"].map((a) => `apps/${a}`);
 /** Learning apps whose animals read (kit/host-voice.js), one a grade. */
-export const HOST_APPS = ["fractions", "maps"];
+export const HOST_APPS = ["fractions", "maps", "measure", "doubles"];
 export const KIT_FILES = fs.readdirSync("kit").filter((f) => f.endsWith(".js") && !REPO_ONLY.includes(f) && !LEARNING_ONLY.includes(f));
 for (const f of LEARNING_ONLY) for (const a of LEARNING_APPS) EXTRA_COPIES.push([`kit/${f}`, `${a}/public/js/kit/${f}`]);
 /** Learning apps with our pictures in place of emoji (kit/icons.js with the app's own js/things.js). PreK Math has an older one of its own. */
