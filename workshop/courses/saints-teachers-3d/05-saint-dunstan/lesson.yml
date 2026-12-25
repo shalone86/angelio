@@ -1,0 +1,278 @@
+# Teachers, Monks and Missionaries 5: Dunstan. His tiny room, the king at the edge of the cliff, the school at Glastonbury, the crowning of King Edgar, heaven, a bell today.
+# An animated life story like saints-martyrs-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# The story of the devil and the hot tongs is a late legend, so it is left out.
+title: Saint Dunstan, Who Made the Bells
+slug: saint-dunstan
+status: reviewed
+course: saints-teachers-3d
+number: 5
+excerpt: >-
+  He made bells, he played the harp, and a king's horse stopped at the edge of a cliff! For kids.
+watch_id: saint-dunstan
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2]
+kicker: Teachers, Monks and Missionaries · Saint 5
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  respell: { Glastonbury: Glastunberry }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    king: { speaker: "qwen:saint-james", speed: 1.0 }
+    dunstan: { speaker: "qwen:saint-lawrence", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1f5a5a", "#5aa87a", "#e8f2b8"]
+  lead: "Saint"
+  title: "Dunstan"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-dunstan-idle, size: 2.35, pos: [0, 0, 0.1], recolor: { "#ffd75e": none }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#4a7ab8", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#c8506a", shoes: "#5a3b26" } }
+stage:
+  set: dunstan-cell
+  cast:
+    dunstan: { body: man, figure: monk-brown-idle, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+  away:
+    court:
+      set: edmund-hall
+      cast:
+        edmund: { body: man-beard, figure: king-david-staff-idle, mark: king, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        dunstan-c: { body: man, figure: monk-brown-idle, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        lord-1: { body: man-beard, figure: man-beard-idle, mark: l1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a4a7a", belt: "#4a3020", shoes: "#5a4030" } }
+        lord-2: { body: man, figure: man-idle, mark: l2, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6a5a", belt: "#4a3020", shoes: "#5a4030" } }
+    cliff:
+      set: kings-cliff
+      cast:
+        rider: { body: man-beard, figure: king-riding-idle, mark: rider-in, rides: true, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        hunter-1: { body: man, figure: man-idle, mark: man-1-in, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a6a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        hunter-2: { body: man-beard, figure: man-beard-idle, mark: man-2-in, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#7a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+    school:
+      set: dunstan-school
+      cast:
+        dunstan-s: { body: man, figure: monk-brown-idle, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        dunstan-old: { body: man, figure: monk-brown-idle, mark: dunstan, hidden: true, instant: true, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#c8c2b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        b-1: { body: child, figure: child-idle, mark: b1, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#5a7a9a", shoes: "#5a3b26" } }
+        b-2: { body: child, figure: child-idle, mark: b2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#7a8a4a", shoes: "#5a3b26" } }
+        b-3: { body: child, figure: child-idle, mark: b3, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#a85a3a", shoes: "#5a3b26" } }
+        b-4: { body: child, figure: child-idle, mark: b4, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#6a5a8a", shoes: "#5a3b26" } }
+        m-1: { body: man, figure: monk-brown-idle, mark: m1, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+    crowning:
+      set: king-crowning
+      cast:
+        dunstan-k: { body: man, figure: saint-dunstan-idle, mark: dunstan, recolor: { "#ffd75e": none }, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        edgar-0: { body: man-beard, figure: king-david-staff-idle, mark: king, instant: true, recolor: { "#e9ba42": none, "#a3121c": none }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+        edgar: { body: man-beard, figure: king-david-staff-idle, mark: king, hidden: true, instant: true, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+        m-2: { body: man, figure: monk-brown-idle, mark: w1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        lady-k: { body: woman, figure: woman-veil-idle, mark: w2, recolor: { "#f4efe6": "#6a8a5a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a84a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        lord-k: { body: man-beard, figure: man-beard-idle, mark: w3, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#3f6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        old-k: { body: old-man, figure: old-man-idle, mark: w4, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a5a3a", belt: "#4a3020", shoes: "#5a4030" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        dunstan-h: { body: man, figure: saint-dunstan-idle, mark: martyr, halo: add, recolor: { "#ffd75e": none }, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        brigid-h: { body: woman, figure: saint-brigid-idle, mark: h1, pose: pray-standing, halo: add, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae" } }
+        john-h: { body: man-beard, figure: saint-chrysostom-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
+    today:
+      set: bell-choir
+      cast:
+        kid-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#4a7ab8", shoes: "#5a3b26" } }
+        kid-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#c8506a", shoes: "#5a3b26" } }
+        kid-3: { body: child, figure: child-idle, mark: k3, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#5a9a5a", shoes: "#5a3b26" } }
+        kid-4: { body: child-girl, figure: child-girl-idle, mark: k4, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a5ab8", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#d89a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        bell: { kit: dunstan-bell, mark: bell }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The tiny room
+  - id: lead-1
+    say: >-
+      Long ago, in England, there lived a monk named Dunstan. He built himself a tiny, tiny room beside a church. It was only five feet long! There he prayed, and there he studied. And there he made things! Dunstan could work with metal. He could make bells. And he loved to sing, and to play his harp.
+    cues:
+      - { at: 0, camera: wide, card: none, dunstan: hands-back }
+      - { at: There he prayed, dunstan: pray-standing }
+      - { at: And there he made, camera: near, dunstan: hold-wide }
+      - { at: And he loved, dunstan: { walk: harp, pose: hold-out } }
+
+  - id: harp-q
+    say: "What did Dunstan play? A harp, a drum, or a trumpet?"
+    ask:
+      choose:
+        - { text: "A harp", say: "A harp" }
+        - { text: "A drum", say: "a drum" }
+        - { text: "A trumpet", say: "a trumpet" }
+      answer: 1
+      recap: { say: "What did Dunstan play? A harp, a drum, or a trumpet?", q: "What did Dunstan play?" }
+    cues: []
+
+  # 2. The edge of the cliff
+  - id: lead-2
+    say: >-
+      A harp! Now, the king of England was named Edmund. Some people told the king bad things about Dunstan, and the king sent him away. That was not fair! Then one day, the king went out to hunt. He rode fast, chasing a deer. He did not see the cliff ahead! He could not stop his horse! Then the king remembered how he had hurt Dunstan. He said, I will make it right! And the horse stopped, right at the very edge.
+    voices: { "I will make": king }
+    cues:
+      - { at: 0, go: court, camera: wide, edmund: stand, lord-1: { head: left }, lord-2: hands-back }
+      - { at: Some people, camera: near, lord-1: point }
+      - { at: and the king sent, edmund: point, dunstan-c: { eyes: sad } }
+      - { at: That was not, camera: wide, dunstan-c: { walk: out } }
+      - { at: Then one day, go: cliff, camera: wide, rider: { walk: rider, speed: 0.296 } }
+      - { at: Then the king remembered, hunter-1: { walk: man-1, speed: 0.95 }, hunter-2: { walk: man-2, speed: 0.95 } }
+      - { at: And the horse, camera: near }
+
+  - id: cliff-q
+    say: "Where did the king's horse stop? In a river, at the edge of a cliff, or in a barn?"
+    ask:
+      choose:
+        - { text: "In a river", say: "In a river" }
+        - { text: "At the edge of a cliff", say: "at the edge of a cliff" }
+        - { text: "In a barn", say: "in a barn" }
+      answer: 2
+      recap: { say: "Where did the king's horse stop? In a river, at the edge of a cliff, or in a barn?", q: "Where did the king's horse stop?" }
+    cues: []
+
+  # 3. The gentle teacher
+  - id: lead-3
+    say: >-
+      At the edge of a cliff! The king thanked God. He hurried to Dunstan, and he made peace with him. And he made Dunstan the leader of the monks at Glastonbury! Dunstan started a school there. It became the most famous school in England! And even when Dunstan was an old man, he still loved to teach. He was gentle, and the children loved him.
+    cues:
+      - { at: 0, go: school, camera: wide, m-1: hands-back }
+      - { at: Dunstan started, camera: near, dunstan-s: hold-wide, b-1: hands-back, b-2: hands-back }
+      - { at: And even when, hide: dunstan-s, show: dunstan-old, dunstan-old: hold-out }
+      - { at: He was gentle, camera: wide, b-1: hold-wide, b-3: hold-wide, b-4: wave }
+
+  - id: teacher-q
+    say: "What kind of teacher was Dunstan? A sleepy teacher, an angry teacher, or a gentle teacher?"
+    ask:
+      choose:
+        - { text: "A sleepy teacher", say: "A sleepy teacher" }
+        - { text: "An angry teacher", say: "an angry teacher" }
+        - { text: "A gentle teacher", say: "a gentle teacher" }
+      answer: 3
+      recap: { say: "What kind of teacher was Dunstan? A sleepy teacher, an angry teacher, or a gentle teacher?", q: "What kind of teacher was Dunstan?" }
+    cues: []
+
+  # 4. The archbishop
+  - id: lead-4
+    say: >-
+      A gentle teacher! Later, Dunstan became a very important man. He was the Archbishop of Canterbury! He took care of widows, and of children with no parents. And he helped to crown a king, named Edgar. But Dunstan never stopped making things. Even when he was the archbishop, he still made bells, and organs to play music! Dunstan worked with his hands, and he did it for God. Saint Paul wrote,
+    cues:
+      - { at: 0, go: crowning, camera: wide, m-2: hands-back }
+      - { at: And he helped, camera: near, dunstan-k: hold-out, holds: { crown: dunstan-k } }
+      - { at: named Edgar, holds: { crown: none }, hide: edgar-0, show: edgar, dunstan-k: stand }
+      - { at: But Dunstan never, camera: wide, dunstan-k: hold-wide, lady-k: pray-standing }
+      - { at: Dunstan worked, camera: near, dunstan-k: pray-standing }
+
+  - id: quote-1
+    say: >-
+      Whatever you do, do from the heart, as for the Lord.
+    quote: { cite: "Colossians 3:23", highlight: "as for the Lord" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: bells-q
+    say: "What did Dunstan still make when he was the archbishop? Shoes, bells, or boats?"
+    ask:
+      choose:
+        - { text: "Shoes", say: "Shoes" }
+        - { text: "Bells", say: "bells" }
+        - { text: "Boats", say: "boats" }
+      answer: 2
+      recap: { say: "What did Dunstan still make when he was the archbishop? Shoes, bells, or boats?", q: "What did Dunstan still make when he was the archbishop?" }
+    cues: []
+
+  # 5. Heaven, and the bells
+  - id: heaven
+    say: >-
+      Bells! Now Saint Dunstan is with Jesus in heaven. And today, church bells still ring. They call us to come and pray!
+    cues:
+      - { at: 0, go: heaven, camera: wide, dunstan-h: pray }
+      - { at: And today, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back }
+      - { at: They call us, kid-1: pray-standing, kid-2: pray-standing }
+
+  - id: bell-tap
+    say: >-
+      Tap the bell to ring it!
+    ask:
+      tap: bell.bell
+      sound: bell
+      then: { light: bell.ring }
+      q: Tap the bell to ring it!
+      hint: 4
+      auto: 1.6
+      hold: 4.4
+      recap:
+        say: "True or false? Dunstan stopped making things when he became important."
+        choose: ["True", "False"]
+        answer: 2
+    cues:
+      - { at: 0, camera: bell }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Dunstan's feast is May 19. What can your hands make for God? You can draw a picture. You can play a song. You can help to make dinner! Saint Dunstan, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand }
+      - { at: You can draw, kid-2: hold-out }
+      - { at: You can help, mom-t: hold-wide }
+      - { at: Saint Dunstan pray, kid-1: wave, kid-2: wave, kid-3: wave, dad-t: wave, mom-t: stand }
+
+sources:
+  - { id: ce, label: "Catholic Encyclopedia: St. Dunstan", url: "https://www.newadvent.org/cathen/05199a.htm" }
+  - { id: icn, label: "Independent Catholic News: St Dunstan", url: "https://www.indcatholicnews.com/saint/149" }
+  - { id: col, label: "New American Bible (vatican.va): Colossians 3", url: "https://www.vatican.va/archive/ENG0839/__P10M.HTM" }
+
+claims:
+  - says: "He lived in a tiny room, where he studied, worked with his hands and played the harp."
+    in: [lead-1, harp-q]
+    quotes:
+      - { from: ce, cite: "St. Dunstan", text: "he built a little cell only five feet long and two and a half feet deep, where he studied and worked at his handicrafts" }
+      - { from: icn, cite: "St Dunstan", text: "He played the harp and loved to sing." }
+    note: "The bells on his shelf stand for his work: the books tell of the bells he made later."
+  - says: "The king's horse stopped at the edge of the cliff."
+    in: [lead-2, cliff-q]
+    quotes:
+      - { from: ce, cite: "St. Dunstan", text: "he bade him depart from the court" }
+      - { from: ce, cite: "St. Dunstan", text: "At that moment his horse was stopped on the very edge of the cliff." }
+    note: "The king's words here are ours. His dogs and the deer went over the cliff in the old story; the lesson leaves that out."
+  - says: "He became the leader of the monks at Glastonbury, and his school was famous."
+    in: [lead-3]
+    quotes:
+      - { from: ce, cite: "St. Dunstan", text: "he gave him the kiss of peace" }
+      - { from: ce, cite: "St. Dunstan", text: "A school for the local youth was founded and soon became the most famous of its time in England" }
+  - says: "He was a gentle teacher."
+    in: [lead-3, teacher-q]
+    quotes:
+      - { from: icn, cite: "St Dunstan", text: "He was described as a gentle teacher, much loved by his pupils." }
+  - says: "As archbishop he cared for widows and orphans, crowned King Edgar, and still made bells and organs."
+    in: [lead-4, bells-q, bell-tap]
+    quotes:
+      - { from: ce, cite: "St. Dunstan", text: "defending the widow and the orphan" }
+      - { from: ce, cite: "St. Dunstan", text: "making bells and organs" }
+      - { from: ce, cite: "St. Dunstan", text: "by the solemn coronation of King Eadgar at Bath by the two Archbishops" }
+  - says: "We work for the Lord."
+    in: [quote-1]
+    quotes:
+      - { from: col, cite: "Colossians 3:23", text: "Whatever you do, do from the heart, as for the Lord and not for others" }
+  - says: "His feast is May 19."
+    in: [goodbye]
+    quotes:
+      - { from: icn, cite: "St Dunstan", text: "Celebrated on May 19th" }

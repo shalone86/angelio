@@ -1,0 +1,77 @@
+"""Designs new host voices with Qwen on the Mac, two takes each (a and b), then reads real lines from the app, for the owner to choose from.
+Run: ~/catechism-voices/.venv/bin/python tools/host-voices/design.py <out folder> [host,host]. Safe to run again: only what's missing. A chosen take goes in refs/<host>.wav."""
+import json, os, shutil, subprocess, sys, time
+HERE, HOME = os.path.dirname(os.path.abspath(__file__)), os.path.expanduser("~/catechism-voices"); SHOP = os.path.join(HERE, "../../workshop/three"); OUT = sys.argv[1]
+os.environ["HF_HOME"] = HOME + "/hf"; os.environ["PATH"] = "/opt/homebrew/bin:" + os.environ["PATH"]
+END = " For a children's math game. Natural pitch, never squeaky or sped up. Very clear words, neutral American accent, friendly and never scary."
+WHO = {
+ # Fraction Feast, by grade
+ "chick": ("A sunny young woman's voice, light and gentle, a little bouncy, like a favorite kindergarten helper.", "A cheerful boy of about ten, clear and natural, happy to share.", ["Fair shares are equal parts.", "Every part is the same size.", "Yes, that's fair!"]),
+ "fox": ("A clever young man's voice, quick, smooth and playful, with a grin.", "A warm, witty man's voice, medium low, relaxed, a friendly storyteller.", ["Count the equal parts.", "Two parts are halves, three are thirds, four are fourths.", "What are the parts called?"]),
+ "owl": ("A wise, kind older woman's voice, calm and clear, like a beloved librarian.", "A thoughtful middle-aged woman's voice, rich and soft, unhurried.", ["The bottom number says how many equal parts.", "Tap where one half goes on the number line.", "Look closely, and take your time."]),
+ "eagle": ("A confident woman's voice, strong, bright and steady, like a good coach.", "A bold, clear man's voice, steady and encouraging, like a pilot.", ["Equal fractions name the same amount.", "Three fourths is the same as six eighths.", "You've got this!"]),
+ "lion": ("A big, noble, warm man's voice, deep and full, kind like a good king.", "A deep, gentle, smiling man's voice with a slight rumble, relaxed.", ["Read it slowly.", "Sam read two eighths of a book on Monday.", "What is one half of one fourth?"]),
+ # Maps & Grids, by grade
+ "duck": ("A friendly, funny woman's voice, medium pitch, lively and chatty.", "A funny, good-natured young man's voice, medium pitch, lively and chatty.", ["Find the picture left of the frog.", "Move two right and one up to the carrot!", "You found it!"]),
+ "horse": ("A friendly cowboy, an easygoing man's voice, medium low and sunny, neutral accent.", "A cheerful, hearty man's voice, energetic, like a trail guide.", ["Use the map key. Tap the church!", "Go two North and one West to the library.", "North is up, and south is down."]),
+ "giraffe": ("An elegant, gentle woman's voice, medium low, smooth and graceful.", "A curious, friendly woman's voice, clear and medium pitch, a little amused.", ["A right angle is a square corner.", "Is it bigger or smaller than a square corner?", "Opposite sides match."]),
+ "beaver": ("A cheerful builder, a sturdy man's voice, medium pitch, busy and upbeat.", "A kindly older man's voice, a grandfather in his workshop, warm and patient.", ["First go across, then go up.", "Count the cubes in one layer.", "Three times two times two is twelve cubes."]),
+}
+# Voices he already chose, for new animals (his rule: a voice may come back in another app, never twice in one app; no animal hosts two apps; men and women equal).
+# Animal: (voice A, voice B, lines). Within an app all of A and B are different, so any choice keeps the rule. Women: cat elephant sheep squirrel-a chick owl duck giraffe; men: the rest.
+REUSE = {
+ # Measure & Time, by grade
+ "mouse": ("cat", "chick", ["Which one is longer?", "Line them up at the same start.", "The watermelon is heavier, so its side goes down."]),
+ "donkey": ("beaver", "lion", ["Start at zero, and read the number at the end.", "A quarter is twenty-five cents.", "The minute hand is on the three, so it is quarter past."]),
+ "goose": ("duck", "sheep", ["Perimeter is the distance all the way around.", "The movie starts at two fifteen and ends at three.", "Count the squares inside to find the area."]),
+ "pig": ("bear", "songbird", ["There are twelve inches in one foot.", "Put the numbers in order, then find the middle one.", "You pay five dollars. How much change do you get?"]),
+ # Doubles, by grade
+ "frog": ("rabbit-b", "fox", ["Four and four make eight.", "Share them equally into two baskets.", "Double it, then add one more."]),
+ "dog": ("squirrel-a", "chick", ["Three groups of four make twelve.", "Count by fives with me.", "Good work, you found it!"]),
+ "cow": ("elephant", "sheep", ["Share twelve onto three plates.", "Double, double, and double again.", "How many are on each plate?"]),
+ "goat": ("horse", "eagle", ["Forty-four children make teams of six.", "How many are left over?", "Break the big number into tens and ones."]),
+ "octopus": ("owl", "giraffe", ["Multiply first, then add.", "Ten tenths make one whole.", "Six boxes of eight is forty-eight."]),
+}
+ONLY = sys.argv[2].split(",") if len(sys.argv) > 2 else list(WHO)  # design.py <out folder> mouse,donkey: just these
+T = "Hello, friend! I am so happy you came to play with me today. Let's look at something fun together, and you can tell me what you see."
+MEN = {"lion-a": 150, "horse-b": 165, "eagle-b": 165, "duck-b": 175, "beaver-a": 165}  # these takes came out too high for a man: try more seeds until the middle pitch (Hz) is at or under this
+def pitch(a, sr):
+    import numpy as np
+    o, n = [], sr // 25
+    for i in range(0, len(a) - n * 2, n):
+        w = a[i:i + n * 2] - a[i:i + n * 2].mean()
+        if np.sqrt((w ** 2).mean()) < .02: continue
+        c = np.correlate(w, w, "full")[len(w) - 1:]; lo, hi = sr // 450, sr // 70; k = lo + int(np.argmax(c[lo:hi]))
+        if c[k] > .45 * c[0]: o.append(sr / k)
+    return float(np.median(o)) if o else 999
+def busy(): return subprocess.run(["pgrep", "-f", "qwen_say.py"], capture_output=True).returncode == 0
+t0 = time.time(); os.makedirs(f"{OUT}/refs", exist_ok=True)
+for _ in range(40):
+    if not busy(): break
+    time.sleep(3)
+todo = [(k, t) for k in ONLY if k in WHO for t in "ab" if not os.path.exists(f"{OUT}/refs/{k}-{t}.wav")]
+if todo:
+    import mlx.core as mx, numpy as np
+    from mlx_audio.audio_io import write as audio_write
+    from mlx_audio.tts import load
+    m = load("mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-bf16")
+    for k, t in todo:
+        best = None
+        for more in range(6 if f"{k}-{t}" in MEN else 1):
+            mx.random.seed(700 + list(WHO).index(k) * 2 + "ab".index(t) + more * 100); res = list(m.generate_voice_design(text=T, language="English", instruct=WHO[k]["ab".index(t)] + END))
+            x = np.concatenate([np.array(r.audio).reshape(-1) for r in res]); hz = pitch(x, res[0].sample_rate)
+            if best is None or hz < best[0]: best = (hz, x, more)
+            if hz <= MEN.get(f"{k}-{t}", 999): break
+        hz, a, more = best; audio_write(f"{OUT}/refs/{k}-{t}.wav", a, res[0].sample_rate); open(f"{OUT}/refs/{k}-{t}.txt", "w").write(T + "\n"); print("seed", more, "pitch", round(hz), end=" ")
+        print("designed", k, t, round(len(a) / res[0].sample_rate, 1), "s long,", round(time.time() - t0), "s", flush=True)
+    del m
+for k in ONLY:
+    if k in REUSE:
+        for t, voice in zip("ab", REUSE[k]):
+            for ext in ("wav", "txt"): shutil.copy(f"{HERE}/refs/{voice}.{ext}", f"{OUT}/refs/{k}-{t}.{ext}")
+    for t in "ab":
+        d = f"{OUT}/wav/{k}-{t}"; os.makedirs(d, exist_ok=True)
+        if all(os.path.exists(f"{d}/{n}.wav") for n in range(3)): continue
+        r = subprocess.run([sys.executable, "-I", f"{SHOP}/qwen_say.py", HOME, f"{OUT}/refs/{k}-{t}.wav", d], input=json.dumps((WHO.get(k) or REUSE[k])[2]), text=True, capture_output=True)
+        print("spoke" if not r.returncode else "FAILED " + r.stderr[-300:], k, t, round(time.time() - t0), "s", flush=True)
+print("ALL DONE", flush=True)

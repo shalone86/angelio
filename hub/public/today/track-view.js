@@ -1,4 +1,4 @@
-// What one track (Language or Math) shows on the Today page, kept apart from the page so it can be tested.
+// What one track (Language, Math or Catechism) shows on the Today page, kept apart from the page so it can be tested.
 //
 // The day's set is fixed once it is picked: the same stages until the day is over. Once the kid has finished it and got the
 // sticker, the card stays "All done for today!" with every step ticked. It is never swapped for a fresh pick (that was the bug:
@@ -12,7 +12,7 @@
 //          "ready"   not started, or started with nothing done yet ("Start")
 //          "empty"   nothing for this grade
 //   plan:  { track, grade, steps } (null when there is nothing to show), fresh: true when the steps were just picked (not saved yet)
-import { readSaved, progressOf, pickPlan, dateKey, TODAY_APPS } from "../js/today.js";
+import { readSaved, progressOf, pickPlan, dateKey, stepKey, TODAY_APPS, TRACKS } from "../js/today.js";
 import { readCustom } from "./custom.js";
 
 export function trackView(track, grade, { store, saves = {}, modules = {}, done = [], date = dateKey() } = {}) {
@@ -26,14 +26,16 @@ export function trackView(track, grade, { store, saves = {}, modules = {}, done 
     const steps = saved?.steps ?? [];
     return out("done", steps.length ? { track, grade: saved.grade, steps } : null, steps.map(() => true));
   }
-  if (saved && saved.grade === grade) {
+  // A Catechism lesson hidden in the Studio since it was picked can't open any more: then the day is picked again.
+  const there = (steps, done = []) => steps.every((s) => done.includes(stepKey(s)) || modules[s.app]?.has?.(s.stage) !== false);
+  if (saved && (TRACKS[track].ungraded || saved.grade === grade) && there(saved.steps, saved.done)) {
     const prog = progressOf(saved, saves);
     const plan = { track, grade, steps: saved.steps };
     return out(prog.first < 0 ? "sticker" : prog.count > 0 ? "going" : "ready", plan, prog.flags);
   }
   // a grown-up's own plan (the lesson builder) takes the place of the picking while it is on
   const custom = readCustom(track, store, date);
-  if (custom) return out("ready", { track, grade, steps: custom.steps.map((s) => ({ ...s, why: { kind: "picked" } })) }, custom.steps.map(() => false), true);
+  if (custom && there(custom.steps)) return out("ready", { track, grade, steps: custom.steps.map((s) => ({ ...s, why: { kind: "picked" } })) }, custom.steps.map(() => false), true);
   const plan = pickPlan({ track, grade, date, modules, saved: saves });
   return plan ? out("ready", plan, plan.steps.map(() => false), true) : out("empty", null, []);
 }

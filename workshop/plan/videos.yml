@@ -77,7 +77,7 @@ videos:
         - {slug: st-michael-idle, label: Saint Michael, note: "Armor, wings, shield and sword, defender against Satan (shared with What Are Angels?)"}
         - {slug: st-gabriel-idle, label: Saint Gabriel, note: "White/gold robe, wings, holding a lily or scroll as God's messenger"}
         - {slug: st-raphael-idle, label: Saint Raphael, note: "Traveler's cloak, wings, walking staff, healer and guide to Tobias"}
-        - {slug: mary-idle, label: Mary, note: "At the Annunciation when Gabriel visits (shared with What Is Christmas?)"}
+        - {slug: mary-idle, label: The Virgin Mary, note: "At the Annunciation when Gabriel visits (shared with What Is Christmas?)"}
         - {slug: tobias-walk, label: Young Tobias, note: "Boy traveler walking alongside Saint Raphael"}
       props:
         - {slug: dragon-serpent, label: Dragon, note: "Defeated by Saint Michael (shared with What Are Angels?)"}
@@ -199,7 +199,7 @@ videos:
         - {slug: priest-mass-idle, label: Priest at Mass, note: "Bowing at the name of Jesus and the Trinity"}
       props:
         - {slug: church-roman-tabernacle, label: Tabernacle, note: "Where Jesus is present in the Eucharist; we genuflect here (also on Candle Rack checklist)"}
-        - {slug: church-roman-mary, label: Mary statue, note: "Example of sacred statues in churches (also on Candle Rack checklist)"}
+        - {slug: church-roman-mary, label: Statue of the Virgin Mary, note: "Example of sacred statues in churches (also on Candle Rack checklist)"}
         - {slug: church-roman-crucifix, label: Crucifix, note: "Reminder of Christ's sacrifice (also on Candle Rack checklist)"}
         - {slug: icon-frame, label: Icon / sacred painting, note: "Lifts our minds to heaven (shared with Inside a Byzantine Church)"}
         - {slug: church-sanctuary-lamp, label: Sanctuary lamp, note: "Red lamp showing Jesus is in the tabernacle (also on Candle Rack checklist)"}
@@ -402,7 +402,7 @@ videos:
     voxels:
       characters:
         - {slug: jesus-cross, label: Jesus carrying the cross, note: "Walking the Via Dolorosa (Stations 2–9)"}
-        - {slug: mary-idle, label: Mary, note: "Station 4: Jesus meets his mother (shared with What Is Christmas?)"}
+        - {slug: mary-idle, label: The Virgin Mary, note: "Station 4: Jesus meets his mother (shared with What Is Christmas?)"}
         - {slug: simon-cyrene-walk, label: Simon of Cyrene, note: "Station 5: helping Jesus carry the cross"}
         - {slug: st-veronica-idle, label: Saint Veronica, note: "Station 6: wiping the face of Jesus with a cloth"}
         - {slug: roman-soldier-idle, label: Roman soldier, note: "Stations 1, 10 & 11 (shared with Jesus Is Risen!)"}
@@ -420,13 +420,14 @@ videos:
   - {id: history-the-martyrs, title: "The Martyrs: Saint Perpetua", course: history, era: early, status: done, lesson: history-3d/03-the-martyrs-saint-perpetua, note: "approved Dec 23, 2026"}
   - {id: history-constantine, title: "Constantine: the Church Set Free", course: history, era: early, status: done, lesson: history-3d/04-constantine-the-church-set-free, note: "313; approved Dec 23, 2026"}
   - {id: history-nicaea, title: "The Council of Nicaea and the Creed", course: history, era: early, status: done, lesson: history-3d/05-the-council-of-nicaea, note: "approved Dec 23, 2026; 325; St Nicholas, St Athanasius"}
-  - {id: history-desert-fathers, title: "The Desert Fathers: Saint Anthony", course: history, era: early, status: todo}
-  - {id: history-augustine, title: "Saint Augustine", course: history, era: early, status: todo}
+  - {id: history-desert-fathers, title: "The Desert Fathers: Saint Anthony", course: history, era: early, status: done, lesson: history-3d/06-the-desert-fathers-saint-anthony, note: "approved Dec 24, 2026"}
+  - {id: history-augustine, title: "Saint Augustine", course: history, era: early, status: done, lesson: history-3d/07-saint-augustine, note: "approved Dec 24, 2026"}
   - id: history-patrick
     title: "Saint Patrick"
     course: history
     era: early
-    status: todo
+    status: done
+    lesson: history-3d/08-saint-patrick
     old: [who-is-saint-aidan-of-lindisfarne]
     note: "Aidan's old video can lend Irish monks"
     voxels:
@@ -440,9 +441,9 @@ videos:
         - {slug: stone-abbey, label: Stone island monastery, note: "Lindisfarne / Irish stone abbey and church"}
         - {slug: gospel-book, label: Gospel book, note: "Carried by Irish monks on missionary walks (shared across lessons)"}
   # · Middle Ages ·
-  - {id: history-benedict, title: "Saint Benedict and the Monks", course: history, era: middle, status: todo}
-  - {id: history-hagia-sophia, title: "Hagia Sophia", course: history, era: middle, status: todo}
-  - {id: history-gregory-the-great, title: "Pope Saint Gregory the Great", course: history, era: middle, status: todo}
+  - {id: history-benedict, title: "Saint Benedict and the Monks", course: history, era: middle, status: done, lesson: history-middle-3d/01-saint-benedict-and-the-monks, note: "approved Dec 24, 2026"}
+  - {id: history-hagia-sophia, title: "Hagia Sophia", course: history, era: middle, status: done, lesson: history-middle-3d/02-hagia-sophia, note: "approved Dec 24, 2026"}
+  - {id: history-gregory-the-great, title: "Pope Saint Gregory the Great", course: history, era: middle, status: done, lesson: history-middle-3d/03-pope-saint-gregory-the-great, note: "approved Dec 24, 2026"}
   - {id: history-cyril-and-methodius, title: "Saints Cyril and Methodius", course: history, era: middle, status: todo}
   - id: who-is-vladimir-the-great-a-video-for-catholic-kid
     title: "Saint Vladimir and the Baptism of Kyiv"

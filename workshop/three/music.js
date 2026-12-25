@@ -159,6 +159,29 @@
         { m: "G4 3", c: "G 3" },
       ],
     },
+    // The Early Church party's own (his word, Dec 24, 2026: a new song for each party). Samuel S. Wesley's tune "Aurelia", 1864; the pickup note stands at the end of the round.
+    "one-foundation-swing": {
+      title: "The Church's One Foundation (Aurelia)", style: "Bright Swing", vibe: "Sunny 108 BPM · kalimba + music box + brushes",
+      bpm: 108, beats: 4, key: "F", lead: "kalimba", accent: "musicBox", keys: "epiano", bass: "bassGuitar", drums: "brushes", reverb: "room",
+      bars: [
+        { m: "A4 1, A4 1, Bb4 1, A4 1", c: "F 2, Bb 1, F 1" },
+        { m: "A4 2, G4 1, F4 1", c: "F 2, C7 1, F 1" },
+        { m: "F4 1, D5 1, C5 1, Bb4 1", c: "Bb 2, F 1, C7 1" },
+        { m: "A4 3, Bb4 1", c: "F 3, Bb 1" },
+        { m: "C5 1, F5 1, F5 1, E5 1", c: "F 2, Dm 1, Am 1" },
+        { m: "E5 2, D5 1, C5 1", c: "C 2, Gm 1, F 1" },
+        { m: "Bb4 1, C5 1, A4 1, F4 1", c: "Gm 1, C7 1, F 1, Dm 1" },
+        { m: "G4 3, G4 1", c: "C 2, C7 2" },
+        { m: "A4 1, Bb4 1, C5 1, D5 1", c: "F 3, Bb 1" },
+        { m: "D5 2, C5 1, F5 1", c: "Bb 2, F 2" },
+        { m: "F5 1.5, E5 0.5, D5 1, A4 1", c: "Bb 2, Gm 1, D7 1" },
+        { m: "Bb4 3, G4 1", c: "Gm 2, C7 2" },
+        { m: "A4 1, A4 1, Bb4 1, A4 1", c: "F 2, Bb 1, F 1" },
+        { m: "A4 2, G4 1, F4 1", c: "F 2, C7 1, Dm 1" },
+        { m: "F4 1, G4 1, F4 1, E4 1", c: "Bb 1, Gm 1, F 1, C7 1" },
+        { m: "F4 3, A4 1", c: "F 4" },
+      ],
+    },
 
     // ── New varied-style hymn grooves for auditioning ──
     "joyful-bossa": {
@@ -225,6 +248,29 @@
         { m: "C5 1, B4 1, A4 2", c: "Am7 2, D7 2" },
         { m: "G4 1, E4 1, D4 1, A4 1", c: "G7 2, D7 2" },
         { m: "G4 4", c: "G7 4" },
+      ],
+    },
+    // The Saints' party (Dec 2026): the old spiritual, to dance to. Its first bar is the pickup, "Oh, when the"
+    "when-the-saints": {
+      title: "When the Saints Go Marching In", style: "New Orleans Swing", vibe: "Merry 112 BPM · piano + organ + swinging ride",
+      bpm: 112, beats: 4, key: "G", lead: "piano", accent: "organ", keys: "epiano", bass: "bassGuitar", drums: "blues", reverb: "plate", swing: 1 / 6,
+      bars: [
+        { m: "r 1, G4 1, B4 1, C5 1", c: "G 4" },
+        { m: "D5 4", c: "G 4" },
+        { m: "r 1, G4 1, B4 1, C5 1", c: "G 4" },
+        { m: "D5 4", c: "G 4" },
+        { m: "r 1, G4 1, B4 1, C5 1", c: "G 4" },
+        { m: "D5 2, B4 2", c: "G 4" },
+        { m: "G4 2, B4 2", c: "G 2, Em 2" },
+        { m: "A4 4", c: "Am7 2, D7 2" },
+        { m: "r 1, B4 1, B4 1, A4 1", c: "D7 4" },
+        { m: "G4 3, G4 1", c: "G 4" },
+        { m: "B4 2, D5 2", c: "G 2, G7 2" },
+        { m: "D5 1, C5 3", c: "C 4" },
+        { m: "r 2, B4 1, C5 1", c: "C 4" },
+        { m: "D5 2, B4 2", c: "G 2, Em 2" },
+        { m: "G4 2, A4 2", c: "Am7 2, D7 2" },
+        { m: "G4 4", c: "G 4" },
       ],
     },
     "praise-bright": {

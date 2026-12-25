@@ -1,0 +1,328 @@
+# The Middle Ages, lesson 1 (Dec 2026). Home base is Grandpa's study. It cuts away to Rome, Benedict's cave, Monte Cassino, the scriptorium, the monastery's
+# door and guest room, the small house on the night of the rain, and monks and nuns of today, West and East. The guest is an Irish monk who copies a Bible. Computer voices.
+title: "Saint Benedict and the Monks"
+slug: saint-benedict-and-the-monks
+status: reviewed
+course: history-middle-3d
+number: 1
+excerpt: >-
+  Bread on a rope with a little bell, a monastery on a mountain, and a sister whose prayer brought the rain. How Saint Benedict taught the monks to pray and work. For kids.
+watch_id: history-benedict-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, middle-benedict]
+kicker: The Middle Ages · Lesson 1
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    scribe: { speaker: "qwen:saint-andrew", speed: 0.92 }
+    scholastica: { speaker: "qwen:women-saints", speed: 0.95 }
+    benedict: { speaker: "qwen:saint-john-old", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  lead: "Saint Benedict"
+  title: "and His Sister"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.45
+  lower: 20
+  hero:
+    - { kit: rain-window, scale: 1.1, pos: [0, -0.35, -1.5] }
+    - { figure: saint-scholastica-plain-idle, recolor: { "#eeeeee": "#b8bec8" }, size: 1.75, pos: [-0.85, 0, 0.1], face: 0.35, look: { eyes: "#2a1a10", skin: "#d8a878" } }
+    - { kit: thumb-halo, v: 0.21875, pos: [-0.85, 0, 0.1], face: 0.1 }
+    - { figure: saint-benedict-plain-idle, size: 1.75, pos: [0.85, 0, 0.1], face: -0.35, look: { hair: "#e8e5de", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { kit: thumb-halo, v: 0.21875, pos: [0.85, 0, 0.1], face: -0.1 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e0a030", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#d8a050", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#5a7ac8", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#4f9a5a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Saint Benedict's Rule" }
+  away:
+    rome:
+      set: old-rome
+      cast:
+        benedict-r: { body: man, figure: saint-benedict-young-idle, mark: peter, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" } }
+        rome-1: { body: man-beard, figure: joseph-idle, mark: r1, recolor: { "#b8863b": "#8a3a5a", "#3f6b4a": "#e8dcc0" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
+        rome-2: { body: woman, figure: woman-veil-idle, mark: r2, recolor: { "#f4efe6": "#e0a040" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#3f7a8a", belt: "#e2b444", shoes: "#5a4030" } }
+        rome-4: { body: woman, figure: woman-veil-idle, mark: r4, recolor: { "#f4efe6": "#c85a6a" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#e8dcc0", belt: "#7a3a2a", shoes: "#5a4030" } }
+    cave:
+      set: benedict-cave
+      cast:
+        benedict-c: { body: man, figure: saint-benedict-young-idle, mark: benedict, pose: pray-standing, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" } }
+        romanus: { body: man, figure: monk-black-idle, mark: romanus, pose: hold-out, look: { eyes: "#2a1a10", hair: "#8a7a6a", skin: "#c89060" } }
+    cassino:
+      set: monte-cassino
+      cast:
+        benedict-m: { body: man-beard, figure: saint-benedict-plain-idle, mark: benedict, look: { eyes: "#2a1a10", hair: "#e8e5de", skin: "#d8a878" } }
+        gard-1: { body: man, figure: monk-black-idle, mark: g1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        gard-2: { body: man, figure: monk-black-idle, mark: g2, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        baker: { body: man, figure: monk-black-idle, mark: baker, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060" } }
+        monk-3: { body: man, figure: monk-black-idle, mark: m1, look: { eyes: "#2a1a10", hair: "#8a8a8a", skin: "#e2b888" } }
+    copy:
+      set: scriptorium
+      touch: [[scribe, the desk]]
+      cast:
+        scribe: { body: man, bob: true, figure: monk-white-writing, mark: scribe, recolor: { "#efefea": "#e2d2ac", "#1c1c22": "#cbb88e", "#111111": "#7a5232" }, look: { eyes: "#2a1a10", hair: "#b8562a", skin: "#f4ccaa" } }
+        helper: { body: man, figure: monk-black-idle, mark: helper, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#8a5a36" } }
+    door:
+      set: guest-hall
+      cast:
+        porter: { body: man, figure: monk-black-idle, mark: porter, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        mother: { body: woman, figure: woman-veil-idle, mark: out-2, recolor: { "#f4efe6": "#b86a4a" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", dress: "#8a7a5a", belt: "#5a3a2a", shoes: "#5a4030" } }
+        boy: { body: child, figure: samuel-idle, mark: out-1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
+        traveler: { body: man-beard, figure: traveler-sit, bob: true, mark: seat, recolor: { "#b8863b": "#5a7a5a", "#3f6b4a": "#c8b088" }, look: { eyes: "#2a1a10", hair: "#8a7a6a", skin: "#c89060" } }
+        washer: { body: man, figure: monk-black-kneeling-idle, bob: true, mark: washer, pose: hold-low, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        cook: { body: man, figure: monk-black-idle, mark: cook, pose: hold-out, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e2b888" } }
+    house:
+      set: sister-house
+      cast:
+        scholastica: { body: woman, figure: saint-scholastica-sit, bob: true, mark: scholastica, look: { eyes: "#2a1a10", skin: "#d8a878" } }
+        benedict-h: { body: man-beard, figure: saint-benedict-sit, bob: true, mark: benedict, look: { eyes: "#2a1a10", hair: "#e8e5de", skin: "#d8a878" } }
+        monk-h: { body: man, figure: monk-black-idle, mark: monk, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        nun-h: { body: woman, figure: saint-scholastica-plain-idle, mark: nun, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+    today:
+      set: pray-work-today
+      cast:
+        west-1: { body: man, figure: monk-black-idle, mark: b1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        west-2: { body: woman, figure: saint-scholastica-plain-idle, recolor: { "#eeeeee": "#b8bec8" }, mark: b2, look: { eyes: "#2a1a10", skin: "#e8c090" } }
+        east-1: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: e1, look: { eyes: "#2a1a10", hair: "#6a4a30", skin: "#e2b888" } }
+        east-2: { body: woman, figure: east-nun-idle, mark: e2, look: { eyes: "#2a1a10", hair: "#111111", skin: "#a8703e" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! About fifteen hundred years ago, there was a young man named Benedict. He went to school in the big city of Rome. But many people there were forgetting God. So he left, and he lived alone in a mountain cave, to pray. How did he eat? A kind monk named Romanus let down bread on a long rope, with a little bell! The bell rang, and Benedict knew it was time to eat! Later, Benedict wrote,
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: About fifteen, camera: talk, grandpa: stand, kid: stand }
+      - { at: He went to school, go: rome, camera: wide, benedict-r: hands-back, rome-1: hands-back }
+      - { at: So he left, benedict-r: { walk: paul-in, speed: 1.1 } }
+      - { at: he lived, go: cave, camera: wide, romanus: hold-low }
+      - { at: A kind monk, light: cave.bread }
+      - { at: bell The, ring: true }
+      - { at: The bell rang, camera: card, ease: 4.5, benedict-c: { walk: take, speed: 1.1, pose: stand } }
+      - { at: Later Benedict, holds: { loaf: benedict-c }, benedict-c: hold-out }
+
+  - id: quote-1
+    say: "incline the ear of your heart."
+    quote: { cite: "The Rule of Saint Benedict, Prologue", highlight: "ear of your heart" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      That means, listen to God with love!
+    cues:
+      - { at: 0, camera: wide, ease: 5 }
+
+  - id: bell-q
+    say: "How did Benedict know it was time to eat? A bell rang, a lion roared, or he got a phone call?"
+    ask:
+      choose:
+        - { text: "A bell rang", say: "A bell rang" }
+        - { text: "A lion roared", say: "a lion roared" }
+        - { text: "He got a phone call", say: "he got a phone call" }
+      answer: 1
+      sound: none
+      then: { ring: true }
+      recap: { say: "How did Benedict know it was time to eat? A bell rang, a lion roared, or he got a phone call?", q: "How did Benedict know it was time to eat?", cues: [{ at: 0, grandpa: hands-back, kid: hands-back }, { at: he got, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      A bell rang! Soon many monks came to live with Benedict. So he built a monastery on a mountain, called Monte Cassino. He wrote a Rule, a little book that tells monks how to live together. They prayed many times a day, even at night! And they worked. They planted gardens, and they baked bread. Later, monks copied whole Bibles by hand. One page takes me all day. My hand gets tired, but my heart is so happy! The Church still tells us,
+    voices: { "One page takes me all day.": scribe, "My hand gets tired": scribe }
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: So he built, go: cassino, camera: wide, gard-1: hold-out, holds: { can: gard-1 }, gard-2: hands-back, monk-3: hands-back }
+      - { at: He wrote, holds: { rule: benedict-m }, benedict-m: hold-low }
+      - { at: They prayed, gard-2: pray-standing, monk-3: pray-standing }
+      - { at: And they worked, gard-2: reach, monk-3: hands-back }
+      - { at: they baked, holds: { fresh: baker }, baker: hold-out }
+      - { at: Later monks, go: copy, camera: wide, light: scribe.write, holds: { tome: helper }, helper: hold-low }
+      - { at: The Church still, camera: card, ease: 5 }
+
+  - id: quote-2
+    say: "Pray and work."
+    quote: { cite: "Catechism 2834" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Work can be a prayer too, when we do it with love. Even cleaning up your toys!
+    cues:
+      - { at: 0, camera: wide, ease: 5 }
+
+  - id: work-q
+    say: "What did the monks do every day? They slept all day, they prayed and worked, or they watched cartoons?"
+    ask:
+      choose:
+        - { text: "They slept all day", say: "They slept all day" }
+        - { text: "They prayed and worked", say: "they prayed and worked" }
+        - { text: "They watched cartoons", say: "they watched cartoons" }
+      answer: 2
+      recap: { say: "What did the monks do every day? They slept all day, they prayed and worked, or they watched cartoons?", q: "What did the monks do every day?", cues: [{ at: 0, grandpa: stand, kid: think }, { at: they watched, s1: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: lead-3
+    say: >-
+      They prayed and worked! And when a visitor knocked on the door? The monks opened it with joy! They washed the visitor's feet, and gave him food and a bed. Benedict's Rule says to take the best care of poor people and travelers, because
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: And when, go: door, camera: wide, holds: { soup: cook } }
+      - { at: The monks opened, light: guest.door, porter: { head: right } }
+      - { at: They washed, boy: { walk: in-1, speed: 1.1, pose: stand }, mother: { walk: in-2, speed: 1.1, pose: stand }, porter: { pose: wave, head: ahead } }
+      - { at: Benedict's Rule, camera: card, ease: 5, porter: hands-back }
+
+  - id: quote-3
+    say: "it is especially in them that Christ is received"
+    quote: { cite: "The Rule of Saint Benedict, 53", highlight: "Christ is received" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      When we welcome somebody, we welcome Jesus!
+    cues:
+      - { at: 0, camera: wide, ease: 4, boy: wave }
+
+  - id: guest-q
+    say: "When a visitor came, who did the monks welcome? A king, a clown, or Jesus?"
+    ask:
+      choose:
+        - { text: "A king with a golden crown", say: "A king" }
+        - { text: "A clown", say: "a clown" }
+        - { text: "Jesus", say: "Jesus" }
+      answer: 3
+      recap: { say: "When a visitor came, who did the monks welcome? A king, a clown, or Jesus?", q: "When a visitor came, who did the monks welcome?", cues: [{ at: 0, grandpa: hands-back, kid: stand }, { at: a clown, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-4
+    say: >-
+      Benedict's sister was Saint Scholastica, and she loved Jesus too. Once a year they met, and talked about God all day. One evening, she said, Please stay! Let's talk about heaven until the morning. But Benedict said, I have to go home. So Scholastica folded her hands, bowed her head, and prayed. The sky was clear. Not one cloud! And suddenly, boom! Thunder and rain! So much rain that Benedict couldn't go home! And they talked about God until the sun came up. The Bible says,
+    voices: { "Please stay!": scholastica, "Let's talk about heaven": scholastica, "I have to go home.": benedict }
+    cues:
+      - { at: 0, go: house, camera: wide, monk-h: hands-back, nun-h: hands-back }
+      - { at: One evening, light: house.night, scholastica: { head: left } }
+      - { at: But Benedict said, benedict-h: { head: right } }
+      - { at: So Scholastica, scholastica: { pose: pray-standing, head: ahead }, benedict-h: { head: ahead } }
+      - { at: bowed her, scholastica: { head: down } }
+      - { at: And suddenly, light: house.rain, scholastica: { head: ahead } }
+      - { at: So much rain, benedict-h: think, monk-h: { head: left } }
+      - { at: And they talked, light: house.dawn, scholastica: { pose: stand, head: left }, benedict-h: { pose: stand, head: right } }
+      - { at: The Bible, camera: card, ease: 5 }
+
+  - id: quote-4
+    say: "God is love."
+    quote: { cite: "1 John 4:8" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      God heard her loving prayer! Today there are Benedictine monks and nuns all over the world. And in the East, many learn from Saint Basil. They all pray and work.
+    cues:
+      - { at: 0, camera: wide, ease: 4 }
+      - { at: Today there, go: today, camera: wide, holds: { bread: west-1, honey: east-1 }, west-1: hold-out, west-2: pray-standing, east-1: hold-out, east-2: pray-standing }
+
+  - id: true-q
+    say: "True or false? Scholastica prayed, and then the rain came down."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. Which sentence goes on the board? Eat and sleep. Pray and work. Or, run and hide?
+    ask:
+      choose:
+        - { text: "Eat and sleep.", say: "Eat and sleep" }
+        - { text: "Pray and work.", say: "Pray and work" }
+        - { text: "Run and hide.", say: "run and hide" }
+      answer: 2
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: stand, s2: hands-back }
+      - { at: 1.2, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Pray and work, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: hands-back, s2: wave }
+      - { at: "You're a", grandpa: point, s2: arms-crossed }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, before you help at home, say a little prayer first. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: rule, label: "Saint Benedict's Rule for Monasteries (tr. Leonard Doyle)", url: "https://www.gutenberg.org/cache/epub/50040/pg50040.txt" }
+  - { id: work, label: "Catechism of the Catholic Church (Give us this day our daily bread)", url: "https://www.vatican.va/archive/ENG0015/__PAA.HTM" }
+  - { id: dial, label: "Saint Gregory the Great, Dialogues, book 2", url: "https://www.tertullian.org/fathers/gregory_02_dialogues_book2.htm" }
+  - { id: ce, label: "Catholic Encyclopedia: Saint Benedict of Nursia", url: "https://www.newadvent.org/cathen/02467b.htm" }
+  - { id: 1jn4, label: "The Bible (NABRE): 1 John 4", url: "https://bible.usccb.org/bible/1john/4" }
+
+claims:
+  - says: "Benedict left the schools of Rome and lived in a cave; Romanus let down bread on a rope with a little bell."
+    in: [lead-1, quote-1, explain-1, bell-q]
+    quotes:
+      - { from: rule, cite: "The Rule of Saint Benedict, Prologue", text: "incline the ear of your heart." }
+      - { from: dial, cite: "Dialogues 2.1", text: "he tied a little bell" }
+      - { from: dial, cite: "Dialogues 2.1", text: "upon a long rope, did let down the loaf" }
+  - says: "At Monte Cassino he wrote a Rule for his monks: prayer by day and night, and work."
+    in: [lead-2, quote-2, explain-2, work-q, teach, goodbye]
+    quotes:
+      - { from: work, cite: "CCC 2834", text: "Pray and work." }
+      - { from: rule, cite: "The Rule of Saint Benedict, 48", text: "Therefore the brethren should be occupied at certain times in manual labor" }
+      - { from: ce, cite: "Catholic Encyclopedia, Saint Benedict", text: "went to Monte Cassino" }
+    note: "Copying whole Bibles came later; the scribe and his words are made up."
+  - says: "Guests are received like Christ: their feet are washed, and the poor and travelers get the greatest care."
+    in: [lead-3, quote-3, explain-3, guest-q]
+    quotes:
+      - { from: rule, cite: "The Rule of Saint Benedict, 53", text: "it is especially in them that Christ is received" }
+      - { from: rule, cite: "The Rule of Saint Benedict, 53", text: "let both Abbot and community wash the feet of all guests" }
+  - says: "Once a year he met his sister Scholastica; she prayed, a storm came, and he stayed all night."
+    in: [lead-4, quote-4, explain-4, true-q]
+    quotes:
+      - { from: 1jn4, cite: "1 John 4:8", text: "God is love." }
+      - { from: dial, cite: "Dialogues 2.33", text: "the sky was so clear that no cloud was to be seen" }
+      - { from: dial, cite: "Dialogues 2.33", text: "such abundance of rain" }
+  - says: "Many Eastern monks and nuns look to Saint Basil; Benedict names him in his Rule."
+    in: [explain-4]
+    quotes:
+      - { from: rule, cite: "The Rule of Saint Benedict, 73", text: "the Rule of our holy Father Basil" }

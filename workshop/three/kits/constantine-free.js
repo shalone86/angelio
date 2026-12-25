@@ -74,6 +74,7 @@
       m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; glow.material.uniforms.amt.value = 0.5 + Math.sin(idle * 8) * 0.04 + Math.sin(idle * 12.7) * 0.03;
     };
   };
+  root.LessonCore.sky = { livingFire, skyPlane, rays };   // for the other kits (history-saints.js)
   /** A small flame with its glow; returns what moves it. */
   const flame = (THREE, scene, x, y, z, V = 0.018, r = 0.36, amt = 0.6) => { const f = flameVox().mesh(THREE, V, { material: new THREE.MeshBasicMaterial({ color: 0xffffff }) }); f.castShadow = false; f.position.set(x, y, z); scene.add(f); const g = glowDisc(THREE, scene, "#ffb45a", r, amt, x, y + 0.06, z + 0.06); return (idle) => { const k = Math.sin(idle * 7 + x * 5) * 0.06; f.scale.set(1 - k, 1 + k * 1.6, 1 - k); g.material.uniforms.amt.value = amt + k; }; };
   /** Drops of water that fall over somebody's head: from `top` at the hand, round the hair, to the water. */

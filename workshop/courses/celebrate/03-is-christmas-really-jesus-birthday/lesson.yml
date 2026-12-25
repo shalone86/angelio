@@ -97,7 +97,7 @@ points:
       cite: Saint Augustine, On the Trinity 4.5
       highlight: December the 25th
     text: >-
-      Early Christians believed Jesus began to grow inside Mary on March 25, the same date they believed he died on the
+      Early Christians believed Jesus began to grow inside the Virgin Mary on March 25, the same date they believed he died on the
       cross. Count nine months from March 25, and you land on December 25. And in 2026, a scholar named Tom Schmidt
       showed that a bishop, Saint Victorinus, wrote down December 25 and said he found it in the writings of a bishop of
       Jerusalem who died around the year 251. That's before Rome built its temple to the sun god, around 274.
@@ -165,7 +165,7 @@ voxels:
   note: "Characters are 8 × 8 × 8, facing front, one .vox per pose (same as Candle Rack)."
   characters:
     - slug: mary-idle
-      label: Mary
+      label: The Virgin Mary
       note: "Point 1 — by the manger (shared with What Is Christmas?)"
     - slug: st-joseph-idle
       label: Saint Joseph

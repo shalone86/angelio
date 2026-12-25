@@ -28,3 +28,17 @@ test("snap: every thing in a question has a picture", async () => {
   for (const e of [...WORLD.map((w) => w[1]), ...THINGS.map((t) => t[1])]) assert.ok(THING_PICS[e], e);
   for (const l of PREK_LEVELS) for (let seed = 1; seed < 80; seed++) for (const q of makePrekLevel(l, seed)) if (q.emoji) assert.ok(THING_PICS[q.emoji], `${l.id}: ${q.emoji}`);
 });
+test("fractions and maps: every lesson, thing and map picture has a drawing", async () => {
+  const bare = (e) => e.replace(/\ufe0f/g, ""), has = async (app) => { const { THING_PICS } = await import(at(`${app}/public/js/things.js`)); return new Set(Object.keys(THING_PICS).map(bare)); };
+  const F = await import(at("fractions/public/js/fractions.js")), M = await import(at("maps/public/js/maps.js")), f = await has("fractions"), m = await has("maps"), { FILES } = await import(at("fractions/public/js/things.js"));
+  for (const s of F.STAGES) { assert.ok(f.has(bare(s.emoji)), s.id); for (let i = 0; i < 20; i++) for (const q of F.makeStage(s)) if (q.thing) assert.ok(q.thing.pic ? FILES.includes(q.thing.pic) : f.has(bare(q.thing.emoji)), q.thing.name); }
+  const look = (v, id) => { if (Array.isArray(v)) v.forEach((x) => look(x, id)); else if (v && typeof v === "object") { if (typeof v.e === "string") assert.ok(m.has(bare(v.e)), `${id}: ${v.e}`); Object.values(v).forEach((x) => look(x, id)); } };
+  for (const l of M.LEVELS) { assert.ok(m.has(bare(l.emoji)), l.id); for (let i = 0; i < 20; i++) for (const q of M.makeLevel(l)) { look(q, l.id); if (q.hero) assert.ok(m.has(bare(q.hero)), `${l.id}: ${q.hero}`); } }
+});
+test("measure and doubles: every lesson's picture, and every one a question names, has a drawing", async () => {
+  const bare = (e) => e.replace(/\ufe0f/g, ""), text = (f) => fs.readFileSync(at(f), "utf8");
+  for (const [app, files] of [["measure", ["measure.js"]], ["doubles", ["doubles.js", "upper.js", "tables.js"]]]) {
+    const { THING_PICS } = await import(at(`${app}/public/js/things.js`)), have = new Set(Object.keys(THING_PICS).map(bare));
+    for (const f of files) for (const m of text(`${app}/public/js/${f}`).matchAll(/\b(?:emoji|icon|e): ?"([^"]+)"/g)) for (const { segment } of new Intl.Segmenter().segment(m[1])) assert.ok(have.has(bare(segment)), `${f}: ${m[1]}`);
+  }
+});

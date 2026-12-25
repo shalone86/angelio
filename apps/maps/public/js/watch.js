@@ -3,6 +3,8 @@
 
 import * as S from "./kit/store.js";
 import { speak, stop, isVoiceActive } from "./kit/tts.js";
+import { hostPic } from "./things.js";
+import { hostReads } from "./host-voice.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { esc, wireVoiceToggle } from "./kit/ui.js";
@@ -869,6 +871,7 @@ export function mountAnimatedDemo(container, level, { compact = false, speakStep
 /** Full-screen #/watch/:id route with bubble, animated board, replay, and "Try It Myself!" CTA. */
 export function viewWatch(app, id) {
   const level = levelById(id) || LEVELS[0];
+  hostReads(level.grade);
   document.body.classList.add("in-game");
   app.innerHTML = `
     <section class="play watch-stage">
@@ -878,7 +881,7 @@ export function viewWatch(app, id) {
         <button class="icon-btn toggle" data-voice title="Read aloud" aria-pressed="${S.settings().readAloud}">🔊</button>
       </div>
       <div class="bubble" aria-live="polite">
-        <span class="mascot" aria-hidden="true">${level.emoji}</span>
+        <span class="mascot" aria-hidden="true">${hostPic(level.grade)}</span>
         <p class="say">Watch step by step how this game works!</p>
       </div>
       <div class="card board" data-watch-host></div>

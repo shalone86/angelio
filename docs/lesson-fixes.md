@@ -73,6 +73,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Small props (food, fish, baskets, a boat) are designed big, with many small blocks, and shrunk down: use `LessonCore.fine.put` (places-bible.js), never a few plain boxes. (Dec 20)
 - Someone at a desk sits on the stool with his hands forward (a `…-writing` figure). Table and desk legs are evenly spaced. (Dec 20)
 - A lying figure is only his front: everything behind the chest is deleted so it lies flat; nothing is moved forward or added (`lying()`; his pick, Dec 20) Use a `lying()` figure (`joseph-asleep`, `old-man-lying`...) with no `lie: true`; `lie: true` on a standing figure squashes the back into the chest instead (his reminder, Dec 21). Check that the whole head rests on the bed or the deck.
+- **People lying down have the eye shine and blink like everybody; someone asleep has his lids down** (his notes, Dec 24). `*-asleep` figures start asleep; put `eyes: normal` on one who is awake (the lame man, a sick child), and `eyes: closed` on any other sleeper (the Child at night). A cue can change it: `macrina-v: { eyes: closed }`.
 - Every eye has the white shine and blinks (the engine does it): no eyebrows, no smiling-eye arch, no moving pupil (his picks, Dec 20).
 - Kneeling with other arms (forward, up in front, raised, out): use a `<body>-kneel-<pose>` figure, never a standing prayer pose on the floor. A child's arms are a sleeve and a hand (Dec 20).
 - The sign of the cross is a cue (`cross`, or `cross-east` in a Byzantine church), never a wave or a reach standing in for it (Dec 20).
@@ -223,7 +224,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A priest blessing with a sprinkler has water flying each time his arm comes down (`baskets.water`) (his note, Dec 23).
 - A Byzantine priest at church is `east-priest-phelonion-idle` with the lesson 20 recolor; plain `east-priest-idle` glows yellow (Dec 23).
 - An animal that comes by goes from outside the picture to outside the picture (`across: true` in `critters`), never growing in or shrinking out in view; rabbits really hop (crouch, push off, land). Time it to the line about it, above the caption (his notes, Dec 23).
-- Say "the Virgin Mary", never only "Mary", in lines, answers and cards. An exact Bible quote stays as it is; Mary Magdalene and Martha's sister Mary get their full names, so nobody mixes them up (his note, Dec 22).
+- Say "the Virgin Mary" or "the Mother of Jesus", never only "Mary", in lines, answers, cards and titles ("his mother, the Virgin Mary", not "his mother Mary"). After that, "she" is fine. An exact quote or prayer keeps its own words; Mary Magdalene and Martha's sister Mary get their full names, so nobody mixes them up (his notes, Dec 22 and 24). `hub/test/virgin-mary.test.js` finds any that slip in.
 - `last-supper` sinks everyone 15 cm, and whoever has no `pose: sit` stands in the floor: use `john-supper` (kits/saints.js) with `pose: sit` for all thirteen (his note, Dec 22).
 - John the Baptist's eyes had no shine: his hair and eyes were the very same color, so the eyes weren't found. `scripts/three.mjs` now sets the eyes one step apart by itself (Saint Andrew, his note, Dec 23).
 - Nobody slides: a person with no walk model of his own takes real steps, made from his standing frames (`strideOf` in core.js); carrying something in `hold-out`, his arms stay out (Jesus by the Jordan, his note, Dec 23).
@@ -240,7 +241,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A saint from the saint pictures may hold his sign (Martha's plate). In a story, leave it off where it makes no sense: `recolor: { "#d8dce2": none }` (Dec 23).
 - Say it the plain way: "for many days", not "for days and days" (Dec 23).
 - Listen for a stray hiss between words ("that ... Jesus' tomb"): the voice stumbles on Jesus' before a t. Say "the tomb of Jesus" (Saint John, Dec 23).
-- Never plain "Mary": "the Virgin Mary", or "his mother Mary" when we speak of Jesus. A quote keeps its own words (Pentecost, Dec 23).
 - A helmet has no crest: in blocks this big one cube on top is a mystery and a wide one is a hat (`roman-soldier`, Stations, Dec 23).
 - `widow-idle` has folded sleeves in another color that read as a box stuck in her. In a crowd use `woman-veil-idle` in plain colors. A veiled woman holds a thing with `hold-low`, not `hold-out` (her veil refuses it and the thing floats; Pentecost, Dec 23).
 - Nobody walks through a bank of grass: come in along the sand. `lesson-clip-check` now says "feet of ... in raised ground"; people standing in water on purpose are listed too (Peter and Paul, Dec 23).
@@ -277,3 +277,21 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A bow from the waist is one smooth back: no blocks standing up at the hips. His eyes keep their white shine in every pose, also leaning down with the hands on the floor (`*-prostrate-poses`, Clean Monday, his notes, Dec 23).
 - In a bow or a prostration the camera stands in front and to the side, so faces show; hands on the floor are joined to their sleeves (Clean Monday, Dec 23).
 - A gold block in the middle of a robe or stole must not change rows between the two breathing frames, or it seems to jump; keep gold to the hem or a full belt (his note, Dec 23).
+- A beard is one color: a strap, fur or trim on the robe never recolors the beard hanging over it (`desert_father`, Saint Anthony, his note, Dec 24).
+- A prayer rope hangs from joined hands: whoever has one keeps `pray-standing` the whole scene. In `rope-monastery` the ropes hang by themselves at m1 to m4, so no `cross-east` or `stand` there (his note, Dec 24).
+- **Angry people:** `eyes: angry` on a cue (`empress-e: { pose: point, eyes: angry }`): the eyes tilt down to the middle under dark brows, and the face turns red; `eyes: normal` lets it go again (his note, Dec 24).
+- **Clothes that change color with the bob:** his two idle frames show the shoulders at different depths, so a bishop's shoulders are one color all over (no red crosses there). Made arm poses take the sleeve from the stand frame (his note, Dec 24).
+- **No hyphens in a respelling:** "Kris-uh-stum" was said in three separate pieces. One plain word ("Krisostom"), tried in two sentences and heard back by the speech check, sounds like a name (his note, Dec 24).
+- **Crowns are metal:** every crown shines like the armor. The gold of a crown is `#e9ba42` / `#c8992d` (METALS in `core.js`); a new crowned figure goes in `CROWNED` in `tools/char-variation.py`, which does it (his note, Dec 24).
+- **Riding a horse:** his own sitting pose on the animal's back, no legs down the sides, the same size as when he stands (`king-riding-idle`, `rides: true` on the cast so he keeps sitting while he moves) (his note, Dec 24).
+- **A bell rings when you tap it:** `sound: bell` on the tap (a church bell instead of the chime), and `then: { light: bell.ring }` swings it (his note, Dec 24).
+- **White clothes in a bright place** (a font, a sunny shore) blow out and lose their edges: use a light gray (`#a4aab4`), which the light turns white (his note, Dec 24).
+- **A veil under a crown turns with her head** like hair does. Still, someone with a long veil who talks to a person beside her turns her whole body (a mark of its own, `olga-talk`), not only her head (his note, Dec 24).
+- **What someone says is in his voice; "he said" is the narrator's.** `voices:` gives the whole sentence to him, so put "he said," before the words: "and said, No!" (his note, Dec 24).
+- **"Tap the lamp to light it": the lamp is dark before the tap** (`dark: true` on the icon-lamp, `then: { light: lamp.burn }` on the tap) (his note, Dec 24).
+- **A real bell, not "ding, ding"**: `ring: true` on any cue shakes a little hand bell (`ring: 5` for more swings) (his note, Dec 24).
+- **Someone who writes and faces us writes for himself**: the book is turned to him, so his lines go from his left to his right and away from its top, which is nearest us (his note, Dec 24).
+- **A line with no full stop can stop dead on its last word** ("the wisdom of God"): `respell` its last words with a period (his note, Dec 24).
+- **"Byzantine" is said "biz-en-teen"**, never "B-eye-zentine": if a voice says it wrong, `respell: { Byzantine: Bizenteen }` (his note, Dec 24).
+- **The same room twice needs another view**: the same camera with other people in it looks like a jump. Come in close, then ease out (his note, Dec 24).
+- **A sleeve is one color from shoulder to hand**, or it changes color when he breathes (his note, Dec 24).

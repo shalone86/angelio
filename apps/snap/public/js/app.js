@@ -24,6 +24,7 @@ const ALL = [...LEVELS.map((l) => ({ ...l, topic: "numbers" })), ...PREK_LEVELS.
 const levelById = (id) => ALL.find((l) => l.id === id);
 
 import { pic, hostPic, withPic, loadThings } from "./things.js";
+import { hostReads } from "./host-voice.js";
 import { plainIcons } from "./icons.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares
 import * as todayMod from "./today.js";
@@ -97,6 +98,7 @@ const introFor = (level) => withPic(LESSONS[level.type], "numbers");
 // ───────────────────────── home ─────────────────────────
 
 function viewHome(topic) {
+  hostReads(null);
   const card = (l) => ({ id: l.id, title: l.title, stars: S.progress(l.id).stars });
   front(app, {
     id: "snap", title: "PreK Math", line: "Count, build, sort and play!", noun: "game",
@@ -132,6 +134,7 @@ function viewPlay(id) {
   const bubble = app.querySelector(".bubble"), dock = app.querySelector(".dock"), stage = app.querySelector(".stage");
   bubble.querySelector(".replay").onclick = () => speak(bubble.lastSaid, { force: true });
   let alive = true, mistakes = 0;
+  hostReads(level.topic);
   const prek = level.topic !== "numbers";
   if (prek) S.setSetting("lastTopic", level.topic); // Home opens at this topic next time
   const problems = prek ? makePrekLevel(level, Date.now(), PER_LEVEL) : makeLevel(level, Date.now());

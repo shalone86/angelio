@@ -13,9 +13,18 @@
 // langs: the hymn in another language, { cu: { verses: [...] } } with every verse written out the same way.
 // lang: the language of lines and verses when it isn't English ("cu" for a song sung only in its own language).
 // carol: a Christmas carol (an Eastern one shows as a carol in the Songbook, not as chant).
+// spiritual: an African American spiritual (its own tag in the Songbook).
+// catechism: one of his Catechism songs, sung call and echo (his words and tune, not public domain; made with turns() below).
+// turn on a line: "call" (the leader sings, an octave lower) or "echo" (the kids sing it back). Every call has its echo.
+// shelf: the Songbook section it sits in, when its season doesn't say (Joy to the World rings all year).
+// label on a line: a small heading over it in the words ("Tone 4").
 // The bells ring verse 1 only; the Songbook sings every verse, in the language picked.
 // songbook: true means the Songbook sings it; of the tower's rounds, only The Carillon rings it, in season.
 import { parseLine } from "./notes.js";
+
+/** A call-and-echo song: every line sung by the leader, then sung back by the kids. `to` is the echo's own notes, when
+ *  they aren't the same (a breath before the next line comes in early). */
+const turns = (lines) => lines.flatMap(({ n, w, to = n, label }) => [{ n, w, turn: "call", ...(label ? { label } : {}) }, { n: to, w, turn: "echo" }]);
 
 export const HYMNS = [
   {
@@ -84,14 +93,6 @@ export const HYMNS = [
       { n: "mi mi fa sol sol fa mi re do do re mi re:1.5 do:.5 do:2", w: "Hearts un- fold like flowers be- fore Thee, Op'- ning to the sun a- bove." },
       { n: "re re mi do re mi:.5 fa:.5 mi do re mi:.5 fa:.5 mi re do re sol,:2", w: "Melt the clouds of sin and _ sad- ness; Drive the _ dark of doubt a- way;" },
       { n: "mi mi fa sol sol fa mi re do do re mi re:1.5 do:.5 do:2", w: "Giv- er of im- mor- tal glad- ness, Fill us with the light of day!" },
-    ],
-  },
-  {
-    id: "joy-world", title: "Joy to the World", tune: "ANTIOCH", credit: "Words: Isaac Watts, 1719. Tune: arranged by Lowell Mason, 1839.",
-    bpm: 150, seasons: null, part: "The first two lines",
-    lines: [
-      { n: "do':2 ti:1.5 la:.5 sol:3 fa mi:2 re:2 do:3", w: "Joy to the world! the Lord is come;" },
-      { n: "sol la:3 la ti:3 ti do':4", w: "Let earth re- ceive her King;" },
     ],
   },
   {
@@ -354,6 +355,64 @@ export const HYMNS = [
     ],
   },
   {
+    // The refrain of "Angels We Have Heard on High" on its own card, so it is found by the name people know it by.
+    // The same notes and source as that hymn (St. Basil's Hymnal, 1918, hymn 154).
+    id: "gloria-in-excelsis", key: "F", title: "Gloria in Excelsis Deo", tune: "GLORIA",
+    credit: "The refrain of Angels We Have Heard on High. Tune: old French melody, as in St. Basil's Hymnal, 1918.",
+    bpm: 92, seasons: ["christmas"], songbook: true,
+    lines: [
+      {
+        n: "sol:2 la:.5 sol:.5 fa:.5 mi:.5 fa:2 sol:.5 fa:.5 mi:.5 re:.5 mi:2 fa:.5 mi:.5 re:.5 do:.5 re:1.5 sol,:.5 sol,:2 do re mi fa mi:2 re -",
+        w: "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- o _",
+      },
+      {
+        n: "sol:2 la:.5 sol:.5 fa:.5 mi:.5 fa:2 sol:.5 fa:.5 mi:.5 re:.5 mi:2 fa:.5 mi:.5 re:.5 do:.5 re:1.5 sol,:.5 sol,:2 do re mi fa mi:2 re:2 do:2 -:2",
+        w: "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- _ o. _",
+      },
+    ],
+  },
+  {
+    // MENDELSSOHN read note for note from the soprano of the Open Hymnal's public-domain score (F major, so do is F).
+    // Words: verse 1 and "Hail the heav'nly Prince of Peace", the last verse in the hymnals that print three.
+    id: "hark-herald", key: "F", title: "Hark! the Herald Angels Sing", tune: "MENDELSSOHN",
+    credit: "Words: Charles Wesley, 1739, alt. Tune: Felix Mendelssohn, 1840, set by William H. Cummings, 1857.",
+    bpm: 104, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "sol, do do:1.5 ti,:.5 do mi mi re", w: "Hark! the her- ald an- gels sing, _" },
+      { n: "sol sol sol:1.5 fa:.5 mi re mi:2", w: "\"Glo- ry to the new- born King;" },
+      { n: "sol, do do:1.5 ti,:.5 do mi mi re", w: "Peace on earth, and mer- cy mild, _" },
+      { n: "sol re re:1.5 ti,:.5 ti, la, sol,:2", w: "God and sin- ners rec- on- ciled!\"" },
+      { n: "sol sol sol do fa mi mi re", w: "Joy- ful, all ye na- tions rise, _" },
+      { n: "sol sol sol do fa mi mi re", w: "Join the tri- umph of the skies; _" },
+      { n: "la la la sol fa mi fa:2", w: "With th'an- gel- ic host pro- claim," },
+      { n: "re mi:.5 fa:.5 sol:1.5 do:.5 do re mi:2", w: "\"Christ is _ born in Beth- le- hem!\"" },
+      { n: "la:1.5 la:.5 la sol fa mi fa:2", w: "Hark! the her- ald an- gels sing," },
+      { n: "re mi:.5 fa:.5 sol:1.5 do:.5 do re do:2", w: "\"Glo- ry _ to the new- born King!\"" },
+    ],
+    verses: [
+      [
+        "Hail the heav'n- ly Prince of Peace! _",
+        "Hail the Sun of Right- eous- ness!",
+        "Light and life to all He brings, _",
+        "Ris'n with heal- ing in His wings.",
+        "Mild He lays His glo- ry by, _",
+        "Born that man no more may die, _",
+        "Born to raise the sons of earth,",
+        "Born to _ give them sec- ond birth.",
+        "Hark! the her- ald an- gels sing,",
+        "\"Glo- ry _ to the new- born King!\"",
+      ],
+    ],
+  },
+  {
+    id: "joy-world", title: "Joy to the World", tune: "ANTIOCH", credit: "Words: Isaac Watts, 1719. Tune: arranged by Lowell Mason, 1839.",
+    bpm: 150, seasons: null, shelf: "christmas", part: "The first two lines",
+    lines: [
+      { n: "do':2 ti:1.5 la:.5 sol:3 fa mi:2 re:2 do:3", w: "Joy to the world! the Lord is come;" },
+      { n: "sol la:3 la ti:3 ti do':4", w: "Let earth re- ceive her King;" },
+    ],
+  },
+  {
     // Boh predvičnyj, the Carpatho-Rusyn Christmas carol, the one song here that is not from before 1931: he chose it
     // ("Use the tune as printed in 1958", Dec 14, 2026), so the 1958 notes and words may not be free to use. Read note
     // for note from the soprano of Kacan, Kolady (Bridgeport, 1958), page 10 (G major, 2/4, so do is G), which matches
@@ -553,11 +612,446 @@ export const HYMNS = [
       ],
     ],
   },
+  // ---- Added Dec 24, 2026: the Divine Liturgy, common tones, Catholic hymns and spirituals (docs/wip/sing-shelf.md) ----
+  {
+    // The Our Father on a reciting tone ("Recitando"), read note for note from Bokšay & Malinič, Cerkovnoje Prostopinije
+    // (Uzhhorod, 1906), pages 178-179 (G major, so do is G), Church Slavonic one syllable per note. The English
+    // (Hapgood's Service Book, 1906) is fitted the way a cantor does it: the repeated note is sung more or fewer times.
+    id: "our-father-tone", key: "G", title: "Our Father (reciting tone)", tune: "Otče naš, recitando (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
+    bpm: 116, seasons: null, eastern: true, songbook: true,
+    lines: [
+      { n: "do:.5 re:.5 mi:2 mi mi:2", w: "Our _ _ Fa- ther," },
+      { n: "mi mi mi mi:2 re:2", w: "who art in heav- en," },
+      { n: "re:2 re re re re re", w: "Hal- low- ed be thy Name;" },
+      { n: "do mi:2 mi mi:2", w: "Thy king- dom come;" },
+      { n: "mi:2 mi mi mi mi mi", w: "Thy will be done on earth," },
+      { n: "mi mi mi mi mi:2 re:2", w: "As it is in heav- en." },
+      { n: "re:2 re re re do mi:2 mi mi:2", w: "Give us this day our dai- ly bread." },
+      { n: "mi:2 mi mi mi mi mi mi mi", w: "And for- give us our tres- pass- es," },
+      { n: "mi mi mi mi mi mi mi mi mi mi:2 re:2", w: "As we for- give those who tres- pass a- gainst us;" },
+      { n: "re:2 re re re re re do mi:2 mi:2", w: "And lead us not in- to temp- ta- tion;" },
+      { n: "fa:2 fa fa fa fa mi sol:3 fa mi:2", w: "But de- liv- er us from e- _ vil." },
+    ],
+    langs: {
+      cu: { verses: [[
+        { n: "do:.5 re:.5 mi:2 mi mi:2", w: "Ot- _ _ če naš," },
+        { n: "mi mi mi mi mi mi mi:2 re:2", w: "i- že je- si na ne- be- sich," },
+        { n: "re:2 re re re re re re re", w: "da svja- tit- sja i- mja Tvo- je," },
+        { n: "re re do mi:2 mi mi mi mi:2", w: "da prij- det car- stvi- je Tvo- je;" },
+        { n: "mi:2 mi mi mi mi mi mi", w: "da bu- det vo- ľa Tvo- ja," },
+        { n: "mi mi mi mi mi mi mi mi mi:2 re:2", w: "ja- ko na ne- be- si i na zem- li." },
+        { n: "re:2 re re re do mi:2 mi mi:2", w: "Chlib naš na- sušč- nyj dažď nam dnes;" },
+        { n: "mi:2 mi mi mi mi mi mi mi mi", w: "i o- sta- vi nam dol- hi na- ša," },
+        { n: "mi mi mi mi mi mi mi mi mi mi mi mi:2 re:2", w: "ja- ko i my o- stav- ľa- jem dolž- ni- kom na- šim;" },
+        { n: "re:2 re re re re re re re do mi:2 mi mi:2", w: "i ne vo- ve- di nas vo i- sku- še- ni- je;" },
+        { n: "fa:2 fa fa fa fa fa mi sol:3 fa mi:2", w: "no iz- ba- vi nas ot lu- ka- va- ho." },
+      ]] },
+    },
+  },
+  {
+    // "God is the Lord" (Boh Hospoď), the short verse each of the eight tones opens with, so the same words teach the tones.
+    // Note for note from Cerkovnoje Prostopinije (1906): tone 2 page 6, tone 4 page 16, tone 5 page 22, tone 7 page 33,
+    // tone 8 page 38. Tones 1, 3 and 6 need sharps or naturals the bells don't have, so they are left out. The tones are
+    // printed in different keys, so there is no `key`. Slavonic only: the English doesn't fit these notes.
+    id: "god-is-the-lord-tones", title: "God Is the Lord, in Five Tones (Boh Hospoď)", tune: "Boh Hospoď, tones 2, 4, 5, 7 and 8 (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906.",
+    bpm: 104, seasons: null, eastern: true, songbook: true, lang: "cu",
+    lines: [
+      { label: "Tone 2", n: "mi fa:2 sol sol:.5 fa:.5 mi:.5 sol:.5 fa mi re:2", w: "Boh Ho- spoď i _ ja- _ vi- sja nam," },
+      { n: "mi fa:2 sol sol sol sol sol sol:.5 fa:.5 mi:.5 sol:.5 fa mi re:2", w: "bla- ho- slo- ven hrja- dyj vo i- _ mja _ Ho- spod- ne." },
+      { label: "Tone 4", n: "do:2 re:2 mi fa sol la sol:2 fa:2 mi:2", w: "Boh Ho- spoď _ i ja- vi- sja nam," },
+      { n: "fa:2 fa sol la sol:2 fa mi:2 sol fa mi fa mi:2 re:2 do:2", w: "bla- ho- slo- ven hrja- _ dyj vo _ i- mja Ho- spod- ne." },
+      { label: "Tone 5", n: "re:2 mi:2 ti,:2 mi:.5 re:.5 do re:2 do ti, do:2", w: "Boh Ho- spoď i _ ja- vi- sja _ nam," },
+      { n: "re:2 mi:2 ti,:2 do re mi mi mi:.5 re:.5 do re:2 mi re do ti, la,:2", w: "bla- ho- slo- ven hrja- dyj vo i- _ mja Ho- spod- _ _ _ ne." },
+      { label: "Tone 7", n: "mi:2 fa mi re re re mi fa:2", w: "Boh Ho- spoď i ja- vi- sja nam," },
+      { n: "fa sol la sol fa fa mi re mi fa mi:2 re:2 do:2", w: "bla- ho- slo- ven hrja- dyj vo _ i- mja Ho- spod- ne." },
+      { label: "Tone 8", n: "do:2 mi:2 re:2 mi:2 fa:2 sol:2 fa:2 mi:2", w: "Boh Ho- spoď i ja- vi- sja nam," },
+      { n: "mi:2 re:2 mi:2 fa:2 sol:2 sol:2 sol:2 sol fa mi re do mi re:2 do:2", w: "bla- ho- slo- ven hrja- dyj vo i- _ mja _ Ho- _ spod- ne." },
+    ],
+  },
+  {
+    // The entrance hymn for bright (Sunday) services, note for note from Cerkovnoje Prostopinije (1906), page 160 (D major, so
+    // do is D). English: Hapgood's Service Book (1906), the Little Entrance, fitted by singing the repeated note more or less.
+    id: "come-let-us-worship", key: "D", title: "O Come, Let Us Worship", tune: "Prijdite poklonimsja (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
+    bpm: 100, seasons: null, eastern: true, songbook: true,
+    lines: [
+      { n: "sol fa mi fa sol:2 sol:2 sol:2 sol:2 sol sol sol sol la:2 sol fa mi:2", w: "O _ come, _ let us wor- ship and fall down be- fore Christ. _ _" },
+      { n: "sol fa mi fa sol:2 sol do' ti la ti:2 la la sol:2", w: "Save, _ _ _ O Son _ _ _ _ of God, _" },
+      { n: "sol fa mi fa sol:2 sol sol:2 sol sol sol:2", w: "who _ didst _ rise a- gain from the dead," },
+      { n: "sol sol sol la sol fa mi:2", w: "us who sing _ un- to thee:" },
+      { n: "fa sol la:2 sol la sol fa mi:2", w: "Al- _ _ _ _ le- lu- ia." },
+    ],
+    langs: {
+      cu: { verses: [[
+        { n: "sol fa mi fa sol:2 sol:2 sol:2 sol:2 sol:2 sol sol sol la:2 sol fa mi:2", w: "Pri- _ di- _ te po- klo- nim- sja, i pri- pa- dem ko Chri- stu," },
+        "Spa- _ si _ nas Sy- _ _ _ _ ne Bo- žij,",
+        { n: "sol fa mi fa sol:2 sol:2 sol:2 sol:2", w: "Vo- _ skre- _ syj iz mer- tvych," },
+        { n: "sol la sol fa mi:2", w: "po- ju- šči- ja Ti:" },
+        "Al- _ _ _ _ li- lu- ja.",
+      ]] },
+    },
+  },
+  {
+    // Svjat: "Holy, holy, holy", the first melody in Cerkovnoje Prostopinije (1906), page 176, note for note (G major, so do is G).
+    // The English is Hapgood's Service Book (1906), fitted to those notes ("the" and "Hosanna in the" add a repeated note).
+    id: "holy-lord-of-sabaoth", key: "G", title: "Holy, Holy, Holy, Lord of Sabaoth", tune: "Svjat (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
+    bpm: 104, seasons: null, eastern: true, songbook: true,
+    lines: [
+      { n: "do:2 ti, do re:2 mi re do:2", w: "Ho- _ ly, Ho- _ _ ly," },
+      { n: "mi:2 re mi fa mi re:2 do:2", w: "Ho- ly, Lord of Sab- a- oth;" },
+      { n: "do re mi re mi fa:2 mi:2", w: "heav- en and earth are full _" },
+      { n: "re do ti, do re:2 mi fa:2 mi re:2 do:2", w: "of _ _ _ thy _ glo- _ _ ry:" },
+      { n: "do re mi mi mi mi mi", w: "Ho- san- na in the high- est:" },
+      { n: "mi mi mi re mi fa:2 mi:2", w: "Bless- ed is he that com- eth" },
+      { n: "re do re:2 mi mi fa:2 mi re do:2", w: "in the Name of the Lord. _ _ _" },
+      { n: "re re:2 do ti, la, sol,:2", w: "Ho- san- _ _ _ na" },
+      { n: "re mi fa:2 mi:2 re:2 do:2", w: "in the high- _ _ est." },
+    ],
+    langs: {
+      cu: { verses: [[
+        "Svjat, _ _ svjat, _ _ _",
+        "svjat Ho- spoď Sa- _ va- ot;",
+        "i- spolň ne- bo i zem- ľa",
+        "sla- _ _ _ vy Tvo- je- _ _ ja,",
+        { n: "do re mi mi mi mi", w: "o- san- na vo vyš- nich." },
+        { n: "mi mi re mi fa:2 mi:2", w: "Bla- ho- slo- ven hrja- dyj" },
+        { n: "re do re:2 mi fa:2 mi re do:2", w: "vo i- mja Ho- spod- _ _ ne," },
+        "o- san- _ _ _ na",
+        "vo _ vyš- _ _ nich.",
+      ]] },
+    },
+  },
+  {
+    // Tebe pojem, the first melody in Cerkovnoje Prostopinije (1906), page 177, note for note (G major, so do is G). The book
+    // sings the rest ("and we pray unto thee") to the Cherubic Hymn's melody, so this stops at "O Lord". English: Hapgood (1906).
+    id: "we-praise-thee", key: "G", title: "We Praise Thee", tune: "Tebe pojem (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
+    bpm: 96, seasons: null, eastern: true, songbook: true,
+    lines: [
+      { n: "do do re mi:2", w: "We _ praise thee," },
+      { n: "re mi fa mi re:2 do:2", w: "we _ bless _ thee, _" },
+      { n: "do re mi mi re mi", w: "we give thanks un- to thee," },
+      { n: "fa:2 mi:2 re do ti, do re:2 mi fa:2 mi re:2 do:2", w: "O _ _ _ _ _ _ _ Lord. _ _ _" },
+    ],
+    langs: {
+      cu: { verses: [[
+        "Te- be po- jem,",
+        "Te- be bla- ho- slo- vim,",
+        "Te- bi bla- ho- da- rim,",
+        "Ho- _ _ _ _ _ _ _ spo- _ _ di.",
+      ]] },
+    },
+  },
+  {
+    // Budi imja Hospodne, sung three times at the end of the Liturgy: the third melody in Cerkovnoje Prostopinije (1906), page 183,
+    // note for note (G major, so do is G): the first line twice, then the last. English: Hapgood (1906), fitted to those notes.
+    id: "blessed-be-the-name", key: "G", title: "Blessed Be the Name of the Lord", tune: "Budi imja Hospodne (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
+    bpm: 112, seasons: null, eastern: true, songbook: true,
+    lines: [
+      { n: "do:2 re:2 mi fa sol sol sol sol", w: "Bless- ed be the Name of the Lord," },
+      { n: "la sol fa mi fa:2 mi:2 re:2 do:2", w: "hence- forth and for ev- er- more. _" },
+      { n: "do:2 re:2 mi fa sol sol sol sol", w: "Bless- ed be the Name of the Lord," },
+      { n: "la sol fa mi fa:2 mi:2 re:2 do:2", w: "hence- forth and for ev- er- more. _" },
+      { n: "la:2 la la la la la la sol:2 fa:2 mi:2", w: "Bless- ed be the Name of the Lord, _ _" },
+      { n: "la sol fa mi fa:2 mi:2 re:2 do:2", w: "hence- forth and for ev- er- more. _" },
+    ],
+    langs: {
+      cu: { verses: [[
+        { n: "do:2 re:2 mi fa sol sol sol", w: "Bu- di i- mja Ho- spod- ne" },
+        { n: "sol sol sol la sol sol fa mi fa:2 mi:2 re:2 do:2", w: "bla- ho- slo- ven- no ot ny- ni i do vi- ka." },
+        { n: "do:2 re:2 mi fa sol sol sol", w: "Bu- di i- mja Ho- spod- ne" },
+        { n: "sol sol sol la sol sol fa mi fa:2 mi:2 re:2 do:2", w: "bla- ho- slo- ven- no ot ny- ni i do vi- ka." },
+        { n: "la:2 la la la la sol:2 fa:2 mi:2", w: "Bu- di i- mja Ho- spod- _ ne" },
+        { n: "sol sol sol la sol sol fa mi fa:2 mi:2 re:2 do:2", w: "bla- ho- slo- ven- no ot ny- ni i do vi- ka." },
+      ]] },
+    },
+  },
+  {
+    // Mnohaja lita, sung for birthdays and name days: No. 1 in Cerkovnoje Prostopinije (1906), page 183, note for note (G major, so do
+    // is G). Line 1 is sung again as "i blahaja lita", line 3 is repeated, as printed. Slavonic only: Hapgood prints no English for it.
+    id: "many-years", key: "G", title: "Many Years (Mnohaja Lita)", tune: "Mnohaja lita No. 1 (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906.",
+    bpm: 96, seasons: null, eastern: true, songbook: true, lang: "cu",
+    lines: [
+      { n: "mi:1.5 fa:.5 sol la sol:2 fa:.5 mi:.5 fa:.5 sol:.5 mi:2", w: "Na mno- ha- _ ja li- _ _ _ ta," },
+      { n: "mi:1.5 fa:.5 sol la sol:2 fa:.5 mi:.5 fa:.5 sol:.5 mi:2", w: "i bla- ha- _ ja li- _ _ _ ta," },
+      { n: "fa:1.5 mi:.5 re:1.5 re:.5 la:1.5 la:.5 sol fa mi:2", w: "na mno- ha- ja i bla- ha- _ ja," },
+      { n: "fa:1.5 mi:.5 re:1.5 re:.5 la:1.5 la:.5 sol fa mi:2", w: "na mno- ha- ja i bla- ha- _ ja," },
+      { n: "sol do' la:2 fa la sol:2 fa:2 mi:2", w: "na _ mno- ha- ja li- _ ta." },
+    ],
+  },
+  {
+    // GROSSER GOTT read note for note from The St. Gregory Hymnal (1920), hymn 39, page 60 (F major, so do is F), with its
+    // first and last verses as printed there.
+    id: "holy-god", key: "F", title: "Holy God, We Praise Thy Name", tune: "GROSSER GOTT",
+    credit: "Words: tr. Clarence Walworth, 1858, as in The St. Gregory Hymnal, 1920. Tune: Katholisches Gesangbuch, 1775.",
+    bpm: 108, seasons: null, songbook: true,
+    lines: [
+      { n: "do:2 do do ti, do re mi re do:3", w: "Ho- ly God, _ we praise _ Thy Name," },
+      { n: "mi:2 mi mi re do sol fa mi mi re:2", w: "Lord of all, _ we bow _ be- fore Thee;" },
+      { n: "do:2 do do ti, do re mi re do:3", w: "All on earth _ Thy scep- _ tre claim," },
+      { n: "mi:2 mi mi re do sol fa mi mi re:2", w: "All in Heav'n _ a- bove _ a- dore Thee," },
+      { n: "re:2 mi fa:2 re mi:2 fa sol:3", w: "In- fi- nite Thy vast do- main," },
+      { n: "la:2 la sol fa mi fa mi re do:3", w: "Ev- er- last- _ ing is _ Thy reign." },
+    ],
+    verses: [
+      [
+        "Ho- ly Fa- _ ther, Ho- _ ly Son,",
+        "Ho- ly Spir- _ it, Three _ we name Thee,",
+        "While in es- _ sence on- _ ly One,",
+        "Un- di- vid- _ ed God _ we claim Thee:",
+        "And a- dor- ing bend the knee,",
+        "While we own _ the mys- _ ter- y.",
+      ],
+    ],
+  },
+  {
+    // SALVE REGINA COELITUM read note for note from The St. Gregory Hymnal (1920), hymn 83, pages 129-130 (C major), with its first
+    // and last verses as printed there.
+    id: "hail-holy-queen", key: "C", title: "Hail, Holy Queen, Enthroned Above", tune: "SALVE REGINA COELITUM",
+    credit: "Words: from the Salve Regina, as in The St. Gregory Hymnal, 1920. Tune: traditional.",
+    bpm: 112, seasons: null, songbook: true,
+    lines: [
+      { n: "mi:.5 fa:.5 sol sol sol la sol:1.5 fa:.5 mi:2", w: "Hail, _ ho- ly Queen, en- thron'd a- bove," },
+      { n: "fa:2 mi:2 re:2 do", w: "O Ma- ri- a!" },
+      { n: "mi:.5 fa:.5 sol:.5 sol:.5 sol sol la sol:1.5 fa:.5 mi:2", w: "Hail, _ Moth- er of Mer- cy and of love!" },
+      { n: "fa:2 mi:2 re:2 do", w: "O Ma- ri- a!" },
+      { n: "do' ti la re':.5 do':.5 ti la sol:2", w: "Tri- umph, all ye _ Cher- u- bim," },
+      { n: "do' ti la re':.5 do':.5 ti la sol:2", w: "Sing with us, ye _ Ser- a- phim," },
+      { n: "do' re' mi' do' do' ti do':2", w: "Heav'n and earth re- sound the hymn:" },
+      { n: "do' ti la:2 re' do' ti:2", w: "Sal- _ ve, sal- _ ve," },
+      { n: "do' re' mi' do' re':2 do'", w: "sal- _ ve Re- gi- na!" },
+    ],
+    verses: [
+      [
+        "O _ cle- ment, gra- cious, Moth- er sweet,",
+        "O Ma- ri- a!",
+        "O _ Vir- _ gin Ma- ry, we en- treat,",
+        "O Ma- ri- a!",
+        "Tri- umph, all ye _ Cher- u- bim,",
+        "Sing with us, ye _ Ser- a- phim,",
+        "Heav'n and earth re- sound the hymn:",
+        "Sal- _ ve, sal- _ ve,",
+        "sal- _ ve Re- gi- na!",
+      ],
+    ],
+  },
+  {
+    // ST. CATHERINE read note for note from the Open Hymnal's public-domain score (openhymnal.org; G major, so do is G), which
+    // took it from The Evangelical Hymnal, 1921. Verses 1 and 3 as printed there; the refrain after each.
+    id: "faith-of-our-fathers", key: "G", title: "Faith of Our Fathers", tune: "ST. CATHERINE",
+    credit: "Words: Frederick W. Faber, 1849. Tune: Henri F. Hemy, 1864, refrain by James G. Walton, 1874.",
+    bpm: 112, seasons: null, songbook: true,
+    lines: [
+      { n: "mi re do do ti, do re la, ti, do:3", w: "Faith of our fa- _ thers, liv- _ ing still," },
+      { n: "do ti, la, sol,:2 do do ti, do re:3", w: "In spite of dun- geon, fire _ and sword;" },
+      { n: "mi re do do ti, do re la, ti, do:3", w: "O how our hearts _ beat high _ with joy" },
+      { n: "do ti, la, sol,:2 mi re mi re do:3", w: "When- e'er we hear that glo- _ rious Word!" },
+      { n: "fa fa fa mi:2 mi re:2 re mi:3", w: "Faith of our fa- thers, ho- ly faith!" },
+      { n: "mi re do la,:2 do re:2 re do:3", w: "We will be true to thee till death." },
+    ],
+    verses: [
+      [
+        "Faith of our fa- _ thers, we _ will love",
+        "Both friend and foe in all _ our strife;",
+        "And preach thee, too, _ as love _ knows how,",
+        "By kind- ly words and vir- _ tuous life.",
+        "Faith of our fa- thers, ho- ly faith!",
+        "We will be true to thee till death.",
+      ],
+    ],
+  },
+  {
+    // Read note for note (top voice) from Religious Folk Songs of the Negro, as Sung on the Plantations (Hampton Institute, 1909), page 174
+    // (F major, so do is F). The last bar of the verse follows the lower notes that climb into the chorus. The book spells the
+    // words in dialect ("de", "Dat"); they are spelled plainly here. Order as printed: verse, then chorus; verses 1 and 2.
+    id: "go-tell-it", key: "F", title: "Go Tell It on the Mountain", tune: "GO TELL IT", spiritual: true,
+    credit: "African American spiritual, as in Religious Folk Songs of the Negro, Hampton Institute, 1909.",
+    bpm: 96, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "mi sol sol la sol mi:2 do re re do re mi:2 -", w: "When I was a seek- er I sought both night and day, _" },
+      { n: "do mi sol sol la sol mi:2 do re re do la, sol,:2 la, ti,", w: "I asked the Lord to help me, And He showed me the way. _ _" },
+      { n: "mi:2 mi:.75 re:.25 do:.75 la,:.25 sol,:2 do -", w: "Go tell it on the moun- tain, _" },
+      { n: "re:.5 re re:.5 re do mi:.667 re:.667 mi:.667 do -", w: "O- ver the hills and ev- er- y- where; _" },
+      { n: "mi:2 mi:.75 re:.25 do:.75 la,:.25 sol,:2 do -:.5", w: "Go tell it on the moun- tain, _" },
+      { n: "do:.5 mi:.5 mi:1.5 re:.667 do:.667 re:.667 do:4", w: "That Je- sus Christ _ is born." },
+    ],
+    verses: [
+      [
+        { n: "mi sol sol la sol mi mi do re re do re mi:2 -", w: "He made me a watch- man _ Up- on a cit- y wall, _" },
+        "And if I am a Chris- tian, I am the least of all. _ _",
+        "Go tell it on the moun- tain, _",
+        "O- ver the hills and ev- er- y- where; _",
+        "Go tell it on the moun- tain, _",
+        "That Je- sus Christ _ is born.",
+      ],
+    ],
+  },
+  {
+    // Read note for note (top voice) from Religious Folk Songs of the Negro (Hampton Institute, 1909), page 162 (G major, so do is G).
+    // Verses 1 and 5 as printed. The low voices' echo ("were you there?") is left out.
+    id: "were-you-there", key: "G", title: "Were You There?", tune: "WERE YOU THERE", spiritual: true,
+    credit: "African American spiritual, as in Religious Folk Songs of the Negro, Hampton Institute, 1909.",
+    bpm: 76, seasons: ["lent", "holy-week"], songbook: true,
+    lines: [
+      { n: "sol, do mi:2 mi mi re do mi:1.5 re:.5 do:6", w: "Were you there when they cru- ci- fied my Lord?" },
+      { n: "do mi sol:2 sol sol la sol sol:1.5 mi:.5 re", w: "Were you there when they cru- ci- fied my Lord?" },
+      { n: "sol do':.75 la:.25 sol", w: "Oh! _ _ _" },
+      { n: "la sol:2 mi mi:1.5 mi:.5 do:1.5 do:.5", w: "Some- times it caus- es me to" },
+      { n: "re do do do la, sol,", w: "trem- ble, trem- ble, trem- ble," },
+      { n: "do fa mi:2 mi mi re do mi:1.5 re:.5 do:4", w: "Were you there when they cru- ci- fied my Lord?" },
+    ],
+    verses: [
+      [
+        "Were you there when they laid Him in the tomb?",
+        "Were you there when they laid Him in the tomb?",
+        "Oh! _ _ _",
+        "Some- times it caus- es me to",
+        "trem- ble, trem- ble, trem- ble,",
+        "Were you there when they laid Him in the tomb?",
+      ],
+    ],
+  },
+  {
+    // Read note for note (top voice) from Religious Folk Songs of the Negro (Hampton Institute, 1909), page 156 (E major, so do is E).
+    // Verses 1 and 3 as printed.
+    id: "lord-i-want", key: "E", title: "Lord, I Want to Be a Christian", tune: "I WANT TO BE A CHRISTIAN", spiritual: true,
+    credit: "African American spiritual, as in Religious Folk Songs of the Negro, Hampton Institute, 1909.",
+    bpm: 84, seasons: null, songbook: true,
+    lines: [
+      { n: "do do mi:1.5 mi:.5 sol mi re do do:.5 do:.5 do mi:2", w: "Lord, I want to be a Chris- tian in-- a my heart," },
+      { n: "sol:.5 sol:.5 la sol mi", w: "in-- a my heart, _" },
+      { n: "do do mi:1.5 mi:.5 sol mi re do la,:.5 la,:.5 do do:4", w: "Lord, I want to be a Chris- tian in-- a my heart." },
+      { n: "do':.5 do':.5 do' la:4 do':2", w: "In-- a my heart, _" },
+      { n: "do':.5 do':.5 la sol:4 la:2", w: "in-- a my heart, _" },
+      { n: "do do mi:1.5 mi:.5 sol mi re do la,:.5 la,:.5 do do:4", w: "Lord, I want to be a Chris- tian in-- a my heart." },
+    ],
+    verses: [
+      [
+        { n: "do do mi:1.5 mi:.5 sol:.5 sol:.5 mi re do do:.5 do:.5 do mi:2", w: "Lord, I want to be _ more ho- ly in-- a my heart," },
+        "in-- a my heart, _",
+        { n: "do do mi:1.5 mi:.5 sol:.5 sol:.5 mi re do la,:.5 la,:.5 do do:4", w: "Lord, I want to be _ more ho- ly in-- a my heart." },
+        "In-- a my heart, _",
+        "in-- a my heart, _",
+        { n: "do do mi:1.5 mi:.5 sol:.5 sol:.5 mi re do la,:.5 la,:.5 do do:4", w: "Lord, I want to be _ more ho- ly in-- a my heart." },
+      ],
+    ],
+  },
+  {
+    // Read note for note (top voice) from Religious Folk Songs of the Negro (Hampton Institute, 1909), page 118 (E flat major, so do is
+    // E flat). Verse 1 only: the book prints the others as words, without saying how they go to the notes.
+    id: "jacobs-ladder", key: "Eb", title: "We Are Climbing Jacob's Ladder", tune: "JACOB'S LADDER", spiritual: true,
+    credit: "African American spiritual, as in Religious Folk Songs of the Negro, Hampton Institute, 1909.",
+    bpm: 116, seasons: null, songbook: true,
+    lines: [
+      { n: "mi mi:3 mi mi:3 sol sol:3 sol mi:3", w: "We are climb- ing Ja- cob's lad- der," },
+      { n: "re re:3 re re:3 fa la:3 la sol:3", w: "We are climb- ing Ja- cob's lad- der," },
+      { n: "do' do':3 do' do':3 do' do':3 la sol:3", w: "We are climb- ing Ja- cob's lad- der," },
+      { n: "sol mi:3 fa re:3 do:4", w: "Sol- dier of the cross." },
+    ],
+  },
+  {
+    // NEW BRITAIN read note for note from the Open Hymnal's public-domain score (openhymnal.org; G major, so do is G), which took it
+    // from E. O. Excell's setting (1900). Verse 1 and the usual last verse.
+    id: "amazing-grace", key: "G", title: "Amazing Grace", tune: "NEW BRITAIN",
+    credit: "Words: John Newton, 1779; last verse before 1829. Tune: Virginia Harmony, 1831, as set by E. O. Excell, 1900.",
+    bpm: 88, seasons: null, songbook: true,
+    lines: [
+      { n: "sol, do:2 mi:.5 do:.5 mi:2 re do:2 la, sol,:2", w: "A- maz- ing _ grace! how sweet the sound" },
+      { n: "sol, do:2 mi:.5 do:.5 mi:2 re sol:5", w: "That saved a _ wretch like me!" },
+      { n: "mi sol:1.5 mi:.5 sol:.5 mi:.5 do:2 sol, la,:1.5 do:.5 do:.5 la,:.5 sol,:2", w: "I once _ was _ lost, but now _ am _ found;" },
+      { n: "sol, do:2 mi:.5 do:.5 mi:2 re do:5", w: "Was blind, but _ now I see." },
+    ],
+    verses: [
+      [
+        "When we've been _ there ten thou- sand years,",
+        "Bright shin- ing _ as the sun,",
+        "We've no _ less _ days to sing _ God's _ praise",
+        "Than when we'd _ first be- gun.",
+      ],
+    ],
+  },
+  // ---- His Catechism songs, call and echo: one chorus and one verse (docs/wip/sing-shelf.md) ----
+  {
+    // His own song, words exactly as he sings them. The notes were worked out from his recording (the song on Watch & Sing):
+    // C major, 89 beats a minute, one bar a line, the leader an octave under the echo. The chorus is its first eight lines;
+    // the verse is the four saints in the middle. Two notes slide on the recording and are written as la and sol.
+    id: "who-are-the-saints", title: "Who Are the Saints?", tune: "WHO ARE THE SAINTS",
+    credit: "Words and music: Shalone Cason.", bpm: 89, seasons: null, songbook: true, catechism: true,
+    lines: turns([
+      { label: "Chorus", n: "do':1.5 re':.5 do':.5 do':1.5", w: "Who are the saints?" },
+      { n: "do':.5 do':.5 do':.5 la:.5 sol:.5 mi:.5 mi:1", w: "Saints are bap- tized peo- _ ple" },
+      { n: "do':.5 do':.5 do':.5 re':.5 mi':2", w: "Saints love Je- sus Christ" },
+      { n: "do':.5 do':.5 do':.5 la:.5 mi:.5 mi:1.5", w: "We should be like the saints" },
+      { label: "Verse", n: "do':.5 do':.5 re':.5 do':.5 do':1 do':1", w: "Pe- ter was the first pope" },
+      { n: "do':.5 do':.5 la:.5 sol:.5 sol:2", w: "Nich- olas gave _ gifts" },
+      { n: "do':.5 do':.5 re':.5 mi':.5 mi':2", to: "do':.5 do':.5 re':.5 mi':.5 mi':1.5", w: "Mar- y was a nun" },
+      { n: "do':.25 do':.25 do':.5 do':.5 la:.5 sol:.5 mi:1.5", to: "do':.25 do':.25 do':.5 do':.5 la:.5 sol:.5 mi:2", w: "The- o- do- ra was a queen" },
+    ]),
+  },
+  {
+    // His own song, words exactly as he sings them. The notes were worked out from his recording (the song on Watch & Sing):
+    // C major, 120 beats a minute, two bars a line. Each "We" comes in half a beat early, so the line before it is cut short.
+    // On the recording the "i" of the last "Trinity" is la from the leader and sol in the echo; here both sing la, so the
+    // kids copy just what they heard.
+    id: "sign-of-the-cross", title: "The Sign of the Cross", tune: "THE SIGN OF THE CROSS",
+    credit: "Words and music: Shalone Cason.", bpm: 120, seasons: null, songbook: true, catechism: true,
+    lines: turns([
+      { label: "Verse", n: "sol:1 sol:.5 la:.5 sol:1.5 sol:.5 sol:1 sol:.5 la:.5 sol:1 mi:1", to: "sol:1 sol:.5 la:.5 sol:1.5 sol:.5 sol:1 sol:.5 la:.5 sol:1 mi:.5", w: "Why do we make the sign of the cross? _" },
+      { n: "mi:.5 fa:1 mi:1 re:1 do:1 re:1 do:1 sol:1 sol:.5", to: "mi:.5 fa:1 mi:1 re:1 do:1 re:1 do:1 sol:1 sol:1", w: "We make it be- cause God is ho- ly." },
+      { n: "sol:1 sol:.5 la:.5 sol:1.5 sol:.5 sol:1 sol:.5 la:.5 sol:1 mi:1", to: "sol:1 sol:.5 la:.5 sol:1.5 sol:.5 sol:1 sol:.5 la:.5 sol:1 mi:.5", w: "Why do we make the sign of the cross? _" },
+      { n: "mi:.5 fa:1 mi:1 re:1 do:1 re:1 do:1 sol:.5 sol:.5 sol:.5", to: "mi:.5 fa:1 mi:1 re:1 do:1 re:1 do:1 sol:.5 sol:.5 sol:1", w: "We make it be- cause God's a trin- i- ty." },
+      { label: "Chorus", n: "fa:1 mi:1 re:1 do:1 re:1 do:1 re:1 sol,:1", w: "Fa- ther, Son, and Ho- ly Spir- it," },
+      { n: "fa:1 mi:1 re:1 do:1 re:1 la:1 sol:2", w: "That's the Ho- ly Trin- i- ty." },
+    ]),
+  },
+  {
+    // His own song, words exactly as he sings them. The notes were worked out from his recording (the song on Watch & Sing):
+    // F sharp major, 120 beats a minute, two bars a line. The verse is everything before the first "God created it all".
+    id: "god-created-it-all", title: "God Created It All", tune: "GOD CREATED IT ALL",
+    credit: "Words and music: Shalone Cason.", bpm: 120, seasons: null, songbook: true, catechism: true,
+    lines: turns([
+      { label: "Verse", n: "sol,:.5 la,:.5 do:.5 la,:1 mi:2 -:3.5", w: "God cre- a- ted us _" },
+      { n: "sol,:.5 la,:.5 do:.5 sol,:.5 mi:1 mi:1 mi:.5 fa:.5 sol:.5 mi:.5 re:2", w: "He made us to live with Him _ for- ev- er" },
+      { n: "sol,:.5 la,:.5 do:.5 la,:.5 sol,:.5 mi:2 -:3.5", w: "God cre- a- ted the sun _" },
+      { n: "sol,:.5 la,:.5 sol,:.5 mi:1.5 mi:.5 mi:1 fa:.5 sol:.5 mi:.5 re:2", w: "He made the moon, the stars, and the clouds _" },
+      { n: "sol,:.5 la,:.5 do:.5 la,:.5 sol,:.5 mi:2 -:3.5", w: "God cre- a- ted the birds _" },
+      { n: "sol,:.5 la,:.5 sol,:.5 mi:1.5 mi:.5 mi:1 mi:.5 sol:.5 mi:.5 re:.5 re:.5 do:1", w: "He made the cats, the dogs, and the an- i- mals _" },
+      { label: "Chorus", n: "sol,:.5 la,:.5 do:.5 la,:.5 sol,:.5 mi:2 -:3.5", w: "God cre- a- ted it all _" },
+      { n: "sol,:.5 la,:.5 do:.5 mi:1 mi:.5 mi:1 mi:.5 fa:.5 sol:.5 mi:.5 re:.5 do:1.5", w: "And we should take care of His _ cre- a- tion _" },
+    ]),
+  },
+];
+
+// Songs still being worked on: nothing shows or rings them. Move one into HYMNS when he says it's right.
+// "Jesus Teaches God Is Love": he says some of its notes are wrong (Dec 24, 2026); which line is still to ask.
+export const DRAFTS = [
+  {
+    // His own song, words exactly as he sings them. The notes were worked out from his recording (the song on Watch & Sing):
+    // A major, 90 beats a minute, one bar a line. "That", "Into" and "We" come in early, so the line before them is cut short.
+    // On the recording all of this is sung twice; the first two lines, which also end the song, begin the chorus.
+    id: "jesus-teaches-god-is-love", title: "Jesus Teaches God Is Love", tune: "JESUS TEACHES GOD IS LOVE",
+    credit: "Words and music: Shalone Cason.", bpm: 90, seasons: null, songbook: true, catechism: true,
+    lines: turns([
+      { label: "Chorus", n: "mi:.5 mi:.5 sol:.75 sol:.75 la:1.5", to: "mi:.5 mi:.5 sol:.75 sol:.75 la:1", w: "Je- sus teach- es us" },
+      { n: "la:.5 la:1.5 sol:.5 mi:.5 ti,:1", to: "la:.5 la:1.5 sol:.5 mi:.5 ti,:1.5", w: "That God is love _" },
+      { n: "mi:.5 mi:.5 sol:1.5 la:1.5", to: "mi:.5 mi:.5 sol:1.5 la:.5", w: "Je- sus brings us" },
+      { n: "la:.5 la:.5 la:1 la:.5 sol:.5 mi:1", to: "la:.5 la:.5 la:1 la:.5 sol:.5 mi:2", w: "In- to God's fam- i- ly" },
+      { label: "Verse", n: "la:.5 la:.5 ti:.5 la:.5 do':2", to: "la:.5 la:.5 ti:.5 la:.5 do':1.5", w: "When we go to church" },
+      { n: "la:.5 la:1 sol:1 mi:1.5", to: "la:.5 la:1 sol:1 mi:2", w: "We wor- ship God" },
+      { n: "la:.5 la:.5 ti:.5 la:.5 do':1 la:1", w: "Go to church on Sun- day" },
+      { n: "la:.5 la:.5 sol:1 mi:2", w: "And on feast days" },
+    ]),
+  },
 ];
 
 // Tunes from the plan that wait for a note-for-note check against a printed source before they ring here.
 export const WAITING = [
-  "Immaculate Mary (LOURDES HYMN)", "Holy God, We Praise Thy Name (GROSSER GOTT)",
+  "Immaculate Mary (LOURDES HYMN)",
   "Ut queant laxis (the whole chant)",
 ];
 

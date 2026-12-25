@@ -272,3 +272,16 @@
 
 .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; font-weight: 900; }
 .frac span:first-child { border-bottom: 3px solid currentColor; padding: 0 5px 1px; }
+
+/* Our own pictures and plain icons (js/things.js, js/icons.js), sized like the emoji they stand for. */
+/* a plain icon on a button (js/icons.js) */
+.ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; flex: none; }
+.icon-btn .ico { width: 1.4em; height: 1.4em; }
+.thing { width: 1.12em; height: 1.12em; object-fit: contain; vertical-align: -0.2em; display: inline-block; pointer-events: none; }
+.mascot .thing { width: 1.5em; height: 1.5em; margin: -0.25em -0.1em; }
+.lesson-emoji .thing { width: 1.5em; height: 1.5em; }
+.btn .thing { width: 1.4em; height: 1.4em; vertical-align: -0.35em; }
+.map-cell > span:not(.trail-dot) { width: 100%; display: grid; place-items: center; }
+.map-cell .thing { width: min(92%, 2.4em); height: auto; aspect-ratio: 1; display: block; }
+.key-item .thing { width: 1.7em; height: 1.7em; vertical-align: -0.5em; margin-right: 2px; }
+.ex-line .thing { width: 1.5em; height: 1.5em; vertical-align: -0.4em; }

@@ -1624,3 +1624,16 @@ button.u-dec-card { cursor: pointer; }
 .tb-group { min-width: 56px; justify-content: center; }
 .tb-empty { font-size: 13px; font-weight: 800; color: var(--muted); font-style: italic; }
 .tb-none { padding: 14px 18px; border: 3px dashed var(--border); border-radius: 14px; font-weight: 900; color: var(--muted); }
+
+/* Our own pictures and plain icons (js/things.js, js/icons.js), sized like the emoji they stand for. */
+/* a plain icon on a button (js/icons.js) */
+.ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; flex: none; }
+.icon-btn .ico { width: 1.4em; height: 1.4em; }
+.thing { width: 1.12em; height: 1.12em; object-fit: contain; vertical-align: -0.2em; display: inline-block; pointer-events: none; }
+.mascot .thing { width: 1.5em; height: 1.5em; margin: -0.25em -0.1em; }
+.lesson-emoji .thing { width: 1.5em; height: 1.5em; }
+.btn .thing { width: 1.4em; height: 1.4em; vertical-align: -0.35em; }
+.onboarding-emoji .thing { width: 1.5em; height: 1.5em; }
+.prompt-mode .thing, .pile-title .thing, .nest-header .thing { width: 1.7em; height: 1.7em; vertical-align: -0.5em; }
+.basket-body { min-width: 0; }
+.basket-body .bead-bar-svg { max-width: 100%; height: auto; } /* a long bar never pushes the page sideways */

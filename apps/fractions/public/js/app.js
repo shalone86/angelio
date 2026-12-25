@@ -13,7 +13,7 @@ import { keepDockVisible } from "./kit/dock.js";
 import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { GRADES, STAGES, stageById, PER_STAGE, makeStage, fractionWords, parseFrac, starsFor } from "./fractions.js";
+import { GRADES, STAGES, stageById, PER_STAGE, makeStage, roundsFor, fractionWords, parseFrac, starsFor } from "./fractions.js";
 import { LESSONS } from "./lessons.js";
 import { voiceOf } from "./words.js";
 import { shapeSvg, barSvg, fracHtml } from "./draw.js";
@@ -21,9 +21,13 @@ import { makeAsks } from "./asks.js";
 import { watchFit } from "./fit.js";
 import { viewSenseList, viewSense } from "./senseview.js";
 
+import { loadThings, thing, hostPic, withHost } from "./things.js";
+import { hostReads, mixRounds } from "./host-voice.js";
+import { plainIcons } from "./icons.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 const app = document.getElementById("app");
+plainIcons(); // our pictures and icons in place of emoji
 
 const route = createRouter([
   [/^$/, () => viewHome()],
@@ -33,7 +37,7 @@ const route = createRouter([
   [/^sense\/([\w-]+)$/, (id) => viewSense(app, id)],
   [/^grownups$/, () => viewGrownups(app, { about: ABOUT })],
 ], {
-  before() { stop(); FX.clearFx(); document.body.classList.remove("in-game", "has-keypad"); },
+  before() { stop(); hostReads(null); FX.clearFx(); document.body.classList.remove("in-game", "has-keypad"); },
 });
 
 const ABOUT = `
@@ -79,6 +83,9 @@ function viewPlay(id) {
   const stage = stageById(id);
   if (!stage) { location.hash = "#/"; return; }
   S.setSetting("lastGrade", stage.grade); // Home opens at this grade next time
+  loadThings();
+  hostReads(stage.grade); // this grade's animal reads
+  const card = withHost(LESSONS[stage.id], stage.grade);
   document.body.classList.add("in-game");
   app.innerHTML = `
     <section class="play">
@@ -90,7 +97,7 @@ function viewPlay(id) {
         <button class="icon-btn" data-hint aria-label="Hint" title="Hint (a hint means no third star)">💡</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
-      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${stage.emoji}</span><p class="say"></p></div>
+      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${hostPic(stage.grade)}</span><p class="say"></p></div>
       <div class="card board"></div>
     </section>
     <div class="dock"></div>`;
@@ -108,15 +115,15 @@ function viewPlay(id) {
   };
 
   // 📖 opens the "How it works" card again over the question; back, the question is said again (kit/lesson.js).
-  const again = wireAgain(app.querySelector("[data-intro-again]"), LESSONS[stage.id] && lessonAgain(LESSONS[stage.id]), {
+  const again = wireAgain(app.querySelector("[data-intro-again]"), card && lessonAgain(card), {
     onBack: () => bubble.lastSaid && speak(bubble.lastSaid),
   });
 
   (async () => {
-    await showLesson(board, LESSONS[stage.id]);
+    await showLesson(board, card);
     if (!alive) return;
     again.on();
-    const qs = makeStage(stage);
+    const qs = mixRounds(stage.id, roundsFor(stage), (n) => makeStage(stage, n));
     for (let k = 0; k < qs.length && alive; k++) {
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));
       const q = (current = qs[k]), before = mistakes, hintsBefore = hints;
@@ -133,7 +140,7 @@ function viewPlay(id) {
       id: stage.id, stars: starsFor(mistakes, hints), mistakes, title: vary("finish", ["You did it!", "What a feast!", "Fraction champion!", "Wonderful work!"]),
       done: `${PER_STAGE} done.`,
       again: `#/play/${stage.id}`, onAgain: route,
-      next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.emoji} ${nx.title} ▶` } : null,
+      next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.title} ▶` } : null,
     });
   })();
   return () => { alive = false; unfit(); };
@@ -179,7 +186,7 @@ function choose(ctx, q, labelHtml, { onPick, hint, explainWrong, answerText } = 
   });
 }
 
-const thingLine = (q) => `<div class="thing-name"><span aria-hidden="true">${q.thing.emoji}</span> ${esc(q.thing.name)}</div>`;
+const thingLine = (q) => `<div class="thing-name"><span aria-hidden="true">${q.thing.pic ? thing(q.thing.pic) : q.thing.emoji}</span> ${esc(q.thing.name)}</div>`;
 
 const ASK = {
   // Grade 1: is it cut into fair shares?

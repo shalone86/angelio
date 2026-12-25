@@ -92,7 +92,7 @@ sections:
 
   - id: homage
     say: >-
-      They went inside and saw the child with Mary his mother. They bowed down low and worshiped him. Then they opened their treasures and gave him gifts.
+      They went inside and saw the child with the Virgin Mary, his mother. They bowed down low and worshiped him. Then they opened their treasures and gave him gifts.
     cues:
       - { at: 0, camera: magi }
       - { at: bowed down, magi-1: kneel, magi-2: kneel, magi-3: kneel }

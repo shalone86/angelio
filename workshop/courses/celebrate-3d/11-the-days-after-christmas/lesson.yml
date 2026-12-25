@@ -51,7 +51,7 @@ stage:
         sleeper: { body: man-beard, figure: joseph-asleep, mark: sleeper, hidden: true, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
         joseph:  { body: man-beard, figure: joseph-idle, mark: joseph-up, hidden: true, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
         mary-z:  { body: woman, figure: mary-asleep, mark: mary-z, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }   # his note, Dec 19: Mary sleeps too
-        baby-z:  { body: child, figure: baby-lying-idle, mark: baby-z, size: 0.55, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+        baby-z:  { body: child, figure: baby-lying-idle, eyes: closed, mark: baby-z, size: 0.55, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
         mary:    { body: woman, figure: mary-holding-baby-idle, mark: mary, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         angel:   { body: man, figure: angel-halo-idle, mark: angel, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
       props:
@@ -173,7 +173,7 @@ sections:
   - id: family
     say: >-
       Later, the Holy Family came home to Nazareth. On the Sunday after Christmas, Latin Catholics celebrate the Holy
-      Family: Jesus, Mary, and Joseph.
+      Family: Jesus, the Virgin Mary, and Joseph.
     cues:
       - { at: 0, go: nazareth, camera: wide }
       - { at: On the Sunday, camera: family, joseph-n: { head: right }, mary-n: { head: down } }
@@ -187,12 +187,12 @@ sections:
 
   - id: obeyed
     say: >-
-      Jesus is God, and he still obeyed his mother and Saint Joseph! True or false? Jesus obeyed Mary and Joseph.
+      Jesus is God, and he still obeyed his mother and Saint Joseph! True or false? Jesus obeyed the Virgin Mary and Joseph.
     ask:
       choose: ["True", "False"]
       answer: 1
-      q: "True or false? Jesus obeyed Mary and Joseph."
-      recap: { say: "True or false? Jesus obeyed Mary and Joseph." }
+      q: "True or false? Jesus obeyed the Virgin Mary and Joseph."
+      recap: { say: "True or false? Jesus obeyed the Virgin Mary and Joseph." }
     cues:
       - { at: 0, camera: wide, joseph-n: { head: left } }
       - { at: True or false, camera: family }
@@ -200,8 +200,8 @@ sections:
   # 4. January 1
   - id: mary
     say: >-
-      True! Then comes January first, the eighth day of Christmas. Latin Catholics celebrate Mary, the Mother of God.
-      Jesus is God, so Mary is truly God's mother! Byzantine Catholics give her special praise on the day after
+      True! Then comes January first, the eighth day of Christmas. Latin Catholics celebrate the Virgin Mary, the Mother of God.
+      Jesus is God, so she is truly God's mother! Byzantine Catholics give her special praise on the day after
       Christmas.
     cues:
       - { at: 0, go: home, camera: icon, kid: { head: up } }
@@ -298,21 +298,21 @@ claims:
       - { from: innocents, cite: "Catholic Encyclopedia, Holy Innocents", text: "The Latins keep it on 28 December, the Greeks on 29 December" }
     note: The lesson says only that Herod "hurt" the children. Parents can tell more when a child is ready.
 
-  - says: The Latin Church celebrates the Holy Family on the Sunday after Christmas. At Nazareth, Jesus obeyed Mary and Joseph.
+  - says: The Latin Church celebrates the Holy Family on the Sunday after Christmas. At Nazareth, Jesus obeyed the Virgin Mary and Joseph.
     in: [family, obey, obeyed]
     quotes:
       - { from: vnews, cite: "Vatican News", text: "The Feast of the Holy Family of Jesus, Mary and Joseph is normally celebrated on the Sunday after Christmas." }
       - { from: luke, cite: "Luke 2:51", text: "He went down with them and came to Nazareth, and was obedient to them" }
     note: When Christmas itself falls on a Sunday, the feast is kept on December 30. Check your parish calendar.
 
-  - says: January 1 is the eighth day of Christmas. The Latin Church celebrates Mary, the Mother of God.
+  - says: January 1 is the eighth day of Christmas. The Latin Church celebrates the Virgin Mary, the Mother of God.
     in: [mary]
     quotes:
       - { from: ccc, cite: CCC 495, text: "the Church confesses that Mary is truly \"Mother of God\" (Theotokos)" }
       - { from: franciscan, cite: "Franciscan Media, Mary, Mother of God (January 1)", text: "It is the Octave of Christmas: Our remembrance of Mary’s divine motherhood injects a further note of Christmas joy." }
     note: An octave is eight days of celebrating one feast. January 1 is the eighth day, counting Christmas Day.
 
-  - says: The Byzantine Church praises Mary on December 26. On January 1 it keeps the Circumcision and naming of Jesus, and Saint Basil the Great.
+  - says: The Byzantine Church praises the Virgin Mary on December 26. On January 1 it keeps the Circumcision and naming of Jesus, and Saint Basil the Great.
     in: [mary, basil]
     quotes:
       - { from: mci26, cite: "Menaion, December 26", text: "On the second day of the Christmas feast, the Church gives glory and praise to the most holy Theotokos" }

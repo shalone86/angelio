@@ -144,7 +144,7 @@ sections:
   - id: lead-1
     say: >-
       Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem.
-      Jesus had gone up to heaven, and his friends were waiting. About his mother Mary, the Catechism says
+      Jesus had gone up to heaven, and his friends were waiting. About his mother, the Virgin Mary, the Catechism says
     cues:
       - { at: 0, camera: talk, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: Today we, grandpa: stand }

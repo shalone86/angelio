@@ -1,0 +1,78 @@
+# Handoff: the learning apps' new look and voices (Dec 24, 2026)
+
+The branch is **`claude/voices-stickers`** (pushed, main merged in, **not live**). Start your own worktree and branch from it:
+`git fetch origin && git worktree add <folder> -b claude/learning-apps origin/claude/voices-stickers`.
+Another chat makes the lessons (history); it finishes the last three voice recordings and pushes them to this branch, then leaves it to you.
+
+**Update, Dec 24:** PreK Math's seven voices (he said they sound good) and the Sticker World pictures are **live** (main 1fa168da, hub v128). Work continues on `claude/learning-apps`.
+Fractions and Maps have their pictures too, live since Dec 24 (main 1048356a, hub v130). His private copies: https://claude.ai/artifact/PcmnxUg5ZUacYuQ3tbezAT (Fractions) and
+https://claude.ai/artifact/8TxpmFpw61Qg7pQ9xqfjyu (Maps). How: `docs/wip/art-pages/README.md`. The next small ones are Measure (29) and Doubles (33). The tables below are from before this.
+
+## The goal
+The learning apps look and sound like the lessons: his voxel characters and pieces in place of emojis and flat drawings, and a
+different animal host with its own recorded voice in each topic. The front pages of all 12 apps are done and live, and so is
+PreK Math's art. **Articulation keeps its art: he said it doesn't need it.**
+
+## Where things stand
+| Piece | State |
+|---|---|
+| PreK Math art (`apps/snap`) | Live |
+| Sticker World and reward stickers as voxel pictures | On this branch. He tried the private page and said "Sticker world looks good" |
+| Sticker World's backdrops | He asked if they should be redone; his kids love them. The advice was to leave them. He hasn't decided |
+| PreK Math's seven animal voices | On this branch: all seven recorded (5.6 MB for the last three). He has only heard three sample lines of each voice, not whole lessons |
+| Art in the other 10 apps | Not started, and he hasn't said go. Rough number of drawings: Fractions 16, Maps 17, Measure 29, Doubles 33, Grammar 37, Regroup 41; Letters, Read, Spell and Write up to about 180 each, mostly shared words |
+| Voices in the other apps | Not started. He wants them recorded so the site doesn't lean on Cloudflare |
+
+## Next steps
+1. When the last three voices are on the branch, `node --test apps/snap/test/*.test.js` passes (until then `host-voice.test.js` fails: it wants all seven).
+2. Make him a private playable copy of PreK Math with the voices, and let him listen.
+3. Ask before pushing to main. This release touches every app. Versions on the branch: hub v128, Watch v175, Belltower v66, the
+   other kit apps one up. The lessons chat ("kids catechism 2") also plans hub v128 for its next push: message it first; whoever is second takes the next number.
+4. Then the art, small apps first, one batch at a time for him to look over.
+
+## What he decided
+- Hosts: numbers bear, shapes cat, colors bunny (voice B), patterns songbird, compare elephant, to 20 sheep, estimate squirrel (voice A). No note on a voice means keep it. The first bunny and squirrel were too high, "like a tape sped up".
+- His own letter and phonics recordings stay. Break-apart sounds stay in Cloudflare's voice; record any missing ones from Cloudflare.
+- Simple icons and voxel blocks. Baskets are the color that goes in them. Right answers no longer show emojis.
+- Every human character has the white eye shine, in stickers too.
+- Earned stickers are never lost: saves keep the emoji, only its picture changes.
+- Reuse his props first. Anything new is drawn at his level of detail, 64 voxels a side at most, goes on the Drawings checklist with a .vox, and he sees it.
+- He reviews on a phone: short plain messages, private playable pages with a notes box, not mp4 or localhost. He does UI and graphic design.
+
+## How it works
+- **Pictures in questions:** `tools/front-pics/question-list.mjs` (what to draw), `questions.mjs` (draws `apps/<app>/public/things/*.webp`), the app's `js/things.js` (which emoji each replaces). PreK Math is the model to copy. Words are props by short name from `library.mjs`, or pieces in `shapes.mjs`, `things.mjs`, `stickers.mjs`, `world-things.mjs`. Many of the reading apps' words are already in the last two.
+- **Stickers:** `sticker-list.mjs` (emoji to drawing), `sticker-pics.mjs` (draws them, writes `kit/sticker-pics.js`). Don't name a file `…draw.mjs`: it sets off `draw.mjs` and redraws every front page.
+- The drawing tools need `PLAYWRIGHT=/Users/shalone/quickstart/node_modules/playwright`.
+- **New pieces:** `node tools/front-pics/vox.mjs`, a row in `hub/public/js/art-content.js`, `node tools/asset-list.mjs`.
+- **Voices:** `tools/host-voices/collect.cjs` plays the lessons and lists what is said (`lines.json`); `record.py <folder>` records only missing lines on the Mac, copying `refs/<host>.wav`; `node tools/host-voice.mjs <folder>` makes the small files in `apps/snap/public/said/` and `js/host-lines.js`. `js/host-voice.js` picks the host. Patterns are joined from single words. A line with no recording falls back to the usual voice, and if the family picked its own voice, that one reads.
+- Recording takes 1 to 6 seconds a line and is slower while the other chat is voicing. About 1,240 lines come to roughly 10 MB, loaded a line at a time; a trip download saves them all.
+- **Kit changes:** `node tools/kit-sync.mjs`, then each app's `sw.js` version and ASSETS. **Hub changes:** `node tools/offline-assets.mjs`, then the hub's version.
+
+## Checked, and not
+- After merging main: the hub's 546 tests, Watch, Regroup and Belltower pass. PreK Math has one failure, waiting for the last three voices. The other apps passed before the merge, which only touched Belltower and Watch.
+- `apps/belltower/test/pull.test.js` stalled twice when many test sets ran at once. Alone, and with Belltower's whole set, it passes, on main too.
+- Sticker World was looked at in phone, sideways and tablet sizes in Chrome. Nothing was tried on a real phone.
+- The four finished voices were checked for odd lengths, not listened to. Private copies played bear lines correctly.
+- The hub's tests must also pass in a clean `git archive` copy with no `node_modules`; that is how GitHub runs them.
+
+## Private pages (his)
+- Sticker World: https://claude.ai/artifact/W6YkGmep3mqbMwEvPtQWyw
+- PreK Math copy (art only, no new voices yet): https://claude.ai/artifact/CjBWodBuGYxJ7CSZXvLnvg
+- Meet the hosts: https://claude.ai/artifact/9enbNA8PdUqxF6P3hKqDG8
+- The scripts that build these are `prekcopy.py` (already takes the voices) and `stickcopy.py` in `/private/tmp/claude-501/s/549049928371/scratchpad/work/emo`, a temporary folder: copy it if you want them.
+
+## House rules
+Read `CLAUDE.md` first. Ask before every push to main; no pull requests unless he asks. Don't touch `/Users/shalone/angelio`,
+`angelio-nicholas`, `angelio-sing`, `angelio-game-fixes` or `saints-voices`: other chats work there. Trade new props and preferences with the lessons chats.
+
+## Fractions and Maps hosts (Dec 24, 2026)
+He chose the voices: Fractions 1 chick (A), 2 fox (A), 3 owl (A), 4 eagle (B), 5 lion (B); Maps K-1 duck (A), 2 horse (B), 3 giraffe (A), 4-5 beaver (B). Clips: `tools/host-voices/refs/`.
+Each lesson has set rounds, so every line can be recorded, and mixes its questions from all of them (`mixRounds`; he wants neither endless recordings nor a predictable app): Fractions 8 (grades 1-3) or 4 (grades 4-5), Fraction Sense 4, Maps 6. Add rounds: raise the number, collect, record again (only new lines).
+Steps: `collect-app.cjs <app>` (lines), `record-app.py <app> <folder>` (Mac voice, about 4 s a line), `node tools/host-voice.mjs <folder> <app>` (small clips), then test, a private page for him, and ask before going live.
+**Status:** hosts are in both apps on this branch; recording. The host-voice tests fail until the clips are in.
+
+## Measure and Doubles pictures (2026-12-24, on the branch, not live)
+Every emoji in both apps' lessons is now a voxel picture or a plain icon (`js/things.js`, `js/icons.js`); 19 new pieces are in
+`tools/front-pics/lesson-things.mjs` and on the Drawings checklist. `icons.js` is now one shared file, `kit/icons.js`, copied to
+Fractions, Maps, Measure and Doubles (`PICTURE_APPS` in `tools/kit-sync.mjs`); it also swaps emoji drawn inside a chart or a scale.
+Sticker prizes stay emoji. Next: Shalone looks at the private pages, then hosts, then voices. Nothing goes to main without his yes.

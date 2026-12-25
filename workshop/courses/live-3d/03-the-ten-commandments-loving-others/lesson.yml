@@ -103,7 +103,7 @@ sections:
 
   - id: explain-1
     say: >-
-      To honor your parents means to love them, listen to them, and thank them. When Jesus was a boy, he obeyed Mary and
+      To honor your parents means to love them, listen to them, and thank them. When Jesus was a boy, he obeyed the Virgin Mary and
       Joseph. You can do that, too! Listen, help at home, and say thank you.
     cues:
       - { at: When Jesus, go: nazareth, camera: family, joseph: { head: left }, mary: hands-back }
@@ -282,7 +282,7 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
-  - says: The fourth commandment, to honor our parents; Jesus obeyed Mary and Joseph.
+  - says: The fourth commandment, to honor our parents; Jesus obeyed the Virgin Mary and Joseph.
     in: [lead-1, quote-1, explain-1, honor]
     quotes:
       - { from: cop, cite: Christ – Our Pascha 735, text: "Honour your father and your mother." }

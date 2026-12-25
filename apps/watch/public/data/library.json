@@ -1,6 +1,6 @@
 {
  "source": "Angelio Studio",
- "built": "2026-12-24",
+ "built": "2026-12-25",
  "courses": [
   {
    "id": "intro-to-byzantine-rite",
@@ -256,7 +256,10 @@
     "history-peter-and-paul-3d",
     "history-the-martyrs-3d",
     "history-constantine-3d",
-    "history-nicaea-3d"
+    "history-nicaea-3d",
+    "history-desert-fathers-3d",
+    "history-augustine-3d",
+    "history-patrick-3d"
    ]
   },
   {
@@ -266,7 +269,33 @@
    "items": [
     "saint-lawrence-of-rome",
     "saint-george-the-martyr",
-    "saint-lucy-of-syracuse"
+    "saint-lucy-of-syracuse",
+    "saint-paraskevi-of-rome",
+    "saint-cecilia-of-rome",
+    "saint-ignatius-of-antioch"
+   ]
+  },
+  {
+   "id": "saints-teachers-monks",
+   "title": "Saints: Teachers, Monks and Missionaries",
+   "emoji": "🌟",
+   "items": [
+    "saint-brigid-of-kildare",
+    "saint-macrina-the-younger",
+    "saint-martin-of-tours",
+    "saint-john-chrysostom",
+    "saint-dunstan",
+    "saint-olga-of-kyiv"
+   ]
+  },
+  {
+   "id": "middle-ages",
+   "title": "The Middle Ages",
+   "emoji": "🏰",
+   "items": [
+    "history-benedict-3d",
+    "history-hagia-sophia-3d",
+    "history-gregory-3d"
    ]
   }
  ],
@@ -745,7 +774,7 @@
      "type": "choice",
      "q": "Who should sacred art show?",
      "choices": [
-      "Jesus, Mary or the saints",
+      "Jesus, the Virgin Mary or the saints",
       "Famous kings",
       "Anything at all"
      ],
@@ -835,7 +864,7 @@
        "Bow the head"
       ]
      ],
-     "why": "In the video: we genuflect when we pass the tabernacle, and bow our heads at the name of Jesus, Mary, and the Trinity."
+     "why": "In the video: we genuflect when we pass the tabernacle, and bow our heads at the name of Jesus, the Virgin Mary, and the Trinity."
     }
    ],
    "transcript": null,
@@ -2131,7 +2160,7 @@
       ],
       [
        "Gabriel",
-       "Told Mary about Jesus"
+       "Told the Virgin Mary about Jesus"
       ],
       [
        "Raphael",
@@ -2197,12 +2226,12 @@
    "id": "who-is-saint-michael-the-archangel",
    "title": "Michael, Gabriel and Raphael",
    "about": null,
-   "poster": "media/studio/2026/12/poster-96dccf.jpg",
+   "poster": "media/studio/2026/12/poster-3b7e3f.jpg",
    "tags": [
     "angels",
     "catholic-kids-video-lessons"
    ],
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "quiz": [
     {
      "type": "choice",
@@ -2239,7 +2268,7 @@
     },
     {
      "type": "choice",
-     "q": "True or false? Gabriel told Mary that she would be the Mother of Jesus.",
+     "q": "True or false? Gabriel told the Virgin Mary that she would be the Mother of Jesus.",
      "choices": [
       "True",
       "False"
@@ -2258,7 +2287,7 @@
     "What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?",
     "Who is like God! Next, meet Gabriel. Gabriel is God's messenger. The Catechism says",
     "“The angel Gabriel announced the birth of the Precursor and that of Jesus himself.” (Catechism 332)",
-    "Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Then God sent Gabriel to Mary, to tell her that she would be the Mother of Jesus. And Mary said yes! It was the best news ever.",
+    "Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Then God sent Gabriel to the Virgin Mary, to tell her that she would be the Mother of Jesus. And she said yes! It was the best news ever.",
     "What is Gabriel's special job? Bringing God's messages, guarding a castle, or counting the stars?",
     "Bringing God's messages! And now, meet Raphael. His name means, God has healed. The Catholic Encyclopedia says",
     "“He was sent by the Lord to heal him of his blindness.” (Catholic Encyclopedia, St. Raphael)",
@@ -2271,7 +2300,7 @@
     "Great remembering! Saint Michael, Saint Gabriel, and Saint Raphael, pray for us!"
    ],
    "quizDraft": true,
-   "lesson3d": "media/studio/2026/12/click-along-4596d1.json",
+   "lesson3d": "media/studio/2026/12/click-along-368e85.json",
    "sources": [
     {
      "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
@@ -2327,14 +2356,14 @@
     },
     {
      "type": "choice",
-     "q": "Which angel told Mary she would have baby Jesus?",
+     "q": "Which angel told the Virgin Mary she would have baby Jesus?",
      "choices": [
       "Gabriel",
       "Michael",
       "Raphael"
      ],
      "answer": 0,
-     "why": "In the video: the angel Gabriel told Mary she would have a baby who would be the Savior of the world."
+     "why": "In the video: the angel Gabriel told the Virgin Mary she would have a baby who would be the Savior of the world."
     }
    ],
    "transcript": null,
@@ -2344,12 +2373,12 @@
    "id": "what-are-angels",
    "title": "What Are Angels?",
    "about": null,
-   "poster": "media/studio/2026/12/poster-654f58.jpg",
+   "poster": "media/studio/2026/12/poster-3be829.jpg",
    "tags": [
     "angels",
     "catholic-kids-video-lessons"
    ],
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "quiz": [
     {
      "type": "choice",
@@ -2364,14 +2393,14 @@
     },
     {
      "type": "choice",
-     "q": "Which angel brought God's message to Mary? Gabriel, Michael, or Raphael?",
+     "q": "Which angel brought God's message to the Virgin Mary? Gabriel, Michael, or Raphael?",
      "choices": [
       "Gabriel",
       "Michael",
       "Raphael"
      ],
      "answer": 0,
-     "why": "Angels bring God's messages; Gabriel was sent to Mary."
+     "why": "Angels bring God's messages; Gabriel was sent to the Virgin Mary."
     },
     {
      "type": "choice",
@@ -2402,8 +2431,8 @@
     "So what are angels? God's servants and messengers, little gods, or people with wings?",
     "God's servants and messengers! The word angel even means messenger. An Eastern Catholic catechism says",
     "“Angels manifest the presence of God in the world, announcing to human beings the will of God.” (Christ – Our Pascha 117)",
-    "One day God sent the angel Gabriel to a town called Nazareth, to a young woman named Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And Mary said yes!",
-    "Which angel brought God's message to Mary? Gabriel, Michael, or Raphael?",
+    "One day God sent the angel Gabriel to a town called Nazareth, to the Virgin Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And she said yes!",
+    "Which angel brought God's message to the Virgin Mary? Gabriel, Michael, or Raphael?",
     "Gabriel! But the angels' favorite thing to do is to praise God. The Catechism says",
     "“In her liturgy, the Church joins with the angels to adore the thrice-holy God.” (Catechism 335)",
     "In heaven the angels stand around God and sing, Holy, holy, holy! The angels closest to him are called seraphim and cherubim. When we go to church, we sing Holy, holy, holy too. We are singing together with the angels!",
@@ -2420,7 +2449,7 @@
     "Great remembering! Angels serve God, and they watch over you. Say hello to your guardian angel today!"
    ],
    "quizDraft": true,
-   "lesson3d": "media/studio/2026/12/click-along-5d5f40.json",
+   "lesson3d": "media/studio/2026/12/click-along-41dd63.json",
    "sources": [
     {
      "label": "Catechism of the Catholic Church",
@@ -2734,12 +2763,12 @@
      "type": "choice",
      "q": "Who is in a nativity scene?",
      "choices": [
-      "Mary, Joseph and baby Jesus",
+      "The Virgin Mary, Joseph and baby Jesus",
       "Noah and the ark",
       "Moses and Pharaoh"
      ],
      "answer": 0,
-     "why": "In the video: it includes Mary, Joseph and the baby Jesus, the shepherds, the wise men and animals."
+     "why": "In the video: it includes the Virgin Mary, Joseph and the baby Jesus, the shepherds, the wise men and animals."
     },
     {
      "type": "blank",
@@ -4104,7 +4133,7 @@
     },
     {
      "type": "choice",
-     "q": "In an icon of Mary, she points us to Jesus.",
+     "q": "In an icon of the Virgin Mary, she points us to Jesus.",
      "choices": [
       "True",
       "False"
@@ -4526,8 +4555,8 @@
   {
    "id": "what-is-christmas-3d",
    "title": "What Is Christmas?",
-   "lesson3d": "media/studio/2026/12/click-along-3f54c4.json",
-   "poster": "media/studio/2026/12/poster-489939.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-912c2e.json",
+   "poster": "media/studio/2026/12/poster-2505ed.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4614,7 +4643,7 @@
      "url": "https://archpitt.org/?p=7357"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "what-is-advent-3d",
@@ -4821,8 +4850,8 @@
   {
    "id": "what-is-epiphany-3d",
    "title": "What Is Epiphany?",
-   "lesson3d": "media/studio/2026/12/click-along-e3195d.json",
-   "poster": "media/studio/2026/12/poster-e93f7d.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-45462f.json",
+   "poster": "media/studio/2026/12/poster-800209.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4874,7 +4903,7 @@
     "“The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world.” (Catechism 528)",
     "Manifestation means showing. On the Epiphany, God shows the whole world who Jesus is!",
     "When Jesus was born in Bethlehem, wise men called magi came from the east. They said, we saw his star rise, and we have come to worship him! The star went ahead of them, until it stopped over the place where the child was.",
-    "They went inside and saw the child with Mary his mother. They bowed down low and worshiped him. Then they opened their treasures and gave him gifts.",
+    "They went inside and saw the child with the Virgin Mary, his mother. They bowed down low and worshiped him. Then they opened their treasures and gave him gifts.",
     "So, what led the wise men to Jesus? A star, a map, or an angel?",
     "A star! The Bible doesn't say how many wise men there were. They brought three gifts, so we usually show three, and old stories call them Caspar, Melchior, and Balthasar. Long before, the prophet Isaiah said that kings would come to God's light, and people would come bringing gold and frankincense. That's why we call them the three kings!",
     "The wise men weren't from Israel. They came from the east, from other nations. So the Epiphany shows that Jesus came to save everyone in the whole world!",
@@ -4921,13 +4950,13 @@
      "url": "https://www.newadvent.org/cathen/05504c.htm"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "what-is-a-jesse-tree-3d",
    "title": "What Is a Jesse Tree?",
-   "lesson3d": "media/studio/2026/12/click-along-bd9662.json",
-   "poster": "media/studio/2026/12/poster-510720.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-ecdf4b.json",
+   "poster": "media/studio/2026/12/poster-f4f6b3.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4985,7 +5014,7 @@
     "Let's hang the first four, in story order! Creation came first. Then Noah's ark, then Abraham and the stars, then King David's harp.",
     "Creation, Noah, Abraham, King David! Your family can hang one each day of Advent: Jacob, Moses, Ruth, Isaiah, John the Baptist, and many more.",
     "And who goes at the very top? Jesus! Tap the top of the tree to hang his ornament.",
-    "There he is! Jesus, born in Bethlehem. Mary and Joseph kneel beside the manger, and the star shines over him. He is the new branch from Jesse's stump. The whole story leads to him.",
+    "There he is! Jesus, born in Bethlehem. The Virgin Mary and Joseph kneel beside the manger, and the star shines over him. He is the new branch from Jesse's stump. The whole story leads to him.",
     "In the East, Byzantine Catholics get ready for Christmas with a fast. Near the end of it come two Sundays for Jesus' family. First, the Sunday of the Holy Forefathers: Jesus' ancestors. Then the Sunday before Christmas, when we hear his family tree from Saint Matthew. Jesse is in it!",
     "In the West, the Church prays the O Antiphons at evening prayer, from December seventeenth to the twenty-third. On December nineteenth it prays: O Root of Jesse's stem, sign of God's love for all his people: come to save us without delay!",
     "Now you're the teacher! Your class wants to know what a Jesse Tree is. Which sentence goes on the board? It tells God's story, from Creation to Jesus. It holds the Easter eggs. Or, it's a tree that Jesse planted.",
@@ -5035,13 +5064,13 @@
      "url": "https://www.usccb.org/prayers/o-antiphons-advent"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "is-christmas-really-jesus-birthday-3d",
    "title": "Is Christmas Really Jesus' Birthday?",
-   "lesson3d": "media/studio/2026/12/click-along-e68d89.json",
-   "poster": "media/studio/2026/12/poster-62fd82.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-f30dab.json",
+   "poster": "media/studio/2026/12/poster-8ceece.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5094,7 +5123,7 @@
     "So, who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?",
     "So where did December 25 come from? Saint Augustine, a bishop writing about 1,600 years ago, tells us what Christians believed.",
     "“He is believed to have been conceived on the 25th of March … But He was born, according to tradition, upon December the 25th.” (Saint Augustine, On the Trinity 4.5)",
-    "Early Christians believed Jesus began to grow inside Mary on March 25, the same date they believed he died on the cross. Babies grow inside their mothers for about nine months.",
+    "Early Christians believed Jesus began to grow inside the Virgin Mary on March 25, the same date they believed he died on the cross. Babies grow inside their mothers for about nine months.",
     "Let's count nine months from March 25. Tap the calendar!",
     "December 25! And in 2026, a scholar named Tom Schmidt showed that a bishop, Saint Victorinus, wrote down December 25 and said he found it in the writings of a bishop of Jerusalem who died around the year 251. That's before Rome built its temple to the sun god, around 274.",
     "An Eastern Catholic catechism tells us what the feasts of Christmas and Theophany are really about.",
@@ -5120,7 +5149,7 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "what-is-theophany-3d",
@@ -5490,8 +5519,8 @@
   {
    "id": "the-days-after-christmas-3d",
    "title": "The Days After Christmas",
-   "lesson3d": "media/studio/2026/12/click-along-afe234.json",
-   "poster": "media/studio/2026/12/poster-3a38dd.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-8cc064.json",
+   "poster": "media/studio/2026/12/poster-9d71f0.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5517,13 +5546,13 @@
     },
     {
      "type": "choice",
-     "q": "True or false? Jesus obeyed Mary and Joseph.",
+     "q": "True or false? Jesus obeyed the Virgin Mary and Joseph.",
      "choices": [
       "True",
       "False"
      ],
      "answer": 0,
-     "why": "The Latin Church celebrates the Holy Family on the Sunday after Christmas. At Nazareth, Jesus obeyed Mary and Joseph."
+     "why": "The Latin Church celebrates the Holy Family on the Sunday after Christmas. At Nazareth, Jesus obeyed the Virgin Mary and Joseph."
     },
     {
      "type": "choice",
@@ -5547,10 +5576,10 @@
     "“Rise, take the child and his mother, flee to Egypt.” (Matthew 2:13)",
     "Joseph is still asleep! Tap the angel to wake him up.",
     "Joseph got up that very night, and the Holy Family escaped to Egypt. But Herod hurt the little children of Bethlehem. We call them the Holy Innocents. Now they live with God in heaven. The Church remembers them on December twenty-eighth in the West, and December twenty-ninth in the East.",
-    "Later, the Holy Family came home to Nazareth. On the Sunday after Christmas, Latin Catholics celebrate the Holy Family: Jesus, Mary, and Joseph.",
+    "Later, the Holy Family came home to Nazareth. On the Sunday after Christmas, Latin Catholics celebrate the Holy Family: Jesus, the Virgin Mary, and Joseph.",
     "“He went down with them and came to Nazareth, and was obedient to them.” (Luke 2:51)",
-    "Jesus is God, and he still obeyed his mother and Saint Joseph! True or false? Jesus obeyed Mary and Joseph.",
-    "True! Then comes January first, the eighth day of Christmas. Latin Catholics celebrate Mary, the Mother of God. Jesus is God, so Mary is truly God's mother! Byzantine Catholics give her special praise on the day after Christmas.",
+    "Jesus is God, and he still obeyed his mother and Saint Joseph! True or false? Jesus obeyed the Virgin Mary and Joseph.",
+    "True! Then comes January first, the eighth day of Christmas. Latin Catholics celebrate the Virgin Mary, the Mother of God. Jesus is God, so she is truly God's mother! Byzantine Catholics give her special praise on the day after Christmas.",
     "And on January first, Byzantine Catholics remember the day the baby was named Jesus. They also celebrate Saint Basil the Great, a holy bishop who cared for the poor and the sick.",
     "Now you're the teacher! Your class asks what happens after Christmas Day. Which sentence goes on the board? The Church keeps celebrating with saints and feasts, Christmas is over after one day, or nothing happens until Easter?",
     "Your class learned it! You're a great teacher.",
@@ -5607,7 +5636,7 @@
      "url": "https://mci.archpitt.org/menaion/01-01.html"
     }
    ],
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "seasons": [
     "christmas"
    ]
@@ -5615,8 +5644,8 @@
   {
    "id": "the-story-of-salvation",
    "title": "The Story of Salvation, from Adam to Jesus",
-   "lesson3d": "media/studio/2026/12/click-along-736cf3.json",
-   "poster": "media/studio/2026/12/poster-7498df.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-5a7641.json",
+   "poster": "media/studio/2026/12/poster-263a0a.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5678,7 +5707,7 @@
     "“Through the prophets, God forms his people in the hope of salvation.” (Catechism 64)",
     "God made a promise to King David. One day, a king from your family will rule forever. Then the prophets, like Isaiah, told the people more. The Savior will be born in Bethlehem. A virgin will be his mother. He will be called Emmanuel, which means God is with us.",
     "Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?",
-    "Bethlehem! And at last, Mary had a baby, and the angel gave him a name. The Catechism says",
+    "Bethlehem! And at last, the Virgin Mary had a baby, and the angel gave him a name. The Catechism says",
     "“Jesus means in Hebrew: God saves.” (Catechism 430)",
     "Jesus is the Savior God promised to Adam and Eve. He is the blessing for all nations that God promised to Abraham. He is the king from David's family who rules forever. Jesus died on the cross and rose again to save us from sin and death. God kept every promise!",
     "Now you're the teacher! Your class wants to know how the big story ends. Which sentence goes on the board? God promised a Savior, and Jesus is the Savior. God forgot his promise. Or, the story has no ending?",
@@ -5704,13 +5733,13 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P1E.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "how-we-celebrate-three-kings-day-3d",
    "title": "How We Celebrate Three Kings Day",
-   "lesson3d": "media/studio/2026/12/click-along-a6e5c7.json",
-   "poster": "media/studio/2026/12/poster-2e5282.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-18e208.json",
+   "poster": "media/studio/2026/12/poster-ab20c4.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5818,7 +5847,7 @@
      "url": "https://www.ewtnnews.com/world/europe/tens-of-thousands-of-star-singers-continue-the-tradition-of-bringing-christ-s-blessings-for-the-new-year"
     }
    ],
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "seasons": [
     "christmas"
    ]
@@ -5826,8 +5855,8 @@
   {
    "id": "why-did-god-become-man",
    "title": "Why Did God Become Man?",
-   "lesson3d": "media/studio/2026/12/click-along-f11602.json",
-   "poster": "media/studio/2026/12/poster-d54b26.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-619432.json",
+   "poster": "media/studio/2026/12/poster-887d3e.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5891,7 +5920,7 @@
     "What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
     "Love one another! And reason number four is the biggest surprise of all. The Catechism says",
     "“The Word became flesh to make us partakers of the divine nature.” (Catechism 460)",
-    "Partakers means people who share. God the Son shared our life, so that we could share his life! He became a child of Mary, so that we could become children of God. That starts at our baptism, and it grows every time we pray and receive Holy Communion. God wants us to live with him forever.",
+    "Partakers means people who share. God the Son shared our life, so that we could share his life! He became a child of the Virgin Mary, so that we could become children of God. That starts at our baptism, and it grows every time we pray and receive Holy Communion. God wants us to live with him forever.",
     "Now you're the teacher! Your class asks, why did God become man? Which sentence goes on the board? God became man because he was bored. God never became man. Or, God became man to save us and make us his children?",
     "Your class learned it! God became man to save us and make us his children. You're a great teacher.",
     "Let's remember! Four quick questions.",
@@ -5907,13 +5936,13 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P1J.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "the-life-of-jesus",
    "title": "Jesus' Life and Miracles",
-   "lesson3d": "media/studio/2026/12/click-along-fe65c8.json",
-   "poster": "media/studio/2026/12/poster-4da8c1.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-f72c09.json",
+   "poster": "media/studio/2026/12/poster-82b6d9.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -5962,7 +5991,7 @@
    "transcript": [
     "God the Son became man. First, he was a child, just like you. The Catechism says",
     "“Jesus was \"obedient\" to his parents.” (Catechism 531)",
-    "Jesus grew up in a little town called Nazareth, with Mary and Joseph. Obedient means he listened to them and did what they asked. He prayed with his family, and he learned to work with his hands. So when you help at home, you are being like Jesus!",
+    "Jesus grew up in a little town called Nazareth, with the Virgin Mary and Joseph. Obedient means he listened to them and did what they asked. He prayed with his family, and he learned to work with his hands. So when you help at home, you are being like Jesus!",
     "When Jesus grew up, John baptized him in the Jordan River, and he began to teach. An Eastern Catholic catechism says",
     "“Christ called twelve apostles (meaning those who are sent).” (Christ – Our Pascha 294)",
     "Peter and his brother Andrew were fishermen. One day Jesus came walking by the lake. He told them, follow me, and you will fish for people! He meant they would help people know God and love him. They left their nets right away and went with him.",
@@ -5995,13 +6024,13 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P4K.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "why-did-jesus-die-on-the-cross",
    "title": "Why Did Jesus Die on the Cross?",
-   "lesson3d": "media/studio/2026/12/click-along-c0a98d.json",
-   "poster": "media/studio/2026/12/poster-e9f589.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-af2f15.json",
+   "poster": "media/studio/2026/12/poster-1f108c.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6053,7 +6082,7 @@
     "Freely means nobody forced him. He chose it. On the night before he died, Jesus ate supper with his apostles. He knew what was going to happen, but he did not run away. He took bread, blessed it, and gave it to them. He said, this is my body, which is given for you.",
     "Jesus did this because he loves us. But what did we need saving from? The Catechism says",
     "“Christ died for our sins.” (Catechism 619)",
-    "Sin is when we choose to do something wrong. It pulls us away from God, and we could not fix that by ourselves. So Jesus, who never did anything wrong, took our sins on himself. He was nailed to a cross. Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not angry. He prayed, Father, forgive them! Then he gave his life for us. We remember that day on Good Friday.",
+    "Sin is when we choose to do something wrong. It pulls us away from God, and we could not fix that by ourselves. So Jesus, who never did anything wrong, took our sins on himself. He was nailed to a cross. The Virgin Mary, his mother, stayed close to him, and so did his friend John. And Jesus was not angry. He prayed, Father, forgive them! Then he gave his life for us. We remember that day on Good Friday.",
     "What did Jesus pray on the cross? Father, punish them, nothing at all, or Father, forgive them?",
     "Father, forgive them! Did Jesus die only for the people who were there that day? No! The Catechism says",
     "“He knew and loved us all when he offered his life.” (Catechism 616)",
@@ -6083,13 +6112,13 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P41.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "what-is-the-ascension",
    "title": "What Is the Ascension?",
-   "lesson3d": "media/studio/2026/12/click-along-8afeb6.json",
-   "poster": "media/studio/2026/12/poster-545a90.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-d6f67a.json",
+   "poster": "media/studio/2026/12/poster-ca4933.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6122,7 +6151,7 @@
       "The angels will stay for supper"
      ],
      "answer": 0,
-     "why": "The angels promised he will come again; the apostles went home with joy and prayed with Mary, waiting for the Holy Spirit."
+     "why": "The angels promised he will come again; the apostles went home with joy and prayed with the Virgin Mary, waiting for the Holy Spirit."
     },
     {
      "type": "choice",
@@ -6157,7 +6186,7 @@
     "What was Jesus doing when he went up to heaven? Hiding from his friends, sleeping, or blessing his friends?",
     "Blessing his friends! They kept looking up at the sky. And all at once, two angels were standing there! The angels said",
     "“This Jesus ... will come in the same way as you saw him go into heaven” (Christ – Our Pascha 238)",
-    "Jesus will come back! Nobody knows the day, but everyone will see him. So his friends went home full of joy. They prayed together with Mary, his mother, and waited for the Holy Spirit.",
+    "Jesus will come back! Nobody knows the day, but everyone will see him. So his friends went home full of joy. They prayed together with the Virgin Mary, his mother, and waited for the Holy Spirit.",
     "What did the angels promise? Jesus will come again, it will rain tomorrow, or the angels will stay for supper?",
     "Jesus will come again! But why did he go up to heaven? He went first, to show us the way. The Catechism says",
     "“we ... may live in the hope of one day being with him for ever.” (Catechism 666)",
@@ -6182,13 +6211,13 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P1U.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "jesus-is-risen",
    "title": "Jesus Is Risen!",
-   "lesson3d": "media/studio/2026/12/click-along-370105.json",
-   "poster": "media/studio/2026/12/poster-080f3e.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-ab45d5.json",
+   "poster": "media/studio/2026/12/poster-01e49b.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6248,7 +6277,7 @@
    "transcript": [
     "Have you ever been so sad, and then so happy you wanted to shout? Jesus died on a Friday, and his friends laid him in a tomb. Then came Sunday morning. The Catechism says",
     "“Why do you seek the living among the dead? He is not here, but has risen.” (Catechism 640)",
-    "He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her name. Mary! And she knew. It was Jesus! So Mary hurried to tell the apostles, I have seen the Lord!",
+    "He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her name. Mary! And she knew. It was Jesus! So Mary Magdalene hurried to tell the apostles, I have seen the Lord!",
     "Who told the apostles first? A king, some soldiers, or the women?",
     "The women! But was it only a dream? No! The Catechism says",
     "“The mystery of Christ's resurrection is a real event” (Catechism 639)",
@@ -6277,13 +6306,13 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "who-is-the-holy-spirit",
    "title": "Who Is the Holy Spirit?",
-   "lesson3d": "media/studio/2026/12/click-along-40472b.json",
-   "poster": "media/studio/2026/12/poster-fa429a.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-5899e7.json",
+   "poster": "media/studio/2026/12/poster-1bcd80.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6345,7 +6374,7 @@
     "“the Holy Spirit is one of the persons of the Holy Trinity” (Catechism 685)",
     "The Father is God. The Son is God. And the Holy Spirit is God. One God in three Persons! He gives us signs that we can see. When Jesus was baptized in the river Jordan, the Holy Spirit came down like a dove.",
     "Who is the Holy Spirit? A star, a king, or God?",
-    "He is God! After Jesus went up to heaven, his friends waited and prayed with Mary, his mother. Then came the day of Pentecost! The Catechism says",
+    "He is God! After Jesus went up to heaven, his friends waited and prayed with the Virgin Mary, his mother. Then came the day of Pentecost! The Catechism says",
     "“the Holy Spirit rests on the disciples on the morning of Pentecost and fills them with himself” (Catechism 696)",
     "First came a sound from heaven, like a strong wind! It filled the whole house. Then they saw what looked like flames of fire. One came to rest over each of them. It was a sign. The Holy Spirit had come!",
     "What did they see over each one? Flames like fire, snowflakes, or butterflies?",
@@ -6388,13 +6417,13 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P24.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "what-is-the-church",
    "title": "What Is the Church?",
-   "lesson3d": "media/studio/2026/12/click-along-66f00f.json",
-   "poster": "media/studio/2026/12/poster-088568.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-1b47c3.json",
+   "poster": "media/studio/2026/12/poster-8432f1.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6503,7 +6532,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P2B.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "the-two-great-commandments",
@@ -6719,8 +6748,8 @@
   {
    "id": "the-ten-commandments-loving-others",
    "title": "The Ten Commandments: Loving Others",
-   "lesson3d": "media/studio/2026/12/click-along-a5647c.json",
-   "poster": "media/studio/2026/12/poster-dc7dfc.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-438f14.json",
+   "poster": "media/studio/2026/12/poster-534df5.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6731,7 +6760,7 @@
       "Yell at them"
      ],
      "answer": 1,
-     "why": "The fourth commandment, to honor our parents; Jesus obeyed Mary and Joseph."
+     "why": "The fourth commandment, to honor our parents; Jesus obeyed the Virgin Mary and Joseph."
     },
     {
      "type": "choice",
@@ -6780,7 +6809,7 @@
    "transcript": [
     "Welcome back to our garden! Last time, we learned three commandments about loving God. Today, we learn the other seven. They teach us to love other people. Number four says",
     "“Honour your father and your mother.” (Christ – Our Pascha 735)",
-    "To honor your parents means to love them, listen to them, and thank them. When Jesus was a boy, he obeyed Mary and Joseph. You can do that, too! Listen, help at home, and say thank you.",
+    "To honor your parents means to love them, listen to them, and thank them. When Jesus was a boy, he obeyed the Virgin Mary and Joseph. You can do that, too! Listen, help at home, and say thank you.",
     "How can we honor our parents? hide from them, listen and help, or yell at them?",
     "Listen and help! Number five says, you shall not kill. That is because every person's life is a gift. The Catechism says",
     "“Life and physical health are precious gifts entrusted to us by God.” (Catechism 2288)",
@@ -6825,13 +6854,13 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P8U.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "why-we-go-to-mass-on-sunday",
    "title": "Why We Go to Mass on Sunday",
-   "lesson3d": "media/studio/2026/12/click-along-4e1e3d.json",
-   "poster": "media/studio/2026/12/poster-74daaa.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-c90a06.json",
+   "poster": "media/studio/2026/12/poster-11555d.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -6924,7 +6953,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P41.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "what-are-the-beatitudes",
@@ -7032,8 +7061,8 @@
   {
    "id": "why-are-there-sinners-in-the-church",
    "title": "Why Are There Sinners in the Church?",
-   "lesson3d": "media/studio/2026/12/click-along-f3aabe.json",
-   "poster": "media/studio/2026/12/poster-824738.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-3e381c.json",
+   "poster": "media/studio/2026/12/poster-7e3aef.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7134,57 +7163,57 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P4E.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "who-is-mary",
    "title": "Who Is the Virgin Mary?",
-   "lesson3d": "media/studio/2026/12/click-along-198a76.json",
-   "poster": "media/studio/2026/12/poster-6236fc.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-7ea2ba.json",
+   "poster": "media/studio/2026/12/poster-70fb25.jpg",
    "quiz": [
     {
      "type": "choice",
-     "q": "What did Mary say to God? No, yes, or maybe later?",
+     "q": "What did the Virgin Mary say to God? No, yes, or maybe later?",
      "choices": [
       "No",
       "Yes",
       "Maybe later"
      ],
      "answer": 1,
-     "why": "God chose Mary; the angel Gabriel told her she would have a son, Jesus, the Son of God, by the power of the Holy Spirit; she said yes."
+     "why": "God chose the Virgin Mary; the angel Gabriel told her she would have a son, Jesus, the Son of God, by the power of the Holy Spirit; she said yes."
     },
     {
      "type": "choice",
-     "q": "Why do we call Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?",
+     "q": "Why do we call the Virgin Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?",
      "choices": [
       "Because Jesus is God",
       "Because she made the stars",
       "Because she lived in a castle"
      ],
      "answer": 0,
-     "why": "Mary is the Mother of God because Jesus, her son, is God. The Greek title is Theotokos."
+     "why": "The Virgin Mary is the Mother of God because Jesus, her son, is God. The Greek title is Theotokos."
     },
     {
      "type": "choice",
-     "q": "Who is Mary for us? Only a statue, a stranger, or our mother?",
+     "q": "Who is the Virgin Mary for us? Only a statue, a stranger, or our mother?",
      "choices": [
       "Only a statue",
       "A stranger",
       "Our mother"
      ],
      "answer": 2,
-     "why": "Mary stood by the cross, where Jesus gave her to John as his mother and to us; she prayed with the apostles for the Holy Spirit."
+     "why": "The Virgin Mary stood by the cross, where Jesus gave her to John as his mother and to us; she prayed with the apostles for the Holy Spirit."
     },
     {
      "type": "choice",
-     "q": "What do we ask Mary to do? Pray for us, clean our room, or make it snow?",
+     "q": "What do we ask the Virgin Mary to do? Pray for us, clean our room, or make it snow?",
      "choices": [
       "Pray for us",
       "Clean our room",
       "Make it snow"
      ],
      "answer": 0,
-     "why": "We worship only God. We love and honor Mary, with icons and statues, and we ask her to pray for us."
+     "why": "We worship only God. We love and honor the Virgin Mary, with icons and statues, and we ask her to pray for us."
     },
     {
      "type": "choice",
@@ -7194,30 +7223,30 @@
       "False"
      ],
      "answer": 0,
-     "why": "Mary is the Mother of God because Jesus, her son, is God. The Greek title is Theotokos."
+     "why": "The Virgin Mary is the Mother of God because Jesus, her son, is God. The Greek title is Theotokos."
     }
    ],
    "transcript": [
-    "Who is the Virgin Mary? She is the mother of Jesus! Long ago, she lived in a little town called Nazareth. One day, God sent the angel Gabriel to Mary. The Catechism says",
+    "Who is the Virgin Mary? She is the mother of Jesus! Long ago, she lived in a little town called Nazareth. One day, God sent the angel Gabriel to her. The Catechism says",
     "“God chose the Virgin Mary to be the mother of his Son.” (Catechism 508)",
-    "Gabriel told her, You will have a baby boy, and you will name him Jesus. He is the Son of God! Mary loved God, and she trusted him. She said yes to God! And by the power of the Holy Spirit, baby Jesus began to grow inside her.",
-    "What did Mary say to God? No, yes, or maybe later?",
+    "Gabriel told her, You will have a baby boy, and you will name him Jesus. He is the Son of God! The Virgin Mary loved God, and she trusted him. She said yes to God! And by the power of the Holy Spirit, baby Jesus began to grow inside her.",
+    "What did the Virgin Mary say to God? No, yes, or maybe later?",
     "She said yes to God! Then Jesus was born in Bethlehem. And who is Jesus? He is God! So the Catechism says",
     "“Mary is truly Mother of God” (Catechism 509)",
-    "God was always there! Mary did not make him. But God the Son became a real baby, and Mary is his real mother. So we call her the Mother of God. Eastern Catholics also call her Theotokos. That is Greek for, the one who gave birth to God.",
-    "Why do we call Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?",
-    "Because Jesus is God! And Mary is our mother, too! The Catechism says",
+    "God was always there! The Virgin Mary did not make him. But God the Son became a real baby, and she is his real mother. So we call her the Mother of God. Eastern Catholics also call her Theotokos. That is Greek for, the one who gave birth to God.",
+    "Why do we call the Virgin Mary the Mother of God? Because Jesus is God, because she made the stars, or because she lived in a castle?",
+    "Because Jesus is God! And the Virgin Mary is our mother, too! The Catechism says",
     "“Mary is Mother of God and our mother” (Catechism 2677)",
-    "When Jesus was on the cross, Mary stood close to him. She was very sad, but she did not leave him. Jesus gave her to his friend John, to be his mother. And he gave her to all of us, too! After Jesus went up to heaven, Mary prayed with his friends, and the Holy Spirit came.",
-    "Who is Mary for us? Only a statue, a stranger, or our mother?",
-    "Our mother! And at the end of her life on earth, God took Mary to heaven. An Eastern Catholic catechism says",
+    "When Jesus was on the cross, the Virgin Mary stood close to him. She was very sad, but she did not leave him. Jesus gave her to his friend John, to be his mother. And he gave her to all of us, too! After Jesus went up to heaven, she prayed with his friends, and the Holy Spirit came.",
+    "Who is the Virgin Mary for us? Only a statue, a stranger, or our mother?",
+    "Our mother! And at the end of her life on earth, God took the Virgin Mary to heaven. An Eastern Catholic catechism says",
     "“In the Dormition, the Mother of God was bodily taken up to heaven.” (Christ – Our Pascha 576)",
-    "God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means falling asleep. Roman Catholics call it the Assumption. Now Mary is with Jesus, and she prays for us. We worship only God. But we love Mary, and we honor her with icons and with statues. And we ask her, Mary, please pray for us!",
-    "What do we ask Mary to do? Pray for us, clean our room, or make it snow?",
-    "Now you're the teacher! Who is Mary? Which sentence goes on the board? Mary is one of the angels. Mary is the Mother of God, and our mother. Or, Mary lived on the moon?",
+    "God took her to heaven, body and soul! Eastern Catholics call this feast the Dormition. That means falling asleep. Roman Catholics call it the Assumption. Now the Virgin Mary is with Jesus, and she prays for us. We worship only God. But we love the Virgin Mary, and we honor her with icons and with statues. And we ask her, Mother of Jesus, please pray for us!",
+    "What do we ask the Virgin Mary to do? Pray for us, clean our room, or make it snow?",
+    "Now you're the teacher! Who is the Virgin Mary? Which sentence goes on the board? She is one of the angels. She is the Mother of God, and our mother. Or, she lived on the moon?",
     "Your class learned it! You're a great teacher.",
     "Let's remember! Five quick questions.",
-    "Great remembering! You can talk to Mary every day. Holy Mary, Mother of God, pray for us! See you next time."
+    "Great remembering! You can talk to the Virgin Mary every day. Holy Mary, Mother of God, pray for us! See you next time."
    ],
    "sources": [
     {
@@ -7237,13 +7266,13 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P2C.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "what-is-heaven",
    "title": "What Is Heaven?",
-   "lesson3d": "media/studio/2026/12/click-along-a95a28.json",
-   "poster": "media/studio/2026/12/poster-6c95f1.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-7b0404.json",
+   "poster": "media/studio/2026/12/poster-5b2608.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7305,7 +7334,7 @@
     "“To live in heaven is to be with Christ.” (Catechism 1025)",
     "Heaven is being with God, the Father, the Son, and the Holy Spirit. It is full of love and joy! Nobody is sick there, and nobody is lonely. It is better than anyone can imagine!",
     "What is heaven? A very big toy store, being with God, or a long nap on a cloud?",
-    "Being with God! And who is in heaven with Jesus? All the saints, the angels, and Mary! They are still our family! The Catechism says",
+    "Being with God! And who is in heaven with Jesus? All the saints, the angels, and the Virgin Mary! They are still our family! The Catechism says",
     "“all of us … form one family in Christ” (Catechism 959)",
     "The saints in heaven and all of us here are one family. We call this the communion of saints. When we pray in church, the saints pray with us! And you can ask them to pray for you. Saint Nicholas, pray for us! Saint Lucy, pray for us!",
     "What do the saints in heaven do for us? They pray for us, they clean our rooms, or they forget about us?",
@@ -7344,7 +7373,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P2R.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "what-are-the-works-of-mercy",
@@ -7765,8 +7794,8 @@
   {
    "id": "ways-to-pray",
    "title": "Ways to Pray",
-   "lesson3d": "media/studio/2026/12/click-along-35d6ce.json",
-   "poster": "media/studio/2026/12/poster-b365cf.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-345b32.json",
+   "poster": "media/studio/2026/12/poster-059268.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -7871,7 +7900,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P93.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "how-we-make-the-sign-of-the-cross",
@@ -8092,8 +8121,8 @@
   {
    "id": "what-is-confirmation-3d",
    "title": "Confirmation and Chrismation",
-   "lesson3d": "media/studio/2026/12/click-along-852f0f.json",
-   "poster": "media/studio/2026/12/poster-776578.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-1d193e.json",
+   "poster": "media/studio/2026/12/poster-3de006.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -8153,7 +8182,7 @@
    "transcript": [
     "Here are two big words. Confirmation! And Chrismation! They are two names for one sacrament. And what a gift it is! The Catechism calls it",
     "“the full outpouring of the Holy Spirit as once granted to the apostles on the day of Pentecost” (Catechism 1302)",
-    "Do you remember Pentecost? The apostles were praying with Mary. Then the Holy Spirit came, with a sound like wind, and with flames like fire! He filled them, and he made them brave. That same Holy Spirit is given to us.",
+    "Do you remember Pentecost? The apostles were praying with the Virgin Mary. Then the Holy Spirit came, with a sound like wind, and with flames like fire! He filled them, and he made them brave. That same Holy Spirit is given to us.",
     "Who is given to us in Confirmation? The angel Gabriel, Saint Nicholas, or the Holy Spirit?",
     "The Holy Spirit! And here is how. We are anointed. That means holy oil is put on us, in the shape of a cross. This holy oil is called chrism, and it smells wonderful! In an Eastern church, the priest says",
     "“The seal of the gift of the Holy Spirit” (Christ – Our Pascha 430)",
@@ -8190,7 +8219,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P3V.HTM"
     }
    ],
-   "date": "2026-12-22"
+   "date": "2026-12-24"
   },
   {
    "id": "what-is-the-eucharist-3d",
@@ -8421,8 +8450,8 @@
   {
    "id": "the-hail-mary",
    "title": "The Hail Mary",
-   "lesson3d": "media/studio/2026/12/click-along-da3f7c.json",
-   "poster": "media/studio/2026/12/poster-d5a276.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-357f32.json",
+   "poster": "media/studio/2026/12/poster-9ee8d4.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -8437,65 +8466,65 @@
     },
     {
      "type": "choice",
-     "q": "Who is the blessed fruit of Mary's womb? King David, the prophet Moses, or her child, Jesus?",
+     "q": "Who is the blessed fruit of the Virgin Mary's womb? King David, the prophet Moses, or her child, Jesus?",
      "choices": [
       "King David",
       "The prophet Moses",
       "Her child, Jesus"
      ],
      "answer": 2,
-     "why": "The next words are Elizabeth's; her baby leaped for joy; the fruit of Mary's womb is Jesus."
+     "why": "The next words are Elizabeth's; her baby leaped for joy; the fruit of the Virgin Mary's womb is Jesus."
     },
     {
      "type": "choice",
-     "q": "What does our mother Mary do for us? She prays for us, she bakes cookies, or she forgets us?",
+     "q": "What does the Virgin Mary do for us? She prays for us, she bakes cookies, or she forgets us?",
      "choices": [
       "She prays for us",
       "She bakes cookies",
       "She forgets us"
      ],
      "answer": 0,
-     "why": "We ask Mary, our mother, to pray for us, now and at the end of our life. We honor her; we adore only God."
+     "why": "We ask the Virgin Mary, our mother, to pray for us, now and at the end of our life. We honor her; we adore only God."
     },
     {
      "type": "choice",
-     "q": "How do Eastern Catholics begin this prayer to Mary? Good night, Rejoice, or Happy birthday?",
+     "q": "How do Eastern Catholics begin this prayer to the Virgin Mary? Good night, Rejoice, or Happy birthday?",
      "choices": [
       "Good night",
       "Rejoice, Mother of God",
       "Happy birthday"
      ],
      "answer": 1,
-     "why": "Eastern Catholics begin with Rejoice; both greet Mary with the angel's words. Some pray it on the Rosary."
+     "why": "Eastern Catholics begin with Rejoice; both greet the Virgin Mary with the angel's words. Some pray it on the Rosary."
     },
     {
      "type": "choice",
-     "q": "True or false? We love Mary, and we adore only God.",
+     "q": "True or false? We love the Virgin Mary, and we adore only God.",
      "choices": [
       "True",
       "False"
      ],
      "answer": 0,
-     "why": "We ask Mary, our mother, to pray for us, now and at the end of our life. We honor her; we adore only God."
+     "why": "We ask the Virgin Mary, our mother, to pray for us, now and at the end of our life. We honor her; we adore only God."
     }
    ],
    "transcript": [
     "Welcome, dear friends! Today we learn a prayer people love all over the world, the Hail Mary! How does it begin? The Catechism says",
     "“the greeting of the angel Gabriel opens this prayer” (Catechism 2676)",
-    "God sent the angel Gabriel to Mary, in the town of Nazareth. Hail is an old word for hello, a hello full of joy! And full of grace means that God filled Mary with his life and his love.",
+    "God sent the angel Gabriel to the Virgin Mary, in the town of Nazareth. Hail is an old word for hello, a hello full of joy! And full of grace means that God filled her with his life and his love.",
     "Who said the first words of the Hail Mary? a king, the angel Gabriel, or a shepherd?",
-    "The angel Gabriel! Then Mary went to the hills, to visit her cousin Elizabeth. The Catechism says",
+    "The angel Gabriel! Then the Virgin Mary went to the hills, to visit her cousin Elizabeth. The Catechism says",
     "“After the angel's greeting, we make Elizabeth's greeting our own.” (Catechism 2676)",
-    "Both of them had a baby growing inside! When Mary said hello, Elizabeth's baby leaped for joy! And Elizabeth said, You are blessed, and your child is blessed! The prayer calls Jesus the fruit of thy womb. A womb is where a baby grows inside its mother.",
-    "Who is the blessed fruit of Mary's womb? King David, the prophet Moses, or her child, Jesus?",
-    "Her child, Jesus! Then we ask Mary to pray for us. The Catechism says",
+    "Both of them had a baby growing inside! When the Virgin Mary said hello, Elizabeth's baby leaped for joy! And Elizabeth said, You are blessed, and your child is blessed! The prayer calls Jesus the fruit of thy womb. A womb is where a baby grows inside its mother.",
+    "Who is the blessed fruit of the Virgin Mary's womb? King David, the prophet Moses, or her child, Jesus?",
+    "Her child, Jesus! Then we ask the Virgin Mary to pray for us. The Catechism says",
     "“she prays for us as she prayed for herself” (Catechism 2677)",
-    "Do you ever ask your mom to pray for you? In the same way, we ask Mary. She is our mother in heaven, close to Jesus. We love her, and we honor her. But we adore only God. Mary prays to God for us every day, even on the last day of our life.",
-    "What does our mother Mary do for us? She prays for us, she bakes cookies, or she forgets us?",
+    "Do you ever ask your mom to pray for you? In the same way, we ask the Virgin Mary. She is our mother in heaven, close to Jesus. We love her, and we honor her. But we adore only God. She prays to God for us every day, even on the last day of our life.",
+    "What does the Virgin Mary do for us? She prays for us, she bakes cookies, or she forgets us?",
     "She prays for us! Roman Catholics say, Hail Mary, and Eastern Catholics say, Rejoice! An Eastern Catholic catechism says",
     "“Rejoice, Mother of God, Virgin Mary, full of grace, the Lord is with you.” (Christ – Our Pascha, Prayers)",
-    "Both ways, we greet Mary as the angel did. Many people pray this prayer on the beads of the Rosary, too.",
-    "How do Eastern Catholics begin this prayer to Mary? Good night, Rejoice, or Happy birthday?",
+    "Both ways, we greet the Virgin Mary as the angel did. Many people pray this prayer on the beads of the Rosary, too.",
+    "How do Eastern Catholics begin this prayer to the Virgin Mary? Good night, Rejoice, or Happy birthday?",
     "Rejoice! Now let's pray the whole Hail Mary, slowly. Pray it with us!",
     "Hail Mary, full of grace, the Lord is with thee.",
     "Blessed art thou among women,",
@@ -8504,7 +8533,7 @@
     "pray for us sinners.",
     "now and at the hour of our death.",
     "Amen.",
-    "Now you're the teacher. What is the Hail Mary? Which sentence goes on the board? It is a song about a bunny. It is a story about a boat. Or, it asks Mary to pray for us?",
+    "Now you're the teacher. What is the Hail Mary? Which sentence goes on the board? It is a song about a bunny. It is a story about a boat. Or, it asks the Virgin Mary to pray for us?",
     "Your class learned it! You're a great teacher.",
     "Let's remember! Four quick questions.",
     "Great remembering! Tonight, pray the Hail Mary with someone you love. See you next time."
@@ -8523,7 +8552,7 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   },
   {
    "id": "the-glory-be",
@@ -8643,8 +8672,8 @@
   {
    "id": "what-is-confession-3d",
    "title": "What Is Confession?",
-   "lesson3d": "media/studio/2026/12/click-along-9f0a1c.json",
-   "poster": "media/studio/2026/12/poster-6dd2d9.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-7c9d3c.json",
+   "poster": "media/studio/2026/12/poster-88e94b.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -8749,13 +8778,13 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P4F.HTM"
     }
    ],
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   },
   {
    "id": "what-is-anointing-of-the-sick-3d",
    "title": "What Is the Anointing of the Sick?",
-   "lesson3d": "media/studio/2026/12/click-along-9f02d9.json",
-   "poster": "media/studio/2026/12/poster-92c3c4.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-20572a.json",
+   "poster": "media/studio/2026/12/poster-6fa80f.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -8865,8 +8894,8 @@
   {
    "id": "what-is-marriage-3d",
    "title": "What Is Marriage?",
-   "lesson3d": "media/studio/2026/12/click-along-23aecf.json",
-   "poster": "media/studio/2026/12/poster-a8a840.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-80359a.json",
+   "poster": "media/studio/2026/12/poster-c51bec.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -8928,7 +8957,7 @@
     "“It is not good that the man should be alone.” (Catechism 1605)",
     "So God made a woman, called Eve. They were the very first husband and wife! God himself made marriage. A man and a woman give themselves to each other, and they promise to love each other for their whole lives. It is very good!",
     "Who made marriage? A king, a baker, or God?",
-    "God! One day, Jesus and his mother Mary went to a wedding, in a town called Cana. But the wine ran out! Mary told Jesus. He asked the servants to fill six big stone jars with water. And Jesus changed the water into wine! It was his first miracle. A Byzantine wedding prayer says Jesus went there to show",
+    "God! One day, Jesus and his mother, the Virgin Mary, went to a wedding, in a town called Cana. But the wine ran out! She told Jesus. He asked the servants to fill six big stone jars with water. And Jesus changed the water into wine! It was his first miracle. A Byzantine wedding prayer says Jesus went there to show",
     "“how precious marriage is.” (Christ – Our Pascha 474)",
     "Precious means worth very, very much. And Jesus made marriage a sacrament. That means he gives the husband and wife his own help, called grace, so they can love each other the way he loves us.",
     "What did Jesus do at the wedding in Cana? He turned water into wine, He baked a cake, or He built a boat?",
@@ -8975,7 +9004,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P55.HTM"
     }
    ],
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   },
   {
    "id": "the-jesus-prayer",
@@ -9089,8 +9118,8 @@
   {
    "id": "the-rosary",
    "title": "The Rosary",
-   "lesson3d": "media/studio/2026/12/click-along-4354cf.json",
-   "poster": "media/studio/2026/12/poster-ab9dc3.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-0c61ce.json",
+   "poster": "media/studio/2026/12/poster-82bbb5.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -9101,7 +9130,7 @@
       "A pirate"
      ],
      "answer": 0,
-     "why": "The Rosary is a prayer to God with Mary, remembering Jesus' life. We honor Mary; we adore God alone."
+     "why": "The Rosary is a prayer to God with the Virgin Mary, remembering Jesus' life. We honor the Virgin Mary; we adore God alone."
     },
     {
      "type": "choice",
@@ -9116,14 +9145,14 @@
     },
     {
      "type": "choice",
-     "q": "What are the mysteries? secret codes, moments with Jesus and Mary, or magic tricks?",
+     "q": "What are the mysteries? secret codes, moments with Jesus and the Virgin Mary, or magic tricks?",
      "choices": [
       "Secret codes",
-      "Moments with Jesus and Mary",
+      "Moments with Jesus and the Virgin Mary",
       "Magic tricks"
      ],
      "answer": 1,
-     "why": "The mysteries are moments in the life of Jesus and Mary; joyful, luminous, sorrowful and glorious."
+     "why": "The mysteries are moments in the life of Jesus and the Virgin Mary; joyful, luminous, sorrowful and glorious."
     },
     {
      "type": "choice",
@@ -9134,35 +9163,35 @@
       "Anyone at all"
      ],
      "answer": 2,
-     "why": "Anyone can pray it. It grew in the West; some Eastern Catholics pray it too; the East has its own prayers to Mary, like the Akathist Hymn, sung standing."
+     "why": "Anyone can pray it. It grew in the West; some Eastern Catholics pray it too; the East has its own prayers to the Virgin Mary, like the Akathist Hymn, sung standing."
     },
     {
      "type": "choice",
-     "q": "True or false? We adore God alone, and we honor Mary.",
+     "q": "True or false? We adore God alone, and we honor the Virgin Mary.",
      "choices": [
       "True",
       "False"
      ],
      "answer": 0,
-     "why": "The Rosary is a prayer to God with Mary, remembering Jesus' life. We honor Mary; we adore God alone."
+     "why": "The Rosary is a prayer to God with the Virgin Mary, remembering Jesus' life. We honor the Virgin Mary; we adore God alone."
     }
    ],
    "transcript": [
-    "Hello, dear friends! Today we learn a prayer on beads, the Rosary! We pray it with Mary. The Catechism says",
+    "Hello, dear friends! Today we learn a prayer on beads, the Rosary! We pray it with the Virgin Mary. The Catechism says",
     "“The Church rightly honors the Blessed Virgin with special devotion.” (Catechism 971)",
-    "Devotion is love that we show. Mary watched Jesus grow up, and she kept it all in her heart. In the Rosary, we remember his life with her. We adore God alone, and we honor Mary.",
+    "Devotion is love that we show. The Virgin Mary watched Jesus grow up, and she kept it all in her heart. In the Rosary, we remember his life with her. We adore God alone, and we honor her.",
     "Who do we think about when we pray the Rosary? Jesus, a dragon, or a pirate?",
     "Jesus! Now, how do the beads work? An Eastern Catholic catechism says",
     "“every decade is measured off by the Our Father” (Christ – Our Pascha 695)",
     "We start at the cross, with the Sign of the Cross and the Creed. These beads help us get ready. A big bead is for the Our Father. Now count the Hail Marys with me! One, two, three, four, five, six, seven, eight, nine, ten! That is a decade. Then comes the Glory Be, and we go all the way around, five decades!",
     "How many Hail Marys are in one decade? two, a hundred, or ten?",
-    "Ten! With each decade, we think about a mystery, a moment in the life of Jesus and Mary. The Catechism says",
+    "Ten! With each decade, we think about a mystery, a moment in the life of Jesus and the Virgin Mary. The Catechism says",
     "“Christian prayer tries above all to meditate on the mysteries of Christ” (Catechism 2708)",
-    "To meditate is to think quietly with God. In a joyful mystery, Mary holds her newborn son, Jesus. In a luminous mystery, full of light, John baptizes Jesus in the river. In a sorrowful mystery, Jesus gives his life for us on the cross, because he loves us. And in a glorious mystery, Jesus rises from the dead!",
-    "What are the mysteries? secret codes, moments with Jesus and Mary, or magic tricks?",
+    "To meditate is to think quietly with God. In a joyful mystery, the Virgin Mary holds her newborn son, Jesus. In a luminous mystery, full of light, John baptizes Jesus in the river. In a sorrowful mystery, Jesus gives his life for us on the cross, because he loves us. And in a glorious mystery, Jesus rises from the dead!",
+    "What are the mysteries? secret codes, moments with Jesus and the Virgin Mary, or magic tricks?",
     "That's right! Who can pray it? An Eastern Catholic catechism calls it",
     "“a pious form of prayer to God, easy and accessible to all.” (Christ – Our Pascha 695)",
-    "Children, parents, and grandparents pray it, together or alone. Christians in the West began this prayer, and some Eastern Catholics also pray it. The East has its own beloved prayers to Mary, like a hymn called the Akathist. People stand and sing, Rejoice, holy Mary!",
+    "Children, parents, and grandparents pray it, together or alone. Christians in the West began this prayer, and some Eastern Catholics also pray it. The East has its own beloved prayers to the Virgin Mary, like a hymn called the Akathist. People stand and sing to her, Rejoice!",
     "Who can pray the Rosary? only kings, only grandmothers, or anyone at all?",
     "Now let's pray one Hail Mary, slowly. Pray it with us!",
     "Hail Mary, full of grace, the Lord is with thee.",
@@ -9172,7 +9201,7 @@
     "pray for us sinners.",
     "now and at the hour of our death.",
     "Amen.",
-    "Now you're the teacher. Which sentence goes on the board? The Rosary is a necklace. The Rosary is a prayer with Mary. Or, the Rosary is a game?",
+    "Now you're the teacher. Which sentence goes on the board? The Rosary is a necklace. The Rosary is a prayer with the Virgin Mary. Or, the Rosary is a game?",
     "Your class learned it! You are a wonderful teacher.",
     "Let's remember! Four quick questions.",
     "Great remembering! Tonight, you can pray a decade with your family. See you next time!"
@@ -9195,7 +9224,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P9L.HTM"
     }
    ],
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   },
   {
    "id": "morning-and-night-prayers",
@@ -9630,8 +9659,8 @@
   {
    "id": "saint-thomas-the-apostle",
    "title": "Saint Thomas, Who Believed",
-   "lesson3d": "media/studio/2026/12/click-along-4a3fd6.json",
-   "poster": "media/studio/2026/12/03-saint-thomas-976d02.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-c02663.json",
+   "poster": "media/studio/2026/12/poster-93a935.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -9728,13 +9757,13 @@
      "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-thomas/"
     }
    ],
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   },
   {
    "id": "the-stations-of-the-cross-3d",
    "title": "The Stations of the Cross",
-   "lesson3d": "media/studio/2026/12/click-along-0141b9.json",
-   "poster": "media/studio/2026/12/poster-1eb318.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-5457b1.json",
+   "poster": "media/studio/2026/12/poster-f60150.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -9802,7 +9831,7 @@
     "Why did people make the stations close to home? Jerusalem was far away, they lost a sheep, or it was raining?",
     "Yes! And who helped Jesus on the way? The Catechism says",
     "“Christ invites his disciples to follow him by taking up their cross” (Catechism 1506)",
-    "Look, Jesus carries his cross. His Mother, Mary, comes to meet him. She stays close to him. Then Simon of Cyrene comes, and he carries the cross with Jesus. The Bible tells us about Simon. And here is Veronica! She wipes the face of Jesus with her veil. She is not in the Bible. Christians have told her story for a very long time.",
+    "Look, Jesus carries his cross. His Mother, the Virgin Mary, comes to meet him. She stays close to him. Then Simon of Cyrene comes, and he carries the cross with Jesus. The Bible tells us about Simon. And here is Veronica! She wipes the face of Jesus with her veil. She is not in the Bible. Christians have told her story for a very long time.",
     "Who carried the cross with Jesus? Goliath, a king, or Simon of Cyrene?",
     "Simon! So why do we pray the Stations? An Eastern Catholic catechism says",
     "“The Cross is the sign of Christ's victory over sin and death, the manifestation of God's love for us.” (Christ – Our Pascha 641)",
@@ -9844,13 +9873,13 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P1O.HTM"
     }
    ],
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   },
   {
    "id": "history-pentecost-3d",
    "title": "Pentecost: the Church Is Born",
-   "lesson3d": "media/studio/2026/12/click-along-0ad9f8.json",
-   "poster": "media/studio/2026/12/poster-c324e3.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-349191.json",
+   "poster": "media/studio/2026/12/poster-da9f99.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -9908,7 +9937,7 @@
     }
    ],
    "transcript": [
-    "Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem. Jesus had gone up to heaven, and his friends were waiting. About his mother Mary, the Catechism says",
+    "Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem. Jesus had gone up to heaven, and his friends were waiting. About his mother, the Virgin Mary, the Catechism says",
     "“she was present with the Twelve, who with one accord devoted themselves to prayer” (Catechism 726)",
     "They all prayed together with one heart, the apostles and the Virgin Mary, the mother of Jesus. Jesus had told them to wait in the city, because he would send them the Holy Spirit.",
     "What did they do while they waited? They went fishing, they prayed together, or they went to sleep?",
@@ -9959,7 +9988,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P29.HTM"
     }
    ],
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   },
   {
    "id": "history-peter-and-paul-3d",
@@ -10423,8 +10452,8 @@
   {
    "id": "is-halloween-pagan-3d",
    "title": "Is Halloween Pagan?",
-   "lesson3d": "media/studio/2026/12/click-along-b667f7.json",
-   "poster": "media/studio/2026/12/poster-dd8dc3.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-c85275.json",
+   "poster": "media/studio/2026/12/poster-f7a097.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -10521,7 +10550,7 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P2B.HTM"
     }
    ],
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   },
   {
    "id": "is-easter-pagan-3d",
@@ -11037,8 +11066,8 @@
   {
    "id": "saint-mary-magdalene",
    "title": "Saint Mary Magdalene, Who Told the Apostles",
-   "lesson3d": "media/studio/2026/12/click-along-9e69f7.json",
-   "poster": "media/studio/2026/12/poster-c3146b.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-51b7e2.json",
+   "poster": "media/studio/2026/12/poster-5d7863.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -11136,13 +11165,13 @@
      "url": "https://www.vaticannews.va/en/saints/07/22.html"
     }
    ],
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   },
   {
    "id": "saint-james-the-apostle",
    "title": "Saint James, the Pilgrims' Friend",
-   "lesson3d": "media/studio/2026/12/click-along-a632ee.json",
-   "poster": "media/studio/2026/12/poster-136112.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-58a0d5.json",
+   "poster": "media/studio/2026/12/poster-ebaca1.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -11245,7 +11274,7 @@
      "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-james/"
     }
    ],
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   },
   {
    "id": "saint-martha-of-bethany",
@@ -11349,8 +11378,8 @@
   {
    "id": "what-is-ash-wednesday-3d",
    "title": "What Is Ash Wednesday?",
-   "lesson3d": "media/studio/2026/12/click-along-97b8db.json",
-   "poster": "media/studio/2026/12/poster-580cc7.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-7ce8f0.json",
+   "poster": "media/studio/2026/12/poster-7dfed4.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -11454,7 +11483,7 @@
      "url": "https://mci.archpitt.org/liturgy/Great_Fast.html"
     }
    ],
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "seasons": [
     "lent"
    ]
@@ -11883,8 +11912,8 @@
   {
    "id": "history-constantine-3d",
    "title": "Constantine: the Church Set Free",
-   "lesson3d": "media/studio/2026/12/click-along-b48ffd.json",
-   "poster": "media/studio/2026/12/poster-a56998.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-7cc631.json",
+   "poster": "media/studio/2026/12/poster-ce4dd2.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -12001,8 +12030,8 @@
   {
    "id": "saint-lawrence-of-rome",
    "title": "Saint Lawrence and the Treasure",
-   "lesson3d": "media/studio/2026/12/click-along-ca18b2.json",
-   "poster": "media/studio/2026/12/poster-7a2020.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-6083af.json",
+   "poster": "media/studio/2026/12/poster-90ea33.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -12103,8 +12132,8 @@
   {
    "id": "saint-george-the-martyr",
    "title": "Saint George the Brave",
-   "lesson3d": "media/studio/2026/12/click-along-cc6147.json",
-   "poster": "media/studio/2026/12/poster-4c999f.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-56c206.json",
+   "poster": "media/studio/2026/12/poster-f4d946.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -12200,8 +12229,8 @@
   {
    "id": "saint-lucy-of-syracuse",
    "title": "Saint Lucy, a Light for Jesus",
-   "lesson3d": "media/studio/2026/12/click-along-9853dc.json",
-   "poster": "media/studio/2026/12/poster-8f32ba.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-652d53.json",
+   "poster": "media/studio/2026/12/poster-6b503c.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -12297,6 +12326,1519 @@
     }
    ],
    "date": "2026-12-24"
+  },
+  {
+   "id": "saint-paraskevi-of-rome",
+   "title": "Saint Paraskevi, Who Loved Her Enemy",
+   "lesson3d": "media/studio/2026/12/click-along-f09f04.json",
+   "poster": "media/studio/2026/12/poster-a78d07.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What does the name Paraskevi mean? Friday, flower, or star?",
+     "choices": [
+      "Friday",
+      "Flower",
+      "Star"
+     ],
+     "answer": 0,
+     "why": "She was born near Rome to Christian parents, and her name is the Greek word for Friday."
+    },
+    {
+     "type": "choice",
+     "q": "What did Paraskevi do with everything she had? She sold it to a king, she hid it under her bed, or she gave it to the poor?",
+     "choices": [
+      "She sold it to a king",
+      "She hid it under her bed",
+      "She gave it to the poor"
+     ],
+     "answer": 2,
+     "why": "She gave everything to the poor and told people about Jesus."
+    },
+    {
+     "type": "choice",
+     "q": "What did Paraskevi do when the emperor was hurt? She laughed at him, she prayed for him, or she ran away?",
+     "choices": [
+      "She laughed at him",
+      "She prayed for him",
+      "She ran away"
+     ],
+     "answer": 1,
+     "why": "The old story says she prayed for the emperor who hurt her, and he was healed."
+    },
+    {
+     "type": "choice",
+     "q": "Whom does Jesus tell us to love? Only our friends, only our family, or even our enemies?",
+     "choices": [
+      "Only our friends",
+      "Only our family",
+      "Even our enemies"
+     ],
+     "answer": 2,
+     "why": "Jesus tells us to love our enemies."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? We can pray for someone who is mean to us.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The old story says she prayed for the emperor who hurt her, and he was healed."
+    }
+   ],
+   "transcript": [
+    "Long ago, near Rome, there lived a mother and father who loved Jesus. An old story says that they prayed for a child for many years. And at last, God gave them a baby girl! She was born on a Friday. So they named her Paraskevi. That is the Greek word for Friday!",
+    "What does the name Paraskevi mean? Friday, flower, or star?",
+    "Friday! The old story says that when Paraskevi grew up, her mother and father died. She gave everything she had to the poor. Then she went from town to town, and she told people about Jesus. She said, Come and hear! Jesus loves you!",
+    "What did Paraskevi do with everything she had? She sold it to a king, she hid it under her bed, or she gave it to the poor?",
+    "She gave it to the poor! But in those days, the emperor was against the Christians. He said, Stop talking about Jesus! And Paraskevi said, I will never stop! So the emperor tried to hurt her. But the old story says that the emperor was the one who got hurt. His face was burned, and he asked her for help. Would you help him? Paraskevi did! She prayed for him, and God healed him.",
+    "What did Paraskevi do when the emperor was hurt? She laughed at him, she prayed for him, or she ran away?",
+    "She prayed for him! Then the emperor let her go, and she went on telling people about Jesus. Later, another ruler had her killed. Someone who dies for Jesus is called a martyr. Now Paraskevi is with Jesus in heaven. And Jesus tells us,",
+    "“Love your enemies, and pray for those who persecute you.” (Matthew 5:44)",
+    "To persecute someone means to be very cruel to them. If someone is cruel to you, tell a grown-up you trust. And you can pray for them, too. Jesus will help you!",
+    "Whom does Jesus tell us to love? Only our friends, only our family, or even our enemies?",
+    "Even our enemies! Today, in a Byzantine church, you may see an icon of Saint Paraskevi. She holds a cross, the sign of a martyr. And many people ask her to pray for them when their eyes are sick.",
+    "Tap the lamp by her icon!",
+    "Let's remember! Five quick questions.",
+    "Great remembering! In Byzantine churches, Saint Paraskevi's feast is July 26. Was anyone mean to you today? You can say a little prayer for them. Saint Paraskevi, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Menaion, July 26",
+     "url": "https://mci.archpitt.org/menaion/07-26.html"
+    },
+    {
+     "label": "VMC Monastery (Canada): Life of Saint Paraskevi",
+     "url": "https://www.monasterevmc.org/blogs/wp-import-2/life-of-saint-paraskevi"
+    },
+    {
+     "label": "Lives of the Saints (oca.org): Martyr Paraskevi of Rome",
+     "url": "https://www.oca.org/saints/lives/2021/07/26/102096-martyr-paraskev-of-rome"
+    },
+    {
+     "label": "New American Bible (vatican.va): Matthew 5",
+     "url": "https://www.vatican.va/archive/ENG0839/__PVE.HTM"
+    }
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "id": "saint-cecilia-of-rome",
+   "title": "Saint Cecilia, Who Sang to God",
+   "lesson3d": "media/studio/2026/12/click-along-895247.json",
+   "poster": "media/studio/2026/12/poster-6067d2.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Where did Cecilia live? On a ship, in Rome, or in the desert?",
+     "choices": [
+      "On a ship",
+      "In Rome",
+      "In the desert"
+     ],
+     "answer": 1,
+     "why": "Cecilia was a young woman of an important family in Rome, and a Christian from childhood."
+    },
+    {
+     "type": "choice",
+     "q": "Where did Cecilia sing to God at her wedding? On the roof, in a boat, or in her heart?",
+     "choices": [
+      "On the roof",
+      "In a boat",
+      "In her heart"
+     ],
+     "answer": 2,
+     "why": "The old story says she sang to God in her heart at her wedding."
+    },
+    {
+     "type": "choice",
+     "q": "What did the angel give to Cecilia and Valerian? Two crowns of flowers, two bags of gold, or two white horses?",
+     "choices": [
+      "Two crowns of flowers",
+      "Two bags of gold",
+      "Two white horses"
+     ],
+     "answer": 0,
+     "why": "The old story of Valerian, Pope Urban, the angel and the crowns of roses and lilies."
+    },
+    {
+     "type": "choice",
+     "q": "What did Cecilia's house become? A church, a shop, or a school?",
+     "choices": [
+      "A church",
+      "A shop",
+      "A school"
+     ],
+     "answer": 0,
+     "why": "They died as martyrs, and there is a church of Saint Cecilia in Rome."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Saint Cecilia is the patron saint of music.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "She is the patron saint of music."
+    }
+   ],
+   "transcript": [
+    "Long ago, in the city of Rome, there lived a young woman named Cecilia. Her family was rich and important. An old story says that Cecilia had loved Jesus ever since she was little. She promised her whole heart to him!",
+    "Where did Cecilia live? On a ship, in Rome, or in the desert?",
+    "In Rome! Her parents chose a husband for her, and there was a big wedding. The musicians played, and everybody was happy. But Cecilia was singing a different song. The old story says that she sang in her heart, to God! It's just like the Bible says,",
+    "“singing and playing to the Lord in your hearts.” (Ephesians 5:19)",
+    "You can do that, too. You can sing to God out loud. Or you can sing quietly in your heart, and God hears every word!",
+    "Where did Cecilia sing to God at her wedding? On the roof, in a boat, or in her heart?",
+    "In her heart! Her husband was named Valerian, and he didn't know Jesus yet. Cecilia told him, An angel of God watches over me. And Valerian said, I want to see the angel! So he went to Pope Urban, and he was baptized. And when Valerian came home, he saw the angel! The old story says that the angel gave them two crowns, made of roses and lilies.",
+    "What did the angel give to Cecilia and Valerian? Two crowns of flowers, two bags of gold, or two white horses?",
+    "Crowns of flowers! Cecilia and Valerian helped the poor. But the rulers were against the Christians. They had Valerian killed, and later they had Cecilia killed, too. Someone who dies for Jesus is called a martyr. Now they are with Jesus in heaven. The old story says that Cecilia gave her house to be a church. And today, there is still a church of Saint Cecilia in Rome!",
+    "What did Cecilia's house become? A church, a shop, or a school?",
+    "A church! And because Cecilia sang to God in her heart, she is the patron saint of music. That means that singers and musicians ask her to pray for them. When we sing in church, we sing to God, just like Cecilia!",
+    "Tap the organ!",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Saint Cecilia's feast is November 22. Today, you can sing a song to God, out loud or in your heart. Saint Cecilia, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "Catholic Encyclopedia: St. Cecilia",
+     "url": "https://www.newadvent.org/cathen/03471b.htm"
+    },
+    {
+     "label": "New American Bible (vatican.va): Ephesians 5",
+     "url": "https://www.vatican.va/archive/ENG0839/__P10C.HTM"
+    },
+    {
+     "label": "Vatican News: St. Cecilia, Virgin and Martyr",
+     "url": "https://www.vaticannews.va/en/saints/11/22/st--cecilia--virgin-and-martyr-in-the-cemitery-of--callistus.html"
+    },
+    {
+     "label": "Lives of the Saints (oca.org): November 22",
+     "url": "https://www.oca.org/saints/lives/2021/11/22"
+    }
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "id": "saint-ignatius-of-antioch",
+   "title": "Saint Ignatius and the Seven Letters",
+   "lesson3d": "media/studio/2026/12/click-along-e50848.json",
+   "poster": "media/studio/2026/12/poster-5dcfc4.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Which apostle did Ignatius listen to? Saint John, Saint Thomas, or Saint Andrew?",
+     "choices": [
+      "Saint John",
+      "Saint Thomas",
+      "Saint Andrew"
+     ],
+     "answer": 0,
+     "why": "He listened to the apostle John and became bishop of Antioch, where the disciples were first called Christians."
+    },
+    {
+     "type": "choice",
+     "q": "Where did the soldiers take Ignatius? To the desert, to Egypt, or to Rome?",
+     "choices": [
+      "To the desert",
+      "To Egypt",
+      "To Rome"
+     ],
+     "answer": 2,
+     "why": "Soldiers took him to Rome, by land and sea, and Christians met him on the way."
+    },
+    {
+     "type": "choice",
+     "q": "How many letters did Ignatius write on the way? Two, seven, or one hundred?",
+     "choices": [
+      "Two",
+      "Seven",
+      "One hundred"
+     ],
+     "answer": 1,
+     "why": "He wrote seven letters on the way: six to churches and one to Polycarp."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Catholic means for everyone, everywhere.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "He is the first we know of to write Catholic Church, and catholic means universal."
+    },
+    {
+     "type": "choice",
+     "q": "What did Ignatius say he was? The wheat of God, the king of Rome, or the light of the city?",
+     "choices": [
+      "The wheat of God",
+      "The king of Rome",
+      "The light of the city"
+     ],
+     "answer": 0,
+     "why": "He called himself the wheat of God."
+    }
+   ],
+   "transcript": [
+    "Ignatius lived a very long time ago, when some of Jesus' own friends were still alive. When he was young, he listened to one of them. It was the apostle John! John told him all about Jesus. Later, Ignatius became the bishop of a big city named Antioch. That is where the friends of Jesus were first called Christians!",
+    "Which apostle did Ignatius listen to? Saint John, Saint Thomas, or Saint Andrew?",
+    "Saint John! But in those days, the emperor was against the Christians. His soldiers took Ignatius away, all the way to Rome. It was a long, hard trip, over land and over sea. But in many towns, Christians came to meet him. And he told them, Stay close to Jesus, and stay close to each other!",
+    "Where did the soldiers take Ignatius? To the desert, to Egypt, or to Rome?",
+    "To Rome! On the way, Ignatius wrote seven letters. Six were for Christians in different cities, and one was for his friend, Bishop Polycarp. And we still have them today!",
+    "How many letters did Ignatius write on the way? Two, seven, or one hundred?",
+    "Seven! And in one of his letters, he wrote,",
+    "“wherever Jesus Christ is, there is the Catholic Church.” (Saint Ignatius, Letter to the Smyrnaeans, 8)",
+    "Those are very special words. In all the old writings we have, he is the first one to say Catholic Church! Catholic means for everyone, everywhere.",
+    "Tap the letter!",
+    "At last, they came to Rome. His friends there wanted to save him. But Ignatius wasn't afraid to die for Jesus. He had written to them,",
+    "“I am the wheat of God, ... that I may be found the pure bread of Christ.” (Saint Ignatius, Letter to the Romans, 4)",
+    "Wheat gives up everything to become bread. And Ignatius wanted to give everything to Jesus! In Rome, he was killed by wild animals. Someone who dies for Jesus is called a martyr. Now Ignatius is with Jesus in heaven.",
+    "What did Ignatius say he was? The wheat of God, the king of Rome, or the light of the city?",
+    "The wheat of God! Every Sunday at Mass, we stand up and say the Creed. We say that we believe in one, holy, catholic and apostolic Church. Catholic! That is the word Ignatius wrote, so long ago.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! In the Latin Church, the feast of Saint Ignatius is October 17. In Byzantine churches, it is December 20. Today, you can write a letter to someone, and tell them that Jesus loves them. Saint Ignatius, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Menaion, December 20",
+     "url": "https://mci.archpitt.org/menaion/12-20.html"
+    },
+    {
+     "label": "Pope Benedict XVI: Saint Ignatius of Antioch (March 14, 2007)",
+     "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2007/documents/hf_ben-xvi_aud_20070314.html"
+    },
+    {
+     "label": "Catholic Encyclopedia: St. Ignatius of Antioch",
+     "url": "https://www.newadvent.org/cathen/07644a.htm"
+    },
+    {
+     "label": "Saint Ignatius: Letter to the Romans (newadvent.org)",
+     "url": "https://www.newadvent.org/fathers/0107.htm"
+    },
+    {
+     "label": "Saint Ignatius: Letter to the Smyrnaeans (newadvent.org)",
+     "url": "https://www.newadvent.org/fathers/0109.htm"
+    },
+    {
+     "label": "Catholic Culture: October 17, Saint Ignatius of Antioch",
+     "url": "https://www.catholicculture.org/culture/liturgicalyear/calendar/day.cfm?date=2025-10-17"
+    }
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "id": "saint-brigid-of-kildare",
+   "title": "Saint Brigid, Who Gave Everything Away",
+   "lesson3d": "media/studio/2026/12/click-along-5ac39e.json",
+   "poster": "media/studio/2026/12/poster-388b5b.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Who was the big piece of butter for? The king, a cat, or Jesus?",
+     "choices": [
+      "The king",
+      "A cat",
+      "Jesus"
+     ],
+     "answer": 2,
+     "why": "She made twelve portions of butter for the apostles and a bigger one for Jesus."
+    },
+    {
+     "type": "choice",
+     "q": "What did Brigid do with the butter? She gave it to the poor, she sold it at the market, or she hid it in a tree?",
+     "choices": [
+      "She gave it to the poor",
+      "She sold it at the market",
+      "She hid it in a tree"
+     ],
+     "answer": 0,
+     "why": "She gave the butter to the poor, because she would not keep it from Christ."
+    },
+    {
+     "type": "choice",
+     "q": "What does the name Kildare mean? The house of butter, the church of the oak, or the castle by the sea?",
+     "choices": [
+      "The house of butter",
+      "The church of the oak",
+      "The castle by the sea"
+     ],
+     "answer": 1,
+     "why": "She became a nun and began the convent of Kildare, the church of the oak, by a large oak tree."
+    },
+    {
+     "type": "choice",
+     "q": "What did Brigid make from the rushes? A cross, a basket, or a hat?",
+     "choices": [
+      "A cross",
+      "A basket",
+      "A hat"
+     ],
+     "answer": 0,
+     "why": "She wove a cross of rushes beside a sick chieftain, and he was baptized."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? When we feed someone who is hungry, we feed Jesus.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Jesus tells us that food for the hungry is food for him."
+    }
+   ],
+   "transcript": [
+    "Long ago, in the green hills of Ireland, there lived a girl named Brigid. She worked in the dairy, and she made the butter. An old story says that she made twelve little pieces of butter, for the twelve apostles. And in the middle, she put one big piece!",
+    "Who was the big piece of butter for? The king, a cat, or Jesus?",
+    "For Jesus! Then poor people came to the door, and Brigid gave the butter to them. A worker asked her, Why don't you save some butter? And Brigid said, How could I keep from Jesus his own food? You see, Brigid remembered what Jesus said:",
+    "“For I was hungry and you gave me food.” (Matthew 25:35)",
+    "When we give food to someone who is hungry, it's like giving it to Jesus!",
+    "What did Brigid do with the butter? She gave it to the poor, she sold it at the market, or she hid it in a tree?",
+    "She gave it to the poor! When Brigid grew up, she gave her whole life to God, and she became a nun. By a big oak tree, she built a home where women could pray and work together. She called it Kildare. That means the church of the oak! Monks came there, too. They made beautiful books, and people came there to learn.",
+    "What does the name Kildare mean? The house of butter, the church of the oak, or the castle by the sea?",
+    "The church of the oak! Here's one more old story. Brigid went to see a chieftain who was very sick. He didn't know Jesus yet. Now, his floor was covered with rushes. Rushes are long, green plants, like grass. Brigid picked some up, and she began to weave them. What are you making? he asked. And Brigid said, A cross! And she told him how Jesus died on the cross, because he loves us. The chieftain believed in Jesus, and he was baptized!",
+    "What did Brigid make from the rushes? A cross, a basket, or a hat?",
+    "A cross! Now Saint Brigid is with Jesus in heaven. And today, families in Ireland still make crosses like hers, and they put them by the door.",
+    "Tap Saint Brigid's cross!",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Saint Brigid's feast is February 1. Do you know someone who needs food? You can ask your family to help you share some. Saint Brigid, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "Bethu Brigte, the Old Irish life of Brigid (University College Cork)",
+     "url": "https://celt.ucc.ie/published/T201002.html"
+    },
+    {
+     "label": "New American Bible (vatican.va): Matthew 25",
+     "url": "https://www.vatican.va/archive/ENG0839/__PVY.HTM"
+    },
+    {
+     "label": "Catholic Encyclopedia: St. Brigid of Ireland",
+     "url": "https://www.newadvent.org/cathen/02784b.htm"
+    },
+    {
+     "label": "Aleteia: The spiritual meaning behind St. Brigid's cross",
+     "url": "https://aleteia.org/2019/02/01/the-spiritual-meaning-behind-st-brigids-cross/"
+    }
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "id": "saint-macrina-the-younger",
+   "title": "Saint Macrina, the Big Sister",
+   "lesson3d": "media/studio/2026/12/click-along-90bc33.json",
+   "poster": "media/studio/2026/12/poster-5ad0a8.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Macrina had many brothers and sisters. Which one was she? The oldest, the youngest, or the middle one?",
+     "choices": [
+      "The oldest",
+      "The youngest",
+      "The middle one"
+     ],
+     "answer": 0,
+     "why": "She was the oldest child of a big family."
+    },
+    {
+     "type": "choice",
+     "q": "What did Macrina teach her little brother Peter? How to fight, how to sail a ship, or all about God?",
+     "choices": [
+      "How to fight",
+      "How to sail a ship",
+      "All about God"
+     ],
+     "answer": 2,
+     "why": "Her father died when Peter was born, and she raised Peter."
+    },
+    {
+     "type": "choice",
+     "q": "What did Macrina call her servants? Her sisters, her soldiers, or her queens?",
+     "choices": [
+      "Her sisters",
+      "Her soldiers",
+      "Her queens"
+     ],
+     "answer": 0,
+     "why": "In their monastery the servants became sisters."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Macrina was afraid to die.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "She prayed without fear of death, and died in the evening after the lamp was brought in."
+    },
+    {
+     "type": "choice",
+     "q": "Why was Macrina not afraid? She was very strong, Jesus rose again, or she had a sword?",
+     "choices": [
+      "She was very strong",
+      "Jesus rose again",
+      "She had a sword"
+     ],
+     "answer": 1,
+     "why": "She prayed without fear of death, and died in the evening after the lamp was brought in."
+    }
+   ],
+   "transcript": [
+    "Long ago, in a land that we call Turkey today, there lived a girl named Macrina. She came from a big family! Macrina had many brothers and sisters, and she was the oldest. Then one more baby was born. His name was Peter. But their father died at that same time. So Macrina helped her mother, and she took care of baby Peter.",
+    "Macrina had many brothers and sisters. Which one was she? The oldest, the youngest, or the middle one?",
+    "The oldest! When Peter was bigger, Macrina taught him all about God. Then her brother Basil came home from a famous school. He was very proud. He thought that he was better than everybody else! But Macrina talked with him about God. And Basil changed! He gave up being famous. He gave away his riches, and he worked hard with his hands. Today, we call him Saint Basil the Great.",
+    "What did Macrina teach her little brother Peter? How to fight, how to sail a ship, or all about God?",
+    "All about God! Then Macrina and her mother gave up their rich life, and they made their home a monastery. They used to have servants. But Macrina said, You are our sisters now! So they all ate the same food, and they prayed and worked together. Then came a time when there was no food in the land. Hungry people came to them, and Peter helped to feed them all. So many people came that it looked like a city!",
+    "What did Macrina call her servants? Her sisters, her soldiers, or her queens?",
+    "Her sisters! Many years later, Macrina became very sick. Her brother Gregory came to see her. He was a bishop now. Gregory was sad, but Macrina was not afraid. She talked to Jesus, and she said,",
+    "“Thou, O Lord, hast freed us from the fear of death.” (Saint Macrina's prayer)",
+    "That means, Lord, we don't have to be afraid to die. Jesus died for us, and he rose again! Then evening came, and someone brought in a lamp. Macrina looked at the light, and she said her evening prayer. And she went home to God.",
+    "Tap Macrina's lamp!",
+    "Why was Macrina not afraid? She was very strong, Jesus rose again, or she had a sword?",
+    "Jesus rose again! Now Macrina is with Jesus in heaven. And look! Her brothers Basil, Gregory and Peter are saints, too. What a family!",
+    "Let's remember! Five quick questions.",
+    "Great remembering! In the Byzantine and the Latin Church, Saint Macrina's feast is July 19. Do you have a little brother, a little sister, or a friend? You can teach them a prayer! Saint Macrina, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "Loyola Press: Saint Macrina",
+     "url": "https://www.loyolapress.com/catholic-resources/saints/saints-stories-for-all-ages/saint-macrina"
+    },
+    {
+     "label": "Saint Gregory of Nyssa: Life of Saint Macrina",
+     "url": "https://www.tertullian.org/fathers/gregory_macrina_1_life.htm"
+    },
+    {
+     "label": "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Menaion, July 19",
+     "url": "https://mci.archpitt.org/menaion/07-19.html"
+    }
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "id": "saint-martin-of-tours",
+   "title": "Saint Martin and the Cloak",
+   "lesson3d": "media/studio/2026/12/click-along-a265f8.json",
+   "poster": "media/studio/2026/12/poster-a454d8.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Whose boots did Martin clean? The emperor's, his servant's, or his horse's?",
+     "choices": [
+      "The emperor's",
+      "His servant's",
+      "His horse's"
+     ],
+     "answer": 1,
+     "why": "He cleaned his servant's boots."
+    },
+    {
+     "type": "choice",
+     "q": "What did Martin do with his cloak? He sold it, he lost it in the snow, or he cut it in two?",
+     "choices": [
+      "He sold it",
+      "He lost it in the snow",
+      "He cut it in two"
+     ],
+     "answer": 2,
+     "why": "At the gate of Amiens he cut his cloak in two for a poor man."
+    },
+    {
+     "type": "choice",
+     "q": "In the dream, who was wearing the half of the cloak? Jesus, the emperor, or a shepherd?",
+     "choices": [
+      "Jesus",
+      "The emperor",
+      "A shepherd"
+     ],
+     "answer": 0,
+     "why": "In a dream he saw Jesus wearing the half of the cloak."
+    },
+    {
+     "type": "choice",
+     "q": "What did the people of Tours want Martin to be? Their king, their bishop, or their baker?",
+     "choices": [
+      "Their king",
+      "Their bishop",
+      "Their baker"
+     ],
+     "answer": 1,
+     "why": "The people of Tours made him their bishop, and he lived in a wooden hut."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? When we help someone who is cold, we help Jesus.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "What we do for people in need, we do for Jesus."
+    }
+   ],
+   "transcript": [
+    "Long ago, there was a boy named Martin. His mother and father did not know Jesus. But when Martin was ten years old, he went to the church, and he asked to become a Christian! Later, he had to be a soldier. Martin had a servant to help him. But do you know what Martin did? He cleaned his servant's boots! He was kind to everybody.",
+    "Whose boots did Martin clean? The emperor's, his servant's, or his horse's?",
+    "His servant's! One winter day, it was very, very cold. Martin came to the gate of a city called Amiens, in France. A poor man was there, and he had no warm clothes. Please, help me! he said. But everyone walked right past him. Then Martin stopped. He had already given away all that he could. He had only his cloak. So he took his sword, and he cut his cloak in two! He gave half to the poor man, and he kept half for himself. Some people laughed. But others wished that they had helped, too.",
+    "What did Martin do with his cloak? He sold it, he lost it in the snow, or he cut it in two?",
+    "He cut it in two! That night, Martin had a dream. He saw Jesus, with many angels. And Jesus was wearing the half of the cloak that Martin gave away! He told the angels that it was a gift from Martin. Do you know why? Because Jesus said:",
+    "“Whatever you did for one of these least brothers of mine, you did for me.” (Matthew 25:40)",
+    "Martin gave his cloak to a poor man. But he was really giving it to Jesus!",
+    "In the dream, who was wearing the half of the cloak? Jesus, the emperor, or a shepherd?",
+    "Jesus! So Martin hurried to be baptized. After a while, he told the emperor, I am the soldier of Christ. He stopped being a soldier, and he became a monk. He lived in a quiet place, and he prayed. But the people of the city of Tours loved him. They said, Be our bishop! Martin did not want to be important. But they made him their bishop anyway! And even as a bishop, he lived in a little wooden hut.",
+    "What did the people of Tours want Martin to be? Their king, their bishop, or their baker?",
+    "Their bishop! Now Saint Martin is with Jesus in heaven. And today, on his feast, children in many places walk in the dark with bright lanterns, and they sing!",
+    "Tap Saint Martin's lantern!",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Saint Martin's feast is November 11. Do you have a coat that is too small for you? You can give it to someone who is cold. Saint Martin, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "Sulpitius Severus: On the Life of St. Martin",
+     "url": "https://www.newadvent.org/fathers/3501.htm"
+    },
+    {
+     "label": "Pope Benedict XVI: Angelus, November 11, 2007",
+     "url": "https://www.vatican.va/content/benedict-xvi/en/angelus/2007/documents/hf_ben-xvi_ang_20071111.html"
+    },
+    {
+     "label": "New American Bible (vatican.va): Matthew 25",
+     "url": "https://www.vatican.va/archive/ENG0839/__PVY.HTM"
+    },
+    {
+     "label": "Kaiserslautern American: Lantern processions honor St. Martin",
+     "url": "https://www.kaiserslauternamerican.com/lantern-processions-honor-st-martin-2/"
+    }
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "id": "history-desert-fathers-3d",
+   "title": "The Desert Fathers: Saint Anthony",
+   "lesson3d": "media/studio/2026/12/click-along-96c1c6.json",
+   "poster": "media/studio/2026/12/poster-85a2d9.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What did Anthony do with his things? He hid them in a cave, he gave them to the poor, or he put them on a ship?",
+     "choices": [
+      "He hid them in a cave",
+      "He gave them to the poor",
+      "He put them on a ship"
+     ],
+     "answer": 1,
+     "why": "Anthony heard the Gospel in church, gave his land to his neighbors and his money to the poor, and his sister was cared for by holy women."
+    },
+    {
+     "type": "choice",
+     "q": "What is a hermit? A sailor on a big ship, a king with a crown, or somebody who lives alone to pray?",
+     "choices": [
+      "A sailor on a big ship",
+      "A king with a crown",
+      "Somebody who lives alone to pray"
+     ],
+     "answer": 2,
+     "why": "He lived alone in an old fort for almost twenty years, and signed himself with the Cross against the devil."
+    },
+    {
+     "type": "choice",
+     "q": "What did Anthony give to his visitors? Baskets, golden crowns, or a pet crocodile?",
+     "choices": [
+      "Baskets",
+      "Golden crowns",
+      "A pet crocodile"
+     ],
+     "answer": 0,
+     "why": "Many came to live like him; he prayed, worked in a garden and wove baskets for his visitors."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? You can talk to God while you work and while you play.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Many came to live like him; he prayed, worked in a garden and wove baskets for his visitors."
+    },
+    {
+     "type": "choice",
+     "q": "Now you're the teacher. What did Anthony learn? Which sentence goes on the board? Pray only on your birthday. Pray all day long. Or, never, ever pray?",
+     "choices": [
+      "Pray only on your birthday.",
+      "Pray all day long.",
+      "Never, ever pray."
+     ],
+     "answer": 1,
+     "why": "Many came to live like him; he prayed, worked in a garden and wove baskets for his visitors."
+    }
+   ],
+   "transcript": [
+    "Welcome, dear friends! Long ago in Egypt, there lived a young man named Anthony. His parents had died, and he took care of his little sister. One day he went to church, and he heard the words of Jesus in the Gospel:",
+    "“give to the poor; and come follow Me” (Matthew 19:21)",
+    "Anthony felt that Jesus was talking to him! So he gave his land to his neighbors. He sold his things, and he gave the money to the poor. And good women who loved God took care of his sister.",
+    "What did Anthony do with his things? He hid them in a cave, he gave them to the poor, or he put them on a ship?",
+    "He gave them to the poor! Then Anthony went out into the desert. He lived in an old, empty fort, all alone with God, for almost twenty years. Somebody who lives alone to pray is called a hermit. The Catechism says that hermits",
+    "“devote their life to the praise of God and salvation of the world” (Catechism 920)",
+    "Sometimes the devil tried to frighten him. But Anthony made the Sign of the Cross, and he trusted in Jesus. And look! The shadows got smaller, and smaller, and the morning came.",
+    "What is a hermit? A sailor on a big ship, a king with a crown, or somebody who lives alone to pray?",
+    "Somebody who lives alone to pray! After a while, many people wanted to live like Anthony. They came, and they came, until the desert was full of people praying! We call them the desert fathers and the desert mothers. Listen to this desert mother. We pray, and we work with our hands. I weave baskets. And when a visitor is hungry, I share my bread. An Eastern Catholic catechism says that Saint Paul calls us to",
+    "“pray without ceasing” (Christ – Our Pascha 668)",
+    "That means to pray always. Anthony prayed while he worked in his garden. When the wild animals ate his plants, he spoke to them gently, and they went away! He wove baskets too, and he gave them to his visitors.",
+    "What did Anthony give to his visitors? Baskets, golden crowns, or a pet crocodile?",
+    "Baskets! Anthony lived to be a hundred and five years old! Saint Athanasius wrote down the story of his life, and people far away read it. Many of them became monks and nuns, in the East and in the West. The Catechism says that the quiet life of a hermit is",
+    "“a silent preaching of the Lord” (Catechism 921)",
+    "Without a word, they show us how much God loves us! There are still monks and nuns today, in the West, and in the East. They pray for the whole world. They pray for you!",
+    "True or false? You can talk to God while you work and while you play.",
+    "Now you're the teacher. What did Anthony learn? Which sentence goes on the board? Pray only on your birthday. Pray all day long. Or, never, ever pray?",
+    "Your class learned it! You're a wonderful teacher.",
+    "Let's remember! Three quick questions.",
+    "Great remembering! This week, find a quiet place, and spend one minute there with God. God bless you! See you next time!"
+   ],
+   "sources": [
+    {
+     "label": "Saint Athanasius, Life of Saint Anthony",
+     "url": "https://www.newadvent.org/fathers/2811.htm"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the eremitic life)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P2A.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    }
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "id": "history-augustine-3d",
+   "title": "Saint Augustine",
+   "lesson3d": "media/studio/2026/12/click-along-83b53e.json",
+   "poster": "media/studio/2026/12/poster-6eab59.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Why was Augustine's heart restless? It was made for God, it wanted more pears, or it needed a nap?",
+     "choices": [
+      "It was made for God",
+      "It wanted more pears",
+      "It needed a nap"
+     ],
+     "answer": 0,
+     "why": "As a boy Augustine took pears with his friends at night and threw them to the pigs; our hearts are made for God."
+    },
+    {
+     "type": "choice",
+     "q": "What did Saint Monica do for her son? She forgot about him, she sent him a pig, or she prayed for him every day?",
+     "choices": [
+      "She forgot about him",
+      "She sent him a pig",
+      "She prayed for him every day"
+     ],
+     "answer": 2,
+     "why": "Saint Monica prayed for him for years; in Milan he heard Saint Ambrose."
+    },
+    {
+     "type": "choice",
+     "q": "What did the child sing? Climb up and jump, take up and read, or wake up and eat?",
+     "choices": [
+      "Climb up and jump",
+      "Take up and read",
+      "Wake up and eat"
+     ],
+     "answer": 1,
+     "why": "In a garden he heard a child sing Take up and read, read Saint Paul, and was baptized by Ambrose at Easter."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? When we sin, God stops loving us.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "He became bishop of Hippo and wrote the Confessions; God never stops calling us back."
+    },
+    {
+     "type": "choice",
+     "q": "Now you're the teacher. What did Augustine learn? Which sentence goes on the board? Our hearts rest in pears. Our hearts rest in toys. Or, our hearts rest in God?",
+     "choices": [
+      "Our hearts rest in pears.",
+      "Our hearts rest in toys.",
+      "Our hearts rest in God."
+     ],
+     "answer": 2,
+     "why": "As a boy Augustine took pears with his friends at night and threw them to the pigs; our hearts are made for God."
+    }
+   ],
+   "transcript": [
+    "Welcome, dear friends! In North Africa, there lived a clever boy named Augustine. One night, he and his friends took lots of pears from somebody else's tree. They weren't even hungry! They threw the pears to the pigs. It was wrong, and it did not make him happy. When he grew up, Augustine told God about it. He said,",
+    "“you have made us for yourself, and our heart is restless until it rests in you.” (Catechism 30)",
+    "Restless means it can't settle down. Augustine looked for happiness in games, in clever books, and in being famous. But nothing was enough. His heart was made for God!",
+    "Why was Augustine's heart restless? It was made for God, it wanted more pears, or it needed a nap?",
+    "It was made for God! Augustine's mother was Saint Monica. She loved Jesus, and she prayed for her son every day, for years and years. Sometimes she cried. But she never gave up. And God never gives up, either! The Catechism says that",
+    "“God never ceases to draw man to himself.” (Catechism 27)",
+    "Not with a crayon! Here, to draw means to pull somebody close, with love. In the city of Milan, Augustine went to hear a wise bishop named Saint Ambrose. And little by little, he saw that what his mother believed was true.",
+    "What did Saint Monica do for her son? She forgot about him, she sent him a pig, or she prayed for him every day?",
+    "She prayed for him every day! Then one day, Augustine stood under a fig tree in a garden, and he cried. He wanted to live for God, but it was so hard to change! Suddenly, he heard a child singing. Take up and read! Take up and read! So he picked up the letters of Saint Paul, and he read,",
+    "“put on the Lord Jesus Christ” (Romans 13:14)",
+    "That means to live close to Jesus, and to live like him. And light came into Augustine's heart! At Easter, Saint Ambrose baptized him. How happy his mother was!",
+    "What did the child sing? Climb up and jump, take up and read, or wake up and eat?",
+    "Take up and read! Later, Augustine became the bishop of a city called Hippo. He wrote many books. In one of them, the Confessions, he told how God had never given up on him. People still read it today. An Eastern Catholic catechism says that in it, one learns",
+    "“the experience of repentance and conversion” (Christ – Our Pascha 665)",
+    "Repentance means that we are sorry for our sins. Conversion means turning back to God, with all our heart. We do that in Confession, too. And Jesus forgives us, and he is so glad to have us back!",
+    "True or false? When we sin, God stops loving us.",
+    "Now you're the teacher. What did Augustine learn? Which sentence goes on the board? Our hearts rest in pears. Our hearts rest in toys. Or, our hearts rest in God?",
+    "Your class learned it! You're a wonderful teacher.",
+    "Let's remember! Three quick questions.",
+    "Great remembering! This week, pray every day for somebody you love, just like Saint Monica. God bless you! See you next time!"
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church (the desire for God)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P9.HTM"
+    },
+    {
+     "label": "Saint Augustine, Confessions, book 2",
+     "url": "https://www.newadvent.org/fathers/110102.htm"
+    },
+    {
+     "label": "Catholic Encyclopedia: Saint Monica",
+     "url": "https://www.newadvent.org/cathen/10482a.htm"
+    },
+    {
+     "label": "Saint Augustine, Confessions, book 8",
+     "url": "https://www.newadvent.org/fathers/110108.htm"
+    },
+    {
+     "label": "Catholic Encyclopedia: Life of Saint Augustine",
+     "url": "https://www.newadvent.org/cathen/02084a.htm"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    }
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "id": "history-patrick-3d",
+   "title": "Saint Patrick",
+   "lesson3d": "media/studio/2026/12/click-along-3417ea.json",
+   "poster": "media/studio/2026/12/poster-5e2e4a.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What did Patrick do while he took care of the sheep? He built a castle, he learned to fly, or he prayed?",
+     "choices": [
+      "He built a castle",
+      "He learned to fly",
+      "He prayed"
+     ],
+     "answer": 2,
+     "why": "Patrick was taken to Ireland as a slave at about sixteen, kept sheep, and prayed a hundred times a day."
+    },
+    {
+     "type": "choice",
+     "q": "Why did Patrick go back to Ireland? To tell the people about Jesus, to find a pot of gold, or to get his sheep?",
+     "choices": [
+      "To tell the people about Jesus",
+      "To find a pot of gold",
+      "To get his sheep"
+     ],
+     "answer": 0,
+     "why": "After six years he was told in his sleep that his ship was ready; later he dreamed the Irish were calling him, and he went back as a bishop."
+    },
+    {
+     "type": "choice",
+     "q": "How many Gods are there? Three, one, or a hundred?",
+     "choices": [
+      "Three",
+      "One",
+      "A hundred"
+     ],
+     "answer": 1,
+     "why": "There is one God in three Persons. The shamrock is told as a story, and only as a picture."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? You can tell a friend about Jesus, too.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The Easter fire on the hill of Slane is told by his old lives; he baptized thousands. Saint Nina brought the faith to Georgia."
+    },
+    {
+     "type": "choice",
+     "q": "Now you're the teacher. What did Patrick teach? Which sentence goes on the board? One sheep in three boats. One God in three Persons. Or, one king in three castles?",
+     "choices": [
+      "One sheep in three boats.",
+      "One God in three Persons.",
+      "One king in three castles."
+     ],
+     "answer": 1,
+     "why": "There is one God in three Persons. The shamrock is told as a story, and only as a picture."
+    }
+   ],
+   "transcript": [
+    "Welcome, dear friends! When Patrick was about sixteen years old, robbers carried him away over the sea, to Ireland. They made him a slave! He was all alone, taking care of sheep, in the rain and the snow. But he remembered God. Patrick wrote,",
+    "“in one day I would pray up to one hundred times” (The Confession of Saint Patrick, 16)",
+    "A hundred times a day! In the woods, and on the mountain, before the sun came up. And he wrote that the love of God grew in him, more and more.",
+    "What did Patrick do while he took care of the sheep? He built a castle, he learned to fly, or he prayed?",
+    "He prayed! After six years, he heard a voice in his sleep. Look, your ship is ready! So he walked two hundred miles to the sea, and at last, he came home to his family. But then he had another dream. The people of Ireland were calling him!",
+    "“We beg you, holy boy, to come and walk again among us.” (The Confession of Saint Patrick, 23)",
+    "These were the people who had made him a slave! But Patrick forgave them. He became a priest, and then a bishop. And he went back, to tell them about Jesus.",
+    "Why did Patrick go back to Ireland? To tell the people about Jesus, to find a pot of gold, or to get his sheep?",
+    "To tell the people about Jesus! There is an old story that Patrick picked a little green plant, called a shamrock. One stem, and three leaves! It helped him talk about the Holy Trinity: the Father, the Son, and the Holy Spirit. The Catechism says,",
+    "“We do not confess three Gods, but one God in three persons” (Catechism 253)",
+    "The shamrock is only a little picture. One leaf is just a piece of the plant. But the Father is truly God, the Son is truly God, and the Holy Spirit is truly God. One God!",
+    "How many Gods are there? Three, one, or a hundred?",
+    "One God! People tell how Patrick lit a great fire on a hill, in the dark, on the night before Easter. They sang that Christ is risen! And he baptized thousands of people. Far away in the East, there was a woman who had been a captive, too. Her name was Saint Nina, and she brought the faith to the land of Georgia. Jesus tells his Church,",
+    "“Go therefore and make disciples of all nations” (Catechism 849)",
+    "Patrick and Nina went to lands far away. But you can start at home! You can be kind, you can forgive, and you can tell a friend about Jesus.",
+    "True or false? You can tell a friend about Jesus, too.",
+    "Now you're the teacher. What did Patrick teach? Which sentence goes on the board? One sheep in three boats. One God in three Persons. Or, one king in three castles?",
+    "Your class learned it! You're a wonderful teacher.",
+    "Let's remember! Three quick questions.",
+    "Great remembering! You finished The Early Church! This week, tell somebody one thing you love about Jesus. God bless you! See you next time!"
+   ],
+   "sources": [
+    {
+     "label": "The Confession of Saint Patrick",
+     "url": "https://www.confessio.ie/etexts/confessio_english"
+    },
+    {
+     "label": "Catholic Encyclopedia: Saint Patrick",
+     "url": "https://www.newadvent.org/cathen/11554a.htm"
+    },
+    {
+     "label": "Catechism of the Catholic Church (the Holy Trinity)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P17.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church (mission)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P29.HTM"
+    },
+    {
+     "label": "Pope Francis, homily in Tbilisi, Georgia, October 1, 2016",
+     "url": "https://www.vatican.va/content/francesco/en/homilies/2016/documents/papa-francesco_20161001_omelia-georgia.html"
+    }
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "id": "saint-john-chrysostom",
+   "title": "Saint John of the Golden Mouth",
+   "lesson3d": "media/studio/2026/12/click-along-dae906.json",
+   "poster": "media/studio/2026/12/poster-de0953.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Who taught John to love God? The emperor, his mother, or a soldier?",
+     "choices": [
+      "The emperor",
+      "His mother",
+      "A soldier"
+     ],
+     "answer": 1,
+     "why": "His father died when he was a baby, and his mother Anthusa brought him up to love God."
+    },
+    {
+     "type": "choice",
+     "q": "What does the name Chrysostom mean? Golden mouth, big boat, or tall tower?",
+     "choices": [
+      "Golden mouth",
+      "Big boat",
+      "Tall tower"
+     ],
+     "answer": 0,
+     "why": "People clapped in church, and his name means golden mouth."
+    },
+    {
+     "type": "choice",
+     "q": "What did John build with the money that he saved? A palace, a ship, or a hospital?",
+     "choices": [
+      "A palace",
+      "A ship",
+      "A hospital"
+     ],
+     "answer": 2,
+     "why": "He built a hospital with the money he saved."
+    },
+    {
+     "type": "choice",
+     "q": "What did John say at the end of his life? Give me gold!, glory be to God for all things!, or i am so angry!?",
+     "choices": [
+      "Give me gold!",
+      "Glory be to God for all things!",
+      "I am so angry!"
+     ],
+     "answer": 1,
+     "why": "His last words."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? A Divine Liturgy is named after Saint John Chrysostom.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "A Divine Liturgy has his name."
+    }
+   ],
+   "transcript": [
+    "Long ago, in the city of Antioch, there lived a boy named John. His father died when John was only a baby. But his mother, Anthusa, loved him very much. She taught John to love God. And she sent him to the best schools in the city!",
+    "Who taught John to love God? The emperor, his mother, or a soldier?",
+    "His mother! When John grew up, he became a priest. And oh, how he could speak! When John talked about God, everyone wanted to listen. Sometimes the people even clapped, right in church! So John got a special name: Chrysostom. That is a Greek word, and it means golden mouth. Was his mouth really made of gold? No! It means that his words were as beautiful as gold.",
+    "What does the name Chrysostom mean? Golden mouth, big boat, or tall tower?",
+    "Golden mouth! Then John became the bishop of a great city by the sea. It was called Constantinople. The bishop there had a lot of money. He could live like a rich man! But John lived a simple life, and he saved the money. Do you know what he did with it? He built a big hospital, for people who were sick!",
+    "What did John build with the money that he saved? A palace, a ship, or a hospital?",
+    "A hospital! John always told the truth, even to the empress. One day, the empress wanted to take the land of a poor widow. John said, Please, be fair to her! And that made the empress very angry. So the emperor sent John far, far away from home.",
+    "Soldiers made him walk and walk, in the hot sun and in the cold rain. But John did not stop loving his people. He wrote them letters, more than two hundred! John grew very tired, and very sick. But do you know what he said, at the very end of his life?",
+    "“Glory be to God for all things!” (Saint John Chrysostom)",
+    "What did John say at the end of his life? Give me gold!, glory be to God for all things!, or i am so angry!?",
+    "Even when life was hard, John thanked God. Now Saint John is with Jesus in heaven. And today, in many Eastern churches, the Divine Liturgy has his name! It is called the Divine Liturgy of Saint John Chrysostom.",
+    "Tap the little lamp to light it!",
+    "Let's remember! Five quick questions.",
+    "Great remembering! In the East, Saint John's feast is November 13. In the West, it is September 13. When you have a good day, or even a hard day, you can pray his words: Glory be to God for all things! Saint John Chrysostom, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "Catholic Encyclopedia: St. John Chrysostom",
+     "url": "https://www.newadvent.org/cathen/08452b.htm"
+    },
+    {
+     "label": "Pope Benedict XVI: General Audience, September 19, 2007",
+     "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2007/documents/hf_ben-xvi_aud_20070919.html"
+    },
+    {
+     "label": "Pope Benedict XVI: General Audience, September 26, 2007",
+     "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2007/documents/hf_ben-xvi_aud_20070926.html"
+    },
+    {
+     "label": "Metropolitan Cantor Institute: The Divine Liturgy",
+     "url": "https://mci.archpitt.org/liturgy/Divine_Liturgy.html"
+    }
+   ],
+   "date": "2026-12-25"
+  },
+  {
+   "id": "saint-dunstan",
+   "title": "Saint Dunstan, Who Made the Bells",
+   "lesson3d": "media/studio/2026/12/click-along-aad969.json",
+   "poster": "media/studio/2026/12/poster-3160d7.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What did Dunstan play? A harp, a drum, or a trumpet?",
+     "choices": [
+      "A harp",
+      "A drum",
+      "A trumpet"
+     ],
+     "answer": 0,
+     "why": "He lived in a tiny room, where he studied, worked with his hands and played the harp."
+    },
+    {
+     "type": "choice",
+     "q": "Where did the king's horse stop? In a river, at the edge of a cliff, or in a barn?",
+     "choices": [
+      "In a river",
+      "At the edge of a cliff",
+      "In a barn"
+     ],
+     "answer": 1,
+     "why": "The king's horse stopped at the edge of the cliff."
+    },
+    {
+     "type": "choice",
+     "q": "What kind of teacher was Dunstan? A sleepy teacher, an angry teacher, or a gentle teacher?",
+     "choices": [
+      "A sleepy teacher",
+      "An angry teacher",
+      "A gentle teacher"
+     ],
+     "answer": 2,
+     "why": "He was a gentle teacher."
+    },
+    {
+     "type": "choice",
+     "q": "What did Dunstan still make when he was the archbishop? Shoes, bells, or boats?",
+     "choices": [
+      "Shoes",
+      "Bells",
+      "Boats"
+     ],
+     "answer": 1,
+     "why": "As archbishop he cared for widows and orphans, crowned King Edgar, and still made bells and organs."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Dunstan stopped making things when he became important.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "As archbishop he cared for widows and orphans, crowned King Edgar, and still made bells and organs."
+    }
+   ],
+   "transcript": [
+    "Long ago, in England, there lived a monk named Dunstan. He built himself a tiny, tiny room beside a church. It was only five feet long! There he prayed, and there he studied. And there he made things! Dunstan could work with metal. He could make bells. And he loved to sing, and to play his harp.",
+    "What did Dunstan play? A harp, a drum, or a trumpet?",
+    "A harp! Now, the king of England was named Edmund. Some people told the king bad things about Dunstan, and the king sent him away. That was not fair! Then one day, the king went out to hunt. He rode fast, chasing a deer. He did not see the cliff ahead! He could not stop his horse! Then the king remembered how he had hurt Dunstan. He said, I will make it right! And the horse stopped, right at the very edge.",
+    "Where did the king's horse stop? In a river, at the edge of a cliff, or in a barn?",
+    "At the edge of a cliff! The king thanked God. He hurried to Dunstan, and he made peace with him. And he made Dunstan the leader of the monks at Glastonbury! Dunstan started a school there. It became the most famous school in England! And even when Dunstan was an old man, he still loved to teach. He was gentle, and the children loved him.",
+    "What kind of teacher was Dunstan? A sleepy teacher, an angry teacher, or a gentle teacher?",
+    "A gentle teacher! Later, Dunstan became a very important man. He was the Archbishop of Canterbury! He took care of widows, and of children with no parents. And he helped to crown a king, named Edgar. But Dunstan never stopped making things. Even when he was the archbishop, he still made bells, and organs to play music! Dunstan worked with his hands, and he did it for God. Saint Paul wrote,",
+    "“Whatever you do, do from the heart, as for the Lord.” (Colossians 3:23)",
+    "What did Dunstan still make when he was the archbishop? Shoes, bells, or boats?",
+    "Bells! Now Saint Dunstan is with Jesus in heaven. And today, church bells still ring. They call us to come and pray!",
+    "Tap the bell to ring it!",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Saint Dunstan's feast is May 19. What can your hands make for God? You can draw a picture. You can play a song. You can help to make dinner! Saint Dunstan, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "Catholic Encyclopedia: St. Dunstan",
+     "url": "https://www.newadvent.org/cathen/05199a.htm"
+    },
+    {
+     "label": "Independent Catholic News: St Dunstan",
+     "url": "https://www.indcatholicnews.com/saint/149"
+    },
+    {
+     "label": "New American Bible (vatican.va): Colossians 3",
+     "url": "https://www.vatican.va/archive/ENG0839/__P10M.HTM"
+    }
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "id": "saint-olga-of-kyiv",
+   "title": "Saint Olga, the Princess Who Prayed",
+   "lesson3d": "media/studio/2026/12/click-along-ca94b3.json",
+   "poster": "media/studio/2026/12/poster-ecebed.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Why did Olga rule the land? Her son was too young, she won a race, or she found a crown?",
+     "choices": [
+      "Her son was too young",
+      "She won a race",
+      "She found a crown"
+     ],
+     "answer": 0,
+     "why": "She ruled for her little son after her husband died."
+    },
+    {
+     "type": "choice",
+     "q": "What was Olga's new name when she was baptized? Lucy, grace, or helen?",
+     "choices": [
+      "Lucy",
+      "Grace",
+      "Helen"
+     ],
+     "answer": 2,
+     "why": "She was the first ruler of her land to become a Christian, and she was baptized Helen."
+    },
+    {
+     "type": "choice",
+     "q": "What did Olga do when her son said no? She kept on praying, she ran away, or she built a wall?",
+     "choices": [
+      "She kept on praying",
+      "She ran away",
+      "She built a wall"
+     ],
+     "answer": 0,
+     "why": "She asked her son to become a Christian, and he said no."
+    },
+    {
+     "type": "choice",
+     "q": "Who called the people to the river to be baptized? A fisherman, olga's grandson, Vladimir, or the king of England?",
+     "choices": [
+      "A fisherman",
+      "Olga's grandson, Vladimir",
+      "The king of England"
+     ],
+     "answer": 1,
+     "why": "Her grandson Vladimir had the people of Kyiv baptized in the river."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? God forgot about Olga's prayers.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Her grandson Vladimir had the people of Kyiv baptized in the river."
+    }
+   ],
+   "transcript": [
+    "Long ago, in the city of Kyiv, high above a great river, there lived a princess named Olga. When her husband died, their son was only a little boy. He was too young to rule! So Olga ruled the whole land for him. Olga was strong, and she was smart. But she could be hard and fierce, too. She did not know Jesus yet.",
+    "Why did Olga rule the land? Her son was too young, she won a race, or she found a crown?",
+    "Her son was too young! Now, some people in Kyiv were Christians. Olga saw how they lived, and she wanted to know their God. So she listened to a bishop teach about Jesus. An old book says that she listened like a sponge that soaks up water! And Princess Olga was baptized. She was given a new name, too... Helen! Like the great Saint Helen!",
+    "What was Olga's new name when she was baptized? Lucy, grace, or helen?",
+    "Helen! Olga was the first ruler of her land to become a Christian! She was so happy. She said to her son, Come and know Jesus, too! But her son shook his head, and said, No! That made Olga sad. But she did not stop loving him. And she did not stop praying for her people. She said,",
+    "“God's will be done!” (Saint Olga)",
+    "She asked God to turn the hearts of all her people to him, just as he had turned hers.",
+    "What did Olga do when her son said no? She kept on praying, she ran away, or she built a wall?",
+    "She kept on praying! When Olga died, most of her people still did not know Jesus. But God did not forget her prayers. Olga had a grandson, named Vladimir. He grew up, and he became the prince. And he was baptized, too! Then Vladimir called his people to the river. And so many of them were baptized, all together! God answered Olga's prayer.",
+    "Who called the people to the river to be baptized? A fisherman, olga's grandson, Vladimir, or the king of England?",
+    "Olga's grandson! Now Saint Olga is with Jesus in heaven. And Saint Vladimir is there, too! Today, many families have an icon of Saint Olga, and they ask her to pray for them.",
+    "Tap the little lamp to light it!",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Saint Olga's feast is July 11. Is there someone you love who does not know Jesus yet? You can pray for them every day, just like Olga. Saint Olga, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "OCA: Blessed Great Princess Olga (in Holy Baptism Helen)",
+     "url": "https://www.oca.org/saints/all-lives/2026/07/11"
+    },
+    {
+     "label": "Internet Encyclopedia of Ukraine: Olha, Princess",
+     "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CO%5CL%5COlhaPrincess.htm"
+    },
+    {
+     "label": "Internet Encyclopedia of Ukraine: Volodymyr the Great",
+     "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CV%5CO%5CVolodymyrtheGreat.htm"
+    },
+    {
+     "label": "Metropolitan Cantor Institute: Menaion, July 11",
+     "url": "https://mci.archpitt.org/menaion/07-11.html"
+    }
+   ],
+   "date": "2026-12-25"
+  },
+  {
+   "id": "history-benedict-3d",
+   "title": "Saint Benedict and the Monks",
+   "lesson3d": "media/studio/2026/12/click-along-213a9f.json",
+   "poster": "media/studio/2026/12/poster-97cb94.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "How did Benedict know it was time to eat? A bell rang, a lion roared, or he got a phone call?",
+     "choices": [
+      "A bell rang",
+      "A lion roared",
+      "He got a phone call"
+     ],
+     "answer": 0,
+     "why": "Benedict left the schools of Rome and lived in a cave; Romanus let down bread on a rope with a little bell."
+    },
+    {
+     "type": "choice",
+     "q": "What did the monks do every day? They slept all day, they prayed and worked, or they watched cartoons?",
+     "choices": [
+      "They slept all day",
+      "They prayed and worked",
+      "They watched cartoons"
+     ],
+     "answer": 1,
+     "why": "At Monte Cassino he wrote a Rule for his monks: prayer by day and night, and work."
+    },
+    {
+     "type": "choice",
+     "q": "When a visitor came, who did the monks welcome? A king, a clown, or Jesus?",
+     "choices": [
+      "A king with a golden crown",
+      "A clown",
+      "Jesus"
+     ],
+     "answer": 2,
+     "why": "Guests are received like Christ: their feet are washed, and the poor and travelers get the greatest care."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Scholastica prayed, and then the rain came down.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Once a year he met his sister Scholastica; she prayed, a storm came, and he stayed all night."
+    },
+    {
+     "type": "choice",
+     "q": "Now you're the teacher. Which sentence goes on the board? Eat and sleep. Pray and work. Or, run and hide?",
+     "choices": [
+      "Eat and sleep.",
+      "Pray and work.",
+      "Run and hide."
+     ],
+     "answer": 1,
+     "why": "At Monte Cassino he wrote a Rule for his monks: prayer by day and night, and work."
+    }
+   ],
+   "transcript": [
+    "Welcome, dear friends! About fifteen hundred years ago, there was a young man named Benedict. He went to school in the big city of Rome. But many people there were forgetting God. So he left, and he lived alone in a mountain cave, to pray. How did he eat? A kind monk named Romanus let down bread on a long rope, with a little bell! The bell rang, and Benedict knew it was time to eat! Later, Benedict wrote,",
+    "“incline the ear of your heart.” (The Rule of Saint Benedict, Prologue)",
+    "That means, listen to God with love!",
+    "How did Benedict know it was time to eat? A bell rang, a lion roared, or he got a phone call?",
+    "A bell rang! Soon many monks came to live with Benedict. So he built a monastery on a mountain, called Monte Cassino. He wrote a Rule, a little book that tells monks how to live together. They prayed many times a day, even at night! And they worked. They planted gardens, and they baked bread. Later, monks copied whole Bibles by hand. One page takes me all day. My hand gets tired, but my heart is so happy! The Church still tells us,",
+    "“Pray and work.” (Catechism 2834)",
+    "Work can be a prayer too, when we do it with love. Even cleaning up your toys!",
+    "What did the monks do every day? They slept all day, they prayed and worked, or they watched cartoons?",
+    "They prayed and worked! And when a visitor knocked on the door? The monks opened it with joy! They washed the visitor's feet, and gave him food and a bed. Benedict's Rule says to take the best care of poor people and travelers, because",
+    "“it is especially in them that Christ is received” (The Rule of Saint Benedict, 53)",
+    "When we welcome somebody, we welcome Jesus!",
+    "When a visitor came, who did the monks welcome? A king, a clown, or Jesus?",
+    "Benedict's sister was Saint Scholastica, and she loved Jesus too. Once a year they met, and talked about God all day. One evening, she said, Please stay! Let's talk about heaven until the morning. But Benedict said, I have to go home. So Scholastica folded her hands, bowed her head, and prayed. The sky was clear. Not one cloud! And suddenly, boom! Thunder and rain! So much rain that Benedict couldn't go home! And they talked about God until the sun came up. The Bible says,",
+    "“God is love.” (1 John 4:8)",
+    "God heard her loving prayer! Today there are Benedictine monks and nuns all over the world. And in the East, many learn from Saint Basil. They all pray and work.",
+    "True or false? Scholastica prayed, and then the rain came down.",
+    "Now you're the teacher. Which sentence goes on the board? Eat and sleep. Pray and work. Or, run and hide?",
+    "Your class learned it! You're a wonderful teacher.",
+    "Let's remember! Three quick questions.",
+    "Great remembering! This week, before you help at home, say a little prayer first. God bless you! See you next time!"
+   ],
+   "sources": [
+    {
+     "label": "Saint Benedict's Rule for Monasteries (tr. Leonard Doyle)",
+     "url": "https://www.gutenberg.org/cache/epub/50040/pg50040.txt"
+    },
+    {
+     "label": "Saint Gregory the Great, Dialogues, book 2",
+     "url": "https://www.tertullian.org/fathers/gregory_02_dialogues_book2.htm"
+    },
+    {
+     "label": "Catechism of the Catholic Church (Give us this day our daily bread)",
+     "url": "https://www.vatican.va/archive/ENG0015/__PAA.HTM"
+    },
+    {
+     "label": "Catholic Encyclopedia: Saint Benedict of Nursia",
+     "url": "https://www.newadvent.org/cathen/02467b.htm"
+    },
+    {
+     "label": "The Bible (NABRE): 1 John 4",
+     "url": "https://bible.usccb.org/bible/1john/4"
+    }
+   ],
+   "date": "2026-12-25"
+  },
+  {
+   "id": "history-hagia-sophia-3d",
+   "title": "Hagia Sophia",
+   "lesson3d": "media/studio/2026/12/click-along-0dc5de.json",
+   "poster": "media/studio/2026/12/poster-e6df18.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What does Hagia Sophia mean? Big Building, Sunny City, or Holy Wisdom?",
+     "choices": [
+      "Big Building",
+      "Sunny City",
+      "Holy Wisdom"
+     ],
+     "answer": 2,
+     "why": "The emperor Justinian built Hagia Sophia, which means Holy Wisdom, in Constantinople; Christ is the wisdom of God."
+    },
+    {
+     "type": "choice",
+     "q": "What was all around the dome? Forty windows, forty ladders, or forty birds?",
+     "choices": [
+      "Forty windows",
+      "Forty ladders",
+      "Forty birds"
+     ],
+     "answer": 0,
+     "why": "It was built in less than six years and consecrated on December 27, 537; the dome has forty windows and looks as if it floats on light."
+    },
+    {
+     "type": "choice",
+     "q": "What did the men from Kyiv say? Too dark, like heaven on earth, or smells like soup?",
+     "choices": [
+      "Too dark",
+      "Like heaven on earth",
+      "Smells like soup"
+     ],
+     "answer": 1,
+     "why": "The men sent by Prince Vladimir (Volodymyr) of Kyiv said they did not know whether they were in heaven or on earth."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? God lives in his people.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "It is a mosque today and its old mosaics can still be seen; God's people are his temple."
+    },
+    {
+     "type": "choice",
+     "q": "Now you're the teacher. What did we learn from Hagia Sophia? Which sentence goes on the board? Domes are for birds. Church shows us heaven. Or, church is for naps?",
+     "choices": [
+      "Domes are for birds.",
+      "Church shows us heaven.",
+      "Church is for naps."
+     ],
+     "answer": 1,
+     "why": "The men sent by Prince Vladimir (Volodymyr) of Kyiv said they did not know whether they were in heaven or on earth."
+    }
+   ],
+   "transcript": [
+    "Welcome, dear friends! Today we're going to Constantinople, the great city of the East. Fifteen hundred years ago, the emperor there was Justinian. The big church of the city had burned down. So Justinian said, Let's build a new one, the most beautiful church in the world! They named it Hagia Sophia. That's Greek for Holy Wisdom. And do you know who the Wisdom of God is? The Bible says it is",
+    "“Christ the power of God and the wisdom of God” (1 Corinthians 1:24)",
+    "Holy Wisdom is Jesus! So the great church was named for him.",
+    "What does Hagia Sophia mean? Big Building, Sunny City, or Holy Wisdom?",
+    "Holy Wisdom! Thousands of builders came to help. They brought green stone, white stone, and purple stone from far away. And on top, they put a giant dome, round like the sky, with forty windows all around it. In less than six years, it was done! Two days after Christmas, everybody came in, singing. The sun shone through the windows, and the dome looked like it was floating on light! The Church teaches that holy art",
+    "“draws man to adoration, to prayer, and to the love of God” (Catechism 2502)",
+    "Beautiful churches help us look up, and think of God, and pray.",
+    "What was all around the dome? Forty windows, forty ladders, or forty birds?",
+    "Forty windows! But the best part was what happened inside. The Divine Liturgy! Candles, incense, singing, and Jesus himself, in Holy Communion. About a thousand years ago, Prince Vladimir of Kyiv sent some men to see how other people pray to God. When they came to Hagia Sophia, they were so amazed! They went home and said,",
+    "“we did not know whether we were in heaven or on earth.” (Christ – Our Pascha 610)",
+    "That's why Byzantine churches today have a dome too, and gold, and icons. At church, heaven comes close to us!",
+    "What did the men from Kyiv say? Too dark, like heaven on earth, or smells like soup?",
+    "Like heaven on earth! Hagia Sophia is still standing today, in Istanbul. It isn't a church any more. For a long time, it has mostly been a mosque, where Muslims pray. But up on the walls, there are still old pictures made of tiny gold stones, of Jesus, and of his Mother, the Virgin Mary. But God has another temple, and nobody needs stones to build it. Saint Paul wrote,",
+    "“Do you not know that you are God's temple and that God's Spirit dwells in you?” (1 Corinthians 3:16)",
+    "That means you! God lives in his people. So be kind, and pray, and let the light in, like forty windows!",
+    "True or false? God lives in his people.",
+    "Now you're the teacher. What did we learn from Hagia Sophia? Which sentence goes on the board? Domes are for birds. Church shows us heaven. Or, church is for naps?",
+    "Your class learned it! You're a wonderful teacher.",
+    "Let's remember! Three quick questions.",
+    "Great remembering! This week, look around your church, and find the most beautiful thing. Then say thank you to God for it. God bless you! See you next time!"
+   ],
+   "sources": [
+    {
+     "label": "Catholic Encyclopedia: Justinian I",
+     "url": "https://www.newadvent.org/cathen/08578b.htm"
+    },
+    {
+     "label": "1 Corinthians 1",
+     "url": "https://bible.usccb.org/bible/1corinthians/1"
+    },
+    {
+     "label": "Catechism of the Catholic Church (truth, beauty, and sacred art)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P8N.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    }
+   ],
+   "date": "2026-12-25"
+  },
+  {
+   "id": "history-gregory-3d",
+   "title": "Pope Saint Gregory the Great",
+   "lesson3d": "media/studio/2026/12/click-along-fc1eea.json",
+   "poster": "media/studio/2026/12/poster-f6c0d3.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What did Gregory turn his big house into? A monastery, a zoo, or a big candy store?",
+     "choices": [
+      "A monastery",
+      "A zoo",
+      "A big candy store"
+     ],
+     "answer": 0,
+     "why": "Gregory was prefect of Rome, gave his wealth away, made his house a monastery and became a monk; what we give the poor is theirs."
+    },
+    {
+     "type": "choice",
+     "q": "What did Pope Gregory call himself? The Big Boss, the servant of the servants of God, or Gregory the Fancy?",
+     "choices": [
+      "The Big Boss",
+      "The servant of the servants of God",
+      "Gregory the Fancy"
+     ],
+     "answer": 1,
+     "why": "He was made pope against his wish and called himself the servant of the servants of God."
+    },
+    {
+     "type": "choice",
+     "q": "What is Gregorian chant? A silly dance, a soup, or beautiful old singing?",
+     "choices": [
+      "A silly dance",
+      "A soup",
+      "Beautiful old singing"
+     ],
+     "answer": 2,
+     "why": "Gregorian chant is named after him; the East remembers him at the Presanctified Liturgy."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Pope Gregory sent monks to England.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The old story of the boys from Britain in the market; he sent Augustine (of Canterbury) and about forty others, who came to King Ethelbert with a silver cross, singing."
+    },
+    {
+     "type": "choice",
+     "q": "Now you're the teacher. What did Pope Gregory show us? Which sentence goes on the board? Great people boss. Great people serve. Or, great people hide?",
+     "choices": [
+      "Great people boss.",
+      "Great people serve.",
+      "Great people hide."
+     ],
+     "answer": 1,
+     "why": "He was made pope against his wish and called himself the servant of the servants of God."
+    }
+   ],
+   "transcript": [
+    "Welcome, dear friends! This is Gregory. He was a rich and important ruler of the city of Rome. He wore silk and shiny jewels! But Gregory wanted to give his life to God. So he gave his money to the poor, turned his big house into a monastery, and became a monk. Later, he wrote,",
+    "“When we attend to the needs of those in want, we give them what is theirs” (Saint Gregory (Catechism 2446))",
+    "God gives us good things so that we can share them. Sharing isn't just being nice. It's being fair!",
+    "What did Gregory turn his big house into? A monastery, a zoo, or a big candy store?",
+    "Then the pope died, and everybody wanted Gregory to be the next pope. He didn't want to! He loved his quiet monastery. But he said yes to God. The pope is the bishop of Rome, and he takes care of the whole Church, like Saint Peter did. Do you know what Gregory called himself?",
+    "“the servant of the servants of God” (Pope Saint Gregory, in a letter)",
+    "Jesus said that whoever wants to be great must serve. And popes still use that name today!",
+    "What did Pope Gregory call himself? The Big Boss, the servant of the servants of God, or Gregory the Fancy?",
+    "Gregory loved to hear the Church pray and sing. There is a beautiful old kind of singing, with only voices. It's called Gregorian chant, and it's named after him! And in the East, when Byzantine Catholics pray the Presanctified Liturgy in Great Lent, they remember Saint Gregory too. East and West both love him! The Catechism says,",
+    "“He who sings prays twice.” (Catechism 1156)",
+    "So sing at church! Even if you're a little bit squeaky.",
+    "What is Gregorian chant? A silly dance, a soup, or beautiful old singing?",
+    "Beautiful old singing! People have long told this story. One day at the market, Gregory saw some boys with yellow hair. They had been taken far from home, and people were selling them. That was very wrong, and Gregory was sad. He asked, Where are they from? They are Angles, somebody said. Angles? They look like angels! Do they know about Jesus? No, they didn't. Gregory never forgot them. When he was pope, he sent another Augustine, a monk, and about forty others, all the way to England! They walked to meet the king, singing, and carrying a silver cross. They told everybody about Jesus, because Jesus said,",
+    "“make disciples of all nations” (Matthew 28:19)",
+    "The king was baptized, and so were many, many people. All because Gregory cared about some boys at the market.",
+    "True or false? Pope Gregory sent monks to England.",
+    "Now you're the teacher. What did Pope Gregory show us? Which sentence goes on the board? Great people boss. Great people serve. Or, great people hide?",
+    "Your class learned it! You're a wonderful teacher.",
+    "Let's remember! Three quick questions.",
+    "Great remembering! This week, be a servant like Gregory. Do one kind job at home before anybody asks you! God bless you! See you next time!"
+   ],
+   "sources": [
+    {
+     "label": "Catholic Encyclopedia: Pope Saint Gregory the Great",
+     "url": "https://www.newadvent.org/cathen/06780a.htm"
+    },
+    {
+     "label": "Catechism of the Catholic Church (love for the poor)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P8F.HTM"
+    },
+    {
+     "label": "Saint Bede, Ecclesiastical History of England",
+     "url": "https://www.gutenberg.org/cache/epub/38326/pg38326.txt"
+    },
+    {
+     "label": "Catechism of the Catholic Church (singing and music)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P38.HTM"
+    },
+    {
+     "label": "The Liturgy of the Presanctified Gifts, of Saint Gregory Dialogos",
+     "url": "https://www.stvolodymyr.ca/presanctified-gifts"
+    },
+    {
+     "label": "Catechism of the Catholic Church (mission)",
+     "url": "https://www.vatican.va/archive/ENG0015/__P29.HTM"
+    }
+   ],
+   "date": "2026-12-25"
   }
  ],
  "songs": [

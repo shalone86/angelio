@@ -549,6 +549,20 @@
         g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.16, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t0 + 1.6);
         o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 1.7);
       });
+      // a little bell shaken on its rope (`ring: true` at any words; `ring: 3` swings; his note, Dec 24): each swing strikes both sides
+      if (cue.ring) for (let n = 0; n < (cue.ring === true ? 3 : cue.ring) * 2; n++) for (const [m, v, d] of [[1, 0.11, 0.9], [2.41, 0.06, 0.55], [2.76, 0.05, 0.6], [5.1, 0.03, 0.22], [7.3, 0.015, 0.1]]) {
+        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t + n * 0.19 + (n % 2) * 0.03, l = v * (n % 2 ? 0.7 : 1);
+        o.type = "sine"; o.frequency.value = 1760 * m * (n % 2 ? 1.012 : 1);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(l, t0 + 0.002); g.gain.exponentialRampToValueAtTime(0.0003, t0 + d);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.05);
+      }
+      // a church bell (`sound: bell` on a tap; his note, Dec 24): the strike, then its own notes dying away one after another, the low hum last
+      if (cue.toll) for (const [m, v, d] of [[0.5, 0.1, 5], [1, 0.15, 4], [1.19, 0.1, 3.2], [1.5, 0.06, 2.4], [2, 0.12, 2.2], [2.52, 0.05, 1.3], [2.67, 0.05, 1.1], [3.01, 0.06, 0.9], [4.1, 0.05, 0.5], [5.4, 0.03, 0.25]]) for (const beat of [0, 1.4]) {
+        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t + beat, l = v * (beat ? 0.55 : 1);
+        o.type = "sine"; o.frequency.value = 392 * m * (beat ? 1.001 : 1);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(l, t0 + 0.004); g.gain.exponentialRampToValueAtTime(0.0003, t0 + d);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.05);
+      }
       if (cue.write) {                                                  // chalk on the board, a scratch per few letters
         const dur = cue.text.length / 22, noise = off.createBuffer(1, SR * 0.08, SR), d = noise.getChannelData(0);
         for (let i = 0; i < d.length; i++) d[i] = (hashStr("n" + i) * 2 - 1);

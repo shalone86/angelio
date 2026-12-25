@@ -200,12 +200,12 @@ sections:
 
   - id: hung
     say: >-
-      There he is! Jesus, born in Bethlehem. Mary and Joseph kneel beside the manger, and the star shines over him.
+      There he is! Jesus, born in Bethlehem. The Virgin Mary and Joseph kneel beside the manger, and the star shines over him.
       He is the new branch from Jesse's stump. The whole story leads to him.
     cues:
       - { at: 0, camera: tree, dad: wave, kid: stand }
       - { at: born in Bethlehem, go: bethlehem, camera: nativity, light: sky.glory }
-      - { at: Mary and Joseph, camera: holy-family, mary: kneel, joseph: kneel }
+      - { at: the Virgin Mary and Joseph, camera: holy-family, mary: kneel, joseph: kneel }
       - { at: the star, camera: star }
       - { at: new branch, camera: nativity }
       - { at: whole story, go: home, camera: tree }

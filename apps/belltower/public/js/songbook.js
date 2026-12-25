@@ -3,6 +3,7 @@
 // It sings every verse (hymns.js versesOf), in English or another language the hymn comes in.
 import { HYMNS, notesOf, wordsOf, syllables, versesOf, languagesOf, LANG_NAMES } from "./hymns.js";
 import { colorOf, nameOf, staffPos } from "./notes.js";
+import { churchYear } from "./church.js";
 import * as A from "./audio.js";
 import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS } from "./sung.js";
 
@@ -31,6 +32,8 @@ export const looksFor = (hymn) => LOOKS.filter((l) => l.id !== "book" || !!KEYS[
 export const KEYS = {
   C: { step: 0, semi: 0, sharps: [], flats: [] },
   D: { step: 1, semi: 2, sharps: [8, 5], flats: [] },
+  Eb: { step: 2, semi: 3, sharps: [], flats: [4, 7, 3] },
+  E: { step: 2, semi: 4, sharps: [8, 5, 9, 6], flats: [] },
   F: { step: 3, semi: 5, sharps: [], flats: [4] },
   G: { step: 4, semi: 7, sharps: [8], flats: [] },
   Bb: { step: 6, semi: 10, sharps: [], flats: [4, 7] },
@@ -75,6 +78,27 @@ const hasWords = (h) => !!h.lines?.length && (h.lines.some((l) => l.w) || h.line
 export const singableHymns = () => HYMNS.filter((h) => hasWords(h)
   && !(h.part && HYMNS.some((o) => o !== h && !o.part && o.title === h.title && hasWords(o))));
 
+/** The Songbook's sections, in order; the season's own comes first (shelvesFor). Christmas carols come up all through Advent. */
+export const SHELVES = [
+  { id: "christmas", title: "🎄 Christmas Carols", first: ["advent", "christmas"] },
+  { id: "advent", title: "🕯️ Advent", first: ["advent"] },
+  { id: "lent", title: "✝️ Lent and Holy Week", first: ["lent", "holy-week"] },
+  { id: "easter", title: "🌅 Easter and Pentecost", first: ["easter", "pentecost"] },
+  { id: "echo", title: "🗣️ Sing and Echo" },
+  { id: "hymns", title: "⛪ Hymns" },
+  { id: "eastern", title: "🎶 Divine Liturgy and Eastern Chant" },
+  { id: "spiritual", title: "🙌 Spirituals" },
+];
+const SHELF_OF_SEASON = { christmas: "christmas", advent: "advent", lent: "lent", "holy-week": "lent", easter: "easter", pascha: "easter", pentecost: "easter" };
+/** The one section a hymn sits in. */
+export const shelfOf = (h) => h.shelf ?? (h.catechism ? "echo" : SHELF_OF_SEASON[h.seasons?.[0]] ?? (h.eastern ? "eastern" : h.spiritual ? "spiritual" : "hymns"));
+/** The sections with their hymns, for a church season (church.js churchYear id): the season's first, empty ones left out. */
+export function shelvesFor(seasonId, list = singableHymns()) {
+  const now = (s) => !!s.first?.includes(seasonId);
+  return [...SHELVES.filter(now), ...SHELVES.filter((s) => !s.first), ...SHELVES.filter((s) => s.first && !now(s))]
+    .map((s) => ({ ...s, hymns: list.filter((h) => shelfOf(h) === s.id) })).filter((s) => s.hymns.length);
+}
+
 /** Beats of quiet between two verses. */
 export const VERSE_GAP = 2;
 
@@ -94,6 +118,9 @@ export function noteWords(line) {
     return more ? `${s.syl}-` : s.syl;
   });
 }
+
+/** Whose turn a call-and-echo line is (hymns.js `turn`): the words on its badge. */
+export const TURNS = { call: "🎤 Leader", echo: "🙌 Echo" };
 
 /** Flatten a hymn (every verse, in one language) into a monotonic timeline of notes aligned with their lyric words. */
 export function buildTrack(hymn, speed = 0.78, lang = "en") {
@@ -124,6 +151,7 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
       t0: t,
       t1: t + dur,
       line: n.line,
+      turn: lines[n.line].turn ?? "",
       verse: Math.floor(n.line / perVerse),
       wordIdx,
       text: wordIdx >= 0 ? lineWords[wordIdx].text : "",
@@ -136,7 +164,9 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
     });
     t += dur;
   }
-  return { events, words, verses: verses.length, perVerse, totalSec: t, beatSec };
+  const labels = lines.map((l) => l.label ?? ""); // small headings over a line ("Tone 4")
+  const turns = lines.map((l) => l.turn ?? ""); // "call", "echo" or nothing
+  return { events, words, labels, turns, verses: verses.length, perVerse, totalSec: t, beatSec };
 }
 
 /** Where one line of the track starts and ends (seconds), for "repeat a line"; null when the line has no notes. */
@@ -156,27 +186,30 @@ const SEASON_TAG = {
 };
 
 /** Render either the Songbook shelf (#/songs) or the interactive Sing-Along view (#/songs/:id). Returns cleanup(). */
-export function mountSongbook(app, hymnId = "") {
+export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
   const list = singableHymns();
   if (!hymnId) {
-    app.innerHTML = `
-      <section class="songbook">
-        <h1>🎵 The Bell Songbook</h1>
-        <p class="muted">Pick any hymn to sing along — notes and words glide across with no timer and no score.</p>
-        <div class="songbook-grid">
-          ${list.map((h) => {
+    const shelves = shelvesFor(seasonId, list);
+    const songCard = (h) => {
             const firstLine = wordsOf(h.lines.find((l) => l.w) ?? {}).map((w) => w.text).join(" ");
-            const tag = h.carol ? "⭐ Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
+            const tag = h.catechism ? "🗣️ Sing and echo" : h.carol ? "⭐ Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : h.spiritual ? "🙌 Spiritual" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
             return `<a class="song-card card" href="#/songs/${h.id}">
               <span class="song-tag">${tag}</span>
               <b>${esc(h.title)}</b>
               <span class="muted small song-preview">${esc(firstLine)}…</span>
               <span class="daily-cta">Sing along →</span>
             </a>`;
-          }).join("")}
-        </div>
+    };
+    app.innerHTML = `
+      <section class="songbook">
+        <h1>🎵 The Bell Songbook</h1>
+        <p class="muted">Pick any hymn to sing along — notes and words glide across with no timer and no score.</p>
+        <div class="songbook-jump">${shelves.map((s) => `<button type="button" class="sing-pill" data-jump="${s.id}">${s.title}</button>`).join("")}</div>
+        ${shelves.map((s) => `<h2 class="songbook-shelf" id="shelf-${s.id}">${s.title}</h2>
+        <div class="songbook-grid">${s.hymns.map(songCard).join("")}</div>`).join("")}
         <p class="center">${fromWatch() ? `<a class="btn" href="${WATCH}">◀ Back to Watch &amp; Sing</a>` : `<a class="btn" href="#/menu">🏠 Back to the tower</a>`}</p>
       </section>`;
+    app.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => app.querySelector(`#shelf-${b.dataset.jump}`)?.scrollIntoView({ behavior: "smooth", block: "start" })));
     return () => {};
   }
 
@@ -207,7 +240,9 @@ export function mountSongbook(app, hymnId = "") {
     const pct = 54 - (pos - 3) * 4.2;
     return Math.max(14, Math.min(72, pct));
   };
-  const PX_PER_SEC = 115;
+  // How fast the ribbon glides. A call-and-echo song is quick, so its notes sit far enough apart for its longest words.
+  const perBeat = Math.min(190, Math.max(...track.events.map((e) => (e.syl.length * 12.5 + 14) / e.beats)));
+  const pxPerSec = () => (track.turns.some(Boolean) ? Math.max(115, perBeat / track.beatSec) : 115);
 
   app.innerHTML = `
     <section class="sing-stage">
@@ -260,7 +295,7 @@ export function mountSongbook(app, hymnId = "") {
   const lyricsEl = app.querySelector("[data-lyrics]");
   let lyricSpans = [];
   let lyricVerses = [];
-  let shownVerse = -1;
+  let shownVerse = -1, shownLine = -1;
 
   // The words, verse by verse; the verse being sung stays in view.
   const buildLyrics = () => {
@@ -269,7 +304,9 @@ export function mountSongbook(app, hymnId = "") {
       ${many ? `<p class="sing-vnum">Verse ${v + 1}</p>` : ""}
       ${track.words.slice(v * track.perVerse, (v + 1) * track.perVerse).map((line, i) => {
         const li = v * track.perVerse + i;
-        return `<p role="button" tabindex="0" data-line="${li}" aria-pressed="false">${line.map((w, wi) => `<span data-lw="${li}-${wi}">${esc(w.text)}</span>`).join(" ")}</p>`;
+        const label = track.labels[li] ? `<p class="sing-vnum">${esc(track.labels[li])}</p>` : "";
+        const turn = track.turns[li];
+        return `${label}<p role="button" tabindex="0" data-line="${li}" aria-pressed="false"${turn ? ` class="turn-${turn}"` : ""}>${turn ? `<em class="sing-turn">${TURNS[turn]}</em> ` : ""}${line.map((w, wi) => `<span data-lw="${li}-${wi}">${esc(w.text)}</span>`).join(" ")}</p>`;
       }).join("")}
     </div>`).join("");
     lyricSpans = [...lyricsEl.querySelectorAll("[data-lw]")];
@@ -293,10 +330,20 @@ export function mountSongbook(app, hymnId = "") {
     laneEl.innerHTML = "";
     noteEls = [];
     ribbonWordEls = [];
+    let turnLine = -1;
     for (const ev of track.events) {
+      if (ev.turn && ev.line !== turnLine) {
+        // Call and echo: whose turn it is rides along over the line's first note.
+        turnLine = ev.line;
+        const who = document.createElement("span");
+        who.className = `sing-turn on-lane turn-${ev.turn}`;
+        who.style.left = `${ev.t0 * pxPerSec()}px`;
+        who.textContent = TURNS[ev.turn];
+        laneEl.append(who);
+      }
       if (ev.d !== null) {
-        const x = ev.t0 * PX_PER_SEC;
-        const w = Math.max(30, (ev.t1 - ev.t0) * PX_PER_SEC - 6);
+        const x = ev.t0 * pxPerSec();
+        const w = Math.max(30, (ev.t1 - ev.t0) * pxPerSec() - 6);
         const dot = document.createElement("div");
         dot.className = "sing-note";
         dot.style.left = `${x}px`;
@@ -325,7 +372,7 @@ export function mountSongbook(app, hymnId = "") {
         // One syllable under each note. It lights with its own note; a line that lights up whole keeps its one label.
         const wEl = document.createElement("span");
         wEl.className = ev.syl === HOLD ? "sing-rword hold" : "sing-rword";
-        wEl.style.left = `${ev.t0 * PX_PER_SEC}px`;
+        wEl.style.left = `${ev.t0 * pxPerSec()}px`;
         wEl.dataset.key = `${ev.line}-${ev.wordIdx}`;
         wEl.textContent = ev.syl;
         laneEl.append(wEl);
@@ -340,11 +387,17 @@ export function mountSongbook(app, hymnId = "") {
     const span = loopSpan();
     const now = span ? Math.min(curTime, span.t1 - 0.05) : curTime;
     const playX = (ribbonEl.clientWidth || 360) * 0.24;
-    laneEl.style.transform = `translate3d(${playX - now * PX_PER_SEC}px, 0, 0)`;
+    laneEl.style.transform = `translate3d(${playX - now * pxPerSec()}px, 0, 0)`;
     let activeKey = "";
     let activeNote = "";
-    let verse = 0;
-    for (const ev of track.events) { if (ev.t0 > now) break; verse = ev.verse; }
+    let verse = 0, line = 0;
+    for (const ev of track.events) { if (ev.t0 > now) break; verse = ev.verse; line = ev.line; }
+    if (track.turns[line] && line !== shownLine) {
+      // Call and echo: many short lines, so the words follow line by line.
+      const p = lyricsEl.querySelector(`[data-line="${line}"]`);
+      if (p && (now > 0 || shownLine > 0)) lyricsEl.scrollTo?.({ top: Math.max(0, p.offsetTop - lyricsEl.clientHeight / 3), behavior: "smooth" });
+      shownLine = line;
+    }
     if (verse !== shownVerse) {
       shownVerse = verse;
       lyricVerses.forEach((el, v) => el.classList.toggle("now", v === verse));
@@ -393,7 +446,8 @@ export function mountSongbook(app, hymnId = "") {
       if (ev.d == null || ev.t0 < curTime - 0.05) continue;
       if (loopLine >= 0 && ev.line !== loopLine) continue;
       const at = audioZero + ev.t0;
-      const tonic = moved() ? 261.63 * 2 ** (moved().semis / 12) : undefined;
+      const base = 261.63 / (ev.turn === "call" ? 2 : 1); // the leader's call sounds an octave lower than the kids' echo
+      const tonic = moved() || ev.turn === "call" ? base * 2 ** ((moved()?.semis ?? 0) / 12) : undefined;
       if (voice === "choir") A.sing(ev.d, { at, dur: Math.max(0.18, (ev.t1 - ev.t0) * 0.92), vol: 0.78, tonic });
       else A.ring(ev.d, { at, vol: 0.58, tonic });
     }

@@ -44,7 +44,7 @@ stage:
       set: healing-shore
       cast:
         jesus-s: { body: man-beard, figure: jesus-bless, mark: healer, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        ill-1: { body: man-beard, figure: joseph-asleep, mark: on-mat, recolor: { "#b8863b": "#6a7a8a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        ill-1: { body: man-beard, figure: joseph-asleep, eyes: normal, mark: on-mat, recolor: { "#b8863b": "#6a7a8a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
         up-1: { body: man-beard, figure: joseph-idle, mark: up-2, hidden: true, recolor: { "#b8863b": "#6a7a8a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
         n1: { body: woman, figure: naomi-idle, mark: near-1, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#d8a878" } }
         n2: { body: man, figure: peter-fisherman-idle, mark: near-2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
@@ -57,7 +57,7 @@ stage:
       cast:
         pet: { body: man, figure: peter-fisherman-idle, mark: anointer, pose: hold-one, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         and-2: { body: man, figure: andrew-fisherman-idle, mark: near-5, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
-        ill-2: { body: man-beard, figure: joseph-asleep, mark: on-mat, recolor: { "#b8863b": "#a86a3a", "#3f6b4a": "#e8d8b0" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        ill-2: { body: man-beard, figure: joseph-asleep, eyes: normal, mark: on-mat, recolor: { "#b8863b": "#a86a3a", "#3f6b4a": "#e8d8b0" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         o1: { body: woman, figure: woman-veil-idle, mark: near-3, pose: pray-standing, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
         o2: { body: child-girl, figure: manna-girl-idle, mark: near-4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
         o3: { body: man-beard, figure: joseph-idle, mark: near-1, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }

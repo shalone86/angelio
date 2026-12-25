@@ -89,7 +89,7 @@ export const THINGS = {
   ],
   rect: [
     { name: "chocolate bar", emoji: "🍫" }, { name: "garden", emoji: "🌻" }, { name: "sandwich", emoji: "🥪" },
-    { name: "tray of brownies", emoji: "🍫" }, { name: "sheet cake for the church supper", emoji: "🍰" },
+    { name: "tray of brownies", emoji: "🍫", pic: "brownies" }, { name: "sheet cake for the church supper", emoji: "🎂" },
   ],
   bar: [
     { name: "loaf of bread", emoji: "🍞" }, { name: "ribbon", emoji: "🎀" }, { name: "granola bar", emoji: "🥨" },
@@ -511,6 +511,9 @@ export function makeStage(stage, seed = Date.now()) {
   }
   return out;
 }
+
+/** How many rounds a stage has, all recorded by its host, before they come around again (grades 4 and 5 say far more different numbers). */
+export const roundsFor = (stage) => (stage.grade < 4 ? 8 : 4);
 
 /** Stars mean mastery: 3 only with no hints asked for and at most one mistake; 2 with up to four; else 1.
  *  (A hint shown after a wrong answer is a mistake, not a hint asked for.) */

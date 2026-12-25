@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v83-doubles";
+const VERSION = "v87-doubles";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "doubles";
@@ -14,7 +14,7 @@ const ASSETS = [
   "css/base.css", "css/app.css",
   "js/app.js", "js/doubles.js", "js/upper.js", "js/tables.js", "js/boardtables.js", "js/board.js", "js/board45.js", "js/game.js", "js/watch.js", "js/mat.js", "js/sense.js", "js/senseview.js", "js/copy.js",
   "js/kit/index.js", "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
-  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
+  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
   "js/kit/vary.js", "js/kit/lesson.js", "js/kit/point.js", "js/today.js", "js/kit/sw-offline.js",
   "js/kit/front.js", "js/kit/front-look.js",
   // The front page's pictures (tools/front-pics).
@@ -28,6 +28,17 @@ const ASSETS = [
   "pics/g5-meet-order.webp", "pics/g5-meet-stacked.webp", "pics/g5-powers-of-ten.webp", "pics/g5-tenths-groups.webp", "pics/g5-two-digit-divisors.webp",
   "pics/g5-words-to-math.webp", "pics/hero.webp", "pics/tool-copy.webp", "pics/tool-mat.webp", "pics/tool-sense.webp", "pics/topic-1.webp",
   "pics/topic-2.webp", "pics/topic-3.webp", "pics/topic-4.webp", "pics/topic-5.webp",
+  "js/things.js", "js/icons.js",
+  // The pictures inside the questions (tools/front-pics/questions.mjs).
+  "things/abacus.webp", "things/apple.webp", "things/ball.webp", "things/basket.webp", "things/bear.webp", "things/book.webp", "things/books.webp",
+  "things/bowling.webp", "things/box.webp", "things/bricks.webp", "things/bus.webp", "things/butterfly.webp", "things/candle.webp", "things/candy.webp",
+  "things/castle.webp", "things/chocolate.webp", "things/clock-twelve.webp", "things/cookie.webp", "things/crown.webp", "things/dice.webp", "things/eagle.webp",
+  "things/fox.webp", "things/frog.webp", "things/grapes.webp", "things/holy-card.webp", "things/key.webp", "things/ladybug.webp", "things/lightning.webp",
+  "things/magnifying-glass.webp", "things/minus.webp", "things/mirror.webp", "things/music.webp", "things/nest.webp", "things/octopus.webp", "things/owl.webp",
+  "things/page.webp", "things/pancakes.webp", "things/pencil.webp", "things/place-setting.webp", "things/plus.webp", "things/present.webp", "things/pumpkin.webp",
+  "things/puzzle.webp", "things/rainbow.webp", "things/ribbon.webp", "things/rocket.webp", "things/rosary.webp", "things/scissors.webp", "things/shamrock.webp",
+  "things/shining-star.webp", "things/slide.webp", "things/squares-blue.webp", "things/squares-orange.webp", "things/strawberry.webp", "things/target.webp", "things/ten.webp",
+  "things/think.webp", "things/triangle.webp", "things/trophy.webp", "things/truck.webp", "things/zero.webp",
 ];
 
 self.addEventListener("install", (e) => {

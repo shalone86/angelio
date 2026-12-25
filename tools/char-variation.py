@@ -1372,7 +1372,8 @@ def saint_variant(kind):
         h, k, p, fs = nun("#eeeeee", "#111111", "#1c1c22", "#d8c7a0")
         return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#f5ebd0", (0, 2, 2): "#2b2d42", (0, 3, 1): "#f5ebd0", (0, 3, 2): "#f5ebd0"})
     if kind == "chrysostom":  # an early Father: bare head, no black cap (his note, Dec 2026)
-        h, k, p, fs = recolor_top("east-priest-phelonion-idle", omophorion)
+        # all white on the shoulders: his idle frames show them at different depths, so red crosses there blinked (his note, Dec 24)
+        h, k, p, fs = recolor_top("east-priest-phelonion-idle", lambda x, y, z, c, top: SURPLICE if c in ("#ffcc66", "#ffff33", "#000011") and z == top - 1 else omophorion(x, y, z, c, top))
         return h, k, p, bare_head([[(x, y, z, "#e3b341" if c in ("#ffcc66", "#ffff33") else c) for x, y, z, c in f] for f in fs])
     if kind == "benedict":
         h, k, p, fs = monk("#1c1c22", "#1c1c22", "#111111")
@@ -3126,7 +3127,7 @@ for _n, _d in SOLDIERS.items():
         MAKERS[f"{_n}-{_pose}"] = lambda d=_d, q=_pose: soldier(**d, pose=q)
         MAKERS[f"{_n}-armed-{_pose}"] = lambda d=_d, q=_pose: soldier(**d, pose=q, armed=True)
 
-def roman_ruler(body="man", pose="idle", tunic="#f1ede2", toga="#6a2478", edge="#d9a441"):
+def roman_ruler(body="man", pose="idle", tunic="#f1ede2", toga="#6a2478", edge="#d9a441", wreath=True):
     """A ruler or emperor of Rome (his note, Dec 23, 2026: "more regal, like Roman times"): a wreath of gold laurel leaves, a white
     tunic, and a purple toga edged in gold that goes from his left shoulder across the chest and hangs down his back."""
     h, k, p, fs = soldier(lambda x, y, d: None, lambda x, y, z: tunic, legs="#7a2430", sleeve=tunic, cloak=toga, body=body, pose=pose)
@@ -3135,7 +3136,7 @@ def roman_ruler(body="man", pose="idle", tunic="#f1ede2", toga="#6a2478", edge="
         top = head_at(f)[0]
         def paint(x, y, z, c):
             d = top - 4 - z                                               # rows under the shoulders
-            if z == top - 1 and (c == HAIR and (x in (1, 5) or y == 5) or c == SKIN and y == 2 and x in (2, 4)):   # open over the brow
+            if wreath and z == top - 1 and (c == HAIR and (x in (1, 5) or y == 5) or c == SKIN and y == 2 and x in (2, 4)):   # open over the brow
                 return GILT if (x + y) % 2 else GILT2
             if c == tunic:
                 if y >= 4: return toga
@@ -3425,10 +3426,254 @@ MAKERS["saint-helena-free-idle"] = helena_free
 MAKERS.update({"constantine-voxel-idle": constantine, "constantine-voxel-walk": lambda: constantine("walk"),
                "constantine-white-idle": constantine_white, "constantine-white-walk": lambda: constantine_white("walk")})
 
+# ───────── Brigid, Macrina and Martin of Tours (saints-teachers-3d, Dec 24, 2026) ─────────
+CLOAK_RED, CLOAK_EDGE = "#b8322e", "#8e2422"
+
+
+def cloaked(maker, half=None, base=None):
+    """A soldier's red cloak over anybody: down the back, over both shoulders, and down outside the arms, so it is seen from the
+    front too. half: "left" or "right" (the side of the picture) keeps only that side: what is left when Martin cut his cloak in two."""
+    h, k, p, fs = maker()
+    out = []
+    for f in fs:
+        v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}
+        for q in [q for q, c in v.items() if c == "#f4f1e8" and base]: v.pop(q)                      # the white cloak makes room
+        top, dx = head_at(f)
+        sh = max(z for (x, y, z), c in v.items() if c in ("#b0503a", SHIRT, DRESS, "#2f5fae"))         # the row of his shoulders
+        put = {}
+        for x in range(0, 7):
+            for z in range(0, sh + 1):
+                col = CLOAK_EDGE if z == 0 else CLOAK_RED
+                if 1 <= x <= 5: put[(x + dx, 5, z)] = col
+                elif z <= sh - (0 if half else 0):
+                    for y in (3, 4): put[(x + dx, y, z)] = col
+        for (x, y, z), c in put.items():
+            if half == "left" and x - dx > 3 or half == "right" and x - dx < 3: continue
+            if half and z == 0 and (x - dx) in (2, 3, 4): c = CLOAK_EDGE
+            v.setdefault((x, y, z), c)
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def saint_brigid():
+    """Saint Brigid of Kildare as a nun: her figure from the Convent Kitchen (white veil, green mantle) with empty hands."""
+    h, k, p, fs = MAKERS["kitchen-chef-brigid-idle"]()
+    return h, k, p, [[v for v in f if v[3].lower() not in ("#d9a65a", "#e8b838")] for f in fs]
+
+
+def macrina_plain():
+    h, k, p, fs = MAKERS["saint-macrina-idle"]()
+    return h, k, p, [[v for v in f if v[3].lower() not in ("#e3b341", "#c8262f")] for f in fs]
+
+
+MAKERS.update({
+    "saint-brigid-idle": saint_brigid,
+    "martin-cloak-idle": lambda: cloaked(MAKERS["martin-soldier-idle"], base=True),
+    "martin-cloak-half-idle": lambda: cloaked(MAKERS["martin-soldier-idle"], "left", base=True),
+    "beggar-cloak-idle": lambda: cloaked(lambda: read("man-beard-idle"), "right"),
+    "jesus-cloak-idle": lambda: cloaked(MAKERS["jesus-idle"], "right"),
+    "martin-asleep": lambda: lying(MAKERS["martin-soldier-idle"]),
+    "macrina-plain-idle": macrina_plain,
+    "macrina-lying": lambda: lying(macrina_plain),
+})
+
+# ---- The Early Church: Saint Anthony, Saint Augustine, Saint Patrick (Dec 24, 2026) ---------------------------------
+def desert_father(pose="idle"):
+    """A hermit of the Egyptian desert (Saint Anthony): his bearded man in a brown tunic, a leather belt, a strip of goatskin over one shoulder. Skin and hair stay his markers."""
+    h, k, p, fs = clergy(["#8a6a44"] * 4, "#4a3222", beard=True, pose=pose)
+    out = []
+    for f in fs:
+        top = head_at(f)[0] - 3; v = {(x, y, z): c for x, y, z, c in f}
+        for (x, y, z), c in list(v.items()):   # only the tunic: his beard hangs in front of it and stays one color
+            if x == 4 and z == top - 1 and c == "#8a6a44": v[(x, y, z)] = "#73563a"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def desert_mother(pose="idle"):
+    """A desert mother: his woman with a veil, in undyed linen."""
+    h, k, p, fs = MAKERS["woman-veil-" + pose]() if "woman-veil-" + pose in MAKERS else read("woman-veil-" + pose)
+    return h, k, p, [[(x, y, z, "#c8a878" if c.lower() == "#f4efe6" else c) for x, y, z, c in f] for f in fs]
+
+
+MAKERS["man-beard-asleep"] = lambda: lying(lambda: read("man-beard-idle"))     # his bearded man in bed (Saint Patrick's dream)
+for _p in ("idle", "walk"):
+    MAKERS["desert-anthony-" + _p] = lambda p=_p: desert_father(p)
+    MAKERS["desert-mother-" + _p] = lambda p=_p: desert_mother(p)
+
+# ---- The Middle Ages: Saint Benedict and Saint Scholastica (Dec 24, 2026) ---------------------------------------
+def benedict_plain():
+    """Saint Benedict from the saint pictures (black habit, white beard) without the little book."""
+    h, k, p, fs = MAKERS["saint-benedict-idle"]()
+    return h, k, p, [[v for v in f if v[3].lower() not in ("#6b3a24", "#f5ebd0")] for f in fs]
+
+
+def scholastica(dove=True):
+    """Saint Scholastica: his Benedictine nun (white coif, black veil, black habit). In her picture she has her sign, a white dove, at her side."""
+    h, k, p, fs = nun("#eeeeee", "#111111", "#1c1c22", "#111111")
+    if dove:
+        fs = _add_prop(fs, lambda f: {(0, 2, 1): "#fdfdf8", (0, 2, 2): "#fdfdf8", (0, 3, 1): "#e4e8ee", (0, 1, 2): "#f0a030"})
+    return h, k, p, fs
+
+
+MAKERS.update({
+    "saint-benedict-young-idle": lambda: clergy(["#e0d0aa"] * 4, "#6a4428"),            # a student in a plain wool tunic
+    "saint-benedict-plain-idle": benedict_plain,
+    "saint-scholastica-idle": scholastica,
+    "saint-scholastica-plain-idle": lambda: scholastica(False),
+})
+MAKERS["saint-benedict-sit"] = lambda: low_seat("saint-benedict-plain-idle")            # at the table with his sister
+MAKERS["saint-scholastica-sit"] = lambda: low_seat("saint-scholastica-plain-idle")
+MAKERS["traveler-sit"] = lambda: low_seat("joseph-idle")                                # a guest on a stool, his feet are washed
+MAKERS["monk-black-kneeling-idle"] = lambda: kneeling_robe("monk-black-idle")           # the monk who washes them
+def king_riding():
+    """A king on his horse (Saint Dunstan's King Edmund): his bearded man in his own sitting pose, a purple robe
+    and his Magi crown. No legs down the sides (his note, Dec 24). The second frame is the bob: the head a block lower."""
+    fs = man_beard_poses()[3]
+    h, k, p, _ = read("man-beard-idle")                                     # (the two-frame file)
+    f = [(x, y, z, {SHIRT: "#6b3a8a", SHOES: "#5a2a7a"}.get(c, c)) for x, y, z, c in fs[5] if c != INSIDE]
+    f = put_hat([f], "crown-red")[0]
+    chin = head_at(f)[0] - 3
+    low = {(x, y, z): c for x, y, z, c in f if z < chin}
+    low.update({(x, y, z - 1): c for x, y, z, c in f if z >= chin})
+    return h, k, p, [f, [(*q, c) for q, c in low.items()]]
+
+
+MAKERS["king-riding-idle"] = king_riding
+
+# Every crown is metal (his ask, Dec 24, 2026: "all crowns in all videos should have the armor shine"): the gold on these
+# heads becomes the gold of METALS in core.js, which shines. Belts and trim keep their cloth gold.
+CROWNED = ("constantine-voxel", "esther", "king-david", "king-david-staff", "king-riding", "kitchen-chef-elizabeth", "magi-bearded", "magi-old",
+           "magi-young", "persian-king", "saint-helena", "saint-helena-free", "saint-olga", "saint-vladimir", "solomon", "king-ethelbert", "queen-bertha")
+
+
+def metal_crown(frames):
+    """The gold in the three rows from the top of the head (his eyes sit 2 under the crown of hair) becomes shining gold."""
+    out = []
+    for f in frames:
+        top = head_at(f)[0]
+        out.append([(x, y, z, "#e9ba42" if z >= top - 1 and str(c).lower() in ("#e0b84a", "#e3b341") else c) for x, y, z, c in f])
+    return out
+# ---- Hagia Sophia (Dec 24, 2026) -------------------------------------------------------------------------------------
+def justinian(pose="idle"):
+    """The Emperor Justinian: a long wine-purple robe, a darker cloak down his back with a gold clasp at the shoulder, and a crown of
+    shining gold (GILT, metal in the lessons) with pearls and a red jewel, low round his head; his dark hair shows above it."""
+    h, k, p, fs = constantine(pose)
+    robe = {"#5f2d92": "#6a2450", "#6b35a0": "#7c2c5c", "#7a42b0": "#8a3868"}
+    out = []
+    for f in fs:
+        top, dx = head_at(f)
+        v = {}
+        for x, y, z, c in f:
+            c = robe.get(c.lower(), c); a = x - dx
+            if z == top - 1 and (a in (1, 5) or y in (2, 5)) and c in (GOLD, "#c0262d"):
+                c = "#c0262d" if (a, y) == (3, 2) else GILT if (a + y) % 2 else GILT2
+            v[(x, y, z)] = c
+        for (x, y, z) in list(v):
+            a = x - dx
+            if (a, y) in ((1, 4), (5, 4)) and z == top - 1: v[(x, y, z)] = "#f4f0e6"          # a pearl over each ear
+        for a in (1, 3, 5): v[(a + dx, 2, top)] = GILT                                        # and three points of gold in front
+        body = [q for q in v if q[2] < top - 3]
+        back = max(y for x, y, z in body)
+        for (x, y, z) in body:
+            if y == back and v[(x, y, z)] in robe.values(): v[(x, y, z)] = "#46163a"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def kyiv_envoy(pose="idle"):
+    """A man sent from Kyiv: his bearded man in a long-sleeved coat with a band down the front, a cloak, and a round hat rimmed with fur."""
+    fur, coat, trim = "#8a5f3c", "#a8432f", "#e8c878"
+    return soldier(helmet=lambda x, y, d: "#3f6a8a" if d == 0 else fur if d == 1 else None,
+                   armor=lambda x, y, z: fur if z == 0 else trim if x == 3 and y <= 2 else coat, sleeve=coat,
+                   cloak="#3f6a4a", legs="#5a3b26", body="man-beard", pose=pose)
+
+
+for _p in ("idle", "walk"):
+    MAKERS["justinian-" + _p] = lambda p=_p: justinian(p)
+    MAKERS["kyiv-envoy-" + _p] = lambda p=_p: kyiv_envoy(p)
+
+
+def server_candle_beside(side=1):
+    """The altar server with his tall candle held out beside him: his fist at the end of the sleeve, a voxel of air between the
+    candle and his face. side: 1 his left hand (right in the picture), -1 the other."""
+    h, k, p, fs = read("server-idle")
+    out = []
+    for f in fs:
+        v = {(x + 2, y, z): c for x, y, z, c in f}
+        arm, hand, at = (7, 8, 9) if side > 0 else (3, 2, 1)
+        for q in [q for q, c in v.items() if q[0] == arm and q[2] <= 1 and c == SKIN]: v[q] = "#dddddd"     # the hand that hung there is a sleeve now
+        v[(hand, 3, 1)] = "#dddddd"; v[(hand, 2, 1)] = SKIN
+        for z in range(0, 6): v[(at, 2, z)] = "#ffff33"
+        v[(at, 2, 6)] = "#ff6666"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+MAKERS["server-candle-left-idle"] = lambda: server_candle_beside(-1)
+MAKERS["server-candle-right-idle"] = lambda: server_candle_beside(1)
+
+# ---- The Middle Ages: Pope Saint Gregory the Great (Dec 24, 2026) ---------------------------------------------------
+def monk_cross_poses():
+    """A black monk carrying a tall cross beside him, as the deacon carries the Easter candle: the arm out to the side on every frame, so the pole
+    stands clear of his face; the hand is painted #00ff00 (a lesson's `holds:` sets the cross there)."""
+    R = ("#1c1c22", "#1c1c22", "#111111")
+    def out(frames):
+        made = []
+        for f in frames:
+            v = {(x, y, z): c for x, y, z, c in f}
+            for k in [k for k, c in v.items() if c == SKIN and k[0] >= 5 and k[2] <= 1]: v.pop(k)      # the hand that hung there
+            assert (5, 3, 2) in v
+            v[(6, 3, 2)] = v[(5, 3, 2)]; v[(7, 3, 2)] = "#00ff00"
+            made.append([(*k, c) for k, c in v.items()])
+        return made
+    idle = way_tall_first(monk(*R)[3])
+    h, k, p, fs = as_sheet(idle, out(monk(*R, pose="walk")[3]))
+    fs[11] = out([idle[0]])[0]
+    return h, k, p, fs
+
+
+def kent_king():
+    """Ethelbert, king of Kent: his bearded man in a green robe with a red mantle edge, a gold belt and crown."""
+    return with_hat(lambda: clergy(["#2f6a4a", "#2f6a4a", "#3a7c58", "#8a2f34"], GOLD, beard=True), "crown-red")
+
+
+def kent_queen():
+    """Bertha, queen of Kent, a Christian from the land of the Franks: his veiled woman in a rose robe, with a crown."""
+    h, k, p, fs = woman_veil("idle")
+    return h, k, p, put_hat([[(x, y, z, "#a8486a" if c == DRESS else GOLD if c == BELT else "#7a2f4c" if c == SHOES else c) for x, y, z, c in f] for f in fs], "crown-blue")
+
+
+def gregory_prefect(pose):
+    """Gregory before he was a monk: a silk tunic, a wine-red toga, and a wide collar of shining gold with a red and a blue stone, right under
+    his chin on every frame (the lesson says "silk and shiny jewels", and no jewel could be seen: a note, Dec 24). Both sleeves are the silk of
+    his robe and the collar stops at his chest: a cream sleeve turned gold at every breath (his note, Dec 24)."""
+    h, k, p, fs = roman_ruler("man", pose, tunic="#8a2a5a", toga="#8a2a5a", edge="#8a2a5a", wreath=False)
+    def collar(f):
+        row = head_at(f)[0] - 4; front = min(y for x, y, z, c in f if z == row and c not in (SKIN, INSIDE))
+        return [(x, y, z, {2: "#c8202c", 4: "#1f5fc0"}.get(x, "#e0b84a") if z == row and y == front and 2 <= x <= 4 else c) for x, y, z, c in f]
+    return h, k, p, [collar(f) for f in fs]
+
+
+for _p in ("idle", "walk"): MAKERS["gregory-prefect-" + _p] = lambda p=_p: gregory_prefect(p)
+MAKERS.update({"monk-cross-poses": monk_cross_poses, "king-ethelbert-idle": kent_king, "queen-bertha-idle": kent_queen})
+def pope_plain():
+    """His Saint Gregory without the chant scroll beside his hand, and with a light gray for the white, which glares in bright light."""
+    h, k, p, fs = read(os.path.join("..", "..", "hub", "public", "studio", "variations", "saint-gregory-idle"))
+    white = {"#f4f1e8": "#ccced2", "#f7f5ee": "#d2d4d8"}
+    return h, k, p, [[(x, y, z, white.get(c, c)) for x, y, z, c in f if c not in ("#efe3c2", "#2b2416", "#7a5230")] for f in fs]
+
+
+MAKERS["saint-gregory-plain-idle"] = pope_plain
+MAKERS["king-ethelbert-sit"] = lambda: low_seat("king-ethelbert-idle")
+MAKERS["queen-bertha-sit"] = lambda: low_seat("queen-bertha-idle")
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
-        write(path, *MAKERS[name]())
+        made = list(MAKERS[name]())
+        if name.rsplit("-", 1)[0] in CROWNED: made[3] = metal_crown(made[3])
+        write(path, *made)
         print(path)
     if not sys.argv[1:]:
         for hat in HATS:

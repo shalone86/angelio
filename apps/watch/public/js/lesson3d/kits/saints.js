@@ -316,6 +316,8 @@
     m.frustumCulled = false; return m;
   };
 
+  root.LessonCore.desertRange = desertRange;   // for the other kits (history-saints.js)
+
   // ───────── the bank of the Jordan ─────────
   SETS["andrew-jordan"] = function (THREE, scene, opts) {
     const base = SETS.jordan(THREE, scene, opts), m4 = new THREE.Matrix4();

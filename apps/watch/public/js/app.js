@@ -19,14 +19,16 @@ import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
-import { HOME_ROWS, mixCourses, oneRow } from "./home-rows.js";
+import { HOME_ROWS, mixCourses, oneRow, showSeasonBox } from "./home-rows.js";
 import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING, SEASONS, seasonLessons } from "./season.js";
 import { vary } from "./kit/vary.js";
+import { todayStep } from "./kit/today.js";
+import { whatsLeft } from "./today.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
 import { search, resultLine } from "./search.js";
 import { HYMN_CARDS } from "./hymn-cards.js";
-import { SAINTS, groupTitle, isSaintsCourse, saintGroups, saintIds } from "./saints.js";
+import { SAINTS, groupTitle, isSaintsCourse, saintIds, saintSection, saintSections } from "./saints.js";
 import { GROW, partyBest, partyFile, partyFor, partyLevel, partyPicture, leftLine, sawIt } from "./party.js";
 import { CLASSIC, isClassic, isClassicCourse, seasonMix, split } from "./classic.js";
 
@@ -44,7 +46,7 @@ const seasonCourse = (id) => {
   const items = c ? c.items.filter((i) => lessonById(i)) : [];
   return items.length ? { id, ...c, items } : undefined;
 };
-const courseById = (id) => LIB.courses.find((c) => c.id === id) ?? seasonCourse(id);
+const courseById = (id) => (/^saints-/.test(id) ? saintSection(LIB, id) : null) ?? LIB.courses.find((c) => c.id === id) ?? seasonCourse(id);   // a story group of the Saints is part of its section
 const albumById = (id) => LIB.albums.find((a) => a.id === id);
 const personById = (id) => LIB.people?.find((p) => p.id === id);
 const personId = (name) => name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -167,7 +169,7 @@ const groupCard = (href, g, list, noun, badge = "", old = false) => {
 // Hymns to sing along with (Bell Tower's Songbook; the cards are made by tools/hymn-cards.mjs). A hymn has no picture,
 // so its card shows its first notes in the bell colors. Tapping one opens the sing-along, with a way back here.
 const HYMN_SKY = { advent: ["#3a2f6b", "#6a55a8"], christmas: ["#1e2a5a", "#3b4a8c"], lent: ["#4b2a63", "#7a4a8f"], easter: ["#b8860b", "#f0c95a"] };
-const HYMN_KIND = { eastern: "🎶 Eastern chant", carol: "⭐ Carol", hymn: "⛪ Hymn" };
+const HYMN_KIND = { catechism: "🗣️ Sing and echo", eastern: "🎶 Eastern chant", carol: "⭐ Carol", spiritual: "🙌 Spiritual", hymn: "⛪ Hymn" };
 const hymnHref = (h) => `/belltower/?from=watch#/songs/${h.id}`;
 const hymnThumb = (h) => {
   const sky = HYMN_SKY[h.seasons[0]] ?? (h.kind === "eastern" ? ["#7a1f2b", "#c9973a"] : ["#2f6f8f", "#8fc7d9"]);
@@ -180,11 +182,13 @@ const hymnCard = (h) => `
     <span class="video-title">${esc(h.title)}</span>
     <span class="tag">${hymnTag(h)}</span>
   </a>`;
-/** The hymns for a season's shelves: the season's own first, then the all-year ones, then the rest. */
-const hymnsInOrder = (seasonId, list = HYMN_CARDS) => [
-  ...list.filter((h) => h.seasons.includes(seasonId)), ...list.filter((h) => !h.seasons.length), ...list.filter((h) => h.seasons.length && !h.seasons.includes(seasonId))];
-/** The hymns a "Hymn of the day" is picked from: the season's own, or the all-year ones when it has none. */
-const hymnsOfSeason = (seasonId, list = HYMN_CARDS) => {
+/** Christmas carols have their own row, from the first day of Advent through the Christmas season. */
+const carolTime = () => ["advent", "christmas"].includes(seasonOn(seasonToday())?.id);
+/** The hymns for the Hymns row: the season's own first, then his call-and-echo songs, then the all-year ones, then the rest. */
+const hymnsInOrder = (seasonId, all = HYMN_CARDS, list = all.filter((h) => h.kind !== "catechism")) => [
+  ...list.filter((h) => h.seasons.includes(seasonId)), ...all.filter((h) => h.kind === "catechism"), ...list.filter((h) => !h.seasons.length), ...list.filter((h) => h.seasons.length && !h.seasons.includes(seasonId))];
+/** The hymns a "Hymn of the day" is picked from: the season's own, or the all-year ones when it has none (never a Catechism song). */
+const hymnsOfSeason = (seasonId, list = HYMN_CARDS.filter((h) => h.kind !== "catechism")) => {
   const fit = list.filter((h) => h.seasons.includes(seasonId));
   return fit.length ? fit : list.filter((h) => !h.seasons.length);
 };
@@ -246,7 +250,7 @@ function seasonToday() {
 const comingLessons = () => christmasComing(seasonToday()) ? COMING.lessons.map((id) => LIB.lessons.find((l) => l.id === id)).filter(Boolean) : [];
 function seasonShelf() {
   const se = seasonOn(seasonToday());
-  if (se.id === "ordinary") return "";
+  if (!showSeasonBox(se.id, seasonToday())) return "";
   const inSeason = LIB.lessons.filter((l) => matchesSeason(l, se.id)), anyNew = inSeason.some((l) => !isClassic(l));
   const courses = LIB.courses.filter((c) => matchesSeason(c, se.id) && !(anyNew && isClassicCourse(c, LIB.lessons))), albums = LIB.albums.filter((a) => matchesSeason(a, se.id));
   const lessons = seasonMix(storyOrder(newest(inSeason), se.id));   // Christmas: in story order; the classics only while a season has few new ones
@@ -348,6 +352,7 @@ function viewHome() {
         <span class="video-title">${esc(hymn.title)}</span><span class="tag">${hymnTag(hymn)}</span></a>` : ""}
     </section>
     ${seasonShelf()}
+    ${carolTime() ? shelf("🎄", "Christmas carols", HYMN_CARDS.filter((h) => h.shelf === "christmas").map(hymnCard).join(""), "hymns") : ""}
     ${HOME_ROWS.map(homeRow).join("")}
     ${stickerBook()}
     ${STICKER_WORLD && !S.stickers().length ? `<p class="center"><a class="btn world-link" href="${STICKER_WORLD}">🌍 Play in Sticker World</a></p>` : ""}`;
@@ -368,6 +373,14 @@ function viewHome() {
 
 // ───────── "See all": every course, lesson, album or song on one page ─────────
 
+// The hymns page in sections, like Bell Tower's Songbook: Christmas carols first in Advent and Christmas.
+const HYMN_SHELVES = [["christmas", "🎄 Christmas carols"], ["advent", "🕯️ Advent"], ["lent", "✝️ Lent and Holy Week"], ["easter", "🌅 Easter and Pentecost"], ["echo", "🗣️ Sing and echo"], ["hymns", "⛪ Hymns"], ["eastern", "🎶 Divine Liturgy and Eastern chant"], ["spiritual", "🙌 Spirituals"]];
+function hymnSections() {
+  const se = seasonOn(seasonToday())?.id, now = ([id]) => (id === "christmas" ? carolTime() : id === (se === "holyweek" ? "lent" : se));
+  const seasonal = HYMN_SHELVES.slice(0, 4);
+  return [...seasonal.filter(now), ...HYMN_SHELVES.slice(4), ...seasonal.filter((s) => !now(s))]
+    .map(([id, title]) => ({ title, cards: HYMN_CARDS.filter((h) => h.shelf === id).map(hymnCard) })).filter((s) => s.cards.length);
+}
 function viewAll(kind) {
   const L = LISTS[kind];
   if (!L) { location.hash = "#/"; return; }
@@ -376,7 +389,7 @@ function viewAll(kind) {
     <section class="watch watch-library">
       <div class="watch-top"><a class="btn library-back" href="#/"><span aria-hidden="true">←</span> Back</a>
         <h1 class="watch-title collection-heading">All ${L.title.toLowerCase()}<span class="muted small course-of">${cards.length} ${L.title.toLowerCase()}</span></h1></div>
-      <div class="video-grid">${cards.join("")}</div>
+      ${kind === "hymns" ? hymnSections().map((s) => `<h2 class="shelf-title">${s.title}</h2><div class="video-grid">${s.cards.join("")}</div>`).join("") : `<div class="video-grid">${cards.join("")}</div>`}
     </section>`;
   speak(`All the ${L.title.toLowerCase()}.`);
   return mountCourseThumbs(app);
@@ -387,22 +400,25 @@ function viewAll(kind) {
 // A saint's card opens the story inside its group, so the next saint follows.
 const saintCard = (c, l) => lessonCard(l).replace(`#/lesson/${l.id}`, `#/course/${c.id}/${l.id}`);
 function saintsShelf() {
-  const cards = saintGroups(LIB).flatMap((g) => g.lessons.map((l) => saintCard(g.course, l)));
-  return cards.length ? shelf(SAINTS.emoji, SAINTS.title, cards.slice(0, 12).join(""), "saints") : "";
+  const cards = saintSections(LIB).flatMap((s) => s.lessons.map((l) => saintCard(s, l)));
+  return cards.length ? shelf(SAINTS.emoji, SAINTS.title, cards.join(""), "saints") : "";   // every saint, in order (his word, Dec 24, 2026): children pick from this row
 }
 function viewSaints() {
-  const groups = saintGroups(LIB), n = groups.reduce((sum, g) => sum + g.lessons.length, 0);
+  const sections = saintSections(LIB), n = sections.reduce((sum, s) => sum + s.lessons.length, 0);
   if (!n) { location.hash = "#/"; return; }
   app.innerHTML = `
     <section class="watch watch-library">
       <div class="watch-top"><a class="btn library-back" href="#/"><span aria-hidden="true">←</span> Back</a>
         <h1 class="watch-title collection-heading">${SAINTS.title}<span class="muted small course-of">${n} ${n === 1 ? "story" : "stories"}</span></h1></div>
       <p class="muted center">${SAINTS.blurb}</p>
-      ${groups.map(({ course: c, lessons }) => `
-      <div class="shelf-head saints-group"><h2 class="shelf-title"><span aria-hidden="true">${c.emoji}</span> ${esc(groupTitle(c))}</h2>
-        <a class="btn small see-all" href="#/course/${c.id}">In order ▸</a></div>
-      <div class="video-grid">${lessons.map((l) => saintCard(c, l)).join("")}</div>`).join("")}
+      ${sections.map((s) => { const party = partyOf(s); return `
+      <div class="shelf-head saints-group"><h2 class="shelf-title"><span aria-hidden="true">${s.emoji}</span> ${esc(s.title)}</h2>
+        <a class="btn small see-all" href="#/course/${s.id}">In order ▸</a></div>
+      ${s.groups.map((g) => `${s.groups.length > 1 ? `<h3 class="saints-story-group">${esc(groupTitle(g.course))}</h3>` : ""}
+      <div class="video-grid">${g.lessons.map((l) => saintCard(s, l)).join("")}</div>`).join("")}
+      ${party ? partyCard(party) : ""}`; }).join("")}
     </section>`;
+  wireParties();
   speak(`${SAINTS.title}. ${SAINTS.blurb}`);
 }
 
@@ -438,7 +454,7 @@ function viewCourse(id) {
   // The hero: a little voxel scene of props for the course (his own model or characters replace mine, see
   // course-scenes.js); a course with no scene gets the blurred picture of its first lesson.
   const sid = sceneIdForCourse(c), scene = sid && SCENES[sid];
-  const heroStyle = scene ? ` style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"` : items[0]?.poster ? ` style="--hero:url('${esc(items[0].poster)}')"` : "";
+  const heroStyle = scene ? ` style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"` : items[0]?.poster ? ` style="--hero:url('${esc(new URL(items[0].poster, document.baseURI).href)}')"` : "";
   const seen = items.filter((l) => watched(l.id)).length;
   const party = partyOf(c);
   const backTo = isClassicCourse(c, LIB.lessons) ? ["#/classic", CLASSIC.title] : isSaintsCourse(c) ? ["#/saints", SAINTS.title] : ["#/", "All courses"];
@@ -464,8 +480,7 @@ function viewCourse(id) {
       </ol>
       ${party ? partyCard(party) : ""}
     </section>`;
-  const shut = app.querySelector("[data-party-shut]");
-  if (shut) shut.onclick = () => { FX.pop(shut, 1.03); speak(`The party opens when you have watched every lesson. ${leftLine(party.left.length)}`, { force: true }); };
+  wireParties();
   speak(`${c.title}. ${items.length} lessons.`);
   const canvas = scene && app.querySelector(".course-stage canvas");
   return canvas ? mountScene(canvas, sid) : undefined;
@@ -475,10 +490,13 @@ function viewCourse(id) {
 
 const partyCard = (p) => p.open
   ? `<a class="party-card open" href="#/course/${p.id}/party"><img src="${partyPicture(p.id)}" alt="" loading="lazy"><span><b>🎉 ${esc(p.title)}</b><em>${starsHtml(p.stars)}</em><small>${GROW[p.stars]}</small></span></a>`
-  : `<button class="party-card" data-party-shut><img src="${partyPicture(p.id)}" alt="" loading="lazy"><i aria-hidden="true">🔒</i><span><b>${esc(p.title)}</b><small>Watch every lesson to open the party. ${leftLine(p.left.length)}</small></span></button>`;
+  : `<button class="party-card" data-party-shut="${p.left.length}"><img src="${partyPicture(p.id)}" alt="" loading="lazy"><i aria-hidden="true">🔒</i><span><b>${esc(p.title)}</b><small>Watch every lesson to open the party. ${leftLine(p.left.length)}</small></span></button>`;
+/** A party that is still closed says how many lessons are left. */
+const wireParties = () => { for (const shut of app.querySelectorAll("[data-party-shut]")) shut.onclick = () => { FX.pop(shut, 1.03); speak(`The party opens when you have watched every lesson. ${leftLine(Number(shut.dataset.partyShut))}`, { force: true }); }; };
 
 function viewParty(id) {
   const c = courseById(id), p = partyOf(c);
+  if (c && c.id !== id) { location.hash = `#/course/${c.id}/party`; return; }
   if (!p?.open) { location.hash = c ? `#/course/${c.id}` : "#/"; return; }
   const first = !S.progress(partyLevel(id)).done;
   if (p.stars > (S.settings()[partyBest(id)] || 0)) S.setSetting(partyBest(id), p.stars);   // a party that has grown stays that big
@@ -526,7 +544,7 @@ function viewLesson(id, courseId) {
   const list = course ? course.items : null;
   const nextId = list ? list[list.indexOf(l.id) + 1] : null;
   const next = nextId && lessonById(nextId);
-  const back = backTarget({ course, from: prevHash });
+  const back = todayStep() ? { href: "/today/", label: "← Today's Lesson" } : backTarget({ course, from: prevHash });
   if (l.lesson3d) return viewClickAlong(l, course, list, next, back);
   app.innerHTML = `
     <section class="watch">
@@ -575,10 +593,17 @@ function viewClickAlong(l, course, list, next, back) {
       ${l.transcript ? `<div class="card words" hidden>${l.transcript.map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     </section>`;
   const frame = app.querySelector(".click-along iframe");
+  if (atQuiz === l.id) openAtQuiz(frame);
+  atQuiz = "";
   const words = app.querySelector(".words"), wbtn = app.querySelector("[data-words]");
   if (wbtn) wbtn.onclick = () => { words.hidden = !words.hidden; wbtn.setAttribute("aria-expanded", String(!words.hidden)); };
   return framed(frame, (d) => {
-    if (sawIt(d.seen)) markWatched(l.id);                              // skipping to the end isn't watching: no ✓ yet
+    if (todayStep()) {                                                 // today's Catechism lesson: watched through, with its questions
+      const left = whatsLeft(d, { quiz: frame.contentWindow?.LessonPlayer?.timeline?.recapAt != null, watched: watchedAll.has(l.id) });
+      if (left === "quiz") watchedAll.add(l.id);
+      if (left) return notYet(l, left);
+      markWatched(l.id);
+    } else if (sawIt(d.seen)) markWatched(l.id);                       // skipping to the end isn't watching: no ✓ yet
     const total = Math.max(0, d.total | 0), mistakes = Math.max(0, total - (d.right | 0));
     showFinish(app, {
       id: l.id, stars: starsFor(mistakes), mistakes, title: "Lesson done!", done: total ? `${total - mistakes} of ${total} right the first time.` : "",
@@ -589,6 +614,37 @@ function viewClickAlong(l, course, list, next, back) {
         : { href: "#/", label: "More videos ▶" },
     });
   });
+}
+
+// Today's Lesson, and they skipped to the end or skipped the quiz: no stars and no Finish button yet, just a kind word and a way
+// to do the part that's left. (What they did watch is remembered by the lesson page, so watching the skipped part is enough.)
+const NOT_YET = {
+  watch: { title: "Let's watch it all!", go: "▶ Watch it all", lines: ["You skipped some of it. Let's watch the whole lesson!", "Almost! Watch the part you skipped, and today's lesson is done.", "Let's see the whole story! Watch the part you skipped."] },
+  quiz: { title: "Great watching!", go: "▶ Do the questions", lines: ["Now do the questions at the end, and today's lesson is done!", "Just the questions are left. You can do it!", "Can you answer the questions? Then today's lesson is done!"] },
+};
+const watchedAll = new Set(); // lessons watched to the end on this visit with only the quiz left to do
+let atQuiz = "";              // the lesson to open at its quiz
+function notYet(l, kind) {
+  const n = NOT_YET[kind], line = vary(`today-${kind}`, n.lines);
+  document.documentElement.classList.remove("click-along-full");
+  app.innerHTML = `
+    <section class="finish" data-not-yet="${kind}">
+      <h1>${esc(n.title)}</h1>
+      <p class="muted">${esc(line)}</p>
+      <div class="row center"><button class="btn big primary" data-go>${n.go}</button></div>
+      <p class="row center" style="margin-top:6px"><a class="btn small" href="/today/">📅 Today's Lesson</a></p>
+    </section>`;
+  app.querySelector("[data-go]").onclick = () => { atQuiz = kind === "quiz" ? l.id : ""; route(); };
+  speak(`${n.title} ${line}`);
+}
+/** Once the lesson in this frame is ready, move its clock to the quiz (the same as dragging the bar there). */
+function openAtQuiz(frame) {
+  let tries = 0;
+  const timer = setInterval(() => {
+    const w = frame.isConnected && frame.contentWindow, at = w?.LessonPlayer?.timeline?.recapAt, bar = at != null && w.document.getElementById("scrub");
+    if (bar) { bar.value = at; bar.dispatchEvent(new w.Event("input")); }
+    if (bar || !frame.isConnected || ++tries > 150) clearInterval(timer);
+  }, 200);
 }
 
 // ───────── the quiz ─────────

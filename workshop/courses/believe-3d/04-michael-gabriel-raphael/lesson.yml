@@ -139,11 +139,11 @@ sections:
   - id: explain-3
     say: >-
       Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Then God sent
-      Gabriel to Mary, to tell her that she would be the Mother of Jesus. And Mary said yes! It was the best
+      Gabriel to the Virgin Mary, to tell her that she would be the Mother of Jesus. And she said yes! It was the best
       news ever.
     cues:
       - { at: Then God sent, mary: { head: right } }
-      - { at: And Mary said yes, camera: yes, mary: pray }
+      - { at: And she said yes, camera: yes, mary: pray }
 
   - id: job
     say: What is Gabriel's special job? Bringing God's messages, guarding a castle, or counting the stars?
@@ -216,8 +216,8 @@ sections:
       hold: 4.4
       then: { kid: reach, s1: wave, s2: wave }
       recap:
-        say: True or false? Gabriel told Mary that she would be the Mother of Jesus.
-        q: "True or false? Gabriel told Mary that she would be the Mother of Jesus."
+        say: True or false? Gabriel told the Virgin Mary that she would be the Mother of Jesus.
+        q: "True or false? Gabriel told the Virgin Mary that she would be the Mother of Jesus."
         choose: ["True", "False"]
         answer: 1
     cues:

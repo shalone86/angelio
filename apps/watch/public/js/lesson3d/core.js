@@ -264,7 +264,7 @@
         const a = { ...A, kind, section: s.id, steps, waitAt: steps[0].waitAt, autoAt: steps[n - 1].autoAt, choices, tray,
           recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q || askLine(s.say) };
         sec.ask = a; asks.push(a);
-        if (A.sound !== "none") steps.forEach((st) => cues.push({ chime: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
+        if (A.sound !== "none") steps.forEach((st) => cues.push({ [A.sound === "bell" ? "toll" : "chime"]: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
         if (kind === "build") A.build.forEach((b, i) => cues.push({ place: b.slot, t: steps[i].autoAt, from: s.id }));
         if (kind === "tap" && A.each) A.each.forEach((e, i) => e && steps[i] && cues.push({ ...e, t: steps[i].autoAt, from: s.id }));   // what each tap does
         if (kind === "teach") cues.push({ write: A.write, text: choices.find((c) => c.right).text, t: a.autoAt, from: s.id });
@@ -493,6 +493,7 @@
     scene.fog = new THREE.Fog("#120c1e", 7, 14);
     const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
     const set = SETS[lesson.stage.set](THREE, scene, lesson.stage);
+    if (set.far) camera.far = set.far;   // a wide view over the sea or a plain: how far the camera sees
     // Away scenes (`stage.away: { creation: { set: creation } }`): whole other places the lesson cuts to with a cue
     // `go: creation`, and back with `go: home`. Each is its own scene with its own camera shots and parts.
     const away = {};
@@ -678,7 +679,7 @@
       const a = cast[name];
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
-      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || "normal", healAt = null, burnAt = null;
+      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || (/-asleep$/.test(a.spec.figure || "") ? "closed" : "normal"), healAt = null, burnAt = null, madAt = null;
       let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
       for (const c of tl.cues) {
         if (c.t > t) break;
@@ -687,7 +688,7 @@
         if (typeof v === "string") { prev = pose; pose = v; poseAt = c.t; continue; }
         if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
-        if (v.eyes != null) eyeLook = v.eyes;                            // `eyes: sad` (a tear runs down), `eyes: normal`
+        if (v.eyes != null) { if ((v.eyes === "angry") !== (eyeLook === "angry")) madAt = c.t; eyeLook = v.eyes; }                            // `eyes: sad` (a tear runs down), `eyes: closed` (asleep: the lids stay down), `eyes: angry` (tilted down to the middle, dark brows, a red face; his note, Dec 24), `eyes: normal`
         if (v.burned) burnAt = c.t;                                      // `burned: true`: his face turns red, until he is healed
         if (v.heal) healAt = c.t;                                        // `heal: true`: he is healed now (healing)
         if (v.head != null) { const k = smooth((c.t - headAt) / 0.5); headFrom = [lerp(headFrom[0], head[0], k), lerp(headFrom[1], head[1], k)]; head = HEADS[v.head] ?? (Array.isArray(v.head) ? v.head : [0, 0]); headAt = c.t; }
@@ -713,7 +714,7 @@
         }
       }
       const hk = smooth((t - headAt) / 0.5);
-      return { pos, face, pose, prev, poseAt, walk, eyes: eyeLook, healAt, red: burnAt == null ? 0 : smooth(clamp((t - burnAt) / 0.8)) * (healAt >= burnAt && healAt != null ? 1 - smooth(clamp((t - healAt - 0.6) / 1.6)) : 1), tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
+      return { pos, face, pose, prev, poseAt, walk, eyes: eyeLook, healAt, red: burnAt == null ? (eyeLook === "angry" ? 0.62 * (madAt == null ? 1 : smooth(clamp((t - madAt) / 0.7))) : madAt == null ? 0 : 0.62 * (1 - smooth(clamp((t - madAt) / 0.7)))) : smooth(clamp((t - burnAt) / 0.8)) * (healAt >= burnAt && healAt != null ? 1 - smooth(clamp((t - healAt - 0.6) / 1.6)) : 1), tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
     }
 
     /** Everything that depends on t (and only on t). */
@@ -791,12 +792,12 @@
       }
       // parts switched on (candles, dawn light…), each with its own fade
       for (const [key, part] of Object.entries(parts)) part.set(st.on[key] != null ? clamp((t - st.on[key]) / (part.fade ?? 0.5)) : 0, idle);
-      // people: hidden ones pop in when shown
+      // people: hidden ones pop in when shown (`instant: true`: a swap of bodies in one place, with no growing: a man whose cloak was just cut)
       for (const [name, a] of Object.entries(cast)) {
         const at = st.shown[name];
         let vis = 1;
         if (at != null && at < 0) vis = st.soft[name] ? 1 - clamp((t + at) / 0.6) : 0;
-        else if (a.spec.hidden) vis = at != null ? clamp((t - at) / (st.swap[name] ? 0.45 : 0.7)) : 0;
+        else if (a.spec.hidden) vis = at == null ? 0 : a.spec.instant && st.swap[name] && at >= 0 ? 1 : clamp((t - at) / (st.swap[name] ? 0.45 : 0.7));
         a.group.visible = vis > 0;
         const s = actorAt(name, t);
         if (tl.loop && set.direct) set.direct(name, s, tl, t, a);          // a party: the set says where everybody is and how they dance (kits/party-pray.js)
@@ -806,7 +807,7 @@
         a.group.rotation.x = s.tilt || 0;
         if (tl.loop) a.group.rotation.z = s.roll || 0;                     // swaying from side to side
         a.group.scale.setScalar(vis >= 1 ? 1 : st.swap[name] && at >= 0 ? 0.5 + 0.5 * smooth(vis) : Math.max(0.02, smooth(vis)));
-        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, s.clock ?? idle, s.prev, t - s.poseAt, s.carrying || Object.values(st.holds).some((h) => h.who === name));
+        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), a.spec.rides ? null : s.walk, s.clock ?? idle, s.prev, t - s.poseAt, s.carrying || Object.values(st.holds).some((h) => h.who === name));
         const sway = still || a.spec.head === false ? 0 : 1;
         // Standing still (his picks, Dec 21, 2026), all from the clock, each person at his own moment: he breathes
         // (children a little faster); standing, he leans his weight to one side now and then; and, sparingly ("not to
@@ -828,7 +829,7 @@
         // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
         if (a.eyes) a.eyes(s.eyes, idle);
         if (a.redden) a.redden(s.red);
-        if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
+        if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still || s.eyes === "closed" ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
         if (s.healAt != null || a.healing) (a.healing ??= healing(THREE, a, glow)).tick(s.healAt == null ? -1 : t - s.healAt);
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
@@ -1146,6 +1147,9 @@
     // the sleeve is the robe's color, the one right above his hand: the gold trim on the Mass priest's shoulder, seen on one
     // frame only, made his arms blink green and gold (his note, Dec 23). A bare forearm keeps the sleeve above it.
     const sleeve = {}; for (const s of [-1, 1]) sleeve[s] = last === 2 && low(arms[s][1]) !== low(arms[s][2]) ? arms[s][1] : arms[s][0];
+    // his idle frame may have lost that row (the head dips onto it) and keep only the shoulder: then the sleeve is the one of his stand frame, or a bishop's arms blink gold and red (his note, Dec 24)
+    if (last === 1 && stand && n === 2) { const E = stand.filter((c) => low(c) === e), y = Math.max(...E.map((c) => c[1])) - 2, S = new Map(stand.map((c) => [key(c[0], c[1], c[2]), c]));
+      for (const s of [-1, 1]) { const a = [0, 1, 2].map((i) => S.get(key(cX + 2 * s, y - i, zb))); if (a.every(Boolean) && low(a[1]) !== low(a[2])) sleeve[s] = a[1]; } }
     for (const [s, pts] of sides) for (const [dx, dy, pl, kind] of pts) {
       const x = cX + dx, y = sh + dy, z = zb + pl, k = key(x, y, z);
       if (M.has(k)) return null;
@@ -1169,7 +1173,9 @@
     if (!hc || beardOnly || !split.head.some((c) => low(c) === hc)) {
       const top = Math.max(...split.head.map((c) => c[1])), n = {}, ec = String(eyeCol || "").toLowerCase();
       for (const c of split.head) if (c[1] === top) n[low(c)] = (n[low(c)] || 0) + 1;
-      const cover = Object.keys(n).sort((p, q) => n[q] - n[p])[0] || "", skin = new Set();
+      let cover = Object.keys(n).sort((p, q) => n[q] - n[p])[0] || ""; const skin = new Set();
+      // a gold crown on a veil: the veil under it is what moves, or its ends stay behind when she turns her head (Olga: his note, Dec 24)
+      if (cover === "#e9ba42") { const m = {}; for (const c of split.head) if (c[1] < top && c[1] > eyeY && !shineOf(low(c))) m[low(c)] = (m[low(c)] || 0) + 1; const v = Object.keys(m).sort((p, q) => m[q] - m[p])[0]; if (v && split.head.some((c) => low(c) === v && c[1] < eyeY)) cover = v; }
       for (const e of split.head) if (low(e) === ec) for (const c of split.head) if (c[1] === e[1] - 1 && c[0] === e[0] && c[2] === e[2]) skin.add(low(c));
       const r = parseInt(cover.slice(1, 3), 16), g = parseInt(cover.slice(3, 5), 16), bl = parseInt(cover.slice(5, 7), 16);
       const none = skin.has(cover) || cover === ec || !!shineOf(cover) || (r > 180 && g > 130 && bl < 110);
@@ -1274,12 +1280,19 @@
     // voxel, just in front of the eye, riding on the head. Flat planes with a depth nudge, so no edge shows and nothing flickers.
     const lids = [], eyeList = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
     const flatMat = (c, n, basic) => new THREE[basic ? "MeshBasicMaterial" : "MeshLambertMaterial"]({ color: c, polygonOffset: true, polygonOffsetFactor: -2 * n, polygonOffsetUnits: -2 * n });
+    /** He lies on his back: two eyes with nothing above them and his forehead (or chin) in front of them. */
+    function facesUp(cells) {
+      const at = new Map(cells.map((c) => [`${c[0]},${c[1]},${c[2]}`, String(c[3]).toLowerCase()])), E = eyeCol ? cells.filter((c) => String(c[3]).toLowerCase() === eyeCol) : [];
+      const up = E.filter((c) => !at.has(`${c[0]},${c[1] + 1},${c[2]}`)), front = (c) => at.get(`${c[0]},${c[1]},${c[2] + 1}`);
+      return up.length === 2 && up.every((c) => front(c) && front(c) !== eyeCol);   // somebody standing has his eyes in front (a hollow head has eye blocks behind them)
+    }
     function eyeParts(cells, split, mesh) {
       if (!eyeCol) return;
       // his lying figures (joseph-asleep) look straight up: the eyes are on top, so the crying face goes there, turned
-      // to lie with him (his note, Dec 22). Only that: a sleeper keeps his plain eyes.
-      const has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`)), E0 = cells.filter((c) => String(c[3]).toLowerCase() === eyeCol), up = E0.filter((c) => !has.has(`${c[0]},${c[1] + 1},${c[2]}`));
-      const flat = !split && up.length === 2 && up.every((c) => has.has(`${c[0]},${c[1]},${c[2] + 1}`));
+      // to lie with him (his note, Dec 22). They shine and blink like everybody's; a sleeper (`eyes: closed`, or any
+      // `-asleep` figure not told otherwise) keeps his lids down (his notes, Dec 24).
+      const has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`));
+      const flat = !split && facesUp(cells);
       let face = null;
       if (flat) { cells = cells.map(([x, y, z, ...q]) => [x, -z, y, ...q]); face = new THREE.Group(); face.rotation.x = -Math.PI / 2; mesh.add(face); }
       const topAll = Math.max(...cells.map((c) => c[1])), big = tall > 12 ? 2 : 1, low = (c) => String(c[3]).toLowerCase();
@@ -1321,29 +1334,33 @@
         // its place; a tear runs down from the eye on his right
         const side = groups.indexOf(g) ? 1 : -1, dark = g[0][3];
         const sad = new THREE.Mesh(plane, flatMat(dark, 1)); sad.scale.set(w * V, 0.72 * h * V, 1); sad.position.set((x0 + 0.5 * w) * V, (y0 + 0.46 * h - oy) * V, z + 0.01 * V); sad.rotation.z = -side * 0.32; sad.visible = false;
+        const brow = new THREE.Mesh(plane, flatMat(new THREE.Color(opts.hair || dark).multiplyScalar(0.55), 2)); brow.scale.set(1.25 * w * V, 0.26 * h * V, 1); brow.position.set((x0 + 0.5 * w) * V, (y0 + 1.02 * h - oy) * V, z + 0.025 * V); brow.rotation.z = side * 0.4; brow.visible = false;
         const tear = side < 0 ? new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ color: "#8fd0ff", transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })) : null;
         if (tear) { tear.scale.set(0.3 * w * V, 0.42 * h * V, 1); tear.position.set((x0 + 0.5 * w) * V, 0, z + 0.01 * V); tear.visible = false; }
         const low3 = (c) => `${c[0]},${c[1]},${c[2]}`, keys = new Set(g.map(low3));
-        const eye = { shine, sad, tear, mesh: inst, idx: list.map((c, j) => (keys.has(low3(c)) ? j : -1)).filter((j) => j >= 0), dark, skin: near ? near[3] : dark, x0, y0: y0 - oy, w, h, mode: false };
-        for (const o of [shine, lid, sad, tear]) if (o) { o.userData.ignoreBounds = true; host.add(o); }
-        if (flat) shine.visible = false; else lids.push(lid);
+        const eye = { shine, sad, brow, tilt: side * 0.32, tear, mesh: inst, idx: list.map((c, j) => (keys.has(low3(c)) ? j : -1)).filter((j) => j >= 0), dark, skin: near ? near[3] : dark, x0, y0: y0 - oy, w, h, mode: false };
+        for (const o of [shine, lid, sad, brow, tear]) if (o) { o.userData.ignoreBounds = true; host.add(o); }
+        lids.push(lid);
         eyeList.push(eye);
       }
       // Ash Wednesday (`ash: true` on a cast entry): a small smudged cross of ashes on the forehead, over the eyes, riding on the head
       if (opts.ash) for (const [x, y, k] of ASH) { const m = new THREE.Mesh(plane, flatMat(k ? "#3c3734" : "#5a504a", 2)); m.scale.set(ASH_V * big * V, ASH_V * big * V, 1); m.position.set((xmid + x * ASH_V * big) * V, (ymid + (1 + y * ASH_V) * big - oy) * V, (zf + 0.5 - oz) * V + 0.02 * V); m.userData.ignoreBounds = true; host.add(m); }
     }
-    /** The look of the eyes: "sad" (tilted, with a tear running down) or the everyday eye. t moves the tear. */
+    /** The look of the eyes: "sad" (tilted, with a tear running down), "angry" (tilted the other way, with brows) or the everyday eye. t moves the tear. */
     function eyes(mode, t) {
       for (const e of eyeList) {
-        const sadNow = mode === "sad";
+        // asleep: the block itself is the lid (the lid's color all the way round), so no dark edge shows from the side
+        const mad = mode === "angry", sadNow = mode === "sad" || mad, shut = mode === "closed";   // the angry eye is the sad one tilted the other way, under a brow, with no tear
+        if (sadNow) e.sad.rotation.z = mad ? e.tilt : -e.tilt; e.brow.visible = mad;
+        if (!!e.shut !== shut) { e.shut = shut; e.shine.visible = !shut; if (e.mode === sadNow) { shut ? col.set(e.skin).multiplyScalar(0.86) : col.set(e.dark); for (const j of e.idx) e.mesh.setColorAt(j, col); if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true; } }
         if (e.mode !== sadNow) {
-          e.mode = sadNow; col.set(sadNow ? e.skin : e.dark);
+          e.mode = sadNow; col.set(sadNow || shut ? e.skin : e.dark); if (shut) col.multiplyScalar(0.86);
           for (const j of e.idx) e.mesh.setColorAt(j, col);
           if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true;
           e.sad.visible = sadNow;
           const k = sadNow ? 0.24 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.x = (e.x0 + 0.72 * e.w) * V; e.shine.position.y = (e.y0 + (sadNow ? 0.6 : 0.74) * e.h) * V;
         }
-        if (e.tear) { e.tear.visible = sadNow; if (sadNow) { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
+        if (e.tear) { e.tear.visible = sadNow && !mad; if (sadNow && !mad) { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
       }
     }
     // His face turns red and back (his note, Dec 24: the emperor's burned face): k 0 (his own skin) to 1 (red). Only the head's skin.
@@ -1378,7 +1395,7 @@
       // The head turns on its own (his trick from the Jesse scenes, docs/3d-tricks.md): everything above the neck that is
       // joined to his eyes (hair, a hat, a beard's top row), never a staff beside it. Found in each frame, so a bowed or
       // seated frame turns its own head. No eyes found (or a lying figure): the head stays part of the body.
-      const split = lie ? null : splitHead(drawCells, opts.eyes, tall > 12 ? 2 : 1, opts.hair);
+      const split = lie || facesUp(drawCells) ? null : splitHead(drawCells, opts.eyes, tall > 12 ? 2 : 1, opts.hair);
       const torso = split ? split.body : drawCells;
       const mesh = new THREE.InstancedMesh(geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }), torso.length);
       if (split) {

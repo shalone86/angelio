@@ -1,7 +1,7 @@
 // A grown-up's own plan for Today's Lesson (the builder, angelio.org/today/build/; owner's wish, Dec 2026). For one track it
 // lists the stages to practice, the same ones every day, from a date for some days (days 0 = until a grown-up changes it).
 // Kept in the kid's record "today:v1" (a kid key: it follows the kid and syncs, newest wins) as
-//   custom: { language: { steps: [{ app, stage, title }], from: "2026-12-17", days: 3, t }, math: { … } }
+//   custom: { language: { steps: [{ app, stage, title }], from: "2026-12-17", days: 3, t }, math: { … }, catechism: { … } }
 // While it is on, the Today page shows it instead of picking (track-view.js); a day's plan, once started, is kept as before.
 import { TRACKS, TODAY_APPS, SAVE_KEY, dateKey } from "../js/today.js";
 

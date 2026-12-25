@@ -62,6 +62,7 @@
           c += vec3(1.0, 0.96, 0.85) * pow(max(dot(reflect(-sun, nn), v), 0.0), 90.0) * 0.7; gl_FragColor = vec4(mix(c, haze, smoothstep(near, far, vD) * 0.8), 1.0); }` }));
     m.position.set(x, y, z); m.frustumCulled = false; scene.add(m); return (idle) => { U.t.value = idle; };
   };
+  root.LessonCore.sea = sea;   // for the river at Kyiv (kits/teachers-monks-2.js)
 
   // ───────── the things ─────────
   // the great lighthouse of Alexandria: a square tower, an eight-sided one, a round one, and the fire on top

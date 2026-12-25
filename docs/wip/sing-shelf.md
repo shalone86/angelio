@@ -15,6 +15,52 @@
 - **Cards are a made copy:** after changing a hymn in `apps/belltower/public/js/hymns.js`, run `node tools/hymn-cards.mjs`
   (`npm test` fails until you do). The local pictures show an empty Jesse Tree card: only the local stand-in.
 
+## Sections, and Christmas carols (his ask, Dec 24, 2026)
+
+![The Songbook in sections, and the carols on Watch & Sing](../img/songbook-sections.png)
+
+- **Why:** he couldn't find his Catechism songs: they were live, but last in a list of 39.
+- **Does:** the Songbook and Watch & Sing's "All hymns" page are in sections (`shelfOf` in `songbook.js`), the season's first. Christmas
+  Carols lead all through Advent and Christmas, with their own row on Watch & Sing's home page then. The Hymns row shows his call-and-echo songs early.
+- **New:** Hark! the Herald Angels Sing (verses 1 and 3), and Gloria in Excelsis Deo (the refrain of Angels We Have Heard, on its own card).
+- **Doesn't have:** the rest of Joy to the World (only its first two lines are here).
+
+## 15 new songs (his ask, Dec 24, 2026): live
+
+| Divine Liturgy (1906 Prostopinije) | Catholic | Spirituals and gospel |
+|---|---|---|
+| Our Father on a reciting tone, God Is the Lord (tones 2, 4, 5, 7, 8), O Come Let Us Worship, Holy Holy Holy Lord of Sabaoth, We Praise Thee, Blessed Be the Name, Many Years | Holy God We Praise Thy Name, Hail Holy Queen, Faith of Our Fathers | Go Tell It, Were You There, Lord I Want to Be a Christian, Jacob's Ladder, Amazing Grace |
+
+- **Sources** are in the comment above each song in `hymns.js`; all public domain, read from the printed page.
+- **Doesn't have:** tones 1, 3 and 6 (they need sharps or naturals the bells don't have; so does "Let my prayer arise"); the
+  Epistle reader's own tone (no printed public-domain source found yet; he could record it); Immaculate Mary (no pre-1931 source with its
+  usual English found); Blessed Assurance (one sharp); Balm in Gilead (in Gospel Pearls, 1921, no. 158: not read yet).
+- **Ask him to check by ear:** the English fitted to Eastern notes (repeated notes added or dropped), and the Slavonic spelling.
+
+## His Catechism songs as sing-alongs (Dec 24, 2026)
+
+**Status:** "Who Are the Saints?", "The Sign of the Cross" and "God Created It All" are live. "Jesus Teaches God Is Love" is off the
+site (`DRAFTS` in `hymns.js`): he says some notes are wrong and had no time to say which (Dec 24).
+**Next step:** when he's ready, ask which line sounds off and fix it. No new song until he has tried these with his kids.
+
+![Who Are the Saints? as call and echo](../img/songbook-call-and-echo.png)
+
+- **Does:** every line twice, 🎤 Leader (an octave lower) then 🙌 Echo; one chorus, one verse; the words follow along.
+- **Doesn't yet:** let him type a song in the Studio (it is in `hymns.js`, made with `turns()`), or start from its lesson's page.
+- **How the notes were found:** his voice was separated from the recording, then its pitch was compared note by note with
+  what we wrote: 86 of 90 land within a half step (octaves aside). Three of the other four are the first or last note of a line.
+  The Sign of the Cross: 104 of 108. God Created It All: 124 of 136 (10 more are just past a half step).
+  Jesus Teaches God Is Love: all 39 of the leader's, 20 of the 39 echoes (the kids sing those more freely, so the echo copies the leader).
+
+His wish: one short song per Catechism lesson, 1 verse and 1 chorus, call and echo only, so catechists sing it before class.
+The plan of 32 songs is in ROADMAP.md ("Catechism Music Series"). Words from his recordings (speech-to-text) and lead sheets:
+
+| Already call and echo: trim to 1 verse + chorus | Set to a nursery tune (notes known): needs shorter, echoed words |
+|---|---|
+| Who are the Saints, Jesus Teaches God is Love, God Created It All, Sign of the Cross, Jesus Wants Us to Forgive, Jesus is Lord, Who is Jesus Christ ("Glory to Jesus!" answers), Blessings | Eucharist (Baa Baa Black Sheep), Baptism (Mary Had a Little Lamb), Body of Christ (Head, Shoulders), Priest Indeed (If You're Happy), I Love to Pray (Apples and Bananas), We Hope to Go to Heaven (A Tisket A Tasket), When We Go to Mass (Mulberry Bush) |
+
+The words are his: never write them. To build: a way to type a song in the Studio.
+
 ## Five looks for the notes
 
 One button in the sing-along steps through them and remembers the last:
