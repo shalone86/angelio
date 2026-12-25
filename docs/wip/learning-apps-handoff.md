@@ -111,3 +111,16 @@ He said "Start the pictures". Letters 326, Read 328, Spell 312, Write 177; 158 n
 `tools/front-pics/word-pics.txt` has one line per emoji (emoji, picture, spec). After a change: `node tools/front-pics/word-pics.mjs`, then `node tools/front-pics/questions.mjs letters read spell write`. The script writes each app's `things.js` and the list in `sw.js`.
 Private pages (Notes button; Read's stories need the hub, so they don't load there): Letters a01e2872-b58b-4a2a-b66c-a65db15a8854, Read 7a2ec47a-42b2-4ea6-b680-b2b7a28cdeb4, Spell 1d97ea41-74a8-4327-94f0-c1eca5024a63, Write 35b1bdf9-a55d-432c-99ee-937004718ba6.
 Next: his notes, then hosts (no repeats, equal men and women), then voices. The letter sounds stay his own recordings. After these four: one matching set of voxel icons for the homepage and the apps, on a private page first.
+
+He said "The pictures are good" (Dec 25, 2026): the four apps' pictures are OK'd, not yet pushed to main.
+
+## Icons (Dec 25, 2026, on the branch, not live)
+
+"Homepage then hosts." 26 voxel icons: the homepage's five sections (still his feathers with a halo, now voxel), Read Together and all 21 apps. One list draws them all: `PLAYWRIGHT=… node tools/front-pics/icons.mjs [name …]` (`--sheet out.png` to look first). It writes icon.svg, icon-maskable.svg and the PNGs. The main Angelio logo is unchanged.
+Private page, old against new: 8c5288f6-de72-4b0f-b1e8-ae8f53164a53 (`docs/wip/art-pages/iconpage.py`).
+
+## Letters, Read, Spell and Write hosts (Dec 25, 2026: offered, waiting for his picks)
+
+None used before. Letters: PreK alligator (man), K koala (woman). Read: 1 turtle (m), 2 unicorn (w), 3 dragon (m), 4 flamingo (w), 5 whale (w). Spell: 1 clownfish (w), 2 seal (m), 3 raccoon (m), 4 tiger (w), 5 gorilla (m). Write: 1 ladybug (w), 2 crab (m), 3 peacock (m), 4 polar bear (w), 5 crow (w). 8 men, 9 women.
+Choice page: e83471c3-f5ce-49cf-a1da-288346cf960e (`picks`, `notes`); voices in `REUSE`, tools/host-voices/design.py.
+Grammar's recordings are in and its tests pass; Regroup is still recording. The push needs hub v147 or later and Watch v195 or later.

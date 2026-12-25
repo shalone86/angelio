@@ -7,7 +7,11 @@ SETS = {'fractions-maps': ('Fractions and Maps', [('Fraction Feast', [('chick', 
         'measure-doubles': ('Measure and Doubles', [('Measure & Time', [('mouse', 'Mouse', 'Grades K–1'), ('donkey', 'Donkey', '2nd Grade'), ('goose', 'Goose', '3rd Grade'), ('pig', 'Pig', 'Grades 4–5')]),
           ('Doubles!', [('frog', 'Frog', 'Grade 1'), ('dog', 'Dog', 'Grade 2'), ('cow', 'Cow', 'Grade 3'), ('goat', 'Goat', 'Grade 4'), ('octopus', 'Octopus', 'Grade 5')])]),
         'grammar-regroup': ('Grammar and Regroup', [('Grammar', [('penguin', 'Penguin', 'Grade 1'), ('parrot', 'Parrot', 'Grade 2'), ('deer', 'Deer', 'Grade 3'), ('wolf', 'Wolf', 'Grade 4'), ('swan', 'Swan', 'Grade 5')]),
-          ('Regroup!', [('monkey', 'Monkey', 'Grade 1'), ('otter', 'Otter', 'Grade 2'), ('panda', 'Panda', 'Grade 3'), ('zebra', 'Zebra', 'Grade 4'), ('dolphin', 'Dolphin', 'Grade 5')])])}
+          ('Regroup!', [('monkey', 'Monkey', 'Grade 1'), ('otter', 'Otter', 'Grade 2'), ('panda', 'Panda', 'Grade 3'), ('zebra', 'Zebra', 'Grade 4'), ('dolphin', 'Dolphin', 'Grade 5')])]),
+        'letters-read-spell-write': ('Letters, Read, Spell and Write', [('Letter Lane', [('alligator', 'Alligator', 'PreK'), ('koala', 'Koala', 'Kindergarten')]),
+          ('Read Aloud', [('turtle', 'Turtle', 'Grade 1'), ('unicorn', 'Unicorn', 'Grade 2'), ('dragon', 'Dragon', 'Grade 3'), ('flamingo', 'Flamingo', 'Grade 4'), ('whale', 'Whale', 'Grade 5')]),
+          ('Spelling', [('clown-fish', 'Clownfish', 'Grade 1'), ('seal', 'Seal', 'Grade 2'), ('raccoon', 'Raccoon', 'Grade 3'), ('tiger', 'Tiger', 'Grade 4'), ('gorilla', 'Gorilla', 'Grade 5')]),
+          ('Writing Skills', [('ladybug', 'Ladybug', 'Grade 1'), ('crab', 'Crab', 'Grade 2'), ('peacock', 'Peacock', 'Grade 3'), ('polar-bear', 'Polar bear', 'Grade 4'), ('crow', 'Crow', 'Grade 5')])])}
 NAMES, HOSTS = SETS[sys.argv[3] if len(sys.argv) > 3 else 'fractions-maps']; ALL = [h[0] for _, L in HOSTS for h in L]
 b = lambda data, t: f'data:{t};base64,' + base64.b64encode(data).decode()
 def mp3(p): return subprocess.run(['/opt/homebrew/bin/ffmpeg', '-v', 'error', '-i', p, '-af', 'loudnorm=I=-17:TP=-1.5:LRA=11', '-ar', '24000', '-ac', '1', '-b:a', '64k', '-f', 'mp3', '-'], capture_output=True, check=True).stdout
