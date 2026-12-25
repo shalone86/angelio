@@ -2612,7 +2612,7 @@
   },
   "lead-3": {
    "text": "Gregory loved to hear the Church pray and sing. There is a beautiful old kind of singing, with only voices. It's called Gregorian chant, and it's named after him! And in the East, when Byzantine Catholics pray the Presanctified Liturgy in Great Lent, they remember Saint Gregory too. East and West both love him! The Catechism says,",
-   "key": "qwen:history|0.9|Gregory loved to hear the Church pray and sing. There is a beautiful old kind of singing, with only voices. It's called Gregorian chant, and it's named after him! And in the East, when Byzantine Catholics pray the Presanctified Liturgy in Great Lent, they remember Saint Gregory too. East and West both love him! The Catechism says,|{\"Byzantine\": \"Byezentine\", \"Presanctified\": \"Preesanktified\"}",
+   "key": "qwen:history|0.9|Gregory loved to hear the Church pray and sing. There is a beautiful old kind of singing, with only voices. It's called Gregorian chant, and it's named after him! And in the East, when Byzantine Catholics pray the Presanctified Liturgy in Great Lent, they remember Saint Gregory too. East and West both love him! The Catechism says,|{\"Byzantine\": \"Bizenteen\", \"Presanctified\": \"Preesanktified\"}",
    "words": [
     [
      0.243,
@@ -2760,147 +2760,147 @@
      "him!"
     ],
     [
-     11.842,
-     12.553,
+     11.861,
+     12.491,
      "And"
     ],
     [
-     12.599,
-     13.112,
+     12.532,
+     12.987,
      "in"
     ],
     [
-     13.145,
-     13.659,
+     13.016,
+     13.471,
      "the"
     ],
     [
-     13.692,
-     14.403,
+     13.501,
+     14.131,
      "East,"
     ],
     [
-     14.551,
-     14.705,
+     14.275,
+     14.407,
      "when"
     ],
     [
-     14.715,
-     15.083,
+     14.416,
+     14.73,
      "Byzantine"
     ],
     [
-     15.107,
-     15.432,
+     14.75,
+     15.029,
      "Catholics"
     ],
     [
-     15.453,
-     15.65,
+     15.046,
+     15.215,
      "pray"
     ],
     [
-     15.663,
-     15.774,
+     15.226,
+     15.321,
      "the"
     ],
     [
-     15.781,
-     16.364,
+     15.327,
+     15.825,
      "Presanctified"
     ],
     [
-     16.401,
-     16.727,
+     15.856,
+     16.134,
      "Liturgy"
     ],
     [
-     16.747,
-     16.859,
+     16.152,
+     16.247,
      "in"
     ],
     [
-     16.866,
-     17.106,
+     16.253,
+     16.458,
      "Great"
     ],
     [
-     17.121,
-     17.318,
+     16.472,
+     16.64,
      "Lent,"
     ],
     [
-     18.066,
-     18.303,
+     17.309,
+     17.49,
      "they"
     ],
     [
-     18.318,
-     18.819,
+     17.502,
+     17.885,
      "remember"
     ],
     [
-     18.851,
-     19.22,
+     17.91,
+     18.193,
      "Saint"
     ],
     [
-     19.244,
-     19.745,
+     18.211,
+     18.594,
      "Gregory"
     ],
     [
-     19.777,
-     19.948,
+     18.619,
+     18.75,
      "too."
     ],
     [
-     20.661,
-     20.916,
+     19.328,
+     19.583,
      "East"
     ],
     [
-     20.932,
-     21.187,
+     19.599,
+     19.854,
      "and"
     ],
     [
-     21.203,
-     21.529,
+     19.87,
+     20.196,
      "West"
     ],
     [
-     21.55,
-     21.875,
+     20.216,
+     20.542,
      "both"
     ],
     [
-     21.896,
-     22.151,
+     20.563,
+     20.817,
      "love"
     ],
     [
-     22.167,
-     22.422,
+     20.834,
+     21.088,
      "him!"
     ],
     [
-     23.153,
-     23.319,
+     21.82,
+     21.985,
      "The"
     ],
     [
-     23.329,
-     24.005,
+     21.996,
+     22.672,
      "Catechism"
     ],
     [
-     24.048,
-     24.277,
+     22.715,
+     22.944,
      "says,"
     ]
    ],
-   "dur": 24.777
+   "dur": 23.443
   }
  }
 }

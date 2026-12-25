@@ -13,7 +13,7 @@ kicker: The Middle Ages · Lesson 3
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Byzantine: Byezentine, Presanctified: Preesanktified }
+  respell: { Byzantine: Bizenteen, Presanctified: Preesanktified }
 music:
   song: holy-god
   volume: 0.08

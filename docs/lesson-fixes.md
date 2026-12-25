@@ -292,6 +292,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **A real bell, not "ding, ding"**: `ring: true` on any cue shakes a little hand bell (`ring: 5` for more swings) (his note, Dec 24).
 - **Someone who writes and faces us writes for himself**: the book is turned to him, so his lines go from his left to his right and away from its top, which is nearest us (his note, Dec 24).
 - **A line with no full stop can stop dead on its last word** ("the wisdom of God"): `respell` its last words with a period (his note, Dec 24).
-- **"Byzantine" is said "B-eye-zentine"**: `respell: { Byzantine: Byezentine }` (his note, Dec 24).
+- **"Byzantine" is said "biz-en-teen"**, never "B-eye-zentine": if a voice says it wrong, `respell: { Byzantine: Bizenteen }` (his note, Dec 24).
 - **The same room twice needs another view**: the same camera with other people in it looks like a jump. Come in close, then ease out (his note, Dec 24).
 - **A sleeve is one color from shoulder to hand**, or it changes color when he breathes (his note, Dec 24).

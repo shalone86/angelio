@@ -13,7 +13,7 @@ kicker: The Middle Ages · Lesson 2
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Byzantine: Byezentine, and the wisdom of God: and the wisdom of God., Kyiv: Keev, does Hagia: does Hahgya, came to Hagia: came to Hahgya }
+  respell: { Byzantine: Bizenteen, and the wisdom of God: and the wisdom of God., Kyiv: Keev, does Hagia: does Hahgya, came to Hagia: came to Hahgya }
 music:
   song: holy-god
   volume: 0.08
