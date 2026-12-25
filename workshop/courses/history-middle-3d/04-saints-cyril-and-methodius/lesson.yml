@@ -1,0 +1,338 @@
+# The Middle Ages, lesson 4 (Dec 2026). Home base is Grandpa's study. It cuts away to a green hill in Moravia (the prince's people, then the brothers' school), the room
+# where Cyril made the letters, a harbor on the way to Rome, the pope's church with the books on the altar, Cyril's little room, and a Byzantine church today. Computer voices.
+title: "Saints Cyril and Methodius"
+slug: saints-cyril-and-methodius
+status: draft
+course: history-middle-3d
+number: 4
+excerpt: >-
+  Two brothers made a whole new alphabet, so that the Slavs could read and pray in their own language. For kids.
+watch_id: history-cyril-methodius-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, middle-sophia, middle-gregory, middle-slavs]
+kicker: The Middle Ages · Lesson 4
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Byzantine: Bizenteen }
+  cast:
+    cyril: { speaker: "qwen:saint-andrew", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  lead: "Saints"
+  title: "Cyril and Methodius"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: letter-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: monk-orthodox-skufia-idle, size: 1.6, pos: [-0.85, -0.12, 0.1], face: 0.3, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+    - { kit: thumb-halo, v: 0.2, pos: [-0.85, -0.12, 0.1], face: 0.1 }
+    - { figure: monk-orthodox-idle, size: 1.6, pos: [0.85, -0.12, 0.1], face: -0.3, look: { hair: "#a8a49c", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { kit: thumb-halo, v: 0.2, pos: [0.85, -0.12, 0.1], face: -0.1 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#4f8a6a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#d8973a", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", shirt: "#8a4a8a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Praise God" }
+  away:
+    moravia:
+      set: moravia-hill
+      cast:
+        prince: { body: man-beard, figure: rastislav-idle, mark: prince, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a" } }
+        rider: { body: man, figure: rus-warrior-idle, mark: guard, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#e0b48c" } }
+        mv-1: { body: man-beard, figure: joseph-idle, mark: v1, recolor: { "#b8863b": "#7a5a3a", "#3f6b4a": "#d8c8a0" }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+        mv-2: { body: woman, figure: woman-veil-idle, mark: v2, recolor: { "#f4efe6": "#e8dcc0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#a84a3a", belt: "#3a2a20", shoes: "#5a4030" } }
+        mv-3: { body: man-beard, figure: man-beard-idle, mark: v3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#e0b48c", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" } }
+        mv-4: { body: child-girl, figure: child-girl-idle, mark: v4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a", dress: "#d8973a", shoes: "#3a2a20" } }
+        mv-5: { body: old-man, figure: old-man-idle, mark: v5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", shirt: "#7a6a4a", belt: "#4a3a2a", shoes: "#5a4030" } }
+    letters:
+      set: letters-room
+      cast:
+        cyril-l: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: cyril, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+        meth-l: { body: man-beard, figure: monk-orthodox-idle, mark: meth, look: { eyes: "#2a1a10", hair: "#a8a49c", skin: "#d8a878" } }
+      props:
+        letters: { kit: slav-letters, mark: letters }
+    school:
+      set: moravia-hill
+      school: true
+      cast:
+        cyril-s: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: teach, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+        meth-s: { body: man-beard, figure: monk-orthodox-idle, mark: help, look: { eyes: "#2a1a10", hair: "#a8a49c", skin: "#d8a878" } }
+        sk-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#c8503a", shoes: "#3a2a20" } }
+        sk-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", dress: "#3f7ab0", shoes: "#3a2a20" } }
+        sk-3: { body: child, figure: child-idle, mark: k3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a", shirt: "#5a9a58", shoes: "#3a2a20" } }
+        sk-4: { body: child-girl, figure: child-girl-idle, mark: k4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#a85a8a", shoes: "#3a2a20" } }
+        sk-5: { body: woman, figure: woman-veil-idle, mark: k5, recolor: { "#f4efe6": "#d8a050" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#4a7a6a", belt: "#3a2a20", shoes: "#5a4030" } }
+        sk-6: { body: man-beard, figure: man-beard-idle, mark: k6, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a", shirt: "#8a6a3a", belt: "#5a3020", shoes: "#5a4030" } }
+    harbor:
+      set: paul-harbor
+      cast:
+        cyril-h: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: paul, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+        meth-h: { body: man-beard, figure: monk-orthodox-idle, mark: h2, look: { eyes: "#2a1a10", hair: "#a8a49c", skin: "#d8a878" } }
+        ang-1: { body: man, figure: early-bishop-shaven-idle, mark: h3, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", chasuble: "#8a3a4a" } }
+        ang-2: { body: man-beard, figure: early-bishop-idle, mark: h4, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#d8a878", chasuble: "#3f6a8a" } }
+        ang-3: { body: man-beard, figure: joseph-idle, mark: h1, recolor: { "#b8863b": "#c8783a", "#3f6b4a": "#e8d8b0" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        ang-4: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", shirt: "#d8a040", shoes: "#3a2a20" } }
+    pope:
+      set: mary-major
+      cast:
+        hadrian: { body: man-beard, figure: saint-gregory-plain-idle, mark: pope, look: { eyes: "#2a1a10", hair: "#c8c4bc", skin: "#e0b48c" } }
+        cyril-p: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: k2, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+        meth-p: { body: man-beard, figure: monk-orthodox-idle, mark: k4, look: { eyes: "#2a1a10", hair: "#a8a49c", skin: "#d8a878" } }
+        dea-1: { body: man, figure: early-bishop-shaven-idle, mark: k1, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060", chasuble: "#8a2f4a" } }
+        fol-1: { body: woman, figure: woman-veil-idle, mark: k3, recolor: { "#f4efe6": "#e8c8a0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#3f6a8a", belt: "#3a2a20", shoes: "#5a4030" } }
+        fol-2: { body: man-beard, figure: joseph-idle, mark: k6, recolor: { "#b8863b": "#3f7a5a", "#3f6b4a": "#e8d8b0" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        fol-3: { body: child, figure: child-idle, mark: k5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a", shirt: "#d8a040", shoes: "#3a2a20" } }
+    cell:
+      set: brothers-cell
+      cast:
+        cyril-c: { body: man-beard, figure: monk-orthodox-lying, mark: bed, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+        meth-c: { body: man-beard, figure: monk-orthodox-idle, mark: sit, look: { eyes: "#2a1a10", hair: "#a8a49c", skin: "#d8a878" } }
+    parish:
+      set: sophia-parish
+      cast:
+        priest-t: { body: man-beard, figure: east-priest-cense, mark: priest-cense, recolor: { "#3399cc": "#c8a040", "#ffff33": "#d4a436", "#ccffff": "#ff8a2a" }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#e0b48c", chasuble: "#c8a040" } }
+        par-1: { body: man, figure: man-idle, mark: side-l, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#3a6a8a", belt: "#5a3020", shoes: "#5a4030" } }
+        par-2: { body: woman, figure: woman-idle, mark: side-r, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#8a5a36", dress: "#8a4a6a", belt: "#3a2820", shoes: "#2e2420" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Today we meet two brothers, Cyril and Methodius. They grew up in a Greek city by the sea. And they could speak the language of the Slavs, too. Now, far away in Moravia, there lived a prince of the Slavs. Many teachers had come to his people. But the people could not understand them! So the prince wrote to the emperor. He asked for a teacher
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Today we, camera: talk, grandpa: stand, kid: stand }
+      - { at: Now far away, go: moravia, camera: wide, mv-1: hands-back, mv-5: hands-back }
+      - { at: But the people, mv-3: think, mv-4: { head: right } }
+      - { at: So the prince, prince: hold-out, holds: { scroll: prince } }
+      - { at: He asked, camera: card, ease: 4 }
+
+  - id: quote-1
+    say: "able to explain to them the true Christian faith in their own language"
+    quote: { cite: "Prince Rastislav, in Slavorum Apostoli 5", highlight: "in their own language" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      The emperor knew just who to send. The two brothers! And Cyril said, I will go with joy!
+    cues:
+      - { at: 0, camera: wide, ease: 4, prince: stand }
+
+  - id: need-q
+    say: "What did the prince's people need? A teacher they could understand, a faster horse, or a bigger hat?"
+    ask:
+      choose:
+        - { text: "A teacher they could understand", say: "A teacher they could understand" }
+        - { text: "A faster horse", say: "a faster horse" }
+        - { text: "A bigger hat", say: "a bigger hat" }
+      answer: 1
+      recap: { say: "What did the prince's people need? A teacher they could understand, a faster horse, or a bigger hat?", q: "What did the prince's people need?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+      - { at: 0.1, holds: { scroll: none } }
+
+  - id: lead-2
+    say: >-
+      A teacher they could understand! But there was a problem. The Slavs had no letters of their own to write with. And no letters means no books! So Cyril prayed. And he made a whole new alphabet! Then the brothers began to write the Gospel in Slavonic, the language of the Slavs. One of the first things they wrote was this.
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: But there was, go: letters, camera: wide, cyril-l: hands-back, meth-l: stand }
+      - { at: So Cyril, cyril-l: pray-standing }
+      - { at: And he made, cyril-l: point, light: letters.show }
+      - { at: Then the brothers, camera: table, ease: 4, cyril-l: { walk: write, pose: stand } }
+      - { at: One of, meth-l: hands-back }
+
+  - id: quote-2
+    say: "In the beginning was the Word"
+    quote: { cite: "John 1:1", highlight: "the Word" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      The Word is Jesus! Now the Slavs could read about him themselves.
+    cues:
+      - { at: 0, camera: wide, ease: 4, cyril-l: hold-out }
+
+  - id: letter-tap
+    say: >-
+      The very first letter that Cyril made looks like something you know. Tap the letter that looks like a cross!
+    ask:
+      tap: letters.az
+      then: { light: letters.glow }
+      q: Tap the letter that looks like a cross!
+      hint: 4
+      auto: 1.6
+      hold: 2.6
+      recap:
+        say: "What did Cyril make for the Slavs? A new boat, a new alphabet, or a new bridge?"
+        q: "What did Cyril make for the Slavs?"
+        choose:
+          - { text: "A new boat", say: "A new boat" }
+          - { text: "A new alphabet", say: "a new alphabet" }
+          - { text: "A new bridge", say: "a new bridge" }
+        answer: 2
+        cues: [{ at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }]
+    cues:
+      - { at: 0, camera: tiles, ease: 3, cyril-l: { head: right } }
+
+  - id: lead-3
+    say: >-
+      You found the cross! So the brothers went to Moravia. They taught the children to read. And they prayed the Liturgy in Slavonic, so everybody understood! But then, on the way to Rome, some men were angry with them. They said, You may praise God only in Hebrew, or Greek, or Latin! Cyril looked up at the sky. And he said,
+    cues:
+      - { at: 0, camera: tiles, cyril-l: wave }
+      - { at: So the brothers, go: school, camera: wide, cyril-s: point, meth-s: hands-back, sk-5: hands-back }
+      - { at: And they prayed, cyril-s: pray-standing, meth-s: pray-standing, sk-1: pray-standing, sk-2: pray-standing, sk-6: pray-standing }
+      - { at: But then, go: harbor, camera: wide, ang-1: arms-crossed, ang-2: hands-back }
+      - { at: They said you, ang-1: { eyes: angry, pose: arms-crossed }, ang-2: { eyes: angry, pose: hold-out } }
+      - { at: Cyril looked, cyril-h: { head: up } }
+
+  - id: quote-3
+    say: "Do not all breathe the air in the same way?"
+    voices: { "Do not": cyril }
+    quote: { cite: "Saint Cyril, in Slavorum Apostoli 17", highlight: "all breathe the air" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      The same sun shines on everybody. The same air is for everybody. And God listens to everybody, in every language!
+    cues:
+      - { at: 0, camera: wide, cyril-h: { pose: hold-wide, head: ahead }, ang-1: { eyes: normal, pose: think }, ang-2: { eyes: normal, pose: hands-back } }
+
+  - id: lang-q
+    say: "How many languages does God understand? Only one, only three, or all of them?"
+    ask:
+      choose:
+        - { text: "Only one", say: "Only one" }
+        - { text: "Only three", say: "only three" }
+        - { text: "All of them", say: "all of them" }
+      answer: 3
+      recap: { say: "How many languages does God understand? Only one, only three, or all of them?", q: "How many languages does God understand?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-4
+    say: >-
+      All of them! In Rome, the pope was so happy to meet the brothers. His name was Hadrian. He blessed the Slavonic books, and he had them put on the altar! But then Cyril got very sick. He knew he was going to die soon. Methodius loved his quiet home, a monastery on a mountain. He could go back there and rest. But Cyril said to his brother,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: In Rome the, go: pope, camera: wide, fol-2: hands-back }
+      - { at: He blessed, hadrian: bless, light: books.glow }
+      - { at: But then Cyril, go: cell, camera: wide, meth-c: { eyes: sad } }
+      - { at: Methodius loved, meth-c: hands-back }
+
+  - id: quote-4
+    say: "do not for the sake of the Mountain give up your work of teaching."
+    voices: { "do not": cyril }
+    quote: { cite: "Saint Cyril, in Slavorum Apostoli 6", highlight: "give up your work of teaching" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      And Methodius did not give up! He became a bishop, and he taught the Slavs for the rest of his life. Even today, many Byzantine churches still pray in Slavonic.
+    cues:
+      - { at: 0, camera: wide, meth-c: { eyes: normal, pose: pray-standing } }
+      - { at: Even today, go: parish, camera: liturgy }
+
+  - id: true-q
+    say: "True or false? When it got hard, Methodius gave up teaching."
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn from Cyril and Methodius? Which sentence goes on the board? God likes only one language. We can praise God in every language. Or, books are for mice?
+    ask:
+      choose:
+        - { text: "God likes only one language.", say: "God likes only one language" }
+        - { text: "We can praise God in every language.", say: "We can praise God in every language" }
+        - { text: "Books are for mice.", say: "books are for mice" }
+      answer: 2
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: We can, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, ask somebody to teach you a prayer in another language. God will love to hear it! God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: sa, label: "Pope Saint John Paul II: Slavorum Apostoli (Apostles of the Slavs)", url: "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_19850602_slavorum-apostoli.html" }
+  - { id: ce, label: "Catholic Encyclopedia: Saints Cyril and Methodius", url: "https://www.newadvent.org/cathen/04592a.htm" }
+  - { id: ccc, label: "Catechism of the Catholic Church (John 1:1)", url: "https://www.vatican.va/archive/ENG0015/__P19.HTM" }
+  - { id: wiki, label: "Wikipedia: Glagolitic script (background)", url: "https://en.wikipedia.org/wiki/Glagolitic_script", reference: true }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: "Prince Rastislav of Moravia asked the emperor for a teacher who could explain the faith to his people in their own language, and the emperor sent the brothers."
+    in: [lead-1, quote-1, explain-1, need-q]
+    quotes:
+      - { from: sa, cite: "Slavorum Apostoli 5", text: "able to explain to them the true Christian faith in their own language" }
+      - { from: sa, cite: "Slavorum Apostoli 9", text: "I will go with joy to that land" }
+      - { from: ce, cite: "Catholic Encyclopedia", text: "were born in Thessalonica" }
+    note: "About the year 863. Many Slavs lived around their city, Thessalonica."
+  - says: "Cyril made a new alphabet, and with Methodius he translated the Gospels into Slavonic."
+    in: [lead-2, quote-2, explain-2, letter-tap]
+    quotes:
+      - { from: ce, cite: "Catholic Encyclopedia", text: "Cyril invented an alphabet and, with the help of Methodius, translated the Gospels" }
+      - { from: ccc, cite: "John 1:1, in the Catechism 291", text: "In the beginning was the Word" }
+      - { from: cop, cite: "Christ – Our Pascha 61", text: "into a language that the Slavic nations could understand" }
+    note: "His alphabet is the Glagolitic one; its first letter, az, has the shape of a cross. The Cyrillic letters, named for him, came from his helpers' pupils (Slavorum Apostoli). That the Gospel of John came first: his old Life."
+  - says: "On the way to Rome some said that God may be praised in only three languages, and Cyril answered them."
+    in: [lead-3, quote-3, explain-3, lang-q, teach, goodbye]
+    quotes:
+      - { from: sa, cite: "Slavorum Apostoli 17", text: "Do not all breathe the air in the same way?" }
+      - { from: sa, cite: "Slavorum Apostoli 5", text: "Their route passed through Venice" }
+  - says: "Pope Hadrian II approved the Slavonic books and had them placed on the altar; Cyril died in Rome in 869, and asked his brother not to give up teaching."
+    in: [lead-4, quote-4, explain-4, true-q]
+    quotes:
+      - { from: sa, cite: "Slavorum Apostoli 5", text: "He approved the Slavonic liturgical books, which he ordered to be solemnly placed on the altar" }
+      - { from: sa, cite: "Slavorum Apostoli 6", text: "do not for the sake of the Mountain give up your work of teaching" }
+    note: "Methodius became an archbishop. He was even put in prison for more than two years, and Pope John VIII had him set free. The altar was in Saint Mary Major."

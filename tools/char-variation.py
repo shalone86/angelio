@@ -3544,7 +3544,7 @@ MAKERS["king-riding-idle"] = king_riding
 # Every crown is metal (his ask, Dec 24, 2026: "all crowns in all videos should have the armor shine"): the gold on these
 # heads becomes the gold of METALS in core.js, which shines. Belts and trim keep their cloth gold.
 CROWNED = ("constantine-voxel", "esther", "king-david", "king-david-staff", "king-riding", "kitchen-chef-elizabeth", "magi-bearded", "magi-old",
-           "magi-young", "persian-king", "saint-helena", "saint-helena-free", "saint-olga", "saint-vladimir", "solomon", "king-ethelbert", "queen-bertha")
+           "magi-young", "persian-king", "saint-helena", "saint-helena-free", "saint-olga", "saint-vladimir", "solomon", "king-ethelbert", "queen-bertha", "rastislav", "princess-anna")
 
 
 def metal_crown(frames):
@@ -3667,6 +3667,20 @@ def pope_plain():
 MAKERS["saint-gregory-plain-idle"] = pope_plain
 MAKERS["king-ethelbert-sit"] = lambda: low_seat("king-ethelbert-idle")
 MAKERS["queen-bertha-sit"] = lambda: low_seat("queen-bertha-idle")
+
+
+def rastislav():
+    """Rastislav, prince of Moravia, who asked for a teacher his people could understand: his bearded man in a blue robe edged with gold, and a crown."""
+    return with_hat(lambda: clergy(["#2f4f86", "#2f4f86", "#3a5e98", "#7a5230"], GOLD, trim=GOLD, beard=True), "crown-red")
+
+
+def princess_anna():
+    """Anna, the emperor's sister, Saint Vladimir's wife: his veiled woman in purple with a gold belt, a white veil and a crown."""
+    h, k, p, fs = woman_veil("idle")
+    return h, k, p, put_hat([[(x, y, z, "#6b35a0" if c == DRESS else GOLD if c == BELT else "#4a2478" if c == SHOES else c) for x, y, z, c in f] for f in fs], "crown-blue")
+
+
+MAKERS.update({"rastislav-idle": rastislav, "princess-anna-idle": princess_anna, "monk-orthodox-lying": lambda: lying(lambda: monk(*MONKS["monk-orthodox-idle"]))})
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all

@@ -1,0 +1,321 @@
+# The Middle Ages, lesson 5 (Dec 2026). Home base is Grandpa's study. It cuts away to Kyiv on its hill with the wooden statues, a baptistery by the sea, the river, the prince's
+# table for the poor beside his new stone church, and the hill with his statue today. Olga's own story is saints-teachers-3d/06. Computer voices.
+title: "Saint Vladimir and the Baptism of Kyiv"
+slug: saint-vladimir-and-the-baptism-of-kyiv
+status: draft
+course: history-middle-3d
+number: 5
+excerpt: >-
+  A fierce prince met Jesus, and everything changed. The story of Saint Vladimir, and the day a whole city was baptized in the river. For kids.
+watch_id: history-vladimir-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, middle-sophia, middle-gregory, middle-slavs]
+kicker: The Middle Ages · Lesson 5
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Kyiv: Keev, Byzantine: Bizenteen }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  lead: "Saint Vladimir"
+  title: "The Baptism of Kyiv"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: river-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: saint-vladimir-idle, size: 2.24, pos: [0, 0, 0.1], look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+    - { kit: thumb-halo, v: 0.28, pos: [0, 0, 0.1] }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a", dress: "#3f7ab0", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#8a5a36", shirt: "#c8503a", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", dress: "#5a9a58", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "A New Heart" }
+  away:
+    idols:
+      set: kyiv-idols
+      cast:
+        vlad: { body: man-beard, figure: saint-vladimir-idle, mark: prince, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#e2b085" } }
+        war-1: { body: man, figure: rus-warrior-idle, mark: w1, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a" } }
+        war-2: { body: man, figure: rus-warrior-idle, mark: w2, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+        ky-1: { body: man-beard, figure: man-beard-idle, mark: p1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" } }
+        ky-2: { body: woman, figure: woman-veil-idle, mark: p2, recolor: { "#f4efe6": "#d8a05a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#a84a3a", belt: "#3a2a20", shoes: "#5a4030" } }
+        ky-3: { body: child, figure: child-idle, mark: p3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#c8a030", shoes: "#3a2a20" } }
+    font:
+      set: olga-font
+      cast:
+        vlad-f: { body: man-beard, figure: man-beard-idle, mark: emperor, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#e2b085", shirt: "#aeb0b4", belt: "#5a3020", shoes: "#5a4030" } }
+        bishop-f: { body: man-beard, figure: early-bishop-old-idle, mark: bishop, look: { eyes: "#2a1a10", hair: "#b8b0a4", skin: "#d8a878", chasuble: "#c8a040" } }
+        anna-f: { body: woman, figure: princess-anna-idle, mark: w2, head: false, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        men-f: { body: man-beard, figure: kyiv-envoy-idle, mark: w3, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a" } }
+        men-g: { body: man-beard, figure: joseph-idle, mark: w1, recolor: { "#b8863b": "#8a3a4a", "#3f6b4a": "#c8a050" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+    pull:
+      set: kyiv-idols
+      pull: war-3
+      cast:
+        vlad-2: { body: man-beard, figure: saint-vladimir-idle, mark: away, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#e2b085" } }
+        war-3: { body: man, figure: rus-warrior-idle, mark: rope-1, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a" } }
+        ky-4: { body: man-beard, figure: man-beard-idle, mark: rope-2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#7a6a3a", belt: "#5a3020", shoes: "#5a4030" } }
+        ky-5: { body: woman, figure: woman-veil-idle, mark: p4, recolor: { "#f4efe6": "#8ab0c8" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#7a4a7a", belt: "#3a2a20", shoes: "#5a4030" } }
+        ky-6: { body: child-girl, figure: child-girl-idle, mark: p5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#d8604a", shoes: "#3a2a20" } }
+    river:
+      set: kyiv-baptism
+      cast:
+        vlad-r: { body: man-beard, figure: saint-vladimir-idle, mark: vladimir, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#e2b085" } }
+        priest-r: { body: man-beard, figure: early-bishop-idle, mark: priest, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#d8a878", chasuble: "#3f7a9a" } }
+        guard-r: { body: man, figure: rus-warrior-idle, mark: g1, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a" } }
+        r-1: { body: man-beard, figure: man-beard-idle, mark: c1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#e6e0d2", belt: "#5a3020", shoes: "#5a4030" } }
+        r-2: { body: woman, figure: woman-veil-idle, mark: c2, recolor: { "#f4efe6": "#e8e2d4" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#e6e0d2", belt: "#3a2a20", shoes: "#5a4030" } }
+        r-3: { body: child, figure: child-idle, mark: c3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#e6e0d2", shoes: "#3a2a20" } }
+        r-4: { body: old-man, figure: old-man-idle, mark: c4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", shirt: "#e6e0d2", belt: "#4a3a2a", shoes: "#5a4030" } }
+        r-5: { body: child-girl, figure: child-girl-idle, mark: c5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", dress: "#e6e0d2", shoes: "#3a2a20" } }
+    feast:
+      set: kyiv-feast
+      cast:
+        vlad-t: { body: man-beard, figure: saint-vladimir-idle, mark: host, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#e2b085" } }
+        anna-t: { body: woman, figure: princess-anna-idle, mark: lady, head: false, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        po-1: { body: old-man, figure: old-man-idle, mark: g1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", shirt: "#7a6a5a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        po-2: { body: woman, figure: woman-veil-idle, mark: g2, recolor: { "#f4efe6": "#c8b890" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#8a7a5a", belt: "#3a2a20", shoes: "#5a4030" } }
+        po-3: { body: child, figure: child-idle, mark: g3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#a87848", shoes: "#3a2a20" } }
+        po-4: { body: man-beard, figure: man-beard-idle, mark: g4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", shirt: "#6a7a5a", belt: "#5a3020", shoes: "#5a4030" } }
+        drv: { body: man, figure: kyiv-envoy-idle, mark: driver, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#e0b48c" } }
+    today:
+      set: vladimir-hill
+      cast:
+        to-1: { body: woman, figure: woman-idle, mark: t1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#3f7a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        to-2: { body: child, figure: child-idle, mark: t2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#e8b030", shoes: "#3a2a20" } }
+        to-3: { body: child-girl, figure: child-girl-idle, mark: t3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", dress: "#c8503a", shoes: "#3a2a20" } }
+        to-4: { body: old-man, figure: old-man-idle, mark: t4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", shirt: "#5a6a8a", belt: "#4a3a2a", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Do you remember the men from Kyiv, who saw Hagia Sophia and thought it was heaven on earth? Today we'll meet the prince who sent them. Vladimir! He lived a thousand years ago. He was strong, and he was fierce, and he loved to go to war. He didn't know Jesus yet. On a hill in Kyiv, he put up big statues made of wood, and people prayed to them! But the Bible says that statues like that
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Do you remember, camera: talk, grandpa: stand, kid: think }
+      - { at: Vladimir He lived, go: idols, camera: wide, war-1: hands-back }
+      - { at: He was strong, vlad: arms-crossed }
+      - { at: He didn't know, vlad: stand }
+      - { at: On a hill, vlad: { pose: hold-out, head: up }, ky-1: { head: up }, ky-3: { head: up } }
+      - { at: But the Bible, camera: card, ease: 4 }
+
+  - id: quote-1
+    say: "have mouths, but do not speak; eyes, but do not see."
+    quote: { cite: "Psalm 115, in the Catechism 2112", highlight: "eyes, but do not see" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Wood can't hear you. Wood can't love you. Only the living God can!
+    cues:
+      - { at: 0, camera: wide, ease: 4, vlad: think }
+
+  - id: wood-q
+    say: "What could the wooden statues do? Nothing at all, sing a song, or bake some bread?"
+    ask:
+      choose:
+        - { text: "Nothing at all", say: "Nothing at all" }
+        - { text: "Sing a song", say: "sing a song" }
+        - { text: "Bake some bread", say: "bake some bread" }
+      answer: 1
+      recap: { say: "What could the wooden statues do? Nothing at all, sing a song, or bake some bread?", q: "What could the wooden statues do?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      Nothing at all! Vladimir's grandmother, Saint Olga, had prayed for her people to know God. And now, Vladimir wanted to know him, too. So he went to a city by the sea, to be baptized. An old book tells us that his eyes got sick, and he couldn't see anything! But when he was baptized, he came up out of the water, and he could see again! And he said, Now I know the true God! Saint Paul wrote,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: So he went, go: font, camera: wide, bishop-f: hold-out, anna-f: stand }
+      - { at: An old book, vlad-f: { eyes: closed, head: down } }
+      - { at: and he couldn't, vlad-f: { walk: pool, speed: 1.2, head: ahead } }
+      - { at: But when, bishop-f: bless }
+      - { at: and he could, vlad-f: { heal: true, eyes: normal, pose: stand } }
+      - { at: And he said, vlad-f: pray-standing }
+
+  - id: quote-2
+    say: "As many of you as were baptized into Christ have clothed yourselves with Christ"
+    quote: { cite: "Galatians 3:27", highlight: "clothed yourselves with Christ" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Baptism washed his sins away. He was a new man! He belonged to Jesus.
+    cues:
+      - { at: 0, camera: wide, ease: 4, vlad-f: hold-wide }
+
+  - id: see-q
+    say: "In the old story, what happened when Vladimir was baptized? He could fly, he could see again, or he turned blue?"
+    ask:
+      choose:
+        - { text: "He could fly", say: "He could fly" }
+        - { text: "He could see again", say: "he could see again" }
+        - { text: "He turned blue", say: "he turned blue" }
+      answer: 2
+      recap: { say: "In the old story, what happened when Vladimir was baptized? He could fly, he could see again, or he turned blue?", q: "In the old story, what happened when Vladimir was baptized?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-3
+    say: >-
+      He could see again! When he came home to Kyiv, he had the wooden statues pulled down. Down they came! Then he called everybody to the great river. Fathers and mothers, grandpas, and children. They walked right into the water! The priests prayed, and all those people were baptized together. It was the year nine hundred eighty eight. A long time before that, Jesus told his apostles to go, and
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: When he came, go: pull, camera: wide, vlad-2: point, war-3: hold-out, ky-4: hold-out }
+      - { at: pulled down, light: idols.fall, war-3: { walk: rope-1b, speed: 0.8 }, ky-4: { walk: rope-2b, speed: 0.8 } }
+      - { at: Then he called, go: river, camera: wide, vlad-r: hold-wide, guard-r: hands-back }
+      - { at: They walked, r-1: { walk: r1, speed: 0.8 }, r-2: { walk: r2, speed: 0.7 }, r-3: { walk: r3, speed: 0.95 }, r-4: { walk: r4, speed: 0.7 }, r-5: { walk: r5, speed: 0.5 } }
+      - { at: The priests, priest-r: bless, r-1: pray-standing, r-2: pray-standing, r-3: hold-wide, r-4: pray-standing, r-5: pray-standing }
+
+  - id: quote-3
+    say: "make disciples of all nations"
+    quote: { cite: "Matthew 28:19", highlight: "all nations" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      And now the people of Kyiv were his disciples, too! God had answered Saint Olga's prayer.
+    cues:
+      - { at: 0, camera: wide, vlad-r: pray-standing }
+
+  - id: river-q
+    say: "Where were the people of Kyiv baptized? In a bathtub, in a rain puddle, or in the great river?"
+    ask:
+      choose:
+        - { text: "In a bathtub", say: "In a bathtub" }
+        - { text: "In a rain puddle", say: "in a rain puddle" }
+        - { text: "In the great river", say: "in the great river" }
+      answer: 3
+      recap: { say: "Where were the people of Kyiv baptized? In a bathtub, in a rain puddle, or in the great river?", q: "Where were the people of Kyiv baptized?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-4
+    say: >-
+      In the great river! And Vladimir really did change. Before, he loved to fight. Now, he loved to give! He built a beautiful church, for the Mother of God. He told the poor to come to his house and eat. And if somebody was too sick to come, he sent wagons through the streets, full of bread, and meat, and honey! He remembered what Jesus said.
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: He built, go: feast, camera: wide, vlad-t: point, anna-t: stand }
+      - { at: He told the, vlad-t: hold-out, po-3: { walk: g3b, speed: 1.0 }, po-2: hands-back }
+      - { at: And if, camera: wagon, ease: 5, drv: stand }
+      - { at: full of bread, drv: hold-wide }
+
+  - id: quote-4
+    say: "For I was hungry and you gave me food"
+    quote: { cite: "Matthew 25:35", highlight: "you gave me food" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      When we feed somebody hungry, we feed Jesus. Today, a statue of Saint Vladimir stands high above the river in Kyiv. And he is still holding up a cross!
+    cues:
+      - { at: 0, camera: wide, vlad-t: stand }
+      - { at: Today a statue, go: today, camera: wide, to-1: hands-back }
+      - { at: And he is, to-2: point, to-3: { head: up } }
+
+  - id: true-q
+    say: "True or false? After he was baptized, Vladimir shared his food with the poor."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn from Saint Vladimir? Which sentence goes on the board? Jesus makes our hearts new. Statues can bake bread. Or, sharing is silly?
+    ask:
+      choose:
+        - { text: "Jesus makes our hearts new.", say: "Jesus makes our hearts new" }
+        - { text: "Statues can bake bread.", say: "Statues can bake bread" }
+        - { text: "Sharing is silly.", say: "sharing is silly" }
+      answer: 1
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Statues can, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, ask your family about the day you were baptized. And share some food with somebody who needs it. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: ce, label: "Catholic Encyclopedia: Saint Vladimir the Great", url: "https://www.newadvent.org/cathen/15497a.htm" }
+  - { id: oca, label: "OCA: Holy Great Prince Vladimir", url: "https://www.oca.org/saints/all-lives/2026/07/15" }
+  - { id: ieu, label: "Internet Encyclopedia of Ukraine: Volodymyr the Great", url: "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CV%5CO%5CVolodymyrtheGreat.htm" }
+  - { id: idols, label: "Catechism of the Catholic Church (idols)", url: "https://www.vatican.va/archive/ENG0015/__P7E.HTM" }
+  - { id: matt28, label: "Matthew 28", url: "https://bible.usccb.org/bible/matthew/28" }
+  - { id: matt25, label: "Matthew 25", url: "https://bible.usccb.org/bible/matthew/25" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: "Before his baptism Prince Vladimir put up statues of the old gods in Kyiv."
+    in: [lead-1, quote-1, explain-1, wood-q]
+    quotes:
+      - { from: ce, cite: "Catholic Encyclopedia", text: "erected in Kieff many statues and shrines" }
+      - { from: idols, cite: "Psalm 115, in the Catechism 2112", text: "They have mouths, but do not speak; eyes, but do not see." }
+    note: "The lesson says only that he was fierce and loved war; his many wives and his brother's death are left out for children."
+  - says: "He was baptized, and an old story says that he was blind before and could see when he came out of the water."
+    in: [lead-2, quote-2, explain-2, see-q]
+    quotes:
+      - { from: oca, cite: "OCA", text: "before Baptism he became blind, but received his sight when he came out of the water" }
+      - { from: cop, cite: "Galatians 3:27, in Christ – Our Pascha 416", text: "As many of you as were baptized into Christ have clothed yourselves with Christ" }
+    note: "The old book is the Chronicle of Nestor (the Primary Chronicle). Books do not agree on the place, Chersonesus by the sea or near Kyiv. He also married Princess Anna, the emperor's sister."
+  - says: "He had the statues pulled down and the people of Kyiv were baptized in the river in 988."
+    in: [lead-3, quote-3, explain-3, river-q]
+    quotes:
+      - { from: ieu, cite: "Internet Encyclopedia of Ukraine", text: "The mass baptism of the citizens of Kyiv took place on 1 August 988" }
+      - { from: cop, cite: "Christ – Our Pascha 202", text: "The river Dnipro, in which the people of Kyiv were baptized" }
+      - { from: matt28, cite: "Matthew 28:19", text: "make disciples of all nations" }
+  - says: "After his baptism he built the Church of the Tithes for the Mother of God and helped the poor and the sick."
+    in: [lead-4, quote-4, explain-4, true-q, teach, goodbye]
+    quotes:
+      - { from: oca, cite: "OCA", text: "the poor were sought and were given everything they needed" }
+      - { from: ce, cite: "Catholic Encyclopedia", text: "he erected the large Church of St. Mary ever Virgin" }
+      - { from: matt25, cite: "Matthew 25:35", text: "For I was hungry and you gave me food" }
+    note: "The wagons with bread, meat, fish and honey: the Chronicle of Nestor, year 996. The statue in Kyiv is from 1853. In Ukrainian his name is Volodymyr."

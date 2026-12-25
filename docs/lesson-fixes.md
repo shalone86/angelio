@@ -295,3 +295,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **"Byzantine" is said "biz-en-teen"**, never "B-eye-zentine": if a voice says it wrong, `respell: { Byzantine: Bizenteen }` (his note, Dec 24).
 - **The same room twice needs another view**: the same camera with other people in it looks like a jump. Come in close, then ease out (his note, Dec 24).
 - **A sleeve is one color from shoulder to hand**, or it changes color when he breathes (his note, Dec 24).
+- **A hollow prop that falls over shows its open underside**: give it a foot (a thin disc) before it tips (Dec 25).
+- **A short last sentence that asks a question often stops dead** ("only one lung is enough?"): after two failed rounds, reword it; more takes don't help (Dec 25).
