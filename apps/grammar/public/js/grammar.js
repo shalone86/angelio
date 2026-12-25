@@ -2310,7 +2310,7 @@ export function lessonIntroFor(stage) {
   }
 
   if (s.mode === "irregular-intro") {
-    const wall = IRREGULAR_VERBS.map((v) => `<button type="button" class="verb-card" data-verb-say="${capFirst(v.base)} becomes ${v.past}! Yesterday I ${v.past} ${v.rest}." aria-label="${v.base} becomes ${v.past}">
+    const wall = IRREGULAR_VERBS.map((v) => `<button type="button" data-pics class="verb-card" data-verb-say="${capFirst(v.base)} becomes ${v.past}! Yesterday I ${v.past} ${v.rest}." aria-label="${v.base} becomes ${v.past}">
         <span class="verb-emoji" aria-hidden="true">${v.emoji}</span><span class="verb-from">${v.base}</span><span class="verb-arrow" aria-hidden="true">⬇</span><b class="verb-to">${v.past}</b></button>`).join("");
     return {
       badgeHtml: "🔀",
@@ -2457,7 +2457,7 @@ export function lessonIntroFor(stage) {
         exampleHtml: `<div class="onboarding-example-row">
           <div class="word-tile">the ❌</div>
           <span class="onboarding-arrow">➜</span>
-          <div class="word-tile onboarding-focus"><span class="cap-highlight">T</span>he ✅</div>
+          <div class="word-tile onboarding-focus"><span><span class="cap-highlight">T</span>he</span> ✅</div>
           <div class="word-tile">sun</div>
           <div class="word-tile">is</div>
           <div class="word-tile">hot.</div>
@@ -2508,9 +2508,9 @@ export function lessonIntroFor(stage) {
           : "Capitalize <b>Days, Months, Holidays, Cities,</b> and <b>Names</b>!",
         exampleHtml: `<div class="onboarding-example-row">
           <div class="word-tile">Today</div>
-          <div class="word-tile onboarding-focus"><span class="cap-highlight">M</span>aya</div>
+          <div class="word-tile onboarding-focus"><span><span class="cap-highlight">M</span>aya</span></div>
           <div class="word-tile">and</div>
-          <div class="word-tile onboarding-focus"><span class="cap-highlight">I</span></div>
+          <div class="word-tile onboarding-focus"><span><span class="cap-highlight">I</span></span></div>
           <div class="word-tile">played.</div>
         </div><div class="onboarding-caption">Both <b>"Maya"</b> and <b>"I"</b> get capital letters!</div>`,
       };
@@ -2608,7 +2608,7 @@ export function lessonIntroFor(stage) {
         voice: "When you write a city and a state, put a comma between them. Seattle, comma, Washington. If the sentence keeps going after the state, put a comma after the state too. Tap the sentence with the commas in the right place!",
         rule: "Put a <b>comma</b> between a <b>city</b> and its <b>state</b>.",
         exampleHtml: `<div class="onboarding-example-row">
-          <div class="word-tile onboarding-focus">We visited Austin<span class="pmark">,</span> Texas<span class="pmark">,</span> in spring. ✅</div>
+          <div class="word-tile onboarding-focus"><span>We visited Austin<span class="pmark">,</span> Texas<span class="pmark">,</span> in spring.</span> ✅</div>
         </div><div class="onboarding-caption">A comma after the city, and another after the state when the sentence goes on.</div>`,
       };
 
@@ -2619,7 +2619,7 @@ export function lessonIntroFor(stage) {
         voice: "Some sentences start with a beginning part, like When the bell rang, or After we ate, or Before the sun rose, or Although it was cold. The beginning part can't stand alone. Put a comma where the beginning part ends, and then the main part comes next. When the bell rang, comma, we went inside.",
         rule: "<b>When… After… Before… Although…</b> start a beginning part. Put a <b>comma</b> where it ends.",
         exampleHtml: `<div class="onboarding-example-row">
-          <div class="word-tile onboarding-focus">When the bell rang<span class="pmark">,</span> we went inside. ✅</div>
+          <div class="word-tile onboarding-focus"><span>When the bell rang<span class="pmark">,</span> we went inside.</span> ✅</div>
         </div><div class="onboarding-caption">Beginning part, <b>comma</b>, then the main part.</div>`,
       };
 
@@ -2631,7 +2631,7 @@ export function lessonIntroFor(stage) {
         voice: "Commas help readers pause in the right spot! Use commas between items in a list of three, and between the day and year in a date. Tap the sentence that has the commas in the right place!",
         rule: "Use <b>commas (,)</b> to separate items in a list, and in dates and greetings.",
         exampleHtml: `<div class="onboarding-example-row">
-          <div class="word-tile onboarding-focus">I bought apples<span class="pmark">,</span> bananas<span class="pmark">,</span> and grapes. ✅</div>
+          <div class="word-tile onboarding-focus"><span>I bought apples<span class="pmark">,</span> bananas<span class="pmark">,</span> and grapes.</span> ✅</div>
         </div><div class="onboarding-caption">Tap the sentence option that puts commas in the right spots!</div>`,
       };
 
@@ -2642,7 +2642,7 @@ export function lessonIntroFor(stage) {
         voice: "Quotation marks hug the exact words a person says out loud! Put quotation marks at the beginning and end of what was spoken, with the punctuation mark tucked inside.",
         rule: '<b>Quotation marks (" ")</b> go around the exact words someone speaks!',
         exampleHtml: `<div class="onboarding-example-row">
-          <div class="word-tile onboarding-focus"><span class="punct-highlight">"</span>Look at that star!<span class="punct-highlight">"</span> yelled Leo. ✅</div>
+          <div class="word-tile onboarding-focus"><span><span class="punct-highlight">"</span>Look at that star!<span class="punct-highlight">"</span> yelled Leo.</span> ✅</div>
         </div><div class="onboarding-caption">Only Leo's spoken words go inside the quotation marks!</div>`,
       };
 

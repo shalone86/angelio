@@ -10,6 +10,7 @@ import { renderMat } from "./mat.js";
 import { renderSense } from "./senseview.js";
 
 import { loadThings } from "./things.js";
+import { hostReads } from "./host-voice.js";
 import { plainIcons } from "./icons.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
@@ -19,6 +20,7 @@ const dockEl = document.getElementById("dock");
 initDock(dockEl);
 
 function renderHome(grade) {
+  hostReads(null); // the usual voice, until a lesson opens
   document.body.classList.remove("in-game");
   stopSpeak();
   setDock([]); // no floating bar on the home page
@@ -76,10 +78,12 @@ route("/watch/:id", ({ id }) => {
 });
 
 route("/copy", () => {
+  hostReads(null);
   renderCopyBoard(appEl);
 });
 
 route("/mat", () => {
+  hostReads(null);
   renderMat(appEl);
 });
 
@@ -88,6 +92,7 @@ route("/sense", () => {
 });
 
 route("/grownups", () => {
+  hostReads(null);
   stopSpeak();
   renderGrownups(appEl, () => (location.hash = "#/"), {
     title: "Doubles, Halves, Multiplication & Division",

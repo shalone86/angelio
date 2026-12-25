@@ -30,6 +30,10 @@ import { todayNext, todayAdvance, todayMarkDone } from "./kit/today.js";
 
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
+import { loadThings } from "./things.js";
+import { plainIcons } from "./icons.js";
+plainIcons(); // our pictures and icons in place of emoji
+loadThings();
 const app = document.getElementById("app");
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);

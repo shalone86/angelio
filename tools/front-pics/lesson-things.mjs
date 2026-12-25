@@ -1,4 +1,4 @@
-// The things Fractions, Maps, Measure and Doubles ask about that the voxel library didn't have. Same kind of pieces as things.mjs:
+// The things Fractions, Maps, Measure, Doubles and Grammar ask about that the voxel library didn't have. Same kind of pieces as things.mjs:
 // [x, y(up), z(front), color], no side longer than 64.
 import { Grid } from "./things.mjs";
 
@@ -256,6 +256,110 @@ A["beeswax-candle"] = make((g) => {
   for (let y = 3; y < 42; y++) disc(g, y, 7, (x, z) => (y > 40 && Math.hypot(x, z) < 5 ? "#fff0a8" : y < 41 && (x + 2 * z + 40) % 9 === 0 && y > 40 - ((x * 7 + z * 5 + 70) % 13) && Math.hypot(x, z) > 6 ? "#fff0a8" : x < -3 ? "#ffd97a" : x > 4 ? "#dd9f35" : "#f2bb52"));
   g.box(0, 42, 0, 1, 4, 1, "#3a2a20");
   for (let y = 0; y < 17; y++) { const r = y < 5 ? 2 + y * 0.7 : 5.2 * (1 - (y - 5) / 12.5); disc(g, 45 + y, r, (x, z) => (y > 1 && y < 9 && z > r * 0.4 && Math.abs(x) < r * 0.55 ? "#fff6c8" : y > 11 ? "#f08a2c" : "#ffb52e")); }
+});
+
+// ───── Grammar ─────
+/** A cream envelope, its flap down, sealed with red wax, a stamp in the corner. */
+A.envelope = make((g) => {
+  g.flat(60, 40, 5, (x, y, z) => {
+    if ((x === 0 || x === 59) && (y === 0 || y === 39)) return null;
+    if (z < 4) return x === 0 || x === 59 || y === 0 ? "#cdb98f" : "#e6d6b0";
+    const flap = 39 - (x < 30 ? x : 59 - x) * 0.72, low = (x < 30 ? x : 59 - x) * 0.6;
+    if (Math.abs(y - flap) < 0.75) return "#b9a273";
+    if (y > flap) return y > 37 ? "#fffaf0" : "#fbf0d8";
+    if (Math.abs(y - low) < 0.6 && y < 17) return "#d8c69c";
+    return y < low ? "#efe0bd" : "#f6e9c9";
+  });
+  g.flat(60, 40, 3, (x, y, z) => { const r = Math.hypot(x - 29.5, y - 18); return r > 6.4 + ((x * 3 + y) % 4 ? 0 : 0.5) ? null : z < 2 ? "#a3271f" : Math.abs(x - 29.5) < 1.1 && Math.abs(y - 18) < 4 || Math.abs(y - 19) < 1.1 && Math.abs(x - 29.5) < 3 ? "#ff9a8c" : r > 5 ? "#c23a30" : "#dc4a3f"; }, 5);
+});
+/** A blue mailbox on a wooden post, its flag up and a letter peeking out. */
+A.mailbox = make((g) => {
+  g.box(13, 0, 14, 7, 27, 7, (x, y) => ((y * 3 + x) % 9 === 0 ? "#6e4526" : x < 2 ? "#a5713f" : "#8d5b31"));
+  g.box(8, 0, 9, 17, 2, 17, (x, y, z) => ((x * 5 + z * 3) % 7 < 2 ? "#4f9a3f" : "#63b34f"));
+  for (let z = 0; z < 42; z++) for (let x = 0; x < 26; x++) for (let y = 0; y < 27; y++) {
+    const cx = x - 12.5, r = Math.hypot(cx, Math.max(0, y - 13)); if (r > 12.8) continue;
+    const front = z === 41, rim = r > 11.2 || y < 2 || Math.abs(cx) > 11.2;
+    g.put(4 + x, 27 + y, -4 + z, front ? (rim ? "#1b5fae" : Math.abs(cx) < 7 && y > 12 && y < 15 ? "#183153" : "#3f97ea") : z === 40 ? "#1b5fae" : y > 21 ? "#5aabf5" : y < 2 ? "#174f91" : "#2f7fd8");
+  }
+  g.box(10, 38, 37, 13, 8, 4, (x, y) => (y > 6 || x < 1 ? "#fffaf0" : "#f6e9c9")); g.box(9, 39, 38, 15, 7, 5, (x, y, z) => (z === 4 && x > 10 && y > 3 ? "#e0453c" : "#fffaf0"));
+  g.box(30, 38, 14, 2, 20, 3, "#c9342b"); g.box(30, 50, 17, 2, 9, 10, (x, y) => (y > 7 ? "#ff7a6e" : "#e8473d"));
+});
+/** A sand timer in a wooden frame, half run through. */
+A.hourglass = make((g) => {
+  const wood = (x, z) => (((x * 7 + z * 3) % 13 + 13) % 13 < 3 ? "#8d5b31" : "#b27a44");
+  for (const y0 of [0, 53]) { for (let y = 0; y < 5; y++) disc(g, y0 + y, y === 0 || y === 4 ? 15 : 16, (x, z) => (y === 4 ? "#cf9658" : wood(x, z))); }
+  for (const a of [0.5, 2.6, 4.71]) for (let y = 5; y < 53; y++) for (const [dx, dz] of [[0, 0], [1, 0], [0, 1], [1, 1]]) g.put(Math.cos(a) * 13.5 + dx, y, -Math.sin(a) * 13.5 + dz, dx ? "#8d5b31" : "#a5713f");
+  for (let y = 5; y < 53; y++) {
+    const t = Math.abs(y - 29) / 24, r = 1.6 + 9.4 * Math.min(1, t * 1.55) ** 0.8, top = y > 29, sand = top ? y < 41 : y < 18;
+    for (let x = -12; x <= 12; x++) for (let z = -12; z <= 12; z++) {
+      const d = Math.hypot(x, z); if (d > r + 0.3) continue;
+      const pile = !top && d < (18 - y) * 1.6 + 1;
+      if (sand && (top || pile) || d < 1.1 && y < 41) g.put(x, y, z, speck(x, y, z) < 2 ? "#d99a2b" : y === 40 ? "#ffdf80" : "#f5bd45");
+      else if (d > r - 1) g.put(x, y, z, x < -r * 0.45 && z > 0 && t > 0.3 ? "#ffffff" : y % 48 === 5 ? "#a9d4ea" : "#cfeaf7");
+    }
+  }
+});
+/** A striped road barrier on two legs, with a lamp at each end. */
+A["road-barrier"] = make((g) => {
+  for (const x of [9, 47]) { g.box(x, 0, 5, 5, 34, 4, (a) => (a < 1 ? "#c9d2da" : "#8a97a5")); g.box(x - 2, 0, -3, 9, 3, 20, "#5d6878"); }
+  for (const [y0, k] of [[27, 0], [11, 6]]) g.box(0, y0, 9, 61, 11, 4, (x, y, z) => (z < 3 ? "#d9d2c4" : y === 0 || y === 10 || x === 0 || x === 60 ? "#e8e0d0" : (x + y + k) % 16 < 8 ? (y > 8 ? "#ff7a5e" : "#ee4b36") : "#fffaf0"));
+  for (const x of [11, 49]) { g.box(x - 2, 38, 8, 6, 2, 6, "#3a4654"); for (let y = 0; y < 8; y++) disc(g, 40 + y, y > 6 ? 2 : 3.4, (a, b) => (a < 0 && b > 0 && y > 3 ? "#fff0b0" : y > 5 ? "#ffd75a" : "#ffb52e"), x + 0.5, 10.5); }
+});
+/** An ear. */
+A.ear = make((g) => {
+  const at = (x, y) => { // how deep inside the edge
+    const top = 19 - Math.hypot((x - 21) * 1.0, y - 38), low = 10.5 - Math.hypot(x - 17, y - 12), mid = y > 10 && y < 40 ? Math.min(x - (6 - (y - 10) * 0.12), (27 + (y - 10) * 0.42) - x) : -9;
+    return Math.max(top, low, mid);
+  };
+  g.flat(42, 58, 12, (x, y, z) => {
+    const d = at(x, y); if (d < 0) return null;
+    const rim = 4.6 - Math.abs(Math.min(d, 9) - 3.4), h = d < 1 ? 5 : d < 7 ? 8 + Math.max(0, Math.min(3, rim)) : 6; // a raised rim, a hollow inside
+    const lobe = Math.hypot(x - 17, y - 12) < 9, hole = Math.hypot((x - 17) * 0.9, y - 27) < 5.5, fold = Math.abs(Math.hypot(x - 18, y - 33) - 10) < 1.8 && x > 17 && y > 24;
+    if (z >= (hole ? 3 : fold ? 9 : lobe ? 9 : h)) return null;
+    return hole ? "#a85f45" : z < 4 ? "#c98a62" : fold ? "#f3bd94" : lobe ? (d < 2 ? "#e0a47c" : "#f3bd94") : d < 7 ? (d < 1.5 ? "#dd9f76" : "#f7c8a2") : "#d98f6c";
+  });
+});
+/** A name tag: "Hello" in white on blue, a name written below. */
+A["name-tag"] = make((g) => {
+  const ink = (x, y) => { const s = 6 * Math.sin((x - 8) * 0.55) * (0.6 + 0.4 * Math.cos(x * 0.21)); return x > 10 && x < 48 && Math.abs(y - 12 - s * 0.62) < 1.5; };
+  const H = ["1.1.111.1..1..111", "1.1.1...1..1..1.1", "111.11..1..1..1.1", "1.1.1...1..1..1.1", "1.1.111.11.11.111"];
+  g.flat(58, 40, 4, (x, y, z) => {
+    if ((x < 2 || x > 55) && (y < 2 || y > 37) && (x < 1 || x > 56 || y < 1 || y > 38)) return null;
+    if (z < 3) return "#1b5fae";
+    if (x < 2 || x > 55 || y < 2 || y > 37) return "#1b5fae";
+    if (y > 23) { const c = H[Math.floor((35 - y) / 2)]?.[Math.floor((x - 12) / 2)]; return y < 36 && y > 25 && c === "1" ? "#ffffff" : y > 35 ? "#4f9ff0" : "#2f7fd8"; }
+    return ink(x, y) ? "#183153" : "#fffaf0";
+  });
+  g.box(25, 40, 0, 8, 3, 3, "#8a97a5"); g.box(23, 43, 0, 12, 5, 4, (x, y) => (y > 3 ? "#eef3f7" : "#b9c4ce"));
+});
+/** The theater's two masks: a gold one that laughs, a blue one that cries. */
+A["theater-masks"] = make((g) => {
+  const mask = (x0, y0, z0, c, sad) => { for (let x = -15; x <= 15; x++) for (let y = -20; y <= 17; y++) {
+    const w = y > 0 ? 15 : 15 * Math.sqrt(Math.max(0, 1 - (y / 20.5) ** 2)); if (Math.abs(x) > w || y > 15 && Math.abs(x) > 12) continue;
+    const eye = Math.hypot((Math.abs(x) - 6.5) * 0.8, y - 5 - (sad ? (6.5 - Math.abs(x)) * 0.35 : 0)) < 3 && (sad || y > 4), brow = Math.abs(y - 11 - (sad ? (6 - Math.abs(x)) * 0.35 : -Math.abs(Math.abs(x) - 6.5) * 0.3)) < 1 && Math.abs(x) > 2 && Math.abs(x) < 12;
+    const bend = sad ? -10 - x * x * 0.075 : -11.5 + x * x * 0.085, mouth = Math.abs(x) < 9 && (sad ? y > bend - 1.6 && y < bend + 2.4 : y > bend && y < -5.2), cheek = !sad && Math.hypot(Math.abs(x) - 10, y + 3) < 2.4, tear = sad && Math.hypot(x - 7.5, (y + 4) * 0.7) < 1.8;
+    const bulge = Math.round(6 * Math.sqrt(Math.max(0, 1 - (x / 16) ** 2)));
+    for (let z = Math.max(0, bulge - 3); z <= bulge; z++) if (!(eye || mouth) || z < bulge - 1) g.put(x0 + x, y0 + y, z0 + z, eye || mouth ? "#2a1a24" : z < bulge ? c[2] : brow ? c[3] : cheek ? "#ff9a6b" : tear ? "#e8f7ff" : Math.abs(x) > w - 1.5 || y > 14 ? c[1] : x < -5 && y > 8 ? c[4] : c[0]);
+    if (Math.abs(x) < 2 && y > -4 && y < 5) g.put(x0 + x, y0 + y, z0 + bulge + 1, c[4]);
+  } };
+  mask(41, 22, 0, ["#5a9fe6", "#3c7fc8", "#2f66a5", "#234f86", "#86bdf3"], true);
+  mask(16, 32, 8, ["#ffc93c", "#eba820", "#c98a14", "#b87210", "#ffe48c"], false);
+});
+/** Three steel links of a chain, hooked together. */
+A["chain-links"] = make((g) => {
+  const link = (cx, flat) => { for (let x = -13; x <= 13; x++) for (let k = -9; k <= 9; k++) for (let t = -2; t <= 2; t++) {
+    const d = Math.abs(Math.hypot(Math.max(0, Math.abs(x) - 5), k) - 6.4); if (Math.hypot(d, t) > 2.5) continue;
+    const lit = flat ? t > 0 : k > 0; g[flat ? "put" : "put"](cx + x, flat ? 12 + t : 12 + k, flat ? k : t, lit ? (Math.hypot(d, t) < 1.6 && !flat ? "#8a97a5" : "#dfe6ec") : speck(x, k, t) < 1 ? "#a9b5c0" : "#8a97a5");
+  } };
+  link(13, false); link(31, true); link(49, false);
+});
+/** A hand pointing the way. */
+A["pointing-hand"] = make((g) => {
+  const skin = (x, y, z) => (z === 0 ? "#c98a62" : y < 1 ? "#dd9f76" : "#f3bd94"), roll = (x0, y0, z0, w, h, d) => g.box(x0, y0, z0, w, h, d, (x, y, z) => ((y === 0 || y === h - 1) && (z === 0 || z === d - 1) || (x === w - 1 && (y === 0 || y === h - 1 || z === 0 || z === d - 1)) ? null : y === 0 ? "#d39569" : y > h - 3 ? "#fbd0ab" : z < 2 ? "#d99c72" : "#f3bd94"));
+  g.box(0, 4, 0, 11, 25, 13, (x, y, z) => (x > 8 ? "#fffaf0" : y > 22 ? "#5aabf5" : y < 2 ? "#1b5fae" : "#2f7fd8"));
+  roll(11, 5, 1, 22, 23, 11); roll(28, 20, 2, 29, 8, 9); // the palm, and the finger that points
+  for (const y of [5, 12.500]) roll(24, Math.floor(y), 5, 15, 8, 10);
+  roll(17, 23, 6, 20, 8, 8); g.box(54, 22, 10, 2, 4, 1, "#ffe3cc");
 });
 
 export const LESSON_THINGS = A;

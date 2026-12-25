@@ -778,13 +778,13 @@ body.in-game .topbar { display: none; }
 .nl-mid i { display: block; width: 4px; height: 24px; margin: 0 auto; border-radius: 2px; background: var(--muted); opacity: .6; }
 .nl-mid small { display: block; font: 700 .72rem var(--font-body); margin-top: 2px; }
 .nl-end {
-  position: absolute; top: 74px; transform: translateX(-50%); min-width: 72px; min-height: 56px; padding: 6px 10px;
+  position: absolute; top: 74px; translate: -50% 0; min-width: 72px; min-height: 56px; padding: 6px 10px;
   border-radius: 16px; border: 3px solid var(--c1); background: var(--c1-soft); color: var(--c1-ink); font: 800 1.4rem var(--font-display);
   display: grid; place-items: center; touch-action: manipulation; transition: transform .2s, background .2s;
 }
 button.nl-end { cursor: pointer; box-shadow: var(--shadow); }
-button.nl-end:active { transform: translateX(-50%) translateY(3px); }
-.nl-end.focus, .nl-end.right { background: var(--good-soft); border-color: var(--good); transform: translateX(-50%) scale(1.1); }
+button.nl-end:active { transform: translateY(3px); }
+.nl-end.focus, .nl-end.right { background: var(--good-soft); border-color: var(--good); transform: scale(1.1); }
 .nl-end.wrong { opacity: .4; border-style: dashed; }
 .nl-end:disabled { cursor: default; }
 .nl-dot {
@@ -949,3 +949,13 @@ button.nl-end:active { transform: translateX(-50%) translateY(3px); }
 .q-choices.kind-rel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .q-choices.kind-rel .rel { font-size: 1.6rem; }
 .q-choices.kind-plain .num-big { font-size: clamp(2rem, 9vw, 2.8rem); }
+
+/* Our own pictures and plain icons (js/things.js, js/icons.js), sized like the emoji they stand for. */
+.ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; flex: none; }
+.icon-btn .ico { width: 1.4em; height: 1.4em; }
+.thing { width: 1.12em; height: 1.12em; object-fit: contain; vertical-align: -0.2em; display: inline-block; pointer-events: none; }
+.mascot .thing { width: 1.5em; height: 1.5em; margin: -0.25em -0.1em; }
+.lesson-emoji .thing, .nl-emoji .thing { width: 1.5em; height: 1.5em; }
+.nl-emoji .thing { margin: -.25em 0 -.05em; }
+.btn .thing { width: 1.4em; height: 1.4em; vertical-align: -0.35em; }
+.stage-emoji .thing, .world-emoji .thing { width: 1.4em; height: 1.4em; }
