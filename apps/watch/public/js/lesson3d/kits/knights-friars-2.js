@@ -198,7 +198,9 @@
     for (let x = 22; x <= 74; x++) for (let y = F0; y <= F1; y++) { const cut = x > 58 ? (x - 58) * 0.95 : -1; if (Math.abs(y - mid) < cut) continue; const edge = y < F0 + 3 || y > F1 - 3 || Math.abs(y - mid) < cut + 3, z = wave(x), sh = Math.cos((x - 22) * 0.19) < -0.3; v.box(x, y, z, x, y, z + 1, y === F0 || y === F1 ? (mod(x, 2) ? GO : GO2) : edge ? (sh ? BL[1] : BL[0]) : sh ? "#dcd8d0" : "#f6f2ea"); }
     const on = (x, y, c) => v.set(x, y, wave(x) + 2, c); for (let y = F0 + 6; y <= F1 - 6; y++) for (const x of [27, 28, 29]) on(x, y, GO); for (let x = 23; x <= 33; x++) for (const y of [0, 1, 2]) on(x, Math.round(mid) + 4 + y, GO);
     const say = (w, y0) => spell(w, (a, m) => { on(36 + a, y0 - m * 2, "#24447a"); on(36 + a, y0 - m * 2 - 1, "#24447a"); }); say("JESUS", F1 - 6); say("MARIA", F0 + 15);
-    for (const [k, c] of [...v.m]) if (!c[3]) v.m.delete(k); return v; };
+    for (const [k, c] of [...v.m]) if (!c[3]) v.m.delete(k);
+    const near6 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], full = new Set(v.m.keys()); for (const [k, [x, y, z]] of [...v.m]) if (near6.every(([a, b, c]) => full.has(`${x + a},${y + b},${z + c}`))) v.m.delete(k);   // the blocks nobody can see
+    return v; };
   SETS["joan-today"] = function (THREE, scene, opts) { const base = SETS["clare-today"](THREE, scene, opts); base.shots = { ...base.shots, statue: { pos: [1.2, 1.7, 2.9], look: [1.25, 1.0, -1.2] } }; put(THREE, scene, statueVox(), 0.0108, 1.12, 0, -1.15, -0.15); return { ...base, marks: { ...base.marks, k1: at(-0.55, -0.05, 0.3), k2: at(0.35, -0.05, -0.15), mom: at(-1.6, -0.55, 0.5), dad: at(2.45, 0.0, -0.8), gran: at(-2.6, -0.25, 0.8) }, solids: [...(base.solids || []), [1.12, -1.15, 0.7, 0.6, 1.5]], solidNames: [...(base.solidNames || (base.solids || []).map(() => "the church")), "her statue"] }; };
 
   // ───────── Sergius ─────────
