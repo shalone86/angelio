@@ -48,6 +48,8 @@ Lessons: `workshop/courses/saints-knights-3d/04…06`. Kit: `workshop/three/kits
 
 **Said as we know it:** the riddle about the sun is ours, made like his (no English text of his own riddles was found; the lesson says "a riddle like his"). Nerses led the Armenian Church, which was not then in full communion with Rome; the lesson says only that he worked for peace between Christians. Joan's answer to the voices came some years after the first one; the lesson puts them together. Her death is told gently, with no fire. For Sergius, the battle and the princes are left out. The oak, the bread, the bear and the spring are all in the Life his own monk Epiphanius wrote.
 
+**Review pages (private):** Nerses `6067eef2-67b6-4067-b307-8fe76e80e5fc` · Joan of Arc `9492b9c5-1a4e-465b-8c1d-5d95a3343216` · Sergius `0de8c3bc-c6bd-4c16-b5ac-dd6090c53bca`
+
 ## Knights, Friars and Queens, first three: Clare, Theodosius of the Kyiv Caves, Elizabeth of Hungary (started Dec 24, 2026)
 
 **Status (Dec 25):** drafts; his notes are fixed and he approved all three; sent to Watch & Sing Dec 25. Course `saints-knights-3d`, shelf color blue over gold.
