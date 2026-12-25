@@ -22,6 +22,8 @@ import { mountScene } from "./scene-hero.js";
 import { HOME_ROWS, mixCourses, oneRow, showSeasonBox } from "./home-rows.js";
 import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING, SEASONS, seasonLessons } from "./season.js";
 import { vary } from "./kit/vary.js";
+import { todayStep } from "./kit/today.js";
+import { whatsLeft } from "./today.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
 import { search, resultLine } from "./search.js";
@@ -452,7 +454,7 @@ function viewCourse(id) {
   // The hero: a little voxel scene of props for the course (his own model or characters replace mine, see
   // course-scenes.js); a course with no scene gets the blurred picture of its first lesson.
   const sid = sceneIdForCourse(c), scene = sid && SCENES[sid];
-  const heroStyle = scene ? ` style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"` : items[0]?.poster ? ` style="--hero:url('${esc(items[0].poster)}')"` : "";
+  const heroStyle = scene ? ` style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"` : items[0]?.poster ? ` style="--hero:url('${esc(new URL(items[0].poster, document.baseURI).href)}')"` : "";
   const seen = items.filter((l) => watched(l.id)).length;
   const party = partyOf(c);
   const backTo = isClassicCourse(c, LIB.lessons) ? ["#/classic", CLASSIC.title] : isSaintsCourse(c) ? ["#/saints", SAINTS.title] : ["#/", "All courses"];
@@ -542,7 +544,7 @@ function viewLesson(id, courseId) {
   const list = course ? course.items : null;
   const nextId = list ? list[list.indexOf(l.id) + 1] : null;
   const next = nextId && lessonById(nextId);
-  const back = backTarget({ course, from: prevHash });
+  const back = todayStep() ? { href: "/today/", label: "← Today's Lesson" } : backTarget({ course, from: prevHash });
   if (l.lesson3d) return viewClickAlong(l, course, list, next, back);
   app.innerHTML = `
     <section class="watch">
@@ -591,10 +593,17 @@ function viewClickAlong(l, course, list, next, back) {
       ${l.transcript ? `<div class="card words" hidden>${l.transcript.map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     </section>`;
   const frame = app.querySelector(".click-along iframe");
+  if (atQuiz === l.id) openAtQuiz(frame);
+  atQuiz = "";
   const words = app.querySelector(".words"), wbtn = app.querySelector("[data-words]");
   if (wbtn) wbtn.onclick = () => { words.hidden = !words.hidden; wbtn.setAttribute("aria-expanded", String(!words.hidden)); };
   return framed(frame, (d) => {
-    if (sawIt(d.seen)) markWatched(l.id);                              // skipping to the end isn't watching: no ✓ yet
+    if (todayStep()) {                                                 // today's Catechism lesson: watched through, with its questions
+      const left = whatsLeft(d, { quiz: frame.contentWindow?.LessonPlayer?.timeline?.recapAt != null, watched: watchedAll.has(l.id) });
+      if (left === "quiz") watchedAll.add(l.id);
+      if (left) return notYet(l, left);
+      markWatched(l.id);
+    } else if (sawIt(d.seen)) markWatched(l.id);                       // skipping to the end isn't watching: no ✓ yet
     const total = Math.max(0, d.total | 0), mistakes = Math.max(0, total - (d.right | 0));
     showFinish(app, {
       id: l.id, stars: starsFor(mistakes), mistakes, title: "Lesson done!", done: total ? `${total - mistakes} of ${total} right the first time.` : "",
@@ -605,6 +614,37 @@ function viewClickAlong(l, course, list, next, back) {
         : { href: "#/", label: "More videos ▶" },
     });
   });
+}
+
+// Today's Lesson, and they skipped to the end or skipped the quiz: no stars and no Finish button yet, just a kind word and a way
+// to do the part that's left. (What they did watch is remembered by the lesson page, so watching the skipped part is enough.)
+const NOT_YET = {
+  watch: { title: "Let's watch it all!", go: "▶ Watch it all", lines: ["You skipped some of it. Let's watch the whole lesson!", "Almost! Watch the part you skipped, and today's lesson is done.", "Let's see the whole story! Watch the part you skipped."] },
+  quiz: { title: "Great watching!", go: "▶ Do the questions", lines: ["Now do the questions at the end, and today's lesson is done!", "Just the questions are left. You can do it!", "Can you answer the questions? Then today's lesson is done!"] },
+};
+const watchedAll = new Set(); // lessons watched to the end on this visit with only the quiz left to do
+let atQuiz = "";              // the lesson to open at its quiz
+function notYet(l, kind) {
+  const n = NOT_YET[kind], line = vary(`today-${kind}`, n.lines);
+  document.documentElement.classList.remove("click-along-full");
+  app.innerHTML = `
+    <section class="finish" data-not-yet="${kind}">
+      <h1>${esc(n.title)}</h1>
+      <p class="muted">${esc(line)}</p>
+      <div class="row center"><button class="btn big primary" data-go>${n.go}</button></div>
+      <p class="row center" style="margin-top:6px"><a class="btn small" href="/today/">📅 Today's Lesson</a></p>
+    </section>`;
+  app.querySelector("[data-go]").onclick = () => { atQuiz = kind === "quiz" ? l.id : ""; route(); };
+  speak(`${n.title} ${line}`);
+}
+/** Once the lesson in this frame is ready, move its clock to the quiz (the same as dragging the bar there). */
+function openAtQuiz(frame) {
+  let tries = 0;
+  const timer = setInterval(() => {
+    const w = frame.isConnected && frame.contentWindow, at = w?.LessonPlayer?.timeline?.recapAt, bar = at != null && w.document.getElementById("scrub");
+    if (bar) { bar.value = at; bar.dispatchEvent(new w.Event("input")); }
+    if (bar || !frame.isConnected || ++tries > 150) clearInterval(timer);
+  }, 200);
 }
 
 // ───────── the quiz ─────────

@@ -1,5 +1,6 @@
 // "Today's Lesson": a short plan that strings a few stages from different apps together, one track for language and one
-// for math, for the kid's grade. It adds no questions: every step is a stage the app already has.
+// for math, for the kid's grade, and a third, Catechism: one Watch & Sing lesson a day, the same for every grade
+// (`ungraded`; its picking rules are in apps/watch/public/js/today.js). It adds no questions: every step is a stage the app already has.
 //
 // How it works. Each app that can be in a plan has a tiny js/today.js: stagesFor(grade) (its stages for a grade label,
 // in order), isDone(saved, id) and starsOf(saved, id) (0 to 3; read its own save). The hub page (angelio.org/today/) loads those by URL, picks per app (pickPlan: first unfinished at the kid's grade, then
@@ -11,7 +12,7 @@
 // started by the kit's store: it drops the session plan, nothing is lost).
 //
 // What was done is kept per kid and per day in the kid's own record "today:v1" (a kid key, so it travels with the kid):
-//   plans: { date, language: { grade, t, steps: [{ app, stage, title }], done: ["app/stage"] }, math: { … } }
+//   plans: { date, language: { grade, t, steps: [{ app, stage, title }], done: ["app/stage"] }, math: { … }, catechism: { … } }
 // A step is done when its stage finished inside the plan (markStepDone, from the finish screen) or when the app's own save
 // shows it finished after the plan began (progressOf). The Today page resumes at the first unfinished step, with the SAME
 // stages (never re-picked). A new day is a new plan. While in a plan, ✕/Home on a play screen asks "Leave today's lesson?"
@@ -40,10 +41,13 @@ export const TODAY_APPS = {
   fractions: { name: "Fractions", say: "Fraction Feast", emoji: "🥧", save: "fractions:v1", track: "math" },
   measure: { name: "Measure", say: "Measure, Time and Money", emoji: "📏", save: "measure:v1", track: "math" },
   maps: { name: "Maps & Grids", say: "Maps and Grids", emoji: "🗺️", save: "maps:v1", track: "math" },
+  // its lessons open at #/lesson/<id>, and one is done when it was watched through (settings.watched), not when it has stars
+  watch: { name: "Watch & Sing", say: "Watch and Sing", emoji: "📺", save: "watch:v1", track: "catechism", page: "lesson", watched: true },
 };
 export const TRACKS = {
   language: { id: "language", title: "Language", emoji: "📖", order: ["letters", "read", "grammar", "spell", "write"] },
   math: { id: "math", title: "Math", emoji: "🔢", order: ["snap", "doubles", "regroup", "fractions", "measure", "maps"] },
+  catechism: { id: "catechism", title: "Catechism", emoji: "✝️", order: ["watch"], ungraded: true },
 };
 
 /**
@@ -67,8 +71,8 @@ export const GRADE_IDS = {
 };
 /** An app's own id for this grade label, or null when it has no stages for it. */
 export const appGrade = (app, label) => GRADE_IDS[app]?.[label] ?? null;
-/** The apps of a track that have something for this grade label, in the track's order. */
-export const appsFor = (track, label) => (TRACKS[track]?.order ?? []).filter((a) => appGrade(a, label) != null);
+/** The apps of a track that have something for this grade label, in the track's order (an ungraded track: always all). */
+export const appsFor = (track, label) => (TRACKS[track]?.order ?? []).filter((a) => TRACKS[track].ungraded || appGrade(a, label) != null);
 
 // ───────── reading an app's save ─────────
 const levelsOf = (saved) => saved?.levels ?? saved?.stages ?? {}; // Regroup's older saves called them "stages"
@@ -161,9 +165,14 @@ const MATH_APPS = 3;
  * Today's plan: { track, grade, steps: [{ app, stage, title }], i: 0 }, or null when nothing fits.
  * modules = { app: { stagesFor, isDone, starsOf } } (the apps' js/today.js), saved = { app: that app's parsed save }.
  * Language uses every language app that has stages for the grade; Math uses 3 of the grade's apps, which ones depends on the date.
+ * An ungraded track (Catechism) asks its app for the day's lesson: modules[app].pickToday(save, date).
  */
 export function pickPlan({ track, grade, date = dateKey(), modules, saved = {} }) {
   if (!TRACKS[track] || !GRADE_LABELS.includes(grade)) return null;
+  if (TRACKS[track].ungraded) {
+    const steps = TRACKS[track].order.flatMap((app) => (modules[app]?.pickToday(saved[app] ?? null, date) ?? []).map((s) => ({ app, stage: s.id, title: s.title, why: s.why })));
+    return steps.length ? { track, grade, steps, i: 0 } : null;
+  }
   let apps = appsFor(track, grade).filter((a) => modules[a] && (modules[a].stagesFor(grade) ?? []).length);
   if (track === "math" && apps.length > MATH_APPS) {
     const rnd = seeded(`${date}|${grade}`);
@@ -193,7 +202,7 @@ export function startPlan(plan, store = session(), i = 0) {
 }
 export function endToday(store = session()) { try { store?.removeItem(PLAN_KEY); } catch { /* ignore */ } }
 /** Where a step lives: the app's normal address for opening that stage. */
-export const stageHref = (step) => `/${step.app}/#/play/${step.stage}`;
+export const stageHref = (step) => `/${step.app}/#/${TODAY_APPS[step.app]?.page ?? "play"}/${step.stage}`;
 
 const pathOf = (loc) => { const m = String(loc?.pathname ?? "").match(/^\/([\w-]+)\//); return m ? m[1] : ""; };
 /** The plan's current step, but only while this page really is that step (the right app, opened on that stage). */
@@ -201,8 +210,8 @@ export function todayStep(loc = typeof location !== "undefined" ? location : nul
   const plan = readPlan(store);
   const step = plan?.steps[plan.i];
   if (!step || !loc || pathOf(loc) !== step.app) return null;
-  const m = String(loc.hash ?? "").match(/^#\/?play\/([\w-]+)(?:\/go)?$/);
-  return m && m[1] === step.stage ? step : null;
+  const m = String(loc.hash ?? "").match(/^#\/?(\w+)\/([\w-]+)(?:\/go)?$/);
+  return m && m[1] === (TODAY_APPS[step.app].page ?? "play") && m[2] === step.stage ? step : null;
 }
 /** The index of the step after the current one that is not finished yet, or -1 when none is left (finished ones are skipped). */
 function nextIndex(plan, local) {
@@ -358,10 +367,12 @@ export function markStepDone(store, track, step, date = dateKey()) {
   writeRecord(store, { ...rec, plans: { ...rec.plans, [track]: { ...rec.plans[track], done: [...saved.done, k] } } });
   return true;
 }
+/** When this stage was last finished, by the app's own save (-1: never). */
+const finishedAt = (app, saved, id) => (TODAY_APPS[app]?.watched ? Number(saved?.settings?.watched?.[id]) || -1 : doneIn(saved, id) ? playedAt(saved, id) : -1);
 /** Which of a saved plan's steps are done: recorded in the plan, or finished (in the app's own save) after the plan began, even outside it.
  *  saves = { app: that app's parsed save }. Returns { flags: [bool per step], count, total, first } (first = index of the first unfinished step, -1 when all done). */
 export function progressOf(saved, saves = {}) {
-  const flags = saved.steps.map((s) => saved.done.includes(stepKey(s)) || (doneIn(saves[s.app], s.stage) && (Number(levelsOf(saves[s.app])[s.stage]?.at) || 0) >= saved.t));
+  const flags = saved.steps.map((s) => saved.done.includes(stepKey(s)) || finishedAt(s.app, saves[s.app], s.stage) >= saved.t);
   return { flags, count: flags.filter(Boolean).length, total: flags.length, first: flags.indexOf(false) };
 }
 /** Every track started today and not finished yet: [{ track, count, total }] with 0 < count < total (the hub's banner says "Keep going"). Uses only what the plan recorded. */

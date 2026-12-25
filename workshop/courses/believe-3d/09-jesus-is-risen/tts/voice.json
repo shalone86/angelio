@@ -265,342 +265,139 @@
    ],
    "dur": 6.297
   },
-  "explain-1": {
-   "text": "He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her name. Mary! And she knew. It was Jesus! So Mary hurried to tell the apostles, I have seen the Lord!",
-   "key": "qwen:storyteller|0.9|He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her name. Mary! And she knew. It was Jesus! So Mary hurried to tell the apostles, I have seen the Lord!",
+  "messengers": {
+   "text": "Who told the apostles first? A king, some soldiers, or the women?",
+   "key": "qwen:storyteller|0.9|Who told the apostles first? A king, some soldiers, or the women?",
    "words": [
     [
-     0.656,
-     0.793,
-     "He"
+     0.796,
+     0.933,
+     "Who"
     ],
     [
-     0.801,
-     0.99,
-     "has"
+     0.942,
+     1.238,
+     "told"
     ],
     [
-     1.002,
-     1.296,
-     "risen!"
-    ],
-    [
-     2.416,
-     2.586,
-     "He"
-    ],
-    [
-     2.597,
-     2.767,
-     "is"
-    ],
-    [
-     2.778,
-     3.145,
-     "alive"
-    ],
-    [
-     3.168,
-     3.469,
-     "again!"
-    ],
-    [
-     4.633,
-     4.862,
-     "Some"
-    ],
-    [
-     4.876,
-     5.232,
-     "women"
-    ],
-    [
-     5.254,
-     5.546,
-     "came"
-    ],
-    [
-     5.565,
-     5.73,
-     "to"
-    ],
-    [
-     5.741,
-     5.969,
-     "his"
-    ],
-    [
-     5.984,
-     6.212,
-     "tomb"
-    ],
-    [
-     6.227,
-     6.456,
-     "with"
-    ],
-    [
-     6.47,
-     6.762,
-     "sweet"
-    ],
-    [
-     6.781,
-     7.263,
-     "spices."
-    ],
-    [
-     7.915,
-     8.143,
-     "But"
-    ],
-    [
-     8.157,
-     8.322,
+     1.257,
+     1.395,
      "the"
     ],
     [
-     8.332,
-     8.559,
-     "big"
+     1.404,
+     1.806,
+     "apostles"
     ],
     [
-     8.574,
-     8.928,
-     "stone"
+     1.832,
+     2.075,
+     "first?"
     ],
     [
-     8.95,
-     9.178,
-     "was"
+     3.155,
+     3.327,
+     "A"
     ],
     [
-     9.192,
-     9.546,
-     "rolled"
+     3.338,
+     3.576,
+     "king,"
     ],
     [
-     9.569,
-     9.859,
-     "away,"
+     3.591,
+     3.829,
+     "some"
     ],
     [
-     9.999,
-     10.115,
-     "and"
+     3.844,
+     4.413,
+     "soldiers,"
     ],
     [
-     10.123,
-     10.207,
-     "an"
+     4.449,
+     4.621,
+     "or"
     ],
     [
-     10.212,
-     10.457,
-     "angel"
-    ],
-    [
-     10.473,
-     10.589,
-     "was"
-    ],
-    [
-     10.596,
-     10.712,
-     "there!"
-    ],
-    [
-     11.563,
-     11.735,
-     "The"
-    ],
-    [
-     11.746,
-     11.984,
-     "tomb"
-    ],
-    [
-     11.999,
-     12.238,
-     "was"
-    ],
-    [
-     12.253,
-     12.624,
-     "empty!"
-    ],
-    [
-     13.967,
-     14.205,
-     "One"
-    ],
-    [
-     14.221,
-     14.393,
-     "of"
-    ],
-    [
-     14.404,
-     14.576,
+     4.632,
+     4.804,
      "the"
     ],
     [
-     14.587,
-     14.959,
-     "women,"
-    ],
-    [
-     14.982,
-     15.287,
-     "Mary"
-    ],
-    [
-     15.307,
-     15.943,
-     "Magdalene,"
-    ],
-    [
-     15.984,
-     16.289,
-     "stood"
-    ],
-    [
-     16.308,
-     16.547,
-     "there"
-    ],
-    [
-     16.562,
-     16.999,
-     "crying."
-    ],
-    [
-     17.838,
-     18.082,
-     "Then"
-    ],
-    [
-     18.098,
-     18.274,
-     "a"
-    ],
-    [
-     18.285,
-     18.529,
-     "man"
-    ],
-    [
-     18.544,
-     18.788,
-     "said"
-    ],
-    [
-     18.804,
-     18.98,
-     "her"
-    ],
-    [
-     18.991,
-     19.303,
-     "name."
-    ],
-    [
-     20.344,
-     20.786,
-     "Mary!"
-    ],
-    [
-     21.801,
-     22.062,
-     "And"
-    ],
-    [
-     22.079,
-     22.267,
-     "she"
-    ],
-    [
-     22.279,
-     22.467,
-     "knew."
-    ],
-    [
-     23.633,
-     23.827,
-     "It"
-    ],
-    [
-     23.839,
-     24.108,
-     "was"
-    ],
-    [
-     24.125,
-     24.618,
-     "Jesus!"
-    ],
-    [
-     25.757,
-     25.979,
-     "So"
-    ],
-    [
-     25.993,
-     26.277,
-     "Mary"
-    ],
-    [
-     26.295,
-     26.641,
-     "hurried"
-    ],
-    [
-     26.663,
-     26.823,
-     "to"
-    ],
-    [
-     26.833,
-     27.056,
-     "tell"
-    ],
-    [
-     27.07,
-     27.23,
-     "the"
-    ],
-    [
-     27.24,
-     27.709,
-     "apostles,"
-    ],
-    [
-     28.235,
-     28.378,
-     "I"
-    ],
-    [
-     28.387,
-     28.585,
-     "have"
-    ],
-    [
-     28.597,
-     28.795,
-     "seen"
-    ],
-    [
-     28.807,
-     28.95,
-     "the"
-    ],
-    [
-     28.959,
-     29.212,
-     "Lord!"
+     4.815,
+     5.185,
+     "women?"
     ]
    ],
-   "dur": 29.306
+   "dur": 5.537
+  },
+  "messengers-recap": {
+   "text": "Who told the apostles first? A king, some soldiers, or the women?",
+   "key": "qwen:storyteller|0.9|Who told the apostles first? A king, some soldiers, or the women?",
+   "words": [
+    [
+     0.796,
+     0.933,
+     "Who"
+    ],
+    [
+     0.942,
+     1.238,
+     "told"
+    ],
+    [
+     1.257,
+     1.395,
+     "the"
+    ],
+    [
+     1.404,
+     1.806,
+     "apostles"
+    ],
+    [
+     1.832,
+     2.075,
+     "first?"
+    ],
+    [
+     3.155,
+     3.327,
+     "A"
+    ],
+    [
+     3.338,
+     3.576,
+     "king,"
+    ],
+    [
+     3.591,
+     3.829,
+     "some"
+    ],
+    [
+     3.844,
+     4.413,
+     "soldiers,"
+    ],
+    [
+     4.449,
+     4.621,
+     "or"
+    ],
+    [
+     4.632,
+     4.804,
+     "the"
+    ],
+    [
+     4.815,
+     5.185,
+     "women?"
+    ]
+   ],
+   "dur": 5.537
   },
   "lead-3": {
    "text": "The women! But was it only a dream? No! The Catechism says",
@@ -1837,6 +1634,78 @@
    ],
    "dur": 7.137
   },
+  "lead-5": {
+   "text": "Raise us up! So when do we celebrate? An Eastern Catholic catechism says",
+   "key": "qwen:storyteller|0.9|Raise us up! So when do we celebrate? An Eastern Catholic catechism says",
+   "words": [
+    [
+     0.537,
+     0.847,
+     "Raise"
+    ],
+    [
+     0.867,
+     1.042,
+     "us"
+    ],
+    [
+     1.053,
+     1.228,
+     "up!"
+    ],
+    [
+     2.451,
+     2.625,
+     "So"
+    ],
+    [
+     2.637,
+     2.811,
+     "when"
+    ],
+    [
+     2.822,
+     2.947,
+     "do"
+    ],
+    [
+     2.956,
+     3.081,
+     "we"
+    ],
+    [
+     3.089,
+     3.553,
+     "celebrate?"
+    ],
+    [
+     4.262,
+     4.44,
+     "An"
+    ],
+    [
+     4.451,
+     4.835,
+     "Eastern"
+    ],
+    [
+     4.859,
+     5.311,
+     "Catholic"
+    ],
+    [
+     5.339,
+     6.065,
+     "catechism"
+    ],
+    [
+     6.111,
+     6.357,
+     "says"
+    ]
+   ],
+   "dur": 6.479
+  },
   "quote-5": {
    "text": "On Sunday ... the Church celebrates the Resurrection of Christ",
    "key": "qwen:storyteller|0.81|On Sunday ... the Church celebrates the Resurrection of Christ",
@@ -2780,211 +2649,347 @@
    ],
    "dur": 8.701
   },
-  "messengers": {
-   "text": "Who told the apostles first? A king, some soldiers, or the women?",
-   "key": "qwen:storyteller|0.9|Who told the apostles first? A king, some soldiers, or the women?",
+  "explain-1": {
+   "text": "He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her name. Mary! And she knew. It was Jesus! So Mary Magdalene hurried to tell the apostles, I have seen the Lord!",
+   "key": "qwen:storyteller|0.9|He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her name. Mary! And she knew. It was Jesus! So Mary Magdalene hurried to tell the apostles, I have seen the Lord!",
    "words": [
     [
-     0.796,
-     0.933,
-     "Who"
+     0.656,
+     0.793,
+     "He"
     ],
     [
-     0.942,
-     1.238,
-     "told"
+     0.801,
+     0.99,
+     "has"
     ],
     [
-     1.257,
-     1.395,
+     1.002,
+     1.296,
+     "risen!"
+    ],
+    [
+     2.476,
+     2.646,
+     "He"
+    ],
+    [
+     2.657,
+     2.827,
+     "is"
+    ],
+    [
+     2.838,
+     3.205,
+     "alive"
+    ],
+    [
+     3.228,
+     3.529,
+     "again!"
+    ],
+    [
+     4.753,
+     4.982,
+     "Some"
+    ],
+    [
+     4.996,
+     5.352,
+     "women"
+    ],
+    [
+     5.374,
+     5.667,
+     "came"
+    ],
+    [
+     5.685,
+     5.85,
+     "to"
+    ],
+    [
+     5.861,
+     6.089,
+     "his"
+    ],
+    [
+     6.104,
+     6.333,
+     "tomb"
+    ],
+    [
+     6.347,
+     6.576,
+     "with"
+    ],
+    [
+     6.59,
+     6.882,
+     "sweet"
+    ],
+    [
+     6.901,
+     7.384,
+     "spices."
+    ],
+    [
+     8.095,
+     8.323,
+     "But"
+    ],
+    [
+     8.337,
+     8.502,
      "the"
     ],
     [
-     1.404,
-     1.806,
-     "apostles"
+     8.512,
+     8.739,
+     "big"
     ],
     [
-     1.832,
-     2.075,
-     "first?"
+     8.754,
+     9.108,
+     "stone"
     ],
     [
-     3.155,
-     3.327,
-     "A"
+     9.13,
+     9.358,
+     "was"
     ],
     [
-     3.338,
-     3.576,
-     "king,"
+     9.372,
+     9.726,
+     "rolled"
     ],
     [
-     3.591,
-     3.829,
-     "some"
+     9.749,
+     10.039,
+     "away,"
     ],
     [
-     3.844,
-     4.413,
-     "soldiers,"
+     10.179,
+     10.295,
+     "and"
     ],
     [
-     4.449,
-     4.621,
-     "or"
+     10.303,
+     10.387,
+     "an"
     ],
     [
-     4.632,
-     4.804,
+     10.392,
+     10.637,
+     "angel"
+    ],
+    [
+     10.653,
+     10.769,
+     "was"
+    ],
+    [
+     10.777,
+     10.893,
+     "there!"
+    ],
+    [
+     11.803,
+     11.975,
+     "The"
+    ],
+    [
+     11.986,
+     12.224,
+     "tomb"
+    ],
+    [
+     12.24,
+     12.478,
+     "was"
+    ],
+    [
+     12.493,
+     12.864,
+     "empty!"
+    ],
+    [
+     14.267,
+     14.505,
+     "One"
+    ],
+    [
+     14.521,
+     14.693,
+     "of"
+    ],
+    [
+     14.704,
+     14.876,
      "the"
     ],
     [
-     4.815,
-     5.185,
-     "women?"
-    ]
-   ],
-   "dur": 5.537
-  },
-  "messengers-recap": {
-   "text": "Who told the apostles first? A king, some soldiers, or the women?",
-   "key": "qwen:storyteller|0.9|Who told the apostles first? A king, some soldiers, or the women?",
-   "words": [
-    [
-     0.796,
-     0.933,
-     "Who"
+     14.887,
+     15.259,
+     "women,"
     ],
     [
-     0.942,
-     1.238,
-     "told"
+     15.282,
+     15.587,
+     "Mary"
     ],
     [
-     1.257,
-     1.395,
-     "the"
+     15.607,
+     16.243,
+     "Magdalene,"
     ],
     [
-     1.404,
-     1.806,
-     "apostles"
+     16.284,
+     16.589,
+     "stood"
     ],
     [
-     1.832,
-     2.075,
-     "first?"
+     16.608,
+     16.847,
+     "there"
     ],
     [
-     3.155,
-     3.327,
-     "A"
+     16.862,
+     17.299,
+     "crying."
     ],
     [
-     3.338,
-     3.576,
-     "king,"
+     18.198,
+     18.442,
+     "Then"
     ],
     [
-     3.591,
-     3.829,
-     "some"
+     18.457,
+     18.634,
+     "a"
     ],
     [
-     3.844,
-     4.413,
-     "soldiers,"
+     18.645,
+     18.889,
+     "man"
     ],
     [
-     4.449,
-     4.621,
-     "or"
+     18.904,
+     19.148,
+     "said"
     ],
     [
-     4.632,
-     4.804,
-     "the"
+     19.164,
+     19.34,
+     "her"
     ],
     [
-     4.815,
-     5.185,
-     "women?"
-    ]
-   ],
-   "dur": 5.537
-  },
-  "lead-5": {
-   "text": "Raise us up! So when do we celebrate? An Eastern Catholic catechism says",
-   "key": "qwen:storyteller|0.9|Raise us up! So when do we celebrate? An Eastern Catholic catechism says",
-   "words": [
-    [
-     0.537,
-     0.847,
-     "Raise"
+     19.351,
+     19.663,
+     "name."
     ],
     [
-     0.867,
-     1.042,
-     "us"
+     20.764,
+     21.206,
+     "Mary!"
     ],
     [
-     1.053,
-     1.228,
-     "up!"
+     22.281,
+     22.542,
+     "And"
     ],
     [
-     2.451,
-     2.625,
+     22.559,
+     22.747,
+     "she"
+    ],
+    [
+     22.759,
+     22.947,
+     "knew."
+    ],
+    [
+     24.173,
+     24.367,
+     "It"
+    ],
+    [
+     24.38,
+     24.648,
+     "was"
+    ],
+    [
+     24.666,
+     25.158,
+     "Jesus!"
+    ],
+    [
+     26.351,
+     26.574,
      "So"
     ],
     [
-     2.637,
-     2.811,
-     "when"
+     26.588,
+     26.874,
+     "Mary"
     ],
     [
-     2.822,
-     2.947,
-     "do"
+     26.893,
+     27.489,
+     "Magdalene"
     ],
     [
-     2.956,
-     3.081,
-     "we"
+     27.527,
+     27.875,
+     "hurried"
     ],
     [
-     3.089,
-     3.553,
-     "celebrate?"
+     27.897,
+     28.059,
+     "to"
     ],
     [
-     4.262,
-     4.44,
-     "An"
+     28.069,
+     28.293,
+     "tell"
     ],
     [
-     4.451,
-     4.835,
-     "Eastern"
+     28.307,
+     28.468,
+     "the"
     ],
     [
-     4.859,
-     5.311,
-     "Catholic"
+     28.479,
+     28.951,
+     "apostles,"
     ],
     [
-     5.339,
-     6.065,
-     "catechism"
+     29.535,
+     29.702,
+     "I"
     ],
     [
-     6.111,
-     6.357,
-     "says"
+     29.712,
+     29.944,
+     "have"
+    ],
+    [
+     29.958,
+     30.19,
+     "seen"
+    ],
+    [
+     30.204,
+     30.371,
+     "the"
+    ],
+    [
+     30.382,
+     30.677,
+     "Lord!"
     ]
    ],
-   "dur": 6.479
+   "dur": 31.032
   }
  }
 }

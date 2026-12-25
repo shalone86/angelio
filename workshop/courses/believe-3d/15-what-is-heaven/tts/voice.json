@@ -2875,8 +2875,8 @@
    "dur": 11.154
   },
   "lead-2": {
-   "text": "Being with God! And who is in heaven with Jesus? All the saints, the angels, and Mary! They are still our family! The Catechism says",
-   "key": "qwen:storyteller|0.9|Being with God! And who is in heaven with Jesus? All the saints, the angels, and Mary! They are still our family! The Catechism says",
+   "text": "Being with God! And who is in heaven with Jesus? All the saints, the angels, and the Virgin Mary! They are still our family! The Catechism says",
+   "key": "qwen:storyteller|0.9|Being with God! And who is in heaven with Jesus? All the saints, the angels, and the Virgin Mary! They are still our family! The Catechism says",
    "words": [
     [
      0.787,
@@ -2929,82 +2929,92 @@
      "Jesus?"
     ],
     [
-     5.328,
-     5.511,
+     5.038,
+     5.221,
      "All"
     ],
     [
-     5.523,
-     5.706,
+     5.233,
+     5.416,
      "the"
     ],
     [
-     5.718,
-     6.183,
+     5.428,
+     5.892,
      "saints,"
     ],
     [
-     6.572,
-     6.731,
+     5.922,
+     6.105,
      "the"
     ],
     [
-     6.741,
-     7.267,
+     6.117,
+     6.722,
      "angels,"
     ],
     [
-     7.676,
-     7.894,
+     6.761,
+     7.014,
      "and"
     ],
     [
-     7.908,
-     8.188,
+     7.03,
+     7.213,
+     "the"
+    ],
+    [
+     7.225,
+     7.69,
+     "Virgin"
+    ],
+    [
+     7.719,
+     8.043,
      "Mary!"
     ],
     [
-     9.555,
-     9.755,
+     9.289,
+     9.488,
      "They"
     ],
     [
-     9.767,
-     9.911,
+     9.501,
+     9.645,
      "are"
     ],
     [
-     9.92,
-     10.175,
+     9.654,
+     9.908,
      "still"
     ],
     [
-     10.191,
-     10.391,
+     9.925,
+     10.124,
      "our"
     ],
     [
-     10.403,
-     10.769,
+     10.137,
+     10.502,
      "family!"
     ],
     [
-     12.093,
-     12.256,
+     11.827,
+     11.989,
      "The"
     ],
     [
-     12.266,
-     12.93,
+     12.0,
+     12.663,
      "Catechism"
     ],
     [
-     12.972,
-     13.197,
+     12.705,
+     12.931,
      "says"
     ]
    ],
-   "dur": 13.641
+   "dur": 13.374
   }
  }
 }

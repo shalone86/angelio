@@ -122,7 +122,7 @@ test("nothing remembered, no card for it, or already gone elsewhere: the app's o
 });
 
 test("every learning app's front page has Keep going, comes back to the topic a lesson was opened from, and jumps to its card", () => {
-  for (const app of Object.keys(TODAY_APPS)) {
+  for (const app of Object.keys(TODAY_APPS).filter((a) => a !== "watch")) { // (Watch & Sing has its own Home)
     const read = (f) => fs.readFileSync(new URL(`../../apps/${app}/public/js/${f}`, import.meta.url), "utf8");
     assert.match(read("app.js"), /\bfront\((app|appEl), \{/, `${app}: Home is the shared front page`);
     assert.match(read("app.js"), /today: \[todayMod/, `${app}: with Keep going`);
