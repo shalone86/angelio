@@ -14,7 +14,7 @@ kicker: Knights, Friars and Queens · Saint 5
 voice:
   speaker: "qwen:women-saints"
   speed: 0.95
-  respell: { Orleans: Or-lay-on, Reims: Ranss }
+  respell: { Orleans: Orlayon, Reims: Ranss }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     joan: { speaker: "qwen:saint-martha", speed: 0.95 }
     michael: { speaker: "qwen:saint-thomas", speed: 0.9 }
@@ -66,7 +66,7 @@ stage:
       set: reims-crowning
       cast:
         bishop-r: { body: man, figure: bishop-mass-idle, mark: dunstan, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#f0c69a" } }
-        king-r: { body: man-beard, figure: king-david-staff-idle, mark: king, crown: none, look: { hair: "#6a4424", eyes: "#2a1a10", skin: "#f0c69a" } }
+        king-r: { body: man-beard, figure: king-ethelbert-idle, mark: king, crown: none, look: { hair: "#6a4424", eyes: "#2a1a10", skin: "#f0c69a" } }
         joan-r: { body: woman, figure: joan-armor-idle, mark: joan, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a" } }
         lord-r: { body: man-beard, figure: man-beard-idle, mark: w1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#7a3a5a", belt: "#4a3020", shoes: "#5a4030" } }
         lady-r: { body: woman, figure: woman-veil-idle, mark: w2, recolor: { "#f4efe6": "#c8a05a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f6a5a", belt: "#3a2a20", shoes: "#3a2a20" } }

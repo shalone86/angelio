@@ -305,3 +305,11 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **"…, too." at the end of a line leaves an odd gap** before "too": write it another way ("with them"). A spoken list with commas also gets gaps; "a castle or on a ship or in a cave" flows (his note, Dec 25).
 - **If the recorder says an ending is cut off, change the words**, don't take the least bad one: a short last word ("ride!", "angry?") is the usual cause (his note, Dec 25).
 - **A thing laid down needs its own clear floor**: a crown is 5 voxels wide, so measure it against the pedestal (his note, Dec 25).
+- Dec 25, 2026 (Nerses, Joan, Sergius), his notes: mountains must have depth. A ridge drawn as one sheet looks 2D; use real peaks (`mountains` in kits/knights-friars-2.js).
+- No hyphens in `respell`: the voice says each piece by itself ("Or-lay-on"). Write one word: `Orlayon`, `Ehdessa`. "Read" at the start of a sentence can come out as "red": `respell: { Read: Reed }`.
+- A saint who was not a martyr and died of old age: say that they died when they got old, before "is with Jesus in heaven".
+- When the words say somebody does something (sews, bakes, carries), the thing is in their hands.
+- Amazed people: `{ pose: hands-up, eyes: wide }`, not hold-wide.
+- A crown that goes from one person to another needs space between them, and a king without a staff.
+- A statue's eyes are a whole block wide and high, like his people's.
+- Cues: a held thing stays held after `go:`, so write `holds: { thing: none }`; a place can't be called `home`; `light:` takes a name or a list, never a map.

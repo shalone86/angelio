@@ -14,7 +14,7 @@ kicker: Knights, Friars and Queens · Saint 6
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Radonezh: Rah-doe-nezh }
+  respell: { Read: Reed }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     sergius: { speaker: "qwen:saint-andrew", speed: 0.92 }
     elder: { speaker: "qwen:saint-john-old", speed: 0.92 }
@@ -121,7 +121,7 @@ sections:
       - { at: Then they went, holds: { bread: none }, go: house, camera: home, elder-h: stand, mom-h: hands-back, dad-h: hands-back }
       - { at: and the monk gave, holds: { book: elder-h }, elder-h: hold-out, bart-h: hold-out }
       - { at: And Bartholomew could, holds: { book: bart-h }, elder-h: stand }
-      - { at: His mother and, mom-h: hold-wide, dad-h: hold-wide }
+      - { at: His mother and, mom-h: { pose: hands-up, eyes: wide }, dad-h: { pose: hands-up, eyes: wide } }
 
   - id: read-q
     say: "What could Bartholomew do after the monk prayed for him? Fly like a bird, read the holy book, or lift the oak tree?"
@@ -179,13 +179,13 @@ sections:
   # 5. The spring
   - id: lead-5
     say: >-
-      The bear got it! Then other monks came to live with Sergius. He did not want to be the boss. He wanted to help! He baked their bread. He sewed their clothes. He carried their water, up from far away. So one day, Sergius prayed and prayed for water. And right there, a spring came bubbling up!
+      The bear got it! Then other monks came to live with Sergius. He did not want to be the boss. He wanted to help! He baked their bread. He sewed their clothes. He carried their water, up from far away. So one day, Sergius asked God for some water. And right there, a spring came bubbling up!
     cues:
       - { at: 0, camera: near, serg-f: hold-wide }
       - { at: Then other monks, go: spring, camera: wide, mk-1: hands-back, mk-2: stand, mk-3: hands-back, mk-4: stand }
       - { at: He baked their, camera: near, holds: { bread: serg-s }, serg-s: hold-low }
-      - { at: He sewed their, holds: { bread: none }, serg-s: hold-out }
-      - { at: He carried their, holds: { bucket: serg-s }, serg-s: hold-low }
+      - { at: He sewed their, holds: { bread: none, sewing: serg-s }, serg-s: hold-low }
+      - { at: He carried their, holds: { sewing: none, bucket: serg-s }, serg-s: hold-low }
       - { at: So one day, camera: wide, holds: { bucket: none }, serg-s: pray-standing }
       - { at: And right there, camera: near, light: spring.flow, mk-1: hold-wide, mk-2: hold-wide, mk-3: hold-wide, mk-4: hold-wide }
 
@@ -219,9 +219,10 @@ sections:
   # 6. Heaven, and today
   - id: heaven
     say: >-
-      God! And now, Saint Sergius is with Jesus in heaven. Saint Anthony and Saint Theodosius of the caves are there! Today, people in the East and in the West ask him to pray for them. And many families ask him to help their children learn.
+      God! Sergius lived a long, long life, and he died when he was very old. And now, Saint Sergius is with Jesus in heaven. Saint Anthony and Saint Theodosius of the caves are there! Today, people in the East and in the West ask him to pray for them. And many families ask him to help their children learn.
     cues:
-      - { at: 0, go: heaven, camera: wide, serg-h: pray }
+      - { at: 0, camera: wide, serg-s: stand }
+      - { at: And now Saint, go: heaven, camera: wide, serg-h: pray }
       - { at: Today people in, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
 
   - id: remember
@@ -274,6 +275,10 @@ claims:
       - { from: life, cite: "The monks", text: "baked the bread and cooked the food, cut out shoes and clothing and stitched them" }
       - { from: life, cite: "The spring", text: "I did not give this water; God gave it to us unworthy men." }
     note: "The quote is the first part of his sentence."
+  - says: "He died when he was old."
+    in: [heaven]
+    quotes:
+      - { from: oca, cite: "Venerable Sergius", text: "Having reached old age" }
   - says: "His feast is September 25, and Catholics keep it."
     in: [heaven, goodbye]
     quotes:

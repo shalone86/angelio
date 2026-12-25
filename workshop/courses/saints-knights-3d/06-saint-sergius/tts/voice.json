@@ -601,298 +601,6 @@
    ],
    "dur": 4.548
   },
-  "lead-5": {
-   "text": "The bear got it! Then other monks came to live with Sergius. He did not want to be the boss. He wanted to help! He baked their bread. He sewed their clothes. He carried their water, up from far away. So one day, Sergius prayed and prayed for water. And right there, a spring came bubbling up!",
-   "key": "qwen:men-saints|0.95|The bear got it! Then other monks came to live with Sergius. He did not want to be the boss. He wanted to help! He baked their bread. He sewed their clothes. He carried their water, up from far away. So one day, Sergius prayed and prayed for water. And right there, a spring came bubbling up!",
-   "words": [
-    [
-     0.443,
-     0.601,
-     "The"
-    ],
-    [
-     0.611,
-     0.83,
-     "bear"
-    ],
-    [
-     0.844,
-     1.063,
-     "got"
-    ],
-    [
-     1.077,
-     1.235,
-     "it!"
-    ],
-    [
-     2.236,
-     2.456,
-     "Then"
-    ],
-    [
-     2.47,
-     2.69,
-     "other"
-    ],
-    [
-     2.704,
-     3.046,
-     "monks"
-    ],
-    [
-     3.068,
-     3.349,
-     "came"
-    ],
-    [
-     3.367,
-     3.526,
-     "to"
-    ],
-    [
-     3.536,
-     3.817,
-     "live"
-    ],
-    [
-     3.835,
-     4.055,
-     "with"
-    ],
-    [
-     4.069,
-     4.533,
-     "Sergius."
-    ],
-    [
-     5.367,
-     5.479,
-     "He"
-    ],
-    [
-     5.486,
-     5.64,
-     "did"
-    ],
-    [
-     5.65,
-     5.804,
-     "not"
-    ],
-    [
-     5.814,
-     6.011,
-     "want"
-    ],
-    [
-     6.024,
-     6.135,
-     "to"
-    ],
-    [
-     6.142,
-     6.254,
-     "be"
-    ],
-    [
-     6.261,
-     6.372,
-     "the"
-    ],
-    [
-     6.379,
-     6.534,
-     "boss."
-    ],
-    [
-     7.499,
-     7.612,
-     "He"
-    ],
-    [
-     7.619,
-     7.906,
-     "wanted"
-    ],
-    [
-     7.924,
-     8.037,
-     "to"
-    ],
-    [
-     8.044,
-     8.244,
-     "help!"
-    ],
-    [
-     9.282,
-     9.431,
-     "He"
-    ],
-    [
-     9.441,
-     9.761,
-     "baked"
-    ],
-    [
-     9.782,
-     9.988,
-     "their"
-    ],
-    [
-     10.001,
-     10.264,
-     "bread."
-    ],
-    [
-     11.143,
-     11.303,
-     "He"
-    ],
-    [
-     11.313,
-     11.595,
-     "sewed"
-    ],
-    [
-     11.614,
-     11.835,
-     "their"
-    ],
-    [
-     11.849,
-     12.254,
-     "clothes."
-    ],
-    [
-     13.3,
-     13.457,
-     "He"
-    ],
-    [
-     13.466,
-     13.803,
-     "carried"
-    ],
-    [
-     13.824,
-     14.04,
-     "their"
-    ],
-    [
-     14.054,
-     14.33,
-     "water,"
-    ],
-    [
-     14.704,
-     14.854,
-     "up"
-    ],
-    [
-     14.863,
-     15.129,
-     "from"
-    ],
-    [
-     15.146,
-     15.354,
-     "far"
-    ],
-    [
-     15.367,
-     15.633,
-     "away."
-    ],
-    [
-     16.595,
-     17.202,
-     "So"
-    ],
-    [
-     17.241,
-     17.849,
-     "one"
-    ],
-    [
-     17.888,
-     18.495,
-     "day,"
-    ],
-    [
-     18.949,
-     19.221,
-     "Sergius"
-    ],
-    [
-     19.238,
-     19.438,
-     "prayed"
-    ],
-    [
-     19.45,
-     19.579,
-     "and"
-    ],
-    [
-     19.587,
-     19.787,
-     "prayed"
-    ],
-    [
-     19.8,
-     19.928,
-     "for"
-    ],
-    [
-     19.936,
-     20.1,
-     "water."
-    ],
-    [
-     21.083,
-     21.356,
-     "And"
-    ],
-    [
-     21.373,
-     21.722,
-     "right"
-    ],
-    [
-     21.744,
-     22.017,
-     "there,"
-    ],
-    [
-     22.143,
-     22.257,
-     "a"
-    ],
-    [
-     22.265,
-     22.511,
-     "spring"
-    ],
-    [
-     22.527,
-     22.73,
-     "came"
-    ],
-    [
-     22.743,
-     23.034,
-     "bubbling"
-    ],
-    [
-     23.052,
-     23.167,
-     "up!"
-    ]
-   ],
-   "dur": 23.376
-  },
   "explain-5": {
    "text": "People began to call it Sergius's spring. But Sergius did not like that! He said,",
    "key": "qwen:men-saints|0.95|People began to call it Sergius's spring. But Sergius did not like that! He said,",
@@ -1171,238 +879,6 @@
    ],
    "dur": 5.474
   },
-  "heaven": {
-   "text": "God! And now, Saint Sergius is with Jesus in heaven. Saint Anthony and Saint Theodosius of the caves are there! Today, people in the East and in the West ask him to pray for them. And many families ask him to help their children learn.",
-   "key": "qwen:men-saints|0.95|God! And now, Saint Sergius is with Jesus in heaven. Saint Anthony and Saint Theodosius of the caves are there! Today, people in the East and in the West ask him to pray for them. And many families ask him to help their children learn.",
-   "words": [
-    [
-     0.529,
-     0.853,
-     "God!"
-    ],
-    [
-     1.852,
-     2.1,
-     "And"
-    ],
-    [
-     2.116,
-     2.365,
-     "now,"
-    ],
-    [
-     2.661,
-     3.023,
-     "Saint"
-    ],
-    [
-     3.046,
-     3.538,
-     "Sergius"
-    ],
-    [
-     3.569,
-     3.737,
-     "is"
-    ],
-    [
-     3.748,
-     3.981,
-     "with"
-    ],
-    [
-     3.995,
-     4.422,
-     "Jesus"
-    ],
-    [
-     4.449,
-     4.618,
-     "in"
-    ],
-    [
-     4.628,
-     4.99,
-     "heaven."
-    ],
-    [
-     5.845,
-     6.184,
-     "Saint"
-    ],
-    [
-     6.206,
-     6.605,
-     "Anthony"
-    ],
-    [
-     6.631,
-     6.849,
-     "and"
-    ],
-    [
-     6.863,
-     7.202,
-     "Saint"
-    ],
-    [
-     7.223,
-     7.865,
-     "Theodosius"
-    ],
-    [
-     7.906,
-     8.063,
-     "of"
-    ],
-    [
-     8.074,
-     8.231,
-     "the"
-    ],
-    [
-     8.241,
-     8.58,
-     "caves"
-    ],
-    [
-     8.602,
-     8.759,
-     "are"
-    ],
-    [
-     8.769,
-     8.987,
-     "there!"
-    ],
-    [
-     9.727,
-     10.119,
-     "Today,"
-    ],
-    [
-     10.65,
-     10.989,
-     "people"
-    ],
-    [
-     11.011,
-     11.169,
-     "in"
-    ],
-    [
-     11.179,
-     11.337,
-     "the"
-    ],
-    [
-     11.347,
-     11.565,
-     "East"
-    ],
-    [
-     11.579,
-     11.798,
-     "and"
-    ],
-    [
-     11.812,
-     11.969,
-     "in"
-    ],
-    [
-     11.979,
-     12.137,
-     "the"
-    ],
-    [
-     12.147,
-     12.426,
-     "West"
-    ],
-    [
-     12.444,
-     12.662,
-     "ask"
-    ],
-    [
-     12.676,
-     12.895,
-     "him"
-    ],
-    [
-     12.909,
-     13.066,
-     "to"
-    ],
-    [
-     13.077,
-     13.356,
-     "pray"
-    ],
-    [
-     13.373,
-     13.592,
-     "for"
-    ],
-    [
-     13.606,
-     13.824,
-     "them."
-    ],
-    [
-     14.695,
-     14.884,
-     "And"
-    ],
-    [
-     14.896,
-     15.136,
-     "many"
-    ],
-    [
-     15.152,
-     15.549,
-     "families"
-    ],
-    [
-     15.575,
-     15.763,
-     "ask"
-    ],
-    [
-     15.775,
-     15.964,
-     "him"
-    ],
-    [
-     15.976,
-     16.112,
-     "to"
-    ],
-    [
-     16.12,
-     16.361,
-     "help"
-    ],
-    [
-     16.376,
-     16.565,
-     "their"
-    ],
-    [
-     16.577,
-     17.027,
-     "children"
-    ],
-    [
-     17.056,
-     17.244,
-     "learn."
-    ]
-   ],
-   "dur": 17.562
-  },
   "remember": {
    "text": "Let's remember! Five quick questions.",
    "key": "qwen:men-saints|0.95|Let's remember! Five quick questions.",
@@ -1654,7 +1130,7 @@
   },
   "lead-1": {
    "text": "Long ago, there lived a boy named Bartholomew. His brothers learned to read. But Bartholomew just could not do it! He tried, and he tried. He prayed, and he asked God to help him. Then one day, his father sent him out to look for a lost horse. And under a big oak tree, he met an old monk, who was praying.",
-   "key": "qwen:men-saints|0.95|Long ago, there lived a boy named Bartholomew. His brothers learned to read. But Bartholomew just could not do it! He tried, and he tried. He prayed, and he asked God to help him. Then one day, his father sent him out to look for a lost horse. And under a big oak tree, he met an old monk, who was praying.",
+   "key": "qwen:men-saints|0.95|Long ago, there lived a boy named Bartholomew. His brothers learned to read. But Bartholomew just could not do it! He tried, and he tried. He prayed, and he asked God to help him. Then one day, his father sent him out to look for a lost horse. And under a big oak tree, he met an old monk, who was praying.|{\"Read\": \"Reed\"}",
    "words": [
     [
      0.459,
@@ -1697,281 +1173,281 @@
      "Bartholomew."
     ],
     [
-     3.805,
-     4.007,
+     3.948,
+     4.181,
      "His"
     ],
     [
-     4.02,
-     4.389,
+     4.196,
+     4.622,
      "brothers"
     ],
     [
-     4.412,
-     4.669,
+     4.65,
+     4.947,
      "learned"
     ],
     [
-     4.686,
-     4.831,
+     4.966,
+     5.134,
      "to"
     ],
     [
-     4.84,
-     5.041,
+     5.145,
+     5.378,
      "read."
     ],
     [
-     5.874,
-     6.066,
+     6.296,
+     6.487,
      "But"
     ],
     [
-     6.078,
-     6.643,
+     6.499,
+     7.064,
      "Bartholomew"
     ],
     [
-     6.679,
-     6.977,
+     7.1,
+     7.398,
      "just"
     ],
     [
-     6.996,
-     7.188,
+     7.417,
+     7.609,
      "could"
     ],
     [
-     7.2,
-     7.392,
+     7.621,
+     7.813,
      "not"
     ],
     [
-     7.404,
-     7.542,
+     7.825,
+     7.963,
      "do"
     ],
     [
-     7.551,
-     7.689,
+     7.972,
+     8.111,
      "it!"
     ],
     [
-     8.658,
-     8.855,
+     9.079,
+     9.276,
      "He"
     ],
     [
-     8.868,
-     9.293,
+     9.289,
+     9.714,
      "tried,"
     ],
     [
-     9.68,
-     9.861,
+     10.101,
+     10.282,
      "and"
     ],
     [
-     9.873,
-     10.004,
+     10.294,
+     10.425,
      "he"
     ],
     [
-     10.012,
-     10.294,
+     10.433,
+     10.715,
      "tried."
     ],
     [
-     11.052,
-     11.222,
+     11.473,
+     11.643,
      "He"
     ],
     [
-     11.233,
-     11.598,
+     11.654,
+     12.019,
      "prayed,"
     ],
     [
-     11.963,
-     12.137,
+     12.384,
+     12.558,
      "and"
     ],
     [
-     12.148,
-     12.273,
+     12.569,
+     12.694,
      "he"
-    ],
-    [
-     12.281,
-     12.503,
-     "asked"
-    ],
-    [
-     12.517,
-     12.691,
-     "God"
     ],
     [
      12.702,
-     12.828,
+     12.924,
+     "asked"
+    ],
+    [
+     12.939,
+     13.112,
+     "God"
+    ],
+    [
+     13.123,
+     13.249,
      "to"
     ],
     [
-     12.836,
-     13.058,
+     13.257,
+     13.479,
      "help"
     ],
     [
-     13.072,
-     13.245,
+     13.493,
+     13.666,
      "him."
     ],
     [
-     14.197,
-     14.484,
+     14.618,
+     14.905,
      "Then"
     ],
     [
-     14.502,
-     14.789,
+     14.923,
+     15.21,
      "one"
     ],
     [
-     14.807,
-     15.094,
+     15.228,
+     15.515,
      "day,"
     ],
     [
-     15.447,
-     15.666,
+     15.868,
+     16.087,
      "his"
     ],
     [
-     15.68,
-     15.959,
+     16.101,
+     16.38,
      "father"
     ],
     [
-     15.977,
-     16.256,
+     16.398,
+     16.677,
      "sent"
     ],
     [
-     16.274,
-     16.493,
+     16.695,
+     16.914,
      "him"
     ],
     [
-     16.507,
-     16.725,
+     16.928,
+     17.146,
      "out"
     ],
     [
-     16.739,
-     16.897,
+     17.16,
+     17.318,
      "to"
     ],
     [
-     16.907,
-     17.126,
+     17.328,
+     17.547,
      "look"
     ],
     [
-     17.14,
-     17.358,
+     17.561,
+     17.779,
      "for"
     ],
     [
-     17.372,
-     17.53,
+     17.793,
+     17.951,
      "a"
     ],
     [
-     17.54,
-     17.82,
+     17.961,
+     18.241,
      "lost"
     ],
     [
-     17.837,
-     18.117,
+     18.259,
+     18.538,
      "horse."
     ],
     [
-     18.896,
-     18.998,
+     19.317,
+     19.419,
      "And"
     ],
     [
-     19.005,
-     19.135,
+     19.426,
+     19.556,
      "under"
     ],
     [
-     19.143,
-     19.217,
+     19.565,
+     19.638,
      "a"
     ],
     [
-     19.222,
-     19.324,
+     19.643,
+     19.745,
      "big"
     ],
     [
-     19.331,
-     19.433,
+     19.752,
+     19.854,
      "oak"
     ],
     [
-     19.439,
-     19.542,
+     19.86,
+     19.963,
      "tree,"
     ],
     [
-     19.639,
-     19.935,
+     20.06,
+     20.356,
      "he"
     ],
     [
-     19.954,
-     20.364,
+     20.375,
+     20.785,
      "met"
     ],
     [
-     20.39,
-     20.686,
+     20.811,
+     21.107,
      "an"
     ],
     [
-     20.705,
-     21.228,
+     21.126,
+     21.65,
      "old"
     ],
     [
-     21.262,
-     21.785,
+     21.683,
+     22.206,
      "monk,"
     ],
     [
-     21.914,
-     21.964,
+     22.335,
+     22.386,
      "who"
     ],
     [
-     21.968,
-     22.037,
+     22.389,
+     22.458,
      "was"
     ],
     [
-     22.042,
-     22.169,
+     22.463,
+     22.59,
      "praying."
     ]
    ],
-   "dur": 22.364
+   "dur": 22.785
   },
   "lead-2": {
    "text": "Praying! The boy waited until the monk was done. Then he said, Please pray for me, so that I can read! The old monk prayed for him. He gave him a little piece of blessed bread. Then they went home together, and the monk gave him a holy book. And Bartholomew could read! His mother and father were amazed.",
-   "key": "qwen:men-saints|0.95|Praying! The boy waited until the monk was done. Then he said, Please pray for me, so that I can read! The old monk prayed for him. He gave him a little piece of blessed bread. Then they went home together, and the monk gave him a holy book. And Bartholomew could read! His mother and father were amazed.",
+   "key": "qwen:men-saints|0.95|Praying! The boy waited until the monk was done. Then he said, Please pray for me, so that I can read! The old monk prayed for him. He gave him a little piece of blessed bread. Then they went home together, and the monk gave him a holy book. And Bartholomew could read! His mother and father were amazed.|{\"Read\": \"Reed\"}",
    "words": [
     [
      0.422,
@@ -2019,878 +1495,1472 @@
      "done."
     ],
     [
-     5.001,
-     5.206,
+     4.716,
+     4.948,
      "Then"
     ],
     [
-     5.219,
-     5.367,
+     4.963,
+     5.131,
      "he"
     ],
     [
-     5.377,
-     5.582,
+     5.141,
+     5.373,
      "said,"
     ],
     [
-     5.979,
-     6.225,
+     5.796,
+     6.139,
      "Please"
     ],
     [
-     6.241,
-     6.486,
+     6.161,
+     6.504,
      "pray"
     ],
     [
-     6.502,
-     6.694,
+     6.526,
+     6.795,
      "for"
     ],
     [
-     6.707,
-     6.846,
+     6.812,
+     7.006,
      "me,"
     ],
     [
-     7.054,
-     7.217,
+     7.121,
+     7.333,
      "so"
     ],
     [
-     7.227,
-     7.389,
+     7.346,
+     7.558,
      "that"
     ],
     [
-     7.399,
-     7.516,
+     7.571,
+     7.724,
      "I"
     ],
     [
-     7.524,
-     7.686,
+     7.734,
+     7.946,
      "can"
     ],
     [
-     7.696,
-     7.858,
+     7.959,
+     8.171,
      "read!"
     ],
     [
-     8.676,
-     8.799,
+     9.012,
+     9.136,
      "The"
     ],
     [
-     8.807,
-     9.026,
+     9.144,
+     9.363,
      "old"
     ],
     [
-     9.04,
-     9.259,
+     9.377,
+     9.596,
      "monk"
     ],
     [
-     9.273,
-     9.54,
+     9.61,
+     9.877,
      "prayed"
     ],
     [
-     9.557,
-     9.729,
+     9.894,
+     10.065,
      "for"
     ],
     [
-     9.74,
-     9.911,
+     10.076,
+     10.248,
      "him."
     ],
     [
-     11.114,
-     11.245,
+     11.45,
+     11.582,
      "He"
     ],
     [
-     11.253,
-     11.486,
+     11.59,
+     11.823,
      "gave"
     ],
     [
-     11.501,
-     11.682,
+     11.837,
+     12.019,
      "him"
     ],
     [
-     11.694,
-     11.825,
+     12.031,
+     12.162,
      "a"
     ],
     [
-     11.834,
-     12.117,
+     12.171,
+     12.453,
      "little"
     ],
     [
-     12.135,
-     12.316,
+     12.471,
+     12.653,
      "piece"
     ],
     [
-     12.328,
-     12.459,
+     12.665,
+     12.796,
      "of"
     ],
     [
-     12.468,
-     12.751,
+     12.805,
+     13.087,
      "blessed"
     ],
     [
-     12.769,
-     13.001,
+     13.105,
+     13.338,
      "bread."
     ],
     [
-     14.002,
-     14.186,
+     14.339,
+     14.522,
      "Then"
     ],
     [
-     14.197,
-     14.381,
+     14.534,
+     14.717,
      "they"
     ],
     [
-     14.392,
-     14.626,
+     14.729,
+     14.963,
      "went"
     ],
     [
-     14.641,
-     14.876,
+     14.978,
+     15.212,
      "home"
     ],
     [
-     14.891,
      15.227,
+     15.563,
      "together,"
     ],
     [
-     15.746,
-     15.915,
+     16.083,
+     16.251,
      "and"
     ],
     [
-     15.925,
-     16.047,
+     16.262,
+     16.383,
      "the"
     ],
     [
-     16.054,
-     16.269,
+     16.391,
+     16.606,
      "monk"
     ],
     [
-     16.283,
-     16.497,
+     16.62,
+     16.834,
      "gave"
     ],
     [
-     16.511,
-     16.679,
+     16.848,
+     17.016,
      "him"
     ],
     [
-     16.69,
-     16.811,
+     17.027,
+     17.148,
      "a"
-    ],
-    [
-     16.819,
-     17.08,
-     "holy"
-    ],
-    [
-     17.097,
-     17.265,
-     "book."
-    ],
-    [
-     18.135,
-     18.329,
-     "And"
-    ],
-    [
-     18.342,
-     18.913,
-     "Bartholomew"
-    ],
-    [
-     18.949,
-     19.143,
-     "could"
-    ],
-    [
-     19.155,
-     19.349,
-     "read!"
-    ],
-    [
-     20.314,
-     20.518,
-     "His"
-    ],
-    [
-     20.531,
-     20.792,
-     "mother"
-    ],
-    [
-     20.809,
-     21.013,
-     "and"
-    ],
-    [
-     21.026,
-     21.287,
-     "father"
-    ],
-    [
-     21.303,
-     21.451,
-     "were"
-    ],
-    [
-     21.46,
-     21.834,
-     "amazed."
-    ]
-   ],
-   "dur": 22.238
-  },
-  "read-q": {
-   "text": "What could Bartholomew do after the monk prayed for him? Fly like a bird, read the holy book, or lift the oak tree?",
-   "key": "qwen:men-saints|0.95|What could Bartholomew do after the monk prayed for him? Fly like a bird, read the holy book, or lift the oak tree?",
-   "words": [
-    [
-     0.168,
-     0.367,
-     "What"
-    ],
-    [
-     0.38,
-     0.579,
-     "could"
-    ],
-    [
-     0.592,
-     1.178,
-     "Bartholomew"
-    ],
-    [
-     1.215,
-     1.359,
-     "do"
-    ],
-    [
-     1.368,
-     1.623,
-     "after"
-    ],
-    [
-     1.639,
-     1.783,
-     "the"
-    ],
-    [
-     1.792,
-     2.046,
-     "monk"
-    ],
-    [
-     2.063,
-     2.372,
-     "prayed"
-    ],
-    [
-     2.392,
-     2.591,
-     "for"
-    ],
-    [
-     2.604,
-     2.803,
-     "him?"
-    ],
-    [
-     3.806,
-     4.078,
-     "Fly"
-    ],
-    [
-     4.096,
-     4.369,
-     "like"
-    ],
-    [
-     4.386,
-     4.54,
-     "a"
-    ],
-    [
-     4.55,
-     4.764,
-     "bird,"
-    ],
-    [
-     4.777,
-     4.991,
-     "read"
-    ],
-    [
-     5.005,
-     5.159,
-     "the"
-    ],
-    [
-     5.169,
-     5.501,
-     "holy"
-    ],
-    [
-     5.522,
-     5.735,
-     "book,"
-    ],
-    [
-     5.749,
-     5.903,
-     "or"
-    ],
-    [
-     5.913,
-     6.186,
-     "lift"
-    ],
-    [
-     6.203,
-     6.358,
-     "the"
-    ],
-    [
-     6.368,
-     6.581,
-     "oak"
-    ],
-    [
-     6.595,
-     6.808,
-     "tree?"
-    ]
-   ],
-   "dur": 7.074
-  },
-  "read-q-recap": {
-   "text": "What could Bartholomew do after the monk prayed for him? Fly like a bird, read the holy book, or lift the oak tree?",
-   "key": "qwen:men-saints|0.95|What could Bartholomew do after the monk prayed for him? Fly like a bird, read the holy book, or lift the oak tree?",
-   "words": [
-    [
-     0.168,
-     0.367,
-     "What"
-    ],
-    [
-     0.38,
-     0.579,
-     "could"
-    ],
-    [
-     0.592,
-     1.178,
-     "Bartholomew"
-    ],
-    [
-     1.215,
-     1.359,
-     "do"
-    ],
-    [
-     1.368,
-     1.623,
-     "after"
-    ],
-    [
-     1.639,
-     1.783,
-     "the"
-    ],
-    [
-     1.792,
-     2.046,
-     "monk"
-    ],
-    [
-     2.063,
-     2.372,
-     "prayed"
-    ],
-    [
-     2.392,
-     2.591,
-     "for"
-    ],
-    [
-     2.604,
-     2.803,
-     "him?"
-    ],
-    [
-     3.806,
-     4.078,
-     "Fly"
-    ],
-    [
-     4.096,
-     4.369,
-     "like"
-    ],
-    [
-     4.386,
-     4.54,
-     "a"
-    ],
-    [
-     4.55,
-     4.764,
-     "bird,"
-    ],
-    [
-     4.777,
-     4.991,
-     "read"
-    ],
-    [
-     5.005,
-     5.159,
-     "the"
-    ],
-    [
-     5.169,
-     5.501,
-     "holy"
-    ],
-    [
-     5.522,
-     5.735,
-     "book,"
-    ],
-    [
-     5.749,
-     5.903,
-     "or"
-    ],
-    [
-     5.913,
-     6.186,
-     "lift"
-    ],
-    [
-     6.203,
-     6.358,
-     "the"
-    ],
-    [
-     6.368,
-     6.581,
-     "oak"
-    ],
-    [
-     6.595,
-     6.808,
-     "tree?"
-    ]
-   ],
-   "dur": 7.074
-  },
-  "lead-3": {
-   "text": "Read the holy book! When Bartholomew grew up, he and his brother went deep into the forest. They built a little hut, and a little wooden church. They named it for the Holy Trinity, the Father, and the Son, and the Holy Spirit! But it was cold there, and it was hard. So his brother went away. Bartholomew stayed, all alone with God. He became a monk, and he got a new name, Sergius.",
-   "key": "qwen:men-saints|0.95|Read the holy book! When Bartholomew grew up, he and his brother went deep into the forest. They built a little hut, and a little wooden church. They named it for the Holy Trinity, the Father, and the Son, and the Holy Spirit! But it was cold there, and it was hard. So his brother went away. Bartholomew stayed, all alone with God. He became a monk, and he got a new name, Sergius.",
-   "words": [
-    [
-     0.468,
-     0.68,
-     "Read"
-    ],
-    [
-     0.694,
-     0.847,
-     "the"
-    ],
-    [
-     0.857,
-     1.188,
-     "holy"
-    ],
-    [
-     1.209,
-     1.422,
-     "book!"
-    ],
-    [
-     2.574,
-     2.765,
-     "When"
-    ],
-    [
-     2.778,
-     3.341,
-     "Bartholomew"
-    ],
-    [
-     3.377,
-     3.568,
-     "grew"
-    ],
-    [
-     3.58,
-     3.718,
-     "up,"
-    ],
-    [
-     4.085,
-     4.221,
-     "he"
-    ],
-    [
-     4.23,
-     4.42,
-     "and"
-    ],
-    [
-     4.432,
-     4.622,
-     "his"
-    ],
-    [
-     4.634,
-     4.929,
-     "brother"
-    ],
-    [
-     4.948,
-     5.19,
-     "went"
-    ],
-    [
-     5.205,
-     5.395,
-     "deep"
-    ],
-    [
-     5.407,
-     5.65,
-     "into"
-    ],
-    [
-     5.665,
-     5.802,
-     "the"
-    ],
-    [
-     5.811,
-     6.159,
-     "forest."
-    ],
-    [
-     7.027,
-     7.201,
-     "They"
-    ],
-    [
-     7.212,
-     7.434,
-     "built"
-    ],
-    [
-     7.448,
-     7.573,
-     "a"
-    ],
-    [
-     7.581,
-     7.851,
-     "little"
-    ],
-    [
-     7.868,
-     8.042,
-     "hut,"
-    ],
-    [
-     8.506,
-     8.668,
-     "and"
-    ],
-    [
-     8.679,
-     8.796,
-     "a"
-    ],
-    [
-     8.803,
-     9.056,
-     "little"
-    ],
-    [
-     9.073,
-     9.326,
-     "wooden"
-    ],
-    [
-     9.342,
-     9.595,
-     "church."
-    ],
-    [
-     10.391,
-     10.616,
-     "They"
-    ],
-    [
-     10.631,
-     10.981,
-     "named"
-    ],
-    [
-     11.003,
-     11.166,
-     "it"
-    ],
-    [
-     11.176,
-     11.401,
-     "for"
-    ],
-    [
-     11.416,
-     11.578,
-     "the"
-    ],
-    [
-     11.589,
-     11.939,
-     "Holy"
-    ],
-    [
-     11.961,
-     12.436,
-     "Trinity,"
-    ],
-    [
-     12.467,
-     12.629,
-     "the"
-    ],
-    [
-     12.64,
-     12.927,
-     "Father,"
-    ],
-    [
-     12.946,
-     13.171,
-     "and"
-    ],
-    [
-     13.185,
-     13.348,
-     "the"
-    ],
-    [
-     13.358,
-     13.583,
-     "Son,"
-    ],
-    [
-     13.598,
-     13.823,
-     "and"
-    ],
-    [
-     13.837,
-     14.0,
-     "the"
-    ],
-    [
-     14.01,
-     14.361,
-     "Holy"
-    ],
-    [
-     14.383,
-     14.796,
-     "Spirit!"
-    ],
-    [
-     15.799,
-     15.972,
-     "But"
-    ],
-    [
-     15.984,
-     16.109,
-     "it"
-    ],
-    [
-     16.117,
-     16.291,
-     "was"
-    ],
-    [
-     16.302,
-     16.572,
-     "cold"
-    ],
-    [
-     16.59,
-     16.764,
-     "there,"
     ],
     [
      17.156,
-     17.348,
-     "and"
+     17.417,
+     "holy"
     ],
     [
-     17.361,
-     17.5,
-     "it"
+     17.434,
+     17.602,
+     "book."
     ],
     [
-     17.509,
-     17.701,
-     "was"
+     18.489,
+     18.691,
+     "And"
     ],
     [
-     17.713,
-     17.959,
-     "hard."
-    ],
-    [
-     18.79,
-     18.992,
-     "So"
-    ],
-    [
-     19.005,
-     19.207,
-     "his"
-    ],
-    [
-     19.22,
-     19.535,
-     "brother"
-    ],
-    [
-     19.555,
-     19.814,
-     "went"
-    ],
-    [
-     19.831,
-     20.089,
-     "away."
-    ],
-    [
-     21.085,
-     21.798,
+     18.704,
+     19.296,
      "Bartholomew"
     ],
     [
-     21.843,
-     22.22,
-     "stayed,"
+     19.334,
+     19.535,
+     "could"
     ],
     [
-     22.534,
-     22.694,
-     "all"
+     19.548,
+     19.75,
+     "read!"
     ],
     [
-     22.705,
-     23.05,
-     "alone"
+     20.651,
+     20.855,
+     "His"
     ],
     [
-     23.072,
-     23.295,
-     "with"
+     20.868,
+     21.129,
+     "mother"
     ],
     [
-     23.309,
-     23.531,
-     "God."
-    ],
-    [
-     24.359,
-     24.482,
-     "He"
-    ],
-    [
-     24.49,
-     24.802,
-     "became"
-    ],
-    [
-     24.822,
-     24.945,
-     "a"
-    ],
-    [
-     24.953,
-     25.17,
-     "monk,"
-    ],
-    [
-     25.526,
-     25.702,
+     21.146,
+     21.35,
      "and"
     ],
     [
-     25.713,
-     25.839,
-     "he"
+     21.363,
+     21.624,
+     "father"
     ],
     [
-     25.848,
-     26.023,
-     "got"
+     21.64,
+     21.788,
+     "were"
     ],
     [
-     26.034,
-     26.161,
+     21.797,
+     22.171,
+     "amazed."
+    ]
+   ],
+   "dur": 22.575
+  },
+  "read-q": {
+   "text": "What could Bartholomew do after the monk prayed for him? Fly like a bird, read the holy book, or lift the oak tree?",
+   "key": "qwen:men-saints|0.95|What could Bartholomew do after the monk prayed for him? Fly like a bird, read the holy book, or lift the oak tree?|{\"Read\": \"Reed\"}",
+   "words": [
+    [
+     0.168,
+     0.367,
+     "What"
+    ],
+    [
+     0.38,
+     0.579,
+     "could"
+    ],
+    [
+     0.592,
+     1.178,
+     "Bartholomew"
+    ],
+    [
+     1.215,
+     1.359,
+     "do"
+    ],
+    [
+     1.368,
+     1.623,
+     "after"
+    ],
+    [
+     1.639,
+     1.783,
+     "the"
+    ],
+    [
+     1.792,
+     2.046,
+     "monk"
+    ],
+    [
+     2.063,
+     2.372,
+     "prayed"
+    ],
+    [
+     2.392,
+     2.591,
+     "for"
+    ],
+    [
+     2.604,
+     2.803,
+     "him?"
+    ],
+    [
+     3.71,
+     3.95,
+     "Fly"
+    ],
+    [
+     3.965,
+     4.205,
+     "like"
+    ],
+    [
+     4.22,
+     4.355,
      "a"
     ],
     [
-     26.169,
-     26.296,
+     4.364,
+     4.552,
+     "bird,"
+    ],
+    [
+     4.9,
+     5.159,
+     "read"
+    ],
+    [
+     5.176,
+     5.363,
+     "the"
+    ],
+    [
+     5.375,
+     5.778,
+     "holy"
+    ],
+    [
+     5.803,
+     6.063,
+     "book,"
+    ],
+    [
+     6.28,
+     6.437,
+     "or"
+    ],
+    [
+     6.447,
+     6.726,
+     "lift"
+    ],
+    [
+     6.744,
+     6.902,
+     "the"
+    ],
+    [
+     6.912,
+     7.13,
+     "oak"
+    ],
+    [
+     7.144,
+     7.362,
+     "tree?"
+    ]
+   ],
+   "dur": 7.664
+  },
+  "read-q-recap": {
+   "text": "What could Bartholomew do after the monk prayed for him? Fly like a bird, read the holy book, or lift the oak tree?",
+   "key": "qwen:men-saints|0.95|What could Bartholomew do after the monk prayed for him? Fly like a bird, read the holy book, or lift the oak tree?|{\"Read\": \"Reed\"}",
+   "words": [
+    [
+     0.168,
+     0.367,
+     "What"
+    ],
+    [
+     0.38,
+     0.579,
+     "could"
+    ],
+    [
+     0.592,
+     1.178,
+     "Bartholomew"
+    ],
+    [
+     1.215,
+     1.359,
+     "do"
+    ],
+    [
+     1.368,
+     1.623,
+     "after"
+    ],
+    [
+     1.639,
+     1.783,
+     "the"
+    ],
+    [
+     1.792,
+     2.046,
+     "monk"
+    ],
+    [
+     2.063,
+     2.372,
+     "prayed"
+    ],
+    [
+     2.392,
+     2.591,
+     "for"
+    ],
+    [
+     2.604,
+     2.803,
+     "him?"
+    ],
+    [
+     3.71,
+     3.95,
+     "Fly"
+    ],
+    [
+     3.965,
+     4.205,
+     "like"
+    ],
+    [
+     4.22,
+     4.355,
+     "a"
+    ],
+    [
+     4.364,
+     4.552,
+     "bird,"
+    ],
+    [
+     4.9,
+     5.159,
+     "read"
+    ],
+    [
+     5.176,
+     5.363,
+     "the"
+    ],
+    [
+     5.375,
+     5.778,
+     "holy"
+    ],
+    [
+     5.803,
+     6.063,
+     "book,"
+    ],
+    [
+     6.28,
+     6.437,
+     "or"
+    ],
+    [
+     6.447,
+     6.726,
+     "lift"
+    ],
+    [
+     6.744,
+     6.902,
+     "the"
+    ],
+    [
+     6.912,
+     7.13,
+     "oak"
+    ],
+    [
+     7.144,
+     7.362,
+     "tree?"
+    ]
+   ],
+   "dur": 7.664
+  },
+  "lead-3": {
+   "text": "Read the holy book! When Bartholomew grew up, he and his brother went deep into the forest. They built a little hut, and a little wooden church. They named it for the Holy Trinity, the Father, and the Son, and the Holy Spirit! But it was cold there, and it was hard. So his brother went away. Bartholomew stayed, all alone with God. He became a monk, and he got a new name, Sergius.",
+   "key": "qwen:men-saints|0.95|Read the holy book! When Bartholomew grew up, he and his brother went deep into the forest. They built a little hut, and a little wooden church. They named it for the Holy Trinity, the Father, and the Son, and the Holy Spirit! But it was cold there, and it was hard. So his brother went away. Bartholomew stayed, all alone with God. He became a monk, and he got a new name, Sergius.|{\"Read\": \"Reed\"}",
+   "words": [
+    [
+     0.353,
+     0.571,
+     "Read"
+    ],
+    [
+     0.585,
+     0.742,
+     "the"
+    ],
+    [
+     0.752,
+     1.091,
+     "holy"
+    ],
+    [
+     1.113,
+     1.331,
+     "book!"
+    ],
+    [
+     2.406,
+     2.597,
+     "When"
+    ],
+    [
+     2.609,
+     3.172,
+     "Bartholomew"
+    ],
+    [
+     3.208,
+     3.399,
+     "grew"
+    ],
+    [
+     3.412,
+     3.55,
+     "up,"
+    ],
+    [
+     3.916,
+     4.053,
+     "he"
+    ],
+    [
+     4.062,
+     4.251,
+     "and"
+    ],
+    [
+     4.264,
+     4.453,
+     "his"
+    ],
+    [
+     4.465,
+     4.76,
+     "brother"
+    ],
+    [
+     4.779,
+     5.022,
+     "went"
+    ],
+    [
+     5.037,
+     5.227,
+     "deep"
+    ],
+    [
+     5.239,
+     5.481,
+     "into"
+    ],
+    [
+     5.497,
+     5.634,
+     "the"
+    ],
+    [
+     5.642,
+     5.99,
+     "forest."
+    ],
+    [
+     6.859,
+     7.032,
+     "They"
+    ],
+    [
+     7.044,
+     7.265,
+     "built"
+    ],
+    [
+     7.279,
+     7.405,
+     "a"
+    ],
+    [
+     7.413,
+     7.683,
+     "little"
+    ],
+    [
+     7.7,
+     7.873,
+     "hut,"
+    ],
+    [
+     8.337,
+     8.5,
+     "and"
+    ],
+    [
+     8.51,
+     8.628,
+     "a"
+    ],
+    [
+     8.635,
+     8.888,
+     "little"
+    ],
+    [
+     8.904,
+     9.157,
+     "wooden"
+    ],
+    [
+     9.173,
+     9.426,
+     "church."
+    ],
+    [
+     10.223,
+     10.448,
+     "They"
+    ],
+    [
+     10.462,
+     10.812,
+     "named"
+    ],
+    [
+     10.835,
+     10.997,
+     "it"
+    ],
+    [
+     11.008,
+     11.233,
+     "for"
+    ],
+    [
+     11.247,
+     11.41,
+     "the"
+    ],
+    [
+     11.42,
+     11.77,
+     "Holy"
+    ],
+    [
+     11.793,
+     12.268,
+     "Trinity,"
+    ],
+    [
+     12.298,
+     12.461,
+     "the"
+    ],
+    [
+     12.471,
+     12.759,
+     "Father,"
+    ],
+    [
+     12.777,
+     13.003,
+     "and"
+    ],
+    [
+     13.017,
+     13.18,
+     "the"
+    ],
+    [
+     13.19,
+     13.415,
+     "Son,"
+    ],
+    [
+     13.429,
+     13.655,
+     "and"
+    ],
+    [
+     13.669,
+     13.832,
+     "the"
+    ],
+    [
+     13.842,
+     14.192,
+     "Holy"
+    ],
+    [
+     14.214,
+     14.627,
+     "Spirit!"
+    ],
+    [
+     15.63,
+     15.804,
+     "But"
+    ],
+    [
+     15.815,
+     15.941,
+     "it"
+    ],
+    [
+     15.949,
+     16.123,
+     "was"
+    ],
+    [
+     16.134,
+     16.404,
+     "cold"
+    ],
+    [
+     16.421,
+     16.595,
+     "there,"
+    ],
+    [
+     16.987,
+     17.18,
+     "and"
+    ],
+    [
+     17.192,
+     17.331,
+     "it"
+    ],
+    [
+     17.34,
+     17.533,
+     "was"
+    ],
+    [
+     17.545,
+     17.791,
+     "hard."
+    ],
+    [
+     18.621,
+     18.824,
+     "So"
+    ],
+    [
+     18.837,
+     19.039,
+     "his"
+    ],
+    [
+     19.052,
+     19.367,
+     "brother"
+    ],
+    [
+     19.387,
+     19.646,
+     "went"
+    ],
+    [
+     19.662,
+     19.921,
+     "away."
+    ],
+    [
+     20.917,
+     21.629,
+     "Bartholomew"
+    ],
+    [
+     21.675,
+     22.051,
+     "stayed,"
+    ],
+    [
+     22.365,
+     22.526,
+     "all"
+    ],
+    [
+     22.536,
+     22.882,
+     "alone"
+    ],
+    [
+     22.904,
+     23.126,
+     "with"
+    ],
+    [
+     23.14,
+     23.362,
+     "God."
+    ],
+    [
+     24.191,
+     24.314,
+     "He"
+    ],
+    [
+     24.322,
+     24.634,
+     "became"
+    ],
+    [
+     24.654,
+     24.777,
+     "a"
+    ],
+    [
+     24.784,
+     25.002,
+     "monk,"
+    ],
+    [
+     25.358,
+     25.533,
+     "and"
+    ],
+    [
+     25.544,
+     25.671,
+     "he"
+    ],
+    [
+     25.679,
+     25.854,
+     "got"
+    ],
+    [
+     25.866,
+     25.992,
+     "a"
+    ],
+    [
+     26.0,
+     26.127,
      "new"
     ],
     [
-     26.304,
-     26.528,
+     26.135,
+     26.359,
      "name,"
     ],
     [
-     26.864,
-     27.452,
+     26.696,
+     27.283,
      "Sergius."
     ]
    ],
-   "dur": 27.712
+   "dur": 27.544
+  },
+  "lead-5": {
+   "text": "The bear got it! Then other monks came to live with Sergius. He did not want to be the boss. He wanted to help! He baked their bread. He sewed their clothes. He carried their water, up from far away. So one day, Sergius asked God for some water. And right there, a spring came bubbling up!",
+   "key": "qwen:men-saints|0.95|The bear got it! Then other monks came to live with Sergius. He did not want to be the boss. He wanted to help! He baked their bread. He sewed their clothes. He carried their water, up from far away. So one day, Sergius asked God for some water. And right there, a spring came bubbling up!",
+   "words": [
+    [
+     0.443,
+     0.601,
+     "The"
+    ],
+    [
+     0.611,
+     0.83,
+     "bear"
+    ],
+    [
+     0.844,
+     1.063,
+     "got"
+    ],
+    [
+     1.077,
+     1.235,
+     "it!"
+    ],
+    [
+     2.236,
+     2.456,
+     "Then"
+    ],
+    [
+     2.47,
+     2.69,
+     "other"
+    ],
+    [
+     2.704,
+     3.046,
+     "monks"
+    ],
+    [
+     3.068,
+     3.349,
+     "came"
+    ],
+    [
+     3.367,
+     3.526,
+     "to"
+    ],
+    [
+     3.536,
+     3.817,
+     "live"
+    ],
+    [
+     3.835,
+     4.055,
+     "with"
+    ],
+    [
+     4.069,
+     4.533,
+     "Sergius."
+    ],
+    [
+     5.367,
+     5.479,
+     "He"
+    ],
+    [
+     5.486,
+     5.64,
+     "did"
+    ],
+    [
+     5.65,
+     5.804,
+     "not"
+    ],
+    [
+     5.814,
+     6.011,
+     "want"
+    ],
+    [
+     6.024,
+     6.135,
+     "to"
+    ],
+    [
+     6.142,
+     6.254,
+     "be"
+    ],
+    [
+     6.261,
+     6.372,
+     "the"
+    ],
+    [
+     6.379,
+     6.534,
+     "boss."
+    ],
+    [
+     7.499,
+     7.612,
+     "He"
+    ],
+    [
+     7.619,
+     7.906,
+     "wanted"
+    ],
+    [
+     7.924,
+     8.037,
+     "to"
+    ],
+    [
+     8.044,
+     8.244,
+     "help!"
+    ],
+    [
+     9.282,
+     9.431,
+     "He"
+    ],
+    [
+     9.441,
+     9.761,
+     "baked"
+    ],
+    [
+     9.782,
+     9.988,
+     "their"
+    ],
+    [
+     10.001,
+     10.264,
+     "bread."
+    ],
+    [
+     11.143,
+     11.303,
+     "He"
+    ],
+    [
+     11.313,
+     11.595,
+     "sewed"
+    ],
+    [
+     11.614,
+     11.835,
+     "their"
+    ],
+    [
+     11.849,
+     12.254,
+     "clothes."
+    ],
+    [
+     13.3,
+     13.457,
+     "He"
+    ],
+    [
+     13.466,
+     13.803,
+     "carried"
+    ],
+    [
+     13.824,
+     14.04,
+     "their"
+    ],
+    [
+     14.054,
+     14.33,
+     "water,"
+    ],
+    [
+     14.704,
+     14.854,
+     "up"
+    ],
+    [
+     14.863,
+     15.129,
+     "from"
+    ],
+    [
+     15.146,
+     15.354,
+     "far"
+    ],
+    [
+     15.367,
+     15.633,
+     "away."
+    ],
+    [
+     16.763,
+     17.241,
+     "So"
+    ],
+    [
+     17.271,
+     17.749,
+     "one"
+    ],
+    [
+     17.78,
+     18.258,
+     "day,"
+    ],
+    [
+     18.429,
+     18.645,
+     "Sergius"
+    ],
+    [
+     18.659,
+     18.79,
+     "asked"
+    ],
+    [
+     18.798,
+     18.9,
+     "God"
+    ],
+    [
+     18.907,
+     19.009,
+     "for"
+    ],
+    [
+     19.016,
+     19.118,
+     "some"
+    ],
+    [
+     19.125,
+     19.255,
+     "water."
+    ],
+    [
+     20.325,
+     20.598,
+     "And"
+    ],
+    [
+     20.615,
+     20.964,
+     "right"
+    ],
+    [
+     20.986,
+     21.259,
+     "there,"
+    ],
+    [
+     21.385,
+     21.499,
+     "a"
+    ],
+    [
+     21.507,
+     21.754,
+     "spring"
+    ],
+    [
+     21.769,
+     21.972,
+     "came"
+    ],
+    [
+     21.985,
+     22.276,
+     "bubbling"
+    ],
+    [
+     22.294,
+     22.409,
+     "up!"
+    ]
+   ],
+   "dur": 22.618
+  },
+  "heaven": {
+   "text": "God! Sergius lived a long, long life, and he died when he was very old. And now, Saint Sergius is with Jesus in heaven. Saint Anthony and Saint Theodosius of the caves are there! Today, people in the East and in the West ask him to pray for them. And many families ask him to help their children learn.",
+   "key": "qwen:men-saints|0.95|God! Sergius lived a long, long life, and he died when he was very old. And now, Saint Sergius is with Jesus in heaven. Saint Anthony and Saint Theodosius of the caves are there! Today, people in the East and in the West ask him to pray for them. And many families ask him to help their children learn.",
+   "words": [
+    [
+     0.529,
+     0.853,
+     "God!"
+    ],
+    [
+     1.683,
+     2.236,
+     "Sergius"
+    ],
+    [
+     2.271,
+     2.605,
+     "lived"
+    ],
+    [
+     2.627,
+     2.816,
+     "a"
+    ],
+    [
+     2.828,
+     3.089,
+     "long,"
+    ],
+    [
+     3.106,
+     3.368,
+     "long"
+    ],
+    [
+     3.384,
+     3.719,
+     "life,"
+    ],
+    [
+     3.74,
+     4.002,
+     "and"
+    ],
+    [
+     4.018,
+     4.207,
+     "he"
+    ],
+    [
+     4.219,
+     4.554,
+     "died"
+    ],
+    [
+     4.575,
+     4.837,
+     "when"
+    ],
+    [
+     4.853,
+     5.042,
+     "he"
+    ],
+    [
+     5.054,
+     5.316,
+     "was"
+    ],
+    [
+     5.333,
+     5.667,
+     "very"
+    ],
+    [
+     5.688,
+     6.023,
+     "old."
+    ],
+    [
+     7.116,
+     7.365,
+     "And"
+    ],
+    [
+     7.38,
+     7.629,
+     "now,"
+    ],
+    [
+     7.925,
+     8.287,
+     "Saint"
+    ],
+    [
+     8.31,
+     8.802,
+     "Sergius"
+    ],
+    [
+     8.833,
+     9.001,
+     "is"
+    ],
+    [
+     9.012,
+     9.245,
+     "with"
+    ],
+    [
+     9.26,
+     9.686,
+     "Jesus"
+    ],
+    [
+     9.714,
+     9.882,
+     "in"
+    ],
+    [
+     9.893,
+     10.255,
+     "heaven."
+    ],
+    [
+     11.109,
+     11.448,
+     "Saint"
+    ],
+    [
+     11.47,
+     11.87,
+     "Anthony"
+    ],
+    [
+     11.895,
+     12.113,
+     "and"
+    ],
+    [
+     12.127,
+     12.466,
+     "Saint"
+    ],
+    [
+     12.488,
+     13.129,
+     "Theodosius"
+    ],
+    [
+     13.17,
+     13.328,
+     "of"
+    ],
+    [
+     13.338,
+     13.495,
+     "the"
+    ],
+    [
+     13.505,
+     13.844,
+     "caves"
+    ],
+    [
+     13.866,
+     14.023,
+     "are"
+    ],
+    [
+     14.033,
+     14.251,
+     "there!"
+    ],
+    [
+     14.991,
+     15.383,
+     "Today,"
+    ],
+    [
+     15.914,
+     16.254,
+     "people"
+    ],
+    [
+     16.275,
+     16.433,
+     "in"
+    ],
+    [
+     16.443,
+     16.601,
+     "the"
+    ],
+    [
+     16.611,
+     16.829,
+     "East"
+    ],
+    [
+     16.843,
+     17.062,
+     "and"
+    ],
+    [
+     17.076,
+     17.233,
+     "in"
+    ],
+    [
+     17.244,
+     17.401,
+     "the"
+    ],
+    [
+     17.411,
+     17.69,
+     "West"
+    ],
+    [
+     17.708,
+     17.927,
+     "ask"
+    ],
+    [
+     17.941,
+     18.159,
+     "him"
+    ],
+    [
+     18.173,
+     18.331,
+     "to"
+    ],
+    [
+     18.341,
+     18.62,
+     "pray"
+    ],
+    [
+     18.638,
+     18.856,
+     "for"
+    ],
+    [
+     18.87,
+     19.088,
+     "them."
+    ],
+    [
+     19.959,
+     20.148,
+     "And"
+    ],
+    [
+     20.16,
+     20.401,
+     "many"
+    ],
+    [
+     20.416,
+     20.814,
+     "families"
+    ],
+    [
+     20.839,
+     21.027,
+     "ask"
+    ],
+    [
+     21.039,
+     21.228,
+     "him"
+    ],
+    [
+     21.24,
+     21.376,
+     "to"
+    ],
+    [
+     21.385,
+     21.625,
+     "help"
+    ],
+    [
+     21.641,
+     21.829,
+     "their"
+    ],
+    [
+     21.841,
+     22.291,
+     "children"
+    ],
+    [
+     22.32,
+     22.508,
+     "learn."
+    ]
+   ],
+   "dur": 22.826
   }
  }
 }

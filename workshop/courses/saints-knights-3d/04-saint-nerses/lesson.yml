@@ -14,9 +14,9 @@ kicker: Knights, Friars and Queens · Saint 4
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Nerses: Nair-sess, Edessa: Eh-dessa }
+  respell: { Nerses: Nairsess, Edessa: Ehdessa }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
-    nerses: { speaker: "qwen:saint-peter", speed: 0.92 }
+    nerses: { speaker: "qwen:saint-john-old", speed: 1.0 }
 music:
   song: holy-god
   volume: 0.08
@@ -208,7 +208,7 @@ sections:
   # 5. Heaven, and today
   - id: heaven
     say: >-
-      Take care of the sick! Nerses also wrote a prayer with twenty-four little parts. That's one for every hour of the day! And now, Saint Nerses is with Jesus in heaven. Armenian Christians still pray his prayer, and they still sing his songs. And in the year 2026, Pope Leo added his name to the big list of saints for the whole Church!
+      Take care of the sick! Nerses also wrote a prayer with twenty-four little parts. That's one for every hour of the day! Nerses lived until he was old, and then he died. And now, Saint Nerses is with Jesus in heaven. Armenian Christians still pray his prayer, and they still sing his songs. And in the year 2026, Pope Leo added his name to the big list of saints for the whole Church!
     cues:
       - { at: 0, camera: wide, reader: hold-out }
       - { at: And now Saint, go: heaven, camera: wide, ners-h: pray }
@@ -263,6 +263,10 @@ claims:
       - { from: alp, cite: "Mediaeval poetry", text: "sufferers from the disease were taken out of the town and segregated" }
       - { from: alp, cite: "Mediaeval poetry", text: "the disease was not sent from Heaven as a punishment and people should not avoid the sick" }
       - { from: alp, cite: "Mediaeval poetry", text: "they nursed the patients and in a short time the pestilence was stayed" }
+  - says: "He died when he was old."
+    in: [heaven]
+    quotes:
+      - { from: wn, cite: "Nerses IV the Gracious", text: "13 August 1173 (aged 70 or 71)" }
   - says: "A prayer in twenty-four parts."
     in: [heaven]
     quotes:

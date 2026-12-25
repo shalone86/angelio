@@ -361,7 +361,7 @@ lesson wants it and uses a stand-in until it's made.
 - `justinian-walk`: The Emperor Justinian, walking (voxel variation; not used yet)
 - `king-david`: King David with his Harp (not made yet; Bell Tower, Jesse Tree (home page, Advent), Sticker World, Voxel Diorama, angelio.org (jesse-tree/index.html))
 - `king-david-idle`: King David with his harp (voxel variation; Lesson: Jesus Is Risen! (believe-3d), Lesson: The Friends and Martyrs Party (saints-3d), Lesson: Ways to Pray (pray-3d), Lesson: What Is Ash Wednesday? (celebrate-3d), Voxel Diorama, Watch & Sing)
-- `king-david-staff-idle`: King David with his staff (voxel variation; Lesson: Saint Dunstan, Who Made the Bells (saints-teachers-3d), Lesson: Saint Joan of Arc and the Hidden King (saints-knights-3d), Lesson: The Story of Salvation, from Adam to Jesus (believe-3d))
+- `king-david-staff-idle`: King David with his staff (voxel variation; Lesson: Saint Dunstan, Who Made the Bells (saints-teachers-3d), Lesson: The Story of Salvation, from Adam to Jesus (believe-3d))
 - `king-ethelbert-idle`: King Ethelbert of Kent (voxel variation; Lesson: Pope Saint Gregory the Great (history-middle-3d), Lesson: Saint Joan of Arc and the Hidden King (saints-knights-3d))
 - `king-ethelbert-sit`: King Ethelbert of Kent, seated (voxel variation; Lesson: Pope Saint Gregory the Great (history-middle-3d))
 - `king-riding-idle`: King riding idle (voxel variation; Lesson: Saint Dunstan, Who Made the Bells (saints-teachers-3d))
@@ -991,7 +991,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (1045)
+## Props (1046)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -1770,6 +1770,7 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-school-piano`: The class's piano (built in code; Watch & Sing 3D lessons)
 - `lesson-scrub-bucket`: Scrub bucket with a cloth (built in code; Watch & Sing 3D lessons)
 - `lesson-season-cross`: Lent cross (built in code; Watch & Sing 3D lessons)
+- `lesson-sewing`: Lesson sewing (built in code; not used yet)
 - `lesson-shamrock`: Shamrock (built in code; Lesson: Saint Patrick (history-3d), Watch & Sing 3D lessons)
 - `lesson-sign-banner`: Lesson banner (built in code; Watch & Sing 3D lessons)
 - `lesson-sign-ship`: Ship with a sign on its sail (built in code; Watch & Sing 3D lessons)
