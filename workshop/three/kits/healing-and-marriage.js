@@ -204,7 +204,7 @@
       parts: { ...(base.parts || {}), "gospel.on": { fade: 1.8, set(k) { on = smooth(k); } } },
       solids: [...(base.solids || []), [TX, TZ, 0.78, 0.58, 1.1]], solidNames: [...(base.solidNames || []), "the oil table"],
       shots: { ...base.shots, anointing: { pos: [0.1, 2.15, 4.6], look: [0, 0.78, 0.0] }, gospel: { pos: [0.5, 2.35, 3.3], look: [0.05, 0.98, 0.2] }, oil: { pos: [-1.5, 1.6, 2.0], look: [-1.75, 0.85, 0.3] } },
-      tick(t, idle, since) { base.tick?.(t, idle, since); const p = on, q = 1 - p; book.position.set((TX + 0.12) * q + SX * p, 0.735 * q + (BOOKY - (Math.floor(idle / 0.6) % 2) * 0.153) * p + Math.sin(p * Math.PI) * 0.35, (TZ + 0.42) * q + (SZ + 0.02) * p); book.rotation.y = -0.15 * p; book.visible = on > 0; flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 9 + i * 1.7) * 0.2; }); } };
+      tick(t, idle, since) { base.tick?.(t, idle, since); const p = on, q = 1 - p; book.position.set((TX + 0.12) * q + SX * p, 0.735 * q + (BOOKY - (Math.floor(idle / 0.6) % 2) * 0.0765) * p + Math.sin(p * Math.PI) * 0.35, (TZ + 0.42) * q + (SZ + 0.02) * p); book.rotation.y = -0.15 * p; book.visible = on > 0; flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 9 + i * 1.7) * 0.2; }); } };
   };
 
   // ───────── the two weddings today: the couple where we can see their faces ─────────
