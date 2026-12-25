@@ -9,6 +9,7 @@ export const DYK_KEY = "angelio:dyk";
 export const FACTS = [
   { id: "builder", em: "📅", text: "You can pick exactly which lessons your child practices in Today's Lesson, for a day or a whole week.", go: "Lesson builder", href: "/today/build/" },
   { id: "math-grade", em: "🔢", text: "Math can be on a different grade than reading: on Today's Lesson, tap the grade, then pick one for Math.", go: "Today's Lesson", href: "/today/" },
+  { id: "catechism", em: "✝️", text: "Today's Lesson has one Catechism lesson a day, in order, and the season's own lessons in Advent, Christmas, Lent and Easter.", go: "Today's Lesson", href: "/today/" },
   { id: "three-stars", em: "⭐", text: "Today's Lesson moves a kid up a grade only after every lesson at that grade gets 3 stars twice.", go: "Today's Lesson", href: "/today/" },
   { id: "quiz-video", em: "🎬", text: "During a Watch & Sing quiz, kids can tap 🎬 to watch the video again in a small box.", go: "Watch & Sing", href: "/watch/" },
   { id: "quiz-review", em: "📝", text: "You can see every Watch & Sing quiz with the answers shown, to check them before your child does.", go: "Every quiz", href: "/watch/#/review" },

@@ -292,8 +292,13 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Long tables are low** (0.36): at 0.56 the people behind it lost their bodies. A crowd that waits off stage starts far enough out that nobody walks through it (`m2-in`), and people leaving go in front of the one arriving (Dec 24).
 - A far background needs as much care as the front: layers of real things (trees, fields, farms, a town, mountains), not plain hills and blank boxes. `umbria` in `kits/knights-friars.js` is a model. The camera sees no farther than 40. His note, Dec 25.
 - Changing clothes or a promise to God is not a healing: no `heal: true`. A soft swell of candlelight instead (`light: vow` in `portiuncula`), which also covers the swap of bodies. Dec 25.
-
 - **Crowns that come off (Dec 25).** The crowned figures have the crown in place of the top of the hair, so never swap in the same figure with the gold recolored away: the head is flat and bald. Give the person `crown: on` in the cast (or `crown: none` for somebody about to be crowned) and move it on a cue: `eliz-k: { pose: hold-low, crown: off }` (into their own hands, 2.1 s), `crown: <a mark>` (laid there), `crown: <somebody's name>` (into their hands), `crown: on`. The hair springs up by itself. Leave about 2 seconds before the next crown cue.
 - **Arms and legs never stretch (Dec 25).** A limb keeps its own number of blocks in every pose. If the hands can't reach a thing, let the thing float.
 - **Floating candles are fine (Dec 25).** The friars' torches in Clare float a little; he likes it.
 - **Hair and veil ends turn with the head (Dec 25).** His pick: the two locks before the shoulders and the veil down the back are one piece with the head (`hanging` in core.js), nothing to write in a lesson. A little clipping at the shoulder on a big turn is fine with him. A monk's lowered hood stays on his shoulders.
+- **A real bell, not "ding, ding"**: `ring: true` on any cue shakes a little hand bell (`ring: 5` for more swings) (his note, Dec 24).
+- **Someone who writes and faces us writes for himself**: the book is turned to him, so his lines go from his left to his right and away from its top, which is nearest us (his note, Dec 24).
+- **A line with no full stop can stop dead on its last word** ("the wisdom of God"): `respell` its last words with a period (his note, Dec 24).
+- **"Byzantine" is said "biz-en-teen"**, never "B-eye-zentine": if a voice says it wrong, `respell: { Byzantine: Bizenteen }` (his note, Dec 24).
+- **The same room twice needs another view**: the same camera with other people in it looks like a jump. Come in close, then ease out (his note, Dec 24).
+- **A sleeve is one color from shoulder to hand**, or it changes color when he breathes (his note, Dec 24).

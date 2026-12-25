@@ -441,9 +441,9 @@ videos:
         - {slug: stone-abbey, label: Stone island monastery, note: "Lindisfarne / Irish stone abbey and church"}
         - {slug: gospel-book, label: Gospel book, note: "Carried by Irish monks on missionary walks (shared across lessons)"}
   # · Middle Ages ·
-  - {id: history-benedict, title: "Saint Benedict and the Monks", course: history, era: middle, status: todo}
-  - {id: history-hagia-sophia, title: "Hagia Sophia", course: history, era: middle, status: todo}
-  - {id: history-gregory-the-great, title: "Pope Saint Gregory the Great", course: history, era: middle, status: todo}
+  - {id: history-benedict, title: "Saint Benedict and the Monks", course: history, era: middle, status: done, lesson: history-middle-3d/01-saint-benedict-and-the-monks, note: "approved Dec 24, 2026"}
+  - {id: history-hagia-sophia, title: "Hagia Sophia", course: history, era: middle, status: done, lesson: history-middle-3d/02-hagia-sophia, note: "approved Dec 24, 2026"}
+  - {id: history-gregory-the-great, title: "Pope Saint Gregory the Great", course: history, era: middle, status: done, lesson: history-middle-3d/03-pope-saint-gregory-the-great, note: "approved Dec 24, 2026"}
   - {id: history-cyril-and-methodius, title: "Saints Cyril and Methodius", course: history, era: middle, status: todo}
   - id: who-is-vladimir-the-great-a-video-for-catholic-kid
     title: "Saint Vladimir and the Baptism of Kyiv"

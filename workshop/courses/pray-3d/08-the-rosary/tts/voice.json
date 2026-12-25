@@ -1,112 +1,62 @@
 {
  "speaker": "qwen:pray",
  "lines": {
-  "lead-1": {
-   "text": "Hello, dear friends! Today we learn a prayer on beads, the Rosary! We pray it with Mary. The Catechism says",
-   "key": "qwen:pray|0.9|Hello, dear friends! Today we learn a prayer on beads, the Rosary! We pray it with Mary. The Catechism says",
+  "quote-1": {
+   "text": "The Church rightly honors the Blessed Virgin with special devotion.",
+   "key": "qwen:pray|0.81|The Church rightly honors the Blessed Virgin with special devotion.",
    "words": [
     [
-     0.677,
-     1.391,
-     "Hello,"
-    ],
-    [
-     1.529,
-     1.687,
-     "dear"
-    ],
-    [
-     1.697,
-     1.986,
-     "friends!"
-    ],
-    [
-     2.556,
-     2.874,
-     "Today"
-    ],
-    [
-     2.895,
-     3.042,
-     "we"
-    ],
-    [
-     3.052,
-     3.257,
-     "learn"
-    ],
-    [
-     3.27,
-     3.417,
-     "a"
-    ],
-    [
-     3.427,
-     3.688,
-     "prayer"
-    ],
-    [
-     3.705,
-     3.853,
-     "on"
-    ],
-    [
-     3.862,
-     4.124,
-     "beads,"
-    ],
-    [
-     4.489,
-     4.666,
-     "the"
-    ],
-    [
-     4.677,
-     5.194,
-     "Rosary!"
-    ],
-    [
-     5.827,
-     5.987,
-     "We"
-    ],
-    [
-     5.997,
-     6.28,
-     "pray"
-    ],
-    [
-     6.298,
-     6.458,
-     "it"
-    ],
-    [
-     6.468,
-     6.689,
-     "with"
-    ],
-    [
-     6.703,
-     6.986,
-     "Mary."
-    ],
-    [
-     7.649,
-     7.812,
+     0.396,
+     0.583,
      "The"
     ],
     [
-     7.822,
-     8.485,
-     "Catechism"
+     0.595,
+     0.998,
+     "Church"
     ],
     [
-     8.527,
-     8.753,
-     "says"
+     1.023,
+     1.498,
+     "rightly"
+    ],
+    [
+     1.529,
+     1.86,
+     "honors"
+    ],
+    [
+     1.881,
+     2.068,
+     "the"
+    ],
+    [
+     2.08,
+     2.483,
+     "Blessed"
+    ],
+    [
+     2.509,
+     2.983,
+     "Virgin"
+    ],
+    [
+     3.014,
+     3.273,
+     "with"
+    ],
+    [
+     3.289,
+     3.764,
+     "special"
+    ],
+    [
+     3.795,
+     4.413,
+     "devotion."
     ]
    ],
-   "dur": 9.439
+   "dur": 4.753
   },
   "who-q": {
    "text": "Who do we think about when we pray the Rosary? Jesus, a dragon, or a pirate?",
@@ -348,6 +298,58 @@
     ]
    ],
    "dur": 5.592
+  },
+  "quote-2": {
+   "text": "every decade is measured off by the Our Father",
+   "key": "qwen:pray|0.81|every decade is measured off by the Our Father",
+   "words": [
+    [
+     0.765,
+     1.077,
+     "every"
+    ],
+    [
+     1.097,
+     1.546,
+     "decade"
+    ],
+    [
+     1.574,
+     1.751,
+     "is"
+    ],
+    [
+     1.762,
+     2.143,
+     "measured"
+    ],
+    [
+     2.167,
+     2.344,
+     "off"
+    ],
+    [
+     2.355,
+     2.599,
+     "by"
+    ],
+    [
+     2.615,
+     2.792,
+     "the"
+    ],
+    [
+     2.803,
+     3.048,
+     "Our"
+    ],
+    [
+     3.063,
+     3.376,
+     "Father"
+    ]
+   ],
+   "dur": 3.667
   },
   "explain-2": {
    "text": "We start at the cross, with the Sign of the Cross and the Creed. These beads help us get ready. A big bead is for the Our Father. Now count the Hail Marys with me! One, two, three, four, five, six, seven, eight, nine, ten! That is a decade. Then comes the Glory Be, and we go all the way around, five decades!",
@@ -815,118 +817,6 @@
    ],
    "dur": 6.101
   },
-  "lead-3": {
-   "text": "Ten! With each decade, we think about a mystery, a moment in the life of Jesus and Mary. The Catechism says",
-   "key": "qwen:pray|0.9|Ten! With each decade, we think about a mystery, a moment in the life of Jesus and Mary. The Catechism says",
-   "words": [
-    [
-     0.31,
-     0.836,
-     "Ten!"
-    ],
-    [
-     1.562,
-     1.802,
-     "With"
-    ],
-    [
-     1.818,
-     2.058,
-     "each"
-    ],
-    [
-     2.074,
-     2.515,
-     "decade,"
-    ],
-    [
-     2.991,
-     3.134,
-     "we"
-    ],
-    [
-     3.143,
-     3.395,
-     "think"
-    ],
-    [
-     3.411,
-     3.719,
-     "about"
-    ],
-    [
-     3.739,
-     3.881,
-     "a"
-    ],
-    [
-     3.89,
-     4.308,
-     "mystery,"
-    ],
-    [
-     4.789,
-     4.947,
-     "a"
-    ],
-    [
-     4.957,
-     5.421,
-     "moment"
-    ],
-    [
-     5.45,
-     5.609,
-     "in"
-    ],
-    [
-     5.619,
-     5.778,
-     "the"
-    ],
-    [
-     5.788,
-     6.068,
-     "life"
-    ],
-    [
-     6.086,
-     6.245,
-     "of"
-    ],
-    [
-     6.255,
-     6.657,
-     "Jesus"
-    ],
-    [
-     6.683,
-     6.902,
-     "and"
-    ],
-    [
-     6.916,
-     7.197,
-     "Mary."
-    ],
-    [
-     8.158,
-     8.321,
-     "The"
-    ],
-    [
-     8.331,
-     8.994,
-     "Catechism"
-    ],
-    [
-     9.036,
-     9.261,
-     "says"
-    ]
-   ],
-   "dur": 9.948
-  },
   "quote-3": {
    "text": "Christian prayer tries above all to meditate on the mysteries of Christ",
    "key": "qwen:pray|0.81|Christian prayer tries above all to meditate on the mysteries of Christ",
@@ -993,457 +883,6 @@
     ]
    ],
    "dur": 5.247
-  },
-  "explain-3": {
-   "text": "To meditate is to think quietly with God. In a joyful mystery, Mary holds her newborn son, Jesus. In a luminous mystery, full of light, John baptizes Jesus in the river. In a sorrowful mystery, Jesus gives his life for us on the cross, because he loves us. And in a glorious mystery, Jesus rises from the dead!",
-   "key": "qwen:pray|0.9|To meditate is to think quietly with God. In a joyful mystery, Mary holds her newborn son, Jesus. In a luminous mystery, full of light, John baptizes Jesus in the river. In a sorrowful mystery, Jesus gives his life for us on the cross, because he loves us. And in a glorious mystery, Jesus rises from the dead!",
-   "words": [
-    [
-     0.381,
-     0.552,
-     "To"
-    ],
-    [
-     0.563,
-     1.132,
-     "meditate"
-    ],
-    [
-     1.168,
-     1.34,
-     "is"
-    ],
-    [
-     1.351,
-     1.522,
-     "to"
-    ],
-    [
-     1.533,
-     1.837,
-     "think"
-    ],
-    [
-     1.856,
-     2.425,
-     "quietly"
-    ],
-    [
-     2.461,
-     2.699,
-     "with"
-    ],
-    [
-     2.714,
-     2.952,
-     "God."
-    ],
-    [
-     3.757,
-     3.908,
-     "In"
-    ],
-    [
-     3.918,
-     4.07,
-     "a"
-    ],
-    [
-     4.079,
-     4.523,
-     "joyful"
-    ],
-    [
-     4.551,
-     4.994,
-     "mystery,"
-    ],
-    [
-     5.558,
-     5.884,
-     "Mary"
-    ],
-    [
-     5.905,
-     6.372,
-     "holds"
-    ],
-    [
-     6.402,
-     6.586,
-     "her"
-    ],
-    [
-     6.598,
-     7.065,
-     "newborn"
-    ],
-    [
-     7.095,
-     7.35,
-     "son,"
-    ],
-    [
-     7.62,
-     8.209,
-     "Jesus."
-    ],
-    [
-     8.745,
-     8.935,
-     "In"
-    ],
-    [
-     8.947,
-     9.138,
-     "a"
-    ],
-    [
-     9.15,
-     9.706,
-     "luminous"
-    ],
-    [
-     9.742,
-     10.299,
-     "mystery,"
-    ],
-    [
-     10.334,
-     10.598,
-     "full"
-    ],
-    [
-     10.615,
-     10.805,
-     "of"
-    ],
-    [
-     10.817,
-     11.154,
-     "light,"
-    ],
-    [
-     11.176,
-     11.513,
-     "John"
-    ],
-    [
-     11.534,
-     12.237,
-     "baptizes"
-    ],
-    [
-     12.282,
-     12.766,
-     "Jesus"
-    ],
-    [
-     12.796,
-     12.987,
-     "in"
-    ],
-    [
-     12.999,
-     13.19,
-     "the"
-    ],
-    [
-     13.202,
-     13.539,
-     "river."
-    ],
-    [
-     14.123,
-     14.279,
-     "In"
-    ],
-    [
-     14.289,
-     14.445,
-     "a"
-    ],
-    [
-     14.455,
-     14.971,
-     "sorrowful"
-    ],
-    [
-     15.004,
-     15.46,
-     "mystery,"
-    ],
-    [
-     15.963,
-     16.387,
-     "Jesus"
-    ],
-    [
-     16.415,
-     16.711,
-     "gives"
-    ],
-    [
-     16.729,
-     16.961,
-     "his"
-    ],
-    [
-     16.976,
-     17.272,
-     "life"
-    ],
-    [
-     17.291,
-     17.522,
-     "for"
-    ],
-    [
-     17.537,
-     17.704,
-     "us"
-    ],
-    [
-     17.715,
-     17.882,
-     "on"
-    ],
-    [
-     17.893,
-     18.06,
-     "the"
-    ],
-    [
-     18.071,
-     18.367,
-     "cross,"
-    ],
-    [
-     18.806,
-     19.2,
-     "because"
-    ],
-    [
-     19.225,
-     19.408,
-     "he"
-    ],
-    [
-     19.419,
-     19.742,
-     "loves"
-    ],
-    [
-     19.763,
-     19.946,
-     "us."
-    ],
-    [
-     20.456,
-     20.706,
-     "And"
-    ],
-    [
-     20.722,
-     20.902,
-     "in"
-    ],
-    [
-     20.914,
-     21.094,
-     "a"
-    ],
-    [
-     21.106,
-     21.633,
-     "glorious"
-    ],
-    [
-     21.666,
-     22.193,
-     "mystery,"
-    ],
-    [
-     22.642,
-     23.095,
-     "Jesus"
-    ],
-    [
-     23.124,
-     23.577,
-     "rises"
-    ],
-    [
-     23.605,
-     23.921,
-     "from"
-    ],
-    [
-     23.941,
-     24.12,
-     "the"
-    ],
-    [
-     24.131,
-     24.378,
-     "dead!"
-    ]
-   ],
-   "dur": 24.93
-  },
-  "mystery-q": {
-   "text": "What are the mysteries? secret codes, moments with Jesus and Mary, or magic tricks?",
-   "key": "qwen:pray|0.9|What are the mysteries? secret codes, moments with Jesus and Mary, or magic tricks?",
-   "words": [
-    [
-     0.251,
-     0.462,
-     "What"
-    ],
-    [
-     0.476,
-     0.628,
-     "are"
-    ],
-    [
-     0.638,
-     0.79,
-     "the"
-    ],
-    [
-     0.8,
-     1.304,
-     "mysteries?"
-    ],
-    [
-     2.152,
-     2.608,
-     "secret"
-    ],
-    [
-     2.637,
-     3.025,
-     "codes,"
-    ],
-    [
-     3.499,
-     4.094,
-     "moments"
-    ],
-    [
-     4.132,
-     4.382,
-     "with"
-    ],
-    [
-     4.397,
-     4.854,
-     "Jesus"
-    ],
-    [
-     4.883,
-     5.133,
-     "and"
-    ],
-    [
-     5.148,
-     5.467,
-     "Mary,"
-    ],
-    [
-     5.893,
-     6.022,
-     "or"
-    ],
-    [
-     6.03,
-     6.359,
-     "magic"
-    ],
-    [
-     6.38,
-     6.659,
-     "tricks?"
-    ]
-   ],
-   "dur": 7.079
-  },
-  "mystery-q-recap": {
-   "text": "What are the mysteries? secret codes, moments with Jesus and Mary, or magic tricks?",
-   "key": "qwen:pray|0.9|What are the mysteries? secret codes, moments with Jesus and Mary, or magic tricks?",
-   "words": [
-    [
-     0.251,
-     0.462,
-     "What"
-    ],
-    [
-     0.476,
-     0.628,
-     "are"
-    ],
-    [
-     0.638,
-     0.79,
-     "the"
-    ],
-    [
-     0.8,
-     1.304,
-     "mysteries?"
-    ],
-    [
-     2.152,
-     2.608,
-     "secret"
-    ],
-    [
-     2.637,
-     3.025,
-     "codes,"
-    ],
-    [
-     3.499,
-     4.094,
-     "moments"
-    ],
-    [
-     4.132,
-     4.382,
-     "with"
-    ],
-    [
-     4.397,
-     4.854,
-     "Jesus"
-    ],
-    [
-     4.883,
-     5.133,
-     "and"
-    ],
-    [
-     5.148,
-     5.467,
-     "Mary,"
-    ],
-    [
-     5.893,
-     6.022,
-     "or"
-    ],
-    [
-     6.03,
-     6.359,
-     "magic"
-    ],
-    [
-     6.38,
-     6.659,
-     "tricks?"
-    ]
-   ],
-   "dur": 7.079
   },
   "lead-4": {
    "text": "That's right! Who can pray it? An Eastern Catholic catechism calls it",
@@ -1972,153 +1411,6 @@
    ],
    "dur": 1.366
   },
-  "teach": {
-   "text": "Now you're the teacher. Which sentence goes on the board? The Rosary is a necklace. The Rosary is a prayer with Mary. Or, the Rosary is a game?",
-   "key": "qwen:pray|0.9|Now you're the teacher. Which sentence goes on the board? The Rosary is a necklace. The Rosary is a prayer with Mary. Or, the Rosary is a game?",
-   "words": [
-    [
-     0.294,
-     0.529,
-     "Now"
-    ],
-    [
-     0.544,
-     0.779,
-     "you're"
-    ],
-    [
-     0.794,
-     0.963,
-     "the"
-    ],
-    [
-     0.974,
-     1.339,
-     "teacher."
-    ],
-    [
-     2.092,
-     2.373,
-     "Which"
-    ],
-    [
-     2.391,
-     2.856,
-     "sentence"
-    ],
-    [
-     2.885,
-     3.166,
-     "goes"
-    ],
-    [
-     3.184,
-     3.343,
-     "on"
-    ],
-    [
-     3.353,
-     3.512,
-     "the"
-    ],
-    [
-     3.522,
-     3.803,
-     "board?"
-    ],
-    [
-     4.552,
-     4.721,
-     "The"
-    ],
-    [
-     4.731,
-     5.226,
-     "Rosary"
-    ],
-    [
-     5.257,
-     5.426,
-     "is"
-    ],
-    [
-     5.437,
-     5.606,
-     "a"
-    ],
-    [
-     5.617,
-     6.046,
-     "necklace."
-    ],
-    [
-     6.898,
-     7.058,
-     "The"
-    ],
-    [
-     7.068,
-     7.535,
-     "Rosary"
-    ],
-    [
-     7.565,
-     7.724,
-     "is"
-    ],
-    [
-     7.734,
-     7.894,
-     "a"
-    ],
-    [
-     7.904,
-     8.186,
-     "prayer"
-    ],
-    [
-     8.204,
-     8.425,
-     "with"
-    ],
-    [
-     8.44,
-     8.722,
-     "Mary."
-    ],
-    [
-     9.47,
-     9.638,
-     "Or,"
-    ],
-    [
-     9.648,
-     9.816,
-     "the"
-    ],
-    [
-     9.827,
-     10.317,
-     "Rosary"
-    ],
-    [
-     10.349,
-     10.516,
-     "is"
-    ],
-    [
-     10.527,
-     10.695,
-     "a"
-    ],
-    [
-     10.706,
-     11.002,
-     "game?"
-    ]
-   ],
-   "dur": 11.33
-  },
   "taught": {
    "text": "Your class learned it! You are a wonderful teacher.",
    "key": "qwen:pray|0.9|Your class learned it! You are a wonderful teacher.",
@@ -2285,66 +1577,126 @@
    ],
    "dur": 6.659
   },
-  "quote-1": {
-   "text": "The Church rightly honors the Blessed Virgin with special devotion.",
-   "key": "qwen:pray|0.81|The Church rightly honors the Blessed Virgin with special devotion.",
+  "lead-1": {
+   "text": "Hello, dear friends! Today we learn a prayer on beads, the Rosary! We pray it with the Virgin Mary. The Catechism says",
+   "key": "qwen:pray|0.9|Hello, dear friends! Today we learn a prayer on beads, the Rosary! We pray it with the Virgin Mary. The Catechism says",
    "words": [
     [
-     0.396,
-     0.583,
-     "The"
-    ],
-    [
-     0.595,
-     0.998,
-     "Church"
-    ],
-    [
-     1.023,
-     1.498,
-     "rightly"
+     0.677,
+     1.391,
+     "Hello,"
     ],
     [
      1.529,
-     1.86,
-     "honors"
+     1.687,
+     "dear"
     ],
     [
-     1.881,
-     2.068,
+     1.697,
+     1.986,
+     "friends!"
+    ],
+    [
+     2.556,
+     2.874,
+     "Today"
+    ],
+    [
+     2.895,
+     3.042,
+     "we"
+    ],
+    [
+     3.052,
+     3.257,
+     "learn"
+    ],
+    [
+     3.27,
+     3.417,
+     "a"
+    ],
+    [
+     3.427,
+     3.688,
+     "prayer"
+    ],
+    [
+     3.705,
+     3.853,
+     "on"
+    ],
+    [
+     3.862,
+     4.124,
+     "beads,"
+    ],
+    [
+     4.489,
+     4.666,
      "the"
     ],
     [
-     2.08,
-     2.483,
-     "Blessed"
+     4.677,
+     5.194,
+     "Rosary!"
     ],
     [
-     2.509,
-     2.983,
-     "Virgin"
+     5.828,
+     5.984,
+     "We"
     ],
     [
-     3.014,
-     3.273,
+     5.994,
+     6.27,
+     "pray"
+    ],
+    [
+     6.288,
+     6.444,
+     "it"
+    ],
+    [
+     6.454,
+     6.671,
      "with"
     ],
     [
-     3.289,
-     3.764,
-     "special"
+     6.684,
+     6.841,
+     "the"
     ],
     [
-     3.795,
-     4.413,
-     "devotion."
+     6.85,
+     7.247,
+     "Virgin"
+    ],
+    [
+     7.272,
+     7.549,
+     "Mary."
+    ],
+    [
+     8.449,
+     8.612,
+     "The"
+    ],
+    [
+     8.622,
+     9.285,
+     "Catechism"
+    ],
+    [
+     9.327,
+     9.553,
+     "says"
     ]
    ],
-   "dur": 4.753
+   "dur": 10.239
   },
   "explain-1": {
-   "text": "Devotion is love that we show. Mary watched Jesus grow up, and she kept it all in her heart. In the Rosary, we remember his life with her. We adore God alone, and we honor Mary.",
-   "key": "qwen:pray|0.9|Devotion is love that we show. Mary watched Jesus grow up, and she kept it all in her heart. In the Rosary, we remember his life with her. We adore God alone, and we honor Mary.",
+   "text": "Devotion is love that we show. The Virgin Mary watched Jesus grow up, and she kept it all in her heart. In the Rosary, we remember his life with her. We adore God alone, and we honor her.",
+   "key": "qwen:pray|0.9|Devotion is love that we show. The Virgin Mary watched Jesus grow up, and she kept it all in her heart. In the Rosary, we remember his life with her. We adore God alone, and we honor her.",
    "words": [
     [
      0.282,
@@ -2377,213 +1729,774 @@
      "show."
     ],
     [
-     3.022,
-     3.335,
+     3.202,
+     3.367,
+     "The"
+    ],
+    [
+     3.377,
+     3.796,
+     "Virgin"
+    ],
+    [
+     3.823,
+     4.115,
      "Mary"
     ],
     [
-     3.355,
-     3.736,
+     4.134,
+     4.489,
      "watched"
     ],
     [
-     3.76,
-     4.209,
+     4.512,
+     4.931,
      "Jesus"
     ],
     [
-     4.237,
-     4.55,
+     4.958,
+     5.25,
      "grow"
     ],
     [
-     4.57,
-     4.746,
+     5.268,
+     5.433,
      "up,"
     ],
     [
-     5.245,
-     5.456,
+     6.008,
+     6.213,
      "and"
     ],
     [
-     5.47,
-     5.622,
+     6.226,
+     6.375,
      "she"
     ],
     [
-     5.632,
-     5.902,
+     6.384,
+     6.647,
      "kept"
     ],
     [
-     5.919,
-     6.072,
+     6.663,
+     6.812,
      "it"
     ],
     [
-     6.081,
-     6.234,
+     6.821,
+     6.97,
      "all"
     ],
     [
-     6.244,
-     6.396,
+     6.979,
+     7.127,
      "in"
     ],
     [
-     6.406,
-     6.558,
+     7.137,
+     7.285,
      "her"
     ],
     [
-     6.568,
-     6.838,
+     7.295,
+     7.557,
      "heart."
     ],
     [
-     7.627,
-     7.772,
+     8.427,
+     8.572,
      "In"
     ],
     [
-     7.782,
-     7.927,
+     8.582,
+     8.727,
      "the"
     ],
     [
-     7.936,
-     8.362,
+     8.736,
+     9.162,
      "Rosary,"
     ],
     [
-     8.389,
-     8.534,
+     9.189,
+     9.334,
      "we"
     ],
     [
-     8.543,
-     8.969,
+     9.343,
+     9.769,
      "remember"
     ],
     [
-     8.996,
-     9.197,
+     9.796,
+     9.997,
      "his"
     ],
     [
-     9.21,
-     9.467,
+     10.01,
+     10.267,
      "life"
     ],
     [
-     9.484,
-     9.685,
+     10.284,
+     10.485,
      "with"
     ],
     [
-     9.698,
-     9.843,
+     10.498,
+     10.643,
      "her."
     ],
     [
-     10.373,
-     10.596,
+     11.279,
+     11.485,
      "We"
     ],
     [
-     10.61,
-     11.006,
+     11.498,
+     11.861,
      "adore"
     ],
     [
-     11.031,
-     11.34,
+     11.885,
+     12.169,
      "God"
     ],
     [
-     11.36,
-     11.841,
+     12.187,
+     12.63,
      "alone,"
     ],
     [
-     12.183,
-     12.481,
+     13.217,
+     13.492,
      "and"
     ],
     [
-     12.5,
-     12.716,
+     13.51,
+     13.708,
      "we"
     ],
     [
-     12.73,
-     13.028,
+     13.721,
+     13.996,
      "honor"
     ],
     [
-     13.047,
-     13.429,
-     "Mary."
+     14.014,
+     14.212,
+     "her."
     ]
    ],
-   "dur": 13.706
+   "dur": 14.417
   },
-  "quote-2": {
-   "text": "every decade is measured off by the Our Father",
-   "key": "qwen:pray|0.81|every decade is measured off by the Our Father",
+  "lead-3": {
+   "text": "Ten! With each decade, we think about a mystery, a moment in the life of Jesus and the Virgin Mary. The Catechism says",
+   "key": "qwen:pray|0.9|Ten! With each decade, we think about a mystery, a moment in the life of Jesus and the Virgin Mary. The Catechism says",
    "words": [
     [
-     0.765,
-     1.077,
-     "every"
+     0.31,
+     0.836,
+     "Ten!"
     ],
     [
-     1.097,
-     1.546,
-     "decade"
+     1.563,
+     1.802,
+     "With"
     ],
     [
-     1.574,
-     1.751,
-     "is"
+     1.818,
+     2.058,
+     "each"
     ],
     [
-     1.762,
-     2.143,
-     "measured"
+     2.073,
+     2.513,
+     "decade,"
     ],
     [
-     2.167,
-     2.344,
-     "off"
+     2.541,
+     2.714,
+     "we"
     ],
     [
-     2.355,
-     2.599,
-     "by"
+     2.725,
+     3.031,
+     "think"
     ],
     [
-     2.615,
-     2.792,
+     3.051,
+     3.424,
+     "about"
+    ],
+    [
+     3.448,
+     3.621,
+     "a"
+    ],
+    [
+     3.632,
+     4.138,
+     "mystery,"
+    ],
+    [
+     4.17,
+     4.344,
+     "a"
+    ],
+    [
+     4.355,
+     4.861,
+     "moment"
+    ],
+    [
+     4.893,
+     5.066,
+     "in"
+    ],
+    [
+     5.077,
+     5.251,
      "the"
     ],
     [
-     2.803,
-     3.048,
-     "Our"
+     5.262,
+     5.568,
+     "life"
     ],
     [
-     3.063,
-     3.376,
-     "Father"
+     5.588,
+     5.761,
+     "of"
+    ],
+    [
+     5.772,
+     6.212,
+     "Jesus"
+    ],
+    [
+     6.24,
+     6.479,
+     "and"
+    ],
+    [
+     6.495,
+     6.668,
+     "the"
+    ],
+    [
+     6.679,
+     7.119,
+     "Virgin"
+    ],
+    [
+     7.147,
+     7.453,
+     "Mary."
+    ],
+    [
+     8.247,
+     8.409,
+     "The"
+    ],
+    [
+     8.42,
+     9.083,
+     "Catechism"
+    ],
+    [
+     9.125,
+     9.35,
+     "says"
     ]
    ],
-   "dur": 3.667
+   "dur": 10.037
+  },
+  "explain-3": {
+   "text": "To meditate is to think quietly with God. In a joyful mystery, the Virgin Mary holds her newborn son, Jesus. In a luminous mystery, full of light, John baptizes Jesus in the river. In a sorrowful mystery, Jesus gives his life for us on the cross, because he loves us. And in a glorious mystery, Jesus rises from the dead!",
+   "key": "qwen:pray|0.9|To meditate is to think quietly with God. In a joyful mystery, the Virgin Mary holds her newborn son, Jesus. In a luminous mystery, full of light, John baptizes Jesus in the river. In a sorrowful mystery, Jesus gives his life for us on the cross, because he loves us. And in a glorious mystery, Jesus rises from the dead!",
+   "words": [
+    [
+     0.381,
+     0.552,
+     "To"
+    ],
+    [
+     0.563,
+     1.132,
+     "meditate"
+    ],
+    [
+     1.168,
+     1.34,
+     "is"
+    ],
+    [
+     1.351,
+     1.522,
+     "to"
+    ],
+    [
+     1.533,
+     1.837,
+     "think"
+    ],
+    [
+     1.856,
+     2.425,
+     "quietly"
+    ],
+    [
+     2.461,
+     2.699,
+     "with"
+    ],
+    [
+     2.714,
+     2.952,
+     "God."
+    ],
+    [
+     3.777,
+     3.939,
+     "In"
+    ],
+    [
+     3.949,
+     4.11,
+     "a"
+    ],
+    [
+     4.121,
+     4.593,
+     "joyful"
+    ],
+    [
+     4.623,
+     5.096,
+     "mystery,"
+    ],
+    [
+     5.542,
+     5.73,
+     "the"
+    ],
+    [
+     5.742,
+     6.219,
+     "Virgin"
+    ],
+    [
+     6.249,
+     6.582,
+     "Mary"
+    ],
+    [
+     6.603,
+     7.08,
+     "holds"
+    ],
+    [
+     7.11,
+     7.298,
+     "her"
+    ],
+    [
+     7.31,
+     7.787,
+     "newborn"
+    ],
+    [
+     7.817,
+     8.077,
+     "son,"
+    ],
+    [
+     8.342,
+     8.87,
+     "Jesus."
+    ],
+    [
+     9.456,
+     9.646,
+     "In"
+    ],
+    [
+     9.658,
+     9.849,
+     "a"
+    ],
+    [
+     9.861,
+     10.418,
+     "luminous"
+    ],
+    [
+     10.453,
+     11.01,
+     "mystery,"
+    ],
+    [
+     11.045,
+     11.309,
+     "full"
+    ],
+    [
+     11.326,
+     11.516,
+     "of"
+    ],
+    [
+     11.528,
+     11.865,
+     "light,"
+    ],
+    [
+     11.887,
+     12.224,
+     "John"
+    ],
+    [
+     12.245,
+     12.948,
+     "baptizes"
+    ],
+    [
+     12.993,
+     13.477,
+     "Jesus"
+    ],
+    [
+     13.508,
+     13.698,
+     "in"
+    ],
+    [
+     13.71,
+     13.901,
+     "the"
+    ],
+    [
+     13.913,
+     14.25,
+     "river."
+    ],
+    [
+     14.834,
+     14.99,
+     "In"
+    ],
+    [
+     15.0,
+     15.156,
+     "a"
+    ],
+    [
+     15.166,
+     15.682,
+     "sorrowful"
+    ],
+    [
+     15.715,
+     16.171,
+     "mystery,"
+    ],
+    [
+     16.674,
+     17.099,
+     "Jesus"
+    ],
+    [
+     17.126,
+     17.422,
+     "gives"
+    ],
+    [
+     17.441,
+     17.672,
+     "his"
+    ],
+    [
+     17.687,
+     17.983,
+     "life"
+    ],
+    [
+     18.002,
+     18.233,
+     "for"
+    ],
+    [
+     18.248,
+     18.415,
+     "us"
+    ],
+    [
+     18.426,
+     18.593,
+     "on"
+    ],
+    [
+     18.604,
+     18.771,
+     "the"
+    ],
+    [
+     18.782,
+     19.078,
+     "cross,"
+    ],
+    [
+     19.518,
+     19.911,
+     "because"
+    ],
+    [
+     19.936,
+     20.119,
+     "he"
+    ],
+    [
+     20.13,
+     20.453,
+     "loves"
+    ],
+    [
+     20.474,
+     20.657,
+     "us."
+    ],
+    [
+     21.167,
+     21.417,
+     "And"
+    ],
+    [
+     21.433,
+     21.613,
+     "in"
+    ],
+    [
+     21.625,
+     21.805,
+     "a"
+    ],
+    [
+     21.817,
+     22.344,
+     "glorious"
+    ],
+    [
+     22.377,
+     22.904,
+     "mystery,"
+    ],
+    [
+     23.353,
+     23.806,
+     "Jesus"
+    ],
+    [
+     23.835,
+     24.288,
+     "rises"
+    ],
+    [
+     24.317,
+     24.632,
+     "from"
+    ],
+    [
+     24.652,
+     24.831,
+     "the"
+    ],
+    [
+     24.842,
+     25.089,
+     "dead!"
+    ]
+   ],
+   "dur": 25.641
+  },
+  "mystery-q": {
+   "text": "What are the mysteries? secret codes, moments with Jesus and the Virgin Mary, or magic tricks?",
+   "key": "qwen:pray|0.9|What are the mysteries? secret codes, moments with Jesus and the Virgin Mary, or magic tricks?",
+   "words": [
+    [
+     0.251,
+     0.462,
+     "What"
+    ],
+    [
+     0.476,
+     0.628,
+     "are"
+    ],
+    [
+     0.638,
+     0.79,
+     "the"
+    ],
+    [
+     0.8,
+     1.304,
+     "mysteries?"
+    ],
+    [
+     2.102,
+     2.526,
+     "secret"
+    ],
+    [
+     2.553,
+     2.913,
+     "codes,"
+    ],
+    [
+     2.936,
+     3.488,
+     "moments"
+    ],
+    [
+     3.523,
+     3.754,
+     "with"
+    ],
+    [
+     3.769,
+     4.192,
+     "Jesus"
+    ],
+    [
+     4.219,
+     4.45,
+     "and"
+    ],
+    [
+     4.465,
+     4.632,
+     "the"
+    ],
+    [
+     4.643,
+     5.066,
+     "Virgin"
+    ],
+    [
+     5.093,
+     5.389,
+     "Mary,"
+    ],
+    [
+     5.408,
+     5.574,
+     "or"
+    ],
+    [
+     5.585,
+     6.009,
+     "magic"
+    ],
+    [
+     6.036,
+     6.395,
+     "tricks?"
+    ]
+   ],
+   "dur": 6.812
+  },
+  "mystery-q-recap": {
+   "text": "What are the mysteries? secret codes, moments with Jesus and the Virgin Mary, or magic tricks?",
+   "key": "qwen:pray|0.9|What are the mysteries? secret codes, moments with Jesus and the Virgin Mary, or magic tricks?",
+   "words": [
+    [
+     0.251,
+     0.462,
+     "What"
+    ],
+    [
+     0.476,
+     0.628,
+     "are"
+    ],
+    [
+     0.638,
+     0.79,
+     "the"
+    ],
+    [
+     0.8,
+     1.304,
+     "mysteries?"
+    ],
+    [
+     2.102,
+     2.526,
+     "secret"
+    ],
+    [
+     2.553,
+     2.913,
+     "codes,"
+    ],
+    [
+     2.936,
+     3.488,
+     "moments"
+    ],
+    [
+     3.523,
+     3.754,
+     "with"
+    ],
+    [
+     3.769,
+     4.192,
+     "Jesus"
+    ],
+    [
+     4.219,
+     4.45,
+     "and"
+    ],
+    [
+     4.465,
+     4.632,
+     "the"
+    ],
+    [
+     4.643,
+     5.066,
+     "Virgin"
+    ],
+    [
+     5.093,
+     5.389,
+     "Mary,"
+    ],
+    [
+     5.408,
+     5.574,
+     "or"
+    ],
+    [
+     5.585,
+     6.009,
+     "magic"
+    ],
+    [
+     6.036,
+     6.395,
+     "tricks?"
+    ]
+   ],
+   "dur": 6.812
   },
   "explain-4": {
-   "text": "Children, parents, and grandparents pray it, together or alone. Christians in the West began this prayer, and some Eastern Catholics also pray it. The East has its own beloved prayers to Mary, like a hymn called the Akathist. People stand and sing, Rejoice, holy Mary!",
-   "key": "qwen:pray|0.9|Children, parents, and grandparents pray it, together or alone. Christians in the West began this prayer, and some Eastern Catholics also pray it. The East has its own beloved prayers to Mary, like a hymn called the Akathist. People stand and sing, Rejoice, holy Mary!",
+   "text": "Children, parents, and grandparents pray it, together or alone. Christians in the West began this prayer, and some Eastern Catholics also pray it. The East has its own beloved prayers to the Virgin Mary, like a hymn called the Akathist. People stand and sing to her, Rejoice!",
+   "key": "qwen:pray|0.9|Children, parents, and grandparents pray it, together or alone. Christians in the West began this prayer, and some Eastern Catholics also pray it. The East has its own beloved prayers to the Virgin Mary, like a hymn called the Akathist. People stand and sing to her, Rejoice!",
    "words": [
     [
      0.611,
@@ -2701,121 +2614,288 @@
      "it."
     ],
     [
-     11.988,
-     12.176,
+     11.95,
+     12.121,
      "The"
     ],
     [
-     12.188,
-     12.447,
+     12.131,
+     12.367,
      "East"
     ],
     [
-     12.464,
-     12.724,
+     12.382,
+     12.618,
      "has"
     ],
     [
-     12.74,
-     13.0,
+     12.634,
+     12.87,
      "its"
     ],
     [
-     13.017,
-     13.277,
+     12.885,
+     13.121,
      "own"
     ],
     [
-     13.293,
-     13.77,
+     13.136,
+     13.568,
      "beloved"
     ],
     [
-     13.8,
-     14.204,
+     13.596,
+     13.963,
      "prayers"
     ],
     [
-     14.23,
-     14.418,
+     13.987,
+     14.157,
      "to"
     ],
     [
-     14.43,
-     14.762,
-     "Mary,"
-    ],
-    [
-     14.879,
-     15.196,
-     "like"
-    ],
-    [
-     15.216,
-     15.395,
-     "a"
-    ],
-    [
-     15.407,
-     15.655,
-     "hymn"
-    ],
-    [
-     15.671,
-     15.988,
-     "called"
-    ],
-    [
-     16.008,
-     16.187,
+     14.168,
+     14.338,
      "the"
     ],
     [
-     16.199,
-     16.722,
+     14.349,
+     14.782,
+     "Virgin"
+    ],
+    [
+     14.81,
+     15.111,
+     "Mary,"
+    ],
+    [
+     15.472,
+     15.732,
+     "like"
+    ],
+    [
+     15.749,
+     15.896,
+     "a"
+    ],
+    [
+     15.905,
+     16.108,
+     "hymn"
+    ],
+    [
+     16.121,
+     16.382,
+     "called"
+    ],
+    [
+     16.398,
+     16.545,
+     "the"
+    ],
+    [
+     16.555,
+     16.984,
      "Akathist."
     ],
     [
-     17.815,
-     18.191,
+     17.7,
+     18.063,
      "People"
     ],
     [
-     18.215,
-     18.591,
+     18.086,
+     18.448,
      "stand"
     ],
     [
-     18.615,
-     18.856,
+     18.471,
+     18.704,
      "and"
     ],
     [
-     18.872,
-     19.113,
-     "sing,"
+     18.719,
+     18.952,
+     "sing"
     ],
     [
-     19.655,
-     20.291,
-     "Rejoice,"
+     18.967,
+     19.135,
+     "to"
     ],
     [
-     20.473,
-     20.912,
-     "holy"
+     19.146,
+     19.314,
+     "her,"
     ],
     [
-     20.94,
-     21.3,
-     "Mary!"
+     19.94,
+     20.587,
+     "Rejoice!"
     ]
    ],
-   "dur": 21.528
+   "dur": 20.906
+  },
+  "teach": {
+   "text": "Now you're the teacher. Which sentence goes on the board? The Rosary is a necklace. The Rosary is a prayer with the Virgin Mary. Or, the Rosary is a game?",
+   "key": "qwen:pray|0.9|Now you're the teacher. Which sentence goes on the board? The Rosary is a necklace. The Rosary is a prayer with the Virgin Mary. Or, the Rosary is a game?",
+   "words": [
+    [
+     0.294,
+     0.529,
+     "Now"
+    ],
+    [
+     0.544,
+     0.779,
+     "you're"
+    ],
+    [
+     0.794,
+     0.963,
+     "the"
+    ],
+    [
+     0.974,
+     1.339,
+     "teacher."
+    ],
+    [
+     2.092,
+     2.373,
+     "Which"
+    ],
+    [
+     2.391,
+     2.856,
+     "sentence"
+    ],
+    [
+     2.885,
+     3.166,
+     "goes"
+    ],
+    [
+     3.184,
+     3.343,
+     "on"
+    ],
+    [
+     3.353,
+     3.512,
+     "the"
+    ],
+    [
+     3.522,
+     3.803,
+     "board?"
+    ],
+    [
+     4.552,
+     4.721,
+     "The"
+    ],
+    [
+     4.731,
+     5.226,
+     "Rosary"
+    ],
+    [
+     5.257,
+     5.426,
+     "is"
+    ],
+    [
+     5.437,
+     5.606,
+     "a"
+    ],
+    [
+     5.617,
+     6.046,
+     "necklace."
+    ],
+    [
+     7.078,
+     7.251,
+     "The"
+    ],
+    [
+     7.262,
+     7.766,
+     "Rosary"
+    ],
+    [
+     7.799,
+     7.971,
+     "is"
+    ],
+    [
+     7.982,
+     8.155,
+     "a"
+    ],
+    [
+     8.166,
+     8.471,
+     "prayer"
+    ],
+    [
+     8.491,
+     8.73,
+     "with"
+    ],
+    [
+     8.745,
+     8.918,
+     "the"
+    ],
+    [
+     8.929,
+     9.367,
+     "Virgin"
+    ],
+    [
+     9.395,
+     9.7,
+     "Mary."
+    ],
+    [
+     10.448,
+     10.615,
+     "Or,"
+    ],
+    [
+     10.626,
+     10.794,
+     "the"
+    ],
+    [
+     10.805,
+     11.295,
+     "Rosary"
+    ],
+    [
+     11.326,
+     11.494,
+     "is"
+    ],
+    [
+     11.505,
+     11.673,
+     "a"
+    ],
+    [
+     11.683,
+     11.98,
+     "game?"
+    ]
+   ],
+   "dur": 12.308
   },
   "teach-recap": {
-   "text": "True or false? We adore God alone, and we honor Mary.",
-   "key": "qwen:pray|0.9|True or false? We adore God alone, and we honor Mary.",
+   "text": "True or false? We adore God alone, and we honor the Virgin Mary.",
+   "key": "qwen:pray|0.9|True or false? We adore God alone, and we honor the Virgin Mary.",
    "words": [
     [
      0.254,
@@ -2833,47 +2913,57 @@
      "false?"
     ],
     [
-     1.613,
-     1.836,
+     1.61,
+     1.802,
      "We"
     ],
     [
-     1.85,
-     2.246,
+     1.814,
+     2.155,
      "adore"
     ],
     [
-     2.271,
-     2.58,
+     2.176,
+     2.443,
      "God"
     ],
     [
-     2.6,
-     3.081,
+     2.46,
+     2.874,
      "alone,"
     ],
     [
-     3.423,
-     3.721,
+     3.372,
+     3.627,
      "and"
     ],
     [
-     3.74,
-     3.956,
+     3.643,
+     3.827,
      "we"
     ],
     [
-     3.97,
-     4.268,
+     3.839,
+     4.094,
      "honor"
     ],
     [
-     4.287,
-     4.669,
+     4.11,
+     4.294,
+     "the"
+    ],
+    [
+     4.306,
+     4.773,
+     "Virgin"
+    ],
+    [
+     4.803,
+     5.129,
      "Mary."
     ]
    ],
-   "dur": 4.946
+   "dur": 5.479
   }
  }
 }

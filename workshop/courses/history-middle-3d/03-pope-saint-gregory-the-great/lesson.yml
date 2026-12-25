@@ -1,0 +1,354 @@
+# The Middle Ages, lesson 3 (Dec 2026). Home base is Grandpa's study. It cuts away to Gregory's rich house in Rome, the same house as a monastery,
+# old Saint Peter's, the Presanctified Liturgy, a market in Rome and the green shore of Kent. Computer voices.
+title: "Pope Saint Gregory the Great"
+slug: pope-saint-gregory-the-great
+status: reviewed
+course: history-middle-3d
+number: 3
+excerpt: >-
+  A rich ruler of Rome gives his money away and becomes a monk, then a pope who called himself a servant. He loved singing, and he sent monks to England. For kids.
+watch_id: history-gregory-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, clean-monday, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, middle-gregory]
+kicker: The Middle Ages · Lesson 3
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Byzantine: Bizenteen, Presanctified: Preesanktified }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  lead: "Pope Saint Gregory"
+  title: "The Great"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.45
+  lower: 20
+  hero:
+    - { kit: kent-window, scale: 1.0, pos: [0, -0.25, -0.9] }
+    - { figure: monk-black-idle, size: 1.7, pos: [-0.35, 0, 0.35], face: 0.2, pose: hold-one, poses: { sheet: monk-cross-poses }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { kit: silver-cross, scale: 1.5, pos: [0.52, 0.3, 0.7] }
+    - { figure: monk-black-idle, size: 1.45, pos: [-1.45, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+    - { figure: king-ethelbert-idle, size: 1.55, pos: [1.4, 0, 0.1], face: -0.35, recolor: { "#e0b84a": "#e9ba42" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", shirt: "#e0a030", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#5a6ab8", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#4f9a5a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Servant of Servants" }
+  away:
+    rich:
+      set: gregory-house
+      cast:
+        greg-r: { body: man, figure: gregory-prefect-idle, mark: greg, recolor: { "#e0b84a": "#e9ba42" }, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
+        serv-1: { body: man, figure: man-idle, mark: r1, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36", shirt: "#4f8a6a", belt: "#e2b444", shoes: "#5a4030" } }
+        serv-2: { body: child, figure: samuel-idle, mark: r2, recolor: { "#d9c7a0": "#e8dcc0", "#3a5fa0": "#c8553a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        guest-1: { body: man-beard, figure: joseph-idle, mark: r3, recolor: { "#b8863b": "#3f6a9a", "#3f6b4a": "#f0e6d0" }, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#e2b888" } }
+        guest-2: { body: woman, figure: naomi-idle, mark: r4, recolor: { "#2f3f5a": "#c8783a" }, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
+    bread:
+      set: gregory-house
+      monks: true
+      cast:
+        greg-b: { body: man, figure: monk-black-idle, mark: greg, pose: hold-out, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
+        poor-c: { body: child, figure: samuel-idle, mark: child, recolor: { "#d9c7a0": "#b89a70", "#3a5fa0": "#8a6a4a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        monk-b1: { body: man, figure: monk-black-idle, mark: m1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
+        monk-b2: { body: man, figure: monk-black-idle, mark: m2, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        poor-1: { body: man-beard, figure: joseph-idle, mark: p1, recolor: { "#b8863b": "#9a7a54", "#3f6b4a": "#c8b48c" }, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e2b888" } }
+        poor-2: { body: woman, figure: woman-veil-idle, mark: p2, recolor: { "#f4efe6": "#d8c090" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#7a8a6a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        poor-3: { body: man, figure: man-idle, mark: p3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", shirt: "#a8683a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        poor-4: { body: man-beard, figure: old-man-idle, mark: p4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a7a9a", belt: "#4a3a2a", shoes: "#5a4030" } }
+    quiet:
+      set: gregory-house
+      monks: true
+      quiet: true
+      cast:
+        greg-q: { body: man, figure: monk-black-idle, mark: greg, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
+        ask-1: { body: man-beard, figure: joseph-idle, mark: c1, recolor: { "#b8863b": "#3f7a8a", "#3f6b4a": "#e8d8b0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e2b888" } }
+        ask-2: { body: man, figure: early-bishop-shaven-idle, mark: c2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", chasuble: "#b8452f" } }
+        ask-3: { body: woman, figure: woman-veil-idle, mark: c3, recolor: { "#f4efe6": "#e8a87a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a7a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        ask-4: { body: child, figure: samuel-idle, mark: c4, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        ask-5: { body: man, figure: monk-black-idle, mark: c5, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        ask-6: { body: man, figure: man-idle, mark: c6, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#d8a040", belt: "#5a3020", shoes: "#5a4030" } }
+    pope:
+      set: old-saint-peters
+      cast:
+        greg-p: { body: man, figure: saint-gregory-plain-idle, mark: pope, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
+        folk-1: { body: man, figure: early-bishop-shaven-idle, mark: k1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a36", chasuble: "#3f7a5a" } }
+        folk-2: { body: man-beard, figure: early-bishop-idle, mark: k2, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#e2b890", chasuble: "#8a3a5a" } }
+        folk-3: { body: woman, figure: woman-veil-idle, mark: k3, recolor: { "#f4efe6": "#efe2c4" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#3f5a8a", belt: "#2a3a50", shoes: "#5a4030" } }
+        folk-4: { body: child, figure: samuel-idle, mark: k4, recolor: { "#d9c7a0": "#e8c050", "#3a5fa0": "#a8432f" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        folk-5: { body: man, figure: monk-black-idle, mark: k5, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        folk-6: { body: man-beard, figure: joseph-idle, mark: k6, recolor: { "#b8863b": "#3f7a8a", "#3f6b4a": "#e8dcc0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#c89060" } }
+    choir:
+      set: old-saint-peters
+      evening: true
+      cast:
+        greg-c: { body: man, figure: saint-gregory-plain-idle, mark: pope, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
+        sing-1: { body: man, figure: monk-black-idle, mark: s1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
+        sing-2: { body: child, figure: samuel-idle, mark: s2, recolor: { "#d9c7a0": "#f6f1e4", "#3a5fa0": "#d8c8a0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+        sing-3: { body: man, figure: monk-black-idle, mark: s3, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#e2b890" } }
+        sing-4: { body: man, figure: monk-black-idle, mark: s4, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        sing-5: { body: child, figure: samuel-idle, mark: s5, recolor: { "#d9c7a0": "#f6f1e4", "#3a5fa0": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        sing-6: { body: man, figure: monk-black-idle, mark: s6, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+    gifts:
+      set: presanctified-song
+      cast:
+        pr-g: { body: man-beard, figure: east-priest-phelonion-idle, pose: hold-close, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-g, look: { hair: "#5a4a3a", eyes: "#2a1a10", skin: "#d8a878", chasuble: "#4a2a5a" } }
+        g-cloth: { body: child, figure: child-idle, pose: hold-wide, mark: cloth-l, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#d4b04a", shoes: "#3a2a20" } }
+        g1: { body: woman, figure: woman-idle, pose: arms-crossed, mark: taker, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g2: { body: child, figure: child-idle, pose: arms-crossed, mark: line-1, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8503a", shoes: "#3a2a20" } }
+        g3: { body: man-beard, figure: man-beard-idle, pose: arms-crossed, mark: line-2, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e2b085", shirt: "#4f7a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g4: { body: man, figure: man-idle, pose: pray-standing, mark: line-3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", shirt: "#5a7ab0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g5: { body: child-girl, figure: child-girl-idle, pose: pray-standing, mark: line-4, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e0a040", shoes: "#3a2a20" } }
+        g6: { body: man, figure: old-man-idle, pose: pray-standing, mark: line-5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b890", shirt: "#8a4a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        g7: { body: child, figure: child-idle, pose: arms-crossed, mark: line-6, recolor: { "#3399cc": skin }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a94", shoes: "#3a2a20" } }
+    market:
+      set: rome-market
+      cast:
+        greg-m: { body: man, figure: monk-black-idle, mark: greg-in, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
+        angle-1: { body: child, figure: samuel-idle, mark: b1, eyes: sad, size: 0.9, recolor: { "#d9c7a0": "#d8c8a4", "#3a5fa0": "#6a8a5a" }, look: { hair: "#e8c468", eyes: "#2a1a10", skin: "#f6d2b0" } }
+        angle-2: { body: child, figure: samuel-idle, mark: b2, eyes: sad, size: 0.78, recolor: { "#d9c7a0": "#c8a878", "#3a5fa0": "#a8553a" }, look: { hair: "#f0d078", eyes: "#2a1a10", skin: "#f8d8b8" } }
+        angle-3: { body: child, figure: samuel-idle, mark: b3, eyes: sad, size: 1.04, recolor: { "#d9c7a0": "#b8c0b0", "#3a5fa0": "#4a6a8a" }, look: { hair: "#dcb458", eyes: "#2a1a10", skin: "#f6d2b0" } }
+        trader: { body: man-beard, figure: joseph-idle, mark: seller, recolor: { "#b8863b": "#7a3a5a", "#3f6b4a": "#d8a040" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        shop-1: { body: woman, figure: woman-veil-idle, mark: w1, recolor: { "#f4efe6": "#e8c890" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#8a5a36", dress: "#3f7a6a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        shop-3: { body: man-beard, figure: joseph-idle, mark: w3, recolor: { "#b8863b": "#4f8a5a", "#3f6b4a": "#e8dcc0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+    kent:
+      set: kent-shore
+      cast:
+        cross-m: { body: man, figure: monk-black-idle, mark: in-1, pose: hold-out, poses: { sheet: monk-cross-poses }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        austin: { body: man, figure: monk-black-idle, mark: in-2, pose: hold-out, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        walk-3: { body: man, figure: monk-black-idle, mark: in-3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        walk-4: { body: man, figure: monk-black-idle, mark: in-4, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#e2b890" } }
+        walk-5: { body: man, figure: monk-black-idle, mark: in-5, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#c89060" } }
+        king: { body: man-beard, figure: king-ethelbert-sit, mark: king, recolor: { "#e0b84a": "#e9ba42" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        queen: { body: woman, figure: queen-bertha-sit, mark: queen, recolor: { "#e0b84a": "#e9ba42" }, look: { hair: "#a85a2c", eyes: "#2a1a10", skin: "#f6d2b0" } }
+        kent-1: { body: man-beard, figure: joseph-idle, mark: a1, recolor: { "#b8863b": "#8a5a3a", "#3f6b4a": "#4f8a5a" }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        kent-2: { body: child, figure: samuel-idle, mark: a2, recolor: { "#d9c7a0": "#c8553a", "#3a5fa0": "#e8d090" }, look: { hair: "#e8c468", eyes: "#2a1a10", skin: "#f6d2b0" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! This is Gregory. He was a rich and important ruler of the city of Rome. He wore silk and shiny jewels! But Gregory wanted to give his life to God. So he gave his money to the poor, turned his big house into a monastery, and became a monk. Later, he wrote,
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: This is, go: rich, camera: wide, serv-1: hands-back }
+      - { at: He wore, guest-1: think, serv-2: wave }
+      - { at: But Gregory, greg-r: pray-standing, guest-1: stand, serv-2: stand }
+      - { at: So he gave, go: bread, camera: table, holds: { loaf: greg-b }, poor-c: reach, monk-b1: hands-back }
+      - { at: turned his, camera: wide, ease: 4.5 }
+      - { at: and became, poor-3: wave, monk-b2: pray-standing }
+      - { at: Later, camera: card, ease: 5, poor-3: stand, poor-c: stand }
+
+  - id: quote-1
+    say: "When we attend to the needs of those in want, we give them what is theirs"
+    quote: { cite: "Saint Gregory (Catechism 2446)", highlight: "what is theirs" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      God gives us good things so that we can share them. Sharing isn't just being nice. It's being fair!
+    cues:
+      - { at: 0, camera: wide, ease: 5, monk-b1: stand, poor-1: hands-back }
+      - { at: Sharing, poor-c: wave, poor-4: pray-standing }
+
+  - id: house-q
+    say: "What did Gregory turn his big house into? A monastery, a zoo, or a big candy store?"
+    ask:
+      choose:
+        - { text: "A monastery", say: "A monastery" }
+        - { text: "A zoo", say: "a zoo" }
+        - { text: "A big candy store", say: "or a big candy store" }
+      answer: 1
+      recap: { say: "What did Gregory turn his big house into? A monastery, a zoo, or a big candy store?", q: "What did Gregory turn his big house into?", cues: [{ at: 0, grandpa: hands-back, kid: hands-back }, { at: a big, s2: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      Then the pope died, and everybody wanted Gregory to be the next pope. He didn't want to! He loved his quiet monastery. But he said yes to God. The pope is the bishop of Rome, and he takes care of the whole Church, like Saint Peter did. Do you know what Gregory called himself?
+    cues:
+      - { at: 0, go: quiet, camera: wide, holds: { loaf: none }, ask-1: point, ask-4: wave, ask-3: pray-standing }
+      - { at: He didn't, greg-q: think, ask-1: stand, ask-6: hands-back }
+      - { at: He loved, greg-q: pray-standing, ask-4: stand }
+      - { at: But he said, go: pope, camera: wide, greg-p: pray-standing, folk-3: pray-standing }
+      - { at: The pope is, greg-p: stand, folk-1: hands-back }
+      - { at: Do you know, camera: card, ease: 5, holds: { scroll: greg-p }, greg-p: hold-out }
+
+  - id: quote-2
+    say: "the servant of the servants of God"
+    quote: { cite: "Pope Saint Gregory, in a letter", highlight: "servant" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Jesus said that whoever wants to be great must serve. And popes still use that name today!
+    cues:
+      - { at: 0, camera: wide, ease: 5, folk-3: stand }
+      - { at: And popes, folk-4: wave, folk-6: hands-back }
+
+  - id: name-q
+    say: "What did Pope Gregory call himself? The Big Boss, the servant of the servants of God, or Gregory the Fancy?"
+    ask:
+      choose:
+        - { text: "The Big Boss", say: "The Big Boss" }
+        - { text: "The servant of the servants of God", say: "the servant of the servants of God" }
+        - { text: "Gregory the Fancy", say: "or Gregory the Fancy" }
+      answer: 2
+      recap: { say: "What did Pope Gregory call himself? The Big Boss, the servant of the servants of God, or Gregory the Fancy?", q: "What did Pope Gregory call himself?", cues: [{ at: 0, grandpa: stand, kid: think }, { at: the servant, s1: think }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: lead-3
+    say: >-
+      Gregory loved to hear the Church pray and sing. There is a beautiful old kind of singing, with only voices. It's called Gregorian chant, and it's named after him! And in the East, when Byzantine Catholics pray the Presanctified Liturgy in Great Lent, they remember Saint Gregory too. East and West both love him! The Catechism says,
+    cues:
+      - { at: 0, go: choir, camera: wide, holds: { scroll: none }, light: peters.notes, sing-1: pray-standing, sing-3: hands-back, sing-5: pray-standing }
+      - { at: "It's called", greg-c: pray-standing, sing-4: hands-back }
+      - { at: And in the East, go: gifts, camera: wide, holds: { chalice: pr-g, red-cloth: g-cloth } }
+      - { at: East and West, camera: card, ease: 6 }
+
+  - id: quote-3
+    say: "He who sings prays twice."
+    quote: { cite: "Catechism 1156", highlight: "prays twice" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      So sing at church! Even if you're a little bit squeaky.
+    cues:
+      - { at: 0, camera: wide, ease: 5 }
+
+  - id: sing-q
+    say: "What is Gregorian chant? A silly dance, a soup, or beautiful old singing?"
+    ask:
+      choose:
+        - { text: "A silly dance", say: "A silly dance" }
+        - { text: "A soup", say: "a soup" }
+        - { text: "Beautiful old singing", say: "or beautiful old singing" }
+      answer: 3
+      recap: { say: "What is Gregorian chant? A silly dance, a soup, or beautiful old singing?", q: "What is Gregorian chant?", cues: [{ at: 0, grandpa: hands-back, kid: stand }, { at: or beautiful, s2: hands-back }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: stand }
+
+  - id: lead-4
+    say: >-
+      Beautiful old singing! People have long told this story. One day at the market, Gregory saw some boys with yellow hair. They had been taken far from home, and people were selling them. That was very wrong, and Gregory was sad. He asked, Where are they from? They are Angles, somebody said. Angles? They look like angels! Do they know about Jesus? No, they didn't. Gregory never forgot them. When he was pope, he sent another Augustine, a monk, and about forty others, all the way to England! They walked to meet the king, singing, and carrying a silver cross. They told everybody about Jesus, because Jesus said,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: One day, go: market, camera: wide, holds: { chalice: none, red-cloth: none }, greg-m: { walk: greg, speed: 0.6, pose: stand }, trader: hands-back }
+      - { at: That was, greg-m: { eyes: sad }, shop-1: pray-standing }
+      - { at: He asked, greg-m: { pose: think } }
+      - { at: They are Angles, trader: point, greg-m: stand }
+      - { at: Do they know, trader: stand, greg-m: { eyes: normal, pose: reach } }
+      - { at: Gregory never, greg-m: pray-standing }
+      - { at: When he was pope, go: kent, camera: wide, holds: { silver-cross: cross-m, christ-board: austin } }
+      - { at: a monk, cross-m: { walk: m1, speed: 0.95, pose: hold-one }, austin: { walk: m2, speed: 0.95, pose: hold-out }, walk-3: { walk: m3, speed: 0.95, pose: pray-standing }, walk-4: { walk: m4, speed: 0.95, pose: pray-standing }, walk-5: { walk: m5, speed: 0.95, pose: pray-standing } }
+      - { at: They told, camera: card, ease: 6, kent-1: hands-back, kent-2: wave }
+
+  - id: quote-4
+    say: "make disciples of all nations"
+    quote: { cite: "Matthew 28:19", highlight: "all nations" }
+    cues:
+      - { at: 0, card: quote, kent-2: stand }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      The king was baptized, and so were many, many people. All because Gregory cared about some boys at the market.
+    cues:
+      - { at: 0, camera: wide, ease: 5, kent-2: pray-standing }
+      - { at: All because, kent-1: pray-standing }
+
+  - id: true-q
+    say: "True or false? Pope Gregory sent monks to England."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did Pope Gregory show us? Which sentence goes on the board? Great people boss. Great people serve. Or, great people hide?
+    ask:
+      choose:
+        - { text: "Great people boss.", say: "Great people boss" }
+        - { text: "Great people serve.", say: "Great people serve" }
+        - { text: "Great people hide.", say: "great people hide" }
+      answer: 2
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Great people serve, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, be a servant like Gregory. Do one kind job at home before anybody asks you! God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: ce, label: "Catholic Encyclopedia: Pope Saint Gregory the Great", url: "https://www.newadvent.org/cathen/06780a.htm" }
+  - { id: chant, label: "Catholic Encyclopedia: Gregorian Chant", url: "https://www.newadvent.org/cathen/06779a.htm" }
+  - { id: bede, label: "Saint Bede, Ecclesiastical History of England", url: "https://www.gutenberg.org/cache/epub/38326/pg38326.txt" }
+  - { id: poor, label: "Catechism of the Catholic Church (love for the poor)", url: "https://www.vatican.va/archive/ENG0015/__P8F.HTM" }
+  - { id: singing, label: "Catechism of the Catholic Church (singing and music)", url: "https://www.vatican.va/archive/ENG0015/__P38.HTM" }
+  - { id: mission, label: "Catechism of the Catholic Church (mission)", url: "https://www.vatican.va/archive/ENG0015/__P29.HTM" }
+  - { id: gifts, label: "The Liturgy of the Presanctified Gifts, of Saint Gregory Dialogos", url: "https://www.stvolodymyr.ca/presanctified-gifts" }
+
+claims:
+  - says: "Gregory was prefect of Rome, gave his wealth away, made his house a monastery and became a monk; what we give the poor is theirs."
+    in: [lead-1, quote-1, explain-1, house-q]
+    quotes:
+      - { from: ce, cite: "Catholic Encyclopedia, Gregory", text: "silk and jewels" }
+      - { from: poor, cite: "CCC 2446", text: "When we attend to the needs of those in want, we give them what is theirs" }
+  - says: "He was made pope against his wish and called himself the servant of the servants of God."
+    in: [lead-2, quote-2, explain-2, name-q, teach, goodbye]
+    quotes:
+      - { from: bede, cite: "Bede 1.23", text: "the servant of the servants of God" }
+  - says: "Gregorian chant is named after him; the East remembers him at the Presanctified Liturgy."
+    in: [lead-3, quote-3, explain-3, sing-q]
+    quotes:
+      - { from: singing, cite: "CCC 1156", text: "He who sings prays twice." }
+      - { from: gifts, cite: "The Liturgy of the Presanctified Gifts", text: "Gregory Dialogos, Pope of Rome" }
+    note: "The Presanctified Liturgy bears his name in the East; who wrote it is not known, so the lesson does not say that he wrote it."
+  - says: "The old story of the boys from Britain in the market; he sent Augustine (of Canterbury) and about forty others, who came to King Ethelbert with a silver cross, singing."
+    in: [lead-4, quote-4, explain-4, true-q]
+    quotes:
+      - { from: bede, cite: "Bede 1.25", text: "a silver cross" }
+      - { from: bede, cite: "Bede 1.25", text: "nearly forty men" }
+      - { from: mission, cite: "CCC 849 (Matthew 28:19)", text: "make disciples of all nations" }
+    note: "Bede tells the market story as something people said. This Augustine is not Saint Augustine of Hippo from The Early Church, lesson 7."
