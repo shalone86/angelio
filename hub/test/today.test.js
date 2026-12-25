@@ -15,7 +15,7 @@ test("the hub's copy of today.js is identical to the kit's master (npm run kit-s
 const mem = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), key: (i) => [...m.keys()][i], get length() { return m.size; }, dump: () => Object.fromEntries(m) }; };
 
 // every app's real stage list, through its own js/today.js
-const APPS = Object.keys(TODAY_APPS);
+const APPS = Object.keys(TODAY_APPS).filter((a) => !TRACKS[TODAY_APPS[a].track].ungraded); // (Catechism has its own tests: today-catechism.test.js)
 const mods = {};
 for (const a of APPS) mods[a] = await import(`../../apps/${a}/public/js/today.js`);
 
@@ -187,7 +187,7 @@ test("Math plan for grades with few apps: PreK is Snap only, 4th grade has Regro
   assert.equal(new Set(g5.steps.map((s) => s.app)).size, 3); // three of Regroup, Fractions, Measure, Maps
 });
 test("plans only include apps that have stages for the grade (and can be broken app by app)", () => {
-  for (const track of Object.keys(TRACKS)) for (const g of GRADE_LABELS) {
+  for (const track of ["language", "math"]) for (const g of GRADE_LABELS) {
     const p = pickPlan({ track, grade: g, modules: REAL });
     assert.ok(p, `${track} has a plan for ${g}`);
     assert.ok(p.steps.length >= 3 && p.steps.length <= 5, `${track}/${g}: ${p.steps.length} steps`);

@@ -174,7 +174,8 @@ saints, popes and seasonal extras beyond that are a bonus shelf. Music stays ope
     in secret under communism (a monk, not a priest, so it doesn't sound like church authority). The stops stay one
     list in time order, so the timeline game still runs across all 27. In `workshop/plan/videos.yml`.
   - Watch & Sing gets a new tab for learning the whole Catechism in order. Like Today's Lesson, parents should reach it
-    in one tap from the Watch page, and maybe from the home page too.
+    in one tap from the Watch page, and maybe from the home page too. (First part, Dec 24, 2026: Today's Lesson has a Catechism
+    card, one lesson a day in order.)
   - It also gets its own section, like courses: each section of the Catechism is a course of its own.
   - Supper scenes show big families (at least 2 adults and 4 kids, a different family in each video, sometimes
     grandparents or a priest, monk or nun as a guest): `docs/3d-tricks.md`.
