@@ -6,6 +6,7 @@ import { hostKey, hostPieces, mixRounds } from "../public/js/host-voice.js";
 import { HOST_LINES } from "../public/js/host-lines.js";
 import { HOSTS } from "../public/js/things.js";
 import { LEVELS as LESSONS, makeLevel as make, ROUNDS } from "../public/js/measure.js";
+import { levelScenes, buildScene } from "../public/js/scenes.js";
 import { forVoice } from "../public/js/measure-svg.js";
 const voiceOf = forVoice, roundsFor = () => ROUNDS;
 import { LEAD_INS, PRAISE, TRY_AGAIN } from "../public/js/kit/vary.js";
@@ -30,6 +31,11 @@ test("each host has recorded every question and hint of its rounds, and the prai
   const missing = [];
   for (const l of LESSONS) for (let n = 1; n <= roundsFor(l); n++) for (const q of make(l, n)) for (const t of [q.say ?? q.prompt, q.hint, q.why].filter((x) => typeof x === "string" && x)) for (const s of lines(voiceOf(t))) if (!hostPieces(HOSTS[l.grade], s)) missing.push(`${l.id} ${n}: ${s}`);
   for (const who of Object.values(HOSTS)) for (const t of [...LEAD_INS, ...PRAISE, ...TRY_AGAIN]) for (const s of lines(t)) if (!hostPieces(who, s)) missing.push(`${who}: ${s}`);
+  assert.deepEqual(missing, []);
+});
+test("each host has recorded every caption of its lessons' demos, and every card of the first lessons", () => {
+  const missing = [];
+  for (const l of LESSONS) for (const t of [...levelScenes(l).flatMap((s) => buildScene(s.key, s.q, l).steps.map((x) => x.caption)), ...(l.introCards ?? []).map((c) => c.say)]) for (const s of lines(voiceOf(t))) if (!hostPieces(HOSTS[l.grade], s)) missing.push(`${l.id}: ${s}`);
   assert.deepEqual(missing, []);
 });
 test("a lesson mixes its rounds: every place goes through all of them, nothing is asked twice, and all of it is recorded", () => {

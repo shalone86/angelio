@@ -35,8 +35,16 @@ const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURICom
       for (const t of [q.say || q.instruction, q.questionVoice || q.instruction, give + spoken(q.hintSay || q.hint), WORKED_KINDS.includes(q.kind) ? q.spoken : q.hint, ...(q.clue ? [`Think about ${q.clue}!`] : []), ...tap]) if (t) add(g, spoken(t));
       add(g, q.tryHint || "Not quite! Tap the visual board above to count the beads and try again!");
     }
+    for (const s of M.STAGES) { // the "Watch how" page (js/watch.js) always shows deal 42
+      const q = M.makeStage(s, 42)[0], i = M.lessonIntroFor(s);
+      for (const t of [`${i.title}. ${spoken(q.say || q.instruction)}`, spoken(i.exampleExplain), `${spoken(q.hintSay || q.hint)} The answer is ${spoken(q.answerSay || q.answer)}!`]) add(s.world, t);
+    }
     for (const g of [1, 2, 3]) for (let n = 1; n <= 60; n++) for (const q of sense.makeSenseRound(g, n)) { add(g, q.speak || spoken(q.prompt)); add(g, spoken(q.explain)); }
   } else for (const l of M.STAGES ?? M.LEVELS) for (let n = 1; n <= (M.ROUNDS ?? M.roundsFor(l)); n++) for (const q of (M.makeStage ?? M.makeLevel)(l, n)) for (const t of [q.say ?? q.prompt, q.hint, q.explain, q.why]) if (typeof t === "string") add(l.grade, forVoice ? forVoice(t) : t);
+  if (APP === "measure") { // the lessons' demos run on their own clock, too slow for a play to hear them all: every caption (js/scenes.js), and every card of the first lessons
+    const { levelScenes, buildScene } = await J("scenes.js");
+    for (const l of M.LEVELS) { for (const s of levelScenes(l)) for (const st of buildScene(s.key, s.q, l).steps) add(l.grade, forVoice(st.caption)); for (const c of l.introCards ?? []) add(l.grade, forVoice(c.say)); }
+  }
   const total = () => Object.values(have).reduce((a, s) => a + s.size, 0), start = total(), end = Date.now() + SEC * 1000; let done = 0, unfinished = 0, late = 0, next = Math.floor(Math.random() * plays.length); const errs = new Set();
   const b = await chromium.launch({ channel: "chrome", args: ["--mute-audio"] });
   const inTime = (x, ms) => Promise.race([x, new Promise((_, no) => setTimeout(() => no(new Error("stuck")), ms))]), stuck = {};
