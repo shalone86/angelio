@@ -124,7 +124,7 @@ sections:
   # 2. The voice
   - id: lead-2
     say: >-
-      Sewing and spinning! In those days, there was a long, sad war in France. And one day, when Joan was thirteen, she saw a bright light. She heard the voice of Saint Michael, the angel! He told her that God wanted her to help the king, and save her people. But Joan said,
+      Sewing and spinning! There was a long war in France, and people were sad. And one day, when Joan was thirteen, she saw a bright light. She heard the voice of Saint Michael, the angel! He told her that God wanted her to help the king, and save her people. But Joan said,
     cues:
       - { at: 0, camera: wide, joan-v: stand, mother: stand, father: { walk: father-out, speed: 2.4 }, poor-1: { walk: poor-out, speed: 2.4 } }
       - { at: And one day, mother: { walk: mother-out, speed: 2.4 }, joan-v: stand }
@@ -265,7 +265,7 @@ sections:
   # 6. Heaven, and today
   - id: heaven
     say: >-
-      God! And now, Saint Joan is with Jesus in heaven. Saint Michael is there, and Saint Catherine is there, and everyone is happy! Today, many churches have a statue of Saint Joan, with her banner.
+      God! And now, Saint Joan is with Jesus in heaven. Saint Michael and Saint Catherine are there! Today, many churches have a statue of Saint Joan, with her banner.
     cues:
       - { at: 0, go: heaven, camera: wide, joan-h: pray }
       - { at: Today many churches, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
