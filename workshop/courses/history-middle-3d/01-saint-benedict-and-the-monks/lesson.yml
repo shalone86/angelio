@@ -2,7 +2,7 @@
 # door and guest room, the small house on the night of the rain, and monks and nuns of today, West and East. The guest is an Irish monk who copies a Bible. Computer voices.
 title: "Saint Benedict and the Monks"
 slug: saint-benedict-and-the-monks
-status: draft
+status: reviewed
 course: history-middle-3d
 number: 1
 excerpt: >-
@@ -23,15 +23,16 @@ music:
 thumb:
   bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
   lead: "Saint Benedict"
-  title: "and the Monks"
+  title: "and His Sister"
   cam: [0.0, 0.06, 1.0]
   zoom: 1.45
   lower: 20
   hero:
-    - { kit: cave-window, scale: 1.1, pos: [0, -0.35, -1.5] }
-    - { figure: saint-benedict-young-idle, size: 1.9, pos: [-0.66, 0, 0.1], face: 0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
-    - { kit: thumb-halo, v: 0.2375, pos: [-0.66, 0, 0.1], face: 0.1 }
-    - { kit: bell-basket, scale: 1.9, pos: [0.85, 0.4, 0.4], face: -0.15 }
+    - { kit: rain-window, scale: 1.1, pos: [0, -0.35, -1.5] }
+    - { figure: saint-scholastica-plain-idle, recolor: { "#eeeeee": "#b8bec8" }, size: 1.75, pos: [-0.85, 0, 0.1], face: 0.35, look: { eyes: "#2a1a10", skin: "#d8a878" } }
+    - { kit: thumb-halo, v: 0.21875, pos: [-0.85, 0, 0.1], face: 0.1 }
+    - { figure: saint-benedict-plain-idle, size: 1.75, pos: [0.85, 0, 0.1], face: -0.35, look: { hair: "#e8e5de", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { kit: thumb-halo, v: 0.21875, pos: [0.85, 0, 0.1], face: -0.1 }
 
 stage:
   set: grandpas-study
