@@ -197,8 +197,8 @@ try {
   } else if (done.length >= Object.keys(TRACKS).length) {
     line.textContent = "✔ All done for today! See you tomorrow.";
   } else if (done.length) {
-    const other = Object.keys(TRACKS).find((t) => !done.includes(t));
-    line.textContent = `✔ ${TRACKS[done[0]].title} done today · ${TRACKS[other].title} is waiting`;
+    const names = (on) => Object.keys(TRACKS).filter((t) => done.includes(t) === on).map((t) => TRACKS[t].title);
+    line.textContent = `✔ ${names(true).join(" and ")} done today · ${names(false).join(" and ")} ${names(false).length > 1 ? "are" : "is"} waiting`;
   }
 } catch { /* no storage: the usual words stay */ }
 

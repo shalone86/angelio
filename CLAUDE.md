@@ -41,6 +41,9 @@
   the master; `apps/watch/public/js/` has a tested copy, drawn by `scene-draw.js`/`scene-hero.js`). Each is on his Drawings checklist (group
   "Watch & Sing course scenes", slug `course-<id>`) with a .vox download; his upload with that slug wins. His own characters may stand in
   (`SCENE_PEOPLE`: wanted slug + stand-ins he already has). New characters follow Voxel art below. No scene for a course: blurred first-lesson poster.
+- **Catechism in Today's Lesson** (Dec 24, 2026, his ask): a third card (angelio.org/today/), one Watch & Sing 3D lesson a day, no grades. All its rules
+  are in `apps/watch/public/js/today.js`: the season's lessons first (the Studio's season boxes decide), then What We Believe, Sacraments, How We Live,
+  How We Pray. Done when watched through with its questions; skipping isn't enough. Tests: `hub/test/today-catechism.test.js`.
 - **Saints section** (Dec 23, 2026, his ask): Watch & Sing has a Saints shelf and page (`#/saints`, `apps/watch/public/js/saints.js`). Each story group
   is a course with an id starting `saints-` and a title starting "Saints:"; a new group shows up there by itself.
 - **Trip mode** (Dec 2026, angelio.org/trip/): one button saves every app offline. Each app's `sw.js` ASSETS must list every file

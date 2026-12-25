@@ -3,6 +3,7 @@
 // on forever and a "Done today" Reading card showed steps that weren't ticked.)
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { register } from "node:module";
 import {
   TODAY_APPS, savePlan, markStepDone, recordDone, doneToday, readSaved, pickPlan, stepKey, dateKey, startPlan, todayNext, todayAdvance, PLAN_KEY,
@@ -112,6 +113,7 @@ register("data:text/javascript," + encodeURIComponent(`
     return next(spec, ctx);
   }`));
 
+const LIBRARY = JSON.parse(fs.readFileSync(new URL("../../apps/watch/public/data/library.json", import.meta.url), "utf8"));
 let loads = 0;
 async function page(store, search = "") {
   const app = { innerHTML: "", querySelectorAll: () => [], querySelector: () => ({}) };
@@ -119,7 +121,7 @@ async function page(store, search = "") {
   globalThis.localStorage = store;
   globalThis.sessionStorage = mem();
   globalThis.location = { search, href: "", replace() {} };
-  globalThis.fetch = async () => ({ ok: false });
+  globalThis.fetch = async (u) => (String(u).endsWith("/data/library.json") ? { ok: true, json: async () => LIBRARY } : { ok: false });
   globalThis.speechSynthesis = { cancel() {}, speak(u) { u.onend?.(); } };
   globalThis.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
   await import(`../public/today/today-page.js?n=${++loads}`);
@@ -139,17 +141,31 @@ test("the page: Math done shows ticks and All done, no Start; Language still has
   assert.doesNotMatch(math, /data-start/, "no way to start more math today");
   assert.equal((math.match(/<li class="done"/g) ?? []).length, plan.steps.length, "every step ticked");
   assert.match(cardOf(html, "language"), /data-start="language"/);
-  assert.doesNotMatch(html, /class="day-done"/, "the day isn't done until Language is too");
+  assert.match(cardOf(html, "catechism"), /data-start="catechism"/);
+  assert.doesNotMatch(html, /class="day-done"/, "the day isn't done until the others are too");
 });
 
-test("the page: both done, a big All done for today at the top and no Start anywhere", async () => {
+/** Watch the day's Catechism lesson the way Watch & Sing records it, and take the sticker. */
+function watchToday(store) {
+  modules.watch.useLibrary(LIBRARY);
+  const plan = pickPlan({ track: "catechism", grade: "1", date: today, modules, saved: readSaves(["watch"], store) });
+  savePlan(store, plan, { now: 1000 });
+  store.setItem("watch:v1", JSON.stringify({ settings: { watched: { [plan.steps[0].stage]: 2000 } } }));
+  markStepDone(store, "catechism", plan.steps[0]);
+  recordDone(store, "catechism");
+  return plan;
+}
+test("the page: all three done, a big All done for today at the top and no Start anywhere", async () => {
   const store = mem();
   store.setItem("today:v1", JSON.stringify({ grade: "1" }));
   playThrough(store, "math", "1"); recordDone(store, "math");
   playThrough(store, "language", "1"); recordDone(store, "language");
+  assert.doesNotMatch(await page(store), /class="day-done"/, "Catechism is still waiting");
+  const plan = watchToday(store);
   const html = await page(store);
   assert.match(html, /class="day-done"/);
-  assert.match(html, /You did Language and Math\. See you tomorrow!/);
+  assert.match(html, /You did Language, Math and Catechism\. See you tomorrow!/);
+  assert.ok(cardOf(html, "catechism").includes(plan.steps[0].title.replace(/'/g, "&#39;")), "the lesson they watched stays on the card, never the next one");
   assert.doesNotMatch(html, /data-start|data-sticker/);
   assert.equal((cardOf(html, "language").match(/<li class="done"/g) ?? []).length, readSaved("language", store).steps.length);
 });
@@ -175,4 +191,38 @@ test("the page: ?go=math jumps straight into the first Math stage instead of sho
   await page(store, "?go=math");
   assert.match(globalThis.location.href, /^\/[a-z]+\/#\/play\//, "navigates straight into a Math stage");
   assert.ok(readSaved("math", store), "Math plan was started and saved");
+});
+
+test("the page: ?go=catechism opens the day's lesson in Watch & Sing; the done page offers what's left, then says all three are done", async () => {
+  const store = mem();
+  store.setItem("today:v1", JSON.stringify({ grade: "1" }));
+  await page(store, "?go=catechism");
+  assert.match(globalThis.location.href, /^\/watch\/#\/lesson\/[\w-]+$/);
+  assert.equal(readSaved("catechism", store).steps.length, 1);
+  store.removeItem("today:v1"); store.setItem("today:v1", JSON.stringify({ grade: "1" }));
+  watchToday(store);
+  let html = await page(store, "?done=1&track=catechism");
+  assert.match(html, /✝️ Catechism/);
+  assert.match(html, /href="\/today\/\?go=language"/);
+  assert.match(html, /href="\/today\/\?go=math"/);
+  assert.doesNotMatch(html, /go=catechism|all done/);
+  recordDone(store, "language"); recordDone(store, "math");
+  html = await page(store, "?done=1&track=math");
+  assert.match(html, /Language, Math and Catechism are all done\. See you tomorrow!/);
+  assert.doesNotMatch(html, /data-go-other/);
+});
+
+test("the page: with no library (offline, never saved) Language and Math still work and can finish the day", async () => {
+  const store = mem(), lib = LIBRARY.lessons;
+  store.setItem("today:v1", JSON.stringify({ grade: "1" }));
+  LIBRARY.lessons = []; modules.watch.useLibrary(LIBRARY);
+  try {
+    // (the module's library is already loaded in this process: emptied here to stand in for one that never came)
+    const html = await page(store);
+    assert.match(cardOf(html, "catechism"), /needs the internet right now/);
+    assert.doesNotMatch(cardOf(html, "catechism"), /data-start/);
+    assert.match(cardOf(html, "math"), /data-start="math"/);
+    recordDone(store, "math"); recordDone(store, "language");
+    assert.match(await page(store), /class="day-done"/);
+  } finally { LIBRARY.lessons = lib; modules.watch.useLibrary(LIBRARY); }
 });
