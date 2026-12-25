@@ -302,3 +302,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **"Byzantine" is said "biz-en-teen"**, never "B-eye-zentine": if a voice says it wrong, `respell: { Byzantine: Bizenteen }` (his note, Dec 24).
 - **The same room twice needs another view**: the same camera with other people in it looks like a jump. Come in close, then ease out (his note, Dec 24).
 - **A sleeve is one color from shoulder to hand**, or it changes color when he breathes (his note, Dec 24).
+- **"…, too." at the end of a line leaves an odd gap** before "too": write it another way ("with them"). A spoken list with commas also gets gaps; "a castle or on a ship or in a cave" flows (his note, Dec 25).
+- **If the recorder says an ending is cut off, change the words**, don't take the least bad one: a short last word ("ride!", "angry?") is the usual cause (his note, Dec 25).
+- **A thing laid down needs its own clear floor**: a crown is 5 voxels wide, so measure it against the pedestal (his note, Dec 25).

@@ -17,7 +17,7 @@ voice:
   respell: { Kyiv: Keev }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     theodosius: { speaker: "qwen:saint-andrew", speed: 0.92 }
-    driver: { speaker: "qwen:saint-james", speed: 1.0 }
+    driver: { speaker: "qwen:saint-lawrence", speed: 0.95 }
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
 music:
   song: holy-god
@@ -129,7 +129,7 @@ sections:
   # 2. The cave
   - id: lead-2
     say: >-
-      The holy books! Near Kyiv, there lived a holy man, named Anthony. And do you know where he lived? In a cave! It was quiet there, and he could pray. Theodosius asked if he could stay. So Anthony blessed him, and Theodosius became a monk. More and more men came to pray in the caves, too. So people called it the Monastery of the Caves.
+      The holy books! Near Kyiv, there lived a holy man, named Anthony. And do you know where he lived? In a cave! It was quiet there, and he could pray. Theodosius asked if he could stay. So Anthony blessed him, and Theodosius became a monk. More and more men came to pray in the caves with them. So people called it the Monastery of the Caves.
     cues:
       - { at: 0, go: cave, camera: wide, anthony: pray-standing }
       - { at: It was quiet, theo-y: { walk: theodosius, speed: 1.1 } }
@@ -140,14 +140,14 @@ sections:
       - { at: So people called, m-1: pray-standing, m-2: hands-back, m-3: pray-standing }
 
   - id: cave-q
-    say: "Where did holy Anthony live? In a castle, on a ship, or in a cave?"
+    say: "Did holy Anthony live in a castle or on a ship or in a cave?"
     ask:
       choose:
         - { text: "In a castle", say: "In a castle" }
         - { text: "On a ship", say: "on a ship" }
         - { text: "In a cave", say: "in a cave" }
       answer: 3
-      recap: { say: "Where did holy Anthony live? In a castle, on a ship, or in a cave?", q: "Where did holy Anthony live?" }
+      recap: { say: "Did holy Anthony live in a castle or on a ship or in a cave?", q: "Where did holy Anthony live?" }
     cues: []
 
   # 3. The hard jobs
@@ -179,13 +179,13 @@ sections:
   # 4. The rude driver
   - id: lead-4
     say: >-
-      The hard jobs! One day, Theodosius was going home from a visit to the prince. He had a cart, and a driver. The driver saw his old clothes, and he did not know who he was. So he was very rude! He said, You monks rest all day, but I have to work! You drive, and let me ride! Was Theodosius angry? No! He just climbed up, and he drove the horse. And the driver took a nap.
+      The hard jobs! One day, Theodosius was going home from a visit to the prince. He had a cart, and a driver. The driver saw his old clothes, and he did not know who he was. So he was very rude! He said, You monks rest all day, but I have to work! You drive the horse, and let me ride in the cart! But Theodosius did not get angry. He just climbed up, and he drove the horse. And the driver took a nap.
     voices: { "You monks": driver, "You drive": driver }
     cues:
       - { at: 0, go: road, camera: wide, theo-s: hands-back, driver-s: stand }
       - { at: The driver saw, camera: talk, driver-s: arms-crossed }
       - { at: He said You, driver-s: { pose: point, eyes: angry } }
-      - { at: Was Theodosius angry, theo-s: pray-standing }
+      - { at: But Theodosius did, theo-s: pray-standing }
       - { at: He just climbed, camera: wide, hide: [theo-s, driver-s], show: [theo-d, driver-d], driver-d: { eyes: closed } }
       - { at: and he drove, theo-d: { walk: driver, speed: 0.3 }, driver-d: { walk: guest, speed: 0.3 } }
 

@@ -37,7 +37,7 @@ The home row stays one long row in order. The Saints page has three sections, ea
 
 ## Knights, Friars and Queens, first three: Clare, Theodosius of the Kyiv Caves, Elizabeth of Hungary (started Dec 24, 2026)
 
-**Status:** drafts, waiting for his notes; nothing sent. Course `saints-knights-3d`, shelf color blue over gold.
+**Status (Dec 25):** drafts; his notes on Clare (2), Theodosius (2) and Elizabeth (1) are fixed, waiting for his OK; nothing sent. Course `saints-knights-3d`, shelf color blue over gold.
 
 **New:** kit `knights-friars` (sets `assisi-square`, `portiuncula`, `damiano-garden`, `damiano-night`, `clare-today`, `kyiv-cave`, `caves-yard` with `feast: true`, `kyiv-road`, `wartburg-road`, `elizabeth-church`, `elizabeth-hospital`, `elizabeth-today`; props `assisi-house`, `rus-cart`, `wood-pile`, `hand-mill`, `flour-sack`, `wartburg-castle`, `night-window`, `apron-roses`, `feast-bread`, `gold-monstrance`), figure `saint-theodosius-idle`, icon `icon-saint-theodosius`, `pews: false` for `farmer-chapel` and `latin-church`, `hold-low` for short sleeves.
 

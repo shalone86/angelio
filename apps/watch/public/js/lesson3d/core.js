@@ -872,11 +872,12 @@
         if (p?.hand) { p.group.updateMatrixWorld(true); p.hand.getWorldPosition(out); return out.add(cC.set(0, V * 0.3, V * 1.9).applyQuaternion(p.group.getWorldQuaternion(new THREE.Quaternion()))); }
         return m ? out.set(...m.pos) : out.copy(cA);
       };
+      const facing = (w) => (!cast[w] && a.marks?.[w]?.face != null ? new THREE.Quaternion().setFromEuler(new THREE.Euler(0, a.marks[w].face, 0)) : cG.clone());   // laid down: turned the way its mark faces
       if (on && was) gold.position.copy(cA);
       else if (on || was) {                                              // between his head and somewhere else: straight up first (or down last), and in front of his face in between
         const go = on ? 1 - smooth(u / 0.9) : smooth((u - 1.15) / 0.95), lift = on ? 1 - smooth((u - 0.85) / 0.35) : smooth((u - 0.5) / 0.65), arc = Math.sin(go * Math.PI);
         spot(on ? from : now, cB); cA.y += lift * V * 1.6; gold.position.lerpVectors(cA, cB, go).add(cC.set(0, arc * V * (on ? 2.6 : 1), arc * V * 3).applyQuaternion(cG)); cQ.slerp(cG, go);
-      } else { const go = smooth(u / 0.9); spot(now, cB); spot(from === "none" ? now : from, cA); gold.position.lerpVectors(cA, cB, go); gold.position.y += Math.sin(go * Math.PI) * V * 1.2; cQ.copy(cG); }
+      } else { const go = smooth(u / 0.9); spot(now, cB); spot(from === "none" ? now : from, cA); gold.position.lerpVectors(cA, cB, go); gold.position.y += Math.sin(go * Math.PI) * V * 1.2; cQ.copy(facing(from === "none" ? now : from)).slerp(facing(now), go); }
       gold.quaternion.copy(cQ); if (gold.parent) gold.parent.worldToLocal(gold.position);
     }
 
