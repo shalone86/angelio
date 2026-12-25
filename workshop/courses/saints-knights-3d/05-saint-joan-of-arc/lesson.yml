@@ -103,12 +103,12 @@ sections:
   # 1. The girl from the village
   - id: lead-1
     say: >-
-      Long ago, in a little village in France, there lived a girl named Joan. She could not read or write. But she was very good at sewing and spinning! She loved to pray in the church. And she loved to help the poor.
+      Long ago, in a little village in France, there lived a girl named Joan. She could not read or write. But she was very good at sewing and spinning! She loved to pray, and she loved to help the poor.
     cues:
       - { at: 0, camera: wide, card: none, mother: hands-back, father: hands-back }
       - { at: But she was, camera: near, joan-v: hold-low }
       - { at: She loved to, joan-v: pray-standing }
-      - { at: And she loved, camera: wide, joan-v: hold-out, poor-1: hold-wide }
+      - { at: and she loved, camera: wide, joan-v: hold-out, poor-1: hold-wide }
 
   - id: village-q
     say: "What was Joan very good at? Sewing and spinning, fishing in the sea, or racing horses?"
@@ -124,12 +124,12 @@ sections:
   # 2. The voice
   - id: lead-2
     say: >-
-      Sewing and spinning! In those days, there was a long, sad war in France. And one day, when Joan was thirteen, she saw a bright light. She heard a voice! Later, she knew who it was. It was Saint Michael, the angel! He told her that God wanted her to help the king, and save her people. But Joan said,
+      Sewing and spinning! In those days, there was a long, sad war in France. And one day, when Joan was thirteen, she saw a bright light. She heard the voice of Saint Michael, the angel! He told her that God wanted her to help the king, and save her people. But Joan said,
     cues:
       - { at: 0, camera: wide, joan-v: stand, mother: stand, father: { walk: father-out, speed: 2.4 }, poor-1: { walk: poor-out, speed: 2.4 } }
       - { at: And one day, mother: { walk: mother-out, speed: 2.4 }, joan-v: stand }
       - { at: she saw a, light: voice.light, joan-v: { walk: joan-look, speed: 0.5 } }
-      - { at: It was Saint, camera: near, show: michael-v }
+      - { at: She heard the, camera: near, show: michael-v }
       - { at: He told her, joan-v: pray-standing }
       - { at: But Joan said, joan-v: hold-wide }
 
@@ -165,7 +165,7 @@ sections:
   # 3. The hidden king
   - id: lead-3
     say: >-
-      Saint Michael the angel! So Joan said yes to God. She went on a long journey to find the king. Now, the king wanted to test her. So he took off his crown, and he hid with his people! Another man stood by the throne. But Joan walked right past him. She went straight to the real king, and she bowed. She had never seen him before! How did she know?
+      Saint Michael the angel! So Joan said yes to God. She went on a long journey to find the king. Now, the king wanted to test her. So he took off his crown, and he hid with his people! Another man stood by the throne. But Joan walked right past him. She went straight to the real king, and she bowed. She had never seen him before!
     cues:
       - { at: 0, camera: near }
       - { at: She went on, go: hall, camera: wide, lord-1: hands-back, lord-2: arms-crossed, lady-1: stand, lady-2: hands-back }
@@ -190,7 +190,7 @@ sections:
   # 4. The banner
   - id: lead-4
     say: >-
-      He hid with his people! The king believed her. Joan put on shining armor, and she rode with the soldiers to a city named Orleans. She told them to pray, and to go to confession. And she carried a big white banner. She put two holy names on it!
+      He hid with his people! The king believed her. Joan put on shining armor, and she rode with the soldiers to a city named Orleans. She told them all to pray. And she carried a big white banner. She put two holy names on it!
     cues:
       - { at: 0, go: hall, camera: wide, joan-c: stand, king-c: stand }
       - { at: Joan put on, go: city, camera: wide, kn-1: hands-back, kn-3: hands-back, kn-6: hands-back }
@@ -227,7 +227,7 @@ sections:
   # 5. God first
   - id: lead-5
     say: >-
-      But the war was not over. Joan was caught, and she was put in prison. The judges were not fair to her. They wanted her to say that her voices were a lie. But Joan loved God most of all. She said,
+      But the war was not over. Joan was caught, and she was put in prison. The judges were not fair to her. But Joan loved God most of all. She said,
     cues:
       - { at: 0, go: cell, camera: wide, joan-p: { eyes: sad } }
       - { at: The judges were, camera: near }
@@ -244,7 +244,7 @@ sections:
 
   - id: explain-5
     say: >-
-      Joan was only nineteen when she died. A priest held up a cross for her to see. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, the judges were wrong! Joan was good and true.
+      Joan was only nineteen when she died. A priest held up a cross for her to see. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!
     cues:
       - { at: 0, camera: wide, friar: { walk: friar, speed: 2.2 } }
       - { at: A priest held, camera: near, holds: { cross: friar }, friar: hold-out }
@@ -265,11 +265,11 @@ sections:
   # 6. Heaven, and today
   - id: heaven
     say: >-
-      God! And now, Saint Joan is with Jesus in heaven. Saint Michael is there, and Saint Catherine is there, and everyone is happy! Today, children all over the world know her name. And many churches have a statue of Saint Joan, with her banner.
+      God! And now, Saint Joan is with Jesus in heaven. Saint Michael is there, and Saint Catherine is there, and everyone is happy! Today, many churches have a statue of Saint Joan, with her banner.
     cues:
       - { at: 0, go: heaven, camera: wide, joan-h: pray }
-      - { at: Today children all, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
-      - { at: And many churches, dad-t: point, kid-1: stand, kid-2: hold-wide }
+      - { at: Today many churches, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: with her banner, dad-t: point, kid-1: stand, kid-2: hold-wide }
 
   - id: remember
     say: Let's remember! Five quick questions.
@@ -279,10 +279,10 @@ sections:
 
   - id: goodbye
     say: >-
-      Great remembering! Saint Joan's feast is May 30. Joan was not rich, and she was not strong. But she said yes to God! You can say yes to God today. Say your prayers. Tell the truth. Be brave! Saint Joan, pray for us!
+      Great remembering! Saint Joan's feast is May 30. Joan said yes to God, and you can say yes to God today! Say your prayers. Tell the truth. Be brave! Saint Joan, pray for us!
     cues:
       - { at: 0, camera: wide, kid-1: stand, kid-2: stand, gran-t: stand, dad-t: hands-back }
-      - { at: But she said, mom-t: hold-wide }
+      - { at: and you can, mom-t: hold-wide }
       - { at: Say your prayers, kid-1: pray-standing, kid-2: pray-standing }
       - { at: Be brave, kid-1: hold-wide, kid-2: hands-back }
       - { at: Saint Joan pray, kid-1: wave, kid-2: wave, dad-t: wave, mom-t: stand }
@@ -309,7 +309,7 @@ claims:
     in: [lead-3, king-q]
     quotes:
       - { from: ce, cite: "St. Joan of Arc", text: "the king had disguised himself, but she at once saluted him without hesitation amidst a group of attendants" }
-  - says: "Her banner had the names of Jesus and Mary."
+  - says: "Her banner had the names of Jesus and the Virgin Mary."
     in: [lead-4, banner-tap, explain-4]
     quotes:
       - { from: ce, cite: "St. Joan of Arc", text: "a standard bearing the words Jesus, Maria" }
