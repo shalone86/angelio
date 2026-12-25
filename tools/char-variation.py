@@ -1613,6 +1613,10 @@ def saints_match_extra(kind):
             out.append([(x, y, z, ("#e3b341" if z == top else "#f4efe2") if c == HAIR else "#2a4f8f" if c in (DRESS, SHOES) else "#e3b341" if c == BELT else c)
                         for x, y, z, c in f if c != INSIDE])
         return h, k, p, out
+    if kind == "theodosius":  # St. Theodosius of the Kyiv Caves: an old brown robe with patches, a rope belt, a monk's little cap
+        h, k, p, fs = with_hat(lambda: monk("#4a3a2e", None, "#c8b48a", True), "skufia")
+        patch = {(2, 0): "#8a7050", (4, 0): "#6a5a72", (2, 1): "#8a7050"}
+        return h, k, p, [[(x, y, z, patch.get((x, z), c) if c == "#4a3a2e" and y <= 3 else c) for x, y, z, c in f] for f in fs]
     if kind == "macrina":
         h, k, p, fs = nun("#1c1c22", "#1c1c22", "#1c1c22", "#111111")
         return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#e3b341", (0, 2, 2): "#e3b341", (0, 1, 1): "#c8262f"})
@@ -2377,7 +2381,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"saint-{k}-idle": (lambda k=k: saints_match_extra(k)) for k in (
               "peter", "paul", "andrew", "john", "james", "thomas",
               "augustine", "clement", "ignatius", "perpetua", "agnes", "helena",
-              "nicholas", "vladimir", "olga", "macrina", "paraskevi",
+              "nicholas", "vladimir", "olga", "macrina", "paraskevi", "theodosius",
               "francis", "patrick", "joan", "catherine",
               "john-paul-ii", "kolbe", "therese", "teresa-calcutta", "bakhita",
               "george", "kateri")},
@@ -3540,6 +3544,22 @@ def king_riding():
 
 
 MAKERS["king-riding-idle"] = king_riding
+
+
+def _sitting(poses, file, paint=lambda f: f):
+    """One of his sitting poses as a figure of its own, with the bob (the head a block lower), for someone riding in a cart."""
+    f = paint([v for v in poses[5] if v[3] != INSIDE])
+    chin = head_at(f)[0] - 3
+    low = {(x, y, z): c for x, y, z, c in f if z < chin}
+    low.update({(x, y, z - 1): c for x, y, z, c in f if z >= chin})
+    h, k, p, _ = read(file)
+    return h, k, p, [f, [(*q, c) for q, c in low.items()]]
+
+
+# The two in the cart of Saint Theodosius (Dec 24, 2026): the saint in his patched robe, and a man in any colors
+MAKERS["saint-theodosius-riding-idle"] = lambda: _sitting(man_beard_poses()[3], "man-beard-idle", lambda f: put_hat([[
+    (x, y, z, {(2, 0): "#8a7050", (4, 0): "#6a5a72"}.get((x, z), "#4a3a2e") if c in (SHIRT, SHOES) else c) for x, y, z, c in f]], "skufia")[0])
+MAKERS["man-riding-idle"] = lambda: _sitting(read("man-poses")[3], "man-idle")
 
 # Every crown is metal (his ask, Dec 24, 2026: "all crowns in all videos should have the armor shine"): the gold on these
 # heads becomes the gold of METALS in core.js, which shines. Belts and trim keep their cloth gold.

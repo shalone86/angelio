@@ -23,6 +23,9 @@ import { todayNext, todayAdvance, todayMarkDone, confirmLeave } from "./kit/toda
 import { whenQuiet } from "./kit/tts.js";
 import { wireAgain, BACK_LABEL } from "./kit/lesson.js";
 import { WORKED_KINDS } from "./tables.js";
+import { hostPic } from "./things.js";
+import { hostReads, mixRounds } from "./host-voice.js";
+import { SET_ROUNDS } from "./doubles.js";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -50,8 +53,9 @@ export class Game {
     this.stage = stage;
     this.mount = mount;
     this.onExit = onExit;
+    hostReads(stage.world); // this grade's animal reads
     const seen = S.seenQuestions(stage.id);
-    this.questions = makeStage(stage, Date.now() & 0xffff, seen);
+    this.questions = SET_ROUNDS[stage.id] ? mixRounds(stage.id, SET_ROUNDS[stage.id], (n) => makeStage(stage, n)) : makeStage(stage, Date.now() & 0xffff, seen);
     S.rememberQuestions(
       stage.id,
       this.questions.map((q) => q._key).filter(Boolean)
@@ -192,7 +196,7 @@ export class Game {
     const card = el("div", { class: "onboarding-card" }, [
       el("div", { class: "onboarding-head" }, [
         el("div", { class: "onboarding-title-wrap" }, [
-          el("span", { class: "onboarding-emoji", text: this.stage.emoji }),
+          el("span", { class: "onboarding-emoji", html: hostPic(this.stage.world) }),
           el("div", {}, [
             el("div", { class: "onboarding-kicker", text: "How It Works" }),
             el("h2", { class: "onboarding-title-text", text: intro.title }),
@@ -266,7 +270,7 @@ export class Game {
     this.feedbackBanner.innerHTML = "";
 
     this.promptCard.innerHTML = `
-      <div class="prompt-mode">${this.stage.emoji} ${this.stage.title}</div>
+      <div class="prompt-mode">${hostPic(this.stage.world)} ${this.stage.title}</div>
       <div class="prompt-instruction">${q.instruction}</div>
     `;
 

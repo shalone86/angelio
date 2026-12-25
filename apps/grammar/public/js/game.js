@@ -1,6 +1,7 @@
 // Game runner: plays one stage of 5 questions step by step.
 // Manages lesson onboarding, question lifecycles, drag-and-drop, tap-to-swap, feedback, stars, and progression.
 
+import { lessonPic } from "./things.js";
 import {
   makeStage,
   lessonIntroFor,
@@ -204,7 +205,7 @@ export class Game {
     host.innerHTML = `
       <div class="onboarding-card">
         <div class="onboarding-header">
-          <span class="onboarding-badge">${intro.badgeHtml}</span>
+          <span class="onboarding-badge">${lessonPic(intro.badgeHtml)}</span>
           <div style="flex: 1;">
             <div class="onboarding-kicker">How It Works</div>
             <h2 class="onboarding-title">${esc(intro.title)}</h2>
@@ -523,7 +524,7 @@ export class Game {
     } else if (q.subMode === "irregular-story") {
       // Two picture panels: Today (sun) and Yesterday (moon). One has a blank; tap a panel to hear it.
       const panel = (day, tag, icon, line) => `
-        <button type="button" class="story-panel ${day}" data-say-panel="${day}" aria-label="${tag}. ${esc(line.replace("___", "what word?"))}">
+        <button type="button" data-pics class="story-panel ${day}" data-say-panel="${day}" aria-label="${tag}. ${esc(line.replace("___", "what word?"))}">
           <span class="story-tag"><span class="story-icon" aria-hidden="true">${icon}</span>${tag}</span>
           <span class="story-pic" aria-hidden="true">${q.emoji}</span>
           <span class="story-line">${esc(line).replace("___", `<span class="story-blank" data-story-blank>?</span>`)}</span>

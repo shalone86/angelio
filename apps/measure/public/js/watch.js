@@ -3,6 +3,8 @@
 // a pointing finger that glides and taps, and captions that are read aloud. It plays each scene once, then stops on
 // the last picture and waits (Replay plays it again). It used to loop like a GIF, and a kid could sit through the
 // same walkthrough over and over without ever starting the lesson (Dec 2026).
+import { hostPic } from "./things.js";
+import { hostReads } from "./host-voice.js";
 import { levelById, LEVELS } from "./measure.js";
 import { levelScenes, buildScene, sceneKey, SCENE_TITLES, evalStep, endOfStep, plainTarget, tapTimes, stepAnimMs } from "./scenes.js";
 import { speak as speakRaw, stop, isVoiceActive, whenQuiet } from "./kit/tts.js";
@@ -247,6 +249,7 @@ export { sceneKey, SCENE_TITLES, levelScenes };
 export function viewWatch(app, id) {
   document.body.classList.remove("in-game");
   const level = levelById(id) || LEVELS[0];
+  hostReads(level.grade);
   const lIdx = LEVELS.findIndex((x) => x.id === level.id);
   const next = LEVELS[lIdx + 1];
 
@@ -254,7 +257,7 @@ export function viewWatch(app, id) {
     <section class="watch-screen">
       <div class="watch-top">
         <a class="btn small" href="#/">← Home</a>
-        <span class="watch-tag">${esc(level.emoji)} ${esc(level.title)}</span>
+        <span class="watch-tag">${hostPic(level.grade)} ${esc(level.title)}</span>
         <a class="btn primary" href="#/play/${esc(level.id)}/go">▶ Try It Myself!</a>
       </div>
       <div class="card watch-card">

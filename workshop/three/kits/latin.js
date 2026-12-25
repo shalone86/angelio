@@ -363,8 +363,8 @@
     add(credenceVox(!!opts.gifts), 1.35, P, -3.1, -0.3, 0.032);
     // `gifts: true`: the chalice and the paten with the host on the altar, in front of the priest (his note, Dec 22)
     if (opts.gifts) add(giftsVox(), 0, P + 0.65, -2.6, 0, 0.015);
-    // pews in the nave, an aisle down the middle
-    for (const z of [0.2, 1.3, 2.4]) for (const sx of [-1, 1]) { box(1.9, 0.08, 0.45, "#8a5a32", sx * 1.35, 0.45, z); box(1.9, 0.5, 0.07, "#7a4e2c", sx * 1.35, 0.72, z + 0.22); for (const e of [-1, 1]) box(0.07, 0.45, 0.45, "#6a4024", sx * 1.35 + e * 0.92, 0.22, z); }
+    // pews in the nave, an aisle down the middle (`pews: false` leaves the floor open)
+    if (opts.pews !== false) for (const z of [0.2, 1.3, 2.4]) for (const sx of [-1, 1]) { box(1.9, 0.08, 0.45, "#8a5a32", sx * 1.35, 0.45, z); box(1.9, 0.5, 0.07, "#7a4e2c", sx * 1.35, 0.72, z + 0.22); for (const e of [-1, 1]) box(0.07, 0.45, 0.45, "#6a4024", sx * 1.35 + e * 0.92, 0.22, z); }
     // ── by the doors: Mary (left as you face the altar) and Jesus (right), painted statues on stone pedestals, each with the
     // Diorama's candle rack in front (his note, Dec 22: "make a Jesus statue and put it in the back … along with this Mary one").
     const racks = [], NZ = dz - 0.22, SV = 0.021, SY = 0.84;                        // SY: the top of the pedestal, above the candles

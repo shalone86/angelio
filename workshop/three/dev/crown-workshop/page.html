@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Crown workshop</title>
+<meta name="claude:search" content="A workshop for comparing ways a king or queen can take a crown off and still have normal hair, on 3D voxel people. Take the crown off and on, turn the figure, look from above, then save a pick or a note.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e4a52;--deep:#093940;--ink:#fdf8ea;--soft:#c3dedc;--pop:#ffe08a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:34px;line-height:1.05;margin:0 0 6px;font-weight:600}h2{font-size:24px;margin:32px 0 10px;font-weight:600}p{margin:0 0 14px;color:var(--soft);max-width:62ch}
+canvas{display:block;width:100%;border-radius:16px;background:var(--deep)}
+.top{display:grid;gap:18px}#big{aspect-ratio:4/3;touch-action:pan-y;cursor:grab}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:inherit;font-weight:500;color:var(--ink);background:#1a626b;border:0;border-radius:22px;min-height:44px;padding:8px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--pop);color:#3a2a08}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:var(--pop);color:#3a2a08}
+#name{font-size:26px;font-weight:600;margin:0;color:var(--ink)}
+label{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px;min-height:44px}input[type=range]{width:100%;accent-color:var(--pop);height:32px}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--deep);border:2px solid #2d7680;border-radius:14px;padding:10px 12px;min-height:76px;margin:6px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{padding:0 0 10px;border-radius:18px;background:var(--deep);text-align:center;overflow:hidden}.tile canvas{border-radius:0;aspect-ratio:1;margin-bottom:8px}.tile[aria-pressed=true]{background:var(--pop)}
+#saved{list-style:none;padding:0;margin:0}#saved li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2d7680;overflow-wrap:anywhere}
+#msg{min-height:26px;color:var(--pop);margin:6px 0 0}
+@media(min-width:840px){.top{grid-template-columns:1.25fr 1fr;align-items:start}.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:620px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style></head><body><main>
+<h1>Crown workshop</h1><p>Four ways to take a crown off and still have normal hair. Tap one to see it here. Drag the picture to turn the person.</p>
+<div class="top"><canvas id="big" aria-label="The chosen crown, large"></canvas>
+<div><p id="name"></p><p id="about"></p>
+<div class="row" id="act"></div><div class="row" id="who"></div><div class="row" id="view"></div>
+<textarea id="note" aria-label="A note" placeholder="A note, if you like"></textarea>
+<div class="row"><button class="go" id="pick">Pick this one</button><button id="save">Save note only</button></div><p id="msg" role="status"></p></div></div>
+<h2>Side by side</h2><div class="grid" id="grid"></div>
+<h2>Your picks and notes</h2><ul id="saved"><li>Nothing saved yet.</li></ul>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>/*CORE*/</script>
+<script>{
+const DATA=/*DATA*/null, $=(i)=>document.getElementById(i), still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const WAYS=[
+["now","0. Today","The problem: the crown was drawn in place of the top of the hair, so the head is flat without it."],
+["hat","1. Lifts off like a hat","Same crown as today. The hair is always there underneath it."],
+["spring","2. Hair springs up","Same crown. It presses the hair flat, and the hair bounces back up when the crown comes off."],
+["round","3. Open crown","A new crown with points, pearls and stones. It has no lid, so the hair shows inside it."],
+["band","4. Band around the head","A gold band with points goes around the hair. The top of the hair always shows."]];
+const G="#e9ba42",D="#c8992d",RUBY="#a3121c",{voxFigure,shineMetal}=LessonCore;
+const smooth=(x)=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},seg=(k,a,b)=>smooth((k-a)/(b-a));
+// ── the places
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,40);scene.background=new THREE.Color("#a9d8e6");
+const floor=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,.12,48),new THREE.MeshLambertMaterial({color:"#c9a878"}));floor.position.y=-.06;scene.add(floor);
+scene.add(new THREE.HemisphereLight("#fff4e0","#8a7a70",.78));const sun=new THREE.DirectionalLight("#fff0d4",.62);sun.position.set(2,4,5);scene.add(sun);
+const turn=new THREE.Group();scene.add(turn);
+// ── blocks to one mesh; at: how his blocks sit in it
+function blocks(cells,s){const g=new THREE.BoxGeometry(s,s,s),m=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({color:0xffffff}),cells.length),M=new THREE.Matrix4(),c=new THREE.Color();cells.forEach(([x,y,z,q],i)=>{m.setMatrixAt(i,M.makeTranslation(x*s,y*s,z*s));m.setColorAt(i,c.set(q))});shineMetal(THREE,m,cells.map((q)=>q[3]));m.frustumCulled=false;return m}
+// ── people
+const figs={},KIND=["now","flat","hair","flat1","flat2","hair1","hair2"];
+for(const k in DATA.people){const P=DATA.people[k];figs[k]={};for(const b of KIND){const f=voxFigure(THREE,P[b],k+b,1,false,{},{eyes:P.look.eyes,hair:P.look.hair});f.group.visible=false;turn.add(f.group);figs[k][b]=f}
+ const V=figs[k].V=figs[k].hair.V,E=P.now[0].filter((c)=>c[3]===P.look.eyes);
+ for(const b of KIND)figs[k][b].group.position.x=-(Math.min(...E.map((c)=>c[0]))+Math.max(...E.map((c)=>c[0])))/2*V;
+ // everything on the head is placed from the middle of the top of his skull: 5 wide (x -2..2), 4 deep (z -1.5..1.5)
+ const magi=[];for(let x=-2;x<=2;x++)for(let z=-1.5;z<=1.5;z++){magi.push([x,0,z,x===0&&z===1.5?RUBY:G]);if(Math.abs(x)===2&&Math.abs(z)===1.5)magi.push([x,1,z,G])}
+ const ring=(X,Z,H,pts,gems)=>{const o=[];for(let x=-X;x<=X;x++)for(let z=-Z;z<=Z;z++){const fx=Math.abs(z)===Z,fz=Math.abs(x)===X;if(!fx&&!fz)continue;const dx=Math.min(...[-X,-X/3,X/3,X].map((p)=>Math.abs(x-Math.round(p)))),dz=Math.min(...[-Z,0,Z].map((p)=>Math.abs(z-p))),d=fx&&fz?0:fx?dx:dz,h=H+Math.max(0,pts-d*(pts>4?2:1));for(let y=0;y<=h;y++)o.push([x,y,z,gems&&d===0&&y===1&&!(fx&&fz)?(fx?"#b8323a":"#2f6fb4"):y===0||y===H?D:G]);if(d===0)o.push([x,h+1,z,"#fff0c0"])}return o};
+ const open=ring(11,9,3,5,true),band=ring(11,9,2,3,false);for(const x of[-1,0,1])for(const y of[0,1,2])band.push([x,y,10,RUBY]);
+ const tuft=[];for(let x=0;x<4;x++)for(let z=0;z<3;z++)tuft.push([x-1,.5,1.5-z,P.cover]);
+ const f=figs[k];f.magi=new THREE.Group();f.magi.add(blocks(magi,V));f.magi.children[0].position.y=.5*V;f.magi.scale.set(1.05,1.12,1.06);
+ f.round=new THREE.Group();const r=blocks(open,V*.245);f.round.add(r);r.position.y=V*.12;
+ f.band=new THREE.Group();const bm=blocks(band,V*.245);bm.position.y=V*.12;f.band.add(bm);
+ f.tuft=new THREE.Group();f.tuft.add(blocks(tuft,V));for(const n of["magi","round","band","tuft"]){f[n].visible=false;scene.add(f[n])}
+}
+const st={way:1,who:"king",view:"front",yaw:0,k:0,goal:1,loop:!still,hold:0,t:0};
+const VIEWS={front:["Front",0,.25],side:["Side",1.15,.25],back:["Back",3.14,.3],above:["From above",.35,1.35]};
+const p0=new THREE.Vector3(),q0=new THREE.Quaternion(),s0=new THREE.Vector3(),p1=new THREE.Vector3(),q1=new THREE.Quaternion(),off=new THREE.Vector3(),T4=new THREE.Matrix4();
+function shown(f){let r=null;f.group.traverse((o)=>{if(!r&&o.visible&&o.userData&&o.userData.headPivot){let p=o,ok=true;while(p&&p!==f.group.parent){if(!p.visible)ok=false;p=p.parent}if(ok)r=o}});return r}
+// k: 0 on the head, 1 in the hands
+function place(way,k){
+ const F=figs[st.who],id=WAYS[way][0];for(const n in figs){for(const b of KIND)figs[n][b].group.visible=false;for(const o of["magi","round","band","tuft"])figs[n][o].visible=false}
+ const base=id==="now"||id==="spring"?"flat":"hair",crown=id==="round"?F.round:id==="band"?F.band:F.magi;
+ const phase=k<=.1?0:k<.26?1:k<.6?2:3,fig=phase===0||phase===3?(id==="now"&&!phase?F.now:F[base]):F[base+phase];
+ fig.group.visible=true;const low=F[base].made.includes("hold-out")?"hold-out":"hold-low";
+ try{fig.pose("stand",1,null,st.t);if(phase===3)fig.pose(low,1,null,st.t)}catch(e){console.error(e)}
+ try{fig.life(st.t,1,0)}catch(e){} try{fig.setHead(phase===3?.16*seg(k,.6,1):0,0)}catch(e){}
+ scene.updateMatrixWorld(true);const m=shown(fig);if(!m)return;const piv=m.userData.headPivot,S=m.userData.split,V=F.V,eyes=DATA.people[st.who].look.eyes.toLowerCase(),E=S.head.filter((c)=>String(c[3]).toLowerCase()===eyes);
+ const ex=Math.min(...E.map((c)=>c[0])),ey=Math.max(...E.map((c)=>c[1])),ez=Math.max(...E.map((c)=>c[2]));
+ const at=(x,y,z)=>off.set(x*V,(y-S.neck)*V,(z-S.mid)*V).applyMatrix4(piv.matrixWorld);
+ piv.matrixWorld.decompose(p0,q0,s0);
+ const cx=ex+1,topY=ey+1.5,cz=ez-1.5;                                   // the middle of the skull's top face
+ if(id==="spring"){F.tuft.visible=true;F.tuft.position.copy(at(cx,topY,cz));F.tuft.quaternion.copy(q0);const since=Math.max(0,(k-.27)*2.6),b=k<=.27?.06:1+Math.exp(-since*3.4)*-Math.cos(since*13)*.94;F.tuft.scale.set(1+(1-b)*.08,Math.max(.06,b),1+(1-b)*.08);F.tuft.children[0].position.y=0}
+ if(id==="now"&&!phase)return;
+ crown.visible=true;const up=seg(k,.24,.5),go=seg(k,.5,.8);
+ p0.copy(at(cx,topY+(id==="band"?-.72:0),cz));
+ p0.y+=up*V*1.5;
+ const h=fig.hand;const cw=crown.scale;
+ if(h){h.getWorldPosition(p1);p1.y+=V*.15}else p1.copy(at(cx,ey-4,ez+3));
+ fig.group.getWorldQuaternion(q1);
+ const mid=off.set(0,V*2.2*Math.sin(go*Math.PI),V*(3.4*Math.sin(go*Math.PI)+1.9*go)).applyQuaternion(q1);crown.position.lerpVectors(p0,p1,go).add(mid);
+ crown.quaternion.copy(q0).slerp(q1,go);
+}
+const gl=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}),dpr=Math.min(2,devicePixelRatio||1);gl.setPixelRatio(1);
+function draw(cv,i,big){const w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const s=gl.getSize(new THREE.Vector2());if(s.x!==w||s.y!==h)gl.setSize(w,h,false);
+ const [,ry,el]=VIEWS[st.view],yaw=ry+st.yaw+(st.view==="back"||still?0:Math.sin(st.t*.5)*.18);turn.rotation.y=yaw;place(i,ease(st.k));
+ const L=.7,R=4.25;cam.aspect=w/h;cam.position.set(0,L+Math.sin(el)*R,Math.cos(el)*R);cam.lookAt(0,L,0);cam.updateProjectionMatrix();gl.render(scene,cam);cv.getContext("2d").drawImage(gl.domElement,0,0,w,h)}
+const ease=(x)=>x;
+const grid=$("grid"),tiles=WAYS.map(([id,name],i)=>{const b=document.createElement("button"),c=document.createElement("canvas"),s=document.createElement("span");b.className="tile";s.textContent=name;b.append(c,s);b.onclick=()=>{st.way=i;ui();if(innerWidth<840)$("big").scrollIntoView({behavior:still?"auto":"smooth",block:"center"})};grid.append(b);return{b,c,on:false}});
+let bigOn=true;const io=new IntersectionObserver((es)=>{for(const e of es){const x=tiles.find((q)=>q.c===e.target);if(x)x.on=e.isIntersecting;else bigOn=e.isIntersecting}});tiles.forEach((x)=>io.observe(x.c));io.observe($("big"));
+const btn=(el,k,n,fn)=>{const b=document.createElement("button");b.textContent=n;b.dataset.k=k;b.onclick=()=>{fn();ui()};$(el).append(b)};
+btn("act","off","Crown off",()=>{st.loop=false;st.goal=1});btn("act","on","Crown on",()=>{st.loop=false;st.goal=0});btn("act","loop","Keep repeating",()=>{st.loop=true;st.hold=0});
+for(const k in DATA.people)btn("who",k,DATA.people[k].name,()=>{st.who=k});for(const k in VIEWS)btn("view",k,VIEWS[k][0],()=>{st.view=k;st.yaw=0});
+let dirty=true,last=0,n=0,down=null;
+function ui(){$("name").textContent=WAYS[st.way][1];$("about").textContent=WAYS[st.way][2];tiles.forEach((x,i)=>x.b.setAttribute("aria-pressed",i===st.way));for(const b of $("act").children)b.setAttribute("aria-pressed",b.dataset.k===(st.loop?"loop":st.goal?"off":"on"));for(const [el,k] of[["who","who"],["view","view"]])for(const b of $(el).children)b.setAttribute("aria-pressed",b.dataset.k===st[k]);dirty=true}
+$("big").onpointerdown=(e)=>{down=[e.clientX,st.yaw];$("big").setPointerCapture(e.pointerId)};$("big").onpointermove=(e)=>{if(down){st.yaw=down[1]+(e.clientX-down[0])*.012;dirty=true}};$("big").onpointerup=$("big").onpointercancel=()=>{down=null};addEventListener("resize",()=>{dirty=true});
+function step(dt){st.t+=dt;if(st.k!==st.goal){const d=dt/3.2;st.k=st.goal>st.k?Math.min(st.goal,st.k+d):Math.max(st.goal,st.k-d);st.hold=0}else if(st.loop){st.hold+=dt;if(st.hold>1.6){st.goal=1-st.goal;st.hold=0}}}
+function frame(now){requestAnimationFrame(frame);if(now-last<30)return;const dt=Math.min(.1,(now-last)/1000);last=now;if(window.CROWN_STOP)return;step(dt);n++;
+ if(bigOn||dirty)draw($("big"),st.way,true);tiles.forEach((x,i)=>{if(dirty||(x.on&&(i+n)%2===0))draw(x.c,i,false)});dirty=false}
+ui();requestAnimationFrame(frame);window.CROWN={st,draw,tiles,ui};
+let db=null;const msg=$("msg");
+function put(kind){const v=$("note").value.trim();if(kind==="note"&&!v){msg.textContent="Type a note first.";return}if(!db){msg.textContent="This can't be saved in this view. Open the page signed in.";return}msg.textContent="Saving…";
+ db.doc("notes/n"+Date.now()).set({kind,way:WAYS[st.way][0],name:WAYS[st.way][1],text:v,who:st.who,view:st.view,at:Date.now()}).then(()=>{$("note").value="";msg.textContent=kind==="pick"?"Picked. Claude can read it now.":"Saved. Claude can read it now."},()=>{msg.textContent="Could not save. Try again."})}
+$("pick").onclick=()=>put("pick");$("save").onclick=()=>put("note");
+if(window.claude&&claude.use)claude.use("db").then((d)=>{db=d;if(!d)return;d.collection("notes").onSnapshot((s)=>{const ul=$("saved");ul.textContent="";const rows=s.docs.map((x)=>({id:x.id,d:x.data()||{}})).sort((a,b)=>(b.d.at||0)-(a.d.at||0));if(!rows.length){const li=document.createElement("li");li.textContent="Nothing saved yet.";ul.append(li)}
+ for(const r of rows){const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("button");a.textContent=(r.d.kind==="pick"?"Picked: ":"Note on ")+(r.d.name||"")+(r.d.text?". "+r.d.text:"");b.textContent="Delete";b.onclick=()=>db.doc("notes/"+r.id).delete().catch(()=>{msg.textContent="Could not delete."});li.append(a,b);ul.append(li)}},()=>{})}).catch(()=>{});
+}</script></body></html>

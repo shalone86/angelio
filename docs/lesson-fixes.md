@@ -135,7 +135,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Every pose bobs, also sitting, kneeling, blessing, a child's and a big-bearded man's: the engine makes the second frame itself (`bobOf` in core.js). It needs the eyes, so hair is never the eye color (Dec 21).
 - Jesus never cries, not on the cross either; everyone else there may (`eyes: sad`). Mary and John at the cross have their hands in prayer: `pray` with `poses: { kneel: mary-pray }` for her, `pray-standing` for a man without a beard (his notes, Dec 21).
 - When the words say someone takes or gives a thing, show it in his hands: `hold-out` with `holds: { bread: jesus }` (his note on "He took bread", Dec 21).
-- `hold-out` is quietly refused when long hair or a veil hangs in front of the shoulders (the woman, the veiled woman): their arms stay down and the thing floats. Use `hold-low` for them, and look closely at the hands.
+- `hold-out` is quietly refused when long hair or a veil hangs in front of the shoulders (the woman, the veiled woman): their arms stay down and the thing floats. Use `hold-low` for them, and look closely at the hands. Since Dec 24 `hold-low` also works for people with short sleeves (the nuns, `kitchen-chef-elizabeth-idle`); `saint-clare-idle` carries her own monstrance at her side, so outside the thumbnail Clare is `nun-brown-idle`.
 - A figure whose idle only moves a flame or a page (`server-candle-idle`) gets `bob: true` on its cast entry (Dec 21).
 - `sit`, `sit-long` and `sit-cross` need a `<body>-poses` sheet: his robed figures (`joseph-idle`, the fishermen) have none and stay standing, so use them behind a table and `man-idle` / `man-beard-idle` where the legs show (the Last Supper, Dec 21).
 - A head cloth with a cord (shepherd) is one piece: it turns and bobs with his head and never swings by itself (Dec 21).
@@ -289,6 +289,13 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **A veil under a crown turns with her head** like hair does. Still, someone with a long veil who talks to a person beside her turns her whole body (a mark of its own, `olga-talk`), not only her head (his note, Dec 24).
 - **What someone says is in his voice; "he said" is the narrator's.** `voices:` gives the whole sentence to him, so put "he said," before the words: "and said, No!" (his note, Dec 24).
 - **"Tap the lamp to light it": the lamp is dark before the tap** (`dark: true` on the icon-lamp, `then: { light: lamp.burn }` on the tap) (his note, Dec 24).
+- **Long tables are low** (0.36): at 0.56 the people behind it lost their bodies. A crowd that waits off stage starts far enough out that nobody walks through it (`m2-in`), and people leaving go in front of the one arriving (Dec 24).
+- A far background needs as much care as the front: layers of real things (trees, fields, farms, a town, mountains), not plain hills and blank boxes. `umbria` in `kits/knights-friars.js` is a model. The camera sees no farther than 40. His note, Dec 25.
+- Changing clothes or a promise to God is not a healing: no `heal: true`. A soft swell of candlelight instead (`light: vow` in `portiuncula`), which also covers the swap of bodies. Dec 25.
+- **Crowns that come off (Dec 25).** The crowned figures have the crown in place of the top of the hair, so never swap in the same figure with the gold recolored away: the head is flat and bald. Give the person `crown: on` in the cast (or `crown: none` for somebody about to be crowned) and move it on a cue: `eliz-k: { pose: hold-low, crown: off }` (into their own hands, 2.1 s), `crown: <a mark>` (laid there), `crown: <somebody's name>` (into their hands), `crown: on`. The hair springs up by itself. Leave about 2 seconds before the next crown cue.
+- **Arms and legs never stretch (Dec 25).** A limb keeps its own number of blocks in every pose. If the hands can't reach a thing, let the thing float.
+- **Floating candles are fine (Dec 25).** The friars' torches in Clare float a little; he likes it.
+- **Hair and veil ends turn with the head (Dec 25).** His pick: the two locks before the shoulders and the veil down the back are one piece with the head (`hanging` in core.js), nothing to write in a lesson. A little clipping at the shoulder on a big turn is fine with him. A monk's lowered hood stays on his shoulders.
 - **A real bell, not "ding, ding"**: `ring: true` on any cue shakes a little hand bell (`ring: 5` for more swings) (his note, Dec 24).
 - **Someone who writes and faces us writes for himself**: the book is turned to him, so his lines go from his left to his right and away from its top, which is nearest us (his note, Dec 24).
 - **A line with no full stop can stop dead on its last word** ("the wisdom of God"): `respell` its last words with a period (his note, Dec 24).
@@ -298,3 +305,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **A hollow prop that falls over shows its open underside**: give it a foot (a thin disc) before it tips (Dec 25).
 - **A short last sentence that asks a question often stops dead** ("only one lung is enough?"): after two failed rounds, reword it; more takes don't help (Dec 25).
 - **When the sound check hears another word ("oble" for "able"), believe it**: respell it with a word that sounds the same (`able: Abel`) and record again; never pass it as a mishearing (his note, Dec 25).
+- **"…, too." at the end of a line leaves an odd gap** before "too": write it another way ("with them"). A spoken list with commas also gets gaps; "a castle or on a ship or in a cave" flows (his note, Dec 25).
+- **If the recorder says an ending is cut off, change the words**, don't take the least bad one: a short last word ("ride!", "angry?") is the usual cause (his note, Dec 25).
+- **A thing laid down needs its own clear floor**: a crown is 5 voxels wide, so measure it against the pedestal (his note, Dec 25).

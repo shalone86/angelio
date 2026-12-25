@@ -348,3 +348,4 @@
 .lesson-emoji .thing { width: 1.5em; height: 1.5em; }
 .btn .thing { width: 1.4em; height: 1.4em; vertical-align: -0.35em; }
 .explorer-title .thing, .lesson-kicker .thing { width: 1.5em; height: 1.5em; vertical-align: -0.4em; }
+.lesson-title .thing, .watch-tag .thing { width: 1.7em; height: 1.7em; vertical-align: -0.5em; }

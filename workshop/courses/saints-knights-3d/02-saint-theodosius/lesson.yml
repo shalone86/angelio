@@ -1,0 +1,314 @@
+# Knights, Friars and Queens 2: Theodosius of the Kyiv Caves. The town over the river, Anthony's cave, the monastery yard, the cart at sunrise, the long table for the poor, heaven, an icon corner today.
+# An animated life story like saints-teachers-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# His mother was hard with him, and he left home in secret; the lesson says only that he left home when he was grown.
+title: Saint Theodosius and the Rude Driver
+slug: saint-theodosius-of-the-caves
+status: reviewed
+course: saints-knights-3d
+number: 2
+excerpt: >-
+  He was the leader of the monks, but he still carried the water and chopped the wood! For kids.
+watch_id: saint-theodosius-of-the-caves
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars]
+kicker: Knights, Friars and Queens · Saint 2
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  respell: { Kyiv: Keev }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    theodosius: { speaker: "qwen:saint-andrew", speed: 0.92 }
+    driver: { speaker: "qwen:saint-lawrence", speed: 0.95 }
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1f3f86", "#5a9ad8", "#ffe9b0"]
+  lead: "Saint"
+  title: "Theodosius"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-theodosius-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#7a5a3a", eyes: "#2a1a10", skin: "#e8c0a0" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8503a", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#e0a83a", shoes: "#5a3b26" } }
+stage:
+  set: kyiv-hill
+  cast:
+    theo-b: { body: child, figure: child-idle, mark: olga-home, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#8a5a34", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a7a9a", shoes: "#5a3b26" } }
+    town-1: { body: woman, figure: woman-veil-idle, mark: p4, recolor: { "#f4efe6": "#c86a5a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#4a7a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    town-2: { body: man-beard, figure: man-beard-idle, mark: p3, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#8a5a3a", belt: "#4a3020", shoes: "#5a4030" } }
+    town-3: { body: old-man, figure: old-man-idle, mark: p1, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+  away:
+    cave:
+      set: kyiv-cave
+      cast:
+        anthony: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: anthony, look: { hair: "#d8d2c6", eyes: "#2a1a10", skin: "#e0b48c" } }
+        theo-y: { body: man-beard, figure: man-beard-idle, mark: theodosius-in, look: { hair: "#7a5a3a", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#7a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        theo-m: { body: man-beard, figure: saint-theodosius-idle, mark: theodosius, hidden: true, instant: true, look: { hair: "#7a5a3a", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        m-1: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m1-in, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+        m-2: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m2-in, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        m-3: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m3-in, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#c89060" } }
+    yard:
+      set: caves-yard
+      cast:
+        theo-w: { body: man-beard, figure: saint-theodosius-idle, mark: well, look: { hair: "#7a5a3a", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        m-4: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+        m-5: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: m2, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
+    road:
+      set: kyiv-road
+      cast:
+        theo-s: { body: man-beard, figure: saint-theodosius-idle, mark: stand, instant: true, look: { hair: "#7a5a3a", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        driver-s: { body: man, figure: man-idle, mark: stand-2, instant: true, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#8a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        theo-d: { body: man-beard, figure: saint-theodosius-riding-idle, mark: driver-in, rides: true, hidden: true, instant: true, look: { hair: "#7a5a3a", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        driver-d: { body: man, figure: man-riding-idle, mark: guest-in, rides: true, hidden: true, instant: true, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#8a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        noble-1: { body: man, figure: rus-warrior-idle, mark: n1-in, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        noble-2: { body: man-beard, figure: man-beard-idle, mark: n2-in, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#7a3a5a", belt: "#4a3020", shoes: "#5a4030" } }
+    table:
+      set: caves-yard
+      feast: true
+      cast:
+        theo-t: { body: man-beard, figure: saint-theodosius-idle, mark: host, look: { hair: "#7a5a3a", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        driver-t: { body: man, figure: man-idle, mark: g1, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#8a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        poor-1: { body: man-beard, figure: beggar-cloak-idle, mark: g2, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#d8a878" } }
+        poor-2: { body: woman, figure: woman-veil-idle, mark: g3, recolor: { "#f4efe6": "#8a8a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#6a6a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        poor-3: { body: child-girl, figure: child-girl-idle, mark: g5, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a7a5a", shoes: "#5a3b26" } }
+        poor-4: { body: old-man, figure: old-man-idle, mark: g4, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        m-6: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: g6, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+      props:
+        bread: { kit: feast-bread, mark: bread }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        theo-h: { body: man-beard, figure: saint-theodosius-idle, mark: martyr, halo: add, look: { hair: "#7a5a3a", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        anthony-h: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: h1, pose: pray-standing, halo: add, look: { hair: "#d8d2c6", eyes: "#2a1a10", skin: "#e0b48c" } }
+        olga-h: { body: woman, figure: saint-olga-idle, head: false, mark: h3, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+    today:
+      set: icon-corner
+      feast: icon-saint-theodosius
+      cast:
+        kid-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8503a", shoes: "#5a3b26" } }
+        kid-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#e0a83a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#c89060" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#4a7a9a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a7a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        gran-t: { body: old-man, figure: old-man-idle, mark: gran, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#7a5a6a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        lamp: { kit: icon-lamp, mark: lamp }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The boy who loved to read
+  - id: lead-1
+    say: >-
+      Long ago, not far from the city of Kyiv, there lived a boy named Theodosius. He loved to go to church. And he loved to read the holy books! He learned so fast that everyone was amazed. When Theodosius grew up, he wanted to give his whole life to God. So he walked, all the way to Kyiv!
+    cues:
+      - { at: 0, camera: wide, card: none, town-1: hands-back, town-2: hands-back }
+      - { at: He loved to go, camera: near, theo-b: pray-standing }
+      - { at: And he loved, theo-b: hold-out }
+      - { at: He learned so, camera: wide, town-1: hold-wide, town-2: hold-out, town-3: hold-wide, theo-b: stand }
+      - { at: When Theodosius grew, camera: near, theo-b: pray-standing }
+
+  - id: read-q
+    say: "What did the boy Theodosius love to read? The holy books, funny jokes, or maps of the sea?"
+    ask:
+      choose:
+        - { text: "The holy books", say: "The holy books" }
+        - { text: "Funny jokes", say: "funny jokes" }
+        - { text: "Maps of the sea", say: "maps of the sea" }
+      answer: 1
+      recap: { say: "What did the boy Theodosius love to read? The holy books, funny jokes, or maps of the sea?", q: "What did the boy Theodosius love to read?" }
+    cues: []
+
+  # 2. The cave
+  - id: lead-2
+    say: >-
+      The holy books! Near Kyiv, there lived a holy man, named Anthony. And do you know where he lived? In a cave! It was quiet there, and he could pray. Theodosius asked if he could stay. So Anthony blessed him, and Theodosius became a monk. More and more men came to pray in the caves with them. So people called it the Monastery of the Caves.
+    cues:
+      - { at: 0, go: cave, camera: wide, anthony: pray-standing }
+      - { at: It was quiet, theo-y: { walk: theodosius, speed: 1.1 } }
+      - { at: Theodosius asked if, camera: near, theo-y: hands-back, anthony: stand }
+      - { at: So Anthony blessed, anthony: bless, theo-y: pray-standing }
+      - { at: and Theodosius became, hide: theo-y, show: theo-m, theo-m: pray-standing }
+      - { at: More and more, camera: wide, anthony: stand, m-1: { walk: m1, speed: 1.0 }, m-2: { walk: m2, speed: 1.7 }, m-3: { walk: m3, speed: 1.7 } }
+      - { at: So people called, m-1: pray-standing, m-2: hands-back, m-3: pray-standing }
+
+  - id: cave-q
+    say: "Did holy Anthony live in a castle or on a ship or in a cave?"
+    ask:
+      choose:
+        - { text: "In a castle", say: "In a castle" }
+        - { text: "On a ship", say: "on a ship" }
+        - { text: "In a cave", say: "in a cave" }
+      answer: 3
+      recap: { say: "Did holy Anthony live in a castle or on a ship or in a cave?", q: "Where did holy Anthony live?" }
+    cues: []
+
+  # 3. The hard jobs
+  - id: lead-3
+    say: >-
+      In a cave! Theodosius worked hard. He carried the water. He chopped the wood. He ground the grain, to make flour for the bread. He even did the other monks' jobs for them! Then the monks chose Theodosius to be their leader. Now he was important! So did he stop doing the hard jobs? No! He still carried, and he chopped, and he helped. And his clothes were so old and patched that he looked like a beggar.
+    cues:
+      - { at: 0, go: yard, camera: wide, m-4: hands-back, m-5: stand }
+      - { at: He carried the, holds: { bucket: theo-w }, theo-w: hold-low }
+      - { at: He chopped the, holds: { bucket: none }, theo-w: { walk: wood, speed: 1.6 } }
+      - { at: He ground the, theo-w: { walk: mill, speed: 1.2 } }
+      - { at: He even did, holds: { sack: theo-w }, theo-w: hold-wide, m-4: hold-wide }
+      - { at: Then the monks, camera: near, holds: { sack: none }, theo-w: { walk: talk, speed: 1.0 } }
+      - { at: So did he, theo-w: stand }
+      - { at: No He still, camera: wide, holds: { bucket: theo-w }, theo-w: hold-low }
+      - { at: And his clothes, camera: near }
+
+  - id: jobs-q
+    say: "What did Theodosius do, even when he was the leader? He slept all day, the hard jobs, or he sailed far away?"
+    ask:
+      choose:
+        - { text: "He slept all day", say: "He slept all day" }
+        - { text: "The hard jobs", say: "the hard jobs" }
+        - { text: "He sailed far away", say: "he sailed far away" }
+      answer: 2
+      recap: { say: "What did Theodosius do, even when he was the leader? He slept all day, the hard jobs, or he sailed far away?", q: "What did Theodosius do, even when he was the leader?" }
+    cues: []
+
+  # 4. The rude driver
+  - id: lead-4
+    say: >-
+      The hard jobs! One day, Theodosius was going home from a visit to the prince. He had a cart, and a driver. The driver saw his old clothes, and he did not know who he was. So he was very rude! He said, You monks rest all day, but I have to work! You drive the horse, and let me ride in the cart! But Theodosius did not get angry. He just climbed up, and he drove the horse. And the driver took a nap.
+    voices: { "You monks": driver, "You drive": driver }
+    cues:
+      - { at: 0, go: road, camera: wide, theo-s: hands-back, driver-s: stand }
+      - { at: The driver saw, camera: talk, driver-s: arms-crossed }
+      - { at: He said You, driver-s: { pose: point, eyes: angry } }
+      - { at: But Theodosius did, theo-s: pray-standing }
+      - { at: He just climbed, camera: wide, hide: [theo-s, driver-s], show: [theo-d, driver-d], driver-d: { eyes: closed } }
+      - { at: and he drove, theo-d: { walk: driver, speed: 0.3 }, driver-d: { walk: guest, speed: 0.3 } }
+
+  - id: explain-4
+    say: >-
+      But look! Great lords were coming down the road. And they bowed, to the monk who was driving! The driver woke up. Oh, no! Who was this monk? He was so afraid! But Theodosius was gentle with him. He brought him to the monastery, and he gave him a good meal.
+    cues:
+      - { at: 0, camera: wide, noble-1: { walk: n1, speed: 1.9 }, noble-2: { walk: n2, speed: 1.9 } }
+      - { at: And they bowed, noble-1: kneel, noble-2: kneel }
+      - { at: The driver woke, camera: near, driver-d: { eyes: normal } }
+      - { at: Oh no, driver-d: { eyes: sad } }
+      - { at: But Theodosius was, driver-d: { eyes: normal } }
+      - { at: He brought him, go: table, camera: wide, driver-t: hands-back, m-6: stand, theo-t: hold-low, holds: { bowl: theo-t } }
+
+  - id: driver-q
+    say: "What did Theodosius do when the driver was rude? He was gentle and kind, he shouted at him, or he took his horse away?"
+    ask:
+      choose:
+        - { text: "He was gentle and kind", say: "He was gentle and kind" }
+        - { text: "He shouted at him", say: "he shouted at him" }
+        - { text: "He took his horse away", say: "he took his horse away" }
+      answer: 1
+      recap: { say: "What did Theodosius do when the driver was rude? He was gentle and kind, he shouted at him, or he took his horse away?", q: "What did Theodosius do when the driver was rude?" }
+    cues: []
+
+  # 5. The long table
+  - id: lead-5
+    say: >-
+      He was gentle and kind! And there was always food for others, too. Theodosius made a special place, right beside the monastery. Anyone who was hungry could come there to eat. He did it because Jesus said,
+    cues:
+      - { at: 0, camera: wide, holds: { bowl: none }, theo-t: stand, driver-t: hold-wide }
+      - { at: Theodosius made a, theo-t: hold-wide, poor-1: hands-back, poor-4: hands-back }
+      - { at: Anyone who was, camera: near, theo-t: hold-out }
+
+  - id: quote-1
+    say: >-
+      For I was hungry and you gave me food.
+    voices: { "For I": jesus }
+    quote: { cite: "Matthew 25:35", highlight: "you gave me food" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: bread-tap
+    say: >-
+      Tap the bread to share it!
+    ask:
+      tap: bread.bread
+      q: Tap the bread to share it!
+      hint: 4
+      then: { light: bread.share }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Only rich people could eat at that table."
+        choose: ["True", "False"]
+        answer: 2
+    cues:
+      - { at: 0, camera: ask, poor-3: hold-wide }
+
+  # 6. Heaven, and today
+  - id: heaven
+    say: >-
+      Now everyone has some! And now, Saint Theodosius is with Jesus in heaven. Saint Anthony is there, and Saint Olga, too! Today, people in the East and in the West ask Saint Theodosius to pray for them.
+    cues:
+      - { at: 0, camera: near, poor-1: hold-wide, poor-2: pray-standing, poor-4: hold-wide }
+      - { at: And now Saint, go: heaven, camera: wide, theo-h: pray }
+      - { at: Today people in, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Theodosius's feast is May 3. What hard job can you help with today? You can carry something. You can set the table. And if someone is rude, you can still be kind! Saint Theodosius, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, gran-t: stand }
+      - { at: You can carry, kid-1: hold-low }
+      - { at: You can set, kid-2: hold-out }
+      - { at: And if someone, mom-t: hold-wide }
+      - { at: Saint Theodosius pray, kid-1: wave, kid-2: wave, dad-t: wave, mom-t: stand }
+
+sources:
+  - { id: oca, label: "OCA: Saint Theodosius of the Kiev Caves", url: "https://www.oca.org/saints/all-lives/2026/05/03" }
+  - { id: mci, label: "Metropolitan Cantor Institute: Menaion, May 3", url: "https://mci.archpitt.org/menaion/05-03.html" }
+  - { id: mt25, label: "New American Bible (vatican.va): Matthew 25", url: "https://www.vatican.va/archive/ENG0839/__PVY.HTM" }
+
+claims:
+  - says: "He learned to read the holy books quickly, and everyone was amazed."
+    in: [lead-1, read-q]
+    quotes:
+      - { from: oca, cite: "Saint Theodosius", text: "he quickly learned to read the books, so that everyone was amazed at his intellect" }
+  - says: "Anthony of the caves blessed him to be a monk."
+    in: [lead-2, cave-q]
+    quotes:
+      - { from: oca, cite: "Saint Theodosius", text: "Saint Anthony at the Kiev Caves monastery blessed him" }
+      - { from: mci, cite: "May 3", text: "abbot, who established the monastery called the Monastery of the Caves" }
+  - says: "He did the hard jobs, even as the leader."
+    in: [lead-3, jobs-q]
+    quotes:
+      - { from: oca, cite: "Saint Theodosius", text: "He carried water, chopped wood, ground up the grain, and carried the flour to each monk" }
+      - { from: oca, cite: "Saint Theodosius", text: "in 1057 he was chosen igumen" }
+      - { from: oca, cite: "Saint Theodosius", text: "He looked so much like a beggar" }
+  - says: "The driver was rude, Theodosius drove the horses, and then he gave him a meal."
+    in: [lead-4, explain-4, driver-q]
+    quotes:
+      - { from: oca, cite: "Saint Theodosius", text: "You, monk, are always on holiday, but I am constantly at work. Take my place, and let me ride in the carriage." }
+      - { from: oca, cite: "Saint Theodosius", text: "Seeing how nobles along the way bowed to the monk driving the horses" }
+      - { from: oca, cite: "Saint Theodosius", text: "gave him a meal at the monastery" }
+    note: "The driver's words here are ours, made short from the book."
+  - says: "Anyone in need could eat at the monastery."
+    in: [lead-5, bread-tap]
+    quotes:
+      - { from: oca, cite: "Saint Theodosius", text: "He built a special courtyard for them at the monastery where anyone in need could receive food and drink" }
+  - says: "The words of Jesus."
+    in: [quote-1]
+    quotes:
+      - { from: mt25, cite: "Matthew 25:35", text: "For I was hungry and you gave me food" }
+  - says: "His feast is May 3."
+    in: [goodbye]
+    quotes:
+      - { from: mci, cite: "May 3", text: "The passing of our venerable father Theodosius" }
+    note: "Our church books in English say Kiev; the lesson says Kyiv, as the people there do."

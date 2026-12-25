@@ -1,5 +1,5 @@
 // The learning things drawn from cubes: snap blocks, shapes, letter tiles, signs, fraction pies and bars, clocks, rulers…
-export const T = { blue: ["#1d7fe0", "#4b9df0", "#1767bb"], gold: ["#ffc93c", "#ffdc7a", "#e2a818"], red: ["#e0453c", "#f07a6e", "#b8322c"], green: ["#3fa35a", "#6cc284", "#2f8146"], purple: ["#8a4ab0", "#a873cb", "#6c3790"], orange: ["#f08a2c", "#f8ab62", "#cb6d17"], white: ["#fbf6ea", "#ffffff", "#e2d8c2"], pink: ["#f08bb0", "#f8b3cc", "#d06a92"], gray: ["#b9c4cf", "#d6dee6", "#94a1ae"] };
+export const T = { black: ["#2f343d", "#555d6b", "#1b1e24"], blue: ["#1d7fe0", "#4b9df0", "#1767bb"], gold: ["#ffc93c", "#ffdc7a", "#e2a818"], red: ["#e0453c", "#f07a6e", "#b8322c"], green: ["#3fa35a", "#6cc284", "#2f8146"], purple: ["#8a4ab0", "#a873cb", "#6c3790"], orange: ["#f08a2c", "#f8ab62", "#cb6d17"], white: ["#fbf6ea", "#ffffff", "#e2d8c2"], pink: ["#f08bb0", "#f8b3cc", "#d06a92"], gray: ["#b9c4cf", "#d6dee6", "#94a1ae"] };
 export const lay = (c) => c.map(([x, y, z, k]) => [y, x, z, k]);
 /** n snap blocks in a tower, with a stud on top (his toy blocks' look). */
 export function block(t, n = 1, N = 8) {

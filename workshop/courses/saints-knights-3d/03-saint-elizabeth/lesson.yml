@@ -1,0 +1,275 @@
+# Knights, Friars and Queens 3: Elizabeth of Hungary. The little princess under the castle, the crown before the cross, the bread and the roses, the hospital, heaven, an autumn walk today.
+# An animated life story like saints-teachers-3d: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# The roses are an old story, and the lesson says so.
+title: Saint Elizabeth and the Roses
+slug: saint-elizabeth-of-hungary
+status: reviewed
+course: saints-knights-3d
+number: 3
+excerpt: >-
+  A princess took off her golden crown, and carried bread to the poor. And then came the roses! For kids.
+watch_id: saint-elizabeth-of-hungary
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars]
+kicker: Knights, Friars and Queens · Saint 3
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    elizabeth: { speaker: "qwen:mary-magdalene", speed: 0.95 }
+    ludwig: { speaker: "qwen:saint-james", speed: 1.0 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#1f3f86", "#5a9ad8", "#ffe9b0"]
+  lead: "Saint"
+  title: "Elizabeth"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: kitchen-chef-elizabeth-idle, size: 1.85, pos: [0, 0, 0.1], look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.62, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#e0a83a", shoes: "#5a3b26" } }
+    - { figure: child-idle, size: 1.25, pos: [1.62, 0, 0.1], face: -0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a8a6a", shoes: "#5a3b26" } }
+stage:
+  set: wartburg-road
+  cast:
+    eliz-c: { body: child-girl, figure: child-girl-idle, mark: girl, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a3f6a", shoes: "#5a3b26" } }
+    ludwig-c: { body: child, figure: child-idle, mark: boy-in, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f5a9a", shoes: "#5a3b26" } }
+    knight-1: { body: man, figure: crusader-knight-idle, mark: k1, recolor: { "#c0242e": "#2f5a9a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e8c0a0" } }
+    knight-2: { body: man, figure: crusader-knight-idle, mark: k2, recolor: { "#c0242e": "#2f5a9a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+    nurse: { body: woman, figure: woman-veil-idle, mark: lady, recolor: { "#f4efe6": "#e8dcc0" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a7a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+  away:
+    church:
+      set: elizabeth-church
+      cast:
+        eliz-k: { body: woman, figure: kitchen-chef-elizabeth-idle, head: false, mark: elizabeth, crown: on, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        lady-1: { body: woman, figure: woman-veil-idle, mark: lady-1, recolor: { "#f4efe6": "#d8c0e0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a4a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        lord-1: { body: old-man, figure: old-man-idle, mark: lady-2, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#7a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+    road:
+      set: wartburg-road
+      cast:
+        eliz-r: { body: woman, figure: kitchen-chef-elizabeth-idle, head: false, mark: elizabeth, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        ludwig-r: { body: man, figure: man-idle, mark: ludwig-in, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f5a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        poor-1: { body: man-beard, figure: beggar-cloak-idle, mark: p1, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#d8a878" } }
+        poor-2: { body: woman, figure: woman-veil-idle, mark: p2, recolor: { "#f4efe6": "#8a8a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#6a6a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        poor-3: { body: child, figure: child-idle, mark: p3, recolor: { "#3399cc": "#c89060" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a7a5a", shoes: "#5a3b26" } }
+      props:
+        apron: { kit: apron-roses, mark: apron }
+    hospital:
+      set: elizabeth-hospital
+      cast:
+        eliz-h2: { body: woman, figure: woman-veil-idle, mark: elizabeth, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a8a92", belt: "#d8c7a0", shoes: "#5a5a60" } }
+        sick-1: { body: man, figure: old-man-lying, mark: bed-1, eyes: sad, look: { hair: "#d8d0c4", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a6a4a", belt: "#4a2c1a", shoes: "#8a6a4a" } }
+        sick-2: { body: child, figure: child-asleep, mark: bed-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#5a7a6a", shoes: "#5a7a6a" } }
+        helper-1: { body: woman, figure: woman-veil-idle, mark: n3, recolor: { "#f4efe6": "#e8e4da" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", dress: "#8a8a92", belt: "#3a2a20", shoes: "#3a2a20" } }
+        gran-1: { body: old-man, figure: old-man-idle, mark: n1, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        eliz-h: { body: woman, figure: kitchen-chef-elizabeth-idle, head: false, mark: martyr, halo: add, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        clare-h: { body: woman, figure: nun-brown-idle, head: false, mark: h1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        francis-h: { body: man, figure: saint-francis-idle, mark: h3, pose: pray-standing, halo: add, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+    today:
+      set: elizabeth-today
+      cast:
+        kid-1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#e0a83a", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a8a6a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#a8504a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gran-t: { body: old-man, figure: old-man-idle, mark: gran, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#5a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        basket: { kit: bread-basket, mark: basket }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The little princess
+  - id: lead-1
+    say: >-
+      Long ago, there was a little princess named Elizabeth. Her father was the king of Hungary. When she was only four years old, Elizabeth went on a long, long trip, with knights to keep her safe. She came to live in a great castle, far away from her home. One day, when she grew up, she would marry the prince who lived there. His name was Ludwig. And he became her very good friend.
+    cues:
+      - { at: 0, camera: wide, card: none, nurse: hands-back, knight-1: hands-back, knight-2: hands-back }
+      - { at: When she was, camera: near, eliz-c: hold-wide }
+      - { at: She came to, camera: wide, eliz-c: stand }
+      - { at: One day when, ludwig-c: { walk: boy, speed: 1.3 } }
+      - { at: And he became, camera: near, ludwig-c: wave, eliz-c: wave }
+
+  - id: four-q
+    say: "How old was Elizabeth when she left her home? A hundred, four, or twenty?"
+    ask:
+      choose:
+        - { text: "A hundred", say: "A hundred" }
+        - { text: "Four", say: "four" }
+        - { text: "Twenty", say: "twenty" }
+      answer: 2
+      recap: { say: "How old was Elizabeth when she left her home? A hundred, four, or twenty?", q: "How old was Elizabeth when she left her home?" }
+    cues: []
+
+  # 2. The crown
+  - id: lead-2
+    say: >-
+      Four! Elizabeth wore a golden crown. One day, she went into church, and she looked up at Jesus on the cross. Then Elizabeth did something surprising. She took off her crown, and she laid it down on the floor! A lady asked her, Why? And Elizabeth said that she could not wear a crown of gold,
+    cues:
+      - { at: 0, go: church, camera: wide, lady-1: hands-back, lord-1: hands-back }
+      - { at: One day she, camera: near, eliz-k: pray-standing }
+      - { at: something surprising, eliz-k: { pose: hold-low, crown: off } }
+      - { at: laid it down, eliz-k: { pose: stand, crown: crown-floor } }
+      - { at: A lady asked, camera: wide, lady-1: hold-out, eliz-k: stand }
+      - { at: And Elizabeth said, camera: near, lady-1: stand, eliz-k: pray-standing }
+
+  - id: quote-1
+    say: >-
+      when I see my King Jesus Christ crowned with thorns.
+    voices: { "when I": elizabeth }
+    quote: { cite: "Saint Elizabeth of Hungary", highlight: "crowned with thorns" }
+    cues:
+      - { at: 0, card: quote, camera: cross }
+      - { at: end, card: none }
+
+  - id: crown-q
+    say: "What did Elizabeth lay down in front of the cross? Her shoes, her book, or her crown?"
+    ask:
+      choose:
+        - { text: "Her shoes", say: "Her shoes" }
+        - { text: "Her book", say: "her book" }
+        - { text: "Her crown", say: "her crown" }
+      answer: 3
+      recap: { say: "What did Elizabeth lay down in front of the cross? Her shoes, her book, or her crown?", q: "What did Elizabeth lay down in front of the cross?" }
+    cues: []
+
+  # 3. Bread, and roses
+  - id: lead-3
+    say: >-
+      Her crown! Elizabeth grew up, and she married Ludwig. She loved to help the poor. She came down from the castle to visit them, and she brought them bread! Some people grumbled about it. They said that she gave too much away. But Ludwig just smiled. He said, So long as she does not sell the castle, I am happy with her!
+    voices: { "So long as": ludwig }
+    cues:
+      - { at: 0, go: road, camera: wide, poor-1: hands-back, poor-2: stand, eliz-r: hold-low }
+      - { at: She came down, poor-1: hold-out, poor-3: hold-wide }
+      - { at: Some people grumbled, poor-1: { walk: p1-out, speed: 1.5 }, poor-2: { walk: p2-out, speed: 1.5 }, poor-3: { walk: p3-out, speed: 1.5 } }
+      - { at: But Ludwig just, ludwig-r: { walk: ludwig, speed: 2.1 } }
+      - { at: He said So, camera: near, ludwig-r: hold-wide }
+
+  - id: bread-q
+    say: "What did Elizabeth bring to the poor? Bread, drums, or snow?"
+    ask:
+      choose:
+        - { text: "Bread", say: "Bread" }
+        - { text: "Drums", say: "drums" }
+        - { text: "Snow", say: "snow" }
+      answer: 1
+      recap: { say: "What did Elizabeth bring to the poor? Bread, drums, or snow?", q: "What did Elizabeth bring to the poor?" }
+    cues: []
+
+  - id: roses
+    say: >-
+      Bread! And there is an old story about that bread. One day, Elizabeth was carrying it in her apron. She met Ludwig on the road, and he asked, What are you carrying? So she opened her apron, to show him.
+    voices: { "What are you": ludwig }
+    cues:
+      - { at: 0, camera: wide, eliz-r: hold-low, ludwig-r: stand }
+      - { at: She met Ludwig, camera: near, ludwig-r: hold-out }
+      - { at: So she opened, ludwig-r: hands-back, camera: apron }
+
+  - id: apron-tap
+    say: >-
+      Tap her apron, and look inside!
+    ask:
+      tap: apron.apron
+      q: Tap her apron, and look inside!
+      hint: 4
+      then: { light: apron.roses }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? In the old story, the bread turned into roses."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: apron }
+
+  - id: explain-3
+    say: >-
+      Roses! In the old story, the bread was gone, and her apron was full of beautiful roses! That is why Saint Elizabeth has roses in so many pictures.
+    cues:
+      - { at: 0, camera: near, ludwig-r: hold-wide }
+
+  # 4. The hospital
+  - id: lead-4
+    say: >-
+      Then a very sad thing happened. Ludwig went on a long journey, and he got sick, and he died. Elizabeth cried and cried. But she still trusted God. She put on a plain gray dress. And she built a hospital, for people who were sick and poor! She fed them, and she washed them. She even did the jobs that nobody else wanted to do. She did it all for Jesus.
+    cues:
+      - { at: 0, go: hospital, camera: wide, eliz-h2: { pose: hands-back, eyes: sad }, helper-1: hands-back, gran-1: hands-back }
+      - { at: But she still, camera: near, eliz-h2: { pose: pray-standing, eyes: normal } }
+      - { at: And she built, camera: wide, eliz-h2: hold-wide }
+      - { at: She fed them, holds: { bowl: eliz-h2 }, eliz-h2: hold-low }
+      - { at: She even did, helper-1: hold-out }
+      - { at: She did it, camera: near, holds: { bowl: none }, eliz-h2: pray-standing }
+
+  - id: hospital-q
+    say: "What did Elizabeth build for the sick? A tall tower, a hospital, or a wall?"
+    ask:
+      choose:
+        - { text: "A tall tower", say: "A tall tower" }
+        - { text: "A hospital", say: "a hospital" }
+        - { text: "A wall", say: "a wall" }
+      answer: 2
+      recap: { say: "What did Elizabeth build for the sick? A tall tower, a hospital, or a wall?", q: "What did Elizabeth build for the sick?" }
+    cues: []
+
+  # 5. Heaven, and today
+  - id: heaven
+    say: >-
+      A hospital! Now Saint Elizabeth is with Jesus in heaven. Look, Saint Clare and Saint Francis are there, too! Today, we can share our bread, just like Elizabeth.
+    cues:
+      - { at: 0, go: heaven, camera: wide, eliz-h: pray }
+      - { at: Today we can, go: today, camera: wide, mom-t: hands-back, gran-t: hands-back, kid-1: hold-out }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Elizabeth's feast is November 17. Is there someone who would like something good to eat? You can help to make it, and bring it to them. Saint Elizabeth, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand }
+      - { at: You can help, kid-2: hold-out, gran-t: hold-wide }
+      - { at: Saint Elizabeth pray, kid-1: wave, kid-2: wave, mom-t: wave, gran-t: stand }
+
+sources:
+  - { id: b16, label: "Pope Benedict XVI: General Audience, October 20, 2010", url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20101020.html" }
+  - { id: ce, label: "Catholic Encyclopedia: St. Elizabeth of Hungary", url: "https://www.newadvent.org/cathen/05389a.htm" }
+
+claims:
+  - says: "She was the daughter of the king of Hungary and left home at four."
+    in: [lead-1, four-q]
+    quotes:
+      - { from: b16, cite: "October 20, 2010", text: "Her father was Andrew" }
+      - { from: b16, cite: "October 20, 2010", text: "spent only the first four years" }
+  - says: "She took off her crown before the crucifix."
+    in: [lead-2, quote-1, crown-q]
+    quotes:
+      - { from: b16, cite: "October 20, 2010", text: "when I see my King Jesus Christ crowned with thorns" }
+    note: "The whole sentence is a question: How can I, a wretched creature, continue to wear a crown of earthly dignity, when I see my King Jesus Christ crowned with thorns? The first half is told in the narrator's easy words."
+  - says: "She brought bread to the poor, and her husband was happy with her."
+    in: [lead-3, bread-q]
+    quotes:
+      - { from: b16, cite: "October 20, 2010", text: "bringing them bread, meat, flour and other food" }
+      - { from: b16, cite: "October 20, 2010", text: "So long as she does not sell the castle, I am happy with her!" }
+  - says: "The old story of the roses."
+    in: [roses, apron-tap, explain-3]
+    quotes:
+      - { from: b16, cite: "October 20, 2010", text: "She opened her apron to show him and, instead of bread, it was full of magnificent roses" }
+    note: "Told as an old story."
+  - says: "After Ludwig died she built a hospital and served the sick."
+    in: [lead-4, hospital-q]
+    quotes:
+      - { from: b16, cite: "October 20, 2010", text: "Shortly afterwards she built a hospital, gathered the sick" }
+      - { from: b16, cite: "October 20, 2010", text: "She always tried to carry out the most humble services and repugnant tasks" }
+    note: "She had built another hospital under the castle before he died; the lesson tells of the one she lived in afterwards."
