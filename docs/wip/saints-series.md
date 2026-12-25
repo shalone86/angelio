@@ -19,8 +19,8 @@ The home row stays one long row in order. The Saints page has three sections, ea
 
 | Section | Groups | Party |
 |---|---|---|
-| Friends and Martyrs (12) | Friends of Jesus + Brave Martyrs | draft for his review: [The Friends and Martyrs Party](https://claude.ai/artifact/FDPvr3PtN3LfqyQmPWUCE1), `workshop/courses/saints-3d/party`, `kits/party-saints.js` |
-| Teachers and Knights (12) | Teachers, Monks and Missionaries + Knights, Friars and Queens | after 9 more saints |
+| Friends and Martyrs (12) | Friends of Jesus + Brave Martyrs | live: `workshop/courses/saints-3d/party`, `kits/party-saints.js` |
+| Teachers and Knights (12) | Teachers, Monks and Missionaries + Knights, Friars and Queens | after 6 more saints |
 | Saints of the Whole World (12) | 1600 to today | after all 12 |
 
 **The six more modern saints** (to make that section twelve: 6 men and 6 women, 6 West and 6 East). None has a figure yet. Facts of the first three are not checked yet.
@@ -35,9 +35,9 @@ The home row stays one long row in order. The Saints page has three sections, ea
 - **Stories:** the Franciscan site for ideas and checking, in our own words, plus Eastern sources. Say when it is a legend.
 - **To check first:** how Eastern Catholics keep Sergius and Nerses.
 
-## Teachers, Monks and Missionaries, second three: John Chrysostom, Dunstan, Olga (drafts, Dec 24, 2026)
+## Teachers, Monks and Missionaries, second three: John Chrysostom, Dunstan, Olga
 
-**Status:** drafts for his review, voiced; nothing sent. Lessons: `workshop/courses/saints-teachers-3d/04…06`.
+**Status:** all three approved and live (Dec 24, 2026). Lessons: `workshop/courses/saints-teachers-3d/04…06`. Next: Clare, Theodosius of the Kyiv Caves, Elizabeth of Hungary.
 New places and things are in `kits/teachers-monks-2.js`: a hospital over the Bosphorus, Dunstan's tiny workshop, the king's cliff (his horse goes with him),
 Kyiv on its hill, the river under the town; harp, anvil, bell to tap, crown, log house, wooden church, log wall, river boat, bay horse. New icon: Saint John Chrysostom.
 **Said as we know it:** what the king and the empress say is ours. Olga was fierce before her baptism (said gently); where she was baptized is not certain, so no place is named.
