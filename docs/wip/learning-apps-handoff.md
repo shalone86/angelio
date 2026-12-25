@@ -83,3 +83,9 @@ His rules: no host twice, equal men and women, a voice may come back in another 
 Measure has 6 set rounds a lesson. Doubles deals from fixed banks, all recorded; only its two big review stages keep to 10 set rounds (`SET_ROUNDS` in `doubles.js`).
 Two Measure hints no longer read out a wrong clock time or tray total (still on screen): each would need its own recording. The free tools and the front pages keep the usual voice.
 **Status:** recording, about 6,250 lines. `host-voice.test.js` in both apps fails until the clips are in. **Fractions' voices** are live (main f7e2095d, hub v140); he said they are good.
+
+## Grammar pictures (Dec 24, 2026, on the branch, not live)
+Every emoji in the lessons is a voxel picture or a plain icon: `apps/grammar/public/js/things.js` (79 pictures), 9 new pieces (envelope, mailbox, hourglass, road barrier,
+ear, name tag, theater masks, chain links, pointing hand) in `tools/front-pics/lesson-things.mjs` and on the Drawings checklist. Lessons named ▲, ● or 💬 get their picture from
+`lessonPic`, since those marks are also used in sentences and on buttons. The Montessori shapes in the sentences are as they were. Next: he looks at the private page, then hosts, then voices.
+Shalone said to work on the next app while Measure and Doubles record. After Grammar: Regroup.

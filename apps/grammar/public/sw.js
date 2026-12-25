@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v100-grammar";
+const VERSION = "v101-grammar";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "grammar";
@@ -16,6 +16,20 @@ const ASSETS = [
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/point.js", "js/kit/lesson.js",
   "js/today.js", "js/kit/sw-offline.js",
+  "js/things.js", "js/icons.js",
+  // The pictures inside the lessons (tools/front-pics/questions.mjs).
+  "things/adjective.webp", "things/adverb.webp", "things/apple.webp", "things/back.webp", "things/ball.webp", "things/bell.webp", "things/books.webp",
+  "things/boy-walk.webp", "things/boy.webp", "things/bricks.webp", "things/bridge.webp", "things/bubble.webp", "things/butterfly.webp", "things/cake.webp", "things/calendar.webp",
+  "things/capital.webp", "things/chain-links.webp", "things/chair.webp", "things/chick.webp", "things/conjunction.webp", "things/cottage.webp",
+  "things/crane.webp", "things/crown.webp", "things/dice.webp", "things/dog.webp", "things/eagle.webp", "things/ear.webp", "things/envelope.webp",
+  "things/footprints.webp", "things/fox.webp", "things/friends.webp", "things/girl-run.webp", "things/girl.webp", "things/girl2.webp", "things/hand.webp",
+  "things/hourglass.webp", "things/lion.webp", "things/magnifying-glass.webp", "things/mailbox.webp", "things/medal.webp", "things/moon.webp", "things/mountain.webp",
+  "things/mouse.webp", "things/name-tag.webp", "things/noun-verb.webp", "things/noun.webp", "things/owl.webp", "things/page.webp", "things/pencil.webp",
+  "things/pointing-hand.webp", "things/preposition.webp", "things/present.webp", "things/pronoun.webp", "things/puzzle.webp", "things/question.webp", "things/road-barrier.webp",
+  "things/ruler.webp", "things/scale.webp", "things/school-bag.webp", "things/scissors.webp", "things/sentence-blocks.webp", "things/shining-star.webp", "things/socks.webp",
+  "things/songbird.webp", "things/star.webp", "things/strawberry.webp", "things/sun.webp", "things/sunrise.webp", "things/tall-clock.webp", "things/target.webp",
+  "things/temple.webp", "things/theater-masks.webp", "things/think.webp", "things/traffic-light.webp", "things/train.webp", "things/trophy.webp", "things/trumpet.webp",
+  "things/turtle.webp", "things/verb.webp",
   "js/kit/front.js", "js/kit/front-look.js",
   // The front page's pictures (tools/front-pics).
   "pics/g1-a-an.webp", "pics/g1-cap-names.webp", "pics/g1-cap-start.webp", "pics/g1-end-marks.webp", "pics/g1-i-me.webp", "pics/g1-mix.webp",
