@@ -124,7 +124,8 @@ sections:
       - { at: 0, go: woods, camera: wide, holds: { torch: friar-1, torch-2: friar-2 }, friar-1: hold-out, friar-2: hold-out, francis-w: hands-back }
       - { at: On the night, clare-r: { walk: clare, speed: 0.75 } }
       - { at: Francis cut off, camera: near, clare-r: pray-standing, francis-w: hold-out }
-      - { at: And Clare gave, hide: clare-r, show: clare-n, clare-n: stand, francis-w: stand }
+      - { at: And Clare gave, light: vow, francis-w: stand }
+      - { at: and put on, hide: clare-r, show: clare-n, clare-n: stand }
       - { at: Now her whole, camera: wide, clare-n: pray-standing, francis-w: bless }
 
   - id: dress-q

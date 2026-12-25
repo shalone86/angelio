@@ -290,3 +290,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **What someone says is in his voice; "he said" is the narrator's.** `voices:` gives the whole sentence to him, so put "he said," before the words: "and said, No!" (his note, Dec 24).
 - **"Tap the lamp to light it": the lamp is dark before the tap** (`dark: true` on the icon-lamp, `then: { light: lamp.burn }` on the tap) (his note, Dec 24).
 - **Long tables are low** (0.36): at 0.56 the people behind it lost their bodies. A crowd that waits off stage starts far enough out that nobody walks through it (`m2-in`), and people leaving go in front of the one arriving (Dec 24).
+- A far background needs as much care as the front: layers of real things (trees, fields, farms, a town, mountains), not plain hills and blank boxes. `umbria` in `kits/knights-friars.js` is a model. The camera sees no farther than 40. His note, Dec 25.
+- Changing clothes or a promise to God is not a healing: no `heal: true`. A soft swell of candlelight instead (`light: vow` in `portiuncula`), which also covers the swap of bodies. Dec 25.
