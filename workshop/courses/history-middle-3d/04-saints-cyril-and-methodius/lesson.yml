@@ -13,7 +13,7 @@ kicker: The Middle Ages · Lesson 4
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Byzantine: Bizenteen }
+  respell: { Byzantine: Bizenteen, able: Abel }
   cast:
     cyril: { speaker: "qwen:saint-andrew", speed: 0.92 }
 music:

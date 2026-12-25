@@ -113,7 +113,10 @@
     return { ...base, marks: { ...base.marks, pope: at(-1.2, -1.0, 0.45), k1: at(-2.5, -0.75, 0.6), k2: at(1.2, -0.75, -0.45), k4: at(2.15, -0.55, -0.6), k3: at(-2.75, 0.45, 0.8), k6: at(2.9, 0.4, -0.85), k5: at(-1.75, 0.65, 0.85) }, solids: [...base.solids, [0, Z - 0.1, 1.7, 0.5, 0.85]], solidNames: [...base.solidNames, "the altar"], shots: { ...base.shots, wide: { pos: [0, 1.85, 5.6], look: [0, 1.25, -1.6] }, card: { pos: [0, 1.85, 5.9], look: [0, 1.6, -1.6] } },
       parts: { ...base.parts, "books.glow": { fade: 2.2, set(v) { k = soft(v); } } }, tick(t, idle, dt, cast) { base.tick(t, idle, dt, cast); halo.material.uniforms.amt.value = k * (0.6 + Math.sin(idle * 1.9) * 0.08); } };
   };
-  SETS["brothers-cell"] = function (THREE, scene, opts) { const base = SETS["macrina-evening"](THREE, scene, opts); return { ...base, marks: { ...base.marks, sit: at(-0.35, -0.6, -0.6) }, shots: { ...base.shots, wide: { pos: [0.1, 1.75, 3.3], look: [-0.5, 0.85, -0.8] }, card: { pos: [0.0, 1.7, 3.4], look: [-0.35, 1.15, -0.8] } } }; };
+  SETS["brothers-cell"] = function (THREE, scene, opts) { const base = SETS["macrina-evening"](THREE, scene, opts);
+    // his painted icon of the Mother of God in a carved gold frame, over the plain one of monk-cell (his note, Dec 25)
+    if (C.paintedIcon && PROPS["theotokos-icon"]) { const g = C.paintedIcon(THREE, "theotokos-icon", 0.56), b = new THREE.Box3().setFromObject(g), h = b.max.y - b.min.y, F = fineLayer(0.02); F.box(-0.33, -h / 2 - 0.05, -0.05, 0.33, h / 2 + 0.05, -0.01, (i, j) => pick(["#c8a04a", "#d8b25a", "#b88f3c"], i, j)); const f = F.mesh(THREE); g.position.set(0, -(b.max.y + b.min.y) / 2, 0.01); const o = new THREE.Group(); o.add(f, g); o.position.set(-0.9, 1.78, -1.9 + 0.27); scene.add(o); }
+    return { ...base, marks: { ...base.marks, sit: at(-0.35, -0.6, -0.6) }, shots: { ...base.shots, wide: { pos: [0.1, 1.75, 3.3], look: [-0.5, 0.85, -0.8] }, card: { pos: [0.0, 1.7, 3.4], look: [-0.35, 1.15, -0.8] } } }; };
 
   // ───────── Kyiv ─────────
   /** A statue of an old god of the Slavs, cut from one tree: a pointed cap, a long face, arms folded. */

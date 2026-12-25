@@ -297,3 +297,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **A sleeve is one color from shoulder to hand**, or it changes color when he breathes (his note, Dec 24).
 - **A hollow prop that falls over shows its open underside**: give it a foot (a thin disc) before it tips (Dec 25).
 - **A short last sentence that asks a question often stops dead** ("only one lung is enough?"): after two failed rounds, reword it; more takes don't help (Dec 25).
+- **When the sound check hears another word ("oble" for "able"), believe it**: respell it with a word that sounds the same (`able: Abel`) and record again; never pass it as a mishearing (his note, Dec 25).
