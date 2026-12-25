@@ -37,7 +37,7 @@ The home row stays one long row in order. The Saints page has three sections, ea
 
 ## Knights, Friars and Queens, second three: Nerses the Gracious, Joan of Arc, Sergius of Radonezh (started Dec 25, 2026)
 
-**Status:** drafts, not sent. They finish Teachers and Knights; next is that party (with its own new song), then Saints of the Whole World.
+**Status:** Nerses and Sergius approved Dec 25, 2026. Joan of Arc is still a draft (his note: her statue needs more detail). They finish Teachers and Knights; next is that party (with its own new song), then Saints of the Whole World.
 Lessons: `workshop/courses/saints-knights-3d/04…06`. Kit: `workshop/three/kits/knights-friars-2.js`.
 
 | Saint | Scenes | Tap |
