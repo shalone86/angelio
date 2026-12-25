@@ -1,7 +1,7 @@
 // Offline support (same strategy as articulation and Hablar): network first for the app so
 // updates show right away, cache first for fonts and voice clips. The game itself works offline.
 
-const VERSION = "v105";
+const VERSION = "v106";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "regroup";
@@ -13,6 +13,13 @@ const ASSETS = [
   "./", "index.html", "manifest.webmanifest", "icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png", "css/app.css",
   "js/app.js", "js/kit/api.js", "js/kit/dock.js", "js/kit/lesson.js", "js/kit/point.js", "js/lessons.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/board.js", "js/game.js", "js/mat.js", "js/math.js", "js/sense.js", "js/sense45.js", "js/sense12.js", "js/senseview.js", "js/estimate.js", "js/estlessons.js", "js/estview.js", "js/show.js", "js/spoken.js", "js/runner.js", "js/quick.js", "js/meet.js", "js/kit/sound.js", "js/kit/store.js", "js/kit/tts.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/speech.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js",
   "js/today.js", "js/kit/sw-offline.js",
+  "js/things.js", "js/icons.js",
+  // The pictures inside the lessons (tools/front-pics/questions.mjs).
+  "things/balloon.webp", "things/book.webp", "things/boots.webp", "things/calendar.webp", "things/coin.webp", "things/dice.webp", "things/elephant.webp",
+  "things/fox.webp", "things/frog.webp", "things/greater-less.webp", "things/hand.webp", "things/magnifying-glass.webp", "things/minus.webp", "things/numbers.webp",
+  "things/owl.webp", "things/pin.webp", "things/plus.webp", "things/plus-minus.webp", "things/puzzle.webp", "things/rabbit.webp", "things/rocket.webp",
+  "things/scale.webp", "things/shining-star.webp", "things/sun-cloud.webp", "things/target.webp", "things/ten.webp", "things/think.webp", "things/trophy.webp",
+  "things/turtle.webp", "things/whale.webp",
   "js/kit/front.js", "js/kit/front-look.js",
   // The front page's pictures (tools/front-pics).
   "pics/1-add.webp", "pics/1-add3.webp", "pics/1-check.webp", "pics/1-meet.webp", "pics/1-missing.webp", "pics/1-mix.webp", "pics/1-need.webp",

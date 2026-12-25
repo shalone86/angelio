@@ -55,6 +55,7 @@ export const ICONS = {
   "✅": '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#3fa35a"/><path d="M7.200 12.500l3.300 3.300L16.800 9" stroke="#fff" stroke-width="2.800"/></svg>',
   "❌": '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#d8453a"/><path d="M8.300 8.300l7.400 7.400M15.700 8.300l-7.400 7.400" stroke="#fff" stroke-width="2.800"/></svg>',
   "🧹": svg('<path d="M4.500 15.500l8-9.500a2 2 0 0 1 2.900-.200l4 3.500a2 2 0 0 1 .200 2.900L13 19.500H8zM9 10.500l6.500 5.700M4 20.500h16"/>'),
+  "🤲": svg('<path d="M2.500 12H9M6 8.500L9.500 12 6 15.500M21.500 12H15M18 8.500L14.500 12l3.500 3.500"/>'),
   "📋": svg('<rect x="8" y="8" width="11.500" height="12.500" rx="2"/><path d="M5 16V5.500a2 2 0 0 1 2-2h8.500"/>'),
   "⚡": svg('<path d="M13 3L5.500 13.500H12L11 21l7.500-10.500H12z" fill="currentColor"/>'),
 };
