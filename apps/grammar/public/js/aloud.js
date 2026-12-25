@@ -26,4 +26,4 @@ export function askChoices(choices) {
   if (plain.some((c) => /[,.!?]/.test(c) || c.split(" ").length > 5)) return `${plain.map((c, i) => (i ? `Or, ${c}` : c)).join(". ")}?`; // whole sentences: one at a time
   return `Is it ${orList(plain)}?`;
 }
-const orList = (list) => `${list.slice(0, -1).join(", ")}, or ${list.at(-1)}`;
+const orList = (list) => `${list.slice(0, -1).join(", ")}, or ${list[list.length - 1]}`;

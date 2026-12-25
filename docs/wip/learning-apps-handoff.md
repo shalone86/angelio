@@ -104,3 +104,10 @@ Next: when record-app.py is done, `node tools/host-voice.mjs <rec>/<app> <app>` 
 Offered:
 Offered, none used before, men and women equal. Grammar: 1 penguin (man), 2 parrot (woman), 3 deer (man), 4 wolf (woman), 5 swan (woman). Regroup: 1 monkey (man), 2 otter (woman), 3 panda (man), 4 zebra (woman), 5 dolphin (man).
 Voices A and B for each are ones he already chose (`REUSE` in `tools/host-voices/design.py`), all different within an app. The page: `hostpage.py <voices> <out> grammar-regroup`. Picks are saved in its database (`picks`, `notes`).
+
+## Letters, Read, Spell and Write pictures (Dec 25, 2026, on the branch, not live)
+
+He said "Start the pictures". Letters 326, Read 328, Spell 312, Write 177; 158 new voxel pieces in `tools/front-pics/word-things.mjs`, all on the Drawings checklist with a .vox.
+`tools/front-pics/word-pics.txt` has one line per emoji (emoji, picture, spec). After a change: `node tools/front-pics/word-pics.mjs`, then `node tools/front-pics/questions.mjs letters read spell write`. The script writes each app's `things.js` and the list in `sw.js`.
+Private pages (Notes button; Read's stories need the hub, so they don't load there): Letters a01e2872-b58b-4a2a-b66c-a65db15a8854, Read 7a2ec47a-42b2-4ea6-b680-b2b7a28cdeb4, Spell 1d97ea41-74a8-4327-94f0-c1eca5024a63, Write 35b1bdf9-a55d-432c-99ee-937004718ba6.
+Next: his notes, then hosts (no repeats, equal men and women), then voices. The letter sounds stay his own recordings. After these four: one matching set of voxel icons for the homepage and the apps, on a private page first.
