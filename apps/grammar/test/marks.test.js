@@ -84,7 +84,7 @@ test("the choices, the Watch How demo and Grammar Sense draw the colored commas"
   assert.match(css, /\.pmark \{[^}]*color: var\(--purple\)[^}]*background: var\(--purple-soft\)[^}]*box-shadow/);
   assert.doesNotMatch(css.match(/\.pmark \{[^}]*\}/)[0], /margin/, "the chip adds no space, so a missing space still shows");
   // the commas levels' How It Works examples use the same chip
-  const intros = read("js/grammar.js").match(/onboarding-focus">[^<]*(We visited Austin|When the bell rang|I bought apples)[^\n]*/g);
+  const intros = read("js/grammar.js").match(/onboarding-focus">(?:<span>)?[^<]*(We visited Austin|When the bell rang|I bought apples)[^\n]*/g);
   assert.equal(intros.length, 3);
   for (const line of intros) assert.match(line, /class="pmark">,/);
   // works offline
