@@ -30,6 +30,7 @@ def measures(t):
     t = re.sub(r"(\d)([½¼¾⅛⅜⅝⅞⅓⅔])", lambda m: m[1] + (" and a half" if m[2] == "½" else " and " + FRAC[m[2]]), t)
     for a, b in FRAC.items(): t = t.replace(a, b)
     t = re.sub(r"\b(\d+)(?:st|nd|rd|th)\b", lambda m: nth(int(m[1])), t)
+    t = re.sub(r"((?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2},? )(1[1-9]|20)(\d\d)\b", lambda m: m[1] + num(int(m[2])) + " " + (num(int(m[3])) if int(m[3]) > 9 else "oh " + num(int(m[3]))), t)  # a year
     t = re.sub(r"\b(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})\b", lambda m: f"{m[1]} {nth(int(m[2]))}", t)
     t = re.sub(r"\b(Mon|Tue|Wed|Thu|Fri)\b", lambda m: {"Mon": "Monday", "Tue": "Tuesday", "Wed": "Wednesday", "Thu": "Thursday", "Fri": "Friday"}[m[1]], t)
     t = t.replace("tap / Slide", "tap the Slide buttons").replace("~", "about ").replace("↔", "and").replace("•", "").replace("(÷ by", "(divide by").replace("× =", "× what =")
@@ -50,7 +51,7 @@ def spoken(t):
     t = re.sub(r"\b([A-J])(\d)\b", r"\1 \2", t)
     for a, b in (("×", "times"), ("÷", "divided by"), ("+", "plus"), ("−", "minus"), ("=", "equals"), ("<", "is less than"), (">", "is more than"), ("→", ", then "), ("↑", "")): t = t.replace(a, f" {b} ")
     t = re.sub(r"(?<=\d) - (?=\d)", " minus ", t)
-    t = re.sub(r"\d+", lambda m: num(int(m[0])), t)
+    t = re.sub(r"\d+", lambda m: num(int(m[0])), t); t = re.sub(r"\b[A-Z]{4,}\b", lambda m: m[0].lower(), t)  # LEFT is a word, not letters
     t = re.sub(r"\s+", " ", re.sub(r"\s+([,.!?;:])", r"\1", t)); t = re.sub(r",(\s*[,.!?;:])", r"\1", t).strip(" ,")
     t = t[0].upper() + t[1:]
     t = re.sub(r"[:;,]\.?$", ".", re.sub(r"([!?])\.$", r"\1", t.strip())).replace("divided by by", "divided by").replace("Divided by by", "Divided by")
@@ -70,5 +71,5 @@ if __name__ == "__main__":
     for a, b in {"Read Thu (20) and Tue (15).": "Read Thursday, twenty, and Tuesday, fifteen.", "4 + 2 equals 6, and the pieces stay 5ths: six fifths.": "Four plus two equals six, and the pieces stay fifths: six fifths.", "Half of 5 is 2.5.": "Half of five is two point five.",
                  "Count by the bigger one: 5, 10, 15…": "Count by the bigger one: five, ten, fifteen.", "The Church is at C2": "The Church is at C two.", "Go to (3, 2)!": "Go to three, two!", "3/8 of 120": "Three eighths of one hundred twenty.",
                  "1 + 3 = 4 blocks!": "One plus three equals four blocks!", "one fifth equals ?%.": "One fifth equals what percent?", "one eighth means 1 ÷ ?.": "One eighth means one divided by what?", "Half past 2, or 2:30!": "Half past two, or two thirty!", "10:05 + 25 minutes": "Ten oh five plus twenty-five minutes.", "$3.75 + $2.50 = $6.25.": "Three dollars and seventy-five cents plus two dollars and fifty cents equals six dollars and twenty-five cents.",
-                 "3½ in has 1 X mark, 1¢": "Three and a half inches has one X mark, one cent.", "500 grams + 500 grams = 1,000 grams": "Five hundred grams plus five hundred grams equals one thousand grams.", "It ends at 2:00 PM.": "It ends at two P.M.", "Is it 7:30 AM or PM?": "Is it seven thirty A.M. or P.M.?", "Double 12 is:": "Double twelve is.", "The 3rd is June 18.": "The third is June eighteenth.", "1/2": "One half.", "You found the School ( ).": "You found the School."}.items(): assert spoken(a) == b, (a, spoken(a), b)
+                 "3½ in has 1 X mark, 1¢": "Three and a half inches has one X mark, one cent.", "500 grams + 500 grams = 1,000 grams": "Five hundred grams plus five hundred grams equals one thousand grams.", "It ends at 2:00 PM.": "It ends at two P.M.", "Is it 7:30 AM or PM?": "Is it seven thirty A.M. or P.M.?", "Double 12 is:": "Double twelve is.", "The 3rd is June 18.": "The third is June eighteenth.", "Mass on July 4, 1776.": "Mass on July fourth, seventeen seventy-six.", "1/2": "One half.", "You found the School ( ).": "You found the School."}.items(): assert spoken(a) == b, (a, spoken(a), b)
     print("spoken: ok")

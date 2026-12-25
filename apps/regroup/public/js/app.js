@@ -3,7 +3,7 @@
 // the articulation and Hablar apps).
 
 import { stickerPic } from "./kit/sticker-pics.js";
-import { INT_PLACES, WORLDS, STAGES, WATCH_KINDS, stageById, stagesOfWorld, makeStage, itemKey, countOf, exampleFor, zeroExampleFor, hasZeroDemo, starsFor } from "./math.js";
+import { INT_PLACES, WORLDS, STAGES, WATCH_KINDS, stageById, stagesOfWorld, makeStage, ROUNDS, countOf, exampleFor, zeroExampleFor, hasZeroDemo, starsFor } from "./math.js";
 import { Game } from "./game.js";
 import { Quick } from "./quick.js";
 import { Meet } from "./meet.js";
@@ -24,13 +24,14 @@ import { viewShow } from "./show.js";
 import { estLevel, estForGrade } from "./estimate.js";
 import { viewEstimate, viewEstWatch } from "./estview.js";
 import { jingleOnce } from "./kit/jingle.js";
-import { vary } from "./kit/vary.js";
+import { vary } from "./ways.js";
 import { STICKER_WORLD } from "./kit/stickers.js";
 import { todayNext, todayAdvance, todayMarkDone } from "./kit/today.js";
 
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
-import { loadThings } from "./things.js";
+import { loadThings, hostPic } from "./things.js";
+import { hostReads, mixRounds } from "./host-voice.js";
 import { plainIcons } from "./icons.js";
 plainIcons(); // our pictures and icons in place of emoji
 loadThings();
@@ -77,6 +78,7 @@ function route() {
   cleanup = null;
   stop({ count: false });
   clearAutoMute();
+  hostReads(null); // the usual voice, until a lesson opens
   B.clearFx();
   B.setSlow(1);
   document.body.classList.remove("in-game");
@@ -173,7 +175,7 @@ function finishSense(level, mistakes, next) {
 
 function playShell(stage, { watch = false } = {}) {
   document.body.classList.add("in-game");
-  const w = WORLDS[stage.world - 1];
+  hostReads(stage.world); // this grade's animal reads
   app.innerHTML = `
     <section class="play">
       <div class="play-top">
@@ -184,7 +186,7 @@ function playShell(stage, { watch = false } = {}) {
         <button class="icon-btn toggle" data-voice aria-pressed="${S.settings().readAloud}" title="Read aloud">🔊</button>
       </div>
       <div class="bubble" aria-live="polite">
-        <span class="mascot" aria-hidden="true">${w.emoji}</span>
+        <span class="mascot" aria-hidden="true">${hostPic(stage.world)}</span>
         <p class="say"></p>
         <button class="icon-btn replay" aria-label="Say it again">🔁</button>
       </div>
@@ -228,8 +230,7 @@ function viewPlay(id) {
   const compact = stage.world === 4 && window.innerWidth < 560;
   const blocksOn = wireToggles(shell, () => game, compact ? false : S.settings().blocks);
   const meet = stage.kind === "meet";
-  const problems = meet ? [] : makeStage(stage, Date.now(), S.seenQuestions(stage.id));
-  if (!meet) S.rememberQuestions(stage.id, problems.map(itemKey), 25);
+  const problems = meet ? [] : mixRounds(stage.id, ROUNDS, (n) => makeStage(stage, n));
   let mistakes = 0, hints = 0;
 
   // 📖 opens the "How it works" card again over the problem; back, its line is said again (kit/lesson.js).

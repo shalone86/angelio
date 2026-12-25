@@ -4,7 +4,7 @@
 import { placesFor, meetTasks, count } from "./math.js";
 import * as B from "./board.js";
 import { sfx } from "./kit/sound.js";
-import { praise, vary } from "./kit/vary.js";
+import { praise, vary } from "./ways.js";
 import { pointTo } from "./kit/point.js";
 import { Runner, Abort } from "./runner.js";
 

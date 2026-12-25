@@ -13,8 +13,9 @@ import {
 } from "./grammar.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
-import { say, nextButton, starsFor, showFinish, pick, esc } from "./kit/ui.js";
-import { speak, stop as stopTts } from "./kit/tts.js";
+import { nextButton, starsFor, showFinish, pick, esc } from "./kit/ui.js";
+import { stop as stopTts } from "./kit/tts.js";
+import { speak, say, askChoices } from "./aloud.js";
 import { pointTo } from "./kit/point.js";
 import { BACK_LABEL } from "./kit/lesson.js";
 import { isIntro } from "./kit/today.js";
@@ -32,7 +33,7 @@ import { markSvg, MARKS, sentenceHtml, trayHtml } from "./proof.js";
 /** A choice sentence on screen: book titles written *like this* show slanted (grade 5 titles). */
 const titleHtml = (t) => esc(t).replace(/\*([^*]+)\*/g, '<i class="title-i">$1</i>');
 
-const FOLLOWUP_PROMPTS = [
+export const FOLLOWUP_PROMPTS = [
   "Let's try this one!",
   "Now, try this question!",
   "Here comes the next one!",
@@ -66,11 +67,11 @@ export class Game {
   readAloudText(q) {
     const plain = (t) => String(t ?? "").replace(/<[^>]+>/g, "").replace(/\*/g, "").replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
     if (q.speakAll) return q.speakAll; // proofreading levels say it their own way
-    if (q.readText) return `${plain(q.instruction)} ${q.readText} Is it ${q.choices.join(", ").replace(/, ([^,]*)$/, ", or $1")}?`;
+    if (q.readText) return `${plain(q.instruction)} ${q.readText} ${askChoices(q.choices)}`;
     const parts = [plain(q.instruction)];
     const words = (list) => (list ?? []).map((w) => (typeof w === "string" ? w : w.word)).join(" ");
     let sentence = "";
-    if (q.mode === "order") sentence = q.scrambled?.length ? `The words are: ${q.scrambled.join(", ")}.` : "";
+    if (q.mode === "order") sentence = q.scrambled?.length ? `The words are: ${q.scrambled.map((w) => w.replace(/[.,!?]+$/, "")).join(", ")}.` : "";
     else if (q.mode === "montessori-intro") sentence = "";
     else if (q.mode === "capital-start" || q.mode === "capital-names" || q.mode === "capital-proper") sentence = q.broken ?? q.spoken ?? "";
     else if (q.mode === "spacing") sentence = q.correct ?? q.spoken ?? "";
@@ -81,8 +82,7 @@ export class Game {
     if (q.mode === "montessori-intro" && q.askType === "name") {
       parts.push(`Is it ${q.choices.map((c) => PARTS_OF_SPEECH[c]?.name ?? c).join(", ").replace(/, ([^,]*)$/, ", or $1")}?`);
     } else if (Array.isArray(q.choices) && q.choices.length && q.choices.every((c) => typeof c === "string") && q.mode !== "montessori-intro") {
-      const names = q.choices.map((c) => ({ ".": "period", "?": "question mark", "!": "exclamation point", ",": "comma" }[c] ?? c));
-      parts.push(`Is it ${names.join(", ").replace(/, ([^,]*)$/, ", or $1")}?`);
+      parts.push(askChoices(q.choices));
     }
     return parts.filter(Boolean).join(" ");
   }

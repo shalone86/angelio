@@ -95,6 +95,12 @@ Every emoji in the lessons is a voxel picture or a plain icon (`apps/regroup/pub
 number line, `< >` tiles for the crocodile, boots for the shoe, a puzzle piece for the detective). A wrong answer on the rounding number line no longer slides off the card.
 Next: he looks at the private page, then hosts, then voices. Sticker prizes stay emoji.
 
-## Grammar and Regroup hosts (Dec 25, 2026, waiting for his picks)
+## Grammar and Regroup hosts (Dec 25, 2026: picks in, recording)
+His picks: penguin = songbird's voice, parrot = duck, deer = lion, wolf = giraffe, swan = elephant; monkey = fox, otter = chick, panda = bear, zebra = cat, dolphin = songbird (copied in tools/host-voices/refs).
+Lines are listed without playing: `node tools/host-voices/say-grammar.mjs` and `say-regroup.mjs` write lines-<app>.json, and each app's test/host-voice.test.js checks every one is recorded (2 tests in each app fail until the recordings are in).
+Grammar: every question keeps its choices in one order (marks.js fixedOrder); lines are said through js/aloud.js (Saint Mary, add E S). Single words a child taps keep the usual voice. Regroup: 3 set rounds, mixed (math.js ROUNDS); js/ways.js.
+Next: when record-app.py is done, `node tools/host-voice.mjs <rec>/<app> <app>` for each, listen check, private voice pages, his OK, then push (hub v147 or later, check main first).
+
+Offered:
 Offered, none used before, men and women equal. Grammar: 1 penguin (man), 2 parrot (woman), 3 deer (man), 4 wolf (woman), 5 swan (woman). Regroup: 1 monkey (man), 2 otter (woman), 3 panda (man), 4 zebra (woman), 5 dolphin (man).
 Voices A and B for each are ones he already chose (`REUSE` in `tools/host-voices/design.py`), all different within an app. The page: `hostpage.py <voices> <out> grammar-regroup`. Picks are saved in its database (`picks`, `notes`).

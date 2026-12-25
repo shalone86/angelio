@@ -29,7 +29,7 @@ export function hostReads(grade) { const who = HOSTS[grade]; setHostLines(who ? 
  */
 export function mixRounds(id, count, make) {
   if (globalThis.__angelioRound) return make(globalThis.__angelioRound); // tools/host-voices/collect-app.cjs plays one round at a time
-  const key = `angelio:rounds:${id}`, rounds = Array.from({ length: count }, (_, i) => make(i + 1)), what = (q) => JSON.stringify([q.say ?? q.prompt ?? q.q ?? q.instruction, q.answer]);
+  const key = `angelio:rounds:${id}`, rounds = Array.from({ length: count }, (_, i) => make(i + 1)), what = (q) => JSON.stringify([q.say ?? q.prompt ?? q.q ?? q.instruction ?? q, q.answer]);
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(key)) ?? {}; } catch { /* storage blocked, or never played */ }
   const slots = rounds[0].map((_, slot) => {

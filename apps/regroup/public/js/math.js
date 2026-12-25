@@ -589,6 +589,9 @@ export const REVIEW_KINDS = {
 
 export const itemKey = (it) => [it.type, it.op, it.a, it.b, it.nums?.join("+"), it.check?.claim, it.blanks?.map((b) => `${b.row}${b.pos}`).join(""), it.rows ? `${it.rows.a},${it.rows.b}` : ""].join(":");
 
+/** How many set rounds each stage, estimation lesson and Number Sense lesson has: every line is recorded, and a lesson mixes them (host-voice.js mixRounds). */
+export const ROUNDS = 3;
+
 /** The items of a stage (what `app.js` plays), replayable from a seed. */
 export function makeStage(stage, seed = Date.now(), avoidKeys = []) {
   const rand = seeded(seed);
