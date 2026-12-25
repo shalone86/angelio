@@ -63,8 +63,7 @@ stage:
       set: king-crowning
       cast:
         dunstan-k: { body: man, figure: saint-dunstan-idle, mark: dunstan, recolor: { "#ffd75e": none }, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#f0c69a" } }
-        edgar-0: { body: man-beard, figure: king-david-staff-idle, mark: king, instant: true, recolor: { "#e9ba42": none, "#a3121c": none }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
-        edgar: { body: man-beard, figure: king-david-staff-idle, mark: king, hidden: true, instant: true, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+        edgar: { body: man-beard, figure: king-david-staff-idle, mark: king, crown: none, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
         m-2: { body: man, figure: monk-brown-idle, mark: w1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0" } }
         lady-k: { body: woman, figure: woman-veil-idle, mark: w2, recolor: { "#f4efe6": "#6a8a5a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a84a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
         lord-k: { body: man-beard, figure: man-beard-idle, mark: w3, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#3f6a8a", belt: "#4a3020", shoes: "#5a4030" } }
@@ -169,8 +168,8 @@ sections:
       A gentle teacher! Later, Dunstan became a very important man. He was the Archbishop of Canterbury! He took care of widows, and of children with no parents. And he helped to crown a king, named Edgar. But Dunstan never stopped making things. Even when he was the archbishop, he still made bells, and organs to play music! Dunstan worked with his hands, and he did it for God. Saint Paul wrote,
     cues:
       - { at: 0, go: crowning, camera: wide, m-2: hands-back }
-      - { at: And he helped, camera: near, dunstan-k: hold-out, holds: { crown: dunstan-k } }
-      - { at: named Edgar, holds: { crown: none }, hide: edgar-0, show: edgar, dunstan-k: stand }
+      - { at: And he helped, camera: near, dunstan-k: hold-out, edgar: { crown: dunstan-k } }
+      - { at: named Edgar, dunstan-k: hold-out, edgar: { crown: on } }
       - { at: But Dunstan never, camera: wide, dunstan-k: hold-wide, lady-k: pray-standing }
       - { at: Dunstan worked, camera: near, dunstan-k: pray-standing }
 

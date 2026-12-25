@@ -15,10 +15,11 @@ for (const [k, p] of Object.entries(PEOPLE)) {
     if (p.staff) for (const h of f.filter((c) => c[3] === p.look.skin && c[1] < ye - 1 && c[0] === x0 + 3)) if (!f.some((c) => c[0] === x0 - 1 && c[1] === h[1] && c[2] === h[2])) f.push([x0 - 1, h[1], h[2], h[3]]);
     const isCrown = (c) => c[1] >= top && GOLD.has(String(c[3]).toLowerCase()), bare = f.filter((c) => !isCrown(c)), tuft = [];
     for (let x = 0; x < 4; x++) for (let z = 0; z < 3; z++) tuft.push([x0 + x, top, z1 - z, p.cover ?? p.look.hair]);   // his own top of hair (man-idle, woman-idle): 4 wide, 3 deep
-    // both hands up at the crown (one row higher in the second), the arms in front of long hair
-    const hands = bare.filter((c) => c[1] < ye - 1 && c[3] === p.look.skin && (c[0] === x0 - 1 || c[0] === x0 + 3)), sleeve = bare.find((c) => c[1] === Math.max(...hands.map((h) => h[1])) + 1 && c[0] === x0 - 1 && c[3] !== p.look.hair && c[3] !== p.cover)?.[3] ?? "#6b3a8a";
-    const long = bare.some((c) => c[0] === x0 - 2 && c[1] >= ye - 1), noHands = bare.filter((c) => !hands.includes(c));
-    for (const n of [0, 1]) { const arms = []; for (const x of [x0 - 2, x0 + 4]) { const z = z1 + (long ? 1 : 0); for (let y = ye - 2; y <= ye + n; y++) arms.push([x, y, z, sleeve]); arms.push([x, ye + 1 + n, z, p.look.skin]); } up.flat[n].push([...noHands, ...arms]); up.hair[n].push([...noHands, ...tuft, ...arms]); }
+    // both arms up at the sides, as far as they reach with their own three blocks (his note: a limb never stretches); then the crown floats
+    const arm = (c) => (c[0] === x0 - 1 || c[0] === x0 + 3) && c[1] <= ye - 2 && c[1] >= ye - 4 && c[2] === z1 - 1, sleeve = bare.find((c) => arm(c) && c[1] === ye - 2)?.[3] ?? "#6b3a8a";
+    const long = bare.some((c) => c[0] === x0 - 2 && c[1] >= ye - 1), body = bare.filter((c) => !arm(c)), arms = [];
+    for (const [x, s] of [[x0 - 1, -1], [x0 + 3, 1]]) arms.push([x, ye - 2, z1 - 1, sleeve], [x + s, ye - 2, z1 - 1, sleeve], [x + s * (long ? 2 : 1), ye - 1, z1 - 1, p.look.skin]);
+    for (const n of [0, 1]) { up.flat[n].push([...body, ...arms]); up.hair[n].push([...body, ...tuft, ...arms]); }
     now.push(f); flat.push(bare); hair.push([...bare, ...tuft]);
   }
   out[k] = { name: p.name, look: p.look, cover: p.cover ?? p.look.hair, now, flat, hair, flat1: up.flat[0], flat2: up.flat[1], hair1: up.hair[0], hair2: up.hair[1] };

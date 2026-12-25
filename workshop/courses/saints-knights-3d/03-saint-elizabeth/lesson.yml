@@ -42,8 +42,7 @@ stage:
     church:
       set: elizabeth-church
       cast:
-        eliz-k: { body: woman, figure: kitchen-chef-elizabeth-idle, head: false, mark: elizabeth, instant: true, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
-        eliz-n: { body: woman, figure: kitchen-chef-elizabeth-idle, head: false, mark: elizabeth, hidden: true, instant: true, recolor: { "#e9ba42": none, "#a3121c": none }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        eliz-k: { body: woman, figure: kitchen-chef-elizabeth-idle, head: false, mark: elizabeth, crown: on, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
         lady-1: { body: woman, figure: woman-veil-idle, mark: lady-1, recolor: { "#f4efe6": "#d8c0e0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#5a4a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
         lord-1: { body: old-man, figure: old-man-idle, mark: lady-2, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#7a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
     road:
@@ -118,10 +117,10 @@ sections:
     cues:
       - { at: 0, go: church, camera: wide, lady-1: hands-back, lord-1: hands-back }
       - { at: One day she, camera: near, eliz-k: pray-standing }
-      - { at: She took off, hide: eliz-k, show: eliz-n, eliz-n: hold-low, holds: { crown: eliz-n } }
-      - { at: and she laid, holds: { crown: none }, light: crown.laid, eliz-n: stand }
-      - { at: A lady asked, camera: wide, lady-1: hold-out, eliz-n: stand }
-      - { at: And Elizabeth said, camera: near, lady-1: stand, eliz-n: pray-standing }
+      - { at: something surprising, eliz-k: { pose: hold-low, crown: off } }
+      - { at: laid it down, eliz-k: { pose: stand, crown: crown-floor } }
+      - { at: A lady asked, camera: wide, lady-1: hold-out, eliz-k: stand }
+      - { at: And Elizabeth said, camera: near, lady-1: stand, eliz-k: pray-standing }
 
   - id: quote-1
     say: >-
