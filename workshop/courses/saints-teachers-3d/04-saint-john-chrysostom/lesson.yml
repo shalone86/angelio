@@ -90,7 +90,7 @@ stage:
         dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a5a8a", belt: "#4a3020", shoes: "#5a4030" } }
         gran-t: { body: old-man, figure: old-man-idle, mark: gran, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#7a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
       props:
-        lamp: { kit: icon-lamp, mark: lamp }
+        lamp: { kit: icon-lamp, mark: lamp, dark: true }
 
 sections:
   - id: title
@@ -217,6 +217,7 @@ sections:
       Tap the little lamp to light it!
     ask:
       tap: lamp.flame
+      then: { light: lamp.burn }
       q: Tap the little lamp to light it!
       hint: 4
       auto: 1.6
