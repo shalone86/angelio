@@ -3,7 +3,7 @@
 //   SETS["candle-corner"]    a family's prayer corner at night: the icon of Christ and the icon of the Theotokos under an
 //                            embroidered cloth, a red oil lamp, candles in sand, a Bible, the moon in the window. Marks: child (kneeling
 //                            alone before the icons), f1, f2, f4, f5 (a family round them). Shots: wide, child, family.
-//   SETS["farmer-chapel"]    a small stone village church long ago: an altar with the tabernacle, the red lamp, a tall window with the
+//   SETS["farmer-chapel"]    (option pews: false) a small stone village church long ago: an altar with the tabernacle, the red lamp, a tall window with the
 //                            sun coming in, the farmer's straw hat on the pew and his rake by the wall. Marks: farmer, priest.
 //                            Shots: wide, look.
 //   SETS["east-west-prayer"] an Eastern church and a Roman one side by side, the same size: an icon screen with its royal doors;
@@ -127,7 +127,7 @@
   };
 
   // ───────── the farmer's church ─────────
-  SETS["farmer-chapel"] = function (THREE, scene) {
+  SETS["farmer-chapel"] = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#2a241e");
     const B = fineLayer(0.05), P = fineLayer(0.03), W = 3.3, WZ = -2.5, H = 3.9, flames = [], stone = ashlar(["#cfc2a6", "#c6b899", "#d8ccb2", "#bdae8e"], "x", 6, 14), side = ashlar(["#c4b698", "#bbac8c", "#cec1a4", "#b2a382"], "z", 6, 14);
     const niche = (X, Y) => { const dx = Math.abs(X), r = 0.95; return Y < 0.3 ? 9 : Y < 2.2 ? dx - r : Math.hypot(dx, Y - 2.2) - r; };
@@ -155,10 +155,12 @@
     const LX = -1.5, LY = 1.95, LZ = WZ + 0.85; P.box(LX - 0.075, LY, LZ - 0.075, LX + 0.075, LY + 0.18, LZ + 0.075, "#d42636"); P.box(LX - 0.1, LY + 0.18, LZ - 0.1, LX + 0.1, LY + 0.21, LZ + 0.1, GOLD[2]); P.box(LX - 0.05, LY - 0.06, LZ - 0.05, LX + 0.05, LY, LZ + 0.05, GOLD[1]);
     for (const dx of [-0.08, 0.08]) for (let k = 0; k < 9; k++) P.set(P.r(LX + dx * (1 - k / 9)), P.r(LY + 0.21) + k, P.r(LZ), GOLD[0]); for (let y = P.r(LY + 0.48); y < P.r(H); y++) if (y % 3) P.set(P.r(LX), y, P.r(LZ), "#9a7a34"); glowAt(THREE, scene, LX, LY + 0.09, LZ, 0.85, 0.75, "#ff4a3a");
     for (const s of [-1, 1]) flowers(P, s * 1.24, 0.34, WZ + 0.5, "#4a78b0");
-    // pews with carved ends, the straw hat on the first one; the farmer's rake leans in the corner
+    // pews with carved ends, the straw hat on the first one; the farmer's rake leans in the corner (`pews: false`: an open floor, knights-friars.js)
+    if (opts.pews !== false) {
     for (const [z, x0, x1] of [[1.0, 0.75, 3.0], [2.3, 0.75, 3.0], [2.3, -3.0, -0.75]]) { B.box(x0, 0.35, z, x1, 0.42, z + 0.4, plank(9)); B.box(x0, 0.4, z + 0.35, x1, 0.85, z + 0.42, plank(4)); for (const x of [x0, x1 - 0.1]) B.box(x, 0, z - 0.05, x + 0.1, 0.9, z + 0.45, (a, y, c) => (y > 15 ? "#5a361c" : pick(WOOD, 1, y >> 1, c >> 1))); }
     putProp(THREE, scene, "straw-hat", {}, 1.25, 0.41, 1.2, 0.4);
     const rake = new THREE.Group(), R = fineLayer(0.03); R.box(-0.015, 0, -0.015, 0.015, 1.55, 0.015, mix("#a8794a", 0.06)); R.box(-0.24, 1.55, -0.03, 0.24, 1.61, 0.03, mix("#8a5c34", 0.06)); for (let i = 0; i < 6; i++) R.box(-0.225 + i * 0.09, 1.57, 0.03, -0.195 + i * 0.09, 1.6, 0.17, "#a8794a"); rake.add(R.mesh(THREE)); rake.position.set(2.75, 0, WZ + 0.62); rake.rotation.x = -0.32; scene.add(rake);
+    }
     scene.add(B.mesh(THREE), aside(P.mesh(THREE)));
     const beam = new THREE.BufferGeometry(), q = [[3.28, 1.4, -1.1], [3.28, 2.9, -0.75], [-0.9, 0.9, 0.0], [-0.2, 0.0, -0.4]]; beam.setAttribute("position", new THREE.BufferAttribute(new Float32Array([...q[0], ...q[1], ...q[2], ...q[0], ...q[2], ...q[3]]), 3));
     const bm = new THREE.Mesh(beam, new THREE.MeshBasicMaterial({ color: "#ffe9b0", transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); scene.add(bm);

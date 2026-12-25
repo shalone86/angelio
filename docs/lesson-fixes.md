@@ -135,7 +135,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Every pose bobs, also sitting, kneeling, blessing, a child's and a big-bearded man's: the engine makes the second frame itself (`bobOf` in core.js). It needs the eyes, so hair is never the eye color (Dec 21).
 - Jesus never cries, not on the cross either; everyone else there may (`eyes: sad`). Mary and John at the cross have their hands in prayer: `pray` with `poses: { kneel: mary-pray }` for her, `pray-standing` for a man without a beard (his notes, Dec 21).
 - When the words say someone takes or gives a thing, show it in his hands: `hold-out` with `holds: { bread: jesus }` (his note on "He took bread", Dec 21).
-- `hold-out` is quietly refused when long hair or a veil hangs in front of the shoulders (the woman, the veiled woman): their arms stay down and the thing floats. Use `hold-low` for them, and look closely at the hands.
+- `hold-out` is quietly refused when long hair or a veil hangs in front of the shoulders (the woman, the veiled woman): their arms stay down and the thing floats. Use `hold-low` for them, and look closely at the hands. Since Dec 24 `hold-low` also works for people with short sleeves (the nuns, `kitchen-chef-elizabeth-idle`); `saint-clare-idle` carries her own monstrance at her side, so outside the thumbnail Clare is `nun-brown-idle`.
 - A figure whose idle only moves a flame or a page (`server-candle-idle`) gets `bob: true` on its cast entry (Dec 21).
 - `sit`, `sit-long` and `sit-cross` need a `<body>-poses` sheet: his robed figures (`joseph-idle`, the fishermen) have none and stay standing, so use them behind a table and `man-idle` / `man-beard-idle` where the legs show (the Last Supper, Dec 21).
 - A head cloth with a cord (shepherd) is one piece: it turns and bobs with his head and never swings by itself (Dec 21).
@@ -289,3 +289,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **A veil under a crown turns with her head** like hair does. Still, someone with a long veil who talks to a person beside her turns her whole body (a mark of its own, `olga-talk`), not only her head (his note, Dec 24).
 - **What someone says is in his voice; "he said" is the narrator's.** `voices:` gives the whole sentence to him, so put "he said," before the words: "and said, No!" (his note, Dec 24).
 - **"Tap the lamp to light it": the lamp is dark before the tap** (`dark: true` on the icon-lamp, `then: { light: lamp.burn }` on the tap) (his note, Dec 24).
+- **Long tables are low** (0.36): at 0.56 the people behind it lost their bodies. A crowd that waits off stage starts far enough out that nobody walks through it (`m2-in`), and people leaving go in front of the one arriving (Dec 24).
