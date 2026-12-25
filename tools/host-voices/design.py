@@ -31,6 +31,18 @@ REUSE = {
  "cow": ("elephant", "sheep", ["Share twelve onto three plates.", "Double, double, and double again.", "How many are on each plate?"]),
  "goat": ("horse", "eagle", ["Forty-four children make teams of six.", "How many are left over?", "Break the big number into tens and ones."]),
  "octopus": ("owl", "giraffe", ["Multiply first, then add.", "Ten tenths make one whole.", "Six boxes of eight is forty-eight."]),
+ # Grammar, by grade
+ "penguin": ("rabbit-b", "songbird", ["A sentence starts with a capital letter.", "Which word names a person, a place, or a thing?", "Good work, you found the noun!"]),
+ "parrot": ("cat", "duck", ["Today I run. Yesterday I ran.", "Say it out loud. Does it sound right?", "An adjective tells what kind."]),
+ "deer": ("lion", "horse", ["Put quotation marks around the words she said.", "Which word joins the two sentences?", "Look closely, and take your time."]),
+ "wolf": ("sheep", "giraffe", ["Two sentences ran together. Where should the first one stop?", "Tap the word that is out of place.", "Read it again, nice and slowly."]),
+ "swan": ("owl", "elephant", ["The story starts in the past, so it stays in the past.", "Use a comma after the opening words.", "That sentence is clear and strong."]),
+ # Regroup, by grade
+ "monkey": ("fox", "beaver", ["Ten ones make one ten.", "Do we need to trade?", "It moves left, to the tens."]),
+ "otter": ("chick", "squirrel-a", ["Start with the ones.", "Ten tens make one hundred.", "Six is not enough, so trade one ten for ten ones."]),
+ "panda": ("bear", "eagle", ["Is it closer to four hundred, or five hundred?", "Zero has nothing to give, so go to the next lane.", "Now check it by adding."]),
+ "zebra": ("sheep", "cat", ["Line up the thousands first.", "Which number is greater?", "Ten times as much moves the digit one place left."]),
+ "dolphin": ("songbird", "horse", ["Line up the decimal points.", "Ten hundredths make one tenth.", "Four dollars and seventy-five cents, plus two dollars."]),
 }
 ONLY = sys.argv[2].split(",") if len(sys.argv) > 2 else list(WHO)  # design.py <out folder> mouse,donkey: just these
 T = "Hello, friend! I am so happy you came to play with me today. Let's look at something fun together, and you can tell me what you see."

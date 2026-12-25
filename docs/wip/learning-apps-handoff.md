@@ -94,3 +94,7 @@ Shalone said to work on the next app while Measure and Doubles record. After Gra
 Every emoji in the lessons is a voxel picture or a plain icon (`apps/regroup/public/js/things.js`, 30 pictures). No new pieces: all from his library (rabbit for the kangaroo on the
 number line, `< >` tiles for the crocodile, boots for the shoe, a puzzle piece for the detective). A wrong answer on the rounding number line no longer slides off the card.
 Next: he looks at the private page, then hosts, then voices. Sticker prizes stay emoji.
+
+## Grammar and Regroup hosts (Dec 25, 2026, waiting for his picks)
+Offered, none used before, men and women equal. Grammar: 1 penguin (man), 2 parrot (woman), 3 deer (man), 4 wolf (woman), 5 swan (woman). Regroup: 1 monkey (man), 2 otter (woman), 3 panda (man), 4 zebra (woman), 5 dolphin (man).
+Voices A and B for each are ones he already chose (`REUSE` in `tools/host-voices/design.py`), all different within an app. The page: `hostpage.py <voices> <out> grammar-regroup`. Picks are saved in its database (`picks`, `notes`).
