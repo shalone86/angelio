@@ -3,7 +3,7 @@
 // `dress` does what the lessons' playerLesson does (workshop/scripts/three.mjs); hub/test/which-way.test.js compares the two.
 
 // Whole families: skin, hair, a second hair color. Hair is never the eye color (that would take the shine from the eyes).
-const EYES = "#2a1a10";
+const EYES = "#2a1a10", BLACK = "#1c1c22";
 export const FAMILIES = [
   { skin: "#7a4a2a", hair: "#1a1210", hair2: "#141014" }, { skin: "#8a5a3a", hair: "#141014", hair2: "#33200f" }, { skin: "#c89060", hair: "#33200f", hair2: "#141014" },
   { skin: "#e8c090", hair: "#141014", hair2: "#1a1410" }, { skin: "#f0c69a", hair: "#8a4a24", hair2: "#5a3a1e" }, { skin: "#f6d2b0", hair: "#d8a850", hair2: "#8a5a2a" },
@@ -18,16 +18,18 @@ const BODY = {
   oldman: ["old-man", "old-man-idle"], oldwoman: ["woman", "old-woman-idle"], sickman: ["man", "old-man-lying"], kneelman: ["man", "man-kneel-forward"], lying: ["man-beard", "man-beard-asleep"],
   priest: ["man", "priest-mass-idle"], epriest: ["man-beard", "east-priest-phelonion-idle"], father: ["man", "priest-idle"], efather: ["man-beard", "east-priest-idle"], bishop: ["man", "bishop-mass-ordain"], ebishop: ["man-beard", "east-bishop-liturgy-ordain"],
   deacon: ["man", "deacon-idle"], nun: ["woman", "nun-idle"], jesus: ["man-beard", "jesus-risen-orans"],
+  monk: ["man", "monk-idle"], emonk: ["man-beard", "monk-orthodox-skufia-idle"], eabbot: ["man-beard", "monk-orthodox-klobuk-idle"], enun: ["woman", "east-nun-idle"],
   bishopday: ["man", "bishop-idle"], ebishopday: ["man-beard", "east-bishop-idle"], cardinal: ["man", "cardinal-idle"], pope: ["man", "pope-idle"], sicklady: ["woman", "old-woman-idle"], mother: ["woman", "mary-idle"], clare: ["woman", "saint-clare-idle"], macrina: ["woman", "saint-macrina-idle"], elizabeth: ["woman", "elizabeth-idle"], peter: ["man", "peter-fisherman-idle"], john: ["man", "john-fisherman-idle"], apostle: ["man-beard", "joseph-idle"],
 };
 const GRAY = { oldman: "#d8d4cc", oldwoman: "#d8d4cc", sickman: "#d8d0c4", sicklady: "#d8d4cc" };
 /** Somebody for a scene: `who(kind, family, cloth, { mark, pose, … })`. */
 export function who(kind, fam, cloth, more = {}) {
-  const [body, figure] = BODY[kind], f = familyOf(fam), dress = /woman|girl|bride|nun|lady/.test(kind);
-  const look = { hair: GRAY[kind] ?? more.hair ?? f.hair, eyes: EYES, skin: f.skin, ...(cloth ? { [dress ? "dress" : /priest|bishop/.test(kind) ? "chasuble" : "shirt"]: cloth } : {}), belt: more.belt ?? "#4a2c1a", shoes: more.shoes ?? "#3a2a20" };
+  const [body, figure] = BODY[kind], f = familyOf(fam), dress = /woman|girl|bride|nun|lady|monk|abbot/.test(kind);
+  if (/^e(monk|abbot|nun)$/.test(kind)) cloth = BLACK;
+  const look = { hair: kind === "nun" ? more.veil ?? BLACK : GRAY[kind] ?? more.hair ?? f.hair, eyes: EYES, skin: f.skin, ...(cloth ? { [dress ? "dress" : /priest|bishop/.test(kind) ? "chasuble" : "shirt"]: cloth } : {}), belt: more.belt ?? "#4a2c1a", shoes: more.shoes ?? "#3a2a20" };
   const recolor = kind === "epriest" ? { "#000011": "hair", "#ffff33": "#d4a436" } : kind === "priest" ? { "#3399cc": "skin", "#ffff33": "#d4a436", "#ffff00": "#e8c050" } : kind === "bride" ? { "#f4efe6": "#ffffff" } : { "#3399cc": "skin", ...(kind === "efather" ? { "#ffff33": "#000011", "#eeeeee": "#000011", "#ffcc66": "#000011" } : {}) };
-  const { hair: _h, belt: _b, shoes: _s, ...rest } = more;
-  return { body, figure, look, recolor, ...(kind === "ebishop" ? { size: 1.7 } : {}), ...(kind === "jesus" ? { glow: "#fff2c0", glowAmount: 0.12 } : {}), ...rest };
+  const { hair: _h, belt: _b, shoes: _s, veil: _v, ...rest } = more;
+  return { body, figure, look, recolor, ...(/^e(monk|abbot)$/.test(kind) ? { poses: { sheet: "monk-poses" }, hat: "monk-idle" } : {}), ...(kind === "ebishop" ? { size: 1.7 } : {}), ...(kind === "jesus" ? { glow: "#fff2c0", glowAmount: 0.12 } : {}), ...rest };
 }
 
 // ───────── his files, unpacked and dressed ─────────
@@ -43,7 +45,7 @@ export function cellsOf(fig, look) {
 }
 export const sheetOf = (figure) => `${{ "east-priest-phelonion": "east-priest" }[figure.replace(/-idle$/, "")] ?? figure.replace(/-idle$/, "")}-poses`;
 /** Every packed file a cast member may use (the tool packs these). */
-export const filesOf = (c) => [c.figure, ...["walk", "kneel", "bless"].map((k) => `${c.figure.replace(/-idle$/, "")}-${k}`), c.poses?.sheet ?? sheetOf(c.figure), ...(c.halo === "add" ? ["jesus-risen-idle"] : [])];
+export const filesOf = (c) => [c.figure, ...["walk", "kneel", "bless"].map((k) => `${c.figure.replace(/-idle$/, "")}-${k}`), c.poses?.sheet ?? sheetOf(c.figure), ...(c.halo === "add" ? ["jesus-risen-idle"] : []), ...(c.hat ? [c.hat] : [])];
 /** The cast member with his blocks: `cells`, and `poseCells` for walking, kneeling, sitting… */
 export function dress(c, figs) {
   const get = (slug) => cellsOf(figs[slug], c.look), out = { ...c }, to = Object.fromEntries(Object.entries(c.recolor ?? {}).map(([k, v]) => [k.toLowerCase(), c.look?.[v] ?? v]));
@@ -60,6 +62,13 @@ export function dress(c, figs) {
   for (const k of ["walk", "kneel", "bless"]) if (`${base}-${k}` !== c.figure) { const p = hand(paint(get(`${base}-${k}`))); if (p) poses[k] = p; }
   const sheet = c.poses?.sheet ?? sheetOf(c.figure), sc = sheet !== c.figure ? hand(paint(get(sheet))) : null;
   if (sc && sc.length >= 12) poses.sheet = sc;
+  // `hat: "monk-idle"`: his Eastern monks have no pose sheet, so they borrow the Latin monk's; what sets the Eastern one apart (his hat, his beard) moves along with the eyes
+  if (c.hat && poses.sheet) {
+    const eyes = (c.look?.eyes ?? "").toLowerCase(), at = (f) => { const x = f.filter((v) => String(v[3]).toLowerCase() === eyes); return x.length ? [Math.min(...x.map((v) => v[0])), Math.max(...x.map((v) => v[1])), Math.max(...x.map((v) => v[2]))] : null; };
+    const plain = hand(paint(get(c.hat)))[0], mine = out.cells[0], a = at(mine), b = at(plain), k3 = (v) => v.slice(0, 3).join(), had = new Map(plain.map((v) => [[v[0] - b[0], v[1] - b[1], v[2] - b[2]].join(), v[3]]));
+    const extra = mine.map((v) => [v[0] - a[0], v[1] - a[1], v[2] - a[2], v[3]]).filter((v) => v[1] >= -5 && had.get(k3(v)) !== v[3]);
+    for (const f of poses.sheet) { const e = at(f); if (!e) continue; const now = new Map(f.map((v, i) => [k3(v), i])); for (const v of extra) { const n = [v[0] + e[0], v[1] + e[1], v[2] + e[2], v[3]], i = now.get(k3(n)); if (i == null) f.push(n); else f[i] = n; } }
+  }
   // `belly: true`: a mother with a baby on the way, a round belly under her dress, in every pose where her belt shows
   if (c.belly) for (const f of [out.cells, ...Object.values(poses)].flat()) {
     const at = (x, y, z) => f.some((q) => q[0] === x && q[1] === y && q[2] === z), B = f.filter((x) => String(x[3]).toLowerCase() === c.look.belt.toLowerCase()); if (!B.length) continue;

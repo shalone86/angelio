@@ -10,7 +10,10 @@
 //   PROPS["little-baby"]    the swaddled baby in his own family's colors: `skin`, `hair`.
 //   SETS["gospel-ambo"], SETS["gospel-east"]: a deacon reads the Gospel: at the Latin church's ambo, and at the Gospel stand before the icon screen,
 //                           both facing the people, the open book before him. Mark: reader, p1…p4 (the people). Shot: read.
-//   PROPS: gospel-stand, work-bench, canvas-tent, fire-barrel, each with a .vox for the Drawings checklist.
+//   SETS["hermit-forest"], ["hermit-cave"], ["hermit-desert"]   a hermit alone: Radonezh's woods, Benedict's cave, Anthony's desert. Options: `build: true`
+//                           (he builds: parts home.chapel, home.roof, home.garden, each grows as its part goes 0 to 1), `night: true` (dark, stars, wind;
+//                           parts night.lamp, night.visit: a bear, a raven, a lizard). Marks: hermit, abbot, g1…g4 (people who came). Shots: wide, near.
+//   PROPS: hermit-garden, night-raven, sand-lizard, gospel-stand, work-bench, canvas-tent, fire-barrel, each with a .vox for the Drawings checklist.
 (function (root) {
   "use strict";
   if (!root.LessonCore.voxels) return;   // load how-we-live before this kit
@@ -182,5 +185,83 @@
       shots: { wide: { pos: [0.0, 1.7, 4.4], look: [0, 0.95, -1.2] }, near: { pos: [0.05, 1.35, 3.1], look: [0.05, 0.75, -0.4] } },
       solids: [[FX, FZ, 0.55, 0.55, 0.7], [-2.5, -1.5, 0.9, 0.6, 0.9], [3.1, -1.1, 0.8, 0.6, 0.5]], solidNames: ["the fire", "crates", "a crate"],
       tick(t, idle) { fire?.(idle); warm.intensity = 1.2 + Math.sin(idle * 9) * 0.07 + Math.sin(idle * 5.3) * 0.08; for (let i = 0; i < 120; i++) { M.makeScale(1, 1, 1).setPosition(-5 + mod(hash(i, 4) * 10 + Math.sin(idle * 0.5 + i) * 0.25, 10), 4 - mod(hash(i, 5) * 4 + idle * (0.35 + hash(i, 6) * 0.2), 4), -4 + hash(i, 7) * 6); snow.setMatrixAt(i, M); } snow.instanceMatrix.needsUpdate = true; } };
+  };
+  // ───────── a hermit's home ─────────
+  /** A kitchen garden in a frame of logs: cabbages, carrots, beans on poles. 2.5 cm blocks; `part`: "bed" or "plants". */
+  const plotVox = (part = "all") => {
+    const v = new Vox(), W = 34, D = 17, EARTH = ["#6a4a30", "#73523a", "#5f4229"], LEAF = ["#5f9a42", "#6fae4c", "#548c3a", "#7cba58"];
+    if (part !== "plants") {
+      for (let x = -W; x <= W; x++) for (let z = -D; z <= D; z++) { const ex = Math.abs(x) > W - 3, ez = Math.abs(z) > D - 3; if (ex || ez) { const r = ex ? Math.abs(x) - W + 1 : Math.abs(z) - D + 1; for (let y = 0; y < 7; y++) if (!(r && (y === 0 || y === 6))) v.set(x, y, z, (ex && Math.abs(z) > D - 1) || (ez && Math.abs(x) > W - 1) ? "#d8b078" : pick(DARK, (ex ? z : x) >> 3, y >> 1)); } else for (let y = 0; y < (mod(z + D, 9) < 6 ? 5 : 4); y++) v.set(x, y, z, pick(EARTH, x >> 1, y, z >> 1)); }
+    }
+    if (part !== "bed") {
+      for (let i = 0; i < 6; i++) { const cx = -27 + i * 11; for (let x = -4; x <= 4; x++) for (let y = 0; y <= 5; y++) for (let z = -4; z <= 4; z++) { const d = Math.hypot(x, y * 1.05, z); if (d > 4.4 || d < 2.6) continue; v.set(cx + x, 5 + y, 9 + z, y > 3 ? "#d4ecae" : d > 3.7 && mod(x * 2 + z * 3, 5) === 0 ? "#bfe08e" : pick(["#8ac46a", "#7cb85c", "#98cf78"], x + i, y, z)); } }   // cabbages
+      for (let i = 0; i < 9; i++) { const x = -28 + i * 7; v.box(x, 4, 0, x + 1, 5, 1, "#e8862e"); for (const [a, h, b] of [[0, 4, 0], [1, 5, 1], [-1, 3, 1], [2, 3, 0], [0, 4, 2]]) { for (let y = 0; y < h; y++) v.set(x + a, 6 + y, b, pick(LEAF, i, y, a + 2)); v.set(x + a + (a < 1 ? -1 : 1), 5 + h, b, "#8ac85e"); } }   // carrots
+      for (let i = 0; i < 4; i++) { const cx = -24 + i * 16; for (const [dx, dz] of [[-3, -2], [3, -2], [0, 3]]) for (let y = 0; y < 27; y++) v.set(Math.round(cx + dx * (1 - y / 26)), 4 + y, Math.round(-9 + dz * (1 - y / 26)), "#b98650");   // beans, up their three poles
+        for (let y = 0; y < 24; y++) { const a = y * 0.9 + i, r = 3.4 * (1 - y / 27) + 0.6, x = Math.round(cx + Math.cos(a) * r), z = Math.round(-9 + Math.sin(a) * r); v.set(x, 5 + y, z, pick(LEAF, y, i)); v.set(x + 1, 5 + y, z, pick(LEAF, y, i + 3)); if (y % 5 === 2) v.box(x, 3 + y, z + 1, x, 5 + y, z + 1, "#a8d860"); if (y % 7 === 4) v.set(x, 5 + y, z + 1, "#f0705a"); } }
+    }
+    return v;
+  };
+  /** A raven, blue-black, a crumb of light in his eye. 1.5 cm blocks; `part`: "wing" (the one on his left side) or "body". */
+  const ravenVox = (part = "all") => {
+    const v = new Vox(), K = ["#1e2230", "#262b3c", "#1a1d29", "#2c3350"], ball = (cx, cy, cz, a, b, c, col) => { for (let x = Math.floor(cx - a); x <= cx + a; x++) for (let y = Math.floor(cy - b); y <= cy + b; y++) for (let z = Math.floor(cz - c); z <= cz + c; z++) if (((x - cx) / a) ** 2 + ((y - cy) / b) ** 2 + ((z - cz) / c) ** 2 <= 1) v.set(x, y, z, col(x, y, z)); };
+    if (part !== "wing") {
+      const ink = (x, y, z) => pick(K, x >> 1, y >> 1, z >> 1);
+      ball(0, 11, 0, 5.4, 5.6, 9.2, ink); ball(0, 19, 7, 4.2, 4.4, 4.8, ink); ball(0, 15, 5, 4.4, 4.2, 4.6, ink);
+      for (let i = 0; i < 9; i++) v.box(-3 + (i > 6 ? 1 : 0), 10 - (i >> 1), -9 - i, 3 - (i > 6 ? 1 : 0), 11 - (i >> 1), -9 - i, pick(K, i, 1));                             // the tail
+      for (let i = 0; i < 6; i++) { const w = i < 3 ? 1 : 0; v.box(-w, 18, 12 + i, w, i < 4 ? 19 : 18, 12 + i, i < 2 ? "#3a3f4c" : "#2c303b"); }                              // the beak
+      for (const s of [-1, 1]) { v.set(s * 4, 20, 9, "#f4f0e4"); v.set(s * 4, 20, 10, "#0c0d12"); v.box(s * 2, 0, 0, s * 2, 6, 0, "#3a3532"); v.box(s * 2, 0, 1, s * 2, 0, 3, "#3a3532"); v.set(s * 3, 0, 2, "#3a3532"); v.set(s, 0, 2, "#3a3532"); }
+    }
+    if (part !== "body") for (const s of part === "wing" ? [1] : [-1, 1]) for (let z = -11; z <= 6; z++) for (let y = 0; y < 8 - Math.max(0, Math.round(-z * 0.45)); y++) v.set(s * 6, 14 - y - Math.max(0, Math.round(-z * 0.2)), z, y % 3 === 2 ? "#3c4668" : pick(K, z >> 1, y));
+    return v;
+  };
+  /** A small sand lizard with a stripe down his back. 1.2 cm blocks. */
+  const lizardVox = () => {
+    const v = new Vox(), T = ["#c8a45c", "#b8944c", "#d4b26c"], wig = (z) => Math.round(Math.sin(z * 0.22) * 2.4 * Math.min(1, Math.max(0, -z) / 14));
+    for (let z = -34; z <= 20; z++) { const w = z > 14 ? 3 - Math.max(0, z - 17) : z > 9 ? 2.4 : z > -10 ? 3.4 - Math.abs(z) * 0.06 : Math.max(0, 2.4 - (-z - 10) * 0.1), h = z > 9 ? 4 : z > -10 ? 4 : Math.max(1, 4 - (-z - 10) * 0.14); for (let x = -Math.round(w); x <= Math.round(w); x++) for (let y = 0; y < h; y++) if (!(Math.abs(x) >= Math.round(w) && y >= h - 1 && w > 1)) v.set(x + wig(z), 2 + y, z, x === 0 && y >= h - 1 ? "#5f8a3e" : y === 0 ? "#efe0b4" : mod(z, 6) < 2 && y >= h - 2 ? "#8a6a34" : pick(T, x + 5, y, z >> 1)); }
+    for (const s of [-1, 1]) { v.set(s * 3, 5, 15, "#12100c"); v.set(s * 3, 6, 15, "#f4e8c0"); for (const [z, d] of [[7, 1], [-7, -1]]) { v.box(s * 4, 2, z, s * 6, 3, z + 1, T[1]); v.box(s * 6, 0, z + d, s * 7, 2, z + d + 1, T[0]); v.set(s * 8, 0, z + d + 1, T[2]); v.set(s * 8, 0, z + d - 1, T[2]); } }
+    return v;
+  };
+  if (asProp) { PROPS["hermit-garden"] = asProp(plotVox, 0.025); PROPS["night-raven"] = asProp(ravenVox, 0.015); PROPS["sand-lizard"] = asProp(lizardVox, 0.012); }
+  const soft = (k) => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); };
+  /** Only the outside faces (see town.js `merged`), at a place that can move and grow. */
+  const block = (THREE, scene, vox, size, x, z, ry = 0) => { const L = fineLayer(size), g = new THREE.Group(); for (const [a, b, c, q] of vox.m.values()) L.set(a, b, c, q); g.add(L.mesh(THREE)); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g); return g; };
+  /** A model cut in two at a height: the walls, and the roof that comes down on them. */
+  const cut = (vox, at) => { const low = new Vox(), top = new Vox(); for (const [x, y, z, q] of vox.m.values()) (y < at ? low : top).set(x, y, z, q); return [low, top]; };
+  const HERMIT = {
+    forest: { base: "radonezh-forest", house: ["rus-house", 0.04, -3.75, -2.75, 0.45, 0.42], chapel: ["rus-church", 0.046, 0.95, -4.3, -0.08], plot: [2.75, -1.25, -0.22], hermit: [-0.45, 0.1, 0.35], wide: { pos: [-0.2, 1.9, 5.4], look: [-0.2, 1.2, -1.2] }, near: { pos: [0.35, 1.5, 3.9], look: [0.4, 0.75, -0.2] } },
+    cave: { base: "benedict-cave", chapel: ["wayside-shrine", 0.028, 2.75, -0.5, -0.25], plot: [-2.55, 0.35, 0.3], hermit: [-0.35, -0.1, 0.2], wide: { pos: [0.1, 1.75, 5.2], look: [0.1, 1.3, -1.0] }, near: { pos: [0.1, 1.45, 3.7], look: [0.1, 0.75, -0.3] } },
+    desert: { base: "desert-cells", house: ["desert-cell", 0.056, -3.0, -2.6, 0.4, 0.6], chapel: ["desert-cell", 0.046, 0.95, -4.3, -0.06], plot: [3.3, -1.35, 0], hermit: [-0.5, 0.1, 0.3], wide: { pos: [0.1, 1.85, 5.6], look: [0.1, 1.1, -1.2] }, near: { pos: [0.1, 1.45, 3.7], look: [0.1, 0.75, -0.3] } },
+  };
+  for (const [where, H] of Object.entries(HERMIT)) SETS[`hermit-${where}`] = function (THREE, scene, opts = {}) {
+    const base = SETS[H.base](THREE, scene, { ...opts, bare: true }), V = (n) => PROPS[n]?.vox?.(), want = !!opts.build, K = { chapel: want ? 0 : 1, roof: want ? 0 : 1, garden: want ? 0 : 1, lamp: 0, visit: 0 }, parts = {};
+    let roof, roofY = 0; const [cs, csz, cx, cz, cr] = H.chapel, church = V(cs) && block(THREE, scene, V(cs), csz, cx, cz, cr);
+    if (H.house && V(H.house[0])) { const [n, size, x, z, ry, part] = H.house, vox = V(n), h = Math.max(...[...vox.m.values()].map((q) => q[1])), [low, top] = cut(vox, Math.round(h * part)); block(THREE, scene, low, size, x, z, ry); roof = block(THREE, scene, top, size, x, z, ry); roofY = 2.4; }
+    const plot = block(THREE, scene, plotVox("bed"), 0.025, H.plot[0], H.plot[1], H.plot[2]), greens = block(THREE, scene, plotVox("plants"), 0.025, H.plot[0], H.plot[1], H.plot[2]);
+    for (const k of ["chapel", "roof", "garden"]) parts[`home.${k}`] = { fade: k === "garden" ? 2.6 : 1.7, set(v) { if (want) K[k] = v; } };
+    // night: moonlight, stars, leaves in the wind; somebody comes to see who lives here
+    let night = null; const [hx, hz] = H.hermit;
+    if (opts.night) {
+      scene.background = new THREE.Color("#141d3c"); scene.fog = new THREE.Fog("#1b2648", 7, 26); const hide = [];
+      scene.traverse((o) => { if (o.isHemisphereLight) { o.color.set("#8ea4e0"); o.groundColor?.set("#2c3656"); o.intensity *= 0.62; } else if (o.isDirectionalLight) { o.color.set("#b4c6ff"); o.intensity *= 0.62; } else if (o.isMesh && (o.material.isShaderMaterial || (o.material.isMeshBasicMaterial && o.geometry.type === "PlaneGeometry"))) hide.push(o); }); hide.forEach((o) => (o.visible = false));
+      const M = new THREE.Matrix4(), stars = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 0.09, 0.02), new THREE.MeshBasicMaterial({ color: "#eef4ff", fog: false }), 90); for (let i = 0; i < 90; i++) stars.setMatrixAt(i, M.makeTranslation(-20 + hash(i, 1) * 40, 5 + hash(i, 2) * 10, -21)); stars.userData.ignoreBounds = true; stars.frustumCulled = false; scene.add(stars);
+      const leaves = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.02, 0.06), new THREE.MeshLambertMaterial({ color: where === "desert" ? "#c8b080" : "#6f8a5a" }), 46); leaves.frustumCulled = false; leaves.userData.ignoreBounds = true; scene.add(leaves);
+      const lamp = new THREE.PointLight("#ffb45a", 0, 7, 1.2); lamp.position.set(hx + 0.45, 0.95, hz + 0.6); scene.add(lamp);
+      let who = null; if (where !== "forest") { const g = new THREE.Group(), bird = where === "cave", size = bird ? 0.017 : 0.017; g.add((bird ? ravenVox("body") : lizardVox()).mesh(THREE, size)); const wings = bird ? [1, -1].map((s) => { const w = new THREE.Group(), m = ravenVox("wing").mesh(THREE, size); m.position.set(-0.09, -0.24, 0); w.add(m); w.position.set(s * 0.09, 0.24, 0); w.scale.x = s; g.add(w); return w; }) : []; scene.add(g); who = { g, wings, bird }; }
+      night = { M, leaves, lamp, who }; parts["night.lamp"] = { fade: 0.9, set(v) { K.lamp = v; } }; parts["night.visit"] = { fade: where === "forest" ? 5.5 : where === "cave" ? 2.8 : 3.6, set(v) { K.visit = v; if (where === "forest") base.parts["woods.bear"].set(v); } };
+    }
+    const spot = { hermit: mk(H.hermit[0], H.hermit[1], H.hermit[2]), abbot: mk(0.62, 0.05, -0.6), g1: mk(0.62, 0.0, -0.9), g2: mk(1.35, 0.35, -1.0), g3: mk(-1.55, 0.35, 0.95), g4: mk(1.95, -0.35, -0.9) };
+    return { ...base, parts: { ...base.parts, ...parts }, marks: { ...base.marks, ...spot }, shots: { ...base.shots, wide: H.wide, near: H.near },
+      solids: [...(base.solids ?? []), [H.plot[0], H.plot[1], 1.75, 0.9, 0.3], [cx, cz, 1.2, 1.0, 1]], solidNames: [...(base.solidNames ?? []), "the kitchen garden", "the chapel"],
+      tick(t, idle, dt, cast) {
+        base.tick?.(t, idle, dt, cast);
+        if (church) { const k = soft(K.chapel); church.visible = k > 0.01; church.scale.set(1, Math.max(0.01, k + Math.sin(k * Math.PI) * 0.08), 1); }
+        if (roof) { const k = soft(K.roof); roof.visible = k > 0.01; roof.position.y = (1 - k) * roofY; }
+        const g = soft(K.garden * 2), h = soft(K.garden * 1.6 - 0.6); plot.visible = g > 0.01; plot.scale.set(1, Math.max(0.01, g), 1); greens.visible = h > 0.01; greens.scale.set(1, Math.max(0.01, h), 1);
+        if (!night) return; const { M, leaves, lamp, who } = night; lamp.intensity = K.lamp * (1.5 + Math.sin(idle * 9) * 0.08 + Math.sin(idle * 5.3) * 0.1);
+        for (let i = 0; i < 46; i++) { const u = mod(hash(i, 4) * 12 + idle * (1.7 + hash(i, 5)), 12) - 6; leaves.setMatrixAt(i, M.makeRotationY(idle * 3 + i).setPosition(u, 0.25 + hash(i, 6) * 2.4 + Math.sin(idle * 2.4 + i) * 0.18, -2.5 + hash(i, 7) * 4)); } leaves.instanceMatrix.needsUpdate = true;
+        if (who) { const k = soft(K.visit), P0 = who.bird ? [3.4, 2.3, -0.6] : [3.0, 0, 0.75], P1 = who.bird ? [hx + 0.95, 0, hz + 0.42] : [hx + 0.9, 0, hz + 0.5]; who.g.visible = K.visit > 0.005;
+          who.g.position.set(P0[0] + (P1[0] - P0[0]) * k, P0[1] * (1 - k), P0[2] + (P1[2] - P0[2]) * k); const go = K.visit > 0.005 && K.visit < 0.985;
+          if (who.bird) { who.g.rotation.y = -1.35 + 0.35 * k; const f = go ? 0.75 + Math.sin(idle * 17) * 0.75 : 0; who.wings.forEach((w, i) => (w.rotation.z = (i ? -1 : 1) * f)); if (!go) who.g.position.y = Math.max(0, Math.sin(idle * 1.4) - 0.93) * 0.7; } else who.g.rotation.y = -1.7 + (go ? Math.sin(idle * 13) * 0.22 : 0.3); }
+      } };
   };
 })(typeof window !== "undefined" ? window : globalThis);
