@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v70";
+const VERSION = "v71";
 const APP = "measure";
 const SHELL = `${APP}-shell-${VERSION}`;
 const RUNTIME = `${APP}-runtime-v1`;
@@ -24,7 +24,7 @@ const ASSETS = [
   "pics/g5-frac-bridge.webp", "pics/g5-frac-lineplot.webp", "pics/g5-mean.webp", "pics/hero.webp", "pics/k1-calendar-tally.webp",
   "pics/k1-clock-half.webp", "pics/k1-clock-intro.webp", "pics/k1-coins-count.webp", "pics/k1-coins-intro.webp", "pics/k1-compare.webp",
   "pics/topic-1.webp", "pics/topic-2.webp", "pics/topic-3.webp", "pics/topic-4.webp",
-  "js/things.js", "js/icons.js", "js/host-voice.js", "js/host-lines.js", "things/host-mouse.webp", "things/host-donkey.webp", "things/host-goose.webp", "things/host-pig.webp",
+  "js/things.js", "js/icons.js", "js/host-voice.js", "js/host-bob.js", "js/host-lines.js", "things/host-mouse.webp", "things/host-donkey.webp", "things/host-goose.webp", "things/host-pig.webp",
   // The pictures inside the questions (tools/front-pics/questions.mjs).
   "things/alarm-clock.webp", "things/apple.webp", "things/ball.webp", "things/balloon.webp", "things/bar-graph.webp", "things/bars-down.webp", "things/bars-up.webp",
   "things/book.webp", "things/books.webp", "things/bread.webp", "things/bus.webp", "things/cake.webp", "things/calendar.webp", "things/candy.webp",

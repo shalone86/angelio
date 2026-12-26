@@ -300,16 +300,16 @@ function nameClips(letters) {
 /** The list of recordings (from /api/clips; tests give their own). */
 export function setLineIndex(clips) { lineIndex = clips; }
 // Two or more capitals in a row, or one that isn't the word "A" or "I"; not T-shirt, O'Brien or an initial.
-const NAMES = /(?<![\p{L}\p{N}'’.-])(?:[A-Z](?:,? [A-Z])+|[B-HJ-Z])(?![\p{L}\p{N}'’-]|\. \p{Lu}\p{Ll})/gu;
+const NAMES = /(^|[^\p{L}\p{N}'’.-])([A-Z](?:,? [A-Z])+|[B-HJ-Z])(?![\p{L}\p{N}'’-]|\. \p{Lu}\p{Ll})/gu;
 const NAME_GAP = 120;
 /** A sentence with its letter names as recordings; the words around them stay with the voice. */
 function namedPieces(s) {
   const out = [], text = (t) => { t = t.replace(/^[\s,;:.!?]+/, "").trim(); if (/[\p{L}\p{N}]/u.test(t)) out.push({ text: t }); };
   let last = 0;
   for (const m of s.matchAll(NAMES)) {
-    const letters = m[0].match(/[A-Z]/g), clips = nameClips(letters.map((l) => l.toLowerCase()));
+    const letters = m[2].match(/[A-Z]/g), clips = nameClips(letters.map((l) => l.toLowerCase()));
     if (!clips) continue;
-    text(s.slice(last, m.index)); last = m.index + m[0].length;
+    text(s.slice(last, m.index + m[1].length)); last = m.index + m[0].length;
     clips.forEach((clip, i) => { if (i) out.push({ pause: NAME_GAP }); out.push({ clip, text: letters[i] }); });
   }
   if (!last) return [{ text: s }];

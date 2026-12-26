@@ -17,7 +17,7 @@ const ASSETS = [
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
   "js/today.js", "js/kit/sw-offline.js",
   "js/kit/front.js", "js/kit/front-look.js",
-  "js/host-voice.js", "js/host-lines.js", "things/host-clown-fish.webp", "things/host-seal.webp", "things/host-raccoon.webp", "things/host-tiger.webp", "things/host-gorilla.webp",
+  "js/host-voice.js", "js/host-bob.js", "js/host-lines.js", "things/host-clown-fish.webp", "things/host-seal.webp", "things/host-raccoon.webp", "things/host-tiger.webp", "things/host-gorilla.webp",
   // The lessons' pictures (tools/front-pics/word-pics.mjs writes this list).
   "js/things.js", "js/icons.js",
   "things/abc.webp", "things/airplane.webp", "things/angel.webp", "things/apple.webp", "things/autumn-leaf.webp", "things/baby.webp", "things/ball.webp", "things/bandage.webp",
