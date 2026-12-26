@@ -43,3 +43,8 @@ test("lines are said the way a person would", () => {
   assert.equal(askChoices([".", "?"]), "Is it a period, or a question mark?");
   assert.equal(askChoices(["We ate, and left.", "We ate and, left."]), "Look closely at each one!");
 });
+test("words that are also names in JavaScript (at, with, every, find) have an id of their own", async () => {
+  const { hostKey } = await import("../public/js/host-voice.js");
+  for (const w of ["at", "with", "every", "find", "map", "join"]) assert.equal(hostKey(w), w);
+  assert.equal(hostKey("3"), "three");
+});

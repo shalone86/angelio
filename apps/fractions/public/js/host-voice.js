@@ -9,7 +9,7 @@ const LONE = ["zero", "one", "two", "three", "four", "five", "six", "seven", "ei
 /** The words alone, so "Great job!" and "great job." are one recording, a counted "3" is "three", and a 💡 in front doesn't matter. */
 export const hostKey = (text) => {
   const t = String(text ?? "").toLowerCase().replace(/\s?°/g, " degrees").replace(/[\p{So}\ufe0f\u200d]/gu, " ").replace(/\s+/g, " ").trim().replace(/[.!?…:,\s]+$/, "");
-  return LONE[t] ?? t;
+  return (/^\d+$/.test(t) && LONE[t]) || t; // only a number: LONE["at"] is a function
 };
 export const hostId = (text) => lineId(hostKey(text));
 

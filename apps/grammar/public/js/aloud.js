@@ -19,7 +19,7 @@ export const say = (bubble, html, opts = {}) => kitSay(bubble, html, { ...opts, 
 const MARK_NAMES = { ".": "a period", "?": "a question mark", "!": "an exclamation point", ",": "a comma" };
 /** What the speaker beside a choice says: a mark by its name, a title without its stars. Choices that sound alike (only a comma, a capital or
  * a space is different) all say the right one, so the speaker reads the sentence and doesn't give the answer away. */
-export const choiceSaid = (c, { choices = [], answer = c } = {}) => MARK_NAMES[c] ?? String(bare(c) && bare(c) === bare(answer) && choices.filter((d) => bare(d) === bare(c)).length > 1 ? answer : c).replace(/\*/g, "");
+export const choiceSaid = (c, { choices = [], answer = c } = {}) => MARK_NAMES[c] ?? (SHORT.split("|").includes(String(c).replace(/\.$/, "")) && /\.$/.test(c) ? spellOut(String(c).slice(0, -1)) : null) ?? String(bare(c) && bare(c) === bare(answer) && choices.filter((d) => bare(d) === bare(c)).length > 1 ? answer : c).replace(/\*/g, "");
 const escAttr = (t) => String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 /** A choice with a speaker beside it, for kids who don't read yet. wireHear(root) makes the speakers work. */
 export const withHear = (c, button, q) => { const said = escAttr(choiceSaid(c, q)); return `<div class="hear-row">${button}<button type="button" class="hear-choice" data-hear-choice="${said}" data-own-sound aria-label="Hear ${said}">🔊</button></div>`; };

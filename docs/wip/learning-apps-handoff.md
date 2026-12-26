@@ -143,3 +143,7 @@ He said "Yes! Icons look great!" (Dec 26, 2026): icons OK'd, not yet pushed to m
 Versions: kids catechism 2 takes Watch v195 and hub v147 (Joan of Arc). This branch goes out as Watch v196 and hub v148 or later; check main first.
 
 **He said "Yes, go live" (Dec 26, 2026)** for: Grammar and Regroup voices, the icons, the Measure praise fix, and the pictures and hosts of Letters, Read, Spell and Write (usual voice until recorded), once Grammar's new lines are recorded and checked. Message both lessons chats first.
+
+Release (Dec 26): both lessons chats said go; hub v148, Watch unchanged (v195). Left: wolf and swan recordings, rerun record-app.py grammar (the spelled short forms: "O, C, T, with a period"), new takes of `redo-g.json`'s 20 words, host-voice.mjs, tests, tap-speakers.cjs, push.
+Fixed on the way: the words at, with, every and find looked up the wrong recording in every hosted app (kit/host-voice.js).
+Then: Letters, Read, Spell, Write. Their sentences mix words with his own {{sound}} recordings, so the host must read piece by piece (markedPieces in kit/tts.js), and lessons need set rounds (mixRounds) so the lines can be listed.
