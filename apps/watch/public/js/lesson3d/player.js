@@ -793,6 +793,7 @@
     ui();
   });
   document.addEventListener("keydown", (e) => {
+    if ((e.key === "Escape" || e.key === "GoBack" || e.keyCode === 4) && parent !== window) { try { parent.postMessage({ three: "back" }, location.origin); } catch (x) {} }   // on a TV, Watch & Sing goes back
     if (e.target.closest && e.target.closest("button, input, textarea, select, a")) return;
     if (e.key === " ") { e.preventDefault(); waiting ? answer(waiting, false) : playing ? pause() : play(); return; }
     if (/^Arrow|^Enter$/.test(e.key)) { e.preventDefault(); remote(e.key); return; }

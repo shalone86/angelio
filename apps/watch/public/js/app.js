@@ -14,6 +14,7 @@ import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { leadIn, praise, tryAgain } from "./kit/vary.js";
 import { esc, starsHtml, starsFor, stickerHtml, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { onTv } from "./kit/gamepad.js";
 import { ASK, spoken, answerText } from "./quiz.js";
 import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
@@ -535,9 +536,14 @@ function framed(frame, onEnd = () => {}) {
       document.documentElement.classList.toggle("click-along-full", on);
     }
     if (d.three === "size" && Number.isFinite(d.h)) frame.style.height = `${Math.min(2000, Math.max(200, Math.ceil(d.h)))}px`;
+    if (d.three === "back" && onTv()) history.back();
     if (d.three === "end") onEnd(d);
   };
   addEventListener("message", onMsg);
+  if (onTv()) {                                                          // on a TV the lesson fills the screen, and the remote goes straight to it
+    frame.parentElement.classList.add("full"); document.documentElement.classList.add("click-along-full");
+    frame.addEventListener("load", () => { frame.focus(); frame.contentWindow?.focus(); });
+  }
   return () => { removeEventListener("message", onMsg); document.documentElement.classList.remove("click-along-full"); };
 }
 
