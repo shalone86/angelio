@@ -21,11 +21,29 @@
 | 4 | "There's a new kid at school, sitting all alone." | **share your lunch** · **ask them to play** · **teach them a song** | `schoolyard` |
 | 5 | "Crash! You broke the lamp. Nobody saw." | **tell the truth** → a hug, and you sweep up together · **hide it** → your tummy feels awful, then you tell, and you are forgiven in Confession | `living-room`, `kneeling-confession` (West), `stole-confession` (East) |
 | 6 | "Your church needs helpers!" | **sing in the choir** · **ring the bells** · **bring food to a hungry family** | `choir-church`, `tower-yard`, `mercy-street` |
-| 7 | "You're grown up! What will you do?" | **teach** · **care for the sick** · **build things** · **be a soldier** → 8 (sang in 6? **lead the singing**, a cantor, is here instead of building) | `classroom`, `elizabeth-hospital`, workshop (new), `choir-church` |
+| 7 | "You're grown up! What's next?" | **go to college** → 7a · **learn a trade** → 7b · **be a soldier** → 8 · **surprise me!** → any of them | `church-green` |
+| 7a | "College! You read, you study, you stay up too late. What's your degree?" | **teaching** · **medicine** (doctor or nurse) · **music** (you're the cantor at church too) · **surprise me!** | `classroom`, `sick-visit`, `choir-church` |
+| 7b | "You learn from a master, with your own two hands. What do you make?" | **houses and tables** (carpenter) · **bread** (baker) · **food for everyone** (farmer) · **surprise me!** | workshop (new), `clean-kitchen`, `radonezh-field` |
 | 8 | Soldiers only: "You promised to protect people. It's a freezing night on guard, and a man has no coat." | **give him yours** · **wake your friends to help** · **bring him to the fire** → "Saint Martin was a soldier too!" | a soldiers' camp today (new) |
 | 9 | "God made you for something. How will you listen for it?" | **pray quietly** · **ask a priest or a sister** · **ask your grandparents** | `prayer-corner-day`, `church-green`, `living-room` |
 | 10 | "The road splits. Every one of these roads can lead to God." | **marriage** → 13 · **a life given to God** → 11 · **single life** → 42 | the road |
 | 11 | "How will you give your life to God?" | boy: **priest** → 22 · **monk** → 28 — girl: **sister** → 32 · **nun** → 28 · **consecrated virgin** → 36 · **priest?** → 12 | the road |
+
+## Degrees and jobs (his idea, Dec 26)
+
+Your job is picked in 7, or lands on you. It comes back later: at home, in surprises, in your picture book. **New-job card**, any life, by surprise:
+"Your phone rings. It's a new job!" → **take it** · **pray about it** · **stay where you are**.
+
+| who | jobs |
+|---|---|
+| Lay people | teacher, doctor or nurse, cantor and music teacher, carpenter, baker, farmer, soldier |
+| Married deacon | keeps his job, and serves at church too |
+| **Priest** (after 24) | **hospital chaplain** · **teach at the seminary** · **run a school** · **soldiers' chaplain**. East, married: "The hospital pays you, and that helps feed your family." |
+| Bishop | visits every parish, looks after the schools and the poor, and still teaches |
+| Sister | teacher, nurse, principal, missionary |
+| Monk or nun | baker, gardener, beekeeper, writer |
+
+A funny one for priests: **"Run for mayor!"** → "A priest can't be mayor. He belongs to everybody!" (canon 285; same in the East)
 
 ## 12. Why can't a girl be a priest?
 
@@ -142,6 +160,10 @@ All read on vatican.va (Catechism, Latin canon law, *Ordinatio Sacerdotalis*) or
 | Cardinal: already a priest at least, picked by the Pope, then made a bishop if he isn't one. Cardinals elect the Pope | canons 349 and 351 |
 | Pope: he must say yes, and is made a bishop at once if he isn't one | canon 332 |
 | East: Baptism, Chrismation and the Eucharist together, babies too | Catechism 1233 |
+| **Priest as hospital chaplain:** allowed in the West and the East. Who pays him, the hospital or the diocese, depends on the place | canon 566 names hospital chaplains; a hospital job ad for a Roman Catholic priest, with his archdiocese's approval |
+| A married priest's pay must take his family into account | Eastern canon 390 |
+| No public office with civil power; no shop or business without permission | canons 285 and 286; Eastern canons 383 and 385 |
+| A married deacon with an outside job lives on that pay | canon 281 |
 | Priests may not sign up as soldiers without permission, so soldier comes before the calling | canon 289 |
 
 ## What's new to make
