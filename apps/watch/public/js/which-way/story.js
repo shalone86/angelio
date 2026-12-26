@@ -423,7 +423,7 @@ const JOBS = {
     choices: [["🌾", "Wheat for bread", "It grows tall and gold. Some of it even becomes the bread for Holy Communion!", [{ at: 0, you: "hold-wide" }], "You grew wheat for bread."], ["🍎", "Apples", "Red ones, green ones, and one with a very happy worm.", [{ at: 0, you: "wave" }], "You grew apples."], ["🎃", "A giant pumpkin", "It's as big as a cow! It takes six friends to carry it.", [{ at: 0, m: "wave" }], "You grew a pumpkin as big as a cow."]],
   }),
 };
-const musicChoices = () => [["🎵", "Something joyful", "Even the grandpas tap their toes!", [{ at: 0, x0: "wave" }], "You filled your church with music."], ["🕊️", "Something quiet", "The whole church goes still. You can almost hear people praying.", [{ at: 0, you: { head: "down" } }], "Your music helped people pray."], ["🌹", "A song for the Mother of Jesus", "Everyone knows it by heart. Even the babies hum.", [{ at: 0, x1: { head: "up" } }], "You sang for the Mother of Jesus."]];
+const musicChoices = () => [["🎵", "Something joyful", "Even the grandpas tap their toes!", [{ at: 0, x0: "wave" }], "You filled your church with music."], ["🕊️", "Something quiet", "The whole church goes still. You can almost hear people praying.", [{ at: 0, you: { head: "down" } }], "Your music helped people pray."], ["🌹", "A song for the Mother of Jesus", "Everyone knows it by heart. Even the babies hum.", [{ at: 0, x1: "wave" }], "You sang for the Mother of Jesus."]];
 const sickroom = (L, job) => workScene(L, {
   place: "sick-visit", shot: "wide", cast: { you: working(L, { mark: "visit" }), m: who("sickman", L.otherFam, "#6a7a8a", { mark: "bed" }) }, cues: [{ at: "What", you: "think" }],
   say: `You're a ${job} now! This grandpa has a terrible cough. What do you do first?`,

@@ -41,6 +41,7 @@ test("the words: two to four buttons, cues on words that are said, short enough 
   for (const { scene: s } of scenes) {
     if (s.choices.length) assert.ok(s.choices.length <= 4, s.id); else assert.ok(s.to, `${s.id} stops`);
     assert.ok(s.say.split(/\s+/).length <= 48, `${s.id}: too long`); assert.doesNotMatch(s.say + JSON.stringify(s.choices), /undefined|\[object/, s.id);
+    if (/church|ordination|wedding|crowning|baptism|confession/.test(s.place) && s.place !== "church-green") assert.doesNotMatch(JSON.stringify([s.cues, s.choices]), /"head":"up"/, `${s.id}: nobody looks up in church (his rule)`);
     for (const q of s.cues ?? []) whenSaid(q.at, s.say);
     for (const c of s.choices) { assert.ok(c.icon && c.text.length <= 32, `${s.id}: ${c.text}`); for (const q of c.cues ?? []) whenSaid(q.at, c.reply ?? ""); if (c.stay) assert.ok(c.reply); }
   }
