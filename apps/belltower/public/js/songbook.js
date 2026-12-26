@@ -182,19 +182,30 @@ const fromWatch = () => { try { return new URLSearchParams(globalThis.location?.
 const WATCH = "/watch/";
 
 const SEASON_TAG = {
-  christmas: "⭐ Christmas", easter: "🌅 Easter", lent: "🌿 Lent", ordinary: "⛪ Hymn",
+  christmas: "🎄 Christmas", easter: "🌅 Easter", lent: "🌿 Lent", ordinary: "⛪ Hymn",
 };
 
+/** Which lines have been sung to their end by now: `sung` (a Set of line numbers) gains the line ending about here. */
+export function markSung(sung, ends, now) {
+  ends.forEach((end, line) => { if (now >= end - 0.1 && now < end + 0.6) sung.add(line); });
+  return sung;
+}
+/** Where each line of the track ends, by line number. */
+export const lineEnds = (track) => track.words.map((_, li) => lineSpan(track, li)?.t1 ?? 0);
+
 /** Render either the Songbook shelf (#/songs) or the interactive Sing-Along view (#/songs/:id). Returns cleanup(). */
-export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
+// A gold star for singing a whole song (his idea, Dec 26, 2026): one star, never a score, because nobody is graded for singing.
+// starsOf() → { hymn id: times sung }; onSung(id) saves it and cheers.
+export function mountSongbook(app, hymnId = "", seasonId = churchYear().id, { starsOf = () => ({}), onSung = () => {} } = {}) {
   const list = singableHymns();
   if (!hymnId) {
     const shelves = shelvesFor(seasonId, list);
+    const stars = starsOf(), starred = list.filter((h) => stars[h.id] > 0).length;
     const songCard = (h) => {
             const firstLine = wordsOf(h.lines.find((l) => l.w) ?? {}).map((w) => w.text).join(" ");
-            const tag = h.catechism ? "🗣️ Sing and echo" : h.carol ? "⭐ Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : h.spiritual ? "🙌 Spiritual" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
+            const tag = h.catechism ? "🗣️ Sing and echo" : h.carol ? "🎄 Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : h.spiritual ? "🙌 Spiritual" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
             return `<a class="song-card card" href="#/songs/${h.id}">
-              <span class="song-tag">${tag}</span>
+              <span class="song-tag">${tag}${stars[h.id] > 0 ? `<span class="song-star" role="img" aria-label="You sang it all">⭐</span>` : ""}</span>
               <b>${esc(h.title)}</b>
               <span class="muted small song-preview">${esc(firstLine)}…</span>
               <span class="daily-cta">Sing along →</span>
@@ -203,7 +214,8 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
     app.innerHTML = `
       <section class="songbook">
         <h1>🎵 The Bell Songbook</h1>
-        <p class="muted">Pick any hymn to sing along — notes and words glide across with no timer and no score.</p>
+        <p class="muted">Pick any hymn to sing along — notes and words glide across with no timer and no score. Sing a whole song to get its gold star!</p>
+        ${starred ? `<p class="song-stars"><b>⭐ ${starred} ${starred === 1 ? "song" : "songs"} sung</b></p>` : ""}
         <div class="songbook-jump">${shelves.map((s) => `<button type="button" class="sing-pill" data-jump="${s.id}">${s.title}</button>`).join("")}</div>
         ${shelves.map((s) => `<h2 class="songbook-shelf" id="shelf-${s.id}">${s.title}</h2>
         <div class="songbook-grid">${s.hymns.map(songCard).join("")}</div>`).join("")}
@@ -234,6 +246,8 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
   let raf = 0;
   let alive = true;
   let loopLine = -1; // the line being repeated ("tap a line to practice it"), or -1
+  const sung = new Set(); // the lines sung to their end since the song began
+  let ends = lineEnds(track);
   const loopSpan = () => (loopLine < 0 ? null : lineSpan(track, loopLine));
 
   const noteY = (pos) => {
@@ -261,6 +275,8 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
         <div class="sing-playhead" aria-hidden="true"></div>
         <div class="sing-lane" data-lane></div>
       </div>
+
+      <div class="sing-done card" data-done hidden></div>
 
       <div class="sing-controls">
         <button type="button" class="btn primary big" data-toggle>▶ Sing Along</button>
@@ -453,10 +469,19 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
     }
   };
 
+  // Every line sung: the gold star.
+  const doneEl = app.querySelector("[data-done]");
+  const wholeSong = () => {
+    doneEl.innerHTML = `<span class="sing-gold" aria-hidden="true">⭐</span><b>You sang the whole song!</b>`;
+    doneEl.hidden = false;
+    onSung(hymn.id);
+  };
+
   const step = () => {
     if (!alive || !playing) return;
     curTime = Math.max(0, A.now() - audioZero);
     const span = loopSpan();
+    markSung(sung, ends, curTime);
     if (span && curTime >= span.t1 + LOOP_GAP * track.beatSec) seek(span.t0);
     if (curTime >= track.totalSec + 0.5) {
       playing = false;
@@ -465,6 +490,8 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
       stopClip();
       toggleBtn.textContent = "▶ Sing Along";
       paintFrame();
+      if (sung.size >= ends.length) wholeSong();
+      sung.clear();
       return;
     }
     scheduleNotes();
@@ -485,6 +512,7 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
     if (on === playing) return;
     playing = on;
     if (playing) {
+      doneEl.hidden = true;
       A.ctx()?.resume?.();
       if (curTime >= track.totalSec) curTime = 0;
       audioZero = A.now() - curTime + 0.05;
@@ -504,6 +532,7 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
   restartBtn.addEventListener("click", () => {
     const was = playing;
     setPlaying(false);
+    sung.clear();
     curTime = loopSpan()?.t0 ?? 0;
     schedIdx = 0;
     paintFrame();
@@ -518,6 +547,7 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
     speedId = id;
     app.querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("on", x.dataset.speed === id));
     track = buildTrack(hymn, speedK(), lang);
+    ends = lineEnds(track);
     curTime = loopSpan()?.t0 ?? ratio * track.totalSec;
     buildLane();
     paintFrame();
@@ -578,6 +608,8 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
     loopLine = -1;
     app.querySelectorAll("[data-lang]").forEach((x) => x.classList.toggle("on", x === b));
     track = buildTrack(hymn, speedK(), lang);
+    ends = lineEnds(track);
+    sung.clear();
     curTime = 0;
     schedIdx = 0;
     buildLyrics();
