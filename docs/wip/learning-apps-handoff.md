@@ -147,3 +147,5 @@ Versions: kids catechism 2 takes Watch v195 and hub v147 (Joan of Arc). This bra
 Release (Dec 26): both lessons chats said go; hub v148, Watch unchanged (v195). Left: wolf and swan recordings, rerun record-app.py grammar (the spelled short forms: "O, C, T, with a period"), new takes of `redo-g.json`'s 20 words, host-voice.mjs, tests, tap-speakers.cjs, push.
 Fixed on the way: the words at, with, every and find looked up the wrong recording in every hosted app (kit/host-voice.js).
 Then: Letters, Read, Spell, Write. Their sentences mix words with his own {{sound}} recordings, so the host must read piece by piece (markedPieces in kit/tts.js), and lessons need set rounds (mixRounds) so the lines can be listed.
+
+He said "Start on the reading voices when that's live" (Dec 26): go straight on to Letters, Read, Spell, Write recordings after the release.
