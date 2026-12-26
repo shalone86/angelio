@@ -9,6 +9,10 @@ export const FAMILIES = [
   { skin: "#e8c090", hair: "#141014", hair2: "#1a1410" }, { skin: "#f0c69a", hair: "#8a4a24", hair2: "#5a3a1e" }, { skin: "#f6d2b0", hair: "#d8a850", hair2: "#8a5a2a" },
   { skin: "#b07a4a", hair: "#1a1410", hair2: "#33200f" }, { skin: "#e2b085", hair: "#5a3a1e", hair2: "#3a2414" },
 ];
+/** What a child picks at the start (his ask, Dec 26): color, and what the voice calls it. A pick makes the family `{ skin, hair }`. */
+export const SKINS = [["#f6d2b0", "Light skin"], ["#f0c69a", "Peach skin"], ["#e2b085", "Tan skin"], ["#c89060", "Golden brown skin"], ["#8a5a3a", "Brown skin"], ["#64402a", "Dark brown skin"]];
+export const HAIRS = [["#141014", "Black hair"], ["#3a2414", "Dark brown hair"], ["#7a4e2a", "Brown hair"], ["#b5532a", "Red hair"], ["#d8a850", "Blond hair"], ["#f0d890", "Light blond hair"]];
+export const familyOf = (fam) => (typeof fam === "number" ? FAMILIES[fam] : fam);
 const BODY = {
   boy: ["child", "child-idle"], girl: ["child-girl", "child-girl-idle"], man: ["man", "man-idle"], beard: ["man-beard", "man-beard-idle"], woman: ["woman", "woman-idle"], bride: ["woman", "woman-veil-idle"],
   oldman: ["old-man", "old-man-idle"], oldwoman: ["woman", "old-woman-idle"], sickman: ["man", "old-man-lying"], kneelman: ["man", "man-kneel-forward"], lying: ["man-beard", "man-beard-asleep"],
@@ -19,7 +23,7 @@ const BODY = {
 const GRAY = { oldman: "#d8d4cc", oldwoman: "#d8d4cc", sickman: "#d8d0c4", sicklady: "#d8d4cc" };
 /** Somebody for a scene: `who(kind, family, cloth, { mark, pose, … })`. */
 export function who(kind, fam, cloth, more = {}) {
-  const [body, figure] = BODY[kind], f = typeof fam === "number" ? FAMILIES[fam] : fam, dress = /woman|girl|bride|nun|lady/.test(kind);
+  const [body, figure] = BODY[kind], f = familyOf(fam), dress = /woman|girl|bride|nun|lady/.test(kind);
   const look = { hair: GRAY[kind] ?? more.hair ?? f.hair, eyes: EYES, skin: f.skin, ...(cloth ? { [dress ? "dress" : /priest|bishop/.test(kind) ? "chasuble" : "shirt"]: cloth } : {}), belt: more.belt ?? "#4a2c1a", shoes: more.shoes ?? "#3a2a20" };
   const recolor = kind === "epriest" ? { "#000011": "hair", "#ffff33": "#d4a436" } : kind === "priest" ? { "#3399cc": "skin", "#ffff33": "#d4a436", "#ffff00": "#e8c050" } : kind === "bride" ? { "#f4efe6": "#ffffff" } : { "#3399cc": "skin", ...(kind === "efather" ? { "#ffff33": "#000011", "#eeeeee": "#000011", "#ffcc66": "#000011" } : {}) };
   const { hair: _h, belt: _b, shoes: _s, ...rest } = more;
@@ -47,6 +51,11 @@ export function dress(c, figs) {
   const hand = (frames) => frames && frames.map((f) => { const skin = c.look?.skin ?? f.find((x) => /^#(cccc99|fad689)$/i.test(x[3]))?.[3]; return f.map((x) => (skin && String(x[3]).toLowerCase() === "#00ff00" ? [x[0], x[1], x[2], x[3], skin] : x)); });
   const base = c.figure.replace(/-idle$/, ""), poses = {};
   out.cells = hand(paint(get(c.figure))); out.standin = false;
+  // the kneeling man has no hand marked: his front-most block of skin is it, or the ring he holds out falls to his feet (his note, Dec 26)
+  if (c.figure === "man-kneel-forward") for (const f of out.cells ?? []) {
+    const skin = (c.look?.skin ?? "").toLowerCase(), s = f.filter((x) => String(x[3]).toLowerCase() === skin), front = Math.max(...s.map((x) => x[2])), tips = s.filter((x) => x[2] === front), left = Math.min(...tips.map((x) => x[0]));
+    for (const x of tips) if (x[0] <= left + 1) { x[4] = x[3]; x[3] = "#00ff00"; }
+  }
   if (!out.cells) throw new Error(`No figure "${c.figure}".`);
   for (const k of ["walk", "kneel", "bless"]) if (`${base}-${k}` !== c.figure) { const p = hand(paint(get(`${base}-${k}`))); if (p) poses[k] = p; }
   const sheet = c.poses?.sheet ?? sheetOf(c.figure), sc = sheet !== c.figure ? hand(paint(get(sheet))) : null;

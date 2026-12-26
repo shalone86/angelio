@@ -8,7 +8,9 @@
 //   SETS["soldier-camp"]    a soldiers' camp today, on a freezing night: two canvas tents, a fire in a barrel, crates, falling snow. Marks: guard,
 //                           cold, fire-l, fire-r, pal-1, pal-2. Shots: wide, near.
 //   PROPS["little-baby"]    the swaddled baby in his own family's colors: `skin`, `hair`.
-//   PROPS: work-bench, canvas-tent, fire-barrel, each with a .vox for the Drawings checklist.
+//   SETS["gospel-ambo"], SETS["gospel-east"]: a deacon reads the Gospel: at the Latin church's ambo, and at the Gospel stand before the icon screen,
+//                           both facing the people, the open book before him. Mark: reader, p1…p4 (the people). Shot: read.
+//   PROPS: gospel-stand, work-bench, canvas-tent, fire-barrel, each with a .vox for the Drawings checklist.
 (function (root) {
   "use strict";
   if (!root.LessonCore.voxels) return;   // load how-we-live before this kit
@@ -59,6 +61,44 @@
     group.userData.box = new THREE.Vector3(0.8, 0.3, 0.26); group.userData.grip = [0, -0.06, 0.02]; return { group };
   };
 
+  /** The Gospel book lying open, tipped toward the reader: `tip` blocks higher at the people's side. Red cover, gold edge, two pages of writing, a ribbon. */
+  const openBook = (v, y0, tip = 5) => {
+    for (let x = -12; x <= 12; x++) for (let z = -8; z <= 8; z++) {
+      const y = y0 + Math.round((z + 8) / 16 * tip), ax = Math.abs(x), edge = ax >= 11 || Math.abs(z) >= 8, up = ax === 0 ? 0 : ax < 3 ? 1 : 2;
+      v.set(x, y, z, edge ? (ax >= 11 && Math.abs(z) >= 7 ? "#f0c860" : "#d4a436") : "#9a1f2c"); if (y > y0) v.set(x, y - 1, z, "#8a1a26"); if (edge || ax > 10 || Math.abs(z) > 7) continue;
+      for (let k = 1; k <= up + 1; k++) v.set(x, y + k, z, k <= up ? "#e6d8b4" : ax < 2 ? "#e9dcbc" : (z & 1) && z > -6 && z < 6 && ax > 2 && ax < 10 && !((x * 3 + z * 5) % 7 === 0) ? "#6a4a36" : z === 6 && ax > 2 && ax < 6 ? "#b0222c" : "#fbf4e0");
+    }
+    for (let z = -7; z <= 3; z++) v.set(0, y0 + Math.round((z + 8) / 16 * tip) + 2, z, "#c8283a"); return v;
+  };
+  /** The stand the Gospel is read from: a carved wooden foot and post under a red and gold cloth, the book open on top. 2 cm blocks. */
+  const gospelStandVox = () => {
+    const v = new Vox(), R = ["#8f2430", "#87202c", "#982834"], G = "#d8ac3e", L = "#f0c860", H = 25;
+    v.box(-12, 0, -9, 12, 1, 9, grain(DARK)); v.box(-10, 2, -7, 10, 3, 7, grain(OAK)); v.box(-3, 4, -3, 3, H, 3, grain(DARK)); v.box(-4, 11, -4, 4, 12, 4, grain(OAK, 2));
+    for (let x = -13; x <= 13; x++) for (let z = -9; z <= 9; z++) { const y = H + Math.round((z + 9) / 18 * 5); v.set(x, y, z, pick(R, x >> 1, z >> 1)); v.set(x, y - 1, z, DARK[1]); }
+    // the cloth hangs in front, a gold cross on it and a fringe
+    for (let x = -11; x <= 11; x++) for (let y = 8; y <= H + 5; y++) { const fold = Math.cos(x * 0.9) > 0.72, hem = y <= 10 || Math.abs(x) >= 10; if (y === 8 && x & 1) continue;
+      const cross = (Math.abs(x) <= 1 && y >= 14 && y <= 25) || (Math.abs(x) <= 4 && y >= 20 && y <= 22); v.set(x, y, 10, hem ? (y === 8 ? L : G) : cross ? L : fold ? "#7a1a26" : pick(R, x, y >> 1)); }
+    return openBook(v, H + 1, 5);
+  };
+  PROPS["gospel-stand"] = asProp(gospelStandVox, 0.02);
+  const FOLK = { p1: mk(-1.55, 1.05, 2.9), p2: mk(-0.75, 1.55, 3.05), p3: mk(0.95, 1.55, -3.05), p4: mk(1.75, 1.05, -2.9) };
+  SETS["gospel-ambo"] = function (THREE, scene, opts) {
+    const base = SETS["gospel-west"](THREE, scene, opts), r = base.marks.reader;                                   // the book lies open on the ambo already (latin.js)
+    return { ...base, marks: { ...base.marks, ...FOLK, reader: { ...r, pos: [r.pos[0], r.pos[1] + 0.06, r.pos[2]] } }, shots: { ...base.shots, read: { pos: [0.75, 2.75, 0.1], look: [1.6, 1.25, -2.7] } } };
+  };
+  SETS["gospel-east"] = function (THREE, scene, opts) {
+    const base = SETS["byzantine-church"](THREE, scene, { ...opts, props: { ...opts?.props, stand: { mark: "tetrapod" } } }), z = -1.55;   // the Gospel stand in the place of the little icon table
+    const A = fineLayer(0.05); A.box(-0.75, 0, z - 0.95, 0.75, 0.15, z + 0.4, (x, y, w) => (y > 1 ? (Math.abs(x + 0.5) > 13 ? "#d8ac3e" : pick(["#8f2430", "#87202c", "#982834"], x >> 1, w >> 1)) : pick(DARK, x >> 3, y, w >> 2))); scene.add(A.mesh(THREE));   // the ambo: one low step with a red carpet
+    put(THREE, scene, gospelStandVox(), 0.02, 0, 0.15, z + 0.12);
+    return { ...base, marks: { ...base.marks, ...FOLK, reader: mk(0, z - 0.42, 0, 0.15) }, shots: { ...base.shots, read: { pos: [0.75, 2.0, 1.1], look: [0.05, 0.85, -1.7] } } };
+  };
+
+  // Half a sandwich, to share (his cut-out food, learn-sandwich.vox): `{ kit: half-sandwich, model: learn-sandwich }`, held in a hand.
+  PROPS["half-sandwich"] = (THREE, o) => {
+    const { group: g } = PROPS.model(THREE, { ...o, spec: { ...o.spec, size: 0.22 / Math.max(...o.spec.vox.size) } }), group = new THREE.Group(); group.add(g); g.position.set(0, 0, 0);
+    group.userData.box = new THREE.Vector3(0.2, 0.02, 0.2); group.userData.grip = [0, 0, 0]; return { group };
+  };
+
   // ───────── the road ─────────
   const ROADS = [[[0, 26], [0, 0.6]], [[0, 0.6], [-7, 0.6]], [[0, 0.6], [0.3, -7.2]], [[0, 0.6], [8.2, 0.6]], [[8.2, 0.6], [8.2, -1.6]]];
   const toRoad = (x, z) => Math.min(...ROADS.map(([[a, b], [p, q]]) => { const t = Math.max(0, Math.min(1, ((x - a) * (p - a) + (z - b) * (q - b)) / ((p - a) ** 2 + (q - b) ** 2))); return Math.hypot(x - a - t * (p - a), z - b - t * (q - b)); }));
@@ -72,7 +112,7 @@
       if (!way && d > 1.3 && r > 0.985) { const q = Math.round(x / 0.1), w = Math.round(z / 0.1); F.set(q, 0, w, "#4f9a3e"); F.set(q, 1, w, pick(["#ff6b6b", "#ffd34d", "#ffffff", "#c792ea"], i, k, 5)); }
     }
     scene.add(G.mesh(THREE, { cast: false }), F.mesh(THREE));
-    const model = (slug, x, z, ry, size) => { const vox = opts.models?.[slug]; if (!vox) return; const { group } = PROPS.model(THREE, { spec: { vox, size } }); group.position.set(x, 0, z); group.rotation.y = ry; scene.add(group); };
+    const model = (slug, x, z, ry, size) => { const vox = opts.models?.[slug]; if (!vox) return; const { group } = PROPS.model(THREE, { spec: { vox, size, merged: true } }); group.position.set(x, 0, z); group.rotation.y = ry; scene.add(group); };
     model("town-house-cottage", -8.9, 0.6, Math.PI / 2, 0.15);
     if (opts.church === "west") model("lesson-village-church", 0.3, -9.8, 0, 0.085); else model("lesson-domed-church", 0.3, -9.8, 0, 0.1);
     model("town-house-long", 8.2, -3.6, 0, 0.15);

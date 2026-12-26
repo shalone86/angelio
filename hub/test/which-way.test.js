@@ -19,7 +19,7 @@ test("every life ends in Heaven, by every choice, and every scene is reached", (
     while (!sceneOf(L).end) { const s = sceneOf(L), c = s.choices.filter((x) => !x.stay); seen.add(L.at); k = (k * 48271 + 11) % 2147483647; goOn(L, s, c.length ? c[k % c.length] : null); assert.ok(SCENES[L.at], `${s.id} goes to "${L.at}"`); assert.ok(++n < 150, "goes round in circles"); }
     assert.ok(L.book.length >= 8, "a picture book worth reading"); assert.deepEqual([L.sex, L.rite], [sex, rite]);
   }
-  for (const id of Object.keys(SCENES)) if (!["who", "baptism", "baptized", "heaven"].includes(id)) assert.ok(seen.has(id), `nobody ever reaches ${id}`);
+  for (const id of Object.keys(SCENES)) if (!["who", "look", "baptism", "baptized", "yours"].includes(id)) assert.ok(seen.has(id), `nobody ever reaches ${id}`);
 });
 
 test("one life is saved and comes back the same", () => {
