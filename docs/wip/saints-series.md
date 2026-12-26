@@ -169,3 +169,4 @@ Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for 
 - Saint Peter's Square with the city of Rome behind it is `peters-day` (same marks as `rome-square`).
 - Said: Mariam = "Mairium" (MAIR-ee-uhm), Milan = "Milahn".
 - Animals do what their kind does, never just breathe: dogs stretch, sit, lie down, roll over and run back and forth; cows graze, lie down and stroll; hens peck (`beast` in `three/kits/whole-world-2.js`; its last argument `[x, z]` is the other end of the run).
+- Status: Mariam, Carlo and Charbel are all approved (Dec 26, 2026). Next: Charles Lwanga, Alphonsa, Elizabeth Ann Seton.
