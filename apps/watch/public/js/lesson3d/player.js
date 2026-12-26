@@ -847,7 +847,7 @@
         if (parent !== window) try {                                   // (just watching: only the quiz at the end counts; skipped, none)
           const mine = STEPS.filter(waitsFor), right = mine.filter((s) => firstTry.get(s.id)).length;
           const seen = seenPart(); if (seen >= 0.8) try { seenSet.clear(); localStorage.removeItem(seenKey); } catch (e) {}
-          parent.postMessage({ three: "end", total: mine.length, right, seen }, location.origin);
+          parent.postMessage({ three: "end", total: mine.length, right, seen, mode }, location.origin);
         } catch (e) {}
       }
       t = nt; if (parent !== window) see();
