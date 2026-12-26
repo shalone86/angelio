@@ -1,0 +1,337 @@
+# Modern, lesson 1 (Dec 2026). Home base is Grandpa's study. It cuts away to her bedroom in Lisieux, the pope's hall in Rome, the Carmel's garden, its wash house, a golden stair in the clouds, the sick room and heaven. Computer voices.
+title: "Saint Thérèse and the Little Way"
+slug: saint-therese-and-the-little-way
+status: draft
+course: history-modern-3d
+number: 1
+excerpt: >-
+  Thérèse felt too little to climb up to heaven. Then she found a better way. For kids.
+watch_id: history-therese-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, church-walk, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-voyages, missions-lima, modern-carmel, modern-grotto, modern-hidden]
+kicker: The Modern Church · Lesson 1
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Thérèse: Tayrez, "1873": eighteen seventy three, "1887": eighteen eighty seven, "1897": eighteen ninety seven }
+  cast:
+    child: { speaker: "qwen:little-girl", speed: 0.92 }
+    pope: { speaker: "qwen:saint-john-old", speed: 0.9 }
+    therese: { speaker: "qwen:mary-magdalene", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#4a2f6e", "#8a68b8", "#ffe2a0"]
+  lead: "Saint"
+  title: "Thérèse"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: carmel-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: saint-therese-idle, size: 1.72, pos: [-0.48, -0.12, 0.1], face: 0.25, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { kit: thumb-halo, v: 0.22, pos: [-0.48, -0.12, 0.1], face: 0.15 }
+    - { kit: red-roses, scale: 1.5, pos: [0.72, -0.12, 0.2], face: -0.2 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060", shirt: "#d8703a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", dress: "#d8a030", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#3f7a9a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Saint Thérèse" }
+  away:
+    room:
+      set: therese-room
+      cast:
+        tess-l: { body: child-girl, figure: child-girl-asleep, mark: bed, eyes: sad, sick: true, instant: true, recolor: { "#3399cc": skin }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f4efe4" } }
+        tess-s: { body: child-girl, figure: child-girl-idle, mark: sis-1, hidden: true, instant: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#a8c4e4", shoes: "#3a2a20" } }
+        marie: { body: woman, figure: woman-idle, mark: sis-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", dress: "#4a5a8a", belt: "#3a2820", shoes: "#2e2420" } }
+        papa: { body: man-beard, figure: man-beard-idle, mark: papa, eyes: sad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", shirt: "#4a4a54", belt: "#5a3020", shoes: "#5a4030" } }
+      props:
+        statue: { kit: smile-statue, mark: statue }
+    rome:
+      set: vatican-hall
+      cast:
+        leo: { body: man, figure: pope-idle, mark: pope, look: { hair: "#e8e8e8", skin: "#f0c69a", eyes: "#2a1a10" } }
+        tess-r: { body: woman, figure: woman-veil-idle, mark: b1-kneel, recolor: { "#f4efe6": "#34323c" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#2a2830", belt: "#3a2a20", shoes: "#5a4030" } }
+        papa-r: { body: man-beard, figure: man-beard-idle, mark: b2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", shirt: "#3a3a44", belt: "#5a3020", shoes: "#5a4030" } }
+        sw-1: { body: man, figure: swiss-guard-idle, mark: g1, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+        sw-2: { body: man, figure: swiss-guard-idle, mark: g2, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+    yard:
+      set: carmel-yard
+      cast:
+        tess-y: { body: woman, figure: woman-veil-idle, mark: therese-in, walks: true, recolor: { "#f4efe6": "#34323c" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#2a2830", belt: "#3a2a20", shoes: "#5a4030" } }
+        mother-y: { body: woman, figure: nun-brown-idle, head: false, mark: prioress, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
+        sis-y1: { body: woman, figure: nun-brown-idle, head: false, mark: s1, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        sis-y2: { body: woman, figure: nun-brown-idle, head: false, mark: s2, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+    wash:
+      set: carmel-laundry
+      cast:
+        ther-w: { body: woman, figure: saint-therese-idle, mark: therese, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        sis-w: { body: woman, figure: nun-brown-idle, head: false, mark: sister, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
+        sis-w2: { body: woman, figure: nun-brown-idle, head: false, mark: s1, look: { eyes: "#2a1a10", skin: "#c89060" } }
+    stair:
+      set: little-stair
+      cast:
+        ther-s: { body: woman, figure: saint-therese-idle, mark: little, rides: true, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        jesus-s: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+      props:
+        lift: { kit: light-lift, mark: lift }
+    sick:
+      set: carmel-sickroom
+      cast:
+        ther-l: { body: woman, figure: saint-therese-lying, mark: bed, eyes: normal, sick: true, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        sis-l1: { body: woman, figure: nun-brown-idle, head: false, mark: sis-1, pose: pray-standing, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
+        sis-l2: { body: woman, figure: nun-brown-idle, head: false, mark: sis-2, pose: pray-standing, eyes: sad, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+      props:
+        statue2: { kit: smile-statue, mark: statue }
+    heaven:
+      set: friends-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        ther-h: { body: woman, figure: saint-therese-idle, mark: martyr, pose: pray-standing, halo: add, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+      props:
+        roses: { kit: rose-shower, mark: jesus, wide: 3.4 }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Today we visit France. In 1873, a little girl named Thérèse was born there. She had four big sisters, and her papa called her his little queen! But when Thérèse was only four, her mother died. And when she was ten, she got terribly sick. Nobody could make her well! In her room there was a statue of the Virgin Mary. So Thérèse and her sisters prayed and prayed. Then Thérèse looked up. And she saw the Virgin Mary smile at her! She said,
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Today we, camera: talk, grandpa: stand, kid: stand }
+      - { at: In 1873, go: room, camera: wide, papa: { eyes: sad } }
+      - { at: In her room, camera: statue, ease: 4 }
+      - { at: and her sisters prayed, camera: wide, ease: 3, papa: pray-standing }
+      - { at: And she saw, camera: statue, ease: 3, light: statue.smile }
+
+  - id: quote-1
+    say: "Our Blessed Lady has come to me, she has smiled at me."
+    voices: { "Our Blessed": child }
+    quote: { cite: "Story of a Soul", highlight: "she has smiled at me" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      And Thérèse got well! The Virgin Mary is our mother in heaven, and she prays for us, too.
+    cues:
+      - { at: 0, camera: wide, ease: 2, hide: [tess-l], show: [tess-s], papa: { pose: hands-up, eyes: normal }, marie: hands-up }
+      - { at: The Virgin, tess-s: pray-standing }
+
+  - id: smile-q
+    say: "What did Thérèse see the Virgin Mary do? Dance, smile, or run?"
+    ask:
+      choose:
+        - { text: "Dance", say: "Dance" }
+        - { text: "Smile", say: "smile" }
+        - { text: "Run", say: "run" }
+      answer: 2
+      recap: { say: "What did Thérèse see the Virgin Mary do? Dance, smile, or run?", q: "What did Thérèse see the Virgin Mary do?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      Smile! When Thérèse grew older, she wanted to give her whole life to Jesus. She wanted to be a nun! But she was only fourteen, and people said, You're too young. So in 1887, she went all the way to Rome, and asked the pope himself! Pope Leo told her,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: So in, go: rome, camera: wide, tess-r: kneel, papa-r: hands-back }
+      - { at: Pope Leo, leo: hold-out }
+
+  - id: quote-2
+    say: "You will enter if it is God's Will."
+    voices: { "You will": pope }
+    quote: { cite: "Pope Leo the Thirteenth", highlight: "if it is God's Will" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      And it was! When Thérèse was fifteen, the doors opened, and she went in to live with the sisters. She stayed there for the rest of her life.
+    cues:
+      - { at: 0, go: yard, camera: wide, mother-y: hold-out, tess-y: { walk: therese, speed: 1.0 } }
+      - { at: She stayed, sis-y1: wave, sis-y2: hands-up, tess-y: pray-standing }
+
+  - id: pope-q
+    say: "Who did Thérèse ask in Rome? The king, a soldier, or the pope?"
+    ask:
+      choose:
+        - { text: "The king", say: "The king" }
+        - { text: "A soldier", say: "a soldier" }
+        - { text: "The pope", say: "the pope" }
+      answer: 3
+      recap: { say: "Who did Thérèse ask in Rome? The king, a soldier, or the pope?", q: "Who did Thérèse ask in Rome?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-3
+    say: >-
+      The pope! In her new home, Thérèse prayed, and swept, and washed the clothes. One day, the sister across from her splashed her with dirty water, again and again! Thérèse wanted to frown. But she stayed kind, and she gave it to Jesus, like a little present. You see, Thérèse knew that she was small. She thought about the great saints, who did big, brave things. And heaven looked so high! She felt too little to climb all those stairs. So she wanted to find an elevator!
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: In her, go: wash, camera: wide, ther-w: hold-out, sis-w: hold-out }
+      - { at: One day, camera: near, ease: 3 }
+      - { at: splashed her, light: wash.splash, sis-w: hands-up }
+      - { at: wanted to frown, ther-w: { eyes: sad, head: down } }
+      - { at: But she stayed, ther-w: { eyes: normal, head: ahead, pose: pray-standing }, sis-w: stand }
+      - { at: And heaven, go: stair, camera: wide, jesus-s: hold-out }
+      - { at: She felt, ther-s: { head: down } }
+
+  - id: lift-tap
+    say: >-
+      What could lift her up to Jesus? Tap the light to find out!
+    ask:
+      tap: lift.lift
+      then: { light: lift.rise, camera: wide, ease: 3, ther-s: { walk: up, speed: 1.0925 } }
+      q: Tap the light to find out!
+      hint: 4
+      auto: 1.6
+      hold: 6
+      recap:
+        say: "What is the elevator that lifts us up to heaven? A big rope, the arms of Jesus, or a balloon?"
+        q: "What is the elevator that lifts us up to heaven?"
+        choose:
+          - { text: "A big rope", say: "A big rope" }
+          - { text: "The arms of Jesus", say: "the arms of Jesus" }
+          - { text: "A balloon", say: "or a balloon" }
+        answer: 2
+        cues: [{ at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }]
+    cues:
+      - { at: 0, camera: low, ease: 3, ther-s: { head: up } }
+
+  - id: show-3
+    say: >-
+      Up she goes! She said,
+    cues:
+      - { at: 0, camera: top, jesus-s: hold-out, ther-s: hold-out }
+
+  - id: quote-3
+    say: "the elevator which must raise me to heaven is your arms, O Jesus!"
+    voices: { "The elevator": therese }
+    quote: { cite: "Saint Thérèse", highlight: "your arms, O Jesus" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      We don't have to be big and strong. We can stay little, and trust Jesus. He does the lifting! Thérèse called this her little way. She did little things, with great love.
+    cues:
+      - { at: 0, camera: top, ease: 4 }
+      - { at: called this, ther-s: hands-up }
+
+  - id: lead-4
+    say: >-
+      But then Thérèse got very sick. The sisters put the same statue of the Virgin Mary near her bed. Thérèse knew that she would die soon. And she made a promise. She said,
+    cues:
+      - { at: 0, go: sick, camera: wide }
+      - { at: The sisters put, camera: statue, ease: 4 }
+      - { at: knew that she would, camera: wide, ease: 3 }
+
+  - id: quote-4
+    say: "Yes, I want to spend my heaven in doing good on earth."
+    voices: { "Yes, I": therese }
+    quote: { cite: "Saint Thérèse", highlight: "doing good on earth" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      She died in 1897, when she was only twenty four. Her last words were, My God, I love you! And she had promised that it would be like a shower of roses. Now she's in heaven, and she prays for us. And every little thing you do with love is like a rose for Jesus!
+    voices: { "My God, I": therese }
+    cues:
+      - { at: 0, camera: wide, ease: 4, ther-l: { eyes: closed }, sis-l1: { head: down } }
+      - { at: And she had, go: heaven, camera: friends, light: roses.fall }
+
+  - id: true-q
+    say: "True or false? You have to be big and strong for Jesus to love you."
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn from Thérèse? Which sentence goes on the board? We can do little things with great love. Only grown ups can love Jesus. Or, it is good to splash people?
+    ask:
+      choose:
+        - { text: "We can do little things with great love.", say: "We can do little things with great love" }
+        - { text: "Only grown ups can love Jesus.", say: "Only grown ups can love Jesus" }
+        - { text: "It is good to splash people.", say: "it is good to splash people" }
+      answer: 1
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Only grown, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, do one little thing with great love, even if nobody sees it. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: soul, label: "Saint Thérèse: Story of a Soul (Project Gutenberg)", url: "https://www.gutenberg.org/cache/epub/16772/pg16772.txt" }
+  - { id: conf, label: "Pope Francis: C'est la confiance, October 15, 2023", url: "https://www.vatican.va/content/francesco/en/apost_exhortations/documents/20231015-santateresa-delbambinogesu.html" }
+  - { id: b16, label: "Pope Benedict XVI: General Audience on Saint Thérèse of Lisieux, April 6, 2011", url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2011/documents/hf_ben-xvi_aud_20110406.html" }
+  - { id: vbio, label: "Vatican: Thérèse of the Child Jesus, biography, 1997", url: "https://www.vatican.va/news_services/liturgy/documents/ns_lit_doc_19101997_stherese_en.html" }
+  - { id: car, label: "Archives of the Carmel of Lisieux", url: "https://archives.carmeldelisieux.fr/en", reference: true }
+
+claims:
+  - says: "Thérèse was born on January 2, 1873, the youngest of five living sisters. Her mother died when she was four. At ten she was gravely ill, and on May 13, 1883, she saw the statue of the Virgin Mary smile at her, and was well."
+    in: [lead-1, quote-1, explain-1, smile-q]
+    quotes:
+      - { from: soul, cite: "Story of a Soul", text: "Our Blessed Lady has come to me, she has smiled at me" }
+      - { from: soul, cite: "Story of a Soul", text: "Little Queen" }
+  - says: "On November 20, 1887, at fourteen, she asked Pope Leo XIII to let her enter Carmel. She entered on April 9, 1888, at fifteen."
+    in: [lead-2, quote-2, explain-2, pope-q]
+    quotes:
+      - { from: soul, cite: "Story of a Soul", text: "You will enter if it is God's Will" }
+    note: "The pope is drawn standing, though he was seated. She wore black for the audience, as pilgrims did."
+  - says: "A sister in the laundry kept splashing her with dirty water, and she welcomed it. Feeling too small for the stairway of perfection, she looked for an elevator, and found it in the arms of Jesus."
+    in: [lead-3, lift-tap, show-3, quote-3, explain-3, true-q, teach]
+    quotes:
+      - { from: soul, cite: "Story of a Soul", text: "repeatedly splashed me with dirty water" }
+      - { from: conf, cite: "C'est la confiance 16", text: "the elevator which must raise me to heaven is your arms, O Jesus!" }
+    note: "The golden stair in the clouds is a picture of her own comparison, not a vision she had."
+  - says: "She died of tuberculosis on September 30, 1897, at twenty four, saying My God, I love you. She had said it would be like a shower of roses, and that she wanted to spend her heaven doing good on earth."
+    in: [lead-4, quote-4, explain-4, goodbye]
+    quotes:
+      - { from: conf, cite: "C'est la confiance 43", text: "Yes, I want to spend my heaven in doing good on earth" }
+      - { from: conf, cite: "C'est la confiance 44", text: "It will be like a shower of roses" }
+      - { from: b16, cite: "General Audience, April 6, 2011", text: "My God, I love you!" }

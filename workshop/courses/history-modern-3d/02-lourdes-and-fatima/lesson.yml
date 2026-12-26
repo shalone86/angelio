@@ -1,0 +1,325 @@
+# Modern, lesson 2 (Dec 2026). Home base is Grandpa's study. It cuts away to the rock at Lourdes in 1858 and today, the fields of Fátima in May and October 1917, and heaven. Computer voices.
+title: "Lourdes and Fátima"
+slug: lourdes-and-fatima
+status: draft
+course: history-modern-3d
+number: 2
+excerpt: >-
+  The Virgin Mary came to children who were poor and small, and she asked them to pray. For kids.
+watch_id: history-lourdes-and-fatima-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, church-walk, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-voyages, missions-lima, modern-carmel, modern-grotto, modern-hidden]
+kicker: The Modern Church · Lesson 2
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Lourdes: Loord, Fátima: Fahtimma, Bernadette: Burnadett, Lucia: Loosseea, Jacinta: Zhahseenta, "1858": eighteen fifty eight, "1917": nineteen seventeen }
+  cast:
+    bernadette: { speaker: "qwen:little-girl", speed: 0.92 }
+    lady: { speaker: "qwen:women-saints", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#4a2f6e", "#8a68b8", "#ffe2a0"]
+  lead: "Lourdes"
+  title: "and Fátima"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: grotto-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: lady-of-lourdes-idle, size: 1.75, pos: [0.5, -0.05, -0.1], face: -0.2, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { kit: thumb-halo, v: 0.22, pos: [0.5, -0.05, -0.1], face: -0.1 }
+    - { figure: kerchief-girl-kneel-forward, size: 1.35, pos: [-0.62, -0.12, 0.35], face: 0.6, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a", dress: "#3f8a7a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#c85a3a", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878", dress: "#6a5aa8", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Lourdes and Fátima" }
+  away:
+    rock:
+      set: massabielle
+      cast:
+        bern-a: { body: child-girl, figure: kerchief-girl-idle, mark: girl-in, walks: true, recolor: { "#e8e4dc": "#f4efe4", "#d8d0c0": "#f8f4ea" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+        sister-a: { body: child-girl, figure: kerchief-girl-idle, mark: sister, recolor: { "#e8e4dc": "#c89a6a", "#d8d0c0": "#a86a5a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+        friend-a: { body: child-girl, figure: kerchief-girl-idle, mark: friend, recolor: { "#e8e4dc": "#7a9ab0", "#d8d0c0": "#8a9a7a" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        lady-a: { body: woman, figure: lady-of-lourdes-idle, mark: lady, pose: pray-standing, hidden: true, glow: "#fff2c0", glowAmount: 0.14, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+      props:
+        spring: { kit: muddy-spring, mark: spring }
+        wood: { kit: fire-sticks, hidden: true, mark: friend }
+        beads: { kit: hand-rosary, hidden: true, mark: girl }
+    today:
+      set: lourdes-today
+      cast:
+        sick-t: { body: old-man, figure: old-man-idle, mark: chair, pose: sit, sick: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", shirt: "#5a7a9a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        nurse-t: { body: woman, figure: woman-idle, mark: nurse, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#6f4329", dress: "#e4ecf4", belt: "#3a2820", shoes: "#2e2420" } }
+        m-t1: { body: man, figure: man-idle, mark: m1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#d8a878", shirt: "#c85a4a", belt: "#5a3020", shoes: "#5a4030" } }
+        m-t2: { body: woman, figure: woman-idle, mark: m2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#4a8a6a", belt: "#3a2820", shoes: "#2e2420" } }
+        k-t: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", dress: "#e0a030", shoes: "#3a2a20" } }
+        priest-t: { body: man, figure: priest-cassock-idle, mark: priest, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#c89060" } }
+      props:
+        chair: { kit: wheelchair, mark: chair }
+    fields:
+      set: cova-iria
+      cast:
+        lucia-f: { body: child-girl, figure: kerchief-girl-idle, mark: lucia, recolor: { "#e8e4dc": "#f0e8d8", "#d8d0c0": "#8a4a5a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+        fran-f: { body: child, figure: stocking-boy-idle, mark: francisco, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        jacin-f: { body: child-girl, figure: kerchief-girl-idle, mark: jacinta, recolor: { "#e8e4dc": "#e8c8b0", "#d8d0c0": "#5a6a9a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        lady-f: { body: woman, figure: lady-of-fatima-idle, mark: lady, pose: pray-standing, hidden: true, glow: "#fff2c0", glowAmount: 0.14, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+    sunday:
+      set: cova-october
+      cast:
+        lucia-s: { body: child-girl, figure: kerchief-girl-idle, mark: lucia, pose: pray-standing, recolor: { "#e8e4dc": "#f0e8d8", "#d8d0c0": "#8a4a5a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+        fran-s: { body: child, figure: stocking-boy-idle, mark: francisco, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        jacin-s: { body: child-girl, figure: kerchief-girl-idle, mark: jacinta, pose: pray-standing, recolor: { "#e8e4dc": "#e8c8b0", "#d8d0c0": "#5a6a9a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        cr-1: { body: old-man, figure: old-man-idle, mark: w1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#c89060", shirt: "#5a5a4a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        cr-2: { body: woman, figure: woman-idle, mark: w2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#7a3a4a", belt: "#3a2820", shoes: "#2e2420" } }
+        cr-3: { body: man-beard, figure: man-beard-idle, mark: w3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", shirt: "#4a5a7a", belt: "#5a3020", shoes: "#5a4030" } }
+        cr-4: { body: woman, figure: woman-veil-idle, mark: w4, recolor: { "#f4efe6": "#4a4650" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#3a4a3a", belt: "#3a2a20", shoes: "#5a4030" } }
+        cr-5: { body: man, figure: man-idle, mark: w5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#6a5a3a", belt: "#5a3020", shoes: "#5a4030" } }
+    heaven:
+      set: friends-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        fran-h: { body: child, figure: stocking-boy-idle, mark: martyr, pose: pray-standing, halo: add, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        jacin-h: { body: child-girl, figure: kerchief-girl-idle, mark: friend, pose: pray-standing, halo: add, recolor: { "#e8e4dc": "#f4efe4", "#d8d0c0": "#f8f4ea" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Look at this big rock by the river, in Lourdes, in France. In 1858, a girl named Bernadette lived here. She was fourteen. Her family was so poor that they all lived in one small room. Bernadette was often sick, and she couldn't read yet. One cold day in February, she came here with her sister and a friend, to gather firewood. And up in the rock, she saw a beautiful Lady! Bernadette said,
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Look at, go: rock, camera: wide }
+      - { at: In 1858, bern-a: { walk: girl, speed: 1.0 } }
+      - { at: One cold, friend-a: hold-out, holds: { wood: friend-a } }
+      - { at: And up, camera: niche, ease: 3 }
+      - { at: beautiful Lady, show: [lady-a], bern-a: kneel }
+
+  - id: quote-1
+    say: "I saw a lady dressed in white"
+    voices: { "I saw": bernadette }
+    quote: { cite: "Saint Bernadette", highlight: "dressed in white" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      It was the Virgin Mary, the Mother of Jesus! So Bernadette took out her rosary, and she prayed.
+    cues:
+      - { at: 0, camera: wide, ease: 4 }
+      - { at: So Bernadette, bern-a: { pose: hold-out }, holds: { beads: bern-a } }
+
+  - id: wood-q
+    say: "What did Bernadette come to gather? Firewood, apples, or seashells?"
+    ask:
+      choose:
+        - { text: "Firewood", say: "Firewood" }
+        - { text: "Apples", say: "apples" }
+        - { text: "Seashells", say: "seashells" }
+      answer: 1
+      recap: { say: "What did Bernadette come to gather? Firewood, apples, or seashells?", q: "What did Bernadette come to gather?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      Firewood! The Lady came eighteen times. She asked people to pray, and to turn back to God. One day, she told Bernadette to drink from a spring of water. But there wasn't any spring there! There was only mud. So Bernadette began to dig with her hands.
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: The Lady, go: rock, camera: wide, holds: { wood: none, beads: none }, friend-a: stand, bern-a: { walk: by-spring, speed: 1.2 } }
+      - { at: One day, camera: spring, ease: 4 }
+      - { at: So Bernadette, bern-a: hold-out }
+
+  - id: mud-tap
+    say: >-
+      What did she find? Tap the mud to help her dig!
+    ask:
+      tap: spring.mud
+      then: { light: spring.flow }
+      q: Tap the mud to help her dig!
+      hint: 4
+      auto: 1.6
+      hold: 7
+      recap:
+        say: "What came up out of the mud? Gold, a frog, or clean water?"
+        q: "What came up out of the mud?"
+        choose:
+          - { text: "Gold", say: "Gold" }
+          - { text: "A frog", say: "a frog" }
+          - { text: "Clean water", say: "or clean water" }
+        answer: 3
+        cues: [{ at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }]
+    cues:
+      - { at: 0, camera: spring, bern-a: hold-out }
+
+  - id: show-2
+    say: >-
+      Clean water! It still flows there today. Then the priest wanted to know the Lady's name. And she told Bernadette,
+    cues:
+      - { at: 0, camera: spring, bern-a: hands-up }
+      - { at: Then the, camera: niche, ease: 4, bern-a: pray-standing }
+
+  - id: quote-2
+    say: "I am the Immaculate Conception."
+    voices: { "I am": lady }
+    quote: { cite: "The Virgin Mary at Lourdes", highlight: "Immaculate Conception" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Those are big words! They mean that God kept the Virgin Mary free from sin, from the very first moment of her life. Today, millions of people come to Lourdes to pray. Many of them are sick. And the Church has said that more than seventy healings here were miracles!
+    cues:
+      - { at: 0, camera: wide, ease: 4 }
+      - { at: Today, go: today, camera: wide, nurse-t: hold-out }
+      - { at: And the Church, k-t: hands-up }
+
+  - id: lead-3
+    say: >-
+      Now come with me to Portugal, to the hills near Fátima. It was 1917, and the First World War was going on. Three children were taking care of their sheep. Lucia was ten. Her cousins were Francisco, who was eight, and Jacinta, who was seven. And over a little tree, they saw a Lady, brighter than the sun! She said, Do not be afraid. And she asked them,
+    voices: { "Do not be": lady }
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: It was, go: fields, camera: wide }
+      - { at: Lucia was, camera: near, ease: 3, lucia-f: wave }
+      - { at: "Francisco, who", fran-f: wave, lucia-f: stand }
+      - { at: "Jacinta, who", jacin-f: wave, fran-f: stand }
+      - { at: And over, camera: wide, ease: 2, jacin-f: stand }
+      - { at: they saw, show: [lady-f], lucia-f: hands-up, fran-f: hands-up, jacin-f: hands-up }
+      - { at: And she asked, lucia-f: kneel, fran-f: kneel, jacin-f: kneel }
+
+  - id: quote-3
+    say: "Pray the Rosary every day, in order to obtain peace for the world"
+    voices: { "Pray the": lady }
+    quote: { cite: "The Virgin Mary at Fátima", highlight: "peace for the world" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: rosary-q
+    say: "What did the Lady ask the children to pray? A funny poem, the Rosary, or nothing at all?"
+    ask:
+      choose:
+        - { text: "A funny poem", say: "A funny poem" }
+        - { text: "The Rosary", say: "the Rosary" }
+        - { text: "Nothing at all", say: "nothing at all" }
+      answer: 2
+      recap: { say: "What did the Lady ask the children to pray? A funny poem, the Rosary, or nothing at all?", q: "What did the Lady ask the children to pray?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-4
+    say: >-
+      The Rosary! The Lady came back, month after month. And she promised a sign, so that everybody would believe. So on October 13th, thousands and thousands of people came, in the pouring rain! Then the rain stopped. And many people said that the sun seemed to spin, and to dance in the sky! Not long after, Francisco and Jacinta got sick, and they died while they were still children. Now they're saints in heaven! And the Virgin Mary always tells us what she said long ago, in the Bible,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: So on, go: sunday, camera: wide }
+      - { at: Then the, camera: sky, ease: 4, light: sunday.sun }
+      - { at: the sun, cr-1: hands-up, cr-2: hands-up, cr-3: point, lucia-s: point, jacin-s: hands-up }
+      - { at: Not long, go: heaven, camera: friends }
+
+  - id: quote-4
+    say: "Do whatever he tells you."
+    voices: { "Do whatever": lady }
+    quote: { cite: "John 2:5", highlight: "whatever he tells you" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      She means Jesus! His mother Mary always leads us to him.
+    cues:
+      - { at: 0, camera: friends, ease: 4 }
+
+  - id: true-q
+    say: "True or false? The Virgin Mary always leads us to Jesus."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn from Lourdes and Fátima? Which sentence goes on the board? Only rich children can pray. Springs are full of gold. Or, the Virgin Mary asks us to pray?
+    ask:
+      choose:
+        - { text: "Only rich children can pray.", say: "Only rich children can pray" }
+        - { text: "Springs are full of gold.", say: "Springs are full of gold" }
+        - { text: "The Virgin Mary asks us to pray.", say: "the Virgin Mary asks us to pray" }
+      answer: 3
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Springs are, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, pray the Hail Mary together, and ask for peace in the whole world. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: lour, label: "Pope Benedict XVI: homily at Lourdes, September 14, 2008", url: "https://www.vatican.va/content/benedict-xvi/en/homilies/2008/documents/hf_ben-xvi_hom_20080914_lourdes-apparizioni.html" }
+  - { id: tour, label: "Sanctuary of Our Lady of Lourdes: the apparitions, in Bernadette's words", url: "https://www.lourdes-infotourisme.com/app/uploads/lourdes/2022/05/pas-de-bernadette-en1.pdf" }
+  - { id: nev, label: "Shrine of Saint Bernadette, Nevers: her sayings", url: "https://www.sainte-bernadette-soubirous-nevers.com/en/pages/bernadette-3/her-sayings/" }
+  - { id: fat, label: "Shrine of Fátima: narrative of the apparitions", url: "https://www.fatima.pt/en/pages/narrative-of-the-apparitions-" }
+  - { id: jn, label: "John 2 (NRSV-CE)", url: "https://www.biblegateway.com/passage/?search=John+2%3A5&version=NRSVCE" }
+  - { id: ccc, label: "Catechism of the Catholic Church 67 and 491", url: "https://www.vatican.va/archive/ENG0015/__P1K.HTM", reference: true }
+
+claims:
+  - says: "On February 11, 1858, Bernadette Soubirous, fourteen, went with her sister and a friend to gather firewood at the rock of Massabielle, and saw a Lady dressed in white. Her family lived in one room of an old jail, and she could not yet read."
+    in: [lead-1, quote-1, explain-1, wood-q]
+    quotes:
+      - { from: tour, cite: "Bernadette", text: "I saw a lady dressed in white" }
+  - says: "The Lady came eighteen times, until July 16. In February Bernadette dug in the mud and found a spring, which still flows. On March 25 the Lady gave her name. The Church has recognized more than seventy healings at Lourdes as miracles."
+    in: [lead-2, mud-tap, show-2, quote-2, explain-2]
+    quotes:
+      - { from: lour, cite: "Homily, September 14, 2008", text: "I am the Immaculate Conception" }
+    note: "The day of the spring is given as February 24, 25 or 26, so the lesson only says one day. She was named a saint in 1933."
+  - says: "On May 13, 1917, Lucia (ten), Francisco (eight) and Jacinta (seven) saw the Lady over a small holm oak while they kept their sheep. She asked them to pray the Rosary every day for peace."
+    in: [lead-3, quote-3, rosary-q]
+    quotes:
+      - { from: fat, cite: "Narrative of the apparitions", text: "Do not be afraid. I will do you no harm" }
+      - { from: fat, cite: "Narrative of the apparitions", text: "Pray the Rosary every day, in order to obtain peace for the world" }
+  - says: "On October 13, 1917, some 50,000 to 70,000 people came in the rain, and many said that they saw the sun spin. Francisco died in 1919 and Jacinta in 1920, both of illness; Pope Francis named them saints in 2017."
+    in: [lead-4, quote-4, explain-4, true-q, teach, goodbye]
+    quotes:
+      - { from: jn, cite: "John 2:5", text: "Do whatever he tells you" }
+    note: "The lesson says 'many people said' on purpose. Visions like these are private revelations: they add nothing to the Gospel, and they help people to live it (CCC 67). The sheep, the little tree and the crowd's umbrellas are in the children's and visitors' accounts."

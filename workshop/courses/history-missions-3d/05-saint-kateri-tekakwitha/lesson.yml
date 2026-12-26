@@ -51,7 +51,7 @@ stage:
         vk-a: { body: child-girl, figure: mohawk-girl-idle, mark: k1, recolor: { "#b8343a": "#3a8a9a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
         vm-a: { body: man, figure: mohawk-man-idle, mark: n1, recolor: { "#3a6ab0": "#c89030" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
     home2:
-      set: longhouse
+      set: longhouse-girl
       cast:
         teka-b: { body: child-girl, figure: mohawk-girl-idle, mark: girl, eyes: sad, recolor: { "#b8343a": "#b8343a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
         aunt-b: { body: woman, figure: mohawk-woman-idle, mark: aunt, recolor: { "#2f8a4c": "#b8503a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
@@ -71,7 +71,7 @@ stage:
         g-2: { body: man, figure: mohawk-man-idle, mark: g2, pose: pray-standing, recolor: { "#3a6ab0": "#2f7a5a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
         g-3: { body: child-girl, figure: mohawk-girl-idle, mark: g3, recolor: { "#b8343a": "#3a6ab0" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
       props:
-        water: { kit: baptism-gourd, mark: water }
+        water: { kit: baptism-gourd, mark: water, pour: 1.15 }
     village2:
       set: mohawk-village-after
       cast:

@@ -355,3 +355,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **An opened cloak or cloth stays clear of the hand beside it** (Guadalupe, Dec 26): look at the moment it is all the way open.
 - **Somebody lying in a bed lies along it** (Martin and Rose, Dec 26): a lying figure's head points away from the camera at `face: 0`; for a bed with its headboard on the left use 1.5708. Look for the head on the pillow.
 - **A long thing in the hands never crosses the face** (Martin's broom, Dec 26): slant it, or hold it lower.
+- **Nothing on a table in front hides a face** (Kateri, Dec 26): a frame or a stand tall enough to cover the chin goes to the side, or stays out of the scene until the words speak of it.
+- **Baptism is three separate pours** (Kateri, Dec 26): `baptism-gourd` takes `pour: 1.15`, so one pour ends before the next begins at a normal reading speed. Look at a picture every half second.
+- **A paddle or an oar is as tall as the person and stays outside the boat** (Kateri, Dec 26): a wide blade in the water, the grip at his hands, the shaft clear of the side.

@@ -3147,6 +3147,12 @@ SOLDIERS = {
                           extra=lambda top: {**nose(GILT)(top), **{(x, 6, z): "#7a4a24" for x in (1, 5) for z in range(1, top + 2)}, **{(x, 7, z): "#f4f1e8" if z % 2 else "#d8d2c4" for x in (1, 5) for z in range(2, top + 3)},
                                        **{(x, y, top + 2): "#f4f1e8" if y % 2 else "#d8d2c4" for x in (1, 5) for y in (4, 5, 6)}, **{(x, 3, top + 2): "#f4f1e8" for x in (1, 5)}}),
     # the Pope's Swiss Guard: blue, yellow and red stripes, white collar, the steel helmet with its red plume
+    # Martyrs under communism (Dec 2026): a guard of the state, about 1950: a gray-green coat with a belt, a peaked cap with a blue band
+    "state-guard": dict(helmet=lambda x, y, d: "#2f4f8f" if d == 0 else None, armor=lambda x, y, z: "#2c2620" if z == 1 else "#d8b04a" if (x, z) == (3, 2) and y <= 3 else "#6f7862" if x % 2 else "#68715c", sleeve="#6f7862", legs="#26221e",
+                        extra=lambda top: {**{(x, y, top): "#2f4f8f" for x in range(1, 6) for y in range(2, 6)}, **{(x, y, top + 1): "#6f7862" if (x + y) % 2 else "#68715c" for x in range(1, 6) for y in range(2, 6)}, **{(x, 1, top): "#1a1a1e" for x in range(2, 5)}}),
+    # prisoners in the cold north: a padded coat with stitched lines and a cap of gray fur; with a beard for the priests
+    "north-prisoner": dict(helmet=lambda x, y, d: ("#8a8076" if (x + y) % 2 else "#7c7268") if d <= 1 else None, armor=lambda x, y, z: "#4a4e58" if x % 2 else "#565b66", sleeve="#50545f", legs="#3a322a"),
+    "north-prisoner-beard": dict(body="man-beard", helmet=lambda x, y, d: ("#8a8076" if (x + y) % 2 else "#7c7268") if d <= 1 else None, armor=lambda x, y, z: "#4a4e58" if x % 2 else "#565b66", sleeve="#50545f", legs="#3a322a"),
     "swiss-guard": dict(helmet=lambda x, y, d: STEEL if d <= 1 else None, armor=lambda x, y, z: "#c0242e" if z == 1 and x == 3 else "#e8b030" if x % 2 else "#2a4a9a",
                         legs="#2a4a9a", sleeve="#e8b030", extra=lambda top: {**{(x, 1, top - 1): STEEL2 for x in range(2, 5)}, **{(x, 6, top - 1): STEEL2 for x in range(2, 5)}, **{(3, y, top + 1): "#c8262f" for y in range(2, 6)}, **{(3, y, top + 2): "#c8262f" for y in (3, 4)}}),
 }
@@ -3895,6 +3901,7 @@ _leb = dict(helmet=lambda x, y, d: "#b83a34" if d == 0 else "#f4ecd8" if d == 1 
             armor=lambda x, y, z: "#f4ecd8" if x == 3 and y <= 2 and z >= 3 else "#b83a34" if z == 2 else "#2f4a6a", legs="#d8ccb0", sleeve="#f4ecd8")
 MAKERS.update({"saint-rafqa-idle": lambda: nun("#f4f1e8", "#1c1c22", "#2a2a32", "#8a5a32"),   # St. Rafqa of Lebanon: a Maronite nun in black with a leather belt
                "saint-gianna-idle": gianna, "saint-gianna-dress-idle": lambda: gianna("dress"), "saint-gianna-ski-idle": lambda: gianna("ski"), "saint-maloyan-idle": maloyan})
+MAKERS["saint-therese-lying"] = lambda: lying(MAKERS["saint-therese-idle"])   # sick in her bed (Modern, lesson 1)
 MAKERS["saint-rafqa-lying"] = lambda: lying(MAKERS["saint-rafqa-idle"])
 MAKERS["saint-rafqa-sit"] = lambda: low_seat("saint-rafqa-idle")   # she knits
 MAKERS["saint-gianna-lying"] = lambda: lying(lambda: gianna("dress"))
@@ -3983,6 +3990,65 @@ for _p in ("idle", "walk"):
     MAKERS[f"kateri-scars-{_p}"] = lambda _p=_p: kateri_young(_p, True)
 MAKERS["saint-rose-of-lima-idle"] = rose_of_lima
 MAKERS["saint-rose-of-lima-walk"] = lambda: rose_of_lima("walk")
+
+
+# ───────── Modern, lesson 2 (Dec 2026): Lourdes and Fátima ─────────
+def lady_in_white(place="lourdes"):
+    """The Virgin Mary as she was seen: his own Mary in white. Lourdes (Bernadette's words): a white dress and veil, a blue belt, a yellow rose on
+    each foot. Fatima: all in white, with a golden edge on her veil and a small golden star."""
+    h, k, p, fs = mary_idle()
+    G, W, W2, D = "#e9c04a", "#fbf9f3", "#efece2", "#f3f0e6"
+    out = []
+    for f in fs:
+        v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}
+        front = min(y for (x, y, z), c in v.items() if c in ("#7b2333", "#2a4f8f"))
+        for q, c in list(v.items()):
+            x, y, z = q
+            if c == "#7b2333": v[q] = "#ecd078" if place == "fatima" and y == front and x in (1, 5) else W if (x + z) % 2 else W2
+            elif c == "#2a4f8f": v[q] = D
+            elif c == "#203d70": v[q] = "#4a8ad8" if place == "lourdes" else D
+            elif c == "#ffd75e": v[q] = "#ecd078" if place == "fatima" else W
+        low = min(z for _, _, z in v)
+        if place == "lourdes":
+            v[(2, 2, low)] = v[(4, 2, low)] = "#f2c838"                        # the roses on her feet
+        else: v[(3, 3, low)] = G
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+CLOTH = "#e8e4dc"
+def kerchief_girl(pose="idle"):
+    """A country girl of long ago with a kerchief over her hair and a shawl (recolor "#e8e4dc" and "#d8d0c0"): Saint Bernadette of Lourdes, and
+    Lucia and Saint Jacinta of Fatima."""
+    h, k, p, fs = kneel_pray("child-girl", pose[6:]) if pose.startswith("kneel-") else read(f"child-girl-{pose}")
+    out = []
+    for f in fs:
+        top = head_at(f)[0]; v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}
+        up = max((z for (x, y, z), c in v.items() if c == DRESS), default=2)
+        for q, c in v.items():
+            if c == HAIR and (q[2] >= top - 1 or q[1] >= 4 or q[2] <= top - 4): v[q] = CLOTH
+            elif c == DRESS and q[2] == up: v[q] = "#d8d0c0"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def stocking_boy(pose="idle"):
+    """A shepherd boy of Portugal in a long knitted cap that hangs to one side (recolor "#2f7a52"): Saint Francisco of Fatima."""
+    h, k, p, fs = kneel_pray("child", pose[6:]) if pose.startswith("kneel-") else read(f"child-{pose}")
+    out = []
+    for f in fs:
+        top, dx = head_at(f); v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}
+        for q, c in v.items():
+            if c == HAIR and q[2] >= top - 1: v[q] = "#2f7a52" if q[2] == top or q[1] > 2 else "#c8443a"
+        for q, c in {(6 + dx, 4, top - 1): "#2f7a52", (6 + dx, 4, top - 2): "#2f7a52", (6 + dx, 4, top - 3): "#f2c838"}.items(): v[q] = c
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+for _p in ("idle", "walk", "kneel-forward", "kneel-out", "kneel-up-front"):
+    MAKERS[f"kerchief-girl-{_p}"] = lambda _p=_p: kerchief_girl(_p)
+    MAKERS[f"stocking-boy-{_p}"] = lambda _p=_p: stocking_boy(_p)
+MAKERS.update({"lady-of-lourdes-idle": lambda: lady_in_white("lourdes"), "lady-of-fatima-idle": lambda: lady_in_white("fatima")})
 
 
 if __name__ == "__main__":
