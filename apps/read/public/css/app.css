@@ -314,3 +314,8 @@ button.chunk.blending { background: var(--yellow); transform: translateY(-6px); 
 .lesson-emoji .thing, .nl-emoji .thing { width: 1.5em; height: 1.5em; }
 .btn .thing { width: 1.4em; height: 1.4em; vertical-align: -0.35em; }
 .pic .thing { width: 1.3em; height: 1.3em; }
+
+/* A speaker beside a word choice */
+.hear-row { display: flex; gap: 6px; align-items: center; }
+.hear-row > .choice-card { flex: 1 1 auto; min-width: 0; }
+.hear-row > .icon-btn { flex: none; width: 46px; height: 46px; }

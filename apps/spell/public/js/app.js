@@ -13,12 +13,12 @@ import { keepDockVisible } from "./kit/dock.js";
 import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { GRADES, LEVELS, MINE, levelById, makeLevel, PER_LEVEL, starsFor, wordOf, focusIndexes, letterNames, parseMyWords, LETTER_SOUNDS, soundIdsFor, soundSpeak, QWERTY_ROWS, usesQwerty, splitSentence } from "./spelling.js";
+import { GRADES, LEVELS, MINE, levelById, makeLevel, setRounds, PER_LEVEL, starsFor, wordOf, focusIndexes, letterNames, parseMyWords, LETTER_SOUNDS, soundIdsFor, soundSpeak, QWERTY_ROWS, usesQwerty, splitSentence } from "./spelling.js";
 
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 import { loadThings, hostPic } from "./things.js";
-import { hostReads } from "./host-voice.js";
+import { hostReads, mixRounds } from "./host-voice.js";
 import { plainIcons } from "./icons.js";
 plainIcons(); // our pictures and icons in place of emoji
 loadThings();
@@ -171,7 +171,7 @@ function viewPlay(id) {
     await showLesson(board, intro);
     if (!alive) return;
     again.on();
-    const qs = makeLevel(level, Date.now(), myWords());
+    const sets = setRounds(level), qs = sets ? mixRounds(level.id, sets, (n) => makeLevel(level, n)) : makeLevel(level, Date.now(), myWords());
     for (let k = 0; k < qs.length && alive; k++) {
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));
       const q = (current = qs[k]), before = mistakes;
@@ -229,9 +229,9 @@ function hintFor(q, level) {
     const same = q.p ? `They all start with ${q.guides[0].slice(0, q.p)}, so look` : "Look";
     return `${same} at the ${NTH[q.p]} letter. Is it between ${q.guides[0][q.p]} and ${q.guides[1][q.p]} in the ABC?`;
   }
-  if (q.type === "fit") return `Read the sentence: ${q.sentence} Which word means that?`;
-  if (level.kind === "mine") return `Say it slowly: ${q.word}. Listen for every sound, and write a letter for each one.`;
-  return `Say it slowly: ${q.word}. ${plain(level.teach)}`;
+  if (q.type === "fit") return `Read the sentence. ${q.sentence} Which word means that?`;
+  if (level.kind === "mine") return `Say it slowly. ${q.word}. Listen for every sound, and write a letter for each one.`;
+  return `Say it slowly. ${q.word}. ${plain(level.teach)}`;
 }
 function rightLine(q) {
   if (q.type === "abc") return `${q.answer.split(" ").join(", ")}.`;
@@ -488,7 +488,7 @@ const ASK = {
               filled.forEach((c, i) => { if (c !== q.letters[i]) filled[i] = null; });
               idleNudged = false;
               paint();
-              const t = tryAgain(); ctx.tell(t, `${t} The right ones stay. Listen again: ${q.word}.`);
+              const t = tryAgain(); ctx.tell(t, `${t} The right ones stay. Listen again. ${q.word}.`);
               return;
             }
             done = true; unbind(); disableKeys();
@@ -521,7 +521,7 @@ const ASK = {
         });
         fillGap(ctx, q);
         if (ok) { sfx.right(); FX.confetti(20); const p = praise(); ctx.tell(p, `${p} ${rightLine(q)}`); return; }
-        ctx.tell("Here's the answer.", `Here's how to spell it: ${rightLine(q)}`);
+        ctx.tell("Here's the answer.", `Here's how to spell it. ${rightLine(q)}`);
         await new Promise((r) => setTimeout(r, 1600));
         return;
       } finally {
@@ -558,12 +558,12 @@ const ASK = {
       slots, tiles: tileEls, want: q.letters, checkBtn, kind: "spell",
       value: (t) => q.tiles[t], render: (t) => `<span class="abc">${q.tiles[t]}</span>`,
       onPlace: (t) => speak(g1 ? soundSpeak(q.tiles[t]) : q.tiles[t].toUpperCase(), { force: true }),
-      onFail: () => `Listen again: ${q.word}.`,
+      onFail: () => `Listen again. ${q.word}.`,
     });
     unbind();
     fillGap(ctx, q);
     if (ok) { sfx.right(); FX.confetti(20); const p = praise(); ctx.tell(p, `${p} ${rightLine(q)}`); return; }
-    ctx.tell("Here's the answer.", `Here's how to spell it: ${rightLine(q)}`);
+    ctx.tell("Here's the answer.", `Here's how to spell it. ${rightLine(q)}`);
     await new Promise((r) => setTimeout(r, 1600));
   },
   // ABC order: tap the words in order into numbered boxes.
@@ -579,7 +579,7 @@ const ASK = {
       onFail: () => hintFor(q, ctx.level),
     });
     if (ok) { sfx.right(); FX.confetti(20); const p = praise(); ctx.tell(p, `${p} ${rightLine(q)}`); return; }
-    ctx.tell("Here's the answer.", `Here's the A B C order: ${rightLine(q)}`);
+    ctx.tell("Here's the answer.", `Here's the A B C order. ${rightLine(q)}`);
     await new Promise((r) => setTimeout(r, 1600));
   },
   // Homophones: the sentence with a blank; pick the word that sounds the same but fits it.
@@ -593,14 +593,15 @@ const ASK = {
   async page(q, ctx) {
     ctx.board.innerHTML = dictPage(q.guides, `<span class="dict-word empty">?</span>`, q.p);
     const spot = ctx.board.querySelector(".dict-word");
-    await choose(ctx, q, "word-choices", q.choices.map((c) => `<button class="choice-card word-pick" data-v="${esc(c)}"><span class="spelled">${hlAt(c, q.p)}</span></button>`).join(""),
+    await choose(ctx, q, "word-choices", q.choices.map((c) => `<div class="hear-row"><button class="choice-card word-pick" data-v="${esc(c)}"><span class="spelled">${hlAt(c, q.p)}</span></button><button type="button" class="icon-btn" data-own-sound data-say-sound="${esc(c)}" aria-label="Hear ${esc(c)}">🔊</button></div>`).join(""),
       { onRight: () => { spot.textContent = q.answer; spot.classList.replace("empty", "on"); FX.pop(spot, 1.1); } });
   },
   // Guide words: does this word go before the page, on it, or after it?
   async where(q, ctx) {
     ctx.board.innerHTML = `<div class="where-word spelled">${hlAt(q.word, q.p)}</div>${dictPage(q.guides, "", q.p)}`;
+    const SAID = { before: "Before this page", on: "On this page", after: "After this page" };
     const label = { before: "⬅️ Before", on: "📖 On this page", after: "After ➡️" };
-    await choose(ctx, q, "word-choices where-choices", q.choices.map((c) => `<button class="choice-card word-pick" data-v="${c}"><span class="where-label">${label[c]}</span></button>`).join(""));
+    await choose(ctx, q, "word-choices where-choices", q.choices.map((c) => `<div class="hear-row"><button class="choice-card word-pick" data-v="${c}"><span class="where-label">${label[c]}</span></button><button type="button" class="icon-btn" data-own-sound data-say-sound="${SAID[c]}" aria-label="Hear it">🔊</button></div>`).join(""));
   },
 };
 

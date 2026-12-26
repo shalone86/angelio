@@ -149,3 +149,9 @@ Fixed on the way: the words at, with, every and find looked up the wrong recordi
 Then: Letters, Read, Spell, Write. Their sentences mix words with his own {{sound}} recordings, so the host must read piece by piece (markedPieces in kit/tts.js), and lessons need set rounds (mixRounds) so the lines can be listed.
 
 He said "Start on the reading voices when that's live" (Dec 26): go straight on to Letters, Read, Spell, Write recordings after the release.
+
+**LIVE Dec 26, 2026 (commit b46c5f73c, hub v148):** Grammar and Regroup voices, icons, Measure praise, pictures and hosts of Letters, Read, Spell, Write. Checked live.
+**Reading voices, now recording** on the Mac, in this order: write (rec/write), letters, spell, read; logs rec-write.log and rec-reading.log in the scratchpad. About 13,500 lines. Lists: `say-write.mjs`, `say-reading.mjs <app>`.
+Lines were reworded so words are shared ("Find the word. Basket."), choices are said one at a time, sound-outs and word parts and single words tapped in sentences or stories stay with the usual voice / his recordings. Spell's ABC and guide-word lessons have 8 set rounds. Speakers added beside Write's short choices, Spell's guide-word choices and Read's meaning choices.
+Kit's `markedPieces` lets a host read the words around a sound. It is in every app's copy of kit/tts.js but only letters, read, spell and write have had their sw version raised: raise the others before the next push.
+Left: listen check (listen-new.py, second.py), retakes, host-voice.mjs per app, an "every line is recorded" test per app, private voice pages for his OK (needs a NEW go-live yes), look at the new speakers on a phone-sized screen, then push after messaging both lessons chats.

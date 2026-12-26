@@ -369,14 +369,14 @@ export function wrongSpellings(level, spec, rand) {
 //  rule:    base + ending = ?  (pick), then spell the new word
 
 function pickQ(word, emoji, wrong, rand, extra = {}) {
-  const say = extra.sentence ? `Which one spells ${word}? ${extra.sentence}` : `Which one spells ${word}? ${word}.`;
+  const say = extra.sentence ? `${word}. Which one is spelled right? ${extra.sentence}` : `${word}. Which one is spelled right?`;
   return { type: "pick", word, emoji, prompt: "Which one is spelled right?", say, answer: word, choices: shuffle([word, ...wrong], rand), ...extra };
 }
 function missingQ(level, spec, emoji, rand, sentence = "") {
   const { pre, focus, post } = parse(spec);
   const w = wordOf(spec);
   const others = (level.alt[focus] ?? []).filter((o) => !o.includes("_") && !badFoil(w, spellWith(spec, o)));
-  const say = sentence ? `${sentence} Which letters are missing from ${w}?` : `${w}. Which letters are missing from ${w}?`;
+  const say = sentence ? `${sentence} ${w}. Which letters are missing?` : `${w}. Which letters are missing?`;
   return { type: "missing", word: w, spec, emoji, pre, post, prompt: "What's missing?", say,
     answer: focus, choices: shuffle([focus, ...others.slice(0, 2)], rand), ...(sentence ? { sentence } : {}) };
 }
@@ -534,6 +534,8 @@ export function makeLevel(level, seed = Date.now(), myWords = []) {
 }
 
 // 3 stars only with no mistakes (matches the giant sticker); any mistake: mini sticker.
+/** ABC order and guide words deal any words together, so they have a set of rounds the hosts can record; js/host-voice.js mixes them. */
+export const setRounds = (level) => (["abc", "guide"].includes(level.kind) ? 8 : 0);
 export const starsFor = (mistakes) => (mistakes === 0 ? 3 : mistakes <= 3 ? 2 : 1);
 
 // ───────── phonetic sounds & QWERTY helpers ─────────
