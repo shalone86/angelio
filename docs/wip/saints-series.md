@@ -178,3 +178,7 @@ Figures: `saint-lwanga-idle`, `king-mwanga-idle`, `saint-alphonsa-idle`, `saint-
 - Alphonsa: the burn she gave her own foot is left out. The sources differ on the day of her First Communion, so only the year is said.
 - Seton died at 46 of the same sickness as her husband; not old, and not a martyr.
 - Status: drafts, waiting for his review. Next: Rafqa, Gianna Molla, Ignatius Maloyan.
+
+### To do: sick people look sick (told by Kids Catechism 1, Dec 26, 2026)
+He picked "Dizzy" (green face, sleepy eyes, a green swirl). `sick: true` on a cast entry or a cue; it fades on `heal: true` or `sick: false`; normal eyes, not sad ones. It is in core.js on `claude/middle-next` (fc39b9809). **Wait until that is on main**, then add it to: saints 05 Martha (Lazarus); knights 01 Clare, 03 Elizabeth, 04 Nerses; martyrs 03 Lucy (her mother); teachers 01 Brigid, 02 Macrina, 04 Chrysostom; world 04 Mariam, 05 Carlo, 06 Charbel, and the drafts 08 Alphonsa and 09 Seton (William and Mother Seton).
+Also: doors taller than grown-ups, glass in windows, ropes tied at both ends, a glow never shares a plane with cloth. Don't edit the fishing boat in `places-bible.js`.
