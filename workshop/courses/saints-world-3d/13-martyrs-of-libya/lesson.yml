@@ -349,7 +349,7 @@ sections:
       He forgave them, just like Jesus did! Now all twenty-one friends are with Jesus in heaven. The Coptic Church named them saints. And in the year 2023, Pope Francis put them in the book of martyrs of the Catholic Church. He called them saints of all Christians!
     cues:
       - { at: 0, camera: near }
-      - { at: Now all twenty, go: heaven, camera: wide, jesus-h: hold-wide }
+      - { at: Now all, go: heaven, camera: wide, jesus-h: hold-wide }
 
   - id: explain-6
     say: >-
