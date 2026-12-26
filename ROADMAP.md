@@ -664,7 +664,7 @@ anchor: **First Reconciliation and First Communion prep (grade 2)**, plus the Mo
 | Q and A choice (Sense modes) | Simple catechism questions ("Who made you? God made me.") and **saints and their symbols** (St. Peter's keys, St. Francis's animals, St. Patrick's shamrock) |
 
 Content needs care: follow the Catechism and a children's catechism (for example the Baltimore No. 1
-questions, public domain), and ideally have a priest or catechist look it over.
+questions, public domain).
 
 ## Civics (owner's idea, Nov 2026): "how our government works", nonpartisan
 
