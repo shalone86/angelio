@@ -184,7 +184,7 @@ Figures: `saint-lwanga-idle`, `king-mwanga-idle`, `saint-alphonsa-idle`, `saint-
 ## Saints of the Whole World, last three: Rafqa, Gianna Molla, Ignatius Maloyan (drafted Dec 26, 2026)
 Kit: `three/kits/whole-world-4.js`. Figures: `saint-rafqa-*`, `saint-gianna-*`, `saint-maloyan-idle`.
 - Maloyan: the lesson says plainly and gently that he was shot; the Armenian Genocide is named only in the note for grown-ups.
-- Status: Rafqa and Maloyan are approved (Dec 26, 2026); Gianna is a draft (his five notes are fixed). After these: the parties for Teachers and Knights and for the Whole World, each with its own new song.
+- Status: all three are approved (Dec 26, 2026). After these: the parties for Teachers and Knights and for the Whole World, each with its own new song.
 - Party songs already taken elsewhere: "Jesus Shall Reign" (Missions party, Kids Catechism 1).
 - From Kids Catechism 1, free to reuse once claude/middle-next is on main: places in Lima, a Mohawk village and winter woods; llama, orange tree, rose bush, canoe, longhouse; `LessonCore.beastFree` (an animal walks to a spot when called).
 
