@@ -339,3 +339,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A figure's painted marks (a stole, a scapular, a badge) lie flat: no single block sticks out in front of the chest.
 - **Try the plain name before respelling it** (Thomas, Dec 26): "Uhkwynus" gave a heavy "UHK" and a weak "KWY"; the voice says "Aquinas" (uh-KWY-nuhs) right by itself. Compare takes, and look at the sound of the recorded line, not only a test line.
 - **No flat ridges** (Thomas, Dec 26): far mountains are `peaks` in `kits/middle-benedict.js` (foothills, then high peaks with a lit and a dark side), as in the note on Nerses.
+- **"Who were soldiers" is shown** (Thomas, Dec 26): when the words say what somebody is, the clothes say it too. Thomas's brothers are `aquino-knight` and `aquino-knight-blue`.
+- **Every history and saints lesson says when it happened** (Dec 26): two to four years, famous battles and armies by name, each checked in a source.

@@ -55,8 +55,8 @@ stage:
       set: aquino-tower
       cast:
         thomas-t: { body: man, figure: monk-white-idle, mark: thomas, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
-        bro-1: { body: man-beard, figure: man-beard-idle, mark: b1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", shirt: "#8a3a3a", belt: "#e2b444", shoes: "#5a4030" } }
-        bro-2: { body: man-beard, figure: man-beard-idle, mark: b2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#3a5a8a", belt: "#e2b444", shoes: "#5a4030" } }
+        bro-1: { body: man, figure: aquino-knight-armed-idle, mark: b1, gear: [war-spear], look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        bro-2: { body: man, figure: aquino-knight-blue-idle, mark: b2, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
         sis-t: { body: woman, figure: woman-idle, mark: sis, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#4f8a6a", belt: "#3a2820", shoes: "#2e2420" } }
     castle:
       set: aquino-castle
@@ -149,7 +149,7 @@ sections:
       What is God! When Thomas grew up, he joined Saint Dominic's friars. But his family didn't like that at all! So his own brothers, who were soldiers, locked him in a tower. He was there for almost two years! But Thomas prayed, and he studied the Bible. And one night, he came down the wall in a basket! His friends were waiting. Then he went to learn from Saint Albert. Thomas was so quiet that the other students called him an ox! But Albert said,
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
-      - { at: So his own, go: tower, camera: wide, bro-1: arms-crossed, bro-2: hands-back, thomas-t: stand }
+      - { at: So his own, go: tower, camera: wide, bro-2: arms-crossed, thomas-t: stand }
       - { at: But Thomas prayed, thomas-t: pray-standing }
       - { at: and he studied, thomas-t: hold-out, holds: { bible: thomas-t } }
       - { at: And one night, go: castle, camera: wide, light: basket.down, holds: { bible: none }, res-1: hands-up }
