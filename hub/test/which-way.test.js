@@ -52,16 +52,22 @@ test("the priest's road: nobody marries after ordination, a girl hears why and f
 test("monk, nun, sister, hermit, consecrated virgin: time to be sure, no husband or wife after the promises, each in the right clothes", () => {
   const seen = new Set();
   for (const { scene: s, life: L } of scenes) {
-    if (!L.vow) { if (["promises", "manyYears", "leadSisters", "hermit", "tuesday"].includes(s.id)) assert.fail(`${s.id} without a promise`); continue; }
+    if (!L.vow) { if (["promises", "manyYears", "leadSisters", "build", "tuesday"].includes(s.id)) assert.fail(`${s.id} without a promise`); continue; }
     seen.add(L.vow + (L.hermit ? "-hermit" : "")); assert.ok(!L.married && !L.given && !s.cast.love?.figure.includes("child"), s.id); assert.ok(!["met", "court", "propose", "wedding", "children", "study"].includes(s.id), s.id);
-    assert.equal(L.vow === "monk", L.sex === "boy", s.id); if (L.hermit) assert.ok(["monk", "nun"].includes(L.vow));
+    if (L.vow === "hermit") assert.equal(L.rite, "west", "in the East a hermit was a monk or nun first"); else assert.equal(L.vow === "monk", L.sex === "boy", s.id); if (L.hermit) assert.ok(["monk", "nun", "hermit"].includes(L.vow));
     if (L.vow !== "virgin" && s.cast?.you && s.id !== "yours") assert.match(s.cast.you.figure, /monk|nun/, `${s.id}: ${s.cast.you.figure}`);
   }
-  assert.deepEqual([...seen].sort(), ["missionary", "monk", "monk-hermit", "nun", "nun-hermit", "sister", "virgin"]);
+  assert.deepEqual([...seen].sort(), ["hermit-hermit", "missionary", "monk", "monk-hermit", "nun", "nun-hermit", "sister", "virgin"]);
   // before any promise there is always a way to take more time, and a way to marriage
   for (const at of ["bell", "newSister"]) { const c = sceneOf({ ...newLife(2), sex: "girl", rite: "west", calling: at === "bell" ? "nun" : "sister", at }).choices.map((x) => x.to); assert.ok(c.includes("moreTime") && c.includes("met") && c.includes("promises"), at); }
   // a hermit of the East was a monk or nun first, for many years, and the abbot says yes; in the West the bishop hears the promises
   const h = (rite) => sceneOf({ ...newLife(2), sex: "boy", rite, calling: "monk", vow: "monk", at: "hermit" }).say; assert.match(h("east"), /monk for many years, so your abbot says yes/); assert.match(h("west"), /promises to the bishop/);
+});
+
+test("single life: nobody is married in it, and it can still turn into any other road; every road is open now", () => {
+  for (const { scene: s, life: L } of scenes) { if (L.single) assert.ok(!L.married && !L.vow && !L.given, s.id); assert.ok(!s.choices.some((c) => c.soon), `${s.id} is still closed`); }
+  const to = (rite) => sceneOf({ ...newLife(4), sex: "girl", rite, job: "nurse", single: true, at: "ask" }).choices.map((c) => c.to);
+  assert.deepEqual(to("west"), ["surprise1", "met", "give", "hermit"]); assert.deepEqual(to("east"), ["surprise1", "met", "give"]);
 });
 
 test("the words: two to four buttons, cues on words that are said, short enough to listen to, no plain names left open", () => {

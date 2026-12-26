@@ -50,7 +50,7 @@
         const pos = [], nor = [], col = [], idx = [], C = new THREE.Color(), planes = new Map();
         const F = [[1, 0, 0, 0, 1, 0, 0, 0, 1], [-1, 0, 0, 0, 0, 1, 0, 1, 0], [0, 1, 0, 0, 0, 1, 1, 0, 0], [0, -1, 0, 1, 0, 0, 0, 0, 1], [0, 0, 1, 1, 0, 0, 0, 1, 0], [0, 0, -1, 0, 1, 0, 1, 0, 0]];
         for (const [x, y, z, c] of m.values()) F.forEach(([a, b, d, ux, uy, uz, wx, wy, wz], k) => {
-          if (m.has(K(x + a, y + b, z + d)) || (b < 0 && y <= 0)) return;
+          if (m.has(K(x + a, y + b, z + d)) || (b < 0 && y <= 0 && !o.under)) return;   // nobody sees under what stands on a floor; `under: true` for what sits up, tips or is held
           const at = Math.abs(a) * x + Math.abs(b) * y + Math.abs(d) * z, key = k + "|" + at + "|" + c;
           let P = planes.get(key); if (!P) planes.set(key, (P = { k, at, c, s: new Set() }));
           P.s.add((ux * x + uy * y + uz * z + 2048) * 4096 + (wx * x + wy * y + wz * z + 2048));

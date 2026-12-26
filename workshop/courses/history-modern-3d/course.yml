@@ -1,0 +1,13 @@
+slug: history-modern-3d
+title: Modern (3D)
+# The 3D click-along lessons for "Modern", the last of the four era series of Church History (workshop/plan/videos.yml;
+# three/README.md). The host is Grandpa in his study, as in history-3d: his cast line, to copy word for word, is at the top of
+# three/kits/history.js, his voice is qwen:history. This era's guest is a Greek Catholic monk under communism.
+style: kids
+# Its course in Watch & Sing (Approve and send to Angelio puts each lesson there).
+watch: modern
+# On that shelf the lessons follow their numbers, whichever was sent first.
+watchOrder: number
+# Its name and emoji there (shown on the course's shelf card)
+watchTitle: The Modern Church
+emoji: "🌍"
