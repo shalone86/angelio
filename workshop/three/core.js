@@ -1694,11 +1694,12 @@
         if (!q.mesh) {
           q.mesh = new THREE.Mesh(mouthGeo(THREE, M.rows[n]), flatMat(MOUTH_IN, 2)); q.mesh.userData.ignoreBounds = true; q.mesh.position.set(q.x * V, q.y * V, (q.z + 0.02) * V); q.host.add(q.mesh);
           const beard = new THREE.Color(q.on), skin = new THREE.Color(q.skin), dark = beard.r + beard.g + beard.b < 0.55 * (skin.r + skin.g + skin.b);   // over a dark beard his lips are the lighter thing
-          const deep = skin.r * 0.3 + skin.g * 0.59 + skin.b * 0.11 < 0.42;   // deep brown skin: a dark mouth can't be seen on it, so his lips are lighter and the inside is nearly black
-          q.lips = deep ? skin.clone().lerp(new THREE.Color("#d9897a"), 0.5) : dark ? skin.lerp(new THREE.Color(MOUTH_IN), 0.35) : skin.lerp(new THREE.Color(MOUTH_IN), 0.78); q.in = deep ? "#120303" : MOUTH_IN;
+          const deep = skin.r * 0.3 + skin.g * 0.59 + skin.b * 0.11 < 0.42;
+          // one color, quiet or talking (his note, Dec 26: "always be black", like the eyes): on brown skin nearly black; over a dark beard, where black can't be seen, his skin's
+          q.lips = dark ? skin.lerp(new THREE.Color(MOUTH_IN), 0.35) : deep ? new THREE.Color("#120303") : skin.lerp(new THREE.Color(MOUTH_IN), 0.78); q.in = dark || deep ? q.lips : new THREE.Color(MOUTH_IN);
         }
         q.mesh.geometry = mouthGeo(THREE, M.rows[n]); q.mesh.scale.set(u, u, 1);
-        if (n || M.open) q.mesh.material.color.set(q.in); else q.mesh.material.color.copy(q.lips);
+        if (n || M.open) q.mesh.material.color.copy(q.in); else q.mesh.material.color.copy(q.lips);
       }
       for (const e of eyeList) if (!!e.worry !== !!L.worry) {   // worried: the brows lifted in the middle
         e.worry = !!L.worry; const w = e.worry; e.brow.rotation.z = w ? -e.tilt : Math.sign(e.tilt) * 0.4;
