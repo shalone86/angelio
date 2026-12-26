@@ -31,6 +31,8 @@ for n, text in enumerate(json.load(sys.stdin)):
     for seed in range(SEED, SEED + TRIES):
         mx.random.seed(seed)
         res = list(m.generate(text=text.replace(" – ", ", ").replace("–", ","), ref_audio=ref, ref_text=ref_text))
+        if not res:                                     # nothing at all came out (it happens with one letter): the next seed
+            continue
         a = np.concatenate([np.array(r.audio).reshape(-1) for r in res]).astype(np.float32)
         sr = res[0].sample_rate
         stop = chopped(a, sr, text)                     # a new take must fade out; of ten that don't, the gentlest is kept
@@ -40,6 +42,9 @@ for n, text in enumerate(json.load(sys.stdin)):
         if e <= CUT:
             break
         print(f"  sentence {n + 1}: the ending of take {seed - SEED + 1} is cut off ({e:.0f} dB): {text}", flush=True)
+    if best is None:                                    # never a sound: say so, and go on with the other sentences
+        print(f"  sentence {n + 1}: NO SOUND in {TRIES} takes: {text}", flush=True)
+        continue
     a = best[1]
     if chopped(a, sr, text) is not None:                # and its last 60 ms are faded, so it doesn't stop dead
         end, k = np.nonzero(np.abs(a) > 0.002)[0][-1] + 1, int(sr * 0.06)

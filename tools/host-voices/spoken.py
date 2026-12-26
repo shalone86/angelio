@@ -35,7 +35,9 @@ def measures(t):
     t = re.sub(r"\b(Mon|Tue|Wed|Thu|Fri)\b", lambda m: {"Mon": "Monday", "Tue": "Tuesday", "Wed": "Wednesday", "Thu": "Thursday", "Fri": "Friday"}[m[1]], t)
     t = t.replace("tap / Slide", "tap the Slide buttons").replace("~", "about ").replace("↔", "and").replace("•", "").replace("(÷ by", "(divide by").replace("× =", "× what =")
     return re.sub(r"\s/\s|(?<=[a-z])/(?=[a-z])", " or ", t)
+NAMES = dict(zip("BCDFGHJKLMNOPQRSTUVWXYZ", "Bee,See,Dee,Eff,Jee,Aitch,Jay,Kay,Ell,Em,En,Oh,Pee,Cue,Are,Ess,Tee,You,Vee,Double you,Ex,Why,Zee".split(",")))
 def spoken(t):
+    if t.strip(" .!?").upper() in NAMES: return NAMES[t.strip(" .!?").upper()] + "."  # a letter by itself, by its name (the voice often says nothing for "T.")
     t = t.replace("…", ".").replace("&", " and ").replace("—", ", ").replace(" – ", ", ")
     t = re.sub(r"equals \?%\.?", "equals what percent?", t); t = re.sub(r"÷ \?\.?", "÷ what?", t)      # the blank to fill in
     t = t.replace("0.0_", "0.0, then one more number").replace("top/bottom", "top and bottom").replace("left/right", "left and right")
