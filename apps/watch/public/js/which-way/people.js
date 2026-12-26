@@ -20,7 +20,7 @@ const GRAY = { oldman: "#d8d4cc", oldwoman: "#d8d4cc", sickman: "#d8d0c4" };
 export function who(kind, fam, cloth, more = {}) {
   const [body, figure] = BODY[kind], f = typeof fam === "number" ? FAMILIES[fam] : fam, dress = /woman|girl|bride|nun/.test(kind);
   const look = { hair: GRAY[kind] ?? more.hair ?? f.hair, eyes: EYES, skin: f.skin, ...(cloth ? { [dress ? "dress" : /priest|bishop/.test(kind) ? "chasuble" : "shirt"]: cloth } : {}), belt: more.belt ?? "#4a2c1a", shoes: more.shoes ?? "#3a2a20" };
-  const recolor = kind === "epriest" ? { "#000011": "hair", "#ffff33": "#d4a436" } : kind === "bride" ? { "#f4efe6": "#ffffff" } : { "#3399cc": "skin" };
+  const recolor = kind === "epriest" ? { "#000011": "hair", "#ffff33": "#d4a436" } : kind === "priest" ? { "#3399cc": "skin", "#ffff33": "#d4a436", "#ffff00": "#e8c050" } : kind === "bride" ? { "#f4efe6": "#ffffff" } : { "#3399cc": "skin", ...(kind === "efather" ? { "#ffff33": "#000011", "#eeeeee": "#000011", "#ffcc66": "#000011" } : {}) };
   const { hair: _h, belt: _b, shoes: _s, ...rest } = more;
   return { body, figure, look, recolor, ...(kind === "ebishop" ? { size: 1.7 } : {}), ...(kind === "jesus" ? { glow: "#fff2c0", glowAmount: 0.12 } : {}), ...rest };
 }
@@ -38,7 +38,7 @@ export function cellsOf(fig, look) {
 }
 export const sheetOf = (figure) => `${{ "east-priest-phelonion": "east-priest" }[figure.replace(/-idle$/, "")] ?? figure.replace(/-idle$/, "")}-poses`;
 /** Every packed file a cast member may use (the tool packs these). */
-export const filesOf = (c) => [c.figure, ...["walk", "kneel", "bless"].map((k) => `${c.figure.replace(/-idle$/, "")}-${k}`), c.poses?.sheet ?? sheetOf(c.figure)];
+export const filesOf = (c) => [c.figure, ...["walk", "kneel", "bless"].map((k) => `${c.figure.replace(/-idle$/, "")}-${k}`), c.poses?.sheet ?? sheetOf(c.figure), ...(c.halo === "add" ? ["jesus-risen-idle"] : [])];
 /** The cast member with his blocks: `cells`, and `poseCells` for walking, kneeling, sitting… */
 export function dress(c, figs) {
   const get = (slug) => cellsOf(figs[slug], c.look), out = { ...c }, to = Object.fromEntries(Object.entries(c.recolor ?? {}).map(([k, v]) => [k.toLowerCase(), c.look?.[v] ?? v]));
@@ -51,5 +51,14 @@ export function dress(c, figs) {
   const sheet = c.poses?.sheet ?? sheetOf(c.figure), sc = sheet !== c.figure ? hand(paint(get(sheet))) : null;
   if (sc && sc.length >= 12) poses.sheet = sc;
   if (Object.keys(poses).length) out.poseCells = poses;
+  if (c.halo === "add") {                                                       // a saint in Heaven: the halo of his risen Jesus, behind the head, on every frame
+    const HALO = "#ffd75e", first = cellsOf(figs["jesus-risen-idle"], { eyes: EYES })?.[0] ?? [];
+    const at = (f, e) => { const x = f.filter((v) => v[3].toLowerCase() === e); return x.length ? [Math.min(...x.map((v) => v[0])), Math.max(...x.map((v) => v[1])), Math.max(...x.map((v) => v[2]))] : null; };
+    const base = at(first, EYES), ring = first.filter((v) => v[3].toLowerCase() === HALO);
+    for (const f of [out.cells, ...Object.values(poses)].flat()) {
+      const e = base && at(f, (c.look?.eyes ?? "").toLowerCase()); if (!e) continue;
+      const has = new Set(f.map((v) => v.slice(0, 3).join())); f.push(...ring.map((v) => [v[0] + e[0] - base[0], v[1] + e[1] - base[1], v[2] + e[2] - base[2], HALO]).filter((v) => !has.has(v.slice(0, 3).join())));
+    }
+  }
   return out;
 }

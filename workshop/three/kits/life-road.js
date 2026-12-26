@@ -8,7 +8,7 @@
 //   SETS["soldier-camp"]    a soldiers' camp today, on a freezing night: two canvas tents, a fire in a barrel, crates, falling snow. Marks: guard,
 //                           cold, fire-l, fire-r, pal-1, pal-2. Shots: wide, near.
 //   PROPS["little-baby"]    the swaddled baby in his own family's colors: `skin`, `hair`.
-//   PROPS: work-bench, baby-cradle, canvas-tent, fire-barrel, each with a .vox for the Drawings checklist.
+//   PROPS: work-bench, canvas-tent, fire-barrel, each with a .vox for the Drawings checklist.
 (function (root) {
   "use strict";
   if (!root.LessonCore.voxels) return;   // load how-we-live before this kit
@@ -30,16 +30,6 @@
     for (let i = 0; i < 16; i++) { const x = -18 + Math.floor(hash(i, 3) * 40), z = -3 + Math.floor(hash(i, 8) * 14); v.box(x, 23, z, x + 1, 23, z, "#eccb94"); if (i % 3 === 0) v.set(x + 1, 24, z, "#f2d6a4"); }
     return v;
   };
-  /** A baby's cradle on two rockers, slatted sides, a heart cut in the head board, a folded blanket. */
-  const cradleVox = () => {
-    const v = new Vox(), W = grain(["#d2a062", "#c99657", "#daaa6e"]);
-    for (const x of [-15, 14]) for (let z = -10; z <= 10; z++) { const y = Math.round((z * z) / 34); v.box(x, y, z, x, y + 1, z, grain(DARK)); }
-    v.box(-15, 4, -7, 14, 5, 7, W);
-    for (const z of [-8, 8]) { v.box(-15, 14, z, 14, 15, z, W); for (let x = -15; x <= 14; x += 3) v.box(x, 5, z, x, 13, z, W); }
-    for (const x of [-16, 15]) { const h = x < 0 ? 21 : 16; v.box(x, 3, -8, x, h, 8, W); v.box(x, h + 1, -5, x, h + 1, 5, W); if (x < 0) for (const [z, y] of [[-2, 18], [2, 18], [-3, 17], [-2, 17], [-1, 17], [0, 17], [1, 17], [2, 17], [3, 17], [-2, 16], [-1, 16], [0, 16], [1, 16], [2, 16], [-1, 15], [0, 15], [1, 15], [0, 14]]) v.set(x, y, z, "#c0564a"); }
-    v.box(-14, 6, -7, 13, 8, 7, "#f6f0e2"); v.box(-14, 9, -5, -9, 10, 5, "#ffffff"); v.box(-6, 9, -7, 13, 9, 7, (x, y, z) => (mod(x, 4) < 2 === mod(z + 7, 4) < 2 ? "#9cc4e0" : "#dcecf6"));
-    return v;
-  };
   /** An army tent: olive canvas over a ridge, a lit open door with the flaps tied back, guy ropes and pegs. 6 cm blocks. */
   const canvasVox = () => {
     const v = new Vox(), T = ["#66703f", "#6c7644", "#5f693a", "#727c4a"], top = 26, W = 21, D = 24;
@@ -59,13 +49,14 @@
       v.set(x, y, z, hole ? "#ff9a3a" : mod(y, 7) === 6 ? "#54483f" : pick(["#6a5548", "#745c4c", "#5e4b40", "#7e5a42"], x >> 1, y >> 1, z >> 1)); }
     for (const [x, z, r] of [[-3, 0, 0], [2, 2, 1], [1, -3, 0]]) v.box(x - 2, 17, z - 1, x + 2, 20 + r, z + 1, grain(DARK)); return v;
   };
-  PROPS["work-bench"] = asProp(benchVox, 0.025); PROPS["baby-cradle"] = asProp(cradleVox, 0.024); PROPS["canvas-tent"] = asProp(canvasVox, 0.062); PROPS["fire-barrel"] = asProp(barrelVox, 0.03);
+  PROPS["work-bench"] = asProp(benchVox, 0.025); PROPS["canvas-tent"] = asProp(canvasVox, 0.062); PROPS["fire-barrel"] = asProp(barrelVox, 0.03);
 
   // The baby in arms (pentecost.js), in his family's colors: `skin`, `hair`, `blanket`.
   if (PROPS["swaddled-baby"]?.vox) PROPS["little-baby"] = (THREE, { spec = {} } = {}) => {
     const v = PROPS["swaddled-baby"].vox(), to = { "#f2c9a4": spec.skin, "#8a5a34": spec.hair }, group = new THREE.Group();
     for (const c of v.m.values()) c[3] = to[String(c[3]).toLowerCase()] ?? c[3];
-    group.add(v.mesh(THREE, spec.v ?? 0.0235)); return { group };
+    const m = v.mesh(THREE, spec.v ?? 0.025); m.rotation.z = -0.2; m.position.set(-0.15, 0.17, 0.29); group.add(m);   // across both arms, as the lessons hold him
+    group.userData.box = new THREE.Vector3(0.8, 0.3, 0.26); group.userData.grip = [0, -0.06, 0.02]; return { group };
   };
 
   // ───────── the road ─────────
@@ -122,7 +113,7 @@
     P.box(-0.01, 2.62, Z, 0.06, 3.08, Z + 0.05, "#5a3820"); P.box(-0.14, 2.88, Z, 0.19, 2.95, Z + 0.05, "#5a3820");
     for (let i = 0; i < 70; i++) { const x = -1.6 + hash(i, 1) * 3.2, z = -0.2 + hash(i, 2) * 1.5; P.box(x, 0, z, x + 0.05, 0.025, z + 0.025, pick(["#f0d6a4", "#e8c98e", "#f6e0b6"], i, 3)); }
     scene.add(A.mesh(THREE), aside(B.mesh(THREE, { cast: false })), aside(P.mesh(THREE), 2));
-    put(THREE, scene, benchVox(), 0.025, 0, 0, -0.35); put(THREE, scene, cradleVox(), 0.024, 2.25, 0, 0.1, -0.5);
+    put(THREE, scene, benchVox(), 0.025, 0, 0, -0.35); const empty = PROPS["baby-cradle"]?.empty; if (empty) put(THREE, scene, empty(), 0.02, 2.25, 0, 0.1, -0.5);   // his cradle (what-is-prayer.js), no baby yet
     scene.add(new THREE.HemisphereLight("#fff6e8", "#b08a62", 0.62)); sun(THREE, scene, "#fff0d2", 0.5, [2.2, 6.5, 4.6], [0, 0, -0.8], 5.5);
     return { marks: { master: mk(-0.62, -1.08, 0.12), maker: mk(0.55, -1.08, -0.12), visitor: mk(1.55, 0.75, -2.3), door: mk(-3.0, 0.9, 1.4), front: mk(-1.7, 0.6, 0.5) },
       shots: { wide: { pos: [0.1, 1.75, 4.1], look: [0.05, 0.95, -1.1] }, bench: { pos: [0.1, 1.55, 2.4], look: [0, 0.82, -0.9] } },

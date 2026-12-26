@@ -60,6 +60,6 @@ body { position: fixed; inset: 0; display: block; color: #33261a; user-select: n
 }
 /* a phone on its side: everything a little smaller, so the scene stays in view */
 @media (orientation: landscape) and (max-height: 480px) {
-  #panel { gap: 8px; padding-top: 30px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); } #say { font-size: .95rem; padding: 6px 16px; max-width: 88vw; border-radius: 16px; } .pick { min-height: 52px; font-size: .95rem; padding: 4px 10px; border-radius: 16px; } .round { width: 42px; height: 42px; font-size: 18px; } #next { height: 40px; }
+  #panel { gap: 8px; padding-top: 30px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); } #say { font-size: .95rem; padding: 6px 16px; max-width: 88vw; border-radius: 16px; } .pick { min-height: 52px; font-size: .95rem; padding: 4px 10px; border-radius: 16px; } .round { width: 42px; height: 42px; font-size: 18px; } #next { height: 40px; } .page img { max-height: 50dvh; }
 }
 @media (prefers-reduced-motion: reduce) { .pick, .page { animation: none; } }
