@@ -623,7 +623,7 @@
     let by = /[?&]tv=([01])/.exec(location.search)?.[1]; try { by ??= sessionStorage.getItem("angelio-tv")?.slice(-1); } catch { /* private mode */ }
     if (by) return by === "1";
     const ua = navigator.userAgent || "";
-    return /\bAFT[A-Z0-9]+\b|SMART-TV|SmartTV|Tizen.*TV|Web0S|BRAVIA|CrKey|Google ?TV|Android TV/.test(ua) || (/\bSilk\//.test(ua) && !(navigator.maxTouchPoints ?? 1));
+    return /\bAFT[A-Z0-9]+\b|SMART-TV|SmartTV|Tizen.*TV|Web0S|BRAVIA|CrKey|Google ?TV|Android TV|AngelioTV/.test(ua) || (/\bSilk\//.test(ua) && !(navigator.maxTouchPoints ?? 1));
   }
   /** A TV's chip is far weaker than a phone's (his Fire TV, Dec 26, 2026: "the fps is real slow"), so there the picture has fewer pixels, quick
    *  shadows that are redrawn every few frames, and a steady 30 a second. While it keeps up, the picture gets sharper step by step, up to full

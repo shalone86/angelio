@@ -869,6 +869,7 @@
     img.onerror = () => { $("pic-msg").textContent = "That file isn't a picture this browser can show."; };
     img.src = URL.createObjectURL(f);
   });
+  if (pace.tv) document.addEventListener("visibilitychange", () => { if (actx) document.hidden ? actx.suspend() : actx.resume(); });   // the TV's Home button: the lesson holds its breath (its clock is the sound's)
   let lastSec = null, wasQuiz = false, odd = false;                     // (odd: on a TV the words are redrawn every other picture)
   const quizEnd = TL.recapAt == null ? 0 : Math.max(...TL.sections.filter((x) => x.recapOf).map((x) => x.t1), TL.recapAt);
   const quizOn = () => mode === "watch" && !quizSkipped && inQuiz() && t < quizEnd - 0.2;
