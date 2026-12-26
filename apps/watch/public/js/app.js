@@ -60,6 +60,7 @@ const courseEnd = (course) => partyOf(course)?.open ? { href: `#/course/${course
   : { href: `#/course/${course.id}`, label: `${course.emoji} Course done! Back to ${course.title} ▶` };
 
 const ABOUT = `
+  <p><b>For all ages.</b></p>
   <p><b>Watch & Sing</b> has short video lessons about the Faith, some in courses and some with a quiz, and songs and albums
     that play one after another.</p>
   <ul>
@@ -69,6 +70,9 @@ const ABOUT = `
       videos and lead sheets.</li>
   </ul>
   <p>All lessons and songs are written, drawn and performed by Shalone Cason and friends.</p>
+  <p>Made to help parents and catechists, not replace them. Lessons quote two catechisms directly, and the history comes from
+    the Catholic Encyclopedia, the Vatican and other trusted sources.</p>
+  <p><b>See a mistake?</b> Tell us: <a href="mailto:support@angelio.org">support@angelio.org</a></p>
   <p><a class="btn small" href="#/review">📝 Review every quiz (answers shown)</a></p>`;
 
 let prevHash = "", hereHash = ""; // the page before this one, for the back pill
