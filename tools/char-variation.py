@@ -3917,12 +3917,38 @@ def maloyan():
     return h, k, p, out
 
 
+def man_short():
+    """A man with short hair: the everyday man with no hair beside his cheeks. Hair, skin and shirt take any color."""
+    h, k, p, fs = read("man-idle")
+    out = []
+    for f in fs:
+        top = max(z for _, _, z, c in f if c == HAIR); out.append([(x, y, z, SKIN if c == HAIR and z <= top - 3 and y <= 3 else c) for x, y, z, c in f])
+    return h, k, p, out
+
+
+def martyr21(base="man-idle"):
+    """The 21 Martyrs of Libya, as in their icon: an orange robe and a red deacon's stole crossed on the chest. Hair and skin take any color."""
+    h, k, p, fs = man_short() if base == "short" else read(base)
+    out = []
+    for f in fs:
+        v = {(x, y, z): c for x, y, z, c in f}
+        body = [q for q, c in v.items() if c in (SHIRT, BELT, DRESS)]; zs = sorted({z for _, _, z in body}); fy = {}
+        for x, y, z in body: fy[(x, z)] = min(y, fy.get((x, z), 99))
+        for x, y, z in body:
+            up = zs.index(z)
+            on = (x in (2, 4)) if up != 1 else x == 3
+            v[(x, y, z)] = "#b8242c" if y == fy[(x, z)] and on else "#f0812a"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
 _ott = dict(helmet=lambda x, y, d: ("#9a8a5e" if d == 0 else "#8a7a50") if d <= 1 else None,
             armor=lambda x, y, z: "#c8a040" if (x, z) == (3, 3) and y <= 2 else "#6a4426" if z == 2 else "#94845a", legs="#4a3a28", sleeve="#8a7a50")
 _leb = dict(helmet=lambda x, y, d: "#b83a34" if d == 0 else "#f4ecd8" if d == 1 else None,
             armor=lambda x, y, z: "#f4ecd8" if x == 3 and y <= 2 and z >= 3 else "#b83a34" if z == 2 else "#2f4a6a", legs="#d8ccb0", sleeve="#f4ecd8")
 MAKERS.update({"saint-rafqa-idle": lambda: nun("#f4f1e8", "#1c1c22", "#2a2a32", "#8a5a32"),   # St. Rafqa of Lebanon: a Maronite nun in black with a leather belt
                "saint-gianna-idle": gianna, "saint-gianna-dress-idle": lambda: gianna("dress"), "saint-gianna-ski-idle": lambda: gianna("ski"), "saint-maloyan-idle": maloyan})
+MAKERS.update({"martyr-libya-idle": martyr21, "martyr-libya-beard-idle": lambda: martyr21("man-beard-idle"), "martyr-libya-short-idle": lambda: martyr21("short"), "man-short-idle": man_short})   # the 21 Martyrs of Libya
 MAKERS["saint-therese-lying"] = lambda: lying(MAKERS["saint-therese-idle"])   # sick in her bed (Modern, lesson 1)
 MAKERS["saint-rafqa-lying"] = lambda: lying(MAKERS["saint-rafqa-idle"])
 MAKERS["saint-rafqa-sit"] = lambda: low_seat("saint-rafqa-idle")   # she knits

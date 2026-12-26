@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v218";
+const VERSION = "v219";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "watch";
@@ -23,6 +23,7 @@ const ASSETS = [
   "js/lesson3d/kits/clean-monday.js", "js/lesson3d/kits/early-martyrs.js", "js/lesson3d/kits/middle-benedict.js", "js/lesson3d/kits/middle-sophia.js", "js/lesson3d/kits/middle-gregory.js", "js/lesson3d/kits/middle-slavs.js", "js/lesson3d/kits/party-middle.js", "js/lesson3d/kits/party-missions.js", "js/lesson3d/kits/middle-friars.js", "js/lesson3d/kits/missions-mexico.js", "js/lesson3d/kits/missions-kateri.js", "js/lesson3d/kits/modern-carmel.js", "js/lesson3d/kits/modern-grotto.js", "js/lesson3d/kits/modern-hidden.js", "js/lesson3d/kits/missions-lima.js", "js/lesson3d/kits/missions-voyages.js", "js/lesson3d/kits/constantine-free.js", "js/lesson3d/kits/nicaea.js", "js/lesson3d/kits/doing-good.js", "js/lesson3d/kits/sacraments.js", "js/lesson3d/kits/healing-and-marriage.js", "js/lesson3d/kits/church-life.js", "js/lesson3d/kits/soldiers.js", "js/lesson3d/kits/brave-martyrs.js", "js/lesson3d/kits/teachers-monks.js", "js/lesson3d/kits/teachers-monks-2.js", "js/lesson3d/kits/knights-friars.js", "js/lesson3d/kits/knights-friars-2.js", "js/lesson3d/kits/whole-world.js", "js/lesson3d/kits/whole-world-2.js", "js/lesson3d/kits/church-walk.js", "js/lesson3d/kits/lent-easter.js", "js/lesson3d/kits/ash-wednesday.js", "js/lesson3d/kits/easter-vigil-night.js", "js/lesson3d/kits/is-it-pagan.js", "js/lesson3d/kits/icon-screen.js", "js/lesson3d/kits/mercy.js", "js/lesson3d/kits/mary.js", "js/lesson3d/kits/heaven-home.js", "js/lesson3d/kits/jesus-prayer.js", "js/lesson3d/kits/the-rosary.js", "js/lesson3d/kits/morning-and-night.js", "js/lesson3d/kits/saints.js", "js/lesson3d/kits/history-saints.js",
   "js/lesson3d/kits/midnight-mass.js", "js/lesson3d/kits/nicholas.js", "js/lesson3d/kits/three-kings.js", "js/lesson3d/kits/town.js", "js/lesson3d/kits/places.js", "js/lesson3d/kits/places-bible.js", "js/lesson3d/kits/places-world.js", "js/lesson3d/kits/after-christmas.js", "js/lesson3d/kits/philips-fast.js", "js/lesson3d/kits/theophany.js",
   "js/lesson3d/kits/whole-world-3.js", "js/lesson3d/kits/whole-world-4.js",
+ "js/lesson3d/kits/whole-world-5.js",
   // Which Way, Lord? (which-way/, the vocation game; it plays in the lessons' places above)
   "which-way/", "which-way/icon.svg", "css/which-way.css", "js/which-way/main.js", "js/which-way/story.js", "js/which-way/people.js", "js/which-way/stage.js",
   "data/which-way/people.json", "data/which-way/places.json", "js/lesson3d/kits/life-road.js", "js/kit/no-zoom.js",

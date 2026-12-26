@@ -181,10 +181,22 @@ Figures: `saint-lwanga-idle`, `king-mwanga-idle`, `saint-alphonsa-idle`, `saint-
 - Baptism water pours three times, once for each Person, and runs over the head; music notes float when people sing.
 - A speech bubble shows by itself over a speaker only when a visible cast key is the voice name, starts with `<voice>-`, or ends with `-<voice>`. Live lessons still missing it: Elizabeth, Nerses, Sergius, Martin (the townspeople), Dunstan (the king on his horse), Josaphat, Bakhita, Mariam, Carlo.
 
+## The last saints lesson: the 21 Martyrs of Libya (his idea, Dec 26, 2026)
+Lesson `13-martyrs-of-libya` (watch id `martyrs-of-libya`), kit `three/kits/whole-world-5.js`: `copt-village` (nile-village with marks for a family), `libya-site` (a house going up, tap the crane; `steps: true` for three rows of people), `workers-room`, `libya-shore`, `martyrs-church`, `heaven-21`.
+Figures: `martyr-libya-idle`, `-beard-idle`, `-short-idle` (the orange robe and red stole of their icon), `man-short-idle`. Props: `rising-house`, `brick-pile`, `wheelbarrow`, `cement-mixer`, `martyr-crown`, `site-crane`, `crowns-21`.
+- **A crowd whose faces must all show:** rows of 6, 7 and 8, each 0.6 higher than the one before (`ROWS` in the kit).
+- Told gently: ISIS is named and it says they killed the men because they would not leave Jesus; how is only in the note for grown-ups. No one is hurt on screen, and there are no guns.
+- Matthew's "Their God is my God" is told as "people say": no witness is named. His country (Ghana or Chad) and his faith before are not told: the sources disagree.
+- **Copts of today have a small cross on the right wrist** (his note): `tattoo: true` on a cast entry or a thumbnail figure (needs `look.skin`). It follows the hand in every pose. Not on Matthew, who was not a Copt.
+- His note: the lesson says ISIS were Muslims and that Muslims don't believe Jesus is God. It also says many other Muslims called ISIS wrong (Al-Azhar in Egypt condemned the killings), so no child is afraid of a Muslim friend. What their holy book says about fighting is left out: too hard for this age.
+- A quote of two sentences needs a `voices:` line for each, or the narrator says the rest.
+- A place in a lesson can't be called `home`: the engine keeps that word for the first set.
+- Status: approved Dec 26, 2026 ("good for live"). It closes the saints series; the two parties are left.
+
 ## Saints of the Whole World, last three: Rafqa, Gianna Molla, Ignatius Maloyan (drafted Dec 26, 2026)
 Kit: `three/kits/whole-world-4.js`. Figures: `saint-rafqa-*`, `saint-gianna-*`, `saint-maloyan-idle`.
 - Maloyan: the lesson says plainly and gently that he was shot; the Armenian Genocide is named only in the note for grown-ups.
-- Status: Rafqa and Maloyan are approved (Dec 26, 2026); Gianna is a draft (his five notes are fixed). After these: the parties for Teachers and Knights and for the Whole World, each with its own new song.
+- Status: all three are approved (Dec 26, 2026). After these: the parties for Teachers and Knights and for the Whole World, each with its own new song.
 - Party songs already taken elsewhere: "Jesus Shall Reign" (Missions party, Kids Catechism 1).
 - From Kids Catechism 1, free to reuse once claude/middle-next is on main: places in Lima, a Mohawk village and winter woods; llama, orange tree, rose bush, canoe, longhouse; `LessonCore.beastFree` (an animal walks to a spot when called).
 

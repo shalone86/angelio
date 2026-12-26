@@ -113,7 +113,7 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
     m.userData.billboard = true;
     return m;
   };
-  function makeChar(cells, targetHeight, eyes, ash) {
+  function makeChar(cells, targetHeight, eyes, ash, tattoo) {
     const v = new Vox();
     let minY = Infinity, maxY = -Infinity;
     const isHalo = (c) => String(c[3]).toLowerCase() === LessonCore.HALO, halo = LessonCore.hasHalo(cells) ? cells.filter(isHalo) : [];
@@ -136,6 +136,10 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
     if (ash) {                                                    // the cross of ashes on the forehead (What Is Lent?)
       const E = cells.filter((c) => String(c[3]).toLowerCase() === String(eyes).toLowerCase()), zf = Math.max(...E.map((c) => c[2])), F = E.filter((c) => c[2] === zf), mid = (i) => F.reduce((n, c) => n + c[i], 0) / F.length, k = LessonCore.ASH_V;
       for (const [x, y, d] of LessonCore.ASH) { const m = new THREE.Mesh(new THREE.PlaneGeometry(k * V, k * V), new THREE.MeshBasicMaterial({ color: d ? "#3c3734" : "#5a504a", polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.position.set((mid(0) + 0.5 + x * k) * V, (mid(1) + 1 - minY + 0.5 + y * k) * V, (zf + 1.02) * V); g.add(m); }
+    }
+    if (tattoo) {                                                 // the small cross on a Copt's right wrist (The 21 Martyrs)
+      const sp = LessonCore.splitHead(cells, eyes, 1, tattoo.hair), h = LessonCore.inkSpot(sp ? sp.body : cells, cells, tattoo.skin), k = LessonCore.INK_V;
+      if (h) for (const [x, y] of LessonCore.INK) { const m = new THREE.Mesh(new THREE.PlaneGeometry(k * V, k * V), new THREE.MeshBasicMaterial({ color: "#1f3a4a", polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.position.set((h[0] + 0.5 + x * k) * V, (h[1] - minY + 0.5 + y * k) * V, (h[2] + 1.02) * V); g.add(m); }
     }
     return g;
   }
@@ -165,7 +169,7 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
       for (const li of [].concat(h.light || [])) built.parts?.[li]?.set(1, 0);
       obj = built.group;
     } else if (h.cells?.length) {
-      obj = makeChar(h.cells, h.size ?? 1.05, h.look?.eyes, h.ash);
+      obj = makeChar(h.cells, h.size ?? 1.05, h.look?.eyes, h.ash, h.tattoo && h.look);
     }
     if (!obj) continue;
     if (h.pos) obj.position.set(...h.pos);
