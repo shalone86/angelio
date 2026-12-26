@@ -12,7 +12,7 @@ kicker: The Middle Ages · Lesson 8
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Aquinas: Uhkwynus, Summa: Sooma }
+  respell: { Aquinas: Uhkwynus, Summa: Sooma, "1225": twelve twenty five, "1273": twelve seventy three, "1274": twelve seventy four }
   cast:
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
     thomas: { speaker: "qwen:saint-thomas", speed: 0.92 }
@@ -109,7 +109,7 @@ sections:
 
   - id: lead-1
     say: >-
-      Welcome, dear friends! Today we meet a very smart saint. His name was Thomas Aquinas. When he was only five years old, he went to live at a school with the monks, on a high mountain. Thomas was quiet. But he was always thinking! And again and again, he asked his teacher the same question. What is God? Why do people ask about God? The Church tells us why.
+      Welcome, dear friends! Today we meet a very smart saint. His name was Thomas Aquinas, and he was born around the year 1225. When he was only five years old, he went to live at a school with the monks, on a high mountain. Thomas was quiet. But he was always thinking! And again and again, he asked his teacher the same question. What is God? Why do people ask about God? The Church tells us why.
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: Today we, camera: talk, grandpa: stand, kid: stand }
@@ -226,12 +226,12 @@ sections:
 
   - id: lead-4
     say: >-
-      Now he can see! Thomas loved Jesus in the Eucharist. He wrote songs about him, and we still sing them today! Once, Thomas was praying in front of a cross. And he heard the voice of Jesus. You have written well of me, Thomas. What reward will you have? Thomas could ask for anything! And he said,
+      Now he can see! Thomas loved Jesus in the Eucharist. He wrote songs about him, and we still sing them today! One day, in 1273, Thomas was praying in front of a cross. And he heard the voice of Jesus. You have written well of me, Thomas. What reward will you have? Thomas could ask for anything! And he said,
     voices: { "You have written well of me": jesus, "What reward will you have": jesus }
     cues:
       - { at: 0, camera: desk, helper: hands-up }
       - { at: Thomas loved, go: today, camera: wide }
-      - { at: Once Thomas, go: naples, camera: wide }
+      - { at: One day, go: naples, camera: wide }
       - { at: And he heard, thomas-n: { head: up }, light: cross.glow }
 
   - id: quote-4
@@ -245,7 +245,7 @@ sections:
 
   - id: explain-4
     say: >-
-      That means, only you, Lord! Thomas didn't want gold. He wanted Jesus! Soon after that, on a long journey, Thomas got sick, and he died. Now he is with Jesus in heaven.
+      That means, only you, Lord! Thomas didn't want gold. He wanted Jesus! The next year, 1274, on a long journey, Thomas got sick, and he died. Now he is with Jesus in heaven.
     cues:
       - { at: 0, camera: wide, ease: 4, thomas-n: hold-out }
       - { at: Now he is, go: heaven, camera: wide, jesus-h: bless }

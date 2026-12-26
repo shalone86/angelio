@@ -49,7 +49,7 @@
     const clouds = [];
     for (let i = 0; i < 9; i++) {
       const g = new THREE.Group(), w = 3 + hash(i, 3) * 4, mat = new THREE.MeshBasicMaterial({ color: i % 2 ? "#463658" : "#6a5480", fog: false });
-      for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(w * (1 - k * 0.2), 0.32, 0.5), mat); m.position.set((hash(i, k + 5) - 0.5) * w * 0.4, k * 0.29, -k * 0.03); g.add(m); }
+      for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(w * (1 - k * 0.2), 0.32, 0.5), mat); m.position.set((hash(i, k + 5) - 0.5) * w * 0.4, k * 0.29, -k * 0.03); m.userData.cloud = true; g.add(m); }
       g.position.set(-14 + i * 3.6, 5.0 + hash(i, 9) * 3.4, -17 - i * 0.12); scene.add(g); clouds.push([g, g.position.x]);
     }
     const lamp = new THREE.PointLight("#ffe6c0", 0.85, 6.5, 1.5); lamp.position.set(-2.3, 4.7, -1.4); scene.add(lamp);

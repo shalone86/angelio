@@ -12,10 +12,10 @@ kicker: The Middle Ages · Lesson 7
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Assisi: Asseezee }
+  respell: { Assisi: Uhseesee, "1181": eleven eighty one, "1205": twelve oh five, "1217": twelve seventeen, "1221": twelve twenty one }
   cast:
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
-    dominic: { speaker: "qwen:saint-james", speed: 0.92 }
+    dominic: { speaker: "qwen:saint-andrew", speed: 0.92 }
     francis: { speaker: "qwen:saint-lawrence", speed: 0.92 }
 music:
   song: holy-god
@@ -47,7 +47,7 @@ stage:
     assisi:
       set: francis-town
       cast:
-        francis-a: { body: man, figure: man-idle, mark: francis, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878", shirt: "#b8343c", belt: "#e2b444", shoes: "#5a2a20" } }
+        francis-a: { body: man, figure: man-idle, mark: francis, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878", shirt: "#c02c4a", belt: "#e6b03a", shoes: "#6a35b0" } }
         town-1: { body: man, figure: man-idle, mark: c1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#4f7a4a", belt: "#5a3020", shoes: "#5a4030" } }
         town-2: { body: woman, figure: woman-veil-idle, mark: c2, recolor: { "#f4efe6": "#e8c878" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#3f6a8a", belt: "#3a2a20", shoes: "#5a4030" } }
         town-3: { body: old-man, figure: old-man-idle, mark: c3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", shirt: "#7a5a4a", belt: "#4a3a2a", shoes: "#5a4030" } }
@@ -56,7 +56,7 @@ stage:
     chapel:
       set: damiano-ruin
       cast:
-        francis-c: { body: man, figure: man-idle, mark: francis, walks: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878", shirt: "#b8343c", belt: "#e2b444", shoes: "#5a2a20" } }
+        francis-c: { body: man, figure: man-idle, mark: francis, walks: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878", shirt: "#c02c4a", belt: "#e6b03a", shoes: "#6a35b0" } }
     give:
       set: francis-town
       cast:
@@ -127,11 +127,11 @@ sections:
 
   - id: lead-1
     say: >-
-      Welcome, dear friends! Today we meet two saints, Francis and Dominic. Francis grew up in a town called Assisi. His father sold beautiful cloth, so Francis wore the finest clothes. And he loved songs and parties! But one day, he went into a little old church. Its walls were falling down. Francis prayed there, in front of the cross. And he heard the voice of Jesus.
+      Welcome, dear friends! Today we meet two saints, Francis and Dominic. Francis was born around the year 1181, in a town called Assisi. His father sold beautiful cloth, so Francis wore the finest clothes. And he loved songs and parties! But one day, around 1205, he went into a little old church. Its walls were falling down. Francis prayed there, in front of the cross. And he heard the voice of Jesus.
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: Today we, camera: talk, grandpa: stand, kid: stand }
-      - { at: Francis grew up, go: assisi, camera: wide, town-1: hands-back }
+      - { at: Francis was born, go: assisi, camera: wide, town-1: hands-back }
       - { at: And he loved, francis-a: hold-wide, town-4: wave }
       - { at: But one day, go: chapel, camera: wide }
       - { at: Francis prayed, francis-c: { pose: pray-standing, head: up } }
@@ -211,12 +211,12 @@ sections:
 
   - id: lead-3
     say: >-
-      Good boy, Brother Wolf! Now, far away in Spain, there was a man named Dominic. He loved to study. But the people in his city had nothing to eat! Dominic had some wonderful books. In those days, books were written by hand, and they cost a lot of money. So Dominic sold his books, to buy food for the hungry! Later, he met many people who didn't know the truth about Jesus. So he walked from town to town to teach them. The Bible says,
+      Good boy, Brother Wolf! Now, far away in Spain, there was a man named Dominic. He loved to study. But the people in his city had nothing to eat! Dominic had some wonderful books. Books were written by hand back then, and they cost a lot! But Dominic sold his books, to buy food for the hungry! Later, he met many people who didn't know the truth about Jesus. So he walked to many towns, and he taught them. The Bible says,
     cues:
       - { at: 0, camera: wolf, francis-w: hold-out }
       - { at: Now far away, go: spain, camera: wide, dominic-s: hold-out, holds: { book: dominic-s }, poor-1: hands-back }
       - { at: But the people, poor-2: { eyes: sad }, poor-3: hands-back }
-      - { at: So Dominic sold, dominic-s: hold-out, buyer: hold-out, holds: { book: buyer, bread: dominic-s }, poor-2: { eyes: normal } }
+      - { at: But Dominic sold, dominic-s: hold-out, buyer: hold-out, holds: { book: buyer, bread: dominic-s }, poor-2: { eyes: normal } }
       - { at: Later he met, go: road, camera: wide, dominic-r: hold-out, far-2: hands-back }
 
   - id: quote-3
@@ -249,13 +249,13 @@ sections:
 
   - id: lead-4
     say: >-
-      His books! Then one day in Rome, Francis met Dominic. The old stories say that they hugged like brothers! Both of them had given up being rich to follow Jesus. A few years later, Dominic got very sick. He was dying, and his friars were sad. But Dominic told them,
+      His books! Then, around the year 1217, Francis met Dominic in Rome. The old stories say that they hugged like brothers! Both had given up everything to follow Jesus. In 1221, Dominic got very sick. He was dying, and his friars were sad. But Dominic told them,
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
-      - { at: Then one day, go: rome, camera: wide }
+      - { at: Then around, go: rome, camera: wide }
       - { at: The old stories, francis-m: { walk: fr-hug, pose: hold-out }, dominic-m: { walk: dom-hug, pose: hold-out } }
-      - { at: Both of them, francis-m: stand, dominic-m: stand }
-      - { at: A few years, go: cell, camera: wide, pre-3: { eyes: sad }, pre-4: { eyes: sad, pose: pray-standing } }
+      - { at: Both had, francis-m: stand, dominic-m: stand }
+      - { at: In 1221, go: cell, camera: wide, pre-3: { eyes: sad }, pre-4: { eyes: sad, pose: pray-standing } }
 
   - id: quote-4
     say: "Do not weep, for I shall be more useful to you after my death"
@@ -334,7 +334,7 @@ claims:
       - { from: cef, cite: "Catholic Encyclopedia", text: "delighted in fine clothes and showy display" }
       - { from: cef, cite: "Catholic Encyclopedia", text: "Go, Francis, and repair my house" }
       - { from: cef, cite: "Catholic Encyclopedia", text: "begging stones for the restoration of St. Damian's" }
-    note: "He first took the words to mean the chapel itself. That the Church is God's house made of people: Catechism 756."
+    note: "He first took the words to mean the chapel itself. That the Church is God's house made of people: Catechism 756. He was born in 1181 or 1182, and heard the voice around 1205 or 1206."
   - says: "He gave up everything, wore a rough robe tied with a rope, others joined him, he called the wolf of Gubbio Brother Wolf, and he praised God for all creatures."
     in: [lead-2, quote-2, wolf-tap]
     quotes:

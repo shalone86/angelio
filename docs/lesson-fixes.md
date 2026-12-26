@@ -326,3 +326,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A room seen through an open door has a ceiling, and a roof meets its wall: look up from the camera for sky peeking through.
 - When a martyr is killed, say so plainly and gently in one sentence, so kids don't wonder what happened. The next scene doesn't show him standing there.
 - Wrong answers sound like things people say ("A big house"), not a changed copy of the right one ("That we would all be rich").
+- **Say the years (his note, Dec 26).** A lesson about something that happened says when, two to four times: "around the year 1205", "In 1221, …". Write the number (older kids read it) and respell how it is said: `"1205": twelve oh five`. "Around" when the sources differ, and the claim's note gives the range.
+- **An animal is never a statue (Dec 26).** While it waits it breathes, looks around, tilts its head, twitches an ear, blinks and wags in bursts: `brother-wolf` in `kits/middle-friars.js`.
+- **Assisi is "uh-SEE-see"** (`respell: { Assisi: Uhseesee }`), not "Asseezee" (Dec 26).
+- **A last "church!" or "teach!" that only ticks sounds cut off** (Dec 26): `clip_check.py` now measures the hiss of a final ch, sh or ss; under 80 ms gets another take.
+- `qwen:saint-james` sounds wrong to him (Lawrence, then Dominic): use `saint-andrew` or `saint-lawrence`.
+- A cloud farther than the camera reaches (40 steps) used to be cut away without a word. Clouds now show at any distance; other far things still need `far:` on the set.

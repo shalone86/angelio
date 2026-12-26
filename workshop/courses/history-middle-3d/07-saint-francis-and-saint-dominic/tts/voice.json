@@ -2,8 +2,8 @@
  "speaker": "qwen:history",
  "lines": {
   "lead-1": {
-   "text": "Welcome, dear friends! Today we meet two saints, Francis and Dominic. Francis grew up in a town called Assisi. His father sold beautiful cloth, so Francis wore the finest clothes. And he loved songs and parties! But one day, he went into a little old church. Its walls were falling down. Francis prayed there, in front of the cross. And he heard the voice of Jesus.",
-   "key": "qwen:history|0.9|Welcome, dear friends! Today we meet two saints, Francis and Dominic. Francis grew up in a town called Assisi. His father sold beautiful cloth, so Francis wore the finest clothes. And he loved songs and parties! But one day, he went into a little old church. Its walls were falling down. Francis prayed there, in front of the cross. And he heard the voice of Jesus.|{\"Assisi\": \"Asseezee\"}",
+   "text": "Welcome, dear friends! Today we meet two saints, Francis and Dominic. Francis was born around the year 1181, in a town called Assisi. His father sold beautiful cloth, so Francis wore the finest clothes. And he loved songs and parties! But one day, around 1205, he went into a little old church. Its walls were falling down. Francis prayed there, in front of the cross. And he heard the voice of Jesus.",
+   "key": "qwen:history|0.9|Welcome, dear friends! Today we meet two saints, Francis and Dominic. Francis was born around the year 1181, in a town called Assisi. His father sold beautiful cloth, so Francis wore the finest clothes. And he loved songs and parties! But one day, around 1205, he went into a little old church. Its walls were falling down. Francis prayed there, in front of the cross. And he heard the voice of Jesus.|{\"1181\": \"eleven eighty one\", \"1205\": \"twelve oh five\", \"Assisi\": \"Uhseesee\"}",
    "words": [
     [
      0.186,
@@ -61,282 +61,312 @@
      "Dominic."
     ],
     [
-     6.635,
-     7.188,
+     6.607,
+     6.953,
      "Francis"
     ],
     [
-     7.223,
-     7.485,
-     "grew"
+     6.975,
+     7.139,
+     "was"
     ],
     [
-     7.502,
+     7.149,
+     7.358,
+     "born"
+    ],
+    [
+     7.372,
+     7.672,
+     "around"
+    ],
+    [
      7.691,
-     "up"
+     7.809,
+     "the"
     ],
     [
-     7.703,
-     7.892,
+     7.817,
+     7.981,
+     "year"
+    ],
+    [
+     7.991,
+     9.247,
+     "1181,"
+    ],
+    [
+     9.835,
+     10.039,
      "in"
     ],
     [
-     7.904,
-     8.094,
+     10.052,
+     10.256,
      "a"
     ],
     [
-     8.106,
-     8.441,
+     10.269,
+     10.631,
      "town"
     ],
     [
-     8.462,
-     8.797,
+     10.654,
+     11.015,
      "called"
     ],
     [
-     8.818,
-     9.226,
+     11.038,
+     11.478,
      "Assisi."
     ],
     [
-     10.355,
-     10.599,
+     12.666,
+     12.91,
      "His"
     ],
     [
-     10.615,
-     10.926,
+     12.926,
+     13.238,
      "father"
     ],
     [
-     10.946,
-     11.326,
+     13.257,
+     13.637,
      "sold"
     ],
     [
-     11.35,
-     11.933,
+     13.661,
+     14.244,
      "beautiful"
     ],
     [
-     11.97,
-     12.282,
+     14.281,
+     14.593,
      "cloth,"
     ],
     [
-     12.671,
-     12.901,
+     14.982,
+     15.213,
      "so"
     ],
     [
-     12.916,
-     13.403,
+     15.227,
+     15.715,
      "Francis"
     ],
     [
-     13.435,
-     13.665,
+     15.746,
+     15.977,
      "wore"
     ],
     [
-     13.68,
-     13.847,
+     15.991,
+     16.158,
      "the"
     ],
     [
-     13.858,
-     14.345,
+     16.169,
+     16.656,
      "finest"
     ],
     [
-     14.376,
-     14.799,
+     16.687,
+     17.11,
      "clothes."
     ],
     [
-     15.476,
-     15.722,
+     17.787,
+     18.033,
      "And"
     ],
     [
-     15.738,
-     15.915,
+     18.049,
+     18.226,
      "he"
     ],
     [
-     15.927,
-     16.241,
+     18.238,
+     18.552,
      "loved"
     ],
     [
-     16.261,
-     16.575,
+     18.572,
+     18.886,
      "songs"
     ],
     [
-     16.595,
-     16.841,
+     18.906,
+     19.152,
      "and"
     ],
     [
-     16.857,
-     17.308,
+     19.168,
+     19.619,
      "parties!"
     ],
     [
-     18.115,
-     18.317,
+     20.423,
+     20.661,
      "But"
     ],
     [
-     18.33,
-     18.531,
+     20.676,
+     20.914,
      "one"
     ],
     [
-     18.544,
-     18.746,
+     20.929,
+     21.167,
      "day,"
     ],
     [
-     18.759,
-     18.905,
+     21.313,
+     21.601,
+     "around"
+    ],
+    [
+     21.62,
+     22.65,
+     "1205,"
+    ],
+    [
+     23.513,
+     23.673,
      "he"
     ],
     [
-     18.914,
-     19.172,
+     23.683,
+     23.967,
      "went"
     ],
     [
-     19.189,
-     19.446,
+     23.985,
+     24.269,
      "into"
     ],
     [
-     19.463,
-     19.609,
+     24.288,
+     24.448,
      "a"
     ],
     [
-     19.618,
-     19.932,
+     24.458,
+     24.804,
      "little"
     ],
     [
-     19.952,
-     20.21,
+     24.826,
+     25.11,
      "old"
     ],
     [
-     20.226,
-     20.54,
+     25.128,
+     25.474,
      "church."
     ],
     [
-     21.434,
-     21.699,
+     26.234,
+     26.499,
      "Its"
     ],
     [
-     21.715,
-     22.053,
+     26.515,
+     26.853,
      "walls"
     ],
     [
-     22.075,
-     22.265,
+     26.875,
+     27.065,
      "were"
     ],
     [
-     22.278,
-     22.689,
+     27.078,
+     27.489,
      "falling"
     ],
     [
-     22.715,
-     23.053,
+     27.515,
+     27.852,
      "down."
     ],
     [
-     23.898,
-     24.468,
+     28.698,
+     29.268,
      "Francis"
     ],
     [
-     24.504,
-     24.924,
+     29.304,
+     29.724,
      "prayed"
     ],
     [
-     24.951,
-     25.221,
+     29.751,
+     30.021,
      "there,"
     ],
     [
-     25.682,
-     25.847,
+     30.482,
+     30.647,
      "in"
     ],
     [
-     25.858,
-     26.213,
+     30.658,
+     31.013,
      "front"
     ],
     [
-     26.236,
-     26.401,
+     31.036,
+     31.201,
      "of"
     ],
     [
-     26.412,
-     26.577,
+     31.212,
+     31.377,
      "the"
     ],
     [
-     26.587,
-     26.879,
+     31.387,
+     31.679,
      "cross."
     ],
     [
-     27.494,
-     27.727,
+     32.294,
+     32.527,
      "And"
     ],
     [
-     27.742,
-     27.911,
+     32.542,
+     32.71,
      "he"
     ],
     [
-     27.921,
-     28.154,
+     32.721,
+     32.954,
      "heard"
     ],
     [
-     28.169,
-     28.337,
+     32.969,
+     33.137,
      "the"
     ],
     [
-     28.348,
-     28.646,
+     33.148,
+     33.446,
      "voice"
     ],
     [
-     28.665,
-     28.833,
+     33.465,
+     33.633,
      "of"
     ],
     [
-     28.844,
-     29.271,
+     33.644,
+     34.071,
      "Jesus."
     ]
    ],
-   "dur": 29.561
+   "dur": 34.361
   },
   "quote-1": {
    "text": "Go, Francis, and repair my house, which as you see is falling into ruin.",
@@ -741,407 +771,464 @@
    "key": "qwen:history|0.9|A little old church! Then Francis gave away everything he had. He put on a plain brown robe, and he tied it with a rope. And he was so happy! Soon, other men came to live like him. We call them friars. That word means brothers. Francis even called the sun his brother! And in a town called Gubbio, everybody was afraid of a hungry wolf. But Francis called him Brother Wolf. He praised God for every creature. He prayed,",
    "words": [
     [
-     0.464,
-     0.624,
+     0.627,
+     0.788,
      "A"
     ],
     [
-     0.634,
-     0.977,
+     0.798,
+     1.143,
      "little"
     ],
     [
-     0.999,
-     1.281,
+     1.165,
+     1.449,
      "old"
     ],
     [
-     1.299,
-     1.642,
+     1.467,
+     1.812,
      "church!"
     ],
     [
-     2.276,
-     2.541,
+     2.453,
+     2.719,
      "Then"
     ],
     [
-     2.558,
-     3.119,
+     2.736,
+     3.297,
      "Francis"
     ],
     [
-     3.155,
-     3.494,
+     3.332,
+     3.672,
      "gave"
     ],
     [
-     3.516,
-     3.855,
+     3.694,
+     4.033,
      "away"
     ],
     [
-     3.877,
-     4.438,
+     4.055,
+     4.615,
      "everything"
     ],
     [
-     4.473,
-     4.665,
+     4.651,
+     4.843,
      "he"
     ],
     [
-     4.677,
-     4.943,
+     4.855,
+     5.121,
      "had."
     ],
     [
-     6.099,
-     6.263,
+     6.277,
+     6.441,
      "He"
     ],
     [
-     6.274,
-     6.501,
+     6.452,
+     6.679,
      "put"
     ],
     [
-     6.516,
-     6.68,
+     6.694,
+     6.858,
      "on"
     ],
     [
-     6.69,
-     6.855,
+     6.868,
+     7.033,
      "a"
     ],
     [
-     6.865,
-     7.219,
+     7.043,
+     7.397,
      "plain"
     ],
     [
-     7.242,
-     7.596,
+     7.419,
+     7.773,
      "brown"
     ],
     [
-     7.618,
-     7.909,
+     7.796,
+     8.087,
      "robe,"
     ],
     [
-     8.237,
-     8.399,
+     8.415,
+     8.577,
      "and"
     ],
     [
-     8.41,
-     8.527,
+     8.588,
+     8.705,
      "he"
     ],
     [
-     8.534,
-     8.741,
+     8.712,
+     8.919,
      "tied"
     ],
     [
-     8.755,
-     8.872,
+     8.932,
+     9.05,
      "it"
     ],
     [
-     8.879,
-     9.041,
+     9.057,
+     9.219,
      "with"
     ],
     [
-     9.052,
-     9.169,
+     9.23,
+     9.347,
      "a"
     ],
     [
-     9.176,
-     9.383,
+     9.354,
+     9.561,
      "rope."
     ],
     [
-     10.109,
-     10.341,
+     10.287,
+     10.519,
      "And"
-    ],
-    [
-     10.356,
-     10.523,
-     "he"
     ],
     [
      10.534,
-     10.765,
+     10.701,
+     "he"
+    ],
+    [
+     10.711,
+     10.943,
      "was"
     ],
     [
-     10.78,
-     11.012,
+     10.958,
+     11.19,
      "so"
     ],
     [
-     11.027,
-     11.323,
+     11.204,
+     11.5,
      "happy!"
     ],
     [
-     12.264,
-     12.505,
+     12.442,
+     12.683,
      "Soon,"
     ],
     [
-     12.521,
-     12.762,
+     12.698,
+     12.94,
      "other"
     ],
     [
-     12.777,
-     13.019,
+     12.955,
+     13.196,
      "men"
     ],
     [
-     13.034,
-     13.343,
+     13.212,
+     13.52,
      "came"
     ],
     [
-     13.362,
-     13.537,
+     13.54,
+     13.714,
      "to"
     ],
     [
-     13.548,
-     13.856,
+     13.725,
+     14.034,
      "live"
     ],
     [
-     13.876,
-     14.184,
+     14.054,
+     14.362,
      "like"
     ],
     [
-     14.204,
-     14.445,
+     14.382,
+     14.623,
      "him."
     ],
     [
-     15.048,
-     15.253,
+     15.226,
+     15.431,
      "We"
     ],
     [
-     15.266,
-     15.55,
+     15.444,
+     15.728,
      "call"
     ],
     [
-     15.568,
-     15.852,
+     15.746,
+     16.03,
      "them"
     ],
     [
-     15.87,
-     16.39,
+     16.048,
+     16.568,
      "friars."
     ],
     [
-     17.162,
-     17.434,
+     17.339,
+     17.612,
      "That"
     ],
     [
-     17.452,
-     17.724,
+     17.629,
+     17.902,
      "word"
     ],
     [
-     17.742,
-     18.09,
+     17.92,
+     18.268,
      "means"
     ],
     [
-     18.112,
-     18.612,
+     18.29,
+     18.79,
      "brothers."
     ],
     [
-     19.416,
-     19.937,
+     19.594,
+     20.115,
      "Francis"
     ],
     [
-     19.97,
-     20.286,
+     20.148,
+     20.463,
      "even"
     ],
     [
-     20.306,
-     20.621,
+     20.484,
+     20.799,
      "called"
     ],
     [
-     20.641,
      20.819,
+     20.997,
      "the"
     ],
     [
-     20.831,
-     21.078,
+     21.009,
+     21.255,
      "sun"
     ],
     [
-     21.093,
-     21.34,
+     21.271,
+     21.518,
      "his"
     ],
     [
-     21.356,
-     21.74,
+     21.534,
+     21.918,
      "brother!"
     ],
     [
-     22.529,
-     22.749,
+     22.707,
+     22.926,
      "And"
     ],
     [
-     22.763,
-     22.921,
+     22.94,
+     23.099,
      "in"
     ],
     [
-     22.931,
-     23.09,
+     23.109,
+     23.267,
      "a"
     ],
     [
-     23.1,
-     23.38,
+     23.277,
+     23.558,
      "town"
     ],
     [
-     23.398,
-     23.678,
+     23.576,
+     23.856,
      "called"
     ],
     [
-     23.696,
-     24.098,
+     23.874,
+     24.276,
      "Gubbio,"
     ],
     [
-     24.605,
-     25.125,
+     24.783,
+     25.303,
      "everybody"
     ],
     [
-     25.158,
-     25.376,
+     25.336,
+     25.554,
      "was"
     ],
     [
-     25.39,
-     25.789,
+     25.567,
+     25.967,
      "afraid"
     ],
     [
-     25.814,
-     25.971,
+     25.992,
+     26.149,
      "of"
     ],
     [
-     25.982,
-     26.139,
+     26.159,
+     26.317,
      "a"
     ],
     [
-     26.149,
-     26.548,
+     26.327,
+     26.726,
      "hungry"
     ],
     [
-     26.573,
-     26.851,
+     26.751,
+     27.029,
      "wolf."
     ],
     [
-     27.536,
-     27.746,
+     27.714,
+     27.924,
      "But"
     ],
     [
-     27.76,
-     28.203,
+     27.937,
+     28.381,
      "Francis"
     ],
     [
-     28.231,
-     28.5,
+     28.409,
+     28.677,
      "called"
     ],
     [
-     28.517,
-     28.727,
+     28.694,
+     28.904,
      "him"
     ],
     [
-     28.74,
-     29.067,
+     28.918,
+     29.244,
      "Brother"
     ],
     [
-     29.087,
-     29.356,
+     29.265,
+     29.534,
      "Wolf."
     ],
     [
-     30.326,
-     30.507,
+     30.503,
+     30.685,
      "He"
     ],
     [
-     30.519,
-     30.98,
+     30.697,
+     31.158,
      "praised"
     ],
     [
-     31.01,
-     31.262,
+     31.188,
+     31.439,
      "God"
     ],
     [
-     31.278,
-     31.529,
+     31.455,
+     31.707,
      "for"
     ],
     [
-     31.545,
-     31.867,
+     31.723,
+     32.045,
      "every"
     ],
     [
-     31.888,
-     32.349,
+     32.065,
+     32.527,
      "creature."
     ],
     [
-     33.258,
-     33.426,
+     33.436,
+     33.604,
      "He"
     ],
     [
-     33.437,
-     33.798,
+     33.614,
+     33.976,
      "prayed,"
     ]
    ],
-   "dur": 34.168
+   "dur": 34.346
+  },
+  "quote-2": {
+   "text": "May you be praised, O Lord, in all your creatures",
+   "key": "qwen:history|0.81|May you be praised, O Lord, in all your creatures|[[\"May you be praised, O Lord, in all your creatures\", \"qwen:saint-lawrence\", 0.92]]",
+   "words": [
+    [
+     0.455,
+     0.75,
+     "May"
+    ],
+    [
+     0.768,
+     0.981,
+     "you"
+    ],
+    [
+     0.995,
+     1.207,
+     "be"
+    ],
+    [
+     1.221,
+     1.761,
+     "praised,"
+    ],
+    [
+     1.795,
+     2.008,
+     "O"
+    ],
+    [
+     2.022,
+     2.398,
+     "Lord,"
+    ],
+    [
+     2.422,
+     2.635,
+     "in"
+    ],
+    [
+     2.648,
+     2.861,
+     "all"
+    ],
+    [
+     2.875,
+     3.169,
+     "your"
+    ],
+    [
+     3.188,
+     3.81,
+     "creatures"
+    ]
+   ],
+   "dur": 4.171
   },
   "wolf-tap": {
    "text": "Francis told the people that the wolf was only hungry. So let's feed him! Tap Brother Wolf!",
@@ -1312,438 +1399,6 @@
    ],
    "dur": 6.368
   },
-  "lead-3": {
-   "text": "Good boy, Brother Wolf! Now, far away in Spain, there was a man named Dominic. He loved to study. But the people in his city had nothing to eat! Dominic had some wonderful books. In those days, books were written by hand, and they cost a lot of money. So Dominic sold his books, to buy food for the hungry! Later, he met many people who didn't know the truth about Jesus. So he walked from town to town to teach them. The Bible says,",
-   "key": "qwen:history|0.9|Good boy, Brother Wolf! Now, far away in Spain, there was a man named Dominic. He loved to study. But the people in his city had nothing to eat! Dominic had some wonderful books. In those days, books were written by hand, and they cost a lot of money. So Dominic sold his books, to buy food for the hungry! Later, he met many people who didn't know the truth about Jesus. So he walked from town to town to teach them. The Bible says,",
-   "words": [
-    [
-     0.446,
-     0.658,
-     "Good"
-    ],
-    [
-     0.672,
-     0.884,
-     "boy,"
-    ],
-    [
-     0.898,
-     1.229,
-     "Brother"
-    ],
-    [
-     1.25,
-     1.521,
-     "Wolf!"
-    ],
-    [
-     2.362,
-     2.825,
-     "Now,"
-    ],
-    [
-     3.635,
-     3.914,
-     "far"
-    ],
-    [
-     3.932,
-     4.29,
-     "away"
-    ],
-    [
-     4.313,
-     4.515,
-     "in"
-    ],
-    [
-     4.528,
-     4.963,
-     "Spain,"
-    ],
-    [
-     5.625,
-     5.819,
-     "there"
-    ],
-    [
-     5.831,
-     6.025,
-     "was"
-    ],
-    [
-     6.037,
-     6.177,
-     "a"
-    ],
-    [
-     6.186,
-     6.38,
-     "man"
-    ],
-    [
-     6.393,
-     6.694,
-     "named"
-    ],
-    [
-     6.714,
-     7.123,
-     "Dominic."
-    ],
-    [
-     7.974,
-     8.164,
-     "He"
-    ],
-    [
-     8.177,
-     8.514,
-     "loved"
-    ],
-    [
-     8.536,
-     8.727,
-     "to"
-    ],
-    [
-     8.739,
-     9.15,
-     "study."
-    ],
-    [
-     10.047,
-     10.265,
-     "But"
-    ],
-    [
-     10.278,
-     10.435,
-     "the"
-    ],
-    [
-     10.445,
-     10.783,
-     "people"
-    ],
-    [
-     10.805,
-     10.962,
-     "in"
-    ],
-    [
-     10.972,
-     11.189,
-     "his"
-    ],
-    [
-     11.203,
-     11.481,
-     "city"
-    ],
-    [
-     11.498,
-     11.716,
-     "had"
-    ],
-    [
-     11.73,
-     12.068,
-     "nothing"
-    ],
-    [
-     12.089,
-     12.246,
-     "to"
-    ],
-    [
-     12.256,
-     12.413,
-     "eat!"
-    ],
-    [
-     13.318,
-     13.829,
-     "Dominic"
-    ],
-    [
-     13.862,
-     14.104,
-     "had"
-    ],
-    [
-     14.12,
-     14.362,
-     "some"
-    ],
-    [
-     14.377,
-     14.956,
-     "wonderful"
-    ],
-    [
-     14.993,
-     15.302,
-     "books."
-    ],
-    [
-     15.907,
-     16.095,
-     "In"
-    ],
-    [
-     16.107,
-     16.439,
-     "those"
-    ],
-    [
-     16.46,
-     16.793,
-     "days,"
-    ],
-    [
-     16.926,
-     17.231,
-     "books"
-    ],
-    [
-     17.25,
-     17.423,
-     "were"
-    ],
-    [
-     17.434,
-     17.738,
-     "written"
-    ],
-    [
-     17.757,
-     17.996,
-     "by"
-    ],
-    [
-     18.011,
-     18.316,
-     "hand,"
-    ],
-    [
-     18.941,
-     19.125,
-     "and"
-    ],
-    [
-     19.137,
-     19.32,
-     "they"
-    ],
-    [
-     19.332,
-     19.567,
-     "cost"
-    ],
-    [
-     19.582,
-     19.714,
-     "a"
-    ],
-    [
-     19.723,
-     19.907,
-     "lot"
-    ],
-    [
-     19.918,
-     20.051,
-     "of"
-    ],
-    [
-     20.059,
-     20.294,
-     "money."
-    ],
-    [
-     21.187,
-     21.415,
-     "So"
-    ],
-    [
-     21.43,
-     21.912,
-     "Dominic"
-    ],
-    [
-     21.943,
-     22.299,
-     "sold"
-    ],
-    [
-     22.321,
-     22.55,
-     "his"
-    ],
-    [
-     22.565,
-     22.857,
-     "books,"
-    ],
-    [
-     23.226,
-     23.373,
-     "to"
-    ],
-    [
-     23.383,
-     23.587,
-     "buy"
-    ],
-    [
-     23.6,
-     23.805,
-     "food"
-    ],
-    [
-     23.818,
-     24.022,
-     "for"
-    ],
-    [
-     24.035,
-     24.183,
-     "the"
-    ],
-    [
-     24.192,
-     24.567,
-     "hungry!"
-    ],
-    [
-     25.502,
-     25.843,
-     "Later,"
-    ],
-    [
-     25.865,
-     26.023,
-     "he"
-    ],
-    [
-     26.033,
-     26.252,
-     "met"
-    ],
-    [
-     26.266,
-     26.546,
-     "many"
-    ],
-    [
-     26.564,
-     26.905,
-     "people"
-    ],
-    [
-     26.927,
-     27.085,
-     "who"
-    ],
-    [
-     27.095,
-     27.436,
-     "didn't"
-    ],
-    [
-     27.458,
-     27.677,
-     "know"
-    ],
-    [
-     27.691,
-     27.849,
-     "the"
-    ],
-    [
-     27.859,
-     28.139,
-     "truth"
-    ],
-    [
-     28.157,
-     28.498,
-     "about"
-    ],
-    [
-     28.519,
-     28.921,
-     "Jesus."
-    ],
-    [
-     29.513,
-     29.732,
-     "So"
-    ],
-    [
-     29.746,
-     29.904,
-     "he"
-    ],
-    [
-     29.914,
-     30.193,
-     "walked"
-    ],
-    [
-     30.211,
-     30.49,
-     "from"
-    ],
-    [
-     30.508,
-     30.787,
-     "town"
-    ],
-    [
-     30.805,
-     30.963,
-     "to"
-    ],
-    [
-     30.973,
-     31.252,
-     "town"
-    ],
-    [
-     31.27,
-     31.428,
-     "to"
-    ],
-    [
-     31.438,
-     31.717,
-     "teach"
-    ],
-    [
-     31.735,
-     31.954,
-     "them."
-    ],
-    [
-     32.655,
-     32.822,
-     "The"
-    ],
-    [
-     32.832,
-     33.256,
-     "Bible"
-    ],
-    [
-     33.283,
-     33.514,
-     "says,"
-    ]
-   ],
-   "dur": 33.852
-  },
   "quote-3": {
    "text": "how are they to hear without a preacher?",
    "key": "qwen:history|0.81|how are they to hear without a preacher?",
@@ -1861,42 +1516,42 @@
      "preachers."
     ],
     [
-     7.205,
-     7.473,
+     7.555,
+     7.793,
      "They"
     ],
     [
-     7.49,
-     7.908,
+     7.808,
+     8.179,
      "study,"
     ],
     [
-     8.255,
-     8.551,
+     8.202,
+     8.441,
      "they"
     ],
     [
-     8.57,
-     8.948,
+     8.456,
+     8.76,
      "pray,"
     ],
     [
-     9.256,
-     9.485,
+     8.78,
+     9.018,
      "and"
     ],
     [
-     9.499,
-     9.728,
+     9.033,
+     9.272,
      "they"
     ],
     [
-     9.742,
-     10.034,
+     9.287,
+     9.591,
      "teach!"
     ]
    ],
-   "dur": 10.481
+   "dur": 9.859
   },
   "books-q": {
    "text": "What did Dominic sell to feed hungry people? His books, his donkey, or his shoes?",
@@ -2063,8 +1718,8 @@
    "dur": 5.746
   },
   "lead-4": {
-   "text": "His books! Then one day in Rome, Francis met Dominic. The old stories say that they hugged like brothers! Both of them had given up being rich to follow Jesus. A few years later, Dominic got very sick. He was dying, and his friars were sad. But Dominic told them,",
-   "key": "qwen:history|0.9|His books! Then one day in Rome, Francis met Dominic. The old stories say that they hugged like brothers! Both of them had given up being rich to follow Jesus. A few years later, Dominic got very sick. He was dying, and his friars were sad. But Dominic told them,",
+   "text": "His books! Then, around the year 1217, Francis met Dominic in Rome. The old stories say that they hugged like brothers! Both had given up everything to follow Jesus. In 1221, Dominic got very sick. He was dying, and his friars were sad. But Dominic told them,",
+   "key": "qwen:history|0.9|His books! Then, around the year 1217, Francis met Dominic in Rome. The old stories say that they hugged like brothers! Both had given up everything to follow Jesus. In 1221, Dominic got very sick. He was dying, and his friars were sad. But Dominic told them,|{\"1217\": \"twelve seventeen\", \"1221\": \"twelve twenty one\"}",
    "words": [
     [
      0.213,
@@ -2077,324 +1732,309 @@
      "books!"
     ],
     [
-     1.588,
-     1.83,
-     "Then"
+     1.562,
+     1.764,
+     "Then,"
     ],
     [
-     1.845,
-     2.087,
-     "one"
+     1.777,
+     2.147,
+     "around"
     ],
     [
-     2.102,
-     2.344,
-     "day"
+     2.171,
+     2.316,
+     "the"
     ],
     [
-     2.359,
-     2.534,
-     "in"
+     2.326,
+     2.528,
+     "year"
     ],
     [
-     2.545,
-     2.854,
-     "Rome,"
+     2.541,
+     4.088,
+     "1217,"
     ],
     [
-     3.788,
-     4.242,
+     4.187,
+     4.613,
      "Francis"
     ],
     [
-     4.271,
-     4.487,
+     4.64,
+     4.842,
      "met"
     ],
     [
-     4.5,
-     4.955,
-     "Dominic."
+     4.855,
+     5.281,
+     "Dominic"
     ],
     [
-     5.932,
-     6.082,
+     5.309,
+     5.454,
+     "in"
+    ],
+    [
+     5.464,
+     5.722,
+     "Rome."
+    ],
+    [
+     6.732,
+     6.882,
      "The"
     ],
     [
-     6.092,
-     6.358,
+     6.892,
+     7.158,
      "old"
     ],
     [
-     6.375,
-     6.757,
+     7.175,
+     7.557,
      "stories"
     ],
     [
-     6.782,
-     6.99,
+     7.582,
+     7.79,
      "say"
     ],
     [
-     7.003,
-     7.212,
+     7.803,
+     8.012,
      "that"
     ],
     [
-     7.225,
-     7.433,
+     8.025,
+     8.233,
      "they"
     ],
     [
-     7.447,
-     7.713,
+     8.247,
+     8.513,
      "hugged"
     ],
     [
-     7.73,
-     7.996,
+     8.53,
+     8.796,
      "like"
     ],
     [
-     8.013,
-     8.395,
+     8.813,
+     9.195,
      "brothers!"
     ],
     [
-     9.397,
-     9.676,
+     10.3,
+     10.582,
      "Both"
     ],
     [
-     9.694,
-     9.852,
-     "of"
-    ],
-    [
-     9.863,
-     10.082,
-     "them"
-    ],
-    [
-     10.096,
-     10.315,
+     10.6,
+     10.821,
      "had"
     ],
     [
-     10.329,
-     10.669,
+     10.835,
+     11.179,
      "given"
     ],
     [
-     10.691,
-     10.849,
+     11.201,
+     11.361,
      "up"
     ],
     [
-     10.859,
-     11.139,
-     "being"
+     11.371,
+     11.837,
+     "everything"
     ],
     [
-     11.157,
-     11.437,
-     "rich"
-    ],
-    [
-     11.455,
-     11.613,
+     11.867,
+     12.026,
      "to"
     ],
     [
-     11.623,
-     11.963,
+     12.037,
+     12.38,
      "follow"
     ],
     [
-     11.985,
-     12.387,
+     12.402,
+     12.807,
      "Jesus."
     ],
     [
-     13.037,
-     13.207,
-     "A"
+     13.927,
+     14.028,
+     "In"
     ],
     [
-     13.218,
-     13.453,
-     "few"
+     14.035,
+     15.147,
+     "1221,"
     ],
     [
-     13.468,
-     13.77,
-     "years"
-    ],
-    [
-     13.789,
-     14.155,
-     "later,"
-    ],
-    [
-     14.683,
-     15.226,
+     15.839,
+     16.335,
      "Dominic"
     ],
     [
-     15.261,
-     15.518,
+     16.367,
+     16.601,
      "got"
     ],
     [
-     15.535,
-     15.864,
+     16.616,
+     16.917,
      "very"
     ],
     [
-     15.885,
-     16.142,
+     16.936,
+     17.171,
      "sick."
     ],
     [
-     17.205,
-     17.405,
+     18.005,
+     18.205,
      "He"
     ],
     [
-     17.418,
-     17.694,
+     18.218,
+     18.494,
      "was"
     ],
     [
-     17.712,
-     18.142,
+     18.512,
+     18.942,
      "dying,"
     ],
     [
-     18.734,
-     18.975,
+     19.534,
+     19.775,
      "and"
     ],
     [
-     18.99,
-     19.231,
+     19.79,
+     20.031,
      "his"
     ],
     [
-     19.246,
-     19.688,
+     20.046,
+     20.488,
      "friars"
     ],
     [
-     19.716,
-     19.89,
+     20.516,
+     20.69,
      "were"
     ],
     [
-     19.901,
-     20.142,
+     20.701,
+     20.942,
      "sad."
     ],
     [
-     20.876,
-     21.087,
+     21.676,
+     21.887,
      "But"
     ],
     [
-     21.1,
-     21.544,
+     21.9,
+     22.344,
      "Dominic"
     ],
     [
-     21.572,
-     21.9,
+     22.372,
+     22.7,
      "told"
     ],
     [
-     21.92,
-     22.131,
+     22.721,
+     22.931,
      "them,"
     ]
    ],
-   "dur": 22.401
+   "dur": 23.201
   },
   "quote-4": {
    "text": "Do not weep, for I shall be more useful to you after my death",
-   "key": "qwen:history|0.81|Do not weep, for I shall be more useful to you after my death|[[\"Do not weep, for I shall be more useful to you after my death\", \"qwen:saint-james\", 0.92]]",
+   "key": "qwen:history|0.81|Do not weep, for I shall be more useful to you after my death|[[\"Do not weep, for I shall be more useful to you after my death\", \"qwen:saint-andrew\", 0.92]]",
    "words": [
     [
-     0.485,
-     0.748,
+     1.466,
+     1.662,
      "Do"
     ],
     [
-     0.765,
-     1.129,
+     1.674,
+     1.945,
      "not"
     ],
     [
-     1.153,
-     1.517,
+     1.962,
+     2.232,
      "weep,"
     ],
     [
-     2.009,
-     2.277,
+     2.976,
+     3.197,
      "for"
     ],
     [
-     2.295,
-     2.488,
+     3.211,
+     3.37,
      "I"
     ],
     [
-     2.501,
-     2.769,
+     3.381,
+     3.602,
      "shall"
     ],
     [
-     2.786,
-     2.98,
+     3.616,
+     3.776,
      "be"
     ],
     [
-     2.993,
-     3.261,
+     3.786,
+     4.007,
      "more"
     ],
     [
-     3.278,
-     3.771,
+     4.021,
+     4.426,
      "useful"
     ],
     [
-     3.802,
-     3.996,
+     4.452,
+     4.612,
      "to"
     ],
     [
-     4.008,
-     4.202,
+     4.622,
+     4.782,
      "you"
     ],
     [
-     4.215,
-     4.558,
+     4.792,
+     5.075,
      "after"
     ],
     [
-     4.58,
-     4.848,
+     5.093,
+     5.314,
      "my"
     ],
     [
-     4.865,
-     5.134,
+     5.328,
+     5.549,
      "death"
     ]
    ],
-   "dur": 5.331
+   "dur": 5.91
   },
   "explain-4": {
    "text": "He knew that he would pray for them in heaven. And the saints still pray for us today! The friars of Francis and Dominic are still here, too. They teach, and they feed the hungry, all over the world.",
@@ -3063,62 +2703,422 @@
    ],
    "dur": 10.15
   },
-  "quote-2": {
-   "text": "May you be praised, O Lord, in all your creatures",
-   "key": "qwen:history|0.81|May you be praised, O Lord, in all your creatures|[[\"May you be praised, O Lord, in all your creatures\", \"qwen:saint-lawrence\", 0.92]]",
+  "lead-3": {
+   "text": "Good boy, Brother Wolf! Now, far away in Spain, there was a man named Dominic. He loved to study. But the people in his city had nothing to eat! Dominic had some wonderful books. Books were written by hand back then, and they cost a lot! But Dominic sold his books, to buy food for the hungry! Later, he met many people who didn't know the truth about Jesus. So he walked to many towns, and he taught them. The Bible says,",
+   "key": "qwen:history|0.9|Good boy, Brother Wolf! Now, far away in Spain, there was a man named Dominic. He loved to study. But the people in his city had nothing to eat! Dominic had some wonderful books. Books were written by hand back then, and they cost a lot! But Dominic sold his books, to buy food for the hungry! Later, he met many people who didn't know the truth about Jesus. So he walked to many towns, and he taught them. The Bible says,",
    "words": [
     [
-     0.455,
-     0.75,
-     "May"
+     0.446,
+     0.658,
+     "Good"
     ],
     [
-     0.768,
-     0.981,
-     "you"
+     0.672,
+     0.884,
+     "boy,"
     ],
     [
-     0.995,
-     1.207,
-     "be"
+     0.898,
+     1.229,
+     "Brother"
     ],
     [
-     1.221,
-     1.761,
-     "praised,"
+     1.25,
+     1.521,
+     "Wolf!"
     ],
     [
-     1.795,
-     2.008,
-     "O"
+     2.362,
+     2.825,
+     "Now,"
     ],
     [
-     2.022,
-     2.398,
-     "Lord,"
+     3.635,
+     3.914,
+     "far"
     ],
     [
-     2.422,
-     2.635,
+     3.932,
+     4.29,
+     "away"
+    ],
+    [
+     4.313,
+     4.515,
      "in"
     ],
     [
-     2.648,
-     2.861,
-     "all"
+     4.528,
+     4.963,
+     "Spain,"
     ],
     [
-     2.875,
-     3.169,
-     "your"
+     5.625,
+     5.819,
+     "there"
     ],
     [
-     3.188,
-     3.81,
-     "creatures"
+     5.831,
+     6.025,
+     "was"
+    ],
+    [
+     6.037,
+     6.177,
+     "a"
+    ],
+    [
+     6.186,
+     6.38,
+     "man"
+    ],
+    [
+     6.393,
+     6.694,
+     "named"
+    ],
+    [
+     6.714,
+     7.123,
+     "Dominic."
+    ],
+    [
+     7.974,
+     8.164,
+     "He"
+    ],
+    [
+     8.177,
+     8.514,
+     "loved"
+    ],
+    [
+     8.536,
+     8.727,
+     "to"
+    ],
+    [
+     8.739,
+     9.15,
+     "study."
+    ],
+    [
+     10.047,
+     10.265,
+     "But"
+    ],
+    [
+     10.278,
+     10.435,
+     "the"
+    ],
+    [
+     10.445,
+     10.783,
+     "people"
+    ],
+    [
+     10.805,
+     10.962,
+     "in"
+    ],
+    [
+     10.972,
+     11.189,
+     "his"
+    ],
+    [
+     11.203,
+     11.481,
+     "city"
+    ],
+    [
+     11.498,
+     11.716,
+     "had"
+    ],
+    [
+     11.73,
+     12.068,
+     "nothing"
+    ],
+    [
+     12.089,
+     12.246,
+     "to"
+    ],
+    [
+     12.256,
+     12.413,
+     "eat!"
+    ],
+    [
+     13.318,
+     13.829,
+     "Dominic"
+    ],
+    [
+     13.862,
+     14.104,
+     "had"
+    ],
+    [
+     14.12,
+     14.362,
+     "some"
+    ],
+    [
+     14.377,
+     14.956,
+     "wonderful"
+    ],
+    [
+     14.993,
+     15.302,
+     "books."
+    ],
+    [
+     15.927,
+     16.218,
+     "Books"
+    ],
+    [
+     16.236,
+     16.401,
+     "were"
+    ],
+    [
+     16.411,
+     16.702,
+     "written"
+    ],
+    [
+     16.721,
+     16.949,
+     "by"
+    ],
+    [
+     16.963,
+     17.254,
+     "hand"
+    ],
+    [
+     17.273,
+     17.501,
+     "back"
+    ],
+    [
+     17.515,
+     17.743,
+     "then,"
+    ],
+    [
+     17.986,
+     18.176,
+     "and"
+    ],
+    [
+     18.188,
+     18.378,
+     "they"
+    ],
+    [
+     18.39,
+     18.632,
+     "cost"
+    ],
+    [
+     18.648,
+     18.785,
+     "a"
+    ],
+    [
+     18.793,
+     18.983,
+     "lot!"
+    ],
+    [
+     19.721,
+     19.947,
+     "But"
+    ],
+    [
+     19.962,
+     20.44,
+     "Dominic"
+    ],
+    [
+     20.47,
+     20.822,
+     "sold"
+    ],
+    [
+     20.845,
+     21.071,
+     "his"
+    ],
+    [
+     21.085,
+     21.375,
+     "books,"
+    ],
+    [
+     21.887,
+     22.045,
+     "to"
+    ],
+    [
+     22.055,
+     22.274,
+     "buy"
+    ],
+    [
+     22.288,
+     22.507,
+     "food"
+    ],
+    [
+     22.521,
+     22.74,
+     "for"
+    ],
+    [
+     22.754,
+     22.912,
+     "the"
+    ],
+    [
+     22.922,
+     23.323,
+     "hungry!"
+    ],
+    [
+     24.08,
+     24.421,
+     "Later,"
+    ],
+    [
+     24.443,
+     24.601,
+     "he"
+    ],
+    [
+     24.611,
+     24.83,
+     "met"
+    ],
+    [
+     24.844,
+     25.124,
+     "many"
+    ],
+    [
+     25.142,
+     25.483,
+     "people"
+    ],
+    [
+     25.505,
+     25.663,
+     "who"
+    ],
+    [
+     25.673,
+     26.014,
+     "didn't"
+    ],
+    [
+     26.036,
+     26.255,
+     "know"
+    ],
+    [
+     26.269,
+     26.427,
+     "the"
+    ],
+    [
+     26.437,
+     26.717,
+     "truth"
+    ],
+    [
+     26.735,
+     27.076,
+     "about"
+    ],
+    [
+     27.097,
+     27.499,
+     "Jesus."
+    ],
+    [
+     28.085,
+     28.327,
+     "So"
+    ],
+    [
+     28.342,
+     28.517,
+     "he"
+    ],
+    [
+     28.529,
+     28.838,
+     "walked"
+    ],
+    [
+     28.858,
+     29.033,
+     "to"
+    ],
+    [
+     29.044,
+     29.353,
+     "many"
+    ],
+    [
+     29.373,
+     29.75,
+     "towns,"
+    ],
+    [
+     29.774,
+     30.016,
+     "and"
+    ],
+    [
+     30.032,
+     30.207,
+     "he"
+    ],
+    [
+     30.218,
+     30.46,
+     "taught"
+    ],
+    [
+     30.475,
+     30.718,
+     "them."
+    ],
+    [
+     31.322,
+     31.488,
+     "The"
+    ],
+    [
+     31.499,
+     31.922,
+     "Bible"
+    ],
+    [
+     31.95,
+     32.181,
+     "says,"
     ]
    ],
-   "dur": 4.171
+   "dur": 32.519
   }
  }
 }

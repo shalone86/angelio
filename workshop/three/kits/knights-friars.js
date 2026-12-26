@@ -95,7 +95,7 @@
     for (const [x, z, s, r] of [[-4.0, -2.35, 0, 0.42], [4.05, -2.45, 1, -0.42], [-7.4, -0.6, 2, 0.75], [7.45, -0.7, 0, -0.75]]) put(THREE, scene, assisiVox(s), V, x, 0, z, r);
     const ft = PROPS["square-fountain"]?.(THREE, {}); if (ft) { ft.group.position.set(0, 0, -2.75); scene.add(ft.group); }
     umbria(THREE, scene);
-    const sky = clouds(THREE, scene, [[-8, 9.4, -36, 1.2], [6, 10.6, -38, 1.5], [15, 8.6, -36, 1]]);
+    const sky = clouds(THREE, scene, [[-8, 7.4, -36, 1.2], [4, 8.6, -38, 1.5], [15, 6.8, -36, 1]]);
     scene.add(new THREE.HemisphereLight("#fdf6ec", "#b89a80", 0.76)); sun(THREE, scene, "#ffeccc", 0.55, [-3.5, 9, 7], [0, 0, -1], 9);
     return { marks: { francis: at(-0.85, 0.1, 0.45), clare: at(0.95, 0.15, -0.45), c1: at(-2.25, -0.2, 0.75), c2: at(2.35, -0.2, -0.75), c3: at(-3.3, 0.45, 0.9), c4: at(3.25, 0.4, -0.9), c5: at(3.1, 0.45, -0.95) }, solids: [[0, -2.75, 1.7, 1.7, 1.2]], solidNames: ["the fountain"], shots: { ...SH(0, 5.8, 1.35), near: { pos: [0.1, 1.5, 3.7], look: [0.05, 0.8, -0.3] } }, tick(t, idle) { sky(idle); ft?.tick?.(t, idle); } }; };
   // the evening in the woods: no sun in the window, torches in the friars' hands
