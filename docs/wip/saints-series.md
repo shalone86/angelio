@@ -41,7 +41,7 @@ Course `workshop/courses/saints-world-3d` (watch id `saints-of-the-world`; one v
 Figures: `saint-josaphat-idle`, `camp-man-idle`, `camp-man-beard-idle`, `sister-black-idle` (any skin), `monk-orthodox-skufia-kneel`. Icon: `icon-saint-josaphat`.
 - Told gently: nobody is hurt on screen. Maximilian "prayed, sang and went home to Jesus". Josaphat's crowd is "some people", no Church is named.
 - Not used, no good source: Maximilian sharing his bread in the camp.
-- Status: drafts, waiting for his review.
+- Status: Josaphat approved Dec 26, 2026; Maximilian and Josephine Bakhita are drafts.
 
 ## Sources in "Read the words" (his idea, Dec 26, 2026)
 

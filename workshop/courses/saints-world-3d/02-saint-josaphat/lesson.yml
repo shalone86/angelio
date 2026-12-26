@@ -3,7 +3,7 @@
 # The crowd is only "some people": no Church is blamed, and how he died is not shown.
 title: Saint Josaphat and the Spark of Fire
 slug: saint-josaphat
-status: draft
+status: reviewed
 course: saints-world-3d
 number: 2
 excerpt: >-
@@ -232,7 +232,7 @@ sections:
   - id: quote-3
     say: >-
       My children, what are you doing? If you have something against me, see, here I am.
-    voices: { "My children": josaphat }
+    voices: { "My children": josaphat, "If you": josaphat }
     quote: { cite: "Catholic Culture", highlight: "here I am" }
     cues:
       - { at: 0, card: quote, jos-n: hold-wide }
