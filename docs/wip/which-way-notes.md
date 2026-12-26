@@ -1,22 +1,22 @@
 # Which Way, Lord?: his notes from playing (Dec 26, 2026, second round)
 
-**Status:** just written down. Work on `claude/festive-bell-lc398m`; nothing goes to main without his yes. **Next step:** go down the list, tick each one with how it was checked.
+**Status:** all 16 done on `claude/festive-bell-lc398m`, not live yet. **Next step:** his yes, then ship (see `vocation-adventure.md`). After changing a scene, run `node tools/which-way-clip.mjs` (`ONLY=wedding,tired` for a few).
 
 | # | His note | Done |
 |---|---|---|
-| 1 | Carpenter shop: people clip through the table | |
-| 2 | Road view: the church is only partly built | |
-| 3 | Road view: a tree clips the church | |
-| 4 | Garden: the watering can clips | |
-| 5 | "Many items might have this problem": **a clipping test for the whole game**, things as well as people | |
-| 6 | Baptism and holy water sprinkling: the priest's hands don't move at all | |
-| 7 | He picked Roman, but at Easter he's a monk in front of a Byzantine church | |
-| 8 | That Byzantine church has almost no background: just two trees | |
-| 9 | The river rising: making soup and praying don't really solve it | |
-| 10 | Heaven: Jesus is smaller than everyone else (maybe the camera) | |
-| 11 | Byzantine confession: no stole over the penitent | |
-| 12 | Sick people: use the sick animation from the videos | |
-| 13 | "Can I be a priest?": the women in Heaven should be in the prayer pose | |
-| 14 | On the road: tapping the whole building should pick it, not only the emoji above it | |
-| 15 | "What we'll talk about" scene: someone stands on the couch. Stand on the floor, or raise a hand sitting down | |
-| 16 | Adoption should be rarer than having a baby (he got it 3 times in 4 lives) | |
+| 1 | Carpenter shop: people clip through the table | ✅ Moved back; checked by the new test |
+| 2 | Road view: the church is only partly built | ✅ His whole Roman church stands there now, not a front with one wall |
+| 3 | Road view: a tree clips the church | ✅ Trees moved |
+| 4 | Garden: the watering can clips | ✅ Turned, the spout points away |
+| 5 | "Many items might have this problem": **a clipping test for the whole game**, things as well as people | ✅ `node tools/which-way-clip.mjs`: every scene, every answer, people, places and held things. It found 167 spots; all fixed |
+| 6 | Baptism and holy water sprinkling: the priest's hands don't move at all | ✅ New arm frames: he pours, dips and sprinkles |
+| 7 | He picked Roman, but at Easter he's a monk in front of a Byzantine church | ✅ Each church follows the rite picked |
+| 8 | That Byzantine church has almost no background: just two trees | ✅ A whole village: houses, fence, tulips, trees, hills |
+| 9 | The river rising: making soup and praying don't really solve it | ✅ You pray first, then: sandbag wall, everyone up the hill, or ring the bell and a boat comes |
+| 10 | Heaven: Jesus is smaller than everyone else (maybe the camera) | ✅ It was the camera (he stood behind); now beside everyone and a little bigger |
+| 11 | Byzantine confession: no stole over the penitent | ✅ The stole goes over the penitent, both scenes |
+| 12 | Sick people: use the sick animation from the videos | ✅ Used on everyone sick |
+| 13 | "Can I be a priest?": the women in Heaven should be in the prayer pose | ✅ Praying hands; they wave only when named |
+| 14 | On the road: tapping the whole building should pick it, not only the emoji above it | ✅ Tap anywhere on a building |
+| 15 | "What we'll talk about" scene: someone stands on the couch. Stand on the floor, or raise a hand sitting down | ✅ They raise a hand sitting down; a test forbids standing on a seat |
+| 16 | Adoption should be rarer than having a baby (he got it 3 times in 4 lives) | ✅ Now 1 life in 9 (having a baby or twins: 8 in 9) |

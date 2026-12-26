@@ -4,8 +4,8 @@
 
 | Step | What | Done when |
 |---|---|---|
-| 1 ✅ built, not live yet | Remote arrows and OK work in Which Way, Lord? and in the 3D lessons (on the site, so keyboards get it too) | a whole life and a whole lesson can be played with only arrows, OK and Back |
-| 2 | Try both on his Fire TV | he says the 3D runs smoothly, or how slow it is |
+| 1 ✅ live (Dec 26) | Remote arrows and OK work in Which Way, Lord? and in the 3D lessons (on the site, so keyboards get it too) | a whole life and a whole lesson can be played with only arrows, OK and Back |
+| 2 ⏳ waiting for him | Try both on his Fire TV | he says the 3D runs smoothly, or how slow it is |
 | 3 | Fire TV app around the site | it opens from his TV's home screen |
 | 4 | Roku: **one** lesson made into video clips that stop at each question | he plays it on his Roku |
 | 5 | Roku: the rest of the lessons, then the game | |
