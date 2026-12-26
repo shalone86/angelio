@@ -16,7 +16,7 @@ export function newLife(seed = Math.floor(Math.random() * 2 ** 31)) {
   const cloth = from(r, ["#e8574a", "#3f8fd0", "#4f9a48", "#e0902e", "#8a5ac0", "#1f9a94"]);
   return { v: 1, seed, sex: null, rite: null, fam, cloth, spouseFam: other(), spouseFam2: other(), friendFam: other(), friendSex: r() < 0.5 ? "boy" : "girl", priestFam: other(), otherFam: other(),
     family: from(r, ["baby", "twins", "adopted"]), kidSex: r() < 0.5 ? ["boy", "girl"] : ["girl", "boy"], surprises: pick2(r, ["hungry", "friend", "river", "easter", "call"]), roll: Math.floor(r() * 1e6),
-    job: null, helper: null, married: false, met: 0, ordained: null, at: "who", n: 0, book: [] };
+    job: null, helper: null, given: false, visits: [], rank: null, married: false, met: 0, ordained: null, at: "who", n: 0, book: [] };
 }
 const pick2 = (r, list) => { const a = list.slice(), i = Math.floor(r() * a.length), x = a.splice(i, 1)[0]; return [x, from(r, a)]; };
 /** One of a few ways to say it, the same one each time for this life. */
@@ -26,10 +26,15 @@ const vary = (L, k, ...list) => list[(L.roll + k * 7 + L.n) % list.length];
 const girl = (L) => L.sex === "girl", east = (L) => L.rite === "east";
 const JOB = { teacher: { is: "a teacher", cloth: "#8a3a4a" }, doctor: { is: "a doctor", cloth: "#f4f6f8" }, nurse: { is: "a nurse", cloth: "#9cd0e0" }, music: { is: "a church musician", cloth: "#2a3f6a" }, carpenter: { is: "a carpenter", cloth: "#a8743c" }, baker: { is: "a baker", cloth: "#f4efe2" }, farmer: { is: "a farmer", cloth: "#3f6fb0" }, soldier: { is: "a soldier", cloth: "#5f6b3a" } };
 const me = (L, more = {}) => who(girl(L) ? "girl" : "boy", L.fam, L.cloth, more);
-const grown = (L, more = {}) => who(girl(L) ? "woman" : "man", L.fam, more.cloth ?? L.cloth, strip(more));
+const grown = (L, more = {}) => cleric(L) ? inBlack(L, more) : who(girl(L) ? "woman" : "man", L.fam, more.cloth ?? L.cloth, strip(more));
+/** What a priest, bishop, cardinal or pope wears every day. */
+const RANK = { priest: ["father", "efather"], bishop: ["bishopday", "ebishopday"], cardinal: ["cardinal", "ebishopday"], pope: ["pope", "pope"] };
+const cleric = (L) => !girl(L) && (L.ordained === "priest" || L.given);
+const inBlack = (L, more = {}) => who(RANK[L.rank ?? "priest"][east(L) ? 1 : 0], L.fam, null, strip(more));
+const inVestments = (L, more = {}) => who(east(L) ? "epriest" : "priest", L.fam, "#f4f1e8", more);
 const working = (L, more = {}) => grown(L, { cloth: JOB[L.job]?.cloth, ...more });
 const strip = ({ cloth: _c, ...more }) => more;
-const old = (L, more = {}) => who(girl(L) ? "oldwoman" : "oldman", L.fam, L.cloth, more);
+const old = (L, more = {}) => cleric(L) ? inBlack(L, { hair: "#d8d4cc", ...more }) : who(girl(L) ? "oldwoman" : "oldman", L.fam, L.cloth, more);
 const love = (L, more = {}) => who(girl(L) ? "man" : "woman", L.spouseFam, more.cloth ?? (girl(L) ? "#3a6a8a" : "#c0485a"), strip(more));
 const oldLove = (L, more = {}) => who(girl(L) ? "oldman" : "oldwoman", L.spouseFam, girl(L) ? "#3a6a8a" : "#c0485a", more);
 const mom = (L, more = {}) => who("woman", L.fam, "#a83a5a", { hair: undefined, ...more }), dad = (L, more = {}) => who("beard", L.fam, "#3f6a5a", more);
@@ -39,6 +44,9 @@ const father = (L, more = {}) => who(east(L) ? "efather" : "father", L.priestFam
 const friend = (L, more = {}) => who(L.friendSex, L.friendFam, "#f0b632", more);
 const kidLook = (L, i) => (L.family === "adopted" ? L.otherFam : i ? L.fam : L.spouseFam);
 const kid = (L, i, more = {}) => who(L.kidSex[i], kidLook(L, i), ["#f0b632", "#5aa0d8"][i], more);
+/** The one beside you: your husband or wife; for a priest, a neighbor who helps. */
+const beside = (L, more = {}) => (L.married ? love(L, more) : who("woman", L.friendFam, "#4a7a8a", strip(more)));
+const oldPriest = (L, more = {}) => who(east(L) ? "efather" : "father", L.priestFam, null, { hair: "#c8c4bc", ...more });
 const S = (L, he, she) => (girl(L) ? he : she);                                   // about the one you marry: a girl marries a man
 const spouse = (L) => S(L, "husband", "wife"), He = (L) => S(L, "He", "She"), he = (L) => S(L, "he", "she"), him = (L) => S(L, "him", "her"), his = (L) => S(L, "his", "her");
 const CROWD = (kinds) => Object.fromEntries(kinds.map(([mark, kind, fam, cloth, pose], i) => [`x${i}`, who(kind, fam, cloth, { mark, ...(pose ? { pose } : {}) })]));
@@ -47,8 +55,15 @@ const note = (text) => (L) => { L.pageNow = text; };
 
 const CHURCHES = { "church-e": { kit: "open-church", model: "church-byzantine", mark: "east" }, "church-w": { kit: "latin-parish", mark: "latin" } };   // on the green
 const LESSON = { class: { pos: [-0.9, 2.3, 4.7], look: [0.35, 0.8, -1.0] } };   // the classroom, the children in view too
+const CLOISTER = { class: { pos: [-1.9, 2.5, 6.6], look: [0.1, 0.75, 1.0] } };
 const PEWS = [["pew1-b", "oldwoman", 4, "#5a8ad0"], ["pew1-c", "boy", 0, "#f0b632"], ["pew1-d", "girl", 3, "#e88aa8"], ["pew1-e", "beard", 2, "#4f7a5a", "hands-back"], ["pew2-b", "man", 5, "#6a4a8a"], ["pew2-c", "woman", 6, "#e0902e"], ["pew2-d", "oldman", 7, "#6a5a4a"]];
 const ROWS = PEWS.map(([m, ...x]) => [m.replace("pew", "row").replace(/-(.)$/, (_, k) => "-" + { b: "a", c: "b", d: "c", e: "d" }[k]), ...x]);
+
+const VISITS = [["🤒", "Somebody who is sick", "visitSick"], ["💛", "A girl who wants Confession", "visitSorry"], ["✏️", "The children's class", "visitClass"]];
+const done = (L) => (VISITS.every((v) => L.visits.includes(v[2])) ? "myWork" : "busy");
+const TWELVE = { jesus: who("jesus", 2, null, { mark: "risen", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }), a1: who("peter", { skin: "#c89060", hair: "#5a3a1e" }, null, { mark: "p3" }), a2: who("john", { skin: "#d8a878", hair: "#5a3018" }, null, { mark: "p4" }),
+  ...Object.fromEntries([["p1", "#6a3a1e", "#d8b080", "#4a7a7a", "#d8c8a0"], ["p2", "#1a1210", "#b08a5a", "#7a4a6a", "#c8a878"], ["p5", "#33200f", "#c89060", "#8a6a2a", "#6a3a2a"], ["p6", "#1a1210", "#c89060", "#4a6a3a", "#d8c8a0"], ["p7", "#141014", "#a8703e", "#6b3fa0", "#d8c8a0"], ["p8", "#5a3a1e", "#c68c5a", "#a85a3a", "#e0d0b0"], ["p9", "#4a3020", "#c68c5a", "#3f5a8a", "#d8c8a0"], ["p10", "#4a2c18", "#b88050", "#c8a060", "#5a4030"], ["s7", "#1a1210", "#b07a4a", "#5a7a4a", "#c8b890"], ["s12", "#3a2414", "#d8a878", "#8a4a3a", "#d8c8a0"]]
+    .map(([mark, hair, skin, robe, coat], i) => [`a${i + 3}`, who("apostle", { skin, hair }, null, { mark, recolor: { "#b8863b": robe, "#3f6b4a": coat } })])) };
 
 export const SCENES = {
   // ═════════ growing up ═════════
@@ -213,7 +228,7 @@ export const SCENES = {
     say: L.roadsSeen ? "Here is the road again. Which way?" : "The road splits! Every one of these roads can lead you to God. Which way?",
     choices: [
       { icon: "💍", text: "Marriage", reply: vary(L, 3, "Marriage! Two people love each other, and God, for their whole lives.", "Marriage! Your love will be like a little church at home."), cues: [{ at: 0, you: { walk: "to-1", speed: 2.2 } }], to: "met" },
-      { icon: "⛪", text: "A life given to God", soon: true, reply: "That road is still being built. You can walk it soon!", cues: [], stay: true },
+      { icon: "⛪", text: "A life given to God", reply: "A life given to God! You belong to him, and to everybody.", cues: [{ at: 0, you: { walk: "to-2", speed: 2.2 } }], set: (l) => { l.roadsSeen = true; }, to: "give" },
       { icon: "🏠", text: "Single life", soon: true, reply: "That road is still being built. You can walk it soon!", cues: [], stay: true },
     ],
   }),
@@ -310,7 +325,7 @@ export const SCENES = {
       { icon: "📞", text: "Call Grandma", reply: "Grandma comes with a pot of soup, and a joke, and she rocks everybody to sleep. Thank God for grandmas!", cues: [{ at: 0, show: "gm", gm: { walk: "gran", speed: 1.2 }, you: { eyes: "normal" }, love: { eyes: "normal" } }, { at: "Thank", gm: "wave" }], page: "Grandma saved the day.", to: "surprise1" },
     ],
   }),
-  surprise1: (L) => SURPRISES[L.surprises[0]](L, "bigger", "36 years old"),
+  surprise1: (L) => surpriseOf(L, 0)(L, "bigger", "36 years old"),
   bigger: (L) => ({
     place: "family", shot: "wide", age: "40 years old", marks: { l: [-0.55, -1.72, 0.2], r: [0.55, -1.76, -0.2] }, cast: { you: grown(L, { mark: "l" }), love: love(L, { mark: "r" }), k1: kid(L, 0, { mark: "kid" }), k2: kid(L, 1, { mark: "sis" }) }, start: { light: "family.love" }, cues: [{ at: "The Church", you: "think" }],
     say: L.asked ? "What else can you do to help the Church?" : "The children are bigger now, and the Church asks for your help! What will you do?",
@@ -371,11 +386,171 @@ export const SCENES = {
     place: "classroom", shot: "class", shots: LESSON, age: "47 years old", props: { board: { kit: "chalkboard", mark: "board", title: "Holy, Holy, Holy" } }, cast: { you: who("efather", L.fam, null, { mark: "host" }), a: who("man", 2, "#3a4a6a", { mark: "kid" }), b: who("man", 0, "#5a5a5a", { mark: "class-a" }) }, cues: [{ at: 0, you: "point" }],
     say: "You teach at the seminary, the school for priests. Your students ask hard questions, and you love every one!", page: "You were a priest, and you taught new priests.", set: (l) => { l.priestWork = "seminary"; }, to: "surprise2",
   }),
-  surprise2: (L) => SURPRISES[L.surprises[1]](L, "old", "58 years old"),
+  surprise2: (L) => surpriseOf(L, 1)(L, "old", "58 years old"),
+
+  // ═════════ a life given to God ═════════
+  give: (L) => ({
+    place: "life-road", age: "25 years old", opts: { church: L.rite }, cast: { you: working(L, { mark: "middle", size: 1.9 }) }, cues: [{ at: 0, you: "think" }],
+    say: "Some people don't marry. They give their whole lives to God, and he fills their hearts. How will you give your life?",
+    choices: girl(L) ? [
+      { icon: "🕊️", text: "A sister", soon: true, reply: "That road is still being built. You can walk it soon!", cues: [], stay: true },
+      ...(L.knowsWhy ? [] : [{ icon: "🙋", text: "Can I be a priest?", set: (l) => { l.knowsWhy = true; }, to: "whyMen" }]),
+      { icon: "↩️", text: "Back to the big road", to: "road" },
+    ] : [
+      { icon: "⛪", text: "A priest", reply: "Off you go! There's a lot to learn.", cues: [{ at: 0, you: "wave" }], to: "study" },
+      { icon: "📿", text: "A monk", soon: true, reply: "That road is still being built. You can walk it soon!", cues: [], stay: true },
+      { icon: "↩️", text: "Back to the big road", to: "road" },
+    ],
+  }),
+  whyMen: (L) => ({
+    place: "apostles-room", shot: "wide", age: girl(L) ? "25 years old" : "32 years old", cast: TWELVE,
+    say: "Jesus chose twelve men to be his apostles. The apostles chose men to come after them. The Church must keep doing what Jesus did, and the Church can't change it. So only men can be deacons, priests and bishops.", to: "greatest",
+  }),
+  greatest: (L) => ({
+    place: "saints-heaven", shot: "wide", age: girl(L) ? "25 years old" : "32 years old", start: { light: "heaven.glory" },
+    cast: { vm: who("mother", 2, null, { mark: "center", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }), clare: who("clare", 4, null, { mark: "saint-l1" }), macrina: who("macrina", 2, null, { mark: "saint-r1" }), eliz: who("elizabeth", 5, null, { mark: "saint-l2" }) },
+    say: "Does God love boys more? No! The greatest of all the saints is a woman: the Virgin Mary, and she was never a priest. Being a priest isn't a prize. The greatest in heaven are the saints, and you can be one!",
+    choices: girl(L) ? [
+      { icon: "🛤️", text: "Show me my roads", reply: "There are so many! Jesus has one just for you.", cues: [{ at: 0, clare: "wave", macrina: "wave", eliz: "wave" }], to: "give" },
+      { icon: "👑", text: "Who are these women?", reply: "Saint Clare started a family of sisters. Saint Macrina taught her brothers, and they became bishops. Saint Elizabeth fed the hungry. They changed the world!", cues: [{ at: "Saint Clare", clare: "wave" }, { at: "Saint Macrina", macrina: "wave" }, { at: "Saint Elizabeth", eliz: "wave" }], to: "give" },
+    ] : [
+      { icon: "💛", text: "I want to be a saint", reply: "Then love God, and love everybody. That's the whole secret!", cues: [{ at: 0, clare: "wave", macrina: "wave", eliz: "wave" }], to: "firstPlace" },
+      { icon: "🙋", text: "Are some roads only for women?", reply: "Yes! A man can't be a mother, or a nun, or a consecrated virgin. God gives different gifts, and he loves us all the same.", cues: [{ at: 0, clare: "wave", macrina: "wave", eliz: "wave" }], to: "firstPlace" },
+    ],
+  }),
+
+  // ═════════ priest, bishop, cardinal, Pope ═════════
+  study: (L) => ({
+    place: "cloister-class", shot: "class", shots: CLOISTER, age: "27 years old", props: { board: { kit: "chalkboard", mark: "board", title: "Holy, Holy, Holy" } }, cast: { t: oldPriest(L, { mark: "host" }), you: who("man", L.fam, "#3a4a6a", { mark: "kid" }), a: who("man", L.otherFam, "#5a5a5a", { mark: "class-a" }), b: who("man", L.friendFam, "#4a5a4a", { mark: "class-b" }) }, cues: [{ at: 0, t: "point" }, { at: "Lord", you: "pray-standing" }],
+    say: "You're at the seminary, a school for priests. You study, you help the poor, and you pray: Lord, is this for me?",
+    choices: [
+      { icon: "🙏", text: "Yes, I'll stay", reply: "Six years of study! You learn the Bible, how to preach, and how to stay awake after lunch.", cues: [{ at: 0, a: "wave", b: "wave" }], page: "You studied to be a priest.", set: (l) => { l.given = true; }, to: "newPriest" },
+      { icon: "💍", text: "I'm called to marriage", reply: "Your teacher smiles. That's a holy road, too! Now you know, and he's happy for you.", cues: [{ at: 0, t: "wave" }], to: "met" },
+      ...(east(L) ? [{ icon: "⛪", text: "Marry first, then be a priest", reply: "In your church, a married man can become a priest. But he has to marry first!", cues: [{ at: 0, t: "wave" }], set: (l) => { l.want = "priest"; }, to: "met" }] : []),
+    ],
+  }),
+  newPriest: (L) => ({
+    place: east(L) ? "ordination-east" : "ordination-west", shot: "hands", age: "32 years old", cast: { you: who("man", L.fam, "#f4f1e8", { mark: "ordinand", pose: "kneel", belt: "#e4dcc8" }), b: who(east(L) ? "ebishop" : "bishop", L.priestFam, "#f4f1e8", { mark: "bishop-o" }), dc: who("deacon", 0, null, { mark: "deacon-o", pose: "pray-standing" }), ma: who("oldwoman", L.fam, "#a83a5a", { mark: "kin-l", pose: "pray-standing" }) }, ...(east(L) ? { start: { light: "church.candles" } } : {}), cues: [{ at: "Your mom", ma: "wave" }],
+    say: "First you were made a deacon. Now the bishop lays his hands on your head, and he prays to the Holy Spirit. You are a priest! Your mom is crying happy tears.", page: "The bishop laid his hands on your head. You became a priest!", set: (l) => { l.ordained = "priest"; l.rank = "priest"; }, to: "whyMen",
+  }),
+  firstPlace: (L) => ({
+    place: "church-green", props: CHURCHES, shot: "people", age: "33 years old", cast: { you: grown(L, { mark: "b3" }), ...CROWD([["b1", "oldwoman", 5, "#5a6a9a"], ["b5", "boy", 2, "#e8574a"]]) }, cues: [{ at: "Where", you: "think" }],
+    say: "You're a new priest, and the bishop has two places that need you. Where will you go?",
+    choices: [
+      { icon: "🏘️", text: "To a little town", reply: "By the end of the week, you know everybody's name, and all their dogs.", cues: [{ at: 0, you: "wave", x0: "wave", x1: "wave" }], page: "You were the priest of a little town.", to: "busy" },
+      { icon: "⛵", text: "Across the sea", to: "overSea" },
+    ],
+  }),
+  overSea: (L) => ({
+    place: "india-shore", shot: "shoreside", shots: { shoreside: { pos: [0.9, 1.9, 3.2], look: [1.3, 0.8, -2.6] } }, age: "33 years old", cast: { you: grown(L, { mark: "thomas" }), ...CROWD([["i1", "woman", 1, "#e0902e"], ["i2", "man", 1, "#f4efe2"], ["i3", "boy", 0, "#5aa64e"]]) }, cues: [{ at: "Saint Thomas", you: "wave" }, { at: "Now", x0: "wave", x2: "wave" }],
+    say: "You sail far away, to a place where Saint Thomas the Apostle once told people about Jesus. Now it's your turn. They teach you their words, and you make some very funny mistakes!", page: "You crossed the sea to tell people about Jesus.", to: "busy",
+  }),
+  busy: (L) => { const left = VISITS.filter((v) => !L.visits.includes(v[2])); return {
+    place: "living-room", shot: "wide", age: "35 years old", cast: { you: grown(L, { mark: "mom-near" }) }, cues: [{ at: 0, you: left.length === 3 ? "think" : "stand" }],
+    say: left.length === 3 ? "Ring, ring! Knock, knock! Everyone needs you today. Who's first?" : left.length === 2 ? "Ring, ring! There's more to do. Who's next?" : "One more, and then supper!",
+    choices: left.map(([icon, text, to]) => ({ icon, text, set: (l) => { l.visits.push(to); }, to })),
+  }; },
+  visitSick: (L) => ({
+    ...(east(L) ? { place: "anointing-east", shot: "anointing", start: { light: "church.candles" }, cast: { you: inVestments(L, { mark: "priest-g", pose: "reach" }), m: who("sicklady", L.otherFam, "#5a4a7a", { mark: "sick", pose: "sit", sick: true }), k: who("woman", L.otherFam, "#2f6a8a", { mark: "kin-1", pose: "pray-standing" }) } }
+      : { place: "anointing-room", shot: "visit", cast: { you: grown(L, { mark: "priest-by", pose: "reach" }), m: who("sickman", L.otherFam, "#6a7a8a", { mark: "bed", sick: true }), k: who("woman", L.otherFam, "#2f6a8a", { mark: "far-side", pose: "pray-standing" }) } }), age: "35 years old",
+    say: "Somebody is very sick. You bring the holy oil, and you pray: Lord, make this person strong! And you stay for a while, because nobody likes to be sick alone.", page: "You prayed with the sick, and you stayed.", to: done(L),
+  }),
+  visitSorry: (L) => ({
+    ...(east(L) ? { place: "stole-confession", start: { light: "church.candles" } } : { place: "kneeling-confession" }), shot: "confession", age: "35 years old",
+    cast: { you: grown(L, { mark: "confessor", ...(east(L) ? {} : { pose: "sit" }) }), k: who("girl", L.otherFam, "#e8a83a", { mark: "penitent", pose: east(L) ? "pray-standing" : "kneel" }) }, cues: [{ at: "She", k: "stand" }],
+    say: "A girl tells God she's sorry, and you tell her: God forgives you! She skips all the way home. And you will never, ever tell anyone what she said.", page: "You told people that God forgives them.", to: done(L),
+  }),
+  visitClass: (L) => ({
+    place: "classroom", shot: "class", shots: LESSON, age: "35 years old", props: { board: { kit: "chalkboard", mark: "board", title: "Jesus Loves You" } }, cast: { you: grown(L, { mark: "host" }), ...CROWD([["kid", "boy", 3, "#5aa64e"], ["class-a", "girl", 0, "#f0b632"], ["class-b", "boy", 4, "#e8574a"]]) }, cues: [{ at: "One boy", x0: "wave" }, { at: "You say", you: "hold-wide" }],
+    say: "The children have a hundred questions. One boy asks: do you sleep in the church? You say: only during long meetings!", page: "You answered a hundred questions from the children.", to: done(L),
+  }),
+  myWork: (L) => ({
+    place: "living-room", shot: "wide", age: "40 years old", cast: { you: grown(L, { mark: "mom-near" }) }, cues: [{ at: "What", you: "think" }],
+    say: "A priest can have another job, too! The bishop asks: what would you like to do?",
+    choices: [
+      { icon: "🏥", text: "Hospital chaplain", to: "wards" },
+      L.roll % 2 ? { icon: "🎓", text: "Teach future priests", to: "teachPriests" } : { icon: "🏫", text: "Run a school", to: "runSchool" },
+      { icon: "🎖️", text: "Soldiers' chaplain", to: "camp" },
+      { icon: "🏛️", text: "Run for mayor!", reply: "Ha! A priest can't be the mayor. He belongs to everybody! What else?", cues: [{ at: 0, you: "hold-wide" }], stay: true },
+    ],
+  }),
+  wards: (L) => ({
+    place: "sick-visit", shot: "wide", age: "41 years old", cast: { you: grown(L, { mark: "visit" }), m: who("sickman", L.otherFam, "#6a7a8a", { mark: "bed" }) }, cues: [{ at: "pray", you: "bless" }],
+    say: "You work at the hospital now. You go from room to room, day and night. You listen, you tell a joke, and you pray. Nobody has to be alone!", page: "You were a priest and a hospital chaplain.", to: "priestSurprise",
+  }),
+  teachPriests: (L) => ({
+    place: "cloister-class", shot: "class", shots: CLOISTER, age: "41 years old", props: { board: { kit: "chalkboard", mark: "board", title: "Holy, Holy, Holy" } }, cast: { you: grown(L, { mark: "host" }), a: who("man", 2, "#3a4a6a", { mark: "kid" }), b: who("man", 0, "#5a5a5a", { mark: "class-a" }) }, cues: [{ at: 0, you: "point" }],
+    say: "You go back to the seminary, and now you're the teacher! Your students ask hard questions, and one of them falls asleep after lunch, just like you did.", page: "You were a priest, and you taught new priests.", to: "priestSurprise",
+  }),
+  runSchool: (L) => ({
+    place: "classroom", shot: "class", shots: LESSON, age: "41 years old", props: { board: { kit: "chalkboard", mark: "board", title: "Good Morning!" }, globe: { kit: "globe", mark: "table" } }, cast: { you: grown(L, { mark: "host" }), ...CROWD([["kid", "girl", 1, "#e88aa8"], ["class-a", "boy", 5, "#3f8fd0"], ["class-b", "girl", 6, "#f0b632"]]) }, cues: [{ at: "You know", you: "wave" }],
+    say: "You run the parish school! You know every child's name, you fix the squeaky door, and on Fridays you play goalie. They always win.", page: "You were a priest, and you ran a school.", to: "priestSurprise",
+  }),
+  camp: (L) => ({
+    place: "soldier-camp", shot: "wide", age: "41 years old", cast: { you: grown(L, { mark: "fire-l" }), p1: who("man", 0, "#5f6b3a", { mark: "pal-1", pose: "hands-back" }), p2: who("man", 4, "#5f6b3a", { mark: "pal-2", pose: "pray-standing" }) }, cues: [{ at: "You pray", you: "bless" }],
+    say: "You live with the soldiers, far from home. You don't carry a weapon. You pray with them, you listen, and you write to their moms.", page: "You were a priest, and you took care of soldiers.", to: "priestSurprise",
+  }),
+  priestSurprise: (L) => surpriseOf(L, 0)(L, "letter", "44 years old"),
+  letter: (L) => ({
+    place: "living-room", shot: "wide", age: "50 years old", cast: { you: grown(L, { mark: "mom-near" }) }, cues: [{ at: "It's from", you: "hold-one" }, { at: "You're", you: "think" }],
+    say: "A letter! It's from the Pope! He asks you to be a bishop, and take care of a hundred churches. You're the one he picked!",
+    choices: [
+      { icon: "🙌", text: "Say yes", reply: "Yes! Your knees are shaking, but you say yes.", cues: [{ at: 0, you: "hold-wide" }], to: "bishop" },
+      { icon: "🙏", text: "Pray about it first", reply: "You pray all night. In the morning your heart is quiet, and you say yes.", cues: [{ at: 0, you: { pose: "pray-standing", head: "down" } }], to: "bishop" },
+      { icon: "😨", text: "Say: I'm scared", reply: "So was Moses! And God went with him. God will go with you, too. So you say yes.", cues: [{ at: 0, you: { head: "down" } }, { at: "God will", you: { head: "ahead" } }], to: "bishop" },
+    ],
+  }),
+  bishop: (L) => ({
+    place: east(L) ? "ordination-east" : "ordination-west", shot: "hands", age: "51 years old", cast: { you: inVestments(L, { mark: "ordinand", pose: "kneel" }), b: who(east(L) ? "ebishop" : "bishop", L.priestFam, "#f4f1e8", { mark: "bishop-o" }), b2: who(east(L) ? "ebishopday" : "bishopday", L.otherFam, null, { mark: "deacon-o", pose: "pray-standing" }), k: who("girl", 1, "#e88aa8", { mark: "kin-l" }) }, ...(east(L) ? { start: { light: "church.candles" } } : {}), cues: [{ at: "Now", k: "wave" }],
+    say: "Bishops lay their hands on your head, just like the apostles did long ago. Now you are a bishop! One bishop after another, all the way back to the apostles.", page: "You became a bishop.", set: (l) => { l.rank = "bishop"; }, to: "shepherd",
+  }),
+  shepherd: (L) => ({
+    place: "mercy-street", shot: "wide", age: "53 years old", cast: { you: grown(L, { mark: "giver" }), m: who("oldman", L.otherFam, "#8a7a5e", { mark: "man" }), n: who("nun", 4, null, { mark: "server" }) }, cues: [{ at: "What", you: "think" }],
+    say: "A bishop is a shepherd, and you have so many sheep! What do you take care of first?",
+    choices: [
+      { icon: "🍲", text: "The hungry", reply: "You put on an apron and stir the soup yourself. You're a bishop, and you're good at soup!", cues: [{ at: 0, camera: "give", holds: { soup: "you" }, you: "hold-low" }], page: "You were a bishop, and you served the soup.", to: "bishopSurprise" },
+      { icon: "🚗", text: "Every church, one by one", reply: "A hundred churches, and every single one gives you cake.", cues: [{ at: 0, you: "wave", m: "wave" }], page: "You visited a hundred churches.", to: "bishopSurprise" },
+      { icon: "🏫", text: "The schools", reply: "The children teach you a dance, and you do it. Everyone will remember that forever!", cues: [{ at: 0, you: "hold-wide", n: "wave" }], page: "You were a bishop, and you danced with the children.", to: "bishopSurprise" },
+    ],
+  }),
+  bishopSurprise: (L) => surpriseOf(L, 1)(L, L.roll % 2 ? "cardinal" : "old", "58 years old"),
+  cardinal: (L) => ({
+    place: "rome-square", shot: "wide", age: "64 years old", cast: { p: who("pope", L.priestFam, null, { mark: "pope", hair: "#d8d8d8" }), you: who(east(L) ? "ebishopday" : "cardinal", L.fam, null, { mark: "w1", hair: "#9a948a" }), ...CROWD([["e1", "cardinal", 0, null], ["w2", "cardinal", 3, null], ["e2", "ebishopday", 2, null], ["e3", "bishopday", 5, null]]) }, cues: [{ at: 0, p: "wave" }],
+    say: "The Pope calls you to Rome! He makes you a cardinal, to help him care for the whole Church. What will you do?",
+    choices: [
+      { icon: "🌍", text: "Go and help him", reply: "He asks you a lot of questions, and you always tell him the truth. That's a good helper!", cues: [{ at: 0, p: { head: "right" }, you: { head: "left" } }], page: "You became a cardinal, and you helped the Pope.", set: (l) => { l.rank = "cardinal"; }, to: "vote" },
+      { icon: "🍲", text: "Stay close to the poor", reply: "The Pope is so glad. That's what he wanted most! And he still calls you for advice.", cues: [{ at: 0, p: "wave", you: "wave" }], page: "You became a cardinal, and you stayed close to the poor.", set: (l) => { l.rank = "cardinal"; }, to: "vote" },
+    ],
+  }),
+  vote: (L) => ({
+    place: "ordination-west", shot: "three", age: "70 years old", marks: { v0: [-1.15, -0.3, 0.25], v1: [0.05, -0.1, 0], v2: [1.3, -0.3, -0.25] }, cast: { a: who("cardinal", 0, null, { mark: "v0", pose: "pray-standing" }), you: grown(L, { mark: "v1", pose: "pray-standing", hair: "#c8c4bc" }), c: who("cardinal", 3, null, { mark: "v2", pose: "pray-standing" }) }, cues: [{ at: "They", a: { head: "down" }, c: { head: "down" } }],
+    say: "The Pope has died, and gone home to God. The cardinals lock the doors. They pray, and they vote for a new Pope. Look, white smoke! Who is it?", to: L.roll % 20 === 1 ? "pope" : "newPope",
+  }),
+  newPope: (L) => ({
+    place: "rome-square", shot: "wide", age: "70 years old", cast: { p: who("pope", L.otherFam, null, { mark: "pope", hair: "#9a948a" }), you: grown(L, { mark: "w1", hair: "#c8c4bc" }), ...CROWD([["e1", "cardinal", 0, null], ["w2", "cardinal", 3, null], ["e2", "ebishopday", 2, null], ["e3", "bishopday", 5, null]]) }, cues: [{ at: 0, p: "wave" }],
+    say: "It's your friend! He looks very surprised. The whole square is cheering! What do you do?",
+    choices: [
+      { icon: "🎉", text: "Cheer the loudest", reply: "Hooray! You cheer so loud that you lose your hat.", cues: [{ at: 0, you: "hold-wide", x0: "wave", x1: "wave" }], page: "You helped choose a Pope, and you cheered the loudest.", to: "old" },
+      { icon: "🤝", text: "Promise to help him", reply: "You whisper: I'll pray for you every day. And you do.", cues: [{ at: 0, you: "pray-standing", p: { head: "right" } }], page: "You helped choose a Pope, and you prayed for him every day.", to: "old" },
+    ],
+  }),
+  pope: (L) => ({
+    place: "ordination-west", shot: "three", age: "70 years old", marks: { v0: [-1.15, -0.3, 0.25], v1: [0.05, -0.1, 0], v2: [1.3, -0.3, -0.25] }, cast: { a: who("cardinal", 0, null, { mark: "v0" }), you: grown(L, { mark: "v1", hair: "#c8c4bc" }), c: who("cardinal", 3, null, { mark: "v2" }) }, cues: [{ at: 0, a: { head: "right" }, c: { head: "left" } }, { at: "Will", you: "think" }],
+    say: "Everyone turns and looks at... you! They voted for you to be the Pope! Will you say yes?",
+    choices: [
+      { icon: "🙏", text: "Yes, with God's help", reply: "Your voice is very small, but God hears it.", cues: [{ at: 0, you: "pray-standing" }], set: (l) => { l.rank = "pope"; }, to: "popeName" },
+      { icon: "🙇", text: "No, please choose another", reply: "They understand. They pray, and they vote again.", cues: [{ at: 0, you: { head: "down" } }], page: "The cardinals chose you to be Pope, and you said: please, choose another.", to: "newPope" },
+    ],
+  }),
+  popeName: (L) => ({
+    place: "rome-square", shot: "wide", age: "70 years old", cast: { you: who("pope", L.fam, null, { mark: "pope", hair: "#c8c4bc" }), ...CROWD([["w1", "cardinal", 6, null], ["e1", "cardinal", 0, null], ["w2", "cardinal", 3, null], ["e2", "ebishopday", 2, null], ["e3", "bishopday", 5, null]]) }, cues: [{ at: 0, you: "wave" }],
+    say: "You're the Pope! You wave to the whole world, and the whole world waves back. A Pope picks a new name. What's yours?",
+    choices: ["John", "Gregory", "Benedict"].map((name) => ({ icon: { John: "🦅", Gregory: "🎵", Benedict: "📖" }[name], text: name, reply: `Pope ${name}! You go home and call your sister. She says: don't forget to eat.`, cues: [{ at: 0, x0: "wave", x1: "wave" }], page: `You were the Pope! They called you Pope ${name}.`, set: (l) => { l.popeName = name; }, to: "old" })),
+  }),
 
   // ═════════ the end, which is a beginning ═════════
   old: (L) => ({
-    place: "living-room", shot: "wide", age: "80 years old", cast: { you: old(L, { mark: "sofa-l", pose: "sit" }), ...(L.married ? { love: oldLove(L, { mark: "sofa-r", pose: "sit" }), g1: who(L.kidSex[1], kidLook(L, 0), "#e88aa8", { mark: "leo" }), g2: who(L.kidSex[0], kidLook(L, 1), "#5aa64e", { mark: "play" }) } : {}) }, cues: [{ at: "you look", you: { head: "left" } }],
+    place: "living-room", shot: "wide", age: "80 years old", cast: { you: old(L, { mark: "sofa-l", pose: "sit" }), ...(L.given ? { g1: who("girl", 1, "#e88aa8", { mark: "leo" }), g2: who("boy", 4, "#5aa64e", { mark: "play" }) } : L.married ? { love: oldLove(L, { mark: "sofa-r", pose: "sit" }), g1: who(L.kidSex[1], kidLook(L, 0), "#e88aa8", { mark: "leo" }), g2: who(L.kidSex[0], kidLook(L, 1), "#5aa64e", { mark: "play" }) } : {}) }, cues: [{ at: "you look", you: { head: "left" } }],
     say: "You're old now, and your hair is white. You open your picture book, and you look back at your whole life.", book: true,
     choices: [{ icon: "📖", text: "Open the book", book: true, to: "heaven" }],
   }),
@@ -385,7 +560,7 @@ export const SCENES = {
     say: "Every road was meant to lead here: home to God. Look who's waiting for you! Well done, good and faithful servant.", end: true,
     choices: [
       { icon: "🔁", text: "Live another life", again: true },
-      { icon: "🎬", text: "Watch the marriage lesson", link: "./#/lesson/what-is-marriage-3d" },
+      L.given ? { icon: "🎬", text: "Watch: bishops and priests", link: "./#/lesson/what-is-holy-orders-3d" } : { icon: "🎬", text: "Watch the marriage lesson", link: "./#/lesson/what-is-marriage-3d" },
       { icon: "🎮", text: "More games", link: "/games/" },
     ],
   }),
@@ -432,9 +607,11 @@ const sickroom = (L, job) => workScene(L, {
 
 // ───────── surprises: any life gets two ─────────
 const surprise = (o, to) => ({ ...o, surprise: true, choices: o.choices.map((c) => ({ ...c, to })) });
+/** A priest has no family to move house with, and at Easter he blesses the baskets himself. */
+const surpriseOf = (L, i) => { const s = L.surprises[i]; return !L.given ? SURPRISES[s] : s === "call" ? SURPRISES[L.surprises.includes("river") ? "hungry" : "river"] : s === "easter" ? SURPRISES.blessing : SURPRISES[s]; };
 const SURPRISES = {
   hungry: (L, to, age) => surprise({
-    place: "mercy-street", shot: "wide", age, marks: { coat: [0, 9, 0] }, cast: { you: grown(L, { mark: "giver" }), m: who("oldman", L.otherFam, "#8a7a5e", { mark: "man", eyes: "sad" }), love: love(L, { mark: "server" }) }, props: { coat2: { kit: "warm-coat", mark: "coat", hidden: true } },
+    place: "mercy-street", shot: "wide", age, marks: { coat: [0, 9, 0] }, cast: { you: grown(L, { mark: "giver" }), m: who("oldman", L.otherFam, "#8a7a5e", { mark: "man", eyes: "sad" }), love: beside(L, { mark: "server" }) }, props: { coat2: { kit: "warm-coat", mark: "coat", hidden: true } },
     say: "Surprise! It's snowing, and somebody is cold and hungry, right on your street. What do you do?",
     choices: [{ icon: "🍲", text: "Give him soup", reply: "Two bowls! And he tells you the funniest story you ever heard.", cues: [{ at: 0, camera: "give", holds: { soup: "you" }, you: "hold-low", m: { eyes: "normal" } }], page: "You shared your soup with a stranger." }, { icon: "🧥", text: "Give him your coat", reply: "It fits him perfectly! You run home fast. Brrr!", cues: [{ at: 0, camera: "give", show: "coat2", holds: { coat2: "you" }, you: "hold-out", m: { eyes: "normal" } }], page: "You gave away your warm coat." }, { icon: "🛏️", text: "Give him a bed", reply: "He sleeps warm tonight, in your house. Jesus said: I was a stranger, and you welcomed me.", cues: [{ at: 0, you: "wave", m: { eyes: "normal" } }], page: "You gave a stranger a warm bed." }],
   }, to),
@@ -453,6 +630,11 @@ const SURPRISES = {
     place: "basket-blessing", shot: "wide", age, props: { "church-k": { kit: "open-church", model: "church-byzantine", mark: "church" } }, cast: { pr: who(east(L) ? "epriest" : "priest", L.priestFam, "#f4f1e8", { mark: "priest-k" }), you: grown(L, { mark: "k2" }), k1: kid(L, 0, { mark: "k1" }), love: love(L, { mark: "k4" }), k3: kid(L, 1, { mark: "k3" }), gm: who("oldwoman", 5, "#5a4a7a", { mark: "k5" }) }, start: { light: "baskets.water" },
     say: "Surprise! It's Easter! Christ is risen! What do you put in your basket to be blessed?",
     choices: [{ icon: "🥚", text: "Red eggs", reply: "Crack! You tap eggs with everybody, and yours wins!", cues: [{ at: 0, camera: "basket", light: "baskets.egg" }], page: "Christ is risen! Your red egg won." }, { icon: "🍞", text: "Sweet Easter bread", reply: "It's as tall as a hat, and it's gone in five minutes.", cues: [{ at: 0, camera: "basket" }], page: "Christ is risen! You baked Easter bread." }, { icon: "🧈", text: "A lamb made of butter", reply: "It has little pepper eyes, and nobody wants to be the first to cut it.", cues: [{ at: 0, k1: "wave", k3: "wave" }], page: "Christ is risen! You made a butter lamb." }],
+  }, to),
+  blessing: (L, to, age) => surprise({
+    place: "basket-blessing", shot: "wide", age, props: { "church-k": { kit: "open-church", model: "church-byzantine", mark: "church" } }, cast: { you: inVestments(L, { mark: "priest-k" }), k1: who("boy", 3, "#f0b632", { mark: "k1" }), a: who("woman", 1, "#3f8a7a", { mark: "k2" }), k3: who("girl", 4, "#e88aa8", { mark: "k3" }), b: who("beard", 6, "#6a5a4a", { mark: "k4" }), gm: who("oldwoman", 5, "#5a4a7a", { mark: "k5" }) }, start: { light: "baskets.water" },
+    say: "Surprise! It's Easter! Christ is risen! Everyone brings a basket for you to bless. What do you do?",
+    choices: [{ icon: "💦", text: "Splash everybody!", reply: "Holy water everywhere! The children laugh, and so do the grandmas.", cues: [{ at: 0, k1: "wave", k3: "wave", gm: "wave" }], page: "Christ is risen! You blessed every basket, and splashed everybody." }, { icon: "🥚", text: "Tap a red egg", reply: "Crack! You tap eggs with a little boy, and he wins!", cues: [{ at: 0, camera: "basket", light: "baskets.egg" }], page: "Christ is risen! A little boy cracked your red egg." }, { icon: "🍞", text: "Taste the Easter bread", reply: "Just one bite from each basket. There are forty baskets. Oh, my!", cues: [{ at: 0, camera: "basket" }], page: "Christ is risen! You tasted forty kinds of bread." }],
   }, to),
   call: (L, to, age) => surprise({
     place: "living-room", shot: "wide", age, marks: { me: [0.62, -0.5, 0.2] }, cast: { you: working(L, { mark: "me", pose: "think" }), love: love(L, { mark: "mom" }), k1: kid(L, 0, { mark: "sofa-l", pose: "sit" }), k2: kid(L, 1, { mark: "sofa-r", pose: "sit" }) },

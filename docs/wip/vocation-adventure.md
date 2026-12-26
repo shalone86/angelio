@@ -1,9 +1,11 @@
 # Which Way, Lord? The vocation adventure (his wife's idea, Dec 26, 2026)
 
-> **Status (Dec 26, 2026):** the first part plays from baby to Heaven (Growing Up, jobs, Marriage, surprises, the picture book) on this branch, not live.
+> **Status (Dec 26, 2026):** Growing Up, jobs, Marriage, surprises and the picture book are released on main (his yes, Dec 26). **The priest's road** (seminary, ordination, why only men,
+> three visits, a second job, bishop, cardinal, very rarely Pope) is built on `claude/festive-bell-lc398m`, not on main: it waits for his yes.
 > Page: `apps/watch/public/which-way/` (angelio.org/watch/which-way/); story `js/which-way/story.js`; people `people.js`; data `node tools/which-way-build.mjs`; new places `workshop/three/kits/life-road.js`.
-> Every scene looked at, on phone, tablet and TV sizes; tests in `hub/test/which-way.test.js`; cards in Games and on Watch & Sing's home page; works offline.
-> **Next step:** his yes, then it goes live. Then the other roads (priest, monk or sister, single life), one at a time.
+> **Next step:** show him the priest's road, then monk / nun / sister, then single life. At ship time bump Watch and hub sw.js past what main has.
+>
+> ![The priest's road](../img/which-way-priest.jpg)
 >
 > ![Which Way, Lord?](../img/which-way.jpg)
 
