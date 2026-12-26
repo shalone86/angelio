@@ -14,11 +14,12 @@ const BODY = {
   oldman: ["old-man", "old-man-idle"], oldwoman: ["woman", "old-woman-idle"], sickman: ["man", "old-man-lying"], kneelman: ["man", "man-kneel-forward"], lying: ["man-beard", "man-beard-asleep"],
   priest: ["man", "priest-mass-idle"], epriest: ["man-beard", "east-priest-phelonion-idle"], father: ["man", "priest-idle"], efather: ["man-beard", "east-priest-idle"], bishop: ["man", "bishop-mass-ordain"], ebishop: ["man-beard", "east-bishop-liturgy-ordain"],
   deacon: ["man", "deacon-idle"], nun: ["woman", "nun-idle"], jesus: ["man-beard", "jesus-risen-orans"],
+  bishopday: ["man", "bishop-idle"], ebishopday: ["man-beard", "east-bishop-idle"], cardinal: ["man", "cardinal-idle"], pope: ["man", "pope-idle"], sicklady: ["woman", "old-woman-idle"], mother: ["woman", "mary-idle"], clare: ["woman", "saint-clare-idle"], macrina: ["woman", "saint-macrina-idle"], elizabeth: ["woman", "elizabeth-idle"], peter: ["man", "peter-fisherman-idle"], john: ["man", "john-fisherman-idle"], apostle: ["man-beard", "joseph-idle"],
 };
-const GRAY = { oldman: "#d8d4cc", oldwoman: "#d8d4cc", sickman: "#d8d0c4" };
+const GRAY = { oldman: "#d8d4cc", oldwoman: "#d8d4cc", sickman: "#d8d0c4", sicklady: "#d8d4cc" };
 /** Somebody for a scene: `who(kind, family, cloth, { mark, pose, … })`. */
 export function who(kind, fam, cloth, more = {}) {
-  const [body, figure] = BODY[kind], f = typeof fam === "number" ? FAMILIES[fam] : fam, dress = /woman|girl|bride|nun/.test(kind);
+  const [body, figure] = BODY[kind], f = typeof fam === "number" ? FAMILIES[fam] : fam, dress = /woman|girl|bride|nun|lady/.test(kind);
   const look = { hair: GRAY[kind] ?? more.hair ?? f.hair, eyes: EYES, skin: f.skin, ...(cloth ? { [dress ? "dress" : /priest|bishop/.test(kind) ? "chasuble" : "shirt"]: cloth } : {}), belt: more.belt ?? "#4a2c1a", shoes: more.shoes ?? "#3a2a20" };
   const recolor = kind === "epriest" ? { "#000011": "hair", "#ffff33": "#d4a436" } : kind === "priest" ? { "#3399cc": "skin", "#ffff33": "#d4a436", "#ffff00": "#e8c050" } : kind === "bride" ? { "#f4efe6": "#ffffff" } : { "#3399cc": "skin", ...(kind === "efather" ? { "#ffff33": "#000011", "#eeeeee": "#000011", "#ffcc66": "#000011" } : {}) };
   const { hair: _h, belt: _b, shoes: _s, ...rest } = more;
