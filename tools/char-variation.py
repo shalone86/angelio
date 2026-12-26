@@ -3848,7 +3848,7 @@ MAKERS["saint-seton-lying"] = lambda: lying(seton)
 
 
 def gianna(kind="coat"):
-    """St. Gianna Beretta Molla, a doctor for children: her brown hair short, a white doctor's coat over a blue dress with a stethoscope.
+    """St. Gianna Beretta Molla, a doctor for children: her brown hair to her chin, a white doctor's coat over a blue dress with a stethoscope.
     kind "dress": at home in a green dress with white dots; "ski": a red sweater with a white stripe, dark trousers, on long skis."""
     h, k, p, fs = read("woman-idle")
     out = []
@@ -3856,7 +3856,7 @@ def gianna(kind="coat"):
         top, _ = head_at(f); v = {}
         for x, y, z, c in f:
             if c == INSIDE: continue
-            if c == HAIR and (z < top - 3 or x < 1 or x > 5): continue       # short hair
+            if c == HAIR and z < top - 4: continue       # to her chin
             v[(x, y, z)] = c
         body = [q for q, c in v.items() if c in (DRESS, BELT)]; hi, lo = max(z for _, _, z in body), min(z for _, _, z in body)
         fy = {}

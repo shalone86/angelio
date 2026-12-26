@@ -177,7 +177,14 @@ Figures: `saint-lwanga-idle`, `king-mwanga-idle`, `saint-alphonsa-idle`, `saint-
 - Lwanga: what else the king wanted of the boys is not said (only a note for grown-ups in the sources). The sources give Kizito's age as 13, 14 or 15, so no number is said. The Anglican martyrs are named.
 - Alphonsa: the burn she gave her own foot is left out. The sources differ on the day of her First Communion, so only the year is said.
 - Seton died at 46 of the same sickness as her husband; not old, and not a martyr.
-- Status: drafts, waiting for his review. Next: Rafqa, Gianna Molla, Ignatius Maloyan.
+- Status: Lwanga is approved (Dec 26, 2026). Alphonsa and Seton: his notes are done, waiting for his second look.
+- Baptism water pours three times, once for each Person, and runs over the head; music notes float when people sing.
+- A speech bubble shows by itself over a speaker only when a visible cast key is the voice name, starts with `<voice>-`, or ends with `-<voice>`. Live lessons still missing it: Elizabeth, Nerses, Sergius, Martin (the townspeople), Dunstan (the king on his horse), Josaphat, Bakhita, Mariam, Carlo.
+
+## Saints of the Whole World, last three: Rafqa, Gianna Molla, Ignatius Maloyan (drafted Dec 26, 2026)
+Kit: `three/kits/whole-world-4.js`. Figures: `saint-rafqa-*`, `saint-gianna-*`, `saint-maloyan-idle`.
+- Maloyan: the lesson says plainly and gently that he was shot; the Armenian Genocide is named only in the note for grown-ups.
+- Status: drafts, lessons not in the repo yet. After these: the parties for Teachers and Knights and for the Whole World, each with its own new song.
 
 ### To do: sick people look sick (told by Kids Catechism 1, Dec 26, 2026)
 He picked "Dizzy" (green face, sleepy eyes, a green swirl). `sick: true` on a cast entry or a cue; it fades on `heal: true` or `sick: false`; normal eyes, not sad ones. It is in core.js on `claude/middle-next` (fc39b9809). **Wait until that is on main**, then add it to: saints 05 Martha (Lazarus); knights 01 Clare, 03 Elizabeth, 04 Nerses; martyrs 03 Lucy (her mother); teachers 01 Brigid, 02 Macrina, 04 Chrysostom; world 04 Mariam, 05 Carlo, 06 Charbel, and the drafts 08 Alphonsa and 09 Seton (William and Mother Seton).
