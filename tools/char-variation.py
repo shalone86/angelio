@@ -3742,6 +3742,24 @@ def princess_anna():
 MAKERS.update({"rastislav-idle": rastislav, "princess-anna-idle": princess_anna, "monk-orthodox-lying": lambda: lying(lambda: monk(*MONKS["monk-orthodox-idle"])),
                "monk-white-lying": lambda: lying(lambda: monk(*MONKS["monk-white-idle"]))})   # Saint Dominic, sick in his bed
 
+def charbel():
+    """St. Charbel of Lebanon: a Maronite monk in black, his hood up over his head with a soft point behind; the beard stays a marker (brown when young, white when old)."""
+    h, k, p, fs = monk("#1c1c22", None, "#3a3a44", True)
+    out = []
+    for f in fs:
+        top = max(z for _, _, z, _ in f); eye = max(z for _, _, z, c in f if c == "#0066ff"); fy = min(y for _, y, _, c in f if c == "#0066ff")
+        xs = [x for x, _, z, _ in f if z == eye]; lo, hi = min(xs), max(xs)
+        g = [(x, y, z, "#26262e" if (c == HAIR and (z > eye or y > fy)) or (z >= eye and x in (lo, hi)) else c) for x, y, z, c in f]
+        have = {v[:3] for v in g}; ys = [y for _, y, z, _ in g if z == top]; cx = (lo + hi) // 2
+        g += [(x, y, z, "#26262e") for x, y, z in [(lo, fy, eye + 1), (hi, fy, eye + 1), (lo, fy + 1, eye + 1), (hi, fy + 1, eye + 1), (cx, max(ys) + 1, top), (cx - 1, max(ys) + 1, top - 1), (cx, max(ys) + 1, top - 1), (cx + 1, max(ys) + 1, top - 1)] if (x, y, z) not in have]
+        out.append(g)
+    return h, k, p, out
+
+
+MAKERS.update({"saint-charbel-idle": charbel, "saint-mariam-idle": lambda: nun("#efe9dc", "#e2d9c6", "#6a4630", "#4a2c1a"),   # St. Mariam of Bethlehem: a Carmelite lay sister, brown habit, white veil
+               "saint-carlo-lying": lambda: lying(MAKERS["saint-carlo-idle"])})   # St. Carlo in his hospital bed
+
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

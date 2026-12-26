@@ -14,7 +14,7 @@ kicker: Teachers, Monks and Missionaries · Saint 2
 voice:
   speaker: "qwen:women-saints"
   speed: 0.95
-  respell: { Macrina: Makreena, "Macrina's": Makreenas }
+  respell: { Macrina: Makreena, "Macrina's": Makreenas, "379": three seventy nine }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     macrina: { speaker: "qwen:mary-magdalene", speed: 0.93 }
 music:
@@ -163,7 +163,7 @@ sections:
   # 4. The lamp in the evening
   - id: lead-4
     say: >-
-      Her sisters! Many years later, Macrina became very sick. Her brother Gregory came to see her. He was a bishop now. Gregory was sad, but Macrina was not afraid. She talked to Jesus, and she said,
+      Her sisters! Many years later, in the year 379, Macrina became very sick. Her brother Gregory came to see her. He was a bishop now. Gregory was sad, but Macrina was not afraid. She talked to Jesus, and she said,
     cues:
       - { at: 0, go: evening, camera: wide, gregory: hands-back, sis-v: pray-standing, sis-w: hands-back }
       - { at: Gregory was sad, camera: near, gregory: { pose: stand, eyes: sad } }

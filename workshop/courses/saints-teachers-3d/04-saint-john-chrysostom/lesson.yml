@@ -13,7 +13,7 @@ kicker: Teachers, Monks and Missionaries · Saint 4
 voice:
   speaker: "qwen:women-saints"
   speed: 0.95
-  respell: { Chrysostom: Krisostom, Anthusa: Anthoosa }
+  respell: { Chrysostom: Krisostom, Anthusa: Anthoosa, "350": three fifty, "397": three ninety seven }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     john: { speaker: "qwen:saint-andrew", speed: 0.92 }
     empress: { speaker: "qwen:mary-magdalene", speed: 1.0 }
@@ -101,7 +101,7 @@ sections:
   # 1. A mother and her son
   - id: lead-1
     say: >-
-      Long ago, in the city of Antioch, there lived a boy named John. His father died when John was only a baby. But his mother, Anthusa, loved him very much. She taught John to love God. And she sent him to the best schools in the city!
+      Long ago, around the year 350, in the city of Antioch, there lived a boy named John. His father died when John was only a baby. But his mother, Anthusa, loved him very much. She taught John to love God. And she sent him to the best schools in the city!
     cues:
       - { at: 0, camera: wide, card: none, anthusa: hands-back }
       - { at: But his mother, camera: near, anthusa: hold-out, john: hands-back }
@@ -144,7 +144,7 @@ sections:
   # 3. The hospital
   - id: lead-3
     say: >-
-      Golden mouth! Then John became the bishop of a great city by the sea. It was called Constantinople. The bishop there had a lot of money. He could live like a rich man! But John lived a simple life, and he saved the money. Do you know what he did with it? He built a big hospital, for people who were sick!
+      Golden mouth! Then, in the year 397, John became the bishop of a great city by the sea. It was called Constantinople. The bishop there had a lot of money. He could live like a rich man! But John lived a simple life, and he saved the money. Do you know what he did with it? He built a big hospital, for people who were sick!
     cues:
       - { at: 0, go: hospital, camera: wide, grand: stand, wife: hands-back }
       - { at: The bishop there, camera: near, john-s: hold-wide }
