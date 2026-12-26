@@ -1,7 +1,7 @@
 # The Middle Ages, lesson 8 (Dec 2026). Home base is Grandpa's study. It cuts away to Monte Cassino, the tower where his brothers locked him in, the castle wall by night, Albert's school, his study, a chapel in Naples, heaven, and a church today. Computer voices.
 title: "Saint Thomas Aquinas"
 slug: saint-thomas-aquinas
-status: reviewed
+status: draft
 course: history-middle-3d
 number: 8
 excerpt: >-
@@ -95,7 +95,7 @@ stage:
       set: martyrs-heaven
       cast:
         jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        thomas-h: { body: man, figure: monk-white-idle, tonsure: crown, mark: martyr, halo: add, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        thomas-h: { body: man, figure: monk-white-idle, tonsure: crown, mark: martyr, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
         dominic-h: { body: man, figure: monk-white-idle, tonsure: crown, mark: h1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
