@@ -1142,13 +1142,14 @@
    *  null when his eyes can't be told apart (no eye color given, or it is used for much more than two eyes). */
   /** What hangs from the head below the neck: the two locks before the shoulders, long hair or a veil down the back. It turns with the
    *  head as one piece (his pick on the hair and veil page, Dec 25: the ends stayed on the body while the head turned). A block belongs
-   *  only when it has the color of the head right above it, so a sleeve held in front or a cape stays on the body. */
+   *  only when it has the color of the head right above it, so a sleeve held in front or a cape stays on the body. A gold hem right
+   *  under a lock goes with it (the Virgin Mary's veil: his note, Dec 26). */
   function hanging(head, body, neck, big, eyeCells, skinCols) {
     const low = (c) => String(c[3]).toLowerCase(), key = (x, y, z) => x + "," + y + "," + z, ex = eyeCells.map((c) => c[0]), cx = (Math.min(...ex) + Math.max(...ex)) / 2, front = Math.max(...eyeCells.map((c) => c[2]));
     const no = new Set([...skinCols, low(eyeCells[0]), HALO]), hair = (c) => !no.has(low(c)) && !shineOf(c);
-    const may = new Map(body.filter((c) => hair(c) && c[1] <= neck && c[1] > neck - 2 * big && ((c[2] > front - 0.1 && c[2] < front + 0.9 * big && Math.abs(c[0] - cx) > 1.6 * big && Math.abs(c[0] - cx) < 3.6 * big) || c[2] <= front - 2.9 * big)).map((c) => [key(c[0], c[1], c[2]), c]));
+    const hem = (c) => low(c) === HALO, may = new Map(body.filter((c) => (hair(c) || hem(c)) && c[1] <= neck && c[1] > neck - 2 * big && ((c[2] > front - 0.1 && c[2] < front + 0.9 * big && Math.abs(c[0] - cx) > 1.6 * big && Math.abs(c[0] - cx) < 3.6 * big) || c[2] <= front - 2.9 * big)).map((c) => [key(c[0], c[1], c[2]), c]));
     const got = new Set(), todo = head.filter(hair);
-    while (todo.length) { const c = todo.pop(); for (const [a, b, d] of [[1, 0, 0], [-1, 0, 0], [0, -1, 0], [0, 0, -1], [0, 0, 1], [0, -1, -1], [1, -1, 0], [-1, -1, 0]]) { const n = may.get(key(c[0] + a, c[1] + b, c[2] + d)); if (n && !got.has(n) && low(n) === low(c)) { got.add(n); todo.push(n); } } }
+    while (todo.length) { const c = todo.pop(); for (const [a, b, d] of [[1, 0, 0], [-1, 0, 0], [0, -1, 0], [0, 0, -1], [0, 0, 1], [0, -1, -1], [1, -1, 0], [-1, -1, 0]]) { const n = may.get(key(c[0] + a, c[1] + b, c[2] + d)); if (!n || got.has(n)) continue; if (low(n) === low(c)) { got.add(n); todo.push(n); } else if (hem(n) && a === 0 && b === -1 && d === 0) for (let m = n; m && hem(m); m = may.get(key(m[0], m[1] - 1, m[2]))) got.add(m); } }
     return got;
   }
   function splitHead(cells, eyes, big = 1, hair = null) {
@@ -1504,7 +1505,8 @@
           const k = sadNow ? 0.24 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.x = (e.x0 + 0.72 * e.w) * V; e.shine.position.y = (e.y0 + (sadNow ? 0.6 : 0.74) * e.h) * V;
         }
         const big = mode === "wide";
-        if (!!e.big !== big) { e.big = big; e.wide.visible = big; const k = big ? 0.42 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.y = (e.y0 + (big ? 1.02 : 0.74) * e.h) * V; }
+        if (!!e.big !== big) { e.big = big; e.wide.visible = big; e.shine.visible = !shut;   // a blink right then had hidden the shine, and nothing brought it back (his note on Saint Maximilian, Dec 26)
+          const k = big ? 0.42 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.y = (e.y0 + (big ? 1.02 : 0.74) * e.h) * V; }
         if (e.tear) { e.tear.visible = sadNow && !mad; if (sadNow && !mad) { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
       }
     }
@@ -2649,5 +2651,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal };
 })(typeof window !== "undefined" ? window : globalThis);

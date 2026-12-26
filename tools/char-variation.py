@@ -1686,7 +1686,7 @@ def saints_match_extra(kind):
         return h, k, p, put_hat(_with_old_head(fs), "zucchetto-white")
     if kind == "kolbe":
         h, k, p, fs = monk("#1c1c22", "#1c1c22", "#f4f1e8")
-        return h, k, p, _add_prop(fs, lambda f: {(3, 2, 1): "#74b9ff", (3, 3, 2): "#74b9ff"})
+        return h, k, p, _add_prop(fs, lambda f: {(3, 3, 1): "#74b9ff", (3, 3, 2): "#74b9ff"})
     if kind == "therese":
         h, k, p, fs = nun("#eeeeee", "#111111", "#5a3b26", "#4a2c1a")
         def carmel(f):

@@ -334,3 +334,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A cloud farther than the camera reaches (40 steps) used to be cut away without a word. Clouds now show at any distance; other far things still need `far:` on the set.
 - **Birds that walk move their feet** (party, Dec 26): geese, ducks and hens step in turn and waddle (`animal` in `core.js` finds their shins). Look at the feet of anything that crosses the picture.
 - **A big instrument stands on the ground**: the player sways, the harp doesn't. Give its ground height as the fourth value in a party's `held` (`kits/party.js`).
+- Name a famous war and its armies in plain words (World War Two and the Nazis, the Hundred Years' War and the English, the Battle of the Milvian Bridge): older kids need the frame of reference. No long details (Dec 26).
+- A quote of two sentences names both starts in `voices:`; a sentence without its own voice is read by the narrator.
+- A figure's painted marks (a stole, a scapular, a badge) lie flat: no single block sticks out in front of the chest.

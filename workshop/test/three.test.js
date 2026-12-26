@@ -125,6 +125,14 @@ test("metal shines only in its own colors, and every weapon can be carried", () 
   }
 });
 
+test("the gold hem of the Virgin Mary's veil turns with her head", needsYaml, async () => {
+  const { figureCells } = await import("../scripts/three.mjs"), { splitHead } = loadCore(), eyes = "#2a1a10", gold = (c) => String(c[3]).toLowerCase() === "#ffd75e";
+  for (const s of ["mary-idle", "mary-pray", "mary-kneel", "mary-walk"]) for (const f of figureCells(s, { eyes }) ?? []) {
+    const { head, neck } = splitHead(f, eyes, 1), locks = head.filter((c) => gold(c) && c[1] <= neck);
+    assert.equal(locks.length, 2, s);
+  }
+});
+
 test("clothes hold still when somebody bobs: his second idle frame is only a dip of the head, or a real movement", needsYaml, async () => {
   const { figureCells } = await import("../scripts/three.mjs"), { onlyBobs, bobInfo } = loadCore(), eyes = "#2a1a10";
   const slugs = [path.join(ROOT, "voxels"), path.join(ROOT, "../hub/public/studio/variations"), path.join(ROOT, "../art/vox")].filter((d) => fs.existsSync(d)).flatMap((d) => fs.readdirSync(d)).filter((f) => /-idle\.vox$/.test(f)).map((f) => f.slice(0, -4));

@@ -124,7 +124,7 @@ sections:
   # 2. The voice
   - id: lead-2
     say: >-
-      Sewing and spinning! There was a long war in France, and people were sad. And one day, when Joan was thirteen, she saw a bright light. She heard the voice of Saint Michael, the angel! He told her that God wanted her to help the king, and save her people. But Joan said,
+      Sewing and spinning! There was a very long war between France and England. It was called the Hundred Years' War, and people were sad. And one day, when Joan was thirteen, she saw a bright light. She heard the voice of Saint Michael, the angel! He told her that God wanted her to help the king, and save her people. But Joan said,
     cues:
       - { at: 0, camera: wide, joan-v: stand, mother: stand, father: { walk: father-out, speed: 2.4 }, poor-1: { walk: poor-out, speed: 2.4 } }
       - { at: And one day, mother: { walk: mother-out, speed: 2.4 }, joan-v: stand }
@@ -190,10 +190,10 @@ sections:
   # 4. The banner
   - id: lead-4
     say: >-
-      He hid with his people! The king believed her. Joan put on shining armor, and she rode with the soldiers to a city named Orleans. She told them all to pray. And she carried a big white banner. She put two holy names on it!
+      He hid with his people! The king believed her. The English army was all around a city named Orleans. So Joan put on shining armor, and she rode there with her soldiers. She told them all to pray. And she carried a big white banner. She put two holy names on it!
     cues:
       - { at: 0, go: hall, camera: wide, joan-c: stand, king-c: stand }
-      - { at: Joan put on, go: city, camera: wide, kn-1: hands-back, kn-3: hands-back, kn-6: hands-back }
+      - { at: So Joan put, go: city, camera: wide, kn-1: hands-back, kn-3: hands-back, kn-6: hands-back }
       - { at: She told them, camera: near, joan-o: pray-standing, kn-1: pray-standing, kn-2: pray-standing, kn-3: pray-standing, kn-4: pray-standing, kn-5: pray-standing, kn-6: pray-standing }
       - { at: And she carried, camera: wide, joan-o: hold-wide, kn-1: stand, kn-2: stand, kn-3: stand, kn-4: stand, kn-5: stand, kn-6: stand }
 
@@ -227,7 +227,7 @@ sections:
   # 5. God first
   - id: lead-5
     say: >-
-      But the war was not over. Joan was caught, and she was put in prison. The judges were not fair to her. But Joan loved God most of all. She said,
+      But the war was not over. Joan was caught, and she was sold to the English. They put her in prison. The judges were not fair to her. But Joan loved God most of all. She said,
     cues:
       - { at: 0, go: cell, camera: wide, joan-p: { eyes: sad } }
       - { at: The judges were, camera: near }
@@ -244,7 +244,7 @@ sections:
 
   - id: explain-5
     say: >-
-      Joan was only nineteen when she died. A priest held up a cross for her to see. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!
+      Joan was only nineteen when they put her to death by fire. A priest held up a cross in front of her. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!
     cues:
       - { at: 0, camera: wide, friar: { walk: friar, speed: 2.2 } }
       - { at: A priest held, camera: near, holds: { cross: friar }, friar: hold-out }
@@ -309,6 +309,16 @@ claims:
     in: [lead-3, king-q]
     quotes:
       - { from: ce, cite: "St. Joan of Arc", text: "the king had disguised himself, but she at once saluted him without hesitation amidst a group of attendants" }
+  - says: "The Hundred Years' War was between France and England; the English were around Orleans, and later Joan was sold to them."
+    in: [lead-2, lead-4, lead-5]
+    quotes:
+      - { from: b16, cite: "January 26, 2011", text: "War between France and England" }
+      - { from: ce, cite: "St. Joan of Arc", text: "compel the English to raise the siege" }
+      - { from: ce, cite: "St. Joan of Arc", text: "Joan was sold by John of Luxembourg to the English" }
+  - says: "She was put to death by fire."
+    in: [explain-5]
+    quotes:
+      - { from: b16, cite: "January 26, 2011", text: "being burned at the stake" }
   - says: "Her banner had the names of Jesus and the Virgin Mary."
     in: [lead-4, banner-tap, explain-4]
     quotes:

@@ -9,6 +9,7 @@ export const PARTIES = {
   live: { title: "The How We Live Party", where: "the friary garden", sticker: "vox:party-live" },
   "advent-christmas": { title: "The Christmas Party", where: "the family's yard, in the snow", sticker: "vox:party-christmas" },   // How We Celebrate became three courses (his word, Dec 23, 2026)
   "early-church": { title: "The Early Church Party", where: "the harbor of Alexandria", sticker: "vox:party-early-church" },
+  "middle-ages": { title: "The Middle Ages Party", where: "the green in front of the cathedral", sticker: "vox:party-middle-ages", lessons: 8 },   // `lessons`: no party before the course has that many (its last lesson may come a little after the party)
   celebrate: { title: "The Sacraments and the Mass Party", where: "the family's yard", sticker: "vox:party-celebrate" },
   "lent-easter": { title: "The Easter Party", where: "the family's yard, on Easter morning", sticker: "vox:party-easter" },
   "saints-friends-and-martyrs": { title: "The Friends and Martyrs Party", where: "the garden of heaven", sticker: "vox:party-saints" },   // a section of the Saints page, two story groups (saints.js SECTIONS)
@@ -34,7 +35,7 @@ export const GROW = { 1: "Get 2 stars on every lesson, and more friends and anim
 
 /** null for a course with no party, else { open, left: the lessons still to watch, total, stars: how big the party is }. */
 export function partyFor(course, { watched, been = false, stars, best }) {
-  if (!course || !Object.prototype.hasOwnProperty.call(PARTIES, course.id) || !course.items?.length) return null;
+  if (!course || !Object.prototype.hasOwnProperty.call(PARTIES, course.id) || !course.items?.length || course.items.length < (PARTIES[course.id].lessons ?? 1)) return null;
   const left = course.items.filter((id) => !watched(id));
   return { ...PARTIES[course.id], id: course.id, open: been || !left.length, left, total: course.items.length, stars: partyStars(course, { watched, stars, best }) };
 }
