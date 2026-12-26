@@ -88,7 +88,7 @@ test("his notes while his son played (Dec 26)", () => {
   const kneels = dress(of("asked", { where: "church" }).cast.you, people); assert.ok(kneels.cells.every((f) => f.some((x) => x[3] === "#00ff00")), "the ring sits in his hand");
   // it ends by saying it is only a game
   assert.match(of("yours").say, /just for fun.*ask God.*family and your priest/);
-  const js = read("js/which-way/main.js"); for (const w of ["speaker(c.text", 'speaker("the question"', "Tap again to skip"]) assert.ok(js.includes(w), w);
+  const js = read("js/which-way/main.js"); for (const w of ["speaker(c.text", 'speaker("the question"', "Tap again to skip", "if (scene.end && !L.done)"]) assert.ok(js.includes(w), w);
 });
 
 test("it works offline, and Games and Watch & Sing both open it", () => {
