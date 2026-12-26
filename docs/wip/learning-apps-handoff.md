@@ -137,3 +137,5 @@ Regroup's "wrong sticker": it drew stickers with its own older code, which the p
 Icons: Math, Reading, Watch, Games and Stickers keep the OLD drawn feather icons. Kitchen: cook's hat, knife left, spatula right; Bell Tower: bronze bell; both turned and in blocks big enough to see (he found the first, very fine ones flat). Usher teal and Candles rose: plain two-color backgrounds like the rest (he found glows and three colors too different).
 Hosts picked for the last four apps (voices copied to tools/host-voices/refs, wired in each app, no recordings yet): alligator songbird, koala squirrel-a; turtle beaver, unicorn cat, dragon lion, flamingo giraffe, whale elephant; clown-fish duck, seal songbird, raccoon rabbit-b, tiger giraffe, gorilla bear; ladybug squirrel-a, crab beaver, peacock eagle, polar-bear elephant, crow giraffe.
 Next: line lists for those four (roughly 10,000 lines before feedback lines), record, private voice pages.
+
+He said "Yes! Icons look great!" (Dec 26, 2026): icons OK'd, not yet pushed to main.
