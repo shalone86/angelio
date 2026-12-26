@@ -38,7 +38,7 @@ export function lessonOf(scene, data) {
   const props = Object.fromEntries(Object.entries(scene.props ?? {}).map(([k, p]) => [k, p.fam != null ? { ...p, skin: familyOf(p.fam).skin, hair: familyOf(p.fam).hair } : p.model ? { ...p, vox: data.places.vox[p.model] } : p]));
   const say = scene.say ?? "";
   const food = scene.opts?.food, table = food ? { supper: food, models: Object.fromEntries(food.map((f) => [f, data.places.foods[f]])) } : {};   // the dishes on the family's table
-  return { title: "Which Way, Lord?", stage: { ...(data.places.sets[scene.place] ?? {}), ...table, statues: data.places.statues, ...(scene.opts ?? {}), set: scene.place, spots: scene.marks, views: scene.shots, cast, props },
+  return { title: "Which Way, Lord?", stage: { footing: true, ...(data.places.sets[scene.place] ?? {}), ...table, statues: data.places.statues, ...(scene.opts ?? {}), set: scene.place, spots: scene.marks, views: scene.shots, cast, props },
     sections: [{ id: scene.id, say, words: wordTimes(say), cues: [{ at: 0, camera: scene.shotStart ?? scene.shot ?? "wide", ...(scene.start ?? {}) }, ...(scene.cues ?? []).map((c) => ({ ...c, at: whenSaid(c.at, say) }))] }] };
 }
 /** A choice's cues, from now on. */
