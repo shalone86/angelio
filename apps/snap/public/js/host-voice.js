@@ -3,6 +3,7 @@
 import { lineId, setHostLines } from "./kit/tts.js";
 import { HOST_LINES, HOST_VERSION } from "./host-lines.js";
 import "./host-bob.js";
+import { settings, setSetting } from "./kit/store.js";
 
 export const READERS = { numbers: "bear", shapes: "cat", colors: "rabbit", patterns: "songbird", compare: "elephant", twenty: "sheep", estimate: "squirrel" };
 const LONE = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
@@ -28,5 +29,12 @@ export function hostPieces(who, sentence) {
   if (m[3]) out.push({ pause: 250 }, clip("What comes next?")); else out.pop();
   return out.every(Boolean) ? out : null;
 }
+/** A child who knows the usual voice wonders who is talking, so each host says who it is, once: the first time it reads to that child. */
+export const helloLine = (who) => `Hi! I'm ${who.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ")}, and I'll be helping you today!`;
+function hello(who) {
+  const met = settings().metHosts ?? {}, said = met[who] ? null : hostPieces(who, helloLine(who));
+  if (said) setSetting("metHosts", { ...met, [who]: 1 });
+  return said;
+}
 /** Who reads from now on: a topic's animal, or the usual voice (no topic). */
-export function hostReads(topic) { const who = READERS[topic]; setHostLines(who ? (s) => hostPieces(who, s) : null); }
+export function hostReads(topic) { const who = READERS[topic]; setHostLines(who ? (s) => hostPieces(who, s) : null, () => hello(who)); }

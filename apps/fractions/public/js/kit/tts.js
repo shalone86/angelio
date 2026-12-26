@@ -333,7 +333,8 @@ export const SOUND_OUT_GAP = 450;
 // A lesson's own host can read it (PreK Math's bear, cat and others, recorded ahead): fn(sentence) → [{ clip, text } | { pause }] or null.
 // Only while the family hasn't picked someone else to read; a line the host doesn't have is read as always.
 let hostLines = null;
-export function setHostLines(fn) { hostLines = fn; }
+export function setHostLines(fn, hello = null) { hostLines = fn; opening = hello; }
+let opening = null; // what a host says before its first line to a child, ever ("Hi! I'm Crab …"): fn() → pieces, or null once it has been said
 const hostSays = (sentence) => (hostLines && chosenVoice() === "f" ? hostLines(sentence) : null);
 /** fn(sound) → URL of a recording of that sound, or null. */
 export function setClips(fn) { clipFor = fn; }
@@ -401,7 +402,7 @@ function markedPieces(text) {
 }
 
 async function playPieces(text, rate, id, server) {
-  const list = pieces(text);
+  const hello = player && hostLines && chosenVoice() === "f" ? opening?.() : null, list = [...(hello ? [...hello, { pause: 300 }] : []), ...pieces(text)];
   const whole = player && !hostLines && (lineClip(text) || lineClip(text.replace(/\.$/, ""))); // the whole thing, recorded in one go
   if (whole) { try { await playThrough(whole, rate); return; } catch { /* fall back to the pieces */ } }
   const voice = settings().voice;
