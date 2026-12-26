@@ -14,7 +14,7 @@ kicker: Saints of the Whole World · Saint 6
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Charbel: Shar-bell, Youssef: Yoo-sef, Maronite: Mare-oh-nite, Maronites: Mare-oh-nites }
+  respell: { Charbel: Sharbell, Youssef: Yousef }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     pope: { speaker: "qwen:saint-peter", speed: 0.92 }
 music:
@@ -98,7 +98,7 @@ sections:
   # 1. The boy and the cave
   - id: lead-1
     say: >-
-      Long ago, high in the mountains of Lebanon, there lived a boy named Youssef. His job was to watch the family's cows. And out in the green grass, he found a cave!
+      Long ago, around the year 1840, high in the mountains of Lebanon, there lived a boy named Youssef. His job was to watch the family's cows. And out in the green grass, he found a cave!
     cues:
       - { at: 0, camera: wide, card: none, you-v: hands-back }
       - { at: His job was, camera: near, you-v: hold-wide }
@@ -183,10 +183,10 @@ sections:
   # 3. The hill
   - id: lead-3
     say: >-
-      Water! So Charbel lived in a little stone house on top of the hill for twenty-three years. He worked, and he prayed, and he offered the holy Mass. And people climbed all the way up to see him! Some were Christians, and some were Muslims. Father Charbel prayed for all of them.
+      Water! So Charbel lived in a little stone house on top of the hill for twenty-three years. He prayed, and he offered the holy Mass. And people climbed all the way up to see him! Some were Christians, and some were Muslims. Father Charbel prayed for all of them.
     cues:
       - { at: 0, go: hill, camera: wide, v-1: stand, v-2: stand, v-3: hands-back, v-4: hands-back, v-5: stand, v-6: stand, cha-l: { walk: charbel, speed: 1.0 } }
-      - { at: He worked and, camera: near, cha-l: pray-standing }
+      - { at: He prayed and, camera: near, cha-l: pray-standing }
       - { at: And people climbed, camera: wide, cha-l: hold-wide, v-2: wave, v-6: wave }
       - { at: Father Charbel prayed, cha-l: pray-standing, v-1: pray-standing, v-3: pray-standing, v-4: pray-standing, v-2: pray-standing, v-5: hands-back, v-6: pray-standing }
 
@@ -218,7 +218,7 @@ sections:
   # 4. Christmas in the snow
   - id: lead-4
     say: >-
-      In a little stone house! Father Charbel was strong like a cedar tree, because he stayed so close to God. When he was seventy years old, he got very sick at Mass. And then he died, on Christmas Eve. The snow was falling hard, and the clouds were very dark. But when the monks carried him, look!
+      In a little stone house! Father Charbel was strong like a cedar tree, because he stayed so close to God. When he was seventy years old, he got very sick at Mass. And then he died, on Christmas Eve, in the year 1898. The snow was falling hard, and the clouds were very dark. But when the monks carried him, look!
     cues:
       - { at: 0, camera: near }
       - { at: And then he, go: snow, camera: wide, sm-1: { pose: pray-standing, eyes: sad }, sm-2: { pose: pray-standing, eyes: sad }, sm-3: { pose: pray-standing, eyes: sad }, sm-4: { pose: pray-standing, eyes: sad }, sv-1: { pose: pray-standing, eyes: sad }, sv-2: { pose: hands-back, eyes: sad } }

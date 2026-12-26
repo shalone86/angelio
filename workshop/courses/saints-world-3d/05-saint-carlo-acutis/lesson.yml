@@ -226,10 +226,10 @@ sections:
   # 4. Going home to God
   - id: lead-5
     say: >-
-      Food! Then, when Carlo was fifteen, he got very sick. It was a sickness called leukemia. His mom and his dad stayed close to him. Carlo gave all his pain to Jesus, as a prayer for the Pope and for the Church. And in a few days, he died.
+      Food! Then, in the year 2006, when Carlo was fifteen, he got very sick. It was a sickness called leukemia. His mom and his dad stayed close to him. Carlo gave all his pain to Jesus, as a prayer for the Pope and for the Church. And in a few days, he died.
     cues:
       - { at: 0, camera: wide, holds: { soup: none }, man-s: stand }
-      - { at: Then when Carlo, go: bed, camera: wide, mom-b: { pose: stand, eyes: sad }, dad-b: { pose: hands-back, eyes: sad } }
+      - { at: Then in the, go: bed, camera: wide, mom-b: { pose: stand, eyes: sad }, dad-b: { pose: hands-back, eyes: sad } }
       - { at: Carlo gave all, mom-b: { pose: pray-standing, eyes: sad }, dad-b: { pose: pray-standing, eyes: sad } }
 
   - id: heaven

@@ -14,7 +14,7 @@ kicker: Saints of the Whole World · Saint 4
 voice:
   speaker: "qwen:women-saints"
   speed: 0.95
-  respell: { Mariam: Mahree-ahm, Melkite: Mel-kite }
+  respell: { Mariam: Mahreeam }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     jesus: { speaker: "qwen:jesus", speed: 0.9 }
     mariam: { speaker: "qwen:saint-martha", speed: 0.92 }
@@ -102,7 +102,7 @@ sections:
   # 1. The two little birds
   - id: lead-1
     say: >-
-      Long ago, in a village near Nazareth, there lived a little girl named Mariam. Her mother and her father had died, so she lived with her uncle and her aunt. Mariam had two little birds, and she loved them very much.
+      Long ago, around the year 1850, in a village near Nazareth, there lived a little girl named Mariam. Her mother and her father had died, so she lived with her uncle and her aunt. Mariam had two little birds, and she loved them very much.
     cues:
       - { at: 0, camera: wide, card: none, mar-v: stand, uncle: hands-back, aunt: hands-back }
       - { at: Mariam had two, camera: near, mar-v: hold-wide }
@@ -138,7 +138,7 @@ sections:
   # 2. The lady in blue
   - id: lead-2
     say: >-
-      For ever! So Mariam gave her whole heart to Jesus. Then her family moved to Egypt. When she was a big girl, a man got very angry, because she would not stop being a Christian. He hurt her very badly, and he left her in the street. But Mariam woke up in a cave, and somebody was taking care of her!
+      For ever! So Mariam gave her whole heart to Jesus. Then her family moved to Egypt. When she was a big girl, a man got very angry, because she would not stop being a Christian. He hurt her, and he left her in the street. But Mariam woke up in a cave, and somebody was taking care of her!
     cues:
       - { at: 0, camera: wide, mar-v: hands-up, aunt: { pose: hands-back, eyes: normal } }
       - { at: Then her family, go: egypt, camera: wide, mar-e: stand, aunt-e: hands-back, uncle-e: hands-back }
@@ -205,11 +205,10 @@ sections:
   # 4. Bethlehem
   - id: lead-4
     say: >-
-      The little nothing! Then Sister Mariam went back to her own land, to Bethlehem, where Jesus was born. The sisters needed a house there. And only Mariam could speak Arabic with the builders. So she showed them what to do!
+      The little nothing! Then, in the year 1875, Sister Mariam went to Bethlehem, where Jesus was born. The sisters needed a house there. And only Mariam could speak Arabic with the builders.
     cues:
       - { at: 0, go: yard, camera: wide, mar-y: stand, wk-1: stand, wk-2: hands-back, wk-3: stand, ys-1: hands-back }
-      - { at: And only Mariam, camera: near, mar-y: hold-wide }
-      - { at: So she showed, camera: wide, mar-y: hold-out, holds: { stone: wk-1 }, wk-1: hold-out }
+      - { at: And only Mariam, mar-y: hold-out, holds: { stone: wk-1 }, wk-1: hold-out }
 
   - id: build-tap
     say: >-

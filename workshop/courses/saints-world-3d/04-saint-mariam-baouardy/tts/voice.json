@@ -1,365 +1,6 @@
 {
  "speaker": "qwen:women-saints",
  "lines": {
-  "lead-1": {
-   "text": "Long ago, in a village near Nazareth, there lived a little girl named Mariam. Her mother and her father had died, so she lived with her uncle and her aunt. Mariam had two little birds, and she loved them very much.",
-   "key": "qwen:women-saints|0.95|Long ago, in a village near Nazareth, there lived a little girl named Mariam. Her mother and her father had died, so she lived with her uncle and her aunt. Mariam had two little birds, and she loved them very much.|{\"Mariam\": \"Mahree-ahm\"}",
-   "words": [
-    [
-     0.55,
-     0.819,
-     "Long"
-    ],
-    [
-     0.836,
-     1.179,
-     "ago,"
-    ],
-    [
-     1.201,
-     1.395,
-     "in"
-    ],
-    [
-     1.408,
-     1.602,
-     "a"
-    ],
-    [
-     1.614,
-     2.107,
-     "village"
-    ],
-    [
-     2.138,
-     2.407,
-     "near"
-    ],
-    [
-     2.424,
-     2.991,
-     "Nazareth,"
-    ],
-    [
-     3.028,
-     3.296,
-     "there"
-    ],
-    [
-     3.314,
-     3.657,
-     "lived"
-    ],
-    [
-     3.679,
-     3.873,
-     "a"
-    ],
-    [
-     3.885,
-     4.303,
-     "little"
-    ],
-    [
-     4.33,
-     4.599,
-     "girl"
-    ],
-    [
-     4.616,
-     5.034,
-     "named"
-    ],
-    [
-     5.061,
-     5.553,
-     "Mariam."
-    ],
-    [
-     6.647,
-     6.829,
-     "Her"
-    ],
-    [
-     6.841,
-     7.163,
-     "mother"
-    ],
-    [
-     7.184,
-     7.437,
-     "and"
-    ],
-    [
-     7.453,
-     7.635,
-     "her"
-    ],
-    [
-     7.647,
-     7.969,
-     "father"
-    ],
-    [
-     7.99,
-     8.243,
-     "had"
-    ],
-    [
-     8.259,
-     8.581,
-     "died,"
-    ],
-    [
-     9.078,
-     9.3,
-     "so"
-    ],
-    [
-     9.315,
-     9.475,
-     "she"
-    ],
-    [
-     9.485,
-     9.769,
-     "lived"
-    ],
-    [
-     9.788,
-     10.01,
-     "with"
-    ],
-    [
-     10.024,
-     10.185,
-     "her"
-    ],
-    [
-     10.195,
-     10.541,
-     "uncle"
-    ],
-    [
-     10.563,
-     10.785,
-     "and"
-    ],
-    [
-     10.799,
-     10.96,
-     "her"
-    ],
-    [
-     10.97,
-     11.193,
-     "aunt."
-    ],
-    [
-     12.259,
-     12.764,
-     "Mariam"
-    ],
-    [
-     12.796,
-     13.072,
-     "had"
-    ],
-    [
-     13.089,
-     13.288,
-     "two"
-    ],
-    [
-     13.301,
-     13.73,
-     "little"
-    ],
-    [
-     13.757,
-     14.109,
-     "birds,"
-    ],
-    [
-     14.132,
-     14.407,
-     "and"
-    ],
-    [
-     14.425,
-     14.624,
-     "she"
-    ],
-    [
-     14.637,
-     14.989,
-     "loved"
-    ],
-    [
-     15.011,
-     15.287,
-     "them"
-    ],
-    [
-     15.304,
-     15.656,
-     "very"
-    ],
-    [
-     15.679,
-     16.031,
-     "much."
-    ]
-   ],
-   "dur": 16.212
-  },
-  "explain-1": {
-   "text": "One day, she wanted to give her birds a bath. But the little birds died. Mariam was so sad! Then, deep in her heart, she heard these words,",
-   "key": "qwen:women-saints|0.95|One day, she wanted to give her birds a bath. But the little birds died. Mariam was so sad! Then, deep in her heart, she heard these words,|{\"Mariam\": \"Mahree-ahm\"}",
-   "words": [
-    [
-     0.664,
-     0.875,
-     "One"
-    ],
-    [
-     0.888,
-     1.1,
-     "day,"
-    ],
-    [
-     1.113,
-     1.266,
-     "she"
-    ],
-    [
-     1.276,
-     1.663,
-     "wanted"
-    ],
-    [
-     1.688,
-     1.841,
-     "to"
-    ],
-    [
-     1.85,
-     2.062,
-     "give"
-    ],
-    [
-     2.075,
-     2.228,
-     "her"
-    ],
-    [
-     2.238,
-     2.508,
-     "birds"
-    ],
-    [
-     2.525,
-     2.677,
-     "a"
-    ],
-    [
-     2.687,
-     2.899,
-     "bath."
-    ],
-    [
-     4.095,
-     4.313,
-     "But"
-    ],
-    [
-     4.327,
-     4.484,
-     "the"
-    ],
-    [
-     4.494,
-     4.833,
-     "little"
-    ],
-    [
-     4.855,
-     5.133,
-     "birds"
-    ],
-    [
-     5.151,
-     5.429,
-     "died."
-    ],
-    [
-     6.618,
-     7.272,
-     "Mariam"
-    ],
-    [
-     7.314,
-     7.67,
-     "was"
-    ],
-    [
-     7.693,
-     8.05,
-     "so"
-    ],
-    [
-     8.073,
-     8.429,
-     "sad!"
-    ],
-    [
-     9.459,
-     9.859,
-     "Then,"
-    ],
-    [
-     10.442,
-     10.722,
-     "deep"
-    ],
-    [
-     10.74,
-     10.942,
-     "in"
-    ],
-    [
-     10.955,
-     11.157,
-     "her"
-    ],
-    [
-     11.17,
-     11.528,
-     "heart,"
-    ],
-    [
-     11.882,
-     12.084,
-     "she"
-    ],
-    [
-     12.096,
-     12.375,
-     "heard"
-    ],
-    [
-     12.393,
-     12.672,
-     "these"
-    ],
-    [
-     12.689,
-     13.045,
-     "words,"
-    ]
-   ],
-   "dur": 13.308
-  },
   "quote-1": {
    "text": "If you would like to give me your heart, I will stay with you for ever.",
    "key": "qwen:women-saints|0.855|If you would like to give me your heart, I will stay with you for ever.|[[\"If you would like to give me your heart, I will stay with you for ever.\", \"qwen:jesus\", 0.9]]",
@@ -447,273 +88,830 @@
    ],
    "dur": 5.148
   },
-  "heart-q": {
-   "text": "What did Mariam hear in her heart? I will buy you a horse, i will stay with you for ever, or you must run away?",
-   "key": "qwen:women-saints|0.95|What did Mariam hear in her heart? I will buy you a horse, i will stay with you for ever, or you must run away?|{\"Mariam\": \"Mahree-ahm\"}",
+  "quote-2": {
+   "text": "If you think to do good for your brother, God will think of you.",
+   "key": "qwen:women-saints|0.855|If you think to do good for your brother, God will think of you.|[[\"If you think to do good for your brother, God will think of you.\", \"qwen:saint-martha\", 0.92]]",
    "words": [
     [
-     0.677,
-     0.944,
-     "What"
+     0.651,
+     0.829,
+     "If"
     ],
     [
-     0.961,
-     1.229,
-     "did"
-    ],
-    [
-     1.246,
-     1.736,
-     "Mariam"
-    ],
-    [
-     1.767,
-     2.034,
-     "hear"
-    ],
-    [
-     2.051,
-     2.244,
-     "in"
-    ],
-    [
-     2.257,
-     2.45,
-     "her"
-    ],
-    [
-     2.462,
-     2.804,
-     "heart?"
-    ],
-    [
-     3.977,
-     4.138,
-     "I"
-    ],
-    [
-     4.148,
-     4.37,
-     "will"
-    ],
-    [
-     4.385,
-     4.607,
-     "buy"
-    ],
-    [
-     4.621,
-     4.782,
+     0.84,
+     1.018,
      "you"
     ],
     [
-     4.792,
-     4.953,
-     "a"
+     1.029,
+     1.343,
+     "think"
     ],
     [
-     4.963,
-     5.248,
-     "horse,"
+     1.363,
+     1.541,
+     "to"
     ],
     [
-     5.624,
-     5.758,
-     "i"
+     1.552,
+     1.73,
+     "do"
     ],
     [
-     5.766,
-     5.952,
-     "will"
+     1.741,
+     1.987,
+     "good"
     ],
     [
-     5.963,
-     6.2,
-     "stay"
-    ],
-    [
-     6.215,
-     6.4,
-     "with"
-    ],
-    [
-     6.412,
-     6.546,
-     "you"
-    ],
-    [
-     6.554,
-     6.739,
+     2.003,
+     2.249,
      "for"
     ],
     [
-     6.751,
-     6.936,
-     "ever,"
+     2.264,
+     2.51,
+     "your"
     ],
     [
-     7.267,
-     7.429,
-     "or"
+     2.526,
+     2.908,
+     "brother,"
     ],
     [
-     7.44,
-     7.602,
+     3.209,
+     3.45,
+     "God"
+    ],
+    [
+     3.466,
+     3.707,
+     "will"
+    ],
+    [
+     3.722,
+     4.03,
+     "think"
+    ],
+    [
+     4.05,
+     4.224,
+     "of"
+    ],
+    [
+     4.235,
+     4.409,
+     "you."
+    ]
+   ],
+   "dur": 4.558
+  },
+  "build-tap": {
+   "text": "Tap the stones to build the house!",
+   "key": "qwen:women-saints|0.95|Tap the stones to build the house!",
+   "words": [
+    [
+     0.45,
+     0.689,
+     "Tap"
+    ],
+    [
+     0.704,
+     0.877,
+     "the"
+    ],
+    [
+     0.888,
+     1.328,
+     "stones"
+    ],
+    [
+     1.356,
+     1.529,
+     "to"
+    ],
+    [
+     1.54,
+     1.846,
+     "build"
+    ],
+    [
+     1.865,
+     2.038,
+     "the"
+    ],
+    [
+     2.049,
+     2.355,
+     "house!"
+    ]
+   ],
+   "dur": 2.484
+  },
+  "quote-3": {
+   "text": "Holy Spirit, inspire me.",
+   "key": "qwen:women-saints|0.855|Holy Spirit, inspire me.|[[\"Holy Spirit, inspire me.\", \"qwen:saint-martha\", 0.92]]",
+   "words": [
+    [
+     0.477,
+     0.894,
+     "Holy"
+    ],
+    [
+     0.92,
+     1.412,
+     "Spirit,"
+    ],
+    [
+     1.443,
+     2.009,
+     "inspire"
+    ],
+    [
+     2.045,
+     2.239,
+     "me."
+    ]
+   ],
+   "dur": 2.529
+  },
+  "remember": {
+   "text": "Let's remember! Five quick questions.",
+   "key": "qwen:women-saints|0.95|Let's remember! Five quick questions.",
+   "words": [
+    [
+     0.421,
+     0.709,
+     "Let's"
+    ],
+    [
+     0.728,
+     1.203,
+     "remember!"
+    ],
+    [
+     2.118,
+     2.491,
+     "Five"
+    ],
+    [
+     2.515,
+     2.888,
+     "quick"
+    ],
+    [
+     2.911,
+     3.689,
+     "questions."
+    ]
+   ],
+   "dur": 3.874
+  },
+  "lead-1": {
+   "text": "Long ago, around the year 1850, in a village near Nazareth, there lived a little girl named Mariam. Her mother and her father had died, so she lived with her uncle and her aunt. Mariam had two little birds, and she loved them very much.",
+   "key": "qwen:women-saints|0.95|Long ago, around the year 1850, in a village near Nazareth, there lived a little girl named Mariam. Her mother and her father had died, so she lived with her uncle and her aunt. Mariam had two little birds, and she loved them very much.|{\"Mariam\": \"Mahreeam\"}",
+   "words": [
+    [
+     0.675,
+     1.026,
+     "Long"
+    ],
+    [
+     1.048,
+     1.496,
+     "ago,"
+    ],
+    [
+     1.812,
+     2.105,
+     "around"
+    ],
+    [
+     2.124,
+     2.239,
+     "the"
+    ],
+    [
+     2.246,
+     2.406,
+     "year"
+    ],
+    [
+     2.416,
+     3.552,
+     "1850,"
+    ],
+    [
+     3.911,
+     4.064,
+     "in"
+    ],
+    [
+     4.074,
+     4.227,
+     "a"
+    ],
+    [
+     4.237,
+     4.626,
+     "village"
+    ],
+    [
+     4.65,
+     4.862,
+     "near"
+    ],
+    [
+     4.876,
+     5.323,
+     "Nazareth,"
+    ],
+    [
+     5.819,
+     6.081,
+     "there"
+    ],
+    [
+     6.098,
+     6.432,
+     "lived"
+    ],
+    [
+     6.454,
+     6.643,
+     "a"
+    ],
+    [
+     6.655,
+     7.062,
+     "little"
+    ],
+    [
+     7.088,
+     7.35,
+     "girl"
+    ],
+    [
+     7.367,
+     7.774,
+     "named"
+    ],
+    [
+     7.8,
+     8.28,
+     "Mariam."
+    ],
+    [
+     9.341,
+     9.524,
+     "Her"
+    ],
+    [
+     9.536,
+     9.858,
+     "mother"
+    ],
+    [
+     9.879,
+     10.131,
+     "and"
+    ],
+    [
+     10.147,
+     10.33,
+     "her"
+    ],
+    [
+     10.342,
+     10.664,
+     "father"
+    ],
+    [
+     10.685,
+     10.937,
+     "had"
+    ],
+    [
+     10.954,
+     11.276,
+     "died,"
+    ],
+    [
+     11.773,
+     11.995,
+     "so"
+    ],
+    [
+     12.009,
+     12.17,
+     "she"
+    ],
+    [
+     12.18,
+     12.464,
+     "lived"
+    ],
+    [
+     12.482,
+     12.705,
+     "with"
+    ],
+    [
+     12.719,
+     12.879,
+     "her"
+    ],
+    [
+     12.89,
+     13.236,
+     "uncle"
+    ],
+    [
+     13.258,
+     13.48,
+     "and"
+    ],
+    [
+     13.494,
+     13.655,
+     "her"
+    ],
+    [
+     13.665,
+     13.887,
+     "aunt."
+    ],
+    [
+     14.975,
+     15.508,
+     "Mariam"
+    ],
+    [
+     15.542,
+     15.833,
+     "had"
+    ],
+    [
+     15.852,
+     16.062,
+     "two"
+    ],
+    [
+     16.075,
+     16.528,
+     "little"
+    ],
+    [
+     16.557,
+     16.929,
+     "birds,"
+    ],
+    [
+     17.444,
+     17.692,
+     "and"
+    ],
+    [
+     17.707,
+     17.886,
+     "she"
+    ],
+    [
+     17.898,
+     18.214,
+     "loved"
+    ],
+    [
+     18.234,
+     18.481,
+     "them"
+    ],
+    [
+     18.497,
+     18.813,
+     "very"
+    ],
+    [
+     18.833,
+     19.149,
+     "much."
+    ]
+   ],
+   "dur": 19.412
+  },
+  "explain-1": {
+   "text": "One day, she wanted to give her birds a bath. But the little birds died. Mariam was so sad! Then, deep in her heart, she heard these words,",
+   "key": "qwen:women-saints|0.95|One day, she wanted to give her birds a bath. But the little birds died. Mariam was so sad! Then, deep in her heart, she heard these words,|{\"Mariam\": \"Mahreeam\"}",
+   "words": [
+    [
+     0.664,
+     0.875,
+     "One"
+    ],
+    [
+     0.888,
+     1.1,
+     "day,"
+    ],
+    [
+     1.113,
+     1.266,
+     "she"
+    ],
+    [
+     1.276,
+     1.663,
+     "wanted"
+    ],
+    [
+     1.688,
+     1.841,
+     "to"
+    ],
+    [
+     1.85,
+     2.062,
+     "give"
+    ],
+    [
+     2.075,
+     2.228,
+     "her"
+    ],
+    [
+     2.238,
+     2.508,
+     "birds"
+    ],
+    [
+     2.525,
+     2.677,
+     "a"
+    ],
+    [
+     2.687,
+     2.899,
+     "bath."
+    ],
+    [
+     4.095,
+     4.313,
+     "But"
+    ],
+    [
+     4.327,
+     4.484,
+     "the"
+    ],
+    [
+     4.494,
+     4.833,
+     "little"
+    ],
+    [
+     4.855,
+     5.133,
+     "birds"
+    ],
+    [
+     5.151,
+     5.429,
+     "died."
+    ],
+    [
+     6.655,
+     7.163,
+     "Mariam"
+    ],
+    [
+     7.196,
+     7.473,
+     "was"
+    ],
+    [
+     7.49,
+     7.767,
+     "so"
+    ],
+    [
+     7.785,
+     8.062,
+     "sad!"
+    ],
+    [
+     9.206,
+     9.606,
+     "Then,"
+    ],
+    [
+     10.189,
+     10.469,
+     "deep"
+    ],
+    [
+     10.487,
+     10.689,
+     "in"
+    ],
+    [
+     10.702,
+     10.905,
+     "her"
+    ],
+    [
+     10.917,
+     11.275,
+     "heart,"
+    ],
+    [
+     11.63,
+     11.831,
+     "she"
+    ],
+    [
+     11.844,
+     12.122,
+     "heard"
+    ],
+    [
+     12.14,
+     12.419,
+     "these"
+    ],
+    [
+     12.437,
+     12.793,
+     "words,"
+    ]
+   ],
+   "dur": 13.055
+  },
+  "heart-q": {
+   "text": "What did Mariam hear in her heart? I will buy you a horse, i will stay with you for ever, or you must run away?",
+   "key": "qwen:women-saints|0.95|What did Mariam hear in her heart? I will buy you a horse, i will stay with you for ever, or you must run away?|{\"Mariam\": \"Mahreeam\"}",
+   "words": [
+    [
+     0.357,
+     0.637,
+     "What"
+    ],
+    [
+     0.655,
+     0.935,
+     "did"
+    ],
+    [
+     0.953,
+     1.466,
+     "Mariam"
+    ],
+    [
+     1.499,
+     1.779,
+     "hear"
+    ],
+    [
+     1.797,
+     1.999,
+     "in"
+    ],
+    [
+     2.012,
+     2.214,
+     "her"
+    ],
+    [
+     2.227,
+     2.585,
+     "heart?"
+    ],
+    [
+     3.556,
+     3.716,
+     "I"
+    ],
+    [
+     3.727,
+     3.949,
+     "will"
+    ],
+    [
+     3.964,
+     4.186,
+     "buy"
+    ],
+    [
+     4.2,
+     4.361,
      "you"
     ],
     [
-     7.613,
-     7.9,
+     4.371,
+     4.532,
+     "a"
+    ],
+    [
+     4.542,
+     4.827,
+     "horse,"
+    ],
+    [
+     5.203,
+     5.337,
+     "i"
+    ],
+    [
+     5.345,
+     5.531,
+     "will"
+    ],
+    [
+     5.542,
+     5.779,
+     "stay"
+    ],
+    [
+     5.794,
+     5.979,
+     "with"
+    ],
+    [
+     5.991,
+     6.125,
+     "you"
+    ],
+    [
+     6.133,
+     6.318,
+     "for"
+    ],
+    [
+     6.33,
+     6.515,
+     "ever,"
+    ],
+    [
+     6.846,
+     7.008,
+     "or"
+    ],
+    [
+     7.019,
+     7.181,
+     "you"
+    ],
+    [
+     7.191,
+     7.479,
      "must"
     ],
     [
-     7.918,
-     8.143,
+     7.497,
+     7.722,
      "run"
     ],
     [
-     8.158,
-     8.445,
+     7.737,
+     8.024,
      "away?"
     ]
    ],
-   "dur": 8.674
+   "dur": 8.253
   },
   "heart-q-recap": {
    "text": "What did Mariam hear in her heart? I will buy you a horse, i will stay with you for ever, or you must run away?",
-   "key": "qwen:women-saints|0.95|What did Mariam hear in her heart? I will buy you a horse, i will stay with you for ever, or you must run away?|{\"Mariam\": \"Mahree-ahm\"}",
+   "key": "qwen:women-saints|0.95|What did Mariam hear in her heart? I will buy you a horse, i will stay with you for ever, or you must run away?|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
-     0.677,
-     0.944,
+     0.357,
+     0.637,
      "What"
     ],
     [
-     0.961,
-     1.229,
+     0.655,
+     0.935,
      "did"
     ],
     [
-     1.246,
-     1.736,
+     0.953,
+     1.466,
      "Mariam"
     ],
     [
-     1.767,
-     2.034,
+     1.499,
+     1.779,
      "hear"
     ],
     [
-     2.051,
-     2.244,
+     1.797,
+     1.999,
      "in"
     ],
     [
-     2.257,
-     2.45,
+     2.012,
+     2.214,
      "her"
     ],
     [
-     2.462,
-     2.804,
+     2.227,
+     2.585,
      "heart?"
     ],
     [
-     3.977,
-     4.138,
+     3.556,
+     3.716,
      "I"
     ],
     [
-     4.148,
-     4.37,
+     3.727,
+     3.949,
      "will"
     ],
     [
-     4.385,
-     4.607,
+     3.964,
+     4.186,
      "buy"
     ],
     [
-     4.621,
-     4.782,
+     4.2,
+     4.361,
      "you"
     ],
     [
-     4.792,
-     4.953,
+     4.371,
+     4.532,
      "a"
     ],
     [
-     4.963,
-     5.248,
+     4.542,
+     4.827,
      "horse,"
     ],
     [
-     5.624,
-     5.758,
+     5.203,
+     5.337,
      "i"
     ],
     [
-     5.766,
-     5.952,
+     5.345,
+     5.531,
      "will"
     ],
     [
-     5.963,
-     6.2,
+     5.542,
+     5.779,
      "stay"
     ],
     [
-     6.215,
-     6.4,
+     5.794,
+     5.979,
      "with"
     ],
     [
-     6.412,
-     6.546,
+     5.991,
+     6.125,
      "you"
     ],
     [
-     6.554,
-     6.739,
+     6.133,
+     6.318,
      "for"
     ],
     [
-     6.751,
-     6.936,
+     6.33,
+     6.515,
      "ever,"
     ],
     [
-     7.267,
-     7.429,
+     6.846,
+     7.008,
      "or"
     ],
     [
-     7.44,
-     7.602,
+     7.019,
+     7.181,
      "you"
     ],
     [
-     7.613,
-     7.9,
+     7.191,
+     7.479,
      "must"
     ],
     [
-     7.918,
-     8.143,
+     7.497,
+     7.722,
      "run"
     ],
     [
-     8.158,
-     8.445,
+     7.737,
+     8.024,
      "away?"
     ]
    ],
-   "dur": 8.674
+   "dur": 8.253
   },
   "lead-2": {
-   "text": "For ever! So Mariam gave her whole heart to Jesus. Then her family moved to Egypt. When she was a big girl, a man got very angry, because she would not stop being a Christian. He hurt her very badly, and he left her in the street. But Mariam woke up in a cave. And somebody was taking care of her!",
-   "key": "qwen:women-saints|0.95|For ever! So Mariam gave her whole heart to Jesus. Then her family moved to Egypt. When she was a big girl, a man got very angry, because she would not stop being a Christian. He hurt her very badly, and he left her in the street. But Mariam woke up in a cave. And somebody was taking care of her!|{\"Mariam\": \"Mahree-ahm\"}",
+   "text": "For ever! So Mariam gave her whole heart to Jesus. Then her family moved to Egypt. When she was a big girl, a man got very angry, because she would not stop being a Christian. He hurt her, and he left her in the street. But Mariam woke up in a cave, and somebody was taking care of her!",
+   "key": "qwen:women-saints|0.95|For ever! So Mariam gave her whole heart to Jesus. Then her family moved to Egypt. When she was a big girl, a man got very angry, because she would not stop being a Christian. He hurt her, and he left her in the street. But Mariam woke up in a cave, and somebody was taking care of her!|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
      0.479,
@@ -726,306 +924,296 @@
      "ever!"
     ],
     [
-     2.287,
-     2.528,
+     2.252,
+     2.531,
      "So"
     ],
     [
-     2.543,
-     2.985,
+     2.548,
+     3.06,
      "Mariam"
     ],
     [
-     3.013,
-     3.32,
+     3.092,
+     3.448,
      "gave"
     ],
     [
-     3.34,
-     3.514,
+     3.471,
+     3.672,
      "her"
     ],
     [
-     3.525,
-     3.833,
+     3.685,
+     4.042,
      "whole"
     ],
     [
-     3.852,
-     4.16,
+     4.064,
+     4.42,
      "heart"
     ],
     [
-     4.18,
-     4.354,
+     4.443,
+     4.645,
      "to"
     ],
     [
-     4.365,
-     4.806,
+     4.657,
+     5.169,
      "Jesus."
     ],
     [
-     5.797,
-     6.056,
+     6.134,
+     6.393,
      "Then"
     ],
     [
-     6.073,
-     6.26,
+     6.41,
+     6.597,
      "her"
     ],
     [
-     6.272,
-     6.746,
+     6.608,
+     7.083,
      "family"
     ],
     [
-     6.777,
-     7.107,
+     7.113,
+     7.444,
      "moved"
     ],
     [
-     7.129,
-     7.316,
+     7.465,
+     7.652,
      "to"
     ],
     [
-     7.327,
-     7.802,
+     7.664,
+     8.139,
      "Egypt."
     ],
     [
-     9.066,
-     9.283,
+     9.403,
+     9.62,
      "When"
     ],
     [
-     9.297,
-     9.453,
+     9.633,
+     9.79,
      "she"
     ],
     [
-     9.463,
-     9.68,
+     9.8,
+     10.017,
      "was"
     ],
     [
-     9.694,
-     9.851,
+     10.031,
+     10.188,
      "a"
     ],
     [
-     9.861,
-     10.078,
+     10.198,
+     10.415,
      "big"
     ],
     [
-     10.092,
-     10.309,
+     10.429,
+     10.646,
      "girl,"
     ],
     [
-     10.489,
-     10.678,
+     10.826,
+     11.015,
      "a"
     ],
     [
-     10.69,
-     10.952,
+     11.027,
+     11.289,
      "man"
     ],
     [
-     10.969,
-     11.23,
+     11.306,
+     11.567,
      "got"
     ],
     [
-     11.247,
-     11.581,
+     11.584,
+     11.918,
      "very"
     ],
     [
-     11.603,
-     12.01,
+     11.94,
+     12.347,
      "angry,"
     ],
     [
-     12.396,
-     12.723,
+     12.733,
+     13.06,
      "because"
     ],
     [
-     12.744,
-     12.896,
+     13.081,
+     13.233,
      "she"
     ],
     [
-     12.906,
-     13.117,
+     13.243,
+     13.454,
      "would"
     ],
     [
-     13.13,
-     13.341,
+     13.467,
+     13.678,
      "not"
     ],
     [
-     13.354,
-     13.623,
+     13.691,
+     13.96,
      "stop"
     ],
     [
-     13.64,
-     13.91,
+     13.977,
+     14.246,
      "being"
     ],
     [
-     13.927,
-     14.079,
+     14.264,
+     14.416,
      "a"
     ],
     [
-     14.088,
-     14.592,
+     14.425,
+     14.928,
      "Christian."
     ],
     [
-     15.68,
-     15.885,
+     15.952,
+     16.149,
      "He"
     ],
     [
-     15.899,
-     16.183,
+     16.161,
+     16.434,
      "hurt"
     ],
     [
-     16.201,
-     16.407,
-     "her"
+     16.452,
+     16.649,
+     "her,"
     ],
     [
-     16.42,
-     16.784,
-     "very"
-    ],
-    [
-     16.807,
-     17.25,
-     "badly,"
-    ],
-    [
-     17.657,
-     17.854,
+     17.005,
+     17.169,
      "and"
     ],
     [
-     17.867,
-     18.01,
+     17.179,
+     17.297,
      "he"
     ],
     [
-     18.019,
-     18.271,
+     17.305,
+     17.513,
      "left"
     ],
     [
-     18.287,
-     18.43,
+     17.527,
+     17.645,
      "her"
     ],
     [
-     18.439,
-     18.582,
+     17.652,
+     17.77,
      "in"
     ],
     [
-     18.591,
-     18.734,
+     17.778,
+     17.896,
      "the"
     ],
     [
-     18.743,
-     19.05,
+     17.903,
+     18.157,
      "street."
     ],
     [
-     20.643,
-     20.883,
+     19.337,
+     19.548,
      "But"
     ],
     [
-     20.898,
-     21.338,
+     19.561,
+     19.948,
      "Mariam"
     ],
     [
-     21.366,
-     21.672,
+     19.972,
+     20.242,
      "woke"
     ],
     [
-     21.692,
-     21.865,
+     20.259,
+     20.411,
      "up"
     ],
     [
-     21.876,
-     22.049,
+     20.421,
+     20.573,
      "in"
     ],
     [
-     22.06,
-     22.234,
+     20.583,
+     20.735,
      "a"
     ],
     [
-     22.245,
-     22.551,
-     "cave."
+     20.745,
+     21.014,
+     "cave,"
     ],
     [
-     23.546,
-     23.742,
-     "And"
+     21.47,
+     21.657,
+     "and"
     ],
     [
-     23.754,
-     24.167,
+     21.669,
+     22.063,
      "somebody"
     ],
     [
-     24.193,
-     24.388,
+     22.088,
+     22.275,
      "was"
     ],
     [
-     24.401,
-     24.759,
+     22.287,
+     22.63,
      "taking"
     ],
     [
-     24.782,
-     24.977,
+     22.652,
+     22.839,
      "care"
     ],
     [
-     24.99,
-     25.131,
+     22.851,
+     22.986,
      "of"
     ],
     [
-     25.14,
-     25.281,
+     22.994,
+     23.129,
      "her!"
     ]
    ],
-   "dur": 25.48
+   "dur": 23.247
   },
   "explain-2": {
-   "text": "It was a lady in blue. For four weeks, she fed Mariam, and she taught her about God, until Mariam was well again. Who was the lady? Mariam said it was the Virgin Mary!",
-   "key": "qwen:women-saints|0.95|It was a lady in blue. For four weeks, she fed Mariam, and she taught her about God, until Mariam was well again. Who was the lady? Mariam said it was the Virgin Mary!|{\"Mariam\": \"Mahree-ahm\"}",
+   "text": "It was a lady in blue. For four weeks, she fed Mariam, and she taught her about God, until Mariam was well again. Mariam said it was the Virgin Mary!",
+   "key": "qwen:women-saints|0.95|It was a lady in blue. For four weeks, she fed Mariam, and she taught her about God, until Mariam was well again. Mariam said it was the Virgin Mary!|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
      0.631,
@@ -1058,355 +1246,335 @@
      "blue."
     ],
     [
-     3.245,
-     3.55,
+     3.093,
+     3.385,
      "For"
     ],
     [
-     3.569,
-     3.875,
+     3.404,
+     3.696,
      "four"
     ],
     [
-     3.894,
-     4.284,
+     3.715,
+     4.089,
      "weeks,"
     ],
     [
-     4.309,
-     4.529,
+     4.113,
+     4.324,
      "she"
     ],
     [
-     4.544,
-     4.849,
+     4.338,
+     4.63,
      "fed"
     ],
     [
-     4.868,
-     5.428,
+     4.649,
+     5.185,
      "Mariam,"
     ],
     [
-     5.464,
-     5.769,
+     5.22,
+     5.512,
      "and"
     ],
     [
-     5.788,
-     6.009,
+     5.531,
+     5.742,
      "she"
     ],
     [
-     6.023,
-     6.328,
+     5.756,
+     6.048,
      "taught"
     ],
     [
-     6.348,
-     6.568,
+     6.067,
+     6.278,
      "her"
     ],
     [
-     6.582,
-     7.057,
+     6.292,
+     6.747,
      "about"
     ],
     [
-     7.087,
-     7.392,
+     6.776,
+     7.069,
      "God,"
     ],
     [
-     7.412,
-     7.887,
+     7.087,
+     7.543,
      "until"
     ],
     [
-     7.917,
-     8.477,
+     7.572,
+     8.108,
      "Mariam"
     ],
     [
-     8.512,
-     8.818,
+     8.142,
+     8.435,
      "was"
     ],
     [
-     8.837,
-     9.142,
+     8.454,
+     8.746,
      "well"
     ],
     [
-     9.162,
-     9.552,
+     8.765,
+     9.139,
      "again."
     ],
     [
-     10.434,
-     10.587,
-     "Who"
-    ],
-    [
-     10.597,
-     10.81,
-     "was"
-    ],
-    [
-     10.823,
-     10.977,
-     "the"
-    ],
-    [
-     10.986,
-     11.317,
-     "lady?"
-    ],
-    [
-     12.509,
-     13.044,
+     10.187,
+     10.628,
      "Mariam"
     ],
     [
-     13.079,
-     13.371,
+     10.657,
+     10.897,
      "said"
     ],
     [
-     13.389,
-     13.6,
+     10.913,
+     11.087,
      "it"
     ],
     [
-     13.614,
-     13.906,
+     11.098,
+     11.338,
      "was"
     ],
     [
-     13.924,
-     14.135,
+     11.354,
+     11.528,
      "the"
     ],
     [
-     14.149,
-     14.684,
+     11.539,
+     11.98,
      "Virgin"
     ],
     [
-     14.718,
-     15.091,
+     12.008,
+     12.316,
      "Mary!"
     ]
    ],
-   "dur": 15.245
+   "dur": 12.591
   },
   "lady-q": {
    "text": "Who did Mariam say took care of her? The Virgin Mary, a queen of Egypt, or her two birds?",
-   "key": "qwen:women-saints|0.95|Who did Mariam say took care of her? The Virgin Mary, a queen of Egypt, or her two birds?|{\"Mariam\": \"Mahree-ahm\"}",
+   "key": "qwen:women-saints|0.95|Who did Mariam say took care of her? The Virgin Mary, a queen of Egypt, or her two birds?|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
-     0.428,
-     0.64,
+     0.419,
+     0.583,
      "Who"
     ],
     [
-     0.653,
-     0.946,
+     0.594,
+     0.822,
      "did"
     ],
     [
-     0.965,
-     1.503,
+     0.836,
+     1.254,
      "Mariam"
     ],
     [
-     1.537,
-     1.83,
+     1.281,
+     1.508,
      "say"
     ],
     [
-     1.849,
-     2.142,
+     1.523,
+     1.751,
      "took"
     ],
     [
-     2.161,
-     2.454,
+     1.765,
+     1.993,
      "care"
     ],
     [
-     2.473,
-     2.685,
+     2.008,
+     2.172,
      "of"
     ],
     [
-     2.698,
-     2.91,
+     2.183,
+     2.347,
      "her?"
     ],
     [
-     3.656,
-     3.845,
+     2.983,
+     3.171,
      "The"
     ],
     [
-     3.857,
-     4.336,
+     3.183,
+     3.662,
      "Virgin"
     ],
     [
-     4.366,
-     4.7,
+     3.693,
+     4.026,
      "Mary,"
     ],
     [
-     5.043,
-     5.216,
+     4.369,
+     4.542,
      "a"
     ],
     [
-     5.227,
-     5.533,
+     4.553,
+     4.859,
      "queen"
     ],
     [
-     5.552,
-     5.725,
+     4.879,
+     5.052,
      "of"
     ],
     [
-     5.736,
-     6.176,
+     5.063,
+     5.502,
      "Egypt,"
     ],
     [
-     6.609,
-     6.855,
+     5.935,
+     6.181,
      "or"
     ],
     [
-     6.871,
-     7.117,
+     6.197,
+     6.443,
      "her"
     ],
     [
-     7.133,
-     7.379,
+     6.459,
+     6.705,
      "two"
     ],
     [
-     7.395,
-     7.831,
+     6.721,
+     7.157,
      "birds?"
     ]
    ],
-   "dur": 8.001
+   "dur": 7.327
   },
   "lady-q-recap": {
    "text": "Who did Mariam say took care of her? The Virgin Mary, a queen of Egypt, or her two birds?",
-   "key": "qwen:women-saints|0.95|Who did Mariam say took care of her? The Virgin Mary, a queen of Egypt, or her two birds?|{\"Mariam\": \"Mahree-ahm\"}",
+   "key": "qwen:women-saints|0.95|Who did Mariam say took care of her? The Virgin Mary, a queen of Egypt, or her two birds?|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
-     0.428,
-     0.64,
+     0.419,
+     0.583,
      "Who"
     ],
     [
-     0.653,
-     0.946,
+     0.594,
+     0.822,
      "did"
     ],
     [
-     0.965,
-     1.503,
+     0.836,
+     1.254,
      "Mariam"
     ],
     [
-     1.537,
-     1.83,
+     1.281,
+     1.508,
      "say"
     ],
     [
-     1.849,
-     2.142,
+     1.523,
+     1.751,
      "took"
     ],
     [
-     2.161,
-     2.454,
+     1.765,
+     1.993,
      "care"
     ],
     [
-     2.473,
-     2.685,
+     2.008,
+     2.172,
      "of"
     ],
     [
-     2.698,
-     2.91,
+     2.183,
+     2.347,
      "her?"
     ],
     [
-     3.656,
-     3.845,
+     2.983,
+     3.171,
      "The"
     ],
     [
-     3.857,
-     4.336,
+     3.183,
+     3.662,
      "Virgin"
     ],
     [
-     4.366,
-     4.7,
+     3.693,
+     4.026,
      "Mary,"
     ],
     [
-     5.043,
-     5.216,
+     4.369,
+     4.542,
      "a"
     ],
     [
-     5.227,
-     5.533,
+     4.553,
+     4.859,
      "queen"
     ],
     [
-     5.552,
-     5.725,
+     4.879,
+     5.052,
      "of"
     ],
     [
-     5.736,
-     6.176,
+     5.063,
+     5.502,
      "Egypt,"
     ],
     [
-     6.609,
-     6.855,
+     5.935,
+     6.181,
      "or"
     ],
     [
-     6.871,
-     7.117,
+     6.197,
+     6.443,
      "her"
     ],
     [
-     7.133,
-     7.379,
+     6.459,
+     6.705,
      "two"
     ],
     [
-     7.395,
-     7.831,
+     6.721,
+     7.157,
      "birds?"
     ]
    ],
-   "dur": 8.001
+   "dur": 7.327
   },
   "lead-3": {
-   "text": "The Virgin Mary! When Mariam grew up, she went to work in people's houses. She cooked, and she cleaned. And most of all, she loved to help the poor families.",
-   "key": "qwen:women-saints|0.95|The Virgin Mary! When Mariam grew up, she went to work in people's houses. She cooked, and she cleaned. And most of all, she loved to help the poor families.|{\"Mariam\": \"Mahree-ahm\"}",
+   "text": "The Virgin Mary! When Mariam grew up, she went to work in people's houses. She cooked, and she cleaned, and she loved to help the poor families.",
+   "key": "qwen:women-saints|0.95|The Virgin Mary! When Mariam grew up, she went to work in people's houses. She cooked, and she cleaned, and she loved to help the poor families.|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
      0.39,
@@ -1424,146 +1592,131 @@
      "Mary!"
     ],
     [
-     2.476,
-     2.759,
+     2.721,
+     2.961,
      "When"
     ],
     [
-     2.777,
-     3.296,
+     2.977,
+     3.417,
      "Mariam"
     ],
     [
-     3.329,
-     3.613,
+     3.446,
+     3.686,
      "grew"
     ],
     [
-     3.631,
-     3.835,
+     3.701,
+     3.875,
      "up,"
     ],
     [
-     4.171,
-     4.316,
+     4.353,
+     4.509,
      "she"
     ],
     [
-     4.325,
-     4.581,
+     4.519,
+     4.797,
      "went"
     ],
     [
-     4.597,
-     4.741,
+     4.814,
+     4.971,
      "to"
     ],
     [
-     4.751,
-     4.951,
+     4.981,
+     5.198,
      "work"
     ],
     [
-     4.964,
-     5.108,
+     5.212,
+     5.369,
      "in"
     ],
     [
-     5.117,
-     5.484,
+     5.379,
+     5.777,
      "people's"
     ],
     [
-     5.508,
-     5.874,
+     5.802,
+     6.2,
      "houses."
     ],
     [
-     6.804,
-     7.056,
+     7.513,
+     7.754,
      "She"
     ],
     [
-     7.072,
-     7.518,
+     7.769,
+     8.196,
      "cooked,"
     ],
     [
-     8.093,
-     8.337,
+     8.546,
+     8.794,
      "and"
     ],
     [
-     8.353,
-     8.529,
+     8.81,
+     8.989,
      "she"
     ],
     [
-     8.541,
-     8.921,
-     "cleaned."
+     9.0,
+     9.386,
+     "cleaned,"
     ],
     [
-     9.914,
-     10.393,
-     "And"
+     9.681,
+     9.912,
+     "and"
     ],
     [
-     10.424,
-     11.169,
-     "most"
-    ],
-    [
-     11.217,
-     11.563,
-     "of"
-    ],
-    [
-     11.585,
-     11.931,
-     "all,"
-    ],
-    [
-     12.074,
-     12.147,
+     9.927,
+     10.094,
      "she"
     ],
     [
-     12.151,
-     12.28,
+     10.104,
+     10.399,
      "loved"
     ],
     [
-     12.288,
-     12.361,
+     10.418,
+     10.584,
      "to"
     ],
     [
-     12.366,
-     12.494,
+     10.595,
+     10.89,
      "help"
     ],
     [
-     12.502,
-     12.575,
+     10.909,
+     11.075,
      "the"
     ],
     [
-     12.58,
-     12.681,
+     11.086,
+     11.317,
      "poor"
     ],
     [
-     12.687,
-     12.9,
+     11.331,
+     11.818,
      "families."
     ]
    ],
-   "dur": 13.055
+   "dur": 12.086
   },
   "explain-3": {
-   "text": "Then she went far away to France, and she became a Carmelite sister. The sisters loved her! But Mariam never bragged. She called herself, the little nothing. She knew that everything good comes from God. And she said,",
-   "key": "qwen:women-saints|0.95|Then she went far away to France, and she became a Carmelite sister. The sisters loved her! But Mariam never bragged. She called herself, the little nothing. She knew that everything good comes from God. And she said,|{\"Mariam\": \"Mahree-ahm\"}",
+   "text": "Then she went far away to France, and she became a Carmelite sister. The sisters loved her! But Mariam never bragged. She called herself, the little nothing. And she said,",
+   "key": "qwen:women-saints|0.95|Then she went far away to France, and she became a Carmelite sister. The sisters loved her! But Mariam never bragged. She called herself, the little nothing. And she said,|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
      0.662,
@@ -1651,367 +1804,250 @@
      "her!"
     ],
     [
-     8.093,
-     8.386,
+     8.132,
+     8.365,
      "But"
     ],
     [
-     8.404,
-     8.94,
+     8.38,
+     8.809,
      "Mariam"
     ],
     [
-     8.975,
-     9.348,
+     8.836,
+     9.135,
      "never"
     ],
     [
-     9.372,
-     9.827,
+     9.154,
+     9.517,
      "bragged."
     ],
     [
-     10.891,
-     11.048,
+     10.639,
+     10.796,
      "She"
     ],
     [
-     11.058,
-     11.337,
+     10.806,
+     11.084,
      "called"
     ],
     [
-     11.354,
-     11.753,
+     11.102,
+     11.501,
      "herself,"
     ],
     [
-     12.366,
-     12.544,
+     12.113,
+     12.292,
      "the"
     ],
     [
-     12.556,
-     12.941,
+     12.303,
+     12.688,
      "little"
     ],
     [
-     12.966,
-     13.351,
+     12.713,
+     13.098,
      "nothing."
     ],
     [
-     14.295,
-     14.484,
-     "She"
-    ],
-    [
-     14.496,
-     14.684,
-     "knew"
-    ],
-    [
-     14.696,
-     14.957,
-     "that"
-    ],
-    [
-     14.974,
-     15.524,
-     "everything"
-    ],
-    [
-     15.559,
-     15.82,
-     "good"
-    ],
-    [
-     15.837,
-     16.17,
-     "comes"
-    ],
-    [
-     16.191,
-     16.525,
-     "from"
-    ],
-    [
-     16.546,
-     16.807,
-     "God."
-    ],
-    [
-     18.006,
-     18.271,
+     14.089,
+     14.354,
      "And"
     ],
     [
-     18.288,
-     18.479,
+     14.371,
+     14.562,
      "she"
     ],
     [
-     18.491,
-     18.756,
+     14.574,
+     14.839,
      "said,"
     ]
    ],
-   "dur": 19.036
-  },
-  "quote-2": {
-   "text": "If you think to do good for your brother, God will think of you.",
-   "key": "qwen:women-saints|0.855|If you think to do good for your brother, God will think of you.|[[\"If you think to do good for your brother, God will think of you.\", \"qwen:saint-martha\", 0.92]]",
-   "words": [
-    [
-     0.651,
-     0.829,
-     "If"
-    ],
-    [
-     0.84,
-     1.018,
-     "you"
-    ],
-    [
-     1.029,
-     1.343,
-     "think"
-    ],
-    [
-     1.363,
-     1.541,
-     "to"
-    ],
-    [
-     1.552,
-     1.73,
-     "do"
-    ],
-    [
-     1.741,
-     1.987,
-     "good"
-    ],
-    [
-     2.003,
-     2.249,
-     "for"
-    ],
-    [
-     2.264,
-     2.51,
-     "your"
-    ],
-    [
-     2.526,
-     2.908,
-     "brother,"
-    ],
-    [
-     3.209,
-     3.45,
-     "God"
-    ],
-    [
-     3.466,
-     3.707,
-     "will"
-    ],
-    [
-     3.722,
-     4.03,
-     "think"
-    ],
-    [
-     4.05,
-     4.224,
-     "of"
-    ],
-    [
-     4.235,
-     4.409,
-     "you."
-    ]
-   ],
-   "dur": 4.558
+   "dur": 15.119
   },
   "nothing-q": {
    "text": "What did Sister Mariam call herself? The great queen, the big boss, or the little nothing?",
-   "key": "qwen:women-saints|0.95|What did Sister Mariam call herself? The great queen, the big boss, or the little nothing?|{\"Mariam\": \"Mahree-ahm\"}",
+   "key": "qwen:women-saints|0.95|What did Sister Mariam call herself? The great queen, the big boss, or the little nothing?|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
-     0.679,
-     0.975,
+     0.191,
+     0.459,
      "What"
     ],
     [
-     0.994,
-     1.289,
+     0.476,
+     0.744,
      "did"
     ],
     [
-     1.308,
-     1.768,
+     0.761,
+     1.178,
      "Sister"
     ],
     [
-     1.797,
-     2.339,
+     1.205,
+     1.696,
      "Mariam"
     ],
     [
-     2.374,
-     2.669,
+     1.728,
+     1.996,
      "call"
     ],
     [
-     2.688,
-     3.23,
+     2.013,
+     2.505,
      "herself?"
     ],
     [
-     4.309,
-     4.502,
+     3.467,
+     3.66,
      "The"
     ],
     [
-     4.515,
-     4.931,
+     3.673,
+     4.089,
      "great"
     ],
     [
-     4.958,
-     5.3,
+     4.116,
+     4.458,
      "queen,"
     ],
     [
-     5.565,
-     5.774,
+     4.723,
+     4.931,
      "the"
     ],
     [
-     5.787,
-     6.075,
+     4.945,
+     5.233,
      "big"
     ],
     [
-     6.094,
-     6.382,
+     5.252,
+     5.54,
      "boss,"
     ],
     [
-     6.517,
-     6.678,
+     5.675,
+     5.836,
      "or"
     ],
     [
-     6.688,
-     6.848,
+     5.846,
+     6.006,
      "the"
     ],
     [
-     6.859,
-     7.204,
+     6.017,
+     6.362,
      "little"
     ],
     [
-     7.226,
-     7.572,
+     6.384,
+     6.73,
      "nothing?"
     ]
    ],
-   "dur": 7.748
+   "dur": 6.906
   },
   "nothing-q-recap": {
    "text": "What did Sister Mariam call herself? The great queen, the big boss, or the little nothing?",
-   "key": "qwen:women-saints|0.95|What did Sister Mariam call herself? The great queen, the big boss, or the little nothing?|{\"Mariam\": \"Mahree-ahm\"}",
+   "key": "qwen:women-saints|0.95|What did Sister Mariam call herself? The great queen, the big boss, or the little nothing?|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
-     0.679,
-     0.975,
+     0.191,
+     0.459,
      "What"
     ],
     [
-     0.994,
-     1.289,
+     0.476,
+     0.744,
      "did"
     ],
     [
-     1.308,
-     1.768,
+     0.761,
+     1.178,
      "Sister"
     ],
     [
-     1.797,
-     2.339,
+     1.205,
+     1.696,
      "Mariam"
     ],
     [
-     2.374,
-     2.669,
+     1.728,
+     1.996,
      "call"
     ],
     [
-     2.688,
-     3.23,
+     2.013,
+     2.505,
      "herself?"
     ],
     [
-     4.309,
-     4.502,
+     3.467,
+     3.66,
      "The"
     ],
     [
-     4.515,
-     4.931,
+     3.673,
+     4.089,
      "great"
     ],
     [
-     4.958,
-     5.3,
+     4.116,
+     4.458,
      "queen,"
     ],
     [
-     5.565,
-     5.774,
+     4.723,
+     4.931,
      "the"
     ],
     [
-     5.787,
-     6.075,
+     4.945,
+     5.233,
      "big"
     ],
     [
-     6.094,
-     6.382,
+     5.252,
+     5.54,
      "boss,"
     ],
     [
-     6.517,
-     6.678,
+     5.675,
+     5.836,
      "or"
     ],
     [
-     6.688,
-     6.848,
+     5.846,
+     6.006,
      "the"
     ],
     [
-     6.859,
-     7.204,
+     6.017,
+     6.362,
      "little"
     ],
     [
-     7.226,
-     7.572,
+     6.384,
+     6.73,
      "nothing?"
     ]
    ],
-   "dur": 7.748
+   "dur": 6.906
   },
   "lead-4": {
-   "text": "The little nothing! Then Sister Mariam went back to her own land, to Bethlehem, where Jesus was born. The sisters needed a house there. And only Mariam could speak Arabic with the builders. So she showed them what to do!",
-   "key": "qwen:women-saints|0.95|The little nothing! Then Sister Mariam went back to her own land, to Bethlehem, where Jesus was born. The sisters needed a house there. And only Mariam could speak Arabic with the builders. So she showed them what to do!|{\"Mariam\": \"Mahree-ahm\"}",
+   "text": "The little nothing! Then, in the year 1875, Sister Mariam went to Bethlehem, where Jesus was born. The sisters needed a house there. And only Mariam could speak Arabic with the builders.",
+   "key": "qwen:women-saints|0.95|The little nothing! Then, in the year 1875, Sister Mariam went to Bethlehem, where Jesus was born. The sisters needed a house there. And only Mariam could speak Arabic with the builders.|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
      0.461,
@@ -2030,237 +2066,155 @@
     ],
     [
      2.553,
-     2.7,
-     "Then"
+     4.802,
+     "Then,"
     ],
     [
-     2.709,
-     2.938,
+     5.384,
+     5.477,
+     "in"
+    ],
+    [
+     5.483,
+     5.577,
+     "the"
+    ],
+    [
+     5.583,
+     5.713,
+     "year"
+    ],
+    [
+     5.722,
+     6.862,
+     "1875,"
+    ],
+    [
+     7.032,
+     7.116,
      "Sister"
     ],
     [
-     2.953,
-     3.222,
+     7.121,
+     7.22,
      "Mariam"
     ],
     [
-     3.24,
-     3.427,
+     7.226,
+     7.294,
      "went"
     ],
     [
-     3.439,
-     3.587,
-     "back"
-    ],
-    [
-     3.596,
-     3.702,
+     7.299,
+     7.338,
      "to"
     ],
     [
-     3.709,
-     3.815,
-     "her"
-    ],
-    [
-     3.822,
-     3.969,
-     "own"
-    ],
-    [
-     3.978,
-     4.166,
-     "land,"
-    ],
-    [
-     4.283,
-     4.532,
-     "to"
-    ],
-    [
-     4.548,
-     5.37,
+     7.34,
+     7.468,
      "Bethlehem,"
     ],
     [
-     5.733,
-     6.122,
+     7.78,
+     8.023,
      "where"
     ],
     [
-     6.147,
-     6.86,
+     8.038,
+     8.483,
      "Jesus"
     ],
     [
-     6.906,
-     7.295,
+     8.511,
+     8.754,
      "was"
     ],
     [
-     7.32,
-     7.818,
+     8.769,
+     9.079,
      "born."
     ],
     [
-     8.553,
-     8.704,
+     9.732,
+     9.883,
      "The"
     ],
     [
-     8.714,
-     9.098,
+     9.893,
+     10.277,
      "sisters"
     ],
     [
-     9.122,
-     9.448,
+     10.301,
+     10.627,
      "needed"
     ],
     [
-     9.469,
-     9.62,
+     10.648,
+     10.799,
      "a"
     ],
     [
-     9.63,
-     9.897,
+     10.809,
+     11.076,
      "house"
     ],
     [
-     9.914,
-     10.124,
+     11.093,
+     11.303,
      "there."
     ],
     [
-     11.095,
-     11.343,
+     12.254,
+     12.506,
      "And"
     ],
     [
-     11.358,
-     11.744,
+     12.522,
+     12.914,
      "only"
     ],
     [
-     11.768,
-     12.222,
+     12.939,
+     13.401,
      "Mariam"
     ],
     [
-     12.251,
-     12.499,
+     13.431,
+     13.682,
      "could"
     ],
     [
-     12.515,
-     12.831,
+     13.699,
+     14.02,
      "speak"
     ],
     [
-     12.852,
-     13.306,
+     14.041,
+     14.503,
      "Arabic"
     ],
     [
-     13.335,
-     13.582,
+     14.532,
+     14.784,
      "with"
     ],
     [
-     13.598,
-     13.777,
+     14.8,
+     14.982,
      "the"
     ],
     [
-     13.789,
-     14.243,
+     14.994,
+     15.456,
      "builders."
-    ],
-    [
-     15.153,
-     15.433,
-     "So"
-    ],
-    [
-     15.451,
-     15.653,
-     "she"
-    ],
-    [
-     15.666,
-     16.024,
-     "showed"
-    ],
-    [
-     16.047,
-     16.327,
-     "them"
-    ],
-    [
-     16.345,
-     16.625,
-     "what"
-    ],
-    [
-     16.643,
-     16.845,
-     "to"
-    ],
-    [
-     16.858,
-     17.06,
-     "do!"
     ]
    ],
-   "dur": 17.309
-  },
-  "build-tap": {
-   "text": "Tap the stones to build the house!",
-   "key": "qwen:women-saints|0.95|Tap the stones to build the house!",
-   "words": [
-    [
-     0.45,
-     0.689,
-     "Tap"
-    ],
-    [
-     0.704,
-     0.877,
-     "the"
-    ],
-    [
-     0.888,
-     1.328,
-     "stones"
-    ],
-    [
-     1.356,
-     1.529,
-     "to"
-    ],
-    [
-     1.54,
-     1.846,
-     "build"
-    ],
-    [
-     1.865,
-     2.038,
-     "the"
-    ],
-    [
-     2.049,
-     2.355,
-     "house!"
-    ]
-   ],
-   "dur": 2.484
+   "dur": 15.75
   },
   "build-tap-recap": {
    "text": "True or false? Sister Mariam helped to build a house for the sisters in Bethlehem.",
-   "key": "qwen:women-saints|0.95|True or false? Sister Mariam helped to build a house for the sisters in Bethlehem.|{\"Mariam\": \"Mahree-ahm\"}",
+   "key": "qwen:women-saints|0.95|True or false? Sister Mariam helped to build a house for the sisters in Bethlehem.|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
      0.617,
@@ -2278,71 +2232,71 @@
      "false?"
     ],
     [
-     2.584,
-     2.964,
+     2.773,
+     3.089,
      "Sister"
     ],
     [
-     2.988,
-     3.436,
+     3.109,
+     3.481,
      "Mariam"
     ],
     [
-     3.464,
-     3.844,
+     3.505,
+     3.821,
      "helped"
     ],
     [
-     3.868,
-     4.044,
+     3.841,
+     3.987,
      "to"
     ],
     [
-     4.056,
-     4.367,
+     3.997,
+     4.256,
      "build"
     ],
     [
-     4.387,
-     4.564,
+     4.273,
+     4.419,
      "a"
     ],
     [
-     4.575,
-     4.887,
+     4.428,
+     4.688,
      "house"
     ],
     [
+     4.704,
      4.907,
-     5.151,
      "for"
     ],
     [
-     5.166,
-     5.342,
+     4.92,
+     5.067,
      "the"
     ],
     [
-     5.354,
-     5.801,
+     5.076,
+     5.448,
      "sisters"
     ],
     [
-     5.83,
-     6.006,
+     5.472,
+     5.618,
      "in"
     ],
     [
-     6.017,
-     6.6,
+     5.628,
+     6.112,
      "Bethlehem."
     ]
    ],
-   "dur": 6.822
+   "dur": 6.316
   },
   "explain-4": {
    "text": "Look how tall it is! One very hot day, Sister Mariam carried drinks to the builders. She fell down the stairs, and she broke her arm. She got very sick, and in a few days, she died. She was only thirty-two.",
-   "key": "qwen:women-saints|0.95|Look how tall it is! One very hot day, Sister Mariam carried drinks to the builders. She fell down the stairs, and she broke her arm. She got very sick, and in a few days, she died. She was only thirty-two.|{\"Mariam\": \"Mahree-ahm\"}",
+   "key": "qwen:women-saints|0.95|Look how tall it is! One very hot day, Sister Mariam carried drinks to the builders. She fell down the stairs, and she broke her arm. She got very sick, and in a few days, she died. She was only thirty-two.|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
      0.23,
@@ -2370,191 +2324,191 @@
      "is!"
     ],
     [
-     2.254,
-     2.473,
+     2.399,
+     2.698,
      "One"
     ],
     [
-     2.487,
-     2.767,
+     2.717,
+     3.098,
      "very"
     ],
     [
-     2.785,
-     3.004,
+     3.122,
+     3.421,
      "hot"
     ],
     [
-     3.018,
-     3.237,
+     3.44,
+     3.738,
      "day,"
     ],
     [
-     3.353,
-     3.794,
+     4.279,
+     4.659,
      "Sister"
     ],
     [
-     3.822,
-     4.341,
+     4.683,
+     5.131,
      "Mariam"
     ],
     [
-     4.375,
-     4.815,
+     5.16,
+     5.54,
      "carried"
     ],
     [
-     4.843,
-     5.363,
+     5.564,
+     6.012,
      "drinks"
     ],
     [
-     5.396,
-     5.6,
+     6.04,
+     6.217,
      "to"
     ],
     [
-     5.613,
-     5.818,
+     6.228,
+     6.405,
      "the"
     ],
     [
-     5.831,
-     6.35,
+     6.416,
+     6.864,
      "builders."
     ],
     [
-     7.336,
-     7.511,
+     7.842,
+     8.017,
      "She"
     ],
     [
-     7.523,
-     7.765,
+     8.028,
+     8.27,
      "fell"
     ],
     [
-     7.781,
-     8.091,
+     8.286,
+     8.596,
      "down"
     ],
     [
-     8.11,
-     8.285,
+     8.616,
+     8.791,
      "the"
     ],
     [
-     8.297,
-     8.674,
+     8.802,
+     9.179,
      "stairs,"
     ],
     [
-     8.698,
-     8.941,
+     9.203,
+     9.446,
      "and"
     ],
     [
-     8.956,
-     9.131,
+     9.461,
+     9.636,
      "she"
     ],
     [
-     9.142,
-     9.52,
+     9.648,
+     10.025,
      "broke"
     ],
     [
-     9.544,
-     9.719,
+     10.049,
+     10.224,
      "her"
     ],
     [
-     9.73,
-     9.973,
+     10.235,
+     10.478,
      "arm."
     ],
     [
-     10.98,
-     11.22,
+     11.486,
+     11.725,
      "She"
     ],
     [
-     11.235,
-     11.567,
+     11.74,
+     12.072,
      "got"
     ],
     [
-     11.588,
-     12.012,
+     12.093,
+     12.517,
      "very"
     ],
     [
-     12.039,
-     12.371,
+     12.544,
+     12.876,
      "sick,"
     ],
     [
-     12.392,
-     12.724,
+     12.897,
+     13.229,
      "and"
     ],
     [
-     12.745,
-     12.985,
+     13.25,
+     13.49,
      "in"
     ],
     [
-     13.0,
-     13.24,
+     13.505,
+     13.745,
      "a"
     ],
     [
-     13.255,
-     13.587,
+     13.76,
+     14.092,
      "few"
     ],
     [
-     13.608,
-     14.032,
+     14.113,
+     14.537,
      "days,"
     ],
     [
-     14.059,
-     14.299,
+     14.564,
+     14.804,
      "she"
     ],
     [
-     14.314,
-     14.738,
+     14.819,
+     15.243,
      "died."
     ],
     [
-     15.942,
-     16.118,
+     16.447,
+     16.624,
      "She"
     ],
     [
-     16.13,
-     16.374,
+     16.635,
+     16.879,
      "was"
     ],
     [
-     16.39,
-     16.77,
+     16.895,
+     17.275,
      "only"
     ],
     [
-     16.794,
-     17.243,
+     17.3,
+     17.748,
      "thirty-two."
     ]
    ],
-   "dur": 17.393
+   "dur": 17.898
   },
   "heaven": {
    "text": "And Jesus kept his promise. He stays with her for ever! Now Saint Mariam is with him in heaven. She was a Melkite, and Melkites are Eastern Catholics. And this is how she prayed,",
-   "key": "qwen:women-saints|0.95|And Jesus kept his promise. He stays with her for ever! Now Saint Mariam is with him in heaven. She was a Melkite, and Melkites are Eastern Catholics. And this is how she prayed,|{\"Mariam\": \"Mahree-ahm\", \"Melkite\": \"Mel-kite\"}",
+   "key": "qwen:women-saints|0.95|And Jesus kept his promise. He stays with her for ever! Now Saint Mariam is with him in heaven. She was a Melkite, and Melkites are Eastern Catholics. And this is how she prayed,|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
      0.565,
@@ -2612,389 +2566,300 @@
      "ever!"
     ],
     [
-     5.43,
-     5.698,
+     5.86,
+     6.132,
      "Now"
     ],
     [
-     5.715,
-     6.131,
+     6.15,
+     6.573,
      "Saint"
     ],
     [
-     6.158,
-     6.649,
+     6.6,
+     7.099,
      "Mariam"
     ],
     [
-     6.68,
-     6.874,
+     7.131,
+     7.327,
      "is"
     ],
     [
-     6.886,
-     7.154,
+     7.34,
+     7.612,
      "with"
     ],
     [
-     7.171,
-     7.439,
+     7.63,
+     7.902,
      "him"
     ],
     [
-     7.456,
-     7.649,
+     7.919,
+     8.116,
      "in"
     ],
     [
-     7.661,
-     8.078,
+     8.128,
+     8.552,
      "heaven."
     ],
     [
-     9.159,
-     9.328,
+     9.5,
+     9.656,
      "She"
     ],
     [
-     9.339,
-     9.573,
+     9.666,
+     9.883,
      "was"
     ],
     [
-     9.588,
-     9.757,
+     9.897,
+     10.053,
      "a"
     ],
     [
-     9.768,
-     10.262,
+     10.063,
+     10.52,
      "Melkite,"
     ],
     [
-     10.7,
-     10.943,
+     11.122,
+     11.365,
      "and"
     ],
     [
-     10.958,
-     11.537,
+     11.38,
+     11.961,
      "Melkites"
     ],
     [
-     11.574,
-     11.748,
+     11.998,
+     12.173,
      "are"
     ],
     [
-     11.76,
-     12.136,
+     12.184,
+     12.562,
      "Eastern"
     ],
     [
-     12.16,
-     12.671,
+     12.586,
+     13.099,
      "Catholics."
     ],
     [
-     14.12,
-     14.338,
+     14.036,
+     14.254,
      "And"
     ],
     [
-     14.352,
-     14.57,
+     14.268,
+     14.486,
      "this"
     ],
     [
-     14.584,
-     14.741,
+     14.499,
+     14.657,
      "is"
     ],
     [
-     14.751,
-     14.969,
+     14.667,
+     14.885,
      "how"
     ],
     [
-     14.983,
-     15.141,
+     14.899,
+     15.056,
      "she"
     ],
     [
-     15.151,
-     15.49,
+     15.066,
+     15.406,
      "prayed,"
     ]
    ],
-   "dur": 16.046
-  },
-  "quote-3": {
-   "text": "Holy Spirit, inspire me. To the true path lead me.",
-   "key": "qwen:women-saints|0.855|Holy Spirit, inspire me. To the true path lead me.|[[\"Holy Spirit, inspire me.\", \"qwen:saint-martha\", 0.92], [\"To the true path lead me.\", \"qwen:saint-martha\", 0.92]]",
-   "words": [
-    [
-     0.477,
-     0.894,
-     "Holy"
-    ],
-    [
-     0.92,
-     1.412,
-     "Spirit,"
-    ],
-    [
-     1.443,
-     2.009,
-     "inspire"
-    ],
-    [
-     2.045,
-     2.239,
-     "me."
-    ],
-    [
-     3.168,
-     3.44,
-     "To"
-    ],
-    [
-     3.458,
-     3.73,
-     "the"
-    ],
-    [
-     3.747,
-     4.124,
-     "true"
-    ],
-    [
-     4.148,
-     4.526,
-     "path"
-    ],
-    [
-     4.55,
-     4.927,
-     "lead"
-    ],
-    [
-     4.951,
-     5.223,
-     "me."
-    ]
-   ],
-   "dur": 5.614
+   "dur": 15.962
   },
   "city-q": {
    "text": "Where did Sister Mariam help build a house? In Bethlehem, in London, or on the moon?",
-   "key": "qwen:women-saints|0.95|Where did Sister Mariam help build a house? In Bethlehem, in London, or on the moon?|{\"Mariam\": \"Mahree-ahm\"}",
+   "key": "qwen:women-saints|0.95|Where did Sister Mariam help build a house? In Bethlehem, in London, or on the moon?|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
-     0.657,
-     0.953,
+     0.677,
+     0.933,
      "Where"
     ],
     [
-     0.972,
-     1.267,
+     0.949,
+     1.205,
      "did"
     ],
     [
-     1.286,
-     1.746,
+     1.222,
+     1.62,
      "Sister"
     ],
     [
-     1.776,
-     2.318,
+     1.645,
+     2.114,
      "Mariam"
     ],
     [
-     2.352,
-     2.73,
+     2.144,
+     2.471,
      "help"
     ],
     [
-     2.754,
-     3.132,
+     2.492,
+     2.819,
      "build"
     ],
     [
-     3.156,
-     3.37,
+     2.84,
+     3.025,
      "a"
     ],
     [
-     3.384,
-     3.762,
+     3.037,
+     3.364,
      "house?"
     ],
     [
-     4.292,
-     4.388,
+     3.955,
+     4.051,
      "In"
     ],
     [
-     4.394,
-     4.712,
+     4.057,
+     4.375,
      "Bethlehem,"
     ],
     [
-     4.824,
-     4.944,
+     4.487,
+     4.607,
      "in"
     ],
     [
-     4.952,
-     5.257,
+     4.615,
+     4.92,
      "London,"
     ],
     [
-     5.561,
-     5.901,
+     5.224,
+     5.564,
      "or"
     ],
     [
-     5.922,
-     6.262,
+     5.585,
+     5.925,
      "on"
     ],
     [
-     6.283,
-     6.623,
+     5.946,
+     6.286,
      "the"
     ],
     [
-     6.644,
-     7.114,
+     6.307,
+     6.777,
      "moon?"
     ]
    ],
-   "dur": 7.495
+   "dur": 7.158
   },
   "city-q-recap": {
    "text": "Where did Sister Mariam help build a house? In Bethlehem, in London, or on the moon?",
-   "key": "qwen:women-saints|0.95|Where did Sister Mariam help build a house? In Bethlehem, in London, or on the moon?|{\"Mariam\": \"Mahree-ahm\"}",
+   "key": "qwen:women-saints|0.95|Where did Sister Mariam help build a house? In Bethlehem, in London, or on the moon?|{\"Mariam\": \"Mahreeam\"}",
    "words": [
     [
-     0.657,
-     0.953,
+     0.677,
+     0.933,
      "Where"
     ],
     [
-     0.972,
-     1.267,
+     0.949,
+     1.205,
      "did"
     ],
     [
-     1.286,
-     1.746,
+     1.222,
+     1.62,
      "Sister"
     ],
     [
-     1.776,
-     2.318,
+     1.645,
+     2.114,
      "Mariam"
     ],
     [
-     2.352,
-     2.73,
+     2.144,
+     2.471,
      "help"
     ],
     [
-     2.754,
-     3.132,
+     2.492,
+     2.819,
      "build"
     ],
     [
-     3.156,
-     3.37,
+     2.84,
+     3.025,
      "a"
     ],
     [
-     3.384,
-     3.762,
+     3.037,
+     3.364,
      "house?"
     ],
     [
-     4.292,
-     4.388,
+     3.955,
+     4.051,
      "In"
     ],
     [
-     4.394,
-     4.712,
+     4.057,
+     4.375,
      "Bethlehem,"
     ],
     [
-     4.824,
-     4.944,
+     4.487,
+     4.607,
      "in"
     ],
     [
-     4.952,
-     5.257,
+     4.615,
+     4.92,
      "London,"
     ],
     [
-     5.561,
-     5.901,
+     5.224,
+     5.564,
      "or"
     ],
     [
-     5.922,
-     6.262,
+     5.585,
+     5.925,
      "on"
     ],
     [
-     6.283,
-     6.623,
+     5.946,
+     6.286,
      "the"
     ],
     [
-     6.644,
-     7.114,
+     6.307,
+     6.777,
      "moon?"
     ]
    ],
-   "dur": 7.495
-  },
-  "remember": {
-   "text": "Let's remember! Five quick questions.",
-   "key": "qwen:women-saints|0.95|Let's remember! Five quick questions.",
-   "words": [
-    [
-     0.421,
-     0.709,
-     "Let's"
-    ],
-    [
-     0.728,
-     1.203,
-     "remember!"
-    ],
-    [
-     2.118,
-     2.491,
-     "Five"
-    ],
-    [
-     2.515,
-     2.888,
-     "quick"
-    ],
-    [
-     2.911,
-     3.689,
-     "questions."
-    ]
-   ],
-   "dur": 3.874
+   "dur": 7.158
   },
   "goodbye": {
-   "text": "Great remembering! Saint Mariam's feast is August 26. Today, do something good for your brother, or your sister, or a friend. And give Jesus your heart! Saint Mariam, pray for us!",
-   "key": "qwen:women-saints|0.95|Great remembering! Saint Mariam's feast is August 26. Today, do something good for your brother, or your sister, or a friend. And give Jesus your heart! Saint Mariam, pray for us!|{\"August 26\": \"August twenty-sixth\", \"Mariam\": \"Mahree-ahm\"}",
+   "text": "Great remembering! Saint Mariam's feast is August 26. Today, do something good for somebody, and give Jesus your heart! Saint Mariam, pray for us!",
+   "key": "qwen:women-saints|0.95|Great remembering! Saint Mariam's feast is August 26. Today, do something good for somebody, and give Jesus your heart! Saint Mariam, pray for us!|{\"August 26\": \"August twenty-sixth\", \"Mariam\": \"Mahreeam\"}",
    "words": [
     [
      0.399,
@@ -3007,152 +2872,117 @@
      "remembering!"
     ],
     [
-     2.404,
-     2.812,
+     2.425,
+     2.826,
      "Saint"
     ],
     [
-     2.838,
-     3.393,
+     2.852,
+     3.397,
      "Mariam's"
     ],
     [
-     3.428,
-     3.764,
+     3.432,
+     3.761,
      "feast"
     ],
     [
-     3.785,
-     3.975,
+     3.782,
+     3.969,
      "is"
     ],
     [
-     3.987,
-     4.396,
+     3.981,
+     4.382,
      "August"
     ],
     [
-     4.422,
-     5.195,
+     4.408,
+     5.168,
      "26."
     ],
     [
-     5.837,
-     6.274,
+     6.177,
+     6.607,
      "Today,"
     ],
     [
-     6.774,
-     6.944,
+     6.634,
+     6.834,
      "do"
     ],
     [
-     6.955,
-     7.386,
+     6.846,
+     7.353,
      "something"
     ],
     [
-     7.414,
-     7.649,
+     7.385,
+     7.662,
      "good"
     ],
     [
-     7.664,
-     7.9,
+     7.679,
+     7.956,
      "for"
     ],
     [
-     7.915,
-     8.15,
-     "your"
+     7.973,
+     8.557,
+     "somebody,"
     ],
     [
-     8.165,
-     8.531,
-     "brother,"
+     8.594,
+     8.87,
+     "and"
     ],
     [
-     8.903,
-     9.07,
-     "or"
-    ],
-    [
-     9.08,
-     9.311,
-     "your"
-    ],
-    [
-     9.325,
-     9.684,
-     "sister,"
-    ],
-    [
-     10.158,
-     10.329,
-     "or"
-    ],
-    [
-     10.34,
-     10.512,
-     "a"
-    ],
-    [
-     10.523,
-     10.893,
-     "friend."
-    ],
-    [
-     11.788,
-     12.033,
-     "And"
-    ],
-    [
-     12.048,
-     12.293,
+     8.888,
+     9.164,
      "give"
     ],
     [
-     12.308,
-     12.756,
+     9.182,
+     9.689,
      "Jesus"
     ],
     [
-     12.785,
-     13.029,
+     9.721,
+     9.998,
      "your"
     ],
     [
-     13.044,
-     13.356,
+     10.015,
+     10.368,
      "heart!"
     ],
     [
-     14.216,
-     14.86,
+     11.374,
+     11.804,
      "Saint"
     ],
     [
-     14.901,
-     15.66,
+     11.831,
+     12.338,
      "Mariam,"
     ],
     [
-     15.915,
-     16.208,
+     12.664,
+     13.007,
      "pray"
     ],
     [
-     16.227,
-     16.457,
+     13.029,
+     13.297,
      "for"
     ],
     [
-     16.472,
-     16.638,
+     13.314,
+     13.508,
      "us!"
     ]
    ],
-   "dur": 16.888
+   "dur": 13.645
   }
  }
 }
