@@ -2242,10 +2242,13 @@
     group.add(body); body.scale.setScalar(a.unit * size);
     // a rabbit's boxes name no parts: its back feet, front paws and ears are found by where they are
     const RABBIT = { back: [0, 0.7, -0.5], front: [0, 1.0, 1.1], ears: [0, 4.05, 0.85] };
+    // a goose, duck or hen: its two shins and feet are found the same way, and step in turn from the hip (his note, Dec 26: "the goose feet should actually move")
+    const shin = /^(duck|goose|chicken)/.test(id) ? a.boxes.find(([w, , , x, y]) => x < 0 && x > -0.9 && w < 0.6 && y < 0.4) : null;
+    if (shin) { const [, h, , x, y, z] = shin; RABBIT.leg0 = [x, y + h + 0.3, z]; RABBIT.leg1 = [-x, y + h + 0.3, z]; }
     for (const [w, h, d, x, y, z, col, glow, named] of a.boxes) {
       const m = new THREE.Mesh(unitBox, mat(col, glow)); m.scale.set(w, h, d); m.castShadow = a.move !== "fly";
-      const part = named || (a.move === "hop" ? (y === 0 ? (z < 0 ? "back" : "front") : y >= 4 ? "ears" : null) : null);
-      const piv = part && (a.parts[part] || RABBIT[part]);
+      const part = named || (a.move === "hop" ? (y === 0 ? (z < 0 ? "back" : "front") : y >= 4 ? "ears" : null) : shin && y < 0.4 && Math.abs(x) < 0.9 && x !== 0 ? (x < 0 ? "leg0" : "leg1") : null);
+      const piv = part && (a.parts?.[part] || RABBIT[part]);
       if (piv) {
         if (!parts[part]) { parts[part] = new THREE.Group(); parts[part].position.set(...piv); body.add(parts[part]); }
         m.position.set(x - piv[0], y + h / 2 - piv[1], z - piv[2]); parts[part].add(m);
@@ -2318,7 +2321,8 @@
           if (P.front) P.front.rotation.x = 0.75 * (ease(0.14, 0.28) - ease(0.32, 0.46)) - 0.55 * (ease(0.34, 0.5) - ease(0.6, 0.7));   // tucked, then reaching
           if (P.ears) P.ears.rotation.x = -0.5 * (ease(0.14, 0.34) - ease(0.56, 0.74)) + 0.16 * (ease(0.64, 0.74) - ease(0.78, 0.95));  // blown back, then a flop
         } else {
-          const w = Math.sin(idle * 9); stepLegs(P, w * 0.5);
+          const bird = /^(duck|goose|chicken)/.test(c.is), w = Math.sin(idle * (bird ? 7 : 9)); stepLegs(P, w * 0.5);
+          if (bird) { for (const [q, k] of [["leg0", Math.cos(idle * 7)], ["leg1", -Math.cos(idle * 7)]]) if (P[q]) P[q].position.y = P[q].userData.y ??= P[q].position.y, P[q].position.y = P[q].userData.y + Math.max(0, -k) * 0.35; c.body.rotation.z = w * 0.07; }   // the foot that comes forward is lifted, and it waddles
           if (P.tail) P.tail.rotation.x = -0.15 + Math.sin(idle * 2.3) * 0.2;
           c.body.position.y = Math.abs(w) * 0.008;
         }

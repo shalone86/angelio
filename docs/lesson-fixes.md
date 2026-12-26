@@ -332,3 +332,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **A last "church!" or "teach!" that only ticks sounds cut off** (Dec 26): `clip_check.py` now measures the hiss of a final ch, sh or ss; under 80 ms gets another take.
 - `qwen:saint-james` sounds wrong to him (Lawrence, then Dominic): use `saint-andrew` or `saint-lawrence`.
 - A cloud farther than the camera reaches (40 steps) used to be cut away without a word. Clouds now show at any distance; other far things still need `far:` on the set.
+- **Birds that walk move their feet** (party, Dec 26): geese, ducks and hens step in turn and waddle (`animal` in `core.js` finds their shins). Look at the feet of anything that crosses the picture.
+- **A big instrument stands on the ground**: the player sways, the harp doesn't. Give its ground height as the fourth value in a party's `held` (`kits/party.js`).
