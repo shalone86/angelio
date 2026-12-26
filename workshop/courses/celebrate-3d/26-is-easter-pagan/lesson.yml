@@ -57,7 +57,7 @@ stage:
     cell:
       set: monk-cell
       cast:
-        bede: { body: man-beard, bob: true, figure: monk-black-writing, mark: monk, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        bede: { body: man-beard, bob: true, figure: monk-black-writing, tonsure: crown, mark: monk, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#f0c69a" } }
     house:
       set: roman-house
       cast:

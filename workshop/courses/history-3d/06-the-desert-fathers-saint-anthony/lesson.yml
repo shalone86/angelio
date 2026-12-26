@@ -14,6 +14,7 @@ kicker: The Early Church · Lesson 6
 voice:
   speaker: "qwen:history"
   speed: 0.9
+  respell: { "251": two fifty one }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     desertmother: { speaker: "qwen:saint-martha", speed: 0.88 }
 music:
@@ -93,7 +94,7 @@ sections:
 
   - id: lead-1
     say: >-
-      Welcome, dear friends! Long ago in Egypt, there lived a young man named Anthony. His parents had died, and he took care of his little sister. One day he went to church, and he heard the words of Jesus in the Gospel:
+      Welcome, dear friends! Long ago in Egypt, there lived a young man named Anthony. He was born around the year 251. His parents had died, and he took care of his little sister. One day he went to church, and he heard the words of Jesus in the Gospel:
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: Long ago, camera: talk, grandpa: stand, kid: stand }
@@ -281,6 +282,11 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
+  - says: "Anthony was born around the year 251."
+    in: [lead-1]
+    quotes:
+      - { from: ce, cite: "Catholic Encyclopedia", text: "St. Jerome places his death in 356-357" }
+    note: "He was 105 when he died in 356 (Saint Athanasius and Saint Jerome)."
   - says: "Anthony heard the Gospel in church, gave his land to his neighbors and his money to the poor, and his sister was cared for by holy women."
     in: [lead-1, quote-1, explain-1, give-q]
     quotes:

@@ -337,3 +337,8 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Name a famous war and its armies in plain words (World War Two and the Nazis, the Hundred Years' War and the English, the Battle of the Milvian Bridge): older kids need the frame of reference. No long details (Dec 26).
 - A quote of two sentences names both starts in `voices:`; a sentence without its own voice is read by the narrator.
 - A figure's painted marks (a stole, a scapular, a badge) lie flat: no single block sticks out in front of the chest.
+- **Try the plain name before respelling it** (Thomas, Dec 26): "Uhkwynus" gave a heavy "UHK" and a weak "KWY"; the voice says "Aquinas" (uh-KWY-nuhs) right by itself. Compare takes, and look at the sound of the recorded line, not only a test line.
+- **No flat ridges** (Thomas, Dec 26): far mountains are `peaks` in `kits/middle-benedict.js` (foothills, then high peaks with a lit and a dark side), as in the note on Nerses.
+- **"Who were soldiers" is shown** (Thomas, Dec 26): when the words say what somebody is, the clothes say it too. Thomas's brothers are `aquino-knight` and `aquino-knight-blue`.
+- **Every history and saints lesson says when it happened** (Dec 26): two to four years, famous battles and armies by name, each checked in a source.
+- **Monks and friars of the West have a shaved crown** (his pick, Dec 26): `tonsure: crown` beside `figure:` in the cast and in `thumb.hero`, from about 500 to 1800. Not Eastern monks, not today's monks and friars, not a man before he joins.

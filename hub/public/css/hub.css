@@ -184,9 +184,13 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .tile.day .tile-go { gap: 6px; padding-top: 12px; }
 .day-pic { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: color-mix(in srgb, var(--c) 18%, #fff); display: grid; place-items: center; }
 .day-pic img { width: 100%; height: 100%; object-fit: cover; }
-.day-emoji { position: absolute; left: 8px; bottom: 6px; font-size: 1.6rem; filter: drop-shadow(0 2px 2px #0005); }
 .tile.day b { font-size: 1.02rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tile.day .tile-say { top: 18px; right: 14px; }
+@media (max-width: 719px) { /* Watch & Sing swipes sideways on a phone; the next picture peeks in, so it's clear there's more */
+  #faith .tiles { display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -14px; padding: 6px 14px 10px; scroll-padding-left: 14px; scrollbar-width: none; }
+  #faith .tiles::-webkit-scrollbar { display: none; }
+  #faith .tile { flex: 0 0 62%; max-width: 260px; scroll-snap-align: start; } #faith .tile:first-child { flex-basis: 44%; }
+}
 
 /* Who reads to you? (family voices, picked here for every game) */
 .readers h2 { margin-top: 0; }

@@ -35,7 +35,8 @@ const route = createRouter([
   [/^$/, () => viewHome()],
   [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z]+))?$/, viewPlay],
-  [/^grownups$/, () => viewGrownups(app, { about: `<p><b>Procession!</b> is a fast, gentle touch arcade game built from the
+  [/^grownups$/, () => viewGrownups(app, { about: `<p><b>For all ages.</b></p>
+    <p><b>Procession!</b> is a fast, gentle touch arcade game built from the
     Pico Parish PICO-8 game. Walk ahead of the procession to patch potholes, light street lamps, repair broken bridges, and wave cars &amp; pups off the road — or tap <b>◀ / ▶</b> to steer the procession cleanly around single-lane hazards! Unlock five helpers with special skills. Nothing is collected; best scores and Parish Bells stay on this device.</p>` })],
 ], { before() { stop(); FX.clearFx(); clearToasts(); document.body.classList.remove("proc-game"); } });
 

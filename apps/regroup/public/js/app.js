@@ -405,6 +405,7 @@ async function viewGrownups() {
 
       <h2>How the game teaches regrouping</h2>
       <div class="card prose">
+        <p><b>For 1st through 5th grade:</b> place value, adding and taking away with trading, up to 6-digit numbers, decimals and money.</p>
         <p>Every place has its own color, everywhere in the game: <b class="c0">ones</b>, <b class="c1">tens</b>, <b class="c2">hundreds</b>, <b class="c3">thousands</b>. The numbers sit in colored lanes, and the blocks sit right under them in the same lanes, so a digit and its blocks always match.</p>
         <p><b>Adding:</b> kids push the blocks together, count, and when there are 10 or more, they tap the ones (the blocks, or the lane when the blocks are hidden) to trade. Ten cubes snap into a rod, turn green and fly <b>left</b> into the tens lane, while the little 1 flies left to the top of the tens column at the same time.</p>
         <p><b>Taking away:</b> kids decide whether there are enough. If not, they do the trade themselves: tap the 4 in the tens to take 1 ten (it becomes 3), then tap the ones to move it over. The rod flies <b>right</b> and breaks into 10 cubes, and the 2 becomes 12. When a lane doesn't change, they tap its number to bring it down. Then they tap blocks to take them away and count what's left.</p>
