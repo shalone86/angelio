@@ -1,0 +1,331 @@
+# Modern, lesson 3 (Dec 2026). Home base is Grandpa's study. It cuts away to a village in Ukraine in 1946, a kitchen at night, prison rooms, a priest's house in Croatia, heaven, and the village again in 1989. Computer voices.
+title: "Martyrs Under Communism"
+slug: martyrs-under-communism
+status: draft
+course: history-modern-3d
+number: 3
+excerpt: >-
+  Brave Christians kept the faith in secret, in kitchens and in prisons, until the bells rang again. For kids.
+watch_id: history-martyrs-communism-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, church-walk, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-voyages, missions-lima, modern-carmel, modern-grotto, modern-hidden]
+kicker: The Modern Church · Lesson 3
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Pavlo: Pahvlo, Vasyl: Vahseell, Velychkovsky: Velichkoffskee, Hossu: Hossoo, Iuliu: Yooleeoo, Stepinac: Steppinahts, Aloysius: Alohwishus, Byzantine: Bizenteen, "1946": nineteen forty six, "1960": nineteen sixty, "1989": nineteen eighty nine }
+  cast:
+    jesus: { speaker: "qwen:jesus", speed: 0.9 }
+    monk: { speaker: "qwen:saint-andrew", speed: 0.92 }
+    hossu: { speaker: "qwen:saint-john-old", speed: 0.9 }
+    pope: { speaker: "qwen:men-saints", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#4a2f6e", "#8a68b8", "#ffe2a0"]
+  lead: "Martyrs"
+  title: "Under Communism"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: hidden-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: monk-orthodox-skufia-idle, size: 1.7, pos: [-0.5, -0.12, 0.1], face: 0.25, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+    - { kit: christ-icon, scale: 1.0, pos: [0.62, -0.1, 0.25], face: -0.2 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#c84a5a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", dress: "#3f8a7a", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#6f4329", shirt: "#d8a030", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "The Martyrs" }
+  away:
+    village:
+      set: tserkva-shut
+      cast:
+        father-v: { body: man-beard, figure: east-priest-cassock-idle, mark: priest-out, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+        mom-v: { body: woman, figure: woman-veil-idle, mark: mom-out, recolor: { "#f4efe6": "#d8584a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#7a4a5a", belt: "#3a2a20", shoes: "#5a4030" } }
+        dad-v: { body: man, figure: man-idle, mark: dad-out, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#6a7a8a", belt: "#5a3020", shoes: "#5a4030" } }
+        kid-v: { body: child-girl, figure: kerchief-girl-idle, mark: k1-out, recolor: { "#e8e4dc": "#c84a4a", "#d8d0c0": "#4a6a8a" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        guard-1: { body: man, figure: state-guard-idle, mark: g1, pose: arms-crossed, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+        guard-2: { body: man, figure: state-guard-idle, mark: g2, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+    prayer:
+      set: hidden-room
+      cast:
+        pavlo-a: { body: man-beard, figure: man-beard-idle, mark: monk, walks: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#6a6a5a", belt: "#5a3020", shoes: "#5a4030" } }
+        f-1: { body: woman, figure: woman-veil-idle, mark: f1, hidden: true, pose: pray-standing, recolor: { "#f4efe6": "#c85a4a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#5a6a4a", belt: "#3a2a20", shoes: "#5a4030" } }
+        f-2: { body: man, figure: man-idle, mark: f2, hidden: true, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", shirt: "#5a5a74", belt: "#5a3020", shoes: "#5a4030" } }
+        f-3: { body: old-man, figure: old-man-idle, mark: f3, hidden: true, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", shirt: "#6a5a4a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        f-4: { body: child-girl, figure: kerchief-girl-idle, mark: f4, hidden: true, pose: pray-standing, recolor: { "#e8e4dc": "#e8c050", "#d8d0c0": "#5a7a5a" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        father-p: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest, hidden: true, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+      props:
+        board: { kit: loose-board, mark: board }
+        altar: { kit: secret-altar, mark: table, hidden: true }
+        notes: { kit: song-notes, mark: f1, wide: 2.4, hidden: true }
+    cell:
+      set: north-cell
+      cast:
+        vasyl-c: { body: man-beard, figure: north-prisoner-beard-idle, mark: man, look: { hair: "#8a8278", eyes: "#2a1a10", skin: "#f0c69a" } }
+      props:
+        cup: { kit: lens-cup, mark: table }
+    cell2:
+      set: north-cell
+      cast:
+        hossu-c: { body: man-beard, figure: north-prisoner-beard-idle, mark: by-door, look: { hair: "#c8c6c2", eyes: "#2a1a10", skin: "#e0b48c" } }
+        guard-h: { body: man, figure: state-guard-idle, mark: guard, pose: arms-crossed, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+    house:
+      set: krasic-yard
+      cast:
+        step-y: { body: man, figure: cardinal-idle, mark: bishop, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+        k-y1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", shirt: "#4a7ab0", shoes: "#3a2a20" } }
+        k-y2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#c85a7a", shoes: "#3a2a20" } }
+        g-y1: { body: man, figure: state-guard-idle, mark: g1, pose: arms-crossed, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+        g-y2: { body: man, figure: state-guard-idle, mark: g2, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
+    heaven:
+      set: friends-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        vasyl-h: { body: man-beard, figure: east-bishop-idle, mark: martyr, pose: pray-standing, halo: add, look: { hair: "#8a8278", eyes: "#2a1a10", skin: "#f0c69a" } }
+        step-h: { body: man, figure: cardinal-idle, mark: friend, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+    free:
+      set: tserkva-free
+      cast:
+        father-f: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest, look: { hair: "#c8c6c2", eyes: "#2a1a10", skin: "#f0c69a" } }
+        mom-f: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#f4efe4" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#c85a4a", belt: "#3a2a20", shoes: "#5a4030" } }
+        dad-f: { body: man, figure: man-idle, mark: dad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#f0e8d8", belt: "#5a3020", shoes: "#5a4030" } }
+        k-f1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#4a8ab0", shoes: "#3a2a20" } }
+        k-f2: { body: child-girl, figure: kerchief-girl-idle, mark: k2, recolor: { "#e8e4dc": "#f0c040", "#d8d0c0": "#c84a4a" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        pavlo-f: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: monk, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c" } }
+      props:
+        song: { kit: song-notes, mark: priest, wide: 3.2, hidden: true }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Today's story is about people who were very brave. Not so long ago, rulers called communists took over many countries. They said, There is no God! They closed churches, and they put many people in prison for praying. Orthodox Christians, Catholics, and many others were all hurt. In 1946, they told the Greek Catholics of Ukraine, Your Church is not allowed anymore! And they locked the church doors. But Jesus had said,
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: "Today's story", camera: talk, grandpa: stand, kid: stand }
+      - { at: They closed, go: village, camera: wide, mom-v: { eyes: sad }, kid-v: { eyes: sad } }
+      - { at: In 1946, guard-1: point }
+      - { at: And they locked, camera: door, ease: 4, dad-v: { head: down } }
+      - { at: But Jesus, father-v: pray-standing }
+
+  - id: quote-1
+    say: "Blessed are they who are persecuted for the sake of righteousness, for theirs is the kingdom of heaven."
+    voices: { "Blessed are": jesus }
+    quote: { cite: "Matthew 5:10", highlight: "theirs is the kingdom of heaven" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Persecuted means that people hurt you because you follow God. And Jesus promises them the kingdom of heaven!
+    cues:
+      - { at: 0, camera: wide, ease: 4, mom-v: { pose: pray-standing, eyes: normal }, kid-v: { pose: pray-standing, eyes: normal } }
+
+  - id: lock-q
+    say: "What did the rulers do to the churches? They painted them, they locked them, or they built more?"
+    ask:
+      choose:
+        - { text: "They painted them", say: "They painted them" }
+        - { text: "They locked them", say: "they locked them" }
+        - { text: "They built more", say: "they built more" }
+      answer: 2
+      recap: { say: "What did the rulers do to the churches? They painted them, they locked them, or they built more?", q: "What did the rulers do to the churches?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      They locked them! So people had to pray in secret. Come and meet Brother Pavlo. He's a monk, from the Byzantine Catholic Church. But he wears plain clothes, so that nobody will find out! He has something precious to hide. He says, I keep it safe here, until our church is open again.
+    voices: { "I keep it": monk }
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Come and, go: prayer, camera: wide, pavlo-a: wave }
+      - { at: "He's a monk", pavlo-a: stand }
+      - { at: He has, camera: board, ease: 3, pavlo-a: point }
+
+  - id: board-tap
+    say: >-
+      What is he hiding? Tap the floor to find out!
+    ask:
+      tap: board.plank
+      then: { light: board.lift }
+      q: Tap the floor to find out!
+      hint: 4
+      auto: 1.6
+      hold: 6
+      recap:
+        say: "Where did Brother Pavlo hide the holy icon? Under the floor, up on the roof, or down in the river?"
+        q: "Where did Brother Pavlo hide the holy icon?"
+        choose:
+          - { text: "Under the floor", say: "Under the floor" }
+          - { text: "Up on the roof", say: "up on the roof" }
+          - { text: "Down in the river", say: "or down in the river" }
+        answer: 1
+        cues: [{ at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }]
+    cues:
+      - { at: 0, camera: board, pavlo-a: point }
+
+  - id: show-2
+    say: >-
+      An icon of Jesus! And late at night, people came in quietly, one by one. A priest came, too. They closed the curtains. And right there in the kitchen, they prayed the Divine Liturgy, and they sang very, very softly.
+    cues:
+      - { at: 0, camera: board, pavlo-a: hands-up }
+      - { at: And late, camera: wide, ease: 2, pavlo-a: { walk: monk-pray, speed: 0.8 } }
+      - { at: people came, show: [f-1, f-2, f-3, f-4] }
+      - { at: A priest, show: [father-p, altar] }
+      - { at: They closed, light: prayer.curtains }
+      - { at: they prayed, father-p: hands-up, pavlo-a: pray-standing }
+      - { at: and they sang, show: [notes] }
+
+  - id: lead-3
+    say: >-
+      One priest who prayed in secret was Father Vasyl Velychkovsky. The guards found him, and they put him in prison. But even there, he wanted to pray the Divine Liturgy! He had no plate and no cup. So he took his glasses apart. One glass was his plate, and the other glass was his cup! He had only a few crumbs of bread, and some wine made from raisins. And Jesus came to him, right there in the prison.
+    cues:
+      - { at: 0, go: cell, camera: wide, vasyl-c: { eyes: sad } }
+      - { at: But even, vasyl-c: { pose: pray-standing, eyes: normal } }
+      - { at: So he took, camera: near, ease: 3, light: cup.apart, vasyl-c: hold-out }
+      - { at: And Jesus came, vasyl-c: hands-up }
+
+  - id: cup-q
+    say: "What did Father Vasyl use for a cup? An old shoe, a little bell, or a glass from his glasses?"
+    ask:
+      choose:
+        - { text: "An old shoe", say: "An old shoe" }
+        - { text: "A little bell", say: "a little bell" }
+        - { text: "A glass from his glasses", say: "a glass from his glasses" }
+      answer: 3
+      recap: { say: "What did Father Vasyl use for a cup? An old shoe, a little bell, or a glass from his glasses?", q: "What did Father Vasyl use for a cup?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-4
+    say: >-
+      A glass from his glasses! There were heroes in other countries, too. In Croatia, Archbishop Aloysius Stepinac would not turn away from the pope. So in 1946 they locked him up, and he was never free again. He died in 1960. And in Romania, Bishop Iuliu Hossu was kept locked up for more than twenty years. But he forgave the people who hurt him! He said,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: In Croatia, go: house, camera: wide, k-y1: wave, k-y2: wave }
+      - { at: So in, camera: near, ease: 4, step-y: pray-standing }
+      - { at: And in Romania, go: cell2, camera: wide, hossu-c: { head: down } }
+      - { at: But he forgave, hossu-c: { pose: hold-out, head: ahead } }
+
+  - id: quote-3
+    say: "God has sent us into this darkness of suffering in order to offer forgiveness"
+    voices: { "God has": hossu }
+    quote: { cite: "Blessed Iuliu Hossu", highlight: "to offer forgiveness" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      When somebody dies for Jesus, we call them a martyr. Pope John Paul said about them,
+    cues:
+      - { at: 0, go: heaven, camera: friends }
+
+  - id: quote-4
+    say: "They have shown that love is stronger than death."
+    voices: { "They have": pope }
+    quote: { cite: "Pope Saint John Paul the Second", highlight: "love is stronger than death" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Then, at the end of 1989, the doors opened again! The bells rang, and everybody sang out loud! And Brother Pavlo could wear his monk's clothes at last.
+    cues:
+      - { at: 0, go: free, camera: wide }
+      - { at: the doors, light: free.doors }
+      - { at: The bells, light: free.bells, show: [song], k-f1: hands-up, k-f2: hands-up, father-f: hands-up }
+      - { at: And Brother, pavlo-f: wave }
+
+  - id: true-q
+    say: "True or false? When the churches were locked, everybody stopped praying."
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn from the martyrs? Which sentence goes on the board? It is safe to break your glasses. Love is stronger than death. Or, bells only ring at night?
+    ask:
+      choose:
+        - { text: "It is safe to break your glasses.", say: "It is safe to break your glasses" }
+        - { text: "Love is stronger than death.", say: "Love is stronger than death" }
+        - { text: "Bells only ring at night.", say: "bells only ring at night" }
+      answer: 2
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Love is, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, pray for people who aren't allowed to go to church. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: mt5, label: "Matthew 5 (New American Bible)", url: "https://bible.usccb.org/bible/matthew/5" }
+  - { id: lviv, label: "Pope Saint John Paul II: homily at Lviv, June 27, 2001", url: "https://www.vatican.va/content/john-paul-ii/en/homilies/2001/documents/hf_jp-ii_hom_20010627_ucraina-beat.html" }
+  - { id: blaj, label: "Pope Francis: homily at Blaj, beatification of seven Greek Catholic bishops, June 2, 2019", url: "https://www.vatican.va/content/francesco/en/homilies/2019/documents/papa-francesco_20190602_omelia-blaj-romania.html" }
+  - { id: vely, label: "Aleteia: In Lviv, Ukraine, a modest apartment is a shrine to the faith of martyrs", url: "https://aleteia.org/2019/06/23/in-lviv-ukraine-a-modest-apartment-is-a-shrine-to-the-faith-of-martyrs/" }
+  - { id: step, label: "Pope Saint John Paul II: homily for the beatification of Aloysius Stepinac, October 3, 1998", url: "https://www.vatican.va/content/john-paul-ii/en/homilies/1998/documents/hf_jp-ii_hom_19981003_croazia-beatification.html" }
+
+claims:
+  - says: "Communist governments closed churches and put many believers in prison. Orthodox Christians, Catholics and others all suffered. In March 1946 the Greek Catholic Church in Ukraine was declared abolished, and its bishops and hundreds of priests were arrested."
+    in: [lead-1, quote-1, explain-1, lock-q, true-q]
+    quotes:
+      - { from: mt5, cite: "Matthew 5:10", text: "Blessed are they who are persecuted for the sake of righteousness, for theirs is the kingdom of heaven" }
+      - { from: lviv, cite: "Homily, Lviv, June 27, 2001", text: "Christians of other confessions were also persecuted and killed on account of Christ" }
+    note: "The harm was done by the government. The lesson does not blame the Orthodox, who suffered greatly too."
+  - says: "For more than forty years Greek Catholics in Ukraine prayed in secret, in homes at night. Monks and nuns lived in plain clothes."
+    in: [lead-2, board-tap, show-2]
+    note: "Brother Pavlo, his icon and this kitchen are made up, to stand for many real people."
+  - says: "Blessed Vasyl Velychkovsky, a priest and later a secret bishop, was imprisoned twice. In prison he used the two lenses of his glasses as plate and chalice, with crumbs of bread and wine from raisins. He was beatified in 2001."
+    in: [lead-3, cup-q]
+    quotes:
+      - { from: vely, cite: "Aleteia", text: "He would take his glasses apart, using one lens as a paten and the other as a chalice" }
+  - says: "Archbishop Aloysius Stepinac of Zagreb was arrested in September 1946, spent five years in prison and then was kept in the village of Krašić, where he died in 1960. Pope Pius XII made him a cardinal in 1953. Bishop Iuliu Hossu of Romania was held from 1948 until he died in 1970, and was beatified in 2019."
+    in: [lead-4, quote-3, explain-3, quote-4, teach]
+    quotes:
+      - { from: blaj, cite: "Homily, Blaj, June 2, 2019", text: "God has sent us into this darkness of suffering in order to offer forgiveness" }
+      - { from: lviv, cite: "Homily, Lviv, June 27, 2001", text: "They have shown that love is stronger than death" }
+    note: "John Paul II said the quoted words about the martyrs of Ukraine. What Archbishop Stepinac did and did not do during the Second World War is still argued about, above all between Croats and Serbs, so the lesson speaks only of his faithfulness to the pope and his imprisonment."
+  - says: "At the end of 1989 the Greek Catholic Church in Ukraine could come out of hiding."
+    in: [explain-4, goodbye]

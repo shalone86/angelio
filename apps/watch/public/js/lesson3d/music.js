@@ -339,6 +339,28 @@
         { m: "D4 3", c: "D 3" },
       ],
     },
+    "jesus-shall-reign-latin": {
+      title: "Jesus Shall Reign", style: "Latin Fiesta", vibe: "Sunny 112 BPM · pan flute, guitar, shakers and claves (the party of Missions and Reform)",
+      bpm: 112, beats: 4, key: "D", lead: "panflute", accent: "kalimba", keys: "harp", bass: "bassGuitar", drums: "bossa", reverb: "room", swing: 0,
+      bars: [   // Isaac Watts, 1719; the tune Duke Street, John Hatton, 1793; the notes as printed in "Christian Hymns", 1908, number 145 (Open Hymnal), moved from E flat to D
+        { m: "D4 2, F#4 1, G4 1", c: "D 4" },
+        { m: "A4 2, B4 1, C#5 1", c: "D 2, G 1, A 1" },
+        { m: "D5 2, C#5 1, B4 1", c: "D 2, E7 2" },
+        { m: "A4 4", c: "A 4" },
+        { m: "A4 2, A4 1, A4 1", c: "D 4" },
+        { m: "B4 2, A4 2", c: "G 2, D 2" },
+        { m: "G4 2, F#4 2", c: "A 2, D 2" },
+        { m: "E4 4", c: "A 4" },
+        { m: "F#4 2, F#4 1, E4 1", c: "D 3, A 1" },
+        { m: "D4 1, F#4 1, A4 1, D5 1", c: "D 4" },
+        { m: "B4 1, A4 1, G4 1, F#4 1", c: "G 2, A 1, D 1" },
+        { m: "E4 4", c: "A 4" },
+        { m: "A4 2, B4 1, C#5 1", c: "D 2, G 1, A 1" },
+        { m: "D5 3, G4 1", c: "D 3, G 1" },
+        { m: "F#4 2, E4 2", c: "D 2, A7 2" },
+        { m: "D4 4", c: "D 4" },
+      ],
+    },
     "amazing-grace-lofi": {
       title: "Amazing Grace", style: "Neo-Soul Lofi Hip-Hop", vibe: "Chill 84 BPM · e-piano + soft choir + Grape soda kit",
       bpm: 84, beats: 4, key: "G", lead: "epiano", accent: "choir", keys: "epiano", pad: "choir", bass: "bassGuitar", drums: "grape", reverb: "hall", swing: 0.1,
@@ -593,9 +615,19 @@
       fallbackBrush(ts, { dur: 0.09, vol: vel * 0.016, freq: f * 1.5, q: 1.6, attack: 0.02, bus });
     };
 
+    // a pan flute: a soft hollow tone with a puff of breath at the start, the breath heard all through, a slow shake on long notes
+    const playPanFlute = (m, ts, dur, vel, bus) => {
+      const f = 440 * 2 ** ((m + 12 - 69) / 12), g = ctx.createGain(), end = ts + Math.max(0.1, dur * 0.93), v = vel * 0.19;
+      g.gain.setValueAtTime(0, ts); g.gain.linearRampToValueAtTime(v * 1.15, ts + 0.045); g.gain.setTargetAtTime(v * 0.8, ts + 0.07, 0.14); g.gain.setTargetAtTime(0, end, 0.05); g.connect(bus);
+      const shake = dur > 0.7 ? ctx.createOscillator() : null, depth = shake && ctx.createGain(); if (shake) { shake.frequency.value = 4.8; depth.gain.setValueAtTime(0, ts); depth.gain.linearRampToValueAtTime(f * 0.006, ts + Math.min(dur * 0.8, 0.8)); shake.connect(depth); shake.start(ts); shake.stop(end + 0.4); }
+      for (const [k, a] of [[1, 1], [2, 0.05], [3, 0.14], [5, 0.025]]) { const o = ctx.createOscillator(), h = ctx.createGain(); o.frequency.setValueAtTime(f * k * 0.982, ts); o.frequency.exponentialRampToValueAtTime(f * k, ts + 0.06); h.gain.value = a; if (depth) depth.connect(o.frequency); o.connect(h); h.connect(g); o.start(ts); o.stop(end + 0.4); }
+      fallbackBrush(ts, { dur: 0.13, vol: vel * 0.045, freq: f * 1.02, q: 2.4, attack: 0.025, bus }); fallbackBrush(ts + 0.05, { dur: Math.max(0.12, dur * 0.85), vol: vel * 0.012, freq: f * 2, q: 1.4, attack: 0.06, bus });
+    };
+
     const playNote = (inst, m, t, dur, vel, bus, role = "lead") => {
       const ts = Math.max(0.005, t);
       if (role === "lead" && leadId === "whistle") return playWhistle(m, ts, dur, vel, bus);
+      if (role === "lead" && leadId === "panflute") return playPanFlute(m, ts, dur, vel, bus);
       if (usePack && role === "keys" && keysId === "harp") return playSample("harp", m, ts, dur, vel, bus, 4800, 0.4, 0.95);
       if (usePack) {
         if (role === "bass") { playSample("bass", m, ts, dur, vel, bus, 700 + vel * 950, 0.09, 0.92); return; }
