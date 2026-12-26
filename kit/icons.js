@@ -57,15 +57,17 @@ export const ICONS = {
   "🧹": svg('<path d="M4.500 15.500l8-9.500a2 2 0 0 1 2.900-.200l4 3.500a2 2 0 0 1 .200 2.900L13 19.500H8zM9 10.500l6.500 5.700M4 20.500h16"/>'),
   "🤲": svg('<path d="M2.500 12H9M6 8.500L9.500 12 6 15.500M21.500 12H15M18 8.500L14.500 12l3.500 3.500"/>'),
   "📋": svg('<rect x="8" y="8" width="11.500" height="12.500" rx="2"/><path d="M5 16V5.500a2 2 0 0 1 2-2h8.500"/>'),
+  "💾": svg('<path d="M4.500 4.500h12l3 3v12h-15zM8 4.500v5h7v-5M7.500 19.500v-6.500h9v6.500"/>'),
   "⚡": svg('<path d="M13 3L5.500 13.500H12L11 21l7.500-10.500H12z" fill="currentColor"/>'),
 };
 const bare = (e) => e.replace(/\ufe0f/g, "");
 const PICS = Object.fromEntries(Object.entries(THING_PICS).map(([e, file]) => [bare(e), thing(file)]));
-const FIND = new RegExp(`(${[...new Set([...Object.keys(PICS), ...Object.keys(ICONS)])].join("|")})\\ufe0f?`, "u");
+const FIND = new RegExp(`(${[...new Set([...Object.keys(PICS), ...Object.keys(ICONS)])].sort((a, b) => b.length - a.length).join("|")})\\ufe0f?`, "u");
 
-const BUTTONS = "button,.btn,.icon-btn,.lesson-example-label,.watch-title,.title", CHOICE = ".key-item,.map-cell,.choice,[data-pics]";
+const flat = (text) => text.replace(/([0-9])\ufe0f\u20e3/g, "$1\u20e3"); // a boxed number carries its mark in the middle
+const BUTTONS = "button,.btn,.icon-btn,.lesson-example-label,.watch-title,.title", CHOICE = ".key-item,.map-cell,.choice,.choice-card,.pic,[data-pics]";
 /** The icons for the emoji in a piece of text, as a list of strings (words) and svg strings. */
-export const parts = (text) => text.split(FIND).filter(Boolean);
+export const parts = (text) => flat(text).split(FIND).filter(Boolean);
 
 /** A picture drawn inside a chart or a scale: an svg <text> that is only emoji becomes the pictures, in the same place and size. */
 const ONLY = new RegExp(`^(?:\\s*(?:${Object.keys(PICS).join("|")})\\ufe0f?)+\\s*$`, "u");
@@ -89,7 +91,7 @@ function swapSvg(text) {
 function swap(node) {
   if (node.nodeType === 3) {
     if (node.parentElement?.localName === "text") return swapSvg(node.parentElement);
-    if (!node.parentElement || !FIND.test(node.data) || node.parentElement.closest("script,style,textarea,title,svg,.sticker,.pt-hand")) return;
+    if (!node.parentElement || !FIND.test(flat(node.data)) || node.parentElement.closest("script,style,textarea,title,svg,.sticker,.pt-hand")) return;
     const up = node.parentElement, button = up.closest(BUTTONS) && !up.closest(CHOICE), art = (p) => (button ? ICONS[p] ?? PICS[p] : PICS[p] ?? ICONS[p]);
     const t = document.createElement("template");
     for (const p of parts(node.data)) t.content.append(art(p) ? Object.assign(document.createElement("template"), { innerHTML: art(p) }).content : p);

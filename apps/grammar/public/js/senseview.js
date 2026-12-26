@@ -4,10 +4,13 @@ import { SENSE_LEVELS, SENSE_QUESTIONS_PER_ROUND, makeSenseRound, plainTitle, fi
 import { PARTS_OF_SPEECH, montessoriSvg } from "./grammar.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
-import { say, nextButton, starsFor, showFinish, pick, esc } from "./kit/ui.js";
-import { speak, stop } from "./kit/tts.js";
+import { nextButton, starsFor, showFinish, pick, esc } from "./kit/ui.js";
+import { stop } from "./kit/tts.js";
+import { speak, say, askChoices, withHear, wireHear } from "./aloud.js";
 import * as S from "./kit/store.js";
 import { markPunct } from "./marks.js";
+import { hostPic } from "./things.js";
+import { hostReads } from "./host-voice.js";
 
 // *Book titles* show slanted; a _____ shows as an empty slot until it's solved.
 const titleHtml = (t) => esc(t).replace(/\*([^*]+)\*/g, '<i class="title-i">$1</i>');
@@ -15,6 +18,9 @@ const sentenceHtml = (q, solved = false) => titleHtml(q.sentence).replace("_____
   solved ? `<b class="sense-fill">${esc(q.answer)}</b>` : '<span class="sense-blank" aria-label="blank">_____</span>');
 /** How a line is read aloud: no title stars, and a blank is read as "blank". */
 const spokenLine = (t) => plainTitle(t).replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+
+/** A question as it is read aloud, with every choice. */
+export const readText = (q) => spokenLine(`${q.q} ${q.sentence ?? ""} ${askChoices(q.choices)}`);
 
 export function viewSenseList(app) {
   app.innerHTML = `
@@ -28,7 +34,7 @@ export function viewSenseList(app) {
           const pr = S.progress(lvl.id);
           return `
             <div class="card sense-card">
-              <span class="sense-emoji">${lvl.emoji}</span>
+              <span class="sense-emoji">${hostPic(lvl.grade)}</span>
               <h2>${esc(lvl.title)}</h2>
               <p class="muted small">${esc(lvl.blurb)}</p>
               <div class="sense-stars mb-3">${pr.stars ? "★".repeat(pr.stars) : "☆☆☆"}</div>
@@ -42,6 +48,7 @@ export function viewSenseList(app) {
 export function viewSense(app, levelId) {
   const level = SENSE_LEVELS.find((l) => l.id === levelId) || SENSE_LEVELS[0];
   document.body.classList.add("in-game");
+  hostReads(level.grade); // this grade's animal reads
 
   app.innerHTML = `
     <section class="play">
@@ -52,7 +59,7 @@ export function viewSense(app, levelId) {
         <button class="icon-btn" data-hint title="Hint" aria-label="Hint">💡</button>
       </div>
       <div class="bubble" aria-live="polite">
-        <span class="mascot" aria-hidden="true">${level.emoji}</span>
+        <span class="mascot" aria-hidden="true">${hostPic(level.grade)}</span>
         <p class="say"></p>
       </div>
       <div class="card sense-stage"></div>
@@ -68,7 +75,6 @@ export function viewSense(app, levelId) {
   let mistakes = 0;
   let current = null;
   // 💬 reads the question and every choice; 💡 gives the hint.
-  const readText = (q) => spokenLine(`${q.q} ${q.sentence ?? ""} Is it ${q.choices.join(", ").replace(/, ([^,]*)$/, ", or $1")}?`);
   app.querySelector("[data-read]").onclick = () => current && speak(readText(current), { force: true });
   app.querySelector("[data-hint]").onclick = () => {
     if (!current) return;
@@ -95,9 +101,10 @@ export function viewSense(app, levelId) {
 
       dock.innerHTML = `
         <div class="choices${q.choices.some((c) => /\s/.test(c)) ? " phrase-choices" : ""}">
-          ${q.choices.map((c) => `<button class="choice-card" data-val="${esc(c)}" aria-label="${esc(plainTitle(c))}">${markPunct(titleHtml(c), q.marks)}</button>`).join("")}
+          ${q.choices.map((c) => withHear(c, `<button class="choice-card" data-val="${esc(c)}" aria-label="${esc(plainTitle(c))}"><span>${markPunct(titleHtml(c), q.marks)}</span></button>`, q)).join("")}
         </div>`;
 
+      wireHear(dock);
       let missed = false, revealed = false;
       await new Promise((resolve) => {
         let qMistakes = 0;
@@ -137,7 +144,7 @@ export function viewSense(app, levelId) {
                 const answerHtml = markPunct(titleHtml(q.answer), q.marks); // commas lessons: the commas keep their color
                 const shown = /[.?!]$/.test(plainTitle(q.answer)) ? answerHtml : `"${answerHtml}".`;
                 say(bubble, `Here's the answer: ${shown} ${esc(q.hint ?? "")}`,
-                  { spokenOverride: spokenLine(`Here's the answer: ${q.answer}. ${q.hint ?? ""}`) });
+                  { spokenOverride: spokenLine(`Here's the answer: ${q.answer}${/[.?!]$/.test(q.answer) ? "" : "."} ${q.hint ?? ""}`) });
                 revealed = true;
                 setTimeout(resolve, 1400); // let them see the answer, then the usual Next button
               } else {

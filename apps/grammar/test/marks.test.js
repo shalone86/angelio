@@ -78,7 +78,7 @@ test("Grammar Sense: every commas question colors its commas, and only those", (
 test("the choices, the Watch How demo and Grammar Sense draw the colored commas", () => {
   assert.match(read("js/game.js"), /option-sentence">\$\{markPunct\(titleHtml\(c\), q\.marks\)\}/);
   assert.match(read("js/watch.js"), /markPunct\(esc\(c\)[^\n]*q\.marks\)/);
-  assert.match(read("js/senseview.js"), /aria-label="\$\{esc\(plainTitle\(c\)\)\}">\$\{markPunct\(titleHtml\(c\), q\.marks\)\}/);
+  assert.match(read("js/senseview.js"), /aria-label="\$\{esc\(plainTitle\(c\)\)\}"><span>\$\{markPunct\(titleHtml\(c\), q\.marks\)\}/);
   // its own color and a chip, in light and dark (purple and purple-soft are set for both in base.css)
   const css = read("css/app.css");
   assert.match(css, /\.pmark \{[^}]*color: var\(--purple\)[^}]*background: var\(--purple-soft\)[^}]*box-shadow/);

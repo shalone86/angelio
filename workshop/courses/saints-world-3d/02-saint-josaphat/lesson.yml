@@ -1,0 +1,334 @@
+# Saints of the Whole World 2: Josaphat. The icon of the cross, the cloth shop, the monk who bowed, the bishop's yard and the poor widow, the angry crowd, heaven, an icon corner today.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# The crowd is only "some people": no Church is blamed, and how he died is not shown.
+title: Saint Josaphat and the Spark of Fire
+slug: saint-josaphat
+status: reviewed
+course: saints-world-3d
+number: 2
+excerpt: >-
+  A little spark of fire went right into his heart! For kids.
+watch_id: saint-josaphat
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, history-saints, whole-world]
+kicker: Saints of the Whole World · Saint 2
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  respell: { Josaphat: Jossafat, omophorion: omoforion, Ivan: Eevahn }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    josaphat: { speaker: "qwen:saint-andrew", speed: 0.92 }
+    jesus: { speaker: "qwen:jesus", speed: 0.9 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a3a8a", "#c87ab0", "#ffd9b0"]
+  lead: "Saint"
+  title: "Josaphat"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-josaphat-idle, size: 1.85, pos: [0, 0, 0.1], recolor: { "#ffff33": "#d4a436" }, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#ecc4a0", chasuble: "#a02c34" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7a9a", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#e0a83a", shoes: "#5a3b26" } }
+stage:
+  set: ivan-church
+  cast:
+    ivan: { body: child, figure: child-idle, mark: ivan, recolor: { "#3399cc": "#ecc4a0" }, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#ecc4a0", shirt: "#3f7a9a", shoes: "#5a3b26" } }
+    mother: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#d8a0a8" }, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#ecc4a0", dress: "#4a6a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+  props:
+    cross: { kit: passion-icon, mark: cross }
+  away:
+    shop:
+      set: vilnius-shop
+      cast:
+        ivan-s: { body: man, figure: man-idle, mark: ivan, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#ecc4a0", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        master: { body: man-beard, figure: man-beard-idle, mark: master, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#7a3a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        cust: { body: woman, figure: woman-veil-idle, mark: c1, recolor: { "#f4efe6": "#e8dcc0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#6a4a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    monks:
+      set: monks-prayer
+      cast:
+        jos-m: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: bow-1, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#ecc4a0" } }
+        mk-1: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: bow-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+        mk-2: { body: man-beard, figure: monk-orthodox-skufia-idle, mark: bow-3, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#e8c0a0" } }
+    yard:
+      set: polotsk-yard
+      cast:
+        jos-b: { body: man-beard, figure: east-bishop-idle, mark: jos, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#ecc4a0" } }
+        widow: { body: woman, figure: woman-veil-idle, mark: widow, recolor: { "#f4efe6": "#a89a88" }, look: { hair: "#5a4a3a", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#6a6258", belt: "#3a2a20", shoes: "#3a2a20" } }
+        kid-w: { body: child-girl, figure: child-girl-idle, mark: kid, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a5a34", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a8805a", shoes: "#5a3b26" } }
+        poor-1: { body: old-man, figure: old-man-idle, mark: b1, look: { eyes: "#2a1a10", skin: "#e2b888", shirt: "#8a7a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        poor-2: { body: man-beard, figure: man-beard-idle, mark: b2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#6a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
+    night:
+      set: polotsk-yard
+      dusk: true
+      cast:
+        jos-n: { body: man-beard, figure: east-bishop-idle, mark: jos-in, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#ecc4a0" } }
+        help-1: { body: man, figure: man-idle, mark: h1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#5a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        crowd-1: { body: man-beard, figure: man-beard-idle, mark: c1-in, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#7a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        crowd-2: { body: man, figure: man-idle, mark: c2-in, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a5a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        crowd-3: { body: woman, figure: woman-veil-idle, mark: c3-in, recolor: { "#f4efe6": "#b89a6a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#6a3a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        crowd-4: { body: man-beard, figure: man-beard-idle, mark: c4-in, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        crowd-5: { body: old-man, figure: old-man-idle, mark: c5-in, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+    sorry:
+      set: polotsk-yard
+      dusk: true
+      cast:
+        sorry-1: { body: man-beard, figure: man-beard-idle, mark: c1, pose: pray-standing, eyes: sad, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#7a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        sorry-2: { body: man, figure: man-idle, mark: c2, pose: pray-standing, eyes: sad, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a5a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        sorry-3: { body: woman, figure: woman-veil-idle, mark: c3, pose: pray-standing, eyes: sad, recolor: { "#f4efe6": "#b89a6a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#6a3a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        sorry-4: { body: man-beard, figure: man-beard-idle, mark: c4, pose: pray-standing, eyes: sad, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        sorry-h: { body: man, figure: man-idle, mark: h1, pose: pray-standing, eyes: sad, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#5a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        jos-h: { body: man-beard, figure: saint-josaphat-idle, mark: martyr, halo: add, recolor: { "#ffff33": "#d4a436" }, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#ecc4a0", chasuble: "#a02c34" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        anthony-h: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: h1, pose: pray-standing, halo: add, look: { hair: "#d8d2c6", eyes: "#2a1a10", skin: "#e0b48c" } }
+        serg-h: { body: man-beard, figure: saint-sergius-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#8a5a34", eyes: "#2a1a10", skin: "#ecc4a0" } }
+    today:
+      set: icon-corner
+      feast: icon-saint-josaphat
+      cast:
+        kid-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7a9a", shoes: "#5a3b26" } }
+        kid-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#e0a83a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#8a4a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a7a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        gran-t: { body: old-man, figure: old-man-idle, mark: gran, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#7a5a6a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        lamp: { kit: icon-lamp, mark: lamp }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The spark
+  - id: lead-1
+    say: >-
+      Long ago, in Ukraine, there lived a little boy named Ivan. One day, his mother took him to church. She showed him an icon of Jesus on the cross. And she told him how much Jesus loves us.
+    cues:
+      - { at: 0, camera: wide, card: none, mother: hands-back, ivan: stand }
+      - { at: She showed him, camera: icon, mother: point }
+      - { at: And she told, camera: near, mother: hands-back, ivan: pray-standing }
+
+  - id: icon-tap
+    say: >-
+      Then something wonderful happened! Tap the icon to see!
+    ask:
+      tap: cross.icon
+      q: Then something wonderful happened! Tap the icon to see!
+      hint: 4
+      then: { light: cross.spark }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? A little spark of fire went into Ivan's heart."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: wide }
+
+  - id: explain-1
+    say: >-
+      A little spark of fire came from the side of Jesus. And it went right into Ivan's heart! His heart was filled with love for Jesus.
+    cues:
+      - { at: 0, camera: near, ivan: { pose: hands-up, eyes: wide } }
+      - { at: His heart was, ivan: { pose: pray-standing, eyes: normal }, mother: pray-standing }
+
+  # 2. The shop
+  - id: lead-2
+    say: >-
+      When Ivan was older, he worked in a shop, in the big city of Vilnius. Whenever he had free time, he prayed, and he read his prayer book. The shop owner liked Ivan so much! He said, I will give you all my money! But Ivan did not want to be rich. He wanted to give his whole life to God.
+    cues:
+      - { at: 0, go: shop, camera: wide, ivan-s: hands-back, master: stand, cust: stand }
+      - { at: Whenever he had, camera: near, holds: { book: ivan-s }, ivan-s: hold-out }
+      - { at: The shop owner, camera: wide, holds: { book: none }, ivan-s: stand, master: hold-wide }
+      - { at: He said I, holds: { purse: master }, master: hold-out }
+      - { at: But Ivan did, camera: near, ivan-s: hands-back }
+      - { at: He wanted to, holds: { purse: none }, ivan-s: pray-standing, master: stand }
+
+  - id: shop-q
+    say: "What did Ivan do in his free time? He prayed and read, he played ball, or he took a nap?"
+    ask:
+      choose:
+        - { text: "He prayed and read", say: "He prayed and read" }
+        - { text: "He played ball", say: "he played ball" }
+        - { text: "He took a nap", say: "he took a nap" }
+      answer: 1
+      recap: { say: "What did Ivan do in his free time? He prayed and read, he played ball, or he took a nap?", q: "What did Ivan do in his free time?" }
+    cues: []
+
+  # 3. The monk
+  - id: lead-3
+    say: >-
+      He prayed and read! So Ivan became a monk, and he got a new name, Josaphat. Again and again, he knelt down and bowed very low, all the way to the floor. And he prayed,
+    cues:
+      - { at: 0, go: monks, camera: wide, jos-m: pray-standing, mk-1: pray-standing, mk-2: pray-standing }
+      - { at: Again and again, jos-m: kneel, mk-1: kneel, mk-2: kneel }
+      - { at: and bowed very, jos-m: { pose: kneel, head: down }, mk-1: { pose: kneel, head: down }, mk-2: { pose: kneel, head: down } }
+
+  - id: quote-1
+    say: >-
+      Jesus Christ, Son of God, have mercy on me, a poor sinner.
+    voices: { "Jesus Christ": josaphat }
+    quote: { cite: "The Catholic Encyclopedia", highlight: "have mercy on me" }
+    cues:
+      - { at: 0, card: quote, jos-m: pray-standing, mk-1: pray-standing, mk-2: pray-standing }
+      - { at: end, card: none }
+
+  # 4. The stole
+  - id: lead-4
+    say: >-
+      Then Josaphat became a bishop. He fixed the churches, and he took care of the poor. One day, a poor widow needed help. But Josaphat had no money left to give! So he gave up his omophorion. That's the beautiful stole a bishop wears. It was sent to get money for her!
+    cues:
+      - { at: 0, go: yard, camera: wide, jos-b: hands-back, poor-1: stand, poor-2: hands-back, widow: { eyes: sad } }
+      - { at: One day a, camera: near, widow: { pose: hold-wide, eyes: sad } }
+      - { at: But Josaphat had, jos-b: hold-wide }
+      - { at: So he gave, holds: { stole: jos-b }, jos-b: hold-low }
+      - { at: It was sent, camera: wide, widow: { pose: pray-standing, eyes: normal }, kid-w: hold-wide, poor-1: hold-wide }
+
+  - id: stole-q
+    say: "What did Josaphat give up to help the widow? His horse, his bell, or his bishop's stole?"
+    ask:
+      choose:
+        - { text: "His horse", say: "His horse" }
+        - { text: "His bell", say: "his bell" }
+        - { text: "His bishop's stole", say: "his bishop's stole" }
+      answer: 3
+      recap: { say: "What did Josaphat give up to help the widow? His horse, his bell, or his bishop's stole?", q: "What did Josaphat give up to help the widow?" }
+    cues: []
+
+  # 5. One Church
+  - id: lead-5
+    say: >-
+      His bishop's stole! In those days, Christians were divided. That made Josaphat sad, because Jesus prayed for all of us,
+    cues:
+      - { at: 0, camera: wide, holds: { stole: none }, jos-b: stand }
+      - { at: In those days, camera: near, jos-b: { eyes: sad } }
+      - { at: because Jesus prayed, jos-b: { pose: pray-standing, eyes: normal } }
+
+  - id: quote-2
+    say: >-
+      that they may all be one
+    voices: { "that they": jesus }
+    quote: { cite: "John 17:21", highlight: "all be one" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-5
+    say: >-
+      So Josaphat worked for one Church, together with the Pope. And he kept all the beautiful prayers of the East! But some people were very angry about it. One evening, a crowd came to his house. Josaphat was not afraid. He walked right out to them, and he said,
+    cues:
+      - { at: 0, camera: wide, jos-b: hold-wide }
+      - { at: One evening a, holds: { stole: none }, go: night, camera: wide, help-1: { eyes: sad }, crowd-1: { walk: c1, speed: 1.9 }, crowd-2: { walk: c2, speed: 1.9 }, crowd-3: { walk: c3, speed: 1.9 }, crowd-4: { walk: c4, speed: 1.9 }, crowd-5: { walk: c5, speed: 1.9 } }
+      - { at: Josaphat was not, crowd-1: { pose: arms-crossed, eyes: angry }, crowd-2: { pose: arms-crossed, eyes: angry }, crowd-4: { pose: arms-crossed, eyes: angry } }
+      - { at: He walked right, camera: near, jos-n: { walk: jos-crowd, speed: 1.0 } }
+
+  - id: quote-3
+    say: >-
+      My children, what are you doing? If you have something against me, see, here I am.
+    voices: { "My children": josaphat, "If you": josaphat }
+    quote: { cite: "Catholic Culture", highlight: "here I am" }
+    cues:
+      - { at: 0, card: quote, jos-n: hold-wide }
+      - { at: end, card: none, jos-n: stand }
+
+  - id: explain-6
+    say: >-
+      He asked them not to hurt his helpers. But the angry people killed Josaphat. He gave his life for Jesus. And with his very last breath, he asked God to forgive them.
+    cues:
+      - { at: 0, camera: near, jos-n: hold-wide }
+      - { at: But the angry, camera: wide, jos-n: { pose: pray-standing, eyes: closed }, help-1: { pose: pray-standing, eyes: normal } }
+
+  - id: crowd-q
+    say: "What did Josaphat do when the crowd came? He hid in the church, he walked out to them, or he shouted at them?"
+    ask:
+      choose:
+        - { text: "He hid in the church", say: "He hid in the church" }
+        - { text: "He walked out to them", say: "he walked out to them" }
+        - { text: "He shouted at them", say: "he shouted at them" }
+      answer: 2
+      recap: { say: "What did Josaphat do when the crowd came? He hid in the church, he walked out to them, or he shouted at them?", q: "What did Josaphat do when the crowd came?" }
+    cues: []
+
+  # 6. Heaven, and today
+  - id: heaven
+    say: >-
+      He walked out to them! Many people were sorry after that, and some of them came back together with the Pope. Now Saint Josaphat is with Jesus in heaven. And today, Christians in the East and in the West ask him to pray that we will all be one.
+    cues:
+      - { at: 0, go: sorry, camera: wide }
+      - { at: Now Saint Josaphat, go: heaven, camera: wide, jos-h: pray }
+      - { at: And today Christians, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
+
+  - id: one-q
+    say: "What did Jesus ask for when he prayed? A big house, that we would all be one, or a new boat?"
+    ask:
+      choose:
+        - { text: "A big house", say: "A big house" }
+        - { text: "That we would all be one", say: "that we would all be one" }
+        - { text: "A new boat", say: "a new boat" }
+      answer: 2
+      recap: { say: "What did Jesus ask for when he prayed? A big house, that we would all be one, or a new boat?", q: "What did Jesus ask for when he prayed?" }
+    cues: []
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Josaphat's feast is November 12. Is somebody angry with you? Be kind, and say a prayer for them. And pray for all Christians to be one! Saint Josaphat, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, gran-t: stand }
+      - { at: Be kind and, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: And pray for, mom-t: hold-wide, dad-t: pray-standing }
+      - { at: Saint Josaphat pray, kid-1: wave, kid-2: wave, dad-t: wave, mom-t: stand }
+
+sources:
+  - { id: ce, label: "The Catholic Encyclopedia: St. Josaphat Kuncevyc", url: "https://www.newadvent.org/cathen/08503b.htm" }
+  - { id: ec, label: "The Eastern Church: Saint Josaphat Kuntsevych", url: "https://www.theeasternchurch.com/saints/saint-josaphat-kuntsevych-biography" }
+  - { id: cc, label: "Catholic Culture: Saint Josaphat, from The Church's Year of Grace", url: "https://www.catholicculture.org/culture/liturgicalyear/calendar/day.cfm?date=2022-11-12" }
+  - { id: p11, label: "Pope Pius XI, Ecclesiam Dei (1923)", url: "https://www.papalencyclicals.net/pius11/p11eccle.htm" }
+  - { id: vn, label: "Vatican News: St. Josaphat Kuncewicz, Bishop and Martyr", url: "https://www.vaticannews.va/en/saints/11/12/st--josaphat-kuncewicz--bishop-and--martyr-.html" }
+  - { id: jn17, label: "The Bible (NABRE): John 17", url: "https://bible.usccb.org/bible/john/17" }
+
+claims:
+  - says: "As his mother spoke about the cross, a spark went from the side of Jesus into his heart."
+    in: [lead-1, icon-tap, explain-1]
+    quotes:
+      - { from: ec, cite: "Early life", text: "as his mother spoke, Ivan saw a spark of fire leave the wounded side of the crucified Christ and enter his own heart" }
+  - says: "He worked for a merchant in Vilnius, prayed and studied in his free time, and turned down a fortune."
+    in: [lead-2, shop-q]
+    quotes:
+      - { from: ce, cite: "St. Josaphat", text: "he devoted every leisure hour to prayer and study" }
+      - { from: ce, cite: "St. Josaphat", text: "offered him his entire fortune" }
+  - says: "As a monk he bowed to the ground and prayed the Jesus Prayer."
+    in: [lead-3, quote-1]
+    quotes:
+      - { from: ce, cite: "St. Josaphat", text: "Son of God, have mercy on me, a poor sinner" }
+  - says: "He gave his omophorion as a pledge to help a poor widow."
+    in: [lead-4, stole-q]
+    quotes:
+      - { from: cc, cite: "November 12", text: "once even pledged his archepiscopal omophorion (pallium) to support a poor widow" }
+  - says: "He worked for unity with the Pope, and kept the traditions of the East."
+    in: [lead-5, quote-2, explain-5, one-q]
+    quotes:
+      - { from: jn17, cite: "John 17:21", text: "that they may all be one" }
+      - { from: vn, cite: "November 12", text: "safeguard the Byzantine liturgy and traditions of his people" }
+  - says: "He went out to the crowd and gave his life, asking God to forgive them."
+    in: [explain-5, quote-3, explain-6, crowd-q]
+    quotes:
+      - { from: cc, cite: "November 12", text: "My children, what are you doing? If you have something against me, see, here I am." }
+      - { from: p11, cite: "Ecclesiam Dei 13", text: "not to harm the members of his household" }
+      - { from: p11, cite: "Ecclesiam Dei 13", text: "implore God’s pardon for his murderers" }
+  - says: "Afterward, hearts opened to unity."
+    in: [heaven]
+    quotes:
+      - { from: vn, cite: "November 12", text: "Their hearts began to open toward unity" }

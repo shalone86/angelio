@@ -16,4 +16,5 @@ for host, L in json.load(open(f"{HERE}/lines-{APP}.json")).items():
         if r.returncode: print("FAILED", host, i, r.stderr[-400:], flush=True); sys.exit(1)
         for n, (k, _) in enumerate(part): shutil.move(f"{tmp}/{n}.wav", f"{d}/{k}.wav")
         shutil.rmtree(tmp); print(host, min(i + 60, len(todo)), "of", len(todo), round(time.time() - t0), "s", flush=True)
+        time.sleep(10)  # a gap, so a lesson chat waiting to re-record a line gets the voices
 print("ALL DONE", flush=True)

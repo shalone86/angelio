@@ -35,6 +35,20 @@ The home row stays one long row in order. The Saints page has three sections, ea
 - **Stories:** the Franciscan site for ideas and checking, in our own words, plus Eastern sources. Say when it is a legend.
 - **To check first:** how Eastern Catholics keep Sergius and Nerses.
 
+## Saints of the Whole World, first three: Maximilian Kolbe, Josaphat, Josephine Bakhita (started Dec 26, 2026)
+
+Course `workshop/courses/saints-world-3d` (watch id `saints-of-the-world`; one violet and peach sky for every thumbnail). Kit `whole-world.js`: the chapel with the two crowns, the print shop (tap the press), the camp yard, the cell, the church with the icon of the cross (tap: a spark flies), three monks who kneel, the cloth shop in Vilnius, the bishop's yard, a village in Darfur (day to night, moon and stars), a canal in Venice, the convent door at Schio (tap to open).
+Figures: `saint-josaphat-idle`, `camp-man-idle`, `camp-man-beard-idle`, `sister-black-idle` (any skin), `monk-orthodox-skufia-kneel`. Icon: `icon-saint-josaphat`.
+- Told gently: nobody is hurt on screen. Maximilian "prayed, sang and went home to Jesus". Josaphat's crowd is "some people", no Church is named.
+- Not used, no good source: Maximilian sharing his bread in the camp.
+- Status: Josaphat and Josephine Bakhita approved Dec 26, 2026; Maximilian is a draft.
+
+## Sources in "Read the words" (his idea, Dec 26, 2026)
+
+**Status:** live since Dec 26, 2026 (Watch v196); all 102 live 3D lessons have their numbers.
+
+Under every video, "Read the words" shows small numbers after each line and the list of sources at the end: plain names, no links (a kids' site). New lessons get them when they are sent (`refs` from `claims:`). The lessons that are already live: `node scripts/source-numbers.mjs` says what would change, `send` changes the library (after his OK).
+
 ## Knights, Friars and Queens, second three: Nerses the Gracious, Joan of Arc, Sergius of Radonezh (started Dec 25, 2026)
 
 **Status:** all three approved (Nerses and Sergius Dec 25, Joan of Arc Dec 26, 2026). They finish Teachers and Knights; next is that party (with its own new song), then Saints of the Whole World.

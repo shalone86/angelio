@@ -252,14 +252,14 @@ sections:
       - { at: Years later the, camera: wide }
 
   - id: first-q
-    say: "Who did Joan say we must serve first? The king, god, or the soldiers?"
+    say: "Who did Joan say we must serve first? The king, God, or the soldiers?"
     ask:
       choose:
         - { text: "The king", say: "The king" }
         - { text: "God", say: "god" }
         - { text: "The soldiers", say: "the soldiers" }
       answer: 2
-      recap: { say: "Who did Joan say we must serve first? The king, god, or the soldiers?", q: "Who did Joan say we must serve first?" }
+      recap: { say: "Who did Joan say we must serve first? The king, God, or the soldiers?", q: "Who did Joan say we must serve first?" }
     cues: []
 
   # 6. Heaven, and today

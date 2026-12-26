@@ -13,8 +13,10 @@ import {
 } from "./grammar.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
-import { say, nextButton, starsFor, showFinish, pick, esc } from "./kit/ui.js";
-import { speak, stop as stopTts } from "./kit/tts.js";
+import { nextButton, starsFor, showFinish, esc } from "./kit/ui.js";
+import { stop as stopTts } from "./kit/tts.js";
+import { speak, say, askChoices, withHear, wireHear } from "./aloud.js";
+import { praise } from "./kit/vary.js";
 import { pointTo } from "./kit/point.js";
 import { BACK_LABEL } from "./kit/lesson.js";
 import { isIntro } from "./kit/today.js";
@@ -32,7 +34,7 @@ import { markSvg, MARKS, sentenceHtml, trayHtml } from "./proof.js";
 /** A choice sentence on screen: book titles written *like this* show slanted (grade 5 titles). */
 const titleHtml = (t) => esc(t).replace(/\*([^*]+)\*/g, '<i class="title-i">$1</i>');
 
-const FOLLOWUP_PROMPTS = [
+export const FOLLOWUP_PROMPTS = [
   "Let's try this one!",
   "Now, try this question!",
   "Here comes the next one!",
@@ -66,11 +68,11 @@ export class Game {
   readAloudText(q) {
     const plain = (t) => String(t ?? "").replace(/<[^>]+>/g, "").replace(/\*/g, "").replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
     if (q.speakAll) return q.speakAll; // proofreading levels say it their own way
-    if (q.readText) return `${plain(q.instruction)} ${q.readText} Is it ${q.choices.join(", ").replace(/, ([^,]*)$/, ", or $1")}?`;
+    if (q.readText) return `${plain(q.instruction)} ${q.readText} ${askChoices(q.choices)}`;
     const parts = [plain(q.instruction)];
     const words = (list) => (list ?? []).map((w) => (typeof w === "string" ? w : w.word)).join(" ");
     let sentence = "";
-    if (q.mode === "order") sentence = q.scrambled?.length ? `The words are: ${q.scrambled.join(", ")}.` : "";
+    if (q.mode === "order") sentence = q.scrambled?.length ? `The words are: ${q.scrambled.map((w) => w.replace(/[.,!?]+$/, "")).join(", ")}.` : "";
     else if (q.mode === "montessori-intro") sentence = "";
     else if (q.mode === "capital-start" || q.mode === "capital-names" || q.mode === "capital-proper") sentence = q.broken ?? q.spoken ?? "";
     else if (q.mode === "spacing") sentence = q.correct ?? q.spoken ?? "";
@@ -81,8 +83,7 @@ export class Game {
     if (q.mode === "montessori-intro" && q.askType === "name") {
       parts.push(`Is it ${q.choices.map((c) => PARTS_OF_SPEECH[c]?.name ?? c).join(", ").replace(/, ([^,]*)$/, ", or $1")}?`);
     } else if (Array.isArray(q.choices) && q.choices.length && q.choices.every((c) => typeof c === "string") && q.mode !== "montessori-intro") {
-      const names = q.choices.map((c) => ({ ".": "period", "?": "question mark", "!": "exclamation point", ",": "comma" }[c] ?? c));
-      parts.push(`Is it ${names.join(", ").replace(/, ([^,]*)$/, ", or $1")}?`);
+      parts.push(askChoices(q.choices));
     }
     return parts.filter(Boolean).join(" ");
   }
@@ -132,18 +133,11 @@ export class Game {
       this.dock.innerHTML = "";
       this.stageEl.innerHTML = "";
 
-      // Grade 1 readers hear the whole question (the sentence and the choices), not just the instruction;
-      // not in sentence-order levels, where hearing the sentence would give the answer away.
-      const readAll = (this.stage.world === 1 || this.readsAll()) && q.mode !== "order" && q.mode !== "montessori-intro";
-      if (k === 0 || this.stage.mode === "mix") {
-        say(this.bubble, q.instruction, readAll ? { spokenOverride: this.readAloudText(q) } : {});
-      } else {
-        const leadIn = FOLLOWUP_PROMPTS[(k - 1) % FOLLOWUP_PROMPTS.length];
-        const spokenPrompt = readAll ? `${leadIn} ${this.readAloudText(q)}`
-          : q.sayInstruction ? `${leadIn} ${q.instruction}` // grades 4-5 questions about a sentence: each one asks something new
-          : q.clue ? `${leadIn} Find ${q.clue}!` : leadIn;
-        say(this.bubble, `<b>${leadIn}</b> ${q.instruction}`, { spokenOverride: spokenPrompt });
-      }
+      // Every grade hears the whole question: what to do, the sentence and the choices (his note, Dec 26, 2026).
+      // Sentence order reads the mixed-up words, never the sentence, which would give the answer away.
+      this.cheer = praise();
+      const leadIn = k === 0 || this.stage.mode === "mix" ? "" : FOLLOWUP_PROMPTS[(k - 1) % FOLLOWUP_PROMPTS.length];
+      say(this.bubble, `${leadIn ? `<b>${leadIn}</b> ` : ""}${q.instruction}`, { spokenOverride: `${leadIn} ${this.readAloudText(q)}`.trim() });
 
       let result = { solvedByChild: true };
       const before = this.mistakes;
@@ -163,8 +157,8 @@ export class Game {
 
       if (!this.alive) return;
 
+      if (result.solvedByChild) say(this.bubble, this.cheer, { speakText: false }); // sayRight said it already
       if (result.solvedByChild && this.mistakes === before) {
-        say(this.bubble, `${pick(["Awesome!", "You did it!", "Great job!", "Spot on!", "Your guardian angel is cheering for you!", "Way to let your light shine!"])}`, { speakText: false });
         this.dots[k]?.classList.add("done");
       } else if (result.solvedByChild) {
         this.dots[k]?.classList.add("assisted"); // got there after a mistake: yellow
@@ -179,6 +173,9 @@ export class Game {
     if (!this.alive) return;
     this.finish();
   }
+
+  /** A right answer: the praise, then the finished sentence. */
+  sayRight(q) { speak(`${this.cheer} ${q.spoken ?? ""}`.trim(), { force: true }); }
 
   /** Say the question on screen again (not forced: the 🔊 switch decides), as when the kid comes back from 📖. */
   sayAgain() {
@@ -373,7 +370,7 @@ export class Game {
           organizer.cleanup();
           sfx.right();
           FX.confetti(30);
-          speak(q.spoken, { force: true });
+          this.sayRight(q);
           resolve({ solvedByChild: true });
         } else {
           sfx.oops();
@@ -401,7 +398,7 @@ export class Game {
     return new Promise((resolve) => {
       initCapitalExercise(this.stageEl, q, async ({ correct }) => {
         if (correct) {
-          if (q.spoken) speak(q.spoken, { force: true });
+          this.sayRight(q);
           resolve({ solvedByChild: true });
         } else {
           questionMistakes++;
@@ -424,7 +421,7 @@ export class Game {
     return new Promise((resolve) => {
       initSpacingExercise(this.stageEl, q, async ({ correct }) => {
         if (correct) {
-          if (q.spoken) speak(q.spoken, { force: true });
+          this.sayRight(q);
           resolve({ solvedByChild: true });
         } else {
           questionMistakes++;
@@ -447,7 +444,7 @@ export class Game {
     return new Promise((resolve) => {
       initClassifierExercise(this.stageEl, q, async ({ correct }) => {
         if (correct) {
-          if (q.spoken) speak(q.spoken, { force: true });
+          this.sayRight(q);
           resolve({ solvedByChild: true });
         } else {
           questionMistakes++;
@@ -486,7 +483,7 @@ export class Game {
 
       this.dock.innerHTML = `
         <div class="choices punct-choices">
-          ${choices.map((c, idx) => `<button class="choice-card punct-choice-card" data-choice-idx="${idx}">${esc(c)}</button>`).join("")}
+          ${choices.map((c, idx) => withHear(c, `<button class="choice-card punct-choice-card" data-choice-idx="${idx}">${esc(c)}</button>`, q)).join("")}
         </div>`;
     } else if (q.subMode === "fill-blank") {
       // Split around _____ and render colorful word blocks with an empty orange slot
@@ -519,7 +516,7 @@ export class Game {
 
       this.dock.innerHTML = `
         <div class="choices${phraseClass}">
-          ${choices.map((c, idx) => `<button class="choice-card" data-choice-idx="${idx}">${esc(c)}</button>`).join("")}
+          ${choices.map((c, idx) => withHear(c, `<button class="choice-card" data-choice-idx="${idx}">${esc(c)}</button>`, q)).join("")}
         </div>`;
     } else if (q.subMode === "irregular-story") {
       // Two picture panels: Today (sun) and Yesterday (moon). One has a blank; tap a panel to hear it.
@@ -536,11 +533,7 @@ export class Game {
         </div>`;
       this.dock.innerHTML = `
         <div class="choices irreg-choices">
-          ${choices.map((c, idx) => `
-            <div class="irreg-choice">
-              <button class="choice-card" data-choice-idx="${idx}">${esc(c)}</button>
-              <button type="button" class="hear-choice" data-hear-choice="${esc(c)}" aria-label="Hear ${esc(c)}">🔊</button>
-            </div>`).join("")}
+          ${choices.map((c, idx) => withHear(c, `<button class="choice-card" data-choice-idx="${idx}">${esc(c)}</button>`, q)).join("")}
         </div>`;
       this.stageEl.querySelectorAll("[data-say-panel]").forEach((b) => {
         b.onclick = () => {
@@ -549,9 +542,6 @@ export class Game {
           const line = q.story[day];
           speak(line.includes("___") ? `${capDay(day)} ${line.split("___")[0].trim()}, what word?` : `${capDay(day)} ${line}`, { force: true });
         };
-      });
-      this.dock.querySelectorAll("[data-hear-choice]").forEach((b) => {
-        b.onclick = () => { sfx.click(); speak(b.dataset.hearChoice, { force: true }); };
       });
     } else if (q.subMode === "fragment") {
       const analyzed = analyzeSentence(q.sentence || q.prompt);
@@ -564,11 +554,10 @@ export class Game {
 
       this.dock.innerHTML = `
         <div class="choices fragment-choices">
-          ${choices.map((c, idx) => `
+          ${choices.map((c, idx) => withHear(c, `
             <button class="choice-card fragment-choice-card" data-choice-idx="${idx}">
               ${c === "Complete Sentence" ? "✅ Complete Sentence" : "🧩 Fragment (Missing Part)"}
-            </button>
-          `).join("")}
+            </button>`, q)).join("")}
         </div>`;
     } else if (q.subMode === "proof-meet") {
       const marks = q.dir === "mark";
@@ -576,19 +565,18 @@ export class Game {
       this.stageEl.innerHTML = `<div class="choice-stage pf-meet-stage">${shown}</div>`;
       this.dock.innerHTML = marks
         ? `<div class="choices pf-mark-choices">${choices.map((c, idx) => `<button class="choice-card pf-mark-btn pf-only" data-choice-idx="${idx}" aria-label="${esc(MARKS[c].name)}">${markSvg(c, 64)}</button>`).join("")}</div>`
-        : `<div class="choices phrase-choices">${choices.map((c, idx) => `<button class="choice-card" data-choice-idx="${idx}">${esc(c)}</button>`).join("")}</div>`;
+        : `<div class="choices phrase-choices">${choices.map((c, idx) => withHear(c, `<button class="choice-card" data-choice-idx="${idx}">${esc(c)}</button>`, q)).join("")}</div>`;
     } else if (q.subMode === "sentence-pick") {
       // Commas & Dialogue Quotations: ONLY show the 3 clickable sentence options!
       // In the commas lessons every comma gets its own color, so kids see what changes between them.
       this.stageEl.innerHTML = `
         <div class="sentence-pick-stage">
           <div class="sentence-pick-list">
-            ${choices.map((c, idx) => `
+            ${choices.map((c, idx) => withHear(c, `
               <button type="button" class="choice-card sentence-option-card" data-choice-idx="${idx}">
                 <span class="option-letter">${String.fromCharCode(65 + idx)}</span>
                 <span class="option-sentence">${markPunct(titleHtml(c), q.marks)}</span>
-              </button>
-            `).join("")}
+              </button>`, q)).join("")}
           </div>
         </div>`;
       this.dock.innerHTML = "";
@@ -602,10 +590,11 @@ export class Game {
         </div>`;
       this.dock.innerHTML = `
         <div class="choices${phraseClass}">
-          ${choices.map((c, idx) => `<button class="choice-card" data-choice-idx="${idx}">${esc(c)}</button>`).join("")}
+          ${choices.map((c, idx) => withHear(c, `<button class="choice-card" data-choice-idx="${idx}">${esc(c)}</button>`, q)).join("")}
         </div>`;
     }
 
+    wireHear(this.stageEl); wireHear(this.dock);
     // Allow clicking individual word tiles to hear them (attach once: stageEl lives for the whole stage)
     if (!this.stageEl.dataset.speakWired) this.stageEl.dataset.speakWired = "1", this.stageEl.addEventListener("click", (e) => {
       const speakBtn = e.target.closest("[data-speak-word]");
@@ -676,7 +665,7 @@ export class Game {
             fillVisualSlot();
             sfx.right();
             FX.confetti(20);
-            if (q.spoken) speak(q.spoken, { force: true });
+            this.sayRight(q);
             resolve({ solvedByChild: true });
           } else {
             btn.classList.add("wrong");
@@ -747,7 +736,7 @@ export class Game {
                     FX.confetti(20);
                     draw(drawSpot, { fixed: true });
                     FX.pop(this.stageEl.querySelector(".pf-sentence"), 1.04);
-                    speak(q.spoken, { force: true });
+                    this.sayRight(q);
                     resolve({ solvedByChild: true });
                   } else {
                     m.classList.add("wrong");
@@ -813,10 +802,11 @@ export class Game {
         </div>`;
       this.dock.innerHTML = `
         <div class="choices mi-names">
-          ${q.choices.map((posKey) => `<button class="choice-card" type="button" data-pos="${posKey}">${esc(PARTS_OF_SPEECH[posKey].name)}</button>`).join("")}
+          ${q.choices.map((posKey) => withHear(PARTS_OF_SPEECH[posKey].name, `<button class="choice-card" type="button" data-pos="${posKey}">${esc(PARTS_OF_SPEECH[posKey].name)}</button>`)).join("")}
         </div>`;
     }
 
+    wireHear(this.dock);
     const buttons = [...this.dock.querySelectorAll("[data-pos]")];
     return new Promise((resolve) => {
       buttons.forEach((btn) => {
@@ -828,7 +818,7 @@ export class Game {
             buttons.forEach((b) => { b.disabled = true; });
             sfx.right();
             FX.confetti(20);
-            if (q.spoken) speak(q.spoken, { force: true });
+            this.sayRight(q);
             resolve({ solvedByChild: true });
           } else {
             btn.classList.add("wrong");
@@ -938,7 +928,7 @@ export class Game {
 
             if (currentIdx >= words.length) {
               FX.confetti(30);
-              if (q.spoken) speak(q.spoken, { force: true });
+              this.sayRight(q);
               resolve({ solvedByChild: true });
             } else {
               const nextCol = this.stageEl.querySelector(`[data-word-col="${currentIdx}"]`);

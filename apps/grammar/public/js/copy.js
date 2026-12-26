@@ -4,7 +4,8 @@
 
 import { analyzeSentence, analyzeWordList, PARTS_OF_SPEECH, montessoriSvg } from "./grammar.js";
 import { sfx } from "./kit/sound.js";
-import { speak, stop } from "./kit/tts.js";
+import { speak } from "./aloud.js";
+import { stop } from "./kit/tts.js";
 import * as FX from "./kit/fx.js";
 import { esc } from "./kit/ui.js";
 

@@ -22,6 +22,11 @@ import { snd } from "./letter-sounds.js";
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
 setVoiceGrade("PreK", { app: true }); // Letter Lane is PreK and K: the voice is never auto-muted
+import { loadThings, hostPic } from "./things.js";
+import { hostReads } from "./host-voice.js";
+import { plainIcons } from "./icons.js";
+plainIcons(); // our pictures and icons in place of emoji
+loadThings();
 const app = document.getElementById("app");
 
 const route = createRouter([
@@ -30,7 +35,7 @@ const route = createRouter([
   [/^play\/([\w-]+)$/, viewPlay],
   [/^grownups$/, () => { viewGrownups(app, { about: ABOUT }); addSoundVoiceSetting(app); }],
 ], {
-  before() { stop(); FX.clearFx(); document.body.classList.remove("in-game"); },
+  before() { hostReads(null); stop(); FX.clearFx(); document.body.classList.remove("in-game"); },
 });
 
 const ABOUT = `
@@ -66,6 +71,7 @@ function viewPlay(id) {
   const stage = stageById(id);
   if (!stage) { location.hash = "#/"; return; }
   S.setSetting("lastGrade", stage.grade);
+  hostReads(stage.grade); // this grade\'s animal reads
   document.body.classList.add("in-game");
   app.innerHTML = `
     <section class="play">
@@ -77,7 +83,7 @@ function viewPlay(id) {
         <button class="icon-btn" data-hint title="Hint" aria-label="Hint">💡</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
-      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${stage.emoji}</span><p class="say"></p></div>
+      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${hostPic(stage.grade, stage.emoji)}</span><p class="say"></p></div>
       <div class="card board"></div>
     </section>
     <div class="dock"></div>`;

@@ -1,17 +1,22 @@
 // Watch How: auto-playing animated worked example with narration.
 // Kids can relax, watch how grammar works, and listen before trying themselves.
 
-import { makeStage, PARTS_OF_SPEECH, montessoriSvg } from "./grammar.js";
+import { makeStage, stageById, PARTS_OF_SPEECH, montessoriSvg } from "./grammar.js";
 import { sfx } from "./kit/sound.js";
-import { speak, stop } from "./kit/tts.js";
+import { stop } from "./kit/tts.js";
+import { say } from "./aloud.js";
 import * as FX from "./kit/fx.js";
-import { say, esc } from "./kit/ui.js";
+import { esc } from "./kit/ui.js";
 import { wordTileHtml } from "./board.js";
 import { markPunct } from "./marks.js";
+import { hostPic } from "./things.js";
+import { hostReads } from "./host-voice.js";
 
 export function viewWatch(app, stageId, { onPlay } = {}) {
   const stage = typeof stageId === "string" ? { id: stageId, title: "Watch How" } : stageId;
   const problems = makeStage(stage.id, 42);
+  const grade = stageById(stage.id)?.world ?? 1;
+  hostReads(grade);
   const q = problems[0];
 
   app.innerHTML = `
@@ -21,7 +26,7 @@ export function viewWatch(app, stageId, { onPlay } = {}) {
         <h2>🎬 Watch How: ${esc(q.instruction)}</h2>
       </div>
       <div class="bubble" aria-live="polite">
-        <span class="mascot" aria-hidden="true">🦉</span>
+        <span class="mascot" aria-hidden="true">${hostPic(grade)}</span>
         <p class="say">Let's watch how to solve this step by step!</p>
       </div>
       <div class="card watch-screen"></div>

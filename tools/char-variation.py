@@ -1630,6 +1630,9 @@ def saints_match_extra(kind):
         h, k, p, fs = monk("#6a5236", "#4a3a28", "#3a2c1e", True)
         stole = {(3, 0), (3, 1), (3, 2), (3, 3)}
         return h, k, p, [[(x, y, z, ("#2f4a3a" if (x, z) in stole else "#8a7050" if (x, z) == (5, 0) else c) if c == "#6a5236" and y <= 3 else c) for x, y, z, c in f] for f in fs]
+    if kind == "josaphat":  # St. Josaphat of Polotsk: a bishop of the East: red vestments, the white stole with crosses, a brown beard, the black hat with its veil
+        h, k, p, fs = with_hat(MAKERS["saint-chrysostom-idle"], "klobuk")
+        return h, k, p, [[(x, y, z, "#a02c34" if c == "#e3b341" else c) for x, y, z, c in f] for f in fs]
     if kind == "macrina":
         h, k, p, fs = nun("#1c1c22", "#1c1c22", "#1c1c22", "#111111")
         return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#e3b341", (0, 2, 2): "#e3b341", (0, 1, 1): "#c8262f"})
@@ -2394,7 +2397,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"saint-{k}-idle": (lambda k=k: saints_match_extra(k)) for k in (
               "peter", "paul", "andrew", "john", "james", "thomas",
               "augustine", "clement", "ignatius", "perpetua", "agnes", "helena",
-              "nicholas", "vladimir", "olga", "macrina", "paraskevi", "theodosius", "nerses", "sergius",
+              "nicholas", "vladimir", "olga", "macrina", "paraskevi", "theodosius", "nerses", "sergius", "josaphat",
               "francis", "patrick", "joan", "catherine",
               "john-paul-ii", "kolbe", "therese", "teresa-calcutta", "bakhita",
               "george", "kateri")},
@@ -3570,6 +3573,21 @@ def _sitting(poses, file, paint=lambda f: f):
 
 
 # The two in the cart of Saint Theodosius (Dec 24, 2026): the saint in his patched robe, and a man in any colors
+def _stripes(frames):
+    """Gray and blue stripes from the neck down, as the men in the camp had to wear (Saint Maximilian Kolbe, Dec 2026)."""
+    out = []
+    for f in frames:
+        out.append([(x, y, z, ("#5f7396" if x % 2 else "#c9cdd2") if c == "#ffcc99" else c) for x, y, z, c in f])
+    return out
+def _monk_pose(i):
+    """The black monk of the East in one of his poses (his bearded man's poses file): i = 4 kneeling (Saint Josaphat's prostrations, Dec 2026)."""
+    h, k, p, fs = man_beard_poses()
+    robe = {"#ffcc99": "#1c1c22", "#ffcccc": "#1c1c22", "#3399cc": "#111111"}
+    return h, k, p, [[(x, y, z, robe.get(c.lower(), c)) for x, y, z, c in fs[i]]] * len(fs)
+MAKERS["monk-orthodox-skufia-kneel"] = lambda: with_hat(lambda: _monk_pose(4), "skufia")
+MAKERS["sister-black-idle"] = lambda: (lambda m: (*m[:3], [[(x, y, z, "#cccc99" if c == "#6f4329" else c) for x, y, z, c in f] for f in m[3]]))(MAKERS["saint-bakhita-idle"]())  # her Canossian sisters: the same habit, any skin (`look: { skin }`)
+MAKERS["camp-man-idle"] = lambda: (lambda m: (*m[:3], _stripes(m[3])))(read("man-idle"))
+MAKERS["camp-man-beard-idle"] = lambda: (lambda m: (*m[:3], _stripes(m[3])))(read("man-beard-idle"))
 MAKERS["saint-theodosius-riding-idle"] = lambda: _sitting(man_beard_poses()[3], "man-beard-idle", lambda f: put_hat([[
     (x, y, z, {(2, 0): "#8a7050", (4, 0): "#6a5a72"}.get((x, z), "#4a3a2e") if c in (SHIRT, SHOES) else c) for x, y, z, c in f]], "skufia")[0])
 MAKERS["man-riding-idle"] = lambda: _sitting(read("man-poses")[3], "man-idle")

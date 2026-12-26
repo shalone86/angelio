@@ -31,6 +31,39 @@ REUSE = {
  "cow": ("elephant", "sheep", ["Share twelve onto three plates.", "Double, double, and double again.", "How many are on each plate?"]),
  "goat": ("horse", "eagle", ["Forty-four children make teams of six.", "How many are left over?", "Break the big number into tens and ones."]),
  "octopus": ("owl", "giraffe", ["Multiply first, then add.", "Ten tenths make one whole.", "Six boxes of eight is forty-eight."]),
+ # Grammar, by grade
+ "penguin": ("rabbit-b", "songbird", ["A sentence starts with a capital letter.", "Which word names a person, a place, or a thing?", "Good work, you found the noun!"]),
+ "parrot": ("cat", "duck", ["Today I run. Yesterday I ran.", "Say it out loud. Does it sound right?", "An adjective tells what kind."]),
+ "deer": ("lion", "horse", ["Put quotation marks around the words she said.", "Which word joins the two sentences?", "Look closely, and take your time."]),
+ "wolf": ("sheep", "giraffe", ["Two sentences ran together. Where should the first one stop?", "Tap the word that is out of place.", "Read it again, nice and slowly."]),
+ "swan": ("owl", "elephant", ["The story starts in the past, so it stays in the past.", "Use a comma after the opening words.", "That sentence is clear and strong."]),
+ # Regroup, by grade
+ "monkey": ("fox", "beaver", ["Ten ones make one ten.", "Do we need to trade?", "It moves left, to the tens."]),
+ "otter": ("chick", "squirrel-a", ["Start with the ones.", "Ten tens make one hundred.", "Six is not enough, so trade one ten for ten ones."]),
+ "panda": ("bear", "eagle", ["Is it closer to four hundred, or five hundred?", "Zero has nothing to give, so go to the next lane.", "Now check it by adding."]),
+ "zebra": ("sheep", "cat", ["Line up the thousands first.", "Which number is greater?", "Ten times as much moves the digit one place left."]),
+ "dolphin": ("songbird", "horse", ["Line up the decimal points.", "Ten hundredths make one tenth.", "Four dollars and seventy-five cents, plus two dollars."]),
+ # Letter Lane, by grade
+ "alligator": ("songbird", "rabbit-b", ["Say a word slowly. What do you hear first?", "Tap the drum for each beat.", "Yes! Hat rhymes with cat!"]),
+ "koala": ("chick", "squirrel-a", ["Tap each letter, then blend!", "Let's build the word pig.", "You read it all by yourself!"]),
+ # Read Aloud, by grade
+ "turtle": ("beaver", "bear", ["Sound it out, nice and slowly.", "The frog jumped into the pond.", "Which picture goes with the word?"]),
+ "unicorn": ("cat", "sheep", ["We rode our bikes home after the game.", "Two letters work together to make one sound.", "Now read the whole sentence."]),
+ "dragon": ("lion", "fox", ["Some letters are silent, like the k in knee.", "What does this word mean?", "Look at the words around it for a clue."]),
+ "flamingo": ("giraffe", "duck", ["Break the long word into parts.", "The dolphin jumped high out of the waves.", "The ending tells you who does it."]),
+ "whale": ("elephant", "owl", ["Many long words grow from one small root.", "The telescope helps us look at the stars far away.", "Take your time, and read it with feeling."]),
+ # Spelling, by grade
+ "clown-fish": ("chick", "duck", ["Which one is spelled right?", "She packed her lunch in a bag.", "You spelled it, letter by letter!"]),
+ "seal": ("horse", "songbird", ["The word is snow.", "Sunday is the day we go to church.", "What's missing?"]),
+ "raccoon": ("fox", "rabbit-b", ["Change the y to i, then add the ending.", "Tap the words in ABC order.", "Which one comes first?"]),
+ "tiger": ("owl", "giraffe", ["These two words sound the same.", "Which word fits the sentence?", "Your jokes make me laugh."]),
+ "gorilla": ("bear", "lion", ["Listen to the whole word first.", "The letter you can't hear is still there.", "Spell it one part at a time."]),
+ # Writing Skills, by grade
+ "ladybug": ("squirrel-a", "cat", ["A complete sentence tells who and what happened.", "Start with a capital, and end with a mark.", "Which sentence matches this picture?"]),
+ "crab": ("rabbit-b", "beaver", ["First, next, then, last.", "Two short sentences can make one better sentence.", "Dear Grandma, thank you for the book."]),
+ "peacock": ("eagle", "horse", ["A topic sentence tells the main idea.", "Which sentence does not belong?", "Put the paragraph in order."]),
+ "polar-bear": ("elephant", "sheep", ["Pick a word that paints a picture.", "Clap the beats in each line.", "Tell what happened, from beginning to end."]),
+ "crow": ("giraffe", "owl", ["Your first sentence is the hook.", "Give a reason, and then an example.", "That essay is clear and strong."]),
 }
 ONLY = sys.argv[2].split(",") if len(sys.argv) > 2 else list(WHO)  # design.py <out folder> mouse,donkey: just these
 T = "Hello, friend! I am so happy you came to play with me today. Let's look at something fun together, and you can tell me what you see."
