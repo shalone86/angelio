@@ -190,10 +190,10 @@ sections:
   # 4. The banner
   - id: lead-4
     say: >-
-      He hid with his people! The king believed her. Joan put on shining armor, and she rode with the soldiers to a city named Orleans. The English army was all around it. She told them all to pray. And she carried a big white banner. She put two holy names on it!
+      He hid with his people! The king believed her. The English army was all around a city named Orleans. So Joan put on shining armor, and she rode there with her soldiers. She told them all to pray. And she carried a big white banner. She put two holy names on it!
     cues:
       - { at: 0, go: hall, camera: wide, joan-c: stand, king-c: stand }
-      - { at: Joan put on, go: city, camera: wide, kn-1: hands-back, kn-3: hands-back, kn-6: hands-back }
+      - { at: So Joan put, go: city, camera: wide, kn-1: hands-back, kn-3: hands-back, kn-6: hands-back }
       - { at: She told them, camera: near, joan-o: pray-standing, kn-1: pray-standing, kn-2: pray-standing, kn-3: pray-standing, kn-4: pray-standing, kn-5: pray-standing, kn-6: pray-standing }
       - { at: And she carried, camera: wide, joan-o: hold-wide, kn-1: stand, kn-2: stand, kn-3: stand, kn-4: stand, kn-5: stand, kn-6: stand }
 
