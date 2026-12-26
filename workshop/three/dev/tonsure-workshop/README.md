@@ -1,0 +1,1 @@
+Tonsure workshop: eight tonsures for the monks and friars, side by side (his ask, Dec 26). The shapes are in workshop/scripts/tonsure.mjs. `node cells.mjs > cells.json`, then `python3 build.py <out.html>` makes one file.

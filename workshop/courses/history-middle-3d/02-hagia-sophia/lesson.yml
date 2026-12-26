@@ -13,7 +13,7 @@ kicker: The Middle Ages · Lesson 2
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Byzantine: Bizenteen, and the wisdom of God: and the wisdom of God., Kyiv: Keev, does Hagia: does Hahgya, came to Hagia: came to Hahgya }
+  respell: { Byzantine: Bizenteen, and the wisdom of God: and the wisdom of God., Kyiv: Keev, does Hagia: does Hahgya, came to Hagia: came to Hahgya, "537": five thirty seven, "1453": fourteen fifty three }
 music:
   song: holy-god
   volume: 0.08
@@ -151,7 +151,7 @@ sections:
 
   - id: lead-2
     say: >-
-      Holy Wisdom! Thousands of builders came to help. They brought green stone, white stone, and purple stone from far away. And on top, they put a giant dome, round like the sky, with forty windows all around it. In less than six years, it was done! Two days after Christmas, everybody came in, singing. The sun shone through the windows, and the dome looked like it was floating on light! The Church teaches that holy art
+      Holy Wisdom! Thousands of builders came to help. They brought green stone, white stone, and purple stone from far away. And on top, they put a giant dome, round like the sky, with forty windows all around it. In less than six years, it was done! Two days after Christmas, in the year 537, everybody came in, singing. The sun shone through the windows, and the dome looked like it was floating on light! The Church teaches that holy art
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: Thousands of, go: crew, camera: crew, pull-1: { walk: pull-a2, speed: 0.12 }, pull-2: { walk: pull-b2, speed: 0.12 }, pole-1: { walk: pole-a2, speed: 0.12 }, pole-2: { walk: pole-b2, speed: 0.12 }, mason-4: hands-back }
@@ -226,7 +226,7 @@ sections:
 
   - id: lead-4
     say: >-
-      Like heaven on earth! Hagia Sophia is still standing today, in Istanbul. It isn't a church any more. For a long time, it has mostly been a mosque, where Muslims pray. But up on the walls, there are still old pictures made of tiny gold stones, of Jesus, and of his Mother, the Virgin Mary. But God has another temple, and nobody needs stones to build it. Saint Paul wrote,
+      Like heaven on earth! Hagia Sophia is still standing today, in Istanbul. In 1453, the army of the Ottoman Turks captured the city. For a long time since then, it has mostly been a mosque, where Muslims pray. But up on the walls, there are still old pictures made of tiny gold stones, of Jesus, and of his Mother, the Virgin Mary. But God has another temple, and nobody needs stones to build it. Saint Paul wrote,
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: Hagia Sophia is, go: today, camera: wide, trip-2: hands-back }
@@ -296,6 +296,7 @@ sections:
       - { at: See you, grandpa: wave, s1: wave, kid: wave }
 
 sources:
+  - { id: cple, label: "Catholic Encyclopedia: Constantinople", url: "https://www.newadvent.org/cathen/04301a.htm" }
   - { id: cor1, label: "1 Corinthians 1", url: "https://bible.usccb.org/bible/1corinthians/1" }
   - { id: art, label: "Catechism of the Catholic Church (truth, beauty, and sacred art)", url: "https://www.vatican.va/archive/ENG0015/__P8N.HTM" }
   - { id: just, label: "Catholic Encyclopedia: Justinian I", url: "https://www.newadvent.org/cathen/08578b.htm" }
@@ -306,6 +307,11 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
+  - says: "Hagia Sophia was opened on December 27, 537. The Ottoman Turks took the city in 1453."
+    in: [lead-2, lead-4]
+    quotes:
+      - { from: cple, cite: "Catholic Encyclopedia, Constantinople", text: "a furious assault of the Turks broke down the walls and gates of the city" }
+    note: "The article on Justinian gives December 27, 537."
   - says: "The emperor Justinian built Hagia Sophia, which means Holy Wisdom, in Constantinople; Christ is the wisdom of God."
     in: [lead-1, quote-1, explain-1, name-q]
     quotes:

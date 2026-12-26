@@ -54,7 +54,7 @@ stage:
     kyiv-m: { body: man-beard, figure: man-beard-idle, mark: out-8, walks: true, poses: { sheet: man-beard-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", shirt: "#c8553a", belt: "#e2b444", shoes: "#5a4030" },
       party: [[0, clap], [24, step], [48, ring, -1], [96, pray], [108, sway], [126, clap], [138, watch, glass-l], [162, sway]] }
     # the band: the monk from Ireland with a harp, a boy with a tin whistle, a drummer from Moravia
-    harper: { body: man, figure: monk-white-idle, mark: harp, plays: saxon-harp, hold: hold-out, recolor: { "#efefea": "#e2d2ac", "#1c1c22": "#cbb88e", "#111111": "#7a5232" }, look: { eyes: "#2a1a10", hair: "#b8562a", skin: "#f4ccaa" },
+    harper: { body: man, figure: monk-white-idle, tonsure: crown, mark: harp, plays: saxon-harp, hold: hold-out, recolor: { "#efefea": "#e2d2ac", "#1c1c22": "#cbb88e", "#111111": "#7a5232" }, look: { eyes: "#2a1a10", hair: "#b8562a", skin: "#f4ccaa" },
       party: [[0, play]] }
     whistler: { body: child, figure: child-idle, mark: whistle, plays: tin-whistle, hold: hold-close, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#4a8a5a", shoes: "#3a2a20" },
       party: [[0, play]] }
@@ -72,7 +72,7 @@ stage:
       party: [[0, sway], [48, watch, host], [96, pray], [108, sway], [138, look], [174, sway]] }
     nun: { stars: 2, body: woman, figure: nun-idle, mark: nun, walks: true, look: { eyes: "#2a1a10", skin: "#8a5638" },
       party: [[0, sway], [48, watch, host], [96, pray], [108, clap], [138, look], [174, sway]] }
-    friar: { body: man, figure: monk-brown-idle, mark: friar, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" },
+    friar: { body: man, figure: monk-brown-idle, tonsure: crown, mark: friar, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" },
       party: [[0, sway], [48, watch, host], [96, pray], [108, sway], [138, look], [174, sway]] }
 
 sections:

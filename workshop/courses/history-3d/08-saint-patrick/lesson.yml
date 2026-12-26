@@ -14,6 +14,7 @@ kicker: The Early Church · Lesson 8
 voice:
   speaker: "qwen:history"
   speed: 0.9
+  respell: { "433": four thirty three }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     dream: { speaker: "qwen:men-saints", speed: 0.92 }
 music:
@@ -72,7 +73,7 @@ stage:
       set: slane-night
       cast:
         pat-fire: { body: man-beard, figure: saint-patrick-idle, mark: patrick, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
-        monk-s: { body: man, figure: monk-brown-idle, mark: monk, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" } }
+        monk-s: { body: man, figure: monk-brown-idle, tonsure: crown, mark: monk, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" } }
         sl-1: { body: man-beard, figure: man-beard-idle, mark: f1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
         sl-2: { body: woman, figure: woman-veil-idle, mark: f2, recolor: { "#f4efe6": "#d8c8a8" }, look: { eyes: "#2a1a10", hair: "#c86a34", skin: "#f2cfae", dress: "#7a4a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
         sl-3: { body: child, figure: child-idle, mark: f3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#a8502a", skin: "#f0c69a", shirt: "#c8903a", shoes: "#5a3b26" } }
@@ -147,7 +148,7 @@ sections:
 
   - id: explain-2
     say: >-
-      These were the people who had made him a slave! But Patrick forgave them. He became a priest, and then a bishop. And he went back, to tell them about Jesus.
+      These were the people who had made him a slave! But Patrick forgave them. He became a priest, and then a bishop. And he went back, around the year 433, to tell them about Jesus.
     cues:
       - { at: 0, camera: dream, ease: 4 }
       - { at: He became, go: home, camera: talk, grandpa: stand, kid: hands-back }
@@ -284,6 +285,11 @@ sources:
   - { id: nina, label: "Orthodox Church in America: Saint Nino, Enlightener of Georgia", url: "https://www.oca.org/saints/lives/2003/01/14/100191-saint-nino-nina-equal-of-the-apostles-enlightener-of-georgia" }
 
 claims:
+  - says: "Patrick came back to Ireland around the year 433."
+    in: [explain-2]
+    quotes:
+      - { from: ce, cite: "Catholic Encyclopedia", text: "It was probably in the summer months of the year 433" }
+    note: "Other writers say 432."
   - says: "Patrick was taken to Ireland as a slave at about sixteen, kept sheep, and prayed a hundred times a day."
     in: [lead-1, quote-1, explain-1, sheep-q]
     quotes:

@@ -13,6 +13,7 @@ kicker: The Early Church · Lesson 7
 voice:
   speaker: "qwen:history"
   speed: 0.9
+  respell: { "354": three fifty four, "387": three eighty seven }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     child: { speaker: "qwen:mary-magdalene", speed: 0.95 }
 music:
@@ -91,7 +92,7 @@ sections:
 
   - id: lead-1
     say: >-
-      Welcome, dear friends! In North Africa, there lived a clever boy named Augustine. One night, he and his friends took lots of pears from somebody else's tree. They weren't even hungry! They threw the pears to the pigs. It was wrong, and it did not make him happy. When he grew up, Augustine told God about it. He said,
+      Welcome, dear friends! In North Africa, there lived a clever boy named Augustine. He was born in the year 354. One night, he and his friends took lots of pears from somebody else's tree. They weren't even hungry! They threw the pears to the pigs. It was wrong, and it did not make him happy. When he grew up, Augustine told God about it. He said,
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: In North, camera: talk, grandpa: stand, kid: stand }
@@ -183,7 +184,7 @@ sections:
 
   - id: explain-3
     say: >-
-      That means to live close to Jesus, and to live like him. And light came into Augustine's heart! At Easter, Saint Ambrose baptized him. How happy his mother was!
+      That means to live close to Jesus, and to live like him. And light came into Augustine's heart! At Easter, in the year 387, Saint Ambrose baptized him. How happy his mother was!
     cues:
       - { at: 0, camera: wide, ease: 5, light: garden.light }
       - { at: At Easter, go: font, camera: near, light: font.pour, monica-f: pray-standing }
@@ -281,6 +282,10 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
+  - says: "Augustine was born in 354 and baptized at Easter 387."
+    in: [lead-1, explain-3]
+    quotes:
+      - { from: ce, cite: "Catholic Encyclopedia", text: "Augustine was born at Tagaste on 13 November, 354" }
   - says: "As a boy Augustine took pears with his friends at night and threw them to the pigs; our hearts are made for God."
     in: [lead-1, quote-1, explain-1, heart-q, teach]
     quotes:

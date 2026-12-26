@@ -1,7 +1,7 @@
 # The Middle Ages, lesson 7 (Dec 2026). Home base is Grandpa's study. It cuts away to Assisi, the ruined chapel of San Damiano, the gate of Gubbio, a square in Palencia, a road through the vineyards, a market in Rome, Dominic's little room, and a parish kitchen today. Computer voices.
 title: "Saint Francis and Saint Dominic"
 slug: saint-francis-and-saint-dominic
-status: draft
+status: reviewed
 course: history-middle-3d
 number: 7
 excerpt: >-
@@ -29,9 +29,9 @@ thumb:
   lower: 20
   hero:
     - { kit: assisi-window, scale: 1.0, pos: [0, -0.3, -1.2] }
-    - { figure: saint-francis-idle, size: 1.6, pos: [-0.85, -0.12, 0.1], face: 0.3, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: saint-francis-idle, tonsure: crown, size: 1.6, pos: [-0.85, -0.12, 0.1], face: 0.3, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
     - { kit: thumb-halo, v: 0.2, pos: [-0.85, -0.12, 0.1], face: 0.1 }
-    - { figure: monk-white-idle, size: 1.6, pos: [0.85, -0.12, 0.1], face: -0.3, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: monk-white-idle, tonsure: crown, size: 1.6, pos: [0.85, -0.12, 0.1], face: -0.3, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
     - { kit: thumb-halo, v: 0.2, pos: [0.85, -0.12, 0.1], face: -0.1 }
 
 stage:
@@ -60,16 +60,16 @@ stage:
     give:
       set: francis-town
       cast:
-        francis-g: { body: man, figure: saint-francis-idle, mark: francis, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878" } }
-        friar-1: { body: man, figure: monk-brown-idle, mark: clare, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
-        friar-2: { body: man, figure: monk-brown-idle, mark: c2, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
+        francis-g: { body: man, figure: saint-francis-idle, tonsure: crown, mark: francis, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878" } }
+        friar-1: { body: man, figure: monk-brown-idle, tonsure: crown, mark: clare, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        friar-2: { body: man, figure: monk-brown-idle, tonsure: crown, mark: c2, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
         town-6: { body: woman, figure: woman-veil-idle, mark: c1, recolor: { "#f4efe6": "#e8dcc0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#a85a3a", belt: "#3a2a20", shoes: "#5a4030" } }
         town-7: { body: child, figure: child-idle, mark: c3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878", shirt: "#4f8a9a", shoes: "#3a2a20" } }
         town-8: { body: man-beard, figure: man-beard-idle, mark: c4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", shirt: "#6a5a7a", belt: "#5a3020", shoes: "#5a4030" } }
     gubbio:
       set: gubbio-gate
       cast:
-        francis-w: { body: man, figure: saint-francis-idle, mark: francis, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878" } }
+        francis-w: { body: man, figure: saint-francis-idle, tonsure: crown, mark: francis, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878" } }
         gub-1: { body: man-beard, figure: man-beard-idle, mark: g1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" } }
         gub-2: { body: woman, figure: woman-veil-idle, mark: g2, recolor: { "#f4efe6": "#e8dcc0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#a84a3a", belt: "#3a2a20", shoes: "#5a4030" } }
         gub-3: { body: child-girl, figure: child-girl-idle, mark: g3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a", dress: "#d8973a", shoes: "#3a2a20" } }
@@ -79,7 +79,7 @@ stage:
     spain:
       set: palencia-square
       cast:
-        dominic-s: { body: man, figure: monk-white-idle, mark: dominic, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        dominic-s: { body: man, figure: monk-white-idle, tonsure: crown, mark: dominic, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
         buyer: { body: man-beard, figure: man-beard-idle, mark: buyer, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", shirt: "#7a3a6a", belt: "#e2b444", shoes: "#5a4030" } }
         poor-1: { body: woman, figure: woman-veil-idle, mark: p1, recolor: { "#f4efe6": "#d8c090" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#7a8a6a", belt: "#3a2a20", shoes: "#5a4030" } }
         poor-2: { body: child, figure: child-idle, mark: p2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", shirt: "#a8804a", shoes: "#3a2a20" } }
@@ -88,8 +88,8 @@ stage:
     road:
       set: vineyard-road
       cast:
-        dominic-r: { body: man, figure: monk-white-idle, mark: dominic, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
-        pre-1: { body: man, figure: monk-white-idle, mark: friar, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        dominic-r: { body: man, figure: monk-white-idle, tonsure: crown, mark: dominic, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        pre-1: { body: man, figure: monk-white-idle, tonsure: crown, mark: friar, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
         far-1: { body: man-beard, figure: man-beard-idle, mark: r1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a", shirt: "#4f7a5a", belt: "#5a3020", shoes: "#5a4030" } }
         far-2: { body: woman, figure: woman-veil-idle, mark: r2, recolor: { "#f4efe6": "#e8b8a0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#5a6a9a", belt: "#3a2a20", shoes: "#5a4030" } }
         far-3: { body: child, figure: child-idle, mark: r3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#c8583a", shoes: "#3a2a20" } }
@@ -97,23 +97,23 @@ stage:
     rome:
       set: friars-rome
       cast:
-        francis-m: { body: man, figure: saint-francis-idle, mark: francis, walks: true, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878" } }
-        dominic-m: { body: man, figure: monk-white-idle, mark: dominic, walks: true, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
-        friar-3: { body: man, figure: monk-brown-idle, mark: f1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
-        pre-2: { body: man, figure: monk-white-idle, mark: f2, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#e0b48c" } }
+        francis-m: { body: man, figure: saint-francis-idle, tonsure: crown, mark: francis, walks: true, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878" } }
+        dominic-m: { body: man, figure: monk-white-idle, tonsure: crown, mark: dominic, walks: true, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        friar-3: { body: man, figure: monk-brown-idle, tonsure: crown, mark: f1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        pre-2: { body: man, figure: monk-white-idle, tonsure: crown, mark: f2, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#e0b48c" } }
         rom-1: { body: woman, figure: woman-veil-idle, mark: w1, recolor: { "#f4efe6": "#e8c8a0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#3f7a8a", belt: "#3a2a20", shoes: "#5a4030" } }
         rom-2: { body: man-beard, figure: man-beard-idle, mark: w3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e", shirt: "#a8683a", belt: "#5a3020", shoes: "#5a4030" } }
     cell:
       set: dominic-cell
       cast:
-        dominic-c: { body: man, figure: monk-white-lying, mark: bed, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
-        pre-3: { body: man, figure: monk-white-idle, mark: sit, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
-        pre-4: { body: man, figure: monk-white-idle, mark: stand, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#e0b48c" } }
+        dominic-c: { body: man, figure: monk-white-lying, tonsure: crown, mark: bed, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        pre-3: { body: man, figure: monk-white-idle, tonsure: crown, mark: sit, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        pre-4: { body: man, figure: monk-white-idle, tonsure: crown, mark: stand, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#e0b48c" } }
     today:
       set: friars-kitchen
       cast:
-        friar-4: { body: man, figure: monk-brown-idle, mark: cook, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
-        pre-5: { body: man, figure: monk-white-idle, mark: serve, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+        friar-4: { body: man, figure: monk-brown-idle, tonsure: crown, mark: cook, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        pre-5: { body: man, figure: monk-white-idle, tonsure: crown, mark: serve, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
         fam-1: { body: woman, figure: woman-idle, mark: g1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#3f8a7a", belt: "#3a2820", shoes: "#2e2420" } }
         fam-2: { body: child, figure: child-idle, mark: g2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#e0a83a", shoes: "#3a2a20" } }
         fam-3: { body: old-man, figure: old-man-idle, mark: g3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", shirt: "#5a6a8a", belt: "#4a3a2a", shoes: "#5a4030" } }
