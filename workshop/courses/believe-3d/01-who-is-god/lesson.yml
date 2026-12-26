@@ -43,7 +43,7 @@ stage:
       set: day
       cast:
         kid-am: { body: child, figure: child-idle, mark: bedside, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
-        kid-pm: { body: child, figure: child-idle, mark: bed, lie: true, hidden: true, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+        kid-pm: { body: child, figure: child-asleep, mark: bed, hidden: true, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
         kid-school: { body: child, figure: child-idle, mark: school-a, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
         pal-1: { body: child-girl, figure: child-girl-idle, mark: school-b, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
         pal-2: { body: child, figure: child-idle, mark: school-c, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
