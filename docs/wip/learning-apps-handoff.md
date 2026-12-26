@@ -141,3 +141,5 @@ Next: line lists for those four (roughly 10,000 lines before feedback lines), re
 He said "Yes! Icons look great!" (Dec 26, 2026): icons OK'd, not yet pushed to main.
 
 Versions: kids catechism 2 takes Watch v195 and hub v147 (Joan of Arc). This branch goes out as Watch v196 and hub v148 or later; check main first.
+
+**He said "Yes, go live" (Dec 26, 2026)** for: Grammar and Regroup voices, the icons, the Measure praise fix, and the pictures and hosts of Letters, Read, Spell and Write (usual voice until recorded), once Grammar's new lines are recorded and checked. Message both lessons chats first.
