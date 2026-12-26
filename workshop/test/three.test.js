@@ -71,11 +71,26 @@ test("3D lessons: quotes for the quote check, and the Watch & Sing quiz from the
   const w = watchThree({ lesson: sample, course: { slug: "celebrate-3d", watch: "celebrate" } });
   assert.equal(w.id, "what-is-advent-3d");
   assert.deepEqual(w.sources, [{ label: "Catechism", url: "https://www.vatican.va/archive/ENG0015/__P1L.HTM" }]);
+  assert.equal(w.refs.length, w.transcript.length); // for each line of the words, which sources it comes from
+  assert.ok(w.refs.every((r) => !r.length)); // a question has no source of its own; the claim's `in:` here is only a question
+  const told = watchThree({ lesson: { ...sample, claims: [{ ...sample.claims[0], in: ["intro", "comings"] }] }, course: {} });
+  assert.deepEqual(told.refs[0], [0]);       // "intro" is taught by that claim, so its line shows source 1
+  assert.ok(told.refs.slice(1).every((r) => !r.length));
   const quiz = w.quiz;
   assert.equal(quiz[0].answer, 1); // Watch & Sing counts from 0
   assert.equal(quiz[0].why, "Advent gets us ready for two comings.");
   assert.deepEqual(quiz[1].choices, ["X", "Y", "Z"]);
   assert.equal(quiz[1].answer, 2);
+});
+
+test("source numbers for live lessons: only where the live words are the lesson's own", { skip: needsYaml.skip }, async () => {
+  const { addRefs } = await import("../scripts/source-numbers.mjs");
+  const lib = { lessons: [{ id: "a", lesson3d: "x", transcript: ["One."], date: "d" }, { id: "b", lesson3d: "x", transcript: ["Old words."] }, { id: "c", transcript: ["One."] }] };
+  const made = ["a", "b", "c"].map((id) => ({ id, transcript: ["One."], sources: [{ label: "S", url: "https://s.org/" }], refs: [[0]] }));
+  assert.deepEqual(addRefs(lib, made), { changed: ["a"], differ: ["b"] });
+  assert.deepEqual(lib.lessons[0], { id: "a", lesson3d: "x", transcript: ["One."], date: "d", sources: made[0].sources, refs: [[0]] });
+  assert.equal(lib.lessons[1].refs ?? lib.lessons[2].refs, undefined);
+  assert.deepEqual(addRefs(lib, made).changed, []); // a second run changes nothing
 });
 
 test("the 3D kits don't take each other's rooms or props", () => {

@@ -1,0 +1,315 @@
+# Saints of the Whole World 3: Josephine Bakhita. Her village and the stars, the men who took her, Venice, the font, the convent door at Schio, heaven, a church today.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# Slavery is named, and named as wrong; nobody is hurt on screen.
+title: Saint Bakhita and the Stars
+slug: saint-josephine-bakhita
+status: draft
+course: saints-world-3d
+number: 3
+excerpt: >-
+  She looked up at the stars and wondered who made them. For kids.
+watch_id: saint-josephine-bakhita
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, history-saints, whole-world]
+kicker: Saints of the Whole World · Saint 3
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  respell: { Bakhita: Bakita, Mimmina: Meemeena, Schio: Skeeo }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    bakhita: { speaker: "qwen:mary-magdalene", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a3a8a", "#c87ab0", "#ffd9b0"]
+  lead: "Saint"
+  title: "Bakhita"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-bakhita-idle, size: 1.75, pos: [0, 0, 0.1], look: { eyes: "#2a1a10", skin: "#6f4329" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#a8602a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#e0a83a", shoes: "#5a3b26" } }
+    - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#3f8a7a", shoes: "#5a3b26" } }
+stage:
+  set: darfur-village
+  cast:
+    bak-v: { body: child-girl, figure: child-girl-idle, mark: girl, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e0903a", shoes: "#5a3b26" } }
+    mama: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#d8603a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3822", dress: "#3f7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    papa: { body: man-beard, figure: man-beard-idle, mark: dad, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#e8dcc0", belt: "#4a3020", shoes: "#5a4030" } }
+    bro: { body: child, figure: child-idle, mark: bro, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#7a9a4a", shoes: "#5a3b26" } }
+    sis: { body: child-girl, figure: child-girl-idle, mark: sis, recolor: { "#3399cc": "#5e3822" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3822", dress: "#c84a6a", shoes: "#5a3b26" } }
+  away:
+    alone:
+      set: darfur-village
+      night: true
+      cast:
+        bak-a: { body: child-girl, figure: child-girl-idle, mark: alone, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#8a7a6a", shoes: "#5a3b26" } }
+    venice:
+      set: venice-canal
+      cast:
+        bak-c: { body: woman, figure: woman-idle, mark: bak, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#7a5a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        mim: { body: child-girl, figure: child-girl-idle, mark: mim, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#a8602a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#f0c0c8", shoes: "#5a3b26" } }
+        sis-a: { body: woman, figure: sister-black-idle, mark: sis-1, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        sis-b: { body: woman, figure: sister-black-idle, mark: sis-2, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
+        lady: { body: woman, figure: woman-idle, mark: lady-in, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f2cfae", dress: "#3f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        judge: { body: old-man, figure: old-man-idle, mark: judge-in, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#2a2a34", belt: "#4a3020", shoes: "#5a4030" } }
+    font:
+      set: baptism-west
+      cast:
+        bak-f: { body: woman, figure: woman-idle, mark: dad, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#f8f4ea", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        priest-f: { body: man, figure: priest-mass-idle, recolor: { "#ffff33": "#d4a436" }, mark: priest, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#f0c69a", chasuble: "#f4f1e8" } }
+        sis-f: { body: woman, figure: sister-black-idle, mark: mom, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+    door:
+      set: schio-door
+      cast:
+        bak-d: { body: woman, figure: saint-bakhita-idle, mark: bak-in, look: { eyes: "#2a1a10", skin: "#6f4329" } }
+        ch-1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#a8602a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e0a83a", shoes: "#5a3b26" } }
+        ch-2: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#4a7aa8", shoes: "#5a3b26" } }
+        ch-3: { body: child, figure: child-idle, mark: k3, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#c8503a", shoes: "#5a3b26" } }
+        ch-4: { body: child-girl, figure: child-girl-idle, mark: k4, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#e0b48c", dress: "#8a5a9a", shoes: "#5a3b26" } }
+      props:
+        gate: { kit: convent-door, mark: door }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        bak-h: { body: woman, figure: saint-bakhita-idle, mark: martyr, halo: add, look: { eyes: "#2a1a10", skin: "#6f4329" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, mark: h1, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+        clare-h: { body: woman, figure: saint-clare-idle, mark: h3, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+    today:
+      set: clare-today
+      cast:
+        kid-1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#a8602a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#e0a83a", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#3f8a7a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2c", dress: "#c8603a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3822", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The stars
+  - id: lead-1
+    say: >-
+      Long ago, in a village in Africa, there lived a happy little girl. She had a mother and a father who loved her, and brothers and sisters to play with. And when night came, she looked up at the sky.
+    cues:
+      - { at: 0, camera: wide, card: none, mama: hands-back, papa: hands-back, bro: wave, sis: hold-wide, bak-v: hold-wide }
+      - { at: She had a, camera: near, bak-v: stand }
+      - { at: And when night, camera: wide, light: village.night, bro: stand, sis: stand, bak-v: stand }
+
+  - id: explain-1
+    say: >-
+      She saw the moon, and the shining stars. And she wondered,
+    cues:
+      - { at: 0, camera: stars }
+      - { at: And she wondered, camera: near, bak-v: { pose: hold-wide, eyes: wide } }
+
+  - id: quote-1
+    say: >-
+      Who could be the Master of these beautiful things?
+    voices: { "Who could": bakhita }
+    quote: { cite: "The Holy See", highlight: "Master of these beautiful things" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none, bak-v: { pose: hands-back, eyes: normal } }
+
+  - id: sky-q
+    say: "What did the little girl look up at? The moon and the stars, a big airplane, or a flying kite?"
+    ask:
+      choose:
+        - { text: "The moon and the stars", say: "The moon and the stars" }
+        - { text: "A big airplane", say: "a big airplane" }
+        - { text: "A flying kite", say: "a flying kite" }
+      answer: 1
+      recap: { say: "What did the little girl look up at? The moon and the stars, a big airplane, or a flying kite?", q: "What did the little girl look up at?" }
+    cues: []
+
+  # 2. Taken away
+  - id: lead-2
+    say: >-
+      The moon and the stars! But then something very sad happened. Bad men took her away from her family. They sold her, as if she were a thing. That is very, very wrong! She was so scared that she forgot her own name. The men called her Bakhita. It means fortunate. But God knew her name. He never forgot her.
+    cues:
+      - { at: 0, camera: wide, bak-v: stand }
+      - { at: Bad men took, go: alone, camera: wide, bak-a: { eyes: sad } }
+      - { at: She was so, camera: near, bak-a: { pose: arms-crossed, eyes: sad } }
+      - { at: But God knew, camera: stars }
+      - { at: He never forgot, camera: near, bak-a: { pose: pray-standing, eyes: normal } }
+
+  # 3. Venice
+  - id: lead-3
+    say: >-
+      At last, a kinder man took Bakhita across the sea to Italy. There, she took care of a little girl named Mimmina. They went to stay with some sisters in Venice, a city with streets made of water! And the sisters told Bakhita who made the moon and the stars. It was God! And he loved her.
+    cues:
+      - { at: 0, go: venice, camera: wide, bak-c: hands-back, mim: stand, sis-a: stand, sis-b: hands-back }
+      - { at: There she took, camera: near, bak-c: stand, mim: hold-wide }
+      - { at: They went to, camera: wide, mim: stand, sis-a: hold-wide }
+      - { at: And the sisters, camera: near, sis-a: hold-wide, sis-b: hands-back }
+      - { at: It was God, bak-c: { pose: hands-up, eyes: wide } }
+      - { at: And he loved, bak-c: { pose: pray-standing, eyes: normal } }
+
+  - id: sisters-q
+    say: "Who told Bakhita about God? A king, a sailor, or the sisters?"
+    ask:
+      choose:
+        - { text: "A king", say: "A king" }
+        - { text: "A sailor", say: "a sailor" }
+        - { text: "The sisters", say: "the sisters" }
+      answer: 3
+      recap: { say: "Who told Bakhita about God? A king, a sailor, or the sisters?", q: "Who told Bakhita about God?" }
+    cues: []
+
+  # 4. Free
+  - id: lead-4
+    say: >-
+      The sisters! Then a lady came to take Bakhita away again. But Bakhita said no! She wanted to stay with the sisters, and learn about God. So a judge had to decide. And the judge said, Bakhita is free! Nobody can own her!
+    cues:
+      - { at: 0, camera: wide, bak-c: stand, sis-a: stand, lady: { walk: lady, speed: 2.0 } }
+      - { at: But Bakhita said, camera: near, bak-c: arms-crossed, lady: arms-crossed }
+      - { at: She wanted to, camera: wide, bak-c: pray-standing }
+      - { at: So a judge, lady: { walk: lady-out, speed: 2.2 }, judge: { walk: judge, speed: 2.0 } }
+      - { at: And the judge, holds: { paper: judge }, judge: hold-out }
+      - { at: Nobody can own, bak-c: hands-up, sis-a: hold-wide, sis-b: hold-wide, mim: hands-up }
+
+  - id: explain-4
+    say: >-
+      Soon, Bakhita was baptized, and she got a new name, Josephine. After that, she often kissed the font where she was baptized. And she said,
+    cues:
+      - { at: 0, holds: { paper: none }, go: font, camera: wide, bak-f: pray-standing, sis-f: pray-standing, priest-f: hold-out }
+      - { at: After that she, priest-f: hands-back }
+      - { at: And she said, bak-f: hold-wide }
+
+  - id: quote-2
+    say: >-
+      Here, I became a daughter of God!
+    voices: { "Here": bakhita }
+    quote: { cite: "The Holy See", highlight: "a daughter of God" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none, bak-f: pray-standing }
+
+  - id: judge-q
+    say: "What did the judge say about Bakhita? She must go away, she is free, or she must work harder?"
+    ask:
+      choose:
+        - { text: "She must go away", say: "She must go away" }
+        - { text: "She is free", say: "she is free" }
+        - { text: "She must work harder", say: "she must work harder" }
+      answer: 2
+      recap: { say: "What did the judge say about Bakhita? She must go away, she is free, or she must work harder?", q: "What did the judge say about Bakhita?" }
+    cues: []
+
+  # 5. The door
+  - id: lead-5
+    say: >-
+      She is free! Then Josephine became a sister herself. She lived in a little town under the mountains. For many years, she took care of the convent door. And every day, children came!
+    cues:
+      - { at: 0, camera: wide, bak-f: hands-up, sis-f: hold-wide }
+      - { at: She lived in, go: door, camera: wide, ch-1: stand, ch-2: hands-back, ch-3: stand, ch-4: hands-back }
+
+  - id: door-tap
+    say: >-
+      Tap the door to say hello!
+    ask:
+      tap: gate.door
+      q: Tap the door to say hello!
+      hint: 4
+      then: { light: gate.open }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Sister Josephine took care of the convent door."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: door }
+
+  - id: explain-5
+    say: >-
+      Hello, Sister Josephine! She put her hands on the children's heads, and she smiled at everybody. She even forgave the men who took her away. And she said,
+    cues:
+      - { at: 0, camera: wide, bak-d: { walk: bak, speed: 1.1 }, ch-1: wave, ch-2: wave, ch-3: wave, ch-4: wave }
+      - { at: She put her, camera: near, bak-d: hold-wide, ch-1: stand, ch-2: stand, ch-3: stand, ch-4: stand }
+      - { at: She even forgave, bak-d: pray-standing }
+
+  - id: quote-3
+    say: >-
+      Be good, love the Lord, pray for those who do not know Him.
+    voices: { "Be good": bakhita }
+    quote: { cite: "The Holy See", highlight: "love the Lord" }
+    cues:
+      - { at: 0, card: quote, bak-d: hold-wide }
+      - { at: end, card: none, bak-d: pray-standing }
+
+  # 6. Heaven, and today
+  - id: heaven
+    say: >-
+      Josephine lived until she was old, and then she died. Now Saint Josephine Bakhita is in heaven with Jesus. She is with the Master of the moon and the stars! And today, people all over the world love her.
+    cues:
+      - { at: 0, camera: wide, bak-d: wave, ch-1: hold-wide, ch-4: hold-wide }
+      - { at: Now Saint Josephine, go: heaven, camera: wide, bak-h: pray }
+      - { at: And today people, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, kid-1: pray-standing, kid-2: pray-standing }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Josephine Bakhita's feast is February 8. Tonight, look up at the stars, and say thank you to God who made them! And smile at somebody who is lonely. Saint Josephine Bakhita, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand }
+      - { at: Tonight look up, mom-t: hold-wide, kid-1: hold-wide }
+      - { at: and say thank, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: And smile at, kid-1: hands-back, kid-2: wave }
+      - { at: Saint Josephine Bakhita pray, kid-1: wave, kid-2: wave, dad-t: wave, mom-t: stand }
+
+sources:
+  - { id: hs, label: "The Holy See: Josephine Bakhita (1869-1947)", url: "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20001001_giuseppina-bakhita_en.html" }
+  - { id: b16, label: "Pope Benedict XVI, Spe Salvi 3", url: "https://www.vatican.va/content/benedict-xvi/en/encyclicals/documents/hf_ben-xvi_enc_20071130_spe-salvi.html" }
+  - { id: wb, label: "Wikipedia: Josephine Bakhita", url: "https://en.wikipedia.org/wiki/Josephine_Bakhita" }
+
+claims:
+  - says: "As a child in Africa she saw the moon and the stars and wondered who their Master was."
+    in: [lead-1, explain-1, quote-1, sky-q]
+    quotes:
+      - { from: hs, cite: "In Italy", text: "Who could be the Master of these beautiful things?" }
+      - { from: b16, cite: "Spe Salvi 3", text: "in Darfur in Sudan" }
+  - says: "She was taken and sold, forgot her name, and was called Bakhita."
+    in: [lead-2]
+    quotes:
+      - { from: hs, cite: "In slavery", text: "made her forget the name she was given by her parents" }
+      - { from: b16, cite: "Spe Salvi 3", text: "she was kidnapped by slave-traders" }
+  - says: "In Italy she cared for Mimmina, and the sisters in Venice taught her about God."
+    in: [lead-3, sisters-q]
+    quotes:
+      - { from: hs, cite: "In Italy", text: "Bakhita became her babysitter and friend" }
+      - { from: hs, cite: "In Italy", text: "were entrusted to the Canossian Sisters of the Institute of the Catechumens in Venice" }
+      - { from: wb, cite: "Conversion", text: "Those holy mothers instructed me with heroic patience" }
+  - says: "She would not leave, and the court said she was free."
+    in: [lead-4, judge-q]
+    quotes:
+      - { from: hs, cite: "Daughter of God", text: "expressed her desire to remain with the Canossian Sisters" }
+      - { from: wb, cite: "Freedom", text: "Bakhita had never legally been a slave" }
+  - says: "She was baptized Josephine and often kissed the font."
+    in: [explain-4, quote-2]
+    quotes:
+      - { from: hs, cite: "Daughter of God", text: "Here, I became a daughter of God!" }
+  - says: "She became a sister at Schio, took care of the door and blessed the children."
+    in: [lead-5, door-tap, explain-5, quote-3]
+    quotes:
+      - { from: hs, cite: "Daughter of St. Magdalene", text: "she would gently lay her hands on the heads of the children" }
+      - { from: hs, cite: "Witness of love", text: "Be good, love the Lord, pray for those who do not know Him." }
+  - says: "She forgave the people who hurt her."
+    in: [explain-5]
+    quotes:
+      - { from: wb, cite: "Legacy", text: "I would kneel and kiss their hands" }
+  - says: "She died when she was old; her feast is February 8."
+    in: [heaven, goodbye]
+    quotes:
+      - { from: hs, cite: "Final test", text: "Mother Bakhita breathed her last on February 8, 1947" }
