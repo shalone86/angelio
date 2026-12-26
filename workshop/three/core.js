@@ -769,7 +769,7 @@
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
         if (v.eyes != null) { if ((v.eyes === "angry") !== (eyeLook === "angry")) madAt = c.t; eyeLook = v.eyes; }                            // `eyes: sad` (a tear runs down), `eyes: closed` (asleep: the lids stay down), `eyes: angry` (tilted down to the middle, dark brows, a red face; his note, Dec 24), `eyes: normal`
         if (v.burned) burnAt = c.t;                                      // `burned: true`: his face turns red, until he is healed
-        if (v.sick != null) { if (v.sick) { sickLook = v.sick; sickAt = c.t; wellAt = null; } else if (wellAt == null) wellAt = c.t; }   // `sick: true` (or a look of SICK): he is sick, until `heal: true` or `sick: false`
+        if (v.sick != null) { if (v.sick) { if (!sickLook || wellAt != null) sickAt = c.t; sickLook = v.sick; wellAt = null; } else if (wellAt == null) wellAt = c.t; }   // `sick: true` (or a look of SICK): he is sick, until `heal: true` or `sick: false`
         if (v.crown != null) { crownFrom = crownNow; crownNow = v.crown; crownAt = c.t; }   // `crown: off` (into his own hands), `on`, somebody's name (into their hands), a mark (laid there), `none` (away)
         if (v.heal) { healAt = c.t; if (sickLook && wellAt == null) wellAt = c.t + 0.5; }                                       // `heal: true`: he is healed now (healing)
         if (v.head != null) { const k = smooth((c.t - headAt) / 0.5); headFrom = [lerp(headFrom[0], head[0], k), lerp(headFrom[1], head[1], k)]; head = HEADS[v.head] ?? (Array.isArray(v.head) ? v.head : [0, 0]); headAt = c.t; }

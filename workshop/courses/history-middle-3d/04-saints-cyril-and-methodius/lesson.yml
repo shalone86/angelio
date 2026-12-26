@@ -94,7 +94,7 @@ stage:
     cell:
       set: brothers-cell
       cast:
-        cyril-c: { body: man-beard, figure: monk-orthodox-lying, mark: bed, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+        cyril-c: { body: man-beard, figure: monk-orthodox-lying, mark: bed, sick: true, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
         meth-c: { body: man-beard, figure: monk-orthodox-idle, mark: sit, look: { eyes: "#2a1a10", hair: "#a8a49c", skin: "#d8a878" } }
     parish:
       set: sophia-parish

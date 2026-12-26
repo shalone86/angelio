@@ -248,6 +248,7 @@ sections:
       That means, only you, Lord! Thomas didn't want gold. He wanted Jesus! The next year, 1274, on a long journey, Thomas got sick, and he died. Now he is with Jesus in heaven.
     cues:
       - { at: 0, camera: wide, ease: 4, thomas-n: hold-out }
+      - { at: Thomas got sick, thomas-n: { sick: true } }
       - { at: Now he is, go: heaven, camera: wide, jesus-h: bless }
 
   - id: true-q

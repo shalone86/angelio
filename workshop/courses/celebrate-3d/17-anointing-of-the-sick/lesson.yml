@@ -44,7 +44,7 @@ stage:
       set: healing-shore
       cast:
         jesus-s: { body: man-beard, figure: jesus-bless, mark: healer, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        ill-1: { body: man-beard, figure: joseph-asleep, eyes: normal, mark: on-mat, recolor: { "#b8863b": "#6a7a8a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        ill-1: { body: man-beard, figure: joseph-asleep, eyes: normal, mark: on-mat, sick: true, recolor: { "#b8863b": "#6a7a8a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
         up-1: { body: man-beard, figure: joseph-idle, mark: up-2, hidden: true, recolor: { "#b8863b": "#6a7a8a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
         n1: { body: woman, figure: naomi-idle, mark: near-1, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#d8a878" } }
         n2: { body: man, figure: peter-fisherman-idle, mark: near-2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
@@ -57,7 +57,7 @@ stage:
       cast:
         pet: { body: man, figure: peter-fisherman-idle, mark: anointer, pose: hold-one, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         and-2: { body: man, figure: andrew-fisherman-idle, mark: near-5, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
-        ill-2: { body: man-beard, figure: joseph-asleep, eyes: normal, mark: on-mat, recolor: { "#b8863b": "#a86a3a", "#3f6b4a": "#e8d8b0" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        ill-2: { body: man-beard, figure: joseph-asleep, eyes: normal, mark: on-mat, sick: true, recolor: { "#b8863b": "#a86a3a", "#3f6b4a": "#e8d8b0" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         o1: { body: woman, figure: woman-veil-idle, mark: near-3, pose: pray-standing, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
         o2: { body: child-girl, figure: manna-girl-idle, mark: near-4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
         o3: { body: man-beard, figure: joseph-idle, mark: near-1, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
@@ -66,7 +66,7 @@ stage:
       set: anointing-room
       cast:
         pr: { body: man, figure: priest-idle, mark: priest-by, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
-        gpa-r: { body: man, figure: old-man-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
+        gpa-r: { body: man, figure: old-man-lying, mark: bed, sick: true, look: { eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
         mom-r: { body: woman, figure: woman-idle, mark: far-side, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
         son-r: { body: child, figure: child-idle, mark: near-2, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e8574a", shoes: "#3a2a20" } }
     east:
@@ -74,7 +74,7 @@ stage:
       cast:
         pr-g: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-g, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060", chasuble: "#5b2a86" } }
         pr-2: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair, "#ffff33": "#d4a436" }, mark: priest-2, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#5b2a86" } }
-        gma: { body: woman, figure: old-woman-idle, mark: sick, pose: sit, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        gma: { body: woman, figure: old-woman-idle, mark: sick, sick: true, pose: sit, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", skin: "#e2b888", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
         k1: { body: woman, figure: woman-idle, mark: kin-1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#2f6a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         k2: { body: child, figure: child-idle, mark: kin-2, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#f0b632", shoes: "#3a2a20" } }
         k3: { body: man-beard, figure: man-beard-idle, mark: kin-3, pose: pray-standing, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
@@ -82,7 +82,7 @@ stage:
     visit:
       set: sick-visit
       cast:
-        gpa: { body: man, figure: old-man-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#e2b085", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
+        gpa: { body: man, figure: old-man-lying, mark: bed, sick: true, look: { eyes: "#2a1a10", skin: "#e2b085", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
         mia: { body: child-girl, figure: child-girl-idle, mark: visit, pose: hold-one, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
         dad-v: { body: man-beard, figure: man-beard-idle, mark: visit-2, pose: hands-back, recolor: { "#3399cc": skin }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f7a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
 
@@ -114,6 +114,7 @@ sections:
       So the apostles went out, and they anointed many sick people with oil, and healed them. To anoint means to put holy oil on someone. Jesus still helps the sick today! We call this sacrament the Anointing of the Sick.
     cues:
       - { at: 0, go: sent, camera: oil, holds: { flask: pet }, pet: { head: down } }
+      - { at: and healed, ill-2: { sick: false } }
       - { at: To anoint, go: home, camera: dad, dad: point }
       - { at: Jesus still, camera: wide, dad: stand, kid: hands-back }
 
@@ -187,7 +188,7 @@ sections:
       - { at: 0, camera: oil }
       - { at: He reads, camera: anointing, k3: { head: right } }
       - { at: He anoints, pr-g: reach }
-      - { at: At the end, camera: gospel, light: gospel.on, pr-g: reach }
+      - { at: At the end, camera: gospel, light: gospel.on, pr-g: reach, gma: { sick: green } }
       - { at: It is a sign, k2: pray-standing }
 
   - id: book
