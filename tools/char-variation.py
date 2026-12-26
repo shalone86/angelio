@@ -3811,6 +3811,55 @@ MAKERS.update({"saint-charbel-idle": charbel, "saint-mariam-idle": lambda: nun("
                "saint-carlo-lying": lambda: lying(MAKERS["saint-carlo-idle"])})   # St. Carlo in his hospital bed
 
 
+# ---- Missions and Reform, lessons 4 and 5 (Dec 26, 2026): Saint Martin de Porres and Saint Rose of Lima, Saint Kateri Tekakwitha
+def martin_de_porres(pose="idle"):
+    """St. Martin de Porres: a Dominican lay brother, so his white habit has a black scapular down the front (a priest's is white), a wooden rosary at his side."""
+    h, k, p, fs = monk(*MONKS["monk-white-idle"], pose=pose)
+    out = []
+    for f in fs:
+        top = max(z for _, _, z, _ in f); v = {(x, y, z): c for x, y, z, c in f}
+        for z in range(0, top - 3):
+            ys = [y for x, y, q in v if x == 3 and q == z and v[(x, y, q)] in ("#efefea", "#111111")]
+            if ys: v[(3, min(ys), z)] = "#26262e"
+        ys = [y for x, y, q in v if x == 4 and q == 1]
+        if ys: v[(4, min(ys), 1)] = "#8a5a34"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def rose_of_lima():
+    """St. Rose of Lima: the white habit and black veil of Saint Dominic, with a crown of roses on the veil."""
+    h, k, p, fs = nun(*NUNS["nun-white-idle"])
+    out = []
+    for f in fs:
+        top = max(z for _, _, z, _ in f); row = sorted({(x, y) for x, y, z, _ in f if z == top - 1}); xs = [x for x, _ in row]; ys = [y for _, y in row]
+        edge = {q for q in row if q[0] in (min(xs), max(xs)) or q[1] in (min(ys), max(ys))}
+        ROSES = ["#e0607c", "#f4a6b8", "#4f8a44", "#d8405c"]
+        out.append([(x, y, z, ROSES[(x + y * 2) % 4] if z == top - 1 and (x, y) in edge else c) for x, y, z, c in f])
+    return h, k, p, out
+
+
+def of_mohawk(kind="man"):
+    """The Mohawk people of Saint Kateri's time, about 1670: deerskin with a colored sash and a beaded edge; the man wears a band with a feather at the back.
+    The woman is Saint Kateri without her cross (Kateri before her baptism, her aunts, her friends): recolor the sash."""
+    if kind == "woman":
+        h, k, p, fs = read("woman-idle")
+        return h, k, p, [[(x, y, z, "#1a171c" if c == HAIR else "#c99a60" if c in (DRESS, SHOES) else "#2f8a4c" if c == BELT else c) for x, y, z, c in f if c != INSIDE] for f in fs]
+    h, k, p, fs = read("man-idle")
+    out = []
+    for f in fs:
+        top = head_at(f)[0]
+        g = [(x, y, z, "#b8343a" if c == HAIR and z == top - 1 else "#c08c52" if c == SHIRT else "#a87644" if c == SHOES else "#3a6ab0" if c == BELT else c) for x, y, z, c in f if c != INSIDE]
+        back = max(y for x, y, z, c in g if z == top)
+        g += [(4, back + 1, top - 1, "#f4f0e4"), (4, back + 1, top, "#f4f0e4"), (4, back + 1, top + 1, "#f4f0e4"), (4, back + 1, top + 2, "#4a3a30")]
+        out.append(g)
+    return h, k, p, out
+
+
+MAKERS.update({"saint-martin-de-porres-idle": martin_de_porres, "saint-rose-of-lima-idle": rose_of_lima, "mohawk-man-idle": of_mohawk, "mohawk-woman-idle": lambda: of_mohawk("woman"),
+               "saint-kateri-lying": lambda: lying(lambda: of_mohawk("woman"))})   # St. Kateri, sick in her bed
+
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
