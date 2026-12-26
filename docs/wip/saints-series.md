@@ -191,7 +191,7 @@ Figures: `martyr-libya-idle`, `-beard-idle`, `-short-idle` (the orange robe and 
 - His note: the lesson says ISIS were Muslims and that Muslims don't believe Jesus is God. It also says many other Muslims called ISIS wrong (Al-Azhar in Egypt condemned the killings), so no child is afraid of a Muslim friend. What their holy book says about fighting is left out: too hard for this age.
 - A quote of two sentences needs a `voices:` line for each, or the narrator says the rest.
 - A place in a lesson can't be called `home`: the engine keeps that word for the first set.
-- Status: draft, waiting for his review. After it: the two parties.
+- Status: approved Dec 26, 2026 ("good for live"). It closes the saints series; the two parties are left.
 
 ## Saints of the Whole World, last three: Rafqa, Gianna Molla, Ignatius Maloyan (drafted Dec 26, 2026)
 Kit: `three/kits/whole-world-4.js`. Figures: `saint-rafqa-*`, `saint-gianna-*`, `saint-maloyan-idle`.
