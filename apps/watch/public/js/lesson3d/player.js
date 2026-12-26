@@ -795,9 +795,39 @@
   document.addEventListener("keydown", (e) => {
     if (e.target.closest && e.target.closest("button, input, textarea, select, a")) return;
     if (e.key === " ") { e.preventDefault(); waiting ? answer(waiting, false) : playing ? pause() : play(); return; }
+    if (/^Arrow|^Enter$/.test(e.key)) { e.preventDefault(); remote(e.key); return; }
     const n = +e.key, h = n && lastHits.find((x) => x.num === n);   // number keys pick a card
     if (h && live()) pick(h);
   });
+  // A TV remote (or a keyboard): the arrows move the highlight from card to card, OK picks it. In a "tap the…" question OK does the tap (there's
+  // no pointing on a TV). With no question, OK plays and pauses, left and right go back and on 10 seconds, down goes to the buttons, up comes back.
+  const mid = (h) => ({ x: h.x + h.w / 2, y: h.y + h.h / 2 });
+  const nextCard = (c, cards, dx, dy) => cards.map((h) => { const m = mid(h), on = (m.x - c.x) * dx + (m.y - c.y) * dy, off = Math.abs((m.x - c.x) * dy) + Math.abs((m.y - c.y) * dx); return { h, on, cost: on + off * 2 }; })
+    .filter((x) => x.on > 4).sort((a, b) => a.cost - b.cost)[0]?.h;
+  function remote(key) {
+    const cards = live() ? [...lastHits].sort((a, b) => a.y - b.y || a.x - b.x) : [], at = hover && cards.length ? hitAt(hover) : null;
+    if (key === "Enter") {
+      if (at) { const n = answered.size; pick(at); if (answered.size > n) hover = null; return; }          // the next question starts with nothing picked
+      if (cards.length) { hover = mid(cards[0]); return; }
+      const a = live() && waiting ? stage.state(t).ask : null;
+      if (a && a.kind === "tap") return answer(a.steps.find((x) => t < x.autoAt) || a.steps[0], true);
+      return playing ? pause() : play();
+    }
+    const [dx, dy] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[key] || [0, 0];
+    if (cards.length) {
+      if (!at) { hover = mid(cards[0]); return; }
+      const c = mid(at), to = nextCard(c, cards, dx, dy);
+      if (to) hover = mid(to);
+      if (to || waiting) return;                                         // in a question the arrows stay on the cards
+    } else if (dx && !waiting) return seek(t + dx * 10);
+    if (dy > 0) playBtn.focus();
+  }
+  const row = () => [...document.querySelectorAll("#skip, #skipquiz, #play, [data-mode], #full, #cc")].filter((b) => b.offsetParent);
+  document.addEventListener("keydown", (e) => {
+    const list = row(), i = list.indexOf(document.activeElement); if (i < 0 || !/^Arrow/.test(e.key)) return;
+    e.preventDefault();
+    if (e.key === "ArrowUp") list[i].blur(); else if (e.key === "ArrowLeft") list[Math.max(0, i - 1)].focus(); else if (e.key === "ArrowRight") list[Math.min(list.length - 1, i + 1)].focus();
+  }, true);
   const pic = $("pic");                                                // try a real picture in place of the "your picture" card
   if (pic) pic.addEventListener("change", () => {
     const f = pic.files && pic.files[0], name = Object.keys(LESSON.images || {})[0];
