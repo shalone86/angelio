@@ -353,3 +353,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Somebody sick on his feet hangs his head** (Trent, Dec 26): `sick: true` does it by itself for anybody standing.
 - **A person on a slope gets a level place** (Trent, Dec 26): the ground's height at his middle isn't enough, the steps beside him still cut his feet. Give the ground a level place there (`level:` in `india-shore`, `flat` in `shoreGround`).
 - **An opened cloak or cloth stays clear of the hand beside it** (Guadalupe, Dec 26): look at the moment it is all the way open.
+- **Somebody lying in a bed lies along it** (Martin and Rose, Dec 26): a lying figure's head points away from the camera at `face: 0`; for a bed with its headboard on the left use 1.5708. Look for the head on the pillow.
+- **A long thing in the hands never crosses the face** (Martin's broom, Dec 26): slant it, or hold it lower.

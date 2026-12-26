@@ -1,0 +1,327 @@
+# Missions and Reform, lesson 4 (Dec 2026). Home base is Grandpa's study. It cuts away to a street in Lima, the sick beds of the Dominicans, their garden with the mice, Rose's garden and heaven. Computer voices.
+title: "Saint Martin de Porres and Saint Rose of Lima"
+slug: saint-martin-de-porres-and-saint-rose-of-lima
+status: draft
+course: history-missions-3d
+number: 4
+excerpt: >-
+  Two friends in Peru loved the poor and the sick. One fed the mice, and one grew roses. For kids.
+watch_id: history-martin-and-rose-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-mexico, missions-voyages, missions-lima, missions-kateri]
+kicker: Missions and Reform · Lesson 4
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Porres: Porress, Lima: Leema, Peru: Perroo, "1579": fifteen seventy nine, "1671": sixteen seventy one }
+  cast:
+    jesus: { speaker: "qwen:jesus", speed: 0.9 }
+    martin: { speaker: "qwen:saint-thomas", speed: 0.95 }
+    rose: { speaker: "qwen:women-saints", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#17467a", "#3f8fc0", "#ffe2a0"]
+  lead: "Saints Martin"
+  title: "and Rose"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: lima-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: saint-martin-de-porres-idle, tonsure: crown, size: 1.65, pos: [-0.74, -0.12, 0.1], face: 0.25, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2c" } }
+    - { kit: thumb-halo, v: 0.22, pos: [-0.74, -0.12, 0.1], face: 0.15 }
+    - { figure: saint-rose-of-lima-idle, size: 1.6, pos: [0.78, -0.12, 0.0], face: -0.25, look: { eyes: "#2a1a10", skin: "#d8a878" } }
+    - { kit: thumb-halo, v: 0.22, pos: [0.78, -0.12, 0.0], face: -0.15 }
+    - { kit: mouse-bowl, scale: 1.15, pos: [0, -0.02, 0.62] }
+    - { kit: little-mouse, scale: 1.6, pos: [-0.36, -0.06, 0.95], face: 1.0 }
+    - { kit: little-mouse, scale: 1.6, pos: [0.36, -0.06, 0.95], face: -1.0 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#d8703a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", shirt: "#3f7a9a", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a", dress: "#5a9a5a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Martin and Rose" }
+  away:
+    street:
+      set: lima-street
+      cast:
+        martin-a: { body: child, figure: child-idle, mark: martin-in, walks: true, pose: hold-out, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#7a4a2c", shirt: "#e8dcc0", shoes: "#3a2a20" } }
+        ana: { body: woman, figure: woman-idle, mark: ana, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", dress: "#c85a3a", belt: "#3a2820", shoes: "#2e2420" } }
+        poor-a: { body: old-man, figure: old-man-idle, mark: poor-1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#a8703e", shirt: "#8a7a68", belt: "#4a3a2a", shoes: "#5a4030" } }
+        poor-b: { body: child-girl, figure: child-girl-idle, mark: poor-2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", dress: "#9a7a5a", shoes: "#3a2a20" } }
+        proud-a: { body: man-beard, figure: man-beard-idle, mark: proud-1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", shirt: "#4a5a8a", belt: "#5a3020", shoes: "#5a4030" } }
+        proud-b: { body: woman, figure: woman-idle, mark: proud-2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", dress: "#7a3a5a", belt: "#3a2820", shoes: "#2e2420" } }
+    beds:
+      set: lima-infirmary
+      cast:
+        martin-b: { body: man, figure: saint-martin-de-porres-idle, mark: sweep, tonsure: crown, walks: true, pose: hold-out, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#7a4a2c" } }
+        ill-a: { body: old-man, figure: old-man-lying, mark: bed-1, eyes: normal, sick: true, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#c89060" } }
+        ill-b: { body: old-man, figure: old-man-lying, mark: bed-2, eyes: normal, sick: true, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#a8703e" } }
+        bro-b: { body: man, figure: monk-white-idle, mark: brother, tonsure: crown, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+    yard:
+      set: lima-cloister
+      cast:
+        martin-y: { body: man, figure: saint-martin-de-porres-idle, mark: martin, tonsure: crown, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#7a4a2c" } }
+        bro-y: { body: man, figure: monk-white-idle, mark: brother, tonsure: crown, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+      props:
+        bowl: { kit: mouse-bowl, mark: bowl }
+    garden:
+      set: rose-garden
+      cast:
+        rose-g: { body: woman, figure: saint-rose-of-lima-idle, mark: rose, walks: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" } }
+        martin-g: { body: man, figure: saint-martin-de-porres-idle, mark: martin-in, tonsure: crown, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#7a4a2c" } }
+        sick-g: { body: old-man, figure: old-man-idle, mark: bench, sick: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#a8703e", shirt: "#7a8a6a", belt: "#4a3a2a", shoes: "#5a4030" } }
+    heaven:
+      set: friends-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        martin-h: { body: man, figure: saint-martin-de-porres-idle, mark: martyr, tonsure: crown, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#7a4a2c" } }
+        rose-h: { body: woman, figure: saint-rose-of-lima-idle, mark: friend, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Today we sail to Peru, in South America. Here in the city of Lima, in 1579, a boy named Martin was born. His father was a knight from Spain. His mother, Ana, was a Black woman. She had been a slave, and then she was set free. Some people were unkind to Martin, because his skin was dark. That was very wrong. But Martin was kind to everybody! When he met hungry people, he gave them his bread. The Bible says,
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Today we, camera: talk, grandpa: stand, kid: stand }
+      - { at: Here in, go: street, camera: wide, martin-a: { walk: martin, speed: 1.0 }, holds: { bread: martin-a } }
+      - { at: His mother, ana: wave }
+      - { at: Some people, proud-a: arms-crossed, proud-b: arms-crossed, martin-a: { eyes: sad, head: down } }
+      - { at: That was, ana: hold-out }
+      - { at: But Martin, martin-a: { walk: give, speed: 1.0, eyes: normal, head: ahead }, ana: stand }
+      - { at: he gave, martin-a: hold-out, poor-a: hold-out }
+      - { at: his bread, holds: { bread: poor-a }, poor-b: hands-up }
+
+  - id: quote-1
+    say: "for all of you are one in Christ Jesus."
+    quote: { cite: "Galatians 3:28", highlight: "one in Christ Jesus" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      God made every person, with every color of skin. And he loves us all!
+    cues:
+      - { at: 0, camera: wide, ease: 4, martin-a: stand }
+      - { at: And he loves, poor-b: wave }
+
+  - id: bread-q
+    say: "What did Martin do with his bread? He hid it, he shared it, or he sold it?"
+    ask:
+      choose:
+        - { text: "He hid it", say: "He hid it" }
+        - { text: "He shared it", say: "he shared it" }
+        - { text: "He sold it", say: "he sold it" }
+      answer: 2
+      recap: { say: "What did Martin do with his bread? He hid it, he shared it, or he sold it?", q: "What did Martin do with his bread?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      He shared it! When Martin grew up, he went to live with the Dominican brothers. Brother Martin swept the floors. And he knew how to make medicine! When somebody was sick, day or night, Brother Martin came right away. He brought them warm soup. And he knelt down by each bed, as if Jesus himself was lying there. Because Jesus said,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: When Martin, go: beds, camera: wide, holds: { broom: martin-b }, martin-b: hold-out }
+      - { at: And he knew, bro-b: hold-out }
+      - { at: When somebody, holds: { broom: none }, martin-b: { walk: soup, speed: 1.3, pose: hold-out }, bro-b: stand }
+      - { at: He brought, holds: { soup: martin-b }, martin-b: hold-out }
+      - { at: And he knelt, camera: near, ease: 3, martin-b: { walk: by-bed, speed: 0.9, pose: hold-out } }
+      - { at: as if, martin-b: kneel, holds: { soup: none } }
+
+  - id: quote-2
+    say: "I was sick and you took care of me"
+    voices: { "I was sick": jesus }
+    quote: { cite: "Matthew 25:36", highlight: "took care of me" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      So when we help somebody who's sick, we're helping Jesus!
+    cues:
+      - { at: 0, camera: near, ease: 4 }
+
+  - id: sick-q
+    say: "Who did Brother Martin kneel beside? Sick people, a king, or a treasure?"
+    ask:
+      choose:
+        - { text: "Sick people", say: "Sick people" }
+        - { text: "A king", say: "a king" }
+        - { text: "A treasure", say: "a treasure" }
+      answer: 1
+      recap: { say: "Who did Brother Martin kneel beside? Sick people, a king, or a treasure?", q: "Who did Brother Martin kneel beside?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-3
+    say: >-
+      Sick people! Now, here's a funny story that people tell. The mice were nibbling the sheets on the sick beds! So Brother Martin picked up one little mouse. And he told it, Take all your friends out to the garden, and I'll feed you there every day.
+    voices: { "Take all": martin }
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: The mice, go: yard, camera: wide, bro-y: point }
+      - { at: So Brother, camera: near, ease: 3, holds: { mouse: martin-y }, martin-y: hold-out }
+
+  - id: mice-tap
+    say: >-
+      Can you help him? Tap the bowl to feed the mice!
+    ask:
+      tap: bowl.bowl
+      then: { light: [bowl.fill, yard.feed] }
+      q: Tap the bowl to feed the mice!
+      hint: 4
+      auto: 1.6
+      hold: 7
+      recap:
+        say: "What did Brother Martin give the mice? A trap, a hat, or food?"
+        q: "What did Brother Martin give the mice?"
+        choose:
+          - { text: "A trap", say: "A trap" }
+          - { text: "A hat", say: "a hat" }
+          - { text: "Food", say: "or food" }
+        answer: 3
+        cues: [{ at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }]
+    cues:
+      - { at: 0, camera: bowl, ease: 2, bro-y: stand, martin-y: stand, holds: { mouse: none } }
+
+  - id: show-3
+    say: >-
+      Look! Out came the mice! And a dog and a cat came, too. They all ate from the same bowl, and nobody chased anybody! It's good to be kind to animals. The Church teaches,
+    cues:
+      - { at: 0, camera: bowl, martin-y: hands-up }
+      - { at: They all, camera: wide, ease: 4, martin-y: hold-out, bro-y: hands-up }
+      - { at: "It's good", martin-y: stand, bro-y: stand }
+
+  - id: quote-3
+    say: "Animals are God's creatures."
+    quote: { cite: "Catechism of the Catholic Church 2416", highlight: "God's creatures" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: lead-4
+    say: >-
+      Now, Martin had a friend who lived just across the street. Her name was Rose! Rose sewed beautiful things, and she grew flowers to sell, to help her mother and father. In the garden, she built a tiny house to pray in. People said even the mosquitoes were friendly, and never bit her there! Rose took sick people home, and she cared for them. And when something was hard, she thought about Jesus on the cross. She said,
+    cues:
+      - { at: 0, go: garden, camera: wide, martin-g: { walk: martin, speed: 1.0 } }
+      - { at: Her name, rose-g: wave }
+      - { at: Rose sewed, rose-g: stand }
+      - { at: In the garden, rose-g: point, camera: hut, ease: 4 }
+      - { at: Rose took, camera: wide, ease: 4, rose-g: { walk: by-bench, speed: 0.9, pose: hold-out } }
+      - { at: and she cared, rose-g: hold-out, holds: { tea: rose-g } }
+      - { at: And when, rose-g: pray-standing, holds: { tea: none } }
+
+  - id: quote-4
+    say: "Apart from the cross there is no other ladder by which we may get to heaven."
+    voices: { "Apart from": rose }
+    quote: { cite: "Saint Rose of Lima", highlight: "no other ladder" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      A ladder to heaven! So when something is hard, we can give it to Jesus, with love. Rose died when she was only thirty one. Martin kept helping people until he was almost sixty, and then he died, too. Now they're friends in heaven! And in 1671, Rose became the very first saint from the Americas.
+    cues:
+      - { at: 0, camera: wide, ease: 4, rose-g: hold-out }
+      - { at: Rose died, rose-g: pray-standing, martin-g: pray-standing }
+      - { at: "Now they're", go: heaven, camera: friends }
+
+  - id: true-q
+    say: "True or false? Brother Martin only helped rich and important people."
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn from Martin and Rose? Which sentence goes on the board? God loves every person. Only rich people can be saints. Or, mice are very good at sewing?
+    ask:
+      choose:
+        - { text: "God loves every person.", say: "God loves every person" }
+        - { text: "Only rich people can be saints.", say: "Only rich people can be saints" }
+        - { text: "Mice are very good at sewing.", say: "mice are very good at sewing" }
+      answer: 1
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Only rich, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, find somebody who's sick or sad, and do one kind thing for them. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: j23, label: "Pope Saint John XXIII: homily for the canonization of Martin de Porres, May 6, 1962 (Spanish)", url: "https://www.vatican.va/content/john-xxiii/es/homilies/1962/documents/hf_j-xxiii_hom_19620506_martino-porres.html" }
+  - { id: vald, label: "José Manuel Valdés: Vida admirable del Beato Fray Martín de Porres, 1863 (Spanish)", url: "https://archive.org/stream/vidaadmirabledel0000vald/vidaadmirabledel0000vald_djvu.txt" }
+  - { id: op, label: "Dominican Friars, Province of St. Albert the Great: A Communion of Friends", url: "https://www.opcentral.org/node/9811" }
+  - { id: cer, label: "Catholic Encyclopedia: Saint Rose of Lima", url: "https://www.newadvent.org/cathen/13192c.htm" }
+  - { id: hans, label: "The Life of Saint Rose of Lima (Oratorian translation from Hansen)", url: "https://archive.org/stream/thelifeofsaintro00hansuoft/thelifeofsaintro00hansuoft_djvu.txt" }
+  - { id: ccross, label: "Catechism of the Catholic Church 618 (Saint Rose on the cross)", url: "https://www.vatican.va/archive/ENG0015/__P1O.HTM" }
+  - { id: canim, label: "Catechism of the Catholic Church 2416 (animals)", url: "https://www.vatican.va/archive/ENG0015/__P8B.HTM" }
+  - { id: gal, label: "Galatians 3 (NRSV-CE)", url: "https://www.biblegateway.com/passage/?search=Galatians+3%3A28&version=NRSVCE" }
+  - { id: mt, label: "Matthew 25 (NRSV-CE)", url: "https://www.biblegateway.com/passage/?search=Matthew+25%3A36&version=NRSVCE" }
+  - { id: wiki, label: "Wikipedia: Martín de Porres", url: "https://en.wikipedia.org/wiki/Mart%C3%ADn_de_Porres", reference: true }
+
+claims:
+  - says: "Martin was born in Lima on December 9, 1579, the son of a Spanish knight and Ana Velázquez, a freed Black woman. He was mocked for his birth, and as a boy he shared his bread with the poor."
+    in: [lead-1, quote-1, explain-1, bread-q]
+    quotes:
+      - { from: gal, cite: "Galatians 3:28", text: "for all of you are one in Christ Jesus" }
+    note: "His parents and his boyhood charity are in Valdés's life, chapter 1 (in Spanish). The two proud people in the street are made up."
+  - says: "He entered the Dominican convent of the Rosary at 15 as a helper, and became a brother in 1603. He swept, nursed the sick day and night, and knelt by each bed as if the sick person were Jesus."
+    in: [lead-2, quote-2, explain-2, sick-q, true-q]
+    quotes:
+      - { from: mt, cite: "Matthew 25:36", text: "I was sick and you took care of me" }
+    note: "Valdés: he served each patient on his knees 'como si cada paciente fuese el mismo Jesucristo'."
+  - says: "He told a mouse to lead the others to the garden, where he would feed them each day; a dog, a cat and mice ate from one dish. This is a story told by the people who knew him, so the lesson calls it a story that people tell."
+    in: [lead-3, mice-tap, show-3, quote-3]
+    quotes:
+      - { from: canim, cite: "CCC 2416", text: "Animals are God's creatures" }
+  - says: "Rose of Lima (1586 to 1617) lived across the street and was his friend. She sewed, grew flowers to sell, built a little cell in the garden, and nursed the sick poor. She was canonized in 1671, the first saint of the Americas."
+    in: [lead-4, quote-4, explain-4, teach, goodbye]
+    quotes:
+      - { from: op, cite: "A Communion of Friends", text: "Martin de Porres lived across the street from Rose, and he frequently visited Rose in her small hermitage" }
+      - { from: cer, cite: "Catholic Encyclopedia", text: "the first American to be so honoured" }
+      - { from: ccross, cite: "CCC 618", text: "Apart from the cross there is no other ladder by which we may get to heaven" }
+    note: "The mosquitoes are in Hansen's life. Her harsh penances are left out on purpose: they are not for small children, and nobody should copy them. Martin was 59 when he died, on November 3, 1639; John XXIII canonized him in 1962."

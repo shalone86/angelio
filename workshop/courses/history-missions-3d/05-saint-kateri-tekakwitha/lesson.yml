@@ -1,0 +1,359 @@
+# Missions and Reform, lesson 5 (Dec 2026). Home base is Grandpa's study. It cuts away to a Mohawk village, a longhouse, a chapel of bark at Easter, the village again, a river, the snowy woods, the mission by the great river, a cabin and heaven. Computer voices.
+title: "Saint Kateri Tekakwitha"
+slug: saint-kateri-tekakwitha
+status: draft
+course: history-missions-3d
+number: 5
+excerpt: >-
+  A Mohawk girl met Jesus, and she loved him with her whole heart, even in the snowy woods. For kids.
+watch_id: history-kateri-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-mexico, missions-voyages, missions-lima, missions-kateri]
+kicker: Missions and Reform · Lesson 5
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Tekakwitha: Teckuhkwitha, Kateri: Kahterree, Jacques: Zhahk, Montreal: Muntreeall, Mohawk: Mohhawk, "1656": sixteen fifty six, "1666": sixteen sixty six, "1676": sixteen seventy six, "2012": twenty twelve }
+  cast:
+    father: { speaker: "qwen:saint-andrew", speed: 0.92 }
+    kateri: { speaker: "qwen:mary-magdalene", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#17467a", "#3f8fc0", "#ffe2a0"]
+  lead: "Saint Kateri"
+  title: "Tekakwitha"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: snowy-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: kateri-young-idle, size: 1.7, pos: [-0.5, -0.12, 0.1], face: 0.25, look: { eyes: "#2a1a10", skin: "#b07a4a" }, recolor: { "#96613a": "#b07a4a" } }
+    - { kit: thumb-halo, v: 0.22, pos: [-0.5, -0.12, 0.1], face: 0.15 }
+    - { kit: stick-cross-big, scale: 1.5, pos: [0.72, -0.12, 0.1], face: -0.2 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", shirt: "#3f8a7a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#c8507a", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#d8a030", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Saint Kateri" }
+  away:
+    village:
+      set: mohawk-village
+      cast:
+        teka-a: { body: child-girl, figure: mohawk-girl-idle, mark: girl, recolor: { "#b8343a": "#b8343a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+        mom-a: { body: woman, figure: mohawk-woman-idle, mark: mom, recolor: { "#2f8a4c": "#c8508a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#c89060" } }
+        dad-a: { body: man, figure: mohawk-man-idle, mark: dad, recolor: { "#3a6ab0": "#3a6ab0" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
+        vk-a: { body: child-girl, figure: mohawk-girl-idle, mark: k1, recolor: { "#b8343a": "#3a8a9a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
+        vm-a: { body: man, figure: mohawk-man-idle, mark: n1, recolor: { "#3a6ab0": "#c89030" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+    home2:
+      set: longhouse
+      cast:
+        teka-b: { body: child-girl, figure: mohawk-girl-idle, mark: girl, eyes: sad, recolor: { "#b8343a": "#b8343a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+        aunt-b: { body: woman, figure: mohawk-woman-idle, mark: aunt, recolor: { "#2f8a4c": "#b8503a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
+        uncle-b: { body: man, figure: mohawk-man-idle, mark: uncle, recolor: { "#3a6ab0": "#7a4a9a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
+    hall:
+      set: longhouse
+      cast:
+        kateri-c: { body: woman, figure: kateri-young-idle, mark: sew, recolor: { "#96613a": "#98663c" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+        aunt-c: { body: woman, figure: mohawk-woman-idle, mark: aunt, recolor: { "#2f8a4c": "#b8503a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
+        priest-c: { body: man, figure: priest-cassock-idle, mark: priest-in, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+    chapel:
+      set: bark-chapel
+      cast:
+        kateri-d: { body: woman, figure: kateri-young-idle, mark: kateri, recolor: { "#96613a": "#98663c" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+        father-d: { body: man, figure: priest-mass-idle, mark: priest, look: { eyes: "#2a1a10", hair: "#5a3018", chasuble: "#f4f1e8", skin: "#f0c69a" } }
+        g-1: { body: woman, figure: mohawk-woman-idle, mark: g1, pose: pray-standing, recolor: { "#2f8a4c": "#c89030" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#c89060" } }
+        g-2: { body: man, figure: mohawk-man-idle, mark: g2, pose: pray-standing, recolor: { "#3a6ab0": "#2f7a5a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
+        g-3: { body: child-girl, figure: mohawk-girl-idle, mark: g3, recolor: { "#b8343a": "#3a6ab0" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+      props:
+        water: { kit: baptism-gourd, mark: water }
+    village2:
+      set: mohawk-village-after
+      cast:
+        kateri-e: { body: woman, figure: kateri-young-idle, mark: girl, recolor: { "#96613a": "#98663c" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+        uncle-e: { body: man, figure: mohawk-man-idle, mark: n1, recolor: { "#3a6ab0": "#7a4a9a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
+        m-e: { body: man, figure: mohawk-man-idle, mark: n2, recolor: { "#3a6ab0": "#b8343a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+        w-e: { body: woman, figure: mohawk-woman-idle, mark: n3, recolor: { "#2f8a4c": "#c8508a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
+    river:
+      set: canoe-river
+      cast:
+        kateri-f: { body: woman, figure: kateri-young-idle, mark: mid, rides: true, recolor: { "#96613a": "#98663c" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+        f-1: { body: man, figure: mohawk-man-idle, mark: front, rides: true, recolor: { "#3a6ab0": "#c89030" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
+        f-2: { body: man, figure: mohawk-man-idle, mark: back, rides: true, recolor: { "#3a6ab0": "#2f7a5a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+    woods:
+      set: winter-woods
+      cast:
+        kateri-w: { body: woman, figure: kateri-young-idle, mark: kateri-in, recolor: { "#96613a": "#98663c" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+      props:
+        cross: { kit: stick-cross, mark: tree }
+    mission:
+      set: river-mission
+      cast:
+        kateri-m: { body: woman, figure: kateri-young-idle, mark: kateri, recolor: { "#96613a": "#98663c" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+        sick-m: { body: woman, figure: mohawk-woman-idle, mark: elder, sick: true, recolor: { "#2f8a4c": "#8a6a4a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
+        mk-1: { body: child-girl, figure: mohawk-girl-idle, mark: k1, recolor: { "#b8343a": "#c8508a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
+        mk-2: { body: child-girl, figure: mohawk-girl-idle, mark: k2, recolor: { "#b8343a": "#e0a030" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+    cabin:
+      set: kateri-cabin
+      cast:
+        kateri-z: { body: woman, figure: saint-kateri-lying, mark: bed, eyes: normal, sick: true, look: { eyes: "#2a1a10", skin: "#b07a4a" } }
+        priest-z: { body: man, figure: priest-cassock-idle, mark: priest, pose: pray-standing, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+        friend-z: { body: woman, figure: mohawk-woman-idle, mark: friend, pose: pray-standing, eyes: sad, recolor: { "#2f8a4c": "#3a6ab0" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#a8703e" } }
+    heaven:
+      set: friends-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        kateri-h: { body: woman, figure: kateri-young-idle, mark: martyr, pose: pray-standing, halo: add, recolor: { "#96613a": "#b07a4a" }, look: { eyes: "#2a1a10", hair: "#1a171c", skin: "#b07a4a" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Look at this village, in the woods of New York, long ago. The Mohawk people lived here, in long houses made of wood and bark. In 1656, a girl was born here, named Tekakwitha. Her mother was a Christian, and she prayed to Jesus. But when Tekakwitha was four, a terrible sickness came. Her mother, her father, and her little brother all died. She got better, but it left scars on her face. Her uncle and her aunts took her in. God says,
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Look at, go: village, camera: wide }
+      - { at: The Mohawk, vm-a: wave }
+      - { at: In 1656, camera: near, ease: 4, mom-a: hold-out, teka-a: wave }
+      - { at: Her mother was, mom-a: pray-standing, teka-a: pray-standing }
+      - { at: But when, go: home2, camera: wide }
+      - { at: She got, teka-b: { head: down } }
+      - { at: Her uncle, aunt-b: hold-out, uncle-b: hold-out }
+
+  - id: quote-1
+    say: "yet I will not forget you."
+    quote: { cite: "Isaiah 49:15", highlight: "not forget you" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      God never forgot Tekakwitha. And he never forgets you!
+    cues:
+      - { at: 0, camera: wide, ease: 4, teka-b: { head: up, eyes: normal } }
+
+  - id: house-q
+    say: "Where did Tekakwitha live? In a castle, in a long house, or on a ship?"
+    ask:
+      choose:
+        - { text: "In a castle", say: "In a castle" }
+        - { text: "In a long house", say: "in a long house" }
+        - { text: "On a ship", say: "on a ship" }
+      answer: 2
+      recap: { say: "Where did Tekakwitha live? In a castle, in a long house, or on a ship?", q: "Where did Tekakwitha live?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      In a long house! Tekakwitha's eyes were weak. But she could sew tiny beads into beautiful flowers! One day, a priest came to visit. His name was Father Jacques. She told him, I want to be baptized! So he taught her about Jesus. And on Easter Sunday, in 1676, he baptized her. Catherine, I baptize you in the name of the Father, and of the Son, and of the Holy Spirit. Her people said Catherine like this, Kateri! God says,
+    voices: { "I want to": kateri, "Catherine, I": father }
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Tekakwitha, go: hall, camera: wide }
+      - { at: But she could, camera: near, ease: 3 }
+      - { at: One day, camera: wide, ease: 3, priest-c: { walk: priest, speed: 1.0 } }
+      - { at: She told, kateri-c: hold-out }
+      - { at: So he taught, priest-c: hold-out, kateri-c: stand }
+      - { at: And on, go: chapel, camera: wide, kateri-d: pray-standing }
+      - { at: Catherine I, camera: near, ease: 3, light: water.pour, father-d: hold-out }
+      - { at: the Father, light: water.one }
+      - { at: the Son, light: water.two }
+      - { at: the Holy, light: water.three }
+      - { at: Her people, camera: wide, ease: 3, father-d: stand, g-3: hands-up }
+
+  - id: quote-2
+    say: "I have called you by name, you are mine."
+    quote: { cite: "Isaiah 43:1", highlight: "called you by name" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      God knows your name, too! In baptism, we become his own children.
+    cues:
+      - { at: 0, camera: wide, ease: 4, kateri-d: hands-up }
+
+  - id: easter-q
+    say: "What day was Kateri baptized? Christmas, her birthday, or Easter Sunday?"
+    ask:
+      choose:
+        - { text: "Christmas", say: "Christmas" }
+        - { text: "Her birthday", say: "her birthday" }
+        - { text: "Easter Sunday", say: "Easter Sunday" }
+      answer: 3
+      recap: { say: "What day was Kateri baptized? Christmas, her birthday, or Easter Sunday?", q: "What day was Kateri baptized?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-3
+    say: >-
+      Easter Sunday! But some people in the village were angry. In 1666, French soldiers had burned their homes. So they didn't trust what the French priests taught. They laughed at Kateri. Some even threw stones. But she kept on praying. Then three friends helped her get away. They went far to the north, to a Christian village near Montreal. The pope says Kateri's greatest wish was
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: But some, go: village2, camera: wide, uncle-e: arms-crossed }
+      - { at: In 1666, camera: burnt, ease: 4 }
+      - { at: They laughed, camera: wide, ease: 3, m-e: point, kateri-e: { eyes: sad, head: down } }
+      - { at: But she kept, m-e: arms-crossed, kateri-e: { pose: pray-standing, eyes: normal } }
+      - { at: Then three, go: river, camera: wide }
+      - { at: The pope, kateri-f: pray-standing }
+
+  - id: quote-3
+    say: "to know and to do what pleased God."
+    quote: { cite: "Pope Benedict the Sixteenth", highlight: "what pleased God" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: lead-4
+    say: >-
+      So every day, even in the snow, Kateri went to Mass. But in winter, her people went far into the woods to hunt, and there was no church there! So Kateri made her own place to pray.
+    cues:
+      - { at: 0, go: woods, camera: wide, kateri-w: { walk: kateri, speed: 0.8 } }
+      - { at: So Kateri made, camera: tree, ease: 3, kateri-w: hold-out }
+
+  - id: cross-tap
+    say: >-
+      What did she make? Tap the sticks to find out!
+    ask:
+      tap: cross.sticks
+      then: { light: cross.tie }
+      q: Tap the sticks to find out!
+      hint: 4
+      auto: 1.6
+      hold: 5
+      recap:
+        say: "What did Kateri make out of sticks? A cross, a chair, or a boat?"
+        q: "What did Kateri make out of sticks?"
+        choose:
+          - { text: "A cross", say: "A cross" }
+          - { text: "A chair", say: "a chair" }
+          - { text: "A boat", say: "or a boat" }
+        answer: 1
+        cues: [{ at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }]
+    cues:
+      - { at: 0, camera: tree, ease: 3, kateri-w: stand }
+
+  - id: show-4
+    say: >-
+      A cross! She put it on a tree, beside a little stream. And there in the quiet woods, she talked to Jesus. Back in the village, she taught the children, and helped the sick. But when she was only twenty four, Kateri got very sick herself. And the last thing she said was,
+    cues:
+      - { at: 0, camera: tree, kateri-w: hands-up }
+      - { at: And there, camera: wide, ease: 4, kateri-w: kneel }
+      - { at: Back in, go: mission, camera: wide, kateri-m: hold-out, mk-1: hands-up }
+      - { at: and helped, kateri-m: { walk: by-elder, speed: 0.9 } }
+      - { at: But when, go: cabin, camera: wide }
+
+  - id: quote-4
+    say: "Jesus, I love you."
+    voices: { "Jesus, I": kateri }
+    quote: { cite: "Saint Kateri", highlight: "I love you" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Then she died. And the people there saw that the scars on her face were gone! Now she's with Jesus in heaven. She was always a Mohawk, and always a Christian. And in 2012, she became the first saint from the Native peoples of the United States and Canada!
+    cues:
+      - { at: 0, camera: wide, ease: 4, kateri-z: { eyes: closed } }
+      - { at: "Now she's", go: heaven, camera: friends }
+
+  - id: true-q
+    say: "True or false? We can pray to Jesus in the woods."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn from Kateri? Which sentence goes on the board? Saints never get sick. You can only pray in a church. Or, God knows my name, and he never forgets me?
+    ask:
+      choose:
+        - { text: "Saints never get sick.", say: "Saints never get sick" }
+        - { text: "You can only pray in a church.", say: "You can only pray in a church" }
+        - { text: "God knows my name, and he never forgets me.", say: "God knows my name, and he never forgets me" }
+      answer: 3
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: You can, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, make a little cross out of two sticks. And say to him, Jesus, I love you! God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: b16, label: "Pope Benedict XVI: homily for the canonization of Kateri Tekakwitha, October 21, 2012", url: "https://www.vatican.va/content/benedict-xvi/en/homilies/2012/documents/hf_ben-xvi_hom_20121021_canonizzazioni.html" }
+  - { id: dcb, label: "Dictionary of Canadian Biography: Tekakwitha, Kateri", url: "http://www.biographi.ca/en/bio/tekakwitha_1E.html" }
+  - { id: cek, label: "Catholic Encyclopedia: Blessed Kateri Tekakwitha", url: "https://www.newadvent.org/cathen/14471a.htm" }
+  - { id: kip, label: "Father Pierre Cholenec: letter on Catherine Tegahkouita, in The Early Jesuit Missions in North America", url: "https://archive.org/stream/earlyjesuitmissi00kip/earlyjesuitmissi00kip_djvu.txt" }
+  - { id: ewtn, label: "EWTN: Blessed Kateri Tekakwitha, Mohawk Mystic of North America (Father Thomas Rosica)", url: "https://www.ewtn.com/catholicism/library/blessed-kateri-tekakwitha-mohawk-mystic-of-north-america-13321" }
+  - { id: is43, label: "Isaiah 43 (NRSV-CE)", url: "https://www.biblegateway.com/passage/?search=Isaiah+43%3A1&version=NRSVCE" }
+  - { id: is49, label: "Isaiah 49 (NRSV-CE)", url: "https://www.biblegateway.com/passage/?search=Isaiah+49%3A15&version=NRSVCE" }
+
+claims:
+  - says: "Tekakwitha was born in 1656 in a Mohawk village in today's New York, of a Mohawk father and a Christian Algonquin mother. When she was four, smallpox took her parents and brother, scarred her face and hurt her eyes; her uncle and aunts took her in."
+    in: [lead-1, quote-1, explain-1, house-q]
+    quotes:
+      - { from: b16, cite: "Homily, October 21, 2012", text: "New York state in 1656 to a Mohawk father and a Christian Algonquin mother" }
+      - { from: ewtn, cite: "Father Rosica", text: "Smallpox had marked her face and seriously impaired her eyesight" }
+      - { from: is49, cite: "Isaiah 49:15", text: "yet I will not forget you" }
+  - says: "She was very skilled with her hands. Father Jacques de Lamberville baptized her on Easter Day, 1676, with the name Catherine, which became Kateri."
+    in: [lead-2, quote-2, explain-2, easter-q]
+    quotes:
+      - { from: dcb, cite: "Dictionary of Canadian Biography", text: "The ceremony took place on Easter Day, 1676, and the young woman was given the name Catherine" }
+      - { from: is43, cite: "Isaiah 43:1", text: "I have called you by name, you are mine" }
+    note: "What she says to Father Jacques is put into easy words; Cholenec tells that she asked him for baptism at their first meeting. The chapel of bark is drawn from the mission chapels of the time."
+  - says: "After her baptism some people mocked her and threw stones. In 1677 three Christian friends helped her to flee to the mission of Saint Francis Xavier near Montreal."
+    in: [lead-3, quote-3]
+    quotes:
+      - { from: ewtn, cite: "Father Rosica", text: "Children would taunt her and throw stones" }
+      - { from: dcb, cite: "Dictionary of Canadian Biography", text: "with the aid of three indigenous neophytes, she succeeded in fleeing" }
+      - { from: b16, cite: "Homily, October 21, 2012", text: "Her greatest wish was to know and to do what pleased God" }
+    note: "French troops burned the Mohawk villages in the autumn of 1666, which the lesson says plainly, so that the people's anger is told fairly."
+  - says: "On the winter hunt she fixed a cross to a tree by a stream and prayed there; at the mission she taught the young and helped the poor and sick. She died on April 17, 1680, at twenty four, with the name of Jesus on her lips, and people saw the scars leave her face. She was canonized in 2012."
+    in: [lead-4, cross-tap, show-4, quote-4, explain-4, true-q, teach, goodbye]
+    quotes:
+      - { from: kip, cite: "Father Cholenec", text: "She had fixed a cross in the trunk of a tree which she found by the side of a stream" }
+      - { from: ewtn, cite: "Father Rosica", text: "Kateri taught the young and helped those in the village who were poor or sick" }
+      - { from: ewtn, cite: "Father Rosica", text: "Jesus, I Love You" }
+      - { from: b16, cite: "Homily, October 21, 2012", text: "In her, faith and culture enrich each other!" }
+    note: "Saint Juan Diego, of Mexico, was named a saint in 2002, so she is called the first of the United States and Canada. Her harsh penances are left out on purpose."

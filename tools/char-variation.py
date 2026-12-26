@@ -3918,9 +3918,9 @@ def martin_de_porres(pose="idle"):
     return h, k, p, out
 
 
-def rose_of_lima():
+def rose_of_lima(pose="idle"):
     """St. Rose of Lima: the white habit and black veil of Saint Dominic, with a crown of roses on the veil."""
-    h, k, p, fs = nun(*NUNS["nun-white-idle"])
+    h, k, p, fs = nun(*NUNS["nun-white-idle"], pose=pose)
     out = []
     for f in fs:
         top = max(z for _, _, z, _ in f); row = sorted({(x, y) for x, y, z, _ in f if z == top - 1}); xs = [x for x, _ in row]; ys = [y for _, y in row]
@@ -3982,6 +3982,7 @@ for _p in ("idle", "walk"):
     MAKERS[f"kateri-young-{_p}"] = lambda _p=_p: kateri_young(_p)
     MAKERS[f"kateri-scars-{_p}"] = lambda _p=_p: kateri_young(_p, True)
 MAKERS["saint-rose-of-lima-idle"] = rose_of_lima
+MAKERS["saint-rose-of-lima-walk"] = lambda: rose_of_lima("walk")
 
 
 if __name__ == "__main__":
