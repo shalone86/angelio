@@ -55,13 +55,27 @@ const MADE = {
     const rim = x < 2 || x > 42 || y < 2 || y > 28, dot = [9, 35].findIndex((c) => [7, 15, 23].some((q) => Math.hypot(x - c, y - q) < 3.4)), row = Math.round((y - 7) / 8);
     if ((x === 0 || x === 44) && (y === 0 || y === 30)) continue;
     o.push([x, y, z, rim ? "#2f343d" : z < 5 ? "#e6ddc8" : dot >= 0 ? ["#3fa35a", "#1d7fe0", "#e0453c"][row] : x === 22 && y % 4 < 2 ? "#ff8a00" : "#fffaf0"]); } return o; },
+  /** Which Way, Lord?: a wooden post under a white cross, with a yellow sign to the left (a ring) and a coral one to the right (a house). */
+  "way-sign": () => {
+    const o = [], box = (x0, x1, y0, y1, z0, z1, c) => { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) o.push([x, y, z, typeof c === "function" ? c(x, y, z) : c]); };
+    box(-2, 2, 2, 40, -2, 2, (x, y) => ((y * 7 + x * 3) % 11 < 2 ? "#6b4020" : x < 0 ? "#a06a3a" : "#8a5530"));
+    box(-3, 3, 40, 41, -3, 3, "#6b4020");
+    box(-1, 1, 42, 52, -1, 1, "#ffffff"); box(-4, 4, 47, 49, -1, 1, "#ffffff");
+    // dir: which way the arrow points; x runs from the back edge (0) to the tip
+    const sign = (dir, y0, back, face, edge, mark) => { const L = 29, H = 13, mid = 6; for (let i = 0; i < L; i++) for (let j = 0; j < H; j++) {
+      const tip = L - 1 - i, half = tip < 7 ? tip : mid; if (Math.abs(j - mid) > half) continue;
+      const rim = i === 0 || Math.abs(j - mid) === half; for (let z = 3; z <= 6; z++) o.push([back + dir * i, y0 + j, z, rim ? edge : z === 6 ? mark(i, j - mid) ?? face : face]); } };
+    sign(-1, 25, 8, "#ffcf3f", "#cf8f12", (i, j) => { const r = Math.hypot(i - 12, j); return r > 1.6 && r < 4.2 ? "#7a4a12" : null; });
+    sign(1, 10, -8, "#ff8468", "#c4492f", (i, j) => (j >= -4 && j < 0 && Math.abs(i - 14) <= 3 && !(j < -1 && i === 14) ? "#ffffff" : j >= 0 && Math.abs(i - 14) <= 4 - j ? "#ffffff" : null));
+    for (let x = -11; x <= 11; x++) for (let z = -8; z <= 8; z++) { const r = Math.hypot(x / 11, z / 8); if (r <= 1) { box(x, x, 0, 1, z, z, (q, y) => (y === 1 ? ((x * 5 + z * 3) % 7 < 2 ? "#7fd060" : "#69bd4c") : "#8a6238")); if (r < 0.95 && (x * 13 + z * 7) % 17 === 0) box(x, x, 2, 3, z, z, "#8fe06c"); } }
+    return o; },
   /** The pew without its Christmas bows. */
   "plain-pew": () => piece("pew-bows").filter(([, , , c]) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return r > g && g > b && r < 190 && g > r * 0.45; }),
 };
 // How each made piece is turned: [voxel size, turn, how high the camera looks from]
-const POSE = { "plain-pew": [0.03, -0.45, 1.6], domino: [0.03, -0.3, 1.6], "bronze-bell": [0.036, -0.5, 2.6], "chef-hat": [0.036, -0.45, 2.4], "cook-knife": [0.036, -0.6, 1.8], spatula: [0.036, -0.6, 1.8] };
+const POSE = { "way-sign": [0.045, -0.42, 1.9], "plain-pew": [0.03, -0.45, 1.6], domino: [0.03, -0.3, 1.6], "bronze-bell": [0.036, -0.5, 2.6], "chef-hat": [0.036, -0.45, 2.4], "cook-knife": [0.036, -0.6, 1.8], spatula: [0.036, -0.6, 1.8] };
 const made = (name) => { const [v, ry, up] = POSE[name]; return { items: [{ cells: MADE[name](), v, ry, at: [0, 0, 0] }], cam: [0, up, 5.4], look: [0, 0.4, 0] }; };
-const at = (dir) => (dir === "hub" ? "hub/public" : ["math", "reading", "games", "stickers", "read-together"].includes(dir) ? `hub/public/${dir}` : `apps/${dir}/public`);
+const at = (dir) => (dir === "hub" ? "hub/public" : dir === "which-way" ? "apps/watch/public/which-way" : ["math", "reading", "games", "stickers", "read-together"].includes(dir) ? `hub/public/${dir}` : `apps/${dir}/public`);
 
 // Math, Reading, Watch, Games and Stickers keep their drawn icons with the feather: he likes those better (Dec 26, 2026).
 export const ICONS = {
@@ -88,6 +102,7 @@ export const ICONS = {
   match: { bg: ["#1e3566", "#4a78c8"], put: [["holy-card", 37, 50, 66, -10], ["holy-card%0", 64, 52, 66, 9]] },
   porter: { bg: ["#8a7a5c", "#e3d8bd"], put: [["heaven-gate", 50, 51, 84, 0]] },
   procession: { bg: ["#2a5fa8", "#7fb8f0"], put: [["canopy", 50, 54, 82, 0]] },
+  "which-way": { bg: ["#1f86c4", "#8fd8f7"], put: [["way-sign", 50, 49, 92, 0]] },
   usher: { bg: ["#0d7480", "#4dbcb4"], put: [["plain-pew", 50, 51, 84, 0]] },
 };
 
