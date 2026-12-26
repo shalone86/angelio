@@ -198,7 +198,7 @@ sections:
 
   - id: explain-3
     say: >-
-      She's our mother, too! And right then, his uncle got well!
+      She's our mother, too! And right then, his uncle got well! She came to see him, too!
     cues:
       - { at: 0, camera: side, juan-c: { pose: pray-standing, eyes: normal } }
       - { at: And right then, go: house, camera: wide, light: house.light, show: [lady-h] }

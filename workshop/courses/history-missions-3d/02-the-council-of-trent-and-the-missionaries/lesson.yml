@@ -269,11 +269,11 @@ sections:
 
   - id: teach
     say: >-
-      Now you're the teacher. What did we learn about the Church? Which sentence goes on the board? The Church never needs help. Only grown-ups can talk about Jesus. Or, jesus sends us to everybody?
+      Now you're the teacher. What did we learn about the Church? Which sentence goes on the board? The Church never needs help. Only priests can talk about Jesus. Or, jesus sends us to everybody?
     ask:
       choose:
         - { text: "The Church never needs help.", say: "The Church never needs help" }
-        - { text: "Only grown-ups can talk about Jesus.", say: "Only grown-ups can talk about Jesus" }
+        - { text: "Only priests can talk about Jesus.", say: "Only priests can talk about Jesus" }
         - { text: "Jesus sends us to everybody.", say: "jesus sends us to everybody" }
       answer: 3
       write: board
@@ -283,7 +283,7 @@ sections:
       - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
       - { at: What did, kid: { walk: board-side } }
       - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
-      - { at: Only grown-ups, s2: think }
+      - { at: Only priests, s2: think }
 
   - id: taught
     say: Your class learned it! You're a wonderful teacher.

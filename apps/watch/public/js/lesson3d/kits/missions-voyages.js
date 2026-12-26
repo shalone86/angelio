@@ -143,7 +143,7 @@
 
   // ───────── the church at Brest ─────────
   /** The Council of Florence, 1439: reunion-hall with more room between the wide hats of the East. */
-  SETS["florence-hall"] = function (THREE, scene, opts) { const base = SETS["reunion-hall"](THREE, scene, opts); return { ...base, marks: { ...base.marks, eb1: at(1.3, 0.35, -0.45), eb2: at(2.45, -0.35, -0.6), ep1: at(3.35, 0.3, -0.8), cd1: at(-1.35, 0.3, 0.5), cd2: at(-2.5, -0.1, 0.65) } }; };
+  SETS["florence-hall"] = function (THREE, scene, opts) { const base = SETS["reunion-hall"](THREE, scene, opts); return { ...base, shots: { ...base.shots, wide: { pos: [0.25, 1.9, 6.5], look: [0.25, 1.3, -1.6] } }, marks: { ...base.marks, eb1: at(1.3, 0.35, -0.45), eb2: at(2.45, -0.35, -0.6), ep1: at(3.3, 0.05, -0.8), cd1: at(-1.35, 0.3, 0.5), cd2: at(-2.5, -0.1, 0.65) } }; };
   SETS["brest-church"] = function (THREE, scene, opts) { const base = SETS["byzantine-church"](THREE, scene, opts), front = new THREE.PointLight("#ffe8c8", 0.9, 9, 1.1); front.position.set(0.3, 2.5, 3.2); scene.add(front); return { ...base, shots: { ...base.shots, wide: { pos: [0.1, 1.95, 5.3], look: [0, 1.35, -1.6] }, card: { pos: [0.1, 1.95, 5.5], look: [0, 1.7, -1.6] } }, marks: { ...base.marks, metro: at(0, -0.35, 0), m1: at(-1.05, -0.25, 0.3), m2: at(1.05, -0.25, -0.3), m3: at(-2.05, 0.1, 0.55), m4: at(2.05, 0.1, -0.55), f1: at(-2.75, 0.75, 2.5), f2: at(2.75, 0.75, -2.5), f3: at(-1.95, 1.25, 2.8), f4: at(1.95, 1.25, -2.8), latin: at(2.85, -0.25, -0.75) } }; };
 
   // ───────── windows for the thumbnails ─────────

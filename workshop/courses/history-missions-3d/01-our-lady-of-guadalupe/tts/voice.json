@@ -1745,68 +1745,6 @@
    ],
    "dur": 4.654
   },
-  "explain-3": {
-   "text": "She's our mother, too! And right then, his uncle got well!",
-   "key": "qwen:history|0.9|She's our mother, too! And right then, his uncle got well!",
-   "words": [
-    [
-     0.214,
-     0.513,
-     "She's"
-    ],
-    [
-     0.532,
-     0.83,
-     "our"
-    ],
-    [
-     0.849,
-     1.231,
-     "mother,"
-    ],
-    [
-     1.255,
-     1.471,
-     "too!"
-    ],
-    [
-     2.09,
-     2.302,
-     "And"
-    ],
-    [
-     2.316,
-     2.587,
-     "right"
-    ],
-    [
-     2.604,
-     2.817,
-     "then,"
-    ],
-    [
-     2.83,
-     3.042,
-     "his"
-    ],
-    [
-     3.056,
-     3.386,
-     "uncle"
-    ],
-    [
-     3.407,
-     3.619,
-     "got"
-    ],
-    [
-     3.633,
-     3.845,
-     "well!"
-    ]
-   ],
-   "dur": 4.234
-  },
   "lead-4": {
    "text": "Then the Virgin Mary said, go up the hill, and pick roses. Roses, in December? With frost on the ground? But there they were! Juan Diego filled his cloak, called a tilma, and he carried them to the bishop.",
    "key": "qwen:history|0.9|Then the Virgin Mary said, go up the hill, and pick roses. Roses, in December? With frost on the ground? But there they were! Juan Diego filled his cloak, called a tilma, and he carried them to the bishop.|{\"Juan\": \"Hwahn\", \"tilma\": \"teelma\"}",
@@ -3053,6 +2991,98 @@
     ]
    ],
    "dur": 11.128
+  },
+  "explain-3": {
+   "text": "She's our mother, too! And right then, his uncle got well! She came to see him, too!",
+   "key": "qwen:history|0.9|She's our mother, too! And right then, his uncle got well! She came to see him, too!",
+   "words": [
+    [
+     0.214,
+     0.513,
+     "She's"
+    ],
+    [
+     0.532,
+     0.83,
+     "our"
+    ],
+    [
+     0.849,
+     1.231,
+     "mother,"
+    ],
+    [
+     1.255,
+     1.471,
+     "too!"
+    ],
+    [
+     2.09,
+     2.302,
+     "And"
+    ],
+    [
+     2.316,
+     2.587,
+     "right"
+    ],
+    [
+     2.604,
+     2.817,
+     "then,"
+    ],
+    [
+     2.83,
+     3.042,
+     "his"
+    ],
+    [
+     3.056,
+     3.386,
+     "uncle"
+    ],
+    [
+     3.407,
+     3.619,
+     "got"
+    ],
+    [
+     3.633,
+     3.845,
+     "well!"
+    ],
+    [
+     4.609,
+     4.808,
+     "She"
+    ],
+    [
+     4.821,
+     5.172,
+     "came"
+    ],
+    [
+     5.195,
+     5.394,
+     "to"
+    ],
+    [
+     5.406,
+     5.605,
+     "see"
+    ],
+    [
+     5.618,
+     5.893,
+     "him,"
+    ],
+    [
+     5.911,
+     6.11,
+     "too!"
+    ]
+   ],
+   "dur": 6.303
   }
  }
 }
