@@ -221,7 +221,7 @@ sections:
       auto: 1.6
       hold: 2.4
       recap:
-        say: "True or false? Sister Mariam helped to build a house for the sisters in Bethlehem."
+        say: "True or false? In Bethlehem, Sister Mariam helped to build a house for the sisters."
         choose: ["True", "False"]
         answer: 1
     cues:

@@ -1,323 +1,6 @@
 {
  "speaker": "qwen:men-saints",
  "lines": {
-  "lamp-tap": {
-   "text": "Tap the lamp to light it!",
-   "key": "qwen:men-saints|0.95|Tap the lamp to light it!",
-   "words": [
-    [
-     0.426,
-     0.594,
-     "Tap"
-    ],
-    [
-     0.605,
-     0.726,
-     "the"
-    ],
-    [
-     0.734,
-     0.949,
-     "lamp"
-    ],
-    [
-     0.963,
-     1.084,
-     "to"
-    ],
-    [
-     1.092,
-     1.307,
-     "light"
-    ],
-    [
-     1.32,
-     1.442,
-     "it!"
-    ]
-   ],
-   "dur": 1.726
-  },
-  "explain-4": {
-   "text": "Near his house, there were tall, strong cedar trees. The Bible says,",
-   "key": "qwen:men-saints|0.95|Near his house, there were tall, strong cedar trees. The Bible says,",
-   "words": [
-    [
-     0.428,
-     0.743,
-     "Near"
-    ],
-    [
-     0.763,
-     1.078,
-     "his"
-    ],
-    [
-     1.099,
-     1.501,
-     "house,"
-    ],
-    [
-     1.527,
-     1.842,
-     "there"
-    ],
-    [
-     1.862,
-     2.089,
-     "were"
-    ],
-    [
-     2.104,
-     2.419,
-     "tall,"
-    ],
-    [
-     2.439,
-     2.929,
-     "strong"
-    ],
-    [
-     2.96,
-     3.363,
-     "cedar"
-    ],
-    [
-     3.389,
-     3.791,
-     "trees."
-    ],
-    [
-     4.619,
-     4.75,
-     "The"
-    ],
-    [
-     4.758,
-     5.092,
-     "Bible"
-    ],
-    [
-     5.113,
-     5.295,
-     "says,"
-    ]
-   ],
-   "dur": 5.474
-  },
-  "quote-1": {
-   "text": "The just shall flourish like the palm tree, shall grow like a cedar of Lebanon.",
-   "key": "qwen:men-saints|0.855|The just shall flourish like the palm tree, shall grow like a cedar of Lebanon.",
-   "words": [
-    [
-     0.7,
-     0.878,
-     "The"
-    ],
-    [
-     0.89,
-     1.273,
-     "just"
-    ],
-    [
-     1.298,
-     1.545,
-     "shall"
-    ],
-    [
-     1.56,
-     2.012,
-     "flourish"
-    ],
-    [
-     2.041,
-     2.356,
-     "like"
-    ],
-    [
-     2.377,
-     2.555,
-     "the"
-    ],
-    [
-     2.566,
-     2.813,
-     "palm"
-    ],
-    [
-     2.828,
-     3.075,
-     "tree,"
-    ],
-    [
-     3.502,
-     3.724,
-     "shall"
-    ],
-    [
-     3.738,
-     4.021,
-     "grow"
-    ],
-    [
-     4.039,
-     4.321,
-     "like"
-    ],
-    [
-     4.34,
-     4.499,
-     "a"
-    ],
-    [
-     4.51,
-     4.792,
-     "cedar"
-    ],
-    [
-     4.81,
-     4.97,
-     "of"
-    ],
-    [
-     4.98,
-     5.448,
-     "Lebanon."
-    ]
-   ],
-   "dur": 5.824
-  },
-  "explain-5": {
-   "text": "The dark clouds went away! And the sky was clear.",
-   "key": "qwen:men-saints|0.95|The dark clouds went away! And the sky was clear.",
-   "words": [
-    [
-     0.448,
-     0.592,
-     "The"
-    ],
-    [
-     0.602,
-     0.856,
-     "dark"
-    ],
-    [
-     0.872,
-     1.237,
-     "clouds"
-    ],
-    [
-     1.261,
-     1.515,
-     "went"
-    ],
-    [
-     1.532,
-     1.786,
-     "away!"
-    ],
-    [
-     2.713,
-     2.924,
-     "And"
-    ],
-    [
-     2.937,
-     3.089,
-     "the"
-    ],
-    [
-     3.099,
-     3.368,
-     "sky"
-    ],
-    [
-     3.385,
-     3.596,
-     "was"
-    ],
-    [
-     3.609,
-     3.879,
-     "clear."
-    ]
-   ],
-   "dur": 4.211
-  },
-  "quote-2": {
-   "text": "Walk in the light of the Lord!",
-   "key": "qwen:men-saints|0.855|Walk in the light of the Lord!|[[\"Walk in the light of the Lord!\", \"qwen:saint-peter\", 0.92]]",
-   "words": [
-    [
-     0.516,
-     0.74,
-     "Walk"
-    ],
-    [
-     0.755,
-     0.916,
-     "in"
-    ],
-    [
-     0.927,
-     1.089,
-     "the"
-    ],
-    [
-     1.099,
-     1.385,
-     "light"
-    ],
-    [
-     1.403,
-     1.565,
-     "of"
-    ],
-    [
-     1.575,
-     1.737,
-     "the"
-    ],
-    [
-     1.748,
-     2.034,
-     "Lord!"
-    ]
-   ],
-   "dur": 2.336
-  },
-  "remember": {
-   "text": "Let's remember! Five quick questions.",
-   "key": "qwen:men-saints|0.95|Let's remember! Five quick questions.",
-   "words": [
-    [
-     0.219,
-     0.422,
-     "Let's"
-    ],
-    [
-     0.435,
-     0.771,
-     "remember!"
-    ],
-    [
-     1.979,
-     2.309,
-     "Five"
-    ],
-    [
-     2.33,
-     2.661,
-     "quick"
-    ],
-    [
-     2.682,
-     3.371,
-     "questions."
-    ]
-   ],
-   "dur": 3.537
-  },
   "lead-1": {
    "text": "Long ago, around the year 1840, high in the mountains of Lebanon, there lived a boy named Youssef. His job was to watch the family's cows. And out in the green grass, he found a cave!",
    "key": "qwen:men-saints|0.95|Long ago, around the year 1840, high in the mountains of Lebanon, there lived a boy named Youssef. His job was to watch the family's cows. And out in the green grass, he found a cave!|{\"Youssef\": \"Yousef\"}",
@@ -1113,207 +796,42 @@
    ],
    "dur": 18.784
   },
-  "explain-2": {
-   "text": "Here is an old story about what happened next. One night, Charbel's lamp was empty. He asked a helper to fill it with oil. But the helper filled it with water! Oh no! Can a lamp shine with water?",
-   "key": "qwen:men-saints|0.95|Here is an old story about what happened next. One night, Charbel's lamp was empty. He asked a helper to fill it with oil. But the helper filled it with water! Oh no! Can a lamp shine with water?|{\"Charbel\": \"Sharbell\"}",
+  "lamp-tap": {
+   "text": "Tap the lamp to light it!",
+   "key": "qwen:men-saints|0.95|Tap the lamp to light it!",
    "words": [
     [
-     0.505,
-     0.681,
-     "Here"
+     0.426,
+     0.594,
+     "Tap"
     ],
     [
-     0.692,
-     0.82,
-     "is"
-    ],
-    [
-     0.828,
-     0.955,
-     "an"
-    ],
-    [
-     0.963,
-     1.188,
-     "old"
-    ],
-    [
-     1.202,
-     1.477,
-     "story"
-    ],
-    [
-     1.494,
-     1.768,
-     "about"
-    ],
-    [
-     1.785,
-     1.962,
-     "what"
-    ],
-    [
-     1.973,
-     2.296,
-     "happened"
-    ],
-    [
-     2.316,
-     2.59,
-     "next."
-    ],
-    [
-     3.552,
-     3.79,
-     "One"
-    ],
-    [
-     3.805,
-     4.109,
-     "night,"
-    ],
-    [
-     4.46,
-     4.971,
-     "Charbel's"
-    ],
-    [
-     5.003,
-     5.276,
-     "lamp"
-    ],
-    [
-     5.294,
-     5.507,
-     "was"
-    ],
-    [
-     5.521,
-     5.853,
-     "empty."
-    ],
-    [
-     6.749,
-     6.88,
-     "He"
-    ],
-    [
-     6.889,
-     7.122,
-     "asked"
-    ],
-    [
-     7.136,
-     7.268,
-     "a"
-    ],
-    [
-     7.276,
-     7.56,
-     "helper"
-    ],
-    [
-     7.578,
-     7.709,
-     "to"
-    ],
-    [
-     7.718,
-     7.9,
-     "fill"
-    ],
-    [
-     7.911,
-     8.043,
-     "it"
-    ],
-    [
-     8.051,
-     8.233,
-     "with"
-    ],
-    [
-     8.245,
-     8.427,
-     "oil."
-    ],
-    [
-     9.167,
-     9.352,
-     "But"
-    ],
-    [
-     9.363,
-     9.497,
+     0.605,
+     0.726,
      "the"
     ],
     [
-     9.505,
-     9.792,
-     "helper"
-    ],
-    [
-     9.81,
-     10.046,
-     "filled"
-    ],
-    [
-     10.061,
-     10.195,
-     "it"
-    ],
-    [
-     10.203,
-     10.388,
-     "with"
-    ],
-    [
-     10.399,
-     10.635,
-     "water!"
-    ],
-    [
-     11.561,
-     11.703,
-     "Oh"
-    ],
-    [
-     11.712,
-     11.908,
-     "no!"
-    ],
-    [
-     12.728,
-     12.916,
-     "Can"
-    ],
-    [
-     12.928,
-     13.064,
-     "a"
-    ],
-    [
-     13.072,
-     13.313,
+     0.734,
+     0.949,
      "lamp"
     ],
     [
-     13.328,
-     13.568,
-     "shine"
+     0.963,
+     1.084,
+     "to"
     ],
     [
-     13.584,
-     13.772,
-     "with"
+     1.092,
+     1.307,
+     "light"
     ],
     [
-     13.784,
-     14.024,
-     "water?"
+     1.32,
+     1.442,
+     "it!"
     ]
    ],
-   "dur": 14.152
+   "dur": 1.726
   },
   "lamp-tap-recap": {
    "text": "True or false? In the old story, Charbel's lamp was filled with water, and it still shone.",
@@ -1935,6 +1453,155 @@
    ],
    "dur": 18.531
   },
+  "explain-4": {
+   "text": "Near his house, there were tall, strong cedar trees. The Bible says,",
+   "key": "qwen:men-saints|0.95|Near his house, there were tall, strong cedar trees. The Bible says,",
+   "words": [
+    [
+     0.428,
+     0.743,
+     "Near"
+    ],
+    [
+     0.763,
+     1.078,
+     "his"
+    ],
+    [
+     1.099,
+     1.501,
+     "house,"
+    ],
+    [
+     1.527,
+     1.842,
+     "there"
+    ],
+    [
+     1.862,
+     2.089,
+     "were"
+    ],
+    [
+     2.104,
+     2.419,
+     "tall,"
+    ],
+    [
+     2.439,
+     2.929,
+     "strong"
+    ],
+    [
+     2.96,
+     3.363,
+     "cedar"
+    ],
+    [
+     3.389,
+     3.791,
+     "trees."
+    ],
+    [
+     4.619,
+     4.75,
+     "The"
+    ],
+    [
+     4.758,
+     5.092,
+     "Bible"
+    ],
+    [
+     5.113,
+     5.295,
+     "says,"
+    ]
+   ],
+   "dur": 5.474
+  },
+  "quote-1": {
+   "text": "The just shall flourish like the palm tree, shall grow like a cedar of Lebanon.",
+   "key": "qwen:men-saints|0.855|The just shall flourish like the palm tree, shall grow like a cedar of Lebanon.",
+   "words": [
+    [
+     0.7,
+     0.878,
+     "The"
+    ],
+    [
+     0.89,
+     1.273,
+     "just"
+    ],
+    [
+     1.298,
+     1.545,
+     "shall"
+    ],
+    [
+     1.56,
+     2.012,
+     "flourish"
+    ],
+    [
+     2.041,
+     2.356,
+     "like"
+    ],
+    [
+     2.377,
+     2.555,
+     "the"
+    ],
+    [
+     2.566,
+     2.813,
+     "palm"
+    ],
+    [
+     2.828,
+     3.075,
+     "tree,"
+    ],
+    [
+     3.502,
+     3.724,
+     "shall"
+    ],
+    [
+     3.738,
+     4.021,
+     "grow"
+    ],
+    [
+     4.039,
+     4.321,
+     "like"
+    ],
+    [
+     4.34,
+     4.499,
+     "a"
+    ],
+    [
+     4.51,
+     4.792,
+     "cedar"
+    ],
+    [
+     4.81,
+     4.97,
+     "of"
+    ],
+    [
+     4.98,
+     5.448,
+     "Lebanon."
+    ]
+   ],
+   "dur": 5.824
+  },
   "hill-q": {
    "text": "Where did Father Charbel live? In a big castle, on a sailing ship, or in a little stone house?",
    "key": "qwen:men-saints|0.95|Where did Father Charbel live? In a big castle, on a sailing ship, or in a little stone house?|{\"Charbel\": \"Sharbell\"}",
@@ -2451,6 +2118,63 @@
    ],
    "dur": 23.331
   },
+  "explain-5": {
+   "text": "The dark clouds went away! And the sky was clear.",
+   "key": "qwen:men-saints|0.95|The dark clouds went away! And the sky was clear.",
+   "words": [
+    [
+     0.448,
+     0.592,
+     "The"
+    ],
+    [
+     0.602,
+     0.856,
+     "dark"
+    ],
+    [
+     0.872,
+     1.237,
+     "clouds"
+    ],
+    [
+     1.261,
+     1.515,
+     "went"
+    ],
+    [
+     1.532,
+     1.786,
+     "away!"
+    ],
+    [
+     2.713,
+     2.924,
+     "And"
+    ],
+    [
+     2.937,
+     3.089,
+     "the"
+    ],
+    [
+     3.099,
+     3.368,
+     "sky"
+    ],
+    [
+     3.385,
+     3.596,
+     "was"
+    ],
+    [
+     3.609,
+     3.879,
+     "clear."
+    ]
+   ],
+   "dur": 4.211
+  },
   "snow-q": {
    "text": "What happened when the monks carried Father Charbel? A bell broke, the clouds went away, or the cows ran home?",
    "key": "qwen:men-saints|0.95|What happened when the monks carried Father Charbel? A bell broke, the clouds went away, or the cows ran home?|{\"Charbel\": \"Sharbell\"}",
@@ -2877,6 +2601,48 @@
    ],
    "dur": 16.087
   },
+  "quote-2": {
+   "text": "Walk in the light of the Lord!",
+   "key": "qwen:men-saints|0.855|Walk in the light of the Lord!|[[\"Walk in the light of the Lord!\", \"qwen:saint-peter\", 0.92]]",
+   "words": [
+    [
+     0.516,
+     0.74,
+     "Walk"
+    ],
+    [
+     0.755,
+     0.916,
+     "in"
+    ],
+    [
+     0.927,
+     1.089,
+     "the"
+    ],
+    [
+     1.099,
+     1.385,
+     "light"
+    ],
+    [
+     1.403,
+     1.565,
+     "of"
+    ],
+    [
+     1.575,
+     1.737,
+     "the"
+    ],
+    [
+     1.748,
+     2.034,
+     "Lord!"
+    ]
+   ],
+   "dur": 2.336
+  },
   "heaven": {
    "text": "Now Saint Charbel is with Jesus in heaven. He was a Maronite, and Maronites are Eastern Catholics.",
    "key": "qwen:men-saints|0.95|Now Saint Charbel is with Jesus in heaven. He was a Maronite, and Maronites are Eastern Catholics.|{\"Charbel\": \"Sharbell\"}",
@@ -2969,147 +2735,391 @@
    ],
    "dur": 7.411
   },
-  "goodbye": {
-   "text": "Great remembering! Saint Charbel's feast is in July. Tonight, find a quiet place, and be all alone with God for one minute. Saint Charbel, pray for us!",
-   "key": "qwen:men-saints|0.95|Great remembering! Saint Charbel's feast is in July. Tonight, find a quiet place, and be all alone with God for one minute. Saint Charbel, pray for us!|{\"Charbel\": \"Sharbell\"}",
+  "remember": {
+   "text": "Let's remember! Five quick questions.",
+   "key": "qwen:men-saints|0.95|Let's remember! Five quick questions.",
    "words": [
     [
-     0.532,
-     0.756,
-     "Great"
+     0.219,
+     0.422,
+     "Let's"
     ],
     [
-     0.77,
-     1.194,
-     "remembering!"
+     0.435,
+     0.771,
+     "remember!"
     ],
     [
-     1.85,
-     2.188,
-     "Saint"
+     1.979,
+     2.309,
+     "Five"
     ],
     [
-     2.21,
-     2.729,
-     "Charbel's"
+     2.33,
+     2.661,
+     "quick"
     ],
     [
-     2.763,
-     3.04,
-     "feast"
+     2.682,
+     3.371,
+     "questions."
+    ]
+   ],
+   "dur": 3.537
+  },
+  "explain-2": {
+   "text": "Here is an old story about what happened next. One night, Charbel's lamp was empty. He asked a helper to fill it with oil. But the helper filled it with water! Oh no! Would the lamp still light up?",
+   "key": "qwen:men-saints|0.95|Here is an old story about what happened next. One night, Charbel's lamp was empty. He asked a helper to fill it with oil. But the helper filled it with water! Oh no! Would the lamp still light up?|{\"Charbel\": \"Sharbell\"}",
+   "words": [
+    [
+     0.505,
+     0.681,
+     "Here"
     ],
     [
-     3.058,
-     3.215,
+     0.692,
+     0.82,
      "is"
     ],
     [
-     3.225,
-     3.382,
-     "in"
+     0.828,
+     0.955,
+     "an"
     ],
     [
-     3.392,
-     3.791,
-     "July."
+     0.963,
+     1.188,
+     "old"
     ],
     [
-     4.653,
-     5.024,
-     "Tonight,"
+     1.202,
+     1.477,
+     "story"
     ],
     [
-     5.655,
-     5.972,
-     "find"
+     1.494,
+     1.768,
+     "about"
     ],
     [
-     5.992,
-     6.14,
+     1.785,
+     1.962,
+     "what"
+    ],
+    [
+     1.973,
+     2.296,
+     "happened"
+    ],
+    [
+     2.316,
+     2.59,
+     "next."
+    ],
+    [
+     3.552,
+     3.79,
+     "One"
+    ],
+    [
+     3.805,
+     4.109,
+     "night,"
+    ],
+    [
+     4.46,
+     4.971,
+     "Charbel's"
+    ],
+    [
+     5.003,
+     5.276,
+     "lamp"
+    ],
+    [
+     5.294,
+     5.507,
+     "was"
+    ],
+    [
+     5.521,
+     5.853,
+     "empty."
+    ],
+    [
+     6.749,
+     6.88,
+     "He"
+    ],
+    [
+     6.889,
+     7.122,
+     "asked"
+    ],
+    [
+     7.136,
+     7.268,
      "a"
     ],
     [
-     6.149,
-     6.523,
-     "quiet"
+     7.276,
+     7.56,
+     "helper"
     ],
     [
-     6.547,
-     6.864,
-     "place,"
+     7.578,
+     7.709,
+     "to"
     ],
     [
-     7.2,
-     7.418,
-     "and"
+     7.718,
+     7.9,
+     "fill"
     ],
     [
-     7.432,
-     7.589,
-     "be"
+     7.911,
+     8.043,
+     "it"
     ],
     [
-     7.599,
-     7.756,
-     "all"
-    ],
-    [
-     7.766,
-     8.104,
-     "alone"
-    ],
-    [
-     8.126,
-     8.343,
+     8.051,
+     8.233,
      "with"
     ],
     [
-     8.357,
-     8.574,
-     "God"
+     8.245,
+     8.427,
+     "oil."
     ],
     [
-     8.588,
-     8.806,
-     "for"
+     9.167,
+     9.352,
+     "But"
     ],
     [
-     8.82,
-     9.037,
-     "one"
+     9.363,
+     9.497,
+     "the"
     ],
     [
-     9.051,
-     9.389,
-     "minute."
+     9.505,
+     9.792,
+     "helper"
     ],
     [
-     10.353,
-     10.741,
+     9.81,
+     10.046,
+     "filled"
+    ],
+    [
+     10.061,
+     10.195,
+     "it"
+    ],
+    [
+     10.203,
+     10.388,
+     "with"
+    ],
+    [
+     10.399,
+     10.635,
+     "water!"
+    ],
+    [
+     11.561,
+     11.703,
+     "Oh"
+    ],
+    [
+     11.712,
+     11.908,
+     "no!"
+    ],
+    [
+     12.979,
+     13.15,
+     "Would"
+    ],
+    [
+     13.161,
+     13.284,
+     "the"
+    ],
+    [
+     13.292,
+     13.511,
+     "lamp"
+    ],
+    [
+     13.525,
+     13.743,
+     "still"
+    ],
+    [
+     13.757,
+     13.975,
+     "light"
+    ],
+    [
+     13.989,
+     14.113,
+     "up?"
+    ]
+   ],
+   "dur": 14.321
+  },
+  "goodbye": {
+   "text": "You remembered so well! Saint Charbel's feast is in July. Tonight, find a quiet place, and be all alone with God for one minute. Saint Charbel, pray for us!",
+   "key": "qwen:men-saints|0.95|You remembered so well! Saint Charbel's feast is in July. Tonight, find a quiet place, and be all alone with God for one minute. Saint Charbel, pray for us!|{\"Charbel\": \"Sharbell\"}",
+   "words": [
+    [
+     0.454,
+     0.591,
+     "You"
+    ],
+    [
+     0.599,
+     1.053,
+     "remembered"
+    ],
+    [
+     1.082,
+     1.272,
+     "so"
+    ],
+    [
+     1.284,
+     1.474,
+     "well!"
+    ],
+    [
+     2.103,
+     2.441,
      "Saint"
     ],
     [
-     10.765,
-     11.291,
-     "Charbel,"
+     2.463,
+     2.982,
+     "Charbel's"
     ],
     [
-     11.775,
-     12.072,
-     "pray"
+     3.015,
+     3.293,
+     "feast"
     ],
     [
-     12.09,
-     12.323,
+     3.311,
+     3.468,
+     "is"
+    ],
+    [
+     3.478,
+     3.635,
+     "in"
+    ],
+    [
+     3.645,
+     4.043,
+     "July."
+    ],
+    [
+     4.906,
+     5.277,
+     "Tonight,"
+    ],
+    [
+     5.907,
+     6.225,
+     "find"
+    ],
+    [
+     6.245,
+     6.392,
+     "a"
+    ],
+    [
+     6.402,
+     6.776,
+     "quiet"
+    ],
+    [
+     6.8,
+     7.117,
+     "place,"
+    ],
+    [
+     7.453,
+     7.67,
+     "and"
+    ],
+    [
+     7.684,
+     7.841,
+     "be"
+    ],
+    [
+     7.851,
+     8.008,
+     "all"
+    ],
+    [
+     8.018,
+     8.357,
+     "alone"
+    ],
+    [
+     8.378,
+     8.596,
+     "with"
+    ],
+    [
+     8.61,
+     8.827,
+     "God"
+    ],
+    [
+     8.841,
+     9.058,
      "for"
     ],
     [
-     12.337,
-     12.505,
+     9.072,
+     9.29,
+     "one"
+    ],
+    [
+     9.304,
+     9.642,
+     "minute."
+    ],
+    [
+     10.606,
+     10.993,
+     "Saint"
+    ],
+    [
+     11.018,
+     11.544,
+     "Charbel,"
+    ],
+    [
+     12.028,
+     12.324,
+     "pray"
+    ],
+    [
+     12.343,
+     12.575,
+     "for"
+    ],
+    [
+     12.59,
+     12.758,
      "us!"
     ]
    ],
-   "dur": 12.634
+   "dur": 12.887
   }
  }
 }

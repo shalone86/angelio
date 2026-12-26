@@ -136,12 +136,12 @@ sections:
 
   - id: explain-2
     say: >-
-      Here is an old story about what happened next. One night, Charbel's lamp was empty. He asked a helper to fill it with oil. But the helper filled it with water! Oh no! Can a lamp shine with water?
+      Here is an old story about what happened next. One night, Charbel's lamp was empty. He asked a helper to fill it with oil. But the helper filled it with water! Oh no! Would the lamp still light up?
     cues:
       - { at: 0, camera: wide, abbot: { walk: abbot-in, speed: 2.6 }, cha-c: hands-back }
       - { at: He asked a, show: help-c, holds: { jug: help-c }, help-c: hold-out, cha-c: hold-out }
       - { at: But the helper, camera: near }
-      - { at: Oh no can, camera: lamp, cha-c: hands-back }
+      - { at: Oh no would, camera: lamp, cha-c: hands-back }
 
   - id: lamp-tap
     say: >-
@@ -273,7 +273,7 @@ sections:
 
   - id: goodbye
     say: >-
-      Great remembering! Saint Charbel's feast is in July. Tonight, find a quiet place, and be all alone with God for one minute. Saint Charbel, pray for us!
+      You remembered so well! Saint Charbel's feast is in July. Tonight, find a quiet place, and be all alone with God for one minute. Saint Charbel, pray for us!
     cues:
       - { at: 0, camera: wide, kid-1: stand, kid-2: stand, dad-t: hands-back, mom-t: hands-back }
       - { at: Tonight find a, mom-t: hold-wide }

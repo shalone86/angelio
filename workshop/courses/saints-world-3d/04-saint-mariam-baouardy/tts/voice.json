@@ -1,271 +1,6 @@
 {
  "speaker": "qwen:women-saints",
  "lines": {
-  "quote-1": {
-   "text": "If you would like to give me your heart, I will stay with you for ever.",
-   "key": "qwen:women-saints|0.855|If you would like to give me your heart, I will stay with you for ever.|[[\"If you would like to give me your heart, I will stay with you for ever.\", \"qwen:jesus\", 0.9]]",
-   "words": [
-    [
-     0.644,
-     0.798,
-     "If"
-    ],
-    [
-     0.808,
-     0.962,
-     "you"
-    ],
-    [
-     0.972,
-     1.186,
-     "would"
-    ],
-    [
-     1.2,
-     1.473,
-     "like"
-    ],
-    [
-     1.49,
-     1.645,
-     "to"
-    ],
-    [
-     1.655,
-     1.869,
-     "give"
-    ],
-    [
-     1.882,
-     2.037,
-     "me"
-    ],
-    [
-     2.046,
-     2.26,
-     "your"
-    ],
-    [
-     2.274,
-     2.547,
-     "heart,"
-    ],
-    [
-     3.128,
-     3.294,
-     "I"
-    ],
-    [
-     3.305,
-     3.536,
-     "will"
-    ],
-    [
-     3.551,
-     3.846,
-     "stay"
-    ],
-    [
-     3.865,
-     4.096,
-     "with"
-    ],
-    [
-     4.11,
-     4.277,
-     "you"
-    ],
-    [
-     4.288,
-     4.519,
-     "for"
-    ],
-    [
-     4.533,
-     4.764,
-     "ever."
-    ]
-   ],
-   "dur": 5.148
-  },
-  "quote-2": {
-   "text": "If you think to do good for your brother, God will think of you.",
-   "key": "qwen:women-saints|0.855|If you think to do good for your brother, God will think of you.|[[\"If you think to do good for your brother, God will think of you.\", \"qwen:saint-martha\", 0.92]]",
-   "words": [
-    [
-     0.651,
-     0.829,
-     "If"
-    ],
-    [
-     0.84,
-     1.018,
-     "you"
-    ],
-    [
-     1.029,
-     1.343,
-     "think"
-    ],
-    [
-     1.363,
-     1.541,
-     "to"
-    ],
-    [
-     1.552,
-     1.73,
-     "do"
-    ],
-    [
-     1.741,
-     1.987,
-     "good"
-    ],
-    [
-     2.003,
-     2.249,
-     "for"
-    ],
-    [
-     2.264,
-     2.51,
-     "your"
-    ],
-    [
-     2.526,
-     2.908,
-     "brother,"
-    ],
-    [
-     3.209,
-     3.45,
-     "God"
-    ],
-    [
-     3.466,
-     3.707,
-     "will"
-    ],
-    [
-     3.722,
-     4.03,
-     "think"
-    ],
-    [
-     4.05,
-     4.224,
-     "of"
-    ],
-    [
-     4.235,
-     4.409,
-     "you."
-    ]
-   ],
-   "dur": 4.558
-  },
-  "build-tap": {
-   "text": "Tap the stones to build the house!",
-   "key": "qwen:women-saints|0.95|Tap the stones to build the house!",
-   "words": [
-    [
-     0.45,
-     0.689,
-     "Tap"
-    ],
-    [
-     0.704,
-     0.877,
-     "the"
-    ],
-    [
-     0.888,
-     1.328,
-     "stones"
-    ],
-    [
-     1.356,
-     1.529,
-     "to"
-    ],
-    [
-     1.54,
-     1.846,
-     "build"
-    ],
-    [
-     1.865,
-     2.038,
-     "the"
-    ],
-    [
-     2.049,
-     2.355,
-     "house!"
-    ]
-   ],
-   "dur": 2.484
-  },
-  "quote-3": {
-   "text": "Holy Spirit, inspire me.",
-   "key": "qwen:women-saints|0.855|Holy Spirit, inspire me.|[[\"Holy Spirit, inspire me.\", \"qwen:saint-martha\", 0.92]]",
-   "words": [
-    [
-     0.477,
-     0.894,
-     "Holy"
-    ],
-    [
-     0.92,
-     1.412,
-     "Spirit,"
-    ],
-    [
-     1.443,
-     2.009,
-     "inspire"
-    ],
-    [
-     2.045,
-     2.239,
-     "me."
-    ]
-   ],
-   "dur": 2.529
-  },
-  "remember": {
-   "text": "Let's remember! Five quick questions.",
-   "key": "qwen:women-saints|0.95|Let's remember! Five quick questions.",
-   "words": [
-    [
-     0.421,
-     0.709,
-     "Let's"
-    ],
-    [
-     0.728,
-     1.203,
-     "remember!"
-    ],
-    [
-     2.118,
-     2.491,
-     "Five"
-    ],
-    [
-     2.515,
-     2.888,
-     "quick"
-    ],
-    [
-     2.911,
-     3.689,
-     "questions."
-    ]
-   ],
-   "dur": 3.874
-  },
   "lead-1": {
    "text": "Long ago, around the year 1850, in a village near Nazareth, there lived a little girl named Mariam. Her mother and her father had died, so she lived with her uncle and her aunt. Mariam had two little birds, and she loved them very much.",
    "key": "qwen:women-saints|0.95|Long ago, around the year 1850, in a village near Nazareth, there lived a little girl named Mariam. Her mother and her father had died, so she lived with her uncle and her aunt. Mariam had two little birds, and she loved them very much.|{\"Mariam\": \"Mahreeam\"}",
@@ -644,6 +379,93 @@
     ]
    ],
    "dur": 13.055
+  },
+  "quote-1": {
+   "text": "If you would like to give me your heart, I will stay with you for ever.",
+   "key": "qwen:women-saints|0.855|If you would like to give me your heart, I will stay with you for ever.|[[\"If you would like to give me your heart, I will stay with you for ever.\", \"qwen:jesus\", 0.9]]",
+   "words": [
+    [
+     0.644,
+     0.798,
+     "If"
+    ],
+    [
+     0.808,
+     0.962,
+     "you"
+    ],
+    [
+     0.972,
+     1.186,
+     "would"
+    ],
+    [
+     1.2,
+     1.473,
+     "like"
+    ],
+    [
+     1.49,
+     1.645,
+     "to"
+    ],
+    [
+     1.655,
+     1.869,
+     "give"
+    ],
+    [
+     1.882,
+     2.037,
+     "me"
+    ],
+    [
+     2.046,
+     2.26,
+     "your"
+    ],
+    [
+     2.274,
+     2.547,
+     "heart,"
+    ],
+    [
+     3.128,
+     3.294,
+     "I"
+    ],
+    [
+     3.305,
+     3.536,
+     "will"
+    ],
+    [
+     3.551,
+     3.846,
+     "stay"
+    ],
+    [
+     3.865,
+     4.096,
+     "with"
+    ],
+    [
+     4.11,
+     4.277,
+     "you"
+    ],
+    [
+     4.288,
+     4.519,
+     "for"
+    ],
+    [
+     4.533,
+     4.764,
+     "ever."
+    ]
+   ],
+   "dur": 5.148
   },
   "heart-q": {
    "text": "What did Mariam hear in her heart? I will buy you a horse, i will stay with you for ever, or you must run away?",
@@ -1871,6 +1693,83 @@
    ],
    "dur": 15.119
   },
+  "quote-2": {
+   "text": "If you think to do good for your brother, God will think of you.",
+   "key": "qwen:women-saints|0.855|If you think to do good for your brother, God will think of you.|[[\"If you think to do good for your brother, God will think of you.\", \"qwen:saint-martha\", 0.92]]",
+   "words": [
+    [
+     0.651,
+     0.829,
+     "If"
+    ],
+    [
+     0.84,
+     1.018,
+     "you"
+    ],
+    [
+     1.029,
+     1.343,
+     "think"
+    ],
+    [
+     1.363,
+     1.541,
+     "to"
+    ],
+    [
+     1.552,
+     1.73,
+     "do"
+    ],
+    [
+     1.741,
+     1.987,
+     "good"
+    ],
+    [
+     2.003,
+     2.249,
+     "for"
+    ],
+    [
+     2.264,
+     2.51,
+     "your"
+    ],
+    [
+     2.526,
+     2.908,
+     "brother,"
+    ],
+    [
+     3.209,
+     3.45,
+     "God"
+    ],
+    [
+     3.466,
+     3.707,
+     "will"
+    ],
+    [
+     3.722,
+     4.03,
+     "think"
+    ],
+    [
+     4.05,
+     4.224,
+     "of"
+    ],
+    [
+     4.235,
+     4.409,
+     "you."
+    ]
+   ],
+   "dur": 4.558
+  },
   "nothing-q": {
    "text": "What did Sister Mariam call herself? The great queen, the big boss, or the little nothing?",
    "key": "qwen:women-saints|0.95|What did Sister Mariam call herself? The great queen, the big boss, or the little nothing?|{\"Mariam\": \"Mahreeam\"}",
@@ -2212,87 +2111,47 @@
    ],
    "dur": 15.75
   },
-  "build-tap-recap": {
-   "text": "True or false? Sister Mariam helped to build a house for the sisters in Bethlehem.",
-   "key": "qwen:women-saints|0.95|True or false? Sister Mariam helped to build a house for the sisters in Bethlehem.|{\"Mariam\": \"Mahreeam\"}",
+  "build-tap": {
+   "text": "Tap the stones to build the house!",
+   "key": "qwen:women-saints|0.95|Tap the stones to build the house!",
    "words": [
     [
-     0.617,
-     0.947,
-     "True"
+     0.45,
+     0.689,
+     "Tap"
     ],
     [
-     0.968,
-     1.206,
-     "or"
-    ],
-    [
-     1.222,
-     1.643,
-     "false?"
-    ],
-    [
-     2.773,
-     3.089,
-     "Sister"
-    ],
-    [
-     3.109,
-     3.481,
-     "Mariam"
-    ],
-    [
-     3.505,
-     3.821,
-     "helped"
-    ],
-    [
-     3.841,
-     3.987,
-     "to"
-    ],
-    [
-     3.997,
-     4.256,
-     "build"
-    ],
-    [
-     4.273,
-     4.419,
-     "a"
-    ],
-    [
-     4.428,
-     4.688,
-     "house"
-    ],
-    [
-     4.704,
-     4.907,
-     "for"
-    ],
-    [
-     4.92,
-     5.067,
+     0.704,
+     0.877,
      "the"
     ],
     [
-     5.076,
-     5.448,
-     "sisters"
+     0.888,
+     1.328,
+     "stones"
     ],
     [
-     5.472,
-     5.618,
-     "in"
+     1.356,
+     1.529,
+     "to"
     ],
     [
-     5.628,
-     6.112,
-     "Bethlehem."
+     1.54,
+     1.846,
+     "build"
+    ],
+    [
+     1.865,
+     2.038,
+     "the"
+    ],
+    [
+     2.049,
+     2.355,
+     "house!"
     ]
    ],
-   "dur": 6.316
+   "dur": 2.484
   },
   "explain-4": {
    "text": "Look how tall it is! One very hot day, Sister Mariam carried drinks to the builders. She fell down the stairs, and she broke her arm. She got very sick, and in a few days, she died. She was only thirty-two.",
@@ -2683,6 +2542,33 @@
    ],
    "dur": 15.962
   },
+  "quote-3": {
+   "text": "Holy Spirit, inspire me.",
+   "key": "qwen:women-saints|0.855|Holy Spirit, inspire me.|[[\"Holy Spirit, inspire me.\", \"qwen:saint-martha\", 0.92]]",
+   "words": [
+    [
+     0.477,
+     0.894,
+     "Holy"
+    ],
+    [
+     0.92,
+     1.412,
+     "Spirit,"
+    ],
+    [
+     1.443,
+     2.009,
+     "inspire"
+    ],
+    [
+     2.045,
+     2.239,
+     "me."
+    ]
+   ],
+   "dur": 2.529
+  },
   "city-q": {
    "text": "Where did Sister Mariam help build a house? In Bethlehem, in London, or on the moon?",
    "key": "qwen:women-saints|0.95|Where did Sister Mariam help build a house? In Bethlehem, in London, or on the moon?|{\"Mariam\": \"Mahreeam\"}",
@@ -2857,6 +2743,38 @@
    ],
    "dur": 7.158
   },
+  "remember": {
+   "text": "Let's remember! Five quick questions.",
+   "key": "qwen:women-saints|0.95|Let's remember! Five quick questions.",
+   "words": [
+    [
+     0.421,
+     0.709,
+     "Let's"
+    ],
+    [
+     0.728,
+     1.203,
+     "remember!"
+    ],
+    [
+     2.118,
+     2.491,
+     "Five"
+    ],
+    [
+     2.515,
+     2.888,
+     "quick"
+    ],
+    [
+     2.911,
+     3.689,
+     "questions."
+    ]
+   ],
+   "dur": 3.874
+  },
   "goodbye": {
    "text": "Great remembering! Saint Mariam's feast is August 26. Today, do something good for somebody, and give Jesus your heart! Saint Mariam, pray for us!",
    "key": "qwen:women-saints|0.95|Great remembering! Saint Mariam's feast is August 26. Today, do something good for somebody, and give Jesus your heart! Saint Mariam, pray for us!|{\"August 26\": \"August twenty-sixth\", \"Mariam\": \"Mahreeam\"}",
@@ -2983,6 +2901,88 @@
     ]
    ],
    "dur": 13.645
+  },
+  "build-tap-recap": {
+   "text": "True or false? In Bethlehem, Sister Mariam helped to build a house for the sisters.",
+   "key": "qwen:women-saints|0.95|True or false? In Bethlehem, Sister Mariam helped to build a house for the sisters.|{\"Mariam\": \"Mahreeam\"}",
+   "words": [
+    [
+     0.617,
+     0.947,
+     "True"
+    ],
+    [
+     0.968,
+     1.206,
+     "or"
+    ],
+    [
+     1.222,
+     1.643,
+     "false?"
+    ],
+    [
+     2.821,
+     3.022,
+     "In"
+    ],
+    [
+     3.035,
+     3.7,
+     "Bethlehem,"
+    ],
+    [
+     4.127,
+     4.47,
+     "Sister"
+    ],
+    [
+     4.492,
+     4.896,
+     "Mariam"
+    ],
+    [
+     4.922,
+     5.265,
+     "helped"
+    ],
+    [
+     5.287,
+     5.446,
+     "to"
+    ],
+    [
+     5.456,
+     5.738,
+     "build"
+    ],
+    [
+     5.756,
+     5.915,
+     "a"
+    ],
+    [
+     5.925,
+     6.207,
+     "house"
+    ],
+    [
+     6.225,
+     6.446,
+     "for"
+    ],
+    [
+     6.46,
+     6.619,
+     "the"
+    ],
+    [
+     6.629,
+     7.033,
+     "sisters."
+    ]
+   ],
+   "dur": 7.327
   }
  }
 }
