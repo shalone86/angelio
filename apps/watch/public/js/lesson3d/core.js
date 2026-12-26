@@ -683,10 +683,10 @@
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
     }
 
-    // How far each person goes up to stand on the ground, not in it (footing). Off for one place: `footing: false` in its stage.
+    // How far each person goes up to stand on the ground, not in it (footing). On with `footing: true` in a stage: Which Way, Lord? has it; the lessons get it once each kind of place has been looked at (scripts/feet-check.mjs lists what it changes).
     const lands = new Map(), liftOf = (name, a, s) => {
       const away_ = a.place ? away[a.place] : null, spec = away_ ? away_.spec : lesson.stage, sc = away_ ? away_.scene : scene;
-      if (tl.loop || spec.footing === false || a.spec.lie || a.spec.rides || a.spec.footing === false || a.group.parent !== sc || /lying|asleep/.test(a.spec.figure || "") || /^(sit|lie)/.test(s.pose || "")) return 0;
+      if (tl.loop || (spec.footing ?? lesson.stage.footing) !== true || a.spec.lie || a.spec.rides || a.spec.footing === false || a.group.parent !== sc || /lying|asleep/.test(a.spec.figure || "") || /^(sit|lie)/.test(s.pose || "")) return 0;
       let land = lands.get(sc); const x = s.pos[0], z = s.pos[2];
       if (!land || x < land.area[0] + 0.4 || x > land.area[1] - 0.4 || z < land.area[2] + 0.4 || z > land.area[3] - 0.4) {
         const M = a.marks, used = [], cues = [...tl.cues]; for (const b of Object.values(cast)) if (b.place === a.place) { if (M[b.spec.mark]) used.push(M[b.spec.mark].pos); }
