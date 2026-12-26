@@ -31,145 +31,145 @@ thumb:
   zoom: 1.3
   hero:
     - { figure: martyr-libya-short-idle, size: 1.6, pos: [0, 0, 0.25], look: { shoes: "#4a3020", hair: "#17110d", eyes: "#2a1a10", skin: "#5a3820" } }
-    - { figure: martyr-libya-beard-idle, size: 1.6, pos: [-1.45, 0, -0.15], face: 0.2, look: { shoes: "#4a3020", hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
-    - { figure: martyr-libya-idle, size: 1.6, pos: [1.45, 0, -0.15], face: -0.2, look: { shoes: "#4a3020", hair: "#241812", eyes: "#2a1a10", skin: "#b88858" } }
+    - { tattoo: true, figure: martyr-libya-beard-idle, size: 1.6, pos: [-1.45, 0, -0.15], face: 0.2, look: { shoes: "#4a3020", hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+    - { tattoo: true, figure: martyr-libya-idle, size: 1.6, pos: [1.45, 0, -0.15], face: -0.2, look: { shoes: "#4a3020", hair: "#241812", eyes: "#2a1a10", skin: "#b88858" } }
 stage:
   set: copt-village
   cast:
-    hany-v: { body: man, figure: man-idle, mark: hany, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
-    sameh-v: { body: man-beard, figure: man-beard-idle, mark: sameh, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
-    bishoy-v: { body: man, figure: man-idle, mark: bishoy, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
-    samuel-v: { body: man, figure: man-short-idle, mark: samuel, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
-    mom-v: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#3f7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
-    girl-v: { body: child-girl, figure: child-girl-idle, mark: girl, recolor: { "#3399cc": "#c08a60" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a60", dress: "#c84a5a", shoes: "#5a3b26" } }
-    dad-v: { body: old-man, figure: old-man-idle, mark: dad, look: { eyes: "#2a1a10", skin: "#b88858", shirt: "#7a8a9a", belt: "#4a3020", shoes: "#5a4030" } }
+    hany-v: { tattoo: true, body: man, figure: man-idle, mark: hany, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+    sameh-v: { tattoo: true, body: man-beard, figure: man-beard-idle, mark: sameh, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
+    bishoy-v: { tattoo: true, body: man, figure: man-idle, mark: bishoy, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
+    samuel-v: { tattoo: true, body: man, figure: man-short-idle, mark: samuel, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
+    mom-v: { tattoo: true, body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#3f7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    girl-v: { tattoo: true, body: child-girl, figure: child-girl-idle, mark: girl, recolor: { "#3399cc": "#c08a60" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a60", dress: "#c84a5a", shoes: "#5a3b26" } }
+    dad-v: { tattoo: true, body: old-man, figure: old-man-idle, mark: dad, look: { eyes: "#2a1a10", skin: "#b88858", shirt: "#7a8a9a", belt: "#4a3020", shoes: "#5a4030" } }
   away:
     site:
       set: libya-site
       cast:
-        w-1: { body: man, figure: man-idle, mark: w1, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
-        w-2: { body: man-beard, figure: man-beard-idle, mark: w2, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
-        w-3: { body: man, figure: man-idle, mark: w3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
-        w-4: { body: man, figure: man-short-idle, mark: w4, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
-        w-5: { body: man-beard, figure: man-beard-idle, mark: w5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
-        w-6: { body: man, figure: man-idle, mark: w6, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        w-1: { tattoo: true, body: man, figure: man-idle, mark: w1, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        w-2: { tattoo: true, body: man-beard, figure: man-beard-idle, mark: w2, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        w-3: { tattoo: true, body: man, figure: man-idle, mark: w3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        w-4: { tattoo: true, body: man, figure: man-short-idle, mark: w4, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
+        w-5: { tattoo: true, body: man-beard, figure: man-beard-idle, mark: w5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
+        w-6: { tattoo: true, body: man, figure: man-idle, mark: w6, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
       props:
         crane: { kit: site-crane, mark: crane }
     room:
       set: workers-room
       cast:
-        s-1: { body: man, figure: man-idle, mark: s1, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
-        s-2: { body: man-beard, figure: man-beard-idle, mark: s2, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
-        s-3: { body: man, figure: man-idle, mark: s3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
-        s-4: { body: man, figure: man-short-idle, mark: s4, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
-        s-5: { body: man-beard, figure: man-beard-idle, mark: s5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
-        s-6: { body: man, figure: man-idle, mark: s6, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
-        s-7: { body: man, figure: man-short-idle, mark: s7, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        s-1: { tattoo: true, body: man, figure: man-idle, mark: s1, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        s-2: { tattoo: true, body: man-beard, figure: man-beard-idle, mark: s2, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        s-3: { tattoo: true, body: man, figure: man-idle, mark: s3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        s-4: { tattoo: true, body: man, figure: man-short-idle, mark: s4, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
+        s-5: { tattoo: true, body: man-beard, figure: man-beard-idle, mark: s5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
+        s-6: { tattoo: true, body: man, figure: man-idle, mark: s6, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        s-7: { tattoo: true, body: man, figure: man-short-idle, mark: s7, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab0", belt: "#4a3020", shoes: "#5a4030" } }
       props:
         notes: { kit: song-notes, mark: notes, wide: 2.4, hidden: true }
     taken:
       set: libya-site
       steps: true
       cast:
-        t-1: { body: man, figure: man-idle, mark: r1, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-2: { body: man-beard, figure: man-beard-idle, mark: r2, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
-        t-3: { body: man, figure: man-idle, mark: r3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-4: { body: man, figure: man-short-idle, mark: r4, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-5: { body: man-beard, figure: man-beard-idle, mark: r5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-6: { body: man, figure: man-idle, mark: r6, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-7: { body: man, figure: man-short-idle, mark: r7, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab0", belt: "#4a3020", shoes: "#5a4030" } }
-        t-8: { body: man-beard, figure: man-beard-idle, mark: r8, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-9: { body: man, figure: man-idle, mark: r9, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        t-1: { tattoo: true, body: man, figure: man-idle, mark: r1, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-2: { tattoo: true, body: man-beard, figure: man-beard-idle, mark: r2, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        t-3: { tattoo: true, body: man, figure: man-idle, mark: r3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-4: { tattoo: true, body: man, figure: man-short-idle, mark: r4, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-5: { tattoo: true, body: man-beard, figure: man-beard-idle, mark: r5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-6: { tattoo: true, body: man, figure: man-idle, mark: r6, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-7: { tattoo: true, body: man, figure: man-short-idle, mark: r7, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        t-8: { tattoo: true, body: man-beard, figure: man-beard-idle, mark: r8, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-9: { tattoo: true, body: man, figure: man-idle, mark: r9, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
         matthew-t: { body: man, figure: man-short-idle, mark: r10, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5a3820", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-11: { body: man, figure: man-idle, mark: r11, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-12: { body: man, figure: man-idle, mark: r12, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-13: { body: man, figure: man-short-idle, mark: r13, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-14: { body: man-beard, figure: man-beard-idle, mark: r14, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab0", belt: "#4a3020", shoes: "#5a4030" } }
-        t-15: { body: man, figure: man-idle, mark: r15, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-16: { body: man, figure: man-short-idle, mark: r16, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
-        t-17: { body: man-beard, figure: man-beard-idle, mark: r17, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-18: { body: man, figure: man-idle, mark: r18, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-19: { body: man, figure: man-short-idle, mark: r19, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-20: { body: man-beard, figure: man-beard-idle, mark: r20, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
-        t-21: { body: man, figure: man-idle, mark: r21, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        t-11: { tattoo: true, body: man, figure: man-idle, mark: r11, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-12: { tattoo: true, body: man, figure: man-idle, mark: r12, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-13: { tattoo: true, body: man, figure: man-short-idle, mark: r13, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-14: { tattoo: true, body: man-beard, figure: man-beard-idle, mark: r14, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        t-15: { tattoo: true, body: man, figure: man-idle, mark: r15, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-16: { tattoo: true, body: man, figure: man-short-idle, mark: r16, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        t-17: { tattoo: true, body: man-beard, figure: man-beard-idle, mark: r17, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-18: { tattoo: true, body: man, figure: man-idle, mark: r18, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-19: { tattoo: true, body: man, figure: man-short-idle, mark: r19, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-20: { tattoo: true, body: man-beard, figure: man-beard-idle, mark: r20, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-21: { tattoo: true, body: man, figure: man-idle, mark: r21, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab0", belt: "#4a3020", shoes: "#5a4030" } }
         g-1: { body: man-beard, figure: man-beard-idle, mark: g1-in, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#c89a70", shirt: "#26262c", belt: "#17171c", shoes: "#1a1a1e" } }
         g-2: { body: man-beard, figure: man-beard-idle, mark: g2-in, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b88858", shirt: "#26262c", belt: "#17171c", shoes: "#1a1a1e" } }
     shore:
       set: libya-shore
       cast:
-        m-1: { body: man, figure: martyr-libya-idle, mark: r1, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
-        m-2: { body: man-beard, figure: martyr-libya-beard-idle, mark: r2, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
-        friends-m: { body: man, figure: martyr-libya-idle, mark: r3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shoes: "#4a3020" } }
-        m-4: { body: man, figure: martyr-libya-short-idle, mark: r4, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
-        m-5: { body: man-beard, figure: martyr-libya-beard-idle, mark: r5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
-        m-6: { body: man, figure: martyr-libya-idle, mark: r6, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
-        m-7: { body: man, figure: martyr-libya-short-idle, mark: r7, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
-        m-8: { body: man-beard, figure: martyr-libya-beard-idle, mark: r8, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
-        m-9: { body: man, figure: martyr-libya-idle, mark: r9, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
+        m-1: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r1, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
+        m-2: { tattoo: true, body: man-beard, figure: martyr-libya-beard-idle, mark: r2, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
+        friends-m: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shoes: "#4a3020" } }
+        m-4: { tattoo: true, body: man, figure: martyr-libya-short-idle, mark: r4, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
+        m-5: { tattoo: true, body: man-beard, figure: martyr-libya-beard-idle, mark: r5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
+        m-6: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r6, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
+        m-7: { tattoo: true, body: man, figure: martyr-libya-short-idle, mark: r7, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
+        m-8: { tattoo: true, body: man-beard, figure: martyr-libya-beard-idle, mark: r8, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
+        m-9: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r9, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
         m-10: { body: man, figure: martyr-libya-short-idle, mark: r10, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5a3820", shoes: "#4a3020" } }
-        m-11: { body: man, figure: martyr-libya-idle, mark: r11, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
-        m-12: { body: man, figure: martyr-libya-idle, mark: r12, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
-        m-13: { body: man, figure: martyr-libya-short-idle, mark: r13, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
-        m-14: { body: man-beard, figure: martyr-libya-beard-idle, mark: r14, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
-        m-15: { body: man, figure: martyr-libya-idle, mark: r15, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
-        m-16: { body: man, figure: martyr-libya-short-idle, mark: r16, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
-        m-17: { body: man-beard, figure: martyr-libya-beard-idle, mark: r17, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c08a5c", shoes: "#4a3020" } }
-        m-18: { body: man, figure: martyr-libya-idle, mark: r18, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
-        m-19: { body: man, figure: martyr-libya-short-idle, mark: r19, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
-        m-20: { body: man-beard, figure: martyr-libya-beard-idle, mark: r20, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
-        m-21: { body: man, figure: martyr-libya-idle, mark: r21, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
+        m-11: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r11, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
+        m-12: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r12, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
+        m-13: { tattoo: true, body: man, figure: martyr-libya-short-idle, mark: r13, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
+        m-14: { tattoo: true, body: man-beard, figure: martyr-libya-beard-idle, mark: r14, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
+        m-15: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r15, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
+        m-16: { tattoo: true, body: man, figure: martyr-libya-short-idle, mark: r16, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
+        m-17: { tattoo: true, body: man-beard, figure: martyr-libya-beard-idle, mark: r17, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c08a5c", shoes: "#4a3020" } }
+        m-18: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r18, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
+        m-19: { tattoo: true, body: man, figure: martyr-libya-short-idle, mark: r19, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
+        m-20: { tattoo: true, body: man-beard, figure: martyr-libya-beard-idle, mark: r20, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
+        m-21: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r21, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
       props:
         crowns: { kit: crowns-21, mark: crowns }
     family:
       set: martyrs-church
       cast:
-        father-h: { body: old-man, figure: old-man-idle, mark: say, look: { eyes: "#2a1a10", skin: "#b88858", shirt: "#7a8a9a", belt: "#4a3020", shoes: "#5a4030" } }
-        mother-h: { body: woman, figure: woman-veil-idle, mark: by, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#3f7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        father-h: { tattoo: true, body: old-man, figure: old-man-idle, mark: say, look: { eyes: "#2a1a10", skin: "#b88858", shirt: "#7a8a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        mother-h: { tattoo: true, body: woman, figure: woman-veil-idle, mark: by, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#3f7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
     heaven:
       set: heaven-21
       cast:
         jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        h-1: { body: man, figure: martyr-libya-idle, mark: r1, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
-        h-2: { body: man-beard, figure: martyr-libya-beard-idle, mark: r2, halo: add, pose: pray-standing, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
-        h-3: { body: man, figure: martyr-libya-idle, mark: r3, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shoes: "#4a3020" } }
-        h-4: { body: man, figure: martyr-libya-short-idle, mark: r4, halo: add, pose: pray-standing, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
-        h-5: { body: man-beard, figure: martyr-libya-beard-idle, mark: r5, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
-        h-6: { body: man, figure: martyr-libya-idle, mark: r6, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
-        h-7: { body: man, figure: martyr-libya-short-idle, mark: r7, halo: add, pose: pray-standing, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
-        h-8: { body: man-beard, figure: martyr-libya-beard-idle, mark: r8, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
-        h-9: { body: man, figure: martyr-libya-idle, mark: r9, halo: add, pose: pray-standing, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
+        h-1: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r1, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
+        h-2: { tattoo: true, body: man-beard, figure: martyr-libya-beard-idle, mark: r2, halo: add, pose: pray-standing, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
+        h-3: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r3, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shoes: "#4a3020" } }
+        h-4: { tattoo: true, body: man, figure: martyr-libya-short-idle, mark: r4, halo: add, pose: pray-standing, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
+        h-5: { tattoo: true, body: man-beard, figure: martyr-libya-beard-idle, mark: r5, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
+        h-6: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r6, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
+        h-7: { tattoo: true, body: man, figure: martyr-libya-short-idle, mark: r7, halo: add, pose: pray-standing, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
+        h-8: { tattoo: true, body: man-beard, figure: martyr-libya-beard-idle, mark: r8, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
+        h-9: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r9, halo: add, pose: pray-standing, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
         h-10: { body: man, figure: martyr-libya-short-idle, mark: r10, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5a3820", shoes: "#4a3020" } }
-        h-11: { body: man, figure: martyr-libya-idle, mark: r11, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
-        h-12: { body: man, figure: martyr-libya-idle, mark: r12, halo: add, pose: pray-standing, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
-        h-13: { body: man, figure: martyr-libya-short-idle, mark: r13, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
-        h-14: { body: man-beard, figure: martyr-libya-beard-idle, mark: r14, halo: add, pose: pray-standing, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
-        h-15: { body: man, figure: martyr-libya-idle, mark: r15, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
-        h-16: { body: man, figure: martyr-libya-short-idle, mark: r16, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
-        h-17: { body: man-beard, figure: martyr-libya-beard-idle, mark: r17, halo: add, pose: pray-standing, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c08a5c", shoes: "#4a3020" } }
-        h-18: { body: man, figure: martyr-libya-idle, mark: r18, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
-        h-19: { body: man, figure: martyr-libya-short-idle, mark: r19, halo: add, pose: pray-standing, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
-        h-20: { body: man-beard, figure: martyr-libya-beard-idle, mark: r20, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
-        h-21: { body: man, figure: martyr-libya-idle, mark: r21, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
+        h-11: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r11, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
+        h-12: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r12, halo: add, pose: pray-standing, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
+        h-13: { tattoo: true, body: man, figure: martyr-libya-short-idle, mark: r13, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
+        h-14: { tattoo: true, body: man-beard, figure: martyr-libya-beard-idle, mark: r14, halo: add, pose: pray-standing, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
+        h-15: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r15, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
+        h-16: { tattoo: true, body: man, figure: martyr-libya-short-idle, mark: r16, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
+        h-17: { tattoo: true, body: man-beard, figure: martyr-libya-beard-idle, mark: r17, halo: add, pose: pray-standing, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c08a5c", shoes: "#4a3020" } }
+        h-18: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r18, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
+        h-19: { tattoo: true, body: man, figure: martyr-libya-short-idle, mark: r19, halo: add, pose: pray-standing, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
+        h-20: { tattoo: true, body: man-beard, figure: martyr-libya-beard-idle, mark: r20, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
+        h-21: { tattoo: true, body: man, figure: martyr-libya-idle, mark: r21, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
     feast:
       set: martyrs-church
       cast:
-        priest-f: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: priest, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#c89060" } }
-        mother-f: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#3f7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
-        father-f: { body: old-man, figure: old-man-idle, mark: dad, look: { eyes: "#2a1a10", skin: "#b88858", shirt: "#7a8a9a", belt: "#4a3020", shoes: "#5a4030" } }
-        boy-f: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#c08a60" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a60", shirt: "#3f7ab8", shoes: "#5a3b26" } }
-        girl-f: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#c84a5a", shoes: "#5a3b26" } }
-        man-f: { body: man, figure: man-idle, mark: p1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4c", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
-        lady-f: { body: woman, figure: woman-veil-idle, mark: p2, recolor: { "#f4efe6": "#e0a83a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a86a40", dress: "#8a4a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        priest-f: { tattoo: true, body: man-beard, figure: monk-orthodox-klobuk-idle, mark: priest, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#c89060" } }
+        mother-f: { tattoo: true, body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#3f7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        father-f: { tattoo: true, body: old-man, figure: old-man-idle, mark: dad, look: { eyes: "#2a1a10", skin: "#b88858", shirt: "#7a8a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        boy-f: { tattoo: true, body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#c08a60" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a60", shirt: "#3f7ab8", shoes: "#5a3b26" } }
+        girl-f: { tattoo: true, body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#c84a5a", shoes: "#5a3b26" } }
+        man-f: { tattoo: true, body: man, figure: man-idle, mark: p1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4c", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        lady-f: { tattoo: true, body: woman, figure: woman-veil-idle, mark: p2, recolor: { "#f4efe6": "#e0a83a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a86a40", dress: "#8a4a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
       props:
         notes-f: { kit: song-notes, mark: notes, wide: 2.6, hidden: true }
     today:
       set: martyrs-church
       cast:
-        kid-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#c08a60" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a60", shirt: "#e0a83a", shoes: "#5a3b26" } }
-        kid-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#8a5ab0", shoes: "#5a3b26" } }
-        mom-t: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#8ab4c8" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#7a4a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
-        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4c", shirt: "#4a8a6a", belt: "#4a3020", shoes: "#5a4030" } }
-        pri-t: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: priest, look: { hair: "#6a5a4e", eyes: "#2a1a10", skin: "#c89060" } }
+        kid-1: { tattoo: true, body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#c08a60" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a60", shirt: "#e0a83a", shoes: "#5a3b26" } }
+        kid-2: { tattoo: true, body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#8a5ab0", shoes: "#5a3b26" } }
+        mom-t: { tattoo: true, body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#8ab4c8" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#7a4a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        dad-t: { tattoo: true, body: man, figure: man-idle, mark: dad, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4c", shirt: "#4a8a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        pri-t: { tattoo: true, body: man-beard, figure: monk-orthodox-klobuk-idle, mark: priest, look: { hair: "#6a5a4e", eyes: "#2a1a10", skin: "#c89060" } }
 
 sections:
   - id: title
@@ -237,7 +237,7 @@ sections:
   # 2. Twenty and one
   - id: lead-2
     say: >-
-      They sang and prayed! But then, there was a war in Libya. In the year 2015, men from a group called ISIS came, and they took the friends away. They wanted everyone to stop being Christian. They took twenty Coptic men, and one more man. His name was Matthew, and he came from another country in Africa.
+      They sang and prayed! But then, there was a war in Libya. In the year 2015, men from a group called ISIS came, and they took the friends away. The men of ISIS were Muslims. Muslims pray to one God, but they don't believe that Jesus is God. Many other Muslims said that ISIS was very wrong. But ISIS wanted every Christian to leave Jesus. They took twenty Coptic men, and one more man. His name was Matthew, and he came from another country in Africa.
     cues:
       - { at: 0, camera: wide, holds: { bible: none }, s-1: pray-standing, s-2: pray-standing, s-3: pray-standing, s-4: pray-standing, s-5: pray-standing, s-6: pray-standing, s-7: pray-standing }
       - { at: But then there, go: taken, camera: group, t-1: { pose: stand, eyes: sad }, t-2: { pose: stand, eyes: sad }, t-3: { pose: stand, eyes: sad }, t-4: { pose: stand, eyes: sad }, t-5: { pose: stand, eyes: sad }, t-6: { pose: stand, eyes: sad }, t-7: { pose: stand, eyes: sad }, t-8: { pose: stand, eyes: sad }, t-9: { pose: stand, eyes: sad }, matthew-t: { pose: stand, eyes: sad }, t-11: { pose: stand, eyes: sad }, t-12: { pose: stand, eyes: sad }, t-13: { pose: stand, eyes: sad }, t-14: { pose: stand, eyes: sad }, t-15: { pose: stand, eyes: sad }, t-16: { pose: stand, eyes: sad }, t-17: { pose: stand, eyes: sad }, t-18: { pose: stand, eyes: sad }, t-19: { pose: stand, eyes: sad }, t-20: { pose: stand, eyes: sad }, t-21: { pose: stand, eyes: sad } }
@@ -326,7 +326,7 @@ sections:
   - id: quote-3
     say: >-
       Why shouldn't I forgive? The Lord forgives us every second
-    voices: { "Why shouldn": father }
+    voices: { "Why shouldn": father, "The Lord forgives": father }
     quote: { cite: "Samir, the father of Saint Girgis", highlight: "The Lord forgives us" }
     cues:
       - { at: 0, card: quote, father-h: hold-wide }

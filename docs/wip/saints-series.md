@@ -187,6 +187,9 @@ Figures: `martyr-libya-idle`, `-beard-idle`, `-short-idle` (the orange robe and 
 - **A crowd whose faces must all show:** rows of 6, 7 and 8, each 0.6 higher than the one before (`ROWS` in the kit).
 - Told gently: ISIS is named and it says they killed the men because they would not leave Jesus; how is only in the note for grown-ups. No one is hurt on screen, and there are no guns.
 - Matthew's "Their God is my God" is told as "people say": no witness is named. His country (Ghana or Chad) and his faith before are not told: the sources disagree.
+- **Copts of today have a small cross on the right wrist** (his note): `tattoo: true` on a cast entry or a thumbnail figure (needs `look.skin`). It follows the hand in every pose. Not on Matthew, who was not a Copt.
+- His note: the lesson says ISIS were Muslims and that Muslims don't believe Jesus is God. It also says many other Muslims called ISIS wrong (Al-Azhar in Egypt condemned the killings), so no child is afraid of a Muslim friend. What their holy book says about fighting is left out: too hard for this age.
+- A quote of two sentences needs a `voices:` line for each, or the narrator says the rest.
 - A place in a lesson can't be called `home`: the engine keeps that word for the first set.
 - Status: draft, waiting for his review. After it: the two parties.
 
