@@ -22,10 +22,11 @@ Try it on any computer: add `?tv=1` to the address (`?tv=0` turns it off), then 
 |---|---|
 | Every person built every pose they know | only the poses they take in that scene (`uses`, core.js) |
 | The whole lesson's voice was mixed before the first word | a section at a time (`piece`, player.js); the music comes after |
-| Each point of a shadow looked at the map 36 times, at full HD | on a TV 4 times, at 540 lines, 30 pictures a second, and lighter again if still slow (`pace`, core.js) |
+| Each point of a shadow looked at the map 36 times, at full HD | on a TV 4 times, 30 pictures a second, as sharp as it keeps up with (`pace`, core.js) |
 
 **His numbers:** `angelio.org/watch/which-way?fps=1` shows a small box: pictures a second, building time, the TV's chip. A photo of it says what to fix next. **If it's still slow:** lessons on Fire TV become video clips too, like Roku (step 4).
-**Silk's top bar has an arrowhead button:** it changes the remote from a mouse pointer to jumping between buttons.
+**Round two (Dec 26):** "extremely fast", but "really low poly": it was 540 lines. Now it starts at 720 and climbs to full HD by itself.
+**Silk always shows a mouse pointer** on his TV (no button to turn it off), so left and right only work in the real app (step 3).
 
 **His idea:** a Roku app: the lessons, answering the quiz with the remote, and the vocation adventure.
 

@@ -15,8 +15,8 @@ const hasYaml = await import("yaml").then(() => true, () => false);
 const needsYaml = { skip: !hasYaml && "needs the workshop's packages (runs on the Mac)" };
 
 /** core.js and the named kits in a fresh page-like context; its LessonCore. */
-function loadCore(kits = []) {
-  const ctx = { console, Math, JSON, Object, Array, Map, Set, Number, String, Error, Symbol };
+function loadCore(kits = [], more = {}) {
+  const ctx = { console, Math, JSON, Object, Array, Map, Set, Number, String, Error, Symbol, ...more };
   ctx.globalThis = ctx;
   vm.createContext(ctx);
   for (const f of ["core.js", ...kits.map((k) => `kits/${k}.js`)]) vm.runInContext(fs.readFileSync(path.join(THREE, f), "utf8"), ctx, { filename: f });
@@ -339,4 +339,17 @@ test("people build only the poses they take (his TV, Dec 26, 2026: \"pressing pl
 test("the voice comes a section at a time, and nothing waits for the whole lesson", () => {
   const src = fs.readFileSync(path.join(THREE, "player.js"), "utf8");
   assert.match(src, /makeVoice\(i, i\)/); assert.doesNotMatch(src, /await voiceReady/);
+});
+
+test("a TV's picture gets as sharp as it can keep up with, and no sharper", () => {
+  const { pace } = loadCore([], { devicePixelRatio: 2 }), room = { traverse() {} }, three = { BasicShadowMap: 0, PCFSoftShadowMap: 2 };
+  const run = (costOf) => {                                             // a TV of 60 beats a second whose picture takes costOf(lines) ms
+    let h = 0, changes = 0; const r = { shadowMap: {}, debug: {} }, p = pace(three, r, { tv: true, changed: () => { h = p.ratio(540, 2) * 540; changes++; } }); h = p.ratio(540, 2) * 540;
+    let now = 0; for (let i = 0; i < 12000; i++) { now += 1000 / 60; if (p.ready(now, room)) now += Math.max(0, Math.ceil(costOf(h) / (1000 / 60)) - 1) * (1000 / 60); }
+    return [h, changes, r.shadowMap.enabled];
+  };
+  assert.deepEqual(run(() => 9), [1080, 2, true], "a quick TV: full HD");
+  assert.deepEqual(run((h) => (h > 800 ? 60 : 20)), [720, 2, true], "tries sharper once, comes back, and stays");
+  assert.equal(run((h) => (h * h) / 4000)[0], 432, "a weak one goes all the way down");
+  assert.equal(run(() => 90)[0], 720, "slow whatever the picture: it stays as sharp as it began");
 });
