@@ -1,5 +1,10 @@
 # Which Way, Lord? The vocation adventure (his wife's idea, Dec 26, 2026)
 
+> **Status (Dec 26, 2026):** the first part plays from baby to Heaven (Growing Up, jobs, Marriage, surprises, the picture book) on this branch, not live.
+> Page: `apps/watch/public/which-way.html`; story `js/which-way/story.js`; people `people.js`; data `node tools/which-way-build.mjs`; new places `workshop/three/kits/life-road.js`.
+> **Next step:** look at every scene and every answer, tests, cards in Games and Watch & Sing, offline list. Then ask him before it goes live. Then the other roads, one at a time.
+
+
 **Status:** scenes approved Dec 26 (`vocation-adventure-scenes.md`). **Next step:** build "Growing up" and "Marriage".
 **Decided (Dec 26):** the name is **Which Way, Lord?** It lives in **Games**, with a card in Watch & Sing that opens the same game. Isometric for
 picking a road, lesson view for the scenes. A cardinal very rarely becomes Pope (about 1 time in 20).
