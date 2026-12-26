@@ -468,8 +468,8 @@ videos:
   - {id: history-francis-and-dominic, title: "Saint Francis and Saint Dominic", course: history, era: middle, status: done, lesson: history-middle-3d/07-saint-francis-and-saint-dominic, note: "Approved Dec 26, 2026"}
   - {id: history-thomas-aquinas, title: "Saint Thomas Aquinas", course: history, era: middle, status: done, lesson: history-middle-3d/08-saint-thomas-aquinas, note: "Approved Dec 26, 2026"}
   # · Missions and Reform ·
-  - {id: history-guadalupe, title: "Our Lady of Guadalupe", course: history, era: missions, status: script, lesson: history-missions-3d/01-our-lady-of-guadalupe, note: "1531. Draft for his review Dec 26, 2026"}
-  - {id: history-trent-and-missions, title: "The Council of Trent and the Missionaries", course: history, era: missions, status: script, lesson: history-missions-3d/02-the-council-of-trent-and-the-missionaries, note: "St Francis Xavier. Draft for his review Dec 26, 2026"}
+  - {id: history-guadalupe, title: "Our Lady of Guadalupe", course: history, era: missions, status: done, lesson: history-missions-3d/01-our-lady-of-guadalupe, note: "1531. Draft for his review Dec 26, 2026"}
+  - {id: history-trent-and-missions, title: "The Council of Trent and the Missionaries", course: history, era: missions, status: done, lesson: history-missions-3d/02-the-council-of-trent-and-the-missionaries, note: "St Francis Xavier. Draft for his review Dec 26, 2026"}
   - {id: history-union-of-brest, title: "The Union of Brest", course: history, era: missions, status: done, lesson: history-missions-3d/03-the-union-of-brest, note: "1596. Draft for his review Dec 26, 2026"}
   - {id: history-martin-and-rose, title: "Saint Martin de Porres and Saint Rose of Lima", course: history, era: missions, status: todo}
   - {id: history-kateri, title: "Saint Kateri Tekakwitha", course: history, era: missions, status: todo}
