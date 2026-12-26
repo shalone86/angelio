@@ -370,3 +370,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Mice are alive too** (Martin and Rose, Dec 26): "the mouse needs an idle, lay down, nibble". `C.lima.mouseIn` + `mouseLife` (`missions-lima.js`): sniff, sit up and nibble, wash, stretch, lie down, eat, run. Never a mouse that only breathes. "The mouse's stomach is transparent": `skin`/`fineLayer` leaves off undersides at y 0, so give anything that sits up, tips or is held `{ under: true }`.
 - **A bowl is held out in front, and set down clear of whoever stands there** (Martin and Rose, Dec 26): a woman with a veil or long hair uses `hold-low`; look again when the bowl goes back to its place.
 - **Somebody kneeling by a bed kneels beside it, not in it** (Martin and Rose, Dec 26): leave a person's width from the frame.
+- **Thérèse is "tuh-REZ"** (Thérèse, Dec 26): `respell: { Thérèse: Terezz }`. "Tayrez" put the weight on the first part.
+- **Nobody stands in a flower bed**, even at the back of a crowd (Thérèse, Dec 26): the walk or the grass, a step clear of the flowers.
+- **Somebody at a tub, a table or a bed stands clear of it with their head bowed and their hands out** (Thérèse, Dec 26): a bowed head reaches about 0.35 farther than a straight one. Look again in the pose with the bow.

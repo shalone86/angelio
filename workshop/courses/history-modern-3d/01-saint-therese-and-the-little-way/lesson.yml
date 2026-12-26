@@ -12,7 +12,7 @@ kicker: The Modern Church · Lesson 1
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Thérèse: Tayrez, "1873": eighteen seventy three, "1887": eighteen eighty seven, "1897": eighteen ninety seven }
+  respell: { Thérèse: Terezz, "1873": eighteen seventy three, "1887": eighteen eighty seven, "1897": eighteen ninety seven }
   cast:
     child: { speaker: "qwen:little-girl", speed: 0.92 }
     pope: { speaker: "qwen:saint-john-old", speed: 0.9 }
@@ -103,12 +103,12 @@ sections:
 
   - id: lead-1
     say: >-
-      Welcome, dear friends! Today we visit France. In 1873, a little girl named Thérèse was born there. She had four big sisters, and her papa called her his little queen! But when Thérèse was only four, her mother died. And when she was ten, she got terribly sick. In her room there was a statue of the Virgin Mary. So Thérèse and her sisters prayed and prayed. Then Thérèse looked up. And she saw the Virgin Mary smile at her! She said,
+      Welcome, dear friends! Today we visit France. In 1873, a little girl named Thérèse was born there. She had four big sisters, and her papa called her his little queen! But when Thérèse was only four, her mother died. And when she was ten years old, she became very, very sick. In her room there was a statue of the Virgin Mary. So Thérèse and her sisters prayed and prayed. Then Thérèse looked up. And she saw the Virgin Mary smile at her! She said,
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: Today we, camera: talk, grandpa: stand, kid: stand }
       - { at: In 1873, go: room, camera: wide, papa: { eyes: sad } }
-      - { at: terribly sick, hide: [tess-s], show: [tess-l], marie: { eyes: sad } }
+      - { at: very sick, hide: [tess-s], show: [tess-l], marie: { eyes: sad } }
       - { at: In her room, camera: statue, ease: 4 }
       - { at: and her sisters prayed, camera: wide, ease: 3, papa: pray-standing }
       - { at: And she saw, camera: statue, ease: 3, light: statue.smile }
