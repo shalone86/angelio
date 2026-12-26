@@ -3811,6 +3811,98 @@ MAKERS.update({"saint-charbel-idle": charbel, "saint-mariam-idle": lambda: nun("
                "saint-carlo-lying": lambda: lying(MAKERS["saint-carlo-idle"])})   # St. Carlo in his hospital bed
 
 
+def lwanga():
+    """St. Charles Lwanga of Uganda: a long white kanzu, and a bark cloth the color of red earth knotted over one shoulder."""
+    h, k, p, fs = monk("#f3ecdc", None, "#f3ecdc")
+    out = []
+    for f in fs:
+        fy = min(y for _, y, _, c in f if c == "#0066ff"); top = max(z for _, _, z, c in f if c == "#f3ecdc")
+        out.append([(x, y, z, ("#a4602f" if (x + z) % 2 else "#b06a38") if c == "#f3ecdc" and (top - z) <= x - 1 <= (top - z) + 1 else c) for x, y, z, c in f])
+    return h, k, p, out
+
+
+def mwanga():
+    """King Mwanga of Buganda: a dark red robe with gold at the hem, a leopard skin over his shoulders and a cap of the same."""
+    h, k, p, fs = monk("#7a2230", None, "#7a2230")
+    out = []
+    for f in fs:
+        top = max(z for _, _, z, c in f if c == "#7a2230"); low = min(z for _, _, z, c in f if c == "#7a2230"); hi = max(z for _, _, z, _ in f)
+        out.append([(x, y, z, ("#4a3018" if (x * 3 + y * 5) % 4 == 0 else "#dca850") if c == "#7a2230" and z == top else "#e0b84a" if c == "#7a2230" and z == low else ("#4a3018" if (x + y) % 3 == 0 else "#dca850") if c == HAIR and z == hi else c) for x, y, z, c in f])
+    return h, k, p, out
+
+
+def seton():
+    """St. Elizabeth Ann Seton: a black dress and a black cap tied under her chin, with a white collar."""
+    h, k, p, fs = nun("#17171c", "#1f1f26", "#26262e", "#17171c")
+    out = []
+    for f in fs:
+        top = max(z for _, _, z, c in f if c == "#26262e"); fy = min(y for _, y, z, c in f if c == "#26262e" and z == top)
+        out.append([(x, y, z, "#f4f1e8" if c == "#26262e" and z == top and y == fy else c) for x, y, z, c in f])
+    return h, k, p, out
+
+
+MAKERS.update({"saint-lwanga-idle": lwanga, "king-mwanga-idle": mwanga, "saint-seton-idle": seton,
+               "saint-alphonsa-idle": lambda: nun("#f6f3ea", "#2e241e", "#6e4a34", "#efe6d0")})   # St. Alphonsa of India: a Franciscan Clarist, brown habit, white band, dark veil
+MAKERS["saint-alphonsa-lying"] = lambda: lying(MAKERS["saint-alphonsa-idle"])   # sick in her bed
+MAKERS["saint-seton-lying"] = lambda: lying(seton)
+
+
+def gianna(kind="coat"):
+    """St. Gianna Beretta Molla, a doctor for children: her brown hair to her chin, a white doctor's coat over a blue dress with a stethoscope.
+    kind "dress": at home in a green dress with white dots; "ski": a red sweater with a white stripe, dark trousers, on long skis."""
+    h, k, p, fs = read("woman-idle")
+    out = []
+    for f in fs:
+        top, _ = head_at(f); v = {}
+        for x, y, z, c in f:
+            if c == INSIDE: continue
+            if c == HAIR and z < top - 4: continue       # to her chin
+            v[(x, y, z)] = c
+        body = [q for q, c in v.items() if c in (DRESS, BELT)]; hi, lo = max(z for _, _, z in body), min(z for _, _, z in body)
+        fy = {}
+        for x, y, z in body: fy[(x, z)] = min(y, fy.get((x, z), 99))
+        for x, y, z in body:
+            front = y == fy[(x, z)]
+            if kind == "coat": c = "#5a8ac0" if front and x == 3 and z == hi else "#3a3f4a" if front and x in (2, 4) and z == hi else "#fbfaf6"
+            elif kind == "dress": c = "#e8e0c8" if v[(x, y, z)] == BELT else "#f4f1e8" if front and z == hi and x == 3 else "#4a8a6a"
+            else: c = "#2a3450" if z == lo else "#f4f1e8" if z == hi - 1 else "#c8323a"
+            v[(x, y, z)] = c
+        for q in [q for q, c in v.items() if c == SHOES]: v[q] = "#5a4030" if kind != "ski" else "#1e2230"
+        if kind == "ski":
+            feet = sorted({x for x, y, z in v if z == 0}); xs = [min(feet), max(feet)]
+            v = {(x, y + 4, z + 1): c for (x, y, z), c in v.items()}
+            for x in xs:
+                for y in range(1, 11): v[(x, y, 0)] = "#e8b83a" if y % 5 else "#c8323a"
+                v[(x, 0, 1)] = "#e8b83a"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def maloyan():
+    """St. Ignatius Maloyan: the tall pointed black hood of the Armenian bishops, a black robe with a wine-red sash, a gold cross."""
+    h, k, p, fs = MAKERS["saint-nerses-idle"]()
+    out = []
+    for f in fs:
+        red = [z for _, _, z, c in f if c == "#7a2438"]; hi = max(red); g = {(x, y, z): "#22222a" if c == "#7a2438" else "#8a2440" if c == "#e3b341" else c for x, y, z, c in f}
+        fr = min(y for x, y, z in g if x == 3 and z == hi); g[(3, fr, hi)] = GOLD
+        out.append([(*q, c) for q, c in g.items()])
+    return h, k, p, out
+
+
+_ott = dict(helmet=lambda x, y, d: ("#9a8a5e" if d == 0 else "#8a7a50") if d <= 1 else None,
+            armor=lambda x, y, z: "#c8a040" if (x, z) == (3, 3) and y <= 2 else "#6a4426" if z == 2 else "#94845a", legs="#4a3a28", sleeve="#8a7a50")
+_leb = dict(helmet=lambda x, y, d: "#b83a34" if d == 0 else "#f4ecd8" if d == 1 else None,
+            armor=lambda x, y, z: "#f4ecd8" if x == 3 and y <= 2 and z >= 3 else "#b83a34" if z == 2 else "#2f4a6a", legs="#d8ccb0", sleeve="#f4ecd8")
+MAKERS.update({"saint-rafqa-idle": lambda: nun("#f4f1e8", "#1c1c22", "#2a2a32", "#8a5a32"),   # St. Rafqa of Lebanon: a Maronite nun in black with a leather belt
+               "saint-gianna-idle": gianna, "saint-gianna-dress-idle": lambda: gianna("dress"), "saint-gianna-ski-idle": lambda: gianna("ski"), "saint-maloyan-idle": maloyan})
+MAKERS["saint-rafqa-lying"] = lambda: lying(MAKERS["saint-rafqa-idle"])
+MAKERS["saint-rafqa-sit"] = lambda: low_seat("saint-rafqa-idle")   # she knits
+MAKERS["saint-gianna-lying"] = lambda: lying(lambda: gianna("dress"))
+for _p in ("idle", "walk"):
+    MAKERS[f"ottoman-soldier-{_p}"] = lambda _p=_p: soldier(**_ott, pose=_p)    # a soldier of the Ottoman army, 1915: khaki and a cloth helmet
+    MAKERS[f"lebanon-fighter-{_p}"] = lambda _p=_p: soldier(**_leb, pose=_p)    # a fighter in the mountains of Lebanon, 1860: a red cap in a white cloth, a dark vest
+
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
