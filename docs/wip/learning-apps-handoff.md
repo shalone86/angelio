@@ -124,3 +124,8 @@ Private page, old against new: 8c5288f6-de72-4b0f-b1e8-ae8f53164a53 (`docs/wip/a
 None used before. Letters: PreK alligator (man), K koala (woman). Read: 1 turtle (m), 2 unicorn (w), 3 dragon (m), 4 flamingo (w), 5 whale (w). Spell: 1 clownfish (w), 2 seal (m), 3 raccoon (m), 4 tiger (w), 5 gorilla (m). Write: 1 ladybug (w), 2 crab (m), 3 peacock (m), 4 polar bear (w), 5 crow (w). 8 men, 9 women.
 Choice page: e83471c3-f5ce-49cf-a1da-288346cf960e (`picks`, `notes`); voices in `REUSE`, tools/host-voices/design.py.
 Grammar's recordings are in and its tests pass; Regroup is still recording. The push needs hub v147 or later and Watch v195 or later.
+
+## Grammar and Regroup voices (Dec 25, 2026: recorded and checked, waiting for his ear)
+Every line of all ten hosts was listened to by computer; seven unclear ones were recorded again (`docs/wip/voice-check/`: listen.py, then second.py on what it flags, takes.py and pick.py for new takes). Both apps' tests pass.
+Voice pages: Grammar 4ca8c035-5116-4566-b48f-521566867cfc, Regroup c21a4fa1-7190-441f-99c3-44d23f2b0e08.
+Next: his OK, a message to the lessons chats, then push it all (Grammar and Regroup voices, the four apps' pictures, and the icons if he likes them).
