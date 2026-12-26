@@ -40,9 +40,10 @@ export const seated = (cue, cast) => Object.fromEntries(Object.entries(cue).map(
 export function lessonOf(scene, data) {
   const cast = Object.fromEntries(Object.entries(scene.cast ?? {}).map(([k, c]) => [k, { ...dress(c, data.people), walks: true }]));
   const props = Object.fromEntries(Object.entries(scene.props ?? {}).map(([k, p]) => [k, p.fam != null ? { ...p, skin: familyOf(p.fam).skin, hair: familyOf(p.fam).hair } : p.model ? { ...p, vox: data.places.vox[p.model] } : p]));
+  const own = { ...data.places.sets[scene.place] }; if (own.models) own.models = Object.fromEntries(own.models.map((m) => [m, data.places.models[m]]));
   const say = scene.say ?? "";
   const food = scene.opts?.food, table = food ? { supper: food, models: Object.fromEntries(food.map((f) => [f, data.places.foods[f]])) } : {};   // the dishes on the family's table
-  return { title: "Which Way, Lord?", stage: { footing: true, ...(data.places.sets[scene.place] ?? {}), ...table, statues: data.places.statues, ...(scene.opts ?? {}), set: scene.place, spots: scene.marks, views: scene.shots, cast, props },
+  return { title: "Which Way, Lord?", stage: { footing: true, ...own, ...table, statues: data.places.statues, ...(scene.opts ?? {}), set: scene.place, spots: scene.marks, views: scene.shots, cast, props },
     sections: [{ id: scene.id, say, words: wordTimes(say), cues: [{ at: 0, camera: scene.shotStart ?? scene.shot ?? "wide", ...(scene.start ?? {}) }, ...(scene.cues ?? []).map(({ after = 0, ...c }) => ({ ...seated(c, scene.cast), at: whenSaid(c.at, say) + after })).sort((a, b) => a.at - b.at)] }] };
 }
 /** A choice's cues, from now on. */

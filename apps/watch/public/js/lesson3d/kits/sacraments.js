@@ -107,7 +107,7 @@
     if (tiny) { const low = new THREE.Group(); low.position.y = -0.45; for (const o of [...scene.children]) if (Math.abs(o.position.x - FX) < 1e-6 && Math.abs(o.position.z - FZ) < 1e-6) low.add(o); scene.add(low);
       for (const o of scene.children) if (Math.abs(o.position.x + 1.15) < 1e-6 && Math.abs(o.position.z + 1.25) < 1e-6) { o.position.x = -2.0; o.position.z = -1.7; }                       // the Easter candle, behind the font: his mom stands where it was
       const step = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.3, 0.74), new THREE.MeshLambertMaterial({ color: "#7a4a2a" })); step.position.set(-1.0, 0.15, FZ - 0.16); step.castShadow = step.receiveShadow = true; scene.add(step); const his = step.clone(); his.position.set(0.66, 0.15, FZ + 0.1); scene.add(his); }   // a step for each: his hand is over the baby's head
-    const [HX, HY, HZ] = tiny ? [0.0, 1.0, -1.14] : [0.46, 1.2, -0.36], [CX, CY, CZ] = tiny ? [-0.44, 0.92, -0.78] : [0.16, 1.03, -0.16];                                  // from his hand to the crown of the head
+    const [HX, HY, HZ] = tiny ? [0.0, 1.0, -1.14] : [0.46, 1.2, -0.36], [CX, CY, CZ] = tiny ? [-0.6, 0.92, -0.8] : [0.16, 1.03, -0.16];                                  // from his hand to the crown of the head
     const water = (idle) => drops.forEach((m, i) => {
       const third = (pour * 3) % 1, on = pour > 0 && pour < 1 && third < 0.72, k = (idle * 1.1 + i / drops.length) % 1; m.visible = on; if (!on) return;
       const j = (hash(i, 3) - 0.5) * 0.05, l = (hash(i, 7) - 0.5) * 0.34;

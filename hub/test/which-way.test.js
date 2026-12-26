@@ -129,6 +129,10 @@ test("his second round of notes (Dec 26): sitting people sit, the right church, 
   for (const c of Object.values(of("greatest", { rite: "west" }).cast)) assert.equal(c.pose, "pray-standing");
   for (const rite of ["west", "east"]) assert.ok(new Set(of("baptized", { rite }).cues.filter((c) => c.pr).map((c) => c.pr)).size > 1, "the priest's hands move");
   const river = SCENES.surprise1 && of("surprise1", { rite: "west", surprises: ["river", "call"], married: false, single: true, job: "nurse" }); assert.deepEqual(river.choices.map((c) => c.icon), ["🧱", "⛪", "🔔"]);
+  // a thing is held in a pose that has hands: long hair and the Eastern priest's robe have none at "hold-out", a bishop none at "hold-one" (it lay at his feet)
+  for (const { scene: s } of scenes) { const f = (n) => s.cast?.[n]?.figure ?? ""; for (const q of [s.start, ...(s.cues ?? []), ...s.choices.flatMap((c) => c.cues ?? [])]) for (const n of new Set(Object.entries(q?.holds ?? {}).filter(([thing]) => !thing.startsWith("baby")).map(([, w]) => w))) {
+    if (!s.cast?.[n]) continue; const pose = q[n]?.pose ?? (typeof q[n] === "string" ? q[n] : s.cast[n].pose);
+    if (pose === "hold-out") assert.doesNotMatch(f(n), /^(east-priest|woman|nun|east-nun|girl|child-girl)/, `${s.id}: ${n} (${f(n)}) holds it at the feet`); if (pose === "hold-one") assert.doesNotMatch(f(n), /bishop|cardinal|pope|deacon/, `${s.id}: ${n}`); } }
   assert.match(read("js/which-way/main.js"), /homeAt\(e\)/, "the whole building is a button");
 });
 
