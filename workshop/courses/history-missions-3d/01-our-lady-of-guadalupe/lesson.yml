@@ -68,8 +68,9 @@ stage:
     house:
       set: bernardino-house
       cast:
-        uncle: { body: old-man, figure: old-man-lying, mark: bed, eyes: sad, instant: true, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#a8703e" } }
+        uncle: { body: old-man, figure: old-man-lying, mark: bed, eyes: normal, sick: true, instant: true, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#a8703e" } }
         uncle-up: { body: old-man, figure: old-man-idle, mark: sit, hidden: true, instant: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#a8703e", shirt: "#e8dcc4", belt: "#4a3a2a", shoes: "#5a4030" } }
+        juan-h: { body: man, figure: saint-juan-diego-idle, mark: by-bed, eyes: sad, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
         lady-h: { body: woman, figure: our-lady-of-guadalupe-idle, mark: lady, pose: pray-standing, hidden: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e" } }
     roses:
       set: tepeyac-roses
@@ -183,7 +184,8 @@ sections:
       A sign! But then, Juan Diego's uncle got very sick. So Juan Diego ran to find a priest. He even went around the other side of the hill, so that the lady wouldn't stop him. But she came down to meet him! He told her all about his uncle. And the Virgin Mary said,
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
-      - { at: But then, go: path, camera: side, juan-c: { walk: juan-side, speed: 1.7 } }
+      - { at: But then, go: house, camera: bed, juan-h: hold-out }
+      - { at: He even, go: path, camera: side, juan-c: { walk: juan-side, speed: 1.7 } }
       - { at: But she came, light: road.path, show: [lady-c] }
       - { at: He told her, juan-c: { pose: hold-out, eyes: sad } }
       - { at: And the Virgin, juan-c: stand }
@@ -201,8 +203,8 @@ sections:
       She's our mother, too! And right then, his uncle got well! She came to see him, too!
     cues:
       - { at: 0, camera: side, juan-c: { pose: pray-standing, eyes: normal } }
-      - { at: And right then, go: house, camera: wide, light: house.light, show: [lady-h] }
-      - { at: got well, hide: [uncle], show: [uncle-up], uncle-up: hands-up }
+      - { at: And right then, go: house, camera: wide, light: house.light, show: [lady-h], hide: [juan-h], uncle: { heal: true }, uncle-up: { heal: true } }
+      - { at: She came, hide: [uncle], show: [uncle-up], uncle-up: hands-up }
 
   - id: lead-4
     say: >-

@@ -92,7 +92,11 @@
       for (let y = 1; y <= H + 34; y++) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) v.set(-4 + a, y, b, y % 9 === 0 ? "#4a2c14" : "#6a4426");                    // the mast
       for (let x = -22; x <= 14; x++) { for (const [a, b] of [[0, 0], [0, 1], [1, 0], [1, 1]]) v.set(x, H + 29 + a, b, "#5e3a1e");                                             // the yard, the sail rolled up on it
         if (x > -21 && x < 13) for (let a = -2; a <= 1; a++) for (let b = -1; b <= 2; b++) if (!(a === -2 && (b === -1 || b === 2)) && !(a > -1 && b >= 0 && b <= 1)) v.set(x, H + 28 + a, b, (x + 40) % 6 === 0 ? "#8a6a3a" : tex("#ece0c4", 0.05)(x, a, b)); }
-      for (let k = 0; k <= 22; k++) { v.set(-4 - k, H + 28 - Math.round(k * 1.0), 0, "#b8a078"); v.set(-3 + k, H + 28 - Math.round(k * 0.82), 0, "#b8a078"); }                 // ropes to the bow and the stern
+      for (const [x0, s] of [[-4, -1], [-2, 1]]) {                                                                                                                              // ropes from the top of the mast, tied to the bow and the stern posts (his note, Dec 26: they stopped in the air)
+        const x1 = s * (L - 1), y0 = H + 33, y1 = H + 5, n = 2 * Math.abs(x1 - x0); let px = x0, py = y0;
+        for (let k = 0; k <= n; k++) { const x = Math.round(x0 + (x1 - x0) * k / n), y = Math.round(y0 + (y1 - y0) * k / n); if (x !== px && y !== py) v.set(px, y, 0, "#a89068"); v.set(x, y, 0, "#b8a078"); px = x; py = y; }
+        for (const y of [H + 2, H + 3, H + 4]) for (const [a, b] of [[-1, 0], [2, 0], [0, -1], [1, -1], [0, 1], [1, 1]]) v.set((s > 0 ? L - 1 : -L) + a, y, b, y === H + 3 ? "#a89068" : "#c8b088");   // wound round the post
+      }
       for (let k = 0; k < 16; k++) { const x = L - 6 + Math.round(k * 0.6), y = H + 2 - k, z = W - 5 + Math.round(k * 0.3); v.set(x, y, z, "#6a4426"); if (k > 10) { v.set(x, y, z + 1, "#6a4426"); v.set(x, y, z - 1, "#6a4426"); } }   // the steering oar
       for (const z of [-4, 5]) for (let x = -20; x <= 12; x++) { v.set(x, H - 2, z, "#b08a58"); if (x < -15) v.set(x, H - 2, z + 1, "#b08a58"); }                              // two oars laid on the benches
       disc(v, keel(20) + 2, 3, "#c8b088", 1, 20, 0); disc(v, keel(20) + 3, 3, "#b8a078", 1, 20, 0); disc(v, keel(20) + 2, 1, "#c8b088", 0, 20, 0);                             // a coil of rope

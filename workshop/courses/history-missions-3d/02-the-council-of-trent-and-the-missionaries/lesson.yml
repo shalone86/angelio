@@ -12,7 +12,7 @@ kicker: Missions and Reform · Lesson 2
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Xavier: Zayvier, Borromeo: Borromayo, Luther: Loother, "1517": fifteen seventeen, "1541": fifteen forty one, "1545": fifteen forty five, "1549": fifteen forty nine, "1552": fifteen fifty two }
+  respell: { Xavier: Zayvier, Borromeo: Borromayo, "1517": fifteen seventeen, "1541": fifteen forty one, "1545": fifteen forty five, "1549": fifteen forty nine, "1552": fifteen fifty two }
   cast:
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
 music:
@@ -240,7 +240,7 @@ sections:
       - { at: Then in 1549, go: japan, camera: wide, francis-j: hold-out, ja-3: hands-back }
       - { at: so that he, ja-1: hands-back, francis-j: point }
       - { at: He wanted, go: island, camera: wide, francis-c: point }
-      - { at: But on a, francis-c: pray-standing }
+      - { at: But on a, francis-c: { pose: pray-standing, sick: true } }
       - { at: Why did, friend-c: { head: down } }
 
   - id: quote-4

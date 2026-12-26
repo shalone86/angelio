@@ -1,0 +1,1 @@
+Sick workshop: six looks for somebody who is sick, side by side, with the healing light (his ask on Guadalupe, Dec 26). The looks are SICK in workshop/three/core.js. `node cells.mjs > cells.json`, then `python3 build.py <out.html>` makes one file.

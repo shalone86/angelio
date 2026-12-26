@@ -342,3 +342,11 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **"Who were soldiers" is shown** (Thomas, Dec 26): when the words say what somebody is, the clothes say it too. Thomas's brothers are `aquino-knight` and `aquino-knight-blue`.
 - **Every history and saints lesson says when it happened** (Dec 26): two to four years, famous battles and armies by name, each checked in a source.
 - **Monks and friars of the West have a shaved crown** (his pick, Dec 26): `tonsure: crown` beside `figure:` in the cast and in `thumb.hero`, from about 500 to 1800. Not Eastern monks, not today's monks and friars, not a man before he joins. Bare heads only: on a figure with a hat, miter or hood it cuts the hat.
+- **A long title fits the board** (Guadalupe, Dec 26): the chalkboard makes a long title smaller by itself; look at the board in every lesson all the same.
+- **Light behind somebody faces the camera** (Guadalupe, Dec 26): rays and glows are centered on the person as the camera sees them, and shine by themselves (a basic material and a glow that shows in daylight too).
+- **Sick people look sick** (Guadalupe, Dec 26): `sick: true` on a cast entry or a cue, and `heal: true` when they get well (the healing light). When the words say somebody is sick, show him.
+- **A glow never shares a plane with cloth** (Guadalupe, Dec 26): the tilma flickered because its glow stood exactly in it; put a glow at least 0.2 behind.
+- **Houses are big enough to live in** (Trent, Dec 26): a door is taller than a grown-up, windows have real glass set into the wall. Flat fronts are fine if the camera never sees round them.
+- **Something rung or shown is between his hands** (Trent, Dec 26): not beside him.
+- **Ropes are tied to something at both ends** (Trent, Dec 26): the fishing boat in `kits/places-bible.js` had ropes that stopped in the air, in every video with that boat.
+- **Marks on a hill stand on the ground** (Trent, Dec 26): new marks in a set with `ground` get their height from it, or people sink in.

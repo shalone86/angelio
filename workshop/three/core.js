@@ -757,7 +757,7 @@
       const a = cast[name];
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
-      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || (/-asleep$/.test(a.spec.figure || "") ? "closed" : "normal"), healAt = null, burnAt = null, madAt = null;
+      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || (/-asleep$/.test(a.spec.figure || "") ? "closed" : "normal"), healAt = null, burnAt = null, madAt = null, sickLook = a.spec.sick || null, sickAt = -9, wellAt = null;
       let crownNow = a.spec.crown, crownFrom = a.spec.crown, crownAt = -99;
       let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
       for (const c of tl.cues) {
@@ -769,8 +769,9 @@
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
         if (v.eyes != null) { if ((v.eyes === "angry") !== (eyeLook === "angry")) madAt = c.t; eyeLook = v.eyes; }                            // `eyes: sad` (a tear runs down), `eyes: closed` (asleep: the lids stay down), `eyes: angry` (tilted down to the middle, dark brows, a red face; his note, Dec 24), `eyes: normal`
         if (v.burned) burnAt = c.t;                                      // `burned: true`: his face turns red, until he is healed
+        if (v.sick != null) { if (v.sick) { sickLook = v.sick; sickAt = c.t; wellAt = null; } else if (wellAt == null) wellAt = c.t; }   // `sick: true` (or a look of SICK): he is sick, until `heal: true` or `sick: false`
         if (v.crown != null) { crownFrom = crownNow; crownNow = v.crown; crownAt = c.t; }   // `crown: off` (into his own hands), `on`, somebody's name (into their hands), a mark (laid there), `none` (away)
-        if (v.heal) healAt = c.t;                                        // `heal: true`: he is healed now (healing)
+        if (v.heal) { healAt = c.t; if (sickLook && wellAt == null) wellAt = c.t + 0.5; }                                       // `heal: true`: he is healed now (healing)
         if (v.head != null) { const k = smooth((c.t - headAt) / 0.5); headFrom = [lerp(headFrom[0], head[0], k), lerp(headFrom[1], head[1], k)]; head = HEADS[v.head] ?? (Array.isArray(v.head) ? v.head : [0, 0]); headAt = c.t; }
         else if (v.walk && (head[0] || head[1])) { headFrom = head; head = [0, 0]; headAt = c.t; }     // walking: eyes front again
         else if (v.walk && tilt !== 0) { tiltFrom = tilt; tilt = 0; tiltAt = c.t; }
@@ -794,7 +795,7 @@
         }
       }
       const hk = smooth((t - headAt) / 0.5);
-      return { crown: a.crown ? [crownNow, crownFrom, t - crownAt] : null, pos, face, pose, prev, poseAt, walk, eyes: eyeLook, healAt, red: burnAt == null ? (eyeLook === "angry" ? 0.62 * (madAt == null ? 1 : smooth(clamp((t - madAt) / 0.7))) : madAt == null ? 0 : 0.62 * (1 - smooth(clamp((t - madAt) / 0.7)))) : smooth(clamp((t - burnAt) / 0.8)) * (healAt >= burnAt && healAt != null ? 1 - smooth(clamp((t - healAt - 0.6) / 1.6)) : 1), tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
+      return { crown: a.crown ? [crownNow, crownFrom, t - crownAt] : null, pos, face, pose, prev, poseAt, walk, eyes: eyeLook, healAt, sick: sickLook ? [sickLook, smooth(clamp((t - sickAt) / 0.8)) * (wellAt == null ? 1 : 1 - smooth(clamp((t - wellAt) / 1.6)))] : null, red: burnAt == null ? (eyeLook === "angry" ? 0.62 * (madAt == null ? 1 : smooth(clamp((t - madAt) / 0.7))) : madAt == null ? 0 : 0.62 * (1 - smooth(clamp((t - madAt) / 0.7)))) : smooth(clamp((t - burnAt) / 0.8)) * (healAt >= burnAt && healAt != null ? 1 - smooth(clamp((t - healAt - 0.6) / 1.6)) : 1), tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
     }
 
     /** Everything that depends on t (and only on t). */
@@ -910,7 +911,9 @@
         // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
         if (a.eyes) a.eyes(s.eyes, idle);
         if (a.redden) a.redden(s.red);
-        if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still || s.eyes === "closed" ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
+        const ill = s.sick && a.sick ? a.sick(s.sick[1], s.sick[0], idle) : null;   // his face shows that he is sick; a shiver moves all of him a little
+        if (ill?.shiver) a.group.position.x += ill.shiver;
+        if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still || s.eyes === "closed" ? 0 : Math.max(ill?.lids ?? 0, p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0)); }
         if (s.healAt != null || a.healing) (a.healing ??= healing(THREE, a, glow)).tick(s.healAt == null ? -1 : t - s.healAt);
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
@@ -1403,6 +1406,25 @@
     for (let x = 0; x < 4; x++) for (let z = 0; z < 3; z++) tuft.push([x0 + x - cx, 0.5, 1.5 - z, cover]);
     return { bare, tuft, crown: crown.map((c) => [c[0] - cx, c[1] - ye - 1.5, c[2] - zf + 1.5, c[3]]), spot: [cx, ye + 1.5, zf - 1.5], head: { ye } };
   }
+  // The looks of somebody sick; `sick: true` is SICK_LOOK. A look can also be written out: `sick: { cheeks: true, sweat: true }`.
+  const SICK = {
+    green: { face: "#a6d65c", strong: 0.68, sleepy: true },
+    fever: { cheeks: true, sweat: true, sleepy: true },
+    chills: { face: "#a8c8f0", strong: 0.68, sleepy: true, shiver: true },
+    cloth: { cheeks: true, sleepy: true, cloth: true },
+    greenfever: { face: "#a6d65c", strong: 0.62, sleepy: true, cheeks: true, sweat: true },
+    dizzy: { face: "#a6d65c", strong: 0.55, sleepy: true, swirl: true },
+  }, SICK_LOOK = "dizzy";   // his pick, Dec 26, 2026
+  function sickParts(THREE, f, V, plane, flatMat) {
+    const u = f.big * V, add = (m, into = f.host) => { m.userData.ignoreBounds = true; m.castShadow = false; into.add(m); return m; };
+    const cheeks = f.eyes.map((x, i) => { const m = add(new THREE.Mesh(plane, flatMat("#e2453a", 2))); m.material.transparent = true; m.scale.set(0.86 * u, 0.5 * u, 1); m.position.set(x * V + (i ? 0.08 : -0.08) * u, f.y * V - 0.86 * u, f.z * V + 0.02 * u); return m; });
+    const drops = [-1.5, 1.55, 0.15].map((x) => { const m = add(new THREE.Mesh(plane, flatMat("#7cc8ff", 4, true))); m.material.transparent = true; m.scale.set(0.26 * u, 0.4 * u, 1); m.position.set(f.x * V + x * u, f.y * V, f.z * V + 0.04 * u); return m; });
+    const box = (w, h, d, c, x, y, z, into) => { const m = add(new THREE.Mesh(new THREE.BoxGeometry(w * u, h * u, d * u), new THREE.MeshLambertMaterial({ color: c })), into); m.position.set(x * u, y * u, z * u); return m; };
+    const cloth = add(new THREE.Group()); cloth.position.set(f.x * V, f.y * V + (f.flat ? 0.98 : 1.15) * u, f.z * V); box(3.7, 0.95, 0.5, "#f4f7fa", 0, 0, 0.12, cloth); box(3.74, 0.18, 0.54, "#6fb0d8", 0, -0.2, 0.12, cloth); box(1.7, 0.5, 0.3, "#e2eaf0", 0.5, 0.12, 0.42, cloth);
+    const swirl = add(new THREE.Group()), spin = add(new THREE.Group(), swirl); swirl.userData.billboard = true; if (f.flat) swirl.position.set(f.x * V, f.y * V + 0.9 * u, f.z * V + 2.7 * u); else swirl.position.set(f.x * V, f.top * V + 1.35 * u, f.z * V - 1.2 * u);
+    for (let i = 0; i < 24; i++) { const a = i * 0.46, r = 0.1 + i * 0.05; box(0.3, 0.3, 0.26, ["#4f8a2c", "#66a83a", "#82c44e"][i % 3], Math.cos(a) * r, Math.sin(a) * r, 0, spin); }
+    return { cheeks, drops, cloth, swirl, spin };
+  }
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
     let frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     const regal = opts.crown ? crownParts(frames[0], opts.eyes, opts.hair) : null;
@@ -1420,7 +1442,7 @@
     let haloGlowAdded = false;
     // His eyes get a white shine and a lid that blinks (his picks on the eye page, Dec 20): flat pieces smaller than a
     // voxel, just in front of the eye, riding on the head. Flat planes with a depth nudge, so no edge shows and nothing flickers.
-    const lids = [], eyeList = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
+    const lids = [], eyeList = [], faceSpots = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
     const flatMat = (c, n, basic) => new THREE[basic ? "MeshBasicMaterial" : "MeshLambertMaterial"]({ color: c, polygonOffset: true, polygonOffsetFactor: -2 * n, polygonOffsetUnits: -2 * n });
     /** He lies on his back: two eyes with nothing above them and his forehead (or chin) in front of them. */
     function facesUp(cells) {
@@ -1487,6 +1509,11 @@
         lids.push(lid);
         eyeList.push(eye);
       }
+      {
+        const skin = near ? low(near) : null, idx = skin ? list.flatMap((c, j) => (low(c) === skin && Math.abs(c[0] - xmid) <= 3.6 * big && c[1] - ymid <= 4 * big && c[1] - ymid >= (flat ? -2.2 : -4) * big && c[2] >= zf - 5 * big ? [j] : [])) : [];
+        const over = cells.filter((c) => Math.abs(c[0] - xmid) <= 2 * big && c[1] > ymid), side = (g) => g.reduce((a, c) => a + c[0], 0) / g.length;
+        faceSpots.push({ host, inst, idx, skin, x: xmid, y: ymid - oy, z: zf + 0.5 - oz, big, eyes: groups.map(side), top: (over.length ? Math.max(...over.map((c) => c[1])) : ymid + 2 * big) + 0.5 - oy, flat: !!flat });
+      }
       // Ash Wednesday (`ash: true` on a cast entry): a small smudged cross of ashes on the forehead, over the eyes, riding on the head
       if (opts.ash) for (const [x, y, k] of ASH) { const m = new THREE.Mesh(plane, flatMat(k ? "#3c3734" : "#5a504a", 2)); m.scale.set(ASH_V * big * V, ASH_V * big * V, 1); m.position.set((xmid + x * ASH_V * big) * V, (ymid + (1 + y * ASH_V) * big - oy) * V, (zf + 0.5 - oz) * V + 0.02 * V); m.userData.ignoreBounds = true; host.add(m); }
     }
@@ -1518,6 +1545,32 @@
       for (const f of faces) { for (const j of f.idx) f.mesh.setColorAt(j, now); f.mesh.instanceColor.needsUpdate = true; }
       for (const e of eyeList) if (e.mode) { for (const j of e.idx) e.mesh.setColorAt(j, now); e.mesh.instanceColor.needsUpdate = true; }
       for (const l of lids) l.material.color.copy(now).multiplyScalar(0.86);
+    }
+    // Somebody is sick (his note on Guadalupe, Dec 26, 2026: "so its obvious when people are sick"): SICK's look on every frame's face,
+    // k 0 (well) to 1 (sick). Returns how far his lids hang and his shiver, for the caller.
+    const ill = new THREE.Color(); let illNow = -1, illLook = null;
+    function sick(k, look, t) {
+      const L = typeof look === "object" ? look : SICK[look] || SICK[SICK_LOOK];
+      if (k !== illNow || L !== illLook) {
+        illNow = k; illLook = L;
+        for (const f of faceSpots) {
+          if (!f.skin) continue;
+          ill.set(f.skin); if (L.face) ill.lerp(new THREE.Color(L.face), (L.strong ?? 0.5) * k);
+          for (const j of f.idx) f.inst.setColorAt(j, ill); if (f.inst.instanceColor) f.inst.instanceColor.needsUpdate = true;
+        }
+        for (const l of lids) l.material.color.copy(ill).multiplyScalar(0.86);
+        for (const e of eyeList) if (e.mode || e.shut) { col.copy(ill); if (e.shut) col.multiplyScalar(0.86); for (const j of e.idx) e.mesh.setColorAt(j, col); e.mesh.instanceColor.needsUpdate = true; }
+      }
+      for (const f of faceSpots) {
+        const P = f.sick ??= sickParts(THREE, f, V, plane, flatMat);
+        const u = f.big * V;
+        P.cheeks.forEach((m) => { m.visible = !!L.cheeks && k > 0.02; m.material.opacity = 0.8 * k; });
+        P.drops.forEach((m, i) => { const p = (t * 0.32 + i * 0.37) % 1, on = !!L.sweat && k > 0.3; m.visible = on; if (on) { m.position.y = f.y * V + (1.35 - 2.5 * p * p) * u; m.material.opacity = 0.95 * k * Math.min(1, p * 8, (1 - p) * 6); } });
+        P.cloth.visible = !!L.cloth && k > 0.02; P.cloth.scale.setScalar(Math.max(0.01, k));
+        P.swirl.visible = !!L.swirl && k > 0.02; P.swirl.scale.setScalar(Math.max(0.01, k)); P.spin.rotation.z = -t * 1.5;
+      }
+      const burst = (t % 2.8) < 1.3 ? Math.sin(((t % 2.8) / 1.3) * Math.PI) : 0;
+      return { lids: L.sleepy ? 0.42 * k : 0, shiver: L.shiver ? Math.sin(t * 46) * 0.011 * burst * k : 0 };
     }
     /** Blink: k 0 (open) to 1 (shut); the lid comes down from the top of the eye and covers the shine. */
     function blink(k) { for (const e of eyeList) if (e.big) { e.wide.visible = k < 0.3; e.shine.visible = k < 0.3; } for (const e of eyeList) if (e.mode) e.sad.visible = k < 0.5; for (const l of lids) { const u = l.userData; l.visible = k > 0.02; if (l.visible) { l.scale.set(u.w, u.h * k, 1); l.position.y = u.top - u.h * k / 2; } } }
@@ -1777,7 +1830,7 @@
         group.updateMatrixWorld(true); p.localToWorld(pos.copy(tuft.position)); p.getWorldQuaternion(quat); return true;
       } };
     }
-    return { crown, group, pose, head, setHead, life, redden: opts.skin ? redden : null, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, wear, standIn: false, label: name, censer, V };
+    return { crown, group, pose, head, setHead, life, redden: opts.skin ? redden : null, sick: faceSpots.length ? sick : null, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, wear, standIn: false, label: name, censer, V };
   }
 
   // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from
@@ -2652,5 +2705,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing };
 })(typeof window !== "undefined" ? window : globalThis);
