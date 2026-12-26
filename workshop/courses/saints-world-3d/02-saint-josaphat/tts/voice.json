@@ -981,8 +981,8 @@
    "dur": 7.327
   },
   "lead-3": {
-   "text": "He prayed and read! So Ivan became a monk, and he got a new name, Josaphat. Again and again, he knelt down, and he bowed to the ground. And he prayed,",
-   "key": "qwen:men-saints|0.95|He prayed and read! So Ivan became a monk, and he got a new name, Josaphat. Again and again, he knelt down, and he bowed to the ground. And he prayed,|{\"Ivan\": \"Eevahn\", \"Josaphat\": \"Jossafat\"}",
+   "text": "He prayed and read! So Ivan became a monk, and he got a new name, Josaphat. Again and again, he knelt down and bowed very low, all the way to the floor. And he prayed,",
+   "key": "qwen:men-saints|0.95|He prayed and read! So Ivan became a monk, and he got a new name, Josaphat. Again and again, he knelt down and bowed very low, all the way to the floor. And he prayed,|{\"Ivan\": \"Eevahn\", \"Josaphat\": \"Jossafat\"}",
    "words": [
     [
      0.696,
@@ -1065,82 +1065,102 @@
      "Josaphat."
     ],
     [
-     7.136,
-     7.63,
+     7.231,
+     7.533,
      "Again"
     ],
     [
-     7.662,
-     8.049,
+     7.552,
+     7.788,
      "and"
     ],
     [
-     8.074,
-     8.568,
+     7.803,
+     8.105,
      "again,"
     ],
     [
-     8.696,
+     8.616,
      8.768,
      "he"
     ],
     [
-     8.773,
-     8.901,
+     8.778,
+     9.048,
      "knelt"
     ],
     [
-     8.909,
-     9.038,
-     "down,"
+     9.065,
+     9.335,
+     "down"
     ],
     [
-     9.613,
-     9.759,
+     9.352,
+     9.563,
      "and"
     ],
     [
-     9.768,
-     9.873,
-     "he"
-    ],
-    [
-     9.879,
-     10.065,
+     9.576,
+     9.846,
      "bowed"
     ],
     [
-     10.077,
-     10.182,
-     "to"
+     9.863,
+     10.133,
+     "very"
     ],
     [
-     10.188,
-     10.293,
+     10.15,
+     10.361,
+     "low,"
+    ],
+    [
+     10.778,
+     10.897,
+     "all"
+    ],
+    [
+     10.905,
+     11.024,
      "the"
     ],
     [
-     10.3,
-     10.566,
-     "ground."
+     11.031,
+     11.196,
+     "way"
     ],
     [
-     11.367,
-     11.579,
+     11.207,
+     11.326,
+     "to"
+    ],
+    [
+     11.334,
+     11.453,
+     "the"
+    ],
+    [
+     11.46,
+     11.671,
+     "floor."
+    ],
+    [
+     12.63,
+     12.843,
      "And"
     ],
     [
-     11.593,
-     11.747,
+     12.856,
+     13.01,
      "he"
     ],
     [
-     11.756,
-     12.087,
+     13.019,
+     13.35,
      "prayed,"
     ]
    ],
-   "dur": 12.297
+   "dur": 13.561
   },
   "quote-1": {
    "text": "Jesus Christ, Son of God, have mercy on me, a poor sinner.",
@@ -2144,8 +2164,8 @@
    "dur": 7.434
   },
   "explain-6": {
-   "text": "He asked them not to hurt his helpers. And he gave his life for Jesus. With his very last breath, he asked God to forgive them.",
-   "key": "qwen:men-saints|0.95|He asked them not to hurt his helpers. And he gave his life for Jesus. With his very last breath, he asked God to forgive them.",
+   "text": "He asked them not to hurt his helpers. But the angry people killed Josaphat. He gave his life for Jesus. And with his very last breath, he asked God to forgive them.",
+   "key": "qwen:men-saints|0.95|He asked them not to hurt his helpers. But the angry people killed Josaphat. He gave his life for Jesus. And with his very last breath, he asked God to forgive them.|{\"Josaphat\": \"Jossafat\"}",
    "words": [
     [
      0.526,
@@ -2188,97 +2208,127 @@
      "helpers."
     ],
     [
-     2.949,
-     3.138,
-     "And"
+     3.01,
+     3.261,
+     "But"
     ],
     [
-     3.15,
-     3.287,
-     "he"
+     3.277,
+     3.457,
+     "the"
     ],
     [
-     3.295,
-     3.536,
+     3.469,
+     3.858,
+     "angry"
+    ],
+    [
+     3.883,
+     4.272,
+     "people"
+    ],
+    [
+     4.297,
+     4.617,
+     "killed"
+    ],
+    [
+     4.637,
+     5.235,
+     "Josaphat."
+    ],
+    [
+     6.208,
+     6.358,
+     "He"
+    ],
+    [
+     6.367,
+     6.632,
      "gave"
     ],
     [
-     3.552,
-     3.741,
+     6.649,
+     6.856,
      "his"
     ],
     [
-     3.753,
-     3.994,
+     6.869,
+     7.134,
      "life"
     ],
     [
-     4.009,
-     4.198,
+     7.151,
+     7.358,
      "for"
     ],
     [
-     4.21,
-     4.556,
+     7.372,
+     7.751,
      "Jesus."
     ],
     [
-     5.403,
-     5.68,
-     "With"
+     8.659,
+     8.887,
+     "And"
     ],
     [
-     5.698,
-     5.975,
+     8.902,
+     9.13,
+     "with"
+    ],
+    [
+     9.144,
+     9.372,
      "his"
     ],
     [
-     5.992,
-     6.346,
+     9.386,
+     9.678,
      "very"
     ],
     [
-     6.369,
-     6.723,
+     9.696,
+     9.987,
      "last"
     ],
     [
-     6.746,
-     7.099,
+     10.006,
+     10.297,
      "breath,"
     ],
     [
-     7.233,
-     7.329,
+     10.797,
+     10.948,
      "he"
     ],
     [
-     7.335,
-     7.506,
+     10.957,
+     11.223,
      "asked"
     ],
     [
-     7.516,
-     7.65,
+     11.24,
+     11.448,
      "God"
     ],
     [
-     7.658,
-     7.755,
+     11.462,
+     11.612,
      "to"
     ],
     [
-     7.761,
-     7.968,
+     11.622,
+     11.945,
      "forgive"
     ],
     [
-     7.981,
-     8.115,
+     11.966,
+     12.174,
      "them."
     ]
    ],
-   "dur": 8.38
+   "dur": 12.466
   },
   "crowd-q": {
    "text": "What did Josaphat do when the crowd came? He hid in the church, he walked out to them, or he shouted at them?",
@@ -2776,260 +2826,6 @@
    ],
    "dur": 15.75
   },
-  "one-q": {
-   "text": "What did Jesus pray for? That we would all be tall, that we would all be one, or that we would all be rich?",
-   "key": "qwen:men-saints|0.95|What did Jesus pray for? That we would all be tall, that we would all be one, or that we would all be rich?",
-   "words": [
-    [
-     0.529,
-     0.728,
-     "What"
-    ],
-    [
-     0.74,
-     0.939,
-     "did"
-    ],
-    [
-     0.952,
-     1.316,
-     "Jesus"
-    ],
-    [
-     1.339,
-     1.593,
-     "pray"
-    ],
-    [
-     1.609,
-     1.808,
-     "for?"
-    ],
-    [
-     2.881,
-     3.078,
-     "That"
-    ],
-    [
-     3.091,
-     3.233,
-     "we"
-    ],
-    [
-     3.242,
-     3.439,
-     "would"
-    ],
-    [
-     3.452,
-     3.594,
-     "all"
-    ],
-    [
-     3.603,
-     3.746,
-     "be"
-    ],
-    [
-     3.755,
-     3.952,
-     "tall,"
-    ],
-    [
-     4.702,
-     4.96,
-     "that"
-    ],
-    [
-     4.976,
-     5.162,
-     "we"
-    ],
-    [
-     5.174,
-     5.431,
-     "would"
-    ],
-    [
-     5.448,
-     5.633,
-     "all"
-    ],
-    [
-     5.645,
-     5.831,
-     "be"
-    ],
-    [
-     5.843,
-     6.1,
-     "one,"
-    ],
-    [
-     6.4,
-     6.597,
-     "or"
-    ],
-    [
-     6.609,
-     6.881,
-     "that"
-    ],
-    [
-     6.898,
-     7.094,
-     "we"
-    ],
-    [
-     7.107,
-     7.379,
-     "would"
-    ],
-    [
-     7.396,
-     7.592,
-     "all"
-    ],
-    [
-     7.605,
-     7.801,
-     "be"
-    ],
-    [
-     7.813,
-     8.161,
-     "rich?"
-    ]
-   ],
-   "dur": 8.253
-  },
-  "one-q-recap": {
-   "text": "What did Jesus pray for? That we would all be tall, that we would all be one, or that we would all be rich?",
-   "key": "qwen:men-saints|0.95|What did Jesus pray for? That we would all be tall, that we would all be one, or that we would all be rich?",
-   "words": [
-    [
-     0.529,
-     0.728,
-     "What"
-    ],
-    [
-     0.74,
-     0.939,
-     "did"
-    ],
-    [
-     0.952,
-     1.316,
-     "Jesus"
-    ],
-    [
-     1.339,
-     1.593,
-     "pray"
-    ],
-    [
-     1.609,
-     1.808,
-     "for?"
-    ],
-    [
-     2.881,
-     3.078,
-     "That"
-    ],
-    [
-     3.091,
-     3.233,
-     "we"
-    ],
-    [
-     3.242,
-     3.439,
-     "would"
-    ],
-    [
-     3.452,
-     3.594,
-     "all"
-    ],
-    [
-     3.603,
-     3.746,
-     "be"
-    ],
-    [
-     3.755,
-     3.952,
-     "tall,"
-    ],
-    [
-     4.702,
-     4.96,
-     "that"
-    ],
-    [
-     4.976,
-     5.162,
-     "we"
-    ],
-    [
-     5.174,
-     5.431,
-     "would"
-    ],
-    [
-     5.448,
-     5.633,
-     "all"
-    ],
-    [
-     5.645,
-     5.831,
-     "be"
-    ],
-    [
-     5.843,
-     6.1,
-     "one,"
-    ],
-    [
-     6.4,
-     6.597,
-     "or"
-    ],
-    [
-     6.609,
-     6.881,
-     "that"
-    ],
-    [
-     6.898,
-     7.094,
-     "we"
-    ],
-    [
-     7.107,
-     7.379,
-     "would"
-    ],
-    [
-     7.396,
-     7.592,
-     "all"
-    ],
-    [
-     7.605,
-     7.801,
-     "be"
-    ],
-    [
-     7.813,
-     8.161,
-     "rich?"
-    ]
-   ],
-   "dur": 8.253
-  },
   "remember": {
    "text": "Let's remember! Five quick questions.",
    "key": "qwen:men-saints|0.95|Let's remember! Five quick questions.",
@@ -3238,6 +3034,230 @@
     ]
    ],
    "dur": 16.173
+  },
+  "one-q": {
+   "text": "What did Jesus ask for when he prayed? A big house, that we would all be one, or a new boat?",
+   "key": "qwen:men-saints|0.95|What did Jesus ask for when he prayed? A big house, that we would all be one, or a new boat?",
+   "words": [
+    [
+     0.464,
+     0.643,
+     "What"
+    ],
+    [
+     0.655,
+     0.833,
+     "did"
+    ],
+    [
+     0.845,
+     1.173,
+     "Jesus"
+    ],
+    [
+     1.193,
+     1.372,
+     "ask"
+    ],
+    [
+     1.384,
+     1.562,
+     "for"
+    ],
+    [
+     1.574,
+     1.753,
+     "when"
+    ],
+    [
+     1.764,
+     1.893,
+     "he"
+    ],
+    [
+     1.901,
+     2.179,
+     "prayed?"
+    ],
+    [
+     3.079,
+     3.258,
+     "A"
+    ],
+    [
+     3.27,
+     3.519,
+     "big"
+    ],
+    [
+     3.535,
+     3.853,
+     "house,"
+    ],
+    [
+     3.874,
+     4.123,
+     "that"
+    ],
+    [
+     4.139,
+     4.319,
+     "we"
+    ],
+    [
+     4.33,
+     4.579,
+     "would"
+    ],
+    [
+     4.595,
+     4.775,
+     "all"
+    ],
+    [
+     4.787,
+     4.967,
+     "be"
+    ],
+    [
+     4.978,
+     5.227,
+     "one,"
+    ],
+    [
+     5.243,
+     5.423,
+     "or"
+    ],
+    [
+     5.435,
+     5.615,
+     "a"
+    ],
+    [
+     5.626,
+     5.806,
+     "new"
+    ],
+    [
+     5.818,
+     6.136,
+     "boat?"
+    ]
+   ],
+   "dur": 6.485
+  },
+  "one-q-recap": {
+   "text": "What did Jesus ask for when he prayed? A big house, that we would all be one, or a new boat?",
+   "key": "qwen:men-saints|0.95|What did Jesus ask for when he prayed? A big house, that we would all be one, or a new boat?",
+   "words": [
+    [
+     0.464,
+     0.643,
+     "What"
+    ],
+    [
+     0.655,
+     0.833,
+     "did"
+    ],
+    [
+     0.845,
+     1.173,
+     "Jesus"
+    ],
+    [
+     1.193,
+     1.372,
+     "ask"
+    ],
+    [
+     1.384,
+     1.562,
+     "for"
+    ],
+    [
+     1.574,
+     1.753,
+     "when"
+    ],
+    [
+     1.764,
+     1.893,
+     "he"
+    ],
+    [
+     1.901,
+     2.179,
+     "prayed?"
+    ],
+    [
+     3.079,
+     3.258,
+     "A"
+    ],
+    [
+     3.27,
+     3.519,
+     "big"
+    ],
+    [
+     3.535,
+     3.853,
+     "house,"
+    ],
+    [
+     3.874,
+     4.123,
+     "that"
+    ],
+    [
+     4.139,
+     4.319,
+     "we"
+    ],
+    [
+     4.33,
+     4.579,
+     "would"
+    ],
+    [
+     4.595,
+     4.775,
+     "all"
+    ],
+    [
+     4.787,
+     4.967,
+     "be"
+    ],
+    [
+     4.978,
+     5.227,
+     "one,"
+    ],
+    [
+     5.243,
+     5.423,
+     "or"
+    ],
+    [
+     5.435,
+     5.615,
+     "a"
+    ],
+    [
+     5.626,
+     5.806,
+     "new"
+    ],
+    [
+     5.818,
+     6.136,
+     "boat?"
+    ]
+   ],
+   "dur": 6.485
   }
  }
 }

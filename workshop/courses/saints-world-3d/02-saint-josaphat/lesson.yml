@@ -70,6 +70,15 @@ stage:
         crowd-3: { body: woman, figure: woman-veil-idle, mark: c3-in, recolor: { "#f4efe6": "#b89a6a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#6a3a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
         crowd-4: { body: man-beard, figure: man-beard-idle, mark: c4-in, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
         crowd-5: { body: old-man, figure: old-man-idle, mark: c5-in, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+    sorry:
+      set: polotsk-yard
+      dusk: true
+      cast:
+        sorry-1: { body: man-beard, figure: man-beard-idle, mark: c1, pose: pray-standing, eyes: sad, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#7a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        sorry-2: { body: man, figure: man-idle, mark: c2, pose: pray-standing, eyes: sad, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a5a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        sorry-3: { body: woman, figure: woman-veil-idle, mark: c3, pose: pray-standing, eyes: sad, recolor: { "#f4efe6": "#b89a6a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#6a3a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        sorry-4: { body: man-beard, figure: man-beard-idle, mark: c4, pose: pray-standing, eyes: sad, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        sorry-h: { body: man, figure: man-idle, mark: h1, pose: pray-standing, eyes: sad, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#5a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
     heaven:
       set: martyrs-heaven
       cast:
@@ -156,11 +165,11 @@ sections:
   # 3. The monk
   - id: lead-3
     say: >-
-      He prayed and read! So Ivan became a monk, and he got a new name, Josaphat. Again and again, he knelt down, and he bowed to the ground. And he prayed,
+      He prayed and read! So Ivan became a monk, and he got a new name, Josaphat. Again and again, he knelt down and bowed very low, all the way to the floor. And he prayed,
     cues:
       - { at: 0, go: monks, camera: wide, jos-m: pray-standing, mk-1: pray-standing, mk-2: pray-standing }
       - { at: Again and again, jos-m: kneel, mk-1: kneel, mk-2: kneel }
-      - { at: he bowed, jos-m: { pose: kneel, head: down }, mk-1: { pose: kneel, head: down }, mk-2: { pose: kneel, head: down } }
+      - { at: and bowed very, jos-m: { pose: kneel, head: down }, mk-1: { pose: kneel, head: down }, mk-2: { pose: kneel, head: down } }
 
   - id: quote-1
     say: >-
@@ -231,10 +240,10 @@ sections:
 
   - id: explain-6
     say: >-
-      He asked them not to hurt his helpers. And he gave his life for Jesus. With his very last breath, he asked God to forgive them.
+      He asked them not to hurt his helpers. But the angry people killed Josaphat. He gave his life for Jesus. And with his very last breath, he asked God to forgive them.
     cues:
       - { at: 0, camera: near, jos-n: hold-wide }
-      - { at: And he gave, camera: wide, jos-n: pray-standing, help-1: { pose: pray-standing, eyes: normal } }
+      - { at: But the angry, camera: wide, jos-n: { pose: pray-standing, eyes: closed }, help-1: { pose: pray-standing, eyes: normal } }
 
   - id: crowd-q
     say: "What did Josaphat do when the crowd came? He hid in the church, he walked out to them, or he shouted at them?"
@@ -252,19 +261,19 @@ sections:
     say: >-
       He walked out to them! Many people were sorry after that, and some of them came back together with the Pope. Now Saint Josaphat is with Jesus in heaven. And today, Christians in the East and in the West ask him to pray that we will all be one.
     cues:
-      - { at: 0, camera: wide, crowd-1: { pose: pray-standing, eyes: sad }, crowd-2: { pose: pray-standing, eyes: sad }, crowd-4: { pose: pray-standing, eyes: sad } }
+      - { at: 0, go: sorry, camera: wide }
       - { at: Now Saint Josaphat, go: heaven, camera: wide, jos-h: pray }
       - { at: And today Christians, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
 
   - id: one-q
-    say: "What did Jesus pray for? That we would all be tall, that we would all be one, or that we would all be rich?"
+    say: "What did Jesus ask for when he prayed? A big house, that we would all be one, or a new boat?"
     ask:
       choose:
-        - { text: "That we would all be tall", say: "That we would all be tall" }
+        - { text: "A big house", say: "A big house" }
         - { text: "That we would all be one", say: "that we would all be one" }
-        - { text: "That we would all be rich", say: "that we would all be rich" }
+        - { text: "A new boat", say: "a new boat" }
       answer: 2
-      recap: { say: "What did Jesus pray for? That we would all be tall, that we would all be one, or that we would all be rich?", q: "What did Jesus pray for?" }
+      recap: { say: "What did Jesus ask for when he prayed? A big house, that we would all be one, or a new boat?", q: "What did Jesus ask for when he prayed?" }
     cues: []
 
   - id: remember
