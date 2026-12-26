@@ -70,7 +70,7 @@ async function studioApi(p, opts = {}) {
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 /** Watch & Sing's live library, read or saved (the Studio keeps every older version). */
-async function watch(q = '', opts = {}) {
+export async function watch(q = '', opts = {}) {
   const KEY = process.env.ANGELIO_ADMIN_KEY;
   if (!KEY) throw new Error('No ANGELIO_ADMIN_KEY in .env yet (he types it there himself).');
   const r = await fetch(`${SITE}/api/admin/studio/watch${q}`, {...opts, headers: {'x-admin-key': KEY, 'content-type': 'application/json'}});

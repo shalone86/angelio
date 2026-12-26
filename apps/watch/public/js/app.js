@@ -541,6 +541,16 @@ function framed(frame, onEnd = () => {}) {
 
 // ───────── a lesson ─────────
 
+/** The words of a lesson for "Read the words": after each line, small numbers for where it comes from (`refs`: for each line,
+ *  places in `sources`), and the list of sources under them, for parents. Plain words, never links: this is a kids' site
+ *  (his decision, Dec 26, 2026). */
+export function wordsHtml(l) {
+  const src = (l.sources || []).map((x) => x?.label || "");
+  const refs = (i) => { const r = (l.refs?.[i] || []).filter((n) => src[n]); return r.length ? `<sup class="refs">${r.map((n) => n + 1).join(", ")}</sup>` : ""; };
+  const list = src.some(Boolean) ? `<h3>Where this comes from</h3><ol class="sources">${src.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : "";
+  return l.transcript.map((p, i) => (p.startsWith("## ") ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}${refs(i)}</p>`)).join("") + list;
+}
+
 function viewLesson(id, courseId) {
   const l = lessonById(id);
   if (!l) { location.hash = "#/"; return; }
@@ -560,7 +570,7 @@ function viewLesson(id, courseId) {
         ${l.transcript ? `<button class="btn" data-words aria-expanded="false">📖 Read the words</button>` : ""}
       </div>
       <div class="up-next" hidden></div>
-      ${l.transcript ? `<div class="card words" hidden>${l.transcript.map((p) => p.startsWith("## ") ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join("")}</div>` : ""}
+      ${l.transcript ? `<div class="card words" hidden>${wordsHtml(l)}</div>` : ""}
     </section>`;
   const video = app.querySelector("video");
   start(video);
@@ -594,7 +604,7 @@ function viewClickAlong(l, course, list, next, back) {
         ${next ? `<a class="btn" href="#/course/${course.id}/${next.id}" data-next-lesson>Next lesson ▶</a>` : ""}
         ${l.transcript ? `<button class="btn" data-words aria-expanded="false">📖 Read the words</button>` : ""}
       </div>
-      ${l.transcript ? `<div class="card words" hidden>${l.transcript.map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
+      ${l.transcript ? `<div class="card words" hidden>${wordsHtml(l)}</div>` : ""}
     </section>`;
   const frame = app.querySelector(".click-along iframe");
   if (atQuiz === l.id) openAtQuiz(frame);

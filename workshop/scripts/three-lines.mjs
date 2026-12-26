@@ -81,7 +81,8 @@ export function watchThree(info, {video, poster, lesson3d} = {}) {
   const slug = (t) => clean(t).toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
   const id = lesson.watch_id || lesson.replaces || slug(lesson.title);
   const sources = Object.fromEntries((lesson.sources ?? []).map((s) => [s.id, s]));
-  const transcript = threeLines(lesson).filter((l) => !l.recap).map((l) => l.quote ? `“${l.text}” (${l.cite})`.replace(' ()', '') : l.text);
+  const said = threeLines(lesson).filter((l) => !l.recap);
+  const transcript = said.map((l) => l.quote ? `“${l.text}” (${l.cite})`.replace(' ()', '') : l.text);
   const quiz = [];
   for (const s of lesson.sections) {
     const a = s.ask;
@@ -103,8 +104,18 @@ export function watchThree(info, {video, poster, lesson3d} = {}) {
     ...[].concat(lesson.claims ?? []).flatMap((c) => [].concat(c?.quotes ?? []).map((q) => q?.from)),
   ].filter(Boolean))];
   const links = used.map((sid) => sources[sid]).filter((s) => s && /^https:\/\//.test(s.url ?? '')).map((s) => ({label: s.label, url: s.url}));
+  // refs: for each line of the words, which of `sources` it comes from (their places in that list), for the small
+  // numbers on the page (`claims:` say which sections they are taught in, a quotation and `cites:` name their own)
+  const at = new Map(links.map((l, i) => [l.url, i])), put = (m, sid) => { const i = at.get(sources[sid]?.url); if (i != null) m.add(i); };
+  const refs = said.map((l) => {
+    const m = new Set(), sec = lesson.sections.find((x) => x.id === l.name) ?? {};
+    if (sec.quote?.source) put(m, sec.quote.source);
+    for (const c of [].concat(sec.cites ?? [])) put(m, c?.source);
+    if (!sec.ask) for (const c of [].concat(lesson.claims ?? [])) if ([].concat(c?.in ?? []).includes(l.name)) for (const q of [].concat(c?.quotes ?? [])) put(m, q?.from);
+    return [...m].sort((a, b) => a - b);
+  });
   return {id, title: clean(lesson.title), ...(video ? {video} : {}), ...(lesson3d ? {lesson3d} : {}), ...(poster ? {poster} : {}),
-    ...(lesson.summary ? {about: clean(lesson.summary)} : {}), quiz, transcript, ...(links.length ? {sources: links} : {}),
+    ...(lesson.summary ? {about: clean(lesson.summary)} : {}), quiz, transcript, ...(links.length ? {sources: links, refs} : {}),
     // `seasons: [advent, christmas]` in lesson.yml: the season shelves it belongs on, when its title doesn't say (Saint Nicholas)
     ...(Array.isArray(lesson.seasons) ? {seasons: lesson.seasons.map(String)} : {}), date: new Date().toISOString().slice(0, 10)};
 }

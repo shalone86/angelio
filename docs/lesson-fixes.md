@@ -317,3 +317,11 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A crown that goes from one person to another needs space between them, and a king without a staff.
 - A statue's eyes are a whole block wide and high, like his people's.
 - Cues: a held thing stays held after `go:`, so write `holds: { thing: none }`; a place can't be called `home`; `light:` takes a name or a list, never a map.
+- Two places in one lesson can't share a part name (`village.night` twice: only the last one works). Give the second one an option instead (`night: true`).
+- The sky's far things (moon, stars) stay nearer than z -31, or the camera cuts them off.
+- God is always written with a capital G, also inside a question's choices.
+- Every lesson's `claims:` name the sections they teach (`in:`): parents see them as small numbers and a list of names in "Read the words". Never links: it is a kids' site (Dec 26).
+- Whatever shows outside a window has detail: real houses (his town houses, by `SET_MODELS`), trees or hills, less of it farther away, in a light haze. Never plain blocks (Dec 26).
+- A room seen through an open door has a ceiling, and a roof meets its wall: look up from the camera for sky peeking through.
+- When a martyr is killed, say so plainly and gently in one sentence, so kids don't wonder what happened. The next scene doesn't show him standing there.
+- Wrong answers sound like things people say ("A big house"), not a changed copy of the right one ("That we would all be rich").
