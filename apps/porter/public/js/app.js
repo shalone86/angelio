@@ -37,7 +37,8 @@ const route = createRouter([
   [/^$/, () => viewHome()],
   [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z]+))?$/, viewPlay],
-  [/^grownups$/, () => viewGrownups(app, { about: `<p><b>Monastery Porter</b> is a little game about keeping the gate of a monastery, the way St. Benedict's
+  [/^grownups$/, () => viewGrownups(app, { about: `<p><b>For all ages.</b></p>
+    <p><b>Monastery Porter</b> is a little game about keeping the gate of a monastery, the way St. Benedict's
     porter did: he answered every knock with "Thanks be to God." Visitors knock and tell you who they are. Swipe up or tap the gate (or tap Welcome) to let
     people who belong in — important guests earn extra points — or swipe sideways (or tap Send away) to kindly send the others on their way. The door opens by
     itself, and brothers sometimes walk out through the gate, so you have to wait a moment before sending the next visitor in. Each stage has its own rule, and

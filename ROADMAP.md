@@ -109,6 +109,32 @@ Every app has a last level; when it's done it's frozen (bug fixes only), and new
 8. The grown-ups page says what it covers and for which ages.
 9. Marked "1.0, finished" here.
 
+**The finish lines** (drafted Dec 26, 2026, for him to correct). "Done means a child can…"
+
+| App | For | Done means a child can… |
+|---|---|---|
+| PreK Math | PreK–K | count, add and take away to 20, and sort, match shapes, compare and finish patterns |
+| Regroup! | 1–5 | add and take away any numbers with trading, up to 6 digits, decimals and money, and say why the little 1 moves |
+| Doubles | 1–5 | multiply and divide, from doubles and the times tables to 2-digit numbers and decimals |
+| Fraction Feast | 1–5 | name, compare, add, take away, multiply and divide fractions, and match them to decimals and percents |
+| Measure, Time & Money | K–5 | measure, tell time, count money, change units, and read a graph |
+| Maps & Grids | K–5 | find their way on a map and a grid, name shapes and angles, and find volume |
+| Letter Lane | PreK–K | say every letter's sound, blend and build short words, and read a little sentence |
+| Read Aloud | 1–5 | sound out a long new word by its parts, and read a story and say what it means |
+| Spelling | 1–5 | spell a new word from its pattern, its ending or its root |
+| Grammar! | 1–5 | write a correct sentence, name every part of speech in it, and find and fix mistakes |
+| Writing Skills | 1–5 | go from one whole sentence to a planned essay, and edit it |
+| Articulate | All ages | hear, say and check every English sound |
+| Watch & Sing | All ages | tell what we believe, how we celebrate, live and pray, and the Church's story from Pentecost to today |
+| Candle Rack | All ages | get a church ready for Mass and the Divine Liturgy, and keep its lights burning |
+| Mass Usher | All ages | count seats, plan ahead and keep every family together |
+| Monastery Porter | All ages | listen, follow a rule, and welcome or send away kindly |
+| Saints Match | All ages | know 36 saints of East and West by their signs |
+| Garden Givers | All ages | guard a garden and fill orders for people who need food |
+| Procession! | All ages | look ahead and clear the way to church in time |
+| Bell Tower | All ages | ring a real hymn from the notes on a staff |
+| Convent Kitchen | All ages | follow a recipe in order, and tell a saint's story that goes with it |
+
 **What Angelio will be when it's done:**
 - Math (6 tiles total): PreK Math (PreK–K; was Snap & Split), Regroup!, Doubles, Fraction Feast, plus Measurement, Time & Money and Maps, Grids & Geometry (PreK–3 essentials for v1.0; optional Grade 4–5 cap inside the same apps, never new apps).
 - Reading & Writing (6 tiles total): Letter Lane, Read Aloud, Grammar!, Articulate, plus Spelling and Writing Skills (PreK–3 essentials for v1.0; optional Grade 4–5 cap inside the same apps; no separate Word Workshop app).

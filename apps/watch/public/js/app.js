@@ -60,6 +60,7 @@ const courseEnd = (course) => partyOf(course)?.open ? { href: `#/course/${course
   : { href: `#/course/${course.id}`, label: `${course.emoji} Course done! Back to ${course.title} ▶` };
 
 const ABOUT = `
+  <p><b>For all ages.</b></p>
   <p><b>Watch & Sing</b> has short video lessons about the Faith, some in courses and some with a quiz, and songs and albums
     that play one after another.</p>
   <ul>
