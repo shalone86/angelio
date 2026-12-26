@@ -22,3 +22,36 @@ export function ofTheDay(list, salt, date = new Date()) {
   const pool = eligible(list, date);
   return pool.length ? pool[(dayNumber(date) * 7 + salt) % pool.length] : null;
 }
+
+/** The old video lessons (Watch & Sing's "Classic Videos"; the same rule as its classic.js, a test compares them). */
+export const isClassic = (l) => (typeof l.classic === "boolean" ? l.classic : !l.lesson3d);
+
+/** The home page's Watch & Sing topics, by course (his notes, Dec 26, 2026: "1 for saints, 1 for history, 1 for the season and so forth"). */
+export const TOPICS = [
+  { label: "Saints", has: (c) => /^saints-/.test(c.id) },
+  { label: "History", has: (c) => /^(early-church|middle-ages|missions|modern|history)/.test(c.id) }, // the four era courses
+  ...["believe", "celebrate", "live", "pray"].map((id) => ({ catechism: true, has: (c) => c.id === id })), // each named by its own title
+];
+
+/**
+ * One new lesson for each topic, the next one in it every day: the season's first (when there is one), then a saint, history and the four parts
+ * of the Catechism. Always six: in a season the four parts take turns, three a day. Never another season's lesson. Each gets `from`, its label.
+ */
+export function lessonsOfTheDay(lessons, courses, date = new Date()) {
+  const day = dayNumber(date), se = seasonOn(date), now = new Map(lessons.filter((l) => !isClassic(l)).map((l) => [l.id, l]));
+  if (new Date(day * 86400000).getUTCMonth() !== 9) for (const l of [...now.values()]) if (/halloween/i.test(l.title ?? "")) now.delete(l.id); // October only
+  const used = new Set(), out = [];
+  const add = (list, from) => {
+    const pool = list.filter((l) => l && !used.has(l.id)); if (!pool.length) return;
+    const l = pool[day % pool.length]; used.add(l.id); out.push({ ...l, from });
+  };
+  const inSeason = se.id !== "ordinary";
+  if (inSeason) add([...now.values()].filter((l) => matchesSeason(l, se.id)), se.label);
+  let part = 0;
+  for (const t of TOPICS) {
+    const mine = courses.filter(t.has); if (!mine.length || (t.catechism && inSeason && part++ === day % 4)) continue;
+    const list = [...new Set(mine.flatMap((c) => c.items ?? []))].map((id) => now.get(id));
+    add(list.filter((l) => l && (!seasonsOf(l).length || !inSeason || matchesSeason(l, se.id))), t.label ?? mine[0].title);
+  }
+  return out;
+}
