@@ -27,11 +27,11 @@ async function load() {
 }
 
 // ───────── the picture ─────────
-let gl = null, stage = null, set = null, ortho = null, clock = 0, before = 0, W = 1, H = 1, run = 0;
+let gl = null, pace = null, stage = null, set = null, ortho = null, clock = 0, before = 0, W = 1, H = 1, run = 0;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function fit() {
   const box = $("scene"); W = box.clientWidth; H = box.clientHeight; if (!gl || !stage) return;
-  gl.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); gl.setSize(W, H, false);
+  gl.setPixelRatio(pace.ratio(H)); gl.setSize(W, H, false);
   const cam = stage.camera, a = W / H, wide = 16 / 9, keep = a >= wide ? 1 : Math.max(0.6, (a / wide) ** 0.68);   // wider than the lessons: never past the edge of a room; narrower: a little off the sides
   cam.aspect = a; cam.fov = 2 * Math.atan(Math.tan(19 * Math.PI / 180) * (wide / a) * keep) * 180 / Math.PI; const up = a > 1 ? Math.round(H * 0.12) : Math.round(H * -0.04); cam.setViewOffset(W, H, 0, up, W, H);   // the words are at the bottom: everything a little higher
   if (set?.iso) {
@@ -42,10 +42,11 @@ function fit() {
   }
 }
 new ResizeObserver(fit).observe($("scene"));
-function draw() { stage.update(clock, clock); gl.render(stage.scene, set?.iso ? ortho : stage.camera); }
+function draw() { const a = performance.now(); stage.update(clock, clock); const b = performance.now(); gl.render(stage.scene, set?.iso ? ortho : stage.camera); pace.took(b - a, performance.now() - b); }
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (now - before) / 1000); before = now;
+  if (!gl || !pace.ready(now, stage?.scene)) return;
+  const dt = Math.min(0.2, (now - before) / 1000); before = now;
   if (!stage || document.hidden || !book.hidden || window.WhichWay.hold) return;
   clock += dt; draw();
 }
@@ -233,7 +234,7 @@ $("again").onclick = async () => {
 (async () => {
   fade.classList.add("on");
   try { await load(); } catch { fade.firstElementChild.textContent = navigator.onLine ? "This game couldn't load. Try again in a minute." : "Connect to the internet to play the first time."; fade.classList.add("age"); return; }
-  gl = new THREE.WebGLRenderer({ canvas: view, antialias: true }); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 120);
+  gl = new THREE.WebGLRenderer({ canvas: view, antialias: true }); gl.shadowMap.enabled = true; pace = window.LessonCore.pace(THREE, gl, { changed: () => fit() }); ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 120);
   const saved = S.settings().life; try { L = saved?.v === 1 && !sceneOf(saved).end ? saved : newLife(); } catch { L = newLife(); }   // back in the middle of a life: right where it was
   window.WhichWay = { get life() { return L; }, jump(at, more = {}) { Object.assign(L, more, { at }); show(); }, at(t) { clock = t; draw(); }, get stage() { return stage; }, get clock() { return clock; } };
   requestAnimationFrame(frame); show();

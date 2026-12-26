@@ -1036,7 +1036,7 @@
   }
 
   const made = {};
-  function render(id, { take = 0, sampleRate = 48000, beat = true, engine = "boba", solo = "auto", seed = 0 } = {}) {
+  function render(id, { take = 0, sampleRate = 48000, beat = true, engine = "boba", solo = "auto", seed = 0, gentle = false } = {}) {
     const k = [id, take, sampleRate, beat, engine, solo, seed].join("|");
     return (made[k] ??= (async () => {
       const [kits, pack] = await Promise.all([
@@ -1048,8 +1048,10 @@
       const Off = root.OfflineAudioContext || root.webkitOfflineAudioContext;
       const starts = [];
       for (let b = 0; b < beats; b += song.beats) starts.push(b);
-      for (let i = 0; i < starts.length; i += 4) {
-        const chunk = await Promise.all(starts.slice(i, i + 4).map(async (b) => {
+      const few = gentle ? 1 : 4;                                       // gentle (a TV, while the lesson plays): a bar at a time, with room for the picture between
+      for (let i = 0; i < starts.length; i += few) {
+        if (gentle) await new Promise((ok) => setTimeout(ok, 120));
+        const chunk = await Promise.all(starts.slice(i, i + few).map(async (b) => {
           const c = new Off(2, Math.ceil((song.beats * spb + PRE + TAIL) * sampleRate), sampleRate);
           schedule(c, c.destination, id, PRE - b * spb, { take, beat, engine, solo, seed, kits, pack, range: [b, b + song.beats] });
           return { b, buf: await c.startRendering() };

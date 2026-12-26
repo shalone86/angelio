@@ -5,7 +5,7 @@
 | Step | What | Done when |
 |---|---|---|
 | 1 ✅ live (Dec 26) | Remote arrows and OK work in Which Way, Lord? and in the 3D lessons (on the site, so keyboards get it too) | a whole life and a whole lesson can be played with only arrows, OK and Back |
-| 2 ⏳ waiting for him | Try both on his Fire TV | he says the 3D runs smoothly, or how slow it is |
+| 2 ⏳ round two | Try both on his Fire TV. Round one (Dec 26): slow to start, very low frame rate; picking answers was easy, he wants left and right only | he says the 3D runs smoothly |
 | 3 | Fire TV app around the site | it opens from his TV's home screen |
 | 4 | Roku: **one** lesson made into video clips that stop at each question | he plays it on his Roku |
 | 5 | Roku: the rest of the lessons, then the game | |
@@ -16,6 +16,16 @@ Try it on any computer: add `?tv=1` to the address (`?tv=0` turns it off), then 
 **His Fire TV:** a TV with Fire TV built in (Dec 26, 2026), where Amazon says 3D (WebGL) works. **Still open:** whether it's smooth enough there; whether the TV is the older kind (Android) or the newer (Vega), which decides the app in step 3.
 
 **His first try, no app needed:** on the TV open the Silk browser, go to angelio.org/watch, and play one lesson and Which Way, Lord? Silk may show its own mouse pointer; the app in step 3 won't.
+
+**Speed, after round one (Dec 26):** measured on a processor slowed 6 times, "Play" to first words went from 10.6 s to 3.3 s, and building a scene is 2.6 times quicker.
+| What was slow | Now |
+|---|---|
+| Every person built every pose they know | only the poses they take in that scene (`uses`, core.js) |
+| The whole lesson's voice was mixed before the first word | a section at a time (`piece`, player.js); the music comes after |
+| Each point of a shadow looked at the map 36 times, at full HD | on a TV 4 times, at 540 lines, 30 pictures a second, and lighter again if still slow (`pace`, core.js) |
+
+**His numbers:** `angelio.org/watch/which-way?fps=1` shows a small box: pictures a second, building time, the TV's chip. A photo of it says what to fix next. **If it's still slow:** lessons on Fire TV become video clips too, like Roku (step 4).
+**Silk's top bar has an arrowhead button:** it changes the remote from a mouse pointer to jumping between buttons.
 
 **His idea:** a Roku app: the lessons, answering the quiz with the remote, and the vocation adventure.
 
