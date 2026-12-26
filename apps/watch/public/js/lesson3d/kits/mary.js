@@ -157,9 +157,9 @@
 
   // ───────── the cave at Bethlehem (christmas.js): Mary holds her Child ─────────
   SETS["mary-bethlehem"] = function (THREE, scene, opts) {
-    const base = SETS["bethlehem-cave"](THREE, scene, opts), AT = [-0.72, -0.1], TURN = 0.22, B = 0.15;
+    const base = SETS["bethlehem-cave"](THREE, scene, opts), AT = [-0.72, -0.1], TURN = 0.22;
     // her Child, her two sleeves and her two hands under him, in one piece against her body (her pose is `arms-crossed`, so her
-    // own arms come round behind him). It dips with her: every figure bobs one block on the same 0.6 s step (core.js, pose()).
+    // own arms come round behind him). Only her head dips (core.js, show()), so it stays where it is.
     const arms = new THREE.Group(), put = boxer(THREE, arms), m = PROPS["swaddled-baby"].vox().mesh(THREE, 0.0185, { mat: { emissive: new THREE.Color("#3a352c") } });
     m.rotation.z = -0.12; m.position.set(-0.075, 0.45, 0.335); arms.add(m);
     for (const s of [-1, 1]) { put(0.13, 0.14, 0.2, "#ffd75e", s * 0.275, 0.335, 0.255); put(0.15, 0.1, 0.14, "#d8a878", s * 0.165, 0.292, 0.375); put(0.15, 0.06, 0.05, "#d8a878", s * 0.165, 0.345, 0.465); }
@@ -167,7 +167,7 @@
     const soft = new THREE.PointLight("#ffdcae", 0.55, 5, 1.2); soft.position.set(0.1, 1.5, 2.0); scene.add(soft);   // so their faces are easy to see
     return { ...base, marks: { ...base.marks, mother: { pos: [AT[0], 0, AT[1]], face: TURN }, father: { pos: [0.68, 0, -0.25], face: -0.5 } },
       shots: { ...base.shots, cave: { pos: [0.1, 1.5, 5.6], look: [0, 1.15, -0.9] }, mother: { pos: [0.05, 1.3, 3.6], look: [0, 0.56, -0.4] } },
-      tick(t, idle, since) { base.tick?.(t, idle, since); arms.position.y = -B * (Math.floor(idle / 0.6) % 2); } };
+      tick(t, idle, since) { base.tick?.(t, idle, since); } };
   };
 
   // ───────── Good Friday (the-cross.js), seen so that everyone stands above the words ─────────

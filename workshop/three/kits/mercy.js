@@ -245,6 +245,6 @@
       solids: [...base.solids, [IC[0], IC[1], 0.64, 0.42, 1.3]], solidNames: [...base.solidNames, "the icon of Christ"],
       shots: { ...base.shots, confession: { pos: [1.4, 1.75, 3.05], look: [1.6, 0.58, -0.35] } },
       parts: { ...(base.parts || {}), "stole.on": { fade: 0.9, set(k) { on = smooth(k); } } },
-      tick(t, idle, since) { base.tick?.(t, idle, since); g.visible = on > 0.02; g.rotation.y = 0.22; g.position.set(PEN[0] - 0.19, HEAD - (Math.floor(idle / 0.6) % 2) * 0.12 + (1 - on) * 0.2, PEN[1] + 0.04); } };
+      tick(t, idle, since) { base.tick?.(t, idle, since); g.visible = on > 0.02; g.rotation.y = 0.22; g.position.set(PEN[0] - 0.19, HEAD - (Math.floor(idle / 0.6) % 2) * 0.06 + (1 - on) * 0.2, PEN[1] + 0.04); } };
   };
 })(typeof window !== "undefined" ? window : globalThis);
