@@ -1613,6 +1613,23 @@ def saints_match_extra(kind):
             out.append([(x, y, z, ("#e3b341" if z == top else "#f4efe2") if c == HAIR else "#2a4f8f" if c in (DRESS, SHOES) else "#e3b341" if c == BELT else c)
                         for x, y, z, c in f if c != INSIDE])
         return h, k, p, out
+    if kind == "theodosius":  # St. Theodosius of the Kyiv Caves: an old brown robe with patches, a rope belt, a monk's little cap
+        h, k, p, fs = with_hat(lambda: monk("#4a3a2e", None, "#c8b48a", True), "skufia")
+        patch = {(2, 0): "#8a7050", (4, 0): "#6a5a72", (2, 1): "#8a7050"}
+        return h, k, p, [[(x, y, z, patch.get((x, z), c) if c == "#4a3a2e" and y <= 3 else c) for x, y, z, c in f] for f in fs]
+    if kind == "nerses":  # St. Nerses the Gracious: the tall pointed black hood of Armenian monks and bishops, a wine-red robe, a gold cross
+        h, k, p, fs = with_hat(lambda: clergy(["#7a2438"] * 4, "#e3b341", chest={(3, 3, 1): GOLD}, beard=True), "klobuk")
+        out = []
+        for f in fs:
+            top = max(z for _, _, z, _ in f)
+            ys = sorted({y for x, y, z, _ in f if z == top}); mid = ys[len(ys) // 2]
+            xs = sorted({x for x, y, z, _ in f if z == top}); cx = xs[len(xs) // 2]
+            out.append(f + [(cx + dx, mid + dy, top + 1, "#0e0e10") for dx in (-1, 0, 1) for dy in (-1, 0, 1)] + [(cx, mid, top + 2, "#0e0e10")])
+        return h, k, p, out
+    if kind == "sergius":  # St. Sergius of Radonezh: a plain brown robe with patches, a dark green stole of the great habit, bareheaded in the woods
+        h, k, p, fs = monk("#6a5236", "#4a3a28", "#3a2c1e", True)
+        stole = {(3, 0), (3, 1), (3, 2), (3, 3)}
+        return h, k, p, [[(x, y, z, ("#2f4a3a" if (x, z) in stole else "#8a7050" if (x, z) == (5, 0) else c) if c == "#6a5236" and y <= 3 else c) for x, y, z, c in f] for f in fs]
     if kind == "macrina":
         h, k, p, fs = nun("#1c1c22", "#1c1c22", "#1c1c22", "#111111")
         return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#e3b341", (0, 2, 2): "#e3b341", (0, 1, 1): "#c8262f"})
@@ -2377,7 +2394,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"saint-{k}-idle": (lambda k=k: saints_match_extra(k)) for k in (
               "peter", "paul", "andrew", "john", "james", "thomas",
               "augustine", "clement", "ignatius", "perpetua", "agnes", "helena",
-              "nicholas", "vladimir", "olga", "macrina", "paraskevi",
+              "nicholas", "vladimir", "olga", "macrina", "paraskevi", "theodosius", "nerses", "sergius",
               "francis", "patrick", "joan", "catherine",
               "john-paul-ii", "kolbe", "therese", "teresa-calcutta", "bakhita",
               "george", "kateri")},
@@ -3541,10 +3558,26 @@ def king_riding():
 
 MAKERS["king-riding-idle"] = king_riding
 
+
+def _sitting(poses, file, paint=lambda f: f):
+    """One of his sitting poses as a figure of its own, with the bob (the head a block lower), for someone riding in a cart."""
+    f = paint([v for v in poses[5] if v[3] != INSIDE])
+    chin = head_at(f)[0] - 3
+    low = {(x, y, z): c for x, y, z, c in f if z < chin}
+    low.update({(x, y, z - 1): c for x, y, z, c in f if z >= chin})
+    h, k, p, _ = read(file)
+    return h, k, p, [f, [(*q, c) for q, c in low.items()]]
+
+
+# The two in the cart of Saint Theodosius (Dec 24, 2026): the saint in his patched robe, and a man in any colors
+MAKERS["saint-theodosius-riding-idle"] = lambda: _sitting(man_beard_poses()[3], "man-beard-idle", lambda f: put_hat([[
+    (x, y, z, {(2, 0): "#8a7050", (4, 0): "#6a5a72"}.get((x, z), "#4a3a2e") if c in (SHIRT, SHOES) else c) for x, y, z, c in f]], "skufia")[0])
+MAKERS["man-riding-idle"] = lambda: _sitting(read("man-poses")[3], "man-idle")
+
 # Every crown is metal (his ask, Dec 24, 2026: "all crowns in all videos should have the armor shine"): the gold on these
 # heads becomes the gold of METALS in core.js, which shines. Belts and trim keep their cloth gold.
 CROWNED = ("constantine-voxel", "esther", "king-david", "king-david-staff", "king-riding", "kitchen-chef-elizabeth", "magi-bearded", "magi-old",
-           "magi-young", "persian-king", "saint-helena", "saint-helena-free", "saint-olga", "saint-vladimir", "solomon", "king-ethelbert", "queen-bertha")
+           "magi-young", "persian-king", "saint-helena", "saint-helena-free", "saint-olga", "saint-vladimir", "solomon", "king-ethelbert", "queen-bertha", "rastislav", "princess-anna")
 
 
 def metal_crown(frames):
@@ -3667,6 +3700,20 @@ def pope_plain():
 MAKERS["saint-gregory-plain-idle"] = pope_plain
 MAKERS["king-ethelbert-sit"] = lambda: low_seat("king-ethelbert-idle")
 MAKERS["queen-bertha-sit"] = lambda: low_seat("queen-bertha-idle")
+
+
+def rastislav():
+    """Rastislav, prince of Moravia, who asked for a teacher his people could understand: his bearded man in a blue robe edged with gold, and a crown."""
+    return with_hat(lambda: clergy(["#2f4f86", "#2f4f86", "#3a5e98", "#7a5230"], GOLD, trim=GOLD, beard=True), "crown-red")
+
+
+def princess_anna():
+    """Anna, the emperor's sister, Saint Vladimir's wife: his veiled woman in purple with a gold belt, a white veil and a crown."""
+    h, k, p, fs = woman_veil("idle")
+    return h, k, p, put_hat([[(x, y, z, "#6b35a0" if c == DRESS else GOLD if c == BELT else "#4a2478" if c == SHOES else c) for x, y, z, c in f] for f in fs], "crown-blue")
+
+
+MAKERS.update({"rastislav-idle": rastislav, "princess-anna-idle": princess_anna, "monk-orthodox-lying": lambda: lying(lambda: monk(*MONKS["monk-orthodox-idle"]))})
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all

@@ -275,7 +275,7 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
             pile[s.place] = s.left;
             paint();
             const last = k === q.steps.length - 1;
-            if (speakIt) say(s.each ? `Shared the ${s.name}!${s.left ? (last ? " Some are left over." : " Trade the extra!") : ""}` : `${s.have} ${s.name} can't go around. Trade them!`);
+            if (speakIt) say(s.each ? `Shared the ${s.name}!${s.left ? (last ? " Some are left over." : " Trade the extra!") : ""}` : s.have === 1 ? `1 ${s.name.replace(/s$/, "")} can't go around. Trade it!` : `${s.have} ${s.name} can't go around. Trade them!`);
           },
         });
         if (s.left && s.place > 0) actions.push({

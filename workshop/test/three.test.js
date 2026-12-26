@@ -103,11 +103,24 @@ test("metal shines only in its own colors, and every weapon can be carried", () 
     assert.ok(["weapon", "shield"].includes(p.gear.hand) && p.gear.grip >= 0 && p.gear.grip < top * 0.03, `${name}: held where it is`);
   }
   // no older character may use a metal color by accident: the shine is only for the soldiers made with it (the gold laurel wreath of Rome's rulers, and every crown: CROWNED in tools/char-variation.py)
-  const dir = path.join(ROOT, "../hub/public/studio/variations"), soldiers = /^martin-asleep|^(roman-(legionary|centurion|officer|ruler|emperor)|constantine-soldier|martin-(soldier|cloak(-half)?)|gothic-warrior|byzantine-soldier|rus-warrior|crusader-knight|sultan-guard|plate-knight|joan-armor|spanish-soldier|samurai|winged-hussar|swiss-guard|constantine-voxel|esther|king-david(-staff)?|king-riding|kitchen-chef-elizabeth|magi-(bearded|old|young)|persian-king|saint-helena(-free)?|saint-olga|saint-vladimir|solomon|justinian|king-ethelbert|queen-bertha|gregory-prefect)-/;
+  const dir = path.join(ROOT, "../hub/public/studio/variations"), soldiers = /^martin-asleep|^(roman-(legionary|centurion|officer|ruler|emperor)|constantine-soldier|martin-(soldier|cloak(-half)?)|gothic-warrior|byzantine-soldier|rus-warrior|crusader-knight|sultan-guard|plate-knight|joan-armor|spanish-soldier|samurai|winged-hussar|swiss-guard|constantine-voxel|esther|king-david(-staff)?|king-riding|kitchen-chef-elizabeth|magi-(bearded|old|young)|persian-king|saint-helena(-free)?|saint-olga|saint-vladimir|solomon|justinian|king-ethelbert|queen-bertha|rastislav|princess-anna|gregory-prefect)-/;
   for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".vox") && !soldiers.test(n))) {
     const b = fs.readFileSync(path.join(dir, f)), i = b.indexOf("RGBA");
     if (i > 0) for (let k = 0; k < 255; k++) assert.ok(!metal.has("#" + b.subarray(i + 12 + k * 4, i + 15 + k * 4).toString("hex")), f);
   }
+});
+
+test("clothes hold still when somebody bobs: his second idle frame is only a dip of the head, or a real movement", needsYaml, async () => {
+  const { figureCells } = await import("../scripts/three.mjs"), { onlyBobs, bobInfo } = loadCore(), eyes = "#2a1a10";
+  const slugs = [path.join(ROOT, "voxels"), path.join(ROOT, "../hub/public/studio/variations"), path.join(ROOT, "../art/vox")].filter((d) => fs.existsSync(d)).flatMap((d) => fs.readdirSync(d)).filter((f) => /-idle\.vox$/.test(f)).map((f) => f.slice(0, -4));
+  let n = 0; const moves = [];
+  for (const s of new Set(slugs)) {
+    const f = figureCells(s, { eyes, hair: "#5a3a1e", skin: "#e0b48c" }); if (f?.length !== 2) continue;
+    const [a, b] = f.map((x) => bobInfo(x, eyes)); if (!a || !b || b.eye >= a.eye) continue;
+    n++; if (!onlyBobs(a, b, Math.max(...f[0].map((c) => c[1])) + 0.5 > 12 ? 2 : 1)) moves.push(s);   // these are played as he drew them (a ball in the air), so look at their clothes
+  }
+  assert.ok(n > 250, `${n} figures`);
+  assert.deepEqual(moves.sort(), ["visitor-juggler-idle", "visitor-peddler-idle"]);
 });
 
 test("every 3D lesson opens and plays: its words, cues, rooms, marks and props", needsYaml, async () => {

@@ -19,8 +19,8 @@ The home row stays one long row in order. The Saints page has three sections, ea
 
 | Section | Groups | Party |
 |---|---|---|
-| Friends and Martyrs (12) | Friends of Jesus + Brave Martyrs | draft for his review: [The Friends and Martyrs Party](https://claude.ai/artifact/FDPvr3PtN3LfqyQmPWUCE1), `workshop/courses/saints-3d/party`, `kits/party-saints.js` |
-| Teachers and Knights (12) | Teachers, Monks and Missionaries + Knights, Friars and Queens | after 9 more saints |
+| Friends and Martyrs (12) | Friends of Jesus + Brave Martyrs | live: `workshop/courses/saints-3d/party`, `kits/party-saints.js` |
+| Teachers and Knights (12) | Teachers, Monks and Missionaries + Knights, Friars and Queens | after 6 more saints |
 | Saints of the Whole World (12) | 1600 to today | after all 12 |
 
 **The six more modern saints** (to make that section twelve: 6 men and 6 women, 6 West and 6 East). None has a figure yet. Facts of the first three are not checked yet.
@@ -35,9 +35,36 @@ The home row stays one long row in order. The Saints page has three sections, ea
 - **Stories:** the Franciscan site for ideas and checking, in our own words, plus Eastern sources. Say when it is a legend.
 - **To check first:** how Eastern Catholics keep Sergius and Nerses.
 
-## Teachers, Monks and Missionaries, second three: John Chrysostom, Dunstan, Olga (drafts, Dec 24, 2026)
+## Knights, Friars and Queens, second three: Nerses the Gracious, Joan of Arc, Sergius of Radonezh (started Dec 25, 2026)
 
-**Status:** drafts for his review, voiced; nothing sent. Lessons: `workshop/courses/saints-teachers-3d/04…06`.
+**Status:** Nerses and Sergius approved Dec 25, 2026. Joan of Arc is still a draft (his note: her statue needs more detail). They finish Teachers and Knights; next is that party (with its own new song), then Saints of the Whole World.
+Lessons: `workshop/courses/saints-knights-3d/04…06`. Kit: `workshop/three/kits/knights-friars-2.js`.
+
+| Saint | Scenes | Tap |
+|---|---|---|
+| Nerses | the Red Monastery (`red-monastery`) · his window over the river (`hromkla-room`) · the sick outside Edessa (`edessa-gate`) · heaven · the church today | the window: the sun comes up |
+| Joan of Arc | her village (`domremy`) · the hidden king (`chinon-hall`) · Orleans (`orleans`) · the crowning (`reims-crowning`) · her cell (`rouen-cell`) · heaven · a church today (`joan-today`) | her banner opens |
+| Sergius | the oak and his home (`radonezh-field`) · the forest and the bear, then the spring (`radonezh-forest`, `monks: true`) · heaven · an icon corner | the bread: the bear eats it |
+
+**Said as we know it:** the riddle about the sun is ours, made like his (no English text of his own riddles was found; the lesson says "a riddle like his"). Nerses led the Armenian Church, which was not then in full communion with Rome; the lesson says only that he worked for peace between Christians. Joan's answer to the voices came some years after the first one; the lesson puts them together. Her death is told gently, with no fire. For Sergius, the battle and the princes are left out. The oak, the bread, the bear and the spring are all in the Life his own monk Epiphanius wrote.
+
+**Review pages (private):** Nerses `6067eef2-67b6-4067-b307-8fe76e80e5fc` · Joan of Arc `9492b9c5-1a4e-465b-8c1d-5d95a3343216` · Sergius `0de8c3bc-c6bd-4c16-b5ac-dd6090c53bca`
+
+## Knights, Friars and Queens, first three: Clare, Theodosius of the Kyiv Caves, Elizabeth of Hungary (started Dec 24, 2026)
+
+**Status (Dec 25):** drafts; his notes are fixed and he approved all three; sent to Watch & Sing Dec 25. Course `saints-knights-3d`, shelf color blue over gold.
+
+**New:** kit `knights-friars` (sets `assisi-square`, `portiuncula`, `damiano-garden`, `damiano-night`, `clare-today`, `kyiv-cave`, `caves-yard` with `feast: true`, `kyiv-road`, `wartburg-road`, `elizabeth-church`, `elizabeth-hospital`, `elizabeth-today`; props `assisi-house`, `rus-cart`, `wood-pile`, `hand-mill`, `flour-sack`, `wartburg-castle`, `night-window`, `apron-roses`, `feast-bread`, `gold-monstrance`), figure `saint-theodosius-idle`, icon `icon-saint-theodosius`, `pews: false` for `farmer-chapel` and `latin-church`, `hold-low` for short sleeves.
+
+**Said as we know it:** whose soldiers came to San Damiano is left out, and what held the Blessed Sacrament is shown as a monstrance (the books differ). The driver's words to Theodosius are ours, made short from the book; his hard mother is left out. The roses are told as an old story.
+
+**Review pages:** Clare https://claude.ai/artifact/92LJ8mbB3VE8GqGCvfAbE8 · Theodosius https://claude.ai/artifact/Egme4FuSUQ75TDeXB32TZG · Elizabeth https://claude.ai/artifact/Skzr6nxefhYdBEVX3pauYs
+
+**Next step:** his notes; then Nerses, Joan of Arc and Sergius, and the Teachers and Knights party.
+
+## Teachers, Monks and Missionaries, second three: John Chrysostom, Dunstan, Olga
+
+**Status:** all three approved and live (Dec 24, 2026). Lessons: `workshop/courses/saints-teachers-3d/04…06`. Next: Clare, Theodosius of the Kyiv Caves, Elizabeth of Hungary.
 New places and things are in `kits/teachers-monks-2.js`: a hospital over the Bosphorus, Dunstan's tiny workshop, the king's cliff (his horse goes with him),
 Kyiv on its hill, the river under the town; harp, anvil, bell to tap, crown, log house, wooden church, log wall, river boat, bay horse. New icon: Saint John Chrysostom.
 **Said as we know it:** what the king and the empress say is ours. Olga was fierce before her baptism (said gently); where she was baptized is not certain, so no place is named.

@@ -32,6 +32,8 @@ const PEOPLE = {
   girl: ["child-girl-idle", { hair: "#a8582a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e0524a", belt: "#ffd9a0", shoes: "#6b3a24" }],
   boy2: ["child-idle", { hair: "#c98a3c", eyes: "#2a1a10", skin: "#f3cfa4", shirt: "#3fa35a", belt: "#4a2c1a", shoes: "#4a2c1a" }],
   girl2: ["child-girl-idle", { hair: "#23160f", eyes: "#2a1a10", skin: "#8a5a34", dress: "#ffc93c", belt: "#ffffff", shoes: "#6b3a24" }],
+  "boy-walk": ["child-walk", { hair: "#2e1d12", eyes: "#2a1a10", skin: "#a8703e", shirt: "#2f7fd8", belt: "#4a2c1a", shoes: "#4a2c1a" }],
+  "girl-walk": ["child-girl-walk", { hair: "#a8582a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e0524a", belt: "#ffd9a0", shoes: "#6b3a24" }],
   grandpa: ["grandfather-idle", { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" }],
 };
 /** People from the Studio's variations, for stickers. */

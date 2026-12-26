@@ -126,8 +126,8 @@
 
   // ───────── a rosary in praying hands: two strings of beads that hang from them, a medal and a cross ─────────
   const handVox = (bead, n) => { const v = new Vox(); for (let i = 0; i < n; i++) { const w = [2, 3, 3, 2][Math.min(3, i + (n < 4 ? 4 - n : 0))], y = -i * 3; for (const s of [-1, 1]) { const x = s > 0 ? w : -w - 1; v.box(x, y - 1, 0, x + 1, y, 1, i === 1 && s > 0 ? "#e2b444" : bead); v.set(s > 0 ? w : -w, y - 2, 0, "#c99a34"); } } const b = -n * 3; v.box(-1, b - 2, 0, 1, b, 1, "#e2b444"); v.set(0, b - 3, 0, "#c99a34"); v.box(0, b - 11, 0, 1, b - 4, 1, "#e2b444"); v.box(-2, b - 7, 0, 3, b - 6, 1, "#e2b444"); return v; };
-  /** Hangs a rosary from each pair of hands in `list`: { mark, hand: [x, y, z] in the person's own space, drop: the bob, bead, n, v }. */
-  const inHands = (THREE, scene, marks, list) => { const all = list.map((q) => { const g = new THREE.Group(), m = new THREE.Mesh(layered(THREE, handVox(q.bead, q.n ?? 6), q.v ?? 0.0125), new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, emissive: new THREE.Color("#1c1812") })); m.position.set(...q.hand); m.castShadow = true; g.add(m); const k = marks[q.mark]; g.position.set(...k.pos); g.rotation.y = k.face; scene.add(g); return { g, m, q, y: k.pos[1] }; }); return (idle) => all.forEach(({ g, m, q, y }) => { g.position.y = y - q.drop * (Math.floor(idle / 0.6) % 2); m.rotation.z = Math.sin(idle * 1.1 + y * 9 + q.hand[1] * 20) * 0.05; }); };
+  /** Hangs a rosary from each pair of hands in `list`: { mark, hand: [x, y, z] in the person's own space, bead, n, v }. Only the head dips (core.js), so they hang still. */
+  const inHands = (THREE, scene, marks, list) => { const all = list.map((q) => { const g = new THREE.Group(), m = new THREE.Mesh(layered(THREE, handVox(q.bead, q.n ?? 6), q.v ?? 0.0125), new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, emissive: new THREE.Color("#1c1812") })); m.position.set(...q.hand); m.castShadow = true; g.add(m); const k = marks[q.mark]; g.position.set(...k.pos); g.rotation.y = k.face; scene.add(g); return { g, m, q, y: k.pos[1] }; }); return (idle) => all.forEach(({ g, m, q, y }) => { m.rotation.z = Math.sin(idle * 1.1 + y * 9 + q.hand[1] * 20) * 0.05; }); };
 
   SETS["rosary-evening"] = function (THREE, scene, opts = {}) {
     const base = SETS["living-room"](THREE, scene, { vase: "broken" }), WZ = -2.6, wx = -0.95; base.parts["vase.clean"].set(1);
@@ -145,8 +145,8 @@
     const glow = new THREE.PointLight("#ffc070", 0.55, 4.5, 1.3); glow.position.set(SX, 1.0, SZ - 0.1); scene.add(glow); const lamp = new THREE.PointLight("#ffd08a", 0.5, 4, 1.3); lamp.position.set(1.3, 1.5, -1.3); scene.add(lamp);
     const S = base.marks, marks = { gran: at(-1.42, -1.63, 0.15, 0.35), opa: at(-0.47, -1.63, 0.05, 0.35), teen: at(-2.75, -1.0, 0.45), boy: at(-1.55, 0.2, 0.45), girl: at(-0.5, 0.2, 0.2), mom: at(1.2, -0.3, -0.4), dad: at(2.55, -0.85, -0.5) };
     const swing = opts.beads === false ? null : inHands(THREE, scene, marks, [
-      { mark: "mom", hand: [-0.075, 0.44, 0.462], drop: 0.15, bead: "#f6f0e6", n: 3, v: 0.0105 }, { mark: "dad", hand: [-0.075, 0.44, 0.462], drop: 0.15, bead: "#7a3a22", n: 3, v: 0.0105 },
-      { mark: "teen", hand: [-0.069, 0.54, 0.425], drop: 0.138, bead: "#3f78c2", n: 4 }, { mark: "boy", hand: [-0.06, 0.4, 0.375], drop: 0.12, bead: "#3a9a5a", n: 3, v: 0.0105 } ]);
+      { mark: "mom", hand: [-0.075, 0.44, 0.462], bead: "#f6f0e6", n: 3, v: 0.0105 }, { mark: "dad", hand: [-0.075, 0.44, 0.462], bead: "#7a3a22", n: 3, v: 0.0105 },
+      { mark: "teen", hand: [-0.069, 0.54, 0.425], bead: "#3f78c2", n: 4 }, { mark: "boy", hand: [-0.06, 0.4, 0.375], bead: "#3a9a5a", n: 3, v: 0.0105 } ]);
     return { marks, shots: { wide: { pos: [0.15, 1.95, 5.3], look: [0.0, 0.72, -0.9] }, close: { pos: [-1.88, 1.55, 3.1], look: [-1.84, 0.46, -0.8] } }, solids: base.solids, solidNames: base.solidNames, parts: {},
       tick(t, idle) { base.tick(t, idle); swing?.(idle); flame.scale.y = 1 + Math.sin(idle * 9) * 0.15; glow.intensity = 0.55 + Math.sin(idle * 6.3) * 0.04; } };
   };

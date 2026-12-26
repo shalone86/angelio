@@ -146,7 +146,7 @@ export function artUrls(art) {
 }
 
 /** Learning apps whose animals read their own lessons. */
-export const HOST_APPS = ["snap", "fractions", "maps"];
+export const HOST_APPS = ["snap", "fractions", "maps", "measure", "doubles"];
 /** One app's animals' recordings (apps/<app>/public/js/host-lines.js: { animal: "id id …" } and their version). */
 export const hostUrls = (lines = {}, version = "", app = "snap") => Object.entries(lines).flatMap(([who, ids]) => ids.split(" ").filter(Boolean).map((id) => `/${app}/said/${who}/line-${id}.m4a?v=${version}`));
 

@@ -1640,6 +1640,8 @@ export const LEVELS = [
 
 export const levelById = (id) => LEVELS.find((l) => l.id === id);
 
+/** How many rounds a level has, all recorded by its host; a lesson mixes them (host-voice.js mixRounds). */
+export const ROUNDS = 6;
 export function makeLevel(level, seed = Date.now()) {
   const rand = seeded(seed);
   return level.gen(rand).slice(0, PER_LEVEL);

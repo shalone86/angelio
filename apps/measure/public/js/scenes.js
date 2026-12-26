@@ -723,7 +723,7 @@ function moneyCount(q) {
       const i = idx + j;
       acts.push({ finger: { svg: [g.slot(i).x, g.slot(i).y] }, travel: 650, set: { ring: i }, to: { val: cum[i] }, ms: 450 });
     }
-    steps.push({ caption: `${MONEY_META[k].label}${n > 1 ? "s" : ""} are worth ${MONEY_META[k].tag} each. Count: ${Array.from({ length: n }, (_, j) => fmtMoney(cum[idx + j])).join(", ")}.`, acts });
+    steps.push({ caption: `${n > 1 ? `${MONEY_META[k].label.replace(/y$/, "ie")}s are` : `A ${MONEY_META[k].label} is`} worth ${MONEY_META[k].tag} each. Count: ${Array.from({ length: n }, (_, j) => fmtMoney(cum[idx + j])).join(", ")}.`, acts });
     idx += n;
   }
   steps.push(pickStep(q, `All together: ${q.answer}. ${q.why}`));

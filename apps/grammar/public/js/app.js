@@ -24,6 +24,10 @@ import { viewCopy } from "./copy.js";
 
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
+import { loadThings, lessonPic } from "./things.js";
+import { plainIcons } from "./icons.js";
+plainIcons(); // our pictures and icons in place of emoji
+loadThings();
 const app = document.getElementById("app");
 
 const route = createRouter([
@@ -96,7 +100,7 @@ function viewPlay(id) {
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
       <div class="bubble" aria-live="polite">
-        <span class="mascot" aria-hidden="true">${stage.emoji}</span>
+        <span class="mascot" aria-hidden="true">${lessonPic(stage.emoji)}</span>
         <p class="say"></p>
       </div>
       <div class="card game-stage"></div>
