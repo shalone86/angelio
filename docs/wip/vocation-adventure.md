@@ -1,6 +1,6 @@
 # Which Way, Lord? The vocation adventure (his wife's idea, Dec 26, 2026)
 
-**Status:** second draft of the scenes in `vocation-adventure-scenes.md`, nothing built. **Next step:** he and his wife mark up the scenes, then build.
+**Status:** scenes approved Dec 26 (`vocation-adventure-scenes.md`). **Next step:** build "Growing up" and "Marriage".
 **Decided (Dec 26):** the name is **Which Way, Lord?** It lives in **Games**, with a card in Watch & Sing that opens the same game. Isometric for
 picking a road, lesson view for the scenes. A cardinal very rarely becomes Pope (about 1 time in 20).
 

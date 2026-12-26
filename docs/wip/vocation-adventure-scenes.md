@@ -1,7 +1,6 @@
 # Which Way, Lord? The scenes (second draft)
 
-**Status:** second draft with his notes of Dec 26, nothing built. **Next step:** he and his wife mark this up, then build "Growing up" and
-"Marriage" first so the kids can try it. The idea and its rules: `vocation-adventure.md`.
+**Status:** approved Dec 26 ("no other notes"). **Next step:** build "Growing up" and "Marriage" first so the kids can try it. The idea and its rules: `vocation-adventure.md`.
 
 50 short scenes. One life goes through about 16 to 22 of them. **Bold words are the buttons**; everything is read aloud; no button is wrong.
 ⇄ means you change roads.
@@ -32,8 +31,8 @@
 
 Plays when a girl walks to the priest's road. A boy hears it too, after he is ordained (23).
 
-> "Jesus chose twelve men to be his apostles. The apostles chose men to come after them. The Church must keep doing what Jesus did, and she
-> can't change it. So only men can be deacons, priests and bishops.
+> "Jesus chose twelve men to be his apostles. The apostles chose men to come after them. The Church must keep doing what Jesus did, and
+> the Church can't change it. So only men can be deacons, priests and bishops.
 >
 > Does that mean God loves boys more? No! The greatest of all the saints is a woman: the Virgin Mary. She was never a priest.
 > Being a priest isn't a prize. The greatest in heaven are the saints, and you can be one!"
