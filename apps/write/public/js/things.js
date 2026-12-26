@@ -9,7 +9,7 @@ export const THING_PICS = {
 export const thing = (file) => `<img class="thing" src="things/${file}.webp" alt="" width="256" height="256" draggable="false">`;
 /** Who hosts each grade: its picture and its recorded voice (host-voice.js). */
 export const HOSTS = { 1: "ladybug", 2: "crab", 3: "peacock", 4: "polar-bear", 5: "crow" };
-export const hostPic = (grade, or = "") => (HOSTS[grade] ? thing(`host-${HOSTS[grade]}`) : or);
+export const hostPic = (grade, or = "") => (HOSTS[grade] ? thing(`host-${HOSTS[grade]}`).replace("<img", "<img data-host") : or);
 /** Every picture file in things/. */
 export const FILES = [...new Set([...Object.values(THING_PICS), ...Object.values(HOSTS).map((x) => `host-${x}`)])];
 /** Fetch them all early, so none pops in late in the middle of a question. */

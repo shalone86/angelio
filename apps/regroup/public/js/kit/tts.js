@@ -207,11 +207,15 @@ export function splitSentences(text) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function playThrough(url, rate) {
+let watcher = null;
+/** js/host-bob.js: fn(player, url) is called as a host starts to say something, and what it gives back as the host stops. */
+export function watchVoice(fn) { watcher = fn; }
+/** Play a recording to its end. host: a host is saying it (not Mom's or Dad's sound), so its picture talks along. */
+function playThrough(url, rate, host = false) {
   return new Promise((resolve, reject) => {
-    let timer;
+    let timer, quiet = host ? watcher?.(player, url) : null;
     const arm = () => { clearTimeout(timer); timer = setTimeout(done, 20000); }; // gives up only after 20 s of NO progress, so long clips finish
-    const done = () => { player.onended = player.onpause = player.onerror = null; player.removeEventListener?.("timeupdate", arm); clearTimeout(timer); resolve(); };
+    const done = () => { player.onended = player.onpause = player.onerror = null; player.removeEventListener?.("timeupdate", arm); clearTimeout(timer); quiet?.(); quiet = null; resolve(); };
     player.onended = player.onpause = done;
     player.onerror = () => { done(); reject(new Error("Audio could not be played.")); };
     player.addEventListener?.("timeupdate", arm);
@@ -408,7 +412,7 @@ async function playPieces(text, rate, id, server) {
     const p = list[i];
     if (p.pause) { await sleep(p.pause); continue; }
     if (p.clip && player) {
-      try { await playThrough(p.clip, rate); continue; } catch { if (server) urls[i] = serverUrl(p.text, voice); }
+      try { await playThrough(p.clip, rate, p.host); continue; } catch { if (server) urls[i] = serverUrl(p.text, voice); }
     }
     if (!server) { await speakBrowser(p.text, rate * 0.95, id); continue; }
     let url;
@@ -421,7 +425,7 @@ async function playPieces(text, rate, id, server) {
       continue;
     }
     if (id !== playId) return;
-    await playThrough(url, rate);
+    await playThrough(url, rate, Boolean(hostLines));
   }
 }
 

@@ -4,6 +4,7 @@
 import { lineId, setHostLines } from "./kit/tts.js";
 import { HOST_LINES, HOST_VERSION } from "./host-lines.js";
 import { HOSTS } from "./things.js";
+import "./host-bob.js";
 
 const LONE = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 /** The words alone, so "Great job!" and "great job." are one recording, a counted "3" is "three", and a 💡 in front doesn't matter. */
@@ -17,7 +18,7 @@ const HAVE = Object.fromEntries(Object.entries(HOST_LINES).map(([k, v]) => [k, n
 /** What an animal plays for a sentence: its recording, or null if it has none. */
 export function hostPieces(who, sentence) {
   const id = hostId(sentence);
-  return HAVE[who]?.has(id.slice(5)) ? [{ clip: new URL(`../said/${who}/${id}.m4a?v=${HOST_VERSION}`, import.meta.url).href, text: sentence }] : null;
+  return HAVE[who]?.has(id.slice(5)) ? [{ clip: new URL(`../said/${who}/${id}.m4a?v=${HOST_VERSION}`, import.meta.url).href, text: sentence, host: true }] : null;
 }
 /** Who reads from now on: a grade's animal, or the usual voice (no grade). */
 export function hostReads(grade) { const who = HOSTS[grade]; setHostLines(who ? (s) => hostPieces(who, s) : null); }

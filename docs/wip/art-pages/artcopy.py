@@ -24,7 +24,7 @@ if os.path.isdir(SAID):
     swap('js/host-voice.js', [('new URL(`../said/${who}/${id}.m4a?v=${HOST_VERSION}`, import.meta.url).href', 'saidPack(who, id).then((f) => f[id])'), ('/** Who reads from now on', """const packs = {};
 const saidPack = (who, id) => (packs[`${who}-${id.charCodeAt(id.length - 1) % 8}`] ??= new Promise((ok, no) => { const s = document.createElement("script"); const k = `${who}-${id.charCodeAt(id.length - 1) % 8}`; s.src = `said-${k}.js`; s.onload = () => ok(window.SAID[k]); s.onerror = no; document.head.append(s); }));
 /** Who reads from now on""")])
-    swap('js/kit/tts.js', [('await playThrough(p.clip, rate)', 'await playThrough((window.ownClip ?? ((u) => u))(await p.clip), rate)')])
+    swap('js/kit/tts.js', [('await playThrough(p.clip, rate, p.host)', 'await playThrough((window.ownClip ?? ((u) => u))(await p.clip), rate, p.host)')])
     for who in sorted(os.listdir(SAID)):
         parts = {}  # eight small files a host, by the id's last letter, so a phone fetches only what it plays
         for f in sorted(os.listdir(SAID + who)) if os.path.isdir(SAID + who) else []:

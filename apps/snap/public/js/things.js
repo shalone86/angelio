@@ -18,7 +18,7 @@ export const longPic = (what, s) => img("long-pic", `${what}-${Math.round(s * 10
 export const basketPic = (color) => img("thing", color ? `basket-${color}` : "basket");
 /** Who hosts each topic: every topic has its own animal (and, once they're recorded, its own voice). */
 export const HOSTS = { numbers: "Bear", shapes: "Cat", colors: "Bunny", patterns: "Songbird", compare: "Elephant", twenty: "Sheep", estimate: "Squirrel" };
-export const hostPic = (topic) => img("thing", `host-${HOSTS[topic] ? topic : "numbers"}`);
+export const hostPic = (topic) => img("thing", `host-${HOSTS[topic] ? topic : "numbers"}`).replace("<img", "<img data-host");
 const CORNER = new Set(["🧲", "✂️", "⚖️", "🧩", "🎯"]); // the others are in the example already
 /** A "How it works" card: the topic's host tells it, and its picture sits in the example's corner (a magnet isn't the host). */
 export const withPic = (card, topic) => card && { ...card, emoji: hostPic(topic), exampleHtml: (!CORNER.has(card.emoji) ? "" : `<span class="card-pic" aria-hidden="true">${pic(card.emoji)}</span>`) + card.exampleHtml };
