@@ -277,6 +277,37 @@ function lineClip(text) {
   }
   return null;
 }
+// Letter names ("B, A, G."): Mom's or Dad's own, recorded at angelio.org/admin/sounds, "Letter names" (saved as "name-b"). Six are
+// the same as a sound they recorded ("ay" is A). A run of letters is theirs only when one of them has every letter in it.
+const NAME_ALSO = { a: "ay", e: "ee", i: "eye", o: "oh", r: "ar", u: "yoo" };
+function nameClips(letters) {
+  const want = chosenVoice();
+  for (const set of new Set([want, "f", "m"])) {
+    if (set.startsWith("v-")) continue; // family friends record lines only
+    const ids = letters.map((l) => [`name-${l}`, NAME_ALSO[l]].find((id) => id && lineIndex?.[set]?.[id] != null));
+    if (ids.every(Boolean)) return ids.map((id) => `/api/clip?set=${set}&id=${id}&v=${lineIndex[set][id]}`);
+  }
+  return null;
+}
+/** The list of recordings (from /api/clips; tests give their own). */
+export function setLineIndex(clips) { lineIndex = clips; }
+// Two or more capitals in a row, or one that isn't the word "A" or "I"; not T-shirt, O'Brien or an initial.
+const NAMES = /(?<![\p{L}\p{N}'’.-])(?:[A-Z](?:,? [A-Z])+|[B-HJ-Z])(?![\p{L}\p{N}'’-]|\. \p{Lu}\p{Ll})/gu;
+const NAME_GAP = 120;
+/** A sentence with its letter names as recordings; the words around them stay with the voice. */
+function namedPieces(s) {
+  const out = [], text = (t) => { t = t.replace(/^[\s,;:.!?]+/, "").trim(); if (/[\p{L}\p{N}]/u.test(t)) out.push({ text: t }); };
+  let last = 0;
+  for (const m of s.matchAll(NAMES)) {
+    const letters = m[0].match(/[A-Z]/g), clips = nameClips(letters.map((l) => l.toLowerCase()));
+    if (!clips) continue;
+    text(s.slice(last, m.index)); last = m.index + m[0].length;
+    clips.forEach((clip, i) => { if (i) out.push({ pause: NAME_GAP }); out.push({ clip, text: letters[i] }); });
+  }
+  if (!last) return [{ text: s }];
+  text(s.slice(last));
+  return out;
+}
 let voicesReady = Promise.resolve([]);
 if (typeof fetch !== "undefined" && typeof location !== "undefined" && location.protocol === "https:") {
   const code = local("angelio:code");
@@ -348,7 +379,7 @@ function markedPieces(text) {
     buf = "";
     if (!t || !/[\p{L}\p{N}]/u.test(t)) return; // nothing to say (a lone "." between two sounds)
     // One clip per sentence, so stock lines ("Great job!") are made once and reused.
-    for (const s of splitSentences(t)) if (s) out.push(...(hostSays(s) ?? [{ text: s }])); // a host reads the words around a sound
+    for (const s of splitSentences(t)) if (s) out.push(...(hostSays(s) ?? namedPieces(s))); // a host reads the words around a sound
   };
   for (const m of text.matchAll(MARK)) {
     buf += text.slice(last, m.index);
