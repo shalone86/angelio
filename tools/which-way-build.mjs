@@ -22,7 +22,7 @@ export function everyScene(lives = 3000) {
   for (let i = 0; i < lives; i++) {
     const L = newLife(i * 7919 + 13); let h = i;
     for (let n = 0; n < 200; n++) {
-      const s = sceneOf(L), key = [s.id, s.place, L.sex, L.rite, L.job, L.family, L.want, L.where, L.vow, L.calling, L.sisterWork, L.hermit, L.married, JSON.stringify(s.opts ?? {}), s.say].join("|");
+      const s = sceneOf(L), key = [s.id, s.place, L.sex, L.rite, L.job, L.family, L.want, L.where, L.vow, L.calling, L.sisterWork, L.hermit, L.married, L.single, JSON.stringify(s.opts ?? {}), s.say].join("|");
       if (!seen.has(key)) seen.set(key, { scene: s, life: structuredClone(L) });
       if (s.end) break;
       const c = s.choices.filter((x) => !x.stay); h = (h * 48271 + 11) % 2147483647;
