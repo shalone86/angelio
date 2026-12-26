@@ -43,12 +43,13 @@ const Lead = (L) => (girl(L) ? "abbess" : "abbot"), Monks = (L) => (girl(L) ? "N
 /** Where the monks or nuns live: four spots far enough apart for wide veils and hats, and a camera close to them. */
 const GREEN = { place: "pray-work-today", marks: { chief: [-0.7, 0.3, 0.45], me: [0.65, 0.35, -0.4], m3: [-2.0, 0.35, 0.6], m4: [1.95, 0.3, -0.6] }, shots: { near: { pos: [0, 1.6, 5.1], look: [0, 1.15, -1.2] } } };
 const MONASTERY = { monk: { west: GREEN, east: { place: "caves-yard", marks: { chief: [-0.75, 0.35, 0.45], me: [0.6, 0.4, -0.4], m3: [-2.05, 0.4, 0.65], m4: [1.95, 0.45, -0.6] }, shots: { near: { pos: [0, 1.65, 4.9], look: [0, 1.15, -1] } } } },
-  nun: { west: GREEN, east: { place: "macrina-monastery", marks: { chief: [-0.05, 0.4, 0.45], me: [1.35, 0.45, -0.4], m3: [-1.45, 1.0, 0.7], m4: [2.7, 0.3, -0.6] }, shots: { near: { pos: [0.6, 1.7, 5.1], look: [0.6, 1.2, -1] } } } } };
+  nun: { west: GREEN, east: { place: "macrina-monastery", marks: { chief: [-0.05, 0.4, 0.45], me: [1.35, 0.45, -0.4], m3: [-1.45, 0.85, 0.7], m4: [2.7, 0.3, -0.6] }, shots: { near: { pos: [0.6, 1.75, 5.9], look: [0.6, 1.2, -1] } } } } };
 const monastery = (L, more = {}) => { const m = MONASTERY[girl(L) ? "nun" : "monk"][L.rite]; return { ...m, shot: "near", marks: { ...m.marks, off: [0, 9, 0], ...more } }; };
 /** Where they pray. */
-const chapel = (L) => ({ place: east(L) ? "monks-prayer" : "clare-today", shot: "all", shots: { all: { pos: [0.1, 1.95, 4.95], look: [0.1, 1.0, -1.1] } }, marks: { chief: [-0.75, 0.0, 0.45], me: [0.6, 0.05, -0.35], m3: [-2.1, 0.1, 0.7], m4: [1.95, 0.05, -0.7], off: [0, 9, 0] } });
+const chapel = (L) => ({ place: east(L) ? "monks-prayer" : "clare-today", shot: "all", shots: { all: { pos: [0.05, 1.95, 4.72], look: [0.05, 1.0, -1.1] } }, marks: { chief: [-0.75, -0.2, 0.45], me: [0.6, -0.15, -0.35], m3: [-2.1, -0.15, 0.7], m4: [1.95, -0.2, -0.7], off: [0, 9, 0] } });
 /** The sisters' house. */
 const convent = (L) => ({ place: "sisters-garden", shot: "all", shots: { all: { pos: [0.75, 1.95, 6.7], look: [0.05, 1.05, 1] } }, marks: { chief: [-0.45, 1.55, 0.35], me: [0.9, 1.75, -0.3], s3: [-1.75, 1.75, 0.65], s4: [2.2, 1.65, -0.6], off: [0, 9, 0] } });
+const HOLD = (L) => (girl(L) ? "hold-low" : "hold-out");   // long hair or a veil hangs where the arms would go: a row lower
 const HOME = { forest: "hermit-forest", cave: "hermit-cave", desert: "hermit-desert" };
 
 /** What a priest, bishop, cardinal or pope wears every day. */
@@ -491,8 +492,8 @@ export const SCENES = {
     cast: { ab: leader(L, { mark: "chief" }), you: grown(L, { mark: "me" }) }, cues: [{ at: "smiles", ab: "wave" }, { at: "What", you: "think" }],
     say: `Knock, knock! The big monastery door opens, and an old ${aMonk(L)} smiles at you. Come in! Everybody here prays, and everybody works. What work will you do?`,
     choices: [
-      { icon: "🍞", text: "Bake the bread", reply: "Forty loaves every morning! Your first ones come out flat, so you call them pancakes.", cues: [{ at: 0, show: "bake", holds: { bake: "you" }, you: "hold-out", ab: "stand" }], page: "You baked the bread at the monastery.", set: (l) => { l.monkWork = "bread"; }, to: "bell" },
-      { icon: "📖", text: "Write books", reply: "You write every page in your very best writing. Then the cat walks across the wet ink!", cues: [{ at: 0, show: "book", holds: { book: "you" }, you: "hold-out", ab: "stand" }], page: "You wrote beautiful books at the monastery.", set: (l) => { l.monkWork = "books"; }, to: "bell" },
+      { icon: "🍞", text: "Bake the bread", reply: "Forty loaves every morning! Your first ones come out flat, so you call them pancakes.", cues: [{ at: 0, show: "bake", holds: { bake: "you" }, you: HOLD(L), ab: "stand" }], page: "You baked the bread at the monastery.", set: (l) => { l.monkWork = "bread"; }, to: "bell" },
+      { icon: "📖", text: "Write books", reply: "You write every page in your very best writing. Then the cat walks across the wet ink!", cues: [{ at: 0, show: "book", holds: { book: "you" }, you: HOLD(L), ab: "stand" }], page: "You wrote beautiful books at the monastery.", set: (l) => { l.monkWork = "books"; }, to: "bell" },
       { icon: "🥕", text: "Grow a garden", reply: "Carrots, beans, and honey from the bees. You say good morning to every single bee.", cues: [{ at: 0, show: "can", holds: { can: "you" }, you: "hold-one", ab: "stand" }], page: "You grew the monastery's garden.", set: (l) => { l.monkWork = "garden"; }, to: "bell" },
     ],
   }),
@@ -532,13 +533,13 @@ export const SCENES = {
     ],
   }),
   promises: (L) => { const go = sisterly(L) ? "sisterDay" : "surprise1", page = `You made your promises, and you became a ${{ monk: "monk", nun: "nun", sister: "sister", missionary: "missionary sister" }[L.vow]}.`; return {
-    ...chapel(L), age: "31 years old", props: { cake: { kit: "feast-bread", mark: "off", hidden: true } }, marks: { off: [0, 9, 0], a: [-2.45, 0.1, 0.7], chief: [-1.15, 0.0, 0.5], me: [0.15, 0.1, 0], ma: [1.4, 0.0, -0.55], pa: [2.5, 0.1, -0.75] },
+    ...chapel(L), age: "31 years old", props: { cake: { kit: "lent-loaf", mark: "off", hidden: true } }, marks: { off: [0, 9, 0], a: [-2.45, -0.45, 0.7], chief: [-1.15, -0.3, 0.5], me: [0.15, -0.1, 0], ma: [1.4, -0.3, -0.55], pa: [2.5, -0.45, -0.75] },
     cast: { ab: leader(L, { mark: "chief" }), you: grown(L, { mark: "me", pose: "pray-standing" }), a: fellow(L, L.otherFam, { mark: "a" }), ma: who("oldwoman", L.fam, "#a83a5a", { mark: "ma" }), pa: who("oldman", L.fam, "#3f6a5a", { mark: "pa" }) }, ...(east(L) ? { start: { light: "church.candles" } } : {}), cues: [{ at: "all your life", ma: "wave", pa: "wave" }],
     say: `Today is the big day! You make your promises, called vows: to share everything, to obey, and never to marry. You belong to God, all your life! What's your first gift to everyone?`,
     choices: [
       { icon: "🎵", text: "A song", reply: "You sing a psalm, and everybody joins in. Even your dad, who never sings!", cues: [{ at: 0, you: "hold-wide", pa: "wave" }], page: `${page} You sang for joy!`, to: go },
       { icon: "🙏", text: "A prayer", reply: "You pray for every person there, by name. It takes a while, and nobody minds.", cues: [{ at: 0, you: { pose: "pray-standing", head: "down" }, ma: { pose: "pray-standing", head: "down" } }], page: `${page} You prayed for everyone, by name.`, to: go },
-      { icon: "🍞", text: "Sweet bread for everybody", reply: "You baked it yourself! There's a piece for everyone, and two for your mom.", cues: [{ at: 0, show: "cake", holds: { cake: "you" }, you: "hold-out", ma: "wave" }], page: `${page} Everybody got sweet bread!`, to: go },
+      { icon: "🍞", text: "Fresh bread for everybody", reply: "You baked it yourself! There's a piece for everyone, and two for your mom.", cues: [{ at: 0, show: "cake", holds: { cake: "you" }, you: HOLD(L), ma: "wave" }], page: `${page} Everybody got fresh bread!`, to: go },
     ],
   }; },
   sisterDay: (L) => ({ teach: {
@@ -623,7 +624,7 @@ export const SCENES = {
     ],
   }),
   newMonastery: (L) => ({
-    ...({ forest: { place: "radonezh-forest", opts: { monks: true }, shot: "wide", marks: { me: [0.35, 0.2, -0.1], a: [1.65, 0.3, -0.6], b: [2.95, 0.15, -0.8], c: [-2.5, 0.35, 0.8] } }, cave: { ...GREEN, shot: "near", marks: { me: [0, 0.5, 0], a: [-1.35, 0.35, 0.5], b: [1.35, 0.35, -0.5], c: [-2.6, 0.35, 0.7] } }, desert: { place: "desert-cells", shot: "wide", marks: { me: [0.0, 0.2, 0], a: [1.35, 0.25, -0.5], b: [-1.35, 0.3, 0.5], c: [2.65, 0.05, -0.8] } } })[L.hermit], age: "70 years old",
+    ...({ forest: { place: "radonezh-forest", opts: { monks: true }, shot: "wide", marks: { me: [0.35, 0.2, -0.1], a: [1.65, 0.3, -0.6], b: [2.95, 0.15, -0.8], c: [-2.5, 0.35, 0.8] } }, cave: { ...GREEN, shot: "near", marks: { me: [0, 0.5, 0], a: [-1.3, 0.35, 0.5], b: [1.3, 0.35, -0.5], c: [-2.55, 0.3, 0.7] }, shots: { near: { pos: [-0.6, 1.65, 5.8], look: [-0.6, 1.2, -1.2] } } }, desert: { place: "desert-cells", shot: "wide", marks: { me: [0.0, 0.2, 0], a: [1.35, 0.25, -0.5], b: [-1.35, 0.3, 0.5], c: [2.65, 0.05, -0.8] } } })[L.hermit], age: "70 years old",
     cast: { you: grown(L, { mark: "me" }), a: fellow({ ...L, hermit: null }, L.otherFam, { mark: "a" }), b: fellow({ ...L, hermit: null }, L.friendFam, { mark: "b" }), c: fellow({ ...L, hermit: null }, L.priestFam, { mark: "c" }) }, cues: [{ at: "Now", a: "wave", b: "wave", c: "wave" }],
     say: `First there was only you, all alone. Now there are bells, and bread, and singing. It's a whole monastery! That happened to Saint ${{ forest: "Sergius", cave: "Benedict", desert: "Anthony" }[L.hermit]}, too.`, page: "Your little home became a whole monastery!", to: "old",
   }),
@@ -638,7 +639,7 @@ export const SCENES = {
     ],
   }),
   consecrated: (L) => ({
-    place: east(L) ? "ordination-east" : "ordination-west", opts: { step: "none" }, shot: "all", shots: { all: { pos: [0, 1.95, 4.75], look: [0, 1.0, -1.1] } }, age: "30 years old", marks: { me: [-0.4, 0.0, 0.8], bish: [1.0, 0.0, -0.9], ma: [-1.7, -0.1, 0.8], pa: [-2.8, 0.1, 0.9], fr: [2.45, 0.05, -0.8] }, props: { ring: { kit: "wedding-ring", mark: "me" } },
+    place: east(L) ? "ordination-east" : "ordination-west", opts: { step: "none" }, shot: "all", shots: { all: { pos: [-0.1, 1.95, 4.72], look: [-0.1, 1.0, -1.1] } }, age: "30 years old", marks: { me: [-0.4, -0.1, 0.8], bish: [1.0, -0.1, -0.9], ma: [-1.7, -0.35, 0.8], pa: [-2.75, -0.5, 0.9], fr: [2.4, -0.4, -0.8] }, props: { ring: { kit: "wedding-ring", mark: "me" } },
     cast: { you: who("bride", L.fam, "#fbf8f0", { mark: "me", pose: "pray-standing" }), b: who(east(L) ? "ebishop" : "bishop", L.priestFam, "#f4f1e8", { mark: "bish" }), ma: who("oldwoman", L.fam, "#a83a5a", { mark: "ma" }), pa: who("oldman", L.fam, "#3f6a5a", { mark: "pa" }), fr: who("woman", L.friendFam, "#f0b632", { mark: "fr" }) }, start: { holds: { ring: "b" }, ...(east(L) ? { light: "church.candles" } : {}) }, cues: [{ at: "The ring", holds: { ring: "you" }, you: "hold-one" }, { at: "all your life", ma: "wave", fr: "wave" }],
     say: "The church is full! The bishop prays over you, and he gives you a veil and a ring. The ring says that your heart belongs to Jesus, all your life.", page: "The bishop prayed over you, and you gave your whole heart to Jesus.", to: "tuesday",
   }),
