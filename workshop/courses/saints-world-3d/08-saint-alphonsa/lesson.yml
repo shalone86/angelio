@@ -235,7 +235,7 @@ sections:
       Now Saint Alphonsa is with Jesus in heaven, and nothing hurts anymore. In the year 2008, Pope Benedict named her a saint. She was the very first saint from India who was a woman! And she was a Syro-Malabar Catholic. They are Eastern Catholics, and they are called the Saint Thomas Christians.
     cues:
       - { at: 0, go: heaven, camera: wide, alphonsa-h: pray-standing }
-      - { at: And she was a Syro, camera: card }
+      - { at: And she was a, camera: card }
 
   - id: india-q
     say: "Where did Saint Alphonsa live? In India, in Spain, or at the North Pole?"
