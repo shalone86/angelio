@@ -13,7 +13,7 @@
 **How step 1 works:** `kit/gamepad.js` (`wireRemote`): on a TV the remote's keys drive every menu like a controller. 3D lessons: `remote()` in `workshop/three/player.js`. The game has its own (`which-way/main.js`).
 Try it on any computer: add `?tv=1` to the address (`?tv=0` turns it off), then use only the arrows, Enter and Escape (Back).
 
-**His Fire TV:** a TV with Fire TV built in (Dec 26, 2026), where Amazon says 3D (WebGL) works. **Still open:** whether it's smooth enough there; whether the TV is the older kind (Android) or the newer (Vega), which decides the app in step 3.
+**His Fire TV:** a TV with Fire TV built in (Dec 26, 2026), where Amazon says 3D (WebGL) works. **Still open:** whether it's smooth enough there; nothing else: it runs Fire OS 8 (the Android kind, not Vega), so the app in step 3 is an Android one.
 
 **His first try, no app needed:** on the TV open the Silk browser, go to angelio.org/watch, and play one lesson and Which Way, Lord? Silk may show its own mouse pointer; the app in step 3 won't.
 
