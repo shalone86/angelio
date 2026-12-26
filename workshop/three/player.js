@@ -825,7 +825,7 @@
     const [dx, dy] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[key] || [0, 0];
     if (cards.length) {
       if (!at) { hover = mid(cards[0]); return; }
-      const c = mid(at), to = nextCard(c, cards, dx, dy);
+      const c = mid(at), to = dx ? cards[cards.indexOf(at) + dx] : nextCard(c, cards, dx, dy);   // left and right step through the answers in order (his note from his TV, Dec 26)
       if (to) hover = mid(to);
       if (to || waiting) return;                                         // in a question the arrows stay on the cards
     } else if (dx && !waiting) return seek(t + dx * 10);
