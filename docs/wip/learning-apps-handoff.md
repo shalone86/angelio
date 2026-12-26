@@ -129,3 +129,11 @@ Grammar's recordings are in and its tests pass; Regroup is still recording. The 
 Every line of all ten hosts was listened to by computer; seven unclear ones were recorded again (`docs/wip/voice-check/`: listen.py, then second.py on what it flags, takes.py and pick.py for new takes). Both apps' tests pass.
 Voice pages: Grammar 4ca8c035-5116-4566-b48f-521566867cfc, Regroup c21a4fa1-7190-441f-99c3-44d23f2b0e08.
 Next: his OK, a message to the lessons chats, then push it all (Grammar and Regroup voices, the four apps' pictures, and the icons if he likes them).
+
+## His notes of Dec 26, 2026 (on the branch, not live)
+"The voices are good" (Grammar and Regroup). Grammar: every grade now hears the whole question and the choices, a speaker sits beside every choice and says it (`withHear`, js/aloud.js), and the praise is said with the answer (`sayRight`, game.js). Choices that sound alike all say the right sentence.
+1,912 new short Grammar lines (choices, word tiles) are being recorded: `record-app.py grammar`. Then listen check, `host-voice.mjs`, tests, and rebuild page 4ca8c035-5116-4566-b48f-521566867cfc.
+Regroup's "wrong sticker": it drew stickers with its own older code, which the private page couldn't load; it uses the kit's now. Measure says the praise it shows.
+Icons: Math, Reading, Watch, Games and Stickers keep the OLD drawn feather icons. Kitchen: cook's hat, knife left, spatula right. Bell Tower: smooth bronze bell. Usher and Candles: brighter backgrounds.
+Hosts picked for the last four apps (voices copied to tools/host-voices/refs, wired in each app, no recordings yet): alligator songbird, koala squirrel-a; turtle beaver, unicorn cat, dragon lion, flamingo giraffe, whale elephant; clown-fish duck, seal songbird, raccoon rabbit-b, tiger giraffe, gorilla bear; ladybug squirrel-a, crab beaver, peacock eagle, polar-bear elephant, crow giraffe.
+Next: line lists for those four (roughly 10,000 lines before feedback lines), record, private voice pages.
