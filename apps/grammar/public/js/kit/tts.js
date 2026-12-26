@@ -348,7 +348,7 @@ function markedPieces(text) {
     buf = "";
     if (!t || !/[\p{L}\p{N}]/u.test(t)) return; // nothing to say (a lone "." between two sounds)
     // One clip per sentence, so stock lines ("Great job!") are made once and reused.
-    for (const s of splitSentences(t)) if (s) out.push({ text: s });
+    for (const s of splitSentences(t)) if (s) out.push(...(hostSays(s) ?? [{ text: s }])); // a host reads the words around a sound
   };
   for (const m of text.matchAll(MARK)) {
     buf += text.slice(last, m.index);

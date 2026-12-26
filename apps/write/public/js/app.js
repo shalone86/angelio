@@ -5,7 +5,7 @@ import { jingleOnce } from "./kit/jingle.js";
 S.init("writing:v1", { keyHints: "auto" });
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop, unmark, whenQuiet } from "./kit/tts.js";
+import { speak as kitSpeak, stop, unmark, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
@@ -23,6 +23,8 @@ import { front } from "./kit/front.js"; // the front page every learning app sha
 import * as todayMod from "./today.js";
 import { loadThings, hostPic } from "./things.js";
 import { hostReads } from "./host-voice.js";
+import { aloud } from "./writing-check.js";
+const speak = (text, opts) => kitSpeak(aloud(text), opts);
 import { plainIcons } from "./icons.js";
 plainIcons(); // our pictures and icons in place of emoji
 loadThings();
@@ -513,7 +515,7 @@ const ASK = {
     const isShort = q.short || (q.choices.length === 2 && q.choices.every((c) => c.length <= 20 && !/[.!?]$/.test(c)));
     const kind = isShort ? "short-choices" : "sentence-choices";
     const choiceHtml = q.choices.map((c) => isShort
-      ? `<button type="button" class="choice-card short-card" data-v="${esc(c)}">${esc(c)}</button>`
+      ? `<div class="pick-row"><button type="button" class="choice-card short-card" data-v="${esc(c)}">${esc(c)}</button><button type="button" class="icon-btn say-row" data-own-sound data-say-row="${esc(c)}" aria-label="Hear choice">🔊</button></div>`
       : `<div class="pick-row"><button type="button" class="choice-card sentence-card" data-v="${esc(c)}">${esc(c)}</button><button type="button" class="icon-btn say-row" data-own-sound data-say-row="${esc(c)}" aria-label="Hear choice">🔊</button></div>`
     ).join("");
     ctx.dock.innerHTML = `<div class="choices ${kind}">${choiceHtml}</div>`;
@@ -1024,7 +1026,7 @@ const ASK = {
               clearTimeout(idleTimer); writeBox.classList.add("right"); showMarks([]); lock(); resolve(true); return;
             }
             ctx.miss(); tries++; sfx.oops(); FX.shake(writeBox);
-            if (tries < 2) { clearShift(); showMarks(markTyped(text, q)); ctx.tell(res.msg, res.msg); return; }
+            if (tries < 2) { clearShift(); showMarks(markTyped(text, q)); ctx.tell(res.msg, res.voice ?? res.msg); return; }
             clearTimeout(idleTimer); writeBox.classList.add("right"); lock(q.answer); resolve(false);
           },
         });
@@ -1105,7 +1107,7 @@ const ASK = {
             showMarks(markFreeWrite(text, q)); // stays on their own words after the last try too
             const firstBad = checklistEl.querySelector(".chk-pill:not(.ok)");
             if (firstBad) FX.shake(firstBad);
-            if (tries < 2) { clearShift(); ctx.tell(res.msg, res.msg); return; }
+            if (tries < 2) { clearShift(); ctx.tell(res.msg, res.voice ?? res.msg); return; }
             showModel(); lock(); resolve(false);
           },
         });
