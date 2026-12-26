@@ -46,11 +46,12 @@ export function build() {
     const pal = [], num = (c) => { let i = pal.indexOf(c); if (i < 0) i = pal.push(c) - 1; return i; };
     people[slug] = { frames: frames.map((f) => Buffer.from(f.flatMap(([x, y, z, c]) => [(x + 32) * 2, y * 2, (z + 32) * 2, num(c)])).toString("base64")), pal };
   }
-  const places = { kits: KITS, vox: {}, foods: {}, sets: {} }, none = { recording: () => null, ttsUrl: () => null, fileUrl: () => null };
+  const places = { kits: KITS, vox: {}, foods: {}, models: {}, sets: {} }, none = { recording: () => null, ttsUrl: () => null, fileUrl: () => null };
   for (const [set, scene] of [...sets].sort(([a], [b]) => a.localeCompare(b))) {
     const { stage } = playerLesson({ title: "Which Way, Lord?", stage: { set, ...(scene.opts ?? {}), food: undefined }, sections: [{ id: "a", say: "Hello." }] }, null, none, { preview: false }).lesson;
     places.statues ??= stage.statues;
     const own = Object.fromEntries(["models", "crowd", "supper"].filter((k) => stage[k]).map((k) => [k, stage[k]]));
+    if (own.models) { Object.assign(places.models, own.models); own.models = Object.keys(own.models); }   // each model once: the same houses and trees stand in many places
     if (Object.keys(own).length) places.sets[set] = own;
   }
   for (const m of [...models].sort()) places.vox[m] = modelVox(m);

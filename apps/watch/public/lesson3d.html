@@ -139,17 +139,13 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
   try { const r = await fetch(src); if (!r.ok) throw new Error(r.status); b = await r.json(); }
   catch (e) { return fail(navigator.onLine ? "This lesson couldn't load. Try again in a minute." : "This lesson isn't saved on this device. Connect to the internet to play it."); }
   document.getElementById("lesson-data").textContent = JSON.stringify(b.lesson);
-  const load = (f) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = f; s.onload = ok; s.onerror = () => no(new Error(f)); document.body.append(s); });
+  const load = (f) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = f; s.async = false; s.onload = ok; s.onerror = () => no(new Error(f)); document.body.append(s); });
   try {
-    await load("vendor/three-r128.min.js");
-    await load("js/lesson3d/core.js");
-    await load("js/lesson3d/boba-synth.js");             // Boba Beats synth & drum engine
-    await load("js/lesson3d/vcsl-pack.js");              // the acoustic sample pack (VCSL, CC0) the lesson music plays
-    await load("js/lesson3d/music.js");                   // the lesson's music (LessonMusic), under the voice
+    // fetched side by side, run in this order. boba-synth: the Boba Beats synth & drums; vcsl-pack: the acoustic samples (VCSL, CC0); music: LessonMusic, under the voice
+    const files = ["vendor/three-r128.min.js", ...["core", "boba-synth", "vcsl-pack", "music"].map((f) => `js/lesson3d/${f}.js`)];
     const kits = b.kits || [];
     if (!kits.includes("icon-screen") && (kits.includes("east") || kits.includes("mary"))) kits.unshift("icon-screen");   // lessons sent before the painted icons get them too
-    for (const k of kits.filter((k) => KITS.includes(k))) await load(`js/lesson3d/kits/${k}.js`);
-    await load("js/lesson3d/player.js");
+    await Promise.all([...files, ...kits.filter((k) => KITS.includes(k)).map((k) => `js/lesson3d/kits/${k}.js`), "js/lesson3d/player.js"].map(load));
   } catch (e) { fail("This lesson couldn't load. Try again in a minute."); }
 })();
 </script>

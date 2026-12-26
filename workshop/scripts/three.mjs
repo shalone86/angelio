@@ -59,7 +59,9 @@ const SET_MODELS = {
   'pau-cloister': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'spring-garden': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
   'vilnius-shop': ['town-house-narrow-box', 'town-house-twin-chimney', 'town-house-cottage', 'town-house-tall', 'town-house-corner'],
-  'life-road': ['town-house-cottage', 'town-house-long', 'lesson-domed-church', 'lesson-village-church', 'lesson-fir-tree', 'lesson-fruit-tree', 'lesson-birch-tree'],
+  'easter-village': ['town-house-cottage', 'town-house-tall', 'town-house-corner', 'town-house-twin-chimney', 'lesson-fir-tree', 'lesson-fruit-tree', 'lesson-birch-tree'],
+  'river-flood': ['church-byzantine', 'lesson-latin-parish', 'town-house-cottage', 'town-house-tall', 'town-house-corner', 'lesson-fir-tree', 'lesson-fruit-tree', 'lesson-birch-tree'],
+  'life-road': ['town-house-cottage', 'town-house-long', 'lesson-domed-church', 'lesson-latin-parish', 'lesson-fir-tree', 'lesson-fruit-tree', 'lesson-birch-tree'],
   'mercy-street': ['town-house-cottage', 'town-house-twin-chimney', 'town-house-narrow-box', 'town-house-stacked-annex', 'town-house-corner'],
 };
 

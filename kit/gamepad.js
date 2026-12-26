@@ -547,10 +547,11 @@ export function registerGamepadHandler(fn, { passive = false } = {}) {
 // ───────── a TV remote (Fire TV first, Dec 26, 2026) ─────────
 // A remote is a very small controller: its arrows, OK and Back arrive as keys, and work menus just as the D-pad, A and B do. Only on a TV
 // (or with ?tv=1, to try it on a computer), so a keyboard anywhere else works as before. A game's own keys win: it calls preventDefault.
-/** Is this a TV? Fire TV's browsers name their model (AFT…); ?tv=1 turns it on by hand and ?tv=0 off. */
-export function isTv(ua = "", search = "") {
+/** Is this a TV? Fire TV's browsers name their model (AFT…), or are a Silk with no touch screen (asking for a computer's page); ?tv=1 turns it
+ *  on by hand and ?tv=0 off. The 3D (workshop/three/core.js, `onTv`) has the same rule. */
+export function isTv(ua = "", search = "", touch = 1) {
   const by = /[?&]tv=([01])/.exec(search); if (by) return by[1] === "1";
-  return /\bAFT[A-Z0-9]+\b|SMART-TV|SmartTV|Tizen.*TV|Web0S|BRAVIA|CrKey|Google ?TV|Android TV/.test(ua);
+  return /\bAFT[A-Z0-9]+\b|SMART-TV|SmartTV|Tizen.*TV|Web0S|BRAVIA|CrKey|Google ?TV|Android TV/.test(ua) || (/\bSilk\//.test(ua) && !touch);
 }
 /** Which controller button a remote's key is: up, down, left, right, a (OK) or b (Back: 4 on older Fire TVs, 27 on newer ones), or null. */
 export function remoteButton(e) {
@@ -561,7 +562,7 @@ let tv = false;
 export const onTv = () => tv;
 function wireRemote() {
   let kept = ""; try { if (/[?&]tv=[01]/.test(location.search)) sessionStorage.setItem("angelio-tv", location.search.match(/tv=[01]/)[0]); kept = sessionStorage.getItem("angelio-tv") ?? ""; } catch { /* private mode */ }
-  tv = isTv(navigator.userAgent, kept ? `?${kept}` : location.search); if (!tv) return;
+  tv = isTv(navigator.userAgent, kept ? `?${kept}` : location.search, navigator.maxTouchPoints ?? 1); if (!tv) return;
   const onKey = (e) => {
     const b = remoteButton(e); if (!b || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     const typing = e.target?.matches?.("input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea");

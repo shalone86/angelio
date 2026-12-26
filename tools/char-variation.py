@@ -718,6 +718,28 @@ def east_priest_sprinkle():
     return head_b, kids, pal, out
 
 
+def priest_mass_arm(act="sprinkle"):
+    """His priest in the chasuble with his right arm at work (his note, Dec 26: "on baptism and holy water sprinkling the priest hands
+    don't move at all"). sprinkle: the sprinkler up, then flicked down, as his Eastern priest does. pour: the hand out in front, a little
+    silver shell in it, tipped as his head comes down."""
+    head_b, kids, pal, frames = read("priest-mass-idle")
+    out, SHELL = [], "#c8d0da"
+    for f in frames:
+        top, up = 4 - (7 - max(z for _, _, z, _ in f)), max(z for _, _, z, _ in f) == 7
+        cells = {(x, y, z): c for x, y, z, c in f if c != INSIDE}
+        sleeve = cells.get((2, 3, 2), "#eeeeee")
+        v = {k: c for k, c in cells.items() if not (k[0] == 2 and k[1] == 3 and k[2] < top)}  # his right arm leaves his side
+        if act == "pour":
+            v.update({(2, 3, top - 1): sleeve, (2, 2, top - 1): sleeve, (2, 1, top - 1): "#cccc99", (2, 0, top - 1): SHELL})
+            if up: v[(2, 0, top)] = SHELL
+        elif up:
+            v.update({(1, 3, top - 1): sleeve, (1, 3, top): "#cccc99", (1, 3, top + 1): BRUSH, (1, 3, top + 2): BRUSH, (1, 3, top + 3): TUFT, (1, 2, top + 3): TUFT})
+        else:
+            v.update({(1, 3, top - 1): sleeve, (1, 2, top - 1): sleeve, (1, 1, top - 1): "#cccc99", (1, 0, top - 1): BRUSH, (1, 0, top - 2): TUFT})
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
 def priest_mass_orans():
     """His priest in the chasuble praying at the altar, in his own "arms out" prayer pose (man-pray.vox)."""
     head_b, kids, pal, frames = read("priest-mass-idle")
@@ -2418,7 +2440,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"magi-old-{pose}": (lambda pose=pose: with_hat(lambda: old_man_idle(pose), "crown-red")) for pose in ("walk", "kneel")},
           **{f"magi-bearded-{pose}": (lambda pose=pose: with_hat(lambda: monk_free(f"man-beard-{pose}"), "crown-blue")) for pose in ("walk", "kneel")},
           **{f"magi-young-{pose}": (lambda pose=pose: with_hat(lambda: monk_free(f"man-{pose}"), "crown-green")) for pose in ("walk", "kneel")},
-          "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "priest-mass-orans": priest_mass_orans, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
+          "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "priest-mass-orans": priest_mass_orans, "priest-mass-sprinkle": priest_mass_arm, "priest-mass-pour": lambda: priest_mass_arm("pour"), "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
           "elizabeth-idle": elizabeth_idle, "john-baptist-idle": john_baptist_idle, "gabriel-idle": gabriel_idle,
           "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "mary-pray": lambda: stand_pray(mary_idle("poses")),
           "st-michael-idle": michael_idle, "st-raphael-idle": raphael_idle, "gabriel-orans": lambda: with_hat(lambda: angel_idle("out"), "halo"),  # "orans" to him is his own arms-straight-out pose (Dec 20)
