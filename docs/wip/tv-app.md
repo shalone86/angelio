@@ -4,11 +4,14 @@
 
 | Step | What | Done when |
 |---|---|---|
-| 1 | Remote arrows and OK work in Which Way, Lord? and in the 3D lessons (on the site, so keyboards get it too) | a whole life and a whole lesson can be played with only arrows, OK and Back |
+| 1 ✅ built, not live yet | Remote arrows and OK work in Which Way, Lord? and in the 3D lessons (on the site, so keyboards get it too) | a whole life and a whole lesson can be played with only arrows, OK and Back |
 | 2 | Try both on his Fire TV | he says the 3D runs smoothly, or how slow it is |
 | 3 | Fire TV app around the site | it opens from his TV's home screen |
 | 4 | Roku: **one** lesson made into video clips that stop at each question | he plays it on his Roku |
 | 5 | Roku: the rest of the lessons, then the game | |
+
+**How step 1 works:** `kit/gamepad.js` (`wireRemote`): on a TV the remote's keys drive every menu like a controller. 3D lessons: `remote()` in `workshop/three/player.js`. The game has its own (`which-way/main.js`).
+Try it on any computer: add `?tv=1` to the address (`?tv=0` turns it off), then use only the arrows, Enter and Escape (Back).
 
 **Still open:** which Fire TV he has (newer ones run Vega, not Android, and need a different app); whether the 3D runs well enough on it.
 
