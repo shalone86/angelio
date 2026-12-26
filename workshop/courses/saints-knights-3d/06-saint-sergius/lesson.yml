@@ -14,7 +14,7 @@ kicker: Knights, Friars and Queens · Saint 6
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Read: Reed }
+  respell: { Read: Reed, "1320": thirteen twenty, "1392": thirteen ninety two }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     sergius: { speaker: "qwen:saint-andrew", speed: 0.92 }
     elder: { speaker: "qwen:saint-john-old", speed: 0.92 }
@@ -90,7 +90,7 @@ sections:
   # 1. The boy who could not read
   - id: lead-1
     say: >-
-      Long ago, there lived a boy named Bartholomew. His brothers learned to read. But Bartholomew just could not do it! He tried, and he tried. He prayed, and he asked God to help him. Then one day, his father sent him out to look for a lost horse. And under a big oak tree, he met an old monk, who was praying.
+      Long ago, around the year 1320, there lived a boy named Bartholomew. His brothers learned to read. But Bartholomew just could not do it! He tried, and he tried. He prayed, and he asked God to help him. Then one day, his father sent him out to look for a lost horse. And under a big oak tree, he met an old monk, who was praying.
     cues:
       - { at: 0, camera: wide, card: none, elder-f: pray-standing, bart: { walk: boy, speed: 1.0 } }
       - { at: He tried and, bart: { eyes: sad } }
@@ -219,7 +219,7 @@ sections:
   # 6. Heaven, and today
   - id: heaven
     say: >-
-      God! Sergius lived a long, long life, and he died when he was very old. And now, Saint Sergius is with Jesus in heaven. Saint Anthony and Saint Theodosius of the caves are there! Today, people in the East and in the West ask him to pray for them. And many families ask him to help their children learn.
+      God! Sergius lived a long, long life, and he died when he was very old, in the year 1392. And now, Saint Sergius is with Jesus in heaven. Saint Anthony and Saint Theodosius of the caves are there! Today, people in the East and in the West ask him to pray for them. And many families ask him to help their children learn.
     cues:
       - { at: 0, camera: wide, serg-s: stand }
       - { at: And now Saint, go: heaven, camera: wide, serg-h: pray }

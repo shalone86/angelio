@@ -18,6 +18,7 @@ voice:
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     george: { speaker: "qwen:saint-andrew", speed: 0.95 }
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
+  respell: { "300": three hundred, "303": three oh three }
 music:
   song: holy-god
   volume: 0.08
@@ -80,7 +81,7 @@ sections:
   # 1. A soldier
   - id: lead-1
     say: >-
-      This is George. An old story says that he was a soldier, long ago. He came from a Christian family, in a land called Cappadocia. George was strong, and he was brave. But most of all, he loved Jesus.
+      This is George. An old story says that he was a soldier, around the year 300. He came from a Christian family, in a land called Cappadocia. George was strong, and he was brave. But most of all, he loved Jesus.
     cues:
       - { at: 0, camera: wide, card: none, george: hands-back, sol-1: arms-crossed, sol-2: hands-back }
       - { at: George was, camera: george, george: arms-crossed }
@@ -100,7 +101,7 @@ sections:
   # 2. I am a Christian
   - id: lead-2
     say: >-
-      A soldier! Then the emperor made a terrible rule. He wanted everyone to stop following Jesus! So what did George do? The old story says that he gave everything he had to the poor. Then he stood in front of the emperor, and he said, I am a Christian!
+      A soldier! Then, in the year 303, the emperor made a terrible rule. He wanted everyone to stop following Jesus! So what did George do? The old story says that he gave everything he had to the poor. Then he stood in front of the emperor, and he said, I am a Christian!
     voices: { "I am a": george }
     cues:
       - { at: 0, go: hall, camera: wide, emperor: point }

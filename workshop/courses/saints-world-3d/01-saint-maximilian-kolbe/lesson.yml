@@ -17,6 +17,7 @@ voice:
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     max: { speaker: "qwen:saint-lawrence", speed: 0.92 }
     jesus: { speaker: "qwen:jesus", speed: 0.9 }
+  respell: { "1905": nineteen oh five, "1939": nineteen thirty nine, "1941": nineteen forty one }
 music:
   song: holy-god
   volume: 0.08
@@ -102,7 +103,7 @@ sections:
   # 1. The two crowns
   - id: lead-1
     say: >-
-      Long ago, in Poland, there lived a boy named Raymond. One day, his mother said, I don't know what will become of you! So Raymond went to pray. He asked the Virgin Mary, what will become of me?
+      Long ago, around the year 1905, in Poland, there lived a boy named Raymond. One day, his mother said, I don't know what will become of you! So Raymond went to pray. He asked the Virgin Mary, what will become of me?
     cues:
       - { at: 0, camera: wide, card: none, mother: hands-back }
       - { at: One day his, camera: near, mother: hold-wide }
@@ -187,7 +188,7 @@ sections:
   # 3. The camp
   - id: lead-3
     say: >-
-      A magazine! Then a terrible war came. It was World War Two. Soldiers called Nazis came from Germany, and they took over Poland. They were very cruel, most of all to the Jewish people. Father Maximilian and his brothers hid many people inside their big house. Then the Nazis put him in a prison camp called Auschwitz. It was a very sad place. One day, the Nazis chose ten men who had to die. One of them was a father. He cried out for his wife and his children.
+      A magazine! Then, in the year 1939, a terrible war came. It was World War Two. Soldiers called Nazis came from Germany, and they took over Poland. They were very cruel, most of all to the Jewish people. Father Maximilian and his brothers hid many people inside their big house. Then the Nazis put him in a prison camp called Auschwitz. It was a very sad place. One day, in the year 1941, the Nazis chose ten men who had to die. One of them was a father. He cried out for his wife and his children.
     cues:
       - { at: 0, holds: { mag: none }, camera: wide, max-p: { pose: hands-back, eyes: sad }, fr-1: { pose: stand, eyes: sad }, fr-2: { pose: hands-back, eyes: sad }, fr-3: { pose: stand, eyes: sad } }
       - { at: Father Maximilian and, max-p: { pose: hold-wide, eyes: normal }, ref-1: { walk: ref-a, speed: 2.0 }, ref-2: { walk: ref-b, speed: 2.0 } }

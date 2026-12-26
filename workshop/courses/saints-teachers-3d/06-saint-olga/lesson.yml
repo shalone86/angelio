@@ -14,7 +14,7 @@ kicker: Teachers, Monks and Missionaries · Saint 6
 voice:
   speaker: "qwen:women-saints"
   speed: 0.95
-  respell: { Kyiv: Keev }
+  respell: { Kyiv: Keev, "945": nine forty five, "988": nine eighty eight }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     olga: { speaker: "qwen:saint-martha", speed: 0.92 }
     son: { speaker: "qwen:saint-james", speed: 1.0 }
@@ -99,7 +99,7 @@ sections:
   # 1. The princess of Kyiv
   - id: lead-1
     say: >-
-      Long ago, in the city of Kyiv, high above a great river, there lived a princess named Olga. When her husband died, their son was only a little boy. He was too young to rule! So Olga ruled the whole land for him. Olga was strong, and she was smart. But she could be hard and fierce, too. She did not know Jesus yet.
+      Long ago, in the city of Kyiv, high above a great river, there lived a princess named Olga. When her husband died, in the year 945, their son was only a little boy. He was too young to rule! So Olga ruled the whole land for him. Olga was strong, and she was smart. But she could be hard and fierce, too. She did not know Jesus yet.
     cues:
       - { at: 0, camera: wide, card: none, war-1: hands-back, war-2: hands-back }
       - { at: When her husband, camera: near, little-son: { head: left } }
@@ -182,11 +182,11 @@ sections:
   # 4. The river
   - id: lead-4
     say: >-
-      She kept on praying! When Olga died, most of her people still did not know Jesus. But God did not forget her prayers. Olga had a grandson, named Vladimir. He grew up, and he became the prince. And he was baptized, too! Then Vladimir called his people to the river. And so many of them were baptized, all together! God answered Olga's prayer.
+      She kept on praying! When Olga died, most of her people still did not know Jesus. But God did not forget her prayers. Olga had a grandson, named Vladimir. He grew up, and he became the prince. And he was baptized, too! Then, in the year 988, Vladimir called his people to the river. And so many of them were baptized, all together! God answered Olga's prayer.
     cues:
       - { at: 0, go: river, camera: wide, guard-r: hands-back, r-1: stand }
       - { at: Olga had a, camera: near }
-      - { at: Then Vladimir, camera: wide, vladimir-r: hold-wide, r-1: { walk: r1, speed: 0.8 }, r-2: { walk: r2, speed: 0.7 }, r-3: { walk: r3, speed: 0.95 }, r-4: { walk: r4, speed: 0.7 }, r-5: { walk: r5, speed: 0.5 } }
+      - { at: Vladimir called his, camera: wide, vladimir-r: hold-wide, r-1: { walk: r1, speed: 0.8 }, r-2: { walk: r2, speed: 0.7 }, r-3: { walk: r3, speed: 0.95 }, r-4: { walk: r4, speed: 0.7 }, r-5: { walk: r5, speed: 0.5 } }
       - { at: all together, priest-r: bless, r-1: pray-standing, r-2: pray-standing, r-3: hold-wide, r-4: pray-standing, r-5: pray-standing }
       - { at: God answered, vladimir-r: pray-standing }
 

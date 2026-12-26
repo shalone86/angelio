@@ -14,7 +14,7 @@ kicker: Knights, Friars and Queens · Saint 2
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Kyiv: Keev }
+  respell: { Kyiv: Keev, "1057": ten fifty seven, "1074": ten seventy four }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     theodosius: { speaker: "qwen:saint-andrew", speed: 0.92 }
     driver: { speaker: "qwen:saint-lawrence", speed: 0.95 }
@@ -153,17 +153,17 @@ sections:
   # 3. The hard jobs
   - id: lead-3
     say: >-
-      In a cave! Theodosius worked hard. He carried the water. He chopped the wood. He ground the grain, to make flour for the bread. He even did the other monks' jobs for them! Then the monks chose Theodosius to be their leader. Now he was important! So did he stop doing the hard jobs? No! He still carried, and he chopped, and he helped. And his clothes were so old and patched that he looked like a beggar.
+      In a cave! Theodosius worked hard. He carried the water. He chopped the wood. He ground the grain, to make flour for the bread. He even did the other monks' jobs for them! Then, in the year 1057, the monks chose Theodosius to be their leader. Now he was important! So did he stop doing the hard jobs? No! He still carried, and he chopped, and he helped. And he wore old, patched clothes, just like a beggar.
     cues:
       - { at: 0, go: yard, camera: wide, m-4: hands-back, m-5: stand }
       - { at: He carried the, holds: { bucket: theo-w }, theo-w: hold-low }
       - { at: He chopped the, holds: { bucket: none }, theo-w: { walk: wood, speed: 1.6 } }
       - { at: He ground the, theo-w: { walk: mill, speed: 1.2 } }
       - { at: He even did, holds: { sack: theo-w }, theo-w: hold-wide, m-4: hold-wide }
-      - { at: Then the monks, camera: near, holds: { sack: none }, theo-w: { walk: talk, speed: 1.0 } }
+      - { at: the monks chose, camera: near, holds: { sack: none }, theo-w: { walk: talk, speed: 1.0 } }
       - { at: So did he, theo-w: stand }
       - { at: No He still, camera: wide, holds: { bucket: theo-w }, theo-w: hold-low }
-      - { at: And his clothes, camera: near }
+      - { at: And he wore, camera: near }
 
   - id: jobs-q
     say: "What did Theodosius do, even when he was the leader? He slept all day, the hard jobs, or he sailed far away?"
@@ -249,7 +249,7 @@ sections:
   # 6. Heaven, and today
   - id: heaven
     say: >-
-      Now everyone has some! And now, Saint Theodosius is with Jesus in heaven. Saint Anthony is there, and Saint Olga, too! Today, people in the East and in the West ask Saint Theodosius to pray for them.
+      Now everyone has some! Theodosius died in the year 1074. And now, Saint Theodosius is with Jesus in heaven. Saint Anthony is there, and Saint Olga, too! Today, people in the East and in the West ask Saint Theodosius to pray for them.
     cues:
       - { at: 0, camera: near, poor-1: hold-wide, poor-2: pray-standing, poor-4: hold-wide }
       - { at: And now Saint, go: heaven, camera: wide, theo-h: pray }

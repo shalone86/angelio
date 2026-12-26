@@ -1,203 +1,6 @@
 {
  "speaker": "qwen:men-saints",
  "lines": {
-  "lead-1": {
-   "text": "Long ago, in Ukraine, there lived a little boy named Ivan. One day, his mother took him to church. She showed him an icon of Jesus on the cross. And she told him how much Jesus loves us.",
-   "key": "qwen:men-saints|0.95|Long ago, in Ukraine, there lived a little boy named Ivan. One day, his mother took him to church. She showed him an icon of Jesus on the cross. And she told him how much Jesus loves us.|{\"Ivan\": \"Eevahn\"}",
-   "words": [
-    [
-     0.449,
-     0.686,
-     "Long"
-    ],
-    [
-     0.701,
-     1.004,
-     "ago,"
-    ],
-    [
-     1.023,
-     1.194,
-     "in"
-    ],
-    [
-     1.205,
-     1.705,
-     "Ukraine,"
-    ],
-    [
-     1.737,
-     1.974,
-     "there"
-    ],
-    [
-     1.989,
-     2.291,
-     "lived"
-    ],
-    [
-     2.311,
-     2.482,
-     "a"
-    ],
-    [
-     2.493,
-     2.861,
-     "little"
-    ],
-    [
-     2.885,
-     3.121,
-     "boy"
-    ],
-    [
-     3.137,
-     3.505,
-     "named"
-    ],
-    [
-     3.529,
-     3.897,
-     "Ivan."
-    ],
-    [
-     4.842,
-     5.119,
-     "One"
-    ],
-    [
-     5.137,
-     5.415,
-     "day,"
-    ],
-    [
-     5.741,
-     5.93,
-     "his"
-    ],
-    [
-     5.942,
-     6.183,
-     "mother"
-    ],
-    [
-     6.198,
-     6.387,
-     "took"
-    ],
-    [
-     6.399,
-     6.588,
-     "him"
-    ],
-    [
-     6.6,
-     6.737,
-     "to"
-    ],
-    [
-     6.746,
-     7.04,
-     "church."
-    ],
-    [
-     8.083,
-     8.246,
-     "She"
-    ],
-    [
-     8.256,
-     8.544,
-     "showed"
-    ],
-    [
-     8.562,
-     8.788,
-     "him"
-    ],
-    [
-     8.802,
-     8.964,
-     "an"
-    ],
-    [
-     8.975,
-     9.325,
-     "icon"
-    ],
-    [
-     9.347,
-     9.51,
-     "of"
-    ],
-    [
-     9.52,
-     9.933,
-     "Jesus"
-    ],
-    [
-     9.959,
-     10.122,
-     "on"
-    ],
-    [
-     10.132,
-     10.295,
-     "the"
-    ],
-    [
-     10.305,
-     10.593,
-     "cross."
-    ],
-    [
-     11.352,
-     11.545,
-     "And"
-    ],
-    [
-     11.557,
-     11.696,
-     "she"
-    ],
-    [
-     11.705,
-     12.005,
-     "told"
-    ],
-    [
-     12.024,
-     12.217,
-     "him"
-    ],
-    [
-     12.229,
-     12.422,
-     "how"
-    ],
-    [
-     12.435,
-     12.681,
-     "much"
-    ],
-    [
-     12.697,
-     13.05,
-     "Jesus"
-    ],
-    [
-     13.073,
-     13.319,
-     "loves"
-    ],
-    [
-     13.335,
-     13.474,
-     "us."
-    ]
-   ],
-   "dur": 13.645
-  },
   "icon-tap": {
    "text": "Then something wonderful happened! Tap the icon to see!",
    "key": "qwen:men-saints|0.95|Then something wonderful happened! Tap the icon to see!",
@@ -1824,257 +1627,92 @@
    ],
    "dur": 2.383
   },
-  "explain-5": {
-   "text": "So Josaphat worked for one Church, together with the Pope. And he kept all the beautiful prayers of the East! But some people were very angry about it. One evening, a crowd came to his house. Josaphat was not afraid. He walked right out to them, and he said,",
-   "key": "qwen:men-saints|0.95|So Josaphat worked for one Church, together with the Pope. And he kept all the beautiful prayers of the East! But some people were very angry about it. One evening, a crowd came to his house. Josaphat was not afraid. He walked right out to them, and he said,|{\"Josaphat\": \"Jossafat\"}",
+  "quote-3": {
+   "text": "My children, what are you doing? If you have something against me, see, here I am.",
+   "key": "qwen:men-saints|0.855|My children, what are you doing? If you have something against me, see, here I am.|[[\"My children, what are you doing?\", \"qwen:saint-andrew\", 0.92], [\"If you have something against me, see, here I am.\", \"qwen:saint-andrew\", 0.92]]",
    "words": [
     [
-     0.403,
-     0.631,
-     "So"
+     0.75,
+     0.927,
+     "My"
     ],
     [
-     0.646,
-     1.191,
-     "Josaphat"
+     0.939,
+     1.362,
+     "children,"
     ],
     [
-     1.226,
-     1.517,
-     "worked"
+     2.254,
+     2.456,
+     "what"
     ],
     [
-     1.536,
-     1.764,
-     "for"
+     2.469,
+     2.614,
+     "are"
     ],
     [
-     1.778,
-     2.006,
-     "one"
+     2.623,
+     2.769,
+     "you"
     ],
     [
-     2.021,
-     2.376,
-     "Church,"
+     2.778,
+     3.036,
+     "doing?"
     ],
     [
-     2.744,
-     3.059,
-     "together"
+     4.847,
+     5.078,
+     "If"
     ],
     [
-     3.079,
-     3.252,
-     "with"
+     5.093,
+     5.325,
+     "you"
     ],
     [
-     3.263,
-     3.387,
-     "the"
+     5.34,
+     5.661,
+     "have"
     ],
     [
-     3.395,
-     3.615,
-     "Pope."
+     5.681,
+     6.27,
+     "something"
     ],
     [
-     4.447,
-     4.631,
-     "And"
+     6.307,
+     6.895,
+     "against"
     ],
     [
-     4.642,
-     4.775,
-     "he"
+     6.933,
+     7.165,
+     "me,"
     ],
     [
-     4.783,
-     5.018,
-     "kept"
+     7.18,
+     7.411,
+     "see,"
     ],
     [
-     5.033,
-     5.165,
-     "all"
+     7.426,
+     7.747,
+     "here"
     ],
     [
-     5.174,
-     5.307,
-     "the"
+     7.768,
+     7.999,
+     "I"
     ],
     [
-     5.315,
-     5.754,
-     "beautiful"
-    ],
-    [
-     5.782,
-     6.067,
-     "prayers"
-    ],
-    [
-     6.085,
-     6.218,
-     "of"
-    ],
-    [
-     6.226,
-     6.359,
-     "the"
-    ],
-    [
-     6.367,
-     6.551,
-     "East!"
-    ],
-    [
-     7.358,
-     7.558,
-     "But"
-    ],
-    [
-     7.571,
-     7.77,
-     "some"
-    ],
-    [
-     7.783,
-     8.094,
-     "people"
-    ],
-    [
-     8.114,
-     8.258,
-     "were"
-    ],
-    [
-     8.267,
-     8.522,
-     "very"
-    ],
-    [
-     8.539,
-     8.849,
-     "angry"
-    ],
-    [
-     8.869,
-     9.18,
-     "about"
-    ],
-    [
-     9.2,
-     9.344,
-     "it."
-    ],
-    [
-     10.491,
-     10.706,
-     "One"
-    ],
-    [
-     10.72,
-     11.056,
-     "evening,"
-    ],
-    [
-     11.077,
-     11.233,
-     "a"
-    ],
-    [
-     11.243,
-     11.579,
-     "crowd"
-    ],
-    [
-     11.6,
-     11.876,
-     "came"
-    ],
-    [
-     11.894,
-     12.05,
-     "to"
-    ],
-    [
-     12.06,
-     12.275,
-     "his"
-    ],
-    [
-     12.289,
-     12.565,
-     "house."
-    ],
-    [
-     13.346,
-     13.857,
-     "Josaphat"
-    ],
-    [
-     13.889,
-     14.103,
-     "was"
-    ],
-    [
-     14.117,
-     14.33,
-     "not"
-    ],
-    [
-     14.344,
-     14.736,
-     "afraid."
-    ],
-    [
-     15.758,
-     15.894,
-     "He"
-    ],
-    [
-     15.903,
-     16.144,
-     "walked"
-    ],
-    [
-     16.159,
-     16.399,
-     "right"
-    ],
-    [
-     16.415,
-     16.603,
-     "out"
-    ],
-    [
-     16.615,
-     16.751,
-     "to"
-    ],
-    [
-     16.76,
-     16.948,
-     "them,"
-    ],
-    [
-     17.141,
-     17.345,
-     "and"
-    ],
-    [
-     17.358,
-     17.506,
-     "he"
-    ],
-    [
-     17.516,
-     17.72,
-     "said,"
+     8.014,
+     8.246,
+     "am."
     ]
    ],
-   "dur": 17.857
+   "dur": 8.513
   },
   "explain-6": {
    "text": "He asked them not to hurt his helpers. But the angry people killed Josaphat. He gave his life for Jesus. And with his very last breath, he asked God to forgive them.",
@@ -3172,92 +2810,494 @@
    ],
    "dur": 16.173
   },
-  "quote-3": {
-   "text": "My children, what are you doing? If you have something against me, see, here I am.",
-   "key": "qwen:men-saints|0.855|My children, what are you doing? If you have something against me, see, here I am.|[[\"My children, what are you doing?\", \"qwen:saint-andrew\", 0.92], [\"If you have something against me, see, here I am.\", \"qwen:saint-andrew\", 0.92]]",
+  "lead-1": {
+   "text": "Long ago, around the year 1585, in Ukraine, there lived a little boy named Ivan. One day, his mother took him to church. She showed him an icon of Jesus on the cross. And she told him how much Jesus loves us.",
+   "key": "qwen:men-saints|0.95|Long ago, around the year 1585, in Ukraine, there lived a little boy named Ivan. One day, his mother took him to church. She showed him an icon of Jesus on the cross. And she told him how much Jesus loves us.|{\"1585\": \"fifteen eighty five\", \"Ivan\": \"Eevahn\"}",
    "words": [
     [
-     0.75,
-     0.927,
-     "My"
+     0.454,
+     0.675,
+     "Long"
     ],
     [
-     0.939,
-     1.362,
-     "children,"
+     0.689,
+     0.972,
+     "ago,"
     ],
     [
-     2.254,
-     2.456,
-     "what"
+     0.99,
+     1.395,
+     "around"
     ],
     [
-     2.469,
-     2.614,
-     "are"
+     1.421,
+     1.581,
+     "the"
     ],
     [
-     2.623,
-     2.769,
-     "you"
+     1.591,
+     1.812,
+     "year"
     ],
     [
-     2.778,
-     3.036,
-     "doing?"
+     1.826,
+     3.644,
+     "1585,"
     ],
     [
-     4.847,
-     5.078,
-     "If"
+     3.76,
+     3.92,
+     "in"
     ],
     [
-     5.093,
-     5.325,
-     "you"
+     3.93,
+     4.397,
+     "Ukraine,"
     ],
     [
-     5.34,
-     5.661,
-     "have"
+     4.426,
+     4.647,
+     "there"
     ],
     [
-     5.681,
-     6.27,
-     "something"
+     4.662,
+     4.944,
+     "lived"
     ],
     [
-     6.307,
-     6.895,
-     "against"
+     4.962,
+     5.122,
+     "a"
     ],
     [
-     6.933,
-     7.165,
-     "me,"
+     5.132,
+     5.476,
+     "little"
     ],
     [
-     7.18,
-     7.411,
-     "see,"
+     5.498,
+     5.719,
+     "boy"
     ],
     [
-     7.426,
-     7.747,
-     "here"
+     5.733,
+     6.077,
+     "named"
     ],
     [
-     7.768,
-     7.999,
-     "I"
+     6.099,
+     6.443,
+     "Ivan."
     ],
     [
-     8.014,
-     8.246,
-     "am."
+     7.284,
+     7.561,
+     "One"
+    ],
+    [
+     7.579,
+     7.857,
+     "day,"
+    ],
+    [
+     8.183,
+     8.372,
+     "his"
+    ],
+    [
+     8.384,
+     8.625,
+     "mother"
+    ],
+    [
+     8.641,
+     8.829,
+     "took"
+    ],
+    [
+     8.842,
+     9.03,
+     "him"
+    ],
+    [
+     9.043,
+     9.179,
+     "to"
+    ],
+    [
+     9.188,
+     9.482,
+     "church."
+    ],
+    [
+     10.526,
+     10.688,
+     "She"
+    ],
+    [
+     10.698,
+     10.986,
+     "showed"
+    ],
+    [
+     11.004,
+     11.23,
+     "him"
+    ],
+    [
+     11.244,
+     11.407,
+     "an"
+    ],
+    [
+     11.417,
+     11.767,
+     "icon"
+    ],
+    [
+     11.789,
+     11.952,
+     "of"
+    ],
+    [
+     11.962,
+     12.375,
+     "Jesus"
+    ],
+    [
+     12.401,
+     12.564,
+     "on"
+    ],
+    [
+     12.574,
+     12.737,
+     "the"
+    ],
+    [
+     12.747,
+     13.035,
+     "cross."
+    ],
+    [
+     13.794,
+     13.987,
+     "And"
+    ],
+    [
+     13.999,
+     14.138,
+     "she"
+    ],
+    [
+     14.147,
+     14.447,
+     "told"
+    ],
+    [
+     14.466,
+     14.659,
+     "him"
+    ],
+    [
+     14.672,
+     14.864,
+     "how"
+    ],
+    [
+     14.877,
+     15.123,
+     "much"
+    ],
+    [
+     15.139,
+     15.492,
+     "Jesus"
+    ],
+    [
+     15.515,
+     15.761,
+     "loves"
+    ],
+    [
+     15.777,
+     15.916,
+     "us."
     ]
    ],
-   "dur": 8.513
+   "dur": 16.087
+  },
+  "explain-5": {
+   "text": "So Josaphat worked for one Church, together with the Pope. And he kept all the beautiful prayers of the East! But some people were very angry about it. One evening, in the year 1623, a crowd came to his house. Josaphat was not afraid. He walked right out to them, and he said,",
+   "key": "qwen:men-saints|0.95|So Josaphat worked for one Church, together with the Pope. And he kept all the beautiful prayers of the East! But some people were very angry about it. One evening, in the year 1623, a crowd came to his house. Josaphat was not afraid. He walked right out to them, and he said,|{\"1623\": \"sixteen twenty three\", \"Josaphat\": \"Jossafat\"}",
+   "words": [
+    [
+     0.403,
+     0.631,
+     "So"
+    ],
+    [
+     0.646,
+     1.191,
+     "Josaphat"
+    ],
+    [
+     1.226,
+     1.517,
+     "worked"
+    ],
+    [
+     1.536,
+     1.764,
+     "for"
+    ],
+    [
+     1.778,
+     2.006,
+     "one"
+    ],
+    [
+     2.021,
+     2.376,
+     "Church,"
+    ],
+    [
+     2.744,
+     3.059,
+     "together"
+    ],
+    [
+     3.079,
+     3.252,
+     "with"
+    ],
+    [
+     3.263,
+     3.387,
+     "the"
+    ],
+    [
+     3.395,
+     3.615,
+     "Pope."
+    ],
+    [
+     4.447,
+     4.631,
+     "And"
+    ],
+    [
+     4.642,
+     4.775,
+     "he"
+    ],
+    [
+     4.783,
+     5.018,
+     "kept"
+    ],
+    [
+     5.033,
+     5.165,
+     "all"
+    ],
+    [
+     5.174,
+     5.307,
+     "the"
+    ],
+    [
+     5.315,
+     5.754,
+     "beautiful"
+    ],
+    [
+     5.782,
+     6.067,
+     "prayers"
+    ],
+    [
+     6.085,
+     6.218,
+     "of"
+    ],
+    [
+     6.226,
+     6.359,
+     "the"
+    ],
+    [
+     6.367,
+     6.551,
+     "East!"
+    ],
+    [
+     7.358,
+     7.558,
+     "But"
+    ],
+    [
+     7.571,
+     7.77,
+     "some"
+    ],
+    [
+     7.783,
+     8.094,
+     "people"
+    ],
+    [
+     8.114,
+     8.258,
+     "were"
+    ],
+    [
+     8.267,
+     8.522,
+     "very"
+    ],
+    [
+     8.539,
+     8.849,
+     "angry"
+    ],
+    [
+     8.869,
+     9.18,
+     "about"
+    ],
+    [
+     9.2,
+     9.344,
+     "it."
+    ],
+    [
+     10.37,
+     10.625,
+     "One"
+    ],
+    [
+     10.642,
+     11.039,
+     "evening,"
+    ],
+    [
+     11.332,
+     11.438,
+     "in"
+    ],
+    [
+     11.444,
+     11.55,
+     "the"
+    ],
+    [
+     11.557,
+     11.703,
+     "year"
+    ],
+    [
+     11.712,
+     12.952,
+     "1623,"
+    ],
+    [
+     13.494,
+     13.646,
+     "a"
+    ],
+    [
+     13.656,
+     13.982,
+     "crowd"
+    ],
+    [
+     14.003,
+     14.272,
+     "came"
+    ],
+    [
+     14.289,
+     14.441,
+     "to"
+    ],
+    [
+     14.45,
+     14.66,
+     "his"
+    ],
+    [
+     14.674,
+     14.942,
+     "house."
+    ],
+    [
+     15.704,
+     16.215,
+     "Josaphat"
+    ],
+    [
+     16.247,
+     16.461,
+     "was"
+    ],
+    [
+     16.474,
+     16.688,
+     "not"
+    ],
+    [
+     16.702,
+     17.094,
+     "afraid."
+    ],
+    [
+     18.116,
+     18.252,
+     "He"
+    ],
+    [
+     18.261,
+     18.501,
+     "walked"
+    ],
+    [
+     18.517,
+     18.757,
+     "right"
+    ],
+    [
+     18.773,
+     18.961,
+     "out"
+    ],
+    [
+     18.973,
+     19.109,
+     "to"
+    ],
+    [
+     19.118,
+     19.306,
+     "them,"
+    ],
+    [
+     19.499,
+     19.703,
+     "and"
+    ],
+    [
+     19.716,
+     19.864,
+     "he"
+    ],
+    [
+     19.874,
+     20.078,
+     "said,"
+    ]
+   ],
+   "dur": 20.215
   }
  }
 }

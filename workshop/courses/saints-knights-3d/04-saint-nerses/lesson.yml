@@ -14,7 +14,7 @@ kicker: Knights, Friars and Queens · Saint 4
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Nerses: Nairsess, Edessa: Ehdessa }
+  respell: { Nerses: Nairsess, Edessa: Ehdessa, "1110": eleven ten, "1173": eleven seventy three }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     nerses: { speaker: "qwen:saint-john-old", speed: 1.0 }
 music:
@@ -89,7 +89,7 @@ sections:
   # 1. The Red Monastery
   - id: lead-1
     say: >-
-      Long ago, there lived an Armenian boy named Nerses. When Nerses was still young, his father died. So he and his big brother Gregory went to live with the monks, high in the mountains. It was called the Red Monastery! The monks taught the two boys to read, and to sing, and to pray.
+      Long ago, around the year 1110, there lived an Armenian boy named Nerses. When Nerses was still young, his father died. So he and his big brother Gregory went to live with the monks, high in the mountains. It was called the Red Monastery! The monks taught the two boys to read, and to sing, and to pray.
     cues:
       - { at: 0, camera: wide, card: none, teach: hands-back, mk-1: stand, mk-2: hands-back }
       - { at: When Nerses was, camera: near, ners-b: { eyes: sad }, greg-b: { eyes: sad } }
@@ -208,7 +208,7 @@ sections:
   # 5. Heaven, and today
   - id: heaven
     say: >-
-      Take care of the sick! Nerses also wrote a prayer with twenty-four little parts. That's one for every hour of the day! Nerses lived until he was old, and then he died. And now, Saint Nerses is with Jesus in heaven. Armenian Christians still pray his prayer, and they still sing his songs. And in the year 2026, Pope Leo added his name to the big list of saints for the whole Church!
+      Take care of the sick! Nerses also wrote a prayer with twenty-four little parts. That's one for every hour of the day! Nerses lived until he was old, and then he died, in the year 1173. And now, Saint Nerses is with Jesus in heaven. Armenian Christians still pray his prayer, and they still sing his songs. And in the year 2026, Pope Leo added his name to the big list of saints for the whole Church!
     cues:
       - { at: 0, camera: wide, reader: hold-out }
       - { at: And now Saint, go: heaven, camera: wide, ners-h: pray }
