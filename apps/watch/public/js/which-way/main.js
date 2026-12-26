@@ -216,8 +216,11 @@ addEventListener("pointerdown", () => { keys = false; });
 addEventListener("keydown", (e) => {
   const list = [...document.querySelectorAll(book.hidden ? ".pick, .hear, .dot, #next:not([hidden]), .top .round:not([hidden])" : ".turn")], at = list.indexOf(document.activeElement), d = { ArrowLeft: "left", ArrowUp: "up", ArrowRight: "right", ArrowDown: "down" }[e.key];
   if (d) { keys = true; e.preventDefault(); const box = (el) => el.getBoundingClientRect(); if (at < 0) return void list[0]?.focus();   // the one next to it on the screen, that way
+    const mine = list[at].closest(".answer"), answers = list.filter((x) => x.matches(".pick")), i = answers.indexOf(mine?.querySelector(".pick"));
+    if (i >= 0 && /left|right/.test(d)) return void answers[i + (d === "right" ? 1 : -1)]?.focus();   // left and right only step from answer to answer (his note from his TV, Dec 26)
     const to = (l) => pickSpatialTarget(box(list[at]), l.filter((x) => x !== list[at]).map((el) => ({ el, rect: box(el) })), d)?.el;
-    ((/up|down/.test(d) ? to(list.filter((x) => !x.closest(".answer") || x.matches(".pick"))) : null) ?? to(list))?.focus(); }   // up and down land on an answer; its speaker is one step right
+    if (i >= 0 && d === "up" && list[at].matches(".hear")) return void answers[i].focus();
+    (to(list.filter((x) => !x.closest(".answer") || x.matches(".pick"))) ?? (d === "down" && i >= 0 ? mine.querySelector(".hear") : null))?.focus(); }   // up and down land on an answer; under the last one is its speaker
   else if (/^[1-4]$/.test(e.key)) pickAt(e.key - 1)?.click();
   else if ((e.key === "Enter" || e.key === " ") && at < 0) { keys = true; e.preventDefault(); (list[0] ?? nextBtn).focus(); }
 });
