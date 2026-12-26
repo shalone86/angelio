@@ -1258,273 +1258,6 @@
    ],
    "dur": 6.401
   },
-  "lead-3": {
-   "text": "A magazine! Then a terrible war came. Cruel soldiers put Father Maximilian in a prison camp, with many other people. It was a very sad place. One day, the soldiers chose ten men who had to die. One of them was a father. He cried out for his wife and his children.",
-   "key": "qwen:men-saints|0.95|A magazine! Then a terrible war came. Cruel soldiers put Father Maximilian in a prison camp, with many other people. It was a very sad place. One day, the soldiers chose ten men who had to die. One of them was a father. He cried out for his wife and his children.",
-   "words": [
-    [
-     0.48,
-     0.638,
-     "A"
-    ],
-    [
-     0.648,
-     1.107,
-     "magazine!"
-    ],
-    [
-     2.13,
-     2.361,
-     "Then"
-    ],
-    [
-     2.376,
-     2.543,
-     "a"
-    ],
-    [
-     2.554,
-     3.042,
-     "terrible"
-    ],
-    [
-     3.073,
-     3.305,
-     "war"
-    ],
-    [
-     3.319,
-     3.615,
-     "came."
-    ],
-    [
-     4.749,
-     5.066,
-     "Cruel"
-    ],
-    [
-     5.087,
-     5.574,
-     "soldiers"
-    ],
-    [
-     5.605,
-     5.81,
-     "put"
-    ],
-    [
-     5.823,
-     6.083,
-     "Father"
-    ],
-    [
-     6.1,
-     6.758,
-     "Maximilian"
-    ],
-    [
-     6.8,
-     6.947,
-     "in"
-    ],
-    [
-     6.957,
-     7.104,
-     "a"
-    ],
-    [
-     7.114,
-     7.488,
-     "prison"
-    ],
-    [
-     7.512,
-     7.773,
-     "camp,"
-    ],
-    [
-     8.196,
-     8.39,
-     "with"
-    ],
-    [
-     8.402,
-     8.65,
-     "many"
-    ],
-    [
-     8.665,
-     8.859,
-     "other"
-    ],
-    [
-     8.871,
-     9.173,
-     "people."
-    ],
-    [
-     10.025,
-     10.178,
-     "It"
-    ],
-    [
-     10.188,
-     10.4,
-     "was"
-    ],
-    [
-     10.414,
-     10.567,
-     "a"
-    ],
-    [
-     10.577,
-     10.848,
-     "very"
-    ],
-    [
-     10.866,
-     11.078,
-     "sad"
-    ],
-    [
-     11.092,
-     11.422,
-     "place."
-    ],
-    [
-     12.596,
-     12.8,
-     "One"
-    ],
-    [
-     12.813,
-     13.017,
-     "day,"
-    ],
-    [
-     13.03,
-     13.177,
-     "the"
-    ],
-    [
-     13.187,
-     13.674,
-     "soldiers"
-    ],
-    [
-     13.705,
-     14.022,
-     "chose"
-    ],
-    [
-     14.042,
-     14.246,
-     "ten"
-    ],
-    [
-     14.259,
-     14.463,
-     "men"
-    ],
-    [
-     14.476,
-     14.623,
-     "who"
-    ],
-    [
-     14.633,
-     14.836,
-     "had"
-    ],
-    [
-     14.849,
-     14.997,
-     "to"
-    ],
-    [
-     15.006,
-     15.21,
-     "die."
-    ],
-    [
-     16.175,
-     16.378,
-     "One"
-    ],
-    [
-     16.391,
-     16.538,
-     "of"
-    ],
-    [
-     16.547,
-     16.751,
-     "them"
-    ],
-    [
-     16.764,
-     16.967,
-     "was"
-    ],
-    [
-     16.98,
-     17.127,
-     "a"
-    ],
-    [
-     17.136,
-     17.396,
-     "father."
-    ],
-    [
-     18.325,
-     18.475,
-     "He"
-    ],
-    [
-     18.484,
-     18.805,
-     "cried"
-    ],
-    [
-     18.826,
-     19.032,
-     "out"
-    ],
-    [
-     19.045,
-     19.252,
-     "for"
-    ],
-    [
-     19.265,
-     19.471,
-     "his"
-    ],
-    [
-     19.484,
-     19.748,
-     "wife"
-    ],
-    [
-     19.765,
-     19.971,
-     "and"
-    ],
-    [
-     19.985,
-     20.191,
-     "his"
-    ],
-    [
-     20.204,
-     20.697,
-     "children."
-    ]
-   ],
-   "dur": 21.016
-  },
   "lead-4": {
    "text": "Then Father Maximilian did something very brave. He stepped out of the line, and he said,",
    "key": "qwen:men-saints|0.95|Then Father Maximilian did something very brave. He stepped out of the line, and he said,",
@@ -1614,7 +1347,7 @@
   },
   "quote-2": {
    "text": "I would like to take that man's place. He has a wife and children.",
-   "key": "qwen:men-saints|0.855|I would like to take that man's place. He has a wife and children.|[[\"I would like to take that man's place.\", \"qwen:saint-lawrence\", 0.92], [\"He has a wife and children.\", \"qwen:men-saints\", 0.95]]",
+   "key": "qwen:men-saints|0.855|I would like to take that man's place. He has a wife and children.|[[\"I would like to take that man's place.\", \"qwen:saint-lawrence\", 0.92], [\"He has a wife and children.\", \"qwen:saint-lawrence\", 0.92]]",
    "words": [
     [
      0.33,
@@ -1657,254 +1390,344 @@
      "place."
     ],
     [
-     3.452,
-     3.571,
+     3.315,
+     3.507,
      "He"
     ],
     [
-     3.579,
-     3.744,
+     3.519,
+     3.785,
      "has"
     ],
     [
-     3.755,
-     3.874,
+     3.802,
+     3.993,
      "a"
     ],
     [
-     3.882,
-     4.093,
+     4.006,
+     4.345,
      "wife"
     ],
     [
-     4.107,
-     4.272,
+     4.367,
+     4.632,
      "and"
     ],
     [
-     4.283,
-     4.678,
+     4.649,
+     5.284,
      "children."
     ]
    ],
-   "dur": 5.161
+   "dur": 5.518
   },
   "explain-4": {
-   "text": "And the soldiers let him. So Father Maximilian went to a dark cell, in place of the father. But he was not afraid. He prayed with the other men, and he sang songs to God. And then he went home to Jesus.",
-   "key": "qwen:men-saints|0.95|And the soldiers let him. So Father Maximilian went to a dark cell, in place of the father. But he was not afraid. He prayed with the other men, and he sang songs to God. And then he went home to Jesus.",
+   "text": "And the Nazis let him. So Father Maximilian went to a dark cell, in place of the father. The Nazis gave the men no food and no water. But he was not afraid. He prayed with the other men, and he sang songs to God. After two weeks, the Nazis killed him with poison. And he went home to Jesus.",
+   "key": "qwen:men-saints|0.95|And the Nazis let him. So Father Maximilian went to a dark cell, in place of the father. The Nazis gave the men no food and no water. But he was not afraid. He prayed with the other men, and he sang songs to God. After two weeks, the Nazis killed him with poison. And he went home to Jesus.",
    "words": [
     [
-     0.44,
-     0.623,
+     0.445,
+     0.633,
      "And"
     ],
     [
-     0.634,
-     0.766,
+     0.645,
+     0.78,
      "the"
     ],
     [
-     0.774,
-     1.21,
-     "soldiers"
+     0.789,
+     1.132,
+     "Nazis"
     ],
     [
-     1.238,
-     1.42,
+     1.154,
+     1.342,
      "let"
     ],
     [
-     1.431,
-     1.614,
+     1.354,
+     1.541,
      "him."
     ],
     [
-     2.517,
-     2.775,
+     2.433,
+     2.691,
      "So"
     ],
     [
-     2.791,
-     3.12,
+     2.707,
+     3.036,
      "Father"
     ],
     [
-     3.141,
-     3.97,
+     3.057,
+     3.886,
      "Maximilian"
     ],
     [
-     4.023,
-     4.352,
+     3.939,
+     4.268,
      "went"
     ],
     [
-     4.373,
-     4.559,
+     4.289,
+     4.475,
      "to"
     ],
     [
-     4.571,
-     4.757,
+     4.487,
+     4.673,
      "a"
     ],
     [
-     4.769,
-     5.098,
+     4.685,
+     5.014,
      "dark"
     ],
     [
-     5.119,
-     5.376,
+     5.035,
+     5.292,
      "cell,"
     ],
     [
-     5.796,
-     5.925,
+     5.712,
+     5.841,
      "in"
     ],
     [
-     5.933,
-     6.212,
+     5.849,
+     6.128,
      "place"
     ],
     [
-     6.23,
-     6.359,
+     6.145,
+     6.275,
      "of"
     ],
     [
-     6.367,
-     6.497,
+     6.283,
+     6.412,
      "the"
     ],
     [
-     6.505,
-     6.734,
+     6.421,
+     6.649,
      "father."
     ],
     [
-     7.615,
-     7.768,
-     "But"
+     7.437,
+     7.596,
+     "The"
     ],
     [
-     7.778,
-     7.888,
-     "he"
+     7.606,
+     8.009,
+     "Nazis"
     ],
     [
-     7.895,
-     8.047,
-     "was"
+     8.035,
+     8.316,
+     "gave"
     ],
     [
-     8.057,
-     8.21,
-     "not"
-    ],
-    [
-     8.22,
-     8.499,
-     "afraid."
-    ],
-    [
-     9.413,
-     9.557,
-     "He"
-    ],
-    [
-     9.566,
-     9.877,
-     "prayed"
-    ],
-    [
-     9.897,
-     10.096,
-     "with"
-    ],
-    [
-     10.109,
-     10.253,
+     8.334,
+     8.493,
      "the"
     ],
     [
-     10.262,
-     10.462,
-     "other"
+     8.503,
+     8.723,
+     "men"
     ],
     [
-     10.475,
-     10.675,
-     "men,"
+     8.737,
+     8.957,
+     "no"
     ],
     [
-     10.946,
-     11.19,
+     8.971,
+     9.191,
+     "food"
+    ],
+    [
+     9.205,
+     9.425,
      "and"
     ],
     [
-     11.205,
-     11.381,
+     9.439,
+     9.659,
+     "no"
+    ],
+    [
+     9.673,
+     9.955,
+     "water."
+    ],
+    [
+     10.943,
+     11.095,
+     "But"
+    ],
+    [
+     11.105,
+     11.215,
      "he"
     ],
     [
-     11.392,
-     11.636,
+     11.222,
+     11.375,
+     "was"
+    ],
+    [
+     11.385,
+     11.537,
+     "not"
+    ],
+    [
+     11.547,
+     11.827,
+     "afraid."
+    ],
+    [
+     12.74,
+     12.884,
+     "He"
+    ],
+    [
+     12.894,
+     13.204,
+     "prayed"
+    ],
+    [
+     13.224,
+     13.424,
+     "with"
+    ],
+    [
+     13.436,
+     13.581,
+     "the"
+    ],
+    [
+     13.59,
+     13.79,
+     "other"
+    ],
+    [
+     13.802,
+     14.002,
+     "men,"
+    ],
+    [
+     14.273,
+     14.517,
+     "and"
+    ],
+    [
+     14.532,
+     14.708,
+     "he"
+    ],
+    [
+     14.72,
+     14.963,
      "sang"
     ],
     [
-     11.651,
-     11.962,
+     14.979,
+     15.29,
      "songs"
     ],
     [
-     11.982,
-     12.158,
+     15.309,
+     15.485,
      "to"
     ],
     [
-     12.169,
-     12.413,
+     15.497,
+     15.74,
      "God."
     ],
     [
-     13.351,
-     13.535,
+     16.676,
+     17.006,
+     "After"
+    ],
+    [
+     17.027,
+     17.213,
+     "two"
+    ],
+    [
+     17.225,
+     17.555,
+     "weeks,"
+    ],
+    [
+     17.926,
+     18.056,
+     "the"
+    ],
+    [
+     18.065,
+     18.396,
+     "Nazis"
+    ],
+    [
+     18.417,
+     18.648,
+     "killed"
+    ],
+    [
+     18.663,
+     18.844,
+     "him"
+    ],
+    [
+     18.855,
+     19.036,
+     "with"
+    ],
+    [
+     19.047,
+     19.379,
+     "poison."
+    ],
+    [
+     20.338,
+     20.527,
      "And"
     ],
     [
-     13.547,
-     13.731,
-     "then"
-    ],
-    [
-     13.743,
-     13.876,
+     20.539,
+     20.676,
      "he"
     ],
     [
-     13.885,
-     14.12,
+     20.685,
+     20.926,
      "went"
     ],
     [
-     14.135,
-     14.371,
+     20.941,
+     21.183,
      "home"
     ],
     [
-     14.386,
-     14.519,
+     21.198,
+     21.334,
      "to"
     ],
     [
-     14.527,
-     14.865,
+     21.343,
+     21.689,
      "Jesus."
     ]
    ],
-   "dur": 15.288
+   "dur": 21.858
   },
   "place-q": {
    "text": "What did Father Maximilian do for the father? Took his place, gave him a horse, or taught him to swim?",
@@ -2492,8 +2315,8 @@
    "dur": 15.497
   },
   "rome-q": {
-   "text": "Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the cruel soldiers?",
-   "key": "qwen:men-saints|0.95|Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the cruel soldiers?",
+   "text": "Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the Nazis?",
+   "key": "qwen:men-saints|0.95|Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the Nazis?",
    "words": [
     [
      0.494,
@@ -2546,71 +2369,66 @@
      "saint?"
     ],
     [
-     4.015,
-     4.165,
+     4.204,
+     4.356,
      "The"
     ],
     [
-     4.174,
-     4.382,
+     4.366,
+     4.577,
      "king"
     ],
     [
-     4.395,
-     4.545,
+     4.591,
+     4.743,
      "of"
     ],
     [
-     4.554,
-     4.934,
+     4.753,
+     5.14,
      "Japan,"
     ],
     [
-     5.375,
+     5.377,
      5.547,
      "the"
     ],
     [
-     5.558,
-     5.862,
+     5.557,
+     5.858,
      "father"
     ],
     [
-     5.881,
-     6.053,
+     5.877,
+     6.047,
      "he"
     ],
     [
-     6.064,
-     6.434,
+     6.058,
+     6.423,
      "saved,"
     ],
     [
-     6.917,
-     7.056,
+     6.902,
+     7.069,
      "or"
     ],
     [
-     7.065,
-     7.204,
+     7.08,
+     7.247,
      "the"
     ],
     [
-     7.213,
-     7.513,
-     "cruel"
-    ],
-    [
-     7.532,
-     7.992,
-     "soldiers?"
+     7.258,
+     7.682,
+     "Nazis?"
     ]
    ],
-   "dur": 8.169
+   "dur": 7.832
   },
   "rome-q-recap": {
-   "text": "Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the cruel soldiers?",
-   "key": "qwen:men-saints|0.95|Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the cruel soldiers?",
+   "text": "Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the Nazis?",
+   "key": "qwen:men-saints|0.95|Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the Nazis?",
    "words": [
     [
      0.494,
@@ -2663,67 +2481,62 @@
      "saint?"
     ],
     [
-     4.015,
-     4.165,
+     4.204,
+     4.356,
      "The"
     ],
     [
-     4.174,
-     4.382,
+     4.366,
+     4.577,
      "king"
     ],
     [
-     4.395,
-     4.545,
+     4.591,
+     4.743,
      "of"
     ],
     [
-     4.554,
-     4.934,
+     4.753,
+     5.14,
      "Japan,"
     ],
     [
-     5.375,
+     5.377,
      5.547,
      "the"
     ],
     [
-     5.558,
-     5.862,
+     5.557,
+     5.858,
      "father"
     ],
     [
-     5.881,
-     6.053,
+     5.877,
+     6.047,
      "he"
     ],
     [
-     6.064,
-     6.434,
+     6.058,
+     6.423,
      "saved,"
     ],
     [
-     6.917,
-     7.056,
+     6.902,
+     7.069,
      "or"
     ],
     [
-     7.065,
-     7.204,
+     7.08,
+     7.247,
      "the"
     ],
     [
-     7.213,
-     7.513,
-     "cruel"
-    ],
-    [
-     7.532,
-     7.992,
-     "soldiers?"
+     7.258,
+     7.682,
+     "Nazis?"
     ]
    ],
-   "dur": 8.169
+   "dur": 7.832
   },
   "remember": {
    "text": "Let's remember! Five quick questions.",
@@ -2903,6 +2716,458 @@
     ]
    ],
    "dur": 13.899
+  },
+  "lead-3": {
+   "text": "A magazine! Then a terrible war came. It was World War Two. Soldiers called Nazis came from Germany, and they took over Poland. They were very cruel, most of all to the Jewish people. Father Maximilian and his brothers hid many people inside their big house. Then the Nazis put him in a prison camp called Auschwitz. It was a very sad place. One day, the Nazis chose ten men who had to die. One of them was a father. He cried out for his wife and his children.",
+   "key": "qwen:men-saints|0.95|A magazine! Then a terrible war came. It was World War Two. Soldiers called Nazis came from Germany, and they took over Poland. They were very cruel, most of all to the Jewish people. Father Maximilian and his brothers hid many people inside their big house. Then the Nazis put him in a prison camp called Auschwitz. It was a very sad place. One day, the Nazis chose ten men who had to die. One of them was a father. He cried out for his wife and his children.",
+   "words": [
+    [
+     0.48,
+     0.638,
+     "A"
+    ],
+    [
+     0.648,
+     1.107,
+     "magazine!"
+    ],
+    [
+     2.13,
+     2.361,
+     "Then"
+    ],
+    [
+     2.376,
+     2.543,
+     "a"
+    ],
+    [
+     2.554,
+     3.042,
+     "terrible"
+    ],
+    [
+     3.073,
+     3.305,
+     "war"
+    ],
+    [
+     3.319,
+     3.615,
+     "came."
+    ],
+    [
+     4.757,
+     4.946,
+     "It"
+    ],
+    [
+     4.958,
+     5.219,
+     "was"
+    ],
+    [
+     5.236,
+     5.57,
+     "World"
+    ],
+    [
+     5.591,
+     5.853,
+     "War"
+    ],
+    [
+     5.869,
+     6.058,
+     "Two."
+    ],
+    [
+     7.408,
+     7.953,
+     "Soldiers"
+    ],
+    [
+     7.988,
+     8.279,
+     "called"
+    ],
+    [
+     8.298,
+     8.716,
+     "Nazis"
+    ],
+    [
+     8.743,
+     9.035,
+     "came"
+    ],
+    [
+     9.053,
+     9.345,
+     "from"
+    ],
+    [
+     9.363,
+     9.845,
+     "Germany,"
+    ],
+    [
+     10.269,
+     10.415,
+     "and"
+    ],
+    [
+     10.425,
+     10.57,
+     "they"
+    ],
+    [
+     10.58,
+     10.726,
+     "took"
+    ],
+    [
+     10.735,
+     10.921,
+     "over"
+    ],
+    [
+     10.933,
+     11.241,
+     "Poland."
+    ],
+    [
+     12.369,
+     12.605,
+     "They"
+    ],
+    [
+     12.62,
+     12.791,
+     "were"
+    ],
+    [
+     12.802,
+     13.104,
+     "very"
+    ],
+    [
+     13.123,
+     13.491,
+     "cruel,"
+    ],
+    [
+     13.734,
+     14.017,
+     "most"
+    ],
+    [
+     14.036,
+     14.167,
+     "of"
+    ],
+    [
+     14.175,
+     14.307,
+     "all"
+    ],
+    [
+     14.315,
+     14.447,
+     "to"
+    ],
+    [
+     14.455,
+     14.587,
+     "the"
+    ],
+    [
+     14.595,
+     14.878,
+     "Jewish"
+    ],
+    [
+     14.896,
+     15.179,
+     "people."
+    ],
+    [
+     16.265,
+     16.53,
+     "Father"
+    ],
+    [
+     16.547,
+     17.214,
+     "Maximilian"
+    ],
+    [
+     17.256,
+     17.463,
+     "and"
+    ],
+    [
+     17.476,
+     17.683,
+     "his"
+    ],
+    [
+     17.696,
+     18.076,
+     "brothers"
+    ],
+    [
+     18.1,
+     18.307,
+     "hid"
+    ],
+    [
+     18.32,
+     18.585,
+     "many"
+    ],
+    [
+     18.602,
+     18.924,
+     "people"
+    ],
+    [
+     18.944,
+     19.324,
+     "inside"
+    ],
+    [
+     19.348,
+     19.555,
+     "their"
+    ],
+    [
+     19.568,
+     19.775,
+     "big"
+    ],
+    [
+     19.788,
+     20.053,
+     "house."
+    ],
+    [
+     20.895,
+     21.118,
+     "Then"
+    ],
+    [
+     21.132,
+     21.293,
+     "the"
+    ],
+    [
+     21.304,
+     21.713,
+     "Nazis"
+    ],
+    [
+     21.739,
+     21.962,
+     "put"
+    ],
+    [
+     21.976,
+     22.199,
+     "him"
+    ],
+    [
+     22.213,
+     22.375,
+     "in"
+    ],
+    [
+     22.385,
+     22.546,
+     "a"
+    ],
+    [
+     22.556,
+     22.965,
+     "prison"
+    ],
+    [
+     22.991,
+     23.276,
+     "camp"
+    ],
+    [
+     23.295,
+     23.58,
+     "called"
+    ],
+    [
+     23.598,
+     24.069,
+     "Auschwitz."
+    ],
+    [
+     24.85,
+     25.004,
+     "It"
+    ],
+    [
+     25.013,
+     25.226,
+     "was"
+    ],
+    [
+     25.239,
+     25.393,
+     "a"
+    ],
+    [
+     25.402,
+     25.674,
+     "very"
+    ],
+    [
+     25.691,
+     25.903,
+     "sad"
+    ],
+    [
+     25.917,
+     26.247,
+     "place."
+    ],
+    [
+     26.999,
+     27.209,
+     "One"
+    ],
+    [
+     27.222,
+     27.431,
+     "day,"
+    ],
+    [
+     27.444,
+     27.595,
+     "the"
+    ],
+    [
+     27.605,
+     27.988,
+     "Nazis"
+    ],
+    [
+     28.013,
+     28.338,
+     "chose"
+    ],
+    [
+     28.359,
+     28.568,
+     "ten"
+    ],
+    [
+     28.581,
+     28.79,
+     "men"
+    ],
+    [
+     28.804,
+     28.955,
+     "who"
+    ],
+    [
+     28.964,
+     29.173,
+     "had"
+    ],
+    [
+     29.187,
+     29.338,
+     "to"
+    ],
+    [
+     29.347,
+     29.556,
+     "die."
+    ],
+    [
+     30.495,
+     30.698,
+     "One"
+    ],
+    [
+     30.711,
+     30.858,
+     "of"
+    ],
+    [
+     30.867,
+     31.071,
+     "them"
+    ],
+    [
+     31.084,
+     31.287,
+     "was"
+    ],
+    [
+     31.3,
+     31.447,
+     "a"
+    ],
+    [
+     31.456,
+     31.716,
+     "father."
+    ],
+    [
+     32.645,
+     32.795,
+     "He"
+    ],
+    [
+     32.804,
+     33.125,
+     "cried"
+    ],
+    [
+     33.146,
+     33.352,
+     "out"
+    ],
+    [
+     33.365,
+     33.572,
+     "for"
+    ],
+    [
+     33.585,
+     33.791,
+     "his"
+    ],
+    [
+     33.804,
+     34.068,
+     "wife"
+    ],
+    [
+     34.085,
+     34.291,
+     "and"
+    ],
+    [
+     34.305,
+     34.511,
+     "his"
+    ],
+    [
+     34.524,
+     35.017,
+     "children."
+    ]
+   ],
+   "dur": 35.336
   }
  }
 }

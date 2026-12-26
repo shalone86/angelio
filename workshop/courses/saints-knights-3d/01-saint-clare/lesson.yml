@@ -180,7 +180,7 @@ sections:
   # 4. The light in the window
   - id: lead-4
     say: >-
-      Jesus! Then one night, an army came. Soldiers climbed over the wall, and put their ladders up to the house! The sisters were so afraid. Clare was very sick that night. But she got up out of bed, and she prayed. Then she took the Blessed Sacrament. That is Jesus himself! And she held him up, high at the open window.
+      Jesus! Then one night, an army came. It was the army of Frederick, the emperor. His soldiers climbed over the wall, and put their ladders up to the house! The sisters were so afraid. Clare was very sick that night. But she got up out of bed, and she prayed. Then she took the Blessed Sacrament. That is Jesus himself! And she held him up, high at the open window.
     cues:
       - { at: 0, go: night, camera: wide, sis-1: hands-back, sis-2: hands-back, sol-3: arms-crossed, sol-4: hands-back, sol-1: point, sol-2: point }
       - { at: The sisters were, camera: window, sis-1: { pose: pray-standing, eyes: sad }, sis-2: { pose: pray-standing, eyes: sad }, clare-w: { eyes: sad } }
@@ -278,6 +278,7 @@ claims:
   - says: "She held up the Blessed Sacrament at the window, and the soldiers fled."
     in: [lead-4, window-tap, explain-4, sacrament-q]
     quotes:
+      - { from: ce, cite: "St. Clare of Assisi", text: "the army of Frederick II was devastating the valley of Spoleto" }
       - { from: ce, cite: "St. Clare of Assisi", text: "scaled the walls of San Damiano by night" }
       - { from: ce, cite: "St. Clare of Assisi", text: "as she raised the Blessed Sacrament on high" }
       - { from: ce, cite: "St. Clare of Assisi", text: "fell backward as if dazzled, and the others who were ready to follow them took flight" }

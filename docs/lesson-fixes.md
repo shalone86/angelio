@@ -325,3 +325,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A room seen through an open door has a ceiling, and a roof meets its wall: look up from the camera for sky peeking through.
 - When a martyr is killed, say so plainly and gently in one sentence, so kids don't wonder what happened. The next scene doesn't show him standing there.
 - Wrong answers sound like things people say ("A big house"), not a changed copy of the right one ("That we would all be rich").
+- Name a famous war and its armies in plain words (World War Two and the Nazis, the Hundred Years' War and the English, the Battle of the Milvian Bridge): older kids need the frame of reference. No long details (Dec 26).
+- A quote of two sentences names both starts in `voices:`; a sentence without its own voice is read by the narrator.
+- A figure's painted marks (a stole, a scapular, a badge) lie flat: no single block sticks out in front of the chest.

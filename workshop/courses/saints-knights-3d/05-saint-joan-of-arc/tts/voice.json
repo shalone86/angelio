@@ -383,8 +383,8 @@
    "dur": 7.327
   },
   "lead-2": {
-   "text": "Sewing and spinning! There was a long war in France, and people were sad. And one day, when Joan was thirteen, she saw a bright light. She heard the voice of Saint Michael, the angel! He told her that God wanted her to help the king, and save her people. But Joan said,",
-   "key": "qwen:women-saints|0.95|Sewing and spinning! There was a long war in France, and people were sad. And one day, when Joan was thirteen, she saw a bright light. She heard the voice of Saint Michael, the angel! He told her that God wanted her to help the king, and save her people. But Joan said,",
+   "text": "Sewing and spinning! There was a very long war between France and England. It was called the Hundred Years' War, and people were sad. And one day, when Joan was thirteen, she saw a bright light. She heard the voice of Saint Michael, the angel! He told her that God wanted her to help the king, and save her people. But Joan said,",
+   "key": "qwen:women-saints|0.95|Sewing and spinning! There was a very long war between France and England. It was called the Hundred Years' War, and people were sad. And one day, when Joan was thirteen, she saw a bright light. She heard the voice of Saint Michael, the angel! He told her that God wanted her to help the king, and save her people. But Joan said,",
    "words": [
     [
      0.403,
@@ -402,257 +402,307 @@
      "spinning!"
     ],
     [
-     2.881,
-     3.145,
+     2.868,
+     3.11,
      "There"
     ],
     [
-     3.162,
-     3.426,
+     3.125,
+     3.367,
      "was"
     ],
     [
-     3.443,
-     3.634,
+     3.382,
+     3.557,
      "a"
     ],
     [
-     3.646,
-     3.91,
+     3.568,
+     3.877,
+     "very"
+    ],
+    [
+     3.897,
+     4.138,
      "long"
     ],
     [
-     3.927,
-     4.191,
+     4.154,
+     4.395,
      "war"
     ],
     [
-     4.208,
-     4.399,
-     "in"
-    ],
-    [
      4.411,
-     4.822,
-     "France,"
+     4.853,
+     "between"
     ],
     [
-     5.014,
-     5.267,
+     4.882,
+     5.258,
+     "France"
+    ],
+    [
+     5.282,
+     5.523,
      "and"
     ],
     [
-     5.283,
-     5.677,
-     "people"
+     5.539,
+     6.049,
+     "England."
     ],
     [
-     5.702,
-     5.884,
-     "were"
+     7.3,
+     7.48,
+     "It"
     ],
     [
-     5.896,
-     6.149,
-     "sad."
-    ],
-    [
-     7.163,
-     7.45,
-     "And"
-    ],
-    [
-     7.468,
-     7.755,
-     "one"
-    ],
-    [
-     7.773,
-     8.06,
-     "day,"
-    ],
-    [
-     8.079,
-     8.365,
-     "when"
-    ],
-    [
-     8.384,
-     8.83,
-     "Joan"
-    ],
-    [
-     8.858,
-     9.145,
+     7.491,
+     7.741,
      "was"
     ],
     [
-     9.164,
-     9.61,
-     "thirteen,"
+     7.757,
+     8.076,
+     "called"
     ],
     [
-     9.638,
-     9.846,
-     "she"
-    ],
-    [
-     9.859,
-     10.066,
-     "saw"
-    ],
-    [
-     10.079,
-     10.286,
-     "a"
-    ],
-    [
-     10.3,
-     10.746,
-     "bright"
-    ],
-    [
-     10.774,
-     11.141,
-     "light."
-    ],
-    [
-     12.28,
-     12.436,
-     "She"
-    ],
-    [
-     12.446,
-     12.662,
-     "heard"
-    ],
-    [
-     12.676,
-     12.833,
+     8.096,
+     8.277,
      "the"
     ],
     [
-     12.843,
-     13.119,
-     "voice"
+     8.288,
+     8.815,
+     "Hundred"
     ],
     [
-     13.137,
-     13.293,
-     "of"
+     8.849,
+     9.168,
+     "Years'"
     ],
     [
-     13.303,
-     13.64,
-     "Saint"
+     9.188,
+     9.438,
+     "War,"
     ],
     [
-     13.662,
-     14.058,
-     "Michael,"
-    ],
-    [
-     14.587,
-     14.803,
-     "the"
-    ],
-    [
-     14.817,
-     15.449,
-     "angel!"
-    ],
-    [
-     16.592,
-     16.752,
-     "He"
-    ],
-    [
-     16.763,
-     17.107,
-     "told"
-    ],
-    [
-     17.129,
-     17.29,
-     "her"
-    ],
-    [
-     17.3,
-     17.521,
-     "that"
-    ],
-    [
-     17.536,
-     17.757,
-     "God"
-    ],
-    [
-     17.771,
-     18.178,
-     "wanted"
-    ],
-    [
-     18.204,
-     18.364,
-     "her"
-    ],
-    [
-     18.374,
-     18.534,
-     "to"
-    ],
-    [
-     18.545,
-     18.828,
-     "help"
-    ],
-    [
-     18.846,
-     19.006,
-     "the"
-    ],
-    [
-     19.016,
-     19.238,
-     "king,"
-    ],
-    [
-     19.69,
-     19.926,
+     10.05,
+     10.319,
      "and"
     ],
     [
-     19.941,
-     20.243,
-     "save"
+     10.336,
+     10.753,
+     "people"
     ],
     [
-     20.262,
-     20.433,
-     "her"
+     10.78,
+     10.973,
+     "were"
     ],
     [
-     20.444,
-     20.811,
-     "people."
+     10.986,
+     11.254,
+     "sad."
     ],
     [
-     21.465,
-     21.685,
-     "But"
+     12.68,
+     12.967,
+     "And"
     ],
     [
-     21.699,
-     22.041,
+     12.985,
+     13.272,
+     "one"
+    ],
+    [
+     13.29,
+     13.577,
+     "day,"
+    ],
+    [
+     13.595,
+     13.882,
+     "when"
+    ],
+    [
+     13.901,
+     14.347,
      "Joan"
     ],
     [
-     22.063,
-     22.283,
+     14.375,
+     14.662,
+     "was"
+    ],
+    [
+     14.68,
+     15.127,
+     "thirteen,"
+    ],
+    [
+     15.155,
+     15.362,
+     "she"
+    ],
+    [
+     15.376,
+     15.583,
+     "saw"
+    ],
+    [
+     15.596,
+     15.803,
+     "a"
+    ],
+    [
+     15.816,
+     16.263,
+     "bright"
+    ],
+    [
+     16.291,
+     16.658,
+     "light."
+    ],
+    [
+     17.796,
+     17.953,
+     "She"
+    ],
+    [
+     17.963,
+     18.179,
+     "heard"
+    ],
+    [
+     18.193,
+     18.349,
+     "the"
+    ],
+    [
+     18.359,
+     18.636,
+     "voice"
+    ],
+    [
+     18.654,
+     18.81,
+     "of"
+    ],
+    [
+     18.82,
+     19.157,
+     "Saint"
+    ],
+    [
+     19.178,
+     19.575,
+     "Michael,"
+    ],
+    [
+     20.104,
+     20.32,
+     "the"
+    ],
+    [
+     20.334,
+     20.966,
+     "angel!"
+    ],
+    [
+     22.109,
+     22.269,
+     "He"
+    ],
+    [
+     22.279,
+     22.624,
+     "told"
+    ],
+    [
+     22.646,
+     22.806,
+     "her"
+    ],
+    [
+     22.817,
+     23.038,
+     "that"
+    ],
+    [
+     23.052,
+     23.274,
+     "God"
+    ],
+    [
+     23.288,
+     23.695,
+     "wanted"
+    ],
+    [
+     23.721,
+     23.881,
+     "her"
+    ],
+    [
+     23.891,
+     24.051,
+     "to"
+    ],
+    [
+     24.061,
+     24.345,
+     "help"
+    ],
+    [
+     24.363,
+     24.523,
+     "the"
+    ],
+    [
+     24.533,
+     24.755,
+     "king,"
+    ],
+    [
+     25.207,
+     25.443,
+     "and"
+    ],
+    [
+     25.458,
+     25.76,
+     "save"
+    ],
+    [
+     25.779,
+     25.95,
+     "her"
+    ],
+    [
+     25.961,
+     26.328,
+     "people."
+    ],
+    [
+     26.982,
+     27.202,
+     "But"
+    ],
+    [
+     27.216,
+     27.558,
+     "Joan"
+    ],
+    [
+     27.58,
+     27.8,
      "said,"
     ]
    ],
-   "dur": 22.573
+   "dur": 28.09
   },
   "quote-1": {
    "text": "I am a poor girl; I do not know how to ride or fight.",
@@ -1558,6 +1608,273 @@
    ],
    "dur": 9.011
   },
+  "lead-4": {
+   "text": "He hid with his people! The king believed her. Joan put on shining armor, and she rode with the soldiers to a city named Orleans. The English army was all around it. She told them all to pray. And she carried a big white banner. She put two holy names on it!",
+   "key": "qwen:women-saints|0.95|He hid with his people! The king believed her. Joan put on shining armor, and she rode with the soldiers to a city named Orleans. The English army was all around it. She told them all to pray. And she carried a big white banner. She put two holy names on it!|{\"Orleans\": \"Orlayon\"}",
+   "words": [
+    [
+     0.609,
+     0.786,
+     "He"
+    ],
+    [
+     0.798,
+     1.044,
+     "hid"
+    ],
+    [
+     1.059,
+     1.305,
+     "with"
+    ],
+    [
+     1.321,
+     1.566,
+     "his"
+    ],
+    [
+     1.582,
+     1.964,
+     "people!"
+    ],
+    [
+     2.981,
+     3.166,
+     "The"
+    ],
+    [
+     3.178,
+     3.433,
+     "king"
+    ],
+    [
+     3.449,
+     3.917,
+     "believed"
+    ],
+    [
+     3.947,
+     4.131,
+     "her."
+    ],
+    [
+     5.289,
+     5.72,
+     "Joan"
+    ],
+    [
+     5.747,
+     6.024,
+     "put"
+    ],
+    [
+     6.042,
+     6.242,
+     "on"
+    ],
+    [
+     6.255,
+     6.763,
+     "shining"
+    ],
+    [
+     6.795,
+     7.149,
+     "armor,"
+    ],
+    [
+     7.7,
+     7.934,
+     "and"
+    ],
+    [
+     7.949,
+     8.118,
+     "she"
+    ],
+    [
+     8.129,
+     8.428,
+     "rode"
+    ],
+    [
+     8.447,
+     8.681,
+     "with"
+    ],
+    [
+     8.695,
+     8.864,
+     "the"
+    ],
+    [
+     8.875,
+     9.434,
+     "soldiers"
+    ],
+    [
+     9.47,
+     9.638,
+     "to"
+    ],
+    [
+     9.649,
+     9.818,
+     "a"
+    ],
+    [
+     9.829,
+     10.128,
+     "city"
+    ],
+    [
+     10.147,
+     10.511,
+     "named"
+    ],
+    [
+     10.534,
+     11.028,
+     "Orleans."
+    ],
+    [
+     12.301,
+     12.465,
+     "The"
+    ],
+    [
+     12.476,
+     12.894,
+     "English"
+    ],
+    [
+     12.92,
+     13.212,
+     "army"
+    ],
+    [
+     13.23,
+     13.458,
+     "was"
+    ],
+    [
+     13.473,
+     13.637,
+     "all"
+    ],
+    [
+     13.648,
+     14.066,
+     "around"
+    ],
+    [
+     14.092,
+     14.257,
+     "it."
+    ],
+    [
+     15.361,
+     15.516,
+     "She"
+    ],
+    [
+     15.526,
+     15.86,
+     "told"
+    ],
+    [
+     15.882,
+     16.097,
+     "them"
+    ],
+    [
+     16.111,
+     16.266,
+     "all"
+    ],
+    [
+     16.276,
+     16.431,
+     "to"
+    ],
+    [
+     16.441,
+     16.716,
+     "pray."
+    ],
+    [
+     17.357,
+     17.644,
+     "And"
+    ],
+    [
+     17.662,
+     17.87,
+     "she"
+    ],
+    [
+     17.883,
+     18.329,
+     "carried"
+    ],
+    [
+     18.357,
+     18.565,
+     "a"
+    ],
+    [
+     18.578,
+     18.865,
+     "big"
+    ],
+    [
+     18.883,
+     19.249,
+     "white"
+    ],
+    [
+     19.273,
+     19.639,
+     "banner."
+    ],
+    [
+     20.668,
+     20.862,
+     "She"
+    ],
+    [
+     20.875,
+     21.144,
+     "put"
+    ],
+    [
+     21.161,
+     21.356,
+     "two"
+    ],
+    [
+     21.368,
+     21.787,
+     "holy"
+    ],
+    [
+     21.813,
+     22.232,
+     "names"
+    ],
+    [
+     22.259,
+     22.453,
+     "on"
+    ],
+    [
+     22.466,
+     22.66,
+     "it!"
+    ]
+   ],
+   "dur": 22.953
+  },
   "banner-tap": {
    "text": "Tap the banner to open it!",
    "key": "qwen:women-saints|0.95|Tap the banner to open it!",
@@ -1845,8 +2162,8 @@
    "dur": 16.214
   },
   "lead-5": {
-   "text": "But the war was not over. Joan was caught, and she was put in prison. The judges were not fair to her. But Joan loved God most of all. She said,",
-   "key": "qwen:women-saints|0.95|But the war was not over. Joan was caught, and she was put in prison. The judges were not fair to her. But Joan loved God most of all. She said,",
+   "text": "But the war was not over. Joan was caught, and she was sold to the English. They put her in prison. The judges were not fair to her. But Joan loved God most of all. She said,",
+   "key": "qwen:women-saints|0.95|But the war was not over. Joan was caught, and she was sold to the English. They put her in prison. The judges were not fair to her. But Joan loved God most of all. She said,",
    "words": [
     [
      0.681,
@@ -1879,132 +2196,162 @@
      "over."
     ],
     [
-     3.224,
-     3.918,
+     3.205,
+     3.614,
      "Joan"
     ],
     [
-     3.963,
-     4.409,
+     3.64,
+     3.903,
      "was"
     ],
     [
-     4.438,
-     4.884,
+     3.92,
+     4.183,
      "caught,"
     ],
     [
-     5.049,
-     5.175,
+     4.8,
+     5.035,
      "and"
     ],
     [
-     5.183,
-     5.274,
+     5.05,
+     5.22,
      "she"
     ],
     [
-     5.28,
-     5.406,
+     5.231,
+     5.466,
      "was"
     ],
     [
-     5.414,
-     5.54,
-     "put"
+     5.481,
+     5.846,
+     "sold"
     ],
     [
-     5.548,
-     5.64,
-     "in"
-    ],
-    [
-     5.645,
-     5.877,
-     "prison."
-    ],
-    [
-     6.948,
-     7.123,
-     "The"
-    ],
-    [
-     7.135,
-     7.647,
-     "judges"
-    ],
-    [
-     7.68,
-     7.856,
-     "were"
-    ],
-    [
-     7.867,
-     8.11,
-     "not"
-    ],
-    [
-     8.125,
-     8.368,
-     "fair"
-    ],
-    [
-     8.384,
-     8.559,
+     5.869,
+     6.039,
      "to"
     ],
     [
-     8.57,
-     8.746,
+     6.05,
+     6.22,
+     "the"
+    ],
+    [
+     6.23,
+     6.661,
+     "English."
+    ],
+    [
+     7.215,
+     7.402,
+     "They"
+    ],
+    [
+     7.414,
+     7.601,
+     "put"
+    ],
+    [
+     7.613,
+     7.749,
+     "her"
+    ],
+    [
+     7.757,
+     7.892,
+     "in"
+    ],
+    [
+     7.901,
+     8.244,
+     "prison."
+    ],
+    [
+     9.349,
+     9.524,
+     "The"
+    ],
+    [
+     9.536,
+     10.048,
+     "judges"
+    ],
+    [
+     10.081,
+     10.257,
+     "were"
+    ],
+    [
+     10.268,
+     10.511,
+     "not"
+    ],
+    [
+     10.526,
+     10.769,
+     "fair"
+    ],
+    [
+     10.785,
+     10.96,
+     "to"
+    ],
+    [
+     10.971,
+     11.147,
      "her."
     ],
     [
-     9.822,
-     10.107,
+     12.223,
+     12.508,
      "But"
     ],
     [
-     10.125,
-     10.568,
+     12.526,
+     12.969,
      "Joan"
     ],
     [
-     10.597,
-     10.961,
+     12.998,
+     13.362,
      "loved"
     ],
     [
-     10.984,
-     11.269,
+     13.385,
+     13.67,
      "God"
     ],
     [
-     11.287,
-     11.73,
+     13.688,
+     14.131,
      "most"
     ],
     [
-     11.758,
-     11.964,
+     14.16,
+     14.365,
      "of"
     ],
     [
-     11.977,
-     12.183,
+     14.378,
+     14.584,
      "all."
     ],
     [
-     13.002,
-     13.225,
+     15.403,
+     15.626,
      "She"
     ],
     [
-     13.239,
-     13.549,
+     15.64,
+     15.95,
      "said,"
     ]
    ],
-   "dur": 13.941
+   "dur": 16.342
   },
   "quote-3": {
    "text": "We must serve God first.",
@@ -2037,263 +2384,6 @@
     ]
    ],
    "dur": 2.923
-  },
-  "explain-5": {
-   "text": "Joan was only nineteen when she died. A priest held up a cross for her to see. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!",
-   "key": "qwen:women-saints|0.95|Joan was only nineteen when she died. A priest held up a cross for her to see. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!",
-   "words": [
-    [
-     0.683,
-     1.011,
-     "Joan"
-    ],
-    [
-     1.032,
-     1.243,
-     "was"
-    ],
-    [
-     1.256,
-     1.584,
-     "only"
-    ],
-    [
-     1.605,
-     2.051,
-     "nineteen"
-    ],
-    [
-     2.079,
-     2.29,
-     "when"
-    ],
-    [
-     2.303,
-     2.456,
-     "she"
-    ],
-    [
-     2.465,
-     2.735,
-     "died."
-    ],
-    [
-     3.643,
-     3.814,
-     "A"
-    ],
-    [
-     3.825,
-     4.192,
-     "priest"
-    ],
-    [
-     4.216,
-     4.518,
-     "held"
-    ],
-    [
-     4.537,
-     4.708,
-     "up"
-    ],
-    [
-     4.719,
-     4.889,
-     "a"
-    ],
-    [
-     4.9,
-     5.202,
-     "cross"
-    ],
-    [
-     5.222,
-     5.458,
-     "for"
-    ],
-    [
-     5.473,
-     5.644,
-     "her"
-    ],
-    [
-     5.655,
-     5.825,
-     "to"
-    ],
-    [
-     5.836,
-     6.007,
-     "see."
-    ],
-    [
-     7.081,
-     7.141,
-     "She"
-    ],
-    [
-     7.145,
-     7.253,
-     "looked"
-    ],
-    [
-     7.26,
-     7.321,
-     "at"
-    ],
-    [
-     7.325,
-     7.479,
-     "Jesus,"
-    ],
-    [
-     7.615,
-     8.022,
-     "and"
-    ],
-    [
-     8.048,
-     8.342,
-     "she"
-    ],
-    [
-     8.361,
-     8.768,
-     "said"
-    ],
-    [
-     8.794,
-     9.201,
-     "his"
-    ],
-    [
-     9.227,
-     9.86,
-     "holy"
-    ],
-    [
-     9.901,
-     10.421,
-     "Name,"
-    ],
-    [
-     10.77,
-     11.315,
-     "again"
-    ],
-    [
-     11.35,
-     11.777,
-     "and"
-    ],
-    [
-     11.804,
-     12.349,
-     "again."
-    ],
-    [
-     13.353,
-     13.739,
-     "Years"
-    ],
-    [
-     13.764,
-     14.234,
-     "later,"
-    ],
-    [
-     14.264,
-     14.482,
-     "the"
-    ],
-    [
-     14.496,
-     14.966,
-     "Church"
-    ],
-    [
-     14.996,
-     15.382,
-     "looked"
-    ],
-    [
-     15.407,
-     15.625,
-     "at"
-    ],
-    [
-     15.639,
-     15.857,
-     "it"
-    ],
-    [
-     15.871,
-     16.089,
-     "all"
-    ],
-    [
-     16.103,
-     16.489,
-     "again,"
-    ],
-    [
-     16.514,
-     16.9,
-     "very"
-    ],
-    [
-     16.924,
-     17.562,
-     "carefully."
-    ],
-    [
-     18.534,
-     18.744,
-     "And"
-    ],
-    [
-     18.757,
-     18.909,
-     "the"
-    ],
-    [
-     18.919,
-     19.246,
-     "Church"
-    ],
-    [
-     19.267,
-     19.477,
-     "said,"
-    ],
-    [
-     19.879,
-     20.299,
-     "Joan"
-    ],
-    [
-     20.326,
-     20.597,
-     "was"
-    ],
-    [
-     20.614,
-     20.885,
-     "good"
-    ],
-    [
-     20.902,
-     21.173,
-     "and"
-    ],
-    [
-     21.19,
-     21.46,
-     "true!"
-    ]
-   ],
-   "dur": 21.772
   },
   "first-q": {
    "text": "Who did Joan say we must serve first? The king, God, or the soldiers?",
@@ -2810,237 +2900,287 @@
    ],
    "dur": 17.143
   },
-  "lead-4": {
-   "text": "He hid with his people! The king believed her. Joan put on shining armor, and she rode with the soldiers to a city named Orleans. She told them all to pray. And she carried a big white banner. She put two holy names on it!",
-   "key": "qwen:women-saints|0.95|He hid with his people! The king believed her. Joan put on shining armor, and she rode with the soldiers to a city named Orleans. She told them all to pray. And she carried a big white banner. She put two holy names on it!|{\"Orleans\": \"Orlayon\"}",
+  "explain-5": {
+   "text": "Joan was only nineteen when they put her to death by fire. A priest held up a cross in front of her. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!",
+   "key": "qwen:women-saints|0.95|Joan was only nineteen when they put her to death by fire. A priest held up a cross in front of her. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!",
    "words": [
     [
-     0.609,
-     0.786,
-     "He"
-    ],
-    [
-     0.798,
-     1.044,
-     "hid"
-    ],
-    [
-     1.059,
-     1.305,
-     "with"
-    ],
-    [
-     1.321,
-     1.566,
-     "his"
-    ],
-    [
-     1.582,
-     1.964,
-     "people!"
-    ],
-    [
-     2.981,
-     3.166,
-     "The"
-    ],
-    [
-     3.178,
-     3.433,
-     "king"
-    ],
-    [
-     3.449,
-     3.917,
-     "believed"
-    ],
-    [
-     3.947,
-     4.131,
-     "her."
-    ],
-    [
-     5.289,
-     5.72,
+     0.637,
+     1.007,
      "Joan"
     ],
     [
-     5.747,
-     6.024,
+     1.031,
+     1.268,
+     "was"
+    ],
+    [
+     1.283,
+     1.653,
+     "only"
+    ],
+    [
+     1.676,
+     2.178,
+     "nineteen"
+    ],
+    [
+     2.21,
+     2.448,
+     "when"
+    ],
+    [
+     2.463,
+     2.7,
+     "they"
+    ],
+    [
+     2.716,
+     2.953,
      "put"
     ],
     [
-     6.042,
-     6.242,
-     "on"
+     2.968,
+     3.14,
+     "her"
     ],
     [
-     6.255,
-     6.763,
-     "shining"
+     3.151,
+     3.322,
+     "to"
     ],
     [
-     6.795,
-     7.149,
-     "armor,"
+     3.333,
+     3.571,
+     "death"
     ],
     [
-     7.7,
-     7.934,
+     3.586,
+     3.824,
+     "by"
+    ],
+    [
+     3.839,
+     4.142,
+     "fire."
+    ],
+    [
+     5.498,
+     5.628,
+     "A"
+    ],
+    [
+     5.636,
+     5.916,
+     "priest"
+    ],
+    [
+     5.934,
+     6.164,
+     "held"
+    ],
+    [
+     6.178,
+     6.308,
+     "up"
+    ],
+    [
+     6.316,
+     6.446,
+     "a"
+    ],
+    [
+     6.455,
+     6.684,
+     "cross"
+    ],
+    [
+     6.699,
+     6.829,
+     "in"
+    ],
+    [
+     6.837,
+     7.117,
+     "front"
+    ],
+    [
+     7.135,
+     7.264,
+     "of"
+    ],
+    [
+     7.273,
+     7.403,
+     "her."
+    ],
+    [
+     8.428,
+     8.489,
+     "She"
+    ],
+    [
+     8.493,
+     8.6,
+     "looked"
+    ],
+    [
+     8.607,
+     8.668,
+     "at"
+    ],
+    [
+     8.672,
+     8.827,
+     "Jesus,"
+    ],
+    [
+     8.962,
+     9.369,
      "and"
     ],
     [
-     7.949,
-     8.118,
+     9.395,
+     9.689,
      "she"
     ],
     [
-     8.129,
-     8.428,
-     "rode"
+     9.708,
+     10.115,
+     "said"
     ],
     [
-     8.447,
-     8.681,
-     "with"
+     10.141,
+     10.548,
+     "his"
     ],
     [
-     8.695,
-     8.864,
-     "the"
-    ],
-    [
-     8.875,
-     9.434,
-     "soldiers"
-    ],
-    [
-     9.47,
-     9.638,
-     "to"
-    ],
-    [
-     9.649,
-     9.818,
-     "a"
-    ],
-    [
-     9.829,
-     10.128,
-     "city"
-    ],
-    [
-     10.147,
-     10.511,
-     "named"
-    ],
-    [
-     10.534,
-     11.028,
-     "Orleans."
-    ],
-    [
-     12.37,
-     12.525,
-     "She"
-    ],
-    [
-     12.535,
-     12.87,
-     "told"
-    ],
-    [
-     12.891,
-     13.106,
-     "them"
-    ],
-    [
-     13.12,
-     13.275,
-     "all"
-    ],
-    [
-     13.285,
-     13.441,
-     "to"
-    ],
-    [
-     13.45,
-     13.725,
-     "pray."
-    ],
-    [
-     14.367,
-     14.654,
-     "And"
-    ],
-    [
-     14.672,
-     14.879,
-     "she"
-    ],
-    [
-     14.892,
-     15.338,
-     "carried"
-    ],
-    [
-     15.367,
-     15.574,
-     "a"
-    ],
-    [
-     15.587,
-     15.874,
-     "big"
-    ],
-    [
-     15.892,
-     16.259,
-     "white"
-    ],
-    [
-     16.282,
-     16.649,
-     "banner."
-    ],
-    [
-     17.677,
-     17.872,
-     "She"
-    ],
-    [
-     17.884,
-     18.153,
-     "put"
-    ],
-    [
-     18.171,
-     18.365,
-     "two"
-    ],
-    [
-     18.377,
-     18.796,
+     10.574,
+     11.208,
      "holy"
     ],
     [
-     18.823,
-     19.242,
-     "names"
+     11.248,
+     11.768,
+     "Name,"
     ],
     [
-     19.268,
-     19.463,
-     "on"
+     12.117,
+     12.663,
+     "again"
     ],
     [
-     19.475,
-     19.669,
-     "it!"
+     12.697,
+     13.124,
+     "and"
+    ],
+    [
+     13.151,
+     13.696,
+     "again."
+    ],
+    [
+     14.701,
+     15.087,
+     "Years"
+    ],
+    [
+     15.111,
+     15.581,
+     "later,"
+    ],
+    [
+     15.611,
+     15.829,
+     "the"
+    ],
+    [
+     15.843,
+     16.313,
+     "Church"
+    ],
+    [
+     16.343,
+     16.729,
+     "looked"
+    ],
+    [
+     16.754,
+     16.972,
+     "at"
+    ],
+    [
+     16.986,
+     17.204,
+     "it"
+    ],
+    [
+     17.218,
+     17.436,
+     "all"
+    ],
+    [
+     17.45,
+     17.836,
+     "again,"
+    ],
+    [
+     17.861,
+     18.247,
+     "very"
+    ],
+    [
+     18.272,
+     18.909,
+     "carefully."
+    ],
+    [
+     19.881,
+     20.091,
+     "And"
+    ],
+    [
+     20.105,
+     20.257,
+     "the"
+    ],
+    [
+     20.266,
+     20.593,
+     "Church"
+    ],
+    [
+     20.614,
+     20.824,
+     "said,"
+    ],
+    [
+     21.226,
+     21.647,
+     "Joan"
+    ],
+    [
+     21.674,
+     21.944,
+     "was"
+    ],
+    [
+     21.962,
+     22.232,
+     "good"
+    ],
+    [
+     22.249,
+     22.52,
+     "and"
+    ],
+    [
+     22.537,
+     22.808,
+     "true!"
     ]
    ],
-   "dur": 19.963
+   "dur": 23.119
   }
  }
 }

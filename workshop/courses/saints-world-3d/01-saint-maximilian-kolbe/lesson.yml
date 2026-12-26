@@ -46,6 +46,8 @@ stage:
         fr-1: { body: man, figure: monk-black-idle, mark: f1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
         fr-2: { body: man, figure: monk-black-idle, mark: f2, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
         fr-3: { body: man, figure: monk-black-idle, mark: f3, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#c89060" } }
+        ref-1: { body: woman, figure: woman-veil-idle, mark: ref-in, recolor: { "#f4efe6": "#8a7a6a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a6a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        ref-2: { body: child, figure: child-idle, mark: ref-in2, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#7a6a4a", shoes: "#5a3b26" } }
       props:
         machine: { kit: printing-press, mark: press }
     camp:
@@ -185,9 +187,12 @@ sections:
   # 3. The camp
   - id: lead-3
     say: >-
-      A magazine! Then a terrible war came. Cruel soldiers put Father Maximilian in a prison camp, with many other people. It was a very sad place. One day, the soldiers chose ten men who had to die. One of them was a father. He cried out for his wife and his children.
+      A magazine! Then a terrible war came. It was World War Two. Soldiers called Nazis came from Germany, and they took over Poland. They were very cruel, most of all to the Jewish people. Father Maximilian and his brothers hid many people inside their big house. Then the Nazis put him in a prison camp called Auschwitz. It was a very sad place. One day, the Nazis chose ten men who had to die. One of them was a father. He cried out for his wife and his children.
     cues:
-      - { at: 0, holds: { mag: none }, go: camp, camera: wide, m-1: { eyes: sad }, m-2: { eyes: sad }, m-3: { eyes: sad }, max-c: stand, dad-c: stand, guard-1: arms-crossed, guard-2: arms-crossed }
+      - { at: 0, holds: { mag: none }, camera: wide, max-p: { pose: hands-back, eyes: sad }, fr-1: { pose: stand, eyes: sad }, fr-2: { pose: hands-back, eyes: sad }, fr-3: { pose: stand, eyes: sad } }
+      - { at: Father Maximilian and, max-p: { pose: hold-wide, eyes: normal }, ref-1: { walk: ref-a, speed: 2.0 }, ref-2: { walk: ref-b, speed: 2.0 } }
+      - { at: inside their big, ref-1: pray-standing, max-p: hands-back, fr-1: { pose: pray-standing, eyes: normal } }
+      - { at: Then the Nazis, go: camp, camera: wide, m-1: { eyes: sad }, m-2: { eyes: sad }, m-3: { eyes: sad }, max-c: stand, dad-c: stand, guard-1: arms-crossed, guard-2: arms-crossed }
       - { at: One of them, camera: near, dad-c: { eyes: sad } }
       - { at: He cried out, dad-c: { pose: hold-wide, eyes: sad } }
 
@@ -201,7 +206,7 @@ sections:
   - id: quote-2
     say: >-
       I would like to take that man's place. He has a wife and children.
-    voices: { "I would": max }
+    voices: { "I would": max, "He has": max }
     quote: { cite: "Franciscan Media", highlight: "take that man's place" }
     cues:
       - { at: 0, card: quote, max-c: hold-wide }
@@ -209,13 +214,14 @@ sections:
 
   - id: explain-4
     say: >-
-      And the soldiers let him. So Father Maximilian went to a dark cell, in place of the father. But he was not afraid. He prayed with the other men, and he sang songs to God. And then he went home to Jesus.
+      And the Nazis let him. So Father Maximilian went to a dark cell, in place of the father. The Nazis gave the men no food and no water. But he was not afraid. He prayed with the other men, and he sang songs to God. After two weeks, the Nazis killed him with poison. And he went home to Jesus.
     cues:
       - { at: 0, camera: wide, dad-c: pray-standing }
       - { at: So Father Maximilian, go: cell, camera: wide, max-j: stand, j-1: { eyes: sad }, j-2: { eyes: sad }, j-3: { eyes: sad } }
       - { at: He prayed with, camera: near, max-j: pray-standing, j-1: { pose: pray-standing, eyes: normal }, j-2: { pose: pray-standing, eyes: normal }, j-3: { pose: pray-standing, eyes: normal } }
       - { at: and he sang, max-j: hold-wide }
-      - { at: And then he, camera: wide, max-j: pray-standing }
+      - { at: After two weeks, camera: wide, max-j: { pose: pray-standing, eyes: closed } }
+      - { at: And he went, go: heaven, camera: wide, max-h: pray }
 
   - id: place-q
     say: "What did Father Maximilian do for the father? Took his place, gave him a horse, or taught him to swim?"
@@ -232,7 +238,7 @@ sections:
     say: >-
       He took his place! That is just what Jesus taught us.
     cues:
-      - { at: 0, camera: near }
+      - { at: 0, camera: card }
 
   - id: quote-3
     say: >-
@@ -254,14 +260,14 @@ sections:
       - { at: And he has, light: crowns-h.shine, max-h: hold-wide }
 
   - id: rome-q
-    say: "Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the cruel soldiers?"
+    say: "Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the Nazis?"
     ask:
       choose:
         - { text: "The king of Japan", say: "The king of Japan" }
         - { text: "The father he saved", say: "the father he saved" }
-        - { text: "The cruel soldiers", say: "the cruel soldiers" }
+        - { text: "The Nazis", say: "the Nazis" }
       answer: 2
-      recap: { say: "Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the cruel soldiers?", q: "Who was in Rome when Maximilian was named a saint?" }
+      recap: { say: "Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the Nazis?", q: "Who was in Rome when Maximilian was named a saint?" }
     cues: []
 
   - id: remember
@@ -305,11 +311,23 @@ claims:
     quotes:
       - { from: fm, cite: "August 14", text: "I would like to take that man’s place. He has a wife and children." }
       - { from: fm, cite: "August 14", text: "10 men would die" }
+  - says: "World War Two: the Nazis took over Poland; he hid people, and was put in Auschwitz."
+    in: [lead-3]
+    quotes:
+      - { from: fm, cite: "August 14", text: "the Nazi panzers overran Poland" }
+      - { from: wk, cite: "World War II", text: "provided shelter to refugees from" }
+      - { from: wk, cite: "World War II", text: "whom he hid from Nazi persecution" }
+      - { from: wk, cite: "Maximilian Kolbe", text: "located in" }
   - says: "He prayed and sang with the men in the cell."
     in: [explain-4]
     quotes:
       - { from: al, cite: "August 22, 2017", text: "singing hymns, uttering prayers" }
-    note: "How he died is not told in the lesson."
+  - says: "After two weeks with no food or water he was killed with poison."
+    in: [explain-4]
+    quotes:
+      - { from: wk, cite: "Imprisonment and death", text: "starved and deprived of water for two weeks" }
+      - { from: wk, cite: "Imprisonment and death", text: "lethal injections of" }
+    note: "The poison was given with a needle; the lesson says only poison."
   - says: "Jesus: No one has greater love."
     in: [quote-3]
     quotes:
