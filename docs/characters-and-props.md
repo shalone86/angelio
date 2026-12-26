@@ -2257,7 +2257,7 @@ lesson wants it and uses a stand-in until it's made.
 - `wake-tap`: Wake tap (built in code; Lesson: The Days After Christmas (celebrate-3d))
 - `water-blessing`: Water blessing (built in code; Lesson: What Is Theophany? (celebrate-3d))
 
-## Places (528)
+## Places (529)
 
 - `a-frame-house`: A frame house (pixel art; not used yet)
 - `agatha-tomb`: Agatha tomb (built in code; Lesson: Saint Lucy, a Light for Jesus (saints-martyrs-3d))
@@ -2631,6 +2631,7 @@ lesson wants it and uses a stand-in until it's made.
 - `perpetua-house`: Perpetua house (built in code; Lesson: The Martyrs: Saint Perpetua (history-3d))
 - `peter-keys`: Peter keys (built in code; Lesson: Saints Peter and Paul in Rome (history-3d))
 - `peter-shore`: Peter shore (built in code; Lesson: Saints Peter and Paul in Rome (history-3d))
+- `peters-day`: Peters day (built in code; Lesson: Saint Carlo and the Highway to Heaven (saints-world-3d))
 - `peters-square`: Peters square (built in code; Lesson: Saints Peter and Paul in Rome (history-3d))
 - `playset-advent`: Advent Evening (playset) (built in code; Sticker World)
 - `playset-arctic`: The Arctic (playset) (built in code; Sticker World)
@@ -2706,7 +2707,7 @@ lesson wants it and uses a stand-in until it's made.
 - `roman-house`: Roman house (built in code; Lesson: Is Easter Pagan? (celebrate-3d))
 - `roman-street`: Roman street (built in code; not used yet)
 - `rome-market`: Rome market (built in code; Lesson: Pope Saint Gregory the Great (history-middle-3d))
-- `rome-square`: Rome square (built in code; Lesson: Saint Carlo and the Highway to Heaven (saints-world-3d), Lesson: What Is the Church? (believe-3d))
+- `rome-square`: Rome square (built in code; Lesson: What Is the Church? (believe-3d))
 - `rope-monastery`: Rope monastery (built in code; Lesson: The Desert Fathers: Saint Anthony (history-3d), Lesson: The Jesus Prayer (pray-3d))
 - `rosary-bethlehem`: Rosary bethlehem (built in code; Lesson: The Rosary (pray-3d))
 - `rosary-cloth`: Rosary cloth (built in code; Lesson: The Rosary (pray-3d))

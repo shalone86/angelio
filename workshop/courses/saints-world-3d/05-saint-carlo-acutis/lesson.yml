@@ -13,9 +13,9 @@ kicker: Saints of the Whole World · Saint 5
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Acutis: Ah-kootis, Milan: Mill-ahn }
+  respell: { Acutis: Ah-kootis, Milan: Milahn }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
-    carlo: { speaker: "qwen:saint-thomas", speed: 0.95 }
+    carlo: { speaker: "qwen:teen-boy", speed: 0.95 }
 music:
   song: holy-god
   volume: 0.08
@@ -49,7 +49,7 @@ stage:
       set: carlo-room
       cast:
         car-d: { body: man, figure: saint-carlo-idle, mark: by-desk, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
-        pal-d: { body: man, figure: man-idle, mark: pal, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#5a8a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        dad-d: { body: man, figure: man-idle, mark: pal, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#3a4a6a", belt: "#4a3020", shoes: "#5a4030" } }
       props:
         computer: { kit: carlo-computer, mark: desk }
     street:
@@ -66,9 +66,9 @@ stage:
         mom-b: { body: woman, figure: woman-idle, mark: by-bed, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f8a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         dad-b: { body: man, figure: man-idle, mark: bedside-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#3a4a6a", belt: "#4a3020", shoes: "#5a4030" } }
     square:
-      set: rome-square
+      set: peters-day
       cast:
-        pope-s: { body: man, figure: pope-idle, mark: pope, look: { hair: "#c8c0b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        pope-s: { body: man, figure: pope-idle, mark: pope, look: { hair: "#c8c0b4", eyes: "#2a1a10", skin: "#d9a877" } }
         mom-s: { body: woman, figure: woman-idle, mark: e1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#6a5a4e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f8a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         dad-s: { body: man, figure: man-idle, mark: w1, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#3a4a6a", belt: "#4a3020", shoes: "#5a4030" } }
         bro-s: { body: child, figure: child-idle, mark: w2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a8a4a", shoes: "#5a3b26" } }
@@ -145,10 +145,9 @@ sections:
     say: >-
       The highway to heaven! Now, Carlo was very good with computers. He taught himself how to make websites. But he had a rule. He played video games for only one hour a week! So he had plenty of time to help people, and to pray.
     cues:
-      - { at: 0, go: desk, camera: wide, car-d: stand, pal-d: hands-back }
+      - { at: 0, go: desk, camera: wide, car-d: stand, dad-d: hands-back }
       - { at: But he had, camera: near, car-d: hold-wide }
-      - { at: He played video, pal-d: { pose: hands-up, eyes: wide } }
-      - { at: So he had, camera: wide, car-d: hands-back, pal-d: { pose: stand, eyes: normal } }
+      - { at: So he had, camera: wide, car-d: hands-back, dad-d: stand }
 
   - id: games-q
     say: "How long did Carlo play video games each week? Only one hour, all day long, or every single night?"
@@ -190,8 +189,8 @@ sections:
     say: >-
       There it is! People all over the world can still see it. Carlo used his computer to tell everybody about Jesus!
     cues:
-      - { at: 0, camera: desk, car-d: hands-up, pal-d: hands-up }
-      - { at: Carlo used his, camera: wide, car-d: hold-wide, pal-d: hold-wide }
+      - { at: 0, camera: desk, car-d: hands-up, dad-d: hands-up }
+      - { at: Carlo used his, camera: wide, car-d: hold-wide, dad-d: hold-wide }
 
   # 3. The street
   - id: lead-4
@@ -239,8 +238,8 @@ sections:
       - { at: 0, go: square, camera: wide, pope-s: hands-back, mom-s: hands-back, dad-s: hands-back, bro-s: stand, sis-s: stand, p-1: stand, p-2: hands-back, p-3: stand, p-4: pray-standing, p-5: pray-standing, p-6: stand }
       - { at: Pope Leo named, pope-s: hold-wide, p-1: hands-up, p-3: hands-up, p-5: pray-standing, p-6: hands-up }
       - { at: His mom and, camera: pope, mom-s: pray-standing, dad-s: pray-standing, bro-s: wave, sis-s: wave }
-      - { at: Now Saint Carlo, go: heaven, camera: wide, car-h: pray }
-      - { at: He took the, car-h: hold-wide }
+      - { at: Now Saint Carlo, go: heaven, camera: wide, car-h: pray-standing }
+      - { at: He took the, car-h: pray-standing }
 
   - id: square-q
     say: "Who came to Rome when Carlo was named a saint? Nobody at all, his family, or a soccer team?"

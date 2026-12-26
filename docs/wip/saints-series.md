@@ -158,3 +158,13 @@ Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for 
 **Review pages (private, waiting for his notes):** John Chrysostom https://claude.ai/artifact/HCoPjpUjgxNrbx3gfWrdSj · Dunstan https://claude.ai/artifact/VjNJPH845iVNtqBfaaf3H3 · Olga https://claude.ai/artifact/4e3CcyMpqyw7f3Fg4b2Xzn · The Friends and Martyrs Party https://claude.ai/artifact/FDPvr3PtN3LfqyQmPWUCE1. The party went live Dec 24 (862e9b74, Watch v182, hub v133). The three lessons are on main as drafts, not sent to the library.
 
 **Party songs (his preference, passed on by Kids Catechism 1, Dec 24):** every course party gets a new song, not one the lessons already use. Friends and Martyrs: `when-the-saints` (only used there). Teachers and Knights, and Saints of the Whole World: each needs its own new song. Taken: The Church's One Foundation (Early Church party).
+
+## Notes on Carlo and Mariam (Dec 26)
+
+- Everyone in heaven holds a prayer pose from the first moment, questions included (`pray`, `pray-standing`).
+- A child or teenager who speaks gets a young voice: `qwen:teen-boy` (new) is a boy of about fourteen.
+- Nobody unexplained in a home: Carlo's dad sits in at the computer now, in the same look as at the bedside.
+- Wide eyes only when the words call for a surprise.
+- Animals breathe, nod, look about and wag (the `beast` helper in kits/whole-world-2.js); the shepherd dog's collar no longer shares a face with its chest (core.js).
+- Saint Peter's Square with the city of Rome behind it is `peters-day` (same marks as `rome-square`).
+- Said: Mariam = "Mairium" (MAIR-ee-uhm), Milan = "Milahn".

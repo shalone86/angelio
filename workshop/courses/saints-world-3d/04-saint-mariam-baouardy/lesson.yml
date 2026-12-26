@@ -14,7 +14,7 @@ kicker: Saints of the Whole World · Saint 4
 voice:
   speaker: "qwen:women-saints"
   speed: 0.95
-  respell: { Mariam: Mahreeam }
+  respell: { Mariam: Mairium }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     jesus: { speaker: "qwen:jesus", speed: 0.9 }
     mariam: { speaker: "qwen:saint-martha", speed: 0.92 }
@@ -241,9 +241,9 @@ sections:
     say: >-
       And Jesus kept his promise. He stays with her for ever! Now Saint Mariam is with him in heaven. She was a Melkite, and Melkites are Eastern Catholics. And this is how she prayed,
     cues:
-      - { at: 0, go: heaven, camera: wide, mar-h: pray }
-      - { at: She was a, camera: card, mar-h: hold-wide }
-      - { at: And this is, mar-h: pray }
+      - { at: 0, go: heaven, camera: wide, mar-h: pray-standing }
+      - { at: She was a, camera: card, mar-h: pray-standing }
+      - { at: And this is, mar-h: pray-standing }
 
   - id: quote-3
     say: >-

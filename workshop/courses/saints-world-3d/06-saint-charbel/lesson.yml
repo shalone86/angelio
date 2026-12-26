@@ -66,7 +66,7 @@ stage:
     tomb:
       set: annaya-hill
       cast:
-        pope-l: { body: man, figure: pope-idle, mark: pope, look: { hair: "#c8c0b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        pope-l: { body: man, figure: pope-idle, mark: pope, look: { hair: "#c8c0b4", eyes: "#2a1a10", skin: "#d9a877" } }
         t-1: { body: woman, figure: woman-veil-idle, mark: v1, recolor: { "#f4efe6": "#e8dcc4" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#5a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
         t-2: { body: man, figure: man-idle, mark: v2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
         t-3: { body: child-girl, figure: child-girl-idle, mark: v3, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#c8503a", shoes: "#5a3b26" } }
@@ -263,7 +263,7 @@ sections:
     say: >-
       Now Saint Charbel is with Jesus in heaven. He was a Maronite, and Maronites are Eastern Catholics.
     cues:
-      - { at: 0, go: heaven, camera: wide, cha-h: pray }
+      - { at: 0, go: heaven, camera: wide, cha-h: pray-standing }
 
   - id: remember
     say: Let's remember! Five quick questions.
