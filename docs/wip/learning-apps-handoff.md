@@ -157,3 +157,6 @@ Kit's `markedPieces` lets a host read the words around a sound. It is in every a
 Left: listen check (listen-new.py, second.py), retakes, host-voice.mjs per app, an "every line is recorded" test per app, private voice pages for his OK (needs a NEW go-live yes), look at the new speakers on a phone-sized screen, then push after messaging both lessons chats.
 
 The first reading-voices run stopped early (a lone letter made no sound and crashed qwen_say.py). Fixed: qwen_say.py tries the next seed, spoken.py says a lone letter by its name ("Tee."), record-app.py keeps going and ends with ALL DONE or NOT DONE plus the missing lines. Log now: rec-reading2.log. "Exit 0" of the background task is not proof: read the log.
+
+**His rule (Dec 26, 2026): single letter sounds are always his and his wife's recordings, never TTS.** All 26 letter sounds are recorded (/api/clips; also in the Studio). Write now plays them (js/clips.js, `letterSound`), Spelling's hints mark the sounds a rule names, and lone letters and spelled-out words ("B, A, G.") are out of the hosts' lists: spelled letter NAMES still come from the usual voice, because nobody has recorded names. Asked him whether they want to record the 26 names.
+Lists changed while Write was recording: after the main run, record-app.py runs again for write to catch the changed lines (rec-reading3.log).

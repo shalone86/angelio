@@ -23,7 +23,8 @@ import { front } from "./kit/front.js"; // the front page every learning app sha
 import * as todayMod from "./today.js";
 import { loadThings, hostPic } from "./things.js";
 import { hostReads } from "./host-voice.js";
-import { aloud } from "./writing-check.js";
+import { aloud, letterSound } from "./writing-check.js";
+import "./clips.js"; // Mom's and Dad's recorded letter sounds
 const speak = (text, opts) => kitSpeak(aloud(text), opts);
 import { plainIcons } from "./icons.js";
 plainIcons(); // our pictures and icons in place of emoji
@@ -902,7 +903,7 @@ const ASK = {
           const i = filled.indexOf(null);
           if (i < 0) return;
           filled[i] = ch; missed.delete(i); sfx.key(i + 1);
-          speak(ch.toUpperCase(), { force: true });
+          speak(letterSound(ch), { force: true }); // Mom's or Dad's recording
           armIdle(); paint(); check();
         };
         const backspace = () => {

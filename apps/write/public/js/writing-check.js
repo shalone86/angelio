@@ -411,6 +411,15 @@ export function checkFreeWrite(rawInput, item) {
   return { ok: !failed, empty: false, typed, checks, msg: failed?.failMsg ?? "", voice: failed?.voice ?? failed?.failMsg };
 }
 
-/** A hint that shows marks in brackets, as a voice can say it: "Break after 'noon' (. Dad) or join with ', but Dad'." */
+const SOUNDS = { a: "ah", b: "buh", c: "kuh", d: "duh", e: "eh", f: "fff", g: "guh", h: "huh", i: "ih", j: "juh", k: "kuh", l: "lll", m: "mmm", n: "nnn", o: "aw", p: "puh", q: "kwuh",
+  r: "rrr", s: "sss", t: "tuh", u: "uh", v: "vvv", w: "wuh", x: "ks", y: "yuh", z: "zzz" };
+/** A letter as Mom's or Dad's recording of its sound (js/clips.js): never a computer voice for one letter. */
+export const letterSound = (ch) => `{{${SOUNDS[ch.toLowerCase()] ?? ch}}}`;
+
+/** A line as it is said. Letters to sound out ("d, o, g") are the family's recorded sounds, and marks in brackets are left out:
+ * "Break after 'noon' (. Dad) or join with ', but Dad'." */
 export const aloud = (text) => String(text ?? "")
+  .replace(/\b[a-z]{2,3}(?:, [a-z]{2,3})+ — (?=[a-z], [a-z]\b)/g, "") // "duh, aw, guh — d, o, g": the recordings say it once
+  .replace(/\b[a-z](?:, (?:then )?[a-z])+\b(?! \w)/g, (run) => run.replace(/\b[a-z]\b/g, letterSound))
+  .replace(/ — (?=[a-z]+\.$)/, ". ")
   .replace(/\b(Break|Split) after ('[^']+') (?:\([^)]*\)|with '\. \w+'),? or join with (?:\.{3}|[^.])*\.?/i, "$1 after $2, and start a new sentence there. Or join the two with a comma and a joining word.");

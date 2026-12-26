@@ -3,6 +3,7 @@
 // words around them. Word parts ("sev · en") stay with the usual voice too. A single word tapped inside a sentence or a story is said by the usual voice (they are thousands). linesOf(app) → { animal: [lines] }; each app's test checks every one is recorded. node tools/host-voices/say-reading.mjs <letters|read|spell>
 import fs from "node:fs";
 const CLIPS = JSON.parse(fs.readFileSync(new URL("sounds-recorded.json", import.meta.url))); // which sounds the family has recorded (/api/clips)
+const LETTERS_ONLY = /^(?:[A-Za-z]{1}(?:,? |[.!?]*$))+$/; // a lone letter or a spelled-out word ("B, A, G."): never a computer-made host voice
 export async function linesOf(app) {
   const R = new URL(`../../apps/${app}/public/js/`, import.meta.url).href, J = (f) => import(R + f), src = fs.readFileSync(new URL(R + "app.js"), "utf8");
   const T = await J("kit/tts.js"), V = await J("kit/vary.js"), { HOSTS } = await J("things.js"), out = Object.fromEntries(Object.values(HOSTS).map((h) => [h, new Set()]));
@@ -10,11 +11,11 @@ export async function linesOf(app) {
   const clean = (t) => String(t ?? "").replace(/[▲●◡▬♠⎵]/g, "").replace(/_{2,}/g, "blank").replace(/\bpronoun(s?)\b/gi, "pro-noun$1").replace(/\s+/g, " ").trim();
   const fn = (name) => { const i = src.indexOf(`function ${name}(`); return i < 0 ? "" : src.slice(i, src.indexOf("\n}\n", i) + 2); }, line = (re) => src.match(re)?.[0] ?? "";
   const ui = fs.readFileSync(new URL(R + "kit/ui.js"), "utf8"), FINISH = [...ui.matchAll(/"([^"\n]*(?:giant sticker|mini sticker|You did it)[^"\n]*)"/g)].map((m) => m[1]);
-  let add; const common = () => { add(...FINISH, ...V.LEAD_INS, ...V.PRAISE, ...V.TRY_AGAIN, "Here's the answer.", ...[..."abcdefghijklmnopqrstuvwxyz"]); };
-  const to = (grade) => { const S = out[HOSTS[grade]]; add = (...ts) => { for (const t of ts) if (t) for (const sent of T.splitSentences(clean(t))) { bit = false; const parts = [...sent.matchAll(/[^\s:]+(?: · [^\s]+)+/g)].flatMap((m) => m[0].replace(/[.!?]$/, "").split(" · ")), pcs = T.speechPieces(sent); if (bit) continue; for (const p of pcs) if (!parts.includes(p.text) && p.text && !p.clip && /[\p{L}\p{N}]/u.test(p.text)) S.add(p.text.replace(/[\p{So}\ufe0f\u200d]/gu, " ").replace(/\s+/g, " ").trim()); } }; };
+  let add; const common = () => { add(...FINISH, ...V.LEAD_INS, ...V.PRAISE, ...V.TRY_AGAIN, "Here's the answer."); };
+  const to = (grade) => { const S = out[HOSTS[grade]]; add = (...ts) => { for (const t of ts) if (t) for (const sent of T.splitSentences(clean(t))) { bit = false; const parts = [...sent.matchAll(/[^\s:]+(?: · [^\s]+)+/g)].flatMap((m) => m[0].replace(/[.!?]$/, "").split(" · ")), pcs = T.speechPieces(sent); if (bit) continue; for (const p of pcs) if (!parts.includes(p.text) && !LETTERS_ONLY.test(p.text) && p.text && !p.clip && /[\p{L}\p{N}]/u.test(p.text)) S.add(p.text.replace(/[\p{So}\ufe0f\u200d]/gu, " ").replace(/\s+/g, " ").trim()); } }; };
   if (app === "spell") {
     const M = await J("spelling.js"), plain = (h) => String(h).replace(/<[^>]+>/g, ""), rounds = (l) => M.setRounds(l) || 300;
-    const { hintFor, rightLine } = new Function("letterNames", "plain", `${line(/const NTH = .*;/)}\n${fn("hintFor")}\n${fn("rightLine")}\nreturn { hintFor, rightLine };`)(M.letterNames, plain);
+    const { hintFor, rightLine } = new Function("letterNames", "plain", `${line(/const NTH = .*;/)}\n${line(/const ONE = .*;/)}\n${line(/const markSounds = .*;/)}\n${fn("hintFor")}\n${fn("rightLine")}\nreturn { hintFor, rightLine };`)(M.letterNames, plain);
     for (const l of M.LEVELS) {
       to(l.grade); common(); const seen = new Set();
       add(l.say, "Keep going! Fill all the boxes.", "The right ones stay.", "Fill every box!", "Put every word in a box!", "Here's how to spell it.", "Here's the A B C order.", "Before this page.", "On this page.", "After this page.", ...Array.from({ length: 14 }, (_, i) => [i === 0 ? "1 box is still empty." : `${i + 1} boxes are still empty.`, `${i + 1} left.`]).flat());

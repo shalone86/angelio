@@ -223,6 +223,9 @@ const NTH = ["first", "second", "third", "fourth"];
 const wordHtml = (w, hl = []) => `<span class="spelled">${[...w].map((c, i) => (hl.includes(i) ? `<b class="hl">${esc(c)}</b>` : esc(c))).join("")}</span>`;
 const plain = (html) => String(html).replace(/<[^>]+>/g, "");
 
+/** The sounds a rule names ("a says ah", "The ee sound", "gh says f") as Mom's or Dad's recordings. */
+const ONE = { s: "sss", j: "juh", f: "fff", t: "tuh" };
+const markSounds = (t) => t.replace(/\b(says|say|sounds like) (ah|ih|aw|uh|eh|ow|oh|ay|[sjft])\b/g, (_, a, s) => `${a} {{${ONE[s] ?? s}}}`).replace(/\b([Tt]he) (ay|ee|oh|aw|oo) sound\b/g, "$1 {{$2}} sound");
 function hintFor(q, level) {
   if (q.type === "abc") return q.second ? `They all start with ${q.words[0][0]}, so look at the second letter. Which one comes first in the ABC?` : "Look at the first letter of each word. Which letter comes first in the ABC?";
   if (q.type === "page" || q.type === "where") {
@@ -231,14 +234,14 @@ function hintFor(q, level) {
   }
   if (q.type === "fit") return `Read the sentence. ${q.sentence} Which word means that?`;
   if (level.kind === "mine") return `Say it slowly. ${q.word}. Listen for every sound, and write a letter for each one.`;
-  return `Say it slowly. ${q.word}. ${plain(level.teach)}`;
+  return `Say it slowly. ${q.word}. ${markSounds(plain(level.teach))}`;
 }
 function rightLine(q) {
   if (q.type === "abc") return `${q.answer.split(" ").join(", ")}.`;
   const [a, b] = q.guides ?? [];
   if (q.type === "page" || (q.type === "where" && q.answer === "on")) return `${q.word} comes between ${a} and ${b}.`;
   if (q.type === "where") return q.answer === "before" ? `${q.word} comes before ${a}.` : `${q.word} comes after ${b}.`;
-  return `${q.word}: ${letterNames(q.word)}.`;
+  return `${q.word}. ${letterNames(q.word)}.`;
 }
 
 // ───────── shared pieces ─────────
