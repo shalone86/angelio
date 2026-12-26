@@ -1,10 +1,12 @@
 # Which Way, Lord? The vocation adventure (his wife's idea, Dec 26, 2026)
 
 > **Status (Dec 26, 2026):** on main: Growing Up, jobs, Marriage, surprises, the picture book, the priest's road, and his notes while his son played (Watch v209).
-> On `claude/festive-bell-lc398m`, not on main yet: **"A life given to God" is finished**: monk, nun, sister (teaches, cares for the sick, or crosses the sea), hermit
-> (forest, cave or desert: build a home, a visitor at night, people who come) and consecrated virgin. Everyone can take more time, or turn to marriage, before the promises.
+> Pushed to main Dec 26 (Watch v212): **"A life given to God"**: monk, nun, sister (teaches, cares for the sick, or crosses the sea), hermit (forest, cave or desert) and consecrated virgin.
+> On `claude/festive-bell-lc398m`, waiting for his yes: **single life** (`single`, `goodWork`, `ask`, `sunday`). It can stay, or turn to any other road; in the West it opens the hermit's road directly. No road is closed now.
 > Page: `apps/watch/public/which-way/` (angelio.org/watch/which-way/); story `js/which-way/story.js`; people `people.js`; data `node tools/which-way-build.mjs`; new places `workshop/three/kits/life-road.js`.
-> **Next step:** his yes to release these roads, then single life (it opens the hermit's road in the West, too), then the TV version. At ship time bump Watch and hub sw.js past what main has.
+> **Next step:** his yes to release single life, then the TV version (Roku and Fire TV). At ship time bump Watch and hub sw.js past what main has.
+>
+> ![Single life](../img/which-way-single.jpg)
 >
 > ![A life given to God](../img/which-way-given.jpg)
 >
