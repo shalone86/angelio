@@ -2296,8 +2296,8 @@
    "dur": 21.772
   },
   "first-q": {
-   "text": "Who did Joan say we must serve first? The king, god, or the soldiers?",
-   "key": "qwen:women-saints|0.95|Who did Joan say we must serve first? The king, god, or the soldiers?",
+   "text": "Who did Joan say we must serve first? The king, God, or the soldiers?",
+   "key": "qwen:women-saints|0.95|Who did Joan say we must serve first? The king, God, or the soldiers?",
    "words": [
     [
      0.638,
@@ -2373,8 +2373,8 @@
    "dur": 6.569
   },
   "first-q-recap": {
-   "text": "Who did Joan say we must serve first? The king, god, or the soldiers?",
-   "key": "qwen:women-saints|0.95|Who did Joan say we must serve first? The king, god, or the soldiers?",
+   "text": "Who did Joan say we must serve first? The king, God, or the soldiers?",
+   "key": "qwen:women-saints|0.95|Who did Joan say we must serve first? The king, God, or the soldiers?",
    "words": [
     [
      0.638,
