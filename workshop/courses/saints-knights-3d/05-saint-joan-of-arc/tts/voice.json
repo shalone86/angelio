@@ -1,213 +1,6 @@
 {
  "speaker": "qwen:women-saints",
  "lines": {
-  "lead-1": {
-   "text": "Long ago, in a little village in France, there lived a girl named Joan. She could not read or write. But she was very good at sewing and spinning! She loved to pray, and she loved to help the poor.",
-   "key": "qwen:women-saints|0.95|Long ago, in a little village in France, there lived a girl named Joan. She could not read or write. But she was very good at sewing and spinning! She loved to pray, and she loved to help the poor.",
-   "words": [
-    [
-     0.612,
-     0.98,
-     "Long"
-    ],
-    [
-     1.003,
-     1.474,
-     "ago,"
-    ],
-    [
-     1.735,
-     1.89,
-     "in"
-    ],
-    [
-     1.899,
-     2.053,
-     "a"
-    ],
-    [
-     2.063,
-     2.395,
-     "little"
-    ],
-    [
-     2.416,
-     2.807,
-     "village"
-    ],
-    [
-     2.832,
-     2.986,
-     "in"
-    ],
-    [
-     2.996,
-     3.327,
-     "France,"
-    ],
-    [
-     3.809,
-     4.03,
-     "there"
-    ],
-    [
-     4.044,
-     4.327,
-     "lived"
-    ],
-    [
-     4.345,
-     4.504,
-     "a"
-    ],
-    [
-     4.515,
-     4.736,
-     "girl"
-    ],
-    [
-     4.75,
-     5.094,
-     "named"
-    ],
-    [
-     5.116,
-     5.46,
-     "Joan."
-    ],
-    [
-     6.398,
-     6.576,
-     "She"
-    ],
-    [
-     6.587,
-     6.833,
-     "could"
-    ],
-    [
-     6.849,
-     7.095,
-     "not"
-    ],
-    [
-     7.111,
-     7.357,
-     "read"
-    ],
-    [
-     7.373,
-     7.55,
-     "or"
-    ],
-    [
-     7.562,
-     7.876,
-     "write."
-    ],
-    [
-     8.981,
-     9.219,
-     "But"
-    ],
-    [
-     9.235,
-     9.407,
-     "she"
-    ],
-    [
-     9.418,
-     9.656,
-     "was"
-    ],
-    [
-     9.672,
-     9.976,
-     "very"
-    ],
-    [
-     9.996,
-     10.234,
-     "good"
-    ],
-    [
-     10.25,
-     10.422,
-     "at"
-    ],
-    [
-     10.433,
-     10.804,
-     "sewing"
-    ],
-    [
-     10.828,
-     11.066,
-     "and"
-    ],
-    [
-     11.082,
-     11.519,
-     "spinning!"
-    ],
-    [
-     12.513,
-     12.698,
-     "She"
-    ],
-    [
-     12.71,
-     13.037,
-     "loved"
-    ],
-    [
-     13.058,
-     13.243,
-     "to"
-    ],
-    [
-     13.255,
-     13.583,
-     "pray,"
-    ],
-    [
-     13.945,
-     14.147,
-     "and"
-    ],
-    [
-     14.16,
-     14.306,
-     "she"
-    ],
-    [
-     14.316,
-     14.574,
-     "loved"
-    ],
-    [
-     14.591,
-     14.737,
-     "to"
-    ],
-    [
-     14.746,
-     15.005,
-     "help"
-    ],
-    [
-     15.022,
-     15.168,
-     "the"
-    ],
-    [
-     15.177,
-     15.379,
-     "poor."
-    ]
-   ],
-   "dur": 15.666
-  },
   "village-q": {
    "text": "What was Joan very good at? Sewing and spinning, fishing in the sea, or racing horses?",
    "key": "qwen:women-saints|0.95|What was Joan very good at? Sewing and spinning, fishing in the sea, or racing horses?",
@@ -2118,288 +1911,6 @@
    ],
    "dur": 2.923
   },
-  "explain-5": {
-   "text": "Joan was only nineteen when they put her to death by fire. A priest held up a cross in front of her. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!",
-   "key": "qwen:women-saints|0.95|Joan was only nineteen when they put her to death by fire. A priest held up a cross in front of her. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!",
-   "words": [
-    [
-     0.637,
-     1.007,
-     "Joan"
-    ],
-    [
-     1.031,
-     1.268,
-     "was"
-    ],
-    [
-     1.283,
-     1.653,
-     "only"
-    ],
-    [
-     1.676,
-     2.178,
-     "nineteen"
-    ],
-    [
-     2.21,
-     2.448,
-     "when"
-    ],
-    [
-     2.463,
-     2.7,
-     "they"
-    ],
-    [
-     2.716,
-     2.953,
-     "put"
-    ],
-    [
-     2.968,
-     3.14,
-     "her"
-    ],
-    [
-     3.151,
-     3.322,
-     "to"
-    ],
-    [
-     3.333,
-     3.571,
-     "death"
-    ],
-    [
-     3.586,
-     3.824,
-     "by"
-    ],
-    [
-     3.839,
-     4.142,
-     "fire."
-    ],
-    [
-     5.498,
-     5.628,
-     "A"
-    ],
-    [
-     5.636,
-     5.916,
-     "priest"
-    ],
-    [
-     5.934,
-     6.164,
-     "held"
-    ],
-    [
-     6.178,
-     6.308,
-     "up"
-    ],
-    [
-     6.316,
-     6.446,
-     "a"
-    ],
-    [
-     6.455,
-     6.684,
-     "cross"
-    ],
-    [
-     6.699,
-     6.829,
-     "in"
-    ],
-    [
-     6.837,
-     7.117,
-     "front"
-    ],
-    [
-     7.135,
-     7.264,
-     "of"
-    ],
-    [
-     7.273,
-     7.403,
-     "her."
-    ],
-    [
-     8.428,
-     8.489,
-     "She"
-    ],
-    [
-     8.493,
-     8.6,
-     "looked"
-    ],
-    [
-     8.607,
-     8.668,
-     "at"
-    ],
-    [
-     8.672,
-     8.827,
-     "Jesus,"
-    ],
-    [
-     8.962,
-     9.369,
-     "and"
-    ],
-    [
-     9.395,
-     9.689,
-     "she"
-    ],
-    [
-     9.708,
-     10.115,
-     "said"
-    ],
-    [
-     10.141,
-     10.548,
-     "his"
-    ],
-    [
-     10.574,
-     11.208,
-     "holy"
-    ],
-    [
-     11.248,
-     11.768,
-     "Name,"
-    ],
-    [
-     12.117,
-     12.663,
-     "again"
-    ],
-    [
-     12.697,
-     13.124,
-     "and"
-    ],
-    [
-     13.151,
-     13.696,
-     "again."
-    ],
-    [
-     14.701,
-     15.087,
-     "Years"
-    ],
-    [
-     15.111,
-     15.581,
-     "later,"
-    ],
-    [
-     15.611,
-     15.829,
-     "the"
-    ],
-    [
-     15.843,
-     16.313,
-     "Church"
-    ],
-    [
-     16.343,
-     16.729,
-     "looked"
-    ],
-    [
-     16.754,
-     16.972,
-     "at"
-    ],
-    [
-     16.986,
-     17.204,
-     "it"
-    ],
-    [
-     17.218,
-     17.436,
-     "all"
-    ],
-    [
-     17.45,
-     17.836,
-     "again,"
-    ],
-    [
-     17.861,
-     18.247,
-     "very"
-    ],
-    [
-     18.272,
-     18.909,
-     "carefully."
-    ],
-    [
-     19.881,
-     20.091,
-     "And"
-    ],
-    [
-     20.105,
-     20.257,
-     "the"
-    ],
-    [
-     20.266,
-     20.593,
-     "Church"
-    ],
-    [
-     20.614,
-     20.824,
-     "said,"
-    ],
-    [
-     21.226,
-     21.647,
-     "Joan"
-    ],
-    [
-     21.674,
-     21.944,
-     "was"
-    ],
-    [
-     21.962,
-     22.232,
-     "good"
-    ],
-    [
-     22.249,
-     22.52,
-     "and"
-    ],
-    [
-     22.537,
-     22.808,
-     "true!"
-    ]
-   ],
-   "dur": 23.119
-  },
   "first-q": {
    "text": "Who did Joan say we must serve first? The king, God, or the soldiers?",
    "key": "qwen:women-saints|0.95|Who did Joan say we must serve first? The king, God, or the soldiers?",
@@ -2915,9 +2426,236 @@
    ],
    "dur": 17.143
   },
+  "lead-1": {
+   "text": "Long ago, around the year 1420, in a little village in France, there lived a girl named Joan. She could not read or write. But she was very good at sewing and spinning! She loved to pray, and she loved to help the poor.",
+   "key": "qwen:women-saints|0.95|Long ago, around the year 1420, in a little village in France, there lived a girl named Joan. She could not read or write. But she was very good at sewing and spinning! She loved to pray, and she loved to help the poor.|{\"1420\": \"fourteen twenty\"}",
+   "words": [
+    [
+     0.633,
+     1.23,
+     "Long"
+    ],
+    [
+     1.269,
+     2.032,
+     "ago,"
+    ],
+    [
+     2.198,
+     2.357,
+     "around"
+    ],
+    [
+     2.367,
+     2.429,
+     "the"
+    ],
+    [
+     2.433,
+     2.52,
+     "year"
+    ],
+    [
+     2.525,
+     3.164,
+     "1420,"
+    ],
+    [
+     3.724,
+     3.873,
+     "in"
+    ],
+    [
+     3.882,
+     4.031,
+     "a"
+    ],
+    [
+     4.04,
+     4.36,
+     "little"
+    ],
+    [
+     4.38,
+     4.757,
+     "village"
+    ],
+    [
+     4.781,
+     4.93,
+     "in"
+    ],
+    [
+     4.939,
+     5.259,
+     "France,"
+    ],
+    [
+     5.783,
+     6.022,
+     "there"
+    ],
+    [
+     6.037,
+     6.342,
+     "lived"
+    ],
+    [
+     6.361,
+     6.534,
+     "a"
+    ],
+    [
+     6.545,
+     6.784,
+     "girl"
+    ],
+    [
+     6.799,
+     7.17,
+     "named"
+    ],
+    [
+     7.194,
+     7.565,
+     "Joan."
+    ],
+    [
+     8.588,
+     8.766,
+     "She"
+    ],
+    [
+     8.777,
+     9.023,
+     "could"
+    ],
+    [
+     9.039,
+     9.285,
+     "not"
+    ],
+    [
+     9.3,
+     9.546,
+     "read"
+    ],
+    [
+     9.562,
+     9.74,
+     "or"
+    ],
+    [
+     9.751,
+     10.066,
+     "write."
+    ],
+    [
+     11.17,
+     11.409,
+     "But"
+    ],
+    [
+     11.424,
+     11.596,
+     "she"
+    ],
+    [
+     11.607,
+     11.846,
+     "was"
+    ],
+    [
+     11.861,
+     12.166,
+     "very"
+    ],
+    [
+     12.185,
+     12.424,
+     "good"
+    ],
+    [
+     12.439,
+     12.611,
+     "at"
+    ],
+    [
+     12.622,
+     12.994,
+     "sewing"
+    ],
+    [
+     13.017,
+     13.256,
+     "and"
+    ],
+    [
+     13.271,
+     13.708,
+     "spinning!"
+    ],
+    [
+     14.702,
+     14.887,
+     "She"
+    ],
+    [
+     14.899,
+     15.227,
+     "loved"
+    ],
+    [
+     15.248,
+     15.433,
+     "to"
+    ],
+    [
+     15.445,
+     15.772,
+     "pray,"
+    ],
+    [
+     16.134,
+     16.337,
+     "and"
+    ],
+    [
+     16.35,
+     16.496,
+     "she"
+    ],
+    [
+     16.505,
+     16.764,
+     "loved"
+    ],
+    [
+     16.78,
+     16.927,
+     "to"
+    ],
+    [
+     16.936,
+     17.195,
+     "help"
+    ],
+    [
+     17.211,
+     17.357,
+     "the"
+    ],
+    [
+     17.367,
+     17.569,
+     "poor."
+    ]
+   ],
+   "dur": 17.855
+  },
   "lead-4": {
-   "text": "He hid with his people! The king believed her. The English army was all around a city named Orleans. So Joan put on shining armor, and she rode there with her soldiers. She told them all to pray. And she carried a big white banner. She put two holy names on it!",
-   "key": "qwen:women-saints|0.95|He hid with his people! The king believed her. The English army was all around a city named Orleans. So Joan put on shining armor, and she rode there with her soldiers. She told them all to pray. And she carried a big white banner. She put two holy names on it!|{\"Orleans\": \"Orlayon\"}",
+   "text": "He hid with his people! The king believed her. The English army was all around a city named Orleans. So, in the year 1429, Joan put on shining armor, and she rode there with her soldiers. She told them all to pray. And she carried a big white banner. She put two holy names on it!",
+   "key": "qwen:women-saints|0.95|He hid with his people! The king believed her. The English army was all around a city named Orleans. So, in the year 1429, Joan put on shining armor, and she rode there with her soldiers. She told them all to pray. And she carried a big white banner. She put two holy names on it!|{\"1429\": \"fourteen twenty nine\", \"Orleans\": \"Orlayon\"}",
    "words": [
     [
      0.609,
@@ -3015,172 +2753,494 @@
      "Orleans."
     ],
     [
-     9.446,
-     9.725,
-     "So"
+     9.503,
+     9.715,
+     "So,"
     ],
     [
-     9.742,
-     10.175,
+     9.728,
+     9.881,
+     "in"
+    ],
+    [
+     9.891,
+     10.044,
+     "the"
+    ],
+    [
+     10.053,
+     10.265,
+     "year"
+    ],
+    [
+     10.279,
+     12.078,
+     "1429,"
+    ],
+    [
+     12.193,
+     12.522,
      "Joan"
     ],
     [
-     10.203,
-     10.481,
+     12.543,
+     12.755,
      "put"
     ],
     [
-     10.499,
-     10.699,
+     12.768,
+     12.921,
      "on"
     ],
     [
-     10.712,
-     11.222,
+     12.931,
+     13.319,
      "shining"
     ],
     [
-     11.255,
-     11.61,
+     13.343,
+     13.614,
      "armor,"
     ],
     [
-     11.928,
-     12.129,
+     13.631,
+     13.843,
      "and"
     ],
     [
-     12.142,
-     12.288,
+     13.856,
+     14.009,
      "she"
     ],
     [
-     12.297,
-     12.555,
+     14.019,
+     14.289,
      "rode"
     ],
     [
-     12.571,
-     12.773,
+     14.307,
+     14.518,
      "there"
     ],
     [
-     12.786,
-     12.987,
+     14.532,
+     14.744,
      "with"
     ],
     [
-     13.0,
-     13.146,
+     14.757,
+     14.91,
      "her"
     ],
     [
-     13.155,
-     13.637,
+     14.92,
+     15.425,
      "soldiers."
     ],
     [
-     14.687,
-     14.842,
+     16.455,
+     16.611,
      "She"
     ],
     [
-     14.852,
-     15.187,
+     16.621,
+     16.955,
      "told"
     ],
     [
-     15.208,
-     15.423,
+     16.977,
+     17.192,
      "them"
     ],
     [
-     15.437,
-     15.592,
+     17.205,
+     17.361,
      "all"
     ],
     [
-     15.602,
-     15.757,
+     17.371,
+     17.526,
      "to"
     ],
     [
-     15.767,
-     16.042,
+     17.536,
+     17.811,
      "pray."
     ],
     [
-     16.684,
-     16.97,
+     18.452,
+     18.739,
      "And"
     ],
     [
-     16.989,
-     17.196,
+     18.757,
+     18.964,
      "she"
     ],
     [
-     17.209,
-     17.655,
+     18.978,
+     19.424,
      "carried"
     ],
     [
-     17.684,
-     17.891,
+     19.452,
+     19.659,
      "a"
     ],
     [
-     17.904,
-     18.191,
+     19.673,
+     19.959,
      "big"
     ],
     [
-     18.209,
-     18.576,
+     19.978,
+     20.344,
      "white"
     ],
     [
-     18.599,
-     18.966,
+     20.368,
+     20.734,
      "banner."
     ],
     [
-     19.994,
-     20.189,
+     21.763,
+     21.957,
      "She"
     ],
     [
-     20.201,
-     20.47,
+     21.97,
+     22.239,
      "put"
     ],
     [
-     20.487,
-     20.682,
+     22.256,
+     22.45,
      "two"
     ],
     [
-     20.694,
-     21.113,
+     22.463,
+     22.881,
      "holy"
     ],
     [
-     21.14,
-     21.558,
+     22.908,
+     23.327,
      "names"
     ],
     [
-     21.585,
-     21.779,
+     23.354,
+     23.548,
      "on"
     ],
     [
-     21.792,
-     21.986,
+     23.56,
+     23.755,
      "it!"
     ]
    ],
-   "dur": 22.279
+   "dur": 24.048
+  },
+  "explain-5": {
+   "text": "In the year 1431, when Joan was only nineteen, they put her to death by fire. A priest held up a cross in front of her. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!",
+   "key": "qwen:women-saints|0.95|In the year 1431, when Joan was only nineteen, they put her to death by fire. A priest held up a cross in front of her. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!|{\"1431\": \"fourteen thirty one\"}",
+   "words": [
+    [
+     0.677,
+     0.922,
+     "In"
+    ],
+    [
+     0.938,
+     1.184,
+     "the"
+    ],
+    [
+     1.199,
+     1.539,
+     "year"
+    ],
+    [
+     1.561,
+     4.168,
+     "1431,"
+    ],
+    [
+     4.924,
+     5.039,
+     "when"
+    ],
+    [
+     5.046,
+     5.224,
+     "Joan"
+    ],
+    [
+     5.235,
+     5.35,
+     "was"
+    ],
+    [
+     5.357,
+     5.535,
+     "only"
+    ],
+    [
+     5.546,
+     5.788,
+     "nineteen,"
+    ],
+    [
+     5.934,
+     6.026,
+     "they"
+    ],
+    [
+     6.032,
+     6.125,
+     "put"
+    ],
+    [
+     6.131,
+     6.197,
+     "her"
+    ],
+    [
+     6.202,
+     6.269,
+     "to"
+    ],
+    [
+     6.273,
+     6.365,
+     "death"
+    ],
+    [
+     6.371,
+     6.464,
+     "by"
+    ],
+    [
+     6.47,
+     6.588,
+     "fire."
+    ],
+    [
+     7.856,
+     7.986,
+     "A"
+    ],
+    [
+     7.994,
+     8.274,
+     "priest"
+    ],
+    [
+     8.292,
+     8.522,
+     "held"
+    ],
+    [
+     8.536,
+     8.666,
+     "up"
+    ],
+    [
+     8.674,
+     8.804,
+     "a"
+    ],
+    [
+     8.813,
+     9.042,
+     "cross"
+    ],
+    [
+     9.057,
+     9.187,
+     "in"
+    ],
+    [
+     9.195,
+     9.475,
+     "front"
+    ],
+    [
+     9.493,
+     9.622,
+     "of"
+    ],
+    [
+     9.631,
+     9.761,
+     "her."
+    ],
+    [
+     10.786,
+     10.847,
+     "She"
+    ],
+    [
+     10.851,
+     10.958,
+     "looked"
+    ],
+    [
+     10.965,
+     11.026,
+     "at"
+    ],
+    [
+     11.03,
+     11.185,
+     "Jesus,"
+    ],
+    [
+     11.32,
+     11.727,
+     "and"
+    ],
+    [
+     11.753,
+     12.047,
+     "she"
+    ],
+    [
+     12.066,
+     12.473,
+     "said"
+    ],
+    [
+     12.499,
+     12.906,
+     "his"
+    ],
+    [
+     12.932,
+     13.566,
+     "holy"
+    ],
+    [
+     13.606,
+     14.126,
+     "Name,"
+    ],
+    [
+     14.475,
+     15.02,
+     "again"
+    ],
+    [
+     15.055,
+     15.482,
+     "and"
+    ],
+    [
+     15.509,
+     16.054,
+     "again."
+    ],
+    [
+     17.059,
+     17.445,
+     "Years"
+    ],
+    [
+     17.469,
+     17.939,
+     "later,"
+    ],
+    [
+     17.969,
+     18.187,
+     "the"
+    ],
+    [
+     18.201,
+     18.671,
+     "Church"
+    ],
+    [
+     18.701,
+     19.087,
+     "looked"
+    ],
+    [
+     19.112,
+     19.33,
+     "at"
+    ],
+    [
+     19.344,
+     19.562,
+     "it"
+    ],
+    [
+     19.576,
+     19.794,
+     "all"
+    ],
+    [
+     19.808,
+     20.194,
+     "again,"
+    ],
+    [
+     20.219,
+     20.605,
+     "very"
+    ],
+    [
+     20.63,
+     21.267,
+     "carefully."
+    ],
+    [
+     22.239,
+     22.449,
+     "And"
+    ],
+    [
+     22.463,
+     22.615,
+     "the"
+    ],
+    [
+     22.624,
+     22.951,
+     "Church"
+    ],
+    [
+     22.972,
+     23.182,
+     "said,"
+    ],
+    [
+     23.584,
+     24.005,
+     "Joan"
+    ],
+    [
+     24.032,
+     24.302,
+     "was"
+    ],
+    [
+     24.319,
+     24.59,
+     "good"
+    ],
+    [
+     24.607,
+     24.878,
+     "and"
+    ],
+    [
+     24.895,
+     25.166,
+     "true!"
+    ]
+   ],
+   "dur": 25.477
   }
  }
 }

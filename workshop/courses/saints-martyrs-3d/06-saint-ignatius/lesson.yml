@@ -16,6 +16,7 @@ voice:
   speed: 0.95
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     ignatius: { speaker: "qwen:saint-john-old", speed: 0.95 }
+  respell: { "110": one ten, "50": fifty }
 music:
   song: holy-god
   volume: 0.08
@@ -103,7 +104,7 @@ sections:
   # 1. He listened to Saint John
   - id: lead-1
     say: >-
-      Ignatius lived a very long time ago, when some of Jesus' own friends were still alive. When he was young, he listened to one of them. It was the apostle John! John told him all about Jesus. Later, Ignatius became the bishop of a big city named Antioch. That is where the friends of Jesus were first called Christians!
+      Ignatius was born around the year 50, when some of Jesus' own friends were still alive. When he was young, he listened to one of them. It was the apostle John! John told him all about Jesus. Later, Ignatius became the bishop of Antioch, a very big city. That is where the friends of Jesus were first called Christians!
     cues:
       - { at: 0, camera: wide, card: none, mum-e: stand, boy-e: hands-back, john-e: hold-wide }
       - { at: When he was, young-e: hands-back, john-e: stand }
@@ -125,7 +126,7 @@ sections:
   # 2. The long trip to Rome
   - id: lead-2
     say: >-
-      Saint John! But in those days, the emperor was against the Christians. His soldiers took Ignatius away, all the way to Rome. It was a long, hard trip, over land and over sea. But in many towns, Christians came to meet him. And he told them, Stay close to Jesus, and stay close to each other!
+      Saint John! But around the year 110, the emperor was against the Christians. His soldiers took Ignatius away, all the way to Rome. It was a long, hard trip, over land and over sea. But in many towns, Christians came to meet him. And he told them, Stay close to Jesus, and stay close to each other!
     voices: { "Stay close": ignatius }
     cues:
       - { at: 0, go: harbor, camera: wide, f1-s: { eyes: sad }, f2-s: hands-back, f3-s: { eyes: sad } }

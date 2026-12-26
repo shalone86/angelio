@@ -13,6 +13,11 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
 | Knights, Friars and Queens | 1054–1599 | Clare ↔ Theodosius of the Kyiv Caves\* · Elizabeth of Hungary ↔ Nerses the Gracious\* · Joan of Arc ↔ Sergius of Radonezh\* |
 | Saints of the Whole World | 1600–today | Maximilian Kolbe ↔ Josaphat\* · Josephine Bakhita ↔ Mariam Baouardy\* · Carlo Acutis ↔ Charbel\* · Charles Lwanga\* ↔ Alphonsa\* · Elizabeth Ann Seton\* ↔ Rafqa\* · Gianna Molla\* ↔ Ignatius Maloyan\* |
 
+
+## Years and the shaved crown (Dec 26, 2026)
+- Years go in every historical lesson from the start, two to four of them, from the saved sources. Spell each one out in `respell:` ("1429": fourteen twenty nine). Nineteen live lessons got theirs; Paraskevi, Cecilia and Macrina have one because their sources disagree or give no more. The Bible saints have none.
+- `tonsure: crown` is for medieval monks and friars of the West. Not on a figure with a hat (`saint-dunstan-idle`): it breaks the bishop's miter.
+
 ## Three sections, three dance parties (his OK, Dec 24, 2026)
 
 The home row stays one long row in order. The Saints page has three sections, each with its party at the end (`apps/watch/public/js/saints.js` SECTIONS).

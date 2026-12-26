@@ -14,7 +14,7 @@ kicker: Saints of the Whole World · Saint 3
 voice:
   speaker: "qwen:women-saints"
   speed: 0.95
-  respell: { Bakhita: Bakita, Mimmina: Meemeena, Schio: Skeeo }
+  respell: { Bakhita: Bakita, Mimmina: Meemeena, Schio: Skeeo, "1875": eighteen seventy five, "1889": eighteen eighty nine, "1947": nineteen forty seven }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     bakhita: { speaker: "qwen:mary-magdalene", speed: 0.92 }
 music:
@@ -95,7 +95,7 @@ sections:
   # 1. The stars
   - id: lead-1
     say: >-
-      Long ago, in a village in Africa, there lived a happy little girl. She had a mother and a father who loved her, and brothers and sisters to play with. And when night came, she looked up at the sky.
+      Long ago, around the year 1875, in a village in Africa, there lived a happy little girl. She had a mother and a father who loved her, and brothers and sisters to play with. And when night came, she looked up at the sky.
     cues:
       - { at: 0, camera: wide, card: none, mama: hands-back, papa: hands-back, bro: wave, sis: hold-wide, bak-v: hold-wide }
       - { at: She had a, camera: near, bak-v: stand }
@@ -165,12 +165,12 @@ sections:
   # 4. Free
   - id: lead-4
     say: >-
-      The sisters! Then a lady came to take Bakhita away again. But Bakhita said no! She wanted to stay with the sisters, and learn about God. So a judge had to decide. And the judge said, Bakhita is free! Nobody can own her!
+      The sisters! Then a lady came to take Bakhita away again. But Bakhita said no! She wanted to stay with the sisters, and learn about God. So, in the year 1889, a judge had to decide. And the judge said, Bakhita is free! Nobody can own her!
     cues:
       - { at: 0, camera: wide, bak-c: stand, sis-a: stand, lady: { walk: lady, speed: 2.0 } }
       - { at: But Bakhita said, camera: near, bak-c: arms-crossed, lady: arms-crossed }
       - { at: She wanted to, camera: wide, bak-c: pray-standing }
-      - { at: So a judge, lady: { walk: lady-out, speed: 2.2 }, judge: { walk: judge, speed: 2.0 } }
+      - { at: a judge had, lady: { walk: lady-out, speed: 2.2 }, judge: { walk: judge, speed: 2.0 } }
       - { at: And the judge, holds: { paper: judge }, judge: hold-out }
       - { at: Nobody can own, bak-c: hands-up, sis-a: hold-wide, sis-b: hold-wide, mim: hands-up }
 
@@ -247,7 +247,7 @@ sections:
   # 6. Heaven, and today
   - id: heaven
     say: >-
-      Josephine lived until she was old, and then she died. Now Saint Josephine Bakhita is in heaven with Jesus. She is with the Master of the moon and the stars! And today, people all over the world love her.
+      Josephine lived until she was old, and then she died, in the year 1947. Now Saint Josephine Bakhita is in heaven with Jesus. She is with the Master of the moon and the stars! And today, people all over the world love her.
     cues:
       - { at: 0, camera: wide, bak-d: wave, ch-1: hold-wide, ch-4: hold-wide }
       - { at: Now Saint Josephine, go: heaven, camera: wide, bak-h: pray }

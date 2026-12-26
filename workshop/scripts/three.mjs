@@ -10,6 +10,7 @@ import {readVox, toScene} from './vox.mjs';
 import {withLook} from '../video/voxel-draw.js';
 import {FOOD_CATALOG, buildFood} from '../../hub/public/js/food-voxels.js';
 import {pickSupper} from '../../hub/public/js/dinner-voxels.js';
+import {tonsure} from './tonsure.mjs';
 import {gardenVox} from '../../hub/public/games/diorama/garden-props.js';
 import {usherVox} from '../../hub/public/games/diorama/usher-props.js';
 import {belltowerVox} from '../../hub/public/games/diorama/belltower-props.js';
@@ -46,6 +47,7 @@ const SET_MODELS = {
     'lesson-lake-boat', 'lesson-peters-keys', 'lesson-loaves-fish', 'lesson-bread-basket'],
   'live-party': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall',
     'supper-borscht', 'supper-tacos', 'supper-varenyky', 'supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'supper-spaghetti', 'supper-corn', 'supper-roast-chicken', 'dish-citrus-spritzer', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-bread-basket'],
+  'cathedral-party': ['supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'supper-varenyky', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-bread-basket'],
   'harbor-party': ['supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'supper-varenyky', 'lesson-milk-jug', 'lesson-flower-vase', 'lesson-loaves-fish', 'lesson-bread-basket'],
   'saints-party': ['supper-braided-bread', 'supper-fruit-bowl', 'supper-berry-pie', 'lesson-loaves-fish', 'lesson-soul-cakes', 'lesson-milk-jug', 'lesson-flower-vase', 'dish-citrus-spritzer', 'lesson-bread-basket'],
   'celebrate-party': ['town-house-corner', 'diorama-nativity-mary', 'diorama-nativity-joseph', 'diorama-nativity-baby-jesus', 'diorama-nativity-shepherd', 'diorama-nativity-wise-man'],
@@ -271,6 +273,12 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
       }
       poseCells.sheet = sc;
     }
+    // `tonsure: low`: a monk or friar of the West with the crown of his head shaved, in every pose (the styles are in tonsure.mjs)
+    if (c.tonsure && c.look) {
+      const cut = (cl) => (!cl ? cl : Array.isArray(cl[0]?.[0]) ? cl.map((f) => tonsure(f, c.tonsure, c.look)) : tonsure(cl, c.tonsure, c.look));
+      if (c.cells) c.cells = cut(c.cells);
+      for (const k of Object.keys(poseCells)) poseCells[k] = cut(poseCells[k]);
+    }
     if (Object.keys(poseCells).length) c.poseCells = poseCells;
     // `halo: add`: a saint whose file has no halo gets his own halo, block for block from his risen Jesus, behind the head
     // on every frame (his note on heaven, Dec 21)
@@ -346,6 +354,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
       const to = Object.fromEntries(Object.entries(h.recolor).map(([k, v]) => [k.toLowerCase(), h.look?.[v] ?? v]));
       cells = cells.map(([x, y, z, col]) => [x, y, z, to[String(col).toLowerCase()] ?? col]);
     }
+    if (cells?.length && h.tonsure) cells = tonsure(cells, h.tonsure, h.look);
     if (cells?.length) h.cells = cells;
   }
   // A section with no voice ("hold:" only) keeps its cues at 0 or numbers; nothing to fix there.

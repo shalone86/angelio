@@ -34,7 +34,8 @@ const route = createRouter([
   [/^$/, () => viewHome()],
   [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z]+))?$/, viewPlay],
-  [/^grownups$/, () => viewGrownups(app, { about: `<p><b>Mass Usher</b> is a little game about seating families before Mass.
+  [/^grownups$/, () => viewGrownups(app, { about: `<p><b>For all ages.</b></p>
+    <p><b>Mass Usher</b> is a little game about seating families before Mass.
     Tap a pew (or the round button by it) to walk a family there, swipe so people scoot down and make room, and tap again to seat them.
     Families seated together score the most; splitting a family scores less, and less the farther apart. Two stars open
     the next church: the Divine Liturgy, Christmas Midnight Mass (packed) and Pascha (busiest); Adoration at Night is

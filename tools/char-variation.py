@@ -3088,6 +3088,10 @@ def surcoat(col, sign=None, under=MAIL):
     return a
 
 
+def stripes(a, b):  # a checked cloth coat over mail
+    return lambda x, y, z: a if ((x + z) if y <= 3 or y >= 5 else (y + z)) % 2 else b
+
+
 CROSS_ON = lambda c: {(3, 1): c, (3, 2): c, (3, 3): c, (2, 2): c, (4, 2): c}
 
 SOLDIERS = {
@@ -3117,6 +3121,10 @@ SOLDIERS = {
                         armor=lambda x, y, z: "#2f5590" if z <= 1 else mail_of(STEEL3, STEEL2)(x, y, z), sleeve="#2f5590", cloak="#a8242e", extra=point(STEEL2, GILT), legs="#8e2a24"),
     # a Norman or crusading knight, about 1100-1200: all mail, a helmet with a nose piece, a white coat with a red cross
     "crusader-knight": dict(helmet=hood(STEEL), armor=surcoat("#f1ede2", CROSS_ON("#c0242e")), sleeve=STEEL3, extra=nose(STEEL2), legs=STEEL3),
+    # Thomas Aquinas's brothers, knights of the emperor Frederick about 1244 (his note, Dec 26, 2026): a hood and coat of mail, the face
+    # open, and a gold and red checked coat; the other brother wears blue and gold
+    "aquino-knight": dict(helmet=hood(STEEL), armor=stripes("#e2b444", "#b3202a"), sleeve=STEEL3, legs=STEEL3),
+    "aquino-knight-blue": dict(helmet=hood(STEEL2), armor=stripes("#2f5590", "#e2b444"), sleeve=STEEL3, legs=STEEL3),
     # the Sultan's guard, whom Francis met in 1219: a pointed helmet in a white turban, gilt scales over green
     "sultan-guard": dict(body="man-beard", helmet=lambda x, y, d: STEEL if d == 0 else "#f4f1e8" if d == 1 or d == 0 and y == 2 else (MAIL if y >= 3 else None), extra=point(STEEL2, GILT),
                          armor=lambda x, y, z: "#2f7a55" if z <= 1 else GILT2 if (x + z) % 2 else STEEL2, sleeve="#2f7a55", legs="#7a4a24"),
@@ -3731,7 +3739,8 @@ def princess_anna():
     return h, k, p, put_hat([[(x, y, z, "#6b35a0" if c == DRESS else GOLD if c == BELT else "#4a2478" if c == SHOES else c) for x, y, z, c in f] for f in fs], "crown-blue")
 
 
-MAKERS.update({"rastislav-idle": rastislav, "princess-anna-idle": princess_anna, "monk-orthodox-lying": lambda: lying(lambda: monk(*MONKS["monk-orthodox-idle"]))})
+MAKERS.update({"rastislav-idle": rastislav, "princess-anna-idle": princess_anna, "monk-orthodox-lying": lambda: lying(lambda: monk(*MONKS["monk-orthodox-idle"])),
+               "monk-white-lying": lambda: lying(lambda: monk(*MONKS["monk-white-idle"]))})   # Saint Dominic, sick in his bed
 
 def charbel():
     """St. Charbel of Lebanon: a Maronite monk in black, his hood up over his head with a soft point behind; the beard stays a marker (brown when young, white when old)."""

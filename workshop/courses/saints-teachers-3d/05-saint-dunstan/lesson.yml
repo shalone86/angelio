@@ -14,7 +14,7 @@ kicker: Teachers, Monks and Missionaries · Saint 5
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Glastonbury: Glastunberry }
+  respell: { Glastonbury: Glastunberry, "940": nine forty, "959": nine fifty nine }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     king: { speaker: "qwen:saint-james", speed: 1.0 }
     dunstan: { speaker: "qwen:saint-lawrence", speed: 0.95 }
@@ -34,13 +34,13 @@ thumb:
 stage:
   set: dunstan-cell
   cast:
-    dunstan: { body: man, figure: monk-brown-idle, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+    dunstan: { body: man, figure: monk-brown-idle, tonsure: crown, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
   away:
     court:
       set: edmund-hall
       cast:
         edmund: { body: man-beard, figure: king-david-staff-idle, mark: king, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
-        dunstan-c: { body: man, figure: monk-brown-idle, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        dunstan-c: { body: man, figure: monk-brown-idle, tonsure: crown, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
         lord-1: { body: man-beard, figure: man-beard-idle, mark: l1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a4a7a", belt: "#4a3020", shoes: "#5a4030" } }
         lord-2: { body: man, figure: man-idle, mark: l2, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6a5a", belt: "#4a3020", shoes: "#5a4030" } }
     cliff:
@@ -52,19 +52,19 @@ stage:
     school:
       set: dunstan-school
       cast:
-        dunstan-s: { body: man, figure: monk-brown-idle, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
-        dunstan-old: { body: man, figure: monk-brown-idle, mark: dunstan, hidden: true, instant: true, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#c8c2b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        dunstan-s: { body: man, figure: monk-brown-idle, tonsure: crown, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        dunstan-old: { body: man, figure: monk-brown-idle, tonsure: crown, mark: dunstan, hidden: true, instant: true, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#c8c2b4", eyes: "#2a1a10", skin: "#f0c69a" } }
         b-1: { body: child, figure: child-idle, mark: b1, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#5a7a9a", shoes: "#5a3b26" } }
         b-2: { body: child, figure: child-idle, mark: b2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#7a8a4a", shoes: "#5a3b26" } }
         b-3: { body: child, figure: child-idle, mark: b3, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#a85a3a", shoes: "#5a3b26" } }
         b-4: { body: child, figure: child-idle, mark: b4, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#6a5a8a", shoes: "#5a3b26" } }
-        m-1: { body: man, figure: monk-brown-idle, mark: m1, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        m-1: { body: man, figure: monk-brown-idle, tonsure: crown, mark: m1, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
     crowning:
       set: king-crowning
       cast:
         dunstan-k: { body: man, figure: saint-dunstan-idle, mark: dunstan, recolor: { "#ffd75e": none }, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#f0c69a" } }
         edgar: { body: man-beard, figure: king-david-staff-idle, mark: king, crown: none, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
-        m-2: { body: man, figure: monk-brown-idle, mark: w1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        m-2: { body: man, figure: monk-brown-idle, tonsure: crown, mark: w1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0" } }
         lady-k: { body: woman, figure: woman-veil-idle, mark: w2, recolor: { "#f4efe6": "#6a8a5a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a84a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
         lord-k: { body: man-beard, figure: man-beard-idle, mark: w3, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#3f6a8a", belt: "#4a3020", shoes: "#5a4030" } }
         old-k: { body: old-man, figure: old-man-idle, mark: w4, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a5a3a", belt: "#4a3020", shoes: "#5a4030" } }
@@ -98,7 +98,7 @@ sections:
   # 1. The tiny room
   - id: lead-1
     say: >-
-      Long ago, in England, there lived a monk named Dunstan. He built himself a tiny, tiny room beside a church. It was only five feet long! There he prayed, and there he studied. And there he made things! Dunstan could work with metal. He could make bells. And he loved to sing, and to play his harp.
+      Long ago, around the year 940, in England, there lived a monk named Dunstan. He built himself a tiny, tiny room beside a church. It was only five feet long! There he prayed, and there he studied. And there he made things! Dunstan could work with metal. He could make bells. And he loved to sing, and to play his harp.
     cues:
       - { at: 0, camera: wide, card: none, dunstan: hands-back }
       - { at: There he prayed, dunstan: pray-standing }
@@ -165,7 +165,7 @@ sections:
   # 4. The archbishop
   - id: lead-4
     say: >-
-      A gentle teacher! Later, Dunstan became a very important man. He was the Archbishop of Canterbury! He took care of widows, and of children with no parents. And he helped to crown a king, named Edgar. But Dunstan never stopped making things. Even when he was the archbishop, he still made bells, and organs to play music! Dunstan worked with his hands, and he did it for God. Saint Paul wrote,
+      A gentle teacher! Later, in the year 959, Dunstan became a very important man. He was the Archbishop of Canterbury! He took care of widows, and of children with no parents. And he helped to crown a king, named Edgar. But Dunstan never stopped making things. Even when he was the archbishop, he still made bells, and organs to play music! Dunstan worked with his hands, and he did it for God. Saint Paul wrote,
     cues:
       - { at: 0, go: crowning, camera: wide, m-2: hands-back }
       - { at: And he helped, camera: near, dunstan-k: hold-out, edgar: { crown: dunstan-k } }

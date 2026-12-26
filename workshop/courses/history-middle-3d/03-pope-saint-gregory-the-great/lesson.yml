@@ -13,7 +13,7 @@ kicker: The Middle Ages · Lesson 3
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Byzantine: Bizenteen, Presanctified: Preesanktified }
+  respell: { Byzantine: Bizenteen, Presanctified: Preesanktified, "590": five ninety, "596": five ninety six }
 music:
   song: holy-god
   volume: 0.08
@@ -26,9 +26,9 @@ thumb:
   lower: 20
   hero:
     - { kit: kent-window, scale: 1.0, pos: [0, -0.25, -0.9] }
-    - { figure: monk-black-idle, size: 1.7, pos: [-0.35, 0, 0.35], face: 0.2, pose: hold-one, poses: { sheet: monk-cross-poses }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: monk-black-idle, tonsure: crown, size: 1.7, pos: [-0.35, 0, 0.35], face: 0.2, pose: hold-one, poses: { sheet: monk-cross-poses }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
     - { kit: silver-cross, scale: 1.5, pos: [0.52, 0.3, 0.7] }
-    - { figure: monk-black-idle, size: 1.45, pos: [-1.45, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+    - { figure: monk-black-idle, tonsure: crown, size: 1.45, pos: [-1.45, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
     - { figure: king-ethelbert-idle, size: 1.55, pos: [1.4, 0, 0.1], face: -0.35, recolor: { "#e0b84a": "#e9ba42" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
 
 stage:
@@ -53,10 +53,10 @@ stage:
       set: gregory-house
       monks: true
       cast:
-        greg-b: { body: man, figure: monk-black-idle, mark: greg, pose: hold-out, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
+        greg-b: { body: man, figure: monk-black-idle, tonsure: crown, mark: greg, pose: hold-out, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
         poor-c: { body: child, figure: samuel-idle, mark: child, recolor: { "#d9c7a0": "#b89a70", "#3a5fa0": "#8a6a4a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
-        monk-b1: { body: man, figure: monk-black-idle, mark: m1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
-        monk-b2: { body: man, figure: monk-black-idle, mark: m2, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        monk-b1: { body: man, figure: monk-black-idle, tonsure: crown, mark: m1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
+        monk-b2: { body: man, figure: monk-black-idle, tonsure: crown, mark: m2, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
         poor-1: { body: man-beard, figure: joseph-idle, mark: p1, recolor: { "#b8863b": "#9a7a54", "#3f6b4a": "#c8b48c" }, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e2b888" } }
         poor-2: { body: woman, figure: woman-veil-idle, mark: p2, recolor: { "#f4efe6": "#d8c090" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#7a8a6a", belt: "#4a3a2a", shoes: "#5a4030" } }
         poor-3: { body: man, figure: man-idle, mark: p3, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5e3a26", shirt: "#a8683a", belt: "#4a3a2a", shoes: "#5a4030" } }
@@ -66,12 +66,12 @@ stage:
       monks: true
       quiet: true
       cast:
-        greg-q: { body: man, figure: monk-black-idle, mark: greg, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
+        greg-q: { body: man, figure: monk-black-idle, tonsure: crown, mark: greg, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
         ask-1: { body: man-beard, figure: joseph-idle, mark: c1, recolor: { "#b8863b": "#3f7a8a", "#3f6b4a": "#e8d8b0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e2b888" } }
         ask-2: { body: man, figure: early-bishop-shaven-idle, mark: c2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", chasuble: "#b8452f" } }
         ask-3: { body: woman, figure: woman-veil-idle, mark: c3, recolor: { "#f4efe6": "#e8a87a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a7a", belt: "#4a3a2a", shoes: "#5a4030" } }
         ask-4: { body: child, figure: samuel-idle, mark: c4, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
-        ask-5: { body: man, figure: monk-black-idle, mark: c5, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        ask-5: { body: man, figure: monk-black-idle, tonsure: crown, mark: c5, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
         ask-6: { body: man, figure: man-idle, mark: c6, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#d8a040", belt: "#5a3020", shoes: "#5a4030" } }
     pope:
       set: old-saint-peters
@@ -81,19 +81,19 @@ stage:
         folk-2: { body: man-beard, figure: early-bishop-idle, mark: k2, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#e2b890", chasuble: "#8a3a5a" } }
         folk-3: { body: woman, figure: woman-veil-idle, mark: k3, recolor: { "#f4efe6": "#efe2c4" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#3f5a8a", belt: "#2a3a50", shoes: "#5a4030" } }
         folk-4: { body: child, figure: samuel-idle, mark: k4, recolor: { "#d9c7a0": "#e8c050", "#3a5fa0": "#a8432f" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
-        folk-5: { body: man, figure: monk-black-idle, mark: k5, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        folk-5: { body: man, figure: monk-black-idle, tonsure: crown, mark: k5, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
         folk-6: { body: man-beard, figure: joseph-idle, mark: k6, recolor: { "#b8863b": "#3f7a8a", "#3f6b4a": "#e8dcc0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#c89060" } }
     choir:
       set: old-saint-peters
       evening: true
       cast:
         greg-c: { body: man, figure: saint-gregory-plain-idle, mark: pope, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
-        sing-1: { body: man, figure: monk-black-idle, mark: s1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
+        sing-1: { body: man, figure: monk-black-idle, tonsure: crown, mark: s1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a36" } }
         sing-2: { body: child, figure: samuel-idle, mark: s2, recolor: { "#d9c7a0": "#f6f1e4", "#3a5fa0": "#d8c8a0" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
-        sing-3: { body: man, figure: monk-black-idle, mark: s3, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#e2b890" } }
-        sing-4: { body: man, figure: monk-black-idle, mark: s4, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        sing-3: { body: man, figure: monk-black-idle, tonsure: crown, mark: s3, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#e2b890" } }
+        sing-4: { body: man, figure: monk-black-idle, tonsure: crown, mark: s4, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
         sing-5: { body: child, figure: samuel-idle, mark: s5, recolor: { "#d9c7a0": "#f6f1e4", "#3a5fa0": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
-        sing-6: { body: man, figure: monk-black-idle, mark: s6, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        sing-6: { body: man, figure: monk-black-idle, tonsure: crown, mark: s6, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
     gifts:
       set: presanctified-song
       cast:
@@ -109,7 +109,7 @@ stage:
     market:
       set: rome-market
       cast:
-        greg-m: { body: man, figure: monk-black-idle, mark: greg-in, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
+        greg-m: { body: man, figure: monk-black-idle, tonsure: crown, mark: greg-in, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#e2b085" } }
         angle-1: { body: child, figure: samuel-idle, mark: b1, eyes: sad, size: 0.9, recolor: { "#d9c7a0": "#d8c8a4", "#3a5fa0": "#6a8a5a" }, look: { hair: "#e8c468", eyes: "#2a1a10", skin: "#f6d2b0" } }
         angle-2: { body: child, figure: samuel-idle, mark: b2, eyes: sad, size: 0.78, recolor: { "#d9c7a0": "#c8a878", "#3a5fa0": "#a8553a" }, look: { hair: "#f0d078", eyes: "#2a1a10", skin: "#f8d8b8" } }
         angle-3: { body: child, figure: samuel-idle, mark: b3, eyes: sad, size: 1.04, recolor: { "#d9c7a0": "#b8c0b0", "#3a5fa0": "#4a6a8a" }, look: { hair: "#dcb458", eyes: "#2a1a10", skin: "#f6d2b0" } }
@@ -119,11 +119,11 @@ stage:
     kent:
       set: kent-shore
       cast:
-        cross-m: { body: man, figure: monk-black-idle, mark: in-1, pose: hold-out, poses: { sheet: monk-cross-poses }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
-        austin: { body: man, figure: monk-black-idle, mark: in-2, pose: hold-out, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
-        walk-3: { body: man, figure: monk-black-idle, mark: in-3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
-        walk-4: { body: man, figure: monk-black-idle, mark: in-4, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#e2b890" } }
-        walk-5: { body: man, figure: monk-black-idle, mark: in-5, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#c89060" } }
+        cross-m: { body: man, figure: monk-black-idle, tonsure: crown, mark: in-1, pose: hold-out, poses: { sheet: monk-cross-poses }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        austin: { body: man, figure: monk-black-idle, tonsure: crown, mark: in-2, pose: hold-out, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
+        walk-3: { body: man, figure: monk-black-idle, tonsure: crown, mark: in-3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329" } }
+        walk-4: { body: man, figure: monk-black-idle, tonsure: crown, mark: in-4, look: { hair: "#8a7a6a", eyes: "#2a1a10", skin: "#e2b890" } }
+        walk-5: { body: man, figure: monk-black-idle, tonsure: crown, mark: in-5, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#c89060" } }
         king: { body: man-beard, figure: king-ethelbert-sit, mark: king, recolor: { "#e0b84a": "#e9ba42" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
         queen: { body: woman, figure: queen-bertha-sit, mark: queen, recolor: { "#e0b84a": "#e9ba42" }, look: { hair: "#a85a2c", eyes: "#2a1a10", skin: "#f6d2b0" } }
         kent-1: { body: man-beard, figure: joseph-idle, mark: a1, recolor: { "#b8863b": "#8a5a3a", "#3f6b4a": "#4f8a5a" }, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f0c69a" } }
@@ -176,7 +176,7 @@ sections:
 
   - id: lead-2
     say: >-
-      Then the pope died, and everybody wanted Gregory to be the next pope. He didn't want to! He loved his quiet monastery. But he said yes to God. The pope is the bishop of Rome, and he takes care of the whole Church, like Saint Peter did. Do you know what Gregory called himself?
+      Then, in the year 590, the pope died, and everybody wanted Gregory to be the next pope. He didn't want to! He loved his quiet monastery. But he said yes to God. The pope is the bishop of Rome, and he takes care of the whole Church, like Saint Peter did. Do you know what Gregory called himself?
     cues:
       - { at: 0, go: quiet, camera: wide, holds: { loaf: none }, ask-1: point, ask-4: wave, ask-3: pray-standing }
       - { at: He didn't, greg-q: think, ask-1: stand, ask-6: hands-back }
@@ -247,7 +247,7 @@ sections:
 
   - id: lead-4
     say: >-
-      Beautiful old singing! People have long told this story. One day at the market, Gregory saw some boys with yellow hair. They had been taken far from home, and people were selling them. That was very wrong, and Gregory was sad. He asked, Where are they from? They are Angles, somebody said. Angles? They look like angels! Do they know about Jesus? No, they didn't. Gregory never forgot them. When he was pope, he sent another Augustine, a monk, and about forty others, all the way to England! They walked to meet the king, singing, and carrying a silver cross. They told everybody about Jesus, because Jesus said,
+      Beautiful old singing! People have long told this story. One day at the market, Gregory saw some boys with yellow hair. They had been taken far from home, and people were selling them. That was very wrong, and Gregory was sad. He asked, Where are they from? They are Angles, somebody said. Angles? They look like angels! Do they know about Jesus? No, they didn't. Gregory never forgot them. When he was pope, in the year 596, he sent another Augustine, a monk, and about forty others, all the way to England! They walked to meet the king, singing, and carrying a silver cross. They told everybody about Jesus, because Jesus said,
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: One day, go: market, camera: wide, holds: { chalice: none, red-cloth: none }, greg-m: { walk: greg, speed: 0.6, pose: stand }, trader: hands-back }
@@ -321,6 +321,7 @@ sections:
       - { at: See you, grandpa: wave, s1: wave, kid: wave }
 
 sources:
+  - { id: austin, label: "Catholic Encyclopedia: Saint Augustine of Canterbury", url: "https://www.newadvent.org/cathen/02081a.htm" }
   - { id: ce, label: "Catholic Encyclopedia: Pope Saint Gregory the Great", url: "https://www.newadvent.org/cathen/06780a.htm" }
   - { id: chant, label: "Catholic Encyclopedia: Gregorian Chant", url: "https://www.newadvent.org/cathen/06779a.htm" }
   - { id: bede, label: "Saint Bede, Ecclesiastical History of England", url: "https://www.gutenberg.org/cache/epub/38326/pg38326.txt" }
@@ -330,6 +331,11 @@ sources:
   - { id: gifts, label: "The Liturgy of the Presanctified Gifts, of Saint Gregory Dialogos", url: "https://www.stvolodymyr.ca/presanctified-gifts" }
 
 claims:
+  - says: "Gregory became pope in 590 and sent the monks to England in 596."
+    in: [lead-2, lead-4]
+    quotes:
+      - { from: austin, cite: "Catholic Encyclopedia, Augustine of Canterbury", text: "in the month of June, 596" }
+    note: "The article on Gregory gives 590."
   - says: "Gregory was prefect of Rome, gave his wealth away, made his house a monastery and became a monk; what we give the poor is theirs."
     in: [lead-1, quote-1, explain-1, house-q]
     quotes:

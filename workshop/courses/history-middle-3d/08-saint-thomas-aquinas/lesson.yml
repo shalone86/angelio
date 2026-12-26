@@ -1,0 +1,331 @@
+# The Middle Ages, lesson 8 (Dec 2026). Home base is Grandpa's study. It cuts away to Monte Cassino, the tower where his brothers locked him in, the castle wall by night, Albert's school, his study, a chapel in Naples, heaven, and a church today. Computer voices.
+title: "Saint Thomas Aquinas"
+slug: saint-thomas-aquinas
+status: reviewed
+course: history-middle-3d
+number: 8
+excerpt: >-
+  The boy who kept asking "What is God?" grew up to write one of the greatest books about God. For kids.
+watch_id: history-thomas-aquinas-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars]
+kicker: The Middle Ages · Lesson 8
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Summa: Sooma, "1225": twelve twenty five, "1273": twelve seventy three, "1274": twelve seventy four }
+  cast:
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+    thomas: { speaker: "qwen:saint-thomas", speed: 0.92 }
+    albert: { speaker: "qwen:saint-john-old", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  lead: "Saint"
+  title: "Thomas Aquinas"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: study-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: monk-white-idle, tonsure: crown, size: 1.75, pos: [0.6, -0.12, 0.1], face: -0.25, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+    - { kit: thumb-halo, v: 0.22, pos: [0.6, -0.12, 0.1], face: -0.1 }
+    - { kit: gold-monstrance, scale: 2.3, pos: [-0.75, -0.12, 0.2], face: 0.2 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#4f8ab8", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#c85a7a", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", shirt: "#d89a3a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Big questions" }
+  away:
+    cassino:
+      set: monte-cassino
+      cast:
+        thomas-b: { body: child, figure: child-idle, mark: benedict, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", shirt: "#d8c8a0", shoes: "#3a2a20" } }
+        abbot: { body: man, figure: monk-black-idle, tonsure: crown, mark: m1, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+        mon-1: { body: man, figure: monk-black-idle, tonsure: crown, mark: g1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        mon-2: { body: man, figure: monk-black-idle, tonsure: crown, mark: g2, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        mon-3: { body: man, figure: monk-black-idle, tonsure: crown, mark: baker, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060" } }
+    tower:
+      set: aquino-tower
+      cast:
+        thomas-t: { body: man, figure: monk-white-idle, tonsure: crown, mark: thomas, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        bro-1: { body: man, figure: aquino-knight-armed-idle, mark: b1, gear: [war-spear], look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        bro-2: { body: man, figure: aquino-knight-blue-idle, mark: b2, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+        sis-t: { body: woman, figure: woman-idle, mark: sis, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#4f8a6a", belt: "#3a2820", shoes: "#2e2420" } }
+    castle:
+      set: aquino-castle
+      cast:
+        thomas-w: { body: man, figure: monk-white-idle, tonsure: crown, mark: basket, rides: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        res-1: { body: man, figure: monk-white-idle, tonsure: crown, mark: r1, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
+        res-2: { body: man, figure: monk-white-idle, tonsure: crown, mark: r2, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+    school:
+      set: albert-school
+      cast:
+        albert: { body: man, figure: monk-white-idle, tonsure: crown, mark: albert, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+        thomas-s: { body: man, figure: monk-white-idle, tonsure: crown, mark: thomas, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        stu-1: { body: man, figure: monk-white-idle, tonsure: crown, mark: s1, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
+        stu-2: { body: man, figure: monk-white-idle, tonsure: crown, mark: s2, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#e0b48c" } }
+        stu-3: { body: man, figure: monk-white-idle, tonsure: crown, mark: s3, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+    study:
+      set: thomas-study
+      cast:
+        thomas-d: { body: man, figure: monk-white-writing, tonsure: crown, mark: desk, bob: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        helper: { body: man, figure: monk-white-idle, tonsure: crown, mark: helper, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+      props:
+        lamp: { kit: desk-candle, mark: lamp }
+    today:
+      set: friars-adoration
+      cast:
+        fr-t: { body: man, figure: monk-white-idle, tonsure: crown, mark: friar, pose: pray-standing, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060" } }
+        ad-1: { body: child-girl, figure: child-girl-idle, mark: k1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#c8503a", shoes: "#3a2a20" } }
+        ad-2: { body: child, figure: child-idle, mark: k2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#3f7ab0", shoes: "#3a2a20" } }
+        ad-3: { body: woman, figure: woman-idle, mark: mom, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#3f8a6a", belt: "#3a2820", shoes: "#2e2420" } }
+        ad-4: { body: old-man, figure: old-man-idle, mark: gran, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", shirt: "#6a5a8a", belt: "#4a3a2a", shoes: "#5a4030" } }
+    naples:
+      set: naples-chapel
+      cast:
+        thomas-n: { body: man, figure: monk-white-idle, tonsure: crown, mark: thomas, pose: pray-standing, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        thomas-h: { body: man, figure: monk-white-idle, tonsure: crown, mark: martyr, halo: add, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        dominic-h: { body: man, figure: monk-white-idle, tonsure: crown, mark: h1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        francis-h: { body: man, figure: saint-francis-idle, tonsure: crown, mark: h3, pose: pray-standing, halo: add, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Today we meet a very smart saint. His name was Thomas Aquinas, and he was born around the year 1225. When he was only five years old, he went to live at a school with the monks, on a high mountain. Thomas was quiet. But he was always thinking! And again and again, he asked his teacher the same question. What is God? Why do people ask about God? The Church tells us why.
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Today we, camera: talk, grandpa: stand, kid: stand }
+      - { at: When he was, go: cassino, camera: wide, abbot: hands-back }
+      - { at: But he was, thomas-b: think }
+      - { at: What is God, thomas-b: { pose: point, head: up }, abbot: think }
+      - { at: Why do, thomas-b: stand }
+
+  - id: quote-1
+    say: "The desire for God is written in the human heart"
+    quote: { cite: "Catechism of the Catholic Church 27", highlight: "in the human heart" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      God made you to look for him! So it's good to ask big questions about God.
+    cues:
+      - { at: 0, camera: wide, ease: 4, thomas-b: wave, abbot: hold-out }
+
+  - id: ask-q
+    say: "What did little Thomas ask again and again? What is God, what is for lunch, or where is my hat?"
+    ask:
+      choose:
+        - { text: "What is God", say: "What is God" }
+        - { text: "What is for lunch", say: "what is for lunch" }
+        - { text: "Where is my hat", say: "where is my hat" }
+      answer: 1
+      recap: { say: "What did little Thomas ask again and again? What is God, what is for lunch, or where is my hat?", q: "What did little Thomas ask again and again?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      What is God! When Thomas grew up, he joined Saint Dominic's friars. But his family didn't like that at all! So his own brothers, who were soldiers, locked him in a tower. He was there for almost two years! But Thomas prayed, and he studied the Bible. And one night, he came down the wall in a basket! His friends were waiting. Then he went to learn from Saint Albert. Thomas was so quiet that the other students called him an ox! But Albert said,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: So his own, go: tower, camera: wide, bro-2: arms-crossed, thomas-t: stand }
+      - { at: But Thomas prayed, thomas-t: pray-standing }
+      - { at: and he studied, thomas-t: hold-out, holds: { bible: thomas-t } }
+      - { at: And one night, go: castle, camera: wide, light: basket.down, holds: { bible: none }, res-1: hands-up }
+      - { at: Then he went, go: school, camera: wide, albert: hold-out }
+      - { at: Thomas was so, thomas-s: { head: down }, stu-1: hands-back, stu-2: hands-back }
+      - { at: But Albert, albert: hold-out }
+
+  - id: quote-2
+    say: "his bellowing in doctrine will one day resound throughout the world."
+    voices: { "his bellowing": albert }
+    quote: { cite: "Saint Albert the Great", highlight: "throughout the world" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Bellowing is the big, loud sound that an ox makes! Albert meant that one day, the whole world would listen to Thomas. And he was right!
+    cues:
+      - { at: 0, camera: wide, ease: 4, thomas-s: { head: ahead }, stu-1: hands-back }
+      - { at: And he was, thomas-s: stand, stu-2: hands-up }
+
+  - id: ox-q
+    say: "What animal did the students call Thomas? A lion, a mouse, or an ox?"
+    ask:
+      choose:
+        - { text: "A lion", say: "A lion" }
+        - { text: "A mouse", say: "a mouse" }
+        - { text: "An ox", say: "an ox" }
+      answer: 3
+      recap: { say: "What animal did the students call Thomas? A lion, a mouse, or an ox?", q: "What animal did the students call Thomas?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-3
+    say: >-
+      An ox! So Thomas became a great teacher. He wrote a huge book about God, called the Summa. He learned from the Bible, and from the saints before him, like Saint John of Damascus from the East. Some people think that you can't use your mind and believe in God, too. But Thomas knew that God gives us both. And the Church still says,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: So Thomas became, go: study, camera: wide, helper: hands-back }
+      - { at: Some people, helper: think }
+      - { at: But Thomas knew, helper: hold-out }
+
+  - id: quote-3
+    say: "God cannot deny himself, nor can truth ever contradict truth."
+    quote: { cite: "Catechism of the Catholic Church 159", highlight: "truth" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: candle-tap
+    say: >-
+      All truth comes from God! So Thomas kept on writing, even at night. But it's getting dark. Tap the candle to help him see!
+    ask:
+      tap: lamp.candle
+      then: { light: lamp.burn }
+      q: Tap the candle to help him see!
+      hint: 4
+      auto: 1.6
+      hold: 2.6
+      recap:
+        say: "What did Thomas write? A cookbook, a huge book about God, or a book about boats?"
+        q: "What did Thomas write?"
+        choose:
+          - { text: "A cookbook", say: "A cookbook" }
+          - { text: "A huge book about God", say: "a huge book about God" }
+          - { text: "A book about boats", say: "a book about boats" }
+        answer: 2
+        cues: [{ at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }]
+    cues:
+      - { at: 0, camera: desk, ease: 3, helper: stand }
+
+  - id: lead-4
+    say: >-
+      Now he can see! Thomas loved Jesus in the Eucharist. He wrote songs about him, and we still sing them today! One day, in 1273, Thomas was praying in front of a cross. And he heard the voice of Jesus. You have written well of me, Thomas. What reward will you have? Thomas could ask for anything! And he said,
+    voices: { "You have written well of me": jesus, "What reward will you have": jesus }
+    cues:
+      - { at: 0, camera: desk, helper: hands-up }
+      - { at: Thomas loved, go: today, camera: wide }
+      - { at: One day, go: naples, camera: wide }
+      - { at: And he heard, thomas-n: { head: up }, light: cross.glow }
+
+  - id: quote-4
+    say: "None other than Thyself, Lord"
+    voices: { "None other": thomas }
+    quote: { cite: "Saint Thomas Aquinas", highlight: "Thyself" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      That means, only you, Lord! Thomas didn't want gold. He wanted Jesus! The next year, 1274, on a long journey, Thomas got sick, and he died. Now he is with Jesus in heaven.
+    cues:
+      - { at: 0, camera: wide, ease: 4, thomas-n: hold-out }
+      - { at: Now he is, go: heaven, camera: wide, jesus-h: bless }
+
+  - id: true-q
+    say: "True or false? Thomas asked Jesus for lots of gold."
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn from Thomas Aquinas? Which sentence goes on the board? We can love God with our minds. God is tired of questions. Or, smart people never pray?
+    ask:
+      choose:
+        - { text: "We can love God with our minds.", say: "We can love God with our minds" }
+        - { text: "God is tired of questions.", say: "God is tired of questions" }
+        - { text: "Smart people never pray.", say: "smart people never pray" }
+      answer: 1
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: God is, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, ask your biggest question about God, and look for the answer with your family. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: cet, label: "Catholic Encyclopedia: Saint Thomas Aquinas", url: "https://www.newadvent.org/cathen/14663b.htm" }
+  - { id: sum, label: "Saint Thomas Aquinas: Summa Theologiae I, question 2", url: "https://www.newadvent.org/summa/1002.htm" }
+  - { id: ccg, label: "Catechism of the Catholic Church 27 (the desire for God)", url: "https://www.vatican.va/archive/ENG0015/__P9.HTM" }
+  - { id: ccf, label: "Catechism of the Catholic Church 159 (faith and science)", url: "https://www.vatican.va/archive/ENG0015/__PX.HTM" }
+  - { id: cce, label: "Catechism of the Catholic Church 1381 (Saint Thomas's hymn)", url: "https://www.vatican.va/archive/ENG0015/__P41.HTM" }
+
+claims:
+  - says: "At five Thomas was sent to the monks of Monte Cassino, and he often asked his teacher what God is. God made every person to look for him."
+    in: [lead-1, quote-1, explain-1, ask-q]
+    quotes:
+      - { from: cet, cite: "Catholic Encyclopedia", text: "At the age of five, according to the custom of the times" }
+      - { from: ccg, cite: "Catechism 27", text: "The desire for God is written in the human heart, because man is created by God and for God" }
+  - says: "His brothers, soldiers, locked him up for nearly two years; he studied the Scriptures there and was let down in a basket to the Dominicans. Saint Albert defended the quiet student."
+    in: [lead-2, quote-2, explain-2, ox-q]
+    quotes:
+      - { from: cet, cite: "Catholic Encyclopedia", text: "Here he was detained nearly two years" }
+      - { from: cet, cite: "Catholic Encyclopedia", text: "being lowered in a basket into the arms of the Dominicans" }
+      - { from: cet, cite: "Catholic Encyclopedia", text: "his bellowing in doctrine will one day resound throughout the world" }
+    note: "Albert's whole sentence begins: We call this young man a dumb ox. Dumb meant silent; the lesson says quiet."
+  - says: "Thomas wrote the Summa, learned from the saints before him such as John of Damascus, and taught that faith and reason both come from God."
+    in: [lead-3, quote-3, candle-tap, teach, goodbye]
+    quotes:
+      - { from: sum, cite: "Summa Theologiae I, q. 2, a. 1", text: "as Damascene says" }
+      - { from: ccf, cite: "Catechism 159", text: "God cannot deny himself, nor can truth ever contradict truth" }
+    note: "Damascene is Saint John of Damascus. The Catechism's words are from the First Vatican Council, which follows Saint Thomas."
+  - says: "He wrote hymns to Jesus in the Eucharist. At Naples in 1273 he heard Jesus from the crucifix ask what reward he wanted. He died on the way to a council in 1274."
+    in: [lead-4, quote-4, explain-4, true-q]
+    quotes:
+      - { from: cet, cite: "Catholic Encyclopedia", text: "Thou hast written well of me, Thomas; what reward wilt thou have?" }
+      - { from: cet, cite: "Catholic Encyclopedia", text: "None other than Thyself, Lord" }
+      - { from: cce, cite: "Catechism 1381", text: "Godhead here in hiding, whom I do adore" }
+    note: "The Lord's question is said in today's English. Thomas was going to the Council of Lyons; he was about 49."

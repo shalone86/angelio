@@ -17,6 +17,7 @@ voice:
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     cecilia: { speaker: "qwen:mary-magdalene", speed: 0.95 }
     valerian: { speaker: "qwen:saint-lawrence", speed: 1.0 }
+  respell: { "220": two twenty }
 music:
   song: holy-god
   volume: 0.08
@@ -89,7 +90,7 @@ sections:
   # 1. A girl in Rome
   - id: lead-1
     say: >-
-      Long ago, in the city of Rome, there lived a young woman named Cecilia. Her family was rich and important. An old story says that Cecilia had loved Jesus ever since she was little. She promised her whole heart to him!
+      Long ago, around the year 220, in the city of Rome, there lived a young woman named Cecilia. Her family was rich and important. An old story says that Cecilia had loved Jesus ever since she was little. She promised him her whole heart!
     cues:
       - { at: 0, camera: wide, card: none, father: arms-crossed, cecilia: hands-back }
       - { at: An old story, cecilia: pray-standing }

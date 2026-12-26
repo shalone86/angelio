@@ -2740,8 +2740,8 @@
    "dur": 10.506
   },
   "lead-1": {
-   "text": "Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem. Jesus had gone up to heaven, and his friends were waiting. About his mother, the Virgin Mary, the Catechism says",
-   "key": "qwen:history|0.9|Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem. Jesus had gone up to heaven, and his friends were waiting. About his mother, the Virgin Mary, the Catechism says",
+   "text": "Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem, around the year 30. Jesus had gone up to heaven, and his friends were waiting. About his mother, the Virgin Mary, the Catechism says",
+   "key": "qwen:history|0.9|Hello, dear friends! Today we begin the story of the Church, the family of God! It starts in Jerusalem, around the year 30. Jesus had gone up to heaven, and his friends were waiting. About his mother, the Virgin Mary, the Catechism says|{\"30\": \"thirty\"}",
    "words": [
     [
      0.208,
@@ -2819,127 +2819,147 @@
      "God!"
     ],
     [
-     6.39,
-     6.537,
+     6.386,
+     6.542,
      "It"
     ],
     [
-     6.547,
-     6.92,
+     6.552,
+     6.949,
      "starts"
     ],
     [
-     6.944,
-     7.091,
+     6.974,
+     7.13,
      "in"
     ],
     [
-     7.1,
-     7.7,
-     "Jerusalem."
+     7.14,
+     7.777,
+     "Jerusalem,"
     ],
     [
-     8.64,
-     9.044,
+     8.269,
+     8.685,
+     "around"
+    ],
+    [
+     8.712,
+     8.876,
+     "the"
+    ],
+    [
+     8.886,
+     9.113,
+     "year"
+    ],
+    [
+     9.128,
+     9.418,
+     "30."
+    ],
+    [
+     10.329,
+     10.732,
      "Jesus"
     ],
     [
-     9.069,
-     9.289,
+     10.758,
+     10.978,
      "had"
     ],
     [
-     9.303,
-     9.523,
+     10.992,
+     11.212,
      "gone"
     ],
     [
-     9.537,
-     9.696,
+     11.226,
+     11.385,
      "up"
     ],
     [
-     9.706,
-     9.865,
+     11.395,
+     11.554,
      "to"
     ],
     [
-     9.875,
-     10.217,
+     11.564,
+     11.906,
      "heaven,"
     ],
     [
-     10.679,
-     10.859,
+     12.368,
+     12.548,
      "and"
     ],
     [
-     10.871,
-     11.051,
+     12.56,
+     12.74,
      "his"
     ],
     [
-     11.063,
-     11.394,
+     12.752,
+     13.083,
      "friends"
     ],
     [
-     11.415,
-     11.545,
+     13.104,
+     13.234,
      "were"
     ],
     [
-     11.553,
-     11.884,
+     13.242,
+     13.573,
      "waiting."
     ],
     [
-     12.775,
-     13.117,
+     14.464,
+     14.806,
      "About"
     ],
     [
-     13.138,
-     13.358,
+     14.827,
+     15.047,
      "his"
     ],
     [
-     13.372,
-     13.652,
+     15.061,
+     15.341,
      "mother,"
     ],
     [
-     14.157,
-     14.328,
+     15.846,
+     16.017,
      "the"
     ],
     [
-     14.339,
-     14.774,
+     16.028,
+     16.463,
      "Virgin"
     ],
     [
-     14.802,
-     15.105,
+     16.491,
+     16.794,
      "Mary,"
     ],
     [
-     15.479,
-     15.658,
+     17.168,
+     17.347,
      "the"
     ],
     [
-     15.669,
-     16.397,
+     17.358,
+     18.086,
      "Catechism"
     ],
     [
-     16.444,
-     16.691,
+     18.133,
+     18.38,
      "says"
     ]
    ],
-   "dur": 17.197
+   "dur": 18.886
   }
  }
 }
