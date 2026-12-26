@@ -153,10 +153,18 @@
   // ───────── the river is rising ─────────
   /** A bag of sand, tied at one end. 2.5 cm blocks. */
   const bagVox = () => { const v = new Vox(), C1 = ["#cdb888", "#c4ae7c", "#d6c294"]; for (let x = -8; x <= 8; x++) for (let y = 0; y <= 5; y++) for (let z = -5; z <= 5; z++) if ((x / 8.6) ** 4 + ((y - 2.5) / 3.3) ** 4 + (z / 5.5) ** 4 <= 1) v.set(x, y, z, Math.abs(x) === 6 && y > 3 ? "#a8915e" : pick(C1, x >> 1, y >> 1, z >> 1)); v.box(9, 2, -1, 10, 3, 1, "#b8a270"); v.box(9, 1, -2, 9, 4, 2, "#8a6a40"); return v; };
-  PROPS["sandbag"] = (THREE) => { const group = new THREE.Group(), m = bagVox().mesh(THREE, 0.025); m.position.y = -0.07; group.add(m); group.userData.box = new THREE.Vector3(0.44, 0.15, 0.27); group.userData.grip = [0, -0.02, 0.06]; return { group }; };
+  PROPS["sandbag"] = (THREE) => { const group = new THREE.Group(), m = bagVox().mesh(THREE, 0.025); m.position.y = -0.07; group.add(m); group.userData.box = new THREE.Vector3(0.44, 0.15, 0.27); group.userData.grip = [0, -0.02, 0.12]; return { group }; };
   PROPS["sandbag"].vox = bagVox;
   /** The watering can (lent-easter.js) as somebody carries it: the spout out and away from him, never toward his face (his note, Dec 26). */
   if (PROPS["watering-can"]) PROPS["can-in-hand"] = (THREE, o) => { const group = new THREE.Group(), g = PROPS["watering-can"](THREE, o ?? {}).group; g.rotation.y = -2.2; g.position.y = -0.12; group.add(g); group.userData.box = new THREE.Vector3(0.24, 0.24, 0.24); group.userData.grip = [0.03, -0.1, 0.02]; return { group }; };
+  // folded coat and loaf, a little farther from the chest that holds them
+  for (const [name, of, grip] of [["coat-in-hand", "warm-coat", [0, 0, 0.17]], ["loaf-in-hand", "lent-loaf", [0, 0, 0.18]]]) if (PROPS[of]) PROPS[name] = (THREE, o) => { const r = PROPS[of](THREE, o ?? {}); r.group.userData.grip = grip; return r; };
+  /** The Latin wedding with the first two rows of pews cleared, so the guests stand on the floor and not in the wood. */
+  SETS["wedding-guests"] = function (THREE, scene, opts) {
+    const base = SETS["wedding-west"](THREE, scene, opts), row = (x, z) => Math.abs(x) > 0.36 && Math.abs(x) < 2.75 && z > -0.2 && z < 1.95;
+    for (const o of [...scene.children]) if (o.isMesh && o.geometry.type === "BoxGeometry" && row(o.position.x, o.position.z) && o.position.y > 0.05 && o.position.y < 0.95) scene.remove(o);
+    const keep = base.solids.map((q, i) => !(base.solidNames[i] === "a pew" && row(q[0], q[1]))); return { ...base, solids: base.solids.filter((_, i) => keep[i]), solidNames: base.solidNames.filter((_, i) => keep[i]) };
+  };
   /** A village by a river in a storm. Parts: `river.rise` (the water comes up to the top of the bank), `river.wall` (three rows of sandbags, and the water stops
       behind them), `river.boat` (a boat comes to help). The church (`church: west`) stands dry on a hill on the left; walk to `foot`, then to `up-1`…`up-4`. */
   SETS["river-flood"] = function (THREE, scene, opts = {}) {
@@ -164,7 +172,7 @@
     const soft = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }, hill = (x) => soft((-1.9 - x) / 2.4), mid = (x) => -3.7 - Math.max(0, -x - 0.4) * 1.5, H = 1.1, rampY = (x) => H * Math.max(0, Math.min(1, (-1.9 - x) / 2.4));
     for (let i = -110; i < 110; i++) for (let k = -150; k < 55; k++) { const x = (i + 0.5) * S, z = (k + 0.5) * S, d = z - mid(x), lane = x < 4.6 && x > -4.7 && Math.abs(z + 0.25) < 0.75 + hash(i, k) * 0.1;
       let y = Math.abs(d) < 1.75 ? -7 : Math.abs(d) < 1.95 ? -3 : -1; if (d < -1.95) y = 1 + Math.round(Math.min(5, -d - 2) * 0.6); else if (d > 1.95) y = Math.round(rampY(x) / S) - 1;
-      const c = Math.abs(d) < 1.95 ? pick(["#6a553c", "#735d42"], i, k) : lane ? pick(["#b39a70", "#aa9066", "#bca47a"], i >> 1, k >> 1) : pick(["#5c8f4c", "#558646", "#649852", "#5f924e"], i >> 1, k >> 1); for (let q = Math.max(-8, y - 3); q <= y; q++) G.set(i, q, k, q === y ? c : "#6a553c"); if (!lane && Math.abs(d) > 2.1 && hash(i, k, 4) > 0.985) G.set(i, y + 1, k, "#4c7c3e"); }
+      const c = Math.abs(d) < 1.95 ? pick(["#6a553c", "#735d42"], i, k) : lane ? pick(["#b39a70", "#aa9066", "#bca47a"], i >> 1, k >> 1) : pick(["#5c8f4c", "#558646", "#649852", "#5f924e"], i >> 1, k >> 1); for (let q = Math.max(-8, y - 3); q <= y; q++) G.set(i, q, k, q === y ? c : "#6a553c"); if (!lane && !(x < -4 && Math.abs(z) < 0.8) && Math.abs(d) > 2.1 && hash(i, k, 4) > 0.985) G.set(i, y + 1, k, "#4c7c3e"); }
     scene.add(G.mesh(THREE)); const model = (slug, x, y, z, ry, size) => { const vox = opts.models?.[slug]; if (!vox) return null; const { group } = PROPS.model(THREE, { spec: { vox, size, merged: true } }); group.position.set(x, y, z); group.rotation.y = ry; scene.add(group); return group; };
     model(opts.church === "west" ? "lesson-latin-parish" : "church-byzantine", -5.3, H, -2.9, 0.3, 0.085); model("town-house-cottage", 5.7, 0, -0.9, -0.5, 0.115); model("town-house-tall", 1.0, 0.3, -7.6, 0.1, 0.11); model("town-house-corner", 4.9, 0.35, -8.0, -0.15, 0.11);
     for (const [slug, x, y, z, s, r] of [["lesson-fir-tree", -1.6, 0.25, -10.4, 0.05, 0], ["lesson-fir-tree", 8.2, 0.3, -8.2, 0.055, 1], ["lesson-birch-tree", 3.1, 0.3, -10.6, 0.05, 2], ["lesson-fruit-tree", -7.6, H, -1.6, 0.05, 1], ["lesson-fir-tree", -8.4, H, -4.6, 0.05, 2]]) model(slug, x, y, z, r, s);
@@ -179,8 +187,8 @@
     const lamp = new THREE.PointLight("#ffc070", 0.9, 7, 1.3); lamp.position.set(-4.5, H + 1.3, -1.5); scene.add(lamp); B.box(-4.55, H, -1.75, -4.5, H + 1.2, -1.7, "#4a3a2c"); B.box(-4.6, H + 1.2, -1.8, -4.45, H + 1.4, -1.65, "#ffd890"); scene.add(B.mesh(THREE));
     scene.add(new THREE.HemisphereLight("#dbe6f4", "#6a7258", 0.72)); sun(THREE, scene, "#e4ecf8", 0.42, [-3.4, 8, 5.4], [0, 0, -0.8], 8);
     let rise = 0, wall = 0, come = 0;
-    return { marks: { me: mk(0.35, -0.35, 0.1), n: mk(1.5, -0.45, -0.35), k1: mk(-0.75, -0.1, 0.4), k2: mk(-1.45, -0.4, 0.55), heap: mk(2.75, -0.3, -1.0), "wall-1": mk(-0.3, -0.75, 0.5), "wall-2": mk(1.9, -0.8, -0.4), foot: mk(-1.85, -0.1, -1.4), "foot-2": mk(-1.6, 0.4, -1.4), "up-1": mk(-4.0, 0.05, 0.5, H), "up-2": mk(-4.85, -0.15, 0.35, H), "up-3": mk(-3.25, 0.5, 0.3, rampY(-3.25)), "up-4": mk(-5.7, 0.05, 0.3, H), "in-1": mk(4.6, 0.6, -1.2), "in-2": mk(3.0, 0.25, -0.8) },
-      shots: { wide: { pos: [0.2, 2.1, 5.3], look: [0.1, 0.85, -1.6] }, hill: { pos: [-3.7, 2.7, 6.2], look: [-4.3, 1.75, -1.2] }, river: { pos: [0.7, 2.2, 3.9], look: [0.8, 0.45, -2.2] } },
+    return { marks: { me: mk(0.35, -0.35, 0.1), n: mk(1.62, -0.42, -0.35), k1: mk(-0.66, -0.1, 0.4), k2: mk(-1.56, -0.4, 0.55), heap: mk(2.75, -0.3, -1.0), "wall-1": mk(-0.3, -0.75, 0.5), "wall-2": mk(2.8, -0.8, -0.4), foot: mk(-1.8, -0.2, -1.4), "foot-2": mk(-0.9, -0.1, -1.4), "foot-3": mk(0.08, -0.1, -1.4), "up-1": mk(-5.6, 0.05, 0.1, H), "up-2": mk(-6.65, -0.1, 0.25, H), "up-3": mk(-4.42, 0.1, -0.2, H), "up-4": mk(-7.55, 0.05, 0.35, H), "in-1": mk(4.6, 0.6, -1.2), "in-2": mk(3.0, 0.25, -0.8) },
+      shots: { wide: { pos: [0.2, 2.1, 5.3], look: [0.1, 0.85, -1.6] }, hill: { pos: [-5.5, 2.7, 6.0], look: [-5.85, 1.75, -1.2] }, river: { pos: [0.7, 2.2, 3.9], look: [0.8, 0.45, -2.2] } },
       solids: [[1.65, -1.52, 6.4, 0.35, 0.5], [3.55, -0.45, 0.9, 0.6, 0.4], [5.7, -0.9, 2.6, 2.0, 2]], solidNames: ["the sandbags", "the heap of bags", "the house"],
       parts: { "river.rise": { fade: 9, set(v) { rise = v; } }, "river.wall": { fade: 6, set(v) { wall = v; } }, "river.boat": { fade: 6, set(v) { come = v; } } },
       tick(t, idle) {
@@ -291,7 +299,7 @@
   const cut = (vox, at) => { const low = new Vox(), top = new Vox(); for (const [x, y, z, q] of vox.m.values()) (y < at ? low : top).set(x, y, z, q); return [low, top]; };
   const HERMIT = {
     forest: { base: "radonezh-forest", house: ["rus-house", 0.04, -3.75, -2.75, 0.45, 0.42], chapel: ["rus-church", 0.046, 0.95, -4.3, -0.08], plot: [2.75, -1.25, -0.22], hermit: [-0.45, 0.1, 0.35], guests: { g1: mk(1.6, 0.45, -0.8), g2: mk(2.8, 0.4, -0.9), g3: mk(-1.75, 0.45, 0.9) }, wide: { pos: [0.35, 1.9, 5.6], look: [0.35, 1.2, -1.2] }, near: { pos: [0.35, 1.5, 3.9], look: [0.4, 0.75, -0.2] } },
-    cave: { base: "benedict-cave", chapel: ["wayside-shrine", 0.028, 2.75, -0.5, -0.25], plot: [-2.55, 0.35, 0.3], hermit: [-0.35, -0.1, 0.2], guests: { g1: mk(0.9, 0.1, -0.7), g2: mk(2.1, 0.3, -0.9), g3: mk(-1.3, 0.6, 0.9) }, wide: { pos: [0.1, 1.75, 5.2], look: [0.1, 1.3, -1.0] }, near: { pos: [0.1, 1.45, 3.7], look: [0.1, 0.75, -0.3] } },
+    cave: { base: "benedict-cave", chapel: ["wayside-shrine", 0.028, 2.75, -0.5, -0.25], plot: [-2.55, 0.35, 0.3], hermit: [-0.35, -0.1, 0.2], guests: { g1: mk(0.92, 0.3, -0.7), g2: mk(2.1, 0.4, -0.9), g3: mk(-1.3, 0.6, 0.9) }, wide: { pos: [0.1, 1.75, 5.2], look: [0.1, 1.3, -1.0] }, near: { pos: [0.1, 1.45, 3.7], look: [0.1, 0.75, -0.3] } },
     desert: { base: "desert-cells", house: ["desert-cell", 0.056, -3.0, -2.6, 0.4, 0.6], chapel: ["desert-cell", 0.046, 0.95, -4.3, -0.06], plot: [3.3, -1.35, 0], hermit: [-0.5, 0.1, 0.3], guests: { g1: mk(0.8, 0.2, -0.7), g2: mk(2.0, 0.25, -0.9), g3: mk(-1.75, 0.35, 0.9) }, wide: { pos: [0.1, 1.85, 5.6], look: [0.1, 1.1, -1.2] }, near: { pos: [0.1, 1.45, 3.7], look: [0.1, 0.75, -0.3] } },
   };
   for (const [where, H] of Object.entries(HERMIT)) SETS[`hermit-${where}`] = function (THREE, scene, opts = {}) {
