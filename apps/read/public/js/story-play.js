@@ -2,6 +2,7 @@
 // the question is said out loud, three big answers to tap (each with its own 🔊), "Look back at the story" any time.
 // A wrong tap is kind and lets them try again; after two misses the answer shows, with the sentence from the story that tells
 // it when that is easy to find (stories.js clueFor). Stars come from the questions answered right the first time.
+import { hostPic } from "./things.js";
 import * as S from "./kit/store.js";
 import { speak, stop, unmark } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
@@ -56,7 +57,7 @@ export function playStory(app, stage, { route, next }) {
         <button class="icon-btn" data-read title="Say it again" aria-label="Say it again">💬</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
-      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${stage.emoji}</span><p class="say"></p></div>
+      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${hostPic(stage.grade, stage.emoji)}</span><p class="say"></p></div>
       <div class="card board story-board"></div>
     </section>
     <div class="dock"></div>`;

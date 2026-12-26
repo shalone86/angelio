@@ -6,7 +6,7 @@ import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { nextButton, starsFor, showFinish, pick, esc } from "./kit/ui.js";
 import { stop } from "./kit/tts.js";
-import { speak, say, askChoices } from "./aloud.js";
+import { speak, say, askChoices, withHear, wireHear } from "./aloud.js";
 import * as S from "./kit/store.js";
 import { markPunct } from "./marks.js";
 import { hostPic } from "./things.js";
@@ -101,9 +101,10 @@ export function viewSense(app, levelId) {
 
       dock.innerHTML = `
         <div class="choices${q.choices.some((c) => /\s/.test(c)) ? " phrase-choices" : ""}">
-          ${q.choices.map((c) => `<button class="choice-card" data-val="${esc(c)}" aria-label="${esc(plainTitle(c))}">${markPunct(titleHtml(c), q.marks)}</button>`).join("")}
+          ${q.choices.map((c) => withHear(c, `<button class="choice-card" data-val="${esc(c)}" aria-label="${esc(plainTitle(c))}"><span>${markPunct(titleHtml(c), q.marks)}</span></button>`, q)).join("")}
         </div>`;
 
+      wireHear(dock);
       let missed = false, revealed = false;
       await new Promise((resolve) => {
         let qMistakes = 0;

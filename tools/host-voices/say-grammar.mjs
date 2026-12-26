@@ -2,7 +2,7 @@
 // linesOf() → { animal: [sentences] }. The test checks each one is recorded; node tools/host-voices/say-grammar.mjs writes lines-grammar.json for record-app.py.
 import fs from "node:fs";
 const J = (f) => import(new URL(`../../apps/grammar/public/js/${f}`, import.meta.url).href);
-const G = await J("grammar.js"), S = await J("sense.js"), { HOSTS } = await J("things.js"), { spoken } = await J("kit/speech.js"), { splitSentences } = await J("kit/tts.js"), V = await J("kit/vary.js"), { Game, FOLLOWUP_PROMPTS } = await J("game.js"), { aloud } = await J("aloud.js"), { readText } = await J("senseview.js");
+const G = await J("grammar.js"), S = await J("sense.js"), { HOSTS } = await J("things.js"), { spoken } = await J("kit/speech.js"), { splitSentences } = await J("kit/tts.js"), V = await J("kit/vary.js"), { Game, FOLLOWUP_PROMPTS } = await J("game.js"), { aloud, choiceSaid } = await J("aloud.js"), { readText } = await J("senseview.js");
 export const FINISH = ["Wow! Your sticker grew into a giant sticker!", "You did it with no mistakes! You got a giant sticker!", "Perfect! Here's a giant sticker!", "You did it! You got a mini sticker. Play again with no mistakes to make it giant!",
   "Nice work! Here's a mini sticker. No mistakes next time makes it giant!", "You did it! No mistakes!", "You did it!"];
 /** What the voice is given (cleanText in kit/tts.js), sentence by sentence. */
@@ -21,6 +21,10 @@ export function linesOf() {
       const id = JSON.stringify([q.key, q.instruction, q.answer, q.choices]); if (done.has(id)) continue; done.add(id);
       const hint = q.hint || P[q.targetPos]?.hint;
       say(q.instruction, game.readAloudText(q), hint, q.clue && `Find ${q.clue}!`, ...Object.values(q.feedback ?? {})); add(game.readAloudText(q), q.spoken);
+      // The speakers: beside each choice, and on each word tile.
+      if (q.mode !== "proof" && q.subMode !== "proof-meet" || q.dir !== "mark" && q.subMode === "proof-meet") add(...(q.mode === "montessori-intro" ? (q.askType === "name" ? q.choices.map((c) => P[c].name) : []) : (q.choices ?? []).filter((c) => typeof c === "string").map((c) => choiceSaid(c, q))));
+      const tiles = q.mode === "order" ? q.scrambled : q.mode === "punct-end" ? String(q.lead).split(/\s+/) : ["fill-blank", "fragment"].includes(q.subMode) ? String(q.subMode === "fragment" ? q.sentence || q.prompt : q.prompt).split(/\s+/).filter((w) => !w.includes("___")) : [];
+      add(...tiles.map((w) => w.replace(/[.,!?]/g, "")));
       if (q.mode === "analysis") for (const w of q.words) say(`"${w.word.replace(/[.,!?]/g, "")}" is a ${P[w.pos].name}!`);
       if (q.story) { for (const [day, line] of Object.entries(q.story)) add(line.includes("___") ? `${cap(day)} ${line.split("___")[0].trim()}, what word?` : `${cap(day)} ${line}`); add(...q.choices.map(cap)); }
       if (q.mode === "proof") say("Yes, that's the mistake! Now pick the mark that fixes it.", "I'll show you!", "Not that spot. Read it again slowly. You can tap 💬 to hear it!");
@@ -39,6 +43,7 @@ export function linesOf() {
     for (let n = 0; n < 3000; n++) for (const q of S.makeSenseRound(level.id)) { // the rounds are dealt at random: 3,000 of them show every question
       const id = `${q.q}|${q.sentence}|${q.answer}`; if (done.has(id)) continue; done.add(id);
       const meta = P[q.pos];
+      for (const c of q.choices) for (const x of sentences(choiceSaid(c, q))) L.add(x);
       say(readText(q), q.hint || meta?.hint, ...Object.values(q.feedback ?? {}), `Here's the answer: ${q.answer}${/[.?!]$/.test(q.answer) ? "" : "."} ${q.hint ?? ""}`, q.spoken ?? (q.sentence?.includes("_____") ? S.filled(q) : ""));
     }
   }

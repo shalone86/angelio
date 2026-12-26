@@ -2,7 +2,6 @@
 // 1 ten breaks into 10 ones (it moves right). Plain ES modules, no build step (same setup as
 // the articulation and Hablar apps).
 
-import { stickerPic } from "./kit/sticker-pics.js";
 import { INT_PLACES, WORLDS, STAGES, WATCH_KINDS, stageById, stagesOfWorld, makeStage, ROUNDS, countOf, exampleFor, zeroExampleFor, hasZeroDemo, starsFor } from "./math.js";
 import { Game } from "./game.js";
 import { Quick } from "./quick.js";
@@ -10,7 +9,7 @@ import { Meet } from "./meet.js";
 import { viewMat } from "./mat.js";
 import * as B from "./board.js";
 import { speak, stop, clearAutoMute, browserVoices, preload, whenQuiet } from "./kit/tts.js";
-import { stickerBook, wireVoiceToggle } from "./kit/ui.js";
+import { stickerBook, wireVoiceToggle, stickerHtml, STICKERS } from "./kit/ui.js";
 import { health } from "./kit/api.js";
 import { sfx } from "./kit/sound.js";
 import * as S from "./kit/store.js";
@@ -39,22 +38,6 @@ const app = document.getElementById("app");
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
-const STICKERS = ["🦄", "🚀", "🦖", "🌈", "🐙", "🎈", "🦋", "🐢", "🌟", "🐝", "🦕", "🐼", "🐬", "🐶", "🐱", "🐴", "🐑", "🐸",
-  "🦉", "🐞", "🦊", "🐻", "🐧", "🐳", "🦒", "🐘", "🐰", "🦆", "🚂", "🚁", "⛵", "🚒", "🚜", "🎠", "🏰", "🏡", "⛪", "🌳", "🌻",
-  "🍄", "🌷", "⛲", "🧸", "🪁", "🍩", "🍦", "🍉", "🕊️", "👼", "🐟",
-  // From our faith (about one sticker in four): church, cross, rosary, candle, praying hands, bread and
-  // grapes, the Lamb, a bell, a rose for Mary, the star of Bethlehem, the ox and donkey at the manger.
-  "⛪", "✝️", "📿", "🕯️", "🙏", "🍞", "🍇", "🐑", "🔔", "🌹", "🌟", "🐂", "🫏", "👼", "🕊️",
-  // Our own drawings (emoji have no Mary, chalice or Sacred Heart): angelio.org/stickers/art/
-  "art:mary", "art:baby-jesus", "art:sacred-heart", "art:chalice", "art:monstrance", "art:bible", "art:lily",
-  "art:st-joseph", "art:st-francis", "art:guardian-angel", "art:holy-family", "art:rosary", "art:agnus-dei", "art:advent-wreath", "art:loaves-fishes"];
-const ART = { mary: "The Virgin Mary", "baby-jesus": "Baby Jesus", "sacred-heart": "Sacred Heart", chalice: "Chalice", monstrance: "Monstrance", bible: "Holy Bible", lily: "Lily",
-  "st-joseph": "St. Joseph", "st-francis": "St. Francis", "guardian-angel": "Guardian angel", "holy-family": "The Holy Family", rosary: "Rosary", "agnus-dei": "Lamb of God", "advent-wreath": "Advent wreath", "loaves-fishes": "Loaves and fishes" };
-/** A sticker as HTML: an emoji, or one of our drawings ("art:mary"). */
-const stickerHtml = (e) => (String(e).startsWith("art:")
-  ? `<img class="art-sticker" src="https://angelio.org/stickers/art/${esc(e.slice(4))}.svg" alt="${esc(ART[e.slice(4)] ?? "sticker")}" draggable="false">`
-  : stickerPic(e) ? `<img class="art-sticker" src="https://angelio.org/stickers/pics/${stickerPic(e)}.webp" alt="${esc(e)}" draggable="false">` : esc(e));
-
 const starsHtml = (n) => `<span class="stars" aria-label="${n} of 3 stars">${"★".repeat(n)}<span class="off">${"★".repeat(3 - n)}</span></span>`;
 const placeChips = (places, PL = INT_PLACES) => PL.slice(0, places).reverse().map((p, k) => `<span class="chipmini c${places - 1 - k}">${p.letter}</span>`).join("");
 

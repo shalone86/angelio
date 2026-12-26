@@ -67,6 +67,8 @@ function renderSpecVisual(spec, { compact = false, interactivePlot = false } = {
   return parts.join("");
 }
 
+/** A right answer: the praise on screen is the praise that's said. */
+const cheerMsg = (bubble, why) => { const p = praise(); showMsg(bubble, `<b>${esc(p)}</b> ${esc(why)}`, `${p} ${why}`, { doSpeak: isVoiceActive() }); };
 function showMsg(bubble, htmlText, spokenText, { doSpeak = true, force = false } = {}) {
   const sayEl = bubble.querySelector(".say");
   if (sayEl) sayEl.innerHTML = htmlText;
@@ -302,7 +304,7 @@ async function askChoose(stage, dock, bubble, q, ctx) {
           sfx.right();
           btn.classList.add("right");
           dock.querySelectorAll("[data-ans]").forEach((b) => (b.disabled = true));
-          showMsg(bubble, `<b>${esc(praise())}</b> ${esc(q.why)}`, `${praise()} ${q.why}`, { doSpeak: isVoiceActive() });
+          cheerMsg(bubble, q.why);
           resolve();
         } else {
           sfx.oops();
@@ -370,7 +372,7 @@ async function askIntroMatch(stage, dock, bubble, q, ctx) {
             sfx.right();
             btn.classList.add("right");
             stage.querySelectorAll("[data-ans]").forEach((b) => (b.disabled = true));
-            showMsg(bubble, `<b>${esc(praise())}</b> ${esc(q.why)}`, `${praise()} ${q.why}`, { doSpeak: isVoiceActive() });
+            cheerMsg(bubble, q.why);
             resolve();
           } else {
             sfx.oops();
@@ -418,7 +420,7 @@ async function askIntroMatch(stage, dock, bubble, q, ctx) {
             sfx.right();
             btn.classList.add("right");
             dock.querySelectorAll("[data-ans]").forEach((b) => (b.disabled = true));
-            showMsg(bubble, `<b>${esc(praise())}</b> ${esc(q.why)}`, `${praise()} ${q.why}`, { doSpeak: isVoiceActive() });
+            cheerMsg(bubble, q.why);
             resolve();
           } else {
             sfx.oops();
@@ -538,7 +540,7 @@ async function askAlignRuler(stage, dock, bubble, q, ctx) {
           drawStage();
           btn.classList.add("right");
           dock.querySelectorAll("[data-ans]").forEach((b) => (b.disabled = true));
-          showMsg(bubble, `<b>${esc(praise())}</b> ${esc(q.why)}`, `${praise()} ${q.why}`, { doSpeak: isVoiceActive() });
+          cheerMsg(bubble, q.why);
           resolve();
         } else {
           sfx.oops();
@@ -665,7 +667,7 @@ async function askSetClock(stage, dock, bubble, q, ctx) {
         solved = true;
         sfx.right();
         drawClock();
-        showMsg(bubble, `<b>${esc(praise())}</b> ${esc(q.why)}`, `${praise()} ${q.why}`, { doSpeak: isVoiceActive() });
+        cheerMsg(bubble, q.why);
         resolve();
       } else {
         sfx.oops();
@@ -749,7 +751,7 @@ async function askBuildMoney(stage, dock, bubble, q, ctx) {
         solved = true;
         sfx.right();
         drawMoney();
-        showMsg(bubble, `<b>${esc(praise())}</b> ${esc(q.why)}`, `${praise()} ${q.why}`, { doSpeak: isVoiceActive() });
+        cheerMsg(bubble, q.why);
         resolve();
       } else {
         sfx.oops();
@@ -806,7 +808,7 @@ async function askPourJug(stage, dock, bubble, q, ctx) {
         solved = true;
         sfx.right();
         drawJug();
-        showMsg(bubble, `<b>${esc(praise())}</b> ${esc(q.why)}`, `${praise()} ${q.why}`, { doSpeak: isVoiceActive() });
+        cheerMsg(bubble, q.why);
         resolve();
       } else {
         sfx.oops();
@@ -870,7 +872,7 @@ async function askPlotX(stage, dock, bubble, q, ctx) {
         sfx.right();
         drawPlot();
         checkBtn.disabled = true;
-        showMsg(bubble, `<b>${esc(praise())}</b> ${esc(q.why)}`, `${praise()} ${q.why}`, { doSpeak: isVoiceActive() });
+        cheerMsg(bubble, q.why);
         resolve();
       } else {
         sfx.oops();

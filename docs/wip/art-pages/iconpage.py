@@ -1,5 +1,5 @@
 import base64,re,subprocess,os,html
-R=os.getcwd(); OLD='HEAD~1'; out='/private/tmp/claude-501/s/985838834389/scratchpad/pg-icons'; os.makedirs(out,exist_ok=True)
+R=os.getcwd(); OLD='origin/main'; out='/private/tmp/claude-501/s/985838834389/scratchpad/pg-icons'; os.makedirs(out,exist_ok=True)
 P=lambda d:'hub/public/'+(d+'/' if d else '')+'icon.svg' if d in('math','reading','games','stickers') else f'apps/{d}/public/icon.svg'
 def u(d,old): 
     b=subprocess.run(['git','show',OLD+':'+P(d)],capture_output=True).stdout if old else open(P(d),'rb').read(); return 'data:image/svg+xml;base64,'+base64.b64encode(b).decode()

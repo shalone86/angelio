@@ -21,7 +21,8 @@ export function emojiIn(app) {
 }
 const picsOf = (app) => { const used = emojiIn(app); return LINES.filter(([e]) => used.has(e)).map(([e, name, spec]) => [e, ...(OWN[app]?.[e] ?? [name, spec])]); };
 /** For question-list.mjs: { app: { name: spec } }. */
-export const WORD_QUESTIONS = Object.fromEntries(WORD_APPS.map((a) => [a, Object.fromEntries(picsOf(a).map(([, name, spec]) => [name, spec]))]));
+export const WORD_HOSTS = { letters: ["alligator", "koala"], read: ["turtle", "unicorn", "dragon", "flamingo", "whale"], spell: ["clown-fish", "seal", "raccoon", "tiger", "gorilla"], write: ["ladybug", "crab", "peacock", "polar-bear", "crow"] };
+export const WORD_QUESTIONS = Object.fromEntries(WORD_APPS.map((a) => [a, { ...Object.fromEntries(picsOf(a).map(([, name, spec]) => [name, spec])), ...Object.fromEntries(WORD_HOSTS[a].map((x) => [`host-${x}`, `${x}~-28`])) }]));
 
 if (import.meta.url === `file://${process.argv[1]}`) for (const app of WORD_APPS) {
   const pics = picsOf(app), have = new Set(LINES.map(([e]) => e)), f = path.join(ROOT, `apps/${app}/public/js/things.js`), old = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "", mark = "// ---- the rest is written by hand\n";
