@@ -480,7 +480,7 @@ export const SCENES = {
 
   // ═════════ single life ═════════
   single: (L) => ({
-    place: "living-room", shot: "wide", age: "25 years old", marks: { ...SOFA, me: [0.75, -0.45, -0.3], kid: [-2.35, -0.35, 0.7], lady: [2.1, -0.6, -0.8] }, cast: { you: working(L, { mark: "me" }), gm: gran(L, { mark: "seat-l", pose: "sit" }), gp: granddad(L, { mark: "seat-r", pose: "sit" }), kid: who("girl", L.friendFam, "#e88aa8", { mark: "kid" }), n: who("oldwoman", L.otherFam, "#4a7a8a", { mark: "lady" }) }, cues: [{ at: "people", kid: "wave", n: "wave" }, { at: "Who", you: "think" }],
+    place: "living-room", shot: "wide", age: "25 years old", marks: { ...SOFA, me: [0.5, 0.1, -0.2], kid: [-0.9, 0.4, 0.4], lady: [1.75, -0.3, -0.6] }, cast: { you: working(L, { mark: "me" }), gm: gran(L, { mark: "seat-l", pose: "sit" }), gp: granddad(L, { mark: "seat-r", pose: "sit" }), kid: who("girl", L.friendFam, "#e88aa8", { mark: "kid" }), n: who("oldwoman", L.otherFam, "#4a7a8a", { mark: "lady" }) }, cues: [{ at: "people", kid: "wave", n: "wave" }, { at: "Who", you: "think" }],
     say: "This is your life: you aren't married, and so many people love you! Who needs you today?",
     choices: [
       { icon: "👵", text: "Grandma and Grandpa", reply: "You fix their lamp, and you stay for supper. Grandpa tells the same joke again, and you laugh again.", cues: [{ at: 0, you: "wave" }, { at: "Grandpa", gp: { head: "right" } }], page: "You took care of your grandma and grandpa.", to: "goodWork" },
