@@ -123,7 +123,8 @@ sections:
     cues:
       - { at: 0, camera: near, seton-v: hands-back, will-v: stand, c-1: stand, c-2: stand, c-5: stand }
       - { at: She brought help, holds: { basket: seton-v }, seton-v: hold-out }
-      - { at: Then her own, holds: { basket: none }, camera: wide, will-v: { pose: hands-back, sick: true }, seton-v: { pose: hold-wide, eyes: sad }, c-3: { pose: stand, eyes: sad }, c-4: { pose: stand, eyes: sad }, c-5: { pose: stand, eyes: sad } }
+      - { at: Then her own, holds: { basket: none }, camera: wide, will-v: hands-back, seton-v: { pose: hold-wide, eyes: sad }, c-3: { pose: stand, eyes: sad }, c-4: { pose: stand, eyes: sad }, c-5: { pose: stand, eyes: sad } }
+      - { at: got very sick, will-v: { sick: true } }
       - { at: So in the, go: italy, camera: wide, seton-i: hands-back, will-i: hands-back, ann-i: stand }
 
   # 2. Italy

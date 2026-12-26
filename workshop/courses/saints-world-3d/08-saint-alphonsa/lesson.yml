@@ -131,7 +131,8 @@ sections:
       How bright it is! In the name of the Father, and of the Son, and of the Holy Spirit. And everybody prayed with little Anna.
     cues:
       - { at: 0, camera: near, anna-v: hands-up }
-      - { at: In the name, camera: wide, anna-v: pray-standing, gran-v: pray-standing, dad-v: pray-standing, bro-v: pray-standing }
+      - { at: In the name, camera: wide, anna-v: cross, gran-v: cross, dad-v: cross, bro-v: cross }
+      - { at: And everybody prayed, anna-v: pray-standing, gran-v: pray-standing, dad-v: pray-standing, bro-v: pray-standing }
 
   - id: gran-q
     say: "Who taught Anna how to pray? Her grandmother, a big elephant, or a sea captain?"
