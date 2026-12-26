@@ -224,8 +224,9 @@ sections:
       - { at: Her name, rose-g: wave }
       - { at: Rose sewed, rose-g: stand }
       - { at: In the garden, rose-g: point, camera: hut, ease: 4 }
-      - { at: Rose took, camera: wide, ease: 4, rose-g: { walk: by-bench, speed: 0.9, pose: hold-out } }
-      - { at: and she cared, rose-g: hold-out, holds: { tea: rose-g } }
+      - { at: and never bit, rose-g: { walk: by-bench, speed: 1.1, pose: hold-low } }
+      - { at: Rose took, camera: wide, ease: 3, rose-g: hold-low, holds: { tea: rose-g } }
+      - { at: and she cared, sick-g: hold-out }
       - { at: And when, rose-g: pray-standing, holds: { tea: none } }
 
   - id: quote-4
