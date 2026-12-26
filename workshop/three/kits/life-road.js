@@ -12,7 +12,7 @@
 //                           both facing the people, the open book before him. Mark: reader, p1…p4 (the people). Shot: read.
 //   SETS["hermit-forest"], ["hermit-cave"], ["hermit-desert"]   a hermit alone: Radonezh's woods, Benedict's cave, Anthony's desert. Options: `build: true`
 //                           (he builds: parts home.chapel, home.roof, home.garden, each grows as its part goes 0 to 1), `night: true` (dark, stars, wind;
-//                           parts night.lamp, night.visit: a bear, a raven, a lizard). Marks: hermit, abbot, g1…g4 (people who came). Shots: wide, near.
+//                           parts night.lamp, night.visit: a bear, a raven, a lizard). Marks: hermit, g1…g3 (people who came). Shots: wide, near.
 //   PROPS: hermit-garden, night-raven, sand-lizard, gospel-stand, work-bench, canvas-tent, fire-barrel, each with a .vox for the Drawings checklist.
 (function (root) {
   "use strict";
@@ -228,9 +228,9 @@
   /** A model cut in two at a height: the walls, and the roof that comes down on them. */
   const cut = (vox, at) => { const low = new Vox(), top = new Vox(); for (const [x, y, z, q] of vox.m.values()) (y < at ? low : top).set(x, y, z, q); return [low, top]; };
   const HERMIT = {
-    forest: { base: "radonezh-forest", house: ["rus-house", 0.04, -3.75, -2.75, 0.45, 0.42], chapel: ["rus-church", 0.046, 0.95, -4.3, -0.08], plot: [2.75, -1.25, -0.22], hermit: [-0.45, 0.1, 0.35], wide: { pos: [-0.2, 1.9, 5.4], look: [-0.2, 1.2, -1.2] }, near: { pos: [0.35, 1.5, 3.9], look: [0.4, 0.75, -0.2] } },
-    cave: { base: "benedict-cave", chapel: ["wayside-shrine", 0.028, 2.75, -0.5, -0.25], plot: [-2.55, 0.35, 0.3], hermit: [-0.35, -0.1, 0.2], wide: { pos: [0.1, 1.75, 5.2], look: [0.1, 1.3, -1.0] }, near: { pos: [0.1, 1.45, 3.7], look: [0.1, 0.75, -0.3] } },
-    desert: { base: "desert-cells", house: ["desert-cell", 0.056, -3.0, -2.6, 0.4, 0.6], chapel: ["desert-cell", 0.046, 0.95, -4.3, -0.06], plot: [3.3, -1.35, 0], hermit: [-0.5, 0.1, 0.3], wide: { pos: [0.1, 1.85, 5.6], look: [0.1, 1.1, -1.2] }, near: { pos: [0.1, 1.45, 3.7], look: [0.1, 0.75, -0.3] } },
+    forest: { base: "radonezh-forest", house: ["rus-house", 0.04, -3.75, -2.75, 0.45, 0.42], chapel: ["rus-church", 0.046, 0.95, -4.3, -0.08], plot: [2.75, -1.25, -0.22], hermit: [-0.45, 0.1, 0.35], guests: { g1: mk(1.6, 0.45, -0.8), g2: mk(2.8, 0.4, -0.9), g3: mk(-1.75, 0.45, 0.9) }, wide: { pos: [-0.2, 1.9, 5.4], look: [-0.2, 1.2, -1.2] }, near: { pos: [0.35, 1.5, 3.9], look: [0.4, 0.75, -0.2] } },
+    cave: { base: "benedict-cave", chapel: ["wayside-shrine", 0.028, 2.75, -0.5, -0.25], plot: [-2.55, 0.35, 0.3], hermit: [-0.35, -0.1, 0.2], guests: { g1: mk(0.9, 0.1, -0.7), g2: mk(2.1, 0.3, -0.9), g3: mk(-1.3, 0.6, 0.9) }, wide: { pos: [0.1, 1.75, 5.2], look: [0.1, 1.3, -1.0] }, near: { pos: [0.1, 1.45, 3.7], look: [0.1, 0.75, -0.3] } },
+    desert: { base: "desert-cells", house: ["desert-cell", 0.056, -3.0, -2.6, 0.4, 0.6], chapel: ["desert-cell", 0.046, 0.95, -4.3, -0.06], plot: [3.3, -1.35, 0], hermit: [-0.5, 0.1, 0.3], guests: { g1: mk(0.8, 0.2, -0.7), g2: mk(2.0, 0.25, -0.9), g3: mk(-1.75, 0.35, 0.9) }, wide: { pos: [0.1, 1.85, 5.6], look: [0.1, 1.1, -1.2] }, near: { pos: [0.1, 1.45, 3.7], look: [0.1, 0.75, -0.3] } },
   };
   for (const [where, H] of Object.entries(HERMIT)) SETS[`hermit-${where}`] = function (THREE, scene, opts = {}) {
     const base = SETS[H.base](THREE, scene, { ...opts, bare: true }), V = (n) => PROPS[n]?.vox?.(), want = !!opts.build, K = { chapel: want ? 0 : 1, roof: want ? 0 : 1, garden: want ? 0 : 1, lamp: 0, visit: 0 }, parts = {};
@@ -242,14 +242,14 @@
     let night = null; const [hx, hz] = H.hermit;
     if (opts.night) {
       scene.background = new THREE.Color("#141d3c"); scene.fog = new THREE.Fog("#1b2648", 7, 26); const hide = [];
-      scene.traverse((o) => { if (o.isHemisphereLight) { o.color.set("#8ea4e0"); o.groundColor?.set("#2c3656"); o.intensity *= 0.62; } else if (o.isDirectionalLight) { o.color.set("#b4c6ff"); o.intensity *= 0.62; } else if (o.isMesh && (o.material.isShaderMaterial || (o.material.isMeshBasicMaterial && o.geometry.type === "PlaneGeometry"))) hide.push(o); }); hide.forEach((o) => (o.visible = false));
+      scene.traverse((o) => { if (o.isHemisphereLight) { o.color.set("#8ea4e0"); o.groundColor?.set("#3a4670"); o.intensity *= 0.85; } else if (o.isDirectionalLight) { o.color.set("#b4c6ff"); o.intensity *= 0.62; } else if (o.isMesh && (o.material.isShaderMaterial || (o.material.isMeshBasicMaterial && o.geometry.type === "PlaneGeometry"))) hide.push(o); }); hide.forEach((o) => (o.visible = false));
       const M = new THREE.Matrix4(), stars = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 0.09, 0.02), new THREE.MeshBasicMaterial({ color: "#eef4ff", fog: false }), 90); for (let i = 0; i < 90; i++) stars.setMatrixAt(i, M.makeTranslation(-20 + hash(i, 1) * 40, 5 + hash(i, 2) * 10, -21)); stars.userData.ignoreBounds = true; stars.frustumCulled = false; scene.add(stars);
       const leaves = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.02, 0.06), new THREE.MeshLambertMaterial({ color: where === "desert" ? "#c8b080" : "#6f8a5a" }), 46); leaves.frustumCulled = false; leaves.userData.ignoreBounds = true; scene.add(leaves);
       const lamp = new THREE.PointLight("#ffb45a", 0, 7, 1.2); lamp.position.set(hx + 0.45, 0.95, hz + 0.6); scene.add(lamp);
       let who = null; if (where !== "forest") { const g = new THREE.Group(), bird = where === "cave", size = bird ? 0.017 : 0.017; g.add((bird ? ravenVox("body") : lizardVox()).mesh(THREE, size)); const wings = bird ? [1, -1].map((s) => { const w = new THREE.Group(), m = ravenVox("wing").mesh(THREE, size); m.position.set(-0.09, -0.24, 0); w.add(m); w.position.set(s * 0.09, 0.24, 0); w.scale.x = s; g.add(w); return w; }) : []; scene.add(g); who = { g, wings, bird }; }
       night = { M, leaves, lamp, who }; parts["night.lamp"] = { fade: 0.9, set(v) { K.lamp = v; } }; parts["night.visit"] = { fade: where === "forest" ? 5.5 : where === "cave" ? 2.8 : 3.6, set(v) { K.visit = v; if (where === "forest") base.parts["woods.bear"].set(v); } };
     }
-    const spot = { hermit: mk(H.hermit[0], H.hermit[1], H.hermit[2]), abbot: mk(0.62, 0.05, -0.6), g1: mk(0.62, 0.0, -0.9), g2: mk(1.35, 0.35, -1.0), g3: mk(-1.55, 0.35, 0.95), g4: mk(1.95, -0.35, -0.9) };
+    const spot = { hermit: mk(H.hermit[0], H.hermit[1], H.hermit[2]), ...H.guests };
     return { ...base, parts: { ...base.parts, ...parts }, marks: { ...base.marks, ...spot }, shots: { ...base.shots, wide: H.wide, near: H.near },
       solids: [...(base.solids ?? []), [H.plot[0], H.plot[1], 1.75, 0.9, 0.3], [cx, cz, 1.2, 1.0, 1]], solidNames: [...(base.solidNames ?? []), "the kitchen garden", "the chapel"],
       tick(t, idle, dt, cast) {
