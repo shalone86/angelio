@@ -14,7 +14,7 @@ const people = JSON.parse(read("data/which-way/people.json")), places = JSON.par
 
 test("every life ends in Heaven, by every choice, and every scene is reached", () => {
   const seen = new Set();
-  for (const sex of ["boy", "girl"]) for (const rite of ["east", "west"]) for (let seed = 0; seed < 150; seed++) {
+  for (const sex of ["boy", "girl"]) for (const rite of ["east", "west"]) for (let seed = 0; seed < 500; seed++) {
     const L = newLife(seed); L.sex = sex; L.rite = rite; L.at = "bedtime"; let k = seed, n = 0;
     while (!sceneOf(L).end) { const s = sceneOf(L), c = s.choices.filter((x) => !x.stay); seen.add(L.at); k = (k * 48271 + 11) % 2147483647; goOn(L, s, c.length ? c[k % c.length] : null); assert.ok(SCENES[L.at], `${s.id} goes to "${L.at}"`); assert.ok(++n < 150, "goes round in circles"); }
     assert.ok(L.book.length >= 8, "a picture book worth reading"); assert.deepEqual([L.sex, L.rite], [sex, rite]);
@@ -47,6 +47,21 @@ test("the priest's road: nobody marries after ordination, a girl hears why and f
   let popes = 0; for (let roll = 0; roll < 2000; roll++) popes += SCENES.vote({ ...newLife(1), sex: "boy", rite: "west", rank: "cardinal", given: true, roll }).to === "pope"; assert.ok(popes === 100, `${popes} of 2000`);
   const g = { ...newLife(3), sex: "girl", rite: "east", at: "give" }; const ask = SCENES.give(g).choices.find((c) => /priest/.test(c.text)); ask.set(g); assert.equal(ask.to, "whyMen");
   assert.match(SCENES.whyMen(g).say, /the Church can't change it/); assert.ok(SCENES.greatest(g).choices.every((c) => c.to === "give")); assert.ok(!SCENES.give(g).choices.some((c) => /priest/.test(c.text)));
+});
+
+test("monk, nun, sister, hermit, consecrated virgin: time to be sure, no husband or wife after the promises, each in the right clothes", () => {
+  const seen = new Set();
+  for (const { scene: s, life: L } of scenes) {
+    if (!L.vow) { if (["promises", "manyYears", "leadSisters", "hermit", "tuesday"].includes(s.id)) assert.fail(`${s.id} without a promise`); continue; }
+    seen.add(L.vow + (L.hermit ? "-hermit" : "")); assert.ok(!L.married && !L.given && !s.cast.love?.figure.includes("child"), s.id); assert.ok(!["met", "court", "propose", "wedding", "children", "study"].includes(s.id), s.id);
+    assert.equal(L.vow === "monk", L.sex === "boy", s.id); if (L.hermit) assert.ok(["monk", "nun"].includes(L.vow));
+    if (L.vow !== "virgin" && s.cast?.you && s.id !== "yours") assert.match(s.cast.you.figure, /monk|nun/, `${s.id}: ${s.cast.you.figure}`);
+  }
+  assert.deepEqual([...seen].sort(), ["missionary", "monk", "monk-hermit", "nun", "nun-hermit", "sister", "virgin"]);
+  // before any promise there is always a way to take more time, and a way to marriage
+  for (const at of ["bell", "newSister"]) { const c = sceneOf({ ...newLife(2), sex: "girl", rite: "west", calling: at === "bell" ? "nun" : "sister", at }).choices.map((x) => x.to); assert.ok(c.includes("moreTime") && c.includes("met") && c.includes("promises"), at); }
+  // a hermit of the East was a monk or nun first, for many years, and the abbot says yes; in the West the bishop hears the promises
+  const h = (rite) => sceneOf({ ...newLife(2), sex: "boy", rite, calling: "monk", vow: "monk", at: "hermit" }).say; assert.match(h("east"), /monk for many years, so your abbot says yes/); assert.match(h("west"), /promises to the bishop/);
 });
 
 test("the words: two to four buttons, cues on words that are said, short enough to listen to, no plain names left open", () => {
