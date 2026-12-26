@@ -3,6 +3,8 @@
 //   grade 3: Meet linking verbs · action or linking? · short forms: pick the one written right
 // One right answer each, and wrong choices that are clearly wrong. test/more.test.js checks every item.
 
+import { fixedOrder } from "./marks.js";
+
 const L = (s) => s;
 
 // ── Sentence kinds (grade 2) ── commands end with a period only, never "?" or "!".
@@ -161,7 +163,7 @@ export function moreQuestions(stage, seed, avoid, { shuffle, pickRotating, count
       const items = slots(order, (k) => KINDS[k], seed, avoid, pickRotating);
       const instruction = stage.id === "g2-commands-meet" ? "Is it a telling sentence, or a command?" : "What kind of sentence is this?";
       return items.map((it, i) => ({
-        ...base(i, it.key), instruction, prompt: it.text, answer: it.kind, choices: shuffle(kinds, seed + i * 5),
+        ...base(i, it.key), instruction, prompt: it.text, answer: it.kind, choices: fixedOrder(kinds, it.key),
         hint: KIND_HINT[it.kind](it.text), spoken: it.text,
         speakAll: `${instruction} ${it.text} Is it ${join(kinds.map((k) => (k === "Command" ? "a command" : k.toLowerCase())))}?`,
       }));
@@ -169,7 +171,7 @@ export function moreQuestions(stage, seed, avoid, { shuffle, pickRotating, count
     case "g3-linking-meet": {
       const picks = pickRotating(LINK_BE, seed, avoid);
       return picks.slice(0, count).map((it, i) => {
-        const choices = shuffle([it.verb, it.subject, it.last], seed + i * 7);
+        const choices = fixedOrder([it.verb, it.subject, it.last], it.key);
         return { ...base(i, it.key), instruction: "Tap the linking verb:", prompt: it.text, answer: it.verb, choices,
           hint: `"${it.verb}" links "${it.subject}" to "${it.last}". It shows no action.`, spoken: it.text,
           speakAll: `Tap the linking verb. ${it.text} Is it ${join(choices)}?` };
@@ -180,7 +182,7 @@ export function moreQuestions(stage, seed, avoid, { shuffle, pickRotating, count
       const items = slots(order, (k) => LINK_ITEMS.filter((x) => x.answer === k), seed, avoid, pickRotating);
       return items.map((it, i) => ({
         ...base(i, it.key), instruction: "Does the verb show action, or does it link?", prompt: it.text, answer: it.answer,
-        choices: shuffle(["Action verb", "Linking verb"], seed + i * 5), hint: it.hint, spoken: it.text,
+        choices: fixedOrder(["Action verb", "Linking verb"], it.key), hint: it.hint, spoken: it.text,
         speakAll: `Does the verb show action, or does it link? ${it.text} Is it an action verb, or a linking verb?`,
       }));
     }
@@ -188,8 +190,8 @@ export function moreQuestions(stage, seed, avoid, { shuffle, pickRotating, count
       const groups = shuffle(["title", "day", "month", "place", "day"], seed);
       const items = slots(groups, (g) => ABBREVS.filter((a) => a.group === g), seed, avoid, pickRotating);
       return items.map((it, i) => {
-        const others = shuffle(ABBREVS.filter((a) => a.group === it.group && a.word !== it.word).map((a) => a.word), seed + i * 3).slice(0, 2);
-        const choices = shuffle([it.word, ...others], seed + i * 5);
+        const others = fixedOrder(ABBREVS.filter((a) => a.group === it.group && a.word !== it.word).map((a) => a.word), it.short).slice(0, 2);
+        const choices = fixedOrder([it.word, ...others], `${it.short}:order`);
         return { ...base(i, `abbrev-a:${it.short}`), instruction: `What word does "${it.short}" stand for?`, prompt: it.short, answer: it.word, choices,
           hint: `${it.short} is the short form of ${it.word}. It starts the same way, and has a period at the end.`, spoken: `${spell(it.short)} stands for ${it.word}.`,
           speakAll: `What word does ${spell(it.short)}, with a period, stand for? Is it ${join(choices)}?` };
@@ -199,7 +201,7 @@ export function moreQuestions(stage, seed, avoid, { shuffle, pickRotating, count
       const groups = shuffle(["title", "day", "month", "place", "month"], seed);
       const items = slots(groups, (g) => ABBREVS.filter((a) => a.group === g), seed, avoid, pickRotating);
       return items.map((it, i) => {
-        const choices = shuffle([it.short, ...wrongWays(it.short)], seed + i * 5);
+        const choices = fixedOrder([it.short, ...wrongWays(it.short)], it.word);
         return { ...base(i, `abbrev-b:${it.short}`), instruction: `Which is the right short form of "${it.word}"?`, prompt: it.word, answer: it.short, choices,
           hint: `A short form starts with a capital letter and ends with a period: ${it.short}`, spoken: `${it.word}.`,
           speakAll: `Which is the right short form of ${it.word}? Look for a capital letter at the start and a period at the end.` };

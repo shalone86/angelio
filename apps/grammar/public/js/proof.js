@@ -370,26 +370,26 @@ export function meetPool(markIds) {
   return pool;
 }
 
-/** One Meet question, with its 2 or 3 choices (shuffled by the caller's `shuffle`). */
-export function meetQuestion(stage, entry, index, seed, shuffle) {
+/** One Meet question, with its 2 or 3 choices, in the order `mix(list, key)` puts them (marks.js fixedOrder: always the same, so they are one recording). */
+export function meetQuestion(stage, entry, index, mix) {
   const others = (stage.marks ?? MARK_IDS).filter((m) => m !== entry.mark);
-  const wrong = shuffle(others, seed + index * 13).slice(0, 2);
+  const wrong = mix(others, entry.key).slice(0, 2);
   const base = { stageId: stage.id, key: entry.key, mode: "choice", subMode: "proof-meet", index, markId: entry.mark, sayInstruction: true };
   const m = MARKS[entry.mark];
   if (entry.kind === "b") {
-    const choices = shuffle([entry.mark, ...wrong], seed + index);
+    const choices = mix([entry.mark, ...wrong], `${entry.key}:order`);
     return { ...base, dir: "mark", instruction: `Which mark means “${m.does}”?`, answer: entry.mark, choices,
       hint: `${m.say}`, spoken: m.say, speakAll: `Which mark means ${m.does}? Look at the three marks.`,
       feedback: Object.fromEntries(wrong.map((w) => [w, `That one means “${MARKS[w].does}”. Look for the mark that means “${m.does}”.`])) };
   }
-  const choices = shuffle([m.does, ...wrong.map(labelOf)], seed + index);
+  const choices = mix([m.does, ...wrong.map(labelOf)], `${entry.key}:order`);
   const q = { ...base, dir: entry.kind === "c" ? "sentence" : "bare", instruction: entry.kind === "c" ? "Look at the mark in the sentence. What does it tell the writer to do?" : "Look at the mark. What does it tell the writer to do?",
     answer: m.does, choices, hint: m.say, spoken: m.say,
     feedback: Object.fromEntries(wrong.map((w) => [labelOf(w), `Not that one. ${m.say}`])) };
   if (entry.kind === "c") {
     const d = spotOf(entry.item);
     q.words = d.words; q.drawn = { mark: entry.mark, spot: d.draw }; q.sentenceText = entry.item.broken;
-    q.speakAll = `${q.instruction} The sentence says: ${entry.item.broken} ${choices.join(", or ")}?`;
+    q.speakAll = `${q.instruction} The sentence says: ${entry.item.broken.replace(/([^.!?])$/, "$1.")} ${choices.join(", or ")}?`;
   } else q.speakAll = `${q.instruction} ${choices.join(", or ")}?`;
   return q;
 }

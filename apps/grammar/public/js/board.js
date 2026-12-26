@@ -3,7 +3,7 @@
 
 import { PARTS_OF_SPEECH, montessoriSvg } from "./grammar.js";
 import { sfx } from "./kit/sound.js";
-import { speak } from "./kit/tts.js";
+import { speak } from "./aloud.js";
 import * as FX from "./kit/fx.js";
 import { settings } from "./kit/store.js";
 

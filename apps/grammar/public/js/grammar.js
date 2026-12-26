@@ -1,6 +1,6 @@
 import { USAGE_BANKS, USAGE_INSTRUCTIONS, USAGE_INTROS } from "./usage.js";
 import { UPPER_BANKS, UPPER_INTROS, upperQuestion } from "./upper.js";
-import { marksFor } from "./marks.js";
+import { marksFor, fixedOrder } from "./marks.js";
 import { proofIntro, meetPool, meetQuestion, markQuestions } from "./proof.js";
 import { moreQuestions, moreIntro } from "./more.js";
 // Grammar! Curriculum data, Montessori parts of speech, question banks, and generators for Grades 1 to 5
@@ -1465,14 +1465,14 @@ function irregularQuestions(s, seed, avoidKeys) {
     const common = { stageId: s.id, key: v.key, mode: "choice", subMode: "irregular-story", index: idx, emoji: v.emoji, askDay: kind, blankDay: kind === "yesterday" ? "yesterday" : "today",
       spoken: `Yes! Yesterday ${thenLine} ${capFirst(v.base)} becomes ${v.past}!` };
     if (kind === "today") {
-      return { ...common, instruction: IRREG_ASKS.today[(seed + idx) % 3], answer: v.base, choices: shuffle([v.base, v.past, v.s], seed + idx * 5),
+      return { ...common, instruction: IRREG_ASKS.today[(seed + idx) % 3], answer: v.base, choices: fixedOrder([v.base, v.past, v.s], v.key),
         story: { yesterday: thenLine, today: `I ___ ${v.rest}.` },
         readText: `Yesterday I ${v.past} ${v.rest}. Today I, what word?`,
         hint: `Today we say ${v.base}. Yesterday we said ${v.past}!`,
         feedback: { [v.past]: `${capFirst(v.past)}? That is the Yesterday word. Today we say ${v.base}!`, [v.s]: `${capFirst(v.s)}? With I, we say ${v.base}!` },
         spoken: `Yes! Today ${nowLine} Yesterday ${thenLine}` };
     }
-    return { ...common, instruction: IRREG_ASKS.yesterday[(seed + idx) % 3], answer: v.past, trap: v.trap, choices: shuffle([v.past, v.trap, v.base], seed + idx * 5),
+    return { ...common, instruction: IRREG_ASKS.yesterday[(seed + idx) % 3], answer: v.past, trap: v.trap, choices: fixedOrder([v.past, v.trap, v.base], v.key),
       story: { today: nowLine, yesterday: `I ___ ${v.rest}.` },
       readText: `Today I ${v.base} ${v.rest}. Yesterday I, what word?`,
       hint: `${capFirst(v.base)} is a rule-breaker! It does not say ${v.trap}. ${capFirst(v.base)} becomes ${v.past}.`,
@@ -1806,6 +1806,11 @@ function itemKey(item) {
   return String(item.key || item.spoken || item.sentence || item.prompt || item.lead || item.correct || item.text || "");
 }
 
+/** The words of a sentence out of order, always the same way for the same sentence (never already right). */
+function scramble(words, key) {
+  for (let n = 0; ; n++) { const out = fixedOrder(words, `${key}:${n}`); if (out.join(" ") !== words.join(" ")) return out; }
+}
+
 function pickRotating(bank, seed = 1, avoidKeys = []) {
   const avoidSet = new Set(Array.isArray(avoidKeys) ? avoidKeys : []);
   const sh = shuffle(bank, seed);
@@ -1850,7 +1855,7 @@ function buildStage(s, seed, avoidKeys) {
         index: idx,
         instruction: "Drag or tap the words in order to build the sentence!",
         targetWords: q.words,
-        scrambled: shuffle(q.words, seed + idx * 7),
+        scrambled: scramble(q.words, itemKey(q)),
         tags: q.tags,
         spoken: q.spoken,
         hint: `Start with the capital word "${q.words[0]}"!`,
@@ -1964,7 +1969,7 @@ function buildStage(s, seed, avoidKeys) {
         instruction: `Pick the plural word for more than one "${q.singular}":`,
         prompt: q.prompt,
         answer: q.correct,
-        choices: shuffle(q.choices, seed + idx),
+        choices: fixedOrder(q.choices, itemKey(q)),
         hint: q.hint,
         spoken: q.spoken,
       }));
@@ -1997,7 +2002,7 @@ function buildStage(s, seed, avoidKeys) {
         instruction: "Tap the sentence with the commas in the right places:",
         prompt: q.lead,
         answer: q.correct,
-        choices: shuffle(q.choices, seed + idx),
+        choices: fixedOrder(q.choices, itemKey(q)),
         hint: q.hint,
         spoken: q.spoken,
       }));
@@ -2014,7 +2019,7 @@ function buildStage(s, seed, avoidKeys) {
         instruction: s.mode === "commas-intro" ? "Tap the sentence with the comma where the beginning part ends:" : "Tap the sentence with the comma in the right place:",
         prompt: q.lead,
         answer: q.correct,
-        choices: shuffle(q.choices, seed + idx),
+        choices: fixedOrder(q.choices, itemKey(q)),
         hint: q.hint,
         spoken: q.spoken,
       }));
@@ -2033,7 +2038,7 @@ function buildStage(s, seed, avoidKeys) {
         instruction: `Pick the contraction for "${q.full}" to fill the space:`,
         prompt: q.prompt,
         answer: q.correct,
-        choices: shuffle(q.choices, seed + idx),
+        choices: fixedOrder(q.choices, itemKey(q)),
         hint: q.hint,
         spoken: q.spoken,
       }));
@@ -2050,7 +2055,7 @@ function buildStage(s, seed, avoidKeys) {
         instruction: USAGE_INSTRUCTIONS[s.bank] ?? "Pick the word that fits:",
         prompt: q.prompt,
         answer: q.correct,
-        choices: shuffle(q.choices, seed + idx),
+        choices: fixedOrder(q.choices, itemKey(q)),
         hint: q.hint,
         spoken: q.spoken,
       }));
@@ -2058,7 +2063,7 @@ function buildStage(s, seed, avoidKeys) {
 
     case "proof-meet": {
       const sh = pickRotating(meetPool(s.marks), seed, avoidKeys);
-      return sh.map((e, idx) => meetQuestion(s, e, idx, seed, shuffle));
+      return sh.map((e, idx) => meetQuestion(s, e, idx, fixedOrder));
     }
 
     case "more-pick":
@@ -2082,7 +2087,7 @@ function buildStage(s, seed, avoidKeys) {
         instruction: "Pick the past-tense verb to complete the sentence:",
         prompt: q.prompt,
         answer: q.correct,
-        choices: shuffle(q.choices, seed + idx),
+        choices: fixedOrder(q.choices, itemKey(q)),
         hint: q.hint,
         spoken: q.spoken,
       }));
@@ -2101,7 +2106,7 @@ function buildStage(s, seed, avoidKeys) {
         instruction: `Pick the plural word for more than one "${q.singular}":`,
         prompt: q.prompt,
         answer: q.correct,
-        choices: shuffle(q.choices, seed + idx),
+        choices: fixedOrder(q.choices, itemKey(q)),
         hint: q.hint,
         spoken: q.spoken,
       }));
@@ -2136,7 +2141,7 @@ function buildStage(s, seed, avoidKeys) {
         instruction: "Tap the sentence with the correct quotation marks:",
         prompt: q.lead,
         answer: q.correct,
-        choices: shuffle(q.choices, seed + idx),
+        choices: fixedOrder(q.choices, itemKey(q)),
         hint: q.hint,
         spoken: q.spoken,
       }));
@@ -2155,7 +2160,7 @@ function buildStage(s, seed, avoidKeys) {
         instruction: `Pick the possessive noun (${q.owner}) to fill the space:`,
         prompt: q.prompt,
         answer: q.correct,
-        choices: shuffle(q.choices, seed + idx),
+        choices: fixedOrder(q.choices, itemKey(q)),
         hint: q.hint,
         spoken: q.spoken,
       }));
@@ -2173,7 +2178,7 @@ function buildStage(s, seed, avoidKeys) {
         instruction: "Pick the action verb that matches the subject:",
         prompt: q.prompt,
         answer: q.correct,
-        choices: shuffle(q.choices, seed + idx),
+        choices: fixedOrder(q.choices, itemKey(q)),
         hint: q.hint,
         spoken: q.spoken,
       }));
@@ -2192,7 +2197,7 @@ function buildStage(s, seed, avoidKeys) {
         instruction: "Pick the comparing word that fits the sentence:",
         prompt: q.prompt,
         answer: q.correct,
-        choices: shuffle(q.choices, seed + idx),
+        choices: fixedOrder(q.choices, itemKey(q)),
         hint: q.hint,
         spoken: q.spoken,
       }));
@@ -2210,7 +2215,7 @@ function buildStage(s, seed, avoidKeys) {
         instruction: s.mode === "commas-intro" ? "Tap the sentence with the comma where the beginning part ends:" : "Tap the sentence with the comma in the right place:",
         prompt: q.lead,
         answer: q.correct,
-        choices: shuffle(q.choices, seed + idx),
+        choices: fixedOrder(q.choices, itemKey(q)),
         hint: q.hint,
         spoken: q.spoken,
       }));
@@ -2224,8 +2229,8 @@ function buildStage(s, seed, avoidKeys) {
       return sh.map((item, idx) => {
         const { pos, askType } = item;
         const meta = PARTS_OF_SPEECH[pos];
-        const others = shuffle(pool.filter((p) => p !== pos), seed + idx * 13).slice(0, 3);
-        const choices = shuffle([pos, ...others], seed + idx * 17);
+        const others = fixedOrder(pool.filter((p) => p !== pos), item.key).slice(0, 3);
+        const choices = fixedOrder([pos, ...others], `${item.key}:order`);
         const exWord = meta.examples?.[0] || pos;
         const instruction = askType === "symbol"
           ? `Tap the Montessori symbol for ${meta.name} (${meta.desc})!`
@@ -2265,7 +2270,7 @@ function buildStage(s, seed, avoidKeys) {
 
     case "upper": {
       const sh = pickRotating(UPPER_BANKS[s.bank] ?? [], seed, avoidKeys);
-      return sh.map((q, idx) => ({ ...upperQuestion(s.id, s.bank, q, shuffle(q.choices, seed + idx), idx), key: itemKey(q) }));
+      return sh.map((q, idx) => ({ ...upperQuestion(s.id, s.bank, q, fixedOrder(q.choices, itemKey(q)), idx), key: itemKey(q) }));
     }
 
     case "mix": {

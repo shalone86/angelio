@@ -5,7 +5,7 @@
 import { placesFor, digits, lengthOf, fmtNum, fmtProb, tradeWhy, addNPlan, alignLayouts, OPS, count } from "./math.js";
 import { sfx } from "./kit/sound.js";
 import * as B from "./board.js";
-import { leadIn, praise, vary } from "./kit/vary.js";
+import { leadIn, praise, vary } from "./ways.js";
 import { Runner, Abort } from "./runner.js";
 
 const dig = (d, i, cls = "") => `<b class="d c${i} ${cls}">${d}</b>`;
@@ -157,7 +157,7 @@ export class Quick extends Runner {
         ansCell.innerHTML = dig(col.digit, i, "fresh");
         await this.wait(1100);
       } else {
-        await this.say(`${i === 0 ? "" : `${vary("a3-next", ["Next lane!", "Now the", "On to the"])} `}Add the ${this.name(i)}: ${terms.join(" + ")} = ?`);
+        await this.say(`${i === 0 ? "" : `${vary("a3-next", ["Next lane!", "Now this lane!", "On to the next lane!"])} `}Add the ${this.name(i)}! ${terms.join(" + ")} = ?`);
         const len = String(col.sum).length;
         await this.askNumber({
           len, correct: col.sum, place: i, shakeEl: ansCell,
@@ -170,7 +170,7 @@ export class Quick extends Runner {
           const next = this.cell("carry", i + 1);
           if (next) { next.innerHTML = `<b class="d c${i + 1} carried">${col.carryOut}</b>`; B.pop(next, 1.5); }
           sfx.land();
-          await this.say(`${col.sum} ${this.name(i)}! Write ${col.digit}, and trade ${col.carryOut} ${col.carryOut === 1 ? this.one(i + 1) : this.name(i + 1)} to the left ⬅`);
+          await this.say(`${col.sum} ${this.name(i)}! Write ${col.digit}. Trade ${col.carryOut} ${col.carryOut === 1 ? this.one(i + 1) : this.name(i + 1)} to the left ⬅`);
           await this.wait(1700);
         } else await this.wait(500);
       }

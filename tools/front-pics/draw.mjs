@@ -48,7 +48,7 @@ function word(w) {
   // Things come out about as big as each other: the longer of height and width (a little less) is 1, before @size.
   const v = (real ? real : kind === "sign" ? h / 21 : h && kind !== "thing" ? h / box[1] : 1 / Math.max(box[1], box[0] * 0.8, box[2] * 0.62)) * (get("@") ?? 1);
   const turn = get("~") ?? (kind === "thing" ? -24 : kind === "solid" ? -20 : -8), a = Math.abs(turn) / 57.2958;
-  return Array.from({ length: Number(n) }, () => ({ cells, v, up: Boolean(up), eyes: /^((boy|girl)(2|-think|-walk)?|angel(-pray)?)$/.test(what) ? "#2a1a10" : null, hue: get("%") == null ? null : get("%") / 360, ry: turn / 57.2958, lift: kind === "sign" ? Math.min(...cells.map((c) => c[1])) * v : 0, high: box[1] * v, wide: (box[0] * Math.abs(Math.cos(a)) + box[2] * Math.abs(Math.sin(a))) * v }));
+  return Array.from({ length: Number(n) }, () => ({ cells, v, up: Boolean(up), eyes: /^((boy|girl)(2|-think|-walk|-kneel)?|woman|man|angel(-pray)?)$/.test(what) ? "#2a1a10" : null, hue: get("%") == null ? null : get("%") / 360, ry: turn / 57.2958, lift: kind === "sign" ? Math.min(...cells.map((c) => c[1])) * v : 0, high: box[1] * v, wide: (box[0] * Math.abs(Math.cos(a)) + box[2] * Math.abs(Math.sin(a))) * v }));
 }
 /** "a b c" → things standing side by side, a little in front of and behind each other. */
 export function scene(line) {

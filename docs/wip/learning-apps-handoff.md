@@ -94,3 +94,58 @@ Shalone said to work on the next app while Measure and Doubles record. After Gra
 Every emoji in the lessons is a voxel picture or a plain icon (`apps/regroup/public/js/things.js`, 30 pictures). No new pieces: all from his library (rabbit for the kangaroo on the
 number line, `< >` tiles for the crocodile, boots for the shoe, a puzzle piece for the detective). A wrong answer on the rounding number line no longer slides off the card.
 Next: he looks at the private page, then hosts, then voices. Sticker prizes stay emoji.
+
+## Grammar and Regroup hosts (Dec 25, 2026: picks in, recording)
+His picks: penguin = songbird's voice, parrot = duck, deer = lion, wolf = giraffe, swan = elephant; monkey = fox, otter = chick, panda = bear, zebra = cat, dolphin = songbird (copied in tools/host-voices/refs).
+Lines are listed without playing: `node tools/host-voices/say-grammar.mjs` and `say-regroup.mjs` write lines-<app>.json, and each app's test/host-voice.test.js checks every one is recorded (2 tests in each app fail until the recordings are in).
+Grammar: every question keeps its choices in one order (marks.js fixedOrder); lines are said through js/aloud.js (Saint Mary, add E S). Single words a child taps keep the usual voice. Regroup: 3 set rounds, mixed (math.js ROUNDS); js/ways.js.
+Next: when record-app.py is done, `node tools/host-voice.mjs <rec>/<app> <app>` for each, listen check, private voice pages, his OK, then push (hub v147 or later, check main first).
+
+Offered:
+Offered, none used before, men and women equal. Grammar: 1 penguin (man), 2 parrot (woman), 3 deer (man), 4 wolf (woman), 5 swan (woman). Regroup: 1 monkey (man), 2 otter (woman), 3 panda (man), 4 zebra (woman), 5 dolphin (man).
+Voices A and B for each are ones he already chose (`REUSE` in `tools/host-voices/design.py`), all different within an app. The page: `hostpage.py <voices> <out> grammar-regroup`. Picks are saved in its database (`picks`, `notes`).
+
+## Letters, Read, Spell and Write pictures (Dec 25, 2026, on the branch, not live)
+
+He said "Start the pictures". Letters 326, Read 328, Spell 312, Write 177; 158 new voxel pieces in `tools/front-pics/word-things.mjs`, all on the Drawings checklist with a .vox.
+`tools/front-pics/word-pics.txt` has one line per emoji (emoji, picture, spec). After a change: `node tools/front-pics/word-pics.mjs`, then `node tools/front-pics/questions.mjs letters read spell write`. The script writes each app's `things.js` and the list in `sw.js`.
+Private pages (Notes button; Read's stories need the hub, so they don't load there): Letters a01e2872-b58b-4a2a-b66c-a65db15a8854, Read 7a2ec47a-42b2-4ea6-b680-b2b7a28cdeb4, Spell 1d97ea41-74a8-4327-94f0-c1eca5024a63, Write 35b1bdf9-a55d-432c-99ee-937004718ba6.
+Next: his notes, then hosts (no repeats, equal men and women), then voices. The letter sounds stay his own recordings. After these four: one matching set of voxel icons for the homepage and the apps, on a private page first.
+
+He said "The pictures are good" (Dec 25, 2026): the four apps' pictures are OK'd, not yet pushed to main.
+
+## Icons (Dec 25, 2026, on the branch, not live)
+
+"Homepage then hosts." 26 voxel icons: the homepage's five sections (still his feathers with a halo, now voxel), Read Together and all 21 apps. One list draws them all: `PLAYWRIGHT=… node tools/front-pics/icons.mjs [name …]` (`--sheet out.png` to look first). It writes icon.svg, icon-maskable.svg and the PNGs. The main Angelio logo is unchanged.
+Private page, old against new: 8c5288f6-de72-4b0f-b1e8-ae8f53164a53 (`docs/wip/art-pages/iconpage.py`).
+
+## Letters, Read, Spell and Write hosts (Dec 25, 2026: offered, waiting for his picks)
+
+None used before. Letters: PreK alligator (man), K koala (woman). Read: 1 turtle (m), 2 unicorn (w), 3 dragon (m), 4 flamingo (w), 5 whale (w). Spell: 1 clownfish (w), 2 seal (m), 3 raccoon (m), 4 tiger (w), 5 gorilla (m). Write: 1 ladybug (w), 2 crab (m), 3 peacock (m), 4 polar bear (w), 5 crow (w). 8 men, 9 women.
+Choice page: e83471c3-f5ce-49cf-a1da-288346cf960e (`picks`, `notes`); voices in `REUSE`, tools/host-voices/design.py.
+Grammar's recordings are in and its tests pass; Regroup is still recording. The push needs hub v147 or later and Watch v195 or later.
+
+## Grammar and Regroup voices (Dec 25, 2026: recorded and checked, waiting for his ear)
+Every line of all ten hosts was listened to by computer; seven unclear ones were recorded again (`docs/wip/voice-check/`: listen.py, then second.py on what it flags, takes.py and pick.py for new takes). Both apps' tests pass.
+Voice pages: Grammar 4ca8c035-5116-4566-b48f-521566867cfc, Regroup c21a4fa1-7190-441f-99c3-44d23f2b0e08.
+Next: his OK, a message to the lessons chats, then push it all (Grammar and Regroup voices, the four apps' pictures, and the icons if he likes them).
+
+## His notes of Dec 26, 2026 (on the branch, not live)
+"The voices are good" (Grammar and Regroup). Grammar: every grade now hears the whole question and the choices, a speaker sits beside every choice and says it (`withHear`, js/aloud.js), and the praise is said with the answer (`sayRight`, game.js). Choices that sound alike all say the right sentence.
+1,912 new short Grammar lines (choices, word tiles) are being recorded: `record-app.py grammar`. Then listen check, `host-voice.mjs`, tests, and rebuild page 4ca8c035-5116-4566-b48f-521566867cfc.
+Regroup's "wrong sticker": it drew stickers with its own older code, which the private page couldn't load; it uses the kit's now. Measure says the praise it shows.
+Icons: Math, Reading, Watch, Games and Stickers keep the OLD drawn feather icons. Kitchen: cook's hat, knife left, spatula right; Bell Tower: bronze bell; both turned and in blocks big enough to see (he found the first, very fine ones flat). Usher teal and Candles rose: plain two-color backgrounds like the rest (he found glows and three colors too different).
+Hosts picked for the last four apps (voices copied to tools/host-voices/refs, wired in each app, no recordings yet): alligator songbird, koala squirrel-a; turtle beaver, unicorn cat, dragon lion, flamingo giraffe, whale elephant; clown-fish duck, seal songbird, raccoon rabbit-b, tiger giraffe, gorilla bear; ladybug squirrel-a, crab beaver, peacock eagle, polar-bear elephant, crow giraffe.
+Next: line lists for those four (roughly 10,000 lines before feedback lines), record, private voice pages.
+
+He said "Yes! Icons look great!" (Dec 26, 2026): icons OK'd, not yet pushed to main.
+
+Versions: kids catechism 2 takes Watch v195 and hub v147 (Joan of Arc). This branch goes out as Watch v196 and hub v148 or later; check main first.
+
+**He said "Yes, go live" (Dec 26, 2026)** for: Grammar and Regroup voices, the icons, the Measure praise fix, and the pictures and hosts of Letters, Read, Spell and Write (usual voice until recorded), once Grammar's new lines are recorded and checked. Message both lessons chats first.
+
+Release (Dec 26): both lessons chats said go; hub v148, Watch unchanged (v195). Left: wolf and swan recordings, rerun record-app.py grammar (the spelled short forms: "O, C, T, with a period"), new takes of `redo-g.json`'s 20 words, host-voice.mjs, tests, tap-speakers.cjs, push.
+Fixed on the way: the words at, with, every and find looked up the wrong recording in every hosted app (kit/host-voice.js).
+Then: Letters, Read, Spell, Write. Their sentences mix words with his own {{sound}} recordings, so the host must read piece by piece (markedPieces in kit/tts.js), and lessons need set rounds (mixRounds) so the lines can be listed.
+
+He said "Start on the reading voices when that's live" (Dec 26): go straight on to Letters, Read, Spell, Write recordings after the release.

@@ -14,11 +14,14 @@ import { sfx } from "./kit/sound.js";
 import * as S from "./kit/store.js";
 import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { senseIntro } from "./lessons.js";
-import { leadIn } from "./kit/vary.js";
+import { leadIn } from "./ways.js";
+import { ROUNDS } from "./math.js";
+import { hostPic } from "./things.js";
+import { hostReads, mixRounds } from "./host-voice.js";
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 /** Grades 4-5 lines read well aloud: 1/10 is "one tenth", × is "times". */
-const sayable = (t) => String(t).replace(/1\/100\b/g, "one hundredth").replace(/1\/10\b/g, "one tenth")
+export const sayable = (t) => String(t).replace(/1\/100\b/g, "one hundredth").replace(/1\/10\b/g, "one tenth")
   .replace(/ × /g, " times ").replace(/ = /g, " equals ").replace(/ < /g, " is less than ").replace(/ > /g, " is greater than ");
 const SIGN_LABEL = { "<": "is less than", "=": "is equal to", ">": "is greater than" };
 
@@ -84,11 +87,45 @@ function blocksHtml(n, places) {
 
 // ───────── the round ─────────
 
+export const GOOD = ["Yes!", "That's right!", "You got it!", "Great!", "Correct!"];
+/** The hint after a wrong answer. */
+export function hintOf(q) {
+  if (q.hint) return q.hint; // grades 4-5 questions carry their own
+  const P = INT_PLACES;
+  switch (q.type) {
+    case "blocks": return "Not quite. Count the blocks in each lane: each lane is one digit.";
+    case "toExpanded": case "fromExpanded": return "Not quite. Look at each colored part: which place is it in?";
+    case "toWords": case "fromWords": return q.places > 4 ? "Not quite. Say the part before the comma, then thousand, then the rest." : "Not quite. Match the colors: thousands, hundreds, tens, ones.";
+    case "digitIn": return `Not quite. Count places from the right: ones, tens, hundreds, thousands${q.places > 4 ? ", ten-thousands, hundred-thousands" : ""}.`;
+    case "placeOf": return `Not quite. The ones are on the far right. Count places to the left.`;
+    case "valueOf": return `Not quite. A digit in the ${P[q.place].name} place is worth that many ${P[q.place].name}.`;
+  }
+  return "Try again!";
+}
+
+/** What is said once it's answered: "345 = 300 + 40 + 5." (the words in letters are the same sounds, so they're only shown). */
+export const answerVoice = (level, q) => {
+  if (q.explainSay) return q.explainSay;
+  const text = explain(q);
+  if (level.kind) return sayable(text);
+  const m = text.match(/^(\S+) = (.+) = [a-z].*\.$/);
+  return m ? (m[1] === m[2] ? `It's ${m[1]}.` : `${m[1]} = ${m[2]}.`) : text;
+};
+
+/** A set round with its questions by kind, so the rounds can be mixed and every kind still comes as often. */
+export const setRound = (level, n) => { const [first, ...rest] = roundFor(level, n); return [first, ...rest.sort((a, b) => (a.type < b.type ? -1 : a.type > b.type ? 1 : 0))]; };
+/** A lesson: the set rounds mixed, the gentle first question first and the rest in any order. */
+function mixSense(level) {
+  const [first, ...rest] = mixRounds(level.id, ROUNDS, (n) => setRound(level, n));
+  return [first, ...rest.map((q) => [Math.random(), q]).sort((a, b) => a[0] - b[0]).map((x) => x[1])];
+}
+
 export function viewSense(app, id, { finish }) {
   const level = senseLevel(id);
   if (!level) { location.hash = "#/"; return; }
   document.body.classList.add("in-game");
-  const round = roundFor(level, Date.now());
+  hostReads(level.grade); // this grade's animal reads
+  const round = mixSense(level);
   const voiceOf = (text, own) => own ?? (level.kind ? sayable(text) : text); // grades 1-3 say exactly what's shown
   let k = 0, mistakes = 0, alive = true, lastSaid = "";
 
@@ -101,7 +138,7 @@ export function viewSense(app, id, { finish }) {
         <button class="icon-btn toggle" data-voice aria-pressed="${S.settings().readAloud}" title="Read aloud">🔊</button>
       </div>
       <div class="bubble" aria-live="polite">
-        <span class="mascot" aria-hidden="true">${level.emoji}</span>
+        <span class="mascot" aria-hidden="true">${hostPic(level.grade)}</span>
         <p class="say"></p>
         <button class="icon-btn replay" aria-label="Say it again">🔁</button>
       </div>
@@ -154,7 +191,7 @@ export function viewSense(app, id, { finish }) {
       if (tries >= 2) {
         const right = [...app.querySelectorAll(".choice-card")].find((b) => q.choices[+b.dataset.j].value === q.answer);
         correct(right, true);
-      } else say(hint(q), voiceOf(hint(q)));
+      } else say(hintOf(q), voiceOf(hintOf(q)));
     };
   }
 
@@ -169,8 +206,8 @@ export function viewSense(app, id, { finish }) {
     if (circle) { circle.textContent = q.answer; circle.classList.add("filled"); circle.setAttribute("aria-label", SIGN_LABEL[q.answer]); }
     const text = explain(q);
     $(".q-explain").textContent = text;
-    const praise = shown ? "Here's the answer." : pick(["Yes!", "That's right!", "You got it!", "Great!", "Correct!"]);
-    say(`${praise} ${text}`, `${praise} ${voiceOf(text, q.explainSay)}`);
+    const praise = shown ? "Here's the answer." : pick(GOOD);
+    say(`${praise} ${text}`, `${praise} ${answerVoice(level, q)}`);
     app.querySelector(`[data-dot="${k}"]`)?.classList.add(tries > 0 ? "assisted" : "done"); // yellow if it took a mistake
     S.solvedOne();
     dock.innerHTML = `<button class="btn big primary pulse" data-next>${k < round.length - 1 ? "Next ▶" : "Finish 🏁"}</button>`;
@@ -180,20 +217,6 @@ export function viewSense(app, id, { finish }) {
       if (k < round.length) show();
       else finish(level, mistakes, SENSE_LEVELS[SENSE_LEVELS.indexOf(level) + 1]);
     };
-  }
-
-  function hint(q) {
-    if (q.hint) return q.hint; // grades 4-5 questions carry their own
-    const P = INT_PLACES;
-    switch (q.type) {
-      case "blocks": return "Not quite. Count the blocks in each lane: each lane is one digit.";
-      case "toExpanded": case "fromExpanded": return "Not quite. Look at each colored part: which place is it in?";
-      case "toWords": case "fromWords": return q.places > 4 ? "Not quite. Say the part before the comma, then thousand, then the rest." : "Not quite. Match the colors: thousands, hundreds, tens, ones.";
-      case "digitIn": return `Not quite. Count places from the right: ones, tens, hundreds, thousands${q.places > 4 ? ", ten-thousands, hundred-thousands" : ""}.`;
-      case "placeOf": return `Not quite. The ones are on the far right. Count places to the left.`;
-      case "valueOf": return `Not quite. A digit in the ${P[q.place].name} place is worth that many ${P[q.place].name}.`;
-    }
-    return "Try again!";
   }
 
   // "How it works" card first, then the questions. 📖 opens it again over a question (kit/lesson.js).

@@ -45,6 +45,8 @@ Figures: `saint-josaphat-idle`, `camp-man-idle`, `camp-man-beard-idle`, `sister-
 
 ## Sources in "Read the words" (his idea, Dec 26, 2026)
 
+**Status:** live since Dec 26, 2026 (Watch v196); all 102 live 3D lessons have their numbers.
+
 Under every video, "Read the words" shows small numbers after each line and the list of sources at the end: plain names, no links (a kids' site). New lessons get them when they are sent (`refs` from `claims:`). The lessons that are already live: `node scripts/source-numbers.mjs` says what would change, `send` changes the library (after his OK).
 
 ## Knights, Friars and Queens, second three: Nerses the Gracious, Joan of Arc, Sergius of Radonezh (started Dec 25, 2026)

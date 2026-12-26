@@ -2,6 +2,10 @@
 // color and a soft chip (the chip shows where it sits without relying on color), in every choice and
 // in the answer shown afterwards. Kids can see at a glance what changes from one choice to the next.
 
+const hash = (t) => { let h = 0x811c9dc5; for (const c of t) h = Math.imul(h ^ c.codePointAt(0), 0x01000193); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); return (h ^ (h >>> 13)) >>> 0; };
+/** A mixed-up order that is always the same for the same question, so "Is it a dog, a cat, or a hat?" is one recording (host-voice.js). */
+export const fixedOrder = (list, key) => [...list].sort((a, b) => hash(`${key}|${a}`) - hash(`${key}|${b}`));
+
 /** The marks a lesson colors, by level mode (grades 2 and 3) or by bank (grades 4 and 5). */
 export const LESSON_MARKS = {
   "commas-series": ",",
