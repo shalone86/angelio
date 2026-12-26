@@ -76,7 +76,7 @@ stage:
       set: little-stair
       cast:
         ther-s: { body: woman, figure: saint-therese-idle, mark: little, rides: true, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
-        jesus-s: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        jesus-s: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, recolor: { "#f2efe4": "#bcc4d0", "#e6dfcc": "#a4acba" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
       props:
         lift: { kit: light-lift, mark: lift }
     sick:

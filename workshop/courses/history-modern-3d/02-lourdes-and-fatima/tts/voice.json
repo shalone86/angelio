@@ -2515,6 +2515,73 @@
    ],
    "dur": 2.336
   },
+  "explain-4": {
+   "text": "She means Jesus! The Mother of Jesus always leads us to him.",
+   "key": "qwen:history|0.9|She means Jesus! The Mother of Jesus always leads us to him.",
+   "words": [
+    [
+     0.209,
+     0.449,
+     "She"
+    ],
+    [
+     0.464,
+     0.888,
+     "means"
+    ],
+    [
+     0.916,
+     1.524,
+     "Jesus!"
+    ],
+    [
+     2.62,
+     2.792,
+     "The"
+    ],
+    [
+     2.803,
+     3.107,
+     "Mother"
+    ],
+    [
+     3.127,
+     3.299,
+     "of"
+    ],
+    [
+     3.31,
+     3.747,
+     "Jesus"
+    ],
+    [
+     3.775,
+     4.212,
+     "always"
+    ],
+    [
+     4.24,
+     4.544,
+     "leads"
+    ],
+    [
+     4.564,
+     4.736,
+     "us"
+    ],
+    [
+     4.747,
+     4.919,
+     "to"
+    ],
+    [
+     4.93,
+     5.169,
+     "him."
+    ]
+   ],
+   "dur": 5.568
+  },
   "true-q": {
    "text": "True or false? The Virgin Mary always leads us to Jesus.",
    "key": "qwen:history|0.9|True or false? The Virgin Mary always leads us to Jesus.",
@@ -2969,73 +3036,6 @@
     ]
    ],
    "dur": 10.861
-  },
-  "explain-4": {
-   "text": "She means Jesus! The Mother of Jesus always leads us to him.",
-   "key": "qwen:history|0.9|She means Jesus! The Mother of Jesus always leads us to him.",
-   "words": [
-    [
-     0.209,
-     0.449,
-     "She"
-    ],
-    [
-     0.464,
-     0.888,
-     "means"
-    ],
-    [
-     0.916,
-     1.524,
-     "Jesus!"
-    ],
-    [
-     2.62,
-     2.792,
-     "The"
-    ],
-    [
-     2.803,
-     3.107,
-     "Mother"
-    ],
-    [
-     3.127,
-     3.299,
-     "of"
-    ],
-    [
-     3.31,
-     3.747,
-     "Jesus"
-    ],
-    [
-     3.775,
-     4.212,
-     "always"
-    ],
-    [
-     4.24,
-     4.544,
-     "leads"
-    ],
-    [
-     4.564,
-     4.736,
-     "us"
-    ],
-    [
-     4.747,
-     4.919,
-     "to"
-    ],
-    [
-     4.93,
-     5.169,
-     "him."
-    ]
-   ],
-   "dur": 5.568
   }
  }
 }

@@ -472,7 +472,7 @@ videos:
   - {id: history-trent-and-missions, title: "The Council of Trent and the Missionaries", course: history, era: missions, status: done, lesson: history-missions-3d/02-the-council-of-trent-and-the-missionaries, note: "St Francis Xavier. Draft for his review Dec 26, 2026"}
   - {id: history-union-of-brest, title: "The Union of Brest", course: history, era: missions, status: done, lesson: history-missions-3d/03-the-union-of-brest, note: "1596. Draft for his review Dec 26, 2026"}
   - {id: history-martin-and-rose, title: "Saint Martin de Porres and Saint Rose of Lima", course: history, era: missions, status: done, lesson: history-missions-3d/04-saint-martin-de-porres-and-saint-rose-of-lima, note: "Approved by the owner Dec 26, 2026"}
-  - {id: history-kateri, title: "Saint Kateri Tekakwitha", course: history, era: missions, status: todo}
+  - {id: history-kateri, title: "Saint Kateri Tekakwitha", course: history, era: missions, status: done, lesson: history-missions-3d/05-saint-kateri-tekakwitha, note: "Approved by the owner Dec 26, 2026"}
   # · Modern ·
   - {id: history-therese, title: "Saint Thérèse", course: history, era: modern, status: todo}
   - {id: history-lourdes-and-fatima, title: "Lourdes and Fátima", course: history, era: modern, status: todo}
