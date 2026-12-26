@@ -274,7 +274,7 @@ sections:
       choose: ["True", "False"]
       answer: 2
     cues:
-      - { at: 0, camera: answers, grandpa: think, kid: hands-back }
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
 
   - id: teach
     say: >-
