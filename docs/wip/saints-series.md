@@ -177,7 +177,7 @@ Figures: `saint-lwanga-idle`, `king-mwanga-idle`, `saint-alphonsa-idle`, `saint-
 - Lwanga: what else the king wanted of the boys is not said (only a note for grown-ups in the sources). The sources give Kizito's age as 13, 14 or 15, so no number is said. The Anglican martyrs are named.
 - Alphonsa: the burn she gave her own foot is left out. The sources differ on the day of her First Communion, so only the year is said.
 - Seton died at 46 of the same sickness as her husband; not old, and not a martyr.
-- Status: Lwanga is approved (Dec 26, 2026). Alphonsa and Seton: his notes are done, waiting for his second look.
+- Status: Lwanga, Alphonsa and Seton are approved (Dec 26, 2026).
 - Baptism water pours three times, once for each Person, and runs over the head; music notes float when people sing.
 - A speech bubble shows by itself over a speaker only when a visible cast key is the voice name, starts with `<voice>-`, or ends with `-<voice>`. Live lessons still missing it: Elizabeth, Nerses, Sergius, Martin (the townspeople), Dunstan (the king on his horse), Josaphat, Bakhita, Mariam, Carlo.
 
