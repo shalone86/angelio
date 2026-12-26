@@ -170,3 +170,22 @@ Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for 
 - Said: Mariam = "Mairium" (MAIR-ee-uhm), Milan = "Milahn".
 - Animals do what their kind does, never just breathe: dogs stretch, sit, lie down, roll over and run back and forth; cows graze, lie down and stroll; hens peck (`beast` in `three/kits/whole-world-2.js`; its last argument `[x, z]` is the other end of the run).
 - Status: Mariam, Carlo and Charbel are all approved (Dec 26, 2026). Next: Charles Lwanga, Alphonsa, Elizabeth Ann Seton.
+
+## Saints of the Whole World, third three: Charles Lwanga, Alphonsa, Elizabeth Ann Seton (drafted Dec 26, 2026)
+Kit: `three/kits/whole-world-3.js` (`buganda-court`, `buganda-hall`, `namugongo-field`, `namugongo-today`, `kerala-home`, `kerala-church`, `kerala-school`, `alphonsa-room`, `seton-parlor`, `livorno-quay`, `stone-yard`, `seton-school`, `seton-room`, `catholic-school`).
+Figures: `saint-lwanga-idle`, `king-mwanga-idle`, `saint-alphonsa-idle`, `saint-alphonsa-lying`, `saint-seton-idle`, `saint-seton-lying`. Voice: `qwen:little-girl` (Alphonsa at seven).
+- Lwanga: what else the king wanted of the boys is not said (only a note for grown-ups in the sources). The sources give Kizito's age as 13, 14 or 15, so no number is said. The Anglican martyrs are named.
+- Alphonsa: the burn she gave her own foot is left out. The sources differ on the day of her First Communion, so only the year is said.
+- Seton died at 46 of the same sickness as her husband; not old, and not a martyr.
+- Status: Lwanga, Alphonsa and Seton are approved (Dec 26, 2026).
+- Baptism water pours three times, once for each Person, and runs over the head; music notes float when people sing.
+- A speech bubble shows by itself over a speaker only when a visible cast key is the voice name, starts with `<voice>-`, or ends with `-<voice>`. Live lessons still missing it: Elizabeth, Nerses, Sergius, Martin (the townspeople), Dunstan (the king on his horse), Josaphat, Bakhita, Mariam, Carlo.
+
+## Saints of the Whole World, last three: Rafqa, Gianna Molla, Ignatius Maloyan (drafted Dec 26, 2026)
+Kit: `three/kits/whole-world-4.js`. Figures: `saint-rafqa-*`, `saint-gianna-*`, `saint-maloyan-idle`.
+- Maloyan: the lesson says plainly and gently that he was shot; the Armenian Genocide is named only in the note for grown-ups.
+- Status: drafts, waiting for his review. After these: the parties for Teachers and Knights and for the Whole World, each with its own new song.
+
+### To do: sick people look sick (told by Kids Catechism 1, Dec 26, 2026)
+He picked "Dizzy" (green face, sleepy eyes, a green swirl). `sick: true` on a cast entry or a cue; it fades on `heal: true` or `sick: false`; normal eyes, not sad ones. It is in core.js on `claude/middle-next` (fc39b9809). **Wait until that is on main**, then add it to: saints 05 Martha (Lazarus); knights 01 Clare, 03 Elizabeth, 04 Nerses; martyrs 03 Lucy (her mother); teachers 01 Brigid, 02 Macrina, 04 Chrysostom; world 04 Mariam, 05 Carlo, 06 Charbel, and the drafts 08 Alphonsa and 09 Seton (William and Mother Seton).
+Also: doors taller than grown-ups, glass in windows, ropes tied at both ends, a glow never shares a plane with cloth. Don't edit the fishing boat in `places-bible.js`.
