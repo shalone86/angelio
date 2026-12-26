@@ -1,7 +1,7 @@
 # The Middle Ages, lesson 8 (Dec 2026). Home base is Grandpa's study. It cuts away to Monte Cassino, the tower where his brothers locked him in, the castle wall by night, Albert's school, his study, a chapel in Naples, heaven, and a church today. Computer voices.
 title: "Saint Thomas Aquinas"
 slug: saint-thomas-aquinas
-status: draft
+status: reviewed
 course: history-middle-3d
 number: 8
 excerpt: >-
@@ -29,7 +29,7 @@ thumb:
   lower: 20
   hero:
     - { kit: study-window, scale: 1.0, pos: [0, -0.3, -1.2] }
-    - { figure: monk-white-idle, size: 1.75, pos: [0.6, -0.12, 0.1], face: -0.25, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+    - { figure: monk-white-idle, tonsure: crown, size: 1.75, pos: [0.6, -0.12, 0.1], face: -0.25, pose: pray-standing, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
     - { kit: thumb-halo, v: 0.22, pos: [0.6, -0.12, 0.1], face: -0.1 }
     - { kit: gold-monstrance, scale: 2.3, pos: [-0.75, -0.12, 0.2], face: 0.2 }
 
@@ -47,42 +47,42 @@ stage:
       set: monte-cassino
       cast:
         thomas-b: { body: child, figure: child-idle, mark: benedict, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", shirt: "#d8c8a0", shoes: "#3a2a20" } }
-        abbot: { body: man, figure: monk-black-idle, mark: m1, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
-        mon-1: { body: man, figure: monk-black-idle, mark: g1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
-        mon-2: { body: man, figure: monk-black-idle, mark: g2, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
-        mon-3: { body: man, figure: monk-black-idle, mark: baker, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060" } }
+        abbot: { body: man, figure: monk-black-idle, tonsure: crown, mark: m1, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+        mon-1: { body: man, figure: monk-black-idle, tonsure: crown, mark: g1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        mon-2: { body: man, figure: monk-black-idle, tonsure: crown, mark: g2, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        mon-3: { body: man, figure: monk-black-idle, tonsure: crown, mark: baker, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060" } }
     tower:
       set: aquino-tower
       cast:
-        thomas-t: { body: man, figure: monk-white-idle, mark: thomas, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        thomas-t: { body: man, figure: monk-white-idle, tonsure: crown, mark: thomas, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
         bro-1: { body: man, figure: aquino-knight-armed-idle, mark: b1, gear: [war-spear], look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
         bro-2: { body: man, figure: aquino-knight-blue-idle, mark: b2, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
         sis-t: { body: woman, figure: woman-idle, mark: sis, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#4f8a6a", belt: "#3a2820", shoes: "#2e2420" } }
     castle:
       set: aquino-castle
       cast:
-        thomas-w: { body: man, figure: monk-white-idle, mark: basket, rides: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
-        res-1: { body: man, figure: monk-white-idle, mark: r1, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
-        res-2: { body: man, figure: monk-white-idle, mark: r2, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        thomas-w: { body: man, figure: monk-white-idle, tonsure: crown, mark: basket, rides: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        res-1: { body: man, figure: monk-white-idle, tonsure: crown, mark: r1, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
+        res-2: { body: man, figure: monk-white-idle, tonsure: crown, mark: r2, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
     school:
       set: albert-school
       cast:
-        albert: { body: man, figure: monk-white-idle, mark: albert, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
-        thomas-s: { body: man, figure: monk-white-idle, mark: thomas, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
-        stu-1: { body: man, figure: monk-white-idle, mark: s1, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
-        stu-2: { body: man, figure: monk-white-idle, mark: s2, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#e0b48c" } }
-        stu-3: { body: man, figure: monk-white-idle, mark: s3, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        albert: { body: man, figure: monk-white-idle, tonsure: crown, mark: albert, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+        thomas-s: { body: man, figure: monk-white-idle, tonsure: crown, mark: thomas, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        stu-1: { body: man, figure: monk-white-idle, tonsure: crown, mark: s1, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
+        stu-2: { body: man, figure: monk-white-idle, tonsure: crown, mark: s2, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#e0b48c" } }
+        stu-3: { body: man, figure: monk-white-idle, tonsure: crown, mark: s3, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
     study:
       set: thomas-study
       cast:
-        thomas-d: { body: man, figure: monk-white-writing, mark: desk, bob: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
-        helper: { body: man, figure: monk-white-idle, mark: helper, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        thomas-d: { body: man, figure: monk-white-writing, tonsure: crown, mark: desk, bob: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        helper: { body: man, figure: monk-white-idle, tonsure: crown, mark: helper, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
       props:
         lamp: { kit: desk-candle, mark: lamp }
     today:
       set: friars-adoration
       cast:
-        fr-t: { body: man, figure: monk-white-idle, mark: friar, pose: pray-standing, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060" } }
+        fr-t: { body: man, figure: monk-white-idle, tonsure: crown, mark: friar, pose: pray-standing, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060" } }
         ad-1: { body: child-girl, figure: child-girl-idle, mark: k1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#c8503a", shoes: "#3a2a20" } }
         ad-2: { body: child, figure: child-idle, mark: k2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#3f7ab0", shoes: "#3a2a20" } }
         ad-3: { body: woman, figure: woman-idle, mark: mom, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#3f8a6a", belt: "#3a2820", shoes: "#2e2420" } }
@@ -90,16 +90,16 @@ stage:
     naples:
       set: naples-chapel
       cast:
-        thomas-n: { body: man, figure: monk-white-idle, mark: thomas, pose: pray-standing, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        thomas-n: { body: man, figure: monk-white-idle, tonsure: crown, mark: thomas, pose: pray-standing, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
     heaven:
       set: martyrs-heaven
       cast:
         jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        thomas-h: { body: man, figure: monk-white-idle, mark: martyr, halo: add, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        thomas-h: { body: man, figure: monk-white-idle, tonsure: crown, mark: martyr, halo: add, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        dominic-h: { body: man, figure: monk-white-idle, mark: h1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
-        francis-h: { body: man, figure: saint-francis-idle, mark: h3, pose: pray-standing, halo: add, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878" } }
+        dominic-h: { body: man, figure: monk-white-idle, tonsure: crown, mark: h1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        francis-h: { body: man, figure: saint-francis-idle, tonsure: crown, mark: h3, pose: pray-standing, halo: add, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878" } }
 
 sections:
   - id: title

@@ -14,13 +14,22 @@ export const TONSURES = {
 const lc = (c) => String(c).toLowerCase();
 /** One frame, with the style's hair. `look`: the figure's { hair, skin, eyes } as painted. Unknown style, or no eyes to be seen: the frame as it is. */
 export function tonsure(frame, style, look) {
-  const hair = lc(look.hair), eyes = frame.filter((c) => lc(c[3]) === lc(look.eyes));
+  const eyes = frame.filter((c) => lc(c[3]) === lc(look.eyes));
   if (!TONSURES[style] || style === 'today' || eyes.length < 2) return frame;
   const ex = eyes.map((c) => c[0]), mx = (Math.min(...ex) + Math.max(...ex)) / 2, ey = Math.max(...eyes.map((c) => c[1])), fz = Math.max(...eyes.map((c) => c[2]));
+  const ez = Math.min(...eyes.map((c) => c[2]));
+  if (ez === fz) {                                                  // he lies on his back: the crown is the far end of his head, under the fringe
+    const hairs = frame.filter((c) => lc(c[3]) === lc(look.hair)), end = Math.min(...hairs.map((c) => c[2])), up = Math.max(...hairs.map((c) => c[1]));
+    return frame.map((c) => (hairs.includes(c) && c[2] === end && c[1] < up && Math.abs(c[0] - mx) < 2 ? [c[0], c[1], c[2], look.skin, ...c.slice(4)] : c));
+  }
   const at = (c) => [c[0] - mx, c[1] - ey, fz - c[2]];               // from the middle of the face: across -2…2, up from the eyes, back from the face 0…3
+  // his hair as painted: the commonest color on top of his head (Benedict's gray isn't the look's hair, that is his beard)
+  const count = {};
+  for (const c of frame) { const [x, u, d] = at(c), k = lc(c[3]); if (u >= 1 && Math.abs(x) <= 2 && d >= 0 && d <= 3 && k !== lc(look.skin)) count[k] = (count[k] ?? 0) + 1; }
+  const hair = Object.entries(count).sort((a, b) => b[1] - a[1])[0]?.[0] ?? lc(look.hair);
   const out = frame.filter((c) => { const [, u] = at(c); return !(u >= 1 && (lc(c[3]) === hair || lc(c[3]) === lc(look.skin))); });
   const have = new Set(out.map((c) => at(c).join())), put = (x, u, d, c) => { const k = [x, u, d].join(); if (!have.has(k)) { have.add(k); out.push([x + mx, ey + u, fz - d, c]); } };
-  const each = (x0, x1, d0, d1, f) => { for (let x = x0; x <= x1; x++) for (let d = d0; d <= d1; d++) f(x, d); }, H = look.hair, K = look.skin;
+  const each = (x0, x1, d0, d1, f) => { for (let x = x0; x <= x1; x++) for (let d = d0; d <= d1; d++) f(x, d); }, H = hair, K = look.skin;
   const ring = (u, front) => each(-2, 2, 0, 3, (x, d) => put(x, u, d, x === -2 || x === 2 || d === 3 || (d === 0 && front) ? H : K));
   const dome = (u) => each(-1, 1, 1, 2, (x, d) => put(x, u, d, K));
   if (style === 'band') { ring(1, false); ring(2, true); dome(3); }

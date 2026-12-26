@@ -13,7 +13,7 @@ kicker: The Middle Ages · Lesson 6
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Byzantine: Bizenteen, Athenagoras: Athenagorus, Hagia: Hahgya }
+  respell: { Byzantine: Bizenteen, Athenagoras: Athenagorus, Hagia: Hahgya, "1204": twelve oh four }
   cast:
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
 music:
@@ -169,7 +169,7 @@ sections:
 
   - id: explain-2
     say: >-
-      Both sides! After that, they drifted farther and farther apart. It was like a big family that stops talking. And that is very sad.
+      Both sides! After that, they drifted farther and farther apart. It was like a big family that stops talking. Then, in the year 1204, an army of crusaders from the West attacked Constantinople! That was very wrong, and it hurt the East for a long, long time.
     cues:
       - { at: 0, camera: wide, ease: 4, patriarch: { pose: stand, eyes: sad }, cardinal: { eyes: sad }, priest-1: { eyes: sad } }
 
@@ -291,6 +291,7 @@ sections:
       - { at: See you, grandpa: wave, s1: wave, kid: wave }
 
 sources:
+  - { id: cple, label: "Catholic Encyclopedia: Constantinople", url: "https://www.newadvent.org/cathen/04301a.htm" }
   - { id: uus, label: "Pope Saint John Paul II: Ut Unum Sint", url: "https://www.vatican.va/content/john-paul-ii/en/encyclicals/documents/hf_jp-ii_enc_25051995_ut-unum-sint.html" }
   - { id: ccc, label: "Catechism of the Catholic Church (wounds to unity)", url: "https://www.vatican.va/archive/ENG0015/__P29.HTM" }
   - { id: joint, label: "Joint Catholic-Orthodox Declaration, December 7, 1965", url: "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html" }
@@ -302,6 +303,10 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
+  - says: "In 1204 crusaders from the West took Constantinople and plundered it."
+    in: [explain-2]
+    quotes:
+      - { from: cple, cite: "Catholic Encyclopedia, Constantinople", text: "the crusaders began a second siege" }
   - says: "The Church has two lungs, the East and the West, with different languages and ways of praying."
     in: [lead-1, quote-1, explain-1, lungs-q]
     quotes:

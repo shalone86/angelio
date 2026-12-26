@@ -15,6 +15,7 @@ kicker: The Early Church · Lesson 2
 voice:
   speaker: "qwen:history"
   speed: 0.9
+  respell: { "64": sixty four }
 music:
   song: holy-god
   volume: 0.08
@@ -232,7 +233,7 @@ sections:
   # 4. Rome
   - id: lead-4
     say: >-
-      In the Bible! In the end, both Peter and Paul came to the great city of Rome. The emperor Nero was cruel to Christians.
+      In the Bible! In the end, both Peter and Paul came to the great city of Rome. In the year 64, a great fire burned the city. The emperor Nero blamed the Christians, and he was very cruel to them.
       But Peter and Paul loved Jesus more than anything, and they gave their lives for him. Christians have told this since the earliest days. Now they are with Jesus in heaven!
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: hands-back }
@@ -315,6 +316,7 @@ sections:
       - { at: See you, grandpa: wave, s1: wave, kid: wave }
 
 sources:
+  - { id: nero, label: "Catholic Encyclopedia: Nero", url: "https://www.newadvent.org/cathen/10752c.htm" }
   - { id: pope, label: "Catechism of the Catholic Church (Peter and the Pope)", url: "https://www.vatican.va/archive/ENG0015/__P2A.HTM" }
   - { id: son, label: "Catechism of the Catholic Church (Jesus, the Son of God)", url: "https://www.vatican.va/archive/ENG0015/__P1G.HTM" }
   - { id: kingdom, label: "Catechism of the Catholic Church (the kingdom of God)", url: "https://www.vatican.va/archive/ENG0015/__P1L.HTM" }
@@ -327,6 +329,11 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
+  - says: "In the year 64 a great fire burned Rome, and the Christians were blamed for it."
+    in: [lead-4]
+    quotes:
+      - { from: nero, cite: "Catholic Encyclopedia, Nero", text: "declared that the Christians had set Rome on fire" }
+    note: "The encyclopedia dates the fire to A.D. 64."
   - says: Jesus called Peter the fisherman, named him the rock, and gave him the keys of the kingdom of heaven. Peter told great crowds about the risen Jesus.
     in: [lead-1, quote-1, explain-1, peter-q]
     quotes:

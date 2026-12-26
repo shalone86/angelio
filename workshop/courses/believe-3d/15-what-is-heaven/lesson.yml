@@ -54,7 +54,7 @@ stage:
         p9: { body: man, figure: old-man-idle, mark: b-r1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#b07a4a", shirt: "#5a9a5a", belt: "#e8d8b0", shoes: "#6a4a30" } }
         p10: { body: woman, figure: woman-idle, mark: b-r2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e8a83a", belt: "#e8d8b0", shoes: "#6a4a30" } }
         mary-c: { body: woman, figure: mary-idle, mark: c-l1, poses: { kneel: mary-pray }, pose: pray, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
-        francis-c: { body: man, figure: saint-francis-idle, mark: c-l2, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        francis-c: { body: man, figure: saint-francis-idle, tonsure: crown, mark: c-l2, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
         joseph-c: { body: man-beard, figure: joseph-idle, mark: c-r1, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
         perpetua-c: { body: woman, figure: saint-perpetua-idle, mark: c-r2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
         ang-gl: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
@@ -72,7 +72,7 @@ stage:
         macrina-s: { body: woman, figure: saint-macrina-idle, mark: f6, pose: pray-standing, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
         chrysostom-s: { body: man-beard, figure: saint-chrysostom-idle, mark: m1, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
         therese-s: { body: woman, figure: saint-therese-idle, mark: m2, pose: pray-standing, halo: add, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
-        francis-s: { body: man, figure: saint-francis-idle, mark: m3, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        francis-s: { body: man, figure: saint-francis-idle, tonsure: crown, mark: m3, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
         olga-s: { body: woman, figure: saint-olga-idle, mark: m4, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
         vladimir-s: { body: man-beard, figure: saint-vladimir-idle, mark: k1, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
         perpetua-s: { body: woman, figure: saint-perpetua-idle, mark: k2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
