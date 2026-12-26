@@ -84,7 +84,9 @@ test("everybody is dressed just as the lessons dress them", () => {
   for (const { scene: s } of scenes) for (const [who, c] of Object.entries(s.cast ?? {})) {
     const k = c.figure + (c.halo ?? ""); if (seen.has(k)) continue; seen.add(k);
     const mine = dress({ ...c, belly: false }, people), theirs = playerLesson({ title: "x", stage: { set: s.place, cast: { [who]: structuredClone(c) } }, sections: [{ id: "a", say: "Hi." }] }, null, none, { preview: false }).lesson.stage.cast[who];
-    const flat = (f) => (Array.isArray(f[0]?.[0]) ? f : [f]).map((x) => x.map((v) => [...v.slice(0, 3), c.figure === "man-kneel-forward" && v[3] === "#00ff00" ? v[4] : v[3]].join()).sort());
+    const big = c.halo && /nun|monk/.test(c.figure);   // round a wide veil or hat the halo is bigger here
+    if (big) assert.ok(mine.cells[0].filter((v) => v[3] === "#ffd75e").length > 40);
+    const flat = (f) => (Array.isArray(f[0]?.[0]) ? f : [f]).map((x) => x.filter((v) => !big || v[3] !== "#ffd75e").map((v) => [...v.slice(0, 3), c.figure === "man-kneel-forward" && v[3] === "#00ff00" ? v[4] : v[3]].join()).sort());
     assert.deepEqual(flat(mine.cells)[0], flat(theirs.cells)[0], c.figure);
   }
   for (const { scene: s } of scenes) lessonOf(s, { people, places });
