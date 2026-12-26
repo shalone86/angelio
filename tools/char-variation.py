@@ -3713,7 +3713,8 @@ def princess_anna():
     return h, k, p, put_hat([[(x, y, z, "#6b35a0" if c == DRESS else GOLD if c == BELT else "#4a2478" if c == SHOES else c) for x, y, z, c in f] for f in fs], "crown-blue")
 
 
-MAKERS.update({"rastislav-idle": rastislav, "princess-anna-idle": princess_anna, "monk-orthodox-lying": lambda: lying(lambda: monk(*MONKS["monk-orthodox-idle"]))})
+MAKERS.update({"rastislav-idle": rastislav, "princess-anna-idle": princess_anna, "monk-orthodox-lying": lambda: lying(lambda: monk(*MONKS["monk-orthodox-idle"])),
+               "monk-white-lying": lambda: lying(lambda: monk(*MONKS["monk-white-idle"]))})   # Saint Dominic, sick in his bed
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all

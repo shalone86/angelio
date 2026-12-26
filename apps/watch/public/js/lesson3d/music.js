@@ -317,6 +317,28 @@
         { m: "G4 3", c: "G 3" },
       ],
     },
+    "be-thou-my-vision-irish": {
+      title: "Be Thou My Vision", style: "Irish Waltz", vibe: "Merry 116 BPM · tin whistle, harp and hand drum (the party of The Middle Ages)",
+      bpm: 116, beats: 3, key: "D", lead: "whistle", accent: "harp", keys: "harp", bass: "bassGuitar", drums: "bodhran", reverb: "room", swing: 0.06,
+      bars: [   // Slane, the old Irish tune printed by P. W. Joyce in 1909; the notes as in the Open Hymnal and the settings on The Session, in D
+        { m: "D4 1, D4 1, E4 .5, D4 .5", c: "D 3" },
+        { m: "B3 1, A3 1, A3 .5, B3 .5", c: "G 2, D 1" },
+        { m: "D4 1, D4 1, E4 1", c: "D 2, A 1" },
+        { m: "F#4 3", c: "D 3" },
+        { m: "E4 1, E4 1, E4 1", c: "A 3" },
+        { m: "E4 1, F#4 1, A4 1", c: "A 2, D 1" },
+        { m: "B4 1, A4 1, F#4 1", c: "G 2, D 1" },
+        { m: "A4 3", c: "A 3" },
+        { m: "B4 1, B4 .5, C#5 .5, D5 .5, C#5 .5", c: "Bm 3" },
+        { m: "B4 1, A4 1, F#4 1", c: "G 2, D 1" },
+        { m: "A4 1, D4 1, C#4 1", c: "D 2, A 1" },
+        { m: "B3 2, A3 1", c: "G 2, A 1" },
+        { m: "D4 1, F#4 1, A4 1", c: "D 3" },
+        { m: "B4 .5, A4 .5, F#4 1, D4 .5, F#4 .5", c: "Bm 3" },
+        { m: "E4 1, D4 1, D4 1", c: "A 1, D 2" },
+        { m: "D4 3", c: "D 3" },
+      ],
+    },
     "amazing-grace-lofi": {
       title: "Amazing Grace", style: "Neo-Soul Lofi Hip-Hop", vibe: "Chill 84 BPM · e-piano + soft choir + Grape soda kit",
       bpm: 84, beats: 4, key: "G", lead: "epiano", accent: "choir", keys: "epiano", pad: "choir", bass: "bassGuitar", drums: "grape", reverb: "hall", swing: 0.1,
@@ -561,8 +583,20 @@
       src.stop(ts + dur + rel * 5 + 0.15);
     };
 
+    // a tin whistle: a soft round tone, a breath at the start, a slow shake on long notes; it plays an octave above the written tune
+    const playWhistle = (m, ts, dur, vel, bus) => {
+      const f = 440 * 2 ** ((m + 12 - 69) / 12), g = ctx.createGain(), lp = ctx.createBiquadFilter(), end = ts + Math.max(0.09, dur * 0.94), v = vel * 0.18;
+      lp.type = "lowpass"; lp.frequency.value = Math.min(5200, f * 3.4);
+      g.gain.setValueAtTime(0, ts); g.gain.linearRampToValueAtTime(v, ts + 0.035); g.gain.setTargetAtTime(v * 0.82, ts + 0.05, 0.12); g.gain.setTargetAtTime(0, end, 0.035); lp.connect(g); g.connect(bus);
+      const shake = dur > 0.45 ? ctx.createOscillator() : null, depth = shake && ctx.createGain(); if (shake) { shake.frequency.value = 5.1; depth.gain.setValueAtTime(0, ts); depth.gain.linearRampToValueAtTime(f * 0.0065, ts + Math.min(dur * 0.8, 0.6)); shake.connect(depth); shake.start(ts); shake.stop(end + 0.3); }
+      for (const [k, a, type] of [[1, 1, "sine"], [2, 0.16, "sine"], [3, 0.05, "sine"]]) { const o = ctx.createOscillator(), h = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f * k * 0.988, ts); o.frequency.exponentialRampToValueAtTime(f * k, ts + 0.04); h.gain.value = a; if (depth) depth.connect(o.frequency); o.connect(h); h.connect(lp); o.start(ts); o.stop(end + 0.3); }
+      fallbackBrush(ts, { dur: 0.09, vol: vel * 0.016, freq: f * 1.5, q: 1.6, attack: 0.02, bus });
+    };
+
     const playNote = (inst, m, t, dur, vel, bus, role = "lead") => {
       const ts = Math.max(0.005, t);
+      if (role === "lead" && leadId === "whistle") return playWhistle(m, ts, dur, vel, bus);
+      if (usePack && role === "keys" && keysId === "harp") return playSample("harp", m, ts, dur, vel, bus, 4800, 0.4, 0.95);
       if (usePack) {
         if (role === "bass") { playSample("bass", m, ts, dur, vel, bus, 700 + vel * 950, 0.09, 0.92); return; }
         if (role === "bassSolo") { playSample("bass", m, ts, dur, vel, bus, 1200 + vel * 1500, 0.12, 1.0); return; }
@@ -691,6 +725,12 @@
         else if (song.drums === "bossa") hits = [0, ch.d >= 2 ? 1.5 : null, ch.d >= 4 ? 3 : null];
         else if (song.drums === "rootbeer" || song.drums === "grape") hits = [0, ch.d >= 4 ? 2.5 : null];
         else hits = song.beats === 4 ? [0, ch.d >= 2 ? 1.5 : null, ch.d >= 4 && CR() < 0.5 ? 3.5 : null] : [0, 1.5];
+        // a harp does not strike the chord at once: it runs up and down through it in half beats
+        if (keysId === "harp" && solo !== "bass") {
+          const up = [...voicing, voicing[0] + 12, voicing[1] + 12], run = [0, 2, 3, 4, 3, 2];
+          for (let h = 0; h < ch.d * 2; h++) if (inR(ch.at + h / 2)) playNote(instKeys, up[run[h % 6] % up.length], t0 + swing(ch.at + h / 2) * spb, 1.3 * spb, h === 0 ? 0.36 : 0.24, keysBus, "keys");
+          hits = [];
+        }
         const kVel = solo === "bass" ? 0.15 : (solo === "drums" || solo === "perc") ? 0.18 : 0.22;
         for (const h of hits) if (h != null && h < ch.d && inR(ch.at + h)) {
           const kDur = (solo === "drums" || solo === "perc") ? 0.42 * spb : (h === 0 ? 1.1 : 0.45) * spb;
@@ -921,6 +961,17 @@
           hitDrum("shake1", t, 0.28); hitDrum("shake2", t + 0.5 * spb, 0.22);
           if (inBar === 1) hitDrum("rim", t + 0.5 * spb, 0.3);
           if (inBar === 2) hitDrum("snare3", t, 0.32);
+        }
+      } else if (song.drums === "bodhran") {
+        // an Irish hand drum: a deep stroke on one, light double strokes with the other end of the stick, a shaker
+        for (let b = 0; b < nBars * 3; b++) if (inR(b)) {
+          const bar = Math.floor(b / 3), inBar = b % 3, t = t0 + b * spb;
+          if (inBar === 0) hitDrum("floor", t, 0.62);
+          else hitDrum("tomLo", t, inBar === 1 ? 0.3 : 0.4);
+          hitDrum("tomLo", t + (0.5 + swAmt) * spb, inBar === 2 ? 0.34 : 0.2);
+          if (inBar === 2 && bar % 4 === 3) { hitDrum("floor", t + 0.33 * spb, 0.34); hitDrum("floor", t + 0.66 * spb, 0.42); }
+          hitDrum("shake1", t, inBar === 0 ? 0.16 : 0.26);
+          if (inBar > 0) hitDrum("shake2", t + (0.5 + swAmt) * spb, 0.16);
         }
       } else if (song.drums === "rootbeer") {
         // Root Beer boom-bap: punchy Kick (1, 2-and/e, 3-and), crispy Crack snare (2 & 4), swung hats & shaker

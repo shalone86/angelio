@@ -317,3 +317,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A crown that goes from one person to another needs space between them, and a king without a staff.
 - A statue's eyes are a whole block wide and high, like his people's.
 - Cues: a held thing stays held after `go:`, so write `holds: { thing: none }`; a place can't be called `home`; `light:` takes a name or a list, never a map.
+- A held book can't be seen: his friars, monks and priests have no drawn `hold-close`, `hold-wide`, `point` or `wave`, so the engine leaves the arms down and the thing sits inside the body. Use `hold-out`, `hands-up` or `hands-back`.
