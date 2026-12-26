@@ -193,11 +193,15 @@ export function stop({ count = true } = {}) {
   }
 }
 
-/** Split after . ! ? where whitespace follows (the whitespace is dropped). Same pieces as a lookbehind split, which old Safari cannot parse. */
+/** Split after . ! ? where whitespace follows (the whitespace is dropped). Same pieces as a lookbehind split, which old Safari cannot parse.
+ *  A title stays with its name: "St. Francis", "Mrs. Miller" and "Dr. Lee" are never cut in two. */
 export function splitSentences(text) {
   const out = [], s = String(text);
   let from = 0;
-  for (const m of s.matchAll(/[.!?]\s+/g)) { out.push(s.slice(from, m.index + 1)); from = m.index + m[0].length; }
+  for (const m of s.matchAll(/[.!?]\s+/g)) {
+    if (m[0][0] === "." && /(?:^|[^A-Za-z])(?:St|Mrs?|Ms|Dr)$/.test(s.slice(from, m.index)) && /^[A-Z]/.test(s.slice(m.index + m[0].length))) continue;
+    out.push(s.slice(from, m.index + 1)); from = m.index + m[0].length;
+  }
   out.push(s.slice(from));
   return out;
 }
