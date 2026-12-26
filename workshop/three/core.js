@@ -70,6 +70,45 @@
   // than anyone, so a walk that was already clear is never changed; a way round keeps WALK_R + WALK_PAD clear.
   const WALK_R = 0.18, WALK_PAD = 0.3;
   /** The points to walk to in turn ([[x, z], …], ending at `to`) from `from` ([x, y, z]) to `to`, round `solids` ([x, z, w, d, h]). */
+  /** Feet stand on the ground, never in it (his notes, last Dec 26: "clipping has been a persistent issue"). The low raised ground of a
+   *  place (cobbles, a flagstone path, a rug, a doorstep: up to 14 cm) is read from its own blocks into a grid of 5 cm, once, around the
+   *  people; `lift(x, y, z)` is how far somebody whose feet are at y must go up there. Nothing to write in a set. */
+  function footing(THREE, root, people, area) {
+    const C = 0.05, UP = 0.14, [x0, x1, z0, z1, y0, y1] = area, W = Math.ceil((x1 - x0) / C) + 1, D = Math.ceil((z1 - z0) / C) + 1, tops = new Map();
+    const put = (i, k, y) => { const n = i + k * W, l = tops.get(n); if (!l) tops.set(n, [y]); else if (!l.includes(y)) l.push(y); };
+    const flat = (ax, az, bx, bz, cx, cz, y) => {                          // a level triangle: every grid point under it
+      const i0 = Math.max(0, Math.ceil((Math.min(ax, bx, cx) - x0) / C)), i1 = Math.min(W - 1, Math.floor((Math.max(ax, bx, cx) - x0) / C)), k0 = Math.max(0, Math.ceil((Math.min(az, bz, cz) - z0) / C)), k1 = Math.min(D - 1, Math.floor((Math.max(az, bz, cz) - z0) / C));
+      for (let i = i0; i <= i1; i++) for (let k = k0; k <= k1; k++) { const x = x0 + i * C, z = z0 + k * C, p = (bx - ax) * (z - az) - (bz - az) * (x - ax), q = (cx - bx) * (z - bz) - (cz - bz) * (x - bx), r = (ax - cx) * (z - cz) - (az - cz) * (x - cx);
+        if ((p >= -1e-7 && q >= -1e-7 && r >= -1e-7) || (p <= 1e-7 && q <= 1e-7 && r <= 1e-7)) put(i, k, y); }
+    };
+    const M = new THREE.Matrix4(), A = new THREE.Vector3(), B = new THREE.Vector3(), E = new THREE.Vector3();
+    root.updateMatrixWorld(true);
+    root.traverse((o) => {
+      const at = o.isMesh && o.geometry?.attributes?.position; if (!at || !o.material || o.material.transparent || o.material.visible === false || o.material.isShaderMaterial || o.userData.billboard || o.userData.ignoreBounds) return;
+      for (let q = o; q; q = q.parent) if (!q.visible || people.has(q)) return;
+      const ix = o.geometry.index, n = ix ? ix.count : at.count; if (o.isInstancedMesh && n * o.count > 6e6) return;
+      for (let c = 0; c < (o.isInstancedMesh ? o.count : 1); c++) {
+        if (o.isInstancedMesh) { o.getMatrixAt(c, M); M.premultiply(o.matrixWorld); const e = M.elements; if (e[12] < x0 - 1 || e[12] > x1 + 1 || e[14] < z0 - 1 || e[14] > z1 + 1 || e[13] < y0 - 1 || e[13] > y1 + 1) continue; } else M.copy(o.matrixWorld);
+        for (let i = 0; i + 2 < n; i += 3) {
+          A.fromBufferAttribute(at, ix ? ix.getX(i) : i).applyMatrix4(M); if (A.y <= y0 + 0.004 || A.y > y1 + UP) continue;
+          B.fromBufferAttribute(at, ix ? ix.getX(i + 1) : i + 1).applyMatrix4(M); if (Math.abs(B.y - A.y) > 0.002) continue;
+          E.fromBufferAttribute(at, ix ? ix.getX(i + 2) : i + 2).applyMatrix4(M); if (Math.abs(E.y - A.y) > 0.002) continue;
+          if ((B.z - A.z) * (E.x - A.x) - (B.x - A.x) * (E.z - A.z) > 0) flat(A.x, A.z, B.x, B.z, E.x, E.z, Math.round(A.y * 500) / 500);
+        }
+      }
+    });
+    return (x, y, z, r = 0.16) => {
+      const found = []; let all = 0;
+      for (let i = Math.ceil((x - r - x0) / C); i <= (x + r - x0) / C; i++) for (let k = Math.ceil((z - r - z0) / C); k <= (z + r - z0) / C; k++) {
+        all++; if (i < 0 || k < 0 || i >= W || k >= D) continue; const l = tops.get(i + k * W); if (!l) continue;
+        const h = Math.max(...l.map((t) => t - y)); if (h > UP) { const m = l.map((t) => t - y).filter((t) => t <= UP); if (!m.length || h < 0.5) continue; found.push(Math.max(...m)); } else if (h > 0.004) found.push(h);   // a step or a wall beside him is not ground; a tabletop overhead doesn't matter
+      }
+      if (!found.length) return 0; found.sort((a, b) => a - b);
+      const h = found[Math.floor((found.length - 1) * 0.9)], part = found.length / all;   // a blade of grass lifts nobody; a third of the foot on stones does
+      return h * smooth((part - 0.08) / (h > 0.07 ? 0.42 : 0.24));
+    };
+  }
+
   function walkWay(from, to, solids) {
     const walls = (solids || []).map(([x, z, w, d]) => ({ x, z, w, d }));
     return routeAround({ x: from[0], z: from[2] }, { x: to[0], z: to[2] }, walls, WALK_R, WALK_PAD).map((p) => [p.x, p.z]);
@@ -644,6 +683,22 @@
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
     }
 
+    // How far each person goes up to stand on the ground, not in it (footing). Off for one place: `footing: false` in its stage.
+    const lands = new Map(), liftOf = (name, a, s) => {
+      const away_ = a.place ? away[a.place] : null, spec = away_ ? away_.spec : lesson.stage, sc = away_ ? away_.scene : scene;
+      if (tl.loop || spec.footing === false || a.spec.lie || a.spec.rides || a.spec.footing === false || a.group.parent !== sc || /lying|asleep/.test(a.spec.figure || "") || /^(sit|lie)/.test(s.pose || "")) return 0;
+      let land = lands.get(sc); const x = s.pos[0], z = s.pos[2];
+      if (!land || x < land.area[0] + 0.4 || x > land.area[1] - 0.4 || z < land.area[2] + 0.4 || z > land.area[3] - 0.4) {
+        const M = a.marks, used = [], cues = [...tl.cues]; for (const b of Object.values(cast)) if (b.place === a.place) { if (M[b.spec.mark]) used.push(M[b.spec.mark].pos); }
+        for (const n of Object.keys(M)) if (cues.some((c) => Object.values(c).some((v) => v && v.walk === n))) used.push(M[n].pos);
+        used.push(s.pos); if (land) used.push([land.area[0], s.pos[1] ?? 0, land.area[2]], [land.area[1], s.pos[1] ?? 0, land.area[3]]);
+        const X = used.map((p) => p[0]), Y = used.map((p) => p[1] ?? 0), Z = used.map((p) => p[2]), people = new Set([...Object.values(cast), ...Object.values(props)].map((b) => b.group)); for (const h of Object.values((away_ ? away_.set : set).held || {})) if (h) people.add(h.group || h);
+        const area = [Math.min(...X) - 1.5, Math.max(...X) + 1.5, Math.min(...Z) - 1.5, Math.max(...Z) + 1.5, Math.min(...Y), Math.max(...Y)];
+        land = footing(THREE, sc, people, area); land.area = area; lands.set(sc, land);
+      }
+      return land(x, s.pos[1] ?? 0, z, a.spec.size > 1.3 ? 0.22 : 0.16);
+    };
+
     // Every candle gives light (his note, Dec 23: "the candles should always glow"): a soft warm glow on each small flame,
     // whoever made it: a set's flame box, a candle built of voxels, or the candle in a server's hand (`flames`, voxFigure).
     const wicks = [0, 1, 2].map(() => ({ mats: {} }));
@@ -882,7 +937,7 @@
         a.group.visible = vis > 0;
         const s = actorAt(name, t);
         if (tl.loop && set.direct) set.direct(name, s, tl, t, a);          // a party: the set says where everybody is and how they dance (kits/party-pray.js)
-        a.group.position.set(s.pos[0], s.pos[1] ?? 0, s.pos[2]);
+        a.group.position.set(s.pos[0], (s.pos[1] ?? 0) + (vis > 0 ? liftOf(name, a, s) : 0), s.pos[2]);
         a.group.rotation.order = "YXZ";
         a.group.rotation.y = s.face;
         a.group.rotation.x = s.tilt || 0;
@@ -1746,7 +1801,7 @@
       const f = walk && set === extra.walk ? Math.floor(walk.phase / Math.PI) % set.length
         : set === extra.bless ? Math.floor(idle / 0.28) % set.length
         : walk ? 0 : Math.floor(idle / 0.6) % set.length;
-      show(set[f]);
+      show(set[f]); if (cur.userData.hand) handSpot.position.set(...cur.userData.hand);      // a figure with no pose sheet holds things too (the kneeling man's ring)
       if (!lie) body.position.y = walk && set !== extra.walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
     }
     // incense: the middle of where his censer swings, in the body's own space (one steady column, not one per swing)

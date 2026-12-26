@@ -8,6 +8,7 @@ import { awardBells } from "../kit/stickers.js";
 import { initGamepad } from "../kit/gamepad.js";
 import { lockPageZoom } from "../kit/no-zoom.js";
 import { newLife, sceneOf, goOn } from "./story.js";
+import { familyOf, SKINS, HAIRS } from "./people.js";
 import { lessonOf, addCues, moreMarks, last, seconds } from "./stage.js";
 
 const $ = (id) => document.getElementById(id), sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -81,16 +82,28 @@ async function music() {
 }
 
 // ───────── words ─────────
-let hurry = null;                                                       // tap the scene or ➜: on to the next thing
+// Skipping (his note, Dec 26: his son skipped every explanation at once): the first tap on ➜ warns, the second one skips. The first
+// warnings are said out loud and the words start over; later ones are only shown, and the voice goes on.
+const WARN = ["Wait! If you skip this, you won't know what's happening in your life. Tap again to skip.", "Hold on! This part is about your life. Tap again to skip it.", "Listen first, so you can choose well! Tap again to skip."];
+let hurry = null, warned = false, warnings = 0;                          // tap the scene or ➜
 const hush = () => stop({ count: false });
 /** Say it and wait: for the voice, or about as long as it takes to read when there's no voice. ➜ skips. */
 async function tell(text, mine) {
-  hush();
-  const long = seconds(text) * 1000, t0 = Date.now(), skip = new Promise((ok) => (hurry = ok));
-  await Promise.race([skip, Promise.race([speak(text), sleep(long * 2.2 + 4000)]).then(() => sleep(Math.max(0, long * (isVoiceActive() ? 0.6 : 1.15) - (Date.now() - t0))))]);
-  hurry = null; if (mine === run) hush();
+  warned = false;
+  const said = async (words) => {
+    hush(); const long = seconds(words) * 1000, t0 = Date.now(), skip = new Promise((ok) => (hurry = ok));
+    return Promise.race([skip, Promise.race([speak(words), sleep(long * 2.2 + 4000)]).then(() => sleep(Math.max(0, long * (isVoiceActive() ? 0.6 : 1.15) - (Date.now() - t0))))]);
+  };
+  let how = await said(text);
+  if (how === "warn" && mine === run) { how = await said(WARN[(warnings - 1) % WARN.length]); if (how !== "skip" && mine === run) { warnEl.hidden = true; await said(text); } }
+  hurry = null; warnEl.hidden = true; if (mine === run) hush();
 }
-const go = () => { if (hurry) { sfx.go(); hurry(); } };
+const warnEl = document.createElement("p"); warnEl.id = "warn"; warnEl.hidden = true; warnEl.setAttribute("aria-hidden", "true"); nextBtn.before(warnEl);
+const go = () => {
+  if (!hurry) return; if (warned) { sfx.go(); return hurry("skip"); }
+  warned = true; warnings += 1; warnEl.textContent = WARN[(warnings - 1) % WARN.length]; warnEl.hidden = false; sfx.back?.();
+  if (warnings <= 3) hurry("warn");
+};
 nextBtn.onclick = go; $("scene").addEventListener("click", (e) => { if (!e.target.closest("span")) go(); });
 
 // ───────── one scene after another ─────────
@@ -98,7 +111,7 @@ let L = null, photos = new Map(), keys = false;
 const picture = (at) => { try { photos.set(at, photo()); } catch { /* no picture for this page */ } };
 async function show() {
   const mine = ++run, scene = sceneOf(L); hush();
-  picks.replaceChildren(); signs.replaceChildren(); nextBtn.hidden = true; sayEl.textContent = "";
+  picks.replaceChildren(); signs.replaceChildren(); $("looks")?.remove(); nextBtn.hidden = true; sayEl.textContent = "";
   const title = !age.dataset.on || scene.age === "" ? null : scene.age !== age.textContent ? scene.age : null;
   fade.classList.toggle("age", !!title); if (title) fade.firstElementChild.textContent = title;
   else if (age.dataset.on) fade.firstElementChild.textContent = "";
@@ -108,15 +121,24 @@ async function show() {
   fade.classList.remove("on"); if (scene.surprise) sfx.fanfare(); if (set?.iso && scene.road) sfx.whoosh();
   sayEl.textContent = scene.say;
   preload(scene.choices.filter((c) => c.reply || c.to || c.surprise).map((c) => c.reply ?? sceneOf(after(scene, c)).say).filter(Boolean));
-  const first = scene.id === "who";
-  if (first) offer(scene, mine); else nextBtn.hidden = false;           // the very first screen: the buttons are there at once
+  const first = scene.id === "who" || scene.looks;
+  if (first) offer(scene, mine); else nextBtn.hidden = false;           // the first screens: the buttons are there at once
   await tell(scene.say, mine); if (mine !== run) return;
   if (!scene.choices.length) { picture(scene.id); await sleep(350); if (mine !== run) return; goOn(L, scene); keep(); return show(); }
   nextBtn.hidden = true; if (!first) offer(scene, mine);
+  let heard = mine; quiet = () => { heard = 0; };
   if (scene.choices.length > 1 && !first) for (const [i, c] of scene.choices.entries()) {      // every button is read aloud, one by one
-    if (mine !== run || picks.dataset.done) return; const b = picks.children[i]; b?.classList.add("now"); await speak(c.text); b?.classList.remove("now"); await sleep(120);
+    if (mine !== run || picks.dataset.done || heard !== mine) return; const b = pickAt(i); b?.classList.add("now"); await speak(c.text); b?.classList.remove("now"); await sleep(120);
   }
 }
+/** The answers on the screen, each with its own speaker for a child who missed it or can't read yet (his note, Dec 26). */
+const pickAt = (i) => picks.querySelectorAll(".pick")[i];
+let quiet = null;                                                      // stops the reading of the answers one by one, once a speaker is tapped
+const speaker = (what, words, mine, lit) => {
+  const h = document.createElement("button"); h.type = "button"; h.className = "hear"; h.dataset.ownSound = ""; h.textContent = "🔊"; h.setAttribute("aria-label", `Hear: ${what}`);
+  h.onclick = async (e) => { e.stopPropagation(); if (mine !== run || picks.dataset.done) return; quiet?.(); hush(); for (const x of document.querySelectorAll(".now")) x.classList.remove("now"); if (!isVoiceActive()) $("voice").click(); h.classList.add("now"); lit?.classList.add("now"); await speak(words); h.classList.remove("now"); lit?.classList.remove("now"); };
+  return h;
+};
 /** The life as it would be after this choice (to load what comes next while the child thinks). */
 const after = (scene, c) => { const l = structuredClone(L); goOn(l, scene, c); return l; };
 function offer(scene, mine) {
@@ -124,10 +146,21 @@ function offer(scene, mine) {
   picks.replaceChildren(...scene.choices.map((c) => {
     const b = document.createElement(c.link ? "a" : "button"); b.className = `pick${c.soon ? " soon" : ""}`; b.dataset.ownSound = ""; if (c.link) b.href = c.link; else b.type = "button";
     b.innerHTML = `<i aria-hidden="true"></i><span></span>`; b.firstChild.textContent = c.icon; b.lastChild.textContent = c.text; if (c.soon) b.lastChild.insertAdjacentHTML("beforeend", "<small>Coming soon</small>");
-    if (!c.link) b.onclick = () => choose(scene, c, b, mine); return b;
+    if (!c.link) b.onclick = () => choose(scene, c, b, mine);
+    const a = document.createElement("div"); a.className = "answer"; a.append(b, speaker(c.text, c.text, mine, b)); return a;
   }));
-  if (scene.road) { signs.replaceChildren(...scene.choices.map((c, i) => { const s = document.createElement("span"); s.textContent = c.icon; s.dataset.i = i; if (c.soon) s.className = "soon"; s.onclick = () => picks.children[i]?.click(); return s; })); fit(); }
-  if (keys) picks.firstElementChild?.focus();
+  if (scene.say) sayEl.append(speaker("the question", scene.say, mine));
+  if (scene.road) { signs.replaceChildren(...scene.choices.map((c, i) => { const s = document.createElement("span"); s.textContent = c.icon; s.dataset.i = i; if (c.soon) s.className = "soon"; s.onclick = () => pickAt(i)?.click(); return s; })); fit(); }
+  $("looks")?.remove(); if (scene.looks) picks.before(looks(mine));
+  if (keys) pickAt(0)?.focus();
+}
+/** "What do you look like?": two rows of colors; a tap changes the child on the screen right away. */
+function looks(mine) {
+  const now = familyOf(L.fam);
+  const row = (part, list) => { const d = document.createElement("div"); d.className = "row"; d.setAttribute("role", "group"); d.setAttribute("aria-label", part === "skin" ? "Skin" : "Hair");
+    d.append(...list.map(([color, name]) => { const b = document.createElement("button"); b.type = "button"; b.className = "dot"; b.dataset.ownSound = ""; b.style.setProperty("--c", color); b.setAttribute("aria-label", name); b.setAttribute("aria-pressed", String(now[part] === color));
+      b.onclick = () => { if (mine !== run || picks.dataset.done) return; sfx.select(); const f = familyOf(L.fam); L.fam = { skin: f.skin, hair: f.hair, [part]: color }; keep(); build(sceneOf(L)); for (const x of d.children) x.setAttribute("aria-pressed", String(x === b)); hush(); speak(name); }; return b; })); return d; };
+  const box = document.createElement("div"); box.id = "looks"; box.append(row("skin", SKINS), row("hair", HAIRS)); return box;
 }
 async function choose(scene, c, b, mine) {
   if (mine !== run || picks.dataset.done) return;
@@ -135,7 +168,7 @@ async function choose(scene, c, b, mine) {
   if (c.again) { L = newLife(); photos = new Map(); keep(); return show(); }
   if (c.book) { await turnPages(mine); if (mine !== run) return; goOn(L, scene, c); keep(); return show(); }
   if (c.reply) {
-    picks.replaceChildren(); signs.replaceChildren(); sayEl.textContent = c.reply; nextBtn.hidden = false;
+    picks.replaceChildren(); signs.replaceChildren(); $("looks")?.remove(); sayEl.textContent = c.reply; nextBtn.hidden = false;
     addCues(stage, c, clock); if ((c.cues ?? []).some((q) => q.bells)) [0, 0.9, 1.8, 2.7].forEach(bell);
     const walks = (c.cues ?? []).some((q) => q.you?.walk);
     if (c.soon) sfx.back?.(); else if (c.page) sleep(Math.min(3200, seconds(c.reply) * 620)).then(() => mine === run && picture(scene.id));
@@ -173,15 +206,15 @@ async function turnPages(mine) {
 // ───────── a remote, a keyboard ─────────
 addEventListener("pointerdown", () => { keys = false; });
 addEventListener("keydown", (e) => {
-  const list = [...document.querySelectorAll(book.hidden ? ".pick, #next:not([hidden]), .top .round:not([hidden])" : ".turn")], at = list.indexOf(document.activeElement), d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+  const list = [...document.querySelectorAll(book.hidden ? ".pick, .hear, #next:not([hidden]), .top .round:not([hidden])" : ".turn")], at = list.indexOf(document.activeElement), d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
   if (d) { keys = true; e.preventDefault(); list[at < 0 ? 0 : (at + d + list.length) % list.length]?.focus(); }
-  else if (/^[1-4]$/.test(e.key)) picks.children[e.key - 1]?.click();
+  else if (/^[1-4]$/.test(e.key)) pickAt(e.key - 1)?.click();
   else if ((e.key === "Enter" || e.key === " ") && at < 0) { keys = true; e.preventDefault(); (list[0] ?? nextBtn).focus(); }
 });
 $("again").onclick = async () => {
   const mine = ++run; hush(); picks.replaceChildren(); signs.replaceChildren(); nextBtn.hidden = true; const q = "Start a new life?"; sayEl.textContent = q; speak(q); delete picks.dataset.done;
   offer({ choices: [{ icon: "🔁", text: "Yes, start again", again: true }, { icon: "➜", text: "No, keep going", back: true }].map((c) => c) }, mine);
-  picks.children[1].onclick = () => { sfx.select(); show(); };
+  pickAt(1).onclick = () => { sfx.select(); show(); };
 };
 
 (async () => {

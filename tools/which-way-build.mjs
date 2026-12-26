@@ -33,10 +33,11 @@ export function everyScene(lives = 3000) {
 }
 
 export function build() {
-  const scenes = everyScene(), figs = new Map(), sets = new Map(), models = new Set();
+  const scenes = everyScene(), figs = new Map(), sets = new Map(), models = new Set(), foods = new Set();
   for (const { scene } of scenes) {
     for (const c of Object.values(scene.cast ?? {})) for (const f of filesOf(c)) if (!figs.has(f)) figs.set(f, figureCells(f, null));
     for (const p of Object.values(scene.props ?? {})) if (p.model) models.add(p.model);
+    for (const f of scene.opts?.food ?? []) foods.add(f);
     if (!sets.has(scene.place)) sets.set(scene.place, scene);
   }
   const people = {};
@@ -45,14 +46,15 @@ export function build() {
     const pal = [], num = (c) => { let i = pal.indexOf(c); if (i < 0) i = pal.push(c) - 1; return i; };
     people[slug] = { frames: frames.map((f) => Buffer.from(f.flatMap(([x, y, z, c]) => [(x + 32) * 2, y * 2, (z + 32) * 2, num(c)])).toString("base64")), pal };
   }
-  const places = { kits: KITS, vox: {}, sets: {} }, none = { recording: () => null, ttsUrl: () => null, fileUrl: () => null };
+  const places = { kits: KITS, vox: {}, foods: {}, sets: {} }, none = { recording: () => null, ttsUrl: () => null, fileUrl: () => null };
   for (const [set, scene] of [...sets].sort(([a], [b]) => a.localeCompare(b))) {
-    const { stage } = playerLesson({ title: "Which Way, Lord?", stage: { set, ...(scene.opts ?? {}) }, sections: [{ id: "a", say: "Hello." }] }, null, none, { preview: false }).lesson;
+    const { stage } = playerLesson({ title: "Which Way, Lord?", stage: { set, ...(scene.opts ?? {}), food: undefined }, sections: [{ id: "a", say: "Hello." }] }, null, none, { preview: false }).lesson;
     places.statues ??= stage.statues;
     const own = Object.fromEntries(["models", "crowd", "supper"].filter((k) => stage[k]).map((k) => [k, stage[k]]));
     if (Object.keys(own).length) places.sets[set] = own;
   }
   for (const m of [...models].sort()) places.vox[m] = modelVox(m);
+  for (const f of [...foods].sort()) if (!(places.foods[f] = modelVox(f))) throw new Error(`No dish "${f}".`);
   return { "people.json": JSON.stringify(people), "places.json": JSON.stringify(places), sets: [...sets.keys()], figures: Object.keys(people), rooms: Object.keys(SCENES).length };
 }
 
