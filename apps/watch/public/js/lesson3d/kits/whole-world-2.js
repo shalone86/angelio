@@ -140,7 +140,7 @@
     for (const x of [-23, -19.5, -16.2, -12.6, -9.8, 9.6, 12.4, 15.8, 19.4, 22.6]) low(pineVox(), 0.085, x, top(x) * 0.86, -26.6 - top(x) * 0.55, 0);
     for (const [z, far, s, xs] of [[-22.5, 0.34, 0.1, [-24, -20.4, -16.9, -13.4, -10, -6.6, 6.4, 9.8, 13.3, 16.8, 20.3, 23.8]], [-19.6, 0.2, 0.1, [-22.4, -18.7, -15, -11.4, -8, 8, 11.5, 15.1, 18.7, 22.3]], [-16.8, 0.08, 0.098, [-20.5, -16.9, -13.3, -9.9, 9.9, 13.4, 17, 20.6]]]) xs.forEach((x, i) => { q++; low(palazzo(q * 7 + i, far), s, x, 0, z + (hash(q, 9) - 0.5) * 0.8, 0); });
     for (const [x, z, k, f] of [[-11.6, -25.4, 2, 0.3], [11.2, -25.8, 4, 0.3], [18.4, -25.2, 3, 0.3], [-19.4, -25.6, 1, 0.3]]) low(churchDome(k, f), 0.16, x, 0, z, 0);
-    return base; };
+    Object.assign(base.marks, { "fam-1": at(-1.13, -1.32, 0.16), "fam-2": at(-2.31, -1.10, 0.32), "fam-3": at(-3.45, -0.75, 0.48) }); return base; };
   SETS["carlo-church"] = function (THREE, scene, opts) { const base = SETS["clare-today"](THREE, scene, opts), m = V("gold-monstrance"), AY = 1.06; if (m) put(THREE, scene, m, 0.0225, 0, AY, -2.62); const g = glowDisc(THREE, scene, 0, AY + 0.55, -2.5, 1.0, 0.3, "#ffe2a0", 0.4); return { ...base, marks: { ...base.marks, carlo: at(-0.85, -0.75, 2.5), "carlo-say": at(-0.1, -0.1, 0.1) }, tick(t, idle, ...r) { base.tick?.(t, idle, ...r); g.material.uniforms.amt.value = 0.3 + Math.sin(idle * 1.4) * 0.04; g.material.uniforms.turn.value = idle * 0.15; } }; };
 
   // ───────── Charbel ─────────

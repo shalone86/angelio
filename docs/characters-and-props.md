@@ -38,7 +38,7 @@ lesson wants it and uses a stand-in until it's made.
 - `augustine-idle`: Early bishop (Saint Augustine): no mitre yet, halo (voxel variation; Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d))
 - `baby-held`: A parent holding a baby, walking (not made yet; Mass Usher)
 - `baby-held-sit`: A parent holding a baby, sitting (not made yet; Mass Usher)
-- `baby-idle`: Baby (held) (voxel variation; not used yet)
+- `baby-idle`: Baby (held) (voxel variation; Lesson: Saint Gianna and the Baby (saints-world-3d))
 - `baby-jesus`: Baby Jesus (SVG; Sticker World)
 - `baby-lying-idle`: Baby (lying) (voxel variation; Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d), Lesson: The Days After Christmas (celebrate-3d), Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Lesson: Why Did God Become Man? (believe-3d))
 - `base-female`: Base Female (pixel art; not used yet)
