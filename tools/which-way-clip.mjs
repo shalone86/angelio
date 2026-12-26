@@ -32,7 +32,7 @@ async function look(life) {
   window.D ??= { people: await (await fetch("/watch/data/which-way/people.json")).json(), places: await (await fetch("/watch/data/which-way/places.json")).json() };
   const T0 = performance.now(), tm = { build: 0, step: 0, cells: 0, still: 0 }; const s = sceneOf(life), H = 0.03, IN = 0.034, found = new Map();
   const K = (x, y, z) => (Math.floor(x / H) + 4000) * 1e8 + (Math.floor(y / H) + 4000) * 1e4 + Math.floor(z / H) + 4000;
-  const note = (what, n, t, x, y, z, choice) => { const f = found.get(what); if (!f || n > f.n) found.set(what, { n, t, at: [x, y, z], choice }); };
+  const note = (what, n, t, x, y, z, choice) => { const f = found.get(what); if (!f || n > f.n) found.set(what, { n, t, at: [x, y, z], choice, life }); };
   /** The points of a mesh's faces, `inset` below the surface, inside `box`. */
   const points = (m, inset, box, each) => {
     const g = m.geometry, A = g.attributes.position.array, S = g.attributes.position.itemSize, I = g.index?.array, n = I ? I.length : A.length / S, e = new Float64Array(16), M = new THREE.Matrix4();
@@ -52,12 +52,12 @@ async function look(life) {
       }
     }
   };
-  const solid = (m) => m.isMesh && m.material && !m.material.transparent && m.material.visible !== false && !m.material.isMeshBasicMaterial && !m.material.isShaderMaterial && !m.userData.billboard && m.geometry.type !== "PlaneGeometry";
+  const solid = (m) => m.isMesh && m.material && !m.material.transparent && m.material.visible !== false && !m.material.isMeshBasicMaterial && !m.material.isShaderMaterial && !m.userData.billboard && !m.userData.ignoreBounds && m.geometry.type !== "PlaneGeometry";
   const shown = (m) => { for (let q = m; q; q = q.parent) if (!q.visible) return false; return true; };
   const cellsOf = (group, inset, floor = -9) => { const c = new Set(), lo = [9e9, 9e9, 9e9], hi = [-9e9, -9e9, -9e9]; group.traverse((m) => { if (solid(m) && shown(m)) points(m, inset, null, (x, y, z) => { if (y < floor) return; c.add(K(x, y, z)); lo[0] = Math.min(lo[0], x); lo[1] = Math.min(lo[1], y); lo[2] = Math.min(lo[2], z); hi[0] = Math.max(hi[0], x); hi[1] = Math.max(hi[1], y); hi[2] = Math.max(hi[2], z); }); }); return { c, box: new THREE.Box3(new THREE.Vector3(...lo), new THREE.Vector3(...hi)) }; };
-  const un = (k) => [(Math.floor(k / 1e8) - 4000) * H, (Math.floor(k / 1e4) % 1e4 - 4000) * H, (k % 1e4 - 4000) * H];
+  const v3 = new THREE.Vector3(), un = (k) => [(Math.floor(k / 1e8) - 4000) * H, (Math.floor(k / 1e4) % 1e4 - 4000) * H, (k % 1e4 - 4000) * H];
 
-  const b0 = performance.now(); let st; try { st = LessonCore.buildStage(THREE, lessonOf(s, D), { images: {} }); } catch (e) { return [`${s.id}: ${e.message.slice(0, 160)}`]; }
+  const b0 = performance.now(); let st; try { st = LessonCore.buildStage(THREE, lessonOf(s, D), { images: {} }); } catch (e) { return [{ key: `${s.id}: ${e.message.slice(0, 160)}`, n: 1e6, t: 0, at: [], choice: -1, life }]; }
   st.timeline.duration = 90; tm.build = performance.now() - b0;
   const people = Object.entries(st.cast), carried = new Set([s.start, ...(s.cues ?? []), ...s.choices.flatMap((c) => c.cues ?? [])].flatMap((c) => Object.keys(c?.holds ?? {})));
   const things = Object.entries({ ...LAST.set?.held, ...Object.fromEntries(Object.entries(st.props).map(([n, o]) => [n, o.group])) }).filter(([n, g]) => g && (carried.has(n) || LAST.set?.held?.[n] === g)), movers = new Set([...people.map(([, a]) => a.group), ...things.map(([, g]) => g)]);
@@ -72,31 +72,34 @@ async function look(life) {
     for (const t of T) {
       const s0 = performance.now(); for (; q < t; q += 0.2) st.update(q, q); st.update(t, t); st.scene.updateMatrixWorld(true); const s1 = performance.now(); tm.step += s1 - s0;
       const now = st.state(t), P = [], Q = [], area = new THREE.Box3();
-      for (const [name, a] of people) { if (!a.group.visible || a.group.position.y > 6) continue; const floor = a.group.position.y, c = cellsOf(a.group, IN, floor + 0.09); if (!c.c.size) continue; P.push({ name, ...c, floor, seat: a.spec.pose === "sit" }); area.union(c.box); }
+      for (const [name, a] of people) { if (!a.group.visible || a.group.position.y > 6) continue; const floor = a.group.position.y, c = cellsOf(a.group, IN, floor + 0.09); if (!c.c.size) continue; P.push({ name, ...c, back: a.group.matrixWorld.clone().invert(), floor, seat: a.spec.pose === "sit" }); area.union(c.box); }
       for (const [name, g] of things) { if (!shown(g) || Math.abs(g.position.y) > 6) continue; const c = cellsOf(g, IN); if (c.c.size) { Q.push({ name, ...c, held: now.holds?.[name]?.who ?? null }); area.union(c.box); } }
       const s2 = performance.now(); tm.cells += s2 - s1; area.expandByScalar(0.1);
       // the place itself: what stands still is read once
       if (!still || !still.area.containsBox(area)) { area.expandByScalar(0.4); if (still) area.union(still.area); still = { area: area.clone(), c: new Set() }; st.scene.traverse((m) => { if (!solid(m) || !shown(m)) return; for (let p = m; p; p = p.parent) if (movers.has(p)) return; points(m, 0, still.area, (x, y, z) => still.c.add(K(x, y, z))); }); }
       tm.still += performance.now() - s2; const where = choice?.text ?? "";
-      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) if (P[i].box.intersectsBox(P[j].box)) { let n = 0, at; for (const k of P[i].c) if (P[j].c.has(k)) { n++; at ??= k; } if (n >= 3) note(`${P[i].name} and ${P[j].name}`, n, t, ...un(at), where); }
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) if (P[i].box.intersectsBox(P[j].box)) { let n = 0, at; for (const k of P[i].c) if (P[j].c.has(k)) { n++; at ??= k; } /* the bishop lays his hands on a head */ if (n >= (/^ordination/.test(s.place) && [P[i].name, P[j].name].includes("b") ? 40 : 3)) note(`${P[i].name} and ${P[j].name}`, n, t, ...un(at), where); }
       for (const p of P) { let n = 0, sum = [0, 0, 0]; const from = p.seat ? p.floor + 0.34 : -9; for (const k of p.c) if (still.c.has(k)) { const v = un(k); if (v[1] < from) continue; n++; sum = sum.map((x, i) => x + v[i]); } if (n >= 5) note(`${p.name}${p.seat ? " (sitting)" : ""} and the place`, n, t, ...sum.map((v) => v / n), where); }
       for (const h of Q) {
-        for (const p of P) { if (!h.box.intersectsBox(p.box)) continue; let n = 0, at; for (const k of h.c) if (p.c.has(k)) { n++; at ??= k; } if (n >= (h.held === p.name ? 40 : 4)) note(`${h.name}${h.held ? ` (${h.held} holds it)` : ""} and ${p.name}`, n, t, ...un(at), where); }
+        for (const p of P) { if (!h.box.intersectsBox(p.box)) continue; let n = 0, at; for (const k of h.c) if (p.c.has(k)) { if (h.held === p.name) { v3.set(...un(k)).applyMatrix4(p.back); if (Math.abs(v3.x) > 0.29 || v3.z > 0.24) continue; } n++; at ??= k; } if (n >= (h.held === p.name ? 13 : 6)) note(`${h.name}${h.held ? ` (${h.held} holds it)` : ""} and ${p.name}`, n, t, ...un(at), where); }
         if (h.held) { let n = 0, at; for (const k of h.c) if (still.c.has(k)) { n++; at ??= k; } if (n >= 5) note(`${h.name} (${h.held} holds it) and the place`, n, t, ...un(at), where); }
       }
     }
   }
-  if (window.TIMES) return [`${s.id}: ${Math.round(performance.now() - T0)} ms ${JSON.stringify(tm)}`];
-  return [...found].map(([k, f]) => `${s.id} [${s.place} ${life.sex} ${life.rite}${life.vow ?? life.calling ? " " + (life.vow ?? life.calling) : ""}] ${k} · ${f.n} blocks, ${f.t}s${f.choice ? ` "${f.choice}"` : ""} · at ${f.at.map((v) => v.toFixed(2)).join(", ")}`);
+  if (window.TIMES) return [{ key: `${s.id}: ${Math.round(performance.now() - T0)} ms ${JSON.stringify(tm)}`, n: 1, t: 0, at: [], choice: -1 }];
+  return [...found].map(([k, f]) => ({ key: `${s.id} [${s.place}] ${k}`, n: f.n, t: f.t, at: f.at.map((v) => +v.toFixed(2)), choice: s.choices.findIndex((c) => c.text === f.choice), life }));
 }
 
-const jobs = Math.max(1, +(process.env.JOBS ?? Math.min(4, os.availableParallelism()))), out = new Set(), queue = todo.map((x, i) => [i, x]); let done = 0, part = process.env.PART?.split("/").map(Number);
+const jobs = Math.max(1, +(process.env.JOBS ?? Math.min(4, os.availableParallelism()))), out = new Map(), queue = todo.map((x, i) => [i, x]); let done = 0, part = process.env.PART?.split("/").map(Number);
 const mine = part ? queue.filter(([i]) => i % part[1] === part[0] - 1) : queue;
 await Promise.all(Array.from({ length: jobs }, async () => {
   const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] }), p = await b.newPage({ viewport: { width: 160, height: 90 } });
   await p.route(/fonts\./, (r) => r.abort()); await p.addInitScript(() => { let w; Object.defineProperty(window, "WhichWay", { get: () => w, set: (v) => { w = v; Object.defineProperty(w, "hold", { value: true }); } }); });
   await p.goto(`http://localhost:${server.address().port}/watch/which-way/`); await p.waitForFunction(() => window.WhichWay?.stage, null, { timeout: 60000 }); await p.evaluate(async (T) => { window.TIMES = !!T; window.LAST = (await import("/watch/js/which-way/stage.js")).last; }, process.env.TIMES);
-  for (let x; (x = mine.shift()); ) { for (const l of await p.evaluate(look, x[1]).catch((e) => [`${x[1].at}: ${String(e.message).slice(0, 200)}`])) { if (!out.has(l)) { out.add(l); console.log(l); } } done++; }
+  for (let x; (x = mine.shift()); ) { for (const l of await p.evaluate(look, x[1]).catch((e) => [{ key: `${x[1].at}: ${String(e.message).slice(0, 200)}`, n: 1e6, t: 0, at: [], choice: -1, life: x[1] }])) if (!(out.get(l.key)?.n >= l.n)) out.set(l.key, l); done++; }
   await b.close();
 }));
-server.close(); console.log(out.size ? `\n${out.size} to look at, in ${done} scenes.` : `\nNothing goes through anything, in ${done} scenes.`); process.exit(out.size ? 1 : 0);
+server.close(); const list = [...out.values()].sort((a, b) => a.key.localeCompare(b.key));
+for (const l of list) console.log(`${l.key} · ${l.n} · ${l.t}s${l.choice >= 0 ? ` (answer ${l.choice + 1})` : ""} · ${l.at.join(", ")}`);
+if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify(list));                      // for pictures: scene, life, time and place of each
+console.log(list.length ? `\n${list.length} to look at, in ${done} scenes.` : `\nNothing goes through anything, in ${done} scenes.`); process.exit(list.length ? 1 : 0);
