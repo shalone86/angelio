@@ -444,12 +444,13 @@ videos:
   - {id: history-benedict, title: "Saint Benedict and the Monks", course: history, era: middle, status: done, lesson: history-middle-3d/01-saint-benedict-and-the-monks, note: "approved Dec 24, 2026"}
   - {id: history-hagia-sophia, title: "Hagia Sophia", course: history, era: middle, status: done, lesson: history-middle-3d/02-hagia-sophia, note: "approved Dec 24, 2026"}
   - {id: history-gregory-the-great, title: "Pope Saint Gregory the Great", course: history, era: middle, status: done, lesson: history-middle-3d/03-pope-saint-gregory-the-great, note: "approved Dec 24, 2026"}
-  - {id: history-cyril-and-methodius, title: "Saints Cyril and Methodius", course: history, era: middle, status: todo}
+  - {id: history-cyril-and-methodius, title: "Saints Cyril and Methodius", course: history, era: middle, status: done, lesson: history-middle-3d/04-saints-cyril-and-methodius, note: "approved Dec 26, 2026"}
   - id: who-is-vladimir-the-great-a-video-for-catholic-kid
     title: "Saint Vladimir and the Baptism of Kyiv"
     course: history
     era: middle
-    status: todo
+    status: done
+    lesson: history-middle-3d/05-saint-vladimir-and-the-baptism-of-kyiv
     replaces: [who-is-vladimir-the-great-a-video-for-catholic-kid]
     note: "988"
     voxels:
@@ -463,7 +464,7 @@ videos:
         - {slug: baptism-river, label: Dnieper River water, note: "Water ripples for the Baptism of Kyiv (988)"}
         - {slug: church-dome, label: Golden-domed church, note: "Churches Vladimir built in Kyiv (shared with What Is the Byzantine Rite?)"}
         - {slug: charity-basket, label: Food for the poor, note: "Vladimir sharing food and drink with the poor (shared with What Is Lent?)"}
-  - {id: history-east-and-west, title: "East and West Grow Apart", course: history, era: middle, status: todo, note: "1054, and the Eastern Catholic Churches that returned to union; hedge as the sources do"}
+  - {id: history-east-and-west, title: "East and West Grow Apart", course: history, era: middle, status: done, lesson: history-middle-3d/06-east-and-west-grow-apart, note: "approved Dec 26, 2026; 1054, and the Eastern Catholic Churches that returned to union; hedge as the sources do"}
   - {id: history-francis-and-dominic, title: "Saint Francis and Saint Dominic", course: history, era: middle, status: todo}
   - {id: history-thomas-aquinas, title: "Saint Thomas Aquinas", course: history, era: middle, status: todo}
   # · Missions and Reform ·
