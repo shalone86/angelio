@@ -341,4 +341,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **No flat ridges** (Thomas, Dec 26): far mountains are `peaks` in `kits/middle-benedict.js` (foothills, then high peaks with a lit and a dark side), as in the note on Nerses.
 - **"Who were soldiers" is shown** (Thomas, Dec 26): when the words say what somebody is, the clothes say it too. Thomas's brothers are `aquino-knight` and `aquino-knight-blue`.
 - **Every history and saints lesson says when it happened** (Dec 26): two to four years, famous battles and armies by name, each checked in a source.
-- **Monks and friars of the West have a shaved crown** (his pick, Dec 26): `tonsure: crown` beside `figure:` in the cast and in `thumb.hero`, from about 500 to 1800. Not Eastern monks, not today's monks and friars, not a man before he joins.
+- **Monks and friars of the West have a shaved crown** (his pick, Dec 26): `tonsure: crown` beside `figure:` in the cast and in `thumb.hero`, from about 500 to 1800. Not Eastern monks, not today's monks and friars, not a man before he joins. Bare heads only: on a figure with a hat, miter or hood it cuts the hat.
