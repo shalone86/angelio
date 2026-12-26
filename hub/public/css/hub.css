@@ -208,11 +208,16 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .game-tile .game-link { display: flex; flex-direction: column; flex: 1; color: var(--ink); text-decoration: none; }
 .game-tile .game-link:active { transform: translateY(2px); }
 .game-cover { position: relative; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #dbeafe, #c7defa); }
-.game-tile[data-game="candles"] .game-cover { background: linear-gradient(145deg, #1d2042, #323e78); }
-.game-tile[data-game="usher"] .game-cover { background: linear-gradient(145deg, #f0e6d2, #dccbb0); }
 .game-tile[data-game="porter"] .game-cover { background: linear-gradient(145deg, #e5ddcc, #cfc2a9); }
 .game-tile[data-game="match"] .game-cover { background: linear-gradient(145deg, #22356a, #37559f); }
-.game-tile[data-game="garden"] .game-cover { background: linear-gradient(145deg, #4f9d48, #367834); }
+/* The color behind each icon is the icon's own gradient, so the icon blends into its card (his note). A new game needs a line here. */
+.game-tile[data-game="candles"] .game-cover { background: linear-gradient(135deg, #a8324a, #cc575a, #ee7d6c); }
+.game-tile[data-game="usher"] .game-cover { background: linear-gradient(135deg, #0d7480, #2d979a, #4dbdb5); }
+.game-tile[data-game="garden"] .game-cover { background: linear-gradient(135deg, #3f7f3b, #5da053, #7cc268); }
+.game-tile[data-game="procession"] .game-cover { background: linear-gradient(135deg, #2a5fa8, #548ccb, #7fb9f0); }
+.game-tile[data-game="belltower"] .game-cover { background: linear-gradient(135deg, #4a3c86, #7364af, #9c8bda); }
+.game-tile[data-game="kitchen"] .game-cover { background: linear-gradient(135deg, #7a2350, #9f396b, #c05085); }
+.game-tile[data-game="which-way"] .game-cover { background: linear-gradient(#9fd8ff, #dff3ff 52%, #8ccb5e 52.5%, #5fa544); } /* its sky and grass, meeting at the icon's own horizon */
 .game-cover img { width: 58%; max-width: 170px; height: auto; aspect-ratio: 1; border-radius: 22%; box-shadow: 0 6px 16px rgb(0 0 0 / .22); } /* scales with the tile, centered */
 .game-cover .big-emoji { font-size: 3rem; line-height: 1; }
 
@@ -222,7 +227,7 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .game-meta p { margin: 0; font-size: .88rem; line-height: 1.3; color: var(--muted); }
 .game-foot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; font-size: .88rem; white-space: nowrap; }
 .game-tile .mine { font-weight: 800; color: #b8860b; }
-.game-tile .game-cta { display: inline-block; margin-top: 4px; padding: 6px 14px; border-radius: 999px; background: var(--sky-2); font-weight: 800; color: var(--ink); font-size: .9rem; }
+.game-tile .game-cta { display: inline-block; max-width: 100%; box-sizing: border-box; white-space: normal; line-height: 1.2; margin-top: 4px; padding: 6px 14px; border-radius: 999px; background: var(--sky-2); font-weight: 800; color: var(--ink); font-size: .9rem; }
 .game-tile .game-play { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 0 12px 12px; border-radius: 16px; background: linear-gradient(#ff9a1f, #e87500); color: #fff; text-decoration: none;
   font: 800 1.3rem/1 "Baloo 2", sans-serif; letter-spacing: .02em; box-shadow: 0 4px 0 #b85a00, 0 6px 12px rgb(0 0 0 / .14); transition: transform .08s; }
 .game-tile .game-play:hover { filter: brightness(1.05); }
