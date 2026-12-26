@@ -1,0 +1,90 @@
+# The party at the end of "The Modern Church" (Dec 2026), like the others (pray-3d/party). Not a lesson: no questions, no quiz, no cards. Grandpa says one welcome,
+# then the song goes round and round in a field at dusk for as long as the child stays (kits/party.js, kits/party-modern.js).
+# `kind: party` keeps it off the course's shelf: "Approve and send" refuses it.
+title: "The Modern Church Party"
+slug: modern-church-party
+status: draft
+kind: party
+course: history-modern-3d
+excerpt: >-
+  A celebration for children who finished the whole story of the Church: Grandpa, the class and people from every part of the world sing and dance round the great globe, under star lanterns.
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-mexico, missions-voyages, missions-lima, missions-kateri, modern-carmel, modern-grotto, modern-hidden, modern-council, modern-mercy, modern-today, party-modern]
+kicker: The Modern Church
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+# "This Is My Father's World", three times: everybody, the bright plucked notes alone and quiet for the prayer, then the whole band as the lanterns light up and the fireworks go off.
+music:
+  song: fathers-world-highlife
+  volume: 0.1
+  lift: 4
+  takes: [{}, { solo: accent, beat: false }, { take: 2, solo: melody }]
+
+stage:
+  set: world-party
+  # `party:` is [beat, what, …] in beats of the song: 64 to the round, 192 in all, four to the bar (the words are in kits/party-pray.js and kits/party.js).
+  # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson. No saints here: these are the people round them.
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" },
+      party: [[0, clap], [14, sway], [30, wave], [44, clap], [64, pray], [84, clap], [100, look], [108, clap], [129, watch, globe], [156, wave], [178, clap]] }
+    # the class: the inner ring
+    kid: { body: child-girl, figure: child-girl-idle, mark: in-1, walks: true, poses: { sheet: child-girl-poses }, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e0a030", shoes: "#3a2a20" },
+      party: [[0, hop], [16, clap], [24, ring, 1], [64, pray], [78, go, take, 0.8, [gap-f, gap-g]], [92, look], [98, go, in-1, 0.8, [gap-g, gap-f]], [116, clap], [129, watch, sky-r], [156, wave], [178, hop]] }
+    s1: { body: child, figure: child-idle, mark: in-2, walks: true, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a7ab8", shoes: "#3a2a20" },
+      party: [[0, clap], [12, twirl], [24, ring, 1], [64, pray], [84, twirl], [104, hop, b], [129, watch, sky-r], [156, wave], [178, clap]] }
+    s2: { body: child-girl, figure: child-girl-idle, mark: in-3, walks: true, poses: { sheet: child-girl-poses }, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#4f9a6a", shoes: "#3a2a20" },
+      party: [[0, hop, b], [12, step], [24, ring, 1], [64, pray], [84, step], [104, hop], [129, watch, sky-l], [154, wave], [178, hop, b]] }
+    s3: { body: child, figure: child-idle, mark: in-4, walks: true, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#d8782e", shoes: "#3a2a20" },
+      party: [[0, sway], [8, hop], [24, ring, 1], [64, pray], [78, go, hear, 0.8], [90, watch, kora], [100, go, in-4, 0.8], [116, clap], [129, watch, sky-l], [156, wave], [178, hop]] }
+    # the outer ring: people from the lands of the six lessons: Uganda, India, the Philippines, Poland, France, Peru, Ukraine, Portugal
+    uganda-w: { body: woman, figure: woman-idle, mark: out-1, walks: true, poses: { sheet: woman-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", dress: "#e0a030", belt: "#2f7a5a", shoes: "#3a2a20" },
+      party: [[0, clap], [12, step], [24, ring, -1], [64, pray], [84, step], [104, clap], [129, watch, sky-r], [156, sway]] }
+    peru-m: { stars: 2, body: man, figure: man-idle, mark: out-2, walks: true, poses: { sheet: man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", shirt: "#b8322e", belt: "#f0e8d4", shoes: "#3a2a20" },
+      party: [[0, clap], [12, sway], [24, ring, -1], [64, pray], [84, sway], [104, clap], [129, watch, sky-r], [156, sway]] }
+    france-w: { body: woman, figure: woman-idle, mark: out-3, walks: true, poses: { sheet: woman-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a", dress: "#5a78b8", belt: "#f0e8d4", shoes: "#3a2a20" },
+      party: [[0, step], [12, clap], [24, ring, -1], [64, pray], [84, clap], [104, step], [129, watch, sky-r], [156, sway]] }
+    india-m: { stars: 3, body: man, figure: man-idle, mark: out-4, walks: true, poses: { sheet: man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#f4ead0", belt: "#c8883a", shoes: "#3a2a20" },
+      party: [[0, sway], [12, clap], [24, ring, -1], [64, pray], [84, clap], [104, sway], [129, watch, sky-l], [156, sway]] }
+    poland-m: { stars: 2, body: man, figure: man-idle, mark: out-5, walks: true, poses: { sheet: man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#3f7a8a", belt: "#4a3020", shoes: "#3a2a20" },
+      party: [[0, sway], [12, clap], [24, ring, -1], [64, pray], [84, clap], [104, sway], [129, watch, sky-l], [156, sway]] }
+    india-w: { body: woman, figure: woman-idle, mark: out-6, walks: true, poses: { sheet: woman-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", dress: "#d8488a", belt: "#e8b838", shoes: "#3a2a20" },
+      party: [[0, sway], [12, sway], [24, ring, -1], [64, pray], [84, sway], [104, sway], [129, watch, sky-l], [156, sway]] }
+    ukraine-m: { stars: 3, body: man-beard, figure: man-beard-idle, mark: out-7, walks: true, poses: { sheet: man-beard-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3a1e", skin: "#f0c69a", shirt: "#f4ead0", belt: "#c8303a", shoes: "#3a2a20" },
+      party: [[0, hop], [12, clap], [24, ring, -1], [64, pray], [84, clap], [104, hop], [129, watch, sky-l], [156, sway]] }
+    manila-m: { body: man, figure: man-idle, mark: out-8, walks: true, poses: { sheet: man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", shirt: "#4f9a6a", belt: "#3a2820", shoes: "#3a2a20" },
+      party: [[0, clap], [12, step], [24, ring, -1], [64, pray], [84, step], [104, clap], [129, watch, sky-l], [156, sway]] }
+    # the band: a kora, a thumb piano, a drum, and two who sing
+    kora-man: { plays: kora, hold: hold-close, body: man, figure: man-idle, mark: kora, walks: true, poses: { sheet: man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#5e3820", shirt: "#2f9ab0", belt: "#f0b832", shoes: "#3a2a20" },
+      party: [[0, play]] }
+    thumb-girl: { plays: thumb-piano, hold: hold-close, body: child-girl, figure: child-girl-idle, mark: thumb, walks: true, poses: { sheet: child-girl-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#7a4a2c", dress: "#e8486a", shoes: "#3a2a20" },
+      party: [[0, play]] }
+    drummer: { stars: 2, plays: drum, taps: true, body: woman, figure: woman-idle, mark: drum, walks: true, poses: { sheet: woman-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", dress: "#8a5ac0", belt: "#f0b832", shoes: "#3a2a20" },
+      party: [[0, play]] }
+    sing-a: { stars: 2, body: child, figure: child-idle, mark: sing-1, walks: true, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#e0b48c", shirt: "#f07a34", shoes: "#3a2a20" },
+      party: [[0, sway], [24, watch, host], [64, pray], [84, clap], [118, look], [129, watch, sky-r], [156, sway]] }
+    sing-b: { stars: 3, body: old-man, figure: old-man-idle, mark: sing-2, walks: true, poses: { sheet: old-man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#c89060", shirt: "#4f7a9a", belt: "#4a3a2a", shoes: "#3a2a20" },
+      party: [[0, sway], [24, watch, host], [64, pray], [84, clap], [118, look], [129, watch, sky-r], [156, sway]] }
+    # by the tables: a Byzantine bishop, a priest, a sister in a white sari, a Swiss guard; the white cow comes by itself
+    bishop: { stars: 2, body: man-beard, figure: east-bishop-idle, mark: bishop, walks: true, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c" },
+      party: [[0, sway], [24, watch, host], [64, pray], [88, sway], [118, look], [129, watch, sky-l], [156, sway]] }
+    father-p: { stars: 3, body: man, figure: priest-cassock-idle, mark: guest, walks: true, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" },
+      party: [[0, sway], [24, watch, host], [64, pray], [88, sway], [118, look], [129, watch, sky-l], [156, sway]] }
+    sister: { body: woman, figure: mother-teresa-idle, mark: sister, walks: true, look: { eyes: "#2a1a10", skin: "#a8703e" },
+      party: [[0, sway], [24, watch, host], [64, pray], [84, clap], [118, look], [129, watch, sky-r], [156, sway]] }
+    guard: { stars: 2, body: man, figure: swiss-guard-idle, mark: guard, walks: true, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" },
+      party: [[0, sway], [24, watch, host], [64, pray], [88, sway], [118, look], [129, watch, sky-l], [156, sway]] }
+
+sections:
+  - id: welcome
+    say: >-
+      You did it! You finished the whole story of the Church, from the very first Pentecost to today! And the story isn't over, because now you are in it, too! Come and celebrate with us!
+    cues:
+      - { at: 0, camera: grandpa }
+  - id: party
+    loop: { song: fathers-world-highlife, bpm: 108, beats: 192 }
+    cues:
+      - { at: 0, camera: wide, ease: 9 }
+      - { at: 24, camera: music, ease: 9 }
+      - { at: 41, camera: table, ease: 9 }
+      - { at: 60, camera: end, ease: 10 }   # with 3 stars the lanterns, the globe and the fireworks, else Grandpa
+      - { at: 97, camera: grandpa, ease: 8.5 }   # back to him: the next round starts here, without a jump

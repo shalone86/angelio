@@ -11,6 +11,7 @@ export const PARTIES = {
   "early-church": { title: "The Early Church Party", where: "the harbor of Alexandria", sticker: "vox:party-early-church" },
   "middle-ages": { title: "The Middle Ages Party", where: "the green in front of the cathedral", sticker: "vox:party-middle-ages", lessons: 8 },   // `lessons`: no party before the course has that many (its last lesson may come a little after the party)
   "missions-and-reform": { title: "The Missions and Reform Party", where: "the square of a mission church", sticker: "vox:party-missions-and-reform", lessons: 5 },
+  modern: { title: "The Modern Church Party", where: "a wide field at dusk, under star lanterns", sticker: "vox:party-modern", lessons: 6 },
   celebrate: { title: "The Sacraments and the Mass Party", where: "the family's yard", sticker: "vox:party-celebrate" },
   "lent-easter": { title: "The Easter Party", where: "the family's yard, on Easter morning", sticker: "vox:party-easter" },
   "saints-friends-and-martyrs": { title: "The Friends and Martyrs Party", where: "the garden of heaven", sticker: "vox:party-saints" },   // a section of the Saints page, two story groups (saints.js SECTIONS)
