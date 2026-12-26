@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Song Maker · Angelio Studio</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2b2b2e">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="../draw/pixel.css">
+  <link rel="stylesheet" href="songs.css">
+</head>
+<body>
+  <header class="top">
+    <button class="ib" id="list" aria-label="My songs">☰</button>
+    <input id="title" class="title" placeholder="Song title" maxlength="80" autocomplete="off" aria-label="Song title">
+    <button class="ib" id="undo" aria-label="Undo" disabled>↶</button>
+    <button class="ib go" id="playAll" aria-label="Play the song">▶</button>
+    <button class="btn primary" id="save">Save</button>
+  </header>
+  <main class="sm">
+    <div class="row chips">
+      <button class="pillb" id="padsBtn"></button>
+      <button class="pillb" id="speedBtn"></button>
+      <button class="pillb" id="seasonBtn"></button>
+      <button class="pillb" id="midiBtn">🎹 MIDI</button>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="fit" id="fit" hidden></div>
+    <div id="song"></div>
+    <div class="row addparts" id="addParts"></div>
+    <section class="card" id="finish"></section>
+    <p class="note center"><a href="/studio/">← Studio</a> · <a href="/studio/hymns/">🎤 Record hymns</a> · <a href="/belltower/#/songs">🔔 Songbook</a></p>
+  </main>
+  <footer class="dock" id="dock">
+    <div class="clip" id="clip" hidden></div>
+    <div class="tools" id="tools"></div>
+    <div class="pads" id="pads"></div>
+  </footer>
+  <dialog id="sheet"><div id="sheetIn"></div></dialog>
+  <input type="file" id="midiFile" accept=".mid,.midi,audio/midi" hidden>
+  <script type="module" src="songs.js"></script>
+</body>
+</html>

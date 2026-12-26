@@ -212,6 +212,7 @@ saints, popes and seasonal extras beyond that are a bonus shelf. Music stays ope
   `workshop/plan/videos.yml`: a starter Christmas script and two outlines, for him to put in his own words.
 
 ## Catechism Music Series (32 Songs)
+**Song Maker** (built Dec 26, 2026, waiting to go live): he writes each song on his phone at angelio.org/studio/songs/ and it becomes a sing-along (`docs/wip/sing-shelf.md`).
 Companion songs paired with `workshop/plan/videos.yml` and procedural voxel music videos (`voxel-draw.js` / `Voxel.tsx`).
 Fewer words and more repeats keep kids listening (owner, Dec 2, 2026), so each song keeps to a few core ideas; 11 and 13
 are list songs (a line or two per sacrament or season over a shared chorus). **Source quotes for every song**

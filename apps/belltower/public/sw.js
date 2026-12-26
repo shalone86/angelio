@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v76";
+const VERSION = "v77";
 const APP = "belltower";
 const SHELL = `${APP}-shell-${VERSION}`;
 const RUNTIME = `${APP}-runtime-v1`;
@@ -10,7 +10,7 @@ importScripts("js/kit/sw-offline.js"); // trip downloads and the offline fallbac
 const ASSETS = [
   "./", "index.html", "manifest.webmanifest", "icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png",
   "css/base.css", "css/app.css", "js/app.js", "js/notes.js", "js/hymns.js", "js/floors.js", "js/ring.js", "js/ringers.js",
-  "js/book.js", "js/songbook.js", "js/sung.js", "js/audio.js", "js/tower.js", "js/play.js", "js/pair.js", "js/pull.js", "js/voice.js", "js/church.js", "js/season.js",
+  "js/book.js", "js/songbook.js", "js/sung.js", "js/songs.js", "js/audio.js", "js/tower.js", "js/play.js", "js/pair.js", "js/pull.js", "js/voice.js", "js/church.js", "js/season.js",
   "js/portraits.js", "js/vox.js", "js/looks.js", "js/belfry.js", "js/props.js", "vendor/three-r128.min.js",
   "js/styles.js", "js/tower-styles.js", "js/tower-dress.js", "js/bell-styles.js", "js/style-img.js", "js/style-preview.js", "js/style-season.js",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",

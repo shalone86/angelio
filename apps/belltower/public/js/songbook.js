@@ -4,6 +4,7 @@
 import { HYMNS, notesOf, wordsOf, syllables, versesOf, languagesOf, LANG_NAMES } from "./hymns.js";
 import { colorOf, nameOf, staffPos } from "./notes.js";
 import { churchYear } from "./church.js";
+import { ownSongs, withOwn, loadSongs, songsAnswered, fromStudio, PREVIEW_ID } from "./songs.js";
 import * as A from "./audio.js";
 import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS } from "./sung.js";
 
@@ -75,7 +76,7 @@ export function noteShape(beats) {
 /** Words to sing along with: some lines sung one syllable a note, or every line lit up whole (a chant set to its Slavonic). */
 const hasWords = (h) => !!h.lines?.length && (h.lines.some((l) => l.w) || h.lines.every((l) => l.t));
 /** Every hymn that has words kids can sing along with (a short part is left out when the whole hymn is here too). */
-export const singableHymns = () => HYMNS.filter((h) => hasWords(h)
+export const singableHymns = () => withOwn(HYMNS).filter((h) => hasWords(h)
   && !(h.part && HYMNS.some((o) => o !== h && !o.part && o.title === h.title && hasWords(o))));
 
 /** The Songbook's sections, in order; the season's own comes first (shelvesFor). Christmas carols come up all through Advent. */
@@ -85,6 +86,7 @@ export const SHELVES = [
   { id: "lent", title: "✝️ Lent and Holy Week", first: ["lent", "holy-week"] },
   { id: "easter", title: "🌅 Easter and Pentecost", first: ["easter", "pentecost"] },
   { id: "echo", title: "🗣️ Sing and Echo" },
+  { id: "ours", title: "🎵 More Songs" }, // songs from the Song Maker with no echo
   { id: "hymns", title: "⛪ Hymns" },
   { id: "eastern", title: "🎶 Divine Liturgy and Eastern Chant" },
   { id: "spiritual", title: "🙌 Spirituals" },
@@ -119,8 +121,8 @@ export function noteWords(line) {
   });
 }
 
-/** Whose turn a call-and-echo line is (hymns.js `turn`): the words on its badge. */
-export const TURNS = { call: "🎤 Leader", echo: "🙌 Echo" };
+/** Whose turn a line is (hymns.js `turn`): the words on its badge. "answer": the kids sing something else back. */
+export const TURNS = { call: "🎤 Leader", echo: "🙌 Echo", answer: "🙌 Kids" };
 
 /** Flatten a hymn (every verse, in one language) into a monotonic timeline of notes aligned with their lyric words. */
 export function buildTrack(hymn, speed = 0.78, lang = "en") {
@@ -179,20 +181,39 @@ export const LOOP_GAP = 2;
 
 /** Opened from Watch & Sing's hymn cards (?from=watch): the back buttons lead there, not into the tower. */
 const fromWatch = () => { try { return new URLSearchParams(globalThis.location?.search ?? "").get("from") === "watch"; } catch { return false; } };
-const WATCH = "/watch/";
+const WATCH = "/watch/", MAKER = "/studio/songs/";
+/** Where ◀ leads: back to whoever opened the song. */
+const backTo = () => (fromStudio() ? [MAKER, "Back to the Song Maker"] : fromWatch() ? [WATCH, "Back to Watch and Sing"] : ["#/songs", "All songs"]);
 
 const SEASON_TAG = {
   christmas: "⭐ Christmas", easter: "🌅 Easter", lent: "🌿 Lent", ordinary: "⛪ Hymn",
 };
 
-/** Render either the Songbook shelf (#/songs) or the interactive Sing-Along view (#/songs/:id). Returns cleanup(). */
+/**
+ * Render either the Songbook shelf (#/songs) or the interactive Sing-Along view (#/songs/:id). Returns cleanup().
+ * His own songs (songs.js) come from the network: the shelf is drawn again once they answer, and a song that is only
+ * there waits for them. A coded hymn being sung is left alone.
+ */
 export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
+  const known = !hymnId || HYMNS.some((h) => h.id === hymnId);
+  let gone = false, stop = () => {};
+  if (known || songsAnswered()) stop = mountSongs(app, hymnId, seasonId);
+  else app.innerHTML = `<section class="songbook"><p class="muted center">🎵 Finding your song…</p></section>`;
+  if (!songsAnswered()) loadSongs().then(() => {
+    const mine = ownSongs();
+    if (gone || (known && (hymnId ? !mine.some((s) => s.id === hymnId) : !mine.length))) return;
+    if (app.querySelector(".sing-stage[data-playing]")) return; // already singing: never swap the song under a child
+    stop(); stop = mountSongs(app, hymnId, seasonId);
+  });
+  return () => { gone = true; stop(); };
+}
+function mountSongs(app, hymnId, seasonId) {
   const list = singableHymns();
   if (!hymnId) {
     const shelves = shelvesFor(seasonId, list);
     const songCard = (h) => {
             const firstLine = wordsOf(h.lines.find((l) => l.w) ?? {}).map((w) => w.text).join(" ");
-            const tag = h.catechism ? "🗣️ Sing and echo" : h.carol ? "⭐ Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : h.spiritual ? "🙌 Spiritual" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
+            const tag = h.catechism ? "🗣️ Sing and echo" : h.own ? "🎵 Song" : h.carol ? "⭐ Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : h.spiritual ? "🙌 Spiritual" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
             return `<a class="song-card card" href="#/songs/${h.id}">
               <span class="song-tag">${tag}</span>
               <b>${esc(h.title)}</b>
@@ -213,7 +234,8 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
     return () => {};
   }
 
-  const idx = Math.max(0, list.findIndex((h) => h.id === hymnId));
+  const idx = list.findIndex((h) => h.id === hymnId);
+  if (idx < 0) return mountSongs(app, "", seasonId); // taken off the site, or a wrong address: the whole shelf
   const hymn = list[idx];
   const prev = list[(idx - 1 + list.length) % list.length];
   const next = list[(idx + 1) % list.length];
@@ -247,7 +269,7 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
   app.innerHTML = `
     <section class="sing-stage">
       <div class="sing-head">
-        ${fromWatch() ? `<a class="icon-btn" href="${WATCH}" aria-label="Back to Watch and Sing">◀</a>` : `<a class="icon-btn" href="#/songs" aria-label="All songs">◀</a>`}
+        <a class="icon-btn" href="${backTo()[0]}" aria-label="${backTo()[1]}">◀</a>
         <div class="sing-title-box">
           <h1>🎵 ${esc(hymn.title)}</h1>
           <p class="muted small">${esc(hymn.credit ?? "Public domain hymn")} · Sing along!</p>
@@ -278,7 +300,7 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
       <p class="sing-hint muted small" data-loop-hint>🔁 Tap a line to practice it</p>
       <div class="sing-lyrics card" data-lyrics></div>
 
-      <div class="sing-nav">
+      <div class="sing-nav"${hymn.id === PREVIEW_ID ? " hidden" : ""}>
         <a class="btn small" href="#/songs/${prev.id}">◀ ${esc(prev.title)}</a>
         <a class="btn small ghosty" href="#/songs">🎵 All Songs</a>
         <a class="btn small" href="#/songs/${next.id}">${esc(next.title)} ▶</a>
@@ -484,6 +506,7 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id) {
   const setPlaying = (on) => {
     if (on === playing) return;
     playing = on;
+    app.querySelector(".sing-stage")?.toggleAttribute("data-playing", on);
     if (playing) {
       A.ctx()?.resume?.();
       if (curTime >= track.totalSec) curTime = 0;

@@ -15,6 +15,21 @@
 - **Cards are a made copy:** after changing a hymn in `apps/belltower/public/js/hymns.js`, run `node tools/hymn-cards.mjs`
   (`npm test` fails until you do). The local pictures show an empty Jesse Tree card: only the local stand-in.
 
+## Song Maker: he writes the songs himself (his ask, Dec 26, 2026)
+
+**Status:** built on branch `claude/clever-hamilton-gajjiz`, not live. **Next step:** merge to main (deploys the hub, Bell Tower and
+Watch & Sing), then he writes one on his phone and says what's slow or confusing.
+
+![Writing a song, pasting a tune, and trying it as a sing-along](../img/song-maker.png)
+
+- **Does:** type the words (split into syllables), tap colored notes; 3, 5, 6 or 8 notes, or pick his own (8 at most). Each line: Echo, Leader,
+  Kids or Everyone. Repeat a line or a whole part: the same, new words, or a new tune; "Chorus again" follows the chorus when it changes;
+  copy a few notes and paste both, the tune or the words. Play it live; MIDI keyboard (not on iPhone or iPad), MIDI file in and out.
+- **Then:** "Put it on the site" adds it to the Songbook and Watch & Sing by itself. His older Catechism songs open in it too, the
+  unfinished "Jesus Teaches God Is Love" among them.
+- **Doesn't:** sharps, flats, chords or harmony; words from a MIDI file; sing the words (bells or choir, until he records it on the Hymns page).
+- **Not checked:** a real iPhone, a real MIDI keyboard.
+
 ## Sections, and Christmas carols (his ask, Dec 24, 2026)
 
 ![The Songbook in sections, and the carols on Watch & Sing](../img/songbook-sections.png)
@@ -46,7 +61,7 @@ site (`DRAFTS` in `hymns.js`): he says some notes are wrong and had no time to s
 ![Who Are the Saints? as call and echo](../img/songbook-call-and-echo.png)
 
 - **Does:** every line twice, 🎤 Leader (an octave lower) then 🙌 Echo; one chorus, one verse; the words follow along.
-- **Doesn't yet:** let him type a song in the Studio (it is in `hymns.js`, made with `turns()`), or start from its lesson's page.
+- **Doesn't yet:** start from its lesson's page.
 - **How the notes were found:** his voice was separated from the recording, then its pitch was compared note by note with
   what we wrote: 86 of 90 land within a half step (octaves aside). Three of the other four are the first or last note of a line.
   The Sign of the Cross: 104 of 108. God Created It All: 124 of 136 (10 more are just past a half step).
@@ -59,7 +74,7 @@ The plan of 32 songs is in ROADMAP.md ("Catechism Music Series"). Words from his
 |---|---|
 | Who are the Saints, Jesus Teaches God is Love, God Created It All, Sign of the Cross, Jesus Wants Us to Forgive, Jesus is Lord, Who is Jesus Christ ("Glory to Jesus!" answers), Blessings | Eucharist (Baa Baa Black Sheep), Baptism (Mary Had a Little Lamb), Body of Christ (Head, Shoulders), Priest Indeed (If You're Happy), I Love to Pray (Apples and Bananas), We Hope to Go to Heaven (A Tisket A Tasket), When We Go to Mass (Mulberry Bush) |
 
-The words are his: never write them. To build: a way to type a song in the Studio.
+The words are his: never write them. He can type them in the Song Maker (above).
 
 ## Five looks for the notes
 

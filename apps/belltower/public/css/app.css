@@ -381,7 +381,7 @@ body.bell-game .topbar { display: none; }
 .sing-vnum { font: 800 .8rem var(--font-body) !important; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 10px 0 2px !important; }
 /* Call and echo: the leader's line, then the kids' line, each with its badge (over the notes and by the words). */
 .sing-turn { display: inline-block; font: 800 .8rem/1.5 var(--font-body); padding: 1px 9px; border-radius: 99px; background: #e0e7ff; color: #312e81; white-space: nowrap; }
-.sing-turn.turn-echo, .turn-echo .sing-turn { background: #fde047; color: #1f1606; }
+.sing-turn.turn-echo, .turn-echo .sing-turn, .sing-turn.turn-answer, .turn-answer .sing-turn { background: #fde047; color: #1f1606; }
 .sing-turn.on-lane { position: absolute; top: 6px; z-index: 1; }
 .sing-verse { transition: opacity .2s; }
 .sing-verse:not(.now) { opacity: .6; }
@@ -396,7 +396,8 @@ body.bell-game .topbar { display: none; }
 .sing-lyrics p[data-line]:focus-visible { outline: 3px solid #d97706; }
 .sing-lyrics p[data-line].loop { border-color: #d97706; background: rgb(253 230 138 / .35); }
 .sing-lyrics p[data-line].loop::before { content: "🔁 "; }
-.sing-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
+.sing-nav[hidden] { display: none; }
+.sing-nav:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
 @media (prefers-color-scheme: dark) {
   .sing-ribbon { background: linear-gradient(180deg, #1b2236 0%, #222b44 68%, #2a2417 100%); }
   .sing-staff i { background: rgb(255 255 255 / .14); }

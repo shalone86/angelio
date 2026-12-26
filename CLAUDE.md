@@ -83,6 +83,11 @@
   in R2 (`content/hymns/`, not in the nightly backup yet); a hymn with no recording keeps the coded choir and bells
   (`docs/wip/sing-shelf.md`).
 
+- **Song Maker** (Dec 26, 2026, his ask: write songs on his phone that are sing-alongs by themselves): angelio.org/studio/songs/
+  (`hub/public/studio/songs/`; rules in `hub/public/js/song-maker.js`). A song may use 8 notes at most (5 to start). Songs live only in the
+  Studio (`content/songs/songs.json`, nightly copy `backup/songs.json`); the ones on the site come from `/api/songs` into Bell Tower's Songbook
+  (`songs.js`) and Watch & Sing (`own-songs.js`), and win over a coded hymn with the same id. Never write his words.
+
 - **Characters and props (owner's rule, Dec 17, 2026; changed Dec 18, his words: "whatever we make can go straight to the
   diorama, I don't need to approve everything any more. My main thing for approving is the videos, I do those 1 by 1"):**
   AI may make characters, props, animals and places, and they go live without waiting for him. As soon as one is made:
