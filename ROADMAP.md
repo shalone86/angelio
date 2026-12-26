@@ -685,6 +685,11 @@ questions, public domain).
   responsibilities. A natural tie-in with Catholic social teaching: the common good, the dignity of
   every person, and subsidiarity (solve things at the most local level first).
 
+## Maybe someday (his ideas, not part of 1.0)
+
+- **Vocation adventure** (Dec 26, 2026): a choose-your-life game, from Baptism on. `docs/wip/vocation-adventure.md`
+- **Angelio on TV** (Dec 26, 2026): a Roku app, lessons and the adventure played with the remote. `docs/wip/tv-app.md`
+
 ## Platform
 
 - **Catholic words and themes** in questions across all apps (counting rosary beads, saints' names in grammar sentences, feast days in the calendar questions). Plan: keep each app's question banks in data files so a "Catholic" set can be swapped in.
