@@ -130,7 +130,7 @@
   // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
   // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
   /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
-  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5 };
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5, "sit-wave": 5, "sit-reach": 5 };
   /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
   const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], bless: [7], pour: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
   const HAND = "#00ff00";                                         // his hand voxel in a hold pose: held things sit on it
@@ -226,6 +226,16 @@
         const fr = P.map((pts) => apply(L[0], { del: arm, add: pts.map(([dx, dy, z], i) => { const src = i === pts.length - 1 ? hand : sleeve; return [cX + dx, sh + dy, z, ...src.slice(3)]; }) }));
         const [f, c, l, r] = fr.map((x) => L.push(x) - 1);
         ids.cross = [f, c, l, r]; ids["cross-east"] = [f, c, r, l];
+      }
+    }
+    // Raising a hand, or reaching one out, from the couch (his note, Dec 26: "one character stands on the couch, that's not proper"): his sit frame
+    // with only the arm of his wave or reach frame, one row lower as his sit frame is.
+    if (has(5) && eyeC.length) {
+      const eye = (f) => Math.max(...f.filter((c) => String(c[3]).toLowerCase() === e).map((c) => c[1])), dy = eye(L[5]) - eye(L[0]), seat = Math.min(...L[5].map((c) => c[1]));
+      for (const [id, k] of [["sit-wave", 6], ["sit-reach", 7]]) if (has(k) && Number.isFinite(dy)) {
+        const d = diff(L[0], L[k]), up = d.add.filter((c) => c[1] > floor + 1).reduce((a, c) => (!a || c[1] > a[1] ? c : a), null); if (!up) continue;
+        const side = Math.sign(up[0] - mid), arm = (c) => c[1] > floor && Math.sign(c[0] - mid) === side && Math.abs(c[0] - mid) > 1, low = (c) => [c[0], c[1] + dy, ...c.slice(2)], keep = (c) => c[1] >= seat;
+        ids[id] = [L.push(apply(L[5], { add: d.add.filter(arm).map(low).filter(keep), del: d.del.filter(arm).map(low) })) - 1];
       }
     }
     // Sitting on the ground (his picks, Dec 20): his sit frame on a floor mark is `sit`; `sit-long` has the legs one voxel

@@ -359,3 +359,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Whoever reads the Gospel is behind the ambo, the open book before him** (Which Way, Dec 26): `gospel-ambo` (West), `gospel-east` (East).
 - **Water at a baptism runs over the head and into the font** (Which Way, Dec 26), never onto the floor.
 - **A supper has real dishes** (Which Way, Dec 26; first said Dec 22): `food:` on the family table.
+- **Nobody stands on a couch** (Which Way, Dec 26): "that's not proper". A sitting person raises a hand sitting down (`sit-wave`), or stands on the floor.
+- **The priest's hands move** when he baptizes, sprinkles or anoints (Which Way, Dec 26): `priest-mass-pour`, `priest-mass-sprinkle`, `east-priest-sprinkle`.
+- **The church fits who it's about** (Which Way, Dec 26): a Roman monk isn't at a Byzantine church, and a church outdoors has a village round it, not two trees.
+- **Byzantine confession: the stole is over the penitent** when God's forgiveness is spoken (Which Way, Dec 26): `stole.on`.
+- **Jesus is never smaller than the people around him** (Which Way, Dec 26): he stood farther back; put him level with them.
+- **What people do answers the danger** (Which Way, Dec 26): sandbags, high ground and help stop a river; soup and a prayer alone don't.

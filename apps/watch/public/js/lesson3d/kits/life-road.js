@@ -13,7 +13,10 @@
 //   SETS["hermit-forest"], ["hermit-cave"], ["hermit-desert"]   a hermit alone: Radonezh's woods, Benedict's cave, Anthony's desert. Options: `build: true`
 //                           (he builds: parts home.chapel, home.roof, home.garden, each grows as its part goes 0 to 1), `night: true` (dark, stars, wind;
 //                           parts night.lamp, night.visit: a bear, a raven, a lizard). Marks: hermit, g1…g3 (people who came). Shots: wide, near.
-//   PROPS: hermit-garden, night-raven, sand-lizard, gospel-stand, work-bench, canvas-tent, fire-barrel, each with a .vox for the Drawings checklist.
+//   SETS["easter-village"]  the blessing of baskets (lent-easter.js) with a village round it; the church is a prop on mark `church`.
+//   SETS["river-flood"]     a storm, a river rising, a church on a dry hill. Parts: river.rise, river.wall, river.boat. Marks: me, n, k1, k2, heap,
+//                           wall-1, wall-2, foot, up-1…up-4, in-1, in-2. Shots: wide, hill, river.
+//   PROPS: sandbag, hermit-garden, night-raven, sand-lizard, gospel-stand, work-bench, canvas-tent, fire-barrel, each with a .vox for the Drawings checklist.
 (function (root) {
   "use strict";
   if (!root.LessonCore.voxels) return;   // load how-we-live before this kit
@@ -115,19 +118,78 @@
       if (!way && d > 1.3 && r > 0.985) { const q = Math.round(x / 0.1), w = Math.round(z / 0.1); F.set(q, 0, w, "#4f9a3e"); F.set(q, 1, w, pick(["#ff6b6b", "#ffd34d", "#ffffff", "#c792ea"], i, k, 5)); }
     }
     scene.add(G.mesh(THREE, { cast: false }), F.mesh(THREE));
-    const model = (slug, x, z, ry, size) => { const vox = opts.models?.[slug]; if (!vox) return; const { group } = PROPS.model(THREE, { spec: { vox, size, merged: true } }); group.position.set(x, 0, z); group.rotation.y = ry; scene.add(group); };
-    model("town-house-cottage", -8.9, 0.6, Math.PI / 2, 0.15);
-    if (opts.church === "west") model("lesson-village-church", 0.3, -9.8, 0, 0.085); else model("lesson-domed-church", 0.3, -9.8, 0, 0.1);
-    model("town-house-long", 8.2, -3.6, 0, 0.15);
-    for (const [slug, x, z, s, r] of [["lesson-fir-tree", -4.6, -4.4, 0.055, 0], ["lesson-fir-tree", -6.2, -6.6, 0.06, 1], ["lesson-fir-tree", -4.0, -9.0, 0.06, 1], ["lesson-fir-tree", 5.0, -10.4, 0.055, 3], ["lesson-fir-tree", -9.4, -5.4, 0.06, 2], ["lesson-fir-tree", 12.4, -5.6, 0.055, 2],
-      ["lesson-fruit-tree", -7.4, 5.2, 0.065, 0], ["lesson-fruit-tree", -7.8, -11.2, 0.07, 1], ["lesson-fruit-tree", 12.6, 1.8, 0.065, 2], ["lesson-fruit-tree", -3.6, 9.4, 0.065, 1], ["lesson-fruit-tree", 4.2, -2.6, 0.055, 1],
-      ["lesson-birch-tree", -12.4, 4.4, 0.065, 2], ["lesson-birch-tree", 8.4, -11, 0.065, 1], ["lesson-birch-tree", -12, -1.8, 0.06, 0]]) model(slug, x, z, r, s);
+    const model = (slug, x, z, ry, size) => { const vox = opts.models?.[slug]; if (!vox) return; const { group } = PROPS.model(THREE, { spec: { vox, size, merged: true } }); group.position.set(x, 0, z); group.rotation.y = ry; scene.add(group); return group; }, homes = [];
+    homes[0] = model("town-house-cottage", -8.9, 0.6, Math.PI / 2, 0.15);
+    // built on all four sides (the village church was a front and one wall: "only partially built", his note, Dec 26)
+    homes[1] = opts.church === "west" ? model("lesson-latin-parish", 0.3, -9.4, 0, 0.13) : model("lesson-domed-church", 0.3, -9.4, 0, 0.1);
+    homes[2] = model("town-house-long", 8.2, -3.6, 0, 0.15);
+    for (const [slug, x, z, s, r] of [["lesson-fir-tree", -4.6, -4.4, 0.055, 0], ["lesson-fir-tree", -6.2, -6.6, 0.06, 1], ["lesson-fir-tree", -5.3, -10.6, 0.055, 1], ["lesson-fir-tree", 5.9, -10.8, 0.055, 3], ["lesson-fir-tree", -9.4, -5.4, 0.06, 2], ["lesson-fir-tree", 12.4, -5.6, 0.055, 2],
+      ["lesson-fruit-tree", -7.4, 5.2, 0.065, 0], ["lesson-fruit-tree", -9.0, -11.4, 0.07, 1], ["lesson-fruit-tree", 12.6, 1.8, 0.065, 2], ["lesson-fruit-tree", -3.6, 9.4, 0.065, 1], ["lesson-fruit-tree", 4.2, -2.6, 0.055, 1],
+      ["lesson-birch-tree", -12.4, 4.4, 0.065, 2], ["lesson-birch-tree", 9.6, -11.6, 0.065, 1], ["lesson-birch-tree", -12, -1.8, 0.06, 0]]) model(slug, x, z, r, s);
     const C1 = Math.PI / 4;                                                     // facing whoever is looking
     return {
       marks: { start: mk(0, 7.4, Math.PI), middle: mk(0, 1.0, C1), boy: mk(-1.3, 2.2, C1), girl: mk(1.3, -0.4, C1), "to-1": mk(-5.6, 0.6, -Math.PI / 2), "to-2": mk(0.25, -5.4, Math.PI), "to-3": mk(8.2, -0.6, Math.PI) },
       shots: { wide: { pos: [15, 13.5, 15], look: [0, 0, -1] } }, far: 90, still: true,
-      iso: { pos: [24, 20.5, 23], look: [0, 0.6, -1], half: 7.4, wide: 10.2, ends: [[-8.9, 4.4, 0.6], [0.3, 7.2, -9.8], [8.2, 4.4, -3.6]] },
+      iso: { pos: [24, 20.5, 23], look: [0, 0.6, -1], half: 7.4, wide: 10.2, ends: [[-8.9, 4.4, 0.6], [0.3, 5.9, -9.4], [8.2, 4.4, -3.6]],
+        homes: homes.map((g) => { if (!g) return null; g.updateMatrixWorld(true); return new THREE.Box3().setFromObject(g).expandByScalar(0.25); }) },   // a tap anywhere on a building takes its road (his note, Dec 26)
     };
+  };
+
+  // ───────── Easter in the village ─────────
+  /** `basket-blessing` with a village round it (his note, Dec 26: "almost nothing there, just two trees"): houses, trees, a picket fence, tulips, hills,
+      the church on its mark is the family's own. The holy water goes on for 16 seconds. */
+  SETS["easter-village"] = function (THREE, scene, opts = {}) {
+    const base = SETS["basket-blessing"](THREE, scene, opts), model = (slug, x, z, ry, size) => { const vox = opts.models?.[slug]; if (!vox) return; const { group } = PROPS.model(THREE, { spec: { vox, size, merged: true } }); group.position.set(x, 0, z); group.rotation.y = ry; scene.add(group); };
+    model("town-house-cottage", -6.1, -5.8, 0.35, 0.13); model("town-house-tall", -9.6, -8.4, 0.3, 0.12); model("town-house-corner", 6.6, -6.2, -0.35, 0.12); model("town-house-twin-chimney", 10.4, -8.6, -0.3, 0.13);
+    for (const [slug, x, z, s, r] of [["lesson-fir-tree", -4.2, -10.2, 0.05, 1], ["lesson-fir-tree", 4.4, -10.6, 0.05, 2], ["lesson-birch-tree", -7.7, -11, 0.055, 0], ["lesson-birch-tree", 7.8, -11, 0.055, 1], ["lesson-fruit-tree", -8.3, -4.6, 0.055, 1], ["lesson-fruit-tree", 8.9, -4.9, 0.055, 3]]) model(slug, x, z, r, s);
+    const F = fineLayer(0.05), H = fineLayer(0.4); F.box(0.05, 0, -1.2, 0.95, 0.3, -0.45, (x, y, z) => (y > 4 ? pick(["#c9c2b2", "#d2cbbb", "#beb7a7"], x >> 2, z >> 2) : pick(["#a9a294", "#b2ab9d"], x >> 2, y >> 1, z >> 2)));   // the stone step the priest blesses from, so his arm is seen over the baskets
+    for (const [a, b] of [[-8.8, -2.7], [2.7, 8.8]]) for (let x = a; x < b; x += 0.25) { F.box(x, 0, -3.35, x + 0.1, 0.5 + (Math.round(x * 4) % 2 ? 0 : 0.05), -3.3, "#f8f4ea"); F.box(x, 0.15, -3.4, x + 0.25, 0.2, -3.35, "#e6dfcc"); F.box(x, 0.35, -3.4, x + 0.25, 0.4, -3.35, "#e6dfcc"); }
+    for (const [a, b] of [[-6.4, -2.7], [2.7, 6.6]]) for (let x = a, i = 0; x < b; x += 0.2, i++) { const z = -3.12 + hash(i, 2) * 0.16, h = 0.2 + hash(i, 5) * 0.1, c = ["#e8485a", "#f7c531", "#ffffff", "#e98ab8", "#a06ac8"][Math.floor(hash(i, a * 3) * 5)]; F.box(x, 0, z, x + 0.05, h, z + 0.05, "#4f8f45"); F.box(x - 0.05, h, z - 0.05, x + 0.1, h + 0.1, z + 0.1, c); F.box(x - 0.05, h + 0.1, z, x, h + 0.15, z + 0.05, c); F.box(x + 0.05, h + 0.1, z, x + 0.1, h + 0.15, z + 0.05, c); }
+    for (let x = -70; x <= 70; x++) for (let k = 0; k < 2; k++) { const h = Math.round((k ? 5 : 3) + Math.sin(x * 0.1 + k * 2) * 1.7 + Math.sin(x * 0.27 + k) * 0.8); for (let y = -1; y <= h; y++) H.set(x, y, k ? -52 : -42, pick(k ? ["#a9cf96", "#b2d6a0", "#a0c88c"] : ["#8fc277", "#98ca80", "#87ba6e"], x >> 1, y)); }
+    scene.add(aside(F.mesh(THREE)), H.mesh(THREE, { cast: false })); const water = base.parts["baskets.water"];
+    return { ...base, parts: { ...base.parts, "baskets.water": { ...water, fade: 16 } }, shots: { ...base.shots, wide: { pos: [0.5, 2.0, 6.7], look: [0.12, 1.4, -2.0] } } };
+  };
+
+  // ───────── the river is rising ─────────
+  /** A bag of sand, tied at one end. 2.5 cm blocks. */
+  const bagVox = () => { const v = new Vox(), C1 = ["#cdb888", "#c4ae7c", "#d6c294"]; for (let x = -8; x <= 8; x++) for (let y = 0; y <= 5; y++) for (let z = -5; z <= 5; z++) if ((x / 8.6) ** 4 + ((y - 2.5) / 3.3) ** 4 + (z / 5.5) ** 4 <= 1) v.set(x, y, z, Math.abs(x) === 6 && y > 3 ? "#a8915e" : pick(C1, x >> 1, y >> 1, z >> 1)); v.box(9, 2, -1, 10, 3, 1, "#b8a270"); v.box(9, 1, -2, 9, 4, 2, "#8a6a40"); return v; };
+  PROPS["sandbag"] = (THREE) => { const group = new THREE.Group(), m = bagVox().mesh(THREE, 0.025); m.position.y = -0.07; group.add(m); group.userData.box = new THREE.Vector3(0.44, 0.15, 0.27); group.userData.grip = [0, -0.02, 0.06]; return { group }; };
+  PROPS["sandbag"].vox = bagVox;
+  /** The watering can (lent-easter.js) as somebody carries it: the spout out and away from him, never toward his face (his note, Dec 26). */
+  if (PROPS["watering-can"]) PROPS["can-in-hand"] = (THREE, o) => { const group = new THREE.Group(), g = PROPS["watering-can"](THREE, o ?? {}).group; g.rotation.y = -2.2; g.position.y = -0.12; group.add(g); group.userData.box = new THREE.Vector3(0.24, 0.24, 0.24); group.userData.grip = [0.03, -0.1, 0.02]; return { group }; };
+  /** A village by a river in a storm. Parts: `river.rise` (the water comes up to the top of the bank), `river.wall` (three rows of sandbags, and the water stops
+      behind them), `river.boat` (a boat comes to help). The church (`church: west`) stands dry on a hill on the left; walk to `foot`, then to `up-1`…`up-4`. */
+  SETS["river-flood"] = function (THREE, scene, opts = {}) {
+    scene.background = new THREE.Color("#7488a0"); scene.fog = new THREE.Fog("#8294a8", 10, 34); const S = 0.1, G = fineLayer(S), B = fineLayer(0.05);
+    const soft = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }, hill = (x) => soft((-1.9 - x) / 2.4), mid = (x) => -3.7 - Math.max(0, -x - 0.4) * 1.5, H = 1.1, rampY = (x) => H * Math.max(0, Math.min(1, (-1.9 - x) / 2.4));
+    for (let i = -110; i < 110; i++) for (let k = -150; k < 55; k++) { const x = (i + 0.5) * S, z = (k + 0.5) * S, d = z - mid(x), lane = x < 4.6 && x > -4.7 && Math.abs(z + 0.25) < 0.75 + hash(i, k) * 0.1;
+      let y = Math.abs(d) < 1.75 ? -7 : Math.abs(d) < 1.95 ? -3 : -1; if (d < -1.95) y = 1 + Math.round(Math.min(5, -d - 2) * 0.6); else if (d > 1.95) y = Math.round(rampY(x) / S) - 1;
+      const c = Math.abs(d) < 1.95 ? pick(["#6a553c", "#735d42"], i, k) : lane ? pick(["#b39a70", "#aa9066", "#bca47a"], i >> 1, k >> 1) : pick(["#5c8f4c", "#558646", "#649852", "#5f924e"], i >> 1, k >> 1); for (let q = Math.max(-8, y - 3); q <= y; q++) G.set(i, q, k, q === y ? c : "#6a553c"); if (!lane && Math.abs(d) > 2.1 && hash(i, k, 4) > 0.985) G.set(i, y + 1, k, "#4c7c3e"); }
+    scene.add(G.mesh(THREE)); const model = (slug, x, y, z, ry, size) => { const vox = opts.models?.[slug]; if (!vox) return null; const { group } = PROPS.model(THREE, { spec: { vox, size, merged: true } }); group.position.set(x, y, z); group.rotation.y = ry; scene.add(group); return group; };
+    model(opts.church === "west" ? "lesson-latin-parish" : "church-byzantine", -5.3, H, -2.9, 0.3, 0.085); model("town-house-cottage", 5.7, 0, -0.9, -0.5, 0.115); model("town-house-tall", 1.0, 0.3, -7.6, 0.1, 0.11); model("town-house-corner", 4.9, 0.35, -8.0, -0.15, 0.11);
+    for (const [slug, x, y, z, s, r] of [["lesson-fir-tree", -1.6, 0.25, -10.4, 0.05, 0], ["lesson-fir-tree", 8.2, 0.3, -8.2, 0.055, 1], ["lesson-birch-tree", 3.1, 0.3, -10.6, 0.05, 2], ["lesson-fruit-tree", -7.6, H, -1.6, 0.05, 1], ["lesson-fir-tree", -8.4, H, -4.6, 0.05, 2]]) model(slug, x, y, z, r, s);
+    // the water, with foam and leaves running down it
+    const W = fineLayer(S), river = new THREE.Group(); for (let i = -110; i < 110; i++) for (let k = -150; k < 0; k++) { const x = (i + 0.5) * S, d = (k + 0.5) * S - mid(x); if (Math.abs(d) < 1.96) W.set(i, 0, k, pick(["#4a7390", "#446b87", "#527c99", "#4c7692"], (i + Math.round(Math.sin(k * 0.5) * 3)) >> 2, k >> 1)); } river.add(W.mesh(THREE, { cast: false })); scene.add(river);
+    const M = new THREE.Matrix4(), foam = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.03, 0.06), new THREE.MeshLambertMaterial({ color: "#c4dbe8" }), 44); foam.frustumCulled = false; river.add(foam);
+    const RN = 170, rain = new THREE.InstancedMesh(new THREE.BoxGeometry(0.012, 0.22, 0.012), new THREE.MeshBasicMaterial({ color: "#d4e4f2", transparent: true, opacity: 0.55, depthWrite: false }), RN); rain.frustumCulled = false; rain.userData.ignoreBounds = true; scene.add(rain);
+    // the wall: three rows of bags along the bank, and a heap to take them from
+    const bag = bagVox(), rows = [0, 1, 2].map((r) => { const g = new THREE.Group(); for (let i = 0; i < 15 - r; i++) { const m = bag.mesh(THREE, 0.025); m.position.set(-1.35 + i * 0.43 + r * 0.215, 0, -1.52 + (i % 2) * 0.02); m.rotation.y = (hash(i, r) - 0.5) * 0.16; g.add(m); } g.position.y = r * 0.145; g.visible = false; scene.add(g); return g; });
+    for (const [x, y, z, a] of [[3.35, 0, -0.55, 0.3], [3.8, 0, -0.62, -0.2], [3.55, 0, -0.25, 0.1], [3.55, 0.145, -0.5, 0.9]]) put(THREE, scene, bag, 0.025, x, y, z, a);
+    const boat = new THREE.Group(); if (PROPS["lake-boat"]) boat.add(PROPS["lake-boat"](THREE, { spec: { mast: false } }).group); boat.scale.setScalar(0.62); scene.add(boat); boat.visible = false;
+    const lamp = new THREE.PointLight("#ffc070", 0.9, 7, 1.3); lamp.position.set(-4.5, H + 1.3, -1.5); scene.add(lamp); B.box(-4.55, H, -1.75, -4.5, H + 1.2, -1.7, "#4a3a2c"); B.box(-4.6, H + 1.2, -1.8, -4.45, H + 1.4, -1.65, "#ffd890"); scene.add(B.mesh(THREE));
+    scene.add(new THREE.HemisphereLight("#dbe6f4", "#6a7258", 0.72)); sun(THREE, scene, "#e4ecf8", 0.42, [-3.4, 8, 5.4], [0, 0, -0.8], 8);
+    let rise = 0, wall = 0, come = 0;
+    return { marks: { me: mk(0.35, -0.35, 0.1), n: mk(1.5, -0.45, -0.35), k1: mk(-0.75, -0.1, 0.4), k2: mk(-1.45, -0.4, 0.55), heap: mk(2.75, -0.3, -1.0), "wall-1": mk(-0.3, -0.75, 0.5), "wall-2": mk(1.9, -0.8, -0.4), foot: mk(-1.85, -0.1, -1.4), "foot-2": mk(-1.6, 0.4, -1.4), "up-1": mk(-4.0, 0.05, 0.5, H), "up-2": mk(-4.85, -0.15, 0.35, H), "up-3": mk(-3.25, 0.5, 0.3, rampY(-3.25)), "up-4": mk(-5.7, 0.05, 0.3, H), "in-1": mk(4.6, 0.6, -1.2), "in-2": mk(3.0, 0.25, -0.8) },
+      shots: { wide: { pos: [0.2, 2.1, 5.3], look: [0.1, 0.85, -1.6] }, hill: { pos: [-3.7, 2.7, 6.2], look: [-4.3, 1.75, -1.2] }, river: { pos: [0.7, 2.2, 3.9], look: [0.8, 0.45, -2.2] } },
+      solids: [[1.65, -1.52, 6.4, 0.35, 0.5], [3.55, -0.45, 0.9, 0.6, 0.4], [5.7, -0.9, 2.6, 2.0, 2]], solidNames: ["the sandbags", "the heap of bags", "the house"],
+      parts: { "river.rise": { fade: 9, set(v) { rise = v; } }, "river.wall": { fade: 6, set(v) { wall = v; } }, "river.boat": { fade: 6, set(v) { come = v; } } },
+      tick(t, idle) {
+        const top = -0.62 + soft(rise) * 0.46 + soft(wall * 1.5 - 0.5) * 0.36; river.position.y = top + Math.sin(idle * 1.4) * 0.012;
+        for (let i = 0; i < 44; i++) { const x = mod(hash(i, 1) * 14 + idle * (1.1 + hash(i, 2) * 0.9), 14) - 3.2; foam.setMatrixAt(i, M.makeTranslation(x, 0.1, mid(x) + (hash(i, 3) - 0.5) * 3.2 + Math.sin(idle + i) * 0.05)); } foam.instanceMatrix.needsUpdate = true;
+        rows.forEach((g, r) => { const k = soft(wall * 3.4 - r); g.visible = k > 0.01; g.scale.set(1, Math.max(0.01, k), 1); });
+        const c = soft(come); boat.visible = come > 0.01; boat.position.set(7.8 - c * 5.6, top + 0.02 + Math.sin(idle * 1.9) * 0.03, -3.5); boat.rotation.set(Math.sin(idle * 1.6) * 0.03, Math.PI, Math.sin(idle * 1.3) * 0.04);
+        for (let i = 0; i < RN; i++) rain.setMatrixAt(i, M.makeTranslation(-6 + hash(i, 1) * 12, 5 - mod(hash(i, 2) * 5 + idle * (3.4 + hash(i, 3)), 5), -6 + hash(i, 4) * 8.5)); rain.instanceMatrix.needsUpdate = true;
+      } };
   };
 
   // ───────── the carpenter's workshop ─────────
@@ -158,7 +220,7 @@
     scene.add(A.mesh(THREE), aside(B.mesh(THREE, { cast: false })), aside(P.mesh(THREE), 2));
     put(THREE, scene, benchVox(), 0.025, 0, 0, -0.35); const empty = PROPS["baby-cradle"]?.empty; if (empty) put(THREE, scene, empty(), 0.02, 2.25, 0, 0.1, -0.5);   // his cradle (what-is-prayer.js), no baby yet
     scene.add(new THREE.HemisphereLight("#fff6e8", "#b08a62", 0.62)); sun(THREE, scene, "#fff0d2", 0.5, [2.2, 6.5, 4.6], [0, 0, -0.8], 5.5);
-    return { marks: { master: mk(-0.62, -1.08, 0.12), maker: mk(0.55, -1.08, -0.12), visitor: mk(1.55, 0.75, -2.3), door: mk(-3.0, 0.9, 1.4), front: mk(-1.7, 0.6, 0.5) },
+    return { marks: { master: mk(-0.62, -1.34, 0.12), maker: mk(0.55, -1.34, -0.12), visitor: mk(1.55, 0.75, -2.3), door: mk(-3.0, 0.9, 1.4), front: mk(-1.7, 0.6, 0.5) },
       shots: { wide: { pos: [0.1, 1.75, 4.1], look: [0.05, 0.95, -1.1] }, bench: { pos: [0.1, 1.55, 2.4], look: [0, 0.82, -0.9] } },
       solids: [[0, -0.35, 1.9, 0.66, 0.6], [2.25, 0.1, 0.8, 0.6, 0.5]], solidNames: ["the bench", "the cradle"] };
   };
