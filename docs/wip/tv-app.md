@@ -5,8 +5,8 @@
 | Step | What | Done when |
 |---|---|---|
 | 1 ✅ live (Dec 26) | Remote arrows and OK work in Which Way, Lord? and in the 3D lessons (on the site, so keyboards get it too) | a whole life and a whole lesson can be played with only arrows, OK and Back |
-| 2 ⏳ round two | Try both on his Fire TV. Round one (Dec 26): slow to start, very low frame rate; picking answers was easy, he wants left and right only | he says the 3D runs smoothly |
-| 3 | Fire TV app around the site | it opens from his TV's home screen |
+| 2 ⏳ round two (speed-up live Dec 26, Watch v220) | Try both on his Fire TV. Round one (Dec 26): slow to start, very low frame rate; picking answers was easy, he wants left and right only | he says the 3D runs smoothly |
+| 3 | Fire TV app around the site, in Amazon's app store (he asked: families must not need Silk instructions). To look up: the developer account's cost, the rules for children's apps | it opens from his TV's home screen |
 | 4 | Roku: **one** lesson made into video clips that stop at each question | he plays it on his Roku |
 | 5 | Roku: the rest of the lessons, then the game | |
 
