@@ -297,6 +297,18 @@
     "history-hagia-sophia-3d",
     "history-gregory-3d"
    ]
+  },
+  {
+   "id": "saints-knights-friars",
+   "title": "Saints: Knights, Friars and Queens",
+   "emoji": "🛡️",
+   "items": [
+    "saint-clare-of-assisi",
+    "saint-theodosius-of-the-caves",
+    "saint-elizabeth-of-hungary",
+    "saint-nerses-the-gracious",
+    "saint-sergius-of-radonezh"
+   ]
   }
  ],
  "albums": [
@@ -13333,8 +13345,8 @@
   {
    "id": "saint-dunstan",
    "title": "Saint Dunstan, Who Made the Bells",
-   "lesson3d": "media/studio/2026/12/click-along-aad969.json",
-   "poster": "media/studio/2026/12/poster-3160d7.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-f8aaca.json",
+   "poster": "media/studio/2026/12/poster-16cc62.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -13420,7 +13432,7 @@
      "url": "https://www.vatican.va/archive/ENG0839/__P10M.HTM"
     }
    ],
-   "date": "2026-12-24"
+   "date": "2026-12-25"
   },
   {
    "id": "saint-olga-of-kyiv",
@@ -13836,6 +13848,444 @@
     {
      "label": "Catechism of the Catholic Church (mission)",
      "url": "https://www.vatican.va/archive/ENG0015/__P29.HTM"
+    }
+   ],
+   "date": "2026-12-25"
+  },
+  {
+   "id": "saint-clare-of-assisi",
+   "title": "Saint Clare and the Light in the Window",
+   "lesson3d": "media/studio/2026/12/click-along-51e356.json",
+   "poster": "media/studio/2026/12/poster-a7fd90.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Who told Clare about Jesus? A king, francis, or a sailor?",
+     "choices": [
+      "A king",
+      "Francis",
+      "A sailor"
+     ],
+     "answer": 1,
+     "why": "Her family was rich, and she heard Francis when she was eighteen."
+    },
+    {
+     "type": "choice",
+     "q": "What did Clare put on, after her beautiful dress? A plain, rough dress, a golden crown, or a soldier's coat?",
+     "choices": [
+      "A plain, rough dress",
+      "A golden crown",
+      "A soldier's coat"
+     ],
+     "answer": 0,
+     "why": "On the evening of Palm Sunday Francis cut her hair, while his brothers held torches."
+    },
+    {
+     "type": "choice",
+     "q": "Who did Clare say is like a mirror? The moon, a friend, or Jesus?",
+     "choices": [
+      "The moon",
+      "A friend",
+      "Jesus"
+     ],
+     "answer": 2,
+     "why": "Jesus is the mirror in her letter to Agnes of Prague."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Clare ran away when the soldiers came.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "She held up the Blessed Sacrament at the window, and the soldiers fled."
+    },
+    {
+     "type": "choice",
+     "q": "What did Clare hold up at the window? A sword, the Blessed Sacrament, or a big drum?",
+     "choices": [
+      "A sword",
+      "The Blessed Sacrament",
+      "A big drum"
+     ],
+     "answer": 1,
+     "why": "She held up the Blessed Sacrament at the window, and the soldiers fled."
+    }
+   ],
+   "transcript": [
+    "Long ago, in a town called Assisi, there lived a girl named Clare. Her family was rich. She lived in a big house, and she wore beautiful dresses! But more than anything, Clare loved God. One day, she heard a poor man talk about Jesus. His name was Francis. He had given away everything he had. And he was so full of joy! Clare wanted to follow Jesus like that, too.",
+    "Who told Clare about Jesus? A king, francis, or a sailor?",
+    "Francis! When Clare was eighteen years old, she made a big choice. On the night of Palm Sunday, she left her fine house, and she went to a little church in the woods. Francis and his brothers were waiting for her, with bright torches in their hands. Francis cut off her long hair. And Clare gave up her beautiful dress, and put on a plain, rough one. Now her whole life was for Jesus!",
+    "What did Clare put on, after her beautiful dress? A plain, rough dress, a golden crown, or a soldier's coat?",
+    "A plain, rough dress! Soon Clare's own sister, Agnes, came to live like her. Then more and more came. Even their mother came! They lived beside a little church, called San Damiano. They owned almost nothing. But they had each other, and they had Jesus. Clare was their leader. And when a sister was sick, Clare took care of her herself! She wrote letters, too. She wrote to a friend that Jesus is like a mirror.",
+    "“Look into this mirror every day.” (Saint Clare)",
+    "When we look at Jesus every day, we learn to love the way he loves.",
+    "Who did Clare say is like a mirror? The moon, a friend, or Jesus?",
+    "Jesus! Then one night, an army came. Soldiers climbed over the wall, and put their ladders up to the house! The sisters were so afraid. Clare was very sick that night. But she got up out of bed, and she prayed. Then she took the Blessed Sacrament. That is Jesus himself! And she held him up, high at the open window.",
+    "Tap the window, and see what the soldiers saw!",
+    "The soldiers had to turn their eyes away, as if a bright light shone at them! They jumped down, and they ran. And all the sisters were safe.",
+    "What did Clare hold up at the window? A sword, the Blessed Sacrament, or a big drum?",
+    "The Blessed Sacrament! Now Saint Clare is with Jesus in heaven. And Saint Francis is there, too! Today, there are sisters who still live the way that Clare did. They are called the Poor Clares. And in every Catholic church, Jesus is there in the Blessed Sacrament, waiting for you.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Saint Clare's feast is August 11. The next time you go to church, look for the little red lamp. Then kneel down, and tell Jesus that you love him. Saint Clare, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "Pope Benedict XVI: General Audience, September 15, 2010",
+     "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100915.html"
+    },
+    {
+     "label": "Catholic Encyclopedia: St. Clare of Assisi",
+     "url": "https://www.newadvent.org/cathen/04004a.htm"
+    }
+   ],
+   "date": "2026-12-25"
+  },
+  {
+   "id": "saint-theodosius-of-the-caves",
+   "title": "Saint Theodosius and the Rude Driver",
+   "lesson3d": "media/studio/2026/12/click-along-410d63.json",
+   "poster": "media/studio/2026/12/poster-7220e9.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What did the boy Theodosius love to read? The holy books, funny jokes, or maps of the sea?",
+     "choices": [
+      "The holy books",
+      "Funny jokes",
+      "Maps of the sea"
+     ],
+     "answer": 0,
+     "why": "He learned to read the holy books quickly, and everyone was amazed."
+    },
+    {
+     "type": "choice",
+     "q": "Did holy Anthony live in a castle or on a ship or in a cave?",
+     "choices": [
+      "In a castle",
+      "On a ship",
+      "In a cave"
+     ],
+     "answer": 2,
+     "why": "Anthony of the caves blessed him to be a monk."
+    },
+    {
+     "type": "choice",
+     "q": "What did Theodosius do, even when he was the leader? He slept all day, the hard jobs, or he sailed far away?",
+     "choices": [
+      "He slept all day",
+      "The hard jobs",
+      "He sailed far away"
+     ],
+     "answer": 1,
+     "why": "He did the hard jobs, even as the leader."
+    },
+    {
+     "type": "choice",
+     "q": "What did Theodosius do when the driver was rude? He was gentle and kind, he shouted at him, or he took his horse away?",
+     "choices": [
+      "He was gentle and kind",
+      "He shouted at him",
+      "He took his horse away"
+     ],
+     "answer": 0,
+     "why": "The driver was rude, Theodosius drove the horses, and then he gave him a meal."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Only rich people could eat at that table.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Anyone in need could eat at the monastery."
+    }
+   ],
+   "transcript": [
+    "Long ago, not far from the city of Kyiv, there lived a boy named Theodosius. He loved to go to church. And he loved to read the holy books! He learned so fast that everyone was amazed. When Theodosius grew up, he wanted to give his whole life to God. So he walked, all the way to Kyiv!",
+    "What did the boy Theodosius love to read? The holy books, funny jokes, or maps of the sea?",
+    "The holy books! Near Kyiv, there lived a holy man, named Anthony. And do you know where he lived? In a cave! It was quiet there, and he could pray. Theodosius asked if he could stay. So Anthony blessed him, and Theodosius became a monk. More and more men came to pray in the caves with them. So people called it the Monastery of the Caves.",
+    "Did holy Anthony live in a castle or on a ship or in a cave?",
+    "In a cave! Theodosius worked hard. He carried the water. He chopped the wood. He ground the grain, to make flour for the bread. He even did the other monks' jobs for them! Then the monks chose Theodosius to be their leader. Now he was important! So did he stop doing the hard jobs? No! He still carried, and he chopped, and he helped. And his clothes were so old and patched that he looked like a beggar.",
+    "What did Theodosius do, even when he was the leader? He slept all day, the hard jobs, or he sailed far away?",
+    "The hard jobs! One day, Theodosius was going home from a visit to the prince. He had a cart, and a driver. The driver saw his old clothes, and he did not know who he was. So he was very rude! He said, You monks rest all day, but I have to work! You drive the horse, and let me ride in the cart! But Theodosius did not get angry. He just climbed up, and he drove the horse. And the driver took a nap.",
+    "But look! Great lords were coming down the road. And they bowed, to the monk who was driving! The driver woke up. Oh, no! Who was this monk? He was so afraid! But Theodosius was gentle with him. He brought him to the monastery, and he gave him a good meal.",
+    "What did Theodosius do when the driver was rude? He was gentle and kind, he shouted at him, or he took his horse away?",
+    "He was gentle and kind! And there was always food for others, too. Theodosius made a special place, right beside the monastery. Anyone who was hungry could come there to eat. He did it because Jesus said,",
+    "“For I was hungry and you gave me food.” (Matthew 25:35)",
+    "Tap the bread to share it!",
+    "Now everyone has some! And now, Saint Theodosius is with Jesus in heaven. Saint Anthony is there, and Saint Olga, too! Today, people in the East and in the West ask Saint Theodosius to pray for them.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Saint Theodosius's feast is May 3. What hard job can you help with today? You can carry something. You can set the table. And if someone is rude, you can still be kind! Saint Theodosius, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "OCA: Saint Theodosius of the Kiev Caves",
+     "url": "https://www.oca.org/saints/all-lives/2026/05/03"
+    },
+    {
+     "label": "Metropolitan Cantor Institute: Menaion, May 3",
+     "url": "https://mci.archpitt.org/menaion/05-03.html"
+    },
+    {
+     "label": "New American Bible (vatican.va): Matthew 25",
+     "url": "https://www.vatican.va/archive/ENG0839/__PVY.HTM"
+    }
+   ],
+   "date": "2026-12-25"
+  },
+  {
+   "id": "saint-elizabeth-of-hungary",
+   "title": "Saint Elizabeth and the Roses",
+   "lesson3d": "media/studio/2026/12/click-along-bd229f.json",
+   "poster": "media/studio/2026/12/poster-72ea18.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "How old was Elizabeth when she left her home? A hundred, four, or twenty?",
+     "choices": [
+      "A hundred",
+      "Four",
+      "Twenty"
+     ],
+     "answer": 1,
+     "why": "She was the daughter of the king of Hungary and left home at four."
+    },
+    {
+     "type": "choice",
+     "q": "What did Elizabeth lay down in front of the cross? Her shoes, her book, or her crown?",
+     "choices": [
+      "Her shoes",
+      "Her book",
+      "Her crown"
+     ],
+     "answer": 2,
+     "why": "She took off her crown before the crucifix."
+    },
+    {
+     "type": "choice",
+     "q": "What did Elizabeth bring to the poor? Bread, drums, or snow?",
+     "choices": [
+      "Bread",
+      "Drums",
+      "Snow"
+     ],
+     "answer": 0,
+     "why": "She brought bread to the poor, and her husband was happy with her."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? In the old story, the bread turned into roses.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The old story of the roses."
+    },
+    {
+     "type": "choice",
+     "q": "What did Elizabeth build for the sick? A tall tower, a hospital, or a wall?",
+     "choices": [
+      "A tall tower",
+      "A hospital",
+      "A wall"
+     ],
+     "answer": 1,
+     "why": "After Ludwig died she built a hospital and served the sick."
+    }
+   ],
+   "transcript": [
+    "Long ago, there was a little princess named Elizabeth. Her father was the king of Hungary. When she was only four years old, Elizabeth went on a long, long trip, with knights to keep her safe. She came to live in a great castle, far away from her home. One day, when she grew up, she would marry the prince who lived there. His name was Ludwig. And he became her very good friend.",
+    "How old was Elizabeth when she left her home? A hundred, four, or twenty?",
+    "Four! Elizabeth wore a golden crown. One day, she went into church, and she looked up at Jesus on the cross. Then Elizabeth did something surprising. She took off her crown, and she laid it down on the floor! A lady asked her, Why? And Elizabeth said that she could not wear a crown of gold,",
+    "“when I see my King Jesus Christ crowned with thorns.” (Saint Elizabeth of Hungary)",
+    "What did Elizabeth lay down in front of the cross? Her shoes, her book, or her crown?",
+    "Her crown! Elizabeth grew up, and she married Ludwig. She loved to help the poor. She came down from the castle to visit them, and she brought them bread! Some people grumbled about it. They said that she gave too much away. But Ludwig just smiled. He said, So long as she does not sell the castle, I am happy with her!",
+    "What did Elizabeth bring to the poor? Bread, drums, or snow?",
+    "Bread! And there is an old story about that bread. One day, Elizabeth was carrying it in her apron. She met Ludwig on the road, and he asked, What are you carrying? So she opened her apron, to show him.",
+    "Tap her apron, and look inside!",
+    "Roses! In the old story, the bread was gone, and her apron was full of beautiful roses! That is why Saint Elizabeth has roses in so many pictures.",
+    "Then a very sad thing happened. Ludwig went on a long journey, and he got sick, and he died. Elizabeth cried and cried. But she still trusted God. She put on a plain gray dress. And she built a hospital, for people who were sick and poor! She fed them, and she washed them. She even did the jobs that nobody else wanted to do. She did it all for Jesus.",
+    "What did Elizabeth build for the sick? A tall tower, a hospital, or a wall?",
+    "A hospital! Now Saint Elizabeth is with Jesus in heaven. Look, Saint Clare and Saint Francis are there, too! Today, we can share our bread, just like Elizabeth.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Saint Elizabeth's feast is November 17. Is there someone who would like something good to eat? You can help to make it, and bring it to them. Saint Elizabeth, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "Pope Benedict XVI: General Audience, October 20, 2010",
+     "url": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20101020.html"
+    }
+   ],
+   "date": "2026-12-25"
+  },
+  {
+   "id": "saint-nerses-the-gracious",
+   "title": "Saint Nerses and the Riddle",
+   "lesson3d": "media/studio/2026/12/click-along-3cd9f7.json",
+   "poster": "media/studio/2026/12/poster-c37144.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Where did Nerses grow up? In a big ship, in a monastery, or in a bakery?",
+     "choices": [
+      "In a big ship",
+      "In a monastery",
+      "In a bakery"
+     ],
+     "answer": 1,
+     "why": "His father died, and he and his brother Gregory went to the Red Monastery in the mountains."
+    },
+    {
+     "type": "choice",
+     "q": "What did people call him? Nerses the Strong, nerses the Fast, or nerses the Gracious?",
+     "choices": [
+      "Nerses the Strong",
+      "Nerses the Fast",
+      "Nerses the Gracious"
+     ],
+     "answer": 2,
+     "why": "He led the Armenian Church, and he was called the Gracious."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? The answer to the riddle was the sun.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "He wrote riddles, and verses for children."
+    },
+    {
+     "type": "choice",
+     "q": "What did Nerses tell the people to do? Take care of the sick, stay far away, or move to a new city?",
+     "choices": [
+      "Take care of the sick",
+      "Stay far away",
+      "Move to a new city"
+     ],
+     "answer": 0,
+     "why": "The sick of Edessa were put outside the city, and he told the people to care for them."
+    }
+   ],
+   "transcript": [
+    "Long ago, there lived an Armenian boy named Nerses. When Nerses was still young, his father died. So he and his big brother Gregory went to live with the monks, high in the mountains. It was called the Red Monastery! The monks taught the two boys to read, and to sing, and to pray.",
+    "Where did Nerses grow up? In a big ship, in a monastery, or in a bakery?",
+    "In a monastery! Nerses grew up, and he became the leader of the whole Armenian Church. He lived high above a great river. Some Christians were angry with each other, and Nerses wrote letters to help them make peace. His words were so gentle and kind that people called him Nerses the Gracious!",
+    "What did people call him? Nerses the Strong, nerses the Fast, or nerses the Gracious?",
+    "Nerses the Gracious! And do you know what else he wrote? Riddles, for children! Here is a riddle like his. Listen! I have no feet, but I climb over the mountain. I have no mouth, but I wake up the whole world. What am I?",
+    "Tap the window to find the answer!",
+    "It's the sun! Every morning, the sun made Nerses think of Jesus. So he wrote a song to sing at sunrise.",
+    "“O Day-spring, Sun of righteousness, shine forth with light for me!” (Saint Nerses, Morning Song)",
+    "Then one day, Nerses heard sad news. In the city of Edessa, many people were sick. The others put them outside the city, all alone! They thought God was punishing them. But Nerses wrote them a letter. He said that God was not punishing the sick. He said, do not stay away from them. Take care of them!",
+    "So the people went out to the sick. They brought them food, and they took good care of them. And soon, the sickness was gone!",
+    "What did Nerses tell the people to do? Take care of the sick, stay far away, or move to a new city?",
+    "Take care of the sick! Nerses also wrote a prayer with twenty-four little parts. That's one for every hour of the day! Nerses lived until he was old, and then he died. And now, Saint Nerses is with Jesus in heaven. Armenian Christians still pray his prayer, and they still sing his songs. And in the year 2026, Pope Leo added his name to the big list of saints for the whole Church!",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Saint Nerses's feast is August 13. Tomorrow, when the sun comes up, say good morning to Jesus! And can you make up a riddle of your own? Saint Nerses, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia: Nerses IV the Gracious",
+     "url": "https://en.wikipedia.org/wiki/Nerses_IV_the_Gracious"
+    },
+    {
+     "label": "Dicastery for Promoting Christian Unity: Inclusion of Nerses the Gracious in the Roman Martyrology",
+     "url": "https://www.christianunity.va/content/unitacristiani/en/news/2026/2026-05-18-inclusion-Nerses-the-Gracious-in-roman-martyrology.html"
+    },
+    {
+     "label": "Armenian Legends and Poems (Project Gutenberg): Armenia, its epics, folk-songs, and mediaeval poetry",
+     "url": "https://gutenberg.org/files/54036/old/54036-h/54036-h.htm"
+    },
+    {
+     "label": "Morning Song, in Alice Stone Blackwell's English",
+     "url": "https://hyeforum.com/topic/5387-st-nerses-shnorhali/"
+    }
+   ],
+   "date": "2026-12-25"
+  },
+  {
+   "id": "saint-sergius-of-radonezh",
+   "title": "Saint Sergius and the Hungry Bear",
+   "lesson3d": "media/studio/2026/12/click-along-7c2f75.json",
+   "poster": "media/studio/2026/12/poster-8aee46.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What was the old monk doing under the tree? Sleeping, eating apples, or praying?",
+     "choices": [
+      "Sleeping",
+      "Eating apples",
+      "Praying"
+     ],
+     "answer": 2,
+     "why": "He could not learn to read; he was sent to find a lost foal and met an old monk praying under an oak."
+    },
+    {
+     "type": "choice",
+     "q": "What could Bartholomew do after the monk prayed for him? Fly like a bird, read the holy book, or lift the oak tree?",
+     "choices": [
+      "Fly like a bird",
+      "Read the holy book",
+      "Lift the oak tree"
+     ],
+     "answer": 1,
+     "why": "The monk gave him blessed bread, and he could read."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Sergius gave his last bread to the bear.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The bear came for bread on a stump, and he gave it his only slice."
+    },
+    {
+     "type": "choice",
+     "q": "Who did Sergius say gave the water? God, the bear, or the king?",
+     "choices": [
+      "God",
+      "The bear",
+      "The king"
+     ],
+     "answer": 0,
+     "why": "He baked, sewed and carried water for the monks, and a spring came when he prayed."
+    }
+   ],
+   "transcript": [
+    "Long ago, there lived a boy named Bartholomew. His brothers learned to read. But Bartholomew just could not do it! He tried, and he tried. He prayed, and he asked God to help him. Then one day, his father sent him out to look for a lost horse. And under a big oak tree, he met an old monk, who was praying.",
+    "What was the old monk doing under the tree? Sleeping, eating apples, or praying?",
+    "Praying! The boy waited until the monk was done. Then he said, Please pray for me, so that I can read! The old monk prayed for him. He gave him a little piece of blessed bread. Then they went home together, and the monk gave him a holy book. And Bartholomew could read! His mother and father were amazed.",
+    "What could Bartholomew do after the monk prayed for him? Fly like a bird, read the holy book, or lift the oak tree?",
+    "Read the holy book! When Bartholomew grew up, he and his brother went deep into the forest. They built a little hut, and a little wooden church. They named it for the Holy Trinity, the Father, and the Son, and the Holy Spirit! But it was cold there, and it was hard. So his brother went away. Bartholomew stayed, all alone with God. He became a monk, and he got a new name, Sergius.",
+    "But he was not all alone! One day, a big bear came out of the trees. Sergius was not afraid. He saw that the bear was just hungry. So he put a piece of bread on an old tree stump. After that, the bear came back, again and again! Some days, Sergius had only one piece of bread left. Do you know who got it?",
+    "Tap the bread to give it to the bear!",
+    "The bear got it! Then other monks came to live with Sergius. He did not want to be the boss. He wanted to help! He baked their bread. He sewed their clothes. He carried their water, up from far away. So one day, Sergius asked God for some water. And right there, a spring came bubbling up!",
+    "People began to call it Sergius's spring. But Sergius did not like that! He said,",
+    "“I did not give this water; God gave it.” (The Life of Saint Sergius)",
+    "Who did Sergius say gave the water? God, the bear, or the king?",
+    "God! Sergius lived a long, long life, and he died when he was very old. And now, Saint Sergius is with Jesus in heaven. Saint Anthony and Saint Theodosius of the caves are there! Today, people in the East and in the West ask him to pray for them. And many families ask him to help their children learn.",
+    "Let's remember! Five quick questions.",
+    "Great remembering! Saint Sergius's feast is September 25. Is something hard for you to learn? Do not give up! Keep trying, and ask God to help you. And you can share your food, just like Saint Sergius! Saint Sergius, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "The Life of Saint Sergius, by his monk Epiphanius (University of Oregon)",
+     "url": "https://pages.uoregon.edu/kimball/sergii.htm"
+    },
+    {
+     "label": "OCA: Venerable Sergius of Radonezh",
+     "url": "https://www.oca.org/saints/lives/2025/09/25/102725-venerable-sergius-of-radonezh-the-wonderworker"
+    },
+    {
+     "label": "Catholic Ireland: Saint Sergius of Radonezh",
+     "url": "https://catholicireland.net/?p=19876"
     }
    ],
    "date": "2026-12-25"
