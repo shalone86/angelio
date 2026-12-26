@@ -2,7 +2,7 @@
 // The words are what kids sing: the note pills are plain colors, with do-re-mi only when "do re mi" is switched on.
 // It sings every verse (hymns.js versesOf), in English or another language the hymn comes in.
 import { HYMNS, notesOf, wordsOf, syllables, versesOf, languagesOf, LANG_NAMES } from "./hymns.js";
-import { colorOf, nameOf, staffPos } from "./notes.js";
+import { colorOf, nameOf, staffPos, parseLine } from "./notes.js";
 import { churchYear } from "./church.js";
 import * as A from "./audio.js";
 import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS } from "./sung.js";
@@ -119,6 +119,16 @@ export function noteWords(line) {
   });
 }
 
+/**
+ * A line that lights up whole (words the book sets to its Slavonic, not to its English): its words, spread out along its
+ * notes in order, so they never pile up under the first one. One entry per note; "" where no new word starts.
+ */
+export function spreadWords(text, notes) {
+  const out = Array(notes).fill(""), words = String(text ?? "").trim().split(/\s+/).filter(Boolean);
+  words.forEach((w, k) => { const at = Math.floor((k * notes) / words.length); out[at] = out[at] ? `${out[at]} ${w}` : w; });
+  return out;
+}
+
 /** Whose turn a call-and-echo line is (hymns.js `turn`): the words on its badge. */
 export const TURNS = { call: "🎤 Leader", echo: "🙌 Echo" };
 
@@ -131,7 +141,7 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
   const lines = verses.flat();
   const notes = notesOf({ ...hymn, lines });
   const words = lines.map((l) => wordsOf(l));
-  const under = lines.map((l) => noteWords(l));
+  const under = lines.map((l) => noteWords(l) ?? spreadWords(l.t, parseLine(l.n).length));
   const events = [];
   let t = 0;
   let lastWordKey = "";
@@ -156,8 +166,8 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
       wordIdx,
       text: wordIdx >= 0 ? lineWords[wordIdx].text : "",
       isWordStart,
-      // Under the note on the ribbon: its own syllable, or the whole line's text once where the line lights up whole.
-      syl: n.d == null ? "" : under[n.line] ? under[n.line][n.at] ?? "" : isWordStart && wordIdx >= 0 ? lineWords[wordIdx].text : "",
+      // Under the note on the ribbon: its own syllable, or the next word of a line that lights up whole.
+      syl: n.d == null ? "" : under[n.line][n.at] ?? "",
       pitchPos: n.d == null ? null : staffPos(n.d),
       color: n.d == null ? null : colorOf(n.d),
       name: n.d == null ? "" : nameOf(n.d),
@@ -184,6 +194,9 @@ const WATCH = "/watch/";
 const SEASON_TAG = {
   christmas: "🎄 Christmas", easter: "🌅 Easter", lent: "🌿 Lent", ordinary: "⛪ Hymn",
 };
+
+/** The px a second a ribbon needs so no word touches the next: words are [{ t (seconds), width (px) }] in order. */
+export const laneRoom = (words) => Math.max(0, ...words.slice(1).map((w, i) => (w.t > words[i].t ? (words[i].width - 2) / (w.t - words[i].t) : 0)));
 
 /** Which lines have been sung to their end by now: `sung` (a Set of line numbers) gains the line ending about here. */
 export function markSung(sung, ends, now) {
@@ -256,7 +269,8 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id, { st
   };
   // How fast the ribbon glides. A call-and-echo song is quick, so its notes sit far enough apart for its longest words.
   const perBeat = Math.min(190, Math.max(...track.events.map((e) => (e.syl.length * 12.5 + 14) / e.beats)));
-  const pxPerSec = () => (track.turns.some(Boolean) ? Math.max(115, perBeat / track.beatSec) : 115);
+  let room = 0; // px a second that every word needs to stay clear of the next one (buildLane measures it)
+  const pxPerSec = () => Math.max(115, room, track.turns.some(Boolean) ? perBeat / track.beatSec : 0);
 
   app.innerHTML = `
     <section class="sing-stage">
@@ -343,6 +357,13 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id, { st
   let ribbonWordEls = [];
 
   const buildLane = () => {
+    room = 0;
+    drawLane();
+    // Words that would run into the next one: the ribbon gets longer (and glides faster) until each has its own room.
+    const need = Math.min(230, laneRoom(ribbonWordEls.map((w) => ({ t: w.t0, width: w.el.offsetWidth }))));
+    if (need > pxPerSec()) { room = need; drawLane(); }
+  };
+  const drawLane = () => {
     laneEl.innerHTML = "";
     noteEls = [];
     ribbonWordEls = [];
@@ -385,15 +406,14 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id, { st
         noteEls.push({ idx: ev.idx, el: dot, t0: ev.t0, t1: ev.t1 });
       }
       if (ev.syl) {
-        // One syllable under each note. It lights with its own note; a line that lights up whole keeps its one label.
+        // One syllable (or word) under each note. It lights with its own note.
         const wEl = document.createElement("span");
         wEl.className = ev.syl === HOLD ? "sing-rword hold" : "sing-rword";
         wEl.style.left = `${ev.t0 * pxPerSec()}px`;
         wEl.dataset.key = `${ev.line}-${ev.wordIdx}`;
         wEl.textContent = ev.syl;
         laneEl.append(wEl);
-        const whole = !track.words[ev.line]?.[ev.wordIdx] || track.words[ev.line][ev.wordIdx].to === Infinity;
-        ribbonWordEls.push({ key: whole ? `${ev.line}-${ev.wordIdx}` : `n${ev.idx}`, el: wEl });
+        ribbonWordEls.push({ key: `n${ev.idx}`, t0: ev.t0, el: wEl });
       }
     }
   };
@@ -620,6 +640,7 @@ export function mountSongbook(app, hymnId = "", seasonId = churchYear().id, { st
   buildLyrics();
   buildLane();
   paintFrame();
+  document.fonts?.ready.then(() => { if (alive) { buildLane(); paintFrame(); } }); // measured again in the real letters
   // His recordings come from the Studio's list: once it answers, a hymn he has sung opens on his voice.
   loadSung().then(() => {
     if (!alive || playing || voice === "sung" || !sungFor(hymn.id, lang)) return;
