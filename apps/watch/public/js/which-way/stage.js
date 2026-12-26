@@ -32,6 +32,10 @@ export function moreMarks(core) {
   }
 }
 
+/** Nobody stands on a couch (his note, Dec 26): whoever sits raises a hand, or reaches one out, sitting down. To get up, he walks. */
+const SITTING = { wave: "sit-wave", reach: "sit-reach", point: "sit-reach", "hold-out": "sit-reach", "hold-low": "sit-reach", stand: "sit", think: "sit" };
+export const seated = (cue, cast) => Object.fromEntries(Object.entries(cue).map(([k, v]) => [k, cast?.[k]?.pose === "sit" && SITTING[v] ? SITTING[v] : v]));
+
 /** The scene as the engine's lesson. */
 export function lessonOf(scene, data) {
   const cast = Object.fromEntries(Object.entries(scene.cast ?? {}).map(([k, c]) => [k, { ...dress(c, data.people), walks: true }]));
@@ -39,11 +43,11 @@ export function lessonOf(scene, data) {
   const say = scene.say ?? "";
   const food = scene.opts?.food, table = food ? { supper: food, models: Object.fromEntries(food.map((f) => [f, data.places.foods[f]])) } : {};   // the dishes on the family's table
   return { title: "Which Way, Lord?", stage: { footing: true, ...(data.places.sets[scene.place] ?? {}), ...table, statues: data.places.statues, ...(scene.opts ?? {}), set: scene.place, spots: scene.marks, views: scene.shots, cast, props },
-    sections: [{ id: scene.id, say, words: wordTimes(say), cues: [{ at: 0, camera: scene.shotStart ?? scene.shot ?? "wide", ...(scene.start ?? {}) }, ...(scene.cues ?? []).map((c) => ({ ...c, at: whenSaid(c.at, say) }))] }] };
+    sections: [{ id: scene.id, say, words: wordTimes(say), cues: [{ at: 0, camera: scene.shotStart ?? scene.shot ?? "wide", ...(scene.start ?? {}) }, ...(scene.cues ?? []).map(({ after = 0, ...c }) => ({ ...seated(c, scene.cast), at: whenSaid(c.at, say) + after })).sort((a, b) => a.at - b.at)] }] };
 }
 /** A choice's cues, from now on. */
-export function addCues(stage, choice, now) {
-  const cues = (choice.cues ?? []).map(({ at, ...c }) => ({ ...c, t: now + whenSaid(at, choice.reply ?? "") + 0.02, from: "reply" }));
+export function addCues(stage, choice, now, cast) {
+  const cues = (choice.cues ?? []).map(({ at, after = 0, ...c }) => ({ ...seated(c, cast), t: now + whenSaid(at, choice.reply ?? "") + after + 0.02, from: "reply" }));
   if (choice.shot) cues.unshift({ camera: choice.shot, t: now + 0.01, from: "reply" });
   stage.timeline.cues.push(...cues); stage.timeline.cues.sort((a, b) => a.t - b.t);
 }

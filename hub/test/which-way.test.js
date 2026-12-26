@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { newLife, sceneOf, goOn, SCENES } from "../../apps/watch/public/js/which-way/story.js";
-import { whenSaid, lessonOf } from "../../apps/watch/public/js/which-way/stage.js";
+import { whenSaid, lessonOf, addCues } from "../../apps/watch/public/js/which-way/stage.js";
 import { dress } from "../../apps/watch/public/js/which-way/people.js";
 import { build, everyScene } from "../../tools/which-way-build.mjs";
 import { playerLesson } from "../../workshop/scripts/three.mjs";
@@ -105,13 +105,31 @@ test("his notes while his son played (Dec 26)", () => {
   assert.equal(dress(of("look", { fam: { skin: "#123456", hair: "#654321" } }).cast.you, people).cells[0].some((x) => x[3] === "#123456"), true);
   // a baby is expected, then born; the next life brings children another way
   assert.equal(of("children", { family: "baby" }).to, "expecting"); assert.ok(Object.values(of("expecting", { family: "twins" }).cast).some((c) => c.belly)); assert.ok(of("birth", { family: "twins" }).props.baby2);
-  for (const f of ["baby", "twins", "adopted"]) for (let s = 0; s < 60; s++) assert.notEqual(newLife(s, f).family, f);
+  for (const f of ["twins", "adopted"]) for (let s = 0; s < 60; s++) assert.notEqual(newLife(s, f).family, f);
+  const ways = Array.from({ length: 4000 }, (_, i) => newLife(i, "baby").family), share = (f) => ways.filter((w) => w === f).length / ways.length; assert.ok(share("adopted") < 0.15 && share("adopted") > 0.05 && share("baby") > 0.5, "adoption is rarer than a baby (his note, Dec 26)");
   // things are really in their hands, on the table, on the ambo
   assert.equal(of("school").choices[0].cues[0].holds.half2, "pal"); assert.equal(of("bigger").opts.food.length, 6); assert.equal(of("deaconWork").place, "gospel-ambo");
   const kneels = dress(of("asked", { where: "church" }).cast.you, people); assert.ok(kneels.cells.every((f) => f.some((x) => x[3] === "#00ff00")), "the ring sits in his hand");
   // it ends by saying it is only a game
   assert.match(of("yours").say, /just for fun.*ask God.*family and your priest/);
   const js = read("js/which-way/main.js"); for (const w of ["speaker(c.text", 'speaker("the question"', "Tap again to skip", "if (scene.end && !L.done)"]) assert.ok(js.includes(w), w);
+});
+
+test("his second round of notes (Dec 26): sitting people sit, the right church, moving hands, things that really stop a river", () => {
+  const SEATED = ["wave", "reach", "point", "stand", "think"], data = { people, places };
+  for (const { scene: s, life: L } of scenes) {
+    // whoever sits on the couch raises a hand sitting down; nobody stands on the cushions
+    const sits = Object.entries(s.cast ?? {}).filter(([, c]) => c.pose === "sit").map(([n]) => n);
+    if (sits.length) { const st = { timeline: { cues: lessonOf(s, data).sections[0].cues.slice() } }; for (const c of s.choices) addCues(st, c, 30, s.cast); for (const q of st.timeline.cues) for (const n of sits) assert.ok(!SEATED.includes(q[n]), `${s.id}: ${n} stands on a seat`); }
+    if (s.place === "easter-village") { assert.equal(s.props.church.kit, L.rite === "west" ? "latin-parish" : "open-church", "the church of his own rite"); assert.ok(Object.values(s.cast).some((c) => /sprinkle/.test(c.figure)), "an arm that sprinkles"); }
+    if (["sick-visit", "anointing-room", "anointing-east"].includes(s.place)) assert.ok(Object.values(s.cast).some((c) => c.sick), `${s.id}: nobody looks sick`);
+    if (s.place === "stole-confession") assert.ok(s.cues.some((c) => c.light === "stole.on"), `${s.id}: no stole`);
+  }
+  const of = (at, more) => sceneOf({ ...newLife(5), sex: "girl", at, ...more });
+  for (const c of Object.values(of("greatest", { rite: "west" }).cast)) assert.equal(c.pose, "pray-standing");
+  for (const rite of ["west", "east"]) assert.ok(new Set(of("baptized", { rite }).cues.filter((c) => c.pr).map((c) => c.pr)).size > 1, "the priest's hands move");
+  const river = SCENES.surprise1 && of("surprise1", { rite: "west", surprises: ["river", "call"], married: false, single: true, job: "nurse" }); assert.deepEqual(river.choices.map((c) => c.icon), ["🧱", "⛪", "🔔"]);
+  assert.match(read("js/which-way/main.js"), /homeAt\(e\)/, "the whole building is a button");
 });
 
 test("it works offline, and Games and Watch & Sing both open it", () => {

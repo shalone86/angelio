@@ -370,3 +370,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Mice are alive too** (Martin and Rose, Dec 26): "the mouse needs an idle, lay down, nibble". `C.lima.mouseIn` + `mouseLife` (`missions-lima.js`): sniff, sit up and nibble, wash, stretch, lie down, eat, run. Never a mouse that only breathes. "The mouse's stomach is transparent": `skin`/`fineLayer` leaves off undersides at y 0, so give anything that sits up, tips or is held `{ under: true }`.
 - **A bowl is held out in front, and set down clear of whoever stands there** (Martin and Rose, Dec 26): a woman with a veil or long hair uses `hold-low`; look again when the bowl goes back to its place.
 - **Somebody kneeling by a bed kneels beside it, not in it** (Martin and Rose, Dec 26): leave a person's width from the frame.
+- **Nobody stands on a couch** (Which Way, Dec 26): "that's not proper". A sitting person raises a hand sitting down (`sit-wave`), or stands on the floor.
+- **The priest's hands move** when he baptizes, sprinkles or anoints (Which Way, Dec 26): `priest-mass-pour`, `priest-mass-sprinkle`, `east-priest-sprinkle`.
+- **The church fits who it's about** (Which Way, Dec 26): a Roman monk isn't at a Byzantine church, and a church outdoors has a village round it, not two trees.
+- **Byzantine confession: the stole is over the penitent** when God's forgiveness is spoken (Which Way, Dec 26): `stole.on`.
+- **Jesus is never smaller than the people around him** (Which Way, Dec 26): he stood farther back; put him level with them.
+- **What people do answers the danger** (Which Way, Dec 26): sandbags, high ground and help stop a river; soup and a prayer alone don't.

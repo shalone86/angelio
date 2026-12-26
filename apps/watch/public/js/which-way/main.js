@@ -104,7 +104,15 @@ const go = () => {
   warned = true; warnings += 1; warnEl.textContent = WARN[(warnings - 1) % WARN.length]; warnEl.hidden = false; sfx.back?.();
   if (warnings <= 3) hurry("warn");
 };
-nextBtn.onclick = go; $("scene").addEventListener("click", (e) => { if (!e.target.closest("span")) go(); });
+nextBtn.onclick = go; $("scene").addEventListener("click", (e) => { if (e.target.closest("span")) return; const i = homeAt(e); if (i >= 0) pickAt(i)?.click(); else go(); });
+$("scene").addEventListener("pointermove", (e) => { $("scene").style.cursor = homeAt(e) >= 0 ? "pointer" : ""; });
+/** On the road: which building is under the finger (-1: none). The whole house or church is a button, not only its sign (his note, Dec 26). */
+function homeAt(e) {
+  const homes = set?.iso?.homes; if (!homes || !signs.childElementCount) return -1;
+  const b = view.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), ortho);
+  let best = -1, near = Infinity; homes.forEach((h, i) => { const at = h && pickAt(i) && ray.ray.intersectBox(h, new THREE.Vector3()); const d = at ? at.distanceTo(ray.ray.origin) : Infinity; if (d < near) { near = d; best = i; } });
+  return best;
+}
 
 // ───────── one scene after another ─────────
 let L = null, photos = new Map(), keys = onTv();
@@ -169,7 +177,7 @@ async function choose(scene, c, b, mine) {
   if (c.book) { await turnPages(mine); if (mine !== run) return; goOn(L, scene, c); keep(); return show(); }
   if (c.reply) {
     picks.replaceChildren(); signs.replaceChildren(); $("looks")?.remove(); sayEl.textContent = c.reply; nextBtn.hidden = false;
-    addCues(stage, c, clock); if ((c.cues ?? []).some((q) => q.bells)) [0, 0.9, 1.8, 2.7].forEach(bell);
+    addCues(stage, c, clock, scene.cast); if ((c.cues ?? []).some((q) => q.bells)) [0, 0.9, 1.8, 2.7].forEach(bell);
     const walks = (c.cues ?? []).some((q) => q.you?.walk);
     if (c.soon) sfx.back?.(); else if (c.page) sleep(Math.min(3200, seconds(c.reply) * 620)).then(() => mine === run && picture(scene.id));
     await tell(c.reply, mine); if (mine !== run) return; nextBtn.hidden = true;
@@ -186,7 +194,7 @@ function finished() {
 // ───────── the picture book ─────────
 /** A page with no picture (she tapped on quickly, or came back another day): play that moment again, unseen, and take it. */
 function again({ at, c }) {
-  try { const s = sceneOf({ ...structuredClone(L), at }); build(s); if (s.choices[c]) addCues(stage, s.choices[c], 30); clock = 30 + (s.choices[c] ? Math.min(5, seconds(s.choices[c].reply ?? "") * 0.62) : 0); return photo(); } catch { return null; }
+  try { const s = sceneOf({ ...structuredClone(L), at }); build(s); if (s.choices[c]) addCues(stage, s.choices[c], 30, s.cast); clock = 30 + (s.choices[c] ? Math.min(5, seconds(s.choices[c].reply ?? "") * 0.62) : 0); return photo(); } catch { return null; }
 }
 const TWELVE = 12, SMALL = ["bedtime", "quiet", "grandparents", "met", "wait", "tired", "help", "choir", "soup"];
 async function turnPages(mine) {
