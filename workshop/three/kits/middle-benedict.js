@@ -160,6 +160,7 @@
     range(T, 8, wide, z, 5, 3.0 * tall, y, (h, a, q, c) => (h < 1.0 + hash(a >> 2, c >> 2, seed) * 0.8 ? pick(["#86b070", "#7aa464", "#92bc7a"], a >> 1, q + c) : pick(["#8cae88", "#80a47e", "#98b892"], (a + q) >> 1, c >> 1)), seed);
     range(P, 9, wide + 4, z - 5, 6, 8.4 * tall, y, (h, a, q, c) => (h > 6.2 * tall + hash(a >> 1, c >> 1, 3) * 0.8 ? pick(["#d8dfe6", "#e6ecf2"], a, q) : h > 3.6 * tall + hash(a >> 2, c >> 2, 5) ? pick(["#a4b0c0", "#98a6b8", "#b0bac8"], (a + q) >> 1, c) : pick(["#8caaa8", "#80a09e", "#98b4b0"], (a + q) >> 1, c)), seed + 7);
     const far = aside(P.mesh(THREE, { cast: false })); far.position.set(0.06, 0.07, -0.13); scene.add(aside(T.mesh(THREE, { cast: false })), far); };   // off the foothills' grid, or their faces shimmer
+  C.peaks = peaks;   // for the kits after this one
   const ridges = (THREE, scene, rows, V = 0.4) => { const L = fineLayer(V); for (const [z, h, c, s] of rows) for (let i = L.r(-36); i < L.r(36); i++) { const x = i * V, p = h * (0.72 + 0.3 * Math.sin(x * 0.17 + s) + 0.16 * Math.sin(x * 0.41 + s * 2) + 0.05 * Math.sin(x * 1.3 + s)); for (let y = L.r(-5); y < L.r(p); y++) L.set(i, y, L.r(z), mix(c, 0.035)(i >> 1, y >> 1, 1)); } const m = L.mesh(THREE, { cast: false, recv: false }); m.position.set(0.07, 0.07, 0.13); scene.add(m); return m; };
   /** A row of round arches on little columns, a wall with windows over it, a tiled roof: one side of a cloister. Front at z, from x0 to x1. */
   const arcade = (F, x0, x1, z, deep = 1.3, H = 2.5) => {

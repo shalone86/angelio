@@ -32,8 +32,8 @@ thumb:
 stage:
   set: seton-parlor
   cast:
-    liz-v: { body: woman, figure: woman-idle, mark: liz, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-    liz-p: { body: woman, figure: woman-idle, mark: piano, hidden: true, instant: true, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    seton-v: { body: woman, figure: woman-idle, mark: liz, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    seton-p: { body: woman, figure: woman-idle, mark: piano, hidden: true, instant: true, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
     will-v: { body: man, figure: man-idle, mark: will, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f4a7a", belt: "#4a3020", shoes: "#5a4030" } }
     c-1: { body: child-girl, figure: child-girl-idle, mark: c1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c84a5a", shoes: "#5a3b26" } }
     c-2: { body: child, figure: child-idle, mark: c2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ab8", shoes: "#5a3b26" } }
@@ -44,21 +44,21 @@ stage:
     italy:
       set: livorno-quay
       cast:
-        liz-i: { body: woman, figure: woman-idle, mark: liz, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a3a48", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        will-i: { body: man, figure: man-idle, mark: will, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e8d0b4", shirt: "#2f4a7a", belt: "#4a3020", shoes: "#5a4030" } }
+        seton-i: { body: woman, figure: woman-idle, mark: liz, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a3a48", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        will-i: { body: man, figure: man-idle, mark: will, sick: true, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e8d0b4", shirt: "#2f4a7a", belt: "#4a3020", shoes: "#5a4030" } }
         ann-i: { body: child-girl, figure: child-girl-idle, mark: anna, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c84a5a", shoes: "#5a3b26" } }
         fil-1: { body: man, figure: man-idle, mark: f1, hidden: true, instant: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#d8a878", shirt: "#7a3a4a", belt: "#4a3020", shoes: "#5a4030" } }
         fil-2: { body: woman, figure: woman-idle, mark: f2, hidden: true, instant: true, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#d8a878", dress: "#3f8a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
     church:
       set: carlo-church
       cast:
-        liz-c: { body: woman, figure: saint-seton-idle, mark: mom, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        seton-c: { body: woman, figure: saint-seton-idle, mark: mom, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
         ann-c: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c84a5a", shoes: "#5a3b26" } }
         wil-c: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ab8", shoes: "#5a3b26" } }
     yard:
       set: stone-yard
       cast:
-        liz-y: { body: woman, figure: saint-seton-idle, mark: liz, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        seton-y: { body: woman, figure: saint-seton-idle, mark: liz, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
         sis-1: { body: woman, figure: saint-seton-idle, mark: s1, look: { eyes: "#2a1a10", skin: "#d8a070" } }
         g-1: { body: child-girl, figure: child-girl-idle, mark: g1, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#c84a5a", shoes: "#5a3b26" } }
         g-2: { body: child-girl, figure: child-girl-idle, mark: g2, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", dress: "#e0a83a", shoes: "#5a3b26" } }
@@ -70,7 +70,7 @@ stage:
     class:
       set: seton-school
       cast:
-        liz-s: { body: woman, figure: saint-seton-idle, mark: liz, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        seton-s: { body: woman, figure: saint-seton-idle, mark: liz, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
         sis-2: { body: woman, figure: saint-seton-idle, mark: s1, look: { eyes: "#2a1a10", skin: "#d8a070" } }
         h-1: { body: child-girl, figure: child-girl-idle, mark: g1, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#c84a5a", shoes: "#5a3b26" } }
         h-2: { body: child-girl, figure: child-girl-idle, mark: g2, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", dress: "#e0a83a", shoes: "#5a3b26" } }
@@ -79,7 +79,7 @@ stage:
     bed:
       set: seton-room
       cast:
-        liz-b: { body: woman, figure: saint-seton-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        seton-b: { body: woman, figure: saint-seton-lying, mark: bed, sick: true, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
         sis-b: { body: woman, figure: saint-seton-idle, mark: v1, look: { eyes: "#2a1a10", skin: "#d8a070" } }
         gr-b: { body: child-girl, figure: child-girl-idle, mark: v2, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#a8602a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#5a9a6a", shoes: "#5a3b26" } }
         sis-3: { body: woman, figure: saint-seton-idle, mark: nun, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
@@ -87,7 +87,7 @@ stage:
       set: martyrs-heaven
       cast:
         jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        liz-h: { body: woman, figure: saint-seton-idle, mark: martyr, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        seton-h: { body: woman, figure: saint-seton-idle, mark: martyr, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
         mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
@@ -112,29 +112,29 @@ sections:
     say: >-
       Long ago, in the year 1774, a girl named Elizabeth Ann was born in New York. When she grew up, she played the piano, and she loved to ride horses. She married a man named William Seton. And they had five children!
     cues:
-      - { at: 0, camera: wide, card: none, liz-v: hands-back, will-v: hands-back, c-1: stand, c-2: stand, c-3: stand, c-4: stand, c-5: stand }
-      - { at: When she grew, hide: liz-v, show: liz-p, liz-p: hold-out }
-      - { at: She married a, hide: liz-p, show: liz-v, liz-v: hands-back, will-v: wave }
-      - { at: And they had, camera: wide, liz-v: hold-wide, will-v: hold-wide, c-1: wave, c-2: hands-up, c-3: wave, c-4: hands-up, c-5: wave }
+      - { at: 0, camera: wide, card: none, seton-v: hands-back, will-v: hands-back, c-1: stand, c-2: stand, c-3: stand, c-4: stand, c-5: stand }
+      - { at: When she grew, hide: seton-v, show: seton-p, seton-p: hold-out }
+      - { at: She married a, hide: seton-p, show: seton-v, seton-v: hands-back, will-v: wave }
+      - { at: And they had, camera: wide, seton-v: hold-wide, will-v: hold-wide, c-1: wave, c-2: hands-up, c-3: wave, c-4: hands-up, c-5: wave }
 
   - id: explain-1
     say: >-
       Elizabeth had a kind heart. She brought help to mothers who were poor, because their husbands had died. Then her own husband got very sick. So, in the year 1803, they got on a big ship, and they sailed all the way across the ocean, to Italy, where it was warm.
     cues:
-      - { at: 0, camera: near, liz-v: hands-back, will-v: stand, c-1: stand, c-2: stand, c-5: stand }
-      - { at: She brought help, holds: { basket: liz-v }, liz-v: hold-out }
-      - { at: Then her own, holds: { basket: none }, camera: wide, will-v: { pose: hands-back, eyes: closed }, liz-v: { pose: hold-wide, eyes: sad }, c-3: { pose: stand, eyes: sad }, c-4: { pose: stand, eyes: sad }, c-5: { pose: stand, eyes: sad } }
-      - { at: So in the, go: italy, camera: wide, liz-i: hands-back, will-i: hands-back, ann-i: stand }
+      - { at: 0, camera: near, seton-v: hands-back, will-v: stand, c-1: stand, c-2: stand, c-5: stand }
+      - { at: She brought help, holds: { basket: seton-v }, seton-v: hold-out }
+      - { at: Then her own, holds: { basket: none }, camera: wide, will-v: { pose: hands-back, sick: true }, seton-v: { pose: hold-wide, eyes: sad }, c-3: { pose: stand, eyes: sad }, c-4: { pose: stand, eyes: sad }, c-5: { pose: stand, eyes: sad } }
+      - { at: So in the, go: italy, camera: wide, seton-i: hands-back, will-i: hands-back, ann-i: stand }
 
   # 2. Italy
   - id: lead-2
     say: >-
       But William was too sick, and he died in Italy. Elizabeth was so sad. Then some new friends took care of her. They were the Filicchi family, and they were Catholics. And they told her about Jesus in Holy Communion.
     cues:
-      - { at: 0, camera: wide, will-i: { pose: stand, eyes: closed }, liz-i: { pose: stand, eyes: sad }, ann-i: { pose: stand, eyes: sad } }
-      - { at: and he died, hide: will-i, liz-i: { pose: pray-standing, eyes: sad }, ann-i: { pose: pray-standing, eyes: sad } }
-      - { at: Then some new, show: [fil-1, fil-2], fil-1: hold-wide, fil-2: hands-back, liz-i: { pose: hands-back, eyes: normal }, ann-i: { pose: stand, eyes: normal } }
-      - { at: And they told, fil-1: pray-standing, fil-2: hold-wide, liz-i: hold-wide }
+      - { at: 0, camera: wide, will-i: { pose: stand, sick: true }, seton-i: { pose: stand, eyes: sad }, ann-i: { pose: stand, eyes: sad } }
+      - { at: and he died, hide: will-i, seton-i: { pose: pray-standing, eyes: sad }, ann-i: { pose: pray-standing, eyes: sad } }
+      - { at: Then some new, show: [fil-1, fil-2], fil-1: hold-wide, fil-2: hands-back, seton-i: { pose: hands-back, eyes: normal }, ann-i: { pose: stand, eyes: normal } }
+      - { at: And they told, fil-1: pray-standing, fil-2: hold-wide, seton-i: hold-wide }
 
   - id: ship-q
     say: "How did Elizabeth get to Italy? On a big ship, on a train, or on a camel?"
@@ -152,10 +152,10 @@ sections:
     say: >-
       On a big ship! When Elizabeth came home to New York, she could not stop thinking about Jesus in Holy Communion. So, in the year 1805, Elizabeth became a Catholic. And after her First Holy Communion, she wrote,
     cues:
-      - { at: 0, camera: wide, liz-i: hold-wide }
-      - { at: When Elizabeth came, go: church, camera: wide, liz-c: pray-standing, ann-c: stand, wil-c: stand }
+      - { at: 0, camera: wide, seton-i: hold-wide }
+      - { at: When Elizabeth came, go: church, camera: wide, seton-c: pray-standing, ann-c: stand, wil-c: stand }
       - { at: So in the, ann-c: pray-standing, wil-c: pray-standing }
-      - { at: And after her, liz-c: hands-back }
+      - { at: And after her, seton-c: hands-back }
 
   - id: quote-1
     say: >-
@@ -163,7 +163,7 @@ sections:
     voices: { "At last": seton }
     quote: { cite: "The Seton Shrine", highlight: "God is mine and I am His" }
     cues:
-      - { at: 0, card: quote, liz-c: pray-standing }
+      - { at: 0, card: quote, seton-c: pray-standing }
       - { at: end, card: none }
 
   - id: communion-q
@@ -182,20 +182,20 @@ sections:
     say: >-
       Jesus! But many people in New York did not like Catholics, and they were not kind to her. Elizabeth did not give up! In the year 1809, she moved to the country, to a house made of stone. She started a new family of sisters, called the Sisters of Charity. And everybody called her, Mother Seton.
     cues:
-      - { at: 0, camera: wide, liz-c: hands-up, ann-c: hands-up, wil-c: hands-up }
-      - { at: But many people, liz-c: { pose: hands-back, eyes: sad }, ann-c: { pose: stand, eyes: sad }, wil-c: { pose: stand, eyes: sad } }
-      - { at: Elizabeth did not, liz-c: { pose: hold-wide, eyes: normal }, ann-c: { pose: stand, eyes: normal }, wil-c: { pose: stand, eyes: normal } }
-      - { at: In the year, go: yard, camera: wide, hide: [g-1, g-2, g-3, g-4, g-5], liz-y: stand, sis-1: hands-back }
+      - { at: 0, camera: wide, seton-c: hands-up, ann-c: hands-up, wil-c: hands-up }
+      - { at: But many people, seton-c: { pose: hands-back, eyes: sad }, ann-c: { pose: stand, eyes: sad }, wil-c: { pose: stand, eyes: sad } }
+      - { at: Elizabeth did not, seton-c: { pose: hold-wide, eyes: normal }, ann-c: { pose: stand, eyes: normal }, wil-c: { pose: stand, eyes: normal } }
+      - { at: In the year, go: yard, camera: wide, hide: [g-1, g-2, g-3, g-4, g-5], seton-y: stand, sis-1: hands-back }
       - { at: She started a, sis-1: wave }
-      - { at: And everybody called, liz-y: wave }
+      - { at: And everybody called, seton-y: wave }
 
   - id: explain-2
     say: >-
       Then Mother Seton opened a school for girls. It was the first free Catholic school in the whole country! Even girls with no money could come and learn. And now it is time for school!
     cues:
-      - { at: 0, camera: wide, liz-y: hold-wide, sis-1: hands-back }
-      - { at: Even girls with, liz-y: hands-back }
-      - { at: And now it, liz-y: hold-out }
+      - { at: 0, camera: wide, seton-y: hold-wide, sis-1: hands-back }
+      - { at: Even girls with, seton-y: hands-back }
+      - { at: And now it, seton-y: hold-out }
 
   - id: bell-tap
     say: >-
@@ -218,10 +218,10 @@ sections:
     say: >-
       Here they come! Mother Seton taught them to read, and to write, and to love God. She had so much work to do! But she said,
     cues:
-      - { at: 0, camera: wide, show: [g-1, g-2, g-3, g-4, g-5], g-1: hands-up, g-2: wave, g-3: hands-up, g-4: wave, g-5: wave, liz-y: hold-wide, sis-1: wave }
-      - { at: Mother Seton taught, go: class, camera: wide, liz-s: hold-wide, sis-2: hands-back, h-1: stand, h-2: stand, h-3: hands-up, h-4: stand }
+      - { at: 0, camera: wide, show: [g-1, g-2, g-3, g-4, g-5], g-1: hands-up, g-2: wave, g-3: hands-up, g-4: wave, g-5: wave, seton-y: hold-wide, sis-1: wave }
+      - { at: Mother Seton taught, go: class, camera: wide, seton-s: hold-wide, sis-2: hands-back, h-1: stand, h-2: stand, h-3: hands-up, h-4: stand }
       - { at: and to love, h-1: pray-standing, h-2: pray-standing, h-3: pray-standing, h-4: pray-standing }
-      - { at: But she said, camera: near, liz-s: hands-back, h-1: stand, h-2: stand, h-3: stand, h-4: stand }
+      - { at: But she said, camera: near, seton-s: hands-back, h-1: stand, h-2: stand, h-3: stand, h-4: stand }
 
   - id: quote-2
     say: >-
@@ -229,8 +229,8 @@ sections:
     voices: { "God has": seton }
     quote: { cite: "Franciscan Media", highlight: "a great deal to do" }
     cues:
-      - { at: 0, card: quote, liz-s: hold-wide }
-      - { at: and hope always, liz-s: pray-standing }
+      - { at: 0, card: quote, seton-s: hold-wide }
+      - { at: and hope always, seton-s: pray-standing }
       - { at: end, card: none }
 
   - id: school-q
@@ -257,7 +257,7 @@ sections:
     say: >-
       Now Mother Seton is with Jesus in heaven. And in the year 1975, she became the very first saint who was born in the United States! Her sisters started many more schools, and they helped the sick, and the poor, and children who had no mom or dad.
     cues:
-      - { at: 0, go: heaven, camera: wide, liz-h: pray-standing }
+      - { at: 0, go: heaven, camera: wide, seton-h: pray-standing }
 
   - id: name-q
     say: "What did everybody call Elizabeth? Mother Seton, captain Betty, or queen of New York?"

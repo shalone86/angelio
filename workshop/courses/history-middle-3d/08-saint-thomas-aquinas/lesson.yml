@@ -95,7 +95,7 @@ stage:
       set: martyrs-heaven
       cast:
         jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        thomas-h: { body: man, figure: monk-white-idle, tonsure: crown, mark: martyr, halo: add, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        thomas-h: { body: man, figure: monk-white-idle, tonsure: crown, mark: martyr, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
         dominic-h: { body: man, figure: monk-white-idle, tonsure: crown, mark: h1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
@@ -248,6 +248,7 @@ sections:
       That means, only you, Lord! Thomas didn't want gold. He wanted Jesus! The next year, 1274, on a long journey, Thomas got sick, and he died. Now he is with Jesus in heaven.
     cues:
       - { at: 0, camera: wide, ease: 4, thomas-n: hold-out }
+      - { at: Thomas got sick, thomas-n: { sick: true } }
       - { at: Now he is, go: heaven, camera: wide, jesus-h: bless }
 
   - id: true-q

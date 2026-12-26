@@ -1483,8 +1483,8 @@
    "dur": 16.635
   },
   "lead-1": {
-   "text": "In the south of India, there is a green land with tall palm trees. There, in the year 1910, a baby girl was born. Her family called her Annakutty. That means, little Anna! Her mother died when Annakutty was only a baby. So she lived with her grandmother and her grandfather.",
-   "key": "qwen:women-saints|0.95|In the south of India, there is a green land with tall palm trees. There, in the year 1910, a baby girl was born. Her family called her Annakutty. That means, little Anna! Her mother died when Annakutty was only a baby. So she lived with her grandmother and her grandfather.|{\"Annakutty\": \"Annakuttee\"}",
+   "text": "In the south of India, there is a green land with tall palm trees. There, in the year 1910, a baby girl was born. Her family called her Annakutty. That means, little Anna! Her mother died when Anna was only a baby. So she lived with her grandmother and her grandfather.",
+   "key": "qwen:women-saints|0.95|In the south of India, there is a green land with tall palm trees. There, in the year 1910, a baby girl was born. Her family called her Annakutty. That means, little Anna! Her mother died when Anna was only a baby. So she lived with her grandmother and her grandfather.|{\"Annakutty\": \"Annakuttee\"}",
    "words": [
     [
      0.692,
@@ -1652,288 +1652,288 @@
      "Anna!"
     ],
     [
-     17.136,
-     17.333,
+     17.146,
+     17.303,
      "Her"
     ],
     [
-     17.345,
-     17.694,
+     17.313,
+     17.592,
      "mother"
     ],
     [
-     17.716,
-     18.065,
+     17.609,
+     17.888,
      "died"
     ],
     [
-     18.088,
-     18.361,
+     17.906,
+     18.124,
      "when"
     ],
     [
-     18.378,
-     18.955,
-     "Annakutty"
+     18.137,
+     18.355,
+     "Anna"
     ],
     [
-     18.991,
-     19.264,
+     18.369,
+     18.587,
      "was"
     ],
     [
-     19.282,
-     19.707,
+     18.601,
+     18.94,
      "only"
     ],
     [
-     19.734,
-     19.931,
+     18.962,
+     19.119,
      "a"
     ],
     [
-     19.943,
-     20.368,
+     19.129,
+     19.468,
      "baby."
     ],
     [
-     21.402,
-     21.611,
+     20.644,
+     20.853,
      "So"
     ],
     [
-     21.624,
-     21.775,
+     20.866,
+     21.017,
      "she"
     ],
     [
-     21.785,
-     22.052,
+     21.027,
+     21.294,
      "lived"
     ],
     [
-     22.069,
-     22.278,
+     21.311,
+     21.52,
      "with"
     ],
     [
-     22.291,
-     22.442,
+     21.533,
+     21.684,
      "her"
     ],
     [
-     22.451,
-     23.008,
+     21.694,
+     22.251,
      "grandmother"
     ],
     [
-     23.044,
-     23.253,
+     22.286,
+     22.495,
      "and"
     ],
     [
-     23.266,
-     23.417,
+     22.508,
+     22.659,
      "her"
     ],
     [
-     23.427,
-     23.984,
+     22.669,
+     23.226,
      "grandfather."
     ]
    ],
-   "dur": 24.257
+   "dur": 23.499
   },
   "explain-1": {
-   "text": "Her grandmother loved God very much, and she taught Annakutty how to pray. And when Annakutty was only five years old, she led the evening prayer for the whole family! It is almost time to pray.",
-   "key": "qwen:women-saints|0.95|Her grandmother loved God very much, and she taught Annakutty how to pray. And when Annakutty was only five years old, she led the evening prayer for the whole family! It is almost time to pray.|{\"Annakutty\": \"Annakuttee\"}",
+   "text": "Her grandmother loved God very much, and she taught Anna how to pray. And when Anna was only five years old, she led the evening prayer for the whole family! It is almost time to pray.",
+   "key": "qwen:women-saints|0.95|Her grandmother loved God very much, and she taught Anna how to pray. And when Anna was only five years old, she led the evening prayer for the whole family! It is almost time to pray.",
    "words": [
     [
-     0.44,
-     0.616,
+     0.71,
+     0.886,
      "Her"
     ],
     [
-     0.627,
-     1.279,
+     0.897,
+     1.547,
      "grandmother"
     ],
     [
-     1.321,
-     1.633,
+     1.588,
+     1.899,
      "loved"
     ],
     [
-     1.653,
-     1.897,
+     1.919,
+     2.163,
      "God"
     ],
     [
-     1.913,
-     2.225,
+     2.178,
+     2.489,
      "very"
     ],
     [
-     2.245,
-     2.557,
+     2.509,
+     2.82,
      "much,"
     ],
     [
-     2.963,
-     3.206,
+     3.185,
+     3.436,
      "and"
     ],
     [
-     3.221,
-     3.397,
+     3.453,
+     3.634,
      "she"
     ],
     [
-     3.408,
-     3.651,
+     3.646,
+     3.898,
      "taught"
     ],
     [
-     3.666,
-     4.179,
-     "Annakutty"
+     3.914,
+     4.166,
+     "Anna"
     ],
     [
-     4.212,
-     4.455,
+     4.182,
+     4.433,
      "how"
     ],
     [
-     4.47,
-     4.646,
+     4.45,
+     4.631,
      "to"
     ],
     [
-     4.657,
-     4.967,
+     4.643,
+     4.965,
      "pray."
     ],
     [
-     6.315,
-     6.516,
+     6.141,
+     6.339,
      "And"
     ],
     [
-     6.529,
-     6.73,
+     6.352,
+     6.55,
      "when"
     ],
     [
-     6.743,
-     7.168,
-     "Annakutty"
+     6.563,
+     6.762,
+     "Anna"
     ],
     [
-     7.195,
-     7.396,
+     6.774,
+     6.973,
      "was"
     ],
     [
-     7.409,
-     7.722,
+     6.985,
+     7.294,
      "only"
     ],
     [
-     7.742,
-     7.999,
+     7.314,
+     7.568,
      "five"
     ],
     [
-     8.015,
-     8.272,
+     7.584,
+     7.837,
      "years"
     ],
     [
-     8.289,
-     8.546,
+     7.854,
+     8.107,
      "old,"
     ],
     [
-     9.091,
-     9.263,
+     8.664,
+     8.829,
      "she"
     ],
     [
-     9.274,
-     9.513,
+     8.84,
+     9.069,
      "led"
     ],
     [
-     9.528,
-     9.7,
+     9.084,
+     9.25,
      "the"
     ],
     [
-     9.711,
-     10.082,
+     9.26,
+     9.618,
      "evening"
     ],
     [
-     10.106,
-     10.411,
+     9.64,
+     9.934,
      "prayer"
     ],
     [
-     10.431,
-     10.669,
+     9.952,
+     10.182,
      "for"
     ],
     [
-     10.684,
-     10.857,
+     10.197,
+     10.362,
      "the"
     ],
     [
-     10.868,
-     11.173,
+     10.373,
+     10.666,
      "whole"
     ],
     [
-     11.192,
-     11.629,
+     10.685,
+     11.106,
      "family!"
     ],
     [
-     12.59,
-     12.757,
+     12.085,
+     12.252,
      "It"
     ],
     [
-     12.768,
-     12.935,
+     12.263,
+     12.43,
      "is"
     ],
     [
-     12.946,
-     13.434,
+     12.44,
+     12.929,
      "almost"
     ],
     [
-     13.465,
-     13.761,
+     12.96,
+     13.256,
      "time"
     ],
     [
-     13.78,
-     13.947,
+     13.274,
+     13.441,
      "to"
     ],
     [
-     13.957,
-     14.253,
+     13.452,
+     13.748,
      "pray."
     ]
    ],
-   "dur": 14.444
+   "dur": 13.938
   },
   "lamp-tap-recap": {
-   "text": "True or false? Annakutty led the evening prayer when she was five.",
-   "key": "qwen:women-saints|0.95|True or false? Annakutty led the evening prayer when she was five.|{\"Annakutty\": \"Annakuttee\"}",
+   "text": "True or false? Anna led the evening prayer when she was five.",
+   "key": "qwen:women-saints|0.95|True or false? Anna led the evening prayer when she was five.",
    "words": [
     [
      0.617,
@@ -1951,56 +1951,56 @@
      "false?"
     ],
     [
-     2.826,
-     3.343,
-     "Annakutty"
+     2.833,
+     3.081,
+     "Anna"
     ],
     [
-     3.376,
-     3.621,
+     3.097,
+     3.346,
      "led"
     ],
     [
-     3.636,
-     3.813,
+     3.361,
+     3.541,
      "the"
     ],
     [
-     3.824,
-     4.205,
+     3.552,
+     3.939,
      "evening"
     ],
     [
-     4.229,
-     4.542,
+     3.963,
+     4.281,
      "prayer"
     ],
     [
-     4.562,
-     4.807,
+     4.301,
+     4.549,
      "when"
     ],
     [
-     4.822,
-     4.999,
+     4.565,
+     4.745,
      "she"
     ],
     [
-     5.01,
-     5.255,
+     4.756,
+     5.004,
      "was"
     ],
     [
-     5.271,
-     5.583,
+     5.02,
+     5.338,
      "five."
     ]
    ],
-   "dur": 5.895
+   "dur": 5.558
   },
   "explain-2": {
-   "text": "How bright it is! In the name of the Father, and of the Son, and of the Holy Spirit. And everybody prayed with little Annakutty.",
-   "key": "qwen:women-saints|0.95|How bright it is! In the name of the Father, and of the Son, and of the Holy Spirit. And everybody prayed with little Annakutty.|{\"Annakutty\": \"Annakuttee\"}",
+   "text": "How bright it is! In the name of the Father, and of the Son, and of the Holy Spirit. And everybody prayed with little Anna.",
+   "key": "qwen:women-saints|0.95|How bright it is! In the name of the Father, and of the Son, and of the Holy Spirit. And everybody prayed with little Anna.",
    "words": [
     [
      0.39,
@@ -2098,205 +2098,205 @@
      "Spirit."
     ],
     [
-     7.76,
-     7.982,
+     7.791,
+     8.015,
      "And"
     ],
     [
-     7.996,
-     8.528,
+     8.03,
+     8.565,
      "everybody"
     ],
     [
-     8.562,
-     8.907,
+     8.599,
+     8.948,
      "prayed"
     ],
     [
-     8.929,
-     9.152,
+     8.97,
+     9.195,
      "with"
     ],
     [
-     9.166,
-     9.512,
+     9.209,
+     9.558,
      "little"
     ],
     [
-     9.534,
-     10.003,
-     "Annakutty."
+     9.58,
+     9.804,
+     "Anna."
     ]
    ],
-   "dur": 10.233
+   "dur": 10.065
   },
   "gran-q": {
-   "text": "Who taught Annakutty how to pray? Her grandmother, a big elephant, or a sea captain?",
-   "key": "qwen:women-saints|0.95|Who taught Annakutty how to pray? Her grandmother, a big elephant, or a sea captain?|{\"Annakutty\": \"Annakuttee\"}",
+   "text": "Who taught Anna how to pray? Her grandmother, a big elephant, or a sea captain?",
+   "key": "qwen:women-saints|0.95|Who taught Anna how to pray? Her grandmother, a big elephant, or a sea captain?",
    "words": [
     [
-     0.418,
-     0.585,
+     0.425,
+     0.599,
      "Who"
     ],
     [
-     0.596,
-     0.827,
+     0.61,
+     0.85,
      "taught"
     ],
     [
-     0.842,
-     1.33,
-     "Annakutty"
+     0.865,
+     1.105,
+     "Anna"
     ],
     [
+     1.121,
      1.361,
-     1.592,
      "how"
     ],
     [
-     1.607,
-     1.773,
+     1.376,
+     1.549,
      "to"
     ],
     [
-     1.784,
-     2.079,
+     1.56,
+     1.867,
      "pray?"
     ],
     [
-     3.145,
-     3.318,
+     3.061,
+     3.234,
      "Her"
     ],
     [
-     3.33,
-     3.969,
+     3.245,
+     3.884,
      "grandmother,"
     ],
     [
-     4.417,
-     4.609,
+     4.333,
+     4.525,
      "a"
     ],
     [
-     4.621,
-     4.887,
+     4.537,
+     4.802,
      "big"
     ],
     [
-     4.904,
-     5.464,
+     4.819,
+     5.38,
      "elephant,"
     ],
     [
-     5.851,
-     6.038,
+     5.766,
+     5.954,
      "or"
     ],
     [
-     6.05,
-     6.237,
+     5.966,
+     6.153,
      "a"
     ],
     [
-     6.249,
-     6.436,
+     6.165,
+     6.352,
      "sea"
     ],
     [
-     6.448,
-     6.924,
+     6.364,
+     6.839,
      "captain?"
     ]
    ],
-   "dur": 7.243
+   "dur": 7.158
   },
   "gran-q-recap": {
-   "text": "Who taught Annakutty how to pray? Her grandmother, a big elephant, or a sea captain?",
-   "key": "qwen:women-saints|0.95|Who taught Annakutty how to pray? Her grandmother, a big elephant, or a sea captain?|{\"Annakutty\": \"Annakuttee\"}",
+   "text": "Who taught Anna how to pray? Her grandmother, a big elephant, or a sea captain?",
+   "key": "qwen:women-saints|0.95|Who taught Anna how to pray? Her grandmother, a big elephant, or a sea captain?",
    "words": [
     [
-     0.418,
-     0.585,
+     0.425,
+     0.599,
      "Who"
     ],
     [
-     0.596,
-     0.827,
+     0.61,
+     0.85,
      "taught"
     ],
     [
-     0.842,
-     1.33,
-     "Annakutty"
+     0.865,
+     1.105,
+     "Anna"
     ],
     [
+     1.121,
      1.361,
-     1.592,
      "how"
     ],
     [
-     1.607,
-     1.773,
+     1.376,
+     1.549,
      "to"
     ],
     [
-     1.784,
-     2.079,
+     1.56,
+     1.867,
      "pray?"
     ],
     [
-     3.145,
-     3.318,
+     3.061,
+     3.234,
      "Her"
     ],
     [
-     3.33,
-     3.969,
+     3.245,
+     3.884,
      "grandmother,"
     ],
     [
-     4.417,
-     4.609,
+     4.333,
+     4.525,
      "a"
     ],
     [
-     4.621,
-     4.887,
+     4.537,
+     4.802,
      "big"
     ],
     [
-     4.904,
-     5.464,
+     4.819,
+     5.38,
      "elephant,"
     ],
     [
-     5.851,
-     6.038,
+     5.766,
+     5.954,
      "or"
     ],
     [
-     6.05,
-     6.237,
+     5.966,
+     6.153,
      "a"
     ],
     [
-     6.249,
-     6.436,
+     6.165,
+     6.352,
      "sea"
     ],
     [
-     6.448,
-     6.924,
+     6.364,
+     6.839,
      "captain?"
     ]
    ],
-   "dur": 7.243
+   "dur": 7.158
   },
   "lead-2": {
-   "text": "Her grandmother! Then, in the year 1917, when Annakutty was seven, she received Jesus in Holy Communion for the very first time. And she told her friends,",
-   "key": "qwen:women-saints|0.95|Her grandmother! Then, in the year 1917, when Annakutty was seven, she received Jesus in Holy Communion for the very first time. And she told her friends,|{\"Annakutty\": \"Annakuttee\"}",
+   "text": "Her grandmother! Then, in the year 1917, when Anna was seven, she received Jesus in Holy Communion for the very first time. And she told her friends,",
+   "key": "qwen:women-saints|0.95|Her grandmother! Then, in the year 1917, when Anna was seven, she received Jesus in Holy Communion for the very first time. And she told her friends,",
    "words": [
     [
      0.607,
@@ -2309,360 +2309,360 @@
      "grandmother!"
     ],
     [
-     2.49,
-     2.739,
+     2.064,
+     2.313,
      "Then,"
     ],
     [
-     2.755,
-     2.934,
+     2.329,
+     2.51,
      "in"
     ],
     [
-     2.945,
-     3.125,
+     2.521,
+     2.702,
      "the"
     ],
     [
-     3.136,
-     3.385,
+     2.713,
+     2.963,
      "year"
     ],
     [
-     3.401,
-     4.96,
+     2.979,
+     4.546,
      "1917,"
     ],
     [
-     5.06,
-     5.308,
+     4.646,
+     4.896,
      "when"
     ],
     [
-     5.324,
-     5.849,
-     "Annakutty"
+     4.912,
+     5.162,
+     "Anna"
     ],
     [
-     5.882,
-     6.131,
+     5.178,
+     5.428,
      "was"
     ],
     [
-     6.146,
-     6.533,
+     5.443,
+     5.832,
      "seven,"
     ],
     [
-     6.558,
-     6.737,
+     5.857,
+     6.037,
      "she"
     ],
     [
-     6.749,
-     7.204,
+     6.049,
+     6.506,
      "received"
     ],
     [
-     7.233,
-     7.689,
+     6.536,
+     6.993,
      "Jesus"
     ],
     [
-     7.718,
-     7.897,
+     7.023,
+     7.203,
      "in"
     ],
     [
-     7.909,
-     8.295,
+     7.215,
+     7.603,
      "Holy"
     ],
     [
-     8.32,
-     8.982,
+     7.628,
+     8.294,
      "Communion"
     ],
     [
-     9.024,
-     9.273,
+     8.336,
+     8.586,
      "for"
     ],
     [
-     9.289,
-     9.468,
+     8.602,
+     8.782,
      "the"
     ],
     [
-     9.48,
-     9.797,
+     8.794,
+     9.113,
      "very"
     ],
     [
-     9.817,
-     10.135,
+     9.133,
+     9.452,
      "first"
     ],
     [
-     10.155,
-     10.473,
+     9.473,
+     9.792,
      "time."
     ],
     [
-     11.093,
-     11.285,
+     10.42,
+     10.611,
      "And"
     ],
     [
-     11.297,
-     11.436,
+     10.624,
+     10.762,
      "she"
     ],
     [
-     11.445,
-     11.743,
+     10.771,
+     11.069,
      "told"
     ],
     [
-     11.762,
-     11.9,
+     11.088,
+     11.227,
      "her"
     ],
     [
-     11.909,
-     12.261,
+     11.236,
+     11.587,
      "friends,"
     ]
    ],
-   "dur": 12.423
+   "dur": 11.749
   },
   "happy-q": {
-   "text": "Why was Annakutty so happy? She found a gold coin, she got a puppy, or she had Jesus in her heart?",
-   "key": "qwen:women-saints|0.95|Why was Annakutty so happy? She found a gold coin, she got a puppy, or she had Jesus in her heart?|{\"Annakutty\": \"Annakuttee\"}",
+   "text": "Why was Anna so happy? She found a gold coin, she got a puppy, or she had Jesus in her heart?",
+   "key": "qwen:women-saints|0.95|Why was Anna so happy? She found a gold coin, she got a puppy, or she had Jesus in her heart?",
    "words": [
     [
-     0.676,
-     0.939,
+     0.678,
+     0.996,
      "Why"
     ],
     [
-     0.956,
-     1.218,
+     1.017,
+     1.335,
      "was"
     ],
     [
-     1.235,
-     1.79,
-     "Annakutty"
+     1.355,
+     1.673,
+     "Anna"
     ],
     [
-     1.825,
-     2.088,
+     1.694,
+     2.012,
      "so"
     ],
     [
-     2.104,
-     2.44,
+     2.032,
+     2.439,
      "happy?"
     ],
     [
-     3.832,
-     3.997,
+     3.58,
+     3.744,
      "She"
     ],
     [
-     4.007,
-     4.362,
+     3.755,
+     4.109,
      "found"
     ],
     [
-     4.384,
-     4.549,
+     4.132,
+     4.296,
      "a"
     ],
     [
-     4.559,
-     4.914,
+     4.307,
+     4.661,
      "gold"
     ],
     [
-     4.936,
-     5.227,
+     4.684,
+     4.975,
      "coin,"
     ],
     [
-     5.733,
-     5.898,
+     5.48,
+     5.645,
      "she"
     ],
     [
-     5.908,
-     6.137,
+     5.656,
+     5.884,
      "got"
     ],
     [
-     6.152,
-     6.317,
+     5.899,
+     6.064,
      "a"
     ],
     [
-     6.327,
-     6.62,
+     6.075,
+     6.367,
      "puppy,"
     ],
     [
-     7.191,
-     7.347,
+     6.939,
+     7.094,
      "or"
     ],
     [
-     7.357,
-     7.513,
+     7.104,
+     7.26,
      "she"
     ],
     [
-     7.522,
-     7.738,
+     7.27,
+     7.485,
      "had"
     ],
     [
-     7.752,
-     8.147,
+     7.499,
+     7.894,
      "Jesus"
     ],
     [
-     8.172,
-     8.328,
+     7.92,
+     8.075,
      "in"
     ],
     [
-     8.338,
-     8.493,
+     8.085,
+     8.241,
      "her"
     ],
     [
-     8.503,
-     8.779,
+     8.251,
+     8.526,
      "heart?"
     ]
    ],
-   "dur": 9.095
+   "dur": 8.843
   },
   "happy-q-recap": {
-   "text": "Why was Annakutty so happy? She found a gold coin, she got a puppy, or she had Jesus in her heart?",
-   "key": "qwen:women-saints|0.95|Why was Annakutty so happy? She found a gold coin, she got a puppy, or she had Jesus in her heart?|{\"Annakutty\": \"Annakuttee\"}",
+   "text": "Why was Anna so happy? She found a gold coin, she got a puppy, or she had Jesus in her heart?",
+   "key": "qwen:women-saints|0.95|Why was Anna so happy? She found a gold coin, she got a puppy, or she had Jesus in her heart?",
    "words": [
     [
-     0.676,
-     0.939,
+     0.678,
+     0.996,
      "Why"
     ],
     [
-     0.956,
-     1.218,
+     1.017,
+     1.335,
      "was"
     ],
     [
-     1.235,
-     1.79,
-     "Annakutty"
+     1.355,
+     1.673,
+     "Anna"
     ],
     [
-     1.825,
-     2.088,
+     1.694,
+     2.012,
      "so"
     ],
     [
-     2.104,
-     2.44,
+     2.032,
+     2.439,
      "happy?"
     ],
     [
-     3.832,
-     3.997,
+     3.58,
+     3.744,
      "She"
     ],
     [
-     4.007,
-     4.362,
+     3.755,
+     4.109,
      "found"
     ],
     [
-     4.384,
-     4.549,
+     4.132,
+     4.296,
      "a"
     ],
     [
-     4.559,
-     4.914,
+     4.307,
+     4.661,
      "gold"
     ],
     [
-     4.936,
-     5.227,
+     4.684,
+     4.975,
      "coin,"
     ],
     [
-     5.733,
-     5.898,
+     5.48,
+     5.645,
      "she"
     ],
     [
-     5.908,
-     6.137,
+     5.656,
+     5.884,
      "got"
     ],
     [
-     6.152,
-     6.317,
+     5.899,
+     6.064,
      "a"
     ],
     [
-     6.327,
-     6.62,
+     6.075,
+     6.367,
      "puppy,"
     ],
     [
-     7.191,
-     7.347,
+     6.939,
+     7.094,
      "or"
     ],
     [
-     7.357,
-     7.513,
+     7.104,
+     7.26,
      "she"
     ],
     [
-     7.522,
-     7.738,
+     7.27,
+     7.485,
      "had"
     ],
     [
-     7.752,
-     8.147,
+     7.499,
+     7.894,
      "Jesus"
     ],
     [
-     8.172,
-     8.328,
+     7.92,
+     8.075,
      "in"
     ],
     [
-     8.338,
-     8.493,
+     8.085,
+     8.241,
      "her"
     ],
     [
-     8.503,
-     8.779,
+     8.251,
+     8.526,
      "heart?"
     ]
    ],
-   "dur": 9.095
+   "dur": 8.843
   },
   "lead-3": {
-   "text": "She had Jesus in her heart! When she got older, she lived with her aunt. Her aunt was very strict, and she wanted Annakutty to get married. But Annakutty wanted to belong only to Jesus.",
-   "key": "qwen:women-saints|0.95|She had Jesus in her heart! When she got older, she lived with her aunt. Her aunt was very strict, and she wanted Annakutty to get married. But Annakutty wanted to belong only to Jesus.|{\"Annakutty\": \"Annakuttee\"}",
+   "text": "She had Jesus in her heart! When she got older, she lived with her aunt. Her aunt was very strict, and she wanted Anna to get married. But Anna wanted to belong only to Jesus.",
+   "key": "qwen:women-saints|0.95|She had Jesus in her heart! When she got older, she lived with her aunt. Her aunt was very strict, and she wanted Anna to get married. But Anna wanted to belong only to Jesus.",
    "words": [
     [
      0.564,
@@ -2740,107 +2740,107 @@
      "aunt."
     ],
     [
-     6.717,
-     6.903,
+     6.691,
+     6.885,
      "Her"
     ],
     [
-     6.915,
-     7.173,
+     6.897,
+     7.164,
      "aunt"
     ],
     [
-     7.19,
-     7.448,
+     7.181,
+     7.449,
      "was"
     ],
     [
-     7.465,
-     7.794,
+     7.466,
+     7.808,
      "very"
     ],
     [
-     7.815,
-     8.289,
+     7.829,
+     8.32,
      "strict,"
     ],
     [
-     8.632,
-     8.838,
+     8.722,
+     8.933,
      "and"
     ],
     [
-     8.851,
-     8.999,
+     8.947,
+     9.099,
      "she"
     ],
     [
-     9.009,
-     9.385,
+     9.109,
+     9.497,
      "wanted"
     ],
     [
-     9.409,
-     9.843,
-     "Annakutty"
+     9.521,
+     9.733,
+     "Anna"
     ],
     [
-     9.87,
-     10.019,
+     9.746,
+     9.899,
      "to"
     ],
     [
-     10.028,
-     10.234,
+     9.909,
+     10.12,
      "get"
     ],
     [
-     10.247,
-     10.566,
+     10.134,
+     10.462,
      "married."
     ],
     [
-     11.692,
-     11.925,
+     11.504,
+     11.749,
      "But"
     ],
     [
-     11.94,
-     12.431,
-     "Annakutty"
+     11.765,
+     12.009,
+     "Anna"
     ],
     [
-     12.463,
-     12.889,
+     12.025,
+     12.473,
      "wanted"
     ],
     [
-     12.916,
-     13.084,
+     12.502,
+     12.679,
      "to"
     ],
     [
-     13.095,
-     13.457,
+     12.69,
+     13.071,
      "belong"
     ],
     [
-     13.48,
-     13.842,
+     13.095,
+     13.475,
      "only"
     ],
     [
-     13.865,
-     14.033,
+     13.5,
+     13.676,
      "to"
     ],
     [
-     14.044,
-     14.471,
+     13.688,
+     14.136,
      "Jesus."
     ]
    ],
-   "dur": 14.739
+   "dur": 14.318
   }
  }
 }

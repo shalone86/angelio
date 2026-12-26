@@ -35,20 +35,20 @@ stage:
   set: buganda-court
   cast:
     king-v: { body: man, figure: king-mwanga-idle, mark: king, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329" } }
-    cha-v: { body: man, figure: saint-lwanga-idle, mark: charles, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822" } }
+    charles-v: { body: man, figure: saint-lwanga-idle, mark: charles, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822" } }
     b-1: { body: child, figure: child-idle, mark: p1, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#f0e2c0", shoes: "#5a3b26" } }
     b-2: { body: child, figure: child-idle, mark: p2, recolor: { "#3399cc": "#5e3822" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822", shirt: "#d8583a", shoes: "#5a3b26" } }
     b-3: { body: child, figure: child-idle, mark: p3, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#4a8a6a", shoes: "#5a3b26" } }
     b-4: { body: child, figure: child-idle, mark: p5, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#f0e2c0", shoes: "#5a3b26" } }
-    kiz-v: { body: child, figure: child-idle, mark: kizito, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#f2c230", shoes: "#5a3b26" } }
+    kizito-v: { body: child, figure: child-idle, mark: kizito, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#f2c230", shoes: "#5a3b26" } }
     jos-v: { body: man, figure: man-idle, mark: joseph, hidden: true, instant: true, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#e8dcc4", belt: "#4a3020", shoes: "#5a4030" } }
     fr-v: { body: man-beard, figure: man-beard-idle, mark: priest, hidden: true, instant: true, look: { hair: "#7a5a3a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#f4f0e6", belt: "#4a3020", shoes: "#5a4030" } }
   away:
     night:
       set: buganda-hall
       cast:
-        cha-n: { body: man, figure: saint-lwanga-idle, mark: charles, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822" } }
-        kiz-n: { body: child, figure: child-idle, mark: kizito, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#f2c230", shoes: "#5a3b26" } }
+        charles-n: { body: man, figure: saint-lwanga-idle, mark: charles, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822" } }
+        kizito-n: { body: child, figure: child-idle, mark: kizito, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#f2c230", shoes: "#5a3b26" } }
         n-1: { body: child, figure: child-idle, mark: p1, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#f0e2c0", shoes: "#5a3b26" } }
         n-2: { body: child, figure: child-idle, mark: p2, recolor: { "#3399cc": "#5e3822" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822", shirt: "#d8583a", shoes: "#5a3b26" } }
         n-3: { body: child, figure: child-idle, mark: p3, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#4a8a6a", shoes: "#5a3b26" } }
@@ -58,8 +58,8 @@ stage:
     field:
       set: namugongo-field
       cast:
-        cha-f: { body: man, figure: saint-lwanga-idle, mark: charles, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822" } }
-        kiz-f: { body: child, figure: child-idle, mark: kizito, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#f2c230", shoes: "#5a3b26" } }
+        charles-f: { body: man, figure: saint-lwanga-idle, mark: charles, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822" } }
+        kizito-f: { body: child, figure: child-idle, mark: kizito, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#f2c230", shoes: "#5a3b26" } }
         f-1: { body: child, figure: child-idle, mark: p1, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#f0e2c0", shoes: "#5a3b26" } }
         f-2: { body: child, figure: child-idle, mark: p2, recolor: { "#3399cc": "#5e3822" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822", shirt: "#d8583a", shoes: "#5a3b26" } }
         f-3: { body: man, figure: man-idle, mark: p3, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#c8483a", belt: "#4a3020", shoes: "#5a4030" } }
@@ -71,10 +71,10 @@ stage:
       set: martyrs-heaven
       cast:
         jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        cha-h: { body: man, figure: saint-lwanga-idle, mark: martyr, halo: add, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822" } }
+        charles-h: { body: man, figure: saint-lwanga-idle, mark: martyr, halo: add, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822" } }
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        kiz-h: { body: child, figure: child-idle, mark: h3, halo: add, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#f2c230", shoes: "#5a3b26" } }
+        kizito-h: { body: child, figure: child-idle, mark: h3, halo: add, recolor: { "#3399cc": "#6f4329" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#f2c230", shoes: "#5a3b26" } }
     today:
       set: namugongo-today
       cast:
@@ -98,21 +98,21 @@ sections:
     say: >-
       Long ago, in a green land in Africa called Uganda, there was a king. His name was King Mwanga, and he had a big round house made of grass. Many boys worked for the king. And the man who took care of the boys was Charles Lwanga. Charles was strong, and he was kind, and he kept the boys safe.
     cues:
-      - { at: 0, camera: wide, card: none, king-v: hands-back, cha-v: hands-back, b-1: stand, b-2: stand, b-3: stand, b-4: stand, kiz-v: stand }
+      - { at: 0, camera: wide, card: none, king-v: hands-back, charles-v: hands-back, b-1: stand, b-2: stand, b-3: stand, b-4: stand, kizito-v: stand }
       - { at: His name was, king-v: hold-wide }
-      - { at: And the man, camera: near, king-v: hands-back, cha-v: hold-wide }
-      - { at: Charles was strong, b-1: wave, kiz-v: hands-up }
+      - { at: And the man, camera: near, king-v: hands-back, charles-v: hold-wide }
+      - { at: Charles was strong, b-1: wave, kizito-v: hands-up }
 
   - id: explain-1
     say: >-
       Then some priests came to Uganda, and they told everybody about Jesus. Charles believed! But the king was afraid that the Christians would not obey him. So, in the year 1885, the king killed a good Christian man named Joseph. He was Charles's friend. And that very same night, Charles was baptized. He was very brave!
     cues:
-      - { at: 0, camera: wide, show: fr-v, fr-v: hold-wide, cha-v: stand, kiz-v: stand, b-1: stand }
-      - { at: Charles believed, cha-v: pray-standing }
+      - { at: 0, camera: wide, show: fr-v, fr-v: hold-wide, charles-v: stand, kizito-v: stand, b-1: stand }
+      - { at: Charles believed, charles-v: pray-standing }
       - { at: But the king, hide: fr-v, king-v: { pose: arms-crossed, eyes: angry } }
       - { at: So in the, show: jos-v, jos-v: pray-standing }
-      - { at: And that very, hide: jos-v, camera: near, cha-v: { pose: pray-standing, eyes: closed } }
-      - { at: He was very, cha-v: { pose: hands-back, eyes: normal } }
+      - { at: And that very, hide: jos-v, camera: near, charles-v: { pose: pray-standing, eyes: closed } }
+      - { at: He was very, charles-v: { pose: hands-back, eyes: normal } }
 
   - id: job-q
     say: "What did Charles do for the king's boys? He sold them hats, he chased them away, or he kept them safe?"
@@ -130,20 +130,20 @@ sections:
     say: >-
       He kept them safe! Now, one of the youngest boys was named Kizito. Kizito wanted to be baptized so much! He asked the priests again and again. One night, he would not even go home! So a priest had to pick him up, and put him out the window!
     cues:
-      - { at: 0, camera: wide, king-v: { pose: hands-back, eyes: normal }, cha-v: hold-wide }
-      - { at: Now one of, camera: near, kiz-v: wave, cha-v: hands-back }
-      - { at: Kizito wanted to, kiz-v: hands-up }
-      - { at: He asked the, camera: wide, show: fr-v, fr-v: stand, kiz-v: pray-standing }
-      - { at: One night he, kiz-v: arms-crossed }
-      - { at: So a priest, fr-v: hold-wide, kiz-v: hands-up }
+      - { at: 0, camera: wide, king-v: { pose: hands-back, eyes: normal }, charles-v: hold-wide }
+      - { at: Now one of, camera: near, kizito-v: wave, charles-v: hands-back }
+      - { at: Kizito wanted to, kizito-v: hands-up }
+      - { at: He asked the, camera: wide, show: fr-v, fr-v: stand, kizito-v: pray-standing }
+      - { at: One night he, kizito-v: arms-crossed }
+      - { at: So a priest, fr-v: hold-wide, kizito-v: hands-up }
 
   - id: explain-2
     say: >-
       But then, in the year 1886, the king got very, very angry, and the boys were in danger. So in the middle of the night, Charles got some water. Now it was Kizito's turn to be baptized!
     cues:
-      - { at: 0, camera: wide, hide: fr-v, king-v: { pose: hands-up, eyes: angry }, b-1: { pose: stand, eyes: sad }, b-2: { pose: stand, eyes: sad }, b-3: { pose: stand, eyes: sad }, kiz-v: { pose: stand, eyes: sad } }
-      - { at: So in the, go: night, camera: wide, cha-n: hold-out, kiz-n: stand, n-1: stand, n-2: hands-back, n-3: stand, n-4: hands-back }
-      - { at: Now it was, camera: near, kiz-n: pray-standing }
+      - { at: 0, camera: wide, hide: fr-v, king-v: { pose: hands-up, eyes: angry }, b-1: { pose: stand, eyes: sad }, b-2: { pose: stand, eyes: sad }, b-3: { pose: stand, eyes: sad }, kizito-v: { pose: stand, eyes: sad } }
+      - { at: So in the, go: night, camera: wide, charles-n: hold-out, kizito-n: stand, n-1: stand, n-2: hands-back, n-3: stand, n-4: hands-back }
+      - { at: Now it was, camera: near, kizito-n: pray-standing }
 
   - id: water-tap
     say: >-
@@ -160,19 +160,19 @@ sections:
         choose: ["True", "False"]
         answer: 1
     cues:
-      - { at: 0, camera: near, kiz-n: pray-standing, cha-n: hold-out }
+      - { at: 0, camera: near, kizito-n: pray-standing, charles-n: hold-out }
 
   - id: explain-3
     say: >-
       In the name of the Father. And of the Son. And of the Holy Spirit! Four more boys were baptized that night. And Charles told Kizito,
     voices: { "In the name": charles, "And of the Son": charles, "And of the Holy": charles }
     cues:
-      - { at: 0, camera: near, kiz-n: { pose: pray-standing, eyes: closed }, cha-n: hold-out }
+      - { at: 0, camera: near, kizito-n: { pose: pray-standing, eyes: closed }, charles-n: hold-out }
       - { at: of the Father, light: water.one }
       - { at: of the Son, light: water.two }
       - { at: of the Holy, light: water.three }
-      - { at: Four more boys, camera: wide, kiz-n: { pose: hands-up, eyes: normal }, n-1: pray-standing, n-2: pray-standing, n-3: pray-standing, n-4: pray-standing }
-      - { at: And Charles told, camera: near, cha-n: stand, kiz-n: stand }
+      - { at: Four more boys, camera: wide, kizito-n: { pose: hands-up, eyes: normal }, n-1: pray-standing, n-2: pray-standing, n-3: pray-standing, n-4: pray-standing }
+      - { at: And Charles told, camera: near, charles-n: stand, kizito-n: stand }
 
   - id: quote-1
     say: >-
@@ -180,7 +180,7 @@ sections:
     voices: { "If we": charles }
     quote: { cite: "Dictionary of African Christian Biography", highlight: "together hand in hand" }
     cues:
-      - { at: 0, card: quote, cha-n: hold-wide }
+      - { at: 0, card: quote, charles-n: hold-wide }
       - { at: end, card: none }
 
   - id: kizito-q
@@ -199,9 +199,9 @@ sections:
     say: >-
       To be baptized! The next day, the king called all of the boys. He told them to stop being Christians. But Charles and the boys would not stop! They all said,
     cues:
-      - { at: 0, camera: wide, cha-n: hands-back, kiz-n: hands-up }
-      - { at: The next day, go: home, camera: king, king-v: { pose: hold-wide, eyes: angry }, cha-v: hands-back, kiz-v: { pose: stand, eyes: normal }, b-1: { pose: stand, eyes: normal }, b-2: { pose: stand, eyes: normal }, b-3: { pose: stand, eyes: normal }, b-4: { pose: stand, eyes: normal } }
-      - { at: But Charles and, camera: near, cha-v: pray-standing, kiz-v: pray-standing, b-1: pray-standing, b-2: pray-standing, b-3: pray-standing }
+      - { at: 0, camera: wide, charles-n: hands-back, kizito-n: hands-up }
+      - { at: The next day, go: home, camera: king, king-v: { pose: hold-wide, eyes: angry }, charles-v: hands-back, kizito-v: { pose: stand, eyes: normal }, b-1: { pose: stand, eyes: normal }, b-2: { pose: stand, eyes: normal }, b-3: { pose: stand, eyes: normal }, b-4: { pose: stand, eyes: normal } }
+      - { at: But Charles and, camera: near, charles-v: pray-standing, kizito-v: pray-standing, b-1: pray-standing, b-2: pray-standing, b-3: pray-standing }
 
   - id: quote-2
     say: >-
@@ -209,26 +209,26 @@ sections:
     voices: { "Till death": charles }
     quote: { cite: "The Southern Cross", highlight: "Till death" }
     cues:
-      - { at: 0, card: quote, cha-v: hands-up, kiz-v: hands-up, b-1: hands-up, b-2: hands-up, b-3: hands-up, b-4: hands-up }
+      - { at: 0, card: quote, charles-v: hands-up, kizito-v: hands-up, b-1: hands-up, b-2: hands-up, b-3: hands-up, b-4: hands-up }
       - { at: end, card: none }
 
   - id: explain-4
     say: >-
       That means, they would love Jesus for their whole lives, no matter what! So the king's men tied them up with ropes, and took them to a place called Namugongo. A priest saw them go by. And little Kizito was laughing, as if he was playing with his friends!
     cues:
-      - { at: 0, camera: wide, cha-v: hands-back, kiz-v: hold-wide, b-1: stand, b-2: stand, b-3: stand, b-4: stand }
-      - { at: So the king's, go: field, camera: wide, cha-f: hands-back, kiz-f: hands-back, f-1: hands-back, f-2: hands-back, f-3: hands-back, f-4: hands-back, f-5: hands-back }
-      - { at: And little Kizito, camera: near, kiz-f: wave }
+      - { at: 0, camera: wide, charles-v: hands-back, kizito-v: hold-wide, b-1: stand, b-2: stand, b-3: stand, b-4: stand }
+      - { at: So the king's, go: field, camera: wide, charles-f: hands-back, kizito-f: hands-back, f-1: hands-back, f-2: hands-back, f-3: hands-back, f-4: hands-back, f-5: hands-back }
+      - { at: And little Kizito, camera: near, kizito-f: wave }
 
   - id: explain-5
     say: >-
       They had to wait for one whole week. They prayed together, and they sang songs to God. Then, on June 3, the king's men killed them with fire, because they would not stop being Christians. And Kizito said,
     cues:
-      - { at: 0, camera: wide, kiz-f: stand, cha-f: hands-back }
-      - { at: They prayed together, cha-f: pray-standing, kiz-f: pray-standing, f-1: pray-standing, f-2: pray-standing, f-3: pray-standing, f-4: pray-standing, f-5: pray-standing }
-      - { at: and they sang, show: notes, cha-f: hands-up, kiz-f: hands-up, f-1: hold-wide, f-2: hands-up, f-3: hold-wide, f-4: hands-up, f-5: hands-up }
-      - { at: Then on June, camera: up, hide: notes, cha-f: pray-standing, kiz-f: pray-standing, f-1: pray-standing, f-2: pray-standing, f-3: pray-standing, f-4: pray-standing, f-5: pray-standing }
-      - { at: And Kizito said, camera: near, kiz-f: stand }
+      - { at: 0, camera: wide, kizito-f: stand, charles-f: hands-back }
+      - { at: They prayed together, charles-f: pray-standing, kizito-f: pray-standing, f-1: pray-standing, f-2: pray-standing, f-3: pray-standing, f-4: pray-standing, f-5: pray-standing }
+      - { at: and they sang, show: notes, charles-f: hands-up, kizito-f: hands-up, f-1: hold-wide, f-2: hands-up, f-3: hold-wide, f-4: hands-up, f-5: hands-up }
+      - { at: Then on June, camera: up, hide: notes, charles-f: pray-standing, kizito-f: pray-standing, f-1: pray-standing, f-2: pray-standing, f-3: pray-standing, f-4: pray-standing, f-5: pray-standing }
+      - { at: And Kizito said, camera: near, kizito-f: stand }
 
   - id: quote-3
     say: >-
@@ -236,7 +236,7 @@ sections:
     voices: { "Goodbye friends": kizito, "We are on": kizito }
     quote: { cite: "Dictionary of African Christian Biography", highlight: "on our way" }
     cues:
-      - { at: 0, card: quote, kiz-f: wave }
+      - { at: 0, card: quote, kizito-f: wave }
       - { at: end, card: none }
 
   - id: week-q
@@ -256,7 +256,7 @@ sections:
       They prayed and sang! And they were on their way to heaven. Now Saint Charles and Saint Kizito are with Jesus for ever! In the year 1964, Pope Paul named them saints, with twenty of their friends. And other Christians, called Anglicans, died for Jesus, right beside them.
     cues:
       - { at: 0, camera: wide, f-1: hands-up, f-2: hands-up }
-      - { at: Now Saint Charles, go: heaven, camera: wide, cha-h: pray-standing, kiz-h: pray-standing }
+      - { at: Now Saint Charles, go: heaven, camera: wide, charles-h: pray-standing, kizito-h: pray-standing }
 
   - id: land-q
     say: "Where did Charles and Kizito live? In Uganda, in Africa, in a castle in France, or on a ship at sea?"

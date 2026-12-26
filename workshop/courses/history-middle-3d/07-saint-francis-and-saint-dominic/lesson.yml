@@ -106,7 +106,7 @@ stage:
     cell:
       set: dominic-cell
       cast:
-        dominic-c: { body: man, figure: monk-white-lying, tonsure: crown, mark: bed, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        dominic-c: { body: man, figure: monk-white-lying, tonsure: crown, mark: bed, sick: true, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
         pre-3: { body: man, figure: monk-white-idle, tonsure: crown, mark: sit, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
         pre-4: { body: man, figure: monk-white-idle, tonsure: crown, mark: stand, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#e0b48c" } }
     today:

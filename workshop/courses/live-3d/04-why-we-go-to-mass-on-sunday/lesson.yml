@@ -72,7 +72,7 @@ stage:
     sick:
       set: sick-day
       cast:
-        ill: { body: child, figure: child-asleep, eyes: normal, mark: bed, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#7fb0e0", shoes: "#7fb0e0" } }
+        ill: { body: child, figure: child-asleep, eyes: normal, mark: bed, sick: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#7fb0e0", shoes: "#7fb0e0" } }
         mom-s: { body: woman, figure: woman-idle, mark: by-bed, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#a83a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
 
 sections:
