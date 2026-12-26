@@ -1191,7 +1191,7 @@ lesson wants it and uses a stand-in until it's made.
 - `east-crowns`: East crowns (built in code; not used yet)
 - `easter-candle-stand`: Easter candle stand (built in code; Lesson: What Is the Easter Vigil? (celebrate-3d))
 - `fast-wreath`: Fast wreath (built in code; Lesson: What Is Philip's Fast? (celebrate-3d))
-- `feast-bread`: Feast bread (built in code; Lesson: Saint Theodosius and the Rude Driver (saints-knights-3d), Watch & Sing)
+- `feast-bread`: Feast bread (built in code; Lesson: Saint Theodosius and the Rude Driver (saints-knights-3d))
 - `flower-grass`: Flower grass (pixel art; not used yet)
 - `food-butter`: Churned Butter (built in code; Convent Kitchen, Sticker World)
 - `food-cheese`: Golden Cheese (built in code; Convent Kitchen, Sticker World)

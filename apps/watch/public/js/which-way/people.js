@@ -78,7 +78,10 @@ export function dress(c, figs) {
   if (c.halo === "add") {                                                       // a saint in Heaven: the halo of his risen Jesus, behind the head, on every frame
     const HALO = "#ffd75e", first = cellsOf(figs["jesus-risen-idle"], { eyes: EYES })?.[0] ?? [];
     const at = (f, e) => { const x = f.filter((v) => v[3].toLowerCase() === e); return x.length ? [Math.min(...x.map((v) => v[0])), Math.max(...x.map((v) => v[1])), Math.max(...x.map((v) => v[2]))] : null; };
-    const base = at(first, EYES), ring = first.filter((v) => v[3].toLowerCase() === HALO);
+    const base = at(first, EYES), thin = first.filter((v) => v[3].toLowerCase() === HALO), wide = /nun|monk/.test(c.figure);
+    // round a wide veil or hat the halo is a third bigger, or nobody would see it
+    const mx = thin.reduce((a, v) => a + v[0], 0) / thin.length, my = thin.reduce((a, v) => a + v[1], 0) / thin.length, R = Math.max(...thin.map((v) => Math.hypot(v[0] - mx, v[1] - my))) * 1.35;
+    const ring = !wide ? thin : [...Array(21 * 21)].map((_, i) => [Math.round(mx) + 0.5 + (i % 21) - 10, Math.round(my) + 0.5 + Math.floor(i / 21) - 10, thin[0][2] - 1, HALO]).filter((v) => Math.hypot(v[0] - mx, v[1] - my) <= R);
     for (const f of [out.cells, ...Object.values(poses)].flat()) {
       const e = base && at(f, (c.look?.eyes ?? "").toLowerCase()); if (!e) continue;
       const has = new Set(f.map((v) => v.slice(0, 3).join())); f.push(...ring.map((v) => [v[0] + e[0] - base[0], v[1] + e[1] - base[1], v[2] + e[2] - base[2], HALO]).filter((v) => !has.has(v.slice(0, 3).join())));
