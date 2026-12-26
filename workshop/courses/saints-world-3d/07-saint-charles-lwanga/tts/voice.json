@@ -819,540 +819,6 @@
    ],
    "dur": 7.748
   },
-  "quote-1": {
-   "text": "If we have to die for Jesus, we shall die together hand in hand.",
-   "key": "qwen:men-saints|0.855|If we have to die for Jesus, we shall die together hand in hand.|[[\"If we have to die for Jesus, we shall die together hand in hand.\", \"qwen:saint-andrew\", 0.95]]",
-   "words": [
-    [
-     1.012,
-     1.181,
-     "If"
-    ],
-    [
-     1.191,
-     1.36,
-     "we"
-    ],
-    [
-     1.371,
-     1.605,
-     "have"
-    ],
-    [
-     1.62,
-     1.789,
-     "to"
-    ],
-    [
-     1.8,
-     2.033,
-     "die"
-    ],
-    [
-     2.048,
-     2.282,
-     "for"
-    ],
-    [
-     2.297,
-     2.726,
-     "Jesus,"
-    ],
-    [
-     3.156,
-     3.335,
-     "we"
-    ],
-    [
-     3.346,
-     3.594,
-     "shall"
-    ],
-    [
-     3.61,
-     3.858,
-     "die"
-    ],
-    [
-     3.874,
-     4.329,
-     "together"
-    ],
-    [
-     4.358,
-     4.674,
-     "hand"
-    ],
-    [
-     4.695,
-     4.874,
-     "in"
-    ],
-    [
-     4.885,
-     5.202,
-     "hand."
-    ]
-   ],
-   "dur": 5.356
-  },
-  "lead-3": {
-   "text": "To be baptized! The next day, the king called all of the boys. He told them to stop being Christians. But Charles and the boys would not stop! They all said,",
-   "key": "qwen:men-saints|0.95|To be baptized! The next day, the king called all of the boys. He told them to stop being Christians. But Charles and the boys would not stop! They all said,",
-   "words": [
-    [
-     0.462,
-     0.62,
-     "To"
-    ],
-    [
-     0.63,
-     0.787,
-     "be"
-    ],
-    [
-     0.797,
-     1.318,
-     "baptized!"
-    ],
-    [
-     2.193,
-     2.352,
-     "The"
-    ],
-    [
-     2.363,
-     2.705,
-     "next"
-    ],
-    [
-     2.727,
-     2.948,
-     "day,"
-    ],
-    [
-     2.962,
-     3.121,
-     "the"
-    ],
-    [
-     3.131,
-     3.352,
-     "king"
-    ],
-    [
-     3.366,
-     3.647,
-     "called"
-    ],
-    [
-     3.665,
-     3.825,
-     "all"
-    ],
-    [
-     3.835,
-     3.994,
-     "of"
-    ],
-    [
-     4.004,
-     4.163,
-     "the"
-    ],
-    [
-     4.174,
-     4.455,
-     "boys."
-    ],
-    [
-     5.3,
-     5.43,
-     "He"
-    ],
-    [
-     5.438,
-     5.718,
-     "told"
-    ],
-    [
-     5.736,
-     5.915,
-     "them"
-    ],
-    [
-     5.927,
-     6.056,
-     "to"
-    ],
-    [
-     6.065,
-     6.294,
-     "stop"
-    ],
-    [
-     6.309,
-     6.539,
-     "being"
-    ],
-    [
-     6.553,
-     7.032,
-     "Christians."
-    ],
-    [
-     7.816,
-     8.014,
-     "But"
-    ],
-    [
-     8.026,
-     8.39,
-     "Charles"
-    ],
-    [
-     8.413,
-     8.611,
-     "and"
-    ],
-    [
-     8.624,
-     8.767,
-     "the"
-    ],
-    [
-     8.776,
-     9.029,
-     "boys"
-    ],
-    [
-     9.045,
-     9.243,
-     "would"
-    ],
-    [
-     9.256,
-     9.454,
-     "not"
-    ],
-    [
-     9.467,
-     9.72,
-     "stop!"
-    ],
-    [
-     10.568,
-     10.786,
-     "They"
-    ],
-    [
-     10.8,
-     10.958,
-     "all"
-    ],
-    [
-     10.968,
-     11.186,
-     "said,"
-    ]
-   ],
-   "dur": 11.498
-  },
-  "quote-2": {
-   "text": "Till death!",
-   "key": "qwen:men-saints|0.855|Till death!|[[\"Till death!\", \"qwen:saint-andrew\", 0.95]]",
-   "words": [
-    [
-     0.766,
-     1.036,
-     "Till"
-    ],
-    [
-     1.053,
-     1.324,
-     "death!"
-    ]
-   ],
-   "dur": 1.613
-  },
-  "quote-3": {
-   "text": "Goodbye friends, we are on our way.",
-   "key": "qwen:men-saints|0.855|Goodbye friends, we are on our way.|[[\"Goodbye friends, we are on our way.\", \"qwen:teen-boy\", 0.95]]",
-   "words": [
-    [
-     0.235,
-     0.436,
-     "Goodbye"
-    ],
-    [
-     0.449,
-     0.65,
-     "friends,"
-    ],
-    [
-     0.763,
-     0.96,
-     "we"
-    ],
-    [
-     0.973,
-     1.17,
-     "are"
-    ],
-    [
-     1.183,
-     1.38,
-     "on"
-    ],
-    [
-     1.393,
-     1.666,
-     "our"
-    ],
-    [
-     1.684,
-     1.957,
-     "way."
-    ]
-   ],
-   "dur": 2.175
-  },
-  "week-q": {
-   "text": "What did they do while they waited? They went fishing, they prayed and sang, or they built a boat?",
-   "key": "qwen:men-saints|0.95|What did they do while they waited? They went fishing, they prayed and sang, or they built a boat?",
-   "words": [
-    [
-     0.418,
-     0.581,
-     "What"
-    ],
-    [
-     0.591,
-     0.754,
-     "did"
-    ],
-    [
-     0.765,
-     0.928,
-     "they"
-    ],
-    [
-     0.938,
-     1.056,
-     "do"
-    ],
-    [
-     1.063,
-     1.271,
-     "while"
-    ],
-    [
-     1.285,
-     1.448,
-     "they"
-    ],
-    [
-     1.458,
-     1.757,
-     "waited?"
-    ],
-    [
-     2.858,
-     3.072,
-     "They"
-    ],
-    [
-     3.086,
-     3.359,
-     "went"
-    ],
-    [
-     3.376,
-     3.709,
-     "fishing,"
-    ],
-    [
-     4.053,
-     4.342,
-     "they"
-    ],
-    [
-     4.361,
-     4.811,
-     "prayed"
-    ],
-    [
-     4.839,
-     5.128,
-     "and"
-    ],
-    [
-     5.147,
-     5.436,
-     "sang,"
-    ],
-    [
-     5.696,
-     5.795,
-     "or"
-    ],
-    [
-     5.802,
-     5.939,
-     "they"
-    ],
-    [
-     5.948,
-     6.123,
-     "built"
-    ],
-    [
-     6.134,
-     6.233,
-     "a"
-    ],
-    [
-     6.24,
-     6.415,
-     "boat?"
-    ]
-   ],
-   "dur": 6.653
-  },
-  "week-q-recap": {
-   "text": "What did they do while they waited? They went fishing, they prayed and sang, or they built a boat?",
-   "key": "qwen:men-saints|0.95|What did they do while they waited? They went fishing, they prayed and sang, or they built a boat?",
-   "words": [
-    [
-     0.418,
-     0.581,
-     "What"
-    ],
-    [
-     0.591,
-     0.754,
-     "did"
-    ],
-    [
-     0.765,
-     0.928,
-     "they"
-    ],
-    [
-     0.938,
-     1.056,
-     "do"
-    ],
-    [
-     1.063,
-     1.271,
-     "while"
-    ],
-    [
-     1.285,
-     1.448,
-     "they"
-    ],
-    [
-     1.458,
-     1.757,
-     "waited?"
-    ],
-    [
-     2.858,
-     3.072,
-     "They"
-    ],
-    [
-     3.086,
-     3.359,
-     "went"
-    ],
-    [
-     3.376,
-     3.709,
-     "fishing,"
-    ],
-    [
-     4.053,
-     4.342,
-     "they"
-    ],
-    [
-     4.361,
-     4.811,
-     "prayed"
-    ],
-    [
-     4.839,
-     5.128,
-     "and"
-    ],
-    [
-     5.147,
-     5.436,
-     "sang,"
-    ],
-    [
-     5.696,
-     5.795,
-     "or"
-    ],
-    [
-     5.802,
-     5.939,
-     "they"
-    ],
-    [
-     5.948,
-     6.123,
-     "built"
-    ],
-    [
-     6.134,
-     6.233,
-     "a"
-    ],
-    [
-     6.24,
-     6.415,
-     "boat?"
-    ]
-   ],
-   "dur": 6.653
-  },
-  "remember": {
-   "text": "Let's remember! Five quick questions.",
-   "key": "qwen:men-saints|0.95|Let's remember! Five quick questions.",
-   "words": [
-    [
-     0.219,
-     0.422,
-     "Let's"
-    ],
-    [
-     0.435,
-     0.771,
-     "remember!"
-    ],
-    [
-     1.979,
-     2.309,
-     "Five"
-    ],
-    [
-     2.33,
-     2.661,
-     "quick"
-    ],
-    [
-     2.682,
-     3.371,
-     "questions."
-    ]
-   ],
-   "dur": 3.537
-  },
   "lead-2": {
    "text": "He kept them safe! Now, one of the youngest boys was named Kizito. Kizito wanted to be baptized so much! He asked the priests again and again. One night, he would not even go home! So a priest had to pick him up, and put him out the window!",
    "key": "qwen:men-saints|0.95|He kept them safe! Now, one of the youngest boys was named Kizito. Kizito wanted to be baptized so much! He asked the priests again and again. One night, he would not even go home! So a priest had to pick him up, and put him out the window!|{\"Kizito\": \"Keezeeto\"}",
@@ -1876,142 +1342,82 @@
    ],
    "dur": 4.548
   },
-  "explain-3": {
-   "text": "In the name of the Father, and of the Son, and of the Holy Spirit! Four more boys were baptized that night. And Charles told Kizito,",
-   "key": "qwen:men-saints|0.95|In the name of the Father, and of the Son, and of the Holy Spirit! Four more boys were baptized that night. And Charles told Kizito,|{\"Kizito\": \"Keezeeto\"}",
+  "quote-1": {
+   "text": "If we have to die for Jesus, we shall die together hand in hand.",
+   "key": "qwen:men-saints|0.855|If we have to die for Jesus, we shall die together hand in hand.|[[\"If we have to die for Jesus, we shall die together hand in hand.\", \"qwen:saint-andrew\", 0.95]]",
    "words": [
     [
-     0.459,
-     0.607,
-     "In"
+     1.012,
+     1.181,
+     "If"
     ],
     [
-     0.617,
-     0.765,
-     "the"
-    ],
-    [
-     0.775,
-     1.038,
-     "name"
-    ],
-    [
-     1.055,
-     1.204,
-     "of"
-    ],
-    [
-     1.213,
-     1.362,
-     "the"
+     1.191,
+     1.36,
+     "we"
     ],
     [
      1.371,
-     1.634,
-     "Father,"
+     1.605,
+     "have"
     ],
     [
-     1.856,
-     2.065,
-     "and"
+     1.62,
+     1.789,
+     "to"
     ],
     [
-     2.079,
-     2.23,
-     "of"
+     1.8,
+     2.033,
+     "die"
     ],
     [
-     2.24,
-     2.391,
-     "the"
+     2.048,
+     2.282,
+     "for"
     ],
     [
-     2.4,
-     2.61,
-     "Son,"
+     2.297,
+     2.726,
+     "Jesus,"
     ],
     [
-     2.937,
-     3.111,
-     "and"
+     3.156,
+     3.335,
+     "we"
     ],
     [
-     3.123,
-     3.249,
-     "of"
+     3.346,
+     3.594,
+     "shall"
     ],
     [
-     3.257,
-     3.383,
-     "the"
+     3.61,
+     3.858,
+     "die"
     ],
     [
-     3.391,
-     3.663,
-     "Holy"
+     3.874,
+     4.329,
+     "together"
     ],
     [
-     3.68,
-     4.001,
-     "Spirit!"
+     4.358,
+     4.674,
+     "hand"
     ],
     [
-     5.073,
-     5.275,
-     "Four"
+     4.695,
+     4.874,
+     "in"
     ],
     [
-     5.288,
-     5.49,
-     "more"
-    ],
-    [
-     5.503,
-     5.761,
-     "boys"
-    ],
-    [
-     5.778,
-     5.924,
-     "were"
-    ],
-    [
-     5.933,
-     6.416,
-     "baptized"
-    ],
-    [
-     6.447,
-     6.649,
-     "that"
-    ],
-    [
-     6.662,
-     6.92,
-     "night."
-    ],
-    [
-     7.858,
-     8.055,
-     "And"
-    ],
-    [
-     8.068,
-     8.429,
-     "Charles"
-    ],
-    [
-     8.452,
-     8.758,
-     "told"
-    ],
-    [
-     8.778,
-     9.193,
-     "Kizito,"
+     4.885,
+     5.202,
+     "hand."
     ]
    ],
-   "dur": 9.728
+   "dur": 5.356
   },
   "kizito-q": {
    "text": "What did Kizito ask for, again and again? A new drum, to be baptized, or a baby goat?",
@@ -2206,6 +1612,185 @@
     ]
    ],
    "dur": 8.337
+  },
+  "lead-3": {
+   "text": "To be baptized! The next day, the king called all of the boys. He told them to stop being Christians. But Charles and the boys would not stop! They all said,",
+   "key": "qwen:men-saints|0.95|To be baptized! The next day, the king called all of the boys. He told them to stop being Christians. But Charles and the boys would not stop! They all said,",
+   "words": [
+    [
+     0.462,
+     0.62,
+     "To"
+    ],
+    [
+     0.63,
+     0.787,
+     "be"
+    ],
+    [
+     0.797,
+     1.318,
+     "baptized!"
+    ],
+    [
+     2.193,
+     2.352,
+     "The"
+    ],
+    [
+     2.363,
+     2.705,
+     "next"
+    ],
+    [
+     2.727,
+     2.948,
+     "day,"
+    ],
+    [
+     2.962,
+     3.121,
+     "the"
+    ],
+    [
+     3.131,
+     3.352,
+     "king"
+    ],
+    [
+     3.366,
+     3.647,
+     "called"
+    ],
+    [
+     3.665,
+     3.825,
+     "all"
+    ],
+    [
+     3.835,
+     3.994,
+     "of"
+    ],
+    [
+     4.004,
+     4.163,
+     "the"
+    ],
+    [
+     4.174,
+     4.455,
+     "boys."
+    ],
+    [
+     5.3,
+     5.43,
+     "He"
+    ],
+    [
+     5.438,
+     5.718,
+     "told"
+    ],
+    [
+     5.736,
+     5.915,
+     "them"
+    ],
+    [
+     5.927,
+     6.056,
+     "to"
+    ],
+    [
+     6.065,
+     6.294,
+     "stop"
+    ],
+    [
+     6.309,
+     6.539,
+     "being"
+    ],
+    [
+     6.553,
+     7.032,
+     "Christians."
+    ],
+    [
+     7.816,
+     8.014,
+     "But"
+    ],
+    [
+     8.026,
+     8.39,
+     "Charles"
+    ],
+    [
+     8.413,
+     8.611,
+     "and"
+    ],
+    [
+     8.624,
+     8.767,
+     "the"
+    ],
+    [
+     8.776,
+     9.029,
+     "boys"
+    ],
+    [
+     9.045,
+     9.243,
+     "would"
+    ],
+    [
+     9.256,
+     9.454,
+     "not"
+    ],
+    [
+     9.467,
+     9.72,
+     "stop!"
+    ],
+    [
+     10.568,
+     10.786,
+     "They"
+    ],
+    [
+     10.8,
+     10.958,
+     "all"
+    ],
+    [
+     10.968,
+     11.186,
+     "said,"
+    ]
+   ],
+   "dur": 11.498
+  },
+  "quote-2": {
+   "text": "Till death!",
+   "key": "qwen:men-saints|0.855|Till death!|[[\"Till death!\", \"qwen:saint-andrew\", 0.95]]",
+   "words": [
+    [
+     0.766,
+     1.036,
+     "Till"
+    ],
+    [
+     1.053,
+     1.324,
+     "death!"
+    ]
+   ],
+   "dur": 1.613
   },
   "explain-4": {
    "text": "That means, they would love Jesus for their whole lives, no matter what! So the king's men tied them up with ropes, and took them to a place called Namugongo. A priest saw them go by. And little Kizito was laughing, as if he was playing with his friends!",
@@ -2655,6 +2240,210 @@
     ]
    ],
    "dur": 13.813
+  },
+  "week-q": {
+   "text": "What did they do while they waited? They went fishing, they prayed and sang, or they built a boat?",
+   "key": "qwen:men-saints|0.95|What did they do while they waited? They went fishing, they prayed and sang, or they built a boat?",
+   "words": [
+    [
+     0.418,
+     0.581,
+     "What"
+    ],
+    [
+     0.591,
+     0.754,
+     "did"
+    ],
+    [
+     0.765,
+     0.928,
+     "they"
+    ],
+    [
+     0.938,
+     1.056,
+     "do"
+    ],
+    [
+     1.063,
+     1.271,
+     "while"
+    ],
+    [
+     1.285,
+     1.448,
+     "they"
+    ],
+    [
+     1.458,
+     1.757,
+     "waited?"
+    ],
+    [
+     2.858,
+     3.072,
+     "They"
+    ],
+    [
+     3.086,
+     3.359,
+     "went"
+    ],
+    [
+     3.376,
+     3.709,
+     "fishing,"
+    ],
+    [
+     4.053,
+     4.342,
+     "they"
+    ],
+    [
+     4.361,
+     4.811,
+     "prayed"
+    ],
+    [
+     4.839,
+     5.128,
+     "and"
+    ],
+    [
+     5.147,
+     5.436,
+     "sang,"
+    ],
+    [
+     5.696,
+     5.795,
+     "or"
+    ],
+    [
+     5.802,
+     5.939,
+     "they"
+    ],
+    [
+     5.948,
+     6.123,
+     "built"
+    ],
+    [
+     6.134,
+     6.233,
+     "a"
+    ],
+    [
+     6.24,
+     6.415,
+     "boat?"
+    ]
+   ],
+   "dur": 6.653
+  },
+  "week-q-recap": {
+   "text": "What did they do while they waited? They went fishing, they prayed and sang, or they built a boat?",
+   "key": "qwen:men-saints|0.95|What did they do while they waited? They went fishing, they prayed and sang, or they built a boat?",
+   "words": [
+    [
+     0.418,
+     0.581,
+     "What"
+    ],
+    [
+     0.591,
+     0.754,
+     "did"
+    ],
+    [
+     0.765,
+     0.928,
+     "they"
+    ],
+    [
+     0.938,
+     1.056,
+     "do"
+    ],
+    [
+     1.063,
+     1.271,
+     "while"
+    ],
+    [
+     1.285,
+     1.448,
+     "they"
+    ],
+    [
+     1.458,
+     1.757,
+     "waited?"
+    ],
+    [
+     2.858,
+     3.072,
+     "They"
+    ],
+    [
+     3.086,
+     3.359,
+     "went"
+    ],
+    [
+     3.376,
+     3.709,
+     "fishing,"
+    ],
+    [
+     4.053,
+     4.342,
+     "they"
+    ],
+    [
+     4.361,
+     4.811,
+     "prayed"
+    ],
+    [
+     4.839,
+     5.128,
+     "and"
+    ],
+    [
+     5.147,
+     5.436,
+     "sang,"
+    ],
+    [
+     5.696,
+     5.795,
+     "or"
+    ],
+    [
+     5.802,
+     5.939,
+     "they"
+    ],
+    [
+     5.948,
+     6.123,
+     "built"
+    ],
+    [
+     6.134,
+     6.233,
+     "a"
+    ],
+    [
+     6.24,
+     6.415,
+     "boat?"
+    ]
+   ],
+   "dur": 6.653
   },
   "heaven": {
    "text": "They prayed and sang! And they were on their way to heaven. Now Saint Charles and Saint Kizito are with Jesus for ever! In the year 1964, Pope Paul named them saints, with twenty of their friends. And other Christians, called Anglicans, died for Jesus, right beside them.",
@@ -3127,6 +2916,38 @@
    ],
    "dur": 8.422
   },
+  "remember": {
+   "text": "Let's remember! Five quick questions.",
+   "key": "qwen:men-saints|0.95|Let's remember! Five quick questions.",
+   "words": [
+    [
+     0.219,
+     0.422,
+     "Let's"
+    ],
+    [
+     0.435,
+     0.771,
+     "remember!"
+    ],
+    [
+     1.979,
+     2.309,
+     "Five"
+    ],
+    [
+     2.33,
+     2.661,
+     "quick"
+    ],
+    [
+     2.682,
+     3.371,
+     "questions."
+    ]
+   ],
+   "dur": 3.537
+  },
   "goodbye": {
    "text": "Great remembering! Their feast is June 3. Every year, a very big crowd comes to this round church in Uganda, to pray. Today, be brave, and tell a friend that you love Jesus! Saint Charles Lwanga and Saint Kizito, pray for us!",
    "key": "qwen:men-saints|0.95|Great remembering! Their feast is June 3. Every year, a very big crowd comes to this round church in Uganda, to pray. Today, be brave, and tell a friend that you love Jesus! Saint Charles Lwanga and Saint Kizito, pray for us!|{\"June 3\": \"June third\", \"Kizito\": \"Keezeeto\", \"Lwanga\": \"Luhwahnga\"}",
@@ -3343,6 +3164,185 @@
     ]
    ],
    "dur": 18.404
+  },
+  "explain-3": {
+   "text": "In the name of the Father. And of the Son. And of the Holy Spirit! Four more boys were baptized that night. And Charles told Kizito,",
+   "key": "qwen:men-saints|0.95|In the name of the Father. And of the Son. And of the Holy Spirit! Four more boys were baptized that night. And Charles told Kizito,|{\"Kizito\": \"Keezeeto\"}|[[\"In the name of the Father.\", \"qwen:saint-andrew\", 0.95], [\"And of the Son.\", \"qwen:saint-andrew\", 0.95], [\"And of the Holy Spirit!\", \"qwen:saint-andrew\", 0.95], [\"Four more boys were baptized that night.\", \"qwen:men-saints\", 0.95], [\"And Charles told Kizito,\", \"qwen:men-saints\", 0.95]]",
+   "words": [
+    [
+     0.656,
+     0.792,
+     "In"
+    ],
+    [
+     0.801,
+     0.937,
+     "the"
+    ],
+    [
+     0.945,
+     1.186,
+     "name"
+    ],
+    [
+     1.201,
+     1.337,
+     "of"
+    ],
+    [
+     1.345,
+     1.481,
+     "the"
+    ],
+    [
+     1.49,
+     1.73,
+     "Father."
+    ],
+    [
+     2.893,
+     3.111,
+     "And"
+    ],
+    [
+     3.125,
+     3.282,
+     "of"
+    ],
+    [
+     3.292,
+     3.45,
+     "the"
+    ],
+    [
+     3.46,
+     3.678,
+     "Son."
+    ],
+    [
+     4.889,
+     5.07,
+     "And"
+    ],
+    [
+     5.081,
+     5.212,
+     "of"
+    ],
+    [
+     5.22,
+     5.351,
+     "the"
+    ],
+    [
+     5.359,
+     5.64,
+     "Holy"
+    ],
+    [
+     5.658,
+     5.99,
+     "Spirit!"
+    ],
+    [
+     7.18,
+     7.382,
+     "Four"
+    ],
+    [
+     7.395,
+     7.597,
+     "more"
+    ],
+    [
+     7.61,
+     7.868,
+     "boys"
+    ],
+    [
+     7.885,
+     8.031,
+     "were"
+    ],
+    [
+     8.04,
+     8.523,
+     "baptized"
+    ],
+    [
+     8.554,
+     8.756,
+     "that"
+    ],
+    [
+     8.769,
+     9.028,
+     "night."
+    ],
+    [
+     9.966,
+     10.163,
+     "And"
+    ],
+    [
+     10.175,
+     10.536,
+     "Charles"
+    ],
+    [
+     10.559,
+     10.865,
+     "told"
+    ],
+    [
+     10.885,
+     11.301,
+     "Kizito,"
+    ]
+   ],
+   "dur": 11.835
+  },
+  "quote-3": {
+   "text": "Goodbye friends. We are on our way.",
+   "key": "qwen:men-saints|0.855|Goodbye friends. We are on our way.|[[\"Goodbye friends.\", \"qwen:teen-boy\", 0.95], [\"We are on our way.\", \"qwen:teen-boy\", 0.95]]",
+   "words": [
+    [
+     0.234,
+     0.7,
+     "Goodbye"
+    ],
+    [
+     0.73,
+     1.196,
+     "friends."
+    ],
+    [
+     1.827,
+     2.027,
+     "We"
+    ],
+    [
+     2.04,
+     2.24,
+     "are"
+    ],
+    [
+     2.252,
+     2.452,
+     "on"
+    ],
+    [
+     2.465,
+     2.742,
+     "our"
+    ],
+    [
+     2.759,
+     3.036,
+     "way."
+    ]
+   ],
+   "dur": 3.397
   }
  }
 }

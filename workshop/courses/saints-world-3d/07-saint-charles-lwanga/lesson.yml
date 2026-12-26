@@ -65,6 +65,8 @@ stage:
         f-3: { body: man, figure: man-idle, mark: p3, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#6f4329", shirt: "#c8483a", belt: "#4a3020", shoes: "#5a4030" } }
         f-4: { body: man, figure: man-idle, mark: p4, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#e8dcc4", belt: "#4a3020", shoes: "#5a4030" } }
         f-5: { body: child, figure: child-idle, mark: p5, recolor: { "#3399cc": "#5e3822" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#5e3822", shirt: "#f0e2c0", shoes: "#5a3b26" } }
+      props:
+        notes: { kit: song-notes, mark: notes, wide: 2.6, hidden: true }
     heaven:
       set: martyrs-heaven
       cast:
@@ -162,9 +164,13 @@ sections:
 
   - id: explain-3
     say: >-
-      In the name of the Father, and of the Son, and of the Holy Spirit! Four more boys were baptized that night. And Charles told Kizito,
+      In the name of the Father. And of the Son. And of the Holy Spirit! Four more boys were baptized that night. And Charles told Kizito,
+    voices: { "In the name": charles, "And of the Son": charles, "And of the Holy": charles }
     cues:
       - { at: 0, camera: near, kiz-n: { pose: pray-standing, eyes: closed }, cha-n: hold-out }
+      - { at: of the Father, light: water.one }
+      - { at: of the Son, light: water.two }
+      - { at: of the Holy, light: water.three }
       - { at: Four more boys, camera: wide, kiz-n: { pose: hands-up, eyes: normal }, n-1: pray-standing, n-2: pray-standing, n-3: pray-standing, n-4: pray-standing }
       - { at: And Charles told, camera: near, cha-n: stand, kiz-n: stand }
 
@@ -220,14 +226,15 @@ sections:
     cues:
       - { at: 0, camera: wide, kiz-f: stand, cha-f: hands-back }
       - { at: They prayed together, cha-f: pray-standing, kiz-f: pray-standing, f-1: pray-standing, f-2: pray-standing, f-3: pray-standing, f-4: pray-standing, f-5: pray-standing }
-      - { at: Then on June, camera: up }
+      - { at: and they sang, show: notes, cha-f: hands-up, kiz-f: hands-up, f-1: hold-wide, f-2: hands-up, f-3: hold-wide, f-4: hands-up, f-5: hands-up }
+      - { at: Then on June, camera: up, hide: notes, cha-f: pray-standing, kiz-f: pray-standing, f-1: pray-standing, f-2: pray-standing, f-3: pray-standing, f-4: pray-standing, f-5: pray-standing }
       - { at: And Kizito said, camera: near, kiz-f: stand }
 
   - id: quote-3
     say: >-
-      Goodbye friends, we are on our way.
-    voices: { "Goodbye friends": kizito }
-    quote: { cite: "Dictionary of African Christian Biography", highlight: "we are on our way" }
+      Goodbye friends. We are on our way.
+    voices: { "Goodbye friends": kizito, "We are on": kizito }
+    quote: { cite: "Dictionary of African Christian Biography", highlight: "on our way" }
     cues:
       - { at: 0, card: quote, kiz-f: wave }
       - { at: end, card: none }
