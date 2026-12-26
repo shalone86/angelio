@@ -626,24 +626,25 @@
     return /\bAFT[A-Z0-9]+\b|SMART-TV|SmartTV|Tizen.*TV|Web0S|BRAVIA|CrKey|Google ?TV|Android TV/.test(ua) || (/\bSilk\//.test(ua) && !(navigator.maxTouchPoints ?? 1));
   }
   /** A TV's chip is far weaker than a phone's (his Fire TV, Dec 26, 2026: "the fps is real slow"), so there the picture has fewer pixels, quick
-   *  shadows that are redrawn every few frames, and a steady 30 a second. Still slow: one step lighter, by itself. Anywhere else nothing changes.
+   *  shadows that are redrawn every few frames, and a steady 30 a second. While it keeps up, the picture gets sharper step by step, up to full
+   *  HD ("really low poly", his next note); slow, one step lighter, and that sharp isn't tried again. Anywhere else nothing changes.
    *  Lighter that isn't quicker goes back (then it's not the picture that is slow). ?fps=1 shows the numbers in a corner, ?fps=0 hides them.
    *  ready(now, scene): draw this frame? ratio(h, most): pixels per page pixel. took(think, draw): how long they took, for the corner. */
-  const PACE = [{ h: 720, every: 2 }, { h: 540, every: 3 }, { h: 432, every: 0 }];
+  const PACE = [{ h: 1080, every: 2 }, { h: 900, every: 2 }, { h: 720, every: 2 }, { h: 540, every: 3 }, { h: 432, every: 0 }], PACE0 = 2;
   function pace(THREE, renderer, { tv = onTv(), changed = () => {} } = {}) {
-    const keep = (k, v) => { try { if (v !== undefined) sessionStorage.setItem(k, v); return sessionStorage.getItem(k); } catch { return null; } };
+    const keep = (k, v) => { try { const at = k === "angelio-pace5" ? localStorage : sessionStorage; if (v !== undefined) at.setItem(k, v); return at.getItem(k); } catch { return null; } };   // how sharp it got is remembered for next time
     const ask = typeof location === "undefined" ? null : /[?&]fps=([01])/.exec(location.search)?.[1]; if (ask) keep("angelio-fps", ask);
-    let level = tv ? Math.min(2, Math.max(0, Number(keep("angelio-pace") ?? 1) || 0)) : -1, last = 0, n = 0, sum = 0, before = 0, settled = false, scene = null, since = 0, count = 0, tag = null, seen = 0, seenAt = 0, think = 0, draw = 0, frames = 0, framesAt = 0;
+    let level = tv ? Math.min(PACE.length - 1, Math.max(0, Number(keep("angelio-pace5") ?? PACE0) || 0)) : -1, top = 0, last = 0, n = 0, sum = 0, before = 0, settled = false, scene = null, since = 0, count = 0, tag = null, seen = 0, seenAt = 0, think = 0, draw = 0, frames = 0, framesAt = 0, tall = 0;
     const lighter = () => PACE[level], shadows = () => { renderer.shadowMap.enabled = !!lighter().every; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; };
     if (tv) { quick = true; renderer.shadowMap.type = THREE.BasicShadowMap; renderer.debug.checkShaderErrors = false; shadows(); } else renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     function go(to, sc) {
-      const had = renderer.shadowMap.enabled; level = to; keep("angelio-pace", level); shadows();
+      const had = renderer.shadowMap.enabled; level = to; keep("angelio-pace5", level); shadows();
       if (had !== renderer.shadowMap.enabled) sc?.traverse((o) => { for (const m of [].concat(o.material ?? [])) m.needsUpdate = true; });
       n = sum = 0; since = last; changed();
     }
     return {
       tv, get level() { return level; },
-      ratio: (h, most = 2) => { const full = Math.min((typeof devicePixelRatio === "undefined" ? 1 : devicePixelRatio) || 1, most); return tv && h ? Math.min(full, lighter().h / h) : full; },
+      ratio: (h, most = 2) => { const full = Math.min((typeof devicePixelRatio === "undefined" ? 1 : devicePixelRatio) || 1, most); tall = (h || 0) * full; return tv && h ? Math.min(full, lighter().h / h) : full; },
       ready(now, sc) {
         if (keep("angelio-fps") === "1") { seen++; if (now - seenAt > 1000) { show(now); seenAt = now; seen = 0; } }
         if (!tv) return true;
@@ -652,7 +653,10 @@
         last = now; if (lighter().every && count++ % lighter().every === 0) renderer.shadowMap.needsUpdate = true;
         if (now - since > 2000 && gap < 1000 && !settled) {              // the first two seconds are still getting ready
           n++; sum += gap;
-          if (n >= 75) { const is = sum / n; n = sum = 0; if (before && is > before * 0.92) { settled = true; go(level - 1, sc); } else { before = 0; if (is > 42 && level < 2) { before = is; go(level + 1, sc); } } }
+          if (n >= 75) { const is = sum / n; n = sum = 0; 
+            if (before && is > before * 0.92) { settled = true; go(level - 1, sc); }
+            else if (is > 40 && level < PACE.length - 1) { before = is; top = level + 1; go(level + 1, sc); }
+            else { before = 0; if (is < 35.5 && level > top && lighter().h < tall) go(level - 1, sc); } }
         }
         frames++; return true;
       },
