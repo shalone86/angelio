@@ -25,7 +25,7 @@
     return { ...base, marks: { ...base.marks, ...ORD }, shots: { ...base.shots, hands: HANDS, three: THREE_UP } };
   };
   SETS["ordination-east"] = function (THREE, scene, opts) {
-    const base = SETS["byzantine-church"](THREE, scene, opts); glow(THREE, scene, 0, 2.3, 3.4); step(THREE, scene);
+    const base = SETS["byzantine-church"](THREE, scene, opts); glow(THREE, scene, 0, 2.3, 3.4); if (opts?.step !== "none") step(THREE, scene);
     return { ...base, marks: { ...base.marks, ...ORD }, shots: { ...base.shots, hands: HANDS, three: THREE_UP } };
   };
 
