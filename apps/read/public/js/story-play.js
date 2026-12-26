@@ -160,7 +160,7 @@ export function playStory(app, stage, { route, next }) {
         return;
       }
       st.done = true; st.shown = true; draw();
-      const line = `Here's the answer. ${q.choices[q.answer]}.${clue ? ` The story says: ${clue}` : ""}`;
+      const line = `Here's the answer. ${q.choices[q.answer]}.${clue ? ` The story says this. ${clue}` : ""}`;
       tell("Here's the answer.", line);
       resolveAsk("shown");
     };

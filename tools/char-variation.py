@@ -718,6 +718,28 @@ def east_priest_sprinkle():
     return head_b, kids, pal, out
 
 
+def priest_mass_arm(act="sprinkle"):
+    """His priest in the chasuble with his right arm at work (his note, Dec 26: "on baptism and holy water sprinkling the priest hands
+    don't move at all"). sprinkle: the sprinkler up, then flicked down, as his Eastern priest does. pour: the hand out in front, a little
+    silver shell in it, tipped as his head comes down."""
+    head_b, kids, pal, frames = read("priest-mass-idle")
+    out, SHELL = [], "#c8d0da"
+    for f in frames:
+        top, up = 4 - (7 - max(z for _, _, z, _ in f)), max(z for _, _, z, _ in f) == 7
+        cells = {(x, y, z): c for x, y, z, c in f if c != INSIDE}
+        sleeve = cells.get((2, 3, 2), "#eeeeee")
+        v = {k: c for k, c in cells.items() if not (k[0] == 2 and k[1] == 3 and k[2] < top)}  # his right arm leaves his side
+        if act == "pour":
+            v.update({(2, 3, top - 1): sleeve, (2, 2, top - 1): sleeve, (2, 1, top - 1): "#cccc99", (2, 0, top - 1): SHELL})
+            if up: v[(2, 0, top)] = SHELL
+        elif up:
+            v.update({(1, 3, top - 1): sleeve, (1, 3, top): "#cccc99", (1, 3, top + 1): BRUSH, (1, 3, top + 2): BRUSH, (1, 3, top + 3): TUFT, (1, 2, top + 3): TUFT})
+        else:
+            v.update({(1, 3, top - 1): sleeve, (1, 2, top - 1): sleeve, (1, 1, top - 1): "#cccc99", (1, 0, top - 1): BRUSH, (1, 0, top - 2): TUFT})
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
 def priest_mass_orans():
     """His priest in the chasuble praying at the altar, in his own "arms out" prayer pose (man-pray.vox)."""
     head_b, kids, pal, frames = read("priest-mass-idle")
@@ -2418,7 +2440,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"magi-old-{pose}": (lambda pose=pose: with_hat(lambda: old_man_idle(pose), "crown-red")) for pose in ("walk", "kneel")},
           **{f"magi-bearded-{pose}": (lambda pose=pose: with_hat(lambda: monk_free(f"man-beard-{pose}"), "crown-blue")) for pose in ("walk", "kneel")},
           **{f"magi-young-{pose}": (lambda pose=pose: with_hat(lambda: monk_free(f"man-{pose}"), "crown-green")) for pose in ("walk", "kneel")},
-          "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "priest-mass-orans": priest_mass_orans, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
+          "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "priest-mass-orans": priest_mass_orans, "priest-mass-sprinkle": priest_mass_arm, "priest-mass-pour": lambda: priest_mass_arm("pour"), "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
           "elizabeth-idle": elizabeth_idle, "john-baptist-idle": john_baptist_idle, "gabriel-idle": gabriel_idle,
           "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "mary-pray": lambda: stand_pray(mary_idle("poses")),
           "st-michael-idle": michael_idle, "st-raphael-idle": raphael_idle, "gabriel-orans": lambda: with_hat(lambda: angel_idle("out"), "halo"),  # "orans" to him is his own arms-straight-out pose (Dec 20)
@@ -3895,12 +3917,38 @@ def maloyan():
     return h, k, p, out
 
 
+def man_short():
+    """A man with short hair: the everyday man with no hair beside his cheeks. Hair, skin and shirt take any color."""
+    h, k, p, fs = read("man-idle")
+    out = []
+    for f in fs:
+        top = max(z for _, _, z, c in f if c == HAIR); out.append([(x, y, z, SKIN if c == HAIR and z <= top - 3 and y <= 3 else c) for x, y, z, c in f])
+    return h, k, p, out
+
+
+def martyr21(base="man-idle"):
+    """The 21 Martyrs of Libya, as in their icon: an orange robe and a red deacon's stole crossed on the chest. Hair and skin take any color."""
+    h, k, p, fs = man_short() if base == "short" else read(base)
+    out = []
+    for f in fs:
+        v = {(x, y, z): c for x, y, z, c in f}
+        body = [q for q, c in v.items() if c in (SHIRT, BELT, DRESS)]; zs = sorted({z for _, _, z in body}); fy = {}
+        for x, y, z in body: fy[(x, z)] = min(y, fy.get((x, z), 99))
+        for x, y, z in body:
+            up = zs.index(z)
+            on = (x in (2, 4)) if up != 1 else x == 3
+            v[(x, y, z)] = "#b8242c" if y == fy[(x, z)] and on else "#f0812a"
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
 _ott = dict(helmet=lambda x, y, d: ("#9a8a5e" if d == 0 else "#8a7a50") if d <= 1 else None,
             armor=lambda x, y, z: "#c8a040" if (x, z) == (3, 3) and y <= 2 else "#6a4426" if z == 2 else "#94845a", legs="#4a3a28", sleeve="#8a7a50")
 _leb = dict(helmet=lambda x, y, d: "#b83a34" if d == 0 else "#f4ecd8" if d == 1 else None,
             armor=lambda x, y, z: "#f4ecd8" if x == 3 and y <= 2 and z >= 3 else "#b83a34" if z == 2 else "#2f4a6a", legs="#d8ccb0", sleeve="#f4ecd8")
 MAKERS.update({"saint-rafqa-idle": lambda: nun("#f4f1e8", "#1c1c22", "#2a2a32", "#8a5a32"),   # St. Rafqa of Lebanon: a Maronite nun in black with a leather belt
                "saint-gianna-idle": gianna, "saint-gianna-dress-idle": lambda: gianna("dress"), "saint-gianna-ski-idle": lambda: gianna("ski"), "saint-maloyan-idle": maloyan})
+MAKERS.update({"martyr-libya-idle": martyr21, "martyr-libya-beard-idle": lambda: martyr21("man-beard-idle"), "martyr-libya-short-idle": lambda: martyr21("short"), "man-short-idle": man_short})   # the 21 Martyrs of Libya
 MAKERS["saint-therese-lying"] = lambda: lying(MAKERS["saint-therese-idle"])   # sick in her bed (Modern, lesson 1)
 MAKERS["saint-rafqa-lying"] = lambda: lying(MAKERS["saint-rafqa-idle"])
 MAKERS["saint-rafqa-sit"] = lambda: low_seat("saint-rafqa-idle")   # she knits

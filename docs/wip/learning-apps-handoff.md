@@ -149,3 +149,16 @@ Fixed on the way: the words at, with, every and find looked up the wrong recordi
 Then: Letters, Read, Spell, Write. Their sentences mix words with his own {{sound}} recordings, so the host must read piece by piece (markedPieces in kit/tts.js), and lessons need set rounds (mixRounds) so the lines can be listed.
 
 He said "Start on the reading voices when that's live" (Dec 26): go straight on to Letters, Read, Spell, Write recordings after the release.
+
+**LIVE Dec 26, 2026 (commit b46c5f73c, hub v148):** Grammar and Regroup voices, icons, Measure praise, pictures and hosts of Letters, Read, Spell, Write. Checked live.
+**Reading voices, now recording** on the Mac, in this order: write (rec/write), letters, spell, read; logs rec-write.log and rec-reading.log in the scratchpad. About 13,500 lines. Lists: `say-write.mjs`, `say-reading.mjs <app>`.
+Lines were reworded so words are shared ("Find the word. Basket."), choices are said one at a time, sound-outs and word parts and single words tapped in sentences or stories stay with the usual voice / his recordings. Spell's ABC and guide-word lessons have 8 set rounds. Speakers added beside Write's short choices, Spell's guide-word choices and Read's meaning choices.
+Kit's `markedPieces` lets a host read the words around a sound. It is in every app's copy of kit/tts.js but only letters, read, spell and write have had their sw version raised: raise the others before the next push.
+Left: listen check (listen-new.py, second.py), retakes, host-voice.mjs per app, an "every line is recorded" test per app, private voice pages for his OK (needs a NEW go-live yes), look at the new speakers on a phone-sized screen, then push after messaging both lessons chats.
+
+The first reading-voices run stopped early (a lone letter made no sound and crashed qwen_say.py). Fixed: qwen_say.py tries the next seed, spoken.py says a lone letter by its name ("Tee."), record-app.py keeps going and ends with ALL DONE or NOT DONE plus the missing lines. Log now: rec-reading2.log. "Exit 0" of the background task is not proof: read the log.
+
+**His rule (Dec 26, 2026): single letter sounds are always his and his wife's recordings, never TTS.** All 26 letter sounds are recorded (/api/clips; also in the Studio). Write now plays them (js/clips.js, `letterSound`), Spelling's hints mark the sounds a rule names, and lone letters and spelled-out words ("B, A, G.") are out of the hosts' lists: spelled letter NAMES still come from the usual voice, because nobody has recorded names. Asked him whether they want to record the 26 names.
+Lists changed while Write was recording: after the main run, record-app.py runs again for write to catch the changed lines (rec-reading3.log).
+
+**Letter names (he said yes, they'll record them).** Studio > Record voices > Letter names saves `name-b` etc. A, E, I, O, U, R reuse their sounds ay, ee, eye, oh, yoo, ar (both of them have all six), so 20 are left for each. kit/tts.js `namedPieces` spells with them once one person has every letter of the word. The Studio page alone went live Dec 26 (main 7901ad2a2). Host lines that mention a letter inside a sentence ("Box ends in X, so add E S") are still the host's.

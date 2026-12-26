@@ -373,3 +373,10 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Thérèse is "tuh-REZ"** (Thérèse, Dec 26): `respell: { Thérèse: Terezz }`. "Tayrez" put the weight on the first part.
 - **Nobody stands in a flower bed**, even at the back of a crowd (Thérèse, Dec 26): the walk or the grass, a step clear of the flowers.
 - **Somebody at a tub, a table or a bed stands clear of it with their head bowed and their hands out** (Thérèse, Dec 26): a bowed head reaches about 0.35 farther than a straight one. Look again in the pose with the bow.
+- **Nobody stands on a couch** (Which Way, Dec 26): "that's not proper". A sitting person raises a hand sitting down (`sit-wave`), or stands on the floor.
+- **The priest's hands move** when he baptizes, sprinkles or anoints (Which Way, Dec 26): `priest-mass-pour`, `priest-mass-sprinkle`, `east-priest-sprinkle`.
+- **The church fits who it's about** (Which Way, Dec 26): a Roman monk isn't at a Byzantine church, and a church outdoors has a village round it, not two trees.
+- **Byzantine confession: the stole is over the penitent** when God's forgiveness is spoken (Which Way, Dec 26): `stole.on`.
+- **Jesus is never smaller than the people around him** (Which Way, Dec 26): he stood farther back; put him level with them.
+- **What people do answers the danger** (Which Way, Dec 26): sandbags, high ground and help stop a river; soup and a prayer alone don't.
+- **It has to run on a TV** (his Fire TV, Dec 26): "pressing play takes so long to start and the fps is real slow". People build only the poses they take, the voice is made a section at a time, a TV gets a lighter picture (`LessonCore.pace`). Left and right step from answer to answer.

@@ -193,21 +193,29 @@ export function stop({ count = true } = {}) {
   }
 }
 
-/** Split after . ! ? where whitespace follows (the whitespace is dropped). Same pieces as a lookbehind split, which old Safari cannot parse. */
+/** Split after . ! ? where whitespace follows (the whitespace is dropped). Same pieces as a lookbehind split, which old Safari cannot parse.
+ *  A title stays with its name: "St. Francis", "Mrs. Miller" and "Dr. Lee" are never cut in two. */
 export function splitSentences(text) {
   const out = [], s = String(text);
   let from = 0;
-  for (const m of s.matchAll(/[.!?]\s+/g)) { out.push(s.slice(from, m.index + 1)); from = m.index + m[0].length; }
+  for (const m of s.matchAll(/[.!?]\s+/g)) {
+    if (m[0][0] === "." && /(?:^|[^A-Za-z])(?:St|Mrs?|Ms|Dr)$/.test(s.slice(from, m.index)) && /^[A-Z]/.test(s.slice(m.index + m[0].length))) continue;
+    out.push(s.slice(from, m.index + 1)); from = m.index + m[0].length;
+  }
   out.push(s.slice(from));
   return out;
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function playThrough(url, rate) {
+let watcher = null;
+/** js/host-bob.js: fn(player, url) is called as a host starts to say something, and what it gives back as the host stops. */
+export function watchVoice(fn) { watcher = fn; }
+/** Play a recording to its end. host: a host is saying it (not Mom's or Dad's sound), so its picture talks along. */
+function playThrough(url, rate, host = false) {
   return new Promise((resolve, reject) => {
-    let timer;
+    let timer, quiet = host ? watcher?.(player, url) : null;
     const arm = () => { clearTimeout(timer); timer = setTimeout(done, 20000); }; // gives up only after 20 s of NO progress, so long clips finish
-    const done = () => { player.onended = player.onpause = player.onerror = null; player.removeEventListener?.("timeupdate", arm); clearTimeout(timer); resolve(); };
+    const done = () => { player.onended = player.onpause = player.onerror = null; player.removeEventListener?.("timeupdate", arm); clearTimeout(timer); quiet?.(); quiet = null; resolve(); };
     player.onended = player.onpause = done;
     player.onerror = () => { done(); reject(new Error("Audio could not be played.")); };
     player.addEventListener?.("timeupdate", arm);
@@ -277,6 +285,37 @@ function lineClip(text) {
   }
   return null;
 }
+// Letter names ("B, A, G."): Mom's or Dad's own, recorded at angelio.org/admin/sounds, "Letter names" (saved as "name-b"). Six are
+// the same as a sound they recorded ("ay" is A). A run of letters is theirs only when one of them has every letter in it.
+const NAME_ALSO = { a: "ay", e: "ee", i: "eye", o: "oh", r: "ar", u: "yoo" };
+function nameClips(letters) {
+  const want = chosenVoice();
+  for (const set of new Set([want, "f", "m"])) {
+    if (set.startsWith("v-")) continue; // family friends record lines only
+    const ids = letters.map((l) => [`name-${l}`, NAME_ALSO[l]].find((id) => id && lineIndex?.[set]?.[id] != null));
+    if (ids.every(Boolean)) return ids.map((id) => `/api/clip?set=${set}&id=${id}&v=${lineIndex[set][id]}`);
+  }
+  return null;
+}
+/** The list of recordings (from /api/clips; tests give their own). */
+export function setLineIndex(clips) { lineIndex = clips; }
+// Two or more capitals in a row, or one that isn't the word "A" or "I"; not T-shirt, O'Brien or an initial.
+const NAMES = /(^|[^\p{L}\p{N}'’.-])([A-Z](?:,? [A-Z])+|[B-HJ-Z])(?![\p{L}\p{N}'’-]|\. \p{Lu}\p{Ll})/gu;
+const NAME_GAP = 120;
+/** A sentence with its letter names as recordings; the words around them stay with the voice. */
+function namedPieces(s) {
+  const out = [], text = (t) => { t = t.replace(/^[\s,;:.!?]+/, "").trim(); if (/[\p{L}\p{N}]/u.test(t)) out.push({ text: t }); };
+  let last = 0;
+  for (const m of s.matchAll(NAMES)) {
+    const letters = m[2].match(/[A-Z]/g), clips = nameClips(letters.map((l) => l.toLowerCase()));
+    if (!clips) continue;
+    text(s.slice(last, m.index + m[1].length)); last = m.index + m[0].length;
+    clips.forEach((clip, i) => { if (i) out.push({ pause: NAME_GAP }); out.push({ clip, text: letters[i] }); });
+  }
+  if (!last) return [{ text: s }];
+  text(s.slice(last));
+  return out;
+}
 let voicesReady = Promise.resolve([]);
 if (typeof fetch !== "undefined" && typeof location !== "undefined" && location.protocol === "https:") {
   const code = local("angelio:code");
@@ -294,7 +333,8 @@ export const SOUND_OUT_GAP = 450;
 // A lesson's own host can read it (PreK Math's bear, cat and others, recorded ahead): fn(sentence) → [{ clip, text } | { pause }] or null.
 // Only while the family hasn't picked someone else to read; a line the host doesn't have is read as always.
 let hostLines = null;
-export function setHostLines(fn) { hostLines = fn; }
+export function setHostLines(fn, hello = null) { hostLines = fn; opening = hello; }
+let opening = null; // what a host says before its first line to a child, ever ("Hi! I'm Crab …"): fn() → pieces, or null once it has been said
 const hostSays = (sentence) => (hostLines && chosenVoice() === "f" ? hostLines(sentence) : null);
 /** fn(sound) → URL of a recording of that sound, or null. */
 export function setClips(fn) { clipFor = fn; }
@@ -348,7 +388,7 @@ function markedPieces(text) {
     buf = "";
     if (!t || !/[\p{L}\p{N}]/u.test(t)) return; // nothing to say (a lone "." between two sounds)
     // One clip per sentence, so stock lines ("Great job!") are made once and reused.
-    for (const s of splitSentences(t)) if (s) out.push({ text: s });
+    for (const s of splitSentences(t)) if (s) out.push(...(hostSays(s) ?? namedPieces(s))); // a host reads the words around a sound
   };
   for (const m of text.matchAll(MARK)) {
     buf += text.slice(last, m.index);
@@ -362,7 +402,7 @@ function markedPieces(text) {
 }
 
 async function playPieces(text, rate, id, server) {
-  const list = pieces(text);
+  const hello = player && hostLines && chosenVoice() === "f" ? opening?.() : null, list = [...(hello ? [...hello, { pause: 300 }] : []), ...pieces(text)];
   const whole = player && !hostLines && (lineClip(text) || lineClip(text.replace(/\.$/, ""))); // the whole thing, recorded in one go
   if (whole) { try { await playThrough(whole, rate); return; } catch { /* fall back to the pieces */ } }
   const voice = settings().voice;
@@ -373,7 +413,7 @@ async function playPieces(text, rate, id, server) {
     const p = list[i];
     if (p.pause) { await sleep(p.pause); continue; }
     if (p.clip && player) {
-      try { await playThrough(p.clip, rate); continue; } catch { if (server) urls[i] = serverUrl(p.text, voice); }
+      try { await playThrough(p.clip, rate, p.host); continue; } catch { if (server) urls[i] = serverUrl(p.text, voice); }
     }
     if (!server) { await speakBrowser(p.text, rate * 0.95, id); continue; }
     let url;
@@ -386,7 +426,7 @@ async function playPieces(text, rate, id, server) {
       continue;
     }
     if (id !== playId) return;
-    await playThrough(url, rate);
+    await playThrough(url, rate, Boolean(hostLines));
   }
 }
 

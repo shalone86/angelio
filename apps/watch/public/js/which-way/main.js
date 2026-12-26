@@ -27,11 +27,11 @@ async function load() {
 }
 
 // ───────── the picture ─────────
-let gl = null, stage = null, set = null, ortho = null, clock = 0, before = 0, W = 1, H = 1, run = 0;
+let gl = null, pace = null, stage = null, set = null, ortho = null, clock = 0, before = 0, W = 1, H = 1, run = 0;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function fit() {
   const box = $("scene"); W = box.clientWidth; H = box.clientHeight; if (!gl || !stage) return;
-  gl.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); gl.setSize(W, H, false);
+  gl.setPixelRatio(pace.ratio(H)); gl.setSize(W, H, false);
   const cam = stage.camera, a = W / H, wide = 16 / 9, keep = a >= wide ? 1 : Math.max(0.6, (a / wide) ** 0.68);   // wider than the lessons: never past the edge of a room; narrower: a little off the sides
   cam.aspect = a; cam.fov = 2 * Math.atan(Math.tan(19 * Math.PI / 180) * (wide / a) * keep) * 180 / Math.PI; const up = a > 1 ? Math.round(H * 0.12) : Math.round(H * -0.04); cam.setViewOffset(W, H, 0, up, W, H);   // the words are at the bottom: everything a little higher
   if (set?.iso) {
@@ -42,10 +42,11 @@ function fit() {
   }
 }
 new ResizeObserver(fit).observe($("scene"));
-function draw() { stage.update(clock, clock); gl.render(stage.scene, set?.iso ? ortho : stage.camera); }
+function draw() { const a = performance.now(); stage.update(clock, clock); const b = performance.now(); gl.render(stage.scene, set?.iso ? ortho : stage.camera); pace.took(b - a, performance.now() - b); }
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (now - before) / 1000); before = now;
+  if (!gl || !pace.ready(now, stage?.scene)) return;
+  const dt = Math.min(0.2, (now - before) / 1000); before = now;
   if (!stage || document.hidden || !book.hidden || window.WhichWay.hold) return;
   clock += dt; draw();
 }
@@ -104,7 +105,15 @@ const go = () => {
   warned = true; warnings += 1; warnEl.textContent = WARN[(warnings - 1) % WARN.length]; warnEl.hidden = false; sfx.back?.();
   if (warnings <= 3) hurry("warn");
 };
-nextBtn.onclick = go; $("scene").addEventListener("click", (e) => { if (!e.target.closest("span")) go(); });
+nextBtn.onclick = go; $("scene").addEventListener("click", (e) => { if (e.target.closest("span")) return; const i = homeAt(e); if (i >= 0) pickAt(i)?.click(); else go(); });
+$("scene").addEventListener("pointermove", (e) => { $("scene").style.cursor = homeAt(e) >= 0 ? "pointer" : ""; });
+/** On the road: which building is under the finger (-1: none). The whole house or church is a button, not only its sign (his note, Dec 26). */
+function homeAt(e) {
+  const homes = set?.iso?.homes; if (!homes || !signs.childElementCount) return -1;
+  const b = view.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), ortho);
+  let best = -1, near = Infinity; homes.forEach((h, i) => { const at = h && pickAt(i) && ray.ray.intersectBox(h, new THREE.Vector3()); const d = at ? at.distanceTo(ray.ray.origin) : Infinity; if (d < near) { near = d; best = i; } });
+  return best;
+}
 
 // ───────── one scene after another ─────────
 let L = null, photos = new Map(), keys = onTv();
@@ -169,7 +178,7 @@ async function choose(scene, c, b, mine) {
   if (c.book) { await turnPages(mine); if (mine !== run) return; goOn(L, scene, c); keep(); return show(); }
   if (c.reply) {
     picks.replaceChildren(); signs.replaceChildren(); $("looks")?.remove(); sayEl.textContent = c.reply; nextBtn.hidden = false;
-    addCues(stage, c, clock); if ((c.cues ?? []).some((q) => q.bells)) [0, 0.9, 1.8, 2.7].forEach(bell);
+    addCues(stage, c, clock, scene.cast); if ((c.cues ?? []).some((q) => q.bells)) [0, 0.9, 1.8, 2.7].forEach(bell);
     const walks = (c.cues ?? []).some((q) => q.you?.walk);
     if (c.soon) sfx.back?.(); else if (c.page) sleep(Math.min(3200, seconds(c.reply) * 620)).then(() => mine === run && picture(scene.id));
     await tell(c.reply, mine); if (mine !== run) return; nextBtn.hidden = true;
@@ -186,7 +195,7 @@ function finished() {
 // ───────── the picture book ─────────
 /** A page with no picture (she tapped on quickly, or came back another day): play that moment again, unseen, and take it. */
 function again({ at, c }) {
-  try { const s = sceneOf({ ...structuredClone(L), at }); build(s); if (s.choices[c]) addCues(stage, s.choices[c], 30); clock = 30 + (s.choices[c] ? Math.min(5, seconds(s.choices[c].reply ?? "") * 0.62) : 0); return photo(); } catch { return null; }
+  try { const s = sceneOf({ ...structuredClone(L), at }); build(s); if (s.choices[c]) addCues(stage, s.choices[c], 30, s.cast); clock = 30 + (s.choices[c] ? Math.min(5, seconds(s.choices[c].reply ?? "") * 0.62) : 0); return photo(); } catch { return null; }
 }
 const TWELVE = 12, SMALL = ["bedtime", "quiet", "grandparents", "met", "wait", "tired", "help", "choir", "soup"];
 async function turnPages(mine) {
@@ -208,8 +217,11 @@ addEventListener("pointerdown", () => { keys = false; });
 addEventListener("keydown", (e) => {
   const list = [...document.querySelectorAll(book.hidden ? ".pick, .hear, .dot, #next:not([hidden]), .top .round:not([hidden])" : ".turn")], at = list.indexOf(document.activeElement), d = { ArrowLeft: "left", ArrowUp: "up", ArrowRight: "right", ArrowDown: "down" }[e.key];
   if (d) { keys = true; e.preventDefault(); const box = (el) => el.getBoundingClientRect(); if (at < 0) return void list[0]?.focus();   // the one next to it on the screen, that way
+    const mine = list[at].closest(".answer"), answers = list.filter((x) => x.matches(".pick")), i = answers.indexOf(mine?.querySelector(".pick"));
+    if (i >= 0 && /left|right/.test(d)) return void answers[i + (d === "right" ? 1 : -1)]?.focus();   // left and right only step from answer to answer (his note from his TV, Dec 26)
     const to = (l) => pickSpatialTarget(box(list[at]), l.filter((x) => x !== list[at]).map((el) => ({ el, rect: box(el) })), d)?.el;
-    ((/up|down/.test(d) ? to(list.filter((x) => !x.closest(".answer") || x.matches(".pick"))) : null) ?? to(list))?.focus(); }   // up and down land on an answer; its speaker is one step right
+    if (i >= 0 && d === "up" && list[at].matches(".hear")) return void answers[i].focus();
+    (to(list.filter((x) => !x.closest(".answer") || x.matches(".pick"))) ?? (d === "down" && i >= 0 ? mine.querySelector(".hear") : null))?.focus(); }   // up and down land on an answer; under the last one is its speaker
   else if (/^[1-4]$/.test(e.key)) pickAt(e.key - 1)?.click();
   else if ((e.key === "Enter" || e.key === " ") && at < 0) { keys = true; e.preventDefault(); (list[0] ?? nextBtn).focus(); }
 });
@@ -222,7 +234,7 @@ $("again").onclick = async () => {
 (async () => {
   fade.classList.add("on");
   try { await load(); } catch { fade.firstElementChild.textContent = navigator.onLine ? "This game couldn't load. Try again in a minute." : "Connect to the internet to play the first time."; fade.classList.add("age"); return; }
-  gl = new THREE.WebGLRenderer({ canvas: view, antialias: true }); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 120);
+  gl = new THREE.WebGLRenderer({ canvas: view, antialias: true }); gl.shadowMap.enabled = true; pace = window.LessonCore.pace(THREE, gl, { changed: () => fit() }); ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 120);
   const saved = S.settings().life; try { L = saved?.v === 1 && !sceneOf(saved).end ? saved : newLife(); } catch { L = newLife(); }   // back in the middle of a life: right where it was
   window.WhichWay = { get life() { return L; }, jump(at, more = {}) { Object.assign(L, more, { at }); show(); }, at(t) { clock = t; draw(); }, get stage() { return stage; }, get clock() { return clock; } };
   requestAnimationFrame(frame); show();

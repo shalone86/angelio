@@ -35,12 +35,19 @@ def measures(t):
     t = re.sub(r"\b(Mon|Tue|Wed|Thu|Fri)\b", lambda m: {"Mon": "Monday", "Tue": "Tuesday", "Wed": "Wednesday", "Thu": "Thursday", "Fri": "Friday"}[m[1]], t)
     t = t.replace("tap / Slide", "tap the Slide buttons").replace("~", "about ").replace("↔", "and").replace("•", "").replace("(÷ by", "(divide by").replace("× =", "× what =")
     return re.sub(r"\s/\s|(?<=[a-z])/(?=[a-z])", " or ", t)
+NAMES = dict(zip("BCDFGHJKLMNOPQRSTUVWXYZ", "Bee,See,Dee,Eff,Jee,Aitch,Jay,Kay,Ell,Em,En,Oh,Pee,Cue,Are,Ess,Tee,You,Vee,Double you,Ex,Why,Zee".split(",")))
+STATES = {"TX": "Texas", "OH": "Ohio", "WI": "Wisconsin"}
 def spoken(t):
+    if t.strip(" .!?").lower() == "pear": return "Pair."  # the same sound; by itself "Pear." comes out as "peer"
+    if t.strip(" .!?").upper() in NAMES: return NAMES[t.strip(" .!?").upper()] + "."  # a letter by itself, by its name (the voice often says nothing for "T.")
     t = t.replace("…", ".").replace("&", " and ").replace("—", ", ").replace(" – ", ", ")
     t = re.sub(r"equals \?%\.?", "equals what percent?", t); t = re.sub(r"÷ \?\.?", "÷ what?", t)      # the blank to fill in
     t = t.replace("0.0_", "0.0, then one more number").replace("top/bottom", "top and bottom").replace("left/right", "left and right")
     t = t.replace("is it is less than, is more than, or equals", "is it less than, more than, or equal").replace("is it is more than, is less than, or equals", "is it more than, less than, or equal")
     t = t.replace("Is it is less than, is more than, or equals", "Is it less than, more than, or equal").replace("Is it is more than, is less than, or equals", "Is it more than, less than, or equal").replace("The answer is equals", "They are equal")
+    t = re.sub(r"\b([A-Z]{2}) (\d{5})\b", lambda m: STATES.get(m[1], m[1]) + ", " + " ".join("oh" if c == "0" else ONES[int(c)] for c in m[2]), t)  # TX 78704, on an envelope
+    t = re.sub(r"\bSt\. (?=[A-Z])", "Saint ", t)
+    t = t.replace("Assisi", "Uhseesee")  # the owner says it uh-SEE-see
     t = measures(t)
     t = re.sub(r"\(\s*\)", "", t)                                                       # the picture in brackets
     t = re.sub(r"\((\d+), ?(\d+)\)", r"\1, \2", t)                                    # (3, 2): an address on the grid
@@ -68,7 +75,7 @@ def lid(t):
     while h: s, h = "0123456789abcdefghijklmnopqrstuvwxyz"[h % 36] + s, h // 36
     return "line-" + (s or "0")
 if __name__ == "__main__":
-    for a, b in {"Read Thu (20) and Tue (15).": "Read Thursday, twenty, and Tuesday, fifteen.", "4 + 2 equals 6, and the pieces stay 5ths: six fifths.": "Four plus two equals six, and the pieces stay fifths: six fifths.", "Half of 5 is 2.5.": "Half of five is two point five.",
+    for a, b in {"Austin, TX 78704": "Austin, Texas, seven eight seven oh four.", "We ask St. Francis.": "We ask Saint Francis.", "Read Thu (20) and Tue (15).": "Read Thursday, twenty, and Tuesday, fifteen.", "4 + 2 equals 6, and the pieces stay 5ths: six fifths.": "Four plus two equals six, and the pieces stay fifths: six fifths.", "Half of 5 is 2.5.": "Half of five is two point five.",
                  "Count by the bigger one: 5, 10, 15…": "Count by the bigger one: five, ten, fifteen.", "The Church is at C2": "The Church is at C two.", "Go to (3, 2)!": "Go to three, two!", "3/8 of 120": "Three eighths of one hundred twenty.",
                  "1 + 3 = 4 blocks!": "One plus three equals four blocks!", "one fifth equals ?%.": "One fifth equals what percent?", "one eighth means 1 ÷ ?.": "One eighth means one divided by what?", "Half past 2, or 2:30!": "Half past two, or two thirty!", "10:05 + 25 minutes": "Ten oh five plus twenty-five minutes.", "$3.75 + $2.50 = $6.25.": "Three dollars and seventy-five cents plus two dollars and fifty cents equals six dollars and twenty-five cents.",
                  "3½ in has 1 X mark, 1¢": "Three and a half inches has one X mark, one cent.", "500 grams + 500 grams = 1,000 grams": "Five hundred grams plus five hundred grams equals one thousand grams.", "It ends at 2:00 PM.": "It ends at two P.M.", "Is it 7:30 AM or PM?": "Is it seven thirty A.M. or P.M.?", "Double 12 is:": "Double twelve is.", "The 3rd is June 18.": "The third is June eighteenth.", "Mass on July 4, 1776.": "Mass on July fourth, seventeen seventy-six.", "1/2": "One half.", "You found the School ( ).": "You found the School."}.items(): assert spoken(a) == b, (a, spoken(a), b)

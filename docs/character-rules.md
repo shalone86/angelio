@@ -221,6 +221,7 @@ A staff stands one voxel out from the hand, so it doesn't run into the ear from 
 |---|---|
 | `king-david-idle` | his bearded man, purple royal robe, gold belt, crown (red jewel), wooden harp at his side |
 | `king-david-staff-idle` | King David holding a staff with a gold top in his hand (his one-hand hold); the staff goes up and down with him (his ask, Dec 21, 2026) |
+| `priest-mass-sprinkle`, `priest-mass-pour` | his priest in the chasuble with the right arm at work: the sprinkler up, then flicked down; the hand out with a silver shell (Which Way, Lord?) |
 | `priest-mass-orans` | his priest in the chasuble in his "arms straight out" prayer pose, the arms one voxel lower (his note, Dec 19) |
 | `solomon-idle` | his man, crimson royal robe, crown (blue jewel), his "arms straight out" prayer pose; the scene tips his head up |
 | `elijah-idle` | his old man, shaggy brown hair cloak, leather belt, barefoot |

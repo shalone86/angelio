@@ -501,7 +501,7 @@ export const PATTERNS = [
   {
     id: "g5-ous-able", grade: 7, level: 2, title: "Endings: -ous, -able, -ible", emoji: "😋", focus: ["ous", "able", "ible"], syllables: true, listed: true,
     teach: "<b>-ous</b> means full of (joy<b>ous</b>, danger<b>ous</b>). <b>-able</b> and <b>-ible</b> mean can be (wash<b>able</b>, ed<b>ible</b>), and both say uh-bul.",
-    say: "These endings change what a word means. O, u, s means full of: joyous is full of joy, and dangerous is full of danger. A, b, l, e and i, b, l, e mean can be. Washable means it can be washed. Edible means it can be eaten. Both endings say uh, bul.",
+    say: "These endings change what a word means. O, u, s means full of: joyous is full of joy, and dangerous is full of danger. A, b, l, e and i, b, l, e mean can be. Washable means it can be washed. Edible means it can be eaten. Both endings say {{uh}}, {{bul}}.",
     pictures: [["de:dih|li:lih|cious:shus", "😋"], ["cu:kyoo|ri:ree|ous:us", "🤔"], ["e:ih|nor|mous:mus", "🦕"], ["ner|vous:vus", "😬"], ["com:kum|fort:fert|able:uh bul", "🛋️"], ["wash|able:uh bul", "🧼"], ["ed|ible:ih bul", "🍄"]],
     words: ["fa:fay|mous:mus", "dan:dayn|ger:jer|ous:us", "joy|ous:us", "poi|son:zun|ous:us", "break:brayk|able:uh bul", "read|able:uh bul", "lik:lyk|able:uh bul", "pos|sible:sih bul", "ter|rible:rih bul", "in|vis|ible:ih bul", "hor|rible:rih bul"],
     sentences: [
@@ -578,7 +578,7 @@ export function makePhonics(pattern, rand) {
   for (const spec of findSpecs) {
     const wrong = shuffle(pool.filter((s) => wordOf(s) !== wordOf(spec)), rand).slice(0, 2);
     const w = wordOf(spec);
-    out.push({ type: "find-word", spec, word: w, prompt: "Find the word you hear", say: `Find the word: ${w}.`,
+    out.push({ type: "find-word", spec, word: w, prompt: "Find the word you hear", say: `Find the word. ${w}.`,
       answer: w, choices: shuffle([spec, ...wrong], rand).map((s) => ({ word: wordOf(s), chunks: chunks(s, pattern.syllables) })) });
   }
   // Spell it: a picture word not used above, built from its chunks plus a few look-alike chunks.
@@ -609,7 +609,7 @@ export function spellQuestion(pattern, spec, emoji, rand) {
   const ranked = [...shuffle(near.filter((t) => lens.has(t.length)), rand), ...shuffle(near.filter((t) => !lens.has(t.length)), rand)];
   const extra = ranked.slice(0, pattern.grade <= 2 ? 2 : 3);
   const w = wordOf(spec);
-  return { type: "build-chunks", spec, word: w, emoji, chunks: ch, prompt: "Spell it!", say: `Spell ${w}. Tap the chunks in order: ${w}.`,
+  return { type: "build-chunks", spec, word: w, emoji, chunks: ch, prompt: "Spell it!", say: `Spell this word. ${w}. Tap the chunks in order.`,
     answer: w, tiles: shuffle([...ch.map((c) => c.t), ...extra], rand) };
 }
 

@@ -327,3 +327,16 @@ test("every lesson of a course with shelves stands on one shelf, and each shelf 
     for (const s of shelves) if (s.party) assert.match(fs.readFileSync(path.join(root, c, s.party, "lesson.yml"), "utf8"), /^kind: party$/m);
   }
 });
+
+test("people build only the poses they take (his TV, Dec 26, 2026: \"pressing play takes so long\")", () => {
+  const src = fs.readFileSync(path.join(THREE, "core.js"), "utf8");
+  assert.equal(src.split("uses: usesOf(name, c)").length - 1, 2, "the main scene's people and the away scenes'");
+  const keys = src.match(/const placeKey = (\(x, y, z\) => .*?);\n/)[1], K = new Function(`return ${keys}`)(), seen = new Set();
+  for (let x = -12; x <= 12; x += 0.5) for (let y = -3; y <= 40; y += 0.5) for (let z = -12; z <= 12; z += 0.5) seen.add(K(x, y, z));
+  assert.equal(seen.size, 49 * 87 * 49, "no two places share a number");
+});
+
+test("the voice comes a section at a time, and nothing waits for the whole lesson", () => {
+  const src = fs.readFileSync(path.join(THREE, "player.js"), "utf8");
+  assert.match(src, /makeVoice\(i, i\)/); assert.doesNotMatch(src, /await voiceReady/);
+});

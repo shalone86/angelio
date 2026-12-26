@@ -578,7 +578,7 @@ export function makePhonics(pattern, rand) {
   for (const spec of findSpecs) {
     const wrong = shuffle(pool.filter((s) => wordOf(s) !== wordOf(spec)), rand).slice(0, 2);
     const w = wordOf(spec);
-    out.push({ type: "find-word", spec, word: w, prompt: "Find the word you hear", say: `Find the word: ${w}.`,
+    out.push({ type: "find-word", spec, word: w, prompt: "Find the word you hear", say: `Find the word. ${w}.`,
       answer: w, choices: shuffle([spec, ...wrong], rand).map((s) => ({ word: wordOf(s), chunks: chunks(s, pattern.syllables) })) });
   }
   // Spell it: a picture word not used above, built from its chunks plus a few look-alike chunks.
@@ -609,7 +609,7 @@ export function spellQuestion(pattern, spec, emoji, rand) {
   const ranked = [...shuffle(near.filter((t) => lens.has(t.length)), rand), ...shuffle(near.filter((t) => !lens.has(t.length)), rand)];
   const extra = ranked.slice(0, pattern.grade <= 2 ? 2 : 3);
   const w = wordOf(spec);
-  return { type: "build-chunks", spec, word: w, emoji, chunks: ch, prompt: "Spell it!", say: `Spell ${w}. Tap the chunks in order: ${w}.`,
+  return { type: "build-chunks", spec, word: w, emoji, chunks: ch, prompt: "Spell it!", say: `Spell this word. ${w}. Tap the chunks in order.`,
     answer: w, tiles: shuffle([...ch.map((c) => c.t), ...extra], rand) };
 }
 

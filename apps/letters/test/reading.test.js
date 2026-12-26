@@ -89,8 +89,8 @@ test("picture-word choice questions read all 3 choices aloud in display order", 
     for (let seed = 1; seed < 40; seed++) {
       for (const q of makeStage(s, seed)) {
         if (q.type !== "letters-picture" && q.type !== "rhyme") continue;
-        const [a, b, c] = q.choices.map((x) => x.word);
-        assert.ok(q.say.includes(`${a}, ${b}, or ${c}?`), `${q.type}: "${q.say}" should include "${a}, ${b}, or ${c}?"`);
+        const said = `${q.choices.map((x) => x.word[0].toUpperCase() + x.word.slice(1)).join(". ")}?`; // one at a time: "Hat. Dog. Moon?"
+        assert.ok(q.say.endsWith(said), `${q.type}: "${q.say}" should end with "${said}"`);
       }
     }
   }
