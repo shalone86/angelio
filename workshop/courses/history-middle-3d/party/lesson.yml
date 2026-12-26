@@ -1,0 +1,91 @@
+# The party at the end of "The Middle Ages" (Dec 2026), like the others (pray-3d/party). Not a lesson: no questions, no quiz, no cards. Grandpa says one welcome,
+# then the song goes round and round before the great cathedral for as long as the child stays (kits/party.js, kits/party-middle.js).
+# `kind: party` keeps it off the course's shelf: "Approve and send" refuses it.
+title: "The Middle Ages Party"
+slug: middle-ages-party
+status: draft
+kind: party
+course: history-middle-3d
+excerpt: >-
+  A celebration for children who finished The Middle Ages: Grandpa, the class and people from all eight lessons sing and dance before a great cathedral with colored windows.
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, knights-friars-2, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, party-middle]
+kicker: The Middle Ages
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+# "Be Thou My Vision", four times: everybody, the harp alone and quiet for the prayer, then the whole band as the windows light up.
+music:
+  song: be-thou-my-vision-irish
+  volume: 0.1
+  lift: 4
+  takes: [{}, { take: 3, solo: melody }, { solo: accent, beat: false }, { take: 2, solo: melody }]
+
+stage:
+  set: cathedral-party
+  # `party:` is [beat, what, …] in beats of the song: 48 to the round, 192 in all, three to the bar (the words are in kits/party-pray.js and kits/party.js).
+  # `stars: 2` or `stars: 3`: who comes only when the child has that many stars on every lesson. No saints here: these are the people round them.
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" },
+      party: [[0, clap], [18, sway], [36, wave], [48, clap], [72, sway], [96, pray], [108, look], [120, clap], [132, watch, rose], [162, wave], [180, clap]] }
+    # the class: the inner ring
+    kid: { body: child-girl, figure: child-girl-idle, mark: in-1, walks: true, poses: { sheet: child-girl-poses }, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", dress: "#e0a030", shoes: "#3a2a20" },
+      party: [[0, hop], [24, clap], [48, ring, 1], [96, pray], [105, go, take, 0.8, [gap-f, gap-g]], [118.5, look], [121.5, go, in-1, 0.8, [gap-g, gap-f]], [138, watch, glass-r], [162, wave], [180, hop]] }
+    s1: { body: child, figure: child-idle, mark: in-2, walks: true, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a7ab8", shoes: "#3a2a20" },
+      party: [[0, clap], [18, twirl], [36, hop], [48, ring, 1], [96, pray], [108, twirl], [126, hop, b], [138, watch, glass-r], [162, wave], [180, clap]] }
+    s2: { body: child-girl, figure: child-girl-idle, mark: in-3, walks: true, poses: { sheet: child-girl-poses }, recolor: { "#3399cc": skin }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#4f9a6a", shoes: "#3a2a20" },
+      party: [[0, hop, b], [24, step], [48, ring, 1], [96, pray], [108, step], [126, hop], [138, watch, glass-l], [160, wave], [180, hop, b]] }
+    s3: { body: child, figure: child-idle, mark: in-4, walks: true, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e", shirt: "#d8782e", shoes: "#3a2a20" },
+      party: [[0, sway], [12, hop], [48, ring, 1], [96, pray], [105, go, hear, 0.8], [114, watch, harp], [123, go, in-4, 0.8], [138, watch, glass-l], [162, wave], [180, hop]] }
+    # the outer ring: people the children met in the eight lessons: Rome, Constantinople, Kent, Moravia, Kyiv, Assisi
+    rome: { body: man-beard, figure: joseph-idle, mark: out-1, walks: true, recolor: { "#b8863b": "#8a3a5a", "#3f6b4a": "#e8dcc0" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" },
+      party: [[0, clap], [24, step], [48, ring, -1], [96, pray], [108, sway], [126, clap], [138, watch, glass-r], [162, sway]] }
+    constantinople: { stars: 2, body: woman, figure: woman-veil-idle, mark: out-2, walks: true, recolor: { "#f4efe6": "#3f8a8a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#e8dcc0", belt: "#e2b444", shoes: "#5a4030" },
+      party: [[0, clap], [24, sway], [48, ring, -1], [96, pray], [108, step], [126, clap], [138, watch, glass-r], [162, sway]] }
+    moravia: { body: man-beard, figure: man-beard-idle, mark: out-3, walks: true, poses: { sheet: man-beard-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#e0b48c", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" },
+      party: [[0, step], [24, clap], [48, ring, -1], [96, pray], [108, clap], [126, clap], [138, watch, glass-r], [162, sway]] }
+    kyiv-w: { stars: 3, body: woman, figure: woman-veil-idle, mark: out-4, walks: true, recolor: { "#f4efe6": "#d8a05a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#a84a3a", belt: "#3a2a20", shoes: "#5a4030" },
+      party: [[0, sway], [24, clap], [48, ring, -1], [96, pray], [108, sway], [126, clap], [138, watch, glass-r], [162, sway]] }
+    mason: { stars: 2, body: man, figure: man-idle, mark: out-5, walks: true, poses: { sheet: man-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", shirt: "#d8a040", belt: "#5a3020", shoes: "#5a4030" },
+      party: [[0, sway], [24, clap], [48, ring, -1], [96, pray], [108, sway], [126, clap], [138, watch, glass-l], [162, sway]] }
+    assisi: { body: woman, figure: woman-idle, mark: out-6, walks: true, poses: { sheet: woman-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", dress: "#8a4a7a", belt: "#3a2820", shoes: "#2e2420" },
+      party: [[0, sway], [24, sway], [48, ring, -1], [96, pray], [108, clap], [126, clap], [138, watch, glass-l], [162, sway]] }
+    kent: { stars: 3, body: man-beard, figure: joseph-idle, mark: out-7, walks: true, recolor: { "#b8863b": "#3f6a9a", "#3f6b4a": "#f0e6d0" }, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a" },
+      party: [[0, hop], [24, clap], [48, ring, -1], [96, pray], [108, step, b], [126, clap], [138, watch, glass-l], [162, sway]] }
+    kyiv-m: { body: man-beard, figure: man-beard-idle, mark: out-8, walks: true, poses: { sheet: man-beard-poses }, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", shirt: "#c8553a", belt: "#e2b444", shoes: "#5a4030" },
+      party: [[0, clap], [24, step], [48, ring, -1], [96, pray], [108, sway], [126, clap], [138, watch, glass-l], [162, sway]] }
+    # the band: the monk from Ireland with a harp, a boy with a tin whistle, a drummer from Moravia
+    harper: { body: man, figure: monk-white-idle, mark: harp, plays: saxon-harp, hold: hold-out, recolor: { "#efefea": "#e2d2ac", "#1c1c22": "#cbb88e", "#111111": "#7a5232" }, look: { eyes: "#2a1a10", hair: "#b8562a", skin: "#f4ccaa" },
+      party: [[0, play]] }
+    whistler: { body: child, figure: child-idle, mark: whistle, plays: tin-whistle, hold: hold-close, poses: { sheet: child-poses }, recolor: { "#3399cc": skin }, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#4a8a5a", shoes: "#3a2a20" },
+      party: [[0, play]] }
+    drummer: { stars: 2, body: woman, figure: woman-idle, mark: drum, plays: bodhran, hold: hold-close, poses: { sheet: woman-poses }, recolor: { "#3399cc": skin }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", dress: "#3f6a8a", belt: "#e2b444", shoes: "#3a2a20" },
+      party: [[0, play]] }
+    # behind the band: a messenger of Prince Vladimir, a student of Cyril and Methodius
+    envoy: { stars: 2, body: man-beard, figure: kyiv-envoy-idle, mark: envoy, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a" },
+      party: [[0, sway], [48, watch, host], [96, pray], [108, sway], [138, look], [174, sway]] }
+    student: { stars: 3, body: man-beard, figure: monk-orthodox-skufia-idle, mark: slav, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" },
+      party: [[0, sway], [48, watch, host], [96, pray], [108, sway], [138, look], [174, sway]] }
+    # by the tables: a bishop from the East, King Ethelbert of Kent, a sister, a friar with Brother Wolf
+    bishop: { stars: 2, body: man-beard, figure: early-bishop-old-idle, mark: bishop, recolor: { "#f4f1e8": "#a4aab4", "#e8e5de": "#989ea8" }, look: { eyes: "#2a1a10", hair: "#b8b0a4", skin: "#a8703e", chasuble: "#3f7a6a" },
+      party: [[0, sway], [48, watch, host], [96, pray], [108, sway], [138, look], [174, sway]] }
+    king: { stars: 3, body: man-beard, figure: king-ethelbert-idle, mark: king, recolor: { "#e0b84a": "#e9ba42" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" },
+      party: [[0, sway], [48, watch, host], [96, pray], [108, sway], [138, look], [174, sway]] }
+    nun: { stars: 2, body: woman, figure: nun-idle, mark: nun, walks: true, look: { eyes: "#2a1a10", skin: "#8a5638" },
+      party: [[0, sway], [48, watch, host], [96, pray], [108, clap], [138, look], [174, sway]] }
+    friar: { body: man, figure: monk-brown-idle, mark: friar, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" },
+      party: [[0, sway], [48, watch, host], [96, pray], [108, sway], [138, look], [174, sway]] }
+
+sections:
+  - id: welcome
+    say: >-
+      You finished The Middle Ages! We are so happy! Now you can tell your family about the monks, the friars, and all the saints. Come and celebrate with us!
+    cues:
+      - { at: 0, camera: grandpa }
+  - id: party
+    loop: { song: be-thou-my-vision-irish, bpm: 116, beats: 192 }
+    cues:
+      - { at: 0, camera: wide, ease: 9 }
+      - { at: 24, camera: music, ease: 9 }
+      - { at: 41, camera: table, ease: 9 }
+      - { at: 57, camera: end, ease: 10 }   # with 3 stars the evening and the windows, else Grandpa
+      - { at: 90, camera: grandpa, ease: 8.5 }   # back to him: the next round starts here, without a jump

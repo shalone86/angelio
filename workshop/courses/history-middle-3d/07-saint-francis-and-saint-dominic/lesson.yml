@@ -1,0 +1,358 @@
+# The Middle Ages, lesson 7 (Dec 2026). Home base is Grandpa's study. It cuts away to Assisi, the ruined chapel of San Damiano, the gate of Gubbio, a square in Palencia, a road through the vineyards, a market in Rome, Dominic's little room, and a parish kitchen today. Computer voices.
+title: "Saint Francis and Saint Dominic"
+slug: saint-francis-and-saint-dominic
+status: draft
+course: history-middle-3d
+number: 7
+excerpt: >-
+  Francis gave away everything he had, and Dominic sold his books to feed the hungry. Two friends who started two families of friars. For kids.
+watch_id: history-francis-dominic-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars]
+kicker: The Middle Ages · Lesson 7
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Assisi: Uhseesee, "1181": eleven eighty one, "1205": twelve oh five, "1217": twelve seventeen, "1221": twelve twenty one }
+  cast:
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+    dominic: { speaker: "qwen:saint-andrew", speed: 0.92 }
+    francis: { speaker: "qwen:saint-lawrence", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#0f5a63", "#2f9c98", "#ffe2a0"]
+  lead: "Saints"
+  title: "Francis and Dominic"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: assisi-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: saint-francis-idle, size: 1.6, pos: [-0.85, -0.12, 0.1], face: 0.3, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { kit: thumb-halo, v: 0.2, pos: [-0.85, -0.12, 0.1], face: 0.1 }
+    - { figure: monk-white-idle, size: 1.6, pos: [0.85, -0.12, 0.1], face: -0.3, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { kit: thumb-halo, v: 0.2, pos: [0.85, -0.12, 0.1], face: -0.1 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", dress: "#e0a030", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a", shirt: "#4a7ab8", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#4f9a6a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Brothers" }
+  away:
+    assisi:
+      set: francis-town
+      cast:
+        francis-a: { body: man, figure: man-idle, mark: francis, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878", shirt: "#c02c4a", belt: "#e6b03a", shoes: "#6a35b0" } }
+        town-1: { body: man, figure: man-idle, mark: c1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#4f7a4a", belt: "#5a3020", shoes: "#5a4030" } }
+        town-2: { body: woman, figure: woman-veil-idle, mark: c2, recolor: { "#f4efe6": "#e8c878" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#3f6a8a", belt: "#3a2a20", shoes: "#5a4030" } }
+        town-3: { body: old-man, figure: old-man-idle, mark: c3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", shirt: "#7a5a4a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        town-4: { body: child, figure: child-idle, mark: c4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#c8803a", shoes: "#3a2a20" } }
+        town-5: { body: woman, figure: woman-idle, mark: clare, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", dress: "#8a4a7a", belt: "#3a2820", shoes: "#2e2420" } }
+    chapel:
+      set: damiano-ruin
+      cast:
+        francis-c: { body: man, figure: man-idle, mark: francis, walks: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878", shirt: "#c02c4a", belt: "#e6b03a", shoes: "#6a35b0" } }
+    give:
+      set: francis-town
+      cast:
+        francis-g: { body: man, figure: saint-francis-idle, mark: francis, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878" } }
+        friar-1: { body: man, figure: monk-brown-idle, mark: clare, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        friar-2: { body: man, figure: monk-brown-idle, mark: c2, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
+        town-6: { body: woman, figure: woman-veil-idle, mark: c1, recolor: { "#f4efe6": "#e8dcc0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#a85a3a", belt: "#3a2a20", shoes: "#5a4030" } }
+        town-7: { body: child, figure: child-idle, mark: c3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878", shirt: "#4f8a9a", shoes: "#3a2a20" } }
+        town-8: { body: man-beard, figure: man-beard-idle, mark: c4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", shirt: "#6a5a7a", belt: "#5a3020", shoes: "#5a4030" } }
+    gubbio:
+      set: gubbio-gate
+      cast:
+        francis-w: { body: man, figure: saint-francis-idle, mark: francis, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878" } }
+        gub-1: { body: man-beard, figure: man-beard-idle, mark: g1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" } }
+        gub-2: { body: woman, figure: woman-veil-idle, mark: g2, recolor: { "#f4efe6": "#e8dcc0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#a84a3a", belt: "#3a2a20", shoes: "#5a4030" } }
+        gub-3: { body: child-girl, figure: child-girl-idle, mark: g3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a", dress: "#d8973a", shoes: "#3a2a20" } }
+        gub-4: { body: old-man, figure: old-man-idle, mark: g4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", shirt: "#7a6a4a", belt: "#4a3a2a", shoes: "#5a4030" } }
+      props:
+        wolf: { kit: brother-wolf, mark: wolf }
+    spain:
+      set: palencia-square
+      cast:
+        dominic-s: { body: man, figure: monk-white-idle, mark: dominic, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        buyer: { body: man-beard, figure: man-beard-idle, mark: buyer, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", shirt: "#7a3a6a", belt: "#e2b444", shoes: "#5a4030" } }
+        poor-1: { body: woman, figure: woman-veil-idle, mark: p1, recolor: { "#f4efe6": "#d8c090" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#7a8a6a", belt: "#3a2a20", shoes: "#5a4030" } }
+        poor-2: { body: child, figure: child-idle, mark: p2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", shirt: "#a8804a", shoes: "#3a2a20" } }
+        poor-3: { body: old-man, figure: old-man-idle, mark: p3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#d8a878", shirt: "#8a7a5a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        poor-4: { body: child-girl, figure: child-girl-idle, mark: p4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878", dress: "#a86a5a", shoes: "#3a2a20" } }
+    road:
+      set: vineyard-road
+      cast:
+        dominic-r: { body: man, figure: monk-white-idle, mark: dominic, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        pre-1: { body: man, figure: monk-white-idle, mark: friar, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        far-1: { body: man-beard, figure: man-beard-idle, mark: r1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a", shirt: "#4f7a5a", belt: "#5a3020", shoes: "#5a4030" } }
+        far-2: { body: woman, figure: woman-veil-idle, mark: r2, recolor: { "#f4efe6": "#e8b8a0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#5a6a9a", belt: "#3a2a20", shoes: "#5a4030" } }
+        far-3: { body: child, figure: child-idle, mark: r3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#c8583a", shoes: "#3a2a20" } }
+        far-4: { body: woman, figure: woman-idle, mark: r4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", dress: "#8a4a6a", belt: "#3a2820", shoes: "#2e2420" } }
+    rome:
+      set: friars-rome
+      cast:
+        francis-m: { body: man, figure: saint-francis-idle, mark: francis, walks: true, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#d8a878" } }
+        dominic-m: { body: man, figure: monk-white-idle, mark: dominic, walks: true, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        friar-3: { body: man, figure: monk-brown-idle, mark: f1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        pre-2: { body: man, figure: monk-white-idle, mark: f2, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#e0b48c" } }
+        rom-1: { body: woman, figure: woman-veil-idle, mark: w1, recolor: { "#f4efe6": "#e8c8a0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#3f7a8a", belt: "#3a2a20", shoes: "#5a4030" } }
+        rom-2: { body: man-beard, figure: man-beard-idle, mark: w3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e", shirt: "#a8683a", belt: "#5a3020", shoes: "#5a4030" } }
+    cell:
+      set: dominic-cell
+      cast:
+        dominic-c: { body: man, figure: monk-white-lying, mark: bed, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        pre-3: { body: man, figure: monk-white-idle, mark: sit, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        pre-4: { body: man, figure: monk-white-idle, mark: stand, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#e0b48c" } }
+    today:
+      set: friars-kitchen
+      cast:
+        friar-4: { body: man, figure: monk-brown-idle, mark: cook, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        pre-5: { body: man, figure: monk-white-idle, mark: serve, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+        fam-1: { body: woman, figure: woman-idle, mark: g1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#3f8a7a", belt: "#3a2820", shoes: "#2e2420" } }
+        fam-2: { body: child, figure: child-idle, mark: g2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#e0a83a", shoes: "#3a2a20" } }
+        fam-3: { body: old-man, figure: old-man-idle, mark: g3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", shirt: "#5a6a8a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        fam-4: { body: child-girl, figure: child-girl-idle, mark: g4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#a85a8a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Today we meet two saints, Francis and Dominic. Francis was born around the year 1181, in a town called Assisi. His father sold beautiful cloth, so Francis wore the finest clothes. And he loved songs and parties! But one day, around 1205, he went into a little old church. Its walls were falling down. Francis prayed there, in front of the cross. And he heard the voice of Jesus.
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Today we, camera: talk, grandpa: stand, kid: stand }
+      - { at: Francis was born, go: assisi, camera: wide, town-1: hands-back }
+      - { at: And he loved, francis-a: hold-wide, town-4: wave }
+      - { at: But one day, go: chapel, camera: wide }
+      - { at: Francis prayed, francis-c: { pose: pray-standing, head: up } }
+
+  - id: quote-1
+    say: "Go, Francis, and repair my house, which as you see is falling into ruin."
+    voices: { "Go, Francis": jesus }
+    quote: { cite: "Jesus, to Saint Francis", highlight: "repair my house" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      To repair something means to fix it. So Francis carried stones, and he fixed the walls himself! But later, he understood something more. God's house is made of people, too!
+    cues:
+      - { at: 0, camera: wide, ease: 4, francis-c: { pose: stand, head: ahead } }
+      - { at: So Francis carried, francis-c: { pose: hold-out, walk: stone }, holds: { stone: francis-c }, light: walls.mend }
+
+  - id: fix-q
+    say: "What did Francis fix first? A fishing boat, a little old church, or a castle?"
+    ask:
+      choose:
+        - { text: "A fishing boat", say: "A fishing boat" }
+        - { text: "A little old church", say: "a little old church" }
+        - { text: "A castle", say: "a castle" }
+      answer: 2
+      recap: { say: "What did Francis fix first? A fishing boat, a little old church, or a castle?", q: "What did Francis fix first?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+      - { at: 0.1, holds: { stone: none } }
+
+  - id: lead-2
+    say: >-
+      A little old church! Then Francis gave away everything he had. He put on a plain brown robe, and he tied it with a rope. And he was so happy! Soon, other men came to live like him. We call them friars. That word means brothers. Francis even called the sun his brother! And in a town called Gubbio, everybody was afraid of a hungry wolf. But Francis called him Brother Wolf. He praised God for every creature. He prayed,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Then Francis, go: give, camera: wide, francis-g: hands-back }
+      - { at: And he was, francis-g: hands-up }
+      - { at: Soon other, francis-g: stand, friar-1: hands-up }
+      - { at: Francis even, francis-g: { pose: hands-up, head: up } }
+      - { at: And in a, go: gubbio, camera: wide, gub-1: hands-back, gub-3: { eyes: wide } }
+      - { at: But Francis, francis-w: hold-out }
+      - { at: He praised, francis-w: pray-standing }
+
+  - id: quote-2
+    say: "May you be praised, O Lord, in all your creatures"
+    voices: { "May you be praised": francis }
+    quote: { cite: "Saint Francis, in the Catechism 344", highlight: "all your creatures" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: wolf-tap
+    say: >-
+      Francis told the people that the wolf was only hungry. So let's feed him! Tap Brother Wolf!
+    ask:
+      tap: wolf.wolf
+      then: { light: wolf.eat }
+      q: Tap Brother Wolf to feed him!
+      hint: 4
+      auto: 1.6
+      hold: 3
+      recap:
+        say: "What did Francis call the wolf? Mister Teeth, Big Bad Wolf, or Brother Wolf?"
+        q: "What did Francis call the wolf?"
+        choose:
+          - { text: "Mister Teeth", say: "Mister Teeth" }
+          - { text: "Big Bad Wolf", say: "Big Bad Wolf" }
+          - { text: "Brother Wolf", say: "Brother Wolf" }
+        answer: 3
+        cues: [{ at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }]
+    cues:
+      - { at: 0, camera: wolf, ease: 3, francis-w: stand, gub-3: { eyes: normal } }
+
+  - id: lead-3
+    say: >-
+      Good boy, Brother Wolf! Now, far away in Spain, there was a man named Dominic. He loved to study. But the people in his city had nothing to eat! Dominic had some wonderful books. Books were written by hand back then, and they cost a lot! But Dominic sold his books, to buy food for the hungry! Later, he met many people who didn't know the truth about Jesus. So he walked to many towns, and he taught them. The Bible says,
+    cues:
+      - { at: 0, camera: wolf, francis-w: hold-out }
+      - { at: Now far away, go: spain, camera: wide, dominic-s: hold-out, holds: { book: dominic-s }, poor-1: hands-back }
+      - { at: But the people, poor-2: { eyes: sad }, poor-3: hands-back }
+      - { at: But Dominic sold, dominic-s: hold-out, buyer: hold-out, holds: { book: buyer, bread: dominic-s }, poor-2: { eyes: normal } }
+      - { at: Later he met, go: road, camera: wide, dominic-r: hold-out, far-2: hands-back }
+
+  - id: quote-3
+    say: "how are they to hear without a preacher?"
+    quote: { cite: "Romans 10:14", highlight: "without a preacher" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      A preacher tells people about God. So Dominic started a family of preachers. They study, they pray, and they teach!
+    cues:
+      - { at: 0, camera: wide, ease: 4, dominic-r: hold-out }
+      - { at: They study, pre-1: pray-standing }
+
+  - id: books-q
+    say: "What did Dominic sell to feed hungry people? His books, his donkey, or his shoes?"
+    ask:
+      choose:
+        - { text: "His books", say: "His books" }
+        - { text: "His donkey", say: "his donkey" }
+        - { text: "His shoes", say: "his shoes" }
+      answer: 1
+      recap: { say: "What did Dominic sell to feed hungry people? His books, his donkey, or his shoes?", q: "What did Dominic sell to feed hungry people?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+      - { at: 0.1, holds: { book: none, bread: none } }
+
+  - id: lead-4
+    say: >-
+      His books! Then, around the year 1217, Francis met Dominic in Rome. The old stories say that they hugged like brothers! Both had given up everything to follow Jesus. In 1221, Dominic got very sick. He was dying, and his friars were sad. But Dominic told them,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Then around, go: rome, camera: wide }
+      - { at: The old stories, francis-m: { walk: fr-hug, pose: hold-out }, dominic-m: { walk: dom-hug, pose: hold-out } }
+      - { at: Both had, francis-m: stand, dominic-m: stand }
+      - { at: In 1221, go: cell, camera: wide, pre-3: { eyes: sad }, pre-4: { eyes: sad, pose: pray-standing } }
+
+  - id: quote-4
+    say: "Do not weep, for I shall be more useful to you after my death"
+    voices: { "Do not weep": dominic }
+    quote: { cite: "Saint Dominic, in the Catechism 956", highlight: "more useful to you" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      He knew that he would pray for them in heaven. And the saints still pray for us today! The friars of Francis and Dominic are still here, too. They teach, and they feed the hungry, all over the world.
+    cues:
+      - { at: 0, camera: wide, ease: 4, pre-3: { eyes: normal, pose: pray-standing }, pre-4: { eyes: normal } }
+      - { at: The friars of, go: today, camera: wide, friar-4: hold-out }
+      - { at: They teach, pre-5: hold-out, fam-2: wave }
+
+  - id: true-q
+    say: "True or false? The saints in heaven still pray for us."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn from Francis and Dominic? Which sentence goes on the board? Only rich people can help. Keep the best things for yourself. Or, we can give what we have to God?
+    ask:
+      choose:
+        - { text: "Only rich people can help.", say: "Only rich people can help" }
+        - { text: "Keep the best things for yourself.", say: "Keep the best things for yourself" }
+        - { text: "We can give what we have to God.", say: "we can give what we have to God" }
+      answer: 3
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Keep the, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, find something good of yours, and give it to somebody who needs it. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: cef, label: "Catholic Encyclopedia: Saint Francis of Assisi", url: "https://www.newadvent.org/cathen/06221a.htm" }
+  - { id: ced, label: "Catholic Encyclopedia: Saint Dominic", url: "https://www.newadvent.org/cathen/05106a.htm" }
+  - { id: ccc, label: "Catechism of the Catholic Church 344 (Saint Francis's Canticle of the Creatures)", url: "https://www.vatican.va/archive/ENG0015/__P1A.HTM" }
+  - { id: ccp, label: "Catechism of the Catholic Church 875 (Romans 10:14)", url: "https://www.vatican.va/archive/ENG0015/__P2A.HTM" }
+  - { id: ccs, label: "Catechism of the Catholic Church 956 (the saints pray for us)", url: "https://www.vatican.va/archive/ENG0015/__P2B.HTM" }
+
+claims:
+  - says: "Francis was a rich cloth merchant's son who loved fine clothes. In the ruined chapel of San Damiano he heard Jesus tell him to repair his house, and he repaired the chapel with his own hands."
+    in: [lead-1, quote-1, explain-1, fix-q]
+    quotes:
+      - { from: cef, cite: "Catholic Encyclopedia", text: "delighted in fine clothes and showy display" }
+      - { from: cef, cite: "Catholic Encyclopedia", text: "Go, Francis, and repair my house" }
+      - { from: cef, cite: "Catholic Encyclopedia", text: "begging stones for the restoration of St. Damian's" }
+    note: "He first took the words to mean the chapel itself. That the Church is God's house made of people: Catechism 756. He was born in 1181 or 1182, and heard the voice around 1205 or 1206."
+  - says: "He gave up everything, wore a rough robe tied with a rope, others joined him, he called the wolf of Gubbio Brother Wolf, and he praised God for all creatures."
+    in: [lead-2, quote-2, wolf-tap]
+    quotes:
+      - { from: cef, cite: "Catholic Encyclopedia", text: "tied it round him with a knotted rope" }
+      - { from: cef, cite: "Catholic Encyclopedia", text: "to feed the fierce wolf that had ravished their flocks" }
+      - { from: ccc, cite: "Catechism 344", text: "May you be praised, O Lord, in all your creatures, especially brother sun" }
+    note: "Friar comes from the Latin word for brother, frater. The canticle is from about 1225."
+  - says: "Dominic sold his books, with his own notes in them, to feed the starving poor of Palencia, then preached from town to town and founded the Order of Preachers."
+    in: [lead-3, quote-3, explain-3, books-q]
+    quotes:
+      - { from: ced, cite: "Catholic Encyclopedia", text: "to relieve the starving poor of Palencia" }
+      - { from: ced, cite: "Catholic Encyclopedia", text: "Founder of the Order of Preachers" }
+      - { from: ccp, cite: "Romans 10:14, in the Catechism 875", text: "how are they to hear without a preacher?" }
+  - says: "Francis and Dominic met in Rome. Dominic died in 1221 after an illness, and told his brothers he would help them more after his death. The saints in heaven pray for us."
+    in: [lead-4, quote-4, explain-4, true-q, teach, goodbye]
+    quotes:
+      - { from: cef, cite: "Catholic Encyclopedia", text: "memorable meeting with St. Dominic" }
+      - { from: ced, cite: "Catholic Encyclopedia", text: "He died after three weeks of sickness" }
+      - { from: ccs, cite: "Catechism 956", text: "Do not weep, for I shall be more useful to you after my death" }
+      - { from: ccs, cite: "Catechism 956", text: "do not cease to intercede with the Father for us" }
+    note: "The meeting was in 1217 or 1218. That they hugged is an old story of both families, so the lesson says so. Francis died in 1226, about 45 years old."

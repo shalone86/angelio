@@ -319,10 +319,15 @@
   // older lesson changes. Bright bands slide over them as they turn, bob or walk, and each block tips the light a little
   // differently, like hammered plate. [shine 0…1]; dark iron (mail) shines least.
   const METALS = { "#c3cbd6": 1, "#a8b2bf": 0.9, "#8a94a2": 0.75, "#6f7885": 0.45, "#cf9752": 0.95, "#ad7b3b": 0.8, "#e9ba42": 1, "#c8992d": 0.85 };
-  const shineOf = (c) => METALS[String(c).toLowerCase().slice(0, 7)] || 0;
+  // Silk (his ask, Dec 26, 2026: Francis's rich clothes, "maybe like holographic"): cloth in one of these colors shimmers, and
+  // colors slide over it like the holographic cards. 2 and up in the same block attribute. Nothing else may use these colors.
+  const SILKS = { "#c02c4a": 3, "#6a35b0": 3, "#1f7fa8": 3, "#e6b03a": 2.7 };
+  const CLOCK = { value: 0 };                                                               // the idle time, for silk and clouds
+  const shineOf = (c) => { const k = String(c).toLowerCase().slice(0, 7); return METALS[k] || SILKS[k] || 0; };
   function metalMat(THREE, params) {
     const mat = new THREE.MeshLambertMaterial(params);
     mat.onBeforeCompile = (sh) => {
+      sh.uniforms.silkT = CLOCK;
       sh.vertexShader = "attribute vec4 metal;\nvarying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.vertexShader.replace("#include <fog_vertex>", `#include <fog_vertex>
         vMetal = metal; vMetalN = inverseTransformDirection(transformedNormal, viewMatrix);
         vec4 metalP = vec4(transformed, 1.0);
@@ -330,8 +335,19 @@
           metalP = instanceMatrix * metalP;
         #endif
         vMetalP = (modelMatrix * metalP).xyz;`);
-      sh.fragmentShader = "varying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.fragmentShader.replace("#include <tonemapping_fragment>", `
-        if (vMetal.x > 0.01) {
+      sh.fragmentShader = "uniform float silkT;\nvarying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.fragmentShader.replace("#include <tonemapping_fragment>", `
+        if (vMetal.x > 1.5) {
+          vec3 mN = normalize(normalize(vMetalN) + vMetal.yzw * 0.1), mV = normalize(cameraPosition - vMetalP);
+          float mA = 1.0 - max(dot(mN, mV), 0.0), mE = dot(vMetalP, vec3(1.9, 2.6, 1.2)) + mA * 1.6 + silkT * 0.22 + vMetal.y * 0.09;
+          vec3 mC = max(diffuseColor.rgb, vec3(0.02)), mLit = gl_FragColor.rgb;
+          float mShade = clamp(dot(mLit, vec3(0.34)) / dot(mC, vec3(0.34)), 0.0, 1.2);
+          vec3 mHue = 0.5 + 0.5 * cos(6.28318 * (mE * 0.55 + vec3(0.0, 0.36, 0.68)));      // the colors that slide over it
+          float mBand = 0.5 + 0.5 * cos(6.28318 * mE * 0.55), mStreak = pow(max(0.0, cos(3.14159 * (mE * 0.8 - silkT * 0.12))), 22.0);
+          float mSpark = pow(max(0.0, sin(silkT * 1.7 + vMetal.w * 21.0)), 40.0) * step(0.35, vMetal.z);
+          float mHow = vMetal.x - 2.0;
+          vec3 mOut = mix(mLit, (mC * 0.8 + mHue * 0.42) * mShade, 0.72 * mHow) + mShade * mHow * (vec3(1.0, 0.93, 0.86) * (0.3 * mStreak + 0.35 * mSpark) + mHue * 0.1 * mBand);
+          gl_FragColor.rgb = mix(mOut, 1.0 - exp(-mOut * 1.9), 0.3);
+        } else if (vMetal.x > 0.01) {
           vec3 mN = normalize(normalize(vMetalN) + vMetal.yzw * 0.16), mV = normalize(cameraPosition - vMetalP), mR = reflect(-mV, mN);
           float mE = mR.x * 1.35 + mR.y * 0.75 + dot(vMetalP, vec3(1.1, 0.8, 0.5));
           float mBand = smoothstep(-0.35, 0.95, cos(mE * 3.14159));                       // the soft light and dark of a room
@@ -359,6 +375,54 @@
     mesh.geometry = mesh.geometry.clone(); mesh.geometry.setAttribute("metal", new THREE.InstancedBufferAttribute(a, 4));
     mesh.material = metalMat(THREE, { color: 0xffffff, ...params });
     return mesh;
+  }
+
+  // ───────── clouds float across, in every lesson (his note, Dec 26, 2026) ─────────
+  // Finds a place's clouds (pale, wider than high, up in the sky, throwing no shadow) and lets each float slowly to the right;
+  // past the edge of the view it comes back on the left. `userData.cloud`: true for one it misses, false for a pale thing that is not a cloud.
+  function floatClouds(THREE, scene, set) {
+    if (!scene.updateMatrixWorld || !THREE.Box3) return [];
+    scene.updateMatrixWorld(true); const found = [], v = new THREE.Vector3(), m4 = new THREE.Matrix4();
+    scene.traverse((o) => {
+      if (!o.isMesh || o.userData.cloud === false || !o.material || (o.material.transparent && o.material.opacity < 0.05) || Array.isArray(o.material) || o.material.isShaderMaterial || !o.geometry?.attributes?.position) return;
+      const sure = o.userData.cloud === true; if (!sure && (o.castShadow || !o.material.isMeshLambertMaterial && !o.material.isMeshBasicMaterial)) return;
+      const P = o.geometry.attributes.position, inst = o.isInstancedMesh, n = inst ? o.count : P.count; if (n < 24 || n > 400000) return;
+      const C = inst ? o.instanceColor : o.geometry.attributes.color, base = o.material.color, X = new Float32Array(n * 3); let low = Infinity, pale = 0, seen = 0;
+      for (let i = 0; i < n; i++) { if (inst) { o.getMatrixAt(i, m4); v.setFromMatrixPosition(m4); } else v.fromBufferAttribute(P, i); v.applyMatrix4(o.matrixWorld); X[i * 3] = v.x; X[i * 3 + 1] = v.y; X[i * 3 + 2] = v.z; low = Math.min(low, v.y); }
+      if (!sure && low < 3.5) return;
+      for (let i = 0; i < n; i += Math.max(1, n >> 8)) { const r = (C ? C.getX(i) : 1) * base.r, g = (C ? C.getY(i) : 1) * base.g, b = (C ? C.getZ(i) : 1) * base.b, hi = Math.max(r, g, b), lo = Math.min(r, g, b); seen++; if (hi > 0.7 && hi - lo < 0.24) pale++; }
+      const white = pale >= seen * 0.85;   // a cloud at sunset or by night has another color: then its shape and distance must be plain
+      // one number for each cloud of the mesh: blocks that touch are one cloud
+      const up = new Int32Array(n).map((_, i) => i), top = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }, join = (a, b) => { a = top(a); b = top(b); if (a !== b) up[a] = b; };
+      const G = 0.9, cells = new Map(); for (let i = 0; i < n; i++) { const k = `${Math.floor(X[i * 3] / G)},${Math.floor(X[i * 3 + 1] / G)},${Math.floor(X[i * 3 + 2] / G)}`; if (cells.has(k)) join(i, cells.get(k)); else cells.set(k, i); }
+      for (const [k, i] of cells) { const [a, b, c] = k.split(",").map(Number); for (const [p, q, r] of [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, -1, 0]]) { const j = cells.get(`${a + p},${b + q},${c + r}`); if (j !== undefined) join(i, j); } }
+      if (!inst) { const I = o.geometry.index; for (let i = 0; i < (I ? I.count : n) - 2; i += 3) { const a = I ? I.getX(i) : i, b = I ? I.getX(i + 1) : i + 1, c = I ? I.getX(i + 2) : i + 2; join(a, b); join(b, c); } }
+      const B = new Map(); for (let i = 0; i < n; i++) { const k = top(i), b = B.get(k) || [Infinity, -Infinity, Infinity, -Infinity, 0]; b[0] = Math.min(b[0], X[i * 3]); b[1] = Math.max(b[1], X[i * 3]); b[2] = Math.min(b[2], X[i * 3 + 1]); b[3] = Math.max(b[3], X[i * 3 + 1]); b[4] = X[i * 3 + 2]; B.set(k, b); }
+      const all = [...B.values()]; const shape = (b) => { const w = b[1] - b[0], h = b[3] - b[2], far = Math.hypot(b[4], (b[0] + b[1]) / 2); return h > (white ? 0.4 : 0.8) && w / h > 1.35 && w / h < (white ? 7.5 : 6) && (white ? far > 11 : far > 26 && b[2] > 6.4 && w > 4); };
+      if (!sure && (all.length > (white ? 30 : 14) || all.some((b) => b[1] - b[0] < 0.8) || all.filter(shape).length < all.length * 0.7)) return;
+      found.push({ o, n, inst, up: top, B, all, white });
+    });
+    if (!found.length) return found;
+    // how far the cameras of this place see to each side, at the clouds' depth
+    let W = 8; const shots = Object.values(set?.shots || {}).filter((s) => s?.pos && s?.look);
+    for (const { all } of found) for (const b of all) { const half = (b[1] - b[0]) / 2; W = Math.max(W, Math.abs(b[0] + half) + half + 1); for (const s of shots) { const dz = b[4] - s.pos[2], lz = s.look[2] - s.pos[2]; if (dz * lz <= 0) continue; W = Math.max(W, Math.min(60, Math.abs(s.pos[0] + ((s.look[0] - s.pos[0]) / lz) * dz) + Math.abs(dz) * 0.64 + half + 1)); } }
+    const few = found.reduce((n, f) => n + f.all.length, 0) <= 4;
+    found.forEach(({ o, n, inst, up, B }) => {
+      const a = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const id = up(i), b = B.get(id); a[i * 2] = (b[0] + b[1]) / 2; a[i * 2 + 1] = 0.4; }
+      o.geometry = o.geometry.clone(); o.geometry.setAttribute("cloud", inst ? new THREE.InstancedBufferAttribute(a, 2) : new THREE.BufferAttribute(a, 2));
+      const mat = o.material;   // not a copy: a place may still change its color as evening comes
+      mat.onBeforeCompile = (sh) => {
+        sh.uniforms.cloudT = CLOCK; sh.uniforms.cloudW = { value: W };
+        sh.vertexShader = "attribute vec2 cloud;\nuniform float cloudT;\nuniform float cloudW;\n" + sh.vertexShader.replace("#include <project_vertex>", `#include <project_vertex>
+          mvPosition.xyz += (viewMatrix * vec4(mod(cloud.x + cloudT * cloud.y + cloudW, 2.0 * cloudW) - cloudW - cloud.x, 0.0, 0.0, 0.0)).xyz;
+          gl_Position = projectionMatrix * mvPosition;
+          gl_Position.z = min(gl_Position.z, gl_Position.w * 0.99999);   // seen even past the end of the camera's reach`);
+      };
+      mat.customProgramCacheKey = () => "angelio-cloud"; o.frustumCulled = false;
+      // few clouds would leave the sky empty for a while: the same ones come again half the way behind, a little higher
+      if (!inst && few) { const m = new THREE.Mesh(o.geometry.clone(), mat), c = m.geometry.attributes.cloud; for (let i = 0; i < c.count; i++) c.setX(i, c.getX(i) + W); m.geometry.translate(W, 0, 0); m.position.y = 0.7; m.frustumCulled = false; m.renderOrder = o.renderOrder; m.userData.ignoreBounds = true; o.add(m); }
+    });
+    return found;
   }
 
   // ───────── 2. the kit: a voxel sculptor ─────────
@@ -514,6 +578,7 @@
       const sc = new THREE.Scene(); sc.background = new THREE.Color("#000000");
       away[name] = { scene: sc, set: SETS[a.set](THREE, sc, a), spec: a };
     }
+    const clouds = [[scene, set, lesson.stage.set], ...Object.values(away).map((a) => [a.scene, a.set, a.spec.set])].map(([sc, st, name]) => [name, floatClouds(THREE, sc, st)]);
     for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) sc.traverse((o) => { if (o.isLight && o.castShadow && o.shadow) softLight(o); });
     let active = scene;
     const glowMats = [];
@@ -849,6 +914,7 @@
         if (s.healAt != null || a.healing) (a.healing ??= healing(THREE, a, glow)).tick(s.healAt == null ? -1 : t - s.healAt);
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
+      CLOCK.value = idle % 3600;
       // glows always face the camera
       scene.traverse((o) => { if (o.userData.billboard) faceCam(o, scene); });
       if (set.tick) set.tick(t, idle, t, cast);
@@ -992,7 +1058,7 @@
       return [...found.values()];
     }
 
-    return { THREE, burning, get scene() { return active; }, home: scene, away, camera, timeline: tl, update, state, target, anchor, speaker, cast, props, glowMats, images, collisions };
+    return { THREE, burning, get scene() { return active; }, clouds, home: scene, away, camera, timeline: tl, update, state, target, anchor, speaker, cast, props, glowMats, images, collisions };
   }
 
   // ───────── 4. a stand-in person (until his <body>-poses.vox is loaded) ─────────
@@ -1076,13 +1142,14 @@
    *  null when his eyes can't be told apart (no eye color given, or it is used for much more than two eyes). */
   /** What hangs from the head below the neck: the two locks before the shoulders, long hair or a veil down the back. It turns with the
    *  head as one piece (his pick on the hair and veil page, Dec 25: the ends stayed on the body while the head turned). A block belongs
-   *  only when it has the color of the head right above it, so a sleeve held in front or a cape stays on the body. */
+   *  only when it has the color of the head right above it, so a sleeve held in front or a cape stays on the body. A gold hem right
+   *  under a lock goes with it (the Virgin Mary's veil: his note, Dec 26). */
   function hanging(head, body, neck, big, eyeCells, skinCols) {
     const low = (c) => String(c[3]).toLowerCase(), key = (x, y, z) => x + "," + y + "," + z, ex = eyeCells.map((c) => c[0]), cx = (Math.min(...ex) + Math.max(...ex)) / 2, front = Math.max(...eyeCells.map((c) => c[2]));
     const no = new Set([...skinCols, low(eyeCells[0]), HALO]), hair = (c) => !no.has(low(c)) && !shineOf(c);
-    const may = new Map(body.filter((c) => hair(c) && c[1] <= neck && c[1] > neck - 2 * big && ((c[2] > front - 0.1 && c[2] < front + 0.9 * big && Math.abs(c[0] - cx) > 1.6 * big && Math.abs(c[0] - cx) < 3.6 * big) || c[2] <= front - 2.9 * big)).map((c) => [key(c[0], c[1], c[2]), c]));
+    const hem = (c) => low(c) === HALO, may = new Map(body.filter((c) => (hair(c) || hem(c)) && c[1] <= neck && c[1] > neck - 2 * big && ((c[2] > front - 0.1 && c[2] < front + 0.9 * big && Math.abs(c[0] - cx) > 1.6 * big && Math.abs(c[0] - cx) < 3.6 * big) || c[2] <= front - 2.9 * big)).map((c) => [key(c[0], c[1], c[2]), c]));
     const got = new Set(), todo = head.filter(hair);
-    while (todo.length) { const c = todo.pop(); for (const [a, b, d] of [[1, 0, 0], [-1, 0, 0], [0, -1, 0], [0, 0, -1], [0, 0, 1], [0, -1, -1], [1, -1, 0], [-1, -1, 0]]) { const n = may.get(key(c[0] + a, c[1] + b, c[2] + d)); if (n && !got.has(n) && low(n) === low(c)) { got.add(n); todo.push(n); } } }
+    while (todo.length) { const c = todo.pop(); for (const [a, b, d] of [[1, 0, 0], [-1, 0, 0], [0, -1, 0], [0, 0, -1], [0, 0, 1], [0, -1, -1], [1, -1, 0], [-1, -1, 0]]) { const n = may.get(key(c[0] + a, c[1] + b, c[2] + d)); if (!n || got.has(n)) continue; if (low(n) === low(c)) { got.add(n); todo.push(n); } else if (hem(n) && a === 0 && b === -1 && d === 0) for (let m = n; m && hem(m); m = may.get(key(m[0], m[1] - 1, m[2]))) got.add(m); } }
     return got;
   }
   function splitHead(cells, eyes, big = 1, hair = null) {
@@ -1438,7 +1505,8 @@
           const k = sadNow ? 0.24 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.x = (e.x0 + 0.72 * e.w) * V; e.shine.position.y = (e.y0 + (sadNow ? 0.6 : 0.74) * e.h) * V;
         }
         const big = mode === "wide";
-        if (!!e.big !== big) { e.big = big; e.wide.visible = big; const k = big ? 0.42 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.y = (e.y0 + (big ? 1.02 : 0.74) * e.h) * V; }
+        if (!!e.big !== big) { e.big = big; e.wide.visible = big; e.shine.visible = !shut;   // a blink right then had hidden the shine, and nothing brought it back (his note on Saint Maximilian, Dec 26)
+          const k = big ? 0.42 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.y = (e.y0 + (big ? 1.02 : 0.74) * e.h) * V; }
         if (e.tear) { e.tear.visible = sadNow && !mad; if (sadNow && !mad) { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
       }
     }
@@ -2176,10 +2244,13 @@
     group.add(body); body.scale.setScalar(a.unit * size);
     // a rabbit's boxes name no parts: its back feet, front paws and ears are found by where they are
     const RABBIT = { back: [0, 0.7, -0.5], front: [0, 1.0, 1.1], ears: [0, 4.05, 0.85] };
+    // a goose, duck or hen: its two shins and feet are found the same way, and step in turn from the hip (his note, Dec 26: "the goose feet should actually move")
+    const shin = /^(duck|goose|chicken)/.test(id) ? a.boxes.find(([w, , , x, y]) => x < 0 && x > -0.9 && w < 0.6 && y < 0.4) : null;
+    if (shin) { const [, h, , x, y, z] = shin; RABBIT.leg0 = [x, y + h + 0.3, z]; RABBIT.leg1 = [-x, y + h + 0.3, z]; }
     for (const [w, h, d, x, y, z, col, glow, named] of a.boxes) {
       const m = new THREE.Mesh(unitBox, mat(col, glow)); m.scale.set(w, h, d); m.castShadow = a.move !== "fly";
-      const part = named || (a.move === "hop" ? (y === 0 ? (z < 0 ? "back" : "front") : y >= 4 ? "ears" : null) : null);
-      const piv = part && (a.parts[part] || RABBIT[part]);
+      const part = named || (a.move === "hop" ? (y === 0 ? (z < 0 ? "back" : "front") : y >= 4 ? "ears" : null) : shin && y < 0.4 && Math.abs(x) < 0.9 && x !== 0 ? (x < 0 ? "leg0" : "leg1") : null);
+      const piv = part && (a.parts?.[part] || RABBIT[part]);
       if (piv) {
         if (!parts[part]) { parts[part] = new THREE.Group(); parts[part].position.set(...piv); body.add(parts[part]); }
         m.position.set(x - piv[0], y + h / 2 - piv[1], z - piv[2]); parts[part].add(m);
@@ -2252,7 +2323,8 @@
           if (P.front) P.front.rotation.x = 0.75 * (ease(0.14, 0.28) - ease(0.32, 0.46)) - 0.55 * (ease(0.34, 0.5) - ease(0.6, 0.7));   // tucked, then reaching
           if (P.ears) P.ears.rotation.x = -0.5 * (ease(0.14, 0.34) - ease(0.56, 0.74)) + 0.16 * (ease(0.64, 0.74) - ease(0.78, 0.95));  // blown back, then a flop
         } else {
-          const w = Math.sin(idle * 9); stepLegs(P, w * 0.5);
+          const bird = /^(duck|goose|chicken)/.test(c.is), w = Math.sin(idle * (bird ? 7 : 9)); stepLegs(P, w * 0.5);
+          if (bird) { for (const [q, k] of [["leg0", Math.cos(idle * 7)], ["leg1", -Math.cos(idle * 7)]]) if (P[q]) P[q].position.y = P[q].userData.y ??= P[q].position.y, P[q].position.y = P[q].userData.y + Math.max(0, -k) * 0.35; c.body.rotation.z = w * 0.07; }   // the foot that comes forward is lifted, and it waddles
           if (P.tail) P.tail.rotation.x = -0.15 + Math.sin(idle * 2.3) * 0.2;
           c.body.position.y = Math.abs(w) * 0.008;
         }
@@ -2579,5 +2651,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal };
 })(typeof window !== "undefined" ? window : globalThis);

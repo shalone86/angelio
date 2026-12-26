@@ -39,9 +39,9 @@ The home row stays one long row in order. The Saints page has three sections, ea
 
 Course `workshop/courses/saints-world-3d` (watch id `saints-of-the-world`; one violet and peach sky for every thumbnail). Kit `whole-world.js`: the chapel with the two crowns, the print shop (tap the press), the camp yard, the cell, the church with the icon of the cross (tap: a spark flies), three monks who kneel, the cloth shop in Vilnius, the bishop's yard, a village in Darfur (day to night, moon and stars), a canal in Venice, the convent door at Schio (tap to open).
 Figures: `saint-josaphat-idle`, `camp-man-idle`, `camp-man-beard-idle`, `sister-black-idle` (any skin), `monk-orthodox-skufia-kneel`. Icon: `icon-saint-josaphat`.
-- Told gently: nobody is hurt on screen. Maximilian "prayed, sang and went home to Jesus". Josaphat's crowd is "some people", no Church is named.
+- Told gently: nobody is hurt on screen. Maximilian's lesson names World War Two, the Nazis and Auschwitz, and says he was killed with poison (his notes). Josaphat's crowd is "some people", no Church is named.
 - Not used, no good source: Maximilian sharing his bread in the camp.
-- Status: Josaphat and Josephine Bakhita approved Dec 26, 2026; Maximilian is a draft.
+- Status: all three approved Dec 26, 2026. Next: Mariam Baouardy, Carlo Acutis, Charbel.
 
 ## Sources in "Read the words" (his idea, Dec 26, 2026)
 
@@ -70,7 +70,7 @@ Lessons: `workshop/courses/saints-knights-3d/04…06`. Kit: `workshop/three/kits
 
 **New:** kit `knights-friars` (sets `assisi-square`, `portiuncula`, `damiano-garden`, `damiano-night`, `clare-today`, `kyiv-cave`, `caves-yard` with `feast: true`, `kyiv-road`, `wartburg-road`, `elizabeth-church`, `elizabeth-hospital`, `elizabeth-today`; props `assisi-house`, `rus-cart`, `wood-pile`, `hand-mill`, `flour-sack`, `wartburg-castle`, `night-window`, `apron-roses`, `feast-bread`, `gold-monstrance`), figure `saint-theodosius-idle`, icon `icon-saint-theodosius`, `pews: false` for `farmer-chapel` and `latin-church`, `hold-low` for short sleeves.
 
-**Said as we know it:** whose soldiers came to San Damiano is left out, and what held the Blessed Sacrament is shown as a monstrance (the books differ). The driver's words to Theodosius are ours, made short from the book; his hard mother is left out. The roses are told as an old story.
+**Said as we know it:** the soldiers at San Damiano are the army of Frederick, the emperor (his word, Dec 26: name famous armies), and what held the Blessed Sacrament is shown as a monstrance (the books differ). The driver's words to Theodosius are ours, made short from the book; his hard mother is left out. The roses are told as an old story.
 
 **Review pages:** Clare https://claude.ai/artifact/92LJ8mbB3VE8GqGCvfAbE8 · Theodosius https://claude.ai/artifact/Egme4FuSUQ75TDeXB32TZG · Elizabeth https://claude.ai/artifact/Skzr6nxefhYdBEVX3pauYs
 

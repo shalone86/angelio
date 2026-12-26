@@ -136,9 +136,12 @@
       const m = L.mesh(THREE); m.position.set(cx, 0, cz); scene.add(m); solids.push([cx, cz, w, d, h]); return h; };
     const flames = [], fire = new THREE.MeshBasicMaterial({ color: "#ffd98a" }), light = (x, y, z, k = 1) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.022 * k, 0.05 * k, 0.022 * k), fire); m.position.set(x, y + 0.026 * k, z); m.userData.ignoreBounds = true; scene.add(m); flames.push(m); };
     const HELD = { bandura: ["bandura", [-0.1, 0.02, 0.05], -1.05], tambourine: ["tambourine", [-0.1, 0.19, 0.135], 0], ...held };   // `held`: more things to hold, { flute: ["flute", [x, y, z], tilt] }
+    // a big harp stands on the ground: he sways, it doesn't, or its foot goes into the grass (his note, Dec 26). `held`: [thing, [x, y, z], tilt, ground height]
+    const resting = [], stand = () => resting.forEach(([o, y, p]) => { const up = o.parent; if (!up?.updateWorldMatrix || !up.matrixWorld?.elements) return; up.updateWorldMatrix(true, false); const w = up.localToWorld(PO.copy(p)), e = up.matrixWorld.elements, turn = Math.atan2(e[8], e[10]); w.y = y; const s = Math.hypot(e[4], e[5], e[6]) || 1;
+      SC.setScalar(s); M4.compose(w, QU.setFromEuler(EU.set(0, turn, 0)), SC).premultiply(up.matrixWorld.clone().invert()); M4.decompose(o.position, o.quaternion, o.scale); });
     const give = (a, c) => { const g = new THREE.Group(); g.userData.ignoreBounds = true;
       if (c.plays === "basket") { const b = lib("lesson-bread-basket", 0.0255, 0, -0.01, 0.13); if (b) { scene.remove(b); g.add(b); } } else { const [k, p, tilt] = HELD[c.plays], o = (typeof k === "function" ? k() : PROPS[k](THREE).group); o.position.set(...(c.holdAt || p)); g.userData.shakes = o; o.rotation.set(k === "bandura" ? 0.3 : 0, 0, tilt); g.add(o); }
-      a.hand.add(g); return g; };
+      a.hand.add(g); if (HELD[c.plays]?.[3] !== undefined) resting.push([g.userData.shakes, HELD[c.plays][3], g.userData.shakes.position.clone()]); return g; };
     const NP = 56, petals = still || !falling ? null : new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 0.012, 0.055), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: new THREE.Color("#40282c") }), NP), M4 = new THREE.Matrix4(), PO = new THREE.Vector3(), QU = new THREE.Quaternion(), EU = new THREE.Euler(), SC = new THREE.Vector3();
     if (petals) { for (let i = 0; i < NP; i++) petals.setColorAt(i, k.set(["#f7a8c0", "#ffffff", "#ffd86a", "#f07a96", "#c8a0f0"][i % 5])); petals.frustumCulled = false; petals.userData.ignoreBounds = true; petals.name = "petals"; scene.add(petals); }
     const fall = (b) => { for (let i = 0; i < NP; i++) { const start = i < 38 ? hash(i, 21) * 7 : 24 + ((i - 38) / (NP - 38)) * 140 + hash(i, 22) * 6, T = 13 + hash(i, 23) * 8, x = mod(b - start, song?.beats || 192), u = x / T, on = u < 1.35 ? 1 : 0, a = i * 2.4, q2 = Math.min(1, u);
@@ -149,6 +152,7 @@
         if (c.plays === "rope") ringer = a; else if (c.plays && (c.plays === "basket" || HELD[c.plays])) { a.inst ??= give(a, c); if (c.plays === "tambourine") a.inst.userData.shakes.rotation.set(0, Math.sin(beat * Math.PI * 2) * 0.3, Math.sin(beat * Math.PI * 2) * 0.12); }   // round its own middle: turned round his hand it went into the body (his note, Dec 24)
     };
     const frame = (idle) => {
+      stand();
       if (petals) fall(beat);
       flames.forEach((m, i) => { m.scale.y = 1 + Math.sin(idle * 7 + i * 1.9) * 0.16; m.rotation.z = Math.sin(idle * 4.3 + i * 2.3) * 0.07; }); lamps.forEach((m, i) => m.scale.setScalar(1 + Math.sin(idle * 1.3 + i * 1.7) * 0.05));
     };
