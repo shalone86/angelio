@@ -1,6 +1,8 @@
-# Vocation adventure (his wife's idea, Dec 26, 2026)
+# Which Way, Lord? The vocation adventure (his wife's idea, Dec 26, 2026)
 
-**Status:** second draft of the scenes in `vocation-adventure-scenes.md`, nothing built. **Next step:** he and his wife mark up the scenes; name and home on the site still open (Games is recommended).
+**Status:** second draft of the scenes in `vocation-adventure-scenes.md`, nothing built. **Next step:** he and his wife mark up the scenes, then build.
+**Decided (Dec 26):** the name is **Which Way, Lord?** It lives in **Games**, with a card in Watch & Sing that opens the same game. Isometric for
+picking a road, lesson view for the scenes. A cardinal very rarely becomes Pope (about 1 time in 20).
 
 **The idea:** choose your adventure, like the Game of Life. Pick a boy or a girl, get baptized in the East or the West, then choose as you go:
 marriage, priest, monk or nun, hermit, single life. Things happen and each pick can change the story a lot: college, seminary, build your

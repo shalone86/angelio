@@ -1,4 +1,4 @@
-# Vocation adventure: the scenes (second draft)
+# Which Way, Lord? The scenes (second draft)
 
 **Status:** second draft with his notes of Dec 26, nothing built. **Next step:** he and his wife mark this up, then build "Growing up" and
 "Marriage" first so the kids can try it. The idea and its rules: `vocation-adventure.md`.
@@ -66,7 +66,7 @@ A boy's extra line: "And some roads are only for women. A man can't be a mother,
 | 24 | "Ring, ring! Everyone needs you today. Who's first?" | **a sick grandpa** · **a girl who wants Confession** · **the children's class** (you get to all three) | `anointing-room`, `anointing-east`, `kneeling-confession`, `stole-confession`, `cloister-class` |
 | 25 | "A letter! It asks something very hard." Unmarried: be a bishop. Married: help a far village with no priest | **say yes** · **pray about it first** · **say "I'm scared"** → "So was Moses. God went with him." | `letters-room`, `ordination-west`, `ordination-east` |
 | 26 | Bishops only: "The Pope picks you to be a cardinal! You'll help him care for the whole Church." | **go and help him** · **stay close to the poor** (you can do both) | `church-green`, a room in Rome (new) |
-| 27 | Cardinals only: "The Pope has died. The cardinals pray, and vote for a new one. White smoke! Who is it?" | most times a friend: **cheer** · **promise to help him** — sometimes **you**: say **yes** · **no, please choose another** → then pick your name: **John** · **Gregory** · **Benedict** | the chapel and the balcony (new) |
+| 27 | Cardinals only: "The Pope has died. The cardinals pray, and vote for a new one. White smoke! Who is it?" | nearly always a friend: **cheer** · **promise to help him** — very rarely, about 1 time in 20, **you**: say **yes** · **no, please choose another** → then pick your name: **John** · **Gregory** · **Benedict** | the chapel and the balcony (new) |
 
 ## Monk or nun
 
