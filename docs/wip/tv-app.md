@@ -13,17 +13,20 @@
 **How step 1 works:** `kit/gamepad.js` (`wireRemote`): on a TV the remote's keys drive every menu like a controller. 3D lessons: `remote()` in `workshop/three/player.js`. The game has its own (`which-way/main.js`).
 Try it on any computer: add `?tv=1` to the address (`?tv=0` turns it off), then use only the arrows, Enter and Escape (Back).
 
-**Still open:** which Fire TV he has (newer ones run Vega, not Android, and need a different app); whether the 3D runs well enough on it.
+**His Fire TV:** a TV with Fire TV built in (Dec 26, 2026), where Amazon says 3D (WebGL) works. **Still open:** whether it's smooth enough there; nothing else: it runs Fire OS 8 (the Android kind, not Vega), so the app in step 3 is an Android one.
+
+**His first try, no app needed:** on the TV open the Silk browser, go to angelio.org/watch, and play one lesson and Which Way, Lord? Silk may show its own mouse pointer; the app in step 3 won't.
 
 **Speed, after round one (Dec 26):** measured on a processor slowed 6 times, "Play" to first words went from 10.6 s to 3.3 s, and building a scene is 2.6 times quicker.
 | What was slow | Now |
 |---|---|
 | Every person built every pose they know | only the poses they take in that scene (`uses`, core.js) |
 | The whole lesson's voice was mixed before the first word | a section at a time (`piece`, player.js); the music comes after |
-| Each point of a shadow looked at the map 36 times, at full HD | on a TV 4 times, at 540 lines, 30 pictures a second, and lighter again if still slow (`pace`, core.js) |
+| Each point of a shadow looked at the map 36 times, at full HD | on a TV 4 times, 30 pictures a second, as sharp as it keeps up with (`pace`, core.js) |
 
 **His numbers:** `angelio.org/watch/which-way?fps=1` shows a small box: pictures a second, building time, the TV's chip. A photo of it says what to fix next. **If it's still slow:** lessons on Fire TV become video clips too, like Roku (step 4).
-**Silk's top bar has an arrowhead button:** it changes the remote from a mouse pointer to jumping between buttons.
+**Round two (Dec 26):** "extremely fast", but "really low poly": it was 540 lines. Now it starts at 720 and climbs to full HD by itself.
+**Silk always shows a mouse pointer** on his TV (no button to turn it off), so left and right only work in the real app (step 3).
 
 **His idea:** a Roku app: the lessons, answering the quiz with the remote, and the vocation adventure.
 
