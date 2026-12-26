@@ -532,6 +532,10 @@
 		p.z += shadowBias;
 		if ( p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0 ) return 1.0;
 		vec2 at = p.xy * shadowMapSize - 0.5, base = floor( at ), f = at - base;
+		#ifdef SHADOWMAP_TYPE_BASIC                                      // a TV (pace): 4 looks at the map, not 36
+			#define TV_TAP( X, Y ) texture2DCompare( shadowMap, ( base + vec2( X, Y ) + 0.5 ) / shadowMapSize, p.z + 3.0 * shadowBias )
+			return mix( mix( TV_TAP( 0.0, 0.0 ), TV_TAP( 1.0, 0.0 ), f.x ), mix( TV_TAP( 0.0, 1.0 ), TV_TAP( 1.0, 1.0 ), f.x ), f.y );
+		#else
 		vec4 wx = softWeight( vec4( -1.0, 0.0, 1.0, 2.0 ) - f.x, shadowRadius ), wy = softWeight( vec4( -1.0, 0.0, 1.0, 2.0 ) - f.y, shadowRadius );
 		vec4 ox = softWeight( vec4( -2.0, 3.0, 9.0, 9.0 ) - f.x, shadowRadius ), oy = softWeight( vec4( -2.0, 3.0, 9.0, 9.0 ) - f.y, shadowRadius );
 		float sum = 0.0;
@@ -543,6 +547,7 @@
 		float lit = sum / ( ( dot( wx, vec4( 1.0 ) ) + ox.x + ox.y ) * ( dot( wy, vec4( 1.0 ) ) + oy.x + oy.y ) );
 		vec2 edge = min( p.xy, 1.0 - p.xy );                              // the light's own border fades, never a cut line
 		return mix( 1.0, lit, smoothstep( 0.0, 0.03, min( edge.x, edge.y ) ) );
+		#endif
 	}
 	float hardShadow( sampler2D`);
     // lamps that throw shadows all round: 20 taps in a spiral, each compared with where its own ray meets the lit face
@@ -554,8 +559,13 @@
 		#endif
 		float pn = dot( p, n ), sum = 0.0, all_ = 0.0;
 		vec3 u = normalize( cross( d, abs( d.y ) < 0.9 ? vec3( 0.0, 1.0, 0.0 ) : vec3( 1.0, 0.0, 0.0 ) ) ), v = cross( d, u );
-		for ( int i = 0; i < 20; i ++ ) {
-			float k = ( float( i ) + 0.5 ) / 20.0, a = float( i ) * 2.399963, w = ( 1.0 - k ) * ( 1.0 - k );
+		#ifdef SHADOWMAP_TYPE_BASIC
+			#define LAMP_TAPS 4
+		#else
+			#define LAMP_TAPS 20
+		#endif
+		for ( int i = 0; i < LAMP_TAPS; i ++ ) {
+			float k = ( float( i ) + 0.5 ) / float( LAMP_TAPS ), a = float( i ) * 2.399963, w = ( 1.0 - k ) * ( 1.0 - k );
 			vec3 e = normalize( d + ( u * cos( a ) + v * sin( a ) ) * sqrt( k ) * shadowRadius / len );
 			float dn = dot( e, n ), hit = abs( dn ) > 0.02 ? clamp( pn / dn, len - 0.1, len + 0.1 ) : len;
 			sum += w * texture2DCompare( shadowMap, cubeToUV( e, ty ), ( hit - shadowCameraNear ) / range + shadowBias ); all_ += w;
@@ -602,14 +612,69 @@
     if (!c.isOrthographicCamera) { s.mapSize.set(1024, 1024); s.radius = TAP; return; }
     for (const k of ["left", "right", "top", "bottom"]) c[k] *= 1.25;   // a wider reach: people near the border of a set lost their shadow
     c.updateProjectionMatrix();
-    const w = c.right - c.left, h = c.top - c.bottom, px = (m) => Math.min(2048, Math.ceil(m * TAP / SOFT));
+    const w = c.right - c.left, h = c.top - c.bottom, px = (m) => Math.min(quick ? 1024 : 2048, Math.ceil(m * TAP / SOFT));
     s.mapSize.set(px(w), px(h)); s.radius = TAP;
   }
+
+  // ───────── a TV's pace ─────────
+  /** Is this a TV? The same rule as kit/gamepad.js (isTv): AFT… names a Fire TV, or a Silk with no touch screen; ?tv=1 or ?tv=0 says so by hand. */
+  function onTv() {
+    if (typeof navigator === "undefined" || typeof location === "undefined") return false;
+    let by = /[?&]tv=([01])/.exec(location.search)?.[1]; try { by ??= sessionStorage.getItem("angelio-tv")?.slice(-1); } catch { /* private mode */ }
+    if (by) return by === "1";
+    const ua = navigator.userAgent || "";
+    return /\bAFT[A-Z0-9]+\b|SMART-TV|SmartTV|Tizen.*TV|Web0S|BRAVIA|CrKey|Google ?TV|Android TV/.test(ua) || (/\bSilk\//.test(ua) && !(navigator.maxTouchPoints ?? 1));
+  }
+  /** A TV's chip is far weaker than a phone's (his Fire TV, Dec 26, 2026: "the fps is real slow"), so there the picture has fewer pixels, quick
+   *  shadows that are redrawn every few frames, and a steady 30 a second. Still slow: one step lighter, by itself. Anywhere else nothing changes.
+   *  Lighter that isn't quicker goes back (then it's not the picture that is slow). ?fps=1 shows the numbers in a corner, ?fps=0 hides them.
+   *  ready(now, scene): draw this frame? ratio(h, most): pixels per page pixel. took(think, draw): how long they took, for the corner. */
+  const PACE = [{ h: 720, every: 2 }, { h: 540, every: 3 }, { h: 432, every: 0 }];
+  function pace(THREE, renderer, { tv = onTv(), changed = () => {} } = {}) {
+    const keep = (k, v) => { try { if (v !== undefined) sessionStorage.setItem(k, v); return sessionStorage.getItem(k); } catch { return null; } };
+    const ask = typeof location === "undefined" ? null : /[?&]fps=([01])/.exec(location.search)?.[1]; if (ask) keep("angelio-fps", ask);
+    let level = tv ? Math.min(2, Math.max(0, Number(keep("angelio-pace") ?? 1) || 0)) : -1, last = 0, n = 0, sum = 0, before = 0, settled = false, scene = null, since = 0, count = 0, tag = null, seen = 0, seenAt = 0, think = 0, draw = 0, frames = 0, framesAt = 0;
+    const lighter = () => PACE[level], shadows = () => { renderer.shadowMap.enabled = !!lighter().every; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; };
+    if (tv) { quick = true; renderer.shadowMap.type = THREE.BasicShadowMap; renderer.debug.checkShaderErrors = false; shadows(); } else renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    function go(to, sc) {
+      const had = renderer.shadowMap.enabled; level = to; keep("angelio-pace", level); shadows();
+      if (had !== renderer.shadowMap.enabled) sc?.traverse((o) => { for (const m of [].concat(o.material ?? [])) m.needsUpdate = true; });
+      n = sum = 0; since = last; changed();
+    }
+    return {
+      tv, get level() { return level; },
+      ratio: (h, most = 2) => { const full = Math.min((typeof devicePixelRatio === "undefined" ? 1 : devicePixelRatio) || 1, most); return tv && h ? Math.min(full, lighter().h / h) : full; },
+      ready(now, sc) {
+        if (keep("angelio-fps") === "1") { seen++; if (now - seenAt > 1000) { show(now); seenAt = now; seen = 0; } }
+        if (!tv) return true;
+        if (sc !== scene) { scene = sc; since = now; n = sum = 0; count = 0; }
+        const gap = now - last; if (gap < 1000 / 31) return false;       // 30 even steps look calmer than 40 uneven ones
+        last = now; if (lighter().every && count++ % lighter().every === 0) renderer.shadowMap.needsUpdate = true;
+        if (now - since > 2000 && gap < 1000 && !settled) {              // the first two seconds are still getting ready
+          n++; sum += gap;
+          if (n >= 75) { const is = sum / n; n = sum = 0; if (before && is > before * 0.92) { settled = true; go(level - 1, sc); } else { before = 0; if (is > 42 && level < 2) { before = is; go(level + 1, sc); } } }
+        }
+        frames++; return true;
+      },
+      took(a, b) { think = think * 0.9 + a * 0.1; draw = draw * 0.9 + b * 0.1; },
+    };
+    function show(now) {
+      if (!tag) { tag = document.createElement("div"); tag.style.cssText = "position:fixed;left:8px;top:8px;z-index:99;background:#000c;color:#fff;font:700 18px/1.35 monospace;padding:6px 12px;border-radius:10px;white-space:pre;pointer-events:none"; document.body.append(tag); }
+      const s = renderer.getDrawingBufferSize(new THREE.Vector2()), g = renderer.getContext(), x = g.getExtension("WEBGL_debug_renderer_info"), sec = (now - framesAt) / 1000;
+      tag.textContent = `${Math.round((tv ? frames : seen) / sec)} pictures a second${tv ? ` (level ${level})` : ""}\n${s.x} x ${s.y} on a ${screen.width * devicePixelRatio} x ${screen.height * devicePixelRatio} screen\nthink ${think.toFixed(0)} ms, draw ${draw.toFixed(0)} ms, last build ${(built / 1000).toFixed(1)} s, first picture ${(first / 1000).toFixed(1)} s\n${x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""}\n${(/\(([^)]*)\)/.exec(navigator.userAgent) || ["", navigator.userAgent])[1]}`;
+      frames = 0; framesAt = now;
+    }
+  }
+  let built = 0, first = 0, quick = false;                                             // how long the last stage took to build, and when the first one was there
 
   // ───────── 3. the stage ─────────
   /** opts.makeCanvas(w, h): a 2D canvas for the class board and pictures (the browser's by default; node passes one).
    *  opts.images: { name: image or canvas } for the lesson's real pictures (missing ones show a "your picture" card). */
   function buildStage(THREE, lesson, opts = {}) {
+    const clock = typeof performance === "undefined" ? Date : performance, from = clock.now(), stage = makeStage(THREE, lesson, opts);
+    built = clock.now() - from; first ||= clock.now(); return stage;
+  }
+  function makeStage(THREE, lesson, opts) {
     softShadows(THREE);
     const tl = compile(lesson);
     const makeCanvas = opts.makeCanvas || ((w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; });
@@ -2789,5 +2854,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing };
+  root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -36,7 +36,7 @@
   box.prepend(gl, ov);
   const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true });
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const pace = LessonCore.pace(THREE, renderer, { changed: () => fit() });   // soft shadows, or a TV's lighter picture
   const stage = LessonCore.buildStage(THREE, LESSON, { images: IMAGES, makeCanvas: newCanvas });
   const TL = stage.timeline;
   const STEPS = TL.asks.flatMap((a) => a.steps.map((s) => ({ ...s, ask: a })));
@@ -44,8 +44,8 @@
   const octx = ov.getContext("2d");
   let VW = 1280, scale = 1;
   const fit = () => {
-    const w = box.clientWidth, h = Math.round(w * 9 / 16), dpr = Math.min(devicePixelRatio || 1, 2);
-    renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
+    const w = box.clientWidth, h = Math.round(w * 9 / 16), dpr = Math.min(devicePixelRatio || 1, pace.tv && h ? Math.min(2, 720 / h) : 2);
+    renderer.setPixelRatio(pace.ratio(h)); renderer.setSize(w, h, false);
     ov.width = Math.round(w * dpr); ov.height = Math.round(h * dpr);
     stage.camera.aspect = w / h; stage.camera.updateProjectionMatrix();
     VW = clamp(w, 720, 1280); scale = (w * dpr) / VW;   // small screens draw words relatively bigger
@@ -508,31 +508,37 @@
 
   // ───────── sound: the voice files at their sections (beeps where a file is missing), chimes, chalk ─────────
   const SR = 48000;
-  // voiceBuf: the voice, chimes and chalk, played live (it stops at a question and starts again after it); the music
-  // plays live on its own (musicLoop), straight through the questions, so it never stutters. soundBuf: both mixed, for
-  // the video (which never waits).
-  let voiceBuf = null, soundBuf = null, musicLoop = null, voiceKind = "none";
-  async function makeVoice() {
-    const off = new OfflineAudioContext(1, Math.ceil((TL.duration + 0.5) * SR), SR);
-    const out = off.createGain(); out.gain.value = 0.95; out.connect(off.destination);
-    const lp = off.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.connect(out);
-    const files = await Promise.all(TL.sections.map(async (s) => {
+  // The voice, chimes and chalk are made section by section, just ahead of the lesson (all at once kept "Play" waiting on his TV,
+  // Dec 26, 2026), and played live: they stop at a question and start again after it. The music plays live on its own (musicLoop),
+  // straight through the questions, so it never stutters. soundBuf: everything mixed, for the video (which never waits).
+  let soundBuf = null, musicLoop = null;
+  /** The sound of the sections from..to (all of them: the video's), starting at the first one's t0. What still rings after the last one is in it too. */
+  async function makeVoice(from = 0, to = TL.sections.length - 1) {
+    const mine = TL.sections.slice(from, to + 1), z = from ? mine[0].t0 : 0, z1 = to === TL.sections.length - 1 ? Infinity : TL.sections[to + 1].t0;
+    const cues = TL.cues.filter((c) => c.t >= z && c.t < z1), dec = new OfflineAudioContext(1, 1, SR);
+    const files = await Promise.all(mine.map(async (s) => {
       if (!s.audio || !s.words.length) return null;
       try {
         // a voice saved inside the page (data:) is unpacked here: some pages (claude.ai previews) refuse fetch() of it
-        if (s.audio.startsWith("data:")) { const b = atob(s.audio.slice(s.audio.indexOf(",") + 1)), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return await off.decodeAudioData(a.buffer); }
-        const r = await fetch(s.audio); if (!r.ok) return null; return await off.decodeAudioData(await r.arrayBuffer());
+        if (s.audio.startsWith("data:")) { const b = atob(s.audio.slice(s.audio.indexOf(",") + 1)), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return await dec.decodeAudioData(a.buffer); }
+        const r = await fetch(s.audio); if (!r.ok) return null; return await dec.decodeAudioData(await r.arrayBuffer());
       } catch (e) { return null; }
     }));
-    let got = 0, missing = 0;
-    TL.sections.forEach((s, si) => {
+    let end = Math.min(z1, TL.duration + 0.5);
+    if (z1 !== Infinity) {
+      mine.forEach((s, i) => { if (files[i]) end = Math.max(end, s.t0 + files[i].duration); });
+      for (const c of cues) end = Math.max(end, c.t + (c.toll ? 6.6 : c.ring ? (c.ring === true ? 3 : c.ring) * 0.38 + 1 : c.chime ? 1.9 : c.write ? c.text.length / 22 + 0.4 : 0));
+    }
+    const off = new OfflineAudioContext(1, Math.ceil((Math.min(end, TL.duration + 0.5) - z) * SR), SR);
+    const out = off.createGain(); out.gain.value = 0.95; out.connect(off.destination);
+    const lp = off.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.connect(out);
+    mine.forEach((s, si) => {
       if (!s.words.length) return;
-      if (files[si]) { const b = off.createBufferSource(); b.buffer = files[si]; b.connect(out); b.start(s.t0); got++; return; }
-      missing++;
+      if (files[si]) { const b = off.createBufferSource(); b.buffer = files[si]; b.connect(out); b.start(s.t0 - z); return; }
       for (const [a, b, w] of s.words) {                                // one soft blip per syllable-ish, where the voice goes
         const n = Math.max(1, Math.round(w.replace(/[^a-z]/gi, "").length / 3.2)), step = (b - a) / n;
         for (let k = 0; k < n; k++) {
-          const t0 = a + k * step, t1 = t0 + step * 0.85, f = (s.quote ? 150 : 185) * (1 + hashStr(w + k) * 0.35);
+          const t0 = a - z + k * step, t1 = t0 + step * 0.85, f = (s.quote ? 150 : 185) * (1 + hashStr(w + k) * 0.35);
           const o = off.createOscillator(), g = off.createGain();
           o.type = "triangle"; o.frequency.setValueAtTime(f, t0); o.frequency.linearRampToValueAtTime(f * 0.92, t1);
           g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.16, t0 + 0.025); g.gain.linearRampToValueAtTime(0, t1);
@@ -540,25 +546,23 @@
         }
       }
     });
-    voiceKind = got && !missing ? "voice" : got ? "some" : "beeps";
-
-    for (const cue of TL.cues) {
+    for (const cue of cues) {
       if (cue.chime) [[1046.5, 0], [1568, 0.06], [2093, 0.12]].forEach(([f, d]) => {   // a little bell when an answer lands
-        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t + d;
+        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t - z + d;
         o.type = "sine"; o.frequency.value = f * cue.chime;
         g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.16, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t0 + 1.6);
         o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 1.7);
       });
       // a little bell shaken on its rope (`ring: true` at any words; `ring: 3` swings; his note, Dec 24): each swing strikes both sides
       if (cue.ring) for (let n = 0; n < (cue.ring === true ? 3 : cue.ring) * 2; n++) for (const [m, v, d] of [[1, 0.11, 0.9], [2.41, 0.06, 0.55], [2.76, 0.05, 0.6], [5.1, 0.03, 0.22], [7.3, 0.015, 0.1]]) {
-        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t + n * 0.19 + (n % 2) * 0.03, l = v * (n % 2 ? 0.7 : 1);
+        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t - z + n * 0.19 + (n % 2) * 0.03, l = v * (n % 2 ? 0.7 : 1);
         o.type = "sine"; o.frequency.value = 1760 * m * (n % 2 ? 1.012 : 1);
         g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(l, t0 + 0.002); g.gain.exponentialRampToValueAtTime(0.0003, t0 + d);
         o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.05);
       }
       // a church bell (`sound: bell` on a tap; his note, Dec 24): the strike, then its own notes dying away one after another, the low hum last
       if (cue.toll) for (const [m, v, d] of [[0.5, 0.1, 5], [1, 0.15, 4], [1.19, 0.1, 3.2], [1.5, 0.06, 2.4], [2, 0.12, 2.2], [2.52, 0.05, 1.3], [2.67, 0.05, 1.1], [3.01, 0.06, 0.9], [4.1, 0.05, 0.5], [5.4, 0.03, 0.25]]) for (const beat of [0, 1.4]) {
-        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t + beat, l = v * (beat ? 0.55 : 1);
+        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t - z + beat, l = v * (beat ? 0.55 : 1);
         o.type = "sine"; o.frequency.value = 392 * m * (beat ? 1.001 : 1);
         g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(l, t0 + 0.004); g.gain.exponentialRampToValueAtTime(0.0003, t0 + d);
         o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.05);
@@ -576,14 +580,20 @@
         for (let i = 0; i < d.length; i++) d[i] = (hashStr("n" + i) * 2 - 1);
         const bp = off.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 3200; bp.Q.value = 0.8; bp.connect(out);
         for (let x = 0; x < dur; x += 0.11 + hashStr("w" + x) * 0.07) {
-          const b = off.createBufferSource(), g = off.createGain(), t0 = cue.t + 0.2 + x;
+          const b = off.createBufferSource(), g = off.createGain(), t0 = cue.t - z + 0.2 + x;
           b.buffer = noise; b.playbackRate.value = 0.8 + hashStr("r" + x) * 0.5;
           g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.05, t0 + 0.01); g.gain.linearRampToValueAtTime(0, t0 + 0.07);
           b.connect(g); g.connect(bp); b.start(t0); b.stop(t0 + 0.08);
         }
       }
     }
-    voiceBuf = await off.startRendering();
+    return off.startRendering();
+  }
+  // the pieces of the voice: made once each, the ones far behind forgotten again (a long lesson's whole sound is 100 MB)
+  const pieces_ = new Map(), LASTP = TL.sections.length - 1, secAt = (x) => { let i = LASTP; while (i > 0 && TL.sections[i].t0 > x + 1e-6) i--; return i; };
+  function piece(i) {
+    if (!pieces_.has(i)) { const p = { buf: null }; p.done = makeVoice(i, i).catch(() => null).then((b) => { p.buf = b; p.ok = true; return p; }); pieces_.set(i, p); }
+    return pieces_.get(i);
   }
   // A party (core.js `loop`): the last section goes round and round, and its song with it. `music.takes`: the song played several ways, one after
   // another ([{}, { solo: accent, take: 1 }, { beat: false }]), as one long loop that starts where the party starts.
@@ -600,18 +610,19 @@
   const MUSIC = LESSON.music && window.LessonMusic?.SONGS[LESSON.music.song] ? LESSON.music : null;
   const SPEECH = TL.sections.filter((s) => s.words.length).map((s) => [s.words[0][0], s.words[s.words.length - 1][1]]);
   const speaking = (x) => SPEECH.some(([a, b]) => x >= a - 0.4 && x <= b + 0.6);
-  const voiceReady = makeVoice().catch(() => null);
-  const musicReady = MUSIC
+  let musicMade = null;
+  const makeMusic = () => musicMade ??= MUSIC
     // the acoustic sample pack (vcsl-pack.js) when it loaded, else the Boba synth; a lesson may pick one with music.engine
-    ? renderMusic({ sampleRate: 24000, engine: MUSIC.engine ?? (window.VcslPack ? "vcsl" : "boba") })
+    ? renderMusic({ sampleRate: 24000, gentle: pace.tv, engine: MUSIC.engine ?? (window.VcslPack ? "vcsl" : "boba") })
         .then((loop) => { musicLoop = loop; if (playing && !mus) { startMusic(); duckMusic(); } return loop; })
         .catch(() => null)
     : Promise.resolve(null);
+  // the first words come first, then the music (on a TV only once the lesson plays: it is a lot of work for it); a party is its music
+  if (LOOP) makeMusic(); else if (!pace.tv) piece(0).done.then(makeMusic); else piece(0);
   let exportSoundPromise = null;
   function makeExportSound() {
     return (exportSoundPromise ??= (async () => {
-      await voiceReady;
-      const loop = await musicReady;
+      const voiceBuf = await makeVoice().catch(() => null), loop = await makeMusic();
       if (!voiceBuf) return null;
       if (!loop) return (soundBuf = voiceBuf);
       const off2 = new OfflineAudioContext(1, voiceBuf.length, SR), v = off2.createBufferSource();
@@ -639,15 +650,34 @@
   };
   let actx = null, src = null, at0 = 0, t0 = 0, perf0 = 0;
   const misses = [];
+  // src: this stretch of talking: { on: its clock runs, next: the next piece to line up, on_: the pieces playing }. The clock stands still until the first piece is there.
   function startAudio(from) {
     stopAudio();
-    t0 = from; perf0 = performance.now() / 1000;
-    if (actx && voiceBuf) {
-      src = actx.createBufferSource(); src.buffer = voiceBuf; src.connect(actx.destination);
-      src.start(0, Math.min(from, voiceBuf.duration - 0.01)); at0 = actx.currentTime;
-    }
+    t0 = from; perf0 = performance.now() / 1000; if (!actx) return;
+    const run = (src = { on: false, next: secAt(from), nodes: new Set(), late: null }), back = pieces_.get(run.next - 1);
+    piece(run.next).done.then(() => {
+      if (src !== run) return;
+      at0 = actx.currentTime; run.on = true; if (back?.buf) line(run, back.buf, TL.sections[run.next - 1].t0);   // what still rings from the section before
+      feed(run);
+    });
   }
-  function stopAudio() { if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; } }
+  function line(run, buf, z) {
+    const at = z - (t0 + actx.currentTime - at0); if (-at >= buf.duration) return;
+    const n = actx.createBufferSource(); n.buffer = buf; n.connect(actx.destination); n.onended = () => run.nodes.delete(n); run.nodes.add(n);
+    if (at > 0) n.start(actx.currentTime + at); else n.start(0, -at);
+  }
+  /** Lines up the pieces that start in the next seconds, and gets the ones after them ready. */
+  function feed(run) {
+    const now = clockNow();
+    while (run.next <= LASTP) {
+      const i = run.next, z = i ? TL.sections[i].t0 : 0; if (z > now + 6) break;
+      const p = piece(i); if (!p.ok) { if (now >= z) { t0 = z; startAudio(z); } break; }   // not ready in time (a slow machine): everything waits for it, no word is lost
+      run.next++; if (p.buf) line(run, p.buf, z);
+    }
+    if (run.next <= LASTP) piece(run.next);
+    for (const k of pieces_.keys()) if (k < run.next - 3 || k > run.next + 3) pieces_.delete(k);
+  }
+  function stopAudio() { if (!src) return; const run = src; src = null; for (const n of run.nodes) { try { n.stop(); } catch (e) {} n.disconnect(); } }
   // the music, live: its own loop that keeps going through questions; only pause (or the end) stops it
   let mus = null, musGain = null;
   function startMusic() {
@@ -670,13 +700,14 @@
   let seenSet = new Set(); try { seenSet = new Set((localStorage.getItem(seenKey) || "").split(",").filter(Boolean).map(Number)); } catch (e) {}
   const see = () => { const k = Math.floor(t / PIECE); if (LOOP || k >= pieces || seenSet.has(k)) return; seenSet.add(k); try { localStorage.setItem(seenKey, [...seenSet].join(",")); } catch (e) {} };
   const seenPart = () => Math.min(1, [...seenSet].filter((k) => k < pieces).length / pieces);
-  const clockNow = () => src ? t0 + (actx.currentTime - at0) : t0 + (performance.now() / 1000 - perf0);
+  const clockNow = () => src ? t0 + (src.on ? actx.currentTime - at0 : 0) : t0 + (performance.now() / 1000 - perf0);
   async function play() {
     if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
     if (actx && actx.state === "suspended") actx.resume().catch(() => {});
-    if (!voiceBuf) { const pb = document.getElementById("play"), was = pb && pb.textContent; if (pb) pb.textContent = "Getting the sound ready…"; await voiceReady; if (pb) pb.textContent = was; }   // (a slow phone: say so)
-    await voiceReady;
-    if (t >= TL.duration - 0.05) { t = 0; quizSkipped = false; answered.clear(); wrongs.clear(); firstTry.clear(); orders = new Map(); }
+    const again = t >= TL.duration - 0.05, p = piece(again ? 0 : secAt(t));
+    if (!p.ok) { const pb = document.getElementById("play"), was = pb && pb.textContent; if (pb) pb.textContent = "Getting the sound ready…"; await p.done; if (pb) pb.textContent = was; }   // (a slow phone: say so)
+    setTimeout(makeMusic, pace.tv ? 3000 : 0);
+    if (again) { t = 0; quizSkipped = false; answered.clear(); wrongs.clear(); firstTry.clear(); orders = new Map(); }
     playing = true; if (!waiting) startAudio(t);
     startMusic();
     ui();
@@ -846,7 +877,7 @@
     img.onerror = () => { $("pic-msg").textContent = "That file isn't a picture this browser can show."; };
     img.src = URL.createObjectURL(f);
   });
-  let lastSec = null, wasQuiz = false;
+  let lastSec = null, wasQuiz = false, odd = false;                     // (odd: on a TV the words are redrawn every other picture)
   const quizEnd = TL.recapAt == null ? 0 : Math.max(...TL.sections.filter((x) => x.recapOf).map((x) => x.t1), TL.recapAt);
   const quizOn = () => mode === "watch" && !quizSkipped && inQuiz() && t < quizEnd - 0.2;
   function ui() {
@@ -864,7 +895,8 @@
   // ───────── the loop ─────────
   function frame(nowMs) {
     requestAnimationFrame(frame);
-    const now = nowMs / 1000;
+    if (!pace.ready(nowMs, stage.scene)) return;
+    const now = nowMs / 1000, w0 = performance.now(); if (src?.on) feed(src);
     if (MUSIC && mus) duckMusic();
     if (playing && !waiting) {
       let nt = clockNow();
@@ -884,9 +916,9 @@
       t = nt; if (parent !== window) see();
     }
     if (quizOn() !== wasQuiz) ui();
-    const st = stage.update(t, now);
-    renderer.render(stage.scene, stage.camera);
-    lastHits = drawOverlay(octx, st, t, { VW, scale, camera: stage.camera, stageRef: stage, cc, tags, live: live(),
+    const st = stage.update(t, now), w1 = performance.now();
+    renderer.render(stage.scene, stage.camera); pace.took(w1 - w0, performance.now() - w1);
+    if (!pace.tv || (odd = !odd) || waiting) lastHits = drawOverlay(octx, st, t, { VW, scale, camera: stage.camera, stageRef: stage, cc, tags, live: live(),
       waiting, waitedFor: waiting ? now - waitStart : -1, misses, now: performance.now() / 1000, wrongs, firstTry, note, hover, hits: [], order: live() ? order : null });
     if (document.activeElement !== scrub) scrub.value = t.toFixed(2);
     timeEl.textContent = `${fmt(t)} / ${fmt(TL.duration)}`;

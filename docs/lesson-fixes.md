@@ -376,3 +376,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Byzantine confession: the stole is over the penitent** when God's forgiveness is spoken (Which Way, Dec 26): `stole.on`.
 - **Jesus is never smaller than the people around him** (Which Way, Dec 26): he stood farther back; put him level with them.
 - **What people do answers the danger** (Which Way, Dec 26): sandbags, high ground and help stop a river; soup and a prayer alone don't.
+- **It has to run on a TV** (his Fire TV, Dec 26): "pressing play takes so long to start and the fps is real slow". People build only the poses they take, the voice is made a section at a time, a TV gets a lighter picture (`LessonCore.pace`). Left and right step from answer to answer.

@@ -293,3 +293,11 @@ test("a TV remote: only a TV turns it on, and its keys are the controller's arro
   assert.deepEqual(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Enter", "GoBack", "a"].map((key) => remoteButton({ key })), ["up", "down", "left", "right", "a", "b", null]);
   assert.equal(remoteButton({ key: "Unidentified", keyCode: 4 }), "b"); assert.equal(remoteButton({ key: "", keyCode: 27 }), "b");
 });
+test("Silk on a TV asks for a computer's page: no touch screen gives it away, and the 3D goes by the same rule", async () => {
+  const { isTv } = await import("../public/js/gamepad.js"), silk = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Silk/130.4.1 like Chrome/130.0 Safari/537.36";
+  assert.equal(isTv(silk, "", 0), true); assert.equal(isTv(silk, "", 5), false, "a Fire tablet"); assert.equal(isTv(silk, "?tv=0", 0), false);
+  assert.equal(isTv(silk.replace("Silk/130.4.1 like ", ""), "", 0), false, "a computer");
+  const fs = await import("node:fs"), rule = (f) => /\/(\\bAFT.*?)\/\.test\(ua\) \|\| \(\/(.*?)\/\.test\(ua\)/.exec(fs.readFileSync(new URL(f, import.meta.url), "utf8"))?.slice(1).join(" ");
+  assert.ok(rule("../../kit/gamepad.js")); assert.equal(rule("../../workshop/three/core.js"), rule("../../kit/gamepad.js"));
+});
+
