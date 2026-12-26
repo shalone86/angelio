@@ -13,8 +13,8 @@ import { filesOf } from "../apps/watch/public/js/which-way/people.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), OUT = path.join(ROOT, "apps/watch/public/data/which-way");
 // The kits, in an order that works: a later one builds on the ones before it.
-export const KITS = ["believe", "places-world", "latin", "east", "town", "places", "pentecost", "risen", "the-church", "how-we-live", "mercy", "sacraments", "healing-and-marriage", "heaven-home", "doing-good", "jesus-prayer",
-  "constantine-free", "church-life", "lent-easter", "what-is-prayer", "icon-screen", "ash-wednesday", "party-live", "brave-martyrs", "teachers-monks", "teachers-monks-2", "knights-friars", "knights-friars-2", "clean-monday", "middle-benedict", "life-road"];
+export const KITS = ["believe", "places-bible", "places-world", "latin", "east", "town", "places", "pentecost", "life-of-jesus", "risen", "the-church", "how-we-live", "mercy", "sacraments", "healing-and-marriage", "heaven-home", "doing-good", "jesus-prayer",
+  "constantine-free", "church-life", "lent-easter", "what-is-prayer", "icon-screen", "ash-wednesday", "party-live", "saints", "brave-martyrs", "teachers-monks", "teachers-monks-2", "knights-friars", "knights-friars-2", "clean-monday", "middle-benedict", "life-road"];
 
 /** Every scene the story can show: each life it can start, walked down every road by chance, many times over. */
 export function everyScene(lives = 3000) {

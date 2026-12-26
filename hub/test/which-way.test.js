@@ -37,6 +37,18 @@ test("only men are ordained; a married man only after his wife's yes, and before
   assert.equal(SCENES.consent({ ...newLife(1), sex: "boy", rite: "west", want: "deacon" }).choices.every((c) => c.to === "ordained"), true);
 });
 
+test("the priest's road: nobody marries after ordination, a girl hears why and finds her roads, a Pope is rare, and only cardinals vote", () => {
+  for (const { scene: s, life: L } of scenes) {
+    if (L.sex === "girl") assert.ok(!L.given && !L.rank, s.id);
+    if (L.given) { assert.ok(!L.married, s.id); assert.ok(!["met", "court", "propose", "wedding"].includes(s.id), s.id); assert.ok(!Object.keys(s.cast).includes("love") || s.id.includes("urprise"), s.id); }
+    if (["vote", "pope"].includes(s.id)) assert.equal(L.rank, "cardinal"); if (s.id === "popeName") assert.equal(L.rank, "pope");
+    if (s.id === "cardinal") assert.equal(L.rank, "bishop");
+  }
+  let popes = 0; for (let roll = 0; roll < 2000; roll++) popes += SCENES.vote({ ...newLife(1), sex: "boy", rite: "west", rank: "cardinal", given: true, roll }).to === "pope"; assert.ok(popes === 100, `${popes} of 2000`);
+  const g = { ...newLife(3), sex: "girl", rite: "east", at: "give" }; const ask = SCENES.give(g).choices.find((c) => /priest/.test(c.text)); ask.set(g); assert.equal(ask.to, "whyMen");
+  assert.match(SCENES.whyMen(g).say, /the Church can't change it/); assert.ok(SCENES.greatest(g).choices.every((c) => c.to === "give")); assert.ok(!SCENES.give(g).choices.some((c) => /priest/.test(c.text)));
+});
+
 test("the words: two to four buttons, cues on words that are said, short enough to listen to, no plain names left open", () => {
   for (const { scene: s } of scenes) {
     if (s.choices.length) assert.ok(s.choices.length <= 4, s.id); else assert.ok(s.to, `${s.id} stops`);
