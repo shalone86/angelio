@@ -31,11 +31,11 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function fit() {
   const box = $("scene"); W = box.clientWidth; H = box.clientHeight; if (!gl || !stage) return;
   gl.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); gl.setSize(W, H, false);
-  const cam = stage.camera, a = W / H, wide = 16 / 9, keep = a >= wide ? 1 : Math.max(0.68, Math.sqrt(a / wide));   // wider than the lessons: never past the edge of a room; narrower: a little off the sides
-  cam.aspect = a; cam.fov = 2 * Math.atan(Math.tan(19 * Math.PI / 180) * (wide / a) * keep) * 180 / Math.PI; const up = a > 1 ? Math.round(H * 0.12) : 0; cam.setViewOffset(W, H, 0, up, W, H);   // the words are at the bottom: everything a little higher
+  const cam = stage.camera, a = W / H, wide = 16 / 9, keep = a >= wide ? 1 : Math.max(0.6, (a / wide) ** 0.68);   // wider than the lessons: never past the edge of a room; narrower: a little off the sides
+  cam.aspect = a; cam.fov = 2 * Math.atan(Math.tan(19 * Math.PI / 180) * (wide / a) * keep) * 180 / Math.PI; const up = a > 1 ? Math.round(H * 0.12) : Math.round(H * -0.04); cam.setViewOffset(W, H, 0, up, W, H);   // the words are at the bottom: everything a little higher
   if (set?.iso) {
     const under = innerWidth > innerHeight ? 0.3 : 0, i = set.iso, half = Math.max(i.half, i.wide / a) * (1 + under * 0.35);
-    ortho.left = -half * a; ortho.right = half * a; ortho.top = half * (1 - under * 0.4); ortho.bottom = -half * (1 + under * 0.4); ortho.updateProjectionMatrix();
+    ortho.left = -half * a; ortho.right = half * a; ortho.top = half * (under ? 1 - under * 0.4 : 1.12); ortho.bottom = -half * (under ? 1 + under * 0.4 : 0.88); ortho.updateProjectionMatrix();
     ortho.position.set(...i.pos); ortho.lookAt(...i.look); ortho.updateMatrixWorld();
     signs.querySelectorAll("span").forEach((s) => { const v = new THREE.Vector3(...i.ends[s.dataset.i]).project(ortho); s.style.left = `${Math.max(34, Math.min(W - 34, (v.x + 1) * W / 2))}px`; s.style.top = `${Math.max(72, (1 - v.y) * H / 2)}px`; });
   }
@@ -95,7 +95,7 @@ nextBtn.onclick = go; $("scene").addEventListener("click", (e) => { if (!e.targe
 
 // ───────── one scene after another ─────────
 let L = null, photos = new Map(), keys = false;
-const picture = (n) => { try { photos.set(n, photo()); } catch { /* no picture for this page */ } };
+const picture = (at) => { try { photos.set(at, photo()); } catch { /* no picture for this page */ } };
 async function show() {
   const mine = ++run, scene = sceneOf(L); hush();
   picks.replaceChildren(); signs.replaceChildren(); nextBtn.hidden = true; sayEl.textContent = "";
@@ -111,7 +111,7 @@ async function show() {
   const first = scene.id === "who";
   if (first) offer(scene, mine); else nextBtn.hidden = false;           // the very first screen: the buttons are there at once
   await tell(scene.say, mine); if (mine !== run) return;
-  if (!scene.choices.length) { picture(L.book.length); await sleep(350); if (mine !== run) return; goOn(L, scene); keep(); return show(); }
+  if (!scene.choices.length) { picture(scene.id); await sleep(350); if (mine !== run) return; goOn(L, scene); keep(); return show(); }
   nextBtn.hidden = true; if (!first) offer(scene, mine);
   if (scene.choices.length > 1 && !first) for (const [i, c] of scene.choices.entries()) {      // every button is read aloud, one by one
     if (mine !== run || picks.dataset.done) return; const b = picks.children[i]; b?.classList.add("now"); await speak(c.text); b?.classList.remove("now"); await sleep(120);
@@ -138,11 +138,11 @@ async function choose(scene, c, b, mine) {
     picks.replaceChildren(); signs.replaceChildren(); sayEl.textContent = c.reply; nextBtn.hidden = false;
     addCues(stage, c, clock); if ((c.cues ?? []).some((q) => q.bells)) [0, 0.9, 1.8, 2.7].forEach(bell);
     const walks = (c.cues ?? []).some((q) => q.you?.walk);
-    if (c.soon) sfx.back?.(); else if (c.page) sleep(Math.min(3200, seconds(c.reply) * 620)).then(() => mine === run && picture(L.book.length));
+    if (c.soon) sfx.back?.(); else if (c.page) sleep(Math.min(3200, seconds(c.reply) * 620)).then(() => mine === run && picture(scene.id));
     await tell(c.reply, mine); if (mine !== run) return; nextBtn.hidden = true;
     if (scene.road && walks) await sleep(500); else await sleep(300); if (mine !== run) return;
     if (c.stay) { sayEl.textContent = scene.say; return offer({ ...scene, choices: scene.choices.filter((x) => x !== c || x.soon) }, mine); }
-  } else if (c.page) picture(L.book.length);
+  } else if (c.page) picture(scene.id);
   goOn(L, scene, c); if (sceneOf(L).end) finished(); keep(); show();
 }
 const keep = () => S.setSetting("life", L);
@@ -151,13 +151,18 @@ function finished() {
 }
 
 // ───────── the picture book ─────────
+/** A page with no picture (she tapped on quickly, or came back another day): play that moment again, unseen, and take it. */
+function again({ at, c }) {
+  try { const s = sceneOf({ ...structuredClone(L), at }); build(s); if (s.choices[c]) addCues(stage, s.choices[c], 30); clock = 30 + (s.choices[c] ? Math.min(5, seconds(s.choices[c].reply ?? "") * 0.62) : 0); return photo(); } catch { return null; }
+}
 const TWELVE = 12, SMALL = ["bedtime", "quiet", "grandparents", "met", "wait", "tired", "help", "choir", "soup"];
 async function turnPages(mine) {
-  let pages = L.book.map((p, i) => ({ ...p, img: photos.get(i) }));
+  let pages = L.book.map((p) => ({ ...p, img: photos.get(p.at) }));
   for (const id of SMALL) if (pages.length > TWELVE) pages = pages.filter((p) => p.at !== id);
   book.hidden = false; preload(pages.map((p) => p.page));
   for (const [i, p] of pages.entries()) {
     if (mine !== run) break;
+    p.img ??= again(p);
     const el = document.createElement("div"); el.className = "page"; el.innerHTML = `${p.img ? `<img alt="" src="${p.img}">` : ""}<p></p><button type="button" class="turn" aria-label="Turn the page">➜</button><small>${i + 1} / ${pages.length}</small>`; el.querySelector("p").textContent = p.page; book.replaceChildren(el);
     const turned = new Promise((ok) => (el.querySelector(".turn").onclick = () => { sfx.whoosh(); ok(); })); if (keys) el.querySelector(".turn").focus();
     speak(p.page); await turned; hush();

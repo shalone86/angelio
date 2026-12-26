@@ -356,6 +356,8 @@ function viewHome() {
         <span class="video-title">${esc(hymn.title)}</span><span class="tag">${hymnTag(hymn)}</span></a>` : ""}
     </section>
     ${seasonShelf()}
+    <a class="ww-band" href="which-way/" aria-label="Play Which Way, Lord? Live a whole life, and find the road God made for you.">
+      <img src="which-way/icon.svg" alt="" width="84" height="84"><span><b>Which Way, Lord?</b>Live a whole life, and find the road God made for you!</span><i aria-hidden="true">▶ Play</i></a>
     ${carolTime() ? shelf("🎄", "Christmas carols", HYMN_CARDS.filter((h) => h.shelf === "christmas").map(hymnCard).join(""), "hymns") : ""}
     ${HOME_ROWS.map(homeRow).join("")}
     ${stickerBook()}
