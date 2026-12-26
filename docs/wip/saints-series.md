@@ -168,3 +168,4 @@ Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for 
 - Animals breathe, nod, look about and wag (the `beast` helper in kits/whole-world-2.js); the shepherd dog's collar no longer shares a face with its chest (core.js).
 - Saint Peter's Square with the city of Rome behind it is `peters-day` (same marks as `rome-square`).
 - Said: Mariam = "Mairium" (MAIR-ee-uhm), Milan = "Milahn".
+- Animals do what their kind does, never just breathe: dogs stretch, sit, lie down, roll over and run back and forth; cows graze, lie down and stroll; hens peck (`beast` in `three/kits/whole-world-2.js`; its last argument `[x, z]` is the other end of the run).
