@@ -5,7 +5,7 @@
 import * as B from "./board.js";
 import { speak, stop } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
-import { tryAgain } from "./kit/vary.js";
+import { tryAgain } from "./ways.js";
 import { spoken } from "./spoken.js";
 
 export class Abort extends Error {}

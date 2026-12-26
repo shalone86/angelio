@@ -21,6 +21,11 @@ import { GRADES, LEVELS, itemsPerLevel, levelById, makeLevel, starsFor, QWERTY_R
 
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
+import { loadThings, hostPic } from "./things.js";
+import { hostReads } from "./host-voice.js";
+import { plainIcons } from "./icons.js";
+plainIcons(); // our pictures and icons in place of emoji
+loadThings();
 const app = document.getElementById("app");
 
 const route = createRouter([
@@ -32,7 +37,7 @@ const route = createRouter([
     addKeyHintsSetting();
   }],
 ], {
-  before() { stop(); FX.clearFx(); document.body.classList.remove("in-game", "has-qwerty"); },
+  before() { hostReads(null); stop(); FX.clearFx(); document.body.classList.remove("in-game", "has-qwerty"); },
 });
 
 function addKeyHintsSetting() {
@@ -81,6 +86,7 @@ function viewPlay(id) {
   if (!level) { location.hash = "#/"; return; }
   const count = itemsPerLevel(level);
   S.setSetting("lastGrade", level.grade);
+  hostReads(level.grade); // this grade\'s animal reads
   document.body.classList.add("in-game");
   app.innerHTML = `
     <section class="play">
@@ -92,7 +98,7 @@ function viewPlay(id) {
         <button class="icon-btn" data-hint title="Hint" aria-label="Hint">💡</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
-      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${level.emoji}</span><p class="say"></p></div>
+      <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${hostPic(level.grade, level.emoji)}</span><p class="say"></p></div>
       <div class="card board"></div>
     </section>
     <div class="dock"></div>`;

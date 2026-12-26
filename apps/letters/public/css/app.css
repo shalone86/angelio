@@ -222,3 +222,12 @@ button.chunk.blending { background: var(--yellow); transform: translateY(-6px); 
 .lesson-focus.vowel-mark { color: var(--accent-strong); }
 /* b d p q: Nunito draws each as an exact mirror of its twin (Andika's are deliberately a little different), so the pair is as confusing as it is on paper */
 .look-card .abc, .big-letter.look .abc, .look-abc { font-family: "Nunito", system-ui, sans-serif; font-weight: 800; }
+
+/* our pictures (js/things.js) and plain icons (js/icons.js), sized like the emoji they stand for */
+.ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; flex: none; }
+.icon-btn .ico { width: 1.4em; height: 1.4em; }
+.thing { width: 1.12em; height: 1.12em; object-fit: contain; vertical-align: -0.2em; display: inline-block; pointer-events: none; }
+.mascot .thing { width: 1.5em; height: 1.5em; margin: -0.25em -0.1em; }
+.lesson-emoji .thing, .nl-emoji .thing { width: 1.5em; height: 1.5em; }
+.btn .thing { width: 1.4em; height: 1.4em; vertical-align: -0.35em; }
+.pic .thing { width: 1.3em; height: 1.3em; }

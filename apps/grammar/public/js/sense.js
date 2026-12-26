@@ -6,6 +6,8 @@
 // solved), `spoken` (read after a right answer), and `feedback` (what to say for one wrong choice).
 // Book titles are written *like this* and shown slanted. test/sense.test.js checks every bank.
 
+import { fixedOrder } from "./marks.js";
+
 export const SENSE_LEVELS = [
   {
     id: "sense-g1",
@@ -473,5 +475,5 @@ export function makeSenseRound(levelId) {
   } else {
     questions = shuffle(SENSE_BANKS[level.id]);
   }
-  return questions.slice(0, SENSE_QUESTIONS_PER_ROUND).map((item) => ({ ...item, choices: shuffle(item.choices) }));
+  return questions.slice(0, SENSE_QUESTIONS_PER_ROUND).map((item) => ({ ...item, choices: fixedOrder(item.choices, `${item.q}|${item.sentence ?? ""}|${item.answer}`) }));
 }

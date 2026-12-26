@@ -20,6 +20,7 @@ import { THINGS } from "./things.mjs";
 import { STICKER_THINGS } from "./stickers.mjs";
 import { WORLD_THINGS } from "./world-things.mjs";
 import { LESSON_THINGS } from "./lesson-things.mjs";
+import { WORD_THINGS } from "./word-things.mjs";
 import { buildFood } from "../../hub/public/js/food-voxels.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -34,6 +35,10 @@ const PEOPLE = {
   girl2: ["child-girl-idle", { hair: "#23160f", eyes: "#2a1a10", skin: "#8a5a34", dress: "#ffc93c", belt: "#ffffff", shoes: "#6b3a24" }],
   "boy-walk": ["child-walk", { hair: "#2e1d12", eyes: "#2a1a10", skin: "#a8703e", shirt: "#2f7fd8", belt: "#4a2c1a", shoes: "#4a2c1a" }],
   "girl-walk": ["child-girl-walk", { hair: "#a8582a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e0524a", belt: "#ffd9a0", shoes: "#6b3a24" }],
+  "boy-kneel": ["child-kneel", { hair: "#2e1d12", eyes: "#2a1a10", skin: "#a8703e", shirt: "#2f7fd8", belt: "#4a2c1a", shoes: "#4a2c1a" }],
+  "girl-kneel": ["child-girl-kneel", { hair: "#a8582a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e0524a", belt: "#ffd9a0", shoes: "#6b3a24" }],
+  woman: ["woman-idle", { hair: "#5a341c", eyes: "#2a1a10", skin: "#c98f5e", dress: "#3f8f8a", belt: "#ffd9a0", shoes: "#4a2c1a" }],
+  man: ["man-idle", { hair: "#2e1d12", eyes: "#2a1a10", skin: "#e8b58a", shirt: "#3a6ea8", belt: "#4a2c1a", shoes: "#3a2a20" }],
   grandpa: ["grandfather-idle", { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" }],
 };
 /** People from the Studio's variations, for stickers. */
@@ -52,6 +57,7 @@ export function piece(name) {
   else if (STICKER_THINGS[name]) out = STICKER_THINGS[name]();
   else if (WORLD_THINGS[name]) out = WORLD_THINGS[name]();
   else if (LESSON_THINGS[name]) out = LESSON_THINGS[name]();
+  else if (WORD_THINGS[name]) out = WORD_THINGS[name]();
   else if (STUDIO[name]) out = figureCells(...STUDIO[name])[0].filter((v) => v[3] !== "#3399cc");
   else if (animal) out = from(rasterize(animal.boxes, VOX_SCALE[animal.kind] ?? 3));
   else if (gardenVox(name)) out = from(gardenVox(name));

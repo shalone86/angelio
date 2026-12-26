@@ -9,7 +9,7 @@ const LONE = ["zero", "one", "two", "three", "four", "five", "six", "seven", "ei
 /** The words alone, so "Great job!" and "great job." are one recording, a counted "3" is "three", and a 💡 in front doesn't matter. */
 export const hostKey = (text) => {
   const t = String(text ?? "").toLowerCase().replace(/\s?°/g, " degrees").replace(/[\p{So}\ufe0f\u200d]/gu, " ").replace(/\s+/g, " ").trim().replace(/[.!?…:,\s]+$/, "");
-  return LONE[t] ?? t;
+  return (/^\d+$/.test(t) && LONE[t]) || t; // only a number: LONE["at"] is a function
 };
 export const hostId = (text) => lineId(hostKey(text));
 
@@ -29,7 +29,7 @@ export function hostReads(grade) { const who = HOSTS[grade]; setHostLines(who ? 
  */
 export function mixRounds(id, count, make) {
   if (globalThis.__angelioRound) return make(globalThis.__angelioRound); // tools/host-voices/collect-app.cjs plays one round at a time
-  const key = `angelio:rounds:${id}`, rounds = Array.from({ length: count }, (_, i) => make(i + 1)), what = (q) => JSON.stringify([q.say ?? q.prompt ?? q.q ?? q.instruction, q.answer]);
+  const key = `angelio:rounds:${id}`, rounds = Array.from({ length: count }, (_, i) => make(i + 1)), what = (q) => JSON.stringify([q.say ?? q.prompt ?? q.q ?? q.instruction ?? q, q.answer]);
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(key)) ?? {}; } catch { /* storage blocked, or never played */ }
   const slots = rounds[0].map((_, slot) => {

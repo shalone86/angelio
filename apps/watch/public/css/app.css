@@ -47,6 +47,8 @@ html.click-along-full, html.click-along-full body { overflow: hidden; }
   background: var(--yellow-soft); font-weight: 700; }
 .words h3 { margin: 14px 0 4px; font-size: 1.1rem; }
 .words p { margin: 6px 0; line-height: 1.55; }
+.words .refs { margin-left: 4px; font-size: .75em; font-weight: 800; line-height: 0; opacity: .75; }
+.words .sources { margin: 6px 0; padding-left: 1.6em; line-height: 1.5; overflow-wrap: anywhere; }
 
 /* A course: numbered lessons */
 .start-btn { align-self: center; }

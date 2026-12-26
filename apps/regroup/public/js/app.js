@@ -2,15 +2,14 @@
 // 1 ten breaks into 10 ones (it moves right). Plain ES modules, no build step (same setup as
 // the articulation and Hablar apps).
 
-import { stickerPic } from "./kit/sticker-pics.js";
-import { INT_PLACES, WORLDS, STAGES, WATCH_KINDS, stageById, stagesOfWorld, makeStage, itemKey, countOf, exampleFor, zeroExampleFor, hasZeroDemo, starsFor } from "./math.js";
+import { INT_PLACES, WORLDS, STAGES, WATCH_KINDS, stageById, stagesOfWorld, makeStage, ROUNDS, countOf, exampleFor, zeroExampleFor, hasZeroDemo, starsFor } from "./math.js";
 import { Game } from "./game.js";
 import { Quick } from "./quick.js";
 import { Meet } from "./meet.js";
 import { viewMat } from "./mat.js";
 import * as B from "./board.js";
 import { speak, stop, clearAutoMute, browserVoices, preload, whenQuiet } from "./kit/tts.js";
-import { stickerBook, wireVoiceToggle } from "./kit/ui.js";
+import { stickerBook, wireVoiceToggle, stickerHtml, STICKERS } from "./kit/ui.js";
 import { health } from "./kit/api.js";
 import { sfx } from "./kit/sound.js";
 import * as S from "./kit/store.js";
@@ -24,13 +23,14 @@ import { viewShow } from "./show.js";
 import { estLevel, estForGrade } from "./estimate.js";
 import { viewEstimate, viewEstWatch } from "./estview.js";
 import { jingleOnce } from "./kit/jingle.js";
-import { vary } from "./kit/vary.js";
+import { vary } from "./ways.js";
 import { STICKER_WORLD } from "./kit/stickers.js";
 import { todayNext, todayAdvance, todayMarkDone } from "./kit/today.js";
 
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
-import { loadThings } from "./things.js";
+import { loadThings, hostPic } from "./things.js";
+import { hostReads, mixRounds } from "./host-voice.js";
 import { plainIcons } from "./icons.js";
 plainIcons(); // our pictures and icons in place of emoji
 loadThings();
@@ -38,22 +38,6 @@ const app = document.getElementById("app");
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
-const STICKERS = ["🦄", "🚀", "🦖", "🌈", "🐙", "🎈", "🦋", "🐢", "🌟", "🐝", "🦕", "🐼", "🐬", "🐶", "🐱", "🐴", "🐑", "🐸",
-  "🦉", "🐞", "🦊", "🐻", "🐧", "🐳", "🦒", "🐘", "🐰", "🦆", "🚂", "🚁", "⛵", "🚒", "🚜", "🎠", "🏰", "🏡", "⛪", "🌳", "🌻",
-  "🍄", "🌷", "⛲", "🧸", "🪁", "🍩", "🍦", "🍉", "🕊️", "👼", "🐟",
-  // From our faith (about one sticker in four): church, cross, rosary, candle, praying hands, bread and
-  // grapes, the Lamb, a bell, a rose for Mary, the star of Bethlehem, the ox and donkey at the manger.
-  "⛪", "✝️", "📿", "🕯️", "🙏", "🍞", "🍇", "🐑", "🔔", "🌹", "🌟", "🐂", "🫏", "👼", "🕊️",
-  // Our own drawings (emoji have no Mary, chalice or Sacred Heart): angelio.org/stickers/art/
-  "art:mary", "art:baby-jesus", "art:sacred-heart", "art:chalice", "art:monstrance", "art:bible", "art:lily",
-  "art:st-joseph", "art:st-francis", "art:guardian-angel", "art:holy-family", "art:rosary", "art:agnus-dei", "art:advent-wreath", "art:loaves-fishes"];
-const ART = { mary: "The Virgin Mary", "baby-jesus": "Baby Jesus", "sacred-heart": "Sacred Heart", chalice: "Chalice", monstrance: "Monstrance", bible: "Holy Bible", lily: "Lily",
-  "st-joseph": "St. Joseph", "st-francis": "St. Francis", "guardian-angel": "Guardian angel", "holy-family": "The Holy Family", rosary: "Rosary", "agnus-dei": "Lamb of God", "advent-wreath": "Advent wreath", "loaves-fishes": "Loaves and fishes" };
-/** A sticker as HTML: an emoji, or one of our drawings ("art:mary"). */
-const stickerHtml = (e) => (String(e).startsWith("art:")
-  ? `<img class="art-sticker" src="https://angelio.org/stickers/art/${esc(e.slice(4))}.svg" alt="${esc(ART[e.slice(4)] ?? "sticker")}" draggable="false">`
-  : stickerPic(e) ? `<img class="art-sticker" src="https://angelio.org/stickers/pics/${stickerPic(e)}.webp" alt="${esc(e)}" draggable="false">` : esc(e));
-
 const starsHtml = (n) => `<span class="stars" aria-label="${n} of 3 stars">${"★".repeat(n)}<span class="off">${"★".repeat(3 - n)}</span></span>`;
 const placeChips = (places, PL = INT_PLACES) => PL.slice(0, places).reverse().map((p, k) => `<span class="chipmini c${places - 1 - k}">${p.letter}</span>`).join("");
 
@@ -77,6 +61,7 @@ function route() {
   cleanup = null;
   stop({ count: false });
   clearAutoMute();
+  hostReads(null); // the usual voice, until a lesson opens
   B.clearFx();
   B.setSlow(1);
   document.body.classList.remove("in-game");
@@ -173,7 +158,7 @@ function finishSense(level, mistakes, next) {
 
 function playShell(stage, { watch = false } = {}) {
   document.body.classList.add("in-game");
-  const w = WORLDS[stage.world - 1];
+  hostReads(stage.world); // this grade's animal reads
   app.innerHTML = `
     <section class="play">
       <div class="play-top">
@@ -184,7 +169,7 @@ function playShell(stage, { watch = false } = {}) {
         <button class="icon-btn toggle" data-voice aria-pressed="${S.settings().readAloud}" title="Read aloud">🔊</button>
       </div>
       <div class="bubble" aria-live="polite">
-        <span class="mascot" aria-hidden="true">${w.emoji}</span>
+        <span class="mascot" aria-hidden="true">${hostPic(stage.world)}</span>
         <p class="say"></p>
         <button class="icon-btn replay" aria-label="Say it again">🔁</button>
       </div>
@@ -228,8 +213,7 @@ function viewPlay(id) {
   const compact = stage.world === 4 && window.innerWidth < 560;
   const blocksOn = wireToggles(shell, () => game, compact ? false : S.settings().blocks);
   const meet = stage.kind === "meet";
-  const problems = meet ? [] : makeStage(stage, Date.now(), S.seenQuestions(stage.id));
-  if (!meet) S.rememberQuestions(stage.id, problems.map(itemKey), 25);
+  const problems = meet ? [] : mixRounds(stage.id, ROUNDS, (n) => makeStage(stage, n));
   let mistakes = 0, hints = 0;
 
   // 📖 opens the "How it works" card again over the problem; back, its line is said again (kit/lesson.js).

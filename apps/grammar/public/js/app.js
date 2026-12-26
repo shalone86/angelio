@@ -24,7 +24,8 @@ import { viewCopy } from "./copy.js";
 
 import { front } from "./kit/front.js"; // the front page every learning app shares (kit/front.js)
 import * as todayMod from "./today.js";
-import { loadThings, lessonPic } from "./things.js";
+import { loadThings, hostPic } from "./things.js";
+import { hostReads } from "./host-voice.js";
 import { plainIcons } from "./icons.js";
 plainIcons(); // our pictures and icons in place of emoji
 loadThings();
@@ -59,6 +60,7 @@ const route = createRouter([
   })],
 ], {
   before() {
+    hostReads(null); // the usual voice, until a lesson opens
     stop();
     FX.clearFx();
     document.body.classList.remove("in-game");
@@ -87,6 +89,7 @@ function viewPlay(id) {
   }
 
   S.setSetting("lastWorld", stage.world);
+  hostReads(stage.world); // this grade's animal reads
   document.body.classList.add("in-game");
 
   app.innerHTML = `
@@ -100,7 +103,7 @@ function viewPlay(id) {
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
       <div class="bubble" aria-live="polite">
-        <span class="mascot" aria-hidden="true">${lessonPic(stage.emoji)}</span>
+        <span class="mascot" aria-hidden="true">${hostPic(stage.world)}</span>
         <p class="say"></p>
       </div>
       <div class="card game-stage"></div>

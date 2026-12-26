@@ -9,7 +9,10 @@ export const thing = (file) => `<img class="thing" src="things/${file}.webp" alt
 /** Lessons named by a mark that is also used in sentences (▲ ●) or on a button (💬), so only the lesson's own picture changes. */
 const LESSON_PICS = { "▲": "noun", "●": "verb", "💬": "bubble" };
 export const lessonPic = (emoji) => (LESSON_PICS[emoji] ? thing(LESSON_PICS[emoji]) : emoji);
+/** Who hosts each grade: its picture and its recorded voice (host-voice.js). */
+export const HOSTS = { 1: "penguin", 2: "parrot", 3: "deer", 4: "wolf", 5: "swan" };
+export const hostPic = (grade) => thing(`host-${HOSTS[grade] ?? HOSTS[1]}`);
 /** Every picture file in things/. */
-export const FILES = [...new Set([...Object.values(THING_PICS), ...Object.values(LESSON_PICS)])];
+export const FILES = [...new Set([...Object.values(THING_PICS), ...Object.values(LESSON_PICS), ...Object.values(HOSTS).map((h) => `host-${h}`)])];
 /** Fetch them all early, so none pops in late in the middle of a question. */
 export function loadThings() { for (const n of FILES) new Image().src = `things/${n}.webp`; }

@@ -9,14 +9,18 @@ import { wireVoiceToggle } from "./kit/ui.js";
 import { sfx } from "./kit/sound.js";
 import * as S from "./kit/store.js";
 import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
-import { leadIn } from "./kit/vary.js";
+import { leadIn } from "./ways.js";
+import { ROUNDS } from "./math.js";
+import { hostPic } from "./things.js";
+import { hostReads, mixRounds } from "./host-voice.js";
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const GOOD = ["Yes!", "That's right!", "You got it!", "Great!", "Nice estimating!", "Super!"];
+export const GOOD = ["Yes!", "That's right!", "You got it!", "Great!", "Nice estimating!", "Super!"];
 
 function shell(app, level, { watch = false, count = 0 } = {}) {
   document.body.classList.add("in-game");
+  hostReads(level.grade); // this grade's animal reads
   app.innerHTML = `
     <section class="play sense est">
       <div class="play-top">
@@ -26,7 +30,7 @@ function shell(app, level, { watch = false, count = 0 } = {}) {
         <button class="icon-btn toggle" data-voice aria-pressed="${S.settings().readAloud}" title="Read aloud">🔊</button>
       </div>
       <div class="bubble" aria-live="polite">
-        <span class="mascot" aria-hidden="true">${level.emoji}</span>
+        <span class="mascot" aria-hidden="true">${hostPic(level.grade)}</span>
         <p class="say"></p>
         <button class="icon-btn replay" aria-label="Say it again">🔁</button>
       </div>
@@ -49,7 +53,7 @@ function shell(app, level, { watch = false, count = 0 } = {}) {
 export function viewEstimate(app, id, { finish }) {
   const level = estLevel(id);
   if (!level) { location.hash = "#/"; return; }
-  const round = makeEstLevel(level, Date.now());
+  const round = mixRounds(level.id, ROUNDS, (n) => makeEstLevel(level, n));
   const { $, say, sayAgain } = shell(app, level, { count: round.length });
   const dock = $(".dock");
   let k = 0, mistakes = 0, alive = true;

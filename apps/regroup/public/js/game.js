@@ -7,7 +7,7 @@ export { spoken };
 import * as B from "./board.js";
 import { speak, stop } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
-import { vary, leadIn, praise, tryAgain } from "./kit/vary.js";
+import { vary, leadIn, praise, tryAgain } from "./ways.js";
 
 class Abort extends Error {}
 
@@ -126,10 +126,11 @@ export class Game {
       [{ label: "✅ Yes, the same", value: true }, { label: "❌ No, different", value: false }],
       same,
       same ? `${this.t(got)} is the same as ${this.t(c.a)}!` : `${this.t(got)} is not ${this.t(c.a)}. They are different.`,
+      same ? "They are the same!" : "They are different.",
     );
     this.dock("");
-    if (same) await this.say(`Yes! We got ${this.t(c.a)} back, so ${this.t(c.a)} ${OPS[c.op].sign} ${this.t(c.b)} = ${this.t(c.claim)} is right! ✅`, { wait: true });
-    else await this.say(`No! We got ${this.t(got)}, not ${this.t(c.a)}. So ${this.t(c.claim)} is not right. It should be ${this.t(c.truth)}.`, { wait: true });
+    if (same) await this.say(`Yes! We got ${this.t(c.a)} back, so ${this.t(c.a)} ${OPS[c.op].sign} ${this.t(c.b)} = ${this.t(c.claim)} is right! ✅`, { wait: true, aloud: "Yes! We got the first number back, so it's right!" });
+    else await this.say(`No! We got ${this.t(got)}, not ${this.t(c.a)}. So ${this.t(c.claim)} is not right. It should be ${this.t(c.truth)}.`, { wait: true, aloud: `No! They don't match, so that's not right. It should be ${this.t(c.truth)}.` });
   }
 
   // ───────────── drawing ─────────────
@@ -197,12 +198,12 @@ export class Game {
    * screen and is allowed to finish; the next line is spoken right after it. If the child moves on
    * quickly, only the newest line is spoken, so the voice never falls behind the game.
    */
-  async say(html, { wait } = {}) {
+  async say(html, { wait, aloud = html } = {}) {
     if (this.dead) throw new Abort();
     const p = this.els.bubble.querySelector(".say");
     p.innerHTML = html;
     B.pop(this.els.bubble, 1.03);
-    const text = (this.lastSaid = spoken(html));
+    const text = (this.lastSaid = spoken(aloud)); // `aloud`: a shorter way to say what is shown
     if (this.auto) {
       await Promise.all([speak(text), this.wait(1400)]);
       await this.wait(250);
@@ -241,7 +242,7 @@ export class Game {
   }
 
   /** Yes / no style question. Returns once the right choice has been made. */
-  async choice(options, correct, wrongMsg) {
+  async choice(options, correct, wrongMsg, aloud = wrongMsg) {
     let first = true;
     for (;;) {
       this.dock(`<div class="choices">${options.map((o, k) => `<button class="btn big choice" data-k="${k}">${o.label}</button>`).join("")}</div>`);
@@ -257,7 +258,7 @@ export class Game {
       first = false;
       this.mistakes++;
       sfx.oops();
-      await this.say(wrongMsg, { wait: true });
+      await this.say(wrongMsg, { wait: true, aloud });
       this.dock("");
       return false;
     }
@@ -349,7 +350,7 @@ export class Game {
     const lane = this.lane[i];
     const origCount = this.tray.a[i];
     let removed = 0;
-    const label = () => `Take away ${this.cnt(n, i)}, then tap Done!`;
+    const label = () => `Take away ${this.cnt(n, i)}. Then tap Done!`;
     this.els.bubble.querySelector(".say").innerHTML = label();
     speak(spoken(label()));
     const renderDock = () => {
@@ -410,7 +411,7 @@ export class Game {
           if (counter) counter.textContent = "0";
           const msg = `Oops! You took away ${wrongRemoved}, not ${n}. Count carefully and try again!`;
           this.els.bubble.querySelector(".say").innerHTML = msg;
-          speak(msg);
+          speak(`Oops! Take away ${this.cnt(n, i)}. Count carefully and try again!`); // how many were taken away is shown, not said: it would need its own recording
         }
       };
       lane.onclick = (e) => removeOne(e.target.closest(".pc"));
@@ -445,7 +446,7 @@ export class Game {
     const c = this.plan.cols[i];
     const terms = [c.carryIn ? 1 : null, c.top, i < this.lenB ? c.bot : null].filter((x) => x !== null);
     if (terms.length === 1) {
-      await this.bringDown(i, c.top, `No more ${this.name(i)} to add, so the ${c.top} stays the same. Bring it down! Tap the ${c.top}.`);
+      await this.bringDown(i, c.top, `No more ${this.name(i)} to add. The ${c.top} stays the same. Bring it down! Tap the ${c.top}.`);
       return;
     }
     if (this.blocks && this.tray.b[i] > 0) {
@@ -468,11 +469,11 @@ export class Game {
       this.paint();
       const intro = v === c.sum ? `Yes! ${c.sum} ${this.name(i)}!` : `Yes, ${c.digit} goes here!`;
       const across = this.dec && i === this.dec - 1 ? " It crosses the decimal point!" : "";
-      await this.say(`${intro} That's too many for one lane. 10 ${this.name(i)} make 1 ${this.one(i + 1)}. Tap the ${this.name(i)} to trade 10 of them for 1 ${this.one(i + 1)}. It moves LEFT ⬅${across}`);
+      await this.say(`${intro} That's too many for one lane. 10 ${this.name(i)} make 1 ${this.one(i + 1)}. Tap the ${this.name(i)} to trade 10 of them for 1 ${this.one(i + 1)}. It moves LEFT! ⬅${across}`);
       // With blocks: tap the blocks. Without: tap anywhere in the lane (the number, the box…).
       await this.tapOn(this.blocks ? [this.q(i, ".ta")] : [this.lane[i]], `Tap the ${this.name(i)}, in the ${this.PL[i].Name} lane!`);
       await this.tradeUp(i);
-      await this.say(`${this.cnt(c.digit, i)} stay here, and 1 ${this.one(i + 1)} moved over to the ${this.name(i + 1)}!`, { wait: true });
+      await this.say(`${this.cnt(c.digit, i)} ${c.digit === 1 ? "stays" : "stay"} here. 1 ${this.one(i + 1)} moved over to the ${this.name(i + 1)}!`, { wait: true });
     } else {
       this.ans[i] = dgs(c.digit, i, "fresh");
       this.paint();
@@ -536,15 +537,15 @@ export class Game {
         await this.say(`No ${this.name(i)} left. We're done with this lane!`, { wait: true });
         return;
       }
-      await this.bringDown(i, work, `No ${this.name(i)} to take away, so the ${work} stays the same. Bring it down! Tap the ${work}.`);
+      await this.bringDown(i, work, `No ${this.name(i)} to take away. The ${work} stays the same. Bring it down! Tap the ${work}.`);
       return;
     }
     const enough = work >= bot;
-    await this.say(vary("enough", [`We have ${this.cnt(work, i)}. Is that enough to take away ${bot}?`, `There are ${this.cnt(work, i)}. Can we take away ${bot}?`, `${this.cnt(work, i)}. Do we have enough to take away ${bot}?`]));
+    await this.say(`We have ${this.cnt(work, i)}. ${vary("enough", [`Is that enough to take away ${bot}?`, `Can we take away ${bot}?`])}`);
     await this.choice(
       [{ label: "✅ Yes, enough!", value: true }, { label: "🔁 No, trade!", value: false }],
       enough,
-      enough ? `We have ${work}. That's enough to take away ${bot}! No trade needed.` : `We only have ${this.cnt(work, i)}. We can't take away ${bot}! Let's trade.`,
+      enough ? `That's enough to take away ${bot}! No trade needed.` : `That's not enough to take away ${bot}. Let's trade.`,
     );
     if (!enough) {
       const chain = c.chain;
@@ -560,7 +561,7 @@ export class Game {
     if (this.blocks) await this.takeAway(i, bot);
     else { this.tray.a[i] -= bot; this.paint(); }
     await this.say(`${this.work[i]} − ${bot} = ?`);
-    await this.numberPad({ correct: c.digit, hint: this.blocks ? `Count the ${this.name(i)} that are left!` : `Start at ${this.work[i]} and count back ${bot}.` });
+    await this.numberPad({ correct: c.digit, hint: this.blocks ? `Count the ${this.name(i)} that are left!` : `Start at ${this.work[i]}. Count back ${bot}!` });
     const leadingZero = c.digit === 0 && i > lastNonZero;
     this.ans[i] = dg(c.digit, i, leadingZero ? "fresh zero-lead" : "fresh");
     this.paint();
@@ -579,8 +580,8 @@ export class Game {
   async tradeDown(k) {
     const i = k - 1;
     const v = this.work[k];
-    await this.say(`Tap the ${v} in the ${this.name(k)} to take away 1 ${this.one(k)}.`);
-    await this.tapOn([this.srcCell(k), this.q(k, ".ta")], `We need 1 ${this.one(k)}. Tap the ${v} in the ${this.PL[k].Name} lane!`);
+    await this.say(`Tap the ${v} in the ${this.name(k)}. That takes away 1 ${this.one(k)}.`);
+    await this.tapOn([this.srcCell(k), this.q(k, ".ta")], `We need 1 ${this.one(k)}. Tap the ${v} in the ${this.name(k)}!`);
 
     // 1) take one from lane k: cross out, write v − 1, pick up "1 ten" (and lift a rod)
     const fromCell = this.srcCell(k);
@@ -624,14 +625,14 @@ export class Game {
     })();
     await Promise.all([blocks, numbers]);
     this.paint();
-    await this.say(`1 ${this.one(k)} is 10 ${this.name(i)}. ${before} + 10 = ${this.work[i]} ${this.name(i)}!`, { wait: true });
+    await this.say(`1 ${this.one(k)} is 10 ${this.name(i)}. ${before} + 10 = ${this.work[i]}!`, { wait: true });
   }
 
   /** Copy a number that doesn't change straight down into the answer, by tapping it. */
   async bringDown(i, value, msg) {
     const src = this.srcCell(i);
     await this.say(msg);
-    await this.tapOn([src, this.q(i, ".ans")], `Tap the ${value} at the top of the ${this.PL[i].Name} lane.`);
+    await this.tapOn([src, this.q(i, ".ans")], `Tap the ${value} at the top!`);
     sfx.slide();
     await B.flyDigit(src, this.q(i, ".ans"), dg(value, i), "", { arc: 0, dur: 650 });
     this.ans[i] = dg(value, i, "fresh");
@@ -688,7 +689,7 @@ export class Game {
     sfx.win();
     B.confetti(40);
     this.dock("");
-    await this.say(`${this.t(a)} ${OPS[op].sign} ${this.t(b)} = <b class="answer">${this.t(total)}</b> 🎉 ${vary("done", ["Awesome!", "You did it!", "Super trading!", "Great job!", "Wow!", "You're a regrouping star!", "Fantastic!"])}`, { wait: true });
+    await this.say(`${this.t(a)} ${OPS[op].sign} ${this.t(b)} = <b class="answer">${this.t(total)}</b>! 🎉 ${vary("done", ["Awesome!", "You did it!", "Super trading!", "Great job!", "Wow!", "You're a regrouping star!", "Fantastic!"])}`, { wait: true });
     return { mistakes: this.mistakes, hints: this.hints, total };
   }
 }

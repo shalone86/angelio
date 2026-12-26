@@ -3,7 +3,7 @@
 # The battle is only told as "the city was free". Her death is told gently, with no fire: she looked at the cross and said the Name of Jesus.
 title: Saint Joan of Arc and the Hidden King
 slug: saint-joan-of-arc
-status: draft
+status: reviewed
 course: saints-knights-3d
 number: 5
 excerpt: >-
@@ -252,14 +252,14 @@ sections:
       - { at: Years later the, camera: wide }
 
   - id: first-q
-    say: "Who did Joan say we must serve first? The king, god, or the soldiers?"
+    say: "Who did Joan say we must serve first? The king, God, or the soldiers?"
     ask:
       choose:
         - { text: "The king", say: "The king" }
         - { text: "God", say: "god" }
         - { text: "The soldiers", say: "the soldiers" }
       answer: 2
-      recap: { say: "Who did Joan say we must serve first? The king, god, or the soldiers?", q: "Who did Joan say we must serve first?" }
+      recap: { say: "Who did Joan say we must serve first? The king, God, or the soldiers?", q: "Who did Joan say we must serve first?" }
     cues: []
 
   # 6. Heaven, and today
@@ -269,7 +269,7 @@ sections:
     cues:
       - { at: 0, go: heaven, camera: wide, joan-h: pray }
       - { at: Today many churches, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
-      - { at: with her banner, dad-t: point, kid-1: stand, kid-2: hold-wide }
+      - { at: with her banner, camera: statue, dad-t: point, kid-1: stand, kid-2: hold-wide }
 
   - id: remember
     say: Let's remember! Five quick questions.

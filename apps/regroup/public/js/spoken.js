@@ -8,6 +8,7 @@ export function spoken(text) {
       const dollars = d.replace(/,/g, "");
       const cents = Number(c);
       const dw = `${dollars} ${dollars === "1" ? "dollar" : "dollars"}`;
+      if (dollars === "0" && cents) return `${cents} ${cents === 1 ? "cent" : "cents"}`;
       return cents ? `${dw} and ${cents} ${cents === 1 ? "cent" : "cents"}` : dw;
     })
     .replace(/\$(\d[\d,]*)/g, (_, d) => `${d.replace(/,/g, "")} dollars`)
