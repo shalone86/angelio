@@ -1,0 +1,332 @@
+# Saints of the Whole World 4: Mariam Baouardy (Saint Mary of Jesus Crucified). The yard in Galilee, the cave, a family's kitchen, the convent in France, the building yard at Bethlehem, heaven, an icon corner today.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# The man who hurt her is only "a man": his religion is not said (a private note for grown-ups is in the sources), and nobody is hurt on screen.
+title: Saint Mariam and the Two Little Birds
+slug: saint-mariam-baouardy
+status: draft
+course: saints-world-3d
+number: 4
+excerpt: >-
+  Two little birds, and a promise that lasts for ever. For kids.
+watch_id: saint-mariam-baouardy
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, history-saints, whole-world, clean-monday, whole-world-2]
+kicker: Saints of the Whole World · Saint 4
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  respell: { Mariam: Mahree-ahm, Melkite: Mel-kite }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    jesus: { speaker: "qwen:jesus", speed: 0.9 }
+    mariam: { speaker: "qwen:saint-martha", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a3a8a", "#c87ab0", "#ffd9b0"]
+  lead: "Saint"
+  title: "Mariam"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-mariam-idle, size: 1.75, pos: [0, 0, 0.1], look: { eyes: "#2a1a10", skin: "#dcaa7c" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#dcaa7c", dress: "#3f8ab0", shoes: "#5a3b26" } }
+    - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8603a", shoes: "#5a3b26" } }
+stage:
+  set: galilee-yard
+  cast:
+    mar-v: { body: child-girl, figure: child-girl-idle, mark: girl, recolor: { "#3399cc": "#dcaa7c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#dcaa7c", dress: "#3f8ab0", shoes: "#5a3b26" } }
+    uncle: { body: man-beard, figure: man-beard-idle, mark: uncle, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+    aunt: { body: woman, figure: woman-veil-idle, mark: aunt, recolor: { "#f4efe6": "#f0e6d0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#5a7a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+  props:
+    birds: { kit: bird-bath, mark: bath }
+  away:
+    cave:
+      set: mariam-cave
+      cast:
+        mar-c: { body: child-girl, figure: child-girl-asleep, mark: bed, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#dcaa7c", dress: "#3f8ab0", shoes: "#5a3b26" } }
+        lady: { body: woman, figure: mary-idle, mark: lady, recolor: { "#7b2333": "#3f78c8" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+    egypt:
+      set: lucy-harbor
+      cast:
+        mar-e: { body: child-girl, figure: child-girl-idle, mark: lucy, recolor: { "#3399cc": "#dcaa7c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#dcaa7c", dress: "#5a6ab0", shoes: "#5a3b26" } }
+        aunt-e: { body: woman, figure: woman-veil-idle, mark: mother, recolor: { "#f4efe6": "#f0e6d0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#5a7a4a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        uncle-e: { body: man-beard, figure: man-beard-idle, mark: n2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a4a3a", belt: "#4a3020", shoes: "#5a4030" } }
+    kitchen:
+      set: clean-kitchen
+      cast:
+        mar-k: { body: woman, figure: woman-veil-idle, mark: mom-k, recolor: { "#f4efe6": "#e8dcc4" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#dcaa7c", dress: "#3f8ab0", belt: "#3a2a20", shoes: "#3a2a20" } }
+        gran-k: { body: old-man, figure: old-man-idle, mark: dad-k, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        kid-a: { body: child, figure: child-idle, mark: bro, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a6a4a", shoes: "#5a3b26" } }
+        kid-b: { body: child-girl, figure: child-girl-idle, mark: sis-k, recolor: { "#3399cc": "#c89060" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", dress: "#a86a5a", shoes: "#5a3b26" } }
+    france:
+      set: pau-cloister
+      cast:
+        mar-f: { body: woman, figure: saint-mariam-idle, mark: mariam, look: { eyes: "#2a1a10", skin: "#dcaa7c" } }
+        fs-1: { body: woman, figure: nun-brown-idle, mark: s1, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        fs-2: { body: woman, figure: nun-brown-idle, mark: s2, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        fs-3: { body: woman, figure: nun-brown-idle, mark: s3, look: { eyes: "#2a1a10", skin: "#f2cfae" } }
+        fs-4: { body: woman, figure: nun-brown-idle, mark: s4, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
+    yard:
+      set: bethlehem-yard
+      cast:
+        mar-y: { body: woman, figure: saint-mariam-idle, mark: mariam, look: { eyes: "#2a1a10", skin: "#dcaa7c" } }
+        wk-1: { body: man, figure: man-idle, mark: w1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b8784a", shirt: "#c8a86a", belt: "#4a3020", shoes: "#5a4030" } }
+        wk-2: { body: man-beard, figure: man-beard-idle, mark: w2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#5a7a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        wk-3: { body: man, figure: man-idle, mark: w3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a86a40", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        ys-1: { body: woman, figure: nun-brown-idle, mark: s2, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+      props:
+        convent: { kit: carmel-house, mark: house }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mar-h: { body: woman, figure: saint-mariam-idle, mark: martyr, halo: add, look: { eyes: "#2a1a10", skin: "#dcaa7c" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+    today:
+      set: icon-corner
+      feast: icon-nativity
+      cast:
+        kid-1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#dcaa7c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#dcaa7c", dress: "#c84a5a", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#3f8a7a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#f0e6d0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#dcaa7c", dress: "#4a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        dad-t: { body: man-beard, figure: man-beard-idle, mark: dad, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#5a6a4a", belt: "#4a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The two little birds
+  - id: lead-1
+    say: >-
+      Long ago, in a village near Nazareth, there lived a little girl named Mariam. Her mother and her father had died, so she lived with her uncle and her aunt. Mariam had two little birds, and she loved them very much.
+    cues:
+      - { at: 0, camera: wide, card: none, mar-v: stand, uncle: hands-back, aunt: hands-back }
+      - { at: Mariam had two, camera: near, mar-v: hold-wide }
+
+  - id: explain-1
+    say: >-
+      One day, she wanted to give her birds a bath. But the little birds died. Mariam was so sad! Then, deep in her heart, she heard these words,
+    cues:
+      - { at: 0, mar-v: hold-out }
+      - { at: But the little, light: birds.still, mar-v: { pose: stand, eyes: sad } }
+      - { at: Mariam was so, camera: wide, mar-v: { pose: pray-standing, eyes: sad }, aunt: { pose: hold-wide, eyes: sad } }
+
+  - id: quote-1
+    say: >-
+      If you would like to give me your heart, I will stay with you for ever.
+    voices: { "If you": jesus }
+    quote: { cite: "Latin Patriarchate of Jerusalem", highlight: "I will stay with you for ever" }
+    cues:
+      - { at: 0, card: quote, mar-v: { pose: pray-standing, eyes: normal } }
+      - { at: end, card: none }
+
+  - id: heart-q
+    say: "What did Mariam hear in her heart? I will buy you a horse, i will stay with you for ever, or you must run away?"
+    ask:
+      choose:
+        - { text: "I will buy you a horse", say: "I will buy you a horse" }
+        - { text: "I will stay with you for ever", say: "i will stay with you for ever" }
+        - { text: "You must run away", say: "you must run away" }
+      answer: 2
+      recap: { say: "What did Mariam hear in her heart? I will buy you a horse, i will stay with you for ever, or you must run away?", q: "What did Mariam hear in her heart?" }
+    cues: []
+
+  # 2. The lady in blue
+  - id: lead-2
+    say: >-
+      For ever! So Mariam gave her whole heart to Jesus. Then her family moved to Egypt. When she was a big girl, a man got very angry, because she would not stop being a Christian. He hurt her very badly, and he left her in the street. But Mariam woke up in a cave, and somebody was taking care of her!
+    cues:
+      - { at: 0, camera: wide, mar-v: hands-up, aunt: { pose: hands-back, eyes: normal } }
+      - { at: Then her family, go: egypt, camera: wide, mar-e: stand, aunt-e: hands-back, uncle-e: hands-back }
+      - { at: When she was, camera: lucy, mar-e: pray-standing }
+      - { at: But Mariam woke, go: cave, camera: wide, lady: pray-standing }
+      - { at: and somebody was, camera: near }
+
+  - id: explain-2
+    say: >-
+      It was a lady in blue. For four weeks, she fed Mariam, and she taught her about God, until Mariam was well again. Mariam said it was the Virgin Mary!
+    cues:
+      - { at: 0, camera: wide, lady: stand }
+      - { at: For four weeks, holds: { bowl: lady }, lady: hold-out }
+      - { at: Mariam said it, holds: { bowl: none }, camera: near, lady: hold-wide }
+
+  - id: lady-q
+    say: "Who did Mariam say took care of her? The Virgin Mary, a queen of Egypt, or her two birds?"
+    ask:
+      choose:
+        - { text: "The Virgin Mary", say: "The Virgin Mary" }
+        - { text: "A queen of Egypt", say: "a queen of Egypt" }
+        - { text: "Her two birds", say: "her two birds" }
+      answer: 1
+      recap: { say: "Who did Mariam say took care of her? The Virgin Mary, a queen of Egypt, or her two birds?", q: "Who did Mariam say took care of her?" }
+    cues: []
+
+  # 3. The little nothing
+  - id: lead-3
+    say: >-
+      The Virgin Mary! When Mariam grew up, she went to work in people's houses. She cooked, and she cleaned, and she loved to help the poor families.
+    cues:
+      - { at: 0, go: kitchen, camera: wide, mar-k: stand, gran-k: stand, kid-a: stand, kid-b: stand }
+      - { at: She cooked and, mar-k: hold-out }
+      - { at: and she loved, mar-k: hold-wide, kid-a: hands-back, kid-b: stand, gran-k: hold-wide }
+
+  - id: explain-3
+    say: >-
+      Then she went far away to France, and she became a Carmelite sister. The sisters loved her! But Mariam never bragged. She called herself, the little nothing. And she said,
+    cues:
+      - { at: 0, go: france, camera: wide, mar-f: hands-back, fs-1: stand, fs-2: hands-back, fs-3: hands-back, fs-4: stand }
+      - { at: The sisters loved, fs-1: hold-wide, fs-2: hold-wide, fs-3: wave, fs-4: wave }
+      - { at: But Mariam never, camera: near, mar-f: pray-standing, fs-1: stand, fs-2: hands-back, fs-3: stand, fs-4: stand }
+
+  - id: quote-2
+    say: >-
+      If you think to do good for your brother, God will think of you.
+    voices: { "If you": mariam }
+    quote: { cite: "Latin Patriarchate of Jerusalem", highlight: "God will think of you" }
+    cues:
+      - { at: 0, card: quote, mar-f: hold-wide }
+      - { at: end, card: none, mar-f: pray-standing }
+
+  - id: nothing-q
+    say: "What did Sister Mariam call herself? The great queen, the big boss, or the little nothing?"
+    ask:
+      choose:
+        - { text: "The great queen", say: "The great queen" }
+        - { text: "The big boss", say: "the big boss" }
+        - { text: "The little nothing", say: "the little nothing" }
+      answer: 3
+      recap: { say: "What did Sister Mariam call herself? The great queen, the big boss, or the little nothing?", q: "What did Sister Mariam call herself?" }
+    cues: []
+
+  # 4. Bethlehem
+  - id: lead-4
+    say: >-
+      The little nothing! Then Sister Mariam went back to her own land, to Bethlehem, where Jesus was born. The sisters needed a house there. And only Mariam could speak Arabic with the builders. So she showed them what to do!
+    cues:
+      - { at: 0, go: yard, camera: wide, mar-y: stand, wk-1: stand, wk-2: hands-back, wk-3: stand, ys-1: hands-back }
+      - { at: And only Mariam, camera: near, mar-y: hold-wide }
+      - { at: So she showed, camera: wide, mar-y: hold-out, holds: { stone: wk-1 }, wk-1: hold-out }
+
+  - id: build-tap
+    say: >-
+      Tap the stones to build the house!
+    ask:
+      tap: convent.stones
+      q: Tap the stones to build the house!
+      hint: 4
+      then: { light: convent.build }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Sister Mariam helped to build a house for the sisters in Bethlehem."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: house }
+
+  - id: explain-4
+    say: >-
+      Look how tall it is! One very hot day, Sister Mariam carried drinks to the builders. She fell down the stairs, and she broke her arm. She got very sick, and in a few days, she died. She was only thirty-two.
+    cues:
+      - { at: 0, camera: wide, holds: { stone: none }, wk-1: hands-up, wk-2: hold-wide, wk-3: hold-wide, ys-1: hold-wide, mar-y: hands-up }
+      - { at: One very hot, holds: { jug: mar-y }, mar-y: hold-out, wk-1: stand, wk-2: hands-back, wk-3: stand, ys-1: hands-back }
+      - { at: She fell down, holds: { jug: none }, mar-y: { pose: stand, eyes: sad } }
+      - { at: She got very, hide: mar-y, wk-2: { pose: pray-standing, eyes: sad }, wk-3: { pose: pray-standing, eyes: sad }, wk-1: { pose: pray-standing, eyes: sad }, ys-1: { pose: pray-standing, eyes: sad } }
+
+  # 5. Heaven, and today
+  - id: heaven
+    say: >-
+      And Jesus kept his promise. He stays with her for ever! Now Saint Mariam is with him in heaven. She was a Melkite, and Melkites are Eastern Catholics. And this is how she prayed,
+    cues:
+      - { at: 0, go: heaven, camera: wide, mar-h: pray }
+      - { at: She was a, camera: card, mar-h: hold-wide }
+      - { at: And this is, mar-h: pray }
+
+  - id: quote-3
+    say: >-
+      Holy Spirit, inspire me.
+    voices: { "Holy": mariam }
+    quote: { cite: "A prayer of Saint Mariam", highlight: "inspire me" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: city-q
+    say: "Where did Sister Mariam help build a house? In Bethlehem, in London, or on the moon?"
+    ask:
+      choose:
+        - { text: "In Bethlehem", say: "In Bethlehem" }
+        - { text: "In London", say: "in London" }
+        - { text: "On the moon", say: "on the moon" }
+      answer: 1
+      recap: { say: "Where did Sister Mariam help build a house? In Bethlehem, in London, or on the moon?", q: "Where did Sister Mariam help build a house?" }
+    cues: []
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, go: today, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Mariam's feast is August 26. Today, do something good for somebody, and give Jesus your heart! Saint Mariam, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, mom-t: hands-back, dad-t: hands-back }
+      - { at: Today do something, kid-1: hold-out }
+      - { at: and give Jesus, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: Saint Mariam pray, kid-1: wave, kid-2: wave, dad-t: wave, mom-t: stand }
+
+sources:
+  - { id: ml, label: "Latin Patriarchate of Jerusalem: St. Mary of Jesus Crucified", url: "https://lpj.org/en/news/st-mary-of-jesus-crucified" }
+  - { id: mw, label: "Wikipedia: Mariam Baouardy", url: "https://en.wikipedia.org/wiki/Mariam_Baouardy" }
+
+claims:
+  - says: "Her parents died; she lived with her uncle in Galilee."
+    in: [lead-1]
+    quotes:
+      - { from: ml, cite: "Galilee: The childhood", text: "a small village of Galilee, between Nazareth and Haifa" }
+      - { from: mw, cite: "Early life", text: "She was taken by a paternal uncle who lived in the same village" }
+  - says: "Her two little birds died after a bath, and she heard the words in her heart."
+    in: [lead-1, explain-1, quote-1, heart-q]
+    quotes:
+      - { from: ml, cite: "Galilee: The childhood", text: "she was playing with two little birds and she wanted to bath them" }
+      - { from: ml, cite: "Galilee: The childhood", text: "if you would like to give me your heart, I will stay with you for ever." }
+  - says: "In Egypt a man hurt her because she would not stop being a Christian; a lady in blue cared for her in a cave."
+    in: [lead-2, explain-2, lady-q]
+    quotes:
+      - { from: ml, cite: "In Egypt", text: "She woke up in a grotto. A young woman, who seemed to be a nun, took care of her, fed her and taught her for 4 weeks." }
+      - { from: ml, cite: "In Egypt", text: "later Mariam said that she was the Virgin Mary" }
+      - { from: mw, cite: "Early life", text: "nun dressed in blue" }
+    note: "The lesson does not name his religion."
+  - says: "She worked as a maid and preferred the poor families."
+    in: [lead-3]
+    quotes:
+      - { from: ml, cite: "In Egypt", text: "working as a domestic servant" }
+      - { from: ml, cite: "In Egypt", text: "She preferred the poor families, to help them" }
+  - says: "She became a Carmelite at Pau in France, and called herself the little nothing."
+    in: [explain-3, quote-2, nothing-q]
+    quotes:
+      - { from: mw, cite: "Religious life", text: "both women went to Pau, where they received the Carmelite religious habit" }
+      - { from: ml, cite: "The Carmel of Pau", text: "the little nothing" }
+      - { from: ml, cite: "The Carmel of Pau", text: "If you think to do good for your brother, God will think of you." }
+  - says: "In Bethlehem she was the only one who spoke Arabic, and she oversaw the building."
+    in: [lead-4, build-tap, city-q]
+    quotes:
+      - { from: ml, cite: "The foundation of the Carmel of Bethlehem", text: "As the only Arabic speaker among the sisters, she oversaw the works" }
+  - says: "Bringing drinks to the workers she fell, broke an arm, and died a few days later at 32."
+    in: [explain-4]
+    quotes:
+      - { from: ml, cite: "The foundation of the Carmel of Bethlehem", text: "She fell down in the stairs and broke an arm while bringing drinks to the workers." }
+      - { from: ml, cite: "The foundation of the Carmel of Bethlehem", text: "aged just 32 years" }
+  - says: "She was a Melkite; her prayer to the Holy Spirit; her feast is August 26."
+    in: [heaven, quote-3, goodbye]
+    quotes:
+      - { from: ml, cite: "Galilee: The childhood", text: "in a Greek-Melkite Catholic family" }
+      - { from: ml, cite: "Prayer", text: "Holy Spirit, inspire me." }
+      - { from: mw, cite: "Veneration", text: "commemorates her on 26 August" }
+    note: "The Latin calendar of the Carmelites keeps August 25."

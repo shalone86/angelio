@@ -35,6 +35,13 @@ The home row stays one long row in order. The Saints page has three sections, ea
 - **Stories:** the Franciscan site for ideas and checking, in our own words, plus Eastern sources. Say when it is a legend.
 - **To check first:** how Eastern Catholics keep Sergius and Nerses.
 
+## Saints of the Whole World, second three: Mariam Baouardy, Carlo Acutis, Charbel (drafted Dec 26, 2026)
+Kit: `three/kits/whole-world-2.js` (`galilee-yard`, `mariam-cave`, `pau-cloister`, `bethlehem-yard`, `carlo-room`, `carlo-church`, `kafra-meadow`, `charbel-cell`, `annaya-hill` with an option for snow).
+Figures: `saint-mariam-idle`, `saint-charbel-idle` (its beard takes any color, so it is also the other monks of Lebanon), `saint-carlo-lying`.
+- Taps: the stones build the house, the computer lights up, the lamp of water shines (told as an old story).
+- Mariam: the man who hurt her is "a man", his religion is not said. She was 32, Carlo 15; Charbel died old, at 70.
+- Status: drafts, waiting for his notes. Next: Charles Lwanga, Alphonsa, Elizabeth Ann Seton.
+
 ## Saints of the Whole World, first three: Maximilian Kolbe, Josaphat, Josephine Bakhita (started Dec 26, 2026)
 
 Course `workshop/courses/saints-world-3d` (watch id `saints-of-the-world`; one violet and peach sky for every thumbnail). Kit `whole-world.js`: the chapel with the two crowns, the print shop (tap the press), the camp yard, the cell, the church with the icon of the cross (tap: a spark flies), three monks who kneel, the cloth shop in Vilnius, the bishop's yard, a village in Darfur (day to night, moon and stars), a canal in Venice, the convent door at Schio (tap to open).

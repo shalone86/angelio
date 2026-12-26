@@ -1,0 +1,330 @@
+# Saints of the Whole World 6: Charbel Makhlouf. The meadow and the cave in Lebanon, his cell and the lamp, the hermitage, Christmas in the snow, heaven, the hill today.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# The lamp of water is told as an old story.
+title: Saint Charbel and the Lamp of Water
+slug: saint-charbel
+status: draft
+course: saints-world-3d
+number: 6
+excerpt: >-
+  Somebody put water in his lamp. Could it still shine? For kids.
+watch_id: saint-charbel
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, history-saints, whole-world, clean-monday, whole-world-2]
+kicker: Saints of the Whole World · Saint 6
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  respell: { Charbel: Shar-bell, Youssef: Yoo-sef, Maronite: Mare-oh-nite, Maronites: Mare-oh-nites }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    pope: { speaker: "qwen:saint-peter", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a3a8a", "#c87ab0", "#ffd9b0"]
+  lead: "Saint"
+  title: "Charbel"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-charbel-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#eceae4", eyes: "#2a1a10", skin: "#dcae84" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#c8503a", shoes: "#5a3b26" } }
+    - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a9a6a", shoes: "#5a3b26" } }
+stage:
+  set: kafra-meadow
+  cast:
+    you-v: { body: child, figure: child-idle, mark: boy, recolor: { "#3399cc": "#dcae84" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#dcae84", shirt: "#c8a05a", shoes: "#5a3b26" } }
+  away:
+    cell:
+      set: charbel-cell
+      cast:
+        cha-c: { body: man-beard, figure: saint-charbel-idle, mark: charbel, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#dcae84" } }
+        help-c: { body: child, figure: child-idle, mark: boy, hidden: true, instant: true, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a8a5a", shoes: "#5a3b26" } }
+        abbot: { body: man-beard, figure: saint-charbel-idle, mark: abbot-in, look: { hair: "#a8a298", eyes: "#2a1a10", skin: "#e0b48c" } }
+      props:
+        lamp: { kit: lamp-of-water, mark: lamp }
+    hill:
+      set: annaya-hill
+      cast:
+        cha-l: { body: man-beard, figure: saint-charbel-idle, mark: charbel-in, look: { hair: "#eceae4", eyes: "#2a1a10", skin: "#dcae84" } }
+        v-1: { body: woman, figure: woman-veil-idle, mark: v1, recolor: { "#f4efe6": "#e8dcc4" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#5a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        v-2: { body: child, figure: child-idle, mark: v2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#c8803a", shoes: "#5a3b26" } }
+        v-3: { body: man-beard, figure: man-beard-idle, mark: v3, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a5a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        v-4: { body: old-man, figure: old-man-idle, mark: v4, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        v-5: { body: man, figure: man-idle, mark: v5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a86a40", shirt: "#3f7a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        v-6: { body: woman, figure: woman-idle, mark: v6, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#8a4a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    snow:
+      set: annaya-hill
+      snow: true
+      cast:
+        sm-1: { body: man-beard, figure: saint-charbel-idle, mark: m1, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#dcae84" } }
+        sm-2: { body: man-beard, figure: saint-charbel-idle, mark: m2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+        sm-3: { body: man-beard, figure: saint-charbel-idle, mark: m3, look: { hair: "#a8a298", eyes: "#2a1a10", skin: "#e0b48c" } }
+        sm-4: { body: man-beard, figure: saint-charbel-idle, mark: m4, look: { hair: "#6a4426", eyes: "#2a1a10", skin: "#dcae84" } }
+        sv-1: { body: woman, figure: woman-veil-idle, mark: m5, recolor: { "#f4efe6": "#5a6a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#6a4a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        sv-2: { body: man-beard, figure: man-beard-idle, mark: m6, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a5a6a", belt: "#4a3020", shoes: "#5a4030" } }
+    tomb:
+      set: annaya-hill
+      cast:
+        pope-l: { body: man, figure: pope-idle, mark: pope, look: { hair: "#c8c0b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        t-1: { body: woman, figure: woman-veil-idle, mark: v1, recolor: { "#f4efe6": "#e8dcc4" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#5a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        t-2: { body: man, figure: man-idle, mark: v2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-3: { body: child-girl, figure: child-girl-idle, mark: v3, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#c8503a", shoes: "#5a3b26" } }
+        t-4: { body: child, figure: child-idle, mark: v4, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a9a6a", shoes: "#5a3b26" } }
+        t-5: { body: man-beard, figure: saint-charbel-idle, mark: v5, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#dcae84" } }
+        t-6: { body: woman, figure: woman-idle, mark: v6, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#8a4a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        cha-h: { body: man-beard, figure: saint-charbel-idle, mark: martyr, halo: add, look: { hair: "#eceae4", eyes: "#2a1a10", skin: "#dcae84" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+    today:
+      set: annaya-hill
+      cast:
+        kid-1: { body: child-girl, figure: child-girl-idle, mark: v1, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#c8503a", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: v2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#4a9a6a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: v3, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878", dress: "#5a6a9a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man-beard, figure: man-beard-idle, mark: v4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a5a3a", belt: "#4a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The boy and the cave
+  - id: lead-1
+    say: >-
+      Long ago, high in the mountains of Lebanon, there lived a boy named Youssef. His job was to watch the family's cows. And out in the green grass, he found a cave!
+    cues:
+      - { at: 0, camera: wide, card: none, you-v: hands-back }
+      - { at: His job was, camera: near, you-v: hold-wide }
+      - { at: And out in, camera: wide, you-v: { pose: hands-up, eyes: wide } }
+
+  - id: explain-1
+    say: >-
+      Youssef put an icon of the Virgin Mary inside. And while the cows ate their grass, he prayed there, all day long.
+    cues:
+      - { at: 0, you-v: { pose: stand, eyes: normal, walk: pray, speed: 1.3 } }
+      - { at: icon of the, light: cave.icon }
+      - { at: And while the, camera: cave, you-v: pray-standing }
+
+  - id: cave-q
+    say: "What did Youssef put in the cave? A big pile of gold, a sleepy bear, or an icon of the Virgin Mary?"
+    ask:
+      choose:
+        - { text: "A big pile of gold", say: "A big pile of gold" }
+        - { text: "A sleepy bear", say: "a sleepy bear" }
+        - { text: "An icon of the Virgin Mary", say: "an icon of the Virgin Mary" }
+      answer: 3
+      recap: { say: "What did Youssef put in the cave? A big pile of gold, a sleepy bear, or an icon of the Virgin Mary?", q: "What did Youssef put in the cave?" }
+    cues: []
+
+  # 2. The lamp
+  - id: lead-2
+    say: >-
+      An icon of the Virgin Mary! When Youssef grew up, he became a monk, and then a priest. His new name was Charbel. He worked hard, and he prayed even harder. And he wanted to live on a quiet hill, all alone with God. But the abbot was not sure.
+    cues:
+      - { at: 0, camera: wide }
+      - { at: When Youssef grew, go: cell, camera: wide, cha-c: hands-back }
+      - { at: He worked hard, camera: near, cha-c: pray-standing }
+      - { at: And he wanted, camera: wide, cha-c: hold-wide, abbot: { walk: abbot, speed: 2.4 } }
+      - { at: But the abbot, abbot: arms-crossed }
+
+  - id: explain-2
+    say: >-
+      Here is an old story about what happened next. One night, Charbel's lamp was empty. He asked a helper to fill it with oil. But the helper filled it with water! Oh no! Can a lamp shine with water?
+    cues:
+      - { at: 0, camera: wide, abbot: { walk: abbot-in, speed: 2.6 }, cha-c: hands-back }
+      - { at: He asked a, show: help-c, holds: { jug: help-c }, help-c: hold-out, cha-c: hold-out }
+      - { at: But the helper, camera: near }
+      - { at: Oh no can, camera: lamp, cha-c: hands-back }
+
+  - id: lamp-tap
+    say: >-
+      Tap the lamp to light it!
+    ask:
+      tap: lamp.wick
+      q: Tap the lamp to light it!
+      hint: 4
+      then: { light: lamp.shine }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? In the old story, Charbel's lamp was filled with water, and it still shone."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: lamp }
+
+  - id: explain-3
+    say: >-
+      It shines! It shone all night long! When the abbot saw it, he was amazed. It was a sign from God. So he said yes! Charbel could go and live on the hill.
+    cues:
+      - { at: 0, camera: wide, holds: { jug: none }, help-c: { pose: hands-up, eyes: wide }, cha-c: pray-standing }
+      - { at: When the abbot, abbot: { walk: abbot, speed: 2.4, eyes: wide } }
+      - { at: It was a, abbot: { pose: hands-up, eyes: wide } }
+      - { at: So he said, abbot: { pose: hold-wide, eyes: normal }, cha-c: hold-wide, help-c: { pose: stand, eyes: normal } }
+
+  - id: water-q
+    say: "What was inside Charbel's lamp? Water, honey, or sand?"
+    ask:
+      choose:
+        - { text: "Water", say: "Water" }
+        - { text: "Honey", say: "honey" }
+        - { text: "Sand", say: "sand" }
+      answer: 1
+      recap: { say: "What was inside Charbel's lamp? Water, honey, or sand?", q: "What was inside Charbel's lamp?" }
+    cues: []
+
+  # 3. The hill
+  - id: lead-3
+    say: >-
+      Water! So Charbel lived in a little stone house on top of the hill for twenty-three years. He worked, and he prayed, and he offered the holy Mass. And people climbed all the way up to see him! Some were Christians, and some were Muslims. Father Charbel prayed for all of them.
+    cues:
+      - { at: 0, go: hill, camera: wide, v-1: stand, v-2: stand, v-3: hands-back, v-4: hands-back, v-5: stand, v-6: stand, cha-l: { walk: charbel, speed: 1.0 } }
+      - { at: He worked and, camera: near, cha-l: pray-standing }
+      - { at: And people climbed, camera: wide, cha-l: hold-wide, v-2: wave, v-6: wave }
+      - { at: Father Charbel prayed, cha-l: pray-standing, v-1: pray-standing, v-3: pray-standing, v-4: pray-standing, v-2: pray-standing, v-5: hands-back, v-6: pray-standing }
+
+  - id: explain-4
+    say: >-
+      Near his house, there were tall, strong cedar trees. The Bible says,
+    cues:
+      - { at: 0, camera: wide }
+
+  - id: quote-1
+    say: >-
+      The just shall flourish like the palm tree, shall grow like a cedar of Lebanon.
+    quote: { cite: "Psalm 92:13", highlight: "like a cedar of Lebanon" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: hill-q
+    say: "Where did Father Charbel live? In a big castle, on a sailing ship, or in a little stone house?"
+    ask:
+      choose:
+        - { text: "In a big castle", say: "In a big castle" }
+        - { text: "On a sailing ship", say: "on a sailing ship" }
+        - { text: "In a little stone house", say: "in a little stone house" }
+      answer: 3
+      recap: { say: "Where did Father Charbel live? In a big castle, on a sailing ship, or in a little stone house?", q: "Where did Father Charbel live?" }
+    cues: []
+
+  # 4. Christmas in the snow
+  - id: lead-4
+    say: >-
+      In a little stone house! Father Charbel was strong like a cedar tree, because he stayed so close to God. When he was seventy years old, he got very sick at Mass. And then he died, on Christmas Eve. The snow was falling hard, and the clouds were very dark. But when the monks carried him, look!
+    cues:
+      - { at: 0, camera: near }
+      - { at: And then he, go: snow, camera: wide, sm-1: { pose: pray-standing, eyes: sad }, sm-2: { pose: pray-standing, eyes: sad }, sm-3: { pose: pray-standing, eyes: sad }, sm-4: { pose: pray-standing, eyes: sad }, sv-1: { pose: pray-standing, eyes: sad }, sv-2: { pose: hands-back, eyes: sad } }
+      - { at: But when the, sm-1: { pose: hold-out, eyes: normal }, sm-2: { pose: hold-out, eyes: normal }, sm-3: { pose: hold-out, eyes: normal }, sm-4: { pose: hold-out, eyes: normal } }
+
+  - id: explain-5
+    say: >-
+      The dark clouds went away! And the sky was clear.
+    cues:
+      - { at: 0, light: sky.clear, sv-1: { pose: hands-up, eyes: wide }, sv-2: { pose: hands-up, eyes: wide } }
+
+  - id: snow-q
+    say: "What happened when the monks carried Father Charbel? A bell broke, the clouds went away, or the cows ran home?"
+    ask:
+      choose:
+        - { text: "A bell broke", say: "A bell broke" }
+        - { text: "The clouds went away", say: "the clouds went away" }
+        - { text: "The cows ran home", say: "the cows ran home" }
+      answer: 2
+      recap: { say: "What happened when the monks carried Father Charbel? A bell broke, the clouds went away, or the cows ran home?", q: "What happened when the monks carried Father Charbel?" }
+    cues: []
+
+  # 5. Pope Leo, heaven, and today
+  - id: lead-5
+    say: >-
+      The clouds went away! Since then, many sick people have asked Saint Charbel to pray for them, and God has made them well. In the year 2025, Pope Leo went to Lebanon, to pray where Charbel is buried. And he said,
+    cues:
+      - { at: 0, camera: wide, sv-1: { pose: pray-standing, eyes: normal }, sv-2: { pose: pray-standing, eyes: normal } }
+      - { at: Since then many, go: tomb, camera: wide, pope-l: pray-standing, t-1: pray-standing, t-2: hands-back, t-3: pray-standing, t-4: pray-standing, t-5: pray-standing, t-6: pray-standing }
+      - { at: And he said, camera: near, pope-l: hold-wide }
+
+  - id: quote-2
+    say: >-
+      Walk in the light of the Lord!
+    voices: { "Walk in": pope }
+    quote: { cite: "Pope Leo XIV, December 1, 2025", highlight: "the light of the Lord" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: heaven
+    say: >-
+      Now Saint Charbel is with Jesus in heaven. He was a Maronite, and Maronites are Eastern Catholics.
+    cues:
+      - { at: 0, go: heaven, camera: wide, cha-h: pray }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, go: today, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Charbel's feast is in July. Tonight, find a quiet place, and be all alone with God for one minute. Saint Charbel, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, dad-t: hands-back, mom-t: hands-back }
+      - { at: Tonight find a, mom-t: hold-wide }
+      - { at: and be all, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: Saint Charbel pray, kid-1: wave, kid-2: wave, dad-t: wave, mom-t: stand }
+
+sources:
+  - { id: hw, label: "Wikipedia: Charbel Makhlouf", url: "https://en.wikipedia.org/wiki/Charbel_Makhlouf" }
+  - { id: hz, label: "Hozana: Saint Charbel", url: "https://hozana.org/en/saints/saint-charbel" }
+  - { id: hm, label: "Hozana: Six Miracles of Saint Charbel", url: "https://hozana.org/en/miracles-and-apparitions/miracles/saint-charbel" }
+  - { id: hg, label: "Aleteia: Saint of the Day, St. Charbel Makhluf", url: "https://aleteia.org/daily-prayer/wednesday-july-24-2/" }
+  - { id: hn, label: "Vatican News: St. Charbel Makhlouf, a symbol of coexistence and support for Lebanon", url: "https://www.vaticannews.va/en/church/news/2025-11/pope-leo-xiv-lebanon-saint-charbel-monastery-annaya.html" }
+  - { id: ps92, label: "The Bible (NABRE): Psalm 92", url: "https://bible.usccb.org/bible/psalms/92" }
+
+claims:
+  - says: "Youssef watched the cows and prayed in a cave where he had put an icon of the Virgin Mary."
+    in: [lead-1, explain-1, cave-q]
+    quotes:
+      - { from: hw, cite: "Early life", text: "he was responsible for the family's small herd of cows" }
+      - { from: hw, cite: "Early life", text: "where he had enshrined an icon of the Blessed Virgin Mary" }
+  - says: "He became a monk named Charbel, and a priest."
+    in: [lead-2]
+    quotes:
+      - { from: hw, cite: "Monk", text: "took the religious name Charbel" }
+  - says: "The superiors were not sure; his lamp was filled with water and burned all night; then he could go."
+    in: [explain-2, lamp-tap, explain-3, water-q]
+    quotes:
+      - { from: hz, cite: "The life of Saint Charbel", text: "the lamp of Saint Charbel, filled with water instead of oil, burned normally" }
+      - { from: hm, cite: "The oil lamp", text: "Charbel’s superiors had no choice but to grant his request" }
+    note: "Told as an old story."
+  - says: "He lived twenty-three years at the hermitage, and people of every faith loved him."
+    in: [lead-3]
+    quotes:
+      - { from: hz, cite: "The life of Saint Charbel", text: "For 23 years, until his death, he led a life of prayer and penance" }
+      - { from: hw, cite: "Charbel Makhlouf", text: "his ability to unite Christians, Muslims and Druze" }
+  - says: "The just shall grow like a cedar of Lebanon."
+    in: [explain-4, quote-1]
+    quotes:
+      - { from: ps92, cite: "Psalm 92:13", text: "shall grow like a cedar of Lebanon" }
+  - says: "He became sick at Mass and died on Christmas Eve, seventy years old; the clouds disappeared when they carried him."
+    in: [lead-4, explain-5, snow-q]
+    quotes:
+      - { from: hg, cite: "Aleteia", text: "In 1898, Sharbel suffered a stroke while celebrating Mass and died on Christmas Eve." }
+      - { from: hw, cite: "Death and relics", text: "When we carried him, the clouds disappeared, and the weather cleared." }
+  - says: "Healings; Pope Leo at his tomb."
+    in: [lead-5, quote-2]
+    quotes:
+      - { from: hn, cite: "The miracle worker for humanity", text: "the numerous miraculous healings attributed to his intercession" }
+      - { from: hw, cite: "Shrine", text: "On December 1, 2025 Pope Leo XIV visited the tomb of Saint Charbel" }
+      - { from: hw, cite: "Shrine", text: "Walk in the light of the Lord!" }
+  - says: "A Maronite; feast on the third Sunday of July, or July 24."
+    in: [heaven, goodbye]
+    quotes:
+      - { from: hw, cite: "Feast day", text: "3rd Sunday in July (Maronite Calendar) July 24 (Roman Calendar)" }
