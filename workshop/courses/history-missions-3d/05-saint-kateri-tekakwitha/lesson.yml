@@ -161,7 +161,7 @@ sections:
     voices: { "I want to": kateri, "Catherine, I": father }
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
-      - { at: Tekakwitha, go: hall, camera: wide }
+      - { at: "Tekakwitha's eyes", go: hall, camera: wide }
       - { at: But she could, camera: near, ease: 3 }
       - { at: One day, camera: wide, ease: 3, priest-c: { walk: priest, speed: 1.0 } }
       - { at: She told, kateri-c: hold-out }
