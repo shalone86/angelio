@@ -19,6 +19,7 @@ voice:
     tours: { speaker: "qwen:saint-thomas", speed: 1.0 }
     martin: { speaker: "qwen:saint-lawrence", speed: 0.95 }
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
+  respell: { "325": three twenty five, "371": three seventy one }
 music:
   song: holy-god
   volume: 0.08
@@ -69,9 +70,9 @@ stage:
     river:
       set: loire-huts
       cast:
-        martin-m: { body: man, figure: monk-brown-idle, mark: martin, look: { hair: "#5a3a20", eyes: "#2a1a10", skin: "#d8a878" } }
-        mk-1: { body: man, figure: monk-brown-idle, mark: m1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
-        mk-2: { body: man, figure: monk-brown-idle, mark: m2, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        martin-m: { body: man, figure: monk-brown-idle, tonsure: crown, mark: martin, look: { hair: "#5a3a20", eyes: "#2a1a10", skin: "#d8a878" } }
+        mk-1: { body: man, figure: monk-brown-idle, tonsure: crown, mark: m1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        mk-2: { body: man, figure: monk-brown-idle, tonsure: crown, mark: m2, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
         t1: { body: man-beard, figure: man-beard-idle, mark: in-1, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
         t2: { body: woman, figure: woman-veil-idle, mark: in-2, recolor: { "#f4efe6": "#c87a4a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#6a5a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
         t3: { body: child, figure: child-idle, mark: in-3, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#c8803a", shoes: "#5a3b26" } }
@@ -105,7 +106,7 @@ sections:
   # 1. The soldier who cleaned boots
   - id: lead-1
     say: >-
-      Long ago, there was a boy named Martin. His mother and father did not know Jesus. But when Martin was ten years old, he went to the church, and he asked to become a Christian! Later, he had to be a soldier. Martin had a servant to help him. But do you know what Martin did? He cleaned his servant's boots! He was kind to everybody.
+      Long ago, around the year 325, there was a boy named Martin. His mother and father did not know Jesus. But when Martin was ten years old, he went to the church, and he asked to become a Christian! Later, he had to be a soldier. Martin had a servant to help him. But do you know what Martin did? He cleaned his servant's boots! He was kind to everybody.
     cues:
       - { at: 0, camera: wide, card: none, martin: hands-back, s1: arms-crossed, s3: hands-back }
       - { at: Martin had a, helper: hands-back }
@@ -191,7 +192,7 @@ sections:
   # 4. The bishop
   - id: lead-4
     say: >-
-      Jesus! So Martin hurried to be baptized. After a while, he told the emperor, I am the soldier of Christ. He stopped being a soldier, and he became a monk. He lived in a quiet place, and he prayed. But the people of the city of Tours loved him. They said, Be our bishop! Martin did not want to be important. But they made him their bishop anyway! And even as a bishop, he lived in a little wooden hut.
+      Jesus! So Martin hurried to be baptized. After a while, he told the emperor, I am the soldier of Christ. He stopped being a soldier, and he became a monk. He lived in a quiet place, and he prayed. But the people of the city of Tours loved him. They said, Be our bishop! Martin did not want to be important. But around the year 371, they made him their bishop anyway! And even as a bishop, he lived in a little wooden hut.
     voices: { "I am the": martin, "Be our": tours }
     cues:
       - { at: 0, go: font, camera: near, bishop-f: hold-out }
@@ -200,7 +201,7 @@ sections:
       - { at: But the people, martin-m: stand, t1: { walk: t1 }, t2: { walk: t2 }, t3: { walk: t3 } }
       - { at: They said, camera: near, t1: hold-wide, t2: hold-out }
       - { at: Martin did not, martin-m: think }
-      - { at: But they made, martin-m: hold-wide, t1: stand, t2: stand }
+      - { at: they made him, martin-m: hold-wide, t1: stand, t2: stand }
       - { at: And even as, camera: wide, martin-m: hands-back }
 
   - id: bishop-q

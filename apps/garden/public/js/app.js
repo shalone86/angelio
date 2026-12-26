@@ -30,7 +30,8 @@ const route = createRouter([
   [/^$/, () => viewHome()],
   [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z]+))?$/, viewPlay],
-  [/^grownups$/, () => viewGrownups(app, { about: `<p><b>Garden Givers</b> is a monastery garden and harvest game with
+  [/^grownups$/, () => viewGrownups(app, { about: `<p><b>For all ages.</b></p>
+    <p><b>Garden Givers</b> is a monastery garden and harvest game with
     four 45-second stages (veggie beds, the fruit orchard, herbs, and Night Vigil) plus <b>Endless Harvest</b>. Tap critters to shoo them off
     before they nibble crops, pick ripe produce matching the Food Bank orders before points decay below zero, and watch the courier
     monk carry baskets to the Food Bank wagon. In Endless Harvest, more critters arrive every 30 seconds until the eaten-produce meter fills up. Start as Brother or Sister Gardener and unlock four specialist helpers! Nothing is

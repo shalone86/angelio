@@ -378,6 +378,7 @@ export const PARTY_STICKERS = [
   { slug: "party-christmas", file: "variations/magi-young-idle", name: "Star Singer at the Party", look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8f1d2c" } },
   { slug: "party-easter", file: "uploads/child-girl-idle", name: "Girl in White at the Party", map: { "#3399cc": "#d8a878" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#ffffff", shoes: "#f4f0e8" } },
   { slug: "party-early-church", file: "variations/old-man-idle", name: "Grandpa at the Party", look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } },
+  { slug: "party-middle-ages", file: "variations/monk-white-idle", name: "Irish Monk at the Party", tonsure: "crown", map: { "#efefea": "#e2d2ac", "#1c1c22": "#cbb88e", "#111111": "#7a5232" }, look: { eyes: "#2a1a10", hair: "#b8562a", skin: "#f4ccaa" } },   // Grandpa is already the Early Church's
   { slug: "party-saints", file: "variations/saint-martha-idle", name: "Saint Martha at the Party", look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c89060" } },
 ];
 const CONFETTI = [[7, 14, "#f2b632"], [13, 27, "#e5484d"], [5, 40, "#1d7fe0"], [12, 49, "#1ea55b"], [18, 8, "#7c5cff"], [56, 12, "#e5484d"], [51, 24, "#1ea55b"], [59, 36, "#f2b632"], [52, 47, "#7c5cff"], [46, 6, "#1d7fe0"]]

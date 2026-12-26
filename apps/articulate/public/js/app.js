@@ -1429,6 +1429,7 @@ async function viewSettings() {
   render(`
     <nav class="crumbs"><a href="#/">Home</a> › Settings</nav>
     <h1>⚙️ Settings</h1>
+    <p class="muted"><b>For all ages:</b> kids working on speech sounds, and anyone learning English. It covers every English sound and its spellings.</p>
     <form class="settings" onsubmit="return false">
       <fieldset><legend>Look</legend>
         <div class="look-picker" role="radiogroup">

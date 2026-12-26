@@ -1,0 +1,324 @@
+# Saints of the Whole World 10: Rafqa of Lebanon. A village in the mountains, a church with an icon, a town square in the war of 1860, a schoolroom, her chapel, her room, heaven, a convent today.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+title: Saint Rafqa and the Little Socks
+slug: saint-rafqa
+status: reviewed
+course: saints-world-3d
+number: 10
+excerpt: >-
+  A sister from the mountains of Lebanon who thanked Jesus even when she hurt. For kids.
+watch_id: saint-rafqa
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, history-saints, whole-world, clean-monday, whole-world-2, whole-world-3, whole-world-4]
+kicker: Saints of the Whole World · Saint 10
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  respell: { Rafqa: Rafka }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    rafqa: { speaker: "qwen:saint-martha", speed: 0.93 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a3a8a", "#c87ab0", "#ffd9b0"]
+  lead: "Saint"
+  title: "Rafqa"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-rafqa-idle, size: 1.75, pos: [0, 0, 0.1], look: { eyes: "#2a1a10", skin: "#dcae84" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shirt: "#3f7ab8", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#c89060", dress: "#c84a5a", shoes: "#5a3b26" } }
+stage:
+  set: rafqa-village
+  cast:
+    rafqa-v: { body: child-girl, figure: child-girl-idle, mark: girl, recolor: { "#3399cc": "#dcae84" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#dcae84", dress: "#c84a5a", shoes: "#5a3b26" } }
+    mom-v: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#dcae84", dress: "#3f8a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    dad-v: { body: man-beard, figure: man-beard-idle, mark: dad, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shirt: "#5a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+    n-1: { body: old-man, figure: old-man-idle, mark: n1, look: { eyes: "#2a1a10", skin: "#c89a70", shirt: "#7a5a3a", belt: "#4a3020", shoes: "#5a4030" } }
+    n-2: { body: woman, figure: woman-veil-idle, mark: n2, recolor: { "#f4efe6": "#c8603a" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+  away:
+    church:
+      set: rafqa-chapel
+      cast:
+        rafqa-c: { body: woman, figure: woman-idle, mark: rafqa, recolor: { "#3399cc": "#dcae84" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#dcae84", dress: "#c84a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        nun-c: { body: woman, figure: saint-rafqa-idle, mark: n2, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
+        nun-d: { body: woman, figure: saint-rafqa-idle, mark: n1, look: { eyes: "#2a1a10", skin: "#c89060" } }
+    square:
+      set: lebanon-square
+      cast:
+        rafqa-s: { body: woman, figure: saint-rafqa-idle, mark: rafqa, look: { eyes: "#2a1a10", skin: "#dcae84" } }
+        boy-s: { body: child, figure: child-idle, mark: boy-in, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shirt: "#e8e0cc", shoes: "#5a3b26" } }
+        w-1: { body: woman, figure: woman-veil-idle, mark: w1, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#dcae84", dress: "#c8603a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        w-2: { body: man-beard, figure: man-beard-idle, mark: w2, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shirt: "#3f7ab8", belt: "#4a3020", shoes: "#5a4030" } }
+        fig-1: { body: man, figure: lebanon-fighter-idle, mark: f1-in, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#d0a078" } }
+        fig-2: { body: man, figure: lebanon-fighter-idle, mark: f2-in, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a60" } }
+    class:
+      set: rafqa-school
+      cast:
+        rafqa-t: { body: woman, figure: saint-rafqa-idle, mark: teacher, look: { eyes: "#2a1a10", skin: "#dcae84" } }
+        g-1: { body: child-girl, figure: child-girl-idle, mark: s1, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", dress: "#c84a5a", shoes: "#5a3b26" } }
+        g-2: { body: child-girl, figure: child-girl-idle, mark: s2, recolor: { "#3399cc": "#dcae84" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#dcae84", dress: "#e0a83a", shoes: "#5a3b26" } }
+        g-3: { body: child-girl, figure: child-girl-idle, mark: s3, recolor: { "#3399cc": "#c08a60" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a60", dress: "#5a9a6a", shoes: "#5a3b26" } }
+        g-4: { body: child-girl, figure: child-girl-idle, mark: s4, recolor: { "#3399cc": "#dcae84" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#dcae84", dress: "#3f7ab8", shoes: "#5a3b26" } }
+    pray:
+      set: rafqa-chapel
+      cast:
+        rafqa-p: { body: woman, figure: saint-rafqa-idle, mark: rafqa, look: { eyes: "#2a1a10", skin: "#dcae84" } }
+    room:
+      set: rafqa-room
+      cast:
+        rafqa-r: { body: woman, figure: saint-rafqa-sit, mark: edge, sick: true, look: { eyes: "#2a1a10", skin: "#dcae84" } }
+        nun-r: { body: woman, figure: saint-rafqa-idle, mark: n1, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
+        nun-s: { body: woman, figure: saint-rafqa-idle, mark: n2, look: { eyes: "#2a1a10", skin: "#c89060" } }
+      props:
+        sock: { kit: knit-sock, mark: yarn }
+    feast:
+      set: rafqa-chapel
+      cast:
+        rafqa-f: { body: woman, figure: saint-rafqa-idle, mark: front, hidden: true, instant: true, look: { eyes: "#2a1a10", skin: "#dcae84" } }
+        nun-1: { body: woman, figure: saint-rafqa-idle, mark: n1, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
+        nun-2: { body: woman, figure: saint-rafqa-idle, mark: n2, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        nun-3: { body: woman, figure: saint-rafqa-idle, mark: n3, look: { eyes: "#2a1a10", skin: "#d8a878" } }
+        nun-4: { body: woman, figure: saint-rafqa-idle, mark: n4, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        rafqa-h: { body: woman, figure: saint-rafqa-idle, mark: martyr, halo: add, look: { eyes: "#2a1a10", skin: "#dcae84" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+    today:
+      set: bzommar-yard
+      cast:
+        kid-1: { body: child, figure: child-idle, mark: boy, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shirt: "#3f7ab8", shoes: "#5a3b26" } }
+        kid-2: { body: child-girl, figure: child-girl-idle, mark: abbot, recolor: { "#3399cc": "#c89060" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#c89060", dress: "#c84a5a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-veil-idle, mark: m1, recolor: { "#f4efe6": "#8ab4c8" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#dcae84", dress: "#7a4a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        sis-t: { body: woman, figure: saint-rafqa-idle, mark: m2, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
+        dad-t: { body: man, figure: man-idle, mark: m3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#d0a078", shirt: "#4a8a6a", belt: "#4a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The mountains
+  - id: lead-1
+    say: >-
+      Long ago, in the year 1832, a baby girl was born in the mountains of Lebanon. When she was only seven, her mother died. Her father was sad, and she was sad, but she knew that God loved her. We call her Rafqa.
+    cues:
+      - { at: 0, camera: wide, card: none, rafqa-v: stand, mom-v: hold-wide, dad-v: hands-back }
+      - { at: When she was, camera: near, hide: mom-v, rafqa-v: { pose: stand, eyes: sad }, dad-v: { pose: hands-back, eyes: sad } }
+      - { at: but she knew, rafqa-v: { pose: pray-standing, eyes: normal }, dad-v: { pose: stand, eyes: normal } }
+      - { at: We call her, camera: wide, rafqa-v: wave }
+
+  - id: explain-1
+    say: >-
+      When Rafqa grew up, she wanted to give her whole life to Jesus. So she walked to a church. Inside, she saw a beautiful icon of the Virgin Mary, holding Jesus. She was so happy! And in her heart, she heard God say,
+    cues:
+      - { at: 0, camera: wide, rafqa-v: stand }
+      - { at: Inside she saw, go: church, camera: wide, rafqa-c: pray-standing, nun-c: hands-back, nun-d: hands-back }
+      - { at: She was so, camera: near, rafqa-c: hold-wide }
+      - { at: And in her, rafqa-c: { pose: pray-standing, eyes: closed } }
+
+  - id: quote-1
+    say: >-
+      You will become a nun.
+    quote: { cite: "Family of Saint Sharbel", highlight: "become a nun" }
+    cues:
+      - { at: 0, card: quote, rafqa-c: { pose: pray-standing, eyes: normal } }
+      - { at: end, card: none }
+
+  - id: nun-q
+    say: "What did Rafqa become? A queen, a nun, or a sailor?"
+    ask:
+      choose:
+        - { text: "A queen", say: "A queen" }
+        - { text: "A nun", say: "a nun" }
+        - { text: "A sailor", say: "a sailor" }
+      answer: 2
+      recap: { say: "What did Rafqa become? A queen, a nun, or a sailor?", q: "What did Rafqa become?" }
+    cues: []
+
+  # 2. The boy
+  - id: lead-2
+    say: >-
+      A nun! Now she was Sister Rafqa. Then, in the year 1860, a war came to the mountains of Lebanon. Look! A little boy is running. Men with swords are coming to hurt him!
+    cues:
+      - { at: 0, camera: wide, rafqa-c: hands-up, nun-c: wave, nun-d: wave }
+      - { at: Then in the, go: square, camera: wide, rafqa-s: { pose: hands-back, eyes: sad }, w-1: { pose: stand, eyes: sad }, w-2: { pose: stand, eyes: sad } }
+      - { at: Look a little, boy-s: { walk: boy-by, speed: 1.9, eyes: sad }, rafqa-s: { pose: hold-wide, eyes: wide } }
+      - { at: Men with swords, fig-1: { walk: f1-out, speed: 1.1, eyes: angry }, fig-2: { walk: f2-out, speed: 1.1, eyes: angry } }
+
+  - id: explain-2
+    say: >-
+      Quick! Rafqa hid the boy under her long robe. Shhh. She stood very still. The men looked, and looked. And then they went away. Rafqa was so brave! She saved the boy.
+    cues:
+      - { at: 0, camera: near, rafqa-s: hold-wide, boy-s: { walk: boy, speed: 1.4 } }
+      - { at: Shhh, rafqa-s: { pose: hands-back, eyes: normal }, hide: boy-s }
+      - { at: The men looked, camera: wide }
+      - { at: And then they, fig-1: { walk: off, speed: 2.2 }, fig-2: { walk: off, speed: 2.2 } }
+      - { at: Rafqa was so, camera: near, hide: [fig-1, fig-2], show: boy-s, boy-s: { walk: boy-by, speed: 1.0, eyes: normal }, rafqa-s: hold-wide, w-1: { pose: hands-up, eyes: normal }, w-2: { pose: hands-up, eyes: normal } }
+
+  - id: hide-q
+    say: "Where did Rafqa hide the boy? Under her robe, in a boat, or up in a tree?"
+    ask:
+      choose:
+        - { text: "Under her robe", say: "Under her robe" }
+        - { text: "In a boat", say: "in a boat" }
+        - { text: "Up in a tree", say: "up in a tree" }
+      answer: 1
+      recap: { say: "Where did Rafqa hide the boy? Under her robe, in a boat, or up in a tree?", q: "Where did Rafqa hide the boy?" }
+    cues: []
+
+  # 3. The school
+  - id: lead-3
+    say: >-
+      Under her robe! After that, Rafqa was a teacher. In a little village, she helped to start a school for girls. She taught them to read, and to write, and to pray.
+    cues:
+      - { at: 0, camera: wide, rafqa-s: hold-wide }
+      - { at: After that Rafqa, go: class, camera: wide, rafqa-t: hold-wide, g-1: stand, g-2: stand, g-3: stand, g-4: stand }
+      - { at: She taught them, g-1: hands-up, g-2: hands-up }
+      - { at: and to pray, rafqa-t: pray-standing, g-1: pray-standing, g-2: pray-standing, g-3: pray-standing, g-4: pray-standing }
+
+  - id: explain-3
+    say: >-
+      One day, in the year 1885, Rafqa was praying in church. She thought about how much Jesus hurt on the Cross. She loved him so much, that she asked to share his pain. And her head began to hurt, and her eyes. After some years, she could not see at all.
+    cues:
+      - { at: 0, go: pray, camera: wide, rafqa-p: pray-standing }
+      - { at: She thought about, camera: near, rafqa-p: { pose: pray-standing, eyes: sad } }
+      - { at: She loved him, rafqa-p: { pose: hold-wide, eyes: normal } }
+      - { at: And her head, rafqa-p: { pose: hands-back, eyes: sad, sick: true } }
+      - { at: After some years, rafqa-p: { pose: pray-standing, eyes: closed } }
+
+  # 4. The socks
+  - id: explain-4
+    say: >-
+      Then she could not walk, either. But her hands still worked! And do you know what she did with her hands? She knitted warm socks!
+    cues:
+      - { at: 0, go: room, camera: wide, rafqa-r: { pose: stand, eyes: closed }, nun-r: { pose: hands-back, eyes: sad }, nun-s: { pose: hands-back, eyes: sad } }
+      - { at: But her hands, camera: near, rafqa-r: { pose: hold-out, eyes: closed }, nun-r: { pose: hands-back, eyes: normal }, nun-s: { pose: hands-back, eyes: normal } }
+
+  - id: sock-tap
+    say: >-
+      Tap the yarn, to help Rafqa knit a sock!
+    ask:
+      tap: sock.yarn
+      q: Tap the yarn, to help Rafqa knit a sock!
+      hint: 4
+      then: { light: sock.knit }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Rafqa knitted socks, even when she could not see."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: yarn, rafqa-r: { pose: hold-out, eyes: closed } }
+
+  - id: explain-5
+    say: >-
+      What a cozy little sock! Rafqa smiled, and she said thank you to God for her hands. When something hurts, we can tell Jesus about it, like Rafqa did. He knows how it feels, and he stays with us.
+    cues:
+      - { at: 0, camera: near, nun-r: hands-up, nun-s: hold-wide }
+      - { at: Rafqa smiled and, rafqa-r: { pose: pray-standing, eyes: closed } }
+      - { at: When something hurts, camera: wide, nun-r: pray-standing, nun-s: pray-standing }
+
+  - id: sock-q
+    say: "What did Rafqa make with her hands? Pizza, paper airplanes, or warm socks?"
+    ask:
+      choose:
+        - { text: "Pizza", say: "Pizza" }
+        - { text: "Paper airplanes", say: "paper airplanes" }
+        - { text: "Warm socks", say: "warm socks" }
+      answer: 3
+      recap: { say: "What did Rafqa make with her hands? Pizza, paper airplanes, or warm socks?", q: "What did Rafqa make with her hands?" }
+    cues: []
+
+  - id: lead-4
+    say: >-
+      Warm socks! Then came a big feast day, for the Body and Blood of Jesus. Rafqa wanted to be at Mass, but she could not walk. So she asked Jesus to help her. And she crawled, all the way to church! Everyone was so surprised.
+    cues:
+      - { at: 0, camera: wide, rafqa-r: { pose: hold-out, eyes: closed } }
+      - { at: Then came a, go: feast, camera: wide, nun-1: pray-standing, nun-2: pray-standing, nun-3: pray-standing, nun-4: pray-standing }
+      - { at: And she crawled, show: rafqa-f, rafqa-f: { pose: kneel, eyes: closed } }
+      - { at: Everyone was so, nun-1: hands-up, nun-2: { pose: hold-wide, eyes: wide }, nun-3: hands-up, nun-4: { pose: hold-wide, eyes: wide } }
+
+  # 5. Heaven, and today
+  - id: heaven
+    say: >-
+      In the year 1914, when Rafqa had gotten old, she died, and she went to be with Jesus. Now she can see him! And in the year 2001, the pope named her a saint.
+    cues:
+      - { at: 0, go: heaven, camera: wide, rafqa-h: pray-standing }
+
+  - id: land-q
+    say: "Where was Rafqa from? The North Pole, lebanon, or the moon?"
+    ask:
+      choose:
+        - { text: "The North Pole", say: "The North Pole" }
+        - { text: "Lebanon", say: "lebanon" }
+        - { text: "The moon", say: "the moon" }
+      answer: 2
+      recap: { say: "Where was Rafqa from? The North Pole, lebanon, or the moon?", q: "Where was Rafqa from?" }
+    cues: []
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, go: today, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Rafqa's feast is March 23. Today, say thank you to God for your hands. And use them to make something for someone you love! Saint Rafqa, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, mom-t: hands-back, sis-t: hands-back }
+      - { at: Today say thank, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: And use them, kid-1: hold-out, kid-2: hold-out }
+      - { at: Saint Rafqa pray, kid-1: wave, kid-2: wave, mom-t: wave, sis-t: wave, dad-t: wave }
+
+sources:
+  - { id: rf, label: "The Vatican: Rafqa Pietra Choboq Ar-Rayès, biography", url: "https://www.vatican.va/content/dam/wss/news_services/liturgy/saints/ns_lit_doc_20010610_rafqa-choboq_en.html" }
+  - { id: rs, label: "Family of Saint Sharbel: Saint Rafqa", url: "https://www.familyofsaintsharbel.org/saint-rafqa.html" }
+
+claims:
+  - says: "Born in Himlaya in 1832; her mother died when she was seven."
+    in: [lead-1, land-q]
+    quotes:
+      - { from: rf, cite: "Life", text: "born in Himlaya, one of the villages of Northern Metn (Lebanon), on June 29, 1832" }
+      - { from: rf, cite: "Life", text: "At age seven, she suffered her first great loss with the death of her mother" }
+  - says: "The church, the icon, and God's voice."
+    in: [explain-1, quote-1, nun-q]
+    quotes:
+      - { from: rf, cite: "Mariamettes", text: "One look at the icon of Our Lady of Deliverance, and she heard God's voice confirming her desire to enter religious life." }
+      - { from: rs, cite: "Mariamettes", text: "You will become a nun" }
+  - says: "In 1860 she hid a child under her robe."
+    in: [lead-2, explain-2, hide-q]
+    quotes:
+      - { from: rf, cite: "Mariamettes", text: "she risked her own life by hiding a child under her robe and saving him from death" }
+  - says: "She helped to start a school for girls."
+    in: [lead-3]
+    quotes:
+      - { from: rf, cite: "Mariamettes", text: "establishing a new school for girls" }
+  - says: "In October 1885 she asked to share the pain of Jesus; her head and eyes; later blind."
+    in: [explain-3]
+    quotes:
+      - { from: rf, cite: "Maronite Order", text: "On the first Sunday of October 1885" }
+      - { from: rf, cite: "Maronite Order", text: "Unbearable pains began in her head and moved to her eyes." }
+      - { from: rf, cite: "Jrabta", text: "In 1899, she lost the sight in her left eye." }
+  - says: "She knitted socks and thanked God for her hands."
+    in: [explain-4, sock-tap, explain-5, sock-q]
+    quotes:
+      - { from: rf, cite: "Jrabta", text: "she used them to knit socks and make clothing" }
+      - { from: rf, cite: "Jrabta", text: "She thanked God for the use of her hands" }
+  - says: "On the feast of the Blessed Sacrament she crawled to church."
+    in: [lead-4]
+    quotes:
+      - { from: rs, cite: "Jrabta", text: "everyone was surprised to see her crawling into the church" }
+  - says: "She died on March 23, 1914, over eighty years old."
+    in: [heaven, goodbye]
+    quotes:
+      - { from: rf, cite: "Jrabta", text: "on March 23, 1914" }
+      - { from: rs, cite: "Jrabta", text: "Rafqa was 82 years old when she died." }

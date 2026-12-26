@@ -11,3 +11,5 @@ watchOrder: number
 # Its name and emoji there (shown on the course's shelf card)
 watchTitle: The Middle Ages
 emoji: "🏰"
+# Its party (party/): for this course in Watch & Sing (tools/party-files.mjs, apps/watch/public/js/party.js)
+partyFor: middle-ages

@@ -16,7 +16,9 @@ const r = (n) => Math.round(n * 100) / 100;
 /** A four-legged walker (legs() comes first in its boxes: two boxes a leg). Its tail: what sticks out behind the body. */
 function walker(v, { hip, tailFrom }) {
   const parts = {}, boxes = v.boxes.map((b, i) => {
-    const [w, h, d, x, y, z, col, glow] = b;
+    let [w, h, d, x, y, z, col, glow] = b;
+    // the shepherd dog's collar shares its front face with the chest and flickers up close (his note, Dec 26): a little bigger in the lessons
+    if (v.name === "Shepherd Dog" && col === "#c83838") { w = 2.7; d = 2; }
     let part = null;
     if (i < 8) { part = `leg${i >> 1}`; parts[part] ??= [x, hip, z]; }
     else if (tailFrom != null && z < tailFrom) { part = "tail"; parts.tail ??= [x, y, z]; }

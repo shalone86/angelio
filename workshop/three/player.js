@@ -563,6 +563,14 @@
         g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(l, t0 + 0.004); g.gain.exponentialRampToValueAtTime(0.0003, t0 + d);
         o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.05);
       }
+      // a heartbeat (`sound: heartbeat` on a tap, or `heartbeat: true` at any words; his note on Gianna, Dec 26): lub-dub, four times, from 1 s after.
+      // Each thump falls in pitch like a real one; the soft overtone lets a phone's small speaker carry it.
+      if (cue.heartbeat) for (let n = 0; n < 4; n++) for (const [at, f, v, d] of [[0, 120, 0.5, 0.2], [0.3, 160, 0.34, 0.15]]) for (const [m, w] of [[1, 1], [2, 0.4], [3, 0.12]]) {
+        const o = off.createOscillator(), g = off.createGain(), t0 = cue.t + 1 + n * 0.87 + at;
+        o.type = "sine"; o.frequency.setValueAtTime(f * m, t0); o.frequency.exponentialRampToValueAtTime(f * m * 0.45, t0 + d);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v * w, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0004, t0 + d);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.03);
+      }
       if (cue.write) {                                                  // chalk on the board, a scratch per few letters
         const dur = cue.text.length / 22, noise = off.createBuffer(1, SR * 0.08, SR), d = noise.getChannelData(0);
         for (let i = 0; i < d.length; i++) d[i] = (hashStr("n" + i) * 2 - 1);
@@ -839,7 +847,7 @@
         if (parent !== window) try {                                   // (just watching: only the quiz at the end counts; skipped, none)
           const mine = STEPS.filter(waitsFor), right = mine.filter((s) => firstTry.get(s.id)).length;
           const seen = seenPart(); if (seen >= 0.8) try { seenSet.clear(); localStorage.removeItem(seenKey); } catch (e) {}
-          parent.postMessage({ three: "end", total: mine.length, right, seen }, location.origin);
+          parent.postMessage({ three: "end", total: mine.length, right, seen, mode }, location.origin);
         } catch (e) {}
       }
       t = nt; if (parent !== window) see();

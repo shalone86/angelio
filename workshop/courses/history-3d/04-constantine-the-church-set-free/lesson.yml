@@ -106,7 +106,7 @@ sections:
   - id: lead-1
     say: >-
       Welcome, dear friends! For almost three hundred years, it was often dangerous to be a Christian. Then came an emperor named Constantine.
-      In the year three hundred and twelve, before a great battle, he looked up at the sky. He told a friend that he saw the Cross, made of light! An Eastern Catholic catechism says
+      In the year three hundred and twelve, before the Battle of the Milvian Bridge, he looked up at the sky. He told a friend that he saw the Cross, made of light! An Eastern Catholic catechism says
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: For almost, camera: talk, grandpa: hands-back, kid: stand }
@@ -125,7 +125,7 @@ sections:
 
   - id: explain-1
     say: >-
-      So Constantine put the sign of Christ on his banners. These two Greek letters begin the name of Christ. Constantine won, and he thanked the God of the Christians.
+      So Constantine put the sign of Christ on his banners. These two Greek letters begin the name of Christ. Constantine won against the army of Maxentius, and he thanked the God of the Christians.
     cues:
       - { at: 0, camera: banner, ease: 4, con-camp: { walk: sign, pose: stand } }
       - { at: the sign, light: camp.sign }
@@ -317,6 +317,7 @@ claims:
     in: [lead-1, quote-1, explain-1, cross-q]
     quotes:
       - { from: cop, cite: "Christ – Our Pascha 642", text: "with the sign of the holy Cross on his army's banners, the Emperor Constantine defeated his enemies" }
+      - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "called the Milvian Bridge, and here Maxentius' troops suffered a complete defeat" }
       - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "A monogram combining the first letters, X and P, of the name of Christ" }
       - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "a brilliant light in which he believed he descried the cross or the monogram of Christ" }
       - { from: ce-constantine, cite: "Catholic Encyclopedia, Constantine the Great", text: "Of his gratitude to the God of the Christians the victor immediately gave convincing proof" }

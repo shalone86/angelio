@@ -8,7 +8,7 @@ import { STICKER_WORLD } from "./kit/stickers.js";
 S.init("watch:v1", { watched: {} });
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop } from "./kit/tts.js";
+import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
@@ -23,13 +23,13 @@ import { HOME_ROWS, mixCourses, oneRow, showSeasonBox } from "./home-rows.js";
 import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING, SEASONS, seasonLessons } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { todayStep } from "./kit/today.js";
-import { whatsLeft } from "./today.js";
+import { whatsLeft, lessonStars } from "./today.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
 import { search, resultLine } from "./search.js";
 import { HYMN_CARDS } from "./hymn-cards.js";
 import { SAINTS, groupTitle, isSaintsCourse, saintIds, saintSection, saintSections } from "./saints.js";
-import { GROW, partyBest, partyFile, partyFor, partyLevel, partyPicture, leftLine, sawIt } from "./party.js";
+import { GROW, partyBest, partyFile, partyFor, partyLevel, partyPicture, leftLine, sawIt, heardPart } from "./party.js";
 import { CLASSIC, isClassic, isClassicCourse, seasonMix, split } from "./classic.js";
 
 const app = document.getElementById("app");
@@ -60,6 +60,7 @@ const courseEnd = (course) => partyOf(course)?.open ? { href: `#/course/${course
   : { href: `#/course/${course.id}`, label: `${course.emoji} Course done! Back to ${course.title} ▶` };
 
 const ABOUT = `
+  <p><b>For all ages.</b></p>
   <p><b>Watch & Sing</b> has short video lessons about the Faith, some in courses and some with a quiz, and songs and albums
     that play one after another.</p>
   <ul>
@@ -69,6 +70,9 @@ const ABOUT = `
       videos and lead sheets.</li>
   </ul>
   <p>All lessons and songs are written, drawn and performed by Shalone Cason and friends.</p>
+  <p>Made to help parents and catechists, not replace them. Lessons quote two catechisms directly, and the history comes from
+    the Catholic Encyclopedia, the Vatican and other trusted sources.</p>
+  <p><b>See a mistake?</b> Tell us: <a href="mailto:support@angelio.org">support@angelio.org</a></p>
   <p><a class="btn small" href="#/review">📝 Review every quiz (answers shown)</a></p>`;
 
 let prevHash = "", hereHash = ""; // the page before this one, for the back pill
@@ -142,9 +146,10 @@ const leadSheets = () => (sheetIds ??= fetch("/api/leadsheets").then((r) => (r.o
 
 // ───────── home ─────────
 
+const SONG_SEEN = '<span class="seen star" role="img" aria-label="You sang it all">⭐</span>';
 const card = (href, item, extra = "", badge = "") => `
   <a class="video-card" href="${href}">
-    <span class="thumb"><img src="${esc(item.poster ?? "")}" alt="" loading="lazy">${threeSong(item) ? '<span class="card-badge">✨ New</span>' : badge}${watched(item.id) ? '<span class="seen">✓</span>' : ""}</span>
+    <span class="thumb"><img src="${esc(item.poster ?? "")}" alt="" loading="lazy">${threeSong(item) ? '<span class="card-badge">✨ New</span>' : badge}${watched(item.id) ? (songById(item.id) ? SONG_SEEN : '<span class="seen">✓</span>') : ""}</span>
     <span class="video-title">${esc(item.title)}</span>${extra}
   </a>`;
 // A lesson's card, with its quiz stars; `mark` puts a small "Classic" on an old one (where old and new are side by side).
@@ -169,11 +174,13 @@ const groupCard = (href, g, list, noun, badge = "", old = false) => {
 // Hymns to sing along with (Bell Tower's Songbook; the cards are made by tools/hymn-cards.mjs). A hymn has no picture,
 // so its card shows its first notes in the bell colors. Tapping one opens the sing-along, with a way back here.
 const HYMN_SKY = { advent: ["#3a2f6b", "#6a55a8"], christmas: ["#1e2a5a", "#3b4a8c"], lent: ["#4b2a63", "#7a4a8f"], easter: ["#b8860b", "#f0c95a"] };
-const HYMN_KIND = { catechism: "🗣️ Sing and echo", eastern: "🎶 Eastern chant", carol: "⭐ Carol", spiritual: "🙌 Spiritual", hymn: "⛪ Hymn" };
+const HYMN_KIND = { catechism: "🗣️ Sing and echo", eastern: "🎶 Eastern chant", carol: "🎄 Carol", spiritual: "🙌 Spiritual", hymn: "⛪ Hymn" };
 const hymnHref = (h) => `/belltower/?from=watch#/songs/${h.id}`;
+/** Sung whole in Bell Tower's Songbook (it keeps its stars in its own save, on the same site). */
+const hymnSung = (id) => { try { return JSON.parse(localStorage.getItem("belltower:v1") ?? "null")?.settings?.watched?.[id] > 0; } catch { return false; } };
 const hymnThumb = (h) => {
   const sky = HYMN_SKY[h.seasons[0]] ?? (h.kind === "eastern" ? ["#7a1f2b", "#c9973a"] : ["#2f6f8f", "#8fc7d9"]);
-  return `<span class="thumb hymn-thumb" style="--sky1:${sky[0]};--sky2:${sky[1]}">${h.notes.map(([c, x, w, y]) => `<i style="left:${x}%;width:${w}%;top:${y}%;background:${c}"></i>`).join("")}<b aria-hidden="true">▶</b></span>`;
+  return `<span class="thumb hymn-thumb" style="--sky1:${sky[0]};--sky2:${sky[1]}">${h.notes.map(([c, x, w, y]) => `<i style="left:${x}%;width:${w}%;top:${y}%;background:${c}"></i>`).join("")}<b aria-hidden="true">▶</b>${hymnSung(h.id) ? SONG_SEEN : ""}</span>`;
 };
 const hymnTag = (h) => `${HYMN_KIND[h.kind] ?? HYMN_KIND.hymn}${h.slavonic ? " · Slavonic too" : ""}`;
 const hymnCard = (h) => `
@@ -352,6 +359,8 @@ function viewHome() {
         <span class="video-title">${esc(hymn.title)}</span><span class="tag">${hymnTag(hymn)}</span></a>` : ""}
     </section>
     ${seasonShelf()}
+    <a class="ww-band" href="which-way/" aria-label="Play Which Way, Lord? Live a whole life, and find the road God made for you.">
+      <img src="which-way/icon.svg" alt="" width="84" height="84"><span><b>Which Way, Lord?</b>Live a whole life, and find the road God made for you!</span><i aria-hidden="true">▶ Play</i></a>
     ${carolTime() ? shelf("🎄", "Christmas carols", HYMN_CARDS.filter((h) => h.shelf === "christmas").map(hymnCard).join(""), "hymns") : ""}
     ${HOME_ROWS.map(homeRow).join("")}
     ${stickerBook()}
@@ -537,6 +546,16 @@ function framed(frame, onEnd = () => {}) {
 
 // ───────── a lesson ─────────
 
+/** The words of a lesson for "Read the words": after each line, small numbers for where it comes from (`refs`: for each line,
+ *  places in `sources`), and the list of sources under them, for parents. Plain words, never links: this is a kids' site
+ *  (his decision, Dec 26, 2026). */
+export function wordsHtml(l) {
+  const src = (l.sources || []).map((x) => x?.label || "");
+  const refs = (i) => { const r = (l.refs?.[i] || []).filter((n) => src[n]); return r.length ? `<sup class="refs">${r.map((n) => n + 1).join(", ")}</sup>` : ""; };
+  const list = src.some(Boolean) ? `<h3>Where this comes from</h3><ol class="sources">${src.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : "";
+  return l.transcript.map((p, i) => (p.startsWith("## ") ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}${refs(i)}</p>`)).join("") + list;
+}
+
 function viewLesson(id, courseId) {
   const l = lessonById(id);
   if (!l) { location.hash = "#/"; return; }
@@ -556,7 +575,7 @@ function viewLesson(id, courseId) {
         ${l.transcript ? `<button class="btn" data-words aria-expanded="false">📖 Read the words</button>` : ""}
       </div>
       <div class="up-next" hidden></div>
-      ${l.transcript ? `<div class="card words" hidden>${l.transcript.map((p) => p.startsWith("## ") ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join("")}</div>` : ""}
+      ${l.transcript ? `<div class="card words" hidden>${wordsHtml(l)}</div>` : ""}
     </section>`;
   const video = app.querySelector("video");
   start(video);
@@ -590,7 +609,7 @@ function viewClickAlong(l, course, list, next, back) {
         ${next ? `<a class="btn" href="#/course/${course.id}/${next.id}" data-next-lesson>Next lesson ▶</a>` : ""}
         ${l.transcript ? `<button class="btn" data-words aria-expanded="false">📖 Read the words</button>` : ""}
       </div>
-      ${l.transcript ? `<div class="card words" hidden>${l.transcript.map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
+      ${l.transcript ? `<div class="card words" hidden>${wordsHtml(l)}</div>` : ""}
     </section>`;
   const frame = app.querySelector(".click-along iframe");
   if (atQuiz === l.id) openAtQuiz(frame);
@@ -606,15 +625,27 @@ function viewClickAlong(l, course, list, next, back) {
     } else if (sawIt(d.seen)) markWatched(l.id);                       // skipping to the end isn't watching: no ✓ yet
     const total = Math.max(0, d.total | 0), mistakes = Math.max(0, total - (d.right | 0));
     showFinish(app, {
-      id: l.id, stars: starsFor(mistakes), mistakes, title: "Lesson done!", done: total ? `${total - mistakes} of ${total} right the first time.` : "",
+      id: l.id, stars: lessonStars(d), mistakes: d.mode === "watch" ? Math.max(1, mistakes) : mistakes, title: "Lesson done!",
+      done: total ? `${total - mistakes} of ${total} right the first time.` : "",
       again: course ? `#/course/${course.id}/${l.id}` : `#/lesson/${l.id}`, onAgain: route,
       next: course && partyOf(course)?.open && !S.progress(partyLevel(course.id)).done ? courseEnd(course)      // the last lesson watched, in any order
         : next ? { href: `#/course/${course.id}/${next.id}`, label: `Next lesson: ${next.title} ▶` }
         : course ? courseEnd(course)
         : { href: "#/", label: "More videos ▶" },
     });
+    if (d.mode === "watch") {                                          // just watching: how to get the next star, on screen and out loud
+      const line = JUST_WATCHED[lessonStars(d)], p = app.querySelector(".finish p.muted"), again = app.querySelector("[data-again]");
+      if (p) p.textContent = line;
+      if (again) again.textContent = "🔁 Do it again";
+      if (!todayStep()) speak(line);
+    }
   });
 }
+
+const JUST_WATCHED = {
+  1: "One star! Do the quiz at the end for two stars. Pick Play along for three!",
+  2: "Two stars! You passed the quiz! Want three? Pick Play along, and answer as you go!",
+};
 
 // Today's Lesson, and they skipped to the end or skipped the quiz: no stars and no Finish button yet, just a kind word and a way
 // to do the part that's left. (What they did watch is remembered by the lesson page, so watching the skipped part is enough.)
@@ -798,6 +829,14 @@ function viewPerson(id) {
 
 // ───────── songs: one player that goes straight through the album ─────────
 
+const SONG_STAR = "You sang the whole song! Here's a gold star.";
+/** The star over the page for a moment; nothing to tap. */
+function songStar() {
+  document.querySelector(".song-star-pop")?.remove();
+  document.body.insertAdjacentHTML("beforeend", `<div class="song-star-pop" role="status"><span aria-hidden="true">⭐</span><b>You sang the whole song!</b></div>`);
+  const el = document.body.lastElementChild;
+  setTimeout(() => el.remove(), 4500);
+}
 function viewSongs(songId, albumId) {
   const album = albumId && albumById(albumId);
   // A person's "Play their songs" queue, else the album, else all songs (newest first).
@@ -826,8 +865,19 @@ function viewSongs(songId, albumId) {
   video.onloadedmetadata = () => paintSub(video.duration);
   const preferVideo = new Set(); // songs the grown-up chose to watch as a video this time
   const stop3d = () => { token++; s3d?.destroy(); s3d = null; slot.innerHTML = ""; };
-  const next = () => {
-    markWatched(s.id);
+  // A whole song sung: its gold star (his ask, Dec 26, 2026). One star, no score. The first time it's said out loud, and the next
+  // song waits for it; after that the star just shows, so an album plays on.
+  const next = async (heard = heardPart(video)) => {
+    if (sawIt(heard)) {
+      const first = !watched(s.id), was = s.id;
+      markWatched(s.id);
+      songStar();
+      if (first) {
+        speak(SONG_STAR);
+        await Promise.race([whenQuiet(), new Promise((r) => setTimeout(r, 5000))]);
+        if (!video.isConnected || s.id !== was) return; // they left, or picked another song meanwhile
+      }
+    }
     const i = ids.indexOf(s.id);
     const nx = songById(ids[(i + 1) % ids.length]);
     if (nx && (album ? i + 1 < ids.length : true)) show(nx, true);
@@ -884,7 +934,7 @@ function viewSongs(songId, albumId) {
     if (play) open(song);
     const i = ids.indexOf(song.id), rest = [...ids.slice(i + 1), ...ids.slice(0, i)].map(songById).filter(Boolean);
     list.innerHTML = rest.slice(0, album || queue ? 60 : 12).map((x) => `
-      <button class="playlist-item" data-song="${x.id}"><img src="${esc(x.poster ?? "")}" alt="" loading="lazy"><span>${esc(x.title)}</span>${watched(x.id) ? "<span class=\"seen-mini\">✓</span>" : ""}</button>`).join("");
+      <button class="playlist-item" data-song="${x.id}"><img src="${esc(x.poster ?? "")}" alt="" loading="lazy"><span>${esc(x.title)}</span>${watched(x.id) ? "<span class=\"seen-mini star\" role=\"img\" aria-label=\"You sang it all\">⭐</span>" : ""}</button>`).join("");
     list.querySelectorAll("[data-song]").forEach((b) => b.onclick = () => show(songById(b.dataset.song), true));
     const fill = (sheets) => {
       // A lead sheet made in the lead sheet maker replaces the old PDF one.
@@ -903,7 +953,7 @@ function viewSongs(songId, albumId) {
   };
   show(s, false);
   open(s);
-  video.onended = next;
+  video.onended = () => next();
   return () => { video.pause(); stop3d(); };
 }
 

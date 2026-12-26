@@ -70,6 +70,45 @@
   // than anyone, so a walk that was already clear is never changed; a way round keeps WALK_R + WALK_PAD clear.
   const WALK_R = 0.18, WALK_PAD = 0.3;
   /** The points to walk to in turn ([[x, z], …], ending at `to`) from `from` ([x, y, z]) to `to`, round `solids` ([x, z, w, d, h]). */
+  /** Feet stand on the ground, never in it (his notes, last Dec 26: "clipping has been a persistent issue"). The low raised ground of a
+   *  place (cobbles, a flagstone path, a rug, a doorstep: up to 14 cm) is read from its own blocks into a grid of 5 cm, once, around the
+   *  people; `lift(x, y, z)` is how far somebody whose feet are at y must go up there. Nothing to write in a set. */
+  function footing(THREE, root, people, area) {
+    const C = 0.05, UP = 0.14, [x0, x1, z0, z1, y0, y1] = area, W = Math.ceil((x1 - x0) / C) + 1, D = Math.ceil((z1 - z0) / C) + 1, tops = new Map();
+    const put = (i, k, y) => { const n = i + k * W, l = tops.get(n); if (!l) tops.set(n, [y]); else if (!l.includes(y)) l.push(y); };
+    const flat = (ax, az, bx, bz, cx, cz, y) => {                          // a level triangle: every grid point under it
+      const i0 = Math.max(0, Math.ceil((Math.min(ax, bx, cx) - x0) / C)), i1 = Math.min(W - 1, Math.floor((Math.max(ax, bx, cx) - x0) / C)), k0 = Math.max(0, Math.ceil((Math.min(az, bz, cz) - z0) / C)), k1 = Math.min(D - 1, Math.floor((Math.max(az, bz, cz) - z0) / C));
+      for (let i = i0; i <= i1; i++) for (let k = k0; k <= k1; k++) { const x = x0 + i * C, z = z0 + k * C, p = (bx - ax) * (z - az) - (bz - az) * (x - ax), q = (cx - bx) * (z - bz) - (cz - bz) * (x - bx), r = (ax - cx) * (z - cz) - (az - cz) * (x - cx);
+        if ((p >= -1e-7 && q >= -1e-7 && r >= -1e-7) || (p <= 1e-7 && q <= 1e-7 && r <= 1e-7)) put(i, k, y); }
+    };
+    const M = new THREE.Matrix4(), A = new THREE.Vector3(), B = new THREE.Vector3(), E = new THREE.Vector3();
+    root.updateMatrixWorld(true);
+    root.traverse((o) => {
+      const at = o.isMesh && o.geometry?.attributes?.position; if (!at || !o.material || o.material.transparent || o.material.visible === false || o.material.isShaderMaterial || o.userData.billboard || o.userData.ignoreBounds) return;
+      for (let q = o; q; q = q.parent) if (!q.visible || people.has(q)) return;
+      const ix = o.geometry.index, n = ix ? ix.count : at.count; if (o.isInstancedMesh && n * o.count > 6e6) return;
+      for (let c = 0; c < (o.isInstancedMesh ? o.count : 1); c++) {
+        if (o.isInstancedMesh) { o.getMatrixAt(c, M); M.premultiply(o.matrixWorld); const e = M.elements; if (e[12] < x0 - 1 || e[12] > x1 + 1 || e[14] < z0 - 1 || e[14] > z1 + 1 || e[13] < y0 - 1 || e[13] > y1 + 1) continue; } else M.copy(o.matrixWorld);
+        for (let i = 0; i + 2 < n; i += 3) {
+          A.fromBufferAttribute(at, ix ? ix.getX(i) : i).applyMatrix4(M); if (A.y <= y0 + 0.004 || A.y > y1 + UP) continue;
+          B.fromBufferAttribute(at, ix ? ix.getX(i + 1) : i + 1).applyMatrix4(M); if (Math.abs(B.y - A.y) > 0.002) continue;
+          E.fromBufferAttribute(at, ix ? ix.getX(i + 2) : i + 2).applyMatrix4(M); if (Math.abs(E.y - A.y) > 0.002) continue;
+          if ((B.z - A.z) * (E.x - A.x) - (B.x - A.x) * (E.z - A.z) > 0) flat(A.x, A.z, B.x, B.z, E.x, E.z, Math.round(A.y * 500) / 500);
+        }
+      }
+    });
+    return (x, y, z, r = 0.16) => {
+      const found = []; let all = 0;
+      for (let i = Math.ceil((x - r - x0) / C); i <= (x + r - x0) / C; i++) for (let k = Math.ceil((z - r - z0) / C); k <= (z + r - z0) / C; k++) {
+        all++; if (i < 0 || k < 0 || i >= W || k >= D) continue; const l = tops.get(i + k * W); if (!l) continue;
+        const h = Math.max(...l.map((t) => t - y)); if (h > UP) { const m = l.map((t) => t - y).filter((t) => t <= UP); if (!m.length || h < 0.5) continue; found.push(Math.max(...m)); } else if (h > 0.004) found.push(h);   // a step or a wall beside him is not ground; a tabletop overhead doesn't matter
+      }
+      if (!found.length) return 0; found.sort((a, b) => a - b);
+      const h = found[Math.floor((found.length - 1) * 0.9)], part = found.length / all;   // a blade of grass lifts nobody; a third of the foot on stones does
+      return h * smooth((part - 0.08) / (h > 0.07 ? 0.42 : 0.24));
+    };
+  }
+
   function walkWay(from, to, solids) {
     const walls = (solids || []).map(([x, z, w, d]) => ({ x, z, w, d }));
     return routeAround({ x: from[0], z: from[2] }, { x: to[0], z: to[2] }, walls, WALK_R, WALK_PAD).map((p) => [p.x, p.z]);
@@ -277,7 +316,7 @@
         const a = { ...A, kind, section: s.id, steps, waitAt: steps[0].waitAt, autoAt: steps[n - 1].autoAt, choices, tray,
           recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q || askLine(s.say) };
         sec.ask = a; asks.push(a);
-        if (A.sound !== "none") steps.forEach((st) => cues.push({ [A.sound === "bell" ? "toll" : "chime"]: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
+        if (A.sound !== "none") steps.forEach((st) => cues.push({ [A.sound === "bell" ? "toll" : A.sound === "heartbeat" ? "heartbeat" : "chime"]: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
         if (kind === "build") A.build.forEach((b, i) => cues.push({ place: b.slot, t: steps[i].autoAt, from: s.id }));
         if (kind === "tap" && A.each) A.each.forEach((e, i) => e && steps[i] && cues.push({ ...e, t: steps[i].autoAt, from: s.id }));   // what each tap does
         if (kind === "teach") cues.push({ write: A.write, text: choices.find((c) => c.right).text, t: a.autoAt, from: s.id });
@@ -319,10 +358,15 @@
   // older lesson changes. Bright bands slide over them as they turn, bob or walk, and each block tips the light a little
   // differently, like hammered plate. [shine 0…1]; dark iron (mail) shines least.
   const METALS = { "#c3cbd6": 1, "#a8b2bf": 0.9, "#8a94a2": 0.75, "#6f7885": 0.45, "#cf9752": 0.95, "#ad7b3b": 0.8, "#e9ba42": 1, "#c8992d": 0.85 };
-  const shineOf = (c) => METALS[String(c).toLowerCase().slice(0, 7)] || 0;
+  // Silk (his ask, Dec 26, 2026: Francis's rich clothes, "maybe like holographic"): cloth in one of these colors shimmers, and
+  // colors slide over it like the holographic cards. 2 and up in the same block attribute. Nothing else may use these colors.
+  const SILKS = { "#c02c4a": 3, "#6a35b0": 3, "#1f7fa8": 3, "#e6b03a": 2.7 };
+  const CLOCK = { value: 0 };                                                               // the idle time, for silk and clouds
+  const shineOf = (c) => { const k = String(c).toLowerCase().slice(0, 7); return METALS[k] || SILKS[k] || 0; };
   function metalMat(THREE, params) {
     const mat = new THREE.MeshLambertMaterial(params);
     mat.onBeforeCompile = (sh) => {
+      sh.uniforms.silkT = CLOCK;
       sh.vertexShader = "attribute vec4 metal;\nvarying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.vertexShader.replace("#include <fog_vertex>", `#include <fog_vertex>
         vMetal = metal; vMetalN = inverseTransformDirection(transformedNormal, viewMatrix);
         vec4 metalP = vec4(transformed, 1.0);
@@ -330,8 +374,19 @@
           metalP = instanceMatrix * metalP;
         #endif
         vMetalP = (modelMatrix * metalP).xyz;`);
-      sh.fragmentShader = "varying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.fragmentShader.replace("#include <tonemapping_fragment>", `
-        if (vMetal.x > 0.01) {
+      sh.fragmentShader = "uniform float silkT;\nvarying vec4 vMetal;\nvarying vec3 vMetalN;\nvarying vec3 vMetalP;\n" + sh.fragmentShader.replace("#include <tonemapping_fragment>", `
+        if (vMetal.x > 1.5) {
+          vec3 mN = normalize(normalize(vMetalN) + vMetal.yzw * 0.1), mV = normalize(cameraPosition - vMetalP);
+          float mA = 1.0 - max(dot(mN, mV), 0.0), mE = dot(vMetalP, vec3(1.9, 2.6, 1.2)) + mA * 1.6 + silkT * 0.22 + vMetal.y * 0.09;
+          vec3 mC = max(diffuseColor.rgb, vec3(0.02)), mLit = gl_FragColor.rgb;
+          float mShade = clamp(dot(mLit, vec3(0.34)) / dot(mC, vec3(0.34)), 0.0, 1.2);
+          vec3 mHue = 0.5 + 0.5 * cos(6.28318 * (mE * 0.55 + vec3(0.0, 0.36, 0.68)));      // the colors that slide over it
+          float mBand = 0.5 + 0.5 * cos(6.28318 * mE * 0.55), mStreak = pow(max(0.0, cos(3.14159 * (mE * 0.8 - silkT * 0.12))), 22.0);
+          float mSpark = pow(max(0.0, sin(silkT * 1.7 + vMetal.w * 21.0)), 40.0) * step(0.35, vMetal.z);
+          float mHow = vMetal.x - 2.0;
+          vec3 mOut = mix(mLit, (mC * 0.8 + mHue * 0.42) * mShade, 0.72 * mHow) + mShade * mHow * (vec3(1.0, 0.93, 0.86) * (0.3 * mStreak + 0.35 * mSpark) + mHue * 0.1 * mBand);
+          gl_FragColor.rgb = mix(mOut, 1.0 - exp(-mOut * 1.9), 0.3);
+        } else if (vMetal.x > 0.01) {
           vec3 mN = normalize(normalize(vMetalN) + vMetal.yzw * 0.16), mV = normalize(cameraPosition - vMetalP), mR = reflect(-mV, mN);
           float mE = mR.x * 1.35 + mR.y * 0.75 + dot(vMetalP, vec3(1.1, 0.8, 0.5));
           float mBand = smoothstep(-0.35, 0.95, cos(mE * 3.14159));                       // the soft light and dark of a room
@@ -359,6 +414,54 @@
     mesh.geometry = mesh.geometry.clone(); mesh.geometry.setAttribute("metal", new THREE.InstancedBufferAttribute(a, 4));
     mesh.material = metalMat(THREE, { color: 0xffffff, ...params });
     return mesh;
+  }
+
+  // ───────── clouds float across, in every lesson (his note, Dec 26, 2026) ─────────
+  // Finds a place's clouds (pale, wider than high, up in the sky, throwing no shadow) and lets each float slowly to the right;
+  // past the edge of the view it comes back on the left. `userData.cloud`: true for one it misses, false for a pale thing that is not a cloud.
+  function floatClouds(THREE, scene, set) {
+    if (!scene.updateMatrixWorld || !THREE.Box3) return [];
+    scene.updateMatrixWorld(true); const found = [], v = new THREE.Vector3(), m4 = new THREE.Matrix4();
+    scene.traverse((o) => {
+      if (!o.isMesh || o.userData.cloud === false || !o.material || (o.material.transparent && o.material.opacity < 0.05) || Array.isArray(o.material) || o.material.isShaderMaterial || !o.geometry?.attributes?.position) return;
+      const sure = o.userData.cloud === true; if (!sure && (o.castShadow || !o.material.isMeshLambertMaterial && !o.material.isMeshBasicMaterial)) return;
+      const P = o.geometry.attributes.position, inst = o.isInstancedMesh, n = inst ? o.count : P.count; if (n < 24 || n > 400000) return;
+      const C = inst ? o.instanceColor : o.geometry.attributes.color, base = o.material.color, X = new Float32Array(n * 3); let low = Infinity, pale = 0, seen = 0;
+      for (let i = 0; i < n; i++) { if (inst) { o.getMatrixAt(i, m4); v.setFromMatrixPosition(m4); } else v.fromBufferAttribute(P, i); v.applyMatrix4(o.matrixWorld); X[i * 3] = v.x; X[i * 3 + 1] = v.y; X[i * 3 + 2] = v.z; low = Math.min(low, v.y); }
+      if (!sure && low < 3.5) return;
+      for (let i = 0; i < n; i += Math.max(1, n >> 8)) { const r = (C ? C.getX(i) : 1) * base.r, g = (C ? C.getY(i) : 1) * base.g, b = (C ? C.getZ(i) : 1) * base.b, hi = Math.max(r, g, b), lo = Math.min(r, g, b); seen++; if (hi > 0.7 && hi - lo < 0.24) pale++; }
+      const white = pale >= seen * 0.85;   // a cloud at sunset or by night has another color: then its shape and distance must be plain
+      // one number for each cloud of the mesh: blocks that touch are one cloud
+      const up = new Int32Array(n).map((_, i) => i), top = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }, join = (a, b) => { a = top(a); b = top(b); if (a !== b) up[a] = b; };
+      const G = 0.9, cells = new Map(); for (let i = 0; i < n; i++) { const k = `${Math.floor(X[i * 3] / G)},${Math.floor(X[i * 3 + 1] / G)},${Math.floor(X[i * 3 + 2] / G)}`; if (cells.has(k)) join(i, cells.get(k)); else cells.set(k, i); }
+      for (const [k, i] of cells) { const [a, b, c] = k.split(",").map(Number); for (const [p, q, r] of [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, -1, 0]]) { const j = cells.get(`${a + p},${b + q},${c + r}`); if (j !== undefined) join(i, j); } }
+      if (!inst) { const I = o.geometry.index; for (let i = 0; i < (I ? I.count : n) - 2; i += 3) { const a = I ? I.getX(i) : i, b = I ? I.getX(i + 1) : i + 1, c = I ? I.getX(i + 2) : i + 2; join(a, b); join(b, c); } }
+      const B = new Map(); for (let i = 0; i < n; i++) { const k = top(i), b = B.get(k) || [Infinity, -Infinity, Infinity, -Infinity, 0]; b[0] = Math.min(b[0], X[i * 3]); b[1] = Math.max(b[1], X[i * 3]); b[2] = Math.min(b[2], X[i * 3 + 1]); b[3] = Math.max(b[3], X[i * 3 + 1]); b[4] = X[i * 3 + 2]; B.set(k, b); }
+      const all = [...B.values()]; const shape = (b) => { const w = b[1] - b[0], h = b[3] - b[2], far = Math.hypot(b[4], (b[0] + b[1]) / 2); return h > (white ? 0.4 : 0.8) && w / h > 1.35 && w / h < (white ? 7.5 : 6) && (white ? far > 11 : far > 26 && b[2] > 6.4 && w > 4); };
+      if (!sure && (all.length > (white ? 30 : 14) || all.some((b) => b[1] - b[0] < 0.8) || all.filter(shape).length < all.length * 0.7)) return;
+      found.push({ o, n, inst, up: top, B, all, white });
+    });
+    if (!found.length) return found;
+    // how far the cameras of this place see to each side, at the clouds' depth
+    let W = 8; const shots = Object.values(set?.shots || {}).filter((s) => s?.pos && s?.look);
+    for (const { all } of found) for (const b of all) { const half = (b[1] - b[0]) / 2; W = Math.max(W, Math.abs(b[0] + half) + half + 1); for (const s of shots) { const dz = b[4] - s.pos[2], lz = s.look[2] - s.pos[2]; if (dz * lz <= 0) continue; W = Math.max(W, Math.min(60, Math.abs(s.pos[0] + ((s.look[0] - s.pos[0]) / lz) * dz) + Math.abs(dz) * 0.64 + half + 1)); } }
+    const few = found.reduce((n, f) => n + f.all.length, 0) <= 4;
+    found.forEach(({ o, n, inst, up, B }) => {
+      const a = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const id = up(i), b = B.get(id); a[i * 2] = (b[0] + b[1]) / 2; a[i * 2 + 1] = 0.4; }
+      o.geometry = o.geometry.clone(); o.geometry.setAttribute("cloud", inst ? new THREE.InstancedBufferAttribute(a, 2) : new THREE.BufferAttribute(a, 2));
+      const mat = o.material;   // not a copy: a place may still change its color as evening comes
+      mat.onBeforeCompile = (sh) => {
+        sh.uniforms.cloudT = CLOCK; sh.uniforms.cloudW = { value: W };
+        sh.vertexShader = "attribute vec2 cloud;\nuniform float cloudT;\nuniform float cloudW;\n" + sh.vertexShader.replace("#include <project_vertex>", `#include <project_vertex>
+          mvPosition.xyz += (viewMatrix * vec4(mod(cloud.x + cloudT * cloud.y + cloudW, 2.0 * cloudW) - cloudW - cloud.x, 0.0, 0.0, 0.0)).xyz;
+          gl_Position = projectionMatrix * mvPosition;
+          gl_Position.z = min(gl_Position.z, gl_Position.w * 0.99999);   // seen even past the end of the camera's reach`);
+      };
+      mat.customProgramCacheKey = () => "angelio-cloud"; o.frustumCulled = false;
+      // few clouds would leave the sky empty for a while: the same ones come again half the way behind, a little higher
+      if (!inst && few) { const m = new THREE.Mesh(o.geometry.clone(), mat), c = m.geometry.attributes.cloud; for (let i = 0; i < c.count; i++) c.setX(i, c.getX(i) + W); m.geometry.translate(W, 0, 0); m.position.y = 0.7; m.frustumCulled = false; m.renderOrder = o.renderOrder; m.userData.ignoreBounds = true; o.add(m); }
+    });
+    return found;
   }
 
   // ───────── 2. the kit: a voxel sculptor ─────────
@@ -514,6 +617,7 @@
       const sc = new THREE.Scene(); sc.background = new THREE.Color("#000000");
       away[name] = { scene: sc, set: SETS[a.set](THREE, sc, a), spec: a };
     }
+    const clouds = [[scene, set, lesson.stage.set], ...Object.values(away).map((a) => [a.scene, a.set, a.spec.set])].map(([sc, st, name]) => [name, floatClouds(THREE, sc, st)]);
     for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) sc.traverse((o) => { if (o.isLight && o.castShadow && o.shadow) softLight(o); });
     let active = scene;
     const glowMats = [];
@@ -578,6 +682,22 @@
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
     }
+
+    // How far each person goes up to stand on the ground, not in it (footing). On with `footing: true` in a stage: Which Way, Lord? has it; the lessons get it once each kind of place has been looked at (scripts/feet-check.mjs lists what it changes).
+    const lands = new Map(), liftOf = (name, a, s) => {
+      const away_ = a.place ? away[a.place] : null, spec = away_ ? away_.spec : lesson.stage, sc = away_ ? away_.scene : scene;
+      if (tl.loop || (spec.footing ?? lesson.stage.footing) !== true || a.spec.lie || a.spec.rides || a.spec.footing === false || a.group.parent !== sc || /lying|asleep/.test(a.spec.figure || "") || /^(sit|lie)/.test(s.pose || "")) return 0;
+      let land = lands.get(sc); const x = s.pos[0], z = s.pos[2];
+      if (!land || x < land.area[0] + 0.4 || x > land.area[1] - 0.4 || z < land.area[2] + 0.4 || z > land.area[3] - 0.4) {
+        const M = a.marks, used = [], cues = [...tl.cues]; for (const b of Object.values(cast)) if (b.place === a.place) { if (M[b.spec.mark]) used.push(M[b.spec.mark].pos); }
+        for (const n of Object.keys(M)) if (cues.some((c) => Object.values(c).some((v) => v && v.walk === n))) used.push(M[n].pos);
+        used.push(s.pos); if (land) used.push([land.area[0], s.pos[1] ?? 0, land.area[2]], [land.area[1], s.pos[1] ?? 0, land.area[3]]);
+        const X = used.map((p) => p[0]), Y = used.map((p) => p[1] ?? 0), Z = used.map((p) => p[2]), people = new Set([...Object.values(cast), ...Object.values(props)].map((b) => b.group)); for (const h of Object.values((away_ ? away_.set : set).held || {})) if (h) people.add(h.group || h);
+        const area = [Math.min(...X) - 1.5, Math.max(...X) + 1.5, Math.min(...Z) - 1.5, Math.max(...Z) + 1.5, Math.min(...Y), Math.max(...Y)];
+        land = footing(THREE, sc, people, area); land.area = area; lands.set(sc, land);
+      }
+      return land(x, s.pos[1] ?? 0, z, a.spec.size > 1.3 ? 0.22 : 0.16);
+    };
 
     // Every candle gives light (his note, Dec 23: "the candles should always glow"): a soft warm glow on each small flame,
     // whoever made it: a set's flame box, a candle built of voxels, or the candle in a server's hand (`flames`, voxFigure).
@@ -692,7 +812,7 @@
       const a = cast[name];
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
-      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || (/-asleep$/.test(a.spec.figure || "") ? "closed" : "normal"), healAt = null, burnAt = null, madAt = null;
+      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || (/-asleep$/.test(a.spec.figure || "") ? "closed" : "normal"), healAt = null, burnAt = null, madAt = null, sickLook = a.spec.sick || null, sickAt = -9, wellAt = null;
       let crownNow = a.spec.crown, crownFrom = a.spec.crown, crownAt = -99;
       let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
       for (const c of tl.cues) {
@@ -704,8 +824,9 @@
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
         if (v.eyes != null) { if ((v.eyes === "angry") !== (eyeLook === "angry")) madAt = c.t; eyeLook = v.eyes; }                            // `eyes: sad` (a tear runs down), `eyes: closed` (asleep: the lids stay down), `eyes: angry` (tilted down to the middle, dark brows, a red face; his note, Dec 24), `eyes: normal`
         if (v.burned) burnAt = c.t;                                      // `burned: true`: his face turns red, until he is healed
+        if (v.sick != null) { if (v.sick) { if (!sickLook || wellAt != null) sickAt = c.t; sickLook = v.sick; wellAt = null; } else if (wellAt == null) wellAt = c.t; }   // `sick: true` (or a look of SICK): he is sick, until `heal: true` or `sick: false`
         if (v.crown != null) { crownFrom = crownNow; crownNow = v.crown; crownAt = c.t; }   // `crown: off` (into his own hands), `on`, somebody's name (into their hands), a mark (laid there), `none` (away)
-        if (v.heal) healAt = c.t;                                        // `heal: true`: he is healed now (healing)
+        if (v.heal) { healAt = c.t; if (sickLook && wellAt == null) wellAt = c.t + 0.5; }                                       // `heal: true`: he is healed now (healing)
         if (v.head != null) { const k = smooth((c.t - headAt) / 0.5); headFrom = [lerp(headFrom[0], head[0], k), lerp(headFrom[1], head[1], k)]; head = HEADS[v.head] ?? (Array.isArray(v.head) ? v.head : [0, 0]); headAt = c.t; }
         else if (v.walk && (head[0] || head[1])) { headFrom = head; head = [0, 0]; headAt = c.t; }     // walking: eyes front again
         else if (v.walk && tilt !== 0) { tiltFrom = tilt; tilt = 0; tiltAt = c.t; }
@@ -729,7 +850,7 @@
         }
       }
       const hk = smooth((t - headAt) / 0.5);
-      return { crown: a.crown ? [crownNow, crownFrom, t - crownAt] : null, pos, face, pose, prev, poseAt, walk, eyes: eyeLook, healAt, red: burnAt == null ? (eyeLook === "angry" ? 0.62 * (madAt == null ? 1 : smooth(clamp((t - madAt) / 0.7))) : madAt == null ? 0 : 0.62 * (1 - smooth(clamp((t - madAt) / 0.7)))) : smooth(clamp((t - burnAt) / 0.8)) * (healAt >= burnAt && healAt != null ? 1 - smooth(clamp((t - healAt - 0.6) / 1.6)) : 1), tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
+      return { crown: a.crown ? [crownNow, crownFrom, t - crownAt] : null, pos, face, pose, prev, poseAt, walk, eyes: eyeLook, healAt, sick: sickLook ? [sickLook, smooth(clamp((t - sickAt) / 0.8)) * (wellAt == null ? 1 : 1 - smooth(clamp((t - wellAt) / 1.6)))] : null, red: burnAt == null ? (eyeLook === "angry" ? 0.62 * (madAt == null ? 1 : smooth(clamp((t - madAt) / 0.7))) : madAt == null ? 0 : 0.62 * (1 - smooth(clamp((t - madAt) / 0.7)))) : smooth(clamp((t - burnAt) / 0.8)) * (healAt >= burnAt && healAt != null ? 1 - smooth(clamp((t - healAt - 0.6) / 1.6)) : 1), tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
     }
 
     /** Everything that depends on t (and only on t). */
@@ -816,7 +937,7 @@
         a.group.visible = vis > 0;
         const s = actorAt(name, t);
         if (tl.loop && set.direct) set.direct(name, s, tl, t, a);          // a party: the set says where everybody is and how they dance (kits/party-pray.js)
-        a.group.position.set(s.pos[0], s.pos[1] ?? 0, s.pos[2]);
+        a.group.position.set(s.pos[0], (s.pos[1] ?? 0) + (vis > 0 ? liftOf(name, a, s) : 0), s.pos[2]);
         a.group.rotation.order = "YXZ";
         a.group.rotation.y = s.face;
         a.group.rotation.x = s.tilt || 0;
@@ -841,14 +962,18 @@
             glance = [(-0.08 + 0.14 * hash(gn, id, 12)) * k, (hash(gn, id, 10) < 0.5 ? -1 : 1) * (0.25 + 0.2 * hash(gn, id, 11)) * k];
           }
         }
-        if (a.setHead) a.setHead(s.head[0] + glance[0] + thinkK * THINK_HEAD[0] + sway * Math.sin(idle * 0.5 + id) * 0.03, s.head[1] + glance[1] + thinkK * THINK_HEAD[1] + sway * Math.sin(idle * 0.31 + id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
+        const illBow = s.sick && !s.walk && (s.pose === "pray-standing" || !/^(kneel|pray|sit)/.test(s.pose)) ? Math.max(0, 0.34 * s.sick[1] - Math.max(0, s.head[0])) : 0;   // sick and on his feet: his head hangs (his note, Dec 26)
+        if (a.setHead) a.setHead(s.head[0] + illBow + glance[0] + thinkK * THINK_HEAD[0] + sway * Math.sin(idle * 0.5 + id) * 0.03, s.head[1] + glance[1] + thinkK * THINK_HEAD[1] + sway * Math.sin(idle * 0.31 + id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
         // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
         if (a.eyes) a.eyes(s.eyes, idle);
         if (a.redden) a.redden(s.red);
-        if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still || s.eyes === "closed" ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
+        const ill = s.sick && a.sick ? a.sick(s.sick[1], s.sick[0], idle) : null;   // his face shows that he is sick; a shiver moves all of him a little
+        if (ill?.shiver) a.group.position.x += ill.shiver;
+        if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still || s.eyes === "closed" ? 0 : Math.max(ill?.lids ?? 0, p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0)); }
         if (s.healAt != null || a.healing) (a.healing ??= healing(THREE, a, glow)).tick(s.healAt == null ? -1 : t - s.healAt);
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
+      CLOCK.value = idle % 3600;
       // glows always face the camera
       scene.traverse((o) => { if (o.userData.billboard) faceCam(o, scene); });
       if (set.tick) set.tick(t, idle, t, cast);
@@ -992,7 +1117,7 @@
       return [...found.values()];
     }
 
-    return { THREE, burning, get scene() { return active; }, home: scene, away, camera, timeline: tl, update, state, target, anchor, speaker, cast, props, glowMats, images, collisions };
+    return { THREE, burning, get scene() { return active; }, clouds, home: scene, away, camera, timeline: tl, update, state, target, anchor, speaker, cast, props, glowMats, images, collisions };
   }
 
   // ───────── 4. a stand-in person (until his <body>-poses.vox is loaded) ─────────
@@ -1076,13 +1201,14 @@
    *  null when his eyes can't be told apart (no eye color given, or it is used for much more than two eyes). */
   /** What hangs from the head below the neck: the two locks before the shoulders, long hair or a veil down the back. It turns with the
    *  head as one piece (his pick on the hair and veil page, Dec 25: the ends stayed on the body while the head turned). A block belongs
-   *  only when it has the color of the head right above it, so a sleeve held in front or a cape stays on the body. */
+   *  only when it has the color of the head right above it, so a sleeve held in front or a cape stays on the body. A gold hem right
+   *  under a lock goes with it (the Virgin Mary's veil: his note, Dec 26). */
   function hanging(head, body, neck, big, eyeCells, skinCols) {
     const low = (c) => String(c[3]).toLowerCase(), key = (x, y, z) => x + "," + y + "," + z, ex = eyeCells.map((c) => c[0]), cx = (Math.min(...ex) + Math.max(...ex)) / 2, front = Math.max(...eyeCells.map((c) => c[2]));
     const no = new Set([...skinCols, low(eyeCells[0]), HALO]), hair = (c) => !no.has(low(c)) && !shineOf(c);
-    const may = new Map(body.filter((c) => hair(c) && c[1] <= neck && c[1] > neck - 2 * big && ((c[2] > front - 0.1 && c[2] < front + 0.9 * big && Math.abs(c[0] - cx) > 1.6 * big && Math.abs(c[0] - cx) < 3.6 * big) || c[2] <= front - 2.9 * big)).map((c) => [key(c[0], c[1], c[2]), c]));
+    const hem = (c) => low(c) === HALO, may = new Map(body.filter((c) => (hair(c) || hem(c)) && c[1] <= neck && c[1] > neck - 2 * big && ((c[2] > front - 0.1 && c[2] < front + 0.9 * big && Math.abs(c[0] - cx) > 1.6 * big && Math.abs(c[0] - cx) < 3.6 * big) || c[2] <= front - 2.9 * big)).map((c) => [key(c[0], c[1], c[2]), c]));
     const got = new Set(), todo = head.filter(hair);
-    while (todo.length) { const c = todo.pop(); for (const [a, b, d] of [[1, 0, 0], [-1, 0, 0], [0, -1, 0], [0, 0, -1], [0, 0, 1], [0, -1, -1], [1, -1, 0], [-1, -1, 0]]) { const n = may.get(key(c[0] + a, c[1] + b, c[2] + d)); if (n && !got.has(n) && low(n) === low(c)) { got.add(n); todo.push(n); } } }
+    while (todo.length) { const c = todo.pop(); for (const [a, b, d] of [[1, 0, 0], [-1, 0, 0], [0, -1, 0], [0, 0, -1], [0, 0, 1], [0, -1, -1], [1, -1, 0], [-1, -1, 0]]) { const n = may.get(key(c[0] + a, c[1] + b, c[2] + d)); if (!n || got.has(n)) continue; if (low(n) === low(c)) { got.add(n); todo.push(n); } else if (hem(n) && a === 0 && b === -1 && d === 0) for (let m = n; m && hem(m); m = may.get(key(m[0], m[1] - 1, m[2]))) got.add(m); } }
     return got;
   }
   function splitHead(cells, eyes, big = 1, hair = null) {
@@ -1336,6 +1462,25 @@
     for (let x = 0; x < 4; x++) for (let z = 0; z < 3; z++) tuft.push([x0 + x - cx, 0.5, 1.5 - z, cover]);
     return { bare, tuft, crown: crown.map((c) => [c[0] - cx, c[1] - ye - 1.5, c[2] - zf + 1.5, c[3]]), spot: [cx, ye + 1.5, zf - 1.5], head: { ye } };
   }
+  // The looks of somebody sick; `sick: true` is SICK_LOOK. A look can also be written out: `sick: { cheeks: true, sweat: true }`.
+  const SICK = {
+    green: { face: "#a6d65c", strong: 0.68, sleepy: true },
+    fever: { cheeks: true, sweat: true, sleepy: true },
+    chills: { face: "#a8c8f0", strong: 0.68, sleepy: true, shiver: true },
+    cloth: { cheeks: true, sleepy: true, cloth: true },
+    greenfever: { face: "#a6d65c", strong: 0.62, sleepy: true, cheeks: true, sweat: true },
+    dizzy: { face: "#a6d65c", strong: 0.55, sleepy: true, swirl: true },
+  }, SICK_LOOK = "dizzy";   // his pick, Dec 26, 2026
+  function sickParts(THREE, f, V, plane, flatMat) {
+    const u = f.big * V, add = (m, into = f.host) => { m.userData.ignoreBounds = true; m.castShadow = false; into.add(m); return m; };
+    const cheeks = f.eyes.map((x, i) => { const m = add(new THREE.Mesh(plane, flatMat("#e2453a", 2))); m.material.transparent = true; m.scale.set(0.86 * u, 0.5 * u, 1); m.position.set(x * V + (i ? 0.08 : -0.08) * u, f.y * V - 0.86 * u, f.z * V + 0.02 * u); return m; });
+    const drops = [-1.5, 1.55, 0.15].map((x) => { const m = add(new THREE.Mesh(plane, flatMat("#7cc8ff", 4, true))); m.material.transparent = true; m.scale.set(0.26 * u, 0.4 * u, 1); m.position.set(f.x * V + x * u, f.y * V, f.z * V + 0.04 * u); return m; });
+    const box = (w, h, d, c, x, y, z, into) => { const m = add(new THREE.Mesh(new THREE.BoxGeometry(w * u, h * u, d * u), new THREE.MeshLambertMaterial({ color: c })), into); m.position.set(x * u, y * u, z * u); return m; };
+    const cloth = add(new THREE.Group()); cloth.position.set(f.x * V, f.y * V + (f.flat ? 0.98 : 1.15) * u, f.z * V); box(3.7, 0.95, 0.5, "#f4f7fa", 0, 0, 0.12, cloth); box(3.74, 0.18, 0.54, "#6fb0d8", 0, -0.2, 0.12, cloth); box(1.7, 0.5, 0.3, "#e2eaf0", 0.5, 0.12, 0.42, cloth);
+    const swirl = add(new THREE.Group()), spin = add(new THREE.Group(), swirl); swirl.userData.billboard = true; if (f.flat) swirl.position.set(f.x * V, f.y * V + 0.9 * u, f.z * V + 2.7 * u); else swirl.position.set(f.x * V, f.top * V + 1.35 * u, f.z * V - 1.2 * u);
+    for (let i = 0; i < 24; i++) { const a = i * 0.46, r = 0.1 + i * 0.05; box(0.3, 0.3, 0.26, ["#4f8a2c", "#66a83a", "#82c44e"][i % 3], Math.cos(a) * r, Math.sin(a) * r, 0, spin); }
+    return { cheeks, drops, cloth, swirl, spin };
+  }
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
     let frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     const regal = opts.crown ? crownParts(frames[0], opts.eyes, opts.hair) : null;
@@ -1353,7 +1498,7 @@
     let haloGlowAdded = false;
     // His eyes get a white shine and a lid that blinks (his picks on the eye page, Dec 20): flat pieces smaller than a
     // voxel, just in front of the eye, riding on the head. Flat planes with a depth nudge, so no edge shows and nothing flickers.
-    const lids = [], eyeList = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
+    const lids = [], eyeList = [], faceSpots = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
     const flatMat = (c, n, basic) => new THREE[basic ? "MeshBasicMaterial" : "MeshLambertMaterial"]({ color: c, polygonOffset: true, polygonOffsetFactor: -2 * n, polygonOffsetUnits: -2 * n });
     /** He lies on his back: two eyes with nothing above them and his forehead (or chin) in front of them. */
     function facesUp(cells) {
@@ -1420,6 +1565,11 @@
         lids.push(lid);
         eyeList.push(eye);
       }
+      {
+        const skin = near ? low(near) : null, idx = skin ? list.flatMap((c, j) => (low(c) === skin && Math.abs(c[0] - xmid) <= 3.6 * big && c[1] - ymid <= 4 * big && c[1] - ymid >= (flat ? -2.2 : -4) * big && c[2] >= zf - 5 * big ? [j] : [])) : [];
+        const over = cells.filter((c) => Math.abs(c[0] - xmid) <= 2 * big && c[1] > ymid), side = (g) => g.reduce((a, c) => a + c[0], 0) / g.length;
+        faceSpots.push({ host, inst, idx, skin, x: xmid, y: ymid - oy, z: zf + 0.5 - oz, big, eyes: groups.map(side), top: (over.length ? Math.max(...over.map((c) => c[1])) : ymid + 2 * big) + 0.5 - oy, flat: !!flat });
+      }
       // Ash Wednesday (`ash: true` on a cast entry): a small smudged cross of ashes on the forehead, over the eyes, riding on the head
       if (opts.ash) for (const [x, y, k] of ASH) { const m = new THREE.Mesh(plane, flatMat(k ? "#3c3734" : "#5a504a", 2)); m.scale.set(ASH_V * big * V, ASH_V * big * V, 1); m.position.set((xmid + x * ASH_V * big) * V, (ymid + (1 + y * ASH_V) * big - oy) * V, (zf + 0.5 - oz) * V + 0.02 * V); m.userData.ignoreBounds = true; host.add(m); }
     }
@@ -1438,7 +1588,8 @@
           const k = sadNow ? 0.24 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.x = (e.x0 + 0.72 * e.w) * V; e.shine.position.y = (e.y0 + (sadNow ? 0.6 : 0.74) * e.h) * V;
         }
         const big = mode === "wide";
-        if (!!e.big !== big) { e.big = big; e.wide.visible = big; const k = big ? 0.42 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.y = (e.y0 + (big ? 1.02 : 0.74) * e.h) * V; }
+        if (!!e.big !== big) { e.big = big; e.wide.visible = big; e.shine.visible = !shut;   // a blink right then had hidden the shine, and nothing brought it back (his note on Saint Maximilian, Dec 26)
+          const k = big ? 0.42 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.y = (e.y0 + (big ? 1.02 : 0.74) * e.h) * V; }
         if (e.tear) { e.tear.visible = sadNow && !mad; if (sadNow && !mad) { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
       }
     }
@@ -1450,6 +1601,32 @@
       for (const f of faces) { for (const j of f.idx) f.mesh.setColorAt(j, now); f.mesh.instanceColor.needsUpdate = true; }
       for (const e of eyeList) if (e.mode) { for (const j of e.idx) e.mesh.setColorAt(j, now); e.mesh.instanceColor.needsUpdate = true; }
       for (const l of lids) l.material.color.copy(now).multiplyScalar(0.86);
+    }
+    // Somebody is sick (his note on Guadalupe, Dec 26, 2026: "so its obvious when people are sick"): SICK's look on every frame's face,
+    // k 0 (well) to 1 (sick). Returns how far his lids hang and his shiver, for the caller.
+    const ill = new THREE.Color(); let illNow = -1, illLook = null;
+    function sick(k, look, t) {
+      const L = typeof look === "object" ? look : SICK[look] || SICK[SICK_LOOK];
+      if (k !== illNow || L !== illLook) {
+        illNow = k; illLook = L;
+        for (const f of faceSpots) {
+          if (!f.skin) continue;
+          ill.set(f.skin); if (L.face) ill.lerp(new THREE.Color(L.face), (L.strong ?? 0.5) * k);
+          for (const j of f.idx) f.inst.setColorAt(j, ill); if (f.inst.instanceColor) f.inst.instanceColor.needsUpdate = true;
+        }
+        for (const l of lids) l.material.color.copy(ill).multiplyScalar(0.86);
+        for (const e of eyeList) if (e.mode || e.shut) { col.copy(ill); if (e.shut) col.multiplyScalar(0.86); for (const j of e.idx) e.mesh.setColorAt(j, col); e.mesh.instanceColor.needsUpdate = true; }
+      }
+      for (const f of faceSpots) {
+        const P = f.sick ??= sickParts(THREE, f, V, plane, flatMat);
+        const u = f.big * V;
+        P.cheeks.forEach((m) => { m.visible = !!L.cheeks && k > 0.02; m.material.opacity = 0.8 * k; });
+        P.drops.forEach((m, i) => { const p = (t * 0.32 + i * 0.37) % 1, on = !!L.sweat && k > 0.3; m.visible = on; if (on) { m.position.y = f.y * V + (1.35 - 2.5 * p * p) * u; m.material.opacity = 0.95 * k * Math.min(1, p * 8, (1 - p) * 6); } });
+        P.cloth.visible = !!L.cloth && k > 0.02; P.cloth.scale.setScalar(Math.max(0.01, k));
+        P.swirl.visible = !!L.swirl && k > 0.02; P.swirl.scale.setScalar(Math.max(0.01, k)); P.spin.rotation.z = -t * 1.5;
+      }
+      const burst = (t % 2.8) < 1.3 ? Math.sin(((t % 2.8) / 1.3) * Math.PI) : 0;
+      return { lids: L.sleepy ? 0.42 * k : 0, shiver: L.shiver ? Math.sin(t * 46) * 0.011 * burst * k : 0 };
     }
     /** Blink: k 0 (open) to 1 (shut); the lid comes down from the top of the eye and covers the shine. */
     function blink(k) { for (const e of eyeList) if (e.big) { e.wide.visible = k < 0.3; e.shine.visible = k < 0.3; } for (const e of eyeList) if (e.mode) e.sad.visible = k < 0.5; for (const l of lids) { const u = l.userData; l.visible = k > 0.02; if (l.visible) { l.scale.set(u.w, u.h * k, 1); l.position.y = u.top - u.h * k / 2; } } }
@@ -1624,14 +1801,16 @@
       const f = walk && set === extra.walk ? Math.floor(walk.phase / Math.PI) % set.length
         : set === extra.bless ? Math.floor(idle / 0.28) % set.length
         : walk ? 0 : Math.floor(idle / 0.6) % set.length;
-      show(set[f]);
+      show(set[f]); if (cur.userData.hand) handSpot.position.set(...cur.userData.hand);      // a figure with no pose sheet holds things too (the kneeling man's ring)
       if (!lie) body.position.y = walk && set !== extra.walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
     }
     // incense: the middle of where his censer swings, in the body's own space (one steady column, not one per swing)
     const cens = meshes.map((m) => m.userData.censer).filter(Boolean);
     const censer = cens.length ? new THREE.Vector3(...[0, 1, 2].map((k) => cens.reduce((a, c) => a + c[k], 0) / cens.length)) : null;
     /** Turn only the head: rx tips it (minus looks up, plus bows), ry turns it (plus is to his own left). */
-    function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, headLean); p.position.y = p.userData.y + rise - dip * DIP * V + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); p.position.z = p.userData.z + beardRoom(p.userData, ry); } } const h = cur.userData.halo; if (h && cur.userData.headPivot) h.position.y = (h.userData.y0 ??= h.position.y) - dip * DIP * V; drape(cur); }
+    function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, headLean); p.position.y = p.userData.y + rise - dip * DIP * V + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); p.position.z = p.userData.z + beardRoom(p.userData, ry) + bowRoom(p.userData, rx); } } const h = cur.userData.halo; if (h && cur.userData.headPivot) h.position.y = (h.userData.y0 ??= h.position.y) - dip * DIP * V; drape(cur); }
+    /** A bowed chin swings back into the robe, which then showed through the face (his note on Rafqa, Dec 26): the head comes forward by just that much. */
+    function bowRoom({ lift, V: v }, rx) { return rx > 0 ? lift * (1 - Math.cos(rx)) + Math.min(1, rx / 0.15) * 0.14 * v : 0; }
     /** A turned beard swings its far corner back into the shirt, which then showed through it (his note, Dec 21): the head comes forward just enough. */
     function beardRoom({ lift, wide, V: v }, ry) {
       if (!wide) return 0;
@@ -1709,7 +1888,7 @@
         group.updateMatrixWorld(true); p.localToWorld(pos.copy(tuft.position)); p.getWorldQuaternion(quat); return true;
       } };
     }
-    return { crown, group, pose, head, setHead, life, redden: opts.skin ? redden : null, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, wear, standIn: false, label: name, censer, V };
+    return { crown, group, pose, head, setHead, life, redden: opts.skin ? redden : null, sick: faceSpots.length ? sick : null, made: Object.keys(made), blink: lids.length ? blink : null, eyes: eyeList.length ? eyes : null, hand: handSpot, wear, standIn: false, label: name, censer, V };
   }
 
   // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from
@@ -2176,10 +2355,13 @@
     group.add(body); body.scale.setScalar(a.unit * size);
     // a rabbit's boxes name no parts: its back feet, front paws and ears are found by where they are
     const RABBIT = { back: [0, 0.7, -0.5], front: [0, 1.0, 1.1], ears: [0, 4.05, 0.85] };
+    // a goose, duck or hen: its two shins and feet are found the same way, and step in turn from the hip (his note, Dec 26: "the goose feet should actually move")
+    const shin = /^(duck|goose|chicken)/.test(id) ? a.boxes.find(([w, , , x, y]) => x < 0 && x > -0.9 && w < 0.6 && y < 0.4) : null;
+    if (shin) { const [, h, , x, y, z] = shin; RABBIT.leg0 = [x, y + h + 0.3, z]; RABBIT.leg1 = [-x, y + h + 0.3, z]; }
     for (const [w, h, d, x, y, z, col, glow, named] of a.boxes) {
       const m = new THREE.Mesh(unitBox, mat(col, glow)); m.scale.set(w, h, d); m.castShadow = a.move !== "fly";
-      const part = named || (a.move === "hop" ? (y === 0 ? (z < 0 ? "back" : "front") : y >= 4 ? "ears" : null) : null);
-      const piv = part && (a.parts[part] || RABBIT[part]);
+      const part = named || (a.move === "hop" ? (y === 0 ? (z < 0 ? "back" : "front") : y >= 4 ? "ears" : null) : shin && y < 0.4 && Math.abs(x) < 0.9 && x !== 0 ? (x < 0 ? "leg0" : "leg1") : null);
+      const piv = part && (a.parts?.[part] || RABBIT[part]);
       if (piv) {
         if (!parts[part]) { parts[part] = new THREE.Group(); parts[part].position.set(...piv); body.add(parts[part]); }
         m.position.set(x - piv[0], y + h / 2 - piv[1], z - piv[2]); parts[part].add(m);
@@ -2199,7 +2381,7 @@
     "sheep-b": {"name":"Fluffy Ewe","move":"walk","unit":0.115,"boxes":[[0.7,1.25,0.7,-1.2,0.4,-1.55,"#3a3634",0,"leg0"],[0.76,0.4,0.76,-1.2,0,-1.55,"#242120",0,"leg0"],[0.7,1.25,0.7,-1.2,0.4,1.45,"#3a3634",0,"leg1"],[0.76,0.4,0.76,-1.2,0,1.45,"#242120",0,"leg1"],[0.7,1.25,0.7,1.2,0.4,-1.55,"#3a3634",0,"leg2"],[0.76,0.4,0.76,1.2,0,-1.55,"#242120",0,"leg2"],[0.7,1.25,0.7,1.2,0.4,1.45,"#3a3634",0,"leg3"],[0.76,0.4,0.76,1.2,0,1.45,"#242120",0,"leg3"],[3.8,3,4.6,0,1.65,0,"#fbf6eb",0,null],[4.3,2.1,3.5,0,2.1,-0.1,"#f2eadb",0,null],[3,0.7,3.4,0,4.5,-0.2,"#fffdf8",0,null],[2.3,2.2,2,0,3,2.25,"#3a3634",0,null],[1.8,0.9,1.4,0,4.9,2,"#fffdf8",0,null],[0.55,1.1,0.65,-1.25,3.2,2,"#3a3634",0,null],[0.55,1.1,0.65,1.25,3.2,2,"#3a3634",0,null],[1.3,1.3,1,0,3,-2.6,"#fbf6eb",0,"tail"],[0.64,0.58,0.18,-0.68,3.91,3.2,"#fffaf2",0,null],[0.36,0.44,0.25,-0.68,3.95,3.25,"#19191c",0,null],[0.64,0.58,0.18,0.68,3.91,3.2,"#fffaf2",0,null],[0.36,0.44,0.25,0.68,3.95,3.25,"#19191c",0,null]],"parts":{"leg0":[-1.2,1.7,-1.55],"leg1":[-1.2,1.7,1.45],"leg2":[1.2,1.7,-1.55],"leg3":[1.2,1.7,1.45],"tail":[0,3,-2.6]}},
     "goat-c": {"name":"Bell Goat","move":"walk","unit":0.115,"boxes":[[0.65,1.55,0.65,-0.95,0.55,-1.7,"#423a35",0,"leg0"],[0.71,0.55,0.71,-0.95,0,-1.7,"#241e1a",0,"leg0"],[0.65,1.55,0.65,-0.95,0.55,1.65,"#423a35",0,"leg1"],[0.71,0.55,0.71,-0.95,0,1.65,"#241e1a",0,"leg1"],[0.65,1.55,0.65,0.95,0.55,-1.7,"#423a35",0,"leg2"],[0.71,0.55,0.71,0.95,0,-1.7,"#241e1a",0,"leg2"],[0.65,1.55,0.65,0.95,0.55,1.65,"#423a35",0,"leg3"],[0.71,0.55,0.71,0.95,0,1.65,"#241e1a",0,"leg3"],[2.6,2.5,4.5,0,2.1,0,"#ede8de",0,null],[2.7,2.1,1.9,0,2.6,1.35,"#423a35",0,null],[1.9,2.5,1.5,0,3.6,1.9,"#423a35",0,null],[2.1,2.2,2,0,5.3,2.3,"#ede8de",0,null],[1.5,0.45,2.05,0,6.2,2.35,"#423a35",0,null],[1.3,1.2,1.2,0,5.1,3.5,"#e0d6c6",0,null],[0.55,1.5,0.6,0,3.7,3.4,"#241e1a",0,null],[0.75,0.65,0.6,0,4.1,2.9,"#d4a634",0,null],[0.45,2,0.45,-0.65,7.2,2,"#756a5e",0,null],[0.9,0.5,0.4,-1.35,6.4,1.95,"#423a35",0,null],[0.45,2,0.45,0.65,7.2,2,"#756a5e",0,null],[0.9,0.5,0.4,1.35,6.4,1.95,"#423a35",0,null],[0.55,1.2,0.8,0,4.3,-2.4,"#423a35",0,"tail"],[0.66,0.56,0.18,-0.7,6.16,3.23,"#fffaf2",0,null],[0.38,0.42,0.25,-0.7,6.2,3.28,"#231e1b",0,null],[0.66,0.56,0.18,0.7,6.16,3.23,"#fffaf2",0,null],[0.38,0.42,0.25,0.7,6.2,3.28,"#231e1b",0,null]],"parts":{"leg0":[-0.95,1.6,-1.7],"leg1":[-0.95,1.6,1.65],"leg2":[0.95,1.6,-1.7],"leg3":[0.95,1.6,1.65],"tail":[0,4.3,-2.4]}},
     "cow-b": {"name":"Jersey Cow","move":"walk","unit":0.14,"boxes":[[0.88,2,0.88,-1.45,0.6,-2.5,"#d88a4a",0,"leg0"],[0.94,0.6,0.94,-1.45,0,-2.5,"#3a271a",0,"leg0"],[0.88,2,0.88,-1.45,0.6,2.2,"#d88a4a",0,"leg1"],[0.94,0.6,0.94,-1.45,0,2.2,"#3a271a",0,"leg1"],[0.88,2,0.88,1.45,0.6,-2.5,"#d88a4a",0,"leg2"],[0.94,0.6,0.94,1.45,0,-2.5,"#3a271a",0,"leg2"],[0.88,2,0.88,1.45,0.6,2.2,"#d88a4a",0,"leg3"],[0.94,0.6,0.94,1.45,0,2.2,"#3a271a",0,"leg3"],[4.3,3.8,7.2,0,2.6,0,"#d88a4a",0,null],[4.4,1.9,2.4,0,3.5,0.3,"#fbf7ee",0,null],[2.8,2.7,1.8,0,3.8,2.9,"#c47536",0,null],[3,3,2.7,0,4.6,4.2,"#d88a4a",0,null],[2.3,1.6,1.5,0,4.4,5.6,"#f3d5bd",0,null],[0.95,0.75,0.7,0,3.4,3.9,"#e3b341",0,null],[0.5,1.1,0.5,-1,7.4,4,"#f0e5d1",0,null],[1.1,0.65,0.6,-1.8,6.5,3.8,"#8c5024",0,null],[0.5,1.1,0.5,1,7.4,4,"#f0e5d1",0,null],[1.1,0.65,0.6,1.8,6.5,3.8,"#8c5024",0,null],[0.45,2.4,0.45,0,3.5,-3.7,"#d88a4a",0,"tail"],[0.65,0.85,0.65,0,2.9,-3.9,"#4a2c16",0,"tail"],[0.76,0.66,0.18,-0.9,6.06,5.5,"#fffaf2",0,null],[0.48,0.52,0.25,-0.9,6.1,5.55,"#241911",0,null],[0.76,0.66,0.18,0.9,6.06,5.5,"#fffaf2",0,null],[0.48,0.52,0.25,0.9,6.1,5.55,"#241911",0,null]],"parts":{"leg0":[-1.45,1.8,-2.5],"leg1":[-1.45,1.8,2.2],"leg2":[1.45,1.8,-2.5],"leg3":[1.45,1.8,2.2],"tail":[0,3.5,-3.7]}},
-    "dog-b": {"name":"Shepherd Dog","move":"walk","unit":0.1,"boxes":[[0.68,1.5,0.68,-0.9,0.5,-1.7,"#d8a45e",0,"leg0"],[0.74,0.5,0.74,-0.9,0,-1.7,"#f7ecd7",0,"leg0"],[0.68,1.5,0.68,-0.9,0.5,1.5,"#d8a45e",0,"leg1"],[0.74,0.5,0.74,-0.9,0,1.5,"#f7ecd7",0,"leg1"],[0.68,1.5,0.68,0.9,0.5,-1.7,"#d8a45e",0,"leg2"],[0.74,0.5,0.74,0.9,0,-1.7,"#f7ecd7",0,"leg2"],[0.68,1.5,0.68,0.9,0.5,1.5,"#d8a45e",0,"leg3"],[0.74,0.5,0.74,0.9,0,1.5,"#f7ecd7",0,"leg3"],[2.6,2.5,4.8,0,2,0,"#e3b26f",0,null],[2.4,1.7,1.8,0,2.7,1.8,"#fbf3e3",0,null],[2.4,2.3,2.3,0,3.8,2,"#e3b26f",0,null],[1.5,1.2,1.4,0,3.8,3.3,"#4c382a",0,null],[0.7,0.5,0.4,0,4.5,3.9,"#241d19",0,null],[2.5,0.45,1.8,0,2.9,1.8,"#c83838",0,null],[0.55,1.2,0.6,-0.85,5.9,1.7,"#7d4f28",0,null],[0.55,1.2,0.6,0.85,5.9,1.7,"#7d4f28",0,null],[0.75,1.7,1.2,0,3.4,-2.7,"#c9924d",0,"tail"],[0.7,0.6,0.18,-0.68,5.06,3.11,"#fffaf2",0,null],[0.42,0.46,0.25,-0.68,5.1,3.16,"#231c18",0,null],[0.7,0.6,0.18,0.68,5.06,3.11,"#fffaf2",0,null],[0.42,0.46,0.25,0.68,5.1,3.16,"#231c18",0,null]],"parts":{"leg0":[-0.9,1.6,-1.7],"leg1":[-0.9,1.6,1.5],"leg2":[0.9,1.6,-1.7],"leg3":[0.9,1.6,1.5],"tail":[0,3.4,-2.7]}},
+    "dog-b": {"name":"Shepherd Dog","move":"walk","unit":0.1,"boxes":[[0.68,1.5,0.68,-0.9,0.5,-1.7,"#d8a45e",0,"leg0"],[0.74,0.5,0.74,-0.9,0,-1.7,"#f7ecd7",0,"leg0"],[0.68,1.5,0.68,-0.9,0.5,1.5,"#d8a45e",0,"leg1"],[0.74,0.5,0.74,-0.9,0,1.5,"#f7ecd7",0,"leg1"],[0.68,1.5,0.68,0.9,0.5,-1.7,"#d8a45e",0,"leg2"],[0.74,0.5,0.74,0.9,0,-1.7,"#f7ecd7",0,"leg2"],[0.68,1.5,0.68,0.9,0.5,1.5,"#d8a45e",0,"leg3"],[0.74,0.5,0.74,0.9,0,1.5,"#f7ecd7",0,"leg3"],[2.6,2.5,4.8,0,2,0,"#e3b26f",0,null],[2.4,1.7,1.8,0,2.7,1.8,"#fbf3e3",0,null],[2.4,2.3,2.3,0,3.8,2,"#e3b26f",0,null],[1.5,1.2,1.4,0,3.8,3.3,"#4c382a",0,null],[0.7,0.5,0.4,0,4.5,3.9,"#241d19",0,null],[2.7,0.45,2,0,2.9,1.8,"#c83838",0,null],[0.55,1.2,0.6,-0.85,5.9,1.7,"#7d4f28",0,null],[0.55,1.2,0.6,0.85,5.9,1.7,"#7d4f28",0,null],[0.75,1.7,1.2,0,3.4,-2.7,"#c9924d",0,"tail"],[0.7,0.6,0.18,-0.68,5.06,3.11,"#fffaf2",0,null],[0.42,0.46,0.25,-0.68,5.1,3.16,"#231c18",0,null],[0.7,0.6,0.18,0.68,5.06,3.11,"#fffaf2",0,null],[0.42,0.46,0.25,0.68,5.1,3.16,"#231c18",0,null]],"parts":{"leg0":[-0.9,1.6,-1.7],"leg1":[-0.9,1.6,1.5],"leg2":[0.9,1.6,-1.7],"leg3":[0.9,1.6,1.5],"tail":[0,3.4,-2.7]}},
     "pig-a": {"name":"Rosy Piglet","move":"walk","unit":0.1,"boxes":[[0.72,0.93,0.72,-1.1,0.42,-1.5,"#f29fb2",0,"leg0"],[0.78,0.42,0.78,-1.1,0,-1.5,"#6e4c44",0,"leg0"],[0.72,0.93,0.72,-1.1,0.42,1.4,"#f29fb2",0,"leg1"],[0.78,0.42,0.78,-1.1,0,1.4,"#6e4c44",0,"leg1"],[0.72,0.93,0.72,1.1,0.42,-1.5,"#f29fb2",0,"leg2"],[0.78,0.42,0.78,1.1,0,-1.5,"#6e4c44",0,"leg2"],[0.72,0.93,0.72,1.1,0.42,1.4,"#f29fb2",0,"leg3"],[0.78,0.42,0.78,1.1,0,1.4,"#6e4c44",0,"leg3"],[3.5,2.9,5,0,1.35,0,"#f6adc0",0,null],[3,2.6,2.2,0,1.85,2.3,"#f8b8c8",0,null],[1.75,1.25,1,0,2.15,3.4,"#eb7f99",0,null],[0.32,0.42,0.25,-0.42,2.6,3.85,"#9c3e55",0,null],[0.7,1,0.55,-1.1,4.1,2.1,"#eb7f99",0,null],[0.32,0.42,0.25,0.42,2.6,3.85,"#9c3e55",0,null],[0.7,1,0.55,1.1,4.1,2.1,"#eb7f99",0,null],[0.45,0.95,0.45,0,3.1,-2.7,"#eb7f99",0,"tail"],[0.65,0.45,0.45,0.35,3.85,-2.9,"#eb7f99",0,"tail"],[0.68,0.62,0.18,-0.88,3.26,3.35,"#fffaf2",0,null],[0.4,0.48,0.25,-0.88,3.3,3.4,"#231f20",0,null],[0.68,0.62,0.18,0.88,3.26,3.35,"#fffaf2",0,null],[0.4,0.48,0.25,0.88,3.3,3.4,"#231f20",0,null]],"parts":{"leg0":[-1.1,1.2,-1.5],"leg1":[-1.1,1.2,1.4],"leg2":[1.1,1.2,-1.5],"leg3":[1.1,1.2,1.4],"tail":[0,3.1,-2.7]}},
     "duck-c": {"name":"Mallard Drake","move":"walk","unit":0.085,"boxes":[[0.36,1.05,0.36,-0.65,0.24,0,"#e87e22",0,null],[1.1,0.25,1.25,-0.65,0,0.35,"#e87e22",0,null],[0.42,1.2,2.4,-1.45,1.6,-0.1,"#3d62a8",0,null],[0.36,1.05,0.36,0.65,0.24,0,"#e87e22",0,null],[1.1,0.25,1.25,0.65,0,0.35,"#e87e22",0,null],[0.42,1.2,2.4,1.45,1.6,-0.1,"#3d62a8",0,null],[2.6,1.95,3.8,0,1.2,0,"#9c948c",0,null],[2.1,1.4,1.6,0,1.95,1.2,"#753f28",0,null],[1.78,0.45,1.5,0,3.1,1.45,"#f7f4ec",0,null],[1.9,1.8,1.8,0,3.5,1.55,"#1f6e3f",0,null],[1.4,0.45,1.2,0,3.75,2.75,"#f0c22e",0,null],[0.9,0.8,0.9,0,2.6,-2.1,"#2f2f35",0,null],[0.54,0.52,0.18,-0.92,4.36,1.9,"#fffaf2",0,null],[0.26,0.38,0.25,-0.92,4.4,1.95,"#191a1d",0,null],[0.54,0.52,0.18,0.92,4.36,1.9,"#fffaf2",0,null],[0.26,0.38,0.25,0.92,4.4,1.95,"#191a1d",0,null]],"parts":{}},
     "duck-b": {"name":"Sunny Duckling","move":"walk","unit":0.085,"boxes":[[0.36,1.05,0.36,-0.65,0.24,0,"#e87820",0,null],[1.1,0.25,1.25,-0.65,0,0.35,"#e87820",0,null],[0.42,1.25,2.5,-1.45,1.65,-0.1,"#f2dc72",0,null],[0.36,1.05,0.36,0.65,0.24,0,"#e87820",0,null],[1.1,0.25,1.25,0.65,0,0.35,"#e87820",0,null],[0.42,1.25,2.5,1.45,1.65,-0.1,"#f2dc72",0,null],[2.6,2,3.9,0,1.2,0,"#fff29c",0,null],[1.9,1.8,1.85,0,3.2,1.55,"#fff29c",0,null],[1.5,0.48,1.2,0,3.45,2.8,"#f07e22",0,null],[1.2,0.85,0.9,0,2.45,-2.1,"#fff29c",0,null],[0.28,0.4,0.25,-0.92,4.1,1.95,"#1b1c20",0,null],[0.28,0.4,0.25,0.92,4.1,1.95,"#1b1c20",0,null]],"parts":{}},
@@ -2252,7 +2434,8 @@
           if (P.front) P.front.rotation.x = 0.75 * (ease(0.14, 0.28) - ease(0.32, 0.46)) - 0.55 * (ease(0.34, 0.5) - ease(0.6, 0.7));   // tucked, then reaching
           if (P.ears) P.ears.rotation.x = -0.5 * (ease(0.14, 0.34) - ease(0.56, 0.74)) + 0.16 * (ease(0.64, 0.74) - ease(0.78, 0.95));  // blown back, then a flop
         } else {
-          const w = Math.sin(idle * 9); stepLegs(P, w * 0.5);
+          const bird = /^(duck|goose|chicken)/.test(c.is), w = Math.sin(idle * (bird ? 7 : 9)); stepLegs(P, w * 0.5);
+          if (bird) { for (const [q, k] of [["leg0", Math.cos(idle * 7)], ["leg1", -Math.cos(idle * 7)]]) if (P[q]) P[q].position.y = P[q].userData.y ??= P[q].position.y, P[q].position.y = P[q].userData.y + Math.max(0, -k) * 0.35; c.body.rotation.z = w * 0.07; }   // the foot that comes forward is lifted, and it waddles
           if (P.tail) P.tail.rotation.x = -0.15 + Math.sin(idle * 2.3) * 0.2;
           c.body.position.y = Math.abs(w) * 0.008;
         }
@@ -2518,7 +2701,8 @@
           c.beginPath(); c.ellipse(hash(i, 1, 1) * W, hash(i, 4, 2) * H, 60 + hash(i, 3, 3) * 150, 18 + hash(i, 5, 5) * 40, hash(i, 6, 6) * 3, 0, Math.PI * 2); c.fill();
         }
         c.fillStyle = "rgba(255,250,235,0.93)"; c.textAlign = "center"; c.textBaseline = "alphabetic";
-        c.font = `800 104px ${FONT}`; c.fillText(spec.title || "", W / 2, 128);
+        let px = 104; do c.font = `800 ${px}px ${FONT}`; while (c.measureText(spec.title || "").width > W - 110 && (px -= 4) > 40);   // a long title gets smaller, never cut off at the edges (his note on Guadalupe, Dec 26)
+        c.fillText(spec.title || "", W / 2, 128);
         c.fillRect(W / 2 - 150, 146, 300, 6);
         c.textAlign = "left"; c.font = `800 70px ${FONT}`;
         const lines = [], sp = c.measureText(" ").width; let line = "";
@@ -2579,5 +2763,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing };
 })(typeof window !== "undefined" ? window : globalThis);

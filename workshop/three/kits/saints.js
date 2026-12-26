@@ -409,7 +409,7 @@
     const before = new Set(scene.children), base = SETS["galilee-day"](THREE, scene, opts), K = [-5.35, -2.75];
     const marks = { thomas: { pos: [0.05, 0, -1.75], face: 0.45 }, take: { pos: [0.05, 0, -1.75], face: 1.4 }, give: { pos: [-0.62, 0, -1.1], face: -0.62 }, king: { pos: [0.98, 0, -1.95], face: -1.1 },
       "poor-1": { pos: [-1.3, 0, -2.0], face: 0.75 }, "poor-2": { pos: [-1.35, 0, -0.75], face: 1.1 }, "poor-3": { pos: [-2.35, 0, -0.85], face: 0.8 }, i1: { pos: [2.1, 0, -1.85], face: -0.7 }, i2: { pos: [3.05, 0, -0.85], face: -0.8 }, i3: { pos: [0.75, 0, -3.0], face: -0.2 } };
-    const { tall } = shoreGround(THREE, scene, before, { key: "india", pad: [...K, 1.75, 2.2, 0.42, 0.7], tall: 1.9, beach: -3.75, flat: Object.values(marks).map((m) => [m.pos[0], m.pos[2], 0.42]),
+    const { tall } = shoreGround(THREE, scene, before, { key: opts?.level ? `india-${opts.level}` : "india", pad: [...K, 1.75, 2.2, 0.42, 0.7], tall: 1.9, beach: -3.75, flat: [...Object.values(marks).map((m) => [m.pos[0], m.pos[2], 0.42]), ...(opts?.level || [])],   // `level: [[x, z, r], …]`: more level places to stand
       path: [[-4.45, -0.7], [-3.7, 0.0], [-2.3, 0.35], [-0.4, 0.2], [1.6, 0.35], [4.6, 0.9], [8, 1.0]],
       drifts: [[-3.1, 1.2, "#f08a3c"], [-7.9, 0.4, "#e8574a"], [-5.6, 0.7, "#f0d060"], [-2.9, -2.4, "#f0a0b8"], [-1.2, 1.5, "#f08a3c"], [2.7, 1.4, "#e8574a"], [4.6, -0.4, "#f0d060"], [0.9, 1.8, "#f0a0b8"], [-7.4, 1.8, "#fbf6ee"], [5.9, 1.9, "#f08a3c"]],
       rocks: [[-8.4, -4.2, 0.4], [-3.0, -3.5, 0.24], [-3.4, -4.7, 0.3], [-4.6, -5.35, 0.3], [-7.2, -5.1, 0.42], [-6.7, 0.5, 0.24], [3.7, 0.4, 0.2], [-2.7, 1.9, 0.22]],

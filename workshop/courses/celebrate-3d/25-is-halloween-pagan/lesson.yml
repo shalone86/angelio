@@ -84,7 +84,7 @@ stage:
         macrina-h: { body: woman, figure: saint-macrina-idle, mark: f6, pose: pray-standing, halo: add, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
         chrysostom-h: { body: man-beard, figure: saint-chrysostom-idle, mark: m1, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#d8a878" } }
         therese-h: { body: woman, figure: saint-therese-idle, mark: m2, pose: pray-standing, halo: add, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
-        francis-h: { body: man, figure: saint-francis-idle, mark: m3, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        francis-h: { body: man, figure: saint-francis-idle, tonsure: crown, mark: m3, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
         olga-h: { body: woman, figure: saint-olga-idle, mark: m4, pose: pray-standing, halo: add, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
         vladimir-h: { body: man-beard, figure: saint-vladimir-idle, mark: k1, pose: pray-standing, halo: add, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
         perpetua-h: { body: woman, figure: saint-perpetua-idle, mark: k2, pose: pray-standing, halo: add, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }

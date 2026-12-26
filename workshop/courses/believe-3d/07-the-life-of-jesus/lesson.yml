@@ -101,7 +101,7 @@ stage:
       sick: true
       cast:
         priest: { body: man, figure: priest-idle, mark: priest, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
-        gpa: { body: man, figure: old-man-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
+        gpa: { body: man, figure: old-man-lying, mark: bed, sick: true, look: { eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#6a7a8a" } }
         mom: { body: woman, figure: woman-idle, mark: bedside-2, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
         son: { body: child, figure: child-idle, mark: bedside, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e8574a", shoes: "#3a2a20" } }
 

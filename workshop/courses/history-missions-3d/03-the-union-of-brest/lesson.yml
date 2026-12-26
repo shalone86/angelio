@@ -1,0 +1,347 @@
+# Missions and Reform, lesson 3 (Dec 2026). Home base is Grandpa's study. It cuts away to the river at Kyiv, a council in Florence, the bishops' table, the road to Rome, the pope's hall, the church at Brest, a churchyard where people argue, and a church today. Computer voices.
+title: "The Union of Brest"
+slug: the-union-of-brest
+status: draft
+course: history-missions-3d
+number: 3
+excerpt: >-
+  How the Church of Kyiv became one with the pope again, and kept its own Liturgy, icons, and songs. For kids.
+watch_id: history-union-of-brest-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, knights-friars-2, history-saints, whole-world, missions-mexico, missions-voyages]
+kicker: Missions and Reform · Lesson 3
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Kyiv: Keev, Byzantine: Bizenteen, Josaphat: Jossafat, Ipatii: Eepahtee, "988": nine eighty eight, "1439": fourteen thirty nine, "1595": fifteen ninety five, "1596": fifteen ninety six, "1623": sixteen twenty three }
+  cast:
+    pope: { speaker: "qwen:saint-john-old", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#17467a", "#3f8fc0", "#ffe2a0"]
+  lead: "The Union of"
+  title: "Brest"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: brest-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: east-bishop-idle, size: 1.6, pos: [0.72, -0.12, 0.1], face: -0.3, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: pope-clement-idle, size: 1.6, pos: [-0.72, -0.12, 0.1], face: 0.3, look: { hair: "#c8c6c2", eyes: "#2a1a10", skin: "#e0b48c" } }
+    - { kit: signed-letter, scale: 1.25, pos: [0, 0.05, 0.45] }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#4f9a8a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#d8703a", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060", shirt: "#6a6ac0", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "One family" }
+  away:
+    kyiv:
+      set: kyiv-baptism
+      cast:
+        vlad-r: { body: man-beard, figure: saint-vladimir-idle, mark: vladimir, look: { eyes: "#2a1a10", hair: "#4a3020", skin: "#e2b085" } }
+        priest-r: { body: man-beard, figure: early-bishop-idle, mark: priest, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#d8a878", chasuble: "#3f7a9a" } }
+        guard-r: { body: man, figure: rus-warrior-idle, mark: g1, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a" } }
+        r-1: { body: man-beard, figure: man-beard-idle, mark: c1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#e6e0d2", belt: "#5a3020", shoes: "#5a4030" } }
+        r-2: { body: woman, figure: woman-veil-idle, mark: c2, recolor: { "#f4efe6": "#e8e2d4" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#e6e0d2", belt: "#3a2a20", shoes: "#5a4030" } }
+        r-3: { body: child, figure: child-idle, mark: c3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#e6e0d2", shoes: "#3a2a20" } }
+        r-4: { body: old-man, figure: old-man-idle, mark: c4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c", shirt: "#e6e0d2", belt: "#4a3a2a", shoes: "#5a4030" } }
+        r-5: { body: child-girl, figure: child-girl-idle, mark: c5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", dress: "#e6e0d2", shoes: "#3a2a20" } }
+    florence:
+      set: florence-hall
+      cast:
+        pope-f: { body: man, figure: pope-idle, mark: pope, look: { eyes: "#2a1a10", hair: "#8a7a68", skin: "#e0b48c" } }
+        fb-1: { body: man-beard, figure: east-bishop-idle, mark: eb1, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+        fb-2: { body: man-beard, figure: east-bishop-idle, mark: eb2, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#c89060" } }
+        fb-3: { body: man-beard, figure: east-priest-phelonion-idle, mark: ep1, recolor: { "#3399cc": "#3f6a9a", "#ffff33": "#d4a436" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e", chasuble: "#3f6a9a" } }
+        fc-1: { body: man, figure: cardinal-idle, mark: cd1, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+        fc-2: { body: man, figure: cardinal-idle, mark: cd2, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#8a5a36" } }
+    table:
+      set: union-room
+      cast:
+        ipatii-t: { body: man-beard, figure: east-bishop-idle, mark: b1, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+        cyril-t: { body: man-beard, figure: east-bishop-idle, mark: b2, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        bp-3: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: b3, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c" } }
+        bp-4: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: b4, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+      props:
+        letter: { kit: union-letter, mark: letter }
+    road:
+      set: autumn-road
+      cast:
+        ipatii-r: { body: man-beard, figure: east-bishop-idle, mark: b1-in, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+        cyril-r: { body: man-beard, figure: east-bishop-idle, mark: b2, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        driver: { body: man-beard, figure: man-beard-idle, mark: driver, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#8a5a34", belt: "#5a3020", shoes: "#5a4030" } }
+    rome:
+      set: vatican-hall
+      cast:
+        clement: { body: man-beard, figure: pope-clement-idle, mark: pope, look: { eyes: "#2a1a10", hair: "#c8c6c2", skin: "#e0b48c" } }
+        ipatii-v: { body: man-beard, figure: east-bishop-idle, mark: b1, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+        cyril-v: { body: man-beard, figure: east-bishop-idle, mark: b2, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        rc-1: { body: man, figure: cardinal-idle, mark: c1, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+        rc-2: { body: man, figure: cardinal-idle, mark: c2, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060" } }
+        gu-1: { body: man, figure: swiss-guard-idle, mark: g1, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
+        gu-2: { body: man, figure: swiss-guard-idle, mark: g2, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+    brest:
+      set: brest-church
+      cast:
+        metro: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: metro, look: { eyes: "#2a1a10", hair: "#c8c6c2", skin: "#e0b48c" } }
+        ipatii-b: { body: man-beard, figure: east-bishop-idle, mark: m1, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+        cyril-b: { body: man-beard, figure: east-bishop-idle, mark: m2, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        br-3: { body: man-beard, figure: east-priest-phelonion-idle, mark: m3, recolor: { "#3399cc": "#8a2f4a", "#ffff33": "#d4a436" }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a", chasuble: "#8a2f4a" } }
+        br-4: { body: man-beard, figure: east-priest-phelonion-idle, mark: m4, recolor: { "#3399cc": "#3f7a5a", "#ffff33": "#d4a436" }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#c89060", chasuble: "#3f7a5a" } }
+    yard:
+      set: polotsk-yard
+      cast:
+        yd-1: { body: man-beard, figure: east-priest-phelonion-idle, mark: c1, recolor: { "#3399cc": "#3f6a9a", "#ffff33": "#d4a436" }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", chasuble: "#3f6a9a" } }
+        yd-2: { body: man-beard, figure: man-beard-idle, mark: c2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#c8b48a", belt: "#5a3020", shoes: "#5a4030" } }
+        yd-3: { body: woman, figure: woman-veil-idle, mark: c3, recolor: { "#f4efe6": "#e8e2d4" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", dress: "#8a4a5a", belt: "#3a2a20", shoes: "#5a4030" } }
+        yd-4: { body: man-beard, figure: east-priest-phelonion-idle, mark: jos-crowd, recolor: { "#3399cc": "#8a5a2f", "#ffff33": "#d4a436" }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", chasuble: "#8a5a2f" } }
+        yd-5: { body: man-beard, figure: man-beard-idle, mark: b4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", shirt: "#5a7a4a", belt: "#5a3020", shoes: "#5a4030" } }
+        yd-6: { body: woman, figure: woman-veil-idle, mark: h1, recolor: { "#f4efe6": "#e0d4c0" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#4a6a8a", belt: "#3a2a20", shoes: "#5a4030" } }
+    today:
+      set: brest-church
+      cast:
+        td-1: { body: man-beard, figure: east-priest-phelonion-idle, mark: metro, recolor: { "#3399cc": "#3f7a9a", "#ffff33": "#d4a436" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", chasuble: "#3f7a9a" } }
+        td-2: { body: woman, figure: woman-idle, mark: m1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#c86a7a", belt: "#3a2820", shoes: "#2e2420" } }
+        td-3: { body: man, figure: man-idle, mark: m2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#4f7ab0", belt: "#5a3020", shoes: "#5a4030" } }
+        td-4: { body: child-girl, figure: child-girl-idle, mark: m3, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#e0b040", shoes: "#3a2a20" } }
+        td-5: { body: old-man, figure: old-man-idle, mark: m4, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", shirt: "#6a7a5a", belt: "#4a3a2a", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Do you remember Saint Vladimir? In 988, the people of Kyiv were baptized in the river. They prayed the Byzantine way, with icons, incense, and songs. And back then, the East and the West were one family. But later, they grew apart. Bishops tried to fix it! In 1439, at a council in Florence, they wrote with joy that
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Do you, camera: talk, grandpa: stand, kid: think }
+      - { at: In 988, go: kyiv, camera: wide }
+      - { at: But later, go: home, camera: talk, grandpa: stand, kid: { eyes: sad, pose: stand } }
+      - { at: Bishops tried, go: florence, camera: wide, fb-1: hold-out, kid: { eyes: normal } }
+      - { at: they wrote, pope-f: hold-out, fc-1: hands-back }
+
+  - id: quote-1
+    say: "the wall that divided the western and the eastern church has been removed"
+    quote: { cite: "The Council of Florence, 1439", highlight: "has been removed" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      It was a happy day! But sadly, it didn't last. Still, the bishops of Kyiv remembered it.
+    cues:
+      - { at: 0, camera: wide, ease: 4 }
+      - { at: But sadly, fb-2: { head: down }, fc-2: { head: down } }
+
+  - id: want-q
+    say: "What did the bishops at Florence want? To build a wall, to be one Church again, or to go fishing?"
+    ask:
+      choose:
+        - { text: "To build a wall", say: "To build a wall" }
+        - { text: "To be one Church again", say: "to be one Church again" }
+        - { text: "To go fishing", say: "to go fishing" }
+      answer: 2
+      recap: { say: "What did the bishops at Florence want? To build a wall, to be one Church again, or to go fishing?", q: "What did the bishops at Florence want?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      To be one Church again! So in 1595, the bishops of the Church of Kyiv wrote a letter to the pope. They said, we want to be one with you! But they asked for something important. Could they keep their own Liturgy, their own feasts, and their own way to pray?
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: So in 1595, go: table, camera: wide, ipatii-t: stand }
+      - { at: They said, ipatii-t: hands-back, bp-3: hands-back }
+      - { at: But they, cyril-t: think }
+      - { at: Could they, cyril-t: hold-out }
+
+  - id: seal-tap
+    say: >-
+      The letter is ready! Tap it to put on the seals!
+    ask:
+      tap: letter.letter
+      then: { light: letter.seal }
+      q: Tap the letter to put on the seals!
+      hint: 4
+      auto: 1.6
+      hold: 3.4
+      recap:
+        say: "What did the bishops want to keep? Their gold, their horses, or their own way to pray?"
+        q: "What did the bishops want to keep?"
+        choose:
+          - { text: "Their gold", say: "Their gold" }
+          - { text: "Their horses", say: "their horses" }
+          - { text: "Their own way to pray", say: "their own way to pray" }
+        answer: 3
+        cues: [{ at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }]
+    cues:
+      - { at: 0, camera: table, ease: 3, cyril-t: stand }
+
+  - id: lead-3
+    say: >-
+      Two bishops, Ipatii and Cyril, took the letter all the way to Rome. It was a long, long way! And Pope Clement the Eighth was so happy to see them. He said yes! The Church of Kyiv could be one with the pope, and still
+    cues:
+      - { at: 0, go: road, camera: wide, ipatii-r: { walk: b1, speed: 1.1 } }
+      - { at: It was, cyril-r: point }
+      - { at: And Pope, go: rome, camera: wide, clement: hold-out, holds: { letter: ipatii-v } }
+      - { at: He said yes, clement: bless, gu-1: stand }
+
+  - id: quote-2
+    say: "maintain its Eastern liturgical and spiritual heritage"
+    quote: { cite: "Pope Saint John Paul II", highlight: "heritage" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Heritage means the good things that your family hands down to you. So they kept their Liturgy, their icons, and their songs!
+    cues:
+      - { at: 0, camera: wide, ease: 4, clement: stand }
+      - { at: So they, cyril-v: hands-up, rc-1: hands-back }
+
+  - id: rome-q
+    say: "Where did the two bishops take the letter? To Rome, to Egypt, or to China?"
+    ask:
+      choose:
+        - { text: "To Rome", say: "To Rome" }
+        - { text: "To Egypt", say: "to Egypt" }
+        - { text: "To China", say: "to China" }
+      answer: 1
+      recap: { say: "Where did the two bishops take the letter? To Rome, to Egypt, or to China?", q: "Where did the two bishops take the letter?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-4
+    say: >-
+      To Rome! Then, in October 1596, the bishops met in a church, in a city called Brest. They prayed, and they told everybody the good news. That's why we call it the Union of Brest. The Church of Kyiv had
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Then in October, go: brest, camera: wide, metro: hands-back }
+      - { at: They prayed, metro: pray-standing, ipatii-b: pray-standing, cyril-b: pray-standing }
+      - { at: and they told, metro: hold-out, ipatii-b: stand, cyril-b: stand }
+
+  - id: quote-3
+    say: "reconfirmed her communion with the Church of Rome"
+    quote: { cite: "Christ – Our Pascha 307", highlight: "communion" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: lead-5
+    say: >-
+      Communion means being one family. But some bishops and many people said no. They stayed Orthodox. And people on both sides got angry. That was very sad. In 1623, one bishop, Saint Josaphat, was killed because he worked for unity. But this Church is still alive today! We call it the Ukrainian Greek Catholic Church. And our Orthodox friends? They love Jesus, too! A pope liked to say,
+    cues:
+      - { at: 0, camera: wide, ease: 3 }
+      - { at: But some, go: yard, camera: wide, yd-1: hold-out, yd-5: arms-crossed }
+      - { at: And people, yd-2: { pose: arms-crossed, eyes: angry }, yd-4: { pose: hold-out, eyes: angry } }
+      - { at: That was, yd-1: { pose: stand, head: down }, yd-2: { pose: stand, eyes: sad }, yd-4: { pose: stand, eyes: sad }, yd-5: { pose: stand, head: down } }
+      - { at: But this Church, go: today, camera: wide, td-1: bless }
+      - { at: And our Orthodox, td-1: hold-out }
+      - { at: A pope, td-1: stand }
+
+  - id: quote-4
+    say: "What unites us is much greater than what divides us"
+    voices: { "What unites": pope }
+    quote: { cite: "Pope Saint John XXIII", highlight: "What unites us" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      So we pray that one day, all of us will be one again!
+    cues:
+      - { at: 0, camera: wide, ease: 4, td-1: pray-standing }
+
+  - id: true-q
+    say: "True or false? After the Union of Brest, they had to stop using icons."
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn about the Church? Which sentence goes on the board? We can pray in different ways and be one Church. Everybody has to sing the same song. Or, only the West can have saints?
+    ask:
+      choose:
+        - { text: "We can pray in different ways and be one Church.", say: "We can pray in different ways and be one Church" }
+        - { text: "Everybody has to sing the same song.", say: "Everybody has to sing the same song" }
+        - { text: "Only the West can have saints.", say: "only the West can have saints" }
+      answer: 1
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Everybody has, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, pray one Our Father, and ask God to make all Christians one. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: cop, label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church", url: "https://ugcc.ua/en/church/documents/catechism/", file: sources-local/ugcc-catechism.txt }
+  - { id: jpb, label: "Pope Saint John Paul II: Apostolic Letter for the Fourth Centenary of the Union of Brest, 1995", url: "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1995/documents/hf_jp-ii_apl_19951112_iv-cent-union-brest.html" }
+  - { id: cbr, label: "Catholic Encyclopedia: Union of Brest", url: "https://www.newadvent.org/cathen/15130a.htm" }
+
+claims:
+  - says: "Kyiv was baptized when East and West were still in full communion. The Council of Florence in 1439 joined them again for a while, and the bishops of Kyiv later looked back to it."
+    in: [lead-1, quote-1, explain-1, want-q]
+    quotes:
+      - { from: jpb, cite: "Letter for the Union of Brest, 2", text: "at that time the Churches of the Byzantine tradition and the Church of Rome were still living in full communion" }
+      - { from: cop, cite: "Christ – Our Pascha 306", text: "for the wall that divided the western and the eastern church has been removed" }
+      - { from: jpb, cite: "Letter for the Union of Brest, 2", text: "made explicit reference to the decisions of the Council of Florence" }
+  - says: "In 1595 the bishops wrote to Pope Clement VIII, asking to keep their own rite; Bishops Ipatii Potii and Cyril Terletsky took the letter to Rome, and he agreed."
+    in: [lead-2, seal-tap, lead-3, quote-2, explain-2, rome-q, teach]
+    quotes:
+      - { from: cbr, cite: "Catholic Encyclopedia", text: "on condition that the sacred rites and liturgical customs of the Eastern Church were preserved" }
+      - { from: cbr, cite: "Catholic Encyclopedia", text: "the integrity of the Ruthenian Rite should be maintained" }
+      - { from: jpb, cite: "Letter for the Union of Brest, 2", text: "maintain its Eastern liturgical and spiritual heritage" }
+    note: "They arrived in November 1595; the union was made on December 23, 1595."
+  - says: "The union was proclaimed at Brest in October 1596."
+    in: [lead-4, quote-3]
+    quotes:
+      - { from: jpb, cite: "Letter for the Union of Brest, 1", text: "was solemnly proclaimed at Brest-Litovsk on the River Bug on 16 October 1596" }
+      - { from: cop, cite: "Christ – Our Pascha 307", text: "reconfirmed her communion with the Church of Rome" }
+  - says: "Not everybody agreed, and there was anger; Saint Josaphat died for unity in 1623. The Church lives today, and Catholics and Orthodox share very much."
+    in: [lead-5, quote-4, explain-4, true-q, goodbye]
+    quotes:
+      - { from: jpb, cite: "Letter for the Union of Brest, 3", text: "continually marked by the tragedy of misunderstanding and opposition" }
+      - { from: cop, cite: "Christ – Our Pascha 323", text: "His personage as a passion-bearer is an example of self-sacrifice for the sake of reconciliation" }
+      - { from: jpb, cite: "Letter for the Union of Brest, 9", text: "What unites us is much greater than what divides us" }
+    note: "The Belarusian Greek Catholic Church comes from the same union. Said fairly: the Orthodox bishops who said no loved their Church too."

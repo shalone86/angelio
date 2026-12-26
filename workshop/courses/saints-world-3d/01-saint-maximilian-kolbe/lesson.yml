@@ -1,0 +1,343 @@
+# Saints of the Whole World 1: Maximilian Kolbe. The church and the two crowns, the print shop, the camp yard, the cell, Rome, heaven, a church today.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# The camp is told gently: nobody is hurt on screen, and how he died is not told, only that he prayed and sang until he went home to Jesus.
+title: Saint Maximilian and the Two Crowns
+slug: saint-maximilian-kolbe
+status: reviewed
+course: saints-world-3d
+number: 1
+excerpt: >-
+  The Virgin Mary showed him two crowns. Which one did he choose? For kids.
+watch_id: saint-maximilian-kolbe
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, history-saints, whole-world]
+kicker: Saints of the Whole World · Saint 1
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    max: { speaker: "qwen:saint-lawrence", speed: 0.92 }
+    jesus: { speaker: "qwen:jesus", speed: 0.9 }
+  respell: { "1905": nineteen oh five, "1939": nineteen thirty nine, "1941": nineteen forty one }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a3a8a", "#c87ab0", "#ffd9b0"]
+  lead: "Saint"
+  title: "Maximilian"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-kolbe-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#5a3a22", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#e0b48c", dress: "#3f8a7a", shoes: "#5a3b26" } }
+    - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8503a", shoes: "#5a3b26" } }
+stage:
+  set: kolbe-chapel
+  cast:
+    ray: { body: child, figure: child-idle, mark: boy, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3a22", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a7aa8", shoes: "#5a3b26" } }
+    mother: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#e8dcc0" }, look: { hair: "#5a3a22", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a4a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    mary-v: { body: woman, figure: mary-idle, mark: mary, hidden: true, instant: true, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+  props:
+    crowns: { kit: two-crowns, mark: crowns }
+  away:
+    press:
+      set: kolbe-press
+      cast:
+        max-p: { body: man, figure: saint-kolbe-idle, mark: max, look: { hair: "#5a3a22", eyes: "#2a1a10", skin: "#f0c69a" } }
+        fr-1: { body: man, figure: monk-black-idle, mark: f1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+        fr-2: { body: man, figure: monk-black-idle, mark: f2, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        fr-3: { body: man, figure: monk-black-idle, mark: f3, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#c89060" } }
+        ref-1: { body: woman, figure: woman-veil-idle, mark: ref-in, recolor: { "#f4efe6": "#8a7a6a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a6a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        ref-2: { body: child, figure: child-idle, mark: ref-in2, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#7a6a4a", shoes: "#5a3b26" } }
+      props:
+        machine: { kit: printing-press, mark: press }
+    camp:
+      set: camp-yard
+      cast:
+        max-c: { body: man, figure: camp-man-idle, mark: max, look: { hair: "#5a3a22", eyes: "#2a1a10", skin: "#f0c69a", shoes: "#4a3a2a" } }
+        dad-c: { body: man-beard, figure: camp-man-beard-idle, mark: father, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", shoes: "#4a3a2a" } }
+        m-1: { body: man, figure: camp-man-idle, mark: p1, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shoes: "#4a3a2a" } }
+        m-2: { body: man-beard, figure: camp-man-beard-idle, mark: p2, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3a2a" } }
+        m-3: { body: man, figure: camp-man-idle, mark: p3, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#e8c0a0", shoes: "#4a3a2a" } }
+        guard-1: { body: man, figure: man-idle, mark: g1, look: { hair: "#4a4e48", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a6e66", belt: "#2a2a2a", shoes: "#2a2a2a" } }
+        guard-2: { body: man, figure: man-idle, mark: g2, look: { hair: "#4a4e48", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#6a6e66", belt: "#2a2a2a", shoes: "#2a2a2a" } }
+    cell:
+      set: kolbe-cell
+      cast:
+        max-j: { body: man, figure: camp-man-idle, mark: max, look: { hair: "#5a3a22", eyes: "#2a1a10", skin: "#f0c69a", shoes: "#4a3a2a" } }
+        j-1: { body: man, figure: camp-man-idle, mark: m1, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shoes: "#4a3a2a" } }
+        j-2: { body: man-beard, figure: camp-man-beard-idle, mark: m2, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3a2a" } }
+        j-3: { body: man, figure: camp-man-idle, mark: m3, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#e8c0a0", shoes: "#4a3a2a" } }
+    rome:
+      set: golden-church
+      cast:
+        pope-j: { body: old-man, figure: saint-john-paul-ii-idle, mark: pope-c, look: { hair: "#e8e4da", eyes: "#2a1a10", skin: "#f0c69a" } }
+        dad-r: { body: old-man, figure: old-man-idle, mark: l1, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#4a5a7a", belt: "#4a3020", shoes: "#5a4030" } }
+        w-r: { body: woman, figure: woman-veil-idle, mark: l2, recolor: { "#f4efe6": "#c8a05a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#7a4a2c", dress: "#4a7a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        p-r: { body: man, figure: man-idle, mark: l3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a3a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        q-r: { body: woman, figure: woman-idle, mark: l4, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#5a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    heaven:
+      set: kolbe-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        max-h: { body: man, figure: saint-kolbe-idle, mark: martyr, halo: add, look: { hair: "#5a3a22", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+      props:
+        crowns-h: { kit: two-crowns, mark: crowns }
+    today:
+      set: clare-today
+      cast:
+        kid-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c8503a", shoes: "#5a3b26" } }
+        kid-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#e0b48c", dress: "#3f8a7a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#e0b48c", dress: "#8a4a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The two crowns
+  - id: lead-1
+    say: >-
+      Long ago, around the year 1905, in Poland, there lived a boy named Raymond. One day, his mother said, I don't know what will become of you! So Raymond went to pray. He asked the Virgin Mary, what will become of me?
+    cues:
+      - { at: 0, camera: wide, card: none, mother: hands-back }
+      - { at: One day his, camera: near, mother: hold-wide }
+      - { at: So Raymond went, camera: wide, mother: { walk: mom-out, speed: 2.4 }, ray: pray-standing }
+      - { at: He asked the, camera: near }
+
+  - id: explain-1
+    say: >-
+      And the Virgin Mary came to him! She held out two crowns. The white crown was for a pure heart. The red crown was for giving his life for Jesus. Which one would he choose? Raymond said,
+    cues:
+      - { at: 0, camera: wide, light: chapel.light, show: mary-v, ray: { pose: hands-up, eyes: wide }, mary-v: hold-wide }
+      - { at: She held out, light: [chapel.light, crowns.shine], ray: { pose: stand, eyes: normal } }
+      - { at: The white crown, camera: near }
+      - { at: Which one would, ray: hold-wide }
+
+  - id: quote-1
+    say: >-
+      I choose both.
+    voices: { "I choose": max }
+    quote: { cite: "Franciscan Media", highlight: "choose both" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none, ray: pray-standing }
+
+  - id: crown-q
+    say: "Which crown did Raymond choose? Only the white one, only the red one, or both of them?"
+    ask:
+      choose:
+        - { text: "Only the white one", say: "Only the white one" }
+        - { text: "Only the red one", say: "only the red one" }
+        - { text: "Both of them", say: "both of them" }
+      answer: 3
+      recap: { say: "Which crown did Raymond choose? Only the white one, only the red one, or both of them?", q: "Which crown did Raymond choose?" }
+    cues: []
+
+  # 2. The magazine
+  - id: lead-2
+    say: >-
+      Both of them! When Raymond grew up, he became a Franciscan, and then a priest. His new name was Maximilian. He wanted the whole world to know about Jesus! So he had a big idea. He would print a magazine!
+    cues:
+      - { at: 0, go: press, camera: wide, max-p: hands-back, fr-1: stand, fr-2: hands-back }
+      - { at: He wanted the, camera: near, max-p: hold-wide }
+      - { at: So he had, max-p: hands-back }
+      - { at: He would print, camera: wide, max-p: hold-wide, fr-1: hands-back }
+
+  - id: press-tap
+    say: >-
+      Tap the printing press to make it go!
+    ask:
+      tap: machine.press
+      q: Tap the printing press to make it go!
+      hint: 4
+      then: { light: machine.run }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Father Maximilian printed a magazine about Jesus."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: press }
+
+  - id: explain-2
+    say: >-
+      Look at it go! Hundreds of brothers came to help him. They worked, and they prayed. Soon, a million people got his magazine! And Father Maximilian even went across the sea to Japan, and he started one there.
+    cues:
+      - { at: 0, camera: wide, fr-1: hold-wide, fr-2: hold-wide, fr-3: hold-wide }
+      - { at: They worked and, camera: near, holds: { mag: max-p }, max-p: hold-out, fr-1: pray-standing, fr-2: pray-standing, fr-3: pray-standing }
+      - { at: Soon a million, camera: wide, fr-1: stand, fr-2: hands-back, fr-3: stand }
+
+  - id: mag-q
+    say: "What did Father Maximilian make? A big boat, a magazine, or a wedding cake?"
+    ask:
+      choose:
+        - { text: "A big boat", say: "A big boat" }
+        - { text: "A magazine", say: "a magazine" }
+        - { text: "A wedding cake", say: "a wedding cake" }
+      answer: 2
+      recap: { say: "What did Father Maximilian make? A big boat, a magazine, or a wedding cake?", q: "What did Father Maximilian make?" }
+    cues: []
+
+  # 3. The camp
+  - id: lead-3
+    say: >-
+      A magazine! Then, in the year 1939, a terrible war came. It was World War Two. Soldiers called Nazis came from Germany, and they took over Poland. They were very cruel, most of all to the Jewish people. Father Maximilian and his brothers hid many people inside their big house. Then the Nazis put him in a prison camp called Auschwitz. It was a very sad place. One day, in the year 1941, the Nazis chose ten men who had to die. One of them was a father. He cried out for his wife and his children.
+    cues:
+      - { at: 0, holds: { mag: none }, camera: wide, max-p: { pose: hands-back, eyes: sad }, fr-1: { pose: stand, eyes: sad }, fr-2: { pose: hands-back, eyes: sad }, fr-3: { pose: stand, eyes: sad } }
+      - { at: Father Maximilian and, max-p: { pose: hold-wide, eyes: normal }, ref-1: { walk: ref-a, speed: 2.0 }, ref-2: { walk: ref-b, speed: 2.0 } }
+      - { at: inside their big, ref-1: pray-standing, max-p: hands-back, fr-1: { pose: pray-standing, eyes: normal } }
+      - { at: Then the Nazis, go: camp, camera: wide, m-1: { eyes: sad }, m-2: { eyes: sad }, m-3: { eyes: sad }, max-c: stand, dad-c: stand, guard-1: arms-crossed, guard-2: arms-crossed }
+      - { at: One of them, camera: near, dad-c: { eyes: sad } }
+      - { at: He cried out, dad-c: { pose: hold-wide, eyes: sad } }
+
+  - id: lead-4
+    say: >-
+      Then Father Maximilian did something very brave. He stepped out of the line, and he said,
+    cues:
+      - { at: 0, camera: wide }
+      - { at: He stepped out, max-c: { walk: max-out, speed: 0.9 } }
+
+  - id: quote-2
+    say: >-
+      I would like to take that man's place. He has a wife and children.
+    voices: { "I would": max, "He has": max }
+    quote: { cite: "Franciscan Media", highlight: "take that man's place" }
+    cues:
+      - { at: 0, card: quote, max-c: hold-wide }
+      - { at: end, card: none, light: yard.light, max-c: stand }
+
+  - id: explain-4
+    say: >-
+      And the Nazis let him. So Father Maximilian went to a dark cell, in place of the father. The Nazis gave the men no food and no water. But he was not afraid. He prayed with the other men, and he sang songs to God. After two weeks, the Nazis killed him with poison. And he went home to Jesus.
+    cues:
+      - { at: 0, camera: wide, dad-c: pray-standing }
+      - { at: So Father Maximilian, go: cell, camera: wide, max-j: stand, j-1: { eyes: sad }, j-2: { eyes: sad }, j-3: { eyes: sad } }
+      - { at: He prayed with, camera: near, max-j: pray-standing, j-1: { pose: pray-standing, eyes: normal }, j-2: { pose: pray-standing, eyes: normal }, j-3: { pose: pray-standing, eyes: normal } }
+      - { at: and he sang, max-j: hold-wide }
+      - { at: After two weeks, camera: wide, max-j: { pose: pray-standing, eyes: closed } }
+      - { at: And he went, go: heaven, camera: wide, max-h: pray }
+
+  - id: place-q
+    say: "What did Father Maximilian do for the father? Took his place, gave him a horse, or taught him to swim?"
+    ask:
+      choose:
+        - { text: "Took his place", say: "Took his place" }
+        - { text: "Gave him a horse", say: "gave him a horse" }
+        - { text: "Taught him to swim", say: "taught him to swim" }
+      answer: 1
+      recap: { say: "What did Father Maximilian do for the father? Took his place, gave him a horse, or taught him to swim?", q: "What did Father Maximilian do for the father?" }
+    cues: []
+
+  - id: lead-5
+    say: >-
+      He took his place! That is just what Jesus taught us.
+    cues:
+      - { at: 0, camera: card }
+
+  - id: quote-3
+    say: >-
+      No one has greater love than this, to lay down one's life for one's friends.
+    voices: { "No one": jesus }
+    quote: { cite: "John 15:13", highlight: "greater love" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  # 4. Rome, heaven, and today
+  - id: heaven
+    say: >-
+      And the father lived! Many years later, when he was old, he was there in Rome when Pope John Paul named Father Maximilian a saint. Now Saint Maximilian is with Jesus and the Virgin Mary in heaven. And he has both of his crowns!
+    cues:
+      - { at: 0, go: rome, camera: wide, pope-j: hold-wide, dad-r: pray-standing, w-r: pray-standing, p-r: hands-back, q-r: pray-standing }
+      - { at: when he was, camera: near }
+      - { at: Now Saint Maximilian, go: heaven, camera: wide, max-h: pray }
+      - { at: And he has, light: crowns-h.shine, max-h: hold-wide }
+
+  - id: rome-q
+    say: "Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the Nazis?"
+    ask:
+      choose:
+        - { text: "The king of Japan", say: "The king of Japan" }
+        - { text: "The father he saved", say: "the father he saved" }
+        - { text: "The Nazis", say: "the Nazis" }
+      answer: 2
+      recap: { say: "Who was in Rome when Maximilian was named a saint? The king of Japan, the father he saved, or the Nazis?", q: "Who was in Rome when Maximilian was named a saint?" }
+    cues: []
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, go: today, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Maximilian's feast is August 14. You can love like him today! Let somebody else go first. Share your favorite toy. Saint Maximilian, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, dad-t: hands-back }
+      - { at: You can love, mom-t: hold-wide }
+      - { at: Let somebody else, kid-1: hold-out }
+      - { at: Share your favorite, kid-2: hold-out }
+      - { at: Saint Maximilian pray, kid-1: wave, kid-2: wave, dad-t: wave, mom-t: stand }
+
+sources:
+  - { id: fm, label: "Franciscan Media: Saint Maximilian Mary Kolbe", url: "https://www.franciscanmedia.org/saint-of-the-day/saint-maximilian-mary-kolbe/" }
+  - { id: wk, label: "Wikipedia: Maximilian Kolbe", url: "https://en.wikipedia.org/wiki/Maximilian_Kolbe" }
+  - { id: al, label: "Aleteia: When Fr. Maximilian Kolbe reminded us of who we are", url: "https://aleteia.org/2017/08/22/when-fr-maximilian-kolbe-reminded-us-of-who-we-are/" }
+  - { id: nc, label: "National Catholic Register: Franciszek Gajowniczek, the man spared by Saint Maximilian Kolbe", url: "https://ncregister.com/features/franciszek-gajowniczek-the-man-spared-by-st-maximilian-kolbe-at-auschwitz" }
+  - { id: jn15, label: "The Bible (NABRE): John 15", url: "https://bible.usccb.org/bible/john/15" }
+
+claims:
+  - says: "His mother wondered what would become of him; the Virgin Mary showed him two crowns, and he chose both."
+    in: [lead-1, explain-1, quote-1, crown-q]
+    quotes:
+      - { from: fm, cite: "August 14", text: "I choose both." }
+      - { from: wk, cite: "Early life", text: "holding two crowns, one white, the other red" }
+  - says: "He became a Franciscan and printed a magazine for the whole world."
+    in: [lead-2, press-tap, explain-2, mag-q]
+    quotes:
+      - { from: fm, cite: "August 14", text: "a religious magazine under Mary’s protection to preach the Good News to all nations" }
+      - { from: fm, cite: "August 14", text: "reached the one-million mark in members and subscribers" }
+      - { from: fm, cite: "August 14", text: "housed 700 of his Franciscan brothers" }
+      - { from: wk, cite: "Asia", text: "began publishing a Japanese edition" }
+  - says: "In the camp he took the place of a father."
+    in: [lead-3, lead-4, quote-2, explain-4, place-q]
+    quotes:
+      - { from: fm, cite: "August 14", text: "I would like to take that man’s place. He has a wife and children." }
+      - { from: fm, cite: "August 14", text: "10 men would die" }
+  - says: "World War Two: the Nazis took over Poland; he hid people, and was put in Auschwitz."
+    in: [lead-3]
+    quotes:
+      - { from: fm, cite: "August 14", text: "the Nazi panzers overran Poland" }
+      - { from: wk, cite: "World War II", text: "provided shelter to refugees from" }
+      - { from: wk, cite: "World War II", text: "whom he hid from Nazi persecution" }
+      - { from: wk, cite: "Maximilian Kolbe", text: "located in" }
+  - says: "He prayed and sang with the men in the cell."
+    in: [explain-4]
+    quotes:
+      - { from: al, cite: "August 22, 2017", text: "singing hymns, uttering prayers" }
+  - says: "After two weeks with no food or water he was killed with poison."
+    in: [explain-4]
+    quotes:
+      - { from: wk, cite: "Imprisonment and death", text: "starved and deprived of water for two weeks" }
+      - { from: wk, cite: "Imprisonment and death", text: "lethal injections of" }
+    note: "The poison was given with a needle; the lesson says only poison."
+  - says: "Jesus: No one has greater love."
+    in: [quote-3]
+    quotes:
+      - { from: jn15, cite: "John 15:13", text: "No one has greater love than this, to lay down one’s life for one’s friends." }
+  - says: "The father lived, and he was in Rome when Maximilian was named a saint."
+    in: [heaven, rome-q]
+    quotes:
+      - { from: wk, cite: "Canonization", text: "was present as a guest at both the beatification and the canonization ceremonies" }
+  - says: "His feast is August 14."
+    in: [goodbye]
+    quotes:
+      - { from: wk, cite: "Maximilian Kolbe", text: "His feast day is 14 August" }

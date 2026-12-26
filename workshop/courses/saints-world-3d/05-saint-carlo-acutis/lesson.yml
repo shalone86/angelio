@@ -1,0 +1,322 @@
+# Saints of the Whole World 5: Carlo Acutis. His home in Milan with all its animals, First Communion, his computer, a snowy street, his sickbed, Saint Peter's Square, heaven, a church today.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+title: Saint Carlo and the Highway to Heaven
+slug: saint-carlo-acutis
+status: reviewed
+course: saints-world-3d
+number: 5
+excerpt: >-
+  He loved soccer, video games and Jesus most of all. For kids.
+watch_id: saint-carlo-acutis
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, history-saints, whole-world, clean-monday, whole-world-2]
+kicker: Saints of the Whole World · Saint 5
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  respell: { Acutis: Ah-kootis, Milan: Milahn }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    carlo: { speaker: "qwen:teen-boy", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a3a8a", "#c87ab0", "#ffd9b0"]
+  lead: "Saint"
+  title: "Carlo"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-carlo-idle, size: 1.75, pos: [0, 0, 0.1], look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#7a5aa0", shoes: "#5a3b26" } }
+    - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e0a83a", shoes: "#5a3b26" } }
+stage:
+  set: carlo-room
+  cast:
+    car-v: { body: child, figure: child-idle, mark: carlo, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ab8", shoes: "#5a3b26" } }
+    mom-v: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f8a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+  props:
+    computer-v: { kit: carlo-computer, mark: desk }
+  away:
+    church:
+      set: carlo-church
+      cast:
+        car-c: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#f4f1e8", shoes: "#5a3b26" } }
+        com-1: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#a8602a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#f8f4ea", shoes: "#5a3b26" } }
+        mom-c: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f8a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-c: { body: man, figure: man-idle, mark: dad, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#3a4a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        car-a: { body: man, figure: saint-carlo-idle, mark: carlo, hidden: true, instant: true, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+    desk:
+      set: carlo-room
+      cast:
+        car-d: { body: man, figure: saint-carlo-idle, mark: by-desk, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        dad-d: { body: man, figure: man-idle, mark: pal, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#3a4a6a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        computer: { kit: carlo-computer, mark: desk }
+    street:
+      set: mercy-street
+      cast:
+        car-s: { body: man, figure: saint-carlo-idle, mark: giver, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        man-s: { body: man-beard, figure: man-beard-idle, mark: man, look: { hair: "#7a7068", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        help-1: { body: man, figure: man-idle, mark: helper, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a86a40", shirt: "#c8803a", belt: "#4a3020", shoes: "#5a4030" } }
+        help-2: { body: woman, figure: woman-idle, mark: server, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a3a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    bed:
+      set: sick-visit
+      cast:
+        car-b: { body: man, figure: saint-carlo-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        mom-b: { body: woman, figure: woman-idle, mark: by-bed, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f8a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-b: { body: man, figure: man-idle, mark: bedside-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#3a4a6a", belt: "#4a3020", shoes: "#5a4030" } }
+    square:
+      set: peters-day
+      cast:
+        pope-s: { body: man, figure: pope-idle, mark: pope, look: { hair: "#c8c0b4", eyes: "#2a1a10", skin: "#d9a877" } }
+        mom-s: { body: woman, figure: woman-idle, mark: e1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#6a5a4e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f8a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-s: { body: man, figure: man-idle, mark: w1, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#3a4a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        bro-s: { body: child, figure: child-idle, mark: w2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a8a4a", shoes: "#5a3b26" } }
+        sis-s: { body: child-girl, figure: child-girl-idle, mark: e2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c84a6a", shoes: "#5a3b26" } }
+        p-1: { body: man, figure: man-idle, mark: w3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#c8803a", belt: "#4a3020", shoes: "#5a4030" } }
+        p-2: { body: woman, figure: woman-idle, mark: e3, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p-3: { body: man, figure: man-idle, mark: r1, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#8a3a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        p-4: { body: woman, figure: nun-brown-idle, mark: r2, look: { eyes: "#2a1a10", skin: "#8a5a3a" } }
+        p-5: { body: man, figure: man-idle, mark: r3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#6f4329", shirt: "#3f6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+        p-6: { body: man, figure: man-idle, mark: r4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7a6a", belt: "#4a3020", shoes: "#5a4030" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        car-h: { body: man, figure: saint-carlo-idle, mark: martyr, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+    today:
+      set: carlo-church
+      cast:
+        kid-1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#7a5aa0", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": "#8a5a3a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#e0a83a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2c", dress: "#c8603a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. A boy in Milan
+  - id: lead-1
+    say: >-
+      Not very long ago, in the city of Milan, there lived a boy named Carlo. He played soccer, and he loved video games. And his family had four dogs, two cats, and a goldfish! But Carlo had one friend that he loved the most of all. That friend was Jesus.
+    cues:
+      - { at: 0, camera: wide, card: none, holds: { ball: car-v }, car-v: hold-out, mom-v: hands-back }
+      - { at: And his family, holds: { ball: none }, car-v: hold-wide, mom-v: hold-wide }
+      - { at: But Carlo had, camera: near, car-v: hands-back, mom-v: stand }
+      - { at: That friend was, car-v: pray-standing }
+
+  - id: explain-1
+    say: >-
+      When Carlo was seven, he received Jesus in Holy Communion for the very first time. And after that, he went to Mass as often as he could! He would stay quietly with Jesus, in front of the Blessed Sacrament. And he said,
+    cues:
+      - { at: 0, go: church, camera: wide, car-c: pray-standing, com-1: pray-standing, mom-c: hands-back, dad-c: hands-back }
+      - { at: And after that, camera: near, car-c: hands-up }
+      - { at: He would stay, camera: wide, hide: [car-c, com-1, mom-c, dad-c], show: car-a, car-a: pray-standing }
+      - { at: And he said, car-a: { walk: carlo-say, speed: 1.4 } }
+
+  - id: quote-1
+    say: >-
+      The Eucharist is the highway to heaven.
+    voices: { "The Eucharist": carlo }
+    quote: { cite: "Boston College, C21 Resources", highlight: "the highway to heaven" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: highway-q
+    say: "What did Carlo call the Eucharist? A long bridge, a fast train, or the highway to heaven?"
+    ask:
+      choose:
+        - { text: "A long bridge", say: "A long bridge" }
+        - { text: "A fast train", say: "a fast train" }
+        - { text: "The highway to heaven", say: "the highway to heaven" }
+      answer: 3
+      recap: { say: "What did Carlo call the Eucharist? A long bridge, a fast train, or the highway to heaven?", q: "What did Carlo call the Eucharist?" }
+    cues: []
+
+  # 2. The computer
+  - id: lead-2
+    say: >-
+      The highway to heaven! Now, Carlo was very good with computers. He taught himself how to make websites. But he had a rule. He played video games for only one hour a week! So he had plenty of time to help people, and to pray.
+    cues:
+      - { at: 0, go: desk, camera: wide, car-d: stand, dad-d: hands-back }
+      - { at: But he had, camera: near, car-d: hold-wide }
+      - { at: So he had, camera: wide, car-d: hands-back, dad-d: stand }
+
+  - id: games-q
+    say: "How long did Carlo play video games each week? Only one hour, all day long, or every single night?"
+    ask:
+      choose:
+        - { text: "Only one hour", say: "Only one hour" }
+        - { text: "All day long", say: "all day long" }
+        - { text: "Every single night", say: "every single night" }
+      answer: 1
+      recap: { say: "How long did Carlo play video games each week? Only one hour, all day long, or every single night?", q: "How long did Carlo play video games each week?" }
+    cues: []
+
+  - id: explain-2
+    say: >-
+      Only one hour! And then Carlo had a big idea. He would make a website about miracles of the Eucharist, from all over the world! He worked on it for more than two years.
+    cues:
+      - { at: 0, camera: near, car-d: stand }
+      - { at: And then Carlo, car-d: hands-up }
+      - { at: He would make, camera: desk, car-d: hold-wide }
+
+  - id: screen-tap
+    say: >-
+      Tap the computer to see Carlo's website!
+    ask:
+      tap: computer.screen
+      q: Tap the computer to see Carlo's website!
+      hint: 4
+      then: { light: computer.on }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Carlo made a website about miracles of the Eucharist."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: desk }
+
+  - id: explain-3
+    say: >-
+      There it is! People all over the world can still see it. Carlo used his computer to tell everybody about Jesus!
+    cues:
+      - { at: 0, camera: desk, car-d: hands-up, dad-d: hands-up }
+      - { at: Carlo used his, camera: wide, car-d: hold-wide, dad-d: hold-wide }
+
+  # 3. The street
+  - id: lead-4
+    say: >-
+      Carlo loved people who had no home. He and his family brought them food. And at school, when somebody was picked on, Carlo stood up for them. He did not want to be the boss, or the star. He used to say,
+    cues:
+      - { at: 0, go: street, camera: wide, car-s: stand, man-s: stand, help-1: hands-back, help-2: stand }
+      - { at: He and his, camera: give, holds: { soup: car-s }, car-s: hold-out, man-s: hold-wide }
+      - { at: And at school, camera: wide, holds: { soup: man-s }, man-s: hold-out, car-s: hold-wide }
+      - { at: He did not, car-s: hands-back }
+
+  - id: quote-2
+    say: >-
+      Not I, but God.
+    voices: { "Not I": carlo }
+    quote: { cite: "Pope Leo XIV, September 7, 2025", highlight: "but God" }
+    cues:
+      - { at: 0, card: quote, car-s: pray-standing }
+      - { at: end, card: none }
+
+  - id: food-q
+    say: "What did Carlo bring to people who had no home? A video game, food, or a goldfish?"
+    ask:
+      choose:
+        - { text: "A video game", say: "A video game" }
+        - { text: "Food", say: "food" }
+        - { text: "A goldfish", say: "a goldfish" }
+      answer: 2
+      recap: { say: "What did Carlo bring to people who had no home? A video game, food, or a goldfish?", q: "What did Carlo bring to people who had no home?" }
+    cues: []
+
+  # 4. Going home to God
+  - id: lead-5
+    say: >-
+      Food! Then, in the year 2006, when Carlo was fifteen, he got very sick. It was a sickness called leukemia. His mom and his dad stayed close to him. Carlo gave all his pain to Jesus, as a prayer for the Pope and for the Church. And in a few days, he died.
+    cues:
+      - { at: 0, camera: wide, holds: { soup: none }, man-s: stand }
+      - { at: Then in the, go: bed, camera: wide, mom-b: { pose: stand, eyes: sad }, dad-b: { pose: hands-back, eyes: sad } }
+      - { at: Carlo gave all, mom-b: { pose: pray-standing, eyes: sad }, dad-b: { pose: pray-standing, eyes: sad } }
+
+  - id: heaven
+    say: >-
+      Then, in the year 2025, there was a great big celebration in Rome. Pope Leo named Carlo a saint! And do you know who was there? His mom and his dad, and his brother and his sister! Now Saint Carlo is with Jesus in heaven. He took the highway all the way home.
+    cues:
+      - { at: 0, go: square, camera: wide, pope-s: hands-back, mom-s: hands-back, dad-s: hands-back, bro-s: stand, sis-s: stand, p-1: stand, p-2: hands-back, p-3: stand, p-4: pray-standing, p-5: pray-standing, p-6: stand }
+      - { at: Pope Leo named, pope-s: hold-wide, p-1: hands-up, p-3: hands-up, p-5: pray-standing, p-6: hands-up }
+      - { at: His mom and, camera: pope, mom-s: pray-standing, dad-s: pray-standing, bro-s: wave, sis-s: wave }
+      - { at: Now Saint Carlo, go: heaven, camera: wide, car-h: pray-standing }
+      - { at: He took the, car-h: pray-standing }
+
+  - id: square-q
+    say: "Who came to Rome when Carlo was named a saint? Nobody at all, his family, or a soccer team?"
+    ask:
+      choose:
+        - { text: "Nobody at all", say: "Nobody at all" }
+        - { text: "His family", say: "his family" }
+        - { text: "A soccer team", say: "a soccer team" }
+      answer: 2
+      recap: { say: "Who came to Rome when Carlo was named a saint? Nobody at all, his family, or a soccer team?", q: "Who came to Rome when Carlo was named a saint?" }
+    cues: []
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, go: today, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Carlo's feast is October 12. Today, put down your game for a while, and visit Jesus in church. And be a good friend to somebody who is all alone. Saint Carlo, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, dad-t: hands-back, mom-t: hands-back }
+      - { at: Today put down, mom-t: hold-wide }
+      - { at: and visit Jesus, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: And be a, kid-1: hold-wide, kid-2: hold-wide }
+      - { at: Saint Carlo pray, kid-1: wave, kid-2: wave, dad-t: wave, mom-t: stand }
+
+sources:
+  - { id: cb, label: "Boston College, C21 Resources: Meet St. Carlo Acutis", url: "https://www.bc.edu/bc-web/centers/church21/publications/c21-resources/issues/C21-Digital-Faith/Meet-St--Carlo-Acutis-The-Millennial-Saint.html" }
+  - { id: cw, label: "Wikipedia: Carlo Acutis", url: "https://en.wikipedia.org/wiki/Carlo_Acutis" }
+  - { id: cr, label: "National Catholic Register: Blessed Carlo Acutis’ Tips on Living Well", url: "https://www.ncregister.com/features/blessed-carlo-teaches-us-to-live-well" }
+  - { id: cu, label: "USCCB: New young saints encourage faithful to live life to the full, pope says", url: "https://www.usccb.org/news/2025/new-young-saints-encourage-faithful-live-life-full-pope-says" }
+
+claims:
+  - says: "Carlo grew up in Milan; he played soccer and video games, and the family had four dogs, two cats and a goldfish."
+    in: [lead-1]
+    quotes:
+      - { from: cw, cite: "Carlo Acutis", text: "raised in Milan" }
+      - { from: cr, cite: "Be Normal", text: "he played soccer" }
+      - { from: cr, cite: "Love Your Pets", text: "the Acutis family had four dogs, two cats and a goldfish" }
+  - says: "First Communion at seven; Mass as often as he could, and time before the Blessed Sacrament."
+    in: [explain-1]
+    quotes:
+      - { from: cw, cite: "Early life", text: "when he was seven years old, Acutis received his First Holy Communion" }
+      - { from: cw, cite: "Early life", text: "Acutis was also a frequent communicant" }
+  - says: "The Eucharist is the highway to heaven."
+    in: [quote-1, highway-q]
+    quotes:
+      - { from: cb, cite: "Meet St. Carlo Acutis", text: "the Eucharist is the highway to heaven" }
+  - says: "He taught himself computers, and played games one hour a week."
+    in: [lead-2, games-q]
+    quotes:
+      - { from: cb, cite: "Meet St. Carlo Acutis", text: "Carlo had already taught himself computer coding" }
+      - { from: cb, cite: "Meet St. Carlo Acutis", text: "Carlo restricted his video game time to one hour a week" }
+  - says: "He worked over two years on a website of Eucharistic miracles."
+    in: [explain-2, screen-tap, explain-3]
+    quotes:
+      - { from: cb, cite: "Meet St. Carlo Acutis", text: "Carlo spent over two years cataloging nearly 200 miracle stories on a website" }
+  - says: "He fed people without homes with his family, and protected kids who were bullied."
+    in: [lead-4, food-q]
+    quotes:
+      - { from: cr, cite: "Community service", text: "he would feed the homeless with his family" }
+      - { from: cr, cite: "Be a Good Friend", text: "he took time to protect kids who were bullied" }
+  - says: "Not I, but God."
+    in: [quote-2]
+    quotes:
+      - { from: cu, cite: "September 7, 2025", text: "Not I, but God" }
+  - says: "He died of leukemia at fifteen and offered his sufferings."
+    in: [lead-5]
+    quotes:
+      - { from: cw, cite: "Death", text: "I offer to the Lord the sufferings that I will have to undergo for the Pope and for the Church." }
+  - says: "Pope Leo named him a saint on September 7, 2025; his parents, brother and sister were there."
+    in: [heaven, square-q]
+    quotes:
+      - { from: cu, cite: "September 7, 2025", text: "who are here today with his two siblings" }
+  - says: "His feast is October 12."
+    in: [goodbye]
+    quotes:
+      - { from: cw, cite: "Carlo Acutis", text: "Feast 12 October" }

@@ -13,6 +13,7 @@ kicker: The Middle Ages · Lesson 1
 voice:
   speaker: "qwen:history"
   speed: 0.9
+  respell: { "529": five twenty nine }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     scribe: { speaker: "qwen:saint-andrew", speed: 0.92 }
     scholastica: { speaker: "qwen:women-saints", speed: 0.95 }
@@ -31,7 +32,7 @@ thumb:
     - { kit: rain-window, scale: 1.1, pos: [0, -0.35, -1.5] }
     - { figure: saint-scholastica-plain-idle, recolor: { "#eeeeee": "#b8bec8" }, size: 1.75, pos: [-0.85, 0, 0.1], face: 0.35, look: { eyes: "#2a1a10", skin: "#d8a878" } }
     - { kit: thumb-halo, v: 0.21875, pos: [-0.85, 0, 0.1], face: 0.1 }
-    - { figure: saint-benedict-plain-idle, size: 1.75, pos: [0.85, 0, 0.1], face: -0.35, look: { hair: "#e8e5de", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: saint-benedict-plain-idle, tonsure: crown, size: 1.75, pos: [0.85, 0, 0.1], face: -0.35, look: { hair: "#e8e5de", eyes: "#2a1a10", skin: "#d8a878" } }
     - { kit: thumb-halo, v: 0.21875, pos: [0.85, 0, 0.1], face: -0.1 }
 
 stage:
@@ -55,36 +56,36 @@ stage:
       set: benedict-cave
       cast:
         benedict-c: { body: man, figure: saint-benedict-young-idle, mark: benedict, pose: pray-standing, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878" } }
-        romanus: { body: man, figure: monk-black-idle, mark: romanus, pose: hold-out, look: { eyes: "#2a1a10", hair: "#8a7a6a", skin: "#c89060" } }
+        romanus: { body: man, figure: monk-black-idle, tonsure: crown, mark: romanus, pose: hold-out, look: { eyes: "#2a1a10", hair: "#8a7a6a", skin: "#c89060" } }
     cassino:
       set: monte-cassino
       cast:
-        benedict-m: { body: man-beard, figure: saint-benedict-plain-idle, mark: benedict, look: { eyes: "#2a1a10", hair: "#e8e5de", skin: "#d8a878" } }
-        gard-1: { body: man, figure: monk-black-idle, mark: g1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
-        gard-2: { body: man, figure: monk-black-idle, mark: g2, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
-        baker: { body: man, figure: monk-black-idle, mark: baker, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060" } }
-        monk-3: { body: man, figure: monk-black-idle, mark: m1, look: { eyes: "#2a1a10", hair: "#8a8a8a", skin: "#e2b888" } }
+        benedict-m: { body: man-beard, figure: saint-benedict-plain-idle, tonsure: crown, mark: benedict, look: { eyes: "#2a1a10", hair: "#e8e5de", skin: "#d8a878" } }
+        gard-1: { body: man, figure: monk-black-idle, tonsure: crown, mark: g1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        gard-2: { body: man, figure: monk-black-idle, tonsure: crown, mark: g2, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        baker: { body: man, figure: monk-black-idle, tonsure: crown, mark: baker, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060" } }
+        monk-3: { body: man, figure: monk-black-idle, tonsure: crown, mark: m1, look: { eyes: "#2a1a10", hair: "#8a8a8a", skin: "#e2b888" } }
     copy:
       set: scriptorium
       touch: [[scribe, the desk]]
       cast:
-        scribe: { body: man, bob: true, figure: monk-white-writing, mark: scribe, recolor: { "#efefea": "#e2d2ac", "#1c1c22": "#cbb88e", "#111111": "#7a5232" }, look: { eyes: "#2a1a10", hair: "#b8562a", skin: "#f4ccaa" } }
-        helper: { body: man, figure: monk-black-idle, mark: helper, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#8a5a36" } }
+        scribe: { body: man, bob: true, figure: monk-white-writing, tonsure: crown, mark: scribe, recolor: { "#efefea": "#e2d2ac", "#1c1c22": "#cbb88e", "#111111": "#7a5232" }, look: { eyes: "#2a1a10", hair: "#b8562a", skin: "#f4ccaa" } }
+        helper: { body: man, figure: monk-black-idle, tonsure: crown, mark: helper, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#8a5a36" } }
     door:
       set: guest-hall
       cast:
-        porter: { body: man, figure: monk-black-idle, mark: porter, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        porter: { body: man, figure: monk-black-idle, tonsure: crown, mark: porter, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
         mother: { body: woman, figure: woman-veil-idle, mark: out-2, recolor: { "#f4efe6": "#b86a4a" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", dress: "#8a7a5a", belt: "#5a3a2a", shoes: "#5a4030" } }
         boy: { body: child, figure: samuel-idle, mark: out-1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
         traveler: { body: man-beard, figure: traveler-sit, bob: true, mark: seat, recolor: { "#b8863b": "#5a7a5a", "#3f6b4a": "#c8b088" }, look: { eyes: "#2a1a10", hair: "#8a7a6a", skin: "#c89060" } }
-        washer: { body: man, figure: monk-black-kneeling-idle, bob: true, mark: washer, pose: hold-low, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
-        cook: { body: man, figure: monk-black-idle, mark: cook, pose: hold-out, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e2b888" } }
+        washer: { body: man, figure: monk-black-kneeling-idle, tonsure: crown, bob: true, mark: washer, pose: hold-low, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329" } }
+        cook: { body: man, figure: monk-black-idle, tonsure: crown, mark: cook, pose: hold-out, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e2b888" } }
     house:
       set: sister-house
       cast:
         scholastica: { body: woman, figure: saint-scholastica-sit, bob: true, mark: scholastica, look: { eyes: "#2a1a10", skin: "#d8a878" } }
-        benedict-h: { body: man-beard, figure: saint-benedict-sit, bob: true, mark: benedict, look: { eyes: "#2a1a10", hair: "#e8e5de", skin: "#d8a878" } }
-        monk-h: { body: man, figure: monk-black-idle, mark: monk, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+        benedict-h: { body: man-beard, figure: saint-benedict-sit, tonsure: crown, bob: true, mark: benedict, look: { eyes: "#2a1a10", hair: "#e8e5de", skin: "#d8a878" } }
+        monk-h: { body: man, figure: monk-black-idle, tonsure: crown, mark: monk, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
         nun-h: { body: woman, figure: saint-scholastica-plain-idle, mark: nun, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
     today:
       set: pray-work-today
@@ -143,7 +144,7 @@ sections:
 
   - id: lead-2
     say: >-
-      A bell rang! Soon many monks came to live with Benedict. So he built a monastery on a mountain, called Monte Cassino. He wrote a Rule, a little book that tells monks how to live together. They prayed many times a day, even at night! And they worked. They planted gardens, and they baked bread. Later, monks copied whole Bibles by hand. One page takes me all day. My hand gets tired, but my heart is so happy! The Church still tells us,
+      A bell rang! Soon many monks came to live with Benedict. So he built a monastery on a mountain, called Monte Cassino. That was around the year 529. He wrote a Rule, a little book that tells monks how to live together. They prayed many times a day, even at night! And they worked. They planted gardens, and they baked bread. Later, monks copied whole Bibles by hand. One page takes me all day. My hand gets tired, but my heart is so happy! The Church still tells us,
     voices: { "One page takes me all day.": scribe, "My hand gets tired": scribe }
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
@@ -298,6 +299,10 @@ sources:
   - { id: 1jn4, label: "The Bible (NABRE): 1 John 4", url: "https://bible.usccb.org/bible/1john/4" }
 
 claims:
+  - says: "Benedict went to Monte Cassino around the year 529."
+    in: [lead-2]
+    quotes:
+      - { from: ce, cite: "Catholic Encyclopedia", text: "conjectures it was until the year 529" }
   - says: "Benedict left the schools of Rome and lived in a cave; Romanus let down bread on a rope with a little bell."
     in: [lead-1, quote-1, explain-1, bell-q]
     quotes:

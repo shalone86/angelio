@@ -1,0 +1,336 @@
+# Saints of the Whole World 11: Gianna Beretta Molla, a mother and a doctor in Italy. The snowy Alps, her clinic, her wedding, the garden at home, a hospital in spring, heaven, Saint Peter's Square on the day she was named a saint.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+title: Saint Gianna and the Baby
+slug: saint-gianna-molla
+status: draft
+course: saints-world-3d
+number: 11
+excerpt: >-
+  A doctor and a mom who loved her baby more than her own life. For kids.
+watch_id: saint-gianna-molla
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, history-saints, whole-world, clean-monday, whole-world-2, whole-world-3, whole-world-4]
+kicker: Saints of the Whole World · Saint 11
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  respell: { Gianna: Jonna, Pietro: Pyehtro, Emanuela: Emanwella, Molla: Mohla }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    gianna: { speaker: "qwen:mary-magdalene", speed: 0.93 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a3a8a", "#c87ab0", "#ffd9b0"]
+  lead: "Saint"
+  title: "Gianna Molla"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-gianna-idle, size: 1.75, pos: [0, 0, 0.1], look: { hair: "#3a2216", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: child-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ab8", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#6a4020", eyes: "#2a1a10", skin: "#f2cfae", dress: "#e0a83a", shoes: "#5a3b26" } }
+stage:
+  set: alps-slope
+  cast:
+    gianna-v: { body: woman, figure: saint-gianna-ski-idle, mark: top, look: { hair: "#3a2216", eyes: "#2a1a10", skin: "#f0c69a" } }
+    f-1: { body: man, figure: man-idle, mark: f1, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#c8423a", belt: "#4a3020", shoes: "#5a4030" } }
+    f-2: { body: woman, figure: woman-idle, mark: f2, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#6a4020", eyes: "#2a1a10", skin: "#f2cfae", dress: "#5a8ab8", belt: "#4a2c1a", shoes: "#3a2a20" } }
+  away:
+    clinic:
+      set: mesero-clinic
+      cast:
+        gianna-c: { body: woman, figure: saint-gianna-idle, mark: gianna, look: { hair: "#3a2216", eyes: "#2a1a10", skin: "#f0c69a" } }
+        mom-c: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#e0b48c", dress: "#c8603a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        k-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a9a6a", shoes: "#5a3b26" } }
+        k-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#6a4020", eyes: "#2a1a10", skin: "#f2cfae", dress: "#8a5ab0", shoes: "#5a3b26" } }
+        doc-c: { body: man, figure: man-idle, mark: mom, hidden: true, instant: true, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#ffffff", belt: "#4a3020", shoes: "#5a4030" } }
+        baby-c: { body: child, figure: baby-idle, mark: scale, size: 0.5, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a" } }
+        gran-c: { body: woman, figure: grandmother-idle, mark: gran, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#e8c0a0" } }
+      props:
+        heart: { kit: baby-heart, mark: listen }
+    wed:
+      set: wedding-west
+      cast:
+        gianna-b: { body: woman, figure: woman-veil-idle, mark: bride, recolor: { "#f4efe6": "#ffffff" }, look: { hair: "#3a2216", eyes: "#2a1a10", skin: "#f0c69a", dress: "#ffffff", belt: "#e8d8a8", shoes: "#f4efe6" } }
+        pie-b: { body: man, figure: man-idle, mark: groom, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#2a2f4a", belt: "#4a3020", shoes: "#5a4030" } }
+        pri-b: { body: man, figure: priest-mass-idle, mark: wed-priest, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        gu-1: { body: woman, figure: woman-idle, mark: pew1-b, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#6a4020", eyes: "#2a1a10", skin: "#f2cfae", dress: "#5a8ab8", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gu-4: { body: man, figure: man-idle, mark: pew1-e, look: { hair: "#6a5a4e", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#4a3a5a", belt: "#4a3020", shoes: "#5a4030" } }
+    garden:
+      set: molla-garden
+      cast:
+        gianna-g: { body: woman, figure: saint-gianna-dress-idle, mark: gianna, look: { hair: "#3a2216", eyes: "#2a1a10", skin: "#f0c69a" } }
+        pie-g: { body: man, figure: man-idle, mark: dad, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#4a6a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        mo-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ab8", shoes: "#5a3b26" } }
+        mo-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c84a5a", shoes: "#5a3b26" } }
+        mo-3: { body: child-girl, figure: child-girl-idle, mark: k3, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#6a4020", eyes: "#2a1a10", skin: "#f2cfae", dress: "#e0a83a", shoes: "#5a3b26" } }
+    hospital:
+      set: molla-hospital
+      cast:
+        gianna-l: { body: woman, figure: saint-gianna-lying, mark: bed, sick: true, look: { hair: "#3a2216", eyes: "#2a1a10", skin: "#f0c69a" } }
+        doc-l: { body: man, figure: man-idle, mark: doc, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#ffffff", belt: "#4a3020", shoes: "#5a4030" } }
+        pie-l: { body: man, figure: man-idle, mark: dad, hidden: true, instant: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#4a6a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        baby-l: { body: child, figure: baby-idle, mark: crib, hidden: true, instant: true, size: 0.5, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        gianna-h: { body: woman, figure: saint-gianna-idle, mark: martyr, halo: add, look: { hair: "#3a2216", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+    rome:
+      set: peters-day
+      cast:
+        pope-s: { body: man, figure: saint-john-paul-ii-idle, mark: pope, look: { hair: "#e8e4dc", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        pie-s: { body: old-man, figure: old-man-idle, mark: w1, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#3a4a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        gem-s: { body: woman, figure: woman-idle, mark: fam-1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c84a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        son-s: { body: man, figure: man-idle, mark: w2, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a8a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        lau-s: { body: woman, figure: woman-idle, mark: fam-2, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#6a4020", eyes: "#2a1a10", skin: "#f2cfae", dress: "#3f8a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p-1: { body: man, figure: man-idle, mark: w3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#c8803a", belt: "#4a3020", shoes: "#5a4030" } }
+        p-2: { body: woman, figure: woman-idle, mark: fam-3, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    today:
+      set: molla-garden
+      cast:
+        kid-1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#3f7ab8", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: k3, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#e0a83a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: gianna, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c8603a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#3f8a7a", belt: "#4a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The mountains
+  - id: lead-1
+    say: >-
+      In the year 1922, a girl named Gianna was born in Italy. She loved to pray, and she loved to play outside. And in the winter, she went skiing in the snow. Wheee!
+    cues:
+      - { at: 0, camera: wide, card: none, gianna-v: stand, f-1: hands-back, f-2: stand }
+      - { at: And in the, gianna-v: { walk: gianna, speed: 1.5 }, f-1: wave, f-2: hands-up }
+      - { at: Wheee, gianna-v: hands-up, f-1: hands-up }
+
+  - id: explain-1
+    say: >-
+      Gianna went to school for a long time, and she became a doctor! She took care of mothers, and babies, and old people. If somebody was poor, she helped them, because she wanted to help the way Jesus did.
+    cues:
+      - { at: 0, gianna-v: hands-back, baby-c: { tilt: -0.5 }, baby-l: { tilt: -0.5 } }
+      - { at: and she became, go: clinic, camera: wide, gianna-c: hands-back, mom-c: stand, k-1: stand, k-2: stand, gran-c: hands-back }
+      - { at: She took care, gianna-c: hold-wide, gran-c: wave }
+      - { at: because she wanted, camera: near, gianna-c: pray-standing }
+
+  - id: heart-tap
+    say: >-
+      Tap the baby, to hear the baby's heart!
+    ask:
+      tap: heart.baby
+      q: Tap the baby, to hear the baby's heart!
+      hint: 4
+      then: { light: heart.beat }
+      auto: 1.6
+      hold: 4.4
+      sound: heartbeat
+      recap:
+        say: "True or false? Gianna was a doctor who took care of babies."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: listen, gianna-c: hold-out }
+
+  - id: explain-2
+    say: >-
+      What a strong heart! Then Gianna met a man named Pietro. And before they got married, she wrote him a letter. She wrote,
+    cues:
+      - { at: 0, camera: listen, gianna-c: hold-out, mom-c: hold-wide }
+      - { at: Then Gianna met, camera: near, gianna-c: hands-back, mom-c: stand }
+      - { at: She wrote, gianna-c: hold-wide }
+
+  - id: quote-1
+    say: >-
+      Love is the most beautiful sentiment the Lord has put into the soul of men and women.
+    voices: { "Love is": gianna }
+    quote: { cite: "Pope John Paul II, May 16, 2004", highlight: "Love is the most beautiful" }
+    cues:
+      - { at: 0, card: quote, gianna-c: hands-back }
+      - { at: end, card: none }
+
+  - id: job-q
+    say: "What was Gianna's job? Pilot, chef, or doctor?"
+    ask:
+      choose:
+        - { text: "Pilot", say: "Pilot" }
+        - { text: "Chef", say: "chef" }
+        - { text: "Doctor", say: "doctor" }
+      answer: 3
+      recap: { say: "What was Gianna's job? Pilot, chef, or doctor?", q: "What was Gianna's job?" }
+    cues: []
+
+  # 2. The family
+  - id: lead-2
+    say: >-
+      Doctor! In the year 1955, Gianna and Pietro got married in church. And soon, God gave them children: a boy named Pierluigi, a girl named Mariolina, and a girl named Laura.
+    cues:
+      - { at: 0, camera: wide, gianna-c: wave }
+      - { at: In the year, go: wed, camera: promise, gianna-b: stand, pie-b: stand, pri-b: hold-wide }
+      - { at: And soon God, go: garden, camera: wide, gianna-g: hold-wide, pie-g: hands-back, mo-1: stand, mo-2: stand, mo-3: stand }
+      - { at: a boy named, mo-1: wave }
+      - { at: a girl named Mariolina, mo-2: wave }
+      - { at: and a girl, mo-3: wave }
+
+  - id: explain-3
+    say: >-
+      They prayed together, and they played together. Gianna was a doctor, and a wife, and a mom. And she did it all with joy!
+    cues:
+      - { at: 0, gianna-g: pray-standing, pie-g: pray-standing, mo-1: pray-standing, mo-2: pray-standing, mo-3: pray-standing }
+      - { at: and they played, gianna-g: hold-wide, pie-g: hands-up, mo-1: hands-up, mo-2: hands-up, mo-3: hands-up }
+
+  - id: kids-q
+    say: "What did God give Gianna and Pietro? Children, a spaceship, or a pet whale?"
+    ask:
+      choose:
+        - { text: "Children", say: "Children" }
+        - { text: "A spaceship", say: "a spaceship" }
+        - { text: "A pet whale", say: "a pet whale" }
+      answer: 1
+      recap: { say: "What did God give Gianna and Pietro? Children, a spaceship, or a pet whale?", q: "What did God give Gianna and Pietro?" }
+    cues: []
+
+  # 3. The baby
+  - id: lead-3
+    say: >-
+      Children! Then, in the year 1961, a new baby was growing inside Gianna. But Gianna got sick. The doctors wanted to help her. And Gianna told them, please, save my baby! She loved her baby so much. When it was almost time for the baby to be born, she said,
+    cues:
+      - { at: 0, camera: wide, gianna-g: hold-wide }
+      - { at: Then in the, go: clinic, camera: near, hide: [mom-c, k-1, k-2, gran-c, baby-c, heart], show: doc-c, doc-c: hands-back, gianna-c: hands-back }
+      - { at: But Gianna got, gianna-c: { pose: hands-back, sick: true } }
+      - { at: The doctors wanted, doc-c: hold-wide }
+      - { at: And Gianna told, doc-c: hands-back, gianna-c: { pose: hold-out, eyes: normal } }
+      - { at: She loved her, gianna-c: pray-standing }
+      - { at: When it was, go: hospital, camera: wide, doc-l: hands-back }
+
+  - id: quote-2
+    say: >-
+      Choose the child. I insist on it.
+    voices: { "Choose the": gianna, "I insist": gianna }
+    quote: { cite: "The Vatican", highlight: "Choose the child" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      And on April 21, in the year 1962, the baby was born! It was a girl, and she was healthy. They named her Gianna Emanuela. But Gianna was still very sick. She said, over and over,
+    cues:
+      - { at: 0, camera: wide, show: [pie-l, baby-l], light: baby, pie-l: hands-up, doc-l: hold-wide }
+      - { at: They named her, pie-l: hold-out, doc-l: hands-back }
+      - { at: But Gianna was, pie-l: { pose: pray-standing, eyes: sad }, doc-l: { pose: hands-back, eyes: sad } }
+
+  - id: quote-3
+    say: >-
+      Jesus, I love you. Jesus, I love you.
+    voices: { "Jesus": gianna }
+    quote: { cite: "The Vatican", highlight: "Jesus, I love you." }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: say-q
+    say: "What did Gianna say, over and over? I want ice cream, jesus, I love you, or where are my skis?"
+    ask:
+      choose:
+        - { text: "I want ice cream", say: "I want ice cream" }
+        - { text: "Jesus, I love you", say: "jesus, I love you" }
+        - { text: "Where are my skis", say: "where are my skis" }
+      answer: 2
+      recap: { say: "What did Gianna say, over and over? I want ice cream, jesus, I love you, or where are my skis?", q: "What did Gianna say, over and over?" }
+    cues: []
+
+  # 4. Heaven, and Rome
+  - id: heaven
+    say: >-
+      Jesus, I love you! One week after her baby was born, Gianna died. She was thirty-nine. She gave her life, so her baby could live. Now she is with Jesus in heaven.
+    cues:
+      - { at: 0, camera: wide, pie-l: { pose: pray-standing, eyes: sad } }
+      - { at: Now she is, go: heaven, camera: wide, gianna-h: pray-standing }
+
+  - id: explain-5
+    say: >-
+      And do you know what happened to the baby? She grew up, and she became a doctor, just like her mom! In the year 2004, Pope John Paul the Second named Gianna a saint. Her husband Pietro was there, and so were her children. What a happy day!
+    cues:
+      - { at: 0, camera: wide }
+      - { at: She grew up, go: rome, camera: wide, gem-s: wave, pie-s: hands-back }
+      - { at: In the year, pope-s: hold-wide, gem-s: stand }
+      - { at: Her husband Pietro, pie-s: wave, gem-s: stand, son-s: wave, lau-s: wave }
+      - { at: What a happy, p-1: hands-up, p-2: wave }
+
+  - id: baby-q
+    say: "What did the baby become, when she grew up? A pirate, a doctor, or a cowboy?"
+    ask:
+      choose:
+        - { text: "A pirate", say: "A pirate" }
+        - { text: "A doctor", say: "a doctor" }
+        - { text: "A cowboy", say: "a cowboy" }
+      answer: 2
+      recap: { say: "What did the baby become, when she grew up? A pirate, a doctor, or a cowboy?", q: "What did the baby become, when she grew up?" }
+    cues: []
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, go: today, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Gianna's feast is April 28. Today, give your mom, or someone who takes care of you, a great big hug. And tell Jesus, I love you! Saint Gianna, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, mom-t: hands-back, dad-t: hands-back }
+      - { at: Today give your, kid-1: hold-wide, kid-2: hold-wide, mom-t: hold-wide }
+      - { at: And tell Jesus, kid-1: pray-standing, kid-2: pray-standing, mom-t: pray-standing, dad-t: pray-standing }
+      - { at: Saint Gianna pray, kid-1: wave, kid-2: wave, mom-t: wave, dad-t: wave }
+
+sources:
+  - { id: gm, label: "The Vatican: Gianna Beretta Molla, biography", url: "https://www.vatican.va/content/dam/wss/news_services/liturgy/saints/ns_lit_doc_20040516_beretta-molla_en.html" }
+  - { id: gh, label: "Pope John Paul II: Homily, May 16, 2004", url: "https://www.vatican.va/content/john-paul-ii/en/homilies/2004/documents/hf_jp-ii_hom_20040516_canonizations.html" }
+  - { id: gf, label: "Franciscan Media: Saint Gianna Beretta Molla", url: "https://www.franciscanmedia.org/saint-of-the-day/saint-gianna-beretta-molla/" }
+  - { id: gw, label: "Wikipedia: Gianna Beretta Molla", url: "https://en.wikipedia.org/wiki/Gianna_Beretta_Molla" }
+
+claims:
+  - says: "Skiing and mountains."
+    in: [lead-1]
+    quotes:
+      - { from: gm, cite: "Life", text: "skiing and mountaineering" }
+  - says: "A doctor for mothers, babies, the elderly and the poor."
+    in: [explain-1, heart-tap, job-q]
+    quotes:
+      - { from: gm, cite: "Life", text: "After earning degrees in Medicine and Surgery from the University of Pavia in 1949" }
+  - says: "The letter to Pietro."
+    in: [explain-2, quote-1]
+    quotes:
+      - { from: gh, cite: "7", text: "Love is the most beautiful sentiment the Lord has put into the soul of men and women" }
+  - says: "Married in 1955; Pierluigi, Mariolina and Laura."
+    in: [lead-2, explain-3, kids-q]
+    quotes:
+      - { from: gm, cite: "Life", text: "They were married on September 24, 1955" }
+      - { from: gm, cite: "Life", text: "she became the mother of Pierluigi, in December 1957 of Mariolina; in July 1959 of Laura" }
+  - says: "In 1961 she was sick and asked them to save the child."
+    in: [lead-3, quote-2]
+    quotes:
+      - { from: gm, cite: "Life", text: "she pleaded with the surgeon to save the life of the child she was carrying" }
+      - { from: gm, cite: "Life", text: "choose the child - I insist on it" }
+  - says: "Gianna Emanuela was born on April 21, 1962; Jesus, I love you."
+    in: [explain-4, quote-3, say-q]
+    quotes:
+      - { from: gm, cite: "Life", text: "On the morning of April 21, 1962, Gianna Emanuela was born." }
+      - { from: gm, cite: "Life", text: "Jesus, I love you" }
+  - says: "She died on April 28, 1962, at 39."
+    in: [heaven, goodbye]
+    quotes:
+      - { from: gm, cite: "Life", text: "She was 39 years old." }
+  - says: "Her daughter became a doctor; canonized on May 16, 2004, with her family there."
+    in: [explain-5, baby-q]
+    quotes:
+      - { from: gf, cite: "Story", text: "Gianna Emanuela went on to become a physician herself." }
+      - { from: gw, cite: "Canonisation", text: "husband and their children were present at the canonisation" }

@@ -2,7 +2,7 @@
 # where Cyril made the letters, a harbor on the way to Rome, the pope's church with the books on the altar, Cyril's little room, and a Byzantine church today. Computer voices.
 title: "Saints Cyril and Methodius"
 slug: saints-cyril-and-methodius
-status: draft
+status: reviewed
 course: history-middle-3d
 number: 4
 excerpt: >-
@@ -13,7 +13,7 @@ kicker: The Middle Ages · Lesson 4
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Byzantine: Bizenteen, able: Abel }
+  respell: { Byzantine: Bizenteen, able: Abel, "862": eight sixty two, "869": eight sixty nine }
   cast:
     cyril: { speaker: "qwen:saint-andrew", speed: 0.92 }
 music:
@@ -94,7 +94,7 @@ stage:
     cell:
       set: brothers-cell
       cast:
-        cyril-c: { body: man-beard, figure: monk-orthodox-lying, mark: bed, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+        cyril-c: { body: man-beard, figure: monk-orthodox-lying, mark: bed, sick: true, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
         meth-c: { body: man-beard, figure: monk-orthodox-idle, mark: sit, look: { eyes: "#2a1a10", hair: "#a8a49c", skin: "#d8a878" } }
     parish:
       set: sophia-parish
@@ -111,7 +111,7 @@ sections:
 
   - id: lead-1
     say: >-
-      Welcome, dear friends! Today we meet two brothers, Cyril and Methodius. They grew up in a Greek city by the sea. And they could speak the language of the Slavs, too. Now, far away in Moravia, there lived a prince of the Slavs. Many teachers had come to his people. But the people could not understand them! So the prince wrote to the emperor. He asked for a teacher
+      Welcome, dear friends! Today we meet two brothers, Cyril and Methodius. They grew up in a Greek city by the sea. And they could speak the language of the Slavs, too. Now, far away in Moravia, there lived a prince of the Slavs. Many teachers had come to his people. But the people could not understand them! So the prince wrote to the emperor. It was around the year 862. He asked for a teacher
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: Today we, camera: talk, grandpa: stand, kid: stand }
@@ -231,7 +231,7 @@ sections:
 
   - id: lead-4
     say: >-
-      All of them! In Rome, the pope was so happy to meet the brothers. His name was Hadrian. He blessed the Slavonic books, and he had them put on the altar! But then Cyril got very sick. He knew he was going to die soon. Methodius loved his quiet home, a monastery on a mountain. He could go back there and rest. But Cyril said to his brother,
+      All of them! In Rome, the pope was so happy to meet the brothers. His name was Hadrian. He blessed the Slavonic books, and he had them put on the altar! But then Cyril got very sick. It was the year 869. He knew he was going to die soon. Methodius loved his quiet home, a monastery on a mountain. He could go back there and rest. But Cyril said to his brother,
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: In Rome the, go: pope, camera: wide, fol-2: hands-back }
@@ -311,6 +311,10 @@ sources:
     url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
 
 claims:
+  - says: "The brothers went to Moravia in 863, after the prince wrote; Cyril died in Rome in 869."
+    in: [lead-1, lead-4]
+    quotes:
+      - { from: ce, cite: "Catholic Encyclopedia", text: "They went to Moravia in 863" }
   - says: "Prince Rastislav of Moravia asked the emperor for a teacher who could explain the faith to his people in their own language, and the emperor sent the brothers."
     in: [lead-1, quote-1, explain-1, need-q]
     quotes:
