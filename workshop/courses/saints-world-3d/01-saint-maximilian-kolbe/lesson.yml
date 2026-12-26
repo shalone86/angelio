@@ -43,9 +43,9 @@ stage:
       set: kolbe-press
       cast:
         max-p: { body: man, figure: saint-kolbe-idle, mark: max, look: { hair: "#5a3a22", eyes: "#2a1a10", skin: "#f0c69a" } }
-        fr-1: { body: man, figure: monk-brown-idle, mark: f1, recolor: { "#6b4423": "#1c1c22" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
-        fr-2: { body: man, figure: monk-brown-idle, mark: f2, recolor: { "#6b4423": "#1c1c22" }, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
-        fr-3: { body: man, figure: monk-brown-idle, mark: f3, recolor: { "#6b4423": "#1c1c22" }, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#c89060" } }
+        fr-1: { body: man, figure: monk-black-idle, mark: f1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+        fr-2: { body: man, figure: monk-black-idle, mark: f2, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        fr-3: { body: man, figure: monk-black-idle, mark: f3, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#c89060" } }
       props:
         machine: { kit: printing-press, mark: press }
     camp:
