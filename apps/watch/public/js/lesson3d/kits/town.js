@@ -33,7 +33,10 @@
     if (c.door) { pal[ROLE.doorA] = c.door; pal[ROLE.doorB] = near(c.door, -8); }
     const b = bytes(m.data), [sx, sy] = m.size, solid = new Vox(), glass = new Vox(), isGlass = new Set(m.glass || []), S = spec.size ?? 0.15;
     for (let i = 0; i + 3 < b.length; i += 4) (isGlass.has(b[i + 3]) ? glass : solid).set(b[i] - Math.floor(sx / 2), b[i + 2], sy - 1 - b[i + 1] - Math.floor(sy / 2), isGlass.has(b[i + 3]) ? "#ffffff" : pal[b[i + 3]] || "#ff00ff");
-    if (solid.m.size) group.add(solid.mesh(THREE, S));
+    // `merged: true`: only the outside faces, neighbors of one color joined: the same look for a fraction of the drawing (many trees at once: life-road.js)
+    const fine = spec.merged && root.LessonCore.voxels?.fineLayer;
+    if (solid.m.size && fine) { const L = fine(S); for (const [x, y, z, q] of solid.m.values()) L.set(x, y, z, q); group.add(L.mesh(THREE)); }
+    else if (solid.m.size) group.add(solid.mesh(THREE, S));
     let pane = null;
     if (glass.m.size) {
       pane = new THREE.MeshLambertMaterial({ color: 0xbfe3ff, transparent: true, opacity: 0.5, emissive: new THREE.Color("#ffd98a"), emissiveIntensity: 0, depthWrite: false });

@@ -356,3 +356,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Somebody sick on his feet hangs his head** (Trent, Dec 26): `sick: true` does it by itself for anybody standing.
 - **A person on a slope gets a level place** (Trent, Dec 26): the ground's height at his middle isn't enough, the steps beside him still cut his feet. Give the ground a level place there (`level:` in `india-shore`, `flat` in `shoreGround`).
 - **An opened cloak or cloth stays clear of the hand beside it** (Guadalupe, Dec 26): look at the moment it is all the way open.
+- **Feet stand on a path, not in it** (Which Way, Dec 26): his words, "clipping has been a persistent issue in videos and games". `footing: true` in a stage lifts them. **To do:** the lessons: nearly all have feet 1 to 7 cm in the floor (`workshop/scripts/feet-check.mjs`); look at the big ones first (`last-supper`, `palm-sunday` on the donkey, `second-coming`, `vigil-sea`).
+- **People don't stand in furniture, or in each other** (Which Way, Dec 26): a sofa needs two spots a person apart (`seat-l`, `seat-r`); the bishop's step in `ordination-*` is only for an ordination (`step: none` otherwise); the Easter candle is at the font's left.
+- **What the words say they hold is in their hand** (Which Way, Dec 26): the shared sandwich, the ring at the proposal, the Gospel book. Look at the picture at that very word.
+- **Whoever reads the Gospel is behind the ambo, the open book before him** (Which Way, Dec 26): `gospel-ambo` (West), `gospel-east` (East).
+- **Water at a baptism runs over the head and into the font** (Which Way, Dec 26), never onto the floor.
+- **A supper has real dishes** (Which Way, Dec 26; first said Dec 22): `food:` on the family table.

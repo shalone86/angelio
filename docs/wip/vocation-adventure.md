@@ -1,9 +1,11 @@
 # Which Way, Lord? The vocation adventure (his wife's idea, Dec 26, 2026)
 
-> **Status (Dec 26, 2026):** Growing Up, jobs, Marriage, surprises and the picture book are released on main (his yes, Dec 26). **The priest's road** (seminary, ordination, why only men,
-> three visits, a second job, bishop, cardinal, very rarely Pope) is released too (his yes, Dec 26).
+> **Status (Dec 26, 2026):** on main: Growing Up, jobs, Marriage, surprises, the picture book, the priest's road (his yes, Dec 26).
+> On `claude/festive-bell-lc398m`, not on main yet: **his notes while his son played**: pick skin and hair, a warning before skipping (second tap skips), a speaker on every
+> answer and question, no clipping, feet on the path, real suppers, sandwich and ring in their hands, the Gospel at the ambo, the baby's baptism, expecting a baby, a faster road, and
+> the closing note (it's a game; for real choices ask God, your family and your priest).
 > Page: `apps/watch/public/which-way/` (angelio.org/watch/which-way/); story `js/which-way/story.js`; people `people.js`; data `node tools/which-way-build.mjs`; new places `workshop/three/kits/life-road.js`.
-> **Next step:** monk / nun / sister, then single life.
+> **Next step:** his yes to release the notes, then monk / nun / sister (his son is waiting for the other roads), then single life. At ship time bump Watch and hub sw.js past what main has.
 >
 > ![The priest's road](../img/which-way-priest.jpg)
 >
