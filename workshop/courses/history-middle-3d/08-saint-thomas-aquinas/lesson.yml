@@ -12,7 +12,7 @@ kicker: The Middle Ages · Lesson 8
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Aquinas: Uhkwynus, Summa: Sooma, "1225": twelve twenty five, "1273": twelve seventy three, "1274": twelve seventy four }
+  respell: { Summa: Sooma, "1225": twelve twenty five, "1273": twelve seventy three, "1274": twelve seventy four }
   cast:
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
     thomas: { speaker: "qwen:saint-thomas", speed: 0.92 }
