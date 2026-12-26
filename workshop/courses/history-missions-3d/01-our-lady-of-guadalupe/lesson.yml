@@ -1,0 +1,339 @@
+# Missions and Reform, lesson 1 (Dec 2026). Home base is Grandpa's study. It cuts away to a sister's school in Mexico, Tepeyac hill at dawn, the bishop's house, the hill again, the uncle's house, the frosty hill of roses, and the shrine today. Computer voices.
+title: "Our Lady of Guadalupe"
+slug: our-lady-of-guadalupe
+status: draft
+course: history-missions-3d
+number: 1
+excerpt: >-
+  The Virgin Mary came to a humble man on a hill in Mexico, and she gave him roses in winter. For kids.
+watch_id: history-guadalupe-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, knights-friars-2, history-saints, whole-world, missions-mexico, missions-voyages]
+kicker: Missions and Reform · Lesson 1
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Tepeyac: Teppayahk, Guadalupe: Gwahdaloopay, Juan: Hwahn, tilma: teelma, Zumárraga: Soomahraga, "1531": fifteen thirty one, "2002": two thousand and two }
+  cast:
+    sister: { speaker: "qwen:saint-martha", speed: 0.95 }
+    our-lady: { speaker: "qwen:women-saints", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#17467a", "#3f8fc0", "#ffe2a0"]
+  lead: "Our Lady of"
+  title: "Guadalupe"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: tepeyac-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: saint-juan-diego-idle, size: 1.65, pos: [-0.72, -0.12, 0.1], face: 0.3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e" } }
+    - { kit: thumb-halo, v: 0.22, pos: [-0.72, -0.12, 0.1], face: 0.15 }
+    - { kit: guadalupe-picture, scale: 1.75, pos: [0.62, -0.02, 0.1], face: -0.18 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", shirt: "#c8703a", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#8a5a36", dress: "#3f8a9a", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a", shirt: "#5a9a5a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Our Lady of Guadalupe" }
+  away:
+    school:
+      set: mission-school
+      cast:
+        sister: { body: woman, figure: nun-brown-idle, mark: sister, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e" } }
+        sc-1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", dress: "#c84a5a", shoes: "#3a2a20" } }
+        sc-2: { body: child, figure: child-idle, mark: k3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#e0b040", shoes: "#3a2a20" } }
+        sc-3: { body: child-girl, figure: child-girl-idle, mark: k5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", dress: "#4f9a8a", shoes: "#3a2a20" } }
+    hill:
+      set: tepeyac-hill
+      cast:
+        juan-a: { body: man, figure: saint-juan-diego-idle, mark: juan-in, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
+        lady-a: { body: woman, figure: our-lady-of-guadalupe-idle, mark: lady, pose: pray-standing, hidden: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e" } }
+    bishop:
+      set: bishop-mexico
+      cast:
+        zuma-a: { body: man, figure: bishop-idle, mark: bishop, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+        juan-b: { body: man, figure: saint-juan-diego-idle, mark: juan-in, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
+        friar-a: { body: man, figure: monk-brown-idle, mark: friar, tonsure: crown, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+    path:
+      set: tepeyac-path
+      cast:
+        juan-c: { body: man, figure: saint-juan-diego-idle, mark: juan-in, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
+        lady-c: { body: woman, figure: our-lady-of-guadalupe-idle, mark: lady-path, pose: pray-standing, hidden: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e" } }
+    house:
+      set: bernardino-house
+      cast:
+        uncle: { body: old-man, figure: old-man-lying, mark: bed, eyes: normal, sick: true, instant: true, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#a8703e" } }
+        uncle-up: { body: old-man, figure: old-man-idle, mark: sit, hidden: true, instant: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#a8703e", shirt: "#e8dcc4", belt: "#4a3a2a", shoes: "#5a4030" } }
+        juan-h: { body: man, figure: saint-juan-diego-idle, mark: by-bed, eyes: sad, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
+        lady-h: { body: woman, figure: our-lady-of-guadalupe-idle, mark: lady, pose: pray-standing, hidden: true, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#a8703e" } }
+    roses:
+      set: tepeyac-roses
+      cast:
+        juan-r: { body: man, figure: saint-juan-diego-idle, mark: juan-up, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
+    sign:
+      set: bishop-mexico
+      cast:
+        zuma-s: { body: man, figure: bishop-idle, mark: bishop-near, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+        juan-s: { body: man, figure: saint-juan-diego-idle, mark: juan, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
+        friar-s: { body: man, figure: monk-brown-idle, mark: friar, tonsure: crown, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a" } }
+        guard-s: { body: man-beard, figure: spanish-soldier-idle, mark: guard, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+      props:
+        cloak: { kit: guadalupe-tilma, mark: tilma }
+    today:
+      set: guadalupe-shrine
+      cast:
+        t-pr: { body: man, figure: priest-cassock-idle, mark: priest, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060" } }
+        t-1: { body: woman, figure: woman-idle, mark: p1, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", dress: "#c8503a", belt: "#3a2820", shoes: "#2e2420" } }
+        t-2: { body: child-girl, figure: child-girl-idle, mark: p2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#e0a83a", shoes: "#3a2a20" } }
+        t-3: { body: old-man, figure: old-man-idle, mark: p3, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#a8703e", shirt: "#4f7a9a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        t-4: { body: man, figure: man-idle, mark: p4, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", shirt: "#4f8a5a", belt: "#5a3020", shoes: "#5a4030" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Today we cross the wide ocean to Mexico. A sister taught children there, long ago. And she told them, Come close, little ones! Did you know that the Mother of Jesus came to our hill? It was the year 1531. Soldiers from Spain had won a big war there. Many people were sad and afraid. Early one cold morning, a man named Juan Diego was walking to Mass, by a hill called Tepeyac. And there, he saw a lady, shining like the sun! Who was she? The pope said, she is
+    voices: { "Come close": sister, "Did you know": sister }
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Today we, camera: talk, grandpa: stand, kid: stand }
+      - { at: A sister taught, go: school, camera: wide, sister: hold-out }
+      - { at: Did you, sister: point, sc-1: hands-back }
+      - { at: It was the, sister: stand, sc-2: hands-back }
+      - { at: Early one, go: hill, camera: wide, juan-a: { walk: juan, speed: 1.1 } }
+      - { at: And there, light: hill.rays, show: [lady-a] }
+      - { at: shining like, juan-a: hands-up }
+      - { at: Who was, juan-a: pray-standing }
+
+  - id: quote-1
+    say: "the Mother of the true God"
+    quote: { cite: "Pope Saint John Paul II", highlight: "the true God" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      It was the Virgin Mary! And her face looked like the faces of the people there.
+    cues:
+      - { at: 0, camera: wide, ease: 4 }
+      - { at: And her face, juan-a: hold-out }
+
+  - id: who-q
+    say: "Who did Juan Diego see on the hill? A queen from Spain, the Virgin Mary, or a farmer?"
+    ask:
+      choose:
+        - { text: "A queen from Spain", say: "A queen from Spain" }
+        - { text: "The Virgin Mary", say: "the Virgin Mary" }
+        - { text: "A farmer", say: "a farmer" }
+      answer: 2
+      recap: { say: "Who did Juan Diego see on the hill? A queen from Spain, the Virgin Mary, or a farmer?", q: "Who did Juan Diego see on the hill?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      The Virgin Mary! She asked for a church to be built there. So Juan Diego went to tell Bishop Zumárraga. The bishop listened. But he wanted to be sure. So he said, ask the lady for a sign. Now, Juan Diego wasn't rich or famous. Why did God choose him, and not a king? The Bible says about God,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: So Juan, go: bishop, camera: wide, juan-b: { walk: juan, speed: 1.6 } }
+      - { at: The bishop, friar-a: hands-back, juan-b: hold-out }
+      - { at: But he wanted, zuma-a: think }
+      - { at: So he said, zuma-a: hold-out, juan-b: stand }
+      - { at: Now Juan, zuma-a: stand, juan-b: { head: down } }
+
+  - id: quote-2
+    say: "he is glorified by the humble."
+    quote: { cite: "Sirach 3:20", highlight: "the humble" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Humble means that you know you need God. And God loves to do big things with humble people!
+    cues:
+      - { at: 0, camera: wide, ease: 4, juan-b: { head: ahead }, zuma-a: stand }
+
+  - id: sign-q
+    say: "What did the bishop ask for? A sign, a gold crown, or a horse?"
+    ask:
+      choose:
+        - { text: "A sign", say: "A sign" }
+        - { text: "A gold crown", say: "a gold crown" }
+        - { text: "A horse", say: "a horse" }
+      answer: 1
+      recap: { say: "What did the bishop ask for? A sign, a gold crown, or a horse?", q: "What did the bishop ask for?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-3
+    say: >-
+      A sign! But then, Juan Diego's uncle got very sick. So Juan Diego ran to find a priest. He even went around the other side of the hill, so that the lady wouldn't stop him. But she came down to meet him! He told her all about his uncle. And the Virgin Mary said,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: But then, go: house, camera: bed, juan-h: hold-out }
+      - { at: He even, go: path, camera: side, juan-c: { walk: juan-side, speed: 1.7 } }
+      - { at: But she came, light: road.path, show: [lady-c] }
+      - { at: He told her, juan-c: { pose: hold-out, eyes: sad } }
+      - { at: And the Virgin, juan-c: stand }
+
+  - id: quote-3
+    say: "Yet am I not here with you, who have the honour of being your mother?"
+    voices: { "Yet am I": our-lady }
+    quote: { cite: "The Virgin Mary to Saint Juan Diego", highlight: "your mother" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      She's our mother, too! And right then, his uncle got well! She came to see him, too!
+    cues:
+      - { at: 0, camera: side, juan-c: { pose: pray-standing, eyes: normal } }
+      - { at: And right then, go: house, camera: wide, light: house.light, show: [lady-h], hide: [juan-h], uncle: { heal: true }, uncle-up: { heal: true } }
+      - { at: She came, hide: [uncle], show: [uncle-up], uncle-up: hands-up }
+
+  - id: lead-4
+    say: >-
+      Then the Virgin Mary said, go up the hill, and pick roses. Roses, in December? With frost on the ground? But there they were! Juan Diego filled his cloak, called a tilma, and he carried them to the bishop.
+    cues:
+      - { at: 0, go: roses, camera: up, juan-r: { head: up } }
+      - { at: But there, light: ledge.roses, juan-r: hands-up }
+      - { at: Juan Diego filled, juan-r: hold-out, holds: { roses: juan-r } }
+      - { at: and he carried, go: sign, camera: wide, juan-s: hold-out, zuma-s: stand }
+
+  - id: tilma-tap
+    say: >-
+      What's inside? Tap the tilma to open it!
+    ask:
+      tap: cloak.tilma
+      then: { light: cloak.show }
+      q: Tap the tilma to open it!
+      hint: 4
+      auto: 1.6
+      hold: 4.4
+      recap:
+        say: "What did Juan Diego carry in his tilma? Apples, fish, or roses?"
+        q: "What did Juan Diego carry in his tilma?"
+        choose:
+          - { text: "Apples", say: "Apples" }
+          - { text: "Fish", say: "fish" }
+          - { text: "Roses", say: "or roses" }
+        answer: 3
+        cues: [{ at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }]
+    cues:
+      - { at: 0, camera: tilma, ease: 3, zuma-s: think }
+
+  - id: show-4
+    say: >-
+      The roses fell to the floor! And there, on the tilma, was a picture of the Virgin Mary! The bishop and his helpers knelt down. Nobody had painted it! The pope calls it
+    cues:
+      - { at: 0, camera: tilma, juan-s: hands-up }
+      - { at: And there, juan-s: hold-out }
+      - { at: The bishop, camera: wide, ease: 3, zuma-s: kneel, friar-s: kneel }
+
+  - id: quote-4
+    say: "the blessed image of Our Lady imprinted on his tilma"
+    quote: { cite: "Pope Saint John Paul II", highlight: "on his tilma" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      And they built the church! You can still see the tilma in Mexico City today. So many people come to pray there! In 2002, the pope named Juan Diego a saint. And every year, we keep the feast of Our Lady of Guadalupe, on December twelfth.
+    cues:
+      - { at: 0, go: today, camera: wide }
+      - { at: So many, t-pr: pray-standing }
+
+  - id: true-q
+    say: "True or false? The picture on the tilma is the Virgin Mary."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn from Juan Diego? Which sentence goes on the board? God only helps kings. The Virgin Mary is our mother, too. Or, roses only grow in winter?
+    ask:
+      choose:
+        - { text: "God only helps kings.", say: "God only helps kings" }
+        - { text: "The Virgin Mary is our mother, too.", say: "The Virgin Mary is our mother, too" }
+        - { text: "Roses only grow in winter.", say: "roses only grow in winter" }
+      answer: 2
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: The Virgin, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, tell the Virgin Mary about something that worries you, and ask her to pray for you. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: ceg, label: "Catholic Encyclopedia: Shrine of Guadalupe", url: "https://www.newadvent.org/cathen/07043a.htm" }
+  - { id: jp, label: "Pope Saint John Paul II: homily for the canonization of Juan Diego, July 31, 2002", url: "https://www.vatican.va/content/john-paul-ii/en/homilies/2002/documents/hf_jp-ii_hom_20020731_canonization-mexico.html" }
+  - { id: pf, label: "Pope Francis: homily at the Basilica of Guadalupe, February 13, 2016 (the words of the Nican Mopohua)", url: "https://www.vatican.va/content/francesco/en/homilies/2016/documents/papa-francesco_20160213_omelia-messico-guadalupe.html" }
+
+claims:
+  - says: "On December 9, 1531, on the hill of Tepeyac, the Virgin Mary appeared to Juan Diego, a new Christian on his way to Mass."
+    in: [lead-1, quote-1, explain-1, who-q]
+    quotes:
+      - { from: ceg, cite: "Catholic Encyclopedia", text: "To a neophyte, fifty five years old, named Juan Diego" }
+      - { from: jp, cite: "Homily, July 31, 2002", text: "the Mother of the true God" }
+      - { from: jp, cite: "Homily, July 31, 2002", text: "whose mestizo face expresses her spiritual motherhood" }
+    note: "The sister and her class are made up, to tell the story. The war is the Spanish conquest of 1519 to 1521."
+  - says: "She sent him to Bishop Zumárraga to ask for a church; the bishop asked for a sign. God chose a humble man."
+    in: [lead-2, quote-2, explain-2, sign-q]
+    quotes:
+      - { from: ceg, cite: "Catholic Encyclopedia", text: "he finally bade him ask a sign of the lady" }
+      - { from: jp, cite: "Homily, July 31, 2002 (Sirach 3:20)", text: "he is glorified by the humble" }
+  - says: "Running for a priest for his dying uncle, Juan Diego took another way round the hill; she came down to him, and cured his uncle, whom she visited too."
+    in: [lead-3, quote-3, explain-3, teach, goodbye]
+    quotes:
+      - { from: ceg, cite: "Catholic Encyclopedia", text: "But the Blessed Virgin crossed down to meet him" }
+      - { from: ceg, cite: "Catholic Encyclopedia", text: "his uncle whom at that instant she cured, appearing to him also" }
+      - { from: pf, cite: "Nican Mopohua 119, in the homily of February 13, 2016", text: "Yet am I not here with you, who have the honour of being your mother?" }
+  - says: "She sent him up to gather roses out of season; before the bishop the roses fell and her image was on the tilma. The tilma is still honored in Mexico City. Juan Diego was canonized in 2002."
+    in: [lead-4, tilma-tap, show-4, quote-4, explain-4, true-q]
+    quotes:
+      - { from: ceg, cite: "Catholic Encyclopedia", text: "He knew it was neither the time nor the place for roses, but he went and found them" }
+      - { from: ceg, cite: "Catholic Encyclopedia", text: "As he unfolded his cloak the roses fell out, and he was startled to see the bishop and his attendants kneeling before him" }
+      - { from: jp, cite: "Homily, July 31, 2002", text: "the blessed image of Our Lady imprinted on his tilma" }
+    note: "Nobody had painted it is the tradition of the shrine, which the Church honors; she does not make anybody believe a private revelation (Catechism 67)."

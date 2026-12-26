@@ -1,0 +1,13 @@
+slug: history-missions-3d
+title: Missions and Reform (3D)
+# The 3D click-along lessons for "Missions and Reform", the third of the four era series of Church History (workshop/plan/videos.yml;
+# three/README.md). The host is Grandpa in his study, as in history-3d: his cast line, to copy word for word, is at the top of
+# three/kits/history.js, his voice is qwen:history. This era's guest is a mission sister in Mexico.
+style: kids
+# Its course in Watch & Sing (Approve and send to Angelio puts each lesson there).
+watch: missions-and-reform
+# On that shelf the lessons follow their numbers, whichever was sent first.
+watchOrder: number
+# Its name and emoji there (shown on the course's shelf card)
+watchTitle: Missions and Reform
+emoji: "⛵"

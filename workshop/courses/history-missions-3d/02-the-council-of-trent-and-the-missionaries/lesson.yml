@@ -1,0 +1,339 @@
+# Missions and Reform, lesson 2 (Dec 2026). Home base is Grandpa's study. It cuts away to the city of Trent, the council, Saint Charles's school in Milan, a ship on the ocean, the shore of India, a bay in Japan, an island near China, and heaven. Computer voices.
+title: "The Council of Trent and the Missionaries"
+slug: the-council-of-trent-and-the-missionaries
+status: draft
+course: history-missions-3d
+number: 2
+excerpt: >-
+  The Church made a new start, and Saint Francis Xavier sailed across the world to tell people about Jesus. For kids.
+watch_id: history-trent-and-missions-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, knights-friars-2, history-saints, whole-world, missions-mexico, missions-voyages]
+kicker: Missions and Reform · Lesson 2
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Xavier: Zayvier, Borromeo: Borromayo, "1517": fifteen seventeen, "1541": fifteen forty one, "1545": fifteen forty five, "1549": fifteen forty nine, "1552": fifteen fifty two }
+  cast:
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#17467a", "#3f8fc0", "#ffe2a0"]
+  lead: "The Council of Trent"
+  title: "and the Missionaries"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: voyage-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: saint-francis-xavier-idle, size: 1.75, pos: [0.62, -0.12, 0.1], face: -0.25, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+    - { kit: thumb-halo, v: 0.22, pos: [0.62, -0.12, 0.1], face: -0.1 }
+    - { kit: voyage-bell, scale: 1.7, pos: [-0.7, 0.0, 0.2], face: 0.2 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", dress: "#d8a03a", shoes: "#3a2a20" } }
+    s1: { body: child, figure: child-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#4f7ac0", shoes: "#3a2a20" } }
+    s2: { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", dress: "#b85a8a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Go to all nations" }
+  away:
+    trent:
+      set: trent-square
+      cast:
+        tb-1: { body: man, figure: bishop-choir-idle, mark: b1, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        tb-2: { body: man, figure: bishop-idle, mark: b2, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#c89060" } }
+        tb-3: { body: man, figure: bishop-choir-idle, mark: b3-in, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#a8703e" } }
+        tb-4: { body: man, figure: bishop-idle, mark: b4-in, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36" } }
+    council:
+      set: trent-council
+      cast:
+        legate: { body: man, figure: cardinal-idle, mark: speaker, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c" } }
+        cb-1: { body: man, figure: bishop-choir-idle, mark: s1, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a" } }
+        cb-2: { body: man, figure: bishop-choir-idle, mark: s2, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#c89060" } }
+        cb-3: { body: man, figure: bishop-idle, mark: s3, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c" } }
+        cb-4: { body: man, figure: bishop-choir-idle, mark: s4, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
+        cb-5: { body: man, figure: bishop-idle, mark: s5, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a" } }
+        cb-6: { body: man, figure: bishop-choir-idle, mark: s6, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#c89060" } }
+        cb-7: { body: man, figure: bishop-choir-idle, mark: s7, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+        cb-8: { body: man, figure: bishop-idle, mark: s8, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a" } }
+    school:
+      set: milan-school
+      cast:
+        charles: { body: man, figure: cardinal-choir-idle, mark: charles, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a" } }
+        m-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#c85a4a", shoes: "#3a2a20" } }
+        m-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#4f8a9a", shoes: "#3a2a20" } }
+        m-3: { body: child, figure: child-idle, mark: k3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", shirt: "#d8a83a", shoes: "#3a2a20" } }
+        m-4: { body: man, figure: priest-cassock-idle, mark: t1, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060" } }
+    ship:
+      set: xavier-ship
+      cast:
+        francis-s: { body: man-beard, figure: saint-francis-xavier-idle, mark: francis, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        sail-1: { body: man, figure: man-idle, mark: m1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#a8703e", shirt: "#c8d4dc", belt: "#8e2a34", shoes: "#5a4030" } }
+        sail-2: { body: man-beard, figure: man-beard-idle, mark: m3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", shirt: "#4f8a9a", belt: "#5a3020", shoes: "#5a4030" } }
+    india:
+      set: goa-shore
+      cast:
+        francis-i: { body: man-beard, figure: saint-francis-xavier-idle, mark: francis, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        in-1: { body: child, figure: child-idle, mark: c1-in, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", shirt: "#e0b040", shoes: "#3a2a20" } }
+        in-2: { body: child-girl, figure: child-girl-idle, mark: c3-in, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#d85a7a", shoes: "#3a2a20" } }
+        in-3: { body: child, figure: child-idle, mark: c5-in, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#5a9a6a", shoes: "#3a2a20" } }
+        in-4: { body: child-girl, figure: child-girl-idle, mark: c4-in, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", dress: "#e8883a", shoes: "#3a2a20" } }
+      props:
+        bell: { kit: street-bell, mark: bell }
+    japan:
+      set: kagoshima
+      cast:
+        francis-j: { body: man-beard, figure: saint-francis-xavier-idle, mark: francis, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        ja-1: { body: man, figure: japan-man-idle, mark: j1, recolor: { "#2f4a7a": "#2f4a7a" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#e0b48c" } }
+        ja-2: { body: man, figure: japan-woman-idle, mark: j2, recolor: { "#c85a72": "#c85a72" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#f0c69a" } }
+        ja-3: { body: man, figure: japan-man-idle, mark: j3, recolor: { "#2f4a7a": "#5a7a4a" }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#e0b48c" } }
+        ja-4: { body: man, figure: japan-woman-idle, mark: j5, recolor: { "#c85a72": "#8a6ac0" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#f0c69a" } }
+    island:
+      set: sancian-shore
+      cast:
+        francis-c: { body: man-beard, figure: saint-francis-xavier-idle, mark: francis, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        friend-c: { body: man, figure: japan-man-idle, mark: friend, recolor: { "#2f4a7a": "#8a5a34" }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#e0b48c" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        francis-h: { body: man-beard, figure: saint-francis-xavier-idle, mark: martyr, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        charles-h: { body: man, figure: cardinal-choir-idle, mark: h1, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a" } }
+        juan-h: { body: man, figure: saint-juan-diego-idle, mark: h3, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Today we talk about a hard time, and some brave helpers. About five hundred years ago, some leaders of the Church loved money more than God. In 1517, a monk named Martin Luther said that this was wrong. But soon, people were arguing about the faith, too. And many Christians left the Catholic Church. It was so sad! So the pope called the bishops together, in a city called Trent. They knew that the Church is
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Today we, camera: talk, grandpa: stand, kid: stand }
+      - { at: In 1517, grandpa: hold-out }
+      - { at: And many, grandpa: stand, kid: { eyes: sad } }
+      - { at: So the pope, go: trent, camera: wide, kid: { eyes: normal }, tb-3: { walk: b3, speed: 1.3 }, tb-4: { walk: b4, speed: 1.0 } }
+      - { at: They knew, tb-1: hands-back }
+
+  - id: quote-1
+    say: "at once holy and always in need of purification"
+    quote: { cite: "Catechism of the Catholic Church 827", highlight: "always in need of purification" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      The Church is holy, because Jesus is holy. But the people in it need to say sorry, and start again.
+    cues:
+      - { at: 0, camera: wide, ease: 4 }
+      - { at: But the people, tb-2: hold-out, tb-3: hands-back }
+
+  - id: why-q
+    say: "Why did the bishops come to Trent? To help the Church, to build a boat, or to pick grapes?"
+    ask:
+      choose:
+        - { text: "To help the Church", say: "To help the Church" }
+        - { text: "To build a boat", say: "to build a boat" }
+        - { text: "To pick grapes", say: "to pick grapes" }
+      answer: 1
+      recap: { say: "Why did the bishops come to Trent? To help the Church, to build a boat, or to pick grapes?", q: "Why did the bishops come to Trent?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      To help the Church! The Council of Trent opened in 1545. With some long breaks, it took eighteen years! The bishops prayed, and they talked, and they taught what the Church had always believed. In Holy Communion, do we get just bread? No! They wrote,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: The Council of, go: council, camera: wide, legate: hold-out }
+      - { at: The bishops, cb-1: hands-back, cb-4: hands-back }
+      - { at: and they talked, legate: stand, cb-2: hold-out }
+      - { at: In Holy, legate: hold-out, cb-2: stand }
+      - { at: They wrote, legate: point }
+
+  - id: quote-2
+    say: "Christ our Redeemer said that it was truly his body"
+    quote: { cite: "The Council of Trent, 1551", highlight: "truly his body" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      It's really Jesus! The council also wanted good schools for priests. So Saint Charles Borromeo opened one. We call it a seminary. And he made sure that children could learn about Jesus, too!
+    cues:
+      - { at: 0, camera: wide, ease: 4, legate: stand }
+      - { at: So Saint, go: school, camera: wide, charles: hold-out }
+      - { at: And he made, charles: point, m-1: hands-back, m-2: hands-up }
+
+  - id: school-q
+    say: "What do we call a school for priests? A bakery, a castle, or a seminary?"
+    ask:
+      choose:
+        - { text: "A bakery", say: "A bakery" }
+        - { text: "A castle", say: "a castle" }
+        - { text: "A seminary", say: "a seminary" }
+      answer: 3
+      recap: { say: "What do we call a school for priests? A bakery, a castle, or a seminary?", q: "What do we call a school for priests?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-3
+    say: >-
+      A seminary! And God was already sending helpers far away. In 1541, a priest named Francis Xavier got on a ship. He sailed for more than a year, all the way to India! Why did he go so far? Because Jesus told his apostles,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: In 1541, go: ship, camera: wide, francis-s: hands-back }
+      - { at: He sailed, sail-1: hands-back }
+      - { at: all the way, francis-s: point }
+      - { at: Because Jesus, francis-s: pray-standing }
+
+  - id: quote-3
+    say: "Go therefore and make disciples of all nations"
+    voices: { "Go therefore": jesus }
+    quote: { cite: "Matthew 28:19", highlight: "all nations" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: bell-tap
+    say: >-
+      In India, Francis walked through the streets with a little bell, to call the children. Tap the bell to help him!
+    ask:
+      tap: bell.bell
+      then: { light: bell.ring }
+      sound: bell
+      q: Tap the bell to call the children!
+      hint: 4
+      auto: 1.6
+      hold: 3
+      recap:
+        say: "How did Francis Xavier call the children? With a drum, with a bell, or with a whistle?"
+        q: "How did Francis Xavier call the children?"
+        choose:
+          - { text: "With a drum", say: "With a drum" }
+          - { text: "With a bell", say: "with a bell" }
+          - { text: "With a whistle", say: "with a whistle" }
+        answer: 2
+        cues: [{ at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }]
+    cues:
+      - { at: 0, go: india, camera: wide, francis-i: hold-out }
+
+  - id: lead-4
+    say: >-
+      Here they come! And Francis taught them about Jesus. Then, in 1549, he sailed to Japan. He learned to speak Japanese, so that he could tell the people about Jesus. He wanted to go to China, too! But on a little island near China, he got very sick, and he died, in 1552. Why did he give his whole life? Saint Paul wrote,
+    cues:
+      - { at: 0, camera: wide, francis-i: hold-out, in-1: { walk: c1, speed: 2.3 }, in-2: { walk: c3, speed: 2.1 }, in-3: { walk: c5, speed: 2.3 }, in-4: { walk: c4, speed: 2.0 } }
+      - { at: Then in 1549, go: japan, camera: wide, francis-j: hold-out, ja-3: hands-back }
+      - { at: so that he, ja-1: hands-back, francis-j: point }
+      - { at: He wanted, go: island, camera: wide, francis-c: point }
+      - { at: But on a, francis-c: { pose: pray-standing, sick: true } }
+      - { at: Why did, friend-c: { head: down } }
+
+  - id: quote-4
+    say: "the love of Christ urges us on."
+    quote: { cite: "2 Corinthians 5:14", highlight: "the love of Christ" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Now Francis Xavier is with Jesus in heaven! And missionaries still go all over the world. You can be one, too, right where you live!
+    cues:
+      - { at: 0, go: heaven, camera: wide, jesus-h: bless }
+      - { at: And missionaries, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: You can, grandpa: point, kid: hands-up }
+
+  - id: true-q
+    say: "True or false? Francis Xavier stayed home his whole life."
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+    cues:
+      - { at: 0, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn about the Church? Which sentence goes on the board? The Church never needs help. Only priests can talk about Jesus. Or, jesus sends us to everybody?
+    ask:
+      choose:
+        - { text: "The Church never needs help.", say: "The Church never needs help" }
+        - { text: "Only priests can talk about Jesus.", say: "Only priests can talk about Jesus" }
+        - { text: "Jesus sends us to everybody.", say: "jesus sends us to everybody" }
+      answer: 3
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: Only priests, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, tell somebody one good thing about Jesus. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: cet, label: "Catholic Encyclopedia: Council of Trent", url: "https://www.newadvent.org/cathen/15030c.htm" }
+  - { id: ceb, label: "Catholic Encyclopedia: Saint Charles Borromeo", url: "https://www.newadvent.org/cathen/03619a.htm" }
+  - { id: cex, label: "Catholic Encyclopedia: Saint Francis Xavier", url: "https://www.newadvent.org/cathen/06233b.htm" }
+  - { id: cch, label: "Catechism of the Catholic Church 827 (the Church is holy)", url: "https://www.vatican.va/archive/ENG0015/__P29.HTM" }
+  - { id: cce, label: "Catechism of the Catholic Church 1376 (the Council of Trent on the Eucharist)", url: "https://www.vatican.va/archive/ENG0015/__P41.HTM" }
+  - { id: ccm, label: "Catechism of the Catholic Church 849 and 851 (mission)", url: "https://www.vatican.va/archive/ENG0015/__P29.HTM" }
+
+claims:
+  - says: "After Luther's protest of 1517 many Christians left the Catholic Church; the pope called a council at Trent. The Church is holy, and her members always need to be made clean."
+    in: [lead-1, quote-1, explain-1, why-q]
+    quotes:
+      - { from: cet, cite: "Catholic Encyclopedia", text: "The nineteenth ecumenical council opened at Trent on 13 December, 1545, and closed there on 4 December, 1563" }
+      - { from: cch, cite: "Catechism 827", text: "at once holy and always in need of purification" }
+    note: "Said kindly: there was real wrong to put right, and the quarrel hurt everybody (Catechism 817)."
+  - says: "The council taught that the Eucharist is truly the body of Christ, and asked for schools for priests; Saint Charles Borromeo opened a seminary and had children taught the faith."
+    in: [lead-2, quote-2, explain-2, school-q]
+    quotes:
+      - { from: cce, cite: "Catechism 1376", text: "Christ our Redeemer said that it was truly his body" }
+      - { from: cet, cite: "Catholic Encyclopedia", text: "the education of young clerics (seminarists)" }
+      - { from: ceb, cite: "Catholic Encyclopedia", text: "the beginning of what is now known as the Sunday school" }
+  - says: "Saint Francis Xavier sailed in 1541 and reached Goa in India in 1542. He rang a little bell in the streets to call the children."
+    in: [lead-3, quote-3, bell-tap]
+    quotes:
+      - { from: cex, cite: "Catholic Encyclopedia", text: "He would go through the streets ringing a little bell and inviting the children to hear the word of God" }
+      - { from: ccm, cite: "Catechism 849 (Matthew 28:19)", text: "Go therefore and make disciples of all nations" }
+  - says: "He landed at Kagoshima in 1549, learned Japanese, and died on the island of Sancian near China in December 1552."
+    in: [lead-4, quote-4, explain-4, true-q, teach, goodbye]
+    quotes:
+      - { from: cex, cite: "Catholic Encyclopedia", text: "They landed at the city of Kagoshima in Japan, 15 Aug., 1549" }
+      - { from: cex, cite: "Catholic Encyclopedia", text: "died on the Island of Sancian near the coast of China, 2 December, 1552" }
+      - { from: ccm, cite: "Catechism 851 (2 Corinthians 5:14)", text: "the love of Christ urges us on" }
