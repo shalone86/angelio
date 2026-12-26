@@ -14,6 +14,7 @@ voice:
   speed: 0.9
   respell: { Aquinas: Uhkwynus, Summa: Sooma }
   cast:
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
     thomas: { speaker: "qwen:saint-thomas", speed: 0.92 }
     albert: { speaker: "qwen:saint-john-old", speed: 0.92 }
 music:
@@ -226,6 +227,7 @@ sections:
   - id: lead-4
     say: >-
       Now he can see! Thomas loved Jesus in the Eucharist. He wrote songs about him, and we still sing them today! Once, Thomas was praying in front of a cross. And he heard the voice of Jesus. You have written well of me, Thomas. What reward will you have? Thomas could ask for anything! And he said,
+    voices: { "You have written well of me": jesus, "What reward will you have": jesus }
     cues:
       - { at: 0, camera: desk, helper: hands-up }
       - { at: Thomas loved, go: today, camera: wide }

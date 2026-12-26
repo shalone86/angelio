@@ -16,6 +16,7 @@ voice:
   cast:
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
     dominic: { speaker: "qwen:saint-james", speed: 0.92 }
+    francis: { speaker: "qwen:saint-lawrence", speed: 0.92 }
 music:
   song: holy-god
   volume: 0.08
@@ -179,6 +180,7 @@ sections:
 
   - id: quote-2
     say: "May you be praised, O Lord, in all your creatures"
+    voices: { "May you be praised": francis }
     quote: { cite: "Saint Francis, in the Catechism 344", highlight: "all your creatures" }
     cues:
       - { at: 0, card: quote }
