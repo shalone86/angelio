@@ -37,6 +37,8 @@
     .mk { color: #c2410c; background: #fff1e6; border-radius: 6px; padding: 0 4px; }
     [hidden] { display: none !important; }
     @media (max-width: 520px) { .snd { grid-template-columns: 1fr; } .snd .btns { justify-content: start; } }
+    #kinds { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (min-width: 640px) { #kinds { grid-template-columns: repeat(4, 1fr); } }
   </style>
 </head>
 <body>
@@ -69,9 +71,13 @@
         is trimmed for you, and the volume is evened out. Not happy? Record it again.</p>
       <div class="who" id="kinds">
         <button data-kind="sounds">🔤 Sounds <span class="muted">(Letter Lane, Read Aloud)</span></button>
+        <button data-kind="names">🔠 Letter names <span class="muted">(spelling a word)</span></button>
         <button data-kind="lines">💬 Lines <span class="muted">(every game)</span></button>
         <button data-kind="soundouts">🐢 Sound-outs <span class="muted">(syllables)</span></button>
       </div>
+      <p class="tip" id="namesTip" hidden><b>Letter names</b> are what you say when you spell a word: for <b>B</b> say “bee”, not “buh”. Say each one short and
+        even, as if you were spelling b, a, g. The games spell a word in your voice once you have recorded every letter in it. A, E, I, O, U and R
+        already use your sounds “ay”, “ee”, “eye”, “oh”, “yoo” and “ar”, so you only need the rest; record those six too if you like.</p>
       <p class="tip" id="linesTip" hidden><b>Lines</b> are the sentences the games say: the "How it works" cards, "Great job!", "Try again!" and the
         finish screen. Read each one like you're talking to your child, at an easy pace. Where a word is <b class="mk">in color</b>, say that
         <b>sound</b> (just the sound, like in the Sounds list). Press <b>⏺ Record</b>, read it, then <b>⏹ Stop</b>. A little each day adds up:
@@ -95,16 +101,20 @@
   let clips = { f: {}, m: {} };
   let who = (() => { try { return localStorage.getItem("angelio:recorder-who") === "m" ? "m" : "f"; } catch { return "f"; } })();
   let soundGroups = [], lineGroups = [];
-  const KINDS = ["sounds", "lines", "soundouts"];
+  const KINDS = ["sounds", "names", "lines", "soundouts"];
   let kind = (() => {
     const asked = new URLSearchParams(location.search).get("kind"); // the Studio's "Record voices" link opens Sound-outs
     if (KINDS.includes(asked)) return asked;
     try { const k = localStorage.getItem("angelio:recorder-kind"); return KINDS.includes(k) ? k : "sounds"; } catch { return "sounds"; }
   })();
   let soundOutGroups = [];
-  const tabOf = { sounds: 0, lines: 0, soundouts: 0 };
+  const tabOf = { sounds: 0, names: 0, lines: 0, soundouts: 0 };
   const keyOf = (x) => x.id ?? x.sound;
   const player = new Audio();
+  // Letter names, saved as "name-b". Six sound just like a sound they may have recorded already (NAME_ALSO in kit/tts.js is the same list).
+  const NAME_ALSO = { a: "ay", e: "ee", i: "eye", o: "oh", r: "ar", u: "yoo" };
+  const NAME_SAID = Object.fromEntries("ay bee see dee ee eff jee aitch eye jay kay ell em en oh pee cue ar ess tee yoo vee double-you ex why zee".split(" ").map((s, i) => ["abcdefghijklmnopqrstuvwxyz"[i], s]));
+  const nameGroups = [{ name: "A to Z", items: Object.entries(NAME_SAID).map(([l, says]) => ({ id: `name-${l}`, letter: l.toUpperCase(), says, also: NAME_ALSO[l] })) }];
 
   // ── which sounds the reading apps say (from their own word lists) ──
   async function soundList() {
@@ -239,19 +249,31 @@
 
   const lineHtml = (t) => esc(t).replace(/\{\{([^}]+)\}\}/g, '<b class="mk">$1</b>');
   function render() {
-    const groups = kind === "lines" ? lineGroups : kind === "soundouts" ? soundOutGroups : soundGroups, tab = Math.min(tabOf[kind], Math.max(0, groups.length - 1));
+    const groups = kind === "names" ? nameGroups : kind === "lines" ? lineGroups : kind === "soundouts" ? soundOutGroups : soundGroups, tab = Math.min(tabOf[kind], Math.max(0, groups.length - 1));
     const all = groups.flatMap((g) => g.items);
-    const has = (x) => mine()[keyOf(x)] != null;
-    const what = kind === "lines" ? "lines" : kind === "soundouts" ? "sound-outs" : "sounds";
+    const hasIn = (set, x) => clips[set]?.[keyOf(x)] != null || (x.also != null && clips[set]?.[x.also] != null), has = (x) => hasIn(who, x);
+    const own = (x) => mine()[keyOf(x)] != null;
+    const what = kind === "names" ? "letter names" : kind === "lines" ? "lines" : kind === "soundouts" ? "sound-outs" : "sounds";
     document.querySelectorAll("[data-who]").forEach((b) => b.classList.toggle("on", b.dataset.who === who));
     document.querySelectorAll("[data-kind]").forEach((b) => b.classList.toggle("on", b.dataset.kind === kind));
     $("#linesTip").hidden = kind !== "lines";
     $("#soundoutsTip").hidden = kind !== "soundouts";
+    $("#namesTip").hidden = kind !== "names";
     $("#soundsTip").hidden = kind !== "sounds";
-    document.querySelectorAll("[data-n]").forEach((n) => { n.textContent = `${all.filter((x) => clips[n.dataset.n]?.[keyOf(x)] != null).length}/${all.length}`; });
+    document.querySelectorAll("[data-n]").forEach((n) => { n.textContent = `${all.filter((x) => hasIn(n.dataset.n, x)).length}/${all.length}`; });
     $("#count").textContent = `${who === "m" ? "Dad" : "Mom"}: ${all.filter(has).length} of ${all.length} ${what} recorded.`;
     $("#tabs").innerHTML = groups.map((g, i) => `<button class="${i === tab ? "on" : ""}" data-tab="${i}">${esc(g.name)} (${g.items.filter(has).length}/${g.items.length})</button>`).join("");
-    $("#list").innerHTML = (groups[tab]?.items ?? []).map((x) => kind === "soundouts" ? `
+    $("#list").innerHTML = (groups[tab]?.items ?? []).map((x) => kind === "names" ? `
+      <div class="snd">
+        <div><div class="name">${x.letter} ${has(x) ? '<span class="ok">✓ done</span>' : ""}</div>
+          <div class="muted">say “${x.says}”${!own(x) && has(x) ? ` · uses your sound “${x.also}”` : ""}</div></div>
+        <div class="btns">
+          <button class="ghost" data-robot="${x.letter}" title="How the robot says it">🤖</button>
+          <button class="rec" data-rec="${x.id}">⏺ Record</button>
+          <button class="ghost" data-mine="${own(x) ? x.id : x.also ?? x.id}" ${has(x) ? "" : "disabled"}>▶ Yours</button>
+          <button class="ghost" data-del="${x.id}" ${own(x) ? "" : "disabled"} title="Delete (go back to ${x.also ? "your sound" : "the robot"})">🗑</button>
+        </div>
+      </div>` : kind === "soundouts" ? `
       <div class="snd">
         <div><div class="name">${esc(x.text)} ${has(x) ? '<span class="ok">✓ done</span>' : ""}</div>
           <div class="muted"><b>${esc(x.word)}</b>${x.says ? ` · <i>sounds like</i> ${esc(x.says)}` : ""} · ${esc(x.where)}</div></div>
