@@ -153,7 +153,7 @@ sections:
   # 3. The hard jobs
   - id: lead-3
     say: >-
-      In a cave! Theodosius worked hard. He carried the water. He chopped the wood. He ground the grain, to make flour for the bread. He even did the other monks' jobs for them! Then, in the year 1057, the monks chose Theodosius to be their leader. Now he was important! So did he stop doing the hard jobs? No! He still carried, and he chopped, and he helped. And his clothes were so old and patched that he looked like a beggar.
+      In a cave! Theodosius worked hard. He carried the water. He chopped the wood. He ground the grain, to make flour for the bread. He even did the other monks' jobs for them! Then, in the year 1057, the monks chose Theodosius to be their leader. Now he was important! So did he stop doing the hard jobs? No! He still carried, and he chopped, and he helped. And he wore old, patched clothes, just like a beggar.
     cues:
       - { at: 0, go: yard, camera: wide, m-4: hands-back, m-5: stand }
       - { at: He carried the, holds: { bucket: theo-w }, theo-w: hold-low }
@@ -163,7 +163,7 @@ sections:
       - { at: the monks chose, camera: near, holds: { sack: none }, theo-w: { walk: talk, speed: 1.0 } }
       - { at: So did he, theo-w: stand }
       - { at: No He still, camera: wide, holds: { bucket: theo-w }, theo-w: hold-low }
-      - { at: And his clothes, camera: near }
+      - { at: And he wore, camera: near }
 
   - id: jobs-q
     say: "What did Theodosius do, even when he was the leader? He slept all day, the hard jobs, or he sailed far away?"

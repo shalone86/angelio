@@ -49,7 +49,7 @@ stage:
         sis-1: { body: woman, figure: woman-veil-idle, mark: s1, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#d8d0c0", belt: "#3a2a20", shoes: "#3a2a20" } }
         sis-2: { body: woman, figure: woman-veil-idle, mark: s2, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", dress: "#c8d0c0", belt: "#3a2a20", shoes: "#3a2a20" } }
         sis-3: { body: woman, figure: woman-veil-idle, mark: s3, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", dress: "#d8c8a8", belt: "#3a2a20", shoes: "#3a2a20" } }
-        monk-1: { body: man, figure: monk-brown-idle, mark: s4, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        monk-1: { body: man, figure: monk-brown-idle, tonsure: crown, mark: s4, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
         boy-o: { body: child, figure: child-idle, mark: s5, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#5a7a9a", shoes: "#5a3b26" } }
         girl-o: { body: child-girl, figure: child-girl-idle, mark: s6, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c8603a", shoes: "#5a3b26" } }
     chief:

@@ -33,7 +33,7 @@ thumb:
 stage:
   set: assisi-square
   cast:
-    francis: { body: man, figure: saint-francis-idle, mark: francis, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+    francis: { body: man, figure: saint-francis-idle, tonsure: crown, mark: francis, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
     clare: { body: woman, figure: woman-idle, mark: clare, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#c89a4a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a3a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
     t-1: { body: man, figure: man-idle, mark: c1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", shirt: "#5a7a4a", belt: "#4a3020", shoes: "#5a4030" } }
     t-2: { body: woman, figure: woman-veil-idle, mark: c2, recolor: { "#f4efe6": "#e8c878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", dress: "#3f6a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
@@ -45,9 +45,9 @@ stage:
       cast:
         clare-r: { body: woman, figure: woman-idle, mark: clare-in, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#c89a4a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a3a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         clare-n: { body: woman, figure: nun-brown-idle, head: false, mark: clare, hidden: true, instant: true, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
-        francis-w: { body: man, figure: saint-francis-idle, mark: francis, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
-        friar-1: { body: man, figure: monk-brown-idle, mark: f1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
-        friar-2: { body: man, figure: monk-brown-idle, mark: f2, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        francis-w: { body: man, figure: saint-francis-idle, tonsure: crown, mark: francis, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+        friar-1: { body: man, figure: monk-brown-idle, tonsure: crown, mark: f1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        friar-2: { body: man, figure: monk-brown-idle, tonsure: crown, mark: f2, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
     garden:
       set: damiano-garden
       cast:
@@ -76,7 +76,7 @@ stage:
         clare-h: { body: woman, figure: nun-brown-idle, head: false, mark: martyr, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
-        francis-h: { body: man, figure: saint-francis-idle, mark: h1, pose: pray-standing, halo: add, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+        francis-h: { body: man, figure: saint-francis-idle, tonsure: crown, mark: h1, pose: pray-standing, halo: add, recolor: { "#3b82f6": none, "#60a5fa": none }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
         agnes-h: { body: woman, figure: nun-brown-idle, mark: h3, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
     today:
       set: clare-today

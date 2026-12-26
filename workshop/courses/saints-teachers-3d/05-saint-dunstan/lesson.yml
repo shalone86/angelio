@@ -34,13 +34,13 @@ thumb:
 stage:
   set: dunstan-cell
   cast:
-    dunstan: { body: man, figure: monk-brown-idle, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+    dunstan: { body: man, figure: monk-brown-idle, tonsure: crown, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
   away:
     court:
       set: edmund-hall
       cast:
         edmund: { body: man-beard, figure: king-david-staff-idle, mark: king, look: { hair: "#a8743a", eyes: "#2a1a10", skin: "#f0c69a" } }
-        dunstan-c: { body: man, figure: monk-brown-idle, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        dunstan-c: { body: man, figure: monk-brown-idle, tonsure: crown, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
         lord-1: { body: man-beard, figure: man-beard-idle, mark: l1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a4a7a", belt: "#4a3020", shoes: "#5a4030" } }
         lord-2: { body: man, figure: man-idle, mark: l2, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f6a5a", belt: "#4a3020", shoes: "#5a4030" } }
     cliff:
@@ -52,19 +52,19 @@ stage:
     school:
       set: dunstan-school
       cast:
-        dunstan-s: { body: man, figure: monk-brown-idle, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
-        dunstan-old: { body: man, figure: monk-brown-idle, mark: dunstan, hidden: true, instant: true, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#c8c2b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        dunstan-s: { body: man, figure: monk-brown-idle, tonsure: crown, mark: dunstan, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        dunstan-old: { body: man, figure: monk-brown-idle, tonsure: crown, mark: dunstan, hidden: true, instant: true, recolor: { "#4a2c1a": "#2e2e36" }, look: { hair: "#c8c2b4", eyes: "#2a1a10", skin: "#f0c69a" } }
         b-1: { body: child, figure: child-idle, mark: b1, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c86a34", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#5a7a9a", shoes: "#5a3b26" } }
         b-2: { body: child, figure: child-idle, mark: b2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#7a8a4a", shoes: "#5a3b26" } }
         b-3: { body: child, figure: child-idle, mark: b3, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#a85a3a", shoes: "#5a3b26" } }
         b-4: { body: child, figure: child-idle, mark: b4, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#6a5a8a", shoes: "#5a3b26" } }
-        m-1: { body: man, figure: monk-brown-idle, mark: m1, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
+        m-1: { body: man, figure: monk-brown-idle, tonsure: crown, mark: m1, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a" } }
     crowning:
       set: king-crowning
       cast:
         dunstan-k: { body: man, figure: saint-dunstan-idle, mark: dunstan, recolor: { "#ffd75e": none }, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#f0c69a" } }
         edgar: { body: man-beard, figure: king-david-staff-idle, mark: king, crown: none, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
-        m-2: { body: man, figure: monk-brown-idle, mark: w1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0" } }
+        m-2: { body: man, figure: monk-brown-idle, tonsure: crown, mark: w1, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e8c0a0" } }
         lady-k: { body: woman, figure: woman-veil-idle, mark: w2, recolor: { "#f4efe6": "#6a8a5a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#a84a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
         lord-k: { body: man-beard, figure: man-beard-idle, mark: w3, look: { hair: "#a8502a", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#3f6a8a", belt: "#4a3020", shoes: "#5a4030" } }
         old-k: { body: old-man, figure: old-man-idle, mark: w4, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a5a3a", belt: "#4a3020", shoes: "#5a4030" } }

@@ -2303,8 +2303,8 @@
    "dur": 13.224
   },
   "lead-1": {
-   "text": "Long ago, around the year 220, in the city of Rome, there lived a young woman named Cecilia. Her family was rich and important. An old story says that Cecilia had loved Jesus ever since she was little. She promised her whole heart to him!",
-   "key": "qwen:women-saints|0.95|Long ago, around the year 220, in the city of Rome, there lived a young woman named Cecilia. Her family was rich and important. An old story says that Cecilia had loved Jesus ever since she was little. She promised her whole heart to him!|{\"220\": \"two twenty\"}",
+   "text": "Long ago, around the year 220, in the city of Rome, there lived a young woman named Cecilia. Her family was rich and important. An old story says that Cecilia had loved Jesus ever since she was little. She promised him her whole heart!",
+   "key": "qwen:women-saints|0.95|Long ago, around the year 220, in the city of Rome, there lived a young woman named Cecilia. Her family was rich and important. An old story says that Cecilia had loved Jesus ever since she was little. She promised him her whole heart!|{\"220\": \"two twenty\"}",
    "words": [
     [
      0.666,
@@ -2497,42 +2497,37 @@
      "little."
     ],
     [
-     16.187,
-     16.359,
+     16.157,
+     16.314,
      "She"
     ],
     [
-     16.37,
-     16.873,
+     16.324,
+     16.781,
      "promised"
     ],
     [
-     16.905,
-     17.078,
+     16.81,
+     17.027,
+     "him"
+    ],
+    [
+     17.041,
+     17.197,
      "her"
     ],
     [
-     17.089,
-     17.393,
+     17.207,
+     17.484,
      "whole"
     ],
     [
-     17.412,
-     17.717,
-     "heart"
-    ],
-    [
-     17.736,
-     17.908,
-     "to"
-    ],
-    [
-     17.919,
-     18.158,
-     "him!"
+     17.502,
+     17.779,
+     "heart!"
     ]
    ],
-   "dur": 18.697
+   "dur": 18.108
   }
  }
 }

@@ -2103,8 +2103,8 @@
    "dur": 15.204
   },
   "lead-1": {
-   "text": "Long ago, around the year 1210, there was a little princess named Elizabeth. Her father was the king of Hungary. When she was only four years old, Elizabeth went on a long, long trip, with knights to keep her safe. She came to live in a great castle, far away from her home. One day, when she grew up, she would marry the prince who lived there. His name was Ludwig. And he became her very good friend.",
-   "key": "qwen:women-saints|0.95|Long ago, around the year 1210, there was a little princess named Elizabeth. Her father was the king of Hungary. When she was only four years old, Elizabeth went on a long, long trip, with knights to keep her safe. She came to live in a great castle, far away from her home. One day, when she grew up, she would marry the prince who lived there. His name was Ludwig. And he became her very good friend.|{\"1210\": \"twelve ten\"}",
+   "text": "Long ago, around the year 1210, there was a little princess named Elizabeth. Her father was the king of Hungary. When she was only four years old, Elizabeth went on a long, long trip, with knights to keep her safe. She came to live in a great castle, far away in another land. One day, when she grew up, she would marry the prince who lived there. His name was Ludwig. And he became her good friend.",
+   "key": "qwen:women-saints|0.95|Long ago, around the year 1210, there was a little princess named Elizabeth. Her father was the king of Hungary. When she was only four years old, Elizabeth went on a long, long trip, with knights to keep her safe. She came to live in a great castle, far away in another land. One day, when she grew up, she would marry the prince who lived there. His name was Ludwig. And he became her good friend.|{\"1210\": \"twelve ten\"}",
    "words": [
     [
      0.629,
@@ -2307,201 +2307,196 @@
      "safe."
     ],
     [
-     16.524,
-     16.686,
+     16.768,
+     16.916,
      "She"
     ],
     [
-     16.697,
-     16.983,
+     16.925,
+     17.186,
      "came"
     ],
     [
-     17.002,
-     17.164,
+     17.203,
+     17.351,
      "to"
     ],
     [
-     17.174,
-     17.461,
+     17.36,
+     17.621,
      "live"
     ],
     [
-     17.479,
-     17.641,
+     17.638,
+     17.786,
      "in"
     ],
     [
-     17.652,
-     17.814,
+     17.795,
+     17.943,
      "a"
     ],
     [
-     17.824,
-     18.173,
+     17.952,
+     18.27,
      "great"
     ],
     [
-     18.196,
-     18.545,
+     18.29,
+     18.608,
      "castle,"
     ],
     [
-     18.963,
-     19.191,
+     19.285,
+     19.516,
      "far"
     ],
     [
-     19.205,
-     19.497,
+     19.531,
+     19.827,
      "away"
     ],
     [
-     19.516,
-     19.807,
-     "from"
+     19.846,
+     20.013,
+     "in"
     ],
     [
-     19.826,
-     19.991,
-     "her"
+     20.024,
+     20.384,
+     "another"
     ],
     [
-     20.001,
-     20.293,
-     "home."
+     20.407,
+     20.703,
+     "land."
     ],
     [
-     21.316,
-     22.054,
+     21.737,
+     22.475,
      "One"
     ],
     [
-     22.102,
-     22.84,
+     22.523,
+     23.261,
      "day,"
     ],
     [
-     23.26,
-     23.542,
+     23.681,
+     23.963,
      "when"
     ],
     [
-     23.56,
-     23.764,
+     23.981,
+     24.185,
      "she"
     ],
     [
-     23.777,
-     24.06,
+     24.198,
+     24.481,
      "grew"
     ],
     [
-     24.078,
-     24.282,
+     24.499,
+     24.703,
      "up,"
     ],
     [
-     24.487,
-     24.571,
+     24.908,
+     24.992,
      "she"
     ],
     [
-     24.577,
-     24.693,
+     24.998,
+     25.114,
      "would"
     ],
     [
-     24.701,
-     24.85,
+     25.122,
+     25.271,
      "marry"
     ],
     [
-     24.859,
-     24.943,
+     25.28,
+     25.364,
      "the"
     ],
     [
-     24.949,
-     25.13,
+     25.37,
+     25.551,
      "prince"
     ],
     [
-     25.141,
-     25.225,
+     25.562,
+     25.646,
      "who"
     ],
     [
-     25.231,
-     25.38,
+     25.652,
+     25.801,
      "lived"
     ],
     [
-     25.389,
-     25.506,
+     25.81,
+     25.927,
      "there."
     ],
     [
-     26.548,
-     26.757,
+     26.969,
+     27.178,
      "His"
     ],
     [
-     26.771,
-     27.039,
+     27.192,
+     27.46,
      "name"
     ],
     [
-     27.056,
-     27.266,
+     27.477,
+     27.687,
      "was"
     ],
     [
-     27.279,
-     27.664,
+     27.7,
+     28.085,
      "Ludwig."
     ],
     [
-     29.063,
-     29.266,
+     29.365,
+     29.593,
      "And"
     ],
     [
-     29.279,
-     29.425,
+     29.607,
+     29.771,
      "he"
     ],
     [
-     29.434,
-     29.806,
+     29.782,
+     30.199,
      "became"
     ],
     [
-     29.83,
-     29.976,
+     30.226,
+     30.39,
      "her"
     ],
     [
-     29.986,
-     30.245,
-     "very"
-    ],
-    [
-     30.261,
-     30.464,
+     30.4,
+     30.628,
      "good"
     ],
     [
-     30.477,
-     30.792,
+     30.642,
+     30.996,
      "friend."
     ]
    ],
-   "dur": 31.037
+   "dur": 31.206
   },
   "lead-4": {
-   "text": "Then a very sad thing happened. In the year 1227, Ludwig went on a long journey, and he got sick, and he died. Elizabeth cried and cried. But she still trusted God. She put on a plain gray dress. And she built a hospital, for people who were sick and poor! She fed them, and she washed them. She even did the jobs that nobody else wanted to do. She did it all for Jesus.",
-   "key": "qwen:women-saints|0.95|Then a very sad thing happened. In the year 1227, Ludwig went on a long journey, and he got sick, and he died. Elizabeth cried and cried. But she still trusted God. She put on a plain gray dress. And she built a hospital, for people who were sick and poor! She fed them, and she washed them. She even did the jobs that nobody else wanted to do. She did it all for Jesus.|{\"1227\": \"twelve twenty seven\"}",
+   "text": "Then a very sad thing happened. In the year 1227, Ludwig went on a long journey, and he got sick, and he died. Elizabeth cried and cried. But she still trusted God. She put on a plain gray dress. And she built a hospital, for people who were sick and poor! She fed them, and she washed them. She even did the jobs that nobody wanted. She did it all for Jesus.",
+   "key": "qwen:women-saints|0.95|Then a very sad thing happened. In the year 1227, Ludwig went on a long journey, and he got sick, and he died. Elizabeth cried and cried. But she still trusted God. She put on a plain gray dress. And she built a hospital, for people who were sick and poor! She fed them, and she washed them. She even did the jobs that nobody wanted. She did it all for Jesus.|{\"1227\": \"twelve twenty seven\"}",
    "words": [
     [
      0.656,
@@ -2794,92 +2789,77 @@
      "them."
     ],
     [
-     27.603,
-     27.788,
+     27.685,
+     27.856,
      "She"
     ],
     [
-     27.8,
-     28.129,
+     27.867,
+     28.17,
      "even"
     ],
     [
-     28.149,
-     28.406,
+     28.189,
+     28.426,
      "did"
     ],
     [
-     28.423,
-     28.608,
+     28.441,
+     28.612,
      "the"
     ],
     [
-     28.62,
-     29.02,
+     28.623,
+     28.991,
      "jobs"
     ],
     [
-     29.045,
-     29.302,
+     29.014,
+     29.251,
      "that"
     ],
     [
-     29.318,
-     29.861,
+     29.266,
+     29.766,
      "nobody"
     ],
     [
-     29.895,
-     30.152,
-     "else"
+     29.798,
+     30.232,
+     "wanted."
     ],
     [
-     30.168,
-     30.639,
-     "wanted"
-    ],
-    [
-     30.669,
-     30.855,
-     "to"
-    ],
-    [
-     30.867,
-     31.052,
-     "do."
-    ],
-    [
-     32.048,
-     32.25,
+     31.206,
+     31.408,
      "She"
     ],
     [
-     32.263,
-     32.543,
+     31.421,
+     31.701,
      "did"
     ],
     [
-     32.561,
-     32.763,
+     31.719,
+     31.921,
      "it"
     ],
     [
-     32.776,
-     32.978,
+     31.934,
+     32.136,
      "all"
     ],
     [
-     32.991,
-     33.271,
+     32.149,
+     32.429,
      "for"
     ],
     [
-     33.289,
-     33.803,
+     32.447,
+     32.96,
      "Jesus."
     ]
    ],
-   "dur": 33.987
+   "dur": 33.145
   }
  }
 }

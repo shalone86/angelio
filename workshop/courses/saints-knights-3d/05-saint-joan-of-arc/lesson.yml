@@ -75,7 +75,7 @@ stage:
       set: rouen-cell
       cast:
         joan-p: { body: woman, figure: woman-idle, mark: joan, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#b8403a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        friar: { body: man, figure: monk-brown-idle, mark: friar-in, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+        friar: { body: man, figure: monk-brown-idle, tonsure: crown, mark: friar-in, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
     heaven:
       set: martyrs-heaven
       cast:

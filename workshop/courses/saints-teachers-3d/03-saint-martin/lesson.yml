@@ -70,9 +70,9 @@ stage:
     river:
       set: loire-huts
       cast:
-        martin-m: { body: man, figure: monk-brown-idle, mark: martin, look: { hair: "#5a3a20", eyes: "#2a1a10", skin: "#d8a878" } }
-        mk-1: { body: man, figure: monk-brown-idle, mark: m1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
-        mk-2: { body: man, figure: monk-brown-idle, mark: m2, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        martin-m: { body: man, figure: monk-brown-idle, tonsure: crown, mark: martin, look: { hair: "#5a3a20", eyes: "#2a1a10", skin: "#d8a878" } }
+        mk-1: { body: man, figure: monk-brown-idle, tonsure: crown, mark: m1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        mk-2: { body: man, figure: monk-brown-idle, tonsure: crown, mark: m2, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a" } }
         t1: { body: man-beard, figure: man-beard-idle, mark: in-1, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#4a6a8a", belt: "#4a3020", shoes: "#5a4030" } }
         t2: { body: woman, figure: woman-veil-idle, mark: in-2, recolor: { "#f4efe6": "#c87a4a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878", dress: "#6a5a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
         t3: { body: child, figure: child-idle, mark: in-3, recolor: { "#3399cc": "#e0b48c" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c", shirt: "#c8803a", shoes: "#5a3b26" } }
