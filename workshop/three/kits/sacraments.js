@@ -105,6 +105,7 @@
     const tiny = !!opts?.infant, FX = -0.25, FZ = -1.05;
     // `infant: true`: a baby held over the font (marks infant-mom, infant-priest): the font stands lower, his mom on a step, and the water runs over his head into the font
     if (tiny) { const low = new THREE.Group(); low.position.y = -0.45; for (const o of [...scene.children]) if (Math.abs(o.position.x - FX) < 1e-6 && Math.abs(o.position.z - FZ) < 1e-6) low.add(o); scene.add(low);
+      for (const o of scene.children) if (Math.abs(o.position.x + 1.15) < 1e-6 && Math.abs(o.position.z + 1.25) < 1e-6) { o.position.x = -2.0; o.position.z = -1.7; }                       // the Easter candle, behind the font: his mom stands where it was
       const step = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.3, 0.74), new THREE.MeshLambertMaterial({ color: "#7a4a2a" })); step.position.set(-1.0, 0.15, FZ - 0.16); step.castShadow = step.receiveShadow = true; scene.add(step); }
     const [HX, HY, HZ] = tiny ? [0.2, 0.98, -0.64] : [0.46, 1.2, -0.36], [CX, CY, CZ] = tiny ? [-0.44, 0.92, -0.78] : [0.16, 1.03, -0.16];                                  // from his hand to the crown of the head
     const water = (idle) => drops.forEach((m, i) => {

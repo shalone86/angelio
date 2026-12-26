@@ -11,11 +11,12 @@ import { who } from "./people.js";
 // ───────── a new life ─────────
 export function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const from = (r, list) => list[Math.floor(r() * list.length)];
-export function newLife(seed = Math.floor(Math.random() * 2 ** 31)) {
+/** `lastFamily`: how children came in the life before, so the next one is different. */
+export function newLife(seed = Math.floor(Math.random() * 2 ** 31), lastFamily = null) {
   const r = rng(seed), fam = Math.floor(r() * 8), other = () => (fam + 1 + Math.floor(r() * 7)) % 8;
   const cloth = from(r, ["#e8574a", "#3f8fd0", "#4f9a48", "#e0902e", "#8a5ac0", "#1f9a94"]);
   return { v: 1, seed, sex: null, rite: null, fam, cloth, spouseFam: other(), spouseFam2: other(), friendFam: other(), friendSex: r() < 0.5 ? "boy" : "girl", priestFam: other(), otherFam: other(),
-    family: from(r, ["baby", "twins", "adopted"]), kidSex: r() < 0.5 ? ["boy", "girl"] : ["girl", "boy"], surprises: pick2(r, ["hungry", "friend", "river", "easter", "call"]), roll: Math.floor(r() * 1e6),
+    family: from(r, ["baby", "baby", "twins", "adopted"].filter((f) => f !== lastFamily)), kidSex: r() < 0.5 ? ["boy", "girl"] : ["girl", "boy"], surprises: pick2(r, ["hungry", "friend", "river", "easter", "call"]), roll: Math.floor(r() * 1e6),
     job: null, helper: null, given: false, visits: [], rank: null, married: false, met: 0, ordained: null, at: "who", n: 0, book: [] };
 }
 const pick2 = (r, list) => { const a = list.slice(), i = Math.floor(r() * a.length), x = a.splice(i, 1)[0]; return [x, from(r, a)]; };
@@ -66,8 +67,8 @@ const SUPPERS = [
   ["supper-tacos", "supper-corn", "supper-fruit-bowl", "supper-tomato-soup", "supper-braided-bread", "supper-strawberry-cake"],
   ["supper-pizza", "supper-fruit-bowl", "supper-corn", "supper-roast-chicken", "supper-braided-bread", "supper-berry-pie"],
 ];
-const TALK = { tell: [0.5, -0.42, 1.2], hear: [1.4, -0.62, -1.2] };   // a child and Mom, close enough to hug
-const SOFA = { "seat-l": [-1.42, -1.6, 0.12, 0.4], "seat-r": [-0.38, -1.6, -0.12, 0.4] };   // two grown-ups side by side, not touching
+const TALK = { tell: [0.5, -0.42, 1.2], hear: [1.42, -0.48, -1.2] };   // a child and Mom, close enough to hug
+const SOFA = { "seat-l": [-1.42, -1.53, 0.12, 0.4], "seat-r": [-0.38, -1.53, -0.12, 0.4] };   // two grown-ups side by side, not touching
 const VISITS = [["🤒", "Somebody who is sick", "visitSick"], ["💛", "A girl who wants Confession", "visitSorry"], ["✏️", "The children's class", "visitClass"]];
 const done = (L) => (VISITS.every((v) => L.visits.includes(v[2])) ? "myWork" : "busy");
 const TWELVE = { jesus: who("jesus", 2, null, { mark: "risen", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }), a1: who("peter", { skin: "#c89060", hair: "#5a3a1e" }, null, { mark: "p3" }), a2: who("john", { skin: "#d8a878", hair: "#5a3018" }, null, { mark: "p4" }),
@@ -165,7 +166,7 @@ export const SCENES = {
     ],
   }),
   choir: (L) => (east(L) ? {
-    place: "ordination-east", shot: "wide", age: "12 years old", marks: { c1: [-1.0, 0.45, 0.1], c2: [-0.05, 0.4, 0], c3: [0.9, 0.45, -0.1], c4: [-0.55, -0.42, 0.05], c5: [0.45, -0.42, -0.05] }, shots: { wide: { pos: [0, 1.9, 4.0], look: [0, 0.75, -1.2] } },
+    place: "ordination-east", opts: { step: "none" }, shot: "wide", age: "12 years old", marks: { c1: [-1.0, 0.45, 0.1], c2: [-0.05, 0.4, 0], c3: [0.9, 0.45, -0.1], c4: [-0.55, -0.42, 0.05], c5: [0.45, -0.42, -0.05] }, shots: { wide: { pos: [0, 1.9, 4.0], look: [0, 0.75, -1.2] } },
     cast: { you: me(L, { mark: "c2", pose: "hold-wide" }), ...CROWD([["c1", "girl", L.otherFam, "#e88aa8"], ["c3", "boy", 3, "#5aa64e", "hands-back"], ["c4", "woman", 6, "#4a6aa8"], ["c5", "man", 2, "#6a4a3a", "hands-back"]]) }, start: { light: "church.candles" },
     say: "You sing with the whole choir, and nobody needs an organ. Every voice counts! Saint Augustine would love it.", page: "You sang in the church choir.", to: "future",
   } : {
@@ -320,18 +321,35 @@ export const SCENES = {
       choices: [{ icon: "💍", text: "Put on the rings", reply: "Now you are husband and wife! God joined you together, and nobody can take that apart.", cues: [{ at: 0, camera: "promise", [G]: "hold-one", holds: { ring: G } }, { at: "God joined", pr: "bless" }], page: "Your wedding day! You gave each other rings.", set: (l) => { l.married = true; }, to: "children" }],
     };
   },
-  children: (L) => ({
-    place: "living-room", shot: "wide", age: "30 years old", marks: { baby: [0, 7, 0], k1: [-0.72, 0.0, 0.4], k2: [0.92, 0.1, -0.3], in2: [-3.6, 0.55, 1.2] }, props: L.family === "adopted" ? {} : { baby: { ...BABY, fam: L.fam, hidden: true }, ...(L.family === "twins" ? { baby2: { ...BABY, fam: L.spouseFam, hidden: true } } : {}) },
-    cast: { you: grown(L, { mark: "leo" }), love: love(L, { mark: "mom" }), ...(L.family === "adopted" ? { k1: kid(L, 0, { mark: "leo-in", hidden: true }), k2: kid(L, 1, { mark: "in2", hidden: true, eyes: "normal" }) } : {}) }, cues: [{ at: "Knock", you: { head: "right" }, love: { head: "left" } }],
+  /** Children: a baby or twins (the good news, the waiting, the birth) or a boy and a girl to adopt. */
+  children: (L) => (L.family === "adopted" ? {
+    place: "living-room", shot: "wide", age: "30 years old", marks: { k1: [-0.72, 0.0, 0.4], k2: [0.92, 0.1, -0.3], in2: [-3.6, 0.55, 1.2] },
+    cast: { you: grown(L, { mark: "leo" }), love: love(L, { mark: "mom" }), k1: kid(L, 0, { mark: "leo-in", hidden: true }), k2: kid(L, 1, { mark: "in2", hidden: true, eyes: "normal" }) }, cues: [{ at: "Knock", you: { head: "right" }, love: { head: "left" } }],
     say: "You pray for children. You wait, and you pray some more. Knock, knock! Who's here?",
-    choices: [{ icon: "🚪", text: "Open the door", ...{
-      baby: { reply: "A baby! Ten tiny fingers, ten tiny toes, and a very loud voice. Welcome home, little one!", cues: [{ at: 0, show: "baby", holds: { baby: "love" }, love: "hold-out" }, { at: "Welcome", you: "wave" }], page: "A baby came to your family!" },
-      twins: { reply: "A baby! And another baby! Twins! You're going to need more diapers.", cues: [{ at: 0, show: "baby", holds: { baby: "love" }, love: "hold-out" }, { at: "And", show: "baby2", holds: { baby2: "you" }, you: "hold-out" }], page: "Twins came to your family!" },
-      adopted: { reply: `A ${L.kidSex[0]} and a ${L.kidSex[1]} who need a family! You adopt them, and now they are yours forever. Welcome home!`, cues: [{ at: 0, show: ["k1", "k2"], k1: { walk: "k1", speed: 1.3 }, k2: { walk: "k2", speed: 1.3 } }, { at: "Welcome", k1: "wave", k2: "wave", you: "hold-out", love: "hold-out" }], page: "You adopted a boy and a girl. Yours forever!" },
-    }[L.family], to: "tired" }],
+    choices: [{ icon: "🚪", text: "Open the door", reply: `A ${L.kidSex[0]} and a ${L.kidSex[1]} who need a family! You adopt them, and now they are yours forever. Welcome home!`, cues: [{ at: 0, show: ["k1", "k2"], k1: { walk: "k1", speed: 1.3 }, k2: { walk: "k2", speed: 1.3 } }, { at: "Welcome", k1: "wave", k2: "wave", you: "hold-out", love: "hold-out" }], page: "You adopted a boy and a girl. Yours forever!", to: "tired" }],
+  } : {
+    place: "living-room", shot: "wide", age: "29 years old", cast: { you: grown(L, { mark: "leo" }), love: love(L, { mark: "mom" }) }, cues: [{ at: "You wait", you: "pray-standing", love: "pray-standing" }, { at: girl(L) ? "One morning" : "Then one", you: { pose: "stand", head: "left" }, love: { pose: "stand", head: "right" } }, { at: "We're", [girl(L) ? "you" : "love"]: "wave" }, { at: "God is", [girl(L) ? "love" : "you"]: "hold-wide" }],
+    say: `You pray for children. You wait, and you pray some more. ${girl(L) ? "One morning, you run to tell your husband" : "Then one morning, your wife has big news"}: We're going to have a baby! God is making a brand-new person, and he asked you two to help.`, to: "expecting",
   }),
+  expecting: (L) => ({
+    place: "living-room", shot: "wide", age: "29 years old", marks: SOFA, cast: { [girl(L) ? "you" : "love"]: (girl(L) ? grown : love)(L, { mark: "mom", belly: true }), [girl(L) ? "love" : "you"]: (girl(L) ? love : grown)(L, { mark: "leo" }) }, cues: [{ at: "How", you: { head: girl(L) ? "left" : "right" } }],
+    say: `The baby grows and grows, safe inside ${girl(L) ? "you" : "her"}. How do you get ready?`,
+    choices: [
+      { icon: "🎵", text: "Sing to the baby", reply: "The baby can hear you in there! Kick, kick! Somebody likes your song.", cues: [{ at: 0, you: "hold-wide" }, { at: "Kick", love: "wave" }], page: "You sang to your baby before you ever met.", to: "birth" },
+      { icon: "🙏", text: "Bless the baby", reply: `You make a little cross on ${girl(L) ? "your" : "her"} belly. God knows this baby already, and loves every tiny toe.`, cues: [{ at: 0, you: { head: "down" }, love: { head: "down" } }], page: "You blessed your baby before the baby was born.", to: "birth" },
+      { icon: "🧸", text: "Get the room ready", reply: "A tiny bed, tiny socks, and a teddy bear. Everything is so small! You can't wait.", cues: [{ at: 0, you: "wave" }], page: "You got a room ready for your baby.", to: "birth" },
+    ],
+  }),
+  birth: (L) => {
+    const twins = L.family === "twins", ma = girl(L) ? "you" : "love", pa = girl(L) ? "love" : "you";
+    return {
+      place: "living-room", shot: "born", age: "30 years old", marks: { baby: [0, 7, 0], ma: [1.42, -0.45, -0.25], pa: [0.08, -0.45, 0.2] }, shots: { born: { pos: [0.75, 2.35, 3.1], look: [0.75, 0.62, -0.6] } }, props: { baby: { ...BABY, fam: L.fam }, ...(twins ? { baby2: { ...BABY, fam: L.spouseFam, hidden: true } } : {}) }, start: { holds: { baby: ma }, light: "family.love" },
+      cast: { [ma]: (girl(L) ? grown : love)(L, { mark: "ma", pose: "hold-out" }), [pa]: (girl(L) ? love : grown)(L, { mark: "pa" }) }, cues: twins ? [{ at: "And another", show: "baby2", holds: { baby2: pa }, [pa]: "hold-out" }] : [{ at: "Welcome", [pa]: "wave" }],
+      say: twins ? "Your baby is born! And another baby! Twins! You're going to need more diapers. Welcome home, little ones!" : "Your baby is born! Ten tiny fingers, ten tiny toes, and a very loud voice. Welcome home, little one!", page: twins ? "Twins came to your family!" : "A baby came to your family!", to: "tired",
+    };
+  },
   tired: (L) => ({
-    place: "family-corner", shot: "wide", age: "31 years old", marks: { baby: [0, 7, 0], gmin: [3.0, 1.2, -1.3], pa: [L.family === "twins" ? 1.0 : 0.58, L.family === "twins" ? -1.3 : -1.55, -0.5], gran: [L.family === "twins" ? 1.85 : 1.42, -0.95, -0.8], k2: [-1.0, -0.4, -0.7] }, props: L.family === "adopted" ? {} : { baby: { ...BABY, fam: L.fam }, ...(L.family === "twins" ? { baby2: { ...BABY, fam: L.spouseFam } } : {}) }, start: L.family === "adopted" ? {} : { holds: { baby: girl(L) ? "you" : "love", ...(L.family === "twins" ? { baby2: girl(L) ? "love" : "you" } : {}) } },
+    place: "family-corner", shot: "wide", age: "31 years old", marks: { baby: [0, 7, 0], gmin: [3.0, 1.2, -1.3], pa: [L.family === "twins" ? 1.0 : 0.58, L.family === "twins" ? -1.3 : -1.55, -0.5], gran: [L.family === "twins" ? 1.85 : 1.42, -0.95, -0.8], k2: [-0.86, -0.36, -0.7] }, props: L.family === "adopted" ? {} : { baby: { ...BABY, fam: L.fam }, ...(L.family === "twins" ? { baby2: { ...BABY, fam: L.spouseFam } } : {}) }, start: L.family === "adopted" ? {} : { holds: { baby: girl(L) ? "you" : "love", ...(L.family === "twins" ? { baby2: girl(L) ? "love" : "you" } : {}) } },
     cast: { [girl(L) ? "you" : "love"]: (girl(L) ? grown : love)(L, { mark: "ma", eyes: "sad", ...(L.family === "adopted" ? {} : { pose: "hold-out" }) }), [girl(L) ? "love" : "you"]: (girl(L) ? love : grown)(L, { mark: "pa", eyes: "sad", ...(L.family === "twins" ? { pose: "hold-out" } : {}) }), gm: gran(L, { mark: "gmin", hidden: true }), ...(L.family === "adopted" ? { k1: kid(L, 0, { mark: "son" }), k2: kid(L, 1, { mark: "k2" }) } : {}) },
     say: L.family === "adopted" ? "The children are arguing, supper is burnt, and you're both so tired. What do you do?" : `The ${L.family === "twins" ? "babies are" : "baby is"} crying, supper is burnt, and you're both so tired. What do you do?`,
     choices: [
@@ -342,7 +360,7 @@ export const SCENES = {
   }),
   surprise1: (L) => surpriseOf(L, 0)(L, "bigger", "36 years old"),
   bigger: (L) => ({
-    place: "family", opts: { food: SUPPERS[L.roll % 4] }, shot: "wide", age: "40 years old", marks: { l: [-0.55, -1.72, 0.2], r: [0.55, -1.76, -0.2] }, cast: { you: grown(L, { mark: "l" }), love: love(L, { mark: "r" }), k1: kid(L, 0, { mark: "kid" }), k2: kid(L, 1, { mark: "sis" }) }, start: { light: "family.love" }, cues: [{ at: "The Church", you: "think" }],
+    place: "family", opts: { food: SUPPERS[L.roll % 4] }, shot: "wide", age: "40 years old", marks: { l: [-0.55, -1.72, 0.2], r: [0.55, -1.68, -0.2] }, cast: { you: grown(L, { mark: "l" }), love: love(L, { mark: "r" }), k1: kid(L, 0, { mark: "kid" }), k2: kid(L, 1, { mark: "sis" }) }, start: { light: "family.love" }, cues: [{ at: "The Church", you: "think" }],
     say: L.asked ? "What else can you do to help the Church?" : "The children are bigger now, and the Church asks for your help! What will you do?",
     choices: [
       { icon: "📖", text: "Teach catechism", to: "catechism" },
@@ -538,7 +556,7 @@ export const SCENES = {
     ],
   }),
   vote: (L) => ({
-    place: "ordination-west", shot: "three", age: "70 years old", marks: { v0: [-1.15, -0.3, 0.25], v1: [0.05, -0.1, 0], v2: [1.3, -0.3, -0.25] }, cast: { a: who("cardinal", 0, null, { mark: "v0", pose: "pray-standing" }), you: grown(L, { mark: "v1", pose: "pray-standing", hair: "#c8c4bc" }), c: who("cardinal", 3, null, { mark: "v2", pose: "pray-standing" }) }, cues: [{ at: "They", a: { head: "down" }, c: { head: "down" } }],
+    place: "ordination-west", opts: { step: "none" }, shot: "three", age: "70 years old", marks: { v0: [-1.15, -0.3, 0.25], v1: [0.05, -0.1, 0], v2: [1.3, -0.3, -0.25] }, cast: { a: who("cardinal", 0, null, { mark: "v0", pose: "pray-standing" }), you: grown(L, { mark: "v1", pose: "pray-standing", hair: "#c8c4bc" }), c: who("cardinal", 3, null, { mark: "v2", pose: "pray-standing" }) }, cues: [{ at: "They", a: { head: "down" }, c: { head: "down" } }],
     say: "The Pope has died, and gone home to God. The cardinals lock the doors. They pray, and they vote for a new Pope. Look, white smoke! Who is it?", to: L.roll % 20 === 1 ? "pope" : "newPope",
   }),
   newPope: (L) => ({
@@ -550,7 +568,7 @@ export const SCENES = {
     ],
   }),
   pope: (L) => ({
-    place: "ordination-west", shot: "three", age: "70 years old", marks: { v0: [-1.15, -0.3, 0.25], v1: [0.05, -0.1, 0], v2: [1.3, -0.3, -0.25] }, cast: { a: who("cardinal", 0, null, { mark: "v0" }), you: grown(L, { mark: "v1", hair: "#c8c4bc" }), c: who("cardinal", 3, null, { mark: "v2" }) }, cues: [{ at: 0, a: { head: "right" }, c: { head: "left" } }, { at: "Will", you: "think" }],
+    place: "ordination-west", opts: { step: "none" }, shot: "three", age: "70 years old", marks: { v0: [-1.15, -0.3, 0.25], v1: [0.05, -0.1, 0], v2: [1.3, -0.3, -0.25] }, cast: { a: who("cardinal", 0, null, { mark: "v0" }), you: grown(L, { mark: "v1", hair: "#c8c4bc" }), c: who("cardinal", 3, null, { mark: "v2" }) }, cues: [{ at: 0, a: { head: "right" }, c: { head: "left" } }, { at: "Will", you: "think" }],
     say: "Everyone turns and looks at... you! They voted for you to be the Pope! Will you say yes?",
     choices: [
       { icon: "🙏", text: "Yes, with God's help", reply: "Your voice is very small, but God hears it.", cues: [{ at: 0, you: "pray-standing" }], set: (l) => { l.rank = "pope"; }, to: "popeName" },
@@ -596,7 +614,7 @@ const JOBS = {
   }),
   doctor: (L) => sickroom(L, "doctor"), nurse: (L) => sickroom(L, "nurse"),
   music: (L) => workScene(L, east(L) ? {
-    place: "ordination-east", shot: "wide", marks: { me: [0.2, -0.2, 0], c1: [-0.9, 0.0, 0.2], c2: [1.2, -0.1, -0.2] }, shots: { wide: { pos: [0, 1.65, 3.4], look: [0.1, 1.05, -1.2] } }, cast: { you: working(L, { mark: "me", pose: "hold-wide" }), ...CROWD([["c1", "girl", 3, "#e88aa8"], ["c2", "man", 5, "#6a4a3a", "hands-back"]]) }, start: { light: "church.candles" },
+    place: "ordination-east", opts: { step: "none" }, shot: "wide", marks: { me: [0.2, -0.2, 0], c1: [-0.9, 0.0, 0.2], c2: [1.2, -0.1, -0.2] }, shots: { wide: { pos: [0, 1.65, 3.4], look: [0.1, 1.05, -1.2] } }, cast: { you: working(L, { mark: "me", pose: "hold-wide" }), ...CROWD([["c1", "girl", 3, "#e88aa8"], ["c2", "man", 5, "#6a4a3a", "hands-back"]]) }, start: { light: "church.candles" },
     say: "You're the cantor at your church! Everyone follows your voice. What do you sing first?", choices: musicChoices(L),
   } : {
     place: "choir-church", shot: "organ", props: { organ: { kit: "choir-organ", mark: "organ" } }, cast: { you: working(L, { mark: "organist", pose: "hold-out" }), ...CROWD([["c1", "girl", 3, "#e88aa8"], ["c2", "man", 5, "#6a4a3a", "hands-back"], ["c3", "boy", 0, "#5aa64e"]]) }, start: { light: "choir.notes" },

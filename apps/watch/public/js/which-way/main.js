@@ -165,7 +165,7 @@ function looks(mine) {
 async function choose(scene, c, b, mine) {
   if (mine !== run || picks.dataset.done) return;
   picks.dataset.done = "1"; sfx.select(); hush(); if (navigator.userActivation?.hasBeenActive !== false) music();
-  if (c.again) { L = newLife(); photos = new Map(); keep(); return show(); }
+  if (c.again) { L = newLife(undefined, L.family); photos = new Map(); keep(); return show(); }
   if (c.book) { await turnPages(mine); if (mine !== run) return; goOn(L, scene, c); keep(); return show(); }
   if (c.reply) {
     picks.replaceChildren(); signs.replaceChildren(); $("looks")?.remove(); sayEl.textContent = c.reply; nextBtn.hidden = false;
