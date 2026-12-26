@@ -43,7 +43,8 @@
     sheet.position.y = -74 * u; open.position.set(0, 0.98, 0); open.add(sheet); bag.position.set(0, 0.42, 0); group.add(bag, open);
     const R = Array.from({ length: 22 }, (_, i) => { const v = new Vox(); roseHead(v, 0, 2, 0, PINKS[i % 3]); v.set(0, -1, 0, "#4f8a44"); v.set(1, -1, 0, "#4f8a44"); v.set(-1, -1, 1, "#4f8a44"); const m = skin(THREE, v, u * 1.05), a = (hash(i, 7) - 0.5) * 2.7, r = 0.22 + hash(i, 8) * 0.5; group.add(m); return { m, x0: (hash(i, 9) - 0.5) * 0.4, x: Math.sin(a) * r * 1.25, z: 0.08 + Math.abs(Math.cos(a)) * r * 0.9, t: hash(i, 10) * 0.25, r: hash(i, 11) * 6 }; });
     return { group, ...spot(THREE, group, "tilma", [0.62, 0.5, 0.4], [0, 0.6, 0.1]), parts: { show: { fade: 3.2, set(v) { k = v; } } },
-      tick(t, idle) { bag.visible = k < 0.12; bag.scale.set(1, Math.max(0.01, 1 - k * 6), 1); const o = soft((k - 0.03) / 0.3); open.visible = k > 0.03; open.scale.set((0.8 + 0.2 * o) * big, Math.max(0.02, o) * big, big); open.position.set(-0.78 * o, 0.98 + 0.34 * o, -0.1 * o); g.position.x = -0.78 * o;
+      tick(t, idle) { bag.visible = k < 0.12; bag.scale.set(1, Math.max(0.01, 1 - k * 6), 1); const o = soft((k - 0.03) / 0.3); open.visible = k > 0.03; open.scale.set((0.8 + 0.2 * o) * big, Math.max(0.02, o) * big, big); open.position.set(-0.98 * o, 0.98 + 0.34 * o, -0.1 * o); g.position.x = -0.98 * o;   // beside his hand, never through it (his note, Dec 26)
+       
         for (const q of R) { const f = clamp((k - 0.04 - q.t * 0.6) / 0.3); q.m.visible = k > 0.04; q.m.position.set(q.x0 + (q.x - q.x0) * f, 0.55 * (1 - f * f) + 0.035 + Math.max(0, Math.sin(clamp((f - 0.8) * 5) * Math.PI)) * 0.03, 0.12 + q.z * f); q.m.rotation.set(f * 3 + q.r, q.r, 0); }
         g.material.uniforms.amt.value = soft((k - 0.45) / 0.4) * (0.55 + Math.sin(idle * 2) * 0.06); } }; };
   PROPS["guadalupe-tilma"].vox = () => tilmaVox();

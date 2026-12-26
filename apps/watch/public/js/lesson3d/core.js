@@ -907,7 +907,8 @@
             glance = [(-0.08 + 0.14 * hash(gn, id, 12)) * k, (hash(gn, id, 10) < 0.5 ? -1 : 1) * (0.25 + 0.2 * hash(gn, id, 11)) * k];
           }
         }
-        if (a.setHead) a.setHead(s.head[0] + glance[0] + thinkK * THINK_HEAD[0] + sway * Math.sin(idle * 0.5 + id) * 0.03, s.head[1] + glance[1] + thinkK * THINK_HEAD[1] + sway * Math.sin(idle * 0.31 + id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
+        const illBow = s.sick && !s.walk && (s.pose === "pray-standing" || !/^(kneel|pray|sit)/.test(s.pose)) ? Math.max(0, 0.34 * s.sick[1] - Math.max(0, s.head[0])) : 0;   // sick and on his feet: his head hangs (his note, Dec 26)
+        if (a.setHead) a.setHead(s.head[0] + illBow + glance[0] + thinkK * THINK_HEAD[0] + sway * Math.sin(idle * 0.5 + id) * 0.03, s.head[1] + glance[1] + thinkK * THINK_HEAD[1] + sway * Math.sin(idle * 0.31 + id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
         // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
         if (a.eyes) a.eyes(s.eyes, idle);
         if (a.redden) a.redden(s.red);

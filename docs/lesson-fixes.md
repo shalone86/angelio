@@ -350,3 +350,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Something rung or shown is between his hands** (Trent, Dec 26): not beside him.
 - **Ropes are tied to something at both ends** (Trent, Dec 26): the fishing boat in `kits/places-bible.js` had ropes that stopped in the air, in every video with that boat.
 - **Marks on a hill stand on the ground** (Trent, Dec 26): new marks in a set with `ground` get their height from it, or people sink in.
+- **Somebody sick on his feet hangs his head** (Trent, Dec 26): `sick: true` does it by itself for anybody standing.
+- **A person on a slope gets a level place** (Trent, Dec 26): the ground's height at his middle isn't enough, the steps beside him still cut his feet. Give the ground a level place there (`level:` in `india-shore`, `flat` in `shoreGround`).
+- **An opened cloak or cloth stays clear of the hand beside it** (Guadalupe, Dec 26): look at the moment it is all the way open.
