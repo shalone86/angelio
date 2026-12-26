@@ -184,7 +184,7 @@ Figures: `saint-lwanga-idle`, `king-mwanga-idle`, `saint-alphonsa-idle`, `saint-
 ## Saints of the Whole World, last three: Rafqa, Gianna Molla, Ignatius Maloyan (drafted Dec 26, 2026)
 Kit: `three/kits/whole-world-4.js`. Figures: `saint-rafqa-*`, `saint-gianna-*`, `saint-maloyan-idle`.
 - Maloyan: the lesson says plainly and gently that he was shot; the Armenian Genocide is named only in the note for grown-ups.
-- Status: drafts, lessons not in the repo yet. After these: the parties for Teachers and Knights and for the Whole World, each with its own new song.
+- Status: drafts, waiting for his review. After these: the parties for Teachers and Knights and for the Whole World, each with its own new song.
 
 ### To do: sick people look sick (told by Kids Catechism 1, Dec 26, 2026)
 He picked "Dizzy" (green face, sleepy eyes, a green swirl). `sick: true` on a cast entry or a cue; it fades on `heal: true` or `sick: false`; normal eyes, not sad ones. It is in core.js on `claude/middle-next` (fc39b9809). **Wait until that is on main**, then add it to: saints 05 Martha (Lazarus); knights 01 Clare, 03 Elizabeth, 04 Nerses; martyrs 03 Lucy (her mother); teachers 01 Brigid, 02 Macrina, 04 Chrysostom; world 04 Mariam, 05 Carlo, 06 Charbel, and the drafts 08 Alphonsa and 09 Seton (William and Mother Seton).
