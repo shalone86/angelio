@@ -2,9 +2,9 @@
 // Dec 23, 2026). So the rows that play on one tap come first, and the Lessons row goes on through every lesson.
 
 /** The rows on the home page, top to bottom: tap-and-play first, then the ones you click into. */
-export const HOME_ROWS = ["lessons", "saints", "songs", "hymns", "courses", "albums", "classic"];
+export const HOME_ROWS = ["lessons", "saints", "history", "songs", "hymns", "courses", "albums", "classic"];
 
-/** The lessons with the courses taking turns (each course newest first), so the row isn't one color for a long stretch. */
+/** The lessons with the courses taking turns (each in the order the lessons are given), so the row isn't one color for a long stretch. */
 export function mixCourses(lessons, courses) {
   const home = new Map();
   for (const c of courses) for (const id of c.items ?? []) if (!home.has(id)) home.set(id, c.id);

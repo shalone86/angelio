@@ -5,7 +5,7 @@ import { speak, stop, preload, isTalking, isVoiceActive } from "../kit/tts.js";
 import { sfx } from "../kit/sound.js";
 import { wireVoiceToggle } from "../kit/ui.js";
 import { awardBells } from "../kit/stickers.js";
-import { initGamepad } from "../kit/gamepad.js";
+import { initGamepad, onTv, pickSpatialTarget } from "../kit/gamepad.js";
 import { lockPageZoom } from "../kit/no-zoom.js";
 import { newLife, sceneOf, goOn } from "./story.js";
 import { familyOf, SKINS, HAIRS } from "./people.js";
@@ -107,7 +107,7 @@ const go = () => {
 nextBtn.onclick = go; $("scene").addEventListener("click", (e) => { if (!e.target.closest("span")) go(); });
 
 // ───────── one scene after another ─────────
-let L = null, photos = new Map(), keys = false;
+let L = null, photos = new Map(), keys = onTv();
 const picture = (at) => { try { photos.set(at, photo()); } catch { /* no picture for this page */ } };
 async function show() {
   const mine = ++run, scene = sceneOf(L); hush();
@@ -180,7 +180,7 @@ async function choose(scene, c, b, mine) {
 }
 const keep = () => S.setSetting("life", L);
 function finished() {
-  const lives = S.settings().lives ?? []; lives.push({ sex: L.sex, rite: L.rite, job: L.job, road: L.married ? "marriage" : L.given ? "priest" : "", rank: L.rank, ordained: L.ordained }); S.setSetting("lives", lives.slice(-50)); awardBells(40);
+  const lives = S.settings().lives ?? []; lives.push({ sex: L.sex, rite: L.rite, job: L.job, road: L.married ? "marriage" : L.given ? "priest" : L.hermit ? "hermit" : L.vow ?? (L.single ? "single" : ""), rank: L.rank, ordained: L.ordained }); S.setSetting("lives", lives.slice(-50)); awardBells(40);
 }
 
 // ───────── the picture book ─────────
@@ -206,8 +206,10 @@ async function turnPages(mine) {
 // ───────── a remote, a keyboard ─────────
 addEventListener("pointerdown", () => { keys = false; });
 addEventListener("keydown", (e) => {
-  const list = [...document.querySelectorAll(book.hidden ? ".pick, .hear, #next:not([hidden]), .top .round:not([hidden])" : ".turn")], at = list.indexOf(document.activeElement), d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
-  if (d) { keys = true; e.preventDefault(); list[at < 0 ? 0 : (at + d + list.length) % list.length]?.focus(); }
+  const list = [...document.querySelectorAll(book.hidden ? ".pick, .hear, .dot, #next:not([hidden]), .top .round:not([hidden])" : ".turn")], at = list.indexOf(document.activeElement), d = { ArrowLeft: "left", ArrowUp: "up", ArrowRight: "right", ArrowDown: "down" }[e.key];
+  if (d) { keys = true; e.preventDefault(); const box = (el) => el.getBoundingClientRect(); if (at < 0) return void list[0]?.focus();   // the one next to it on the screen, that way
+    const to = (l) => pickSpatialTarget(box(list[at]), l.filter((x) => x !== list[at]).map((el) => ({ el, rect: box(el) })), d)?.el;
+    ((/up|down/.test(d) ? to(list.filter((x) => !x.closest(".answer") || x.matches(".pick"))) : null) ?? to(list))?.focus(); }   // up and down land on an answer; its speaker is one step right
   else if (/^[1-4]$/.test(e.key)) pickAt(e.key - 1)?.click();
   else if ((e.key === "Enter" || e.key === " ") && at < 0) { keys = true; e.preventDefault(); (list[0] ?? nextBtn).focus(); }
 });

@@ -1,7 +1,19 @@
 # Angelio on TV (his idea, Dec 26, 2026)
 
-**Status:** idea only, looked up but nothing tried. He wants both Roku and Fire TV and has both to test on; he has a Roku account and an old app made on a free channel site (name not remembered; Roku's
-own one, Direct Publisher, closed Jan 12, 2024). **Next step:** after 1.0, try the site in a TV's browser with a remote, then one lesson on a Roku.
+**Status (Dec 26, 2026):** started. His picks: **Fire TV first**, then Roku, and both get the game **and the interactive lessons** ("I also want to work on getting interactive lessons on roku and fire tv").
+
+| Step | What | Done when |
+|---|---|---|
+| 1 ✅ built, not live yet | Remote arrows and OK work in Which Way, Lord? and in the 3D lessons (on the site, so keyboards get it too) | a whole life and a whole lesson can be played with only arrows, OK and Back |
+| 2 | Try both on his Fire TV | he says the 3D runs smoothly, or how slow it is |
+| 3 | Fire TV app around the site | it opens from his TV's home screen |
+| 4 | Roku: **one** lesson made into video clips that stop at each question | he plays it on his Roku |
+| 5 | Roku: the rest of the lessons, then the game | |
+
+**How step 1 works:** `kit/gamepad.js` (`wireRemote`): on a TV the remote's keys drive every menu like a controller. 3D lessons: `remote()` in `workshop/three/player.js`. The game has its own (`which-way/main.js`).
+Try it on any computer: add `?tv=1` to the address (`?tv=0` turns it off), then use only the arrows, Enter and Escape (Back).
+
+**Still open:** which Fire TV he has (newer ones run Vega, not Android, and need a different app); whether the 3D runs well enough on it.
 
 **His idea:** a Roku app: the lessons, answering the quiz with the remote, and the vocation adventure.
 
@@ -11,6 +23,8 @@ own one, Direct Publisher, closed Jan 12, 2024). **Next step:** after 1.0, try t
 | Lessons | Each made into video clips: play, stop at a question, pick with the remote, play the answer | The same lessons, if the 3D runs well |
 | Work | A second app to build and look after | A wrapper, plus remote arrows moving the highlight (`kit/gamepad.js` already does it for controllers) |
 
+- Fire TV (Amazon's docs, read Dec 26, 2026): an app can simply open angelio.org (https). The remote sends Enter and arrow keys; Back is key code 4 (older, Android) or 27 (newer, Vega). Home and Menu can't be used.
+  Trying it needs no store: Amazon's free "Web App Tester" app on his own TV. **Doubt:** "WebGL is supported on Fire TV, but not supported on the Fire TV stick", so a Stick may need the video-clip way, like Roku.
 - No clicking on a TV: arrows move a highlight, OK picks. So every choice is 2 to 4 big buttons.
 - Trying it: a Roku in developer mode runs your own app at home. A beta app: up to 20 people, gone after 120 days. The store: Roku checks it first.
 - The big job is turning about 100 click-alongs into clips by machine (the workshop would play each one and film it). Prove it on **one** lesson first.

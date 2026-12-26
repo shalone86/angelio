@@ -74,9 +74,13 @@ body { position: fixed; inset: 0; display: block; color: #33261a; user-select: n
   #say { background: none; box-shadow: none; padding: 0 4px; font-size: clamp(1.1rem, 4.6vw, 1.7rem); }
   #choices { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 560px; }
   #choices:has(.answer:nth-child(4)) { grid-template-columns: 1fr 1fr; }
-  .answer { max-width: none; } #choices:has(.answer:nth-child(4)) .pick { padding: 8px 10px; } #choices:has(.answer:nth-child(4)) .hear { flex-basis: 42px; }
+  .answer { max-width: none; } #choices:has(.answer:nth-child(4)) .pick { padding: 8px 6px; flex-direction: column; justify-content: center; gap: 4px; font-size: clamp(.95rem, 4.1vw, 1.5rem); } #choices:has(.answer:nth-child(4)) .hear { flex-basis: 42px; }
   .pick { min-height: 60px; justify-content: flex-start; padding: 8px 18px; font-size: clamp(1.05rem, 4.6vw, 1.6rem); }
   .page img { max-height: 48dvh; }
+}
+/* a very small phone: a shorter picture, so four answers fit */
+@media (orientation: portrait) and (max-height: 700px) {
+  #scene { height: 42dvh; } #panel { top: 42dvh; padding-top: 10px; gap: 8px; } #say { font-size: 1.05rem; } #choices { gap: 9px; } .pick { min-height: 54px; }
 }
 /* a phone on its side: everything a little smaller, so the scene stays in view */
 @media (orientation: landscape) and (max-height: 480px) {

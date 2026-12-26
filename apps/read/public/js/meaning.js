@@ -14,6 +14,7 @@
  *  multi           : [sentence, word, answer, wrong1, wrong2]  the sentence allows only one meaning
  *  root            : [root = meaning, sentence with ___, answer, wrong1, wrong2]
  */
+import { oneByOne } from "./letter-sounds.js";
 export const MEANING = {
   "g1-opposites": {
     kind: "opposite", grade: 3, level: 1, after: "g1-blends-end", emoji: "↔️", title: "Opposites", about: "Opposites: hot and cold, up and down. Antonyms for early readers.",
@@ -249,7 +250,7 @@ export function itemOf(kind, row) {
   return { kind, word, answer, wrong };
 }
 const PHRASES = new Set(["clue", "multi", "prefix", "suffix", "root"]);
-const list = (a) => (a.length === 2 ? `${a[0]}, or ${a[1]}` : `${a.slice(0, -1).join(", ")}, or ${a[a.length - 1]}`);
+const list = (a) => oneByOne(a);
 
 /** Question number k of a level: k picks the item in the round's own shuffled order, so a round never repeats an item. */
 export function makeMeaningQuestion(stage, k, rand) {

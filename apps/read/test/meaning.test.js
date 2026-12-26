@@ -122,7 +122,7 @@ test("a round has 8 different items, the answer is one of three choices, and the
     assert.equal(new Set(qs.map((q) => `${q.sentence ?? ""}${q.word}`)).size, PER_STAGE, `${id}: repeats`);
     for (const q of qs) {
       assert.equal(q.choices.length, 3); assert.equal(q.choices.filter((c) => c.word === q.answer).length, 1);
-      assert.ok(q.say.includes(q.answer) && q.prompt && q.hint && q.right, id);
+      assert.ok(q.say.toLowerCase().includes(q.answer.toLowerCase()) && q.prompt && q.hint && q.right, id);
     }
   }
 });

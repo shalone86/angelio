@@ -39,7 +39,7 @@ export const GROUPS = [
 export const ALL_LETTERS = GROUPS.flat();
 
 export { LETTERS, keyword, soundSay } from "./letter-sounds.js";
-import { LETTERS, keyword, soundSay, snd } from "./letter-sounds.js";
+import { LETTERS, keyword, soundSay, snd, oneByOne } from "./letter-sounds.js";
 
 export const RHYMES = [
   [["cat", "🐱"], ["hat", "🎩"]], [["dog", "🐶"], ["frog", "🐸"]], [["bee", "🐝"], ["tree", "🌳"]],
@@ -160,21 +160,21 @@ export function makeQuestion(stage, k, rand) {
       const right = pick(rand, LETTERS[l].words), ends = !!LETTERS[l].ends;
       const wrong = others(group.filter((x) => !sameSound(x, l) && !LETTERS[x].ends), [l], 2, rand).map((x) => pick(rand, LETTERS[x].words));
       const choices = shuffle([right, ...wrong], rand).map(([w, e]) => ({ word: w, emoji: e }));
-      const list = `${choices[0].word}, ${choices[1].word}, or ${choices[2].word}`;
+      const list = oneByOne(choices);
       return { type: "letters-picture", letter: l, ends, prompt: `Which one ${ends ? "ends" : "starts"} with ${l}?`, say: `Which one ${ends ? "ends" : "starts"} with ${l}? ${soundSay(l)}. ${list}?`,
         answer: right[0], choices };
     }
     case "first": {
       const l = pick(rand, ALL_LETTERS.filter((x) => !LETTERS[x].ends));
       const [w, e] = pick(rand, LETTERS[l].words);
-      return { type: "first", word: w, emoji: e, prompt: `${w} starts with…`, say: `${w}. What sound does ${w} start with?`, answer: l, choices: letterChoices(l, ALL_LETTERS, 4, rand) };
+      return { type: "first", word: w, emoji: e, prompt: `${w} starts with…`, say: `${w}. What sound does it start with?`, answer: l, choices: letterChoices(l, ALL_LETTERS, 4, rand) };
     }
     case "rhyme": {
       const [a, b] = pick(rand, RHYMES);
       const pool = RHYMES.flat().filter(([w]) => w !== a[0] && w !== b[0] && !rhymes(w, a[0]));
       const wrong = shuffle(pool, rand).slice(0, 2);
       const choices = shuffle([b, ...wrong], rand).map(([w, e]) => ({ word: w, emoji: e }));
-      const list = `${choices[0].word}, ${choices[1].word}, or ${choices[2].word}`;
+      const list = oneByOne(choices);
       return { type: "rhyme", word: a[0], emoji: a[1], prompt: `What rhymes with ${a[0]}?`, say: `What rhymes with ${a[0]}? ${list}?`,
         answer: b[0], choices };
     }
@@ -195,7 +195,7 @@ export function makeQuestion(stage, k, rand) {
       const [w, phrase] = set[k % set.length];
       const choices = [w, ...shuffle(set.map(([x]) => x).filter((x) => x !== w), rand), pick(rand, SIGHT_DECOYS), pick(rand, SIGHT_DECOYS)]
         .filter((x, i, a) => a.indexOf(x) === i).slice(0, 3); // the word, the lesson's other words, then sounded-out decoys
-      return { type: "sight", word: w, phrase, prompt: `Find the word “${w}”`, say: `Find the word: ${w}. Like in ${phrase}.`,
+      return { type: "sight", word: w, phrase, prompt: `Find the word “${w}”`, say: `Find the word. ${w}. Like in ${phrase}.`,
         answer: w, choices: shuffle(choices, rand).map((x) => ({ word: x })) };
     }
     case "blend": {

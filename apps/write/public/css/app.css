@@ -86,7 +86,8 @@
 
 /* Choices in dock */
 .short-choices { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; width: 100%; max-width: 580px; margin: 0 auto; }
-.short-card { flex: 1 1 140px; min-height: 66px; padding: 10px 16px; font: 800 clamp(1.05rem, 3.6vw, 1.3rem) var(--font-body); }
+.short-choices > .pick-row { flex: 1 1 200px; min-width: 0; }
+.short-card { flex: 1 1 0; min-width: 0; min-height: 66px; padding: 10px 16px; font: 800 clamp(1.05rem, 3.6vw, 1.3rem) var(--font-body); }
 .sentence-choices { display: flex; flex-direction: column; gap: 8px; align-items: stretch; width: 100%; max-width: 680px; margin: 0 auto; }
 .pick-row { display: flex; gap: 8px; align-items: center; }
 .pick-row.used { opacity: .4; }

@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v103-grammar";
+const VERSION = "v105-grammar";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "grammar";
@@ -16,7 +16,7 @@ const ASSETS = [
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/point.js", "js/kit/lesson.js",
   "js/today.js", "js/kit/sw-offline.js",
-  "js/things.js", "js/icons.js", "js/aloud.js", "js/host-voice.js", "js/host-lines.js",
+  "js/things.js", "js/icons.js", "js/aloud.js", "js/host-voice.js", "js/host-bob.js", "js/host-lines.js",
   "things/host-penguin.webp", "things/host-parrot.webp", "things/host-deer.webp", "things/host-wolf.webp", "things/host-swan.webp",
   // The pictures inside the lessons (tools/front-pics/questions.mjs).
   "things/adjective.webp", "things/adverb.webp", "things/apple.webp", "things/back.webp", "things/ball.webp", "things/bell.webp", "things/books.webp",

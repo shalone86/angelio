@@ -284,3 +284,12 @@ test("B closes a picker with its ✕, and a pop-up with no ✕ by its backdrop",
   press(B.B);
   assert.equal(backdropClicks, 1);
 });
+
+test("a TV remote: only a TV turns it on, and its keys are the controller's arrows, A and B", async () => {
+  const { isTv, remoteButton } = await import("../public/js/gamepad.js");
+  assert.ok(isTv("Mozilla/5.0 (Linux; Android 9; AFTKA) AppleWebKit/537.36 Silk/120 like Chrome/120 Safari/537.36"));
+  for (const ua of ["Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/120", "Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/120", "Mozilla/5.0 (Linux; Android 11; KFTRWI) Silk/120"]) assert.ok(!isTv(ua), ua);
+  assert.ok(isTv("a computer", "?tv=1")); assert.ok(!isTv("AFTKA", "?tv=0"));
+  assert.deepEqual(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Enter", "GoBack", "a"].map((key) => remoteButton({ key })), ["up", "down", "left", "right", "a", "b", null]);
+  assert.equal(remoteButton({ key: "Unidentified", keyCode: 4 }), "b"); assert.equal(remoteButton({ key: "", keyCode: 27 }), "b");
+});

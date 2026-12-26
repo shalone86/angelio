@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v98";
+const VERSION = "v100";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "fractions";
@@ -16,7 +16,7 @@ const ASSETS = [
   "js/draw.js", "js/fit.js", "js/lessons.js", "js/lessons45.js", "js/sense.js", "js/senseview.js",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/sticker-pics.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
-  "js/today.js", "js/host-voice.js", "js/host-lines.js", "things/host-chick.webp", "things/host-fox.webp", "things/host-owl.webp", "things/host-eagle.webp", "things/host-lion.webp", "js/kit/sw-offline.js",
+  "js/today.js", "js/host-voice.js", "js/host-bob.js", "js/host-lines.js", "things/host-chick.webp", "things/host-fox.webp", "things/host-owl.webp", "things/host-eagle.webp", "things/host-lion.webp", "js/kit/sw-offline.js",
   "js/kit/front.js", "js/kit/front-look.js",
   // The front page's pictures (tools/front-pics).
   "pics/g1-fair.webp", "pics/g1-halves-fourths.webp", "pics/g1-review.webp", "pics/g2-parts.webp", "pics/g2-review.webp", "pics/g2-shade.webp",

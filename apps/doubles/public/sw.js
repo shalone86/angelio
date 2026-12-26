@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v90-doubles";
+const VERSION = "v92-doubles";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "doubles";
@@ -28,7 +28,7 @@ const ASSETS = [
   "pics/g5-meet-order.webp", "pics/g5-meet-stacked.webp", "pics/g5-powers-of-ten.webp", "pics/g5-tenths-groups.webp", "pics/g5-two-digit-divisors.webp",
   "pics/g5-words-to-math.webp", "pics/hero.webp", "pics/tool-copy.webp", "pics/tool-mat.webp", "pics/tool-sense.webp", "pics/topic-1.webp",
   "pics/topic-2.webp", "pics/topic-3.webp", "pics/topic-4.webp", "pics/topic-5.webp",
-  "js/things.js", "js/icons.js", "js/host-voice.js", "js/host-lines.js", "things/host-frog.webp", "things/host-dog.webp", "things/host-cow.webp", "things/host-goat.webp", "things/host-octopus.webp",
+  "js/things.js", "js/icons.js", "js/host-voice.js", "js/host-bob.js", "js/host-lines.js", "things/host-frog.webp", "things/host-dog.webp", "things/host-cow.webp", "things/host-goat.webp", "things/host-octopus.webp",
   // The pictures inside the questions (tools/front-pics/questions.mjs).
   "things/abacus.webp", "things/apple.webp", "things/ball.webp", "things/basket.webp", "things/bear.webp", "things/book.webp", "things/books.webp",
   "things/bowling.webp", "things/box.webp", "things/bricks.webp", "things/bus.webp", "things/butterfly.webp", "things/candle.webp", "things/candy.webp",

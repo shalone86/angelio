@@ -356,9 +356,17 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Somebody sick on his feet hangs his head** (Trent, Dec 26): `sick: true` does it by itself for anybody standing.
 - **A person on a slope gets a level place** (Trent, Dec 26): the ground's height at his middle isn't enough, the steps beside him still cut his feet. Give the ground a level place there (`level:` in `india-shore`, `flat` in `shoreGround`).
 - **An opened cloak or cloth stays clear of the hand beside it** (Guadalupe, Dec 26): look at the moment it is all the way open.
+- **Somebody lying in a bed lies along it** (Martin and Rose, Dec 26): a lying figure's head points away from the camera at `face: 0`; for a bed with its headboard on the left use 1.5708. Look for the head on the pillow.
+- **A long thing in the hands never crosses the face** (Martin's broom, Dec 26): slant it, or hold it lower.
+- **Nothing on a table in front hides a face** (Kateri, Dec 26): a frame or a stand tall enough to cover the chin goes to the side, or stays out of the scene until the words speak of it.
+- **Baptism is three separate pours** (Kateri, Dec 26): `baptism-gourd` takes `pour: 1.15`, so one pour ends before the next begins at a normal reading speed. Look at a picture every half second.
+- **A paddle or an oar is as tall as the person and stays outside the boat** (Kateri, Dec 26): a wide blade in the water, the grip at his hands, the shaft clear of the side.
 - **Feet stand on a path, not in it** (Which Way, Dec 26): his words, "clipping has been a persistent issue in videos and games". `footing: true` in a stage lifts them. **To do:** the lessons: nearly all have feet 1 to 7 cm in the floor (`workshop/scripts/feet-check.mjs`); look at the big ones first (`last-supper`, `palm-sunday` on the donkey, `second-coming`, `vigil-sea`).
 - **People don't stand in furniture, or in each other** (Which Way, Dec 26): a sofa needs two spots a person apart (`seat-l`, `seat-r`); the bishop's step in `ordination-*` is only for an ordination (`step: none` otherwise); the Easter candle is at the font's left.
 - **What the words say they hold is in their hand** (Which Way, Dec 26): the shared sandwich, the ring at the proposal, the Gospel book. Look at the picture at that very word.
 - **Whoever reads the Gospel is behind the ambo, the open book before him** (Which Way, Dec 26): `gospel-ambo` (West), `gospel-east` (East).
 - **Water at a baptism runs over the head and into the font** (Which Way, Dec 26), never onto the floor.
 - **A supper has real dishes** (Which Way, Dec 26; first said Dec 22): `food:` on the family table.
+- **Mice are alive too** (Martin and Rose, Dec 26): "the mouse needs an idle, lay down, nibble". `C.lima.mouseIn` + `mouseLife` (`missions-lima.js`): sniff, sit up and nibble, wash, stretch, lie down, eat, run. Never a mouse that only breathes. "The mouse's stomach is transparent": `skin`/`fineLayer` leaves off undersides at y 0, so give anything that sits up, tips or is held `{ under: true }`.
+- **A bowl is held out in front, and set down clear of whoever stands there** (Martin and Rose, Dec 26): a woman with a veil or long hair uses `hold-low`; look again when the bowl goes back to its place.
+- **Somebody kneeling by a bed kneels beside it, not in it** (Martin and Rose, Dec 26): leave a person's width from the frame.

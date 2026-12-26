@@ -14,6 +14,7 @@ import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { leadIn, praise, tryAgain } from "./kit/vary.js";
 import { esc, starsHtml, starsFor, stickerHtml, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { onTv } from "./kit/gamepad.js";
 import { ASK, spoken, answerText } from "./quiz.js";
 import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
@@ -28,6 +29,7 @@ import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
 import { search, resultLine } from "./search.js";
 import { HYMN_CARDS } from "./hymn-cards.js";
+import { HISTORY, historyGroups, historyIds, inYearOrder, isHistoryCourse, learningOrder, lessonGroups } from "./history.js";
 import { SAINTS, groupTitle, isSaintsCourse, saintIds, saintSection, saintSections } from "./saints.js";
 import { GROW, partyBest, partyFile, partyFor, partyLevel, partyPicture, leftLine, sawIt, heardPart } from "./party.js";
 import { CLASSIC, isClassic, isClassicCourse, seasonMix, split } from "./classic.js";
@@ -88,6 +90,7 @@ const route = createRouter([
   [/^all\/(courses|lessons|albums|songs|hymns)$/, viewAll],
   [/^classic$/, viewClassic],
   [/^saints$/, viewSaints],
+  [/^history$/, viewHistory],
   [/^album\/([\w-]+)$/, (a) => viewSongs(albumById(a)?.items[0], a)],
   [/^album\/([\w-]+)\/([\w-]+)$/, (a, s) => viewSongs(s, a)],
   [/^song\/([\w-]+)$/, (s) => viewSongs(s)],
@@ -207,7 +210,7 @@ const shelf = (emoji, title, cards, all) => `
   <section class="shelf">
     <div class="shelf-head">
       <h2 class="shelf-title"><span aria-hidden="true">${emoji}</span> ${title}</h2>
-      ${all ? `<a class="btn small see-all" href="#/${["classic", "saints"].includes(all) ? all : `all/${all}`}">See all ▸</a>` : ""}
+      ${all ? `<a class="btn small see-all" href="#/${["classic", "saints", "history"].includes(all) ? all : `all/${all}`}">See all ▸</a>` : ""}
     </div>
     <div class="shelf-row">${cards}</div>
   </section>`;
@@ -230,9 +233,11 @@ function jesseCard() {
 
 // Every list, as cards: home shelves and the "See all" pages use the same ones.
 const newest = (list) => [...list].reverse();
+// The lessons that aren't in the Saints or the History section, course by course in the order they are learned (history.js).
+const faithGroups = () => { const saints = saintIds(LIB), past = historyIds(LIB), { lessons, courses } = split(LIB); return lessonGroups(lessons.filter((l) => !saints.has(l.id) && !past.has(l.id)), courses); };
 const LISTS = {
-  courses: { emoji: "🎓", title: "Courses", blurb: "Lessons in order, one after another.", cards: () => [...jesseCard(), ...split(LIB).courses.filter((c) => !isSaintsCourse(c)).map((c) => courseCard(c))] },
-  lessons: { emoji: "📚", title: "Lessons", blurb: "Watch, and try the quiz.", cards: () => { const saints = saintIds(LIB); return newest(split(LIB).lessons).filter((l) => !saints.has(l.id)).map((l) => lessonCard(l)); } },
+  courses: { emoji: "🎓", title: "Courses", blurb: "Lessons in order, one after another.", cards: () => [...jesseCard(), ...learningOrder(split(LIB).courses.filter((c) => !isSaintsCourse(c))).map((c) => courseCard(c))] },
+  lessons: { emoji: "📚", title: "Lessons", blurb: "Watch, and try the quiz.", cards: () => faithGroups().flatMap((g) => g.lessons.map((l) => lessonCard(l))) },
   albums: { emoji: "💿", title: "Albums", blurb: "Songs that play one after another.", cards: () => LIB.albums.map((a) => groupCard(`#/album/${a.id}`, a, LIB.songs, "songs")) },
   songs: { emoji: "🎵", title: "Songs", blurb: "Sing and dance!", cards: () => newest(LIB.songs).map((s) => card(`#/song/${s.id}`, s)) },
   hymns: { emoji: "🎶", title: "Hymns", blurb: "Tap one and sing along. The words light up.", cards: () => hymnsInOrder(seasonOn(seasonToday())?.id).map(hymnCard) },
@@ -330,11 +335,12 @@ const HOME_SCROLL = "watch:homeScroll";
 // A row on the home page. The Lessons row goes on through every lesson, the courses taking turns; the others show their first 12.
 function homeRow(k) {
   if (k === "saints") return saintsShelf();
+  if (k === "history") return historyShelf();
   if (k === "classic") return classicShelf();
   const L = LISTS[k], cards = k === "lessons" ? homeLessons().map((l) => lessonCard(l)) : L.cards().slice(0, 12);
   return cards.length ? shelf(L.emoji, L.title, cards.join(""), k) : "";
 }
-const homeLessons = () => { const saints = saintIds(LIB); return mixCourses(newest(split(LIB).lessons).filter((l) => !saints.has(l.id)), split(LIB).courses); };
+const homeLessons = () => mixCourses(faithGroups().flatMap((g) => g.lessons), split(LIB).courses);   // lesson 1 of each course, then lesson 2…
 function viewHome() {
   // in a church season (Advent, Christmas, Lent…), the lesson and song of the day come from that season's own, when it has some (his ask, Dec 17)
   const se = seasonOn(seasonToday()), inSeason = (list) => { const fit = se ? list.filter((x) => matchesSeason(x, se.id)) : []; return fit.length ? fit : list; };
@@ -398,9 +404,39 @@ function viewAll(kind) {
     <section class="watch watch-library">
       <div class="watch-top"><a class="btn library-back" href="#/"><span aria-hidden="true">←</span> Back</a>
         <h1 class="watch-title collection-heading">All ${L.title.toLowerCase()}<span class="muted small course-of">${cards.length} ${L.title.toLowerCase()}</span></h1></div>
-      ${kind === "hymns" ? hymnSections().map((s) => `<h2 class="shelf-title">${s.title}</h2><div class="video-grid">${s.cards.join("")}</div>`).join("") : `<div class="video-grid">${cards.join("")}</div>`}
+      ${kind === "hymns" ? hymnSections().map((s) => `<h2 class="shelf-title">${s.title}</h2><div class="video-grid">${s.cards.join("")}</div>`).join("") : kind === "lessons" ? faithGroups().map(lessonGroup).join("") + sectionLinks() : `<div class="video-grid">${cards.join("")}</div>`}
     </section>`;
   speak(`All the ${L.title.toLowerCase()}.`);
+  return mountCourseThumbs(app);
+}
+
+// A course's lessons under its name, in order; and at the end of all the lessons, the way on to the Saints and History.
+const inCourse = (c, l) => lessonCard(l).replace(`#/lesson/${l.id}`, `#/course/${c.id}/${l.id}`);
+const lessonGroup = ({ course: c, lessons }) => `
+      <div class="shelf-head saints-group"><h2 class="shelf-title">${c ? `<span aria-hidden="true">${c.emoji ?? "📚"}</span> ${esc(c.title)}` : "More lessons"}</h2>
+        ${c ? `<a class="btn small see-all" href="#/course/${c.id}">In order ▸</a>` : ""}</div>
+      <div class="video-grid">${lessons.map((l) => c ? inCourse(c, l) : lessonCard(l)).join("")}</div>`;
+const sectionLinks = () => { const links = [[saintSections(LIB).length, SAINTS, "saints"], [historyGroups(LIB).length, HISTORY, "history"]].filter((x) => x[0]); return links.length ? `<p class="center lessons-more">${links.map(([, s, to]) => `<a class="btn" href="#/${to}"><span aria-hidden="true">${s.emoji}</span> ${s.title} ▸</a>`).join(" ")}</p>` : ""; };
+
+// ───────── History: the story of the Church, oldest first (history.js) ─────────
+
+function historyShelf() {
+  const cards = historyGroups(LIB).flatMap((g) => g.lessons.map((l) => inCourse(g.course, l)));
+  return cards.length ? shelf(HISTORY.emoji, HISTORY.title, cards.join(""), "history") : "";
+}
+function viewHistory() {
+  const groups = historyGroups(LIB), n = groups.reduce((sum, g) => sum + g.lessons.length, 0);
+  if (!n) { location.hash = "#/"; return; }
+  app.innerHTML = `
+    <section class="watch watch-library">
+      <div class="watch-top"><a class="btn library-back" href="#/"><span aria-hidden="true">←</span> Back</a>
+        <h1 class="watch-title collection-heading">${HISTORY.title}<span class="muted small course-of">${n} lessons</span></h1></div>
+      <p class="muted center">${HISTORY.blurb}</p>
+      <div class="video-grid">${groups.map((g) => courseCard(g.course)).join("")}</div>
+      ${groups.map((g) => { const party = partyOf(g.course); return lessonGroup(g) + (party ? partyCard(party) : ""); }).join("")}
+    </section>`;
+  wireParties();
+  speak(`${HISTORY.title}. ${HISTORY.blurb}`);
   return mountCourseThumbs(app);
 }
 
@@ -466,7 +502,7 @@ function viewCourse(id) {
   const heroStyle = scene ? ` style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"` : items[0]?.poster ? ` style="--hero:url('${esc(new URL(items[0].poster, document.baseURI).href)}')"` : "";
   const seen = items.filter((l) => watched(l.id)).length;
   const party = partyOf(c);
-  const backTo = isClassicCourse(c, LIB.lessons) ? ["#/classic", CLASSIC.title] : isSaintsCourse(c) ? ["#/saints", SAINTS.title] : ["#/", "All courses"];
+  const backTo = isClassicCourse(c, LIB.lessons) ? ["#/classic", CLASSIC.title] : isSaintsCourse(c) ? ["#/saints", SAINTS.title] : isHistoryCourse(c) ? ["#/history", HISTORY.title] : ["#/", "All courses"];
   app.innerHTML = `
     <section class="watch course-page">
       <a class="back-pill" href="${backTo[0]}">← ${backTo[1]}</a>
@@ -538,9 +574,14 @@ function framed(frame, onEnd = () => {}) {
       document.documentElement.classList.toggle("click-along-full", on);
     }
     if (d.three === "size" && Number.isFinite(d.h)) frame.style.height = `${Math.min(2000, Math.max(200, Math.ceil(d.h)))}px`;
+    if (d.three === "back" && onTv()) history.back();
     if (d.three === "end") onEnd(d);
   };
   addEventListener("message", onMsg);
+  if (onTv()) {                                                          // on a TV the lesson fills the screen, and the remote goes straight to it
+    frame.parentElement.classList.add("full"); document.documentElement.classList.add("click-along-full");
+    frame.addEventListener("load", () => { frame.focus(); frame.contentWindow?.focus(); });
+  }
   return () => { removeEventListener("message", onMsg); document.documentElement.classList.remove("click-along-full"); };
 }
 
@@ -982,7 +1023,7 @@ if (STUDIO) addEventListener("message", (e) => {
   if (e.data.library) LIB = e.data.library;
   if (e.data.go && location.hash !== e.data.go) location.hash = e.data.go; else route();
 });
-fetch("data/library.json", { cache: "no-cache" }).then((r) => r.json()).then((j) => { LIB = visible(j); route(); if (STUDIO) parent.postMessage({ type: "studio-ready" }, location.origin); })
+fetch("data/library.json", { cache: "no-cache" }).then((r) => r.json()).then((j) => { LIB = inYearOrder(visible(j)); route(); if (STUDIO) parent.postMessage({ type: "studio-ready" }, location.origin); })
   .catch(() => { app.innerHTML = `<p class="center">Couldn't load the videos. Check the internet connection and try again.</p>`; });
 keepDockVisible();
 if (!STUDIO && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
