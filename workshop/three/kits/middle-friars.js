@@ -53,6 +53,9 @@
   const cypress = (THREE, scene, x, y, z, s, k = 0) => { const v = C.voxels?.cypressVox?.(k); if (v) put(THREE, scene, v, s, x, y, z, k); };
   const grassy = (F, n, seed, box, skip) => { const [x0, x1, z0, z1] = box; for (let i = 0; i < n; i++) { const x = x0 + hash(i, seed) * (x1 - x0), z = z0 + hash(i, seed + 1) * (z1 - z0), h = 0.05 + hash(i, seed + 2) * 0.11; if (skip(x, z)) continue; F.box(x, 0, z, x + 0.05, h, z + 0.05, pick(["#5a9240", "#83bc58"], i)); if (i % 4 === 0) F.box(x, h, z, x + 0.05, h + 0.05, z + 0.05, pick(FLOW, i, 3)); } };
 
+  // the kits after this one build with the same helpers
+  C.builders = { mod, clamp, soft, at, skin, put, place, spot, glow, clouds, flameAt, woodedHills, viewWindow, sky, lamp, room, flags, arch, either, shelf, pileVox, loafVox, tomeVox, cypress, grassy, OAK, GOLD, GRASS, LIME, ROOFW, TILE, WOODG, STONE, WOOD, LEAF, FLOW, BOOKS };
+
   // ───────── San Damiano ─────────
   /** The painted cross of San Damiano: Jesus with open eyes and arms spread wide, his Mother and Saint John at his side, a gold border with shells of red. 0.02 a block, foot at y 0. */
   const damianoCross = () => { const v = new Vox(), on = (x, y) => (Math.abs(x) <= 7 && y >= 0 && y < 66) || (Math.abs(x) <= 15 && y >= 12 && y < 40) || (Math.abs(x) <= 27 && y >= 38 && y < 52) || (Math.abs(x) <= 10 && y >= 62 && y < 70);

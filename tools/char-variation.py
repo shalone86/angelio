@@ -3742,6 +3742,57 @@ def princess_anna():
 MAKERS.update({"rastislav-idle": rastislav, "princess-anna-idle": princess_anna, "monk-orthodox-lying": lambda: lying(lambda: monk(*MONKS["monk-orthodox-idle"])),
                "monk-white-lying": lambda: lying(lambda: monk(*MONKS["monk-white-idle"]))})   # Saint Dominic, sick in his bed
 
+# ---- Missions and Reform (Dec 26, 2026) ------------------------------------------------------------------------------
+def juan_diego(pose="idle"):
+    """Saint Juan Diego, and the other men of Mexico (recolor the tilma): a cream shirt and trousers, and the tilma, a cloak woven
+    of cactus fiber, knotted on his shoulder; it crosses his chest and hangs down his back."""
+    TILMA, EDGE, CREAM = "#c08a4e", "#8e2a34", "#e6dcc4"
+    def shirt(x, y, z): return EDGE if x + z == 4 else TILMA if x + z > 4 else CREAM
+    return soldier(lambda x, y, d: None, shirt, legs=CREAM, sleeve=None, cloak=TILMA, pose=pose)
+
+
+def our_lady_of_guadalupe(pose="idle"):
+    """The Virgin Mary as she is on the tilma of Saint Juan Diego: a blue-green mantle full of gold stars with a gold edge, a rose
+    dress, and the dark sash of a mother who is waiting for her baby."""
+    h, k, p, fs = mary_idle("idle") if pose == "idle" else stand_pray(mary_idle("poses"))
+    out = []
+    for f in fs:
+        top = max(z for _, _, z, _ in f)
+        def paint(x, y, z, c):
+            if c == "#7b2333": return "#ffd75e" if (x * 3 + y * 5 + (top - z) * 2) % 7 == 0 and (y >= 3 or x in (0, 6)) else "#1f8a86"
+            if c == "#2a4f8f": return "#d98a92"
+            if c == "#203d70": return "#3a2430"
+            return c
+        out.append([(x, y, z, paint(x, y, z, c)) for x, y, z, c in f])
+    return h, k, p, out
+
+
+def of_japan(kind="man"):
+    """People of Japan in the days of Saint Francis Xavier, about 1550: a kimono that crosses at the neck, with a wide sash; the man's
+    hair in a topknot, the woman's pinned up in a bun."""
+    man = kind == "man"
+    rows, sash = (["#4a4e5e", "#4a4e5e", "#2f4a7a", "#2f4a7a"], "#d8ccb0") if man else (["#c85a72", "#c85a72", "#c85a72", "#c85a72"], "#e2b444")
+    h, k, p, fs = clergy(rows, sash)
+    out = []
+    for f in fs:
+        top = head_at(f)[0]
+        v = {(x, y, z): c for x, y, z, c in f}
+        front = min(y for x, y, z in v if x == 3 and z == top - 4)
+        v[(3, front, top - 4)] = "#f4f1e8"                                            # the white collar at the neck
+        for q in ([(3, 4, top + 1), (3, 5, top + 1)] if man else [(2, 5, top + 1), (3, 5, top + 1), (4, 5, top + 1), (2, 4, top + 1), (3, 4, top + 1), (4, 4, top + 1), (3, 5, top + 2)]): v[q] = HAIR
+        if not man: v[(3, 3, top + 1)] = "#e2b444"                                      # her comb
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+MAKERS.update({
+    "saint-juan-diego-idle": juan_diego, "saint-juan-diego-walk": lambda: juan_diego("walk"),
+    "our-lady-of-guadalupe-idle": our_lady_of_guadalupe, "our-lady-of-guadalupe-pray": lambda: our_lady_of_guadalupe("pray"),
+    "saint-francis-xavier-idle": lambda: clergy([CASSOCK] * 4, "#2c2c34", chest=COLLAR, beard=True),
+    "japan-man-idle": of_japan, "japan-woman-idle": lambda: of_japan("woman"),
+    "pope-clement-idle": lambda: with_hat(lambda: clergy([POPE, POPE, CARDINAL, CARDINAL], CARDINAL, chest=CROSS, beard=True), "zucchetto-white"),
+})
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
