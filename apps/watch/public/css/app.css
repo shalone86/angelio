@@ -433,3 +433,11 @@ html.s3d-lock, html.s3d-lock body { overflow: hidden; }
 .ww-band i { flex: none; font: 800 1.1rem/1 var(--font-display); background: #ffc93c; color: #33261a; border-radius: 99px; padding: 14px 18px; box-shadow: 0 4px 0 #c98f12; }
 .ww-band:active { transform: translateY(3px); box-shadow: none; }
 @media (max-width: 520px) { .ww-band { flex-wrap: wrap; } .ww-band span { flex-basis: 60%; } .ww-band i { width: 100%; text-align: center; padding: 14px 0; } }
+
+/* A song sung whole: its gold star, on the card and over the page for a moment */
+.seen.star, .seen-mini.star { background: #fff7d6; }
+.song-star-pop { position: fixed; width: max-content; max-width: 94vw; box-sizing: border-box; z-index: 60; left: 50%; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 99px;
+  background: #fef3c7; color: #5b3206; border: 3px solid #f0b429; box-shadow: 0 8px 24px rgb(0 0 0 / .25); font: 800 1.15rem/1.2 var(--font-display, "Baloo 2", sans-serif); pointer-events: none; animation: song-star .5s cubic-bezier(.3, 1.6, .5, 1); }
+.song-star-pop span { font-size: 2rem; }
+@keyframes song-star { from { transform: translate(-50%, -90px) scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .song-star-pop { animation: none; } }

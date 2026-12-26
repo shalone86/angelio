@@ -1,5 +1,5 @@
 // Which Way, Lord?: one scene of the story as a lesson stage (js/lesson3d/core.js), and the cues a choice adds while it plays.
-import { dress, FAMILIES } from "./people.js";
+import { dress, familyOf } from "./people.js";
 
 /** About when each word is said, before any voice is heard (as the lessons do it: workshop/scripts/three.mjs `fakeWords`). */
 export function wordTimes(text) {
@@ -35,9 +35,10 @@ export function moreMarks(core) {
 /** The scene as the engine's lesson. */
 export function lessonOf(scene, data) {
   const cast = Object.fromEntries(Object.entries(scene.cast ?? {}).map(([k, c]) => [k, { ...dress(c, data.people), walks: true }]));
-  const props = Object.fromEntries(Object.entries(scene.props ?? {}).map(([k, p]) => [k, p.fam != null ? { ...p, skin: FAMILIES[p.fam].skin, hair: FAMILIES[p.fam].hair } : p.model ? { ...p, vox: data.places.vox[p.model] } : p]));
+  const props = Object.fromEntries(Object.entries(scene.props ?? {}).map(([k, p]) => [k, p.fam != null ? { ...p, skin: familyOf(p.fam).skin, hair: familyOf(p.fam).hair } : p.model ? { ...p, vox: data.places.vox[p.model] } : p]));
   const say = scene.say ?? "";
-  return { title: "Which Way, Lord?", stage: { ...(data.places.sets[scene.place] ?? {}), statues: data.places.statues, ...(scene.opts ?? {}), set: scene.place, spots: scene.marks, views: scene.shots, cast, props },
+  const food = scene.opts?.food, table = food ? { supper: food, models: Object.fromEntries(food.map((f) => [f, data.places.foods[f]])) } : {};   // the dishes on the family's table
+  return { title: "Which Way, Lord?", stage: { footing: true, ...(data.places.sets[scene.place] ?? {}), ...table, statues: data.places.statues, ...(scene.opts ?? {}), set: scene.place, spots: scene.marks, views: scene.shots, cast, props },
     sections: [{ id: scene.id, say, words: wordTimes(say), cues: [{ at: 0, camera: scene.shotStart ?? scene.shot ?? "wide", ...(scene.start ?? {}) }, ...(scene.cues ?? []).map((c) => ({ ...c, at: whenSaid(c.at, say) }))] }] };
 }
 /** A choice's cues, from now on. */

@@ -217,7 +217,7 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .game-tile[data-game="procession"] .game-cover { background: linear-gradient(135deg, #2a5fa8, #548ccb, #7fb9f0); }
 .game-tile[data-game="belltower"] .game-cover { background: linear-gradient(135deg, #4a3c86, #7364af, #9c8bda); }
 .game-tile[data-game="kitchen"] .game-cover { background: linear-gradient(135deg, #7a2350, #9f396b, #c05085); }
-.game-tile[data-game="which-way"] .game-cover { background: linear-gradient(#9fd8ff, #dff3ff 52%, #8ccb5e 52.5%, #5fa544); } /* its sky and grass, meeting at the icon's own horizon */
+.game-tile[data-game="which-way"] .game-cover { background: linear-gradient(135deg, #1f86c4, #57afde, #8fd8f7); }
 .game-cover img { width: 58%; max-width: 170px; height: auto; aspect-ratio: 1; border-radius: 22%; box-shadow: 0 6px 16px rgb(0 0 0 / .22); } /* scales with the tile, centered */
 .game-cover .big-emoji { font-size: 3rem; line-height: 1; }
 

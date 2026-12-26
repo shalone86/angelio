@@ -358,3 +358,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Nothing on a table in front hides a face** (Kateri, Dec 26): a frame or a stand tall enough to cover the chin goes to the side, or stays out of the scene until the words speak of it.
 - **Baptism is three separate pours** (Kateri, Dec 26): `baptism-gourd` takes `pour: 1.15`, so one pour ends before the next begins at a normal reading speed. Look at a picture every half second.
 - **A paddle or an oar is as tall as the person and stays outside the boat** (Kateri, Dec 26): a wide blade in the water, the grip at his hands, the shaft clear of the side.
+- **Feet stand on a path, not in it** (Which Way, Dec 26): his words, "clipping has been a persistent issue in videos and games". `footing: true` in a stage lifts them. **To do:** the lessons: nearly all have feet 1 to 7 cm in the floor (`workshop/scripts/feet-check.mjs`); look at the big ones first (`last-supper`, `palm-sunday` on the donkey, `second-coming`, `vigil-sea`).
+- **People don't stand in furniture, or in each other** (Which Way, Dec 26): a sofa needs two spots a person apart (`seat-l`, `seat-r`); the bishop's step in `ordination-*` is only for an ordination (`step: none` otherwise); the Easter candle is at the font's left.
+- **What the words say they hold is in their hand** (Which Way, Dec 26): the shared sandwich, the ring at the proposal, the Gospel book. Look at the picture at that very word.
+- **Whoever reads the Gospel is behind the ambo, the open book before him** (Which Way, Dec 26): `gospel-ambo` (West), `gospel-east` (East).
+- **Water at a baptism runs over the head and into the font** (Which Way, Dec 26), never onto the floor.
+- **A supper has real dishes** (Which Way, Dec 26; first said Dec 22): `food:` on the family table.

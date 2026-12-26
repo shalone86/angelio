@@ -4,6 +4,7 @@
 // `player` is already cleaned (data.js cleanPlayer). Nothing here may throw into the page: if 3D can't start, mountSong
 // rejects and the caller shows the video instead.
 import { readVox } from "../vox.js";
+import { heardPart } from "../party.js";
 import { beatList, sectionsFor, timedLines, lineIndexAt, litWords, wordsOf, clock } from "./data.js";
 import { createStage } from "./stage.js";
 
@@ -96,7 +97,7 @@ export async function mountSong(host, { item, player, audioUrl, onEnd, threeSrc,
     noteEl.textContent = navigator.onLine === false ? "📵 This song isn't saved on this device. Pick another one, or sing it when we're back online." : "This song didn't load. Try again in a moment.";
     host.dispatchEvent(new CustomEvent("s3d-offline", { detail: noteEl.textContent }));
   });
-  audio.addEventListener("ended", () => { playing = false; ended = true; showPlay(); bigBtn.hidden = false; bigBtn.querySelector("b").textContent = "Again!"; onEnd?.(); });
+  audio.addEventListener("ended", () => { playing = false; ended = true; showPlay(); bigBtn.hidden = false; bigBtn.querySelector("b").textContent = "Again!"; onEnd?.(heardPart(audio)); });
 
   function showPlay() { playBtn.textContent = playing ? "⏸" : "▶"; playBtn.setAttribute("aria-label", playing ? "Pause" : "Play"); }
   async function play() {
