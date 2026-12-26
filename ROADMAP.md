@@ -685,10 +685,10 @@ questions, public domain).
   responsibilities. A natural tie-in with Catholic social teaching: the common good, the dignity of
   every person, and subsidiarity (solve things at the most local level first).
 
-## Maybe someday (his ideas, not part of 1.0)
+## Maybe someday (not part of 1.0)
 
-- **Vocation adventure** (Dec 26, 2026): a choose-your-life game, from Baptism on. `docs/wip/vocation-adventure.md`
-- **Angelio on TV** (Dec 26, 2026): a Roku app, lessons and the adventure played with the remote. `docs/wip/tv-app.md`
+- **Vocation adventure** (his wife's idea, Dec 26, 2026; he wants it on the site and on TV): a choose-your-life game, from Baptism on. `docs/wip/vocation-adventure.md`
+- **Angelio on TV** (Dec 26, 2026): Roku and Fire TV (he has both to test on), lessons and the adventure played with the remote. `docs/wip/tv-app.md`
 
 ## Platform
 

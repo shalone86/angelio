@@ -26,24 +26,32 @@ export function ofTheDay(list, salt, date = new Date()) {
 /** The old video lessons (Watch & Sing's "Classic Videos"; the same rule as its classic.js, a test compares them). */
 export const isClassic = (l) => (typeof l.classic === "boolean" ? l.classic : !l.lesson3d);
 
+/** The home page's Watch & Sing topics, by course (his notes, Dec 26, 2026: "1 for saints, 1 for history, 1 for the season and so forth"). */
+export const TOPICS = [
+  { label: "Saints", has: (c) => /^saints-/.test(c.id) },
+  { label: "History", has: (c) => /^(early-church|middle-ages|missions|modern|history)/.test(c.id) }, // the four era courses
+  ...["believe", "celebrate", "live", "pray"].map((id) => ({ catechism: true, has: (c) => c.id === id })), // each named by its own title
+];
+
 /**
- * The lessons in the home page's Watch & Sing row: new ones only, a different set every day, the courses taking turns so the row shows how
- * much there is. In a season up to half are the season's and come first; never another season's. Each gets `from`, its course's title.
+ * One new lesson for each topic, the next one in it every day: the season's first (when there is one), then a saint, history and the four parts
+ * of the Catechism. Always six: in a season the four parts take turns, three a day. Never another season's lesson. Each gets `from`, its label.
  */
-export function lessonsOfTheDay(lessons, courses, count, date = new Date()) {
-  const day = dayNumber(date), se = seasonOn(date).id, from = new Map();
-  const seasonal = new Set(); // in a season's course (Philip's Fast in Advent and Christmas), even with no season tag of its own
-  for (const c of courses) for (const id of c.items ?? []) { if (!from.has(id)) from.set(id, c.title); if (seasonsOf(c).length) seasonal.add(id); }
-  const m = new Date(day * 86400000).getUTCMonth(); // Halloween has no season tag: October only
-  const fresh = lessons.filter((l) => !isClassic(l) && (m === 9 || !/halloween/i.test(l.title ?? ""))), all = fresh.length ? fresh : lessons;
-  const turns = (list) => {
-    const piles = new Map();
-    for (const l of list) { const k = from.get(l.id) ?? ""; piles.set(k, [...(piles.get(k) ?? []), l]); }
-    const spun = [...piles.values()].map((p) => p.map((_, i) => p[(i + day + Math.floor(day / piles.size)) % p.length])), out = [];
-    for (let i = 0; spun.some((p) => i < p.length); i++) for (let k = 0; k < spun.length; k++) { const p = spun[(k + day) % spun.length]; if (i < p.length) out.push(p[i]); }
-    return out;
+export function lessonsOfTheDay(lessons, courses, date = new Date()) {
+  const day = dayNumber(date), se = seasonOn(date), now = new Map(lessons.filter((l) => !isClassic(l)).map((l) => [l.id, l]));
+  if (new Date(day * 86400000).getUTCMonth() !== 9) for (const l of [...now.values()]) if (/halloween/i.test(l.title ?? "")) now.delete(l.id); // October only
+  const used = new Set(), out = [];
+  const add = (list, from) => {
+    const pool = list.filter((l) => l && !used.has(l.id)); if (!pool.length) return;
+    const l = pool[day % pool.length]; used.add(l.id); out.push({ ...l, from });
   };
-  const mine = se === "ordinary" ? [] : turns(all.filter((l) => matchesSeason(l, se))), rest = turns(all.filter((l) => !seasonsOf(l).length && (!seasonal.has(l.id) || se === "ordinary")));
-  const first = mine.slice(0, Math.max(Math.ceil(count / 2), count - rest.length));
-  return [...first, ...rest].slice(0, count).map((l) => ({ ...l, from: from.get(l.id) ?? "" }));
+  const inSeason = se.id !== "ordinary";
+  if (inSeason) add([...now.values()].filter((l) => matchesSeason(l, se.id)), se.label);
+  let part = 0;
+  for (const t of TOPICS) {
+    const mine = courses.filter(t.has); if (!mine.length || (t.catechism && inSeason && part++ === day % 4)) continue;
+    const list = [...new Set(mine.flatMap((c) => c.items ?? []))].map((id) => now.get(id));
+    add(list.filter((l) => l && (!seasonsOf(l).length || !inSeason || matchesSeason(l, se.id))), t.label ?? mine[0].title);
+  }
+  return out;
 }

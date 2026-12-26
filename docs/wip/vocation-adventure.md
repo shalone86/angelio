@@ -1,8 +1,8 @@
-# Vocation adventure (his idea, Dec 26, 2026)
+# Vocation adventure (his wife's idea, Dec 26, 2026)
 
 **Status:** idea only, nothing built. **Next step:** he picks the name and the first small version, below.
 
-**His idea:** choose your adventure, like the Game of Life. Pick a boy or a girl, get baptized in the East or the West, then choose as you go:
+**The idea:** choose your adventure, like the Game of Life. Pick a boy or a girl, get baptized in the East or the West, then choose as you go:
 marriage, priest, monk or nun, hermit, single life. Things happen and each pick can change the story a lot: college, seminary, build your
 hermit's hut, sing in the choir or be a cantor, become a deacon, a catechist, a bishop, a cardinal, join the military.
 
@@ -22,4 +22,5 @@ hermit's hut, sing in the choir or be a cantor, become a deacon, a catechist, a 
 - A calling is found with prayer and other people's help; it isn't only a pick. "Pray about it" should be a real choice that changes what comes next.
 
 ## First small version
-Boy or girl, East or West, three callings (marriage, priest or nun, hermit), about 20 scenes. His kids play it; then add callings.
+Boy or girl (2) × East or West (2) × three callings (marriage, priest or nun, hermit) = **12 lives**. Then 3 surprises, dealt from about 6 that
+fit each life, with 2 choices each: 20 sets × 8 = 160 ways through, so about **1,900 different stories** from a few dozen short scenes. His kids play it; then add callings.

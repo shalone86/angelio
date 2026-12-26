@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { lessonsOfTheDay, isClassic } from "../public/js/day-picks.js";
+import { lessonsOfTheDay, isClassic, TOPICS } from "../public/js/day-picks.js";
 import { seasonOn, matchesSeason, seasonsOf } from "../public/js/season.js";
 import * as watch from "../../apps/watch/public/js/classic.js";
 
@@ -10,28 +10,28 @@ const LIB = JSON.parse(fs.readFileSync(new URL("../../apps/watch/public/data/lib
 const lessons = LIB.lessons.filter((l) => !l.hidden);
 const days = Array.from({ length: 366 }, (_, i) => new Date(Date.UTC(2027, 0, 1 + i, 12)).toISOString().slice(0, 10));
 
-test("every day: six different new lessons, none from another season", () => {
+test("every day: six different new lessons, one a topic, none from another season", () => {
   for (const day of days) {
-    const row = lessonsOfTheDay(lessons, LIB.courses, 6, day), se = seasonOn(day).id;
+    const row = lessonsOfTheDay(lessons, LIB.courses, day), se = seasonOn(day), from = row.map((l) => l.from);
     assert.equal(new Set(row.map((l) => l.id)).size, 6, day);
+    assert.equal(new Set(from).size, 6, `${day} ${from}`);
+    assert.ok(from.includes("Saints") && from.includes("History"), day);
+    if (se.id !== "ordinary") assert.equal(from[0], se.label, day);
     for (const l of row) {
       assert.ok(!isClassic(l), `${day} ${l.id}`);
-      if (se !== "ordinary") assert.ok(matchesSeason(l, se) || !seasonsOf(l).length, `${day} ${l.id}`);
+      if (se.id !== "ordinary") assert.ok(matchesSeason(l, se.id) || !seasonsOf(l).length, `${day} ${l.id}`);
+      assert.ok(!/halloween/i.test(l.title) || day.slice(5, 7) === "10", day);
     }
   }
 });
-test("the row changes from day to day, and shows several courses", () => {
-  const key = (d) => lessonsOfTheDay(lessons, LIB.courses, 6, d).map((l) => l.id).join();
-  assert.notEqual(key("2027-07-06"), key("2027-07-07"));
-  assert.ok(new Set(lessonsOfTheDay(lessons, LIB.courses, 6, "2027-07-06").map((l) => l.from)).size >= 5);
+test("the row changes from day to day", () => {
+  const ids = (d) => lessonsOfTheDay(lessons, LIB.courses, d).map((l) => l.id);
+  const next = ids("2027-07-07"); assert.ok(ids("2027-07-06").every((id) => !next.includes(id)));
 });
-test("over a year every new lesson that isn't tied to a season gets its turn", () => {
-  const seen = new Set(days.flatMap((d) => lessonsOfTheDay(lessons, LIB.courses, 6, d).map((l) => l.id)));
-  assert.deepEqual(lessons.filter((l) => !isClassic(l) && !seasonsOf(l).length && !/halloween/i.test(l.title) && !seen.has(l.id)).map((l) => l.id), []);
-});
-test("Halloween only in October", () => {
-  const has = (d) => lessonsOfTheDay(lessons, LIB.courses, 200, d).some((l) => /halloween/i.test(l.title));
-  assert.ok(has("2027-10-20")); assert.ok(!has("2026-12-26")); assert.ok(!has("2027-07-06"));
+test("over a year every new lesson of these topics that isn't tied to a season gets its turn", () => {
+  const seen = new Set(days.flatMap((d) => lessonsOfTheDay(lessons, LIB.courses, d).map((l) => l.id)));
+  const listed = new Set(LIB.courses.filter((c) => TOPICS.some((t) => t.has(c))).flatMap((c) => c.items));
+  assert.deepEqual(lessons.filter((l) => listed.has(l.id) && !isClassic(l) && !seasonsOf(l).length && !/halloween/i.test(l.title) && !seen.has(l.id)).map((l) => l.id), []);
 });
 test("a classic here is a classic in Watch & Sing", () => {
   for (const l of [...LIB.lessons, { classic: true, lesson3d: "x" }, { classic: false }]) assert.equal(isClassic(l), watch.isClassic(l));

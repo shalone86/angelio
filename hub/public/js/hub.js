@@ -32,7 +32,7 @@ catalog.innerHTML = SUBJECTS.filter((s) => subject ? s.id === subject : !s.page)
   return `<section class="subject" id="${s.id}" aria-label="${esc(s.title)} apps" style="--c:${s.color}">${heading}<div class="tiles">${live.map(tile).join("")}</div></section>`;
 }).join("");
 
-// Watch & Sing's box: the app, plus six new lessons and a song, different every day. His kids swipe a row and pick a video themselves and
+// Watch & Sing's box: the app, plus a new lesson from each topic (season, saints, history, the Catechism) and a song, different every day. His kids swipe a row and pick a video themselves and
 // hardly ever open a course (his note, Dec 23, 2026), so there's no course here and one tap plays. A phone swipes; a wide screen shows two rows.
 // ?date=2026-12-10 (or localStorage "watch:date", like Watch & Sing) previews another day.
 const today = (() => {
@@ -52,7 +52,7 @@ const faithTiles = document.querySelector("#faith .tiles");
 if (faithTiles) fetch("/watch/data/library.json").then((r) => r.json()).then((lib) => {
   const lessons = lib.lessons.filter((x) => !x.hidden), song = ofTheDay(lib.songs.filter((x) => !x.hidden), 3, today);
   faithTiles.insertAdjacentHTML("beforeend",
-    lessonsOfTheDay(lessons, lib.courses, 6, today).map((l) => dayTile(`/watch/#/lesson/${l.id}`, l.from || "Lesson", l.title, l.poster)).join("")
+    lessonsOfTheDay(lessons, lib.courses, today).map((l) => dayTile(`/watch/#/lesson/${l.id}`, l.from || "Lesson", l.title, l.poster)).join("")
     + (song ? dayTile(`/watch/#/song/${song.id}`, "Song of the day", song.title, song.poster) : ""));
 }).catch(() => {});
 
