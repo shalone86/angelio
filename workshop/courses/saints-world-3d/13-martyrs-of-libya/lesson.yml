@@ -1,0 +1,431 @@
+# Saints of the Whole World 13: the 21 Martyrs of Libya, the last saints lesson. A village on the Nile, a building site by the sea, the one room they shared, the seashore, heaven with all twenty-one, and the new church in their village.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# For grown-ups: ISIS beheaded them on the beach near Sirte and made a film of it. The lesson says plainly that ISIS killed them because they would not leave Jesus, shows no one being hurt, and leaves out how. Nobody should look for the film.
+# Matthew's words are told as "people say": no witness is named. The sources disagree on his country (Ghana or Chad) and on whether he was a Christian before, so the lesson says neither.
+title: The Twenty-One Martyrs of Libya
+slug: martyrs-of-libya
+status: draft
+course: saints-world-3d
+number: 13
+excerpt: >-
+  Twenty-one friends who would not stop saying the name of Jesus. For kids.
+watch_id: martyrs-of-libya
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, history-saints, whole-world, clean-monday, whole-world-2, whole-world-3, whole-world-4, middle-benedict, whole-world-5]
+kicker: Saints of the Whole World · Saint 13
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  respell: { Coptic: Koptik, Copts: Kopts, Sameh: Sahmeh, Hany: Hahnee, Bishoy: Beeshoy, "2015": twenty fifteen, "2018": twenty eighteen, "2023": twenty twenty three }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    matthew: { speaker: "qwen:saint-andrew", speed: 0.93 }
+    friends: { speaker: "qwen:saint-james", speed: 0.9 }
+    father: { speaker: "qwen:saint-lawrence", speed: 0.88 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a3a8a", "#c87ab0", "#ffd9b0"]
+  lead: "The"
+  title: "21 Martyrs"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: martyr-libya-short-idle, size: 1.6, pos: [0, 0, 0.25], look: { shoes: "#4a3020", hair: "#17110d", eyes: "#2a1a10", skin: "#5a3820" } }
+    - { figure: martyr-libya-beard-idle, size: 1.6, pos: [-1.45, 0, -0.15], face: 0.2, look: { shoes: "#4a3020", hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: martyr-libya-idle, size: 1.6, pos: [1.45, 0, -0.15], face: -0.2, look: { shoes: "#4a3020", hair: "#241812", eyes: "#2a1a10", skin: "#b88858" } }
+stage:
+  set: copt-village
+  cast:
+    hany-v: { body: man, figure: man-idle, mark: hany, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+    sameh-v: { body: man-beard, figure: man-beard-idle, mark: sameh, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
+    bishoy-v: { body: man, figure: man-idle, mark: bishoy, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
+    samuel-v: { body: man, figure: man-short-idle, mark: samuel, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
+    mom-v: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#3f7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    girl-v: { body: child-girl, figure: child-girl-idle, mark: girl, recolor: { "#3399cc": "#c08a60" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a60", dress: "#c84a5a", shoes: "#5a3b26" } }
+    dad-v: { body: old-man, figure: old-man-idle, mark: dad, look: { eyes: "#2a1a10", skin: "#b88858", shirt: "#7a8a9a", belt: "#4a3020", shoes: "#5a4030" } }
+  away:
+    site:
+      set: libya-site
+      cast:
+        w-1: { body: man, figure: man-idle, mark: w1, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        w-2: { body: man-beard, figure: man-beard-idle, mark: w2, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        w-3: { body: man, figure: man-idle, mark: w3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        w-4: { body: man, figure: man-short-idle, mark: w4, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
+        w-5: { body: man-beard, figure: man-beard-idle, mark: w5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
+        w-6: { body: man, figure: man-idle, mark: w6, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        crane: { kit: site-crane, mark: crane }
+    room:
+      set: workers-room
+      cast:
+        s-1: { body: man, figure: man-idle, mark: s1, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        s-2: { body: man-beard, figure: man-beard-idle, mark: s2, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        s-3: { body: man, figure: man-idle, mark: s3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        s-4: { body: man, figure: man-short-idle, mark: s4, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
+        s-5: { body: man-beard, figure: man-beard-idle, mark: s5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
+        s-6: { body: man, figure: man-idle, mark: s6, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        s-7: { body: man, figure: man-short-idle, mark: s7, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab0", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        notes: { kit: song-notes, mark: notes, wide: 2.4, hidden: true }
+    taken:
+      set: libya-site
+      steps: true
+      cast:
+        t-1: { body: man, figure: man-idle, mark: r1, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-2: { body: man-beard, figure: man-beard-idle, mark: r2, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        t-3: { body: man, figure: man-idle, mark: r3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-4: { body: man, figure: man-short-idle, mark: r4, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-5: { body: man-beard, figure: man-beard-idle, mark: r5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-6: { body: man, figure: man-idle, mark: r6, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-7: { body: man, figure: man-short-idle, mark: r7, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        t-8: { body: man-beard, figure: man-beard-idle, mark: r8, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-9: { body: man, figure: man-idle, mark: r9, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        matthew-t: { body: man, figure: man-short-idle, mark: r10, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5a3820", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-11: { body: man, figure: man-idle, mark: r11, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-12: { body: man, figure: man-idle, mark: r12, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-13: { body: man, figure: man-short-idle, mark: r13, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-14: { body: man-beard, figure: man-beard-idle, mark: r14, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        t-15: { body: man, figure: man-idle, mark: r15, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-16: { body: man, figure: man-short-idle, mark: r16, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d0a078", shirt: "#8a5ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        t-17: { body: man-beard, figure: man-beard-idle, mark: r17, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c08a5c", shirt: "#c84a5a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-18: { body: man, figure: man-idle, mark: r18, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b98254", shirt: "#c8603a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-19: { body: man, figure: man-short-idle, mark: r19, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", shirt: "#e0a83a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-20: { body: man-beard, figure: man-beard-idle, mark: r20, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shirt: "#3f9a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        t-21: { body: man, figure: man-idle, mark: r21, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a7ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        g-1: { body: man-beard, figure: man-beard-idle, mark: g1-in, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#c89a70", shirt: "#26262c", belt: "#17171c", shoes: "#1a1a1e" } }
+        g-2: { body: man-beard, figure: man-beard-idle, mark: g2-in, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b88858", shirt: "#26262c", belt: "#17171c", shoes: "#1a1a1e" } }
+    shore:
+      set: libya-shore
+      cast:
+        m-1: { body: man, figure: martyr-libya-idle, mark: r1, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
+        m-2: { body: man-beard, figure: martyr-libya-beard-idle, mark: r2, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
+        friends-m: { body: man, figure: martyr-libya-idle, mark: r3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shoes: "#4a3020" } }
+        m-4: { body: man, figure: martyr-libya-short-idle, mark: r4, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
+        m-5: { body: man-beard, figure: martyr-libya-beard-idle, mark: r5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
+        m-6: { body: man, figure: martyr-libya-idle, mark: r6, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
+        m-7: { body: man, figure: martyr-libya-short-idle, mark: r7, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
+        m-8: { body: man-beard, figure: martyr-libya-beard-idle, mark: r8, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
+        m-9: { body: man, figure: martyr-libya-idle, mark: r9, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
+        m-10: { body: man, figure: martyr-libya-short-idle, mark: r10, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5a3820", shoes: "#4a3020" } }
+        m-11: { body: man, figure: martyr-libya-idle, mark: r11, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
+        m-12: { body: man, figure: martyr-libya-idle, mark: r12, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
+        m-13: { body: man, figure: martyr-libya-short-idle, mark: r13, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
+        m-14: { body: man-beard, figure: martyr-libya-beard-idle, mark: r14, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
+        m-15: { body: man, figure: martyr-libya-idle, mark: r15, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
+        m-16: { body: man, figure: martyr-libya-short-idle, mark: r16, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
+        m-17: { body: man-beard, figure: martyr-libya-beard-idle, mark: r17, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c08a5c", shoes: "#4a3020" } }
+        m-18: { body: man, figure: martyr-libya-idle, mark: r18, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
+        m-19: { body: man, figure: martyr-libya-short-idle, mark: r19, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
+        m-20: { body: man-beard, figure: martyr-libya-beard-idle, mark: r20, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
+        m-21: { body: man, figure: martyr-libya-idle, mark: r21, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
+      props:
+        crowns: { kit: crowns-21, mark: crowns }
+    family:
+      set: martyrs-church
+      cast:
+        father-h: { body: old-man, figure: old-man-idle, mark: say, look: { eyes: "#2a1a10", skin: "#b88858", shirt: "#7a8a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        mother-h: { body: woman, figure: woman-veil-idle, mark: by, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#3f7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+    heaven:
+      set: heaven-21
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        h-1: { body: man, figure: martyr-libya-idle, mark: r1, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
+        h-2: { body: man-beard, figure: martyr-libya-beard-idle, mark: r2, halo: add, pose: pray-standing, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
+        h-3: { body: man, figure: martyr-libya-idle, mark: r3, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a5c", shoes: "#4a3020" } }
+        h-4: { body: man, figure: martyr-libya-short-idle, mark: r4, halo: add, pose: pray-standing, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
+        h-5: { body: man-beard, figure: martyr-libya-beard-idle, mark: r5, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
+        h-6: { body: man, figure: martyr-libya-idle, mark: r6, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
+        h-7: { body: man, figure: martyr-libya-short-idle, mark: r7, halo: add, pose: pray-standing, look: { hair: "#241812", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
+        h-8: { body: man-beard, figure: martyr-libya-beard-idle, mark: r8, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
+        h-9: { body: man, figure: martyr-libya-idle, mark: r9, halo: add, pose: pray-standing, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
+        h-10: { body: man, figure: martyr-libya-short-idle, mark: r10, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#5a3820", shoes: "#4a3020" } }
+        h-11: { body: man, figure: martyr-libya-idle, mark: r11, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
+        h-12: { body: man, figure: martyr-libya-idle, mark: r12, halo: add, pose: pray-standing, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
+        h-13: { body: man, figure: martyr-libya-short-idle, mark: r13, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
+        h-14: { body: man-beard, figure: martyr-libya-beard-idle, mark: r14, halo: add, pose: pray-standing, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
+        h-15: { body: man, figure: martyr-libya-idle, mark: r15, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#dcb088", shoes: "#4a3020" } }
+        h-16: { body: man, figure: martyr-libya-short-idle, mark: r16, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d0a078", shoes: "#4a3020" } }
+        h-17: { body: man-beard, figure: martyr-libya-beard-idle, mark: r17, halo: add, pose: pray-standing, look: { hair: "#241812", eyes: "#2a1a10", skin: "#c08a5c", shoes: "#4a3020" } }
+        h-18: { body: man, figure: martyr-libya-idle, mark: r18, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b98254", shoes: "#4a3020" } }
+        h-19: { body: man, figure: martyr-libya-short-idle, mark: r19, halo: add, pose: pray-standing, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#c89060", shoes: "#4a3020" } }
+        h-20: { body: man-beard, figure: martyr-libya-beard-idle, mark: r20, halo: add, pose: pray-standing, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#cc9c6c", shoes: "#4a3020" } }
+        h-21: { body: man, figure: martyr-libya-idle, mark: r21, halo: add, pose: pray-standing, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", shoes: "#4a3020" } }
+    feast:
+      set: martyrs-church
+      cast:
+        priest-f: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: priest, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#c89060" } }
+        mother-f: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#f4efe6" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#3f7a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        father-f: { body: old-man, figure: old-man-idle, mark: dad, look: { eyes: "#2a1a10", skin: "#b88858", shirt: "#7a8a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        boy-f: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#c08a60" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a60", shirt: "#3f7ab8", shoes: "#5a3b26" } }
+        girl-f: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#c84a5a", shoes: "#5a3b26" } }
+        man-f: { body: man, figure: man-idle, mark: p1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4c", shirt: "#5a9a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        lady-f: { body: woman, figure: woman-veil-idle, mark: p2, recolor: { "#f4efe6": "#e0a83a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a86a40", dress: "#8a4a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+      props:
+        notes-f: { kit: song-notes, mark: notes, wide: 2.6, hidden: true }
+    today:
+      set: martyrs-church
+      cast:
+        kid-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#c08a60" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c08a60", shirt: "#e0a83a", shoes: "#5a3b26" } }
+        kid-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#8a5ab0", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#8ab4c8" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#7a4a8a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4c", shirt: "#4a8a6a", belt: "#4a3020", shoes: "#5a4030" } }
+        pri-t: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: priest, look: { hair: "#6a5a4e", eyes: "#2a1a10", skin: "#c89060" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The village
+  - id: lead-1
+    say: >-
+      This is a little village in Egypt, near the Nile River. Many people here are Coptic Christians. They have loved Jesus for almost two thousand years! Hany came from Egypt. He was friendly and kind. So did Sameh. He was poor, but he gave to other poor people. And Bishoy and Samuel were brothers.
+    cues:
+      - { at: 0, camera: wide, card: none, hany-v: stand, sameh-v: stand, bishoy-v: stand, samuel-v: stand, mom-v: hands-back, girl-v: stand, dad-v: hands-back }
+      - { at: They have loved, hany-v: pray-standing, sameh-v: pray-standing, bishoy-v: pray-standing, samuel-v: pray-standing, mom-v: pray-standing, girl-v: pray-standing, dad-v: pray-standing }
+      - { at: Hany came from, hany-v: wave, sameh-v: stand, bishoy-v: stand, samuel-v: stand, mom-v: hands-back, girl-v: stand, dad-v: hands-back }
+      - { at: So did Sameh, hany-v: hands-back, sameh-v: hold-out }
+      - { at: And Bishoy and, sameh-v: hands-back, bishoy-v: wave, samuel-v: wave }
+
+  - id: explain-1
+    say: >-
+      But it was hard to find work. So they said goodbye to their families, and they went to another country, called Libya. There, they helped to build houses.
+    cues:
+      - { at: 0, camera: wide, bishoy-v: stand, samuel-v: stand }
+      - { at: So they said, hany-v: wave, sameh-v: wave, bishoy-v: wave, samuel-v: wave, mom-v: wave, girl-v: wave, dad-v: wave }
+      - { at: There they helped, go: site, camera: wide, w-1: stand, w-2: hands-back, w-3: hold-wide, w-4: stand, w-5: hands-back, w-6: stand }
+
+  - id: crane-tap
+    say: >-
+      Tap the crane, to lift the bricks!
+    ask:
+      tap: crane.crane
+      q: Tap the crane, to lift the bricks!
+      hint: 4
+      then: { light: crane.lift }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? The men built houses in Libya, to help their families in Egypt."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: crane }
+
+  - id: explain-2
+    say: >-
+      Up they go! The men worked hard, and they sent their money home. At night, they all slept in one room, side by side on the floor. And in the evenings, they sang, they prayed, and they read the Bible.
+    cues:
+      - { at: 0, camera: crane, w-1: hands-up, w-3: hands-up, w-5: hands-up }
+      - { at: At night they, go: room, camera: wide, s-1: stand, s-2: stand, s-3: stand, s-4: stand, s-5: stand, s-6: stand, s-7: stand }
+      - { at: they sang, show: notes, s-1: hold-wide, s-2: hands-up, s-3: hands-up, s-4: hold-wide, s-5: hold-wide, s-6: hands-up, s-7: hands-up }
+      - { at: they prayed, hide: notes, s-1: pray-standing, s-2: pray-standing, s-3: pray-standing, s-4: pray-standing, s-5: pray-standing, s-6: pray-standing, s-7: pray-standing }
+      - { at: and they read, holds: { bible: s-1 }, s-1: hold-out, s-2: stand, s-3: stand, s-4: stand, s-5: stand, s-6: stand, s-7: stand }
+
+  - id: evening-q
+    say: "What did the friends do in the evenings? They rode elephants, they sang and prayed, or they robbed a bank?"
+    ask:
+      choose:
+        - { text: "They rode elephants", say: "They rode elephants" }
+        - { text: "They sang and prayed", say: "they sang and prayed" }
+        - { text: "They robbed a bank", say: "they robbed a bank" }
+      answer: 2
+      recap: { say: "What did the friends do in the evenings? They rode elephants, they sang and prayed, or they robbed a bank?", q: "What did the friends do in the evenings?" }
+    cues: []
+
+  # 2. Twenty and one
+  - id: lead-2
+    say: >-
+      They sang and prayed! But then, there was a war in Libya. In the year 2015, men from a group called ISIS came, and they took the friends away. They wanted everyone to stop being Christian. They took twenty Coptic men, and one more man. His name was Matthew, and he came from another country in Africa.
+    cues:
+      - { at: 0, camera: wide, holds: { bible: none }, s-1: pray-standing, s-2: pray-standing, s-3: pray-standing, s-4: pray-standing, s-5: pray-standing, s-6: pray-standing, s-7: pray-standing }
+      - { at: But then there, go: taken, camera: group, t-1: { pose: stand, eyes: sad }, t-2: { pose: stand, eyes: sad }, t-3: { pose: stand, eyes: sad }, t-4: { pose: stand, eyes: sad }, t-5: { pose: stand, eyes: sad }, t-6: { pose: stand, eyes: sad }, t-7: { pose: stand, eyes: sad }, t-8: { pose: stand, eyes: sad }, t-9: { pose: stand, eyes: sad }, matthew-t: { pose: stand, eyes: sad }, t-11: { pose: stand, eyes: sad }, t-12: { pose: stand, eyes: sad }, t-13: { pose: stand, eyes: sad }, t-14: { pose: stand, eyes: sad }, t-15: { pose: stand, eyes: sad }, t-16: { pose: stand, eyes: sad }, t-17: { pose: stand, eyes: sad }, t-18: { pose: stand, eyes: sad }, t-19: { pose: stand, eyes: sad }, t-20: { pose: stand, eyes: sad }, t-21: { pose: stand, eyes: sad } }
+      - { at: men from a, g-1: { walk: g1, speed: 1.4, eyes: angry }, g-2: { walk: g2, speed: 1.4, eyes: angry } }
+      - { at: His name was, matthew-t: { pose: hands-up, eyes: normal } }
+      - { at: and he came, matthew-t: { pose: stand, eyes: normal } }
+
+  - id: explain-3
+    say: >-
+      They told the friends, leave Jesus! But the Coptic men would not leave Jesus. Then they asked Matthew. People say that he looked at his friends, and he said,
+    cues:
+      - { at: 0, camera: group }
+      - { at: But the Coptic, t-1: { pose: pray-standing, eyes: normal }, t-2: { pose: pray-standing, eyes: normal }, t-3: { pose: pray-standing, eyes: normal }, t-4: { pose: pray-standing, eyes: normal }, t-5: { pose: pray-standing, eyes: normal }, t-6: { pose: pray-standing, eyes: normal }, t-7: { pose: pray-standing, eyes: normal }, t-8: { pose: pray-standing, eyes: normal }, t-9: { pose: pray-standing, eyes: normal }, t-11: { pose: pray-standing, eyes: normal }, t-12: { pose: pray-standing, eyes: normal }, t-13: { pose: pray-standing, eyes: normal }, t-14: { pose: pray-standing, eyes: normal }, t-15: { pose: pray-standing, eyes: normal }, t-16: { pose: pray-standing, eyes: normal }, t-17: { pose: pray-standing, eyes: normal }, t-18: { pose: pray-standing, eyes: normal }, t-19: { pose: pray-standing, eyes: normal }, t-20: { pose: pray-standing, eyes: normal }, t-21: { pose: pray-standing, eyes: normal } }
+      - { at: Then they asked, matthew-t: { pose: hands-back, eyes: normal } }
+
+  - id: quote-1
+    say: >-
+      Their God is my God.
+    voices: { "Their God": matthew }
+    quote: { cite: "Saint Matthew Ayariga", highlight: "my God" }
+    cues:
+      - { at: 0, card: quote, matthew-t: hold-wide }
+      - { at: end, card: none, matthew-t: pray-standing }
+
+  - id: many-q
+    say: "Twenty Coptic men, and Matthew. How many is that? Three, one hundred, or twenty-one?"
+    ask:
+      choose:
+        - { text: "Three", say: "Three" }
+        - { text: "One hundred", say: "one hundred" }
+        - { text: "Twenty-one", say: "twenty-one" }
+      answer: 3
+      recap: { say: "Twenty Coptic men, and Matthew. How many is that? Three, one hundred, or twenty-one?", q: "Twenty Coptic men, and Matthew. How many is that?" }
+    cues: []
+
+  # 3. The sea
+  - id: explain-4
+    say: >-
+      Twenty-one! On February 15, the twenty-one friends were on a beach, by the sea. They knew that they were going to die. But they did not give up Jesus. They prayed. And they called out his name,
+    cues:
+      - { at: 0, go: shore, camera: wide, m-1: stand, m-2: stand, friends-m: stand, m-4: stand, m-5: stand, m-6: stand, m-7: stand, m-8: stand, m-9: stand, m-10: stand, m-11: stand, m-12: stand, m-13: stand, m-14: stand, m-15: stand, m-16: stand, m-17: stand, m-18: stand, m-19: stand, m-20: stand, m-21: stand }
+      - { at: They prayed, m-1: pray-standing, m-2: pray-standing, friends-m: pray-standing, m-4: pray-standing, m-5: pray-standing, m-6: pray-standing, m-7: pray-standing, m-8: pray-standing, m-9: pray-standing, m-10: pray-standing, m-11: pray-standing, m-12: pray-standing, m-13: pray-standing, m-14: pray-standing, m-15: pray-standing, m-16: pray-standing, m-17: pray-standing, m-18: pray-standing, m-19: pray-standing, m-20: pray-standing, m-21: pray-standing }
+
+  - id: quote-2
+    say: >-
+      Lord Jesus!
+    voices: { "Lord Jesus": friends }
+    quote: { cite: "Pope Francis, telling what they said", highlight: "Lord Jesus" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-5
+    say: >-
+      And ISIS killed them, there by the sea. But Jesus was waiting for them. They were martyrs. That means, they died because they would not stop loving Jesus. And every martyr gets a crown in heaven!
+    cues:
+      - { at: 0, camera: wide, m-1: { pose: pray-standing, eyes: closed }, m-2: { pose: pray-standing, eyes: closed }, friends-m: { pose: pray-standing, eyes: closed }, m-4: { pose: pray-standing, eyes: closed }, m-5: { pose: pray-standing, eyes: closed }, m-6: { pose: pray-standing, eyes: closed }, m-7: { pose: pray-standing, eyes: closed }, m-8: { pose: pray-standing, eyes: closed }, m-9: { pose: pray-standing, eyes: closed }, m-10: { pose: pray-standing, eyes: closed }, m-11: { pose: pray-standing, eyes: closed }, m-12: { pose: pray-standing, eyes: closed }, m-13: { pose: pray-standing, eyes: closed }, m-14: { pose: pray-standing, eyes: closed }, m-15: { pose: pray-standing, eyes: closed }, m-16: { pose: pray-standing, eyes: closed }, m-17: { pose: pray-standing, eyes: closed }, m-18: { pose: pray-standing, eyes: closed }, m-19: { pose: pray-standing, eyes: closed }, m-20: { pose: pray-standing, eyes: closed }, m-21: { pose: pray-standing, eyes: closed } }
+      - { at: But Jesus was, light: shore.light }
+
+  - id: crown-tap
+    say: >-
+      Tap the friends, to see their crowns!
+    ask:
+      tap: crowns.crowns
+      q: Tap the friends, to see their crowns!
+      hint: 4
+      then: { light: crowns.fall }
+      auto: 1.6
+      hold: 4.6
+      recap:
+        say: "True or false? Twenty-one crowns, for twenty-one martyrs."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: sea, m-1: { pose: pray-standing, eyes: normal }, m-2: { pose: pray-standing, eyes: normal }, friends-m: { pose: pray-standing, eyes: normal }, m-4: { pose: pray-standing, eyes: normal }, m-5: { pose: pray-standing, eyes: normal }, m-6: { pose: pray-standing, eyes: normal }, m-7: { pose: pray-standing, eyes: normal }, m-8: { pose: pray-standing, eyes: normal }, m-9: { pose: pray-standing, eyes: normal }, m-10: { pose: pray-standing, eyes: normal }, m-11: { pose: pray-standing, eyes: normal }, m-12: { pose: pray-standing, eyes: normal }, m-13: { pose: pray-standing, eyes: normal }, m-14: { pose: pray-standing, eyes: normal }, m-15: { pose: pray-standing, eyes: normal }, m-16: { pose: pray-standing, eyes: normal }, m-17: { pose: pray-standing, eyes: normal }, m-18: { pose: pray-standing, eyes: normal }, m-19: { pose: pray-standing, eyes: normal }, m-20: { pose: pray-standing, eyes: normal }, m-21: { pose: pray-standing, eyes: normal } }
+
+  # 4. Forgiving
+  - id: lead-3
+    say: >-
+      Twenty-one crowns! And back in Egypt, their families were very sad. But they did something brave. They prayed for the men of ISIS. And the father of one martyr said,
+    cues:
+      - { at: 0, camera: sea, m-1: pray-standing, m-2: pray-standing, friends-m: pray-standing, m-4: pray-standing, m-5: pray-standing, m-6: pray-standing, m-7: pray-standing, m-8: pray-standing, m-9: pray-standing, m-10: pray-standing, m-11: pray-standing, m-12: pray-standing, m-13: pray-standing, m-14: pray-standing, m-15: pray-standing, m-16: pray-standing, m-17: pray-standing, m-18: pray-standing, m-19: pray-standing, m-20: pray-standing, m-21: pray-standing }
+      - { at: And back in, go: family, camera: near, father-h: { pose: hands-back, eyes: sad }, mother-h: { pose: hands-back, eyes: sad } }
+      - { at: They prayed for, father-h: { pose: pray-standing, eyes: normal }, mother-h: { pose: pray-standing, eyes: normal } }
+
+  - id: quote-3
+    say: >-
+      Why shouldn't I forgive? The Lord forgives us every second
+    voices: { "Why shouldn": father }
+    quote: { cite: "Samir, the father of Saint Girgis", highlight: "The Lord forgives us" }
+    cues:
+      - { at: 0, card: quote, father-h: hold-wide }
+      - { at: end, card: none, father-h: pray-standing }
+
+  - id: forgive-q
+    say: "What did the father do? He forgave them, he flew to the moon, or he built a robot?"
+    ask:
+      choose:
+        - { text: "He forgave them", say: "He forgave them" }
+        - { text: "He flew to the moon", say: "he flew to the moon" }
+        - { text: "He built a robot", say: "he built a robot" }
+      answer: 1
+      recap: { say: "What did the father do? He forgave them, he flew to the moon, or he built a robot?", q: "What did the father do?" }
+    cues: []
+
+  # 5. Heaven, and home
+  - id: heaven
+    say: >-
+      He forgave them, just like Jesus did! Now all twenty-one friends are with Jesus in heaven. The Coptic Church named them saints. And in the year 2023, Pope Francis put them in the book of martyrs of the Catholic Church. He called them saints of all Christians!
+    cues:
+      - { at: 0, camera: near }
+      - { at: Now all twenty, go: heaven, camera: wide, jesus-h: hold-wide }
+
+  - id: explain-6
+    say: >-
+      In their village, there is a big new church with their names. In the year 2018, their bodies came home to Egypt, and everyone sang songs of joy. Later, Matthew came to rest there, next to his friends.
+    cues:
+      - { at: 0, go: feast, camera: wide, priest-f: hands-back, mother-f: hands-back, father-f: hands-back, boy-f: stand, girl-f: stand, man-f: hands-back, lady-f: hands-back }
+      - { at: and everyone sang, show: notes-f, priest-f: hold-wide, mother-f: hands-up, father-f: hold-wide, boy-f: hands-up, girl-f: hands-up, man-f: hands-up, lady-f: hold-wide }
+      - { at: Later Matthew came, hide: notes-f, priest-f: pray-standing, mother-f: pray-standing, father-f: pray-standing, boy-f: pray-standing, girl-f: pray-standing, man-f: pray-standing, lady-f: pray-standing }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, go: today, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! The feast of the Martyrs of Libya is February 15. Today, pray for Christians who are in danger. And when you are afraid, you can say his name: Jesus! Holy Martyrs of Libya, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, mom-t: hands-back, dad-t: hands-back, pri-t: hands-back }
+      - { at: Today pray for, kid-1: pray-standing, kid-2: pray-standing, mom-t: pray-standing, dad-t: pray-standing, pri-t: pray-standing }
+      - { at: Holy Martyrs of, kid-1: wave, kid-2: wave, mom-t: wave, dad-t: wave, pri-t: wave }
+
+sources:
+  - { id: lf, label: "Pope Francis: Message on the Coptic Martyrs, February 15, 2021", url: "https://www.vatican.va/content/francesco/en/messages/pont-messages/2021/documents/papa-francesco_20210215_videomessaggio-martiri-copti.html" }
+  - { id: lt, label: "Pope Francis: To Pope Tawadros II, May 11, 2023", url: "https://www.vatican.va/content/francesco/en/speeches/2023/may/documents/20230511-patriarca-tawadrosii.html" }
+  - { id: lm, label: "Christianity Today: The 21 Coptic martyrs", url: "https://christianitytoday.com/2019/04/martin-mosebach-21-coptic-christian-martyrs" }
+  - { id: lo, label: "Open Doors: The Coptic martyrs, ten years later", url: "https://www.opendoorsuk.org/news/latest-news/coptic-martyrs-10-years/" }
+  - { id: lc, label: "Coptic Solidarity: The last of the Libya martyrs comes home", url: "https://www.copticsolidarity.org/2020/10/15/last-of-libya-martyrs-comes-home/" }
+  - { id: lb, label: "Catholic Bishops of England and Wales: Saint Matthew Ayariga", url: "https://www.cbcew.org.uk/st-matthew-ayariga/" }
+  - { id: l7, label: "SAT-7: The brother of two martyrs", url: "https://www.sat7uk.org/?p=2810" }
+  - { id: lw, label: "Wikipedia: 21 Coptic Christian Martyrs of Libya", url: "https://en.wikipedia.org/wiki/21_Coptic_Christian_Martyrs_of_Libya" }
+
+claims:
+  - says: "Copts from Egypt who went to Libya to work for their families; Hany and Sameh; Bishoy and Samuel were brothers."
+    in: [lead-1, explain-1, crane-tap]
+    quotes:
+      - { from: lf, cite: "Message", text: "They had gone to work abroad to support their families" }
+      - { from: lm, cite: "Review", text: "gave alms even though he was poor" }
+      - { from: lw, cite: "Article", text: "Christian construction workers" }
+  - says: "One room; their money went home; singing, prayer and the Bible."
+    in: [explain-2, evening-q]
+    quotes:
+      - { from: lm, cite: "Review", text: "they slept in a single room, side by side on the floor" }
+      - { from: lm, cite: "Review", text: "In the evenings they sang, prayed, and read the Bible" }
+  - says: "They would not deny their faith."
+    in: [lead-2, explain-3]
+    quotes:
+      - { from: lo, cite: "Article", text: "men who refused to deny their faith" }
+  - says: "Matthew, from another African country."
+    in: [lead-2, explain-3, quote-1, many-q]
+    quotes:
+      - { from: lb, cite: "Article", text: "their God is my God" }
+      - { from: lb, cite: "Article", text: "born in Ghana, or possibly Chad" }
+    note: "Often told, but no witness is named, so the narrator says that people say it."
+  - says: "February 15, 2015, by the sea; the name of Jesus."
+    in: [explain-4, quote-2, explain-5]
+    quotes:
+      - { from: lf, cite: "Message", text: "they died uttering: “Lord Jesus!”" }
+      - { from: l7, cite: "Article", text: "The last words of some of those killed" }
+  - says: "The families forgave and prayed."
+    in: [lead-3, quote-3, forgive-q]
+    quotes:
+      - { from: lo, cite: "Girgis (the elder)", text: "Why shouldn’t I forgive? The Lord forgives us every second" }
+      - { from: l7, cite: "Article", text: "please open their eyes to be saved" }
+  - says: "Saints of the Coptic Church; in the Roman Martyrology since 2023; saints of all Christians."
+    in: [heaven]
+    quotes:
+      - { from: lt, cite: "Speech", text: "these 21 martyrs will be included in the Roman Martyrology" }
+      - { from: lf, cite: "Message", text: "Saints of all Christians" }
+  - says: "The church in their village; their bodies came home in 2018, and later Matthew."
+    in: [explain-6]
+    quotes:
+      - { from: lc, cite: "Article", text: "a deacon procession chanting songs of joy and praise" }
+      - { from: lc, cite: "Article", text: "With Matthew the African joining his Egyptian fellow martyrs" }
+  - says: "Their feast is February 15."
+    in: [goodbye]
+    quotes:
+      - { from: lw, cite: "Box", text: "Feast 15 February" }
