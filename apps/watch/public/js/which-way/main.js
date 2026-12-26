@@ -119,7 +119,7 @@ async function show() {
   age.hidden = !scene.age; age.textContent = scene.age ?? ""; age.dataset.on = "1"; $("again").hidden = L.n < 2;
   const t0 = Date.now(); build(scene); await sleep(Math.max(60, (title ? 850 : 0) - (Date.now() - t0))); if (mine !== run) return;
   fade.classList.remove("on"); if (scene.surprise) sfx.fanfare(); if (set?.iso && scene.road) sfx.whoosh();
-  sayEl.textContent = scene.say;
+  sayEl.textContent = scene.say; if (scene.end && !L.done) { L.done = true; finished(); keep(); }      // the bells, once, whichever way the end was reached
   preload(scene.choices.filter((c) => c.reply || c.to || c.surprise).map((c) => c.reply ?? sceneOf(after(scene, c)).say).filter(Boolean));
   const first = scene.id === "who" || scene.looks;
   if (first) offer(scene, mine); else nextBtn.hidden = false;           // the first screens: the buttons are there at once
@@ -176,7 +176,7 @@ async function choose(scene, c, b, mine) {
     if (scene.road && walks) await sleep(500); else await sleep(300); if (mine !== run) return;
     if (c.stay) { sayEl.textContent = scene.say; return offer({ ...scene, choices: scene.choices.filter((x) => x !== c || x.soon) }, mine); }
   } else if (c.page) picture(scene.id);
-  goOn(L, scene, c); if (sceneOf(L).end) finished(); keep(); show();
+  goOn(L, scene, c); keep(); show();
 }
 const keep = () => S.setSetting("life", L);
 function finished() {
@@ -221,7 +221,7 @@ $("again").onclick = async () => {
   fade.classList.add("on");
   try { await load(); } catch { fade.firstElementChild.textContent = navigator.onLine ? "This game couldn't load. Try again in a minute." : "Connect to the internet to play the first time."; fade.classList.add("age"); return; }
   gl = new THREE.WebGLRenderer({ canvas: view, antialias: true }); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 120);
-  const saved = S.settings().life; try { L = saved?.v === 1 && saved.at !== "heaven" && sceneOf(saved) ? saved : newLife(); } catch { L = newLife(); }   // back in the middle of a life: right where it was
+  const saved = S.settings().life; try { L = saved?.v === 1 && !sceneOf(saved).end ? saved : newLife(); } catch { L = newLife(); }   // back in the middle of a life: right where it was
   window.WhichWay = { get life() { return L; }, jump(at, more = {}) { Object.assign(L, more, { at }); show(); }, at(t) { clock = t; draw(); }, get stage() { return stage; }, get clock() { return clock; } };
   requestAnimationFrame(frame); show();
 })();
