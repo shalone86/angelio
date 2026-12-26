@@ -82,7 +82,7 @@ async function look(life) {
       for (const p of P) { let n = 0, sum = [0, 0, 0]; const from = p.seat ? p.floor + 0.34 : -9; for (const k of p.c) if (still.c.has(k)) { const v = un(k); if (v[1] < from) continue; n++; sum = sum.map((x, i) => x + v[i]); } if (n >= (p.seat ? 40 : 12)) note(`${p.name}${p.seat ? " (sitting)" : ""} and the place`, n, t, ...sum.map((v) => v / n), where); }
       for (const h of Q) {
         for (const p of P) { if (!h.box.intersectsBox(p.box)) continue; let n = 0, at; for (const k of h.c) if (p.c.has(k)) { if (h.held === p.name) { v3.set(...un(k)).applyMatrix4(p.back); if (Math.abs(v3.x) > 0.29 || v3.z > 0.24) continue; } n++; at ??= k; } if (n >= (h.held === p.name ? 13 : 6)) note(`${h.name}${h.held ? ` (${h.held} holds it)` : ""} and ${p.name}`, n, t, ...un(at), where); }
-        if (h.held) { let n = 0, at; for (const k of h.c) if (still.c.has(k)) { n++; at ??= k; } if (n >= 5) note(`${h.name} (${h.held} holds it) and the place`, n, t, ...un(at), where); }
+        if (h.held) { let n = 0, at; for (const k of h.c) if (still.c.has(k)) { n++; at ??= k; } if (n >= 12) note(`${h.name} (${h.held} holds it) and the place`, n, t, ...un(at), where); }
       }
     }
   }
