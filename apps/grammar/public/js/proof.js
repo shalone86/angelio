@@ -123,8 +123,8 @@ export const BANKS = {
     ["I will help help you clean.", "I will help you clean."],
   ]),
   comma: bank("comma", [
-    ["Mia was born on June 3 2018.", "Mia was born on June 3, 2018."],
-    ["We saw fireworks on July 4 2020.", "We saw fireworks on July 4, 2020."],
+    ["George Washington was born on February 22 1732.", "George Washington was born on February 22, 1732."],
+    ["Our country turned 100 on July 4 1876.", "Our country turned 100 on July 4, 1876."],
     ["My cousin lives in Miami Florida.", "My cousin lives in Miami, Florida."],
     ["Grandma lives in Dallas Texas.", "Grandma lives in Dallas, Texas."],
     ["We visited Portland Oregon.", "We visited Portland, Oregon."],
