@@ -130,7 +130,7 @@
   // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
   // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
   /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
-  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5 };
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5, "sit-wave": 5, "sit-reach": 5 };
   /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
   const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], bless: [7], pour: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
   const HAND = "#00ff00";                                         // his hand voxel in a hold pose: held things sit on it
@@ -226,6 +226,16 @@
         const fr = P.map((pts) => apply(L[0], { del: arm, add: pts.map(([dx, dy, z], i) => { const src = i === pts.length - 1 ? hand : sleeve; return [cX + dx, sh + dy, z, ...src.slice(3)]; }) }));
         const [f, c, l, r] = fr.map((x) => L.push(x) - 1);
         ids.cross = [f, c, l, r]; ids["cross-east"] = [f, c, r, l];
+      }
+    }
+    // Raising a hand, or reaching one out, from the couch (his note, Dec 26: "one character stands on the couch, that's not proper"): his sit frame
+    // with only the arm of his wave or reach frame, one row lower as his sit frame is.
+    if (has(5) && eyeC.length) {
+      const eye = (f) => Math.max(...f.filter((c) => String(c[3]).toLowerCase() === e).map((c) => c[1])), dy = eye(L[5]) - eye(L[0]), seat = Math.min(...L[5].map((c) => c[1]));
+      for (const [id, k] of [["sit-wave", 6], ["sit-reach", 7]]) if (has(k) && Number.isFinite(dy)) {
+        const d = diff(L[0], L[k]), up = d.add.filter((c) => c[1] > floor + 1).reduce((a, c) => (!a || c[1] > a[1] ? c : a), null); if (!up) continue;
+        const side = Math.sign(up[0] - mid), arm = (c) => c[1] > floor && Math.sign(c[0] - mid) === side && Math.abs(c[0] - mid) > 1, low = (c) => [c[0], c[1] + dy, ...c.slice(2)], keep = (c) => c[1] >= seat;
+        ids[id] = [L.push(apply(L[5], { add: d.add.filter(arm).map(low).filter(keep), del: d.del.filter(arm).map(low) })) - 1];
       }
     }
     // Sitting on the ground (his picks, Dec 20): his sit frame on a floor mark is `sit`; `sit-long` has the legs one voxel
@@ -522,6 +532,10 @@
 		p.z += shadowBias;
 		if ( p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0 ) return 1.0;
 		vec2 at = p.xy * shadowMapSize - 0.5, base = floor( at ), f = at - base;
+		#ifdef SHADOWMAP_TYPE_BASIC                                      // a TV (pace): 4 looks at the map, not 36
+			#define TV_TAP( X, Y ) texture2DCompare( shadowMap, ( base + vec2( X, Y ) + 0.5 ) / shadowMapSize, p.z + 3.0 * shadowBias )
+			return mix( mix( TV_TAP( 0.0, 0.0 ), TV_TAP( 1.0, 0.0 ), f.x ), mix( TV_TAP( 0.0, 1.0 ), TV_TAP( 1.0, 1.0 ), f.x ), f.y );
+		#else
 		vec4 wx = softWeight( vec4( -1.0, 0.0, 1.0, 2.0 ) - f.x, shadowRadius ), wy = softWeight( vec4( -1.0, 0.0, 1.0, 2.0 ) - f.y, shadowRadius );
 		vec4 ox = softWeight( vec4( -2.0, 3.0, 9.0, 9.0 ) - f.x, shadowRadius ), oy = softWeight( vec4( -2.0, 3.0, 9.0, 9.0 ) - f.y, shadowRadius );
 		float sum = 0.0;
@@ -533,6 +547,7 @@
 		float lit = sum / ( ( dot( wx, vec4( 1.0 ) ) + ox.x + ox.y ) * ( dot( wy, vec4( 1.0 ) ) + oy.x + oy.y ) );
 		vec2 edge = min( p.xy, 1.0 - p.xy );                              // the light's own border fades, never a cut line
 		return mix( 1.0, lit, smoothstep( 0.0, 0.03, min( edge.x, edge.y ) ) );
+		#endif
 	}
 	float hardShadow( sampler2D`);
     // lamps that throw shadows all round: 20 taps in a spiral, each compared with where its own ray meets the lit face
@@ -544,8 +559,13 @@
 		#endif
 		float pn = dot( p, n ), sum = 0.0, all_ = 0.0;
 		vec3 u = normalize( cross( d, abs( d.y ) < 0.9 ? vec3( 0.0, 1.0, 0.0 ) : vec3( 1.0, 0.0, 0.0 ) ) ), v = cross( d, u );
-		for ( int i = 0; i < 20; i ++ ) {
-			float k = ( float( i ) + 0.5 ) / 20.0, a = float( i ) * 2.399963, w = ( 1.0 - k ) * ( 1.0 - k );
+		#ifdef SHADOWMAP_TYPE_BASIC
+			#define LAMP_TAPS 4
+		#else
+			#define LAMP_TAPS 20
+		#endif
+		for ( int i = 0; i < LAMP_TAPS; i ++ ) {
+			float k = ( float( i ) + 0.5 ) / float( LAMP_TAPS ), a = float( i ) * 2.399963, w = ( 1.0 - k ) * ( 1.0 - k );
 			vec3 e = normalize( d + ( u * cos( a ) + v * sin( a ) ) * sqrt( k ) * shadowRadius / len );
 			float dn = dot( e, n ), hit = abs( dn ) > 0.02 ? clamp( pn / dn, len - 0.1, len + 0.1 ) : len;
 			sum += w * texture2DCompare( shadowMap, cubeToUV( e, ty ), ( hit - shadowCameraNear ) / range + shadowBias ); all_ += w;
@@ -592,14 +612,73 @@
     if (!c.isOrthographicCamera) { s.mapSize.set(1024, 1024); s.radius = TAP; return; }
     for (const k of ["left", "right", "top", "bottom"]) c[k] *= 1.25;   // a wider reach: people near the border of a set lost their shadow
     c.updateProjectionMatrix();
-    const w = c.right - c.left, h = c.top - c.bottom, px = (m) => Math.min(2048, Math.ceil(m * TAP / SOFT));
+    const w = c.right - c.left, h = c.top - c.bottom, px = (m) => Math.min(quick ? 1024 : 2048, Math.ceil(m * TAP / SOFT));
     s.mapSize.set(px(w), px(h)); s.radius = TAP;
   }
+
+  // ───────── a TV's pace ─────────
+  /** Is this a TV? The same rule as kit/gamepad.js (isTv): AFT… names a Fire TV, or a Silk with no touch screen; ?tv=1 or ?tv=0 says so by hand. */
+  function onTv() {
+    if (typeof navigator === "undefined" || typeof location === "undefined") return false;
+    let by = /[?&]tv=([01])/.exec(location.search)?.[1]; try { by ??= sessionStorage.getItem("angelio-tv")?.slice(-1); } catch { /* private mode */ }
+    if (by) return by === "1";
+    const ua = navigator.userAgent || "";
+    return /\bAFT[A-Z0-9]+\b|SMART-TV|SmartTV|Tizen.*TV|Web0S|BRAVIA|CrKey|Google ?TV|Android TV/.test(ua) || (/\bSilk\//.test(ua) && !(navigator.maxTouchPoints ?? 1));
+  }
+  /** A TV's chip is far weaker than a phone's (his Fire TV, Dec 26, 2026: "the fps is real slow"), so there the picture has fewer pixels, quick
+   *  shadows that are redrawn every few frames, and a steady 30 a second. While it keeps up, the picture gets sharper step by step, up to full
+   *  HD ("really low poly", his next note); slow, one step lighter, and that sharp isn't tried again. Anywhere else nothing changes.
+   *  Lighter that isn't quicker goes back (then it's not the picture that is slow). ?fps=1 shows the numbers in a corner, ?fps=0 hides them.
+   *  ready(now, scene): draw this frame? ratio(h, most): pixels per page pixel. took(think, draw): how long they took, for the corner. */
+  const PACE = [{ h: 1080, every: 2 }, { h: 900, every: 2 }, { h: 720, every: 2 }, { h: 540, every: 3 }, { h: 432, every: 0 }], PACE0 = 2;
+  function pace(THREE, renderer, { tv = onTv(), changed = () => {} } = {}) {
+    const keep = (k, v) => { try { const at = k === "angelio-pace5" ? localStorage : sessionStorage; if (v !== undefined) at.setItem(k, v); return at.getItem(k); } catch { return null; } };   // how sharp it got is remembered for next time
+    const ask = typeof location === "undefined" ? null : /[?&]fps=([01])/.exec(location.search)?.[1]; if (ask) keep("angelio-fps", ask);
+    let level = tv ? Math.min(PACE.length - 1, Math.max(0, Number(keep("angelio-pace5") ?? PACE0) || 0)) : -1, top = 0, last = 0, n = 0, sum = 0, before = 0, settled = false, scene = null, since = 0, count = 0, tag = null, seen = 0, seenAt = 0, think = 0, draw = 0, frames = 0, framesAt = 0, tall = 0;
+    const lighter = () => PACE[level], shadows = () => { renderer.shadowMap.enabled = !!lighter().every; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; };
+    if (tv) { quick = true; renderer.shadowMap.type = THREE.BasicShadowMap; renderer.debug.checkShaderErrors = false; shadows(); } else renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    function go(to, sc) {
+      const had = renderer.shadowMap.enabled; level = to; keep("angelio-pace5", level); shadows();
+      if (had !== renderer.shadowMap.enabled) sc?.traverse((o) => { for (const m of [].concat(o.material ?? [])) m.needsUpdate = true; });
+      n = sum = 0; since = last; changed();
+    }
+    return {
+      tv, get level() { return level; },
+      ratio: (h, most = 2) => { const full = Math.min((typeof devicePixelRatio === "undefined" ? 1 : devicePixelRatio) || 1, most); tall = (h || 0) * full; return tv && h ? Math.min(full, lighter().h / h) : full; },
+      ready(now, sc) {
+        if (keep("angelio-fps") === "1") { seen++; if (now - seenAt > 1000) { show(now); seenAt = now; seen = 0; } }
+        if (!tv) return true;
+        if (sc !== scene) { scene = sc; since = now; n = sum = 0; count = 0; }
+        const gap = now - last; if (gap < 1000 / 31) return false;       // 30 even steps look calmer than 40 uneven ones
+        last = now; if (lighter().every && count++ % lighter().every === 0) renderer.shadowMap.needsUpdate = true;
+        if (now - since > 2000 && gap < 1000 && !settled) {              // the first two seconds are still getting ready
+          n++; sum += gap;
+          if (n >= 75) { const is = sum / n; n = sum = 0; 
+            if (before && is > before * 0.92) { settled = true; go(level - 1, sc); }
+            else if (is > 40 && level < PACE.length - 1) { before = is; top = level + 1; go(level + 1, sc); }
+            else { before = 0; if (is < 35.5 && level > top && lighter().h < tall) go(level - 1, sc); } }
+        }
+        frames++; return true;
+      },
+      took(a, b) { think = think * 0.9 + a * 0.1; draw = draw * 0.9 + b * 0.1; },
+    };
+    function show(now) {
+      if (!tag) { tag = document.createElement("div"); tag.style.cssText = "position:fixed;left:8px;top:8px;z-index:99;background:#000c;color:#fff;font:700 18px/1.35 monospace;padding:6px 12px;border-radius:10px;white-space:pre;pointer-events:none"; document.body.append(tag); }
+      const s = renderer.getDrawingBufferSize(new THREE.Vector2()), g = renderer.getContext(), x = g.getExtension("WEBGL_debug_renderer_info"), sec = (now - framesAt) / 1000;
+      tag.textContent = `${Math.round((tv ? frames : seen) / sec)} pictures a second${tv ? ` (level ${level})` : ""}\n${s.x} x ${s.y} on a ${screen.width * devicePixelRatio} x ${screen.height * devicePixelRatio} screen\nthink ${think.toFixed(0)} ms, draw ${draw.toFixed(0)} ms, last build ${(built / 1000).toFixed(1)} s, first picture ${(first / 1000).toFixed(1)} s\n${x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""}\n${(/\(([^)]*)\)/.exec(navigator.userAgent) || ["", navigator.userAgent])[1]}`;
+      frames = 0; framesAt = now;
+    }
+  }
+  let built = 0, first = 0, quick = false;                                             // how long the last stage took to build, and when the first one was there
 
   // ───────── 3. the stage ─────────
   /** opts.makeCanvas(w, h): a 2D canvas for the class board and pictures (the browser's by default; node passes one).
    *  opts.images: { name: image or canvas } for the lesson's real pictures (missing ones show a "your picture" card). */
   function buildStage(THREE, lesson, opts = {}) {
+    const clock = typeof performance === "undefined" ? Date : performance, from = clock.now(), stage = makeStage(THREE, lesson, opts);
+    built = clock.now() - from; first ||= clock.now(); return stage;
+  }
+  function makeStage(THREE, lesson, opts) {
     softShadows(THREE);
     const tl = compile(lesson);
     const makeCanvas = opts.makeCanvas || ((w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; });
@@ -666,10 +745,12 @@
       a.scene.add(built.group);
       props[name] = { ...built, spec: p };
     }
+    // The poses a person really takes in this lesson: only those get built (each one is a whole figure). null: all of them (a party makes up its own dances).
+    const usesOf = (name, c) => tl.loop ? null : new Set([c.pose || "stand", ...tl.cues.map((q) => (typeof q[name] === "string" ? q[name] : q[name]?.pose)).filter(Boolean)]);
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up") }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { bob: c.bob, ash: c.ash, tattoo: c.tattoo, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up"), uses: usesOf(name, c) }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -678,7 +759,7 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up") }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { bob: c.bob, ash: c.ash, tattoo: c.tattoo, walks: c.walks || tl.cues.some((q) => q[name]?.walk), lamp: c.halo !== "add", halo: (c.halo === "add" ? true : c.halo) ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359", skin: c.look?.skin, crown: c.crown, up: c.pose === "hands-up" || tl.cues.some((q) => q[name] === "hands-up" || q[name]?.pose === "hands-up"), uses: usesOf(name, c) }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids, ground: a.set.ground, place: Object.keys(away).find((k) => away[k] === a) };
     }
@@ -1203,8 +1284,10 @@
    *  head as one piece (his pick on the hair and veil page, Dec 25: the ends stayed on the body while the head turned). A block belongs
    *  only when it has the color of the head right above it, so a sleeve held in front or a cape stays on the body. A gold hem right
    *  under a lock goes with it (the Virgin Mary's veil: his note, Dec 26). */
+  /** One number for a place (whole or half steps): much quicker to look up than "x,y,z" (building people was half of a slow start on his TV). */
+  const placeKey = (x, y, z) => ((x + 2048) * 8192 + (y + 2048) * 2) * 8192 + (z + 2048) * 2;
   function hanging(head, body, neck, big, eyeCells, skinCols) {
-    const low = (c) => String(c[3]).toLowerCase(), key = (x, y, z) => x + "," + y + "," + z, ex = eyeCells.map((c) => c[0]), cx = (Math.min(...ex) + Math.max(...ex)) / 2, front = Math.max(...eyeCells.map((c) => c[2]));
+    const low = (c) => String(c[3]).toLowerCase(), key = placeKey, ex = eyeCells.map((c) => c[0]), cx = (Math.min(...ex) + Math.max(...ex)) / 2, front = Math.max(...eyeCells.map((c) => c[2]));
     const no = new Set([...skinCols, low(eyeCells[0]), HALO]), hair = (c) => !no.has(low(c)) && !shineOf(c);
     const hem = (c) => low(c) === HALO, may = new Map(body.filter((c) => (hair(c) || hem(c)) && c[1] <= neck && c[1] > neck - 2 * big && ((c[2] > front - 0.1 && c[2] < front + 0.9 * big && Math.abs(c[0] - cx) > 1.6 * big && Math.abs(c[0] - cx) < 3.6 * big) || c[2] <= front - 2.9 * big)).map((c) => [key(c[0], c[1], c[2]), c]));
     const got = new Set(), todo = head.filter(hair);
@@ -1216,7 +1299,7 @@
     const topAll = Math.max(...cells.map((c) => c[1]));
     const eyeCells = cells.filter((c) => String(c[3]).toLowerCase() === e && c[1] > topAll - 7 * big);
     if (!eyeCells.length || eyeCells.length > 4 * big * big) return null;
-    const top = Math.max(...eyeCells.map((c) => c[1])) + 2 * big, neck = top - 3.5 * big, key = (c) => `${c[0]},${c[1]},${c[2]}`;
+    const top = Math.max(...eyeCells.map((c) => c[1])) + 2 * big, neck = top - 3.5 * big, key = (c) => placeKey(c[0], c[1], c[2]);
     // a beard hangs a row below the chin: it goes with the head (his note on Jesse), so it never stays behind on the shirt
     const h = String(hair || "").toLowerCase(), isBeard = (c) => oldBeard?.has(c) || (h && c[1] > neck - big && c[1] <= neck && String(c[3]).toLowerCase().slice(0, 7) === h);
     // An old man's white or gray beard is painted its own color, so the hair color misses it (Peter's stayed on his shirt
@@ -1231,11 +1314,10 @@
     // a corded head cloth is one piece: what falls on the shoulders and back goes with the head, never on its own
     // (the shepherd's hem wiggled loose from the rest; his note, Dec 21)
     const cloth = cordCloth(cells, big), isHem = (c) => cloth && c[1] <= neck && c[1] > neck - 3 * big && String(c[3]).toLowerCase().slice(0, 7) === cloth;
-    const above = new Map(cells.filter((c) => c[1] > neck || isBeard(c) || isHem(c)).map((c) => [key(c), c])), inHead = new Set(), todo = eyeCells.map(key).filter((k) => above.has(k));
+    const above = new Map(cells.filter((c) => c[1] > neck || isBeard(c) || isHem(c)).map((c) => [key(c), c])), inHead = new Set(), todo = eyeCells.filter((c) => above.has(key(c)));
     while (todo.length) {
-      const k = todo.pop(); if (inHead.has(k)) continue; inHead.add(k);
-      const [x, y, z] = k.split(",").map(Number);
-      for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const n = `${x + dx},${y + dy},${z + dz}`; if (above.has(n) && !inHead.has(n)) todo.push(n); }
+      const c = todo.pop(), k = key(c), [x, y, z] = c; if (inHead.has(k)) continue; inHead.add(k);
+      for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const n = placeKey(x + dx, y + dy, z + dz); if (above.has(n) && !inHead.has(n)) todo.push(above.get(n)); }
     }
     // A raised hand, or a staff, lily, candle or wing, that touches the hair is joined to the head too, but it stays with
     // the body: Jesus' blessing hand turned with his head on one idle frame and not on the other (his note, Dec 21). His
@@ -1245,10 +1327,10 @@
     const low = (c) => String(c[3]).toLowerCase(), at = new Map(cells.map((c) => [key(c), c])), cell = (k) => at.get(k);
     const ex = eyeCells.map((c) => c[0]), cx = (Math.min(...ex) + Math.max(...ex)) / 2, eyeLow = Math.min(...eyeCells.map((c) => c[1])), front = Math.max(...eyeCells.map((c) => c[2]));
     const beside = (c) => Math.abs(c[0] - cx) > 2.5 * big, outside = (c) => beside(c) || c[2] > front + 0.1;
-    const under = (c) => `${c[0]},${c[1] - 1},${c[2]}`;
+    const under = (c) => placeKey(c[0], c[1] - 1, c[2]);
     const skin = new Set(eyeCells.map((c) => cell(under(c))).filter((c) => c && c[2] > front - 0.1 && low(c) !== e && low(c) !== h).map(low));
     const own = new Set([h, "#ffd75e", ...[...inHead].map(cell).filter((c) => !outside(c) && c[2] > front - 3.5 * big && !skin.has(low(c))).map(low)]);
-    const around = (c) => { const r = []; for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) for (let dz = -1; dz < 2; dz++) { const n = cell(`${c[0] + dx},${c[1] + dy},${c[2] + dz}`); if (n && n !== c && outside(n)) r.push(n); } return r; };
+    const around = (c) => { const r = []; for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) for (let dz = -1; dz < 2; dz++) { const n = cell(placeKey(c[0] + dx, c[1] + dy, c[2] + dz)); if (n && n !== c && outside(n)) r.push(n); } return r; };
     const onBody = (c) => { let u = cell(under(c)); for (let i = 0; i < 2 * big && u && own.has(low(u)); i++) u = cell(under(u)); return (u && !inHead.has(key(u)) && !own.has(low(u))) || around(c).some((n) => skin.has(low(n)) && !inHead.has(key(n))); };
     const held = [...inHead].map(cell).filter((c) => outside(c) && (skin.has(low(c)) ? beside(c) || c[1] < eyeLow : !own.has(low(c)) && ((!beside(c) && c[1] < eyeLow && Math.abs(c[0] - cx) > 0.6 * big) || onBody(c))));
     while (held.length) { const c = held.pop(); if (inHead.delete(key(c))) held.push(...around(c).filter((n) => inHead.has(key(n)) && !own.has(low(n)))); }
@@ -1347,7 +1429,7 @@
    *  (0 on the scalp; 1 to 3 down a lock or the tail), n = the way out from the head, up = a scalp voxel with nothing
    *  on top (it may grow a little). A beard (hair right under skin) never moves. */
   function hairPlan(split, hairCol, big, eyeCol) {
-    let hc = String(hairCol || "").toLowerCase(); const low = (c) => String(c[3]).toLowerCase().slice(0, 7), key = (x, y, z) => `${x},${y},${z}`;
+    let hc = String(hairCol || "").toLowerCase(); const low = (c) => String(c[3]).toLowerCase().slice(0, 7), key = placeKey;
     // A veil, a head cloth or painted grey hair is not the look's hair color, so nothing on that head moved (Mary,
     // grandma, grandpa: his note, Dec 21, 2026). Then the cover is what the top of the head is made of, unless that
     // is skin (a bald head) or gold (a crown).
@@ -1390,7 +1472,7 @@
    *  its blocks, and hair that moves bends instead of coming apart (his notes, Dec 21, 2026). cells: [x, y, z, color].
    *  corners[i] = { x, y, z, of: the cells touching it }; at[v] = the corner of vertex v. */
   function skinOf(THREE, cells, V) {
-    const key = (x, y, z) => `${x},${y},${z}`, has = new Set(cells.map((c) => key(c[0], c[1], c[2]))), corners = [], byKey = new Map(), at = [], nor = [], color = [], index = [], col = new THREE.Color();
+    const key = placeKey, has = new Set(cells.map((c) => key(c[0], c[1], c[2]))), corners = [], byKey = new Map(), at = [], nor = [], color = [], index = [], col = new THREE.Color();
     const corner = (x, y, z) => { const k = key(x, y, z); if (!byKey.has(k)) { byKey.set(k, corners.length); corners.push({ x, y, z, of: [] }); } return byKey.get(k); };
     const FACES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
     cells.forEach(([x, y, z, c], j) => {
@@ -1432,6 +1514,13 @@
    *  shine. The highest pair of eyes is his own; a baby in someone's arms, lying on his side, has one block over the other. */
   /** The cross of ashes: small squares across (x) and up (y) from the middle of the forehead; 1 dark, 0 smudged. */
   const ASH_V = 0.17, ASH = [[0, 2, 1], [0, 1, 1], [0, 0, 1], [0, -1, 1], [0, -2, 0], [-1, 1, 1], [1, 1, 1], [-2, 1, 0], [2, 1, 1], [1, 0, 0], [-1, -1, 0]];
+  /** The little cross of the Copts, in blue-black ink on the inside of the right wrist (his note, Dec 26, 2026): small squares from its middle. */
+  const INK_V = 0.15, INK = [[0, 0], [0, 1], [0, 2], [0, -1], [0, -2], [1, 0], [2, 0], [-1, 0], [-2, 0]];
+  /** The voxel it sits on: his rightmost skin (hands, never the feet row) with nothing in front; `body` is him without his head. */
+  function inkSpot(body, cells, skin, big = 1) {
+    const sk = String(skin).toLowerCase(), has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`)), floor = Math.min(...body.map((c) => c[1])) + big - 1;
+    return body.filter((c) => String(c[3]).toLowerCase() === sk && c[1] > floor && !has.has(`${c[0]},${c[1]},${c[2] + 1}`)).sort((a, b) => a[0] - b[0] || b[2] - a[2] || a[1] - b[1])[0];
+  }
   function eyeShines(cells, eyes) {
     const e = String(eyes || "#2a1a10").toLowerCase(), has = new Set(cells.map((c) => `${c[0]},${c[1]},${c[2]}`)), out = [], blobs = [];
     const open = new Map(cells.filter((c) => String(c[3]).toLowerCase() === e && !has.has(`${c[0]},${c[1]},${c[2] + 1}`)).map((c) => [`${c[0]},${c[1]},${c[2]}`, c]));
@@ -1669,12 +1758,12 @@
           const k = skinOf(THREE, hair.map((h) => [h.x, h.y, h.z, (h.head ? split.head : torso)[h.j][3]]), V), sk = new THREE.Mesh(k.geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }));
           sk.material.vertexColors = true; sk.castShadow = true; sk.receiveShadow = true; sk.frustumCulled = false; mesh.add(sk);
           if (opts.angel) { const d = new THREE.Mesh(k.geo, new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 })); d.frustumCulled = false; d.renderOrder = 1; d.userData.ignoreBounds = true; sk.add(d); }
-          const mineHead = new Set(hair.filter((h) => h.head).map((h) => h.j)), pins = new Set(), near = (c, f) => { for (const a of [-0.5, 0.5]) for (const b of [-0.5, 0.5]) for (const d of [-0.5, 0.5]) f(`${c[0] + a},${c[1] + b},${c[2] + d}`); };
+          const mineHead = new Set(hair.filter((h) => h.head).map((h) => h.j)), pins = new Set(), near = (c, f) => { for (const a of [-0.5, 0.5]) for (const b of [-0.5, 0.5]) for (const d of [-0.5, 0.5]) f(placeKey(c[0] + a, c[1] + b, c[2] + d)); };
           split.head.forEach((c, j) => { if (!mineHead.has(j)) near(c, (q) => pins.add(q)); });
           const low = Math.min(...split.head.map((c) => c[1])) - 0.5;
           for (const c of k.corners) {
             const under = c.of.filter((j) => hair[j].y < c.y), drop = (low - c.y) / big;
-            c.pin = pins.has(`${c.x},${c.y},${c.z}`); c.top = under.filter((j) => hair[j].up).length / Math.max(1, c.of.length);
+            c.pin = pins.has(placeKey(c.x, c.y, c.z)); c.top = under.filter((j) => hair[j].up).length / Math.max(1, c.of.length);
             c.w = c.of.some((j) => hair[j].head) || drop <= 0 ? 1 : drop <= 1 ? 0.45 : drop <= 2 ? 0.12 : 0; c.d = [0, 0, 0]; c.q = [0, 0, 0];
           }
           for (const h of hair) { const M = h.head ? split.mesh : mesh, y = h.head ? h.y - split.neck : h.y, z = h.head ? h.z - split.mid : h.z; h.hide = () => M.setMatrixAt(h.j, m4.makeScale(0, 0, 0).setPosition(h.x * V, y * V, z * V)); h.d = [0, 0, 0]; }
@@ -1684,6 +1773,11 @@
         mesh.userData.chest = torso.map((c, j) => [j, c]).filter(([j, c]) => c[1] > split.neck - 2 * big && !mine.has(j));
       }
       if (!lie) eyeParts(drawCells, split, mesh);
+      // `tattoo: true` on a cast entry: the cross on his right hand, on the side we see, in every pose (joined hands: on their right half)
+      if (!lie && opts.tattoo && opts.skin) {
+        const big = tall > 12 ? 2 : 1, h = inkSpot(torso, drawCells, opts.skin, big);
+        if (h) for (const [x, y] of INK) { const m = new THREE.Mesh(plane, flatMat("#1f3a4a", 2)), o = (big - 1) / 2; m.scale.set(INK_V * big * V, INK_V * big * V, 1); m.position.set((h[0] + o + x * INK_V * big) * V, (h[1] + o + y * INK_V * big) * V, (h[2] + 0.5) * V + 0.02 * V); m.userData.ignoreBounds = true; mesh.add(m); }
+      }
       if (!lie) mesh.userData.bob = bobInfo(drawCells, opts.eyes);
       const on = new Map(drawCells.map((c) => [`${c[0]},${c[1]},${c[2]}`, String(c[3]).toLowerCase()])), wick = drawCells.filter((c) => /^#ff(6666|8c00)$/i.test(c[3]) && on.get(`${c[0]},${c[1] - 1},${c[2]}`) === "#ffff33" && !on.has(`${c[0]},${c[1] + 1},${c[2]}`));
       if (wick.length) mesh.userData.flames = wick.map((c) => [c[0] * V, c[1] * V, c[2] * V]);   // the candle in his hand (server-candle): it glows
@@ -1716,11 +1810,12 @@
       return mesh;
     };
     const meshes = frames.map(build);
-    const extra = {};
+    const extra = {}, does = (...ids) => !opts.uses || ids.some((id) => opts.uses.has(id));   // opts.uses: the poses to build (null: every one)
     let sheetIds = SHEET;
     for (const [k, list] of Object.entries(poses || {})) {
       const fr = (Array.isArray(list?.[0]?.[0]) ? list : [list]).filter((f) => f?.length);
-      if (k === "sheet") { const { L, ids } = sheetFrames(list, opts.eyes); extra.sheet = L.map((f) => (f?.length ? build(f, 1) : null)); sheetIds = ids; continue; }   // frame numbers matter here
+      if (k === "sheet") { const { L, ids } = sheetFrames(list, opts.eyes); const on = new Set([0, ...Object.keys(ids).filter((id) => id === "stand" || id === "walk" || does(id)).flatMap((id) => ids[id])]); extra.sheet = L.map((f, i) => (f?.length && on.has(i) ? build(f, 1) : null)); sheetIds = ids; continue; }   // frame numbers matter here
+      if ((k === "kneel" && !does("kneel", "pray")) || (k === "bless" && !does("bless", "pour"))) continue;
       if (fr.length === 1 && k !== "walk" && !lie) { const f = bobOf(fr[0], opts.eyes, grownUp(frames[0], opts.eyes)); if (f) fr.push(f); }
       if (fr.length) extra[k] = fr.map((f) => build(f, 1));
     }
@@ -1733,7 +1828,7 @@
     // posed person still bobs (he kept his bob, Dec 21), a child too
     const made = {}, carry = {}, bySheet = poses?.sheet?.[0]?.length, standCells = bySheet ? poses.sheet[0] : frames[0], idleCells = bySheet ? poses.sheet[1] : frames[1];
     if (!lie) for (const id of Object.keys(MADE)) {
-      if (id === "hands-up" && !opts.crown && !opts.up) continue;
+      if (id === "hands-up" ? !opts.crown && !opts.up : !does(id)) continue;
       let f = madeFrame(standCells, id, opts.eyes); let beard = (!f && BEARDED[id]) || null;
       if (beard) f = madeFrame(standCells, id, opts.eyes, null, beard);
       if (!f && beard && id === "hands-up") f = madeFrame(standCells, id, opts.eyes, null, (beard = UP_FRONT));   // long hair at both shoulders: up in front of it
@@ -2763,5 +2858,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing };
+  root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing };
 })(typeof window !== "undefined" ? window : globalThis);

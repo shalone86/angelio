@@ -15,8 +15,8 @@ const hasYaml = await import("yaml").then(() => true, () => false);
 const needsYaml = { skip: !hasYaml && "needs the workshop's packages (runs on the Mac)" };
 
 /** core.js and the named kits in a fresh page-like context; its LessonCore. */
-function loadCore(kits = []) {
-  const ctx = { console, Math, JSON, Object, Array, Map, Set, Number, String, Error, Symbol };
+function loadCore(kits = [], more = {}) {
+  const ctx = { console, Math, JSON, Object, Array, Map, Set, Number, String, Error, Symbol, ...more };
   ctx.globalThis = ctx;
   vm.createContext(ctx);
   for (const f of ["core.js", ...kits.map((k) => `kits/${k}.js`)]) vm.runInContext(fs.readFileSync(path.join(THREE, f), "utf8"), ctx, { filename: f });
@@ -326,4 +326,30 @@ test("every lesson of a course with shelves stands on one shelf, and each shelf 
     for (const d of fs.readdirSync(path.join(root, c))) { const y = path.join(root, c, d, "lesson.yml"), n = fs.existsSync(y) && fs.readFileSync(y, "utf8").match(/^number: *(\d+)/m)?.[1]; if (n) assert.ok(all.includes(Number(n)), `${c}/${d}: add ${n} to shelves in course.yml`); }
     for (const s of shelves) if (s.party) assert.match(fs.readFileSync(path.join(root, c, s.party, "lesson.yml"), "utf8"), /^kind: party$/m);
   }
+});
+
+test("people build only the poses they take (his TV, Dec 26, 2026: \"pressing play takes so long\")", () => {
+  const src = fs.readFileSync(path.join(THREE, "core.js"), "utf8");
+  assert.equal(src.split("uses: usesOf(name, c)").length - 1, 2, "the main scene's people and the away scenes'");
+  const keys = src.match(/const placeKey = (\(x, y, z\) => .*?);\n/)[1], K = new Function(`return ${keys}`)(), seen = new Set();
+  for (let x = -12; x <= 12; x += 0.5) for (let y = -3; y <= 40; y += 0.5) for (let z = -12; z <= 12; z += 0.5) seen.add(K(x, y, z));
+  assert.equal(seen.size, 49 * 87 * 49, "no two places share a number");
+});
+
+test("the voice comes a section at a time, and nothing waits for the whole lesson", () => {
+  const src = fs.readFileSync(path.join(THREE, "player.js"), "utf8");
+  assert.match(src, /makeVoice\(i, i\)/); assert.doesNotMatch(src, /await voiceReady/);
+});
+
+test("a TV's picture gets as sharp as it can keep up with, and no sharper", () => {
+  const { pace } = loadCore([], { devicePixelRatio: 2 }), room = { traverse() {} }, three = { BasicShadowMap: 0, PCFSoftShadowMap: 2 };
+  const run = (costOf) => {                                             // a TV of 60 beats a second whose picture takes costOf(lines) ms
+    let h = 0, changes = 0; const r = { shadowMap: {}, debug: {} }, p = pace(three, r, { tv: true, changed: () => { h = p.ratio(540, 2) * 540; changes++; } }); h = p.ratio(540, 2) * 540;
+    let now = 0; for (let i = 0; i < 12000; i++) { now += 1000 / 60; if (p.ready(now, room)) now += Math.max(0, Math.ceil(costOf(h) / (1000 / 60)) - 1) * (1000 / 60); }
+    return [h, changes, r.shadowMap.enabled];
+  };
+  assert.deepEqual(run(() => 9), [1080, 2, true], "a quick TV: full HD");
+  assert.deepEqual(run((h) => (h > 800 ? 60 : 20)), [720, 2, true], "tries sharper once, comes back, and stays");
+  assert.equal(run((h) => (h * h) / 4000)[0], 432, "a weak one goes all the way down");
+  assert.equal(run(() => 90)[0], 720, "slow whatever the picture: it stays as sharp as it began");
 });
