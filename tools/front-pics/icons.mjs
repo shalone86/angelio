@@ -19,35 +19,37 @@ const BRONZE = [[-1, "#5e3208"], [-0.8, "#a8640f"], [-0.6, "#ffd257"], [-0.44, "
 const SILVER = [[-1, "#6d7986"], [-0.5, "#f4f8fb"], [0, "#c6d0d9"], [0.6, "#8e9aa6"], [1, "#d5dde4"]];
 /** Fine voxels of something flat and rounded: on(x, y) → [color, thickness] or null. */
 const plate = (w, h, on) => { const o = []; for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) { const q = on(x, y); if (q) for (let z = 0; z < q[1]; z++) o.push([x, y, z, q[0]]); } return o; };
+/** The same shape in blocks n times bigger, so its blocks show like the other icons'. */
+const chunky = (cells, n) => { const at = new Map(); for (const [x, y, z, c] of cells) { const k = [x, y, z].map((q) => Math.floor(q / n)).join(), m = at.get(k) ?? {}; m[c] = (m[c] ?? 0) + 1; at.set(k, m); } return [...at].map(([k, m]) => [...k.split(",").map(Number), Object.entries(m).sort((a, b) => b[1] - a[1])[0][0]]); };
 const MADE = {
   /** A big polished bell, turned on a lathe from very small voxels so it is smooth, with two raised bands, a clapper and its yoke. */
   "bronze-bell": () => {
     const o = [], H = 104, R = (y) => { const t = y / H; return t < 0.05 ? 55 : t < 0.32 ? 55 - 22 * Math.sin(((t - 0.05) / 0.27) * (Math.PI / 2)) : t < 0.78 ? 33 - 5 * ((t - 0.32) / 0.46) : 28 * Math.sqrt(Math.max(0, 1 - ((t - 0.78) / 0.22) ** 2)); };
     for (let y = 0; y <= H; y++) { const band = (y > 7 && y < 12) || (y > 36 && y < 40) || (y > 74 && y < 78), r = R(y) + (band ? 2 : 0); // round, seen from the front
       for (let x = -Math.ceil(r); x <= r; x++) { const zf = Math.sqrt(Math.max(0, r * r - x * x)); if (r * r < x * x) continue;
-        const c = mix(ramp(BRONZE, x / r), y < 4 ? "#fff0a8" : band ? "#ffe07a" : "#8a4b0a", y < 4 ? 0.35 : band ? 0.3 : 0.12 * (1 - y / H)); for (let z = Math.round(zf) - 5; z <= zf; z++) o.push([x, y, z, c]); } }
+        for (let z = -Math.round(zf); z <= zf; z++) if (Math.hypot(x, z) > r - 5 || y > H - 8) o.push([x, y, z, mix(ramp(BRONZE, Math.max(-1, Math.min(1, (x * 0.88 - z * 0.48) / r))), y < 4 ? "#fff0a8" : band ? "#ffe07a" : "#8a4b0a", y < 4 ? 0.35 : band ? 0.3 : 0.12 * (1 - y / H))]); } }
     for (let x = -12; x <= 12; x++) for (let y = -19; y <= 5; y++) for (let z = -12; z <= 12; z++) if (Math.hypot(x, y + 7, z) <= 12) o.push([x, y, z, ramp(BRONZE, x / 12)]);
     for (let x = -11; x <= 11; x++) for (let y = 0; y < 20; y++) { const r = Math.hypot(x, y - 8); if (r > 5 && r < 11) for (let z = -4; z <= 4; z++) o.push([x, H + y - 2, z, ramp(BRONZE, x / 11)]); }
     for (let x = -44; x <= 44; x++) for (let y = 0; y < 13; y++) for (let z = -8; z <= 8; z++) if (Math.abs(x) < 43 || (y > 1 && y < 11)) o.push([x, H + 16 + y, z, Math.abs(Math.abs(x) - 30) < 4 ? "#cfd8e0" : y % 5 === 2 ? "#8a5528" : "#a9713c"]);
-    return o; },
+    return chunky(o, 3.2); },
   /** A cook's tall white hat: a pleated band and a puffy top. */
   "chef-hat": () => {
     const o = new Map(), put = (x, y, z, c) => o.set(`${x},${y},${z}`, [x, y, z, c]), puffs = [[-27, 62, 0, 23], [27, 62, 0, 23], [0, 72, -4, 27], [-13, 62, 15, 22], [14, 62, 15, 22], [0, 52, 6, 28]];
-    for (const [a, b, c, r] of puffs) for (let x = -r; x <= r; x++) for (let y = -r; y <= r; y++) for (let z = 0; z <= r; z++) { const d = Math.hypot(x, y, z); if (d <= r && d > r - 2.5) put(a + x, b + y, c + z, mix("#c9d3e4", "#ffffff", Math.min(1, Math.max(0, 0.62 + y / r * 0.5 - x / r * 0.25)))); }
-    for (let y = 0; y < 42; y++) for (let x = -28; x <= 28; x++) { const z = Math.round(Math.sqrt(28 * 28 - x * x)), fold = Math.round((Math.asin(x / 28) * 180) / Math.PI) % 18; for (let k = 0; k < 3; k++) put(x, y, z - k, y < 13 ? (y > 10 ? "#d3dbe8" : "#f7f9fd") : Math.abs(fold) < 3 ? "#cdd7e6" : "#fdfeff"); }
-    return [...o.values()]; },
+    for (const [a, b, c, r] of puffs) for (let x = -r; x <= r; x++) for (let y = -r; y <= r; y++) for (let z = -r; z <= r; z++) { const d = Math.hypot(x, y, z); if (d <= r && d > r - 2.5) put(a + x, b + y, c + z, mix("#c9d3e4", "#ffffff", Math.min(1, Math.max(0, 0.62 + y / r * 0.5 - x / r * 0.25)))); }
+    for (let y = 0; y < 42; y++) for (let x = -28; x <= 28; x++) { const z = Math.round(Math.sqrt(28 * 28 - x * x)), fold = Math.round((Math.asin(x / 28) * 180) / Math.PI) % 18; for (const q of [z, z - 1, z - 2, -z]) put(x, y, q, y < 13 ? (y > 10 ? "#d3dbe8" : "#f7f9fd") : Math.abs(fold) < 3 ? "#cdd7e6" : "#fdfeff"); }
+    return chunky([...o.values()], 3); },
   /** A cook's knife, point up. */
-  "cook-knife": () => plate(34, 150, (x, y) => {
-    if (y < 52) { if (x < 9 || x > 24 || (y < 3 && (x < 12 || x > 21))) return null; return [[12, 28, 43].some((q) => Math.hypot(x - 16.5, y - q) < 2.6) ? "#ffd75e" : x < 12 ? "#5a3a2a" : "#3a2620", 9]; }
-    if (y < 59) return x > 7 && x < 27 ? ["#ffc93c", 11] : null;
+  "cook-knife": () => chunky(plate(34, 150, (x, y) => {
+    if (y < 52) { if (x < 9 || x > 24 || (y < 3 && (x < 12 || x > 21))) return null; return [[12, 28, 43].some((q) => Math.hypot(x - 16.5, y - q) < 2.6) ? "#ffd75e" : x < 12 ? "#5a3a2a" : "#3a2620", 14]; }
+    if (y < 59) return x > 7 && x < 27 ? ["#ffc93c", 17] : null;
     const t = (y - 59) / 91, edge = 4 + 21 * Math.pow(t, 2.6); if (x < edge || x > 26) return null; // the blade curves up to its point
-    return [x < edge + 4 ? "#ffffff" : ramp(SILVER, -0.5 + (x - edge) / 22), x < edge + 4 ? 3 : 5]; }),
+    return [x < edge + 4 ? "#ffffff" : ramp(SILVER, -0.5 + (x - edge) / 22), x < edge + 4 ? 4 : 8]; }), 3),
   /** A turner with three slots, flat end up. */
-  spatula: () => plate(48, 150, (x, y) => {
-    const c = x - 23.5; if (y < 58) return Math.abs(c) < (y < 3 ? 5 : 7.5) ? [Math.hypot(c, y - 9) < 2.6 ? "#7a2350" : c < -3 ? "#ff7d6b" : "#e0453c", 9] : null;
-    if (y < 98) return Math.abs(c) < 3.6 ? [ramp(SILVER, c / 3.6), 6] : null;
+  spatula: () => chunky(plate(48, 150, (x, y) => {
+    const c = x - 23.5; if (y < 58) return Math.abs(c) < (y < 3 ? 5 : 7.5) ? [Math.hypot(c, y - 9) < 2.6 ? "#7a2350" : c < -3 ? "#ff7d6b" : "#e0453c", 14] : null;
+    if (y < 98) return Math.abs(c) < 3.6 ? [ramp(SILVER, c / 3.6), 8] : null;
     const w = Math.min(22, 12 + (y - 98) * 0.9); if (Math.abs(c) > w || (y > 146 && Math.abs(c) > 19)) return null;
-    if (y > 109 && y < 139 && [-11, 0, 11].some((q) => Math.abs(c - q) < 2.6)) return null; return [ramp(SILVER, c / 22), 4]; }),
+    if (y > 109 && y < 139 && [-11, 0, 11].some((q) => Math.abs(c - q) < 2.6)) return null; return [ramp(SILVER, c / 22), 6]; }), 3),
   /** A domino with three dots on each side, for Doubles. */
   domino: () => { const o = []; for (let x = 0; x < 45; x++) for (let y = 0; y < 31; y++) for (let z = 0; z < 6; z++) {
     const rim = x < 2 || x > 42 || y < 2 || y > 28, dot = [9, 35].findIndex((c) => [7, 15, 23].some((q) => Math.hypot(x - c, y - q) < 3.4)), row = Math.round((y - 7) / 8);
@@ -57,7 +59,7 @@ const MADE = {
   "plain-pew": () => piece("pew-bows").filter(([, , , c]) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return r > g && g > b && r < 190 && g > r * 0.45; }),
 };
 // How each made piece is turned: [voxel size, turn, how high the camera looks from]
-const POSE = { "plain-pew": [0.03, -0.45, 1.6], domino: [0.03, -0.3, 1.6], "bronze-bell": [0.012, 0, 0.9], "chef-hat": [0.012, 0, 0.9], "cook-knife": [0.012, 0.25, 0.8], spatula: [0.012, -0.25, 0.8] };
+const POSE = { "plain-pew": [0.03, -0.45, 1.6], domino: [0.03, -0.3, 1.6], "bronze-bell": [0.036, -0.5, 2.6], "chef-hat": [0.036, -0.45, 2.4], "cook-knife": [0.036, -0.6, 1.8], spatula: [0.036, -0.6, 1.8] };
 const made = (name) => { const [v, ry, up] = POSE[name]; return { items: [{ cells: MADE[name](), v, ry, at: [0, 0, 0] }], cam: [0, up, 5.4], look: [0, 0.4, 0] }; };
 const at = (dir) => (dir === "hub" ? "hub/public" : ["math", "reading", "games", "stickers", "read-together"].includes(dir) ? `hub/public/${dir}` : `apps/${dir}/public`);
 
@@ -80,20 +82,19 @@ export const ICONS = {
   write: { bg: ["#0f8f6c", "#35c79d"], put: [["page(5,1,blue)", 42, 50, 74, 0], ["pencil()", 70, 55, 66, 24]] },
 
   belltower: { bg: ["#4a3c86", "#9d8cdb"], put: [["bronze-bell", 50, 51, 86, 9]] },
-  candles: { bg: ["#6d3fc0", "#c9569f", "#ff9a62", [50, 24, 46, "#fff0a8e6"]], put: [["beeswax-candle", 50, 50, 80, 0]] },
+  candles: { bg: ["#a8324a", "#ef7d6b"], put: [["beeswax-candle", 50, 50, 80, 0]] },
   garden: { bg: ["#3f7f3b", "#7cc26a"], put: [["market-crates", 50, 66, 62, 0], ["carrot", 32, 36, 40, 0], ["tomato", 68, 36, 30, 0]] },
-  kitchen: { bg: ["#7a2350", "#c24f86"], put: [["cook-knife", 20, 53, 80, -14], ["spatula", 80, 53, 80, 14], ["chef-hat", 50, 50, 58, 0]] },
+  kitchen: { bg: ["#7a2350", "#c24f86"], put: [["cook-knife", 20, 53, 76, -12], ["spatula", 80, 53, 76, 8], ["chef-hat", 50, 50, 54, 0]] },
   match: { bg: ["#1e3566", "#4a78c8"], put: [["holy-card", 37, 50, 66, -10], ["holy-card%0", 64, 52, 66, 9]] },
   porter: { bg: ["#8a7a5c", "#e3d8bd"], put: [["heaven-gate", 50, 51, 84, 0]] },
   procession: { bg: ["#2a5fa8", "#7fb8f0"], put: [["canopy", 50, 54, 82, 0]] },
-  usher: { bg: ["#0b7f8c", "#35b8a6", "#ffd27a", [50, 42, 52, "#fff6c8d9"]], put: [["plain-pew", 50, 51, 84, 0]] },
+  usher: { bg: ["#0d7480", "#4dbcb4"], put: [["plain-pew", 50, 51, 84, 0]] },
 };
 
 /** In the page: draw each piece alone, cut its empty edges away, and lay it on a 512 square with a soft shadow. */
 const lay = async ([list, bg, scale]) => {
   const c = Object.assign(document.createElement("canvas"), { width: 512, height: 512 }), g = c.getContext("2d");
-  if (bg) { const f = g.createLinearGradient(0, 0, 512, 512); bg.filter((c) => typeof c === "string").forEach((c, i, all) => f.addColorStop(i / (all.length - 1), c)); g.fillStyle = f; g.fillRect(0, 0, 512, 512);
-    for (const [x, y, r, color] of bg.filter(Array.isArray)) { const q = g.createRadialGradient(x * 5.12, y * 5.12, 0, x * 5.12, y * 5.12, r * 5.12); q.addColorStop(0, color); q.addColorStop(1, color.slice(0, 7) + "00"); g.fillStyle = q; g.fillRect(0, 0, 512, 512); } } // a soft light: [x, y, radius, color]
+  if (bg) { const f = g.createLinearGradient(0, 0, 512, 512); f.addColorStop(0, bg[0]); f.addColorStop(1, bg[1]); g.fillStyle = f; g.fillRect(0, 0, 512, 512); }
   g.imageSmoothingQuality = "high";
   for (const [sc, x, y, size, tilt] of list) {
     const im = new Image(); im.src = window.draw(sc, 700, 700); await im.decode();
