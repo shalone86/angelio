@@ -22,8 +22,7 @@ music:
   volume: 0.08
 thumb:
   bg: ["#4a2f6e", "#8a68b8", "#ffe2a0"]
-  lead: "Saint"
-  title: "Thérèse"
+  title: "Saint Thérèse"
   cam: [0.0, 0.06, 1.0]
   zoom: 1.4
   lower: 20
@@ -46,8 +45,8 @@ stage:
     room:
       set: therese-room
       cast:
-        tess-l: { body: child-girl, figure: child-girl-asleep, mark: bed, eyes: sad, sick: true, instant: true, recolor: { "#3399cc": skin }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f4efe4" } }
-        tess-s: { body: child-girl, figure: child-girl-idle, mark: sis-1, hidden: true, instant: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#a8c4e4", shoes: "#3a2a20" } }
+        tess-l: { body: child-girl, figure: child-girl-asleep, mark: bed, hidden: true, eyes: sad, sick: true, instant: true, recolor: { "#3399cc": skin }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f4efe4" } }
+        tess-s: { body: child-girl, figure: child-girl-idle, mark: sis-1, instant: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#a8c4e4", shoes: "#3a2a20" } }
         marie: { body: woman, figure: woman-idle, mark: sis-2, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", dress: "#4a5a8a", belt: "#3a2820", shoes: "#2e2420" } }
         papa: { body: man-beard, figure: man-beard-idle, mark: papa, eyes: sad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", shirt: "#4a4a54", belt: "#5a3020", shoes: "#5a4030" } }
       props:
@@ -56,7 +55,7 @@ stage:
       set: vatican-hall
       cast:
         leo: { body: man, figure: pope-idle, mark: pope, look: { hair: "#e8e8e8", skin: "#f0c69a", eyes: "#2a1a10" } }
-        tess-r: { body: woman, figure: woman-veil-idle, mark: b1-kneel, recolor: { "#f4efe6": "#34323c" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#2a2830", belt: "#3a2a20", shoes: "#5a4030" } }
+        tess-r: { body: woman, figure: woman-veil-idle, mark: girl-kneel, recolor: { "#f4efe6": "#34323c" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#2a2830", belt: "#3a2a20", shoes: "#5a4030" } }
         papa-r: { body: man-beard, figure: man-beard-idle, mark: b2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", shirt: "#3a3a44", belt: "#5a3020", shoes: "#5a4030" } }
         sw-1: { body: man, figure: swiss-guard-idle, mark: g1, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
         sw-2: { body: man, figure: swiss-guard-idle, mark: g2, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
@@ -104,11 +103,12 @@ sections:
 
   - id: lead-1
     say: >-
-      Welcome, dear friends! Today we visit France. In 1873, a little girl named Thérèse was born there. She had four big sisters, and her papa called her his little queen! But when Thérèse was only four, her mother died. And when she was ten, she got terribly sick. Nobody could make her well! In her room there was a statue of the Virgin Mary. So Thérèse and her sisters prayed and prayed. Then Thérèse looked up. And she saw the Virgin Mary smile at her! She said,
+      Welcome, dear friends! Today we visit France. In 1873, a little girl named Thérèse was born there. She had four big sisters, and her papa called her his little queen! But when Thérèse was only four, her mother died. And when she was ten, she got terribly sick. In her room there was a statue of the Virgin Mary. So Thérèse and her sisters prayed and prayed. Then Thérèse looked up. And she saw the Virgin Mary smile at her! She said,
     cues:
       - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
       - { at: Today we, camera: talk, grandpa: stand, kid: stand }
       - { at: In 1873, go: room, camera: wide, papa: { eyes: sad } }
+      - { at: terribly sick, hide: [tess-s], show: [tess-l], marie: { eyes: sad } }
       - { at: In her room, camera: statue, ease: 4 }
       - { at: and her sisters prayed, camera: wide, ease: 3, papa: pray-standing }
       - { at: And she saw, camera: statue, ease: 3, light: statue.smile }
@@ -126,7 +126,7 @@ sections:
     say: >-
       And Thérèse got well! The Virgin Mary is our mother in heaven, and she prays for us, too.
     cues:
-      - { at: 0, camera: wide, ease: 2, hide: [tess-l], show: [tess-s], papa: { pose: hands-up, eyes: normal }, marie: hands-up }
+      - { at: 0, camera: wide, ease: 2, hide: [tess-l], show: [tess-s], papa: { pose: hands-up, eyes: normal }, marie: { pose: hands-up, eyes: normal } }
       - { at: The Virgin, tess-s: pray-standing }
 
   - id: smile-q
@@ -160,10 +160,10 @@ sections:
 
   - id: explain-2
     say: >-
-      And it was! When Thérèse was fifteen, the doors opened, and she went in to live with the sisters. She stayed there for the rest of her life.
+      And it was! When Thérèse was fifteen, the doors opened, and she went in to live with the sisters.
     cues:
       - { at: 0, go: yard, camera: wide, mother-y: hold-out, tess-y: { walk: therese, speed: 1.0 } }
-      - { at: She stayed, sis-y1: wave, sis-y2: hands-up, tess-y: pray-standing }
+      - { at: live with, sis-y1: wave, sis-y2: hands-up, tess-y: pray-standing }
 
   - id: pope-q
     say: "Who did Thérèse ask in Rome? The king, a soldier, or the pope?"
@@ -179,7 +179,7 @@ sections:
 
   - id: lead-3
     say: >-
-      The pope! In her new home, Thérèse prayed, and swept, and washed the clothes. One day, the sister across from her splashed her with dirty water, again and again! Thérèse wanted to frown. But she stayed kind, and she gave it to Jesus, like a little present. You see, Thérèse knew that she was small. She thought about the great saints, who did big, brave things. And heaven looked so high! She felt too little to climb all those stairs. So she wanted to find an elevator!
+      The pope! In her new home, Thérèse prayed, and swept, and washed the clothes. One day, the sister across from her splashed her with dirty water, again and again! Thérèse wanted to frown. But she stayed kind, and she gave it to Jesus, like a little present. Thérèse thought about the great saints, who did big, brave things. And heaven looked so high! She felt too little to climb all those stairs. So she wanted to find an elevator!
     cues:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: In her, go: wash, camera: wide, ther-w: hold-out, sis-w: hold-out }
@@ -220,16 +220,16 @@ sections:
 
   - id: quote-3
     say: "the elevator which must raise me to heaven is your arms, O Jesus!"
-    voices: { "The elevator": therese }
+    voices: { "the elevator": therese }
     quote: { cite: "Saint Thérèse", highlight: "your arms, O Jesus" }
     cues:
       - { at: 0, card: quote }
-      - { at: 0, camera: card, ease: 4 }
+      - { at: 0, camera: top-card, ease: 4 }
       - { at: end, card: none }
 
   - id: explain-3
     say: >-
-      We don't have to be big and strong. We can stay little, and trust Jesus. He does the lifting! Thérèse called this her little way. She did little things, with great love.
+      We don't have to be big and strong. We can stay little, and trust Jesus. Thérèse called this her little way. She did little things, with great love.
     cues:
       - { at: 0, camera: top, ease: 4 }
       - { at: called this, ther-s: hands-up }

@@ -21,16 +21,15 @@ music:
   volume: 0.08
 thumb:
   bg: ["#4a2f6e", "#8a68b8", "#ffe2a0"]
-  lead: "Lourdes"
-  title: "and Fátima"
+  title: "Lourdes & Fátima"
   cam: [0.0, 0.06, 1.0]
   zoom: 1.4
   lower: 20
   hero:
     - { kit: grotto-window, scale: 1.0, pos: [0, -0.3, -1.2] }
-    - { figure: lady-of-lourdes-idle, size: 1.75, pos: [0.5, -0.05, -0.1], face: -0.2, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
-    - { kit: thumb-halo, v: 0.22, pos: [0.5, -0.05, -0.1], face: -0.1 }
-    - { figure: kerchief-girl-kneel-forward, size: 1.35, pos: [-0.62, -0.12, 0.35], face: 0.6, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
+    - { figure: lady-of-lourdes-idle, size: 1.75, pos: [0.55, -0.05, -0.1], face: -0.2, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { kit: thumb-halo, v: 0.22, pos: [0.55, -0.05, -0.1], face: -0.1 }
+    - { figure: kerchief-girl-kneel-forward, size: 1.25, pos: [-0.72, -0.12, 0.3], face: 0.6, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
 
 stage:
   set: grandpas-study
@@ -48,7 +47,7 @@ stage:
         bern-a: { body: child-girl, figure: kerchief-girl-idle, mark: girl-in, walks: true, recolor: { "#e8e4dc": "#f4efe4", "#d8d0c0": "#f8f4ea" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#e0b48c" } }
         sister-a: { body: child-girl, figure: kerchief-girl-idle, mark: sister, recolor: { "#e8e4dc": "#c89a6a", "#d8d0c0": "#a86a5a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
         friend-a: { body: child-girl, figure: kerchief-girl-idle, mark: friend, recolor: { "#e8e4dc": "#7a9ab0", "#d8d0c0": "#8a9a7a" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
-        lady-a: { body: woman, figure: lady-of-lourdes-idle, mark: lady, pose: pray-standing, hidden: true, glow: "#fff2c0", glowAmount: 0.14, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        lady-a: { body: woman, figure: lady-of-lourdes-idle, mark: lady, pose: pray-standing, hidden: true, glow: "#fff2c0", glowAmount: 0.03, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
       props:
         spring: { kit: muddy-spring, mark: spring }
         wood: { kit: fire-sticks, hidden: true, mark: friend }
@@ -70,7 +69,7 @@ stage:
         lucia-f: { body: child-girl, figure: kerchief-girl-idle, mark: lucia, recolor: { "#e8e4dc": "#f0e8d8", "#d8d0c0": "#8a4a5a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
         fran-f: { body: child, figure: stocking-boy-idle, mark: francisco, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
         jacin-f: { body: child-girl, figure: kerchief-girl-idle, mark: jacinta, recolor: { "#e8e4dc": "#e8c8b0", "#d8d0c0": "#5a6a9a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
-        lady-f: { body: woman, figure: lady-of-fatima-idle, mark: lady, pose: pray-standing, hidden: true, glow: "#fff2c0", glowAmount: 0.14, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        lady-f: { body: woman, figure: lady-of-fatima-idle, mark: lady, pose: pray-standing, hidden: true, glow: "#fff2c0", glowAmount: 0.03, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
     sunday:
       set: cova-october
       cast:
@@ -104,7 +103,8 @@ sections:
       - { at: In 1858, bern-a: { walk: girl, speed: 1.0 } }
       - { at: One cold, friend-a: hold-out, holds: { wood: friend-a } }
       - { at: And up, camera: niche, ease: 3 }
-      - { at: beautiful Lady, show: [lady-a], bern-a: kneel }
+      - { at: she saw, show: [lady-a] }
+      - { at: beautiful Lady, bern-a: kneel }
 
   - id: quote-1
     say: "I saw a lady dressed in white"
@@ -170,7 +170,7 @@ sections:
       Clean water! It still flows there today. Then the priest wanted to know the Lady's name. And she told Bernadette,
     cues:
       - { at: 0, camera: spring, bern-a: hands-up }
-      - { at: Then the, camera: niche, ease: 4, bern-a: pray-standing }
+      - { at: Then the, camera: card, ease: 4, bern-a: pray-standing }
 
   - id: quote-2
     say: "I am the Immaculate Conception."

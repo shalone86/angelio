@@ -46,16 +46,16 @@ stage:
     village:
       set: tserkva-shut
       cast:
-        father-v: { body: man-beard, figure: east-priest-cassock-idle, mark: priest, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
-        mom-v: { body: woman, figure: woman-veil-idle, mark: mom, recolor: { "#f4efe6": "#d8584a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#7a4a5a", belt: "#3a2a20", shoes: "#5a4030" } }
-        dad-v: { body: man, figure: man-idle, mark: dad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#6a7a8a", belt: "#5a3020", shoes: "#5a4030" } }
-        kid-v: { body: child-girl, figure: kerchief-girl-idle, mark: k1, recolor: { "#e8e4dc": "#c84a4a", "#d8d0c0": "#4a6a8a" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        father-v: { body: man-beard, figure: east-priest-cassock-idle, mark: priest-out, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+        mom-v: { body: woman, figure: woman-veil-idle, mark: mom-out, recolor: { "#f4efe6": "#d8584a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#7a4a5a", belt: "#3a2a20", shoes: "#5a4030" } }
+        dad-v: { body: man, figure: man-idle, mark: dad-out, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#6a7a8a", belt: "#5a3020", shoes: "#5a4030" } }
+        kid-v: { body: child-girl, figure: kerchief-girl-idle, mark: k1-out, recolor: { "#e8e4dc": "#c84a4a", "#d8d0c0": "#4a6a8a" }, look: { hair: "#c8903a", eyes: "#2a1a10", skin: "#f0c69a" } }
         guard-1: { body: man, figure: state-guard-idle, mark: g1, pose: arms-crossed, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
         guard-2: { body: man, figure: state-guard-idle, mark: g2, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c" } }
     prayer:
       set: hidden-room
       cast:
-        pavlo-a: { body: man-beard, figure: man-beard-idle, mark: monk, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#6a6a5a", belt: "#5a3020", shoes: "#5a4030" } }
+        pavlo-a: { body: man-beard, figure: man-beard-idle, mark: monk, walks: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#6a6a5a", belt: "#5a3020", shoes: "#5a4030" } }
         f-1: { body: woman, figure: woman-veil-idle, mark: f1, hidden: true, pose: pray-standing, recolor: { "#f4efe6": "#c85a4a" }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", dress: "#5a6a4a", belt: "#3a2a20", shoes: "#5a4030" } }
         f-2: { body: man, figure: man-idle, mark: f2, hidden: true, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#e0b48c", shirt: "#5a5a74", belt: "#5a3020", shoes: "#5a4030" } }
         f-3: { body: old-man, figure: old-man-idle, mark: f3, hidden: true, pose: pray-standing, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", shirt: "#6a5a4a", belt: "#4a3a2a", shoes: "#5a4030" } }
@@ -183,7 +183,7 @@ sections:
       An icon of Jesus! And late at night, people came in quietly, one by one. A priest came, too. They closed the curtains. And right there in the kitchen, they prayed the Divine Liturgy, and they sang very, very softly.
     cues:
       - { at: 0, camera: board, pavlo-a: hands-up }
-      - { at: And late, camera: wide, ease: 2, pavlo-a: stand }
+      - { at: And late, camera: wide, ease: 2, pavlo-a: { walk: monk-pray, speed: 0.8 } }
       - { at: people came, show: [f-1, f-2, f-3, f-4] }
       - { at: A priest, show: [father-p, altar] }
       - { at: They closed, light: prayer.curtains }
@@ -232,10 +232,9 @@ sections:
 
   - id: explain-3
     say: >-
-      Many more Christians died in those prisons. When somebody dies for Jesus, we call them a martyr. Pope John Paul said about them,
+      When somebody dies for Jesus, we call them a martyr. Pope John Paul said about them,
     cues:
-      - { at: 0, camera: wide, ease: 4, hossu-c: pray-standing }
-      - { at: When somebody, go: heaven, camera: friends }
+      - { at: 0, go: heaven, camera: friends }
 
   - id: quote-4
     say: "They have shown that love is stronger than death."
@@ -248,10 +247,10 @@ sections:
 
   - id: explain-4
     say: >-
-      And do you know what happened next? At the end of 1989, the doors opened again! The bells rang, and everybody sang out loud! And Brother Pavlo could wear his monk's clothes at last.
+      Then, at the end of 1989, the doors opened again! The bells rang, and everybody sang out loud! And Brother Pavlo could wear his monk's clothes at last.
     cues:
-      - { at: 0, camera: friends }
-      - { at: At the, go: free, camera: wide, light: free.doors }
+      - { at: 0, go: free, camera: wide }
+      - { at: the doors, light: free.doors }
       - { at: The bells, light: free.bells, show: [song], k-f1: hands-up, k-f2: hands-up, father-f: hands-up }
       - { at: And Brother, pavlo-f: wave }
 
@@ -294,7 +293,7 @@ sections:
       - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
 
   - id: goodbye
-    say: "Great remembering! This week, pray for people who can't go to church, because somebody won't let them. God bless you! See you next time!"
+    say: "Great remembering! This week, pray for people who aren't allowed to go to church. God bless you! See you next time!"
     cues:
       - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
       - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }

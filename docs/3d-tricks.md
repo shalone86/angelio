@@ -167,3 +167,7 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **Many trees, little drawing** | `merged: true` on a `kit: model` draws only the outside faces and joins neighbors of one color: the same look, about a fifth of the triangles. Use it when a scene has many models. | `life-road` in `kits/life-road.js` |
 | **A baby on the way** | `belly: true` on a cast member adds a round belly in the dress's color, in every pose. | `expecting` in `which-way/story.js` |
 | **A baby baptized by pouring** | `infant: true` on `baptism-west`: a lower font, a step for his mom, and the water runs over the baby's head into the font (marks `infant-mom`, `infant-priest`; shot `infant`). | `baptized` in `which-way/story.js` |
+| **Somebody lifted up by light** | `light-lift` (tap `lift`, part `rise`) under a cast member with `rides: true` who walks to a mark with a height: `little-stair` in `kits/modern-carmel.js`. |
+| **The same place shut and open** | one builder with a flag: `village(false)` / `village(true)` in `kits/modern-hidden.js` makes the locked church in autumn and the open one in spring. |
+| **A sign in the sky, told honestly** | part `sunday.sun` in `cova-october` (`kits/modern-grotto.js`): the rain stops, the clouds part and the sun turns; the words say "many people said". |
+| **A course scene for the Watch page** | `SCENES` in `hub/public/js/course-scenes.js`: 32 blocks wide, props only, front toward -y; copy to `apps/watch/public/js/` (first line stays). |
