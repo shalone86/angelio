@@ -8,6 +8,8 @@ const GAMES = ["belltower", "candles", "garden", "kitchen", "match", "porter", "
 const clean = (t) => t.replace(/\\n/g, " ").replace(/\\(["'`])/g, "$1").replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/<[^>]+>/g, "").replace(/[\p{So}\ufe0f\u200d]/gu, " ").replace(/\s+/g, " ").trim();
 const blanks = {};
 function literals(where, src) {
+  // shown, never spoken: descriptions beside a "say", song words and credits, badges, and bubbles that ask for no voice
+  src = src.split("\n").filter((l) => !/speakText: false/.test(l)).join("\n").replace(/\b(?:blurb|credit|check|note|label|badge|w|t|title|html|alt|aria): ?(?:"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)/g, "");
   const out = [], code = src.replace(/^\s*(?:\/\/|\*|\/\*).*$/gm, "").replace(/\s\/\/ .*$/gm, "");
   for (const m of code.matchAll(/"((?:[^"\\\n]|\\.){3,500})"|`((?:[^`\\]|\\.){3,500})`/g)) {
     const raw = m[1] ?? m[2], t = clean(raw);
@@ -17,7 +19,7 @@ function literals(where, src) {
   return out;
 }
 const L = {}, seen = new Set(), add = (app, ts) => { for (const t of ts) for (const s of splitSentences(spoken(t)).map((x) => x.trim())) if (/\p{L}/u.test(s) && !seen.has(hostKey(s))) { seen.add(hostKey(s)); (L[app] ??= []).push(s); } };
-add("kit", fs.readdirSync(new URL("kit/", ROOT)).filter((f) => f.endsWith(".js")).flatMap((f) => literals("kit", read(`kit/${f}`))));
+add("kit", fs.readdirSync(new URL("kit/", ROOT)).filter((f) => f.endsWith(".js") && !/^(?:arcade-music|music|sync(?!-banner)|kids|codes|store|host-|error|stickers|content)/.test(f)).flatMap((f) => literals("kit", read(`kit/${f}`))));
 for (const a of GAMES) add(a, fs.readdirSync(new URL(`apps/${a}/public/js/`, ROOT)).filter((f) => f.endsWith(".js") && f !== "worker.js").flatMap((f) => literals(a, read(`apps/${a}/public/js/${f}`))));
 const missing = [];
 for (const a of LEARN) { // "Keep going with …!": every lesson's title
