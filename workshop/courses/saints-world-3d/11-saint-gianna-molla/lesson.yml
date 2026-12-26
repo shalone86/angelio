@@ -44,6 +44,7 @@ stage:
         k-1: { body: child, figure: child-idle, mark: k1, recolor: { "#3399cc": "#e8c0a0" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#5a9a6a", shoes: "#5a3b26" } }
         k-2: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#6a4020", eyes: "#2a1a10", skin: "#f2cfae", dress: "#8a5ab0", shoes: "#5a3b26" } }
         doc-c: { body: man, figure: man-idle, mark: mom, hidden: true, instant: true, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#ffffff", belt: "#4a3020", shoes: "#5a4030" } }
+        baby-c: { body: child, figure: baby-idle, mark: scale, size: 0.5, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a" } }
         gran-c: { body: woman, figure: grandmother-idle, mark: gran, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#e8c0a0" } }
       props:
         heart: { kit: baby-heart, mark: listen }
@@ -68,8 +69,8 @@ stage:
       cast:
         gianna-l: { body: woman, figure: saint-gianna-lying, mark: bed, sick: true, look: { hair: "#3a2216", eyes: "#2a1a10", skin: "#f0c69a" } }
         doc-l: { body: man, figure: man-idle, mark: doc, look: { hair: "#8a8078", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#ffffff", belt: "#4a3020", shoes: "#5a4030" } }
-        nur-l: { body: woman, figure: woman-idle, mark: nurse, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#6a4020", eyes: "#2a1a10", skin: "#f2cfae", dress: "#dfe8ee", belt: "#4a2c1a", shoes: "#3a2a20" } }
         pie-l: { body: man, figure: man-idle, mark: dad, hidden: true, instant: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#4a6a9a", belt: "#4a3020", shoes: "#5a4030" } }
+        baby-l: { body: child, figure: baby-idle, mark: crib, hidden: true, instant: true, size: 0.5, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a" } }
     heaven:
       set: martyrs-heaven
       cast:
@@ -83,11 +84,11 @@ stage:
       cast:
         pope-s: { body: man, figure: saint-john-paul-ii-idle, mark: pope, look: { hair: "#e8e4dc", eyes: "#2a1a10", skin: "#e8c0a0" } }
         pie-s: { body: old-man, figure: old-man-idle, mark: w1, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#3a4a6a", belt: "#4a3020", shoes: "#5a4030" } }
-        gem-s: { body: woman, figure: woman-idle, mark: e1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c84a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gem-s: { body: woman, figure: woman-idle, mark: fam-1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c84a6a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         son-s: { body: man, figure: man-idle, mark: w2, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#5a8a4a", belt: "#4a3020", shoes: "#5a4030" } }
-        lau-s: { body: woman, figure: woman-idle, mark: e2, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#6a4020", eyes: "#2a1a10", skin: "#f2cfae", dress: "#3f8a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        lau-s: { body: woman, figure: woman-idle, mark: fam-2, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#6a4020", eyes: "#2a1a10", skin: "#f2cfae", dress: "#3f8a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         p-1: { body: man, figure: man-idle, mark: w3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#c8803a", belt: "#4a3020", shoes: "#5a4030" } }
-        p-2: { body: woman, figure: woman-idle, mark: e3, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        p-2: { body: woman, figure: woman-idle, mark: fam-3, recolor: { "#3399cc": "#c89060" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5aa0", belt: "#4a2c1a", shoes: "#3a2a20" } }
     today:
       set: molla-garden
       cast:
@@ -115,7 +116,7 @@ sections:
     say: >-
       Gianna went to school for a long time, and she became a doctor! She took care of mothers, and babies, and old people. If somebody was poor, she helped them, because she wanted to help the way Jesus did.
     cues:
-      - { at: 0, camera: near, gianna-v: hands-back }
+      - { at: 0, gianna-v: hands-back, baby-c: { tilt: -0.5 }, baby-l: { tilt: -0.5 } }
       - { at: and she became, go: clinic, camera: wide, gianna-c: hands-back, mom-c: stand, k-1: stand, k-2: stand, gran-c: hands-back }
       - { at: She took care, gianna-c: hold-wide, gran-c: wave }
       - { at: because she wanted, camera: near, gianna-c: pray-standing }
@@ -129,7 +130,8 @@ sections:
       hint: 4
       then: { light: heart.beat }
       auto: 1.6
-      hold: 2.4
+      hold: 4.4
+      sound: heartbeat
       recap:
         say: "True or false? Gianna was a doctor who took care of babies."
         choose: ["True", "False"]
@@ -139,7 +141,7 @@ sections:
 
   - id: explain-2
     say: >-
-      Boom, boom! What a strong heart! Then Gianna met a man named Pietro. And before they got married, she wrote him a letter. She wrote,
+      What a strong heart! Then Gianna met a man named Pietro. And before they got married, she wrote him a letter. She wrote,
     cues:
       - { at: 0, camera: listen, gianna-c: hold-out, mom-c: hold-wide }
       - { at: Then Gianna met, camera: near, gianna-c: hands-back, mom-c: stand }
@@ -181,8 +183,8 @@ sections:
     say: >-
       They prayed together, and they played together. Gianna was a doctor, and a wife, and a mom. And she did it all with joy!
     cues:
-      - { at: 0, camera: near, gianna-g: pray-standing, pie-g: pray-standing, mo-1: pray-standing, mo-2: pray-standing, mo-3: pray-standing }
-      - { at: and they played, camera: wide, gianna-g: hold-wide, pie-g: hands-up, mo-1: hands-up, mo-2: hands-up, mo-3: hands-up }
+      - { at: 0, gianna-g: pray-standing, pie-g: pray-standing, mo-1: pray-standing, mo-2: pray-standing, mo-3: pray-standing }
+      - { at: and they played, gianna-g: hold-wide, pie-g: hands-up, mo-1: hands-up, mo-2: hands-up, mo-3: hands-up }
 
   - id: kids-q
     say: "What did God give Gianna and Pietro? Children, a spaceship, or a pet whale?"
@@ -201,12 +203,12 @@ sections:
       Children! Then, in the year 1961, a new baby was growing inside Gianna. But Gianna got sick. The doctors wanted to help her. And Gianna told them, please, save my baby! She loved her baby so much. When it was almost time for the baby to be born, she said,
     cues:
       - { at: 0, camera: wide, gianna-g: hold-wide }
-      - { at: Then in the, go: clinic, camera: near, hide: [mom-c, k-1, k-2, gran-c, heart], show: doc-c, doc-c: hands-back, gianna-c: hands-back }
+      - { at: Then in the, go: clinic, camera: near, hide: [mom-c, k-1, k-2, gran-c, baby-c, heart], show: doc-c, doc-c: hands-back, gianna-c: hands-back }
       - { at: But Gianna got, gianna-c: { pose: hands-back, sick: true } }
       - { at: The doctors wanted, doc-c: hold-wide }
       - { at: And Gianna told, doc-c: hands-back, gianna-c: { pose: hold-out, eyes: normal } }
       - { at: She loved her, gianna-c: pray-standing }
-      - { at: When it was, go: hospital, camera: wide, doc-l: hands-back, nur-l: hands-back }
+      - { at: When it was, go: hospital, camera: wide, doc-l: hands-back }
 
   - id: quote-2
     say: >-
@@ -221,9 +223,9 @@ sections:
     say: >-
       And on April 21, in the year 1962, the baby was born! It was a girl, and she was healthy. They named her Gianna Emanuela. But Gianna was still very sick. She said, over and over,
     cues:
-      - { at: 0, camera: wide, show: pie-l, light: baby, pie-l: hands-up, doc-l: hold-wide, nur-l: hands-up }
-      - { at: They named her, pie-l: hold-out, doc-l: hands-back, nur-l: hands-back }
-      - { at: But Gianna was, pie-l: { pose: pray-standing, eyes: sad }, doc-l: { pose: hands-back, eyes: sad }, nur-l: { pose: pray-standing, eyes: sad } }
+      - { at: 0, camera: wide, show: [pie-l, baby-l], light: baby, pie-l: hands-up, doc-l: hold-wide }
+      - { at: They named her, pie-l: hold-out, doc-l: hands-back }
+      - { at: But Gianna was, pie-l: { pose: pray-standing, eyes: sad }, doc-l: { pose: hands-back, eyes: sad } }
 
   - id: quote-3
     say: >-

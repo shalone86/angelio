@@ -285,6 +285,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Crowns are metal:** every crown shines like the armor. The gold of a crown is `#e9ba42` / `#c8992d` (METALS in `core.js`); a new crowned figure goes in `CROWNED` in `tools/char-variation.py`, which does it (his note, Dec 24).
 - **Riding a horse:** his own sitting pose on the animal's back, no legs down the sides, the same size as when he stands (`king-riding-idle`, `rides: true` on the cast so he keeps sitting while he moves) (his note, Dec 24).
 - **A bell rings when you tap it:** `sound: bell` on the tap (a church bell instead of the chime), and `then: { light: bell.ring }` swings it (his note, Dec 24).
+- **A heartbeat you can hear:** `sound: heartbeat` on the tap (lub-dub, four times, starting 1 s after it; hold about 4.4 s), or `heartbeat: true` at any words. Don't have the narrator say "boom, boom" (his note, Dec 26).
+- **New props use big blocks:** no finer than the people standing next to them (cars, babies). A baby is his `baby-idle` (leaning back in a crib with `tilt: -0.5`) or `baby-lying-idle`, and you can see its eyes (his notes, Dec 26).
+- **Skiing or walking down a slope:** give the set `ground: (x, z) => height` so the feet and skis ride on top of the snow (his note, Dec 26).
 - **White clothes in a bright place** (a font, a sunny shore) blow out and lose their edges: use a light gray (`#a4aab4`), which the light turns white (his note, Dec 24).
 - **A veil under a crown turns with her head** like hair does. Still, someone with a long veil who talks to a person beside her turns her whole body (a mark of its own, `olga-talk`), not only her head (his note, Dec 24).
 - **What someone says is in his voice; "he said" is the narrator's.** `voices:` gives the whole sentence to him, so put "he said," before the words: "and said, No!" (his note, Dec 24).

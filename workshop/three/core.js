@@ -316,7 +316,7 @@
         const a = { ...A, kind, section: s.id, steps, waitAt: steps[0].waitAt, autoAt: steps[n - 1].autoAt, choices, tray,
           recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q || askLine(s.say) };
         sec.ask = a; asks.push(a);
-        if (A.sound !== "none") steps.forEach((st) => cues.push({ [A.sound === "bell" ? "toll" : "chime"]: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
+        if (A.sound !== "none") steps.forEach((st) => cues.push({ [A.sound === "bell" ? "toll" : A.sound === "heartbeat" ? "heartbeat" : "chime"]: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
         if (kind === "build") A.build.forEach((b, i) => cues.push({ place: b.slot, t: steps[i].autoAt, from: s.id }));
         if (kind === "tap" && A.each) A.each.forEach((e, i) => e && steps[i] && cues.push({ ...e, t: steps[i].autoAt, from: s.id }));   // what each tap does
         if (kind === "teach") cues.push({ write: A.write, text: choices.find((c) => c.right).text, t: a.autoAt, from: s.id });

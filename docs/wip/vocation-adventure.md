@@ -1,11 +1,14 @@
 # Which Way, Lord? The vocation adventure (his wife's idea, Dec 26, 2026)
 
-> **Status (Dec 26, 2026):** on main: Growing Up, jobs, Marriage, surprises, the picture book, the priest's road (his yes, Dec 26).
-> On `claude/festive-bell-lc398m`, not on main yet: **his notes while his son played**: pick skin and hair, a warning before skipping (second tap skips), a speaker on every
-> answer and question, no clipping, feet on the path, real suppers, sandwich and ring in their hands, the Gospel at the ambo, the baby's baptism, expecting a baby, a faster road, and
-> the closing note (it's a game; for real choices ask God, your family and your priest).
+> **Status (Dec 26, 2026):** on main: Growing Up, jobs, Marriage, surprises, the picture book, the priest's road, and his notes while his son played (Watch v209).
+> Pushed to main Dec 26 (Watch v212): **"A life given to God"**: monk, nun, sister (teaches, cares for the sick, or crosses the sea), hermit (forest, cave or desert) and consecrated virgin.
+> On `claude/festive-bell-lc398m`, waiting for his yes: **single life** (`single`, `goodWork`, `ask`, `sunday`). It can stay, or turn to any other road; in the West it opens the hermit's road directly. No road is closed now.
 > Page: `apps/watch/public/which-way/` (angelio.org/watch/which-way/); story `js/which-way/story.js`; people `people.js`; data `node tools/which-way-build.mjs`; new places `workshop/three/kits/life-road.js`.
-> **Next step:** his yes to release the notes, then monk / nun / sister (his son is waiting for the other roads), then single life. At ship time bump Watch and hub sw.js past what main has.
+> **Next step:** his yes to release single life, then the TV version (Roku and Fire TV). At ship time bump Watch and hub sw.js past what main has.
+>
+> ![Single life](../img/which-way-single.jpg)
+>
+> ![A life given to God](../img/which-way-given.jpg)
 >
 > ![The priest's road](../img/which-way-priest.jpg)
 >

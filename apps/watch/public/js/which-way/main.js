@@ -180,7 +180,7 @@ async function choose(scene, c, b, mine) {
 }
 const keep = () => S.setSetting("life", L);
 function finished() {
-  const lives = S.settings().lives ?? []; lives.push({ sex: L.sex, rite: L.rite, job: L.job, road: L.married ? "marriage" : L.given ? "priest" : "", rank: L.rank, ordained: L.ordained }); S.setSetting("lives", lives.slice(-50)); awardBells(40);
+  const lives = S.settings().lives ?? []; lives.push({ sex: L.sex, rite: L.rite, job: L.job, road: L.married ? "marriage" : L.given ? "priest" : L.hermit ? "hermit" : L.vow ?? (L.single ? "single" : ""), rank: L.rank, ordained: L.ordained }); S.setSetting("lives", lives.slice(-50)); awardBells(40);
 }
 
 // ───────── the picture book ─────────
