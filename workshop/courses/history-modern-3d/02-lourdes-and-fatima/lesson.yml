@@ -245,7 +245,7 @@ sections:
 
   - id: explain-4
     say: >-
-      She means Jesus! His mother Mary always leads us to him.
+      She means Jesus! The Mother of Jesus always leads us to him.
     cues:
       - { at: 0, camera: friends, ease: 4 }
 
