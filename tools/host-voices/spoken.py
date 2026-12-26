@@ -38,6 +38,7 @@ def measures(t):
 NAMES = dict(zip("BCDFGHJKLMNOPQRSTUVWXYZ", "Bee,See,Dee,Eff,Jee,Aitch,Jay,Kay,Ell,Em,En,Oh,Pee,Cue,Are,Ess,Tee,You,Vee,Double you,Ex,Why,Zee".split(",")))
 STATES = {"TX": "Texas", "OH": "Ohio", "WI": "Wisconsin"}
 def spoken(t):
+    if t.strip(" .!?").lower() == "pear": return "Pair."  # the same sound; by itself "Pear." comes out as "peer"
     if t.strip(" .!?").upper() in NAMES: return NAMES[t.strip(" .!?").upper()] + "."  # a letter by itself, by its name (the voice often says nothing for "T.")
     t = t.replace("…", ".").replace("&", " and ").replace("—", ", ").replace(" – ", ", ")
     t = re.sub(r"equals \?%\.?", "equals what percent?", t); t = re.sub(r"÷ \?\.?", "÷ what?", t)      # the blank to fill in
