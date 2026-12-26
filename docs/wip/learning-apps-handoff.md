@@ -139,3 +139,5 @@ Hosts picked for the last four apps (voices copied to tools/host-voices/refs, wi
 Next: line lists for those four (roughly 10,000 lines before feedback lines), record, private voice pages.
 
 He said "Yes! Icons look great!" (Dec 26, 2026): icons OK'd, not yet pushed to main.
+
+Versions: kids catechism 2 takes Watch v195 and hub v147 (Joan of Arc). This branch goes out as Watch v196 and hub v148 or later; check main first.
