@@ -310,6 +310,7 @@ export const LESSON3D_PROPS = {
   "dry-palm": { slug: "lesson-dry-palm", file: "ash-wednesday.js", needs: ["how-we-live.js"] },
   "ash-fire-bowl": { slug: "lesson-ash-fire-bowl", file: "ash-wednesday.js", needs: ["how-we-live.js"] },
   "block-tower": { slug: "lesson-block-tower", file: "ash-wednesday.js", needs: ["how-we-live.js"] },
+  "gospel-stand": { slug: "lesson-gospel-stand", file: "life-road.js", needs: ["how-we-live.js"] },
   "work-bench": { slug: "lesson-work-bench", file: "life-road.js", needs: ["how-we-live.js"] },
   "canvas-tent": { slug: "lesson-canvas-tent", file: "life-road.js", needs: ["how-we-live.js"] },
   "fire-barrel": { slug: "lesson-fire-barrel", file: "life-road.js", needs: ["how-we-live.js"] },

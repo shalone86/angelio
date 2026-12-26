@@ -60,6 +60,11 @@ export function dress(c, figs) {
   for (const k of ["walk", "kneel", "bless"]) if (`${base}-${k}` !== c.figure) { const p = hand(paint(get(`${base}-${k}`))); if (p) poses[k] = p; }
   const sheet = c.poses?.sheet ?? sheetOf(c.figure), sc = sheet !== c.figure ? hand(paint(get(sheet))) : null;
   if (sc && sc.length >= 12) poses.sheet = sc;
+  // `belly: true`: a mother with a baby on the way, a round belly under her dress, in every pose where her belt shows
+  if (c.belly) for (const f of [out.cells, ...Object.values(poses)].flat()) {
+    const at = (x, y, z) => f.some((q) => q[0] === x && q[1] === y && q[2] === z), B = f.filter((x) => String(x[3]).toLowerCase() === c.look.belt.toLowerCase()); if (!B.length) continue;
+    const y = Math.min(...B.map((x) => x[1])), z = Math.max(...B.map((x) => x[2])); for (const x of new Set(B.filter((q) => q[2] === z).map((q) => q[0]))) for (const u of [y, y + 1]) if (!at(x, u, z + 1)) f.push([x, u, z + 1, c.look.dress]);
+  }
   if (Object.keys(poses).length) out.poseCells = poses;
   if (c.halo === "add") {                                                       // a saint in Heaven: the halo of his risen Jesus, behind the head, on every frame
     const HALO = "#ffd75e", first = cellsOf(figs["jesus-risen-idle"], { eyes: EYES })?.[0] ?? [];

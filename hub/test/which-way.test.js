@@ -68,11 +68,27 @@ test("everybody is dressed just as the lessons dress them", () => {
   const seen = new Set(), none = { recording: () => null, ttsUrl: () => null, fileUrl: () => null };
   for (const { scene: s } of scenes) for (const [who, c] of Object.entries(s.cast ?? {})) {
     const k = c.figure + (c.halo ?? ""); if (seen.has(k)) continue; seen.add(k);
-    const mine = dress(c, people), theirs = playerLesson({ title: "x", stage: { set: s.place, cast: { [who]: structuredClone(c) } }, sections: [{ id: "a", say: "Hi." }] }, null, none, { preview: false }).lesson.stage.cast[who];
-    const flat = (f) => (Array.isArray(f[0]?.[0]) ? f : [f]).map((x) => x.map((v) => v.slice(0, 4).join()).sort());
+    const mine = dress({ ...c, belly: false }, people), theirs = playerLesson({ title: "x", stage: { set: s.place, cast: { [who]: structuredClone(c) } }, sections: [{ id: "a", say: "Hi." }] }, null, none, { preview: false }).lesson.stage.cast[who];
+    const flat = (f) => (Array.isArray(f[0]?.[0]) ? f : [f]).map((x) => x.map((v) => [...v.slice(0, 3), c.figure === "man-kneel-forward" && v[3] === "#00ff00" ? v[4] : v[3]].join()).sort());
     assert.deepEqual(flat(mine.cells)[0], flat(theirs.cells)[0], c.figure);
   }
   for (const { scene: s } of scenes) lessonOf(s, { people, places });
+});
+
+test("his notes while his son played (Dec 26)", () => {
+  const of = (at, more = {}) => sceneOf({ ...newLife(5), sex: "boy", rite: "west", job: "nurse", married: true, at, ...more });
+  // skin and hair first; any color can be worn
+  assert.equal(of("who", { sex: null, rite: null }).choices.every((c) => c.to === "look"), true); assert.ok(of("look").looks);
+  assert.equal(dress(of("look", { fam: { skin: "#123456", hair: "#654321" } }).cast.you, people).cells[0].some((x) => x[3] === "#123456"), true);
+  // a baby is expected, then born; the next life brings children another way
+  assert.equal(of("children", { family: "baby" }).to, "expecting"); assert.ok(Object.values(of("expecting", { family: "twins" }).cast).some((c) => c.belly)); assert.ok(of("birth", { family: "twins" }).props.baby2);
+  for (const f of ["baby", "twins", "adopted"]) for (let s = 0; s < 60; s++) assert.notEqual(newLife(s, f).family, f);
+  // things are really in their hands, on the table, on the ambo
+  assert.equal(of("school").choices[0].cues[0].holds.half2, "pal"); assert.equal(of("bigger").opts.food.length, 6); assert.equal(of("deaconWork").place, "gospel-ambo");
+  const kneels = dress(of("asked", { where: "church" }).cast.you, people); assert.ok(kneels.cells.every((f) => f.some((x) => x[3] === "#00ff00")), "the ring sits in his hand");
+  // it ends by saying it is only a game
+  assert.match(of("yours").say, /just for fun.*ask God.*family and your priest/);
+  const js = read("js/which-way/main.js"); for (const w of ["speaker(c.text", 'speaker("the question"', "Tap again to skip"]) assert.ok(js.includes(w), w);
 });
 
 test("it works offline, and Games and Watch & Sing both open it", () => {
