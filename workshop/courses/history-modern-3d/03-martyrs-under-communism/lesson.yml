@@ -12,7 +12,7 @@ kicker: The Modern Church · Lesson 3
 voice:
   speaker: "qwen:history"
   speed: 0.9
-  respell: { Pavlo: Pahvlo, Vasyl: Vahseell, Velychkovsky: Velichkoffskee, Hossu: Hossoo, Iuliu: Yooleeoo, Stepinac: Steppinahts, Aloysius: Alohwishus, Byzantine: Bizenteen, "1946": nineteen forty six, "1960": nineteen sixty, "1989": nineteen eighty nine }
+  respell: { Pavlo: Pahvlo, Blessed: Blessid, Vasyl: Vahseell, Velychkovsky: Velichkoffskee, Hossu: Hossoo, Iuliu: Yooleeoo, Stepinac: Steppinahts, Aloysius: Alohwishus, Byzantine: Bizenteen, "1946": nineteen forty six, "1960": nineteen sixty, "1989": nineteen eighty nine }
   cast:
     jesus: { speaker: "qwen:jesus", speed: 0.9 }
     monk: { speaker: "qwen:saint-andrew", speed: 0.92 }
