@@ -1,0 +1,347 @@
+# Modern, lesson 5 (Dec 2026). Home base is Grandpa's study. It cuts away to a stone quarry in Poland in the war, a secret classroom, Saint Peter's Square in 1978, a hill full of young people, a prison room, a train in the mountains of India, a street in Calcutta and heaven. Computer voices.
+title: "Saint John Paul the Second and Saint Teresa of Calcutta"
+slug: saint-john-paul-ii-and-saint-teresa-of-calcutta
+status: draft
+course: history-modern-3d
+number: 5
+excerpt: >-
+  A pope who forgave the man who hurt him, and a tiny sister with a very big heart. Two friends, two saints. For kids.
+watch_id: history-john-paul-and-teresa-3d
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, easter-vigil-night, soldiers, saints, brave-martyrs, teachers-monks, history-saints, clean-monday, teachers-monks-2, knights-friars, middle-benedict, middle-sophia, middle-gregory, middle-slavs, middle-friars, church-walk, knights-friars-2, history-saints, whole-world, whole-world-2, whole-world-3, missions-voyages, missions-lima, modern-carmel, modern-grotto, modern-hidden, whole-world-4, our-father, modern-council, modern-mercy, modern-today]
+kicker: The Modern Church · Lesson 5
+voice:
+  speaker: "qwen:history"
+  speed: 0.9
+  respell: { Karol: Kahrohl, "1920": nineteen twenty, "1939": nineteen thirty nine, "1978": nineteen seventy eight, "1981": nineteen eighty one, "1946": nineteen forty six, "1986": nineteen eighty six, "1997": nineteen ninety seven, "2005": two thousand five, Calcutta: Kalcutta, sari: sahree }
+  cast:
+    jesus: { speaker: "qwen:jesus", speed: 0.9 }
+    pope: { speaker: "qwen:men-saints", speed: 0.92 }
+    teresa: { speaker: "qwen:saint-martha", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#4a2f6e", "#8a68b8", "#ffe2a0"]
+  title: "Two Friends"
+  cam: [0.0, 0.06, 1.0]
+  zoom: 1.4
+  lower: 20
+  hero:
+    - { kit: teresa-window, scale: 1.0, pos: [0, -0.3, -1.2] }
+    - { figure: saint-john-paul-ii-idle, size: 1.72, pos: [-0.62, -0.12, 0.1], face: 0.25, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { kit: thumb-halo, v: 0.22, pos: [-0.62, -0.12, 0.1], face: 0.15 }
+    - { figure: mother-teresa-idle, size: 1.5, pos: [0.66, -0.12, 0.15], face: -0.25, look: { eyes: "#2a1a10", skin: "#dcb088" } }
+    - { kit: thumb-halo, v: 0.2, pos: [0.66, -0.12, 0.15], face: -0.15 }
+
+stage:
+  set: grandpas-study
+  cast:
+    grandpa: { body: old-man, figure: old-man-idle, mark: host, hidden: true, poses: { sheet: old-man-poses }, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#8a5638", shirt: "#8c3b46", belt: "#3a2820", shoes: "#3a2a20" } }
+    kid: { body: child, figure: child-idle, mark: kid, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", shirt: "#e0a030", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", dress: "#5a7ac0", shoes: "#3a2a20" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878", shirt: "#c84a5a", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, hidden: true, title: "Two Friends" }
+  away:
+    quarry:
+      set: krakow-quarry
+      cast:
+        karol-q: { body: man, figure: man-idle, mark: karol, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a", shirt: "#4a6a8a", belt: "#5a3020", shoes: "#5a4030" } }
+        m-q1: { body: man-beard, figure: man-beard-idle, mark: m1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#7a5a4a", belt: "#5a3020", shoes: "#5a4030" } }
+        m-q2: { body: old-man, figure: old-man-idle, mark: m2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a", shirt: "#5a6a5a", belt: "#4a3a2a", shoes: "#5a4030" } }
+        m-q3: { body: man, figure: man-idle, mark: m3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#f0c69a", shirt: "#6a4a4a", belt: "#5a3020", shoes: "#5a4030" } }
+        g-q: { body: man, figure: state-guard-idle, mark: guard, pose: arms-crossed, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a" } }
+      props:
+        pick: { kit: stone-pick, hidden: true, mark: karol }
+    secret:
+      set: hidden-room
+      cast:
+        karol-r: { body: man, figure: man-idle, mark: f1, pose: hands-back, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a5a30", skin: "#f0c69a", shirt: "#4a6a8a", belt: "#5a3020", shoes: "#5a4030" } }
+        priest-r: { body: man, figure: priest-cassock-idle, mark: monk, look: { eyes: "#2a1a10", hair: "#b4b4b4", skin: "#f0c69a" } }
+        m-r2: { body: man, figure: man-idle, mark: f2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c", shirt: "#7a5a4a", belt: "#5a3020", shoes: "#5a4030" } }
+        m-r3: { body: man, figure: man-idle, mark: f3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", shirt: "#4a7a5a", belt: "#5a3020", shoes: "#5a4030" } }
+    square:
+      set: peters-day
+      cast:
+        pope-s: { body: man, figure: saint-john-paul-ii-idle, mark: pope, look: { hair: "#8a6a4a", eyes: "#2a1a10", skin: "#f0c69a" } }
+        w-s1: { body: man, figure: man-idle, mark: w1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#f0c69a", shirt: "#3a5a8a", belt: "#5a3020", shoes: "#5a4030" } }
+        w-s2: { body: child-girl, figure: child-girl-idle, mark: w2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#c84a6a", shoes: "#3a2a20" } }
+        w-s3: { body: woman, figure: woman-idle, mark: w3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", dress: "#e0a03a", belt: "#3a2820", shoes: "#2e2420" } }
+        e-s1: { body: woman, figure: woman-idle, mark: e1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#c89060", dress: "#3f8a7a", belt: "#3a2820", shoes: "#2e2420" } }
+        e-s2: { body: child, figure: child-idle, mark: e2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#e8c090", shirt: "#d86a3a", shoes: "#3a2a20" } }
+        e-s3: { body: man, figure: man-idle, mark: e3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#7a5aa0", belt: "#5a3020", shoes: "#5a4030" } }
+        sw-s1: { body: man, figure: swiss-guard-idle, mark: r1, look: { eyes: "#2a1a10", hair: "#5a3018", skin: "#e0b48c" } }
+        sw-s2: { body: man, figure: swiss-guard-idle, mark: r4, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a" } }
+    young:
+      set: youth-field
+      cast:
+        pope-y: { body: man, figure: saint-john-paul-ii-idle, mark: pope, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        y-1: { body: man, figure: man-idle, mark: y1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#6f4329", shirt: "#f0c03a", shoes: "#3a2a20" } }
+        y-2: { body: woman, figure: woman-idle, mark: y2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#c8903a", skin: "#f0c69a", dress: "#e05a4a", belt: "#3a2820", shoes: "#2e2420" } }
+        y-3: { body: woman, figure: woman-idle, mark: y3, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#e8c090", dress: "#4a8ac0", belt: "#3a2820", shoes: "#2e2420" } }
+        y-4: { body: man, figure: man-idle, mark: y4, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#33200f", skin: "#d8a878", shirt: "#4a9a5a", belt: "#5a3020", shoes: "#5a4030" } }
+        y-5: { body: man, figure: man-idle, mark: y5, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#8a4a24", skin: "#f0c69a", shirt: "#8a5ac0", belt: "#5a3020", shoes: "#5a4030" } }
+        y-6: { body: woman, figure: woman-idle, mark: y6, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#e88a3a", belt: "#3a2820", shoes: "#2e2420" } }
+    cell:
+      set: white-cell
+      cast:
+        pope-p: { body: man, figure: saint-john-paul-ii-idle, mark: pope, pose: sit, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        man-p: { body: man, figure: man-idle, mark: man, pose: sit, eyes: sad, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#c89060", shirt: "#5a7a9a", belt: "#5a3020", shoes: "#5a4030" } }
+    train:
+      set: darjeeling-train
+      cast:
+        teresa-t: { body: woman, figure: nun-idle, mark: teresa, pose: sit, look: { hair: "#17171c", eyes: "#2a1a10", skin: "#dcb088", dress: "#1c1c22", belt: "#111114", shoes: "#1c1c22" } }
+        p-t1: { body: woman, figure: woman-idle, mark: p1, pose: sit, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#c8503a", belt: "#3a2820", shoes: "#2e2420" } }
+        p-t2: { body: man, figure: man-idle, mark: p2, pose: sit, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", shirt: "#e8dcc4", belt: "#5a3020", shoes: "#5a4030" } }
+        p-t3: { body: child, figure: child-idle, mark: p3, pose: sit, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", shirt: "#4a9a8a", shoes: "#3a2a20" } }
+    street:
+      set: calcutta-street
+      cast:
+        teresa-c: { body: woman, figure: mother-teresa-idle, mark: s1, look: { eyes: "#2a1a10", skin: "#dcb088" } }
+        sick-c: { body: old-man, figure: old-man-lying, mark: man, eyes: sad, sick: true, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#a8703e", shirt: "#d8c8a8" } }
+        w-c: { body: woman, figure: woman-idle, mark: p1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#d8782a", belt: "#3a2820", shoes: "#2e2420" } }
+        k-c: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", shirt: "#3f9ab0", shoes: "#3a2a20" } }
+      props:
+        cup: { kit: clay-cup, mark: cup }
+    visit:
+      set: calcutta-visit
+      cast:
+        pope-v: { body: man, figure: saint-john-paul-ii-idle, mark: pope, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        teresa-v: { body: woman, figure: mother-teresa-idle, mark: teresa, look: { eyes: "#2a1a10", skin: "#dcb088" } }
+        sis-v: { body: woman, figure: mother-teresa-idle, mark: sis, look: { eyes: "#2a1a10", skin: "#dcb088" } }
+        k-v1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#8a5a36", dress: "#e8a03a", shoes: "#3a2a20" } }
+        k-v2: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": skin }, look: { eyes: "#2a1a10", hair: "#1a1210", skin: "#a8703e", shirt: "#3f9ab0", shoes: "#3a2a20" } }
+    heaven:
+      set: friends-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        pope-h: { body: man, figure: saint-john-paul-ii-idle, mark: martyr, pose: pray-standing, halo: add, look: { hair: "#b4b4b4", eyes: "#2a1a10", skin: "#f0c69a" } }
+        teresa-h: { body: woman, figure: mother-teresa-idle, mark: friend, pose: pray-standing, halo: add, look: { eyes: "#2a1a10", skin: "#dcb088" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: title, card: title }
+
+  - id: lead-1
+    say: >-
+      Welcome, dear friends! Today you'll meet two friends, and both of them are saints. The first one is Karol. He was born in Poland, in 1920, and he loved to hike, and to act in plays. But in 1939, World War Two began. Soldiers sent by the Nazis took over his country, and they closed his school. So Karol had to break stones in the cold. But in his heart, he knew that Jesus was calling him to be a priest. So he studied in secret!
+    cues:
+      - { at: 0, camera: wide, card: none, show: [grandpa, kid, board], grandpa: wave, kid: hands-back }
+      - { at: Today you'll, camera: talk, grandpa: stand, kid: stand }
+      - { at: So Karol, go: quarry, camera: wide, karol-q: hold-one, show: [pick], holds: { pick: karol-q } }
+      - { at: But in his heart, camera: near, ease: 4 }
+      - { at: So he studied, go: secret, camera: wide, holds: { pick: none }, priest-r: hold-out }
+
+  - id: work-q
+    say: "What did Karol have to do in the war? Bake bread, break stones, or sail a ship?"
+    ask:
+      choose:
+        - { text: "Bake bread", say: "Bake bread" }
+        - { text: "Break stones", say: "break stones" }
+        - { text: "Sail a ship", say: "sail a ship" }
+      answer: 2
+      recap: { say: "What did Karol have to do in the war? Bake bread, break stones, or sail a ship?", q: "What did Karol have to do in the war?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-2
+    say: >-
+      Break stones! Later, Karol became a priest, and then a bishop. And in 1978, he was chosen to be the pope! He took the name John Paul the Second. He stood in front of the whole world, and said,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: And in 1978, go: square, camera: wide, pope-s: wave, w-s2: wave, e-s2: hands-up }
+
+  - id: quote-1
+    say: "Do not be afraid. Open wide the doors for Christ."
+    voices: { "Do not": pope, "Open wide": pope }
+    quote: { cite: "Pope Saint John Paul the Second", highlight: "Do not be afraid" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: pope, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      He wanted everybody to hear that! So he got on airplanes, and he made more than a hundred trips, all around the world. And he loved young people so much that he invited them to come and pray together. It's called World Youth Day!
+    cues:
+      - { at: 0, camera: wide, ease: 4, pope-s: hands-up }
+      - { at: And he loved, go: young, camera: wide, pope-y: hands-up, y-1: hands-up, y-2: wave, y-3: wave, y-4: hands-up, y-5: wave, y-6: hands-up }
+
+  - id: lead-3
+    say: >-
+      But one day, in 1981, a man shot Pope John Paul, and hurt him very badly. The pope almost died. And do you know what he did? He forgave him! He even went to visit him in prison, and he held his hand.
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: { pose: stand, eyes: sad } }
+      - { at: He forgave, kid: { eyes: normal } }
+      - { at: He even went, go: cell, camera: wide }
+      - { at: and he held, camera: near, ease: 3, pope-p: hold-out, man-p: { pose: hold-out, eyes: normal } }
+
+  - id: forgive-q
+    say: "What did the pope do for the man who hurt him? He forgave him, he shouted at him, or he never saw him?"
+    ask:
+      choose:
+        - { text: "He forgave him", say: "He forgave him" }
+        - { text: "He shouted at him", say: "he shouted at him" }
+        - { text: "He never saw him", say: "he never saw him" }
+      answer: 1
+      recap: { say: "What did the pope do for the man who hurt him? He forgave him, he shouted at him, or he never saw him?", q: "What did the pope do for the man who hurt him?", cues: [{ at: 0, grandpa: hands-back, kid: stand }] }
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }
+
+  - id: lead-4
+    say: >-
+      He forgave him! Now, the pope had a friend who was very small, and very strong. Her name was Mother Teresa. She was a sister, and she taught school in India. In 1946, she was riding on a train in the mountains. And in her heart, she knew that Jesus was asking her,
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: In 1946, go: train, camera: wide }
+      - { at: And in her heart, camera: window, ease: 4, teresa-t: { head: up } }
+
+  - id: quote-2
+    say: "Come be My light"
+    voices: { "Come be": jesus }
+    quote: { cite: "Jesus, to Mother Teresa", highlight: "My light" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      In the city, there were so many poor people, sick and all alone. Jesus wanted her to bring them his love! So Teresa left her school. She put on a simple white sari with blue stripes, and she went out to find them.
+    cues:
+      - { at: 0, camera: wide, ease: 4, teresa-t: { head: ahead } }
+      - { at: So Teresa left, go: street, camera: wide, teresa-c: { walk: teresa, speed: 0.55 } }
+
+  - id: cup-tap
+    say: >-
+      This man is very sick, and he is thirsty. Tap the cup to give him some water!
+    ask:
+      tap: cup.cup
+      then: { light: cup.drink, teresa-c: hold-out, sick-c: { eyes: normal } }
+      q: This man is very sick, and he is thirsty. Tap the cup to give him some water!
+      hint: 4
+      auto: 1.6
+      hold: 5
+      recap:
+        say: "What did Mother Teresa do for sick people? She sent them home, she sold them shoes, or she took care of them?"
+        q: "What did Mother Teresa do for sick people?"
+        choose:
+          - { text: "She sent them home", say: "She sent them home" }
+          - { text: "She sold them shoes", say: "she sold them shoes" }
+          - { text: "She took care of them", say: "or she took care of them" }
+        answer: 3
+        cues: [{ at: 0, go: home, camera: answers, grandpa: hands-back, kid: think }]
+    cues:
+      - { at: 0, camera: near, teresa-c: hands-back }
+
+  - id: show-2
+    say: >-
+      She gave him water, and washed him, and held his hand. And she smiled at him! She said,
+    cues:
+      - { at: 0, camera: near, teresa-c: hold-low }
+      - { at: And she smiled, teresa-c: { pose: pray-standing, head: ahead } }
+
+  - id: quote-3
+    say: "Perhaps I don't speak their language, but I can smile"
+    voices: { "Perhaps I": teresa }
+    quote: { cite: "Saint Teresa of Calcutta", highlight: "I can smile" }
+    cues:
+      - { at: 0, card: quote }
+      - { at: 0, camera: card, ease: 4 }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Soon, other sisters came to help her. And in 1986, Pope John Paul came to visit her! She showed him all the people she loved. When we care for the poor and the sick, we are caring for Jesus himself.
+    cues:
+      - { at: 0, camera: wide, ease: 4 }
+      - { at: And in 1986, go: visit, camera: wide, pope-v: hold-out, teresa-v: hands-up, k-v1: wave, k-v2: hands-up }
+      - { at: When we care, pope-v: bless, teresa-v: pray-standing, sis-v: pray-standing }
+
+  - id: lead-5
+    say: >-
+      Mother Teresa died in 1997, and Pope John Paul in 2005, when they were both very old. Now these two friends are saints in heaven, and they pray for you!
+    cues:
+      - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
+      - { at: Now these, go: heaven, camera: friends }
+
+  - id: true-q
+    say: "True or false? When we help somebody who is poor, we help Jesus."
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+    cues:
+      - { at: 0, go: home, camera: answers, grandpa: think, kid: hands-back }
+
+  - id: teach
+    say: >-
+      Now you're the teacher. What did we learn from these two friends? Which sentence goes on the board? Popes never ride on airplanes. We should only smile at our friends. Or, we can forgive, and we can help?
+    ask:
+      choose:
+        - { text: "Popes never ride on airplanes.", say: "Popes never ride on airplanes" }
+        - { text: "We should only smile at our friends.", say: "We should only smile at our friends" }
+        - { text: "We can forgive, and we can help.", say: "we can forgive, and we can help" }
+      answer: 3
+      write: board
+      hold: 4
+      then: { kid: reach, s1: wave }
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], grandpa: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
+      - { at: What did, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up }, grandpa: hands-back }
+      - { at: We should, s2: think }
+
+  - id: taught
+    say: Your class learned it! You're a wonderful teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead }, grandpa: stand, s1: arms-crossed, s2: wave }
+      - { at: "You're a", grandpa: point, s2: stand }
+
+  - id: remember
+    say: Let's remember! Three quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: { walk: kid, pose: hands-back }, grandpa: stand }
+
+  - id: goodbye
+    say: "Great remembering! This week, smile at somebody who looks lonely. God bless you! See you next time!"
+    cues:
+      - { at: 0, camera: end, grandpa: { walk: end-host, pose: stand }, kid: stand, s1: { walk: end-a, speed: 1.7, pose: stand }, s2: { walk: class-c, speed: 1.2 } }
+      - { at: 1.4, s2: { walk: end-b, speed: 1.5, pose: hands-back } }
+      - { at: This week, grandpa: point, kid: hands-back }
+      - { at: See you, grandpa: wave, s1: wave, kid: wave }
+
+sources:
+  - { id: jpb, label: "Vatican: biography of Pope Saint John Paul II", url: "https://www.vatican.va/special/canonizzazione-27042014/documents/biografia_gpii_canonizzazione_en.html" }
+  - { id: jpshort, label: "Vatican: short biography of John Paul II", url: "https://www.vatican.va/news_services/press/documentazione/documents/santopadre_biografie/giovanni_paolo_ii_biografia_breve_en.html" }
+  - { id: jp78, label: "Pope Saint John Paul II: homily for the start of his pontificate, October 22, 1978", url: "https://www.vatican.va/content/john-paul-ii/en/homilies/1978/documents/hf_jp-ii_hom_19781022_inizio-pontificato.html" }
+  - { id: ter, label: "Vatican: Mother Teresa of Calcutta, biography, 2003", url: "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20031019_madre-teresa_en.html" }
+  - { id: fter, label: "Pope Francis: homily for the canonization of Mother Teresa, September 4, 2016", url: "https://www.vatican.va/content/francesco/en/homilies/2016/documents/papa-francesco_20160904_omelia-canonizzazione-madre-teresa.html" }
+  - { id: cal86, label: "Pope Saint John Paul II at Mother Teresa's home in Calcutta, February 3, 1986", url: "https://www.vatican.va/content/john-paul-ii/en/speeches/1986/february/documents/hf_jp-ii_spe_19860203_nirmal-hriday.html" }
+  - { id: prison, label: "Detroit Catholic: the attempt on Saint John Paul II, forty five years on", url: "https://www.detroitcatholic.com/news/45-years-on-attempted-assassination-of-st-john-paul-ii-recalled-as-turning-point-in-history", reference: true }
+
+claims:
+  - says: "Karol Wojtyła was born in Wadowice on May 18, 1920. The Nazi occupiers closed his university in 1939, and he worked in a quarry and then a chemical plant. From 1942 he studied for the priesthood in a secret seminary in Kraków."
+    in: [lead-1, work-q]
+    note: "The room of his secret classes is drawn from imagination."
+  - says: "He was elected pope on October 16, 1978, made 104 journeys outside Italy, and began World Youth Day."
+    in: [lead-2, quote-1, explain-1]
+    quotes:
+      - { from: jp78, cite: "Homily, October 22, 1978", text: "Do not be afraid. Open wide the doors for Christ" }
+      - { from: jpb, cite: "Biographical Profile", text: "He also attracted young people by beginning the celebration of World Youth Day" }
+  - says: "He was shot in Saint Peter's Square on May 13, 1981, forgave the man, and visited him in Rebibbia prison in Rome on December 27, 1983."
+    in: [lead-3, forgive-q]
+  - says: "Mother Teresa, born in Skopje in 1910, taught in Calcutta as a Loreto Sister. On September 10, 1946, on the train to Darjeeling, she received her call. In 1948 she first put on a white sari with a blue border and went to serve the poor."
+    in: [lead-4, quote-2, explain-2, cup-tap, show-2]
+    quotes:
+      - { from: ter, cite: "Biography, 2003", text: "Come be My light" }
+      - { from: ter, cite: "Biography, 2003", text: "she dressed for the first time in a white, blue-bordered sari" }
+  - says: "She loved to smile at people whose language she did not know. John Paul II visited her home for the dying in Calcutta on February 3, 1986."
+    in: [quote-3, explain-3, true-q]
+    quotes:
+      - { from: fter, cite: "Homily, September 4, 2016", text: "Perhaps I don’t speak their language, but I can smile" }
+    note: "Pope Francis tells us that Mother Teresa loved to say this. Helping Jesus in the poor is Matthew 25:40."
+  - says: "Mother Teresa died on September 5, 1997, and was made a saint in 2016. John Paul II died on April 2, 2005, and was made a saint in 2014."
+    in: [lead-5, teach, goodbye]

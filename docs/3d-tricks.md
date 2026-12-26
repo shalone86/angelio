@@ -172,5 +172,10 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **A baby baptized by pouring** | `infant: true` on `baptism-west`: a lower font, a step for his mom, and the water runs over the baby's head into the font (marks `infant-mom`, `infant-priest`; shot `infant`). | `baptized` in `which-way/story.js` |
 | **Somebody lifted up by light** | `light-lift` (tap `lift`, part `rise`) under a cast member with `rides: true` who walks to a mark with a height: `little-stair` in `kits/modern-carmel.js`. |
 | **The same place shut and open** | one builder with a flag: `village(false)` / `village(true)` in `kits/modern-hidden.js` makes the locked church in autumn and the open one in spring. |
+| **A real map on a ball** | `LANDS` in `kits/modern-today.js`: outlines in longitude and latitude; every block of the globe (or of a flat window) asks `land(lon, lat)`. Dots are placed the same way, so a light sits on its city. |
+| **A ball or a lantern with holes in it** | blocks below y 0 lose their undersides unless the mesh gets `under: true`. Anything centered on 0 (a globe, a star) needs it. |
+| **A great crowd, cheap** | `C.council.crowdOf` in `kits/modern-council.js`: 8 to 12 bodies drawn once and repeated in rows; each bobs on its own. |
+| **A window that goes by** | `darjeeling-train` in `kits/modern-mercy.js`: three strips that repeat (near fast, hills slow, mountains almost still). |
+| **A night sky that shows** | the camera sees only 40 away: keep the sky, moon and stars nearer than z -32. |
 | **A sign in the sky, told honestly** | part `sunday.sun` in `cova-october` (`kits/modern-grotto.js`): the rain stops, the clouds part and the sun turns; the words say "many people said". |
 | **A course scene for the Watch page** | `SCENES` in `hub/public/js/course-scenes.js`: 32 blocks wide, props only, front toward -y; copy to `apps/watch/public/js/` (first line stays). |

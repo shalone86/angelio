@@ -4051,6 +4051,35 @@ for _p in ("idle", "walk", "kneel-forward", "kneel-out", "kneel-up-front"):
 MAKERS.update({"lady-of-lourdes-idle": lambda: lady_in_white("lourdes"), "lady-of-fatima-idle": lambda: lady_in_white("fatima")})
 
 
+def mother_teresa(pose="idle"):
+    """Saint Teresa of Calcutta as she really dressed: a white cotton sari with blue stripes along its edge (over her head and across her front). (The older saint-teresa-calcutta-idle, all blue, stays for the games that use it.)"""
+    WHITE, FOLD, STRIPE, THIN = "#f4f2ea", "#e6e4da", "#2f62b4", "#5f8cd0"
+    h, k, p, fs = read(f"woman-{pose}")
+    out = []
+    for f in fs:
+        v = {(x, y, z): c for x, y, z, c in f if c != INSIDE}; top = max(z for _, _, z in v)
+        hair = [q for q, c in v.items() if c == HAIR]; front = min(y for _, y, _ in hair)
+        dress = [q for q, c in v.items() if c in (DRESS, BELT, SHOES)]; low, up = min(z for _, _, z in dress), max(z for _, _, z in dress)
+        for q in hair: v[q] = STRIPE if q[1] == front + 1 or q == (q[0], front, top) else THIN if q[1] == front + 3 else WHITE
+        for q in dress: v[q] = WHITE if q[2] == up or (q[0] + q[1]) % 3 else FOLD
+        face = min(y for _, y, _ in dress)
+        for x, z in ((2, up), (3, up - 1), (4, up - 2)):   # the edge of the sari goes across her front
+            if (x, face, z) in v and v[(x, face, z)] in (WHITE, FOLD): v[(x, face, z)] = STRIPE
+        out.append([(*q, c) for q, c in v.items()])
+    return h, k, p, out
+
+
+def john_xxiii(pose="idle"):
+    """Pope Saint John XXIII: the white cassock with the red shoulder cape (the mozzetta), red shoes, white hair and the white cap."""
+    RED, CAPE = "#b8242c", "#c42e34"
+    h, k, p, fs = with_hat(lambda: clergy([POPE, POPE, CAPE, CAPE], POPE, chest=CROSS, pose=pose), "zucchetto-white")
+    return h, k, p, [[(x, y, z, "#d8d4cc" if c == HAIR else RED if c == SHOES else c) for x, y, z, c in f] for f in fs]
+
+
+MAKERS.update({f"mother-teresa-{_p}": (lambda _p=_p: mother_teresa(_p)) for _p in ("idle", "walk", "kneel")})
+MAKERS["saint-john-xxiii-idle"] = john_xxiii
+
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

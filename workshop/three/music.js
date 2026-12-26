@@ -361,6 +361,28 @@
         { m: "D4 4", c: "D 4" },
       ],
     },
+    "fathers-world-highlife": {
+      title: "This Is My Father's World", style: "West African Highlife", vibe: "Glad 108 BPM · thumb piano, harp, bell, hand drums and shakers (the party of Modern Church History)",
+      bpm: 108, beats: 4, key: "D", lead: "kalimba", accent: "musicBox", keys: "harp", bass: "bassGuitar", drums: "highlife", reverb: "room", swing: 0,
+      bars: [   // Maltbie Babcock, 1901; the old English tune Terra Beata; the notes as printed in "The Children's Hymnal and Service Book", 1929, number 144 (Open Hymnal), moved from E flat to D
+        { m: "F#4 1, A4 1, F#4 1, E4 1", c: "D 2, A 2" },
+        { m: "D4 3, E4 .5, F#4 .5", c: "Bm 3, A 1" },
+        { m: "G4 1, B4 1, A4 1, F#4 1", c: "Em 2, A 1, D 1" },
+        { m: "E4 3, B4 1", c: "A 3, A7 1" },
+        { m: "A4 1, F#4 1, F#4 1, E4 .5, D4 .5", c: "D 2, Bm 2" },
+        { m: "F#4 1, E4 1, D4 1, A3 1", c: "F#7 2, Bm 1, A7 1" },
+        { m: "D4 .5, E4 .5, F#4 1, A4 1, E4 .5, F#4 .5", c: "D 2, A7 2" },
+        { m: "D4 3, A4 1", c: "D 4" },
+        { m: "D5 1, A4 1, B4 1, C#5 1", c: "D 2, G 1, A 1" },
+        { m: "D5 3, D5 .5, C#5 .5", c: "D 4" },
+        { m: "B4 1, D5 1, C#5 1, B4 1", c: "Bm 2, E7 2" },
+        { m: "A4 3, B4 .5, B4 .5", c: "A 3, A7 1" },
+        { m: "A4 1, F#4 1, F#4 1, E4 .5, D4 .5", c: "D 2, Bm 2" },
+        { m: "F#4 1, E4 1, D4 1, A3 1", c: "F#7 2, Bm 1, A7 1" },
+        { m: "D4 .5, E4 .5, F#4 1, A4 1, E4 .5, F#4 .5", c: "D 2, A7 2" },
+        { m: "D4 3, D4 .5, E4 .5", c: "D 4" },
+      ],
+    },
     "amazing-grace-lofi": {
       title: "Amazing Grace", style: "Neo-Soul Lofi Hip-Hop", vibe: "Chill 84 BPM · e-piano + soft choir + Grape soda kit",
       bpm: 84, beats: 4, key: "G", lead: "epiano", accent: "choir", keys: "epiano", pad: "choir", bass: "bassGuitar", drums: "grape", reverb: "hall", swing: 0.1,
@@ -985,6 +1007,16 @@
           const clave = bar % 2 === 0 ? [0, 1.5, 3] : [0.5, 2];
           for (const c of clave) if (Math.floor(c) === inBar) hitDrum("rim", t + (c - inBar) * spb, 0.36);
           if (inBar === 3 && bar % 2 === 1) hitDrum("tamb", t + 0.5 * spb, 0.28);
+        }
+      } else if (song.drums === "highlife") {
+        // West African highlife: an iron bell in a pattern of two bars, hand drums that answer each other, shakers, a soft deep drum
+        for (let b = 0; b < nBars * 4; b++) if (inR(b)) {
+          const bar = Math.floor(b / 4), inBar = b % 4, t = t0 + b * spb, at = (list, name, vol) => { for (const c of list) if (Math.floor(c) === inBar) hitDrum(name, t + (c - inBar) * spb, vol); };
+          at([0, 2], "kick2", 0.5); at([1.5, 3.5], "kick2", 0.2);
+          at(bar % 2 === 0 ? [0, 1, 2.5, 3.5] : [1, 2, 3], "bell", 0.2);
+          at([1, 3], "tomHi", 0.34); at([2.5], "tomHi", 0.22); at([3.5], "tomLo", 0.42); if (bar % 2) at([1.5, 2], "tomLo", 0.3);
+          if (bar % 4 === 3) at([3, 3.25, 3.75], "tomHi", 0.36);
+          hitDrum("shake1", t, 0.28); hitDrum("shake2", t + 0.5 * spb, 0.24);
         }
       } else if (song.drums === "bossa3") {
         for (let b = 0; b < nBars * 3; b++) if (inR(b)) {
