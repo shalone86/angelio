@@ -128,6 +128,7 @@ sections:
       Everything he had! The emperor was angry. But George would not stop loving Jesus. So the emperor had him killed. Someone who dies for Jesus is called a martyr. Now George is with Jesus in heaven. And Jesus made a promise to all who are brave for him.
     cues:
       - { at: 0, camera: talk, emperor: point, george-a: hands-back }
+      - { at: The emperor was, emperor: { eyes: angry } }
       - { at: Someone who, go: heaven, camera: wide, george-h: pray-standing }
 
   - id: quote-1

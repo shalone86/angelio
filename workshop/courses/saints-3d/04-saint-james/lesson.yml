@@ -142,7 +142,7 @@ sections:
   # 3. The first apostle to give his life
   - id: lead-3
     say: >-
-      On a mountain! After Jesus went up to heaven, James told everyone the good news. Jesus is risen! That took courage. King Herod wanted the friends of Jesus to stop. Be quiet! But James would not be quiet about Jesus. So the king had him killed. James was the first of the twelve apostles to give his life for Jesus. That makes him a martyr, and now he is with Jesus in heaven.
+      On a mountain! After Jesus went up to heaven, James told everyone the good news. Jesus is risen! That took courage. King Herod wanted the friends of Jesus to stop. Be quiet! But James would not be quiet about Jesus. So, around the year 44, the king had him killed. James was the first of the twelve apostles to give his life for Jesus. That makes him a martyr, and now he is with Jesus in heaven.
     voices: { "Jesus is risen": james, "Be quiet": herod }
     cues:
       - { at: 0, go: square, camera: friends }

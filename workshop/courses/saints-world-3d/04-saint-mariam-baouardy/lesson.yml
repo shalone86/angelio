@@ -17,7 +17,7 @@ voice:
   respell: { Mariam: Mairium }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     jesus: { speaker: "qwen:jesus", speed: 0.9 }
-    mariam: { speaker: "qwen:saint-martha", speed: 0.92 }
+    mar: { speaker: "qwen:saint-martha", speed: 0.92 }
 music:
   song: holy-god
   volume: 0.08
@@ -185,7 +185,7 @@ sections:
   - id: quote-2
     say: >-
       If you think to do good for your brother, God will think of you.
-    voices: { "If you": mariam }
+    voices: { "If you": mar }
     quote: { cite: "Latin Patriarchate of Jerusalem", highlight: "God will think of you" }
     cues:
       - { at: 0, card: quote, mar-f: hold-wide }
@@ -234,7 +234,8 @@ sections:
       - { at: 0, camera: wide, holds: { stone: none }, wk-1: hands-up, wk-2: hold-wide, wk-3: hold-wide, ys-1: hold-wide, mar-y: hands-up }
       - { at: One very hot, holds: { jug: mar-y }, mar-y: hold-out, wk-1: stand, wk-2: hands-back, wk-3: stand, ys-1: hands-back }
       - { at: She fell down, holds: { jug: none }, mar-y: { pose: stand, eyes: sad } }
-      - { at: She got very, hide: mar-y, wk-2: { pose: pray-standing, eyes: sad }, wk-3: { pose: pray-standing, eyes: sad }, wk-1: { pose: pray-standing, eyes: sad }, ys-1: { pose: pray-standing, eyes: sad } }
+      - { at: She got very, mar-y: { pose: stand, sick: true } }
+      - { at: and in a few, hide: mar-y, wk-2: { pose: pray-standing, eyes: sad }, wk-3: { pose: pray-standing, eyes: sad }, wk-1: { pose: pray-standing, eyes: sad }, ys-1: { pose: pray-standing, eyes: sad } }
 
   # 5. Heaven, and today
   - id: heaven
@@ -248,7 +249,7 @@ sections:
   - id: quote-3
     say: >-
       Holy Spirit, inspire me.
-    voices: { "Holy": mariam }
+    voices: { "Holy": mar }
     quote: { cite: "A prayer of Saint Mariam", highlight: "inspire me" }
     cues:
       - { at: 0, card: quote }

@@ -153,6 +153,7 @@ sections:
       And everybody sings, Amen! It means God's kingdom is really here with us. In the Divine Liturgy we sing almost everything. We pray for peace, and for the whole world. And after each prayer, we sing, Lord, have mercy! We make the sign of the cross many times, too.
     cues:
       - { at: 0, camera: inside }
+      - { at: everybody sings, sing: true }
       - { at: In the Divine, go: smoke, camera: liturgy, holds: { gospel: none } }
       - { at: We make, go: home, camera: wide, dad: { pose: cross-east, head: ahead }, kid: { pose: cross-east, head: ahead } }
 
@@ -174,6 +175,7 @@ sections:
     cues:
       - { at: 0, go: home, camera: wide, dad: stand, kid: stand }
       - { at: Next comes, go: little, camera: carry, holds: { gospel: pr-l }, la-l: { walk: light-l, speed: 0.5 }, lb-l: { walk: light-r, speed: 0.75 }, pr-l: { walk: carrier, speed: 0.45 } }
+      - { at: and we sing, sing: true }
 
   - id: quote-2
     say: >-
@@ -188,6 +190,8 @@ sections:
       Then we sing with the angels: Holy God, Holy and Mighty, Holy and Immortal, have mercy on us! We listen to a letter from one of the apostles. And then the priest reads the Gospel, the words of Jesus. We bow our heads to listen. After that, he helps us understand what we heard.
     cues:
       - { at: 0, go: word, camera: reading, holds: { gospel: pr-d } }
+      - { at: Then we sing, sing: true }
+      - { at: We listen to, sing: none }
       - { at: We bow, d-mom: { head: down }, d-boy: { head: down }, d-a: { head: down }, d-b: { head: down }, d-c: { head: down }, d-d: { head: down }, d-e: { head: down }, d-f: { head: down } }
       - { at: After that, go: home, camera: wide, holds: { gospel: none }, dad: hands-back, kid: { pose: hands-back, head: ahead } }
 
@@ -209,6 +213,7 @@ sections:
     cues:
       - { at: 0, go: home, camera: wide, dad: stand, kid: stand }
       - { at: Later comes, go: great, camera: carry, holds: { gifts: pr-g }, la-g: { walk: light-l, speed: 0.5 }, lb-g: { walk: light-r, speed: 0.75 }, pr-g: { walk: carrier, speed: 0.45 } }
+      - { at: We sing a song, sing: true }
 
   - id: quote-3
     say: >-
@@ -243,6 +248,7 @@ sections:
     cues:
       - { at: 0, go: home, camera: wide, dad: stand, kid: stand }
       - { at: Next, dad: pray-standing, kid: pray-standing }
+      - { at: we sing the, sing: true }
       - { at: Then the priest, go: lift, camera: inside, holds: { lamb: pr-u } }
 
   - id: quote-4

@@ -184,8 +184,9 @@ sections:
     cues:
       - { at: 0, go: night, camera: wide, sis-1: hands-back, sis-2: hands-back, sol-3: arms-crossed, sol-4: hands-back, sol-1: point, sol-2: point }
       - { at: The sisters were, camera: window, sis-1: { pose: pray-standing, eyes: sad }, sis-2: { pose: pray-standing, eyes: sad }, clare-w: { eyes: sad } }
+      - { at: Clare was very, clare-w: { sick: true } }
       - { at: But she got, clare-w: { pose: pray-standing, eyes: normal } }
-      - { at: Then she took, holds: { monstrance: clare-w }, clare-w: { walk: clare, speed: 0.5, pose: hold-low } }
+      - { at: Then she took, holds: { monstrance: clare-w }, clare-w: { sick: false, walk: clare, speed: 0.5, pose: hold-low } }
       - { at: And she held, camera: wide, clare-w: hold-low }
 
   - id: window-tap

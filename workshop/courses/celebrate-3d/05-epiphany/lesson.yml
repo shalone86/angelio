@@ -68,7 +68,7 @@ sections:
     say: After Christmas comes a great feast, the Epiphany! The Catechism tells us what it means.
     cues:
       - { at: 0, camera: dad, card: none }
-      - { at: Catechism, dad: point }
+      - { at: Catechism, dad: point, kid: think }
 
   - id: quote
     say: The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world.
@@ -195,7 +195,7 @@ sections:
   - id: taught
     say: Your class learned it! You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   # the date, and one line pointing to the Eastern feast (its own lesson: Theophany)
   - id: when
@@ -211,12 +211,12 @@ sections:
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, go: home, camera: wide }
+      - { at: 0, go: home, camera: wide, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! Happy Epiphany! See you next time.
     cues:
-      - { at: 0, camera: end, dad: wave }
+      - { at: 0, camera: end, dad: wave, kid: wave }
 
 # Where each thing the lesson teaches comes from: parents open these on the lesson's Sources page. Every `text` is the
 # source's exact words, never a paraphrase (`…` skips words; check_sources.py checks each part against the real page and

@@ -220,8 +220,9 @@ sections:
       - { at: 0, camera: wide, dad-c: pray-standing }
       - { at: So Father Maximilian, go: cell, camera: wide, max-j: stand, j-1: { eyes: sad }, j-2: { eyes: sad }, j-3: { eyes: sad } }
       - { at: He prayed with, camera: near, max-j: pray-standing, j-1: { pose: pray-standing, eyes: normal }, j-2: { pose: pray-standing, eyes: normal }, j-3: { pose: pray-standing, eyes: normal } }
-      - { at: and he sang, max-j: hold-wide }
+      - { at: and he sang, max-j: hold-wide, sing: true }
       - { at: After two weeks, camera: wide, max-j: { pose: pray-standing, eyes: closed } }
+      - { at: After two, sing: none }
       - { at: And he went, go: heaven, camera: wide, max-h: pray }
 
   - id: place-q

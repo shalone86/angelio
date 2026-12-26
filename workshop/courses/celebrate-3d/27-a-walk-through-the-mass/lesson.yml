@@ -10,7 +10,7 @@ excerpt: >-
 watch_id: a-walk-through-the-mass-3d
 kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage, church-life, icon-screen, church-walk]
 kicker: How We Celebrate · Church
-voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+voice: { speaker: "qwen:presenter-woman", cast: { pr: { speaker: "qwen:saint-thomas", speed: 0.95 } } }   # the Warm woman: one host for the whole series
 music: { song: holy-god, volume: 0.08 }
 thumb:
   bg: ["#6b1420", "#b8323a", "#ffe2a0"]
@@ -172,6 +172,7 @@ sections:
       - { at: 0, camera: dad, card: none, dad: wave, kid: { head: up-left } }
       - { at: Here we are, go: enter, camera: procession }
       - { at: Everybody stands, cr-i: { walk: go-cross, speed: 0.36 }, ca-i: { walk: go-l, speed: 0.36 }, cb-i: { walk: go-r, speed: 0.36 }, pr-i: { walk: go-priest, speed: 0.36 } }
+      - { at: and we sing, sing: true }
 
   - id: quote-1
     say: >-
@@ -210,6 +211,8 @@ sections:
     cues:
       - { at: 0, go: home, camera: wide, dad: stand, kid: stand }
       - { at: Now we sit, go: read, camera: listen }
+      - { at: Then we sing, sing: true }
+      - { at: On Sundays, sing: none }
       - { at: The Catechism, camera: gospel }
 
   - id: quote-2
@@ -256,6 +259,7 @@ sections:
     say: >-
       This is my body, which will be given for you; do this in memory of me.
     quote: { cite: "Luke 22:19", highlight: "This is my body" }
+    voices: { "This is my body": pr }
     cues:
       - { at: 0, camera: up, card: quote, pr-u: hold-high }
       - { at: do this, pr-u: hold-out }
@@ -300,6 +304,7 @@ sections:
     say: >-
       Behold, the Lamb of God, who takes away the sin of the world.
     quote: { cite: "John 1:29", highlight: "the Lamb of God" }
+    voices: { "Behold": pr }
     cues:
       - { at: 0, camera: up, card: quote }
       - { at: end, card: none }

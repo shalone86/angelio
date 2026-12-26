@@ -16,7 +16,7 @@ voice:
   speed: 0.95
   respell: { Nerses: Nairsess, Edessa: Ehdessa, "1110": eleven ten, "1173": eleven seventy three }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
-    nerses: { speaker: "qwen:saint-john-old", speed: 1.0 }
+    ners: { speaker: "qwen:saint-john-old", speed: 1.0 }
 music:
   song: holy-god
   volume: 0.08
@@ -51,8 +51,8 @@ stage:
     gate:
       set: edessa-gate
       cast:
-        sick-1: { body: man, figure: old-man-lying, mark: bed-1, eyes: sad, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a7a5a", belt: "#4a2c1a", shoes: "#8a7a5a" } }
-        sick-2: { body: man, figure: man-beard-asleep, mark: bed-2, eyes: sad, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a7a5a", belt: "#4a2c1a", shoes: "#6a7a5a" } }
+        sick-1: { body: man, figure: old-man-lying, mark: bed-1, sick: true, eyes: sad, look: { hair: "#b8b0a4", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a7a5a", belt: "#4a2c1a", shoes: "#8a7a5a" } }
+        sick-2: { body: man, figure: man-beard-asleep, mark: bed-2, sick: true, eyes: sad, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a7a5a", belt: "#4a2c1a", shoes: "#6a7a5a" } }
         well-1: { body: old-man, figure: old-man-idle, mark: up-1, hidden: true, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
         well-2: { body: man-beard, figure: man-beard-idle, mark: up-2, hidden: true, look: { hair: "#1f140c", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a7a5a", belt: "#4a3020", shoes: "#5a4030" } }
         reader: { body: man-beard, figure: monk-orthodox-klobuk-idle, mark: reader-in, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#d8a878" } }
@@ -133,7 +133,7 @@ sections:
   - id: lead-3
     say: >-
       Nerses the Gracious! And do you know what else he wrote? Riddles, for children! Here is a riddle like his. Listen! I have no feet, but I climb over the mountain. I have no mouth, but I wake up the whole world. What am I?
-    voices: { "I have no feet": nerses, "I have no mouth": nerses, "What am I": nerses }
+    voices: { "I have no feet": ners, "I have no mouth": ners, "What am I": ners }
     cues:
       - { at: 0, camera: wide, kid-a: hands-back, kid-b: stand, ners-r: stand }
       - { at: Riddles for children, camera: near, ners-r: hold-wide, kid-a: hold-wide, kid-b: hold-wide }
@@ -168,7 +168,7 @@ sections:
   - id: quote-1
     say: >-
       O Day-spring, Sun of righteousness, shine forth with light for me!
-    voices: { "O Day-spring": nerses }
+    voices: { "O Day-spring": ners }
     quote: { cite: "Saint Nerses, Morning Song", highlight: "shine forth with light" }
     cues:
       - { at: 0, card: quote }
@@ -213,7 +213,8 @@ sections:
       - { at: 0, camera: wide, reader: hold-out }
       - { at: And now Saint, go: heaven, camera: wide, ners-h: pray }
       - { at: Armenian Christians still, go: today, camera: wide, priest-t: hands-back, mom-t: pray-standing, dad-t: hands-back, gran-t: pray-standing, kid-1: pray-standing, kid-2: pray-standing }
-      - { at: And in the, camera: near, priest-t: hold-wide, kid-1: stand, kid-2: hold-wide }
+      - { at: and they still, sing: true }
+      - { at: And in the, camera: near, priest-t: hold-wide, kid-1: stand, kid-2: hold-wide, sing: none }
 
   - id: remember
     say: Let's remember! Five quick questions.

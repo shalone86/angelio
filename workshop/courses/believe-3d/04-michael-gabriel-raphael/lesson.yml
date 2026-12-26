@@ -74,7 +74,7 @@ sections:
     say: God made more angels than we can count. But the Bible tells us the names of just a few. An Eastern Catholic catechism says
     cues:
       - { at: 0, camera: host, card: none, dad: wave }
-      - { at: An Eastern, dad: point }
+      - { at: An Eastern, dad: point, kid: think }
 
   - id: quote-1
     say: "Holy Scripture refers to some of them by name ... Michael ... Raphael ... Gabriel."
@@ -95,7 +95,7 @@ sections:
     say: >-
       First, meet Michael. The same catechism says
     cues:
-      - { at: 0, dad: point }
+      - { at: 0, dad: point, kid: hands-back }
 
   - id: quote-2
     say: "The Archangel Michael who led the battle against the fallen spirits, is called ... the chief commander of God’s army."
@@ -113,21 +113,21 @@ sections:
       - { at: 0, camera: saints }
 
   - id: name
-    say: What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?
+    say: What does the name Michael mean? God is far away? God is asleep? Or, who is like God?
     ask:
       choose:
-        - { text: "Who is like God?", say: "Who is like God?" }
         - { text: God is far away, say: God is far away }
         - { text: God is asleep, say: God is asleep }
-      answer: 1
-      recap: { say: "What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?", q: "What does the name Michael mean?" }
+        - { text: "Who is like God?", say: "Who is like God?" }
+      answer: 3
+      recap: { say: "What does the name Michael mean? God is far away? God is asleep? Or, who is like God?", q: "What does the name Michael mean?" }
     cues: []
 
   # 3. Gabriel brings God's messages
   - id: lead-3
     say: Who is like God! Next, meet Gabriel. Gabriel is God's messenger. The Catechism says
     cues:
-      - { at: 0, go: home, camera: wide, dad: point }
+      - { at: 0, go: home, camera: wide, dad: point, kid: think }
 
   - id: quote-3
     say: The angel Gabriel announced the birth of the Precursor and that of Jesus himself.
@@ -162,7 +162,7 @@ sections:
       Bringing God's messages! And now, meet Raphael. His name means, God has healed. The Catholic Encyclopedia
       says
     cues:
-      - { at: 0, go: home, camera: wide, dad: point }
+      - { at: 0, go: home, camera: wide, dad: point, kid: hands-back }
 
   - id: quote-4
     say: He was sent by the Lord to heal him of his blindness.
@@ -183,14 +183,14 @@ sections:
       - { at: I am the angel, hide: traveler, show: raphael, tobias: wave }
 
   - id: who
-    say: Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?
+    say: Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?
     ask:
       choose:
-        - { text: Raphael, say: Raphael }
         - { text: Michael, say: Michael }
+        - { text: Raphael, say: Raphael }
         - { text: Gabriel, say: Gabriel }
-      answer: 1
-      recap: { say: "Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?", q: "Who walked with Tobias and kept him safe?" }
+      answer: 2
+      recap: { say: "Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?", q: "Who walked with Tobias and kept him safe?" }
     cues: []
 
   # 5. The Church remembers them
@@ -228,18 +228,18 @@ sections:
   - id: taught
     say: Your class learned it! Michael defends, Gabriel brings news, and Raphael heals. You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   - id: remember
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, kid: stand }
+      - { at: 0, camera: wide, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! Saint Michael, Saint Gabriel, and Saint Raphael, pray for us!
     cues:
-      - { at: 0, camera: end, dad: wave }
+      - { at: 0, camera: end, dad: wave, kid: wave }
 
 sources:
   - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P1A.HTM" }

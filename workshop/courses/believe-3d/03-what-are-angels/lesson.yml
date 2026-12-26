@@ -76,7 +76,7 @@ sections:
       The Catechism tells us.
     cues:
       - { at: 0, camera: host, card: none, dad: wave }
-      - { at: The Catechism, dad: point }
+      - { at: The Catechism, dad: point, kid: think }
 
   - id: quote-1
     say: With their whole beings the angels are servants and messengers of God.
@@ -109,7 +109,7 @@ sections:
   - id: lead-2
     say: God's servants and messengers! The word angel even means messenger. An Eastern Catholic catechism says
     cues:
-      - { at: 0, dad: point }
+      - { at: 0, dad: point, kid: hands-back }
 
   - id: quote-2
     say: Angels manifest the presence of God in the world, announcing to human beings the will of God.
@@ -127,14 +127,14 @@ sections:
       - { at: And she said yes, camera: yes, mary: pray }
 
   - id: who
-    say: Which angel brought God's message to the Virgin Mary? Gabriel, Michael, or Raphael?
+    say: Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?
     ask:
       choose:
-        - { text: Gabriel, say: Gabriel }
         - { text: Michael, say: Michael }
+        - { text: Gabriel, say: Gabriel }
         - { text: Raphael, say: Raphael }
-      answer: 1
-      recap: { say: "Which angel brought God's message to the Virgin Mary? Gabriel, Michael, or Raphael?", q: "Which angel brought God's message to the Virgin Mary?" }
+      answer: 2
+      recap: { say: "Which angel brought God's message to the Virgin Mary? Michael, Gabriel, or Raphael?", q: "Which angel brought God's message to the Virgin Mary?" }
     cues:
       - { at: 0, go: home, camera: wide }
 
@@ -143,7 +143,7 @@ sections:
     say: >-
       Gabriel! But the angels' favorite thing to do is to praise God. The Catechism says
     cues:
-      - { at: 0, dad: point }
+      - { at: 0, dad: point, kid: think }
 
   - id: quote-3
     say: In her liturgy, the Church joins with the angels to adore the thrice-holy God.
@@ -159,17 +159,18 @@ sections:
       the angels!
     cues:
       - { at: 0, camera: saints }
+      - { at: and sing, sing: true }
       - { at: The angels closest, camera: wide }
 
   - id: sing
-    say: What do the angels sing to God? Holy, holy, holy. Happy birthday. Or row, row, row your boat?
+    say: What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?
     ask:
       choose:
-        - { text: "Holy, holy, holy", say: "Holy, holy, holy" }
         - { text: Happy birthday, say: Happy birthday }
         - { text: "Row, row, row your boat", say: "row, row, row your boat" }
-      answer: 1
-      recap: { say: "What do the angels sing to God? Holy, holy, holy. Happy birthday. Or row, row, row your boat?", q: "What do the angels sing to God?" }
+        - { text: "Holy, holy, holy", say: "Holy, holy, holy" }
+      answer: 3
+      recap: { say: "What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?", q: "What do the angels sing to God?" }
     cues: []
 
   # 4. Some angels said no; Michael stayed faithful
@@ -239,19 +240,19 @@ sections:
   - id: taught
     say: Your class learned it! Angels are spirits who serve God. You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   - id: remember
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, kid: stand }
+      - { at: 0, camera: wide, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: >-
       Great remembering! Angels serve God, and they watch over you. Say hello to your guardian angel today!
     cues:
-      - { at: 0, camera: end, dad: wave }
+      - { at: 0, camera: end, dad: wave, kid: wave }
 
 sources:
   - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P1A.HTM" }

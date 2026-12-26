@@ -101,7 +101,7 @@ sections:
     say: Merry Christmas! Today we celebrate the day Jesus was born. The Catechism tells us where the King of the world was born.
     cues:
       - { at: 0, camera: dad, card: none }
-      - { at: Catechism, dad: point }
+      - { at: Catechism, dad: point, kid: think }
 
   - id: quote
     say: Jesus was born in a humble stable, into a poor family. Simple shepherds were the first witnesses to this event.
@@ -246,18 +246,18 @@ sections:
   - id: taught
     say: Your class learned it! You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   - id: remember
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! Merry Christmas! And as Byzantine Christians say, Christ is born! Glorify him!
     cues:
-      - { at: 0, camera: end, kid: wave }
+      - { at: 0, camera: end, kid: wave, dad: wave }
 
 # Where each thing the lesson teaches comes from (the Sources page for parents). Every `text` is the source's exact
 # words; `note:` lines are ours. check_sources.py checks each quote against the real text.

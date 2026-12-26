@@ -256,6 +256,7 @@ sections:
       They prayed and sang! And they were on their way to heaven. Now Saint Charles and Saint Kizito are with Jesus for ever! In the year 1964, Pope Paul named them saints, with twenty of their friends. And other Christians, called Anglicans, died for Jesus, right beside them.
     cues:
       - { at: 0, camera: wide, f-1: hands-up, f-2: hands-up }
+      - { at: They prayed, sing: [f-1, f-2, f-3, f-4, f-5] }
       - { at: Now Saint Charles, go: heaven, camera: wide, charles-h: pray-standing, kizito-h: pray-standing }
 
   - id: land-q

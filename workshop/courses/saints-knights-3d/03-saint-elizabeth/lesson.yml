@@ -15,7 +15,7 @@ voice:
   speaker: "qwen:women-saints"
   speed: 0.95
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
-    elizabeth: { speaker: "qwen:mary-magdalene", speed: 0.95 }
+    eliz: { speaker: "qwen:mary-magdalene", speed: 0.95 }
     ludwig: { speaker: "qwen:saint-james", speed: 1.0 }
   respell: { "1210": twelve ten, "1227": twelve twenty seven }
 music:
@@ -60,8 +60,8 @@ stage:
       set: elizabeth-hospital
       cast:
         eliz-h2: { body: woman, figure: woman-veil-idle, mark: elizabeth, look: { hair: "#8a4a24", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a8a92", belt: "#d8c7a0", shoes: "#5a5a60" } }
-        sick-1: { body: man, figure: old-man-lying, mark: bed-1, eyes: sad, look: { hair: "#d8d0c4", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a6a4a", belt: "#4a2c1a", shoes: "#8a6a4a" } }
-        sick-2: { body: child, figure: child-asleep, mark: bed-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#5a7a6a", shoes: "#5a7a6a" } }
+        sick-1: { body: man, figure: old-man-lying, mark: bed-1, sick: true, eyes: sad, look: { hair: "#d8d0c4", eyes: "#2a1a10", skin: "#d8a878", shirt: "#8a6a4a", belt: "#4a2c1a", shoes: "#8a6a4a" } }
+        sick-2: { body: child, figure: child-asleep, mark: bed-2, sick: true, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060", shirt: "#5a7a6a", shoes: "#5a7a6a" } }
         helper-1: { body: woman, figure: woman-veil-idle, mark: n3, recolor: { "#f4efe6": "#e8e4da" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#e0b48c", dress: "#8a8a92", belt: "#3a2a20", shoes: "#3a2a20" } }
         gran-1: { body: old-man, figure: old-man-idle, mark: n1, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#6a5a4a", belt: "#4a3020", shoes: "#5a4030" } }
     heaven:
@@ -126,7 +126,7 @@ sections:
   - id: quote-1
     say: >-
       when I see my King Jesus Christ crowned with thorns.
-    voices: { "when I": elizabeth }
+    voices: { "when I": eliz }
     quote: { cite: "Saint Elizabeth of Hungary", highlight: "crowned with thorns" }
     cues:
       - { at: 0, card: quote, camera: cross }

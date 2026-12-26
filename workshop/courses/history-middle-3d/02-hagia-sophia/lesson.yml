@@ -158,7 +158,8 @@ sections:
       - { at: And on top, go: sunset, camera: windows, town-1: hands-back }
       - { at: In less than, camera: wide, ease: 4, emperor-o: hold-out, town-3: wave }
       - { at: Two days, go: inside, camera: wide, bishop-i: { walk: a3, pose: stand, speed: 1.2 }, emperor-i: { walk: a4, pose: stand, speed: 1.2 } }
-      - { at: The sun, camera: dome, ease: 7, light: sophia.sun }
+      - { at: singing, sing: true }
+      - { at: The sun, camera: dome, ease: 7, light: sophia.sun, sing: none }
 
   - id: quote-2
     say: "draws man to adoration, to prayer, and to the love of God"

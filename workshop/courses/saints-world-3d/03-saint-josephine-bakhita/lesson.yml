@@ -16,7 +16,7 @@ voice:
   speed: 0.95
   respell: { Bakhita: Bakita, Mimmina: Meemeena, Schio: Skeeo, "1875": eighteen seventy five, "1889": eighteen eighty nine, "1947": nineteen forty seven }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
-    bakhita: { speaker: "qwen:mary-magdalene", speed: 0.92 }
+    bak: { speaker: "qwen:mary-magdalene", speed: 0.92 }
 music:
   song: holy-god
   volume: 0.08
@@ -111,7 +111,7 @@ sections:
   - id: quote-1
     say: >-
       Who could be the Master of these beautiful things?
-    voices: { "Who could": bakhita }
+    voices: { "Who could": bak }
     quote: { cite: "The Holy See", highlight: "Master of these beautiful things" }
     cues:
       - { at: 0, card: quote }
@@ -185,7 +185,7 @@ sections:
   - id: quote-2
     say: >-
       Here, I became a daughter of God!
-    voices: { "Here": bakhita }
+    voices: { "Here": bak }
     quote: { cite: "The Holy See", highlight: "a daughter of God" }
     cues:
       - { at: 0, card: quote }
@@ -238,7 +238,7 @@ sections:
   - id: quote-3
     say: >-
       Be good, love the Lord, pray for those who do not know Him.
-    voices: { "Be good": bakhita }
+    voices: { "Be good": bak }
     quote: { cite: "The Holy See", highlight: "love the Lord" }
     cues:
       - { at: 0, card: quote, bak-d: hold-wide }

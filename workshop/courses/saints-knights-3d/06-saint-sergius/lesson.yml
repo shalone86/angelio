@@ -16,7 +16,7 @@ voice:
   speed: 0.95
   respell: { Read: Reed, "1320": thirteen twenty, "1392": thirteen ninety two }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
-    sergius: { speaker: "qwen:saint-andrew", speed: 0.92 }
+    serg: { speaker: "qwen:saint-andrew", speed: 0.92 }
     elder: { speaker: "qwen:saint-john-old", speed: 0.92 }
 music:
   song: holy-god
@@ -199,7 +199,7 @@ sections:
   - id: quote-1
     say: >-
       I did not give this water; God gave it.
-    voices: { "I did not": sergius }
+    voices: { "I did not": serg }
     quote: { cite: "The Life of Saint Sergius", highlight: "God gave it" }
     cues:
       - { at: 0, card: quote }

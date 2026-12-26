@@ -975,7 +975,8 @@
       for (const c of tl.cues) {
         if (c.t > t) break;
         if (c.camera) { camPrev = camCur; camCur = c; }
-        if (c.go) { st.place = c.go === "home" ? null : c.go; st.placeAt = c.t; }
+        if (c.go) { st.place = c.go === "home" ? null : c.go; st.placeAt = c.t; if (!c.sing) st.sing = null; }
+        if (c.sing) st.sing = c.sing === "none" ? null : { who: c.sing === true ? null : [].concat(c.sing), t: c.t };
         if (c.show) for (const n of [].concat(c.show)) { st.shown[n] = c.t; st.swap[n] = !!c.hide; }
         // People who leave shrink away, never just vanish (his note, Dec 23). At once only where nobody sees it: a cut, another
         // place, or a swap (`hide` and `show` in one cue: the same man in another body).
@@ -1050,6 +1051,7 @@
         if (sp) { talker = speaker(sp[2], st, sp[3]); talk = mouthOpen(sec.words, t); }
         singing = Object.values(props).some((p) => /song-notes/.test(p.spec.kit || "") && p.group.visible);
       }
+      const choir = singers(st, t);
       // people: hidden ones pop in when shown (`instant: true`: a swap of bodies in one place, with no growing: a man whose cloak was just cut)
       for (const [name, a] of Object.entries(cast)) {
         const at = st.shown[name];
@@ -1090,11 +1092,23 @@
         if (a.eyes) a.eyes(s.eyes, idle);
         if (a.redden) a.redden(s.red);
         const ill = s.sick && a.sick ? a.sick(s.sick[1], s.sick[0], idle) : null;   // his face shows that he is sick; a shiver moves all of him a little
-        if (lesson.stage.mouths && a.mouth && a.group.visible) { const sings = singing && !s.walk && s.pose !== "hands-back"; a.mouth(mouthOf(a, s, sings), name === talker ? talk : sings ? 1 + (Math.sin(idle * 5 + id) > 0) : 0); }
+        if (lesson.stage.mouths && a.mouth && a.group.visible) { const sings = choir ? choir.includes(name) : singing && !s.walk && s.pose !== "hands-back"; a.mouth(mouthOf(a, s, sings), name === talker ? talk : sings ? 1 + (Math.sin(idle * 5 + id) > 0) : 0); }
         if (ill?.shiver) a.group.position.x += ill.shiver;
         if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still || s.eyes === "closed" ? 0 : Math.max(ill?.lids ?? 0, p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0)); }
         if (s.healAt != null || a.healing) (a.healing ??= healing(THREE, a, glow)).tick(s.healAt == null ? -1 : t - s.healAt);
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
+      }
+      if (choir || notes) {                                               // music notes over the people who sing
+        const seen = (choir || []).filter((n) => { if (!cast[n].group.visible) return false; const q = anchor(n).project(camera); return q.z < 1 && Math.abs(q.x) < 1 && Math.abs(q.y) < 1; }), spots = seen.map((n) => anchor(n));   // only over people in the picture
+        if (spots.length) {
+          const [lo, hi] = [0, 1, 2].reduce((m, i) => { const q = spots.map((v) => v.getComponent(i)); m[0].push(Math.min(...q)); m[1].push(Math.max(...q)); return m; }, [[], []]);
+          notes ??= songNotes(THREE, scene);
+          const home = cast[seen[0]].group.parent; if (notes.group.parent !== home) home.add(notes.group);   // each place is its own group
+          home.worldToLocal(notes.group.position.set((lo[0] + hi[0]) / 2, hi[1] + 0.2, (lo[2] + hi[2]) / 2));
+          // the row of notes runs along the picture, whichever way the camera looks
+          camera.getWorldPosition(tmpA); notes.group.rotation.y = Math.atan2(tmpA.x - (lo[0] + hi[0]) / 2, tmpA.z - (lo[2] + hi[2]) / 2);
+          notes.tick(idle, clamp(Math.hypot(hi[0] - lo[0], hi[2] - lo[2]) / 2 + 0.25, 0.45, 2.4), smooth((t - st.sing.t) / 0.4));
+        } else if (notes) notes.group.visible = false;
       }
       CLOCK.value = idle % 3600;
       // glows always face the camera
@@ -1166,6 +1180,14 @@
       const here = (n) => (cast[n].place || null) === (st.place || null) && cast[n].group.visible;
       return Object.keys(cast).find((n) => n === as && here(n)) ?? Object.keys(cast).find((n) => (n.startsWith(`${as}-`) || n.endsWith(`-${as}`)) && here(n)) ?? null;
     }
+    /** Who sings now: `sing: [mom, dad]` on a cue (`sing: true`: everybody we see there), until the section ends, a `go:`, or `sing: none`. */
+    function singers(st, t) {
+      if (!st.sing) return null;
+      const sec = tl.sections.find((x) => st.sing.t >= x.t0 - 0.01 && st.sing.t < x.t1); if (sec && t >= sec.t1) return null;
+      return st.sing.who || Object.keys(cast).filter((n) => (cast[n].place || null) === (st.place || null) && cast[n].group.visible);
+    }
+    for (const c of tl.cues) for (const n of Array.isArray(c.sing) || (typeof c.sing === "string" && c.sing !== "none") ? [].concat(c.sing) : []) if (!cast[n]) throw new Error(`"sing" names "${n}", who is not in this lesson.`);
+    let notes = null;
     /** A point in the scene for the overlay: where to draw a label or a hint ring. */
     function anchor(key) {
       if (cast[key]) return cast[key].head.getWorldPosition(new THREE.Vector3());
@@ -2102,6 +2124,25 @@
         gl_FragColor = vec4(c, 0.96);
       }` });
 
+  /** Music notes that float up over people who sing (his note, Dec 26, 2026: "show music notes when they sing"), for `sing:` on a cue. */
+  const NOTE = [["....#..", "....##.", "....#.#", "....#.#", "....#..", "....#..", ".####..", "#####..", ".###..."], ["..######.", "..######.", "..#....#.", "..#....#.", "..#....#.", ".##...##.", "###..###.", "##...##.."]];
+  function songNotes(THREE, scene) {
+    const group = new THREE.Group(), N = ["#e8485a", "#f0b830", "#4a9ad8", "#5ab85a", "#b06ad0", "#f08a3a", "#ffffff"].map((c, i) => {
+      const g = new THREE.Group(), v = new Vox(); NOTE[i & 1].forEach((r, j) => [...r].forEach((b, x) => { if (b === "#") { v.set(x, 9 - j, 0, c); v.set(x, 9 - j, 1, c); } }));
+      const m = v.mesh(THREE, 0.034, { shadow: false, mat: { emissive: new THREE.Color(c).multiplyScalar(0.4) } }); m.position.set(-0.12, -0.16, 0); m.userData.ignoreBounds = g.userData.ignoreBounds = true; m.castShadow = m.receiveShadow = false; g.add(m); group.add(g); return g;
+    });
+    scene.add(group);
+    const mod = (a, n) => ((a % n) + n) % n;
+    return { group, tick(idle, w, k) {
+      group.visible = k > 0;
+      const few = w < 0.8 ? 4 : N.length;                                 // one or two people: four notes are plenty
+      N.forEach((g, i) => {
+        const u = mod(idle * 0.2 + i / few, 1); g.visible = i < few;
+        g.position.set(-w + (mod(i * 3, few) / (few - 1)) * 2 * w + Math.sin(idle * 1.3 + i * 2) * 0.1, u * 1.05, Math.sin(i * 2.3) * 0.12);
+        g.rotation.z = Math.sin(idle * 1.8 + i) * 0.22; g.scale.setScalar(Math.max(0.01, k * Math.min(1, u * 6, (1 - u) * 6)));
+      });
+    } };
+  }
   /** Somebody is healed (his ask, Dec 23, 2026: "we need a healing fx"): `mother: { heal: true }` on a cue. Small gold and white
    *  blocks of light rise around the person in a slow spiral, a warm glow comes up behind, and the person shines softly for a
    *  moment; after HEAL_FOR seconds nothing is left. It fits anybody (grown-up, child, lying down): it is measured from the figure.

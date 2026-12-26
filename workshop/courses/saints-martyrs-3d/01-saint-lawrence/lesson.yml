@@ -169,6 +169,7 @@ sections:
       The poor! The ruler was angry. But Lawrence would not stop loving Jesus. So the ruler had him killed. It was August 10, in the year 258. Someone who dies for Jesus is called a martyr. Now Lawrence is with Jesus in heaven. And Jesus once said,
     cues:
       - { at: 0, ruler-b: arms-crossed, lawrence-b: hands-back }
+      - { at: The ruler was, ruler-b: { pose: arms-crossed, eyes: angry } }
       - { at: Someone who dies, go: heaven, camera: wide, lawrence-h: pray-standing }
 
   - id: quote-2

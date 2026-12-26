@@ -101,7 +101,7 @@ sections:
     say: It's Christmas Eve. It's dark outside, and very late. But the church is full of people! They came for Midnight Mass. The Gospel tells us what happened on this night.
     cues:
       - { at: 0, camera: dad, card: none, kid: { head: up-left } }
-      - { at: The Gospel, dad: point }
+      - { at: The Gospel, dad: point, kid: think }
 
   - id: quote
     say: For today in the city of David a savior has been born for you who is Messiah and Lord.
@@ -122,14 +122,14 @@ sections:
 
   # quiz: pick a card
   - id: why-night
-    say: So, why do we go to Mass in the night? Because Jesus was born at night, because the church is closed all day, or because nobody is sleepy?
+    say: So, why do we go to Mass in the night? Because the church is closed all day, because Jesus was born at night, or because nobody is sleepy?
     ask:
       choose:
-        - { text: Jesus was born at night., say: Jesus was born at night }
         - { text: The church is closed all day., say: closed all day }
+        - { text: Jesus was born at night., say: Jesus was born at night }
         - { text: Nobody is sleepy., say: nobody is sleepy }
-      answer: 1
-      recap: { say: "Why do we go to Mass in the night? Because Jesus was born at night, because the church is closed all day, or because nobody is sleepy?", q: "Why do we go to Mass in the night?" }
+      answer: 2
+      recap: { say: "Why do we go to Mass in the night? Because the church is closed all day, because Jesus was born at night, or because nobody is sleepy?", q: "Why do we go to Mass in the night?" }
     cues:
       - { at: 0, camera: nativity, shepherd: kneel }
 
@@ -142,6 +142,7 @@ sections:
       - { at: 0, go: mass, camera: people, kid-ch: { head: nod }, bro-ch: { head: nod } }
       - { at: the priest wears white, camera: altar }
       - { at: The church is quiet, camera: wide }
+      - { at: everyone sings, sing: true }
       - { at: Glory to God, camera: gloria, light: church.glory, priest: hold-wide }
 
   # true or false
@@ -184,6 +185,7 @@ sections:
     say: Byzantine Catholics keep this night too. Just before midnight they go to church, and they sing, God is with us!
     cues:
       - { at: 0, go: east, camera: liturgy, light: church.candles, kid: { walk: board-side } }   # while we're away, so she's at the board when we're back
+      - { at: they sing, sing: true }
 
   # teach: the child is the teacher
   - id: teach
@@ -207,13 +209,13 @@ sections:
   - id: taught
     say: Your class learned it! You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   - id: remember
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! Maybe this Christmas, you'll go to Mass in the night too. Merry Christmas!

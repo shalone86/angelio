@@ -15,6 +15,7 @@ kicker: The Early Church · Lesson 3
 voice:
   speaker: "qwen:history"
   speed: 0.9
+  cast: { perpetua: { speaker: "qwen:mary-magdalene", speed: 0.95 } }   # who speaks (Dec 26)
 music:
   song: holy-god
   volume: 0.08
@@ -172,6 +173,7 @@ sections:
   - id: quote-2
     say: Neither can I call myself anything else than what I am, a Christian.
     quote: { cite: "Saint Perpetua's diary", highlight: a Christian }
+    voices: { "Neither can": perpetua }
     cues:
       - { at: 0, card: quote }
       - { at: end, card: none }
@@ -213,6 +215,7 @@ sections:
   - id: quote-3
     say: Stand fast in the faith, and love one another
     quote: { cite: "Saint Perpetua", highlight: love one another }
+    voices: { "Stand fast": perpetua }
     cues:
       - { at: 0, card: quote }
       - { at: end, card: none }

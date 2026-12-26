@@ -104,11 +104,11 @@ sections:
 
   # quiz: pick a card
   - id: emperor
-    say: So, who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?
+    say: So, who was the Roman emperor when Jesus was born? Aurelian, Constantine, or Caesar Augustus?
     ask:
-      choose: [Caesar Augustus, Aurelian, Constantine]
-      answer: 1
-      recap: { say: "Who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?", q: "Who was the Roman emperor when Jesus was born?" }
+      choose: [Aurelian, Constantine, Caesar Augustus]
+      answer: 3
+      recap: { say: "Who was the Roman emperor when Jesus was born? Aurelian, Constantine, or Caesar Augustus?", q: "Who was the Roman emperor when Jesus was born?" }
     cues:
       - { at: 0, camera: nativity }
 
@@ -223,13 +223,13 @@ sections:
   - id: taught
     say: Your class learned it! You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   - id: remember
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! Now, if someone tells you Christmas is pagan, you know what history says. Merry Christmas!

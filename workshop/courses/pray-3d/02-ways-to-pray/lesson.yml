@@ -114,6 +114,7 @@ sections:
     cues:
       - { at: 0, go: home, camera: talk, sister: hands-back, kid: stand }
       - { at: Long ago, go: hall, camera: court }
+      - { at: King David sang, sing: true }
       - { at: and we still, go: home, camera: wide, sister: point, kid: hands-back }
 
   - id: psalm

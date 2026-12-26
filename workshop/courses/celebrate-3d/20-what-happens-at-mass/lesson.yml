@@ -113,6 +113,7 @@ sections:
       We come together as one big family! We make the sign of the cross, and we sing. The priest leads our prayers. But somebody else is there too. It's Jesus! We can't see him, but he is the one who leads us all to God.
     cues:
       - { at: 0, go: mass, camera: people }
+      - { at: and we sing, sing: true }
       - { at: But somebody, go: home, camera: dad, dad: point, kid: hands-back }
 
   - id: with
@@ -170,6 +171,7 @@ sections:
       - { at: 0, camera: wide, dad: stand, kid: stand }
       - { at: Then comes, go: mass, camera: gifts }
       - { at: In a Byzantine, go: east, camera: carry, holds: { gospel: none, gifts: pr-c } }
+      - { at: and we sing, sing: true }
 
   - id: quote-3
     say: will become his body and blood.

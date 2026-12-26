@@ -12,7 +12,7 @@ watch_id: the-days-after-christmas-3d
 seasons: [christmas]
 kits: [christmas, east, after-christmas]   # the room's star and the angel's light (christmas), the Byzantine church (east), this lesson's three places
 kicker: How We Celebrate · Christmas
-voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+voice: { speaker: "qwen:presenter-woman", cast: { stephen: { speaker: "qwen:saint-lawrence", speed: 0.95 }, angel: { speaker: "qwen:saint-thomas", speed: 0.95 } } }   # the Warm woman: one host for the whole series
 music: { song: silent-night, volume: 0.08 }   # Silent Night under the voice, at his 8%
 thumb:
   bg: ["#6b1420", "#b8323a", "#ffe2a0"]
@@ -88,7 +88,7 @@ sections:
       some of the first friends of Jesus. Let's meet them.
     cues:
       - { at: 0, camera: dad, card: none, kid: { head: up-left } }
-      - { at: In the days, dad: point }
+      - { at: In the days, dad: point, kid: think }
 
   # 1. Saint Stephen, the first martyr
   - id: stephen
@@ -102,6 +102,7 @@ sections:
   - id: quote
     say: Lord, do not hold this sin against them.
     quote: { cite: "Saint Stephen, Acts 7:60", highlight: do not hold this sin }
+    voices: { "Lord": stephen }
     cues:
       - { at: 0, camera: heaven, card: quote, stephen: { head: up-left }, show: [heaven] }
       - { at: end, card: none }
@@ -116,14 +117,14 @@ sections:
 
   # quiz: pick a card
   - id: martyr
-    say: So, what is a martyr? Someone who dies for Jesus, someone who sings in church, or someone who bakes bread?
+    say: So, what is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?
     ask:
       choose:
-        - { text: Someone who dies for Jesus., say: dies for Jesus }
         - { text: Someone who sings in church., say: sings in church }
         - { text: Someone who bakes bread., say: bakes bread }
-      answer: 1
-      recap: { say: "What is a martyr? Someone who dies for Jesus, someone who sings in church, or someone who bakes bread?", q: "What is a martyr?" }
+        - { text: Someone who dies for Jesus., say: dies for Jesus }
+      answer: 3
+      recap: { say: "What is a martyr? Someone who sings in church, someone who bakes bread, or someone who dies for Jesus?", q: "What is a martyr?" }
     cues:
       - { at: 0, camera: stephen }
 
@@ -139,6 +140,7 @@ sections:
   - id: flee
     say: Rise, take the child and his mother, flee to Egypt.
     quote: { cite: "Matthew 2:13", highlight: flee to Egypt }
+    voices: { "Rise": angel }
     cues:
       - { at: 0, camera: dream, card: quote, angel: { head: down } }
       - { at: end, card: none }
@@ -239,13 +241,13 @@ sections:
   - id: taught
     say: Your class learned it! You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   - id: remember
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! Keep celebrating, all the days of Christmas. Saint Stephen, pray for us!

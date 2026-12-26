@@ -93,7 +93,7 @@ sections:
     say: Look, a Jesse Tree! Lots of families make one in Advent. But why is it called a Jesse Tree? The prophet Isaiah tells us.
     cues:
       - { at: 0, camera: tree, card: none }
-      - { at: why is it called, camera: dad, dad: point }
+      - { at: why is it called, camera: dad, dad: point, kid: think }
 
   - id: quote
     say: There shall come forth a shoot from the stump of Jesse, and a branch shall grow out of his roots.
@@ -251,19 +251,19 @@ sections:
   - id: taught
     say: Your class learned it! You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   # 5. remember: every question above comes back, one after another
   - id: remember
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! Hang one ornament each day, and get your heart ready for Jesus. See you next time!
     cues:
-      - { at: 0, camera: end, dad: wave }
+      - { at: 0, camera: end, dad: wave, kid: wave }
 
 
 # Where each thing the lesson teaches comes from: parents open these under the lesson. Every `text` is the source's

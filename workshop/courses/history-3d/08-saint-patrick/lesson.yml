@@ -211,6 +211,7 @@ sections:
       - { at: 0, go: home, camera: talk, grandpa: stand, kid: stand }
       - { at: People tell, go: fire, camera: wide, pat-fire: stand }
       - { at: on the night, light: slane.fire, monk-s: pray-standing }
+      - { at: They sang, sing: true }
       - { at: And he baptized, sl-2: pray-standing, sl-3: hands-back }
       - { at: Far away, go: georgia, camera: wide, holds: { vine-cross: nina }, nina: hold-low }
       - { at: Jesus tells, camera: card, ease: 4 }

@@ -88,7 +88,7 @@ sections:
       baby Jesus. The Catechism tells us what it means.
     cues:
       - { at: 0, camera: dad, card: none, kid: { head: up-left } }
-      - { at: Catechism, dad: point }
+      - { at: Catechism, dad: point, kid: think }
 
   - id: quote
     say: The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world.
@@ -198,6 +198,7 @@ sections:
     cues:
       - { at: 0, go: singers, camera: wide, host: { head: down } }
       - { at: They carry a star, camera: singers, light: star.shine }
+      - { at: and they sing, sing: true }
 
   - id: bless
     say: >-
@@ -249,13 +250,13 @@ sections:
   - id: taught
     say: Your class learned it! You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   - id: remember
     say: Let's remember! Five quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! Happy Three Kings Day! Like the wise men, let's bring Jesus our love.

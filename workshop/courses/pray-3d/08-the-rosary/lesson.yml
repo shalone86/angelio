@@ -252,6 +252,7 @@ sections:
       - { at: 0, go: evening, camera: wide }
       - { at: together or, camera: close }
       - { at: The East, go: icon, camera: sing }
+      - { at: and sing, sing: true }
 
   - id: all-q
     say: "Who can pray the Rosary? only kings, only grandmothers, or anyone at all?"

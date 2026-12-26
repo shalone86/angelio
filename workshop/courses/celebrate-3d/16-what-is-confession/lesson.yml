@@ -11,7 +11,7 @@ excerpt: >-
 watch_id: what-is-confession-3d
 kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, risen, the-church, how-we-live, heaven-home, doing-good, mercy, sacraments, healing-and-marriage]
 kicker: How We Celebrate · Sacraments
-voice: { speaker: "qwen:presenter-woman" }   # the Warm woman: one host for the whole series
+voice: { speaker: "qwen:presenter-woman", cast: { priest: { speaker: "qwen:saint-thomas", speed: 0.95 } } }   # the Warm woman: one host for the whole series
 music: { song: holy-god, volume: 0.08 }
 thumb:
   bg: ["#6b1420", "#b8323a", "#ffe2a0"]
@@ -204,6 +204,7 @@ sections:
   - id: quote-4
     say: I absolve you from your sins in the name of the Father, and of the Son and of the Holy Spirit.
     quote: { cite: Catechism 1449, highlight: "I absolve you from your sins" }
+    voices: { "I absolve": priest }
     cues:
       - { at: 0, camera: absolve, card: quote }
       - { at: end, card: none }

@@ -73,7 +73,7 @@ sections:
     say: Do you know who Saint Nicholas is? He lived long, long ago, in a city called Myra. He was a bishop, and he loved to give.
     cues:
       - { at: 0, camera: dad, card: none, kid: { head: up-left } }
-      - { at: He was a bishop, dad: point }
+      - { at: He was a bishop, dad: point, kid: think }
 
   - id: quote
     say: When his parents died, he gave his entire inheritance to the poor.
@@ -92,14 +92,14 @@ sections:
 
   # quiz: pick a card
   - id: gave
-    say: So, what did Nicholas do with his money? He gave it to the poor, he hid it in a cave, or he bought a ship?
+    say: So, what did Nicholas do with his money? He hid it in a cave, he gave it to the poor, or he bought a ship?
     ask:
       choose:
-        - { text: He gave it to the poor., say: gave it to the poor }
         - { text: He hid it in a cave., say: hid it in a cave }
+        - { text: He gave it to the poor., say: gave it to the poor }
         - { text: He bought a ship., say: bought a ship }
-      answer: 1
-      recap: { say: "What did Nicholas do with his money? He gave it to the poor, he hid it in a cave, or he bought a ship?", q: "What did Nicholas do with his money?" }
+      answer: 2
+      recap: { say: "What did Nicholas do with his money? He hid it in a cave, he gave it to the poor, or he bought a ship?", q: "What did Nicholas do with his money?" }
     cues:
       - { at: 0, camera: celebrant }
 
@@ -187,13 +187,13 @@ sections:
   - id: taught
     say: Your class learned it! You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, dad: hold-wide, kid: hands-up }
 
   - id: remember
     say: Let's remember! Four quick questions.
     recap: all
     cues:
-      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: hands-back, dad: hands-back }
 
   - id: goodbye
     say: Great remembering! Maybe you can give a secret gift, too. Saint Nicholas, pray for us!
