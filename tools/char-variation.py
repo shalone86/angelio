@@ -3760,6 +3760,42 @@ MAKERS.update({"saint-charbel-idle": charbel, "saint-mariam-idle": lambda: nun("
                "saint-carlo-lying": lambda: lying(MAKERS["saint-carlo-idle"])})   # St. Carlo in his hospital bed
 
 
+def lwanga():
+    """St. Charles Lwanga of Uganda: a long white kanzu, and a bark cloth the color of red earth knotted over one shoulder."""
+    h, k, p, fs = monk("#f3ecdc", None, "#f3ecdc")
+    out = []
+    for f in fs:
+        fy = min(y for _, y, _, c in f if c == "#0066ff"); top = max(z for _, _, z, c in f if c == "#f3ecdc")
+        out.append([(x, y, z, ("#a4602f" if (x + z) % 2 else "#b06a38") if c == "#f3ecdc" and (top - z) <= x - 1 <= (top - z) + 1 else c) for x, y, z, c in f])
+    return h, k, p, out
+
+
+def mwanga():
+    """King Mwanga of Buganda: a dark red robe with gold at the hem, a leopard skin over his shoulders and a cap of the same."""
+    h, k, p, fs = monk("#7a2230", None, "#7a2230")
+    out = []
+    for f in fs:
+        top = max(z for _, _, z, c in f if c == "#7a2230"); low = min(z for _, _, z, c in f if c == "#7a2230"); hi = max(z for _, _, z, _ in f)
+        out.append([(x, y, z, ("#4a3018" if (x * 3 + y * 5) % 4 == 0 else "#dca850") if c == "#7a2230" and z == top else "#e0b84a" if c == "#7a2230" and z == low else ("#4a3018" if (x + y) % 3 == 0 else "#dca850") if c == HAIR and z == hi else c) for x, y, z, c in f])
+    return h, k, p, out
+
+
+def seton():
+    """St. Elizabeth Ann Seton: a black dress and a black cap tied under her chin, with a white collar."""
+    h, k, p, fs = nun("#17171c", "#1f1f26", "#26262e", "#17171c")
+    out = []
+    for f in fs:
+        top = max(z for _, _, z, c in f if c == "#26262e"); fy = min(y for _, y, z, c in f if c == "#26262e" and z == top)
+        out.append([(x, y, z, "#f4f1e8" if c == "#26262e" and z == top and y == fy else c) for x, y, z, c in f])
+    return h, k, p, out
+
+
+MAKERS.update({"saint-lwanga-idle": lwanga, "king-mwanga-idle": mwanga, "saint-seton-idle": seton,
+               "saint-alphonsa-idle": lambda: nun("#f6f3ea", "#2e241e", "#6e4a34", "#efe6d0")})   # St. Alphonsa of India: a Franciscan Clarist, brown habit, white band, dark veil
+MAKERS["saint-alphonsa-lying"] = lambda: lying(MAKERS["saint-alphonsa-idle"])   # sick in her bed
+MAKERS["saint-seton-lying"] = lambda: lying(seton)
+
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

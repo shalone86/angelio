@@ -1,0 +1,313 @@
+# Saints of the Whole World 8: Alphonsa of India. A house by the water in Kerala, First Communion at a white church, a school, her small room, heaven, the church today.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+# The burn she gave her own foot so as not to be married is left out on purpose (it is in the sources for grown-ups).
+title: Saint Alphonsa and the Sweet Words
+slug: saint-alphonsa
+status: draft
+course: saints-world-3d
+number: 8
+excerpt: >-
+  She was sick for years, and she still had a smile for everybody. For kids.
+watch_id: saint-alphonsa
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, history-saints, whole-world, clean-monday, whole-world-2, whole-world-3]
+kicker: Saints of the Whole World · Saint 8
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  respell: { Annakutty: Annakuttee, Kerala: Kairuhluh }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    anna: { speaker: "qwen:little-girl", speed: 0.95 }
+    alphonsa: { speaker: "qwen:mary-magdalene", speed: 0.92 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a3a8a", "#c87ab0", "#ffd9b0"]
+  lead: "Saint"
+  title: "Alphonsa"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-alphonsa-idle, size: 1.75, pos: [0, 0, 0.1], look: { eyes: "#2a1a10", skin: "#a86a40" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#96592f", dress: "#e0703a", shoes: "#5a3b26" } }
+    - { figure: child-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b87a4c", shirt: "#3f8ac0", shoes: "#5a3b26" } }
+stage:
+  set: kerala-home
+  cast:
+    ann-v: { body: child-girl, figure: child-girl-idle, mark: girl, recolor: { "#3399cc": "#a86a40" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#a86a40", dress: "#e8a03a", shoes: "#5a3b26" } }
+    gran-v: { body: woman, figure: woman-veil-idle, mark: gran, recolor: { "#f4efe6": "#fbf6ea" }, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#a86a40", dress: "#f4ecdc", belt: "#3a2a20", shoes: "#3a2a20" } }
+    dad-v: { body: old-man, figure: old-man-idle, mark: dad, look: { eyes: "#2a1a10", skin: "#96592f", shirt: "#fbf6ea", belt: "#4a3020", shoes: "#5a4030" } }
+    aunt-v: { body: woman, figure: woman-idle, mark: aunt, hidden: true, instant: true, recolor: { "#3399cc": "#b87a4c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b87a4c", dress: "#b0406a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    bro-v: { body: child, figure: child-idle, mark: f2, recolor: { "#3399cc": "#96592f" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#96592f", shirt: "#4a8ab0", shoes: "#5a3b26" } }
+  props:
+    lamp: { kit: kerala-lamp, mark: lamp }
+  away:
+    church:
+      set: kerala-church
+      cast:
+        ann-c: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#a86a40" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#a86a40", dress: "#fbf8f0", shoes: "#5a3b26" } }
+        fr-1: { body: child-girl, figure: child-girl-idle, mark: k2, recolor: { "#3399cc": "#96592f" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#96592f", dress: "#e0708a", shoes: "#5a3b26" } }
+        fr-2: { body: child, figure: child-idle, mark: k3, recolor: { "#3399cc": "#b87a4c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b87a4c", shirt: "#4a8ab0", shoes: "#5a3b26" } }
+        fr-3: { body: child-girl, figure: child-girl-idle, mark: k4, recolor: { "#3399cc": "#a86a40" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#a86a40", dress: "#7a5aa0", shoes: "#5a3b26" } }
+        gran-c: { body: woman, figure: woman-veil-idle, mark: gran, recolor: { "#f4efe6": "#fbf6ea" }, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#a86a40", dress: "#f4ecdc", belt: "#3a2a20", shoes: "#3a2a20" } }
+        priest-c: { body: old-man, figure: old-man-idle, mark: priest, look: { eyes: "#2a1a10", skin: "#96592f", shirt: "#fbf8f0", belt: "#4a3020", shoes: "#5a4030" } }
+    school:
+      set: kerala-school
+      cast:
+        alp-s: { body: woman, figure: saint-alphonsa-idle, mark: teacher, look: { eyes: "#2a1a10", skin: "#a86a40" } }
+        p-1: { body: child-girl, figure: child-girl-idle, mark: s1, recolor: { "#3399cc": "#96592f" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#96592f", dress: "#e0708a", shoes: "#5a3b26" } }
+        p-2: { body: child, figure: child-idle, mark: s2, recolor: { "#3399cc": "#b87a4c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b87a4c", shirt: "#f0c04a", shoes: "#5a3b26" } }
+        p-3: { body: child, figure: child-idle, mark: s3, recolor: { "#3399cc": "#a86a40" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#a86a40", shirt: "#4a8ab0", shoes: "#5a3b26" } }
+        p-4: { body: child-girl, figure: child-girl-idle, mark: s4, recolor: { "#3399cc": "#b87a4c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b87a4c", dress: "#5aa070", shoes: "#5a3b26" } }
+    room:
+      set: alphonsa-room
+      cast:
+        alp-r: { body: woman, figure: saint-alphonsa-lying, mark: bed, look: { eyes: "#2a1a10", skin: "#a86a40" } }
+        sis-r: { body: woman, figure: nun-brown-idle, mark: v1, look: { eyes: "#2a1a10", skin: "#b87a4c" } }
+        v-1: { body: child-girl, figure: child-girl-idle, mark: v2, recolor: { "#3399cc": "#96592f" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#96592f", dress: "#e0708a", shoes: "#5a3b26" } }
+        sis-2: { body: woman, figure: nun-brown-idle, mark: nun, look: { eyes: "#2a1a10", skin: "#96592f" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        alp-h: { body: woman, figure: saint-alphonsa-idle, mark: martyr, halo: add, look: { eyes: "#2a1a10", skin: "#a86a40" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+    today:
+      set: kerala-church
+      cast:
+        kid-1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#96592f" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#96592f", dress: "#f08a3c", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: k3, recolor: { "#3399cc": "#b87a4c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b87a4c", shirt: "#3f8a7a", shoes: "#5a3b26" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#a86a40" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#a86a40", dress: "#b0406a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-t: { body: man, figure: man-idle, mark: dad, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#96592f", shirt: "#fbf6ea", belt: "#4a3020", shoes: "#5a4030" } }
+        g-t: { body: woman, figure: woman-veil-idle, mark: gran, recolor: { "#f4efe6": "#fbf6ea" }, look: { hair: "#d8d4cc", eyes: "#2a1a10", skin: "#a86a40", dress: "#e8dcc4", belt: "#3a2a20", shoes: "#3a2a20" } }
+        m-t: { body: man, figure: man-idle, mark: p2, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#b87a4c", shirt: "#5a7ab0", belt: "#4a3020", shoes: "#5a4030" } }
+        w-t: { body: woman, figure: woman-idle, mark: p1, recolor: { "#3399cc": "#96592f" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#96592f", dress: "#5aa070", belt: "#4a2c1a", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The lamp
+  - id: lead-1
+    say: >-
+      In the south of India, there is a green land with tall palm trees. There, in the year 1910, a baby girl was born. Her family called her Annakutty. That means, little Anna! Her mother died when Annakutty was only a baby. So she lived with her grandmother and her grandfather.
+    cues:
+      - { at: 0, camera: wide, card: none, ann-v: stand, gran-v: hands-back, dad-v: hands-back, bro-v: stand }
+      - { at: Her family called, camera: near, ann-v: wave }
+      - { at: Her mother died, ann-v: { pose: stand, eyes: sad }, gran-v: hold-wide }
+      - { at: So she lived, camera: wide, ann-v: { pose: stand, eyes: normal } }
+
+  - id: explain-1
+    say: >-
+      Her grandmother loved God very much, and she taught Annakutty how to pray. And when Annakutty was only five years old, she led the evening prayer for the whole family! It is almost time to pray.
+    cues:
+      - { at: 0, camera: near, gran-v: hold-wide }
+      - { at: And when Annakutty, camera: wide, ann-v: hold-wide, gran-v: hands-back }
+      - { at: It is almost, ann-v: stand }
+
+  - id: lamp-tap
+    say: >-
+      Tap the lamp, to light it for evening prayer!
+    ask:
+      tap: lamp.wicks
+      q: Tap the lamp, to light it for evening prayer!
+      hint: 4
+      then: { light: lamp.light }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Annakutty led the evening prayer when she was five."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: near }
+
+  - id: explain-2
+    say: >-
+      How bright it is! In the name of the Father, and of the Son, and of the Holy Spirit. And everybody prayed with little Annakutty.
+    cues:
+      - { at: 0, camera: near, ann-v: hands-up }
+      - { at: In the name, camera: wide, ann-v: pray-standing, gran-v: pray-standing, dad-v: pray-standing, bro-v: pray-standing }
+
+  - id: gran-q
+    say: "Who taught Annakutty how to pray? Her grandmother, a big elephant, or a sea captain?"
+    ask:
+      choose:
+        - { text: "Her grandmother", say: "Her grandmother" }
+        - { text: "A big elephant", say: "a big elephant" }
+        - { text: "A sea captain", say: "a sea captain" }
+      answer: 1
+      recap: { say: "Who taught Annakutty how to pray? Her grandmother, a big elephant, or a sea captain?", q: "Who taught Annakutty how to pray?" }
+    cues: []
+
+  # 2. First Communion
+  - id: lead-2
+    say: >-
+      Her grandmother! Then, in the year 1917, when Annakutty was seven, she received Jesus in Holy Communion for the very first time. And she told her friends,
+    cues:
+      - { at: 0, camera: wide, ann-v: wave, gran-v: hold-wide }
+      - { at: Then in the, go: church, camera: wide, ann-c: pray-standing, fr-1: stand, fr-2: stand, fr-3: stand, gran-c: hands-back, priest-c: hands-back }
+      - { at: And she told, camera: near, ann-c: hold-wide }
+
+  - id: quote-1
+    say: >-
+      Do you know why I am so particularly happy today? It is because I have Jesus in my heart!
+    voices: { "Do you": anna, "It is": anna }
+    quote: { cite: "The Vatican, life of Saint Alphonsa", highlight: "I have Jesus in my heart" }
+    cues:
+      - { at: 0, card: quote, ann-c: hands-up }
+      - { at: It is because, ann-c: pray-standing }
+      - { at: end, card: none }
+
+  - id: happy-q
+    say: "Why was Annakutty so happy? She found a gold coin, she got a puppy, or she had Jesus in her heart?"
+    ask:
+      choose:
+        - { text: "She found a gold coin", say: "She found a gold coin" }
+        - { text: "She got a puppy", say: "she got a puppy" }
+        - { text: "She had Jesus in her heart", say: "she had Jesus in her heart" }
+      answer: 3
+      recap: { say: "Why was Annakutty so happy? She found a gold coin, she got a puppy, or she had Jesus in her heart?", q: "Why was Annakutty so happy?" }
+    cues: []
+
+  # 3. A sister
+  - id: lead-3
+    say: >-
+      She had Jesus in her heart! When she got older, she lived with her aunt. Her aunt was very strict, and she wanted Annakutty to get married. But Annakutty wanted to belong only to Jesus.
+    cues:
+      - { at: 0, camera: near, ann-c: hands-up, fr-1: hands-up, fr-2: wave, fr-3: wave }
+      - { at: When she got, go: home, camera: wide, hide: [gran-v, dad-v, bro-v], show: aunt-v, aunt-v: arms-crossed, ann-v: stand }
+      - { at: Her aunt was, aunt-v: hold-wide }
+      - { at: But Annakutty wanted, camera: near, ann-v: pray-standing }
+
+  - id: explain-3
+    say: >-
+      So she became a sister! Her new name was Sister Alphonsa. She taught children at school, and she told them all about God.
+    cues:
+      - { at: 0, go: school, camera: wide, alp-s: hands-back, p-1: stand, p-2: stand, p-3: stand, p-4: stand }
+      - { at: Her new name, camera: near, alp-s: wave }
+      - { at: She taught children, camera: wide, alp-s: hold-wide, p-1: hands-up, p-3: hands-up }
+
+  # 4. Sweet words
+  - id: lead-4
+    say: >-
+      But soon, Sister Alphonsa got very sick. She was sick for many years, and it hurt a lot. But she gave all of her pain to Jesus. And people always saw a smile on her face! She said,
+    cues:
+      - { at: 0, go: room, camera: wide, sis-r: { pose: hands-back, eyes: sad }, v-1: { pose: stand, eyes: sad }, sis-2: { pose: pray-standing, eyes: sad } }
+      - { at: But she gave, camera: near, sis-r: { pose: pray-standing, eyes: normal } }
+      - { at: And people always, v-1: { pose: wave, eyes: normal }, sis-r: hands-back }
+
+  - id: quote-2
+    say: >-
+      I will only speak sweet words to others.
+    voices: { "I will": alphonsa }
+    quote: { cite: "The Vatican, life of Saint Alphonsa", highlight: "sweet words" }
+    cues:
+      - { at: 0, card: quote, v-1: stand }
+      - { at: end, card: none }
+
+  - id: words-q
+    say: "What kind of words did Sister Alphonsa want to say? Loud words, sweet words, or grumpy words?"
+    ask:
+      choose:
+        - { text: "Loud words", say: "Loud words" }
+        - { text: "Sweet words", say: "sweet words" }
+        - { text: "Grumpy words", say: "grumpy words" }
+      answer: 2
+      recap: { say: "What kind of words did Sister Alphonsa want to say? Loud words, sweet words, or grumpy words?", q: "What kind of words did Sister Alphonsa want to say?" }
+    cues: []
+
+  - id: lead-5
+    say: >-
+      Sweet words! Then, in the year 1946, after being sick for so long, Sister Alphonsa died. She was only thirty-five. And people came from all over to pray at her grave.
+    cues:
+      - { at: 0, camera: wide, sis-r: hold-wide, v-1: hands-up, sis-2: hold-wide }
+      - { at: Then in the, sis-r: { pose: pray-standing, eyes: sad }, v-1: { pose: pray-standing, eyes: sad }, sis-2: { pose: pray-standing, eyes: sad } }
+
+  # 5. Heaven, and today
+  - id: heaven
+    say: >-
+      Now Saint Alphonsa is with Jesus in heaven, and nothing hurts anymore. In the year 2008, Pope Benedict named her a saint. She was the very first saint from India who was a woman! And she was a Syro-Malabar Catholic. They are Eastern Catholics, and they are called the Saint Thomas Christians.
+    cues:
+      - { at: 0, go: heaven, camera: wide, alp-h: pray-standing }
+      - { at: And she was a Syro, camera: card }
+
+  - id: india-q
+    say: "Where did Saint Alphonsa live? In India, in Spain, or at the North Pole?"
+    ask:
+      choose:
+        - { text: "In India", say: "In India" }
+        - { text: "In Spain", say: "in Spain" }
+        - { text: "At the North Pole", say: "at the North Pole" }
+      answer: 1
+      recap: { say: "Where did Saint Alphonsa live? In India, in Spain, or at the North Pole?", q: "Where did Saint Alphonsa live?" }
+    cues: []
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, go: today, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Alphonsa's feast is July 28. Today, if somebody bothers you, say something sweet instead. And thank Jesus for being so close to you! Saint Alphonsa, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, mom-t: hands-back, dad-t: hands-back, g-t: hands-back, m-t: stand, w-t: hands-back }
+      - { at: Today if somebody, kid-1: hold-wide, kid-2: stand }
+      - { at: And thank Jesus, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: Saint Alphonsa pray, kid-1: wave, kid-2: wave, dad-t: wave, mom-t: wave }
+
+sources:
+  - { id: av, label: "The Vatican: Alphonsa of the Immaculate Conception, Biography", url: "https://www.vatican.va/news_services/liturgy/saints/2008/ns_lit_doc_20081012_alfonsa_en.html" }
+  - { id: al, label: "Light of Life: St. Alphonsa, Saint of Unusual Holiness", url: "https://lightoflife.com/Lol_Feature_StAlfonsaSaintOfUnusualHoliness.htm" }
+  - { id: aw, label: "Wikipedia: Alphonsa of the Immaculate Conception", url: "https://en.wikipedia.org/wiki/Alphonsa_of_the_Immaculate_Conception" }
+
+claims:
+  - says: "Born in 1910 in Kerala, India; called Annakutty; her mother died when she was three months old."
+    in: [lead-1, india-q]
+    quotes:
+      - { from: av, cite: "Biography", text: "on the 19th of August 1910" }
+      - { from: av, cite: "Biography", text: "Annakutty, a diminutive of Anne" }
+      - { from: av, cite: "Biography", text: "Her mother died three months later." }
+  - says: "Her grandmother taught her prayer; at five she led the evening prayer."
+    in: [explain-1, lamp-tap, explain-2, gran-q]
+    quotes:
+      - { from: av, cite: "Biography", text: "the home of her grandparents" }
+      - { from: av, cite: "Biography", text: "communicated the joy of the faith, love for prayer" }
+      - { from: av, cite: "Biography", text: "the evening prayer of the family gathered" }
+  - says: "First Communion in November 1917, and what she told her friends."
+    in: [lead-2, quote-1, happy-q]
+    quotes:
+      - { from: av, cite: "Biography", text: "Do you know why I am so particularly happy today? It is because I have Jesus in my heart!" }
+    note: "The Vatican says November 11; Wikipedia says November 27. The lesson gives only the year."
+  - says: "Her aunt was severe and wanted her to marry."
+    in: [lead-3]
+    quotes:
+      - { from: av, cite: "Biography", text: "Her aunt was a severe and demanding woman" }
+    note: "She burned her own foot so as not to be married; the lesson leaves that out."
+  - says: "She taught children, and was sick for years."
+    in: [explain-3, lead-4]
+    quotes:
+      - { from: av, cite: "Biography", text: "She could teach the children in the school at Vakakkad" }
+      - { from: av, cite: "Biography", text: "grave illness and moral suffering" }
+  - says: "She always had a smiling face; sweet words."
+    in: [lead-4, quote-2, words-q]
+    quotes:
+      - { from: al, cite: "Article", text: "She was always seen with a smiling face." }
+      - { from: av, cite: "Biography", text: "I will only speak sweet words to others." }
+  - says: "She died on July 28, 1946; her tomb is a place of pilgrimage."
+    in: [lead-5]
+    quotes:
+      - { from: aw, cite: "Alphonsa", text: "19 August 1910 – 28 July 1946" }
+      - { from: aw, cite: "Canonization", text: "her tomb at Bharananganam has become a pilgrimage site" }
+  - says: "Canonized in 2008 by Pope Benedict; Syro-Malabar, of the Saint Thomas Christians; feast July 28."
+    in: [heaven, goodbye]
+    quotes:
+      - { from: aw, cite: "Alphonsa", text: "Canonized12 October 2008" }
+      - { from: aw, cite: "Alphonsa", text: "the first canonized saint of the Syro-Malabar Catholic Church" }
+      - { from: aw, cite: "Alphonsa", text: "Saint Thomas Christians" }

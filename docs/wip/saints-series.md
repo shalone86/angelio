@@ -170,3 +170,11 @@ Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for 
 - Said: Mariam = "Mairium" (MAIR-ee-uhm), Milan = "Milahn".
 - Animals do what their kind does, never just breathe: dogs stretch, sit, lie down, roll over and run back and forth; cows graze, lie down and stroll; hens peck (`beast` in `three/kits/whole-world-2.js`; its last argument `[x, z]` is the other end of the run).
 - Status: Mariam, Carlo and Charbel are all approved (Dec 26, 2026). Next: Charles Lwanga, Alphonsa, Elizabeth Ann Seton.
+
+## Saints of the Whole World, third three: Charles Lwanga, Alphonsa, Elizabeth Ann Seton (drafted Dec 26, 2026)
+Kit: `three/kits/whole-world-3.js` (`buganda-court`, `buganda-hall`, `namugongo-field`, `namugongo-today`, `kerala-home`, `kerala-church`, `kerala-school`, `alphonsa-room`, `seton-parlor`, `livorno-quay`, `stone-yard`, `seton-school`, `seton-room`, `catholic-school`).
+Figures: `saint-lwanga-idle`, `king-mwanga-idle`, `saint-alphonsa-idle`, `saint-alphonsa-lying`, `saint-seton-idle`, `saint-seton-lying`. Voice: `qwen:little-girl` (Alphonsa at seven).
+- Lwanga: what else the king wanted of the boys is not said (only a note for grown-ups in the sources). The sources give Kizito's age as 13, 14 or 15, so no number is said. The Anglican martyrs are named.
+- Alphonsa: the burn she gave her own foot is left out. The sources differ on the day of her First Communion, so only the year is said.
+- Seton died at 46 of the same sickness as her husband; not old, and not a martyr.
+- Status: drafts, waiting for his review. Next: Rafqa, Gianna Molla, Ignatius Maloyan.
