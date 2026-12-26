@@ -154,7 +154,8 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
     return fs.statSync(d).isDirectory() ? fs.readdirSync(d).map((l) => path.join(d, l)).filter((l) => fs.existsSync(path.join(l, "lesson.yml"))) : [];
   });
   let n = 0;
-  for (const dir of dirs) {
+  const [part, of] = (process.env.LESSON_PART ?? "1/1").split("/").map(Number);   // LESSON_PART=2/8: only every 8th lesson, so eight runs side by side play them all
+  for (const dir of dirs.filter((_, i) => i % of === part - 1)) {
     const info = loadLesson(dir);
     if (!info.three) continue;
     n++;

@@ -1,6 +1,16 @@
-# Vocation adventure (his wife's idea, Dec 26, 2026)
+# Which Way, Lord? The vocation adventure (his wife's idea, Dec 26, 2026)
 
-**Status:** idea only, nothing built. **Next step:** he picks the name and the first small version, below.
+> **Status (Dec 26, 2026):** the first part plays from baby to Heaven (Growing Up, jobs, Marriage, surprises, the picture book) on this branch, not live.
+> Page: `apps/watch/public/which-way/` (angelio.org/watch/which-way/); story `js/which-way/story.js`; people `people.js`; data `node tools/which-way-build.mjs`; new places `workshop/three/kits/life-road.js`.
+> Every scene looked at, on phone, tablet and TV sizes; tests in `hub/test/which-way.test.js`; cards in Games and on Watch & Sing's home page; works offline.
+> **Next step:** his yes, then it goes live. Then the other roads (priest, monk or sister, single life), one at a time.
+>
+> ![Which Way, Lord?](../img/which-way.jpg)
+
+
+The approved scenes: `vocation-adventure-scenes.md`.
+**Decided (Dec 26):** the name is **Which Way, Lord?** It lives in **Games**, with a card in Watch & Sing that opens the same game. Isometric for
+picking a road, lesson view for the scenes. A cardinal very rarely becomes Pope (about 1 time in 20).
 
 **The idea:** choose your adventure, like the Game of Life. Pick a boy or a girl, get baptized in the East or the West, then choose as you go:
 marriage, priest, monk or nun, hermit, single life. Things happen and each pick can change the story a lot: college, seminary, build your
@@ -8,7 +18,7 @@ hermit's hut, sing in the choir or be a cantor, become a deacon, a catechist, a 
 
 ## How to keep it buildable
 - **Not a tree** (ten two-way choices would be 1,024 endings). A stack of short scenes, each saying who can meet it ("married", "East", "monk").
-  A life is about 10 scenes: a few big choices, and surprises in between.
+  A life is about 16 to 22 scenes: a few big choices, and surprises in between.
 - **No wrong life, no losing.** Every ending is a good life lived for God. It ends with "Your life" as a picture book to look back on; then play another.
 - One tap and it starts: the first screen is the boy or the girl. Everything read aloud. Reuse his people, churches and town.
 - Scenes as plain data (picture or short clip, words, choices), so the same story can play on a TV later.
@@ -21,6 +31,6 @@ hermit's hut, sing in the choir or be a cantor, become a deacon, a catechist, a 
   cantor, catechist, teacher, doctor, soldier, missionary.
 - A calling is found with prayer and other people's help; it isn't only a pick. "Pray about it" should be a real choice that changes what comes next.
 
-## First small version
-Boy or girl (2) × East or West (2) × three callings (marriage, priest or nun, hermit) = **12 lives**. Then 3 surprises, dealt from about 6 that
-fit each life, with 2 choices each: 20 sets × 8 = 160 ways through, so about **1,900 different stories** from a few dozen short scenes. His kids play it; then add callings.
+## Order to build
+He wants every calling in (Dec 26): marriage, priest, bishop, cardinal, Pope, monk, nun, sister, missionary sister, consecrated virgin, hermit,
+single life, soldier. Build "Growing up" and "Marriage" first, let the kids play, then add one road at a time.

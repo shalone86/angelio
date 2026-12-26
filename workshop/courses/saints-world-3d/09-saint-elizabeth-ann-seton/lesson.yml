@@ -1,0 +1,342 @@
+# Saints of the Whole World 9: Elizabeth Ann Seton, the first saint born in the United States. A parlor in New York, a harbor in Italy, a church, the stone house in Maryland, her school, her sickbed, heaven, a Catholic school today.
+# An animated life story like the others: a narrator tells it and the people speak their own lines; no teacher, no classroom.
+title: Saint Elizabeth Ann Seton and the School Bell
+slug: saint-elizabeth-ann-seton
+status: draft
+course: saints-world-3d
+number: 9
+excerpt: >-
+  A mother of five who opened the first free Catholic school in America. For kids.
+watch_id: saint-elizabeth-ann-seton
+kits: [christmas, believe, places-bible, places-world, latin, east, town, places, the-cross, ascension, pentecost, after-christmas, life-of-jesus, jesse-tree, risen, the-church, how-we-live, mercy, sacraments, healing-and-marriage, mary, heaven-home, doing-good, how-we-pray, ways-to-pray, hail-mary, jesus-prayer, the-rosary, history, history-pentecost, peter-paul, early-martyrs, constantine-free, nicaea, church-life, lent-easter, is-it-pagan, icon-screen, party, party-live, party-pray, soldiers, saints, brave-martyrs, teachers-monks, teachers-monks-2, party-believe, knights-friars, knights-friars-2, history-saints, whole-world, clean-monday, whole-world-2, whole-world-3]
+kicker: Saints of the Whole World · Saint 9
+voice:
+  speaker: "qwen:women-saints"
+  speed: 0.95
+  respell: { Livorno: Leevorno, Filicchi: Feeleekee, Seton: Seeton }
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    seton: { speaker: "qwen:saint-martha", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#5a3a8a", "#c87ab0", "#ffd9b0"]
+  lead: "Saint"
+  title: "Elizabeth Ann Seton"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-seton-idle, size: 1.75, pos: [0, 0, 0.1], look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [-1.38, 0, 0.1], face: 0.35, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#3f8a7a", shoes: "#5a3b26" } }
+    - { figure: child-girl-idle, size: 1.25, pos: [1.38, 0, 0.1], face: -0.35, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", dress: "#e0a83a", shoes: "#5a3b26" } }
+stage:
+  set: seton-parlor
+  cast:
+    seton-v: { body: woman, figure: woman-idle, mark: liz, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    seton-p: { body: woman, figure: woman-idle, mark: piano, hidden: true, instant: true, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#7a4a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    will-v: { body: man, figure: man-idle, mark: will, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f4a7a", belt: "#4a3020", shoes: "#5a4030" } }
+    c-1: { body: child-girl, figure: child-girl-idle, mark: c1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c84a5a", shoes: "#5a3b26" } }
+    c-2: { body: child, figure: child-idle, mark: c2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ab8", shoes: "#5a3b26" } }
+    c-3: { body: child, figure: child-idle, mark: c5, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f2cfae", shirt: "#5a9a6a", shoes: "#5a3b26" } }
+    c-4: { body: child-girl, figure: child-girl-idle, mark: c4, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f2cfae", dress: "#e0a83a", shoes: "#5a3b26" } }
+    c-5: { body: child-girl, figure: child-girl-idle, mark: c3, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#8a5ab0", shoes: "#5a3b26" } }
+  away:
+    italy:
+      set: livorno-quay
+      cast:
+        seton-i: { body: woman, figure: woman-idle, mark: liz, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a3a48", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        will-i: { body: man, figure: man-idle, mark: will, sick: true, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#e8d0b4", shirt: "#2f4a7a", belt: "#4a3020", shoes: "#5a4030" } }
+        ann-i: { body: child-girl, figure: child-girl-idle, mark: anna, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c84a5a", shoes: "#5a3b26" } }
+        fil-1: { body: man, figure: man-idle, mark: f1, hidden: true, instant: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#d8a878", shirt: "#7a3a4a", belt: "#4a3020", shoes: "#5a4030" } }
+        fil-2: { body: woman, figure: woman-idle, mark: f2, hidden: true, instant: true, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#d8a878", dress: "#3f8a7a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+    church:
+      set: carlo-church
+      cast:
+        seton-c: { body: woman, figure: saint-seton-idle, mark: mom, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        ann-c: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c84a5a", shoes: "#5a3b26" } }
+        wil-c: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#3f7ab8", shoes: "#5a3b26" } }
+    yard:
+      set: stone-yard
+      cast:
+        seton-y: { body: woman, figure: saint-seton-idle, mark: liz, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        sis-1: { body: woman, figure: saint-seton-idle, mark: s1, look: { eyes: "#2a1a10", skin: "#d8a070" } }
+        g-1: { body: child-girl, figure: child-girl-idle, mark: g1, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#c84a5a", shoes: "#5a3b26" } }
+        g-2: { body: child-girl, figure: child-girl-idle, mark: g2, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", dress: "#e0a83a", shoes: "#5a3b26" } }
+        g-3: { body: child-girl, figure: child-girl-idle, mark: g3, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f7ab8", shoes: "#5a3b26" } }
+        g-4: { body: child-girl, figure: child-girl-idle, mark: g4, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#a8602a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#5a9a6a", shoes: "#5a3b26" } }
+        g-5: { body: child-girl, figure: child-girl-idle, mark: g5, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#2b1d14", eyes: "#2a1a10", skin: "#d8a878", dress: "#8a5ab0", shoes: "#5a3b26" } }
+      props:
+        bell: { kit: school-bell, mark: bell }
+    class:
+      set: seton-school
+      cast:
+        seton-s: { body: woman, figure: saint-seton-idle, mark: liz, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        sis-2: { body: woman, figure: saint-seton-idle, mark: s1, look: { eyes: "#2a1a10", skin: "#d8a070" } }
+        h-1: { body: child-girl, figure: child-girl-idle, mark: g1, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#c84a5a", shoes: "#5a3b26" } }
+        h-2: { body: child-girl, figure: child-girl-idle, mark: g2, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", dress: "#e0a83a", shoes: "#5a3b26" } }
+        h-3: { body: child-girl, figure: child-girl-idle, mark: g4, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f7ab8", shoes: "#5a3b26" } }
+        h-4: { body: child-girl, figure: child-girl-idle, mark: g5, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#a8602a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#5a9a6a", shoes: "#5a3b26" } }
+    bed:
+      set: seton-room
+      cast:
+        seton-b: { body: woman, figure: saint-seton-lying, mark: bed, sick: true, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        sis-b: { body: woman, figure: saint-seton-idle, mark: v1, look: { eyes: "#2a1a10", skin: "#d8a070" } }
+        gr-b: { body: child-girl, figure: child-girl-idle, mark: v2, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#a8602a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#5a9a6a", shoes: "#5a3b26" } }
+        sis-3: { body: woman, figure: saint-seton-idle, mark: nun, look: { eyes: "#2a1a10", skin: "#e0b48c" } }
+    heaven:
+      set: martyrs-heaven
+      cast:
+        jesus-h: { body: man-beard, figure: jesus-risen-idle, halo: true, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        seton-h: { body: woman, figure: saint-seton-idle, mark: martyr, halo: add, look: { eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h1: { body: man, figure: angel-halo-pray, mark: h2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        angel-h2: { body: man, figure: angel-halo-pray, mark: h4, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c68c5a" } }
+        mary-h: { body: woman, figure: mary-idle, mark: h3, pose: pray-standing, halo: add, look: { hair: "#4a2c18", eyes: "#2a1a10", skin: "#d8a878" } }
+    today:
+      set: catholic-school
+      cast:
+        kid-1: { body: child-girl, figure: child-girl-idle, mark: k1, recolor: { "#3399cc": "#f2cfae" }, look: { hair: "#c8904a", eyes: "#2a1a10", skin: "#f2cfae", dress: "#2f4a7a", shoes: "#5a3b26" } }
+        kid-2: { body: child, figure: child-idle, mark: k2, recolor: { "#3399cc": "#7a4a2c" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#7a4a2c", shirt: "#f4f1e8", shoes: "#5a3b26" } }
+        sis-t: { body: woman, figure: nun-brown-idle, mark: sis, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        mom-t: { body: woman, figure: woman-idle, mark: mom, recolor: { "#3399cc": "#c89060" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#c89060", dress: "#c8603a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        kid-3: { body: child, figure: child-idle, mark: k3, recolor: { "#3399cc": "#f0c69a" }, look: { hair: "#a8602a", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#f4f1e8", shoes: "#5a3b26" } }
+        kid-4: { body: child-girl, figure: child-girl-idle, mark: k4, recolor: { "#3399cc": "#d8a878" }, look: { hair: "#17110d", eyes: "#2a1a10", skin: "#d8a878", dress: "#2f4a7a", shoes: "#5a3b26" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. New York
+  - id: lead-1
+    say: >-
+      Long ago, in the year 1774, a girl named Elizabeth Ann was born in New York. When she grew up, she played the piano, and she loved to ride horses. She married a man named William Seton. And they had five children!
+    cues:
+      - { at: 0, camera: wide, card: none, seton-v: hands-back, will-v: hands-back, c-1: stand, c-2: stand, c-3: stand, c-4: stand, c-5: stand }
+      - { at: When she grew, hide: seton-v, show: seton-p, seton-p: hold-out }
+      - { at: She married a, hide: seton-p, show: seton-v, seton-v: hands-back, will-v: wave }
+      - { at: And they had, camera: wide, seton-v: hold-wide, will-v: hold-wide, c-1: wave, c-2: hands-up, c-3: wave, c-4: hands-up, c-5: wave }
+
+  - id: explain-1
+    say: >-
+      Elizabeth had a kind heart. She brought help to mothers who were poor, because their husbands had died. Then her own husband got very sick. So, in the year 1803, they got on a big ship, and they sailed all the way across the ocean, to Italy, where it was warm.
+    cues:
+      - { at: 0, camera: near, seton-v: hands-back, will-v: stand, c-1: stand, c-2: stand, c-5: stand }
+      - { at: She brought help, holds: { basket: seton-v }, seton-v: hold-out }
+      - { at: Then her own, holds: { basket: none }, camera: wide, will-v: hands-back, seton-v: { pose: hold-wide, eyes: sad }, c-3: { pose: stand, eyes: sad }, c-4: { pose: stand, eyes: sad }, c-5: { pose: stand, eyes: sad } }
+      - { at: got very sick, will-v: { sick: true } }
+      - { at: So in the, go: italy, camera: wide, seton-i: hands-back, will-i: hands-back, ann-i: stand }
+
+  # 2. Italy
+  - id: lead-2
+    say: >-
+      But William was too sick, and he died in Italy. Elizabeth was so sad. Then some new friends took care of her. They were the Filicchi family, and they were Catholics. And they told her about Jesus in Holy Communion.
+    cues:
+      - { at: 0, camera: wide, will-i: { pose: stand, sick: true }, seton-i: { pose: stand, eyes: sad }, ann-i: { pose: stand, eyes: sad } }
+      - { at: and he died, hide: will-i, seton-i: { pose: pray-standing, eyes: sad }, ann-i: { pose: pray-standing, eyes: sad } }
+      - { at: Then some new, show: [fil-1, fil-2], fil-1: hold-wide, fil-2: hands-back, seton-i: { pose: hands-back, eyes: normal }, ann-i: { pose: stand, eyes: normal } }
+      - { at: And they told, fil-1: pray-standing, fil-2: hold-wide, seton-i: hold-wide }
+
+  - id: ship-q
+    say: "How did Elizabeth get to Italy? On a big ship, on a train, or on a camel?"
+    ask:
+      choose:
+        - { text: "On a big ship", say: "On a big ship" }
+        - { text: "On a train", say: "on a train" }
+        - { text: "On a camel", say: "on a camel" }
+      answer: 1
+      recap: { say: "How did Elizabeth get to Italy? On a big ship, on a train, or on a camel?", q: "How did Elizabeth get to Italy?" }
+    cues: []
+
+  # 3. At last
+  - id: lead-3
+    say: >-
+      On a big ship! When Elizabeth came home to New York, she could not stop thinking about Jesus in Holy Communion. So, in the year 1805, Elizabeth became a Catholic. And after her First Holy Communion, she wrote,
+    cues:
+      - { at: 0, camera: wide, seton-i: hold-wide }
+      - { at: When Elizabeth came, go: church, camera: wide, seton-c: pray-standing, ann-c: stand, wil-c: stand }
+      - { at: So in the, ann-c: pray-standing, wil-c: pray-standing }
+      - { at: And after her, seton-c: hands-back }
+
+  - id: quote-1
+    say: >-
+      At last, God is mine and I am His.
+    voices: { "At last": seton }
+    quote: { cite: "The Seton Shrine", highlight: "God is mine and I am His" }
+    cues:
+      - { at: 0, card: quote, seton-c: pray-standing }
+      - { at: end, card: none }
+
+  - id: communion-q
+    say: "Who did Elizabeth receive in Holy Communion? A king, Jesus, or an angel?"
+    ask:
+      choose:
+        - { text: "A king", say: "A king" }
+        - { text: "Jesus", say: "Jesus" }
+        - { text: "An angel", say: "an angel" }
+      answer: 2
+      recap: { say: "Who did Elizabeth receive in Holy Communion? A king, Jesus, or an angel?", q: "Who did Elizabeth receive in Holy Communion?" }
+    cues: []
+
+  # 4. The stone house
+  - id: lead-4
+    say: >-
+      Jesus! But many people in New York did not like Catholics, and they were not kind to her. Elizabeth did not give up! In the year 1809, she moved to the country, to a house made of stone. She started a new family of sisters, called the Sisters of Charity. And everybody called her, Mother Seton.
+    cues:
+      - { at: 0, camera: wide, seton-c: hands-up, ann-c: hands-up, wil-c: hands-up }
+      - { at: But many people, seton-c: { pose: hands-back, eyes: sad }, ann-c: { pose: stand, eyes: sad }, wil-c: { pose: stand, eyes: sad } }
+      - { at: Elizabeth did not, seton-c: { pose: hold-wide, eyes: normal }, ann-c: { pose: stand, eyes: normal }, wil-c: { pose: stand, eyes: normal } }
+      - { at: In the year, go: yard, camera: wide, hide: [g-1, g-2, g-3, g-4, g-5], seton-y: stand, sis-1: hands-back }
+      - { at: She started a, sis-1: wave }
+      - { at: And everybody called, seton-y: wave }
+
+  - id: explain-2
+    say: >-
+      Then Mother Seton opened a school for girls. It was the first free Catholic school in the whole country! Even girls with no money could come and learn. And now it is time for school!
+    cues:
+      - { at: 0, camera: wide, seton-y: hold-wide, sis-1: hands-back }
+      - { at: Even girls with, seton-y: hands-back }
+      - { at: And now it, seton-y: hold-out }
+
+  - id: bell-tap
+    say: >-
+      Tap the bell, to call the girls to school!
+    ask:
+      tap: bell.rope
+      q: Tap the bell, to call the girls to school!
+      hint: 4
+      then: { light: bell.ring }
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? Mother Seton opened a free Catholic school for girls."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: bell }
+
+  - id: explain-3
+    say: >-
+      Here they come! Mother Seton taught them to read, and to write, and to love God. She had so much work to do! But she said,
+    cues:
+      - { at: 0, camera: wide, show: [g-1, g-2, g-3, g-4, g-5], g-1: hands-up, g-2: wave, g-3: hands-up, g-4: wave, g-5: wave, seton-y: hold-wide, sis-1: wave }
+      - { at: Mother Seton taught, go: class, camera: wide, seton-s: hold-wide, sis-2: hands-back, h-1: stand, h-2: stand, h-3: hands-up, h-4: stand }
+      - { at: and to love, h-1: pray-standing, h-2: pray-standing, h-3: pray-standing, h-4: pray-standing }
+      - { at: But she said, camera: near, seton-s: hands-back, h-1: stand, h-2: stand, h-3: stand, h-4: stand }
+
+  - id: quote-2
+    say: >-
+      God has given me a great deal to do, and I have always and hope always to prefer his will to every wish of my own.
+    voices: { "God has": seton }
+    quote: { cite: "Franciscan Media", highlight: "a great deal to do" }
+    cues:
+      - { at: 0, card: quote, seton-s: hold-wide }
+      - { at: and hope always, seton-s: pray-standing }
+      - { at: end, card: none }
+
+  - id: school-q
+    say: "What did Mother Seton open? A candy store, a zoo, or a school for girls?"
+    ask:
+      choose:
+        - { text: "A candy store", say: "A candy store" }
+        - { text: "A zoo", say: "a zoo" }
+        - { text: "A school for girls", say: "a school for girls" }
+      answer: 3
+      recap: { say: "What did Mother Seton open? A candy store, a zoo, or a school for girls?", q: "What did Mother Seton open?" }
+    cues: []
+
+  - id: lead-5
+    say: >-
+      A school for girls! But then Mother Seton got sick, with the same sickness as William. Her sisters took care of her, and they prayed with her. She died in the year 1821, when she was forty-six.
+    cues:
+      - { at: 0, camera: wide, h-1: hands-up, h-2: hands-up, h-3: hands-up, h-4: hands-up }
+      - { at: But then Mother, go: bed, camera: wide, sis-b: { pose: hands-back, eyes: sad }, sis-3: { pose: hands-back, eyes: sad } }
+      - { at: Her sisters took, sis-b: { pose: pray-standing, eyes: sad }, sis-3: { pose: pray-standing, eyes: sad }, gr-b: { pose: pray-standing, eyes: sad } }
+
+  # 5. Heaven, and today
+  - id: heaven
+    say: >-
+      Now Mother Seton is with Jesus in heaven. And in the year 1975, she became the very first saint who was born in the United States! Her sisters started many more schools, and they helped the sick, and the poor, and children who had no mom or dad.
+    cues:
+      - { at: 0, go: heaven, camera: wide, seton-h: pray-standing }
+
+  - id: name-q
+    say: "What did everybody call Elizabeth? Mother Seton, captain Betty, or queen of New York?"
+    ask:
+      choose:
+        - { text: "Mother Seton", say: "Mother Seton" }
+        - { text: "Captain Betty", say: "captain Betty" }
+        - { text: "Queen of New York", say: "queen of New York" }
+      answer: 1
+      recap: { say: "What did everybody call Elizabeth? Mother Seton, captain Betty, or queen of New York?", q: "What did everybody call Elizabeth?" }
+    cues: []
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, go: today, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! Saint Elizabeth Ann Seton's feast is January 4. Today, thank God for your teachers. And help somebody learn something new! Saint Elizabeth Ann Seton, pray for us!
+    cues:
+      - { at: 0, camera: wide, kid-1: stand, kid-2: stand, sis-t: hands-back, mom-t: hands-back }
+      - { at: Today thank God, kid-1: pray-standing, kid-2: pray-standing }
+      - { at: And help somebody, kid-1: hold-wide, kid-2: hands-up }
+      - { at: Saint Elizabeth Ann, kid-1: wave, kid-2: wave, sis-t: wave, mom-t: wave }
+
+sources:
+  - { id: sh, label: "The Seton Shrine: Elizabeth Ann Seton", url: "https://setonshrine.org/elizabeth-ann-seton/" }
+  - { id: sf, label: "Franciscan Media: Saint Elizabeth Ann Seton", url: "https://www.franciscanmedia.org/saint-of-the-day/saint-elizabeth-ann-seton/" }
+  - { id: sw, label: "Wikipedia: Elizabeth Ann Seton", url: "https://en.wikipedia.org/wiki/Elizabeth_Ann_Seton" }
+  - { id: sv, label: "Vincentian Family: Places of Elizabeth Ann Seton, Saint Joseph’s Valley", url: "https://famvin.org/en/2026/01/20/places-of-elizabeth-ann-seton-18-saint-josephs-valley-emmitsburg-maryland/" }
+
+claims:
+  - says: "Born in New York in 1774; piano and horses; five children."
+    in: [lead-1]
+    quotes:
+      - { from: sh, cite: "Seeker", text: "Born in New York City in 1774" }
+      - { from: sw, cite: "Early life", text: "could play the piano, and was an accomplished horse rider" }
+      - { from: sf, cite: "Story", text: "They had five children" }
+  - says: "She helped poor widows; they sailed to Italy in 1803 for his health."
+    in: [explain-1, ship-q]
+    quotes:
+      - { from: sh, cite: "Servant", text: "she served poor widows and children" }
+      - { from: sw, cite: "Death of William Seton", text: "spending time in a warmer climate" }
+  - says: "William died in Italy; the Filicchi family."
+    in: [lead-2]
+    quotes:
+      - { from: sw, cite: "Death of William Seton", text: "William died in Livorno on December 27, 1803." }
+      - { from: sh, cite: "Seeker", text: "through the faith and friendship of the Filicchi family" }
+  - says: "She became a Catholic in 1805; At last, God is mine and I am His."
+    in: [lead-3, quote-1, communion-q]
+    quotes:
+      - { from: sh, cite: "Seeker", text: "she entered the Catholic Church in 1805" }
+      - { from: sh, cite: "Seeker", text: "God is mine and I am His." }
+  - says: "Hostility in New York; Emmitsburg in 1809; the stone house; the Sisters of Charity."
+    in: [lead-4]
+    quotes:
+      - { from: sw, cite: "Conversion", text: "the hostility in New York City towards Catholics" }
+      - { from: sh, cite: "Servant", text: "Elizabeth and her companions settled in Emmitsburg, Maryland" }
+      - { from: sv, cite: "Stone House", text: "Their first residence was a simple stone house" }
+  - says: "The first free Catholic school in the country, for girls."
+    in: [explain-2, bell-tap, explain-3, school-q]
+    quotes:
+      - { from: sw, cite: "Founder", text: "a school dedicated to the education of girls" }
+      - { from: sw, cite: "Founder", text: "It was the first free Catholic school in the country." }
+  - says: "A great deal to do."
+    in: [quote-2]
+    quotes:
+      - { from: sf, cite: "Story", text: "God has given me a great deal to do, and I have always and hope always to prefer his will to every wish of my own." }
+  - says: "She died of tuberculosis on January 4, 1821, at 46."
+    in: [lead-5]
+    quotes:
+      - { from: sw, cite: "Later life", text: "Seton suffered from tuberculosis" }
+      - { from: sw, cite: "Later life", text: "She died in Emmitsburg on January 4, 1821, at age 46." }
+  - says: "Canonized in 1975, the first American-born saint; her feast is January 4."
+    in: [heaven, goodbye]
+    quotes:
+      - { from: sf, cite: "Story", text: "the first American-born citizen to be beatified (1963) and then canonized (1975)" }
+      - { from: sf, cite: "Story", text: "the first American Catholic orphanage" }
+      - { from: sw, cite: "Feast", text: "January 4th" }
