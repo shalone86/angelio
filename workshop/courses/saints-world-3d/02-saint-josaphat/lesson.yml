@@ -14,7 +14,7 @@ kicker: Saints of the Whole World · Saint 2
 voice:
   speaker: "qwen:men-saints"
   speed: 0.95
-  respell: { Josaphat: Jossafat, omophorion: omoforion, Ivan: Eevahn }
+  respell: { Josaphat: Jossafat, omophorion: omoforion, Ivan: Eevahn, "1585": fifteen eighty five, "1623": sixteen twenty three }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     josaphat: { speaker: "qwen:saint-andrew", speed: 0.92 }
     jesus: { speaker: "qwen:jesus", speed: 0.9 }
@@ -109,7 +109,7 @@ sections:
   # 1. The spark
   - id: lead-1
     say: >-
-      Long ago, in Ukraine, there lived a little boy named Ivan. One day, his mother took him to church. She showed him an icon of Jesus on the cross. And she told him how much Jesus loves us.
+      Long ago, around the year 1585, in Ukraine, there lived a little boy named Ivan. One day, his mother took him to church. She showed him an icon of Jesus on the cross. And she told him how much Jesus loves us.
     cues:
       - { at: 0, camera: wide, card: none, mother: hands-back, ivan: stand }
       - { at: She showed him, camera: icon, mother: point }
@@ -222,10 +222,10 @@ sections:
 
   - id: explain-5
     say: >-
-      So Josaphat worked for one Church, together with the Pope. And he kept all the beautiful prayers of the East! But some people were very angry about it. One evening, a crowd came to his house. Josaphat was not afraid. He walked right out to them, and he said,
+      So Josaphat worked for one Church, together with the Pope. And he kept all the beautiful prayers of the East! But some people were very angry about it. One evening, in the year 1623, a crowd came to his house. Josaphat was not afraid. He walked right out to them, and he said,
     cues:
       - { at: 0, camera: wide, jos-b: hold-wide }
-      - { at: One evening a, holds: { stole: none }, go: night, camera: wide, help-1: { eyes: sad }, crowd-1: { walk: c1, speed: 1.9 }, crowd-2: { walk: c2, speed: 1.9 }, crowd-3: { walk: c3, speed: 1.9 }, crowd-4: { walk: c4, speed: 1.9 }, crowd-5: { walk: c5, speed: 1.9 } }
+      - { at: One evening in, holds: { stole: none }, go: night, camera: wide, help-1: { eyes: sad }, crowd-1: { walk: c1, speed: 1.9 }, crowd-2: { walk: c2, speed: 1.9 }, crowd-3: { walk: c3, speed: 1.9 }, crowd-4: { walk: c4, speed: 1.9 }, crowd-5: { walk: c5, speed: 1.9 } }
       - { at: Josaphat was not, crowd-1: { pose: arms-crossed, eyes: angry }, crowd-2: { pose: arms-crossed, eyes: angry }, crowd-4: { pose: arms-crossed, eyes: angry } }
       - { at: He walked right, camera: near, jos-n: { walk: jos-crowd, speed: 1.0 } }
 

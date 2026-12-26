@@ -19,6 +19,7 @@ voice:
     chief: { speaker: "qwen:saint-john-old", speed: 0.95 }
     cook: { speaker: "qwen:mary-magdalene", speed: 0.98 }
     jesus: { speaker: "qwen:jesus", speed: 0.95 }
+  respell: { "460": four sixty, "525": five twenty five }
 music:
   song: holy-god
   volume: 0.08
@@ -85,7 +86,7 @@ sections:
   # 1. The butter
   - id: lead-1
     say: >-
-      Long ago, in the green hills of Ireland, there lived a girl named Brigid. She worked in the dairy, and she made the butter. An old story says that she made twelve little pieces of butter, for the twelve apostles. And in the middle, she put one big piece!
+      Long ago, around the year 460, in the green hills of Ireland, there lived a girl named Brigid. She worked in the dairy, and she made the butter. An old story says that she made twelve little pieces of butter, for the twelve apostles. And in the middle, she put one big piece!
     cues:
       - { at: 0, camera: wide, card: none, brigid: hold-out, cook: hands-back }
       - { at: An old story, camera: near, brigid: stand }
@@ -189,7 +190,7 @@ sections:
   # 5. Heaven, and today
   - id: heaven
     say: >-
-      A cross! Now Saint Brigid is with Jesus in heaven. And today, families in Ireland still make crosses like hers, and they put them by the door.
+      A cross! Brigid died in the year 525. Now Saint Brigid is with Jesus in heaven. And today, families in Ireland still make crosses like hers, and they put them by the door.
     cues:
       - { at: 0, go: heaven, camera: wide, brigid-h: pray }
       - { at: And today, go: today, camera: wide, mom-t: hands-back, dad-t: hands-back, holds: { rushes: kid-1, rush-cross: kid-2 }, kid-1: hold-low, kid-2: hold-low }

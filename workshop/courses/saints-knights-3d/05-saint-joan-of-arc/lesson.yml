@@ -14,7 +14,7 @@ kicker: Knights, Friars and Queens · Saint 5
 voice:
   speaker: "qwen:women-saints"
   speed: 0.95
-  respell: { Orleans: Orlayon, Reims: Ranss }
+  respell: { Orleans: Orlayon, Reims: Ranss, "1420": fourteen twenty, "1429": fourteen twenty nine, "1431": fourteen thirty one }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     joan: { speaker: "qwen:saint-martha", speed: 0.95 }
     michael: { speaker: "qwen:saint-thomas", speed: 0.9 }
@@ -103,7 +103,7 @@ sections:
   # 1. The girl from the village
   - id: lead-1
     say: >-
-      Long ago, in a little village in France, there lived a girl named Joan. She could not read or write. But she was very good at sewing and spinning! She loved to pray, and she loved to help the poor.
+      Long ago, around the year 1420, in a little village in France, there lived a girl named Joan. She could not read or write. But she was very good at sewing and spinning! She loved to pray, and she loved to help the poor.
     cues:
       - { at: 0, camera: wide, card: none, mother: hands-back, father: hands-back }
       - { at: But she was, camera: near, joan-v: hold-low }
@@ -190,10 +190,10 @@ sections:
   # 4. The banner
   - id: lead-4
     say: >-
-      He hid with his people! The king believed her. The English army was all around a city named Orleans. So Joan put on shining armor, and she rode there with her soldiers. She told them all to pray. And she carried a big white banner. She put two holy names on it!
+      He hid with his people! The king believed her. The English army was all around a city named Orleans. So, in the year 1429, Joan put on shining armor, and she rode there with her soldiers. She told them all to pray. And she carried a big white banner. She put two holy names on it!
     cues:
       - { at: 0, go: hall, camera: wide, joan-c: stand, king-c: stand }
-      - { at: So Joan put, go: city, camera: wide, kn-1: hands-back, kn-3: hands-back, kn-6: hands-back }
+      - { at: Joan put on, go: city, camera: wide, kn-1: hands-back, kn-3: hands-back, kn-6: hands-back }
       - { at: She told them, camera: near, joan-o: pray-standing, kn-1: pray-standing, kn-2: pray-standing, kn-3: pray-standing, kn-4: pray-standing, kn-5: pray-standing, kn-6: pray-standing }
       - { at: And she carried, camera: wide, joan-o: hold-wide, kn-1: stand, kn-2: stand, kn-3: stand, kn-4: stand, kn-5: stand, kn-6: stand }
 
@@ -244,7 +244,7 @@ sections:
 
   - id: explain-5
     say: >-
-      Joan was only nineteen when they put her to death by fire. A priest held up a cross in front of her. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!
+      In the year 1431, when Joan was only nineteen, they put her to death by fire. A priest held up a cross in front of her. She looked at Jesus, and she said his holy Name, again and again. Years later, the Church looked at it all again, very carefully. And the Church said, Joan was good and true!
     cues:
       - { at: 0, camera: wide, friar: { walk: friar, speed: 2.2 } }
       - { at: A priest held, camera: near, holds: { cross: friar }, friar: hold-out }

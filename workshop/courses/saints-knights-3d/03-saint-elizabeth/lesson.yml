@@ -17,6 +17,7 @@ voice:
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     elizabeth: { speaker: "qwen:mary-magdalene", speed: 0.95 }
     ludwig: { speaker: "qwen:saint-james", speed: 1.0 }
+  respell: { "1210": twelve ten, "1227": twelve twenty seven }
 music:
   song: holy-god
   volume: 0.08
@@ -91,7 +92,7 @@ sections:
   # 1. The little princess
   - id: lead-1
     say: >-
-      Long ago, there was a little princess named Elizabeth. Her father was the king of Hungary. When she was only four years old, Elizabeth went on a long, long trip, with knights to keep her safe. She came to live in a great castle, far away from her home. One day, when she grew up, she would marry the prince who lived there. His name was Ludwig. And he became her very good friend.
+      Long ago, around the year 1210, there was a little princess named Elizabeth. Her father was the king of Hungary. When she was only four years old, Elizabeth went on a long, long trip, with knights to keep her safe. She came to live in a great castle, far away in another land. One day, when she grew up, she would marry the prince who lived there. His name was Ludwig. And he became her very good friend.
     cues:
       - { at: 0, camera: wide, card: none, nurse: hands-back, knight-1: hands-back, knight-2: hands-back }
       - { at: When she was, camera: near, eliz-c: hold-wide }
@@ -200,7 +201,7 @@ sections:
   # 4. The hospital
   - id: lead-4
     say: >-
-      Then a very sad thing happened. Ludwig went on a long journey, and he got sick, and he died. Elizabeth cried and cried. But she still trusted God. She put on a plain gray dress. And she built a hospital, for people who were sick and poor! She fed them, and she washed them. She even did the jobs that nobody else wanted to do. She did it all for Jesus.
+      Then a very sad thing happened. In the year 1227, Ludwig went on a long journey, and he got sick, and he died. Elizabeth cried and cried. But she still trusted God. She put on a plain gray dress. And she built a hospital, for people who were sick and poor! She fed them, and she washed them. She even did the jobs that nobody else wanted to do. She did it all for Jesus.
     cues:
       - { at: 0, go: hospital, camera: wide, eliz-h2: { pose: hands-back, eyes: sad }, helper-1: hands-back, gran-1: hands-back }
       - { at: But she still, camera: near, eliz-h2: { pose: pray-standing, eyes: normal } }

@@ -14,7 +14,7 @@ kicker: Knights, Friars and Queens · Saint 1
 voice:
   speaker: "qwen:women-saints"
   speed: 0.95
-  respell: { Assisi: Asseezee }
+  respell: { Assisi: Uhseesee, "1200": twelve hundred, "1212": twelve twelve }
   cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
     clare: { speaker: "qwen:saint-martha", speed: 0.95 }
 music:
@@ -97,7 +97,7 @@ sections:
   # 1. The girl from the big house
   - id: lead-1
     say: >-
-      Long ago, in a town called Assisi, there lived a girl named Clare. Her family was rich. She lived in a big house, and she wore beautiful dresses! But more than anything, Clare loved God. One day, she heard a poor man talk about Jesus. His name was Francis. He had given away everything he had. And he was so full of joy! Clare wanted to follow Jesus like that, too.
+      Long ago, around the year 1200, in a town called Assisi, there lived a girl named Clare. Her family was rich. She lived in a big house, and she wore beautiful dresses! But more than anything, Clare loved God. One day, she heard a poor man talk about Jesus. His name was Francis. He had given away everything he had. And he was so full of joy! Clare wanted to follow Jesus like that, too.
     cues:
       - { at: 0, camera: wide, card: none, clare: stand, t-1: hands-back, t-2: hands-back }
       - { at: But more than, camera: near, clare: pray-standing }
@@ -119,7 +119,7 @@ sections:
   # 2. The night of Palm Sunday
   - id: lead-2
     say: >-
-      Francis! When Clare was eighteen years old, she made a big choice. On the night of Palm Sunday, she left her fine house, and she went to a little church in the woods. Francis and his brothers were waiting for her, with bright torches in their hands. Francis cut off her long hair. And Clare gave up her beautiful dress, and put on a plain, rough one. Now her whole life was for Jesus!
+      Francis! In the year 1212, when Clare was eighteen years old, she made a big choice. On the night of Palm Sunday, she left her fine house, and she went to a little church in the woods. Francis and his brothers were waiting for her, with bright torches in their hands. Francis cut off her long hair. And Clare gave up her beautiful dress, and put on a plain, rough one. Now her whole life was for Jesus!
     cues:
       - { at: 0, go: woods, camera: wide, holds: { torch: friar-1, torch-2: friar-2 }, friar-1: hold-out, friar-2: hold-out, francis-w: hands-back }
       - { at: On the night, clare-r: { walk: clare, speed: 0.75 } }
