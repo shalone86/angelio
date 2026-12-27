@@ -21,6 +21,7 @@
 .ls-muted { color: var(--muted); font-size: .9rem; }
 .ls-line { font-size: 1.12rem; line-height: 1.5; }
 .ls-line.has-chords { padding-top: 1.15em; }
+.ls-who { font-weight: 600; font-size: .78rem; }
 .ls-ch { position: relative; display: inline-block; width: 0; }
 .ls-ch::before { content: attr(data-c); position: absolute; left: 0; bottom: 1.05em; font: 800 .82rem/1 "Baloo 2", sans-serif; color: #fff; background: var(--c);
   padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
