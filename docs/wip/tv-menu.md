@@ -4,7 +4,9 @@
 "waiting or skip, but you can't skip". So: this menu instead of the site, and lessons as filmed clips, like on his Roku ("very smooth").
 Both built and played with only remote keys on the Mac. **Live since Dec 27 (his yes)** with two filmed lessons: What Is the Trinity? and
 What Is Christmas?. The Fire TV app shows it by itself: no new upload to Amazon. The regular site is as it was.
-**Next step:** he tries it on his Fire TV. If the filmed two are smooth: film and send the other 126 (his yes first).
+He tried it: the clips "play smoothly", but there are "flashes of black or another screen when I select answers". The empty video showed between two clips:
+10 of 14 clips were uncovered before they had drawn. Fixed (now 0 of 14; `try.mjs --only=clips` checks it), **not live yet**, and only his TV can show it's gone.
+**Next step:** his yes to put the fix live; he tries it; then film and send the other 126 (his yes first).
 
 | Measured on a processor slowed 6 times | The site in the app | This menu |
 |---|---|---|
