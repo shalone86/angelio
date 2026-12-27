@@ -160,7 +160,7 @@ function openLesson(l) {
 }
 function ended(l, d) {
   if ($("stage").querySelector(".end")) return;
-  const party = tv.courses.map((c) => c.items.at(-1) === l.id && partyAt(tv, c.id)).find(Boolean), next = lessonAfter(tv, l.id, watched) ?? party, n = Math.max(0, d.total | 0), right = Math.min(n, d.right | 0), words = n ? `You got ${right} of ${n} right the first time.` : "You watched it all!";
+  const party = tv.courses.map((c) => c.items.slice(-1)[0] === l.id && partyAt(tv, c.id)).find(Boolean), next = lessonAfter(tv, l.id, watched) ?? party, n = Math.max(0, d.total | 0), right = Math.min(n, d.right | 0), words = n ? `You got ${right} of ${n} right the first time.` : "You watched it all!";
   const box = document.createElement("div"); box.className = "end";
   box.innerHTML = `<div>${next ? `<img alt="" src="${esc(next.poster)}">` : ""}<h1>You did it!</h1><p>${words}</p><div class="btns">${next ? `<span class="btn">${next.kind ? "🎉" : "▶"} Next: ${esc(next.title)}</span>` : ""}<span class="btn">↺ Again</span><span class="btn">All lessons</span></div></div>`;
   $("stage").append(box); focus(); view = "end"; const shut = () => { view = "stage"; close(); };

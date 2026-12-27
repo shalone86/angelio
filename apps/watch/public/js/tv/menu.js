@@ -29,7 +29,7 @@ export function tvLibrary(lib) {
 /** The dance party at the end of a course's row, or null: { kind: "party", id, title, poster, src }. On a TV every party is open from the start and at its
  *  biggest (his word, Dec 27, 2026: "just have it all unlocked"). Two groups of saints share one: it stands after the second. */
 export function partyAt(tv, courseId) {
-  const here = (g) => tv.courses.some((c) => c.id === g), sec = SECTIONS.find((s) => s.groups.filter(here).at(-1) === courseId), id = sec?.id ?? courseId;
+  const here = (g) => tv.courses.some((c) => c.id === g), sec = SECTIONS.find((s) => s.groups.filter(here).slice(-1)[0] === courseId), id = sec?.id ?? courseId;
   if (!Object.prototype.hasOwnProperty.call(PARTIES, id)) return null;
   const p = PARTIES[id], n = (sec?.groups ?? [courseId]).reduce((k, g) => k + (tv.courses.find((c) => c.id === g)?.items.length ?? 0), 0);
   return n >= (p.lessons ?? 1) ? { kind: "party", id, title: p.title, poster: partyPicture(id), src: `${partyFile(id)}&party=3` } : null;
@@ -79,6 +79,6 @@ export const popsUp = (season, today, shown) => !!season && today !== shown;
 /** The search: lessons only, best first. Nothing typed: nothing. */
 export const findLessons = (tv, text, most = 30) => search({ ...tv, albums: [], songs: [] }, text, 300).filter((r) => r.kind === "lesson").slice(0, most).map((r) => r.item);
 /** Words to pick instead of typing, each with something to find. */
-export const IDEAS = ["Jesus", "Mary", "Christmas", "Angels", "Mass", "Prayer", "Easter"];
+export const IDEAS = ["Jesus", "Virgin Mary", "Christmas", "Angels", "Mass", "Prayer", "Easter"];
 /** The letters on the screen, six to a line. */
 export const KEYS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "Space", "⌫"];
