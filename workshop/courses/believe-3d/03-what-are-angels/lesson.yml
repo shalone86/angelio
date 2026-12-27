@@ -164,14 +164,14 @@ sections:
       - { at: The angels closest, camera: wide }
 
   - id: sing
-    say: What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?
+    say: What do the angels sing to God? Is it happy birthday? Is it row, row, row your boat? Or is it holy, holy, holy?
     ask:
       choose:
         - { text: Happy birthday, say: Happy birthday }
         - { text: "Row, row, row your boat", say: "row, row, row your boat" }
         - { text: "Holy, holy, holy", say: "Holy, holy, holy" }
       answer: 3
-      recap: { say: "What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?", q: "What do the angels sing to God?" }
+      recap: { say: "What do the angels sing to God? Is it happy birthday? Is it row, row, row your boat? Or is it holy, holy, holy?", q: "What do the angels sing to God?" }
     cues: []
 
   # 4. Some angels said no; Michael stayed faithful

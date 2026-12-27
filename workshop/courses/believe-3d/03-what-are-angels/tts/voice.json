@@ -1428,198 +1428,258 @@
    "dur": 14.78
   },
   "sing": {
-   "text": "What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?",
-   "key": "qwen:own-f|1.0|What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?",
+   "text": "What do the angels sing to God? Is it happy birthday? Is it row, row, row your boat? Or is it holy, holy, holy?",
+   "key": "qwen:own-f|1.0|What do the angels sing to God? Is it happy birthday? Is it row, row, row your boat? Or is it holy, holy, holy?",
    "words": [
     [
-     0.394,
-     0.618,
+     0.379,
+     0.587,
      "What"
     ],
     [
-     0.633,
-     0.795,
+     0.6,
+     0.751,
      "do"
     ],
     [
-     0.805,
-     0.967,
+     0.76,
+     0.91,
      "the"
     ],
     [
-     0.977,
-     1.513,
+     0.92,
+     1.416,
      "angels"
     ],
     [
-     1.547,
-     1.771,
+     1.448,
+     1.656,
      "sing"
     ],
     [
-     1.785,
-     1.947,
+     1.669,
+     1.819,
      "to"
     ],
     [
-     1.957,
-     2.181,
+     1.829,
+     2.037,
      "God?"
     ],
     [
-     2.681,
-     2.983,
-     "Happy"
+     2.679,
+     2.841,
+     "Is"
     ],
     [
-     3.002,
-     3.435,
-     "birthday."
+     2.852,
+     3.014,
+     "it"
     ],
     [
-     3.792,
-     4.127,
-     "Row,"
+     3.024,
+     3.311,
+     "happy"
     ],
     [
-     4.149,
-     4.484,
+     3.329,
+     3.741,
+     "birthday?"
+    ],
+    [
+     4.205,
+     4.351,
+     "Is"
+    ],
+    [
+     4.361,
+     4.507,
+     "it"
+    ],
+    [
+     4.517,
+     4.719,
      "row,"
     ],
     [
-     4.505,
-     4.84,
+     4.732,
+     4.935,
+     "row,"
+    ],
+    [
+     4.948,
+     5.151,
      "row"
     ],
     [
-     4.861,
-     5.196,
+     5.164,
+     5.366,
      "your"
     ],
     [
-     5.217,
-     5.645,
-     "boat."
+     5.379,
+     5.638,
+     "boat?"
     ],
     [
-     5.89,
-     6.025,
+     6.026,
+     6.087,
      "Or"
     ],
     [
-     6.033,
-     6.323,
+     6.091,
+     6.152,
+     "is"
+    ],
+    [
+     6.156,
+     6.217,
+     "it"
+    ],
+    [
+     6.221,
+     6.353,
      "holy,"
     ],
     [
-     6.562,
-     6.931,
+     6.52,
+     6.823,
      "holy,"
     ],
     [
-     7.06,
-     7.234,
+     6.958,
+     7.513,
      "holy?"
     ]
    ],
-   "dur": 7.26
+   "dur": 7.82
   },
   "sing-recap": {
-   "text": "What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?",
-   "key": "qwen:own-f|1.0|What do the angels sing to God? Happy birthday. Row, row, row your boat. Or holy, holy, holy?",
+   "text": "What do the angels sing to God? Is it happy birthday? Is it row, row, row your boat? Or is it holy, holy, holy?",
+   "key": "qwen:own-f|1.0|What do the angels sing to God? Is it happy birthday? Is it row, row, row your boat? Or is it holy, holy, holy?",
    "words": [
     [
-     0.394,
-     0.618,
+     0.379,
+     0.587,
      "What"
     ],
     [
-     0.633,
-     0.795,
+     0.6,
+     0.751,
      "do"
     ],
     [
-     0.805,
-     0.967,
+     0.76,
+     0.91,
      "the"
     ],
     [
-     0.977,
-     1.513,
+     0.92,
+     1.416,
      "angels"
     ],
     [
-     1.547,
-     1.771,
+     1.448,
+     1.656,
      "sing"
     ],
     [
-     1.785,
-     1.947,
+     1.669,
+     1.819,
      "to"
     ],
     [
-     1.957,
-     2.181,
+     1.829,
+     2.037,
      "God?"
     ],
     [
-     2.681,
-     2.983,
-     "Happy"
+     2.679,
+     2.841,
+     "Is"
     ],
     [
-     3.002,
-     3.435,
-     "birthday."
+     2.852,
+     3.014,
+     "it"
     ],
     [
-     3.792,
-     4.127,
-     "Row,"
+     3.024,
+     3.311,
+     "happy"
     ],
     [
-     4.149,
-     4.484,
+     3.329,
+     3.741,
+     "birthday?"
+    ],
+    [
+     4.205,
+     4.351,
+     "Is"
+    ],
+    [
+     4.361,
+     4.507,
+     "it"
+    ],
+    [
+     4.517,
+     4.719,
      "row,"
     ],
     [
-     4.505,
-     4.84,
+     4.732,
+     4.935,
+     "row,"
+    ],
+    [
+     4.948,
+     5.151,
      "row"
     ],
     [
-     4.861,
-     5.196,
+     5.164,
+     5.366,
      "your"
     ],
     [
-     5.217,
-     5.645,
-     "boat."
+     5.379,
+     5.638,
+     "boat?"
     ],
     [
-     5.89,
-     6.025,
+     6.026,
+     6.087,
      "Or"
     ],
     [
-     6.033,
-     6.323,
+     6.091,
+     6.152,
+     "is"
+    ],
+    [
+     6.156,
+     6.217,
+     "it"
+    ],
+    [
+     6.221,
+     6.353,
      "holy,"
     ],
     [
-     6.562,
-     6.931,
+     6.52,
+     6.823,
      "holy,"
     ],
     [
-     7.06,
-     7.234,
+     6.958,
+     7.513,
      "holy?"
     ]
    ],
-   "dur": 7.26
+   "dur": 7.82
   },
   "lead-4": {
    "text": "Holy, holy, holy! Now, God made every angel good. But long ago, some angels chose to turn away from God. The Catechism says",
@@ -2281,217 +2341,217 @@
    "key": "qwen:own-f|1.0|This is your guardian angel. Your angel stays beside you all day and all night, watches over you, and prays for you. You can talk to your guardian angel any time. Angel of God, my guardian dear, be at my side today!",
    "words": [
     [
-     0.215,
-     0.427,
+     0.371,
+     0.575,
      "This"
     ],
     [
-     0.44,
-     0.594,
+     0.588,
+     0.735,
      "is"
     ],
     [
-     0.603,
-     0.816,
+     0.744,
+     0.948,
      "your"
     ],
     [
-     0.829,
-     1.277,
+     0.961,
+     1.391,
      "guardian"
     ],
     [
-     1.305,
-     1.753,
+     1.419,
+     1.849,
      "angel."
     ],
     [
-     2.499,
-     2.751,
+     2.682,
+     2.914,
      "Your"
     ],
     [
-     2.767,
-     3.3,
+     2.929,
+     3.419,
      "angel"
     ],
     [
-     3.334,
-     3.726,
+     3.45,
+     3.811,
      "stays"
     ],
     [
-     3.751,
-     4.213,
+     3.834,
+     4.259,
      "beside"
     ],
     [
-     4.243,
-     4.425,
+     4.286,
+     4.453,
      "you"
     ],
     [
-     4.437,
-     4.619,
+     4.464,
+     4.631,
      "all"
     ],
     [
-     4.631,
-     4.883,
+     4.642,
+     4.874,
      "day"
     ],
     [
-     4.899,
-     5.151,
+     4.889,
+     5.121,
      "and"
     ],
     [
-     5.167,
-     5.35,
+     5.135,
+     5.303,
      "all"
     ],
     [
-     5.361,
-     5.684,
+     5.314,
+     5.61,
      "night,"
     ],
     [
-     5.704,
-     6.167,
+     5.629,
+     6.054,
      "watches"
     ],
     [
-     6.196,
-     6.518,
+     6.081,
+     6.377,
      "over"
     ],
     [
-     6.539,
-     6.721,
+     6.396,
+     6.564,
      "you,"
     ],
     [
-     6.733,
-     6.985,
+     6.574,
+     6.806,
      "and"
     ],
     [
-     7.001,
-     7.394,
+     6.821,
+     7.182,
      "prays"
     ],
     [
-     7.419,
-     7.671,
+     7.205,
+     7.437,
      "for"
     ],
     [
-     7.687,
-     7.869,
+     7.451,
+     7.619,
      "you."
     ],
     [
-     8.596,
-     8.747,
+     8.489,
+     8.641,
      "You"
     ],
     [
-     8.756,
-     8.965,
+     8.651,
+     8.863,
      "can"
     ],
     [
-     8.978,
-     9.187,
+     8.876,
+     9.087,
      "talk"
     ],
     [
-     9.2,
-     9.351,
+     9.101,
+     9.254,
      "to"
     ],
     [
-     9.361,
-     9.57,
+     9.263,
+     9.475,
      "your"
     ],
     [
-     9.583,
-     10.024,
+     9.488,
+     9.934,
      "guardian"
     ],
     [
-     10.052,
-     10.492,
+     9.963,
+     10.409,
      "angel"
     ],
     [
-     10.521,
-     10.729,
+     10.438,
+     10.649,
      "any"
     ],
     [
-     10.743,
-     11.009,
+     10.663,
+     10.933,
      "time."
     ],
     [
-     11.578,
-     12.195,
+     11.635,
+     11.879,
      "Angel"
     ],
     [
-     12.235,
-     12.446,
+     11.894,
+     11.978,
      "of"
     ],
     [
-     12.459,
-     12.752,
+     11.983,
+     12.099,
      "God,"
     ],
     [
-     12.917,
-     13.139,
+     12.217,
+     12.563,
      "my"
     ],
     [
-     13.153,
-     13.621,
+     12.585,
+     13.315,
      "guardian"
     ],
     [
-     13.651,
-     13.873,
+     13.362,
+     13.708,
      "dear,"
     ],
     [
-     14.211,
-     14.351,
+     13.832,
+     13.966,
      "be"
     ],
     [
-     14.36,
-     14.5,
+     13.975,
+     14.109,
      "at"
     ],
     [
-     14.509,
-     14.702,
+     14.118,
+     14.304,
      "my"
     ],
     [
-     14.715,
-     14.962,
+     14.316,
+     14.554,
      "side"
     ],
     [
-     14.978,
-     15.279,
+     14.57,
+     14.859,
      "today!"
     ]
    ],
-   "dur": 15.42
+   "dur": 15.1
   },
   "teach": {
    "text": "Now you're the teacher! Your class wants to know about angels. Which sentence goes on the board? Angels are spirits who serve God. Angels are people who died. Or angels are little gods?",

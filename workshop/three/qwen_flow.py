@@ -64,6 +64,10 @@ def flaws(a, sr, at, sents):
             while j < len(q) and q[j]: j += 1
             gaps += j - i >= 14; i = max(j, i + 1)
         if gaps > len(re.findall(r"[,;:\u2014\u2013\u2026.!?](?=\W*\s)", s)): bad.append(f"odd pause: {s}")
+    # the last word stops dead ("Or holy, holy, ho-", his note, Dec 27): in every line he called good the sound goes on 0.13 s or more past its last strong moment
+    live = np.nonzero(np.abs(a) > 0.002)[0]; e = live[-1] + 1 if len(live) else 0; k = sr // 100
+    fall = np.array([np.sqrt((a[i:i + k] ** 2).mean()) for i in range(0, e - k, k)]); strong = np.nonzero(fall > 0.2 * np.percentile(fall, 95))[0] if len(fall) else []
+    if len(strong) and (len(fall) - strong[-1]) * 0.01 < 0.1: bad.append(f"stops dead: {sents[-1]}")
     return bad
 
 

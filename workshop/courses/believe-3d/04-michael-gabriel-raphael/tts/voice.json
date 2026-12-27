@@ -130,242 +130,242 @@
   },
   "quote-1": {
    "text": "Holy Scripture refers to some of them by name ... Michael ... Raphael ... Gabriel.",
-   "key": "qwen:own-f|0.9|Holy Scripture refers to some of them by name ... Michael ... Raphael ... Gabriel.|{\"Raphael\": \"Rah-fah-el\"}",
+   "key": "qwen:own-f|0.9|Holy Scripture refers to some of them by name ... Michael ... Raphael ... Gabriel.|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
-     0.456,
-     0.809,
+     0.378,
+     0.735,
      "Holy"
     ],
     [
-     0.832,
-     1.374,
+     0.758,
+     1.308,
      "Scripture"
     ],
     [
-     1.408,
-     1.761,
+     1.343,
+     1.7,
      "refers"
     ],
     [
-     1.784,
-     1.947,
+     1.723,
+     1.889,
      "to"
     ],
     [
-     1.958,
-     2.185,
+     1.9,
+     2.13,
      "some"
     ],
     [
-     2.199,
-     2.363,
+     2.144,
+     2.311,
      "of"
     ],
     [
-     2.373,
-     2.6,
+     2.321,
+     2.551,
      "them"
     ],
     [
-     2.615,
-     2.842,
+     2.566,
+     2.796,
      "by"
     ],
     [
-     2.856,
-     3.146,
+     2.81,
+     3.104,
      "name"
     ],
     [
-     3.164,
-     3.265,
+     3.123,
+     3.225,
      "..."
     ],
     [
-     4.037,
-     4.429,
+     3.923,
+     4.373,
      "Michael"
     ],
     [
-     4.454,
-     4.549,
+     4.402,
+     4.511,
      "..."
     ],
     [
-     5.038,
-     5.673,
+     4.853,
+     5.539,
      "Raphael"
     ],
     [
-     5.714,
-     5.847,
+     5.583,
+     5.727,
      "..."
     ],
     [
-     6.203,
-     6.6,
+     6.417,
+     6.81,
      "Gabriel."
     ]
    ],
-   "dur": 7.384
+   "dur": 7.618
   },
   "explain-1": {
    "text": "Michael, Gabriel, and Raphael. We call them archangels. That means they are leaders among the angels, and God gives them very big jobs. Let's meet them, one at a time!",
-   "key": "qwen:own-f|1.0|Michael, Gabriel, and Raphael. We call them archangels. That means they are leaders among the angels, and God gives them very big jobs. Let's meet them, one at a time!|{\"Raphael\": \"Rah-fah-el\"}",
+   "key": "qwen:own-f|1.0|Michael, Gabriel, and Raphael. We call them archangels. That means they are leaders among the angels, and God gives them very big jobs. Let's meet them, one at a time!|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
-     0.458,
-     0.941,
+     0.361,
+     1.466,
      "Michael,"
     ],
     [
-     1.138,
-     1.593,
+     1.698,
+     2.039,
      "Gabriel,"
     ],
     [
-     1.74,
-     2.029,
+     2.163,
+     2.273,
      "and"
     ],
     [
-     2.048,
-     2.658,
+     2.28,
+     2.513,
      "Raphael."
     ],
     [
-     3.177,
-     3.298,
+     3.118,
+     3.282,
      "We"
     ],
     [
-     3.306,
-     3.474,
+     3.293,
+     3.52,
      "call"
     ],
     [
-     3.484,
-     3.652,
+     3.534,
+     3.761,
      "them"
     ],
     [
-     3.663,
-     4.251,
+     3.776,
+     4.57,
      "archangels."
     ],
     [
-     5.022,
-     5.243,
+     4.881,
+     5.093,
      "That"
     ],
     [
-     5.257,
-     5.539,
+     5.107,
+     5.378,
      "means"
     ],
     [
-     5.557,
-     5.778,
+     5.395,
+     5.607,
      "they"
     ],
     [
-     5.792,
-     5.952,
+     5.62,
+     5.774,
      "are"
     ],
     [
-     5.962,
-     6.305,
+     5.783,
+     6.113,
      "leaders"
     ],
     [
-     6.327,
-     6.609,
+     6.134,
+     6.405,
      "among"
     ],
     [
-     6.628,
-     6.787,
+     6.422,
+     6.576,
      "the"
     ],
     [
-     6.797,
-     7.325,
+     6.585,
+     7.092,
      "angels,"
     ],
     [
-     7.749,
-     7.96,
+     7.512,
+     7.751,
      "and"
     ],
     [
-     7.973,
-     8.185,
+     7.766,
+     8.005,
      "God"
     ],
     [
-     8.198,
-     8.468,
+     8.02,
+     8.325,
      "gives"
     ],
     [
-     8.486,
-     8.697,
+     8.345,
+     8.584,
      "them"
     ],
     [
-     8.71,
-     8.981,
+     8.599,
+     8.904,
      "very"
     ],
     [
-     8.998,
-     9.209,
+     8.924,
+     9.162,
      "big"
     ],
     [
-     9.223,
-     9.551,
+     9.178,
+     9.549,
      "jobs."
     ],
     [
-     10.364,
-     10.603,
+     10.32,
+     10.609,
      "Let's"
     ],
     [
-     10.618,
-     10.805,
+     10.627,
+     10.853,
      "meet"
     ],
     [
-     10.817,
-     11.003,
+     10.868,
+     11.094,
      "them,"
     ],
     [
-     11.015,
-     11.202,
+     11.356,
+     11.583,
      "one"
     ],
     [
-     11.214,
-     11.348,
+     11.598,
+     11.762,
      "at"
     ],
     [
-     11.357,
-     11.492,
+     11.772,
+     11.936,
      "a"
     ],
     [
-     11.5,
-     11.739,
+     11.947,
+     12.237,
      "time!"
     ]
    ],
-   "dur": 12.27
+   "dur": 12.61
   },
   "lead-2": {
    "text": "First, meet Michael. The same catechism says",
@@ -1564,95 +1564,95 @@
   },
   "lead-4": {
    "text": "Bringing God's messages! And now, meet Raphael. His name means, God has healed. The Catholic Encyclopedia says",
-   "key": "qwen:own-f|1.0|Bringing God's messages! And now, meet Raphael. His name means, God has healed. The Catholic Encyclopedia says|{\"Raphael\": \"Rah-fah-el\"}",
+   "key": "qwen:own-f|1.0|Bringing God's messages! And now, meet Raphael. His name means, God has healed. The Catholic Encyclopedia says|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
-     0.499,
-     0.888,
+     0.303,
+     0.903,
      "Bringing"
     ],
     [
-     0.913,
-     1.184,
+     0.941,
+     1.359,
      "God's"
     ],
     [
-     1.201,
-     1.708,
+     1.386,
+     2.168,
      "messages!"
     ],
     [
-     2.038,
-     2.303,
+     2.567,
+     2.706,
      "And"
     ],
     [
-     2.32,
-     2.585,
+     2.715,
+     2.855,
      "now,"
     ],
     [
-     2.891,
-     3.254,
+     2.864,
+     3.004,
      "meet"
     ],
     [
-     3.277,
-     4.043,
+     3.013,
+     3.309,
      "Raphael."
     ],
     [
-     4.492,
-     4.697,
+     4.116,
+     4.378,
      "His"
     ],
     [
-     4.71,
-     4.972,
+     4.395,
+     4.73,
      "name"
     ],
     [
-     4.989,
-     5.252,
+     4.751,
+     5.087,
      "means,"
     ],
     [
-     5.423,
-     5.676,
+     5.502,
+     5.765,
      "God"
     ],
     [
-     5.692,
-     5.945,
+     5.782,
+     6.045,
      "has"
     ],
     [
-     5.961,
-     6.284,
+     6.062,
+     6.399,
      "healed."
     ],
     [
-     6.895,
-     7.03,
+     7.207,
+     7.353,
      "The"
     ],
     [
-     7.039,
-     7.382,
+     7.362,
+     7.734,
      "Catholic"
     ],
     [
-     7.404,
-     8.163,
+     7.758,
+     8.579,
      "Encyclopedia"
     ],
     [
-     8.212,
-     8.399,
+     8.632,
+     8.834,
      "says"
     ]
    ],
-   "dur": 8.73
+   "dur": 9.25
   },
   "quote-4": {
    "text": "He was sent by the Lord to heal him of his blindness.",
@@ -1723,7 +1723,7 @@
   },
   "explain-4": {
    "text": "A young man named Tobias had to go on a long trip. A friendly traveler walked with him and kept him safe the whole way. Tobias thought he was just a man. When they came home, the traveler helped to heal Tobias's father, who was blind. Then he told them his secret. I am the angel Raphael! Raphael reminds us that God takes care of us when we travel, and when we are sick.",
-   "key": "qwen:own-f|1.0|A young man named Tobias had to go on a long trip. A friendly traveler walked with him and kept him safe the whole way. Tobias thought he was just a man. When they came home, the traveler helped to heal Tobias's father, who was blind. Then he told them his secret. I am the angel Raphael! Raphael reminds us that God takes care of us when we travel, and when we are sick.|{\"Raphael\": \"Rah-fah-el\"}",
+   "key": "qwen:own-f|1.0|A young man named Tobias had to go on a long trip. A friendly traveler walked with him and kept him safe the whole way. Tobias thought he was just a man. When they came home, the traveler helped to heal Tobias's father, who was blind. Then he told them his secret. I am the angel Raphael! Raphael reminds us that God takes care of us when we travel, and when we are sick.|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
      0.36,
@@ -1886,680 +1886,680 @@
      "man."
     ],
     [
-     9.684,
-     10.05,
+     9.746,
+     9.987,
      "When"
     ],
     [
-     10.073,
-     10.439,
+     10.002,
+     10.243,
      "they"
     ],
     [
-     10.463,
-     10.93,
+     10.258,
+     10.566,
      "came"
     ],
     [
-     10.96,
-     11.427,
+     10.585,
+     10.893,
      "home,"
     ],
     [
-     11.585,
-     11.697,
+     10.913,
+     11.086,
      "the"
     ],
     [
-     11.704,
-     12.031,
+     11.097,
+     11.606,
      "traveler"
     ],
     [
-     12.052,
-     12.294,
+     11.638,
+     12.012,
      "helped"
     ],
     [
-     12.309,
-     12.421,
+     12.036,
+     12.21,
      "to"
     ],
     [
-     12.428,
-     12.583,
+     12.221,
+     12.462,
      "heal"
     ],
     [
-     12.593,
-     13.007,
+     12.477,
+     13.119,
      "Tobias's"
     ],
     [
-     13.033,
-     13.231,
+     13.16,
+     13.467,
      "father,"
     ],
     [
-     13.643,
-     13.783,
+     13.487,
+     13.661,
      "who"
     ],
     [
-     13.792,
-     13.985,
+     13.672,
+     13.913,
      "was"
     ],
     [
-     13.998,
-     14.353,
+     13.928,
+     14.369,
      "blind."
     ],
     [
-     15.256,
-     15.453,
+     15.082,
+     15.282,
      "Then"
     ],
     [
-     15.465,
-     15.607,
+     15.295,
+     15.44,
      "he"
     ],
     [
-     15.616,
-     15.922,
+     15.449,
+     15.76,
      "told"
     ],
     [
-     15.942,
-     16.138,
+     15.78,
+     15.98,
      "them"
     ],
     [
-     16.151,
-     16.348,
+     15.993,
+     16.193,
      "his"
     ],
     [
-     16.36,
-     16.721,
+     16.205,
+     16.572,
      "secret."
     ],
     [
-     17.504,
-     17.707,
+     17.314,
+     17.477,
      "I"
     ],
     [
-     17.72,
-     17.924,
+     17.488,
+     17.651,
      "am"
     ],
     [
-     17.937,
-     18.14,
+     17.661,
+     17.824,
      "the"
     ],
     [
-     18.153,
-     18.748,
+     17.834,
+     18.31,
      "angel"
     ],
     [
-     18.786,
-     19.381,
+     18.341,
+     18.817,
      "Raphael!"
     ],
     [
-     20.087,
-     20.544,
+     19.566,
+     20.034,
      "Raphael"
     ],
     [
-     20.573,
-     21.089,
+     20.063,
+     20.593,
      "reminds"
     ],
     [
-     21.122,
-     21.279,
+     20.627,
+     20.787,
      "us"
     ],
     [
-     21.289,
-     21.505,
+     20.797,
+     21.019,
      "that"
     ],
     [
-     21.519,
-     21.735,
+     21.033,
+     21.254,
      "God"
     ],
     [
-     21.749,
-     22.085,
+     21.268,
+     21.613,
      "takes"
     ],
     [
-     22.107,
-     22.323,
+     21.635,
+     21.857,
      "care"
     ],
     [
-     22.337,
-     22.493,
+     21.871,
+     22.031,
      "of"
     ],
     [
-     22.503,
-     22.659,
+     22.041,
+     22.201,
      "us"
     ],
     [
-     22.669,
-     22.885,
+     22.212,
+     22.433,
      "when"
     ],
     [
-     22.899,
-     23.055,
+     22.447,
+     22.607,
      "we"
     ],
     [
-     23.065,
-     23.462,
+     22.618,
+     23.024,
      "travel,"
     ],
     [
-     23.923,
-     24.117,
+     23.429,
+     23.671,
      "and"
     ],
     [
-     24.129,
-     24.323,
+     23.687,
+     23.93,
      "when"
     ],
     [
-     24.335,
-     24.476,
+     23.945,
+     24.12,
      "we"
     ],
     [
-     24.485,
-     24.625,
+     24.132,
+     24.307,
      "are"
     ],
     [
-     24.634,
-     24.827,
+     24.318,
+     24.561,
      "sick."
     ]
    ],
-   "dur": 25.25
+   "dur": 24.69
   },
   "who": {
    "text": "Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?",
-   "key": "qwen:own-f|1.0|Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?|{\"Raphael\": \"Rah-fah-el\"}",
+   "key": "qwen:own-f|1.0|Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
-     0.427,
-     0.594,
+     0.483,
+     0.647,
      "Who"
     ],
     [
-     0.605,
-     0.9,
+     0.657,
+     0.947,
      "walked"
     ],
     [
-     0.919,
-     1.15,
+     0.965,
+     1.192,
      "with"
     ],
     [
-     1.165,
-     1.653,
+     1.207,
+     1.685,
      "Tobias"
     ],
     [
-     1.684,
-     1.915,
+     1.716,
+     1.943,
      "and"
     ],
     [
-     1.93,
-     2.225,
+     1.957,
+     2.247,
      "kept"
     ],
     [
-     2.244,
-     2.475,
+     2.266,
+     2.492,
      "him"
     ],
     [
-     2.49,
-     2.785,
+     2.507,
+     2.797,
      "safe?"
     ],
     [
-     3.705,
-     4.258,
+     3.363,
+     3.779,
      "Michael,"
     ],
     [
-     4.294,
-     4.93,
+     3.806,
+     4.285,
      "Raphael,"
     ],
     [
-     4.971,
-     5.189,
+     4.316,
+     4.48,
      "or"
     ],
     [
-     5.203,
-     5.839,
+     4.49,
+     4.97,
      "Gabriel?"
     ]
    ],
-   "dur": 6.2
+   "dur": 5.4
   },
   "who-recap": {
    "text": "Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?",
-   "key": "qwen:own-f|1.0|Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?|{\"Raphael\": \"Rah-fah-el\"}",
+   "key": "qwen:own-f|1.0|Who walked with Tobias and kept him safe? Michael, Raphael, or Gabriel?|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
-     0.427,
-     0.594,
+     0.483,
+     0.647,
      "Who"
     ],
     [
-     0.605,
-     0.9,
+     0.657,
+     0.947,
      "walked"
     ],
     [
-     0.919,
-     1.15,
+     0.965,
+     1.192,
      "with"
     ],
     [
-     1.165,
-     1.653,
+     1.207,
+     1.685,
      "Tobias"
     ],
     [
-     1.684,
-     1.915,
+     1.716,
+     1.943,
      "and"
     ],
     [
-     1.93,
-     2.225,
+     1.957,
+     2.247,
      "kept"
     ],
     [
-     2.244,
-     2.475,
+     2.266,
+     2.492,
      "him"
     ],
     [
-     2.49,
-     2.785,
+     2.507,
+     2.797,
      "safe?"
     ],
     [
-     3.705,
-     4.258,
+     3.363,
+     3.779,
      "Michael,"
     ],
     [
-     4.294,
-     4.93,
+     3.806,
+     4.285,
      "Raphael,"
     ],
     [
-     4.971,
-     5.189,
+     4.316,
+     4.48,
      "or"
     ],
     [
-     5.203,
-     5.839,
+     4.49,
+     4.97,
      "Gabriel?"
     ]
    ],
-   "dur": 6.2
+   "dur": 5.4
   },
   "lead-5": {
    "text": "Raphael! The Church gives the archangels a feast day. In Roman Catholic churches, it is September twenty- ninth. In Eastern Catholic churches, it is November eighth.",
-   "key": "qwen:own-f|1.0|Raphael! The Church gives the archangels a feast day. In Roman Catholic churches, it is September twenty- ninth. In Eastern Catholic churches, it is November eighth.|{\"Raphael\": \"Rah-fah-el\"}",
+   "key": "qwen:own-f|1.0|Raphael! The Church gives the archangels a feast day. In Roman Catholic churches, it is September twenty- ninth. In Eastern Catholic churches, it is November eighth.|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
-     0.59,
-     1.595,
+     0.445,
+     0.983,
      "Raphael!"
     ],
     [
-     2.161,
-     2.311,
+     1.608,
+     1.758,
      "The"
     ],
     [
-     2.321,
-     2.644,
+     1.768,
+     2.093,
      "Church"
     ],
     [
-     2.665,
-     2.931,
+     2.114,
+     2.381,
      "gives"
     ],
     [
-     2.948,
-     3.098,
+     2.398,
+     2.549,
      "the"
     ],
     [
-     3.108,
-     3.836,
+     2.558,
+     3.29,
      "archangels"
     ],
     [
-     3.883,
-     4.033,
+     3.336,
+     3.487,
      "a"
     ],
     [
-     4.043,
-     4.309,
+     3.497,
+     3.764,
      "feast"
     ],
     [
-     4.326,
-     4.534,
+     3.781,
+     3.99,
      "day."
     ],
     [
-     5.161,
-     5.353,
+     4.804,
+     5.007,
      "In"
     ],
     [
-     5.365,
-     5.853,
+     5.02,
+     5.538,
      "Roman"
     ],
     [
-     5.884,
-     6.372,
+     5.571,
+     6.088,
      "Catholic"
     ],
     [
-     6.403,
-     6.966,
+     6.121,
+     6.717,
      "churches,"
     ],
     [
-     7.131,
-     7.226,
+     6.872,
+     6.956,
      "it"
     ],
     [
-     7.232,
-     7.326,
+     6.962,
+     7.046,
      "is"
     ],
     [
-     7.332,
-     7.645,
+     7.051,
+     7.331,
      "September"
     ],
     [
-     7.665,
-     7.904,
+     7.349,
+     7.563,
      "twenty-"
     ],
     [
-     7.92,
-     8.123,
+     7.577,
+     7.758,
      "ninth."
     ],
     [
-     8.913,
-     9.133,
+     8.455,
+     8.596,
      "In"
     ],
     [
-     9.147,
-     9.621,
+     8.605,
+     8.908,
      "Eastern"
     ],
     [
-     9.651,
-     10.209,
+     8.927,
+     9.284,
      "Catholic"
     ],
     [
-     10.245,
-     10.888,
+     9.307,
+     9.718,
      "churches,"
     ],
     [
-     11.205,
-     11.344,
+     9.745,
+     9.885,
      "it"
     ],
     [
-     11.353,
-     11.492,
+     9.894,
+     10.035,
      "is"
     ],
     [
-     11.501,
-     11.962,
+     10.044,
+     10.51,
      "November"
     ],
     [
-     11.991,
-     12.238,
+     10.539,
+     10.788,
      "eighth."
     ]
    ],
-   "dur": 12.54
+   "dur": 11.18
   },
   "teach": {
    "text": "Now you're the teacher! Your class wants to know about the archangels. Which sentence goes on the board? Michael defends, Gabriel brings news, Raphael heals. The archangels are three kings. Or, the archangels are people who died?",
-   "key": "qwen:own-f|1.0|Now you're the teacher! Your class wants to know about the archangels. Which sentence goes on the board? Michael defends, Gabriel brings news, Raphael heals. The archangels are three kings. Or, the archangels are people who died?|{\"Raphael\": \"Rah-fah-el\"}",
+   "key": "qwen:own-f|1.0|Now you're the teacher! Your class wants to know about the archangels. Which sentence goes on the board? Michael defends, Gabriel brings news, Raphael heals. The archangels are three kings. Or, the archangels are people who died?|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
-     0.304,
-     0.557,
+     0.388,
+     0.64,
      "Now"
     ],
     [
-     0.573,
-     0.825,
+     0.656,
+     0.908,
      "you're"
     ],
     [
-     0.841,
-     1.023,
+     0.924,
+     1.106,
      "the"
     ],
     [
-     1.035,
-     1.427,
+     1.118,
+     1.51,
      "teacher!"
     ],
     [
-     2.036,
-     2.219,
+     2.231,
+     2.408,
      "Your"
     ],
     [
-     2.231,
-     2.464,
+     2.42,
+     2.646,
      "class"
     ],
     [
-     2.479,
-     2.763,
+     2.66,
+     2.935,
      "wants"
     ],
     [
-     2.781,
-     2.913,
+     2.953,
+     3.081,
      "to"
     ],
     [
-     2.921,
-     3.104,
+     3.089,
+     3.266,
      "know"
     ],
     [
-     3.116,
-     3.4,
+     3.277,
+     3.552,
      "about"
     ],
     [
-     3.418,
-     3.55,
+     3.57,
+     3.697,
      "the"
     ],
     [
-     3.558,
-     4.198,
+     3.706,
+     4.325,
      "archangels."
     ],
     [
-     5.203,
-     5.526,
+     5.062,
+     5.308,
      "Which"
     ],
     [
-     5.547,
-     6.081,
+     5.323,
+     5.728,
      "sentence"
     ],
     [
-     6.115,
-     6.438,
+     5.754,
+     5.999,
      "goes"
     ],
     [
-     6.459,
-     6.641,
+     6.015,
+     6.153,
      "on"
     ],
     [
-     6.653,
-     6.835,
+     6.162,
+     6.301,
      "the"
     ],
     [
-     6.847,
-     7.17,
+     6.31,
+     6.555,
      "board?"
     ],
     [
-     7.366,
-     8.081,
+     7.216,
+     7.66,
      "Michael"
     ],
     [
-     8.127,
-     8.95,
+     7.688,
+     8.2,
      "defends,"
     ],
     [
-     9.507,
-     9.834,
+     8.407,
+     8.978,
      "Gabriel"
     ],
     [
-     9.855,
-     10.095,
+     9.014,
+     9.435,
      "brings"
     ],
     [
-     10.111,
-     10.266,
+     9.461,
+     9.732,
      "news,"
     ],
     [
-     10.401,
-     10.536,
+     10.291,
+     10.961,
      "Raphael"
     ],
     [
-     10.544,
-     10.626,
+     11.003,
+     11.409,
      "heals."
     ],
     [
-     11.383,
-     11.569,
+     12.279,
+     12.436,
      "The"
     ],
     [
-     11.58,
-     12.48,
+     12.446,
+     13.207,
      "archangels"
     ],
     [
-     12.537,
-     12.722,
+     13.256,
+     13.413,
      "are"
     ],
     [
-     12.734,
-     12.991,
+     13.423,
+     13.64,
      "three"
     ],
     [
-     13.008,
-     13.336,
+     13.654,
+     13.932,
      "kings."
     ],
     [
-     13.694,
-     13.826,
+     14.498,
+     14.865,
      "Or,"
     ],
     [
-     13.834,
-     13.965,
+     15.321,
+     15.471,
      "the"
     ],
     [
-     13.973,
-     14.608,
+     15.481,
+     16.21,
      "archangels"
     ],
     [
-     14.649,
-     14.78,
+     16.256,
+     16.406,
      "are"
     ],
     [
-     14.788,
-     15.07,
+     16.416,
+     16.74,
      "people"
     ],
     [
-     15.088,
-     15.219,
+     16.761,
+     16.911,
      "who"
     ],
     [
-     15.228,
-     15.459,
+     16.921,
+     17.187,
      "died?"
     ]
    ],
-   "dur": 15.6
+   "dur": 17.37
   },
   "teach-recap": {
    "text": "True or false? Gabriel told the Virgin Mary that she would be the Mother of Jesus.",
@@ -2650,90 +2650,90 @@
   },
   "taught": {
    "text": "Your class learned it! Michael defends, Gabriel brings news, and Raphael heals. You're a great teacher.",
-   "key": "qwen:own-f|1.0|Your class learned it! Michael defends, Gabriel brings news, and Raphael heals. You're a great teacher.|{\"Raphael\": \"Rah-fah-el\"}",
+   "key": "qwen:own-f|1.0|Your class learned it! Michael defends, Gabriel brings news, and Raphael heals. You're a great teacher.|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
-     0.372,
-     0.785,
+     0.368,
+     0.607,
      "Your"
     ],
     [
-     0.811,
-     1.338,
+     0.622,
+     0.928,
      "class"
     ],
     [
-     1.371,
-     1.898,
+     0.947,
+     1.253,
      "learned"
     ],
     [
-     1.931,
-     2.229,
+     1.272,
+     1.445,
      "it!"
     ],
     [
-     2.766,
-     3.069,
+     1.773,
+     2.181,
      "Michael"
     ],
     [
-     3.088,
-     3.437,
+     2.207,
+     2.678,
      "defends,"
     ],
     [
-     3.459,
-     3.808,
+     3.047,
+     3.933,
      "Gabriel"
     ],
     [
-     3.831,
-     4.088,
+     3.99,
+     4.642,
      "brings"
     ],
     [
-     4.104,
-     4.269,
+     4.684,
+     5.103,
      "news,"
     ],
     [
-     4.28,
-     4.445,
+     5.229,
+     5.288,
      "and"
     ],
     [
-     4.456,
-     4.805,
+     5.292,
+     5.415,
      "Raphael"
     ],
     [
-     4.827,
-     5.038,
+     5.423,
+     5.498,
      "heals."
     ],
     [
-     5.709,
-     5.85,
+     6.162,
+     6.368,
      "You're"
     ],
     [
-     5.859,
-     5.96,
+     6.382,
+     6.531,
      "a"
     ],
     [
-     5.967,
-     6.185,
+     6.54,
+     6.862,
      "great"
     ],
     [
-     6.199,
-     6.418,
+     6.882,
+     7.204,
      "teacher."
     ]
    ],
-   "dur": 6.81
+   "dur": 7.61
   },
   "remember": {
    "text": "Let's remember! Four quick questions.",
@@ -2769,70 +2769,70 @@
   },
   "goodbye": {
    "text": "Great remembering! Saint Michael, Saint Gabriel, and Saint Raphael, pray for us!",
-   "key": "qwen:own-f|1.0|Great remembering! Saint Michael, Saint Gabriel, and Saint Raphael, pray for us!|{\"Raphael\": \"Rah-fah-el\"}",
+   "key": "qwen:own-f|1.0|Great remembering! Saint Michael, Saint Gabriel, and Saint Raphael, pray for us!|{\"Raphael\": \"Rahfaell\"}",
    "words": [
     [
-     0.252,
-     0.832,
+     0.409,
+     0.896,
      "Great"
     ],
     [
-     0.869,
-     1.967,
+     0.927,
+     1.847,
      "remembering!"
     ],
     [
-     2.296,
-     2.692,
+     2.058,
+     2.372,
      "Saint"
     ],
     [
-     2.717,
-     3.183,
+     2.392,
+     2.763,
      "Michael,"
     ],
     [
-     3.34,
-     3.604,
+     2.787,
+     3.102,
      "Saint"
     ],
     [
-     3.621,
-     3.978,
+     3.122,
+     3.549,
      "Gabriel,"
     ],
     [
-     4.095,
-     4.204,
+     3.576,
+     3.778,
      "and"
     ],
     [
-     4.211,
-     4.381,
+     3.791,
+     4.106,
      "Saint"
     ],
     [
-     4.392,
-     4.623,
+     4.126,
+     4.553,
      "Raphael,"
     ],
     [
-     5.076,
-     5.292,
+     4.58,
+     4.838,
      "pray"
     ],
     [
-     5.306,
-     5.475,
+     4.855,
+     5.057,
      "for"
     ],
     [
-     5.486,
-     5.608,
+     5.07,
+     5.216,
      "us!"
     ]
    ],
-   "dur": 5.88
+   "dur": 5.65
   }
  }
 }
