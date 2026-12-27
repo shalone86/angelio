@@ -385,3 +385,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - **Folds of cloth never share a plane** (Martyrs Under Communism, Dec 26): the window flickered; each strip of the curtain has its own depth, and it hangs in front of the sill and the flower pot.
 - **What stands up or tips has an underside** (Dec 26): "half of the basement door is transparent". `skin(THREE, v, size, { under: true })`.
 - **Nothing on a table covers a face** (Dec 26): the prison table is lower and the glasses lie folded on it.
+- **A crowd has eye shine too** (Lourdes and Fátima, Dec 26): his figures stand on half blocks, so the shine has to move with the body or the face hides it. `crowdAt` does it; look at a crowd up close before a draft.
