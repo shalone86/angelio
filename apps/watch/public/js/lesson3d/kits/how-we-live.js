@@ -248,12 +248,12 @@
       if (g.height === 0.22 || (g.width === 40 && g.depth === 16) || (g.width <= 0.071 && g.height < 0.2) || (o.position.y > 0.05 && trees.some(([x, z]) => at(x, z, 1.7)) && o.position.z > -4.6) || (o.position.y > 0.6 && at(-3.6, -3, 0.6))) o.visible = false;
     }
     const V = 0.1, G = fineLayer(V), F = fineLayer(0.05), soft = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
-    const raw = (x, z) => 1.75 * soft(1.06 - Math.hypot((x + 5.4) / 5.2, (z + 2.6) / 4.6)) + 0.06 * Math.sin(x * 2.1) * Math.cos(z * 1.7) * soft((-x - 1.4) / 2), top = Math.round(raw(...J) / V) * V;
+    const raw = (x, z) => 1.75 * soft(1.06 - Math.hypot((x + 5.4 + (opts.back || 0)) / 5.2, (z + 2.6) / 4.6)) + 0.06 * Math.sin(x * 2.1) * Math.cos(z * 1.7) * soft((-x - 1.4) / 2), top = Math.round(raw(...J) / V) * V;
     const high = (x, z) => { const h = raw(x, z), k = soft((Math.hypot(x - J[0], z - J[1]) - 0.7) / 0.6); return Math.max(0, Math.round((top * (1 - k) + h * k) / V)); };
     const path = (x, z) => { const t = (x + 3.0) / 3.4; return opts.path !== false && t > 0 && t < 1.5 && Math.abs(z - (-1.75 + t * 1.15 + Math.sin(t * 5) * 0.16)) < 0.3; };
     const GR = ["#7cb058", "#74a850", "#84b860", "#6c9e4a"], HI = ["#8cbc62", "#84b45a", "#94c46a", "#7cac54"], ST = ["#d8ccb0", "#ccc0a2", "#e0d6bc"];
     for (let i = -130; i < 130; i++) for (let k = -50; k < 80; k++) {
-      const x = (i + 0.5) * V, z = (k + 0.5) * V, h = high(x, z), c = path(x, z) && hash(i >> 1, k >> 1, 7) > 0.2 ? ST[Math.floor(hash(i >> 1, k >> 1, 3) * 3)] : (h > 6 ? HI : GR)[Math.floor(hash(i >> 2, k >> 2, h) * 4)];
+      const x = (i + 0.5) * V, z = (k + 0.5) * V, h = high(x, z), c = path(x, z) && hash(i >> 1, k >> 1, 7) > 0.2 ? ST[Math.floor(hash(i >> 1, k >> 1, 3) * 3)] : (h > 6 ? HI : GR)[Math.floor((opts.keep ? hash(i >> 1, k >> 1, h) * 0.6 + hash(i, k, 5) * 0.4 : hash(i >> 2, k >> 2, h)) * 4)];
       for (let y = Math.max(-1, h - 4); y < h; y++) G.set(i, y, k, c); if (!h) G.set(i, -1, k, c);
     }
     // wildflowers in drifts, rocks on the slope; never where someone stands or walks
@@ -261,6 +261,12 @@
     [[-2.3, 0.7, "#e8574a"], [-4.6, 0.6, "#f0d060"], [-5.6, -0.6, "#fbf6ee"], [-1.6, -3.4, "#b07ad0"], [-2.6, -3.3, "#f0a0b8"], [0.6, 2.2, "#e8574a"], [-1.0, 1.9, "#fbf6ee"], [3.2, 1.9, "#f0d060"], [5.4, 2.4, "#b07ad0"], [-3.4, 2.0, "#f08a3c"], [2.0, 2.9, "#f0a0b8"], [-6.6, 1.2, "#e8574a"]].forEach(([fx, fz, c], n) => {
       for (let i = 0; i < 16; i++) { const a = hash(i, n, 1) * 6.28, q = Math.sqrt(hash(i, n, 2)) * 0.85, x = fx + Math.cos(a) * q, z = fz + Math.sin(a) * q * 0.7; if (clear(x, z) || near(x, z, 0.85) || path(x, z)) continue; const y = high(x, z) * V, t = 0.1 + hash(i, n, 3) * 0.12; F.box(x, y, z, x + 0.05, y + t, z + 0.05, "#5a8a40"); F.box(x - 0.05, y + t, z - 0.05, x + 0.1, y + t + 0.05, z + 0.1, c); F.box(x, y + t + 0.05, z, x + 0.05, y + t + 0.1, z + 0.05, "#f8d84a"); }
     });
+    // `keep`: [[x, z, how near]] where people and things are; grass and small flowers then grow over the rest of the shore
+    if (opts.keep) for (let n = 0; n < 420; n++) {
+      const x = -6 + hash(n, 81) * 14, z = -4.5 + hash(n, 82) * 6.3; if (opts.keep.some(([a, b, q]) => Math.hypot(x - a, z - b) < q)) continue;
+      const y = high(x, z) * V, t = 0.07 + hash(n, 83) * 0.1, c = ["#5c9440", "#66a048", "#528a3a"][n % 3]; F.box(x, y, z, x + 0.05, y + t, z + 0.05, c); F.box(x + 0.05, y, z + 0.05, x + 0.1, y + t * 0.6, z + 0.1, c); F.box(x - 0.05, y, z + 0.05, x, y + t * 0.5, z + 0.1, "#74ac50");
+      if (n % 6 === 0) F.box(x, y + t, z, x + 0.05, y + t + 0.05, z + 0.05, ["#fbf6ee", "#f0d060", "#e8574a", "#b07ad0"][(n / 6) % 4]);
+    }
     for (const [x, z, q] of [[-4.75, -2.75, 0.34], [-4.3, -3.15, 0.22], [-5.5, -1.3, 0.26], [-1.6, 1.25, 0.2], [6.3, 0.2, 0.24]]) F.ball(x, high(x, z) * V + q * 0.35, z, q, q * 0.72, q * 0.85, (a, b, c) => ["#b4ac9a", "#a8a08e", "#c0b8a6"][Math.floor(hash(a >> 1, b >> 1, c >> 1) * 3)], 0.12);
     const ground = G.mesh(THREE, { cast: false }), bloom = aside(F.mesh(THREE)); ground.position.y = -0.004; scene.add(ground, bloom);
     trees.forEach(([x, z], i) => { const t = oliveVox(3 + i * 4).mesh(THREE, 0.075); t.position.set(x, high(x, z) * V - 0.02, z); t.rotation.y = i * 1.3; scene.add(t); });

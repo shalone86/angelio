@@ -145,7 +145,7 @@
 
   // ───────── breakfast by the lake ─────────
   SETS["lake-breakfast"] = function (THREE, scene, opts) {
-    const base = SETS["galilee-day"](THREE, scene, opts), fine = root.LessonCore.fine, F = [1.18, -3.2], J = [0.6, -4.2], R = [1.76, -4.2];
+    const base = (SETS["beatitude-hill"] || SETS["galilee-day"])(THREE, scene, { ...opts, path: false, back: 1.4, keep: [[1.18, -3.2, 0.62], [1.96, -3.15, 0.36], [2.93, -3.25, 0.4], [0.6, -4.2, 0.5], [1.76, -4.2, 0.5], [2.85, -4.35, 0.5], [3.75, -3.9, 0.5], [-1, -4.75, 0.5], [-2.1, -4.85, 0.5]] }), fine = root.LessonCore.fine, F = [1.18, -3.2], J = [0.6, -4.2], R = [1.76, -4.2];
     for (const o of scene.children) if (o.type === "Group" && o.position.x > -0.8 && o.position.x < 5 && o.position.z > -5 && o.position.z < -2.4) o.visible = false;      // the net and baskets lie where they eat now
     for (const o of scene.children) { const g = o.geometry?.parameters; if (o.isMesh && g && g.width < 0.8 && g.height < 0.4 && o.position.y < 0.3 && o.position.x > -2.6 && o.position.x < 4.4 && o.position.z > -5.2 && o.position.z < -2.6) o.visible = false; }   // no stone or flower under their feet
     const fire = fireAt(THREE, scene, ...F, { fish: true, light: 0.35, reach: 2.2 });

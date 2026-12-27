@@ -159,7 +159,7 @@
 
   // ───────── the sick by the lake ─────────
   SETS["healing-shore"] = function (THREE, scene, opts) {
-    const base = SETS["galilee-day"](THREE, scene, opts), held = { flask: heldVox(THREE, scene, flaskVox(), 0.016) }, X = 2.35, Z = -1.75; held.flask.userData.grip = [0, 0.02, 0.13];
+    const base = (SETS["beatitude-hill"] || SETS["galilee-day"])(THREE, scene, { ...opts, path: false, back: 1.4, keep: [[2.35, -1.75, 1.05], [3.55, -1.05, 0.5], [1.2, -0.5, 0.4], [3.1, -0.85, 0.35], [1.55, -2.6, 0.5], [1.3, -1.9, 0.5], [2.6, -2.75, 0.5], [0.3, -1.3, 0.5], [0.15, -2.55, 0.5], [3.75, -1.85, 0.5], [4.8, -2.2, 0.5], [3.2, -3.05, 0.5], [-0.8, -1.7, 0.5]] }), held = { flask: heldVox(THREE, scene, flaskVox(), 0.016) }, X = 2.35, Z = -1.75; held.flask.userData.grip = [0, 0.02, 0.13];
     put(THREE, scene, matVox(), 0.0265, X, 0.012, Z); const roll = rollVox(); put(THREE, scene, roll, 0.026, 3.55, 0.115, -1.05, 0.5); fine.put(THREE, scene, "basket", 1.2, 0, -0.5, { size: 0.022 }); fine.put(THREE, scene, "jug", 3.1, 0, -0.85, { size: 0.026, ry: 0.7 });
     for (const o of scene.children) if (o.isMesh && o.geometry?.parameters?.width < 0.08 && Math.abs(o.position.x - X) < 0.95 && Math.abs(o.position.z - Z) < 0.8) o.visible = false;   // no flowers through the mat
     const near = [[0.3, -1.3], [0.15, -2.55], [3.75, -1.85], [4.8, -2.2], [3.2, -3.05], [-0.8, -1.7]];
