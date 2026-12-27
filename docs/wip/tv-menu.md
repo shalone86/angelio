@@ -6,8 +6,8 @@ Both built and played with only remote keys on the Mac. **Live since Dec 27 (his
 What Is Christmas?. The Fire TV app shows it by itself: no new upload to Amazon. The regular site is as it was.
 He tried it: the clips "play smoothly", but "only a quick black flash when selecting an answer and going back to normal video". Hiding the change
 from file to file better (live, v231) didn't cure it: the TV blinks when the video changes at all. So now **a lesson is one video** that pauses at
-each question and carries on (v233). **Not live yet**, and only his TV can show it's gone.
-**Next step:** his yes to put it live; he tries it; then film and send the others (his yes first). Some What We Believe lessons are being made again in his voice
+each question and carries on (v234, live with his yes; three lessons). Only his TV can show it is gone.
+**Next step:** he tries it; then film and send the others (his yes first). Some What We Believe lessons are being made again in his voice
 (`claude/how-we-celebrate`): film those once they are sent, or they'd have to be filmed twice.
 
 | Measured on a processor slowed 6 times | The site in the app | This menu |
