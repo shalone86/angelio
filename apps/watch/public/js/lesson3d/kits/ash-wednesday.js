@@ -5,7 +5,7 @@
 //                        Shots: wide, card, bowl. Parts ashes.fire (the palms burn), ashes.ash (the fire goes out, gray ash is left).
 //   SETS["ash-nave"]     the nave with the Stations on its wall (stations.js), a low step with a violet carpet for the priest. Marks: priest-n, now, done-1 … done-3,
 //                        wait-1 … wait-3. Held: ash-dish. Shots: wide, card.
-//   SETS["eden-dawn"]    the garden of Eden in small blocks: fruit trees, a river, flowers, sheep and birds. Mark: adam. Shots: wide, near.
+//   SETS["eden-dawn"]    the garden of Eden in small blocks: fruit trees, a river, flowers, sheep and birds. Marks: adam; adam-by and eve (the two). Shots: wide, near, pair.
 //                        Part eden.breath: dust of the ground rises in a warm light, and the light stays (cue `show: adam` a moment later).
 //   SETS["tower-yard"]   the schoolyard (how-we-live.js) with a tower of wooden blocks in the grass. Marks: builder, boy-away, boy-by, pal-1, pal-2.
 //                        Held: block. Shots: wide, card. Part tower.build: the fallen blocks go back up, one by one.
@@ -191,7 +191,7 @@
     const DC = ["#c08a54", "#d8a868", "#f0cc88", "#ffe6a8"], dust = Array.from({ length: 90 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.04), new THREE.MeshBasicMaterial({ color: DC[i % 4] })); m.userData.ignoreBounds = true; m.visible = false; scene.add(m); return m; }); let k = 0;
     const beasts = critters ? critters(THREE, scene, [{ is: "bird-b", from: [-7.5, 3.0, -4], to: [7.5, 3.5, -4.6], first: 1, every: 13 }, { is: "rabbit-a", from: [-7.2, 0, -1.15], to: [-1.75, 0, -1.6], first: 2, every: 60, across: true }]) : () => {};
     const flock = (() => { try { return PROPS["sheep-flock"]?.(THREE); } catch { return null; } })(); if (flock) { flock.group.position.set(5.2, 0, -0.9); flock.group.scale.setScalar(0.85); scene.add(flock.group); }
-    return { marks: { adam: at(AX, AZ, 0.12) }, solids, solidNames, shots: { wide: { pos: [0.15, 1.9, 5.2], look: [0.0, 0.78, -1.4] }, near: { pos: [-0.2, 1.7, 4.2], look: [-0.2, 0.72, -0.8] } },
+    return { marks: { adam: at(AX, AZ, 0.12), "adam-by": at(-1.05, AZ, 0.25), eve: at(0.45, AZ, -0.25) }, solids, solidNames, shots: { pair: { pos: [-0.3, 1.4, 3.15], look: [-0.3, 0.76, -0.4] }, wide: { pos: [0.15, 1.9, 5.2], look: [0.0, 0.78, -1.4] }, near: { pos: [-0.2, 1.7, 4.2], look: [-0.2, 0.72, -0.8] } },
       parts: { "eden.breath": { fade: 6, set(v) { k = v; } } },
       tick(t, idle, since) { beasts(idle); flock?.tick?.(t, idle, since); water.position.y = 0.03 + Math.sin(idle * 1.4) * 0.008; const on = soft(k * 3.2), stay = 1 - 0.45 * soft((k - 0.55) / 0.45); warm.intensity = on * stay * 0.8; beam.material.uniforms.k.value = on * stay; beam.visible = on > 0.01;
         dust.forEach((m, i) => { const q = k * 2.3 - hash(i, 1) * 0.85, u = Math.max(0, Math.min(1, q)); m.visible = u > 0 && u < 1; if (!m.visible) return; const a = i * 2.4 + u * 7, r = (0.85 - 0.62 * soft(u)) * (0.5 + hash(i, 2) * 0.6); m.position.set(AX + Math.cos(a) * r * 1.2, 0.03 + soft(u) * (0.15 + hash(i, 3) * 1.15), AZ + Math.sin(a) * r + 0.12); m.scale.setScalar((0.6 + hash(i, 4) * 0.9) * Math.sin(Math.PI * Math.min(1, u * 1.05)) + 0.05); }); } };

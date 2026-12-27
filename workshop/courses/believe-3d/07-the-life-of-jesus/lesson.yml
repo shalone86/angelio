@@ -10,10 +10,10 @@ number: 7
 excerpt: >-
   Jesus grew up in Nazareth, called his friends to follow him, told stories about God, and did miracles. And he still helps us today! For kids.
 watch_id: the-life-of-jesus
-kits: [believe, after-christmas, jesse-tree, places-bible, places-world, life-of-jesus]
+kits: [believe, places-bible, places-world, latin, the-cross, east, town, places, after-christmas, jesse-tree, life-of-jesus, how-we-live]
 kicker: What We Believe · Lesson 7
 voice:
-  speaker: "qwen:own-b"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
+  speaker: "qwen:own-f"       # the owner's own voice (his Take 1, Dec 26, 2026); his readings stay on his Mac
 music:
   song: joyful-bossa
   volume: 0.08
@@ -47,7 +47,7 @@ stage:
         mary:   { body: woman, figure: mary-idle, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         jesus-boy: { body: child, figure: jesus-boy-idle, mark: boy, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
     call:
-      set: galilee-day
+      set: beatitude-hill   # the lake with the detailed hillside
       cast:
         jesus-c: { body: man-beard, figure: jesus-idle, mark: caller, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         peter:   { body: man, figure: peter-fisherman-idle, mark: fisher-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
@@ -72,7 +72,8 @@ stage:
         flock: { kit: sheep-flock, mark: flock }
         sheep: { kit: lost-sheep, mark: lost }
     feed:
-      set: galilee-day
+      set: beatitude-hill   # the lake with the detailed hillside
+      path: false                # it would end in the middle of the people
       cast:
         jesus-f: { body: man-beard, figure: jesus-bless, mark: giver, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         andrew-f: { body: man, figure: andrew-fisherman-idle, mark: helper, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }

@@ -7,7 +7,7 @@ import { jingleOnce } from "./kit/jingle.js";
 S.init("snapsplit:v1", { sentences: true });
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop, preload, setVoiceGrade } from "./kit/tts.js";
+import { speak, stop, preload, chosenVoice, setVoiceGrade } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
@@ -421,7 +421,7 @@ keepDockVisible();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
 // Warm the voice for the words said over and over (counting, praise, the usual instructions).
-preload([
+if (!/^[fm]$/.test(chosenVoice())) preload([ // Dad and Mom: the lesson's animal says these, from its own recordings
   ...Array.from({ length: 11 }, (_, n) => String(n)),
   "Yes!", "That's right!", "You got it!", "Great counting!", "You did it!", "Super snapping!", "Wow!",
   "How many blocks? Tap each one to count, then pick the number.",

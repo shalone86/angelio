@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- One answer card, drawn like the lesson player's (workshop/three/player.js drawCard). look: idle | read | focus | right | dim -->
+<component name="Card" extends="Group">
+  <interface>
+    <field id="info" type="assocarray" onChange="onInfo" />
+    <field id="look" type="string" value="idle" onChange="onLook" />
+    <field id="shown" type="boolean" value="false" onChange="onShown" />
+    <field id="shake" type="boolean" alwaysNotify="true" onChange="onShake" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/Card.brs" />
+  <children>
+    <Group id="all" opacity="0">
+      <Poster id="shadow" uri="pkg:/images/card.9.png" blendColor="0x0A0514FF" opacity="0.28" translation="[3,8]" />
+      <Poster id="back" uri="pkg:/images/card.9.png" blendColor="0xFFF6E4FF" opacity="0.96" />
+      <Poster id="ring" uri="pkg:/images/ring.9.png" translation="[-8,-8]" visible="false" />
+      <Poster id="dot" uri="pkg:/images/dot.png" width="46" height="46" />
+      <Poster id="tick" uri="pkg:/images/tick.png" width="46" height="46" blendColor="0xF2B84BFF" visible="false" />
+      <Label id="label" wrap="true" lineSpacing="0" vertAlign="center" />
+    </Group>
+    <Animation id="fade" duration="0.2"><FloatFieldInterpolator key="[0,1]" keyValue="[0,1]" fieldToInterp="all.opacity" /></Animation>
+    <Animation id="shaker" duration="0.5" easeFunction="linear">
+      <Vector2DFieldInterpolator key="[0,0.15,0.35,0.55,0.75,1]" keyValue="[[0,0],[-20,0],[20,0],[-14,0],[10,0],[0,0]]" fieldToInterp="all.translation" />
+    </Animation>
+  </children>
+</component>

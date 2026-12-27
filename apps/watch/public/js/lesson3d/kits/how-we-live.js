@@ -11,6 +11,8 @@
 //   SETS["bedtime-prayer"]  the family bedroom (places-world.js) from across the bed. Marks: kneel-1, kneel-2, stand-1, stand-2.
 //                           Shot: praying.
 //   SETS["sick-day"]        the family bedroom by day. Marks: by-bed, at-foot. Shot: care. Held: soup.
+//   SETS["easter-morning"]  risen.js `easter-garden` in small blocks: rough rock, a stone path, lilies, olive trees, Jerusalem far off. Marks as there.
+//   SETS["tobias-road"]     beatitude-hill with a stone path by the water, tall grass, flowers, reeds and an olive tree (Tobias and Raphael). Marks as there.
 //   SETS["beatitude-hill"]  the lake of life-of-jesus.js `galilee-day` with a fine hillside. Marks and shots as there.
 //   schoolyard options      `truck: true` (held: truck, in the grass; `truck: broken`: a wheel is off), `talk: true` (the ball between talk-l and talk-r).
 //                           More marks: talk-l, talk-r, talk-mid, talk-in, come-in, far-l, far-r. Shot: talk.
@@ -376,7 +378,7 @@
     const V = 0.1, G = fineLayer(V), F = fineLayer(0.05), soft = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
     const raw = (x, z) => 1.75 * soft(1.06 - Math.hypot((x + 5.4) / 5.2, (z + 2.6) / 4.6)) + 0.06 * Math.sin(x * 2.1) * Math.cos(z * 1.7) * soft((-x - 1.4) / 2), top = Math.round(raw(...J) / V) * V;
     const high = (x, z) => { const h = raw(x, z), k = soft((Math.hypot(x - J[0], z - J[1]) - 0.7) / 0.6); return Math.max(0, Math.round((top * (1 - k) + h * k) / V)); };
-    const path = (x, z) => { const t = (x + 3.0) / 3.4; return t > 0 && t < 1.5 && Math.abs(z - (-1.75 + t * 1.15 + Math.sin(t * 5) * 0.16)) < 0.3; };
+    const path = (x, z) => { const t = (x + 3.0) / 3.4; return opts.path !== false && t > 0 && t < 1.5 && Math.abs(z - (-1.75 + t * 1.15 + Math.sin(t * 5) * 0.16)) < 0.3; };
     const GR = ["#7cb058", "#74a850", "#84b860", "#6c9e4a"], HI = ["#8cbc62", "#84b45a", "#94c46a", "#7cac54"], ST = ["#d8ccb0", "#ccc0a2", "#e0d6bc"];
     for (let i = -130; i < 130; i++) for (let k = -50; k < 80; k++) {
       const x = (i + 0.5) * V, z = (k + 0.5) * V, h = high(x, z), c = path(x, z) && hash(i >> 1, k >> 1, 7) > 0.2 ? ST[Math.floor(hash(i >> 1, k >> 1, 3) * 3)] : (h > 6 ? HI : GR)[Math.floor(hash(i >> 2, k >> 2, h) * 4)];
@@ -393,6 +395,67 @@
     return { ...base, marks: { ...base.marks, jesus: { pos: [J[0], top, J[1]], face: 0.9 } },
       solids: [[3.4, -5.4, 3.2, 1.4, 0.6], [5.6, -2.6, 0.4, 0.4, 2]], solidNames: ["the boat", "an olive tree"],
       shots: { ...base.shots, wide: { pos: [0.9, 2.5, 6.0], look: [-0.7, 1.05, -2.4] }, jesus: { pos: [-1.5, top + 1.05, 0.9], look: [-3.55, top + 0.72, -1.9] } } };
+  };
+
+  // ───────── the road by the water, where Tobias and Raphael walk (his note, Dec 27: "the bg needs details"): the shore above with a
+  // stone path along it, tall grass, small flowers, round rocks, reeds, an olive tree and clouds ─────────
+  SETS["tobias-road"] = function (THREE, scene, opts = {}) {
+    const before = new Set(scene.children), base = SETS["beatitude-hill"](THREE, scene, opts), at = (o, x, z, q) => Math.hypot(o.position.x - x, o.position.z - z) < q;
+    for (const o of scene.children) {                                                                    // the square stones, and the basket that showed through the angel, make room
+      if (before.has(o)) continue; const g = o.geometry?.parameters || {};
+      if (at(o, 0.4, -3.9, 0.12) || (o.isMesh && g.depth === 0.3 && g.height < 0.31 && o.position.z < -3.7 && o.position.z > -4.5)) o.visible = false;
+    }
+    const F = fineLayer(0.04), S = fineLayer(0.08), way = (x) => -2.62 + Math.sin(x * 1.1) * 0.12, feet = (x, z) => Math.hypot(x - 0.35, z + 2.7) < 0.5 || Math.hypot(x - 1.7, z + 2.7) < 0.5;
+    const ST = ["#b8a888", "#ac9c7c", "#c2b292", "#a29272"], GR = ["#5a9040", "#6aa04a", "#4e8438", "#78ac52"];
+    for (let i = -14; i < 82; i++) for (let k = -46; k < -20; k++) {                                   // the path: worn stones with grass between
+      const x = (i + 0.5) * 0.08, z = (k + 0.5) * 0.08, e = Math.abs(z - way(x)); if (e > 0.62 || (e > 0.5 && hash(i >> 1, k >> 1, 4) < 0.5)) continue;
+      const u = ((i + (Math.floor(k / 4) % 2 ? 3 : 0)) % 6 + 6) % 6, w = ((k % 4) + 4) % 4; if (u === 0 || w === 0) continue;
+      S.set(i, 0, k, ST[Math.floor(hash(Math.floor((i + (Math.floor(k / 4) % 2 ? 3 : 0)) / 6), Math.floor(k / 4), 5) * 4)]);
+    }
+    for (let i = 0; i < 520; i++) {                                                                      // tall grass and small flowers, thick beside the path and by the sand
+      const x = -1.2 + hash(i, 1, 8) * 6.6, z = -4.75 + hash(i, 2, 8) * 5.0; if (Math.abs(z - way(x)) < 0.66 || feet(x, z) || (x > 1.6 && z < -4.1)) continue;
+      const h = 0.06 + hash(i, 3, 8) * (z < -3.5 ? 0.22 : 0.1), c = GR[i % 4]; F.box(x, 0, z, x + 0.03, h, z + 0.03, c); F.box(x + 0.05, 0, z + 0.03, x + 0.08, h * 0.7, z + 0.06, c);
+      if (i % 5 === 0) F.box(x, h, z, x + 0.05, h + 0.05, z + 0.05, ["#f6f0e2", "#f0c040", "#e8574a", "#b07ad0"][(i / 5) % 4]);
+    }
+    for (const [x, z, q] of [[-0.75, -4.35, 0.2], [-0.35, -4.5, 0.13], [0.95, -4.4, 0.17], [1.3, -4.5, 0.11], [2.5, -3.75, 0.13]]) F.ball(x, q * 0.4, z, q, q * 0.7, q * 0.85, (a, b, c) => ["#b4ac9a", "#a8a08e", "#c0b8a6"][Math.floor(hash(a >> 1, b >> 1, c >> 1) * 3)], 0.12);
+    for (let i = 0; i < 26; i++) { const x = -2.9 + hash(i, 6, 2) * 1.3, z = -6.2 - hash(i, 7, 2) * 0.5, h = 0.4 + hash(i, 8, 2) * 0.45; F.box(x, -0.08, z, x + 0.03, h, z + 0.03, GR[i % 3]); if (i % 3 === 0) F.box(x - 0.02, h - 0.14, z - 0.02, x + 0.05, h, z + 0.05, "#7a4e2a"); }   // reeds in the shallows
+    const path = S.mesh(THREE, { cast: false }), green = aside(F.mesh(THREE)); path.position.y = -0.055; scene.add(path, green);
+    const tree = oliveVox(11).mesh(THREE, 0.075); tree.position.set(-1.45, 0, -4.5); tree.rotation.y = 0.8; scene.add(tree);
+    for (const [x, y, z, s] of [[14, 4.6, -40, 0.5], [21, 5.2, -41, 0.4], [-7, 5.1, -41, 0.42], [-16, 4.7, -40, 0.5]]) { const L = fineLayer(0.3); for (const [a, b, q] of [[0, 0, 1.3], [1.4, 0.3, 1.6], [3, 0, 1.2], [-1.3, -0.1, 0.9]]) L.ball(a * s, b * s, 0, q * s, q * s * 0.62, 0.9, (i, j) => (j < 0 ? "#dfe9f2" : "#ffffff"), 0.1); const m = L.mesh(THREE, { cast: false }); m.position.set(x, y, z); m.castShadow = false; m.material.emissive = new THREE.Color("#5a6068"); m.material.fog = false; scene.add(m); }
+    return { ...base, solids: [...base.solids, [-1.45, -4.5, 0.4, 0.4, 2]], solidNames: [...base.solidNames, "an olive tree"] };
+  };
+
+  // ───────── the garden of the empty tomb on Easter morning, in small blocks: risen.js `easter-garden` with rough rock round the door, a stone
+  // path, grass, lilies and spring flowers, olive trees, and Jerusalem far off behind its wall ─────────
+  SETS["easter-morning"] = function (THREE, scene, opts = {}) {
+    const before = new Set(scene.children), base = SETS["easter-garden"](THREE, scene, opts), LEAFY = ["6a5438", "7a9060", "6a8052"];
+    for (const o of scene.children) {                                                                    // the plain trees, tufts, flowers and path make room
+      if (before.has(o) || !o.isMesh) continue; const g = o.geometry.parameters || {};
+      if (LEAFY.includes(o.material.color?.getHexString()) || (g.width <= 0.071 && g.height <= 0.121 && o.position.y < 0.2) || (g.width === 1.4 && g.depth === 5)) o.visible = false;
+    }
+    const V = 0.1, G = fineLayer(V), F = fineLayer(0.04), S = fineLayer(0.08), R = fineLayer(0.1), C = fineLayer(0.3), pickOf = (L, k) => L[Math.floor(k * L.length) % L.length];
+    const way = (z) => 0.35 + 2.65 * Math.pow(Math.max(0, Math.min(1, (3.4 - z) / 5.0)), 1.25), path = (x, z) => z > -1.75 && z < 5.6 && Math.abs(x - way(z)) < 0.62;
+    const hill = (x, z) => x < 0.75 && z < -0.35, rock = (x, z) => x > 0.7 && x < 5.3 && z < -1.6;
+    for (let i = -80; i < 95; i++) for (let k = -60; k < 60; k++) {                                       // the ground: grass that thins out toward the hill of the cross
+      const x = (i + 0.5) * V, z = (k + 0.5) * V, green = Math.min(1, Math.max(0, (x + 2.6) / 2.6)) * 0.9 + 0.1; if (hill(x, z)) continue;
+      G.set(i, -1, k, hash(i >> 1, k >> 1, 5) < green ? pickOf(["#8aa05a", "#7f9852", "#94a862", "#768e4c"], hash(i >> 2, k >> 2, 6)) : pickOf(["#b0a06e", "#a89866", "#b8a878"], hash(i >> 2, k >> 2, 7)));
+    }
+    for (let i = -20; i < 60; i++) for (let k = -22; k < 70; k++) {
+      const x = (i + 0.5) * 0.08, z = (k + 0.5) * 0.08; if (!path(x, z) || (Math.abs(x - way(z)) > 0.5 && hash(i >> 1, k >> 1, 4) < 0.5)) continue;
+      const o = Math.floor(i / 5) % 2 ? 3 : 0, u = ((i % 5) + 5) % 5, w = (((k + o) % 6) + 6) % 6; if (!u || !w) continue; S.set(i, 0, k, pickOf(["#b8a684", "#ac9a78", "#c2b08e", "#a29070"], hash(Math.floor(i / 5), Math.floor((k + o) / 6), 5)));
+    }
+    const feet = [[0, 1.1], [2.6, 1.2], [1.9, -0.3], [0.6, -0.6], [4.75, -1.25], [2.0, -0.95], [1.15, -0.1], [0.25, 0.7], [4.45, -0.75], [2.1, 0.35], [0.3, 0.1]], free = (x, z) => !path(x, z) && !hill(x, z) && !rock(x, z) && !feet.some(([p, q]) => Math.hypot(x - p, z - q) < 0.5);
+    for (let i = 0; i < 620; i++) { const x = -3.6 + hash(i, 1, 9) * 11, z = -1.6 + hash(i, 2, 9) * 6.2; if (!free(x, z) || (x < -1 && i % 3)) continue; const h = 0.07 + hash(i, 3, 9) * 0.12, c = ["#6a8c48", "#5c7e3e", "#789a52"][i % 3]; F.box(x, 0, z, x + 0.03, h, z + 0.03, c); F.box(x + 0.05, 0, z + 0.03, x + 0.08, h * 0.7, z + 0.06, c); }
+    [[4.3, 0.2, "#fbf8ee"], [5.6, 0.7, "#e8788a"], [3.6, 1.7, "#f4c84a"], [-1.7, 1.9, "#fbf8ee"], [4.9, 2.2, "#b98ad0"], [-2.7, 0.8, "#e8788a"], [2.7, 2.9, "#fbf8ee"], [-0.9, 3.0, "#f4c84a"], [6.4, -0.6, "#fbf8ee"]].forEach(([fx, fz, c], n) => {   // drifts of lilies and spring flowers
+      for (let i = 0; i < 13; i++) { const a = hash(i, n, 1) * 6.28, q = Math.sqrt(hash(i, n, 2)) * 0.7, x = fx + Math.cos(a) * q, z = fz + Math.sin(a) * q * 0.7, h = 0.14 + hash(i, n, 3) * 0.14; if (!free(x, z)) continue; F.box(x, 0, z, x + 0.03, h, z + 0.03, "#5c7e3e"); F.box(x - 0.04, h, z - 0.04, x + 0.08, h + 0.04, z + 0.08, c); F.box(x, h + 0.04, z, x + 0.04, h + 0.08, z + 0.04, "#f0c040"); }
+    });
+    const tx = 3.0, face = -2.2, RK = ["#9a8e7a", "#8f836f", "#a59984", "#877b67", "#ada18c"];               // rough rock on the face of the tomb, green in its cracks, bushes on top
+    for (let i = 8; i < 52; i++) for (let j = 0; j < 24; j++) { const x = (i + 0.5) * V, y = (j + 0.5) * V; if (Math.abs(x - tx) < 0.78 && y < 1.55) continue; const d = hash(i >> 2, j >> 1, 11) < 0.45 ? 0 : 1, c = hash(i >> 1, j, 12) < 0.05 ? "#7a9050" : pickOf(RK, hash(i >> 2, j >> 1, 13)); if (d) R.set(i, j, Math.round(face / V), c); }
+    for (const [x, y, z, q] of [[1.3, 2.4, -2.7, 0.3], [4.7, 2.4, -2.8, 0.34], [2.1, 2.85, -2.9, 0.24], [4.1, 2.85, -3.1, 0.26]]) R.ball(x, y + q * 0.4, z, q, q * 0.7, q, (p, r, s) => pickOf(["#7a9050", "#6c8446", "#88a05c"], hash(p, r, s)), 0.2);
+    for (let n = 0; n < 34; n++) { const x = -13 + n * 0.98 + hash(n, 1, 3) * 0.4, w = 0.6 + hash(n, 2, 3) * 0.9, h = 2.5 + hash(n, 3, 3) * 1.3 + (n % 9 === 4 ? 0.9 : 0), z = -14.5 - (n % 3) * 0.9, c = pickOf(["#dcc49c", "#d2b88e", "#e4cea8", "#c9ae86"], hash(n, 4, 3)); C.box(x, 0, z, x + w, h, z + 0.9, c); if (n % 9 === 4) C.ball(x + w / 2, h, z + 0.5, 0.6, 0.55, 0.5, "#cfa86a"); C.box(x + w * 0.3, h - 0.9, z + 0.9, x + w * 0.3 + 0.3, h - 0.6, z + 1.2, "#8a7258"); }   // the city behind the wall
+    const flat = G.mesh(THREE, { cast: false }), stones = S.mesh(THREE, { cast: false }), city = C.mesh(THREE, { cast: false }); flat.position.y = 0.004; stones.position.y = -0.05; scene.add(flat, stones, city, aside(F.mesh(THREE)), aside(R.mesh(THREE)));
+    [[5.7, -0.6, 5], [0.75, -4.7, 9], [6.6, -3.6, 13], [-5.9, -1.2, 17]].forEach(([x, z, s], i) => { const m = oliveVox(s).mesh(THREE, 0.075); m.position.set(x, 0, z); m.rotation.y = i * 1.7; scene.add(m); });
+    return base;
   };
 
   // ───────── a sick day at home: the family bedroom (places-world.js) by day, and a bowl of soup ─────────
@@ -682,9 +745,10 @@
     const M = [-0.55, -0.95], folk = [[-1.75, -0.35], [-2.45, -1.15], [-1.5, 0.75], [2.05, -0.3], [2.75, -1.1], [1.75, 0.8]];
     return {
       ...base,
-      marks: { ...base.marks, moses: { pos: [M[0], 0, M[1]], face: 0.12 }, ...Object.fromEntries(folk.map(([x, z], i) => [`i${i + 1}`, { pos: [x, 0, z], face: toward(x, z, 0.1, -1.0) }])) },
+      marks: { ...base.marks, moses: { pos: [M[0], 0, M[1]], face: 0.12 }, f1: { pos: [-1.42, 0, -1.3], face: 0.3 }, f2: { pos: [-1.95, 0, -0.45], face: 0.4 }, f3: { pos: [1.95, 0, -1.3], face: -0.25 }, f4: { pos: [2.35, 0, -0.45], face: -0.4 }, ...Object.fromEntries(folk.map(([x, z], i) => [`i${i + 1}`, { pos: [x, 0, z], face: toward(x, z, 0.1, -1.0) }])) },
       solids: [[X, Z, 1.25, 0.6, 0.5]], solidNames: ["the rock"],
-      shots: { ...base.shots, wide: { pos: [0.3, 1.9, 5.0], look: [0, 1.75, -3.0] }, mount: { pos: [0.6, 1.7, 5.4], look: [0, 9.3, -22] }, tables: { pos: [0.45, 1.25, 1.55], look: [0.3, 0.82, -1.0] } },
+      shots: { ...base.shots, wide: { pos: [0.3, 1.9, 5.0], look: [0, 1.75, -3.0] }, mount: { pos: [0.6, 1.7, 5.4], look: [0, 9.3, -22] }, tables: { pos: [0.45, 1.25, 1.55], look: [0.3, 0.82, -1.0] }, people: { pos: [0.1, 1.45, 3.7], look: [0.1, 0.95, -1.2] } },
+      parts: { ...base.parts, ...(opts.tables === "later" ? { "sinai.tables": { fade: 0.9, set(k) { t.visible = k > 0.02; t.scale.setScalar(Math.max(0.02, k)); } } } : {}) },   // tables: later = the stone tables come on `light: sinai.tables`
     };
   };
   // the drawing tools of this kit, for the next one (doing-good.js)
