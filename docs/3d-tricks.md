@@ -190,3 +190,6 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **A night sky that shows** | the camera sees only 40 away: keep the sky, moon and stars nearer than z -32. |
 | **A sign in the sky, told honestly** | part `sunday.sun` in `cova-october` (`kits/modern-grotto.js`): the rain stops, the clouds part and the sun turns; the words say "many people said". |
 | **A course scene for the Watch page** | `SCENES` in `hub/public/js/course-scenes.js`: 32 blocks wide, props only, front toward -y; copy to `apps/watch/public/js/` (first line stays). |
+| **Living water** | `LessonCore.voxels.liveWater(THREE, mesh, { deep, light, sky, flow: [x, z] })` puts it on any mesh; `drain(THREE, layer, colors, o)` takes the water out of a layer that mixes it with land. The clock runs by itself. | `waterMat` in `core.js`; the Jordan (`kits/believe.js`), Galilee (`kits/places-bible.js`) |
+| **An old place in small blocks** | add its set name to `LessonCore.DRESS`: `{ wall: "stone", "plaster" or "rock", ground: "earth" or "paving" }`. Marks, shots and solids stay the same. A set that wraps another needs its own name there. | `dress` in `core.js` |
+| **A meadow, a river bank, a desert range** | `meadow`, `riverBank`, `desertRange` in `LessonCore.voxels`. | `kits/risen.js`, `kits/believe.js` |

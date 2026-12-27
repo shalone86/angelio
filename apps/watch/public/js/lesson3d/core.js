@@ -272,7 +272,13 @@
     const i = ss.findIndex((x) => x.includes("?")), line = (i >= 0 ? ss[i] : ss[ss.length - 1]).trim();
     // "True or false?" alone says nothing: show it with the sentence it's about
     if (/^true or false\??$/i.test(line)) { const about = ss[i + 1] || ss[i - 1]; if (about) return `True or false? ${about.trim()}`; }
-    return line;
+    return boardLine(line, say);
+  };
+  // "Which sentence goes on the board?" alone doesn't say what the class wants to know: the sentence before it comes too (his note, Dec 27)
+  const boardLine = (line, say) => {
+    if (!/^(which\b.*\bboard|what (should|can|could|would) (you|we) do)\?$/i.test(line)) return line;
+    const ss = String(say || "").match(/[^.!?]+[.!?]+/g) || [], i = ss.findIndex((x) => x.trim() === line);
+    return i > 0 ? `${ss[i - 1].trim()} ${line}` : line;
   };
 
   /** A section with `recap: all` is followed by every earlier question again (each ask's `recap:` block). */
@@ -324,7 +330,8 @@
         if ((kind === "choose" || kind === "teach") && !choices.some((c) => c.right)) throw new Error(`Question "${s.id}": answer must be a number from 1 to ${choices.length}.`);
         const tray = kind === "build" ? Object.entries(A.tray).map(([id, p]) => ({ id, ...p })) : [];
         const a = { ...A, kind, section: s.id, steps, waitAt: steps[0].waitAt, autoAt: steps[n - 1].autoAt, choices, tray,
-          recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q || askLine(s.say) };
+          recapOf: s.recapOf, t0: sec.t0, t1: sec.t1, q: A.q || s.q ? boardLine(A.q || s.q, s.say) : askLine(s.say) };
+        if (!s.recapOf) a.qAt = findAt(a.q, sec) ?? findAt(askLine(s.say), sec) ?? null;   // when the written question comes up: as it is asked
         sec.ask = a; asks.push(a);
         if (A.sound !== "none") steps.forEach((st) => cues.push({ [A.sound === "bell" ? "toll" : A.sound === "heartbeat" ? "heartbeat" : "chime"]: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
         if (kind === "build") A.build.forEach((b, i) => cues.push({ place: b.slot, t: steps[i].autoAt, from: s.id }));
@@ -449,7 +456,7 @@
     if (!colors.some((c) => cloth(c) || shineOf(c))) return mesh;
     const a = new Float32Array(colors.length * 4);
     colors.forEach((c, i) => { if (cloth(c)) { const q = robe.cells[i]; a.set([cloth(c), (q[0] - robe.mid) / robe.big, q[1] / robe.big, q[2] / robe.big], i * 4); return; } a[i * 4] = shineOf(c); for (let k = 1; k < 4; k++) a[i * 4 + k] = hash(i, k, 7) * 2 - 1; });
-    mesh.geometry = mesh.geometry.clone(); mesh.geometry.setAttribute("metal", new THREE.InstancedBufferAttribute(a, 4));
+    const was = mesh.geometry.parameters; mesh.geometry = mesh.geometry.clone(); mesh.geometry.parameters ??= was; mesh.geometry.setAttribute("metal", new THREE.InstancedBufferAttribute(a, 4));
     mesh.material = metalMat(THREE, { color: 0xffffff, ...params });
     return mesh;
   }
@@ -772,14 +779,14 @@
     scene.background = new THREE.Color("#120c1e");
     scene.fog = new THREE.Fog("#120c1e", 7, 14);
     const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
-    const set = SETS[lesson.stage.set](THREE, scene, lesson.stage);
+    const set = SETS[lesson.stage.set](THREE, scene, lesson.stage); dressed(THREE, scene, lesson.stage.set);
     if (set.far) camera.far = set.far;   // a wide view over the sea or a plain: how far the camera sees
     // Away scenes (`stage.away: { creation: { set: creation } }`): whole other places the lesson cuts to with a cue
     // `go: creation`, and back with `go: home`. Each is its own scene with its own camera shots and parts.
     const away = {};
     for (const [name, a] of Object.entries(lesson.stage.away || {})) {
       const sc = new THREE.Scene(); sc.background = new THREE.Color("#000000");
-      away[name] = { scene: sc, set: SETS[a.set](THREE, sc, a), spec: a };
+      away[name] = { scene: sc, set: SETS[a.set](THREE, sc, a), spec: a }; dressed(THREE, sc, a.set);
     }
     const clouds = [[scene, set, lesson.stage.set], ...Object.values(away).map((a) => [a.scene, a.set, a.spec.set])].map(([sc, st, name]) => [name, floatClouds(THREE, sc, st)]);
     for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) sc.traverse((o) => { if (o.isLight && o.castShadow && o.shadow) softLight(o); });
@@ -1067,7 +1074,7 @@
     };
     let still = false;
     function update(t, idle = t) {
-      const st = state(t); flicker(idle);
+      const st = state(t); flicker(idle); root.LessonCore.waterClock.value = (idle || 0) % 3600;
       // camera: ease from the last shot to this one
       const here = st.place ? away[st.place] : null;
       active = here ? here.scene : scene;
@@ -1379,6 +1386,7 @@
   // ───────── 4b. his own character, from one of his idle .vox files (until his <body>-poses.vox has every pose) ─────────
   // `cells`: his idle's frames, each [[x, y, z, "#color"]] (y up, centered, standing on y = 0, facing +z), already in
   // the lesson's look. It plays its two idle frames; walking bobs it along. His other poses come with his poses file.
+  function dressed(THREE, scene, name) { const o = root.LessonCore.DRESS?.[name]; if (o && !scene.userData.dressed) { scene.userData.dressed = true; root.LessonCore.voxels.dress(THREE, scene, o); } }
   const FIG_V = 0.15;                                                   // one of his voxels: a grown-up (8 tall) is 1.2 high
   // His models are 8 blocks tall; one made at double detail (16 tall, like Mary holding Jesus) is drawn at half the
   // block size, so everyone stands the same height. `poses` ({ walk, kneel }: his walk and kneel models' frames) are
@@ -1883,6 +1891,11 @@
         }
         f = flat;
       }
+      // a tall church candle is wax on a brass pole (his yellow voxels read as neon), and a censer is brass: its coal only shows as smoke
+      const at = new Map(f.map((c) => [`${c[0]},${c[1]},${c[2]}`, c])), wickAt = f.filter((c) => /^#ff(6666|8c00)$/i.test(c[3]) && String(at.get(`${c[0]},${c[1] - 1},${c[2]}`)?.[3]).toLowerCase() === "#ffff33" && !at.has(`${c[0]},${c[1] + 1},${c[2]}`)), paint = new Map();
+      for (const w of wickAt) for (let n = 1, c; (c = at.get(`${w[0]},${w[1] - n},${w[2]}`)) && String(c[3]).toLowerCase() === "#ffff33"; n++) paint.set(c, n < 3 ? "#f3e8cc" : n === 3 ? "#e9ba42" : "#c8992d");
+      for (const c of f) if (c[5] === 1) paint.set(c, "#c8992d");
+      if (paint.size) f = f.map((c) => (paint.has(c) ? Object.assign([...c], { 3: paint.get(c) }) : c));
       const haloCells = haloCol ? f.filter((c) => String(c[3]).toLowerCase() === haloCol) : [];
       const bodyCells = haloCells.length ? f.filter((c) => String(c[3]).toLowerCase() !== haloCol) : f;
       const drawCells = bodyCells.length ? bodyCells : f;
@@ -1928,7 +1941,7 @@
         if (h) for (const [x, y] of INK) { const m = new THREE.Mesh(plane, flatMat("#1f3a4a", 2)), o = (big - 1) / 2; m.scale.set(INK_V * big * V, INK_V * big * V, 1); m.position.set((h[0] + o + x * INK_V * big) * V, (h[1] + o + y * INK_V * big) * V, (h[2] + 0.5) * V + 0.02 * V); m.userData.ignoreBounds = true; mesh.add(m); }
       }
       if (!lie) mesh.userData.bob = bobInfo(drawCells, opts.eyes);
-      const on = new Map(drawCells.map((c) => [`${c[0]},${c[1]},${c[2]}`, String(c[3]).toLowerCase()])), wick = drawCells.filter((c) => /^#ff(6666|8c00)$/i.test(c[3]) && on.get(`${c[0]},${c[1] - 1},${c[2]}`) === "#ffff33" && !on.has(`${c[0]},${c[1] + 1},${c[2]}`));
+      const on = new Map(drawCells.map((c) => [`${c[0]},${c[1]},${c[2]}`, String(c[3]).toLowerCase()])), wick = wickAt;
       if (wick.length) mesh.userData.flames = wick.map((c) => [c[0] * V, c[1] * V, c[2] * V]);   // the candle in his hand (server-candle): it glows
       const crown = split ? drawCells.filter((c) => String(c[3]).toLowerCase() === "#ffcf6a" && on.get(`${c[0]},${c[1] - 1},${c[2]}`) === "#fffdf2" && !on.has(`${c[0]},${c[1] + 1},${c[2]}`)) : [];
       if (crown.length) split.mesh.userData.flames = crown.map((c) => [c[0] * V, (c[1] - split.neck) * V, (c[2] - split.mid) * V]);   // a crown of candles (saint-lucy) glows and turns with her head
@@ -2165,6 +2178,32 @@
       },
     };
   }
+
+  /** A living wood fire: small blocks rise in tongues and shrink, white-hot at the heart, then gold, orange and red at the tips; coals that
+      breathe and sparks that fly up. All worked out from the clock. Returns what moves it: `(idle, on)`,
+      `on` from 0 (out) to 1. `k`: its size. `into`: the scene, or a prop's group. */
+  const livingFire = (THREE, into, x, y, z, k = 1) => {
+    const hash = (i, j) => (((Math.imul(i + 11, 73856093) ^ Math.imul(j + 7, 19349663) ^ 250478373) >>> 0) % 1000) / 1000;
+    const N = 340, S = 16, C = 46, geo = new THREE.BoxGeometry(1, 1, 1), m = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff }), N + S + C), M = new THREE.Matrix4(), q = new THREE.Quaternion(), at0 = new THREE.Vector3(), sz = new THREE.Vector3(), col = new THREE.Color(), mixed = new THREE.Color();
+    const RAMP = ["#fff6d0", "#ffe27a", "#ffbe3c", "#ff8a1e", "#f05a14", "#b8300e"].map((c) => new THREE.Color(c)), TONGUE = [[0, 0, 0.8, 0.12], [-0.11, 0.05, 0.52, 0.08], [0.12, 0.03, 0.58, 0.08], [0.02, 0.12, 0.44, 0.08], [-0.03, -0.11, 0.6, 0.08]];
+    const ramp = (u) => { const f = Math.max(0, Math.min(0.999, u)) * (RAMP.length - 1), i = Math.floor(f); return mixed.copy(RAMP[i]).lerp(RAMP[i + 1], f - i); };
+    m.castShadow = false; m.frustumCulled = false; m.position.set(x, y, z); m.scale.setScalar(k); m.userData.ignoreBounds = true; into.add(m);
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(3 * k, 3 * k), new THREE.ShaderMaterial({ uniforms: { c: { value: new THREE.Color("#ff9a3c") }, amt: { value: 0.5 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: "varying vec2 u; void main(){ u = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: "uniform vec3 c; uniform float amt; varying vec2 u; void main(){ float a = amt * pow(max(0.0, 1.0 - length(u)), 2.0); gl_FragColor = vec4(c * a, a); }" }));
+    glow.position.set(x, y + 0.3 * k, z - 0.12); glow.userData.ignoreBounds = true; glow.renderOrder = 6; into.add(glow);
+    return (idle, on = 1) => {
+      on = Math.max(0, Math.min(1, on)); m.visible = glow.visible = on > 0.02; if (!m.visible) return; m.scale.set(k * (0.55 + 0.45 * on), k * on, k * (0.55 + 0.45 * on));
+      for (let i = 0; i < N; i++) {
+        const [tx, tz, H, R] = TONGUE[i % 5 === 4 ? 4 : i % 5], u = (idle * (0.75 + hash(i, 1) * 0.5) + hash(i, 2)) % 1, a = hash(i, 3) * 6.283, r = Math.sqrt(hash(i, 4)), leap = 0.82 + 0.18 * Math.sin(idle * 3.1 + (i % 5) * 2.2) + 0.08 * Math.sin(idle * 7.3 + (i % 5));
+        const wide = R * Math.pow(1 - u, 0.75) * (0.75 + Math.sin(u * 3.14) * 0.6), sway = Math.sin(idle * 3.4 - u * 5 + (i % 5) * 1.9) * 0.055 * u, s = (0.026 + 0.05 * Math.pow(1 - u, 0.8)) * Math.min(1, u * 8) * Math.min(1, (1 - u) * 6);
+        at0.set(tx * (1 - u * 0.55) + Math.cos(a) * r * wide + sway, 0.05 + u * H * leap * (1.05 - r * 0.42), tz * (1 - u * 0.55) + Math.sin(a) * r * wide + sway * 0.5); sz.set(s, s * 1.25, s); M.compose(at0, q, sz); m.setMatrixAt(i, M); m.setColorAt(i, col.copy(ramp(u * 0.72 + r * 0.34 - 0.04)));
+      }
+      for (let i = 0; i < S; i++) { const j = N + i, u = (idle * (0.22 + hash(i, 5) * 0.2) + hash(i, 6)) % 1, s = 0.016 * (1 - u) + 0.004; at0.set((hash(i, 7) - 0.5) * 0.2 + Math.sin(idle * 1.7 + i * 2.4) * 0.12 * u, 0.4 + u * 1.15, (hash(i, 8) - 0.5) * 0.2 + Math.cos(idle * 1.3 + i) * 0.08 * u); sz.set(s, s, s); M.compose(at0, q, sz); m.setMatrixAt(j, M); m.setColorAt(j, col.copy(ramp(0.3 + u * 0.6))); }
+      for (let i = 0; i < C; i++) { const j = N + S + i, a = hash(i, 9) * 6.283, r = Math.sqrt(hash(i, 10)) * 0.24, s = 0.045 + hash(i, 11) * 0.03; at0.set(Math.cos(a) * r, -0.075, Math.sin(a) * r); sz.set(s, s * 0.8, s); M.compose(at0, q, sz); m.setMatrixAt(j, M); m.setColorAt(j, col.copy(ramp(0.72 + 0.2 * Math.sin(idle * 1.6 + i * 1.3) + r * 0.5))); }
+      m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; glow.material.uniforms.amt.value = on * (0.5 + Math.sin(idle * 8) * 0.04 + Math.sin(idle * 12.7) * 0.03);
+    };
+  };
 
   /** One living candle flame, on a plane that faces the camera (lightCandles). Drawn on a grid, so it is made of small blocks like everything else. */
   const flameMat = (THREE, ph, wick = 1) => new THREE.ShaderMaterial({
@@ -3028,5 +3067,317 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, madeFrame, UP_FRONT, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing };
+  root.LessonCore = { compile, buildStage, pace, onTv, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, animal, walkWay, walkAlong, onlyBobs, bobInfo, splitHead, voxFigure, eyeShines, ASH, ASH_V, INK, INK_V, inkSpot, madeFrame, UP_FRONT, haloLight, hasHalo, HALO, METALS, shineMetal, SICK, healing, livingFire };
+  // ───────── building blocks for the kits: small voxels drawn as one skin, cut stone, trees, jars, things for a hand ─────────
+  // Old places of big plain boxes, and how they are dressed in small blocks (`dress`, below). A name here is all it takes: no kit and no lesson changes.
+  const DRESS = root.LessonCore.DRESS = {
+    "jerusalem-gate": {}, "myra-house": { wall: "plaster" }, "nazareth-home": { wall: "plaster" }, "mary-home": { wall: "plaster" }, "nazareth-boy": { wall: "plaster" }, "macrina-house": { wall: "plaster" },
+    giving: {}, "kings-street": { ground: "paving" }, "kings-street-day": { ground: "paving" }, "hallow-street": { ground: "paving" }, "souling-lane": { ground: "paving" }, "mercy-street": { ground: "paving" },
+    heaven: {}, "chief-bed": {}, "monk-cell": {}, "macrina-evening": {}, "brothers-cell": {}, "dominic-cell": {}, "dunstan-cell": {}, "martin-dream": {}, "jericho-road": { wall: "rock" }, "thomas-road": { wall: "rock" }, wilderness: { wall: "rock" }, "lent-desert": { wall: "rock" }, sinai: { wall: "rock" }, "church-green": {}, santiago: {}, "mercy-green": {}, "cross-green": {}, "apostles-room": {}, "last-supper": {}, "john-supper": {}, "eucharist-supper": {}, "forty-days": {}, "pentecost-room": {}, "upper-room-prayer": {}, "capernaum-house": {}, "matthews-house": {}, "temple-court": { ground: "paving" }, "temple-steps": { ground: "paving" }, "house-supper": {}, "bethany-home": {}, "thomas-room": {},
+  };
+  root.LessonCore.waterClock = { value: 0 };       // moves all the water (waterMat, below)
+  root.LessonCore.voxels = (() => {
+  const hash = (i, j, k = 0) => (((Math.imul(i + 11, 73856093) ^ Math.imul(j + 7, 19349663) ^ Math.imul(k + 3, 83492791)) >>> 0) % 1000) / 1000;
+  const toward = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
+  const boxer = (THREE, into) => (w, h, d, color, x, y, z, o = {}) => {
+    const { cast, recv, ry, rx, rz, ...mo } = o;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
+    m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, rz || 0); m.castShadow = cast ?? true; m.receiveShadow = recv ?? true; into.add(m); return m;
+  };
+  const sun = (THREE, scene, color, power, at, to, r = 7) => {
+    const key = new THREE.DirectionalLight(color, power); key.position.set(...at); key.target.position.set(...to); scene.add(key, key.target);
+    key.castShadow = true; Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 0.5, far: 26 }); return key;
+  };
+  // Voxels drawn as one skin: only the outside faces, so a whole courtyard of small blocks stays light on a phone.
+  const fineLayer = (V) => {
+    const m = new Map(), K = (x, y, z) => (x + 2048) * 16777216 + (y + 2048) * 4096 + (z + 2048), r = (a) => Math.round(a / V);
+    const L = {
+      V, m, r,
+      set(x, y, z, c) { m.set(K(x, y, z), [x, y, z, typeof c === "function" ? c(x, y, z) : c]); },
+      del(x, y, z) { m.delete(K(x, y, z)); },
+      has: (x, y, z) => m.has(K(x, y, z)),
+      /** From corner to corner, in meters. */
+      box(x0, y0, z0, x1, y1, z1, c) { for (let x = r(x0); x < Math.max(r(x1), r(x0) + 1); x++) for (let y = r(y0); y < Math.max(r(y1), r(y0) + 1); y++) for (let z = r(z0); z < Math.max(r(z1), r(z0) + 1); z++) L.set(x, y, z, c); },
+      cut(x0, y0, z0, x1, y1, z1, when = () => true) { for (let x = r(x0); x < r(x1); x++) for (let y = r(y0); y < r(y1); y++) for (let z = r(z0); z < r(z1); z++) if (when((x + 0.5) * V, (y + 0.5) * V, (z + 0.5) * V)) L.del(x, y, z); },
+      ball(cx, cy, cz, rx, ry, rz, c, rough = 0) { for (let x = r(cx - rx); x <= r(cx + rx); x++) for (let y = r(cy - ry); y <= r(cy + ry); y++) for (let z = r(cz - rz); z <= r(cz + rz); z++) { const d = ((x + 0.5) * V - cx) ** 2 / rx ** 2 + ((y + 0.5) * V - cy) ** 2 / ry ** 2 + ((z + 0.5) * V - cz) ** 2 / rz ** 2; if (d <= 1 - rough * hash(x, y, z)) L.set(x, y, z, c); } },
+      mesh(THREE, o = {}) {
+        // only outside faces, and same-colored neighbors joined into one large face
+        const pos = [], nor = [], col = [], idx = [], C = new THREE.Color(), planes = new Map();
+        const F = [[1, 0, 0, 0, 1, 0, 0, 0, 1], [-1, 0, 0, 0, 0, 1, 0, 1, 0], [0, 1, 0, 0, 0, 1, 1, 0, 0], [0, -1, 0, 1, 0, 0, 0, 0, 1], [0, 0, 1, 1, 0, 0, 0, 1, 0], [0, 0, -1, 0, 1, 0, 1, 0, 0]];
+        for (const [x, y, z, c] of m.values()) F.forEach(([a, b, d, ux, uy, uz, wx, wy, wz], k) => {
+          if (m.has(K(x + a, y + b, z + d)) || (b < 0 && y <= 0 && !o.under)) return;   // nobody sees under what stands on a floor; `under: true` for what sits up, tips or is held
+          const at = Math.abs(a) * x + Math.abs(b) * y + Math.abs(d) * z, key = k + "|" + at + "|" + c;
+          let P = planes.get(key); if (!P) planes.set(key, (P = { k, at, c, s: new Set() }));
+          P.s.add((ux * x + uy * y + uz * z + 2048) * 4096 + (wx * x + wy * y + wz * z + 2048));
+        });
+        for (const { k, at, c, s } of planes.values()) {
+          const [a, b, d, ux, uy, uz, wx, wy, wz] = F[k]; C.set(c);
+          for (const q of [...s].sort((p, r2) => p - r2)) {
+            if (!s.has(q)) continue;
+            let w = 1, h = 1; while (s.has(q + w)) w++;
+            grow: for (;;) { for (let n = 0; n < w; n++) if (!s.has(q + h * 4096 + n)) break grow; h++; }
+            for (let e = 0; e < h; e++) for (let n = 0; n < w; n++) s.delete(q + e * 4096 + n);
+            const u0 = Math.floor(q / 4096) - 2048, w0 = (q % 4096) - 2048, side = at + (a + b + d > 0 ? 1 : 0), n0 = pos.length / 3;
+            for (const [U, W] of [[u0, w0], [u0 + h, w0], [u0 + h, w0 + w], [u0, w0 + w]]) { pos.push((Math.abs(a) * side + ux * U + wx * W) * V, (Math.abs(b) * side + uy * U + wy * W) * V, (Math.abs(d) * side + uz * U + wz * W) * V); nor.push(a, b, d); col.push(C.r, C.g, C.b); }
+            idx.push(n0, n0 + 1, n0 + 2, n0, n0 + 2, n0 + 3);
+          }
+        }
+        const g = new THREE.BufferGeometry(), f = (v) => new THREE.BufferAttribute(new Float32Array(v), 3);
+        g.setAttribute("position", f(pos)); g.setAttribute("normal", f(nor)); g.setAttribute("color", f(col)); g.setIndex(idx);
+        const mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, ...o.mat }));
+        mesh.castShadow = o.cast !== false; mesh.receiveShadow = o.recv !== false; return mesh;
+      },
+    };
+    return L;
+  };
+  // a few millimeters out of line, so blocks of two sizes never share a plane and flicker
+  const aside = (m, k = 1) => { m.position.set(0.003 * k, -0.004 * k, 0.003 * k); return m; };
+  const mix = (hex, amt) => (x, y, z) => { const n = parseInt(hex.slice(1), 16), k = 1 + (Math.round(hash(x, y, z) * 4) / 4 - 0.5) * 2 * amt; return "#" + [16, 8, 0].map((s) => Math.max(0, Math.min(255, Math.round(((n >> s) & 255) * k))).toString(16).padStart(2, "0")).join(""); };
+  const pick = (list, x, y, z = 0) => list[Math.floor(hash(x, y, z) * list.length)];
+  /** Cut stones in rows, each its own shade, with the joints a little darker. `along`: which way the wall runs. */
+  const ashlar = (tones, along = "x", h = 4, w = 8) => (x, y, z) => {
+    const row = Math.floor(y / h), u = (along === "x" ? x : z) + (row % 2 ? w / 2 : 0), n = Math.floor(u / w);
+    const joint = ((y % h) + h) % h === 0 || ((u % w) + w) % w === 0;
+    return pick(tones, n, row, 5).replace(/^#.*/, (c) => (joint ? "#" + [1, 3, 5].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * 0.9).toString(16).padStart(2, "0")).join("") : c));
+  };
+  const CREAM = ["#e6dac0", "#dfd2b6", "#ebe0c8", "#d9ccb0"], WARM = ["#d2c4a4", "#c8b896", "#dacdb0", "#beae8c"], ROOF = ["#b8623a", "#a85632", "#c4714a", "#9c4e2e", "#b45c36"];
+  const LEAF = ["#4f8a44", "#437a3c", "#5f9a50", "#3a6e38"], BLOOM = ["#e8574a", "#f0d060", "#fbf6ee", "#b07ad0", "#f0a0b8", "#f08a3c"];
+  // the well: a round stone ring, a tiled roof on two posts, a rope and a bucket. Voxels stand on y 0, the middle at 0.
+  const wellVox = () => {
+    const v = new Vox(), R = 9;
+    for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) {
+      const d = Math.hypot(x, z), a = Math.floor((Math.atan2(z, x) + Math.PI) / (Math.PI / 7));
+      if (d <= R + 0.3 && d > 6.4) { for (let y = 0; y < 9; y++) v.set(x, y, z, mix(pick(WARM, a + (Math.floor(y / 3) % 2), Math.floor(y / 3), 3), y % 3 === 0 ? 0.02 : 0.05)(x, y, z)); v.set(x, 9, z, mix("#e2d6ba", 0.04)); }
+      else if (d <= 6.4) v.set(x, 6, z, d < 5 && hash(x, 1, z) > 0.8 ? "#6fa8cc" : "#3f7aa0");
+    }
+    for (const s of [-1, 1]) { v.box(s * 8 - (s < 0 ? 1 : 0), 10, -1, s * 8 + (s > 0 ? 1 : 0), 27, 0, mix("#7a5232", 0.08)); }
+    v.box(-8, 22, -1, 8, 22, 0, mix("#6a4528", 0.08));                                               // the winding beam, its rope and bucket
+    for (let x = -2; x <= 2; x++) for (const [y, z] of [[23, -1], [23, 0], [21, -1], [21, 0], [22, 1], [22, -2]]) v.set(x, y, z, x % 2 ? "#cbb27c" : "#b89c66");
+    v.box(0, 16, 0, 0, 20, 0, "#cbb27c");
+    for (let y = 11; y <= 15; y++) for (let x = -2; x <= 2; x++) for (let z = -2; z <= 2; z++) if (Math.abs(x) + Math.abs(z) < 4) v.set(x, y, z, y === 12 || y === 15 ? "#5a5650" : mix("#9a6a3e", 0.1)(x, 0, z));
+    for (let k = 0; k <= 8; k++) for (let x = -12; x <= 12; x++) for (const s of [-1, 1]) { const z = s < 0 ? -9 + k : 8 - k; v.set(x, 26 + k, z, pick(ROOF, x >> 1, k, s)); if (k % 2 === 0 && x % 2 === 0) v.set(x, 27 + k, z, pick(ROOF, x, k, 4)); }
+    v.box(-12, 35, -1, 12, 35, 0, "#8a4428");
+    for (const [x, y, z] of [[-10, 10, 3], [-10, 9, 4], [-10, 8, 4], [-10, 7, 5], [-10, 11, 1], [-9, 12, 1], [-10, 13, 0], [-10, 14, 0], [-10, 16, 0], [-10, 17, -1], [-10, 5, 5], [-10, 4, 4], [-10, 3, 4], [-10, 19, 0]]) v.set(x, y, z, y % 4 === 1 ? "#f0a0b8" : pick(LEAF, x, y, z));
+    return v;
+  };
+  // a fruit tree: a forked trunk and a round crown of leaves in light and shade, apples in it
+  const treeVox = (seed = 1, fruit = "#d8402e") => {
+    const v = new Vox(), bark = mix("#6e4c30", 0.12);
+    for (let y = 0; y < 15; y++) { const w = y < 2 ? 2 : 1; for (let x = -w; x < w; x++) for (let z = -w; z < w; z++) if (y || (x + z) % 2) v.set(x, y, z, bark); }
+    for (let k = 0; k < 7; k++) { v.set(-2 - (k >> 1), 11 + k, 0, bark); v.set(1 + (k >> 1), 12 + k, -1, bark); v.set(0, 14 + k, 1 + (k >> 2), bark); }
+    const balls = [[0, 23, 0, 9], [-7, 19, 2, 6.2], [7, 20, -1, 6.4], [1, 19, 6, 5.6], [-2, 20, -6, 5.6], [3, 28, 1, 5.4], [-4, 27, -1, 5]];
+    for (const [cx, cy, cz, r] of balls) for (let x = Math.floor(cx - r); x <= cx + r; x++) for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let z = Math.floor(cz - r); z <= cz + r; z++) {
+      const d = Math.hypot(x - cx, (y - cy) * 1.12, z - cz); if (d > r - hash(x + seed, y, z) * 1.5 || d < r - 3.4) continue;
+      const lit = (y - cy) / r + hash(x, y + seed, z) * 0.7;
+      v.set(x, y, z, hash(x + seed, z, y) > 0.975 && d > r - 2.2 ? fruit : lit > 0.75 ? "#7ab854" : lit > 0.25 ? "#5f9f48" : lit > -0.3 ? "#4a8a3e" : "#3a7236");
+    }
+    return v;
+  };
+  // a cypress: a tall flame of dark green, ragged at the edge
+  const cypressVox = (seed = 1, H = 58) => {
+    const v = new Vox(); v.box(-1, 0, -1, 0, 6, 0, mix("#5a4430", 0.1));
+    for (let y = 4; y < H; y++) { const t = (y - 4) / (H - 4), r = 7.2 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.14 + t * 0.86)), 0.8) * (1 - t * 0.35) + 0.4;
+      for (let x = -8; x <= 8; x++) for (let z = -8; z <= 8; z++) { const d = Math.hypot(x + 0.5, z + 0.5); if (d < r - hash(x + seed, y >> 1, z) * 1.5 && d > r - 3.6) v.set(x, y, z, pick(["#3f6a44", "#48784a", "#365e3c", "#548452"], x + seed, y >> 1, z)); } }
+    return v;
+  };
+  const asProp = (vox, size) => { const P = (THREE, { spec } = {}) => { const group = new THREE.Group(); group.add(vox().mesh(THREE, spec?.size ?? size)); return { group }; }; P.vox = vox; return P; };
+  // a big round water jar of clay: two handles, a painted band, a wooden lid
+  const jarVox = () => {
+    const v = new Vox(), R = [4, 5, 6, 7, 8, 8, 9, 9, 9, 9, 8, 8, 7, 6, 5, 4, 4, 5];
+    R.forEach((r, y) => { for (let x = -r; x <= r; x++) for (let z = -r; z <= r; z++) { const d = Math.hypot(x, z); if (d <= r + 0.2 && (d > r - 1.6 || y < 1)) v.set(x, y, z, y === 10 || y === 7 ? "#7a3a22" : y > 7 && y < 10 ? ((Math.floor((Math.atan2(z, x) / Math.PI) * 9) + y) % 2 ? "#f0dcb4" : "#a8562e") : pick(["#b8693c", "#b06236", "#c07244"], x, y, z)); } });
+    for (const s of [-1, 1]) for (const [x, y] of [[6, 16], [7, 16], [8, 15], [9, 14], [9, 13], [9, 12]]) v.box(s * x, y, -1, s * x, y, 0, "#a05a30");
+    for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) if (Math.hypot(x, z) <= 4.4) v.set(x, 18, z, x % 3 ? "#8a5f36" : "#764e2a"); v.box(-1, 19, -1, 0, 20, 0, "#6a4526");
+    return v;
+  };
+  const oliveVox = (seed = 3) => {                                                                   // his fruit tree's shape in silver-green, with dark olives
+    const v = new Vox(), C = { "#7ab854": "#a8b884", "#5f9f48": "#8fa372", "#4a8a3e": "#788e60", "#3a7236": "#647a52" };
+    for (const [x, y, z, c] of treeVox(seed, "#3a3444").m.values()) v.set(x, y, z, C[c] || c); return v;
+  };
+  // a bowl of chicken soup with noodles, carrots and a spoon
+  const soupVox = () => {
+    const v = new Vox();
+    for (let y = 0; y <= 8; y++) { const R = [5, 5, 7, 8, 9, 10, 10, 11, 11][y]; for (let x = -R; x <= R; x++) for (let z = -R; z <= R; z++) { const d = Math.hypot(x, z); if (d > R + 0.3) continue; if (y < 2 || d > R - 1.5) v.set(x, y, z, y === 7 ? "#3a78c2" : y === 8 ? "#ffffff" : "#eef2f6"); else if (y === 6) { const h = hash(x, 3, z); v.set(x, y, z, h > 0.9 ? "#e8782e" : h > 0.82 ? "#5a9a48" : h > 0.62 ? "#fff0c0" : "#f0c860"); } } }
+    for (let i = 0; i < 9; i++) v.set(6 + i, 7 + Math.floor(i * 0.7), -3, "#c8ccd4");
+    return v;
+  };
+  /** Something a set offers to a hand (`holds:`), placed by its middle; it waits at `rest`, or out of sight under the ground. */
+  const heldVox = (THREE, scene, v, size, rest) => {
+    const g = new THREE.Group(), m = v.mesh(THREE, size), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; g.add(m); scene.add(g); m.updateMatrixWorld(true);
+    const B = new THREE.Box3(), M = new THREE.Matrix4(), one = new THREE.Box3();
+    m.traverse((o) => { if (!o.isInstancedMesh) return; o.geometry.computeBoundingBox(); for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); B.union(one.copy(o.geometry.boundingBox).applyMatrix4(M).applyMatrix4(o.matrixWorld)); } });
+    if (B.isEmpty()) B.setFromObject(m);
+    m.position.sub(B.getCenter(new THREE.Vector3())); g.userData.box = B.getSize(new THREE.Vector3());
+    if (rest) { rest = [rest[0], rest[1] + g.userData.box.y / 2, rest[2]]; g.userData.rest = rest; } g.userData.home = rest || [0, -9, 0]; g.position.set(...g.userData.home); return g;
+  };
+  const putBack = (held) => Object.values(held).forEach((g) => { g.position.set(...g.userData.home); g.rotation.set(0, g.userData.turn || 0, 0); });
+  // a tall coconut palm: a leaning ringed trunk, long drooping leaves, a bunch of coconuts
+  const palmVox = (seed = 1) => {
+    const v = new Vox(), H = 62, bend = (y) => Math.round(9 * (y / H) ** 1.7);
+    for (let y = 0; y <= H; y++) { const r = y < 4 ? 3.2 : 2.1 - y * 0.008; for (let x = -3; x <= 3; x++) for (let z = -3; z <= 3; z++) if (Math.hypot(x, z) <= r) v.set(bend(y) + x, y, z, y % 5 === 0 ? "#7a6448" : pick(["#a08a68", "#94805e", "#ac9674"], x + seed, y, z)); }
+    const cx = bend(H);
+    for (let k = 0; k < 11; k++) { const a = k / 11 * Math.PI * 2 + seed * 0.7, L = 25 + hash(k, seed) * 6, up = 5 + hash(k, seed + 2) * 4;
+      for (let t = 0; t <= L; t += 0.5) { const q = t / L, y = H + 1 + up * Math.sin(q * 2.0) - q * q * 17, w = Math.max(0, 3.6 * Math.sin(Math.PI * Math.min(1, 0.12 + q * 0.88)));
+        for (let s = -Math.ceil(w); s <= Math.ceil(w); s++) { if (Math.abs(s) > w || (s && Math.floor(t) % 3 === 2 && Math.abs(s) > 1)) continue; v.set(Math.round(cx + Math.cos(a) * t - Math.sin(a) * s), Math.round(y - Math.abs(s) * 0.7), Math.round(Math.sin(a) * t + Math.cos(a) * s), s === 0 ? "#a8b858" : pick(["#4f9440", "#5fa84c", "#438438", "#6cb456"], t | 0, s, k)); } } }
+    for (const [x, y, z] of [[4, -3, 0], [-3, -3, 3], [0, -4, -4], [1, -4, 4]]) for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) for (let c = -2; c <= 2; c++) if (Math.hypot(a, b, c) <= 2.4) v.set(cx + x + a, H + y + b, z + c, b > 0 ? "#8a9a3e" : pick(["#7a5a30", "#8a6838"], a, b, c));
+    return v;
+  };
+  /** A range of desert mountains in three rows, each paler and bluer: ridges and gullies in blocks, bands of stone, a lit
+   *  side and a shaded side, bushes at the foot. */
+  const desertRange = (THREE, z0) => {
+    const rows = [
+      { z: z0, d: 12, cell: 0.5, y: -0.3, tall: 2.6, seed: 1, C: ["#c99c66", "#bd8e5a", "#d4aa74", "#b2834f"], pale: 0.08 },
+      { z: z0 - 6, d: 12, cell: 0.75, y: -0.4, tall: 6.2, seed: 4, C: ["#b88560", "#a97654", "#c4936a", "#9c6a4c"], pale: 0.26 },
+      { z: z0 - 15, d: 10, cell: 1.2, y: -0.5, tall: 10.5, seed: 9, C: ["#9a7f8c", "#8f7484", "#a68b94", "#846a7c"], pale: 0.42 }];
+    const list = [], col = new THREE.Color(), haze = new THREE.Color("#c4cfe0");
+    for (const R of rows) {
+      const nx = Math.ceil(30 / R.cell) * 2, H = [];
+      const high = (i, j) => { const x = (i - nx / 2) * R.cell, u = j / (R.d - 1), a = x * (0.5 / R.cell) * 0.42 + R.seed * 1.7;
+        const crest = 0.6 + 0.2 * Math.sin(a * 0.72) + 0.16 * Math.sin(a * 1.63 + 1.1) + 0.1 * Math.sin(a * 3.4 + 2.2) + 0.06 * (hash(i, R.seed) - 0.5);
+        const gully = 1 - 0.34 * Math.abs(Math.sin(a * 2.3 + j * 0.24 + Math.sin(a))) * (1 - u * 0.5);
+        return Math.max(1, Math.round(R.tall * crest * gully * Math.pow(Math.min(1, (j + 0.6) / (R.d * 0.72)), 0.85) / (R.cell * 0.5))); };
+      for (let i = 0; i < nx; i++) { H.push([]); for (let j = 0; j < R.d; j++) H[i].push(high(i, j)); }
+      for (let i = 0; i < nx; i++) for (let j = 0; j < R.d; j++) {
+        const st = R.cell * 0.5, h = H[i][j], front = j ? H[i][j - 1] : 0, x = (i - nx / 2 + 0.5) * R.cell, z = R.z - j * R.cell, lit = (H[i + 1]?.[j] ?? h) - (H[i - 1]?.[j] ?? h);
+        for (let y = Math.min(front, h - 1); y < h; y++) {                 // only the blocks that show from the front
+          const band = (y + R.seed) % 5 === 3 ? 0.88 : (y + R.seed) % 7 === 2 ? 1.08 : 1;
+          col.set(pick(R.C, i >> 1, y, j)).multiplyScalar(band * (lit > 0 ? 0.86 : lit < 0 ? 1.07 : 1)).lerp(haze, R.pale);
+          list.push([x, R.y + (y + 0.5) * st, z, R.cell, st, R.cell, col.getHex()]);
+        }
+        if (R.pale < 0.1 && hash(i, j, 31) > 0.86) { const s = 0.18 + hash(i, j, 32) * 0.22; for (const [a, b, q] of [[0, 0.4, 1], [0.35, 0.3, 0.7], [-0.3, 0.75, 0.6]]) list.push([x + a * s, R.y + h * st + b * s, z + 0.1, s * q, s * q, s * q, col.set(pick(["#7f8a4a", "#8a9452", "#6f7c40"], i, j, b * 10 | 0)).getHex()]); }
+      }
+    }
+    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: "#ffffff" }), list.length), d = new THREE.Object3D();
+    list.forEach(([x, y, z, a, b, c, k], i) => { d.position.set(x, y, z); d.scale.set(a, b, c); d.updateMatrix(); m.setMatrixAt(i, d.matrix); m.setColorAt(i, col.setHex(k)); });
+    m.frustumCulled = false; return m;
+  };
+
+  // a place shown twice is worked out once (its blocks are shared), so the page opens fast
+  const kept = new Map(), again = (key, make) => { if (!kept.has(key)) kept.set(key, make()); return kept.get(key); };
+  const plantVox = (THREE, scene, key, make, size, x, z, ry = 0) => { const m = again(key, () => { const L = fineLayer(size); for (const [a, b, c, k] of make().m.values()) L.set(a, b, c, k); return L.mesh(THREE); }).clone(); m.position.set(x, 0, z); m.rotation.y = ry; scene.add(m); return m; };
+  /** The banks of the Jordan: reeds, bushes, stones, grass, palms, olive trees, and a desert range behind. */
+  const riverBank = (THREE, scene) => {
+    const m4 = new THREE.Matrix4();
+    scene.fog = new THREE.Fog("#e6dcc4", 16, 46);
+    scene.traverse((o) => {                                               // the sand by the water is trodden flat where they stand and walk
+      if (!o.isInstancedMesh || Math.abs(o.position.y + 0.25) > 0.001) return;
+      for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); const e = m4.elements; if (e[13] > 0.25 && Math.abs(e[12]) < 5 && e[14] > 0.3) { e[13] -= 0.25; o.setMatrixAt(i, m4); } }
+      o.instanceMatrix.needsUpdate = true;
+    });
+    // the far side (his note, Dec 23: "needs details, especially the mountain range"): the flat row of hills and the plain palms
+    // make room for a mountain range, reeds along the water, willows, bushes, rocks and coconut-kit palms
+    for (const o of scene.children) { const g = o.geometry?.parameters; if (o.position.z === -18 || (g && ((g.width === 0.2 && g.height === 0.32) || (g.width === 1.1 && g.height === 0.08) || (g.width === 0.05 && g.depth === 0.05)))) o.visible = false; }
+    const bank = again("jordan", () => {
+    const F = fineLayer(0.05), G = fineLayer(0.1), edge = (x, s) => (-2 - Math.sin(x * 4 * 0.12) * 2 + s * 6) * 0.25;   // the river's two edges
+    for (let i = 0; i < 150; i++) {                                        // reeds, some with brown heads
+      const far = i % 5 !== 0, x = -8.5 + hash(i, 41) * 17, z = edge(x, far ? -1 : 1) + (far ? -1 : 1) * (0.05 + hash(i, 42) * 0.3); if (!far && Math.abs(x) < 3.6) continue;
+      const t = 0.35 + hash(i, 43) * 0.55, lean = hash(i, 44) > 0.5 ? 0.05 : -0.05; F.box(x, 0, z, x + 0.05, t * 0.6, z + 0.05, pick(["#6a8a3a", "#7a9a44", "#5c7c34"], i, 1, 1)); F.box(x + lean, t * 0.6, z, x + lean + 0.05, t, z + 0.05, "#86a44e"); if (i % 3 === 0) F.box(x + lean, t, z, x + lean + 0.05, t + 0.15, z + 0.05, "#7a5030");
+    }
+    for (let i = 0; i < 46; i++) {                                         // green bushes near the water, dry ones and stones farther back
+      const z = -2.9 - hash(i, 51) * 6.4, x = -10 + hash(i, 52) * 20, q = 0.14 + hash(i, 53) * 0.2; if (hash(i, 54) > 0.42) F.ball(x, q * 0.5, z, q * 1.3, q, q * 1.1, (a, b, c) => pick(z > -5 ? ["#5f8f3e", "#6e9e48", "#528036"] : ["#9a9a56", "#8a8c4a", "#a8a662"], a, b, c), 0.3);
+      else F.ball(x, q * 0.3, z, q * 1.2, q * 0.8, q, (a, b, c) => pick(["#c2a47c", "#b0926a", "#d0b48c"], a >> 1, b >> 1, c >> 1), 0.12);
+    }
+    for (let x = -100; x < 100; x++) for (let k = 0; k < 7; k++) { const X = x * 0.1, z = edge(X, -1) - 0.45 - k * 0.1; if (hash(x >> 1, k, 61) > 0.25 + k * 0.1) G.set(x, 0, Math.round(z * 10), pick(["#7fa048", "#8aac52", "#73943f"], x >> 1, k, 2)); }   // grass along the far edge
+    return [desertRange(THREE, -10.4), aside(F.mesh(THREE)), aside(G.mesh(THREE, { cast: false }), 2)]; });
+    for (const m of bank) { const c = m.clone(); c.frustumCulled = m.frustumCulled; scene.add(c); }
+    [[-5.6, -4.6, 1, 0.05, 0.6], [-6.5, -5.3, 3, 0.042, 2.4], [5.9, -4.9, 2, 0.05, 2.9], [3.6, -6.4, 4, 0.04, 0.2]].forEach(([x, z, n, k, r]) => plantVox(THREE, scene, `palm${n}/${k}`, () => palmVox(n), k, x, z, r));
+    [[-3.3, -5.0, 3, 0.07], [1.9, -5.4, 7, 0.062], [7.6, -4.0, 11, 0.075], [-8.2, -3.6, 5, 0.07]].forEach(([x, z, n, k], i) => { const t = plantVox(THREE, scene, `olive${n}/${k}`, () => oliveVox(n), k, x, z, i * 1.3); t.castShadow = true; });
+  };
+  /** Green country in small blocks: ground that rises and falls, tufts, drifts of flowers, bushes, real trees, and hills far off that go
+   *  paler with distance. o: { x: [from, to], z: [from, to], high(x, z): how high the ground is, clear(x, z): true where nothing grows (paths, marks),
+   *  paint(x, z, i, k): another color for the ground there, or null; grass, tufts: how many, drifts: [[x, z, color]], bushes: [[x, z, size, bloom]],
+   *  trees: [[x, z, size, seed, kind, fruit]] (kind: tree, olive, cypress), far: [[z, height, swing, colors]] (null: none) }. Gives ground(x, z). */
+  const meadow = (THREE, scene, o) => {
+    const [x0, x1] = o.x || [-13, 13], [z0, z1] = o.z || [-13, 6.5], G = fineLayer(0.1), F = fineLayer(0.05), GR = o.grass || ["#78b04e", "#70a748", "#82b957", "#699e42"], clear = o.clear || (() => false);
+    const steps = (x, z) => (o.high ? Math.round(o.high(x, z) / 0.1) : 0), ground = (x, z) => steps(x, z) * 0.1;
+    for (let i = Math.round(x0 * 10); i < x1 * 10; i++) for (let k = Math.round(z0 * 10); k < z1 * 10; k++) {
+      const x = (i + 0.5) * 0.1, z = (k + 0.5) * 0.1, h = steps(x, z), c = o.paint?.(x, z, i, k) || (hash(i, k, 6) > 0.95 ? "#94c266" : pick(GR, i >> 2, k >> 2, hash(i, k, 9) > 0.75 ? 2 : 1)), low = Math.min(h, steps(x, z + 0.1), steps(x + 0.1, z), steps(x - 0.1, z), steps(x, z - 0.1));
+      for (let y = Math.max(low, h - 4); y <= h; y++) G.set(i, y - 1, k, y === h ? c : "#8c7a4c");
+    }
+    const tuft = (x, z, n) => { const y = ground(x, z), t = 0.08 + hash(n, 71) * 0.12, a = pick(["#5c9440", "#66a048", "#528a3a"], n, 1); F.box(x, y, z, x + 0.05, y + t, z + 0.05, a); F.box(x + 0.05, y, z + 0.05, x + 0.1, y + t * 0.6, z + 0.1, a); F.box(x - 0.05, y, z + 0.05, x, y + t * 0.5, z + 0.1, "#74ac50"); };
+    const bloom = (x, z, col, n) => { const y = ground(x, z), t = 0.1 + hash(n, 72) * 0.12; F.box(x, y, z, x + 0.05, y + t, z + 0.05, "#4f8a3a"); F.box(x - 0.05, y + t, z, x + 0.1, y + t + 0.05, z + 0.05, col); F.box(x, y + t, z - 0.05, x + 0.05, y + t + 0.05, z + 0.1, col); F.box(x, y + t + 0.05, z, x + 0.05, y + t + 0.1, z + 0.05, col === "#f0d060" ? "#d88a2a" : "#f8dc5a"); };
+    for (let i = 0; i < (o.tufts ?? 420); i++) { const x = x0 + 1 + hash(i, 73) * (x1 - x0 - 2), z = Math.max(z0, -9) + hash(i, 74) * (z1 - Math.max(z0, -9)); if (!clear(x, z)) tuft(x, z, i); }
+    (o.drifts || []).forEach(([a, b, col], n) => { for (let i = 0; i < 20; i++) { const t = hash(i, n, 75) * 6.283, q = Math.sqrt(hash(i, n, 76)) * 0.8, x = a + Math.cos(t) * q, z = b + Math.sin(t) * q * 0.7; if (!clear(x, z)) bloom(x, z, col, i + n * 31); } });
+    (o.bushes || []).forEach(([x, z, q, col], n) => { const y = ground(x, z); for (const [dx, dy, dz, r] of [[0, 0.55, 0, 1], [0.7, 0.35, 0.25, 0.65], [-0.7, 0.4, 0.1, 0.7], [0.1, 0.3, 0.6, 0.6]]) F.ball(x + dx * q, y + dy * q, z + dz * q, q * r, q * r * 0.8, q * r * 0.85, (p, e, r2) => (col && hash(p, e, r2 + n) > 0.9 ? col : pick(["#4f8a3e", "#5c9848", "#447a36", "#68a452"], p, e, r2)), 0.25); });
+    (o.trees || []).forEach(([x, z, s, seed, kind = "tree", fruit = "#6aae4c"], i) => { const m = plantVox(THREE, scene, `${kind}${seed}/${s}/${fruit}`, () => (kind === "olive" ? oliveVox(seed) : kind === "cypress" ? cypressVox(seed) : treeVox(seed, fruit)), s, x, z, i * 1.7); m.position.y = ground(x, z) - 0.03; m.castShadow = m.receiveShadow = true; if (o.tint) { m.material = m.material.clone(); m.material.color.set(o.tint); } });
+    const tint = o.tint ? { mat: { color: new THREE.Color(o.tint) } } : {};      // `tint`: the same country at dusk or by night
+    if (o.far !== null) { const W = fineLayer(0.4); for (const [z, b, a, cs] of o.far || [[-58, 15, 6, ["#bcd2dc", "#b4ccd6"]], [-46, 9, 4.4, ["#a2c890", "#9abf88", "#aad098"]], [-38, 4.6, 2.6, ["#86b468", "#7eac60", "#8ebc70"]]]) for (let x = -72; x <= 72; x++) { const h = Math.round(b + Math.sin(x * 0.13 + z) * a * 0.6 + Math.sin(x * 0.31 + z * 2) * a * 0.35); for (let y = -2; y <= h; y++) W.set(x, y, z, pick(cs, x >> 1, y >> 1)); if (z > -50 && hash(x, z, 77) > 0.72) W.ball(x * 0.4, (h + 1) * 0.4, (z + 1) * 0.4, 0.7, 0.6, 0.4, "#6e9e58"); } const w = W.mesh(THREE, { cast: false, recv: false, ...tint }); w.position.y = -0.3; scene.add(w); }
+    scene.add(aside(G.mesh(THREE, { cast: false, ...tint }), 0.4), aside(F.mesh(THREE, tint), 0.8)); return ground;
+  };
+  // ───────── living water, for every river, brook, lake, fountain and font (his note, Dec 27: "all water should be new water") ─────────
+  // The look of the Lake of Galilee (kits/life-of-jesus.js) as a skin: put it on any flat shape and the shape stays. Rolling light and
+  // dark, small ripples, the sky on it at a low angle, sun glints. It moves by itself: `update` in core.js runs its clock.
+  //   deep, light, sky, sun: its colors (dusk or night: give darker ones); flow: [x, z] which way it runs, in meters a second;
+  //   fine: how small the ripples are (a river 1, a brook 1.6, a font 4, a bowl 9); clear: 1 = nothing seen through it
+  const waterMat = (THREE, { deep = "#2b7fae", light = "#62b9d8", sky = "#cfeaf7", sun: glint = "#fff6dc", flow = [0.12, 0.08], fine = 1, clear = 1, shine = 1 } = {}) => {
+    const C = (c) => ({ value: new THREE.Color(c) }), glow = new THREE.Color(0, 0, 0), tint = new THREE.Color(1, 1, 1);
+    const m = new THREE.ShaderMaterial({ transparent: clear < 1, depthWrite: clear >= 1, fog: true,
+      uniforms: { t: root.LessonCore.waterClock, deep: C(deep), light: C(light), sky: C(sky), glint: C(glint), glow: { value: glow }, tint: { value: tint }, flow: { value: new THREE.Vector2(...flow) }, fine: { value: fine }, clear: { value: clear }, shine: { value: shine }, fogColor: C("#ffffff"), fogNear: { value: 1 }, fogFar: { value: 1000 } },
+      vertexShader: `varying vec3 vP, vN; varying float vD;
+        void main(){ vec4 q = vec4(position, 1.0); vec3 n = normal;
+          #ifdef USE_INSTANCING
+            q = instanceMatrix * q;
+          #endif
+          q = modelMatrix * q; vP = q.xyz; vN = normalize(mat3(modelMatrix) * n); vec4 v = viewMatrix * q; vD = -v.z; gl_Position = projectionMatrix * v; }`,
+      fragmentShader: `uniform float t, fine, clear, shine, fogNear, fogFar; uniform vec2 flow; uniform vec3 deep, light, sky, glint, glow, tint, fogColor; varying vec3 vP, vN; varying float vD;
+        float h2(vec2 p){ p = mod(p, 289.0); return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1,0)), f.x), mix(h2(i + vec2(0,1)), h2(i + vec2(1,1)), f.x), f.y); }
+        void main(){
+          vec2 p = (vP.xz - flow * t) * fine; float e = 0.06, fade = 1.0 / (1.0 + vD * 0.06 * sqrt(fine));
+          vec2 q1 = p * 2.3 + vec2(t * 0.22, t * 0.16), q2 = p * 5.1 - vec2(t * 0.30, -t * 0.22);
+          #define N(o) (noise(q1 + (o) * 2.3) * 0.7 + noise(q2 + (o) * 5.1) * 0.3)
+          float n0 = N(vec2(0.0)), roll = sin(p.x * 0.82 + p.y * 0.24 + t * 1.1) * 0.5 + sin(p.y * 1.05 - p.x * 0.48 + t * 0.9) * 0.34; vec2 g = vec2(N(vec2(e, 0.0)) - n0, N(vec2(0.0, e)) - n0) / e;
+          vec3 nn = normalize(vec3(-g.x * 0.18 * fade, 1.0, -g.y * 0.18 * fade)), v = normalize(cameraPosition - vP), s = normalize(vec3(0.25, 0.62, -0.74));
+          vec3 c = mix(deep, light, clamp(0.42 + roll * 0.30 + (n0 - 0.5) * 0.55, 0.0, 1.0));
+          c = mix(c, sky, clamp(0.05 + 0.8 * pow(1.0 - max(dot(nn, v), 0.0), 3.0), 0.0, 0.7));
+          float ripple = smoothstep(0.70, 0.86, noise(p * 3.1 + vec2(t * 0.35, -t * 0.25)) * 0.6 + noise(p * 6.7 - t * 0.3) * 0.4);
+          c += glint * (pow(max(dot(reflect(-s, nn), v), 0.0), 70.0) * 0.7 + ripple * 0.30 * fade) * shine;
+          c = mix(c * 0.86, c, step(0.5, vN.y)) * tint + glow * 0.5;                     // a side that shows is a little darker
+          gl_FragColor = vec4(mix(c, fogColor, smoothstep(fogNear, fogFar, vD)), clear); }` });
+    m.emissive = glow; m.emissiveIntensity = 1; m.color = tint; return m;             // as on a plain material: sets that change these keep working
+  };
+  /** Put the water skin on a mesh (a layer, a box, a circle). */
+  const liveWater = (THREE, mesh, o) => { mesh.material = waterMat(THREE, o); mesh.castShadow = mesh.receiveShadow = false; mesh.userData.water = true; if ((o?.clear ?? 1) < 1) mesh.renderOrder = Math.max(mesh.renderOrder, 2); return mesh; };
+  /** Take the water out of a layer that mixes it with land, by its colors, and give it back as a mesh with the water skin. Call it before `layer.mesh`. */
+  const drain = (THREE, layer, colors, o = {}) => { const W = fineLayer(layer.V), take = new Set(colors); for (const [k, c] of [...layer.m]) if (take.has(c[3])) { W.m.set(k, [c[0], c[1], c[2], "#4a9ec0"]); layer.m.delete(k); } const m = liveWater(THREE, W.mesh(THREE, { cast: false, recv: false }), o); m.userData.ignoreBounds = true; return m; };
+
+  // ───────── old places in small blocks (his note, Dec 27: "non-detailed backgrounds") ─────────
+  // The first places were built of big plain boxes. `dress` goes over a finished place and gives every big box a skin of small blocks, the same
+  // size and in the same spot, so marks, shots, solids and parts stay true: walls in cut stone or old plaster, planks, earth or paving underfoot,
+  // round leafy trees, turned jars. Boxes that glow, are see-through, thin as cloth, moving, or already in small blocks are left alone.
+  const shade = (hex, k) => "#" + [16, 8, 0].map((q) => Math.max(0, Math.min(255, Math.round(((hex >> q) & 255) * k))).toString(16).padStart(2, "0")).join("");
+  const dress = (THREE, scene, { wall = "stone", ground = "earth", least = 0.42 } = {}) => {
+    const md = (a, n) => ((a % n) + n) % n, hsl = { h: 0, s: 0, l: 0 }, done = [];
+    for (const o of [...scene.children]) {
+      const g = o.geometry?.type === "BoxGeometry" && !o.isInstancedMesh ? o.geometry.parameters : null, m = o.material;
+      if (!g || !o.visible || !m?.isMeshLambertMaterial || m.transparent || m.map || m.vertexColors || o.userData.flame || o.scale.x !== 1 || (m.emissive && m.emissive.getHex() !== 0)) continue;
+      if (["a8623a", "b8724a"].includes(m.color.getHexString()) && g.width === g.depth && g.width >= 0.18 && g.width <= 0.5 && g.height >= g.width * 0.95) {   // a jar made of two boxes: a turned one
+        const L = fineLayer(1), W = g.width * 1.2 / 19, Y = g.height * 1.25 / 21; for (const [x, y, z, c] of jarVox().m.values()) L.set(x, y, z, c); const q = L.mesh(THREE, { under: true }).geometry; q.translate(-0.5, 0, -0.5); q.scale(W, Y, W); q.translate(0, -g.height / 2, 0); q.parameters = g; o.geometry = q; o.material = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true });
+        for (const n of scene.children) if (n !== o && n.geometry?.type === "BoxGeometry" && Math.abs(n.position.x - o.position.x) < 0.01 && Math.abs(n.position.z - o.position.z) < 0.01 && n.position.y > o.position.y && n.position.y < o.position.y + g.height) n.visible = false; continue;
+      }
+      if (wall !== "rock" && g.height < 0.03 && g.width > 1 && g.depth > 0.6 && o.position.y < 0.1 && (m.color.getHSL(hsl), hsl.s > 0.25 && hsl.l < 0.58) && !(hsl.h > 0.17 && hsl.h < 0.6)) {   // a plain rug: a woven one, with a border and a row of diamonds
+        const c0 = m.color.getHex(), V = 0.05, L = fineLayer(V), X = Math.round(g.width / V), Z = Math.round(g.depth / V); for (let x = 0; x < X; x++) for (let z = 0; z < Z; z++) { const e = Math.min(x, z, X - 1 - x, Z - 1 - z), u = md(x - (X >> 1), 14) - 6.5, v = md(z - (Z >> 1) + 7, 14) - 6.5, q = Math.abs(u) + Math.abs(v); L.set(x, 0, z, e < 1 ? "#e8d6ac" : e < 3 ? shade(c0, 0.72) : e < 4 ? "#e0bc62" : q < 2 ? "#e8d6ac" : q < 4 ? "#3f5a72" : q < 5.2 ? "#e0bc62" : shade(c0, hash(x >> 1, z) > 0.5 ? 0.93 : 1)); }
+        const q = L.mesh(THREE).geometry; q.translate(-X * V / 2, -V / 2, -Z * V / 2); q.scale(g.width / (X * V), g.height / V, g.depth / (Z * V)); q.parameters = g; o.geometry = q; o.material = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true }); continue;
+      }
+      const w = g.width, h = g.height, d = g.depth, big = Math.max(w, h, d), mid = w + h + d - big - Math.min(w, h, d), hex = m.color.getHex(); if (big < least || mid < 0.16 || Math.min(w, h, d) < 0.028) continue;
+      m.color.getHSL(hsl); const green = hsl.h > 0.17 && hsl.h < 0.46 && hsl.s > 0.1, brown = hsl.h > 0.02 && hsl.h < 0.13 && hsl.l < 0.42 && hsl.s > 0.18, flat = h < 0.4 && w * d > 3, far = o.position.z < -8 || big > 14, V = far || wall === "rock" ? 0.1 : 0.05, seed = Math.round(o.position.x * 37 + o.position.z * 91);
+      const T = [0.95, 1, 1.05, 0.9, 1.08].map((k) => shade(hex, k)), L = fineLayer(V), nx = Math.max(1, Math.round(w / V)), ny = Math.max(1, Math.round(h / V)), nz = Math.max(1, Math.round(d / V)); let f, x0 = 0, y0 = 0, z0 = 0;
+      if (green && !flat && Math.min(w, h, d) > 0.3) {                      // a block of leaves becomes a round, rough one, a little larger, so the parts of a tree grow together
+        const R = [w, h, d].map((q) => q * 0.62), cut = V < 0.1 && big > 1.6 ? 0.1 : V, B = fineLayer(cut); B.ball(0, 0, 0, ...R, (a, b, c) => (hash(a, b, c + seed) > 0.955 ? shade(hex, 1.25) : T[Math.floor(hash(a, b, c) * 5)]), 0.28); const q = B.mesh(THREE, { under: true }); o.geometry.dispose?.(); o.geometry = q.geometry;
+      } else {
+        if (nx * ny + ny * nz + nx * nz > 90000) continue;
+        if (flat) { const pave = ground === "paving", s2 = 7; f = pave ? (x, y, z) => { const r = Math.floor(z / s2), u = x + (r & 1) * 4; return md(u, 9) === 0 || md(z, s2) === 0 ? shade(hex, 0.82) : T[Math.floor(hash(Math.floor(u / 9), r, seed) * 5)]; } : (x, y, z) => { const q = hash(x >> 2, z >> 2, seed) * 0.6 + hash(x >> 1, z >> 1, seed + 1) * 0.4; return T[q < 0.3 ? 0 : q < 0.72 ? 1 : 2]; }; }
+        else if (brown || Math.min(w, d) < 0.13 && h < 0.13) { const along = w >= h && w >= d ? 0 : h >= d ? 1 : 2; f = (x, y, z) => { const q = [x, y, z], u = q[along], v = along === 0 ? y + z : along === 1 ? x + z : x + y, plank = v >> 2; return big > 0.9 && md(v, 4) === 0 ? shade(hex, 0.86) : T[Math.floor(hash(plank, (u + Math.floor(hash(plank, 3, seed) * 9)) >> 3, seed) * 3)]; }; }
+        else if (wall === "rock") { const dip = seed % 5 - 2; f = (x, y, z) => { const lay = Math.floor((y + ((x + z) * dip) / 9) / 3), q = hash(lay, seed, 3); return hash((x + z) >> 2, y >> 1, seed) > 0.94 ? shade(hex, 0.78) : q > 0.8 ? shade(hex, 0.87) : q < 0.18 ? shade(hex, 1.1) : T[Math.floor(hash(lay, (x + z) >> 3, seed) * 5)]; }; }   // bare rock: layers, tipped a little, with cracks
+        else if (wall === "stone") { f = (x, y, z) => { const r = Math.floor(y / 6), u = x + z + (r & 1) * 6 + Math.floor(hash(r, 1, seed) * 3), n = 11; return md(u, n) === 0 || md(y, 6) === 0 ? shade(hex, 0.86) : T[Math.floor(hash(Math.floor(u / n), r, seed) * 5)]; }; }
+        else { f = (x, y, z) => { const u = x + z, Y = y * V, old = hash(Math.floor(u / 14), Math.floor(y / 9), seed) > 0.86 && hash(u >> 1, y >> 1, seed) > 0.25; if (Y < 0.12 && h > 1.4) return shade(hex, 0.8); if (old && h > 1.4) return md(y, 3) === 0 || md(u + (Math.floor(y / 3) & 1) * 3, 6) === 0 ? shade(hex, 0.84) : hash(Math.floor(u / 6), Math.floor(y / 3), seed) > 0.5 ? shade(hex, 0.93) : shade(hex, 0.97); const q = hash(u >> 3, y >> 3, seed) * 0.65 + hash(u >> 1, y >> 1, seed + 2) * 0.35; return q < 0.22 ? shade(hex, 0.965) : q > 0.8 ? shade(hex, 1.03) : T[1]; }; }
+        for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) for (let z = 0; z < nz; z++) if (x === 0 || y === 0 || z === 0 || x === nx - 1 || y === ny - 1 || z === nz - 1) L.set(x, y, z, f(x, y, z));
+        const q = L.mesh(THREE, { under: true }); q.geometry.translate(-nx * V / 2, -ny * V / 2, -nz * V / 2); q.geometry.scale(w / (nx * V), h / (ny * V), d / (nz * V)); o.geometry.dispose?.(); o.geometry = q.geometry;
+      }
+      o.geometry.parameters = g; o.material = new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true, fog: m.fog }); done.push(o);
+    }
+    return done;
+  };
+
+  return { dress, liveWater, waterMat, drain, meadow, palmVox, desertRange, riverBank, plantVox, again, hash, toward, boxer, sun, fineLayer, aside, mix, pick, ashlar, heldVox, putBack, asProp, treeVox, cypressVox, oliveVox, jarVox, soupVox, wellVox, CREAM, WARM, ROOF, LEAF, BLOOM };
+  })();
 })(typeof window !== "undefined" ? window : globalThis);
